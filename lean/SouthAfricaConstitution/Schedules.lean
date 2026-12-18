@@ -610,6 +610,20 @@ def TransitionalLegislativeDisqualification.compliant
 The predicates below describe historical transition conditions. They do not
 assert that a transitional power or deadline remains operative today. -/
 
+/-- Item 1: Schedule 6's defined terms identify the previous and new
+constitutional orders and the territorial meaning of "homeland". -/
+structure Schedule6Definitions where
+  homelandMeansFormerIndependentOrSelfGoverningTerritory : Prop
+  newConstitutionIdentifiedAs1996Constitution : Prop
+  oldOrderLegislationMeansPrePreviousConstitutionLegislation : Prop
+  previousConstitutionIdentifiedAsAct200Of1993 : Prop
+
+def Schedule6Definitions.valid (d : Schedule6Definitions) : Prop :=
+  d.homelandMeansFormerIndependentOrSelfGoverningTerritory ∧
+  d.newConstitutionIdentifiedAs1996Constitution ∧
+  d.oldOrderLegislationMeansPrePreviousConstitutionLegislation ∧
+  d.previousConstitutionIdentifiedAsAct200Of1993
+
 /-- Item 3: references in old legislation are translated to the new
 constitutional institutions, subject to context and appropriateness. -/
 structure ExistingLegislationReferenceInterpretation where
@@ -778,6 +792,25 @@ def TransitionalOathRecognition.valid
     o.oathOrAffirmationTakenUnderPreviousConstitution) →
     o.notRequiredToRepeatOath
 
+inductive Schedule6ConstitutionalInstitution where
+  | publicProtector
+  | humanRightsCommission
+  | commissionOnGenderEquality
+  | auditorGeneral
+  | reserveBank
+  | financialAndFiscalCommission
+  | judicialServiceCommission
+  | panSouthAfricanLanguageBoard
+  deriving DecidableEq, Repr
+
+def schedule6ConstitutionalInstitutions : List Schedule6ConstitutionalInstitution :=
+  [ .publicProtector, .humanRightsCommission, .commissionOnGenderEquality
+  , .auditorGeneral, .reserveBank, .financialAndFiscalCommission
+  , .judicialServiceCommission, .panSouthAfricanLanguageBoard ]
+
+theorem schedule6_item20_has_eight_institutions :
+    schedule6ConstitutionalInstitutions.length = 8 := by rfl
+
 /-- Item 20: previous constitutional institutions and incumbents continued
 under their existing legislation, subject to amendment and consistency. -/
 structure PreviousConstitutionalInstitutionsTransition where
@@ -891,6 +924,10 @@ def TransitionalLocalGovernment.valid
 pre-commencement Acts of Parliament or provincial Acts. -/
 structure TransitionalActSafekeeping where
   preCommencementActsRemainUnderExistingSafekeepingArrangements : Prop
+
+def TransitionalActSafekeeping.valid
+    (s : TransitionalActSafekeeping) : Prop :=
+  s.preCommencementActsRemainUnderExistingSafekeepingArrangements
 
 /-- Item 28: state immovable property registration follows a competent
 vesting certificate; registration charges are not payable. -/
