@@ -10,6 +10,8 @@
 - [x] Add a CI guard for the root aggregator, all 16 domain-module import boundaries and the selected theorem-chain anchors.
 - [ ] Generate an exhaustive declaration-level dependency DAG, analyse premise/assumption dependencies and distinguish definitional restatements from substantive derivations.
 
+- [x] Reconcile the Second Amendment's section 159(3) continuity rule with a separate MunicipalCouncilContinuity model, preserving the exception for Councils dissolved following section 139 intervention; add a theorem and update the Chapter 7 clause audit.
+
 ## Suffix-bearing provision references
 
 - [x] Add a distinct section 230A heading and clause index in `PROVISION_VARIANTS.tsv`, with clause paths 1, 1.1, 1.2 and 2 mapped to the municipal-loan model. The legacy sequential 1–243 index now labels section 230 as provincial loans only.
