@@ -76,7 +76,7 @@ the superseded section 6 text and must not be used as current section 6 text.
 
 - Department of Justice, [Amendments to the Constitution](https://www.justice.gov.za/constitution/amendments.html)
 - Department of Justice, [Acts administered — constitutional amendment Acts and commencement date](https://www.justice.gov.za/legislation/acts/acts_full.html)
-- Parliament, [Constitution Twenty-Fourth Amendment Bill B13-2026](https://justice.gov.za/constitution/docs/B13-2026-Constitution_24th_AB_PM.pdf)
+- Official text, [Constitution Twenty-Fourth Amendment Bill B13-2026](https://justice.gov.za/constitution/docs/B13-2026-Constitution_24th_AB_PM.pdf)
 - Department of Justice, [Government Gazette Erratum Notice 324 of 2026](https://justice.gov.za/legislation/notices/2026/20260702-g54933-gon324-Constitution-18th-Amendment-Act-commencement.pdf)
 - South African Government, [Constitution amendments and Gazette documents](https://www.gov.za/documents/constitution-amendments)
 - South African Parliament, [Constitutional amendments](https://www.parliament.gov.za/constitutional-amendments)
