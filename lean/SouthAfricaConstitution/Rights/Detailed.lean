@@ -437,4 +437,28 @@ def EvidenceExclusionRule.mustExclude
   e.evidenceObtainedInViolationOfBillOfRights ∧
   e.admissionWouldRenderTrialUnfairOrBeDetrimentalToAdministrationOfJustice
 
+
+/-! ## Structural completeness checks for enumerated clauses -/
+
+theorem section12_integrity_has_three_guarantees :
+    section12IntegrityGuarantees.length = 3 := by rfl
+
+theorem section13_has_three_prohibitions :
+    section13Prohibitions.length = 3 := by rfl
+
+theorem section23_has_ten_labour_right_categories :
+    section23LabourRights.length = 10 := by rfl
+
+theorem section25_has_five_compensation_circumstances :
+    section25CompensationCircumstances.length = 5 := by rfl
+
+theorem section28_has_eleven_child_right_categories :
+    section28ChildRights.length = 11 := by rfl
+
+theorem section35_has_twelve_arrest_and_detention_categories :
+    section35ArrestAndDetentionRights.length = 12 := by rfl
+
+theorem section35_has_fifteen_fair_trial_categories :
+    section35FairTrialRights.length = 15 := by rfl
+
 end SouthAfricaConstitution.Rights.Detailed
