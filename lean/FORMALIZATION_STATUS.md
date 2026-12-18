@@ -40,7 +40,8 @@
 - [ ] Publish a complete interpretation register for contested terms and open-textured standards.
 - [x] Expand the Constitutional Court authority register to eight source-linked records, including Hyundai, Law Society and Glenister with pinpoint paragraphs; all remain explicitly INITIAL_REFERENCE_ONLY, not fully integrated. Full doctrinal extraction, treatment of contrary authority and model integration remain open.
 - [ ] Audit all axioms and imported dependencies.
-- [ ] Add negative consistency checks showing unsupported conclusions are not derivable.
+- [x] Add initial negative consistency proofs for section 36: no section 36(1) justification follows without a law of general application or when an enumerated consideration is omitted.
+- [ ] Extend negative consistency coverage across section 7(2), horizontal application, section 37 emergency powers, institutional competence and amendment procedures.
 - [x] Add source-corpus integrity check for all 33 English Markdown files in CI.
 - [ ] Add provision-reference resolution checks.
 - [x] Add a source-line clause register for all 243 section references and validate its source bounds and module mappings in CI; 24 Chapter 1, 239 Chapter 2, 22 Chapter 3, 320 Chapter 4, 97 Chapter 5, 288 Chapter 6, 103 Chapter 7, 124 Chapter 8, 84 Chapter 9, 63 Chapter 10, 72 Chapter 11, seven Chapter 12 and 112 Chapter 13 numbered records are PARTIAL, 24 Chapter 14 numbered records are MODELLED (all HISTORICAL_SOURCE_ONLY), and the other 121 remain UNASSESSED.
