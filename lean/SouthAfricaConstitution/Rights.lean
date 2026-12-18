@@ -137,12 +137,10 @@ structure HorizontalApplication where
 
 /--
 The model does not infer horizontal application merely from the existence of
-a right. The two section 8(2) considerations are recorded as premises to any
-later interpretation of applicability.
+a right. It records the contextual considerations and the applicability
+conclusion independently; section 8(2) does not make those considerations
+automatic sufficient conditions for applicability.
 -/
-def HorizontalApplication.justified (a : HorizontalApplication) : Prop :=
-  a.natureOfRightConsidered ∧ a.natureOfDutyConsidered → a.applicable
-
 /-- Section 36(1)'s enumerated considerations. -/
 inductive LimitationFactor where
   | natureOfRight
