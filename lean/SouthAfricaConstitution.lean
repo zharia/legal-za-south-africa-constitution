@@ -277,4 +277,66 @@ def LanguageBoardMandate.dischargeShown (m : LanguageBoardMandate) : Prop :=
   m.promotesAndEnsuresRespectForCommunityLanguages ∧
   m.promotesAndEnsuresRespectForReligiousLanguages
 
+
+/-! ## Preamble and detailed section 1 founding clauses -/
+
+inductive PreambleAcknowledgement where
+  | recognisesInjusticesOfPast
+  | honoursThoseWhoSufferedForJusticeAndFreedom
+  | respectsThoseWhoBuiltAndDevelopedCountry
+  | affirmsCountryBelongsToAllUnitedInDiversity
+  deriving DecidableEq, Repr
+
+def preambleAcknowledgements : List PreambleAcknowledgement :=
+  [ .recognisesInjusticesOfPast, .honoursThoseWhoSufferedForJusticeAndFreedom
+  , .respectsThoseWhoBuiltAndDevelopedCountry
+  , .affirmsCountryBelongsToAllUnitedInDiversity ]
+
+theorem preamble_has_four_acknowledgements :
+    preambleAcknowledgements.length = 4 := by rfl
+
+inductive PreamblePurpose where
+  | healPastDivisionsAndEstablishRightsBasedSociety
+  | establishDemocraticOpenAndEquallyProtectedSociety
+  | improveQualityOfLifeAndFreeHumanPotential
+  | buildUnitedDemocraticSovereignSouthAfrica
+  deriving DecidableEq, Repr
+
+def preamblePurposes : List PreamblePurpose :=
+  [ .healPastDivisionsAndEstablishRightsBasedSociety
+  , .establishDemocraticOpenAndEquallyProtectedSociety
+  , .improveQualityOfLifeAndFreeHumanPotential
+  , .buildUnitedDemocraticSovereignSouthAfrica ]
+
+theorem preamble_has_four_constitutional_purposes :
+    preamblePurposes.length = 4 := by rfl
+
+inductive Section1FoundingElement where
+  | humanDignity
+  | achievementOfEquality
+  | advancementOfHumanRightsAndFreedoms
+  | nonRacialism
+  | nonSexism
+  | supremacyOfConstitution
+  | ruleOfLaw
+  | universalAdultSuffrage
+  | nationalCommonVotersRoll
+  | regularElections
+  | multipartyDemocraticGovernment
+  | accountability
+  | responsiveness
+  | openness
+  deriving DecidableEq, Repr
+
+def section1FoundingElements : List Section1FoundingElement :=
+  [ .humanDignity, .achievementOfEquality
+  , .advancementOfHumanRightsAndFreedoms, .nonRacialism, .nonSexism
+  , .supremacyOfConstitution, .ruleOfLaw, .universalAdultSuffrage
+  , .nationalCommonVotersRoll, .regularElections
+  , .multipartyDemocraticGovernment, .accountability, .responsiveness
+  , .openness ]
+
+theorem section1_has_fourteen_enumerated_elements :
+    section1FoundingElements.length = 14 := by rfl
+
 end SouthAfricaConstitution
