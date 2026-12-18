@@ -123,7 +123,6 @@ def main() -> None:
         expected_status = audit["coverage_class"] if audit else "UNASSESSED"
         expected_currency = audit["legal_currency_status"] if audit else "NOT_A_CURRENT_LAW_AUDIT"
         expected_mapping = "SOURCE_SPAN_REVIEWED" if audit else ("UNNUMBERED_TEXT_UNASSESSED" if row["clause_path"] == "text" else "NUMBERED_CLAUSE_UNASSESSED")
-        if row["source_mapping_status"] != expected_mapping:
         clause_path = row["clause_path"]
         mapping_status = row["source_mapping_status"]
         if mapping_status != expected_mapping:
