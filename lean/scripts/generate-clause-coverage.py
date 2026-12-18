@@ -13,6 +13,7 @@ ROOT = Path("..")
 REGISTER = Path("CLAUSE_COVERAGE.tsv")
 INDEX = Path("PROVISION_COVERAGE.tsv")
 UNNUMBERED_REGISTER = Path("UNNUMBERED_TEXT_REGISTER.tsv")
+PROVISION_VARIANTS = Path("PROVISION_VARIANTS.tsv")
 CHAPTER1_AUDIT = Path("CHAPTER1_CLAUSE_AUDIT.tsv")
 CHAPTER2_AUDIT = Path("CHAPTER2_CLAUSE_AUDIT.tsv")
 CHAPTER3_AUDIT = Path("CHAPTER3_CLAUSE_AUDIT.tsv")
@@ -31,7 +32,7 @@ SOURCE_FILES = [f"en/{number:02d}.md" for number in range(1, 15)]
 HEADER = [
     "record_type", "section", "clause_path", "source_file", "line_start",
     "line_end", "lean_module", "source_mapping_status", "semantic_assessment",
-    "legal_currency_status", "notes",
+    "legal_currency_status", "notes", "provision_ref",
 ]
 COMMENTS = (
     "# Clause-level source register generated from the pinned English Markdown snapshot.\n"
@@ -58,7 +59,7 @@ def main() -> None:
         with audit_path.open(encoding="utf-8", newline="") as handle:
             audit_rows.extend(csv.DictReader(handle, delimiter="\t"))
     audit_by_span = {
-        (int(row["section"]), row["source_file"], int(row["source_line_start"]), int(row["source_line_end"])): row
+        (row.get("provision_ref", row["section"]), row["source_file"], int(row["source_line_start"]), int(row["source_line_end"])): row
         for row in audit_rows
     }
     if len(audit_rows) != 1579 or len(audit_by_span) != 1579:
@@ -66,6 +67,13 @@ def main() -> None:
 
     with UNNUMBERED_REGISTER.open(encoding="utf-8", newline="") as handle:
         unnumbered_rows = list(csv.DictReader(handle, delimiter="\t"))
+
+    with PROVISION_VARIANTS.open(encoding="utf-8", newline="") as handle:
+        variant_rows = list(csv.DictReader(handle, delimiter="\\t"))
+    variants_by_span = {
+        (row["source_file"], int(row["line_start"]), int(row["line_end"])): row
+        for row in variant_rows if row["record_type"] == "clause"
+    }
     unnumbered_by_span = {
         (row["source_file"], int(row["line_start"]), int(row["line_end"])): row
         for row in unnumbered_rows
@@ -121,7 +129,7 @@ def main() -> None:
                 "section", number, "", source, "", "", module,
                 "SOURCE_HEADING_MISSING_OR_DEFECTIVE", "UNASSESSED",
                 "NOT_A_CURRENT_LAW_AUDIT", provision.get("source_note", "") or
-                "No matching numbered Markdown heading",
+                "No matching numbered Markdown heading", str(number),
             ])
             continue
 
@@ -147,7 +155,7 @@ def main() -> None:
         rows.append([
             "section", number, "", source, start_index + 1, end_index, module,
             mapping_status, "UNASSESSED", "NOT_A_CURRENT_LAW_AUDIT",
-            f"{amendment_note}; {source_note}",
+            f"{amendment_note}; {source_note}", str(number),
         ])
 
         counters: dict[int, int] = {}
@@ -161,7 +169,7 @@ def main() -> None:
                 rows.append([
                     "clause", number, "text", source, plain_start, plain_end, module,
                     "UNNUMBERED_TEXT_UNASSESSED", "UNASSESSED",
-                    "NOT_A_CURRENT_LAW_AUDIT", clean(" ".join(plain_text))[:240],
+                    "NOT_A_CURRENT_LAW_AUDIT", clean(" ".join(plain_text))[:240], str(number),
                 ])
                 plain_start = None
                 plain_end = None
@@ -179,10 +187,14 @@ def main() -> None:
                 counters[depth] = ordinal
                 parents = [value for key, value in sorted(counters.items()) if key < depth]
                 clause_path = ".".join(map(str, [*parents, ordinal]))
+                variant = variants_by_span.get((source, line_number, line_number))
+                provision_ref = variant["provision_ref"] if variant else str(number)
+                if variant:
+                    clause_path = variant["clause_path"]
                 rows.append([
                     "clause", number, clause_path, source, line_number, line_number,
                     module, "NUMBERED_CLAUSE_UNASSESSED", "UNASSESSED",
-                    "NOT_A_CURRENT_LAW_AUDIT", clean(match.group(3))[:240],
+                    "NOT_A_CURRENT_LAW_AUDIT", clean(match.group(3))[:240], provision_ref,
                 ])
             elif (
                 line.strip()
@@ -200,17 +212,18 @@ def main() -> None:
                 flush_plain()
         flush_plain()
 
-    audited_spans: set[tuple[int, str, int, int]] = set()
+    audited_spans: set[tuple[str, str, int, int]] = set()
     classified_unnumbered_spans: set[tuple[str, int, int]] = set()
     for row in rows:
         if row[0] != "clause":
             continue
-        key = (int(row[1]), str(row[3]), int(row[4]), int(row[5]))
+        key = (str(row[11]), str(row[3]), int(row[4]), int(row[5]))
         audit = audit_by_span.get(key)
         if audit is not None:
             row[7] = "SOURCE_SPAN_REVIEWED"
             row[8] = audit["coverage_class"]
             row[9] = audit["legal_currency_status"]
+            row[2] = audit["clause_path"]
             audited_spans.add(key)
         elif row[2] == "text":
             source_key = (str(row[3]), int(row[4]), int(row[5]))
