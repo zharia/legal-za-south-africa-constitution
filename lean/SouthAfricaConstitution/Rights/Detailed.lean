@@ -233,6 +233,7 @@ structure LandReformObligation where
   dispossessionAfter19June1913DueToPastRacialDiscrimination : Prop
   restitutionOrEquitableRedressProvidedAsLegislationProvides : Prop
   reformMeasureDepartsFromSection25 : Prop
+  reformMeasureForLandWaterOrRelatedReformToRedressPastRacialDiscrimination : Prop
   section36CompliantWhereDepartureOccurs : Prop
   /-- Section 25(9) is a distinct legislative duty; it is not a universal
   precondition to the operation of the section 25(5)–(8) obligations. -/
@@ -244,7 +245,9 @@ def LandReformObligation.compliant (r : LandReformObligation) : Prop :=
     r.tenureOrComparableRedressProvidedAsLegislationProvides) ∧
   (r.dispossessionAfter19June1913DueToPastRacialDiscrimination →
     r.restitutionOrEquitableRedressProvidedAsLegislationProvides) ∧
-  (r.reformMeasureDepartsFromSection25 → r.section36CompliantWhereDepartureOccurs)
+  (r.reformMeasureDepartsFromSection25 →
+    r.reformMeasureForLandWaterOrRelatedReformToRedressPastRacialDiscrimination ∧
+    r.section36CompliantWhereDepartureOccurs)
 
 /-- Section 25(9): Parliament's enactment duty is tracked independently from
 the case-specific tenure, restitution and land-access compliance assessment. -/
@@ -530,6 +533,7 @@ inductive FairTrialRight where
   | chooseAndBeRepresentedByLegalPractitioner
   | stateFundedPractitionerWhenSubstantialInjusticeOtherwise
   | presumedInnocentAndMayRemainSilent
+  | notRequiredToTestifyDuringProceedings
   | adduceAndChallengeEvidence
   | noCompelledSelfIncrimination
   | trialInUnderstoodLanguageOrInterpretation
@@ -544,7 +548,8 @@ def section35FairTrialRights : List FairTrialRight :=
   , .publicTrialBeforeOrdinaryCourt, .trialWithoutUnreasonableDelay
   , .presentAtTrial, .chooseAndBeRepresentedByLegalPractitioner
   , .stateFundedPractitionerWhenSubstantialInjusticeOtherwise
-  , .presumedInnocentAndMayRemainSilent, .adduceAndChallengeEvidence
+  , .presumedInnocentAndMayRemainSilent, .notRequiredToTestifyDuringProceedings
+  , .adduceAndChallengeEvidence
   , .noCompelledSelfIncrimination, .trialInUnderstoodLanguageOrInterpretation
   , .noRetroactiveCriminalOffence, .noDoubleJeopardy
   , .leastSevereApplicablePunishment, .appealOrReviewByHigherCourt ]
@@ -850,7 +855,7 @@ theorem section28_has_eleven_child_right_categories :
 theorem section35_has_twelve_arrest_and_detention_categories :
     section35ArrestAndDetentionRights.length = 12 := by rfl
 
-theorem section35_has_fifteen_fair_trial_categories :
-    section35FairTrialRights.length = 15 := by rfl
+theorem section35_has_sixteen_fair_trial_categories :
+    section35FairTrialRights.length = 16 := by rfl
 
 end SouthAfricaConstitution.Rights.Detailed
