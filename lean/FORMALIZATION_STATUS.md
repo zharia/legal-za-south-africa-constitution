@@ -1,5 +1,7 @@
 # Formalisation status and audit checklist
 
+- [x] Formalise the distinct section 7(2) discharge criteria for respect, protect, promote and fulfil; require evidence for an applicable duty to entail its own duty-specific criterion. This is a structural proof obligation, not a completed assessment of the 108 right/duty contexts or State compliance.
+
 - [x] Refine section 9(3)–(4) discrimination prohibitions: require both an actual discrimination event and unfairness; make the actor determine whether the constitutional prohibition is section 9(3) (State) or section 9(4) (any person); prove neither limb alone establishes a prohibition. Section 9(5)'s listed-ground fairness presumption remains a distinct typed assessment.
 
 - [x] Formalise bounded section 8 horizontal application: section 8(2) limits private duties to the identified extent of applicability; section 8(3)(b) rejects common-law limitation without section 36 compliance; section 8(4) requires compatibility with both the nature of the right and the juristic person. Negative theorems guard each constraint. Applicability and compatibility remain contextual legal conclusions.
