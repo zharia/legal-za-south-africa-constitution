@@ -7,6 +7,7 @@
 - [x] Establish a Lean 4 / Lake project.
 - [ ] Pin the exact source commit used for each formalisation release.
 - [ ] Compare the English corpus against the authoritative amended Constitution.
+- [x] Identify and record the stale section 6 language provisions superseded by the Eighteenth Amendment (effective 26 June 2026).
 - [ ] Record all textual discrepancies, omitted provisions and amendment history.
 - [ ] Establish a legally reviewed canonical text baseline.
 
@@ -24,6 +25,7 @@
 ## Constitutional model — outstanding
 
 - [ ] Chapter 1: founding provisions, citizenship, languages and national symbols.
+- [x] Model the twelve official languages under section 6(1), as amended in 2023 and brought into force in 2026.
 - [ ] Chapter 2: Bill of Rights, right-holders, duty-bearers and application.
 - [ ] Section 36: general limitations analysis, with proportionality criteria represented explicitly.
 - [ ] Sections 37–39: states of emergency, enforcement and interpretation.
@@ -58,6 +60,7 @@
 ## Current status
 
 The project is at its initial scaffolding milestone. Section 1's founding-value
-structure and a minimal section 2 validity consequence have been written.
+structure, the twelve official languages under the amended section 6(1), and a
+minimal section 2 validity consequence have been written.
 No claim is made that the initial module has yet been compiled or that any
 chapter has been comprehensively formalised.
