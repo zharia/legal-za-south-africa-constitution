@@ -552,17 +552,16 @@ def DiscriminationClaim.prohibitionSection (d : DiscriminationClaim) : Nat :=
   | .state => 9
   | .nonStatePerson => 9
 
-/-- The listed-ground presumption applies only where discrimination on a
-listed ground is established; fairness is then the rebuttal issue. -/
-def ListedGroundDiscrimination.unfairnessPresumed
+/-- Section 9(5): listed-ground discrimination is presumed unfair unless
+fairness is established. -/
+structure ListedGroundDiscrimination where
+  ground : EqualityGround
+  discriminationOccurred : Prop
+  fairnessEstablished : Prop
+
+def ListedGroundDiscrimination.presumedUnfair
     (d : ListedGroundDiscrimination) : Prop :=
   d.discriminationOccurred ∧ ¬ d.fairnessEstablished
-
-/-- The presumption cannot arise without proof of discrimination. -/
-theorem listed_ground_presumption_requires_discrimination
-    (d : ListedGroundDiscrimination)
-    (h : d.unfairnessPresumed) : d.discriminationOccurred :=
-  h.1
 
 /-- Section 9(4) separately requires national legislation to prevent or
 prohibit unfair discrimination. -/
@@ -717,10 +716,5 @@ def JuristicPersonEntitlement.withinSection8
     (e : JuristicPersonEntitlement) : Prop :=
   (e.natureOfRight ∧ e.natureOfJuristicPerson) → e.entitlementExtent
 
-/-- Explicit record of the two contextual considerations required
-by section 8(2); this is an input record, not a decision procedure. -/
-def HorizontalApplication.contextualConsiderations
-    (a : HorizontalApplication) : Prop :=
-  a.natureOfRightConsidered ∧ a.natureOfDutyConsidered
 
 end SouthAfricaConstitution.Rights
