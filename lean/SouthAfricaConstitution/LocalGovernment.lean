@@ -255,12 +255,21 @@ def MunicipalEstablishmentFramework.valid
 legislative assignments and incidental powers. -/
 structure MunicipalCompetence where
   basis : MunicipalCompetenceBasis
-  administersAssignedMatter : Prop
+  withinSchedule4PartB : Prop
+  withinSchedule5PartB : Prop
+  assignedByNationalLegislation : Prop
+  assignedByProvincialLegislation : Prop
+  administersCompetentMatter : Prop
   makesBylawForEffectiveAdministration : Prop
   exercisesReasonablyNecessaryOrIncidentalPower : Prop
 
 def MunicipalCompetence.valid (c : MunicipalCompetence) : Prop :=
-  c.administersAssignedMatter ∧ c.makesBylawForEffectiveAdministration ∧
+  (match c.basis with
+   | .schedule4PartB => c.withinSchedule4PartB
+   | .schedule5PartB => c.withinSchedule5PartB
+   | .assignedByNationalLegislation => c.assignedByNationalLegislation
+   | .assignedByProvincialLegislation => c.assignedByProvincialLegislation) ∧
+  c.administersCompetentMatter ∧ c.makesBylawForEffectiveAdministration ∧
   c.exercisesReasonablyNecessaryOrIncidentalPower
 
 /-- Section 157: elected members use a generally proportional electoral
