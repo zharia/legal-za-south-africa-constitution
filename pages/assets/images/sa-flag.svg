@@ -1,11 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="title desc">
-<title id="title">Flag of South Africa</title>
-<desc id="desc">The South African national flag, with a green Y, black triangle, gold border, and red, blue and white fields.</desc>
-<path fill="#de3831" d="M0 0h900v300H0z"/>
-<path fill="#fff" d="M0 280h900v40H0z"/>
-<path fill="#002395" d="M0 300h900v300H0z"/>
-<path fill="#fff" d="M0 0 360 280h540v40H360L0 600v-60l280-240L0 60z"/>
-<path fill="#007a4d" d="M0 50 300 280h600v40H300L0 550z"/>
-<path fill="#ffb612" d="M0 0 360 300 0 600z"/>
-<path fill="#000" d="M0 38 305 300 0 562z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 90 60" role="img" aria-labelledby="flag-title flag-description">
+  <title id="flag-title">Flag of the Republic of South Africa</title>
+  <desc id="flag-description">The official South African national flag: a black triangle at the hoist, edged in gold; a green Y-shaped band edged in white; chilli-red upper and blue lower fields.</desc>
+  <defs>
+    <clipPath id="flag-hoist-triangle">
+      <path d="M0 0 45 30 0 60Z"/>
+    </clipPath>
+    <clipPath id="flag-canvas">
+      <path d="M0 0H90V60H0Z"/>
+    </clipPath>
+  </defs>
+  <path fill="#E03C31" d="M0 0H90V30H45Z"/>
+  <path fill="#001489" d="M0 60H90V30H45Z"/>
+  <g clip-path="url(#flag-canvas)" fill="none">
+    <path stroke="#FFFFFF" stroke-width="20" d="M90 30H45L0 0V60L45 30"/>
+    <path fill="#000000" stroke="#FFB81C" stroke-width="20" clip-path="url(#flag-hoist-triangle)" d="M0 0 45 30 0 60"/>
+    <path stroke="#007749" stroke-width="12" d="M0 0 45 30H90M0 60 45 30"/>
+  </g>
 </svg>
