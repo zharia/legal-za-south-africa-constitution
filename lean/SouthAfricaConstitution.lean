@@ -151,6 +151,20 @@ theorem inconsistent_law_is_invalid (law : Law)
     ¬ constitutionallyValid law := by
   exact h
 
+/-- Section 2 applies the same invalidity consequence to conduct as to law. -/
+structure ConstitutionalConduct where
+  description : String
+  consistentWithConstitution : Prop
+
+def constitutionallyValidConduct (conduct : ConstitutionalConduct) : Prop :=
+  conduct.consistentWithConstitution
+
+theorem inconsistent_conduct_is_invalid
+    (conduct : ConstitutionalConduct)
+    (h : ¬ conduct.consistentWithConstitution) :
+    ¬ constitutionallyValidConduct conduct := by
+  exact h
+
 /-
 The theorem above is a minimal formal rendering of the validity consequence
 expressed in section 2. It does not decide whether any real-world law or
