@@ -24,6 +24,7 @@ bash scripts/check-source-baseline.sh
 bash scripts/check-provision-index.sh
 python3 scripts/check-provision-variants.py
 python3 scripts/check-section7-matrix.py
+python3 scripts/check-section7-framework.py
 python3 scripts/check-case-law-register.py
 python3 scripts/check-clause-review-log.py
 python3 scripts/check-amendment-register.py
