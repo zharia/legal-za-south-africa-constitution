@@ -409,4 +409,84 @@ def section37ProtectedExtents : List NonDerogableExtent :=
   , .section35Subsection3ParagraphsAThroughOExceptD, .section35Subsection4
   , .section35Subsection5UnfairTrialEvidenceExclusion
   ]
+
+/-! ## Sections 37(6)–(8): emergency detention safeguards -/
+
+/-- Procedural safeguards applicable to detention without trial resulting
+from an emergency derogation under section 37(6). -/
+structure EmergencyDetentionSafeguards where
+  adultFamilyMemberOrFriendContactedAsSoonAsReasonablyPossible : Prop
+  gazetteNoticePublishedWithinDays : Nat
+  detaineeNameAndPlacePublished : Prop
+  emergencyMeasureIdentifiedInNotice : Prop
+  detaineeMayChooseMedicalPractitioner : Prop
+  medicalVisitsAllowedAtReasonableTimes : Prop
+  detaineeMayChooseLegalRepresentative : Prop
+  legalVisitsAllowedAtReasonableTimes : Prop
+  initialCourtReviewWithinDays : Nat
+  courtReleasesUnlessContinuedDetentionNecessary : Prop
+  detaineeMayAppearPersonally : Prop
+  detaineeMayBeRepresentedAtReview : Prop
+  detaineeMayMakeRepresentations : Prop
+  writtenReasonsPresentedByState : Prop
+  writtenReasonsProvidedAtLeastDaysBeforeReview : Nat
+
+def EmergencyDetentionSafeguards.valid
+    (s : EmergencyDetentionSafeguards) : Prop :=
+  s.adultFamilyMemberOrFriendContactedAsSoonAsReasonablyPossible ∧
+  s.gazetteNoticePublishedWithinDays ≤ 5 ∧
+  s.detaineeNameAndPlacePublished ∧
+  s.emergencyMeasureIdentifiedInNotice ∧
+  s.detaineeMayChooseMedicalPractitioner ∧
+  s.medicalVisitsAllowedAtReasonableTimes ∧
+  s.detaineeMayChooseLegalRepresentative ∧
+  s.legalVisitsAllowedAtReasonableTimes ∧
+  s.initialCourtReviewWithinDays ≤ 10 ∧
+  s.courtReleasesUnlessContinuedDetentionNecessary ∧
+  s.detaineeMayAppearPersonally ∧
+  s.detaineeMayBeRepresentedAtReview ∧
+  s.detaineeMayMakeRepresentations ∧
+  s.writtenReasonsPresentedByState ∧
+  s.writtenReasonsProvidedAtLeastDaysBeforeReview ≥ 2
+
+/-- A further review may be sought once ten days have elapsed since the
+previous review; release remains mandatory unless continued detention is
+still necessary to restore peace and order. -/
+structure RepeatedEmergencyDetentionReview where
+  daysSincePreviousReview : Nat
+  courtReleasesUnlessStillNecessary : Prop
+  detaineeMayAppearAndMakeRepresentations : Prop
+  stateProvidesWrittenReasons : Prop
+
+def RepeatedEmergencyDetentionReview.valid
+    (r : RepeatedEmergencyDetentionReview) : Prop :=
+  r.daysSincePreviousReview ≥ 10 ∧
+  r.courtReleasesUnlessStillNecessary ∧
+  r.detaineeMayAppearAndMakeRepresentations ∧
+  r.stateProvidesWrittenReasons
+
+/-- Section 37(7): release bars re-detention on the same grounds unless a
+court is first shown good cause. -/
+structure EmergencyRedetention where
+  releasedByCourt : Prop
+  sameGrounds : Prop
+  priorCourtFindingOfGoodCause : Prop
+
+def EmergencyRedetention.permitted (r : EmergencyRedetention) : Prop :=
+  r.releasedByCourt ∧ r.sameGrounds → r.priorCourtFindingOfGoodCause
+
+/-- Section 37(8) substitutes applicable international humanitarian-law
+standards for the section 37(6) and (7) safeguards only for a non-citizen
+detained as a consequence of an international armed conflict. -/
+structure InternationalConflictDetention where
+  isNotSouthAfricanCitizen : Prop
+  detainedInConsequenceOfInternationalArmedConflict : Prop
+  compliesWithApplicableInternationalHumanitarianLaw : Prop
+
+def InternationalConflictDetention.exceptionApplies
+    (d : InternationalConflictDetention) : Prop :=
+  d.isNotSouthAfricanCitizen ∧
+  d.detainedInConsequenceOfInternationalArmedConflict ∧
+  d.compliesWithApplicableInternationalHumanitarianLaw
+
 end SouthAfricaConstitution.Rights
