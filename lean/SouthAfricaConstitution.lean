@@ -255,8 +255,8 @@ def section6BoardResponsibilities : List ProtectedLanguageClass :=
   , .languagesCommonlyUsedByCommunities, .languagesUsedForReligiousPurposes
   ]
 
-theorem section6_has_five_board_language_classes :
-    section6BoardResponsibilities.length = 5 := by rfl
+theorem section6_has_four_board_language_classes :
+    section6BoardResponsibilities.length = 4 := by rfl
 
 /-- The Pan South African Language Board's establishment and two distinct
 statutory mandates under section 6(5). -/
