@@ -569,8 +569,8 @@ def LegislativeConflict.necessityDisputeProperlyConsidered
   c.courtMustResolveNecessityDispute →
     c.courtGivesDueRegardToNCOPDecision
 
-def LegislativeConflict.provincialLawPrevailsIfNoGround
-    (groundApplies : Prop) : Prop := ¬ groundApplies
+def LegislativeConflict.provincialLawPrevails
+    (c : LegislativeConflict) : Prop := ¬ c.nationalLawPrevails
 
 /-- Sections 148–150: residual conflict priority, temporary inoperability
 rather than invalidity, and the preference for conflict-avoiding readings. -/
@@ -587,6 +587,55 @@ def ConflictResolutionPrinciples.compliant
   p.nonPrevailingLawInoperativeOnlyWhileConflictRemains ∧
   p.courtPrefersReasonableConflictAvoidingInterpretation
 
+
+
+/-- Section 147: separate priority rules for conflicts with provincial
+constitutions and for Schedule 5 matters affected by section 44(2). -/
+structure OtherNationalProvincialConflict where
+  conflictWithProvincialConstitution : Prop
+  constitutionSpecificallyRequiresOrEnvisagesNationalLegislation : Prop
+  nationalInterventionUnderSection44_2 : Prop
+  matterWithinSchedule4 : Prop
+  matterWithinSchedule5 : Prop
+  section146ConditionsSatisfied : Prop
+  nationalLegislationPrevailsOverConstitution : Prop
+  section146AppliedToProvincialConstitutionConflict : Prop
+  section44_2NationalLawPrevailsOverSchedule5ProvincialLaw : Prop
+
+def OtherNationalProvincialConflict.valid
+    (c : OtherNationalProvincialConflict) : Prop :=
+  (c.conflictWithProvincialConstitution ∧
+    c.constitutionSpecificallyRequiresOrEnvisagesNationalLegislation →
+    c.nationalLegislationPrevailsOverConstitution) ∧
+  (c.conflictWithProvincialConstitution ∧
+    c.nationalInterventionUnderSection44_2 →
+    c.nationalLegislationPrevailsOverConstitution) ∧
+  (c.conflictWithProvincialConstitution ∧ c.matterWithinSchedule4 →
+    c.section146AppliedToProvincialConstitutionConflict) ∧
+  (c.matterWithinSchedule5 ∧ c.nationalInterventionUnderSection44_2 →
+    c.section44_2NationalLawPrevailsOverSchedule5ProvincialLaw)
+
+/-- Sections 148–150: unresolved conflict, temporary inoperability and
+conflict-avoiding interpretation are conditional judicial rules. -/
+structure ConflictResolutionPrinciples where
+  disputeCannotBeResolvedByCourt : Prop
+  nationalLawPrevailsWhenUnresolved : Prop
+  otherLegislationInvalidated : Prop
+  conflictRemains : Prop
+  otherLegislationInoperative : Prop
+  reasonableConflictAvoidingInterpretationAvailable : Prop
+  courtChoosesConflictAvoidingInterpretation : Prop
+
+def ConflictResolutionPrinciples.compliant
+    (p : ConflictResolutionPrinciples) : Prop :=
+  (p.disputeCannotBeResolvedByCourt →
+    p.nationalLawPrevailsWhenUnresolved) ∧
+  (p.nationalLawPrevailsWhenUnresolved →
+    ¬ p.otherLegislationInvalidated) ∧
+  (p.otherLegislationInoperative →
+    p.conflictRemains ∧ p.nationalLawPrevailsWhenUnresolved) ∧
+  (p.reasonableConflictAvoidingInterpretationAvailable →
+    p.courtChoosesConflictAvoidingInterpretation)
 
 /-! ## Provincial legislature procedure and safeguards (sections 106–124) -/
 
