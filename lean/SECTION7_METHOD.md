@@ -93,6 +93,11 @@ socio-economic rights adjudication.
 
 ## Binding authorities to integrate
 
+The initial authority inventory is recorded in `CASE_LAW_REGISTER.tsv` and
+validated by `scripts/check-case-law-register.py`. Every entry is deliberately
+marked `INITIAL_REFERENCE_ONLY`; this is an indexed starting point, not a
+completed case-law integration.
+
 - `Sonke Gender Justice NPC v President of the Republic of South Africa and
   Others` [2020] ZACC 26, paras 40–41 (nature of the four section 7(2)
   duties; positive and negative character; right-specific starting point).
