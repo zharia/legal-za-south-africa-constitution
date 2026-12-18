@@ -78,9 +78,10 @@ structure CitizenshipNonDeprivation where
 def CitizenshipNonDeprivation.compliant (r : CitizenshipNonDeprivation) : Prop :=
   r.personIsCitizen → r.citizenshipNotDeprived
 
-/-- Section 21 distinguishes everyone’s movement/exit rights from citizens’
-entry, residence and passport rights. -/
+/-- Section 21 distinguishes everyone's movement/exit rights from the
+entry, residence and passport rights held specifically by citizens. -/
 structure MovementAndResidenceRight where
+  claimantIsCitizen : Prop
   everyoneHasFreedomOfMovement : Prop
   everyoneMayLeaveRepublic : Prop
   citizenMayEnterRepublic : Prop
@@ -90,8 +91,24 @@ structure MovementAndResidenceRight where
 
 def MovementAndResidenceRight.guaranteed (r : MovementAndResidenceRight) : Prop :=
   r.everyoneHasFreedomOfMovement ∧ r.everyoneMayLeaveRepublic ∧
-  r.citizenMayEnterRepublic ∧ r.citizenMayRemainInRepublic ∧
-  r.citizenMayResideAnywhereInRepublic ∧ r.citizenHasRightToPassport
+  (r.claimantIsCitizen →
+    r.citizenMayEnterRepublic ∧ r.citizenMayRemainInRepublic ∧
+    r.citizenMayResideAnywhereInRepublic ∧ r.citizenHasRightToPassport)
+
+theorem citizenMovementRightsApplyToCitizen
+    (r : MovementAndResidenceRight)
+    (h : r.guaranteed)
+    (hCitizen : r.claimantIsCitizen) :
+    r.citizenMayEnterRepublic ∧ r.citizenMayRemainInRepublic ∧
+      r.citizenMayResideAnywhereInRepublic ∧ r.citizenHasRightToPassport :=
+  h.2.2 hCitizen
+
+theorem nonCitizenMovementRightsNeedNoCitizenEntitlements
+    (r : MovementAndResidenceRight)
+    (h : r.guaranteed)
+    (hNonCitizen : ¬ r.claimantIsCitizen) :
+    r.everyoneHasFreedomOfMovement ∧ r.everyoneMayLeaveRepublic :=
+  ⟨h.1, h.2.1⟩
 
 /-- Section 22: citizen choice of trade, occupation or profession; practice
 may be regulated by law. -/
@@ -213,20 +230,44 @@ def LandReformObligation.compliant (r : LandReformObligation) : Prop :=
     r.restitutionOrEquitableRedressProvidedAsLegislationProvides) ∧
   (r.reformMeasureDepartsFromSection25 → r.section36CompliantWhereDepartureOccurs)
 
-/-- Section 26: progressive realisation and eviction protections. -/
+/-- Section 26: access and progressive-realisation duties are distinct
+from the procedural protections triggered by an eviction or demolition. -/
 structure HousingRight where
   accessToAdequateHousing : Prop
   reasonableMeasuresWithinAvailableResources : Prop
   progressiveRealisation : Prop
+  evictionOrDemolitionOccurs : Prop
   evictionOrDemolitionOnlyByCourtOrder : Prop
   allRelevantCircumstancesConsideredBeforeOrder : Prop
   noLegislationPermittingArbitraryEvictions : Prop
 
 def HousingRight.guaranteed (r : HousingRight) : Prop :=
   r.accessToAdequateHousing ∧ r.reasonableMeasuresWithinAvailableResources ∧
-  r.progressiveRealisation ∧ r.evictionOrDemolitionOnlyByCourtOrder ∧
-  r.allRelevantCircumstancesConsideredBeforeOrder ∧
+  r.progressiveRealisation ∧
+  (r.evictionOrDemolitionOccurs →
+    r.evictionOrDemolitionOnlyByCourtOrder ∧
+    r.allRelevantCircumstancesConsideredBeforeOrder) ∧
   r.noLegislationPermittingArbitraryEvictions
+
+theorem housingEvictionRequiresCourtOrderAndCircumstances
+    (r : HousingRight)
+    (h : r.guaranteed)
+    (hEviction : r.evictionOrDemolitionOccurs) :
+    r.evictionOrDemolitionOnlyByCourtOrder ∧
+      r.allRelevantCircumstancesConsideredBeforeOrder :=
+  h.2.2.2.1 hEviction
+
+theorem housingProtectionWithoutEvictionDoesNotDemandCourtOrder
+    (r : HousingRight)
+    (hAccess : r.accessToAdequateHousing)
+    (hMeasures : r.reasonableMeasuresWithinAvailableResources)
+    (hProgress : r.progressiveRealisation)
+    (hNoEviction : ¬ r.evictionOrDemolitionOccurs)
+    (hNoArbitraryLaw : r.noLegislationPermittingArbitraryEvictions) :
+    r.guaranteed := by
+  refine ⟨hAccess, hMeasures, hProgress, ?_, hNoArbitraryLaw⟩
+  intro hEviction
+  exact False.elim (hNoEviction hEviction)
 
 /-- Section 27: health, food, water, social security and emergency treatment. -/
 inductive SocialRight where
