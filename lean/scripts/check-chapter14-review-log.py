@@ -29,7 +29,7 @@ def main() -> None:
     source_lines = SOURCE.read_text(encoding="utf-8").splitlines()
     lean_text = LEAN.read_text(encoding="utf-8")
     with LOG.open(encoding="utf-8", newline="") as stream:
-        reader = csv.DictReader(stream, delimiter="\\t")
+        reader = csv.DictReader(stream, delimiter="\t")
         if set(reader.fieldnames or []) != FIELDS:
             fail("header fields do not match the required schema")
         rows = list(reader)
