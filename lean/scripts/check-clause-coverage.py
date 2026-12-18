@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path("..")
 REGISTER = Path("CLAUSE_COVERAGE.tsv")
 INDEX = Path("PROVISION_COVERAGE.tsv")
+UNNUMBERED_REGISTER = Path("UNNUMBERED_TEXT_REGISTER.tsv")
 CHAPTER1_AUDIT = Path("CHAPTER1_CLAUSE_AUDIT.tsv")
 CHAPTER2_AUDIT = Path("CHAPTER2_CLAUSE_AUDIT.tsv")
 CHAPTER3_AUDIT = Path("CHAPTER3_CLAUSE_AUDIT.tsv")
@@ -51,6 +52,15 @@ def main() -> None:
 
     with INDEX.open(encoding="utf-8", newline="") as handle:
         index_rows = list(csv.DictReader(handle, delimiter="\t"))
+
+    with UNNUMBERED_REGISTER.open(encoding="utf-8", newline="") as handle:
+        unnumbered_rows = list(csv.DictReader(handle, delimiter="\\t"))
+    unnumbered_by_span = {
+        (row["source_file"], row["line_start"], row["line_end"]): row
+        for row in unnumbered_rows
+    }
+    if len(unnumbered_by_span) != 121:
+        fail("unnumbered source register must contain 121 unique source spans")
     expected = {int(row["section"]): row for row in index_rows}
     sections = [row for row in rows if row["record_type"] == "section"]
     clauses = [row for row in rows if row["record_type"] == "clause"]
@@ -129,6 +139,7 @@ def main() -> None:
         fail("Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 7, Chapter 8, Chapter 9, Chapter 10, Chapter 11, Chapter 12, Chapter 13 and Chapter 14 audits must contain 1579 unique numbered-clause source spans")
 
     matched_audit: set[tuple[int, str, str, str]] = set()
+    matched_unnumbered: set[tuple[str, str, str]] = set()
     for row in clauses:
         number = int(row["section"])
         if number not in expected:
@@ -137,8 +148,18 @@ def main() -> None:
         audit = audit_by_span.get(key)
         expected_status = audit["coverage_class"] if audit else "UNASSESSED"
         expected_currency = audit["legal_currency_status"] if audit else "NOT_A_CURRENT_LAW_AUDIT"
-        expected_mapping = "SOURCE_SPAN_REVIEWED" if audit else ("UNNUMBERED_TEXT_UNASSESSED" if row["clause_path"] == "text" else "NUMBERED_CLAUSE_UNASSESSED")
         clause_path = row["clause_path"]
+        unnumbered_key = (row["source_file"], row["line_start"], row["line_end"])
+        unnumbered = unnumbered_by_span.get(unnumbered_key) if clause_path == "text" else None
+        if not audit and clause_path == "text":
+            if unnumbered is None:
+                fail(f"unnumbered source span lacks classification: {unnumbered_key}")
+            matched_unnumbered.add(unnumbered_key)
+        expected_mapping = (
+            "SOURCE_SPAN_REVIEWED" if audit
+            else unnumbered["review_status"] if clause_path == "text" and unnumbered
+            else "NUMBERED_CLAUSE_UNASSESSED"
+        )
         mapping_status = row["source_mapping_status"]
         if mapping_status != expected_mapping:
             fail(f"section {number} clause {clause_path} has source-mapping status {mapping_status}; expected {expected_mapping}")
@@ -152,6 +173,8 @@ def main() -> None:
 
     if matched_audit != set(audit_by_span):
         fail("Chapter clause audits do not match the generated source register")
+    if matched_unnumbered != set(unnumbered_by_span):
+        fail("Unnumbered-source classifications do not match the generated clause register")
 
     if defective_headings != 6:
         fail(f"expected six explicitly recorded missing/defective headings, found {defective_headings}")
