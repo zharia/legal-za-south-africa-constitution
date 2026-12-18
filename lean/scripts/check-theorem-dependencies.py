@@ -12,10 +12,6 @@ EXPECTED = {
     "SouthAfricaConstitution/Parliament.lean": ["import Lean"],
     "SouthAfricaConstitution/Provinces.lean": ["import Lean"],
     "SouthAfricaConstitution/LocalGovernment.lean": ["import Lean"],
-    "SouthAfricaConstitution/Schedules.lean": [
-        "schedule1_flag_valid_requires_rectangularity",
-        "schedule1_flag_valid_requires_hoist_corner_y_start",
-    ],
     "SouthAfricaConstitution/Judiciary.lean": ["import Lean"],
     "SouthAfricaConstitution/Chapter9.lean": ["import Lean"],
     "SouthAfricaConstitution/PublicAdministration.lean": ["import Lean"],
@@ -45,6 +41,10 @@ ROOT_IMPORTS = [
     "import SouthAfricaConstitution.Interpretation",
 ]
 CHAIN_ANCHORS = {
+    "SouthAfricaConstitution/Schedules.lean": [
+        "schedule1_flag_valid_requires_rectangularity",
+        "schedule1_flag_valid_requires_hoist_corner_y_start",
+    ],
     "SouthAfricaConstitution/Rights.lean": [
         "completeSection7MatrixHasExactly108UniqueAssessments",
         "section7_no_compliance_if_applicable_duty_undischarged",
@@ -56,8 +56,6 @@ CHAIN_ANCHORS = {
     "SouthAfricaConstitution/Rights/Detailed.lean": [
         "section30_language_claim_does_not_require_cultural_participation",
         "section30_cultural_claim_does_not_require_language_use",
-        "schedule1_flag_valid_requires_rectangularity",
-        "schedule1_flag_valid_requires_hoist_corner_y_start",
     ],
     "SouthAfricaConstitution/Parliament.lean": [
         "section82_requires_constitutional_court_custody",
