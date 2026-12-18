@@ -32,6 +32,7 @@ against authoritative law currently in force.
 - `SouthAfricaConstitution/GeneralProvisions.lean`: Chapter 14 international law and general provisions.
 - `SouthAfricaConstitution/Schedules.lean`: active schedule index and exhaustive Schedule 4/5 functional-area lists.
 - `FORMALIZATION_STATUS.md`: live coverage and audit checklist.
+- `CHAPTER14_REVIEW_LOG.tsv`: source-to-model review ledger for sections 231–243.
 - `SOURCE_BASELINE.md`: source provenance and discrepancy register.
 - `Sources/`, `Model/`, `Proofs/`: planned modules for provision text, semantics and theorems.
 
@@ -56,6 +57,7 @@ accounted for, not five independent merits hurdles.
 - [Formalisation progress and outstanding-work tracker](PROGRESS.md)\n- [Section-level source and model coverage index](PROVISION_COVERAGE.md)\n- [Machine-readable section index](PROVISION_COVERAGE.tsv)\n- [Constitutional amendment register](AMENDMENT_REGISTER.md)\n- [Interpretation register](INTERPRETATION_REGISTER.md)
 - [Build, proof trust and reproducibility](BUILD_AND_TRUST.md)
 - [Clause coverage and review status](COVERAGE_REPORT.md)
+- [Chapter 14 targeted review ledger](CHAPTER14_REVIEW_LOG.tsv)
 - [Pinned English source manifest](SOURCE_MANIFEST.tsv)
 - [Source baseline and known discrepancies](SOURCE_BASELINE.md)
 
