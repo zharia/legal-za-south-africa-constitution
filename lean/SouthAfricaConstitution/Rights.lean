@@ -305,6 +305,26 @@ def LimitationAssessment.permitted (a : LimitationAssessment) : Prop :=
   (∀ factor, factor ∈ section36Factors → factor ∈ a.factorsTakenIntoAccount) ∧
   a.allRelevantFactorsConsidered
 
+/-- Negative consistency check: a section 36(1) justification cannot be
+valid when the limitation is not imposed by a law of general application. -/
+theorem section36_no_justification_without_law_of_general_application
+    (a : LimitationAssessment)
+    (hNoGeneralLaw : ¬ a.lawOfGeneralApplication) :
+    ¬ a.permitted := by
+  intro hPermitted
+  exact hNoGeneralLaw hPermitted.1
+
+/-- Negative consistency check: a section 36(1) justification cannot omit
+any of the five constitutionally enumerated considerations. -/
+theorem section36_no_justification_when_a_listed_factor_is_omitted
+    (a : LimitationAssessment)
+    (factor : LimitationFactor)
+    (hListed : factor ∈ section36Factors)
+    (hOmitted : factor ∉ a.factorsTakenIntoAccount) :
+    ¬ a.permitted := by
+  intro hPermitted
+  exact hOmitted (hPermitted.2.2.2.2.1 factor hListed)
+
 /-- Section 36(2): absent an authorised limitation, no right may be limited. -/
 structure LimitationRule where
   assessment : LimitationAssessment
