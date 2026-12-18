@@ -188,27 +188,43 @@ structure NationalProvincialIntervention where
   provinceFailedToComplyWithDirective : Prop
   responsibilityAssumedOnlyToNecessaryExtent : Prop
   ground : NationalInterventionGround
-  groundSatisfied : Prop
+  maintainsEssentialOrMinimumServiceStandards : Prop
+  maintainsEconomicUnity : Prop
+  maintainsNationalSecurity : Prop
+  preventsUnreasonablePrejudiceToProvinceOrCountry : Prop
+  writtenNoticeSubmittedToNCOP : Prop
   noticeToNCOPWithinDays : Nat
   daysSinceInterventionStarted : Nat
   interventionContinues : Prop
   councilDisapprovesWithin180Days : Prop
   councilApprovedWithin180Days : Prop
-  councilReviewsInterventionRegularly : Prop
+  councilReviewsInterventionRegularly
+
+def NationalProvincialIntervention.groundSatisfied
+    (i : NationalProvincialIntervention) : Prop :=
+  match i.ground with
+  | .essentialNationalOrMinimumServiceStandards =>
+      i.maintainsEssentialOrMinimumServiceStandards
+  | .economicUnity => i.maintainsEconomicUnity
+  | .nationalSecurity => i.maintainsNationalSecurity
+  | .preventUnreasonablePrejudiceToOtherProvinceOrCountry =>
+      i.preventsUnreasonablePrejudiceToProvinceOrCountry
 
 def NationalProvincialIntervention.procedurallyValid
     (i : NationalProvincialIntervention) : Prop :=
   i.provinceFailsToFulfilExecutiveObligation ∧
   i.directiveIssued ∧ i.directiveDescribesFailureAndRequiredSteps ∧
-  i.groundSatisfied ∧
   (i.responsibilityAssumed →
-    i.provinceFailedToComplyWithDirective ∧
-    i.responsibilityAssumedOnlyToNecessaryExtent) ∧
-  i.noticeToNCOPWithinDays ≤ 14 ∧
+    i.groundSatisfied ∧ i.responsibilityAssumedOnlyToNecessaryExtent) ∧
+  (i.responsibilityAssumed →
+    i.writtenNoticeSubmittedToNCOP ∧ i.noticeToNCOPWithinDays ≤ 14) ∧
   (i.interventionContinues →
-    ¬ i.councilDisapprovesWithin180Days ∧
     (i.daysSinceInterventionStarted ≤ 180 ∨
       i.councilApprovedWithin180Days) ∧
+    ¬ (i.daysSinceInterventionStarted ≥ 180 ∧
+      ¬ i.councilApprovedWithin180Days) ∧
+    ¬ (i.daysSinceInterventionStarted ≤ 180 ∧
+      i.councilDisapprovesWithin180Days) ∧
     i.councilReviewsInterventionRegularly)
 
 /-- Section 101: decisions with legal consequences or taken under
