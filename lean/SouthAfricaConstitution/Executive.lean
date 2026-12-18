@@ -198,7 +198,7 @@ structure NationalProvincialIntervention where
   interventionContinues : Prop
   councilDisapprovesWithin180Days : Prop
   councilApprovedWithin180Days : Prop
-  councilReviewsInterventionRegularly
+  councilReviewsInterventionRegularly : Prop
 
 def NationalProvincialIntervention.groundSatisfied
     (i : NationalProvincialIntervention) : Prop :=
