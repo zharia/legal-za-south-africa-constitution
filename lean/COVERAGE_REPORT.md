@@ -1,6 +1,6 @@
 # Clause coverage and review status
 
-Generated from CLAUSE_COVERAGE.tsv, the section review logs, and the Chapter 1, Chapter 3, Chapter 12 and Chapter 14 clause audits.
+Generated from CLAUSE_COVERAGE.tsv, the section review logs, and the Chapter 1, Chapter 2, Chapter 3, Chapter 12 and Chapter 14 clause audits.
 This report distinguishes source indexing from semantic legal review.
 
 ## Indexed source corpus
@@ -38,15 +38,15 @@ This report distinguishes source indexing from semantic legal review.
 | Status | Clause/text records |
 |---|---:|
 | MODELLED | 34 |
-| PARTIAL | 56 |
-| UNASSESSED | 1,603 |
+| PARTIAL | 306 |
+| UNASSESSED | 1,353 |
 
 ## Source mapping status
 
 | Status | Clause/text records |
 |---|---:|
-| NUMBERED_CLAUSE_UNASSESSED | 1,497 |
-| SOURCE_SPAN_REVIEWED | 90 |
+| NUMBERED_CLAUSE_UNASSESSED | 1,267 |
+| SOURCE_SPAN_REVIEWED | 340 |
 | UNNUMBERED_TEXT_UNASSESSED | 106 |
 
 ## Chapter 1 clause audit
@@ -56,6 +56,14 @@ This report distinguishes source indexing from semantic legal review.
 | Partially modelled | 27 |
 
 Chapter 1 sections 1–6 have been mapped clause-by-clause to the current Lean declarations. All 27 records remain PARTIAL because the formal predicates do not exhaustively encode open-textured legal meaning, implementing legislation or the amended section 6 source history.
+
+## Chapter 2 clause audit
+
+| Coverage class | Clauses |
+|---|---:|
+| Partially modelled | 250 |
+
+All 250 indexed source records in sections 7–39 are now trace-linked to the corresponding section-level Lean declarations and the existing 33-entry Bill of Rights review log. Every row remains PARTIAL: this establishes source-to-model navigation, not dedicated subsection predicates, exhaustive clause semantics, current-law amendment provenance or binding-precedent integration.
 
 ## Chapter 3 clause audit
 
@@ -81,17 +89,17 @@ Chapter 12 sections 211–212 have been mapped clause-by-clause to traditional-l
 | Partially modelled | 0 |
 | Unmodelled | 0 |
 
-The generated source register incorporates all four clause audits. The 27 Chapter 1, 22 Chapter 3 and seven Chapter 12 PARTIAL records and 34 Chapter 14 MODELLED records remain historical-source-only and do not establish current law.
+The generated source register incorporates all five clause audits. The 27 Chapter 1, 250 Chapter 2, 22 Chapter 3 and seven Chapter 12 PARTIAL records and 34 Chapter 14 MODELLED records remain historical-source-only and do not establish current law.
 
 ## Interpretation
 
 - The 1,693 clause/text records are a navigational index into the pinned English Markdown snapshot.
 - Generated clause paths are inferred from Markdown list indentation and have not been editorially validated.
 - A Lean module mapping is not proof that the clause's complete legal meaning is formalised.
-- The Chapter 1, Chapter 3, Chapter 12 and Chapter 14 audits classify 90 clauses: 56 PARTIAL and 34 MODELLED; 1,603 remain UNASSESSED.
-- The generated source register records 27 Chapter 1, 22 Chapter 3 and seven Chapter 12 clauses as PARTIAL and 34 Chapter 14 clauses as MODELLED, all historical-source-only; 1,603 other clause/text records remain UNASSESSED.
+- The Chapter 1, Chapter 2, Chapter 3, Chapter 12 and Chapter 14 audits classify 340 clauses: 306 PARTIAL and 34 MODELLED; 1,353 remain UNASSESSED.
+- The generated source register records 27 Chapter 1, 250 Chapter 2, 22 Chapter 3 and seven Chapter 12 clauses as PARTIAL and 34 Chapter 14 clauses as MODELLED, all historical-source-only; 1,353 other clause/text records remain UNASSESSED.
 - The 46 targeted review-log entries record selected section-level model refinements only; they do not certify exhaustive review of every subsection or paragraph within those sections.
-- The 33 Bill of Rights entries, 13 Chapter 14 entries, and all four clause audit files are explicitly HISTORICAL_SOURCE_ONLY; none establishes current-law currency or factual compliance.
+- The 33 Bill of Rights entries, 13 Chapter 14 entries, and all five clause audit files are explicitly HISTORICAL_SOURCE_ONLY; none establishes current-law currency or factual compliance.
 - Current-law verification, amendment/commencement analysis, binding precedent integration and independent legal review remain separate tasks.
 
 ## Targeted section review entries
