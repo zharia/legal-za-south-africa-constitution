@@ -674,6 +674,40 @@ theorem doctors_for_life_ncop_requires_meaningful_opportunity
     p.meaningfulOpportunityProvided ∧ p.measuresEnableUseOfOpportunity :=
   ⟨h.2.1, h.2.2.1⟩
 
+/-- The 2026 BHF judgment's information-sufficiency standard for
+legislative participation. The inquiry is subject-matter specific, considers
+the importance and impact of the legislation, does not demand perfect or
+finalised information as an invariant, and remains distinct from substantive
+rationality review. This is a standard for evaluating a process, not a
+finding about any particular Bill. -/
+structure ParliamentaryParticipationInformationAssessment where
+  informationSufficientForMeaningfulEngagement : Prop
+  sufficiencyAssessedBySubjectMatter : Prop
+  legislativeImportanceAndImpactConsidered : Prop
+  perfectOrFinalisedInformationNotUniversallyRequired : Prop
+  processInquiryDistinctFromSubstantiveRationality : Prop
+
+def ParliamentaryParticipationInformationAssessment.valid
+    (a : ParliamentaryParticipationInformationAssessment) : Prop :=
+  a.informationSufficientForMeaningfulEngagement ∧
+  a.sufficiencyAssessedBySubjectMatter ∧
+  a.legislativeImportanceAndImpactConsidered ∧
+  a.perfectOrFinalisedInformationNotUniversallyRequired ∧
+  a.processInquiryDistinctFromSubstantiveRationality
+
+theorem bhf_information_sufficiency_is_subject_matter_specific
+    (a : ParliamentaryParticipationInformationAssessment)
+    (h : a.valid) :
+    a.informationSufficientForMeaningfulEngagement ∧
+      a.sufficiencyAssessedBySubjectMatter :=
+  ⟨h.1, h.2.1⟩
+
+theorem bhf_participation_information_is_not_substantive_rationality_review
+    (a : ParliamentaryParticipationInformationAssessment)
+    (h : a.valid) :
+    a.processInquiryDistinctFromSubstantiveRationality :=
+  h.2.2.2.2.2
+
 /-- Section 65(1): the ordinary NCOP voting rule gives each province
 one vote, and a question is agreed only with at least five provinces in favour. -/
 structure NCOPProvincialVote where
