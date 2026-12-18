@@ -38,13 +38,11 @@
 - [x] Formalise Schedule 1A province/map references.
 - [ ] Obtain and formalise the underlying geospatial boundary data.
 
-### Chapter 2
+### Chapter 2 — Bill of Rights
 
 - [x] Section 32 right/implementation distinction, including formal proofs of the state-information and third-party-information limbs.
 - [x] Section 9(3) listed grounds remain non-exhaustive in the model.
 - [x] Section 25(6) tenure relief remains conditional on the qualifying insecure-tenure circumstance.
-
- — Bill of Rights
 
 - [x] Main rights catalogue, holders, duty-bearers and four section 7(2) state duties; the 108-cell right/duty coverage schema is defined, but factual/legal assessments are not populated.
 - [x] Sections 7–8: limitation-source distinction, institutional binding, horizontal application, conditional common-law application/development, section 36 constraint and dual-nature juristic-person compatibility.
