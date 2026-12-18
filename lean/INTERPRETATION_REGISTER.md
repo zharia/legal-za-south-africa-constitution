@@ -29,6 +29,26 @@ review state and assessment date. `unresolved` is a valid outcome.
 | Available resources | 25, 26, 27 | Actual resources, allocation, competing needs, reasonableness and progressive realisation | Resource qualification recorded; factual inputs remain |
 | Within a reasonable period | Schedule 6 item 21; 231 | Start/end dates, complexity, legislative process and consequences of delay | Temporal facts recorded; evaluative threshold remains |
 
+## Initial authorities for interpretive standards
+
+These judgments are indexed as starting authorities, not completed doctrinal
+integrations. Their full reasons, later treatment and contrary authority must
+be reviewed before a provision-specific assessment can be treated as settled.
+
+- **Investigating Directorate: Serious Economic Offences v Hyundai Motor
+  Distributors** [2000] ZACC 12, paras 21–26: constitutional-conforming
+  interpretation of legislation is required where the text reasonably permits
+  it; the interpretive process must not be unduly strained and is distinct
+  from reading-in or severance as a remedy.
+  <https://collections.concourt.org.za/items/f45ba47c-41ef-48d2-9d95-f7b948ad2bbe>
+- **Law Society of South Africa v President** [2018] ZACC 51, paras 72–78:
+  section 231(1) negotiation/signature powers remain constrained by the
+  Constitution and the Bill of Rights; sections 232–233 and international
+  obligations form part of the interpretive context.
+  <https://www.lssa.org.za/wp-content/uploads/2019/11/Law-Society-of-South-Africa-and-Others-v-President-of-the.pdf>
+
+Both records remain `INITIAL_REFERENCE_ONLY` in `CASE_LAW_REGISTER.tsv`.
+
 ## Rules for formalisation
 
 1. **Text first.** A statutory or constitutional phrase is not silently replaced by a judicial gloss.
