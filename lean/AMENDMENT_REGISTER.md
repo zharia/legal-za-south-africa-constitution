@@ -46,6 +46,28 @@ is treated here as an enacted amendment.
 
 The official B13-2026 text and memorandum identify sections 47, 106 and 158 and the proposed former-judge/Chapter 9 removal disqualification. A Bill is not treated as an operative constitutional amendment until enactment and commencement are verified in the Gazette.
 
+## Completed instrument audit: Eighteenth Amendment Act 3 of 2023
+
+<badge>Instrument text audited; commencement date disputed</badge>
+
+| Audit element | Finding |
+|---|---|
+| Authoritative instrument | Government Gazette 49041, 27 July 2023; Act 3 of 2023; assented to 19 July 2023 |
+| Operative amendment, s 1(a) | Substitutes Constitution s 6(1), inserting South African Sign Language into the official-language list (twelve languages) |
+| Operative amendment, s 1(b) | Substitutes s 6(5)(a): PanSALB must promote development/use of all official languages and Khoi, Nama and San languages; the former separate s 6(5)(a)(iii) sign-language limb is deleted |
+| Commencement clause, s 2 | Commencement on a date fixed by presidential proclamation in the Gazette |
+| Proclamation | Notice 321 of 2026, GG 54901, published 26 June 2026; operative words: commencement with immediate effect |
+| Erratum | Notice 324 of 2026, GG 54933, 2 July 2026; supplies signature details and says signed at Pretoria on 26 March 2026 |
+| Date conclusion | DISPUTED: DOJ Acts index records 26 March 2026; Gazette publication and "immediate effect" wording support 26 June 2026. No express retrospective commencement wording identified. The amended text is operative by 26 June 2026 at the latest. |
+| Savings / transition | No separate saving or transitional provision appears in Act 3 of 2023 |
+| Lean treatment | `OfficialLanguage`, `officialLanguages`, `official_languages_count`, `LanguageBoardMandate` and `section6BoardResponsibilities`; the historical corpus is preserved unchanged |
+| Regression | `official_languages_count : officialLanguages.length = 12` |
+| Remaining qualification | Historical date-specific analysis and the legal effect of the erratum/index discrepancy require independent legal review |
+
+**Primary sources:** [Act 3 of 2023, GG 49041](https://www.justice.gov.za/constitution/docs/2023-003-Constitution18thAmendment-gg49041-GoN3730-27Jul2023.pdf); [Proclamation 321, GG 54901](https://www.gov.za/sites/default/files/gcis_document/202607/54901gon321.pdf); [Erratum 324, GG 54933](https://www.justice.gov.za/legislation/notices/2026/20260702-g54933-gon324-Constitution-18th-Amendment-Act-commencement.pdf); [DOJ Acts index](https://www.justice.gov.za/legislation/acts/acts_full.html).
+
+This completes the substantive text audit for one of the eighteen enacted instruments. It does not complete the other seventeen instrument audits or resolve the commencement-date issue.
+
 ## Mandatory instrument-level audit for every row
 
 - [ ] Retrieve the authoritative signed/published Act and Gazette.
