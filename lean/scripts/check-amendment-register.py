@@ -17,6 +17,13 @@ def require(path: str, phrases: list[str]) -> None:
             raise SystemExit(f"{path} is missing required amendment-baseline marker: {phrase}")
 
 
+def reject(path: str, phrases: list[str]) -> None:
+    content = (ROOT / path).read_text(encoding="utf-8")
+    for phrase in phrases:
+        if phrase in content:
+            raise SystemExit(f"{path} still contains obsolete amendment model marker: {phrase}")
+
+
 def check_instrument_audit_coverage() -> None:
     content = (ROOT / "AMENDMENT_REGISTER.md").read_text(encoding="utf-8")
     table_start = content.index("## Enacted amendment Acts")
@@ -61,6 +68,25 @@ def main() -> None:
     require("SouthAfricaConstitution/GeneralProvisions.lean", [
         "B37-2026",
         "not as an enacted amendment",
+    ])
+    require("SouthAfricaConstitution/LocalGovernment.lean", [
+        "MunicipalCouncilContinuity",
+        "section159_council_remains_competent_until_successor_declared",
+    ])
+    require("SouthAfricaConstitution/Judiciary.lean", [
+        "section178_seven_deputy_chief_justice_acts_when_required",
+        "section178_eight_alternate_requires_same_manner_and_temporary_inability",
+    ])
+    require("SouthAfricaConstitution/Schedules.lean", [
+        "ncopPartyDelegateEntitlement",
+        "NCOPResidualDelegateAllocation.valid",
+    ])
+    require("SouthAfricaConstitution/Finance.lean", [
+        "FinancialAndFiscalCommissionComposition.valid",
+        "section221_oneA_requires_both_list_compilation_participation_routes",
+    ])
+    reject("SouthAfricaConstitution/LocalGovernment.lean", [
+        "CrossBoundaryMunicipality",
     ])
     print("Validated internal amendment baseline: Eighteenth Amendment commencement and pending B13/B37 treatment are consistent.")
 
