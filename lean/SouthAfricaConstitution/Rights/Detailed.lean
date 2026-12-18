@@ -170,7 +170,7 @@ theorem citizenMovementRightsApplyToCitizen
 theorem nonCitizenMovementRightsNeedNoCitizenEntitlements
     (r : MovementAndResidenceRight)
     (h : r.guaranteed)
-    (hNonCitizen : ¬ r.claimantIsCitizen) :
+    (_hNonCitizen : ¬ r.claimantIsCitizen) :
     r.everyoneHasFreedomOfMovement ∧ r.everyoneMayLeaveRepublic :=
   ⟨h.1, h.2.1⟩
 
@@ -733,7 +733,7 @@ theorem administrativeActionMustMeetSection33Standards
 theorem absenceOfAdministrativeActionDoesNotImposeActionSpecificConditions
     (a : AdministrativeActionRight)
     (h : a.compliant)
-    (hNoAction : ¬ a.administrativeActionOccurs) :
+    (_hNoAction : ¬ a.administrativeActionOccurs) :
     a.nationalLegislationEnacted ∧
       a.legislationProvidesCourtOrTribunalReview ∧
       a.legislationImposesStateDutyToGiveEffect ∧
