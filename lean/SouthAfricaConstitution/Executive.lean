@@ -23,11 +23,11 @@ def PresidentialOffice.compliant (p : PresidentialOffice) : Prop :=
 
 /-- Section 85(2): executive functions exercised by the President with Cabinet. -/
 inductive ExecutiveFunction where
-  implementNationalLegislation
-  developAndImplementNationalPolicy
-  coordinateDepartmentsAndAdministrations
-  prepareAndInitiateLegislation
-  otherConstitutionalOrStatutoryExecutiveFunction
+  | implementNationalLegislation
+  | developAndImplementNationalPolicy
+  | coordinateDepartmentsAndAdministrations
+  | prepareAndInitiateLegislation
+  | otherConstitutionalOrStatutoryExecutiveFunction
   deriving DecidableEq, Repr
 
 def section85ExecutiveFunctions : List ExecutiveFunction :=
@@ -232,8 +232,9 @@ structure MotionOfNoConfidence where
 
 def MotionOfNoConfidence.valid (m : MotionOfNoConfidence) : Prop :=
   m.votesFor * 2 > m.totalAssemblyMembers ∧
-  (if m.concernsPresident then
-    m.presidentAndCabinetResignWhenMotionTargetsPresident
-  else m.cabinetReconstitutedWhenMotionExcludesPresident)
+  (m.concernsPresident →
+    m.presidentAndCabinetResignWhenMotionTargetsPresident) ∧
+  (¬ m.concernsPresident →
+    m.cabinetReconstitutedWhenMotionExcludesPresident)
 
 end SouthAfricaConstitution.Executive
