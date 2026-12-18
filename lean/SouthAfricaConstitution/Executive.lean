@@ -94,7 +94,7 @@ structure NationalExecutiveAuthority where
 def NationalExecutiveAuthority.valid
     (a : NationalExecutiveAuthority) : Prop :=
   a.authorityVestedInPresident ∧ a.exercisedWithOtherCabinetMembers ∧
-  (a.constitutionOrActProvidesOtherwiseForLegislationImplementation ∨
+  (¬ a.constitutionOrActProvidesOtherwiseForLegislationImplementation →
     a.nationalLegislationImplementation) ∧
   a.policyDevelopmentAndImplementation ∧ a.departmentalCoordination ∧
   a.preparationAndInitiationOfLegislation ∧
