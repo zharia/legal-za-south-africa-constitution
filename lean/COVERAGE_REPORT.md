@@ -1,6 +1,6 @@
 # Clause coverage and review status
 
-Generated from CLAUSE_COVERAGE.tsv, CLAUSE_REVIEW_LOG.tsv and CHAPTER14_REVIEW_LOG.tsv.
+Generated from CLAUSE_COVERAGE.tsv, CLAUSE_REVIEW_LOG.tsv, CHAPTER14_REVIEW_LOG.tsv and CHAPTER14_CLAUSE_AUDIT.tsv.
 This report distinguishes source indexing from semantic legal review.
 
 ## Indexed source corpus
@@ -12,6 +12,7 @@ This report distinguishes source indexing from semantic legal review.
 | Bill of Rights targeted review entries | 33 |
 | Chapter 14 targeted review entries | 13 |
 | Total targeted section-level model review entries | 46 |
+| Chapter 14 clause-level audit entries | 34 |
 | Sections with at least one targeted review entry | 46 |
 
 ## Clause records by source chapter
@@ -46,13 +47,23 @@ This report distinguishes source indexing from semantic legal review.
 | NUMBERED_CLAUSE_UNASSESSED | 1,574 |
 | UNNUMBERED_TEXT_UNASSESSED | 119 |
 
+## Chapter 14 clause audit
+
+| Coverage class | Clauses |
+|---|---:|
+| Modelled | 23 |
+| Partially modelled | 10 |
+| Unmodelled | 1 |
+
+The clause audit is a separate assessment ledger; it does not rewrite the generated source index, which continues to label all 1,693 records UNASSESSED until its own full review process is completed.
+
 ## Interpretation
 
 - The 1,693 clause/text records are a navigational index into the pinned English Markdown snapshot.
 - Generated clause paths are inferred from Markdown list indentation and have not been editorially validated.
 - A Lean module mapping is not proof that the clause's complete legal meaning is formalised.
-- All 1,693 clause/text records remain UNASSESSED at clause level.
-- The 46 targeted review-log entries record selected section-level model refinements only; they do not certify exhaustive review of every subsection or paragraph within those sections.
+- The generated source register keeps all 1,693 records UNASSESSED; the separate Chapter 14 audit classifies its 34 clauses as 23 modelled, 10 partial and 1 unmodelled.
+- The 46 targeted section-level review-log entries record selected model refinements only; they do not certify exhaustive review of every subsection or paragraph within those sections.
 - The 33 Bill of Rights entries and 13 Chapter 14 entries are explicitly HISTORICAL_SOURCE_ONLY; neither establishes current-law currency or factual compliance.
 - Current-law verification, amendment/commencement analysis, binding precedent integration and independent legal review remain separate tasks.
 
