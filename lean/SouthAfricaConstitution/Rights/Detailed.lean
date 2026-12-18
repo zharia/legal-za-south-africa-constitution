@@ -607,15 +607,24 @@ theorem section30_has_two_distinct_activities :
 
 structure LanguageAndCultureRight where
   activity : LanguageCultureActivity
+  personHasRightToExerciseActivity : Prop
   exerciseConsistentWithBillOfRights : Prop
 
 def LanguageAndCultureRight.guaranteed (r : LanguageAndCultureRight) : Prop :=
-  r.exerciseConsistentWithBillOfRights
+  r.personHasRightToExerciseActivity ∧
+    r.exerciseConsistentWithBillOfRights
 
 theorem section30_language_claim_does_not_require_cultural_participation
-    (hConsistent : Prop) (h : hConsistent) :
-    (LanguageAndCultureRight.mk .useLanguageOfChoice hConsistent).guaranteed :=
-  h
+    (hEntitled : Prop) (hConsistent : Prop)
+    (hEntitledProof : hEntitled) (hConsistentProof : hConsistent) :
+    (LanguageAndCultureRight.mk .useLanguageOfChoice hEntitled hConsistent).guaranteed :=
+  ⟨hEntitledProof, hConsistentProof⟩
+
+theorem section30_cultural_claim_does_not_require_language_use
+    (hEntitled : Prop) (hConsistent : Prop)
+    (hEntitledProof : hEntitled) (hConsistentProof : hConsistent) :
+    (LanguageAndCultureRight.mk .participateInCulturalLifeOfChoice hEntitled hConsistent).guaranteed :=
+  ⟨hEntitledProof, hConsistentProof⟩
 
 /-- Section 31 protects five distinct community activities, each subject to
 the consistency qualification; no claimant must exercise all five together. -/
