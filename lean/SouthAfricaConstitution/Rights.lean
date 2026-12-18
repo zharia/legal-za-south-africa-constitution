@@ -708,11 +708,23 @@ structure InternationalConflictDetention where
   detainedInConsequenceOfInternationalArmedConflict : Prop
   compliesWithApplicableInternationalHumanitarianLaw : Prop
 
+/-- Section 37(8)'s scope condition is distinct from the separate
+requirement to comply with applicable international humanitarian law. -/
 def InternationalConflictDetention.exceptionApplies
     (d : InternationalConflictDetention) : Prop :=
   d.isNotSouthAfricanCitizen ∧
-  d.detainedInConsequenceOfInternationalArmedConflict ∧
-  d.compliesWithApplicableInternationalHumanitarianLaw
+  d.detainedInConsequenceOfInternationalArmedConflict
+
+def InternationalConflictDetention.compliantWithSection37Eight
+    (d : InternationalConflictDetention) : Prop :=
+  d.exceptionApplies → d.compliesWithApplicableInternationalHumanitarianLaw
+
+theorem section37EightExceptionDoesNotDependOnCompliance
+    (d : InternationalConflictDetention)
+    (h : d.exceptionApplies) :
+    d.isNotSouthAfricanCitizen ∧
+      d.detainedInConsequenceOfInternationalArmedConflict :=
+  h
 
 
 /-! ## Detailed equality, dignity, life, privacy, religion and expression rules -/
