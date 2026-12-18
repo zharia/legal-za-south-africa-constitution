@@ -85,7 +85,6 @@ CHAIN_ANCHORS = {
         "section36_irrelevant_listed_factor_need_not_be_taken_into_account",
         "section38_appropriate_relief_must_protect_and_enforce",
         "section38_no_appropriate_relief_without_constitutional_need",
-        "section36_no_justification_when_a_relevant_factor_is_omitted",
         "section7_respect_requires_noninterference_record",
         "section7_protect_requires_protective_measures_record",
         "section7_promote_requires_awareness_measures_record",
@@ -209,6 +208,8 @@ def main() -> None:
     for anchor in (
         "exhaustive declaration-level dependency DAG has not yet been generated",
         "section36_no_justification_without_law_of_general_application",
+        "section36_no_justification_when_a_relevant_factor_is_omitted",
+        "section36_irrelevant_listed_factor_need_not_be_taken_into_account",
         "section38_appropriate_relief_must_protect_and_enforce",
         "section82_requires_constitutional_court_custody",
         "section204_secretariat_functions_under_responsible_cabinet_member",
