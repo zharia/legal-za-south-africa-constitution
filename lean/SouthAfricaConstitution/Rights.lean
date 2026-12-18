@@ -1,0 +1,190 @@
+import Lean
+
+/-!
+# Chapter 2: Bill of Rights — structural model
+
+This module formalises the architecture of Chapter 2 without pretending that
+a catalogue entry settles the meaning or scope of a right. Detailed right
+content and contested interpretive rules remain separately auditable.
+-/
+
+namespace SouthAfricaConstitution.Rights
+
+/-- The principal rights-bearing classes expressly used in Chapter 2. -/
+inductive Holder where
+  | everyone
+  | person
+  | citizen
+  | child
+  | worker
+  | detainedPerson
+  | arrestedPerson
+  | accusedPerson
+  | memberOfCulturalReligiousOrLinguisticCommunity
+  | juristicPerson
+  deriving DecidableEq, Repr
+
+/-- Public and private duty-bearing actors recognised by section 8. -/
+inductive DutyBearer where
+  | state
+  | legislature
+  | executive
+  | judiciary
+  | organOfState
+  | naturalPerson
+  | juristicPerson
+  | court
+  deriving DecidableEq, Repr
+
+/-- The principal right-bearing provisions in sections 9–35. -/
+inductive Right where
+  | equality
+  | humanDignity
+  | life
+  | freedomAndSecurityOfPerson
+  | slaveryServitudeForcedLabour
+  | privacy
+  | religionBeliefOpinion
+  | expression
+  | assemblyDemonstrationPicketPetition
+  | association
+  | politicalRights
+  | movementAndResidence
+  | tradeOccupationProfession
+  | labourRelations
+  | environment
+  | property
+  | housing
+  | healthFoodWaterSocialSecurity
+  | children
+  | education
+  | languageAndCulture
+  | culturalReligiousLinguisticCommunities
+  | accessToInformation
+  | justAdministrativeAction
+  | accessToCourts
+  | arrestedDetainedAccusedPersons
+  deriving DecidableEq, Repr
+
+/-- Link a right to its principal constitutional section. -/
+def sectionOf : Right → Nat
+  | .equality => 9
+  | .humanDignity => 10
+  | .life => 11
+  | .freedomAndSecurityOfPerson => 12
+  | .slaveryServitudeForcedLabour => 13
+  | .privacy => 14
+  | .religionBeliefOpinion => 15
+  | .expression => 16
+  | .assemblyDemonstrationPicketPetition => 17
+  | .association => 18
+  | .politicalRights => 19
+  | .movementAndResidence => 20
+  | .tradeOccupationProfession => 22
+  | .labourRelations => 23
+  | .environment => 24
+  | .property => 25
+  | .housing => 26
+  | .healthFoodWaterSocialSecurity => 27
+  | .children => 28
+  | .education => 29
+  | .languageAndCulture => 30
+  | .culturalReligiousLinguisticCommunities => 31
+  | .accessToInformation => 32
+  | .justAdministrativeAction => 33
+  | .accessToCourts => 34
+  | .arrestedDetainedAccusedPersons => 35
+
+/-- The right catalogue is complete for the main rights in sections 9–35. -/
+def catalogue : List Right :=
+  [ .equality, .humanDignity, .life, .freedomAndSecurityOfPerson
+  , .slaveryServitudeForcedLabour, .privacy, .religionBeliefOpinion
+  , .expression, .assemblyDemonstrationPicketPetition, .association
+  , .politicalRights, .movementAndResidence, .tradeOccupationProfession
+  , .labourRelations, .environment, .property, .housing
+  , .healthFoodWaterSocialSecurity, .children, .education
+  , .languageAndCulture, .culturalReligiousLinguisticCommunities
+  , .accessToInformation, .justAdministrativeAction, .accessToCourts
+  , .arrestedDetainedAccusedPersons
+  ]
+
+theorem catalogue_has_27_entries : catalogue.length = 27 := by rfl
+
+/-- A section 8(2) applicability determination is contextual, not automatic. -/
+structure HorizontalApplication where
+  right : Right
+  holder : Holder
+  dutyBearer : DutyBearer
+  natureOfRightConsidered : Prop
+  natureOfDutyConsidered : Prop
+  applicable : Prop
+
+/--
+The model does not infer horizontal application merely from the existence of
+a right. The two section 8(2) considerations are recorded as premises to any
+later interpretation of applicability.
+-/
+def HorizontalApplication.justified (a : HorizontalApplication) : Prop :=
+  a.natureOfRightConsidered ∧ a.natureOfDutyConsidered → a.applicable
+
+/-- Section 36(1)'s enumerated considerations. -/
+inductive LimitationFactor where
+  | natureOfRight
+  | importanceOfPurpose
+  | natureAndExtentOfLimitation
+  | relationBetweenLimitationAndPurpose
+  | lessRestrictiveMeans
+  deriving DecidableEq, Repr
+
+def section36Factors : List LimitationFactor :=
+  [ .natureOfRight, .importanceOfPurpose, .natureAndExtentOfLimitation
+  , .relationBetweenLimitationAndPurpose, .lessRestrictiveMeans
+  ]
+
+theorem section36_has_five_enumerated_factors :
+    section36Factors.length = 5 := by rfl
+
+/--
+A section 36 assessment records whether the limitation is imposed by a law
+of general application and the adjudicative conclusion on reasonableness and
+justifiability. The listed factors are considerations, not five independent
+Boolean hurdles: the constitutional text says they are to be taken into
+account, not that each must separately be satisfied.
+-/
+structure LimitationAssessment where
+  lawOfGeneralApplication : Prop
+  reasonableAndJustifiable : Prop
+  factorsTakenIntoAccount : List LimitationFactor
+
+def LimitationAssessment.permitted (a : LimitationAssessment) : Prop :=
+  a.lawOfGeneralApplication ∧ a.reasonableAndJustifiable
+
+/-- Section 36(2): absent an authorised limitation, no right may be limited. -/
+structure LimitationRule where
+  assessment : LimitationAssessment
+  constitutionProvidesOtherAuthority : Prop
+
+def LimitationRule.permitted (r : LimitationRule) : Prop :=
+  r.assessment.permitted ∨ r.constitutionProvidesOtherAuthority
+
+/-- The section 37 non-derogable table identifies protected portions. -/
+inductive NonDerogableProvision where
+  | section9ListedGrounds
+  | section10EntireSection
+  | section11EntireSection
+  | section12ListedSubsections
+  | section13SlaveryAndServitude
+  | section28ListedChildRights
+  | section35ListedFairTrialAndDetentionRights
+  deriving DecidableEq, Repr
+
+def nonDerogableProvisions : List NonDerogableProvision :=
+  [ .section9ListedGrounds, .section10EntireSection, .section11EntireSection
+  , .section12ListedSubsections, .section13SlaveryAndServitude
+  , .section28ListedChildRights, .section35ListedFairTrialAndDetentionRights
+  ]
+
+theorem non_derogable_table_has_seven_entries :
+    nonDerogableProvisions.length = 7 := by rfl
+
+end SouthAfricaConstitution.Rights
