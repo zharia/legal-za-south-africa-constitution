@@ -42,6 +42,7 @@ structure SecurityServiceConduct where
   membersDoNotObeyManifestlyIllegalOrders : Prop
   doesNotPrejudiceLegitimatePartyInterests : Prop
   doesNotPartisanlyFurtherPartyInterests : Prop
+  singleLawfulDefenceForce : Prop
   multiPartyParliamentaryOversight : Prop
 
 def SecurityServiceConduct.compliant
@@ -51,6 +52,7 @@ def SecurityServiceConduct.compliant
   s.membersDoNotObeyManifestlyIllegalOrders ∧
   s.doesNotPrejudiceLegitimatePartyInterests ∧
   s.doesNotPartisanlyFurtherPartyInterests ∧
+  s.singleLawfulDefenceForce ∧
   s.multiPartyParliamentaryOversight
 
 /-- Sections 200–203: defence force status, lawful deployment purposes and
@@ -65,10 +67,20 @@ structure DefenceDeployment where
   authorisedByPresident : Prop
   purpose : DefenceDeploymentPurpose
   parliamentInformedPromptlyAndInAppropriateDetail : Prop
+  reasonsForDeploymentReported : Prop
+  placesOfDeploymentReported : Prop
+  numberOfPeopleInvolvedReported : Prop
+  expectedDeploymentPeriodReported : Prop
+  parliamentNotSittingFirstSevenDays : Prop
+  oversightCommitteeInformedIfParliamentNotSitting : Prop
 
 def DefenceDeployment.valid (d : DefenceDeployment) : Prop :=
   d.authorisedByPresident ∧
-  d.parliamentInformedPromptlyAndInAppropriateDetail
+  d.parliamentInformedPromptlyAndInAppropriateDetail ∧
+  d.reasonsForDeploymentReported ∧ d.placesOfDeploymentReported ∧
+  d.numberOfPeopleInvolvedReported ∧ d.expectedDeploymentPeriodReported ∧
+  (d.parliamentNotSittingFirstSevenDays →
+    d.oversightCommitteeInformedIfParliamentNotSitting)
 
 structure NationalDefenceDeclaration where
   declaredByPresident : Prop
@@ -112,13 +124,15 @@ def ProvincialPoliceOversight.compliant
 
 structure PoliceCommissionerAppointment where
   nationalCommissionerAppointedByPresident : Prop
-  provincialCommissionerAppointedWithProvincialExecutiveConcurrence : Prop
+  provincialCommissionerAppointedByNationalCommissionerWithProvincialExecutiveConcurrence : Prop
+  ministerMediatesIfNationalCommissionerAndProvinceCannotAgree : Prop
   annualProvincialReportToLegislature : Prop
 
 def PoliceCommissionerAppointment.compliant
     (a : PoliceCommissionerAppointment) : Prop :=
   a.nationalCommissionerAppointedByPresident ∧
-  a.provincialCommissionerAppointedWithProvincialExecutiveConcurrence ∧
+  a.provincialCommissionerAppointedByNationalCommissionerWithProvincialExecutiveConcurrence ∧
+  a.ministerMediatesIfNationalCommissionerAndProvinceCannotAgree ∧
   a.annualProvincialReportToLegislature
 
 /-- Section 209: intelligence services outside defence/police intelligence
