@@ -57,7 +57,7 @@
 - [x] Sections 30–31: explicit guarantee predicates include other organs of civil society.
 - [x] Section 33: action-specific standards are conditional on administrative action; subsection (3)'s legislative framework is separate.
 - [x] Section 35: prompt notice of legal-assistance rights, conditional state assignment, all four visitor classes with both communication and visit rights, and the distinct right not to testify are represented; fair-trial categories now number sixteen.
-- [x] Targeted semantic review of sections 15, 16, 21, 22, 25–27, 30–33 and 35 is recorded in `CLAUSE_REVIEW_LOG.tsv`; this is against the pinned historical English source only, not a current-law or case-law certification.
+- [x] A targeted source/model review-log entry now exists for every Bill of Rights section 7–39 (33 entries), validated against the exact source heading, section boundary and Lean declaration names in CI. The entries are explicitly historical-source-only and do not certify exhaustive subsection/paragraph semantics, current-law currency or binding case-law treatment.
 - [x] Lean CI run `50277622355` passed for the targeted Bill of Rights refinements through commit `5ed0736`.
 - [x] Chapter 2 corrections and all source/register guards passed Lean CI run `50275742937` (37/37 build targets).
 
@@ -69,8 +69,8 @@
 - [x] Sections 25–29: property, housing, health/food/water/social security, children and education.
 - [x] Sections 30–35: language/culture, community rights, information, administrative action, access to courts and criminal-process/fair-trial guarantees.
 - [x] Section 36 limitation gates and five factors represented as factors to be considered, not independent merits hurdles.
-- [x] Section 37 emergency declaration, prospective operation, initial 21-day duration, extension thresholds/public debate/duration, derogation constraints, exact non-derogable extents and detention safeguards.
-- [x] Section 38 standing categories and remedial forms.
+- [x] Section 37 emergency declaration, prospective operation, initial 21-day duration, extension thresholds/public debate/duration, judicial review, derogation constraints, exact non-derogable extents and detention safeguards; the international-conflict exception is separate from the duty to comply with applicable international humanitarian law.
+- [x] Section 38 five standing categories, access-to-court trigger and permissive remedial power including declarations of rights.
 - [x] Section 39(1)–(3): mandatory founding-value and international-law considerations, permissive foreign-law consideration, interpretive duties in legislation/common-law/customary-law development, and preservation of additional consistent rights.
 - [ ] Complete clause-by-clause source audit for every right, qualification and cross-reference.
 - [ ] Add evidential and interpretive inputs for open-textured standards, including reasonableness, fairness, necessity and proportionality.
@@ -152,4 +152,4 @@ the source corpus is not silently rewritten.
 
 ## Verification status
 
-The latest full Lean CI run `50313424688` passed all 37 build targets and all source, clause-index, review-log, amendment, case-law and section 7 matrix guards. Documentation deployment `50313426252` succeeded.
+The latest code CI run `50313565935` passed all 37 build targets and all source, clause-index, review-log, amendment, case-law and section 7 matrix guards, including the explicit adult-citizen vote and secret-ballot theorem.
