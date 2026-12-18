@@ -521,8 +521,12 @@ structure TransitionalLegislationAssignment where
   mayRegulateTransferOrSecondmentOfStaffAndAssetsAndLiabilities : Prop
   referencesConformedToNewAdministeringAuthority : Prop
   priorSection235_8AssignmentsTreatedAsItem14Assignments : Prop
-  bothHousesDisapproved : Prop
+  nationalAssemblyDisapprovesProclamation : Prop
+  ncopDisapprovesProclamation : Prop
+  nationalAssemblyDisapprovesProvision : Prop
+  ncopDisapprovesProvision : Prop
   proclamationLapsed : Prop
+  provisionLapsed : Prop
   priorActsRemainValid : Prop
   acquiredRightsAndIncurredDutiesPreserved : Prop
 
@@ -540,9 +544,24 @@ def TransitionalLegislationAssignment.compliant
     a.mayRegulateTransferOrSecondmentOfStaffAndAssetsAndLiabilities ∧
     a.referencesConformedToNewAdministeringAuthority ∧
     a.priorSection235_8AssignmentsTreatedAsItem14Assignments ∧
-    (a.bothHousesDisapproved →
+    ((a.nationalAssemblyDisapprovesProclamation ∧
+      a.ncopDisapprovesProclamation) →
       a.proclamationLapsed ∧ a.priorActsRemainValid ∧
+      a.acquiredRightsAndIncurredDutiesPreserved) ∧
+    ((a.nationalAssemblyDisapprovesProvision ∧
+      a.ncopDisapprovesProvision) →
+      a.provisionLapsed ∧ a.priorActsRemainValid ∧
       a.acquiredRightsAndIncurredDutiesPreserved)
+
+theorem item14_proclamation_disapproval_preserves_prior_effects
+    (a : TransitionalLegislationAssignment)
+    (h : a.compliant)
+    (hAssigned : a.assignedByPresidentialProclamation)
+    (hAssembly : a.nationalAssemblyDisapprovesProclamation)
+    (hNCOP : a.ncopDisapprovesProclamation) :
+    a.proclamationLapsed ∧ a.priorActsRemainValid ∧
+      a.acquiredRightsAndIncurredDutiesPreserved := by
+  exact (h hAssigned).2.2.2.2.2.2.2.2.2.2.2.2.1 hAssembly hNCOP
 
 /-- Item 15: national administration of legislation outside Parliament's
 legislative competence was a temporary bridge, expiring after two years. -/
