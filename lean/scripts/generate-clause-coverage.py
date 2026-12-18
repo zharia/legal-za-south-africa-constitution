@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""Regenerate the clause-level source register from the pinned Markdown corpus."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path("..")
+REGISTER = Path("CLAUSE_COVERAGE.tsv")
+INDEX = Path("PROVISION_COVERAGE.tsv")
+SOURCE_FILES = [f"en/{number:02d}.md" for number in range(1, 15)]
+HEADER = [
+    "record_type", "section", "clause_path", "source_file", "line_start",
+    "line_end", "lean_module", "source_mapping_status", "semantic_assessment",
+    "legal_currency_status", "notes",
+]
+COMMENTS = (
+    "# Clause-level source register generated from the pinned English Markdown snapshot.\n"
+    "# Source baseline commit: e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49\n"
+    "# IMPORTANT: every semantic_assessment is UNASSESSED. Module mapping is navigational only and is not proof of semantic coverage.\n"
+    "# line_start/line_end are 1-based source-file lines. Clause paths are inferred from ordered-list indentation and require editorial validation.\n"
+)
+
+
+def clean(value: str) -> str:
+    return re.sub(r"\s+", " ", value.replace("\t", " ").replace("\r", " ").replace("\n", " ")).strip()
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true", help="fail if the checked-in register is stale")
+    args = parser.parse_args()
+
+    with (ROOT / INDEX).open(encoding="utf-8", newline="") as handle:
+        provisions = list(csv.DictReader(handle, delimiter="\t"))
+    module_by_section = {int(row["section"]): row for row in provisions}
+
+    source_sections: dict[int, dict[str, object]] = {}
+    for source in SOURCE_FILES:
+        lines = (ROOT / source).read_text(encoding="utf-8").splitlines()
+        headings: list[dict[str, object]] = []
+        for index, line in enumerate(lines):
+            match = re.match(r"^#{2,3}\s+(\d+)\.\s+(.+?)\s*$", line)
+            if match:
+                title = re.sub(r"\s+#.*$", "", match.group(2))
+                headings.append({"number": int(match.group(1)), "title": title, "index": index})
+        for position, heading in enumerate(headings):
+            end_index = int(headings[position + 1]["index"]) if position + 1 < len(headings) else len(lines)
+            source_sections[int(heading["number"])] = {
+                **heading, "end": end_index, "lines": lines, "source": source,
+            }
+
+    rows: list[list[object]] = []
+    for provision in provisions:
+        number = int(provision["section"])
+        source = provision["source"]
+        module = provision["lean_module"]
+        section = source_sections.get(number)
+        if section is None:
+            rows.append([
+                "section", number, "", source, "", "", module,
+                "SOURCE_HEADING_MISSING_OR_DEFECTIVE", "UNASSESSED",
+                "NOT_A_CURRENT_LAW_AUDIT", provision.get("source_note", "") or
+                "No matching numbered Markdown heading",
+            ])
+            continue
+
+        lines = section["lines"]
+        start_index = int(section["index"])
+        end_index = int(section["end"])
+        block = lines[start_index + 1:end_index]
+        amendment_note = (
+            "AMENDMENT_OR_COMMENCEMENT_NOTE_PRESENT"
+            if any(re.search(r"\[Sub-s\.|\[Date of commencement|\[S\. \d+ amended|\[Item \d+ amended", line, re.I) for line in block)
+            else "NO_NOTE_DETECTED"
+        )
+        rows.append([
+            "section", number, "", source, start_index + 1, end_index, module,
+            "HEADING_LOCATED_UNASSESSED", "UNASSESSED", "NOT_A_CURRENT_LAW_AUDIT",
+            f"{amendment_note}; {clean(str(section['title']))}",
+        ])
+
+        counters: dict[int, int] = {}
+        plain_start: int | None = None
+        plain_end: int | None = None
+        plain_text: list[str] = []
+
+        def flush_plain() -> None:
+            nonlocal plain_start, plain_end, plain_text
+            if plain_start is not None:
+                rows.append([
+                    "clause", number, "text", source, plain_start, plain_end, module,
+                    "UNNUMBERED_TEXT_UNASSESSED", "UNASSESSED",
+                    "NOT_A_CURRENT_LAW_AUDIT", clean(" ".join(plain_text))[:240],
+                ])
+                plain_start = None
+                plain_end = None
+                plain_text = []
+
+        for offset, line in enumerate(block):
+            line_number = start_index + 2 + offset
+            match = re.match(r"^([ \t]*)(\d+)\.\s*(.*)$", line)
+            if match:
+                flush_plain()
+                indent = len(match.group(1).replace("\t", "    "))
+                depth = indent // 4
+                counters = {key: value for key, value in counters.items() if key <= depth}
+                ordinal = counters.get(depth, 0) + 1
+                counters[depth] = ordinal
+                parents = [value for key, value in sorted(counters.items()) if key < depth]
+                clause_path = ".".join(map(str, [*parents, ordinal]))
+                rows.append([
+                    "clause", number, clause_path, source, line_number, line_number,
+                    module, "NUMBERED_CLAUSE_UNASSESSED", "UNASSESSED",
+                    "NOT_A_CURRENT_LAW_AUDIT", clean(match.group(3))[:240],
+                ])
+            elif (
+                line.strip()
+                and not line.startswith("{:")
+                and not line.startswith(">")
+                and not line.startswith("{%")
+                and not line.startswith("{{")
+                and not line.startswith("#")
+            ):
+                if plain_start is None:
+                    plain_start = line_number
+                plain_end = line_number
+                plain_text.append(line)
+            else:
+                flush_plain()
+        flush_plain()
+
+    body = "\n".join("\t".join(str(value if value is not None else "") for value in row) for row in rows)
+    generated = COMMENTS + "\t".join(HEADER) + "\n" + body + "\n"
+    destination = ROOT / REGISTER
+    if args.check:
+        if not destination.is_file() or destination.read_text(encoding="utf-8") != generated:
+            print("CLAUSE_COVERAGE.tsv is stale; regenerate it with scripts/generate-clause-coverage.py", file=sys.stderr)
+            raise SystemExit(1)
+        print(f"Reproduced {len(rows)} clause-register records from the pinned English corpus.")
+    else:
+        destination.write_text(generated, encoding="utf-8")
+        print(f"Wrote {len(rows)} clause-register records to {REGISTER}.")
+
+
+if __name__ == "__main__":
+    main()
