@@ -136,7 +136,7 @@ def main() -> None:
 
     body = "\n".join("\t".join(str(value if value is not None else "") for value in row) for row in rows)
     generated = COMMENTS + "\t".join(HEADER) + "\n" + body + "\n"
-    destination = ROOT / REGISTER
+    destination = REGISTER
     if args.check:
         if not destination.is_file() or destination.read_text(encoding="utf-8") != generated:
             print("CLAUSE_COVERAGE.tsv is stale; regenerate it with scripts/generate-clause-coverage.py", file=sys.stderr)
