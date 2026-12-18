@@ -1067,4 +1067,43 @@ theorem juristic_person_entitlement_requires_both_compatibilities
   h hClaim
 
 
+/-! ## Section 8(2): bounded horizontal duty and extent of application -/
+
+/-- A contextual section 8(2) determination for a private duty-bearer. -/
+structure HorizontalDutyAssessment where
+  right : Right
+  holder : Holder
+  dutyBearer : DutyBearer
+  natureOfRightConsidered : Prop
+  natureOfDutyConsidered : Prop
+  applicableToIdentifiedExtent : Prop
+  dutyImposedToIdentifiedExtent : Prop
+
+/-- A private duty may be imposed only to the extent that the right is
+applicable, after considering the nature of the right and of the duty. -/
+def HorizontalDutyAssessment.compliant
+    (a : HorizontalDutyAssessment) : Prop :=
+  a.natureOfRightConsidered ∧
+  a.natureOfDutyConsidered ∧
+  (a.dutyImposedToIdentifiedExtent → a.applicableToIdentifiedExtent)
+
+/-- A private duty cannot be imposed beyond the extent of applicability. -/
+theorem section8_two_private_duty_confined_to_applicable_extent
+    (a : HorizontalDutyAssessment)
+    (h : a.compliant) :
+    a.dutyImposedToIdentifiedExtent →
+      a.applicableToIdentifiedExtent :=
+  h.2.2
+
+/-- If the right is not applicable to the identified extent, section 8(2)
+does not support imposing a private duty to that extent. -/
+theorem section8_two_no_private_duty_outside_applicable_extent
+    (a : HorizontalDutyAssessment)
+    (h : a.compliant)
+    (hNotApplicable : ¬ a.applicableToIdentifiedExtent) :
+    ¬ a.dutyImposedToIdentifiedExtent := by
+  intro hDuty
+  exact hNotApplicable (h.2.2 hDuty)
+
+
 end SouthAfricaConstitution.Rights
