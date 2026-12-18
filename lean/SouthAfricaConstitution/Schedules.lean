@@ -916,9 +916,15 @@ structure Schedule6AnnexureA where
   halfAssemblySeatsAllocatedFromRegionalLists : Prop
   remainingSeatsFromNationalOrFallbackRegionalLists : Prop
   candidatesOrderedByPartyPreference : Prop
+  candidateListLengthDoesNotExceedAssemblySeats : Prop
   regionalAndNationalSeatAllocationFormulaApplied : Prop
   electionCommissionDesignatesRepresentativesWithinTwoDays : Prop
   duplicateCandidateDesignationResolvedByPartyWithinTwoDays : Prop
+  commissionPublishesFinalRepresentativeLists : Prop
+  listsSupplementedAtMostOnceWithinFirst12Months : Prop
+  vacanciesFilledByNextQualifiedAvailableCandidateOnOriginalList : Prop
+  partyMembershipCessationCausesLossOfMembershipSubjectToEnablingAct : Prop
+  existingPartyMayChangeName : Prop
   provincialLegislatureSeatsDeterminedUnderSection105 : Prop
 
 def Schedule6AnnexureA.valid (a : Schedule6AnnexureA) : Prop :=
@@ -926,9 +932,15 @@ def Schedule6AnnexureA.valid (a : Schedule6AnnexureA) : Prop :=
   a.halfAssemblySeatsAllocatedFromRegionalLists ∧
   a.remainingSeatsFromNationalOrFallbackRegionalLists ∧
   a.candidatesOrderedByPartyPreference ∧
+  a.candidateListLengthDoesNotExceedAssemblySeats ∧
   a.regionalAndNationalSeatAllocationFormulaApplied ∧
   a.electionCommissionDesignatesRepresentativesWithinTwoDays ∧
   a.duplicateCandidateDesignationResolvedByPartyWithinTwoDays ∧
+  a.commissionPublishesFinalRepresentativeLists ∧
+  a.listsSupplementedAtMostOnceWithinFirst12Months ∧
+  a.vacanciesFilledByNextQualifiedAvailableCandidateOnOriginalList ∧
+  a.partyMembershipCessationCausesLossOfMembershipSubjectToEnablingAct ∧
+  a.existingPartyMayChangeName ∧
   a.provincialLegislatureSeatsDeterminedUnderSection105
 
 /-- Annexure B's Government of National Unity readings temporarily changed
@@ -936,34 +948,60 @@ presidential consultation, Executive Deputy President, Cabinet allocation
 and removal provisions until 30 April 1999. -/
 structure Schedule6AnnexureB where
   presidentialConsultationWithExecutiveDeputyPresidents : Prop
+  executiveDeputyPresidentPartyThreshold : Nat
+  ifNoOrOnePartyMeetsThresholdLargestAndSecondLargestQualify : Prop
+  cabinetMinisterMaximumFromAssembly : Nat
+  cabinetMinisterMaximumOutsideAssembly : Nat
+  participatingPartyPortfolioThreshold : Nat
+  cabinetPortfoliosAllocatedBySeatQuotaAndSurplus : Prop
   executiveDeputyPresidentDesignationByQualifyingParties : Prop
   cabinetPortfoliosAllocatedProportionallyAmongParticipatingParties : Prop
   ministerAppointmentsAndDismissalsFollowUnityConsultationRules : Prop
+  deputyMinisterPostsAllocatedBySameFormula : Prop
+  ministersIndividuallyAndCollectivelyAccountable : Prop
+  ministersMustImplementCabinetPolicy : Prop
   temporaryReadingExpires30April1999 : Prop
 
 def Schedule6AnnexureB.valid (b : Schedule6AnnexureB) : Prop :=
   b.presidentialConsultationWithExecutiveDeputyPresidents ∧
+  b.executiveDeputyPresidentPartyThreshold = 80 ∧
+  b.ifNoOrOnePartyMeetsThresholdLargestAndSecondLargestQualify ∧
+  b.cabinetMinisterMaximumFromAssembly = 27 ∧
+  b.cabinetMinisterMaximumOutsideAssembly = 1 ∧
+  b.participatingPartyPortfolioThreshold = 20 ∧
+  b.cabinetPortfoliosAllocatedBySeatQuotaAndSurplus ∧
   b.executiveDeputyPresidentDesignationByQualifyingParties ∧
   b.cabinetPortfoliosAllocatedProportionallyAmongParticipatingParties ∧
   b.ministerAppointmentsAndDismissalsFollowUnityConsultationRules ∧
+  b.deputyMinisterPostsAllocatedBySameFormula ∧
+  b.ministersIndividuallyAndCollectivelyAccountable ∧
+  b.ministersMustImplementCabinetPolicy ∧
   b.temporaryReadingExpires30April1999
 
 /-- Annexure C applied the Government of National Unity portfolio-allocation
 and consensus rules to provincial Executive Councils. -/
 structure Schedule6AnnexureC where
+  executiveCouncilMemberMaximum : Nat
+  participatingPartyPortfolioThresholdPercent : Nat
   provincialExecutiveCouncilPortfoliosAllocatedProportionally : Prop
   premierConsultsParticipatingPartyLeaders : Prop
   portfolioAppointmentsAndVariationsFollowConsensusRules : Prop
   premierOrPartyLeaderPrevailsOnSpecifiedDisagreements : Prop
   executiveCouncilActsInNationalUnitySpirit : Prop
+  membersAccountableIndividuallyAndCollectively : Prop
+  membersMustImplementCouncilPolicy : Prop
   temporaryReadingExpiresAtNewPremierOrProvincialConstitution : Prop
 
 def Schedule6AnnexureC.valid (c : Schedule6AnnexureC) : Prop :=
+  c.executiveCouncilMemberMaximum = 10 ∧
+  c.participatingPartyPortfolioThresholdPercent = 10 ∧
   c.provincialExecutiveCouncilPortfoliosAllocatedProportionally ∧
   c.premierConsultsParticipatingPartyLeaders ∧
   c.portfolioAppointmentsAndVariationsFollowConsensusRules ∧
   c.premierOrPartyLeaderPrevailsOnSpecifiedDisagreements ∧
   c.executiveCouncilActsInNationalUnitySpirit ∧
+  c.membersAccountableIndividuallyAndCollectively ∧
+  c.membersMustImplementCouncilPolicy ∧
   c.temporaryReadingExpiresAtNewPremierOrProvincialConstitution
 
 /-- Annexure D amended specified former-constitution policing, defence,
