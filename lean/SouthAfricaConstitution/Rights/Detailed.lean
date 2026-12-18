@@ -255,6 +255,26 @@ def LandReformObligation.legislativeDutyDischarged
     (r : LandReformObligation) : Prop :=
   r.section25Subsection6LegislationEnacted
 
+theorem landReformAssessmentDoesNotConflateSection25NineDuty
+    (r : LandReformObligation)
+    (hMeasures :
+      r.reasonableMeasuresWithinAvailableResourcesForCitizensToGainEquitableLandAccess)
+    (hNoInsecureTenure :
+      ¬ r.legallyInsecureTenureDueToPastRacialDiscrimination)
+    (hNoQualifyingDispossession :
+      ¬ r.dispossessionAfter19June1913DueToPastRacialDiscrimination)
+    (hNoDeparture : ¬ r.reformMeasureDepartsFromSection25)
+    (hLegislationAbsent : ¬ r.legislativeDutyDischarged) :
+    r.compliant ∧ ¬ r.legislativeDutyDischarged := by
+  refine ⟨?_, hLegislationAbsent⟩
+  refine ⟨hMeasures, ?_, ?_, ?_⟩
+  · intro h
+    exact False.elim (hNoInsecureTenure h)
+  · intro h
+    exact False.elim (hNoQualifyingDispossession h)
+  · intro h
+    exact False.elim (hNoDeparture h)
+
 /-- Section 26: access and progressive-realisation duties are distinct
 from the procedural protections triggered by an eviction or demolition. -/
 structure HousingRight where
