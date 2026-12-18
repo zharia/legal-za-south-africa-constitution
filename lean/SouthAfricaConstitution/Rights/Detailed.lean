@@ -288,7 +288,7 @@ structure SocialRightsGuarantee where
 
 def SocialRightsGuarantee.complete (r : SocialRightsGuarantee) : Prop :=
   (∀ right, right ∈ [SocialRight.accessToHealthCareIncludingReproductiveCare,
-    .sufficientFood, .sufficientWater, .socialSecurity] →
+    .accessToSufficientFood, .accessToSufficientWater, .accessToSocialSecurity] →
     right ∈ r.accessRights) ∧
   (r.unableToSupportSelfAndDependants →
     SocialRight.appropriateSocialAssistanceWhenUnableToSupportSelfAndDependants ∈
