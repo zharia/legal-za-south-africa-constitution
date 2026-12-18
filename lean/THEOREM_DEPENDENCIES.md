@@ -212,8 +212,9 @@ The three proofs expose the two-part minimum identified in *Doctors for Life*: a
   - `bhf_information_sufficiency_is_subject_matter_specific`
   - `bhf_participation_information_is_not_substantive_rationality_review`
   - `bhf_parliament_not_bound_to_adopt_public_submissions`
+  - `bhf_received_public_submission_must_be_considered`
 
-This bounded model records the unanimous CCT 251/25 information threshold, separates procedural participation review from substantive rationality review, and makes explicit that Parliament is not obliged to adopt every public submission. It does not collapse the distinct, split CCT 269/25 judgment or its majority/minority reasoning into the unanimous ruling.
+The submission-response model is separate from the information-sufficiency assessment: Parliament must consider submissions received through a meaningful process, but is not obliged to adopt them. This avoids making non-adoption a condition of adequate information. It does not collapse the distinct, split CCT 269/25 judgment or its majority/minority reasoning into the unanimous ruling.
 
 ### Schedule 3: NCOP party-delegate allocation
 
