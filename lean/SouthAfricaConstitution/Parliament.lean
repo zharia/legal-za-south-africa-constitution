@@ -275,27 +275,98 @@ def section77MoneyBillSubjects : List MoneyBillSubject :=
 structure MoneyBillClassification where
   subject : MoneyBillSubject
   onlyPermittedIncidentalOrTaxAndDirectChargeMatters : Prop
+  directChargeIsNotSection214Exception : Prop
 
 def MoneyBillClassification.valid (b : MoneyBillClassification) : Prop :=
-  b.onlyPermittedIncidentalOrTaxAndDirectChargeMatters
+  b.onlyPermittedIncidentalOrTaxAndDirectChargeMatters ∧
+  (match b.subject with
+   | .directChargeAgainstNationalRevenueFund =>
+       b.directChargeIsNotSection214Exception
+   | _ => True)
 
-/-- Section 79: the President assents or refers a Bill back on constitutional
-reservations; after reconsideration a residual referral to the Constitutional
-Court is available in the circumstances specified by the section. -/
+/-- Section 78: the Mediation Committee has nine National Assembly members
+and one NCOP delegate from each province. A version or question is agreed
+only with support from at least five members of each group. -/
+structure MediationCommitteeComposition where
+  assemblyRepresentatives : Nat
+  ncopProvincialDelegates : Nat
+  assemblyMembersElectedUnderProportionalPartyRepresentation : Prop
+  oneDelegateDesignatedByEachProvince : Prop
+
+def MediationCommitteeComposition.valid
+    (m : MediationCommitteeComposition) : Prop :=
+  m.assemblyRepresentatives = 9 ∧
+  m.ncopProvincialDelegates = 9 ∧
+  m.assemblyMembersElectedUnderProportionalPartyRepresentation ∧
+  m.oneDelegateDesignatedByEachProvince
+
+structure MediationCommitteeDecision where
+  assemblyRepresentativesSupporting : Nat
+  ncopRepresentativesSupporting : Nat
+
+def MediationCommitteeDecision.agreed
+    (d : MediationCommitteeDecision) : Prop :=
+  d.assemblyRepresentativesSupporting ≥ 5 ∧
+  d.ncopRepresentativesSupporting ≥ 5
+
+theorem section78_agreement_requires_five_from_each_group
+    (d : MediationCommitteeDecision)
+    (h : d.agreed) :
+    d.assemblyRepresentativesSupporting ≥ 5 ∧
+    d.ncopRepresentativesSupporting ≥ 5 := h
+
+/-- Section 79: the NCOP participates in reconsideration when the
+President's reservations concern an NCOP procedural matter or the original
+Bill followed one of the constitutionally specified routes. -/
 structure PresidentialBillDecision where
   billPassedByParliament : Prop
   presidentAssentsAndSigns : Prop
   constitutionalReservationsExist : Prop
   billReferredBackForReconsideration : Prop
+  reservationsConcernNCOPProceduralMatter : Prop
+  originalBillUsedSection74_1_2_or_3b_orSection76 : Prop
+  ncopParticipatesInReconsideration : Prop
   reservationsFullyAccommodatedAfterReconsideration : Prop
   referredToConstitutionalCourt : Prop
+  constitutionalCourtDecidesBillConstitutional : Prop
+
+def PresidentialBillDecision.ncopParticipationRequired
+    (d : PresidentialBillDecision) : Prop :=
+  d.reservationsConcernNCOPProceduralMatter ∨
+  d.originalBillUsedSection74_1_2_or_3b_orSection76
 
 def PresidentialBillDecision.compliant
     (d : PresidentialBillDecision) : Prop :=
-  d.billPassedByParliament →
+  (d.billPassedByParliament →
     (d.presidentAssentsAndSigns ∨
       (d.constitutionalReservationsExist ∧
-       d.billReferredBackForReconsideration))
+       d.billReferredBackForReconsideration))) ∧
+  (d.billReferredBackForReconsideration →
+    (d.ncopParticipationRequired →
+      d.ncopParticipatesInReconsideration) ∧
+    (d.reservationsFullyAccommodatedAfterReconsideration →
+      d.presidentAssentsAndSigns) ∧
+    (¬ d.reservationsFullyAccommodatedAfterReconsideration →
+      (d.presidentAssentsAndSigns ∨ d.referredToConstitutionalCourt))) ∧
+  (d.referredToConstitutionalCourt ∧
+    d.constitutionalCourtDecidesBillConstitutional →
+      d.presidentAssentsAndSigns)
+
+theorem section79_required_ncop_participation
+    (d : PresidentialBillDecision)
+    (h : d.compliant)
+    (hReferred : d.billReferredBackForReconsideration)
+    (hRequired : d.ncopParticipationRequired) :
+    d.ncopParticipatesInReconsideration :=
+  (h.2.1 hReferred).1 hRequired
+
+theorem section79_accommodated_reservations_require_assent
+    (d : PresidentialBillDecision)
+    (h : d.compliant)
+    (hReferred : d.billReferredBackForReconsideration)
+    (hAccommodated : d.reservationsFullyAccommodatedAfterReconsideration) :
+    d.presidentAssentsAndSigns :=
+  (h.2.1 hReferred).2.1 hAccommodated
 
 /-- Section 80: one third of National Assembly members may apply within
 30 days after assent for constitutional review of an Act. -/
