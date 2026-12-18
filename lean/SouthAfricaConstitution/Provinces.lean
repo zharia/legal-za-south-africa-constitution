@@ -452,6 +452,40 @@ def ProvincialNoConfidenceMotion.valid
   (m.excludesPremier → m.premierReconstitutesExecutiveCouncil) ∧
   (m.targetsPremier → m.premierAndCouncilResign)
 
+
+/-- Sections 142–145: adoption, permissible content, certification,
+assent, publication and custody of a provincial constitution. -/
+structure ProvincialConstitutionProcedure where
+  votesFor : Nat
+  totalLegislatureMembers : Nat
+  textSubmittedBySpeakerToConstitutionalCourt : Prop
+  consistentWithNationalConstitution : Prop
+  mayVaryProvincialStructuresAndProcedures : Prop
+  mayProvideForTraditionalMonarch : Prop
+  section1ValuesAndChapter3Respected : Prop
+  remainsWithinProvincialCompetence : Prop
+  constitutionalCourtCertifiesComplianceWithSections142And143 : Prop
+  premierAssentsAndSigns : Prop
+  publishedInNationalGovernmentGazette : Prop
+  commencementOnPublicationOrLaterConstitutionalDate : Prop
+  signedTextConclusiveEvidence : Prop
+  signedTextEntrustedToConstitutionalCourt : Prop
+
+def ProvincialConstitutionProcedure.valid
+    (p : ProvincialConstitutionProcedure) : Prop :=
+  p.votesFor * 3 ≥ p.totalLegislatureMembers * 2 ∧
+  p.textSubmittedBySpeakerToConstitutionalCourt ∧
+  p.consistentWithNationalConstitution ∧
+  (p.mayVaryProvincialStructuresAndProcedures ∨
+    p.mayProvideForTraditionalMonarch ∨ True) ∧
+  p.section1ValuesAndChapter3Respected ∧
+  p.remainsWithinProvincialCompetence ∧
+  p.constitutionalCourtCertifiesComplianceWithSections142And143 ∧
+  p.premierAssentsAndSigns ∧ p.publishedInNationalGovernmentGazette ∧
+  p.commencementOnPublicationOrLaterConstitutionalDate ∧
+  p.signedTextConclusiveEvidence ∧
+  p.signedTextEntrustedToConstitutionalCourt
+
 /-- Section 146(2)–(3): national legislation prevails over Schedule 4
 provincial legislation only on the listed national-interest/coordination
 grounds. -/
@@ -465,6 +499,7 @@ inductive NationalLegislationPrecedenceGround where
   | equalOpportunityOrAccessToGovernmentServices
   | environmentalProtection
   | unreasonableProvincialPrejudiceToOtherProvinceOrCountry
+  | impedesNationalEconomicPolicy
   deriving DecidableEq, Repr
 
 structure LegislativeConflict where
@@ -476,6 +511,9 @@ structure LegislativeConflict where
   ncopDecisionRejected : Prop
   daysSinceFirstNCOPSitting : Nat
   ncopReasonsIfRejectedForwardedWithinDays : Nat
+  lawMadeUnderActOfParliamentOrProvincialAct : Prop
+  courtMustResolveNecessityDispute : Prop
+  courtGivesDueRegardToNCOPDecision : Prop
 
 def LegislativeConflict.ncopApprovalCondition
     (c : LegislativeConflict) : Prop :=
@@ -485,12 +523,18 @@ def LegislativeConflict.ncopApprovalCondition
 def LegislativeConflict.nationalLawPrevails
     (c : LegislativeConflict) : Prop :=
   c.nationalLegislationAppliesUniformly ∧ c.groundApplies ∧
-  c.ncopApprovalCondition
+  (¬ c.lawMadeUnderActOfParliamentOrProvincialAct ∨
+    c.ncopApprovalCondition)
 
 def LegislativeConflict.rejectionReasonsTimely
     (c : LegislativeConflict) : Prop :=
   c.ncopDecisionRejected →
     c.ncopReasonsIfRejectedForwardedWithinDays ≤ 30
+
+def LegislativeConflict.necessityDisputeProperlyConsidered
+    (c : LegislativeConflict) : Prop :=
+  c.courtMustResolveNecessityDispute →
+    c.courtGivesDueRegardToNCOPDecision
 
 def LegislativeConflict.provincialLawPrevailsIfNoGround
     (groundApplies : Prop) : Prop := ¬ groundApplies
