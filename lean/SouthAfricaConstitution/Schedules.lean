@@ -1111,9 +1111,11 @@ def schedule6AmendedVoteQuota
 theorem schedule6AmendedQuotaDoesNotAddOneAfterDivision :
     schedule6AmendedVoteQuota 100 20 10 2 = 8 := by rfl
 
-/-- Schedule 6 Annexure A preserves old Schedule 2 item 5(a)–(d): a
-regional quota is the regional vote total divided by reserved seats plus one,
-with one added after disregarding fractions. -/
+/-- PROVISIONAL HISTORICAL MODEL: this is the working transcription
+hypothesis for old Schedule 2 item 5(a)–(d). The prior Constitution's
+authoritative Schedule 2 text is not present in the pinned source corpus, so
+the regional quota formula and its recalculation variant are not yet source-
+verified and must not be treated as a completed legal transcription. -/
 def schedule6RegionalVoteQuota
     (regionalVotes seatsReserved : Nat) : Nat :=
   regionalVotes / (seatsReserved + 1) + 1
