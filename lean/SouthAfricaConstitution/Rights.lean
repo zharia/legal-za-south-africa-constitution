@@ -24,6 +24,19 @@ inductive Holder where
   | juristicPerson
   deriving DecidableEq, Repr
 
+/-- Section 7(1): the Bill of Rights is the cornerstone of democracy,
+affirms the democratic values of dignity, equality and freedom, and enshrines
+the rights of all people in the country. -/
+structure BillOfRightsFoundingStatus where
+  cornerstoneOfDemocracy : Prop
+  affirmsDignityEqualityAndFreedom : Prop
+  rightsOfAllPeopleEnshrined : Prop
+
+def BillOfRightsFoundingStatus.valid
+    (b : BillOfRightsFoundingStatus) : Prop :=
+  b.cornerstoneOfDemocracy ∧ b.affirmsDignityEqualityAndFreedom ∧
+  b.rightsOfAllPeopleEnshrined
+
 /-- The four distinct positive obligations imposed on the state by section 7(2). -/
 inductive StateDuty where
   | respect
@@ -186,6 +199,13 @@ structure HorizontalApplication where
   natureOfRightConsidered : Prop
   natureOfDutyConsidered : Prop
   applicable : Prop
+
+/-- Section 8(1)–(2): all law is bound by the Bill of Rights; private
+persons and juristic persons are bound to the extent that a right is
+applicable, with the nature of the right and duty taken into account. -/
+def HorizontalApplication.compliant
+    (a : HorizontalApplication) : Prop :=
+  a.natureOfRightConsidered ∧ a.natureOfDutyConsidered
 
 /-- Section 36(1)'s enumerated considerations. -/
 inductive LimitationFactor where
