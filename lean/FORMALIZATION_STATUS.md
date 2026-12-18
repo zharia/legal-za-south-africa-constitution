@@ -43,6 +43,17 @@
 - [x] Section 32 right/implementation distinction, including formal proofs of the state-information and third-party-information limbs.
 - [x] Section 9(3) listed grounds remain non-exhaustive in the model.
 - [x] Section 25(6) tenure relief remains conditional on the qualifying insecure-tenure circumstance.
+- [x] Sections 15(2)–(3) and 16(2): public-institution religious observances, recognition of personal/family-law systems and the exact excluded-expression categories.
+- [x] Section 21: universal movement/exit rights are distinguished from citizen-only entry/residence/passport rights.
+- [x] Section 22: citizen choice right is separated from the permission to regulate practice by law.
+- [x] Section 25: expropriation compensation is modelled as payable, all five listed compensation circumstances are required in the assessment, property/public-interest definitions are represented, and land-reform subsections (5)–(9) distinguish citizens' equitable access, the 19 June 1913 threshold, section 36-qualified reform measures and Parliament's separate legislation duty.
+- [x] Section 26: eviction/demolition safeguards are conditional on an eviction or demolition.
+- [x] Section 27: food, water and social security are represented as access rights.
+- [x] Sections 30–31: explicit guarantee predicates include other organs of civil society.
+- [x] Section 33: action-specific standards are conditional on administrative action; subsection (3)'s legislative framework is separate.
+- [x] Section 35: prompt notice of legal-assistance rights, conditional state assignment, all four visitor classes with both communication and visit rights, and the distinct right not to testify are represented; fair-trial categories now number sixteen.
+- [x] Targeted semantic review of sections 15, 16, 21, 22, 25–27, 30–33 and 35 is recorded in `CLAUSE_REVIEW_LOG.tsv`; this is against the pinned historical English source only, not a current-law or case-law certification.
+- [x] Lean CI run `50277622355` passed for the targeted Bill of Rights refinements through commit `5ed0736`.
 - [x] Chapter 2 corrections and all source/register guards passed Lean CI run `50275742937` (37/37 build targets).
 
 - [x] Main rights catalogue, holders, duty-bearers and four section 7(2) state duties; the 108-cell right/duty coverage schema is defined, but factual/legal assessments are not populated.
@@ -76,7 +87,7 @@
 - [x] **Chapter 13:** revenue funds, equitable allocation, budgets, treasury, transfer stoppages, procurement, guarantees, remuneration, FFC, Reserve Bank, taxation and borrowing. Expanded clauses now specify national/provincial revenue-fund rules, treasury lapse/renewal process, FFC membership/appointments, fiscal allocations, taxes and municipal/provincial loans. Finance CI runs `50269613186`, `50269666438`, `50269717825` and `50269872012` passed; the Finance/General Provisions documentation run `50269908331` passed.
 - [x] **Chapter 14:** international agreements, customary international law, interpretation, self-determination, party funding, diligent performance, delegation, definitions, text precedence, transition and commencement. Added binding pre-commencement international agreements and the detailed commencement/repeal transition for provisions with staggered effective dates. Lean CI run `50269872012` and the final combined verification run `50269908331` passed.
 - [ ] Complete clause-by-clause audits for sections 42–243; current chapter modules are structural coverage, not exhaustive semantic transcriptions.
-- [x] Generate a navigational clause register from the pinned English source snapshot, with 243 section rows, 1,613 clause/text rows and explicit entries for six missing/defective source headings. CI validates source-line bounds and mapping integrity; all semantic assessments remain UNASSESSED.
+- [x] Generate a navigational clause register from the pinned English source snapshot, with 243 section rows, 1,690 clause/text rows and explicit entries for six missing/defective source headings. CI validates source-line bounds and mapping integrity; all semantic assessments remain UNASSESSED.
 - [ ] Formalise all institutional powers, exceptions, procedures, review mechanisms and temporal conditions in full.
 
 ### Schedules
