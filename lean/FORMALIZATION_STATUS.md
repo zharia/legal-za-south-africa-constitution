@@ -31,6 +31,8 @@
 
 ### Preamble and Chapter 1
 
+- [x] Add a source-span audit for all 27 clause/text records in sections 1–6, with explicit Lean declaration links and limitations; all 27 remain PARTIAL and HISTORICAL_SOURCE_ONLY. Section 6(1) is reconciled to the Eighteenth Amendment's twelve-language rule without altering the pinned historical corpus.
+
 - [x] Preamble acknowledgements and constitutional purposes enumerated.
 - [x] Section 1 founding elements enumerated and count proved.
 - [x] Section 1 Republic status (one, sovereign and democratic state) represented; section 2 invalidity consequences cover both law and conduct, with constitutional obligations separately required to be fulfilled.
