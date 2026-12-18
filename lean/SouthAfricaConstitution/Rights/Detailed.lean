@@ -1206,3 +1206,84 @@ theorem section35_has_sixteen_fair_trial_categories :
     section35FairTrialRights.length = 16 := by rfl
 
 end SouthAfricaConstitution.Rights.Detailed
+
+
+/-! ## Targeted socio-economic-rights precedent propositions -/
+
+/-- *Grootboom* (paras 42–44, 52 and order para 99): a housing programme
+must be comprehensive and coordinated, reasonable in design and execution,
+balanced across time horizons, responsive to crisis conditions, inclusive of
+significant segments, and attentive to people in desperate need. This is a
+bounded proposition record, not the whole of section 26 doctrine. -/
+structure GrootboomHousingProgramme where
+  withinAvailableResources : Prop
+  comprehensiveAndCoordinated : Prop
+  reasonableInConception : Prop
+  reasonablyImplemented : Prop
+  balancedAndFlexible : Prop
+  coversShortMediumAndLongTermNeeds : Prop
+  respondsToHousingCrises : Prop
+  doesNotExcludeSignificantSegments : Prop
+  continuouslyReviewed : Prop
+  temporaryReliefForPeopleInDesperateNeed : Prop
+
+def GrootboomHousingProgramme.compliant
+    (p : GrootboomHousingProgramme) : Prop :=
+  p.withinAvailableResources ∧
+  p.comprehensiveAndCoordinated ∧
+  p.reasonableInConception ∧
+  p.reasonablyImplemented ∧
+  p.balancedAndFlexible ∧
+  p.coversShortMediumAndLongTermNeeds ∧
+  p.respondsToHousingCrises ∧
+  p.doesNotExcludeSignificantSegments ∧
+  p.continuouslyReviewed ∧
+  p.temporaryReliefForPeopleInDesperateNeed
+
+theorem grootboom_reasonable_housing_programme_must_include_crisis_relief
+    (p : GrootboomHousingProgramme) (h : p.compliant) :
+    p.temporaryReliefForPeopleInDesperateNeed :=
+  h.2.2.2.2.2.2.2.2.2.2
+
+theorem grootboom_housing_programme_covers_all_time_horizons
+    (p : GrootboomHousingProgramme) (h : p.compliant) :
+    p.coversShortMediumAndLongTermNeeds :=
+  h.2.2.2.2.2.1
+
+/-- *Treatment Action Campaign (No 2)* (order para 135): this record is
+limited to the mother-to-child HIV transmission programme litigated in that
+case. It captures the required counselling, testing, medically indicated
+treatment, clinical judgment and counsellor training; it is not a general
+clinical protocol or a complete section 27 model. -/
+structure TACMotherToChildTransmissionProgramme where
+  withinAvailableResources : Prop
+  comprehensiveAndCoordinated : Prop
+  progressivelyRealisesAccessToHealthServices : Prop
+  counsellingAndTestingForPregnantWomen : Prop
+  counsellingOnRiskReductionOptions : Prop
+  appropriateTreatmentAvailableWhenMedicallyIndicated : Prop
+  publicCliniciansMayExerciseCaseSpecificMedicalJudgment : Prop
+  counsellorTrainingProvidedWhereNecessary : Prop
+
+def TACMotherToChildTransmissionProgramme.compliant
+    (p : TACMotherToChildTransmissionProgramme) : Prop :=
+  p.withinAvailableResources ∧
+  p.comprehensiveAndCoordinated ∧
+  p.progressivelyRealisesAccessToHealthServices ∧
+  p.counsellingAndTestingForPregnantWomen ∧
+  p.counsellingOnRiskReductionOptions ∧
+  p.appropriateTreatmentAvailableWhenMedicallyIndicated ∧
+  p.publicCliniciansMayExerciseCaseSpecificMedicalJudgment ∧
+  p.counsellorTrainingProvidedWhereNecessary
+
+theorem tac_mother_to_child_programme_must_allow_medically_indicated_treatment
+    (p : TACMotherToChildTransmissionProgramme) (h : p.compliant) :
+    p.appropriateTreatmentAvailableWhenMedicallyIndicated ∧
+      p.publicCliniciansMayExerciseCaseSpecificMedicalJudgment :=
+  ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2.1⟩
+
+theorem tac_programme_includes_counselling_testing_and_training
+    (p : TACMotherToChildTransmissionProgramme) (h : p.compliant) :
+    p.counsellingAndTestingForPregnantWomen ∧
+      p.counsellorTrainingProvidedWhereNecessary :=
+  ⟨h.2.2.2.1, h.2.2.2.2.2.2.2.2⟩
