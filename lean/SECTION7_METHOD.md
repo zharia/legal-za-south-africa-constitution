@@ -56,12 +56,15 @@ courts substituting their preferred policy for the constitutional standard
 and explains the role of reasonable legislative and other measures in
 socio-economic rights adjudication.
 
-`Glenister v President` [2011] ZACC 6, paras 190–192, confirms that section
-7(2) binds the executive and, in appropriate circumstances, Parliament; the
-state must choose reasonable measures to fulfil its positive duties, and
-international law informs the content of those duties. The judgment leaves a
-range of reasonable measures open rather than prescribing one institutional
-blueprint.
+`Glenister v President` [2011] ZACC 6, paras 189–196, confirms that
+section 7(2), read with sections 8(1), 39(1)(b) and 231(2), requires reasonable
+and effective measures. In the corruption context, the majority held that
+the State must establish an anti-corruption mechanism with adequate
+independence, including sufficient structural and operational autonomy and
+protection against undue political interference. The State retains a choice
+among reasonable institutional forms; the judgment does not prescribe one
+blueprint. A bounded formalisation of this holding is now recorded in
+`GlenisterAntiCorruptionMechanism` and the case-law register.
 
 ## Right-specific doctrinal starting points
 
