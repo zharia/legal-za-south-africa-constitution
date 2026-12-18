@@ -35,12 +35,15 @@
 - [x] Enumerate section 9(3) listed discrimination grounds.
 - [x] Separate section 12(1) personal-security protections.
 - [x] Distinguish section 29 basic-education and further-education guarantees.
-- [ ] Model section 7 positive state duties without collapsing respect, protect, promote and fulfil.
+- [x] Represent the four distinct section 7(2) duties: respect, protect, promote and fulfil.
+- [ ] Formalise the detailed scope and implementation of each section 7(2) duty.
 - [ ] Model section 8(3) common-law application/development and section 8(4) juristic-person rights.
 - [ ] Formalise section 36 with an explicit, reviewable interpretive record and evidential inputs.
-- [ ] Formalise section 37 emergency preconditions, duration, extension votes, review and derogation limits.
-- [ ] Formalise section 38 standing categories and remedial discretion.
-- [ ] Formalise section 39 interpretation duties and permissible sources.
+- [ ] Complete section 37: extension voting thresholds, judicial review, and detailed derogation limits (declaration conditions and basic duration caps are represented).
+- [x] Enumerate the five section 38 standing categories.
+- [ ] Formalise remedial discretion and the full section 38 remedy language.
+- [x] Represent section 39(1) value-promotion and international/foreign-law instructions.
+- [ ] Formalise sections 39(2)–(3): development of common law and customary law.
 - [ ] Verify all cross-references and subsection/paragraph numbering against the current text.
 
 ## Chapters 3–14 and schedules
@@ -61,19 +64,23 @@
 
 ## Engineering verification
 - [x] CI installs the Lean toolchain and runs Lake.
-- [ ] Confirm clean CI build on the corrected workflow.
+- [x] Confirm clean CI build on the corrected workflow (run 18).
 - [x] Pin exact Lean toolchain version rather than moving stable alias.
 - [ ] Add source-corpus integrity and provision-reference resolution checks.
-- [ ] Enforce no-sorry in completed modules.
+- [x] Add CI rejection of `sorry` and `admit` placeholders; verify the updated guard run.
 - [ ] Audit axioms and imported dependencies.
 - [ ] Publish reproducible build and proof-status report.
 
 ## Current status
 
 The model now has a Chapter 2 structural layer: a catalogue of the principal
-rights in sections 9–35, holder and duty-bearer types, a contextual horizontal
-application record, the section 36 limitation gates and enumerated factors,
-and the section 37 non-derogable table. This is not yet a complete semantic
+rights in sections 9–35, holder and duty-bearer types, the four distinct
+section 7(2) duties, a contextual horizontal-application record, the section 36
+limitation gates and enumerated factors, section 37 emergency declaration and
+duration structures, the non-derogable table, section 38 standing categories,
+and section 39(1) interpretive instructions. Selected clauses of sections 9,
+12 and 29 have more detailed enumerations. This remains a partial structural
+formalisation, not a complete semantic account of every right. This is not yet a complete semantic
 formalisation of each right or a substitute for binding interpretation.
 
 The supplied `en/02.md` has a material numbering defect: its limitation
