@@ -57,8 +57,10 @@ def main() -> None:
         raise SystemExit("The 2026 unanimous information-sufficiency holding must link to its bounded formalisation")
     if recent["integration_status"] != "TARGETED_PROPOSITION_MODELLED":
         raise SystemExit("The unanimous CCT 251/25 information holding must retain targeted, not full, integration status")
-    if "separate majority/minority reasoning remains open" not in recent["limitations"]:
-        raise SystemExit("The 2026 register must preserve the unresolved split CCT 269/25 integration")
+    if "PremierNCOPMajorityAssessment.reasonable" not in recent["model_link"] or "PremierNCOPMinorityAssessment.unreasonable" not in recent["model_link"]:
+        raise SystemExit("The 2026 CCT 269/25 majority and minority analyses must have separate formal models")
+    if "Majiedt J's first judgment remains minority reasoning" not in recent["limitations"]:
+        raise SystemExit("The 2026 register must preserve the binding majority outcome and distinct minority reasoning")
     grootboom = by_citation.get("[2000] ZACC 19")
     if grootboom is None or grootboom["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "GrootboomHousingProgramme.compliant" not in grootboom["model_link"]:
         raise SystemExit("Grootboom housing-programme proposition must be linked to its bounded model")
