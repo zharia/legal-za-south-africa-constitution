@@ -637,6 +637,8 @@ def NCOPPrivilege.valid (p : NCOPPrivilege) : Prop :=
 with the qualified committee-exclusion power. -/
 structure NCOPPublicParticipation where
   publicInvolvementFacilitated : Prop
+  meaningfulOpportunityProvided : Prop
+  measuresEnableUseOfOpportunity : Prop
   businessConductedOpenly : Prop
   sittingsAndCommitteeSittingsPublic : Prop
   accessAndSearchMeasuresReasonable : Prop
