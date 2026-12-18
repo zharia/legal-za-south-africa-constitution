@@ -397,4 +397,88 @@ def section1FoundingElements : List Section1FoundingElement :=
 theorem section1_has_fourteen_enumerated_elements :
     section1FoundingElements.length = 14 := by rfl
 
+
+/-! ## Clause-level refinements: citizenship and language duties -/
+
+/-- Section 3(3) is a legislative duty with three distinct subject matters.
+It does not itself prescribe the detailed statutory grounds or procedures. -/
+structure CitizenshipLegislationDuty where
+  providesForAcquisition : Prop
+  providesForLoss : Prop
+  providesForRestoration : Prop
+
+def CitizenshipLegislationDuty.discharge
+    (d : CitizenshipLegislationDuty) : Prop :=
+  d.providesForAcquisition ∧ d.providesForLoss ∧ d.providesForRestoration
+
+theorem section3_3_requires_all_three_legislative_subjects
+    (d : CitizenshipLegislationDuty)
+    (h : d.discharge) :
+    d.providesForAcquisition ∧ d.providesForLoss ∧
+      d.providesForRestoration := h
+
+/-- Section 6(2): the constitutional duty is to take practical and positive
+measures directed to the two stated ends. The ends are not converted into a
+strict guarantee that every measure immediately achieves its intended result. -/
+structure Section6_2LanguageDuty where
+  practicalMeasuresTaken : Prop
+  positiveMeasuresTaken : Prop
+  measuresDirectedToElevatingStatus : Prop
+  measuresDirectedToAdvancingUse : Prop
+
+def Section6_2LanguageDuty.discharge
+    (d : Section6_2LanguageDuty) : Prop :=
+  d.practicalMeasuresTaken ∧ d.positiveMeasuresTaken ∧
+  d.measuresDirectedToElevatingStatus ∧ d.measuresDirectedToAdvancingUse
+
+theorem section6_2_discharge_requires_practical_and_positive_measures
+    (d : Section6_2LanguageDuty)
+    (h : d.discharge) :
+    d.practicalMeasuresTaken ∧ d.positiveMeasuresTaken :=
+  ⟨h.1, h.2.1⟩
+
+/-- Section 6(4): regulation and monitoring must be pursued through both
+legislative and other measures; parity of esteem and equitable treatment are
+separate requirements, not synonyms for regulation. -/
+structure Section6_4LanguageAdministration where
+  legislativeMeasuresForRegulationAndMonitoring : Prop
+  otherMeasuresForRegulationAndMonitoring : Prop
+  parityOfEsteem : Prop
+  equitableTreatment : Prop
+
+def Section6_4LanguageAdministration.compliant
+    (a : Section6_4LanguageAdministration) : Prop :=
+  a.legislativeMeasuresForRegulationAndMonitoring ∧
+  a.otherMeasuresForRegulationAndMonitoring ∧
+  a.parityOfEsteem ∧ a.equitableTreatment
+
+theorem section6_4_compliance_requires_both_measure_types
+    (a : Section6_4LanguageAdministration)
+    (h : a.compliant) :
+    a.legislativeMeasuresForRegulationAndMonitoring ∧
+      a.otherMeasuresForRegulationAndMonitoring :=
+  ⟨h.1, h.2.1⟩
+
+/-- Section 6(5)(a): the Board's function includes creating conditions for
+development and use, not merely recording promotional activity. -/
+structure LanguageBoardDevelopmentDuty where
+  promotesDevelopmentAndUseOfOfficialLanguages : Prop
+  createsConditionsForOfficialLanguageDevelopmentAndUse : Prop
+  promotesDevelopmentAndUseOfKhoiNamaAndSanLanguages : Prop
+  createsConditionsForKhoiNamaAndSanLanguageDevelopmentAndUse : Prop
+
+def LanguageBoardDevelopmentDuty.compliant
+    (d : LanguageBoardDevelopmentDuty) : Prop :=
+  d.promotesDevelopmentAndUseOfOfficialLanguages ∧
+  d.createsConditionsForOfficialLanguageDevelopmentAndUse ∧
+  d.promotesDevelopmentAndUseOfKhoiNamaAndSanLanguages ∧
+  d.createsConditionsForKhoiNamaAndSanLanguageDevelopmentAndUse
+
+theorem section6_5_a_requires_promotion_and_condition_creation
+    (d : LanguageBoardDevelopmentDuty)
+    (h : d.compliant) :
+    d.promotesDevelopmentAndUseOfOfficialLanguages ∧
+      d.createsConditionsForOfficialLanguageDevelopmentAndUse :=
+  ⟨h.1, h.2.1⟩
+
 end SouthAfricaConstitution
