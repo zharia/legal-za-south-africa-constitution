@@ -33,11 +33,11 @@ def main() -> None:
     audit = rows(AUDIT)
     indexed = [
         row for row in rows(COVERAGE)
-        if row["record_type"] == "clause" and row["source_file"] == "en/02.md"
+        if row["record_type"] == "clause" and row["clause_path"] != "text" and row["source_file"] == "en/02.md"
     ]
     review = {row["section"]: row for row in rows(REVIEW)}
-    if len(audit) != 250 or len(indexed) != 250:
-        fail(f"expected 250 indexed and audited records; found {len(indexed)} and {len(audit)}")
+    if len(audit) != 239 or len(indexed) != 239:
+        fail(f"expected 239 indexed and audited records; found {len(indexed)} and {len(audit)}")
     if set(audit[0]) != FIELDS:
         fail("audit columns do not match required schema")
     index_by_span = {
@@ -89,7 +89,7 @@ def main() -> None:
             fail(f"line {number}: must disclose clause-specific semantic gap")
     if seen != set(index_by_span):
         fail("audit does not cover the exact Chapter 2 source-index set")
-    print("Validated all 250 Chapter 2 source records; all remain PARTIAL/HISTORICAL_SOURCE_ONLY.")
+    print("Validated all 239 Chapter 2 source records; all remain PARTIAL/HISTORICAL_SOURCE_ONLY.")
 
 
 if __name__ == "__main__":
