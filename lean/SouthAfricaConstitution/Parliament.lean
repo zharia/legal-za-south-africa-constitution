@@ -159,25 +159,40 @@ structure AssemblyPublicParticipation where
   sittingsPublic : Prop
   committeeSittingsPublic : Prop
   accessControlsReasonable : Prop
+  publicExcludedFromCommittee : Prop
   exclusionOfPublicFromCommitteeReasonableAndJustifiable : Prop
 
 def AssemblyPublicParticipation.compliant
     (p : AssemblyPublicParticipation) : Prop :=
   p.publicInvolvementFacilitated ∧ p.businessConductedOpenly ∧
-  p.sittingsPublic ∧ p.committeeSittingsPublic ∧ p.accessControlsReasonable
+  p.sittingsPublic ∧ p.committeeSittingsPublic ∧ p.accessControlsReasonable ∧
+  (p.publicExcludedFromCommittee →
+    p.exclusionOfPublicFromCommitteeReasonableAndJustifiable)
 
-/-- Section 65: in the NCOP, provincial delegations vote as delegations on
-questions where the Constitution prescribes that voting method. -/
-structure NCOPDelegationVote where
+/-- Section 65(1): the ordinary NCOP voting rule gives each province
+one vote, and a question is agreed only with at least five provinces in favour. -/
+structure NCOPProvincialVote where
+  provincesVotingFor : Nat
+  totalProvinces : Nat
+
+def NCOPProvincialVote.passed (v : NCOPProvincialVote) : Prop :=
+  v.provincesVotingFor ≥ 5 ∧ v.provincesVotingFor ≤ v.totalProvinces
+
+/-- Section 75(2) displaces section 65 for ordinary Bills not affecting
+provinces: each delegate has one vote, one third must be present, and a
+majority of votes cast decides, with a casting vote on a tie. -/
+structure Section75CouncilVote where
   delegatesPresent : Nat
   totalDelegates : Nat
   votesFor : Nat
   votesAgainst : Nat
+  presidingDelegateCastsDecidingVoteOnTie : Prop
 
-def NCOPDelegationVote.quorumSatisfied (v : NCOPDelegationVote) : Prop :=
+def Section75CouncilVote.quorumSatisfied (v : Section75CouncilVote) : Prop :=
   v.delegatesPresent * 3 ≥ v.totalDelegates
 
-def NCOPDelegationVote.passed (v : NCOPDelegationVote) : Prop :=
-  v.votesFor > v.votesAgainst
+def Section75CouncilVote.passed (v : Section75CouncilVote) : Prop :=
+  v.votesFor > v.votesAgainst ∨
+  (v.votesFor = v.votesAgainst ∧ v.presidingDelegateCastsDecidingVoteOnTie)
 
 end SouthAfricaConstitution.Parliament
