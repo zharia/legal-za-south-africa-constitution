@@ -15,6 +15,7 @@ CHAPTER2_AUDIT = Path("CHAPTER2_CLAUSE_AUDIT.tsv")
 CHAPTER3_AUDIT = Path("CHAPTER3_CLAUSE_AUDIT.tsv")
 CHAPTER4_AUDIT = Path("CHAPTER4_CLAUSE_AUDIT.tsv")
 CHAPTER5_AUDIT = Path("CHAPTER5_CLAUSE_AUDIT.tsv")
+CHAPTER6_AUDIT = Path("CHAPTER6_CLAUSE_AUDIT.tsv")
 CHAPTER12_AUDIT = Path("CHAPTER12_CLAUSE_AUDIT.tsv")
 CHAPTER14_AUDIT = Path("CHAPTER14_CLAUSE_AUDIT.tsv")
 REQUIRED_COLUMNS = {
@@ -111,15 +112,15 @@ def main() -> None:
             fail(f"unknown section source-mapping status for section {number}")
 
     audit_rows = []
-    for audit_path in (CHAPTER1_AUDIT, CHAPTER2_AUDIT, CHAPTER3_AUDIT, CHAPTER4_AUDIT, CHAPTER5_AUDIT, CHAPTER12_AUDIT, CHAPTER14_AUDIT):
+    for audit_path in (CHAPTER1_AUDIT, CHAPTER2_AUDIT, CHAPTER3_AUDIT, CHAPTER4_AUDIT, CHAPTER5_AUDIT, CHAPTER6_AUDIT, CHAPTER12_AUDIT, CHAPTER14_AUDIT):
         with audit_path.open(encoding="utf-8", newline="") as handle:
             audit_rows.extend(csv.DictReader(handle, delimiter="\t"))
     audit_by_span = {
         (int(row["section"]), row["source_file"], row["source_line_start"], row["source_line_end"]): row
         for row in audit_rows
     }
-    if len(audit_rows) != 783 or len(audit_by_span) != 783:
-        fail("Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 12 and Chapter 14 audits must contain 783 unique source spans")
+    if len(audit_rows) != 1083 or len(audit_by_span) != 1083:
+        fail("Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 12 and Chapter 14 audits must contain 1083 unique source spans")
 
     matched_audit: set[tuple[int, str, str, str]] = set()
     for row in clauses:
@@ -152,7 +153,7 @@ def main() -> None:
     print(
         f"Validated {len(sections)} section records and {len(clauses)} clause/text records; "
         f"{defective_headings} source-heading defects remain explicit. "
-        "Chapter 1: 27 partial; Chapter 2: 250 partial; Chapter 3: 22 partial; Chapter 4: 338 partial; Chapter 5: 105 partial; Chapter 12: 7 partial; Chapter 14: 34 modelled; remaining 916 clause/text records unassessed."
+        "Chapter 1: 27 partial; Chapter 2: 250 partial; Chapter 3: 22 partial; Chapter 4: 338 partial; Chapter 5: 105 partial; Chapter 6: 300 partial; Chapter 12: 7 partial; Chapter 14: 34 modelled; remaining 616 clause/text records unassessed."
     )
 
 
