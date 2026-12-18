@@ -686,6 +686,7 @@ structure ParliamentaryParticipationInformationAssessment where
   legislativeImportanceAndImpactConsidered : Prop
   perfectOrFinalisedInformationNotUniversallyRequired : Prop
   processInquiryDistinctFromSubstantiveRationality : Prop
+  parliamentNotBoundToAdoptPublicSubmissions : Prop
 
 def ParliamentaryParticipationInformationAssessment.valid
     (a : ParliamentaryParticipationInformationAssessment) : Prop :=
@@ -693,7 +694,8 @@ def ParliamentaryParticipationInformationAssessment.valid
   a.sufficiencyAssessedBySubjectMatter ∧
   a.legislativeImportanceAndImpactConsidered ∧
   a.perfectOrFinalisedInformationNotUniversallyRequired ∧
-  a.processInquiryDistinctFromSubstantiveRationality
+  a.processInquiryDistinctFromSubstantiveRationality ∧
+  a.parliamentNotBoundToAdoptPublicSubmissions
 
 theorem bhf_information_sufficiency_is_subject_matter_specific
     (a : ParliamentaryParticipationInformationAssessment)
@@ -707,6 +709,15 @@ theorem bhf_participation_information_is_not_substantive_rationality_review
     (h : a.valid) :
     a.processInquiryDistinctFromSubstantiveRationality :=
   h.2.2.2.2
+
+
+/-- Public participation entitles the public to be heard and considered;
+it does not require Parliament to adopt every submission. -/
+theorem bhf_parliament_not_bound_to_adopt_public_submissions
+    (a : ParliamentaryParticipationInformationAssessment)
+    (h : a.valid) :
+    a.parliamentNotBoundToAdoptPublicSubmissions :=
+  h.2.2.2.2.2
 
 /-! ## Premier of the Western Cape: separate majority and minority reasoning -/
 
