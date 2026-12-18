@@ -415,3 +415,9 @@ The formalisation is complete only when:
 7. the legal interpretation has been independently reviewed.
 
 Until then, the project must be described as a substantial, compiling formal model with identified gaps—not as a completed formalisation of the Constitution.
+
+## Exhaustive PARTIAL-clause remediation inventory (18 December 2026)
+
+- Added `CLAUSE_REMEDIATION_QUEUE.tsv` with one row for each of the **1,555 PARTIAL numbered clauses** in Chapters 1–13. Every row carries the source span, existing Lean declaration trace, operative-rule assessment, recorded gap, legal-currency flag, a clause-specific remediation direction and a completion gate. The queue is deliberately marked OPEN throughout: creating an inventory is not legal analysis and does not convert historical source coverage into current-law verification.
+- Added `scripts/check-clause-remediation-queue.py` and wired it into Lean CI. It checks exact parity with all 13 chapter audits, unique clause keys, chapter/declaration/gap/currency trace integrity, required remediation fields and permitted status values. This prevents a partial clause silently disappearing from the work inventory or being marked current-law verified without completion.
+- **Important limitation:** this commit does not claim the 1,555 clauses are legally resolved. The queue makes the outstanding work enumerable and CI-enforced. Current-law amendment/commencement review, binding authority analysis, clause-specific Lean proofs, factual application inputs and independent legal review remain open for each applicable row. The pinned source snapshot is not itself a current consolidated constitutional text.
