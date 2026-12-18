@@ -36,7 +36,7 @@
 ## Current-law consolidation source audit
 
 - [x] Add `CURRENT_LAW_SOURCE_AUDIT.md` documenting the official-source hierarchy and the stale consolidated PDF. The DOJ/Juta Act 108 PDF still carries the Eighteenth Amendment as PENDLEX and reproduces pre-amendment section 6, while later Gazette instruments establish proclamation and corrected signature particulars. It is not a valid sole current-law consolidation source.
-- [ ] Complete the provision-by-provision amendment-to-model concordance and reconcile each affected Lean declaration against its amending Act, commencement and transitional provisions.
+- [ ] Complete the provision-by-provision amendment-to-model concordance for all eighteen instruments and reconcile each affected Lean declaration against its amending Act, commencement and transitional provisions. The bounded First Amendment reconciliation is complete: s 90(4), Schedule 2 item 1, Schedule 6 item 22(2), and the express 4 February 1997 deemed-effective date are separately represented and CI-guarded.
 
 ## Scope and source baseline
 
