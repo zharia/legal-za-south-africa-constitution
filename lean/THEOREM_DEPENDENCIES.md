@@ -304,3 +304,15 @@ from its substantive elements:
 
 The model does not decide whether discrimination occurred or whether it was
 unfair; those remain evidence- and context-dependent legal assessments.
+
+
+CI now guards the section 8 and section 9 theorem names as source anchors,
+including `section8_two_private_duty_confined_to_applicable_extent`,
+`section8_three_b_limiting_development_requires_section36`,
+`section8_four_no_entitlement_without_both_compatibilities`,
+`section9_three_state_prohibition_source`,
+`section9_four_person_prohibition_source`,
+`section9_no_prohibition_without_discrimination` and
+`section9_no_prohibition_without_unfairness`. This protects the documented
+proof chain against accidental deletion or renaming; it does not prove that
+the legal interpretation is exhaustive.
