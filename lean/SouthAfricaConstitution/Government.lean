@@ -74,6 +74,51 @@ def section41CooperationMechanisms : List CooperationMechanism :=
 theorem section41_has_six_cooperation_mechanisms :
     section41CooperationMechanisms.length = 6 := by rfl
 
+/-- Section 40(2) and 41(1): every sphere and every organ within each sphere
+is bound by the co-operative government principles. -/
+structure CooperativeGovernmentConduct where
+  actorsAreAllSpheresAndOrgans : Prop
+  preservesPeaceUnityAndIndivisibility : Prop
+  securesWellBeingOfPeople : Prop
+  providesEffectiveTransparentAccountableCoherentGovernment : Prop
+  loyalToConstitutionRepublicAndPeople : Prop
+  respectsOtherSpheresStatusInstitutionsPowersAndFunctions : Prop
+  exercisesOnlyConferredPowersAndFunctions : Prop
+  avoidsEncroachmentOnOtherSpheresIntegrity : Prop
+  fostersFriendlyRelations : Prop
+  assistsAndSupportsOtherSpheres : Prop
+  informsAndConsultsOnCommonInterest : Prop
+  coordinatesActionsAndLegislation : Prop
+  adheresToAgreedProcedures : Prop
+  avoidsLegalProceedingsAgainstOtherSpheres : Prop
+
+def CooperativeGovernmentConduct.compliant
+    (c : CooperativeGovernmentConduct) : Prop :=
+  c.actorsAreAllSpheresAndOrgans ∧
+  c.preservesPeaceUnityAndIndivisibility ∧
+  c.securesWellBeingOfPeople ∧
+  c.providesEffectiveTransparentAccountableCoherentGovernment ∧
+  c.loyalToConstitutionRepublicAndPeople ∧
+  c.respectsOtherSpheresStatusInstitutionsPowersAndFunctions ∧
+  c.exercisesOnlyConferredPowersAndFunctions ∧
+  c.avoidsEncroachmentOnOtherSpheresIntegrity ∧
+  c.fostersFriendlyRelations ∧ c.assistsAndSupportsOtherSpheres ∧
+  c.informsAndConsultsOnCommonInterest ∧
+  c.coordinatesActionsAndLegislation ∧
+  c.adheresToAgreedProcedures ∧
+  c.avoidsLegalProceedingsAgainstOtherSpheres
+
+/-- Section 40(2): the three spheres must conduct their activities within
+the Chapter 3 parameters, not merely recognise their distinctive status. -/
+structure SphereChapterCompliance where
+  sphere : Sphere
+  observesChapter3Principles : Prop
+  activitiesWithinChapter3Parameters : Prop
+
+def SphereChapterCompliance.compliant
+    (s : SphereChapterCompliance) : Prop :=
+  s.observesChapter3Principles ∧ s.activitiesWithinChapter3Parameters
+
 /-- Section 41(2): national legislation must provide both intergovernmental
 relations structures and dispute-settlement mechanisms. -/
 structure IntergovernmentalRelationsLegislation where
