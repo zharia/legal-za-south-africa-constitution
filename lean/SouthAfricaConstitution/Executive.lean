@@ -295,14 +295,10 @@ theorem section89_2_disqualification_for_misconduct
       c.ground = .seriousMisconduct) :
     ¬ c.receivesBenefitsOfOffice ∧ ¬ c.servesInPublicOffice := by
   have hcon := h hr
-  cases c.ground with
-  | seriousViolationOfConstitutionOrLaw =>
-      exact hcon
-  | seriousMisconduct =>
-      exact hcon
-  | inabilityToPerformFunctions =>
-      cases hg with
-      | inl hbad => cases hbad
-      | inr hbad => cases hbad
+  rcases hg with hg | hg
+  · rw [hg] at hcon
+    exact hcon
+  · rw [hg] at hcon
+    exact hcon
 
 end SouthAfricaConstitution.Executive
