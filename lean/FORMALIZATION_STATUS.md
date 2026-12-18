@@ -39,7 +39,7 @@
 ### Chapter 2 — Bill of Rights
 
 - [x] Main rights catalogue, holders, duty-bearers and section 7(2) duties.
-- [x] Sections 7–8: limitation-source distinction, institutional binding, horizontal application, common-law development and juristic-person rights.
+- [x] Sections 7–8: limitation-source distinction, institutional binding, horizontal application, conditional common-law application/development, section 36 constraint and dual-nature juristic-person compatibility.
 - [x] Section 9: equality, affirmative measures, direct/indirect discrimination, horizontal prohibition, legislative duty and listed-ground presumption.
 - [x] Sections 10–18: dignity, life, personal security, slavery/servitude/forced labour, privacy, conscience/religion, expression, assembly and association.
 - [x] Sections 19–24: political rights, citizenship, movement/residence, trade/occupation, labour relations and environment.
@@ -48,7 +48,7 @@
 - [x] Section 36 limitation gates and five factors represented as factors to be considered, not independent merits hurdles.
 - [x] Section 37 emergency declaration, extension thresholds, derogation constraints, exact non-derogable extents and detention safeguards.
 - [x] Section 38 standing categories and remedial forms.
-- [x] Section 39(1)–(3) interpretation and preservation of additional rights.
+- [x] Section 39(1)–(3): mandatory founding-value and international-law considerations, permissive foreign-law consideration, interpretive duties in legislation/common-law/customary-law development, and preservation of additional consistent rights.
 - [ ] Complete clause-by-clause source audit for every right, qualification and cross-reference.
 - [ ] Add evidential and interpretive inputs for open-textured standards, including reasonableness, fairness, necessity and proportionality.
 - [ ] Validate section 37 interpretation and non-derogable extents against binding case law.
@@ -104,7 +104,7 @@
 ## Current status
 
 The root Lean module imports the formalisation modules for the Preamble and all
-14 chapters. The Bill of Rights has the most detailed treatment; the other
+14 chapters. The Bill of Rights has the most detailed treatment, including explicit sections 8(3)–(4) and 39(1)–(3) predicates; the other
 chapters currently have structural models for their principal institutions,
 competences, procedures and thresholds. Schedules 1–5 are partially modelled,
 Schedule 1A has map-reference coverage, and Schedules 6–7 remain outstanding.
