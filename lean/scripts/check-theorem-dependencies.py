@@ -7,9 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = {
     "SouthAfricaConstitution/Rights.lean": ["import Lean"],
-    "SouthAfricaConstitution/Rights/Detailed.lean": [
-        "expropriationConsidersEveryRelevantListedCompensationCircumstance",
-        "section25DoesNotRequireEveryListedFactorInEveryCase","import SouthAfricaConstitution.Rights"],
+    "SouthAfricaConstitution/Rights/Detailed.lean": ["import SouthAfricaConstitution.Rights"],
     "SouthAfricaConstitution/Government.lean": ["import Lean"],
     "SouthAfricaConstitution/Executive.lean": ["import Lean"],
     "SouthAfricaConstitution/Parliament.lean": ["import Lean"],
@@ -44,6 +42,10 @@ ROOT_IMPORTS = [
     "import SouthAfricaConstitution.Interpretation",
 ]
 CHAIN_ANCHORS = {
+    "SouthAfricaConstitution/Rights/Detailed.lean": [
+        "expropriationConsidersEveryRelevantListedCompensationCircumstance",
+        "section25DoesNotRequireEveryListedFactorInEveryCase",
+    ],
     "SouthAfricaConstitution/Executive.lean": [
         "first_amendment_schedule2_item1_covers_acting_president",
         "section90_four_previously_sworn_acting_president_does_not_repeat_oath",
@@ -130,6 +132,11 @@ def check_unique_dictionary_keys() -> None:
             keys = [key.value for key in node.value.keys if isinstance(key, ast.Constant)]
             if len(keys) != len(set(keys)):
                 raise SystemExit("EXPECTED contains duplicate module keys; an entry would silently overwrite another")
+            if any(not isinstance(value, ast.List) or any(
+                not isinstance(item, ast.Constant) or not isinstance(item.value, str) or not item.value.startswith("import ")
+                for item in value.elts
+            ) for value in node.value.values):
+                raise SystemExit("EXPECTED may contain only literal import-line lists; theorem anchors belong in CHAIN_ANCHORS")
             return
     raise SystemExit("EXPECTED import-boundary dictionary was not found")
 
