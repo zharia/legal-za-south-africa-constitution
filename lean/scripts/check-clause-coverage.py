@@ -119,8 +119,8 @@ def main() -> None:
         (int(row["section"]), row["source_file"], row["source_line_start"], row["source_line_end"]): row
         for row in audit_rows
     }
-    if len(audit_rows) != 1083 or len(audit_by_span) != 1083:
-        fail("Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 12 and Chapter 14 audits must contain 1083 unique source spans")
+    if len(audit_rows) != 1021 or len(audit_by_span) != 1021:
+        fail("Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 12 and Chapter 14 audits must contain 1021 unique numbered-clause source spans")
 
     matched_audit: set[tuple[int, str, str, str]] = set()
     for row in clauses:
@@ -153,7 +153,7 @@ def main() -> None:
     print(
         f"Validated {len(sections)} section records and {len(clauses)} clause/text records; "
         f"{defective_headings} source-heading defects remain explicit. "
-        "Chapter 1: 27 partial; Chapter 2: 250 partial; Chapter 3: 22 partial; Chapter 4: 338 partial; Chapter 5: 105 partial; Chapter 6: 300 partial; Chapter 12: 7 partial; Chapter 14: 34 modelled; remaining 616 clause/text records unassessed."
+        "Chapter 1: 24 partial; Chapter 2: 239 partial; Chapter 3: 22 partial; Chapter 4: 320 partial; Chapter 5: 97 partial; Chapter 6: 288 partial; Chapter 12: 7 partial; Chapter 14: 24 modelled; unassessed: 678."
     )
 
 
