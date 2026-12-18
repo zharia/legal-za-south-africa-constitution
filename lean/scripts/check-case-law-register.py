@@ -47,6 +47,10 @@ def main() -> None:
     recent = by_citation.get("[2026] ZACC 44")
     if recent is None or "Majiedt J" not in recent["pinpoint_paragraphs"] or "Kollapen J" not in recent["pinpoint_paragraphs"]:
         raise SystemExit("The 2026 consolidated public-participation authority must preserve both judgments")
+    if "bhf_information_sufficiency_is_subject_matter_specific" not in recent["model_link"]:
+        raise SystemExit("The 2026 unanimous information-sufficiency holding must link to its bounded formalisation")
+    if "separate majority/minority reasoning remains open" not in recent["limitations"]:
+        raise SystemExit("The 2026 register must preserve the unresolved split CCT 269/25 integration")
     sonke = by_citation.get("[2020] ZACC 26")
     if sonke is None or sonke["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "StateDuty.polarity" not in sonke["model_link"]:
         raise SystemExit("Sonke section 7(2) duty-polarity proposition must be linked to the model")
