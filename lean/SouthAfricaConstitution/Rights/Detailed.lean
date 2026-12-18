@@ -403,8 +403,10 @@ theorem stateInformationRightSurvivesAbsentImplementingLegislation
   exact ⟨stateHeldInformationDoesNotDependOnPurpose c hHeld hState,
     hNoLegislation⟩
 
-/-- Section 33: administrative action and reasons are distinct guarantees. -/
+/-- Section 33 separates the conditional guarantees governing a
+particular administrative action from the state's legislative framework duty. -/
 structure AdministrativeActionRight where
+  administrativeActionOccurs : Prop
   actionLawful : Prop
   actionReasonable : Prop
   actionProcedurallyFair : Prop
@@ -417,11 +419,30 @@ structure AdministrativeActionRight where
 
 def AdministrativeActionRight.compliant
     (a : AdministrativeActionRight) : Prop :=
-  a.actionLawful ∧ a.actionReasonable ∧ a.actionProcedurallyFair ∧
-  (a.adverseEffectOnRights → a.writtenReasonsProvided) ∧
+  (a.administrativeActionOccurs →
+    a.actionLawful ∧ a.actionReasonable ∧ a.actionProcedurallyFair ∧
+    (a.adverseEffectOnRights → a.writtenReasonsProvided)) ∧
   a.nationalLegislationEnacted ∧ a.legislationProvidesCourtOrTribunalReview ∧
   a.legislationImposesStateDutyToGiveEffect ∧
   a.legislationPromotesEfficientAdministration
+
+theorem administrativeActionMustMeetSection33Standards
+    (a : AdministrativeActionRight)
+    (h : a.compliant)
+    (hAction : a.administrativeActionOccurs) :
+    a.actionLawful ∧ a.actionReasonable ∧ a.actionProcedurallyFair ∧
+      (a.adverseEffectOnRights → a.writtenReasonsProvided) :=
+  h.1 hAction
+
+theorem absenceOfAdministrativeActionDoesNotImposeActionSpecificConditions
+    (a : AdministrativeActionRight)
+    (h : a.compliant)
+    (hNoAction : ¬ a.administrativeActionOccurs) :
+    a.nationalLegislationEnacted ∧
+      a.legislationProvidesCourtOrTribunalReview ∧
+      a.legislationImposesStateDutyToGiveEffect ∧
+      a.legislationPromotesEfficientAdministration :=
+  ⟨h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩
 
 /-- Section 34: access to a fair public hearing before a court or, where
 appropriate, an independent and impartial tribunal or forum. -/
@@ -548,6 +569,35 @@ def MarriageRecognition.valid (m : MarriageRecognition) : Prop :=
     m.recognisedByNationalLegislation) →
     m.recognitionConsistentWithConstitution
 
+/-- Section 15(3)(a)(ii)–(b): legislation may recognise systems of personal
+and family law under a tradition or adhered to by persons professing a
+particular religion, subject to the Constitution. -/
+structure PersonalFamilyLawSystemRecognition where
+  systemUnderTraditionOrReligiousPersonalFamilyLaw : Prop
+  recognisedByNationalLegislation : Prop
+  recognitionConsistentWithSection15AndConstitution : Prop
+
+def PersonalFamilyLawSystemRecognition.valid
+    (r : PersonalFamilyLawSystemRecognition) : Prop :=
+  (r.systemUnderTraditionOrReligiousPersonalFamilyLaw ∧
+    r.recognisedByNationalLegislation) →
+    r.recognitionConsistentWithSection15AndConstitution
+
+/-- Section 15(2): observances at state or state-aided institutions are
+permitted only under appropriate public-authority rules, on an equitable
+basis, and with free and voluntary attendance. -/
+structure PublicInstitutionReligiousObservance where
+  conductedAtStateOrStateAidedInstitution : Prop
+  followsAppropriatePublicAuthorityRules : Prop
+  conductedOnEquitableBasis : Prop
+  attendanceFreeAndVoluntary : Prop
+
+def PublicInstitutionReligiousObservance.permitted
+    (r : PublicInstitutionReligiousObservance) : Prop :=
+  r.conductedAtStateOrStateAidedInstitution →
+    r.followsAppropriatePublicAuthorityRules ∧
+    r.conductedOnEquitableBasis ∧ r.attendanceFreeAndVoluntary
+
 /-- Section 16(1): the five express forms within freedom of expression. -/
 inductive ExpressionGuarantee where
   | freedomOfPressAndOtherMedia
@@ -564,6 +614,32 @@ def section16ExpressionGuarantees : List ExpressionGuarantee :=
 
 theorem section16_has_five_expression_guarantees :
     section16ExpressionGuarantees.length = 5 := by rfl
+
+/-- Section 16(2): these categories are outside the protection conferred by
+section 16(1), with the incitement-to-harm element required for the hatred limb. -/
+structure ExpressionExclusion where
+  propagandaForWar : Prop
+  incitementOfImminentViolence : Prop
+  advocacyOfHatredBasedOnRaceEthnicityGenderOrReligion : Prop
+  constitutesIncitementToCauseHarm : Prop
+
+def ExpressionExclusion.outsideSection16Protection
+    (e : ExpressionExclusion) : Prop :=
+  e.propagandaForWar ∨ e.incitementOfImminentViolence ∨
+  (e.advocacyOfHatredBasedOnRaceEthnicityGenderOrReligion ∧
+    e.constitutesIncitementToCauseHarm)
+
+theorem hatredAdvocacyAloneIsNotTheSection16TwoExclusion
+    (e : ExpressionExclusion)
+    (hNoWar : ¬ e.propagandaForWar)
+    (hNoViolence : ¬ e.incitementOfImminentViolence)
+    (hNoIncitementToHarm : ¬ e.constitutesIncitementToCauseHarm) :
+    ¬ e.outsideSection16Protection := by
+  intro h
+  rcases h with hWar | hViolence | ⟨_, hHarm⟩
+  · exact hNoWar hWar
+  · exact hNoViolence hViolence
+  · exact hNoIncitementToHarm hHarm
 
 /-- Section 18: everyone has the right to freedom of association. -/
 structure FreedomOfAssociation where
