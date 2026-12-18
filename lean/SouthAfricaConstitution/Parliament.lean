@@ -253,6 +253,7 @@ structure BillIntroductionRoute where
   introducedByNCOPMemberOrCommittee : Prop
   billIsMoneyBill : Prop
   billProvidesForSection214Legislation : Prop
+  billMayBeIntroducedInNCOPUnderSection73_3 : Prop
   introducedByResponsibleNationalFinanceCabinetMember : Prop
   referredToOtherHouseAfterPassageWhenRequired : Prop
 
@@ -262,7 +263,10 @@ def BillIntroductionRoute.valid (b : BillIntroductionRoute) : Prop :=
     ((b.billIsMoneyBill ∨ b.billProvidesForSection214Legislation) →
       b.introducedByResponsibleNationalFinanceCabinetMember)) ∧
   (b.billIntroducedInNCOP →
-    b.billIsSection76_3Bill ∧ b.introducedByNCOPMemberOrCommittee) ∧
+    b.billIsSection76_3Bill ∧
+    ¬ b.billIsMoneyBill ∧ ¬ b.billProvidesForSection214Legislation ∧
+    b.billMayBeIntroducedInNCOPUnderSection73_3 ∧
+    b.introducedByNCOPMemberOrCommittee) ∧
   b.referredToOtherHouseAfterPassageWhenRequired
 
 /-! ## Section 74: constitutional amendment entrenchment -/
@@ -317,6 +321,7 @@ structure AmendmentPublicProcess where
   councilPublicDebateWhereCouncilApprovalNotRequired : Prop
   notPutToAssemblyVoteWithin30DaysOfIntroductionOrTabling : Prop
   publicAndProvincialCommentsSubmittedForTabling : Prop
+  containsOnlyConstitutionalAmendmentsAndConnectedMatters : Prop
 
 /-- Section 74(4)–(8): amendment Bills contain only connected
 amendment matters, require advance publication/consultation and a 30-day
@@ -327,7 +332,8 @@ def AmendmentPublicProcess.valid (p : AmendmentPublicProcess) : Prop :=
   (¬ p.amendmentRequiresNCOPApproval →
     p.councilPublicDebateWhereCouncilApprovalNotRequired) ∧
   p.notPutToAssemblyVoteWithin30DaysOfIntroductionOrTabling ∧
-  p.publicAndProvincialCommentsSubmittedForTabling
+  p.publicAndProvincialCommentsSubmittedForTabling ∧
+  p.containsOnlyConstitutionalAmendmentsAndConnectedMatters
 
 /-- Section 76 applicability includes Schedule 4 Bills and the enumerated
 constitutional/statutory subjects, as well as specified financial Bills. -/
@@ -579,12 +585,10 @@ structure ParliamentaryActSafekeeping where
   signedOriginalEntrustedToPresident : Prop
   presidentKeepsOriginalSafely : Prop
   certifiedCopyConclusiveEvidence : Prop
-  certifiedCopyAccessibleToPublic : Prop
 
 def ParliamentaryActSafekeeping.valid
     (a : ParliamentaryActSafekeeping) : Prop :=
   a.signedOriginalEntrustedToPresident ∧
-  a.presidentKeepsOriginalSafely ∧
-  a.certifiedCopyConclusiveEvidence ∧ a.certifiedCopyAccessibleToPublic
+  a.presidentKeepsOriginalSafely ∧ a.certifiedCopyConclusiveEvidence
 
 end SouthAfricaConstitution.Parliament
