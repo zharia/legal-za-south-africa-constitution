@@ -465,8 +465,8 @@ structure MarriageRecognition where
   recognitionConsistentWithConstitution : Prop
 
 def MarriageRecognition.valid (m : MarriageRecognition) : Prop :=
-  m.marriageUnderTraditionReligionOrPersonalFamilyLaw →
-    m.recognisedByNationalLegislation ∧
+  (m.marriageUnderTraditionReligionOrPersonalFamilyLaw ∧
+    m.recognisedByNationalLegislation) →
     m.recognitionConsistentWithConstitution
 
 /-- Section 16(1): the five express forms within freedom of expression. -/
@@ -510,16 +510,19 @@ def EducationAccessRight.guaranteed (e : EducationAccessRight) : Prop :=
 /-- Section 29(2): language-of-choice rights in public education are
 qualified by reasonable practicability, equitable access and redress. -/
 structure PublicEducationLanguageRight where
-  officialLanguageOfChoice : Prop
+  officialLanguageOfChoiceProvided : Prop
   reasonablyPracticable : Prop
+  allReasonableEducationalAlternativesConsidered : Prop
   equitableAccessConsidered : Prop
+  practicabilityConsidered : Prop
   needToRedressPastRacialDiscriminationConsidered : Prop
 
 def PublicEducationLanguageRight.guaranteed
     (r : PublicEducationLanguageRight) : Prop :=
-  r.officialLanguageOfChoice →
-    (r.reasonablyPracticable ∧ r.equitableAccessConsidered ∧
-      r.needToRedressPastRacialDiscriminationConsidered)
+  (r.reasonablyPracticable → r.officialLanguageOfChoiceProvided) ∧
+  r.allReasonableEducationalAlternativesConsidered ∧
+  r.equitableAccessConsidered ∧ r.practicabilityConsidered ∧
+  r.needToRedressPastRacialDiscriminationConsidered
 
 /-- Section 29(3): independent educational institutions may be established
 at private expense, subject to the express non-discrimination, registration
