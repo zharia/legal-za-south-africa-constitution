@@ -23,7 +23,8 @@
 - [x] Add source-corpus integrity check for all 33 English Markdown files in CI.
 - [ ] Add provision-reference resolution checks.
 - [x] Add a source-line clause register for all 243 section references and validate its source bounds, module mappings and deliberately unassessed status in CI.
-- [x] Add a targeted Chapter 14 source-to-model review ledger for sections 231–243, with CI validation of source ranges and Lean declaration references; the ledger remains historical-source-only and does not certify exhaustive clause semantics or current-law status. The generated register contains 1,693 clause/text records; its inferred paths still require editorial validation. `scripts/generate-clause-coverage.py --check` reproduces the register byte-for-byte in CI. Lean CI run `50274777247` passed all 37 Lean build jobs, deterministic register generation, and all source/register guards.
+- [x] Add a targeted Chapter 14 source-to-model review ledger for sections 231–243, with CI validation of source ranges and Lean declaration references.
+- [x] Complete a bounded clause-by-clause audit of all 34 Chapter 14 source records: 23 modelled, 10 partially modelled and one unmodelled; CI validates the audit against the source index and referenced Lean declarations. This is historical-source-only, not current-law certification. The generated register contains 1,693 clause/text records; its inferred paths still require editorial validation. `scripts/generate-clause-coverage.py --check` reproduces the register byte-for-byte in CI. Lean CI run `50274777247` passed all 37 Lean build jobs, deterministic register generation, and all source/register guards.
 
 ## Coverage by chapter
 
