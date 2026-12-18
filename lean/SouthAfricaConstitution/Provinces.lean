@@ -549,7 +549,10 @@ def LegislativeConflict.ncopApprovalCondition
 
 def LegislativeConflict.nationalLawPrevails
     (c : LegislativeConflict) : Prop :=
-  c.nationalLegislationAppliesUniformly ∧ c.groundApplies ∧
+  c.groundApplies ∧
+  (c.nationalLegislationAppliesUniformly ∨
+    c.ground = .unreasonableProvincialPrejudiceToOtherProvinceOrCountry ∨
+    c.ground = .impedesNationalEconomicPolicy) ∧
   (¬ c.lawMadeUnderActOfParliamentOrProvincialAct ∨
     c.ncopApprovalCondition)
 
