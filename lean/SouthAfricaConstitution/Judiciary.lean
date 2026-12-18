@@ -482,8 +482,80 @@ def JudicialServiceCommissionComposition.valid
   j.commissionHasConstitutionalAndStatutoryPowers ∧
   j.mayAdviseNationalGovernmentOnJudiciaryAndJustice
 
+/-- Section 178(7): deputies act as automatic alternates for the
+Chief Justice and the President of the Supreme Court of Appeal when either
+is temporarily unable to serve on the Commission. -/
+structure JudicialServiceCommissionDeputyAlternates where
+  chiefJusticeTemporarilyUnable : Prop
+  deputyChiefJusticeActsAsAlternate : Prop
+  supremeCourtOfAppealPresidentTemporarilyUnable : Prop
+  deputyPresidentOfSupremeCourtOfAppealActsAsAlternate : Prop
+
+def JudicialServiceCommissionDeputyAlternates.compliant
+    (a : JudicialServiceCommissionDeputyAlternates) : Prop :=
+  (a.chiefJusticeTemporarilyUnable →
+    a.deputyChiefJusticeActsAsAlternate) ∧
+  (a.supremeCourtOfAppealPresidentTemporarilyUnable →
+    a.deputyPresidentOfSupremeCourtOfAppealActsAsAlternate)
+
+theorem section178_seven_deputy_chief_justice_acts_when_required
+    (a : JudicialServiceCommissionDeputyAlternates)
+    (h : a.compliant)
+    (hUnable : a.chiefJusticeTemporarilyUnable) :
+    a.deputyChiefJusticeActsAsAlternate :=
+  h.1 hUnable
+
+theorem section178_seven_deputy_sca_president_acts_when_required
+    (a : JudicialServiceCommissionDeputyAlternates)
+    (h : a.compliant)
+    (hUnable : a.supremeCourtOfAppealPresidentTemporarilyUnable) :
+    a.deputyPresidentOfSupremeCourtOfAppealActsAsAlternate :=
+  h.2 hUnable
+
+/-- The original-member categories for which section 178(8) permits an
+alternate designation. The President is the appointing authority for
+presidentially appointed members; the other categories follow their
+constitutionally specified designating/nominating authority. -/
+inductive JudicialServiceCommissionAlternateCategory where
+  | judgePresidentDesignee
+  | practisingAdvocate
+  | practisingAttorney
+  | lawTeacher
+  | presidentialDesignee
+  deriving DecidableEq, Repr
+
+/-- Section 178(8) permits an alternate for each specified member, but does
+not require an alternate to be appointed. An appointment is valid only if
+made in the same manner as the original designation and only to serve when
+the member is temporarily unable for a constitutionally sufficient reason. -/
+inductive JudicialServiceCommissionAlternateReason where
+  | incapacity
+  | absenceFromRepublic
+  | otherSufficientReason
+  deriving DecidableEq, Repr
+
+structure JudicialServiceCommissionAlternateAppointment where
+  category : JudicialServiceCommissionAlternateCategory
+  designatedByOriginalAppointingOrNominatingAuthority : Prop
+  designatedInSameMannerAsOriginal : Prop
+  originalMemberTemporarilyUnable : Prop
+  reason : JudicialServiceCommissionAlternateReason
+
+def JudicialServiceCommissionAlternateAppointment.permitted
+    (a : JudicialServiceCommissionAlternateAppointment) : Prop :=
+  a.designatedByOriginalAppointingOrNominatingAuthority ∧
+  a.designatedInSameMannerAsOriginal ∧
+  a.originalMemberTemporarilyUnable
+
+theorem section178_eight_alternate_requires_same_manner_and_temporary_inability
+    (a : JudicialServiceCommissionAlternateAppointment)
+    (h : a.permitted) :
+    a.designatedInSameMannerAsOriginal ∧
+      a.originalMemberTemporarilyUnable :=
+  ⟨h.2.1, h.2.2⟩
+
 /-- Section 178(5)–(8): professional nominations, membership tenure,
-alternates and Commission advisory work. -/
+optional alternate appointments and Commission advisory work. -/
 structure JudicialServiceCommissionAdditionalRules where
   advocateNominees : Nat
   advocateVacancies : Nat
@@ -494,8 +566,8 @@ structure JudicialServiceCommissionAdditionalRules where
   appointmentsRepresentProfessionAsWhole : Prop
   NCOPMembersServeUntilJointReplacementOrVacancy : Prop
   otherMembersServeUntilReplacedByDesignatingAuthority : Prop
-  mayDesignateAlternatesForSpecifiedMembers : Prop
-  chiefJusticeOrSCAPresidentDeputyActsWhenTemporarilyUnavailable : Prop
+  deputyAlternates : JudicialServiceCommissionDeputyAlternates
+  optionalAlternateAppointments : List JudicialServiceCommissionAlternateAppointment
 
 def JudicialServiceCommissionAdditionalRules.valid
     (j : JudicialServiceCommissionAdditionalRules) : Prop :=
@@ -511,8 +583,9 @@ def JudicialServiceCommissionAdditionalRules.valid
     j.appointmentsRepresentProfessionAsWhole) ∧
   j.NCOPMembersServeUntilJointReplacementOrVacancy ∧
   j.otherMembersServeUntilReplacedByDesignatingAuthority ∧
-  j.mayDesignateAlternatesForSpecifiedMembers ∧
-  j.chiefJusticeOrSCAPresidentDeputyActsWhenTemporarilyUnavailable
+  j.deputyAlternates.compliant ∧
+  ∀ alternate, alternate ∈ j.optionalAlternateAppointments →
+    alternate.permitted
 
 /-- Section 179(5): the National Director's intervention and review powers
 are discretionary, while prosecution-policy and directive duties are
