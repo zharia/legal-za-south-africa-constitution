@@ -50,7 +50,7 @@ proof terms against their stated types. The project does not use custom axioms,
 unsafe declarations, admitted proofs or proof placeholders. The current source
 audit also found no use of `native_decide`, `run_tac` or `implemented_by`.
 
-The module import boundary and selected proof-dependency chains are documented in [THEOREM_DEPENDENCIES.md](THEOREM_DEPENDENCIES.md). This is a source-level map, not an exhaustive declaration-level dependency graph; the latter remains open.
+The module import boundary and selected proof-dependency chains are documented in [THEOREM_DEPENDENCIES.md](THEOREM_DEPENDENCIES.md). The selected chains now include the *Doctors for Life* two-part participation minimum across the three legislative spheres and the unanimous CCT 251/25 information-sufficiency boundary in *Board of Healthcare Funders*; the split CCT 269/25 reasoning remains explicitly separate. This is a source-level map, not an exhaustive declaration-level dependency graph; the latter remains open.
 
 The practical trusted computing base therefore includes:
 
