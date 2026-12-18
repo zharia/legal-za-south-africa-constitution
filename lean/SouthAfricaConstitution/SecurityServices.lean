@@ -141,12 +141,13 @@ structure IntelligenceOversight where
   nationalLegislationRegulatesObjectsPowersAndFunctions : Prop
   servicesCoordinated : Prop
   civilianInspectorAppointedByPresident : Prop
-  inspectorApprovedByTwoThirdsOfAssembly : Prop
+  inspectorVotesFor : Nat
+  totalAssemblyMembers : Nat
 
 def IntelligenceOversight.compliant
     (i : IntelligenceOversight) : Prop :=
   i.nationalLegislationRegulatesObjectsPowersAndFunctions ∧
   i.servicesCoordinated ∧ i.civilianInspectorAppointedByPresident ∧
-  i.inspectorApprovedByTwoThirdsOfAssembly
+  i.inspectorVotesFor * 3 ≥ i.totalAssemblyMembers * 2
 
 end SouthAfricaConstitution.SecurityServices
