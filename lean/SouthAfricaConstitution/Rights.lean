@@ -113,9 +113,6 @@ theorem bill_of_rights_has_27_principal_rights :
 theorem all_bill_of_rights_entries_are_distinct :
     allBillOfRights.Nodup := by decide
 
-/-- Section 7(2) assessment is contextual: the legal applicability of each
-duty to each right is an explicit interpretive premise, never silently
-assumed. Once applicable, the corresponding state duty must be discharged. -/
 /-- A section 7(2) assessment must carry traceable legal authority,
 case-specific evidence and an articulated reason. Non-empty text is a
 recording requirement, not proof that the source or conclusion is correct. -/
