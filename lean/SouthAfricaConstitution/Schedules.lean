@@ -385,6 +385,28 @@ theorem schedule1A_has_nine_provincial_boundary_entries :
 
 /-! ## Schedule 6: transitional arrangements -/
 
+/-- First Amendment Act 35 of 1997, section 4: although published in
+Government Gazette 18240 on 29 August 1997, the Act must be regarded as
+having taken effect on 4 February 1997. Dates use the repository's YYYYMMDD
+integer convention; this is a statutory deemed-effective date, not an
+inference from publication. -/
+structure FirstAmendmentCommencement where
+  gazettePublicationDate : Nat
+  deemedEffectiveDate : Nat
+
+def FirstAmendmentCommencement.valid
+    (c : FirstAmendmentCommencement) : Prop :=
+  c.gazettePublicationDate = 19970829 ∧
+  c.deemedEffectiveDate = 19970204 ∧
+  c.deemedEffectiveDate < c.gazettePublicationDate
+
+theorem first_amendment_deemed_effective_before_gazette_publication
+    (c : FirstAmendmentCommencement)
+    (h : c.valid) :
+    c.deemedEffectiveDate = 19970204 ∧
+      c.deemedEffectiveDate < c.gazettePublicationDate :=
+  ⟨h.2.1, h.2.2⟩
+
 /-- Schedule 6 item 22(2), inserted by the First Amendment: for the
 previous Constitution's provisions under the heading "National Unity and
 Reconciliation", the date 6 December 1993 is read as 11 May 1994. -/
