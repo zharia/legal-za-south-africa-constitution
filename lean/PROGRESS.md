@@ -4,7 +4,7 @@
 **Working branch:** `master`  
 **Tracker owner:** implementation workstream  
 **Last verified source baseline:** commit `e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49`  
-**Latest implementation commit:** `920d868` (section 78 mediation committee composition/decision thresholds; section 79 NCOP participation and presidential assent sequence; section 77 section 214 direct-charge exception).  
+**Latest implementation commits:** `d2ab13d`, `eed0ed8`, `9e98d06` (section 100 national intervention grounds and NCOP safeguards; section 80 interim suspension/costs; section 101 subordinate-instrument tabling and approval). Earlier Chapter 4 refinements are recorded below.  
 **Current status:** active; substantial formal model; not yet a complete semantic formalisation of current constitutional law.
 
 This file is the working progress ledger. It supersedes informal status summaries. Every item is classified as complete, in progress, or externally blocked. A checkbox is not marked complete merely because a heading or data type exists: semantic coverage requires the operative rule, qualifications, exceptions and temporal scope to be represented.
@@ -25,6 +25,10 @@ This file is the working progress ledger. It supersedes informal status summarie
 - [x] Corrected section 77 money-Bill classification to exclude the section 214 direct-charge exception.
 - [x] Lean CI passed for the section 41 refinement (`40787a2`).
 - [x] Lean CI passed for section 77–79 refinements at documentation head `03311eb` (run `50264620479`): all 37 Lean build jobs, source-baseline verification, sequential section-index verification and placeholder guard completed successfully.
+- [x] Section 100 now ties each intervention ground to its corresponding factual predicate, limits assumed responsibility to the necessary extent, requires written NCOP notice within 14 days, and models the 180-day approval/disapproval termination rules and regular review.
+- [x] Section 80 now distinguishes the Court's discretionary interim suspension and costs powers, with the statutory preconditions represented and proved as implications.
+- [x] Section 101 now models conditional tabling and parliamentary approval requirements for subordinate instruments where national legislation specifies them.
+- [ ] Verify the consolidated section 80/100/101 changes and this progress update in the next Lean CI run.
 
 
 - [x] Created and pinned the Lean 4 / Lake project and CI build.
@@ -50,7 +54,7 @@ This file is the working progress ledger. It supersedes informal status summarie
 
 ### 2.1 Clause-level constitutional semantics
 
-**Current implementation notes:** Chapter 3 models section 41(3)'s court-access gate and section 41(4)'s discretionary remittal permission. Chapter 4 now has more detailed rules for section 77's section 214 exception, section 78's Mediation Committee and section 79's reconsideration/assent sequence. These are targeted clause refinements, not an exhaustive audit of Chapter 4.
+**Current implementation notes:** Chapter 3 models section 41(3)'s court-access gate and section 41(4)'s discretionary remittal permission. Chapter 4 has targeted refinements to sections 77–79 and section 80. Chapter 5 now ties section 100 intervention grounds to their respective predicates and captures its NCOP notice/approval safeguards; section 101 includes conditional tabling and approval rules. These targeted refinements do not constitute exhaustive clause audits of those chapters.
 
 - [x] Create a section-level source-to-module index for sections 1–243.
 - [ ] Complete the clause-by-clause matrix beneath each section: every subsection and paragraph needs a source citation, amendment status, model location and coverage classification. The section index has detected six omitted/defective heading labels and records them explicitly.
