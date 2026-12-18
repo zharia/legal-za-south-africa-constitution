@@ -4,7 +4,7 @@
 **Working branch:** `master`  
 **Tracker owner:** implementation workstream  
 **Last verified source baseline:** commit `e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49`  
-**Latest implementation commits:** `d7984ae` (explicit public-exclusion condition); `c6544ff` (eligibility/election/intervention refinements); `57632b8` (section 146(2)/(3) precedence distinction); `3393066` (explicit section 146 grounds); `9146365` (correct provincial-constitution conditional content rules); `74dce89` (sections 142–150); `6b29793` (sections 126–141 provincial executive and intervention); `3519531` (sections 106–124 provincial legislative procedure); `b72cc66` (section 90 succession precedence); `0a39aea` (section 85 exception correction); `35f1e26` (sections 85, 91–93); `cb4d8a8` (sections 97–99 assignment conditions); `31a252f` (sections 84, 86 and 90); `b48c70c` (section 95 oath prerequisite/domain correction); `5d91300` (section 94 continuity and section 95 oath model); `2bba10a` (corrected section 89(2) proof); `4de4986` (initial section 89(2) model); `d043f48`, `eed0ed8`, `9e98d06` (sections 100, 80 and 101).  
+**Latest implementation commits:** `bed3408` (consolidate sections 148–150 conflict rules); `f406057` (sections 147–150); `d7984ae` (explicit public-exclusion condition); `c6544ff` (eligibility/election/intervention refinements); `57632b8` (section 146(2)/(3) precedence distinction); `3393066` (explicit section 146 grounds); `9146365` (correct provincial-constitution conditional content rules); `74dce89` (sections 142–150); `6b29793` (sections 126–141 provincial executive and intervention); `3519531` (sections 106–124 provincial legislative procedure); `b72cc66` (section 90 succession precedence); `0a39aea` (section 85 exception correction); `35f1e26` (sections 85, 91–93); `cb4d8a8` (sections 97–99 assignment conditions); `31a252f` (sections 84, 86 and 90); `b48c70c` (section 95 oath prerequisite/domain correction); `5d91300` (section 94 continuity and section 95 oath model); `2bba10a` (corrected section 89(2) proof); `4de4986` (initial section 89(2) model); `d043f48`, `eed0ed8`, `9e98d06` (sections 100, 80 and 101).  
 **Current status:** active; substantial formal model; not yet a complete semantic formalisation of current constitutional law.
 
 This file is the working progress ledger. It supersedes informal status summaries. Every item is classified as complete, in progress, or externally blocked. A checkbox is not marked complete merely because a heading or data type exists: semantic coverage requires the operative rule, qualifications, exceptions and temporal scope to be represented.
@@ -76,6 +76,10 @@ This file is the working progress ledger. It supersedes informal status summarie
 - [x] Corrected section 128 so the first-sitting election route and vacancy-election route are distinct, with the 30-day deadline applying only to a vacancy.
 - [x] Tightened section 139's national-substitution duty so it is triggered by provincial inability, failure or inadequate exercise of the section 139(4) or (5) powers.
 - [ ] Verify these refinements in Lean CI runs triggered by `c6544ff` and `d7984ae`.
+- [x] Added section 147's separate precedence rules for conflicts with provincial constitutions, including section 44(2) intervention and Schedule 4/5 distinctions.
+- [x] Reworked sections 148–150 as conditional rules: national priority only where a court cannot resolve the conflict, non-prevailing legislation is not invalidated and is inoperative only while conflict remains, and courts prefer reasonable conflict-avoiding interpretations.
+- [x] Consolidated the section 148–150 definition to avoid duplicate declarations.
+- [ ] Verify sections 147–150 in Lean CI runs triggered by `f406057` and `bed3408`.
 
 
 - [x] Created and pinned the Lean 4 / Lake project and CI build.
