@@ -48,6 +48,25 @@ def main() -> None:
     if len(sections) + len(clauses) != len(rows):
         fail("unknown record_type encountered")
 
+    # Regression guard for the duplicate "26" source heading in Chapter 2:
+    # section 26 is Housing; the later "26. Limitation of rights" is section 36.
+    section_rows = {int(row["section"]): row for row in sections}
+    housing = section_rows[26]
+    limitation = section_rows[36]
+    if (
+        housing["line_start"], housing["line_end"], housing["notes"].split("; ", 1)[-1]
+    ) != ("169", "174", "Housing"):
+        fail("section 26 no longer maps to its actual Housing source heading")
+    if (
+        limitation["line_start"], limitation["line_end"],
+        limitation["source_mapping_status"],
+    ) != ("292", "301", "SOURCE_HEADING_MISNUMBERED"):
+        fail("section 36 no longer maps to the misnumbered limitation source heading")
+    if sum(int(row["section"]) == 26 for row in clauses) != 3:
+        fail("section 26 Housing clauses are incomplete")
+    if sum(int(row["section"]) == 36 for row in clauses) != 7:
+        fail("section 36 limitation clauses are incomplete")
+
     # A clause source span must be indexed exactly once. Repeated inferred
     # clause_path values can be legitimate where Markdown numbering restarts;
     # source file/line spans are the stable uniqueness key.
