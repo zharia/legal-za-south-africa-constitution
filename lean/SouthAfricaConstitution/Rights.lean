@@ -374,6 +374,49 @@ def Section38RemedialPower.withinSection38
     (r : Section38RemedialPower) : Prop :=
   r.appropriateReliefMayBeGranted ∧ r.declarationOfRightsMayBeGranted
 
+/-- Forms of relief identified in the Constitutional Court's remedial
+jurisprudence. The final category preserves the Court's ability to fashion
+other remedies where the case requires them. -/
+inductive AppropriateReliefForm where
+  | declarationOfRights
+  | interdict
+  | mandamus
+  | otherNecessaryRelief
+  deriving DecidableEq, Repr
+
+/-- A selected section 38 remedy must be assessed against the particular
+infringement or threat and must be necessary to protect and enforce the
+Constitution. Fose construed the predecessor provision in the interim
+Constitution; its remedial principle is treated here as interpretive lineage,
+not as a direct construction of the 1996 text. -/
+structure Section38RemedyAssessment where
+  allegedInfringementOrThreat : Prop
+  form : AppropriateReliefForm
+  necessaryToProtectAndEnforceConstitution : Prop
+  tailoredToCircumstancesOfCase : Prop
+
+def Section38RemedyAssessment.appropriate
+    (r : Section38RemedyAssessment) : Prop :=
+  r.allegedInfringementOrThreat →
+    (r.necessaryToProtectAndEnforceConstitution ∧
+      r.tailoredToCircumstancesOfCase)
+
+theorem section38_appropriate_relief_must_protect_and_enforce
+    (r : Section38RemedyAssessment)
+    (h : r.appropriate)
+    (hInfringement : r.allegedInfringementOrThreat) :
+    r.necessaryToProtectAndEnforceConstitution ∧
+      r.tailoredToCircumstancesOfCase :=
+  h hInfringement
+
+theorem section38_no_appropriate_relief_without_constitutional_need
+    (r : Section38RemedyAssessment)
+    (hInfringement : r.allegedInfringementOrThreat)
+    (hNotNecessary : ¬ r.necessaryToProtectAndEnforceConstitution) :
+    ¬ r.appropriate := by
+  intro hAppropriate
+  exact hNotNecessary (hAppropriate hInfringement).1
+
 /-! ## Section 39: interpretation and preservation of rights -/
 
 /-- Mandatory and permissive interpretive instructions in section 39(1). -/
