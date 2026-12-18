@@ -62,7 +62,7 @@
 ## Engineering verification
 - [x] CI installs the Lean toolchain and runs Lake.
 - [ ] Confirm clean CI build on the corrected workflow.
-- [ ] Pin exact Lean toolchain version rather than moving stable alias.
+- [x] Pin exact Lean toolchain version rather than moving stable alias.
 - [ ] Add source-corpus integrity and provision-reference resolution checks.
 - [ ] Enforce no-sorry in completed modules.
 - [ ] Audit axioms and imported dependencies.
