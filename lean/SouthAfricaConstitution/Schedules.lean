@@ -264,8 +264,11 @@ structure ConstitutionalOfficeElection where
   oneVotePerMemberOrRepresentedProvince : Prop
   votesForWinner : Nat
   votesCast : Nat
+  winnerReceivesMajority : Prop
   lowestCandidateEliminatedIfNoMajority : Prop
+  tieForLowestExists : Prop
   tieForLowestResolvedBySeparateVote : Prop
+  finalTieBetweenTwoCandidates : Prop
   finalTieFurtherMeetingWithinDays : Nat
 
 def ConstitutionalOfficeElection.valid
@@ -273,11 +276,17 @@ def ConstitutionalOfficeElection.valid
   (e.candidateCount ≤ 1 ∨
     (e.secretBallotWhenMultipleCandidates ∧
      e.oneVotePerMemberOrRepresentedProvince)) ∧
-  (e.candidateCount ≤ 1 ∨ e.votesForWinner * 2 > e.votesCast ∨
-    e.lowestCandidateEliminatedIfNoMajority) ∧
-  e.tieForLowestResolvedBySeparateVote ∧
-  (e.finalTieFurtherMeetingWithinDays = 0 ∨
-    e.finalTieFurtherMeetingWithinDays ≤ 7)
+  (e.candidateCount ≤ 1 ∨
+    (e.winnerReceivesMajority →
+      e.votesForWinner * 2 > e.votesCast) ∧
+    (¬ e.winnerReceivesMajority →
+      e.lowestCandidateEliminatedIfNoMajority)) ∧
+  (e.tieForLowestExists → e.tieForLowestResolvedBySeparateVote) ∧
+  (e.finalTieBetweenTwoCandidates →
+    1 ≤ e.finalTieFurtherMeetingWithinDays ∧
+    e.finalTieFurtherMeetingWithinDays ≤ 7) ∧
+  (¬ e.finalTieBetweenTwoCandidates →
+    e.finalTieFurtherMeetingWithinDays = 0)
 
 def ncopPartyDelegateEntitlement
     (partySeats : Nat) (totalProvincialSeats : Nat) : Nat :=
