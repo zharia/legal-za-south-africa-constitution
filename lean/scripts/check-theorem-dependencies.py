@@ -19,6 +19,10 @@ EXPECTED = {
     "SouthAfricaConstitution/TraditionalLeadership.lean": ["import Lean"],
     "SouthAfricaConstitution/Finance.lean": ["import Lean"],
     "SouthAfricaConstitution/GeneralProvisions.lean": ["import Lean"],
+    "SouthAfricaConstitution/Executive.lean": [
+        "first_amendment_schedule2_item1_covers_acting_president",
+        "section90_four_previously_sworn_acting_president_does_not_repeat_oath",
+    ],
     "SouthAfricaConstitution/Schedules.lean": ["import Lean"],
     "SouthAfricaConstitution/Interpretation.lean": ["import Lean"],
 }
@@ -47,6 +51,7 @@ CHAIN_ANCHORS = {
         "ncop_party_delegate_formula_zero_if_no_party_seats",
         "schedule1_flag_valid_requires_rectangularity",
         "schedule1_flag_valid_requires_hoist_corner_y_start",
+        "first_amendment_schedule6_amnesty_cutoff_reads_11_may_1994",
     ],
     "SouthAfricaConstitution/Rights.lean": [
         "completeSection7MatrixHasExactly108UniqueAssessments",
