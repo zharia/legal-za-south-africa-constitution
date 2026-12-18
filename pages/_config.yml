@@ -1,0 +1,11 @@
+title: The Constitution, Made Legible
+description: Explore South Africa's constitutional order and the possibilities of a machine-checkable formal model in Lean.
+url: "https://zharia.github.io"
+baseurl: "/south-africa-constitution"
+lang: en
+markdown: kramdown
+permalink: pretty
+exclude: [README.md]
+defaults:
+  - scope: {path: ""}
+    values: {layout: default}
