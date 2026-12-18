@@ -187,6 +187,7 @@ theorem schedule5_partB_has_twentyThree_areas :
 /-- Geometric ratios in Schedule 1 are exact integer ratios, not pixel
 measurements. -/
 structure FlagGeometry where
+  flagIsRectangular : Prop
   lengthNumerator : Nat
   lengthDenominator : Nat
   greenYBandWidthNumerator : Nat
@@ -195,25 +196,39 @@ structure FlagGeometry where
   edgingWidthDenominator : Nat
   upperAndLowerBandHeightNumerator : Nat
   upperAndLowerBandHeightDenominator : Nat
+  yBandCentreLinesStartAtHoistAdjacentCorners : Prop
   yBandCentreLinesConvergeAtFlagCentre : Prop
   yBandContinuesToMiddleOfFreeEdge : Prop
   blackTriangleAtFlagPost : Prop
+  greenYBandIsGreen : Prop
   upperBandChilliRed : Prop
   lowerBandBlue : Prop
   whiteEdgingAboveAndBelowGreen : Prop
   goldEdgingTowardsFlagPost : Prop
 
 def FlagGeometry.valid (g : FlagGeometry) : Prop :=
+  g.flagIsRectangular ∧
   g.lengthNumerator * 2 = g.lengthDenominator * 3 ∧
   g.greenYBandWidthNumerator * 5 = g.greenYBandWidthDenominator ∧
   g.edgingWidthNumerator * 15 = g.edgingWidthDenominator ∧
   g.upperAndLowerBandHeightNumerator * 3 =
     g.upperAndLowerBandHeightDenominator ∧
+  g.yBandCentreLinesStartAtHoistAdjacentCorners ∧
   g.yBandCentreLinesConvergeAtFlagCentre ∧
   g.yBandContinuesToMiddleOfFreeEdge ∧
-  g.blackTriangleAtFlagPost ∧ g.upperBandChilliRed ∧
-  g.lowerBandBlue ∧ g.whiteEdgingAboveAndBelowGreen ∧
+  g.blackTriangleAtFlagPost ∧ g.greenYBandIsGreen ∧
+  g.upperBandChilliRed ∧ g.lowerBandBlue ∧
+  g.whiteEdgingAboveAndBelowGreen ∧
   g.goldEdgingTowardsFlagPost
+
+theorem schedule1_flag_valid_requires_rectangularity
+    (g : FlagGeometry) (h : g.valid) : g.flagIsRectangular :=
+  h.1
+
+theorem schedule1_flag_valid_requires_hoist_corner_y_start
+    (g : FlagGeometry) (h : g.valid) :
+    g.yBandCentreLinesStartAtHoistAdjacentCorners :=
+  h.2.2.2.2.2.1
 
 /-! ## Schedule 2: Oaths and solemn affirmations -/
 
