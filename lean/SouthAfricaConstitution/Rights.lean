@@ -206,27 +206,11 @@ def section39Instructions : List InterpretationInstruction :=
 theorem section39_has_three_instructions :
     section39Instructions.length = 3 := by rfl
 
-/-- The threshold conditions for declaring a state of emergency in section 37(1). -/
-structure EmergencyDeclaration where
-  authorisedByActOfParliament : Prop
-  lifeOfNationThreatened : Prop
-  declarationNecessaryToRestorePeaceAndOrder : Prop
-
-def EmergencyDeclaration.valid (e : EmergencyDeclaration) : Prop :=
-  e.authorisedByActOfParliament ∧ e.lifeOfNationThreatened ∧
-    e.declarationNecessaryToRestorePeaceAndOrder
-
 /-- The initial duration cap in section 37(2)(b), before an extension. -/
 def initialEmergencyMaximumDays : Nat := 21
 
-/-- Section 37(2)(b): an extension may be for no more than three months. -/
-def maximumEmergencyExtensionMonths : Nat := 3
-
 theorem initial_emergency_cap_is_21_days :
     initialEmergencyMaximumDays = 21 := by rfl
-
-theorem emergency_extension_cap_is_three_months :
-    maximumEmergencyExtensionMonths = 3 := by rfl
 
 /-- Equality grounds expressly enumerated in section 9(3). -/
 inductive EqualityGround where
