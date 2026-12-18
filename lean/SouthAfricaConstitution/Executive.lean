@@ -514,7 +514,8 @@ def NationalExecutiveNoConfidence.valid
     m.presidentReconstitutesCabinet) ∧
   (m.motionTargetsPresident →
     m.presidentResigns ∧ m.otherCabinetMembersResign ∧
-    m.deputyMinistersResign) ∧
+    m.deputyMinistersResign ∧
+    ¬ m.motionTargetsCabinetExcludingPresident) ∧
   (m.motionTargetsPresident ∨ m.motionTargetsCabinetExcludingPresident)
 
 end SouthAfricaConstitution.Executive
