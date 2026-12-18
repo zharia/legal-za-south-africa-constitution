@@ -4,7 +4,7 @@
 **Working branch:** `master`  
 **Tracker owner:** implementation workstream  
 **Last verified source baseline:** commit `e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49`  
-**Latest implementation commit:** `e6bb690` (sections 8 and 39 semantics; section 37 prospective operation and duration limits; declaration order corrected for Lean).  
+**Latest implementation commit:** `40787a2` (section 41(3) court-access gate and section 41(4) discretionary remittal permission; earlier verified work includes sections 8, 37 and 39).  
 **Current status:** active; substantial formal model; not yet a complete semantic formalisation of current constitutional law.
 
 This file is the working progress ledger. It supersedes informal status summaries. Every item is classified as complete, in progress, or externally blocked. A checkbox is not marked complete merely because a heading or data type exists: semantic coverage requires the operative rule, qualifications, exceptions and temporal scope to be represented.
@@ -19,7 +19,8 @@ This file is the working progress ledger. It supersedes informal status summarie
 - [x] Expanded section 39(1)–(3): mandatory values and international-law consideration, permissive foreign-law consideration, development of legislation/common law/customary law, and preservation of additional consistent rights.
 - [x] Tightened section 37(1)–(2): emergency declarations must operate prospectively and remain within the initial 21-day period; extensions require public debate and a positive duration not exceeding three months.
 - [x] Corrected the README's overconfident section 6 commencement statement: the publication/signature-date discrepancy remains unresolved and is now stated as such.
-- [x] Lean CI passed on `c321861` (build, source-baseline check, section-index check and placeholder guard).
+- [x] Lean CI passed on `e6bb690` (build, source-baseline check, section-index check and placeholder guard).
+- [ ] Verify Lean CI for the current section 41 changes before marking this delta compiled.
 
 
 - [x] Created and pinned the Lean 4 / Lake project and CI build.
@@ -31,7 +32,12 @@ This file is the working progress ledger. It supersedes informal status summarie
 - [x] Distinguished repealed historical Schedules 6A and 6B from active schedules.
 - [x] Enumerated all eleven Acts in the supplied Schedule 7 repeal table, retaining Act number, year and title.
 - [x] Added count theorems for the Schedule 6 items, annexures and Schedule 7 entries.
-- [x] Pinned the Git blob IDs of all 33 English Markdown source files in `SOURCE_MANIFEST.tsv`.\n- [x] Added a 243-section source-to-module index in `PROVISION_COVERAGE.md`, with known source numbering defects called out.\n- [x] Added a machine-readable 243-row index and CI validator (`PROVISION_COVERAGE.tsv`, `scripts/check-provision-index.sh`).\n- [x] Added an interpretation/evidence assessment schema in `SouthAfricaConstitution/Interpretation.lean`.\n- [x] Added a register of open-textured constitutional standards and formalisation rules in `INTERPRETATION_REGISTER.md`.\n- [x] Added an 18-instrument constitutional amendment inventory in `AMENDMENT_REGISTER.md`.
+- [x] Pinned the Git blob IDs of all 33 English Markdown source files in `SOURCE_MANIFEST.tsv`.
+- [x] Added a 243-section source-to-module index in `PROVISION_COVERAGE.md`, with known source numbering defects called out.
+- [x] Added a machine-readable 243-row index and CI validator (`PROVISION_COVERAGE.tsv`, `scripts/check-provision-index.sh`).
+- [x] Added an interpretation/evidence assessment schema in `SouthAfricaConstitution/Interpretation.lean`.
+- [x] Added a register of open-textured constitutional standards and formalisation rules in `INTERPRETATION_REGISTER.md`.
+- [x] Added an 18-instrument constitutional amendment inventory in `AMENDMENT_REGISTER.md`.
 - [x] Added `scripts/check-source-baseline.sh` and made CI verify every pinned source file has remained unchanged.
 - [x] Preserved the historical source corpus rather than silently editing it to resemble amended law.
 - [x] Recorded the known section 6 amendment and section 36 numbering defect in `SOURCE_BASELINE.md`.
@@ -40,7 +46,10 @@ This file is the working progress ledger. It supersedes informal status summarie
 
 ### 2.1 Clause-level constitutional semantics
 
-- [x] Create a section-level source-to-module index for sections 1–243.\n- [ ] Complete the clause-by-clause matrix beneath each section: every subsection and paragraph needs a source citation, amendment status, model location and coverage classification. The section index has detected six omitted/defective heading labels and records them explicitly.
+**Current implementation note:** Chapter 3 now models section 41(3)'s court-access gate as requiring an organ-of-state dispute, reasonable settlement efforts and exhaustion of other remedies whenever court proceedings are brought. Section 41(4) is modelled as a discretionary legal permission to remit where the court is not satisfied; it is not encoded as a mandatory remittal duty.
+
+- [x] Create a section-level source-to-module index for sections 1–243.
+- [ ] Complete the clause-by-clause matrix beneath each section: every subsection and paragraph needs a source citation, amendment status, model location and coverage classification. The section index has detected six omitted/defective heading labels and records them explicitly.
 - [ ] Replace remaining chapter-level structural placeholders with operative rules, including all qualifications, exceptions, cross-references, deadlines, voting thresholds and review procedures.
 - [ ] Complete the Bill of Rights clause audit, especially the detailed scope of each guarantee and every qualification or internal cross-reference.
 - [ ] Formalise the full content and implementation of section 7(2)'s duties to respect, protect, promote and fulfil rights, including the fact that the duties differ by right and context.
@@ -49,15 +58,19 @@ This file is the working progress ledger. It supersedes informal status summarie
 - [ ] Formalise Schedule 6's operative clauses and temporal conditions, not merely its 28-item index. Identify expired transitional provisions separately from provisions with continuing effect.
 - [ ] Formalise the substantive contents of Schedule 6 Annexures A–D, not merely their names.
 - [ ] Complete Schedule 1A's underlying geospatial boundary representation from authoritative map data; the current model identifies map references only.
-- [x] Inventory all eighteen enacted amendment Acts identified by the Department of Justice.\n- [ ] Complete the instrument-level amendment audit: every insertion, deletion, substitution, commencement date, saving clause and transitional effect.
+- [x] Inventory all eighteen enacted amendment Acts identified by the Department of Justice.
+- [ ] Complete the instrument-level amendment audit: every insertion, deletion, substitution, commencement date, saving clause and transitional effect.
 - [ ] Add subsection-level source-to-provision traceability for all schedules and annexures.
 
 ### 2.2 Legal interpretation and proof quality
 
-- [x] Add a traceable interpretation/evidence data model for open-textured standards, authorities, evidence, assumptions and review state.\n- [ ] Populate it with case-specific assessments and binding precedent for each relevant provision; independent legal review remains external.
+- [x] Add a traceable interpretation/evidence data model for open-textured standards, authorities, evidence, assumptions and review state.
+- [ ] Populate it with case-specific assessments and binding precedent for each relevant provision; independent legal review remains external.
 - [ ] Separate constitutional text, binding judicial interpretation, legislation, factual predicates and modelling assumptions.
 - [ ] Add negative consistency tests demonstrating that a conclusion cannot be derived when a required premise is absent.
-- [x] Audit current Lean source: no axiom, unsafe declaration, sorry or admit was found; external imports are limited to Lean's standard library.\n- [x] Enforce the axiom/unsafe/placeholder prohibition in CI.\n- [ ] Document the full theorem dependency graph and trusted computing base.
+- [x] Audit current Lean source: no axiom, unsafe declaration, sorry or admit was found; external imports are limited to Lean's standard library.
+- [x] Enforce the axiom/unsafe/placeholder prohibition in CI.
+- [ ] Document the full theorem dependency graph and trusted computing base.
 - [ ] Strengthen proofs beyond definitional restatements and list-count theorems. Prioritise supremacy, institutional competence, limitation, emergency powers, amendment procedures and intergovernmental allocation.
 - [ ] Validate the section 37 non-derogable-right extents and emergency safeguards against binding Constitutional Court authority.
 - [ ] Record relevant binding judgments with neutral citations, pinpoint paragraphs and the proposition formalised.
@@ -66,8 +79,11 @@ This file is the working progress ledger. It supersedes informal status summarie
 ### 2.3 Engineering and reproducibility
 
 - [x] Pin the English Markdown source snapshot by Git object IDs.
-- [x] Fail CI if any pinned source Markdown file changes without an intentional baseline update.\n- [x] Fail CI if the section index is not a sequential 1–243 inventory.\n- [x] Fail CI on unreviewed axiom, unsafe declaration or proof placeholder.
-- [x] Add automated sequential section-index coverage validation for sections 1–243.\n- [ ] Add subsection/paragraph reference resolution and ensure every modelled declaration maps to a source clause.
+- [x] Fail CI if any pinned source Markdown file changes without an intentional baseline update.
+- [x] Fail CI if the section index is not a sequential 1–243 inventory.
+- [x] Fail CI on unreviewed axiom, unsafe declaration or proof placeholder.
+- [x] Add automated sequential section-index coverage validation for sections 1–243.
+- [ ] Add subsection/paragraph reference resolution and ensure every modelled declaration maps to a source clause.
 - [ ] Add a generated coverage report showing modelled, partially modelled and unmodelled clauses.
 - [ ] Add CI checks for unreviewed axioms, duplicate provision identifiers and stale amendment metadata.
 - [ ] Publish a reproducible proof/build report and document exact Lean version, Lake dependencies and trusted assumptions.
