@@ -150,4 +150,4 @@ the source corpus is not silently rewritten.
 
 ## Verification status
 
-The latest code CI run `50313565935` passed all 37 build targets and all source, clause-index, review-log, amendment, case-law and section 7 matrix guards, including the explicit adult-citizen vote and secret-ballot theorem.
+The latest code CI run `50318683448` passed all 37 build targets with no Lean warnings, plus the pinned-source, 243-section/1,693-clause index, 33-section review log, amendment, case-law and 108-cell section 7(2) guards. The coverage report reproduced byte-for-byte. The section 7(2) matrix remains 0 assessed / 108 unassessed; no factual compliance or current-law conclusion is inferred.
