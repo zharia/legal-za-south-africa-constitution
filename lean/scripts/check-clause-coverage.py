@@ -108,7 +108,7 @@ def main() -> None:
     audit_rows = []
     for audit_path in (CHAPTER1_AUDIT, CHAPTER14_AUDIT):
         with audit_path.open(encoding="utf-8", newline="") as handle:
-            audit_rows.extend(csv.DictReader(handle, delimiter="\\t"))
+            audit_rows.extend(csv.DictReader(handle, delimiter="\t"))
     audit_by_span = {
         (int(row["section"]), row["source_file"], row["source_line_start"], row["source_line_end"]): row
         for row in audit_rows
