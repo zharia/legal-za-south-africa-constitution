@@ -26,7 +26,7 @@
 - [ ] Add provision-reference resolution checks.
 - [x] Add a source-line clause register for all 243 section references and validate its source bounds and module mappings in CI; 24 Chapter 1, 239 Chapter 2, 22 Chapter 3, 320 Chapter 4, 97 Chapter 5, 288 Chapter 6, 103 Chapter 7, 124 Chapter 8, 84 Chapter 9, 63 Chapter 10, 72 Chapter 11, seven Chapter 12 and 112 Chapter 13 numbered records are PARTIAL, 24 Chapter 14 numbered records are MODELLED (all HISTORICAL_SOURCE_ONLY), and the other 121 remain UNASSESSED.
 - [x] Add a targeted Chapter 14 source-to-model review ledger for sections 231–243, with CI validation of source ranges and Lean declaration references.
-- [x] Complete a bounded clause-by-clause audit of all 24 numbered Chapter 14 source records: 24 modelled, none partial or unmodelled at the level of explicit rule/predicate mapping; CI validates the audit against the source index and referenced Lean declarations. Section 231(1)'s negotiating/signing responsibility is now separately represented; sections 233, 235, 238, 239 and 243 also now encode their express contextual triggers and qualifications. This is historical-source-only, not current-law certification. The canonical register now records 1,443 PARTIAL and 24 MODELLED numbered clauses across Chapters 1–11, 12 and 14; 233 clause/text records remain UNASSESSED (all modelled/partial records historical-source-only); inferred paths still require editorial validation. `scripts/generate-clause-coverage.py --check` reproduces the register byte-for-byte in CI. Latest full verification is recorded below after the Chapter 3 audit integration.
+- [x] Complete a bounded clause-by-clause audit of all 24 numbered Chapter 14 source records: 24 modelled, none partial or unmodelled at the level of explicit rule/predicate mapping; CI validates the audit against the source index and referenced Lean declarations. Section 231(1)'s negotiating/signing responsibility is now separately represented; sections 233, 235, 238, 239 and 243 also now encode their express contextual triggers and qualifications. This is historical-source-only, not current-law certification. The canonical register now records 1,555 PARTIAL and 24 MODELLED numbered clauses across Chapters 1–13 and 14; 121 unnumbered text records remain UNASSESSED (all modelled/partial records historical-source-only); inferred paths still require editorial validation. `scripts/generate-clause-coverage.py --check` reproduces the register byte-for-byte in CI. Latest full verification is recorded below after the Chapter 3 audit integration.
 
 ## Amendment audit status (18 December 2026)
 
@@ -39,7 +39,8 @@
 - [x] Seventeenth Amendment Act of 2012: ss 165–170, 172, 173, 175 and 178 recorded.
 - [x] Eighteenth Amendment Act 3 of 2023: both s 6 substitutions and commencement instruments audited; exact commencement date remains disputed.
 - [ ] Chronologically replay all eighteen instruments against the pinned source baseline and current consolidated text; resolve later deletions/replacements and verify the current Lean model provision by provision.
-- [ ] Acquire and validate the official geospatial source maps underlying Schedule 1A.
+- [x] Identify and index all 52 operative Gazette map references underlying Schedule 1A across the nine provinces.
+- [ ] Obtain the full-resolution map sheets, digitise and georeference their boundaries, validate topology and obtain authoritative review of vector geometry.
 - [ ] Independent legal review of the consolidated current-law baseline.
 
 
@@ -57,7 +58,7 @@
 - [x] Schedule 1 flag geometry ratios and colour placement.
 - [x] Section 6 twelve official languages, language selection, parity, municipal duties and PanSALB mandate.
 - [ ] Complete amendment/provenance audit for every clause in sections 1–6.
-- [x] Formalise Schedule 1A province/map references.
+- [x] Formalise and validate the 52 Schedule 1A province/map references in `SCHEDULE_1A_MAP_REGISTER.tsv`; the validator is integrated into CI. Underlying vector geometry remains unvalidated.
 - [ ] Obtain and formalise the underlying geospatial boundary data.
 
 ### Chapter 2 — Bill of Rights
@@ -124,13 +125,13 @@
 - [x] **Chapter 14:** international agreements, customary international law, interpretation, self-determination, party funding, diligent performance, delegation, definitions, text precedence, transition and commencement. Added binding pre-commencement international agreements and the detailed commencement/repeal transition for provisions with staggered effective dates. Corrected section 231(3) so exceptional agreements bind without House approval while tabling remains a separate duty; corrected section 234 so democratic culture is the stated purpose, not an additional Charter validity test. Lean CI run `50325943524` passed these refinements and the repository guards.
 - [x] Section 235 remains represented as operative constitutional text in the model; the Department of Justice amendments page listed the Twenty-Fifth Amendment Bill (B37-2026), proposing repeal of section 235, as a Bill introduced 2 December 2026, not an enacted amendment.
 - [ ] Complete clause-by-clause audits for sections 42–243; current chapter modules are structural coverage, not exhaustive semantic transcriptions.
-- [x] Generate a navigational clause register from the pinned English source snapshot, with 243 section rows, 1,699 clause/text rows and explicit entries for six missing/defective source headings. CI validates source-line bounds and mapping integrity; 24 Chapter 1, 239 Chapter 2, 22 Chapter 3, 320 Chapter 4, 97 Chapter 5, 288 Chapter 6 and seven Chapter 12 records are PARTIAL, 24 Chapter 14 numbered records are MODELLED at historical-source level, and the other 678 remain UNASSESSED. The register correctly maps section 26 Housing (three clause records) separately from the misnumbered section 36 limitation heading (seven clause records).
+- [x] Generate a navigational clause register from the pinned English source snapshot, with 243 section rows, 1,700 clause/text rows and explicit entries for six missing/defective source headings. CI validates source-line bounds and mapping integrity; 24 Chapter 1, 239 Chapter 2, 22 Chapter 3, 320 Chapter 4, 97 Chapter 5, 288 Chapter 6 and seven Chapter 12 records are PARTIAL, 24 Chapter 14 numbered records are MODELLED at historical-source level, and the other 121 unnumbered text records remain UNASSESSED. The register correctly maps section 26 Housing (three clause records) separately from the misnumbered section 36 limitation heading (seven clause records).
 - [ ] Formalise all institutional powers, exceptions, procedures, review mechanisms and temporal conditions in full.
 
 ### Schedules
 
 - [x] Schedule 1 flag specification and geometric ratios.
-- [x] Schedule 1A province/map reference sets (underlying geospatial boundary data remains external).
+- [x] Schedule 1A province/map reference sets (52 operative Gazette map references indexed and validated; vector geometry remains unvalidated).
 - [x] Schedule 2 oath office groups and judicial oath commitments.
 - [x] Schedule 3 nomination, secret-ballot, majority, elimination/tie and NCOP delegate-allocation procedures.
 - [x] Schedules 4 and 5 functional-area lists in Parts A and B, with count theorems.
