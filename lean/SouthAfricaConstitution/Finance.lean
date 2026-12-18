@@ -207,27 +207,25 @@ inductive MunicipalProhibitedTax where
   deriving DecidableEq, Repr
 
 structure ProvincialTaxPower where
-  prohibitedTax : ProvincialProhibitedTax
-  taxNotInProhibitedCategory : Prop
+  prohibitedTax : Option ProvincialProhibitedTax
   doesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility : Prop
   regulatedByNationalActAfterFFCRecommendationsConsidered : Prop
 
 def ProvincialTaxPower.valid (t : ProvincialTaxPower) : Prop :=
-  t.taxNotInProhibitedCategory ∧
+  t.prohibitedTax = none ∧
   t.doesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility ∧
   t.regulatedByNationalActAfterFFCRecommendationsConsidered
 
 structure MunicipalFiscalPower where
   propertyRatesOrServiceFeeSurcharge : Prop
   otherTaxAuthorisedByNationalLegislation : Prop
-  prohibitedTax : MunicipalProhibitedTax
-  taxNotInProhibitedCategory : Prop
+  prohibitedTax : Option MunicipalProhibitedTax
   doesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility : Prop
   FFCAndOrganisedLocalGovernmentConsultedWhereRequired : Prop
 
 def MunicipalFiscalPower.valid (m : MunicipalFiscalPower) : Prop :=
   (m.propertyRatesOrServiceFeeSurcharge ∨ m.otherTaxAuthorisedByNationalLegislation) ∧
-  m.taxNotInProhibitedCategory ∧
+  m.prohibitedTax = none ∧
   m.doesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility ∧
   m.FFCAndOrganisedLocalGovernmentConsultedWhereRequired
 
