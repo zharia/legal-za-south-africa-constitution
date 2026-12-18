@@ -4,7 +4,7 @@
 **Working branch:** `master`  
 **Tracker owner:** implementation workstream  
 **Last verified source baseline:** commit `e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49`  
-**Latest repository head:** `eec351131066b8e1a34a03f024d276d4ac1e2890` (documentation-only cleanup; no code delta).  
+**Latest code change:** `35863aa85c2670614b81c56f920f625c297996fb` (correct section 231(3) agreement binding/tabling semantics and section 234 Charter validity).  
 **Latest implementation commits:** `12c0afea` (model highest-surplus award rule for Annexures B/C); `f160b867` (prove Schedule 6 item 14 savings and item 15 expiry rules); `6b5c157a` (correct paired-house disapproval premise); `e301d077` (separate item 14 proclamation/provision lapse); `68742fc5` (Annexure B/C two-decimal portfolio quota); `5b4c27d7` (prove Annexures B/C portfolio surplus bound); `8c0cad1b` (aggregate Schedule 6 NCOP delegate totals); `94ccb049` (exhaustive nine-province coverage); `6ff6121e` (official historical Schedule 2 source chain).
 **Current status:** active; substantial formal model; not yet a complete semantic formalisation of current constitutional law.
 
@@ -14,6 +14,8 @@ This file is the working progress ledger. It supersedes informal status summarie
 
 ### Latest implementation delta (18 December 2026)
 
+- [x] Corrected section 231(3): specified agreements bind without House approval when entered by the national executive; the reasonable-time tabling requirement is modelled as a separate duty, not a condition of binding. Added Lean theorems proving both propositions independently.
+- [x] Corrected section 234: consistency with the Constitution and parliamentary enactment define the Charter validity conditions; deepening democratic culture remains the stated purpose, not an additional factual validity test. Added a Lean theorem for the operative conditions.
 - [x] Completed targeted section-level source/model review entries for every Bill of Rights section 7–39 (33 entries). Each entry records exact source lines, mapped Lean declarations, scope and unresolved limitations. CI checks the section domain, source heading/boundary, declaration references, schema and historical-only legal-currency status. These entries do not certify exhaustive clause review or current law.
 - [x] Corrected section 7(2)'s broad duty polarity: respect is negative; protect, promote and fulfil are positive. Added Lean theorem checks. The 108 right/duty matrix cells have constitutional source pointers, but applicability and discharge remain UNASSESSED.
 - [x] Refined section 8 horizontal application, conditional common-law application/development, section 36 constraint and juristic-person compatibility predicates.
