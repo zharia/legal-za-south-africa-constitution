@@ -23,8 +23,8 @@ def main() -> None:
             raise SystemExit("Invalid case-law register header")
         rows = list(reader)
 
-    if len(rows) != 10:
-        raise SystemExit(f"Expected ten initial authority records, found {len(rows)}")
+    if len(rows) != 11:
+        raise SystemExit(f"Expected eleven initial authority records, found {len(rows)}")
     citations = set()
     for line, row in enumerate(rows, start=2):
         if any(not row[field].strip() for field in EXPECTED):
@@ -46,6 +46,9 @@ def main() -> None:
     recent = by_citation.get("[2026] ZACC 44")
     if recent is None or "Majiedt J" not in recent["pinpoint_paragraphs"] or "Kollapen J" not in recent["pinpoint_paragraphs"]:
         raise SystemExit("The 2026 consolidated public-participation authority must preserve both judgments")
+    fose = by_citation.get("[1997] ZACC 6")
+    if fose is None or "Interim Constitution s 7(4)(a)" not in fose["constitutional_provisions"] or "not as a direct interpretation" not in fose["proposition_recorded"]:
+        raise SystemExit("Fose must retain its interim-Constitution remedial lineage qualification")
     print(f"Validated {len(rows)} initial Constitutional Court authority records; none is marked fully integrated.")
 
 
