@@ -110,6 +110,9 @@ def allBillOfRights : List Right :=
 theorem bill_of_rights_has_27_principal_rights :
     allBillOfRights.length = 27 := by rfl
 
+theorem all_bill_of_rights_entries_are_distinct :
+    allBillOfRights.Nodup := by decide
+
 /-- Section 7(2) assessment is contextual: the legal applicability of each
 duty to each right is an explicit interpretive premise, never silently
 assumed. Once applicable, the corresponding state duty must be discharged. -/
@@ -136,6 +139,9 @@ def allSection7RightDutyPairs : List (Right × StateDuty) :=
 theorem section7_right_duty_matrix_has_108_cells :
     allSection7RightDutyPairs.length = 108 := by
   simp [allSection7RightDutyPairs, allBillOfRights, section7StateDuties]
+
+theorem section7_right_duty_pairs_are_distinct :
+    allSection7RightDutyPairs.Nodup := by decide
 
 structure Section7DutyMatrix where
   assessments : List RightDutyAssessment
