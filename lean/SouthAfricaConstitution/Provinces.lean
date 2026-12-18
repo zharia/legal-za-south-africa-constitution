@@ -998,7 +998,8 @@ fact-sensitive reasonableness analysis. -/
 theorem doctors_for_life_provincial_legislature_requires_meaningful_opportunity
     (p : ProvincialLegislatureOpennessAndPrivilege) (h : p.valid) :
     p.meaningfulOpportunityProvided ∧ p.measuresEnableUseOfOpportunity := by
-  exact ⟨h.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hOpportunity, hEnablingMeasures, _⟩
+  exact ⟨hOpportunity, hEnablingMeasures⟩
 
 /-- Sections 119–120: only the responsible provincial finance MEC may
 introduce a money Bill; the permitted ancillary subject matter is bounded. -/
