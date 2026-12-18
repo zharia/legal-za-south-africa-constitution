@@ -273,6 +273,7 @@ structure ConstitutionalOfficeElection where
 
 def ConstitutionalOfficeElection.valid
     (e : ConstitutionalOfficeElection) : Prop :=
+  e.candidateCount ≥ 1 ∧
   (e.candidateCount ≤ 1 ∨
     (e.secretBallotWhenMultipleCandidates ∧
      e.oneVotePerMemberOrRepresentedProvince)) ∧
@@ -296,5 +297,42 @@ theorem ncop_party_delegate_formula_zero_if_no_party_seats
     (totalSeats : Nat) :
     ncopPartyDelegateEntitlement 0 totalSeats = 0 := by
   simp [ncopPartyDelegateEntitlement]
+
+
+/-! ## Schedule 1A: provincial boundary map references -/
+
+inductive Schedule1AProvince where
+  | easternCape
+  | freeState
+  | gauteng
+  | kwaZuluNatal
+  | limpopo
+  | mpumalanga
+  | northernCape
+  | northWest
+  | westernCape
+  deriving DecidableEq, Repr
+
+structure ProvinceBoundaryMapSet where
+  province : Schedule1AProvince
+  notice1998Schedule1Map3Referenced : Prop
+  notice1998Schedule2MapNumbers : List Nat
+  notice1490Of2008SpecialMap : Option Nat
+  amendedByThirteenthOrSixteenthAmendment : Prop
+
+def schedule1ABoundaryMapSets : List ProvinceBoundaryMapSet :=
+  [ ⟨.easternCape, True, [6, 7, 8, 9, 10, 11], none, True⟩
+  , ⟨.freeState, False, [12, 13, 14, 15, 16], none, False⟩
+  , ⟨.gauteng, False, [17, 18, 19, 20, 21], some 4, True⟩
+  , ⟨.kwaZuluNatal, False, [22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32], none, True⟩
+  , ⟨.limpopo, False, [33, 34, 35, 36, 37], none, False⟩
+  , ⟨.mpumalanga, False, [38, 39, 40], none, False⟩
+  , ⟨.northernCape, False, [41, 42, 43, 44, 45], none, False⟩
+  , ⟨.northWest, False, [46, 47, 48], some 5, True⟩
+  , ⟨.westernCape, False, [49, 50, 51, 52, 53, 54], none, False⟩
+  ]
+
+theorem schedule1A_has_nine_provincial_boundary_entries :
+    schedule1ABoundaryMapSets.length = 9 := by rfl
 
 end SouthAfricaConstitution.Schedules
