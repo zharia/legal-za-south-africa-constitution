@@ -46,6 +46,8 @@ def main() -> None:
         if status == "SOURCE_METADATA_CLASSIFIED" and row["record_kind"] != "AMENDMENT_OR_COMMENCEMENT_PROVENANCE_NOTE":
             raise SystemExit(f"{row['record_id']} metadata classification does not match its record kind")
 
+    counts.setdefault("SUBSTANTIVE_REVIEW_REQUIRED", 0)
+
     expected_counts = {
         "SOURCE_METADATA_CLASSIFIED": 78,
         "SUBSTANTIVE_REVIEW_REQUIRED": 0,
