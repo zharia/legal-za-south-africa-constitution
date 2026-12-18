@@ -4,6 +4,7 @@ import SouthAfricaConstitution.Rights.Detailed
 import SouthAfricaConstitution.Government
 import SouthAfricaConstitution.Parliament
 import SouthAfricaConstitution.Executive
+import SouthAfricaConstitution.Provinces
 
 /-!
 # South African Constitution — formal model
