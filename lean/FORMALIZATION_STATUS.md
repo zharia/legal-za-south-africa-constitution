@@ -55,9 +55,6 @@
 - [x] Section 29(2): the language-of-choice entitlement and state consideration duties are triggered only in public educational institutions; actual language provision is additionally conditional on reasonable practicability.
 - [x] Sections 30–31: language/culture and community activities are represented independently, subject to the express Bill of Rights consistency condition.
 - [x] Section 19(3): adult-citizen voting entitlement and secret ballot are separately explicit; standing for public office and holding office if elected are also represented.
-- [x] Section 27(1)(c): appropriate social assistance is modelled as access when the person cannot support themselves and their dependants, not as an unconditional direct-provision guarantee.
-- [x] Section 29(2): the language-of-choice entitlement and state consideration duties are triggered only in public educational institutions; actual language provision is additionally conditional on reasonable practicability.
-- [x] Sections 30–31: language/culture and community activities are represented independently, subject to the express Bill of Rights consistency condition.
 - [x] Sections 30–31: explicit guarantee predicates include other organs of civil society.
 - [x] Section 33: action-specific standards are conditional on administrative action; subsection (3)'s legislative framework is separate.
 - [x] Section 35: prompt notice of legal-assistance rights, conditional state assignment, all four visitor classes with both communication and visit rights, and the distinct right not to testify are represented; fair-trial categories now number sixteen.
