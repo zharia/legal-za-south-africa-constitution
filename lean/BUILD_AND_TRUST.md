@@ -62,7 +62,7 @@ The practical trusted computing base therefore includes:
 5. the correctness of the source text, definitions, assumptions and interpretation
    supplied by the project authors.
 
-The initial negative-consistency theorems demonstrate that selected section 36 conclusions cannot be derived without required premises. They are not yet a comprehensive negative test suite. The absence of project axioms does not make the legal model self-validating. A
+The initial negative-consistency theorems demonstrate that selected section 7(2), section 36 and section 38 conclusions cannot be derived without required premises. They are not yet a comprehensive negative test suite. The absence of project axioms does not make the legal model self-validating. A
 theorem proves a consequence of its formal premises; it does not establish that
 those premises accurately capture current South African law or the facts of a
 real dispute.
