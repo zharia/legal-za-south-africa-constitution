@@ -38,6 +38,58 @@ def section7StateDuties : List StateDuty :=
 theorem section7_has_four_distinct_duties :
     section7StateDuties.length = 4 := by rfl
 
+/-- Every principal Chapter 2 right is kept in the section 7(2) duty
+assessment domain. -/
+def allBillOfRights : List Right :=
+  [ .equality, .humanDignity, .life, .freedomAndSecurityOfPerson
+  , .slaveryServitudeForcedLabour, .privacy, .religionBeliefOpinion
+  , .expression, .assemblyDemonstrationPicketPetition, .association
+  , .politicalRights, .citizenship, .movementAndResidence
+  , .tradeOccupationProfession, .labourRelations, .environment, .property
+  , .housing, .healthFoodWaterSocialSecurity, .children, .education
+  , .languageAndCulture, .culturalReligiousLinguisticCommunities
+  , .accessToInformation, .justAdministrativeAction, .accessToCourts
+  , .arrestedDetainedAccusedPersons ]
+
+theorem bill_of_rights_has_27_principal_rights :
+    allBillOfRights.length = 27 := by rfl
+
+/-- Section 7(2) assessment is contextual: the legal applicability of each
+duty to each right is an explicit interpretive premise, never silently
+assumed. Once applicable, the corresponding state duty must be discharged. -/
+structure RightDutyAssessment where
+  right : Right
+  duty : StateDuty
+  applicableInThisLegalAndFactualContext : Prop
+  stateHasDischargedDuty : Prop
+  legalAndFactualBasisRecorded : Prop
+
+def RightDutyAssessment.compliant
+    (a : RightDutyAssessment) : Prop :=
+  a.legalAndFactualBasisRecorded ∧
+  (a.applicableInThisLegalAndFactualContext →
+    a.stateHasDischargedDuty)
+
+/-- A complete section 7(2) audit accounts for all 108 right/duty pairs.
+This is a coverage requirement, not a claim that all four duties apply
+identically or simultaneously to every right in every factual setting. -/
+def allSection7RightDutyPairs : List (Right × StateDuty) :=
+  allBillOfRights.flatMap fun r =>
+    section7StateDuties.map fun d => (r, d)
+
+theorem section7_right_duty_matrix_has_108_cells :
+    allSection7RightDutyPairs.length = 108 := by decide
+
+structure Section7DutyMatrix where
+  assessments : List RightDutyAssessment
+
+def Section7DutyMatrix.complete
+    (m : Section7DutyMatrix) : Prop :=
+  (∀ r, r ∈ allBillOfRights →
+    ∀ d, d ∈ section7StateDuties →
+      ∃ a, a ∈ m.assessments ∧ a.right = r ∧ a.duty = d) ∧
+  (∀ a, a ∈ m.assessments → a.compliant)
+
 /-- Public and private duty-bearing actors recognised by section 8. -/
 inductive DutyBearer where
   | state
