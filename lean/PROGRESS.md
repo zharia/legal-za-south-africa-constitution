@@ -4,7 +4,7 @@
 **Working branch:** `master`  
 **Tracker owner:** implementation workstream  
 **Last verified source baseline:** commit `e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49`  
-**Latest implementation commits:** `cc1a8b5f` (correct section 30 independence proof); `8c4d429d` (review sections 30–31); `4db395de` (model section 30–31 alternatives); `cab52248` (dependency-free build and CI summary); `5f8305bf` (trust/reproducibility documentation); `e697ac6b` (section 29 scope review); `f0942841` (section 29 public-institution trigger); `34f145f5` (review-log schema validation); `aa3881af` (amendment baseline wording); `b816236e` (all 33 Bill of Rights review entries).
+**Latest implementation commits:** `5f8305b` (document Lean trust base); `cab5224` (dependency-free CI build and verification summary); `fb7a1ef` (complete section-level review and CI integrity); `b2c9d06` (source-boundary review validator); `9f92968` (amendment baseline CI fix); `cc1a8b5` (section 30 theorem fix); `8c4d429` (review sections 30–31 activities); `4db395d` (model sections 30–31 activities independently); `5f5fe08` (section 29 public-institution scope); `19414da` (collective bargaining/union-security rules); `c803dec` (section 38 and emergency safeguards); `9432c0c` (separate section 37 IHL scope).
 **Current status:** active; substantial formal model; not yet a complete semantic formalisation of current constitutional law.
 
 This file is the working progress ledger. It supersedes informal status summaries. Every item is classified as complete, in progress, or externally blocked. A checkbox is not marked complete merely because a heading or data type exists: semantic coverage requires the operative rule, qualifications, exceptions and temporal scope to be represented.
@@ -24,6 +24,7 @@ This file is the working progress ledger. It supersedes informal status summarie
 - [x] Added section 15(2) public-institution religious-observance conditions and section 15(3) personal/family-law system recognition; formalised section 16(2)'s excluded expression categories, including the required incitement-to-harm element.
 - [x] Connected sections 30 and 31 rights to explicit guarantee predicates and included other organs of civil society in section 31.
 - [x] Corrected section 33 so action-specific standards apply when administrative action occurs, while the section 33(3) legislative framework remains a separate state duty.
+- [x] Corrected sections 30–31 so language use, cultural participation and each community activity are represented independently rather than cumulatively. Section 29(2)'s language-of-choice duty and related decision factors are expressly scoped to public educational institutions; reasonable practicability remains a condition of actual language provision. Lean CI run `50310974733` passed after correcting the section 30 theorem proof.
 - [x] Expanded section 35 legal-assistance notice/assignment conditions, four visitor classes and both communication/visit modes; added the distinct right not to testify during proceedings, bringing the fair-trial category list to sixteen.
 - [x] Lean CI passed for the above Bill of Rights refinements and section 25 compensation-factor proof in run `50277622355` (commit `5ed0736`); earlier commits in the sequence also passed their respective Lean runs.
 - [x] Verified the Eighteenth Amendment commencement date as 26 March 2026 using the Department of Justice Acts index, Proclamation 321/2026 and Erratum 324/2026; recorded that the Department's Chapter 1 webpage and commemorative PDF still contain superseded section 6 text. Updated `SOURCE_BASELINE.md` and `AMENDMENT_REGISTER.md` to distinguish eighteen enacted Amendment Acts from Bills 19–25.
@@ -174,7 +175,7 @@ This file is the working progress ledger. It supersedes informal status summarie
 - [ ] Add negative consistency tests demonstrating that a conclusion cannot be derived when a required premise is absent.
 - [x] Audit current Lean source: no axiom, unsafe declaration, sorry or admit was found; external imports are limited to Lean's standard library.
 - [x] Enforce the axiom/unsafe/placeholder prohibition in CI.
-- [ ] Document the full theorem dependency graph and trusted computing base.
+- [ ] Document the full theorem dependency graph. The trusted computing base, pinned Lean toolchain and reproducibility limits are documented in `BUILD_AND_TRUST.md`.
 - [ ] Strengthen proofs beyond definitional restatements and list-count theorems. Prioritise supremacy, institutional competence, limitation, emergency powers, amendment procedures and intergovernmental allocation.
 - [ ] Validate the section 37 non-derogable-right extents and emergency safeguards against binding Constitutional Court authority.
 - [ ] Record relevant binding judgments with neutral citations, pinpoint paragraphs and the proposition formalised.
