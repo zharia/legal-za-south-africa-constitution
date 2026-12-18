@@ -405,7 +405,7 @@ def LandReformObligation.compliant (r : LandReformObligation) : Prop :=
 the case-specific tenure, restitution and land-access compliance assessment. -/
 def LandReformObligation.legislativeDutyDischarged
     (r : LandReformObligation) : Prop :=
-  r.section25Subsection6LegislationEnacted
+  r.section25Subsection9LegislationEnacted
 
 theorem landReformAssessmentDoesNotConflateSection25NineDuty
     (r : LandReformObligation)
