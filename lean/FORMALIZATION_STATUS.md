@@ -10,6 +10,7 @@
 - [ ] Compare every section and schedule with the authoritative consolidated constitutional text and amendments.
 - [ ] Record every amendment, commencement date, transitional provision and textual discrepancy.
 - [ ] Obtain legal review of the canonical current-law baseline.
+- [x] Track pending constitutional amendment Bills 19–25 separately from enacted amendments. B13-2026 proposes sections 47, 106 and 158 eligibility changes and is shown as sent for assent by Parliament but remains listed as a Bill by Justice; operative Lean models intentionally retain current enacted text pending verified enactment and commencement. B37-2026 proposes repeal of section 235 and remains a Bill; section 235 stays in the operative model.
 
 ## Formalisation controls
 
