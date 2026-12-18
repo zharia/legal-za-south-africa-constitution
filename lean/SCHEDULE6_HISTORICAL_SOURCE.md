@@ -30,10 +30,10 @@ For non-negative integer vote and seat inputs within the source formula's valid 
 
 | Formula | Source |
 |---|---|
-| Regional quota: \\(\lfloor V_r/(S_r+1)\rfloor+1\\) | 1993 Schedule 2 item 5(a)–(b) |
-| Regional amended quota: \\(\lfloor(V_r-V_f)/(S_r+1-S_f)\rfloor+1\\) | 1993 Schedule 2 item 7(2)(b)–(c) |
-| National quota: \\(\lfloor V_n/(S_n+1)\rfloor+1\\) | 1996 Annexure A item 5(b), replacing 1993 Schedule 2 item 6(a) |
-| National amended quota: \\(\lfloor(V_n-V_f)/(S_n+1-S_f)\rfloor+1\\) | 1996 Annexure A item 6 replaces item 7(3)(b); retained 1993 item 7(3)(c) supplies the final increment |
+| Regional quota: \(\lfloor V_r/(S_r+1)\rfloor+1\) | 1993 Schedule 2 item 5(a)–(b) |
+| Regional amended quota: \(\lfloor(V_r-V_f)/(S_r+1-S_f)\rfloor+1\) | 1993 Schedule 2 item 7(2)(b)–(c) |
+| National quota: \(\lfloor V_n/(S_n+1)\rfloor+1\) | 1996 Annexure A item 5(b), replacing 1993 Schedule 2 item 6(a) |
+| National amended quota: \(\lfloor(V_n-V_f)/(S_n+1-S_f)\rfloor+1\) | 1996 Annexure A item 6 replaces item 7(3)(b); retained 1993 item 7(3)(c) supplies the final increment |
 
 The Lean definitions are in `SouthAfricaConstitution/Schedules.lean`:
 - `schedule6RegionalVoteQuota`
