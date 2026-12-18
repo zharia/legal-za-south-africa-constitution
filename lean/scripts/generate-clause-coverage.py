@@ -176,6 +176,7 @@ def main() -> None:
         key = (int(row[1]), str(row[3]), int(row[4]), int(row[5]))
         audit = audit_by_span.get(key)
         if audit is not None:
+            row[7] = "SOURCE_SPAN_REVIEWED"
             row[8] = audit["coverage_class"]
             row[9] = audit["legal_currency_status"]
             audited_spans.add(key)
