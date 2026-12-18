@@ -16,6 +16,12 @@ legal basis; absence of an assessment is never a finding of inapplicability.
 
 ## Doctrinal orientation
 
+The Lean model now classifies respect as a negative duty and protect,
+promote and fulfil as positive duties, with compile-time theorem checks. This
+broad polarity classification follows the Constitutional Court's description
+in Sonke Gender Justice (2020) paras 40–41. It does not determine which duties
+are engaged in any particular factual context.
+
 The Constitutional Court has held that section 7(2) imposes both positive and
 negative duties. In `Sonke Gender Justice NPC v President of the Republic of
 South Africa` [2020] ZACC 26, paras 40–41, the Court describes:
