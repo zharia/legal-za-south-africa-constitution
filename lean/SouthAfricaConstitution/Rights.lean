@@ -131,18 +131,19 @@ structure Section7DutyDischargeRecord where
 def Section7DutyDischargeRecord.valid
     (r : Section7DutyDischargeRecord) : Prop :=
   r.dutyApplicable →
-    (r.criterionEstablished =
+    (r.criterionEstablished →
       r.content.dischargeCriterion r.duty)
 
-/-- Where a duty is applicable, the recorded criterion must be the
-criterion corresponding to that particular section 7(2) duty. -/
+/-- Where a duty is applicable, evidence establishing its recorded
+criterion must entail the criterion appropriate to that particular
+section 7(2) duty. -/
 theorem section7_applicable_duty_uses_its_own_criterion
     (r : Section7DutyDischargeRecord)
     (hValid : r.valid)
-    (hApplicable : r.dutyApplicable) :
-    r.criterionEstablished =
-      r.content.dischargeCriterion r.duty :=
-  hValid hApplicable
+    (hApplicable : r.dutyApplicable)
+    (hEvidence : r.criterionEstablished) :
+    r.content.dischargeCriterion r.duty :=
+  hValid hApplicable hEvidence
 
 /-- Public and private duty-bearing actors recognised by section 8. -/
 inductive DutyBearer where
