@@ -44,8 +44,9 @@ done < "$manifest"
 # A manifest that faithfully checks its own entries can still be incomplete.
 # Compare it with every tracked English Markdown file so additions cannot
 # silently escape the pinned source baseline.
+repo_root="$(git rev-parse --show-toplevel)"
 mapfile -t tracked_sources < <(
-  git ls-tree -r --name-only HEAD -- en/ |
+  git -C "$repo_root" ls-tree -r --name-only HEAD -- en/ |
     grep -E '^en/.*\.md$' |
     LC_ALL=C sort
 )
