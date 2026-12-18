@@ -40,7 +40,7 @@ def main() -> None:
         provisions = list(csv.DictReader(handle, delimiter="\t"))
     module_by_section = {int(row["section"]): row for row in provisions}
     with CHAPTER14_AUDIT.open(encoding="utf-8", newline="") as handle:
-        audit_rows = list(csv.DictReader(handle, delimiter="\\t"))
+        audit_rows = list(csv.DictReader(handle, delimiter="\t"))
     audit_by_span = {
         (int(row["section"]), row["source_file"], int(row["source_line_start"]), int(row["source_line_end"])): row
         for row in audit_rows
