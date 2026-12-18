@@ -49,4 +49,28 @@ structure TraditionalLeadershipRepresentativeBodies where
   nationalOrProvincialLegislationMayEstablishHouses : Prop
   nationalLegislationMayEstablishCouncil : Prop
 
+
+inductive TraditionalLeadershipBodyKind where
+  | houseOfTraditionalLeaders
+  | councilOfTraditionalLeaders
+  deriving DecidableEq, Repr
+
+inductive TraditionalLeadershipLegislativeAuthority where
+  | nationalOrProvincialLegislation
+  | nationalLegislationOnly
+  deriving DecidableEq, Repr
+
+structure TraditionalLeadershipBodyEstablishment where
+  body : TraditionalLeadershipBodyKind
+  authority : TraditionalLeadershipLegislativeAuthority
+  dealsWithTraditionalLeadershipOrCustomaryLawOrCommunityCustoms : Prop
+
+def TraditionalLeadershipBodyEstablishment.valid
+    (b : TraditionalLeadershipBodyEstablishment) : Prop :=
+  (b.body = .houseOfTraditionalLeaders →
+    b.authority = .nationalOrProvincialLegislation) ∧
+  (b.body = .councilOfTraditionalLeaders →
+    b.authority = .nationalLegislationOnly) ∧
+  b.dealsWithTraditionalLeadershipOrCustomaryLawOrCommunityCustoms
+
 end SouthAfricaConstitution.TraditionalLeadership
