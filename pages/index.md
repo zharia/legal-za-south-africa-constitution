@@ -15,6 +15,7 @@ seo_image_alt: "Union Buildings in Pretoria, seat of South Africa's national exe
 ---
 <section class="hero">
   <div class="hero-inner">
+    <img class="hero-flag" src="{{ '/assets/images/sa-flag.svg' | relative_url }}" alt="South African flag" width="76" height="51" fetchpriority="high">
     <span class="eyebrow">The Republic · The supreme law</span>
     <h1>A nation is stronger when its people can read its rules.</h1>
     <p>South Africa's Constitution is more than a legal text. It is the architecture of our democracy: a promise of dignity, freedom, equality and accountable public power. This project makes that architecture easier to explore—and asks what becomes possible when parts of it are expressed in machine-checkable logic.</p>
