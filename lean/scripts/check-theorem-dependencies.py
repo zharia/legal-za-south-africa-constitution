@@ -42,6 +42,14 @@ ROOT_IMPORTS = [
     "import SouthAfricaConstitution.Interpretation",
 ]
 CHAIN_ANCHORS = {
+    "SouthAfricaConstitution.lean": [
+        "section1_has_four_founding_value_groups",
+        "section1_founding_value_group_sizes",
+        "section1_founding_values_are_distinct",
+        "section1_founding_value_count",
+        "official_languages_are_distinct",
+        "south_african_sign_language_is_official",
+    ],
     "SouthAfricaConstitution/Executive.lean": [
         "first_amendment_schedule2_item1_covers_acting_president",
         "section90_four_previously_sworn_acting_president_does_not_repeat_oath",
