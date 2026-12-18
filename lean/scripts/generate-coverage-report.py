@@ -79,8 +79,8 @@ def render() -> str:
     chapter12_classes = Counter(r["coverage_class"] for r in chapter12_audit)
     if chapter12_classes != Counter({"PARTIAL": 7}):
         raise SystemExit(f"Unexpected Chapter 12 clause audit classification: {chapter12_classes}")
-    if len(chapter14_audit) != 34:
-        raise SystemExit(f"Expected 34 Chapter 14 clause audit rows, found {len(chapter14_audit)}")
+    if len(chapter14_audit) != 24:
+        raise SystemExit(f"Expected 24 Chapter 14 clause audit rows, found {len(chapter14_audit)}")
     chapter14_classes = Counter(r["coverage_class"] for r in chapter14_audit)
     if chapter14_classes != Counter({"MODELLED": 24, "PARTIAL": 0, "UNMODELLED": 0}):
         raise SystemExit(f"Unexpected Chapter 14 clause audit classification: {chapter14_classes}")
@@ -109,7 +109,7 @@ def render() -> str:
     lines = [
         "# Clause coverage and review status",
         "",
-        "Generated from CLAUSE_COVERAGE.tsv, the section review logs, and the Chapter 1, Chapter 2, Chapter 3, Chapter 12 and Chapter 14 clause audits.",
+        "Generated from CLAUSE_COVERAGE.tsv, the section review logs, and the Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 12 and Chapter 14 numbered-clause audits.",
         "This report distinguishes source indexing from semantic legal review.",
         "",
         "## Indexed source corpus",
