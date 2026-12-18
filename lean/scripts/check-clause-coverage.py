@@ -56,7 +56,7 @@ def main() -> None:
             fail(f"duplicate clause source span: {key}")
         source_spans.add(key)
 
-    missing_headings = 0
+    defective_headings = 0
     for row in sections:
         number = int(row["section"])
         source = expected.get(number)
@@ -69,11 +69,18 @@ def main() -> None:
         if row["legal_currency_status"] != "NOT_A_CURRENT_LAW_AUDIT":
             fail(f"section {number} overstates legal currency")
         if row["source_mapping_status"] == "SOURCE_HEADING_MISSING_OR_DEFECTIVE":
-            missing_headings += 1
+            defective_headings += 1
             if row["line_start"] or row["line_end"]:
                 fail(f"section {number} has invalid source line numbers")
-        else:
+        elif row["source_mapping_status"] == "SOURCE_HEADING_MISNUMBERED":
+            defective_headings += 1
             validate_lines(row, number)
+            if number != 36 or "source heading is numbered 26" not in row["notes"]:
+                fail(f"unexpected misnumbered heading mapping for section {number}")
+        elif row["source_mapping_status"] == "HEADING_LOCATED_UNASSESSED":
+            validate_lines(row, number)
+        else:
+            fail(f"unknown section source-mapping status for section {number}")
 
     for row in clauses:
         number = int(row["section"])
@@ -85,12 +92,12 @@ def main() -> None:
             fail(f"section {number} clause {row['clause_path']} overstates legal currency")
         validate_lines(row, number)
 
-    if missing_headings != 6:
-        fail(f"expected six explicitly recorded missing/defective headings, found {missing_headings}")
+    if defective_headings != 6:
+        fail(f"expected six explicitly recorded missing/defective headings, found {defective_headings}")
 
     print(
         f"Validated {len(sections)} section records and {len(clauses)} clause/text records; "
-        f"{missing_headings} source-heading defects remain explicit. "
+        f"{defective_headings} source-heading defects remain explicit. "
         "No semantic or current-law coverage is inferred."
     )
 
