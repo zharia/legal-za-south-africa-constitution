@@ -32,6 +32,9 @@
 - [x] Section 36(1) general-application and reasonableness/justifiability gates represented.
 - [x] Section 37 non-derogable table represented at provision level.
 - [ ] Formalise the detailed content and qualifications of every right (sections 9–35).
+- [x] Enumerate section 9(3) listed discrimination grounds.
+- [x] Separate section 12(1) personal-security protections.
+- [x] Distinguish section 29 basic-education and further-education guarantees.
 - [ ] Model section 7 positive state duties without collapsing respect, protect, promote and fulfil.
 - [ ] Model section 8(3) common-law application/development and section 8(4) juristic-person rights.
 - [ ] Formalise section 36 with an explicit, reviewable interpretive record and evidential inputs.
