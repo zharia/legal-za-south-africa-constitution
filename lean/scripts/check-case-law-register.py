@@ -31,8 +31,9 @@ def main() -> None:
             raise SystemExit(f"Case-law register line {line} has an empty required field")
         if row["court"] != "Constitutional Court":
             raise SystemExit(f"Case-law register line {line} has an unexpected court")
-        if row["integration_status"] != "INITIAL_REFERENCE_ONLY":
-            raise SystemExit(f"Case-law register line {line} overstates integration status")
+        allowed_statuses = {"INITIAL_REFERENCE_ONLY", "TARGETED_PROPOSITION_MODELLED", "INTERPRETIVE_LINEAGE_MODELLED"}
+        if row["integration_status"] not in allowed_statuses:
+            raise SystemExit(f"Case-law register line {line} has an unknown integration status")
         if not row["primary_source_url"].startswith("https://"):
             raise SystemExit(f"Case-law register line {line} has an invalid source URL")
         if row["neutral_citation"] in citations:
@@ -46,10 +47,18 @@ def main() -> None:
     recent = by_citation.get("[2026] ZACC 44")
     if recent is None or "Majiedt J" not in recent["pinpoint_paragraphs"] or "Kollapen J" not in recent["pinpoint_paragraphs"]:
         raise SystemExit("The 2026 consolidated public-participation authority must preserve both judgments")
+    sonke = by_citation.get("[2020] ZACC 26")
+    if sonke is None or sonke["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "StateDuty.polarity" not in sonke["model_link"]:
+        raise SystemExit("Sonke section 7(2) duty-polarity proposition must be linked to the model")
+    if doctors["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "doctors_for_life_assembly_requires_meaningful_opportunity" not in doctors["model_link"] or "doctors_for_life_ncop_requires_meaningful_opportunity" not in doctors["model_link"]:
+        raise SystemExit("Doctors for Life two-part participation proposition must be linked to the model")
     fose = by_citation.get("[1997] ZACC 6")
-    if fose is None or "Interim Constitution s 7(4)(a)" not in fose["constitutional_provisions"] or "not as a direct interpretation" not in fose["proposition_recorded"]:
+    if fose is None or fose["integration_status"] != "INTERPRETIVE_LINEAGE_MODELLED" or "Interim Constitution s 7(4)(a)" not in fose["constitutional_provisions"] or "not as a direct interpretation" not in fose["proposition_recorded"] or "Section38RemedyAssessment" not in fose["model_link"]:
         raise SystemExit("Fose must retain its interim-Constitution remedial lineage qualification")
-    print(f"Validated {len(rows)} initial Constitutional Court authority records; none is marked fully integrated.")
+    targeted = sum(row["integration_status"] == "TARGETED_PROPOSITION_MODELLED" for row in rows)
+    lineage = sum(row["integration_status"] == "INTERPRETIVE_LINEAGE_MODELLED" for row in rows)
+    initial = sum(row["integration_status"] == "INITIAL_REFERENCE_ONLY" for row in rows)
+    print(f"Validated {len(rows)} Constitutional Court authority records: {targeted} targeted propositions modelled, {lineage} remedial-lineage models, {initial} initial references; none is represented as fully integrated.")
 
 
 if __name__ == "__main__":
