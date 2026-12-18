@@ -1,6 +1,6 @@
 # Formalisation status and audit checklist
 
-- [x] Explicitly model the *Board of Healthcare Funders* unanimous CCT 251/25 holding that Parliament must provide sufficient information for meaningful participation but is not obliged to adopt every submission; keep this procedural inquiry distinct from substantive rationality review.
+- [x] Explicitly model the *Board of Healthcare Funders* unanimous CCT 251/25 holding that Parliament must provide sufficient information for meaningful participation. Model the separate response rule that submissions must be considered but need not be adopted; neither rule is conflated with substantive rationality review.
 
 - [x] Formalise the split CCT 269/25 NHI public-participation judgment: Kollapen J's binding majority and Majiedt J's minority analysis are separate structures and proof chains. The minority is not attributed precedential force; the evidential record is not re-adjudicated by the model.
 
