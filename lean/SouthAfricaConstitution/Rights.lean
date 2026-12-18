@@ -818,6 +818,18 @@ def section14Protections : List PrivacyProtection :=
 theorem section14_has_four_listed_privacy_protections :
     section14Protections.length = 4 := by rfl
 
+/-- The four listed privacy interests. This conjunction records completeness
+of the catalogue; an individual privacy dispute may concern only one of them. -/
+structure PrivacyGuarantees where
+  personOrHomeNotSearched : Prop
+  propertyNotSearched : Prop
+  possessionsNotSeized : Prop
+  communicationsPrivacyNotInfringed : Prop
+
+def PrivacyGuarantees.complete (p : PrivacyGuarantees) : Prop :=
+  p.personOrHomeNotSearched ∧ p.propertyNotSearched ∧
+  p.possessionsNotSeized ∧ p.communicationsPrivacyNotInfringed
+
 /-- Section 15(2): state or state-aided institutional religious observances
 are conditional on rules, equitable conduct and free, voluntary attendance. -/
 structure InstitutionalReligiousObservance where
