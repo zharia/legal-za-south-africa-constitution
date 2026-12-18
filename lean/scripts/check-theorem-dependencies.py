@@ -94,6 +94,7 @@ CHAIN_ANCHORS = {
         "section9_four_person_prohibition_source",
         "section9_no_prohibition_without_discrimination",
         "section9_no_prohibition_without_unfairness",
+        "section9_five_listed_ground_presumption_flows_into_claim",
     ],
     "SouthAfricaConstitution/Rights/Detailed.lean": [
         "grootboom_reasonable_housing_programme_must_include_crisis_relief",
@@ -207,6 +208,7 @@ def main() -> None:
         "section8_four_no_entitlement_without_both_compatibilities",
         "section9_three_state_prohibition_source",
         "section9_no_prohibition_without_discrimination",
+        "section9_five_listed_ground_presumption_flows_into_claim",
     ):
         if anchor not in documentation:
             raise SystemExit(f"THEOREM_DEPENDENCIES.md missing dependency-map anchor: {anchor}")
