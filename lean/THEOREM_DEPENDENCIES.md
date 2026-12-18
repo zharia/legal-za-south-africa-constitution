@@ -497,3 +497,36 @@ reasonable institutional designs. Additional theorem anchors are
 Secure tenure, resources and investigative capacity remain recorded
 institutional features for contextual evaluation rather than universal
 conjunctive prerequisites.
+
+
+## CCT 269/25: separate NCOP majority and minority judgments
+
+The 2026 consolidated judgment in *Board of Healthcare Funders* / *Premier
+of the Western Cape* [2026] ZACC 44 is now modelled as two distinct analyses.
+The BHF CCT 251/25 unanimous judgment remains represented by
+`ParliamentaryParticipationInformationAssessment`. The Premier CCT 269/25
+split is separately recorded:
+
+- `PremierNCOPMajorityAssessment.reasonable` models Kollapen J's majority:
+  a holistic assessment; meaningful consideration of provincial concerns;
+  the Gauteng report's absence and the late formal Western Cape mandate are
+  not automatically fatal where the substance of those concerns reached the
+  NCOP in time; and Parliament need not adopt every submission.
+- `PremierNCOPMinorityAssessment.unreasonable` models Majiedt J's first
+  judgment: the NHI Act's importance and impact require commensurate
+  procedural care, and the three cumulative defects were the absence of
+  deliberation on provincial amendments, the missing Gauteng report, and
+  Western Cape inputs arriving too late to influence the decision.
+
+The theorem anchors are
+`premier_ncop_majority_requires_holistic_reasonableness`,
+`premier_ncop_majority_requires_provincial_concerns_considered`,
+`premier_ncop_majority_allows_holistic_assessment_despite_formal_defects`,
+`premier_ncop_minority_identifies_three_cumulative_defects` and
+`premier_ncop_minority_scales_procedural_care_to_impact`.
+
+The two analyses are not collapsed. The majority's dismissal is the binding
+outcome; the first judgment is preserved as minority reasoning. The model
+records the competing standards and factual predicates but does not
+re-adjudicate the evidential record or claim the minority's reasoning is the
+Court's holding.
