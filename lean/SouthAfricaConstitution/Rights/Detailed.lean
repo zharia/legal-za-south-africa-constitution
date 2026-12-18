@@ -804,6 +804,19 @@ def DetaineeLegalAssistance.compliant (a : DetaineeLegalAssistance) : Prop :=
   (a.substantialInjusticeWouldOtherwiseResult →
     a.stateAssignsPractitionerAtStateExpense)
 
+theorem detaineePromptNoticeOfStateAssignmentRight
+    (a : DetaineeLegalAssistance)
+    (h : a.compliant) :
+    a.informedPromptlyOfStateAssignmentRight :=
+  h.2.2.1
+
+theorem detaineeStateAssignmentWhenSubstantialInjustice
+    (a : DetaineeLegalAssistance)
+    (h : a.compliant)
+    (hSubstantial : a.substantialInjusticeWouldOtherwiseResult) :
+    a.stateAssignsPractitionerAtStateExpense :=
+  h.2.2.2 hSubstantial
+
 /-- Section 35(3)(g)–(h): equivalent legal representation and prompt-notice
 guarantees for an accused person, with state assignment conditional on
 substantial injustice otherwise resulting. -/
@@ -820,6 +833,19 @@ def AccusedLegalAssistance.compliant (a : AccusedLegalAssistance) : Prop :=
   a.informedPromptlyOfStateAssignmentRight ∧
   (a.substantialInjusticeWouldOtherwiseResult →
     a.stateAssignsPractitionerAtStateExpense)
+
+theorem accusedPromptNoticeOfStateAssignmentRight
+    (a : AccusedLegalAssistance)
+    (h : a.compliant) :
+    a.informedPromptlyOfStateAssignmentRight :=
+  h.2.2.1
+
+theorem accusedStateAssignmentWhenSubstantialInjustice
+    (a : AccusedLegalAssistance)
+    (h : a.compliant)
+    (hSubstantial : a.substantialInjusticeWouldOtherwiseResult) :
+    a.stateAssignsPractitionerAtStateExpense :=
+  h.2.2.2 hSubstantial
 
 /-- Section 35(2)(f): the four specified classes of visitors. -/
 inductive DetaineeVisitor where
