@@ -28,12 +28,11 @@ def main() -> None:
             raise SystemExit("Review-log columns do not match the required schema")
         rows = list(reader)
 
-    source_lines = (ROOT.parent / "en/02.md").read_text(encoding="utf-8").splitlines()
     coverage_path = ROOT / "CLAUSE_COVERAGE.tsv"
     with coverage_path.open(encoding="utf-8", newline="") as stream:
         coverage_reader = csv.DictReader(
             (line for line in stream if not line.startswith("#")),
-            delimiter="\\t",
+            delimiter="\t",
         )
         section_spans = {
             int(row["section"]): row
