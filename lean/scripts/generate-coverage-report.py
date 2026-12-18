@@ -13,6 +13,7 @@ COVERAGE = ROOT / "CLAUSE_COVERAGE.tsv"
 REVIEWS = ROOT / "CLAUSE_REVIEW_LOG.tsv"
 CHAPTER14_REVIEWS = ROOT / "CHAPTER14_REVIEW_LOG.tsv"
 CHAPTER1_AUDIT = ROOT / "CHAPTER1_CLAUSE_AUDIT.tsv"
+CHAPTER2_AUDIT = ROOT / "CHAPTER2_CLAUSE_AUDIT.tsv"
 CHAPTER3_AUDIT = ROOT / "CHAPTER3_CLAUSE_AUDIT.tsv"
 CHAPTER12_AUDIT = ROOT / "CHAPTER12_CLAUSE_AUDIT.tsv"
 CHAPTER14_AUDIT = ROOT / "CHAPTER14_CLAUSE_AUDIT.tsv"
@@ -33,6 +34,7 @@ def render() -> str:
     reviews = read_tsv(REVIEWS)
     chapter14_reviews = read_tsv(CHAPTER14_REVIEWS)
     chapter1_audit = read_tsv(CHAPTER1_AUDIT)
+    chapter2_audit = read_tsv(CHAPTER2_AUDIT)
     chapter3_audit = read_tsv(CHAPTER3_AUDIT)
     chapter12_audit = read_tsv(CHAPTER12_AUDIT)
     chapter14_audit = read_tsv(CHAPTER14_AUDIT)
@@ -41,6 +43,11 @@ def render() -> str:
     chapter1_classes = Counter(r["coverage_class"] for r in chapter1_audit)
     if chapter1_classes != Counter({"PARTIAL": 27}):
         raise SystemExit(f"Unexpected Chapter 1 clause audit classification: {chapter1_classes}")
+    if len(chapter2_audit) != 250:
+        raise SystemExit(f"Expected 250 Chapter 2 clause audit rows, found {len(chapter2_audit)}")
+    chapter2_classes = Counter(r["coverage_class"] for r in chapter2_audit)
+    if chapter2_classes != Counter({"PARTIAL": 250}):
+        raise SystemExit(f"Unexpected Chapter 2 clause audit classification: {chapter2_classes}")
     if len(chapter3_audit) != 22:
         raise SystemExit(f"Expected 22 Chapter 3 clause audit rows, found {len(chapter3_audit)}")
     chapter3_classes = Counter(r["coverage_class"] for r in chapter3_audit)
@@ -70,7 +77,7 @@ def render() -> str:
         raise SystemExit("Section index contains duplicate or missing section numbers")
     if any(r["semantic_assessment"] != "UNASSESSED" for r in sections):
         raise SystemExit("Section heading records must remain UNASSESSED")
-    if Counter(r["semantic_assessment"] for r in clauses) != Counter({"MODELLED": 34, "PARTIAL": 56, "UNASSESSED": 1603}):
+    if Counter(r["semantic_assessment"] for r in clauses) != Counter({"MODELLED": 34, "PARTIAL": 306, "UNASSESSED": 1353}):
         raise SystemExit("Clause assessment counts differ from the Chapter 14 audit baseline")
 
     by_source = Counter(r["source_file"] for r in clauses)
@@ -81,7 +88,7 @@ def render() -> str:
     lines = [
         "# Clause coverage and review status",
         "",
-        "Generated from CLAUSE_COVERAGE.tsv, the section review logs, and the Chapter 1, Chapter 3, Chapter 12 and Chapter 14 clause audits.",
+        "Generated from CLAUSE_COVERAGE.tsv, the section review logs, and the Chapter 1, Chapter 2, Chapter 3, Chapter 12 and Chapter 14 clause audits.",
         "This report distinguishes source indexing from semantic legal review.",
         "",
         "## Indexed source corpus",
@@ -133,6 +140,14 @@ def render() -> str:
         "",
         "Chapter 1 sections 1–6 have been mapped clause-by-clause to the current Lean declarations. All 27 records remain PARTIAL because the formal predicates do not exhaustively encode open-textured legal meaning, implementing legislation or the amended section 6 source history.",
         "",
+        "## Chapter 2 clause audit",
+        "",
+        "| Coverage class | Clauses |",
+        "|---|---:|",
+        f"| Partially modelled | {chapter2_classes['PARTIAL']} |",
+        "",
+        "All 250 indexed source records in sections 7–39 are now trace-linked to the corresponding section-level Lean declarations and the existing 33-entry Bill of Rights review log. Every row remains PARTIAL: this establishes source-to-model navigation, not dedicated subsection predicates, exhaustive clause semantics, current-law amendment provenance or binding-precedent integration.",
+        "",
         "## Chapter 3 clause audit",
         "",
         "| Coverage class | Clauses |",
@@ -157,17 +172,17 @@ def render() -> str:
         f"| Partially modelled | {chapter14_classes['PARTIAL']} |",
         f"| Unmodelled | {chapter14_classes['UNMODELLED']} |",
         "",
-        "The generated source register incorporates all four clause audits. The 27 Chapter 1, 22 Chapter 3 and seven Chapter 12 PARTIAL records and 34 Chapter 14 MODELLED records remain historical-source-only and do not establish current law.",
+        "The generated source register incorporates all five clause audits. The 27 Chapter 1, 250 Chapter 2, 22 Chapter 3 and seven Chapter 12 PARTIAL records and 34 Chapter 14 MODELLED records remain historical-source-only and do not establish current law.",
         "",
         "## Interpretation",
         "",
         f"- The {len(clauses):,} clause/text records are a navigational index into the pinned English Markdown snapshot.",
         "- Generated clause paths are inferred from Markdown list indentation and have not been editorially validated.",
         "- A Lean module mapping is not proof that the clause's complete legal meaning is formalised.",
-        f"- The Chapter 1, Chapter 3, Chapter 12 and Chapter 14 audits classify {len(chapter1_audit) + len(chapter3_audit) + len(chapter12_audit) + len(chapter14_audit):,} clauses: 56 PARTIAL and 34 MODELLED; {len(clauses) - len(chapter1_audit) - len(chapter3_audit) - len(chapter12_audit) - len(chapter14_audit):,} remain UNASSESSED.",
-        f"- The generated source register records 27 Chapter 1, 22 Chapter 3 and seven Chapter 12 clauses as PARTIAL and 34 Chapter 14 clauses as MODELLED, all historical-source-only; {len(clauses) - len(chapter1_audit) - len(chapter3_audit) - len(chapter12_audit) - len(chapter14_audit):,} other clause/text records remain UNASSESSED.",
+        f"- The Chapter 1, Chapter 2, Chapter 3, Chapter 12 and Chapter 14 audits classify {len(chapter1_audit) + len(chapter2_audit) + len(chapter3_audit) + len(chapter12_audit) + len(chapter14_audit):,} clauses: 306 PARTIAL and 34 MODELLED; {len(clauses) - len(chapter1_audit) - len(chapter2_audit) - len(chapter3_audit) - len(chapter12_audit) - len(chapter14_audit):,} remain UNASSESSED.",
+        f"- The generated source register records 27 Chapter 1, 250 Chapter 2, 22 Chapter 3 and seven Chapter 12 clauses as PARTIAL and 34 Chapter 14 clauses as MODELLED, all historical-source-only; {len(clauses) - len(chapter1_audit) - len(chapter2_audit) - len(chapter3_audit) - len(chapter12_audit) - len(chapter14_audit):,} other clause/text records remain UNASSESSED.",
         f"- The {len(all_reviews):,} targeted review-log entries record selected section-level model refinements only; they do not certify exhaustive review of every subsection or paragraph within those sections.",
-        f"- The {len(reviews):,} Bill of Rights entries, {len(chapter14_reviews):,} Chapter 14 entries, and all four clause audit files are explicitly HISTORICAL_SOURCE_ONLY; none establishes current-law currency or factual compliance.",
+        f"- The {len(reviews):,} Bill of Rights entries, {len(chapter14_reviews):,} Chapter 14 entries, and all five clause audit files are explicitly HISTORICAL_SOURCE_ONLY; none establishes current-law currency or factual compliance.",
         "- Current-law verification, amendment/commencement analysis, binding precedent integration and independent legal review remain separate tasks.",
         "",
         "## Targeted section review entries",
