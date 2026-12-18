@@ -488,8 +488,11 @@ inductive LimitationFactor where
   | natureAndExtentOfLimitation
   | relationBetweenLimitationAndPurpose
   | lessRestrictiveMeans
+  | otherRelevantFactor (description : String)
   deriving DecidableEq, Repr
 
+/-- The five considerations expressly listed in section 36(1)(a)–(e).
+The word "including" leaves room for additional relevant considerations. -/
 def section36Factors : List LimitationFactor :=
   [ .natureOfRight, .importanceOfPurpose, .natureAndExtentOfLimitation
   , .relationBetweenLimitationAndPurpose, .lessRestrictiveMeans
@@ -499,29 +502,29 @@ theorem section36_has_five_enumerated_factors :
     section36Factors.length = 5 := by rfl
 
 /--
-A section 36 assessment records whether the limitation is imposed by a law
-of general application and the adjudicative conclusion on reasonableness and
-justifiability. The listed factors are considerations, not five independent
-Boolean hurdles: the constitutional text says they are to be taken into
-account, not that each must separately be satisfied.
+A section 36 assessment identifies which listed and additional factors are
+relevant in the particular case. Only relevant factors must be taken into
+account; the Constitution does not turn every listed factor into a mandatory
+independent hurdle in every limitation case.
 -/
 structure LimitationAssessment where
   lawOfGeneralApplication : Prop
   openAndDemocraticSociety : Prop
   basedOnHumanDignityEqualityAndFreedom : Prop
   reasonableAndJustifiable : Prop
+  relevantFactors : List LimitationFactor
   factorsTakenIntoAccount : List LimitationFactor
-  listedFactorsTakenIntoAccount :
-    ∀ factor, factor ∈ section36Factors → factor ∈ factorsTakenIntoAccount
-  allRelevantFactorsConsidered : Prop
+  relevanceAssessmentComplete : Prop
+  relevantFactorsTakenIntoAccount :
+    ∀ factor, factor ∈ relevantFactors → factor ∈ factorsTakenIntoAccount
 
 def LimitationAssessment.permitted (a : LimitationAssessment) : Prop :=
   a.lawOfGeneralApplication ∧
   a.openAndDemocraticSociety ∧
   a.basedOnHumanDignityEqualityAndFreedom ∧
   a.reasonableAndJustifiable ∧
-  (∀ factor, factor ∈ section36Factors → factor ∈ a.factorsTakenIntoAccount) ∧
-  a.allRelevantFactorsConsidered
+  a.relevanceAssessmentComplete ∧
+  (∀ factor, factor ∈ a.relevantFactors → factor ∈ a.factorsTakenIntoAccount)
 
 /-- Negative consistency check: a section 36(1) justification cannot be
 valid when the limitation is not imposed by a law of general application. -/
@@ -532,16 +535,36 @@ theorem section36_no_justification_without_law_of_general_application
   intro hPermitted
   exact hNoGeneralLaw hPermitted.1
 
-/-- Negative consistency check: a section 36(1) justification cannot omit
-any of the five constitutionally enumerated considerations. -/
-theorem section36_no_justification_when_a_listed_factor_is_omitted
+/-- A relevant factor cannot be omitted from a valid section 36 assessment. -/
+theorem section36_no_justification_when_a_relevant_factor_is_omitted
     (a : LimitationAssessment)
     (factor : LimitationFactor)
-    (hListed : factor ∈ section36Factors)
+    (hRelevant : factor ∈ a.relevantFactors)
     (hOmitted : factor ∉ a.factorsTakenIntoAccount) :
     ¬ a.permitted := by
   intro hPermitted
-  exact hOmitted (hPermitted.2.2.2.2.1 factor hListed)
+  exact hOmitted (hPermitted.2.2.2.2.2 factor hRelevant)
+
+/-- The listed factors are not five automatic hurdles: a listed factor
+assessed as irrelevant need not appear among the factors taken into account. -/
+theorem section36_irrelevant_listed_factor_need_not_be_taken_into_account :
+    ∃ a : LimitationAssessment,
+      a.permitted ∧
+      LimitationFactor.natureOfRight ∉ a.relevantFactors ∧
+      LimitationFactor.natureOfRight ∉ a.factorsTakenIntoAccount := by
+  refine ⟨{
+    lawOfGeneralApplication := True
+    openAndDemocraticSociety := True
+    basedOnHumanDignityEqualityAndFreedom := True
+    reasonableAndJustifiable := True
+    relevantFactors := []
+    factorsTakenIntoAccount := []
+    relevanceAssessmentComplete := True
+    relevantFactorsTakenIntoAccount := by simp
+  }, ?_, ?_, ?_⟩
+  · exact ⟨trivial, trivial, trivial, trivial, trivial, by simp⟩
+  · simp
+  · simp
 
 /-- Section 36(2): absent an authorised limitation, no right may be limited. -/
 structure LimitationRule where
