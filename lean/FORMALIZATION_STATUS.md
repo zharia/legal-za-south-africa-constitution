@@ -15,7 +15,7 @@
 ## Suffix-bearing provision references
 
 - [x] Add a distinct section 230A heading and clause index in `PROVISION_VARIANTS.tsv`, with clause paths 1, 1.1, 1.2 and 2 mapped to the municipal-loan model. The legacy sequential 1–243 index now labels section 230 as provincial loans only.
-- [ ] Migrate the generated clause-coverage register and downstream report schema to carry `230A` as a first-class provision identifier rather than its legacy numeric alias. The supplementary index is a controlled interim bridge, not the final schema migration.
+- [x] Add `provision_ref` to the canonical `CLAUSE_COVERAGE.tsv` schema. The four municipal borrowing rows now carry `provision_ref=230A` and clause paths 1, 1.1, 1.2 and 2; provincial s 230 remains `provision_ref=230` with paths 1 and 2. The Chapter 13 audit, generator, coverage validator and report generator preserve the distinction.
 
 ## Section 7(2) right-specific doctrinal framework
 
