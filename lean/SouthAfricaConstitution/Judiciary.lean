@@ -521,7 +521,6 @@ inductive JudicialServiceCommissionAlternateCategory where
   | practisingAdvocate
   | practisingAttorney
   | lawTeacher
-  | presidentialDesignee
   deriving DecidableEq, Repr
 
 /-- Section 178(8) permits an alternate for each specified member, but does
