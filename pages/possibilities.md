@@ -1,6 +1,17 @@
 ---
 title: What becomes possible
-description: The potential civic, legal, research and technological benefits of an explicit, machine-checkable constitutional model.
+seo_title: "What Formalised Constitutional Law Could Make Possible"
+description: "Explore potential benefits of a machine-readable, formally modelled South African Constitution: traceability, consistency checking, amendment impact analysis, civic education and legal research."
+keywords:
+  - "constitutional technology"
+  - "legal technology"
+  - "civic technology"
+  - "machine-readable law"
+  - "amendment impact analysis"
+  - "legal research"
+  - "South Africa"
+seo_image: "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1200&h=630&q=85"
+seo_image_alt: "South African civic and institutional landscape"
 ---
 <section class="page-hero"><div class="wrap"><span class="eyebrow">The opportunity</span><h1>A constitution that can be queried, traced and reasoned about.</h1><p>Formalisation could become a public-interest infrastructure layer: not a replacement for courts or lawyers, but a new way to make constitutional structure more navigable, testable and reusable.</p></div></section>
 <section class="section"><div class="wrap"><div class="section-intro"><span class="kicker">Potential advantages</span><h2>From static publication to active constitutional infrastructure.</h2><p>These are potential capabilities, not claims that the current model already delivers them at production or legal-authority level.</p></div><div class="grid">
