@@ -564,6 +564,17 @@ theorem item14_proclamation_disapproval_preserves_prior_effects
   rcases h hAssigned with ⟨_, _, _, _, _, _, _, _, _, _, _, hProclamation, _⟩
   exact hProclamation ⟨hAssembly, hNCOP⟩
 
+theorem item14_provision_disapproval_preserves_prior_effects
+    (a : TransitionalLegislationAssignment)
+    (h : a.compliant)
+    (hAssigned : a.assignedByPresidentialProclamation)
+    (hAssembly : a.nationalAssemblyDisapprovesProvision)
+    (hNCOP : a.ncopDisapprovesProvision) :
+    a.provisionLapsed ∧ a.priorActsRemainValid ∧
+      a.acquiredRightsAndIncurredDutiesPreserved := by
+  rcases h hAssigned with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hProvision⟩
+  exact hProvision ⟨hAssembly, hNCOP⟩
+
 /-- Item 15: national administration of legislation outside Parliament's
 legislative competence was a temporary bridge, expiring after two years. -/
 structure TransitionalNationalAdministration where
@@ -582,6 +593,26 @@ def TransitionalNationalAdministration.compliant
   (a.administeredByNationalExecutive ∧ ¬ a.assignedToProvincialExecutive →
     (a.yearsSinceCommencement < 2 → a.remainsCompetentToAdminister) ∧
     (a.yearsSinceCommencement ≥ 2 → ¬ a.remainsCompetentToAdminister))
+
+theorem item15_national_competence_continues_before_expiry
+    (a : TransitionalNationalAdministration)
+    (h : a.compliant)
+    (hAdministered : a.administeredByNationalExecutive)
+    (hNotAssigned : ¬ a.assignedToProvincialExecutive)
+    (hBeforeExpiry : a.yearsSinceCommencement < 2) :
+    a.remainsCompetentToAdminister := by
+  rcases h with ⟨_, _, hTemporal⟩
+  exact (hTemporal hAdministered hNotAssigned).1 hBeforeExpiry
+
+theorem item15_national_competence_ends_at_expiry
+    (a : TransitionalNationalAdministration)
+    (h : a.compliant)
+    (hAdministered : a.administeredByNationalExecutive)
+    (hNotAssigned : ¬ a.assignedToProvincialExecutive)
+    (hExpired : a.yearsSinceCommencement ≥ 2) :
+    ¬ a.remainsCompetentToAdminister := by
+  rcases h with ⟨_, _, hTemporal⟩
+  exact (hTemporal hAdministered hNotAssigned).2 hExpired
 
 /-- Item 17: pending proceedings followed the former constitutional
 position unless the interests of justice required otherwise. -/
