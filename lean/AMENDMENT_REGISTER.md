@@ -23,7 +23,7 @@
 | 15 | Constitution Fifteenth Amendment Act | 2008 | Commencement and subject chronology recorded; provision-level redline and savings/transition audit outstanding | Provision-level audit complete: ss 46, 47, 157 and 158; Schedule 6B repealed; municipal vacancy and floor-crossing consequences recorded. 
 | 16 | Constitution Sixteenth Amendment Act | 2009 | Commencement and subject chronology recorded; provision-level redline and savings/transition audit outstanding | Provision-level audit complete: Schedule 1A Gauteng and North West map references substituted to Notice 1490 of 2008 maps. 
 | 17 | Constitution Seventeenth Amendment Act | 2012 | Commencement and subject chronology recorded; provision-level redline and savings/transition audit outstanding | Provision-level audit complete: ss 165–170, 172, 173, 175 and 178; judicial hierarchy, jurisdiction, High Court structure and acting judicial appointments. 
-| 18 | Constitution Eighteenth Amendment Act (Act 3 of 2023) | 2023 | Section 6 changes modelled; current amended text operative by 26 June 2026 at latest; exact commencement date disputed (26 March signature/index versus 26 June Gazette publication/immediate effect) |
+| 18 | Constitution Eighteenth Amendment Act (Act 3 of 2023) | 2023 | Provision-level audit complete: s 6(1) official-language insertion and s 6(5)(a) substitution; commencement date remains disputed (26 March signature/index versus 26 June Gazette publication/immediate effect) |
 
 The Department of Justice amendments page, marked "Text as at 3 December
 2026", lists these eighteen enacted amendments. It separately lists the
