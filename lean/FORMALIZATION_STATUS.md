@@ -52,7 +52,7 @@
 - [ ] Verify all cross-references and subsection/paragraph numbering against the current text.
 
 ## Chapters 3–14 and schedules
-- [x] Chapter 3: three-sphere structure, section 41 duties, co-operation mechanisms and dispute-settlement preconditions.\n- [ ] Chapter 4: complete clause-by-clause audit of sections 42–82.\n- [x] Chapter 4 structural layer: two Houses, legislative-authority allocation, Assembly size/electoral requirements, NCOP delegation composition, Bill routes, core quorum/voting, constitutional-amendment thresholds, money Bills, presidential assent, constitutional challenges and commencement.\n- [ ] Chapters 5–8: President, provinces, local government and courts.
+- [x] Chapter 3: three-sphere structure, section 41 duties, co-operation mechanisms and dispute-settlement preconditions.\n- [ ] Chapter 4: complete clause-by-clause audit of sections 42–82.\n- [x] Chapter 4 structural layer: two Houses, legislative-authority allocation, Assembly size/electoral requirements, NCOP delegation composition, Bill routes, core quorum/voting, constitutional-amendment thresholds, money Bills, presidential assent, constitutional challenges and commencement.\n- [x] Chapter 5 structural layer: presidential election/assumption/term/removal, acting succession, Cabinet composition and accountability, ethics, executive-function assignments, provincial intervention safeguards, executive decisions and no-confidence motions.\n- [ ] Chapters 6–8: provinces, local government and courts.
 - [ ] Chapter 9: independent constitutional institutions.
 - [ ] Chapters 10–14: public administration, security services, traditional leadership, finance and general provisions.
 - [ ] Schedules 1–7 and annexures represented.
