@@ -161,8 +161,9 @@ theorem first_amendment_schedule2_item1_covers_acting_president
     (o : Schedule2PresidentOath)
     (h : o.valid)
     (hActingPresident : o.officeholder = .actingPresident) :
-    o.administeredByChiefJusticeOrDesignatedJudge :=
-  h.2.1
+    o.officeholder = .actingPresident ∧
+      o.administeredByChiefJusticeOrDesignatedJudge :=
+  ⟨hActingPresident, h.2.1⟩
 
 /-- Section 87: the President assumes office within five days and takes the
 Schedule 2 President oath/affirmation. -/
