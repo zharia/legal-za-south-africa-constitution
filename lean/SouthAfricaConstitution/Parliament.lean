@@ -276,41 +276,63 @@ structure NCOPDelegateTenure where
   permanentDelegates : Nat
   specialDelegates : Nat
   totalDelegates : Nat
-  provincialLegislatureDesignatesPermanentDelegates : Prop
-  provincialPremierOrDesignateIsSpecialDelegate : Prop
-  otherSpecialDelegatesDesignatedByProvincialLegislature : Prop
-  permanentDelegateTermYears : Nat
-  provincialLegislatureMayRecallDelegate : Prop
+  partyEntitlementUnderSchedule3PartB : Prop
+  provincialLegislatureAllocatesPermanentAndSpecialWithin30Days : Prop
+  provincialLegislatureDesignatesPermanentDelegatesByPartyNomination : Prop
+  minorityPartiesRepresentedInBothComponents : Prop
+  specialDelegatesDesignatedWithPremierAndPartyLeaderConcurrence : Prop
+  permanentDelegateEligibleForProvincialLegislature : Prop
+  provincialMemberCeasesProvincialMembershipOnPermanentAppointment : Prop
+  termExpiresBeforeFirstSittingAfterNextProvincialElection : Prop
+  mayCeaseOnIneligibilityCabinetAppointmentRecallPartyLossOrUnauthorisedAbsence : Prop
+  vacanciesFilledUnderNationalLegislation : Prop
+  oathTakenUnderSchedule2BeforeFunctions : Prop
 
 def NCOPDelegateTenure.valid (d : NCOPDelegateTenure) : Prop :=
   d.permanentDelegates = 6 ∧ d.specialDelegates = 4 ∧
   d.totalDelegates = 10 ∧
   d.totalDelegates = d.permanentDelegates + d.specialDelegates ∧
-  d.provincialLegislatureDesignatesPermanentDelegates ∧
-  d.provincialPremierOrDesignateIsSpecialDelegate ∧
-  d.otherSpecialDelegatesDesignatedByProvincialLegislature ∧
-  d.permanentDelegateTermYears ≤ 5 ∧
-  d.provincialLegislatureMayRecallDelegate
+  d.partyEntitlementUnderSchedule3PartB ∧
+  d.provincialLegislatureAllocatesPermanentAndSpecialWithin30Days ∧
+  d.provincialLegislatureDesignatesPermanentDelegatesByPartyNomination ∧
+  d.minorityPartiesRepresentedInBothComponents ∧
+  d.specialDelegatesDesignatedWithPremierAndPartyLeaderConcurrence ∧
+  d.permanentDelegateEligibleForProvincialLegislature ∧
+  d.provincialMemberCeasesProvincialMembershipOnPermanentAppointment ∧
+  d.termExpiresBeforeFirstSittingAfterNextProvincialElection ∧
+  d.mayCeaseOnIneligibilityCabinetAppointmentRecallPartyLossOrUnauthorisedAbsence ∧
+  d.vacanciesFilledUnderNationalLegislation ∧
+  d.oathTakenUnderSchedule2BeforeFunctions
 
 /-- Sections 63–64: the NCOP meets at least annually; the Chairperson and
 Deputy Chairperson are elected, with the prescribed special-sitting routes. -/
 structure NCOPMeetingsAndPresidingOfficers where
-  meetsAtLeastOnceEveryYear : Prop
-  specialSittingMayBeSummonedByPresident : Prop
-  specialSittingMayBeSummonedByPremier : Prop
-  chairpersonElectedFromPermanentDelegates : Prop
-  deputyChairpersonElected : Prop
-  chairpersonAndDeputyElectedUnderSchedule3 : Prop
-  chairpersonMayPresideAtAssemblyJointSitting : Prop
+  councilDeterminesSittingTimesDurationsAndRecess : Prop
+  presidentMaySummonExtraordinarySitting : Prop
+  sittingOutsideParliamentSeatOnlyForPublicInterestSecurityOrConvenience : Prop
+  outsideSittingProvidedForInCouncilRules : Prop
+  chairpersonElectedFromDelegates : Prop
+  twoDeputyChairpersonsElectedFromDelegates : Prop
+  chairpersonAndOneDeputyFromPermanentDelegatesForUpToFiveYears : Prop
+  otherDeputyServesOneYearAndRotatesProvince : Prop
+  chiefJusticeOrDesignatedJudgePresidesOverChairpersonElection : Prop
+  chairpersonPresidesOverDeputyElections : Prop
+  electionsFollowSchedule3PartA : Prop
+  councilMayRemovePresidingOfficers : Prop
 
 def NCOPMeetingsAndPresidingOfficers.valid
     (m : NCOPMeetingsAndPresidingOfficers) : Prop :=
-  m.meetsAtLeastOnceEveryYear ∧
-  m.specialSittingMayBeSummonedByPresident ∧
-  m.specialSittingMayBeSummonedByPremier ∧
-  m.chairpersonElectedFromPermanentDelegates ∧
-  m.deputyChairpersonElected ∧
-  m.chairpersonAndDeputyElectedUnderSchedule3
+  m.councilDeterminesSittingTimesDurationsAndRecess ∧
+  m.presidentMaySummonExtraordinarySitting ∧
+  m.sittingOutsideParliamentSeatOnlyForPublicInterestSecurityOrConvenience ∧
+  m.outsideSittingProvidedForInCouncilRules ∧
+  m.chairpersonElectedFromDelegates ∧
+  m.twoDeputyChairpersonsElectedFromDelegates ∧
+  m.chairpersonAndOneDeputyFromPermanentDelegatesForUpToFiveYears ∧
+  m.otherDeputyServesOneYearAndRotatesProvince ∧
+  m.chiefJusticeOrDesignatedJudgePresidesOverChairpersonElection ∧
+  m.chairpersonPresidesOverDeputyElections ∧
+  m.electionsFollowSchedule3PartA
 
 /-- Sections 66–67: Cabinet members may attend and speak without voting;
 municipal representatives and traditional leaders may participate under
@@ -319,27 +341,61 @@ structure NCOPParticipationByNonMembers where
   CabinetMemberOrDeputyMinisterMayAttendAndSpeak : Prop
   mayBeRequiredToAttend : Prop
   noVoteForCabinetMemberOrDeputyMinister : Prop
-  localGovernmentRepresentativeMayAttendAndSpeak : Prop
-  traditionalLeaderMayBeInvitedToParticipate : Prop
+  localGovernmentRepresentatives : Nat
+  localGovernmentRepresentativesMayParticipate : Prop
+  localGovernmentRepresentativesMayNotVote : Prop
 
 def NCOPParticipationByNonMembers.valid
     (p : NCOPParticipationByNonMembers) : Prop :=
   p.CabinetMemberOrDeputyMinisterMayAttendAndSpeak ∧
   p.mayBeRequiredToAttend ∧ p.noVoteForCabinetMemberOrDeputyMinister ∧
-  p.localGovernmentRepresentativeMayAttendAndSpeak ∧
-  p.traditionalLeaderMayBeInvitedToParticipate
+  p.localGovernmentRepresentatives ≤ 10 ∧
+  p.localGovernmentRepresentativesMayParticipate ∧
+  p.localGovernmentRepresentativesMayNotVote
+
+/-- Section 61: party entitlements are translated into permanent and
+special delegates under Schedule 3 Part B, with minority-party participation. -/
+structure NCOPDelegateAllocationProcedure where
+  partyEntitlementsCalculatedUnderSchedule3PartB : Prop
+  provincialLegislatureDeterminesAllocationWithin30Days : Prop
+  permanentDelegatesAppointedOnPartyNominations : Prop
+  minorityPartyParticipationInBothComponents : Prop
+  specialDelegatesDesignatedWithPremierAndPartyLeaderConcurrence : Prop
+
+def NCOPDelegateAllocationProcedure.valid
+    (a : NCOPDelegateAllocationProcedure) : Prop :=
+  a.partyEntitlementsCalculatedUnderSchedule3PartB ∧
+  a.provincialLegislatureDeterminesAllocationWithin30Days ∧
+  a.permanentDelegatesAppointedOnPartyNominations ∧
+  a.minorityPartyParticipationInBothComponents ∧
+  a.specialDelegatesDesignatedWithPremierAndPartyLeaderConcurrence
 
 /-- Section 68: the NCOP may initiate or prepare Bills other than money
 Bills and exercise its constitutionally assigned oversight functions. -/
 structure NCOPPowers where
-  mayInitiateOrPrepareNonMoneyBills : Prop
-  exercisesPowersAndFunctionsUnderConstitution : Prop
-  overseesNationalExecutiveOnProvincialInterests : Prop
+  mayConsiderPassAmendProposeAmendmentsOrRejectLegislation : Prop
+  mayInitiateOrPrepareSchedule4OrSection76_3Legislation : Prop
+  mayNotInitiateOrPrepareMoneyBills : Prop
 
 def NCOPPowers.valid (p : NCOPPowers) : Prop :=
-  p.mayInitiateOrPrepareNonMoneyBills ∧
-  p.exercisesPowersAndFunctionsUnderConstitution ∧
-  p.overseesNationalExecutiveOnProvincialInterests
+  p.mayConsiderPassAmendProposeAmendmentsOrRejectLegislation ∧
+  p.mayInitiateOrPrepareSchedule4OrSection76_3Legislation ∧
+  p.mayNotInitiateOrPrepareMoneyBills
+
+/-- Section 69: the Council and its committees may compel evidence,
+documents and reports, and receive petitions and representations. -/
+structure NCOPEvidenceAndPetitions where
+  maySummonPersonToGiveEvidenceOrProduceDocuments : Prop
+  mayRequireReportsFromPersonsOrInstitutions : Prop
+  mayReceivePetitionsRepresentationsAndSubmissions : Prop
+  compulsionExercisedUnderCouncilRulesAndOrders : Prop
+
+def NCOPEvidenceAndPetitions.valid
+    (e : NCOPEvidenceAndPetitions) : Prop :=
+  e.maySummonPersonToGiveEvidenceOrProduceDocuments ∧
+  e.mayRequireReportsFromPersonsOrInstitutions ∧
+  e.mayReceivePetitionsRepresentationsAndSubmissions ∧
+  e.compulsionExercisedUnderCouncilRulesAndOrders
 
 /-- Section 71: NCOP delegates and specified participants have protected
 speech and immunity for parliamentary proceedings and submissions. -/
