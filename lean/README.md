@@ -35,6 +35,7 @@ reconciliation is incomplete and is tracked explicitly.
 - `FORMALIZATION_STATUS.md`: live coverage and audit checklist.
 - `CHAPTER14_REVIEW_LOG.tsv`: section-level source-to-model review ledger for sections 231–243.
 - `CHAPTER1_CLAUSE_AUDIT.tsv`: clause-by-clause Chapter 1 source mapping, model links and limitations.
+- `CHAPTER2_CLAUSE_AUDIT.tsv`: 250 Bill of Rights source records linked to section-level model declarations; all are explicitly PARTIAL.
 - `CHAPTER3_CLAUSE_AUDIT.tsv`: clause-by-clause Chapter 3 source mapping, model links and limitations.
 - `CHAPTER12_CLAUSE_AUDIT.tsv`: clause-by-clause Chapter 12 source mapping, model links and limitations.
 - `CHAPTER14_CLAUSE_AUDIT.tsv`: clause-by-clause Chapter 14 coverage classification and outstanding gaps.
@@ -64,6 +65,7 @@ accounted for, not five independent merits hurdles.
 - [Clause coverage and review status](COVERAGE_REPORT.md)
 - [Chapter 14 targeted review ledger](CHAPTER14_REVIEW_LOG.tsv)
 - [Chapter 1 clause audit](CHAPTER1_CLAUSE_AUDIT.tsv)
+- [Chapter 2 clause audit](CHAPTER2_CLAUSE_AUDIT.tsv)
 - [Chapter 3 clause audit](CHAPTER3_CLAUSE_AUDIT.tsv)
 - [Chapter 12 clause audit](CHAPTER12_CLAUSE_AUDIT.tsv)
 - [Chapter 14 clause audit](CHAPTER14_CLAUSE_AUDIT.tsv)
