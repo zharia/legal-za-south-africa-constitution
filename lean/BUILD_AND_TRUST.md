@@ -49,6 +49,8 @@ proof terms against their stated types. The project does not use custom axioms,
 unsafe declarations, admitted proofs or proof placeholders. The current source
 audit also found no use of `native_decide`, `run_tac` or `implemented_by`.
 
+The module import boundary and selected proof-dependency chains are documented in [THEOREM_DEPENDENCIES.md](THEOREM_DEPENDENCIES.md). This is a source-level map, not an exhaustive declaration-level dependency graph; the latter remains open.
+
 The practical trusted computing base therefore includes:
 
 1. the Lean kernel and the correctness of the Lean 4.37.1 toolchain binary;
