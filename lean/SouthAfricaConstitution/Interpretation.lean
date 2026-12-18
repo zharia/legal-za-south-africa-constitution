@@ -104,8 +104,8 @@ def StandardAssessment.traceable (a : StandardAssessment) : Prop :=
   a.sectionNumber > 0 ∧
   a.issue ≠ "" ∧
   a.factualContext ≠ "" ∧
-  ¬ a.authorities.isEmpty ∧
-  ¬ a.evidence.isEmpty ∧
+  a.authorities ≠ [] ∧
+  a.evidence ≠ [] ∧
   a.reasoning ≠ "" ∧
   a.assessedOn ≠ ""
 
