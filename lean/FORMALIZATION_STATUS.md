@@ -127,7 +127,7 @@
 ## Current status
 
 The root Lean module imports the formalisation modules for the Preamble and all
-14 chapters. The Bill of Rights has the most detailed treatment, including explicit sections 8(3)–(4) and 39(1)–(3) predicates, targeted models for sections 9–17, 19, 21–22, 24–35, with section-level review-log entries recorded for all 33 Bill of Rights sections (7–39), without implying exhaustive clause-level semantic assessment. CI now checks the review-log section domain, source-heading/line boundaries, duplicate clause spans and amendment snapshot consistency; the other
+14 chapters. The Bill of Rights has the most detailed treatment, including explicit sections 8(3)–(4) and 39(1)–(3) predicates, targeted models for sections 9–17, 19, 21–35, with section-level review-log entries recorded for all 33 Bill of Rights sections (7–39), without implying exhaustive clause-level semantic assessment. CI now checks the review-log section domain, source-heading/line boundaries, duplicate clause spans and amendment snapshot consistency; the other
 chapters have structural and targeted clause-level models for principal institutions,
 competences, procedures and thresholds, but their exhaustive semantic audits remain
 open. Schedules 1–5 are partially modelled; Schedule 1A has map-reference coverage
@@ -142,5 +142,5 @@ institutional practice. The model must not be read as proving that a real-world
 law, decision or exercise of power is constitutional merely because it can be
 represented by one of these structures.
 
-The supplied `en/02.md` section 36 numbering defect is preserved and recorded. See `SECTION7_METHOD.md` and `CASE_LAW_REGISTER.tsv` for the initial section 7(2) doctrinal method and authorities, `COVERAGE_REPORT.md` for the generated source-index/review-status summary, and `PROGRESS.md` for the authoritative task ledger. The English Markdown source baseline is pinned in `SOURCE_MANIFEST.tsv` and checked in CI;
+The supplied `en/02.md` section 36 numbering defect is preserved and recorded. See `SECTION7_METHOD.md` and `CASE_LAW_REGISTER.tsv` for the initial section 7(2) doctrinal method and authorities, `COVERAGE_REPORT.md` for the generated source-index/review-status summary, and `PROGRESS.md` for the authoritative task ledger. The English Markdown source baseline is pinned in `SOURCE_MANIFEST.tsv` and checked in CI; the Lean 4.37.1 toolchain, dependency-free Lake project and trusted computing base are documented in `BUILD_AND_TRUST.md`;
 the source corpus is not silently rewritten.
