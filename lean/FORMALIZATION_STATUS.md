@@ -13,6 +13,12 @@
 - [x] Add a distinct section 230A heading and clause index in `PROVISION_VARIANTS.tsv`, with clause paths 1, 1.1, 1.2 and 2 mapped to the municipal-loan model. The legacy sequential 1–243 index now labels section 230 as provincial loans only.
 - [ ] Migrate the generated clause-coverage register and downstream report schema to carry `230A` as a first-class provision identifier rather than its legacy numeric alias. The supplementary index is a controlled interim bridge, not the final schema migration.
 
+## Section 7(2) right-specific doctrinal framework
+
+- [x] Add `SECTION7_DUTY_FRAMEWORK.tsv` with a right-specific doctrinal starting point, inquiry and authorities for all 108 right/duty pairs.
+- [x] Cross-check the supplementary framework against the canonical 27 × 4 matrix in CI. Every cell remains explicitly `CONTEXTUAL_UNASSESSED` and `FACTUAL_UNASSESSED`; the framework is not a factual compliance assessment.
+- [ ] Complete the substantive legal assessment of each pair in an identified legal context, then assess discharge/breach only against a supported factual record.
+
 ## Unnumbered source-span classification
 
 - [x] Classify all 121 unnumbered source spans in `UNNUMBERED_TEXT_REGISTER.tsv`: 78 amendment/commencement provenance notes, 42 substantive unnumbered records, and one superseded section 155(6A) placeholder.
