@@ -15,6 +15,7 @@ This file is the working progress ledger. It supersedes informal status summarie
 ### Latest Chapter 7 audit milestone (18 December 2026)
 
 - [x] Added a 103-record numbered-clause audit for Chapter 7 sections 151–164, linked to the LocalGovernment model. Every record remains PARTIAL/HISTORICAL_SOURCE_ONLY.
+- [x] Added an explicit section 163 model for the national section 76 Act, recognition of national/provincial municipal organisations and the three statutory participation procedures; proved the statutory route and all three procedure requirements. The model distinguishes provision of procedures from an assertion that municipalities exercise them in every case.
 - [x] Distinguished unnumbered text in sections 161 and 164 from numbered clauses; those text records remain UNASSESSED rather than being treated as operative clause coverage.
 - [x] Added the Chapter 7 validator to CI and joined all 103 numbered outcomes into the canonical register and generated coverage report.
 
