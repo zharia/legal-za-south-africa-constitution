@@ -461,3 +461,24 @@ The proof anchors are:
 This is not a model of the whole SADC Tribunal dispute or of section 231(2)'s
 parliamentary approval process. Cameron and Froneman JJ's concurring reasons
 are preserved as distinct reasoning rather than attributed to the majority.
+
+
+## Mazibuko: section 27 water-policy reasonableness
+
+The *Mazibuko* model now separates the State's water-policy assessment from
+the judicial-role holdings. `MazibukoWaterPolicyAssessment.reasonable`
+records available resources, progressive realisation, reasonable measures
+and contextual evaluation. The Court's refusal to prescribe a universal
+water quantity and its restraint against substituting a preferred policy
+are recorded separately in `MazibukoJudicialReviewApproach`.
+
+Proof anchors:
+
+- `mazibuko_water_policy_requires_progressive_realisation`
+- `mazibuko_water_policy_requires_available_resources`
+- `mazibuko_reasonableness_review_does_not_substitute_preferred_policy`
+- `mazibuko_judgment_does_not_set_universal_fixed_water_quantity`
+
+This is a bounded representation of the majority judgment, not a universal
+numerical standard for water access. The actual reasonableness of a policy
+remains dependent on its evidence, context and current circumstances.
