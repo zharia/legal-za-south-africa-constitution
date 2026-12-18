@@ -39,7 +39,12 @@
 - [ ] Formalise the detailed scope and implementation of each section 7(2) duty.
 - [ ] Model section 8(3) common-law application/development and section 8(4) juristic-person rights.
 - [ ] Formalise section 36 with an explicit, reviewable interpretive record and evidential inputs.
-- [ ] Complete section 37: extension voting thresholds, judicial review, and detailed derogation limits (declaration conditions and basic duration caps are represented).
+- [x] Represent section 37(1) threat classes and statutory/necessity conditions.
+- [x] Represent the 21-day initial duration cap and three-month extension cap.
+- [x] Encode first-extension majority and subsequent 60% voting thresholds, plus public debate.
+- [x] Represent judicial review of declarations, extensions and consequential measures.
+- [x] Represent section 37(4)–(5) derogation constraints.
+- [ ] Validate the section 37 model against case law and the detailed non-derogable table.
 - [x] Enumerate the five section 38 standing categories.
 - [ ] Formalise remedial discretion and the full section 38 remedy language.
 - [x] Represent section 39(1) value-promotion and international/foreign-law instructions.
@@ -76,8 +81,8 @@
 The model now has a Chapter 2 structural layer: a catalogue of the principal
 rights in sections 9–35, holder and duty-bearer types, the four distinct
 section 7(2) duties, a contextual horizontal-application record, the section 36
-limitation gates and enumerated factors, section 37 emergency declaration and
-duration structures, the non-derogable table, section 38 standing categories,
+limitation gates and enumerated factors, section 37 emergency declaration, extension-voting and derogation structures,
+the non-derogable table, section 38 standing categories,
 and section 39(1) interpretive instructions. Selected clauses of sections 9,
 12 and 29 have more detailed enumerations. This remains a partial structural
 formalisation, not a complete semantic account of every right. This is not yet a complete semantic
