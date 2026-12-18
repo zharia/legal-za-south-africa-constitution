@@ -452,4 +452,114 @@ def schedule7ActIdentifiers : List (Nat × Nat) :=
 theorem schedule7_act_identifier_count :
     schedule7ActIdentifiers.length = 11 := by rfl
 
+
+/-! ### Schedule 6: selected operative transitional rules -/
+
+/-- Item 2: existing law continued at commencement, subject to amendment,
+repeal and consistency with the new Constitution. -/
+structure ExistingLawContinuity where
+  lawWasInForceAtCommencement : Prop
+  continuesInForce : Prop
+  subsequentlyAmendedOrRepealed : Prop
+  consistentWithNewConstitution : Prop
+  oldOrderApplicationNotExpanded : Prop
+  administeredByPreviouslyResponsibleAuthority : Prop
+
+def ExistingLawContinuity.compliant
+    (l : ExistingLawContinuity) : Prop :=
+  l.lawWasInForceAtCommencement →
+    (l.subsequentlyAmendedOrRepealed ∨ l.continuesInForce) ∧
+    (l.continuesInForce →
+      l.consistentWithNewConstitution ∧
+      l.oldOrderApplicationNotExpanded ∧
+      l.administeredByPreviouslyResponsibleAuthority)
+
+/-- Item 14: assignment of national-administered legislation to a province
+required a presidential proclamation and parliamentary notification. -/
+structure TransitionalLegislationAssignment where
+  assignedByPresidentialProclamation : Prop
+  provincialExecutiveCouncilDesignatedAuthority : Prop
+  proclamationCopySubmittedToNationalAssembly : Prop
+  proclamationCopySubmittedToNCOP : Prop
+  daysUntilSubmission : Nat
+  bothHousesDisapproved : Prop
+  proclamationLapsed : Prop
+  priorActsRemainValid : Prop
+  acquiredRightsAndIncurredDutiesPreserved : Prop
+
+def TransitionalLegislationAssignment.compliant
+    (a : TransitionalLegislationAssignment) : Prop :=
+  a.assignedByPresidentialProclamation →
+    a.provincialExecutiveCouncilDesignatedAuthority ∧
+    a.proclamationCopySubmittedToNationalAssembly ∧
+    a.proclamationCopySubmittedToNCOP ∧
+    a.daysUntilSubmission ≤ 10 ∧
+    (a.bothHousesDisapproved →
+      a.proclamationLapsed ∧ a.priorActsRemainValid ∧
+      a.acquiredRightsAndIncurredDutiesPreserved)
+
+/-- Item 15: national administration of legislation outside Parliament's
+legislative competence was a temporary bridge, expiring after two years. -/
+structure TransitionalNationalAdministration where
+  legislationOutsideParliamentsLegislativePower : Prop
+  administeredByNationalExecutive : Prop
+  assignedToProvincialExecutive : Prop
+  yearsSinceCommencement : Nat
+  remainsCompetentToAdminister : Prop
+
+def TransitionalNationalAdministration.compliant
+    (a : TransitionalNationalAdministration) : Prop :=
+  a.legislationOutsideParliamentsLegislativePower ∧
+  (a.administeredByNationalExecutive ∧ ¬ a.assignedToProvincialExecutive →
+    (a.yearsSinceCommencement < 2 → a.remainsCompetentToAdminister) ∧
+    (a.yearsSinceCommencement ≥ 2 → ¬ a.remainsCompetentToAdminister))
+
+/-- Item 17: pending proceedings followed the former constitutional
+position unless the interests of justice required otherwise. -/
+structure TransitionalPendingProceeding where
+  pendingAtCommencement : Prop
+  disposedAsIfNewConstitutionNotEnacted : Prop
+  interestsOfJusticeRequireOtherwise : Prop
+
+def TransitionalPendingProceeding.compliant
+    (p : TransitionalPendingProceeding) : Prop :=
+  p.pendingAtCommencement →
+    (p.interestsOfJusticeRequireOtherwise ∨
+      p.disposedAsIfNewConstitutionNotEnacted)
+
+/-- Item 21: required national or provincial legislation was to be enacted
+within a reasonable period; specific item 21 subitems imposed additional
+historical deadlines which are recorded separately in the source text. -/
+structure TransitionalRequiredLegislation where
+  legislationRequiredByNewConstitution : Prop
+  enactedByRelevantAuthority : Prop
+  enactedWithinReasonablePeriod : Prop
+
+def TransitionalRequiredLegislation.compliant
+    (l : TransitionalRequiredLegislation) : Prop :=
+  l.legislationRequiredByNewConstitution →
+    l.enactedByRelevantAuthority ∧ l.enactedWithinReasonablePeriod
+
+/-- Item 25: the additional transitional disqualification applied to a
+person serving a sentence exceeding twelve months without the option of a
+fine; it ended five years after sentence completion and fell away on the
+specified successful appeal outcomes. -/
+structure TransitionalLegislativeDisqualification where
+  servingSentenceAtCommencement : Prop
+  sentenceMonths : Nat
+  withoutOptionOfFine : Prop
+  convictionSetAsideOnAppeal : Prop
+  sentenceReducedOnAppealToNonDisqualifyingTerm : Prop
+  yearsSinceSentenceCompleted : Nat
+  disqualificationApplies : Prop
+
+def TransitionalLegislativeDisqualification.compliant
+    (d : TransitionalLegislativeDisqualification) : Prop :=
+  (d.servingSentenceAtCommencement ∧ d.sentenceMonths > 12 ∧
+    d.withoutOptionOfFine ∧ ¬ d.convictionSetAsideOnAppeal ∧
+    ¬ d.sentenceReducedOnAppealToNonDisqualifyingTerm ∧
+    d.yearsSinceSentenceCompleted < 5) →
+      d.disqualificationApplies
+
+
 end SouthAfricaConstitution.Schedules
