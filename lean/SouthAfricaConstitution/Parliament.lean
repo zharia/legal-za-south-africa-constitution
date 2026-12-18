@@ -708,6 +708,108 @@ theorem bhf_participation_information_is_not_substantive_rationality_review
     a.processInquiryDistinctFromSubstantiveRationality :=
   h.2.2.2.2
 
+/-! ## Premier of the Western Cape: separate majority and minority reasoning -/
+
+/--
+Kollapen J's majority in CCT 269/25 assessed the NCOP process holistically.
+A missing provincial report or a late formal mandate was not automatically
+fatal where the substance of the province's concerns reached the NCOP and
+was meaningfully considered before the final decision. Public participation
+does not require Parliament to adopt every submission.
+-/
+structure PremierNCOPMajorityAssessment where
+  publicMeaningfulOpportunity : Prop
+  holisticProcessReasonableness : Prop
+  gautengReportMissing : Prop
+  gautengConcernsOtherwiseReachedNCOP : Prop
+  westernCapeFormalMandateLate : Prop
+  westernCapeConcernsConsideredBeforeDecision : Prop
+  provincialConcernsMeaningfullyConsidered : Prop
+  parliamentNeedNotAdoptEverySubmission : Prop
+  processReviewDistinctFromLegislativeMerits : Prop
+
+def PremierNCOPMajorityAssessment.reasonable
+    (a : PremierNCOPMajorityAssessment) : Prop :=
+  a.publicMeaningfulOpportunity ∧
+  a.holisticProcessReasonableness ∧
+  a.gautengConcernsOtherwiseReachedNCOP ∧
+  a.westernCapeConcernsConsideredBeforeDecision ∧
+  a.provincialConcernsMeaningfullyConsidered ∧
+  a.parliamentNeedNotAdoptEverySubmission ∧
+  a.processReviewDistinctFromLegislativeMerits
+
+theorem premier_ncop_majority_requires_holistic_reasonableness
+    (a : PremierNCOPMajorityAssessment) (h : a.reasonable) :
+    a.holisticProcessReasonableness :=
+  h.2.1
+
+theorem premier_ncop_majority_requires_provincial_concerns_considered
+    (a : PremierNCOPMajorityAssessment) (h : a.reasonable) :
+    a.gautengConcernsOtherwiseReachedNCOP ∧
+      a.westernCapeConcernsConsideredBeforeDecision ∧
+      a.provincialConcernsMeaningfullyConsidered :=
+  ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2.1⟩
+
+/-- The majority's standard permits a reasonable holistic process despite
+a missing Gauteng report and a late formal Western Cape mandate, provided
+the substance of both provinces' concerns was nevertheless considered. -/
+theorem premier_ncop_majority_allows_holistic_assessment_despite_formal_defects :
+    ∃ a : PremierNCOPMajorityAssessment,
+      a.gautengReportMissing ∧
+      a.westernCapeFormalMandateLate ∧
+      a.reasonable := by
+  refine ⟨{
+    publicMeaningfulOpportunity := True
+    holisticProcessReasonableness := True
+    gautengReportMissing := True
+    gautengConcernsOtherwiseReachedNCOP := True
+    westernCapeFormalMandateLate := True
+    westernCapeConcernsConsideredBeforeDecision := True
+    provincialConcernsMeaningfullyConsidered := True
+    parliamentNeedNotAdoptEverySubmission := True
+    processReviewDistinctFromLegislativeMerits := True
+  }, ?_, ?_, ?_⟩
+  · trivial
+  · trivial
+  · exact ⟨trivial, trivial, trivial, trivial, trivial, trivial, trivial⟩
+
+/--
+Majiedt J's first judgment in CCT 269/25 (minority on that application)
+treated the three identified failures cumulatively as rendering the NCOP
+process unreasonable, in light of the NHI Act's importance and impact.
+This is recorded as a separate minority analysis, not the binding outcome.
+-/
+structure PremierNCOPMinorityAssessment where
+  legislationImportanceAndImpactHigh : Prop
+  proceduralCareProportionateToImpactRequired : Prop
+  actualProcessFallsBelowRequiredCare : Prop
+  provincialAmendmentsNotDeliberatedByNCOP : Prop
+  gautengReportAbsentFromNCOPProcess : Prop
+  westernCapeInputsTooLateToInfluenceDecision : Prop
+
+def PremierNCOPMinorityAssessment.unreasonable
+    (a : PremierNCOPMinorityAssessment) : Prop :=
+  a.legislationImportanceAndImpactHigh ∧
+  a.proceduralCareProportionateToImpactRequired ∧
+  a.actualProcessFallsBelowRequiredCare ∧
+  a.provincialAmendmentsNotDeliberatedByNCOP ∧
+  a.gautengReportAbsentFromNCOPProcess ∧
+  a.westernCapeInputsTooLateToInfluenceDecision
+
+theorem premier_ncop_minority_identifies_three_cumulative_defects
+    (a : PremierNCOPMinorityAssessment) (h : a.unreasonable) :
+    a.provincialAmendmentsNotDeliberatedByNCOP ∧
+      a.gautengReportAbsentFromNCOPProcess ∧
+      a.westernCapeInputsTooLateToInfluenceDecision := by
+  exact ⟨h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2⟩
+
+theorem premier_ncop_minority_scales_procedural_care_to_impact
+    (a : PremierNCOPMinorityAssessment) (h : a.unreasonable) :
+    a.legislationImportanceAndImpactHigh ∧
+      a.proceduralCareProportionateToImpactRequired ∧
+      a.actualProcessFallsBelowRequiredCare :=
+  ⟨h.1, h.2.1, h.2.2.1⟩
+
 /-- Section 65(1): the ordinary NCOP voting rule gives each province
 one vote, and a question is agreed only with at least five provinces in favour. -/
 structure NCOPProvincialVote where
