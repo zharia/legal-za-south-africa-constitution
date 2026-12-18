@@ -76,6 +76,8 @@ def main() -> None:
             fail(f"line {line}: section/right mapping is invalid: {key}")
         if row["state_duty"] not in DUTIES:
             fail(f"line {line}: unknown state duty {row['state_duty']!r}")
+        if not row["legal_authority"]:
+            fail(f"line {line}: every right/duty cell needs a constitutional source reference")
         if row["applicability_status"] not in APPLICABILITY:
             fail(f"line {line}: invalid applicability status")
         if row["discharge_status"] not in DISCHARGE:
