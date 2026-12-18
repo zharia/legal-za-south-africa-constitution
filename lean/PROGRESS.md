@@ -4,7 +4,7 @@
 **Working branch:** `master`  
 **Tracker owner:** implementation workstream  
 **Last verified source baseline:** commit `e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49`  
-**Latest implementation commits:** `9146365` (correct provincial-constitution conditional content rules); `74dce89` (sections 142–150); `6b29793` (sections 126–141 provincial executive and intervention); `3519531` (sections 106–124 provincial legislative procedure); `b72cc66` (section 90 succession precedence); `0a39aea` (section 85 exception correction); `35f1e26` (sections 85, 91–93); `cb4d8a8` (sections 97–99 assignment conditions); `31a252f` (sections 84, 86 and 90); `b48c70c` (section 95 oath prerequisite/domain correction); `5d91300` (section 94 continuity and section 95 oath model); `2bba10a` (corrected section 89(2) proof); `4de4986` (initial section 89(2) model); `d043f48`, `eed0ed8`, `9e98d06` (sections 100, 80 and 101).  
+**Latest implementation commits:** `57632b8` (section 146(2)/(3) precedence distinction); `3393066` (explicit section 146 grounds); `9146365` (correct provincial-constitution conditional content rules); `74dce89` (sections 142–150); `6b29793` (sections 126–141 provincial executive and intervention); `3519531` (sections 106–124 provincial legislative procedure); `b72cc66` (section 90 succession precedence); `0a39aea` (section 85 exception correction); `35f1e26` (sections 85, 91–93); `cb4d8a8` (sections 97–99 assignment conditions); `31a252f` (sections 84, 86 and 90); `b48c70c` (section 95 oath prerequisite/domain correction); `5d91300` (section 94 continuity and section 95 oath model); `2bba10a` (corrected section 89(2) proof); `4de4986` (initial section 89(2) model); `d043f48`, `eed0ed8`, `9e98d06` (sections 100, 80 and 101).  
 **Current status:** active; substantial formal model; not yet a complete semantic formalisation of current constitutional law.
 
 This file is the working progress ledger. It supersedes informal status summaries. Every item is classified as complete, in progress, or externally blocked. A checkbox is not marked complete merely because a heading or data type exists: semantic coverage requires the operative rule, qualifications, exceptions and temporal scope to be represented.
@@ -63,7 +63,12 @@ This file is the working progress ledger. It supersedes informal status summarie
 - [ ] Verify provincial legislative additions in Lean CI run `50267455947` (source commit `3519531`) and follow-on documentation runs.
 - [x] Formalised sections 142–145: two-thirds adoption, content constraints for optional provincial structural/monarch provisions, Constitutional Court certification, Premier assent, Gazette publication, commencement and safekeeping.
 - [x] Extended section 146 conflict precedence to distinguish delegated legislation requiring NCOP approval and judicial due regard to NCOP approval/rejection in necessity disputes; recorded the national-economic-policy ground in the ground enumeration.
-- [ ] Verify sections 126–150 and the preceding provincial legislative changes in the Lean CI runs triggered by `6b29793`, `74dce89` and `9146365`.
+- [x] Verified sections 106–124 and documentation: Lean CI runs `50267455947`, `50267484867` and `50267491529` passed.
+- [x] Verified sections 126–141 and the provincial executive documentation: Lean CI runs `50267578779`, `50267604778` and `50267611886` passed.
+- [x] Verified section 142–145 conditional provincial-constitution content constraints: Lean CI run `50267695207` passed; section 142–150 baseline changes also passed in run `50267674336`.
+- [x] Refined section 146 so subsection (2) uniform national legislation grounds are distinguished from subsection (3)'s independent grounds for preventing unreasonable provincial action.
+- [x] Replaced the generic section 146 ground premise with explicit predicates for each statutory ground, including national uniformity, security, economic unity, common-market mobility, cross-boundary activity, equal access, environmental protection and the two subsection (3) grounds.
+- [ ] Verify explicit section 146 ground refinements in Lean CI runs `50267669869` and `50267792922`, plus latest documentation CI.
 
 
 - [x] Created and pinned the Lean 4 / Lake project and CI build.
