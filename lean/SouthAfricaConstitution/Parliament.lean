@@ -112,6 +112,9 @@ structure NationalLegislativeCompetence where
   councilParticipatesInConstitutionalAmendments : Prop
   councilParticipatesInProvincialFunctionalAreaLegislation : Prop
   councilConsidersOtherAssemblyLegislation : Prop
+  nationalAssemblyMayAssignLegislativePowersToAnotherSphere : Prop
+  constitutionalAmendmentPowerNeverAssigned : Prop
+  schedule4IncidentalLegislationTreatedAsSchedule4 : Prop
   schedule5InterventionProposed : Prop
   schedule5InterventionGroundsSatisfied : Prop
   schedule5InterventionNecessary : Prop
@@ -125,6 +128,9 @@ def NationalLegislativeCompetence.withinConstitution
   c.councilParticipatesInConstitutionalAmendments ∧
   c.councilParticipatesInProvincialFunctionalAreaLegislation ∧
   c.councilConsidersOtherAssemblyLegislation ∧
+  (c.nationalAssemblyMayAssignLegislativePowersToAnotherSphere →
+    c.constitutionalAmendmentPowerNeverAssigned) ∧
+  c.schedule4IncidentalLegislationTreatedAsSchedule4 ∧
   (c.schedule5InterventionProposed →
     c.schedule5InterventionGroundsSatisfied ∧
     c.schedule5InterventionNecessary ∧
@@ -765,6 +771,38 @@ def AmendmentPublicProcess.valid (p : AmendmentPublicProcess) : Prop :=
   p.notPutToAssemblyVoteWithin30DaysOfIntroductionOrTabling ∧
   p.publicAndProvincialCommentsSubmittedForTabling ∧
   p.containsOnlyConstitutionalAmendmentsAndConnectedMatters
+
+/-- Section 75: ordinary Bills not affecting provinces follow the
+NCOP-pass/reject/amend route and, where necessary, Assembly reconsideration. -/
+inductive Section75CouncilDecision where
+  | passedWithoutAmendment
+  | passedWithAmendments
+  | rejected
+  deriving DecidableEq, Repr
+
+structure Section75OrdinaryBillProcess where
+  assemblyPassedBill : Prop
+  councilDecision : Section75CouncilDecision
+  billSubmittedForAssentWithoutAmendment : Prop
+  assemblyReconsidersBill : Prop
+  assemblyTakesCouncilAmendmentsIntoAccount : Prop
+  assemblyPassesAgainWithOrWithoutAmendments : Prop
+  assemblyDecidesNotToProceed : Prop
+  passedBillSubmittedForAssent : Prop
+
+def Section75OrdinaryBillProcess.valid
+    (p : Section75OrdinaryBillProcess) : Prop :=
+  p.assemblyPassedBill ∧
+  (p.councilDecision = .passedWithoutAmendment →
+    p.billSubmittedForAssentWithoutAmendment) ∧
+  ((p.councilDecision = .passedWithAmendments ∨
+    p.councilDecision = .rejected) →
+    p.assemblyReconsidersBill ∧
+    p.assemblyTakesCouncilAmendmentsIntoAccount ∧
+    (p.assemblyPassesAgainWithOrWithoutAmendments ∨
+      p.assemblyDecidesNotToProceed)) ∧
+  (p.assemblyPassesAgainWithOrWithoutAmendments →
+    p.passedBillSubmittedForAssent)
 
 /-- Section 76 applicability includes Schedule 4 Bills and the enumerated
 constitutional/statutory subjects, as well as specified financial Bills. -/
