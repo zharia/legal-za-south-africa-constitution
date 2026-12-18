@@ -37,18 +37,19 @@ against authoritative law currently in force.
 
 ## Chapter 2 model
 
-The rights module catalogues the principal rights in sections 9–35 and
-formalises selected detail across sections 7–16 and 29. It records vertical
-and contextual horizontal application, common-law development and juristic
-persons, the section 36 limitation gates and listed-factor accounting, and
-section 37 emergency declaration, extension, derogation, non-derogable extents
-and detention safeguards. It also models section 38 standing and remedies
-and the interpretive and rights-preservation rules in section 39(1)–(3).
+The rights modules catalogue the principal rights in sections 9–35 and add
+clause-level structures for the core guarantees and qualifications across
+sections 9–35. They record vertical and contextual horizontal application,
+common-law development and juristic persons, the section 36 limitation gates
+and factor accounting, and section 37 emergency declaration, extension,
+derogation, non-derogable extents and detention safeguards. Sections 38 and
+39 standing, remedies and interpretation are also represented.
 
 This remains a partial formal model, not a complete formalisation of every
-right's content, scope or judicial interpretation. Section 36's factors are
-represented as considerations that must be accounted for, not five independent
-merits hurdles.
+right's content, scope or judicial interpretation. Many open-textured legal
+standards remain explicit propositions requiring evidence and authoritative
+interpretation. Section 36's listed factors are considerations to be
+accounted for, not five independent merits hurdles.
 
 ## Build
 
