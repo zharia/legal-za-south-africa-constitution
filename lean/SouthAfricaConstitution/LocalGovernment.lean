@@ -299,6 +299,7 @@ def MunicipalCouncilElectoralSystem.valid
 
 /-- Section 158: municipal membership exclusions and candidate exceptions
 are distinguished; vacancies are filled under national legislation. -/
+/-- Section 158(1)(c) retains its current cross-reference to section 47(1)(c), (d) and (e). B13-2026 proposes adding paragraph (f), but the Bill is not treated as operative law pending verified enactment and commencement. -/
 structure MunicipalCouncilMembership where
   citizenAndQualifiedToVoteForCouncil : Prop
   employedByOrAppointedToMunicipalityForRemuneration : Prop
