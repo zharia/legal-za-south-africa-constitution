@@ -70,6 +70,16 @@ The negative theorems establish that the encoded section 36(1) route cannot be s
 
 The Fose remedial principle is recorded as interpretive lineage from the interim Constitution's predecessor provision. The model requires a selected remedy to be necessary to protect and enforce the Constitution and tailored to the circumstances; it does not treat constitutional damages as automatic.
 
+### Section 178: Judicial Service Commission alternates
+
+- JudicialServiceCommissionDeputyAlternates.compliant
+  - section178_seven_deputy_chief_justice_acts_when_required
+  - section178_seven_deputy_sca_president_acts_when_required
+- JudicialServiceCommissionAlternateAppointment.permitted
+  - section178_eight_alternate_requires_same_manner_and_temporary_inability
+
+Subsection (7)'s deputy substitutions are distinct from subsection (8)'s optional alternates. Subsection (8) appointments are limited to the member categories enumerated by the provision, made in the same manner as the original designation, and serve only during temporary inability for incapacity, absence from the Republic or another sufficient reason.
+
 ### Section 82: safekeeping of Acts
 
 - ParliamentaryActSafekeeping.valid
