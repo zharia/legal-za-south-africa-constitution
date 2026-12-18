@@ -39,6 +39,8 @@ theorem section199_has_three_security_service_classes :
 structure SecurityServiceConduct where
   structuredAndRegulatedByNationalLegislation : Prop
   actsInAccordanceWithConstitutionAndLawIncludingInternationalLaw : Prop
+  teachesAndRequiresMembersToActInAccordanceWithConstitutionAndLaw : Prop
+  otherArmedOrganisationsEstablishedOnlyByNationalLegislation : Prop
   membersDoNotObeyManifestlyIllegalOrders : Prop
   doesNotPrejudiceLegitimatePartyInterests : Prop
   doesNotPartisanlyFurtherPartyInterests : Prop
@@ -49,6 +51,8 @@ def SecurityServiceConduct.compliant
     (s : SecurityServiceConduct) : Prop :=
   s.structuredAndRegulatedByNationalLegislation ∧
   s.actsInAccordanceWithConstitutionAndLawIncludingInternationalLaw ∧
+  s.teachesAndRequiresMembersToActInAccordanceWithConstitutionAndLaw ∧
+  s.otherArmedOrganisationsEstablishedOnlyByNationalLegislation ∧
   s.membersDoNotObeyManifestlyIllegalOrders ∧
   s.doesNotPrejudiceLegitimatePartyInterests ∧
   s.doesNotPartisanlyFurtherPartyInterests ∧
@@ -67,6 +71,7 @@ structure DefenceDeployment where
   authorisedByPresident : Prop
   purpose : DefenceDeploymentPurpose
   parliamentInformedPromptlyAndInAppropriateDetail : Prop
+  parliamentSitsDuringFirstSevenDays : Prop
   reasonsForDeploymentReported : Prop
   placesOfDeploymentReported : Prop
   numberOfPeopleInvolvedReported : Prop
@@ -76,7 +81,8 @@ structure DefenceDeployment where
 
 def DefenceDeployment.valid (d : DefenceDeployment) : Prop :=
   d.authorisedByPresident ∧
-  d.parliamentInformedPromptlyAndInAppropriateDetail ∧
+  (d.parliamentSitsDuringFirstSevenDays →
+    d.parliamentInformedPromptlyAndInAppropriateDetail) ∧
   d.reasonsForDeploymentReported ∧ d.placesOfDeploymentReported ∧
   d.numberOfPeopleInvolvedReported ∧ d.expectedDeploymentPeriodReported ∧
   (d.parliamentNotSittingFirstSevenDays →
@@ -84,14 +90,19 @@ def DefenceDeployment.valid (d : DefenceDeployment) : Prop :=
 
 structure NationalDefenceDeclaration where
   declaredByPresident : Prop
-  parliamentInformed : Prop
+  reasonsForDeclarationReported : Prop
+  placesOfEmploymentReported : Prop
+  numberOfPeopleInvolvedReported : Prop
+  parliamentNotSittingAtDeclaration : Prop
   parliamentSummonedWithinSevenDaysIfNotSitting : Prop
   parliamentApprovalWithinSevenDays : Prop
 
 def NationalDefenceDeclaration.valid
     (d : NationalDefenceDeclaration) : Prop :=
-  d.declaredByPresident ∧ d.parliamentInformed ∧
-  d.parliamentSummonedWithinSevenDaysIfNotSitting ∧
+  d.declaredByPresident ∧ d.reasonsForDeclarationReported ∧
+  d.placesOfEmploymentReported ∧ d.numberOfPeopleInvolvedReported ∧
+  (d.parliamentNotSittingAtDeclaration →
+    d.parliamentSummonedWithinSevenDaysIfNotSitting) ∧
   d.parliamentApprovalWithinSevenDays
 
 
@@ -100,6 +111,22 @@ structure DefenceForceMandate where
   defendsAndProtectsRepublicTerritorialIntegrityAndPeople : Prop
   conformsToConstitutionAndInternationalLawOnUseOfForce : Prop
   civilianDefenceSecretariatEstablishedByNationalLegislation : Prop
+
+/-- Section 201(1): Cabinet-level political responsibility for defence. -/
+structure DefencePoliticalResponsibility where
+  cabinetMemberResponsibleForDefence : Prop
+
+/-- Section 202: presidential command and Cabinet-member direction. -/
+structure DefenceCommand where
+  presidentIsCommanderInChief : Prop
+  presidentAppointsMilitaryCommand : Prop
+  commandExercisedUnderDefenceCabinetMemberDirections : Prop
+  commandUnderAuthorityOfPresident : Prop
+
+def DefenceCommand.valid (c : DefenceCommand) : Prop :=
+  c.presidentIsCommanderInChief ∧ c.presidentAppointsMilitaryCommand ∧
+  c.commandExercisedUnderDefenceCabinetMemberDirections ∧
+  c.commandUnderAuthorityOfPresident
 
 def DefenceForceMandate.compliant (d : DefenceForceMandate) : Prop :=
   d.disciplinedMilitaryForce ∧
@@ -130,6 +157,49 @@ def section205PoliceObjects : List PoliceServiceObject :=
 theorem section205_has_four_police_objects :
     section205PoliceObjects.length = 4 := by rfl
 
+/-- Section 205: the police service's multi-sphere structure and statutory
+powers must account for provincial requirements. -/
+structure PoliceServiceFramework where
+  functionsInNationalProvincialAndWhereAppropriateLocalSpheres : Prop
+  powersAndFunctionsEstablishedByNationalLegislation : Prop
+  legislationEnablesEffectiveDischargeOfResponsibilities : Prop
+  provincialRequirementsTakenIntoAccount : Prop
+
+def PoliceServiceFramework.valid
+    (p : PoliceServiceFramework) : Prop :=
+  p.functionsInNationalProvincialAndWhereAppropriateLocalSpheres ∧
+  p.powersAndFunctionsEstablishedByNationalLegislation ∧
+  p.legislationEnablesEffectiveDischargeOfResponsibilities ∧
+  p.provincialRequirementsTakenIntoAccount
+
+/-- Section 206(1)–(2): national policing policy follows provincial
+consultation and may differentiate among provinces. -/
+structure NationalPolicingPolicy where
+  cabinetMemberResponsibleForPolicing : Prop
+  determinesNationalPolicingPolicy : Prop
+  consultsProvincialGovernments : Prop
+  considersProvincialNeedsAndPrioritiesDeterminedByExecutives : Prop
+  mayProvideDifferentPoliciesForDifferentProvinces : Prop
+
+def NationalPolicingPolicy.valid (p : NationalPolicingPolicy) : Prop :=
+  p.cabinetMemberResponsibleForPolicing ∧
+  p.determinesNationalPolicingPolicy ∧ p.consultsProvincialGovernments ∧
+  p.considersProvincialNeedsAndPrioritiesDeterminedByExecutives
+
+/-- Section 206(4): provincial executive responsibility is confined to
+functions vested by the Constitution, assigned by national law or allocated
+by national policing policy. -/
+structure ProvincialExecutivePolicingFunctions where
+  functionsVestedByChapter11 : Prop
+  functionsAssignedByNationalLegislation : Prop
+  functionsAllocatedByNationalPolicingPolicy : Prop
+
+def ProvincialExecutivePolicingFunctions.valid
+    (p : ProvincialExecutivePolicingFunctions) : Prop :=
+  p.functionsVestedByChapter11 ∨
+  p.functionsAssignedByNationalLegislation ∨
+  p.functionsAllocatedByNationalPolicingPolicy
+
 structure ProvincialPoliceOversight where
   monitorsPoliceConduct : Prop
   overseesEffectivenessAndEfficiency : Prop
@@ -157,16 +227,25 @@ def ProvincialPoliceOversight.compliant
 
 structure PoliceCommissionerAppointment where
   nationalCommissionerAppointedByPresident : Prop
+  nationalCommissionerControlsAndManagesService : Prop
+  controlConsistentWithNationalPolicyAndMinisterialDirections : Prop
   provincialCommissionerAppointedByNationalCommissionerWithProvincialExecutiveConcurrence : Prop
   ministerMediatesIfNationalCommissionerAndProvinceCannotAgree : Prop
+  provincialCommissionerResponsibleForProvincialPolicing : Prop
   annualProvincialReportToLegislature : Prop
+  reportCopySentToNationalCommissioner : Prop
+  provincialExecutiveMayInitiateRemovalTransferOrDisciplineOnLossOfConfidence : Prop
 
 def PoliceCommissionerAppointment.compliant
     (a : PoliceCommissionerAppointment) : Prop :=
   a.nationalCommissionerAppointedByPresident ∧
+  a.nationalCommissionerControlsAndManagesService ∧
+  a.controlConsistentWithNationalPolicyAndMinisterialDirections ∧
   a.provincialCommissionerAppointedByNationalCommissionerWithProvincialExecutiveConcurrence ∧
   a.ministerMediatesIfNationalCommissionerAndProvinceCannotAgree ∧
-  a.annualProvincialReportToLegislature
+  a.provincialCommissionerResponsibleForProvincialPolicing ∧
+  a.annualProvincialReportToLegislature ∧
+  a.reportCopySentToNationalCommissioner
 
 /-- Section 209: intelligence services outside defence/police intelligence
 divisions require presidential establishment under national legislation. -/
@@ -175,14 +254,15 @@ structure IntelligenceServiceEstablishment where
   establishedByPresident : Prop
   establishedInTermsOfNationalLegislation : Prop
   headAppointedByPresident : Prop
-  politicalResponsibilityAssigned : Prop
+  politicalResponsibilityAssumedByPresidentOrDesignatedToCabinetMember : Prop
 
 def IntelligenceServiceEstablishment.valid
     (i : IntelligenceServiceEstablishment) : Prop :=
   i.notDefenceOrPoliceIntelligenceDivision →
     i.establishedByPresident ∧
     i.establishedInTermsOfNationalLegislation ∧
-    i.headAppointedByPresident ∧ i.politicalResponsibilityAssigned
+    i.headAppointedByPresident ∧
+    i.politicalResponsibilityAssumedByPresidentOrDesignatedToCabinetMember
 
 structure IntelligenceOversight where
   nationalLegislationRegulatesObjectsPowersAndFunctions : Prop
