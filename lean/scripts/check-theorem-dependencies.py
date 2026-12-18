@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check the documented Lean module boundary and selected proof-chain anchors."""
 
+import ast
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -92,6 +93,23 @@ CHAIN_ANCHORS = {
     ],
 }
 DOC = ROOT / "THEOREM_DEPENDENCIES.md"
+
+
+def check_unique_dictionary_keys() -> None:
+    """Python silently overwrites duplicate dict keys; reject that in CI."""
+    tree = ast.parse(Path(__file__).read_text(encoding="utf-8"))
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(
+            isinstance(target, ast.Name) and target.id == "EXPECTED"
+            for target in node.targets
+        ):
+            if not isinstance(node.value, ast.Dict):
+                raise SystemExit("EXPECTED must remain a literal dictionary")
+            keys = [key.value for key in node.value.keys if isinstance(key, ast.Constant)]
+            if len(keys) != len(set(keys)):
+                raise SystemExit("EXPECTED contains duplicate module keys; an entry would silently overwrite another")
+            return
+    raise SystemExit("EXPECTED import-boundary dictionary was not found")
 
 
 def main() -> None:
