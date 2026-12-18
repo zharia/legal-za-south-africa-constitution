@@ -116,16 +116,31 @@ theorem all_bill_of_rights_entries_are_distinct :
 /-- Section 7(2) assessment is contextual: the legal applicability of each
 duty to each right is an explicit interpretive premise, never silently
 assumed. Once applicable, the corresponding state duty must be discharged. -/
+/-- A section 7(2) assessment must carry traceable legal authority,
+case-specific evidence and an articulated reason. Non-empty text is a
+recording requirement, not proof that the source or conclusion is correct. -/
+structure RightDutyAssessmentBasis where
+  legalAuthority : String
+  factualEvidence : String
+  reasoning : String
+
+def RightDutyAssessmentBasis.recorded
+    (b : RightDutyAssessmentBasis) : Prop :=
+  b.legalAuthority ≠ "" ∧ b.factualEvidence ≠ "" ∧ b.reasoning ≠ ""
+
+/-- Section 7(2) assessment is contextual: the legal applicability of each
+duty to each right is an explicit interpretive premise, never silently
+assumed. Once applicable, the corresponding state duty must be discharged. -/
 structure RightDutyAssessment where
   right : Right
   duty : StateDuty
   applicableInThisLegalAndFactualContext : Prop
   stateHasDischargedDuty : Prop
-  legalAndFactualBasisRecorded : Prop
+  basis : RightDutyAssessmentBasis
 
 def RightDutyAssessment.compliant
     (a : RightDutyAssessment) : Prop :=
-  a.legalAndFactualBasisRecorded ∧
+  a.basis.recorded ∧
   (a.applicableInThisLegalAndFactualContext →
     a.stateHasDischargedDuty)
 
@@ -151,7 +166,20 @@ def Section7DutyMatrix.complete
   (∀ r, r ∈ allBillOfRights →
     ∀ d, d ∈ section7StateDuties →
       ∃ a, a ∈ m.assessments ∧ a.right = r ∧ a.duty = d) ∧
+  (∀ (a : RightDutyAssessment), a ∈ m.assessments →
+    a.right ∈ allBillOfRights ∧ a.duty ∈ section7StateDuties) ∧
+  (m.assessments.map (fun a => (a.right, a.duty))).Nodup ∧
+  m.assessments.length = allSection7RightDutyPairs.length ∧
   (∀ (a : RightDutyAssessment), a ∈ m.assessments → a.compliant)
+
+theorem completeSection7MatrixHasExactly108UniqueAssessments
+    (m : Section7DutyMatrix)
+    (h : m.complete) :
+    m.assessments.length = 108 ∧
+      (m.assessments.map (fun a => (a.right, a.duty))).Nodup := by
+  exact ⟨h.2.2.2.1.trans (by
+    simp [allSection7RightDutyPairs, allBillOfRights, section7StateDuties]),
+    h.2.2.1⟩
 
 
 /-- Link a right to its principal constitutional section. -/
