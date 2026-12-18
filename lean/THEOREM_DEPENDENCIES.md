@@ -441,3 +441,23 @@ resulting prohibition is exactly the presumption's discrimination-plus-
 unrebutted-unfairness condition. The listed-ground type prevents this
 presumption from being silently extended to the open-ended other-ground
 category.
+
+
+## Law Society of South Africa v President (2018) ZACC 51
+
+The Mogoeng CJ majority's section 231(1) holding is represented by
+`Section231SignatureAssessment.constitutionallyPermissible`. It separates
+the executive's authority to negotiate and sign from the constitutional
+constraints on exercising that authority. A signature may not undermine a
+pre-existing access-to-justice right secured by the Constitution and a
+binding international agreement while those protections remain in force;
+international and constitutional obligations must be considered.
+
+The proof anchors are:
+
+- `section231_no_signature_undermining_existing_access_right`
+- `section231_signature_requires_constitutional_and_international_consideration`
+
+This is not a model of the whole SADC Tribunal dispute or of section 231(2)'s
+parliamentary approval process. Cameron and Froneman JJ's concurring reasons
+are preserved as distinct reasoning rather than attributed to the majority.
