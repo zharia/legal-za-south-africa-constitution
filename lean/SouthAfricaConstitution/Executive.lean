@@ -182,10 +182,13 @@ inductive NationalInterventionGround where
 
 structure NationalProvincialIntervention where
   provinceFailsToFulfilExecutiveObligation : Prop
-  appropriateInterventionStepsTaken : Prop
+  directiveIssued : Prop
+  directiveDescribesFailureAndRequiredSteps : Prop
   responsibilityAssumed : Prop
+  provinceFailedToComplyWithDirective : Prop
   responsibilityAssumedOnlyToNecessaryExtent : Prop
   ground : NationalInterventionGround
+  groundSatisfied : Prop
   noticeToNCOPWithinDays : Nat
   daysSinceInterventionStarted : Nat
   interventionContinues : Prop
@@ -196,8 +199,11 @@ structure NationalProvincialIntervention where
 def NationalProvincialIntervention.procedurallyValid
     (i : NationalProvincialIntervention) : Prop :=
   i.provinceFailsToFulfilExecutiveObligation ∧
-  i.appropriateInterventionStepsTaken ∧
-  (i.responsibilityAssumed → i.responsibilityAssumedOnlyToNecessaryExtent) ∧
+  i.directiveIssued ∧ i.directiveDescribesFailureAndRequiredSteps ∧
+  i.groundSatisfied ∧
+  (i.responsibilityAssumed →
+    i.provinceFailedToComplyWithDirective ∧
+    i.responsibilityAssumedOnlyToNecessaryExtent) ∧
   i.noticeToNCOPWithinDays ≤ 14 ∧
   (i.interventionContinues →
     ¬ i.councilDisapprovesWithin180Days ∧
