@@ -61,6 +61,14 @@ The first chain proves the domain contains 108 distinct right/duty pairs. The se
 
 The negative theorems establish that the encoded section 36(1) route cannot be satisfied without a law of general application or while an enumerated consideration is omitted. They do not decide whether a particular limitation is reasonable and justifiable on evidence.
 
+### Section 38: appropriate relief
+
+- Section38RemedyAssessment.appropriate
+  - section38_appropriate_relief_must_protect_and_enforce
+  - section38_no_appropriate_relief_without_constitutional_need
+
+The Fose remedial principle is recorded as interpretive lineage from the interim Constitution's predecessor provision. The model requires a selected remedy to be necessary to protect and enforce the Constitution and tailored to the circumstances; it does not treat constitutional damages as automatic.
+
 ### Section 82: safekeeping of Acts
 
 - ParliamentaryActSafekeeping.valid
