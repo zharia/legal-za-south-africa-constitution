@@ -137,7 +137,7 @@ inductive EnvironmentalMeasure where
   | preventPollutionAndEcologicalDegradation
   | promoteConservation
   | secureEcologicallySustainableDevelopmentAndResourceUse
-  | deriving DecidableEq, Repr
+  deriving DecidableEq, Repr
 
 structure EnvironmentalRight where
   environmentNotHarmfulToHealthOrWellbeing : Prop
