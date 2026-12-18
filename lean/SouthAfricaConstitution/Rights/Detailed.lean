@@ -339,6 +339,29 @@ theorem expropriationConsidersEveryRelevantListedCompensationCircumstance
     ⟨_, _, _, _, _, _, hCircumstances, _⟩
   exact hCircumstances
 
+/-- Section 25(3) does not make every illustrative listed factor relevant
+in every expropriation. Relevance is assessed in the particular case. -/
+theorem section25DoesNotRequireEveryListedFactorInEveryCase :
+    ∃ p : PropertyExpropriation,
+      p.permitted ∧
+      (∀ circumstance, circumstance ∈ section25CompensationCircumstances →
+        circumstance ∉ p.relevantListedCircumstances) := by
+  let p : PropertyExpropriation :=
+    { expropriationOccurs := True
+      lawOfGeneralApplication := True
+      publicPurposeOrPublicInterest := True
+      compensationPayable := True
+      compensationAmountTimeAndMannerAgreedOrDecidedOrApprovedByCourt := True
+      compensationJustAndEquitable := True
+      equitableBalanceOfPublicAndAffectedInterests := True
+      relevantListedCircumstances := []
+      circumstancesTakenIntoAccount := []
+      relevantCircumstancesConsidered := True }
+  refine ⟨p, ?_, ?_⟩
+  · simp [PropertyExpropriation.permitted, p]
+  · intro circumstance hListed
+    simp [p]
+
 /-- Section 25(4): "property" is not confined to land, and public interest
 includes the constitutional commitment to land reform and equitable access
 to all South Africa's natural resources. -/
