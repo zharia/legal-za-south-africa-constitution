@@ -15,7 +15,7 @@ against authoritative law currently in force.
 
 ## Architecture
 
-- `SouthAfricaConstitution.lean`: shared vocabulary, founding values, sections 2–6 and language-policy structures.
+- `SouthAfricaConstitution.lean`: shared vocabulary, Preamble, founding values, sections 1–6 and language-policy structures.
 - `SouthAfricaConstitution/Rights.lean`: Chapter 2 structural model and sections 7–16 and 36–39 detailed provisions.
 - `SouthAfricaConstitution/Rights/Detailed.lean`: clause-level structures for the remaining selected rights in sections 12–35.
 - `SouthAfricaConstitution/Government.lean`: Chapter 3 spheres, co-operation principles and dispute settlement.
