@@ -63,6 +63,7 @@ jobs:
           python3 scripts/generate-clause-coverage.py --check
           python3 scripts/generate-coverage-report.py --check
           python3 scripts/check-clause-coverage.py
+          python3 scripts/check-clause-remediation-queue.py
           if grep -R -n -E '^[[:space:]]*(axiom|unsafe|sorry|admit)([[:space:]]|$)' --include='*.lean' .; then
             echo 'Unreviewed axiom, unsafe declaration, or unproven placeholder found in Lean sources.'
             exit 1
