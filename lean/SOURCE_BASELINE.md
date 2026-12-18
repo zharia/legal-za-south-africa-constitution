@@ -61,3 +61,12 @@ Language.
   commencement date and formalisation treatment.
 - [ ] Obtain legal review of the consolidated baseline before describing the
   model as a formalisation of current South African constitutional law.
+
+## Confirmed discrepancy: Chapter 2 limitation heading
+
+The supplied `en/02.md` labels the limitation-of-rights provision as section
+26. The text is section 36(1)–(2): section 26 concerns housing, and the same
+Chapter 2 file already refers to section 36 in sections 7(3) and 8(3)(b).
+The Lean model uses the constitutional section number 36 and preserves the
+source corpus unchanged. This is a source-corpus numbering error, not a
+substantive amendment.
