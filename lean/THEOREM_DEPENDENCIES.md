@@ -170,6 +170,15 @@ The model distinguishes the President's oath from the Acting President's Schedul
 
 The continuity rule applies after dissolution or expiry unless the Council was dissolved following a section 139 intervention, and ends when the successor Council is declared elected.
 
+### Constitution-conforming interpretation: *Hyundai*
+
+- `ConstitutionConformingInterpretation.valid`
+  - `hyundai_prefers_reasonably_available_constitutional_meaning`
+  - `hyundai_conforming_interpretation_stays_within_textual_meaning`
+  - `hyundai_reading_in_and_severance_are_post_invalidity_remedies`
+
+The model distinguishes section 39(2) interpretation from section 172 remedies: a reasonably available Bill-of-Rights-consistent meaning is preferred, but the interpretation must remain within the text and not be unduly strained. Reading in and severance follow only after invalidity; they are not interpretive shortcuts.
+
 ### Property expropriation factors: *Du Toit*
 
 - `PropertyExpropriation.permitted`
