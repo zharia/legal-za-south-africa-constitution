@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the 103-record Chapter 8 clause audit against source and Lean declarations."""
+"""Validate the 124-record Chapter 8 clause audit against source and Lean declarations."""
 from __future__ import annotations
 
 import csv
@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "CHAPTER8_CLAUSE_AUDIT.tsv"
 COVERAGE = ROOT / "CLAUSE_COVERAGE.tsv"
-SOURCE = ROOT.parent / "en" / "07.md"
+SOURCE = ROOT.parent / "en" / "08.md
 LEAN = ROOT / "SouthAfricaConstitution" / "Judiciary.lean"
 FIELDS = {
     "section", "clause_path", "source_file", "source_line_start",
