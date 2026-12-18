@@ -21,6 +21,7 @@ From the `lean/` directory, with the pinned toolchain installed:
 ```sh
 lake build
 bash scripts/check-source-baseline.sh
+bash -n scripts/update-source-baseline.sh
 bash scripts/check-provision-index.sh
 python3 scripts/check-provision-variants.py
 python3 scripts/check-section7-matrix.py
