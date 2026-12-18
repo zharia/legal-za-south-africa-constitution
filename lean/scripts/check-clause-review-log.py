@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""Validate the section-level constitutional review log."""
+
+from __future__ import annotations
+
+import csv
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PATH = ROOT / "CLAUSE_REVIEW_LOG.tsv"
+EXPECTED_SECTIONS = set(range(7, 40))
+ALLOWED_REVIEW = {"TARGETED_MODEL_REVIEWED"}
+ALLOWED_CURRENCY = {"HISTORICAL_SOURCE_ONLY"}
+
+
+def main() -> None:
+    with PATH.open(encoding="utf-8", newline="") as stream:
+        reader = csv.DictReader(
+            (line for line in stream if not line.startswith("#")),
+            delimiter="\t",
+        )
+        required = {
+            "section", "source_file", "source_line_start", "source_line_end",
+            "lean_file", "declarations", "review_status",
+            "legal_currency_status", "review_scope", "remaining_limitations",
+        }
+        if set(reader.fieldnames or []) != required:
+            raise SystemExit("Review-log columns do not match the required schema")
+        rows = list(reader)
+
+    seen: set[int] = set()
+    for line_number, row in enumerate(rows, start=2):
+        try:
+            section = int(row["section"])
+            start = int(row["source_line_start"])
+            end = int(row["source_line_end"])
+        except (TypeError, ValueError):
+            raise SystemExit(f"Invalid numeric field at review-log line {line_number}")
+        if section in seen:
+            raise SystemExit(f"Duplicate section {section} at review-log line {line_number}")
+        seen.add(section)
+        if start < 1 or end < start:
+            raise SystemExit(f"Invalid source line range at review-log line {line_number}")
+        if row["source_file"] != "en/02.md":
+            raise SystemExit(f"Unexpected source file at review-log line {line_number}")
+        if not row["lean_file"].startswith("lean/SouthAfricaConstitution/"):
+            raise SystemExit(f"Unexpected Lean path at review-log line {line_number}")
+        for field in ("declarations", "review_scope", "remaining_limitations"):
+            if not row[field].strip():
+                raise SystemExit(f"Empty {field} at review-log line {line_number}")
+        if row["review_status"] not in ALLOWED_REVIEW:
+            raise SystemExit(f"Unknown review status at review-log line {line_number}")
+        if row["legal_currency_status"] not in ALLOWED_CURRENCY:
+            raise SystemExit(
+                f"Missing or unsupported legal-currency status at review-log line {line_number}"
+            )
+
+    if seen != EXPECTED_SECTIONS:
+        missing = sorted(EXPECTED_SECTIONS - seen)
+        extra = sorted(seen - EXPECTED_SECTIONS)
+        raise SystemExit(f"Review log must cover sections 7–39; missing={missing}, extra={extra}")
+    print(f"Review log valid: {len(rows)} section entries, all explicitly historical-source-only.")
+
+
+if __name__ == "__main__":
+    main()
