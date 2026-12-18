@@ -54,9 +54,12 @@ def main() -> None:
             fail(f"line {line}: clause {key} is not in the generated source index")
         if row["clause_path"] != indexed_row["clause_path"]:
             fail(f"line {line}: clause_path differs from the generated source index")
-        for field in ("source_file", "source_line_start", "source_line_end"):
-            if row[field] != indexed_row[field]:
-                fail(f"line {line}: {field} differs from the generated source index")
+        if row["source_file"] != indexed_row["source_file"]:
+            fail(f"line {line}: source_file differs from the generated source index")
+        if row["source_line_start"] != indexed_row["line_start"]:
+            fail(f"line {line}: source_line_start differs from the generated source index")
+        if row["source_line_end"] != indexed_row["line_end"]:
+            fail(f"line {line}: source_line_end differs from the generated source index")
         try:
             start = int(row["source_line_start"])
             end = int(row["source_line_end"])
