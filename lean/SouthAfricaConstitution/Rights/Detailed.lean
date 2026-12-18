@@ -350,7 +350,9 @@ theorem thirdPartyInformationRequiresRightsPurpose
     c.requiredForExerciseOrProtectionOfRight := by
   rcases h with ⟨_, hScope⟩
   rcases hScope with hState | hPurpose
-  · cases hOther.trans hState.symm
+  · have hImpossible : InformationHolder.anotherPerson = InformationHolder.state :=
+      hOther.symm.trans hState
+    cases hImpossible
   · exact hPurpose
 
 theorem stateInformationRightSurvivesAbsentImplementingLegislation
