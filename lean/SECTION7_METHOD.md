@@ -56,6 +56,13 @@ courts substituting their preferred policy for the constitutional standard
 and explains the role of reasonable legislative and other measures in
 socio-economic rights adjudication.
 
+`Glenister v President` [2011] ZACC 6, paras 190–192, confirms that section
+7(2) binds the executive and, in appropriate circumstances, Parliament; the
+state must choose reasonable measures to fulfil its positive duties, and
+international law informs the content of those duties. The judgment leaves a
+range of reasonable measures open rather than prescribing one institutional
+blueprint.
+
 ## Register fields
 
 | Field | Meaning |
@@ -113,6 +120,9 @@ completed case-law integration.
 - `Mazibuko and Others v City of Johannesburg and Others` [2009] ZACC 28,
   especially paras 61–66 (reasonableness review and institutional role).
   <https://www.saflii.org/za/cases/ZACC/2009/28.html>
+- `Glenister v President of the Republic of South Africa and Others` [2011]
+  ZACC 6, paras 190–192 (positive section 7(2) duties and international law).
+  <https://collections.concourt.org.za/items/c51a41d7-60fe-41df-9395-35d7be5b5cef/full>
 
 This is an initial doctrinal index, not an exhaustive case-law corpus or a
 substitute for reading the full judgments and later treatment. Each
