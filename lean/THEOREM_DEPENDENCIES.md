@@ -361,17 +361,21 @@ adequacy of language measures.
 ## Glenister: section 7(2) and anti-corruption independence
 
 The majority's holding in *Glenister v President* [2011] ZACC 6,
-paragraphs 189–196, is now represented by
-`GlenisterAntiCorruptionMechanism.constitutionallyAdequate`. It records
-the required mechanism, structural and operational autonomy, protection
-from undue political interference, reasonable and effective measures, and
-consideration of international law in interpreting the duty.
+paragraphs 189–196, is represented by two deliberately separate records.
+`GlenisterAntiCorruptionMechanism.constitutionallyAdequate` records the
+institutional attributes: establishment, structural and operational autonomy,
+and protection from undue political interference.
+`GlenisterSection7Assessment.valid` records the State's reasonable/effective
+measures and the interpretive requirement to consider international law.
+The latter are assessment criteria, not fictional attributes of the agency.
 
 The negative proof anchors are:
 
 - `glenister_no_adequate_mechanism_without_establishment`
 - `glenister_no_adequate_mechanism_without_structural_autonomy`
 - `glenister_no_adequate_mechanism_without_operational_autonomy`
+- `glenister_no_valid_assessment_without_reasonable_effective_measures`
+- `glenister_no_valid_assessment_without_international_law_consideration`
 
 This is a targeted formalisation of the majority's corruption-specific
 application of section 7(2), not a universal institutional template. The
