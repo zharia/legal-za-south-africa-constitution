@@ -1,66 +1,79 @@
 # Formalisation status and audit checklist
 
-## Baseline
-
-- [x] Confirm the source repository and English corpus location.
-- [x] Confirm that the English corpus is divided into chapters and schedules.
-- [x] Establish a Lean 4 / Lake project.
-- [ ] Pin the exact source commit used for each formalisation release.
-- [ ] Compare the English corpus against the authoritative amended Constitution.
-- [x] Identify and record the stale section 6 language provisions superseded by the Eighteenth Amendment (effective 26 June 2026).
-- [ ] Record all textual discrepancies, omitted provisions and amendment history.
-- [ ] Establish a legally reviewed canonical text baseline.
+## Baseline and provenance
+- [x] Establish Lean 4 / Lake project and CI workflow.
+- [x] Identify the English corpus as a historical source snapshot, not presumed current law.
+- [x] Record the section 6 amendment and commencement discrepancy.
+- [ ] Pin the exact source commit and blob hashes for every English source file.
+- [ ] Compare every section and schedule with the authoritative consolidated text.
+- [ ] Record all amendments, commencement dates, transitional provisions and textual discrepancies.
+- [ ] Obtain legal review of the canonical current-law baseline.
 
 ## Formalisation controls
-
-- [x] Define stable section/subsection/paragraph references.
-- [x] Separate normative-force labels from their semantic interpretation.
-- [x] Record founding values as a structured enumeration.
-- [x] Encode the basic section 2 invalidity consequence.
-- [ ] Define an explicit interpretation register for contested terms.
+- [x] Stable provision references.
+- [x] Separate normative labels from semantic interpretation.
+- [ ] Explicit interpretation register for contested terms.
 - [ ] Distinguish textual facts, definitions, assumptions, axioms and derived theorems.
-- [ ] Ensure every nontrivial axiom has a named source and justification.
-- [ ] Ensure no theorem relies on an unrecorded political or moral premise.
+- [ ] Named source and justification for every nontrivial axiom.
+- [ ] Negative checks demonstrating that unsupported conclusions are not derivable.
 
-## Constitutional model — outstanding
+## Chapter 1
+- [x] Founding values represented with textual grouping.
+- [x] Twelve official languages represented under amended section 6(1).
+- [ ] Citizenship provisions (section 3) formalised.
+- [ ] National symbols and remaining section 6 provisions formalised.
+- [ ] Audit sections 4–7 against current authoritative text.
 
-- [ ] Chapter 1: founding provisions, citizenship, languages and national symbols.
-- [x] Model the twelve official languages under section 6(1), as amended in 2023 and brought into force in 2026.
-- [ ] Chapter 2: Bill of Rights, right-holders, duty-bearers and application.
-- [ ] Section 36: general limitations analysis, with proportionality criteria represented explicitly.
-- [ ] Sections 37–39: states of emergency, enforcement and interpretation.
-- [ ] Chapters 3–8: spheres of government, Parliament, President, provincial government, local government and courts.
+## Chapter 2 — Bill of Rights
+- [x] Main rights catalogue for sections 9–35.
+- [x] Right-holder and duty-bearer vocabularies.
+- [x] Section 8(2) horizontal-application structure represented as contextual.
+- [x] Section 36(1) five enumerated considerations represented.
+- [x] Section 36(1) general-application and reasonableness/justifiability gates represented.
+- [x] Section 37 non-derogable table represented at provision level.
+- [ ] Formalise the detailed content and qualifications of every right (sections 9–35).
+- [ ] Model section 7 positive state duties without collapsing respect, protect, promote and fulfil.
+- [ ] Model section 8(3) common-law application/development and section 8(4) juristic-person rights.
+- [ ] Formalise section 36 with an explicit, reviewable interpretive record and evidential inputs.
+- [ ] Formalise section 37 emergency preconditions, duration, extension votes, review and derogation limits.
+- [ ] Formalise section 38 standing categories and remedial discretion.
+- [ ] Formalise section 39 interpretation duties and permissible sources.
+- [ ] Verify all cross-references and subsection/paragraph numbering against the current text.
+
+## Chapters 3–14 and schedules
+- [ ] Chapters 3–8: cooperative government, Parliament, President, provinces, local government and courts.
 - [ ] Chapter 9: independent constitutional institutions.
 - [ ] Chapters 10–14: public administration, security services, traditional leadership, finance and general provisions.
-- [ ] Schedules 1–7 and all annexures included in the source corpus.
-- [ ] Cross-references represented as typed references and checked for resolution.
-- [ ] Amendment and transitional provisions represented temporally.
+- [ ] Schedules 1–7 and annexures represented.
+- [ ] Institutional powers, competence limits, procedures and temporal conditions modelled.
 
-## Proof programme — outstanding
-
-- [ ] Constitutional supremacy: validity consequences and scope.
+## Proof programme
+- [ ] Constitutional supremacy and invalidity consequences, with substantive consistency criteria.
 - [ ] Separation and allocation of public powers.
 - [ ] Institutional competence and jurisdiction constraints.
 - [ ] Bill of Rights application and limitation structure.
-- [ ] Procedural preconditions for constitutional powers.
-- [ ] Constitutional amendment procedures and entrenchment requirements.
-- [ ] Consistency checks for the formal model (without assuming the legal text itself is contradiction-free).
-- [ ] Negative tests demonstrating that unsupported conclusions are not derivable.
+- [ ] Emergency powers and non-derogable rights.
+- [ ] Constitutional amendment procedures and entrenchment.
+- [ ] Model consistency checks without presuming the source text is contradiction-free.
 
-## Engineering verification — outstanding
-
-- [ ] Run lake build on the selected Lean toolchain.
-- [ ] Add CI that installs the pinned Lean toolchain and runs lake build.
-- [ ] Add source-corpus integrity checks.
-- [ ] Add checks that every formal provision reference resolves to source text.
-- [ ] Add a no-sorry policy for completed proof modules.
-- [ ] Audit axioms, admissions and imported dependencies.
-- [ ] Publish a reproducible build and proof-status report.
+## Engineering verification
+- [x] CI installs the Lean toolchain and runs Lake.
+- [ ] Confirm clean CI build on the corrected workflow.
+- [ ] Pin exact Lean toolchain version rather than moving stable alias.
+- [ ] Add source-corpus integrity and provision-reference resolution checks.
+- [ ] Enforce no-sorry in completed modules.
+- [ ] Audit axioms and imported dependencies.
+- [ ] Publish reproducible build and proof-status report.
 
 ## Current status
 
-The project is at its initial scaffolding milestone. Section 1's founding-value
-structure, the twelve official languages under the amended section 6(1), and a
-minimal section 2 validity consequence have been written.
-No claim is made that the initial module has yet been compiled or that any
-chapter has been comprehensively formalised.
+The model now has a Chapter 2 structural layer: a catalogue of the principal
+rights in sections 9–35, holder and duty-bearer types, a contextual horizontal
+application record, the section 36 limitation gates and enumerated factors,
+and the section 37 non-derogable table. This is not yet a complete semantic
+formalisation of each right or a substitute for binding interpretation.
+
+The supplied `en/02.md` has a material numbering defect: its limitation
+heading is labelled section 26, although the text itself and the Constitution
+identify the limitation provision as section 36. The source file is preserved;
+the discrepancy is recorded and must not be silently normalised.
