@@ -562,4 +562,382 @@ def TransitionalLegislativeDisqualification.compliant
       d.disqualificationApplies
 
 
+
+/-! ### Schedule 6: remaining operative transition rules
+
+The predicates below describe historical transition conditions. They do not
+assert that a transitional power or deadline remains operative today. -/
+
+/-- Item 3: references in old legislation are translated to the new
+constitutional institutions, subject to context and appropriateness. -/
+structure ExistingLegislationReferenceInterpretation where
+  contextConsistentAndNotClearlyInappropriate : Prop
+  oldRepublicOrHomelandReferenceReadAsNewRepublic : Prop
+  oldParliamentOrSenateReferenceReadAsNewHouses : Prop
+  oldExecutiveOfficeReferenceReadAsNewExecutiveOffice : Prop
+  oldSenatePresidentReferenceReadAsNCOPChairperson : Prop
+  oldProvincialOfficeReferenceReadAsNewProvincialOffice : Prop
+  oldOfficialLanguageReferenceReadAsNewOfficialLanguages : Prop
+  oldLegislativeBodyReferenceFollowsAllocatedAdministration : Prop
+  oldChiefExecutiveReferenceFollowsAllocatedAdministration : Prop
+
+def ExistingLegislationReferenceInterpretation.valid
+    (r : ExistingLegislationReferenceInterpretation) : Prop :=
+  r.contextConsistentAndNotClearlyInappropriate →
+    r.oldRepublicOrHomelandReferenceReadAsNewRepublic ∧
+    r.oldParliamentOrSenateReferenceReadAsNewHouses ∧
+    r.oldExecutiveOfficeReferenceReadAsNewExecutiveOffice ∧
+    r.oldSenatePresidentReferenceReadAsNCOPChairperson ∧
+    r.oldProvincialOfficeReferenceReadAsNewProvincialOffice ∧
+    r.oldOfficialLanguageReferenceReadAsNewOfficialLanguages ∧
+    r.oldLegislativeBodyReferenceFollowsAllocatedAdministration ∧
+    r.oldChiefExecutiveReferenceFollowsAllocatedAdministration
+
+/-- Items 4–6: the first National Assembly continued with 400 members and
+a fixed transitional term; old electoral-list rules continued for specified
+first-election and vacancy purposes. -/
+structure FirstNationalAssemblyTransition where
+  existingMembersAndOfficeBearersContinue : Prop
+  treatedAsElectedUnderNewConstitution : Prop
+  membersDuringTransition : Nat
+  termExpires30April1999 : Prop
+  existingRulesContinueSubjectToAmendmentOrRepeal : Prop
+  unfinishedAssemblyBusinessContinuesUnderNewConstitution : Prop
+  unfinishedSenateBusinessReferredToNCOP : Prop
+  noElectionBefore30April1999UnlessSection50_2DissolutionAfterSection102_2Motion : Prop
+  section50_1SuspendedUntil30April1999 : Prop
+  oldSchedule2AsAmendedAppliesToFirstElectionAndVacanciesUntilSecondElection : Prop
+  section47_4SuspendedUntilSecondElection : Prop
+
+def FirstNationalAssemblyTransition.valid
+    (a : FirstNationalAssemblyTransition) : Prop :=
+  a.existingMembersAndOfficeBearersContinue ∧
+  a.treatedAsElectedUnderNewConstitution ∧
+  a.membersDuringTransition = 400 ∧ a.termExpires30April1999 ∧
+  a.existingRulesContinueSubjectToAmendmentOrRepeal ∧
+  a.unfinishedAssemblyBusinessContinuesUnderNewConstitution ∧
+  a.unfinishedSenateBusinessReferredToNCOP ∧
+  a.noElectionBefore30April1999UnlessSection50_2DissolutionAfterSection102_2Motion ∧
+  a.section50_1SuspendedUntil30April1999 ∧
+  a.oldSchedule2AsAmendedAppliesToFirstElectionAndVacanciesUntilSecondElection ∧
+  a.section47_4SuspendedUntilSecondElection
+
+/-- Items 7–8: transitional NCOP delegations derive from former Senate
+party proportions; former senators receive the stated provincial option
+and remuneration protection. -/
+structure FormerSenatorAndNCOPTransition where
+  initialPartyDelegationProportionsFollowFormerTenSenators : Prop
+  permanentDelegatesNominatedFromAvailableFormerSenatorsFirst : Prop
+  alternativeNomineesOnlyIfFormerSenatorsInsufficient : Prop
+  provincialLegislatureAppointsPartyNominees : Prop
+  formerSenatorNotAppointedToNCOPMayJoinOriginProvinceLegislature : Prop
+  electingNotToJoinProvinceDeemedResignedBeforeCommencement : Prop
+  salaryAllowancesAndBenefitsNotReducedByNewAppointment : Prop
+
+def FormerSenatorAndNCOPTransition.valid
+    (t : FormerSenatorAndNCOPTransition) : Prop :=
+  t.initialPartyDelegationProportionsFollowFormerTenSenators ∧
+  t.permanentDelegatesNominatedFromAvailableFormerSenatorsFirst ∧
+  t.alternativeNomineesOnlyIfFormerSenatorsInsufficient ∧
+  t.provincialLegislatureAppointsPartyNominees ∧
+  t.formerSenatorNotAppointedToNCOPMayJoinOriginProvinceLegislature ∧
+  t.electingNotToJoinProvinceDeemedResignedBeforeCommencement ∧
+  t.salaryAllowancesAndBenefitsNotReducedByNewAppointment
+
+/-- Item 9: the previous national executive continued, subject to the
+temporary Annexure B reading of specified sections until 30 April 1999. -/
+structure NationalExecutiveTransition where
+  previousPresidentDeputyPresidentsMinistersAndDeputyMinistersContinue : Prop
+  annexureBReadingAppliesToSections84_89_90_91_93_96 : Prop
+  annexureBReadingExpires30April1999 : Prop
+  formerSenatorMinisterMayContinueUnderAnnexureB : Prop
+
+def NationalExecutiveTransition.valid
+    (t : NationalExecutiveTransition) : Prop :=
+  t.previousPresidentDeputyPresidentsMinistersAndDeputyMinistersContinue ∧
+  t.annexureBReadingAppliesToSections84_89_90_91_93_96 ∧
+  t.annexureBReadingExpires30April1999
+
+/-- Items 10–13: provincial legislatures and executives continued with
+their transitional membership, election and Annexure C arrangements. -/
+structure ProvincialInstitutionsTransition where
+  existingProvincialLegislatorsAndOfficeBearersContinue : Prop
+  provincialTermExpires30April1999 : Prop
+  membershipIncludesFormerSenators : Prop
+  existingProvincialRulesContinue : Prop
+  oldSchedule2ElectionRulesApplyUntilSecondElection : Prop
+  section106_4SuspendedUntilSecondElection : Prop
+  formerPremierAndExecutiveCouncilContinue : Prop
+  annexureCReadingAppliesToSections132And136 : Prop
+  annexureCExpiresAtNewPremierOrProvincialConstitution : Prop
+  preExistingProvincialConstitutionCompliesWithSection143 : Prop
+
+def ProvincialInstitutionsTransition.valid
+    (t : ProvincialInstitutionsTransition) : Prop :=
+  t.existingProvincialLegislatorsAndOfficeBearersContinue ∧
+  t.provincialTermExpires30April1999 ∧ t.membershipIncludesFormerSenators ∧
+  t.existingProvincialRulesContinue ∧
+  t.oldSchedule2ElectionRulesApplyUntilSecondElection ∧
+  t.section106_4SuspendedUntilSecondElection ∧
+  t.formerPremierAndExecutiveCouncilContinue ∧
+  t.annexureCReadingAppliesToSections132And136 ∧
+  t.annexureCExpiresAtNewPremierOrProvincialConstitution ∧
+  t.preExistingProvincialConstitutionCompliesWithSection143
+
+/-- Item 16: existing courts and judicial officers continued, with the
+specified renaming and later rationalisation of the judicial system. -/
+structure ExistingCourtTransition where
+  existingCourtsContinueUnderApplicableLegislation : Prop
+  existingJudicialOfficersContinue : Prop
+  continuitySubjectToAmendmentRepealAndConstitutionalConsistency : Prop
+  formerConstitutionalCourtBecomesNewConstitutionalCourt : Prop
+  formerAppellateDivisionBecomesSupremeCourtOfAppeal : Prop
+  formerProvincialAndLocalDivisionsBecomeHighCourts : Prop
+  jurisdictionAreasContinueSubjectToRationalisation : Prop
+  referencesInLawAndProcessConformedToNewCourtNames : Prop
+  allCourtsAndRelevantLegislationRationalisedAsSoonAsPractical : Prop
+  justiceCabinetMemberManagesRationalisationAfterJSCConsultation : Prop
+
+def ExistingCourtTransition.valid (t : ExistingCourtTransition) : Prop :=
+  t.existingCourtsContinueUnderApplicableLegislation ∧
+  t.existingJudicialOfficersContinue ∧
+  t.continuitySubjectToAmendmentRepealAndConstitutionalConsistency ∧
+  t.formerConstitutionalCourtBecomesNewConstitutionalCourt ∧
+  t.formerAppellateDivisionBecomesSupremeCourtOfAppeal ∧
+  t.formerProvincialAndLocalDivisionsBecomeHighCourts ∧
+  t.jurisdictionAreasContinueSubjectToRationalisation ∧
+  t.referencesInLawAndProcessConformedToNewCourtNames ∧
+  t.allCourtsAndRelevantLegislationRationalisedAsSoonAsPractical ∧
+  t.justiceCabinetMemberManagesRationalisationAfterJSCConsultation
+
+/-- Item 18: the former prosecuting-authority provision and incumbents
+continued until the section 179 implementing Act took effect. -/
+structure ProsecutingAuthorityTransition where
+  formerSection108ContinuesUntilSection179Act : Prop
+  appointmentOfNationalDirectorUnaffected : Prop
+  incumbentAttorneyGeneralContinuesUnderApplicableLaw : Prop
+
+def ProsecutingAuthorityTransition.valid
+    (t : ProsecutingAuthorityTransition) : Prop :=
+  t.formerSection108ContinuesUntilSection179Act ∧
+  t.appointmentOfNationalDirectorUnaffected ∧
+  t.incumbentAttorneyGeneralContinuesUnderApplicableLaw
+
+/-- Item 19: an incumbent who already took the previous constitutional
+oath need not repeat it merely because the new Constitution commenced. -/
+structure TransitionalOathRecognition where
+  continuesInOfficeUnderSchedule6 : Prop
+  oathOrAffirmationTakenUnderPreviousConstitution : Prop
+  notRequiredToRepeatOath : Prop
+
+def TransitionalOathRecognition.valid
+    (o : TransitionalOathRecognition) : Prop :=
+  (o.continuesInOfficeUnderSchedule6 ∧
+    o.oathOrAffirmationTakenUnderPreviousConstitution) →
+    o.notRequiredToRepeatOath
+
+/-- Item 20: previous constitutional institutions and incumbents continued
+under their existing legislation, subject to amendment and consistency. -/
+structure PreviousConstitutionalInstitutionsTransition where
+  listedInstitutionsContinue : Prop
+  incumbentOfficeHoldersContinue : Prop
+  continuationSubjectToAmendmentRepealAndConstitutionalConsistency : Prop
+  specifiedPreviousConstitutionProvisionsContinueUntilRepealed : Prop
+  formerJSCMembersCeaseWhenNewNCOPDelegatesAppointed : Prop
+  formerVolkstaatCouncilContinuesSubjectToLawAndConstitution : Prop
+  specifiedVolkstaatProvisionsContinueUntilRepealed : Prop
+
+def PreviousConstitutionalInstitutionsTransition.valid
+    (t : PreviousConstitutionalInstitutionsTransition) : Prop :=
+  t.listedInstitutionsContinue ∧ t.incumbentOfficeHoldersContinue ∧
+  t.continuationSubjectToAmendmentRepealAndConstitutionalConsistency ∧
+  t.specifiedPreviousConstitutionProvisionsContinueUntilRepealed ∧
+  t.formerJSCMembersCeaseWhenNewNCOPDelegatesAppointed ∧
+  t.formerVolkstaatCouncilContinuesSubjectToLawAndConstitution ∧
+  t.specifiedVolkstaatProvisionsContinueUntilRepealed
+
+/-- Item 21: temporary non-enforcement and legacy competence rules pending
+the enactment of specified legislation. -/
+structure TransitionalLegislationDeadlines where
+  generalRequiredLegislationWithinReasonablePeriod : Prop
+  section198bNotEnforceableBeforeEnablingLegislation : Prop
+  section199_3aDelayedThreeMonthsAfterEnablingLegislation : Prop
+  section217_3LegislationWithinThreeYears : Prop
+  section217_2PolicyMayOperateBeforeFrameworkAct : Prop
+  provincialLegislatureMaySetNCOPDelegationVotingProcedureUntilAct : Prop
+  municipalityRetainsPreCommencementTaxesUntilSection229_1bAct : Prop
+
+def TransitionalLegislationDeadlines.valid
+    (t : TransitionalLegislationDeadlines) : Prop :=
+  t.generalRequiredLegislationWithinReasonablePeriod ∧
+  t.section198bNotEnforceableBeforeEnablingLegislation ∧
+  t.section199_3aDelayedThreeMonthsAfterEnablingLegislation ∧
+  t.section217_3LegislationWithinThreeYears ∧
+  t.section217_2PolicyMayOperateBeforeFrameworkAct ∧
+  t.provincialLegislatureMaySetNCOPDelegationVotingProcedureUntilAct ∧
+  t.municipalityRetainsPreCommencementTaxesUntilSection229_1bAct
+
+/-- Item 22: previous-constitution amnesty provisions remain operative for
+the statutory national-unity and reconciliation purposes, with the
+specified date substitution. -/
+structure TransitionalAmnesty where
+  formerAmnestyProvisionsDeemedPartOfNewConstitution : Prop
+  appliesForPromotionOfNationalUnityAndReconciliationAct : Prop
+  formerDate6December1993ReadAs11May1994 : Prop
+
+def TransitionalAmnesty.valid (a : TransitionalAmnesty) : Prop :=
+  a.formerAmnestyProvisionsDeemedPartOfNewConstitution ∧
+  a.appliesForPromotionOfNationalUnityAndReconciliationAct ∧
+  a.formerDate6December1993ReadAs11May1994
+
+/-- Item 23: delayed access-to-information and administrative-justice
+legislation, interim rights text and three-year lapse conditions. -/
+structure TransitionalBillOfRightsLegislation where
+  sections9_4_32_2_33_3LegislationWithinThreeYears : Prop
+  interimSection32_1TextAppliesUntilEnactment : Prop
+  interimSection33_1And2TextAppliesUntilEnactment : Prop
+  sections32_2And33_3LapseIfLegislationNotEnactedWithinThreeYears : Prop
+
+def TransitionalBillOfRightsLegislation.valid
+    (b : TransitionalBillOfRightsLegislation) : Prop :=
+  b.sections9_4_32_2_33_3LegislationWithinThreeYears ∧
+  b.interimSection32_1TextAppliesUntilEnactment ∧
+  b.interimSection33_1And2TextAppliesUntilEnactment ∧
+  b.sections32_2And33_3LapseIfLegislationNotEnactedWithinThreeYears
+
+/-- Item 24: specified former-constitution public-administration and
+security provisions, service commissions and proclamations continued
+subject to amendment, repeal and constitutional consistency. -/
+structure TransitionalPublicAdministrationAndSecurity where
+  specifiedPreviousConstitutionProvisionsContinue : Prop
+  annexureDAmendmentsApply : Prop
+  furtherNationalAmendmentOrRepealPermitted : Prop
+  continuitySubjectToNewConstitution : Prop
+  formerPublicServiceCommissionsContinueUntilAbolishedByAct : Prop
+  formerSection237_3ProclamationsContinueSubjectToAmendmentRepealAndConsistency : Prop
+
+def TransitionalPublicAdministrationAndSecurity.valid
+    (t : TransitionalPublicAdministrationAndSecurity) : Prop :=
+  t.specifiedPreviousConstitutionProvisionsContinue ∧
+  t.annexureDAmendmentsApply ∧
+  t.furtherNationalAmendmentOrRepealPermitted ∧
+  t.continuitySubjectToNewConstitution ∧
+  t.formerPublicServiceCommissionsContinueUntilAbolishedByAct ∧
+  t.formerSection237_3ProclamationsContinueSubjectToAmendmentRepealAndConsistency
+
+/-- Item 26: transitional local-government law and identified traditional
+leaders continued until the first replacement municipal councils were
+declared elected. -/
+structure TransitionalLocalGovernment where
+  localGovernmentTransitionActContinuesForExistingCouncil : Prop
+  amendmentsRemainConsistentWithNewConstitution : Prop
+  identifiedTraditionalLeaderExOfficioCouncilMember : Prop
+  bothContinuitiesEndWhenReplacementCouncilDeclaredElected : Prop
+  formerSection245_4ContinuesUntilApplicationLapses : Prop
+  specifiedTransitionActProvisionsNotRepealedBefore30April2000 : Prop
+
+def TransitionalLocalGovernment.valid
+    (t : TransitionalLocalGovernment) : Prop :=
+  t.localGovernmentTransitionActContinuesForExistingCouncil ∧
+  t.amendmentsRemainConsistentWithNewConstitution ∧
+  t.identifiedTraditionalLeaderExOfficioCouncilMember ∧
+  t.bothContinuitiesEndWhenReplacementCouncilDeclaredElected ∧
+  t.formerSection245_4ContinuesUntilApplicationLapses ∧
+  t.specifiedTransitionActProvisionsNotRepealedBefore30April2000
+
+/-- Item 27: the new custody provisions do not disturb safekeeping of
+pre-commencement Acts of Parliament or provincial Acts. -/
+structure TransitionalActSafekeeping where
+  preCommencementActsRemainUnderExistingSafekeepingArrangements : Prop
+
+/-- Item 28: state immovable property registration follows a competent
+vesting certificate; registration charges are not payable. -/
+structure TransitionalStatePropertyRegistration where
+  competentAuthorityCertifiesVestingUnderFormerSection239 : Prop
+  registrarMakesNecessaryRegisterAndTitleEntries : Prop
+  noDutyFeeOrOtherChargePayable : Prop
+
+def TransitionalStatePropertyRegistration.valid
+    (p : TransitionalStatePropertyRegistration) : Prop :=
+  p.competentAuthorityCertifiesVestingUnderFormerSection239 →
+    p.registrarMakesNecessaryRegisterAndTitleEntries ∧
+    p.noDutyFeeOrOtherChargePayable
+
+/-! ### Schedule 6 Annexures A–D: substantive transition subjects -/
+
+/-- Annexure A amended the former Schedule 2 election system: half the
+National Assembly seats were regional-list seats, the remainder national
+(or regional where no national list was submitted), with list and
+designation rules. -/
+structure Schedule6AnnexureA where
+  partyListsPreparedUnderNationalLegislation : Prop
+  halfAssemblySeatsAllocatedFromRegionalLists : Prop
+  remainingSeatsFromNationalOrFallbackRegionalLists : Prop
+  candidatesOrderedByPartyPreference : Prop
+  regionalAndNationalSeatAllocationFormulaApplied : Prop
+  electionCommissionDesignatesRepresentativesWithinTwoDays : Prop
+  duplicateCandidateDesignationResolvedByPartyWithinTwoDays : Prop
+  provincialLegislatureSeatsDeterminedUnderSection105 : Prop
+
+def Schedule6AnnexureA.valid (a : Schedule6AnnexureA) : Prop :=
+  a.partyListsPreparedUnderNationalLegislation ∧
+  a.halfAssemblySeatsAllocatedFromRegionalLists ∧
+  a.remainingSeatsFromNationalOrFallbackRegionalLists ∧
+  a.candidatesOrderedByPartyPreference ∧
+  a.regionalAndNationalSeatAllocationFormulaApplied ∧
+  a.electionCommissionDesignatesRepresentativesWithinTwoDays ∧
+  a.duplicateCandidateDesignationResolvedByPartyWithinTwoDays ∧
+  a.provincialLegislatureSeatsDeterminedUnderSection105
+
+/-- Annexure B's Government of National Unity readings temporarily changed
+presidential consultation, Executive Deputy President, Cabinet allocation
+and removal provisions until 30 April 1999. -/
+structure Schedule6AnnexureB where
+  presidentialConsultationWithExecutiveDeputyPresidents : Prop
+  executiveDeputyPresidentDesignationByQualifyingParties : Prop
+  cabinetPortfoliosAllocatedProportionallyAmongParticipatingParties : Prop
+  ministerAppointmentsAndDismissalsFollowUnityConsultationRules : Prop
+  temporaryReadingExpires30April1999 : Prop
+
+def Schedule6AnnexureB.valid (b : Schedule6AnnexureB) : Prop :=
+  b.presidentialConsultationWithExecutiveDeputyPresidents ∧
+  b.executiveDeputyPresidentDesignationByQualifyingParties ∧
+  b.cabinetPortfoliosAllocatedProportionallyAmongParticipatingParties ∧
+  b.ministerAppointmentsAndDismissalsFollowUnityConsultationRules ∧
+  b.temporaryReadingExpires30April1999
+
+/-- Annexure C applied the Government of National Unity portfolio-allocation
+and consensus rules to provincial Executive Councils. -/
+structure Schedule6AnnexureC where
+  provincialExecutiveCouncilPortfoliosAllocatedProportionally : Prop
+  premierConsultsParticipatingPartyLeaders : Prop
+  portfolioAppointmentsAndVariationsFollowConsensusRules : Prop
+  premierOrPartyLeaderPrevailsOnSpecifiedDisagreements : Prop
+  executiveCouncilActsInNationalUnitySpirit : Prop
+  temporaryReadingExpiresAtNewPremierOrProvincialConstitution : Prop
+
+def Schedule6AnnexureC.valid (c : Schedule6AnnexureC) : Prop :=
+  c.provincialExecutiveCouncilPortfoliosAllocatedProportionally ∧
+  c.premierConsultsParticipatingPartyLeaders ∧
+  c.portfolioAppointmentsAndVariationsFollowConsensusRules ∧
+  c.premierOrPartyLeaderPrevailsOnSpecifiedDisagreements ∧
+  c.executiveCouncilActsInNationalUnitySpirit ∧
+  c.temporaryReadingExpiresAtNewPremierOrProvincialConstitution
+
+/-- Annexure D amended specified former-constitution policing, defence,
+public-service and rationalisation provisions during the transition. -/
+structure Schedule6AnnexureD where
+  nationalCommissionerFunctionsAndProvincialCommissionerAppointmentAmended : Prop
+  provincialCommissionerResponsibilitiesAmended : Prop
+  defenceForceSolelyServesNationalInterest : Prop
+  formerPublicServiceContinuityAndReviewPowersAmended : Prop
+  institutionalRationalisationRulesAmended : Prop
+
+def Schedule6AnnexureD.valid (d : Schedule6AnnexureD) : Prop :=
+  d.nationalCommissionerFunctionsAndProvincialCommissionerAppointmentAmended ∧
+  d.provincialCommissionerResponsibilitiesAmended ∧
+  d.defenceForceSolelyServesNationalInterest ∧
+  d.formerPublicServiceContinuityAndReviewPowersAmended ∧
+  d.institutionalRationalisationRulesAmended
+
 end SouthAfricaConstitution.Schedules
