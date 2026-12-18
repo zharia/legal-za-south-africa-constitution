@@ -22,9 +22,8 @@ FIELDS = {
 
 def read_tsv(path: Path) -> list[dict[str, str]]:
     with path.open(encoding="utf-8", newline="") as stream:
-        return list(csv.DictReader(stream, delimiter="\t"))
-
-
+        lines = (line for line in stream if line.strip() and not line.startswith("#"))
+        return list(csv.DictReader(lines, delimiter="\\t"))
 def fail(message: str) -> None:
     raise SystemExit(f"Chapter 1 clause audit validation failed: {message}")
 
