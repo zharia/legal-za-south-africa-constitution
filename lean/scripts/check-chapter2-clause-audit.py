@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Validate Chapter 2 clause source-to-model traceability without overstating coverage."""
+from __future__ import annotations
+
+import csv
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+AUDIT = ROOT / "CHAPTER2_CLAUSE_AUDIT.tsv"
+COVERAGE = ROOT / "CLAUSE_COVERAGE.tsv"
+REVIEW = ROOT / "CLAUSE_REVIEW_LOG.tsv"
+SOURCE = ROOT.parent / "en" / "02.md"
+FIELDS = {
+    "section", "clause_path", "source_file", "source_line_start",
+    "source_line_end", "coverage_class", "lean_declarations",
+    "operative_rule_assessment", "unresolved_gap", "legal_currency_status",
+}
+
+
+def rows(path: Path) -> list[dict[str, str]]:
+    with path.open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(
+            (line for line in stream if line.strip() and not line.startswith("#")),
+            delimiter="\\t",
+        ))
+
+
+def fail(message: str) -> None:
+    raise SystemExit(f"Chapter 2 clause audit validation failed: {message}")
+
+
+def main() -> None:
+    audit = rows(AUDIT)
+    indexed = [
+        row for row in rows(COVERAGE)
+        if row["record_type"] == "clause" and row["source_file"] == "en/02.md"
+    ]
+    review = {row["section"]: row for row in rows(REVIEW)}
+    if len(audit) != 250 or len(indexed) != 250:
+        fail(f"expected 250 indexed and audited records; found {len(indexed)} and {len(audit)}")
+    if set(audit[0]) != FIELDS:
+        fail("audit columns do not match required schema")
+    index_by_span = {
+        (r["section"], r["line_start"], r["line_end"]): r for r in indexed
+    }
+    source_lines = SOURCE.read_text(encoding="utf-8").splitlines()
+    seen: set[tuple[str, str, str]] = set()
+    for number, row in enumerate(audit, start=4):
+        key = (row["section"], row["source_line_start"], row["source_line_end"])
+        if key in seen:
+            fail(f"line {number}: duplicate source span {key}")
+        seen.add(key)
+        if key not in index_by_span:
+            fail(f"line {number}: source span not present in generated clause index: {key}")
+        indexed_row = index_by_span[key]
+        if row["clause_path"] != indexed_row["clause_path"]:
+            fail(f"line {number}: clause path differs from generated index")
+        if row["source_file"] != "en/02.md":
+            fail(f"line {number}: unexpected source file")
+        start, end = int(row["source_line_start"]), int(row["source_line_end"])
+        if not (1 <= start <= end <= len(source_lines)):
+            fail(f"line {number}: invalid source range")
+        if start != end or not source_lines[start - 1].strip():
+            fail(f"line {number}: expected one non-empty source line")
+        if row["coverage_class"] != "PARTIAL":
+            fail(f"line {number}: Chapter 2 records must remain PARTIAL")
+        if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
+            fail(f"line {number}: historical source status is mandatory")
+        section_review = review.get(row["section"])
+        if section_review is None:
+            fail(f"line {number}: missing section-level review entry")
+        declarations = [x.strip() for x in row["lean_declarations"].split(";") if x.strip()]
+        expected = [x.strip() for x in section_review["declarations"].split(";") if x.strip()]
+        if declarations != expected:
+            fail(f"line {number}: declaration mapping differs from section review log")
+        lean_paths = [
+            ROOT / p.strip().removeprefix("lean/")
+            for p in section_review["lean_file"].split(";")
+        ]
+        lean_text = "\\n".join(p.read_text(encoding="utf-8") for p in lean_paths)
+        if any(declaration not in lean_text for declaration in declarations):
+            fail(f"line {number}: unresolved Lean declaration reference")
+        for field in ("operative_rule_assessment", "unresolved_gap"):
+            if not row[field].strip():
+                fail(f"line {number}: {field} must not be empty")
+        if "section-level model links" not in row["operative_rule_assessment"]:
+            fail(f"line {number}: must disclose section-level (not clause-specific) mapping")
+        if "clause-specific" not in row["unresolved_gap"]:
+            fail(f"line {number}: must disclose clause-specific semantic gap")
+    if seen != set(index_by_span):
+        fail("audit does not cover the exact Chapter 2 source-index set")
+    print("Validated all 250 Chapter 2 source records; all remain PARTIAL/HISTORICAL_SOURCE_ONLY.")
+
+
+if __name__ == "__main__":
+    main()
