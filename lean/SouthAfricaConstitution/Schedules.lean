@@ -1281,34 +1281,61 @@ theorem schedule6_amended_national_quota_adds_one_after_division :
 theorem schedule6_amended_regional_quota_adds_one_after_division :
     schedule6AmendedRegionalVoteQuota 1000 200 9 2 = 101 := by decide
 
-/-- Annexures B and C portfolio allocation: the quota is the number of
-seats held by participating parties divided by the number of portfolios plus
-one; each party's base allocation and residual are quotient and remainder. -/
+/-- Annexures B and C prescribe a portfolio quota to two decimal
+places: divide participating-party seats by portfolios plus one, discard
+third and subsequent decimal places, then allocate each party's quotient
+and remainder against that fractional quota. Arithmetic is scaled by 100,
+so truncation and remainder ordering are exact integer operations. -/
+def unityGovernmentPortfolioQuotaHundredths
+    (totalParticipatingPartySeats totalPortfolios : Nat) : Nat :=
+  totalParticipatingPartySeats * 100 / (totalPortfolios + 1)
+
+def unityGovernmentPartyPortfolioQuotient
+    (partySeats quotaHundredths : Nat) : Nat :=
+  partySeats * 100 / quotaHundredths
+
+def unityGovernmentPartyPortfolioSurplusHundredths
+    (partySeats quotaHundredths : Nat) : Nat :=
+  partySeats * 100 % quotaHundredths
+
 structure UnityGovernmentPortfolioAllocation where
   totalParticipatingPartySeats : Nat
   totalPortfolios : Nat
   partySeats : Nat
-  quota : Nat
+  quotaHundredths : Nat
   partyBasePortfolios : Nat
-  partySurplus : Nat
+  partySurplusHundredths : Nat
 
 def UnityGovernmentPortfolioAllocation.valid
     (a : UnityGovernmentPortfolioAllocation) : Prop :=
   a.partySeats ≤ a.totalParticipatingPartySeats ∧
-  a.quota =
-    a.totalParticipatingPartySeats / (a.totalPortfolios + 1) ∧
-  a.quota > 0 ∧
-  a.partyBasePortfolios = a.partySeats / a.quota ∧
-  a.partySurplus = a.partySeats % a.quota
+  a.quotaHundredths =
+    unityGovernmentPortfolioQuotaHundredths
+      a.totalParticipatingPartySeats a.totalPortfolios ∧
+  a.quotaHundredths > 0 ∧
+  a.partyBasePortfolios =
+    unityGovernmentPartyPortfolioQuotient a.partySeats a.quotaHundredths ∧
+  a.partySurplusHundredths =
+    unityGovernmentPartyPortfolioSurplusHundredths a.partySeats a.quotaHundredths
 
-/-- The remainder in the Annexures B/C portfolio allocation is
-strictly smaller than the allocation quota. -/
+/-- The remainder in the Annexures B/C portfolio allocation is strictly
+smaller than the quota, measured in hundredths of a seat. -/
 theorem unityGovernmentPortfolioSurplusIsBelowQuota
     (a : UnityGovernmentPortfolioAllocation)
     (h : a.valid) :
-    a.partySurplus < a.quota := by
+    a.partySurplusHundredths < a.quotaHundredths := by
   rw [h.2.2.2.2]
   exact Nat.mod_lt _ h.2.2.1
+
+/-- The prescribed two-decimal truncation is observable: 100 seats over
+seven portfolios plus one yields 14.28, not the integer-truncated 14. -/
+theorem unityGovernmentPortfolioQuotaRetainsTwoDecimalPlaces :
+    unityGovernmentPortfolioQuotaHundredths 100 6 = 1428 := by decide
+
+/-- The party allocation uses the same hundredths scale as the quota. -/
+theorem unityGovernmentPortfolioFractionalQuotaExample :
+    unityGovernmentPartyPortfolioQuotient 29 1428 = 2 ∧
+    unityGovernmentPartyPortfolioSurplusHundredths 29 1428 = 44 := by decide
 
 /-- Annexure B's Government of National Unity readings temporarily changed
 presidential consultation, Executive Deputy President, Cabinet allocation
