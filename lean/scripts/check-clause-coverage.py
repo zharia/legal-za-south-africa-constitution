@@ -43,6 +43,8 @@ def main() -> None:
 
     if len(sections) != 243 or {int(row["section"]) for row in sections} != set(range(1, 244)):
         fail("register must contain exactly one section record for each section 1–243")
+    if len(clauses) != 1693:
+        fail(f"register must contain exactly 1,693 clause/text records; found {len(clauses)}")
     if len(sections) + len(clauses) != len(rows):
         fail("unknown record_type encountered")
 
