@@ -37,18 +37,18 @@
 - [x] Distinguish section 29 basic-education and further-education guarantees.
 - [x] Represent the four distinct section 7(2) duties: respect, protect, promote and fulfil.
 - [ ] Formalise the detailed scope and implementation of each section 7(2) duty.
-- [ ] Model section 8(3) common-law application/development and section 8(4) juristic-person rights.
+- [x] Model section 8(3) common-law application/development and section 8(4) juristic-person rights.
 - [ ] Formalise section 36 with an explicit, reviewable interpretive record and evidential inputs.
 - [x] Represent section 37(1) threat classes and statutory/necessity conditions.
 - [x] Represent the 21-day initial duration cap and three-month extension cap.
 - [x] Encode first-extension majority and subsequent 60% voting thresholds, plus public debate.
 - [x] Represent judicial review of declarations, extensions and consequential measures.
 - [x] Represent section 37(4)–(5) derogation constraints.
-- [ ] Validate the section 37 model against case law and the detailed non-derogable table.
+- [x] Transcribe the seven non-derogable table rows and protected textual extents; [ ] validate interpretation against case law.\n- [x] Represent section 37(6)–(8) emergency detention safeguards, review deadlines, release conditions, re-detention bar and international-conflict exception.
 - [x] Enumerate the five section 38 standing categories.
-- [ ] Formalise remedial discretion and the full section 38 remedy language.
+- [x] Represent the section 38 infringement/threat allegation, standing categories, appropriate relief and declaration-of-rights remedy (remedial discretion remains open-ended).
 - [x] Represent section 39(1) value-promotion and international/foreign-law instructions.
-- [ ] Formalise sections 39(2)–(3): development of common law and customary law.
+- [x] Represent section 39(2) interpretive/development instruction and section 39(3) preservation of other rights consistent with the Bill of Rights.
 - [ ] Verify all cross-references and subsection/paragraph numbering against the current text.
 
 ## Chapters 3–14 and schedules
