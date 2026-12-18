@@ -12,7 +12,7 @@ keywords:
 seo_image: "https://images.unsplash.com/photo-1577948000111-9c970dfe3743?auto=format&fit=crop&w=1200&h=630&q=85"
 seo_image_alt: "Union Buildings in Pretoria"
 ---
-<section class="page-hero"><div class="wrap"><span class="eyebrow">Open work · Explicit limits</span><h1>Rigour is not a claim. It is a process others can inspect.</h1><p>This repository brings together a constitutional text corpus and an evolving Lean formalisation. The work is intentionally transparent about provenance, coverage and unresolved legal questions.</p></div></section>
+<section class="page-hero" style="--hero-image: url('{{ page.seo_image }}')"><div class="wrap"><span class="eyebrow">Open work · Explicit limits</span><h1>Rigour is not a claim. It is a process others can inspect.</h1><p>This repository brings together a constitutional text corpus and an evolving Lean formalisation. The work is intentionally transparent about provenance, coverage and unresolved legal questions.</p></div></section>
 <section class="section"><div class="wrap prose"><span class="kicker">Operating principles</span><h2>Five rules for trustworthy formalisation.</h2><div class="accordion">
 <details open><summary>Text before interpretation</summary><p>Formal claims must point to a constitutional provision and a known source version. Historical wording must not be silently presented as current law.</p></details>
 <details><summary>No silent jurisprudence</summary><p>Interpretive choices must be explicit, with relevant authority and evidence recorded. A model should not smuggle contested legal conclusions into definitions.</p></details>
