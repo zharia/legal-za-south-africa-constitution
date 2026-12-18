@@ -33,7 +33,8 @@
 - [x] Schedule 1 flag geometry ratios and colour placement.
 - [x] Section 6 twelve official languages, language selection, parity, municipal duties and PanSALB mandate.
 - [ ] Complete amendment/provenance audit for every clause in sections 1–6.
-- [ ] Formalise Schedule 1A boundary-map references and underlying geospatial boundaries.
+- [x] Formalise Schedule 1A province/map references.
+- [ ] Obtain and formalise the underlying geospatial boundary data.
 
 ### Chapter 2 — Bill of Rights
 
