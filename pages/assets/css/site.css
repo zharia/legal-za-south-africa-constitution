@@ -215,3 +215,9 @@ body.menu-open{overflow:hidden}
  .menu-primary>.menu-column-label,.menu-primary>.menu-rule{grid-column:1}
  .mega-menu-footer span:last-child{display:none}
 }
+
+.menu-appendices{margin-top:1rem;padding-top:1rem;border-top:1px solid #dce3e6}
+.menu-appendix-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem .8rem;margin-top:.55rem}
+.menu-appendix-links a{padding:.35rem .25rem;color:#526a7b;font-size:.68rem;line-height:1.35;text-decoration:none;border-radius:3px}
+.menu-appendix-links a:hover{background:#eaf0f3;color:#0b456e}
+@media(max-width:700px){.menu-appendix-links{grid-template-columns:1fr 1fr}.menu-appendix-links a{font-size:.7rem}}
