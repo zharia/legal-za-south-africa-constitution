@@ -108,13 +108,14 @@ section 149, the by-law is treated as valid for that period. -/
 structure MunicipalBylawConflict where
   conflictsWithHigherSphereLegislation : Prop
   higherSphereLegislationInoperativeUnderSection149 : Prop
+  bylawInvalidWhileHigherLawOperative : Prop
   bylawTreatedAsValidWhileHigherLawInoperative : Prop
 
 def MunicipalBylawConflict.validityRule
     (c : MunicipalBylawConflict) : Prop :=
   (c.conflictsWithHigherSphereLegislation ∧
     ¬ c.higherSphereLegislationInoperativeUnderSection149 →
-      ¬ c.bylawTreatedAsValidWhileHigherLawInoperative) ∧
+      c.bylawInvalidWhileHigherLawOperative) ∧
   (c.higherSphereLegislationInoperativeUnderSection149 →
     c.bylawTreatedAsValidWhileHigherLawInoperative)
 
@@ -125,13 +126,17 @@ structure MunicipalFunctionAssignment where
   mostEffectivelyAdministeredLocally : Prop
   municipalityHasAdministrativeCapacity : Prop
   agreementAndConditionsProvided : Prop
+  governmentMustAssignWhenAllCriteriaMet : Prop
+  assignmentMadeWhenAllCriteriaMet : Prop
 
 def MunicipalFunctionAssignment.valid
     (a : MunicipalFunctionAssignment) : Prop :=
   a.relatesNecessarilyToLocalGovernment ∧
   a.mostEffectivelyAdministeredLocally ∧
   a.municipalityHasAdministrativeCapacity ∧
-  a.agreementAndConditionsProvided
+  a.agreementAndConditionsProvided ∧
+  (a.governmentMustAssignWhenAllCriteriaMet →
+    a.assignmentMadeWhenAllCriteriaMet)
 
 /-- Section 157: Municipal Councils may comprise elected members and, where
 national legislation permits, members appointed by other Municipal Councils. -/
@@ -177,6 +182,7 @@ structure MunicipalCouncilVote where
   votesFor : Nat
   votesAgainst : Nat
   concernsNonDelegableFunction : Prop
+  passingBylaw : Prop
   allMembersGivenReasonableBylawNotice : Prop
   proposedBylawPublishedForPublicComment : Prop
 
@@ -365,7 +371,7 @@ def MunicipalCouncilVote.valid (v : MunicipalCouncilVote) : Prop :=
   v.quorumSatisfied ∧ v.passed ∧
   (v.concernsNonDelegableFunction →
     v.votesFor * 2 > v.totalMembers) ∧
-  (v.concernsNonDelegableFunction →
+  (v.passingBylaw →
     v.allMembersGivenReasonableBylawNotice ∧
     v.proposedBylawPublishedForPublicComment)
 
@@ -378,13 +384,31 @@ structure ProvincialMunicipalIntervention where
   directiveIssuedToMunicipality : Prop
   directiveDescribesFailureAndRequiredSteps : Prop
   provincialExecutiveAssumesResponsibility : Prop
-  municipalityFailedToComplyWithDirective : Prop
+  responsibilityAssumedOnlyToNecessaryExtent : Prop
+  essentialOrMinimumServiceStandardsMaintained : Prop
+  unreasonablePrejudiceToAnotherMunicipalityOrProvincePrevented : Prop
+  economicUnityMaintained : Prop
+  municipalityDissolvedInExceptionalCircumstances : Prop
+  administratorAppointedUntilNewCouncil : Prop
+  writtenNoticeWithin14DaysForResponsibilityAssumption : Prop
+  ministerApprovesWithin28Days : Prop
+  ncopApprovesWithin180Days : Prop
+  interventionReviewedRegularly : Prop
   budgetOrRevenueMeasuresFailure : Prop
-  appropriateStepsToEnsureBudgetAdoption : Prop
-  seriousFinancialCrisis : Prop
-  financialRecoveryPlanImposed : Prop
-  administratorAppointed : Prop
-  municipalCouncilDissolved : Prop
+  appropriateBudgetStepsTaken : Prop
+  temporaryBudgetOrRevenueMeasuresApproved : Prop
+  financialCrisis : Prop
+  recoveryPlanImposed : Prop
+  recoveryPlanPreparedUnderNationalLegislation : Prop
+  recoveryPlanBindsOnlyToNecessaryExtent : Prop
+  municipalityFailsToAdoptRecoveryMeasures : Prop
+  councilDissolvedForRecoveryPlan : Prop
+  administratorAppointedForRecoveryPlan : Prop
+  temporaryMeasuresApprovedForRecoveryPlan : Prop
+  provincialExecutiveAssumesRecoveryImplementation : Prop
+  noticeForSubsection4Or5WithinSevenDays : Prop
+  provincialExecutiveCannotOrFailsOrInadequatelyExercisesPowers : Prop
+  nationalExecutiveIntervenesInProvincialExecutiveStead : Prop
   electionWithinDaysAfterDissolution : Nat
 
 def ProvincialMunicipalIntervention.valid
@@ -394,76 +418,31 @@ def ProvincialMunicipalIntervention.valid
   (i.directiveIssuedToMunicipality →
     i.directiveDescribesFailureAndRequiredSteps) ∧
   (i.provincialExecutiveAssumesResponsibility →
-    i.directiveIssuedToMunicipality ∧
-    i.municipalityFailedToComplyWithDirective) ∧
+    i.responsibilityAssumedOnlyToNecessaryExtent ∧
+    (i.essentialOrMinimumServiceStandardsMaintained ∨
+      i.unreasonablePrejudiceToAnotherMunicipalityOrProvincePrevented ∨
+      i.economicUnityMaintained) ∧
+    i.writtenNoticeWithin14DaysForResponsibilityAssumption ∧
+    i.ministerApprovesWithin28Days ∧ i.ncopApprovesWithin180Days ∧
+    i.interventionReviewedRegularly) ∧
+  (i.municipalityDissolvedInExceptionalCircumstances →
+    i.administratorAppointedUntilNewCouncil ∧
+    i.electionWithinDaysAfterDissolution ≤ 90) ∧
   (i.budgetOrRevenueMeasuresFailure →
-    i.appropriateStepsToEnsureBudgetAdoption) ∧
-  (i.seriousFinancialCrisis →
-    i.financialRecoveryPlanImposed ∧ i.administratorAppointed) ∧
-  (i.municipalCouncilDissolved →
-    i.administratorAppointed ∧ i.electionWithinDaysAfterDissolution ≤ 90)
-
-
-
-/-- Section 161: provincial privilege legislation must remain within the
-framework established by national legislation. -/
-structure MunicipalPrivilegeFramework where
-  provincialLawProvidesPrivilegeOrImmunity : Prop
-  consistentWithNationalLegislationFramework : Prop
-
-def MunicipalPrivilegeFramework.valid
-    (p : MunicipalPrivilegeFramework) : Prop :=
-  p.provincialLawProvidesPrivilegeOrImmunity →
-    p.consistentWithNationalLegislationFramework
-
-/-- Section 162: provincial official gazette must publish a by-law on
-municipal request; publication is a precondition to enforcement. -/
-structure MunicipalBylawGazettePublication where
-  municipalityRequestsPublication : Prop
-  provincialGazettePublishesOnRequest : Prop
-  publishedInRelevantProvincialGazette : Prop
-  publiclyAccessible : Prop
-
-def MunicipalBylawGazettePublication.valid
-    (p : MunicipalBylawGazettePublication) : Prop :=
-  (p.municipalityRequestsPublication →
-    p.provincialGazettePublishesOnRequest) ∧
-  (p.publishedInRelevantProvincialGazette → p.publiclyAccessible)
-
-def MunicipalBylawGazettePublication.enforceable
-    (p : MunicipalBylawGazettePublication) : Prop :=
-  p.publishedInRelevantProvincialGazette ∧ p.publiclyAccessible
-
-/-- Section 163: organised local government is recognised by section 76
-national legislation, with consultation, NCOP representation and FFC
-participation procedures. -/
-structure OrganisedLocalGovernment where
-  nationalLawEnactedUnderSection76Procedure : Prop
-  nationalAndProvincialMunicipalOrganisationsRecognised : Prop
-  consultationWithNationalOrProvincialGovernmentProvided : Prop
-  representativesMayBeDesignatedToNCOP : Prop
-  participationInSection221_1_cProcessProvided : Prop
-
-def OrganisedLocalGovernment.valid
-    (o : OrganisedLocalGovernment) : Prop :=
-  o.nationalLawEnactedUnderSection76Procedure ∧
-  o.nationalAndProvincialMunicipalOrganisationsRecognised ∧
-  o.consultationWithNationalOrProvincialGovernmentProvided ∧
-  o.representativesMayBeDesignatedToNCOP ∧
-  o.participationInSection221_1_cProcessProvided
-
-/-- Section 164: residual local-government matters may be prescribed by
-national law or by provincial law within the national framework. -/
-structure ResidualLocalGovernmentLegislation where
-  prescribedByNationalLegislation : Prop
-  prescribedByProvincialLegislation : Prop
-  provincialLegislationWithinNationalFramework : Prop
-
-def ResidualLocalGovernmentLegislation.valid
-    (r : ResidualLocalGovernmentLegislation) : Prop :=
-  r.prescribedByNationalLegislation ∨
-  (r.prescribedByProvincialLegislation ∧
-    r.provincialLegislationWithinNationalFramework)
-
-
+    i.appropriateBudgetStepsTaken ∧
+    i.temporaryBudgetOrRevenueMeasuresApproved) ∧
+  (i.financialCrisis →
+    i.recoveryPlanImposed ∧ i.recoveryPlanPreparedUnderNationalLegislation ∧
+    i.recoveryPlanBindsOnlyToNecessaryExtent) ∧
+  (i.municipalityFailsToAdoptRecoveryMeasures →
+    (i.councilDissolvedForRecoveryPlan ∧
+      i.administratorAppointedForRecoveryPlan ∧
+      i.temporaryMeasuresApprovedForRecoveryPlan) ∨
+    (¬ i.councilDissolvedForRecoveryPlan ∧
+      i.provincialExecutiveAssumesRecoveryImplementation)) ∧
+  ((i.budgetOrRevenueMeasuresFailure ∨ i.financialCrisis) →
+    i.noticeForSubsection4Or5WithinSevenDays) ∧
+  ((i.budgetOrRevenueMeasuresFailure ∨ i.financialCrisis) ∧
+    i.provincialExecutiveCannotOrFailsOrInadequatelyExercisesPowers →
+    i.nationalExecutiveIntervenesInProvincialExecutiveStead)
 end SouthAfricaConstitution.LocalGovernment
