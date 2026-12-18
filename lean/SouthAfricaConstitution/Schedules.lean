@@ -779,8 +779,9 @@ def Schedule6ProvinceDelegateAllocation.specialTotal
   (a.partyAllocations.map fun p => p.specialDelegates).sum
 
 def schedule6InitialNCOPDelegationTableValid : Prop :=
-  ∀ allocation ∈ schedule6InitialNCOPDelegationTable,
-    allocation.permanentTotal = 6 ∧ allocation.specialTotal = 4
+  schedule6InitialNCOPDelegationTable.all
+    (fun allocation =>
+      decide (allocation.permanentTotal = 6 ∧ allocation.specialTotal = 4)) = true
 
 theorem schedule6_initial_ncop_delegation_table_has_nine_provinces :
     schedule6InitialNCOPDelegationTable.length = 9 := by rfl
