@@ -39,6 +39,7 @@ jobs:
           python3 scripts/check-case-law-register.py
           python3 scripts/check-clause-review-log.py
           python3 scripts/check-chapter14-review-log.py
+          python3 scripts/check-chapter14-clause-audit.py
           python3 scripts/check-amendment-register.py
           python3 scripts/generate-clause-coverage.py --check
           python3 scripts/generate-coverage-report.py --check
