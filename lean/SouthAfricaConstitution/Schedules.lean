@@ -700,6 +700,79 @@ def FormerSenatorAndNCOPTransition.valid
   t.electingNotToJoinProvinceDeemedResignedBeforeCommencement ∧
   t.salaryAllowancesAndBenefitsNotReducedByNewAppointment
 
+/-- Schedule 6 item 7(2): the initial NCOP delegation table fixes
+six permanent and four special delegates for each province. The party
+allocations below preserve the historical table verbatim. -/
+inductive Schedule6Province where
+  | easternCape
+  | freeState
+  | gauteng
+  | kwaZuluNatal
+  | mpumalanga
+  | northernCape
+  | northernProvince
+  | northWest
+  | westernCape
+  deriving DecidableEq, Repr
+
+inductive Schedule6Party where
+  | anc
+  | np
+  | dp
+  | ff
+  | ifp
+  deriving DecidableEq, Repr
+
+structure Schedule6PartyDelegateAllocation where
+  party : Schedule6Party
+  permanentDelegates : Nat
+  specialDelegates : Nat
+  deriving DecidableEq, Repr
+
+structure Schedule6ProvinceDelegateAllocation where
+  province : Schedule6Province
+  partyAllocations : List Schedule6PartyDelegateAllocation
+  deriving DecidableEq, Repr
+
+def schedule6InitialNCOPDelegationTable :
+    List Schedule6ProvinceDelegateAllocation :=
+  [ ⟨.easternCape,
+      [ ⟨.anc, 5, 4⟩, ⟨.np, 1, 0⟩ ]⟩
+  , ⟨.freeState,
+      [ ⟨.anc, 4, 4⟩, ⟨.ff, 1, 0⟩, ⟨.np, 1, 0⟩ ]⟩
+  , ⟨.gauteng,
+      [ ⟨.anc, 3, 3⟩, ⟨.dp, 1, 0⟩, ⟨.ff, 1, 0⟩, ⟨.np, 1, 1⟩ ]⟩
+  , ⟨.kwaZuluNatal,
+      [ ⟨.anc, 1, 2⟩, ⟨.dp, 1, 0⟩, ⟨.ifp, 3, 2⟩, ⟨.np, 1, 0⟩ ]⟩
+  , ⟨.mpumalanga,
+      [ ⟨.anc, 4, 4⟩, ⟨.ff, 1, 0⟩, ⟨.np, 1, 0⟩ ]⟩
+  , ⟨.northernCape,
+      [ ⟨.anc, 3, 2⟩, ⟨.ff, 1, 0⟩, ⟨.np, 2, 2⟩ ]⟩
+  , ⟨.northernProvince, [ ⟨.anc, 6, 4⟩ ]⟩
+  , ⟨.northWest,
+      [ ⟨.anc, 4, 4⟩, ⟨.ff, 1, 0⟩, ⟨.np, 1, 0⟩ ]⟩
+  , ⟨.westernCape,
+      [ ⟨.anc, 2, 1⟩, ⟨.dp, 1, 0⟩, ⟨.np, 3, 3⟩ ]⟩
+  ]
+
+def Schedule6ProvinceDelegateAllocation.permanentTotal
+    (a : Schedule6ProvinceDelegateAllocation) : Nat :=
+  (a.partyAllocations.map fun p => p.permanentDelegates).sum
+
+def Schedule6ProvinceDelegateAllocation.specialTotal
+    (a : Schedule6ProvinceDelegateAllocation) : Nat :=
+  (a.partyAllocations.map fun p => p.specialDelegates).sum
+
+def schedule6InitialNCOPDelegationTableValid : Prop :=
+  ∀ allocation ∈ schedule6InitialNCOPDelegationTable,
+    allocation.permanentTotal = 6 ∧ allocation.specialTotal = 4
+
+theorem schedule6_initial_ncop_delegation_table_has_nine_provinces :
+    schedule6InitialNCOPDelegationTable.length = 9 := by rfl
+
+theorem schedule6_initial_ncop_delegation_table_preserves_six_plus_four :
+    schedule6InitialNCOPDelegationTableValid := by decide
+
 /-- Item 9: the previous national executive continued, subject to the
 temporary Annexure B reading of specified sections until 30 April 1999. -/
 structure NationalExecutiveTransition where
@@ -753,6 +826,13 @@ structure ExistingCourtTransition where
   referencesInLawAndProcessConformedToNewCourtNames : Prop
   allCourtsAndRelevantLegislationRationalisedAsSoonAsPractical : Prop
   justiceCabinetMemberManagesRationalisationAfterJSCConsultation : Prop
+  constitutionAmendmentAct2001TookEffect : Prop
+  formerConstitutionalCourtPresidentBecomesChiefJustice : Prop
+  formerConstitutionalCourtDeputyPresidentBecomesDeputyChiefJustice : Prop
+  formerChiefJusticeBecomesPresidentOfSupremeCourtOfAppeal : Prop
+  formerDeputyChiefJusticeBecomesDeputyPresidentOfSupremeCourtOfAppeal : Prop
+  existingRulesRegulationsAndDirectionsContinueUntilRepealedOrAmended : Prop
+  referencesToChiefJusticeReadAsSection167ChiefJustice : Prop
 
 def ExistingCourtTransition.valid (t : ExistingCourtTransition) : Prop :=
   t.existingCourtsContinueUnderApplicableLegislation ∧
@@ -764,7 +844,14 @@ def ExistingCourtTransition.valid (t : ExistingCourtTransition) : Prop :=
   t.jurisdictionAreasContinueSubjectToRationalisation ∧
   t.referencesInLawAndProcessConformedToNewCourtNames ∧
   t.allCourtsAndRelevantLegislationRationalisedAsSoonAsPractical ∧
-  t.justiceCabinetMemberManagesRationalisationAfterJSCConsultation
+  t.justiceCabinetMemberManagesRationalisationAfterJSCConsultation ∧
+  (t.constitutionAmendmentAct2001TookEffect →
+    t.formerConstitutionalCourtPresidentBecomesChiefJustice ∧
+    t.formerConstitutionalCourtDeputyPresidentBecomesDeputyChiefJustice ∧
+    t.formerChiefJusticeBecomesPresidentOfSupremeCourtOfAppeal ∧
+    t.formerDeputyChiefJusticeBecomesDeputyPresidentOfSupremeCourtOfAppeal ∧
+    t.existingRulesRegulationsAndDirectionsContinueUntilRepealedOrAmended ∧
+    t.referencesToChiefJusticeReadAsSection167ChiefJustice)
 
 /-- Item 18: the former prosecuting-authority provision and incumbents
 continued until the section 179 implementing Act took effect. -/
@@ -1002,7 +1089,85 @@ def schedule6NationalVoteQuota (totalVotes assemblySeats : Nat) : Nat :=
 
 def schedule6AmendedVoteQuota
     (totalVotes partyVotes assemblySeats partySeatsAllocated : Nat) : Nat :=
-  (totalVotes - partyVotes) / (assemblySeats + 1 - partySeatsAllocated)
+  (totalVotes - partyVotes) / (assemblySeats + 1 - partySeatsAllocated) + 1
+
+/-- Schedule 6 Annexure A preserves old Schedule 2 item 5(a)–(d): a
+regional quota is the regional vote total divided by reserved seats plus one,
+with one added after disregarding fractions. -/
+def schedule6RegionalVoteQuota
+    (regionalVotes seatsReserved : Nat) : Nat :=
+  regionalVotes / (seatsReserved + 1) + 1
+
+def schedule6AmendedRegionalVoteQuota
+    (regionalVotes forfeitingPartyVotes seatsReserved
+      forfeitingPartyFinalSeats : Nat) : Nat :=
+  (regionalVotes - forfeitingPartyVotes) /
+    (seatsReserved + 1 - forfeitingPartyFinalSeats) + 1
+
+structure Schedule6AnnexureARegionalQuota where
+  region : String
+  regionalVotes : Nat
+  seatsReserved : Nat
+  partyVotes : Nat
+  quota : Nat
+  baseSeats : Nat
+  surplusVotes : Nat
+
+def Schedule6AnnexureARegionalQuota.valid
+    (q : Schedule6AnnexureARegionalQuota) : Prop :=
+  q.partyVotes ≤ q.regionalVotes ∧
+  q.quota = schedule6RegionalVoteQuota q.regionalVotes q.seatsReserved ∧
+  q.baseSeats = q.partyVotes / q.quota ∧
+  q.surplusVotes = q.partyVotes % q.quota
+
+/-- A seat awarded under old Schedule 2 item 5(d) must go to a party with
+a highest remaining regional surplus. The source does not prescribe a
+separate tie-break rule, so the model leaves tied selection open. -/
+structure Schedule6AnnexureARegionalSurplusAward where
+  partySurplus : Nat
+  competingSurpluses : List Nat
+  seatsRemaining : Nat
+  awardMade : Prop
+
+def Schedule6AnnexureARegionalSurplusAward.valid
+    (a : Schedule6AnnexureARegionalSurplusAward) : Prop :=
+  a.awardMade →
+    a.seatsRemaining > 0 ∧
+    (∀ competingSurplus ∈ a.competingSurpluses,
+      competingSurplus ≤ a.partySurplus)
+
+/-- Old Schedule 2 item 5(e)–(g): regional base and surplus awards form a
+provisional allocation; item 7 recalculation replaces it only when required. -/
+structure Schedule6AnnexureARegionalAllocation where
+  baseSeats : Nat
+  surplusSeatsAwarded : Nat
+  provisionalSeats : Nat
+  recalculationRequired : Prop
+  recalculatedFinalSeats : Nat
+  finalSeats : Nat
+
+def Schedule6AnnexureARegionalAllocation.valid
+    (a : Schedule6AnnexureARegionalAllocation) : Prop :=
+  a.provisionalSeats = a.baseSeats + a.surplusSeatsAwarded ∧
+  (a.recalculationRequired →
+    a.finalSeats = a.recalculatedFinalSeats) ∧
+  (¬ a.recalculationRequired →
+    a.finalSeats = a.provisionalSeats)
+
+structure Schedule6AnnexureARegionalRecalculation where
+  regionalVotes : Nat
+  forfeitingPartyVotes : Nat
+  seatsReserved : Nat
+  forfeitingPartyFinalSeats : Nat
+  amendedQuota : Nat
+
+def Schedule6AnnexureARegionalRecalculation.valid
+    (r : Schedule6AnnexureARegionalRecalculation) : Prop :=
+  r.forfeitingPartyVotes ≤ r.regionalVotes ∧
+  r.forfeitingPartyFinalSeats ≤ r.seatsReserved ∧
+  r.amendedQuota = schedule6AmendedRegionalVoteQuota
+    r.regionalVotes r.forfeitingPartyVotes
+    r.seatsReserved r.forfeitingPartyFinalSeats
 
 structure Schedule6AnnexureAQuota where
   totalVotes : Nat
