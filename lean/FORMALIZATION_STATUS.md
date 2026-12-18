@@ -70,6 +70,8 @@
 ## Amendment audit status (18 December 2026)
 
 - [x] First–Eleventh Amendment Acts: provision-level Gazette audits recorded in `AMENDMENT_REGISTER.md`, including the Seventh Amendment's staggered commencement and the floor-crossing amendments.
+- [x] First Amendment model impacts: Schedule 2 item 1 explicitly covers President and Acting President; the full oath commitments and administering judge are modelled; s 90(4)'s same-inter-election-period non-repetition rule is proved; Schedule 6 item 22(2)'s 6 December 1993 → 11 May 1994 amnesty-date correction is modelled.
+- [x] Bounded model cross-checks for s 159 continuity, s 178 alternates, deleted ss 155(6A)/157(4) non-carry-forward, Schedule 3 NCOP surplus allocation and s 221 FFC composition recorded with declarations and proof anchors.
 - [x] Twelfth Amendment Act of 2005: s 103 substitution, deletion of ss 155(6A) and 157(4)(b), Schedule 1A insertion, split commencement and delayed provincial-transfer rule recorded.
 - [x] Thirteenth Amendment Act 23 of 2007: Schedule 1A corrections for Eastern Cape and KwaZulu-Natal recorded.
 - [x] Fourteenth Amendment Act of 2008: ss 61, 62, 105 and 106, Schedule 3 and repeal of Schedule 6A recorded.
