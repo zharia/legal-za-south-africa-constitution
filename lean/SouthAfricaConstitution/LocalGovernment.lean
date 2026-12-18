@@ -540,7 +540,6 @@ def ResidualLocalGovernmentLegislation.authorisedPrescription
 theorem section164_provincial_residual_legislation_requires_framework
     (r : ResidualLocalGovernmentLegislation)
     (h : r.authorisedPrescription)
-    (hProvincial : r.prescribedByProvincialLegislation)
     (hNotNational : ¬ r.prescribedByNationalLegislation) :
     r.provincialLegislationWithinNationalFramework := by
   exact h.2.resolve_left hNotNational |>.2
