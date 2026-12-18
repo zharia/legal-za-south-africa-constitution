@@ -21,7 +21,7 @@ EXPECTED = {
 
 def main() -> None:
     with PATH.open(encoding="utf-8", newline="") as handle:
-        rows = list(csv.DictReader(handle, delimiter="\\t"))
+        rows = list(csv.DictReader(handle, delimiter="\t"))
     if len(rows) != 52:
         raise SystemExit(f"Schedule 1A register must contain 52 operative map references; found {len(rows)}")
     seen: set[tuple[str, int]] = set()
