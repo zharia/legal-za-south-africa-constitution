@@ -65,7 +65,7 @@ def main() -> None:
         raise SystemExit("Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 7, Chapter 8, Chapter 9, Chapter 10, Chapter 11, Chapter 12, Chapter 13 and Chapter 14 clause audits must contain 1579 unique numbered-clause source spans")
 
     with UNNUMBERED_REGISTER.open(encoding="utf-8", newline="") as handle:
-        unnumbered_rows = list(csv.DictReader(handle, delimiter="\\t"))
+        unnumbered_rows = list(csv.DictReader(handle, delimiter="\t"))
     unnumbered_by_span = {
         (row["source_file"], int(row["line_start"]), int(row["line_end"])): row
         for row in unnumbered_rows
