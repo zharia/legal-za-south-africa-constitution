@@ -224,6 +224,20 @@ def section25CompensationCircumstances : List CompensationCircumstance :=
   [ .currentUse, .historyOfAcquisitionAndUse, .marketValue
   , .directStateInvestmentAndSubsidy, .purposeOfExpropriation ]
 
+/-- Section 25(4): "property" is not confined to land, and public interest
+includes the constitutional commitment to land reform and equitable access
+to all South Africa's natural resources. -/
+structure Section25PropertyAndPublicInterestScope where
+  propertyIsNotLimitedToLand : Prop
+  publicInterestIncludesNationalCommitmentToLandReform : Prop
+  publicInterestIncludesReformForEquitableAccessToAllNaturalResources : Prop
+
+def Section25PropertyAndPublicInterestScope.complete
+    (s : Section25PropertyAndPublicInterestScope) : Prop :=
+  s.propertyIsNotLimitedToLand ∧
+  s.publicInterestIncludesNationalCommitmentToLandReform ∧
+  s.publicInterestIncludesReformForEquitableAccessToAllNaturalResources
+
 /-- Sections 25(5)–(9): land access, tenure security, restitution/redress and
 land-reform measures are kept distinct. -/
 structure LandReformObligation where
