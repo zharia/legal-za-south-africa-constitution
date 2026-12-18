@@ -246,13 +246,12 @@ Board must promote development/use or respect. -/
 inductive ProtectedLanguageClass where
   | allOfficialLanguages
   | khoiNamaAndSanLanguages
-  | signLanguage
   | languagesCommonlyUsedByCommunities
   | languagesUsedForReligiousPurposes
   deriving DecidableEq, Repr
 
 def section6BoardResponsibilities : List ProtectedLanguageClass :=
-  [ .allOfficialLanguages, .khoiNamaAndSanLanguages, .signLanguage
+  [ .allOfficialLanguages, .khoiNamaAndSanLanguages
   , .languagesCommonlyUsedByCommunities, .languagesUsedForReligiousPurposes
   ]
 
@@ -265,7 +264,6 @@ structure LanguageBoardMandate where
   establishedByNationalLegislation : Prop
   promotesDevelopmentAndUseOfOfficialLanguages : Prop
   promotesDevelopmentAndUseOfKhoiNamaAndSanLanguages : Prop
-  promotesDevelopmentAndUseOfSignLanguage : Prop
   promotesAndEnsuresRespectForCommunityLanguages : Prop
   promotesAndEnsuresRespectForReligiousLanguages : Prop
 
@@ -273,7 +271,6 @@ def LanguageBoardMandate.dischargeShown (m : LanguageBoardMandate) : Prop :=
   m.establishedByNationalLegislation ∧
   m.promotesDevelopmentAndUseOfOfficialLanguages ∧
   m.promotesDevelopmentAndUseOfKhoiNamaAndSanLanguages ∧
-  m.promotesDevelopmentAndUseOfSignLanguage ∧
   m.promotesAndEnsuresRespectForCommunityLanguages ∧
   m.promotesAndEnsuresRespectForReligiousLanguages
 
