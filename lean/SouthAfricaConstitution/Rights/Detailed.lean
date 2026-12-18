@@ -222,6 +222,13 @@ inductive EnvironmentalMeasure where
   | secureEcologicallySustainableDevelopmentAndResourceUse
   deriving DecidableEq, Repr
 
+def section24EnvironmentalMeasures : List EnvironmentalMeasure :=
+  [ .preventPollutionAndEcologicalDegradation, .promoteConservation
+  , .secureEcologicallySustainableDevelopmentAndResourceUse ]
+
+theorem section24_has_three_environmental_measures :
+    section24EnvironmentalMeasures.length = 3 := by rfl
+
 structure EnvironmentalRight where
   environmentNotHarmfulToHealthOrWellbeing : Prop
   environmentProtectedForPresentAndFutureGenerations : Prop
@@ -231,8 +238,7 @@ structure EnvironmentalRight where
 def EnvironmentalRight.guaranteed (r : EnvironmentalRight) : Prop :=
   r.environmentNotHarmfulToHealthOrWellbeing ∧
   r.environmentProtectedForPresentAndFutureGenerations ∧
-  (∀ m, m ∈ [EnvironmentalMeasure.preventPollutionAndEcologicalDegradation,
-    .promoteConservation, .secureEcologicallySustainableDevelopmentAndResourceUse] →
+  (∀ m, m ∈ section24EnvironmentalMeasures →
     m ∈ r.reasonableLegislativeAndOtherMeasures) ∧
   r.economicAndSocialDevelopmentJustifiablyPromoted
 
@@ -884,7 +890,8 @@ def PublicEducationLanguageRight.guaranteed
 
 /-- Section 29(3): independent educational institutions may be established
 at private expense, subject to the express non-discrimination, registration
-and standards requirements. -/
+and standards requirements. Section 29(4) preserves the possibility of state
+subsidies; it does not create an entitlement to receive a subsidy. -/
 structure IndependentEducationalInstitution where
   establishedAtOwnExpense : Prop
   doesNotDiscriminateOnRace : Prop
