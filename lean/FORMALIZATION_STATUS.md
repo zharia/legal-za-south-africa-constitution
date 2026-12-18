@@ -89,7 +89,7 @@
 - [x] **Chapter 14:** international agreements, customary international law, interpretation, self-determination, party funding, diligent performance, delegation, definitions, text precedence, transition and commencement. Added binding pre-commencement international agreements and the detailed commencement/repeal transition for provisions with staggered effective dates. Lean CI run `50269872012` and the final combined verification run `50269908331` passed.
 - [x] Section 235 remains represented as operative constitutional text in the model; the Department of Justice amendments page listed the Twenty-Fifth Amendment Bill (B37-2026), proposing repeal of section 235, as a Bill introduced 2 December 2026, not an enacted amendment.
 - [ ] Complete clause-by-clause audits for sections 42–243; current chapter modules are structural coverage, not exhaustive semantic transcriptions.
-- [x] Generate a navigational clause register from the pinned English source snapshot, with 243 section rows, 1,693 clause/text rows and explicit entries for six missing/defective source headings. CI validates source-line bounds and mapping integrity; all semantic assessments remain UNASSESSED.
+- [x] Generate a navigational clause register from the pinned English source snapshot, with 243 section rows, 1,693 clause/text rows and explicit entries for six missing/defective source headings. CI validates source-line bounds and mapping integrity; all semantic assessments remain UNASSESSED. The register correctly maps section 26 Housing (three clause records) separately from the misnumbered section 36 limitation heading (seven clause records).
 - [ ] Formalise all institutional powers, exceptions, procedures, review mechanisms and temporal conditions in full.
 
 ### Schedules
