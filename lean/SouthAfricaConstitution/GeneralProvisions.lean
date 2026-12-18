@@ -119,6 +119,15 @@ def InternationalLawInterpretation.compliant
     i.alternativeInterpretationInconsistentWithInternationalLaw) →
     i.courtPrefersConsistentInterpretation
 
+/-- Section 233 does not impose its interpretive preference duty outside
+interpretation of legislation. -/
+theorem section233_no_preference_duty_outside_legislation_interpretation
+    (i : InternationalLawInterpretation)
+    (hNotInterpreting : ¬ i.interpretingLegislation) :
+    i.compliant := by
+  intro hTrigger
+  exact False.elim (hNotInterpreting hTrigger.1)
+
 /-- Section 235: recognition of community self-determination is not an
 automatic territorial-autonomy entitlement. Any recognised form must remain
 within the national self-determination framework and be determined by
@@ -187,6 +196,13 @@ def OrganOfStateClassification.isOrganOfState
     (o.exercisesConstitutionalOrProvincialConstitutionalFunction ∨
      o.exercisesPublicPowerOrFunctionUnderLegislation) ∧
     ¬ o.isCourtOrJudicialOfficer))
+
+theorem section239_context_exception_excludes_organ_definition
+    (o : OrganOfStateClassification)
+    (hContext : o.contextIndicatesOtherwise) :
+    ¬ o.isOrganOfState := by
+  intro hOrgan
+  exact hContext hOrgan.1
 
 structure ConstitutionalTextConflict where
   differentTextsInconsistent : Prop
@@ -292,5 +308,19 @@ def LegislationClassification.provincialLegislation
   ¬ l.contextIndicatesOtherwise ∧
     (l.subordinateLegislationMadeUnderProvincialAct ∨
      l.preCommencementLawAdministeredByProvincialGovernment)
+
+theorem section239_context_exception_excludes_national_legislation_definition
+    (l : LegislationClassification)
+    (hContext : l.contextIndicatesOtherwise) :
+    ¬ l.nationalLegislation := by
+  intro hNational
+  exact hContext hNational.1
+
+theorem section239_context_exception_excludes_provincial_legislation_definition
+    (l : LegislationClassification)
+    (hContext : l.contextIndicatesOtherwise) :
+    ¬ l.provincialLegislation := by
+  intro hProvincial
+  exact hContext hProvincial.1
 
 end SouthAfricaConstitution.GeneralProvisions
