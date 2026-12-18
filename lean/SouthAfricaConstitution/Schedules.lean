@@ -787,7 +787,7 @@ theorem schedule6_initial_ncop_delegation_table_has_nine_provinces :
     schedule6InitialNCOPDelegationTable.length = 9 := by rfl
 
 theorem schedule6_initial_ncop_delegation_table_preserves_six_plus_four :
-    schedule6InitialNCOPDelegationTableValid := by decide
+    schedule6InitialNCOPDelegationTableValid := by rfl
 
 /-- Item 9: the previous national executive continued, subject to the
 temporary Annexure B reading of specified sections until 30 April 1999. -/
