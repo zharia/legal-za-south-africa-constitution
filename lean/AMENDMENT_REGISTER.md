@@ -42,12 +42,9 @@ is treated here as an enacted amendment.
 | Twenty-Fourth Amendment Bill | B13-2026 | Proposed sections 47(1)(f), 106(1)(f) and 158(1)(c): disqualify former judges removed for gross misconduct and Chapter 9 appointees removed for misconduct; Parliament tracker shows “Sent for Assent”, but Justice still lists a Bill, not an enacted Act |
 | Twenty-Fifth Amendment Bill | B37-2026 | Private Member Bill introduced 2 December 2026 proposing repeal of section 235 |
 
-The proposals above are recorded against the Justice amendments page's 3 December
-2026 status and the Parliament tracker for B13-2026 (which shows “Sent for
-Assent”). The official B13-2026 text and memorandum identify sections 47, 106 and 158 and the proposed former-judge/Chapter 9 removal disqualification. A Bill is not treated as an operative constitutional amendment until
-enactment and commencement are verified in the Gazette. Their subsequent
-parliamentary progress must be checked before any later current-law baseline
-is frozen.
+**Status recheck: 18 December 2026.** The Department of Justice amendments page still identifies B13-2026 and B37-2026 as Bills, and states that its consolidated amendment listing is text as at 3 December 2026. Parliament's B13-2026 tracker continues to display the stage “Sent for Assent”. The Justice Acts index lists the Eighteenth Amendment as commenced on 26 March 2026 and does not list a later constitutional amendment Act. The official invitation-to-comment page separately lists B37-2026 as introduced on 2 December 2026. No Gazette enactment/commencement instrument for B13-2026 or B37-2026 was identified in this recheck. Accordingly, neither proposal is applied as operative law in the Lean model. This is a dated source-status snapshot, not a guarantee against later publication; recheck the Gazette and official indexes before freezing any subsequent current-law baseline.
+
+The official B13-2026 text and memorandum identify sections 47, 106 and 158 and the proposed former-judge/Chapter 9 removal disqualification. A Bill is not treated as an operative constitutional amendment until enactment and commencement are verified in the Gazette.
 
 ## Mandatory instrument-level audit for every row
 
