@@ -482,6 +482,11 @@ structure TransitionalLegislationAssignment where
   proclamationCopySubmittedToNationalAssembly : Prop
   proclamationCopySubmittedToNCOP : Prop
   daysUntilSubmission : Nat
+  mayAmendOrAdaptInterpretationOrApplication : Prop
+  mayPartiallyRepealAndReenactAssignedProvisions : Prop
+  mayRegulateTransferOrSecondmentOfStaffAndAssetsAndLiabilities : Prop
+  referencesConformedToNewAdministeringAuthority : Prop
+  priorSection235_8AssignmentsTreatedAsItem14Assignments : Prop
   bothHousesDisapproved : Prop
   proclamationLapsed : Prop
   priorActsRemainValid : Prop
@@ -494,6 +499,11 @@ def TransitionalLegislationAssignment.compliant
     a.proclamationCopySubmittedToNationalAssembly ∧
     a.proclamationCopySubmittedToNCOP ∧
     a.daysUntilSubmission ≤ 10 ∧
+    a.mayAmendOrAdaptInterpretationOrApplication ∧
+    a.mayPartiallyRepealAndReenactAssignedProvisions ∧
+    a.mayRegulateTransferOrSecondmentOfStaffAndAssetsAndLiabilities ∧
+    a.referencesConformedToNewAdministeringAuthority ∧
+    a.priorSection235_8AssignmentsTreatedAsItem14Assignments ∧
     (a.bothHousesDisapproved →
       a.proclamationLapsed ∧ a.priorActsRemainValid ∧
       a.acquiredRightsAndIncurredDutiesPreserved)
@@ -555,11 +565,11 @@ structure TransitionalLegislativeDisqualification where
 
 def TransitionalLegislativeDisqualification.compliant
     (d : TransitionalLegislativeDisqualification) : Prop :=
-  (d.servingSentenceAtCommencement ∧ d.sentenceMonths > 12 ∧
-    d.withoutOptionOfFine ∧ ¬ d.convictionSetAsideOnAppeal ∧
-    ¬ d.sentenceReducedOnAppealToNonDisqualifyingTerm ∧
-    d.yearsSinceSentenceCompleted < 5) →
-      d.disqualificationApplies
+  d.disqualificationApplies ↔
+    (d.servingSentenceAtCommencement ∧ d.sentenceMonths > 12 ∧
+      d.withoutOptionOfFine ∧ ¬ d.convictionSetAsideOnAppeal ∧
+      ¬ d.sentenceReducedOnAppealToNonDisqualifyingTerm ∧
+      d.yearsSinceSentenceCompleted < 5)
 
 
 
