@@ -48,7 +48,7 @@ The official B13-2026 text and memorandum identify sections 47, 106 and 158 and 
 
 ## Completed instrument audit: Eighteenth Amendment Act 3 of 2023
 
-<badge>Instrument text audited; commencement date disputed</badge>
+**Status:** substantive instrument text audited; exact commencement date remains disputed.
 
 | Audit element | Finding |
 |---|---|
