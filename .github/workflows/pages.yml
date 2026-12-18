@@ -30,6 +30,15 @@ jobs:
         with:
           source: ./pages
           destination: ./_site
+      - name: Verify rendered Pages assets and menu script
+        run: |
+          test -s ./_site/assets/css/site.css
+          test -s ./_site/assets/js/site.js
+          test -s ./_site/assets/data/constitution-map.json
+          grep -F 'href="/south-africa-constitution/assets/css/site.css"' ./_site/index.html
+          grep -F 'src="/south-africa-constitution/assets/js/site.js"' ./_site/index.html
+          grep -F 'data-index-url="/south-africa-constitution/assets/data/constitution-map.json"' ./_site/index.html
+          if grep -q '{{' ./_site/assets/js/site.js; then echo 'Unrendered Liquid found in external JavaScript'; exit 1; fi
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
   deploy:
