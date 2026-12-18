@@ -68,6 +68,9 @@ def main() -> None:
     du_toit = by_citation.get("[2005] ZACC 9")
     if du_toit is None or du_toit["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "section25DoesNotRequireEveryListedFactorInEveryCase" not in du_toit["model_link"]:
         raise SystemExit("Du Toit section 25(3) relevance proposition must be linked to its bounded model")
+    mazibuko = by_citation.get("[2009] ZACC 28")
+    if mazibuko is None or mazibuko["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "MazibukoWaterPolicyAssessment.reasonable" not in mazibuko["model_link"] or "MazibukoJudicialReviewApproach.consistentWithJudgment" not in mazibuko["model_link"]:
+        raise SystemExit("Mazibuko section 27 reasonableness and judicial-role propositions must be linked to separate models")
     law_society = by_citation.get("[2018] ZACC 51")
     if law_society is None or law_society["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "section231_no_signature_undermining_existing_access_right" not in law_society["model_link"] or "Cameron and Froneman JJ" not in law_society["limitations"]:
         raise SystemExit("Law Society section 231(1) majority constraint must be linked and separate concurring reasons preserved")
@@ -90,7 +93,7 @@ def main() -> None:
     targeted = sum(row["integration_status"] == "TARGETED_PROPOSITION_MODELLED" for row in rows)
     lineage = sum(row["integration_status"] == "INTERPRETIVE_LINEAGE_MODELLED" for row in rows)
     initial = sum(row["integration_status"] == "INITIAL_REFERENCE_ONLY" for row in rows)
-    if (targeted, lineage, initial) != (10, 1, 1):
+    if (targeted, lineage, initial) != (11, 1, 0):
         raise SystemExit(f"Unexpected bounded case-law integration counts: {(targeted, lineage, initial)}")
     print(f"Validated {len(rows)} Constitutional Court authority records: {targeted} targeted propositions modelled, {lineage} remedial-lineage models, {initial} initial references; none is represented as fully integrated.")
 
