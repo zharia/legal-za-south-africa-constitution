@@ -79,6 +79,27 @@ def section85ExecutiveFunctions : List ExecutiveFunction :=
   , .coordinateDepartmentsAndAdministrations, .prepareAndInitiateLegislation
   , .otherConstitutionalOrStatutoryExecutiveFunction ]
 
+/-- Section 85(1)–(2): executive authority is vested in the President and
+exercised together with Cabinet through the enumerated functions. -/
+structure NationalExecutiveAuthority where
+  authorityVestedInPresident : Prop
+  exercisedWithOtherCabinetMembers : Prop
+  constitutionOrActProvidesOtherwiseForLegislationImplementation : Prop
+  nationalLegislationImplementation : Prop
+  policyDevelopmentAndImplementation : Prop
+  departmentalCoordination : Prop
+  preparationAndInitiationOfLegislation : Prop
+  otherConstitutionalOrStatutoryExecutiveFunction : Prop
+
+def NationalExecutiveAuthority.valid
+    (a : NationalExecutiveAuthority) : Prop :=
+  a.authorityVestedInPresident ∧ a.exercisedWithOtherCabinetMembers ∧
+  (a.constitutionOrActProvidesOtherwiseForLegislationImplementation ∨
+    a.nationalLegislationImplementation) ∧
+  a.policyDevelopmentAndImplementation ∧ a.departmentalCoordination ∧
+  a.preparationAndInitiationOfLegislation ∧
+  a.otherConstitutionalOrStatutoryExecutiveFunction
+
 /-- Section 86: the National Assembly elects the President from among its
 members; a vacancy election is held within 30 days. -/
 structure PresidentialElection where
@@ -196,35 +217,45 @@ structure CabinetComposition where
   deputyPresidentAppointed : Prop
   ministersAppointed : Prop
   deputyPresidentSelectedFromAssembly : Prop
+  ministersSelectedFromAssembly : Nat
   ministersFromOutsideAssembly : Nat
   leaderOfGovernmentBusinessAppointed : Prop
+  presidentMayDismissDeputyPresidentOrMinister : Prop
+  deputyPresidentAssistsPresidentInGovernmentFunctions : Prop
 
 def CabinetComposition.valid (c : CabinetComposition) : Prop :=
   c.presidentHeadsCabinet ∧ c.deputyPresidentAppointed ∧
   c.ministersAppointed ∧ c.deputyPresidentSelectedFromAssembly ∧
   c.ministersFromOutsideAssembly ≤ 2 ∧
-  c.leaderOfGovernmentBusinessAppointed
+  c.leaderOfGovernmentBusinessAppointed ∧
+  c.presidentMayDismissDeputyPresidentOrMinister ∧
+  c.deputyPresidentAssistsPresidentInGovernmentFunctions
 
 /-- Section 92: collective and individual accountability and reporting. -/
 structure CabinetAccountability where
   collectivelyAccountableToParliament : Prop
   individuallyAccountableToParliament : Prop
+  powersAndFunctionsAssignedByPresident : Prop
   actsInAccordanceWithConstitution : Prop
   fullAndRegularReportsToParliament : Prop
 
 def CabinetAccountability.compliant (a : CabinetAccountability) : Prop :=
   a.collectivelyAccountableToParliament ∧
   a.individuallyAccountableToParliament ∧
+  a.powersAndFunctionsAssignedByPresident ∧
   a.actsInAccordanceWithConstitution ∧ a.fullAndRegularReportsToParliament
 
 /-- Section 93: no more than two Deputy Ministers may be appointed from
 outside the National Assembly. -/
 structure DeputyMinisterAppointments where
+  appointedFromAssembly : Nat
   appointedFromOutsideAssembly : Nat
-  accountableToParliament : Prop
+  mayBeDismissedByPresident : Prop
+  accountableToParliamentWhenAppointedFromOutside : Prop
 
 def DeputyMinisterAppointments.valid (d : DeputyMinisterAppointments) : Prop :=
-  d.appointedFromOutsideAssembly ≤ 2 ∧ d.accountableToParliament
+  d.appointedFromOutsideAssembly ≤ 2 ∧ d.mayBeDismissedByPresident ∧
+  d.accountableToParliamentWhenAppointedFromOutside
 
 /-- Section 96: Cabinet members and Deputy Ministers are subject to the
 statutory ethics code and the express conflict/enrichment prohibitions. -/
