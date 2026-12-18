@@ -51,6 +51,7 @@ CHAIN_ANCHORS = {
         "ncop_party_delegate_formula_zero_if_no_party_seats",
         "schedule1_flag_valid_requires_rectangularity",
         "schedule1_flag_valid_requires_hoist_corner_y_start",
+        "first_amendment_deemed_effective_before_gazette_publication",
         "first_amendment_schedule6_amnesty_cutoff_reads_11_may_1994",
     ],
     "SouthAfricaConstitution/Rights.lean": [
