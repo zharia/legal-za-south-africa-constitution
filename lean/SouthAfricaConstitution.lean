@@ -207,7 +207,7 @@ def GovernmentLanguageSelection.compliant
   s.regionalCircumstancesConsidered ∧ s.populationNeedsAndPreferencesBalanced ∧
   s.officialLanguagesUsed.length ≥ 2
 
-/-- Section 6(3)(a): municipalities must take resident language usage and
+/-- Section 6(3)(b): municipalities must take resident language usage and
 preferences into account. -/
 structure MunicipalLanguagePolicy where
   residentLanguageUsageConsidered : Prop
@@ -233,17 +233,35 @@ Board must promote development/use or respect. -/
 inductive ProtectedLanguageClass where
   | allOfficialLanguages
   | khoiNamaAndSanLanguages
-  | signLanguages
+  | signLanguage
   | languagesCommonlyUsedByCommunities
   | languagesUsedForReligiousPurposes
   deriving DecidableEq, Repr
 
 def section6BoardResponsibilities : List ProtectedLanguageClass :=
-  [ .allOfficialLanguages, .khoiNamaAndSanLanguages, .signLanguages
+  [ .allOfficialLanguages, .khoiNamaAndSanLanguages, .signLanguage
   , .languagesCommonlyUsedByCommunities, .languagesUsedForReligiousPurposes
   ]
 
 theorem section6_has_five_board_language_classes :
     section6BoardResponsibilities.length = 5 := by rfl
+
+/-- The Pan South African Language Board's establishment and two distinct
+statutory mandates under section 6(5). -/
+structure LanguageBoardMandate where
+  establishedByNationalLegislation : Prop
+  promotesDevelopmentAndUseOfOfficialLanguages : Prop
+  promotesDevelopmentAndUseOfKhoiNamaAndSanLanguages : Prop
+  promotesDevelopmentAndUseOfSignLanguage : Prop
+  promotesAndEnsuresRespectForCommunityLanguages : Prop
+  promotesAndEnsuresRespectForReligiousLanguages : Prop
+
+def LanguageBoardMandate.dischargeShown (m : LanguageBoardMandate) : Prop :=
+  m.establishedByNationalLegislation ∧
+  m.promotesDevelopmentAndUseOfOfficialLanguages ∧
+  m.promotesDevelopmentAndUseOfKhoiNamaAndSanLanguages ∧
+  m.promotesDevelopmentAndUseOfSignLanguage ∧
+  m.promotesAndEnsuresRespectForCommunityLanguages ∧
+  m.promotesAndEnsuresRespectForReligiousLanguages
 
 end SouthAfricaConstitution
