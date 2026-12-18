@@ -257,3 +257,23 @@ The following remain open:
 ## 4. Reproduction
 
 Run python3 scripts/check-theorem-dependencies.py from lean/. CI checks the module import boundary and the selected theorem-chain anchors in this document. The check is deliberately described as a source-level map, not a full theorem dependency graph.
+
+
+## Section 8(2): contextual horizontal application
+
+The section 8(2) refinement in `Rights.lean` separates the contextual
+applicability determination from the consequence for a private duty-bearer:
+
+- `HorizontalDutyAssessment.compliant` requires consideration of both the
+  nature of the right and the nature of the duty, and constrains any duty
+  imposed to the identified extent of applicability.
+- `section8_two_private_duty_confined_to_applicable_extent` extracts that
+  bound from a compliant assessment.
+- `section8_two_no_private_duty_outside_applicable_extent` proves the
+  negative consequence where the right is not applicable to the identified
+  extent.
+
+This is a formal constraint on the shape of a section 8(2) conclusion. It
+does not decide the evaluative question of applicability, and does not
+collapse the distinct section 8(3) common-law development or section 8(4)
+juristic-person entitlement inquiries into the same test.
