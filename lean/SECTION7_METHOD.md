@@ -1,0 +1,116 @@
+# Section 7(2) duty-assessment method
+
+## Purpose and limits
+
+`SECTION7_DUTY_MATRIX.tsv` is a structured assessment work queue. It enumerates
+27 principal Bill of Rights guarantees against the four verbs in section 7(2):
+respect, protect, promote and fulfil. The resulting 108 cells are an analytical
+cross-product, **not a legal conclusion that every duty is independently
+applicable to every right in every circumstance**.
+
+The starting point is always the text, scope, bearer, qualifications and
+context of the particular right. The nature and extent of the state's section
+7(2) obligations depend on the implicated right and the circumstances. A
+cell may ultimately be marked `NOT_APPLICABLE`, but only with a reasoned
+legal basis; absence of an assessment is never a finding of inapplicability.
+
+## Doctrinal orientation
+
+The Constitutional Court has held that section 7(2) imposes both positive and
+negative duties. In `Sonke Gender Justice NPC v President of the Republic of
+South Africa` [2020] ZACC 26, paras 40–41, the Court describes:
+
+- **Respect:** the negative duty on the state not to perform an act that
+  infringes a Bill of Rights guarantee.
+- **Protect:** the positive duty to provide appropriate protection through
+  laws and structures, including preventing interference with rights by
+  others.
+- **Fulfil:** in appropriate circumstances, positive measures assisting
+  individuals and communities to gain access to and enjoy the full
+  realisation of the relevant rights.
+- **Promote:** measures such as awareness-raising and education concerning
+  rights.
+
+The judgment explains that the starting point for determining the nature and
+extent of section 7(2) obligations is the implicated right itself. The duty
+must therefore not be reduced to a generic checklist detached from the
+guarantee.
+
+Socio-economic rights require additional, right-specific analysis. In
+`Government of the Republic of South Africa v Grootboom` [2000] ZACC 19 and
+`Minister of Health v Treatment Action Campaign (No 2)` [2002] ZACC 15,
+the Court considered the reasonableness of state measures, progressive
+realisation, available resources where the constitutional text makes them
+relevant, and the needs of people in urgent circumstances. These standards
+must not be indiscriminately imported into rights whose text does not contain
+the same qualifications.
+
+`Mazibuko v City of Johannesburg` [2009] ZACC 28 further cautions against
+courts substituting their preferred policy for the constitutional standard
+and explains the role of reasonable legislative and other measures in
+socio-economic rights adjudication.
+
+## Register fields
+
+| Field | Meaning |
+|---|---|
+| `section`, `right`, `state_duty` | Stable key for the guarantee/duty pair. |
+| `applicability_status` | `UNASSESSED`, `APPLICABLE` or `NOT_APPLICABLE`. |
+| `discharge_status` | `UNASSESSED`, `DISCHARGED`, `NOT_DISCHARGED` or `NOT_APPLICABLE`. |
+| `legal_authority` | Constitutional provisions and, when assessed, binding authority with pinpoint references. |
+| `factual_evidence` | Evidence relevant to the identified state conduct, omission or protective framework. |
+| `reasoning` | The link between the right, duty, legal test, evidence and conclusion. |
+| `review_status` | Source, legal or independent review stage. |
+| `reviewer`, `review_date` | Accountability and audit trail for a completed review. |
+| `notes` | Scope limits, unresolved questions and other caveats. |
+
+## Assessment discipline
+
+1. Identify the exact constitutional guarantee, its bearer, content, internal
+   qualifications and any express positive duties in its text.
+2. Identify the relevant state actor and conduct or omission. Distinguish
+   direct state interference from a failure to protect against private
+   interference, and from a failure to take positive measures.
+3. Determine whether the particular duty is engaged. Do not assume all four
+   duty categories are separately engaged merely because they are present in
+   the matrix.
+4. Select the applicable doctrinal standard from the right's text and binding
+   authority. Resource availability, progressive realisation, reasonableness,
+   urgency and minimum-core arguments must be treated only where the relevant
+   constitutional text and precedent support them.
+5. Record evidence and reasoning separately. A source citation alone is not
+   factual evidence; a factual assertion alone is not legal reasoning.
+6. Do not mark a duty discharged or breached without a defined factual
+   record. A source-only review cannot establish compliance in the Republic.
+7. Record contrary authority and uncertainty. Escalate contested or
+   open-textured interpretations for independent South African legal review.
+
+## Binding authorities to integrate
+
+- `Sonke Gender Justice NPC v President of the Republic of South Africa and
+  Others` [2020] ZACC 26, paras 40–41 (nature of the four section 7(2)
+  duties; positive and negative character; right-specific starting point).
+  <https://www.saflii.org/za/cases/ZACC/2020/26.html>
+- `Government of the Republic of South Africa and Others v Grootboom and
+  Others` [2000] ZACC 19 (reasonableness and progressive realisation in the
+  section 26 context).
+  <https://collections.concourt.org.za/items/51047f51-7980-4932-8c51-05e62379ee90>
+- `Minister of Health and Others v Treatment Action Campaign and Others
+  (No 2)` [2002] ZACC 15, especially paras 32–37 and 99–100 (reasonable
+  measures, socio-economic rights, and the state's constitutional duties).
+  <https://www.saflii.org/za/cases/ZACC/2002/15.html>
+- `Mazibuko and Others v City of Johannesburg and Others` [2009] ZACC 28,
+  especially paras 61–66 (reasonableness review and institutional role).
+  <https://www.saflii.org/za/cases/ZACC/2009/28.html>
+
+This is an initial doctrinal index, not an exhaustive case-law corpus or a
+substitute for reading the full judgments and later treatment. Each
+right-specific assessment still needs its own verified pinpoint authorities.
+
+## Current status
+
+All 108 cells have constitutional source pointers to section 7(2) and the
+corresponding Bill of Rights section. All remain `UNASSESSED`: no factual
+compliance conclusion has been made. The CI validator enforces complete
+unique coverage, valid status values, constitutional source pointers and
+minimum evidentiary requirements for any row later marked reviewed.
