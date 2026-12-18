@@ -505,7 +505,16 @@ inductive NationalLegislationPrecedenceGround where
 structure LegislativeConflict where
   nationalLegislationAppliesUniformly : Prop
   ground : NationalLegislationPrecedenceGround
-  groundApplies : Prop
+  provincialIndividualRegulationIneffective : Prop
+  nationalUniformityRequiresNormsFrameworksOrPolicies : Prop
+  nationalSecurityMaintained : Prop
+  economicUnityMaintained : Prop
+  commonMarketMobilityProtected : Prop
+  crossBoundaryEconomicActivityPromoted : Prop
+  equalOpportunityOrGovernmentServiceAccessPromoted : Prop
+  environmentalProtectionRequired : Prop
+  preventsUnreasonablePrejudiceToEconomicHealthOrSecurityInterests : Prop
+  preventsImpedimentToNationalEconomicPolicy : Prop
   ncopDecisionReached : Prop
   ncopApprovalObtained : Prop
   ncopDecisionRejected : Prop
@@ -514,6 +523,24 @@ structure LegislativeConflict where
   lawMadeUnderActOfParliamentOrProvincialAct : Prop
   courtMustResolveNecessityDispute : Prop
   courtGivesDueRegardToNCOPDecision : Prop
+
+def LegislativeConflict.groundApplies
+    (c : LegislativeConflict) : Prop :=
+  match c.ground with
+  | .provincialIndividualRegulationIneffective =>
+      c.provincialIndividualRegulationIneffective
+  | .nationalUniformityAndNormsFrameworksOrPoliciesRequired =>
+      c.nationalUniformityRequiresNormsFrameworksOrPolicies
+  | .nationalSecurity => c.nationalSecurityMaintained
+  | .economicUnity => c.economicUnityMaintained
+  | .commonMarketMobility => c.commonMarketMobilityProtected
+  | .crossBoundaryEconomicActivity => c.crossBoundaryEconomicActivityPromoted
+  | .equalOpportunityOrAccessToGovernmentServices =>
+      c.equalOpportunityOrGovernmentServiceAccessPromoted
+  | .environmentalProtection => c.environmentalProtectionRequired
+  | .unreasonableProvincialPrejudiceToOtherProvinceOrCountry =>
+      c.preventsUnreasonablePrejudiceToEconomicHealthOrSecurityInterests
+  | .impedesNationalEconomicPolicy => c.preventsImpedimentToNationalEconomicPolicy
 
 def LegislativeConflict.ncopApprovalCondition
     (c : LegislativeConflict) : Prop :=
