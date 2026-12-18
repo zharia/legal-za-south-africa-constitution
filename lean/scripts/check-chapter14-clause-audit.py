@@ -10,7 +10,7 @@ AUDIT = ROOT / "CHAPTER14_CLAUSE_AUDIT.tsv"
 COVERAGE = ROOT / "CLAUSE_COVERAGE.tsv"
 SOURCE = ROOT.parent / "en" / "14.md"
 LEAN = ROOT / "SouthAfricaConstitution" / "GeneralProvisions.lean"
-EXPECTED_COUNTS = {"MODELLED": 32, "PARTIAL": 2, "UNMODELLED": 0}
+EXPECTED_COUNTS = {"MODELLED": 34, "PARTIAL": 0, "UNMODELLED": 0}
 FIELDS = {
     "section", "clause_path", "source_file", "source_line_start",
     "source_line_end", "coverage_class", "lean_declarations",
@@ -89,7 +89,7 @@ def main() -> None:
         fail("audit does not cover the exact indexed Chapter 14 clause set")
     if counts != EXPECTED_COUNTS:
         fail(f"coverage counts differ from the reviewed baseline: {counts}")
-    print("Validated all 34 Chapter 14 clauses: 32 modelled, 2 partial, 0 unmodelled; historical-source-only.")
+    print("Validated all 34 Chapter 14 clauses: 34 modelled, 0 partial, 0 unmodelled; historical-source-only.")
 
 
 if __name__ == "__main__":
