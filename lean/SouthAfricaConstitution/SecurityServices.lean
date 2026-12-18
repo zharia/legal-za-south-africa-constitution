@@ -39,6 +39,7 @@ theorem section199_has_three_security_service_classes :
 structure SecurityServiceConduct where
   structuredAndRegulatedByNationalLegislation : Prop
   actsInAccordanceWithConstitutionAndLawIncludingInternationalLaw : Prop
+  compliesWithCustomaryInternationalLawAndBindingAgreements : Prop
   teachesAndRequiresMembersToActInAccordanceWithConstitutionAndLaw : Prop
   otherArmedOrganisationsEstablishedOnlyByNationalLegislation : Prop
   membersDoNotObeyManifestlyIllegalOrders : Prop
@@ -51,6 +52,7 @@ def SecurityServiceConduct.compliant
     (s : SecurityServiceConduct) : Prop :=
   s.structuredAndRegulatedByNationalLegislation ∧
   s.actsInAccordanceWithConstitutionAndLawIncludingInternationalLaw ∧
+  s.compliesWithCustomaryInternationalLawAndBindingAgreements ∧
   s.teachesAndRequiresMembersToActInAccordanceWithConstitutionAndLaw ∧
   s.otherArmedOrganisationsEstablishedOnlyByNationalLegislation ∧
   s.membersDoNotObeyManifestlyIllegalOrders ∧
@@ -71,7 +73,6 @@ structure DefenceDeployment where
   authorisedByPresident : Prop
   purpose : DefenceDeploymentPurpose
   parliamentInformedPromptlyAndInAppropriateDetail : Prop
-  parliamentSitsDuringFirstSevenDays : Prop
   reasonsForDeploymentReported : Prop
   placesOfDeploymentReported : Prop
   numberOfPeopleInvolvedReported : Prop
@@ -81,7 +82,7 @@ structure DefenceDeployment where
 
 def DefenceDeployment.valid (d : DefenceDeployment) : Prop :=
   d.authorisedByPresident ∧
-  (d.parliamentSitsDuringFirstSevenDays →
+  (¬ d.parliamentNotSittingFirstSevenDays →
     d.parliamentInformedPromptlyAndInAppropriateDetail) ∧
   d.reasonsForDeploymentReported ∧ d.placesOfDeploymentReported ∧
   d.numberOfPeopleInvolvedReported ∧ d.expectedDeploymentPeriodReported ∧
@@ -232,6 +233,7 @@ structure PoliceCommissionerAppointment where
   provincialCommissionerAppointedByNationalCommissionerWithProvincialExecutiveConcurrence : Prop
   ministerMediatesIfNationalCommissionerAndProvinceCannotAgree : Prop
   provincialCommissionerResponsibleForProvincialPolicing : Prop
+  provincialCommissionerSubjectToNationalCommissionerControl : Prop
   annualProvincialReportToLegislature : Prop
   reportCopySentToNationalCommissioner : Prop
   provincialExecutiveMayInitiateRemovalTransferOrDisciplineOnLossOfConfidence : Prop
@@ -244,6 +246,7 @@ def PoliceCommissionerAppointment.compliant
   a.provincialCommissionerAppointedByNationalCommissionerWithProvincialExecutiveConcurrence ∧
   a.ministerMediatesIfNationalCommissionerAndProvinceCannotAgree ∧
   a.provincialCommissionerResponsibleForProvincialPolicing ∧
+  a.provincialCommissionerSubjectToNationalCommissionerControl ∧
   a.annualProvincialReportToLegislature ∧
   a.reportCopySentToNationalCommissioner
 
