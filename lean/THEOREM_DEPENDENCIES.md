@@ -134,7 +134,7 @@ The section 164 theorem prevents the provincial route from being used outside th
   - municipal_current_expenditure_loan_is_bridging_only
   - municipal_future_council_commitment_is_limited_to_loan_security
 
-The two constitutional provisions remain separate in the model and in the supplementary suffix-bearing source index.
+The two constitutional provisions remain separate in the model and in the canonical clause register: section 230A has its own provision_ref and clause paths 1, 1.1, 1.2 and 2, while section 230 retains paths 1 and 2.
 
 ## 3. Trust and interpretation boundary
 
