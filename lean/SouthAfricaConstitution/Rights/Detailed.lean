@@ -111,7 +111,7 @@ inductive LabourRight where
   | organisationOrganise
   | organisationFormAndJoinFederation
   | unionEmployerAndEmployerCollectiveBargaining
-  | deriving DecidableEq, Repr
+  deriving DecidableEq, Repr
 
 def section23LabourRights : List LabourRight :=
   [ .everyoneFairLabourPractices, .workerFormAndJoinTradeUnion
@@ -134,10 +134,10 @@ def LabourRightsLimitation.permitted (l : LabourRightsLimitation) : Prop :=
 /-- Section 24: the environmental right has a personal limb and a
 present-and-future-generations protection limb. -/
 inductive EnvironmentalMeasure where
-  preventPollutionAndEcologicalDegradation
-  promoteConservation
-  secureEcologicallySustainableDevelopmentAndResourceUse
-  deriving DecidableEq, Repr
+  | preventPollutionAndEcologicalDegradation
+  | promoteConservation
+  | secureEcologicallySustainableDevelopmentAndResourceUse
+  | deriving DecidableEq, Repr
 
 structure EnvironmentalRight where
   environmentNotHarmfulToHealthOrWellbeing : Prop
@@ -251,6 +251,9 @@ def SocialRightsGuarantee.complete (r : SocialRightsGuarantee) : Prop :=
   (∀ right, right ∈ [SocialRight.accessToHealthCareIncludingReproductiveCare,
     .sufficientFood, .sufficientWater, .socialSecurity] →
     right ∈ r.accessRights) ∧
+  (r.unableToSupportSelfAndDependants →
+    SocialRight.appropriateSocialAssistanceWhenUnableToSupportSelfAndDependants ∈
+      r.accessRights) ∧
   (r.unableToSupportSelfAndDependants → r.appropriateSocialAssistanceProvided) ∧
   r.reasonableMeasuresWithinAvailableResources ∧
   r.progressiveRealisation ∧ r.emergencyMedicalTreatmentNotRefused
@@ -412,6 +415,18 @@ def section35FairTrialRights : List FairTrialRight :=
   , .noCompelledSelfIncrimination, .trialInUnderstoodLanguageOrInterpretation
   , .noRetroactiveCriminalOffence, .noDoubleJeopardy
   , .leastSevereApplicablePunishment, .appealOrReviewByHigherCourt ]
+
+
+/-- Section 35(4): information required by section 35 must be communicated
+in a language the person understands. -/
+structure ProceduralInformationLanguage where
+  informationRequiredBySection35 : Prop
+  informationGivenInLanguagePersonUnderstands : Prop
+
+def ProceduralInformationLanguage.compliant
+    (i : ProceduralInformationLanguage) : Prop :=
+  i.informationRequiredBySection35 →
+  i.informationGivenInLanguagePersonUnderstands
 
 structure EvidenceExclusionRule where
   evidenceObtainedInViolationOfBillOfRights : Prop
