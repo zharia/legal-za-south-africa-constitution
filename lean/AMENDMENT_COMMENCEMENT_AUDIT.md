@@ -1,0 +1,48 @@
+# Constitutional amendment commencement audit
+
+**Scope:** commencement and high-level subject baseline for the First to Seventeenth Constitutional Amendment Acts. This is an instrument inventory and chronology, not yet a full provision-by-provision redline or a legal opinion on every transitional effect. All entries are historical-source-only pending comparison against the signed Act, proclamation and current consolidated text at provision level.
+
+## Verified chronology
+
+| Amendment | Act identifier | Commencement | Subject / principal effect | Commencement qualification |
+|---|---|---|---|---|
+| First (1997) | Act 35 of 1997 | 4 February 1997 | Acting President oath/affirmation and amnesty cut-off; later provisions also address municipal terms, JSC alternates, SAHRC naming, Public Service Commission and local-government transition. | The DOJ historical poster gives two separate First Amendment summaries; the later commencement is 7 October 1998. |
+| Second (1998) | Act 65 of 1998 | 7 October 1998 | Municipal council term and local-government transition provisions; JSC and public-service changes; the SAHRC name substitution. | The 2005 Citation of Constitutional Laws Act standardised the short title and amendment numbering. |
+| Third (1998) | Act 87 of 1998 | 30 October 1998 | Municipalities whose boundaries cross provincial boundaries. | Whole-Act date recorded in DOJ historical chronology. |
+| Fourth (1999) | Act 3 of 1999 | 19 March 1999 | Provincial election proclamation timing and allocation of undistributed NCOP delegates where competing slates are equal. | Whole-Act date recorded in DOJ historical chronology. |
+| Fifth (1999) | Act 2 of 1999 | 19 March 1999 | National Assembly election proclamation timing and Financial and Fiscal Commission chair/deputy-chair full-time status. | Whole-Act date recorded in DOJ historical chronology. |
+| Sixth (2001) | Act 34 of 2001 | 21 November 2001 | Judicial leadership titles and offices; Constitutional Court judge tenure; Deputy Ministers; municipal borrowing; related oaths, schedules and transitional provisions. | The Act was gazetted on 21 November 2001 and the consolidated Constitution records commencement on that date. |
+| Seventh (2001) | Act 61 of 2001 | 26 April 2002, except sections 4 and 7 on 1 December 2003 | Financial constitutional provisions, including public finance, intergovernmental fiscal relations and municipal financial arrangements. | Staggered commencement expressly recorded by DOJ; sections 4 and 7 must not be treated as operative on the earlier date. |
+| Eighth (2002) | Act 18 of 2002 | 20 June 2002 | Municipal floor-crossing, party mergers and subdivisions. | Whole-Act date recorded in DOJ historical chronology. |
+| Ninth (2002) | Act 21 of 2002 | 20 June 2002 | Allocation of delegates to the NCOP and related party-representation changes. | Whole-Act date recorded in DOJ historical chronology. |
+| Tenth (2003) | Act 2 of 2003 | 20 March 2003 | Floor-crossing provisions for members of the National Assembly and provincial legislatures. | Whole-Act date recorded in the consolidated Constitution and DOJ chronology. |
+| Eleventh (2003) | Act 3 of 2003 | 11 July 2003 | Renaming Northern Province as Limpopo and further financial arrangements, including responses to financial crises. | Whole-Act date recorded in DOJ historical chronology. |
+| Twelfth (2005) | Act number not stated in the Justice amendment index | 1 March 2006; section 103(3) took effect on publication, 23 December 2005 | Re-determination of provincial geographical areas; insertion of Schedule 1A; related municipal and provincial changes. | Two commencement points are explicit in the Act: section 103(3) on publication and the remainder on proclamation. |
+| Thirteenth (2007) | Act 23 of 2007 | 14 December 2007 | Corrects invalid provisions concerning the Eastern Cape / KwaZulu-Natal provincial boundary re-determination. | Assented to and gazetted on 14 December 2007; DOJ chronology records same-day commencement. |
+| Fourteenth (2008) | Act number not stated in the Justice amendment index | 17 April 2009 | NCOP provincial delegation composition and abolition of national/provincial legislative floor-crossing. | Commencement fixed by proclamation; DOJ chronology records 17 April 2009. |
+| Fifteenth (2008) | Act number not stated in the Justice amendment index | 17 April 2009 | Consequential floor-crossing repeal; municipal council vacancies and abolition of municipal floor-crossing. | Commencement fixed by proclamation; DOJ chronology records 17 April 2009. |
+| Sixteenth (2009) | Act number not stated in the Justice amendment index | 3 April 2009 | Re-determines Gauteng and North West provincial boundaries through Schedule 1A map references. | Commencement fixed by Proclamation R20 of 2009. |
+| Seventeenth (2012) | Act No. 72 of 2013 (Government Notice 72; short title refers to 2012) | 23 August 2013 | Judicial structure: Chief Justice, Constitutional Court as highest court in all matters, High Court structure and appellate jurisdiction. | Commencement fixed by Proclamation R35 of 2013. The Gazette notice number must not be mistaken for an Act number. |
+
+## Source hierarchy and limitations
+
+1. The signed Amendment Acts and commencement proclamations are the primary instruments. Where a commencement provision delegates the date to presidential proclamation, the proclamation controls.
+2. The Department of Justice's historical amendment poster supplies high-level subject descriptions and dates for most of the early Acts. The consolidated Constitution records the dated amendments through the Seventeenth Amendment.
+3. The Sixth Amendment date is corroborated by the official Act's Gazette date and the consolidated Constitution. The Seventh and Twelfth Amendments have staggered commencement and are explicitly recorded as such.
+4. The Citation of Constitutional Laws Act 5 of 2005 standardised the short titles of earlier instruments; pre-2005 titles and Act numbers must be cross-referenced rather than silently normalised.
+5. This chronology does not certify that every amended provision has been reconciled with the repository's pinned English text, the current official text, subsequent amending instruments, savings clauses, transitional rules or case law. That provision-level reconciliation remains an open audit task.
+
+## Primary sources
+
+- [Justice: Amendments to the Constitution](https://www.justice.gov.za/constitution/amendments.html)
+- [Justice: Constitutional amendment chronology poster (2016)](https://www.justice.gov.za/constitution/docs/20years-comms-toolkit/20yearsConstitution-Amendments_poster.pdf)
+- [Justice: Constitution consolidated text (2013)](https://www.justice.gov.za/legislation/constitution/SAConstitution-web-eng.pdf)
+- [Justice: Sixth Amendment Act, 2001](https://justice.gov.za/legislation/acts/const6th-2001gg.pdf)
+- [Justice: Twelfth Amendment Act, 2005](https://justice.gov.za/legislation/acts/const12th-2005gg.pdf)
+- [Justice: Thirteenth Amendment Act, 2007](https://justice.gov.za/legislation/acts/const13th-2007gg.pdf)
+- [Justice: Fourteenth Amendment Act, 2008](https://justice.gov.za/legislation/acts/const14th_2008gg.pdf)
+- [Justice: Fifteenth Amendment Act, 2008](https://justice.gov.za/legislation/acts/const15th_2008gg.pdf)
+- [Justice: Sixteenth Amendment Act, 2009](https://justice.gov.za/legislation/acts/const16th_2009gg.pdf)
+- [Justice: Seventeenth Amendment Act, 2012](https://www.justice.gov.za/legislation/acts/const17th_2013gg36128no72.pdf)
+- [Justice: Seventeenth Amendment commencement, Proclamation R35 of 2013](https://www.justice.gov.za/legislation/notices/2013/20130822-gg36774-nor35-const17th-commence.pdf)
+- [Justice: Citation of Constitutional Laws Act 5 of 2005](https://www.justice.gov.za/legislation/acts/2005-005.pdf)
