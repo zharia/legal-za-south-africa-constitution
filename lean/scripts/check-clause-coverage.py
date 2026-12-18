@@ -48,8 +48,8 @@ def main() -> None:
 
     if len(sections) != 243 or {int(row["section"]) for row in sections} != set(range(1, 244)):
         fail("register must contain exactly one section record for each section 1–243")
-    if len(clauses) != 1693:
-        fail(f"register must contain exactly 1,693 clause/text records; found {len(clauses)}")
+    if len(clauses) != 1698:
+        fail(f"register must contain exactly 1,698 clause/text records; found {len(clauses)}")
     if len(sections) + len(clauses) != len(rows):
         fail("unknown record_type encountered")
 
@@ -116,8 +116,8 @@ def main() -> None:
         (int(row["section"]), row["source_file"], row["source_line_start"], row["source_line_end"]): row
         for row in audit_rows
     }
-    if len(audit_rows) != 340 or len(audit_by_span) != 340:
-        fail("Chapter 1, Chapter 2, Chapter 3, Chapter 12 and Chapter 14 audits must contain 340 unique source spans")
+    if len(audit_rows) != 678 or len(audit_by_span) != 678:
+        fail("Chapter 1, Chapter 2, Chapter 3, Chapter 12 and Chapter 14 audits must contain 678 unique source spans")
 
     matched_audit: set[tuple[int, str, str, str]] = set()
     for row in clauses:
@@ -150,7 +150,7 @@ def main() -> None:
     print(
         f"Validated {len(sections)} section records and {len(clauses)} clause/text records; "
         f"{defective_headings} source-heading defects remain explicit. "
-        "Chapter 1: 27 partial; Chapter 2: 250 partial; Chapter 3: 22 partial; Chapter 12: 7 partial; Chapter 14: 34 modelled; remaining 1,353 clause/text records unassessed."
+        "Chapter 1: 27 partial; Chapter 2: 250 partial; Chapter 3: 22 partial; Chapter 12: 7 partial; Chapter 14: 34 modelled; remaining 1,020 clause/text records unassessed."
     )
 
 
