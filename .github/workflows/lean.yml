@@ -34,3 +34,7 @@ jobs:
         run: |
           lake update
           lake build
+          if grep -R -n -E '\\b(sorry|admit)\\b' --include='*.lean' .; then
+            echo 'Unproven placeholder found in Lean sources.'
+            exit 1
+          fi
