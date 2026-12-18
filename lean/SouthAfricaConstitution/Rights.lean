@@ -562,17 +562,6 @@ def EqualityLegislationDuty.dischargeShown
   d.nationalLegislationEnacted ∧
   d.legislationPreventsOrProhibitsUnfairDiscrimination
 
-/-- Section 9(5): listed-ground discrimination is presumed unfair unless
-fairness is established. -/
-structure ListedGroundDiscrimination where
-  ground : EqualityGround
-  discriminationOccurred : Prop
-  fairnessEstablished : Prop
-
-def ListedGroundDiscrimination.presumedUnfair
-    (d : ListedGroundDiscrimination) : Prop :=
-  d.discriminationOccurred ∧ ¬ d.fairnessEstablished
-
 /-- Section 10 protects inherent dignity and requires respect and protection. -/
 structure DignityGuarantee where
   inherentDignityRecognised : Prop
