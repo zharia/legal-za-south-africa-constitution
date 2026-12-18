@@ -37,7 +37,7 @@ def main() -> None:
             raise SystemExit(f"{row['record_id']} lacks a source span")
         if not row["audit_note"]:
             raise SystemExit(f"{row['record_id']} lacks an audit note")
-        if status == "SUBSTANTIVE_REVIEW_REQUIRED" and not row["model_reference"]:
+        if status in {"SUBSTANTIVE_REVIEW_REQUIRED", "MODEL_SCOPE_RECONCILED"} and not row["model_reference"]:
             raise SystemExit(f"{row['record_id']} has substantive text but no linked model declaration")
         if status == "HISTORICAL_SUPERSEDED" and row["record_id"] != "U054":
             raise SystemExit(f"Unexpected superseded record: {row['record_id']}")
