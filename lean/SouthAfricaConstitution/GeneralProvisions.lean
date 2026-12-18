@@ -26,16 +26,18 @@ structure InternationalAgreementStatus where
   selfExecutingProvision : Prop
   approvedByParliament : Prop
   consistentWithConstitutionAndActs : Prop
+  bindingWhenConstitutionTookEffect : Prop
 
 def InternationalAgreementStatus.bindsRepublic
     (a : InternationalAgreementStatus) : Prop :=
-  a.enteredByNationalExecutive ∧
-  (match a.kind with
-   | .ordinaryAgreement => a.approvedByNationalAssembly ∧ a.approvedByNCOP
-   | .technicalAdministrativeOrExecutive =>
-       a.tabledInBothHousesWithinReasonableTime
-   | .noRatificationOrAccessionRequired =>
-       a.tabledInBothHousesWithinReasonableTime)
+  a.bindingWhenConstitutionTookEffect ∨
+  (a.enteredByNationalExecutive ∧
+    (match a.kind with
+     | .ordinaryAgreement => a.approvedByNationalAssembly ∧ a.approvedByNCOP
+     | .technicalAdministrativeOrExecutive =>
+         a.tabledInBothHousesWithinReasonableTime
+     | .noRatificationOrAccessionRequired =>
+         a.tabledInBothHousesWithinReasonableTime))
 
 def InternationalAgreementStatus.provisionIsDomesticLaw
     (a : InternationalAgreementStatus) : Prop :=
@@ -146,18 +148,48 @@ def TransitionalAndRepealProvisions.compliant
   t.schedule6GovernsTransition ∧
   t.schedule7LawsRepealedSubjectToSection243AndSchedule6
 
+inductive FinancialCommencementSection where
+  | section213
+  | section214
+  | section215
+  | section216
+  | section218
+  | section226
+  | section227
+  | section228
+  | section229
+  | section230
+  deriving DecidableEq, Repr
+
+def financialCommencementSections : List FinancialCommencementSection :=
+  [ .section213, .section214, .section215, .section216, .section218
+  , .section226, .section227, .section228, .section229, .section230 ]
+
+theorem section243_five_commencement_covers_ten_financial_sections :
+    financialCommencementSections.length = 10 := by rfl
+
 structure ConstitutionalCommencement where
   presidentialProclamation : Prop
   commencementNoLaterThanFirstJuly1997 : Prop
+  presidentMaySetDifferentEarlierDatesForDifferentProvisions : Prop
   provisionSpecificCommencementDatesPermitted : Prop
+  provisionReferencesUseThatProvisionCommencementDate : Prop
+  corresponding1993ProvisionRepealedOnSameDate : Prop
   financialSectionsCommencedFirstJanuary1998 : Prop
+  financialLegislationMayBeEnactedBeforeCommencement : Prop
+  corresponding1993ProvisionsRemainUntilFinancialCommencement : Prop
 
 def ConstitutionalCommencement.compliant
     (c : ConstitutionalCommencement) : Prop :=
   c.presidentialProclamation ∧
   c.commencementNoLaterThanFirstJuly1997 ∧
+  c.presidentMaySetDifferentEarlierDatesForDifferentProvisions ∧
   c.provisionSpecificCommencementDatesPermitted ∧
-  c.financialSectionsCommencedFirstJanuary1998
+  c.provisionReferencesUseThatProvisionCommencementDate ∧
+  c.corresponding1993ProvisionRepealedOnSameDate ∧
+  c.financialSectionsCommencedFirstJanuary1998 ∧
+  c.financialLegislationMayBeEnactedBeforeCommencement ∧
+  c.corresponding1993ProvisionsRemainUntilFinancialCommencement
 
 /-- Section 234: Parliament may enact Charters of Rights consistent with
 the Constitution to amplify the culture of democracy and human rights. -/
