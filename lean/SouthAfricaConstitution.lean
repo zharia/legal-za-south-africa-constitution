@@ -10,6 +10,7 @@ import SouthAfricaConstitution.Judiciary
 import SouthAfricaConstitution.Chapter9
 import SouthAfricaConstitution.PublicAdministration
 import SouthAfricaConstitution.SecurityServices
+import SouthAfricaConstitution.TraditionalLeadership
 
 /-!
 # South African Constitution — formal model
