@@ -348,6 +348,10 @@ structure LanguageAndCultureRight where
   mayParticipateInCulturalLifeOfChoice : Prop
   exerciseConsistentWithBillOfRights : Prop
 
+def LanguageAndCultureRight.guaranteed (r : LanguageAndCultureRight) : Prop :=
+  r.mayUseLanguageOfChoice ∧ r.mayParticipateInCulturalLifeOfChoice ∧
+  r.exerciseConsistentWithBillOfRights
+
 structure CommunityCulturalRight where
   mayEnjoyCultureWithOtherMembers : Prop
   mayPractiseReligionWithOtherMembers : Prop
@@ -355,6 +359,14 @@ structure CommunityCulturalRight where
   mayFormJoinAndMaintainAssociations : Prop
   mayFormJoinAndMaintainOtherOrgansOfCivilSociety : Prop
   exerciseConsistentWithBillOfRights : Prop
+
+def CommunityCulturalRight.guaranteed (r : CommunityCulturalRight) : Prop :=
+  r.mayEnjoyCultureWithOtherMembers ∧
+  r.mayPractiseReligionWithOtherMembers ∧
+  r.mayUseLanguageWithOtherMembers ∧
+  r.mayFormJoinAndMaintainAssociations ∧
+  r.mayFormJoinAndMaintainOtherOrgansOfCivilSociety ∧
+  r.exerciseConsistentWithBillOfRights
 
 /-- Section 32 distinguishes information held by the state from information
 held by another person and required to exercise or protect a right. -/
