@@ -492,4 +492,29 @@ def ExecutiveMemberOath.valid (o : ExecutiveMemberOath) : Prop :=
   o.officeIsDeputyPresidentMinisterOrDeputyMinister ∧
   (o.beginsFunctions → o.prescribedOathTaken)
 
+
+/-- Section 102: a no-confidence motion requires a majority of all
+National Assembly members; the constitutional consequence depends on
+whether the motion targets the Cabinet excluding the President or the
+President personally. -/
+structure NationalExecutiveNoConfidence where
+  votesFor : Nat
+  totalNationalAssemblyMembers : Nat
+  motionTargetsPresident : Prop
+  motionTargetsCabinetExcludingPresident : Prop
+  presidentReconstitutesCabinet : Prop
+  presidentResigns : Prop
+  otherCabinetMembersResign : Prop
+  deputyMinistersResign : Prop
+
+def NationalExecutiveNoConfidence.valid
+    (m : NationalExecutiveNoConfidence) : Prop :=
+  m.votesFor * 2 > m.totalNationalAssemblyMembers ∧
+  (m.motionTargetsCabinetExcludingPresident →
+    m.presidentReconstitutesCabinet) ∧
+  (m.motionTargetsPresident →
+    m.presidentResigns ∧ m.otherCabinetMembersResign ∧
+    m.deputyMinistersResign) ∧
+  (m.motionTargetsPresident ∨ m.motionTargetsCabinetExcludingPresident)
+
 end SouthAfricaConstitution.Executive
