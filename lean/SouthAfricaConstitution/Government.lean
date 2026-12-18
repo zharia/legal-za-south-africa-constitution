@@ -108,9 +108,9 @@ preconditions have not been met. -/
 structure DisputeRemittal where
   dispute : IntergovernmentalDispute
   courtNotSatisfiedRequirementsMet : Prop
-  courtRefersDisputeBack : Prop
+  courtMayReferDisputeBack : Prop
 
 def DisputeRemittal.authorised (r : DisputeRemittal) : Prop :=
-  r.courtNotSatisfiedRequirementsMet → r.courtRefersDisputeBack
+  r.courtNotSatisfiedRequirementsMet → r.courtMayReferDisputeBack
 
 end SouthAfricaConstitution.Government
