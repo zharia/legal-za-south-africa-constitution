@@ -1,5 +1,7 @@
 # Formalisation status and audit checklist
 
+- [x] Prove exact section 1 founding-value catalogue structure (four groups, 3/2/2/7 entries, fourteen distinct elements) and amended section 6(1) language-list integrity (twelve unique official languages, including South African Sign Language). These are enumeration proofs, not complete jurisprudential or implementation models.
+
 - [x] Formalise the distinct section 7(2) discharge criteria for respect, protect, promote and fulfil; require evidence for an applicable duty to entail its own duty-specific criterion. This is a structural proof obligation, not a completed assessment of the 108 right/duty contexts or State compliance.
 
 - [x] Refine section 9(3)–(4) discrimination prohibitions: require both an actual discrimination event and unfairness; make the actor determine whether the constitutional prohibition is section 9(3) (State) or section 9(4) (any person); prove neither limb alone establishes a prohibition. Section 9(5)'s listed-ground fairness presumption remains a distinct typed assessment.
