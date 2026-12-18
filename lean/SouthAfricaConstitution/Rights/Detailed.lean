@@ -311,6 +311,10 @@ structure PropertyExpropriation where
   compensationAmountTimeAndMannerAgreedOrDecidedOrApprovedByCourt : Prop
   compensationJustAndEquitable : Prop
   equitableBalanceOfPublicAndAffectedInterests : Prop
+  /-- The relevant subset of the listed factors in this particular case.
+  The constitutional text requires all relevant circumstances to be taken
+  into account; it does not make every listed factor relevant in every case. -/
+  relevantListedCircumstances : List CompensationCircumstance
   circumstancesTakenIntoAccount : List CompensationCircumstance
   relevantCircumstancesConsidered : Prop
 
@@ -321,15 +325,15 @@ def PropertyExpropriation.permitted (p : PropertyExpropriation) : Prop :=
     p.compensationAmountTimeAndMannerAgreedOrDecidedOrApprovedByCourt ∧
     p.compensationJustAndEquitable ∧
     p.equitableBalanceOfPublicAndAffectedInterests ∧
-    (∀ circumstance, circumstance ∈ section25CompensationCircumstances →
+    (∀ circumstance, circumstance ∈ p.relevantListedCircumstances →
       circumstance ∈ p.circumstancesTakenIntoAccount) ∧
     p.relevantCircumstancesConsidered
 
-theorem expropriationConsidersEveryListedCompensationCircumstance
+theorem expropriationConsidersEveryRelevantListedCompensationCircumstance
     (p : PropertyExpropriation)
     (h : p.permitted)
     (hExpropriation : p.expropriationOccurs) :
-    ∀ circumstance, circumstance ∈ section25CompensationCircumstances →
+    ∀ circumstance, circumstance ∈ p.relevantListedCircumstances →
       circumstance ∈ p.circumstancesTakenIntoAccount := by
   rcases h hExpropriation with
     ⟨_, _, _, _, _, _, hCircumstances, _⟩
@@ -362,7 +366,7 @@ structure LandReformObligation where
   section36CompliantWhereDepartureOccurs : Prop
   /-- Section 25(9) is a distinct legislative duty; it is not a universal
   precondition to the operation of the section 25(5)–(8) obligations. -/
-  section25Subsection6LegislationEnacted : Prop
+  section25Subsection9LegislationEnacted : Prop
 
 def LandReformObligation.compliant (r : LandReformObligation) : Prop :=
   r.reasonableMeasuresWithinAvailableResourcesForCitizensToGainEquitableLandAccess ∧
