@@ -789,6 +789,19 @@ theorem schedule6_initial_ncop_delegation_table_has_nine_provinces :
 theorem schedule6_initial_ncop_delegation_table_preserves_six_plus_four :
     schedule6InitialNCOPDelegationTableValid := by rfl
 
+theorem schedule6_initial_ncop_delegation_table_has_unique_provinces :
+    (schedule6InitialNCOPDelegationTable.map fun allocation =>
+      allocation.province).Nodup := by decide
+
+theorem schedule6_initial_ncop_delegation_table_covers_every_province :
+    ∀ province : Schedule6Province,
+      ∃ allocation, allocation ∈ schedule6InitialNCOPDelegationTable ∧
+        allocation.province = province := by decide
+
+theorem schedule6_initial_ncop_delegation_table_has_no_duplicate_party_rows :
+    ∀ allocation ∈ schedule6InitialNCOPDelegationTable,
+      (allocation.partyAllocations.map fun party => party.party).Nodup := by decide
+
 /-- Item 9: the previous national executive continued, subject to the
 temporary Annexure B reading of specified sections until 30 April 1999. -/
 structure NationalExecutiveTransition where
