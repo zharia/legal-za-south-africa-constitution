@@ -1,5 +1,7 @@
 # Formalisation status and audit checklist
 
+- [x] Formalise the split CCT 269/25 NHI public-participation judgment: Kollapen J's binding majority and Majiedt J's minority analysis are separate structures and proof chains. The minority is not attributed precedential force; the evidential record is not re-adjudicated by the model.
+
 - [x] Integrate *Mazibuko* [2009] ZACC 28: separate section 27 water-policy reasonableness (resources, progressive realisation, reasonable measures and context) from the Court's judicial-role holdings (no preferred-policy substitution; no universal fixed quantity). The latter are not conditions of government-policy compliance.
 
 - [x] Integrate *Law Society of South Africa v President* [2018] ZACC 51 (majority): section 231(1) signature power cannot be used to undermine a pre-existing access-to-justice right secured by the Constitution and binding treaty while those protections remain in force. Keep section 231(2) approval distinct and preserve the separate concurrence.
