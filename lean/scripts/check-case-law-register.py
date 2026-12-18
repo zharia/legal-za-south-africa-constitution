@@ -57,6 +57,8 @@ def main() -> None:
         raise SystemExit("The 2026 unanimous information-sufficiency holding must link to its bounded formalisation")
     if recent["integration_status"] != "TARGETED_PROPOSITION_MODELLED":
         raise SystemExit("The unanimous CCT 251/25 information holding must retain targeted, not full, integration status")
+    if "118(1)(a)" not in recent["constitutional_provisions"]:
+        raise SystemExit("The 2026 Premier application must retain the provincial-legislature participation provision")
     if "PremierNCOPMajorityAssessment.reasonable" not in recent["model_link"] or "PremierNCOPMinorityAssessment.unreasonable" not in recent["model_link"]:
         raise SystemExit("The 2026 CCT 269/25 majority and minority analyses must have separate formal models")
     if "Majiedt J's first judgment remains minority reasoning" not in recent["limitations"]:
