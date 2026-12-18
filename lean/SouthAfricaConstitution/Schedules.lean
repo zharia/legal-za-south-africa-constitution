@@ -1105,7 +1105,10 @@ def schedule6NationalVoteQuota (totalVotes assemblySeats : Nat) : Nat :=
 
 def schedule6AmendedVoteQuota
     (totalVotes partyVotes assemblySeats partySeatsAllocated : Nat) : Nat :=
-  (totalVotes - partyVotes) / (assemblySeats + 1 - partySeatsAllocated) + 1
+  (totalVotes - partyVotes) / (assemblySeats + 1 - partySeatsAllocated)
+
+theorem schedule6AmendedQuotaDoesNotAddOneAfterDivision :
+    schedule6AmendedVoteQuota 100 20 10 2 = 8 := by rfl
 
 /-- Schedule 6 Annexure A preserves old Schedule 2 item 5(a)–(d): a
 regional quota is the regional vote total divided by reserved seats plus one,
