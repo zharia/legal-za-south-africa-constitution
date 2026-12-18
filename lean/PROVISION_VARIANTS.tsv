@@ -1,0 +1,6 @@
+record_type	provision_ref	canonical_section	clause_path	title	source_file	line_start	line_end	lean_module	model_reference	source_note
+section	230A	230		Municipal loans	en/13.md	243	243	SouthAfricaConstitution/Finance.lean	MunicipalLoan; MunicipalLoanFramework	Distinct constitutional provision inserted by s 17 of the Constitution Sixth Amendment Act 2001; not a subsection of s 230.
+clause	230A	230	1	Municipal Council borrowing authority	en/13.md	245	245	SouthAfricaConstitution/Finance.lean	MunicipalLoan; MunicipalLoanFramework	S 230A(1): capital/current expenditure borrowing and fiscal-year bridging limitation.
+clause	230A	230	1.1	Capital and current expenditure; bridging limitation	en/13.md	246	246	SouthAfricaConstitution/Finance.lean	MunicipalLoan; MunicipalLoanFramework	S 230A(1)(a): current-expenditure borrowing only when necessary for fiscal-year bridging.
+clause	230A	230	1.2	Future Council commitment for loan/investment security	en/13.md	247	247	SouthAfricaConstitution/Finance.lean	MunicipalLoan; MunicipalLoanFramework	S 230A(1)(b): binding a future Council is limited to securing loans or investments.
+clause	230A	230	2	Financial and Fiscal Commission recommendations	en/13.md	248	248	SouthAfricaConstitution/Finance.lean	MunicipalLoan; MunicipalLoanFramework	S 230A(2): FFC recommendations must be considered before enabling national legislation.
