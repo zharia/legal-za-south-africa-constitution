@@ -73,7 +73,7 @@ members; a vacancy election is held within 30 days. -/
 structure PremierElection where
   electedByProvincialLegislature : Prop
   electedFromAmongItsMembers : Prop
-  firstSittingAfterElection : Prop
+  electionAtFirstSittingAfterProvincialElection : Prop
   fillsPremierVacancy : Prop
   vacancyElectionWithinDays : Nat
   judgePresides : Prop
@@ -81,7 +81,8 @@ structure PremierElection where
 
 def PremierElection.valid (e : PremierElection) : Prop :=
   e.electedByProvincialLegislature ∧ e.electedFromAmongItsMembers ∧
-  e.firstSittingAfterElection ∧
+  (e.electionAtFirstSittingAfterProvincialElection ∨
+    e.fillsPremierVacancy) ∧
   (e.fillsPremierVacancy → e.vacancyElectionWithinDays ≤ 30) ∧
   e.judgePresides ∧ e.schedule3PartAProcedureApplied
 
@@ -376,6 +377,7 @@ structure ProvincialLocalGovernmentIntervention where
   councilDissolvedForRecoveryPlan : Prop
   provincialExecutiveAssumesRecoveryImplementation : Prop
   subsection4Or5NoticeWithinSevenDays : Prop
+  provincialExecutiveCannotOrDoesNotOrInadequatelyExercisesPowers : Prop
   nationalExecutiveMustInterveneIfProvinceFails : Prop
 
 def ProvincialLocalGovernmentIntervention.valid
@@ -412,7 +414,8 @@ def ProvincialLocalGovernmentIntervention.valid
     i.financialCrisisOrSeriousPersistentMaterialBreach) →
     i.subsection4Or5NoticeWithinSevenDays) ∧
   ((i.budgetOrRevenueApprovalFailure ∨
-    i.financialCrisisOrSeriousPersistentMaterialBreach) →
+    i.financialCrisisOrSeriousPersistentMaterialBreach) ∧
+    i.provincialExecutiveCannotOrDoesNotOrInadequatelyExercisesPowers →
     i.nationalExecutiveMustInterveneIfProvinceFails)
 
 /-- Section 140: written decisions, countersignature, accessibility and
@@ -601,7 +604,10 @@ structure ProvincialLegislatureMembership where
   municipalCouncillor : Prop
   unrehabilitatedInsolvent : Prop
   declaredOfUnsoundMindByCourt : Prop
-  disqualifyingConviction : Prop
+  convictedAfterSectionTookEffect : Prop
+  sentenceExceeds12Months : Prop
+  sentenceWithoutOptionOfFine : Prop
+  offenceCommittedInRepublicOrEquivalentForeignConduct : Prop
   appealOrAppealPeriodConcluded : Prop
   sentenceCompleted : Prop
   yearsSinceSentenceCompleted : Nat
@@ -616,12 +622,13 @@ def ProvincialLegislatureMembership.eligible
   (¬ (m.stateEmployeeOrAppointee ∧ m.remunerationForStateService) ∨
     m.premierOrExecutiveCouncilMember ∨
     m.compatibleOfficeDeclaredByNationalLegislation) ∧
-  (m.nationalLawPermitsCandidateDespiteEmploymentOrMembership ∨
-    ¬ (m.nationalAssemblyMember ∨ m.permanentNCOPDelegate ∨
-      m.municipalCouncillor)) ∧
+  ¬ (m.nationalAssemblyMember ∨ m.permanentNCOPDelegate ∨
+      m.municipalCouncillor) ∧
   ¬ m.unrehabilitatedInsolvent ∧
   ¬ m.declaredOfUnsoundMindByCourt ∧
-  (¬ m.disqualifyingConviction ∨
+  (¬ (m.convictedAfterSectionTookEffect ∧ m.sentenceExceeds12Months ∧
+      m.sentenceWithoutOptionOfFine ∧
+      m.offenceCommittedInRepublicOrEquivalentForeignConduct) ∨
     ¬ m.appealOrAppealPeriodConcluded ∨
     (m.sentenceCompleted ∧ m.yearsSinceSentenceCompleted ≥ 5))
 
@@ -630,6 +637,22 @@ def ProvincialLegislatureMembership.retainsSeat
   m.eligible ∧
   ¬ m.absentWithoutPermissionInDisqualifyingCircumstances ∧
   ¬ m.ceasedMembershipOfNominatingParty
+
+/-- Section 106(2): national legislation may permit candidacy despite the
+specified state-service or incompatible-office restrictions in subsection
+(1)(a)–(b); this does not waive the remaining disqualifications. -/
+def ProvincialLegislatureMembership.mayStandAsCandidate
+    (m : ProvincialLegislatureMembership) : Prop :=
+  (m.eligible ∨
+    (m.nationalLawPermitsCandidateDespiteEmploymentOrMembership ∧
+      m.citizenAndQualifiedForNationalAssembly ∧
+      ¬ m.unrehabilitatedInsolvent ∧
+      ¬ m.declaredOfUnsoundMindByCourt ∧
+      (¬ (m.convictedAfterSectionTookEffect ∧ m.sentenceExceeds12Months ∧
+        m.sentenceWithoutOptionOfFine ∧
+        m.offenceCommittedInRepublicOrEquivalentForeignConduct) ∨
+        ¬ m.appealOrAppealPeriodConcluded ∨
+        (m.sentenceCompleted ∧ m.yearsSinceSentenceCompleted ≥ 5))))
 
 /-- Section 107: the prescribed Schedule 2 oath precedes performance of
 legislative functions. -/
@@ -806,7 +829,8 @@ def ProvincialLegislatureOpennessAndPrivilege.valid
   p.memberRemunerationDirectChargeOnProvincialRevenueFund ∧
   p.facilitatesPublicInvolvement ∧ p.businessAndSittingsOpenToPublic ∧
   p.accessRegulationAndSecurityMeasuresReasonable ∧
-  p.committeePublicExclusionReasonableAndJustifiable
+  (¬ p.publicExcludedFromCommitteeSitting ∨
+    p.committeePublicExclusionReasonableAndJustifiable)
 
 /-- Sections 119–120: only the responsible provincial finance MEC may
 introduce a money Bill; the permitted ancillary subject matter is bounded. -/
@@ -843,7 +867,9 @@ structure ProvincialBillAssent where
 def ProvincialBillAssent.valid (b : ProvincialBillAssent) : Prop :=
   b.passedByProvincialLegislature ∧
   (b.premierHasConstitutionalityReservations →
-    b.referredBackForReconsideration) ∧
+    (b.premierAssentsAndSigns ∨ b.referredBackForReconsideration)) ∧
+  (¬ b.premierHasConstitutionalityReservations →
+    b.premierAssentsAndSigns) ∧
   (b.referredBackForReconsideration ∧ b.reservationsFullyAccommodated →
     b.premierAssentsAndSigns) ∧
   (b.referredBackForReconsideration ∧ ¬ b.reservationsFullyAccommodated →
