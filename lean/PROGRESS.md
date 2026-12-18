@@ -10,6 +10,17 @@
 
 This file is the working progress ledger. It supersedes informal status summaries. Every item is classified as complete, in progress, or externally blocked. A checkbox is not marked complete merely because a heading or data type exists: semantic coverage requires the operative rule, qualifications, exceptions and temporal scope to be represented.
 
+
+## Latest repository state (18 December 2026)
+
+- **Branch:** `master`; no feature branch or pull request has been introduced.
+- **Canonical inventory:** 243 constitutional section headings and 1,700 clause/text records. The fourteen chapter audit ledgers cover all 1,579 numbered records: 1,555 PARTIAL and 24 MODELLED; the remaining 121 unnumbered text records are UNASSESSED.
+- **Chapter audit distribution:** Chapters 1–13 have 1,555 numbered records classified PARTIAL; Chapter 14 has 24 numbered records classified MODELLED. Every audit is historical-source-only.
+- **Latest code/deployment evidence before this documentation repair:** commit `1d933516`; deployment run `50352489987` succeeded. Lean run `50352487995` compiled all 37 Lean jobs and passed the source, section-index, rights matrix, case-law schema, all fourteen chapter audit validators, amendment consistency and canonical register checks. It failed only because `COVERAGE_REPORT.md` had not been regenerated after Chapter 13 was integrated.
+- **Repair:** commit `9a2137c7` regenerated the checked-in coverage report to include Chapter 13 in its generator provenance and remove stale hand-maintained text. The next Lean CI result must confirm byte-for-byte reproducibility; do not infer success from the preceding run.
+- **Current limitations:** the clause audits establish source-span traceability, not complete legal semantics or current-law verification. Amendment instrument audits, binding-precedent integration, section 7(2) assessments, Schedule 1A map data and independent legal review remain outstanding.
+
+
 ## 1. Completed in this workstream
 
 ### Latest Chapter 13 audit milestone (18 December 2026)
