@@ -1,5 +1,7 @@
 # Formalisation status and audit checklist
 
+- [x] Integrate *Law Society of South Africa v President* [2018] ZACC 51 (majority): section 231(1) signature power cannot be used to undermine a pre-existing access-to-justice right secured by the Constitution and binding treaty while those protections remain in force. Keep section 231(2) approval distinct and preserve the separate concurrence.
+
 - [x] Connect section 9(5)'s listed-ground rebuttable unfairness presumption to the section 9(3)/(4) discrimination-claim model, preserving the actor/source distinction and preventing automatic extension of the presumption to unlisted grounds.
 
 - [x] Correct section 36(1): only relevant factors must be taken into account; the five listed factors are not automatic independent hurdles in every case, and 'including' permits additional relevant factors. Negative proof guards omission of a relevant factor; a constructive proof shows an irrelevant listed factor need not be considered. The relevance and proportionality conclusions remain case-specific.
