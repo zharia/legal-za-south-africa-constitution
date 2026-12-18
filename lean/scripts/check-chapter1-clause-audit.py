@@ -22,7 +22,7 @@ FIELDS = {
 
 def read_tsv(path: Path) -> list[dict[str, str]]:
     with path.open(encoding="utf-8", newline="") as stream:
-        return list(csv.DictReader(stream, delimiter="\\t"))
+        return list(csv.DictReader(stream, delimiter="\t"))
 
 
 def fail(message: str) -> None:
