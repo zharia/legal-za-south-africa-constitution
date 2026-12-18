@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [[ "\${1:-}" != "--reviewed" || $# -ne 1 ]]; then
+if [[ "${1:-}" != "--reviewed" || $# -ne 1 ]]; then
   echo "Usage: bash scripts/update-source-baseline.sh --reviewed" >&2
   echo "Only run after the revised English source corpus has been legally/editorially reviewed and committed." >&2
   exit 2
@@ -27,7 +27,7 @@ fi
 
 baseline_commit="$(git rev-parse HEAD)"
 manifest="lean/SOURCE_MANIFEST.tsv"
-temporary="$(mktemp "\${manifest}.XXXXXX")"
+temporary="$(mktemp "${manifest}.XXXXXX")"
 trap 'rm -f "$temporary"' EXIT
 
 {
