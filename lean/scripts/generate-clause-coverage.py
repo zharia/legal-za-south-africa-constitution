@@ -69,7 +69,7 @@ def main() -> None:
         unnumbered_rows = list(csv.DictReader(handle, delimiter="\t"))
 
     with PROVISION_VARIANTS.open(encoding="utf-8", newline="") as handle:
-        variant_rows = list(csv.DictReader(handle, delimiter="\\t"))
+        variant_rows = list(csv.DictReader(handle, delimiter="\t"))
     variants_by_span = {
         (row["source_file"], int(row["line_start"]), int(row["line_end"])): row
         for row in variant_rows if row["record_type"] == "clause"
