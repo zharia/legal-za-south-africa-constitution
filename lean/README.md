@@ -39,6 +39,7 @@ reconciliation is incomplete and is tracked explicitly.
 - `CHAPTER3_CLAUSE_AUDIT.tsv`: clause-by-clause Chapter 3 source mapping, model links and limitations.
 - `CHAPTER4_CLAUSE_AUDIT.tsv`: 338 Chapter 4 source records linked to Parliament-model declarations; all remain PARTIAL and historical-source-only.
 - `CHAPTER5_CLAUSE_AUDIT.tsv`: 105 Chapter 5 source records linked to Executive-model declarations; all remain PARTIAL and historical-source-only.
+- `CHAPTER6_CLAUSE_AUDIT.tsv`: 300 Chapter 6 source records linked to Provinces-model declarations; all remain PARTIAL and historical-source-only.
 - `CHAPTER12_CLAUSE_AUDIT.tsv`: clause-by-clause Chapter 12 source mapping, model links and limitations.
 - `CHAPTER14_CLAUSE_AUDIT.tsv`: clause-by-clause Chapter 14 coverage classification and outstanding gaps.
 - `SOURCE_BASELINE.md`: source provenance and discrepancy register.
@@ -71,6 +72,7 @@ accounted for, not five independent merits hurdles.
 - [Chapter 3 clause audit](CHAPTER3_CLAUSE_AUDIT.tsv)
 - [Chapter 4 clause audit](CHAPTER4_CLAUSE_AUDIT.tsv)
 - [Chapter 5 clause audit](CHAPTER5_CLAUSE_AUDIT.tsv)
+- [Chapter 6 clause audit](CHAPTER6_CLAUSE_AUDIT.tsv)
 - [Chapter 12 clause audit](CHAPTER12_CLAUSE_AUDIT.tsv)
 - [Chapter 14 clause audit](CHAPTER14_CLAUSE_AUDIT.tsv)
 - [Pinned English source manifest](SOURCE_MANIFEST.tsv)
@@ -94,7 +96,7 @@ The English Markdown corpus is a historical source snapshot and is not assumed
 to be a consolidated statement of current law. For example, section 6 was
 amended by the Constitution Eighteenth Amendment Act 3 of 2023. Its commencement was fixed by Proclamation 321 of 2026 and is recorded by the Department of Justice Acts index as **26 March 2026**. The Proclamation and Erratum were published later, on 26 June and 2 July 2026 respectively. The model reflects the amended twelve official languages while preserving the historical source wording; see `SOURCE_BASELINE.md` and `AMENDMENT_REGISTER.md`.
 
-The supplied `en/04.md` mislabels the Speaker and Deputy Speaker heading as section 53; it is canonical section 52, distinct from the Decisions provision in section 53. The generated clause index preserves the source heading while assigning the five clauses to section 52. The supplied `en/02.md` also mislabels the section 36 limitation-of-rights
+The supplied `en/06.md` omits the section 146 heading; the corresponding model is not treated as evidence of source text. The supplied `en/04.md` mislabels the Speaker and Deputy Speaker heading as section 53; it is canonical section 52, distinct from the Decisions provision in section 53. The generated clause index preserves the source heading while assigning the five clauses to section 52. The supplied `en/02.md` also mislabels the section 36 limitation-of-rights
 heading as section 26. That source error is recorded in `SOURCE_BASELINE.md`;
 the source is not silently rewritten.
 
