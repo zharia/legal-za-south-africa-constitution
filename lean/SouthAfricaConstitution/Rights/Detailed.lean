@@ -110,11 +110,24 @@ theorem nonCitizenMovementRightsNeedNoCitizenEntitlements
     r.everyoneHasFreedomOfMovement ∧ r.everyoneMayLeaveRepublic :=
   ⟨h.1, h.2.1⟩
 
-/-- Section 22: citizen choice of trade, occupation or profession; practice
-may be regulated by law. -/
+/-- Section 22: the choice right belongs to citizens. -/
 structure TradeOccupationProfessionRight where
+  claimantIsCitizen : Prop
   citizenMayChooseFreely : Prop
-  practiceMayBeRegulatedByLaw : Prop
+
+def TradeOccupationProfessionRight.guaranteed
+    (r : TradeOccupationProfessionRight) : Prop :=
+  r.claimantIsCitizen → r.citizenMayChooseFreely
+
+/-- Section 22 permits regulation of professional practice by law; it does
+not make regulation mandatory or allow regulation without legal authority. -/
+structure TradeOccupationProfessionRegulation where
+  practiceIsRegulated : Prop
+  regulationAuthorisedByLaw : Prop
+
+def TradeOccupationProfessionRegulation.permitted
+    (r : TradeOccupationProfessionRegulation) : Prop :=
+  r.practiceIsRegulated → r.regulationAuthorisedByLaw
 
 /-- Section 23: rights are separated by worker, employer and organisation. -/
 inductive LabourRight where
@@ -184,8 +197,8 @@ structure PropertyExpropriation where
   expropriationOccurs : Prop
   lawOfGeneralApplication : Prop
   publicPurposeOrPublicInterest : Prop
-  compensationProvided : Prop
-  compensationAgreedOrDecidedOrApprovedByCourt : Prop
+  compensationPayable : Prop
+  compensationAmountTimeAndMannerAgreedOrDecidedOrApprovedByCourt : Prop
   compensationJustAndEquitable : Prop
   equitableBalanceOfPublicAndAffectedInterests : Prop
   relevantCircumstancesConsidered : Prop
@@ -193,8 +206,8 @@ structure PropertyExpropriation where
 def PropertyExpropriation.permitted (p : PropertyExpropriation) : Prop :=
   p.expropriationOccurs →
     p.lawOfGeneralApplication ∧ p.publicPurposeOrPublicInterest ∧
-    p.compensationProvided ∧
-    p.compensationAgreedOrDecidedOrApprovedByCourt ∧
+    p.compensationPayable ∧
+    p.compensationAmountTimeAndMannerAgreedOrDecidedOrApprovedByCourt ∧
     p.compensationJustAndEquitable ∧
     p.equitableBalanceOfPublicAndAffectedInterests ∧
     p.relevantCircumstancesConsidered
