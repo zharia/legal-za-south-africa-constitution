@@ -112,8 +112,24 @@ def main() -> None:
     args = parser.parse_args()
     expected = render()
     if args.check:
-        if not OUTPUT.exists() or OUTPUT.read_text(encoding="utf-8") != expected:
-            raise SystemExit("COVERAGE_REPORT.md is stale; run scripts/generate-coverage-report.py")
+        if not OUTPUT.exists():
+            raise SystemExit("COVERAGE_REPORT.md is missing; run scripts/generate-coverage-report.py")
+        actual = OUTPUT.read_text(encoding="utf-8")
+        if actual != expected:
+            expected_lines = expected.splitlines()
+            actual_lines = actual.splitlines()
+            first_difference = next(
+                (index + 1 for index, pair in enumerate(
+                    zip(expected_lines, actual_lines)
+                ) if pair[0] != pair[1]),
+                min(len(expected_lines), len(actual_lines)) + 1,
+            )
+            raise SystemExit(
+                "COVERAGE_REPORT.md is stale; run scripts/generate-coverage-report.py "
+                f"(expected {len(expected)} chars/{len(expected_lines)} lines, "
+                f"found {len(actual)} chars/{len(actual_lines)} lines; "
+                f"first differing line {first_difference})"
+            )
         print("Clause coverage report is reproducible.")
         return
     OUTPUT.write_text(expected, encoding="utf-8")
