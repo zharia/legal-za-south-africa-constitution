@@ -375,10 +375,46 @@ structure ParliamentaryConstitutionalChallenge where
   totalAssemblyMembers : Nat
   daysAfterAssent : Nat
   seeksDeclarationOfUnconstitutionality : Prop
+  interestsOfJusticeRequireInterimSuspension : Prop
+  applicationHasReasonableProspectOfSuccess : Prop
+  courtOrdersInterimSuspension : Prop
+  applicationUnsuccessful : Prop
+  applicationLackedReasonableProspectOfSuccess : Prop
+  courtOrdersApplicantsToPayCosts : Prop
 
-def ParliamentaryConstitutionalChallenge.eligible (a : ParliamentaryConstitutionalChallenge) : Prop :=
+def ParliamentaryConstitutionalChallenge.eligible
+    (a : ParliamentaryConstitutionalChallenge) : Prop :=
   a.membersSupporting * 3 ≥ a.totalAssemblyMembers ∧
   a.daysAfterAssent ≤ 30 ∧ a.seeksDeclarationOfUnconstitutionality
+
+def ParliamentaryConstitutionalChallenge.interimSuspensionAuthorised
+    (a : ParliamentaryConstitutionalChallenge) : Prop :=
+  a.interestsOfJusticeRequireInterimSuspension ∧
+  a.applicationHasReasonableProspectOfSuccess
+
+def ParliamentaryConstitutionalChallenge.compliant
+    (a : ParliamentaryConstitutionalChallenge) : Prop :=
+  (a.courtOrdersInterimSuspension →
+    a.interimSuspensionAuthorised) ∧
+  (a.courtOrdersApplicantsToPayCosts →
+    a.applicationUnsuccessful ∧
+    a.applicationLackedReasonableProspectOfSuccess)
+
+theorem section80_interim_suspension_requires_both_conditions
+    (a : ParliamentaryConstitutionalChallenge)
+    (h : a.compliant)
+    (hOrder : a.courtOrdersInterimSuspension) :
+    a.interestsOfJusticeRequireInterimSuspension ∧
+    a.applicationHasReasonableProspectOfSuccess :=
+  h.1 hOrder
+
+theorem section80_costs_require_unsuccessful_weak_application
+    (a : ParliamentaryConstitutionalChallenge)
+    (h : a.compliant)
+    (hCosts : a.courtOrdersApplicantsToPayCosts) :
+    a.applicationUnsuccessful ∧
+    a.applicationLackedReasonableProspectOfSuccess :=
+  h.2 hCosts
 
 /-- Section 81: an assented Act takes effect on publication or a date
 determined by the Act. -/
