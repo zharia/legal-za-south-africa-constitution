@@ -41,6 +41,16 @@ def main() -> None:
         start, end = int(row["line_start"]), int(row["line_end"])
         if start < 1 or end < start or end > len(source):
             raise SystemExit(f"Invalid source bounds for s 230A {row['clause_path']}")
+    expected_source = {
+        243: "### 230A. Municipal loans",
+        245: "1.\tA Municipal Council may",
+        246: "\t1.\traise loans for capital or current expenditure",
+        247: "\t1.\tbind itself and a future Council",
+        248: "1.\tNational legislation referred to in subsection (1)",
+    }
+    for line_number, prefix in expected_source.items():
+        if not source[line_number - 1].startswith(prefix):
+            raise SystemExit(f"Section 230A source line {line_number} no longer matches the pinned provision")
     finance = (ROOT / "SouthAfricaConstitution/Finance.lean").read_text(encoding="utf-8")
     for declaration in ("structure MunicipalLoan where", "def MunicipalLoan.valid", "structure MunicipalLoanFramework where"):
         if declaration not in finance:
