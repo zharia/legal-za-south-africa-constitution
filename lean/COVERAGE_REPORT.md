@@ -164,7 +164,7 @@ Chapter 12 sections 211–212 have been mapped clause-by-clause to traditional-l
 |---|---:|
 | Partially modelled | 112 |
 
-Chapter 13 sections 213–230 are linked to the Finance model, covering the National Revenue Fund, equitable allocations, public budgets, treasury controls, procurement, guarantees, public-office remuneration, the Financial and Fiscal Commission, the Reserve Bank, provincial and municipal revenue and loans. All 112 numbered records remain PARTIAL and HISTORICAL_SOURCE_ONLY. Section 226 remains a missing heading in the pinned source; it is not silently reconstructed from the model. The audit does not establish exhaustive fiscal-law doctrine, statutory implementation, factual compliance, precedent or current-law currency.
+Chapter 13 sections 213–230 are linked to the Finance model, covering the National Revenue Fund, equitable allocations, public budgets, treasury controls, procurement, guarantees, public-office remuneration, the Financial and Fiscal Commission, the Reserve Bank, provincial and municipal revenue and loans. The canonical clause register now preserves the distinct suffix-bearing provision_ref 230A and its own clause paths 1, 1.1, 1.2 and 2; section 230 remains provincial borrowing only. All 112 numbered records remain PARTIAL and HISTORICAL_SOURCE_ONLY. Section 226 remains a missing heading in the pinned source; it is not silently reconstructed from the model. The audit does not establish exhaustive fiscal-law doctrine, statutory implementation, factual compliance, precedent or current-law currency.
 
 ## Chapter 14 clause audit
 
