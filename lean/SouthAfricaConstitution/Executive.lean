@@ -187,6 +187,7 @@ structure NationalProvincialIntervention where
   responsibilityAssumedOnlyToNecessaryExtent : Prop
   ground : NationalInterventionGround
   noticeToNCOPWithinDays : Nat
+  daysSinceInterventionStarted : Nat
   interventionContinues : Prop
   councilDisapprovesWithin180Days : Prop
   councilApprovedWithin180Days : Prop
@@ -200,7 +201,8 @@ def NationalProvincialIntervention.procedurallyValid
   i.noticeToNCOPWithinDays ≤ 14 ∧
   (i.interventionContinues →
     ¬ i.councilDisapprovesWithin180Days ∧
-    i.councilApprovedWithin180Days ∧
+    (i.daysSinceInterventionStarted ≤ 180 ∨
+      i.councilApprovedWithin180Days) ∧
     i.councilReviewsInterventionRegularly)
 
 /-- Section 101: decisions with legal consequences or taken under
