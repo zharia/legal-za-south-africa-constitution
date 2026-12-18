@@ -5,7 +5,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = {
-    "SouthAfricaConstitution/Rights.lean": ["import Lean"],
+    "SouthAfricaConstitution/Rights.lean": [
+        "section30_language_claim_does_not_require_cultural_participation",
+        "section30_cultural_claim_does_not_require_language_use","import Lean"],
     "SouthAfricaConstitution/Rights/Detailed.lean": ["import SouthAfricaConstitution.Rights"],
     "SouthAfricaConstitution/Government.lean": ["import Lean"],
     "SouthAfricaConstitution/Executive.lean": ["import Lean"],
