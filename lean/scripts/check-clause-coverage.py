@@ -12,6 +12,7 @@ REGISTER = Path("CLAUSE_COVERAGE.tsv")
 INDEX = Path("PROVISION_COVERAGE.tsv")
 CHAPTER1_AUDIT = Path("CHAPTER1_CLAUSE_AUDIT.tsv")
 CHAPTER3_AUDIT = Path("CHAPTER3_CLAUSE_AUDIT.tsv")
+CHAPTER12_AUDIT = Path("CHAPTER12_CLAUSE_AUDIT.tsv")
 CHAPTER14_AUDIT = Path("CHAPTER14_CLAUSE_AUDIT.tsv")
 REQUIRED_COLUMNS = {
     "record_type", "section", "clause_path", "source_file", "line_start",
@@ -107,15 +108,15 @@ def main() -> None:
             fail(f"unknown section source-mapping status for section {number}")
 
     audit_rows = []
-    for audit_path in (CHAPTER1_AUDIT, CHAPTER3_AUDIT, CHAPTER14_AUDIT):
+    for audit_path in (CHAPTER1_AUDIT, CHAPTER3_AUDIT, CHAPTER12_AUDIT, CHAPTER14_AUDIT):
         with audit_path.open(encoding="utf-8", newline="") as handle:
             audit_rows.extend(csv.DictReader(handle, delimiter="\t"))
     audit_by_span = {
         (int(row["section"]), row["source_file"], row["source_line_start"], row["source_line_end"]): row
         for row in audit_rows
     }
-    if len(audit_rows) != 83 or len(audit_by_span) != 83:
-        fail("Chapter 1, Chapter 3 and Chapter 14 auditss must contain 61 unique source spans")
+    if len(audit_rows) != 90 or len(audit_by_span) != 90:
+        fail("Chapter 1, Chapter 3, Chapter 12 and Chapter 14 auditss must contain 61 unique source spans")
 
     matched_audit: set[tuple[int, str, str, str]] = set()
     for row in clauses:
