@@ -57,6 +57,7 @@
 - [x] Textual provisions, structural definitions and derived theorems are kept distinct in the model.
 - [x] No `sorry` or `admit` placeholders permitted by CI.
 - [ ] Publish a complete interpretation register for contested terms and open-textured standards.
+- [x] Formalise the bounded *Hyundai* section 39(2) interpretation rule and distinguish conforming interpretation from post-invalidity reading-in/severance remedies; CI guards all three theorem anchors. Full interpretive doctrine remains open.
 - [x] Link *Du Toit v Minister of Transport* [2005] ZACC 9 to the case-specific relevance of section 25(3) factors; CI guards the bounded theorem. Full compensation doctrine and later authority remain open.
 - [x] Add a bounded formalisation of the unanimous CCT 251/25 information-sufficiency standard in *Board of Healthcare Funders* [2026] ZACC 44, preserving the distinction from substantive rationality review. The separate CCT 269/25 majority/minority reasoning remains open.
 - [x] Encode the *Doctors for Life* two-part public-participation minimum in the National Assembly, NCOP and provincial legislature predicates, with CI-guarded theorem anchors. The case-law register now marks this bounded proposition `TARGETED_PROPOSITION_MODELLED`; full judgment, contextual reasonableness and later-treatment integration remain open.
