@@ -290,6 +290,73 @@ def section29CoreGuarantees : List EducationGuarantee :=
 theorem section29_has_two_core_guarantees :
     section29CoreGuarantees.length = 2 := by rfl
 
+/-- Threat categories enumerated in section 37(1)(a). -/
+inductive EmergencyThreat where
+  | war
+  | invasion
+  | generalInsurrection
+  | disorder
+  | naturalDisaster
+  | otherPublicEmergency
+  deriving DecidableEq, Repr
+
+/-- Section 37(1): threat, statutory authority and necessity are cumulative. -/
+structure EmergencyDeclaration where
+  authorisedByActOfParliament : Prop
+  threatToLifeOfNation : EmergencyThreat
+  necessaryToRestorePeaceAndOrder : Prop
+
+def EmergencyDeclaration.valid (e : EmergencyDeclaration) : Prop :=
+  e.authorisedByActOfParliament ∧ e.necessaryToRestorePeaceAndOrder
+
+/-- Extensions are limited to three months at a time. -/
+def maximumEmergencyExtensionMonths : Nat := 3
+
+/-- Section 37(2)(b): first and later extensions have different vote thresholds. -/
+structure EmergencyExtension where
+  isFirstExtension : Bool
+  votesFor : Nat
+  totalMembers : Nat
+  publicDebateHeld : Prop
+  durationMonths : Nat
+
+def EmergencyExtension.valid (e : EmergencyExtension) : Prop :=
+  e.publicDebateHeld ∧
+  e.durationMonths ≤ maximumEmergencyExtensionMonths ∧
+  if e.isFirstExtension then
+    e.votesFor * 2 > e.totalMembers
+  else
+    e.votesFor * 100 ≥ e.totalMembers * 60
+
+/-- Section 37(3): the validity of each emergency measure is judicially reviewable. -/
+inductive ReviewableEmergencyMatter where
+  | declaration
+  | extension
+  | legislationOrExecutiveAction
+  deriving DecidableEq, Repr
+
+/-- Conditions for derogation legislation under section 37(4)–(5). -/
+structure EmergencyDerogation where
+  strictlyRequiredByEmergency : Prop
+  consistentWithApplicableInternationalLaw : Prop
+  conformsToNonDerogationProhibitions : Prop
+  publishedInGazetteAsSoonAsReasonablyPossible : Prop
+  noIndemnityForUnlawfulActs : Prop
+  noDerogationFromSection37 : Prop
+  noDerogationFromProtectedNonDerogablePortions : Prop
+
+def EmergencyDerogation.permitted (d : EmergencyDerogation) : Prop :=
+  d.strictlyRequiredByEmergency ∧
+  d.consistentWithApplicableInternationalLaw ∧
+  d.conformsToNonDerogationProhibitions ∧
+  d.publishedInGazetteAsSoonAsReasonablyPossible ∧
+  d.noIndemnityForUnlawfulActs ∧
+  d.noDerogationFromSection37 ∧
+  d.noDerogationFromProtectedNonDerogablePortions
+
+theorem emergency_extension_maximum_is_three_months :
+    maximumEmergencyExtensionMonths = 3 := by rfl
+
 /-- The section 37 non-derogable table identifies protected portions. -/
 inductive NonDerogableProvision where
   | section9ListedGrounds
