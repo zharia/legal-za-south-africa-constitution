@@ -185,7 +185,6 @@ structure NationalProvincialIntervention where
   directiveIssued : Prop
   directiveDescribesFailureAndRequiredSteps : Prop
   responsibilityAssumed : Prop
-  provinceFailedToComplyWithDirective : Prop
   responsibilityAssumedOnlyToNecessaryExtent : Prop
   ground : NationalInterventionGround
   maintainsEssentialOrMinimumServiceStandards : Prop
@@ -213,7 +212,7 @@ def NationalProvincialIntervention.groundSatisfied
 def NationalProvincialIntervention.procedurallyValid
     (i : NationalProvincialIntervention) : Prop :=
   i.provinceFailsToFulfilExecutiveObligation ∧
-  i.directiveIssued ∧ i.directiveDescribesFailureAndRequiredSteps ∧
+  (i.directiveIssued → i.directiveDescribesFailureAndRequiredSteps) ∧
   (i.responsibilityAssumed →
     i.groundSatisfied ∧ i.responsibilityAssumedOnlyToNecessaryExtent) ∧
   (i.responsibilityAssumed →
