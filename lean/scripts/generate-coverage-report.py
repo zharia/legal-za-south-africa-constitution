@@ -117,7 +117,7 @@ def render() -> str:
         f"- The {len(clauses):,} clause/text records are a navigational index into the pinned English Markdown snapshot.",
         "- Generated clause paths are inferred from Markdown list indentation and have not been editorially validated.",
         "- A Lean module mapping is not proof that the clause's complete legal meaning is formalised.",
-        f"- All {len(clauses):,} clause/text records remain UNASSESSED at clause level.",
+        f"- The generated source register keeps all {len(clauses):,} records UNASSESSED; the separate Chapter 14 audit classifies its 34 clauses as 23 modelled, 10 partial and 1 unmodelled.",
         f"- The {len(all_reviews):,} targeted review-log entries record selected section-level model refinements only; they do not certify exhaustive review of every subsection or paragraph within those sections.",
         f"- The {len(reviews):,} Bill of Rights entries and {len(chapter14_reviews):,} Chapter 14 entries are explicitly HISTORICAL_SOURCE_ONLY; neither establishes current-law currency or factual compliance.",
         "- Current-law verification, amendment/commencement analysis, binding precedent integration and independent legal review remain separate tasks.",
