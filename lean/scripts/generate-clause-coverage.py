@@ -23,6 +23,7 @@ CHAPTER8_AUDIT = Path("CHAPTER8_CLAUSE_AUDIT.tsv")
 CHAPTER9_AUDIT = Path("CHAPTER9_CLAUSE_AUDIT.tsv")
 CHAPTER10_AUDIT = Path("CHAPTER10_CLAUSE_AUDIT.tsv")
 CHAPTER11_AUDIT = Path("CHAPTER11_CLAUSE_AUDIT.tsv")
+CHAPTER13_AUDIT = Path("CHAPTER13_CLAUSE_AUDIT.tsv")
 CHAPTER12_AUDIT = Path("CHAPTER12_CLAUSE_AUDIT.tsv")
 CHAPTER14_AUDIT = Path("CHAPTER14_CLAUSE_AUDIT.tsv")
 SOURCE_FILES = [f"en/{number:02d}.md" for number in range(1, 15)]
@@ -34,7 +35,7 @@ HEADER = [
 COMMENTS = (
     "# Clause-level source register generated from the pinned English Markdown snapshot.\n"
     "# Source baseline commit: e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49\n"
-    "# IMPORTANT: Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 7, Chapter 8, Chapter 9, Chapter 10, Chapter 11, Chapter 12 and Chapter 14 outcomes are joined from clause audits and remain HISTORICAL_SOURCE_ONLY; all other clauses are UNASSESSED. Module mapping alone is not proof of semantic coverage.\n"
+    "# IMPORTANT: Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 7, Chapter 8, Chapter 9, Chapter 10, Chapter 11, Chapter 12, Chapter 13 and Chapter 14 outcomes are joined from clause audits and remain HISTORICAL_SOURCE_ONLY; all other clauses are UNASSESSED. Module mapping alone is not proof of semantic coverage.\n"
     "# line_start/line_end are 1-based source-file lines. Clause paths are inferred from ordered-list indentation and require editorial validation.\n"
 )
 
@@ -52,15 +53,15 @@ def main() -> None:
         provisions = list(csv.DictReader(handle, delimiter="\t"))
     module_by_section = {int(row["section"]): row for row in provisions}
     audit_rows = []
-    for audit_path in (CHAPTER1_AUDIT, CHAPTER2_AUDIT, CHAPTER3_AUDIT, CHAPTER4_AUDIT, CHAPTER5_AUDIT, CHAPTER6_AUDIT, CHAPTER7_AUDIT, CHAPTER8_AUDIT, CHAPTER9_AUDIT, CHAPTER10_AUDIT, CHAPTER11_AUDIT, CHAPTER12_AUDIT, CHAPTER14_AUDIT):
+    for audit_path in (CHAPTER1_AUDIT, CHAPTER2_AUDIT, CHAPTER3_AUDIT, CHAPTER4_AUDIT, CHAPTER5_AUDIT, CHAPTER6_AUDIT, CHAPTER7_AUDIT, CHAPTER8_AUDIT, CHAPTER9_AUDIT, CHAPTER10_AUDIT, CHAPTER11_AUDIT, CHAPTER12_AUDIT, CHAPTER13_AUDIT, CHAPTER14_AUDIT):
         with audit_path.open(encoding="utf-8", newline="") as handle:
             audit_rows.extend(csv.DictReader(handle, delimiter="\t"))
     audit_by_span = {
         (int(row["section"]), row["source_file"], int(row["source_line_start"]), int(row["source_line_end"])): row
         for row in audit_rows
     }
-    if len(audit_rows) != 1467 or len(audit_by_span) != 1467:
-        raise SystemExit("Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 7, Chapter 8, Chapter 9, Chapter 10, Chapter 11, Chapter 12 and Chapter 14 clause audits must contain 1467 unique numbered-clause source spans")
+    if len(audit_rows) != 1579 or len(audit_by_span) != 1579:
+        raise SystemExit("Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 7, Chapter 8, Chapter 9, Chapter 10, Chapter 11, Chapter 12 and Chapter 14 clause audits must contain 1579 unique numbered-clause source spans")
 
     source_sections: dict[int, dict[str, object]] = {}
     for source in SOURCE_FILES:
