@@ -58,8 +58,8 @@
 ### Chapters 3–14
 
 - [x] **Chapter 3:** three-sphere structure, co-operative-government principles, mechanisms, section 41(3) court-access gate (reasonable settlement efforts and exhaustion of remedies), and section 41(4) discretionary remittal permission.
-- [x] **Chapter 4:** two Houses, legislative authority, Assembly/NCOP composition, Bill routes, voting/quorum, amendment thresholds, money Bills (including the section 214 direct-charge exception), section 78 Mediation Committee composition/decision thresholds, section 79 reconsideration/NCOP participation/assent sequence, constitutional challenges and commencement.
-- [x] **Chapter 5:** President, election/assumption/term/removal, acting succession, Cabinet, ethics, accountability, executive assignments, provincial intervention and no-confidence motions.
+- [x] **Chapter 4:** two Houses, legislative authority, Assembly/NCOP composition, Bill routes, voting/quorum, amendment thresholds, money Bills (including the section 214 direct-charge exception), section 78 Mediation Committee composition/decision thresholds, section 79 reconsideration/NCOP participation/assent sequence, constitutional challenges and commencement. Targeted section 80 rules now capture the Court's interim suspension and costs preconditions.
+- [x] **Chapter 5:** President, election/assumption/term/removal, acting succession, Cabinet, ethics, accountability, executive assignments, provincial intervention and no-confidence motions. Targeted clause refinements: section 100's four distinct intervention grounds and NCOP safeguards; section 101's conditional tabling and approval of subordinate instruments.
 - [x] **Chapter 6:** nine provinces, provincial legislatures, Premier/Executive Council, provincial executive authority, provincial constitutions and national/provincial legislative conflicts.
 - [x] **Chapter 7:** municipality status/categories/objects, competence, by-laws, Council composition/term, non-delegable functions, voting and open proceedings.
 - [x] **Chapter 8:** judicial independence, court classes/jurisdiction, constitutional remedies and confirmation, appointments/tenure and prosecuting authority.
