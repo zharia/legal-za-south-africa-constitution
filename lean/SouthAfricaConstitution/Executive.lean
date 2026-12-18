@@ -1,0 +1,234 @@
+import Lean
+
+/-!
+# Chapter 5: The President and National Executive
+
+This module formalises the principal presidential, Cabinet, accountability,
+delegation and national-intervention rules in sections 83–102. It keeps
+constitutional thresholds and temporal conditions explicit.
+-/
+
+namespace SouthAfricaConstitution.Executive
+
+/-- Section 83: constitutional office and core obligations of the President. -/
+structure PresidentialOffice where
+  headOfState : Prop
+  headOfNationalExecutive : Prop
+  upholdsDefendsAndRespectsConstitution : Prop
+  promotesNationalUnityAndRepublic : Prop
+
+def PresidentialOffice.compliant (p : PresidentialOffice) : Prop :=
+  p.headOfState ∧ p.headOfNationalExecutive ∧
+  p.upholdsDefendsAndRespectsConstitution ∧ p.promotesNationalUnityAndRepublic
+
+/-- Section 85(2): executive functions exercised by the President with Cabinet. -/
+inductive ExecutiveFunction where
+  implementNationalLegislation
+  developAndImplementNationalPolicy
+  coordinateDepartmentsAndAdministrations
+  prepareAndInitiateLegislation
+  otherConstitutionalOrStatutoryExecutiveFunction
+  deriving DecidableEq, Repr
+
+def section85ExecutiveFunctions : List ExecutiveFunction :=
+  [ .implementNationalLegislation, .developAndImplementNationalPolicy
+  , .coordinateDepartmentsAndAdministrations, .prepareAndInitiateLegislation
+  , .otherConstitutionalOrStatutoryExecutiveFunction ]
+
+/-- Section 86: the National Assembly elects the President from among its
+members; a vacancy election is held within 30 days. -/
+structure PresidentialElection where
+  electedByNationalAssembly : Prop
+  electedFromAmongAssemblyMembers : Prop
+  firstSittingOrVacancy : Prop
+  vacancyElectionWithinDays : Nat
+  chiefJusticeOrDesignatedJudgePresides : Prop
+
+def PresidentialElection.valid (e : PresidentialElection) : Prop :=
+  e.electedByNationalAssembly ∧ e.electedFromAmongAssemblyMembers ∧
+  e.firstSittingOrVacancy ∧
+  (e.vacancyElectionWithinDays ≤ 30) ∧
+  e.chiefJusticeOrDesignatedJudgePresides
+
+/-- Section 87: the President assumes office within five days and takes the
+prescribed oath or affirmation. -/
+structure PresidentialAssumptionOfOffice where
+  ceasesToBeAssemblyMember : Prop
+  daysAfterElection : Nat
+  swearsOrAffirmsFaithfulnessAndConstitutionalObedience : Prop
+
+def PresidentialAssumptionOfOffice.valid
+    (a : PresidentialAssumptionOfOffice) : Prop :=
+  a.ceasesToBeAssemblyMember ∧ a.daysAfterElection ≤ 5 ∧
+  a.swearsOrAffirmsFaithfulnessAndConstitutionalObedience
+
+/-- Section 88: a person may hold the presidency for no more than two terms;
+a partial vacancy-filling period is not counted as a term. -/
+structure PresidentialTermLimit where
+  completedOrCountedTerms : Nat
+  electedToFillVacancy : Prop
+  partialVacancyPeriodExcluded : Prop
+
+def PresidentialTermLimit.valid (t : PresidentialTermLimit) : Prop :=
+  t.completedOrCountedTerms ≤ 2 ∧
+  (t.electedToFillVacancy → t.partialVacancyPeriodExcluded)
+
+/-- Section 89: removal requires a two-thirds supporting vote and one of
+three exhaustive constitutional grounds. -/
+inductive PresidentialRemovalGround where
+  | seriousViolationOfConstitutionOrLaw
+  | seriousMisconduct
+  | inabilityToPerformFunctions
+  deriving DecidableEq, Repr
+
+structure PresidentialRemoval where
+  votesFor : Nat
+  totalAssemblyMembers : Nat
+  ground : PresidentialRemovalGround
+
+def PresidentialRemoval.valid (r : PresidentialRemoval) : Prop :=
+  r.votesFor * 3 ≥ r.totalAssemblyMembers * 2
+
+/-- Section 90: acting presidential succession order. -/
+inductive ActingPresidentSource where
+  | deputyPresident
+  | ministerDesignatedByPresident
+  | ministerDesignatedByCabinet
+  | speakerPendingAssemblyDesignation
+  deriving DecidableEq, Repr
+
+def actingPresidentOrder : List ActingPresidentSource :=
+  [ .deputyPresident, .ministerDesignatedByPresident
+  , .ministerDesignatedByCabinet, .speakerPendingAssemblyDesignation ]
+
+/-- Section 91: Cabinet membership and appointment constraints. -/
+structure CabinetComposition where
+  presidentHeadsCabinet : Prop
+  deputyPresidentAppointed : Prop
+  ministersAppointed : Prop
+  deputyPresidentSelectedFromAssembly : Prop
+  ministersFromOutsideAssembly : Nat
+  leaderOfGovernmentBusinessAppointed : Prop
+
+def CabinetComposition.valid (c : CabinetComposition) : Prop :=
+  c.presidentHeadsCabinet ∧ c.deputyPresidentAppointed ∧
+  c.ministersAppointed ∧ c.deputyPresidentSelectedFromAssembly ∧
+  c.ministersFromOutsideAssembly ≤ 2 ∧
+  c.leaderOfGovernmentBusinessAppointed
+
+/-- Section 92: collective and individual accountability and reporting. -/
+structure CabinetAccountability where
+  collectivelyAccountableToParliament : Prop
+  individuallyAccountableToParliament : Prop
+  actsInAccordanceWithConstitution : Prop
+  fullAndRegularReportsToParliament : Prop
+
+def CabinetAccountability.compliant (a : CabinetAccountability) : Prop :=
+  a.collectivelyAccountableToParliament ∧
+  a.individuallyAccountableToParliament ∧
+  a.actsInAccordanceWithConstitution ∧ a.fullAndRegularReportsToParliament
+
+/-- Section 93: no more than two Deputy Ministers may be appointed from
+outside the National Assembly. -/
+structure DeputyMinisterAppointments where
+  appointedFromOutsideAssembly : Nat
+  accountableToParliament : Prop
+
+def DeputyMinisterAppointments.valid (d : DeputyMinisterAppointments) : Prop :=
+  d.appointedFromOutsideAssembly ≤ 2 ∧ d.accountableToParliament
+
+/-- Section 96: Cabinet members and Deputy Ministers are subject to the
+statutory ethics code and the express conflict/enrichment prohibitions. -/
+structure ExecutiveEthics where
+  compliesWithNationalEthicsCode : Prop
+  undertakesNoOtherPaidWork : Prop
+  avoidsInconsistentConductAndConflicts : Prop
+  doesNotUseOfficeOrInformationForImproperEnrichment : Prop
+
+def ExecutiveEthics.compliant (e : ExecutiveEthics) : Prop :=
+  e.compliesWithNationalEthicsCode ∧ e.undertakesNoOtherPaidWork ∧
+  e.avoidsInconsistentConductAndConflicts ∧
+  e.doesNotUseOfficeOrInformationForImproperEnrichment
+
+/-- Sections 97–99 distinguish transfer, temporary assignment and
+inter-sphere assignment of executive functions. -/
+structure InterMemberFunctionTransfer where
+  transferByPresidentialProclamation : Prop
+  administrationOrFunctionEntrustedToAnotherMember : Prop
+
+structure TemporaryExecutiveAssignment where
+  recipientMemberAbsentOrUnable : Prop
+  assignedPowerOrFunctionBelongsToAnotherMember : Prop
+
+structure InterSphereFunctionAssignment where
+  agreementBetweenCabinetMemberAndRecipient : Prop
+  consistentWithEnablingAct : Prop
+  takesEffectByPresidentialProclamation : Prop
+
+def InterSphereFunctionAssignment.valid
+    (a : InterSphereFunctionAssignment) : Prop :=
+  a.agreementBetweenCabinetMemberAndRecipient ∧
+  a.consistentWithEnablingAct ∧ a.takesEffectByPresidentialProclamation
+
+/-- Section 100: intervention is triggered by provincial failure to fulfil
+an executive obligation and is limited to the necessary constitutional
+grounds and procedural safeguards. -/
+inductive NationalInterventionGround where
+  | essentialNationalOrMinimumServiceStandards
+  | economicUnity
+  | nationalSecurity
+  | preventUnreasonablePrejudiceToOtherProvinceOrCountry
+  deriving DecidableEq, Repr
+
+structure NationalProvincialIntervention where
+  provinceFailsToFulfilExecutiveObligation : Prop
+  directiveDescribesFailureAndRequiredSteps : Prop
+  assumesResponsibilityOnlyToNecessaryExtent : Prop
+  ground : NationalInterventionGround
+  noticeToNCOPWithinDays : Nat
+  councilDisapprovesWithin180Days : Prop
+  councilHasNotApprovedBy180Days : Prop
+  councilReviewsInterventionRegularly : Prop
+
+def NationalProvincialIntervention.procedurallyValid
+    (i : NationalProvincialIntervention) : Prop :=
+  i.provinceFailsToFulfilExecutiveObligation ∧
+  i.directiveDescribesFailureAndRequiredSteps ∧
+  i.assumesResponsibilityOnlyToNecessaryExtent ∧
+  i.noticeToNCOPWithinDays ≤ 14 ∧
+  ¬ i.councilDisapprovesWithin180Days ∧
+  ¬ i.councilHasNotApprovedBy180Days ∧
+  i.councilReviewsInterventionRegularly
+
+/-- Section 101: decisions with legal consequences or taken under
+legislation must be written; specified decisions require countersignature. -/
+structure PresidentialDecisionForm where
+  takenUnderLegislationOrHasLegalConsequences : Prop
+  decisionInWriting : Prop
+  concernsFunctionAssignedToOtherCabinetMember : Prop
+  countersignedByAssignedCabinetMember : Prop
+  subordinateInstrumentsPubliclyAccessible : Prop
+
+def PresidentialDecisionForm.compliant
+    (d : PresidentialDecisionForm) : Prop :=
+  (d.takenUnderLegislationOrHasLegalConsequences → d.decisionInWriting) ∧
+  (d.concernsFunctionAssignedToOtherCabinetMember →
+    d.countersignedByAssignedCabinetMember) ∧
+  d.subordinateInstrumentsPubliclyAccessible
+
+/-- Section 102: motions of no confidence require a majority of all Assembly
+members, not merely a majority of votes cast. -/
+structure MotionOfNoConfidence where
+  concernsPresident : Prop
+  votesFor : Nat
+  totalAssemblyMembers : Nat
+  cabinetReconstitutedWhenMotionExcludesPresident : Prop
+  presidentAndCabinetResignWhenMotionTargetsPresident : Prop
+
+def MotionOfNoConfidence.valid (m : MotionOfNoConfidence) : Prop :=
+  m.votesFor * 2 > m.totalAssemblyMembers ∧
+  (if m.concernsPresident then
+    m.presidentAndCabinetResignWhenMotionTargetsPresident
+  else m.cabinetReconstitutedWhenMotionExcludesPresident)
+
+end SouthAfricaConstitution.Executive
