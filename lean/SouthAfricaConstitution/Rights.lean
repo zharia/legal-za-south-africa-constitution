@@ -49,6 +49,7 @@ inductive Right where
   | assemblyDemonstrationPicketPetition
   | association
   | politicalRights
+  | citizenship
   | movementAndResidence
   | tradeOccupationProfession
   | labourRelations
@@ -79,7 +80,8 @@ def sectionOf : Right → Nat
   | .assemblyDemonstrationPicketPetition => 17
   | .association => 18
   | .politicalRights => 19
-  | .movementAndResidence => 20
+  | .citizenship => 20
+  | .movementAndResidence => 21
   | .tradeOccupationProfession => 22
   | .labourRelations => 23
   | .environment => 24
@@ -100,7 +102,7 @@ def catalogue : List Right :=
   [ .equality, .humanDignity, .life, .freedomAndSecurityOfPerson
   , .slaveryServitudeForcedLabour, .privacy, .religionBeliefOpinion
   , .expression, .assemblyDemonstrationPicketPetition, .association
-  , .politicalRights, .movementAndResidence, .tradeOccupationProfession
+  , .politicalRights, .citizenship, .movementAndResidence, .tradeOccupationProfession
   , .labourRelations, .environment, .property, .housing
   , .healthFoodWaterSocialSecurity, .children, .education
   , .languageAndCulture, .culturalReligiousLinguisticCommunities
