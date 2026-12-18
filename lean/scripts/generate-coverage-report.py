@@ -58,7 +58,7 @@ def render() -> str:
     lines = [
         "# Clause coverage and review status",
         "",
-        "Generated from CLAUSE_COVERAGE.tsv, CLAUSE_REVIEW_LOG.tsv and CHAPTER14_REVIEW_LOG.tsv.",
+        "Generated from CLAUSE_COVERAGE.tsv, CLAUSE_REVIEW_LOG.tsv, CHAPTER14_REVIEW_LOG.tsv and CHAPTER14_CLAUSE_AUDIT.tsv.",
         "This report distinguishes source indexing from semantic legal review.",
         "",
         "## Indexed source corpus",
