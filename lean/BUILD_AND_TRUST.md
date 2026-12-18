@@ -1,0 +1,79 @@
+# Lean build, proof trust and reproducibility
+
+## Pinned toolchain
+
+The project pins Lean in `lean-toolchain`:
+
+```text
+leanprover/lean4:v4.37.1
+```
+
+The Lake project is defined in `lakefile.toml`. It declares one default library target,
+`SouthAfricaConstitution`, and no `require` dependencies. The 17 Lean source files
+import only `Lean` or another project module. There are no third-party Lean packages
+to resolve or vendor. Accordingly, CI builds directly with `lake build`; it does
+not run `lake update` or silently refresh a dependency manifest.
+
+## Reproduction
+
+From the `lean/` directory, with the pinned toolchain installed:
+
+```sh
+lake build
+bash scripts/check-source-baseline.sh
+bash scripts/check-provision-index.sh
+python3 scripts/check-section7-matrix.py
+python3 scripts/check-case-law-register.py
+python3 scripts/check-clause-review-log.py
+python3 scripts/check-amendment-register.py
+python3 scripts/generate-clause-coverage.py --check
+python3 scripts/generate-coverage-report.py --check
+python3 scripts/check-clause-coverage.py
+```
+
+CI runs the same commands and rejects source-baseline drift, malformed section or
+review indexes, incomplete section 7(2) source mapping, duplicate case citations,
+inconsistent amendment metadata, stale generated coverage reports, and explicit
+`axiom`, `unsafe`, `sorry` or `admit` declarations in Lean source. A successful
+run also publishes a GitHub Actions job summary with the toolchain and guard results.
+
+## What the proof checker establishes
+
+Lean elaborates declarations into proof terms. The Lean kernel checks theorem
+proof terms against their stated types. The project does not use custom axioms,
+unsafe declarations, admitted proofs or proof placeholders. The current source
+audit also found no use of `native_decide`, `run_tac` or `implemented_by`.
+
+The practical trusted computing base therefore includes:
+
+1. the Lean kernel and the correctness of the Lean 4.37.1 toolchain binary;
+2. Lean's `Init`/core and `Lean` standard-library environment used by the project;
+3. the elaborator and tactic implementations insofar as they construct proof terms
+   (the kernel still checks those terms);
+4. the operating system, compiler/runtime and CI execution environment; and
+5. the correctness of the source text, definitions, assumptions and interpretation
+   supplied by the project authors.
+
+The absence of project axioms does not make the legal model self-validating. A
+theorem proves a consequence of its formal premises; it does not establish that
+those premises accurately capture current South African law or the facts of a
+real dispute.
+
+## Reproducibility limits
+
+The Lean toolchain and project dependency declaration are pinned, and the
+constitutional source snapshot is checked by Git blob ID. The GitHub Actions
+runner label remains `ubuntu-latest`, and hosted runner images and action
+implementations may change over time. The workflow is therefore reproducible at
+the source/toolchain level but is not yet a hermetic, bit-for-bit reproducible
+build environment. A fully hermetic build would require a pinned runner image,
+pinned action commit SHAs, and an archived toolchain/container image.
+
+## Current verification boundary
+
+A successful build establishes that the encoded definitions and proofs compile.
+It does not establish exhaustive clause coverage, correctness of every legal
+interpretation, current-law status of every provision, or independent legal
+approval. Those limitations are tracked in `PROGRESS.md`,
+`FORMALIZATION_STATUS.md`, `COVERAGE_REPORT.md` and
+`AMENDMENT_REGISTER.md`.
