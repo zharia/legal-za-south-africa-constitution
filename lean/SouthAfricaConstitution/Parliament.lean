@@ -183,6 +183,8 @@ structure NationalAssemblyMemberEligibility where
   servingSentenceExceeding12MonthsWithoutFineOption : Prop
   appealPendingOrSentenceSetAsideOrReduced : Prop
   fiveYearsSinceSentenceCompleted : Prop
+  memberOfNCOPOrProvincialLegislatureOrMunicipalCouncil : Prop
+  nationalLegislationPermitsCandidateDespiteStateServiceOrIncompatibleMembership : Prop
   nationalLegislationProvidesAdditionalDisqualifications : Prop
 
 def NationalAssemblyMemberEligibility.eligible
@@ -192,9 +194,22 @@ def NationalAssemblyMemberEligibility.eligible
     m.exceptionUnderNationalLegislation) ∧
   ¬ m.unrehabilitatedInsolvent ∧
   ¬ m.declaredOfUnsoundMindByCourt ∧
+  ¬ m.memberOfNCOPOrProvincialLegislatureOrMunicipalCouncil ∧
   (¬ m.servingSentenceExceeding12MonthsWithoutFineOption ∨
     m.appealPendingOrSentenceSetAsideOrReduced ∨
     m.fiveYearsSinceSentenceCompleted)
+
+/-- Section 47(2): national legislation may permit candidacy despite
+the state-service and incompatible-membership exclusions, subject to limits. -/
+def NationalAssemblyMemberEligibility.mayStandAsCandidate
+    (m : NationalAssemblyMemberEligibility) : Prop :=
+  m.eligible ∨
+  (m.nationalLegislationPermitsCandidateDespiteStateServiceOrIncompatibleMembership ∧
+    m.southAfricanCitizen ∧ m.qualifiedToVoteForAssembly ∧
+    ¬ m.unrehabilitatedInsolvent ∧ ¬ m.declaredOfUnsoundMindByCourt ∧
+    (¬ m.servingSentenceExceeding12MonthsWithoutFineOption ∨
+      m.appealPendingOrSentenceSetAsideOrReduced ∨
+      m.fiveYearsSinceSentenceCompleted))
 
 /-- Section 49–50: Assembly term and dissolution trigger the general
 election process, with the caretaker period ending at the next Assembly. -/
@@ -203,13 +218,18 @@ structure NationalAssemblyTerm where
   termEndsOrAssemblyDissolved : Prop
   electionWithinDays : Nat
   assemblyContinuesUntilNextElection : Prop
+  electionResultNotDeclaredWithinSection190Period : Prop
+  electionSetAsideByCourt : Prop
+  presidentCallsRepeatElectionWithin90Days : Prop
   assemblyDissolvedUnderSection50 : Prop
 
 def NationalAssemblyTerm.valid (t : NationalAssemblyTerm) : Prop :=
   t.termYears = 5 ∧
   (t.termEndsOrAssemblyDissolved → t.electionWithinDays ≤ 90) ∧
-  (¬ t.assemblyDissolvedUnderSection50 →
-    t.assemblyContinuesUntilNextElection)
+  ((t.electionResultNotDeclaredWithinSection190Period ∨
+    t.electionSetAsideByCourt) →
+    t.presidentCallsRepeatElectionWithin90Days) ∧
+  t.assemblyContinuesUntilNextElection
 
 /-- Section 53: the Speaker has a casting vote on an equality, but no
 deliberative vote except for the specified constitutional supermajority
@@ -227,6 +247,122 @@ def AssemblyPresidingVote.valid (v : AssemblyPresidingVote) : Prop :=
     v.presidingMember ∧ v.presidingMemberCastsCastingVote) ∧
   (v.presidingMemberCastsDeliberativeVote →
     v.presidingMember ∧ v.questionRequiresSpecifiedConstitutionalThreshold)
+
+
+/-- Section 42(5)–(6): the President may summon an extraordinary sitting;
+the seat may be changed only by an Act passed under section 76(1) and (5). -/
+structure ParliamentSeatAndExtraordinarySitting where
+  presidentMaySummonParliamentForSpecialBusiness : Prop
+  seatIsCapeTownUnlessChangedByAct : Prop
+  seatChangeActFollowsSection76_1_and_5 : Prop
+
+def ParliamentSeatAndExtraordinarySitting.valid
+    (p : ParliamentSeatAndExtraordinarySitting) : Prop :=
+  p.presidentMaySummonParliamentForSpecialBusiness ∧
+  p.seatIsCapeTownUnlessChangedByAct ∧ p.seatChangeActFollowsSection76_1_and_5
+
+/-- Section 45: joint rules and committee arrangements for the joint
+business of both Houses, including constitutional review. -/
+structure JointRulesAndCommittees where
+  jointRulesCommitteeEstablished : Prop
+  proceduresAndTimeLimitsForLegislativeProcess : Prop
+  jointCommitteesForSections74And75Bills : Prop
+  constitutionalReviewCommitteeMeetsAtLeastAnnually : Prop
+  jointBusinessAndCommitteeRulesProvided : Prop
+  jointCommitteePrivilegesEqualHousePrivileges : Prop
+
+def JointRulesAndCommittees.valid (j : JointRulesAndCommittees) : Prop :=
+  j.jointRulesCommitteeEstablished ∧
+  j.proceduresAndTimeLimitsForLegislativeProcess ∧
+  j.jointCommitteesForSections74And75Bills ∧
+  j.constitutionalReviewCommitteeMeetsAtLeastAnnually ∧
+  j.jointBusinessAndCommitteeRulesProvided ∧
+  j.jointCommitteePrivilegesEqualHousePrivileges
+
+/-- Section 48: Assembly members swear or affirm before beginning their
+functions, using the Schedule 2 form. -/
+structure AssemblyMemberOath where
+  beginsAssemblyFunctions : Prop
+  oathTakenUnderSchedule2 : Prop
+
+def AssemblyMemberOath.valid (o : AssemblyMemberOath) : Prop :=
+  o.beginsAssemblyFunctions → o.oathTakenUnderSchedule2
+
+/-- Section 51: first sitting within 14 days, Chief Justice sets its time,
+and extraordinary/alternative-place sittings are constrained. -/
+structure AssemblySittings where
+  firstSittingAfterElection : Prop
+  daysAfterElectionResult : Nat
+  timeAndDateSetByChiefJustice : Prop
+  AssemblyDeterminesOtherSittingsAndRecess : Prop
+  presidentMaySummonExtraordinarySitting : Prop
+  alternativePlaceSitting : Prop
+  alternativePlaceGroundIsPublicInterestSecurityOrConvenience : Prop
+  alternativePlaceProvidedForInAssemblyRules : Prop
+
+def AssemblySittings.valid (s : AssemblySittings) : Prop :=
+  (s.firstSittingAfterElection →
+    s.daysAfterElectionResult ≤ 14 ∧ s.timeAndDateSetByChiefJustice) ∧
+  s.AssemblyDeterminesOtherSittingsAndRecess ∧
+  s.presidentMaySummonExtraordinarySitting ∧
+  (s.alternativePlaceSitting →
+    s.alternativePlaceGroundIsPublicInterestSecurityOrConvenience ∧
+    s.alternativePlaceProvidedForInAssemblyRules)
+
+/-- Section 52 (the source transcription labels this heading 53): the
+Assembly elects Speaker and Deputy Speaker and follows Schedule 3 Part A. -/
+structure AssemblyPresidingOfficers where
+  speakerAndDeputyElectedFromMembers : Prop
+  electedAtFirstSittingOrWhenVacancy : Prop
+  chiefJusticeOrDesignatedJudgePresidesOverSpeakerElection : Prop
+  speakerPresidesOverDeputyElection : Prop
+  schedule3PartAProcedureApplied : Prop
+  removalByAssemblyResolution : Prop
+  majorityOfMembersPresentForRemoval : Prop
+
+def AssemblyPresidingOfficers.valid
+    (p : AssemblyPresidingOfficers) : Prop :=
+  p.speakerAndDeputyElectedFromMembers ∧
+  p.electedAtFirstSittingOrWhenVacancy ∧
+  p.chiefJusticeOrDesignatedJudgePresidesOverSpeakerElection ∧
+  p.speakerPresidesOverDeputyElection ∧ p.schedule3PartAProcedureApplied ∧
+  (p.removalByAssemblyResolution → p.majorityOfMembersPresentForRemoval)
+
+/-- Section 54: non-member Cabinet members and Deputy Ministers may attend
+and speak in the Assembly, but may not vote. -/
+structure NonMemberExecutiveAssemblyParticipation where
+  mayAttendAndSpeak : Prop
+  subjectToAssemblyRules : Prop
+  mayNotVote : Prop
+
+def NonMemberExecutiveAssemblyParticipation.valid
+    (p : NonMemberExecutiveAssemblyParticipation) : Prop :=
+  p.mayAttendAndSpeak ∧ p.subjectToAssemblyRules ∧ p.mayNotVote
+
+/-- Sections 55–56: legislative initiative, executive accountability,
+oversight, compulsory evidence and petitions. -/
+structure NationalAssemblyOversightAndEvidence where
+  mayConsiderPassAmendOrRejectLegislation : Prop
+  mayInitiateOrPrepareNonMoneyBills : Prop
+  accountabilityMechanismsForNationalExecutiveOrgans : Prop
+  oversightOfExecutiveAuthorityAndImplementation : Prop
+  oversightOfAnyNationalOrganOfState : Prop
+  maySummonPersonsForEvidenceOrDocuments : Prop
+  mayRequireReportsFromPersonsOrInstitutions : Prop
+  compulsionAuthorisedByNationalLawOrAssemblyRules : Prop
+  mayReceivePetitionsRepresentationsAndSubmissions : Prop
+
+def NationalAssemblyOversightAndEvidence.valid
+    (a : NationalAssemblyOversightAndEvidence) : Prop :=
+  a.mayConsiderPassAmendOrRejectLegislation ∧
+  a.mayInitiateOrPrepareNonMoneyBills ∧
+  a.accountabilityMechanismsForNationalExecutiveOrgans ∧
+  a.oversightOfExecutiveAuthorityAndImplementation ∧
+  a.oversightOfAnyNationalOrganOfState ∧
+  a.maySummonPersonsForEvidenceOrDocuments ∧
+  a.mayRequireReportsFromPersonsOrInstitutions ∧
+  a.compulsionAuthorisedByNationalLawOrAssemblyRules ∧
+  a.mayReceivePetitionsRepresentationsAndSubmissions
 
 /-- Sections 57 and 70: each House controls its internal arrangements and
 procedures, establishes committees, and protects minority participation,
