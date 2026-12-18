@@ -48,6 +48,7 @@ jobs:
           python3 scripts/check-chapter6-clause-audit.py
           python3 scripts/check-chapter7-clause-audit.py
           python3 scripts/check-chapter8-clause-audit.py
+          python3 scripts/check-chapter9-clause-audit.py
           python3 scripts/check-chapter12-clause-audit.py
           python3 scripts/check-amendment-register.py
           python3 scripts/generate-clause-coverage.py --check
@@ -68,6 +69,6 @@ jobs:
             echo "- Lake version: $(lake --version)"
             echo "- External Lake dependencies: none declared; only Lean core/standard library imports are used."
             echo "- Build: all default constitutional-model targets compiled successfully."
-            echo "- Repository guards: pinned source baseline, 243-section index, 108-cell section 7 matrix, case-law register, 33-entry Bill of Rights review log, 13-entry Chapter 14 review log and 24-row Chapter 1, 239-row Chapter 2, 22-row Chapter 3, 320-row Chapter 4, 97-row Chapter 5, 288-row Chapter 6, 103-row Chapter 7, 124-row Chapter 8, seven-row Chapter 12 and 24-row Chapter 14 clause audits, amendment consistency, generated clause register/report, and placeholder scan."
+            echo "- Repository guards: pinned source baseline, 243-section index, 108-cell section 7 matrix, case-law register, 33-entry Bill of Rights review log, 13-entry Chapter 14 review log and 24-row Chapter 1, 239-row Chapter 2, 22-row Chapter 3, 320-row Chapter 4, 97-row Chapter 5, 288-row Chapter 6, 103-row Chapter 7, 124-row Chapter 8, 84-row Chapter 9, seven-row Chapter 12 and 24-row Chapter 14 clause audits, amendment consistency, generated clause register/report, and placeholder scan."
             echo "- Trust assumptions and reproducibility limits: see BUILD_AND_TRUST.md."
           } >> "$GITHUB_STEP_SUMMARY"
