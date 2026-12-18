@@ -356,3 +356,25 @@ twelve-entry list contains no duplicate language, and
 South African Sign Language. These are exact catalogue proofs; they do not
 decide the jurisprudential content of the founding values or the practical
 adequacy of language measures.
+
+
+## Glenister: section 7(2) and anti-corruption independence
+
+The majority's holding in *Glenister v President* [2011] ZACC 6,
+paragraphs 189–196, is now represented by
+`GlenisterAntiCorruptionMechanism.constitutionallyAdequate`. It records
+the required mechanism, structural and operational autonomy, protection
+from undue political interference, reasonable and effective measures, and
+consideration of international law in interpreting the duty.
+
+The negative proof anchors are:
+
+- `glenister_no_adequate_mechanism_without_establishment`
+- `glenister_no_adequate_mechanism_without_structural_autonomy`
+- `glenister_no_adequate_mechanism_without_operational_autonomy`
+
+This is a targeted formalisation of the majority's corruption-specific
+application of section 7(2), not a universal institutional template. The
+State retains a choice among reasonable forms; adequacy and independence
+remain evaluative legal questions. The full majority/minority reasoning and
+later treatment are not claimed to be exhaustively modelled.
