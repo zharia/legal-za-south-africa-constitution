@@ -7,22 +7,22 @@
 | No. | Instrument | Year | Source audit status |
 |---:|---|---:|---|
 | 1 | Constitution First Amendment Act (Act 35 of 1997) | 1997 | Commencement and subject chronology recorded; provision-level redline and savings/transition audit outstanding |
-| 2 | Constitution Second Amendment Act (Act 65 of 1998) | 1998 | Instrument identified; clause and commencement audit outstanding |
-| 3 | Constitution Third Amendment Act (Act 87 of 1998) | 1998 | Instrument identified; clause and commencement audit outstanding |
-| 4 | Constitution Fourth Amendment Act (Act 3 of 1999) | 1999 | Instrument identified; clause and commencement audit outstanding |
-| 5 | Constitution Fifth Amendment Act (Act 2 of 1999) | 1999 | Instrument identified; clause and commencement audit outstanding |
-| 6 | Constitution Sixth Amendment Act (Act 34 of 2001) | 2001 | Instrument identified; clause and commencement audit outstanding |
-| 7 | Constitution Seventh Amendment Act (Act 61 of 2001) | 2001 | Instrument identified; clause and commencement audit outstanding |
-| 8 | Constitution Eighth Amendment Act (Act 18 of 2002) | 2002 | Instrument identified; clause and commencement audit outstanding |
-| 9 | Constitution Ninth Amendment Act (Act 21 of 2002) | 2002 | Instrument identified; clause and commencement audit outstanding |
-| 10 | Constitution Tenth Amendment Act (Act 2 of 2003) | 2003 | Instrument identified; clause and commencement audit outstanding |
-| 11 | Constitution Eleventh Amendment Act (Act 3 of 2003) | 2003 | Instrument identified; clause and commencement audit outstanding |
-| 12 | Constitution Twelfth Amendment Act | 2005 | Instrument identified; clause and commencement audit outstanding |
-| 13 | Constitution Thirteenth Amendment Act (Act 23 of 2007) | 2007 | Instrument identified; clause and commencement audit outstanding |
-| 14 | Constitution Fourteenth Amendment Act | 2008 | Instrument identified; clause and commencement audit outstanding |
-| 15 | Constitution Fifteenth Amendment Act | 2008 | Instrument identified; clause and commencement audit outstanding |
-| 16 | Constitution Sixteenth Amendment Act | 2009 | Instrument identified; clause and commencement audit outstanding |
-| 17 | Constitution Seventeenth Amendment Act | 2012 | Instrument identified; clause and commencement audit outstanding |
+| 2 | Constitution Second Amendment Act (Act 65 of 1998) | 1998 | Commencement and subject chronology recorded; provision-level redline and savings/transition audit outstanding |
+| 3 | Constitution Third Amendment Act (Act 87 of 1998) | 1998 | Commencement and subject chronology recorded; provision-level redline and savings/transition audit outstanding |
+| 4 | Constitution Fourth Amendment Act (Act 3 of 1999) | 1999 | Commencement and subject chronology recorded; provision-level redline and savings/transition audit outstanding |
+| 5 | Constitution Fifth Amendment Act (Act 2 of 1999) | 1999 | Commencement and subject chronology recorded; provision-level redline and savings/transition audit outstanding |
+| 6 | Constitution Sixth Amendment Act (Act 34 of 2001) | 2001 | Commencement and subject chronology recorded; provision-level redline and savings/transition audit outstanding |
+| 7 | Constitution Seventh Amendment Act (Act 61 of 2001) | 2001 | Commencement and subject chronology recorded; provision-level redline and savings/transition audit outstanding |
+| 8 | Constitution Eighth Amendment Act (Act 18 of 2002) | 2002 | Commencement and subject chronology recorded; provision-level redline and savings/transition audit outstanding |
+| 9 | Constitution Ninth Amendment Act (Act 21 of 2002) | 2002 | Commencement and subject chronology recorded; provision-level redline and savings/transition audit outstanding |
+| 10 | Constitution Tenth Amendment Act (Act 2 of 2003) | 2003 | Commencement and subject chronology recorded; provision-level redline and savings/transition audit outstanding |
+| 11 | Constitution Eleventh Amendment Act (Act 3 of 2003) | 2003 | Commencement and subject chronology recorded; provision-level redline and savings/transition audit outstanding |
+| 12 | Constitution Twelfth Amendment Act | 2005 | Commencement and subject chronology recorded; provision-level redline and savings/transition audit outstanding |
+| 13 | Constitution Thirteenth Amendment Act (Act 23 of 2007) | 2007 | Commencement and subject chronology recorded; provision-level redline and savings/transition audit outstanding |
+| 14 | Constitution Fourteenth Amendment Act | 2008 | Commencement and subject chronology recorded; provision-level redline and savings/transition audit outstanding |
+| 15 | Constitution Fifteenth Amendment Act | 2008 | Commencement and subject chronology recorded; provision-level redline and savings/transition audit outstanding |
+| 16 | Constitution Sixteenth Amendment Act | 2009 | Commencement and subject chronology recorded; provision-level redline and savings/transition audit outstanding |
+| 17 | Constitution Seventeenth Amendment Act | 2012 | Commencement and subject chronology recorded; provision-level redline and savings/transition audit outstanding |
 | 18 | Constitution Eighteenth Amendment Act (Act 3 of 2023) | 2023 | Section 6 changes modelled; current amended text operative by 26 June 2026 at latest; exact commencement date disputed (26 March signature/index versus 26 June Gazette publication/immediate effect) |
 
 The Department of Justice amendments page, marked "Text as at 3 December
