@@ -173,7 +173,8 @@ structure ConstitutionalJudgeTerm where
   judicialRemunerationNotReduced : Prop
 
 def ConstitutionalJudgeTerm.valid (t : ConstitutionalJudgeTerm) : Prop :=
-  (t.yearsInOffice ≤ 12 ∨ t.ageAtEnd ≥ 70 ∨ t.termExtensionAuthorisedByAct) ∧
+  ((t.yearsInOffice ≤ 12 ∧ t.ageAtEnd ≤ 70) ∨
+    t.termExtensionAuthorisedByAct) ∧
   t.nonRenewableTerm ∧ t.judicialRemunerationNotReduced
 
 /-- Section 179: a single national prosecuting authority, with statutory
