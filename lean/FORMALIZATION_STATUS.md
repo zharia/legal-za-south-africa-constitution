@@ -79,7 +79,7 @@
 - [x] Schedule 2 oath office groups and judicial oath commitments.
 - [x] Schedule 3 nomination, secret-ballot, majority, elimination/tie and NCOP delegate-allocation procedures.
 - [x] Schedules 4 and 5 functional-area lists in Parts A and B, with count theorems.
-- [x] Schedule 6's 28-item subject index and four annexure identifiers; Schedule 6 items 3–13, 16, 18–28 and Annexures A–D now have additional operative transitional models. Schedule 3 Part B now models residual NCOP seat allocation and tie-breaks. Verification pending for the latest Schedule 6/Schedule 3 commits.
+- [x] Schedule 6's 28-item subject index and four annexure identifiers; Schedule 6 items 3–13, 16, 18–28 and Annexures A–D now have additional operative transitional models. Schedule 3 Part B now models residual NCOP seat allocation and tie-breaks. Schedule 6 and Schedule 3 additions through commit `60cd037` passed Lean CI runs `50270128016`, `50270166206`, `50270203497`, `50270250664` and `50270256313`. Annexure A–C refinements and section 102 no-confidence rules are pending CI.
 - [ ] Formalise all operative clauses and temporal effects in Schedule 6 and Annexures A–D.
 - [x] Enumerate the eleven Acts in the supplied Schedule 7 repeal table.
 - [ ] Audit repeal qualifications, saving provisions and continuing effects against authoritative law.
