@@ -44,12 +44,12 @@ def render() -> str:
     chapter6_audit = read_tsv(CHAPTER6_AUDIT)
     chapter12_audit = read_tsv(CHAPTER12_AUDIT)
     chapter14_audit = read_tsv(CHAPTER14_AUDIT)
-    if len(chapter1_audit) != 27:
+    if len(chapter1_audit) != 24:
         raise SystemExit(f"Expected 24 Chapter 1 clause audit rows, found {len(chapter1_audit)}")
     chapter1_classes = Counter(r["coverage_class"] for r in chapter1_audit)
     if chapter1_classes != Counter({"PARTIAL": 24}):
         raise SystemExit(f"Unexpected Chapter 1 clause audit classification: {chapter1_classes}")
-    if len(chapter2_audit) != 250:
+    if len(chapter2_audit) != 239:
         raise SystemExit(f"Expected 239 Chapter 2 clause audit rows, found {len(chapter2_audit)}")
     chapter2_classes = Counter(r["coverage_class"] for r in chapter2_audit)
     if chapter2_classes != Counter({"PARTIAL": 239}):
@@ -59,17 +59,17 @@ def render() -> str:
     chapter3_classes = Counter(r["coverage_class"] for r in chapter3_audit)
     if chapter3_classes != Counter({"PARTIAL": 22}):
         raise SystemExit(f"Unexpected Chapter 3 clause audit classification: {chapter3_classes}")
-    if len(chapter4_audit) != 338:
+    if len(chapter4_audit) != 320:
         raise SystemExit(f"Expected 320 Chapter 4 clause audit rows, found {len(chapter4_audit)}")
     chapter4_classes = Counter(r["coverage_class"] for r in chapter4_audit)
     if chapter4_classes != Counter({"PARTIAL": 320}):
         raise SystemExit(f"Unexpected Chapter 4 clause audit classification: {chapter4_classes}")
-    if len(chapter5_audit) != 105:
+    if len(chapter5_audit) != 97:
         raise SystemExit(f"Expected 97 Chapter 5 clause audit rows, found {len(chapter5_audit)}")
     chapter5_classes = Counter(r["coverage_class"] for r in chapter5_audit)
     if chapter5_classes != Counter({"PARTIAL": 97}):
         raise SystemExit(f"Unexpected Chapter 5 clause audit classification: {chapter5_classes}")
-    if len(chapter6_audit) != 300:
+    if len(chapter6_audit) != 288:
         raise SystemExit(f"Expected 288 Chapter 6 clause audit rows, found {len(chapter6_audit)}")
     chapter6_classes = Counter(r["coverage_class"] for r in chapter6_audit)
     if chapter6_classes != Counter({"PARTIAL": 288}):
@@ -92,8 +92,8 @@ def render() -> str:
 
     if len(sections) != 243:
         raise SystemExit(f"Expected 243 section records, found {len(sections)}")
-    if len(clauses) != 1693:
-        raise SystemExit(f"Expected 1,693 clause/text records, found {len(clauses)}")
+    if len(clauses) != 1699:
+        raise SystemExit(f"Expected 1,699 clause/text records, found {len(clauses)}")
     if len({r["section"] for r in sections}) != 243:
         raise SystemExit("Section index contains duplicate or missing section numbers")
     if any(r["semantic_assessment"] != "UNASSESSED" for r in sections):
