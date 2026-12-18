@@ -174,7 +174,7 @@ def LimitationAssessment.permitted (a : LimitationAssessment) : Prop :=
   a.openAndDemocraticSociety ∧
   a.basedOnHumanDignityEqualityAndFreedom ∧
   a.reasonableAndJustifiable ∧
-  a.listedFactorsTakenIntoAccount ∧
+  (∀ factor, factor ∈ section36Factors → factor ∈ a.factorsTakenIntoAccount) ∧
   a.allRelevantFactorsConsidered
 
 /-- Section 36(2): absent an authorised limitation, no right may be limited. -/
