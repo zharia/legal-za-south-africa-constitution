@@ -70,7 +70,7 @@
 - [ ] Complete clause-by-clause source audit for every right, qualification and cross-reference.
 - [ ] Add evidential and interpretive inputs for open-textured standards, including reasonableness, fairness, necessity and proportionality.
 - [ ] Validate section 37 interpretation and non-derogable extents against binding case law.
-- [x] Define the exhaustive 27-right × four-duty section 7(2) assessment domain (108 cells), with contextual applicability and legal/factual basis requirements. The matrix type enforces coverage and discharge where applicable; factual/legal assessments for the 108 cells remain to be populated.
+- [x] Define the exhaustive 27-right × four-duty section 7(2) assessment domain (108 cells). Matrix completeness now requires every pair exactly once, valid right/duty membership, non-empty legal-authority, factual-evidence and reasoning records, and discharge of every applicable duty. The actual 108 assessments remain unpopulated pending legal/factual evaluation; CI run `50278208745` passed.
 
 ### Chapters 3–14
 
