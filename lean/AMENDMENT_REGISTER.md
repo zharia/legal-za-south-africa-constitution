@@ -5,7 +5,7 @@
 ## Enacted amendment Acts
 
 | No. | Instrument | Year | Audit status | Provision-level findings |
-|---:|---|---:|---|
+|---:|---|---:|---|---|
 | 1 | Constitution First Amendment Act (Act 35 of 1997) | 1997 | Provision-level Gazette audit complete | Provision-level audit complete: ss 90(4), Schedule 2 item 1 and Schedule 6 item 22(2); deemed effective 4 February 1997. 
 | 2 | Constitution Second Amendment Act (Act 65 of 1998) | 1998 | Provision-level Gazette audit complete | Provision-level audit complete: s 159 substitution; s 178 JSC alternates; s 196(4)(g); SAHRC naming; Schedule 6 item 26 transition. 
 | 3 | Constitution Third Amendment Act (Act 87 of 1998) | 1998 | Provision-level Gazette audit complete | Provision-level audit complete: ss 155(6A) and 157(4) for cross-provincial municipal boundaries and ward delimitation. 
