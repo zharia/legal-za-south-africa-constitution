@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path("..")
 REGISTER = Path("CLAUSE_COVERAGE.tsv")
 INDEX = Path("PROVISION_COVERAGE.tsv")
+CHAPTER14_AUDIT = Path("CHAPTER14_CLAUSE_AUDIT.tsv")
 REQUIRED_COLUMNS = {
     "record_type", "section", "clause_path", "source_file", "line_start",
     "line_end", "lean_module", "source_mapping_status",
@@ -103,15 +104,34 @@ def main() -> None:
         else:
             fail(f"unknown section source-mapping status for section {number}")
 
+    with CHAPTER14_AUDIT.open(encoding="utf-8", newline="") as handle:
+        audit_rows = list(csv.DictReader(handle, delimiter="\\t"))
+    audit_by_span = {
+        (int(row["section"]), row["source_file"], row["source_line_start"], row["source_line_end"]): row
+        for row in audit_rows
+    }
+    if len(audit_rows) != 34 or len(audit_by_span) != 34:
+        fail("Chapter 14 audit must contain 34 unique source spans")
+
+    matched_audit: set[tuple[int, str, str, str]] = set()
     for row in clauses:
         number = int(row["section"])
         if number not in expected:
             fail(f"clause references unknown section {number}")
-        if row["semantic_assessment"] != "UNASSESSED":
-            fail(f"section {number} clause {row['clause_path']} was marked assessed")
-        if row["legal_currency_status"] != "NOT_A_CURRENT_LAW_AUDIT":
-            fail(f"section {number} clause {row['clause_path']} overstates legal currency")
+        key = (number, row["source_file"], row["line_start"], row["line_end"])
+        audit = audit_by_span.get(key)
+        expected_status = audit["coverage_class"] if audit else "UNASSESSED"
+        expected_currency = audit["legal_currency_status"] if audit else "NOT_A_CURRENT_LAW_AUDIT"
+        if row["semantic_assessment"] != expected_status:
+            fail(f"section {number} clause {row['clause_path']} has assessment {row['semantic_assessment']}; expected {expected_status}")
+        if row["legal_currency_status"] != expected_currency:
+            fail(f"section {number} clause {row['clause_path']} has incorrect legal-currency status")
+        if audit:
+            matched_audit.add(key)
         validate_lines(row, number)
+
+    if matched_audit != set(audit_by_span):
+        fail("Chapter 14 clause audit does not match the generated source register")
 
     if defective_headings != 6:
         fail(f"expected six explicitly recorded missing/defective headings, found {defective_headings}")
@@ -119,7 +139,7 @@ def main() -> None:
     print(
         f"Validated {len(sections)} section records and {len(clauses)} clause/text records; "
         f"{defective_headings} source-heading defects remain explicit. "
-        "No semantic or current-law coverage is inferred."
+        "Chapter 14: 34 modelled at historical-source level; remaining 1,659 clause/text records unassessed."
     )
 
 
