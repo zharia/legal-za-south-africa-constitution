@@ -14,6 +14,7 @@ import SouthAfricaConstitution.TraditionalLeadership
 import SouthAfricaConstitution.Finance
 import SouthAfricaConstitution.GeneralProvisions
 import SouthAfricaConstitution.Schedules
+import SouthAfricaConstitution.Interpretation
 
 /-!
 # South African Constitution — formal model
