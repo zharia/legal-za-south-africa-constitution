@@ -202,7 +202,7 @@ theorem section239_context_exception_excludes_organ_definition
     (hContext : o.contextIndicatesOtherwise) :
     ¬ o.isOrganOfState := by
   intro hOrgan
-  exact hContext hOrgan.1
+  exact False.elim (hOrgan.1 hContext)
 
 structure ConstitutionalTextConflict where
   differentTextsInconsistent : Prop
@@ -274,7 +274,7 @@ theorem section243_context_exception_suspends_default_commencement_reference
     (¬ c.contextIndicatesOtherwise →
       c.provisionReferencesUseThatProvisionCommencementDate) := by
   intro hNotContext
-  exact False.elim (hContext hNotContext)
+  exact False.elim (hNotContext hContext)
 
 /-- Section 234: Parliament may enact Charters of Rights consistent with
 the Constitution to amplify the culture of democracy and human rights. -/
@@ -322,13 +322,13 @@ theorem section239_context_exception_excludes_national_legislation_definition
     (hContext : l.contextIndicatesOtherwise) :
     ¬ l.nationalLegislation := by
   intro hNational
-  exact hContext hNational.1
+  exact False.elim (hNational.1 hContext)
 
 theorem section239_context_exception_excludes_provincial_legislation_definition
     (l : LegislationClassification)
     (hContext : l.contextIndicatesOtherwise) :
     ¬ l.provincialLegislation := by
   intro hProvincial
-  exact hContext hProvincial.1
+  exact False.elim (hProvincial.1 hContext)
 
 end SouthAfricaConstitution.GeneralProvisions
