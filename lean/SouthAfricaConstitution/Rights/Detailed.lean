@@ -272,9 +272,9 @@ theorem housingProtectionWithoutEvictionDoesNotDemandCourtOrder
 /-- Section 27: health, food, water, social security and emergency treatment. -/
 inductive SocialRight where
   | accessToHealthCareIncludingReproductiveCare
-  | sufficientFood
-  | sufficientWater
-  | socialSecurity
+  | accessToSufficientFood
+  | accessToSufficientWater
+  | accessToSocialSecurity
   | appropriateSocialAssistanceWhenUnableToSupportSelfAndDependants
   deriving DecidableEq, Repr
 
