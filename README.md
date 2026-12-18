@@ -41,6 +41,7 @@ The ambition is straightforward, but substantial: make the Constitution not only
 | **[Current-law source audit](lean/CURRENT_LAW_SOURCE_AUDIT.md)** | Official source hierarchy, amendment commencement chronology and the limits of the available consolidated text. |
 | **[Unnumbered source audit](lean/UNNUMBERED_TEXT_REGISTER.tsv)** | 121 previously unnumbered source spans classified, with model links and outstanding review status. |
 | **[Theorem dependency map](lean/THEOREM_DEPENDENCIES.md)** | Module import boundaries and selected proof chains, with remaining proof-analysis limits. |
+| **[Section 7(2) doctrinal framework](lean/SECTION7_DUTY_FRAMEWORK.tsv)** | Right-specific starting points and authorities for all 108 duty/right pairs; applicability and factual discharge remain contextual. |
 
 ## Why the Constitution matters
 
