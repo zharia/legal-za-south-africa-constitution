@@ -461,4 +461,41 @@ def ProvincialMunicipalIntervention.valid
   ((i.budgetOrRevenueMeasuresFailure ∨ i.financialCrisis) ∧
     i.provincialExecutiveCannotOrFailsOrInadequatelyExercisesPowers →
     i.nationalExecutiveIntervenesInProvincialExecutiveStead)
+
+
+/-! ## Section 163: organised local government -/
+
+/-- Section 163 requires a national Act, enacted under section 76, to
+recognise national and provincial organisations representing municipalities
+and to determine procedures for the three listed forms of participation.
+These are statutory-framework requirements, not a claim that a municipality
+must exercise every procedure in every instance. -/
+structure OrganisedLocalGovernment where
+  nationalActEnacted : Prop
+  section76ProcedureFollowed : Prop
+  nationalAndProvincialMunicipalOrganisationsRecognised : Prop
+  consultationProcedureDetermined : Prop
+  ncopRepresentativeDesignationProcedureDetermined : Prop
+  section221ProcessParticipationProcedureDetermined : Prop
+
+def OrganisedLocalGovernment.valid (o : OrganisedLocalGovernment) : Prop :=
+  o.nationalActEnacted ∧
+  o.section76ProcedureFollowed ∧
+  o.nationalAndProvincialMunicipalOrganisationsRecognised ∧
+  o.consultationProcedureDetermined ∧
+  o.ncopRepresentativeDesignationProcedureDetermined ∧
+  o.section221ProcessParticipationProcedureDetermined
+
+theorem section163_requires_section76_national_legislation
+    (o : OrganisedLocalGovernment) (h : o.valid) :
+    o.nationalActEnacted ∧ o.section76ProcedureFollowed := by
+  exact ⟨h.1, h.2.1⟩
+
+theorem section163_requires_all_three_participation_procedures
+    (o : OrganisedLocalGovernment) (h : o.valid) :
+    o.consultationProcedureDetermined ∧
+      o.ncopRepresentativeDesignationProcedureDetermined ∧
+      o.section221ProcessParticipationProcedureDetermined := by
+  exact ⟨h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2⟩
+
 end SouthAfricaConstitution.LocalGovernment
