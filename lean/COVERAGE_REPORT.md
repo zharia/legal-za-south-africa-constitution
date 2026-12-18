@@ -51,8 +51,8 @@ This report distinguishes source indexing from semantic legal review.
 
 | Coverage class | Clauses |
 |---|---:|
-| Modelled | 24 |
-| Partially modelled | 10 |
+| Modelled | 32 |
+| Partially modelled | 2 |
 | Unmodelled | 0 |
 
 The clause audit is a separate assessment ledger; it does not rewrite the generated source index, which continues to label all 1,693 records UNASSESSED until its own full review process is completed.
@@ -62,7 +62,7 @@ The clause audit is a separate assessment ledger; it does not rewrite the genera
 - The 1,693 clause/text records are a navigational index into the pinned English Markdown snapshot.
 - Generated clause paths are inferred from Markdown list indentation and have not been editorially validated.
 - A Lean module mapping is not proof that the clause's complete legal meaning is formalised.
-- The generated source register keeps all 1,693 records UNASSESSED; the separate Chapter 14 audit classifies its 34 clauses as 24 modelled, 10 partial and 0 unmodelled.
+- The generated source register keeps all 1,693 records UNASSESSED; the separate Chapter 14 audit classifies its 34 clauses as 32 modelled, 2 partial and 0 unmodelled.
 - The 46 targeted section-level review-log entries record selected model refinements only; they do not certify exhaustive review of every subsection or paragraph within those sections.
 - The 33 Bill of Rights entries and 13 Chapter 14 entries are explicitly HISTORICAL_SOURCE_ONLY; neither establishes current-law currency or factual compliance.
 - Current-law verification, amendment/commencement analysis, binding precedent integration and independent legal review remain separate tasks.
