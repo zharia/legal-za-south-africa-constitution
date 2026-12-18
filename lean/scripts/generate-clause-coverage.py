@@ -47,7 +47,23 @@ def main() -> None:
             match = re.match(r"^#{2,3}\s+(\d+)\.\s+(.+?)\s*$", line)
             if match:
                 title = re.sub(r"\s+#.*$", "", match.group(2))
-                headings.append({"number": int(match.group(1)), "title": title, "index": index})
+                source_number = int(match.group(1))
+            # In en/02.md the section 36 heading is incorrectly labelled
+            # "26. Limitation of rights". Preserve that source label while
+            # assigning its content to constitutional section 36. Section 26
+            # remains the separately headed Housing provision.
+            canonical_number = (
+                36 if source == "en/02.md"
+                and source_number == 26
+                and title.lower().startswith("limitation of rights")
+                else source_number
+            )
+            headings.append({
+                "number": canonical_number,
+                "source_number": source_number,
+                "title": title,
+                "index": index,
+            })
         for position, heading in enumerate(headings):
             end_index = int(headings[position + 1]["index"]) if position + 1 < len(headings) else len(lines)
             source_sections[int(heading["number"])] = {
@@ -78,10 +94,20 @@ def main() -> None:
             if any(re.search(r"\[Sub-s\.|\[Date of commencement|\[S\. \d+ amended|\[Item \d+ amended", line, re.I) for line in block)
             else "NO_NOTE_DETECTED"
         )
+        misnumbered = int(section["source_number"]) != number
+        mapping_status = (
+            "SOURCE_HEADING_MISNUMBERED" if misnumbered
+            else "HEADING_LOCATED_UNASSESSED"
+        )
+        source_note = (
+            f"source heading is numbered {section['source_number']}; "
+            f"canonical section is {number}"
+            if misnumbered else clean(str(section["title"]))
+        )
         rows.append([
             "section", number, "", source, start_index + 1, end_index, module,
-            "HEADING_LOCATED_UNASSESSED", "UNASSESSED", "NOT_A_CURRENT_LAW_AUDIT",
-            f"{amendment_note}; {clean(str(section['title']))}",
+            mapping_status, "UNASSESSED", "NOT_A_CURRENT_LAW_AUDIT",
+            f"{amendment_note}; {source_note}",
         ])
 
         counters: dict[int, int] = {}
