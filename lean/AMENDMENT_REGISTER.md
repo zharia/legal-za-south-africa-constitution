@@ -108,7 +108,7 @@ with all later amendments and precedent.
 | Commencement clause, s 2 | Commencement on a date fixed by presidential proclamation in the Gazette |
 | Proclamation | Notice 321 of 2026, GG 54901, published 26 June 2026; operative words: commencement with immediate effect |
 | Erratum | Notice 324 of 2026, GG 54933, 2 July 2026; supplies signature details and says signed at Pretoria on 26 March 2026 |
-| Date conclusion | DISPUTED: DOJ Acts index records 26 March 2026; Gazette publication and "immediate effect" wording support 26 June 2026. No express retrospective commencement wording identified. The amended text is operative by 26 June 2026 at the latest. |
+| Date conclusion | The Gazette erratum (Notice 324, GG 54933) corrects the omitted signature details and expressly records that the President signed Proclamation 321 at Pretoria on 26 March 2026. The proclamation itself was published in GG 54901 on 26 June 2026 and states commencement "with immediate effect". The DOJ Acts index records 26 March 2026; the Government notice catalogue dates the published proclamation 26 June 2026. The corrected signature date is now established as 26 March; whether the statutory phrase "by proclamation in the Gazette" makes the commencement legally effective on signature or publication remains a question of legal construction. The amended text was operative no later than 26 June 2026. |
 | Savings / transition | No separate saving or transitional provision appears in Act 3 of 2023 |
 | Lean treatment | `OfficialLanguage`, `officialLanguages`, `official_languages_count`, `LanguageBoardMandate` and `section6BoardResponsibilities`; the historical corpus is preserved unchanged |
 | Regression | `official_languages_count : officialLanguages.length = 12` |
@@ -136,21 +136,25 @@ The Eighteenth Amendment Act was assented to on 19 July 2023 and published
 in Government Gazette 49041 on 27 July 2023. Section 2 defers commencement to
 a date fixed by presidential proclamation in the Gazette. Proclamation Notice
 321 of 2026 was published in Gazette 54901 on 26 June 2026 and states that the
-Act commences "with immediate effect". The South African Government's notice
-catalogue classifies P321 under 26 June 2026. Erratum Notice 324, Gazette
-54933 of 2 July 2026, supplies the omitted signature details and states that
-the proclamation was signed at Pretoria on 26 March 2026. The Department of
-Justice Acts index records commencement as 26 March 2026.
+Act commences "with immediate effect". Erratum Notice 324, Gazette 54933 of
+2 July 2026, corrects the omitted signature particulars and confirms that
+the President signed the proclamation at Pretoria on 26 March 2026. The
+Department of Justice Acts index records commencement as 26 March 2026,
+while the Government notice catalogue dates the publication 26 June 2026.
 
-These are competing date indicators. The publication/immediate-effect wording
-supports 26 June 2026 as the date the proclamation became operative; the
-signature date and Justice index support 26 March 2026. The erratum does not
-expressly state that the proclamation operates retrospectively. The register
-therefore classifies the exact commencement date as DISPUTED (26 March versus
-26 June 2026). The amended section 6 text is treated as operative by 26 June
-2026 at the latest. The Lean model represents the current twelve-language
-text but does not assert a settled historical commencement date. The separate
-Justice Chapter 1 webpage and 2026 commemorative PDF still reproduce
+The primary-source record now establishes both relevant dates: signature on
+26 March and Gazette publication on 26 June. The remaining issue is legal,
+not documentary: whether section 2's requirement of a date fixed "by
+proclamation in the Gazette" makes the operative date the date of signature
+(as the corrected proclamation and DOJ index indicate) or the date of
+publication (the date on which the proclamation appeared in the Gazette).
+The erratum supplies signature particulars but does not expressly state
+that the proclamation operates retrospectively. The register therefore
+records the interpretive issue without pretending that the source dates
+themselves are still unknown. The amended section 6 text was operative no
+later than 26 June 2026. The Lean model represents the current twelve-language
+text but does not encode a contested historical commencement date. The
+separate Justice Chapter 1 webpage and 2026 commemorative PDF still reproduce
 superseded section 6 wording and must not be used as current section 6 text.
 
 The Eighteenth Amendment instrument's substantive effects have now been
