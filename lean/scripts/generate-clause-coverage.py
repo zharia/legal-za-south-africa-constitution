@@ -186,8 +186,24 @@ def main() -> None:
     generated = COMMENTS + "\t".join(HEADER) + "\n" + body + "\n"
     destination = REGISTER
     if args.check:
-        if not destination.is_file() or destination.read_text(encoding="utf-8") != generated:
-            print("CLAUSE_COVERAGE.tsv is stale; regenerate it with scripts/generate-clause-coverage.py", file=sys.stderr)
+        if not destination.is_file():
+            print("CLAUSE_COVERAGE.tsv is missing; regenerate it with scripts/generate-clause-coverage.py", file=sys.stderr)
+            raise SystemExit(1)
+        actual = destination.read_text(encoding="utf-8")
+        if actual != generated:
+            expected_lines = generated.splitlines()
+            actual_lines = actual.splitlines()
+            first = next(
+                (i + 1 for i, pair in enumerate(zip(expected_lines, actual_lines)) if pair[0] != pair[1]),
+                min(len(expected_lines), len(actual_lines)) + 1,
+            )
+            expected_line = expected_lines[first - 1] if first <= len(expected_lines) else "<EOF>"
+            actual_line = actual_lines[first - 1] if first <= len(actual_lines) else "<EOF>"
+            print(
+                f"CLAUSE_COVERAGE.tsv is stale at line {first}; regenerate it with "
+                f"scripts/generate-clause-coverage.py\\nExpected: {expected_line!r}\\nActual:   {actual_line!r}",
+                file=sys.stderr,
+            )
             raise SystemExit(1)
         print(f"Reproduced {len(rows)} clause-register records from the pinned English corpus.")
     else:
