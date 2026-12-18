@@ -101,17 +101,17 @@ structure TradeOccupationProfessionRight where
 
 /-- Section 23: rights are separated by worker, employer and organisation. -/
 inductive LabourRight where
-  everyoneFairLabourPractices
-  workerFormAndJoinTradeUnion
-  workerParticipateInUnionActivities
-  workerStrike
-  employerFormAndJoinEmployersOrganisation
-  employerParticipateInOrganisationActivities
-  organisationDetermineAdministrationAndProgrammes
-  organisationOrganise
-  organisationFormAndJoinFederation
-  unionEmployerAndEmployerCollectiveBargaining
-  deriving DecidableEq, Repr
+  | everyoneFairLabourPractices
+  | workerFormAndJoinTradeUnion
+  | workerParticipateInUnionActivities
+  | workerStrike
+  | employerFormAndJoinEmployersOrganisation
+  | employerParticipateInOrganisationActivities
+  | organisationDetermineAdministrationAndProgrammes
+  | organisationOrganise
+  | organisationFormAndJoinFederation
+  | unionEmployerAndEmployerCollectiveBargaining
+  | deriving DecidableEq, Repr
 
 def section23LabourRights : List LabourRight :=
   [ .everyoneFairLabourPractices, .workerFormAndJoinTradeUnion
@@ -202,7 +202,7 @@ structure LandReformObligation where
   tenureOrComparableRedressProvidedAsLegislationProvides : Prop
   dispossessionAfter1913DueToPastRacialDiscrimination : Prop
   restitutionOrEquitableRedressProvidedAsLegislationProvides : Prop
-  reformMeasuresDoNotImpededBySection25 : Prop
+  reformMeasureDepartsFromSection25 : Prop
   section36CompliantWhereDepartureOccurs : Prop
   legislationForSection25Subsection6Enacted : Prop
 
@@ -212,7 +212,7 @@ def LandReformObligation.compliant (r : LandReformObligation) : Prop :=
     r.tenureOrComparableRedressProvidedAsLegislationProvides) ∧
   (r.dispossessionAfter1913DueToPastRacialDiscrimination →
     r.restitutionOrEquitableRedressProvidedAsLegislationProvides) ∧
-  (r.reformMeasuresDoNotImpededBySection25 → r.section36CompliantWhereDepartureOccurs) ∧
+  (r.reformMeasureDepartsFromSection25 → r.section36CompliantWhereDepartureOccurs) ∧
   r.legislationForSection25Subsection6Enacted
 
 /-- Section 26: progressive realisation and eviction protections. -/
@@ -232,15 +232,17 @@ def HousingRight.guaranteed (r : HousingRight) : Prop :=
 
 /-- Section 27: health, food, water, social security and emergency treatment. -/
 inductive SocialRight where
-  accessToHealthCareIncludingReproductiveCare
-  sufficientFood
-  sufficientWater
-  socialSecurity
-  appropriateSocialAssistanceWhenUnableToSupportSelfAndDependants
-  deriving DecidableEq, Repr
+  | accessToHealthCareIncludingReproductiveCare
+  | sufficientFood
+  | sufficientWater
+  | socialSecurity
+  | appropriateSocialAssistanceWhenUnableToSupportSelfAndDependants
+  | deriving DecidableEq, Repr
 
 structure SocialRightsGuarantee where
   accessRights : List SocialRight
+  unableToSupportSelfAndDependants : Prop
+  appropriateSocialAssistanceProvided : Prop
   reasonableMeasuresWithinAvailableResources : Prop
   progressiveRealisation : Prop
   emergencyMedicalTreatmentNotRefused : Prop
@@ -249,6 +251,7 @@ def SocialRightsGuarantee.complete (r : SocialRightsGuarantee) : Prop :=
   (∀ right, right ∈ [SocialRight.accessToHealthCareIncludingReproductiveCare,
     .sufficientFood, .sufficientWater, .socialSecurity] →
     right ∈ r.accessRights) ∧
+  (r.unableToSupportSelfAndDependants → r.appropriateSocialAssistanceProvided) ∧
   r.reasonableMeasuresWithinAvailableResources ∧
   r.progressiveRealisation ∧ r.emergencyMedicalTreatmentNotRefused
 
@@ -265,7 +268,7 @@ inductive ChildRight where
   | ageAppropriateTreatmentAndConditions
   | stateFundedLegalPractitionerInQualifyingCivilProceedings
   | protectionInArmedConflict
-  deriving DecidableEq, Repr
+  | deriving DecidableEq, Repr
 
 def section28ChildRights : List ChildRight :=
   [ .nameAndNationalityFromBirth, .familyOrParentalOrAppropriateAlternativeCare
@@ -312,10 +315,11 @@ structure AccessToInformationClaim where
   holder : InformationHolder
   informationHeld : Prop
   requiredForExerciseOrProtectionOfRight : Prop
+  nationalLegislationEnacted : Prop
 
 def AccessToInformationClaim.withinSection32
     (c : AccessToInformationClaim) : Prop :=
-  c.informationHeld ∧
+  c.informationHeld ∧ c.nationalLegislationEnacted ∧
   (c.holder = InformationHolder.state ∨
    c.requiredForExerciseOrProtectionOfRight)
 
@@ -326,6 +330,7 @@ structure AdministrativeActionRight where
   actionProcedurallyFair : Prop
   adverseEffectOnRights : Prop
   writtenReasonsProvided : Prop
+  nationalLegislationEnacted : Prop
   legislationProvidesCourtOrTribunalReview : Prop
   legislationImposesStateDutyToGiveEffect : Prop
   legislationPromotesEfficientAdministration : Prop
@@ -334,7 +339,7 @@ def AdministrativeActionRight.compliant
     (a : AdministrativeActionRight) : Prop :=
   a.actionLawful ∧ a.actionReasonable ∧ a.actionProcedurallyFair ∧
   (a.adverseEffectOnRights → a.writtenReasonsProvided) ∧
-  a.legislationProvidesCourtOrTribunalReview ∧
+  a.nationalLegislationEnacted ∧ a.legislationProvidesCourtOrTribunalReview ∧
   a.legislationImposesStateDutyToGiveEffect ∧
   a.legislationPromotesEfficientAdministration
 
@@ -352,19 +357,19 @@ def AccessToCourtsRight.guaranteed (r : AccessToCourtsRight) : Prop :=
 /-- The section 35(1) and (2) arrest/detention guarantees are itemised without
 collapsing the different procedural stages. -/
 inductive ArrestAndDetentionRight where
-  arrestedRightToSilence
-  promptNoticeOfSilenceRightAndConsequences
-  noCompelledConfessionOrAdmission
-  broughtBeforeCourtWithinConstitutionalTime
-  chargedInformedOrReleasedAtFirstAppearance
-  releaseWhenInterestsOfJusticePermitSubjectToConditions
-  detaineePromptlyInformedOfReasons
-  detaineeMayConsultLegalPractitioner
-  stateFundedPractitionerWhenSubstantialInjusticeOtherwise
-  challengeLawfulnessOfDetentionAndReleaseIfUnlawful
-  conditionsConsistentWithHumanDignity
-  communicateWithAndReceiveVisits
-  deriving DecidableEq, Repr
+  | arrestedRightToSilence
+  | promptNoticeOfSilenceRightAndConsequences
+  | noCompelledConfessionOrAdmission
+  | broughtBeforeCourtWithinConstitutionalTime
+  | chargedInformedOrReleasedAtFirstAppearance
+  | releaseWhenInterestsOfJusticePermitSubjectToConditions
+  | detaineePromptlyInformedOfReasons
+  | detaineeMayConsultLegalPractitioner
+  | stateFundedPractitionerWhenSubstantialInjusticeOtherwise
+  | challengeLawfulnessOfDetentionAndReleaseIfUnlawful
+  | conditionsConsistentWithHumanDignity
+  | communicateWithAndReceiveVisits
+  | deriving DecidableEq, Repr
 
 def section35ArrestAndDetentionRights : List ArrestAndDetentionRight :=
   [ .arrestedRightToSilence, .promptNoticeOfSilenceRightAndConsequences
