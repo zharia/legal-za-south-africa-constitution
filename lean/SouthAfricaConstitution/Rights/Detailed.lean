@@ -237,7 +237,7 @@ inductive SocialRight where
   | sufficientWater
   | socialSecurity
   | appropriateSocialAssistanceWhenUnableToSupportSelfAndDependants
-  | deriving DecidableEq, Repr
+  deriving DecidableEq, Repr
 
 structure SocialRightsGuarantee where
   accessRights : List SocialRight
@@ -271,7 +271,7 @@ inductive ChildRight where
   | ageAppropriateTreatmentAndConditions
   | stateFundedLegalPractitionerInQualifyingCivilProceedings
   | protectionInArmedConflict
-  | deriving DecidableEq, Repr
+  deriving DecidableEq, Repr
 
 def section28ChildRights : List ChildRight :=
   [ .nameAndNationalityFromBirth, .familyOrParentalOrAppropriateAlternativeCare
@@ -372,7 +372,7 @@ inductive ArrestAndDetentionRight where
   | challengeLawfulnessOfDetentionAndReleaseIfUnlawful
   | conditionsConsistentWithHumanDignity
   | communicateWithAndReceiveVisits
-  | deriving DecidableEq, Repr
+  deriving DecidableEq, Repr
 
 def section35ArrestAndDetentionRights : List ArrestAndDetentionRight :=
   [ .arrestedRightToSilence, .promptNoticeOfSilenceRightAndConsequences
