@@ -179,6 +179,7 @@ structure AssemblyPublicParticipation where
 /-! ## House composition, privileges and parliamentary administration -/
 
 /-- Section 47: Assembly membership eligibility and disqualification. -/
+/-- Section 47(1) operative eligibility is modelled as currently enacted. The Constitution Twenty-Fourth Amendment Bill B13-2026 proposes a new paragraph (f) for former judges removed for gross misconduct and Chapter 9 appointees removed for misconduct. Parliament's tracker shows the Bill as sent for assent, while the Department of Justice amendment index still lists it as a Bill; do not treat paragraph (f) as operative until enactment and commencement are verified. -/
 structure NationalAssemblyMemberEligibility where
   southAfricanCitizen : Prop
   qualifiedToVoteForAssembly : Prop
