@@ -143,7 +143,7 @@ structure MunicipalCouncilComposition where
 
 def MunicipalCouncilComposition.valid
     (c : MunicipalCouncilComposition) : Prop :=
-  c.electedMembers > 0 ∧
+  c.electedMembers + c.appointedMembers > 0 ∧
   (c.appointedMembers > 0 →
     c.appointmentAuthorisedByNationalLegislation ∧
     c.fairRepresentationOfAppointingCouncilPartiesAndInterests)
@@ -184,10 +184,10 @@ def MunicipalCouncilVote.quorumSatisfied (v : MunicipalCouncilVote) : Prop :=
   v.membersPresent * 2 > v.totalMembers
 
 def MunicipalCouncilVote.passed (v : MunicipalCouncilVote) : Prop :=
-  if h : v.concernsNonDelegableFunction then
-    v.votesFor * 2 > v.totalMembers
-  else
-    v.votesFor > v.votesAgainst
+  (v.concernsNonDelegableFunction →
+    v.votesFor * 2 > v.totalMembers) ∧
+  (¬ v.concernsNonDelegableFunction →
+    v.votesFor > v.votesAgainst)
 
 def MunicipalCouncilVote.bylawProcedureSatisfied
     (v : MunicipalCouncilVote) : Prop :=
@@ -196,6 +196,7 @@ def MunicipalCouncilVote.bylawProcedureSatisfied
 
 structure MunicipalCouncilOpenProceedings where
   businessConductedOpenly : Prop
+  sittingClosed : Prop
   anyClosureReasonableInLightOfNatureOfBusiness : Prop
   partiesAndInterestsFairlyRepresented : Prop
   participationConsistentWithDemocracy : Prop
@@ -203,7 +204,7 @@ structure MunicipalCouncilOpenProceedings where
 def MunicipalCouncilOpenProceedings.compliant
     (p : MunicipalCouncilOpenProceedings) : Prop :=
   p.businessConductedOpenly ∧
-  p.anyClosureReasonableInLightOfNatureOfBusiness ∧
+  (p.sittingClosed → p.anyClosureReasonableInLightOfNatureOfBusiness) ∧
   p.partiesAndInterestsFairlyRepresented ∧
   p.participationConsistentWithDemocracy
 
