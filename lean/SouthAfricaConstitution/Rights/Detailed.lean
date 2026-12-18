@@ -1066,6 +1066,27 @@ theorem detaineeStateAssignmentWhenSubstantialInjustice
     a.stateAssignsPractitionerAtStateExpense :=
   (h.2.2 hSubstantial).1
 
+/-- Without the substantial-injustice trigger, section 35(2)(c) does not
+make either state assignment or notice of that conditional entitlement a
+precondition of compliance. -/
+theorem detaineeAssignmentAndNoticeAreConditional :
+    ∃ a : DetaineeLegalAssistance,
+      a.compliant ∧
+      ¬ a.substantialInjusticeWouldOtherwiseResult ∧
+      ¬ a.stateAssignsPractitionerAtStateExpense ∧
+      ¬ a.informedPromptlyOfStateAssignmentRight := by
+  let a : DetaineeLegalAssistance :=
+    { mayChooseAndConsultLegalPractitioner := True
+      informedPromptlyOfChoiceAndConsultationRight := True
+      substantialInjusticeWouldOtherwiseResult := False
+      stateAssignsPractitionerAtStateExpense := False
+      informedPromptlyOfStateAssignmentRight := False }
+  refine ⟨a, ?_, ?_, ?_, ?_⟩
+  · simp [DetaineeLegalAssistance.compliant, a]
+  · simp [a]
+  · simp [a]
+  · simp [a]
+
 /-- Section 35(3)(g)–(h): equivalent legal representation and prompt-notice
 guarantees for an accused person, with state assignment conditional on
 substantial injustice otherwise resulting. -/
@@ -1096,6 +1117,27 @@ theorem accusedStateAssignmentWhenSubstantialInjustice
     (hSubstantial : a.substantialInjusticeWouldOtherwiseResult) :
     a.stateAssignsPractitionerAtStateExpense :=
   (h.2.2 hSubstantial).1
+
+/-- Without the substantial-injustice trigger, section 35(3)(g) does not
+make state assignment or notice of that conditional entitlement a
+precondition of compliance. -/
+theorem accusedAssignmentAndNoticeAreConditional :
+    ∃ a : AccusedLegalAssistance,
+      a.compliant ∧
+      ¬ a.substantialInjusticeWouldOtherwiseResult ∧
+      ¬ a.stateAssignsPractitionerAtStateExpense ∧
+      ¬ a.informedPromptlyOfStateAssignmentRight := by
+  let a : AccusedLegalAssistance :=
+    { mayChooseAndBeRepresentedByLegalPractitioner := True
+      informedPromptlyOfChoiceAndRepresentationRight := True
+      substantialInjusticeWouldOtherwiseResult := False
+      stateAssignsPractitionerAtStateExpense := False
+      informedPromptlyOfStateAssignmentRight := False }
+  refine ⟨a, ?_, ?_, ?_, ?_⟩
+  · simp [AccusedLegalAssistance.compliant, a]
+  · simp [a]
+  · simp [a]
+  · simp [a]
 
 /-- Section 35(2)(f): the four specified classes of visitors. -/
 inductive DetaineeVisitor where
