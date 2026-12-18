@@ -980,6 +980,26 @@ def Schedule6AnnexureA.valid (a : Schedule6AnnexureA) : Prop :=
   a.existingPartyMayChangeName ∧
   a.provincialLegislatureSeatsDeterminedUnderSection105
 
+/-- Annexures B and C portfolio allocation: the quota is the number of
+seats held by participating parties divided by the number of portfolios plus
+one; each party's base allocation and residual are quotient and remainder. -/
+structure UnityGovernmentPortfolioAllocation where
+  totalParticipatingPartySeats : Nat
+  totalPortfolios : Nat
+  partySeats : Nat
+  quota : Nat
+  partyBasePortfolios : Nat
+  partySurplus : Nat
+
+def UnityGovernmentPortfolioAllocation.valid
+    (a : UnityGovernmentPortfolioAllocation) : Prop :=
+  a.partySeats ≤ a.totalParticipatingPartySeats ∧
+  a.quota =
+    a.totalParticipatingPartySeats / (a.totalPortfolios + 1) ∧
+  a.quota > 0 ∧
+  a.partyBasePortfolios = a.partySeats / a.quota ∧
+  a.partySurplus = a.partySeats % a.quota
+
 /-- Annexure B's Government of National Unity readings temporarily changed
 presidential consultation, Executive Deputy President, Cabinet allocation
 and removal provisions until 30 April 1999. -/
@@ -991,6 +1011,7 @@ structure Schedule6AnnexureB where
   cabinetMinisterMaximumOutsideAssembly : Nat
   participatingPartyPortfolioThreshold : Nat
   cabinetPortfoliosAllocatedBySeatQuotaAndSurplus : Prop
+  portfolioQuotaFormulaApplied : Prop
   executiveDeputyPresidentDesignationByQualifyingParties : Prop
   cabinetPortfoliosAllocatedProportionallyAmongParticipatingParties : Prop
   ministerAppointmentsAndDismissalsFollowUnityConsultationRules : Prop
@@ -1007,6 +1028,7 @@ def Schedule6AnnexureB.valid (b : Schedule6AnnexureB) : Prop :=
   b.cabinetMinisterMaximumOutsideAssembly = 1 ∧
   b.participatingPartyPortfolioThreshold = 20 ∧
   b.cabinetPortfoliosAllocatedBySeatQuotaAndSurplus ∧
+  b.portfolioQuotaFormulaApplied ∧
   b.executiveDeputyPresidentDesignationByQualifyingParties ∧
   b.cabinetPortfoliosAllocatedProportionallyAmongParticipatingParties ∧
   b.ministerAppointmentsAndDismissalsFollowUnityConsultationRules ∧
@@ -1021,6 +1043,7 @@ structure Schedule6AnnexureC where
   executiveCouncilMemberMaximum : Nat
   participatingPartyPortfolioThresholdPercent : Nat
   provincialExecutiveCouncilPortfoliosAllocatedProportionally : Prop
+  portfolioQuotaFormulaApplied : Prop
   premierConsultsParticipatingPartyLeaders : Prop
   portfolioAppointmentsAndVariationsFollowConsensusRules : Prop
   premierOrPartyLeaderPrevailsOnSpecifiedDisagreements : Prop
@@ -1033,6 +1056,7 @@ def Schedule6AnnexureC.valid (c : Schedule6AnnexureC) : Prop :=
   c.executiveCouncilMemberMaximum = 10 ∧
   c.participatingPartyPortfolioThresholdPercent = 10 ∧
   c.provincialExecutiveCouncilPortfoliosAllocatedProportionally ∧
+  c.portfolioQuotaFormulaApplied ∧
   c.premierConsultsParticipatingPartyLeaders ∧
   c.portfolioAppointmentsAndVariationsFollowConsensusRules ∧
   c.premierOrPartyLeaderPrevailsOnSpecifiedDisagreements ∧
