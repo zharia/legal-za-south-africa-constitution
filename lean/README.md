@@ -37,7 +37,7 @@ against authoritative law currently in force.
 
 ## Chapter 2 model
 
-The rights modules catalogue the principal rights in sections 9–35 and add
+The interpretation module provides a traceable record format for open-textured standards, authorities, evidence, assumptions and review status; it does not algorithmically decide evaluative legal questions.\n\nThe rights modules catalogue the principal rights in sections 9–35 and add
 clause-level structures for the core guarantees and qualifications across
 sections 9–35. They record vertical and contextual horizontal application,
 common-law development and juristic persons, the section 36 limitation gates
@@ -53,7 +53,7 @@ accounted for, not five independent merits hurdles.
 
 ## Progress and source integrity
 
-- [Formalisation progress and outstanding-work tracker](PROGRESS.md)
+- [Formalisation progress and outstanding-work tracker](PROGRESS.md)\n- [Section-level source and model coverage index](PROVISION_COVERAGE.md)\n- [Constitutional amendment register](AMENDMENT_REGISTER.md)
 - [Pinned English source manifest](SOURCE_MANIFEST.tsv)
 - [Source baseline and known discrepancies](SOURCE_BASELINE.md)
 
