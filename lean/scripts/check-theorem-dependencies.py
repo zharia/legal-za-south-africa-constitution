@@ -52,6 +52,11 @@ CHAIN_ANCHORS = {
     "SouthAfricaConstitution/Parliament.lean": [
         "section82_requires_constitutional_court_custody",
     ],
+    "SouthAfricaConstitution/Judiciary.lean": [
+        "section178_seven_deputy_chief_justice_acts_when_required",
+        "section178_seven_deputy_sca_president_acts_when_required",
+        "section178_eight_alternate_requires_same_manner_and_temporary_inability",
+    ],
     "SouthAfricaConstitution/SecurityServices.lean": [
         "section204_secretariat_functions_under_responsible_cabinet_member",
     ],
