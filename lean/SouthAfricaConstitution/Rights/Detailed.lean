@@ -1293,41 +1293,55 @@ theorem tac_programme_includes_counselling_testing_and_training
   exact ⟨hCounsellingAndTesting, hTraining⟩
 
 
-/-- *Mazibuko* (paras 56–67, 71–79 and 160–169): section 27 review assesses
-the reasonableness of the measures adopted in their context, with regard to
-available resources and progressive realisation. The judgment does not set
-one universal numerical quantity of water or invite judicial substitution
-of a preferred policy. -/
-structure MazibukoWaterPolicyReview where
+/-- *Mazibuko* (paras 50, 56–67 and 71): the section 27 water-policy
+assessment concerns reasonable measures, progressive realisation, available
+resources and the circumstances in which the policy operates. -/
+structure MazibukoWaterPolicyAssessment where
   withinAvailableResources : Prop
   progressivelyRealisesAccessToWater : Prop
   reasonableMeasuresAdopted : Prop
   policyEvaluatedInItsContext : Prop
-  impactOnAffectedResidentsConsidered : Prop
+
+def MazibukoWaterPolicyAssessment.reasonable
+    (p : MazibukoWaterPolicyAssessment) : Prop :=
+  p.withinAvailableResources ∧
+  p.progressivelyRealisesAccessToWater ∧
+  p.reasonableMeasuresAdopted ∧
+  p.policyEvaluatedInItsContext
+
+theorem mazibuko_water_policy_requires_progressive_realisation
+    (p : MazibukoWaterPolicyAssessment) (h : p.reasonable) :
+    p.progressivelyRealisesAccessToWater := by
+  exact h.2.1
+
+theorem mazibuko_water_policy_requires_available_resources
+    (p : MazibukoWaterPolicyAssessment) (h : p.reasonable) :
+    p.withinAvailableResources := by
+  exact h.1
+
+/-- The judgment's account of the judicial role is kept separate from the
+substantive reasonableness of the State's policy. It records the case-specific
+refusal to prescribe a universal quantity and the restraint against replacing
+the policy with the Court's preferred design. -/
+structure MazibukoJudicialReviewApproach where
   courtDoesNotSubstitutePreferredPolicy : Prop
   noUniversalFixedQuantityPrescribed : Prop
 
-def MazibukoWaterPolicyReview.compliant
-    (r : MazibukoWaterPolicyReview) : Prop :=
-  r.withinAvailableResources ∧
-  r.progressivelyRealisesAccessToWater ∧
-  r.reasonableMeasuresAdopted ∧
-  r.policyEvaluatedInItsContext ∧
-  r.impactOnAffectedResidentsConsidered ∧
+def MazibukoJudicialReviewApproach.consistentWithJudgment
+    (r : MazibukoJudicialReviewApproach) : Prop :=
   r.courtDoesNotSubstitutePreferredPolicy ∧
   r.noUniversalFixedQuantityPrescribed
 
 theorem mazibuko_reasonableness_review_does_not_substitute_preferred_policy
-    (r : MazibukoWaterPolicyReview) (h : r.compliant) :
-    r.courtDoesNotSubstitutePreferredPolicy := by
-  rcases h with ⟨_, _, _, _, _, hNoSubstitution, _⟩
-  exact hNoSubstitution
+    (r : MazibukoJudicialReviewApproach) (h : r.consistentWithJudgment) :
+    r.courtDoesNotSubstitutePreferredPolicy :=
+  h.1
 
 theorem mazibuko_judgment_does_not_set_universal_fixed_water_quantity
-    (r : MazibukoWaterPolicyReview) (h : r.compliant) :
-    r.noUniversalFixedQuantityPrescribed := by
-  rcases h with ⟨_, _, _, _, _, _, hNoFixedQuantity⟩
-  exact hNoFixedQuantity
+    (r : MazibukoJudicialReviewApproach) (h : r.consistentWithJudgment) :
+    r.noUniversalFixedQuantityPrescribed :=
+  h.2
+
 
 /-- *Glenister* (paras 189–208, enessentially 213–227): where the state
 establishes an anti-corruption body to discharge its section 7(2) duties, the
