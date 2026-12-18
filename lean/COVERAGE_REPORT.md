@@ -64,7 +64,7 @@ The generated source register incorporates the Chapter 14 clause audit; its 34 M
 - A Lean module mapping is not proof that the clause's complete legal meaning is formalised.
 - The separate Chapter 14 audit classifies 34 clauses; 1,659 clause/text records elsewhere remain without clause-level audit.
 - The generated source register records 34 Chapter 14 clauses as MODELLED at historical-source level; 1,659 other clause/text records remain UNASSESSED.
-- The 46 targeted section-level review-log entries record selected model refinements only; they do not certify exhaustive review of every subsection or paragraph within those sections.
+- The 46 targeted review-log entries record selected section-level model refinements only; they do not certify exhaustive review of every subsection or paragraph within those sections.
 - The 33 Bill of Rights entries and 13 Chapter 14 entries are explicitly HISTORICAL_SOURCE_ONLY; neither establishes current-law currency or factual compliance.
 - Current-law verification, amendment/commencement analysis, binding precedent integration and independent legal review remain separate tasks.
 
