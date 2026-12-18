@@ -602,7 +602,7 @@ theorem item15_national_competence_continues_before_expiry
     (hBeforeExpiry : a.yearsSinceCommencement < 2) :
     a.remainsCompetentToAdminister := by
   rcases h with ⟨_, _, hTemporal⟩
-  exact (hTemporal hAdministered hNotAssigned).1 hBeforeExpiry
+  exact (hTemporal ⟨hAdministered, hNotAssigned⟩).1 hBeforeExpiry
 
 theorem item15_national_competence_ends_at_expiry
     (a : TransitionalNationalAdministration)
@@ -612,7 +612,7 @@ theorem item15_national_competence_ends_at_expiry
     (hExpired : a.yearsSinceCommencement ≥ 2) :
     ¬ a.remainsCompetentToAdminister := by
   rcases h with ⟨_, _, hTemporal⟩
-  exact (hTemporal hAdministered hNotAssigned).2 hExpired
+  exact (hTemporal ⟨hAdministered, hNotAssigned⟩).2 hExpired
 
 /-- Item 17: pending proceedings followed the former constitutional
 position unless the interests of justice required otherwise. -/
