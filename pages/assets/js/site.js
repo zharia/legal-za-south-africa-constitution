@@ -1,5 +1,6 @@
 (() => {
   document.documentElement.classList.add('js-enabled');
+  document.documentElement.dataset.siteJsReady = 'true';
 
   const trigger = document.querySelector('.menu-trigger');
   const menu = document.getElementById('site-menu');
@@ -84,7 +85,7 @@
       list.className = 'menu-provisions';
       sections.forEach(section => {
         const link = document.createElement('a');
-        link.href = '{{ "/explore/" | relative_url }}?chapter=' + encodeURIComponent(chapter.number) +
+        link.href = (menu.dataset.explorerUrl || '/explore/') + '?chapter=' + encodeURIComponent(chapter.number) +
           '&section=' + encodeURIComponent(section.number);
         link.innerHTML = '<span class="menu-provision-number">§ ' + escapeHtml(section.number) +
           '</span><span>' + escapeHtml(section.title) + '</span><span aria-hidden="true">↗</span>';
