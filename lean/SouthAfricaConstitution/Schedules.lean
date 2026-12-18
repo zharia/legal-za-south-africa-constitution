@@ -1301,6 +1301,15 @@ def UnityGovernmentPortfolioAllocation.valid
   a.partyBasePortfolios = a.partySeats / a.quota ∧
   a.partySurplus = a.partySeats % a.quota
 
+/-- The remainder in the Annexures B/C portfolio allocation is
+strictly smaller than the allocation quota. -/
+theorem unityGovernmentPortfolioSurplusIsBelowQuota
+    (a : UnityGovernmentPortfolioAllocation)
+    (h : a.valid) :
+    a.partySurplus < a.quota := by
+  rw [h.2.2.2.2]
+  exact Nat.mod_lt _ h.2.2.1
+
 /-- Annexure B's Government of National Unity readings temporarily changed
 presidential consultation, Executive Deputy President, Cabinet allocation
 and removal provisions until 30 April 1999. -/
