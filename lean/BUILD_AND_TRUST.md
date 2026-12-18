@@ -28,6 +28,7 @@ python3 scripts/check-case-law-register.py
 python3 scripts/check-clause-review-log.py
 python3 scripts/check-amendment-register.py
 python3 scripts/check-unnumbered-text-register.py
+python3 scripts/check-theorem-dependencies.py
 python3 scripts/check-schedule1a-map-register.py
 python3 scripts/generate-clause-coverage.py --check
 python3 scripts/generate-coverage-report.py --check
