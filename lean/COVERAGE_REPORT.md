@@ -12,7 +12,6 @@ This report distinguishes source indexing from semantic legal review.
 | Bill of Rights targeted review entries | 33 |
 | Chapter 14 targeted review entries | 13 |
 | Total targeted section-level model review entries | 46 |
-| Chapter 14 clause-level audit entries | 34 |
 | Sections with at least one targeted review entry | 46 |
 
 ## Clause records by source chapter
