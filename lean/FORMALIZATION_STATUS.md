@@ -6,7 +6,7 @@
 - [x] English Markdown corpus identified as a historical source snapshot, not presumed to state current law.
 - [x] Section 6 amendment and commencement discrepancy recorded; model uses the twelve official languages, including South African Sign Language.
 - [x] Section 36 heading error in `en/02.md` recorded; the source incorrectly labels the limitation provision as section 26.
-- [ ] Pin exact source commit and blob hashes for every English source file.
+- [x] Pin exact source commit and blob hashes for all 33 English Markdown files in `SOURCE_MANIFEST.tsv`; CI verifies them.
 - [ ] Compare every section and schedule with the authoritative consolidated constitutional text and amendments.
 - [ ] Record every amendment, commencement date, transitional provision and textual discrepancy.
 - [ ] Obtain legal review of the canonical current-law baseline.
@@ -19,7 +19,7 @@
 - [ ] Publish a complete interpretation register for contested terms and open-textured standards.
 - [ ] Audit all axioms and imported dependencies.
 - [ ] Add negative consistency checks showing unsupported conclusions are not derivable.
-- [ ] Add source-corpus integrity and provision-reference resolution checks.
+- [x] Add source-corpus integrity check for all 33 English Markdown files in CI.\n- [ ] Add provision-reference resolution checks.
 
 ## Coverage by chapter
 
@@ -78,8 +78,8 @@
 - [x] Schedule 2 oath office groups and judicial oath commitments.
 - [x] Schedule 3 nomination, secret-ballot, majority, elimination/tie and NCOP delegate-allocation procedures.
 - [x] Schedules 4 and 5 functional-area lists in Parts A and B, with count theorems.
-- [ ] Schedule 6 transitional provisions and amendments.
-- [ ] Schedule 7 repealed-law inventory and repeal qualifications.
+- [x] Schedule 6's 28-item subject index and four annexure identifiers.\n- [ ] Formalise all operative clauses and temporal effects in Schedule 6 and Annexures A–D.
+- [x] Enumerate the eleven Acts in the supplied Schedule 7 repeal table.\n- [ ] Audit repeal qualifications, saving provisions and continuing effects against authoritative law.
 - [ ] Audit schedule amendments, repealed transitional schedules and annexures.
 
 ## Proof programme
@@ -116,5 +116,5 @@ institutional practice. The model must not be read as proving that a real-world
 law, decision or exercise of power is constitutional merely because it can be
 represented by one of these structures.
 
-The supplied `en/02.md` section 36 numbering defect is preserved and recorded;
+The supplied `en/02.md` section 36 numbering defect is preserved and recorded. See `PROGRESS.md` for the authoritative task ledger. The English Markdown source baseline is pinned in `SOURCE_MANIFEST.tsv` and checked in CI;
 the source corpus is not silently rewritten.
