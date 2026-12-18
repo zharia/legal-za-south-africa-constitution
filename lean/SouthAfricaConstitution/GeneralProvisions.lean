@@ -186,7 +186,7 @@ def OrganOfStateClassification.isOrganOfState
   (o.isOtherFunctionaryOrInstitution ∧
     (o.exercisesConstitutionalOrProvincialConstitutionalFunction ∨
      o.exercisesPublicPowerOrFunctionUnderLegislation) ∧
-    ¬ o.isCourtOrJudicialOfficer)
+    ¬ o.isCourtOrJudicialOfficer))
 
 structure ConstitutionalTextConflict where
   differentTextsInconsistent : Prop
