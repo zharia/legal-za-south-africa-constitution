@@ -1,5 +1,7 @@
 # Formalisation status and audit checklist
 
+- [x] Model section 38 appropriate relief as case-specific and necessary to protect and enforce the Constitution, with negative proof that a remedy cannot satisfy the model where that necessity is absent. Fose is expressly qualified as remedial lineage from the interim Constitution, not direct interpretation of the 1996 text.
+
 ## Theorem dependency documentation
 
 - [x] Document the module import graph and selected proof chains for sections 7(2), 36, 82, 204, 221(1A), 161, 164, 230 and 230A in `THEOREM_DEPENDENCIES.md`.
