@@ -44,8 +44,9 @@ This report distinguishes source indexing from semantic legal review.
 
 | Status | Clause/text records |
 |---|---:|
-| NUMBERED_CLAUSE_UNASSESSED | 1,574 |
-| UNNUMBERED_TEXT_UNASSESSED | 119 |
+| NUMBERED_CLAUSE_UNASSESSED | 1,550 |
+| SOURCE_SPAN_REVIEWED | 34 |
+| UNNUMBERED_TEXT_UNASSESSED | 109 |
 
 ## Chapter 14 clause audit
 
