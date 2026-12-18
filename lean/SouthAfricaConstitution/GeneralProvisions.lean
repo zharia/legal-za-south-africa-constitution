@@ -135,15 +135,28 @@ national legislation. The Justice amendments page records the Twenty-Fifth
 Amendment Bill (B37-2026), proposing repeal of section 235, as a Bill
 introduced on 2 December 2026, not as an enacted amendment. -/
 structure CommunitySelfDetermination where
+  wholePeopleSelfDeterminationAsManifestedInConstitution : Prop
+  recognitionOfCommunitySelfDeterminationAsNotionOfRight : Prop
   communitySharesCommonCulturalAndLanguageHeritage : Prop
   recognitionWithinFrameworkOfNationalSelfDetermination : Prop
   territorialOrOtherFormDeterminedByNationalLegislation : Prop
 
 def CommunitySelfDetermination.recognisable
     (s : CommunitySelfDetermination) : Prop :=
+  s.wholePeopleSelfDeterminationAsManifestedInConstitution ∧
+  s.recognitionOfCommunitySelfDeterminationAsNotionOfRight ∧
   s.communitySharesCommonCulturalAndLanguageHeritage ∧
   s.recognitionWithinFrameworkOfNationalSelfDetermination ∧
   s.territorialOrOtherFormDeterminedByNationalLegislation
+
+theorem section235_recognition_retains_whole_people_framework_and_legislative_determination
+    (s : CommunitySelfDetermination)
+    (h : s.recognisable) :
+    s.wholePeopleSelfDeterminationAsManifestedInConstitution ∧
+    s.recognitionOfCommunitySelfDeterminationAsNotionOfRight ∧
+    s.communitySharesCommonCulturalAndLanguageHeritage ∧
+    s.recognitionWithinFrameworkOfNationalSelfDetermination ∧
+    s.territorialOrOtherFormDeterminedByNationalLegislation := h
 
 structure PoliticalPartyFunding where
   partiesParticipateInNationalOrProvincialLegislatures : Prop
@@ -166,14 +179,14 @@ def ConstitutionalObligationPerformance.compliant
   p.obligationExists → p.performedDiligently ∧ p.performedWithoutDelay
 
 structure ExecutiveAgencyOrDelegation where
-  executiveOrgansOfStateInvolved : Prop
+  executiveOrganOfStateInAnySphere : Prop
   powerOrFunctionConferredByLegislation : Prop
   delegationConsistentWithEnablingLegislation : Prop
   exerciseOnBehalfOfAnotherExecutiveOrgan : Prop
 
 def ExecutiveAgencyOrDelegation.authorised
     (a : ExecutiveAgencyOrDelegation) : Prop :=
-  a.executiveOrgansOfStateInvolved ∧
+  a.executiveOrganOfStateInAnySphere ∧
   ((a.powerOrFunctionConferredByLegislation ∧
     a.delegationConsistentWithEnablingLegislation) ∨
    a.exerciseOnBehalfOfAnotherExecutiveOrgan)
