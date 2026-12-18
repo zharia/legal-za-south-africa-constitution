@@ -429,3 +429,15 @@ for every factor identified as relevant.
 The relevance determination and the ultimate proportionality conclusion
 remain evaluative inputs; the formal model does not decide them for a real
 limitation case.
+
+
+The section 9(5) listed-ground presumption is now connected to the claim
+model rather than remaining an isolated status record.
+`ListedGroundDiscrimination.toClaim` carries the listed ground, actor and
+mode into `DiscriminationClaim`, with the rebuttable presumption supplying
+the unfairness premise. Theorem
+`section9_five_listed_ground_presumption_flows_into_claim` proves that the
+resulting prohibition is exactly the presumption's discrimination-plus-
+unrebutted-unfairness condition. The listed-ground type prevents this
+presumption from being silently extended to the open-ended other-ground
+category.
