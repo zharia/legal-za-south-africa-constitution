@@ -65,6 +65,16 @@ protection against undue political interference. The State retains a choice
 among reasonable institutional forms; the judgment does not prescribe one
 blueprint. A bounded formalisation of this holding is now recorded in
 `GlenisterAntiCorruptionMechanism` and the case-law register.
+ 
+`Helen Suzman Foundation v President` [2014] ZACC 32, main judgment paras
+9, 18–19, 32 and 72–75, confirms that the standard is adequate rather than
+absolute independence. Locating the DPCI within SAPS and ministerial
+oversight are not, without more, disqualifying; the question is whether
+autonomy-protecting features secure adequate independence. Cameron J's
+separate concurrence disagreed on the National Head's appointment and must
+not be conflated with the main judgment. The bounded model in
+`HSFInstitutionalIndependenceAssessment` preserves that distinction.
+
 
 ## Right-specific doctrinal starting points
 
