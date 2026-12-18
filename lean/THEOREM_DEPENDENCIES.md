@@ -521,6 +521,7 @@ split is separately recorded:
 The theorem anchors are
 `premier_ncop_majority_requires_holistic_reasonableness`,
 `premier_ncop_majority_requires_provincial_concerns_considered`,
+`premier_ncop_majority_explains_missing_gauteng_report`,
 `premier_ncop_majority_allows_holistic_assessment_despite_formal_defects`,
 `premier_ncop_minority_identifies_three_cumulative_defects` and
 `premier_ncop_minority_scales_procedural_care_to_impact`.
