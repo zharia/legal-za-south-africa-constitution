@@ -26,6 +26,7 @@ python3 scripts/check-section7-matrix.py
 python3 scripts/check-case-law-register.py
 python3 scripts/check-clause-review-log.py
 python3 scripts/check-amendment-register.py
+python3 scripts/check-schedule1a-map-register.py
 python3 scripts/generate-clause-coverage.py --check
 python3 scripts/generate-coverage-report.py --check
 python3 scripts/check-clause-coverage.py
@@ -33,7 +34,7 @@ python3 scripts/check-clause-coverage.py
 
 CI runs the same commands and rejects source-baseline drift, malformed section or
 review indexes, incomplete section 7(2) source mapping, all fourteen chapter
-clause audits (Chapters 1–14), duplicate case citations, inconsistent amendment
+clause audits (Chapters 1–14), all 52 Schedule 1A map references, duplicate case citations, inconsistent amendment
 metadata, stale generated clause registers and coverage reports, and explicit
 `axiom`, `unsafe`, `sorry` or `admit` declarations in Lean source. A successful
 run also publishes a GitHub Actions job summary with the toolchain and guard results.
