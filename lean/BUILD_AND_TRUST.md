@@ -36,7 +36,7 @@ python3 scripts/generate-coverage-report.py --check
 python3 scripts/check-clause-coverage.py
 ```
 
-CI runs the same commands and rejects source-baseline drift, malformed section or
+CI runs the same commands and rejects source-baseline drift, duplicate or malformed manifest entries, and any tracked English Markdown file omitted from the 33-file pinned manifest; it also rejects malformed section or
 review indexes, incomplete section 7(2) source mapping, initial section 36 negative-consistency proofs, classification and model-link integrity for all 121 unnumbered source spans, all fourteen chapter
 clause audits (Chapters 1–14), all 52 Schedule 1A map references, duplicate case citations, inconsistent amendment
 metadata, stale generated clause registers and coverage reports, and explicit
