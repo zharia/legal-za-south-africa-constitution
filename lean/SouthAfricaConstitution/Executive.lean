@@ -145,6 +145,7 @@ structure Schedule2PresidentOath where
   dischargeDutiesWithStrengthTalentKnowledgeAbilityAndConscience : Prop
   doJusticeToAll : Prop
   devoteToWellbeingOfRepublicAndAllItsPeople : Prop
+  soHelpMeGodWhenOath : Prop
 
 def Schedule2PresidentOath.valid (o : Schedule2PresidentOath) : Prop :=
   o.takenBeforeAssumption ∧
@@ -155,7 +156,8 @@ def Schedule2PresidentOath.valid (o : Schedule2PresidentOath) : Prop :=
   o.beTrueAndFaithfulCounsellor ∧
   o.dischargeDutiesWithStrengthTalentKnowledgeAbilityAndConscience ∧
   o.doJusticeToAll ∧
-  o.devoteToWellbeingOfRepublicAndAllItsPeople
+  o.devoteToWellbeingOfRepublicAndAllItsPeople ∧
+  (o.mode = .oath → o.soHelpMeGodWhenOath)
 
 theorem first_amendment_schedule2_item1_covers_acting_president
     (o : Schedule2PresidentOath)
