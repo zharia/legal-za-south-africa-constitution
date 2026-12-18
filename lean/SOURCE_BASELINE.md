@@ -98,3 +98,23 @@ Amendment Acts. The Nineteenth Amendment appears as a Bill, not an enacted
 Amendment Act, in the Justice constitutional amendments page. The enacted
 amendment inventory is tracked in `AMENDMENT_REGISTER.md`; individual
 commencement dates and textual effects still require instrument-level review.
+
+
+## Additional section-heading defects in the supplied Markdown
+
+The section-level index in `PROVISION_COVERAGE.md` identifies three further
+numbering defects and three headings with omitted section numbers:
+
+- The Speaker and Deputy Speaker provision is section 52, but its heading in
+  `en/04.md` is labelled 53. Section 53 (Decisions) is also present.
+- The Broadcasting Authority provision is section 192, but its heading in
+  `en/09.md` is labelled 193. Section 193 (Appointments) is also present.
+- Section 95 (Oath or affirmation), section 146 (Conflicts between national
+  and provincial legislation) and section 226 (Provincial Revenue Funds)
+  have headings without their section numbers in the supplied Markdown.
+- The limitation-of-rights heading defect described above is a second
+  occurrence of the number 26; the actual section 26 (Housing) is present.
+
+The Lean model and coverage index use the constitutional section numbers.
+The original Markdown files remain unchanged and their Git object IDs are
+pinned in the source manifest.
