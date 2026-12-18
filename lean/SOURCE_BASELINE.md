@@ -183,3 +183,8 @@ than reusing superseded historical counts.
 
 The pinned English Chapter 9 file labels the Broadcasting Authority heading as section 193, duplicating the following Appointments heading. The provision is constitutionally section 192. The generated source index assigns the Broadcasting Authority text to section 192 and preserves the source's `193` label as an explicit misnumbering note; the single operative sentence remains unnumbered source text and is not fabricated into a subsection. Section 193 remains Appointments. This source correction does not itself establish current-law amendment currency.
 
+
+### Chapter 13 source gap
+
+The pinned English Chapter 13 source jumps from section 225 to section 227. Section 226's heading and text are absent from this snapshot. The canonical section index records section 226 as a source gap; no provision text is reconstructed from Finance.lean or another derivative model. The 112 source-ranged Chapter 13 clause audit rows therefore cover only the clauses actually present in the pinned source. This does not establish current-law currency.
+
