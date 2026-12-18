@@ -4,7 +4,7 @@
 
 - [x] Lean 4 / Lake project and GitHub Actions workflow established.
 - [x] English Markdown corpus identified as a historical source snapshot, not presumed to state current law.
-- [x] Section 6 amendment and commencement discrepancy recorded; model uses the twelve official languages, including South African Sign Language.
+- [x] Eighteenth Amendment commencement verified as 26 March 2026 from the Department of Justice Acts index, Proclamation 321/2026 and Erratum 324/2026; model uses the twelve official languages, including South African Sign Language. The official Justice Chapter 1 webpage and 2026 commemorative PDF still contain superseded section 6 wording.
 - [x] Section 36 heading error in `en/02.md` recorded; the source incorrectly labels the limitation provision as section 26.
 - [x] Pin exact source commit and blob hashes for all 33 English Markdown files in `SOURCE_MANIFEST.tsv`; CI verifies them.
 - [ ] Compare every section and schedule with the authoritative consolidated constitutional text and amendments.
