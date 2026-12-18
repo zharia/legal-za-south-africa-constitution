@@ -498,4 +498,51 @@ theorem section163_requires_all_three_participation_procedures
       o.section221ProcessParticipationProcedureDetermined := by
   exact ⟨h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2⟩
 
+/-- Section 161: provincial legislation may provide Municipal Councils
+and their members with privileges and immunities, but only within the
+framework of national legislation. The Constitution does not itself require
+a province to enact such legislation. -/
+structure MunicipalCouncilPrivilegeFramework where
+  nationalLegislationFrameworkExists : Prop
+  provincialLegislationWithinNationalFramework : Prop
+  privilegesOrImmunitiesProvided : Prop
+
+def MunicipalCouncilPrivilegeFramework.authorised
+    (p : MunicipalCouncilPrivilegeFramework) : Prop :=
+  p.privilegesOrImmunitiesProvided →
+    p.nationalLegislationFrameworkExists ∧
+    p.provincialLegislationWithinNationalFramework
+
+theorem section161_provincial_privileges_require_national_framework
+    (p : MunicipalCouncilPrivilegeFramework)
+    (h : p.authorised) :
+    p.privilegesOrImmunitiesProvided →
+      p.nationalLegislationFrameworkExists ∧
+      p.provincialLegislationWithinNationalFramework := h
+
+/-- Section 164: residual local-government matters may be prescribed by
+national legislation or by provincial legislation within the framework of
+national legislation. This is a legislative-authority rule, not a duty to
+legislate on every residual matter. -/
+structure ResidualLocalGovernmentLegislation where
+  matterNotDealtWithInConstitution : Prop
+  prescribedByNationalLegislation : Prop
+  prescribedByProvincialLegislation : Prop
+  provincialLegislationWithinNationalFramework : Prop
+
+def ResidualLocalGovernmentLegislation.authorisedPrescription
+    (r : ResidualLocalGovernmentLegislation) : Prop :=
+  r.matterNotDealtWithInConstitution ∧
+    (r.prescribedByNationalLegislation ∨
+      (r.prescribedByProvincialLegislation ∧
+        r.provincialLegislationWithinNationalFramework))
+
+theorem section164_provincial_residual_legislation_requires_framework
+    (r : ResidualLocalGovernmentLegislation)
+    (h : r.authorisedPrescription)
+    (hProvincial : r.prescribedByProvincialLegislation)
+    (hNotNational : ¬ r.prescribedByNationalLegislation) :
+    r.provincialLegislationWithinNationalFramework := by
+  exact h.2.resolve_left hNotNational |>.2
+
 end SouthAfricaConstitution.LocalGovernment
