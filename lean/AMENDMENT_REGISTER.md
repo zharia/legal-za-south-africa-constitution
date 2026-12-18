@@ -23,7 +23,7 @@
 | 15 | Constitution Fifteenth Amendment Act | 2008 | Instrument identified; clause and commencement audit outstanding |
 | 16 | Constitution Sixteenth Amendment Act | 2009 | Instrument identified; clause and commencement audit outstanding |
 | 17 | Constitution Seventeenth Amendment Act | 2012 | Instrument identified; clause and commencement audit outstanding |
-| 18 | Constitution Eighteenth Amendment Act (Act 3 of 2023) | 2023 | Section 6 changes modelled; commenced 26 March 2026 per Department of Justice Acts index; Proclamation 321/2026 and Erratum 324/2026 recorded |
+| 18 | Constitution Eighteenth Amendment Act (Act 3 of 2023) | 2023 | Section 6 changes modelled; current amended text operative by 26 June 2026 at latest; exact commencement date disputed (26 March signature/index versus 26 June Gazette publication/immediate effect) |
 
 The Department of Justice amendments page, marked "Text as at 3 December
 2026", lists these eighteen enacted amendments. It separately lists the
@@ -42,7 +42,7 @@ is treated here as an enacted amendment.
 | Twenty-Fourth Amendment Bill | B13-2026 | Proposed sections 47(1)(f), 106(1)(f) and 158(1)(c): disqualify former judges removed for gross misconduct and Chapter 9 appointees removed for misconduct; Parliament tracker shows “Sent for Assent”, but Justice still lists a Bill, not an enacted Act |
 | Twenty-Fifth Amendment Bill | B37-2026 | Private Member Bill introduced 2 December 2026 proposing repeal of section 235 |
 
-**Status recheck: 18 December 2026.** The Department of Justice amendments page still identifies B13-2026 and B37-2026 as Bills, and states that its consolidated amendment listing is text as at 3 December 2026. Parliament's B13-2026 tracker continues to display the stage “Sent for Assent”. The Justice Acts index lists the Eighteenth Amendment as commenced on 26 March 2026 and does not list a later constitutional amendment Act. The official invitation-to-comment page separately lists B37-2026 as introduced on 2 December 2026. No Gazette enactment/commencement instrument for B13-2026 or B37-2026 was identified in this recheck. Accordingly, neither proposal is applied as operative law in the Lean model. This is a dated source-status snapshot, not a guarantee against later publication; recheck the Gazette and official indexes before freezing any subsequent current-law baseline.
+**Status recheck: 18 December 2026.** The Department of Justice amendments page still identifies B13-2026 and B37-2026 as Bills, and states that its consolidated amendment listing is text as at 3 December 2026. Parliament's B13-2026 tracker continues to display the stage “Sent for Assent”. The Justice Acts index lists the Eighteenth Amendment as commenced on 26 March 2026, while Proclamation 321's Gazette publication and immediate-effect wording support 26 June 2026; this discrepancy is now explicitly recorded. The DOJ amendments page does not list a later constitutional amendment Act. The official invitation-to-comment page separately lists B37-2026 as introduced on 2 December 2026. No Gazette enactment/commencement instrument for B13-2026 or B37-2026 was identified in this recheck. Accordingly, neither proposal is applied as operative law in the Lean model. This is a dated source-status snapshot, not a guarantee against later publication; recheck the Gazette and official indexes before freezing any subsequent current-law baseline.
 
 The official B13-2026 text and memorandum identify sections 47, 106 and 158 and the proposed former-judge/Chapter 9 removal disqualification. A Bill is not treated as an operative constitutional amendment until enactment and commencement are verified in the Gazette.
 
@@ -60,14 +60,36 @@ The official B13-2026 text and memorandum identify sections 47, 106 and 158 and 
 
 ## Special case: Eighteenth Amendment
 
-The Eighteenth Amendment Act was assented to on 19 July 2023.
-Proclamation Notice 321 was published in Gazette 54901 on 26 June 2026 and
-determines immediate commencement. Erratum Notice 324, Gazette 54933 of
-2 July 2026, confirms signature at Pretoria on 26 March 2026. The Department
-of Justice Acts index explicitly records commencement on 26 March 2026.
-The model therefore treats 26 March 2026 as the commencement date. The
-separate Justice Chapter 1 webpage and 2026 commemorative PDF still reproduce
-the superseded section 6 text and must not be used as current section 6 text.
+The Eighteenth Amendment Act was assented to on 19 July 2023 and published
+in Government Gazette 49041 on 27 July 2023. Section 2 defers commencement to
+a date fixed by presidential proclamation in the Gazette. Proclamation Notice
+321 of 2026 was published in Gazette 54901 on 26 June 2026 and states that the
+Act commences "with immediate effect". The South African Government's notice
+catalogue classifies P321 under 26 June 2026. Erratum Notice 324, Gazette
+54933 of 2 July 2026, supplies the omitted signature details and states that
+the proclamation was signed at Pretoria on 26 March 2026. The Department of
+Justice Acts index records commencement as 26 March 2026.
+
+These are competing date indicators. The publication/immediate-effect wording
+supports 26 June 2026 as the date the proclamation became operative; the
+signature date and Justice index support 26 March 2026. The erratum does not
+expressly state that the proclamation operates retrospectively. The register
+therefore classifies the exact commencement date as DISPUTED (26 March versus
+26 June 2026). The amended section 6 text is treated as operative by 26 June
+2026 at the latest. The Lean model represents the current twelve-language
+text but does not assert a settled historical commencement date. The separate
+Justice Chapter 1 webpage and 2026 commemorative PDF still reproduce
+superseded section 6 wording and must not be used as current section 6 text.
+
+The Eighteenth Amendment instrument's substantive effects have now been
+audited: section 6(1) substitutes the official-language list by inserting
+South African Sign Language; section 6(5)(a) is substituted to retain the
+Board's development/use duties for all official languages and Khoi, Nama and
+San languages while deleting the former separate sign-language limb. No
+additional section or schedule amendment is made by section 1. Section 2
+supplies the proclamation-based commencement mechanism; no separate saving
+or transitional clause appears in the Act. The precise effective date remains
+the discrepancy recorded above.
 
 ## Authoritative index sources
 
