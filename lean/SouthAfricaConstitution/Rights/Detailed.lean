@@ -902,6 +902,7 @@ def EducationAccessRight.guaranteed (e : EducationAccessRight) : Prop :=
 /-- Section 29(2): language-of-choice rights in public education are
 qualified by reasonable practicability, equitable access and redress. -/
 structure PublicEducationLanguageRight where
+  publicEducationalInstitution : Prop
   officialLanguageOfChoiceProvided : Prop
   reasonablyPracticable : Prop
   allReasonableEducationalAlternativesConsidered : Prop
@@ -911,10 +912,18 @@ structure PublicEducationLanguageRight where
 
 def PublicEducationLanguageRight.guaranteed
     (r : PublicEducationLanguageRight) : Prop :=
-  (r.reasonablyPracticable → r.officialLanguageOfChoiceProvided) ∧
-  r.allReasonableEducationalAlternativesConsidered ∧
-  r.equitableAccessConsidered ∧ r.practicabilityConsidered ∧
-  r.needToRedressPastRacialDiscriminationConsidered
+  r.publicEducationalInstitution →
+    ((r.reasonablyPracticable → r.officialLanguageOfChoiceProvided) ∧
+      r.allReasonableEducationalAlternativesConsidered ∧
+      r.equitableAccessConsidered ∧ r.practicabilityConsidered ∧
+      r.needToRedressPastRacialDiscriminationConsidered)
+
+theorem section29_2_does_not_impose_public_school_language_duties_outside_scope
+    (r : PublicEducationLanguageRight)
+    (hNotPublicInstitution : ¬ r.publicEducationalInstitution) :
+    r.guaranteed := by
+  intro hPublicInstitution
+  exact False.elim (hNotPublicInstitution hPublicInstitution)
 
 /-- Section 29(3): independent educational institutions may be established
 at private expense, subject to the express non-discrimination, registration
