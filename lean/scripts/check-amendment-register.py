@@ -71,11 +71,16 @@ def main() -> None:
     ])
     require("SouthAfricaConstitution/Executive.lean", [
         "Schedule2PresidentOath",
+        "administeredByChiefJusticeOrDesignatedJudge",
+        "devoteToWellbeingOfRepublicAndAllItsPeople",
+        "soHelpMeGodWhenOath",
         "first_amendment_schedule2_item1_covers_acting_president",
         "section90_four_previously_sworn_acting_president_does_not_repeat_oath",
     ])
     require("SouthAfricaConstitution/Schedules.lean", [
         "Schedule6AmnestyDateCorrection",
+        "originalDateReference = 19931206",
+        "correctedReading = 19940511",
         "first_amendment_schedule6_amnesty_cutoff_reads_11_may_1994",
     ])
     require("SouthAfricaConstitution/LocalGovernment.lean", [
