@@ -816,6 +816,7 @@ structure ProvincialLegislatureOpennessAndPrivilege where
   facilitatesPublicInvolvement : Prop
   businessAndSittingsOpenToPublic : Prop
   accessRegulationAndSecurityMeasuresReasonable : Prop
+  publicExcludedFromCommitteeSitting : Prop
   committeePublicExclusionReasonableAndJustifiable : Prop
 
 def ProvincialLegislatureOpennessAndPrivilege.valid
