@@ -19,7 +19,7 @@ This file is the working progress ledger. It supersedes informal status summarie
 - [x] Distinguished repealed historical Schedules 6A and 6B from active schedules.
 - [x] Enumerated all eleven Acts in the supplied Schedule 7 repeal table, retaining Act number, year and title.
 - [x] Added count theorems for the Schedule 6 items, annexures and Schedule 7 entries.
-- [x] Pinned the Git blob IDs of all 33 English Markdown source files in `SOURCE_MANIFEST.tsv`.\n- [x] Added a 243-section source-to-module index in `PROVISION_COVERAGE.md`, with known source numbering defects called out.\n- [x] Added an interpretation/evidence assessment schema in `SouthAfricaConstitution/Interpretation.lean`.\n- [x] Added a register of open-textured constitutional standards and formalisation rules in `INTERPRETATION_REGISTER.md`.\n- [x] Added an 18-instrument constitutional amendment inventory in `AMENDMENT_REGISTER.md`.
+- [x] Pinned the Git blob IDs of all 33 English Markdown source files in `SOURCE_MANIFEST.tsv`.\n- [x] Added a 243-section source-to-module index in `PROVISION_COVERAGE.md`, with known source numbering defects called out.\n- [x] Added a machine-readable 243-row index and CI validator (`PROVISION_COVERAGE.tsv`, `scripts/check-provision-index.sh`).\n- [x] Added an interpretation/evidence assessment schema in `SouthAfricaConstitution/Interpretation.lean`.\n- [x] Added a register of open-textured constitutional standards and formalisation rules in `INTERPRETATION_REGISTER.md`.\n- [x] Added an 18-instrument constitutional amendment inventory in `AMENDMENT_REGISTER.md`.
 - [x] Added `scripts/check-source-baseline.sh` and made CI verify every pinned source file has remained unchanged.
 - [x] Preserved the historical source corpus rather than silently editing it to resemble amended law.
 - [x] Recorded the known section 6 amendment and section 36 numbering defect in `SOURCE_BASELINE.md`.
@@ -55,7 +55,7 @@ This file is the working progress ledger. It supersedes informal status summarie
 
 - [x] Pin the English Markdown source snapshot by Git object IDs.
 - [x] Fail CI if any pinned source Markdown file changes without an intentional baseline update.
-- [ ] Add automated section/subsection reference resolution and ensure every modelled declaration maps to a source clause.
+- [x] Add automated sequential section-index coverage validation for sections 1–243.\n- [ ] Add subsection/paragraph reference resolution and ensure every modelled declaration maps to a source clause.
 - [ ] Add a generated coverage report showing modelled, partially modelled and unmodelled clauses.
 - [ ] Add CI checks for unreviewed axioms, duplicate provision identifiers and stale amendment metadata.
 - [ ] Publish a reproducible proof/build report and document exact Lean version, Lake dependencies and trusted assumptions.
