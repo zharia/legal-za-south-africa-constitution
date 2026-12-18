@@ -47,7 +47,7 @@
 - [x] Sections 15(2)–(3) and 16(2): public-institution religious observances, recognition of personal/family-law systems and the exact excluded-expression categories.
 - [x] Section 21: universal movement/exit rights are distinguished from citizen-only entry/residence/passport rights.
 - [x] Section 22: citizen choice right is separated from the permission to regulate practice by law.
-- [x] Section 25: expropriation compensation is modelled as payable, all five listed compensation circumstances are required in the assessment, property/public-interest definitions are represented, and land-reform subsections (5)–(9) distinguish citizens' equitable access, the 19 June 1913 threshold, section 36-qualified reform measures and Parliament's separate legislation duty.
+- [x] Section 25: expropriation compensation is modelled as payable, all relevant circumstances are considered, with the listed section 25(3) factors included when relevant rather than presumed universally relevant, property/public-interest definitions are represented, and land-reform subsections (5)–(9) distinguish citizens' equitable access, the 19 June 1913 threshold, section 36-qualified reform measures and Parliament's separate legislation duty.
 - [x] Section 26: eviction/demolition safeguards are conditional on an eviction or demolition.
 - [x] Section 27: food, water and social security are represented as access rights.
 - [x] Section 19(3): adult-citizen voting entitlement and secret ballot are explicit; standing for public office and holding office if elected are also represented.
