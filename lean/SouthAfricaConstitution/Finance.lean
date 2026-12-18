@@ -94,13 +94,15 @@ structure TreasuryFramework where
   generallyRecognisedAccountingPractice : Prop
   uniformExpenditureClassifications : Prop
   uniformTreasuryNormsAndStandards : Prop
+  treasuryEnforcesComplianceWithMeasures : Prop
   seriousOrPersistentMaterialBreach : Prop
 
 def TreasuryFramework.valid (t : TreasuryFramework) : Prop :=
   t.nationalTreasuryEstablishedByAct ∧
   t.generallyRecognisedAccountingPractice ∧
   t.uniformExpenditureClassifications ∧
-  t.uniformTreasuryNormsAndStandards
+  t.uniformTreasuryNormsAndStandards ∧
+  t.treasuryEnforcesComplianceWithMeasures
 
 structure ProvincialTransferStopping where
   seriousOrPersistentMaterialBreach : Prop
@@ -213,6 +215,19 @@ def ReserveBankMandate.compliant (r : ReserveBankMandate) : Prop :=
   r.interestOfBalancedAndSustainableEconomicGrowth ∧
   r.performsFunctionsIndependentlyWithoutFearFavourOrPrejudice ∧
   r.regularConsultationWithResponsibleCabinetMember
+
+/-- Section 225: the Reserve Bank's customary central-bank powers and
+functions are determined by an Act and exercised subject to its conditions. -/
+structure ReserveBankStatutoryPowers where
+  powersAndFunctionsDeterminedByNationalAct : Prop
+  powersAndFunctionsCustomarilyExercisedByCentralBanks : Prop
+  exercisesPowersSubjectToStatutoryConditions : Prop
+
+def ReserveBankStatutoryPowers.valid
+    (p : ReserveBankStatutoryPowers) : Prop :=
+  p.powersAndFunctionsDeterminedByNationalAct ∧
+  p.powersAndFunctionsCustomarilyExercisedByCentralBanks ∧
+  p.exercisesPowersSubjectToStatutoryConditions
 
 /-- Provincial and municipal fiscal powers are constitutionally bounded. -/
 inductive ProvincialProhibitedTax where
