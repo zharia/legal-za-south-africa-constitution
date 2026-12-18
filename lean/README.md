@@ -74,9 +74,11 @@ lake build
 
 The English Markdown corpus is a historical source snapshot and is not assumed
 to be a consolidated statement of current law. For example, section 6 was
-amended by the Constitution Eighteenth Amendment Act 3 of 2023, brought into
-force on 26 June 2026. The model reflects the twelve official languages while
-preserving the older source wording.
+amended by the Constitution Eighteenth Amendment Act 3 of 2023. Its
+commencement is recorded as unresolved: Proclamation 321 was published on
+26 June 2026, while the subsequent erratum and Justice Acts index point to
+26 March 2026. The model reflects the twelve official languages while
+preserving the older source wording; see `SOURCE_BASELINE.md`.
 
 The supplied `en/02.md` also mislabels the section 36 limitation-of-rights
 heading as section 26. That source error is recorded in `SOURCE_BASELINE.md`;
