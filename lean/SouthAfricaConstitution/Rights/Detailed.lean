@@ -651,8 +651,41 @@ def section35DetentionConditions : List DignifiedDetentionCondition :=
   , .adequateNutritionAtStateExpense, .readingMaterialAtStateExpense
   , .medicalTreatmentAtStateExpense ]
 
-/-- Section 35(2)(f): four classes of visitors with whom a detainee may
-communicate and receive visits. -/
+/-- Section 35(2)(b)–(c): the detained person's choice/consultation
+right and the conditional state-funded assignment right, including prompt
+notice of both rights. -/
+structure DetaineeLegalAssistance where
+  mayChooseAndConsultLegalPractitioner : Prop
+  informedPromptlyOfChoiceAndConsultationRight : Prop
+  substantialInjusticeWouldOtherwiseResult : Prop
+  stateAssignsPractitionerAtStateExpense : Prop
+  informedPromptlyOfStateAssignmentRight : Prop
+
+def DetaineeLegalAssistance.compliant (a : DetaineeLegalAssistance) : Prop :=
+  a.mayChooseAndConsultLegalPractitioner ∧
+  a.informedPromptlyOfChoiceAndConsultationRight ∧
+  (a.substantialInjusticeWouldOtherwiseResult →
+    a.stateAssignsPractitionerAtStateExpense ∧
+    a.informedPromptlyOfStateAssignmentRight)
+
+/-- Section 35(3)(g)–(h): equivalent legal representation and prompt-notice
+guarantees for an accused person, with state assignment conditional on
+substantial injustice otherwise resulting. -/
+structure AccusedLegalAssistance where
+  mayChooseAndBeRepresentedByLegalPractitioner : Prop
+  informedPromptlyOfChoiceAndRepresentationRight : Prop
+  substantialInjusticeWouldOtherwiseResult : Prop
+  stateAssignsPractitionerAtStateExpense : Prop
+  informedPromptlyOfStateAssignmentRight : Prop
+
+def AccusedLegalAssistance.compliant (a : AccusedLegalAssistance) : Prop :=
+  a.mayChooseAndBeRepresentedByLegalPractitioner ∧
+  a.informedPromptlyOfChoiceAndRepresentationRight ∧
+  (a.substantialInjusticeWouldOtherwiseResult →
+    a.stateAssignsPractitionerAtStateExpense ∧
+    a.informedPromptlyOfStateAssignmentRight)
+
+/-- Section 35(2)(f): the four specified classes of visitors. -/
 inductive DetaineeVisitor where
   | spouseOrPartner
   | nextOfKin
@@ -663,6 +696,27 @@ inductive DetaineeVisitor where
 def section35DetaineeVisitors : List DetaineeVisitor :=
   [ .spouseOrPartner, .nextOfKin, .chosenReligiousCounsellor
   , .chosenMedicalPractitioner ]
+
+/-- A detainee has both communication and visitation rights in respect of
+each of the four specified visitor classes. -/
+structure DetaineeCommunicationAndVisits where
+  mayCommunicateWith : List DetaineeVisitor
+  mayReceiveVisitsFrom : List DetaineeVisitor
+
+def DetaineeCommunicationAndVisits.compliant
+    (v : DetaineeCommunicationAndVisits) : Prop :=
+  (∀ visitor, visitor ∈ section35DetaineeVisitors →
+    visitor ∈ v.mayCommunicateWith) ∧
+  (∀ visitor, visitor ∈ section35DetaineeVisitors →
+    visitor ∈ v.mayReceiveVisitsFrom)
+
+theorem section35_detainee_visitors_have_both_access_modes
+    (v : DetaineeCommunicationAndVisits)
+    (h : v.compliant) :
+    ∀ visitor, visitor ∈ section35DetaineeVisitors →
+      visitor ∈ v.mayCommunicateWith ∧ visitor ∈ v.mayReceiveVisitsFrom := by
+  intro visitor hVisitor
+  exact ⟨h.1 visitor hVisitor, h.2 visitor hVisitor⟩
 
 
 /-! ## Structural completeness checks for enumerated clauses -/
