@@ -678,4 +678,51 @@ def section8BoundInstitutions : List Section8StateInstitution :=
 theorem section8_binds_four_institutional_classes :
     section8BoundInstitutions.length = 4 := by rfl
 
+
+/-! ## Section 8(3)–(4): horizontal application and juristic persons -/
+
+/-- Section 8(3)(a): the court applies or develops common law to give effect
+to a right where legislation does not already give effect to it. -/
+structure CommonLawRightsDevelopment where
+  legislationGivesEffectToRight : Prop
+  courtAppliesCommonLaw : Prop
+  courtDevelopsCommonLawIfNecessary : Prop
+  commonLawRuleGivesEffectToRight : Prop
+
+def CommonLawRightsDevelopment.discharge
+    (d : CommonLawRightsDevelopment) : Prop :=
+  d.legislationGivesEffectToRight ∨
+  (d.courtAppliesCommonLaw ∧ d.commonLawRuleGivesEffectToRight) ∨
+  (¬ d.legislationGivesEffectToRight ∧
+    d.courtDevelopsCommonLawIfNecessary ∧ d.commonLawRuleGivesEffectToRight)
+
+/-- Section 8(3)(b): common-law development that limits a right is
+permissible only where the limitation complies with section 36(1). -/
+structure CommonLawLimitingDevelopment where
+  commonLawRuleLimitsRight : Prop
+  section36AssessmentPermitsLimitation : Prop
+
+def CommonLawLimitingDevelopment.permitted
+    (d : CommonLawLimitingDevelopment) : Prop :=
+  d.commonLawRuleLimitsRight → d.section36AssessmentPermitsLimitation
+
+/-- Section 8(4): a juristic person holds a right only to the extent
+compatible with both the nature of that right and the nature of the entity. -/
+structure JuristicPersonEntitlement where
+  natureOfRight : Prop
+  natureOfJuristicPerson : Prop
+  entitlementExtent : Prop
+
+def JuristicPersonEntitlement.withinSection8
+    (e : JuristicPersonEntitlement) : Prop :=
+  (e.natureOfRight ∧ e.natureOfJuristicPerson) → e.entitlementExtent
+
+/-- Section 8(2) does not make horizontal application automatic: both the
+nature of the right and the nature of the duty remain relevant predicates. -/
+theorem horizontal_application_requires_both_contextual_inputs
+    (a : HorizontalApplication)
+    (h : a.applicable) :
+    a.natureOfRightConsidered ∧ a.natureOfDutyConsidered :=
+  ⟨a.natureOfRightConsidered, a.natureOfDutyConsidered⟩
+
 end SouthAfricaConstitution.Rights
