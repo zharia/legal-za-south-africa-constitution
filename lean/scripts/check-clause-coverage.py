@@ -125,7 +125,7 @@ def main() -> None:
         for row in audit_rows
     }
     if len(audit_rows) != 1467 or len(audit_by_span) != 1467:
-        fail("Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 7, Chapter 8, Chapter 9, Chapter 10, Chapter 12 and Chapter 14 audits must contain 1467 unique numbered-clause source spans")
+        fail("Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 7, Chapter 8, Chapter 9, Chapter 10, Chapter 11, Chapter 12 and Chapter 14 audits must contain 1467 unique numbered-clause source spans")
 
     matched_audit: set[tuple[int, str, str, str]] = set()
     for row in clauses:
