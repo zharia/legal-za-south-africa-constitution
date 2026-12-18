@@ -204,7 +204,6 @@ structure LandReformObligation where
   restitutionOrEquitableRedressProvidedAsLegislationProvides : Prop
   reformMeasureDepartsFromSection25 : Prop
   section36CompliantWhereDepartureOccurs : Prop
-  legislationForSection25Subsection6Enacted : Prop
 
 def LandReformObligation.compliant (r : LandReformObligation) : Prop :=
   r.reasonableMeasuresWithinAvailableResourcesForEquitableLandAccess ∧
@@ -212,8 +211,7 @@ def LandReformObligation.compliant (r : LandReformObligation) : Prop :=
     r.tenureOrComparableRedressProvidedAsLegislationProvides) ∧
   (r.dispossessionAfter1913DueToPastRacialDiscrimination →
     r.restitutionOrEquitableRedressProvidedAsLegislationProvides) ∧
-  (r.reformMeasureDepartsFromSection25 → r.section36CompliantWhereDepartureOccurs) ∧
-  r.legislationForSection25Subsection6Enacted
+  (r.reformMeasureDepartsFromSection25 → r.section36CompliantWhereDepartureOccurs)
 
 /-- Section 26: progressive realisation and eviction protections. -/
 structure HousingRight where
