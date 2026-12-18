@@ -125,12 +125,12 @@ The formalisation records currently report:
 
 - **243** section-level coverage records;
 - **1,693** clause/text inventory records, each tied to a source span in the pinned English corpus;
-- bounded clause audits for Chapters 1 and 14: **27** Chapter 1 and **22** Chapter 3 records are PARTIAL, **34** Chapter 14 records are MODELLED, and **1,610** records remain UNASSESSED;
+- bounded clause audits for Chapters 1, 3 and 14: **27** Chapter 1 and **22** Chapter 3 records are PARTIAL, **34** Chapter 14 records are MODELLED, and **1,610** records remain UNASSESSED;
 - targeted section-level review entries for all Bill of Rights sections 7–39 and Chapter 14 sections 231–243;
 - amendment, source-provenance and interpretation registers;
 - Lean compilation and repository-integrity checks in continuous integration.
 
-These figures describe the project's inventories and review infrastructure. They do **not** mean that 1,693 clauses have been semantically formalised or proved. The Chapter 1 and Chapter 3 audits map all 49 source records to Lean declarations but classify them PARTIAL; the Chapter 14 audit maps all 34 records as MODELLED at the level of explicit rule/predicate mapping. Both audits are historical-source-only and do not certify current law, factual compliance or authoritative interpretation. The other 1,610 clause/text records remain UNASSESSED. The Bill of Rights and Chapter 14 review logs record targeted source/model reviews; they are not certifications that every clause has received exhaustive legal review.
+These figures describe the project's inventories and review infrastructure. They do **not** mean that 1,693 clauses have been semantically formalised or proved. The Chapter 1 and Chapter 3 audits map all 49 source records to Lean declarations but classify them PARTIAL; the Chapter 14 audit maps all 34 records as MODELLED at the level of explicit rule/predicate mapping. All three audits are historical-source-only and do not certify current law, factual compliance or authoritative interpretation. The other 1,610 clause/text records remain UNASSESSED. The Bill of Rights and Chapter 14 review logs record targeted source/model reviews; they are not certifications that every clause has received exhaustive legal review.
 
 The pinned English corpus is a historical snapshot, not a verified consolidated statement of current law. Amendments, commencement instruments, legislation and binding judicial decisions must be reconciled before a model can responsibly be treated as representing current law. Known source discrepancies are recorded rather than silently corrected.
 
