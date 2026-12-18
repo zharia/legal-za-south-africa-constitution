@@ -489,4 +489,139 @@ def InternationalConflictDetention.exceptionApplies
   d.detainedInConsequenceOfInternationalArmedConflict ∧
   d.compliesWithApplicableInternationalHumanitarianLaw
 
+
+/-! ## Detailed equality, dignity, life, privacy, religion and expression rules -/
+
+/-- Section 9(1): equality before the law and equal protection and benefit. -/
+structure EqualityBeforeLaw where
+  equalBeforeLaw : Prop
+  equalProtectionOfLaw : Prop
+  equalBenefitOfLaw : Prop
+
+def EqualityBeforeLaw.guaranteed (e : EqualityBeforeLaw) : Prop :=
+  e.equalBeforeLaw ∧ e.equalProtectionOfLaw ∧ e.equalBenefitOfLaw
+
+/-- Section 9(2): equality includes full and equal enjoyment of all rights
+and freedoms; remedial measures are permitted for disadvantaged persons. -/
+structure EqualityAdvancementMeasure where
+  designedToProtectOrAdvanceDisadvantagedPersons : Prop
+  disadvantageArisesFromUnfairDiscrimination : Prop
+
+def EqualityAdvancementMeasure.authorised
+    (m : EqualityAdvancementMeasure) : Prop :=
+  m.designedToProtectOrAdvanceDisadvantagedPersons ∧
+  m.disadvantageArisesFromUnfairDiscrimination
+
+/-- Direct and indirect unfair discrimination are both within sections 9(3)
+and 9(4); the actor determines which subsection supplies the prohibition. -/
+inductive DiscriminationActor where
+  | state
+  | nonStatePerson
+  deriving DecidableEq, Repr
+
+inductive DiscriminationMode where
+  | direct
+  | indirect
+  deriving DecidableEq, Repr
+
+structure DiscriminationClaim where
+  actor : DiscriminationActor
+  mode : DiscriminationMode
+  ground : EqualityGround
+  unfair : Prop
+
+def DiscriminationClaim.prohibited (d : DiscriminationClaim) : Prop :=
+  d.unfair
+
+/-- Section 9(4) separately requires national legislation to prevent or
+prohibit unfair discrimination. -/
+structure EqualityLegislationDuty where
+  nationalLegislationEnacted : Prop
+  legislationPreventsOrProhibitsUnfairDiscrimination : Prop
+
+def EqualityLegislationDuty.dischargeShown
+    (d : EqualityLegislationDuty) : Prop :=
+  d.nationalLegislationEnacted ∧
+  d.legislationPreventsOrProhibitsUnfairDiscrimination
+
+/-- Section 9(5): listed-ground discrimination is presumed unfair unless
+fairness is established. -/
+structure ListedGroundDiscrimination where
+  ground : EqualityGround
+  discriminationOccurred : Prop
+  fairnessEstablished : Prop
+
+def ListedGroundDiscrimination.presumedUnfair
+    (d : ListedGroundDiscrimination) : Prop :=
+  d.discriminationOccurred ∧ ¬ d.fairnessEstablished
+
+/-- Section 10 protects inherent dignity and requires respect and protection. -/
+structure DignityGuarantee where
+  inherentDignityRecognised : Prop
+  dignityRespected : Prop
+  dignityProtected : Prop
+
+def DignityGuarantee.satisfied (d : DignityGuarantee) : Prop :=
+  d.inherentDignityRecognised ∧ d.dignityRespected ∧ d.dignityProtected
+
+/-- Section 11: everyone has the right to life. -/
+structure LifeGuarantee where
+  rightHolder : Holder
+  isEveryone : Prop
+  lifeRightRecognised : Prop
+
+def LifeGuarantee.satisfied (l : LifeGuarantee) : Prop :=
+  l.isEveryone ∧ l.lifeRightRecognised
+
+/-- Section 14's four express inclusions within the right to privacy. -/
+inductive PrivacyProtection where
+  | personOrHomeNotSearched
+  | propertyNotSearched
+  | possessionsNotSeized
+  | communicationsPrivacyNotInfringed
+  deriving DecidableEq, Repr
+
+def section14Protections : List PrivacyProtection :=
+  [ .personOrHomeNotSearched, .propertyNotSearched
+  , .possessionsNotSeized, .communicationsPrivacyNotInfringed ]
+
+theorem section14_has_four_listed_privacy_protections :
+    section14Protections.length = 4 := by rfl
+
+/-- Section 15(2): state or state-aided institutional religious observances
+are conditional on rules, equitable conduct and free, voluntary attendance. -/
+structure InstitutionalReligiousObservance where
+  appropriatePublicAuthorityRulesFollowed : Prop
+  conductedOnEquitableBasis : Prop
+  attendanceFreeAndVoluntary : Prop
+
+def InstitutionalReligiousObservance.permitted
+    (o : InstitutionalReligiousObservance) : Prop :=
+  o.appropriatePublicAuthorityRulesFollowed ∧
+  o.conductedOnEquitableBasis ∧ o.attendanceFreeAndVoluntary
+
+/-- Section 16(2): the right in section 16(1) does not extend to these
+three narrowly described categories. -/
+inductive ExpressionExclusion where
+  | propagandaForWar
+  | incitementOfImminentViolence
+  | advocacyOfSpecifiedHatredConstitutingIncitementToHarm
+  deriving DecidableEq, Repr
+
+/-- The third exclusion requires both a listed ground and incitement to harm. -/
+inductive HatredGround where
+  | race
+  | ethnicity
+  | gender
+  | religion
+  deriving DecidableEq, Repr
+
+structure HatredAdvocacy where
+  ground : HatredGround
+  constitutesIncitementToCauseHarm : Prop
+
+def HatredAdvocacy.withinSection16Exclusion
+    (h : HatredAdvocacy) : Prop :=
+  h.constitutesIncitementToCauseHarm
+
 end SouthAfricaConstitution.Rights
