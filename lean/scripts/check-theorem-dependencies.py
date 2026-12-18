@@ -42,6 +42,9 @@ ROOT_IMPORTS = [
 ]
 CHAIN_ANCHORS = {
     "SouthAfricaConstitution/Schedules.lean": [
+        "ncopPartyDelegateEntitlement",
+        "NCOPResidualDelegateAllocation.valid",
+        "ncop_party_delegate_formula_zero_if_no_party_seats",
         "schedule1_flag_valid_requires_rectangularity",
         "schedule1_flag_valid_requires_hoist_corner_y_start",
     ],
@@ -70,6 +73,7 @@ CHAIN_ANCHORS = {
     ],
     "SouthAfricaConstitution/Finance.lean": [
         "section221_oneA_requires_both_list_compilation_participation_routes",
+        "FinancialAndFiscalCommissionComposition.valid",
         "municipal_current_expenditure_loan_is_bridging_only",
     ],
     "SouthAfricaConstitution/LocalGovernment.lean": [
