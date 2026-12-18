@@ -22,7 +22,7 @@
 - [x] Twelve official languages represented under amended section 6(1).
 - [x] Citizenship provisions (section 3) formalised.
 - [x] National anthem and flag colour provisions (sections 4–5) represented; [ ] flag geometry in Schedule 1.\n- [x] Section 6(2)–(5) language duties, selection considerations, parity and language-board classes represented.
-- [ ] Audit sections 4–7 against current authoritative text.\n- [x] Formalise section 3 citizenship, sections 4–5 national symbols (flag geometry remains in Schedule 1), and section 6 language administration and PanSALB mandate.\n- [x] Represent section 7(3) limitation-source distinction and section 8(1) institutional binding classes.
+- [x] Formalise the Preamble's acknowledgements and purposes and section 1's enumerated founding elements.\n- [ ] Audit remaining amendment-sensitive sections 4–7 against current authoritative text.\n- [x] Formalise section 3 citizenship, sections 4–5 national symbols (flag geometry remains in Schedule 1), and section 6 language administration and PanSALB mandate.\n- [x] Represent section 7(3) limitation-source distinction and section 8(1) institutional binding classes.
 
 ## Chapter 2 — Bill of Rights
 - [x] Main rights catalogue for sections 9–35.
