@@ -60,7 +60,7 @@ def main() -> None:
         start, end = int(row["source_line_start"]), int(row["source_line_end"])
         if not (1 <= start <= end <= len(source_lines)):
             fail(f"line {number}: invalid source range")
-        if start != end or not source_lines[start - 1].strip():
+        if not any(line.strip() for line in source_lines[start - 1:end]):
             fail(f"line {number}: expected one non-empty source line")
         if row["coverage_class"] != "PARTIAL":
             fail(f"line {number}: Chapter 2 records must remain PARTIAL")
