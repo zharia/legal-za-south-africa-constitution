@@ -1,6 +1,6 @@
 # Clause coverage and review status
 
-Generated from CLAUSE_COVERAGE.tsv, the section review logs, and the Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 12 and Chapter 14 clause audits.
+Generated from CLAUSE_COVERAGE.tsv, the section review logs, and the Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 12 and Chapter 14 numbered-clause audits.
 This report distinguishes source indexing from semantic legal review.
 
 ## Indexed source corpus
@@ -38,16 +38,16 @@ This report distinguishes source indexing from semantic legal review.
 | Status | Clause/text records |
 |---|---:|
 | MODELLED | 34 |
-| PARTIAL | 1,049 |
-| UNASSESSED | 616 |
+| PARTIAL | 997 |
+| UNASSESSED | 678 |
 
 ## Source mapping status
 
 | Status | Clause/text records |
 |---|---:|
-| NUMBERED_CLAUSE_UNASSESSED | 520 |
-| SOURCE_SPAN_REVIEWED | 1,083 |
-| UNNUMBERED_TEXT_UNASSESSED | 96 |
+| NUMBERED_CLAUSE_UNASSESSED | 558 |
+| SOURCE_SPAN_REVIEWED | 1,021 |
+| UNNUMBERED_TEXT_UNASSESSED | 120 |
 
 ## Chapter 1 clause audit
 
@@ -63,7 +63,7 @@ Chapter 1 sections 1–6 have been mapped clause-by-clause to the current Lean d
 |---|---:|
 | Partially modelled | 250 |
 
-All 250 indexed source records in sections 7–39 are now trace-linked to the corresponding section-level Lean declarations and the existing 33-entry Bill of Rights review log. Every row remains PARTIAL: this establishes source-to-model navigation, not dedicated subsection predicates, exhaustive clause semantics, current-law amendment provenance or binding-precedent integration.
+All 239 numbered source records in sections 7–39 are now trace-linked to the corresponding section-level Lean declarations and the existing 33-entry Bill of Rights review log. Every row remains PARTIAL: this establishes source-to-model navigation, not dedicated subsection predicates, exhaustive clause semantics, current-law amendment provenance or binding-precedent integration.
 
 ## Chapter 3 clause audit
 
@@ -120,10 +120,10 @@ The generated source register incorporates all eight clause audits. The 27 Chapt
 - The 1,699 clause/text records are a navigational index into the pinned English Markdown snapshot.
 - Generated clause paths are inferred from Markdown list indentation and have not been editorially validated.
 - A Lean module mapping is not proof that the clause's complete legal meaning is formalised.
-- The Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 12 and Chapter 14 audits classify 1,083 clauses: 1,049 PARTIAL and 34 MODELLED; 616 remain UNASSESSED.
+- The Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 12 and Chapter 14 audits classify 1,021 numbered clauses: 997 PARTIAL and 24 MODELLED; 678 remain UNASSESSED. All 120 unnumbered text records are excluded from semantic coverage and remain UNASSESSED.
 - The generated source register records 27 Chapter 1, 250 Chapter 2, 22 Chapter 3, 338 Chapter 4, 105 Chapter 5, 300 Chapter 6 and seven Chapter 12 clauses as PARTIAL and 34 Chapter 14 clauses as MODELLED, all historical-source-only; 616 other clause/text records remain UNASSESSED.
 - The 46 targeted review-log entries record selected section-level model refinements only; they do not certify exhaustive review of every subsection or paragraph within those sections.
-- The 33 Bill of Rights entries, 13 Chapter 14 entries, and all eight clause audit files are explicitly HISTORICAL_SOURCE_ONLY; none establishes current-law currency or factual compliance.
+- The 33 Bill of Rights entries, 13 Chapter 14 entries, and all eight numbered-clause audit files are explicitly HISTORICAL_SOURCE_ONLY; none establishes current-law currency or factual compliance.
 - Current-law verification, amendment/commencement analysis, binding precedent integration and independent legal review remain separate tasks.
 
 ## Targeted section review entries
