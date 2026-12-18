@@ -79,6 +79,14 @@ The model records the 3:2 rectangle, the one-fifth green Y-band, one-fifteenth e
 
 The model separates the right to use a language of choice from the right to participate in the cultural life of one's choice; each retains the express consistency-with-the-Bill-of-Rights qualification.
 
+### Section 25: expropriation compensation — *Du Toit*
+
+- `PropertyExpropriation.relevantListedCircumstances`
+  - `expropriationConsidersEveryRelevantListedCompensationCircumstance`
+  - `section25DoesNotRequireEveryListedFactorInEveryCase`
+
+This bounded proposition treats the section 25(3) list as open-ended and each listed factor as relevant only where applicable; it does not encode the full equitable-compensation doctrine or fact-specific valuation.
+
 ### Section 26: housing programme — *Grootboom*
 
 - `GrootboomHousingProgramme.compliant`
@@ -188,6 +196,14 @@ The CCT 251/25 unanimous judgment requires information sufficient for meaningful
   - `doctors_for_life_provincial_legislature_requires_meaningful_opportunity`
 
 The three proofs expose the two-part minimum identified in *Doctors for Life*: a meaningful opportunity to participate and measures enabling the public to use it. The model does not encode all context-sensitive reasonableness factors, the complete manner-and-form doctrine, or the full judgment's subsequent treatment.
+
+### Public participation information — *Board of Healthcare Funders* (CCT 251/25)
+
+- `ParliamentaryParticipationInformationAssessment`
+  - `bhf_information_sufficiency_is_subject_matter_specific`
+  - `bhf_participation_information_is_not_substantive_rationality_review`
+
+This bounded model records the unanimous CCT 251/25 information threshold and separates procedural participation review from substantive rationality review. It does not collapse the distinct, split CCT 269/25 judgment or its majority/minority reasoning into the unanimous ruling.
 
 ### Schedule 3: NCOP party-delegate allocation
 
