@@ -52,6 +52,7 @@ structure ConstitutionalCourtComposition where
   deputyChiefJusticeCount : Nat
   otherJudgesCount : Nat
   judgesHearingMatter : Nat
+  atLeastFourWereJudgesAtAppointment : Prop
 
 def ConstitutionalCourtComposition.valid
     (c : ConstitutionalCourtComposition) : Prop :=
@@ -59,7 +60,8 @@ def ConstitutionalCourtComposition.valid
   c.otherJudgesCount = 9 ∧
   c.judgesHearingMatter ≥ 8 ∧
   c.judgesHearingMatter ≤
-    c.chiefJusticeCount + c.deputyChiefJusticeCount + c.otherJudgesCount
+    c.chiefJusticeCount + c.deputyChiefJusticeCount + c.otherJudgesCount ∧
+  c.atLeastFourWereJudgesAtAppointment
 
 /-- The Constitutional Court is the highest court; it decides constitutional
 matters and other matters meeting the constitutional leave threshold. -/
@@ -77,6 +79,33 @@ def ConstitutionalCourtJurisdiction.withinPower
   (j.constitutionalMatter ∨
     (j.nonConstitutionalMatter ∧ j.leaveToAppealGranted ∧
       j.arguablePointOfLawOfGeneralPublicImportance))
+
+/-- Section 167(4)–(7): exclusive Constitutional Court jurisdiction,
+finality, direct access and the breadth of a constitutional matter. -/
+structure ConstitutionalCourtExclusiveJurisdiction where
+  decidesNationalOrProvincialOrganStatusPowersOrFunctionsDisputes : Prop
+  decidesBillsOnlyUnderSections79Or121 : Prop
+  decidesApplicationsUnderSections80Or122 : Prop
+  decidesConstitutionalAmendmentValidity : Prop
+  decidesParliamentOrPresidentConstitutionalFailure : Prop
+  certifiesProvincialConstitutionsUnderSection144 : Prop
+  finalDecisionOnActsAndPresidentialConduct : Prop
+  directAccessOrAppealInInterestsOfJustice : Prop
+  leaveGrantedForDirectAccessOrAppeal : Prop
+  constitutionalMatterInvolvesInterpretationProtectionOrEnforcement : Prop
+
+def ConstitutionalCourtExclusiveJurisdiction.valid
+    (j : ConstitutionalCourtExclusiveJurisdiction) : Prop :=
+  j.decidesNationalOrProvincialOrganStatusPowersOrFunctionsDisputes ∧
+  j.decidesBillsOnlyUnderSections79Or121 ∧
+  j.decidesApplicationsUnderSections80Or122 ∧
+  j.decidesConstitutionalAmendmentValidity ∧
+  j.decidesParliamentOrPresidentConstitutionalFailure ∧
+  j.certifiesProvincialConstitutionsUnderSection144 ∧
+  j.finalDecisionOnActsAndPresidentialConduct ∧
+  (j.directAccessOrAppealInInterestsOfJustice →
+    j.leaveGrantedForDirectAccessOrAppeal) ∧
+  j.constitutionalMatterInvolvesInterpretationProtectionOrEnforcement
 
 /-- Section 168: the Supreme Court of Appeal's ordinary jurisdiction is
 appellate, subject to statutory exceptions and referrals. -/
@@ -185,7 +214,10 @@ structure NationalProsecutingAuthority where
   nationalDirectorHeadsAuthority : Prop
   nationalDirectorAppointedByPresident : Prop
   directorsAndProsecutorsProvidedByAct : Prop
+  directorsAppropriatelyQualified : Prop
+  directorsResponsibleForSpecificJurisdictionsSubjectToSubsection5 : Prop
   mayInstituteCriminalProceedingsForState : Prop
+  incidentalFunctionsNecessaryToProceedings : Prop
   actsWithoutFearFavourOrPrejudice : Prop
   justiceMinisterHasFinalResponsibility : Prop
 
@@ -194,7 +226,10 @@ def NationalProsecutingAuthority.compliant
   p.singleNationalAuthority ∧ p.establishedByNationalLegislation ∧
   p.nationalDirectorHeadsAuthority ∧ p.nationalDirectorAppointedByPresident ∧
   p.directorsAndProsecutorsProvidedByAct ∧
+  p.directorsAppropriatelyQualified ∧
+  p.directorsResponsibleForSpecificJurisdictionsSubjectToSubsection5 ∧
   p.mayInstituteCriminalProceedingsForState ∧
+  p.incidentalFunctionsNecessaryToProceedings ∧
   p.actsWithoutFearFavourOrPrejudice ∧ p.justiceMinisterHasFinalResponsibility
 
 
@@ -270,6 +305,7 @@ structure DetailedJudicialAppointment where
   consultsNationalAssemblyPartyLeaders : Prop
   consultsChiefJustice : Prop
   JSCPreparesListWithThreeMoreNamesThanVacancies : Prop
+  anyNomineeUnacceptableAndAppointmentRemains : Prop
   presidentGivesReasonsForUnacceptableNominees : Prop
   JSCProvidesSupplementaryNominees : Prop
   remainingAppointmentsFromSupplementedList : Prop
@@ -294,7 +330,8 @@ def DetailedJudicialAppointment.valid
     a.presidentAppoints ∧ a.consultsChiefJustice ∧
       a.consultsNationalAssemblyPartyLeaders ∧
       a.JSCPreparesListWithThreeMoreNamesThanVacancies ∧
-      a.presidentGivesReasonsForUnacceptableNominees ∧
+      (a.anyNomineeUnacceptableAndAppointmentRemains →
+        a.presidentGivesReasonsForUnacceptableNominees) ∧
       a.JSCProvidesSupplementaryNominees ∧
       a.remainingAppointmentsFromSupplementedList ∧
       a.atLeastFourConstitutionalCourtJudgesWereJudgesAtAppointment) ∧
@@ -310,6 +347,7 @@ appointments to other courts have distinct recommendation/consultation
 routes and eligibility limits. -/
 structure ActingJudicialAppointment where
   appointmentToActingDeputyChiefJusticeOrConstitutionalCourt : Prop
+  presidentAppointsActingJudicialOfficer : Prop
   vacancyOrAbsenceInOffice : Prop
   recommendedByJusticeCabinetMember : Prop
   chiefJusticeConcurs : Prop
@@ -321,6 +359,7 @@ structure ActingJudicialAppointment where
 def ActingJudicialAppointment.valid
     (a : ActingJudicialAppointment) : Prop :=
   (a.appointmentToActingDeputyChiefJusticeOrConstitutionalCourt →
+    a.presidentAppointsActingJudicialOfficer ∧
     a.vacancyOrAbsenceInOffice ∧
     a.recommendedByJusticeCabinetMember ∧ a.chiefJusticeConcurs) ∧
   (a.actingDeputyChiefJusticeChosenFromSection174_4Judges →
@@ -385,6 +424,8 @@ structure JudicialServiceCommissionComposition where
   divisionJudgePresidentAndProvincialPremierWhenRelevant : Prop
   commissionDecisionsSupportedByMajority : Prop
   nonAppointmentBusinessExcludesAssemblyAndNCOPDesignees : Prop
+  commissionHasConstitutionalAndStatutoryPowers : Prop
+  mayAdviseNationalGovernmentOnJudiciaryAndJustice : Prop
 
 def JudicialServiceCommissionComposition.valid
     (j : JudicialServiceCommissionComposition) : Prop :=
@@ -401,7 +442,9 @@ def JudicialServiceCommissionComposition.valid
   j.presidentialDesigneesAfterPartyConsultation = 4 ∧
   j.divisionJudgePresidentAndProvincialPremierWhenRelevant ∧
   j.commissionDecisionsSupportedByMajority ∧
-  j.nonAppointmentBusinessExcludesAssemblyAndNCOPDesignees
+  j.nonAppointmentBusinessExcludesAssemblyAndNCOPDesignees ∧
+  j.commissionHasConstitutionalAndStatutoryPowers ∧
+  j.mayAdviseNationalGovernmentOnJudiciaryAndJustice
 
 /-- Section 179(5): the National Director's intervention and review powers
 are discretionary, while prosecution-policy and directive duties are
