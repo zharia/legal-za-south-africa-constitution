@@ -8,7 +8,7 @@ This report distinguishes source indexing from semantic legal review.
 | Measure | Count |
 |---|---:|
 | Constitutional section headings | 243 |
-| Numbered clause and unnumbered text records | 1,690 |
+| Numbered clause and unnumbered text records | 1,693 |
 | Targeted section-level model review entries | 33 |
 | Sections with at least one targeted review entry | 33 |
 
@@ -17,7 +17,7 @@ This report distinguishes source indexing from semantic legal review.
 | Source | Clause/text records |
 |---|---:|
 | en/01.md | 27 |
-| en/02.md | 247 |
+| en/02.md | 250 |
 | en/03.md | 22 |
 | en/04.md | 333 |
 | en/05.md | 105 |
@@ -35,21 +35,21 @@ This report distinguishes source indexing from semantic legal review.
 
 | Status | Clause/text records |
 |---|---:|
-| UNASSESSED | 1,690 |
+| UNASSESSED | 1,693 |
 
 ## Source mapping status
 
 | Status | Clause/text records |
 |---|---:|
-| NUMBERED_CLAUSE_UNASSESSED | 1,571 |
+| NUMBERED_CLAUSE_UNASSESSED | 1,574 |
 | UNNUMBERED_TEXT_UNASSESSED | 119 |
 
 ## Interpretation
 
-- The 1,690 clause/text records are a navigational index into the pinned English Markdown snapshot.
+- The 1,693 clause/text records are a navigational index into the pinned English Markdown snapshot.
 - Generated clause paths are inferred from Markdown list indentation and have not been editorially validated.
 - A Lean module mapping is not proof that the clause's complete legal meaning is formalised.
-- All 1,690 clause/text records remain UNASSESSED at clause level.
+- All 1,693 clause/text records remain UNASSESSED at clause level.
 - The 33 targeted review-log entries record selected section-level model refinements only; they do not certify exhaustive review of every subsection or paragraph within those sections.
 - The review log labels those refinements HISTORICAL_SOURCE_ONLY; it does not establish current-law currency or factual compliance.
 - Current-law verification, amendment/commencement analysis, binding precedent integration and independent legal review remain separate tasks.
