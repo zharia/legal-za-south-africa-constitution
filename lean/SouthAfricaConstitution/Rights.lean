@@ -331,6 +331,29 @@ def section38StandingBases : List StandingBasis :=
 theorem section38_has_five_standing_bases :
     section38StandingBases.length = 5 := by rfl
 
+/-- Section 38: a person with one of the five enumerated standing bases may
+approach a competent court alleging that a Bill of Rights right is infringed
+or threatened. -/
+structure Section38EnforcementClaim where
+  allegedInfringementOrThreat : Prop
+  standingBasis : StandingBasis
+  competentCourtAvailable : Prop
+
+def Section38EnforcementClaim.mayApproachCourt
+    (c : Section38EnforcementClaim) : Prop :=
+  c.allegedInfringementOrThreat ∧ c.competentCourtAvailable
+
+/-- Section 38's remedial language is permissive: appropriate relief may
+include a declaration of rights; it does not require a declaration in every
+case. -/
+structure Section38RemedialPower where
+  appropriateReliefMayBeGranted : Prop
+  declarationOfRightsMayBeGranted : Prop
+
+def Section38RemedialPower.withinSection38
+    (r : Section38RemedialPower) : Prop :=
+  r.appropriateReliefMayBeGranted ∧ r.declarationOfRightsMayBeGranted
+
 /-! ## Section 39: interpretation and preservation of rights -/
 
 /-- Mandatory and permissive interpretive instructions in section 39(1). -/
@@ -530,6 +553,8 @@ def EmergencyExtension.valid (e : EmergencyExtension) : Prop :=
   e.publicDebateHeld ∧
   0 < e.durationMonths ∧
   e.durationMonths ≤ maximumEmergencyExtensionMonths ∧
+  0 < e.totalMembers ∧
+  e.votesFor ≤ e.totalMembers ∧
   if e.isFirstExtension then
     e.votesFor * 2 > e.totalMembers
   else
