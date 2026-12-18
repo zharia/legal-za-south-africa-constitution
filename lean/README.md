@@ -51,6 +51,16 @@ standards remain explicit propositions requiring evidence and authoritative
 interpretation. Section 36's listed factors are considerations to be
 accounted for, not five independent merits hurdles.
 
+## Progress and source integrity
+
+- [Formalisation progress and outstanding-work tracker](PROGRESS.md)
+- [Pinned English source manifest](SOURCE_MANIFEST.tsv)
+- [Source baseline and known discrepancies](SOURCE_BASELINE.md)
+
+The CI build checks both Lean compilation and the Git object identities of all
+33 English Markdown source files. The pinned corpus is a historical source
+snapshot, not a consolidated statement of current law.
+
 ## Build
 
 From this directory, with the toolchain in `lean-toolchain` installed:
