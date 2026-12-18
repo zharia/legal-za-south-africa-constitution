@@ -203,6 +203,8 @@ def section38StandingBases : List StandingBasis :=
 theorem section38_has_five_standing_bases :
     section38StandingBases.length = 5 := by rfl
 
+/-! ## Section 39: interpretation and preservation of rights -/
+
 /-- Mandatory and permissive interpretive instructions in section 39(1). -/
 inductive InterpretationInstruction where
   | promoteUnderlyingValues
@@ -215,6 +217,70 @@ def section39Instructions : List InterpretationInstruction :=
 
 theorem section39_has_three_instructions :
     section39Instructions.length = 3 := by rfl
+
+/-- The three values expressly named in section 39(1)(a). -/
+inductive Section39FoundingValue where
+  | humanDignity
+  | equality
+  | freedom
+  deriving DecidableEq, Repr
+
+def section39FoundingValues : List Section39FoundingValue :=
+  [ .humanDignity, .equality, .freedom ]
+
+/-- Section 39(1): a court, tribunal or forum must promote the named values
+and consider international law; foreign law is permissive, not mandatory. -/
+structure Section39Interpretation where
+  openAndDemocraticSocietyPromoted : Prop
+  humanDignityPromoted : Prop
+  equalityPromoted : Prop
+  freedomPromoted : Prop
+  internationalLawConsidered : Prop
+  foreignLawConsidered : Prop
+
+def Section39Interpretation.dischargeMandatoryDuties
+    (i : Section39Interpretation) : Prop :=
+  i.openAndDemocraticSocietyPromoted ∧ i.humanDignityPromoted ∧
+  i.equalityPromoted ∧ i.freedomPromoted ∧ i.internationalLawConsidered
+
+/-- Section 39(2): when interpreting legislation or developing common or
+customary law, the decision-maker must promote the spirit, purport and
+objects of the Bill of Rights. -/
+inductive Section39Task where
+  | interpretingLegislation
+  | developingCommonLaw
+  | developingCustomaryLaw
+  deriving DecidableEq, Repr
+
+structure Section39Development where
+  task : Section39Task
+  spiritPromoted : Prop
+  purportPromoted : Prop
+  objectsPromoted : Prop
+
+def Section39Development.discharge
+    (d : Section39Development) : Prop :=
+  d.spiritPromoted ∧ d.purportPromoted ∧ d.objectsPromoted
+
+/-- Section 39(3): other rights and freedoms are preserved only to the
+extent that they are consistent with the Bill of Rights. -/
+inductive AdditionalRightSource where
+  | commonLaw
+  | customaryLaw
+  | legislation
+  deriving DecidableEq, Repr
+
+structure AdditionalRight where
+  source : AdditionalRightSource
+  recognisedOrConferred : Prop
+  consistentWithBillOfRights : Prop
+
+def AdditionalRight.preserved (r : AdditionalRight) : Prop :=
+  r.recognisedOrConferred ∧ r.consistentWithBillOfRights
+
+theorem section39_additional_right_requires_consistency
+    (r : AdditionalRight) (h : r.preserved) :
+    r.consistentWithBillOfRights := h.2
 
 /-- The initial duration cap in section 37(2)(b), before an extension. -/
 def initialEmergencyMaximumDays : Nat := 21
@@ -657,20 +723,34 @@ theorem section8_binds_four_institutional_classes :
 
 /-! ## Section 8(3)–(4): horizontal application and juristic persons -/
 
-/-- Section 8(3)(a): the court applies or develops common law to give effect
-to a right where legislation does not already give effect to it. -/
+/-- Section 8(3)(a): where legislation does not give effect to a right,
+the court must apply common law or, if necessary, develop it so that the
+right is given effect. The record distinguishes application from development. -/
 structure CommonLawRightsDevelopment where
   legislationGivesEffectToRight : Prop
   courtAppliesCommonLaw : Prop
-  courtDevelopsCommonLawIfNecessary : Prop
+  developmentNecessary : Prop
+  courtDevelopsCommonLaw : Prop
   commonLawRuleGivesEffectToRight : Prop
 
 def CommonLawRightsDevelopment.discharge
     (d : CommonLawRightsDevelopment) : Prop :=
   d.legislationGivesEffectToRight ∨
-  (d.courtAppliesCommonLaw ∧ d.commonLawRuleGivesEffectToRight) ∨
   (¬ d.legislationGivesEffectToRight ∧
-    d.courtDevelopsCommonLawIfNecessary ∧ d.commonLawRuleGivesEffectToRight)
+    d.commonLawRuleGivesEffectToRight ∧
+    (d.courtAppliesCommonLaw ∨
+      (d.developmentNecessary ∧ d.courtDevelopsCommonLaw)))
+
+theorem common_law_development_cannot_replace_effective_legislation
+    (d : CommonLawRightsDevelopment)
+    (h : d.discharge)
+    (hNoLegislation : ¬ d.legislationGivesEffectToRight) :
+    d.commonLawRuleGivesEffectToRight ∧
+      (d.courtAppliesCommonLaw ∨
+        (d.developmentNecessary ∧ d.courtDevelopsCommonLaw)) := by
+  rcases h with hLegislation | hCommonLaw
+  · exact False.elim (hNoLegislation hLegislation)
+  · exact ⟨hCommonLaw.2.1, hCommonLaw.2.2⟩
 
 /-- Section 8(3)(b): common-law development that limits a right is
 permissible only where the limitation complies with section 36(1). -/
@@ -682,16 +762,27 @@ def CommonLawLimitingDevelopment.permitted
     (d : CommonLawLimitingDevelopment) : Prop :=
   d.commonLawRuleLimitsRight → d.section36AssessmentPermitsLimitation
 
-/-- Section 8(4): a juristic person holds a right only to the extent
-compatible with both the nature of that right and the nature of the entity. -/
+/-- Section 8(4): an asserted extent of juristic-person entitlement
+must be justified by the nature of the right and the nature of the entity.
+The compatibility predicates are evaluative inputs, not inferred facts. -/
 structure JuristicPersonEntitlement where
-  natureOfRight : Prop
-  natureOfJuristicPerson : Prop
-  entitlementExtent : Prop
+  entitlementClaimed : Prop
+  extentCompatibleWithNatureOfRight : Prop
+  extentCompatibleWithNatureOfJuristicPerson : Prop
 
 def JuristicPersonEntitlement.withinSection8
     (e : JuristicPersonEntitlement) : Prop :=
-  (e.natureOfRight ∧ e.natureOfJuristicPerson) → e.entitlementExtent
+  e.entitlementClaimed →
+    (e.extentCompatibleWithNatureOfRight ∧
+      e.extentCompatibleWithNatureOfJuristicPerson)
+
+theorem juristic_person_entitlement_requires_both_compatibilities
+    (e : JuristicPersonEntitlement)
+    (h : e.withinSection8)
+    (hClaim : e.entitlementClaimed) :
+    e.extentCompatibleWithNatureOfRight ∧
+      e.extentCompatibleWithNatureOfJuristicPerson :=
+  h hClaim
 
 
 end SouthAfricaConstitution.Rights
