@@ -235,13 +235,21 @@ structure PresidentialDecisionForm where
   concernsFunctionAssignedToOtherCabinetMember : Prop
   countersignedByAssignedCabinetMember : Prop
   subordinateInstrumentsPubliclyAccessible : Prop
+  legislationSpecifiesTablingRequirements : Prop
+  subordinateInstrumentsTabledAsRequired : Prop
+  legislationSpecifiesApprovalRequirements : Prop
+  subordinateInstrumentsApprovedAsRequired : Prop
 
 def PresidentialDecisionForm.compliant
     (d : PresidentialDecisionForm) : Prop :=
   (d.takenUnderLegislationOrHasLegalConsequences → d.decisionInWriting) ∧
   (d.concernsFunctionAssignedToOtherCabinetMember →
     d.countersignedByAssignedCabinetMember) ∧
-  d.subordinateInstrumentsPubliclyAccessible
+  d.subordinateInstrumentsPubliclyAccessible ∧
+  (d.legislationSpecifiesTablingRequirements →
+    d.subordinateInstrumentsTabledAsRequired) ∧
+  (d.legislationSpecifiesApprovalRequirements →
+    d.subordinateInstrumentsApprovedAsRequired)
 
 /-- Section 102: motions of no confidence require a majority of all Assembly
 members, not merely a majority of votes cast. -/
