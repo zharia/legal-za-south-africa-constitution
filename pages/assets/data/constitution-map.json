@@ -13,37 +13,43 @@
           "id": "section-1-0",
           "number": "1",
           "title": "Republic of South Africa",
-          "slug": "republic-of-south-africa"
+          "slug": "republic-of-south-africa",
+          "line": 11
         },
         {
           "id": "section-1-1",
           "number": "2",
           "title": "Supremacy of Constitution",
-          "slug": "supremacy-of-constitution"
+          "slug": "supremacy-of-constitution",
+          "line": 25
         },
         {
           "id": "section-1-2",
           "number": "3",
           "title": "Citizenship",
-          "slug": "citizenship"
+          "slug": "citizenship",
+          "line": 30
         },
         {
           "id": "section-1-3",
           "number": "4",
           "title": "National anthem",
-          "slug": "national-anthem"
+          "slug": "national-anthem",
+          "line": 38
         },
         {
           "id": "section-1-4",
           "number": "5",
           "title": "National flag",
-          "slug": "national-flag"
+          "slug": "national-flag",
+          "line": 42
         },
         {
           "id": "section-1-5",
           "number": "6",
           "title": "Languages",
-          "slug": "languages"
+          "slug": "languages",
+          "line": 46
         }
       ]
     },
@@ -58,199 +64,232 @@
           "id": "section-2-0",
           "number": "7",
           "title": "Rights",
-          "slug": "rights"
+          "slug": "rights",
+          "line": 5
         },
         {
           "id": "section-2-1",
           "number": "8",
           "title": "Application",
-          "slug": "application"
+          "slug": "application",
+          "line": 13
         },
         {
           "id": "section-2-2",
           "number": "9",
           "title": "Equality",
-          "slug": "equality"
+          "slug": "equality",
+          "line": 22
         },
         {
           "id": "section-2-3",
           "number": "10",
           "title": "Human dignity",
-          "slug": "human-dignity"
+          "slug": "human-dignity",
+          "line": 30
         },
         {
           "id": "section-2-4",
           "number": "11",
           "title": "Life",
-          "slug": "life"
+          "slug": "life",
+          "line": 34
         },
         {
           "id": "section-2-5",
           "number": "12",
           "title": "Freedom and security of the person",
-          "slug": "freedom-and-security-of-the-person"
+          "slug": "freedom-and-security-of-the-person",
+          "line": 38
         },
         {
           "id": "section-2-6",
           "number": "13",
           "title": "Slavery, servitude and forced labour",
-          "slug": "slavery-servitude-and-forced-labour"
+          "slug": "slavery-servitude-and-forced-labour",
+          "line": 51
         },
         {
           "id": "section-2-7",
           "number": "14",
           "title": "Privacy",
-          "slug": "privacy"
+          "slug": "privacy",
+          "line": 55
         },
         {
           "id": "section-2-8",
           "number": "15",
           "title": "Freedom of religion, belief and opinion",
-          "slug": "freedom-of-religion-belief-and-opinion"
+          "slug": "freedom-of-religion-belief-and-opinion",
+          "line": 63
         },
         {
           "id": "section-2-9",
           "number": "16",
           "title": "Freedom of expression",
-          "slug": "freedom-of-expression"
+          "slug": "freedom-of-expression",
+          "line": 76
         },
         {
           "id": "section-2-10",
           "number": "17",
           "title": "Assembly, demonstration, picket and petition",
-          "slug": "assembly-demonstration-picket-and-petition"
+          "slug": "assembly-demonstration-picket-and-petition",
+          "line": 88
         },
         {
           "id": "section-2-11",
           "number": "18",
           "title": "Freedom of association",
-          "slug": "freedom-of-association"
+          "slug": "freedom-of-association",
+          "line": 92
         },
         {
           "id": "section-2-12",
           "number": "19",
           "title": "Political rights",
-          "slug": "political-rights"
+          "slug": "political-rights",
+          "line": 96
         },
         {
           "id": "section-2-13",
           "number": "20",
           "title": "Citizenship",
-          "slug": "citizenship"
+          "slug": "citizenship",
+          "line": 107
         },
         {
           "id": "section-2-14",
           "number": "21",
           "title": "Freedom of movement and residence",
-          "slug": "freedom-of-movement-and-residence"
+          "slug": "freedom-of-movement-and-residence",
+          "line": 111
         },
         {
           "id": "section-2-15",
           "number": "22",
           "title": "Freedom of trade, occupation and profession",
-          "slug": "freedom-of-trade-occupation-and-profession"
+          "slug": "freedom-of-trade-occupation-and-profession",
+          "line": 118
         },
         {
           "id": "section-2-16",
           "number": "23",
           "title": "Labour relations",
-          "slug": "labour-relations"
+          "slug": "labour-relations",
+          "line": 122
         },
         {
           "id": "section-2-17",
           "number": "24",
           "title": "Environment",
-          "slug": "environment"
+          "slug": "environment",
+          "line": 139
         },
         {
           "id": "section-2-18",
           "number": "25",
           "title": "Property",
-          "slug": "property"
+          "slug": "property",
+          "line": 148
         },
         {
           "id": "section-2-19",
           "number": "26",
           "title": "Housing",
-          "slug": "housing"
+          "slug": "housing",
+          "line": 169
         },
         {
           "id": "section-2-20",
           "number": "27",
           "title": "Health care, food, water and social security",
-          "slug": "health-care-food-water-and-social-security"
+          "slug": "health-care-food-water-and-social-security",
+          "line": 175
         },
         {
           "id": "section-2-21",
           "number": "28",
           "title": "Children",
-          "slug": "children"
+          "slug": "children",
+          "line": 184
         },
         {
           "id": "section-2-22",
           "number": "29",
           "title": "Education",
-          "slug": "education"
+          "slug": "education",
+          "line": 203
         },
         {
           "id": "section-2-23",
           "number": "30",
           "title": "Language and culture",
-          "slug": "language-and-culture"
+          "slug": "language-and-culture",
+          "line": 218
         },
         {
           "id": "section-2-24",
           "number": "31",
           "title": "Cultural, religious and linguistic communities",
-          "slug": "cultural-religious-and-linguistic-communities"
+          "slug": "cultural-religious-and-linguistic-communities",
+          "line": 222
         },
         {
           "id": "section-2-25",
           "number": "32",
           "title": "Access to information",
-          "slug": "access-to-information"
+          "slug": "access-to-information",
+          "line": 229
         },
         {
           "id": "section-2-26",
           "number": "33",
           "title": "Just administrative action",
-          "slug": "just-administrative-action"
+          "slug": "just-administrative-action",
+          "line": 236
         },
         {
           "id": "section-2-27",
           "number": "34",
           "title": "Access to courts",
-          "slug": "access-to-courts"
+          "slug": "access-to-courts",
+          "line": 245
         },
         {
           "id": "section-2-28",
           "number": "35",
           "title": "Arrested, detained and accused persons",
-          "slug": "arrested-detained-and-accused-persons"
+          "slug": "arrested-detained-and-accused-persons",
+          "line": 249
         },
         {
           "id": "section-2-29",
           "number": "36",
           "title": "Limitation of rights",
-          "slug": "limitation-of-rights"
+          "slug": "limitation-of-rights",
+          "line": 292
         },
         {
           "id": "section-2-30",
           "number": "37",
           "title": "States of emergency",
-          "slug": "states-of-emergency"
+          "slug": "states-of-emergency",
+          "line": 302
         },
         {
           "id": "section-2-31",
           "number": "38",
           "title": "Enforcement of rights",
-          "slug": "enforcement-of-rights"
+          "slug": "enforcement-of-rights",
+          "line": 350
         },
         {
           "id": "section-2-32",
           "number": "39",
           "title": "Interpretation of Bill of Rights",
-          "slug": "interpretation-of-bill-of-rights"
+          "slug": "interpretation-of-bill-of-rights",
+          "line": 359
         }
       ]
     },
@@ -265,13 +304,15 @@
           "id": "section-3-0",
           "number": "40",
           "title": "Government of the Republic",
-          "slug": "government-of-the-republic"
+          "slug": "government-of-the-republic",
+          "line": 7
         },
         {
           "id": "section-3-1",
           "number": "41",
           "title": "Principles of co-operative government and intergovernmental relations",
-          "slug": "principles-of-co-operative-government-and-intergovernmental-relations"
+          "slug": "principles-of-co-operative-government-and-intergovernmental-relations",
+          "line": 12
         }
       ]
     },
@@ -286,247 +327,288 @@
           "id": "section-4-0",
           "number": "42",
           "title": "Composition of Parliament",
-          "slug": "composition-of-parliament"
+          "slug": "composition-of-parliament",
+          "line": 7
         },
         {
           "id": "section-4-1",
           "number": "43",
           "title": "Legislative authority of the Republic",
-          "slug": "legislative-authority-of-the-republic"
+          "slug": "legislative-authority-of-the-republic",
+          "line": 18
         },
         {
           "id": "section-4-2",
           "number": "44",
           "title": "National legislative authority",
-          "slug": "national-legislative-authority"
+          "slug": "national-legislative-authority",
+          "line": 25
         },
         {
           "id": "section-4-3",
           "number": "45",
           "title": "Joint rules and orders and joint committees",
-          "slug": "joint-rules-and-orders-and-joint-committees"
+          "slug": "joint-rules-and-orders-and-joint-committees",
+          "line": 45
         },
         {
           "id": "section-4-4",
           "number": "46",
           "title": "Composition and election",
-          "slug": "composition-and-election"
+          "slug": "composition-and-election",
+          "line": 60
         },
         {
           "id": "section-4-5",
           "number": "47",
           "title": "Membership",
-          "slug": "membership"
+          "slug": "membership",
+          "line": 72
         },
         {
           "id": "section-4-6",
           "number": "48",
           "title": "Oath or affirmation",
-          "slug": "oath-or-affirmation"
+          "slug": "oath-or-affirmation",
+          "line": 93
         },
         {
           "id": "section-4-7",
           "number": "49",
           "title": "Duration of National Assembly",
-          "slug": "duration-of-national-assembly"
+          "slug": "duration-of-national-assembly",
+          "line": 97
         },
         {
           "id": "section-4-8",
           "number": "50",
           "title": "Dissolution of National Assembly before expiry of its term",
-          "slug": "dissolution-of-national-assembly-before-expiry-of-its-term"
+          "slug": "dissolution-of-national-assembly-before-expiry-of-its-term",
+          "line": 108
         },
         {
           "id": "section-4-9",
           "number": "51",
           "title": "Sittings and recess periods",
-          "slug": "sittings-and-recess-periods"
+          "slug": "sittings-and-recess-periods",
+          "line": 117
         },
         {
           "id": "section-4-10",
           "number": "53",
           "title": "Speaker and Deputy Speaker",
-          "slug": "speaker-and-deputy-speaker"
+          "slug": "speaker-and-deputy-speaker",
+          "line": 127
         },
         {
           "id": "section-4-11",
           "number": "53",
           "title": "Decisions",
-          "slug": "decisions"
+          "slug": "decisions",
+          "line": 139
         },
         {
           "id": "section-4-12",
           "number": "54",
           "title": "Rights of certain Cabinet members and Deputy Ministers in the National Assembly",
-          "slug": "rights-of-certain-cabinet-members-and-deputy-ministers-in-the-national-assembly"
+          "slug": "rights-of-certain-cabinet-members-and-deputy-ministers-in-the-national-assembly",
+          "line": 149
         },
         {
           "id": "section-4-13",
           "number": "55",
           "title": "Powers of National Assembly",
-          "slug": "powers-of-national-assembly"
+          "slug": "powers-of-national-assembly",
+          "line": 156
         },
         {
           "id": "section-4-14",
           "number": "56",
           "title": "Evidence or information before National Assembly",
-          "slug": "evidence-or-information-before-national-assembly"
+          "slug": "evidence-or-information-before-national-assembly",
+          "line": 167
         },
         {
           "id": "section-4-15",
           "number": "57",
           "title": "Internal arrangements, proceedings and procedures of National Assembly",
-          "slug": "internal-arrangements-proceedings-and-procedures-of-national-assembly"
+          "slug": "internal-arrangements-proceedings-and-procedures-of-national-assembly",
+          "line": 175
         },
         {
           "id": "section-4-16",
           "number": "58",
           "title": "Privilege",
-          "slug": "privilege"
+          "slug": "privilege",
+          "line": 186
         },
         {
           "id": "section-4-17",
           "number": "59",
           "title": "Public access to and involvement in National Assembly",
-          "slug": "public-access-to-and-involvement-in-national-assembly"
+          "slug": "public-access-to-and-involvement-in-national-assembly",
+          "line": 199
         },
         {
           "id": "section-4-18",
           "number": "60",
           "title": "Composition of National Council",
-          "slug": "composition-of-national-council"
+          "slug": "composition-of-national-council",
+          "line": 210
         },
         {
           "id": "section-4-19",
           "number": "61",
           "title": "Allocation of delegates",
-          "slug": "allocation-of-delegates"
+          "slug": "allocation-of-delegates",
+          "line": 220
         },
         {
           "id": "section-4-20",
           "number": "62",
           "title": "Permanent delegates",
-          "slug": "permanent-delegates"
+          "slug": "permanent-delegates",
+          "line": 238
         },
         {
           "id": "section-4-21",
           "number": "63",
           "title": "Sittings of National Council",
-          "slug": "sittings-of-national-council"
+          "slug": "sittings-of-national-council",
+          "line": 261
         },
         {
           "id": "section-4-22",
           "number": "64",
           "title": "Chairperson and Deputy Chairpersons",
-          "slug": "chairperson-and-deputy-chairpersons"
+          "slug": "chairperson-and-deputy-chairpersons",
+          "line": 267
         },
         {
           "id": "section-4-23",
           "number": "65",
           "title": "Decisions",
-          "slug": "decisions-1"
+          "slug": "decisions-1",
+          "line": 139
         },
         {
           "id": "section-4-24",
           "number": "66",
           "title": "Participation by members of national executive",
-          "slug": "participation-by-members-of-national-executive"
+          "slug": "participation-by-members-of-national-executive",
+          "line": 288
         },
         {
           "id": "section-4-25",
           "number": "67",
           "title": "Participation by local government representatives",
-          "slug": "participation-by-local-government-representatives"
+          "slug": "participation-by-local-government-representatives",
+          "line": 293
         },
         {
           "id": "section-4-26",
           "number": "68",
           "title": "Powers of National Council",
-          "slug": "powers-of-national-council"
+          "slug": "powers-of-national-council",
+          "line": 297
         },
         {
           "id": "section-4-27",
           "number": "69",
           "title": "Evidence or information before National Council",
-          "slug": "evidence-or-information-before-national-council"
+          "slug": "evidence-or-information-before-national-council",
+          "line": 303
         },
         {
           "id": "section-4-28",
           "number": "70",
           "title": "Internal arrangements, proceedings and procedures of National Council",
-          "slug": "internal-arrangements-proceedings-and-procedures-of-national-council"
+          "slug": "internal-arrangements-proceedings-and-procedures-of-national-council",
+          "line": 311
         },
         {
           "id": "section-4-29",
           "number": "71",
           "title": "Privilege",
-          "slug": "privilege-1"
+          "slug": "privilege-1",
+          "line": 186
         },
         {
           "id": "section-4-30",
           "number": "72",
           "title": "Public access to and involvement in National Council",
-          "slug": "public-access-to-and-involvement-in-national-council"
+          "slug": "public-access-to-and-involvement-in-national-council",
+          "line": 331
         },
         {
           "id": "section-4-31",
           "number": "73",
           "title": "All Bills",
-          "slug": "all-bills"
+          "slug": "all-bills",
+          "line": 342
         },
         {
           "id": "section-4-32",
           "number": "74",
           "title": "Bills amending the Constitution",
-          "slug": "bills-amending-the-constitution"
+          "slug": "bills-amending-the-constitution",
+          "line": 360
         },
         {
           "id": "section-4-33",
           "number": "75",
           "title": "Ordinary Bills not affecting provinces",
-          "slug": "ordinary-bills-not-affecting-provinces"
+          "slug": "ordinary-bills-not-affecting-provinces",
+          "line": 388
         },
         {
           "id": "section-4-34",
           "number": "76",
           "title": "Ordinary Bills affecting provinces",
-          "slug": "ordinary-bills-affecting-provinces"
+          "slug": "ordinary-bills-affecting-provinces",
+          "line": 405
         },
         {
           "id": "section-4-35",
           "number": "77",
           "title": "Money Bills",
-          "slug": "money-bills"
+          "slug": "money-bills",
+          "line": 462
         },
         {
           "id": "section-4-36",
           "number": "78",
           "title": "Mediation Committee",
-          "slug": "mediation-committee"
+          "slug": "mediation-committee",
+          "line": 479
         },
         {
           "id": "section-4-37",
           "number": "79",
           "title": "Assent to Bills",
-          "slug": "assent-to-bills"
+          "slug": "assent-to-bills",
+          "line": 488
         },
         {
           "id": "section-4-38",
           "number": "80",
           "title": "Application by members of National Assembly to Constitutional Court",
-          "slug": "application-by-members-of-national-assembly-to-constitutional-court"
+          "slug": "application-by-members-of-national-assembly-to-constitutional-court",
+          "line": 500
         },
         {
           "id": "section-4-39",
           "number": "81",
           "title": "Publication of Acts",
-          "slug": "publication-of-acts"
+          "slug": "publication-of-acts",
+          "line": 511
         },
         {
           "id": "section-4-40",
           "number": "82",
           "title": "Safekeeping of Acts of Parliament",
-          "slug": "safekeeping-of-acts-of-parliament"
+          "slug": "safekeeping-of-acts-of-parliament",
+          "line": 515
         }
       ]
     },
@@ -541,115 +623,134 @@
           "id": "section-5-0",
           "number": "83",
           "title": "The President",
-          "slug": "the-president"
+          "slug": "the-president",
+          "line": 5
         },
         {
           "id": "section-5-1",
           "number": "84",
           "title": "Powers and functions of President",
-          "slug": "powers-and-functions-of-president"
+          "slug": "powers-and-functions-of-president",
+          "line": 14
         },
         {
           "id": "section-5-2",
           "number": "85",
           "title": "Executive authority of the Republic",
-          "slug": "executive-authority-of-the-republic"
+          "slug": "executive-authority-of-the-republic",
+          "line": 33
         },
         {
           "id": "section-5-3",
           "number": "86",
           "title": "Election of President",
-          "slug": "election-of-president"
+          "slug": "election-of-president",
+          "line": 43
         },
         {
           "id": "section-5-4",
           "number": "87",
           "title": "Assumption of office by President",
-          "slug": "assumption-of-office-by-president"
+          "slug": "assumption-of-office-by-president",
+          "line": 57
         },
         {
           "id": "section-5-5",
           "number": "88",
           "title": "Term of office of President",
-          "slug": "term-of-office-of-president"
+          "slug": "term-of-office-of-president",
+          "line": 61
         },
         {
           "id": "section-5-6",
           "number": "89",
           "title": "Removal of President",
-          "slug": "removal-of-president"
+          "slug": "removal-of-president",
+          "line": 66
         },
         {
           "id": "section-5-7",
           "number": "90",
           "title": "Acting President",
-          "slug": "acting-president"
+          "slug": "acting-president",
+          "line": 74
         },
         {
           "id": "section-5-8",
           "number": "91",
           "title": "Cabinet",
-          "slug": "cabinet"
+          "slug": "cabinet",
+          "line": 89
         },
         {
           "id": "section-5-9",
           "number": "92",
           "title": "Accountability and responsibilities",
-          "slug": "accountability-and-responsibilities"
+          "slug": "accountability-and-responsibilities",
+          "line": 100
         },
         {
           "id": "section-5-10",
           "number": "93",
           "title": "Deputy Ministers",
-          "slug": "deputy-ministers"
+          "slug": "deputy-ministers",
+          "line": 108
         },
         {
           "id": "section-5-11",
           "number": "94",
           "title": "Continuation of Cabinet after elections",
-          "slug": "continuation-of-cabinet-after-elections"
+          "slug": "continuation-of-cabinet-after-elections",
+          "line": 119
         },
         {
           "id": "section-5-12",
           "number": "96",
           "title": "Conduct of Cabinet members and Deputy Ministers",
-          "slug": "conduct-of-cabinet-members-and-deputy-ministers"
+          "slug": "conduct-of-cabinet-members-and-deputy-ministers",
+          "line": 127
         },
         {
           "id": "section-5-13",
           "number": "97",
           "title": "Transfer of functions",
-          "slug": "transfer-of-functions"
+          "slug": "transfer-of-functions",
+          "line": 135
         },
         {
           "id": "section-5-14",
           "number": "98",
           "title": "Temporary assignment of functions",
-          "slug": "temporary-assignment-of-functions"
+          "slug": "temporary-assignment-of-functions",
+          "line": 141
         },
         {
           "id": "section-5-15",
           "number": "99",
           "title": "Assignment of functions",
-          "slug": "assignment-of-functions"
+          "slug": "assignment-of-functions",
+          "line": 141
         },
         {
           "id": "section-5-16",
           "number": "100",
           "title": "National intervention in provincial administration",
-          "slug": "national-intervention-in-provincial-administration"
+          "slug": "national-intervention-in-provincial-administration",
+          "line": 152
         },
         {
           "id": "section-5-17",
           "number": "101",
           "title": "Executive decisions",
-          "slug": "executive-decisions"
+          "slug": "executive-decisions",
+          "line": 183
         },
         {
           "id": "section-5-18",
           "number": "102",
           "title": "Motions of no confidence",
-          "slug": "motions-of-no-confidence"
+          "slug": "motions-of-no-confidence",
+          "line": 194
         }
       ]
     },
@@ -664,283 +765,330 @@
           "id": "section-6-0",
           "number": "103",
           "title": "Provinces",
-          "slug": "provinces"
+          "slug": "provinces",
+          "line": 5
         },
         {
           "id": "section-6-1",
           "number": "104",
           "title": "Legislative authority of provinces",
-          "slug": "legislative-authority-of-provinces"
+          "slug": "legislative-authority-of-provinces",
+          "line": 38
         },
         {
           "id": "section-6-2",
           "number": "105",
           "title": "Composition and election of provincial legislatures",
-          "slug": "composition-and-election-of-provincial-legislatures"
+          "slug": "composition-and-election-of-provincial-legislatures",
+          "line": 53
         },
         {
           "id": "section-6-3",
           "number": "106",
           "title": "Membership",
-          "slug": "membership"
+          "slug": "membership",
+          "line": 66
         },
         {
           "id": "section-6-4",
           "number": "107",
           "title": "Oath or affirmation",
-          "slug": "oath-or-affirmation"
+          "slug": "oath-or-affirmation",
+          "line": 87
         },
         {
           "id": "section-6-5",
           "number": "108",
           "title": "Duration of provincial legislatures",
-          "slug": "duration-of-provincial-legislatures"
+          "slug": "duration-of-provincial-legislatures",
+          "line": 91
         },
         {
           "id": "section-6-6",
           "number": "109",
           "title": "Dissolution of provincial legislatures before expiry of term",
-          "slug": "dissolution-of-provincial-legislatures-before-expiry-of-term"
+          "slug": "dissolution-of-provincial-legislatures-before-expiry-of-term",
+          "line": 102
         },
         {
           "id": "section-6-7",
           "number": "110",
           "title": "Sittings and recess periods",
-          "slug": "sittings-and-recess-periods"
+          "slug": "sittings-and-recess-periods",
+          "line": 111
         },
         {
           "id": "section-6-8",
           "number": "111",
           "title": "Speakers and Deputy Speakers",
-          "slug": "speakers-and-deputy-speakers"
+          "slug": "speakers-and-deputy-speakers",
+          "line": 121
         },
         {
           "id": "section-6-9",
           "number": "112",
           "title": "Decisions",
-          "slug": "decisions"
+          "slug": "decisions",
+          "line": 133
         },
         {
           "id": "section-6-10",
           "number": "113",
           "title": "Permanent delegates’ rights in provincial legislatures",
-          "slug": "permanent-delegates-rights-in-provincial-legislatures"
+          "slug": "permanent-delegates-rights-in-provincial-legislatures",
+          "line": 143
         },
         {
           "id": "section-6-11",
           "number": "114",
           "title": "Powers of provincial legislatures",
-          "slug": "powers-of-provincial-legislatures"
+          "slug": "powers-of-provincial-legislatures",
+          "line": 147
         },
         {
           "id": "section-6-12",
           "number": "115",
           "title": "Evidence or information before provincial legislatures",
-          "slug": "evidence-or-information-before-provincial-legislatures"
+          "slug": "evidence-or-information-before-provincial-legislatures",
+          "line": 158
         },
         {
           "id": "section-6-13",
           "number": "116",
           "title": "Internal arrangements, proceedings and procedures of provincial legislatures",
-          "slug": "internal-arrangements-proceedings-and-procedures-of-provincial-legislatures"
+          "slug": "internal-arrangements-proceedings-and-procedures-of-provincial-legislatures",
+          "line": 166
         },
         {
           "id": "section-6-14",
           "number": "117",
           "title": "Privilege",
-          "slug": "privilege"
+          "slug": "privilege",
+          "line": 177
         },
         {
           "id": "section-6-15",
           "number": "118",
           "title": "Public access to and involvement in provincial legislatures",
-          "slug": "public-access-to-and-involvement-in-provincial-legislatures"
+          "slug": "public-access-to-and-involvement-in-provincial-legislatures",
+          "line": 187
         },
         {
           "id": "section-6-16",
           "number": "119",
           "title": "Introduction of Bills",
-          "slug": "introduction-of-bills"
+          "slug": "introduction-of-bills",
+          "line": 196
         },
         {
           "id": "section-6-17",
           "number": "120",
           "title": "Money Bills",
-          "slug": "money-bills"
+          "slug": "money-bills",
+          "line": 200
         },
         {
           "id": "section-6-18",
           "number": "121",
           "title": "Assent to Bills",
-          "slug": "assent-to-bills"
+          "slug": "assent-to-bills",
+          "line": 218
         },
         {
           "id": "section-6-19",
           "number": "122",
           "title": "Application by members to Constitutional Court",
-          "slug": "application-by-members-to-constitutional-court"
+          "slug": "application-by-members-to-constitutional-court",
+          "line": 226
         },
         {
           "id": "section-6-20",
           "number": "123",
           "title": "Publication of provincial Acts",
-          "slug": "publication-of-provincial-acts"
+          "slug": "publication-of-provincial-acts",
+          "line": 237
         },
         {
           "id": "section-6-21",
           "number": "124",
           "title": "Safekeeping of provincial Acts",
-          "slug": "safekeeping-of-provincial-acts"
+          "slug": "safekeeping-of-provincial-acts",
+          "line": 241
         },
         {
           "id": "section-6-22",
           "number": "125",
           "title": "Executive authority of provinces",
-          "slug": "executive-authority-of-provinces"
+          "slug": "executive-authority-of-provinces",
+          "line": 247
         },
         {
           "id": "section-6-23",
           "number": "126",
           "title": "Assignment of functions",
-          "slug": "assignment-of-functions"
+          "slug": "assignment-of-functions",
+          "line": 265
         },
         {
           "id": "section-6-24",
           "number": "127",
           "title": "Powers and functions of Premiers",
-          "slug": "powers-and-functions-of-premiers"
+          "slug": "powers-and-functions-of-premiers",
+          "line": 272
         },
         {
           "id": "section-6-25",
           "number": "128",
           "title": "Election of Premiers",
-          "slug": "election-of-premiers"
+          "slug": "election-of-premiers",
+          "line": 283
         },
         {
           "id": "section-6-26",
           "number": "129",
           "title": "Assumption of office by Premiers",
-          "slug": "assumption-of-office-by-premiers"
+          "slug": "assumption-of-office-by-premiers",
+          "line": 297
         },
         {
           "id": "section-6-27",
           "number": "130",
           "title": "Term of office and removal of Premiers",
-          "slug": "term-of-office-and-removal-of-premiers"
+          "slug": "term-of-office-and-removal-of-premiers",
+          "line": 301
         },
         {
           "id": "section-6-28",
           "number": "131",
           "title": "Acting Premiers",
-          "slug": "acting-premiers"
+          "slug": "acting-premiers",
+          "line": 311
         },
         {
           "id": "section-6-29",
           "number": "132",
           "title": "Executive Councils",
-          "slug": "executive-councils"
+          "slug": "executive-councils",
+          "line": 320
         },
         {
           "id": "section-6-30",
           "number": "133",
           "title": "Accountability and responsibilities",
-          "slug": "accountability-and-responsibilities"
+          "slug": "accountability-and-responsibilities",
+          "line": 325
         },
         {
           "id": "section-6-31",
           "number": "134",
           "title": "Continuation of Executive Councils after elections",
-          "slug": "continuation-of-executive-councils-after-elections"
+          "slug": "continuation-of-executive-councils-after-elections",
+          "line": 333
         },
         {
           "id": "section-6-32",
           "number": "135",
           "title": "Oath or affirmation",
-          "slug": "oath-or-affirmation-1"
+          "slug": "oath-or-affirmation-1",
+          "line": 87
         },
         {
           "id": "section-6-33",
           "number": "136",
           "title": "Conduct of members of Executive Councils",
-          "slug": "conduct-of-members-of-executive-councils"
+          "slug": "conduct-of-members-of-executive-councils",
+          "line": 341
         },
         {
           "id": "section-6-34",
           "number": "137",
           "title": "Transfer of functions",
-          "slug": "transfer-of-functions"
+          "slug": "transfer-of-functions",
+          "line": 349
         },
         {
           "id": "section-6-35",
           "number": "138",
           "title": "Temporary assignment of functions",
-          "slug": "temporary-assignment-of-functions"
+          "slug": "temporary-assignment-of-functions",
+          "line": 355
         },
         {
           "id": "section-6-36",
           "number": "139",
           "title": "Provincial intervention in local government",
-          "slug": "provincial-intervention-in-local-government"
+          "slug": "provincial-intervention-in-local-government",
+          "line": 359
         },
         {
           "id": "section-6-37",
           "number": "140",
           "title": "Executive decisions",
-          "slug": "executive-decisions"
+          "slug": "executive-decisions",
+          "line": 402
         },
         {
           "id": "section-6-38",
           "number": "141",
           "title": "Motions of no confidence",
-          "slug": "motions-of-no-confidence"
+          "slug": "motions-of-no-confidence",
+          "line": 413
         },
         {
           "id": "section-6-39",
           "number": "142",
           "title": "Adoption of provincial constitutions",
-          "slug": "adoption-of-provincial-constitutions"
+          "slug": "adoption-of-provincial-constitutions",
+          "line": 420
         },
         {
           "id": "section-6-40",
           "number": "143",
           "title": "Contents of provincial constitutions",
-          "slug": "contents-of-provincial-constitutions"
+          "slug": "contents-of-provincial-constitutions",
+          "line": 424
         },
         {
           "id": "section-6-41",
           "number": "144",
           "title": "Certification of provincial constitutions",
-          "slug": "certification-of-provincial-constitutions"
+          "slug": "certification-of-provincial-constitutions",
+          "line": 435
         },
         {
           "id": "section-6-42",
           "number": "145",
           "title": "Signing, publication and safekeeping of provincial constitutions",
-          "slug": "signing-publication-and-safekeeping-of-provincial-constitutions"
+          "slug": "signing-publication-and-safekeeping-of-provincial-constitutions",
+          "line": 442
         },
         {
           "id": "section-6-43",
           "number": "147",
           "title": "Other conflicts",
-          "slug": "other-conflicts"
+          "slug": "other-conflicts",
+          "line": 475
         },
         {
           "id": "section-6-44",
           "number": "148",
           "title": "Conflicts that cannot be resolved",
-          "slug": "conflicts-that-cannot-be-resolved"
+          "slug": "conflicts-that-cannot-be-resolved",
+          "line": 483
         },
         {
           "id": "section-6-45",
           "number": "149",
           "title": "Status of legislation that does not prevail",
-          "slug": "status-of-legislation-that-does-not-prevail"
+          "slug": "status-of-legislation-that-does-not-prevail",
+          "line": 487
         },
         {
           "id": "section-6-46",
           "number": "150",
           "title": "Interpretation of conflicts",
-          "slug": "interpretation-of-conflicts"
+          "slug": "interpretation-of-conflicts",
+          "line": 491
         }
       ]
     },
@@ -955,85 +1103,99 @@
           "id": "section-7-0",
           "number": "151",
           "title": "Status of municipalities",
-          "slug": "status-of-municipalities"
+          "slug": "status-of-municipalities",
+          "line": 7
         },
         {
           "id": "section-7-1",
           "number": "152",
           "title": "Objects of local government",
-          "slug": "objects-of-local-government"
+          "slug": "objects-of-local-government",
+          "line": 14
         },
         {
           "id": "section-7-2",
           "number": "153",
           "title": "Developmental duties of municipalities",
-          "slug": "developmental-duties-of-municipalities"
+          "slug": "developmental-duties-of-municipalities",
+          "line": 24
         },
         {
           "id": "section-7-3",
           "number": "154",
           "title": "Municipalities in co-operative government",
-          "slug": "municipalities-in-co-operative-government"
+          "slug": "municipalities-in-co-operative-government",
+          "line": 30
         },
         {
           "id": "section-7-4",
           "number": "155",
           "title": "Establishment of municipalities",
-          "slug": "establishment-of-municipalities"
+          "slug": "establishment-of-municipalities",
+          "line": 35
         },
         {
           "id": "section-7-5",
           "number": "156",
           "title": "Powers and functions of municipalities",
-          "slug": "powers-and-functions-of-municipalities"
+          "slug": "powers-and-functions-of-municipalities",
+          "line": 59
         },
         {
           "id": "section-7-6",
           "number": "157",
           "title": "Composition and election of Municipal Councils",
-          "slug": "composition-and-election-of-municipal-councils"
+          "slug": "composition-and-election-of-municipal-councils",
+          "line": 71
         },
         {
           "id": "section-7-7",
           "number": "158",
           "title": "Membership of Municipal Councils",
-          "slug": "membership-of-municipal-councils"
+          "slug": "membership-of-municipal-councils",
+          "line": 103
         },
         {
           "id": "section-7-8",
           "number": "159",
           "title": "Terms of Municipal Councils",
-          "slug": "terms-of-municipal-councils"
+          "slug": "terms-of-municipal-councils",
+          "line": 118
         },
         {
           "id": "section-7-9",
           "number": "160",
           "title": "Internal procedures",
-          "slug": "internal-procedures"
+          "slug": "internal-procedures",
+          "line": 128
         },
         {
           "id": "section-7-10",
           "number": "161",
           "title": "Privilege",
-          "slug": "privilege"
+          "slug": "privilege",
+          "line": 160
         },
         {
           "id": "section-7-11",
           "number": "162",
           "title": "Publication of municipal by-laws",
-          "slug": "publication-of-municipal-by-laws"
+          "slug": "publication-of-municipal-by-laws",
+          "line": 164
         },
         {
           "id": "section-7-12",
           "number": "163",
           "title": "Organised local government",
-          "slug": "organised-local-government"
+          "slug": "organised-local-government",
+          "line": 170
         },
         {
           "id": "section-7-13",
           "number": "164",
           "title": "Other matters",
-          "slug": "other-matters"
+          "slug": "other-matters",
+          "line": 183
         }
       ]
     },
@@ -1048,97 +1210,113 @@
           "id": "section-8-0",
           "number": "165",
           "title": "Judicial authority",
-          "slug": "judicial-authority"
+          "slug": "judicial-authority",
+          "line": 7
         },
         {
           "id": "section-8-1",
           "number": "166",
           "title": "Judicial system",
-          "slug": "judicial-system"
+          "slug": "judicial-system",
+          "line": 20
         },
         {
           "id": "section-8-2",
           "number": "167",
           "title": "Constitutional Court",
-          "slug": "constitutional-court"
+          "slug": "constitutional-court",
+          "line": 33
         },
         {
           "id": "section-8-3",
           "number": "168",
           "title": "Supreme Court of Appeal",
-          "slug": "supreme-court-of-appeal"
+          "slug": "supreme-court-of-appeal",
+          "line": 68
         },
         {
           "id": "section-8-4",
           "number": "169",
           "title": "High Court of South Africa",
-          "slug": "high-court-of-south-africa"
+          "slug": "high-court-of-south-africa",
+          "line": 91
         },
         {
           "id": "section-8-5",
           "number": "170",
           "title": "Other courts",
-          "slug": "other-courts"
+          "slug": "other-courts",
+          "line": 110
         },
         {
           "id": "section-8-6",
           "number": "171",
           "title": "Court procedures",
-          "slug": "court-procedures"
+          "slug": "court-procedures",
+          "line": 118
         },
         {
           "id": "section-8-7",
           "number": "172",
           "title": "Powers of courts in constitutional matters",
-          "slug": "powers-of-courts-in-constitutional-matters"
+          "slug": "powers-of-courts-in-constitutional-matters",
+          "line": 122
         },
         {
           "id": "section-8-8",
           "number": "173",
           "title": "Inherent power",
-          "slug": "inherent-power"
+          "slug": "inherent-power",
+          "line": 139
         },
         {
           "id": "section-8-9",
           "number": "174",
           "title": "Appointment of judicial officers",
-          "slug": "appointment-of-judicial-officers"
+          "slug": "appointment-of-judicial-officers",
+          "line": 146
         },
         {
           "id": "section-8-10",
           "number": "175",
           "title": "Appointment of acting judges",
-          "slug": "appointment-of-acting-judges"
+          "slug": "appointment-of-acting-judges",
+          "line": 168
         },
         {
           "id": "section-8-11",
           "number": "176",
           "title": "Terms of office and remuneration",
-          "slug": "terms-of-office-and-remuneration"
+          "slug": "terms-of-office-and-remuneration",
+          "line": 177
         },
         {
           "id": "section-8-12",
           "number": "177",
           "title": "Removal",
-          "slug": "removal"
+          "slug": "removal",
+          "line": 187
         },
         {
           "id": "section-8-13",
           "number": "178",
           "title": "Judicial Service Commission",
-          "slug": "judicial-service-commission"
+          "slug": "judicial-service-commission",
+          "line": 195
         },
         {
           "id": "section-8-14",
           "number": "179",
           "title": "Prosecuting authority",
-          "slug": "prosecuting-authority"
+          "slug": "prosecuting-authority",
+          "line": 233
         },
         {
           "id": "section-8-15",
           "number": "180",
           "title": "Other matters concerning administration of justice",
-          "slug": "other-matters-concerning-administration-of-justice"
+          "slug": "other-matters-concerning-administration-of-justice",
+          "line": 254
         }
       ]
     },
@@ -1153,85 +1331,99 @@
           "id": "section-9-0",
           "number": "181",
           "title": "Establishment and governing principles",
-          "slug": "establishment-and-governing-principles"
+          "slug": "establishment-and-governing-principles",
+          "line": 7
         },
         {
           "id": "section-9-1",
           "number": "182",
           "title": "Functions of Public Protector",
-          "slug": "functions-of-public-protector"
+          "slug": "functions-of-public-protector",
+          "line": 23
         },
         {
           "id": "section-9-2",
           "number": "183",
           "title": "Tenure",
-          "slug": "tenure"
+          "slug": "tenure",
+          "line": 34
         },
         {
           "id": "section-9-3",
           "number": "184",
           "title": "Functions of South African Human Rights Commission",
-          "slug": "functions-of-south-african-human-rights-commission"
+          "slug": "functions-of-south-african-human-rights-commission",
+          "line": 40
         },
         {
           "id": "section-9-4",
           "number": "185",
           "title": "Functions of Commission",
-          "slug": "functions-of-commission"
+          "slug": "functions-of-commission",
+          "line": 56
         },
         {
           "id": "section-9-5",
           "number": "186",
           "title": "Composition of Commission",
-          "slug": "composition-of-commission"
+          "slug": "composition-of-commission",
+          "line": 66
         },
         {
           "id": "section-9-6",
           "number": "187",
           "title": "Functions of Commission for Gender Equality",
-          "slug": "functions-of-commission-for-gender-equality"
+          "slug": "functions-of-commission-for-gender-equality",
+          "line": 75
         },
         {
           "id": "section-9-7",
           "number": "188",
           "title": "Functions of Auditor-General",
-          "slug": "functions-of-auditor-general"
+          "slug": "functions-of-auditor-general",
+          "line": 83
         },
         {
           "id": "section-9-8",
           "number": "189",
           "title": "Tenure",
-          "slug": "tenure-1"
+          "slug": "tenure-1",
+          "line": 34
         },
         {
           "id": "section-9-9",
           "number": "190",
           "title": "Functions of Electoral Commission",
-          "slug": "functions-of-electoral-commission"
+          "slug": "functions-of-electoral-commission",
+          "line": 101
         },
         {
           "id": "section-9-10",
           "number": "191",
           "title": "Composition of Electoral Commission",
-          "slug": "composition-of-electoral-commission"
+          "slug": "composition-of-electoral-commission",
+          "line": 109
         },
         {
           "id": "section-9-11",
           "number": "193",
           "title": "Broadcasting Authority",
-          "slug": "broadcasting-authority"
+          "slug": "broadcasting-authority",
+          "line": 115
         },
         {
           "id": "section-9-12",
           "number": "193",
           "title": "Appointments",
-          "slug": "appointments"
+          "slug": "appointments",
+          "line": 121
         },
         {
           "id": "section-9-13",
           "number": "194",
           "title": "Removal from office",
-          "slug": "removal-from-office"
+          "slug": "removal-from-office",
+          "line": 140
         }
       ]
     },
@@ -1246,19 +1438,22 @@
           "id": "section-10-0",
           "number": "195",
           "title": "Basic values and principles governing public administration",
-          "slug": "basic-values-and-principles-governing-public-administration"
+          "slug": "basic-values-and-principles-governing-public-administration",
+          "line": 7
         },
         {
           "id": "section-10-1",
           "number": "196",
           "title": "Public Service Commission",
-          "slug": "public-service-commission"
+          "slug": "public-service-commission",
+          "line": 28
         },
         {
           "id": "section-10-2",
           "number": "197",
           "title": "Public Service",
-          "slug": "public-service"
+          "slug": "public-service",
+          "line": 28
         }
       ]
     },
@@ -1273,79 +1468,92 @@
           "id": "section-11-0",
           "number": "198",
           "title": "Governing principles",
-          "slug": "governing-principles"
+          "slug": "governing-principles",
+          "line": 7
         },
         {
           "id": "section-11-1",
           "number": "199",
           "title": "Establishment, structuring and conduct of security services",
-          "slug": "establishment-structuring-and-conduct-of-security-services"
+          "slug": "establishment-structuring-and-conduct-of-security-services",
+          "line": 15
         },
         {
           "id": "section-11-2",
           "number": "200",
           "title": "Defence force",
-          "slug": "defence-force"
+          "slug": "defence-force",
+          "line": 30
         },
         {
           "id": "section-11-3",
           "number": "201",
           "title": "Political responsibility",
-          "slug": "political-responsibility"
+          "slug": "political-responsibility",
+          "line": 35
         },
         {
           "id": "section-11-4",
           "number": "202",
           "title": "Command of defence force",
-          "slug": "command-of-defence-force"
+          "slug": "command-of-defence-force",
+          "line": 49
         },
         {
           "id": "section-11-5",
           "number": "203",
           "title": "State of national defence",
-          "slug": "state-of-national-defence"
+          "slug": "state-of-national-defence",
+          "line": 54
         },
         {
           "id": "section-11-6",
           "number": "204",
           "title": "Defence civilian secretariat",
-          "slug": "defence-civilian-secretariat"
+          "slug": "defence-civilian-secretariat",
+          "line": 63
         },
         {
           "id": "section-11-7",
           "number": "205",
           "title": "Police service",
-          "slug": "police-service"
+          "slug": "police-service",
+          "line": 69
         },
         {
           "id": "section-11-8",
           "number": "206",
           "title": "Political responsibility",
-          "slug": "political-responsibility-1"
+          "slug": "political-responsibility-1",
+          "line": 35
         },
         {
           "id": "section-11-9",
           "number": "207",
           "title": "Control of police service",
-          "slug": "control-of-police-service"
+          "slug": "control-of-police-service",
+          "line": 97
         },
         {
           "id": "section-11-10",
           "number": "208",
           "title": "Police civilian secretariat",
-          "slug": "police-civilian-secretariat"
+          "slug": "police-civilian-secretariat",
+          "line": 108
         },
         {
           "id": "section-11-11",
           "number": "209",
           "title": "Establishment and control of intelligence services",
-          "slug": "establishment-and-control-of-intelligence-services"
+          "slug": "establishment-and-control-of-intelligence-services",
+          "line": 114
         },
         {
           "id": "section-11-12",
           "number": "210",
           "title": "Powers, functions and monitoring",
-          "slug": "powers-functions-and-monitoring"
+          "slug": "powers-functions-and-monitoring",
+          "line": 119
         }
       ]
     },
@@ -1360,13 +1568,15 @@
           "id": "section-12-0",
           "number": "211",
           "title": "Recognition",
-          "slug": "recognition"
+          "slug": "recognition",
+          "line": 7
         },
         {
           "id": "section-12-1",
           "number": "212",
           "title": "Role of traditional leaders",
-          "slug": "role-of-traditional-leaders"
+          "slug": "role-of-traditional-leaders",
+          "line": 13
         }
       ]
     },
@@ -1381,109 +1591,127 @@
           "id": "section-13-0",
           "number": "213",
           "title": "National Revenue Fund",
-          "slug": "national-revenue-fund"
+          "slug": "national-revenue-fund",
+          "line": 9
         },
         {
           "id": "section-13-1",
           "number": "214",
           "title": "Equitable shares and allocations of revenue",
-          "slug": "equitable-shares-and-allocations-of-revenue"
+          "slug": "equitable-shares-and-allocations-of-revenue",
+          "line": 21
         },
         {
           "id": "section-13-2",
           "number": "215",
           "title": "National, provincial and municipal budgets",
-          "slug": "national-provincial-and-municipal-budgets"
+          "slug": "national-provincial-and-municipal-budgets",
+          "line": 43
         },
         {
           "id": "section-13-3",
           "number": "216",
           "title": "Treasury control",
-          "slug": "treasury-control"
+          "slug": "treasury-control",
+          "line": 59
         },
         {
           "id": "section-13-4",
           "number": "217",
           "title": "Procurement",
-          "slug": "procurement"
+          "slug": "procurement",
+          "line": 83
         },
         {
           "id": "section-13-5",
           "number": "218",
           "title": "Government guarantees",
-          "slug": "government-guarantees"
+          "slug": "government-guarantees",
+          "line": 95
         },
         {
           "id": "section-13-6",
           "number": "219",
           "title": "Remuneration of persons holding public office",
-          "slug": "remuneration-of-persons-holding-public-office"
+          "slug": "remuneration-of-persons-holding-public-office",
+          "line": 105
         },
         {
           "id": "section-13-7",
           "number": "220",
           "title": "Establishment and functions",
-          "slug": "establishment-and-functions"
+          "slug": "establishment-and-functions",
+          "line": 117
         },
         {
           "id": "section-13-8",
           "number": "221",
           "title": "Appointment and tenure of members",
-          "slug": "appointment-and-tenure-of-members"
+          "slug": "appointment-and-tenure-of-members",
+          "line": 123
         },
         {
           "id": "section-13-9",
           "number": "222",
           "title": "Reports",
-          "slug": "reports"
+          "slug": "reports",
+          "line": 145
         },
         {
           "id": "section-13-10",
           "number": "223",
           "title": "Establishment",
-          "slug": "establishment"
+          "slug": "establishment",
+          "line": 117
         },
         {
           "id": "section-13-11",
           "number": "224",
           "title": "Primary object",
-          "slug": "primary-object"
+          "slug": "primary-object",
+          "line": 155
         },
         {
           "id": "section-13-12",
           "number": "225",
           "title": "Powers and functions",
-          "slug": "powers-and-functions"
+          "slug": "powers-and-functions",
+          "line": 160
         },
         {
           "id": "section-13-13",
           "number": "227",
           "title": "National sources of provincial and local government funding",
-          "slug": "national-sources-of-provincial-and-local-government-funding"
+          "slug": "national-sources-of-provincial-and-local-government-funding",
+          "line": 183
         },
         {
           "id": "section-13-14",
           "number": "228",
           "title": "Provincial taxes",
-          "slug": "provincial-taxes"
+          "slug": "provincial-taxes",
+          "line": 196
         },
         {
           "id": "section-13-15",
           "number": "229",
           "title": "Municipal fiscal powers and functions",
-          "slug": "municipal-fiscal-powers-and-functions"
+          "slug": "municipal-fiscal-powers-and-functions",
+          "line": 213
         },
         {
           "id": "section-13-16",
           "number": "230",
           "title": "Provincial loans",
-          "slug": "provincial-loans"
+          "slug": "provincial-loans",
+          "line": 234
         },
         {
           "id": "section-13-17",
           "number": "230A",
           "title": "Municipal loans",
-          "slug": "a-municipal-loans"
+          "slug": "a-municipal-loans",
+          "line": 243
         }
       ]
     },
@@ -1498,79 +1726,92 @@
           "id": "section-14-0",
           "number": "231",
           "title": "International agreements",
-          "slug": "international-agreements"
+          "slug": "international-agreements",
+          "line": 9
         },
         {
           "id": "section-14-1",
           "number": "232",
           "title": "Customary international law",
-          "slug": "customary-international-law"
+          "slug": "customary-international-law",
+          "line": 17
         },
         {
           "id": "section-14-2",
           "number": "233",
           "title": "Application of international law",
-          "slug": "application-of-international-law"
+          "slug": "application-of-international-law",
+          "line": 21
         },
         {
           "id": "section-14-3",
           "number": "234",
           "title": "Charters of Rights",
-          "slug": "charters-of-rights"
+          "slug": "charters-of-rights",
+          "line": 27
         },
         {
           "id": "section-14-4",
           "number": "235",
           "title": "Self-determination",
-          "slug": "self-determination"
+          "slug": "self-determination",
+          "line": 31
         },
         {
           "id": "section-14-5",
           "number": "236",
           "title": "Funding for political parties",
-          "slug": "funding-for-political-parties"
+          "slug": "funding-for-political-parties",
+          "line": 35
         },
         {
           "id": "section-14-6",
           "number": "237",
           "title": "Diligent performance of obligations",
-          "slug": "diligent-performance-of-obligations"
+          "slug": "diligent-performance-of-obligations",
+          "line": 39
         },
         {
           "id": "section-14-7",
           "number": "238",
           "title": "Agency and delegation",
-          "slug": "agency-and-delegation"
+          "slug": "agency-and-delegation",
+          "line": 43
         },
         {
           "id": "section-14-8",
           "number": "239",
           "title": "Definitions",
-          "slug": "definitions"
+          "slug": "definitions",
+          "line": 48
         },
         {
           "id": "section-14-9",
           "number": "240",
           "title": "Inconsistencies between different texts",
-          "slug": "inconsistencies-between-different-texts"
+          "slug": "inconsistencies-between-different-texts",
+          "line": 69
         },
         {
           "id": "section-14-10",
           "number": "241",
           "title": "Transitional arrangements",
-          "slug": "transitional-arrangements"
+          "slug": "transitional-arrangements",
+          "line": 73
         },
         {
           "id": "section-14-11",
           "number": "242",
           "title": "Repeal of laws",
-          "slug": "repeal-of-laws"
+          "slug": "repeal-of-laws",
+          "line": 77
         },
         {
           "id": "section-14-12",
           "number": "243",
           "title": "Short title and commencement",
-          "slug": "short-title-and-commencement"
+          "slug": "short-title-and-commencement",
+          "line": 81
         }
       ]
     }
