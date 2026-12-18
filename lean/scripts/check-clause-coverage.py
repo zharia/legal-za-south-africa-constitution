@@ -50,8 +50,8 @@ def main() -> None:
 
     if len(sections) != 243 or {int(row["section"]) for row in sections} != set(range(1, 244)):
         fail("register must contain exactly one section record for each section 1–243")
-    if len(clauses) != 1698:
-        fail(f"register must contain exactly 1,698 clause/text records; found {len(clauses)}")
+    if len(clauses) != 1699:
+        fail(f"register must contain exactly 1,699 clause/text records; found {len(clauses)}")
     if len(sections) + len(clauses) != len(rows):
         fail("unknown record_type encountered")
 
@@ -152,7 +152,7 @@ def main() -> None:
     print(
         f"Validated {len(sections)} section records and {len(clauses)} clause/text records; "
         f"{defective_headings} source-heading defects remain explicit. "
-        "Chapter 1: 27 partial; Chapter 2: 250 partial; Chapter 3: 22 partial; Chapter 4: 338 partial; Chapter 5: 105 partial; Chapter 12: 7 partial; Chapter 14: 34 modelled; remaining 915 clause/text records unassessed."
+        "Chapter 1: 27 partial; Chapter 2: 250 partial; Chapter 3: 22 partial; Chapter 4: 338 partial; Chapter 5: 105 partial; Chapter 12: 7 partial; Chapter 14: 34 modelled; remaining 916 clause/text records unassessed."
     )
 
 
