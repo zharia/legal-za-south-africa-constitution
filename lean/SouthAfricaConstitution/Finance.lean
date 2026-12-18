@@ -191,7 +191,15 @@ def ReserveBankMandate.compliant (r : ReserveBankMandate) : Prop :=
   r.regularConsultationWithResponsibleCabinetMember
 
 /-- Provincial and municipal fiscal powers are constitutionally bounded. -/
-inductive ProhibitedTax where
+inductive ProvincialProhibitedTax where
+  | personalOrCorporateIncomeTax
+  | valueAddedTax
+  | generalSalesTax
+  | ratesOnProperty
+  | customsDuty
+  deriving DecidableEq, Repr
+
+inductive MunicipalProhibitedTax where
   | personalOrCorporateIncomeTax
   | valueAddedTax
   | generalSalesTax
@@ -199,6 +207,7 @@ inductive ProhibitedTax where
   deriving DecidableEq, Repr
 
 structure ProvincialTaxPower where
+  prohibitedTax : ProvincialProhibitedTax
   taxNotInProhibitedCategory : Prop
   doesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility : Prop
   regulatedByNationalActAfterFFCRecommendationsConsidered : Prop
@@ -211,6 +220,7 @@ def ProvincialTaxPower.valid (t : ProvincialTaxPower) : Prop :=
 structure MunicipalFiscalPower where
   propertyRatesOrServiceFeeSurcharge : Prop
   otherTaxAuthorisedByNationalLegislation : Prop
+  prohibitedTax : MunicipalProhibitedTax
   taxNotInProhibitedCategory : Prop
   doesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility : Prop
   FFCAndOrganisedLocalGovernmentConsultedWhereRequired : Prop
@@ -223,6 +233,7 @@ def MunicipalFiscalPower.valid (m : MunicipalFiscalPower) : Prop :=
 
 structure ProvincialOrMunicipalLoan where
   loanForCapitalOrCurrentExpenditure : Prop
+  isCurrentExpenditureLoan : Prop
   currentExpenditureLoanOnlyForFiscalYearBridging : Prop
   compliesWithNationalLegislation : Prop
   FFCRecommendationsConsideredBeforeEnablingLegislation : Prop
@@ -230,7 +241,8 @@ structure ProvincialOrMunicipalLoan where
 def ProvincialOrMunicipalLoan.valid
     (l : ProvincialOrMunicipalLoan) : Prop :=
   l.loanForCapitalOrCurrentExpenditure ∧
-  l.currentExpenditureLoanOnlyForFiscalYearBridging ∧
+  (l.isCurrentExpenditureLoan →
+    l.currentExpenditureLoanOnlyForFiscalYearBridging) ∧
   l.compliesWithNationalLegislation ∧
   l.FFCRecommendationsConsideredBeforeEnablingLegislation
 
