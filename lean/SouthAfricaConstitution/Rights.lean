@@ -294,11 +294,13 @@ inductive EmergencyThreat where
 /-- Section 37(1): threat, statutory authority and necessity are cumulative. -/
 structure EmergencyDeclaration where
   authorisedByActOfParliament : Prop
-  threatToLifeOfNation : EmergencyThreat
+  threatCategory : EmergencyThreat
+  nationLifeThreatened : Prop
   necessaryToRestorePeaceAndOrder : Prop
 
 def EmergencyDeclaration.valid (e : EmergencyDeclaration) : Prop :=
-  e.authorisedByActOfParliament ∧ e.necessaryToRestorePeaceAndOrder
+  e.authorisedByActOfParliament ∧ e.nationLifeThreatened ∧
+  e.necessaryToRestorePeaceAndOrder
 
 /-- Extensions are limited to three months at a time. -/
 def maximumEmergencyExtensionMonths : Nat := 3
@@ -348,25 +350,71 @@ def EmergencyDerogation.permitted (d : EmergencyDerogation) : Prop :=
 theorem emergency_extension_maximum_is_three_months :
     maximumEmergencyExtensionMonths = 3 := by rfl
 
-/-- The section 37 non-derogable table identifies protected portions. -/
+/-- The seven rows in the section 37(5) table. -/
 inductive NonDerogableProvision where
-  | section9ListedGrounds
-  | section10EntireSection
-  | section11EntireSection
-  | section12ListedSubsections
+  | section9Equality
+  | section10HumanDignity
+  | section11Life
+  | section12FreedomAndSecurity
   | section13SlaveryAndServitude
-  | section28ListedChildRights
-  | section35ListedFairTrialAndDetentionRights
+  | section28Children
+  | section35ArrestedDetainedAndAccused
   deriving DecidableEq, Repr
 
 def nonDerogableProvisions : List NonDerogableProvision :=
-  [ .section9ListedGrounds, .section10EntireSection, .section11EntireSection
-  , .section12ListedSubsections, .section13SlaveryAndServitude
-  , .section28ListedChildRights, .section35ListedFairTrialAndDetentionRights
+  [ .section9Equality, .section10HumanDignity, .section11Life
+  , .section12FreedomAndSecurity, .section13SlaveryAndServitude
+  , .section28Children, .section35ArrestedDetainedAndAccused
   ]
 
 theorem non_derogable_table_has_seven_entries :
     nonDerogableProvisions.length = 7 := by rfl
+
+/-- Exact protected extents transcribed from the section 37(5) table.
+These are portions of rights, not declarations that every subsection is
+non-derogable. -/
+inductive NonDerogableExtent where
+  | equalityRace
+  | equalityColour
+  | equalityEthnicOrSocialOrigin
+  | equalitySex
+  | equalityReligion
+  | equalityLanguage
+  | dignityEntireSection
+  | lifeEntireSection
+  | freedomTorture
+  | freedomCruelInhumanOrDegradingTreatment
+  | bodilyIntegrityNoUnconsentedExperiments
+  | slavery
+  | servitude
+  | childProtectionFromMaltreatment
+  | childProtectionFromExploitativeLabour
+  | childDetentionSeparateFromAdults
+  | childDetentionAgeAppropriateTreatment
+  | childProtectionFromArmedConflictUnder16
+  | arrestedRightToSilence
+  | arrestedPromptNoticeOfSilenceRight
+  | arrestedNoCompelledConfessionOrAdmission
+  | detainedAccessToCourtWithinConstitutionalTime
+  | accusedSubsection3ExceptParagraphD
+  | detainedReviewOfDetention
+  | unfairTrialEvidenceExclusion
+  deriving DecidableEq, Repr
+
+def section37ProtectedExtents : List NonDerogableExtent :=
+  [ .equalityRace, .equalityColour, .equalityEthnicOrSocialOrigin
+  , .equalitySex, .equalityReligion, .equalityLanguage
+  , .dignityEntireSection, .lifeEntireSection, .freedomTorture
+  , .freedomCruelInhumanOrDegradingTreatment
+  , .bodilyIntegrityNoUnconsentedExperiments, .slavery, .servitude
+  , .childProtectionFromMaltreatment, .childProtectionFromExploitativeLabour
+  , .childDetentionSeparateFromAdults, .childDetentionAgeAppropriateTreatment
+  , .childProtectionFromArmedConflictUnder16, .arrestedRightToSilence
+  , .arrestedPromptNoticeOfSilenceRight, .arrestedNoCompelledConfessionOrAdmission
+  , .detainedAccessToCourtWithinConstitutionalTime
+  , .accusedSubsection3ExceptParagraphD, .detainedReviewOfDetention
+  , .unfairTrialEvidenceExclusion
+  ]
 
 
 /-! ## Sections 8(3)–(4): common law and juristic persons -/
