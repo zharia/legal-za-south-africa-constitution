@@ -23,8 +23,8 @@ def main() -> None:
             raise SystemExit("Invalid case-law register header")
         rows = list(reader)
 
-    if len(rows) != 4:
-        raise SystemExit(f"Expected four initial authority records, found {len(rows)}")
+    if len(rows) != 5:
+        raise SystemExit(f"Expected five initial authority records, found {len(rows)}")
     citations = set()
     for line, row in enumerate(rows, start=2):
         if any(not row[field].strip() for field in EXPECTED):
