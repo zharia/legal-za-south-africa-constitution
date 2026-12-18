@@ -110,6 +110,23 @@ def foundingValueGroups : List (List FoundingValue) :=
       .accountability, .responsiveness, .openness ]
   ]
 
+/-- Section 1(a)–(d) contains four textual groups of founding values. -/
+theorem section1_has_four_founding_value_groups :
+    foundingValueGroups.length = 4 := by rfl
+
+/-- The four groups contain 3, 2, 2 and 7 elements respectively. -/
+theorem section1_founding_value_group_sizes :
+    foundingValueGroups.map List.length = [3, 2, 2, 7] := by rfl
+
+/-- All fourteen founding-value entries are distinct across the groups. -/
+theorem section1_founding_values_are_distinct :
+    foundingValueGroups.flatten.Nodup := by decide
+
+/-- The grouped enumeration contains fourteen entries in total. -/
+theorem section1_founding_value_count :
+    foundingValueGroups.flatten.length = 14 := by decide
+
+
 
 /-- The twelve official languages after commencement of the Eighteenth Amendment. -/
 inductive OfficialLanguage where
@@ -136,6 +153,15 @@ def officialLanguages : List OfficialLanguage :=
 
 theorem official_languages_count : officialLanguages.length = 12 := by
   rfl
+
+/-- Each language is listed once in the amended section 6(1) catalogue. -/
+theorem official_languages_are_distinct : officialLanguages.Nodup := by
+  decide
+
+/-- South African Sign Language is expressly included in the amended list. -/
+theorem south_african_sign_language_is_official :
+    OfficialLanguage.southAfricanSignLanguage ∈ officialLanguages := by
+  decide
 
 /-- A law considered by the abstract validity model. -/
 structure Law where
