@@ -1151,6 +1151,30 @@ def ListedGroundDiscrimination.presumedUnfair
     (d : ListedGroundDiscrimination) : Prop :=
   d.discriminationOccurred ∧ ¬ d.fairnessEstablished
 
+
+/-- Convert a listed-ground section 9(5) assessment into the corresponding
+section 9(3) or 9(4) claim. The rebuttable presumption is carried into the
+unfairness premise; the actor still determines the prohibition source. -/
+def ListedGroundDiscrimination.toClaim
+    (d : ListedGroundDiscrimination)
+    (actor : DiscriminationActor)
+    (mode : DiscriminationMode) : DiscriminationClaim :=
+  { actor := actor
+    mode := mode
+    ground := .listed d.ground
+    discriminationOccurred := d.discriminationOccurred
+    unfair := d.presumedUnfair }
+
+/-- A listed-ground claim is prohibited in the model when discrimination
+occurred and the presumption of unfairness has not been rebutted. -/
+theorem section9_five_listed_ground_presumption_flows_into_claim
+    (d : ListedGroundDiscrimination)
+    (actor : DiscriminationActor)
+    (mode : DiscriminationMode) :
+    (d.toClaim actor mode).prohibited ↔ d.presumedUnfair := by
+  simp [ListedGroundDiscrimination.toClaim,
+    DiscriminationClaim.prohibited, ListedGroundDiscrimination.presumedUnfair]
+
 /-- Section 9(4) separately requires national legislation to prevent or
 prohibit unfair discrimination. -/
 structure EqualityLegislationDuty where
