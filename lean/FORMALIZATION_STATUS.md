@@ -22,16 +22,16 @@
 - [x] Twelve official languages represented under amended section 6(1).
 - [ ] Citizenship provisions (section 3) formalised.
 - [ ] National symbols and remaining section 6 provisions formalised.
-- [ ] Audit sections 4–7 against current authoritative text.
+- [ ] Audit sections 4–7 against current authoritative text.\n- [x] Represent section 7(3) limitation-source distinction and section 8(1) institutional binding classes.
 
 ## Chapter 2 — Bill of Rights
 - [x] Main rights catalogue for sections 9–35.
 - [x] Right-holder and duty-bearer vocabularies.
 - [x] Section 8(2) horizontal-application structure represented as contextual.
-- [x] Section 36(1) five enumerated considerations represented.
+- [x] Section 36(1) five enumerated considerations represented and explicitly required to be accounted for without treating them as five independent merits hurdles.
 - [x] Section 36(1) general-application, open-and-democratic-society, constitutional-values, reasonableness and relevant-factor gates represented.
 - [x] Section 37 non-derogable table represented at provision level.
-- [ ] Formalise the detailed content and qualifications of every right (sections 9–35).
+- [ ] Formalise the detailed content and qualifications of every right (sections 9–35).\n- [x] Add detailed section 9 equality structure, including affirmative measures, direct/indirect discrimination, horizontal prohibition, legislation duty and listed-ground presumption.\n- [x] Add selected sections 10, 11, 14, 15 and 16 protections.
 - [x] Enumerate section 9(3) listed discrimination grounds.
 - [x] Separate section 12(1) personal-security protections.
 - [x] Distinguish section 29 basic-education and further-education guarantees.
@@ -78,15 +78,14 @@
 
 ## Current status
 
-The model now has a Chapter 2 structural layer: a catalogue of the principal
-rights in sections 9–35, holder and duty-bearer types, the four distinct
-section 7(2) duties, a contextual horizontal-application record, the section 36
-limitation gates and enumerated factors, section 37 emergency declaration, extension-voting and derogation structures,
-the non-derogable table, section 38 standing categories,
-and section 39(1) interpretive instructions. Selected clauses of sections 9,
-12 and 29 have more detailed enumerations. This remains a partial structural
-formalisation, not a complete semantic account of every right. This is not yet a complete semantic
-formalisation of each right or a substitute for binding interpretation.
+The model now has a Chapter 2 structural layer covering sections 7–39:
+institutional and horizontal application, common-law development, juristic-person
+rights, the section 36 limitation test and factor accounting, emergency powers
+and detention safeguards under section 37(1)–(8), the exact protected extents
+in the non-derogable table, section 38 standing and remedies, and sections
+39(1)–(3). More detailed rights models currently include selected parts of
+sections 9–16 and 29. This is still a partial structural formalisation, not a
+complete semantic account of every right or a substitute for binding interpretation.
 
 The supplied `en/02.md` has a material numbering defect: its limitation
 heading is labelled section 26, although the text itself and the Constitution
