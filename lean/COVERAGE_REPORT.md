@@ -152,7 +152,7 @@ The generated source register incorporates all twelve numbered-clause audits. Th
 - The 1,699 clause/text records are a navigational index into the pinned English Markdown snapshot.
 - Generated clause paths are inferred from Markdown list indentation and have not been editorially validated.
 - A Lean module mapping is not proof that the clause's complete legal meaning is formalised.
-- The Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 7, Chapter 8, Chapter 9, Chapter 12 and Chapter 14 audits classify 1,395 numbered clauses: 1,371 PARTIAL and 24 MODELLED; 305 remain UNASSESSED. All 121 unnumbered text records are excluded from semantic coverage and remain UNASSESSED.
+- The Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 7, Chapter 8, Chapter 9, Chapter 10, Chapter 12 and Chapter 14 audits classify 1,395 numbered clauses: 1,371 PARTIAL and 24 MODELLED; 305 remain UNASSESSED. All 121 unnumbered text records are excluded from semantic coverage and remain UNASSESSED.
 - The generated source register records 24 Chapter 1, 239 Chapter 2, 22 Chapter 3, 320 Chapter 4, 97 Chapter 5, 288 Chapter 6, 103 Chapter 7, 124 Chapter 8, 84 Chapter 9, 63 Chapter 10 and seven Chapter 12 numbered clauses as PARTIAL and 24 Chapter 14 numbered clauses as MODELLED, all historical-source-only; 305 other clause/text records remain UNASSESSED.
 - The 46 targeted review-log entries record selected section-level model refinements only; they do not certify exhaustive review of every subsection or paragraph within those sections.
 - The 33 Bill of Rights entries, 13 Chapter 14 entries, and all twelve numbered-clause audit files are explicitly HISTORICAL_SOURCE_ONLY; none establishes current-law currency or factual compliance.
