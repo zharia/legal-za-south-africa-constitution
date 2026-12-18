@@ -218,4 +218,35 @@ def MunicipalBylawPublication.enforceable
     (p : MunicipalBylawPublication) : Prop :=
   p.publishedInRelevantProvincialGazette ∧ p.publiclyAccessible
 
+/-! ## Section 139: provincial intervention in municipalities -/
+
+structure ProvincialMunicipalIntervention where
+  municipalityFailsOrIsUnableToFulfilExecutiveObligation : Prop
+  directiveIssuedToMunicipality : Prop
+  directiveDescribesFailureAndRequiredSteps : Prop
+  provincialExecutiveAssumesResponsibility : Prop
+  municipalityFailedToComplyWithDirective : Prop
+  budgetOrRevenueMeasuresFailure : Prop
+  appropriateStepsToEnsureBudgetAdoption : Prop
+  seriousFinancialCrisis : Prop
+  financialRecoveryPlanImposed : Prop
+  administratorAppointed : Prop
+  municipalCouncilDissolved : Prop
+  electionWithinDaysAfterDissolution : Nat
+
+def ProvincialMunicipalIntervention.valid
+    (i : ProvincialMunicipalIntervention) : Prop :=
+  (i.municipalityFailsOrIsUnableToFulfilExecutiveObligation →
+    i.directiveIssuedToMunicipality ∧
+    i.directiveDescribesFailureAndRequiredSteps) ∧
+  (i.provincialExecutiveAssumesResponsibility →
+    i.municipalityFailedToComplyWithDirective) ∧
+  (i.budgetOrRevenueMeasuresFailure →
+    i.appropriateStepsToEnsureBudgetAdoption) ∧
+  (i.seriousFinancialCrisis →
+    i.financialRecoveryPlanImposed ∧ i.administratorAppointed) ∧
+  (i.municipalCouncilDissolved →
+    i.administratorAppointed ∧ i.electionWithinDaysAfterDissolution ≤ 90)
+
+
 end SouthAfricaConstitution.LocalGovernment
