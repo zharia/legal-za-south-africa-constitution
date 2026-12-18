@@ -52,6 +52,14 @@ These are source-level chains, not a machine-extracted exhaustive proof DAG.
 
 The first chain proves the domain contains 108 distinct right/duty pairs. The second states what a completed assessment must contain: traceable authority, evidence, reasoning, an explicit applicability premise, discharge where applicable, complete coverage and no duplicate pair. It does not itself supply those legal or factual premises.
 
+### Section 30: language and cultural participation
+
+- LanguageAndCultureRight.guaranteed
+  - section30_language_claim_does_not_require_cultural_participation
+  - section30_cultural_claim_does_not_require_language_use
+
+The model separates the right to use a language of choice from the right to participate in the cultural life of one's choice; each retains the express consistency-with-the-Bill-of-Rights qualification.
+
 ### Section 36: limitation assessment
 
 - section36Factors
