@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the initial Constitutional Court authority register."""
+"""Validate bounded Constitutional Court authority integration statuses."""
 
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ def main() -> None:
         rows = list(reader)
 
     if len(rows) != 11:
-        raise SystemExit(f"Expected eleven initial authority records, found {len(rows)}")
+        raise SystemExit(f"Expected eleven authority records, found {len(rows)}")
     citations = set()
     for line, row in enumerate(rows, start=2):
         if any(not row[field].strip() for field in EXPECTED):
@@ -49,6 +49,8 @@ def main() -> None:
         raise SystemExit("The 2026 consolidated public-participation authority must preserve both judgments")
     if "bhf_information_sufficiency_is_subject_matter_specific" not in recent["model_link"]:
         raise SystemExit("The 2026 unanimous information-sufficiency holding must link to its bounded formalisation")
+    if recent["integration_status"] != "TARGETED_PROPOSITION_MODELLED":
+        raise SystemExit("The unanimous CCT 251/25 information holding must retain targeted, not full, integration status")
     if "separate majority/minority reasoning remains open" not in recent["limitations"]:
         raise SystemExit("The 2026 register must preserve the unresolved split CCT 269/25 integration")
     grootboom = by_citation.get("[2000] ZACC 19")
@@ -68,7 +70,7 @@ def main() -> None:
     targeted = sum(row["integration_status"] == "TARGETED_PROPOSITION_MODELLED" for row in rows)
     lineage = sum(row["integration_status"] == "INTERPRETIVE_LINEAGE_MODELLED" for row in rows)
     initial = sum(row["integration_status"] == "INITIAL_REFERENCE_ONLY" for row in rows)
-    if (targeted, lineage, initial) != (4, 1, 6):
+    if (targeted, lineage, initial) != (5, 1, 5):
         raise SystemExit(f"Unexpected bounded case-law integration counts: {(targeted, lineage, initial)}")
     print(f"Validated {len(rows)} Constitutional Court authority records: {targeted} targeted propositions modelled, {lineage} remedial-lineage models, {initial} initial references; none is represented as fully integrated.")
 
