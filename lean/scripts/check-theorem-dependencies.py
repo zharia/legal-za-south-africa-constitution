@@ -65,6 +65,7 @@ CHAIN_ANCHORS = {
         "municipal_current_expenditure_loan_is_bridging_only",
     ],
     "SouthAfricaConstitution/LocalGovernment.lean": [
+        "section159_council_remains_competent_until_successor_declared",
         "section161_provincial_privileges_require_national_framework",
         "section164_provincial_residual_legislation_requires_framework",
     ],
