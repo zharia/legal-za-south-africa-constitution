@@ -1,0 +1,63 @@
+# Source baseline and amendment discrepancies
+
+## Source corpus under formalisation
+
+- Repository: https://github.com/zharia/south-africa-constitution
+- Directory: en/
+- Branch at initial project creation: master
+- Corpus provenance: the parent README describes the conversion and quality
+  assurance process and records a 2016 status date.
+- Status: historical English-language text corpus; not assumed to be a
+  consolidated statement of all amendments currently in force.
+
+## Confirmed discrepancy: section 6 — Languages
+
+The English source file en/01.md lists eleven official languages in section
+6(1), omitting South African Sign Language. It also includes "sign language"
+as a separate category in section 6(5)(a)(iii).
+
+The Constitution Eighteenth Amendment Act 3 of 2023 amended:
+- section 6(1), adding South African Sign Language to the list of official
+  languages; and
+- section 6(5)(a), replacing the former list so that it refers to all official
+  languages and the Khoi, Nama and San languages, without the former separate
+  "sign language" subparagraph.
+
+The Amendment Act was assented to on 19 July 2023, but its commencement was
+deferred to a date fixed by presidential proclamation. Proclamation Notice 321
+of 2026, published in Government Gazette 54901 on 26 June 2026, brought the
+Act into operation with immediate effect.
+
+Consequently, as at the current formalisation baseline (18 December 2026),
+section 6(1) has twelve official languages, including South African Sign
+Language.
+
+### Formalisation treatment
+
+- Preserve en/01.md unchanged as the supplied source corpus.
+- Model the amended twelve-language list in Lean as the current legal rule.
+- Keep the historical source wording and current amended rule distinguishable.
+- Do not silently rewrite the corpus or attribute the amended wording to the
+  old source file.
+- Continue the amendment audit across every chapter and schedule.
+
+## Primary sources
+
+1. Constitution Eighteenth Amendment Act 3 of 2023, Government Gazette 49041,
+   27 July 2023:
+   https://www.justice.gov.za/constitution/docs/2023-003-Constitution18thAmendment-gg49041-GoN3730-27Jul2023.pdf
+2. Proclamation Notice 321 of 2026, Government Gazette 54901, 26 June 2026:
+   https://www.gov.za/sites/default/files/gcis_document/202607/54901gon321.pdf
+3. South African Government notice page:
+   https://www.gov.za/documents/notices/constitution-eighteenth-amendment-act-commencement-act-26-jun-2026
+
+## Outstanding baseline work
+
+- [ ] Pin the exact Git commit and blob hashes for every English source file.
+- [ ] Compare all sections against the consolidated Constitution as amended.
+- [ ] Check all amendment Acts and commencement proclamations, including
+  amendments that have been enacted but not commenced.
+- [ ] Record each discrepancy with source section, amending instrument,
+  commencement date and formalisation treatment.
+- [ ] Obtain legal review of the consolidated baseline before describing the
+  model as a formalisation of current South African constitutional law.
