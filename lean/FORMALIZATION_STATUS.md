@@ -127,7 +127,7 @@
 ## Current status
 
 The root Lean module imports the formalisation modules for the Preamble and all
-14 chapters. The Bill of Rights has the most detailed treatment, including explicit sections 8(3)–(4) and 39(1)–(3) predicates; the other
+14 chapters. The Bill of Rights has the most detailed treatment, including explicit sections 8(3)–(4) and 39(1)–(3) predicates, targeted models for sections 12–17 and 19, and further reviewed sections 21, 22, 25–27, 30–33 and 35; the other
 chapters have structural and targeted clause-level models for principal institutions,
 competences, procedures and thresholds, but their exhaustive semantic audits remain
 open. Schedules 1–5 are partially modelled; Schedule 1A has map-reference coverage
