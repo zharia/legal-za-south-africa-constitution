@@ -165,6 +165,8 @@ structure LimitationAssessment where
   basedOnHumanDignityEqualityAndFreedom : Prop
   reasonableAndJustifiable : Prop
   factorsTakenIntoAccount : List LimitationFactor
+  listedFactorsTakenIntoAccount :
+    ∀ factor, factor ∈ section36Factors → factor ∈ factorsTakenIntoAccount
   allRelevantFactorsConsidered : Prop
 
 def LimitationAssessment.permitted (a : LimitationAssessment) : Prop :=
@@ -172,6 +174,7 @@ def LimitationAssessment.permitted (a : LimitationAssessment) : Prop :=
   a.openAndDemocraticSociety ∧
   a.basedOnHumanDignityEqualityAndFreedom ∧
   a.reasonableAndJustifiable ∧
+  a.listedFactorsTakenIntoAccount ∧
   a.allRelevantFactorsConsidered
 
 /-- Section 36(2): absent an authorised limitation, no right may be limited. -/
@@ -566,12 +569,10 @@ def DignityGuarantee.satisfied (d : DignityGuarantee) : Prop :=
 
 /-- Section 11: everyone has the right to life. -/
 structure LifeGuarantee where
-  rightHolder : Holder
-  isEveryone : Prop
-  lifeRightRecognised : Prop
+  everyoneHasRightToLife : Prop
 
 def LifeGuarantee.satisfied (l : LifeGuarantee) : Prop :=
-  l.isEveryone ∧ l.lifeRightRecognised
+  l.everyoneHasRightToLife
 
 /-- Section 14's four express inclusions within the right to privacy. -/
 inductive PrivacyProtection where
@@ -623,5 +624,30 @@ structure HatredAdvocacy where
 def HatredAdvocacy.withinSection16Exclusion
     (h : HatredAdvocacy) : Prop :=
   h.constitutesIncitementToCauseHarm
+
+
+/-! ## Sections 7(3) and 8(1): scope and institutional binding -/
+
+/-- Section 7(3): Bill of Rights limitations may arise under section 36 or
+elsewhere in the Bill; the model does not assume section 36 is exhaustive. -/
+inductive RightsLimitationSource where
+  | section36
+  | anotherProvisionOfTheBill
+  deriving DecidableEq, Repr
+
+/-- Section 8(1) binds all law and names the four branches/institutional
+classes expressly identified by the text. -/
+inductive Section8StateInstitution where
+  | legislature
+  | executive
+  | judiciary
+  | organOfState
+  deriving DecidableEq, Repr
+
+def section8BoundInstitutions : List Section8StateInstitution :=
+  [ .legislature, .executive, .judiciary, .organOfState ]
+
+theorem section8_binds_four_institutional_classes :
+    section8BoundInstitutions.length = 4 := by rfl
 
 end SouthAfricaConstitution.Rights
