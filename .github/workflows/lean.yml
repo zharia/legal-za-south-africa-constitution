@@ -38,6 +38,7 @@ jobs:
           bash scripts/check-provision-index.sh
           python3 scripts/check-section7-matrix.py
           python3 scripts/check-case-law-register.py
+          python3 scripts/check-clause-review-log.py
           python3 scripts/check-amendment-register.py
           python3 scripts/generate-clause-coverage.py --check
           python3 scripts/generate-coverage-report.py --check
