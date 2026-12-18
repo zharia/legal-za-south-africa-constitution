@@ -142,5 +142,5 @@ institutional practice. The model must not be read as proving that a real-world
 law, decision or exercise of power is constitutional merely because it can be
 represented by one of these structures.
 
-The supplied `en/02.md` section 36 numbering defect is preserved and recorded. See `SECTION7_METHOD.md` for the section 7(2) assessment method and `PROGRESS.md` for the authoritative task ledger. The English Markdown source baseline is pinned in `SOURCE_MANIFEST.tsv` and checked in CI;
+The supplied `en/02.md` section 36 numbering defect is preserved and recorded. See `SECTION7_METHOD.md` for the section 7(2) assessment method, `COVERAGE_REPORT.md` for the generated source-index/review-status summary, and `PROGRESS.md` for the authoritative task ledger. The English Markdown source baseline is pinned in `SOURCE_MANIFEST.tsv` and checked in CI;
 the source corpus is not silently rewritten.
