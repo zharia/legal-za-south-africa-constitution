@@ -17,6 +17,7 @@
 
 - [x] Add `SECTION7_DUTY_FRAMEWORK.tsv` with a right-specific doctrinal starting point, inquiry and authorities for all 108 right/duty pairs.
 - [x] Cross-check the supplementary framework against the canonical 27 × 4 matrix in CI. Every cell remains explicitly `CONTEXTUAL_UNASSESSED` and `FACTUAL_UNASSESSED`; the framework is not a factual compliance assessment.
+- [x] Add a negative consistency theorem: where a duty is applicable but has not been discharged, the RightDutyAssessment cannot be compliant.
 - [ ] Complete the substantive legal assessment of each pair in an identified legal context, then assess discharge/breach only against a supported factual record.
 
 ## Unnumbered source-span classification
