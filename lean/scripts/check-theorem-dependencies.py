@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Check the documented Lean module boundary and selected proof-chain anchors."""
+
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+EXPECTED = {
+    "SouthAfricaConstitution/Rights.lean": ["import Lean"],
+    "SouthAfricaConstitution/Rights/Detailed.lean": ["import SouthAfricaConstitution.Rights"],
+    "SouthAfricaConstitution/Government.lean": ["import Lean"],
+    "SouthAfricaConstitution/Executive.lean": ["import Lean"],
+    "SouthAfricaConstitution/Parliament.lean": ["import Lean"],
+    "SouthAfricaConstitution/Provinces.lean": ["import Lean"],
+    "SouthAfricaConstitution/LocalGovernment.lean": ["import Lean"],
+    "SouthAfricaConstitution/Judiciary.lean": ["import Lean"],
+    "SouthAfricaConstitution/Chapter9.lean": ["import Lean"],
+    "SouthAfricaConstitution/PublicAdministration.lean": ["import Lean"],
+    "SouthAfricaConstitution/SecurityServices.lean": ["import Lean"],
+    "SouthAfricaConstitution/TraditionalLeadership.lean": ["import Lean"],
+    "SouthAfricaConstitution/Finance.lean": ["import Lean"],
+    "SouthAfricaConstitution/GeneralProvisions.lean": ["import Lean"],
+    "SouthAfricaConstitution/Schedules.lean": ["import Lean"],
+    "SouthAfricaConstitution/Interpretation.lean": ["import Lean"],
+}
+ROOT_IMPORTS = [
+    "import SouthAfricaConstitution.Rights",
+    "import SouthAfricaConstitution.Rights.Detailed",
+    "import SouthAfricaConstitution.Government",
+    "import SouthAfricaConstitution.Parliament",
+    "import SouthAfricaConstitution.Executive",
+    "import SouthAfricaConstitution.Provinces",
+    "import SouthAfricaConstitution.LocalGovernment",
+    "import SouthAfricaConstitution.Judiciary",
+    "import SouthAfricaConstitution.Chapter9",
+    "import SouthAfricaConstitution.PublicAdministration",
+    "import SouthAfricaConstitution.SecurityServices",
+    "import SouthAfricaConstitution.TraditionalLeadership",
+    "import SouthAfricaConstitution.Finance",
+    "import SouthAfricaConstitution.GeneralProvisions",
+    "import SouthAfricaConstitution.Schedules",
+    "import SouthAfricaConstitution.Interpretation",
+]
+CHAIN_ANCHORS = {
+    "SouthAfricaConstitution/Rights.lean": [
+        "completeSection7MatrixHasExactly108UniqueAssessments",
+        "section36_no_justification_without_law_of_general_application",
+        "section36_no_justification_when_a_listed_factor_is_omitted",
+    ],
+    "SouthAfricaConstitution/Parliament.lean": [
+        "section82_requires_constitutional_court_custody",
+    ],
+    "SouthAfricaConstitution/SecurityServices.lean": [
+        "section204_secretariat_functions_under_responsible_cabinet_member",
+    ],
+    "SouthAfricaConstitution/Finance.lean": [
+        "section221_oneA_requires_both_list_compilation_participation_routes",
+        "municipal_current_expenditure_loan_is_bridging_only",
+    ],
+    "SouthAfricaConstitution/LocalGovernment.lean": [
+        "section161_provincial_privileges_require_national_framework",
+        "section164_provincial_residual_legislation_requires_framework",
+    ],
+}
+DOC = ROOT / "THEOREM_DEPENDENCIES.md"
+
+
+def main() -> None:
+    root_source = (ROOT / "SouthAfricaConstitution.lean").read_text(encoding="utf-8")
+    for module_import in ROOT_IMPORTS:
+        if module_import not in root_source:
+            raise SystemExit(f"Root aggregator missing {module_import}")
+
+    for relative, expected_imports in EXPECTED.items():
+        source = (ROOT / relative).read_text(encoding="utf-8")
+        actual = [line.strip() for line in source.splitlines() if line.startswith("import ")]
+        if actual != expected_imports:
+            raise SystemExit(f"{relative} import boundary changed: {actual}")
+
+    for relative, anchors in CHAIN_ANCHORS.items():
+        source = (ROOT / relative).read_text(encoding="utf-8")
+        for anchor in anchors:
+            if anchor not in source:
+                raise SystemExit(f"{relative} missing documented theorem-chain anchor {anchor}")
+
+    documentation = DOC.read_text(encoding="utf-8")
+    for anchor in (
+        "exhaustive declaration-level dependency DAG has not yet been generated",
+        "section36_no_justification_without_law_of_general_application",
+        "section82_requires_constitutional_court_custody",
+        "section204_secretariat_functions_under_responsible_cabinet_member",
+        "section221_oneA_requires_both_list_compilation_participation_routes",
+        "section164_provincial_residual_legislation_requires_framework",
+    ):
+        if anchor not in documentation:
+            raise SystemExit(f"THEOREM_DEPENDENCIES.md missing dependency-map anchor: {anchor}")
+
+    print("Validated 16 domain-module import boundaries, root aggregation and selected theorem dependency chains.")
+
+
+if __name__ == "__main__":
+    main()
