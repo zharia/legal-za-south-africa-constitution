@@ -50,14 +50,12 @@
 - [x] Section 25: expropriation compensation is modelled as payable, all relevant circumstances are considered, with the listed section 25(3) factors included when relevant rather than presumed universally relevant, property/public-interest definitions are represented, and land-reform subsections (5)–(9) distinguish citizens' equitable access, the 19 June 1913 threshold, section 36-qualified reform measures and Parliament's separate legislation duty.
 - [x] Section 26: eviction/demolition safeguards are conditional on an eviction or demolition.
 - [x] Section 27: food, water and social security are represented as access rights.
-- [x] Section 19(3): adult-citizen voting entitlement and secret ballot are explicit; standing for public office and holding office if elected are also represented.
 - [x] Section 27(1)(c): appropriate social assistance is modelled as access when the person cannot support themselves and their dependants, not as an unconditional direct-provision guarantee.
 - [x] Section 29(2): the language-of-choice entitlement and state consideration duties are triggered only in public educational institutions; actual language provision is additionally conditional on reasonable practicability.
-- [x] Sections 30–31: language/culture and community activities are represented independently, subject to the express Bill of Rights consistency condition.
-- [x] Section 19(3): adult-citizen voting entitlement and secret ballot are separately explicit; standing for public office and holding office if elected are also represented.
-- [x] Sections 30–31: explicit guarantee predicates include other organs of civil society.
+- [x] Sections 30–31: language/culture and all five community activities (including forming, joining and maintaining other organs of civil society) are represented independently, subject to the express Bill of Rights consistency condition.
+- [x] Section 19(3): adult citizens' right to vote in legislative elections, to vote in secret, to stand for public office and, if elected, to hold office is explicit.
 - [x] Section 33: action-specific standards are conditional on administrative action; subsection (3)'s legislative framework is separate.
-- [x] Section 35: prompt notice of legal-assistance rights, conditional state assignment, all four visitor classes with both communication and visit rights, and the distinct right not to testify are represented; fair-trial categories now number sixteen.
+- [x] Section 35: prompt notice of the general right to consult or be represented is unconditional; state-funded assignment and prompt notice of that conditional entitlement are both triggered only when substantial injustice would otherwise result. All four visitor classes with both communication and visit rights, the distinct right not to testify and sixteen fair-trial categories are represented.
 - [x] A targeted source/model review-log entry now exists for every Bill of Rights section 7–39 (33 entries), validated against the exact source heading, section boundary and Lean declaration names in CI. The entries are explicitly historical-source-only and do not certify exhaustive subsection/paragraph semantics, current-law currency or binding case-law treatment.
 - [x] Lean CI run `50277622355` passed for the targeted Bill of Rights refinements through commit `5ed0736`.
 - [x] Chapter 2 corrections and all source/register guards passed Lean CI run `50275742937` (37/37 build targets).
