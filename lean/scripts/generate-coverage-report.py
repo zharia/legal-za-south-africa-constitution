@@ -28,8 +28,8 @@ def render() -> str:
 
     if len(sections) != 243:
         raise SystemExit(f"Expected 243 section records, found {len(sections)}")
-    if len(clauses) != 1690:
-        raise SystemExit(f"Expected 1,690 clause/text records, found {len(clauses)}")
+    if len(clauses) != 1693:
+        raise SystemExit(f"Expected 1,693 clause/text records, found {len(clauses)}")
     if len({r["section"] for r in sections}) != 243:
         raise SystemExit("Section index contains duplicate or missing section numbers")
     if any(r["semantic_assessment"] != "UNASSESSED" for r in rows):
