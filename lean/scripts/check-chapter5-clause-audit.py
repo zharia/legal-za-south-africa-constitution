@@ -79,7 +79,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 5 clause set")
-    print("Validated all 338 Chapter 5 clauses: 338 partial; historical-source-only.")
+    print("Validated all 105 Chapter 5 clauses: 105 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
