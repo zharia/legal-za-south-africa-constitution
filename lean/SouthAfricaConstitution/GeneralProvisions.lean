@@ -159,4 +159,33 @@ def ConstitutionalCommencement.compliant
   c.provisionSpecificCommencementDatesPermitted ∧
   c.financialSectionsCommencedFirstJanuary1998
 
+/-- Section 234: Parliament may enact Charters of Rights consistent with
+the Constitution to amplify the culture of democracy and human rights. -/
+structure CharterOfRights where
+  enactedByParliament : Prop
+  consistentWithConstitution : Prop
+  amplifiesCultureOfDemocracyAndHumanRights : Prop
+
+def CharterOfRights.valid (c : CharterOfRights) : Prop :=
+  c.enactedByParliament ∧ c.consistentWithConstitution ∧
+  c.amplifiesCultureOfDemocracyAndHumanRights
+
+/-- Section 239: national and provincial legislation each include their
+respective subordinate legislation and qualifying pre-commencement law. -/
+structure LegislationClassification where
+  subordinateLegislationMadeUnderParliamentaryAct : Prop
+  preCommencementLawAdministeredByNationalGovernment : Prop
+  subordinateLegislationMadeUnderProvincialAct : Prop
+  preCommencementLawAdministeredByProvincialGovernment : Prop
+
+def LegislationClassification.nationalLegislation
+    (l : LegislationClassification) : Prop :=
+  l.subordinateLegislationMadeUnderParliamentaryAct ∨
+  l.preCommencementLawAdministeredByNationalGovernment
+
+def LegislationClassification.provincialLegislation
+    (l : LegislationClassification) : Prop :=
+  l.subordinateLegislationMadeUnderProvincialAct ∨
+  l.preCommencementLawAdministeredByProvincialGovernment
+
 end SouthAfricaConstitution.GeneralProvisions
