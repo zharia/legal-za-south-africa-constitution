@@ -23,11 +23,28 @@
 | 15 | Constitution Fifteenth Amendment Act | 2008 | Instrument identified; clause and commencement audit outstanding |
 | 16 | Constitution Sixteenth Amendment Act | 2009 | Instrument identified; clause and commencement audit outstanding |
 | 17 | Constitution Seventeenth Amendment Act | 2012 | Instrument identified; clause and commencement audit outstanding |
-| 18 | Constitution Eighteenth Amendment Act (Act 3 of 2023) | 2023 | Section 6 changes modelled; commencement date ambiguity recorded |
+| 18 | Constitution Eighteenth Amendment Act (Act 3 of 2023) | 2023 | Section 6 changes modelled; commenced 26 March 2026 per Department of Justice Acts index; Proclamation 321/2026 and Erratum 324/2026 recorded |
 
-The Department of Justice's amendment page lists these eighteen enacted
-amendments. The Nineteenth Amendment Bill [B17-2023] is listed separately as
-a Bill and is not treated here as an enacted amendment.
+The Department of Justice amendments page, marked "Text as at 3 December
+2026", lists these eighteen enacted amendments. It separately lists the
+following constitutional amendment proposals as Bills or draft Bills; none
+is treated here as an enacted amendment.
+
+## Pending amendment Bills (not current law)
+
+| Proposed amendment | Bill / draft reference | Official status and subject |
+|---|---|---|
+| Nineteenth Amendment Bill | B17-2023 | Bill proposing limits and exceptions on the frequency of national and provincial no-confidence motions |
+| Twentieth Amendment Bill | B20-2023 | Bill proposing a Cyber Commissioner established by national legislation |
+| Twenty-First Amendment Bill | B22-2024 | Private Member Bill proposing an Anti-Corruption Commission |
+| Twenty-Second Amendment Draft Bill | X-2025 | Private Member Draft Bill proposing additional ineligibility grounds for elected office |
+| Twenty-Third Amendment Bill | B34-2025 | Private Member Bill proposing abolition of Deputy Ministers, ministerial appointment approval and ministerial no-confidence motions |
+| Twenty-Fourth Amendment Bill | B13-2026 | Private Member Bill proposing additional ineligibility grounds for elected office |
+| Twenty-Fifth Amendment Bill | B37-2026 | Private Member Bill introduced 2 December 2026 proposing repeal of section 235 |
+
+The proposals above are recorded as of the Justice amendments page's 3 December
+2026 status. Their subsequent parliamentary progress must be checked before
+any later current-law baseline is frozen.
 
 ## Mandatory instrument-level audit for every row
 
@@ -43,17 +60,20 @@ a Bill and is not treated here as an enacted amendment.
 
 ## Special case: Eighteenth Amendment
 
-The Eighteenth Amendment Act was assented to on 19 July 2023. Proclamation
-Notice 321 was published in Gazette 54901 on 26 June 2026, stating immediate
-commencement. Erratum Notice 324, Gazette 54933 of 2 July 2026, states that
-the proclamation was signed on 26 March 2026. The Justice Acts index records
-26 March 2026 as the commencement date. The exact legal commencement date is
-flagged for legal review; the amended section 6 wording is represented.
+The Eighteenth Amendment Act was assented to on 19 July 2023.
+Proclamation Notice 321 was published in Gazette 54901 on 26 June 2026 and
+determines immediate commencement. Erratum Notice 324, Gazette 54933 of
+2 July 2026, confirms signature at Pretoria on 26 March 2026. The Department
+of Justice Acts index explicitly records commencement on 26 March 2026.
+The model therefore treats 26 March 2026 as the commencement date. The
+separate Justice Chapter 1 webpage and 2026 commemorative PDF still reproduce
+the superseded section 6 text and must not be used as current section 6 text.
 
 ## Authoritative index sources
 
 - Department of Justice, [Amendments to the Constitution](https://www.justice.gov.za/constitution/amendments.html)
-- Department of Justice, [Acts administered — constitutional amendment Acts](https://www.justice.gov.za/legislation/acts/acts_full.html)
+- Department of Justice, [Acts administered — constitutional amendment Acts and commencement date](https://www.justice.gov.za/legislation/acts/acts_full.html)
+- Department of Justice, [Government Gazette Erratum Notice 324 of 2026](https://justice.gov.za/legislation/notices/2026/20260702-g54933-gon324-Constitution-18th-Amendment-Act-commencement.pdf)
 - South African Government, [Constitution amendments and Gazette documents](https://www.gov.za/documents/constitution-amendments)
 - South African Parliament, [Constitutional amendments](https://www.parliament.gov.za/constitutional-amendments)
 
