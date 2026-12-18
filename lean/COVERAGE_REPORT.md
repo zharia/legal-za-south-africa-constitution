@@ -1,6 +1,6 @@
 # Clause coverage and review status
 
-Generated from CLAUSE_COVERAGE.tsv, the section review logs, and the Chapter 1, Chapter 3 and Chapter 14 clause audits.
+Generated from CLAUSE_COVERAGE.tsv, the section review logs, and the Chapter 1, Chapter 3, Chapter 12 and Chapter 14 clause audits.
 This report distinguishes source indexing from semantic legal review.
 
 ## Indexed source corpus
@@ -38,15 +38,15 @@ This report distinguishes source indexing from semantic legal review.
 | Status | Clause/text records |
 |---|---:|
 | MODELLED | 34 |
-| PARTIAL | 49 |
-| UNASSESSED | 1,610 |
+| PARTIAL | 56 |
+| UNASSESSED | 1,603 |
 
 ## Source mapping status
 
 | Status | Clause/text records |
 |---|---:|
-| NUMBERED_CLAUSE_UNASSESSED | 1,504 |
-| SOURCE_SPAN_REVIEWED | 83 |
+| NUMBERED_CLAUSE_UNASSESSED | 1,497 |
+| SOURCE_SPAN_REVIEWED | 90 |
 | UNNUMBERED_TEXT_UNASSESSED | 106 |
 
 ## Chapter 1 clause audit
@@ -65,6 +65,14 @@ Chapter 1 sections 1–6 have been mapped clause-by-clause to the current Lean d
 
 Chapter 3 sections 40–41 have been mapped clause-by-clause to the cooperative-government structures, principles and dispute-settlement gates in Government.lean. All 22 records remain PARTIAL because open-textured duties, legislation sufficiency, precedent and factual compliance are not fully formalised.
 
+## Chapter 12 clause audit
+
+| Coverage class | Clauses |
+|---|---:|
+| Partially modelled | 7 |
+
+Chapter 12 sections 211–212 have been mapped clause-by-clause to traditional-leadership recognition, customary-law application, local institutional roles and houses/councils of traditional leaders. All seven records remain PARTIAL pending full doctrinal, statutory and factual review.
+
 ## Chapter 14 clause audit
 
 | Coverage class | Clauses |
@@ -73,17 +81,17 @@ Chapter 3 sections 40–41 have been mapped clause-by-clause to the cooperative-
 | Partially modelled | 0 |
 | Unmodelled | 0 |
 
-The generated source register incorporates all three clause audits. The 27 Chapter 1 and 22 Chapter 3 PARTIAL records and 34 Chapter 14 MODELLED records remain historical-source-only and do not establish current law.
+The generated source register incorporates all four clause audits. The 27 Chapter 1, 22 Chapter 3 and seven Chapter 12 PARTIAL records and 34 Chapter 14 MODELLED records remain historical-source-only and do not establish current law.
 
 ## Interpretation
 
 - The 1,693 clause/text records are a navigational index into the pinned English Markdown snapshot.
 - Generated clause paths are inferred from Markdown list indentation and have not been editorially validated.
 - A Lean module mapping is not proof that the clause's complete legal meaning is formalised.
-- The Chapter 1, Chapter 3 and Chapter 14 audits classify 83 clauses: 49 PARTIAL and 34 MODELLED; 1,610 clause/text records remain UNASSESSED.
-- The generated source register records 27 Chapter 1 and 22 Chapter 3 clauses as PARTIAL and 34 Chapter 14 clauses as MODELLED, all historical-source-only; 1,610 other clause/text records remain UNASSESSED.
+- The Chapter 1, Chapter 3, Chapter 12 and Chapter 14 audits classify 90 clauses: 56 PARTIAL and 34 MODELLED; 1,603 clause/text records remain UNASSESSED.
+- The generated source register records 27 Chapter 1, 22 Chapter 3 and seven Chapter 12 clauses as PARTIAL and 34 Chapter 14 clauses as MODELLED, all historical-source-only; 1,603 other clause/text records remain UNASSESSED.
 - The 46 targeted review-log entries record selected section-level model refinements only; they do not certify exhaustive review of every subsection or paragraph within those sections.
-- The 33 Bill of Rights entries, 13 Chapter 14 entries and all three clause audit files are explicitly HISTORICAL_SOURCE_ONLY; none establishes current-law currency or factual compliance.
+- The 33 Bill of Rights entries, 13 Chapter 14 entries and all four clause audit files are explicitly HISTORICAL_SOURCE_ONLY; none establishes current-law currency or factual compliance.
 - Current-law verification, amendment/commencement analysis, binding precedent integration and independent legal review remain separate tasks.
 
 ## Targeted section review entries
