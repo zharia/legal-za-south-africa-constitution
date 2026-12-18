@@ -13,9 +13,6 @@ EXPECTED = {
     "SouthAfricaConstitution/Parliament.lean": ["import Lean"],
     "SouthAfricaConstitution/Provinces.lean": ["import Lean"],
     "SouthAfricaConstitution/LocalGovernment.lean": ["import Lean"],
-    "SouthAfricaConstitution/Provinces.lean": [
-        "doctors_for_life_provincial_legislature_requires_meaningful_opportunity",
-    ],
     "SouthAfricaConstitution/Judiciary.lean": ["import Lean"],
     "SouthAfricaConstitution/Chapter9.lean": ["import Lean"],
     "SouthAfricaConstitution/PublicAdministration.lean": ["import Lean"],
@@ -74,6 +71,9 @@ CHAIN_ANCHORS = {
         "section82_requires_constitutional_court_custody",
         "doctors_for_life_assembly_requires_meaningful_opportunity",
         "doctors_for_life_ncop_requires_meaningful_opportunity",
+    ],
+    "SouthAfricaConstitution/Provinces.lean": [
+        "doctors_for_life_provincial_legislature_requires_meaningful_opportunity",
     ],
     "SouthAfricaConstitution/Judiciary.lean": [
         "section178_seven_deputy_chief_justice_acts_when_required",
