@@ -45,7 +45,7 @@ This file is the working progress ledger. It supersedes informal status summarie
 - [x] Add a traceable interpretation/evidence data model for open-textured standards, authorities, evidence, assumptions and review state.\n- [ ] Populate it with case-specific assessments and binding precedent for each relevant provision; independent legal review remains external.
 - [ ] Separate constitutional text, binding judicial interpretation, legislation, factual predicates and modelling assumptions.
 - [ ] Add negative consistency tests demonstrating that a conclusion cannot be derived when a required premise is absent.
-- [ ] Audit all axioms, imported modules, theorem dependencies and the Lean trusted computing base.
+- [x] Audit current Lean source: no axiom, unsafe declaration, sorry or admit was found; external imports are limited to Lean's standard library.\n- [x] Enforce the axiom/unsafe/placeholder prohibition in CI.\n- [ ] Document the full theorem dependency graph and trusted computing base.
 - [ ] Strengthen proofs beyond definitional restatements and list-count theorems. Prioritise supremacy, institutional competence, limitation, emergency powers, amendment procedures and intergovernmental allocation.
 - [ ] Validate the section 37 non-derogable-right extents and emergency safeguards against binding Constitutional Court authority.
 - [ ] Record relevant binding judgments with neutral citations, pinpoint paragraphs and the proposition formalised.
@@ -54,7 +54,7 @@ This file is the working progress ledger. It supersedes informal status summarie
 ### 2.3 Engineering and reproducibility
 
 - [x] Pin the English Markdown source snapshot by Git object IDs.
-- [x] Fail CI if any pinned source Markdown file changes without an intentional baseline update.
+- [x] Fail CI if any pinned source Markdown file changes without an intentional baseline update.\n- [x] Fail CI if the section index is not a sequential 1–243 inventory.\n- [x] Fail CI on unreviewed axiom, unsafe declaration or proof placeholder.
 - [x] Add automated sequential section-index coverage validation for sections 1–243.\n- [ ] Add subsection/paragraph reference resolution and ensure every modelled declaration maps to a source clause.
 - [ ] Add a generated coverage report showing modelled, partially modelled and unmodelled clauses.
 - [ ] Add CI checks for unreviewed axioms, duplicate provision identifiers and stale amendment metadata.
