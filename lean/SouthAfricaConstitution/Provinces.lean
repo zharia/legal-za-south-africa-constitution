@@ -968,6 +968,8 @@ structure ProvincialLegislatureOpennessAndPrivilege where
   protectedLegislativeProceedingsAndSubmissions : Prop
   memberRemunerationDirectChargeOnProvincialRevenueFund : Prop
   facilitatesPublicInvolvement : Prop
+  meaningfulOpportunityProvided : Prop
+  measuresEnableUseOfOpportunity : Prop
   businessAndSittingsOpenToPublic : Prop
   accessRegulationAndSecurityMeasuresReasonable : Prop
   publicExcludedFromCommitteeSitting : Prop
@@ -982,10 +984,21 @@ def ProvincialLegislatureOpennessAndPrivilege.valid
   p.oppositionLeaderRecognised ∧ p.freedomOfSpeechSubjectToRules ∧
   p.protectedLegislativeProceedingsAndSubmissions ∧
   p.memberRemunerationDirectChargeOnProvincialRevenueFund ∧
-  p.facilitatesPublicInvolvement ∧ p.businessAndSittingsOpenToPublic ∧
+  p.facilitatesPublicInvolvement ∧
+  p.meaningfulOpportunityProvided ∧ p.measuresEnableUseOfOpportunity ∧
+  p.businessAndSittingsOpenToPublic ∧
   p.accessRegulationAndSecurityMeasuresReasonable ∧
   (¬ p.publicExcludedFromCommitteeSitting ∨
     p.committeePublicExclusionReasonableAndJustifiable)
+
+/-- Doctors for Life: provincial legislatures must provide a meaningful
+opportunity to participate and take measures enabling the public to use it.
+The theorem captures the procedural floor in section 118, not a complete
+fact-sensitive reasonableness analysis. -/
+theorem doctors_for_life_provincial_legislature_requires_meaningful_opportunity
+    (p : ProvincialLegislatureOpennessAndPrivilege) (h : p.valid) :
+    p.meaningfulOpportunityProvided ∧ p.measuresEnableUseOfOpportunity := by
+  exact ⟨h.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2⟩
 
 /-- Sections 119–120: only the responsible provincial finance MEC may
 introduce a money Bill; the permitted ancillary subject matter is bounded. -/
