@@ -46,3 +46,7 @@ img{height:auto}
 .js-enabled .reveal{opacity:0;transform:translateY(24px)}
 .js-enabled .reveal.is-visible{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.js-enabled .reveal{opacity:1;transform:none}}
+
+/* Page-specific editorial photography and trust cues */
+.page-hero{background-image:linear-gradient(100deg,rgba(7,26,43,.96),rgba(7,26,43,.68)),var(--hero-image,url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2000&q=85'));background-position:center;background-size:cover}
+.hero-note{max-width:700px!important;margin-top:1.25rem;font-size:.88rem!important;color:#d0dce5!important;border-left:2px solid var(--gold);padding-left:1rem}
