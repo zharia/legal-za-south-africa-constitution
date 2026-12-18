@@ -172,16 +172,19 @@ def AssemblyPublicParticipation.compliant
 /-- Section 65(1): the ordinary NCOP voting rule gives each province
 one vote, and a question is agreed only with at least five provinces in favour. -/
 structure NCOPProvincialVote where
+  oneVotePerProvince : Prop
   provincesVotingFor : Nat
   totalProvinces : Nat
 
 def NCOPProvincialVote.passed (v : NCOPProvincialVote) : Prop :=
-  v.provincesVotingFor ≥ 5 ∧ v.provincesVotingFor ≤ v.totalProvinces
+  v.oneVotePerProvince ∧ v.provincesVotingFor ≥ 5 ∧
+  v.provincesVotingFor ≤ v.totalProvinces
 
 /-- Section 75(2) displaces section 65 for ordinary Bills not affecting
 provinces: each delegate has one vote, one third must be present, and a
 majority of votes cast decides, with a casting vote on a tie. -/
 structure Section75CouncilVote where
+  oneVotePerDelegate : Prop
   delegatesPresent : Nat
   totalDelegates : Nat
   votesFor : Nat
@@ -190,7 +193,7 @@ structure Section75CouncilVote where
   tieResolvedByPresidingDelegate : Prop
 
 def Section75CouncilVote.quorumSatisfied (v : Section75CouncilVote) : Prop :=
-  v.delegatesPresent * 3 ≥ v.totalDelegates
+  v.oneVotePerDelegate ∧ v.delegatesPresent * 3 ≥ v.totalDelegates
 
 def Section75CouncilVote.passed (v : Section75CouncilVote) : Prop :=
   v.votesFor > v.votesAgainst ∨
@@ -212,7 +215,8 @@ structure ConstitutionalAmendmentVote where
   assemblyTotalMembers : Nat
   provincesVotingFor : Nat
   councilRequiredForThisAmendment : Prop
-  requiredAffectedProvinceApprovalObtained : Prop
+  affectedProvinceApprovalRequired : Prop
+  affectedProvinceApprovalObtained : Prop
 
 def ConstitutionalAmendmentVote.assemblyThresholdMet
     (v : ConstitutionalAmendmentVote) : Prop :=
@@ -226,10 +230,16 @@ def ConstitutionalAmendmentVote.provinceThresholdMet
     (v : ConstitutionalAmendmentVote) : Prop :=
   v.provincesVotingFor ≥ 6
 
+def ConstitutionalAmendmentVote.provinceApprovalRequired
+    (v : ConstitutionalAmendmentVote) : Prop :=
+  match v.category with
+  | .section1OrSection74Subsection1 | .billOfRightsChapter2 => True
+  | .otherConstitutionalProvision => v.councilRequiredForThisAmendment
+
 def ConstitutionalAmendmentVote.valid (v : ConstitutionalAmendmentVote) : Prop :=
   v.assemblyThresholdMet ∧
-  (v.councilRequiredForThisAmendment → v.provinceThresholdMet) ∧
-  v.requiredAffectedProvinceApprovalObtained
+  (v.provinceApprovalRequired → v.provinceThresholdMet) ∧
+  (v.affectedProvinceApprovalRequired → v.affectedProvinceApprovalObtained)
 
 /-- Section 74(3)(b): NCOP approval is required for specified amendments
 affecting the Council or provincial boundaries, powers, functions,
@@ -297,10 +307,11 @@ determined by the Act. -/
 structure ActCommencement where
   assentedAndSigned : Prop
   published : Prop
+  takesEffectOnPublication : Prop
   commencementDateDeterminedByAct : Prop
 
 def ActCommencement.effective (a : ActCommencement) : Prop :=
-  a.assentedAndSigned ∧
-  (a.published ∨ a.commencementDateDeterminedByAct)
+  a.assentedAndSigned ∧ a.published ∧
+  (a.takesEffectOnPublication ∨ a.commencementDateDeterminedByAct)
 
 end SouthAfricaConstitution.Parliament
