@@ -706,7 +706,7 @@ theorem bhf_participation_information_is_not_substantive_rationality_review
     (a : ParliamentaryParticipationInformationAssessment)
     (h : a.valid) :
     a.processInquiryDistinctFromSubstantiveRationality :=
-  h.2.2.2.2.2
+  h.2.2.2.2
 
 /-- Section 65(1): the ordinary NCOP voting rule gives each province
 one vote, and a question is agreed only with at least five provinces in favour. -/
