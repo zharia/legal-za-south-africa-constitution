@@ -572,20 +572,27 @@ def LegislativeConflict.necessityDisputeProperlyConsidered
 def LegislativeConflict.provincialLawPrevails
     (c : LegislativeConflict) : Prop := ¬ c.nationalLawPrevails
 
-/-- Sections 148–150: residual conflict priority, temporary inoperability
-rather than invalidity, and the preference for conflict-avoiding readings. -/
+/-- Sections 148–150: unresolved conflict, temporary inoperability and
+conflict-avoiding interpretation are conditional judicial rules. -/
 structure ConflictResolutionPrinciples where
-  unresolvedConflictNationalLawPrevails : Prop
-  nonPrevailingLawNotInvalidated : Prop
-  nonPrevailingLawInoperativeOnlyWhileConflictRemains : Prop
-  courtPrefersReasonableConflictAvoidingInterpretation : Prop
+  disputeCannotBeResolvedByCourt : Prop
+  nationalLawPrevailsWhenUnresolved : Prop
+  otherLegislationInvalidated : Prop
+  conflictRemains : Prop
+  otherLegislationInoperative : Prop
+  reasonableConflictAvoidingInterpretationAvailable : Prop
+  courtChoosesConflictAvoidingInterpretation : Prop
 
 def ConflictResolutionPrinciples.compliant
     (p : ConflictResolutionPrinciples) : Prop :=
-  p.unresolvedConflictNationalLawPrevails ∧
-  p.nonPrevailingLawNotInvalidated ∧
-  p.nonPrevailingLawInoperativeOnlyWhileConflictRemains ∧
-  p.courtPrefersReasonableConflictAvoidingInterpretation
+  (p.disputeCannotBeResolvedByCourt →
+    p.nationalLawPrevailsWhenUnresolved) ∧
+  (p.nationalLawPrevailsWhenUnresolved →
+    ¬ p.otherLegislationInvalidated) ∧
+  (p.otherLegislationInoperative →
+    p.conflictRemains ∧ p.nationalLawPrevailsWhenUnresolved) ∧
+  (p.reasonableConflictAvoidingInterpretationAvailable →
+    p.courtChoosesConflictAvoidingInterpretation)
 
 
 
@@ -614,28 +621,6 @@ def OtherNationalProvincialConflict.valid
     c.section146AppliedToProvincialConstitutionConflict) ∧
   (c.matterWithinSchedule5 ∧ c.nationalInterventionUnderSection44_2 →
     c.section44_2NationalLawPrevailsOverSchedule5ProvincialLaw)
-
-/-- Sections 148–150: unresolved conflict, temporary inoperability and
-conflict-avoiding interpretation are conditional judicial rules. -/
-structure ConflictResolutionPrinciples where
-  disputeCannotBeResolvedByCourt : Prop
-  nationalLawPrevailsWhenUnresolved : Prop
-  otherLegislationInvalidated : Prop
-  conflictRemains : Prop
-  otherLegislationInoperative : Prop
-  reasonableConflictAvoidingInterpretationAvailable : Prop
-  courtChoosesConflictAvoidingInterpretation : Prop
-
-def ConflictResolutionPrinciples.compliant
-    (p : ConflictResolutionPrinciples) : Prop :=
-  (p.disputeCannotBeResolvedByCourt →
-    p.nationalLawPrevailsWhenUnresolved) ∧
-  (p.nationalLawPrevailsWhenUnresolved →
-    ¬ p.otherLegislationInvalidated) ∧
-  (p.otherLegislationInoperative →
-    p.conflictRemains ∧ p.nationalLawPrevailsWhenUnresolved) ∧
-  (p.reasonableConflictAvoidingInterpretationAvailable →
-    p.courtChoosesConflictAvoidingInterpretation)
 
 /-! ## Provincial legislature procedure and safeguards (sections 106–124) -/
 
