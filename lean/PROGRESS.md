@@ -4,7 +4,7 @@
 **Working branch:** `master`  
 **Tracker owner:** implementation workstream  
 **Last verified source baseline:** commit `e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49`  
-**Latest implementation commits:** `4de4986` (section 89(2) removal consequences and disqualification); `d043f48`, `eed0ed8`, `9e98d06` (sections 100, 80 and 101).  
+**Latest implementation commits:** `b48c70c` (section 95 oath prerequisite/domain correction); `5d91300` (section 94 continuity and section 95 oath model); `2bba10a` (corrected section 89(2) proof); `4de4986` (initial section 89(2) model); `d043f48`, `eed0ed8`, `9e98d06` (sections 100, 80 and 101).  
 **Current status:** active; substantial formal model; not yet a complete semantic formalisation of current constitutional law.
 
 This file is the working progress ledger. It supersedes informal status summaries. Every item is classified as complete, in progress, or externally blocked. A checkbox is not marked complete merely because a heading or data type exists: semantic coverage requires the operative rule, qualifications, exceptions and temporal scope to be represented.
@@ -30,7 +30,10 @@ This file is the working progress ledger. It supersedes informal status summarie
 - [x] Section 101 now models conditional tabling and parliamentary approval requirements for subordinate instruments where national legislation specifies them.
 - [x] Verified the consolidated section 80/100/101 changes: Lean CI run `50265318299` passed on commit `9ec9361` (all Lean build jobs and repository guards).
 - [x] Added section 89(2): removal for serious constitutional/legal violation or serious misconduct triggers loss of office benefits and disqualification from public office; inability alone does not trigger those consequences.
-- [ ] Verify the section 89(2) implementation and this progress update in the next Lean CI run.
+- [x] Inspected failed Lean CI run `50265831365` (commit `8a4ba40`): `Executive.lean` section 89 theorem failed because Lean did not reduce a match on the structure projection in the attempted case split.
+- [x] Corrected the theorem by rewriting the explicit ground equality into the validity hypothesis (`2bba10a`).
+- [x] Added section 94 post-election executive continuity and section 95 oath-before-function prerequisites (`5d91300`, domain corrected in `b48c70c`).
+- [ ] Verify corrected section 89, sections 94–95, and this documentation in the next Lean CI run.
 
 
 - [x] Created and pinned the Lean 4 / Lake project and CI build.
