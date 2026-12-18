@@ -112,6 +112,7 @@ structure DefenceForceMandate where
   defendsAndProtectsRepublicTerritorialIntegrityAndPeople : Prop
   conformsToConstitutionAndInternationalLawOnUseOfForce : Prop
   civilianDefenceSecretariatEstablishedByNationalLegislation : Prop
+  civilianDefenceSecretariatUnderDirectionOfResponsibleCabinetMember : Prop
 
 /-- Section 201(1): Cabinet-level political responsibility for defence. -/
 structure DefencePoliticalResponsibility where
@@ -133,7 +134,8 @@ def DefenceForceMandate.compliant (d : DefenceForceMandate) : Prop :=
   d.disciplinedMilitaryForce ∧
   d.defendsAndProtectsRepublicTerritorialIntegrityAndPeople ∧
   d.conformsToConstitutionAndInternationalLawOnUseOfForce ∧
-  d.civilianDefenceSecretariatEstablishedByNationalLegislation
+  d.civilianDefenceSecretariatEstablishedByNationalLegislation ∧
+  d.civilianDefenceSecretariatUnderDirectionOfResponsibleCabinetMember
 
 structure PoliceSecretariat where
   civilianSecretariatEstablishedByNationalLegislation : Prop
