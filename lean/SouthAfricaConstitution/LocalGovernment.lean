@@ -222,6 +222,7 @@ def MunicipalBylawPublication.enforceable
 
 structure ProvincialMunicipalIntervention where
   municipalityFailsOrIsUnableToFulfilExecutiveObligation : Prop
+  appropriateStepsTakenToEnsureFulfilment : Prop
   directiveIssuedToMunicipality : Prop
   directiveDescribesFailureAndRequiredSteps : Prop
   provincialExecutiveAssumesResponsibility : Prop
@@ -237,9 +238,11 @@ structure ProvincialMunicipalIntervention where
 def ProvincialMunicipalIntervention.valid
     (i : ProvincialMunicipalIntervention) : Prop :=
   (i.municipalityFailsOrIsUnableToFulfilExecutiveObligation →
-    i.directiveIssuedToMunicipality ∧
+    i.appropriateStepsTakenToEnsureFulfilment) ∧
+  (i.directiveIssuedToMunicipality →
     i.directiveDescribesFailureAndRequiredSteps) ∧
   (i.provincialExecutiveAssumesResponsibility →
+    i.directiveIssuedToMunicipality ∧
     i.municipalityFailedToComplyWithDirective) ∧
   (i.budgetOrRevenueMeasuresFailure →
     i.appropriateStepsToEnsureBudgetAdoption) ∧
