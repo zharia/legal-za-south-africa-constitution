@@ -458,6 +458,7 @@ structure NationalDirectorProsecutionPowers where
   mayReviewDecisionAfterConsultationAndRepresentations : Prop
   relevantDirectorConsultedForReview : Prop
   accusedAndComplainantAndRelevantPartiesMayMakeRepresentations : Prop
+  representationsTakenWithinSpecifiedPeriod : Prop
 
 def NationalDirectorProsecutionPowers.valid
     (p : NationalDirectorProsecutionPowers) : Prop :=
@@ -469,7 +470,8 @@ def NationalDirectorProsecutionPowers.valid
     p.directivesNotCompliedWith) ∧
   (p.mayReviewDecisionAfterConsultationAndRepresentations →
     p.relevantDirectorConsultedForReview ∧
-    p.accusedAndComplainantAndRelevantPartiesMayMakeRepresentations)
+    p.accusedAndComplainantAndRelevantPartiesMayMakeRepresentations ∧
+    p.representationsTakenWithinSpecifiedPeriod)
 
 /-- Section 180: national legislation may address judicial training,
 complaints and participation of non-judicial persons in decisions. -/
