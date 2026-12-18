@@ -2,6 +2,9 @@
 const root=document.getElementById("constitution-network");if(!root)return;
 const search=document.getElementById("constitution-search"),filter=document.getElementById("chapter-filter"),indexRoot=document.getElementById("constitution-index"),detail=document.getElementById("section-detail"),stats=document.getElementById("explorer-stats"),reset=document.getElementById("explorer-reset"),sourceBase="https://github.com/zharia/south-africa-constitution/blob/master/en/";
 let chapters=[],pathways=[],chart=null,selectedId=null,query="",chapterFilter="all";
+const initialParams=new URLSearchParams(window.location.search);
+const initialChapter=initialParams.get("chapter")||"all";
+const initialSection=initialParams.get("section")||"";
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=v=>String(v).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const matches=s=>{const c=chapters.find(x=>x.number===s.chapter);return(!query||norm([s.number,s.title,c.title].join(" ")).includes(norm(query)))&&(chapterFilter==="all"||String(s.chapter)===chapterFilter)};
@@ -39,8 +42,12 @@ fetch(root.dataset.indexUrl || "/assets/data/constitution-map.json").then(r=>{if
  try{
  chapters=data.chapters.map(c=>({...c,type:"chapter",sections:c.sections.map(s=>({...s,chapter:c.number,file:c.file,type:"section"}))}));pathways=data.pathways||[];
  chapters.forEach(c=>{const o=document.createElement("option");o.value=String(c.number);o.textContent="Chapter "+c.number+" — "+c.title.replace(/^Chapter \d+: /,"");filter.appendChild(o);});
+ if(initialChapter!=="all"&&chapters.some(c=>String(c.number)===initialChapter)){chapterFilter=initialChapter;filter.value=initialChapter;}
+ if(initialSection){query=initialSection;search.value=initialSection;}
  if(window.echarts){chart=echarts.init(root,null,{renderer:"canvas"});draw();window.addEventListener("resize",()=>chart&&chart.resize());}else root.innerHTML='<p class="chart-unavailable">The network view could not load. The searchable chapter index remains available.</p>';
- refresh();const rights=chapters.find(c=>c.number===2);if(rights)renderDetail(rights);
+ refresh();
+ const initialItem=initialSection?chapters.find(c=>String(c.number)===initialChapter)?.sections.find(s=>String(s.number)===initialSection):null;
+ if(initialItem)choose(initialItem);else if(initialChapter!=="all"){const chapter=chapters.find(c=>String(c.number)===initialChapter);if(chapter)choose(chapter);}else{const rights=chapters.find(c=>c.number===2);if(rights)renderDetail(rights);}
 }catch(error){console.error("Constitution explorer rendering failed:",error);stats.textContent="The constitutional index loaded, but the explorer could not render.";root.innerHTML='<p class="chart-unavailable">The index is available, but the visual map could not be rendered. See the browser console for the rendering error.</p>';}
 }).catch(error=>{console.error("Constitutional index request failed:",error);stats.textContent="The constitutional index could not be loaded.";root.innerHTML='<p class="chart-unavailable">The index request failed. Check the network request for constitution-map.json.</p>';});
 search.addEventListener("input",()=>{query=search.value.trim();refresh();});filter.addEventListener("change",()=>{chapterFilter=filter.value;refresh();});
