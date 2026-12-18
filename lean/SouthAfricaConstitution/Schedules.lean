@@ -385,6 +385,26 @@ theorem schedule1A_has_nine_provincial_boundary_entries :
 
 /-! ## Schedule 6: transitional arrangements -/
 
+/-- Schedule 6 item 22(2), inserted by the First Amendment: for the
+previous Constitution's provisions under the heading "National Unity and
+Reconciliation", the date 6 December 1993 is read as 11 May 1994. -/
+structure Schedule6AmnestyDateCorrection where
+  contextIsPreviousConstitutionNationalUnityAndReconciliation : Prop
+  originalDateReference : Nat
+  correctedReading : Nat
+
+def Schedule6AmnestyDateCorrection.valid
+    (a : Schedule6AmnestyDateCorrection) : Prop :=
+  a.contextIsPreviousConstitutionNationalUnityAndReconciliation ∧
+  a.originalDateReference = 19931206 ∧
+  a.correctedReading = 19940511
+
+theorem first_amendment_schedule6_amnesty_cutoff_reads_11_may_1994
+    (a : Schedule6AmnestyDateCorrection)
+    (h : a.valid) :
+    a.correctedReading = 19940511 :=
+  h.2.2
+
 /-- Schedule 6 is divided into 28 numbered items. This catalogue records
 the subject of each item; it does not revive transitional provisions whose
 temporal operation has expired. -/
