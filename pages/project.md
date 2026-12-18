@@ -1,6 +1,16 @@
 ---
 title: The project
-description: Project principles, current scope, source provenance, limitations and ways to contribute.
+seo_title: "About the South Africa Constitution Formalisation Project"
+description: "Project scope, source provenance, formalisation principles, current limitations, roadmap and contribution guidance for the open-source South African Constitution and Lean project."
+keywords:
+  - "open source"
+  - "South Africa Constitution project"
+  - "Lean repository"
+  - "legal source provenance"
+  - "constitutional formalisation"
+  - "contribute"
+seo_image: "https://images.unsplash.com/photo-1577948000111-9c970dfe3743?auto=format&fit=crop&w=1200&h=630&q=85"
+seo_image_alt: "Union Buildings in Pretoria"
 ---
 <section class="page-hero"><div class="wrap"><span class="eyebrow">Open work · Explicit limits</span><h1>Rigour is not a claim. It is a process others can inspect.</h1><p>This repository brings together a constitutional text corpus and an evolving Lean formalisation. The work is intentionally transparent about provenance, coverage and unresolved legal questions.</p></div></section>
 <section class="section"><div class="wrap prose"><span class="kicker">Operating principles</span><h2>Five rules for trustworthy formalisation.</h2><div class="accordion">
