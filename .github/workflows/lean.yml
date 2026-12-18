@@ -36,7 +36,7 @@ jobs:
           lake build
           bash scripts/check-source-baseline.sh
           bash scripts/check-provision-index.sh
-          if grep -R -n -E '\\b(sorry|admit)\\b' --include='*.lean' .; then
-            echo 'Unproven placeholder found in Lean sources.'
+          if grep -R -n -E '^[[:space:]]*(axiom|unsafe|sorry|admit)\\b' --include='*.lean' .; then
+            echo 'Unreviewed axiom, unsafe declaration, or unproven placeholder found in Lean sources.'
             exit 1
           fi
