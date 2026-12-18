@@ -1218,7 +1218,7 @@ theorem schedule6_national_vote_quota_uses_assembly_seats_plus_one :
     schedule6NationalVoteQuota 4000 400 = 10 := by decide
 
 theorem schedule6_amended_national_quota_adds_one_after_division :
-    schedule6AmendedVoteQuota 4000 1000 400 100 = 9 := by decide
+    schedule6AmendedVoteQuota 4000 1000 400 100 = 10 := by decide
 
 theorem schedule6_amended_regional_quota_adds_one_after_division :
     schedule6AmendedRegionalVoteQuota 1000 200 9 2 = 101 := by decide
