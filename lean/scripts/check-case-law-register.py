@@ -53,7 +53,7 @@ def main() -> None:
     recent = by_citation.get("[2026] ZACC 44")
     if recent is None or "Majiedt J" not in recent["pinpoint_paragraphs"] or "Kollapen J" not in recent["pinpoint_paragraphs"]:
         raise SystemExit("The 2026 consolidated public-participation authority must preserve both judgments")
-    if "bhf_information_sufficiency_is_subject_matter_specific" not in recent["model_link"] or "bhf_parliament_not_bound_to_adopt_public_submissions" not in recent["model_link"]:
+    if "bhf_information_sufficiency_is_subject_matter_specific" not in recent["model_link"] or "bhf_parliament_not_bound_to_adopt_public_submissions" not in recent["model_link"] or "bhf_received_public_submission_must_be_considered" not in recent["model_link"]:
         raise SystemExit("The 2026 unanimous information-sufficiency and no-duty-to-adopt holdings must link to their bounded formalisation")
     if recent["integration_status"] != "TARGETED_PROPOSITION_MODELLED":
         raise SystemExit("The unanimous CCT 251/25 information holding must retain targeted, not full, integration status")
