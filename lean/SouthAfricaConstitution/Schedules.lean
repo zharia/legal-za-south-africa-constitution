@@ -1041,20 +1041,50 @@ def Schedule6AnnexureC.valid (c : Schedule6AnnexureC) : Prop :=
   c.membersMustImplementCouncilPolicy ∧
   c.temporaryReadingExpiresAtNewPremierOrProvincialConstitution
 
-/-- Annexure D amended specified former-constitution policing, defence,
-public-service and rationalisation provisions during the transition. -/
+inductive PreviousConstitutionSectionAmendedByAnnexureD where
+  | section218
+  | section219
+  | section224
+  | section227
+  | section236
+  | section237
+  | section239
+  deriving DecidableEq, Repr
+
+def annexureDPreviousConstitutionSections :
+    List PreviousConstitutionSectionAmendedByAnnexureD :=
+  [ .section218, .section219, .section224, .section227
+  , .section236, .section237, .section239 ]
+
+theorem annexureD_amends_seven_previous_constitution_sections :
+    annexureDPreviousConstitutionSections.length = 7 := by rfl
+
+/-- Annexure D amended seven identified provisions of the 1993 Constitution:
+national/provincial policing command, former armed-force integration,
+defence-force mandate, public-service continuity/review, rationalisation and
+devolution of former-force assets/liabilities. -/
 structure Schedule6AnnexureD where
-  nationalCommissionerFunctionsAndProvincialCommissionerAppointmentAmended : Prop
-  provincialCommissionerResponsibilitiesAmended : Prop
-  defenceForceSolelyServesNationalInterest : Prop
-  formerPublicServiceContinuityAndReviewPowersAmended : Prop
-  institutionalRationalisationRulesAmended : Prop
+  section218NationalCommissionerFunctionsAndAppointmentOfProvincialCommissioners : Prop
+  section218NationalOrganisedCrimeAndPublicOrderUnitFunctions : Prop
+  section219ProvincialCommissionerResponsibilitiesSubjectToSection218 : Prop
+  section224FormerArmedForceIntegrationConditions : Prop
+  section227DefenceForceSolelyServesNationalInterest : Prop
+  section236PublicServiceAndSecurityServiceContinuity : Prop
+  section236ReviewOf1993To1994ContractsAppointmentsAndBenefits : Prop
+  section237NationalAndProvincialAdministrationRationalisation : Prop
+  section237NationalResponsibilityExercisedWithProvincialCooperation : Prop
+  section239FormerForceAssetsRightsDutiesAndLiabilitiesDevolveToSANDF : Prop
 
 def Schedule6AnnexureD.valid (d : Schedule6AnnexureD) : Prop :=
-  d.nationalCommissionerFunctionsAndProvincialCommissionerAppointmentAmended ∧
-  d.provincialCommissionerResponsibilitiesAmended ∧
-  d.defenceForceSolelyServesNationalInterest ∧
-  d.formerPublicServiceContinuityAndReviewPowersAmended ∧
-  d.institutionalRationalisationRulesAmended
+  d.section218NationalCommissionerFunctionsAndAppointmentOfProvincialCommissioners ∧
+  d.section218NationalOrganisedCrimeAndPublicOrderUnitFunctions ∧
+  d.section219ProvincialCommissionerResponsibilitiesSubjectToSection218 ∧
+  d.section224FormerArmedForceIntegrationConditions ∧
+  d.section227DefenceForceSolelyServesNationalInterest ∧
+  d.section236PublicServiceAndSecurityServiceContinuity ∧
+  d.section236ReviewOf1993To1994ContractsAppointmentsAndBenefits ∧
+  d.section237NationalAndProvincialAdministrationRationalisation ∧
+  d.section237NationalResponsibilityExercisedWithProvincialCooperation ∧
+  d.section239FormerForceAssetsRightsDutiesAndLiabilitiesDevolveToSANDF
 
 end SouthAfricaConstitution.Schedules
