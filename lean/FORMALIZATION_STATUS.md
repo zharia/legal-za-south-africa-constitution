@@ -1,5 +1,7 @@
 # Formalisation status and audit checklist
 
+- [x] Refine section 8(2) horizontal application: model the identified extent of applicability as a necessary bound on any private duty, and prove that no duty can be imposed outside that extent. Applicability itself remains a contextual legal conclusion.
+
 - [x] Model section 38 appropriate relief as case-specific and necessary to protect and enforce the Constitution, with negative proof that a remedy cannot satisfy the model where that necessity is absent. Fose is expressly qualified as remedial lineage from the interim Constitution, not direct interpretation of the 1996 text.
 
 - [x] Separate section 178(7) automatic deputy substitutions from section 178(8) optional alternate appointments. Model the deputy triggers, the allowed alternate categories, same-manner designation and temporary-inability/qualifying-reason limits; add proof chains and update all 19 Chapter 8 section 178 clause references.
