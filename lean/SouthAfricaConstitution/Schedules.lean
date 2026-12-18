@@ -1113,11 +1113,11 @@ continues to require adding one after division and disregarding fractions. -/
 theorem schedule6AmendedQuotaAddsOneAfterDivision :
     schedule6AmendedVoteQuota 100 20 10 2 = 9 := by rfl
 
-/-- PROVISIONAL HISTORICAL MODEL: this is the working transcription
-hypothesis for old Schedule 2 item 5(a)–(d). The prior Constitution's
-authoritative Schedule 2 text is not present in the pinned source corpus, so
-the regional quota formula and its recalculation variant are not yet source-
-verified and must not be treated as a completed legal transcription. -/
+/-- Schedule 6 Annexure A item 4 preserves old Schedule 2 item 5(a)–(g)
+apart from its lead-in. The official 1993 Constitution, Schedule 2,
+item 5(a)–(g), supplies the regional quota, quotient, surplus and
+provisional/final allocation rules (Department of Justice consolidated PDF,
+pp. 124–125). -/
 def schedule6RegionalVoteQuota
     (regionalVotes seatsReserved : Nat) : Nat :=
   regionalVotes / (seatsReserved + 1) + 1
