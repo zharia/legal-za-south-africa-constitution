@@ -72,6 +72,7 @@ analysis relies on either date.
 ## Outstanding baseline work
 
 - [x] Pin the exact Git commit and blob hashes for every English source file in `SOURCE_MANIFEST.tsv`; the manifest records the 33-file corpus and baseline commit `e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49`, and `check-source-baseline.sh` verifies each Git blob ID in CI.
+- [x] Add a controlled source-baseline refresh procedure in `scripts/update-source-baseline.sh`. It requires an explicit `--reviewed` acknowledgement, a clean committed English source tree, and the `master` branch; it regenerates the manifest from the exact HEAD tree without changing the source corpus.
 - [ ] Compare all sections against the consolidated Constitution as amended.
 - [ ] Check all amendment Acts and commencement proclamations, including
   amendments that have been enacted but not commenced.
