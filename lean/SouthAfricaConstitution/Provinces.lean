@@ -40,8 +40,25 @@ inductive ProvincialLegislativeBasis where
 
 structure ProvincialLegislativeAuthority where
   basis : ProvincialLegislativeBasis
+  mayPassOrAmendProvincialConstitutionUnderSections142And143 : Prop
   actsWithinConstitutionalLimits : Prop
-  mayAssignPowerToMunicipalCouncil : Prop
+  provincialConstitutionAlsoBindingIfEnacted : Prop
+  incidentalToEffectiveSchedule4Power : Prop
+  mayAssignLegislativePowerToMunicipalCouncil : Prop
+  mayRequestProvinceNameChange : Prop
+  nameChangeResolutionVotesFor : Nat
+  totalLegislatureMembers : Nat
+  mayRecommendNationalLegislationOutsideCompetence : Prop
+
+def ProvincialLegislativeAuthority.valid
+    (a : ProvincialLegislativeAuthority) : Prop :=
+  a.mayPassOrAmendProvincialConstitutionUnderSections142And143 ∧
+  a.actsWithinConstitutionalLimits ∧
+  a.provincialConstitutionAlsoBindingIfEnacted ∧
+  a.mayAssignLegislativePowerToMunicipalCouncil ∧
+  (a.mayRequestProvinceNameChange →
+    a.nameChangeResolutionVotesFor * 3 ≥ a.totalLegislatureMembers * 2) ∧
+  a.mayRecommendNationalLegislationOutsideCompetence
 
 /-- Section 105: a provincial legislature has 30–80 members, elected through
 a nationally prescribed, proportional system based on the province's segment
@@ -192,6 +209,48 @@ def ProvincialConstitutionAdoption.valid
 
 /-! ## Provincial executive, intervention and constitutional provisions
 (sections 126–145) -/
+
+
+/-- Section 114: provincial legislatures may initiate ordinary Bills but
+must provide executive accountability and oversight mechanisms. -/
+structure ProvincialBillIntroductionAndOversight where
+  introducedByExecutiveCouncilMemberOrLegislatorOrCommittee : Prop
+  billIsMoneyBill : Prop
+  introducedByResponsibleFinanceMEC : Prop
+  mechanismsEnsureExecutiveOrgansAccountable : Prop
+  oversightOfExecutiveAuthorityAndLegislationImplementation : Prop
+  oversightOfProvincialOrgansOfState : Prop
+
+def ProvincialBillIntroductionAndOversight.valid
+    (b : ProvincialBillIntroductionAndOversight) : Prop :=
+  b.introducedByExecutiveCouncilMemberOrLegislatorOrCommittee ∧
+  (b.billIsMoneyBill → b.introducedByResponsibleFinanceMEC) ∧
+  b.mechanismsEnsureExecutiveOrgansAccountable ∧
+  b.oversightOfExecutiveAuthorityAndLegislationImplementation ∧
+  b.oversightOfProvincialOrgansOfState
+
+/-- Section 125: provincial executive authority is vested in the Premier,
+exercised with the Executive Council, with provincial legislation
+implementation reserved as an exclusive provincial executive power subject
+to section 100. -/
+structure ProvincialExecutiveAuthority where
+  authorityVestedInPremier : Prop
+  exercisedWithExecutiveCouncil : Prop
+  provincialLegislationImplemented : Prop
+  implementationOfProvincialLegislationExclusive : Prop
+  subjectToSection100 : Prop
+  actsInAccordanceWithNationalConstitution : Prop
+  provincialConstitutionExists : Prop
+  actsInAccordanceWithProvincialConstitution : Prop
+
+def ProvincialExecutiveAuthority.valid
+    (a : ProvincialExecutiveAuthority) : Prop :=
+  a.authorityVestedInPremier ∧ a.exercisedWithExecutiveCouncil ∧
+  a.provincialLegislationImplemented ∧
+  a.implementationOfProvincialLegislationExclusive ∧ a.subjectToSection100 ∧
+  a.actsInAccordanceWithNationalConstitution ∧
+  (a.provincialConstitutionExists →
+    a.actsInAccordanceWithProvincialConstitution)
 
 /-- Section 126: MEC-to-municipality assignments require an agreement,
 consistency with the enabling Act and proclamation by the Premier. -/
@@ -624,6 +683,27 @@ def OtherNationalProvincialConflict.valid
 
 /-! ## Provincial legislature procedure and safeguards (sections 106–124) -/
 
+
+/-- Section 103(3): transitional legislation may precede a provincial
+boundary amendment, but transfer of provincial functions, assets, rights,
+duties or liabilities must await the amendment taking effect. -/
+structure ProvincialBoundaryRedetermination where
+  constitutionalBoundaryAmendment : Prop
+  implementingActEnacted : Prop
+  measuresRegulateConsequencesWithinReasonableTime : Prop
+  implementingActMayPrecedeAmendment : Prop
+  amendmentHasTakenEffect : Prop
+  transferOfProvincialFunctionsOrAssetsOrLiabilities : Prop
+
+def ProvincialBoundaryRedetermination.valid
+    (r : ProvincialBoundaryRedetermination) : Prop :=
+  (r.implementingActEnacted →
+    r.measuresRegulateConsequencesWithinReasonableTime) ∧
+  (r.implementingActMayPrecedeAmendment →
+    r.implementingActEnacted) ∧
+  (r.transferOfProvincialFunctionsOrAssetsOrLiabilities →
+    r.amendmentHasTakenEffect)
+
 /-- Section 106: eligibility is derived from National Assembly voter
 qualification, subject to the enumerated incompatibilities and
 disqualifications. The public-service exceptions are explicit inputs. -/
@@ -794,8 +874,8 @@ def ProvincialLegislatureDecision.valid
   (d.votesFor > d.votesAgainst ∨
     (d.equalVotes ∧ d.presidingMember ∧
       d.presidingMemberCastsCastingVote)) ∧
-  (d.presidingMember ∧ ¬ d.questionRequiresTwoThirds →
-    ¬ d.presidingMemberCastsDeliberativeVote)
+  (d.presidingMemberCastsDeliberativeVote →
+    d.presidingMember ∧ d.questionRequiresTwoThirds)
 
 /-- Section 113: permanent NCOP delegates may attend and speak but cannot
 vote in the provincial legislature or its committees. -/
