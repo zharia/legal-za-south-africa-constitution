@@ -39,12 +39,15 @@ is treated here as an enacted amendment.
 | Twenty-First Amendment Bill | B22-2024 | Private Member Bill proposing an Anti-Corruption Commission |
 | Twenty-Second Amendment Draft Bill | X-2025 | Private Member Draft Bill proposing additional ineligibility grounds for elected office |
 | Twenty-Third Amendment Bill | B34-2025 | Private Member Bill proposing abolition of Deputy Ministers, ministerial appointment approval and ministerial no-confidence motions |
-| Twenty-Fourth Amendment Bill | B13-2026 | Private Member Bill proposing additional ineligibility grounds for elected office |
+| Twenty-Fourth Amendment Bill | B13-2026 | Private Member Bill proposing additional ineligibility grounds for elected office; Parliament tracker shows stage “Sent for Assent”, but the Justice amendment index still lists it as a Bill, not an enacted Act |
 | Twenty-Fifth Amendment Bill | B37-2026 | Private Member Bill introduced 2 December 2026 proposing repeal of section 235 |
 
-The proposals above are recorded as of the Justice amendments page's 3 December
-2026 status. Their subsequent parliamentary progress must be checked before
-any later current-law baseline is frozen.
+The proposals above are recorded against the Justice amendments page's 3 December
+2026 status and the Parliament tracker for B13-2026 (which shows “Sent for
+Assent”). A Bill is not treated as an operative constitutional amendment until
+enactment and commencement are verified in the Gazette. Their subsequent
+parliamentary progress must be checked before any later current-law baseline
+is frozen.
 
 ## Mandatory instrument-level audit for every row
 
