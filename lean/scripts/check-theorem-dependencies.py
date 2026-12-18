@@ -63,6 +63,15 @@ CHAIN_ANCHORS = {
         "section38_appropriate_relief_must_protect_and_enforce",
         "section38_no_appropriate_relief_without_constitutional_need",
         "section36_no_justification_when_a_listed_factor_is_omitted",
+        "section8_two_private_duty_confined_to_applicable_extent",
+        "section8_two_no_private_duty_outside_applicable_extent",
+        "section8_three_b_limiting_development_requires_section36",
+        "section8_four_no_entitlement_without_both_compatibilities",
+        "section8_four_no_entitlement_without_entity_compatibility",
+        "section9_three_state_prohibition_source",
+        "section9_four_person_prohibition_source",
+        "section9_no_prohibition_without_discrimination",
+        "section9_no_prohibition_without_unfairness",
     ],
     "SouthAfricaConstitution/Rights/Detailed.lean": [
         "grootboom_reasonable_housing_programme_must_include_crisis_relief",
@@ -169,6 +178,11 @@ def main() -> None:
         "section204_secretariat_functions_under_responsible_cabinet_member",
         "section221_oneA_requires_both_list_compilation_participation_routes",
         "section164_provincial_residual_legislation_requires_framework",
+        "section8_two_private_duty_confined_to_applicable_extent",
+        "section8_three_b_limiting_development_requires_section36",
+        "section8_four_no_entitlement_without_both_compatibilities",
+        "section9_three_state_prohibition_source",
+        "section9_no_prohibition_without_discrimination",
     ):
         if anchor not in documentation:
             raise SystemExit(f"THEOREM_DEPENDENCIES.md missing dependency-map anchor: {anchor}")
