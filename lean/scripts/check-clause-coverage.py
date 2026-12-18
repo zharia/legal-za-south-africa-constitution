@@ -54,7 +54,7 @@ def main() -> None:
         index_rows = list(csv.DictReader(handle, delimiter="\t"))
 
     with UNNUMBERED_REGISTER.open(encoding="utf-8", newline="") as handle:
-        unnumbered_rows = list(csv.DictReader(handle, delimiter="\\t"))
+        unnumbered_rows = list(csv.DictReader(handle, delimiter="\t"))
     unnumbered_by_span = {
         (row["source_file"], row["line_start"], row["line_end"]): row
         for row in unnumbered_rows
