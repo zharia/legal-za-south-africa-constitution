@@ -182,23 +182,26 @@ inductive NationalInterventionGround where
 
 structure NationalProvincialIntervention where
   provinceFailsToFulfilExecutiveObligation : Prop
-  directiveDescribesFailureAndRequiredSteps : Prop
-  assumesResponsibilityOnlyToNecessaryExtent : Prop
+  appropriateInterventionStepsTaken : Prop
+  responsibilityAssumed : Prop
+  responsibilityAssumedOnlyToNecessaryExtent : Prop
   ground : NationalInterventionGround
   noticeToNCOPWithinDays : Nat
+  interventionContinues : Prop
   councilDisapprovesWithin180Days : Prop
-  councilHasNotApprovedBy180Days : Prop
+  councilApprovedWithin180Days : Prop
   councilReviewsInterventionRegularly : Prop
 
 def NationalProvincialIntervention.procedurallyValid
     (i : NationalProvincialIntervention) : Prop :=
   i.provinceFailsToFulfilExecutiveObligation ∧
-  i.directiveDescribesFailureAndRequiredSteps ∧
-  i.assumesResponsibilityOnlyToNecessaryExtent ∧
+  i.appropriateInterventionStepsTaken ∧
+  (i.responsibilityAssumed → i.responsibilityAssumedOnlyToNecessaryExtent) ∧
   i.noticeToNCOPWithinDays ≤ 14 ∧
-  ¬ i.councilDisapprovesWithin180Days ∧
-  ¬ i.councilHasNotApprovedBy180Days ∧
-  i.councilReviewsInterventionRegularly
+  (i.interventionContinues →
+    ¬ i.councilDisapprovesWithin180Days ∧
+    i.councilApprovedWithin180Days ∧
+    i.councilReviewsInterventionRegularly)
 
 /-- Section 101: decisions with legal consequences or taken under
 legislation must be written; specified decisions require countersignature. -/
