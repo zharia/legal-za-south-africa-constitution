@@ -871,10 +871,47 @@ structure DiscriminationClaim where
   actor : DiscriminationActor
   mode : DiscriminationMode
   ground : DiscriminationGround
+  discriminationOccurred : Prop
   unfair : Prop
 
+/-- Sections 9(3)–(4) prohibit unfair discrimination, not a merely alleged
+or non-occurring act. The actor selects the constitutional source of the
+prohibition: section 9(3) for the State and section 9(4) for any person. -/
 def DiscriminationClaim.prohibited (d : DiscriminationClaim) : Prop :=
-  d.unfair
+  d.discriminationOccurred ∧ d.unfair
+
+inductive DiscriminationProhibitionSource where
+  | section9Three
+  | section9Four
+  deriving DecidableEq, Repr
+
+def DiscriminationClaim.prohibitionSource
+    (d : DiscriminationClaim) : DiscriminationProhibitionSource :=
+  match d.actor with
+  | .state => .section9Three
+  | .nonStatePerson => .section9Four
+
+theorem section9_three_state_prohibition_source
+    (d : DiscriminationClaim) (h : d.actor = .state) :
+    d.prohibitionSource = .section9Three := by
+  simp [DiscriminationClaim.prohibitionSource, h]
+
+theorem section9_four_person_prohibition_source
+    (d : DiscriminationClaim) (h : d.actor = .nonStatePerson) :
+    d.prohibitionSource = .section9Four := by
+  simp [DiscriminationClaim.prohibitionSource, h]
+
+theorem section9_no_prohibition_without_discrimination
+    (d : DiscriminationClaim) (h : ¬ d.discriminationOccurred) :
+    ¬ d.prohibited := by
+  intro hProhibited
+  exact h hProhibited.1
+
+theorem section9_no_prohibition_without_unfairness
+    (d : DiscriminationClaim) (h : ¬ d.unfair) :
+    ¬ d.prohibited := by
+  intro hProhibited
+  exact h hProhibited.2
 
 /-- Section 9(5): listed-ground discrimination is presumed unfair unless
 fairness is established. -/
