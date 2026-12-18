@@ -21,7 +21,7 @@
 - [ ] Add negative consistency checks showing unsupported conclusions are not derivable.
 - [x] Add source-corpus integrity check for all 33 English Markdown files in CI.
 - [ ] Add provision-reference resolution checks.
-- [x] Add a source-line clause register for all 243 section references and validate its source bounds, module mappings and deliberately unassessed status in CI. The generated register contains 1,613 clause/text records; its inferred paths still require editorial validation. Lean CI run `50273882424` passed all 37 Lean build jobs and all source/register guards.
+- [x] Add a source-line clause register for all 243 section references and validate its source bounds, module mappings and deliberately unassessed status in CI. The generated register contains 1,690 clause/text records; its inferred paths still require editorial validation. `scripts/generate-clause-coverage.py --check` reproduces the register byte-for-byte in CI. Lean CI run `50274777247` passed all 37 Lean build jobs, deterministic register generation, and all source/register guards.
 
 ## Coverage by chapter
 
