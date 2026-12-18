@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 COVERAGE = ROOT / "CLAUSE_COVERAGE.tsv"
 REVIEWS = ROOT / "CLAUSE_REVIEW_LOG.tsv"
 CHAPTER14_REVIEWS = ROOT / "CHAPTER14_REVIEW_LOG.tsv"
+CHAPTER14_AUDIT = ROOT / "CHAPTER14_CLAUSE_AUDIT.tsv"
 OUTPUT = ROOT / "COVERAGE_REPORT.md"
 
 
@@ -28,6 +29,12 @@ def render() -> str:
     clauses = [r for r in rows if r["record_type"] == "clause"]
     reviews = read_tsv(REVIEWS)
     chapter14_reviews = read_tsv(CHAPTER14_REVIEWS)
+    chapter14_audit = read_tsv(CHAPTER14_AUDIT)
+    if len(chapter14_audit) != 34:
+        raise SystemExit(f"Expected 34 Chapter 14 clause audit rows, found {len(chapter14_audit)}")
+    chapter14_classes = Counter(r["coverage_class"] for r in chapter14_audit)
+    if chapter14_classes != Counter({"MODELLED": 23, "PARTIAL": 10, "UNMODELLED": 1}):
+        raise SystemExit(f"Unexpected Chapter 14 clause audit classification: {chapter14_classes}")
     if {int(r["section"]) for r in chapter14_reviews} != set(range(231, 244)):
         raise SystemExit("Expected targeted Chapter 14 review entries for sections 231–243")
     if any(r["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY" for r in chapter14_reviews):
@@ -94,6 +101,16 @@ def render() -> str:
         lines.append(f"| {status} | {count:,} |")
 
     lines += [
+        "",
+        "## Chapter 14 clause audit",
+        "",
+        "| Coverage class | Clauses |",
+        "|---|---:|",
+        f"| Modelled | {chapter14_classes['MODELLED']} |",
+        f"| Partially modelled | {chapter14_classes['PARTIAL']} |",
+        f"| Unmodelled | {chapter14_classes['UNMODELLED']} |",
+        "",
+        "The clause audit is a separate assessment ledger; it does not rewrite the generated source index, which continues to label all 1,693 records UNASSESSED until its own full review process is completed.",
         "",
         "## Interpretation",
         "",
