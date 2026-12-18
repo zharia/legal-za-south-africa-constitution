@@ -282,11 +282,6 @@ theorem section39_additional_right_requires_consistency
     (r : AdditionalRight) (h : r.preserved) :
     r.consistentWithBillOfRights := h.2
 
-/-- The initial duration cap in section 37(2)(b), before an extension. -/
-def initialEmergencyMaximumDays : Nat := 21
-
-theorem initial_emergency_cap_is_21_days :
-    initialEmergencyMaximumDays = 21 := by rfl
 
 /-- Equality grounds expressly enumerated in section 9(3). -/
 inductive EqualityGround where
@@ -349,6 +344,12 @@ def section29CoreGuarantees : List EducationGuarantee :=
 
 theorem section29_has_two_core_guarantees :
     section29CoreGuarantees.length = 2 := by rfl
+
+/-- The initial duration cap in section 37(2)(b), before an extension. -/
+def initialEmergencyMaximumDays : Nat := 21
+
+theorem initial_emergency_cap_is_21_days :
+    initialEmergencyMaximumDays = 21 := by rfl
 
 /-- Threat categories enumerated in section 37(1)(a). -/
 inductive EmergencyThreat where
