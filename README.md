@@ -125,11 +125,12 @@ The formalisation records currently report:
 
 - **243** section-level coverage records;
 - **1,693** clause/text inventory records, comprising 1,574 numbered and 119 unnumbered records;
-- targeted section-level review entries for all Bill of Rights sections 7–39;
+- a bounded Chapter 14 clause audit: **34** records are MODELLED at historical-source level; the other **1,659** remain UNASSESSED;
+- targeted section-level review entries for all Bill of Rights sections 7–39 and Chapter 14 sections 231–243;
 - amendment, source-provenance and interpretation registers;
 - Lean compilation and repository-integrity checks in continuous integration.
 
-These figures describe the project's inventories and review infrastructure. They do **not** mean that 1,693 clauses have been semantically formalised or proved. The current coverage report marks the clause/text records as not yet semantically assessed. The Bill of Rights review log records targeted source/model reviews; it is not a certification that every clause has received exhaustive legal review.
+These figures describe the project's inventories and review infrastructure. They do **not** mean that 1,693 clauses have been semantically formalised or proved. The separate Chapter 14 audit maps all 34 of its clause/text records to explicit Lean rules; these classifications are historical-source-only and do not certify current law, factual compliance or authoritative interpretation. The remaining 1,659 clause/text records are still unassessed. The Bill of Rights and Chapter 14 review logs record targeted source/model reviews; they are not certifications that every clause has received exhaustive legal review.
 
 The pinned English corpus is a historical snapshot, not a verified consolidated statement of current law. Amendments, commencement instruments, legislation and binding judicial decisions must be reconciled before a model can responsibly be treated as representing current law. Known source discrepancies are recorded rather than silently corrected.
 
@@ -166,6 +167,8 @@ The following documents are the authoritative working records for the formalisat
 - [Formalisation status](lean/FORMALIZATION_STATUS.md)
 - [Section-level provision coverage](lean/PROVISION_COVERAGE.md)
 - [Clause coverage report](lean/COVERAGE_REPORT.md)
+- [Chapter 14 clause-by-clause audit](lean/CHAPTER14_CLAUSE_AUDIT.tsv)
+- [Chapter 14 source/model review ledger](lean/CHAPTER14_REVIEW_LOG.tsv)
 - [Source baseline and known discrepancies](lean/SOURCE_BASELINE.md)
 - [Source manifest](lean/SOURCE_MANIFEST.tsv)
 - [Constitutional amendment register](lean/AMENDMENT_REGISTER.md)
