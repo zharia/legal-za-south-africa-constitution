@@ -6,7 +6,7 @@
 
 | No. | Instrument | Year | Source audit status |
 |---:|---|---:|---|
-| 1 | Constitution First Amendment Act (Act 35 of 1997) | 1997 | Instrument identified; clause and commencement audit outstanding |
+| 1 | Constitution First Amendment Act (Act 35 of 1997) | 1997 | Commencement and subject chronology recorded; provision-level redline and savings/transition audit outstanding |
 | 2 | Constitution Second Amendment Act (Act 65 of 1998) | 1998 | Instrument identified; clause and commencement audit outstanding |
 | 3 | Constitution Third Amendment Act (Act 87 of 1998) | 1998 | Instrument identified; clause and commencement audit outstanding |
 | 4 | Constitution Fourth Amendment Act (Act 3 of 1999) | 1999 | Instrument identified; clause and commencement audit outstanding |
