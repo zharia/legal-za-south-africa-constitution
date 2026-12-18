@@ -24,6 +24,20 @@ inductive Holder where
   | juristicPerson
   deriving DecidableEq, Repr
 
+/-- The four distinct positive obligations imposed on the state by section 7(2). -/
+inductive StateDuty where
+  | respect
+  | protect
+  | promote
+  | fulfil
+  deriving DecidableEq, Repr
+
+def section7StateDuties : List StateDuty :=
+  [ .respect, .protect, .promote, .fulfil ]
+
+theorem section7_has_four_distinct_duties :
+    section7StateDuties.length = 4 := by rfl
+
 /-- Public and private duty-bearing actors recognised by section 8. -/
 inductive DutyBearer where
   | state
@@ -168,6 +182,59 @@ structure LimitationRule where
 
 def LimitationRule.permitted (r : LimitationRule) : Prop :=
   r.assessment.permitted ∨ r.constitutionProvidesOtherAuthority
+
+/-- The five standing categories in section 38( a )–( e ). -/
+inductive StandingBasis where
+  | ownInterest
+  | onBehalfOfPersonUnableToAct
+  | memberOrInterestOfGroupOrClass
+  | publicInterest
+  | associationInInterestOfMembers
+  deriving DecidableEq, Repr
+
+def section38StandingBases : List StandingBasis :=
+  [ .ownInterest, .onBehalfOfPersonUnableToAct
+  , .memberOrInterestOfGroupOrClass, .publicInterest
+  , .associationInInterestOfMembers
+  ]
+
+theorem section38_has_five_standing_bases :
+    section38StandingBases.length = 5 := by rfl
+
+/-- Mandatory and permissive interpretive instructions in section 39(1). -/
+inductive InterpretationInstruction where
+  | promoteUnderlyingValues
+  | considerInternationalLaw
+  | mayConsiderForeignLaw
+  deriving DecidableEq, Repr
+
+def section39Instructions : List InterpretationInstruction :=
+  [ .promoteUnderlyingValues, .considerInternationalLaw, .mayConsiderForeignLaw ]
+
+theorem section39_has_three_instructions :
+    section39Instructions.length = 3 := by rfl
+
+/-- The threshold conditions for declaring a state of emergency in section 37(1). -/
+structure EmergencyDeclaration where
+  authorisedByActOfParliament : Prop
+  lifeOfNationThreatened : Prop
+  declarationNecessaryToRestorePeaceAndOrder : Prop
+
+def EmergencyDeclaration.valid (e : EmergencyDeclaration) : Prop :=
+  e.authorisedByActOfParliament ∧ e.lifeOfNationThreatened ∧
+    e.declarationNecessaryToRestorePeaceAndOrder
+
+/-- The initial duration cap in section 37(2)(b), before an extension. -/
+def initialEmergencyMaximumDays : Nat := 21
+
+/-- Section 37(2)(b): an extension may be for no more than three months. -/
+def maximumEmergencyExtensionMonths : Nat := 3
+
+theorem initial_emergency_cap_is_21_days :
+    initialEmergencyMaximumDays = 21 := by rfl
+
+theorem emergency_extension_cap_is_three_months :
+    maximumEmergencyExtensionMonths = 3 := by rfl
 
 /-- The section 37 non-derogable table identifies protected portions. -/
 inductive NonDerogableProvision where
