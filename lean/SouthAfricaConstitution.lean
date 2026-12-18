@@ -8,6 +8,7 @@ import SouthAfricaConstitution.Provinces
 import SouthAfricaConstitution.LocalGovernment
 import SouthAfricaConstitution.Judiciary
 import SouthAfricaConstitution.Chapter9
+import SouthAfricaConstitution.PublicAdministration
 
 /-!
 # South African Constitution — formal model
