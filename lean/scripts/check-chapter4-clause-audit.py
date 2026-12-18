@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Validate the 333-record Chapter 4 clause audit against source and Lean declarations."""
+from __future__ import annotations
+
+import csv
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+AUDIT = ROOT / "CHAPTER4_CLAUSE_AUDIT.tsv"
+COVERAGE = ROOT / "CLAUSE_COVERAGE.tsv"
+SOURCE = ROOT.parent / "en" / "04.md"
+LEAN = ROOT / "SouthAfricaConstitution" / "Parliament.lean"
+FIELDS = {
+    "section", "clause_path", "source_file", "source_line_start",
+    "source_line_end", "coverage_class", "lean_declarations",
+    "operative_rule_assessment", "unresolved_gap", "legal_currency_status",
+}
+
+
+def read_tsv(path: Path) -> list[dict[str, str]]:
+    with path.open(encoding="utf-8", newline="") as stream:
+        lines = (line for line in stream if line.strip() and not line.startswith("#"))
+        return list(csv.DictReader(lines, delimiter="\t"))
+
+
+def fail(message: str) -> None:
+    raise SystemExit(f"Chapter 4 clause audit validation failed: {message}")
+
+
+def main() -> None:
+    audit = read_tsv(AUDIT)
+    indexed = [
+        row for row in read_tsv(COVERAGE)
+        if row["record_type"] == "clause" and int(row["section"]) in tuple(range(42, 83))
+    ]
+    if len(indexed) != 333 or len(audit) != 333:
+        fail(f"expected 333 indexed and audited clauses; found {len(indexed)} and {len(audit)}")
+    if set(audit[0]) != FIELDS:
+        fail("audit columns do not match the required schema")
+
+    index_by_key = {(r["section"], r["line_start"]): r for r in indexed}
+    source_lines = SOURCE.read_text(encoding="utf-8").splitlines()
+    lean_text = LEAN.read_text(encoding="utf-8")
+    seen: set[tuple[str, str]] = set()
+
+    for line, row in enumerate(audit, start=2):
+        key = (row["section"], row["source_line_start"])
+        if key in seen:
+            fail(f"line {line}: duplicate clause key {key}")
+        seen.add(key)
+        indexed_row = index_by_key.get(key)
+        if indexed_row is None:
+            fail(f"line {line}: clause {key} is not in the generated source index")
+        for audit_field, index_field in (
+            ("clause_path", "clause_path"),
+            ("source_file", "source_file"),
+            ("source_line_start", "line_start"),
+            ("source_line_end", "line_end"),
+        ):
+            if row[audit_field] != indexed_row[index_field]:
+                fail(f"line {line}: {audit_field} differs from generated source index")
+        start, end = int(row["source_line_start"]), int(row["source_line_end"])
+        if not (1 <= start <= end <= len(source_lines)):
+            fail(f"line {line}: source range outside en/04.md")
+        if row["source_file"] != "en/04.md":
+            fail(f"line {line}: unexpected source file")
+        if row["coverage_class"] != "PARTIAL":
+            fail(f"line {line}: Chapter 4 records must remain PARTIAL until doctrinal review")
+        if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
+            fail(f"line {line}: audit must not claim current-law currency")
+        if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
+            fail(f"line {line}: operative rule and limitations are mandatory")
+        declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
+        if not declarations:
+            fail(f"line {line}: mapped clause needs at least one Lean declaration")
+        for declaration in declarations:
+            if declaration not in lean_text:
+                fail(f"line {line}: referenced Lean declaration is missing: {declaration}")
+
+    if seen != set(index_by_key):
+        fail("audit does not cover the exact indexed Chapter 4 clause set")
+    print("Validated all 22 Chapter 4 clauses: 22 partial; historical-source-only.")
+
+
+if __name__ == "__main__":
+    main()
