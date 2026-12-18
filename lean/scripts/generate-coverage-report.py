@@ -20,6 +20,7 @@ def read_tsv(path: Path) -> list[dict[str, str]]:
     return list(csv.DictReader(lines, delimiter="\t"))
 
 
+# CI compares this generated artifact byte-for-byte with the checked-in report.
 def render() -> str:
     rows = read_tsv(COVERAGE)
     sections = [r for r in rows if r["record_type"] == "section"]
