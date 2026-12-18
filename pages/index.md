@@ -1,6 +1,17 @@
 ---
 title: A Constitution for everyone
-description: Discover the South African Constitution and what changes when its structure can be explored, tested and reasoned about in Lean.
+seo_title: "South Africa's Constitution — Made Legible to Everyone"
+description: "Explore the Constitution of the Republic of South Africa: its founding values, Bill of Rights, institutions and the possibilities of formalising constitutional rules in Lean."
+keywords:
+  - "South African Constitution"
+  - "Constitution of the Republic of South Africa"
+  - "Bill of Rights"
+  - "constitutional democracy"
+  - "Lean 4"
+  - "formal verification"
+  - "constitutional law"
+seo_image: "https://images.unsplash.com/photo-1577948000111-9c970dfe3743?auto=format&fit=crop&w=1200&h=630&q=85"
+seo_image_alt: "Union Buildings in Pretoria, seat of South Africa's national executive"
 ---
 <section class="hero">
   <div class="hero-inner">
