@@ -22,7 +22,7 @@
 | Fourteenth (2008) | Act number not stated in the Justice amendment index | 17 April 2009 | NCOP provincial delegation composition and abolition of national/provincial legislative floor-crossing. | Commencement fixed by proclamation; DOJ chronology records 17 April 2009. |
 | Fifteenth (2008) | Act number not stated in the Justice amendment index | 17 April 2009 | Consequential floor-crossing repeal; municipal council vacancies and abolition of municipal floor-crossing. | Commencement fixed by proclamation; DOJ chronology records 17 April 2009. |
 | Sixteenth (2009) | Act number not stated in the Justice amendment index | 3 April 2009 | Re-determines Gauteng and North West provincial boundaries through Schedule 1A map references. | Commencement fixed by Proclamation R20 of 2009. |
-| Seventeenth (2012) | Act No. 72 of 2013 (Government Notice 72; short title refers to 2012) | 23 August 2013 | Judicial structure: Chief Justice, Constitutional Court as highest court in all matters, High Court structure and appellate jurisdiction. | Commencement fixed by Proclamation R35 of 2013. The Gazette notice number must not be mistaken for an Act number. |
+| Seventeenth (2012) | Government Notice No. 72 of 2013 (not an Act number; short title refers to 2012) | 23 August 2013 | Judicial structure: Chief Justice, Constitutional Court as highest court in all matters, High Court structure and appellate jurisdiction. | Commencement fixed by Proclamation R35 of 2013. The Gazette notice number must not be mistaken for an Act number. |
 
 ## Source hierarchy and limitations
 
