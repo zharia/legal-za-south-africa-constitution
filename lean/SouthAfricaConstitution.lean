@@ -192,7 +192,7 @@ def IndigenousLanguageAdvancement.dischargeShown
   a.statusElevated ∧ a.useAdvanced
 
 /-- The considerations governing national/provincial selection of official
-languages under section 6(3)(b). -/
+languages under section 6(3)(a). -/
 structure GovernmentLanguageSelection where
   usageConsidered : Prop
   practicalityConsidered : Prop
