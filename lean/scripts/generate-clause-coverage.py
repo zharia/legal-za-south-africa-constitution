@@ -35,7 +35,7 @@ def main() -> None:
     parser.add_argument("--check", action="store_true", help="fail if the checked-in register is stale")
     args = parser.parse_args()
 
-    with (ROOT / INDEX).open(encoding="utf-8", newline="") as handle:
+    with INDEX.open(encoding="utf-8", newline="") as handle:
         provisions = list(csv.DictReader(handle, delimiter="\t"))
     module_by_section = {int(row["section"]): row for row in provisions}
 
