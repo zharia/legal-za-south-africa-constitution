@@ -126,17 +126,14 @@ structure MunicipalFunctionAssignment where
   mostEffectivelyAdministeredLocally : Prop
   municipalityHasAdministrativeCapacity : Prop
   agreementAndConditionsProvided : Prop
-  governmentMustAssignWhenAllCriteriaMet : Prop
-  assignmentMadeWhenAllCriteriaMet : Prop
+  assignmentMade : Prop
 
 def MunicipalFunctionAssignment.valid
     (a : MunicipalFunctionAssignment) : Prop :=
-  a.relatesNecessarilyToLocalGovernment ∧
-  a.mostEffectivelyAdministeredLocally ∧
-  a.municipalityHasAdministrativeCapacity ∧
-  a.agreementAndConditionsProvided ∧
-  (a.governmentMustAssignWhenAllCriteriaMet →
-    a.assignmentMadeWhenAllCriteriaMet)
+  ((a.relatesNecessarilyToLocalGovernment ∧
+    a.mostEffectivelyAdministeredLocally ∧
+    a.municipalityHasAdministrativeCapacity) →
+    a.agreementAndConditionsProvided ∧ a.assignmentMade)
 
 /-- Section 157: Municipal Councils may comprise elected members and, where
 national legislation permits, members appointed by other Municipal Councils. -/
@@ -390,6 +387,9 @@ structure ProvincialMunicipalIntervention where
   economicUnityMaintained : Prop
   municipalityDissolvedInExceptionalCircumstances : Prop
   administratorAppointedUntilNewCouncil : Prop
+  dissolutionNoticeImmediatelySubmitted : Prop
+  dissolutionEffectiveAfter14Days : Prop
+  dissolutionSetAsideBeforeEffectiveDate : Prop
   writtenNoticeWithin14DaysForResponsibilityAssumption : Prop
   ministerApprovesWithin28Days : Prop
   ncopApprovesWithin180Days : Prop
@@ -427,7 +427,11 @@ def ProvincialMunicipalIntervention.valid
     i.interventionReviewedRegularly) ∧
   (i.municipalityDissolvedInExceptionalCircumstances →
     i.administratorAppointedUntilNewCouncil ∧
+    i.dissolutionNoticeImmediatelySubmitted ∧
+    i.dissolutionEffectiveAfter14Days ∧
     i.electionWithinDaysAfterDissolution ≤ 90) ∧
+  (i.dissolutionSetAsideBeforeEffectiveDate →
+    i.municipalityDissolvedInExceptionalCircumstances) ∧
   (i.budgetOrRevenueMeasuresFailure →
     i.appropriateBudgetStepsTaken ∧
     i.temporaryBudgetOrRevenueMeasuresApproved) ∧
