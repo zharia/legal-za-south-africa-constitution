@@ -11,7 +11,7 @@ fi
 checked=0
 declare -A seen_paths=()
 while IFS=$'\t' read -r path expected; do
-  [[ -z "${path:-}" || "$path" == \\#* ]] && continue
+  [[ -z "${path:-}" || "$path" == \#* ]] && continue
 
   if [[ "$path" != en/*.md ]]; then
     echo "Invalid source path in manifest (expected en/*.md): $path" >&2
@@ -46,14 +46,14 @@ done < "$manifest"
 # silently escape the pinned source baseline.
 mapfile -t tracked_sources < <(
   git ls-tree -r --name-only HEAD -- en/ |
-    grep -E '^en/.*\\.md$' |
+    grep -E '^en/.*\.md$' |
     LC_ALL=C sort
 )
 mapfile -t manifest_sources < <(
-  printf '%s\\n' "${!seen_paths[@]}" |
+  printf '%s\n' "${!seen_paths[@]}" |
     LC_ALL=C sort
 )
-if ! diff -u <(printf '%s\\n' "${tracked_sources[@]}") <(printf '%s\\n' "${manifest_sources[@]}"); then
+if ! diff -u <(printf '%s\n' "${tracked_sources[@]}") <(printf '%s\n' "${manifest_sources[@]}"); then
   echo "Source manifest does not cover the exact set of tracked English Markdown files." >&2
   exit 1
 fi
