@@ -5,7 +5,7 @@ let chapters=[],pathways=[],chart=null,selectedId=null,query="",chapterFilter="a
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=v=>String(v).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const matches=s=>{const c=chapters.find(x=>x.number===s.chapter);return(!query||norm([s.number,s.title,c.title].join(" ")).includes(norm(query)))&&(chapterFilter==="all"||String(s.chapter)===chapterFilter)};
-const url=s=>sourceBase+s.file+"#"+s.slug;
+const url=s=>sourceBase+s.file+"#L"+s.line;
 function renderDetail(item){
  if(item.type==="chapter"){detail.innerHTML='<span class="kicker">Chapter '+item.number+'</span><h3>'+esc(item.title.replace(/^Chapter \d+: /,""))+'</h3><p class="detail-range">Sections '+esc(item.range||"as listed in source")+'</p><p>This chapter contains '+item.sections.length+' indexed provisions in the repository contents.</p><div class="detail-actions"><a href="'+sourceBase+item.file+'">Open chapter source ↗</a></div>';return;}
  const ch=chapters.find(c=>c.number===item.chapter);
