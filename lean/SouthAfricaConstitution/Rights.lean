@@ -413,6 +413,10 @@ def section37ProtectedExtents : List NonDerogableExtent :=
   , .section35Subsection5UnfairTrialEvidenceExclusion
   ]
 
+
+theorem section37_has_twenty_protected_extents :
+    section37ProtectedExtents.length = 20 := by rfl
+
 /-! ## Sections 37(6)–(8): emergency detention safeguards -/
 
 /-- Procedural safeguards applicable to detention without trial resulting
