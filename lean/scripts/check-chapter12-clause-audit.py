@@ -31,7 +31,7 @@ def main() -> None:
     audit = read_tsv(AUDIT)
     indexed = [
         row for row in read_tsv(COVERAGE)
-        if row["record_type"] == "clause" and int(row["section"]) in (211, 212)
+        if row["record_type"] == "clause" and row["clause_path"] != "text" and int(row["section"]) in (211, 212)
     ]
     if len(indexed) != 7 or len(audit) != 7:
         fail(f"expected seven indexed and audited clauses; found {len(indexed)} and {len(audit)}")
