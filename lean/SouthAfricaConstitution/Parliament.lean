@@ -112,7 +112,10 @@ structure NationalLegislativeCompetence where
   councilParticipatesInConstitutionalAmendments : Prop
   councilParticipatesInProvincialFunctionalAreaLegislation : Prop
   councilConsidersOtherAssemblyLegislation : Prop
+  schedule5InterventionProposed : Prop
   schedule5InterventionGroundsSatisfied : Prop
+  schedule5InterventionNecessary : Prop
+  schedule5InterventionUsesSection76Procedure : Prop
 
 def NationalLegislativeCompetence.withinConstitution
     (c : NationalLegislativeCompetence) : Prop :=
@@ -121,7 +124,11 @@ def NationalLegislativeCompetence.withinConstitution
   c.assemblyMayLegislateWithinConstitutionalCompetence ∧
   c.councilParticipatesInConstitutionalAmendments ∧
   c.councilParticipatesInProvincialFunctionalAreaLegislation ∧
-  c.councilConsidersOtherAssemblyLegislation
+  c.councilConsidersOtherAssemblyLegislation ∧
+  (c.schedule5InterventionProposed →
+    c.schedule5InterventionGroundsSatisfied ∧
+    c.schedule5InterventionNecessary ∧
+    c.schedule5InterventionUsesSection76Procedure)
 
 /-- Section 44(2) allows national intervention in Schedule 5 matters only
 when at least one enumerated national-interest ground is established. -/
