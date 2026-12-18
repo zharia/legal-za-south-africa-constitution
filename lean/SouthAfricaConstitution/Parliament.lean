@@ -750,7 +750,12 @@ theorem premier_ncop_majority_requires_provincial_concerns_considered
     a.gautengConcernsOtherwiseReachedNCOP ∧
       a.westernCapeConcernsConsideredBeforeDecision ∧
       a.provincialConcernsMeaningfullyConsidered :=
-  ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2.1⟩
+  ⟨h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1⟩
+
+theorem premier_ncop_majority_explains_missing_gauteng_report
+    (a : PremierNCOPMajorityAssessment) (h : a.reasonable) :
+    a.gautengReportAbsenceNotAttributableToNCOP :=
+  h.2.2.1
 
 /-- The majority's standard permits a reasonable holistic process despite
 a missing Gauteng report and a late formal Western Cape mandate, provided
