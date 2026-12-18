@@ -717,12 +717,10 @@ def JuristicPersonEntitlement.withinSection8
     (e : JuristicPersonEntitlement) : Prop :=
   (e.natureOfRight ∧ e.natureOfJuristicPerson) → e.entitlementExtent
 
-/-- Section 8(2) does not make horizontal application automatic: both the
-nature of the right and the nature of the duty remain relevant predicates. -/
-theorem horizontal_application_requires_both_contextual_inputs
-    (a : HorizontalApplication)
-    (h : a.applicable) :
-    a.natureOfRightConsidered ∧ a.natureOfDutyConsidered :=
-  ⟨a.natureOfRightConsidered, a.natureOfDutyConsidered⟩
+/-- Explicit record of the two contextual considerations required
+by section 8(2); this is an input record, not a decision procedure. -/
+def HorizontalApplication.contextualConsiderations
+    (a : HorizontalApplication) : Prop :=
+  a.natureOfRightConsidered ∧ a.natureOfDutyConsidered
 
 end SouthAfricaConstitution.Rights
