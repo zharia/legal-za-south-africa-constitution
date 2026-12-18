@@ -366,10 +366,25 @@ structure EmergencyDeclaration where
   threatCategory : EmergencyThreat
   nationLifeThreatened : Prop
   necessaryToRestorePeaceAndOrder : Prop
+  effectiveProspectively : Prop
+  durationDays : Nat
 
+/-- Section 37(1)–(2): statutory authority, a qualifying national threat,
+necessity, prospective operation and the initial 21-day maximum are
+cumulative requirements. Extensions are modelled separately below. -/
 def EmergencyDeclaration.valid (e : EmergencyDeclaration) : Prop :=
   e.authorisedByActOfParliament ∧ e.nationLifeThreatened ∧
-  e.necessaryToRestorePeaceAndOrder
+  e.necessaryToRestorePeaceAndOrder ∧ e.effectiveProspectively ∧
+  0 < e.durationDays ∧ e.durationDays ≤ initialEmergencyMaximumDays
+
+theorem valid_emergency_declaration_is_prospective
+    (e : EmergencyDeclaration) (h : e.valid) :
+    e.effectiveProspectively := h.2.2.2.1
+
+theorem valid_initial_emergency_within_21_days
+    (e : EmergencyDeclaration) (h : e.valid) :
+    e.durationDays ≤ 21 := by
+  exact h.2.2.2.2.2
 
 /-- Extensions are limited to three months at a time. -/
 def maximumEmergencyExtensionMonths : Nat := 3
@@ -384,11 +399,19 @@ structure EmergencyExtension where
 
 def EmergencyExtension.valid (e : EmergencyExtension) : Prop :=
   e.publicDebateHeld ∧
+  0 < e.durationMonths ∧
   e.durationMonths ≤ maximumEmergencyExtensionMonths ∧
   if e.isFirstExtension then
     e.votesFor * 2 > e.totalMembers
   else
     e.votesFor * 100 ≥ e.totalMembers * 60
+
+theorem valid_emergency_extension_has_public_debate
+    (e : EmergencyExtension) (h : e.valid) : e.publicDebateHeld := h.1
+
+theorem valid_emergency_extension_at_most_three_months
+    (e : EmergencyExtension) (h : e.valid) :
+    e.durationMonths ≤ 3 := h.2.2.1
 
 /-- Section 37(3): the validity of each emergency measure is judicially reviewable. -/
 inductive ReviewableEmergencyMatter where
