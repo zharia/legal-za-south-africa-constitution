@@ -1,6 +1,6 @@
 # Clause-level source register generated from the pinned English Markdown snapshot.
 # Source baseline commit: e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49
-# IMPORTANT: Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 12 and Chapter 14 outcomes are joined from clause audits and remain HISTORICAL_SOURCE_ONLY; all other clauses are UNASSESSED. Module mapping alone is not proof of semantic coverage.
+# IMPORTANT: Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 7, Chapter 12 and Chapter 14 outcomes are joined from clause audits and remain HISTORICAL_SOURCE_ONLY; all other clauses are UNASSESSED. Module mapping alone is not proof of semantic coverage.
 # line_start/line_end are 1-based source-file lines. Clause paths are inferred from ordered-list indentation and require editorial validation.
 record_type	section	clause_path	source_file	line_start	line_end	lean_module	source_mapping_status	semantic_assessment	legal_currency_status	notes
 section	1		en/01.md	11	24	SouthAfricaConstitution.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; Republic of South Africa
