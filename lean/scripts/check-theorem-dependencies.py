@@ -219,6 +219,8 @@ def main() -> None:
         "section9_five_listed_ground_presumption_flows_into_claim",
         "section231_no_signature_undermining_existing_access_right",
         "section231_signature_requires_constitutional_and_international_consideration",
+        "mazibuko_water_policy_requires_progressive_realisation",
+        "mazibuko_reasonableness_review_does_not_substitute_preferred_policy",
     ):
         if anchor not in documentation:
             raise SystemExit(f"THEOREM_DEPENDENCIES.md missing dependency-map anchor: {anchor}")
