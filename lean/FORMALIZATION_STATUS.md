@@ -57,6 +57,7 @@
 - [x] Textual provisions, structural definitions and derived theorems are kept distinct in the model.
 - [x] No `sorry` or `admit` placeholders permitted by CI.
 - [ ] Publish a complete interpretation register for contested terms and open-textured standards.
+- [x] Encode the *Doctors for Life* two-part public-participation minimum in the National Assembly, NCOP and provincial legislature predicates, with CI-guarded theorem anchors. The case-law register remains INITIAL_REFERENCE_ONLY: full judgment, contextual reasonableness and later-treatment integration remain open.
 - [x] Expand the Constitutional Court authority register to eleven source-linked records. New entries include *Doctors for Life* (paras 115, 129, 138, 208–209) Fose's interim-Constitution remedial lineage with an explicit qualification, and the 2026 consolidated NHI public-participation judgment [2026] ZACC 44, with the unanimous BHF reasoning distinguished from the split NCOP majority/minority judgments. All eleven remain explicitly INITIAL_REFERENCE_ONLY, not fully integrated; the CI guard preserves the divided judgments and key pinpoints. Full doctrinal extraction, treatment of contrary authority and model integration remain open.
 - [ ] Audit all axioms and imported dependencies.
 - [x] Add initial negative consistency proofs for section 36: no section 36(1) justification follows without a law of general application or when an enumerated consideration is omitted.
