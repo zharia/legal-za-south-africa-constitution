@@ -23,8 +23,8 @@ def main() -> None:
             raise SystemExit("Invalid case-law register header")
         rows = list(reader)
 
-    if len(rows) != 8:
-        raise SystemExit(f"Expected eight initial authority records, found {len(rows)}")
+    if len(rows) != 10:
+        raise SystemExit(f"Expected ten initial authority records, found {len(rows)}")
     citations = set()
     for line, row in enumerate(rows, start=2):
         if any(not row[field].strip() for field in EXPECTED):
@@ -39,6 +39,13 @@ def main() -> None:
             raise SystemExit(f"Duplicate neutral citation: {row['neutral_citation']}")
         citations.add(row["neutral_citation"])
 
+    by_citation = {row["neutral_citation"]: row for row in rows}
+    doctors = by_citation.get("[2006] ZACC 11")
+    if doctors is None or "129" not in doctors["pinpoint_paragraphs"]:
+        raise SystemExit("Doctors for Life must retain the two-component participation-duty pinpoint")
+    recent = by_citation.get("[2026] ZACC 44")
+    if recent is None or "Majiedt J" not in recent["pinpoint_paragraphs"] or "Kollapen J" not in recent["pinpoint_paragraphs"]:
+        raise SystemExit("The 2026 consolidated public-participation authority must preserve both judgments")
     print(f"Validated {len(rows)} initial Constitutional Court authority records; none is marked fully integrated.")
 
 
