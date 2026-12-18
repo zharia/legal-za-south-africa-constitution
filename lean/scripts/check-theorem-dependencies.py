@@ -130,6 +130,11 @@ CHAIN_ANCHORS = {
         "doctors_for_life_ncop_requires_meaningful_opportunity",
         "bhf_information_sufficiency_is_subject_matter_specific",
         "bhf_participation_information_is_not_substantive_rationality_review",
+        "premier_ncop_majority_requires_holistic_reasonableness",
+        "premier_ncop_majority_requires_provincial_concerns_considered",
+        "premier_ncop_majority_allows_holistic_assessment_despite_formal_defects",
+        "premier_ncop_minority_identifies_three_cumulative_defects",
+        "premier_ncop_minority_scales_procedural_care_to_impact",
     ],
     "SouthAfricaConstitution/Provinces.lean": [
         "doctors_for_life_provincial_legislature_requires_meaningful_opportunity",
@@ -226,6 +231,9 @@ def main() -> None:
         "section231_signature_requires_constitutional_and_international_consideration",
         "mazibuko_water_policy_requires_progressive_realisation",
         "mazibuko_reasonableness_review_does_not_substitute_preferred_policy",
+        "premier_ncop_majority_requires_holistic_reasonableness",
+        "premier_ncop_majority_allows_holistic_assessment_despite_formal_defects",
+        "premier_ncop_minority_identifies_three_cumulative_defects",
     ):
         if anchor not in documentation:
             raise SystemExit(f"THEOREM_DEPENDENCIES.md missing dependency-map anchor: {anchor}")
