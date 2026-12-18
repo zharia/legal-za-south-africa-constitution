@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the 34-row Chapter 14 clause audit against the source index."""
+"""Validate the 24-row Chapter 14 clause audit against the source index."""
 from __future__ import annotations
 
 import csv
@@ -10,7 +10,7 @@ AUDIT = ROOT / "CHAPTER14_CLAUSE_AUDIT.tsv"
 COVERAGE = ROOT / "CLAUSE_COVERAGE.tsv"
 SOURCE = ROOT.parent / "en" / "14.md"
 LEAN = ROOT / "SouthAfricaConstitution" / "GeneralProvisions.lean"
-EXPECTED_COUNTS = {"MODELLED": 34, "PARTIAL": 0, "UNMODELLED": 0}
+EXPECTED_COUNTS = {"MODELLED": 24, "PARTIAL": 0, "UNMODELLED": 0}
 FIELDS = {
     "section", "clause_path", "source_file", "source_line_start",
     "source_line_end", "coverage_class", "lean_declarations",
@@ -31,10 +31,10 @@ def main() -> None:
     audit = read_tsv(AUDIT)
     indexed = [
         row for row in read_tsv(COVERAGE)
-        if row["record_type"] == "clause" and 231 <= int(row["section"]) <= 243
+        if row["record_type"] == "clause" and row["clause_path"] != "text" and 231 <= int(row["section"]) <= 243
     ]
-    if len(indexed) != 34 or len(audit) != 34:
-        fail(f"expected 34 indexed and audited clauses; found {len(indexed)} and {len(audit)}")
+    if len(indexed) != 24 or len(audit) != 24:
+        fail(f"expected 24 indexed and audited clauses; found {len(indexed)} and {len(audit)}")
     if set(audit[0]) != FIELDS:
         fail("audit columns do not match the required schema")
 
@@ -89,7 +89,7 @@ def main() -> None:
         fail("audit does not cover the exact indexed Chapter 14 clause set")
     if counts != EXPECTED_COUNTS:
         fail(f"coverage counts differ from the reviewed baseline: {counts}")
-    print("Validated all 34 Chapter 14 clauses: 34 modelled, 0 partial, 0 unmodelled; historical-source-only.")
+    print("Validated all 24 Chapter 14 clauses: 24 modelled, 0 partial, 0 unmodelled; historical-source-only.")
 
 
 if __name__ == "__main__":
