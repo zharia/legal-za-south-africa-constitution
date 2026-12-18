@@ -79,6 +79,22 @@ The model records the 3:2 rectangle, the one-fifth green Y-band, one-fifteenth e
 
 The model separates the right to use a language of choice from the right to participate in the cultural life of one's choice; each retains the express consistency-with-the-Bill-of-Rights qualification.
 
+### Section 26: housing programme — *Grootboom*
+
+- `GrootboomHousingProgramme.compliant`
+  - `grootboom_reasonable_housing_programme_must_include_crisis_relief`
+  - `grootboom_housing_programme_covers_all_time_horizons`
+
+This is a bounded extraction of *Grootboom* paragraphs 42–44 and 52 and order paragraph 99: comprehensive and coordinated measures, reasonable design and implementation, balanced time horizons and relief for people in desperate need. It does not determine case-specific reasonableness or available resources.
+
+### Section 27: health programme — *Treatment Action Campaign (No 2)*
+
+- `TACMotherToChildTransmissionProgramme.compliant`
+  - `tac_mother_to_child_programme_must_allow_medically_indicated_treatment`
+  - `tac_programme_includes_counselling_testing_and_training`
+
+This is limited to the mother-to-child HIV transmission programme in order paragraph 135: counselling, testing, risk-reduction advice, medically indicated treatment, clinical judgement and counsellor training. It is not a general clinical protocol or complete section 27 doctrine.
+
 ### Section 36: limitation assessment
 
 - section36Factors
