@@ -955,13 +955,21 @@ structure Schedule6AnnexureA where
   candidatesOrderedByPartyPreference : Prop
   candidateListLengthDoesNotExceedAssemblySeats : Prop
   regionalAndNationalSeatAllocationFormulaApplied : Prop
+  regionalSeatNumbersUseScientificVoterDataAndPublicRepresentations : Prop
+  nationalAndAmendedVoteQuotaFormulasApplied : Prop
   electionCommissionDesignatesRepresentativesWithinTwoDays : Prop
   duplicateCandidateDesignationResolvedByPartyWithinTwoDays : Prop
   commissionPublishesFinalRepresentativeLists : Prop
   listsSupplementedAtMostOnceWithinFirst12Months : Prop
+  supplementationOnlyAtEndOfList : Prop
   vacanciesFilledByNextQualifiedAvailableCandidateOnOriginalList : Prop
+  vacancyNominationSubmittedToSpeakerInWriting : Prop
   partyMembershipCessationCausesLossOfMembershipSubjectToEnablingAct : Prop
+  partyDissolutionOrCessationSeatsReallocatedToRemainingParties : Prop
+  permanentNCOPDelegateAppointmentCausesLegislatureMembershipLoss : Prop
   existingPartyMayChangeName : Prop
+  items24And26Deleted : Prop
+  commissionAndNewConstitutionDefinitionsUpdated : Prop
   provincialLegislatureSeatsDeterminedUnderSection105 : Prop
 
 def Schedule6AnnexureA.valid (a : Schedule6AnnexureA) : Prop :=
@@ -971,14 +979,48 @@ def Schedule6AnnexureA.valid (a : Schedule6AnnexureA) : Prop :=
   a.candidatesOrderedByPartyPreference ∧
   a.candidateListLengthDoesNotExceedAssemblySeats ∧
   a.regionalAndNationalSeatAllocationFormulaApplied ∧
+  a.regionalSeatNumbersUseScientificVoterDataAndPublicRepresentations ∧
+  a.nationalAndAmendedVoteQuotaFormulasApplied ∧
   a.electionCommissionDesignatesRepresentativesWithinTwoDays ∧
   a.duplicateCandidateDesignationResolvedByPartyWithinTwoDays ∧
   a.commissionPublishesFinalRepresentativeLists ∧
   a.listsSupplementedAtMostOnceWithinFirst12Months ∧
+  a.supplementationOnlyAtEndOfList ∧
   a.vacanciesFilledByNextQualifiedAvailableCandidateOnOriginalList ∧
+  a.vacancyNominationSubmittedToSpeakerInWriting ∧
   a.partyMembershipCessationCausesLossOfMembershipSubjectToEnablingAct ∧
+  a.partyDissolutionOrCessationSeatsReallocatedToRemainingParties ∧
+  a.permanentNCOPDelegateAppointmentCausesLegislatureMembershipLoss ∧
   a.existingPartyMayChangeName ∧
+  a.items24And26Deleted ∧ a.commissionAndNewConstitutionDefinitionsUpdated ∧
   a.provincialLegislatureSeatsDeterminedUnderSection105
+
+/-- Annexure A items 5–6: the national quota and amended quota are
+calculated from national votes and seats using the prescribed denominators. -/
+def schedule6NationalVoteQuota (totalVotes assemblySeats : Nat) : Nat :=
+  totalVotes / (assemblySeats + 1) + 1
+
+def schedule6AmendedVoteQuota
+    (totalVotes partyVotes assemblySeats partySeatsAllocated : Nat) : Nat :=
+  (totalVotes - partyVotes) / (assemblySeats + 1 - partySeatsAllocated)
+
+structure Schedule6AnnexureAQuota where
+  totalVotes : Nat
+  assemblySeats : Nat
+  partyVotes : Nat
+  partySeatsAllocated : Nat
+  nationalQuota : Nat
+  amendedQuota : Nat
+
+def Schedule6AnnexureAQuota.valid
+    (q : Schedule6AnnexureAQuota) : Prop :=
+  q.partyVotes ≤ q.totalVotes ∧
+  q.partySeatsAllocated ≤ q.assemblySeats ∧
+  q.nationalQuota =
+    schedule6NationalVoteQuota q.totalVotes q.assemblySeats ∧
+  q.amendedQuota =
+    schedule6AmendedVoteQuota q.totalVotes q.partyVotes
+      q.assemblySeats q.partySeatsAllocated
 
 /-- Annexures B and C portfolio allocation: the quota is the number of
 seats held by participating parties divided by the number of portfolios plus
