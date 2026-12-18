@@ -70,3 +70,31 @@ Chapter 2 file already refers to section 36 in sections 7(3) and 8(3)(b).
 The Lean model uses the constitutional section number 36 and preserves the
 source corpus unchanged. This is a source-corpus numbering error, not a
 substantive amendment.
+
+
+## Additional discrepancy: official 2026 consolidated publication
+
+The Department of Justice's 2026 thirtieth-anniversary consolidated PDF
+continues to list only the First through Seventeenth Amendment Acts and
+reproduces the former eleven-language section 6(1) and former separate
+"sign language" wording in section 6(5). It therefore does not incorporate
+the Eighteenth Amendment, notwithstanding the separately published
+commencement notice and erratum. This is a material source-version conflict:
+the PDF must not be treated as the current consolidated text for section 6.
+
+- 2026 commemorative consolidated PDF:
+  https://justice.gov.za/constitution/docs/30y-2026/SAConstitution-30yearsAnniversary-Eng-2026.pdf
+- Proclamation Notice 321, Gazette 54901, 26 June 2026:
+  https://www.gov.za/documents/notices/constitution-eighteenth-amendment-act-commencement-act-26-jun-2026
+- Erratum Notice 324, Gazette 54933, 2 July 2026:
+  https://www.justice.gov.za/legislation/notices/notice_list.html
+- Department of Justice Acts index (lists the Eighteenth Amendment as commencing 26 March 2026):
+  https://www.justice.gov.za/legislation/acts/acts_full.html
+
+## Amendment inventory
+
+The Department of Justice amendment index lists the First through Eighteenth
+Amendment Acts. The Nineteenth Amendment appears as a Bill, not an enacted
+Amendment Act, in the Justice constitutional amendments page. The enacted
+amendment inventory is tracked in `AMENDMENT_REGISTER.md`; individual
+commencement dates and textual effects still require instrument-level review.
