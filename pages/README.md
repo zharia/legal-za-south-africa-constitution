@@ -22,7 +22,7 @@ The `jekyll-sitemap` plugin generates `sitemap.xml`. The root `robots.txt` permi
 
 ## Design, performance and accessibility
 
-Responsive editorial layout with page-specific hero photography, prominent locally rendered South African flag, semantic HTML, active-page navigation, keyboard skip link, visible focus indicators, Escape/outside-click mobile menu dismissal, reduced-motion handling and progressive enhancement. Reveal effects never hide content when JavaScript is unavailable. Content images use lazy loading and asynchronous decoding; the landing-page flag is eagerly loaded. A branded, no-index 404 page provides recovery paths. Core content remains available without JavaScript.
+Responsive editorial layout with page-specific hero photography, prominent locally rendered South African flag, semantic HTML, keyboard skip link, visible focus indicators and a searchable constitutional mega-menu. The menu indexes every chapter and section from the same JSON source as the explorer, supports direct chapter/section deep links, Escape dismissal, focus return and responsive desktop/mobile layouts. Reduced-motion handling and progressive enhancement are retained. Reveal effects never hide content when JavaScript is unavailable. Content images use lazy loading and asynchronous decoding; the landing-page flag is eagerly loaded. A branded, no-index 404 page provides recovery paths. Core content remains available without JavaScript.
 
 
 ## Interactive constitutional explorer
