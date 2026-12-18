@@ -11,6 +11,27 @@ those conditions.
 
 namespace SouthAfricaConstitution.Rights.Detailed
 
+/-- Section 12(1): the five expressly enumerated freedom-and-security
+protections. The list describes alternative protected interests, not five
+conditions that a claimant must experience together. -/
+inductive FreedomSecurityProtection where
+  | noArbitraryOrUnjustifiedDeprivationOfFreedom
+  | noDetentionWithoutTrial
+  | freedomFromPublicOrPrivateViolence
+  | noTorture
+  | noCruelInhumanOrDegradingTreatmentOrPunishment
+  deriving DecidableEq, Repr
+
+def section12FreedomSecurityProtections : List FreedomSecurityProtection :=
+  [ .noArbitraryOrUnjustifiedDeprivationOfFreedom
+  , .noDetentionWithoutTrial
+  , .freedomFromPublicOrPrivateViolence
+  , .noTorture
+  , .noCruelInhumanOrDegradingTreatmentOrPunishment ]
+
+theorem section12_has_five_freedom_security_protections :
+    section12FreedomSecurityProtections.length = 5 := by rfl
+
 /-- Section 12(2): bodily and psychological integrity. -/
 inductive BodilyIntegrityGuarantee where
   | reproductiveDecision
@@ -22,6 +43,9 @@ def section12IntegrityGuarantees : List BodilyIntegrityGuarantee :=
   [ .reproductiveDecision, .securityAndControlOverBody
   , .noExperimentWithoutInformedConsent ]
 
+theorem section12_has_three_integrity_guarantees :
+    section12IntegrityGuarantees.length = 3 := by rfl
+
 /-- Section 13 keeps slavery, servitude and forced labour distinct. -/
 inductive Section13Prohibition where
   | slavery
@@ -32,31 +56,60 @@ inductive Section13Prohibition where
 def section13Prohibitions : List Section13Prohibition :=
   [ .slavery, .servitude, .forcedLabour ]
 
-/-- Section 17: the manner and four forms of protected assembly activity. -/
+structure Section13ProhibitionClaim where
+  prohibition : Section13Prohibition
+  personIsSubjectedToProhibitedCondition : Prop
+
+def Section13ProhibitionClaim.violation
+    (c : Section13ProhibitionClaim) : Prop :=
+  c.personIsSubjectedToProhibitedCondition
+
+/-- Section 17 protects each listed form of peaceful and unarmed activity
+independently; a person need not engage in all four forms at once. -/
+inductive AssemblyActivity where
+  | assemble
+  | demonstrate
+  | picket
+  | presentPetitions
+  deriving DecidableEq, Repr
+
+def section17Activities : List AssemblyActivity :=
+  [ .assemble, .demonstrate, .picket, .presentPetitions ]
+
+theorem section17_has_four_protected_activities :
+    section17Activities.length = 4 := by rfl
+
 structure AssemblyRight where
   peaceful : Prop
   unarmed : Prop
-  assemble : Prop
-  demonstrate : Prop
-  picket : Prop
-  presentPetitions : Prop
+  activity : AssemblyActivity
 
 def AssemblyRight.withinSection17 (r : AssemblyRight) : Prop :=
-  r.peaceful ∧ r.unarmed ∧ r.assemble ∧ r.demonstrate ∧
-  r.picket ∧ r.presentPetitions
+  r.peaceful ∧ r.unarmed
 
-/-- Section 19(1): citizen political choice and its express examples. -/
+/-- Section 19(1): the citizen's political-choice right and its
+independently protected examples. The examples are alternatives, not
+cumulative preconditions for exercising the right. -/
+inductive PoliticalChoiceActivity where
+  | formPoliticalParty
+  | participateOrRecruitForParty
+  | campaignForPartyOrCause
+  deriving DecidableEq, Repr
+
+def section19PoliticalChoiceActivities : List PoliticalChoiceActivity :=
+  [ .formPoliticalParty, .participateOrRecruitForParty
+  , .campaignForPartyOrCause ]
+
+theorem section19_has_three_listed_political_choice_activities :
+    section19PoliticalChoiceActivities.length = 3 := by rfl
+
 structure CitizenPoliticalChoice where
   citizen : Prop
   freeToMakePoliticalChoices : Prop
-  formPoliticalParty : Prop
-  participateOrRecruitForParty : Prop
-  campaignForPartyOrCause : Prop
+  activity : PoliticalChoiceActivity
 
 def CitizenPoliticalChoice.guaranteed (r : CitizenPoliticalChoice) : Prop :=
-  r.citizen ∧ r.freeToMakePoliticalChoices ∧
-  r.formPoliticalParty ∧ r.participateOrRecruitForParty ∧
-  r.campaignForPartyOrCause
+  r.citizen ∧ r.freeToMakePoliticalChoices
 
 structure ElectoralRight where
   citizen : Prop
