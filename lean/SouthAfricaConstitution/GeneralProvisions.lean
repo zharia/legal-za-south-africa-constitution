@@ -107,13 +107,15 @@ def CustomaryInternationalLawRule.applies
 /-- Section 233: courts prefer a reasonable interpretation consistent with
 international law over an inconsistent alternative. -/
 structure InternationalLawInterpretation where
+  interpretingLegislation : Prop
   reasonableConsistentInterpretationAvailable : Prop
   alternativeInterpretationInconsistentWithInternationalLaw : Prop
   courtPrefersConsistentInterpretation : Prop
 
 def InternationalLawInterpretation.compliant
     (i : InternationalLawInterpretation) : Prop :=
-  (i.reasonableConsistentInterpretationAvailable ∧
+  (i.interpretingLegislation ∧
+    i.reasonableConsistentInterpretationAvailable ∧
     i.alternativeInterpretationInconsistentWithInternationalLaw) →
     i.courtPrefersConsistentInterpretation
 
@@ -170,6 +172,7 @@ def ExecutiveAgencyOrDelegation.authorised
 /-- Section 239's organ-of-state definition excludes courts and judicial
 officers from the residual public-power limb. -/
 structure OrganOfStateClassification where
+  contextIndicatesOtherwise : Prop
   isDepartmentOrAdministrationInAnySphere : Prop
   isOtherFunctionaryOrInstitution : Prop
   exercisesConstitutionalOrProvincialConstitutionalFunction : Prop
@@ -178,7 +181,8 @@ structure OrganOfStateClassification where
 
 def OrganOfStateClassification.isOrganOfState
     (o : OrganOfStateClassification) : Prop :=
-  o.isDepartmentOrAdministrationInAnySphere ∨
+  ¬ o.contextIndicatesOtherwise ∧
+  (o.isDepartmentOrAdministrationInAnySphere ∨
   (o.isOtherFunctionaryOrInstitution ∧
     (o.exercisesConstitutionalOrProvincialConstitutionalFunction ∨
      o.exercisesPublicPowerOrFunctionUnderLegislation) ∧
@@ -223,6 +227,8 @@ theorem section243_five_commencement_covers_ten_financial_sections :
 
 structure ConstitutionalCommencement where
   presidentialProclamation : Prop
+  commencementAsSoonAsPossible : Prop
+  contextIndicatesOtherwise : Prop
   commencementNoLaterThanFirstJuly1997 : Prop
   presidentMaySetDifferentEarlierDatesForDifferentProvisions : Prop
   provisionSpecificCommencementDatesPermitted : Prop
@@ -235,10 +241,12 @@ structure ConstitutionalCommencement where
 def ConstitutionalCommencement.compliant
     (c : ConstitutionalCommencement) : Prop :=
   c.presidentialProclamation ∧
+  c.commencementAsSoonAsPossible ∧
   c.commencementNoLaterThanFirstJuly1997 ∧
   c.presidentMaySetDifferentEarlierDatesForDifferentProvisions ∧
   c.provisionSpecificCommencementDatesPermitted ∧
-  c.provisionReferencesUseThatProvisionCommencementDate ∧
+  (¬ c.contextIndicatesOtherwise →
+    c.provisionReferencesUseThatProvisionCommencementDate) ∧
   c.corresponding1993ProvisionRepealedOnSameDate ∧
   c.financialSectionsCommencedFirstJanuary1998 ∧
   c.financialLegislationMayBeEnactedBeforeCommencement ∧
@@ -267,6 +275,7 @@ theorem charter_validity_requires_enactment_and_consistency_only
 /-- Section 239: national and provincial legislation each include their
 respective subordinate legislation and qualifying pre-commencement law. -/
 structure LegislationClassification where
+  contextIndicatesOtherwise : Prop
   subordinateLegislationMadeUnderParliamentaryAct : Prop
   preCommencementLawAdministeredByNationalGovernment : Prop
   subordinateLegislationMadeUnderProvincialAct : Prop
@@ -274,12 +283,14 @@ structure LegislationClassification where
 
 def LegislationClassification.nationalLegislation
     (l : LegislationClassification) : Prop :=
-  l.subordinateLegislationMadeUnderParliamentaryAct ∨
-  l.preCommencementLawAdministeredByNationalGovernment
+  ¬ l.contextIndicatesOtherwise ∧
+    (l.subordinateLegislationMadeUnderParliamentaryAct ∨
+     l.preCommencementLawAdministeredByNationalGovernment)
 
 def LegislationClassification.provincialLegislation
     (l : LegislationClassification) : Prop :=
-  l.subordinateLegislationMadeUnderProvincialAct ∨
-  l.preCommencementLawAdministeredByProvincialGovernment
+  ¬ l.contextIndicatesOtherwise ∧
+    (l.subordinateLegislationMadeUnderProvincialAct ∨
+     l.preCommencementLawAdministeredByProvincialGovernment)
 
 end SouthAfricaConstitution.GeneralProvisions
