@@ -46,7 +46,7 @@
 - [x] Sections 25–29: property, housing, health/food/water/social security, children and education.
 - [x] Sections 30–35: language/culture, community rights, information, administrative action, access to courts and criminal-process/fair-trial guarantees.
 - [x] Section 36 limitation gates and five factors represented as factors to be considered, not independent merits hurdles.
-- [x] Section 37 emergency declaration, extension thresholds, derogation constraints, exact non-derogable extents and detention safeguards.
+- [x] Section 37 emergency declaration, prospective operation, initial 21-day duration, extension thresholds/public debate/duration, derogation constraints, exact non-derogable extents and detention safeguards.
 - [x] Section 38 standing categories and remedial forms.
 - [x] Section 39(1)–(3): mandatory founding-value and international-law considerations, permissive foreign-law consideration, interpretive duties in legislation/common-law/customary-law development, and preservation of additional consistent rights.
 - [ ] Complete clause-by-clause source audit for every right, qualification and cross-reference.
