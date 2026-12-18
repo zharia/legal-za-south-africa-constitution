@@ -6,6 +6,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = {
+    "SouthAfricaConstitution/GeneralProvisions.lean": [
+        "section231_no_signature_undermining_existing_access_right",
+        "section231_signature_requires_constitutional_and_international_consideration",
+    ],
     "SouthAfricaConstitution/Rights.lean": ["import Lean"],
     "SouthAfricaConstitution/Rights/Detailed.lean": ["import SouthAfricaConstitution.Rights"],
     "SouthAfricaConstitution/Government.lean": ["import Lean"],
@@ -209,6 +213,8 @@ def main() -> None:
         "section9_three_state_prohibition_source",
         "section9_no_prohibition_without_discrimination",
         "section9_five_listed_ground_presumption_flows_into_claim",
+        "section231_no_signature_undermining_existing_access_right",
+        "section231_signature_requires_constitutional_and_international_consideration",
     ):
         if anchor not in documentation:
             raise SystemExit(f"THEOREM_DEPENDENCIES.md missing dependency-map anchor: {anchor}")
