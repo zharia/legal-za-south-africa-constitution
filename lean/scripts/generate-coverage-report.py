@@ -15,6 +15,7 @@ CHAPTER14_REVIEWS = ROOT / "CHAPTER14_REVIEW_LOG.tsv"
 CHAPTER1_AUDIT = ROOT / "CHAPTER1_CLAUSE_AUDIT.tsv"
 CHAPTER2_AUDIT = ROOT / "CHAPTER2_CLAUSE_AUDIT.tsv"
 CHAPTER3_AUDIT = ROOT / "CHAPTER3_CLAUSE_AUDIT.tsv"
+CHAPTER4_AUDIT = ROOT / "CHAPTER4_CLAUSE_AUDIT.tsv"
 CHAPTER12_AUDIT = ROOT / "CHAPTER12_CLAUSE_AUDIT.tsv"
 CHAPTER14_AUDIT = ROOT / "CHAPTER14_CLAUSE_AUDIT.tsv"
 OUTPUT = ROOT / "COVERAGE_REPORT.md"
@@ -36,6 +37,7 @@ def render() -> str:
     chapter1_audit = read_tsv(CHAPTER1_AUDIT)
     chapter2_audit = read_tsv(CHAPTER2_AUDIT)
     chapter3_audit = read_tsv(CHAPTER3_AUDIT)
+    chapter4_audit = read_tsv(CHAPTER4_AUDIT)
     chapter12_audit = read_tsv(CHAPTER12_AUDIT)
     chapter14_audit = read_tsv(CHAPTER14_AUDIT)
     if len(chapter1_audit) != 27:
@@ -53,6 +55,11 @@ def render() -> str:
     chapter3_classes = Counter(r["coverage_class"] for r in chapter3_audit)
     if chapter3_classes != Counter({"PARTIAL": 22}):
         raise SystemExit(f"Unexpected Chapter 3 clause audit classification: {chapter3_classes}")
+    if len(chapter4_audit) != 333:
+        raise SystemExit(f"Expected 333 Chapter 4 clause audit rows, found {len(chapter4_audit)}")
+    chapter4_classes = Counter(r["coverage_class"] for r in chapter4_audit)
+    if chapter4_classes != Counter({"PARTIAL": 333}):
+        raise SystemExit(f"Unexpected Chapter 4 clause audit classification: {chapter4_classes}")
     if len(chapter12_audit) != 7:
         raise SystemExit(f"Expected seven Chapter 12 clause audit rows, found {len(chapter12_audit)}")
     chapter12_classes = Counter(r["coverage_class"] for r in chapter12_audit)
@@ -172,7 +179,7 @@ def render() -> str:
         f"| Partially modelled | {chapter14_classes['PARTIAL']} |",
         f"| Unmodelled | {chapter14_classes['UNMODELLED']} |",
         "",
-        "The generated source register incorporates all five clause audits. The 27 Chapter 1, 250 Chapter 2, 22 Chapter 3 and seven Chapter 12 PARTIAL records and 34 Chapter 14 MODELLED records remain historical-source-only and do not establish current law.",
+        "The generated source register incorporates all five clause audits. The 27 Chapter 1, 250 Chapter 2, 22 Chapter 3, 333 Chapter 4 and seven Chapter 12 PARTIAL records and 34 Chapter 14 MODELLED records remain historical-source-only and do not establish current law.",
         "",
         "## Interpretation",
         "",
