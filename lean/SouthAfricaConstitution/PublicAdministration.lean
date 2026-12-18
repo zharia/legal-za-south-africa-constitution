@@ -139,6 +139,7 @@ structure PublicServiceCommissionSafeguards where
   noInterferenceWithCommission : Prop
   accountableToNationalAssembly : Prop
   reportsAtLeastAnnuallyToNationalAssembly : Prop
+  annualReportsToProvincialLegislatureForProvincialActivities : Prop
 
 def PublicServiceCommissionSafeguards.valid
     (c : PublicServiceCommissionSafeguards) : Prop :=
@@ -147,7 +148,8 @@ def PublicServiceCommissionSafeguards.valid
   c.servesEffectiveEfficientAdministrationAndProfessionalEthics ∧
   c.regulatedByNationalLegislation ∧ c.stateAssistsAndProtectsCommission ∧
   c.noInterferenceWithCommission ∧ c.accountableToNationalAssembly ∧
-  c.reportsAtLeastAnnuallyToNationalAssembly
+  c.reportsAtLeastAnnuallyToNationalAssembly ∧
+  c.annualReportsToProvincialLegislatureForProvincialActivities
 
 /-- Section 196(4): the Commission's constitutional functions, including
 directions, reports, grievance remedies and personnel-practice advice. -/
@@ -185,13 +187,15 @@ structure PublicServiceCommissionComposition where
   totalCommissioners : Nat
   nationalAssemblyApprovesFive : Prop
   eachProvincialPremierNominatesOne : Prop
+  allCommissionersAppointedByPresident : Prop
 
 def PublicServiceCommissionComposition.valid
     (c : PublicServiceCommissionComposition) : Prop :=
   c.nationalCommissioners = 5 ∧ c.provincialCommissioners = 9 ∧
   c.totalCommissioners = 14 ∧
   c.totalCommissioners = c.nationalCommissioners + c.provincialCommissioners ∧
-  c.nationalAssemblyApprovesFive ∧ c.eachProvincialPremierNominatesOne
+  c.nationalAssemblyApprovesFive ∧ c.eachProvincialPremierNominatesOne ∧
+  c.allCommissionersAppointedByPresident
 
 /-- Section 196(8)–(10): proportional committee recommendation, majority
 approval and statutory appointment procedure. -/
@@ -220,13 +224,18 @@ structure PublicServiceCommissionerTenure where
   southAfricanCitizen : Prop
   fitAndProper : Prop
   knowledgeOrExperienceInAdministrationManagementOrPublicServices : Prop
-  yearsInOffice : Nat
+  termYears : Nat
+  termsServed : Nat
   additionalTermOnlyOnce : Prop
+  appointedByPresident : Prop
   nominatedByPremier : Prop
+  removalProposed : Prop
   misconductIncapacityOrIncompetenceFoundByCommittee : Prop
   committeeBelongsToNationalOrRelevantProvincialLegislature : Prop
+  removalResolutionAdopted : Prop
   removalResolutionVotes : Nat
   totalRelevantLegislatureMembers : Nat
+  premierProvidesWrittenRemovalNotification : Prop
   presidentRemovesAfterResolutionOrPremierNotice : Prop
   mayExerciseCommissionPowersInProvince : Prop
 
@@ -234,10 +243,14 @@ def PublicServiceCommissionerTenure.valid
     (c : PublicServiceCommissionerTenure) : Prop :=
   c.southAfricanCitizen ∧ c.fitAndProper ∧
   c.knowledgeOrExperienceInAdministrationManagementOrPublicServices ∧
-  c.yearsInOffice = 5 ∧ c.additionalTermOnlyOnce ∧
-  (c.misconductIncapacityOrIncompetenceFoundByCommittee →
+  c.termYears = 5 ∧ 1 ≤ c.termsServed ∧ c.termsServed ≤ 2 ∧
+  c.additionalTermOnlyOnce ∧ c.appointedByPresident ∧
+  (c.removalProposed →
+    c.misconductIncapacityOrIncompetenceFoundByCommittee ∧
     c.committeeBelongsToNationalOrRelevantProvincialLegislature ∧
+    c.removalResolutionAdopted ∧
     c.removalResolutionVotes * 2 > c.totalRelevantLegislatureMembers ∧
+    (¬ c.nominatedByPremier ∨ c.premierProvidesWrittenRemovalNotification) ∧
     c.presidentRemovesAfterResolutionOrPremierNotice)
 
 /-- Section 197(3)–(4): political viewpoint is not a lawful basis for
