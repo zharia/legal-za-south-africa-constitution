@@ -1,5 +1,7 @@
 # Formalisation status and audit checklist
 
+- [x] Refine section 9(3)–(4) discrimination prohibitions: require both an actual discrimination event and unfairness; make the actor determine whether the constitutional prohibition is section 9(3) (State) or section 9(4) (any person); prove neither limb alone establishes a prohibition. Section 9(5)'s listed-ground fairness presumption remains a distinct typed assessment.
+
 - [x] Formalise bounded section 8 horizontal application: section 8(2) limits private duties to the identified extent of applicability; section 8(3)(b) rejects common-law limitation without section 36 compliance; section 8(4) requires compatibility with both the nature of the right and the juristic person. Negative theorems guard each constraint. Applicability and compatibility remain contextual legal conclusions.
 
 - [x] Model section 38 appropriate relief as case-specific and necessary to protect and enforce the Constitution, with negative proof that a remedy cannot satisfy the model where that necessity is absent. Fose is expressly qualified as remedial lineage from the interim Constitution, not direct interpretation of the 1996 text.
