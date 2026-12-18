@@ -22,7 +22,7 @@ HEADER = [
 COMMENTS = (
     "# Clause-level source register generated from the pinned English Markdown snapshot.\n"
     "# Source baseline commit: e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49\n"
-    "# IMPORTANT: every semantic_assessment is UNASSESSED. Module mapping is navigational only and is not proof of semantic coverage.\n"
+    "# IMPORTANT: Chapter 14 outcomes are joined from the clause audit and remain HISTORICAL_SOURCE_ONLY; all other clauses are UNASSESSED. Module mapping alone is not proof of semantic coverage.\n"
     "# line_start/line_end are 1-based source-file lines. Clause paths are inferred from ordered-list indentation and require editorial validation.\n"
 )
 
@@ -168,6 +168,19 @@ def main() -> None:
             else:
                 flush_plain()
         flush_plain()
+
+    audited_spans: set[tuple[int, str, int, int]] = set()
+    for row in rows:
+        if row[0] != "clause":
+            continue
+        key = (int(row[1]), str(row[3]), int(row[4]), int(row[5]))
+        audit = audit_by_span.get(key)
+        if audit is not None:
+            row[8] = audit["coverage_class"]
+            row[9] = audit["legal_currency_status"]
+            audited_spans.add(key)
+    if audited_spans != set(audit_by_span):
+        raise SystemExit("Chapter 14 clause audit does not match generated source spans")
 
     body = "\n".join("\t".join(str(value if value is not None else "") for value in row) for row in rows)
     generated = COMMENTS + "\t".join(HEADER) + "\n" + body + "\n"
