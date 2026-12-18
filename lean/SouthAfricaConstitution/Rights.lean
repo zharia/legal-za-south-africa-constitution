@@ -190,6 +190,55 @@ theorem section7_applicable_duty_uses_its_own_criterion
     r.content.dischargeCriterion r.duty :=
   hValid hApplicable hEvidence
 
+
+/-! ## Glenister: section 7(2) anti-corruption protection duty -/
+
+/--
+A bounded representation of the Constitutional Court majority's holding in
+Glenister (2011) ZACC 6, paras 189–196. The Constitution requires an effective
+anti-corruption mechanism with adequate independence. The institutional form
+remains a matter for the State, provided the chosen measures are reasonable
+and secure the required independence.
+-/
+structure GlenisterAntiCorruptionMechanism where
+  mechanismEstablished : Prop
+  structurallyAutonomous : Prop
+  operationallyAutonomous : Prop
+  protectedFromUnduePoliticalInterference : Prop
+  measuresReasonableAndEffective : Prop
+  internationalLawConsideredInInterpretingDuty : Prop
+
+def GlenisterAntiCorruptionMechanism.constitutionallyAdequate
+    (m : GlenisterAntiCorruptionMechanism) : Prop :=
+  m.mechanismEstablished ∧
+  m.structurallyAutonomous ∧
+  m.operationallyAutonomous ∧
+  m.protectedFromUnduePoliticalInterference ∧
+  m.measuresReasonableAndEffective ∧
+  m.internationalLawConsideredInInterpretingDuty
+
+theorem glenister_no_adequate_mechanism_without_establishment
+    (m : GlenisterAntiCorruptionMechanism)
+    (hNotEstablished : ¬ m.mechanismEstablished) :
+    ¬ m.constitutionallyAdequate := by
+  intro h
+  exact hNotEstablished h.1
+
+theorem glenister_no_adequate_mechanism_without_structural_autonomy
+    (m : GlenisterAntiCorruptionMechanism)
+    (hNotAutonomous : ¬ m.structurallyAutonomous) :
+    ¬ m.constitutionallyAdequate := by
+  intro h
+  exact hNotAutonomous h.2.1
+
+theorem glenister_no_adequate_mechanism_without_operational_autonomy
+    (m : GlenisterAntiCorruptionMechanism)
+    (hNotAutonomous : ¬ m.operationallyAutonomous) :
+    ¬ m.constitutionallyAdequate := by
+  intro h
+  exact hNotAutonomous h.2.2.1
+
+
 /-- Every principal Chapter 2 right is kept in the section 7(2) duty
 assessment domain. -/
 def allBillOfRights : List Right :=
