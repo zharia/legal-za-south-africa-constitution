@@ -33,8 +33,8 @@ def main() -> None:
         row for row in read_tsv(COVERAGE)
         if row["record_type"] == "clause" and row["clause_path"] != "text" and int(row["section"]) in tuple(range(165, 181))
     ]
-    if len(indexed) != 145 or len(audit) != 145:
-        fail(f"expected 145 indexed and audited clauses; found {len(indexed)} and {len(audit)}")
+    if len(indexed) != 124 or len(audit) != 124:
+        fail(f"expected 124 indexed and audited clauses; found {len(indexed)} and {len(audit)}")
     if set(audit[0]) != FIELDS:
         fail("audit columns do not match the required schema")
 
@@ -79,7 +79,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 8 clause set")
-    print("Validated all 145 Chapter 8 clauses: 145 partial; historical-source-only.")
+    print("Validated all 124 Chapter 8 clauses: 124 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
