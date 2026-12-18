@@ -804,6 +804,23 @@ theorem schedule6_initial_ncop_delegation_table_has_no_duplicate_party_rows :
     ∀ allocation ∈ schedule6InitialNCOPDelegationTable,
       (allocation.partyAllocations.map fun party => party.party).Nodup := by decide
 
+/-- Across the nine initial provincial delegations, the table allocates
+six permanent delegates per province: 54 in total. -/
+theorem schedule6_initial_ncop_table_has_fiftyFour_permanent_delegates :
+    (schedule6InitialNCOPDelegationTable.map
+      Schedule6ProvinceDelegateAllocation.permanentTotal).sum = 54 := by decide
+
+/-- Across the nine initial provincial delegations, the table allocates
+four special delegates per province: 36 in total. -/
+theorem schedule6_initial_ncop_table_has_thirtySix_special_delegates :
+    (schedule6InitialNCOPDelegationTable.map
+      Schedule6ProvinceDelegateAllocation.specialTotal).sum = 36 := by decide
+
+theorem schedule6_initial_ncop_table_has_ninety_delegates_in_total :
+    (schedule6InitialNCOPDelegationTable.map
+      (fun allocation =>
+        allocation.permanentTotal + allocation.specialTotal)).sum = 90 := by decide
+
 /-- Item 9: the previous national executive continued, subject to the
 temporary Annexure B reading of specified sections until 30 April 1999. -/
 structure NationalExecutiveTransition where
