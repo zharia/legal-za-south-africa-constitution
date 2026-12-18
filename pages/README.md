@@ -20,6 +20,6 @@ The `jekyll-sitemap` plugin generates `sitemap.xml`. The root `robots.txt` permi
 
 `.github/workflows/pages.yml` builds this directory and deploys it through GitHub Pages Actions. The existing root-level publication and its deployment workflow are not changed.
 
-## Design and accessibility
+## Design, performance and accessibility
 
-Responsive editorial layout, semantic HTML, keyboard skip link, mobile navigation, reduced-motion handling, progressive enhancement, image alt text and no JavaScript dependency for core content. Decorative photography is loaded from Unsplash; the South African flag is included as a local vector asset.
+Responsive editorial layout with page-specific hero photography, prominent locally rendered South African flag, semantic HTML, active-page navigation, keyboard skip link, visible focus indicators, Escape/outside-click mobile menu dismissal, reduced-motion handling and progressive enhancement. Reveal effects never hide content when JavaScript is unavailable. Content images use lazy loading and asynchronous decoding; hero imagery is prioritised. A branded, no-index 404 page provides recovery paths. Core content remains available without JavaScript.
