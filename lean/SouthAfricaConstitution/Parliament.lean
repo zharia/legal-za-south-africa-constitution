@@ -169,6 +169,178 @@ structure AssemblyPublicParticipation where
   publicExcludedFromCommittee : Prop
   exclusionOfPublicFromCommitteeReasonableAndJustifiable : Prop
 
+
+/-! ## House composition, privileges and parliamentary administration -/
+
+/-- Section 47: Assembly membership eligibility and disqualification. -/
+structure NationalAssemblyMemberEligibility where
+  southAfricanCitizen : Prop
+  qualifiedToVoteForAssembly : Prop
+  stateEmployeeOrAppointeeForRemuneration : Prop
+  exceptionUnderNationalLegislation : Prop
+  unrehabilitatedInsolvent : Prop
+  declaredOfUnsoundMindByCourt : Prop
+  servingSentenceExceeding12MonthsWithoutFineOption : Prop
+  appealPendingOrSentenceSetAsideOrReduced : Prop
+  fiveYearsSinceSentenceCompleted : Prop
+  nationalLegislationProvidesAdditionalDisqualifications : Prop
+
+def NationalAssemblyMemberEligibility.eligible
+    (m : NationalAssemblyMemberEligibility) : Prop :=
+  m.southAfricanCitizen ∧ m.qualifiedToVoteForAssembly ∧
+  (¬ m.stateEmployeeOrAppointeeForRemuneration ∨
+    m.exceptionUnderNationalLegislation) ∧
+  ¬ m.unrehabilitatedInsolvent ∧
+  ¬ m.declaredOfUnsoundMindByCourt ∧
+  (¬ m.servingSentenceExceeding12MonthsWithoutFineOption ∨
+    m.appealPendingOrSentenceSetAsideOrReduced ∨
+    m.fiveYearsSinceSentenceCompleted)
+
+/-- Section 49–50: Assembly term and dissolution trigger the general
+election process, with the caretaker period ending at the next Assembly. -/
+structure NationalAssemblyTerm where
+  termYears : Nat
+  termEndsOrAssemblyDissolved : Prop
+  electionWithinDays : Nat
+  assemblyContinuesUntilNextElection : Prop
+  assemblyDissolvedUnderSection50 : Prop
+
+def NationalAssemblyTerm.valid (t : NationalAssemblyTerm) : Prop :=
+  t.termYears = 5 ∧
+  (t.termEndsOrAssemblyDissolved → t.electionWithinDays ≤ 90) ∧
+  (¬ t.assemblyDissolvedUnderSection50 →
+    t.assemblyContinuesUntilNextElection)
+
+/-- Section 53: the Speaker has a casting vote on an equality, but no
+deliberative vote except for the specified constitutional supermajority
+questions. -/
+structure AssemblyPresidingVote where
+  votesFor : Nat
+  votesAgainst : Nat
+  presidingMember : Prop
+  presidingMemberCastsCastingVote : Prop
+  presidingMemberCastsDeliberativeVote : Prop
+  questionRequiresSpecifiedConstitutionalThreshold : Prop
+
+def AssemblyPresidingVote.valid (v : AssemblyPresidingVote) : Prop :=
+  (v.votesFor = v.votesAgainst →
+    v.presidingMember ∧ v.presidingMemberCastsCastingVote) ∧
+  (v.presidingMemberCastsDeliberativeVote →
+    v.presidingMember ∧ v.questionRequiresSpecifiedConstitutionalThreshold)
+
+/-- Sections 57 and 70: each House controls its internal arrangements and
+procedures, establishes committees, and protects minority participation,
+representative democracy and accountability. -/
+structure HouseRulesAndCommittees where
+  houseControlsInternalArrangementsAndProcedures : Prop
+  rulesAndOrdersMade : Prop
+  committeesEstablished : Prop
+  committeeCompositionReflectsPartyRepresentation : Prop
+  minorityPartyParticipationProvidedFor : Prop
+  representativeAndParticipatoryDemocracyRespected : Prop
+  accountabilityAndTransparencyPromoted : Prop
+  publicInvolvementProvidedFor : Prop
+
+def HouseRulesAndCommittees.valid (h : HouseRulesAndCommittees) : Prop :=
+  h.houseControlsInternalArrangementsAndProcedures ∧
+  h.rulesAndOrdersMade ∧ h.committeesEstablished ∧
+  h.committeeCompositionReflectsPartyRepresentation ∧
+  h.minorityPartyParticipationProvidedFor ∧
+  h.representativeAndParticipatoryDemocracyRespected ∧
+  h.accountabilityAndTransparencyPromoted ∧ h.publicInvolvementProvidedFor
+
+/-- Section 58: Assembly members and specified participants have protected
+speech and immunity for parliamentary proceedings and submissions. -/
+structure NationalAssemblyPrivilege where
+  freedomOfSpeechSubjectToAssemblyRules : Prop
+  noCivilOrCriminalLiabilityForProceedings : Prop
+  noArrestOrImprisonmentForProceedings : Prop
+  noDamagesForProceedings : Prop
+  noLiabilityForEvidenceDerivedFromProceedings : Prop
+  additionalPrivilegesMayBePrescribedByNationalLaw : Prop
+  memberRemunerationDirectChargeOnNationalRevenueFund : Prop
+
+def NationalAssemblyPrivilege.valid
+    (p : NationalAssemblyPrivilege) : Prop :=
+  p.freedomOfSpeechSubjectToAssemblyRules ∧
+  p.noCivilOrCriminalLiabilityForProceedings ∧
+  p.noArrestOrImprisonmentForProceedings ∧
+  p.noDamagesForProceedings ∧
+  p.noLiabilityForEvidenceDerivedFromProceedings ∧
+  p.memberRemunerationDirectChargeOnNationalRevenueFund
+
+/-- Sections 61–62: each provincial delegation designates permanent and
+special delegates; permanent delegates serve at the legislature's pleasure
+for a term not exceeding five years. -/
+structure NCOPDelegateTenure where
+  permanentDelegates : Nat
+  specialDelegates : Nat
+  totalDelegates : Nat
+  provincialLegislatureDesignatesPermanentDelegates : Prop
+  provincialPremierOrDesignateIsSpecialDelegate : Prop
+  otherSpecialDelegatesDesignatedByProvincialLegislature : Prop
+  permanentDelegateTermYears : Nat
+  provincialLegislatureMayRecallDelegate : Prop
+
+def NCOPDelegateTenure.valid (d : NCOPDelegateTenure) : Prop :=
+  d.permanentDelegates = 6 ∧ d.specialDelegates = 4 ∧
+  d.totalDelegates = 10 ∧
+  d.totalDelegates = d.permanentDelegates + d.specialDelegates ∧
+  d.provincialLegislatureDesignatesPermanentDelegates ∧
+  d.provincialPremierOrDesignateIsSpecialDelegate ∧
+  d.otherSpecialDelegatesDesignatedByProvincialLegislature ∧
+  d.permanentDelegateTermYears ≤ 5 ∧
+  d.provincialLegislatureMayRecallDelegate
+
+/-- Sections 63–64: the NCOP meets at least annually; the Chairperson and
+Deputy Chairperson are elected, with the prescribed special-sitting routes. -/
+structure NCOPMeetingsAndPresidingOfficers where
+  meetsAtLeastOnceEveryYear : Prop
+  specialSittingMayBeSummonedByPresident : Prop
+  specialSittingMayBeSummonedByPremier : Prop
+  chairpersonElectedFromPermanentDelegates : Prop
+  deputyChairpersonElected : Prop
+  chairpersonAndDeputyElectedUnderSchedule3 : Prop
+  chairpersonMayPresideAtAssemblyJointSitting : Prop
+
+def NCOPMeetingsAndPresidingOfficers.valid
+    (m : NCOPMeetingsAndPresidingOfficers) : Prop :=
+  m.meetsAtLeastOnceEveryYear ∧
+  m.specialSittingMayBeSummonedByPresident ∧
+  m.specialSittingMayBeSummonedByPremier ∧
+  m.chairpersonElectedFromPermanentDelegates ∧
+  m.deputyChairpersonElected ∧
+  m.chairpersonAndDeputyElectedUnderSchedule3
+
+/-- Sections 66–67: Cabinet members may attend and speak without voting;
+municipal representatives and traditional leaders may participate under
+the prescribed statutory or Council arrangements. -/
+structure NCOPParticipationByNonMembers where
+  CabinetMemberOrDeputyMinisterMayAttendAndSpeak : Prop
+  mayBeRequiredToAttend : Prop
+  noVoteForCabinetMemberOrDeputyMinister : Prop
+  localGovernmentRepresentativeMayAttendAndSpeak : Prop
+  traditionalLeaderMayBeInvitedToParticipate : Prop
+
+def NCOPParticipationByNonMembers.valid
+    (p : NCOPParticipationByNonMembers) : Prop :=
+  p.CabinetMemberOrDeputyMinisterMayAttendAndSpeak ∧
+  p.mayBeRequiredToAttend ∧ p.noVoteForCabinetMemberOrDeputyMinister ∧
+  p.localGovernmentRepresentativeMayAttendAndSpeak ∧
+  p.traditionalLeaderMayBeInvitedToParticipate
+
+/-- Section 68: the NCOP may initiate or prepare Bills other than money
+Bills and exercise its constitutionally assigned oversight functions. -/
+structure NCOPPowers where
+  mayInitiateOrPrepareNonMoneyBills : Prop
+  exercisesPowersAndFunctionsUnderConstitution : Prop
+  overseesNationalExecutiveOnProvincialInterests : Prop
+
+def NCOPPowers.valid (p : NCOPPowers) : Prop :=
+  p.mayInitiateOrPrepareNonMoneyBills ∧
+  p.exercisesPowersAndFunctionsUnderConstitution ∧
+  p.overseesNationalExecutiveOnProvincialInterests
+
 /-- Section 71: NCOP delegates and specified participants have protected
 speech and immunity for parliamentary proceedings and submissions. -/
 structure NCOPPrivilege where
