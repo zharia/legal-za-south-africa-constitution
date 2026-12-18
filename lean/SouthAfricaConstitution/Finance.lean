@@ -19,13 +19,15 @@ inductive Sphere where
 
 structure RevenueFundWithdrawal where
   moneyReceivedPaidIntoFundUnlessStatutorilyExcluded : Prop
-  withdrawalByAppropriationOrAuthorisedDirectCharge : Prop
+  withdrawalByAppropriation : Prop
+  withdrawalByDirectCharge : Prop
   directChargeHasConstitutionalOrStatutoryAuthority : Prop
 
 def RevenueFundWithdrawal.valid (w : RevenueFundWithdrawal) : Prop :=
   w.moneyReceivedPaidIntoFundUnlessStatutorilyExcluded ∧
-  w.withdrawalByAppropriationOrAuthorisedDirectCharge ∧
-  w.directChargeHasConstitutionalOrStatutoryAuthority
+  (w.withdrawalByAppropriation ∨ w.withdrawalByDirectCharge) ∧
+  (w.withdrawalByDirectCharge →
+    w.directChargeHasConstitutionalOrStatutoryAuthority)
 
 /-- Section 214(2): objective considerations governing equitable allocation. -/
 inductive EquitableAllocationFactor where
@@ -104,6 +106,7 @@ structure ProvincialTransferStopping where
   seriousOrPersistentMaterialBreach : Prop
   daysStopped : Nat
   parliamentaryApprovalWithinDays : Nat
+  stopLapsesRetrospectivelyIfNotApproved : Prop
   auditorGeneralReported : Prop
   provinceHeardByCommittee : Prop
   parliamentApproved : Prop
@@ -113,8 +116,9 @@ def ProvincialTransferStopping.valid
   s.seriousOrPersistentMaterialBreach ∧
   s.daysStopped ≤ 120 ∧
   s.parliamentaryApprovalWithinDays ≤ 30 ∧
-  s.auditorGeneralReported ∧ s.provinceHeardByCommittee ∧
-  s.parliamentApproved
+  (¬ s.parliamentApproved →
+    s.stopLapsesRetrospectivelyIfNotApproved) ∧
+  s.auditorGeneralReported ∧ s.provinceHeardByCommittee
 
 /-- Section 217(1): all five procurement principles apply together. -/
 
@@ -272,7 +276,8 @@ respective Revenue Fund, subject only to reasonable statutory exclusions;
 withdrawals require appropriation or an authorised direct charge. -/
 structure NationalRevenueFundControl where
   allNationalGovernmentMoneyPaidIntoFund : Prop
-  reasonableStatutoryExclusion : Prop
+  moneyExcludedByActOfParliament : Prop
+  exclusionIsReasonable : Prop
   withdrawalsByParliamentaryAppropriation : Prop
   withdrawalsByConstitutionalOrStatutoryDirectCharge : Prop
   provincialEquitableShareIsDirectCharge : Prop
@@ -280,13 +285,15 @@ structure NationalRevenueFundControl where
 def NationalRevenueFundControl.valid
     (f : NationalRevenueFundControl) : Prop :=
   f.allNationalGovernmentMoneyPaidIntoFund ∧
+  (f.moneyExcludedByActOfParliament → f.exclusionIsReasonable) ∧
   f.withdrawalsByParliamentaryAppropriation ∧
   f.withdrawalsByConstitutionalOrStatutoryDirectCharge ∧
   f.provincialEquitableShareIsDirectCharge
 
 structure ProvincialRevenueFundControl where
   allProvincialGovernmentMoneyPaidIntoFund : Prop
-  reasonableStatutoryExclusion : Prop
+  moneyExcludedByActOfParliament : Prop
+  exclusionIsReasonable : Prop
   withdrawalsByProvincialAppropriation : Prop
   withdrawalsByConstitutionalOrProvincialActDirectCharge : Prop
   localGovernmentAllocationIsDirectCharge : Prop
@@ -295,6 +302,7 @@ structure ProvincialRevenueFundControl where
 def ProvincialRevenueFundControl.valid
     (f : ProvincialRevenueFundControl) : Prop :=
   f.allProvincialGovernmentMoneyPaidIntoFund ∧
+  (f.moneyExcludedByActOfParliament → f.exclusionIsReasonable) ∧
   f.withdrawalsByProvincialAppropriation ∧
   f.withdrawalsByConstitutionalOrProvincialActDirectCharge ∧
   f.localGovernmentAllocationIsDirectCharge ∧
@@ -337,12 +345,14 @@ def TreasuryTransferStopProcedure.valid
   s.seriousOrPersistentMaterialBreach ∧
   s.stopEnforcedImmediately ∧ s.daysTransferStopped ≤ 120 ∧
   s.parliamentaryApprovalProcessSubstantiallyLikeSection76 ∧
-  s.processCompletedWithin30Days ∧ s.parliamentApprovesStop ∧
-  s.stopLapsesRetrospectivelyUnlessApproved ∧
+  s.processCompletedWithin30Days ∧
+  (¬ s.parliamentApprovesStop →
+    s.stopLapsesRetrospectivelyUnlessApproved) ∧
   s.auditorGeneralReportsBeforeApprovalOrRenewal ∧
   s.provinceGivenOpportunityToAnswerBeforeCommittee ∧
   (s.renewalRequested →
-    s.renewalDays ≤ 120 ∧ s.renewalFollowsSubsection3Process)
+    s.parliamentApprovesStop ∧ s.renewalDays ≤ 120 ∧
+    s.renewalFollowsSubsection3Process)
 
 /-- Section 219: public-office remuneration frameworks cover political and
 traditional offices, upper limits for subnational elected offices, and
