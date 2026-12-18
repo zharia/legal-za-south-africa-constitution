@@ -9,10 +9,6 @@ EXPECTED = {
     "SouthAfricaConstitution/Rights/Detailed.lean": ["import SouthAfricaConstitution.Rights"],
     "SouthAfricaConstitution/Government.lean": ["import Lean"],
     "SouthAfricaConstitution/Executive.lean": ["import Lean"],
-    "SouthAfricaConstitution/Rights/Detailed.lean": [
-        "section30_language_claim_does_not_require_cultural_participation",
-        "section30_cultural_claim_does_not_require_language_use",
-    ],
     "SouthAfricaConstitution/Parliament.lean": ["import Lean"],
     "SouthAfricaConstitution/Provinces.lean": ["import Lean"],
     "SouthAfricaConstitution/LocalGovernment.lean": ["import Lean"],
@@ -54,6 +50,10 @@ CHAIN_ANCHORS = {
         "section38_appropriate_relief_must_protect_and_enforce",
         "section38_no_appropriate_relief_without_constitutional_need",
         "section36_no_justification_when_a_listed_factor_is_omitted",
+    ],
+    "SouthAfricaConstitution/Rights/Detailed.lean": [
+        "section30_language_claim_does_not_require_cultural_participation",
+        "section30_cultural_claim_does_not_require_language_use",
     ],
     "SouthAfricaConstitution/Parliament.lean": [
         "section82_requires_constitutional_court_custody",
