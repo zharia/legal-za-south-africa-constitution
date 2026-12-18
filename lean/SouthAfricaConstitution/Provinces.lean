@@ -476,10 +476,10 @@ def ProvincialConstitutionProcedure.valid
   p.votesFor * 3 ≥ p.totalLegislatureMembers * 2 ∧
   p.textSubmittedBySpeakerToConstitutionalCourt ∧
   p.consistentWithNationalConstitution ∧
-  (p.mayVaryProvincialStructuresAndProcedures ∨
-    p.mayProvideForTraditionalMonarch ∨ True) ∧
-  p.section1ValuesAndChapter3Respected ∧
-  p.remainsWithinProvincialCompetence ∧
+  ((p.mayVaryProvincialStructuresAndProcedures ∨
+    p.mayProvideForTraditionalMonarch) →
+    p.section1ValuesAndChapter3Respected ∧
+    p.remainsWithinProvincialCompetence) ∧
   p.constitutionalCourtCertifiesComplianceWithSections142And143 ∧
   p.premierAssentsAndSigns ∧ p.publishedInNationalGovernmentGazette ∧
   p.commencementOnPublicationOrLaterConstitutionalDate ∧
