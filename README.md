@@ -38,6 +38,7 @@ The ambition is straightforward, but substantial: make the Constitution not only
 | **[What becomes possible](https://zharia.github.io/south-africa-constitution/possibilities/)** | Potential applications in research, civic technology, legislative analysis and public accountability. |
 | **[Project scope and principles](https://zharia.github.io/south-africa-constitution/project/)** | Source provenance, limitations, methodology and contribution guidance. |
 | **[Lean source and project records](lean/)** | The formal model, coverage records, registers, proofs and build instructions. |
+| **[Current-law source audit](lean/CURRENT_LAW_SOURCE_AUDIT.md)** | Official source hierarchy, amendment commencement chronology and the limits of the available consolidated text. |
 
 ## Why the Constitution matters
 
@@ -94,7 +95,7 @@ A proof assistant can establish that a conclusion follows from a formal model. I
 
 The repository contains an English-language constitutional text corpus and language-organised source material. The English corpus used by the formalisation is pinned as a historical source snapshot. It is preserved as source material rather than silently rewritten to resemble a current consolidated text.
 
-That distinction is deliberate. Constitutional amendments have their own enactment and commencement histories. A historical source transcription, an amendment instrument and the law currently in force are related, but they are not interchangeable.
+That distinction is deliberate. Constitutional amendments have their own enactment and commencement histories. A historical source transcription, an amendment instrument and the law currently in force are related, but they are not interchangeable. The Department of Justice's linked consolidated Act 108 PDF still records the Eighteenth Amendment as pending commencement and reproduces the superseded section 6 text, despite the later 2026 proclamation and erratum. The repository therefore maintains a separate [current-law source audit](lean/CURRENT_LAW_SOURCE_AUDIT.md) rather than treating that PDF as a current consolidation.
 
 ### 2. An explorable constitutional structure
 
