@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Validate the 108-cell section 7(2) assessment register."""
+
+from __future__ import annotations
+
+import csv
+import datetime as dt
+import sys
+from pathlib import Path
+
+EXPECTED = {
+    9: "equality",
+    10: "humanDignity",
+    11: "life",
+    12: "freedomAndSecurityOfPerson",
+    13: "slaveryServitudeForcedLabour",
+    14: "privacy",
+    15: "religionBeliefOpinion",
+    16: "expression",
+    17: "assemblyDemonstrationPicketPetition",
+    18: "association",
+    19: "politicalRights",
+    20: "citizenship",
+    21: "movementAndResidence",
+    22: "tradeOccupationProfession",
+    23: "labourRelations",
+    24: "environment",
+    25: "property",
+    26: "housing",
+    27: "healthFoodWaterSocialSecurity",
+    28: "children",
+    29: "education",
+    30: "languageAndCulture",
+    31: "culturalReligiousLinguisticCommunities",
+    32: "accessToInformation",
+    33: "justAdministrativeAction",
+    34: "accessToCourts",
+    35: "arrestedDetainedAccusedPersons",
+}
+DUTIES = {"respect", "protect", "promote", "fulfil"}
+FIELDS = {
+    "section", "right", "state_duty", "applicability_status",
+    "discharge_status", "legal_authority", "factual_evidence",
+    "reasoning", "review_status", "reviewer", "review_date", "notes",
+}
+APPLICABILITY = {"UNASSESSED", "APPLICABLE", "NOT_APPLICABLE"}
+DISCHARGE = {"UNASSESSED", "DISCHARGED", "NOT_DISCHARGED", "NOT_APPLICABLE"}
+REVIEW = {"UNASSESSED", "SOURCE_REVIEWED", "LEGAL_REVIEWED", "INDEPENDENTLY_REVIEWED"}
+
+
+def fail(message: str) -> None:
+    print(f"Section 7(2) matrix error: {message}", file=sys.stderr)
+    raise SystemExit(1)
+
+
+def main() -> None:
+    path = Path(__file__).resolve().parents[1] / "SECTION7_DUTY_MATRIX.tsv"
+    with path.open(encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle, delimiter="\t")
+        if reader.fieldnames is None or set(reader.fieldnames) != FIELDS:
+            fail("header fields do not match the required schema")
+        rows = list(reader)
+
+    expected = {(section, right, duty) for section, right in EXPECTED.items() for duty in DUTIES}
+    seen: set[tuple[int, str, str]] = set()
+    for line, row in enumerate(rows, start=2):
+        try:
+            section = int(row["section"])
+        except ValueError:
+            fail(f"line {line}: section is not an integer")
+        key = (section, row["right"], row["state_duty"])
+        if key in seen:
+            fail(f"line {line}: duplicate right/duty pair {key}")
+        seen.add(key)
+        if section not in EXPECTED or row["right"] != EXPECTED[section]:
+            fail(f"line {line}: section/right mapping is invalid: {key}")
+        if row["state_duty"] not in DUTIES:
+            fail(f"line {line}: unknown state duty {row['state_duty']!r}")
+        if row["applicability_status"] not in APPLICABILITY:
+            fail(f"line {line}: invalid applicability status")
+        if row["discharge_status"] not in DISCHARGE:
+            fail(f"line {line}: invalid discharge status")
+        if row["review_status"] not in REVIEW:
+            fail(f"line {line}: invalid review status")
+
+        evidence = [row["legal_authority"], row["factual_evidence"], row["reasoning"]]
+        if row["review_status"] == "UNASSESSED":
+            if row["applicability_status"] != "UNASSESSED" or row["discharge_status"] != "UNASSESSED":
+                fail(f"line {line}: unassessed row has an assessment outcome")
+            if any(evidence) or row["reviewer"] or row["review_date"]:
+                fail(f"line {line}: unassessed row contains unsupported assessment metadata")
+        else:
+            if not all(evidence):
+                fail(f"line {line}: reviewed row needs legal authority, factual evidence and reasoning")
+            if not row["reviewer"] or not row["review_date"]:
+                fail(f"line {line}: reviewed row needs reviewer and ISO review date")
+            try:
+                dt.date.fromisoformat(row["review_date"])
+            except ValueError:
+                fail(f"line {line}: review_date must be YYYY-MM-DD")
+            if row["applicability_status"] == "UNASSESSED":
+                fail(f"line {line}: reviewed row has unassessed applicability")
+            if row["applicability_status"] == "APPLICABLE" and row["discharge_status"] not in {"DISCHARGED", "NOT_DISCHARGED"}:
+                fail(f"line {line}: applicable duty needs a discharge assessment")
+            if row["applicability_status"] == "NOT_APPLICABLE" and row["discharge_status"] != "NOT_APPLICABLE":
+                fail(f"line {line}: inapplicable duty must use NOT_APPLICABLE discharge status")
+
+    if seen != expected:
+        missing = sorted(expected - seen)
+        extra = sorted(seen - expected)
+        fail(f"matrix domain mismatch; missing={missing[:5]}, extra={extra[:5]}")
+    if len(rows) != 108:
+        fail(f"expected exactly 108 rows, found {len(rows)}")
+
+    assessed = sum(row["review_status"] != "UNASSESSED" for row in rows)
+    print(f"Validated {len(rows)} unique section 7(2) right/duty cells; {assessed} assessed, {len(rows)-assessed} unassessed.")
+
+
+if __name__ == "__main__":
+    main()
