@@ -740,9 +740,9 @@ structure DetaineeLegalAssistance where
 def DetaineeLegalAssistance.compliant (a : DetaineeLegalAssistance) : Prop :=
   a.mayChooseAndConsultLegalPractitioner ∧
   a.informedPromptlyOfChoiceAndConsultationRight ∧
+  a.informedPromptlyOfStateAssignmentRight ∧
   (a.substantialInjusticeWouldOtherwiseResult →
-    a.stateAssignsPractitionerAtStateExpense ∧
-    a.informedPromptlyOfStateAssignmentRight)
+    a.stateAssignsPractitionerAtStateExpense)
 
 /-- Section 35(3)(g)–(h): equivalent legal representation and prompt-notice
 guarantees for an accused person, with state assignment conditional on
@@ -757,9 +757,9 @@ structure AccusedLegalAssistance where
 def AccusedLegalAssistance.compliant (a : AccusedLegalAssistance) : Prop :=
   a.mayChooseAndBeRepresentedByLegalPractitioner ∧
   a.informedPromptlyOfChoiceAndRepresentationRight ∧
+  a.informedPromptlyOfStateAssignmentRight ∧
   (a.substantialInjusticeWouldOtherwiseResult →
-    a.stateAssignsPractitionerAtStateExpense ∧
-    a.informedPromptlyOfStateAssignmentRight)
+    a.stateAssignsPractitionerAtStateExpense)
 
 /-- Section 35(2)(f): the four specified classes of visitors. -/
 inductive DetaineeVisitor where
