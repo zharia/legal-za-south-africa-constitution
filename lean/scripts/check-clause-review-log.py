@@ -28,6 +28,7 @@ def main() -> None:
             raise SystemExit("Review-log columns do not match the required schema")
         rows = list(reader)
 
+    source_lines = (ROOT / "en/02.md").read_text(encoding="utf-8").splitlines()
     seen: set[int] = set()
     for line_number, row in enumerate(rows, start=2):
         try:
@@ -39,8 +40,24 @@ def main() -> None:
         if section in seen:
             raise SystemExit(f"Duplicate section {section} at review-log line {line_number}")
         seen.add(section)
-        if start < 1 or end < start:
+        if start < 1 or end < start or end > len(source_lines):
             raise SystemExit(f"Invalid source line range at review-log line {line_number}")
+        expected_heading = "## 26." if section == 36 else f"## {section}."
+        if not source_lines[start - 1].startswith(expected_heading):
+            raise SystemExit(
+                f"Section {section} does not start at its expected source heading "
+                f"(line {start}, review-log line {line_number})"
+            )
+        next_heading = next(
+            (index + 1 for index in range(start, len(source_lines))
+             if source_lines[index].startswith("## ")),
+            len(source_lines) + 1,
+        )
+        if end >= next_heading:
+            raise SystemExit(
+                f"Section {section} review range crosses the next heading "
+                f"(review-log line {line_number})"
+            )
         if row["source_file"] != "en/02.md":
             raise SystemExit(f"Unexpected source file at review-log line {line_number}")
         if not row["lean_file"].startswith("lean/SouthAfricaConstitution/"):
