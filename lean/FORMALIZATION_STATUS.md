@@ -20,8 +20,8 @@
 ## Chapter 1
 - [x] Founding values represented with textual grouping.
 - [x] Twelve official languages represented under amended section 6(1).
-- [ ] Citizenship provisions (section 3) formalised.
-- [ ] National symbols and remaining section 6 provisions formalised.
+- [x] Citizenship provisions (section 3) formalised.
+- [x] National anthem and flag colour provisions (sections 4–5) represented; [ ] flag geometry in Schedule 1.\n- [x] Section 6(2)–(5) language duties, selection considerations, parity and language-board classes represented.
 - [ ] Audit sections 4–7 against current authoritative text.\n- [x] Represent section 7(3) limitation-source distinction and section 8(1) institutional binding classes.
 
 ## Chapter 2 — Bill of Rights
