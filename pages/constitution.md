@@ -1,6 +1,16 @@
 ---
 title: The Constitution
-description: A guided introduction to the structure and principles of the Constitution of the Republic of South Africa, 1996.
+seo_title: "The South African Constitution — Chapters, Rights & Institutions"
+description: "A guided introduction to South Africa's 1996 Constitution, including its fourteen chapters, founding provisions, Bill of Rights, institutions and authoritative source texts."
+keywords:
+  - "South African Constitution 1996"
+  - "South Africa Bill of Rights"
+  - "Chapter 2"
+  - "constitutional rights"
+  - "South African government"
+  - "constitutional institutions"
+seo_image: "https://images.unsplash.com/photo-1577948000111-9c970dfe3743?auto=format&fit=crop&w=1200&h=630&q=85"
+seo_image_alt: "Union Buildings in Pretoria"
 ---
 <section class="page-hero"><div class="wrap"><span class="eyebrow">The supreme law of the Republic</span><h1>The constitutional architecture of South Africa.</h1><p>A guide to the text, its chapters, its institutions and the rights it guarantees. This is an introduction—not a substitute for the authoritative legal text or professional advice.</p></div></section>
 <section class="section"><div class="wrap split"><div><span class="kicker">A constitutional settlement</span><h2>A decisive break, and an enduring undertaking.</h2><p class="lead">The 1996 Constitution established a democratic order founded on human dignity, equality, non-racialism, non-sexism, the rule of law and universal adult suffrage.</p><p>It is both constitutive and constraining: it creates public institutions and allocates their powers, while placing those powers under law and subjecting them to rights, accountability and judicial review.</p></div><img src="https://images.unsplash.com/photo-1577948000111-9c970dfe3743?auto=format&fit=crop&w=1200&q=85" alt="The Union Buildings in Pretoria" loading="lazy"></div></section>
