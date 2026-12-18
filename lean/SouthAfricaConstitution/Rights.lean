@@ -368,4 +368,101 @@ def nonDerogableProvisions : List NonDerogableProvision :=
 theorem non_derogable_table_has_seven_entries :
     nonDerogableProvisions.length = 7 := by rfl
 
+
+/-! ## Sections 8(3)–(4): common law and juristic persons -/
+
+/-- Section 8(3): the common-law route is engaged where legislation does not
+give effect to the right in question. The record keeps the two statutory
+conditions distinct from the judicial development task. -/
+structure CommonLawApplication where
+  right : Right
+  legislationGivesEffectToRight : Prop
+  commonLawRuleIdentified : Prop
+  extentOfDevelopmentDetermined : Prop
+  developmentNecessaryToGiveEffect : Prop
+  developmentLimitsRight : Prop
+  limitationConsistentWithSection36 : Prop
+
+def CommonLawApplication.developmentRequired (a : CommonLawApplication) : Prop :=
+  ¬ a.legislationGivesEffectToRight ∧
+  a.commonLawRuleIdentified ∧
+  a.extentOfDevelopmentDetermined ∧
+  a.developmentNecessaryToGiveEffect ∧
+  (a.developmentLimitsRight → a.limitationConsistentWithSection36)
+
+/-- A development that limits a right must carry the section 36 justification
+premise; a non-limiting development does not acquire that extra condition. -/
+theorem common_law_limiting_development_requires_section36
+    (a : CommonLawApplication)
+    (h : a.developmentRequired)
+    (hLimit : a.developmentLimitsRight) :
+    a.limitationConsistentWithSection36 := by
+  exact h.2.2.2.2 hLimit
+
+/-- Section 8(4): a juristic person holds a right only to the extent that the
+nature of the right and the nature of that juristic person permit it. -/
+structure JuristicPersonRight where
+  right : Right
+  natureOfRightPermits : Prop
+  natureOfJuristicPersonPermits : Prop
+
+def JuristicPersonRight.available (r : JuristicPersonRight) : Prop :=
+  r.natureOfRightPermits ∧ r.natureOfJuristicPersonPermits
+
+/-! ## Sections 38–39: remedies and interpretation -/
+
+/-- Section 38: a court may grant appropriate relief, including a declaration
+of rights. This records the constitutional remedial forms without pretending
+that every successful claim entails every listed remedy. -/
+inductive ConstitutionalRemedy where
+  | appropriateRelief
+  | declarationOfRights
+  deriving DecidableEq, Repr
+
+structure RemedialOrder where
+  standing : StandingBasis
+  jurisdictionAndMeritsEstablished : Prop
+  remedySelected : ConstitutionalRemedy
+  remedyAppropriateInCircumstances : Prop
+
+def RemedialOrder.authorised (r : RemedialOrder) : Prop :=
+  r.jurisdictionAndMeritsEstablished ∧ r.remedyAppropriateInCircumstances
+
+/-- Section 39(2): interpretation and development must promote the spirit,
+purport and objects of the Bill of Rights. -/
+structure RightsConsistentInterpretation where
+  interpretationOrDevelopment : Prop
+  promotesSpiritPurportAndObjects : Prop
+
+def RightsConsistentInterpretation.compliant
+    (i : RightsConsistentInterpretation) : Prop :=
+  i.interpretationOrDevelopment → i.promotesSpiritPurportAndObjects
+
+/-- Section 39(3): customary law is recognised as law, subject to the
+Constitution and legislation that specifically deals with it. -/
+structure CustomaryLawRecognition where
+  customaryRuleIdentified : Prop
+  consistentWithConstitution : Prop
+  subjectToApplicableLegislation : Prop
+
+def CustomaryLawRecognition.recognised
+    (c : CustomaryLawRecognition) : Prop :=
+  c.customaryRuleIdentified ∧ c.consistentWithConstitution ∧
+  c.subjectToApplicableLegislation
+
+/-- The section 39(1) distinction between mandatory and permissive sources
+of interpretive assistance is preserved explicitly. -/
+inductive ForeignLawUse where
+  | notConsidered
+  | considered
+  deriving DecidableEq, Repr
+
+structure InterpretiveSources where
+  internationalLawConsidered : Prop
+  foreignLaw : ForeignLawUse
+
+def InterpretiveSources.section39Compliant
+    (s : InterpretiveSources) : Prop :=
+  s.internationalLawConsidered
+
 end SouthAfricaConstitution.Rights
