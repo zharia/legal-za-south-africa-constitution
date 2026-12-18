@@ -87,8 +87,8 @@ def main() -> None:
         if row["review_status"] == "UNASSESSED":
             if row["applicability_status"] != "UNASSESSED" or row["discharge_status"] != "UNASSESSED":
                 fail(f"line {line}: unassessed row has an assessment outcome")
-            if any(evidence) or row["reviewer"] or row["review_date"]:
-                fail(f"line {line}: unassessed row contains unsupported assessment metadata")
+            if row["factual_evidence"] or row["reasoning"] or row["reviewer"] or row["review_date"]:
+                fail(f"line {line}: unassessed row contains factual findings or reviewer metadata")
         else:
             if not all(evidence):
                 fail(f"line {line}: reviewed row needs legal authority, factual evidence and reasoning")
