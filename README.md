@@ -125,7 +125,7 @@ The formalisation records currently report:
 
 - **243** section-level coverage records;
 - **1,699** clause/text inventory records, each tied to a source span in the pinned English corpus;
-- bounded clause audits for Chapters 1, 2, 3, 4, 5, 12 and 14: **27** Chapter 1, **250** Chapter 2, **22** Chapter 3, **338** Chapter 4, **105** Chapter 5, **300** Chapter 6 and **7** Chapter 12 records are PARTIAL, **34** Chapter 14 records are MODELLED, and **916** records remain UNASSESSED;
+- bounded clause audits for Chapters 1, 2, 3, 4, 5, 6, 12 and 14: **27** Chapter 1, **250** Chapter 2, **22** Chapter 3, **338** Chapter 4, **105** Chapter 5, **300** Chapter 6 and **7** Chapter 12 records are PARTIAL, **34** Chapter 14 records are MODELLED, and **916** records remain UNASSESSED;
 - targeted section-level review entries for all Bill of Rights sections 7–39 and Chapter 14 sections 231–243;
 - amendment, source-provenance and interpretation registers;
 - Lean compilation and repository-integrity checks in continuous integration.
