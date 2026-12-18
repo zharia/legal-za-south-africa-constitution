@@ -13,6 +13,7 @@ ROOT = Path("..")
 REGISTER = Path("CLAUSE_COVERAGE.tsv")
 INDEX = Path("PROVISION_COVERAGE.tsv")
 CHAPTER1_AUDIT = Path("CHAPTER1_CLAUSE_AUDIT.tsv")
+CHAPTER2_AUDIT = Path("CHAPTER2_CLAUSE_AUDIT.tsv")
 CHAPTER3_AUDIT = Path("CHAPTER3_CLAUSE_AUDIT.tsv")
 CHAPTER12_AUDIT = Path("CHAPTER12_CLAUSE_AUDIT.tsv")
 CHAPTER14_AUDIT = Path("CHAPTER14_CLAUSE_AUDIT.tsv")
@@ -25,7 +26,7 @@ HEADER = [
 COMMENTS = (
     "# Clause-level source register generated from the pinned English Markdown snapshot.\n"
     "# Source baseline commit: e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49\n"
-    "# IMPORTANT: Chapter 1, Chapter 3, Chapter 12 and Chapter 14 outcomes are joined from clause audits and remain HISTORICAL_SOURCE_ONLY; all other clauses are UNASSESSED. Module mapping alone is not proof of semantic coverage.\n"
+    "# IMPORTANT: Chapter 1, Chapter 2, Chapter 3, Chapter 12 and Chapter 14 outcomes are joined from clause audits and remain HISTORICAL_SOURCE_ONLY; all other clauses are UNASSESSED. Module mapping alone is not proof of semantic coverage.\n"
     "# line_start/line_end are 1-based source-file lines. Clause paths are inferred from ordered-list indentation and require editorial validation.\n"
 )
 
@@ -43,15 +44,15 @@ def main() -> None:
         provisions = list(csv.DictReader(handle, delimiter="\t"))
     module_by_section = {int(row["section"]): row for row in provisions}
     audit_rows = []
-    for audit_path in (CHAPTER1_AUDIT, CHAPTER3_AUDIT, CHAPTER12_AUDIT, CHAPTER14_AUDIT):
+    for audit_path in (CHAPTER1_AUDIT, CHAPTER2_AUDIT, CHAPTER3_AUDIT, CHAPTER12_AUDIT, CHAPTER14_AUDIT):
         with audit_path.open(encoding="utf-8", newline="") as handle:
             audit_rows.extend(csv.DictReader(handle, delimiter="\t"))
     audit_by_span = {
         (int(row["section"]), row["source_file"], int(row["source_line_start"]), int(row["source_line_end"])): row
         for row in audit_rows
     }
-    if len(audit_rows) != 90 or len(audit_by_span) != 90:
-        raise SystemExit("Chapter 1, Chapter 3, Chapter 12 and Chapter 14 clause audits must contain 90 unique source spans")
+    if len(audit_rows) != 340 or len(audit_by_span) != 340:
+        raise SystemExit("Chapter 1, Chapter 2, Chapter 3, Chapter 12 and Chapter 14 clause audits must contain 340 unique source spans")
 
     source_sections: dict[int, dict[str, object]] = {}
     for source in SOURCE_FILES:
@@ -186,7 +187,7 @@ def main() -> None:
             row[9] = audit["legal_currency_status"]
             audited_spans.add(key)
     if audited_spans != set(audit_by_span):
-        raise SystemExit("Chapter 14 clause audit does not match generated source spans")
+        raise SystemExit("Chapter clause audits do not match generated source spans")
 
     body = "\n".join("\t".join(str(value if value is not None else "") for value in row) for row in rows)
     generated = COMMENTS + "\t".join(HEADER) + "\n" + body + "\n"
