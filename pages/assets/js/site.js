@@ -1,4 +1,5 @@
 (() => {
+  document.documentElement.classList.add('js-enabled');
   const toggle = document.querySelector('.nav-toggle');
   const nav = document.querySelector('.primary-nav');
   if (toggle && nav) {
