@@ -23,8 +23,8 @@ def main() -> None:
             raise SystemExit("Invalid case-law register header")
         rows = list(reader)
 
-    if len(rows) != 11:
-        raise SystemExit(f"Expected eleven authority records, found {len(rows)}")
+    if len(rows) != 12:
+        raise SystemExit(f"Expected twelve authority records, found {len(rows)}")
     citations = set()
     for line, row in enumerate(rows, start=2):
         if any(not row[field].strip() for field in EXPECTED):
@@ -68,6 +68,9 @@ def main() -> None:
     du_toit = by_citation.get("[2005] ZACC 9")
     if du_toit is None or du_toit["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "section25DoesNotRequireEveryListedFactorInEveryCase" not in du_toit["model_link"]:
         raise SystemExit("Du Toit section 25(3) relevance proposition must be linked to its bounded model")
+    hsf = by_citation.get("[2014] ZACC 32")
+    if hsf is None or hsf["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "HSFInstitutionalIndependenceAssessment.majorityAdequate" not in hsf["model_link"] or "Cameron J" not in hsf["limitations"]:
+        raise SystemExit("HSF majority adequate-independence proposition must remain distinct from Cameron J's concurrence")
     glenister = by_citation.get("[2011] ZACC 6")
     if glenister is None or glenister["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "GlenisterSection7Assessment.valid" not in glenister["model_link"] or "glenister_no_valid_assessment_without_international_law_consideration" not in glenister["model_link"]:
         raise SystemExit("Glenister section 7(2) anti-corruption independence proposition must link to its separated mechanism/assessment model")
@@ -84,7 +87,7 @@ def main() -> None:
     targeted = sum(row["integration_status"] == "TARGETED_PROPOSITION_MODELLED" for row in rows)
     lineage = sum(row["integration_status"] == "INTERPRETIVE_LINEAGE_MODELLED" for row in rows)
     initial = sum(row["integration_status"] == "INITIAL_REFERENCE_ONLY" for row in rows)
-    if (targeted, lineage, initial) != (8, 1, 2):
+    if (targeted, lineage, initial) != (9, 1, 2):
         raise SystemExit(f"Unexpected bounded case-law integration counts: {(targeted, lineage, initial)}")
     print(f"Validated {len(rows)} Constitutional Court authority records: {targeted} targeted propositions modelled, {lineage} remedial-lineage models, {initial} initial references; none is represented as fully integrated.")
 
