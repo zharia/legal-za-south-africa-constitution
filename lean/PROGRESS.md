@@ -4,7 +4,7 @@
 **Working branch:** `master`  
 **Tracker owner:** implementation workstream  
 **Last verified source baseline:** commit `e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49`  
-**Latest implementation commit:** `40787a2` (section 41(3) court-access gate and section 41(4) discretionary remittal permission; earlier verified work includes sections 8, 37 and 39).  
+**Latest implementation commit:** `920d868` (section 78 mediation committee composition/decision thresholds; section 79 NCOP participation and presidential assent sequence; section 77 section 214 direct-charge exception).  
 **Current status:** active; substantial formal model; not yet a complete semantic formalisation of current constitutional law.
 
 This file is the working progress ledger. It supersedes informal status summaries. Every item is classified as complete, in progress, or externally blocked. A checkbox is not marked complete merely because a heading or data type exists: semantic coverage requires the operative rule, qualifications, exceptions and temporal scope to be represented.
@@ -20,7 +20,10 @@ This file is the working progress ledger. It supersedes informal status summarie
 - [x] Tightened section 37(1)–(2): emergency declarations must operate prospectively and remain within the initial 21-day period; extensions require public debate and a positive duration not exceeding three months.
 - [x] Corrected the README's overconfident section 6 commencement statement: the publication/signature-date discrepancy remains unresolved and is now stated as such.
 - [x] Lean CI passed on `e6bb690` (build, source-baseline check, section-index check and placeholder guard).
-- [ ] Verify Lean CI for the current section 41 changes before marking this delta compiled.
+- [x] Formalised section 78 Mediation Committee composition (nine Assembly members and nine provincial delegates) and its five-from-each-group agreement threshold.
+- [x] Expanded section 79 to encode mandatory NCOP participation triggers, mandatory assent where reservations are accommodated, and the residual Constitutional Court route.
+- [x] Corrected section 77 money-Bill classification to exclude the section 214 direct-charge exception.
+- [x] Lean CI passed for section 41 refinement (`40787a2`); section 78/79/77 changes are awaiting their current run result.
 
 
 - [x] Created and pinned the Lean 4 / Lake project and CI build.
@@ -46,7 +49,7 @@ This file is the working progress ledger. It supersedes informal status summarie
 
 ### 2.1 Clause-level constitutional semantics
 
-**Current implementation note:** Chapter 3 now models section 41(3)'s court-access gate as requiring an organ-of-state dispute, reasonable settlement efforts and exhaustion of other remedies whenever court proceedings are brought. Section 41(4) is modelled as a discretionary legal permission to remit where the court is not satisfied; it is not encoded as a mandatory remittal duty.
+**Current implementation notes:** Chapter 3 models section 41(3)'s court-access gate and section 41(4)'s discretionary remittal permission. Chapter 4 now has more detailed rules for section 77's section 214 exception, section 78's Mediation Committee and section 79's reconsideration/assent sequence. These are targeted clause refinements, not an exhaustive audit of Chapter 4.
 
 - [x] Create a section-level source-to-module index for sections 1–243.
 - [ ] Complete the clause-by-clause matrix beneath each section: every subsection and paragraph needs a source citation, amendment status, model location and coverage classification. The section index has detected six omitted/defective heading labels and records them explicitly.
