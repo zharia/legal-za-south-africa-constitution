@@ -123,7 +123,7 @@ def render() -> str:
     lines = [
         "# Clause coverage and review status",
         "",
-        "Generated from CLAUSE_COVERAGE.tsv, the section review logs, and the Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 7, Chapter 12 and Chapter 14 numbered-clause audits.",
+        "Generated from CLAUSE_COVERAGE.tsv, the section review logs, and the Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 7, Chapter 8, Chapter 12 and Chapter 14 numbered-clause audits.",
         "This report distinguishes source indexing from semantic legal review.",
         "",
         "## Indexed source corpus",
@@ -246,7 +246,7 @@ def render() -> str:
         f"- The {len(clauses):,} clause/text records are a navigational index into the pinned English Markdown snapshot.",
         "- Generated clause paths are inferred from Markdown list indentation and have not been editorially validated.",
         "- A Lean module mapping is not proof that the clause's complete legal meaning is formalised.",
-        f"- The Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 7, Chapter 12 and Chapter 14 audits classify {len(chapter1_audit) + len(chapter2_audit) + len(chapter3_audit) + len(chapter4_audit) + len(chapter5_audit) + len(chapter6_audit) + len(chapter7_audit) + len(chapter8_audit) + len(chapter12_audit) + len(chapter14_audit):,} clauses: 1,100 PARTIAL and 24 MODELLED; {len(clauses) - len(chapter1_audit) - len(chapter2_audit) - len(chapter3_audit) - len(chapter4_audit) - len(chapter5_audit) - len(chapter6_audit) - len(chapter7_audit) - len(chapter12_audit) - len(chapter14_audit):,} remain UNASSESSED.",
+        f"- The Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 7, Chapter 8, Chapter 12 and Chapter 14 audits classify {len(chapter1_audit) + len(chapter2_audit) + len(chapter3_audit) + len(chapter4_audit) + len(chapter5_audit) + len(chapter6_audit) + len(chapter7_audit) + len(chapter8_audit) + len(chapter12_audit) + len(chapter14_audit):,} clauses: 1,224 PARTIAL and 24 MODELLED; {len(clauses) - len(chapter1_audit) - len(chapter2_audit) - len(chapter3_audit) - len(chapter4_audit) - len(chapter5_audit) - len(chapter6_audit) - len(chapter7_audit) - len(chapter12_audit) - len(chapter14_audit):,} remain UNASSESSED.",
         f"- The generated source register records 24 Chapter 1, 239 Chapter 2, 22 Chapter 3, 320 Chapter 4, 97 Chapter 5, 288 Chapter 6, 103 Chapter 7 and seven Chapter 12 clauses as PARTIAL and 24 Chapter 14 clauses as MODELLED, all historical-source-only; {len(clauses) - len(chapter1_audit) - len(chapter2_audit) - len(chapter3_audit) - len(chapter4_audit) - len(chapter5_audit) - len(chapter6_audit) - len(chapter12_audit) - len(chapter14_audit):,} other clause/text records remain UNASSESSED.",
         f"- The {len(all_reviews):,} targeted review-log entries record selected section-level model refinements only; they do not certify exhaustive review of every subsection or paragraph within those sections.",
         f"- The {len(reviews):,} Bill of Rights entries, {len(chapter14_reviews):,} Chapter 14 entries, and all ten clause audit files are explicitly HISTORICAL_SOURCE_ONLY; none establishes current-law currency or factual compliance.",
