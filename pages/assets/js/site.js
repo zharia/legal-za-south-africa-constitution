@@ -112,7 +112,7 @@
       renderMenu();
     }).catch(error => {
       console.error('Main menu index failed:', error);
-      chapterRoot.innerHTML = '<p class="menu-loading">The chapter index could not be loaded. <a href="{{ "/explore/" | relative_url }}">Open the Constitution explorer</a>.</p>';
+      chapterRoot.innerHTML = '<p class="menu-loading">The chapter index could not be loaded. <a href="' + (menu.dataset.explorerUrl || '/explore/') + '">Open the Constitution explorer</a>.</p>';
       if (menuCount) menuCount.textContent = 'Index unavailable';
     });
   }
