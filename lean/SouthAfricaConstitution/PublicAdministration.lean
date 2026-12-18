@@ -37,24 +37,33 @@ theorem section195_has_nine_values :
     section195Values.length = 9 := by rfl
 
 structure PublicServiceStandards where
-  basicValuesAndPrinciplesApplyAcrossAllSpheres : Prop
-  serviceStandardsSet : Prop
-  publicNeedsRespondedTo : Prop
+  highStandardOfProfessionalEthicsPromotedAndMaintained : Prop
+  efficientEconomicAndEffectiveResourceUsePromoted : Prop
+  developmentOrientedAdministration : Prop
+  servicesImpartialFairEquitableAndUnbiased : Prop
+  respondsToPeoplesNeeds : Prop
   publicEncouragedToParticipateInPolicyMaking : Prop
-  publicInformedOfServicesAndEntitlements : Prop
-  publicProvidedTimelyAccessibleAndAccurateInformation : Prop
-  humanPotentialMaximisedThroughGoodHRManagement : Prop
-  pastImbalancesAddressedToAchieveBroadRepresentation : Prop
+  accountableAdministration : Prop
+  timelyAccessibleAndAccurateInformationProvided : Prop
+  goodHRManagementAndCareerDevelopment : Prop
+  broadRepresentation : Prop
+  employmentBasedOnAbilityObjectivityAndFairness : Prop
+  pastImbalancesRedressed : Prop
 
 def PublicServiceStandards.compliant
     (s : PublicServiceStandards) : Prop :=
-  s.basicValuesAndPrinciplesApplyAcrossAllSpheres ∧
-  s.serviceStandardsSet ∧ s.publicNeedsRespondedTo ∧
+  s.highStandardOfProfessionalEthicsPromotedAndMaintained ∧
+  s.efficientEconomicAndEffectiveResourceUsePromoted ∧
+  s.developmentOrientedAdministration ∧
+  s.servicesImpartialFairEquitableAndUnbiased ∧
+  s.respondsToPeoplesNeeds ∧
   s.publicEncouragedToParticipateInPolicyMaking ∧
-  s.publicInformedOfServicesAndEntitlements ∧
-  s.publicProvidedTimelyAccessibleAndAccurateInformation ∧
-  s.humanPotentialMaximisedThroughGoodHRManagement ∧
-  s.pastImbalancesAddressedToAchieveBroadRepresentation
+  s.accountableAdministration ∧
+  s.timelyAccessibleAndAccurateInformationProvided ∧
+  s.goodHRManagementAndCareerDevelopment ∧
+  s.broadRepresentation ∧
+  s.employmentBasedOnAbilityObjectivityAndFairness ∧
+  s.pastImbalancesRedressed
 
 /-- Section 196: independent Public Service Commission oversight. -/
 structure PublicServiceCommission where
@@ -95,5 +104,154 @@ def PublicServiceEmployment.compliant
   e.fairPensionEntitlementProvidedByNationalLegislation ∧
   e.appointmentsAndPromotionsBasedOnAbilityObjectivityAndFairness ∧
   e.personnelPracticesDoNotUnfairlyDiscriminate
+
+
+/-- Section 195(2)–(6): scope, legislative implementation and the
+permissible differentiation of public-administration regimes. -/
+structure PublicAdministrationLegislativeFramework where
+  appliesToEverySphere : Prop
+  appliesToOrgansOfState : Prop
+  appliesToPublicEnterprises : Prop
+  nationalLegislationEnsuresPromotionOfValues : Prop
+  policyAppointmentsNotPrecluded : Prop
+  policyAppointmentsInPublicServiceRegulatedByNationalLaw : Prop
+  legislationMayDifferentiateBySectorAdministrationOrInstitution : Prop
+  natureAndFunctionsTakenIntoAccountWhenRegulating : Prop
+
+def PublicAdministrationLegislativeFramework.valid
+    (f : PublicAdministrationLegislativeFramework) : Prop :=
+  f.appliesToEverySphere ∧ f.appliesToOrgansOfState ∧
+  f.appliesToPublicEnterprises ∧
+  f.nationalLegislationEnsuresPromotionOfValues ∧
+  (f.policyAppointmentsNotPrecluded →
+    f.policyAppointmentsInPublicServiceRegulatedByNationalLaw) ∧
+  f.natureAndFunctionsTakenIntoAccountWhenRegulating
+
+/-- Section 196(1)–(5): one independent national Public Service Commission,
+with statutory functions, protection from interference and accountability. -/
+structure PublicServiceCommissionSafeguards where
+  singleCommissionForRepublic : Prop
+  independentAndImpartial : Prop
+  actsWithoutFearFavourOrPrejudice : Prop
+  servesEffectiveEfficientAdministrationAndProfessionalEthics : Prop
+  regulatedByNationalLegislation : Prop
+  stateAssistsAndProtectsCommission : Prop
+  noInterferenceWithCommission : Prop
+  accountableToNationalAssembly : Prop
+  reportsAtLeastAnnuallyToNationalAssembly : Prop
+
+def PublicServiceCommissionSafeguards.valid
+    (c : PublicServiceCommissionSafeguards) : Prop :=
+  c.singleCommissionForRepublic ∧ c.independentAndImpartial ∧
+  c.actsWithoutFearFavourOrPrejudice ∧
+  c.servesEffectiveEfficientAdministrationAndProfessionalEthics ∧
+  c.regulatedByNationalLegislation ∧ c.stateAssistsAndProtectsCommission ∧
+  c.noInterferenceWithCommission ∧ c.accountableToNationalAssembly ∧
+  c.reportsAtLeastAnnuallyToNationalAssembly
+
+/-- Section 196(4): the Commission's constitutional functions, including
+directions, reports, grievance remedies and personnel-practice advice. -/
+structure PublicServiceCommissionFunctions where
+  promotesSection195ValuesThroughoutPublicService : Prop
+  investigatesMonitorsAndEvaluatesOrganisationAdministrationAndPersonnel : Prop
+  proposesMeasuresForEffectiveAndEfficientPerformance : Prop
+  directsPersonnelProceduresToComplyWithSection195 : Prop
+  reportsFindingsDirectionsAdviceAndComplianceEvaluation : Prop
+  investigatesAndEvaluatesPersonnelPracticesOnOwnAccordOrComplaint : Prop
+  reportsToRelevantExecutiveAuthorityAndLegislature : Prop
+  investigatesEmployeeGrievancesAndRecommendsRemedies : Prop
+  monitorsAdherenceToApplicablePublicServiceProcedures : Prop
+  advisesNationalAndProvincialOrgansOnPersonnelPractices : Prop
+  additionalPowersMayBeAssignedByAct : Prop
+
+def PublicServiceCommissionFunctions.valid
+    (f : PublicServiceCommissionFunctions) : Prop :=
+  f.promotesSection195ValuesThroughoutPublicService ∧
+  f.investigatesMonitorsAndEvaluatesOrganisationAdministrationAndPersonnel ∧
+  f.proposesMeasuresForEffectiveAndEfficientPerformance ∧
+  f.directsPersonnelProceduresToComplyWithSection195 ∧
+  f.reportsFindingsDirectionsAdviceAndComplianceEvaluation ∧
+  f.investigatesAndEvaluatesPersonnelPracticesOnOwnAccordOrComplaint ∧
+  f.reportsToRelevantExecutiveAuthorityAndLegislature ∧
+  f.investigatesEmployeeGrievancesAndRecommendsRemedies ∧
+  f.monitorsAdherenceToApplicablePublicServiceProcedures ∧
+  f.advisesNationalAndProvincialOrgansOnPersonnelPractices
+
+/-- Section 196(7): fourteen commissioners comprise five national
+appointees and one nominee from each of the nine provinces. -/
+structure PublicServiceCommissionComposition where
+  nationalCommissioners : Nat
+  provincialCommissioners : Nat
+  totalCommissioners : Nat
+  nationalAssemblyApprovesFive : Prop
+  eachProvincialPremierNominatesOne : Prop
+
+def PublicServiceCommissionComposition.valid
+    (c : PublicServiceCommissionComposition) : Prop :=
+  c.nationalCommissioners = 5 ∧ c.provincialCommissioners = 9 ∧
+  c.totalCommissioners = 14 ∧
+  c.totalCommissioners = c.nationalCommissioners + c.provincialCommissioners ∧
+  c.nationalAssemblyApprovesFive ∧ c.eachProvincialPremierNominatesOne
+
+/-- Section 196(8)–(10): proportional committee recommendation, majority
+approval and statutory appointment procedure. -/
+structure PublicServiceCommissionAppointment where
+  recommendedByProportionallyComposedAssemblyCommittee : Prop
+  nationalAssemblyApprovalVotes : Nat
+  totalNationalAssemblyMembers : Nat
+  provincialNomineeRecommendedByProportionallyComposedCommittee : Prop
+  provincialLegislatureApprovalVotes : Nat
+  totalProvincialLegislatureMembers : Nat
+  appointmentProcedureRegulatedByNationalAct : Prop
+
+def PublicServiceCommissionAppointment.valid
+    (a : PublicServiceCommissionAppointment) : Prop :=
+  (a.recommendedByProportionallyComposedAssemblyCommittee →
+    a.nationalAssemblyApprovalVotes * 2 >
+      a.totalNationalAssemblyMembers) ∧
+  (a.provincialNomineeRecommendedByProportionallyComposedCommittee →
+    a.provincialLegislatureApprovalVotes * 2 >
+      a.totalProvincialLegislatureMembers) ∧
+  a.appointmentProcedureRegulatedByNationalAct
+
+/-- Section 196(11)–(13): commissioner eligibility, renewable-once tenure,
+removal and the President's duty to give effect to the resolution. -/
+structure PublicServiceCommissionerTenure where
+  southAfricanCitizen : Prop
+  fitAndProper : Prop
+  knowledgeOrExperienceInAdministrationManagementOrPublicServices : Prop
+  yearsInOffice : Nat
+  additionalTermOnlyOnce : Prop
+  nominatedByPremier : Prop
+  misconductIncapacityOrIncompetenceFoundByCommittee : Prop
+  committeeBelongsToNationalOrRelevantProvincialLegislature : Prop
+  removalResolutionVotes : Nat
+  totalRelevantLegislatureMembers : Nat
+  presidentRemovesAfterResolutionOrPremierNotice : Prop
+  mayExerciseCommissionPowersInProvince : Prop
+
+def PublicServiceCommissionerTenure.valid
+    (c : PublicServiceCommissionerTenure) : Prop :=
+  c.southAfricanCitizen ∧ c.fitAndProper ∧
+  c.knowledgeOrExperienceInAdministrationManagementOrPublicServices ∧
+  c.yearsInOffice = 5 ∧ c.additionalTermOnlyOnce ∧
+  (c.misconductIncapacityOrIncompetenceFoundByCommittee →
+    c.committeeBelongsToNationalOrRelevantProvincialLegislature ∧
+    c.removalResolutionVotes * 2 > c.totalRelevantLegislatureMembers ∧
+    c.presidentRemovesAfterResolutionOrPremierNotice)
+
+/-- Section 197(3)–(4): political viewpoint is not a lawful basis for
+favour or prejudice; provinces manage their administrations' personnel
+within uniform public-service norms and standards. -/
+structure PublicServicePoliticalNeutralityAndProvincialControl where
+  noFavourOrPrejudiceSolelyForPoliticalSupport : Prop
+  provincialGovernmentControlsRecruitmentAppointmentPromotionTransferAndDismissal : Prop
+  provincialPersonnelDecisionsWithinUniformNationalNormsAndStandards : Prop
+
+def PublicServicePoliticalNeutralityAndProvincialControl.valid
+    (p : PublicServicePoliticalNeutralityAndProvincialControl) : Prop :=
+  p.noFavourOrPrejudiceSolelyForPoliticalSupport ∧
+  p.provincialGovernmentControlsRecruitmentAppointmentPromotionTransferAndDismissal ∧
+  p.provincialPersonnelDecisionsWithinUniformNationalNormsAndStandards
 
 end SouthAfricaConstitution.PublicAdministration
