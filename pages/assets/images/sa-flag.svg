@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="t"><title id="t">Flag of South Africa</title><path fill="#de3831" d="M0 0h900v300H450z"/><path fill="#fff" d="M0 0h900v300H450z" transform="translate(0 300)"/><path fill="#002395" d="M0 300h900v300H0z"/><path fill="#fff" d="M0 0l450 300L0 600z"/><path fill="#ffb612" d="M0 0l450 300L0 600l-70-70 360-230L-70 70z" transform="translate(70 0)"/><path fill="#007a4d" d="M0 0l450 300L0 600H0V450l330-150L0 150z"/><path fill="#000" d="M0 75l337 225L0 525z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="title desc">
+<title id="title">Flag of South Africa</title>
+<desc id="desc">The South African national flag, with a green Y, black triangle, gold border, and red, blue and white fields.</desc>
+<path fill="#de3831" d="M0 0h900v300H0z"/>
+<path fill="#fff" d="M0 280h900v40H0z"/>
+<path fill="#002395" d="M0 300h900v300H0z"/>
+<path fill="#fff" d="M0 0 360 280h540v40H360L0 600v-60l280-240L0 60z"/>
+<path fill="#007a4d" d="M0 50 300 280h600v40H300L0 550z"/>
+<path fill="#ffb612" d="M0 0 360 300 0 600z"/>
+<path fill="#000" d="M0 38 305 300 0 562z"/>
+</svg>
