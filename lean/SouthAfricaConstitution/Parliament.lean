@@ -1067,4 +1067,9 @@ def ParliamentaryActSafekeeping.valid
   a.signedCopyIsConclusiveEvidence ∧
   a.afterPublicationEntrustedToConstitutionalCourt
 
+theorem section82_requires_constitutional_court_custody
+    (a : ParliamentaryActSafekeeping)
+    (h : a.valid) :
+    a.afterPublicationEntrustedToConstitutionalCourt := h.2
+
 end SouthAfricaConstitution.Parliament
