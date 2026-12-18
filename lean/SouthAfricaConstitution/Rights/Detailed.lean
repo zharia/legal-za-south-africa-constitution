@@ -941,7 +941,7 @@ def PublicEducationLanguageRight.guaranteed
       r.equitableAccessConsidered ∧ r.practicabilityConsidered ∧
       r.needToRedressPastRacialDiscriminationConsidered)
 
-theorem section29_2_does_not_impose_public_school_language_duties_outside_scope
+theorem section29_2_does_not_impose_public_institution_language_duties_outside_scope
     (r : PublicEducationLanguageRight)
     (hNotPublicInstitution : ¬ r.publicEducationalInstitution) :
     r.guaranteed := by
