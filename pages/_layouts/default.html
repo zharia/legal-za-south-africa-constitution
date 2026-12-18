@@ -46,6 +46,7 @@
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu">Menu <span aria-hidden="true">☰</span></button>
   <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
     <a href="{{ '/constitution/' | relative_url }}"{% if page.url contains '/constitution' %} aria-current="page"{% endif %}>The Constitution</a>
+    <a href="{{ '/explore/' | relative_url }}"{% if page.url contains '/explore' %} aria-current="page"{% endif %}>Explore</a>
     <a href="{{ '/formalisation/' | relative_url }}"{% if page.url contains '/formalisation' %} aria-current="page"{% endif %}>Lean & formalisation</a>
     <a href="{{ '/possibilities/' | relative_url }}"{% if page.url contains '/possibilities' %} aria-current="page"{% endif %}>What becomes possible</a>
     <a href="{{ '/project/' | relative_url }}"{% if page.url contains '/project' %} aria-current="page"{% endif %}>The project</a>
