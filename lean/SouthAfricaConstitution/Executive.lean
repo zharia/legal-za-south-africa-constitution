@@ -241,21 +241,51 @@ def ExecutiveEthics.compliant (e : ExecutiveEthics) : Prop :=
 
 /-- Sections 97–99 distinguish transfer, temporary assignment and
 inter-sphere assignment of executive functions. -/
+inductive PresidentialFunctionTransferKind where
+  | administrationOfLegislation
+  | statutoryPowerOrFunction
+  deriving DecidableEq, Repr
+
 structure InterMemberFunctionTransfer where
   transferByPresidentialProclamation : Prop
-  administrationOrFunctionEntrustedToAnotherMember : Prop
+  sourceEntrustedToAnotherCabinetMember : Prop
+  transferredToCabinetMember : Prop
+  kind : PresidentialFunctionTransferKind
 
+def InterMemberFunctionTransfer.valid
+    (t : InterMemberFunctionTransfer) : Prop :=
+  t.transferByPresidentialProclamation ∧
+  t.sourceEntrustedToAnotherCabinetMember ∧ t.transferredToCabinetMember
+
+/-- Section 98 permits temporary assignment only where the other member is
+absent from office or unable to exercise the relevant power or function. -/
 structure TemporaryExecutiveAssignment where
-  recipientMemberAbsentOrUnable : Prop
+  recipientMemberAbsent : Prop
+  recipientMemberUnableToAct : Prop
   assignedPowerOrFunctionBelongsToAnotherMember : Prop
+  temporaryAssignmentMade : Prop
+
+def TemporaryExecutiveAssignment.valid
+    (a : TemporaryExecutiveAssignment) : Prop :=
+  (a.recipientMemberAbsent ∨ a.recipientMemberUnableToAct) ∧
+  a.assignedPowerOrFunctionBelongsToAnotherMember ∧
+  a.temporaryAssignmentMade
+
+inductive InterSphereAssignmentRecipient where
+  | provincialExecutiveCouncilMember
+  | municipalCouncil
+  deriving DecidableEq, Repr
 
 structure InterSphereFunctionAssignment where
+  recipient : InterSphereAssignmentRecipient
+  powerOrFunctionExercisedUnderActOfParliament : Prop
   agreementBetweenCabinetMemberAndRecipient : Prop
   consistentWithEnablingAct : Prop
   takesEffectByPresidentialProclamation : Prop
 
 def InterSphereFunctionAssignment.valid
     (a : InterSphereFunctionAssignment) : Prop :=
+  a.powerOrFunctionExercisedUnderActOfParliament ∧
   a.agreementBetweenCabinetMemberAndRecipient ∧
   a.consistentWithEnablingAct ∧ a.takesEffectByPresidentialProclamation
 
