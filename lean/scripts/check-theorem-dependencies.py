@@ -44,6 +44,8 @@ CHAIN_ANCHORS = {
     "SouthAfricaConstitution/Rights.lean": [
         "completeSection7MatrixHasExactly108UniqueAssessments",
         "section36_no_justification_without_law_of_general_application",
+        "section38_appropriate_relief_must_protect_and_enforce",
+        "section38_no_appropriate_relief_without_constitutional_need",
         "section36_no_justification_when_a_listed_factor_is_omitted",
     ],
     "SouthAfricaConstitution/Parliament.lean": [
@@ -86,6 +88,7 @@ def main() -> None:
     for anchor in (
         "exhaustive declaration-level dependency DAG has not yet been generated",
         "section36_no_justification_without_law_of_general_application",
+        "section38_appropriate_relief_must_protect_and_enforce",
         "section82_requires_constitutional_court_custody",
         "section204_secretariat_functions_under_responsible_cabinet_member",
         "section221_oneA_requires_both_list_compilation_participation_routes",
