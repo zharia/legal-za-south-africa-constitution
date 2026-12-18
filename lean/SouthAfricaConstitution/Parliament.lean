@@ -186,13 +186,121 @@ structure Section75CouncilVote where
   totalDelegates : Nat
   votesFor : Nat
   votesAgainst : Nat
-  presidingDelegateCastsDecidingVoteOnTie : Prop
+  tieResolvedInFavour : Prop
+  tieResolvedByPresidingDelegate : Prop
 
 def Section75CouncilVote.quorumSatisfied (v : Section75CouncilVote) : Prop :=
   v.delegatesPresent * 3 ≥ v.totalDelegates
 
 def Section75CouncilVote.passed (v : Section75CouncilVote) : Prop :=
   v.votesFor > v.votesAgainst ∨
-  (v.votesFor = v.votesAgainst ∧ v.presidingDelegateCastsDecidingVoteOnTie)
+  (v.votesFor = v.votesAgainst ∧ v.tieResolvedInFavour ∧
+    v.tieResolvedByPresidingDelegate)
+
+
+/-! ## Section 74: constitutional amendment entrenchment -/
+
+inductive AmendmentCategory where
+  | section1OrSection74Subsection1
+  | billOfRightsChapter2
+  | otherConstitutionalProvision
+  deriving DecidableEq, Repr
+
+structure ConstitutionalAmendmentVote where
+  category : AmendmentCategory
+  assemblyVotesFor : Nat
+  assemblyTotalMembers : Nat
+  provincesVotingFor : Nat
+  councilRequiredForThisAmendment : Prop
+  requiredAffectedProvinceApprovalObtained : Prop
+
+def ConstitutionalAmendmentVote.assemblyThresholdMet
+    (v : ConstitutionalAmendmentVote) : Prop :=
+  match v.category with
+  | .section1OrSection74Subsection1 =>
+      v.assemblyVotesFor * 100 ≥ v.assemblyTotalMembers * 75
+  | .billOfRightsChapter2 | .otherConstitutionalProvision =>
+      v.assemblyVotesFor * 3 ≥ v.assemblyTotalMembers * 2
+
+def ConstitutionalAmendmentVote.provinceThresholdMet
+    (v : ConstitutionalAmendmentVote) : Prop :=
+  v.provincesVotingFor ≥ 6
+
+def ConstitutionalAmendmentVote.valid (v : ConstitutionalAmendmentVote) : Prop :=
+  v.assemblyThresholdMet ∧
+  (v.councilRequiredForThisAmendment → v.provinceThresholdMet) ∧
+  v.requiredAffectedProvinceApprovalObtained
+
+/-- Section 74(3)(b): NCOP approval is required for specified amendments
+affecting the Council or provincial boundaries, powers, functions,
+institutions or provincial matters. -/
+structure AmendmentPublicProcess where
+  particularsPublishedAtLeast30DaysBeforeIntroduction : Prop
+  submittedToProvincialLegislaturesForViews : Prop
+  councilPublicDebateWhereCouncilApprovalNotRequired : Prop
+  notPutToAssemblyVoteWithin30DaysOfIntroductionOrTabling : Prop
+  publicAndProvincialCommentsSubmittedForTabling : Prop
+
+/-- Section 75(2) ordinary Bill route and section 76(1) provincial Bill route
+remain distinct in the principal procedure type above. -/
+inductive MoneyBillSubject where
+  | appropriation
+  | imposeNationalTaxLevyDutyOrSurcharge
+  | abolishReduceOrExemptNationalTaxLevyDutyOrSurcharge
+  | directChargeAgainstNationalRevenueFund
+  deriving DecidableEq, Repr
+
+def section77MoneyBillSubjects : List MoneyBillSubject :=
+  [ .appropriation, .imposeNationalTaxLevyDutyOrSurcharge
+  , .abolishReduceOrExemptNationalTaxLevyDutyOrSurcharge
+  , .directChargeAgainstNationalRevenueFund ]
+
+structure MoneyBillClassification where
+  subject : MoneyBillSubject
+  onlyPermittedIncidentalOrTaxAndDirectChargeMatters : Prop
+
+def MoneyBillClassification.valid (b : MoneyBillClassification) : Prop :=
+  b.onlyPermittedIncidentalOrTaxAndDirectChargeMatters
+
+/-- Section 79: the President assents or refers a Bill back on constitutional
+reservations; after reconsideration a residual referral to the Constitutional
+Court is available in the circumstances specified by the section. -/
+structure PresidentialBillDecision where
+  billPassedByParliament : Prop
+  presidentAssentsAndSigns : Prop
+  constitutionalReservationsExist : Prop
+  billReferredBackForReconsideration : Prop
+  reservationsFullyAccommodatedAfterReconsideration : Prop
+  referredToConstitutionalCourt : Prop
+
+def PresidentialBillDecision.compliant
+    (d : PresidentialBillDecision) : Prop :=
+  d.billPassedByParliament →
+    (d.presidentAssentsAndSigns ∨
+      (d.constitutionalReservationsExist ∧
+       d.billReferredBackForReconsideration))
+
+/-- Section 80: one third of National Assembly members may apply within
+30 days after assent for constitutional review of an Act. -/
+structure ParliamentaryConstitutionalChallenge where
+  membersSupporting : Nat
+  totalAssemblyMembers : Nat
+  daysAfterAssent : Nat
+  seeksDeclarationOfUnconstitutionality : Prop
+
+def ParliamentaryConstitutionalChallenge.eligible (a : ParliamentaryConstitutionalChallenge) : Prop :=
+  a.membersSupporting * 3 ≥ a.totalAssemblyMembers ∧
+  a.daysAfterAssent ≤ 30 ∧ a.seeksDeclarationOfUnconstitutionality
+
+/-- Section 81: an assented Act takes effect on publication or a date
+determined by the Act. -/
+structure ActCommencement where
+  assentedAndSigned : Prop
+  published : Prop
+  commencementDateDeterminedByAct : Prop
+
+def ActCommencement.effective (a : ActCommencement) : Prop :=
+  a.assentedAndSigned ∧
+  (a.published ∨ a.commencementDateDeterminedByAct)
 
 end SouthAfricaConstitution.Parliament
