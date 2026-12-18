@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the 333-record Chapter 4 clause audit against source and Lean declarations."""
+"""Validate the 338-record Chapter 4 clause audit against source and Lean declarations."""
 from __future__ import annotations
 
 import csv
@@ -33,8 +33,8 @@ def main() -> None:
         row for row in read_tsv(COVERAGE)
         if row["record_type"] == "clause" and int(row["section"]) in tuple(range(42, 83))
     ]
-    if len(indexed) != 333 or len(audit) != 333:
-        fail(f"expected 333 indexed and audited clauses; found {len(indexed)} and {len(audit)}")
+    if len(indexed) != 338 or len(audit) != 338:
+        fail(f"expected 338 indexed and audited clauses; found {len(indexed)} and {len(audit)}")
     if set(audit[0]) != FIELDS:
         fail("audit columns do not match the required schema")
 
@@ -79,7 +79,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 4 clause set")
-    print("Validated all 333 Chapter 4 clauses: 333 partial; historical-source-only.")
+    print("Validated all 338 Chapter 4 clauses: 338 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
