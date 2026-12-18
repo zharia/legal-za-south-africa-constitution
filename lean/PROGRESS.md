@@ -4,7 +4,7 @@
 **Working branch:** `master`  
 **Tracker owner:** implementation workstream  
 **Last verified source baseline:** commit `e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49`  
-**Latest implementation commit:** `e04edf8` (corrected section 8(3)–(4) operative predicates and expanded section 39(1)–(3) formalisation).  
+**Latest implementation commit:** `e3f1491` (sections 8 and 39 semantics; section 37 prospective operation and duration limits).  
 **Current status:** active; substantial formal model; not yet a complete semantic formalisation of current constitutional law.
 
 This file is the working progress ledger. It supersedes informal status summaries. Every item is classified as complete, in progress, or externally blocked. A checkbox is not marked complete merely because a heading or data type exists: semantic coverage requires the operative rule, qualifications, exceptions and temporal scope to be represented.
@@ -17,6 +17,7 @@ This file is the working progress ledger. It supersedes informal status summarie
 - [x] Formalised section 8(3)(a) as a conditional court duty where legislation does not give effect to a right; separated application of common law from necessary development and proved the relevant implication.
 - [x] Kept section 8(3)(b)'s section 36 constraint and corrected section 8(4) so a claimed juristic-person entitlement must satisfy both nature-of-right and nature-of-entity compatibility predicates.
 - [x] Expanded section 39(1)–(3): mandatory values and international-law consideration, permissive foreign-law consideration, development of legislation/common law/customary law, and preservation of additional consistent rights.
+- [x] Tightened section 37(1)–(2): emergency declarations must operate prospectively and remain within the initial 21-day period; extensions require public debate and a positive duration not exceeding three months.
 - [x] Corrected the README's overconfident section 6 commencement statement: the publication/signature-date discrepancy remains unresolved and is now stated as such.
 - [x] Lean CI passed on `c321861` (build, source-baseline check, section-index check and placeholder guard).
 
