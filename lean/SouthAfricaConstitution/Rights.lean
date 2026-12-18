@@ -1044,6 +1044,16 @@ def CommonLawLimitingDevelopment.permitted
     (d : CommonLawLimitingDevelopment) : Prop :=
   d.commonLawRuleLimitsRight → d.section36AssessmentPermitsLimitation
 
+/-- A common-law development that limits a right is not permitted
+without a section 36(1)-compliant limitation assessment. -/
+theorem section8_three_b_limiting_development_requires_section36
+    (d : CommonLawLimitingDevelopment)
+    (hLimits : d.commonLawRuleLimitsRight)
+    (hNotPermitted : ¬ d.section36AssessmentPermitsLimitation) :
+    ¬ d.permitted := by
+  intro h
+  exact hNotPermitted (h hLimits)
+
 /-- Section 8(4): an asserted extent of juristic-person entitlement
 must be justified by the nature of the right and the nature of the entity.
 The compatibility predicates are evaluative inputs, not inferred facts. -/
