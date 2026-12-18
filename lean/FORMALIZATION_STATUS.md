@@ -19,7 +19,8 @@
 - [ ] Publish a complete interpretation register for contested terms and open-textured standards.
 - [ ] Audit all axioms and imported dependencies.
 - [ ] Add negative consistency checks showing unsupported conclusions are not derivable.
-- [x] Add source-corpus integrity check for all 33 English Markdown files in CI.\n- [ ] Add provision-reference resolution checks.
+- [x] Add source-corpus integrity check for all 33 English Markdown files in CI.
+- [ ] Add provision-reference resolution checks.
 
 ## Coverage by chapter
 
@@ -56,7 +57,7 @@
 
 ### Chapters 3–14
 
-- [x] **Chapter 3:** three-sphere structure, co-operative-government principles, mechanisms and dispute-settlement sequence.
+- [x] **Chapter 3:** three-sphere structure, co-operative-government principles, mechanisms, section 41(3) court-access gate (reasonable settlement efforts and exhaustion of remedies), and section 41(4) discretionary remittal permission.
 - [x] **Chapter 4:** two Houses, legislative authority, Assembly/NCOP composition, Bill routes, voting/quorum, amendment thresholds, money Bills, assent, constitutional challenges and commencement.
 - [x] **Chapter 5:** President, election/assumption/term/removal, acting succession, Cabinet, ethics, accountability, executive assignments, provincial intervention and no-confidence motions.
 - [x] **Chapter 6:** nine provinces, provincial legislatures, Premier/Executive Council, provincial executive authority, provincial constitutions and national/provincial legislative conflicts.
@@ -78,8 +79,10 @@
 - [x] Schedule 2 oath office groups and judicial oath commitments.
 - [x] Schedule 3 nomination, secret-ballot, majority, elimination/tie and NCOP delegate-allocation procedures.
 - [x] Schedules 4 and 5 functional-area lists in Parts A and B, with count theorems.
-- [x] Schedule 6's 28-item subject index and four annexure identifiers.\n- [ ] Formalise all operative clauses and temporal effects in Schedule 6 and Annexures A–D.
-- [x] Enumerate the eleven Acts in the supplied Schedule 7 repeal table.\n- [ ] Audit repeal qualifications, saving provisions and continuing effects against authoritative law.
+- [x] Schedule 6's 28-item subject index and four annexure identifiers.
+- [ ] Formalise all operative clauses and temporal effects in Schedule 6 and Annexures A–D.
+- [x] Enumerate the eleven Acts in the supplied Schedule 7 repeal table.
+- [ ] Audit repeal qualifications, saving provisions and continuing effects against authoritative law.
 - [ ] Audit schedule amendments, repealed transitional schedules and annexures.
 
 ## Proof programme
