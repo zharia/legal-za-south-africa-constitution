@@ -115,13 +115,24 @@ structure ElectoralRight where
   citizen : Prop
   freeFairAndRegularLegislativeElections : Prop
   adultCitizen : Prop
+  mayVoteInLegislativeElection : Prop
   voteInSecret : Prop
   standForPublicOffice : Prop
   holdOfficeIfElected : Prop
 
 def ElectoralRight.guaranteed (r : ElectoralRight) : Prop :=
   r.citizen ∧ r.freeFairAndRegularLegislativeElections ∧
-  (r.adultCitizen → r.voteInSecret ∧ r.standForPublicOffice ∧ r.holdOfficeIfElected)
+  (r.adultCitizen →
+    r.mayVoteInLegislativeElection ∧ r.voteInSecret ∧
+    r.standForPublicOffice ∧ r.holdOfficeIfElected)
+
+theorem adultCitizenElectoralRightIncludesVoteAndSecretBallot
+    (r : ElectoralRight)
+    (h : r.guaranteed)
+    (hAdultCitizen : r.adultCitizen) :
+    r.mayVoteInLegislativeElection ∧ r.voteInSecret := by
+  have hRights := h.2.2 hAdultCitizen
+  exact ⟨hRights.1, hRights.2.1⟩
 
 /-- Section 20: citizenship may not be taken from a citizen. -/
 structure CitizenshipNonDeprivation where
