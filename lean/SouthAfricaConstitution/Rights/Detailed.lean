@@ -1291,3 +1291,75 @@ theorem tac_programme_includes_counselling_testing_and_training
       p.counsellorTrainingProvidedWhereNecessary := by
   rcases h with ⟨_, _, _, hCounsellingAndTesting, _, _, _, hTraining⟩
   exact ⟨hCounsellingAndTesting, hTraining⟩
+
+
+/-- *Mazibuko* (paras 56–67, 71–79 and 160–169): section 27 review assesses
+the reasonableness of the measures adopted in their context, with regard to
+available resources and progressive realisation. The judgment does not set
+one universal numerical quantity of water or invite judicial substitution
+of a preferred policy. -/
+structure MazibukoWaterPolicyReview where
+  withinAvailableResources : Prop
+  progressivelyRealisesAccessToWater : Prop
+  reasonableMeasuresAdopted : Prop
+  policyEvaluatedInItsContext : Prop
+  impactOnAffectedResidentsConsidered : Prop
+  courtDoesNotSubstitutePreferredPolicy : Prop
+  noUniversalFixedQuantityPrescribed : Prop
+
+def MazibukoWaterPolicyReview.compliant
+    (r : MazibukoWaterPolicyReview) : Prop :=
+  r.withinAvailableResources ∧
+  r.progressivelyRealisesAccessToWater ∧
+  r.reasonableMeasuresAdopted ∧
+  r.policyEvaluatedInItsContext ∧
+  r.impactOnAffectedResidentsConsidered ∧
+  r.courtDoesNotSubstitutePreferredPolicy ∧
+  r.noUniversalFixedQuantityPrescribed
+
+theorem mazibuko_reasonableness_review_does_not_substitute_preferred_policy
+    (r : MazibukoWaterPolicyReview) (h : r.compliant) :
+    r.courtDoesNotSubstitutePreferredPolicy := by
+  rcases h with ⟨_, _, _, _, _, hNoSubstitution, _⟩
+  exact hNoSubstitution
+
+theorem mazibuko_judgment_does_not_set_universal_fixed_water_quantity
+    (r : MazibukoWaterPolicyReview) (h : r.compliant) :
+    r.noUniversalFixedQuantityPrescribed := by
+  rcases h with ⟨_, _, _, _, _, _, hNoFixedQuantity⟩
+  exact hNoFixedQuantity
+
+/-- *Glenister* (paras 189–208, enessentially 213–227): where the state
+establishes an anti-corruption body to discharge its section 7(2) duties, the
+body must have adequate structural and operational independence. The state
+retains a range of reasonable institutional designs. -/
+structure GlenisterAntiCorruptionInstitution where
+  dischargesPositiveSection7Duty : Prop
+  structurallyIndependent : Prop
+  operationallyIndependent : Prop
+  secureTenureSafeguards : Prop
+  adequateResources : Prop
+  effectiveInvestigativeCapacity : Prop
+  stateRetainsChoiceAmongReasonableDesigns : Prop
+
+def GlenisterAntiCorruptionInstitution.adequate
+    (i : GlenisterAntiCorruptionInstitution) : Prop :=
+  i.dischargesPositiveSection7Duty ∧
+  i.structurallyIndependent ∧
+  i.operationallyIndependent ∧
+  i.secureTenureSafeguards ∧
+  i.adequateResources ∧
+  i.effectiveInvestigativeCapacity ∧
+  i.stateRetainsChoiceAmongReasonableDesigns
+
+theorem glenister_anti_corruption_body_requires_structural_and_operational_independence
+    (i : GlenisterAntiCorruptionInstitution) (h : i.adequate) :
+    i.structurallyIndependent ∧ i.operationallyIndependent := by
+  rcases h with ⟨_, hStructural, hOperational, _, _, _, _⟩
+  exact ⟨hStructural, hOperational⟩
+
+theorem glenister_state_retains_reasonable_institutional_design_choice
+    (i : GlenisterAntiCorruptionInstitution) (h : i.adequate) :
+    i.stateRetainsChoiceAmongReasonableDesigns := by
+  rcases h with ⟨_, _, _, _, _, _, hDesignChoice⟩
+  exact hDesignChoice
