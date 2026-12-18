@@ -1068,6 +1068,25 @@ def JuristicPersonEntitlement.withinSection8
     (e.extentCompatibleWithNatureOfRight ∧
       e.extentCompatibleWithNatureOfJuristicPerson)
 
+/-- A juristic-person entitlement claim is not justified if either
+the nature of the right or the nature of the entity is incompatible with
+the claimed extent. -/
+theorem section8_four_no_entitlement_without_both_compatibilities
+    (e : JuristicPersonEntitlement)
+    (hClaim : e.entitlementClaimed)
+    (hNotRightCompatible : ¬ e.extentCompatibleWithNatureOfRight) :
+    ¬ e.withinSection8 := by
+  intro hWithin
+  exact hNotRightCompatible (hWithin hClaim).1
+
+theorem section8_four_no_entitlement_without_entity_compatibility
+    (e : JuristicPersonEntitlement)
+    (hClaim : e.entitlementClaimed)
+    (hNotEntityCompatible : ¬ e.extentCompatibleWithNatureOfJuristicPerson) :
+    ¬ e.withinSection8 := by
+  intro hWithin
+  exact hNotEntityCompatible (hWithin hClaim).2
+
 theorem juristic_person_entitlement_requires_both_compatibilities
     (e : JuristicPersonEntitlement)
     (h : e.withinSection8)
