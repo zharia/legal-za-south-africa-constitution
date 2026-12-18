@@ -40,3 +40,9 @@ img{height:auto}
   .skip-link,.card{transition:none}
   .card:hover,.button:hover{transform:none}
 }
+
+/* Progressive enhancement: content remains visible when JavaScript is unavailable. */
+.reveal{opacity:1;transform:none}
+.js-enabled .reveal{opacity:0;transform:translateY(24px)}
+.js-enabled .reveal.is-visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js-enabled .reveal{opacity:1;transform:none}}
