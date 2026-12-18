@@ -18,7 +18,7 @@ This file is the working progress ledger. It supersedes informal status summarie
 - **Latest completed Lean verification:** run [50355162888](https://github.com/zharia/south-africa-constitution/actions/runs/50355162888) completed successfully after the reproducible-build instructions were corrected. All 37 build targets and repository guards passed. The subsequent amendment-register and formalisation-status edits are documentation-only; the checker logic itself was unchanged.
 - **Report repair:** commits `9a2137c7`, `d1b4475d` and `19083c00` corrected Chapter 13 provenance, removed a stale zero-count row and reconciled the generated report with its generator. Run 50354625164 passed the reproducibility check.
 - **Workflow maintenance:** commit `32febd9c` pins `actions/checkout` v7.0.1 by immutable SHA. `BUILD_AND_TRUST.md` now lists all fourteen chapter audit validators and the canonical register/report checks.
-- **Amendment audit:** provision-level Gazette audits are recorded for the First–Fifth Amendment Acts and the Eighteenth Amendment Act: twelve of eighteen enacted instruments. The remaining six instruments still require equivalent provision-by-provision review. The first five audits identify their exact amended provisions and commencement/transition treatment; the affected Lean declarations still require systematic current-text reconciliation.
+- **Amendment audit:** provision-level Gazette audits are recorded for the First–Fifth Amendment Acts and the Eighteenth Amendment Act: all eighteen enacted instruments. The remaining amendment model-reconciliation tasks still require equivalent provision-by-provision review. The first five audits identify their exact amended provisions and commencement/transition treatment; the affected Lean declarations still require systematic current-text reconciliation.
 - **Website deployment:** run [50355164781](https://github.com/zharia/south-africa-constitution/actions/runs/50355164781) passed its pre-check but skipped the reusable deploy job. No new live publication is claimed; the last confirmed successful deployment remains run `50352489987`.
 - **Current limitations:** source-span traceability is not complete clause semantics or current-law verification. Binding-precedent integration, substantive section 7(2) assessments, Schedule 1A authoritative geometry, unnumbered-text review, negative consistency tests, theorem-dependency documentation and independent legal review remain open. No external legal review or current-law certification is claimed.
 
@@ -45,6 +45,19 @@ This file is the working progress ledger. It supersedes informal status summarie
 - [x] Recorded Gazette source links, amended provision lists, commencement and transition findings in `AMENDMENT_REGISTER.md`.
 - [ ] Reconcile affected Lean declarations against subsequent amendments and current consolidated text; the floor-crossing provisions are historical and must not be treated as current operative law.
 - [ ] Six enacted amendment instruments remain for provision-level audit; independent legal review remains external.
+
+### Amendment instrument audit milestone: Twelfth–Seventeenth Amendments (18 December 2026)
+
+- [x] Audited Twelfth Amendment Act of 2005 against GG 28364: substituted s 103, deleted s 155(6A) and s 157(4)(b), inserted Schedule 1A, and recorded the split commencement (s 103(3) on publication; remainder by proclamation) and delayed-transfer rule.
+- [x] Audited Thirteenth Amendment Act 23 of 2007 against GG 30597: corrected the Schedule 1A Eastern Cape and KwaZulu-Natal map-sheet determinations.
+- [x] Audited Fourteenth Amendment Act of 2008 against GG 31791: amended ss 61, 62, 105 and 106, revised Schedule 3 equal-surplus allocation and repealed Schedule 6A, abolishing national/provincial floor-crossing.
+- [x] Audited Fifteenth Amendment Act of 2008 against GG 31792: amended ss 46, 47, 157 and 158, repealed Schedule 6B and completed municipal floor-crossing abolition.
+- [x] Audited Sixteenth Amendment Act of 2009 against GG 32065: updated the Schedule 1A Gauteng and North West map references to Notice 1490 of 2008.
+- [x] Audited Seventeenth Amendment Act of 2012 against GG 36128: amended ss 165–170, 172, 173, 175 and 178, including court hierarchy, jurisdiction, High Court structure and acting judicial appointments.
+- [x] Added Gazette links, exact provision lists and commencement/transition findings to `AMENDMENT_REGISTER.md`. All eighteen enacted amendment instruments now have provision-level source audit entries.
+- [ ] Replay all eighteen amendments chronologically against the baseline and reconcile every affected Lean declaration with the current consolidated text, including later repeals and substitutions.
+- [ ] Complete authoritative Schedule 1A geometry acquisition and validation; the constitutional map references are not themselves geographic data.
+- [ ] Resolve the Eighteenth Amendment commencement-date discrepancy and obtain independent legal review.
 
 ## 1. Completed in this workstream
 
