@@ -686,7 +686,6 @@ structure ParliamentaryParticipationInformationAssessment where
   legislativeImportanceAndImpactConsidered : Prop
   perfectOrFinalisedInformationNotUniversallyRequired : Prop
   processInquiryDistinctFromSubstantiveRationality : Prop
-  parliamentNotBoundToAdoptPublicSubmissions : Prop
 
 def ParliamentaryParticipationInformationAssessment.valid
     (a : ParliamentaryParticipationInformationAssessment) : Prop :=
@@ -694,8 +693,7 @@ def ParliamentaryParticipationInformationAssessment.valid
   a.sufficiencyAssessedBySubjectMatter ∧
   a.legislativeImportanceAndImpactConsidered ∧
   a.perfectOrFinalisedInformationNotUniversallyRequired ∧
-  a.processInquiryDistinctFromSubstantiveRationality ∧
-  a.parliamentNotBoundToAdoptPublicSubmissions
+  a.processInquiryDistinctFromSubstantiveRationality
 
 theorem bhf_information_sufficiency_is_subject_matter_specific
     (a : ParliamentaryParticipationInformationAssessment)
@@ -708,16 +706,45 @@ theorem bhf_participation_information_is_not_substantive_rationality_review
     (a : ParliamentaryParticipationInformationAssessment)
     (h : a.valid) :
     a.processInquiryDistinctFromSubstantiveRationality :=
-  h.2.2.2.2.1
+  h.2.2.2.2
 
 
-/-- Public participation entitles the public to be heard and considered;
-it does not require Parliament to adopt every submission. -/
-theorem bhf_parliament_not_bound_to_adopt_public_submissions
-    (a : ParliamentaryParticipationInformationAssessment)
-    (h : a.valid) :
-    a.parliamentNotBoundToAdoptPublicSubmissions :=
-  h.2.2.2.2.2
+/-- Whether Parliament must consider a submission is distinct from
+whether it must adopt the submission. -/
+structure ParliamentarySubmissionResponseAssessment where
+  submissionReceived : Prop
+  submissionConsidered : Prop
+  submissionAdopted : Prop
+
+def ParliamentarySubmissionResponseAssessment.compliant
+    (a : ParliamentarySubmissionResponseAssessment) : Prop :=
+  a.submissionReceived → a.submissionConsidered
+
+theorem bhf_received_public_submission_must_be_considered
+    (a : ParliamentarySubmissionResponseAssessment)
+    (h : a.compliant)
+    (hReceived : a.submissionReceived) :
+    a.submissionConsidered :=
+  h hReceived
+
+/-- The BHF holding permits a submission to be considered without being
+adopted; consideration, not adoption, is the relevant procedural duty. -/
+theorem bhf_parliament_not_bound_to_adopt_public_submissions :
+    ∃ a : ParliamentarySubmissionResponseAssessment,
+      a.submissionReceived ∧
+      a.submissionConsidered ∧
+      ¬ a.submissionAdopted ∧
+      a.compliant := by
+  refine ⟨{
+    submissionReceived := True
+    submissionConsidered := True
+    submissionAdopted := False
+  }, ?_, ?_, ?_, ?_⟩
+  · trivial
+  · trivial
+  · simp
+  · intro h
+    exact h
 
 /-! ## Premier of the Western Cape: separate majority and minority reasoning -/
 
