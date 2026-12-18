@@ -1,0 +1,6 @@
+name = "south-africa-constitution"
+version = "0.1.0"
+defaultTargets = ["SouthAfricaConstitution"]
+
+[[lean_lib]]
+name = "SouthAfricaConstitution"
