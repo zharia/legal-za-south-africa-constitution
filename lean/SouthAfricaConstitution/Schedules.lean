@@ -335,4 +335,121 @@ def schedule1ABoundaryMapSets : List ProvinceBoundaryMapSet :=
 theorem schedule1A_has_nine_provincial_boundary_entries :
     schedule1ABoundaryMapSets.length = 9 := by rfl
 
+
+/-! ## Schedule 6: transitional arrangements -/
+
+/-- Schedule 6 is divided into 28 numbered items. This catalogue records
+the subject of each item; it does not revive transitional provisions whose
+temporal operation has expired. -/
+inductive Schedule6Item where
+  | definitions
+  | continuationOfExistingLaw
+  | interpretationOfExistingLegislation
+  | nationalAssembly
+  | unfinishedBusinessBeforeParliament
+  | electionsOfNationalAssembly
+  | nationalCouncilOfProvinces
+  | formerSenators
+  | nationalExecutive
+  | provincialLegislatures
+  | electionsOfProvincialLegislatures
+  | provincialExecutives
+  | provincialConstitutions
+  | assignmentOfLegislationToProvinces
+  | existingLegislationOutsideParliamentsLegislativePower
+  | courts
+  | casesPendingBeforeCourts
+  | prosecutingAuthority
+  | oathsAndAffirmations
+  | otherConstitutionalInstitutions
+  | enactmentOfRequiredLegislation
+  | nationalUnityAndReconciliation
+  | billOfRights
+  | publicAdministrationAndSecurityServices
+  | additionalDisqualificationForLegislatures
+  | localGovernment
+  | safekeepingOfActs
+  | registrationOfStateImmovableProperty
+  deriving DecidableEq, Repr
+
+def schedule6Items : List Schedule6Item :=
+  [ .definitions, .continuationOfExistingLaw
+  , .interpretationOfExistingLegislation, .nationalAssembly
+  , .unfinishedBusinessBeforeParliament, .electionsOfNationalAssembly
+  , .nationalCouncilOfProvinces, .formerSenators, .nationalExecutive
+  , .provincialLegislatures, .electionsOfProvincialLegislatures
+  , .provincialExecutives, .provincialConstitutions
+  , .assignmentOfLegislationToProvinces
+  , .existingLegislationOutsideParliamentsLegislativePower, .courts
+  , .casesPendingBeforeCourts, .prosecutingAuthority, .oathsAndAffirmations
+  , .otherConstitutionalInstitutions, .enactmentOfRequiredLegislation
+  , .nationalUnityAndReconciliation, .billOfRights
+  , .publicAdministrationAndSecurityServices
+  , .additionalDisqualificationForLegislatures, .localGovernment
+  , .safekeepingOfActs, .registrationOfStateImmovableProperty ]
+
+theorem schedule6_has_twentyEight_items :
+    schedule6Items.length = 28 := by rfl
+
+/-- Annexures A–D form part of the supplied Schedule 6 transitional corpus. -/
+inductive Schedule6Annexure where
+  | annexureA
+  | annexureB
+  | annexureC
+  | annexureD
+  deriving DecidableEq, Repr
+
+def schedule6Annexures : List Schedule6Annexure :=
+  [ .annexureA, .annexureB, .annexureC, .annexureD ]
+
+theorem schedule6_has_four_annexures :
+    schedule6Annexures.length = 4 := by rfl
+
+/-- Schedules 6A and 6B in the supplied corpus are historical, repealed
+schedules and are not part of the active-schedule catalogue. -/
+inductive RepealedHistoricalSchedule where
+  | formerSchedule6AInsertedByTenthAmendmentAndRepealedByFourteenth
+  | formerSchedule6BRenumberedAndRepealedByFifteenth
+  deriving DecidableEq, Repr
+
+def repealedHistoricalSchedules : List RepealedHistoricalSchedule :=
+  [ .formerSchedule6AInsertedByTenthAmendmentAndRepealedByFourteenth
+  , .formerSchedule6BRenumberedAndRepealedByFifteenth ]
+
+/-! ## Schedule 7: repealed laws -/
+
+/-- A Schedule 7 entry identifies an Act by its chapter number, year and
+published title. The table is a historical repeal inventory, not a claim
+that all provisions of every listed Act were substantively extinguished
+without saving or transitional rules. -/
+structure RepealedLaw where
+  actNumber : Nat
+  year : Nat
+  title : String
+  deriving Repr
+
+def schedule7RepealedLaws : List RepealedLaw :=
+  [ ⟨200, 1993, "Constitution of the Republic of South Africa, 1993"⟩
+  , ⟨2, 1994, "Constitution of the Republic of South Africa Amendment Act, 1994"⟩
+  , ⟨3, 1994, "Constitution of the Republic of South Africa Second Amendment Act, 1994"⟩
+  , ⟨13, 1994, "Constitution of the Republic of South Africa Third Amendment Act, 1994"⟩
+  , ⟨14, 1994, "Constitution of the Republic of South Africa Fourth Amendment Act, 1994"⟩
+  , ⟨24, 1994, "Constitution of the Republic of South Africa Sixth Amendment Act, 1994"⟩
+  , ⟨29, 1994, "Constitution of the Republic of South Africa Fifth Amendment Act, 1994"⟩
+  , ⟨20, 1995, "Constitution of the Republic of South Africa Amendment Act, 1995"⟩
+  , ⟨44, 1995, "Constitution of the Republic of South Africa Second Amendment Act, 1995"⟩
+  , ⟨7, 1996, "Constitution of the Republic of South Africa Amendment Act, 1996"⟩
+  , ⟨26, 1996, "Constitution of the Republic of South Africa Third Amendment Act, 1996"⟩
+  ]
+
+theorem schedule7_has_eleven_repealed_laws :
+    schedule7RepealedLaws.length = 11 := by rfl
+
+/-- Schedule 7's inventory is keyed uniquely by Act number and year. -/
+def schedule7ActIdentifiers : List (Nat × Nat) :=
+  schedule7RepealedLaws.map fun law => (law.actNumber, law.year)
+
+theorem schedule7_act_identifier_count :
+    schedule7ActIdentifiers.length = 11 := by rfl
+
 end SouthAfricaConstitution.Schedules
