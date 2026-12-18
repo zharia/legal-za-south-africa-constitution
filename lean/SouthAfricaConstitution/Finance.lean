@@ -117,6 +117,24 @@ def ProvincialTransferStopping.valid
   s.parliamentApproved
 
 /-- Section 217(1): all five procurement principles apply together. -/
+
+structure ProvincialTransferRenewal where
+  renewalRequested : Prop
+  daysOfRenewal : Nat
+  parliamentaryProcessSubstantiallyEquivalentToSection76 : Prop
+  completedWithin30Days : Prop
+  auditorGeneralReported : Prop
+  provinceHeardByCommittee : Prop
+  parliamentApprovedRenewal : Prop
+
+def ProvincialTransferRenewal.valid
+    (r : ProvincialTransferRenewal) : Prop :=
+  r.renewalRequested →
+    r.daysOfRenewal ≤ 120 ∧
+    r.parliamentaryProcessSubstantiallyEquivalentToSection76 ∧
+    r.completedWithin30Days ∧ r.auditorGeneralReported ∧
+    r.provinceHeardByCommittee ∧ r.parliamentApprovedRenewal
+
 structure PublicProcurementSystem where
   fair : Prop
   equitable : Prop
