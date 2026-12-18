@@ -316,3 +316,25 @@ including `section8_two_private_duty_confined_to_applicable_extent`,
 `section9_no_prohibition_without_unfairness`. This protects the documented
 proof chain against accidental deletion or renaming; it does not prove that
 the legal interpretation is exhaustive.
+
+
+## Section 7(2): duty-specific discharge criteria
+
+The section 7 model now separates the four forms of State obligation instead
+of treating any generic positive measure as evidence of every positive duty:
+
+- `Section7DutyContent.dischargeCriterion` selects the non-interference,
+  protection, awareness/promotion or positive-realisation criterion according
+  to the duty under review.
+- `section7_respect_requires_noninterference_record`,
+  `section7_protect_requires_protective_measures_record`,
+  `section7_promote_requires_awareness_measures_record` and
+  `section7_fulfil_requires_positive_measures_record` preserve those
+  distinctions.
+- `section7_applicable_duty_uses_its_own_criterion` requires recorded
+  evidence for an applicable duty to entail the criterion selected for that
+  duty.
+
+The result is a typed proof obligation, not a conclusion that a duty applies
+or has been discharged. The 108 right/duty cells still require contextual
+legal analysis and, for discharge, evidence about actual State conduct.
