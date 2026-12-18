@@ -322,11 +322,12 @@ def ExecutiveContinuityAfterElection.valid
 /-- Section 95: Deputy President, Ministers and Deputy Ministers must take
 the prescribed oath or affirmation before beginning their functions. -/
 structure ExecutiveMemberOath where
-  office : ActingPresidentSource
+  officeIsDeputyPresidentMinisterOrDeputyMinister : Prop
   beginsFunctions : Prop
   prescribedOathTaken : Prop
 
 def ExecutiveMemberOath.valid (o : ExecutiveMemberOath) : Prop :=
-  o.beginsFunctions → o.prescribedOathTaken
+  o.officeIsDeputyPresidentMinisterOrDeputyMinister ∧
+  (o.beginsFunctions → o.prescribedOathTaken)
 
 end SouthAfricaConstitution.Executive
