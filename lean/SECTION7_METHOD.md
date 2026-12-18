@@ -69,6 +69,28 @@ blueprint.
 
 This supplementary framework is not a finding that a duty applies in every case. Every row deliberately retains `CONTEXTUAL_UNASSESSED` for applicability and `FACTUAL_UNASSESSED` for discharge. It is an analytical aid for subsequent legal review, not a completed assessment and not a substitute for a factual record. CI validates all 108 unique pairs, required authorities and those non-conclusive statuses.
 
+## Formal duty-specific discharge model
+
+`SouthAfricaConstitution.Rights.Section7DutyContent` now gives each of
+the four duties a distinct proposition to be established:
+
+- **Respect:** absence of unjustified State interference.
+- **Protect:** reasonable protection against interference by private actors.
+- **Promote:** rights-awareness and education measures.
+- **Fulfil:** positive measures directed at realising the right.
+
+`Section7DutyContent.dischargeCriterion` selects the criterion by the
+specific duty. `Section7DutyDischargeRecord` requires evidence recorded
+for an applicable duty to entail that duty's own criterion.
+Theorems in `Rights.lean` preserve this separation, and CI guards their
+names in the theorem-dependency check.
+
+This formalises the distinct shape of the inquiry; it does not decide whether
+a measure is reasonable, whether State conduct is unjustified, whether a
+particular duty is engaged, or whether evidence is sufficient. Those remain
+right-specific legal and factual determinations. In particular, the model
+does not infer that each of the four duties applies to every right.
+
 ## Register fields
 
 | Field | Meaning |
