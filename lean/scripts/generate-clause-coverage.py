@@ -54,8 +54,8 @@ def main() -> None:
         (int(row["section"]), row["source_file"], int(row["source_line_start"]), int(row["source_line_end"])): row
         for row in audit_rows
     }
-    if len(audit_rows) != 1083 or len(audit_by_span) != 1083:
-        raise SystemExit("Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 12 and Chapter 14 clause audits must contain 1083 unique source spans")
+    if len(audit_rows) != 1021 or len(audit_by_span) != 1021:
+        raise SystemExit("Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 12 and Chapter 14 clause audits must contain 1021 unique numbered-clause source spans")
 
     source_sections: dict[int, dict[str, object]] = {}
     for source in SOURCE_FILES:
