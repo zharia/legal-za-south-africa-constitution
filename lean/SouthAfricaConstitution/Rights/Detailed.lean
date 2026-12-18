@@ -549,15 +549,15 @@ structure ArrestFirstAppearanceTiming where
   broughtBeforeCourt : Prop
   asSoonAsReasonablyPossible : Prop
   hoursAfterArrest : Nat
-  48HoursExpiredOutsideOrdinaryCourtHoursOrNonCourtDay : Prop
+  fortyEightHoursExpiredOutsideOrdinaryCourtHoursOrNonCourtDay : Prop
   broughtBeforeCourtByEndOfFirstOrdinaryCourtDayAfterExpiry : Prop
 
 def ArrestFirstAppearanceTiming.compliant
     (t : ArrestFirstAppearanceTiming) : Prop :=
   t.broughtBeforeCourt ∧ t.asSoonAsReasonablyPossible ∧
-  ((¬ t.48HoursExpiredOutsideOrdinaryCourtHoursOrNonCourtDay →
+  ((¬ t.fortyEightHoursExpiredOutsideOrdinaryCourtHoursOrNonCourtDay →
       t.hoursAfterArrest ≤ 48) ∧
-   (t.48HoursExpiredOutsideOrdinaryCourtHoursOrNonCourtDay →
+   (t.fortyEightHoursExpiredOutsideOrdinaryCourtHoursOrNonCourtDay →
       t.broughtBeforeCourtByEndOfFirstOrdinaryCourtDayAfterExpiry))
 
 /-- Section 35(2)(e): minimum specified conditions of detention. -/
