@@ -19,7 +19,7 @@ REQUIRED = set(KEYS) | {"chapter", "provision_ref", "operative_rule_assessment",
 
 def read(path: Path):
     with path.open(encoding="utf-8", newline="") as f:
-        return list(csv.DictReader(f, delimiter="\\t"))
+        return list(csv.DictReader(f, delimiter="\t"))
 
 def main() -> None:
     expected = {}
