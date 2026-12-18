@@ -37,7 +37,7 @@ This report distinguishes source indexing from semantic legal review.
 
 | Status | Clause/text records |
 |---|---:|
-| MODELLED | 34 |
+| MODELLED | 24 |
 | PARTIAL | 997 |
 | UNASSESSED | 678 |
 
@@ -53,15 +53,15 @@ This report distinguishes source indexing from semantic legal review.
 
 | Coverage class | Clauses |
 |---|---:|
-| Partially modelled | 27 |
+| Partially modelled | 24 |
 
-Chapter 1 sections 1–6 have been mapped clause-by-clause to the current Lean declarations. All 27 records remain PARTIAL because the formal predicates do not exhaustively encode open-textured legal meaning, implementing legislation or the amended section 6 source history.
+Chapter 1 sections 1–6 have been mapped clause-by-clause to the current Lean declarations. All 24 numbered records remain PARTIAL because the formal predicates do not exhaustively encode open-textured legal meaning, implementing legislation or the amended section 6 source history.
 
 ## Chapter 2 clause audit
 
 | Coverage class | Clauses |
 |---|---:|
-| Partially modelled | 250 |
+| Partially modelled | 239 |
 
 All 239 numbered source records in sections 7–39 are now trace-linked to the corresponding section-level Lean declarations and the existing 33-entry Bill of Rights review log. Every row remains PARTIAL: this establishes source-to-model navigation, not dedicated subsection predicates, exhaustive clause semantics, current-law amendment provenance or binding-precedent integration.
 
@@ -77,25 +77,25 @@ Chapter 3 sections 40–41 have been mapped clause-by-clause to the cooperative-
 
 | Coverage class | Clauses |
 |---|---:|
-| Partially modelled | 338 |
+| Partially modelled | 320 |
 
-Chapter 4 sections 42–82 now have source-ranged records linked to the Parliament model, including the previously omitted Speaker and Deputy Speaker material. All 338 records remain PARTIAL: the ledger provides explicit clause-to-model traceability but does not establish exhaustive procedural, interpretive, amendment or current-law semantics.
+Chapter 4 sections 42–82 now have source-ranged records linked to the Parliament model, including the previously omitted Speaker and Deputy Speaker material. All 320 numbered records remain PARTIAL: the ledger provides explicit clause-to-model traceability but does not establish exhaustive procedural, interpretive, amendment or current-law semantics.
 
 ## Chapter 5 clause audit
 
 | Coverage class | Clauses |
 |---|---:|
-| Partially modelled | 105 |
+| Partially modelled | 97 |
 
-Chapter 5 source records in sections 83–102 are linked to the Executive model, including presidential powers, election and succession, Cabinet, executive accountability, assignments, provincial intervention and no-confidence procedures. All 105 records remain PARTIAL and HISTORICAL_SOURCE_ONLY. Section 95 remains a missing source heading in the pinned corpus and is not silently reconstructed from the Lean model.
+Chapter 5 source records in sections 83–102 are linked to the Executive model, including presidential powers, election and succession, Cabinet, executive accountability, assignments, provincial intervention and no-confidence procedures. All 97 numbered records remain PARTIAL and HISTORICAL_SOURCE_ONLY. Section 95 remains a missing source heading in the pinned corpus and is not silently reconstructed from the Lean model.
 
 ## Chapter 6 clause audit
 
 | Coverage class | Clauses |
 |---|---:|
-| Partially modelled | 300 |
+| Partially modelled | 288 |
 
-Chapter 6 source records in sections 103–150 are linked to the Provinces model, covering provincial legislative institutions, elections, executive powers, provincial constitutions and national/provincial conflicts. All 300 records remain PARTIAL and HISTORICAL_SOURCE_ONLY. Section 146 remains a missing heading in the pinned corpus and is not silently reconstructed from the Lean model.
+Chapter 6 source records in sections 103–150 are linked to the Provinces model, covering provincial legislative institutions, elections, executive powers, provincial constitutions and national/provincial conflicts. All 288 numbered records remain PARTIAL and HISTORICAL_SOURCE_ONLY. Section 146 remains a missing heading in the pinned corpus and is not silently reconstructed from the Lean model.
 
 ## Chapter 12 clause audit
 
@@ -109,7 +109,7 @@ Chapter 12 sections 211–212 have been mapped clause-by-clause to traditional-l
 
 | Coverage class | Clauses |
 |---|---:|
-| Modelled | 34 |
+| Modelled | 24 |
 | Partially modelled | 0 |
 | Unmodelled | 0 |
 
