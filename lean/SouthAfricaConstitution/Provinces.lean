@@ -198,7 +198,6 @@ inductive NationalLegislationPrecedenceGround where
   | equalOpportunityOrAccessToGovernmentServices
   | environmentalProtection
   | unreasonableProvincialPrejudiceToOtherProvinceOrCountry
-  | impedesNationalEconomicPolicy
   deriving DecidableEq, Repr
 
 structure LegislativeConflict where
@@ -207,6 +206,7 @@ structure LegislativeConflict where
   groundApplies : Prop
   ncopDecisionReached : Prop
   ncopApprovalObtained : Prop
+  ncopDecisionRejected : Prop
   daysSinceFirstNCOPSitting : Nat
   ncopReasonsIfRejectedForwardedWithinDays : Nat
 
@@ -222,7 +222,7 @@ def LegislativeConflict.nationalLawPrevails
 
 def LegislativeConflict.rejectionReasonsTimely
     (c : LegislativeConflict) : Prop :=
-  ¬ c.ncopApprovalObtained →
+  c.ncopDecisionRejected →
     c.ncopReasonsIfRejectedForwardedWithinDays ≤ 30
 
 def LegislativeConflict.provincialLawPrevailsIfNoGround
