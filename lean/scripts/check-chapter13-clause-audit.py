@@ -11,7 +11,7 @@ COVERAGE = ROOT / "CLAUSE_COVERAGE.tsv"
 SOURCE = ROOT.parent / "en" / "13.md"
 LEAN = ROOT / "SouthAfricaConstitution" / "Finance.lean"
 FIELDS = {
-    "section", "clause_path", "source_file", "source_line_start",
+    "section", "provision_ref", "clause_path", "source_file", "source_line_start",
     "source_line_end", "coverage_class", "lean_declarations",
     "operative_rule_assessment", "unresolved_gap", "legal_currency_status",
 }
@@ -38,13 +38,13 @@ def main() -> None:
     if set(audit[0]) != FIELDS:
         fail("audit columns do not match the required schema")
 
-    index_by_key = {(r["section"], r["line_start"]): r for r in indexed}
+    index_by_key = {(r["provision_ref"], r["line_start"]): r for r in indexed}
     source_lines = SOURCE.read_text(encoding="utf-8").splitlines()
     lean_text = LEAN.read_text(encoding="utf-8")
     seen: set[tuple[str, str]] = set()
 
     for line, row in enumerate(audit, start=2):
-        key = (row["section"], row["source_line_start"])
+        key = (row["provision_ref"], row["source_line_start"])
         if key in seen:
             fail(f"line {line}: duplicate clause key {key}")
         seen.add(key)
@@ -52,6 +52,7 @@ def main() -> None:
         if indexed_row is None:
             fail(f"line {line}: clause {key} is not in the generated source index")
         for audit_field, index_field in (
+            ("provision_ref", "provision_ref"),
             ("clause_path", "clause_path"),
             ("source_file", "source_file"),
             ("source_line_start", "line_start"),
@@ -76,12 +77,17 @@ def main() -> None:
         for declaration in declarations:
             if declaration not in lean_text:
                 fail(f"line {line}: referenced Lean declaration is missing: {declaration}")
-        if row["clause_path"] in ("1", "2") and row["section"] == "230":
+        if row["provision_ref"] == "230" and row["clause_path"] in ("1", "2"):
             if "ProvincialLoan" not in declarations:
                 fail(f"line {line}: section 230 provincial borrowing must map to ProvincialLoan")
-        if row["clause_path"] in ("3", "3.1", "3.2", "4") and row["section"] == "230":
+        if row["provision_ref"] == "230A":
+            expected_paths = {"1", "1.1", "1.2", "2"}
+            if row["clause_path"] not in expected_paths:
+                fail(f"line {line}: invalid section 230A clause path {row['clause_path']}")
             if "MunicipalLoan" not in declarations:
                 fail(f"line {line}: section 230A municipal borrowing must map to MunicipalLoan")
+        elif row["provision_ref"] != row["section"]:
+            fail(f"line {line}: unexpected suffix-bearing provision reference {row['provision_ref']}")
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 13 clause set")
