@@ -36,6 +36,7 @@ reconciliation is incomplete and is tracked explicitly.
 - `CHAPTER14_REVIEW_LOG.tsv`: section-level source-to-model review ledger for sections 231–243.
 - `CHAPTER1_CLAUSE_AUDIT.tsv`: clause-by-clause Chapter 1 source mapping, model links and limitations.
 - `CHAPTER3_CLAUSE_AUDIT.tsv`: clause-by-clause Chapter 3 source mapping, model links and limitations.
+- `CHAPTER12_CLAUSE_AUDIT.tsv`: clause-by-clause Chapter 12 source mapping, model links and limitations.
 - `CHAPTER14_CLAUSE_AUDIT.tsv`: clause-by-clause Chapter 14 coverage classification and outstanding gaps.
 - `SOURCE_BASELINE.md`: source provenance and discrepancy register.
 - `Sources/`, `Model/`, `Proofs/`: planned modules for provision text, semantics and theorems.
@@ -64,6 +65,7 @@ accounted for, not five independent merits hurdles.
 - [Chapter 14 targeted review ledger](CHAPTER14_REVIEW_LOG.tsv)
 - [Chapter 1 clause audit](CHAPTER1_CLAUSE_AUDIT.tsv)
 - [Chapter 3 clause audit](CHAPTER3_CLAUSE_AUDIT.tsv)
+- [Chapter 12 clause audit](CHAPTER12_CLAUSE_AUDIT.tsv)
 - [Chapter 14 clause audit](CHAPTER14_CLAUSE_AUDIT.tsv)
 - [Pinned English source manifest](SOURCE_MANIFEST.tsv)
 - [Source baseline and known discrepancies](SOURCE_BASELINE.md)
