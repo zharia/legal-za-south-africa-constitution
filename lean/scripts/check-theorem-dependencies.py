@@ -8,7 +8,11 @@ ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = {
     "SouthAfricaConstitution/Rights.lean": [
         "StateDuty.polarity","import Lean"],
-    "SouthAfricaConstitution/Rights/Detailed.lean": ["import SouthAfricaConstitution.Rights"],
+    "SouthAfricaConstitution/Rights/Detailed.lean": [
+        "grootboom_reasonable_housing_programme_must_include_crisis_relief",
+        "grootboom_housing_programme_covers_all_time_horizons",
+        "tac_mother_to_child_programme_must_allow_medically_indicated_treatment",
+        "tac_programme_includes_counselling_testing_and_training","import SouthAfricaConstitution.Rights"],
     "SouthAfricaConstitution/Government.lean": ["import Lean"],
     "SouthAfricaConstitution/Executive.lean": ["import Lean"],
     "SouthAfricaConstitution/Parliament.lean": ["import Lean"],
