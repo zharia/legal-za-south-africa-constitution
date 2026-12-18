@@ -509,6 +509,8 @@ def ExistingLawContinuity.compliant
 /-- Item 14: assignment of national-administered legislation to a province
 required a presidential proclamation and parliamentary notification. -/
 structure TransitionalLegislationAssignment where
+  legislationWithinSchedule4Or5FunctionalArea : Prop
+  administeredByNationalExecutiveAtCommencement : Prop
   assignedByPresidentialProclamation : Prop
   provincialExecutiveCouncilDesignatedAuthority : Prop
   proclamationCopySubmittedToNationalAssembly : Prop
@@ -527,6 +529,8 @@ structure TransitionalLegislationAssignment where
 def TransitionalLegislationAssignment.compliant
     (a : TransitionalLegislationAssignment) : Prop :=
   a.assignedByPresidentialProclamation →
+    a.legislationWithinSchedule4Or5FunctionalArea ∧
+    a.administeredByNationalExecutiveAtCommencement ∧
     a.provincialExecutiveCouncilDesignatedAuthority ∧
     a.proclamationCopySubmittedToNationalAssembly ∧
     a.proclamationCopySubmittedToNCOP ∧
@@ -544,6 +548,7 @@ def TransitionalLegislationAssignment.compliant
 legislative competence was a temporary bridge, expiring after two years. -/
 structure TransitionalNationalAdministration where
   legislationOutsideParliamentsLegislativePower : Prop
+  administeredByNationalExecutiveAtCommencement : Prop
   administeredByNationalExecutive : Prop
   assignedToProvincialExecutive : Prop
   yearsSinceCommencement : Nat
@@ -552,6 +557,8 @@ structure TransitionalNationalAdministration where
 def TransitionalNationalAdministration.compliant
     (a : TransitionalNationalAdministration) : Prop :=
   a.legislationOutsideParliamentsLegislativePower ∧
+  (a.administeredByNationalExecutiveAtCommencement →
+    a.administeredByNationalExecutive ∨ a.assignedToProvincialExecutive) ∧
   (a.administeredByNationalExecutive ∧ ¬ a.assignedToProvincialExecutive →
     (a.yearsSinceCommencement < 2 → a.remainsCompetentToAdminister) ∧
     (a.yearsSinceCommencement ≥ 2 → ¬ a.remainsCompetentToAdminister))
@@ -682,20 +689,28 @@ def FirstNationalAssemblyTransition.valid
 party proportions; former senators receive the stated provincial option
 and remuneration protection. -/
 structure FormerSenatorAndNCOPTransition where
+  initialDelegationPeriodEndsImmediatelyBeforeFirstPostElectionProvincialLegislatureSitting : Prop
   initialPartyDelegationProportionsFollowFormerTenSenators : Prop
   permanentDelegatesNominatedFromAvailableFormerSenatorsFirst : Prop
   alternativeNomineesOnlyIfFormerSenatorsInsufficient : Prop
   provincialLegislatureAppointsPartyNominees : Prop
+  nominationPriorityRulesApplyOnlyToFirstNCOPPermanentDelegateAppointment : Prop
+  section62_1DoesNotApplyToFormerSenatorPermanentDelegateNominationAndAppointment : Prop
+  formerSenateRulesApplyToNCOPBusinessToExtentApplicableSubjectToAmendmentOrRepeal : Prop
   formerSenatorNotAppointedToNCOPMayJoinOriginProvinceLegislature : Prop
   electingNotToJoinProvinceDeemedResignedBeforeCommencement : Prop
   salaryAllowancesAndBenefitsNotReducedByNewAppointment : Prop
 
 def FormerSenatorAndNCOPTransition.valid
     (t : FormerSenatorAndNCOPTransition) : Prop :=
+  t.initialDelegationPeriodEndsImmediatelyBeforeFirstPostElectionProvincialLegislatureSitting ∧
   t.initialPartyDelegationProportionsFollowFormerTenSenators ∧
   t.permanentDelegatesNominatedFromAvailableFormerSenatorsFirst ∧
   t.alternativeNomineesOnlyIfFormerSenatorsInsufficient ∧
   t.provincialLegislatureAppointsPartyNominees ∧
+  t.nominationPriorityRulesApplyOnlyToFirstNCOPPermanentDelegateAppointment ∧
+  t.section62_1DoesNotApplyToFormerSenatorPermanentDelegateNominationAndAppointment ∧
+  t.formerSenateRulesApplyToNCOPBusinessToExtentApplicableSubjectToAmendmentOrRepeal ∧
   t.formerSenatorNotAppointedToNCOPMayJoinOriginProvinceLegislature ∧
   t.electingNotToJoinProvinceDeemedResignedBeforeCommencement ∧
   t.salaryAllowancesAndBenefitsNotReducedByNewAppointment
@@ -785,7 +800,8 @@ def NationalExecutiveTransition.valid
     (t : NationalExecutiveTransition) : Prop :=
   t.previousPresidentDeputyPresidentsMinistersAndDeputyMinistersContinue ∧
   t.annexureBReadingAppliesToSections84_89_90_91_93_96 ∧
-  t.annexureBReadingExpires30April1999
+  t.annexureBReadingExpires30April1999 ∧
+  t.formerSenatorMinisterMayContinueUnderAnnexureB
 
 /-- Items 10–13: provincial legislatures and executives continued with
 their transitional membership, election and Annexure C arrangements. -/
