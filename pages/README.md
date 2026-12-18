@@ -1,10 +1,8 @@
 # Constitution & Lean — GitHub Pages site
 
-This standalone public-facing site is built with Jekyll from this directory. It is intentionally separate from the repository's existing multilingual Constitution publication and its FTP/SSH deployment workflow.
+This standalone public-facing site is built with Jekyll from this directory. It remains separate from the repository's multilingual Constitution publication and FTP/SSH deployment workflow.
 
 ## Local build
-
-The site uses the same Jekyll dependency already declared in the repository root:
 
 ```sh
 bundle install
@@ -12,10 +10,16 @@ bundle exec jekyll build --source pages --destination _site-pages
 bundle exec jekyll serve --source pages --destination _site-pages
 ```
 
+## Search and social metadata
+
+The shared layout emits a unique descriptive title and meta description, canonical absolute URL, language and crawler directives, Open Graph metadata, Twitter/X large-image cards, and Schema.org JSON-LD describing the website and each page. Each page has tailored keywords, a social image and descriptive image alt text. The layout also advertises the generated sitemap.
+
+The `jekyll-sitemap` plugin generates `sitemap.xml`. The root `robots.txt` permits indexing and advertises the sitemap. New pages should provide a distinctive `title`, concise factual `description`, relevant `keywords`, and (where appropriate) `seo_image` and `seo_image_alt`. Avoid keyword stuffing and never imply that the formal model is legally authoritative or complete.
+
 ## Deployment
 
-`.github/workflows/pages.yml` builds this directory and deploys the generated static site using GitHub Pages Actions. The site is published at the repository's GitHub Pages URL. The existing root-level Jekyll publication and its deployment workflow are not changed.
+`.github/workflows/pages.yml` builds this directory and deploys it through GitHub Pages Actions. The existing root-level publication and its deployment workflow are not changed.
 
 ## Design and accessibility
 
-Responsive editorial layout, semantic HTML, keyboard skip link, mobile navigation, reduced-motion handling, progressive enhancement, image alt text, and no JavaScript dependency for core content. Decorative photography is loaded from Unsplash; the South African flag is included as a local vector asset.
+Responsive editorial layout, semantic HTML, keyboard skip link, mobile navigation, reduced-motion handling, progressive enhancement, image alt text and no JavaScript dependency for core content. Decorative photography is loaded from Unsplash; the South African flag is included as a local vector asset.
