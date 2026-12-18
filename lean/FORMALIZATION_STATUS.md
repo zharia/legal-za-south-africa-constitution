@@ -1,65 +1,89 @@
 # Formalisation status and audit checklist
 
-## Baseline and provenance
-- [x] Establish Lean 4 / Lake project and CI workflow.
-- [x] Identify the English corpus as a historical source snapshot, not presumed current law.
-- [x] Record the section 6 amendment and commencement discrepancy.
-- [ ] Pin the exact source commit and blob hashes for every English source file.
-- [ ] Compare every section and schedule with the authoritative consolidated text.
-- [ ] Record all amendments, commencement dates, transitional provisions and textual discrepancies.
+## Scope and source baseline
+
+- [x] Lean 4 / Lake project and GitHub Actions workflow established.
+- [x] English Markdown corpus identified as a historical source snapshot, not presumed to state current law.
+- [x] Section 6 amendment and commencement discrepancy recorded; model uses the twelve official languages, including South African Sign Language.
+- [x] Section 36 heading error in `en/02.md` recorded; the source incorrectly labels the limitation provision as section 26.
+- [ ] Pin exact source commit and blob hashes for every English source file.
+- [ ] Compare every section and schedule with the authoritative consolidated constitutional text and amendments.
+- [ ] Record every amendment, commencement date, transitional provision and textual discrepancy.
 - [ ] Obtain legal review of the canonical current-law baseline.
 
 ## Formalisation controls
-- [x] Stable provision references.
-- [x] Separate normative labels from semantic interpretation.
-- [ ] Explicit interpretation register for contested terms.
-- [ ] Distinguish textual facts, definitions, assumptions, axioms and derived theorems.
-- [ ] Named source and justification for every nontrivial axiom.
-- [ ] Negative checks demonstrating that unsupported conclusions are not derivable.
 
-## Chapter 1
-- [x] Founding values represented with textual grouping.
-- [x] Twelve official languages represented under amended section 6(1).
-- [x] Citizenship provisions (section 3) formalised.
-- [x] National anthem and flag colour provisions (sections 4–5) represented; [ ] flag geometry in Schedule 1.\n- [x] Section 6(2)–(5) language duties, selection considerations, parity and language-board classes represented.
-- [x] Formalise the Preamble's acknowledgements and purposes and section 1's enumerated founding elements.\n- [ ] Audit remaining amendment-sensitive sections 4–7 against current authoritative text.\n- [x] Formalise section 3 citizenship, sections 4–5 national symbols (flag geometry remains in Schedule 1), and section 6 language administration and PanSALB mandate.\n- [x] Represent section 7(3) limitation-source distinction and section 8(1) institutional binding classes.
+- [x] Stable provision references and separate normative annotations.
+- [x] Textual provisions, structural definitions and derived theorems are kept distinct in the model.
+- [x] No `sorry` or `admit` placeholders permitted by CI.
+- [ ] Publish a complete interpretation register for contested terms and open-textured standards.
+- [ ] Audit all axioms and imported dependencies.
+- [ ] Add negative consistency checks showing unsupported conclusions are not derivable.
+- [ ] Add source-corpus integrity and provision-reference resolution checks.
 
-## Chapter 2 — Bill of Rights
-- [x] Main rights catalogue for sections 9–35.
-- [x] Right-holder and duty-bearer vocabularies.
-- [x] Section 8(2) horizontal-application structure represented as contextual.
-- [x] Section 36(1) five enumerated considerations represented and explicitly required to be accounted for without treating them as five independent merits hurdles.
-- [x] Section 36(1) general-application, open-and-democratic-society, constitutional-values, reasonableness and relevant-factor gates represented.
-- [x] Section 37 non-derogable table represented at provision level.
-- [ ] Formalise the detailed content and qualifications of every right (sections 9–35).\n- [x] Add clause-level models for sections 12–13, 17–28 and 30–35 in `SouthAfricaConstitution/Rights/Detailed.lean`.\n- [x] Add Lean proofs for the enumerated clause-category counts in the detailed rights module.\n- [x] Add detailed section 9 equality structure, including affirmative measures, direct/indirect discrimination, horizontal prohibition, legislation duty and listed-ground presumption.\n- [x] Add selected sections 10, 11, 14, 15 and 16 protections.
-- [x] Enumerate section 9(3) listed discrimination grounds.
-- [x] Separate section 12(1) personal-security protections.
-- [x] Distinguish section 29 basic-education and further-education guarantees.
-- [x] Represent the four distinct section 7(2) duties: respect, protect, promote and fulfil.
-- [ ] Formalise the detailed scope and implementation of each section 7(2) duty.
-- [x] Model section 8(3) common-law application/development and section 8(4) juristic-person rights.
-- [ ] Formalise section 36 with an explicit, reviewable interpretive record and evidential inputs.
-- [x] Represent section 37(1) threat classes and statutory/necessity conditions.
-- [x] Represent the 21-day initial duration cap and three-month extension cap.
-- [x] Encode first-extension majority and subsequent 60% voting thresholds, plus public debate.
-- [x] Represent judicial review of declarations, extensions and consequential measures.
-- [x] Represent section 37(4)–(5) derogation constraints.
-- [x] Transcribe the seven non-derogable table rows and protected textual extents; [ ] validate interpretation against case law.\n- [x] Represent section 37(6)–(8) emergency detention safeguards, review deadlines, release conditions, re-detention bar and international-conflict exception.
-- [x] Enumerate the five section 38 standing categories.
-- [x] Represent the section 38 infringement/threat allegation, standing categories, appropriate relief and declaration-of-rights remedy (remedial discretion remains open-ended).
-- [x] Represent section 39(1) value-promotion and international/foreign-law instructions.
-- [x] Represent section 39(2) interpretive/development instruction and section 39(3) preservation of other rights consistent with the Bill of Rights.
-- [ ] Verify all cross-references and subsection/paragraph numbering against the current text.
+## Coverage by chapter
 
-## Chapters 3–14 and schedules
-- [x] Chapter 3: three-sphere structure, section 41 duties, co-operation mechanisms and dispute-settlement preconditions.\n- [ ] Chapter 4: complete clause-by-clause audit of sections 42–82.\n- [x] Chapter 4 structural layer: two Houses, legislative-authority allocation, Assembly size/electoral requirements, NCOP delegation composition, Bill routes, core quorum/voting, constitutional-amendment thresholds, money Bills, presidential assent, constitutional challenges and commencement.\n- [x] Chapter 5 structural layer: presidential election/assumption/term/removal, acting succession, Cabinet composition and accountability, ethics, executive-function assignments, provincial intervention safeguards, executive decisions and no-confidence motions.\n- [x] Chapter 6 structural layer: nine provinces, legislature size/term/election, provincial legislative competence, Premier and Executive Council, provincial executive authority/accountability, provincial constitutions and selected national/provincial conflict rules.\n- [x] Chapter 7 structural layer: municipality status/objects/categories, support duties, functional competence, by-law conflict and publication, council composition/term/non-delegable powers, voting and open proceedings.\n- [x] Chapter 8 structural layer: judicial independence, court hierarchy, principal jurisdictional limits, constitutional remedies and confirmation, judicial appointments/tenure and the national prosecuting authority.
-- [ ] Chapter 9: independent constitutional institutions.
-- [ ] Chapters 10–14: public administration, security services, traditional leadership, finance and general provisions.
-- [ ] Schedules 1–7 and annexures represented.
-- [ ] Institutional powers, competence limits, procedures and temporal conditions modelled.
+### Preamble and Chapter 1
+
+- [x] Preamble acknowledgements and constitutional purposes enumerated.
+- [x] Section 1 founding elements enumerated and count proved.
+- [x] Section 2 supremacy and invalidity consequence represented.
+- [x] Section 3 common citizenship and equality of citizenship rights/duties.
+- [x] Sections 4–5 national anthem determination and six flag colours.
+- [x] Schedule 1 flag geometry ratios and colour placement.
+- [x] Section 6 twelve official languages, language selection, parity, municipal duties and PanSALB mandate.
+- [ ] Complete amendment/provenance audit for every clause in sections 1–6.
+- [ ] Formalise Schedule 1A boundary-map references and underlying geospatial boundaries.
+
+### Chapter 2 — Bill of Rights
+
+- [x] Main rights catalogue, holders, duty-bearers and section 7(2) duties.
+- [x] Sections 7–8: limitation-source distinction, institutional binding, horizontal application, common-law development and juristic-person rights.
+- [x] Section 9: equality, affirmative measures, direct/indirect discrimination, horizontal prohibition, legislative duty and listed-ground presumption.
+- [x] Sections 10–18: dignity, life, personal security, slavery/servitude/forced labour, privacy, conscience/religion, expression, assembly and association.
+- [x] Sections 19–24: political rights, citizenship, movement/residence, trade/occupation, labour relations and environment.
+- [x] Sections 25–29: property, housing, health/food/water/social security, children and education.
+- [x] Sections 30–35: language/culture, community rights, information, administrative action, access to courts and criminal-process/fair-trial guarantees.
+- [x] Section 36 limitation gates and five factors represented as factors to be considered, not independent merits hurdles.
+- [x] Section 37 emergency declaration, extension thresholds, derogation constraints, exact non-derogable extents and detention safeguards.
+- [x] Section 38 standing categories and remedial forms.
+- [x] Section 39(1)–(3) interpretation and preservation of additional rights.
+- [ ] Complete clause-by-clause source audit for every right, qualification and cross-reference.
+- [ ] Add evidential and interpretive inputs for open-textured standards, including reasonableness, fairness, necessity and proportionality.
+- [ ] Validate section 37 interpretation and non-derogable extents against binding case law.
+- [ ] Formalise the full content and implementation of each section 7(2) positive duty.
+
+### Chapters 3–14
+
+- [x] **Chapter 3:** three-sphere structure, co-operative-government principles, mechanisms and dispute-settlement sequence.
+- [x] **Chapter 4:** two Houses, legislative authority, Assembly/NCOP composition, Bill routes, voting/quorum, amendment thresholds, money Bills, assent, constitutional challenges and commencement.
+- [x] **Chapter 5:** President, election/assumption/term/removal, acting succession, Cabinet, ethics, accountability, executive assignments, provincial intervention and no-confidence motions.
+- [x] **Chapter 6:** nine provinces, provincial legislatures, Premier/Executive Council, provincial executive authority, provincial constitutions and national/provincial legislative conflicts.
+- [x] **Chapter 7:** municipality status/categories/objects, competence, by-laws, Council composition/term, non-delegable functions, voting and open proceedings.
+- [x] **Chapter 8:** judicial independence, court classes/jurisdiction, constitutional remedies and confirmation, appointments/tenure and prosecuting authority.
+- [x] **Chapter 9:** six section 181 institutions, independence/accountability, appointment/removal thresholds and selected institution-specific mandates.
+- [x] **Chapter 10:** public-administration values, service standards, Public Service Commission and public-service employment.
+- [x] **Chapter 11:** national-security principles, security-service conduct, defence deployment, policing and intelligence oversight.
+- [x] **Chapter 12:** traditional-leadership recognition, customary law and legislative options for representative bodies.
+- [x] **Chapter 13:** revenue funds, equitable allocation, budgets, treasury, transfer stoppages, procurement, guarantees, remuneration, FFC, Reserve Bank, taxation and borrowing.
+- [x] **Chapter 14:** international agreements, customary international law, interpretation, self-determination, party funding, diligent performance, delegation, definitions, text precedence, transition and commencement.
+- [ ] Complete clause-by-clause audits for sections 42–243; current chapter modules are structural coverage, not exhaustive semantic transcriptions.
+- [ ] Formalise all institutional powers, exceptions, procedures, review mechanisms and temporal conditions in full.
+
+### Schedules
+
+- [x] Schedule 1 flag specification and geometric ratios.
+- [x] Schedule 1A province/map reference sets (underlying geospatial boundary data remains external).
+- [x] Schedule 2 oath office groups and judicial oath commitments.
+- [x] Schedule 3 nomination, secret-ballot, majority, elimination/tie and NCOP delegate-allocation procedures.
+- [x] Schedules 4 and 5 functional-area lists in Parts A and B, with count theorems.
+- [ ] Schedule 6 transitional provisions and amendments.
+- [ ] Schedule 7 repealed-law inventory and repeal qualifications.
+- [ ] Audit schedule amendments, repealed transitional schedules and annexures.
 
 ## Proof programme
-- [ ] Constitutional supremacy and invalidity consequences, with substantive consistency criteria.
+
+- [ ] Constitutional supremacy and invalidity consequences with substantive consistency criteria.
 - [ ] Separation and allocation of public powers.
 - [ ] Institutional competence and jurisdiction constraints.
 - [ ] Bill of Rights application and limitation structure.
@@ -68,26 +92,28 @@
 - [ ] Model consistency checks without presuming the source text is contradiction-free.
 
 ## Engineering verification
-- [x] CI installs the Lean toolchain and runs Lake.
-- [x] Confirm clean CI build on the corrected workflow (run 18).
-- [x] Pin exact Lean toolchain version rather than moving stable alias.
-- [ ] Add source-corpus integrity and provision-reference resolution checks.
-- [x] Add CI rejection of `sorry` and `admit` placeholders; verify the updated guard run.
-- [ ] Audit axioms and imported dependencies.
-- [ ] Publish reproducible build and proof-status report.
+
+- [x] CI installs the pinned Lean toolchain and runs `lake build`.
+- [x] CI rejects `sorry` and `admit`.
+- [x] Structural list-count theorems compiled in the formalisation.
+- [ ] Audit axioms, theorem dependencies and the trusted computing base.
+- [ ] Publish a reproducible build and proof-status report.
+- [ ] Add automated source-to-provision traceability and amendment provenance checks.
 
 ## Current status
 
-The model now has a Chapter 2 structural layer covering sections 7–39:
-institutional and horizontal application, common-law development, juristic-person
-rights, the section 36 limitation test and factor accounting, emergency powers
-and detention safeguards under section 37(1)–(8), the exact protected extents
-in the non-derogable table, section 38 standing and remedies, and sections
-39(1)–(3). More detailed rights models currently include selected parts of
-sections 9–16 and 29. This is still a partial structural formalisation, not a
-complete semantic account of every right or a substitute for binding interpretation.
+The root Lean module imports the formalisation modules for the Preamble and all
+14 chapters. The Bill of Rights has the most detailed treatment; the other
+chapters currently have structural models for their principal institutions,
+competences, procedures and thresholds. Schedules 1–5 are partially modelled,
+Schedule 1A has map-reference coverage, and Schedules 6–7 remain outstanding.
 
-The supplied `en/02.md` has a material numbering defect: its limitation
-heading is labelled section 26, although the text itself and the Constitution
-identify the limitation provision as section 36. The source file is preserved;
-the discrepancy is recorded and must not be silently normalised.
+This is **not yet a complete semantic formalisation of the Constitution**.
+Many chapter-level records still use explicit propositions for legal predicates
+whose meaning depends on legislation, evidence, judicial interpretation or
+institutional practice. The model must not be read as proving that a real-world
+law, decision or exercise of power is constitutional merely because it can be
+represented by one of these structures.
+
+The supplied `en/02.md` section 36 numbering defect is preserved and recorded;
+the source corpus is not silently rewritten.
