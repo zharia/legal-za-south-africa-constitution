@@ -554,31 +554,54 @@ structure ChildDefinition where
 def ChildDefinition.isChild (p : ChildDefinition) : Prop :=
   p.ageInYears < 18
 
-/-- Sections 30–31: language/culture and community rights are subject to
-consistency with the rest of the Bill of Rights. -/
+/-- Section 30 protects language use and participation in cultural life
+as distinct activities; neither is a precondition for the other. -/
+inductive LanguageCultureActivity where
+  | useLanguageOfChoice
+  | participateInCulturalLifeOfChoice
+  deriving DecidableEq, Repr
+
+def section30Activities : List LanguageCultureActivity :=
+  [ .useLanguageOfChoice, .participateInCulturalLifeOfChoice ]
+
+theorem section30_has_two_distinct_activities :
+    section30Activities.length = 2 := by rfl
+
 structure LanguageAndCultureRight where
-  mayUseLanguageOfChoice : Prop
-  mayParticipateInCulturalLifeOfChoice : Prop
+  activity : LanguageCultureActivity
   exerciseConsistentWithBillOfRights : Prop
 
 def LanguageAndCultureRight.guaranteed (r : LanguageAndCultureRight) : Prop :=
-  r.mayUseLanguageOfChoice ∧ r.mayParticipateInCulturalLifeOfChoice ∧
   r.exerciseConsistentWithBillOfRights
 
+theorem section30_language_claim_does_not_require_cultural_participation
+    (hConsistent : Prop) :
+    (LanguageAndCultureRight.mk .useLanguageOfChoice hConsistent).guaranteed :=
+  hConsistent
+
+/-- Section 31 protects five distinct community activities, each subject to
+the consistency qualification; no claimant must exercise all five together. -/
+inductive CommunityCulturalActivity where
+  | enjoyCultureWithOtherMembers
+  | practiseReligionWithOtherMembers
+  | useLanguageWithOtherMembers
+  | formJoinAndMaintainAssociations
+  | formJoinAndMaintainOtherOrgansOfCivilSociety
+  deriving DecidableEq, Repr
+
+def section31Activities : List CommunityCulturalActivity :=
+  [ .enjoyCultureWithOtherMembers, .practiseReligionWithOtherMembers
+  , .useLanguageWithOtherMembers, .formJoinAndMaintainAssociations
+  , .formJoinAndMaintainOtherOrgansOfCivilSociety ]
+
+theorem section31_has_five_distinct_activities :
+    section31Activities.length = 5 := by rfl
+
 structure CommunityCulturalRight where
-  mayEnjoyCultureWithOtherMembers : Prop
-  mayPractiseReligionWithOtherMembers : Prop
-  mayUseLanguageWithOtherMembers : Prop
-  mayFormJoinAndMaintainAssociations : Prop
-  mayFormJoinAndMaintainOtherOrgansOfCivilSociety : Prop
+  activity : CommunityCulturalActivity
   exerciseConsistentWithBillOfRights : Prop
 
 def CommunityCulturalRight.guaranteed (r : CommunityCulturalRight) : Prop :=
-  r.mayEnjoyCultureWithOtherMembers ∧
-  r.mayPractiseReligionWithOtherMembers ∧
-  r.mayUseLanguageWithOtherMembers ∧
-  r.mayFormJoinAndMaintainAssociations ∧
-  r.mayFormJoinAndMaintainOtherOrgansOfCivilSociety ∧
   r.exerciseConsistentWithBillOfRights
 
 /-- Section 32 distinguishes information held by the state from information
