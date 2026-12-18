@@ -74,6 +74,11 @@ CHAIN_ANCHORS = {
         "section30_language_claim_does_not_require_cultural_participation",
         "section30_cultural_claim_does_not_require_language_use",
     ],
+    "SouthAfricaConstitution/Interpretation.lean": [
+        "hyundai_prefers_reasonably_available_constitutional_meaning",
+        "hyundai_conforming_interpretation_stays_within_textual_meaning",
+        "hyundai_reading_in_and_severance_are_post_invalidity_remedies",
+    ],
     "SouthAfricaConstitution/Parliament.lean": [
         "section82_requires_constitutional_court_custody",
         "doctors_for_life_assembly_requires_meaningful_opportunity",
