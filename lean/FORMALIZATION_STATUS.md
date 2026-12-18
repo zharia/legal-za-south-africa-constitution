@@ -127,7 +127,7 @@
 ## Current status
 
 The root Lean module imports the formalisation modules for the Preamble and all
-14 chapters. The Bill of Rights has the most detailed treatment, including explicit sections 8(3)–(4) and 39(1)–(3) predicates, targeted models for sections 9–17, 19, 21–35, with section-level review-log entries recorded for all 33 Bill of Rights sections (7–39), without implying exhaustive clause-level semantic assessment. CI now checks the review-log section domain, source-heading/line boundaries, duplicate clause spans and amendment snapshot consistency; the other
+14 chapters. The Bill of Rights has targeted models and a source/model review-log entry for every section 7–39 (33 sections), including explicit section 8(3)–(4), section 36 limitations, section 37 emergency powers, section 38 enforcement and section 39 interpretation predicates. This is section-level review, not exhaustive clause-level semantic assessment. CI checks the review-log section domain and source-heading/line boundaries, duplicate clause spans, amendment snapshot consistency and proof placeholders; the other
 chapters have structural and targeted clause-level models for principal institutions,
 competences, procedures and thresholds, but their exhaustive semantic audits remain
 open. Schedules 1–5 are partially modelled; Schedule 1A has map-reference coverage
