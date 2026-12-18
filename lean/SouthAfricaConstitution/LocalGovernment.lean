@@ -159,6 +159,33 @@ structure MunicipalCouncilTerm where
 def MunicipalCouncilTerm.valid (t : MunicipalCouncilTerm) : Prop :=
   t.termYears ≤ 5 ∧ t.electionWithinDaysAfterDissolutionOrExpiry ≤ 90
 
+/-- Section 159(3): a Municipal Council normally remains competent after
+dissolution or expiry until its successor is declared elected. The express
+exception is a Council dissolved following an intervention under section 139;
+in that case the constitutional intervention framework provides for an
+administrator until the new Council is declared elected. -/
+structure MunicipalCouncilContinuity where
+  councilDissolvedOrTermExpired : Prop
+  dissolvedFollowingSection139Intervention : Prop
+  successorCouncilDeclaredElected : Prop
+  incumbentCouncilRemainsCompetent : Prop
+
+def MunicipalCouncilContinuity.valid
+    (c : MunicipalCouncilContinuity) : Prop :=
+  (c.councilDissolvedOrTermExpired ∧
+    ¬ c.dissolvedFollowingSection139Intervention ∧
+    ¬ c.successorCouncilDeclaredElected) →
+      c.incumbentCouncilRemainsCompetent
+
+theorem section159_council_remains_competent_until_successor_declared
+    (c : MunicipalCouncilContinuity)
+    (h : c.valid)
+    (hDissolvedOrExpired : c.councilDissolvedOrTermExpired)
+    (hNotIntervention : ¬ c.dissolvedFollowingSection139Intervention)
+    (hNoSuccessor : ¬ c.successorCouncilDeclaredElected) :
+    c.incumbentCouncilRemainsCompetent :=
+  h ⟨hDissolvedOrExpired, hNotIntervention, hNoSuccessor⟩
+
 /-- Section 160(2): four Municipal Council functions are non-delegable. -/
 inductive NonDelegableMunicipalFunction where
   | passBylaws
