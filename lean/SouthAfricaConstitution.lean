@@ -85,6 +85,33 @@ def foundingValueGroups : List (List FoundingValue) :=
       .accountability, .responsiveness, .openness ]
   ]
 
+
+/-- The twelve official languages after commencement of the Eighteenth Amendment. -/
+inductive OfficialLanguage where
+  | sepedi
+  | sesotho
+  | setswana
+  | siSwati
+  | tshivenda
+  | xitsonga
+  | afrikaans
+  | southAfricanSignLanguage
+  | english
+  | isiNdebele
+  | isiXhosa
+  | isiZulu
+  deriving DecidableEq, Repr
+
+/-- Section 6(1), as amended by the Eighteenth Amendment Act, 2023. -/
+def officialLanguages : List OfficialLanguage :=
+  [ .sepedi, .sesotho, .setswana, .siSwati, .tshivenda, .xitsonga
+  , .afrikaans, .southAfricanSignLanguage, .english, .isiNdebele
+  , .isiXhosa, .isiZulu
+  ]
+
+theorem official_languages_count : officialLanguages.length = 12 := by
+  rfl
+
 /-- A law considered by the abstract validity model. -/
 structure Law where
   name : String
