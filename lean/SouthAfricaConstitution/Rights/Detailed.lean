@@ -214,6 +214,34 @@ structure LabourRightsLimitation where
 def LabourRightsLimitation.permitted (l : LabourRightsLimitation) : Prop :=
   l.legislationLimitsChapter2Right → l.compliesWithSection36
 
+/-- Section 23(5): national legislation may regulate collective bargaining;
+any resulting limitation of a Chapter 2 right must satisfy section 36(1). -/
+structure CollectiveBargainingRegulation where
+  nationalLegislationEnacted : Prop
+  regulatesCollectiveBargaining : Prop
+  limitsChapter2Right : Prop
+  compliesWithSection36 : Prop
+
+def CollectiveBargainingRegulation.permitted
+    (r : CollectiveBargainingRegulation) : Prop :=
+  r.nationalLegislationEnacted ∧ r.regulatesCollectiveBargaining ∧
+  (r.limitsChapter2Right → r.compliesWithSection36)
+
+/-- Section 23(6): union-security arrangements must be contained in a
+collective agreement and recognised by national legislation; any limitation
+of a Chapter 2 right must satisfy section 36(1). -/
+structure UnionSecurityArrangementRecognition where
+  arrangementContainedInCollectiveAgreement : Prop
+  recognisedByNationalLegislation : Prop
+  limitsChapter2Right : Prop
+  compliesWithSection36 : Prop
+
+def UnionSecurityArrangementRecognition.permitted
+    (r : UnionSecurityArrangementRecognition) : Prop :=
+  r.arrangementContainedInCollectiveAgreement ∧
+  r.recognisedByNationalLegislation ∧
+  (r.limitsChapter2Right → r.compliesWithSection36)
+
 /-- Section 24: the environmental right has a personal limb and a
 present-and-future-generations protection limb. -/
 inductive EnvironmentalMeasure where
