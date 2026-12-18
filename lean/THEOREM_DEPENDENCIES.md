@@ -117,6 +117,17 @@ Compliance entails both establishment by national legislation and operation unde
 
 The proof exposes both statutory participation routes: Premiers and organised local government must participate in compilation of their respective nominee lists.
 
+### First Amendment: Acting President oath and amnesty transition
+
+- `Schedule2PresidentOath.valid`
+  - `first_amendment_schedule2_item1_covers_acting_president`
+- `ActingPresidentAuthority.valid`
+  - `section90_four_previously_sworn_acting_president_does_not_repeat_oath`
+- `Schedule6AmnestyDateCorrection.valid`
+  - `first_amendment_schedule6_amnesty_cutoff_reads_11_may_1994`
+
+The model distinguishes the President's oath from the Acting President's Schedule 2 oath, records the authorised oath administrator and substantive commitments, proves the section 90(4) non-repetition rule within the same inter-election period, and preserves the Schedule 6 item 22(2) date correction for the former Constitution's National Unity and Reconciliation provisions.
+
 ### Section 159: municipal council continuity
 
 - MunicipalCouncilContinuity.valid
