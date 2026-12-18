@@ -88,10 +88,16 @@ def main() -> None:
             )
         if not row["lean_file"].startswith("lean/SouthAfricaConstitution/"):
             raise SystemExit(f"Unexpected Lean path at review-log line {line_number}")
-        lean_path = ROOT / row["lean_file"].removeprefix("lean/")
-        if not lean_path.is_file():
-            raise SystemExit(f"Missing Lean file at review-log line {line_number}")
-        lean_content = lean_path.read_text(encoding="utf-8")
+        lean_paths = [
+            ROOT / path.strip().removeprefix("lean/")
+            for path in row["lean_file"].split(";")
+        ]
+        missing_paths = [path for path in lean_paths if not path.is_file()]
+        if missing_paths:
+            raise SystemExit(
+                f"Missing Lean file(s) at review-log line {line_number}: {missing_paths}"
+            )
+        lean_content = "\n".join(path.read_text(encoding="utf-8") for path in lean_paths)
         declaration_names = [name.strip() for name in row["declarations"].split(";")]
         if any(not name or name not in lean_content for name in declaration_names):
             raise SystemExit(f"Unresolved Lean declaration mapping at review-log line {line_number}")
