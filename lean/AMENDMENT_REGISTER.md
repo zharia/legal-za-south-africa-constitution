@@ -6,11 +6,11 @@
 
 | No. | Instrument | Year | Source audit status |
 |---:|---|---:|---|
-| 1 | Constitution First Amendment Act (Act 35 of 1997) | 1997 | Commencement and subject chronology recorded; provision-level redline and savings/transition audit outstanding |
-| 2 | Constitution Second Amendment Act (Act 65 of 1998) | 1998 | Commencement and subject chronology recorded; provision-level redline and savings/transition audit outstanding |
-| 3 | Constitution Third Amendment Act (Act 87 of 1998) | 1998 | Commencement and subject chronology recorded; provision-level redline and savings/transition audit outstanding |
-| 4 | Constitution Fourth Amendment Act (Act 3 of 1999) | 1999 | Commencement and subject chronology recorded; provision-level redline and savings/transition audit outstanding |
-| 5 | Constitution Fifth Amendment Act (Act 2 of 1999) | 1999 | Commencement and subject chronology recorded; provision-level redline and savings/transition audit outstanding |
+| 1 | Constitution First Amendment Act (Act 35 of 1997) | 1997 | Commencement and subject chronology recorded; provision-level redline and savings/transition audit outstanding | Provision-level audit complete: ss 90(4), Schedule 2 item 1 and Schedule 6 item 22(2); deemed effective 4 February 1997. 
+| 2 | Constitution Second Amendment Act (Act 65 of 1998) | 1998 | Commencement and subject chronology recorded; provision-level redline and savings/transition audit outstanding | Provision-level audit complete: s 159 substitution; s 178 JSC alternates; s 196(4)(g); SAHRC naming; Schedule 6 item 26 transition. 
+| 3 | Constitution Third Amendment Act (Act 87 of 1998) | 1998 | Commencement and subject chronology recorded; provision-level redline and savings/transition audit outstanding | Provision-level audit complete: ss 155(6A) and 157(4) for cross-provincial municipal boundaries and ward delimitation. 
+| 4 | Constitution Fourth Amendment Act (Act 3 of 1999) | 1999 | Commencement and subject chronology recorded; provision-level redline and savings/transition audit outstanding | Provision-level audit complete: s 108(2) provincial election proclamation timing; Schedule 3 Part B item 3 equal-surplus allocation. 
+| 5 | Constitution Fifth Amendment Act (Act 2 of 1999) | 1999 | Commencement and subject chronology recorded; provision-level redline and savings/transition audit outstanding | Provision-level audit complete: s 49(2) National Assembly election proclamation timing; s 221(1)(a) FFC chair/deputy-chair full-time status. 
 | 6 | Constitution Sixth Amendment Act (Act 34 of 2001) | 2001 | Commencement and subject chronology recorded; provision-level redline and savings/transition audit outstanding |
 | 7 | Constitution Seventh Amendment Act (Act 61 of 2001) | 2001 | Commencement and subject chronology recorded; provision-level redline and savings/transition audit outstanding |
 | 8 | Constitution Eighth Amendment Act (Act 18 of 2002) | 2002 | Commencement and subject chronology recorded; provision-level redline and savings/transition audit outstanding |
@@ -46,6 +46,26 @@ is treated here as an enacted amendment.
 
 The official B13-2026 text and memorandum identify sections 47, 106 and 158 and the proposed former-judge/Chapter 9 removal disqualification. A Bill is not treated as an operative constitutional amendment until enactment and commencement are verified in the Gazette.
 
+## Completed instrument audits: First to Fifth Amendments
+
+The following five instruments have now been checked against their published
+Government Gazette texts. This is a provision-level textual audit of the
+amending instructions and commencement/savings clauses, not a certification
+that every resulting consolidated provision has been doctrinally reconciled
+with all later amendments and precedent.
+
+| Instrument | Operative changes | Commencement / transition findings |
+|---|---|---|
+| First Amendment Act 35 of 1997, GG 18240 (29 August 1997) | Section 1 adds Constitution s 90(4), dispensing with a repeated oath/affirmation for a subsequent Acting President term within the stated period. Section 2 substitutes the introductory words to Schedule 2 item 1, identifying the President of the Constitutional Court or a designated judge as oath administrator. Section 3 adds Schedule 6 item 22(2), changing the previous-Constitution amnesty cut-off reference from 6 December 1993 to 11 May 1994 for the specified transitional purpose. | Section 4 expressly deems the Act to have taken effect on 4 February 1997. The deemed-effective clause is not merely the Gazette publication date. No separate savings clause identified. |
+| Second Amendment Act 65 of 1998, GG 19321 (7 October 1998) | Section 1 substitutes s 159: municipal terms may be up to five years; elections follow dissolution/expiry within 90 days; a dissolved/expired council generally remains competent until the successor is declared elected, subject to the intervention exception. Section 2 amends s 178(1)(k) and adds s 178(7)–(8) alternate-member mechanisms for specified JSC members. Section 3 adds s 196(4)(g), permitting additional Public Service Commission powers/functions prescribed by an Act. Section 4 changes every reference to the Human Rights Commission to the South African Human Rights Commission. Section 5 amends Schedule 6 item 26 transitional local-government provisions, including continuation until the successor council is declared elected and a revised date in item 26(2). | The Act contains no separate commencement clause; the official chronology records 7 October 1998. Section 5 is an express transitional amendment. No additional savings clause identified. |
+| Third Amendment Act 87 of 1998, GG 19411 (30 October 1998) | Section 1 inserts s 155(6A), permitting a municipal boundary to cross a provincial boundary only where the stated criteria cannot otherwise be met, the provinces concur and national legislation authorises the provincial executives; the legislation must address the agreed municipality type, executive authority and boundary redetermination if support is withdrawn. Section 2 substitutes s 157(4), requiring independent ward delimitation and preventing a ward in the specified cross-boundary municipality from extending across the provincial boundary. | No separate commencement or savings clause appears in the Act; the Gazette/official chronology records 30 October 1998. |
+| Fourth Amendment Act 3 of 1999, GG 19862 (19 March 1999) | Section 1 substitutes s 108(2), clarifying that the provincial-election proclamation may issue before or after expiry while retaining the 90-day election period. Section 2 adds Schedule 3 Part B item 3, resolving equal competing surpluses by sequence of votes, beginning with the party with the highest recorded vote total. | No separate commencement or savings clause appears in the Act; the Gazette/official chronology records 19 March 1999. |
+| Fifth Amendment Act 2 of 1999, GG 19861 (19 March 1999) | Section 1 substitutes s 49(2), clarifying that the National Assembly election proclamation may issue before or after expiry while retaining the 90-day election period. Section 2 substitutes s 221(1)(a), removing the requirement that the Financial and Fiscal Commission chairperson and deputy chairperson be full-time members. | No separate commencement or savings clause appears in the Act; the Gazette/official chronology records 19 March 1999. |
+
+**Primary Gazette texts:** [First Amendment Act 35 of 1997](https://www.gov.za/sites/default/files/a35-97-1.pdf); [Second Amendment Act 65 of 1998](https://www.gov.za/sites/default/files/a65-98.pdf); [Third Amendment Act 87 of 1998](https://www.gov.za/sites/default/files/a87-98.pdf); [Fourth Amendment Act 3 of 1999](https://www.gov.za/sites/default/files/a3-99.pdf); [Fifth Amendment Act 2 of 1999](https://www.gov.za/sites/default/files/a2-99.pdf). The official amendment listing corroborates the Gazette numbers and publication dates.
+
+**Model impact:** These amendments affect existing declarations and should be reconciled against the current model in the next semantic pass. This audit does not silently rewrite the pinned historical corpus. In particular, s 159's term/election/continuity rules, the JSC composition/alternate rules, s 155(6A)/s 157(4), the Schedule 3 equal-surplus rule, and the Financial and Fiscal Commission composition require explicit current-model cross-checks. The section 90 and Schedule 2/6 rules also require a temporal baseline that distinguishes the deemed 4 February 1997 effect from later Gazette publication.
+
 ## Completed instrument audit: Eighteenth Amendment Act 3 of 2023
 
 **Status:** substantive instrument text audited; exact commencement date remains disputed.
@@ -66,7 +86,7 @@ The official B13-2026 text and memorandum identify sections 47, 106 and 158 and 
 
 **Primary sources:** [Act 3 of 2023, GG 49041](https://www.justice.gov.za/constitution/docs/2023-003-Constitution18thAmendment-gg49041-GoN3730-27Jul2023.pdf); [Proclamation 321, GG 54901](https://www.gov.za/sites/default/files/gcis_document/202607/54901gon321.pdf); [Erratum 324, GG 54933](https://www.justice.gov.za/legislation/notices/2026/20260702-g54933-gon324-Constitution-18th-Amendment-Act-commencement.pdf); [DOJ Acts index](https://www.justice.gov.za/legislation/acts/acts_full.html).
 
-This completes the substantive text audit for one of the eighteen enacted instruments. It does not complete the other seventeen instrument audits or resolve the commencement-date issue.
+This completes provision-level text audits for six of the eighteen enacted instruments (First–Fifth and Eighteenth). The remaining twelve instrument audits and the Eighteenth Amendment commencement-date issue remain open.
 
 ## Mandatory instrument-level audit for every row
 
