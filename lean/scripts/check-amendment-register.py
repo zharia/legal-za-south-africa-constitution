@@ -22,7 +22,7 @@ def main() -> None:
         "26 March 2026",
         "South African Sign Language",
         "B37-2026",
-        "not an enacted amendment",
+        "not as an enacted amendment",
     ])
     require("AMENDMENT_REGISTER.md", [
         "B13-2026",
