@@ -53,7 +53,7 @@ accounted for, not five independent merits hurdles.
 
 ## Progress and source integrity
 
-- [Formalisation progress and outstanding-work tracker](PROGRESS.md)\n- [Section-level source and model coverage index](PROVISION_COVERAGE.md)\n- [Constitutional amendment register](AMENDMENT_REGISTER.md)
+- [Formalisation progress and outstanding-work tracker](PROGRESS.md)\n- [Section-level source and model coverage index](PROVISION_COVERAGE.md)\n- [Constitutional amendment register](AMENDMENT_REGISTER.md)\n- [Interpretation register](INTERPRETATION_REGISTER.md)
 - [Pinned English source manifest](SOURCE_MANIFEST.tsv)
 - [Source baseline and known discrepancies](SOURCE_BASELINE.md)
 
