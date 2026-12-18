@@ -99,18 +99,48 @@ def IntergovernmentalDispute.preconditionsSatisfied
   d.reasonableEffortToSettleThroughProvidedMechanisms ∧
   d.allOtherRemediesExhausted
 
+/-- Section 41(3): court proceedings by an organ of state in an
+intergovernmental dispute are gated by reasonable settlement efforts and
+exhaustion of all other remedies. -/
 def IntergovernmentalDispute.properlyBroughtToCourt
     (d : IntergovernmentalDispute) : Prop :=
-  d.courtApproached → d.preconditionsSatisfied
+  d.courtApproached →
+    (d.organsOfStateInvolved ∧
+      d.reasonableEffortToSettleThroughProvidedMechanisms ∧
+      d.allOtherRemediesExhausted)
 
-/-- Section 41(4): a court may remit the dispute if section 41(3)'s
-preconditions have not been met. -/
+theorem section41_3_court_gate_requires_settlement_effort
+    (d : IntergovernmentalDispute)
+    (h : d.properlyBroughtToCourt)
+    (hCourt : d.courtApproached) :
+    d.reasonableEffortToSettleThroughProvidedMechanisms :=
+  (h hCourt).2.1
+
+theorem section41_3_court_gate_requires_exhaustion
+    (d : IntergovernmentalDispute)
+    (h : d.properlyBroughtToCourt)
+    (hCourt : d.courtApproached) :
+    d.allOtherRemediesExhausted :=
+  (h hCourt).2.2
+
+/-- Section 41(4): where the court is not satisfied that section 41(3)'s
+requirements have been met, it has a discretion to remit the dispute.
+This records the trigger and discretionary power, not a duty to remit. -/
 structure DisputeRemittal where
   dispute : IntergovernmentalDispute
   courtNotSatisfiedRequirementsMet : Prop
-  courtMayReferDisputeBack : Prop
+  courtExercisesRemittalDiscretion : Prop
 
 def DisputeRemittal.authorised (r : DisputeRemittal) : Prop :=
-  r.courtNotSatisfiedRequirementsMet → r.courtMayReferDisputeBack
+  r.courtNotSatisfiedRequirementsMet →
+    r.courtExercisesRemittalDiscretion
+
+theorem section41_4_remittal_requires_court_dissatisfaction
+    (r : DisputeRemittal)
+    (h : r.authorised)
+    (hRemit : r.courtExercisesRemittalDiscretion) :
+    r.courtNotSatisfiedRequirementsMet := by
+  by_contra hNot
+  exact hRemit (h (by assumption))
 
 end SouthAfricaConstitution.Government
