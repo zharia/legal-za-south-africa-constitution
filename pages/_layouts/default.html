@@ -43,16 +43,55 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/images/sa-flag.svg' | relative_url }}" alt="" width="42" height="28"><span>CONSTITUTION <i>/</i> SOUTH AFRICA</span></a>
-  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu">Menu <span aria-hidden="true">☰</span></button>
-  <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
-    <a href="{{ '/constitution/' | relative_url }}"{% if page.url contains '/constitution' %} aria-current="page"{% endif %}>The Constitution</a>
-    <a href="{{ '/explore/' | relative_url }}"{% if page.url contains '/explore' %} aria-current="page"{% endif %}>Explore</a>
-    <a href="{{ '/formalisation/' | relative_url }}"{% if page.url contains '/formalisation' %} aria-current="page"{% endif %}>Lean & formalisation</a>
-    <a href="{{ '/possibilities/' | relative_url }}"{% if page.url contains '/possibilities' %} aria-current="page"{% endif %}>What becomes possible</a>
-    <a href="{{ '/project/' | relative_url }}"{% if page.url contains '/project' %} aria-current="page"{% endif %}>The project</a>
-    <a class="nav-cta" href="https://github.com/zharia/south-africa-constitution">Explore the code ↗</a>
-  </nav>
+  <div class="header-actions">
+    <a class="header-explore-link" href="{{ '/explore/' | relative_url }}">Constitution explorer <span aria-hidden="true">↗</span></a>
+    <button class="menu-trigger" type="button" aria-expanded="false" aria-controls="site-menu" aria-haspopup="dialog" aria-label="Open the main menu">
+      <span class="menu-trigger-label">Menu</span><span class="menu-trigger-icon" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </div>
 </header>
+<div class="menu-backdrop" id="menu-backdrop" hidden></div>
+<section class="mega-menu" id="site-menu" role="dialog" aria-modal="false" aria-labelledby="menu-title" aria-describedby="menu-description" data-index-url="{{ '/assets/data/constitution-map.json' | relative_url }}" hidden>
+  <div class="mega-menu-heading">
+    <div><span class="menu-eyebrow">Navigate the constitutional order</span><h2 id="menu-title">Explore the Constitution.</h2><p id="menu-description">Every chapter. Every indexed provision. One connected view.</p></div>
+    <button class="menu-close" type="button" aria-label="Close menu"><span aria-hidden="true">×</span></button>
+  </div>
+  <div class="mega-menu-grid">
+    <aside class="menu-primary" aria-label="Project sections">
+      <span class="menu-column-label">Discover</span>
+      <a class="menu-feature-link" href="{{ '/' | relative_url }}"><span class="menu-link-icon">⌂</span><span><strong>Home</strong><small>The project at a glance</small></span><b>↗</b></a>
+      <a class="menu-feature-link" href="{{ '/constitution/' | relative_url }}"><span class="menu-link-icon">§</span><span><strong>The Constitution</strong><small>History, structure and rights</small></span><b>↗</b></a>
+      <a class="menu-feature-link" href="{{ '/explore/' | relative_url }}"><span class="menu-link-icon">⌘</span><span><strong>Interactive explorer</strong><small>Search and map provisions</small></span><b>↗</b></a>
+      <div class="menu-rule"></div>
+      <span class="menu-column-label">Research & formalisation</span>
+      <a class="menu-feature-link" href="{{ '/formalisation/' | relative_url }}"><span class="menu-link-icon">∑</span><span><strong>Lean & formalisation</strong><small>Logic, models and proofs</small></span><b>↗</b></a>
+      <a class="menu-feature-link" href="{{ '/possibilities/' | relative_url }}"><span class="menu-link-icon">◇</span><span><strong>What becomes possible</strong><small>Applications and opportunities</small></span><b>↗</b></a>
+      <a class="menu-feature-link" href="{{ '/project/' | relative_url }}"><span class="menu-link-icon">◈</span><span><strong>About the project</strong><small>Scope, methods and limitations</small></span><b>↗</b></a>
+      <div class="menu-rule"></div>
+      <a class="menu-external-link" href="https://github.com/zharia/south-africa-constitution">GitHub repository <span>↗</span></a>
+      <a class="menu-external-link" href="https://www.gov.za/documents/constitution-republic-south-africa-1996">Official constitutional text <span>↗</span></a>
+    </aside>
+    <section class="menu-constitution" aria-labelledby="menu-constitution-title">
+      <div class="menu-section-heading"><div><span class="menu-column-label">The constitutional text</span><h3 id="menu-constitution-title">Chapters & provisions</h3></div><span class="menu-count" id="menu-count">Loading index…</span></div>
+      <label class="menu-search"><span aria-hidden="true">⌕</span><input id="menu-search" type="search" placeholder="Find a chapter, section or subject…" autocomplete="off"><kbd>⌘ K</kbd></label>
+      <div class="menu-chapters" id="menu-chapters" aria-live="polite"><p class="menu-loading">Loading the constitutional index…</p></div>
+      <p class="menu-index-note">Select a chapter or any numbered provision to open it in the explorer.</p>
+    </section>
+    <aside class="menu-reference" aria-label="Project reference material">
+      <span class="menu-column-label">Project reference</span>
+      <h3>Go deeper.</h3>
+      <p>Inspect the evidence, progress records and formal model behind the public explorer.</p>
+      <a href="https://github.com/zharia/south-africa-constitution/tree/master/lean/PROGRESS.md">Progress & outstanding work <span>↗</span></a>
+      <a href="https://github.com/zharia/south-africa-constitution/blob/master/lean/FORMALIZATION_STATUS.md">Formalisation status <span>↗</span></a>
+      <a href="https://github.com/zharia/south-africa-constitution/blob/master/lean/SOURCE_BASELINE.md">Source baseline <span>↗</span></a>
+      <a href="https://github.com/zharia/south-africa-constitution/blob/master/lean/AMENDMENT_REGISTER.md">Amendment register <span>↗</span></a>
+      <a href="https://github.com/zharia/south-africa-constitution/blob/master/lean/INTERPRETATION_REGISTER.md">Interpretation register <span>↗</span></a>
+      <a href="https://github.com/zharia/south-africa-constitution/blob/master/lean/BUILD_AND_TRUST.md">Build & proof trust <span>↗</span></a>
+      <div class="menu-reference-callout"><strong>Read critically.</strong><p>The formal model is an evolving research project, not an authoritative consolidation or legal advice.</p></div>
+    </aside>
+  </div>
+  <div class="mega-menu-footer"><span>THE CONSTITUTION, MADE LEGIBLE</span><span>Source-led · Amendment-aware · Open to scrutiny</span></div>
+</section>
 <main id="main">{{ content }}</main>
 <footer class="site-footer">
   <div class="footer-top"><img src="{{ '/assets/images/sa-flag.svg' | relative_url }}" alt="South African flag" width="54" height="36"><div><strong>A living constitutional conversation.</strong><p>Readable law. Explicit reasoning. Public scrutiny.</p></div></div>
