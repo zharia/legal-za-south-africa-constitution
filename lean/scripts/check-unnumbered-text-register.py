@@ -43,16 +43,16 @@ def main() -> None:
             raise SystemExit(f"Unexpected superseded record: {row['record_id']}")
         if status == "SOURCE_STRUCTURE_LINKED" and row["record_id"] != "U013":
             raise SystemExit(f"Unexpected structural-only record: {row['record_id']}")
-        if status == "MODEL_SCOPE_RECONCILED" and row["record_id"] not in {"U033", "U062", "U064", "U091", "U100"}:
+        if status == "MODEL_SCOPE_RECONCILED" and row["record_id"] not in {"U011", "U033", "U062", "U064", "U091", "U100"}:
             raise SystemExit(f"Unexpected model-scope reconciliation: {row['record_id']}")
         if status == "SOURCE_METADATA_CLASSIFIED" and row["record_kind"] != "AMENDMENT_OR_COMMENCEMENT_PROVENANCE_NOTE":
             raise SystemExit(f"{row['record_id']} metadata classification does not match its record kind")
 
     expected_counts = {
         "SOURCE_METADATA_CLASSIFIED": 78,
-        "SUBSTANTIVE_REVIEW_REQUIRED": 36,
+        "SUBSTANTIVE_REVIEW_REQUIRED": 35,
         "SOURCE_STRUCTURE_LINKED": 1,
-        "MODEL_SCOPE_RECONCILED": 5,
+        "MODEL_SCOPE_RECONCILED": 6,
         "HISTORICAL_SUPERSEDED": 1,
     }
     if counts != expected_counts:
@@ -67,6 +67,10 @@ def main() -> None:
     require("SouthAfricaConstitution/Parliament.lean", [
         "afterPublicationEntrustedToConstitutionalCourt",
         "section82_requires_constitutional_court_custody",
+    ])
+    require("SouthAfricaConstitution/Rights/Detailed.lean", [
+        "section30_language_claim_does_not_require_cultural_participation",
+        "section30_cultural_claim_does_not_require_language_use",
     ])
     require("SouthAfricaConstitution/SecurityServices.lean", [
         "civilianDefenceSecretariatUnderDirectionOfResponsibleCabinetMember",
