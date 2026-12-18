@@ -272,6 +272,13 @@ applicability determination from the consequence for a private duty-bearer:
 - `section8_two_no_private_duty_outside_applicable_extent` proves the
   negative consequence where the right is not applicable to the identified
   extent.
+- `section8_three_b_limiting_development_requires_section36` proves that a
+  common-law rule limiting a right cannot be permitted without section 36(1)
+  compliance.
+- `section8_four_no_entitlement_without_both_compatibilities` and
+  `section8_four_no_entitlement_without_entity_compatibility` reject a
+  juristic-person entitlement extent that is incompatible with either the
+  nature of the right or the nature of the entity.
 
 This is a formal constraint on the shape of a section 8(2) conclusion. It
 does not decide the evaluative question of applicability, and does not
