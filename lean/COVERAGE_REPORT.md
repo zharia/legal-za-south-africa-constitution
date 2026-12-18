@@ -8,7 +8,7 @@ This report distinguishes source indexing from semantic legal review.
 | Measure | Count |
 |---|---:|
 | Constitutional section headings | 243 |
-| Numbered clause and unnumbered text records | 1,698 |
+| Numbered clause and unnumbered text records | 1,699 |
 | Bill of Rights targeted review entries | 33 |
 | Chapter 14 targeted review entries | 13 |
 | Total targeted section-level model review entries | 46 |
@@ -21,7 +21,7 @@ This report distinguishes source indexing from semantic legal review.
 | en/01.md | 27 |
 | en/02.md | 250 |
 | en/03.md | 22 |
-| en/04.md | 338 |
+| en/04.md | 339 |
 | en/05.md | 105 |
 | en/06.md | 300 |
 | en/07.md | 114 |
@@ -39,7 +39,7 @@ This report distinguishes source indexing from semantic legal review.
 |---|---:|
 | MODELLED | 34 |
 | PARTIAL | 749 |
-| UNASSESSED | 915 |
+| UNASSESSED | 916 |
 
 ## Source mapping status
 
@@ -47,7 +47,7 @@ This report distinguishes source indexing from semantic legal review.
 |---|---:|
 | NUMBERED_CLAUSE_UNASSESSED | 820 |
 | SOURCE_SPAN_REVIEWED | 783 |
-| UNNUMBERED_TEXT_UNASSESSED | 95 |
+| UNNUMBERED_TEXT_UNASSESSED | 96 |
 
 ## Chapter 1 clause audit
 
@@ -109,11 +109,11 @@ The generated source register incorporates all seven clause audits. The 27 Chapt
 
 ## Interpretation
 
-- The 1,698 clause/text records are a navigational index into the pinned English Markdown snapshot.
+- The 1,699 clause/text records are a navigational index into the pinned English Markdown snapshot.
 - Generated clause paths are inferred from Markdown list indentation and have not been editorially validated.
 - A Lean module mapping is not proof that the clause's complete legal meaning is formalised.
-- The Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 12 and Chapter 14 audits classify 783 clauses: 749 PARTIAL and 34 MODELLED; 915 remain UNASSESSED.
-- The generated source register records 27 Chapter 1, 250 Chapter 2, 22 Chapter 3, 338 Chapter 4, 105 Chapter 5 and seven Chapter 12 clauses as PARTIAL and 34 Chapter 14 clauses as MODELLED, all historical-source-only; 915 other clause/text records remain UNASSESSED.
+- The Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 12 and Chapter 14 audits classify 783 clauses: 749 PARTIAL and 34 MODELLED; 916 remain UNASSESSED.
+- The generated source register records 27 Chapter 1, 250 Chapter 2, 22 Chapter 3, 338 Chapter 4, 105 Chapter 5 and seven Chapter 12 clauses as PARTIAL and 34 Chapter 14 clauses as MODELLED, all historical-source-only; 916 other clause/text records remain UNASSESSED.
 - The 46 targeted review-log entries record selected section-level model refinements only; they do not certify exhaustive review of every subsection or paragraph within those sections.
 - The 33 Bill of Rights entries, 13 Chapter 14 entries, and all seven clause audit files are explicitly HISTORICAL_SOURCE_ONLY; none establishes current-law currency or factual compliance.
 - Current-law verification, amendment/commencement analysis, binding precedent integration and independent legal review remain separate tasks.
