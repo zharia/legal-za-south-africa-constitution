@@ -35,7 +35,7 @@ python3 scripts/check-clause-coverage.py
 ```
 
 CI runs the same commands and rejects source-baseline drift, malformed section or
-review indexes, incomplete section 7(2) source mapping, classification and model-link integrity for all 121 unnumbered source spans, all fourteen chapter
+review indexes, incomplete section 7(2) source mapping, initial section 36 negative-consistency proofs, classification and model-link integrity for all 121 unnumbered source spans, all fourteen chapter
 clause audits (Chapters 1–14), all 52 Schedule 1A map references, duplicate case citations, inconsistent amendment
 metadata, stale generated clause registers and coverage reports, and explicit
 `axiom`, `unsafe`, `sorry` or `admit` declarations in Lean source. A successful
@@ -58,7 +58,7 @@ The practical trusted computing base therefore includes:
 5. the correctness of the source text, definitions, assumptions and interpretation
    supplied by the project authors.
 
-The absence of project axioms does not make the legal model self-validating. A
+The initial negative-consistency theorems demonstrate that selected section 36 conclusions cannot be derived without required premises. They are not yet a comprehensive negative test suite. The absence of project axioms does not make the legal model self-validating. A
 theorem proves a consequence of its formal premises; it does not establish that
 those premises accurately capture current South African law or the facts of a
 real dispute.
