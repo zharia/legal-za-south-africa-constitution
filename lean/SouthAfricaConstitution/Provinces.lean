@@ -40,25 +40,48 @@ inductive ProvincialLegislativeBasis where
 
 structure ProvincialLegislativeAuthority where
   basis : ProvincialLegislativeBasis
-  mayPassOrAmendProvincialConstitutionUnderSections142And143 : Prop
   actsWithinConstitutionalLimits : Prop
-  provincialConstitutionAlsoBindingIfEnacted : Prop
+  withinSchedule4FunctionalArea : Prop
+  withinSchedule5FunctionalArea : Prop
+  expresslyAssignedByNationalLegislation : Prop
+  constitutionEnvisagesProvincialLegislation : Prop
   incidentalToEffectiveSchedule4Power : Prop
+
+def ProvincialLegislativeAuthority.valid
+    (a : ProvincialLegislativeAuthority) : Prop :=
+  a.actsWithinConstitutionalLimits ∧
+  (match a.basis with
+   | .schedule4ConcurrentMatter =>
+       a.withinSchedule4FunctionalArea ∨
+         a.incidentalToEffectiveSchedule4Power
+   | .schedule5ExclusiveProvincialMatter =>
+       a.withinSchedule5FunctionalArea
+   | .expresslyAssignedByNationalLegislation =>
+       a.expresslyAssignedByNationalLegislation
+   | .constitutionRequiresProvincialLegislation =>
+       a.constitutionEnvisagesProvincialLegislation)
+
+/-- Section 104(1)(a), (c) and subsections (2)–(5): additional powers and
+constraints of a provincial legislature. -/
+structure ProvincialLegislatureGeneralPowers where
+  mayPassOrAmendProvincialConstitutionUnderSections142And143 : Prop
+  provincialConstitutionAlsoBindingIfEnacted : Prop
   mayAssignLegislativePowerToMunicipalCouncil : Prop
   mayRequestProvinceNameChange : Prop
   nameChangeResolutionVotesFor : Nat
   totalLegislatureMembers : Nat
   mayRecommendNationalLegislationOutsideCompetence : Prop
+  mayRecommendLegislationWhereNationalLawPrevails : Prop
 
-def ProvincialLegislativeAuthority.valid
-    (a : ProvincialLegislativeAuthority) : Prop :=
-  a.mayPassOrAmendProvincialConstitutionUnderSections142And143 ∧
-  a.actsWithinConstitutionalLimits ∧
-  a.provincialConstitutionAlsoBindingIfEnacted ∧
-  a.mayAssignLegislativePowerToMunicipalCouncil ∧
-  (a.mayRequestProvinceNameChange →
-    a.nameChangeResolutionVotesFor * 3 ≥ a.totalLegislatureMembers * 2) ∧
-  a.mayRecommendNationalLegislationOutsideCompetence
+def ProvincialLegislatureGeneralPowers.valid
+    (p : ProvincialLegislatureGeneralPowers) : Prop :=
+  p.mayPassOrAmendProvincialConstitutionUnderSections142And143 ∧
+  p.provincialConstitutionAlsoBindingIfEnacted ∧
+  p.mayAssignLegislativePowerToMunicipalCouncil ∧
+  (p.mayRequestProvinceNameChange →
+    p.nameChangeResolutionVotesFor * 3 ≥ p.totalLegislatureMembers * 2) ∧
+  p.mayRecommendNationalLegislationOutsideCompetence ∧
+  p.mayRecommendLegislationWhereNationalLawPrevails
 
 /-- Section 105: a provincial legislature has 30–80 members, elected through
 a nationally prescribed, proportional system based on the province's segment
@@ -211,23 +234,35 @@ def ProvincialConstitutionAdoption.valid
 (sections 126–145) -/
 
 
-/-- Section 114: provincial legislatures may initiate ordinary Bills but
-must provide executive accountability and oversight mechanisms. -/
+/-- Section 114: provincial legislative powers and mandatory executive
+accountability/oversight mechanisms. -/
 structure ProvincialBillIntroductionAndOversight where
-  introducedByExecutiveCouncilMemberOrLegislatorOrCommittee : Prop
+  mayConsiderPassAmendOrRejectBills : Prop
+  mayInitiateOrPrepareLegislation : Prop
   billIsMoneyBill : Prop
-  introducedByResponsibleFinanceMEC : Prop
   mechanismsEnsureExecutiveOrgansAccountable : Prop
   oversightOfExecutiveAuthorityAndLegislationImplementation : Prop
   oversightOfProvincialOrgansOfState : Prop
 
 def ProvincialBillIntroductionAndOversight.valid
     (b : ProvincialBillIntroductionAndOversight) : Prop :=
-  b.introducedByExecutiveCouncilMemberOrLegislatorOrCommittee ∧
-  (b.billIsMoneyBill → b.introducedByResponsibleFinanceMEC) ∧
+  b.mayConsiderPassAmendOrRejectBills ∧
+  (b.mayInitiateOrPrepareLegislation → ¬ b.billIsMoneyBill) ∧
   b.mechanismsEnsureExecutiveOrgansAccountable ∧
   b.oversightOfExecutiveAuthorityAndLegislationImplementation ∧
   b.oversightOfProvincialOrgansOfState
+
+/-- Section 119: only an Executive Council member, committee or legislature
+member may introduce a Bill; only the finance MEC may introduce a money Bill. -/
+structure ProvincialBillIntroduction where
+  introducedByExecutiveCouncilMemberOrCommitteeOrLegislator : Prop
+  billIsMoneyBill : Prop
+  introducedByResponsibleFinanceMEC : Prop
+
+def ProvincialBillIntroduction.valid
+    (b : ProvincialBillIntroduction) : Prop :=
+  b.introducedByExecutiveCouncilMemberOrCommitteeOrLegislator ∧
+  (b.billIsMoneyBill → b.introducedByResponsibleFinanceMEC)
 
 /-- Section 125: provincial executive authority is vested in the Premier,
 exercised with the Executive Council, with provincial legislation
@@ -690,6 +725,7 @@ duties or liabilities must await the amendment taking effect. -/
 structure ProvincialBoundaryRedetermination where
   constitutionalBoundaryAmendment : Prop
   implementingActEnacted : Prop
+  actProvidesForConsequenceMeasures : Prop
   measuresRegulateConsequencesWithinReasonableTime : Prop
   implementingActMayPrecedeAmendment : Prop
   amendmentHasTakenEffect : Prop
@@ -697,7 +733,7 @@ structure ProvincialBoundaryRedetermination where
 
 def ProvincialBoundaryRedetermination.valid
     (r : ProvincialBoundaryRedetermination) : Prop :=
-  (r.implementingActEnacted →
+  (r.actProvidesForConsequenceMeasures →
     r.measuresRegulateConsequencesWithinReasonableTime) ∧
   (r.implementingActMayPrecedeAmendment →
     r.implementingActEnacted) ∧
