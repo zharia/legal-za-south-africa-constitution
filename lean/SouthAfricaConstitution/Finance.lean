@@ -160,14 +160,16 @@ def ProcurementPreferencePolicy.valid
 structure GovernmentLoanGuarantee where
   guaranteeGranted : Prop
   compliesWithNationalLegislationConditions : Prop
-  financialAndFiscalCommissionRecommendationsConsidered : Prop
-  annualGuaranteeReportPublished : Prop
+  annualGuaranteeReportPublishedByGovernment : Prop
+  nationalLegislationEnactedForGuaranteeConditions : Prop
+  FFCRecommendationsConsideredBeforeNationalLegislation : Prop
 
 def GovernmentLoanGuarantee.valid (g : GovernmentLoanGuarantee) : Prop :=
-  g.guaranteeGranted →
+  (g.guaranteeGranted →
     g.compliesWithNationalLegislationConditions ∧
-    g.financialAndFiscalCommissionRecommendationsConsidered ∧
-    g.annualGuaranteeReportPublished
+    g.annualGuaranteeReportPublishedByGovernment) ∧
+  (g.nationalLegislationEnactedForGuaranteeConditions →
+    g.FFCRecommendationsConsideredBeforeNationalLegislation)
 
 structure PublicOfficeRemunerationFramework where
   frameworkEstablishedByAct : Prop
@@ -260,6 +262,256 @@ def ProvincialOrMunicipalLoan.valid
   (l.isCurrentExpenditureLoan →
     l.currentExpenditureLoanOnlyForFiscalYearBridging) ∧
   l.compliesWithNationalLegislation ∧
+  l.FFCRecommendationsConsideredBeforeEnablingLegislation
+
+
+/-! ## Detailed revenue-fund, budget, treasury and fiscal safeguards -/
+
+/-- Sections 213 and 226: national and provincial receipts enter the
+respective Revenue Fund, subject only to reasonable statutory exclusions;
+withdrawals require appropriation or an authorised direct charge. -/
+structure NationalRevenueFundControl where
+  allNationalGovernmentMoneyPaidIntoFund : Prop
+  reasonableStatutoryExclusion : Prop
+  withdrawalsByParliamentaryAppropriation : Prop
+  withdrawalsByConstitutionalOrStatutoryDirectCharge : Prop
+  provincialEquitableShareIsDirectCharge : Prop
+
+def NationalRevenueFundControl.valid
+    (f : NationalRevenueFundControl) : Prop :=
+  f.allNationalGovernmentMoneyPaidIntoFund ∧
+  f.withdrawalsByParliamentaryAppropriation ∧
+  f.withdrawalsByConstitutionalOrStatutoryDirectCharge ∧
+  f.provincialEquitableShareIsDirectCharge
+
+structure ProvincialRevenueFundControl where
+  allProvincialGovernmentMoneyPaidIntoFund : Prop
+  reasonableStatutoryExclusion : Prop
+  withdrawalsByProvincialAppropriation : Prop
+  withdrawalsByConstitutionalOrProvincialActDirectCharge : Prop
+  localGovernmentAllocationIsDirectCharge : Prop
+  nationalLawFrameworkForDirectChargesAndMunicipalPayments : Prop
+
+def ProvincialRevenueFundControl.valid
+    (f : ProvincialRevenueFundControl) : Prop :=
+  f.allProvincialGovernmentMoneyPaidIntoFund ∧
+  f.withdrawalsByProvincialAppropriation ∧
+  f.withdrawalsByConstitutionalOrProvincialActDirectCharge ∧
+  f.localGovernmentAllocationIsDirectCharge ∧
+  f.nationalLawFrameworkForDirectChargesAndMunicipalPayments
+
+/-- Section 215(2): national legislation specifies budget form, tabling
+deadlines and revenue/expenditure compliance disclosures. -/
+structure BudgetLegislativeFramework where
+  budgetFormPrescribedForAllSpheres : Prop
+  nationalAndProvincialTablingDatesPrescribed : Prop
+  revenueSourcesShown : Prop
+  proposedExpenditureComplianceWithNationalLawShown : Prop
+
+def BudgetLegislativeFramework.valid
+    (b : BudgetLegislativeFramework) : Prop :=
+  b.budgetFormPrescribedForAllSpheres ∧
+  b.nationalAndProvincialTablingDatesPrescribed ∧
+  b.revenueSourcesShown ∧
+  b.proposedExpenditureComplianceWithNationalLawShown
+
+/-- Section 216(2)–(5): treasury transfer stops are time-limited, subject to
+a substantially section 76-like parliamentary process, reporting and a
+provincial opportunity to answer. -/
+structure TreasuryTransferStopProcedure where
+  seriousOrPersistentMaterialBreach : Prop
+  stopEnforcedImmediately : Prop
+  daysTransferStopped : Nat
+  parliamentaryApprovalProcessSubstantiallyLikeSection76 : Prop
+  processCompletedWithin30Days : Prop
+  parliamentApprovesStop : Prop
+  stopLapsesRetrospectivelyUnlessApproved : Prop
+  renewalRequested : Prop
+  renewalDays : Nat
+  renewalFollowsSubsection3Process : Prop
+  auditorGeneralReportsBeforeApprovalOrRenewal : Prop
+  provinceGivenOpportunityToAnswerBeforeCommittee : Prop
+
+def TreasuryTransferStopProcedure.valid
+    (s : TreasuryTransferStopProcedure) : Prop :=
+  s.seriousOrPersistentMaterialBreach ∧
+  s.stopEnforcedImmediately ∧ s.daysTransferStopped ≤ 120 ∧
+  s.parliamentaryApprovalProcessSubstantiallyLikeSection76 ∧
+  s.processCompletedWithin30Days ∧ s.parliamentApprovesStop ∧
+  s.stopLapsesRetrospectivelyUnlessApproved ∧
+  s.auditorGeneralReportsBeforeApprovalOrRenewal ∧
+  s.provinceGivenOpportunityToAnswerBeforeCommittee ∧
+  (s.renewalRequested →
+    s.renewalDays ≤ 120 ∧ s.renewalFollowsSubsection3Process)
+
+/-- Section 219: public-office remuneration frameworks cover political and
+traditional offices, upper limits for subnational elected offices, and
+separate frameworks for constitutional office-holders and judges. -/
+structure RemunerationFrameworkScope where
+  frameworkForNationalAssemblyNCOPCabinetDeputiesAndTraditionalLeaders : Prop
+  upperLimitsForProvincialAndMunicipalElectedMembers : Prop
+  separateFrameworkForJudgesAndChapter9OfficeHolders : Prop
+  includesBroadcastingAuthorityMembers : Prop
+
+def RemunerationFrameworkScope.valid
+    (r : RemunerationFrameworkScope) : Prop :=
+  r.frameworkForNationalAssemblyNCOPCabinetDeputiesAndTraditionalLeaders ∧
+  r.upperLimitsForProvincialAndMunicipalElectedMembers ∧
+  r.separateFrameworkForJudgesAndChapter9OfficeHolders ∧
+  r.includesBroadcastingAuthorityMembers
+
+/-- Section 220: FFC independence, statutory operation and its
+recommendation role. -/
+structure FinancialAndFiscalCommissionFramework where
+  establishedForRepublic : Prop
+  independentAndSubjectOnlyToConstitutionAndLaw : Prop
+  impartial : Prop
+  functionsUnderActOfParliament : Prop
+  makesRecommendationsToParliamentProvincialLegislaturesAndOtherAuthorities : Prop
+  considersAllRelevantFactorsIncludingSection214_2 : Prop
+
+def FinancialAndFiscalCommissionFramework.valid
+    (f : FinancialAndFiscalCommissionFramework) : Prop :=
+  f.establishedForRepublic ∧
+  f.independentAndSubjectOnlyToConstitutionAndLaw ∧ f.impartial ∧
+  f.functionsUnderActOfParliament ∧
+  f.makesRecommendationsToParliamentProvincialLegislaturesAndOtherAuthorities ∧
+  f.considersAllRelevantFactorsIncludingSection214_2
+
+/-- Section 221: FFC membership is nine, appointed by the President through
+consultative list routes; members require expertise and statutory tenure. -/
+structure FinancialAndFiscalCommissionComposition where
+  chairpersonAndDeputyChairperson : Nat
+  premierConsultationAppointments : Nat
+  organisedLocalGovernmentConsultationAppointments : Nat
+  otherAppointments : Nat
+  allAppointedByPresident : Prop
+  listsCompiledUnderNationalLaw : Prop
+  appropriateExpertise : Prop
+  termsEstablishedByNationalLegislation : Prop
+  presidentMayRemoveForMisconductIncapacityOrIncompetence : Prop
+
+def FinancialAndFiscalCommissionComposition.valid
+    (f : FinancialAndFiscalCommissionComposition) : Prop :=
+  f.chairpersonAndDeputyChairperson = 2 ∧
+  f.premierConsultationAppointments = 3 ∧
+  f.organisedLocalGovernmentConsultationAppointments = 2 ∧
+  f.otherAppointments = 2 ∧
+  f.chairpersonAndDeputyChairperson +
+    f.premierConsultationAppointments +
+    f.organisedLocalGovernmentConsultationAppointments +
+    f.otherAppointments = 9 ∧
+  f.allAppointedByPresident ∧ f.listsCompiledUnderNationalLaw ∧
+  f.appropriateExpertise ∧ f.termsEstablishedByNationalLegislation
+
+/-- Section 222: regular FFC reports to Parliament and provincial
+legislatures. -/
+structure FinancialAndFiscalCommissionReporting where
+  reportsRegularlyToParliament : Prop
+  reportsRegularlyToProvincialLegislatures : Prop
+
+def FinancialAndFiscalCommissionReporting.valid
+    (r : FinancialAndFiscalCommissionReporting) : Prop :=
+  r.reportsRegularlyToParliament ∧
+  r.reportsRegularlyToProvincialLegislatures
+
+/-- Section 227: equitable and other allocations to provinces/local
+government; own-source revenue is not deducted, and national transfers are
+prompt and without deduction except under section 216. -/
+structure ProvincialAndLocalGovernmentFunding where
+  equitableShareEnablesBasicServicesAndAllocatedFunctions : Prop
+  mayReceiveConditionalOrUnconditionalOtherAllocations : Prop
+  ownRevenueNotDeductedFromNationalShareOrOtherAllocations : Prop
+  noNationalDutyToCompensateForUndercollectionAgainstFiscalCapacity : Prop
+  provincialEquitableShareTransferredPromptlyWithoutDeduction : Prop
+  transferDeductionOnlyUnderSection216 : Prop
+  provinceFundsAdditionalProvincialConstitutionRequirements : Prop
+
+def ProvincialAndLocalGovernmentFunding.valid
+    (f : ProvincialAndLocalGovernmentFunding) : Prop :=
+  f.equitableShareEnablesBasicServicesAndAllocatedFunctions ∧
+  f.mayReceiveConditionalOrUnconditionalOtherAllocations ∧
+  f.ownRevenueNotDeductedFromNationalShareOrOtherAllocations ∧
+  f.noNationalDutyToCompensateForUndercollectionAgainstFiscalCapacity ∧
+  f.provincialEquitableShareTransferredPromptlyWithoutDeduction ∧
+  f.transferDeductionOnlyUnderSection216 ∧
+  f.provinceFundsAdditionalProvincialConstitutionRequirements
+
+/-- Section 228: provincial own taxes and flat-rate national-tax surcharges
+are distinct powers, with express exclusions and national-law regulation. -/
+structure ProvincialTaxAndSurchargePower where
+  provincialTaxIsNotIncomeVATGeneralSalesPropertyRatesOrCustoms : Prop
+  flatRateSurchargeOnNationalTax : Prop
+  surchargeExcludesCorporateIncomeVATPropertyRatesAndCustoms : Prop
+  doesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility : Prop
+  regulatedByNationalAct : Prop
+  FFCRecommendationsConsideredBeforeNationalAct : Prop
+
+def ProvincialTaxAndSurchargePower.valid
+    (p : ProvincialTaxAndSurchargePower) : Prop :=
+  p.provincialTaxIsNotIncomeVATGeneralSalesPropertyRatesOrCustoms ∧
+  (p.flatRateSurchargeOnNationalTax →
+    p.surchargeExcludesCorporateIncomeVATPropertyRatesAndCustoms) ∧
+  p.doesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility ∧
+  p.regulatedByNationalAct ∧ p.FFCRecommendationsConsideredBeforeNationalAct
+
+/-- Section 229(3)–(5): overlapping municipal fiscal powers require an
+equitable statutory division based on five constitutional criteria; revenue
+sharing is permitted and the framework follows consultation. -/
+structure MunicipalFiscalPowerDivision where
+  twoMunicipalitiesHaveSameFiscalPowerInSameArea : Prop
+  divisionProvidedByNationalLegislation : Prop
+  soundTaxationPrinciplesConsidered : Prop
+  powersAndFunctionsOfEachMunicipalityConsidered : Prop
+  fiscalCapacityOfEachMunicipalityConsidered : Prop
+  effectivenessAndEfficiencyOfRevenueRaisingConsidered : Prop
+  equityConsidered : Prop
+  municipalitiesMayShareRevenue : Prop
+  organisedLocalGovernmentConsulted : Prop
+  FFCConsultedAndRecommendationsConsidered : Prop
+
+def MunicipalFiscalPowerDivision.valid
+    (d : MunicipalFiscalPowerDivision) : Prop :=
+  (d.twoMunicipalitiesHaveSameFiscalPowerInSameArea →
+    d.divisionProvidedByNationalLegislation ∧
+    d.soundTaxationPrinciplesConsidered ∧
+    d.powersAndFunctionsOfEachMunicipalityConsidered ∧
+    d.fiscalCapacityOfEachMunicipalityConsidered ∧
+    d.effectivenessAndEfficiencyOfRevenueRaisingConsidered ∧
+    d.equityConsidered) ∧
+  d.municipalitiesMayShareRevenue ∧
+  d.organisedLocalGovernmentConsulted ∧
+  d.FFCConsultedAndRecommendationsConsidered
+
+/-- Sections 230 and 230A: provincial and municipal current-expenditure
+borrowing is confined to fiscal-year bridging; municipalities may bind
+future Councils to secure loans/investments. -/
+structure ProvincialLoanFramework where
+  loanForCapitalOrCurrentExpenditure : Prop
+  currentLoanOnlyForFiscalYearBridging : Prop
+  nationalLegislationRegulatesLoans : Prop
+  FFCRecommendationsConsideredBeforeEnablingLegislation : Prop
+
+def ProvincialLoanFramework.valid
+    (l : ProvincialLoanFramework) : Prop :=
+  l.loanForCapitalOrCurrentExpenditure ∧
+  l.currentLoanOnlyForFiscalYearBridging ∧
+  l.nationalLegislationRegulatesLoans ∧
+  l.FFCRecommendationsConsideredBeforeEnablingLegislation
+
+structure MunicipalLoanFramework where
+  loanForCapitalOrCurrentExpenditure : Prop
+  currentLoanOnlyForFiscalYearBridging : Prop
+  mayBindFutureCouncilToSecureLoansOrInvestments : Prop
+  nationalLegislationRegulatesLoans : Prop
+  FFCRecommendationsConsideredBeforeEnablingLegislation : Prop
+
+def MunicipalLoanFramework.valid
+    (l : MunicipalLoanFramework) : Prop :=
+  l.loanForCapitalOrCurrentExpenditure ∧
+  l.currentLoanOnlyForFiscalYearBridging ∧
+  l.mayBindFutureCouncilToSecureLoansOrInvestments ∧
+  l.nationalLegislationRegulatesLoans ∧
   l.FFCRecommendationsConsideredBeforeEnablingLegislation
 
 end SouthAfricaConstitution.Finance
