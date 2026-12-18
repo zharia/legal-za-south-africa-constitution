@@ -1,11 +1,17 @@
 title: The Constitution, Made Legible
-description: Explore South Africa's constitutional order and the possibilities of a machine-checkable formal model in Lean.
+description: Explore South Africa's Constitution, understand its rights and institutions, and discover how Lean formalisation can make constitutional structure more explicit, traceable and machine-checkable.
 url: "https://zharia.github.io"
 baseurl: "/south-africa-constitution"
-lang: en
+lang: en-ZA
 markdown: kramdown
 permalink: pretty
+social_image: "https://images.unsplash.com/photo-1577948000111-9c970dfe3743?auto=format&fit=crop&w=1200&h=630&q=85"
+author: "South Africa Constitution Formalisation Project"
+plugins:
+  - jekyll-sitemap
 exclude: [README.md]
 defaults:
   - scope: {path: ""}
-    values: {layout: default}
+    values:
+      layout: default
+      robots: "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
