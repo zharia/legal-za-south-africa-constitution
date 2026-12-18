@@ -46,6 +46,7 @@ These are source-level chains, not a machine-extracted exhaustive proof DAG.
     - section7_right_duty_pairs_are_distinct
 - RightDutyAssessmentBasis.recorded
   - RightDutyAssessment.compliant
+    - section7_no_compliance_if_applicable_duty_undischarged
     - Section7DutyMatrix.complete
       - completeSection7MatrixHasExactly108UniqueAssessments
 
