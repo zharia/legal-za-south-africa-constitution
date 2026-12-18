@@ -555,8 +555,8 @@ theorem section36_irrelevant_listed_factor_need_not_be_taken_into_account :
     openAndDemocraticSociety := True
     basedOnHumanDignityEqualityAndFreedom := True
     reasonableAndJustifiable := True
-    relevantFactors := []
-    factorsTakenIntoAccount := []
+    relevantFactors := [.importanceOfPurpose]
+    factorsTakenIntoAccount := [.importanceOfPurpose]
     relevanceAssessmentComplete := True
   }, ?_, ?_, ?_⟩
   · exact ⟨trivial, trivial, trivial, trivial, trivial, by simp⟩
