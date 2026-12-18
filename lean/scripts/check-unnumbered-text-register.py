@@ -48,9 +48,9 @@ def main() -> None:
 
     expected_counts = {
         "SOURCE_METADATA_CLASSIFIED": 78,
-        "SUBSTANTIVE_REVIEW_REQUIRED": 1,
+        "SUBSTANTIVE_REVIEW_REQUIRED": 0,
         "SOURCE_STRUCTURE_LINKED": 1,
-        "MODEL_SCOPE_RECONCILED": 40,
+        "MODEL_SCOPE_RECONCILED": 41,
         "HISTORICAL_SUPERSEDED": 1,
     }
     if counts != expected_counts:
