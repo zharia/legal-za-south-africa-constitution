@@ -13,6 +13,7 @@ ROOT = Path("..")
 REGISTER = Path("CLAUSE_COVERAGE.tsv")
 INDEX = Path("PROVISION_COVERAGE.tsv")
 CHAPTER1_AUDIT = Path("CHAPTER1_CLAUSE_AUDIT.tsv")
+CHAPTER3_AUDIT = Path("CHAPTER3_CLAUSE_AUDIT.tsv")
 CHAPTER14_AUDIT = Path("CHAPTER14_CLAUSE_AUDIT.tsv")
 SOURCE_FILES = [f"en/{number:02d}.md" for number in range(1, 15)]
 HEADER = [
@@ -41,15 +42,15 @@ def main() -> None:
         provisions = list(csv.DictReader(handle, delimiter="\t"))
     module_by_section = {int(row["section"]): row for row in provisions}
     audit_rows = []
-    for audit_path in (CHAPTER1_AUDIT, CHAPTER14_AUDIT):
+    for audit_path in (CHAPTER1_AUDIT, CHAPTER3_AUDIT, CHAPTER14_AUDIT):
         with audit_path.open(encoding="utf-8", newline="") as handle:
             audit_rows.extend(csv.DictReader(handle, delimiter="\t"))
     audit_by_span = {
         (int(row["section"]), row["source_file"], int(row["source_line_start"]), int(row["source_line_end"])): row
         for row in audit_rows
     }
-    if len(audit_rows) != 61 or len(audit_by_span) != 61:
-        raise SystemExit("Chapter 1 and Chapter 14 clause audits must contain 61 unique source spans")
+    if len(audit_rows) != 83 or len(audit_by_span) != 83:
+        raise SystemExit("Chapter 1, Chapter 3 and Chapter 14 clause audits must contain 83 unique source spans")
 
     source_sections: dict[int, dict[str, object]] = {}
     for source in SOURCE_FILES:
