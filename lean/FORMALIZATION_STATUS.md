@@ -150,4 +150,4 @@ the source corpus is not silently rewritten.
 
 ## Verification status
 
-The latest completed code CI run `50323338969` passed the default Lean build and repository integrity guards after the Annexure B/C highest-surplus award rule. The two-decimal quota correction passed run `50321618491`; item 14 paired-House lapse/savings and item 15 expiry proofs passed run `50322861292`. Latest server deployment `50323340822` succeeded. The section 7(2) matrix remains 0 assessed / 108 unassessed; no factual compliance or current-law conclusion is inferred.
+The latest Lean workflow on `master` is run `50323685089` (run 594), which completed successfully on commit `eec351131066b8e1a34a03f024d276d4ac1e2890`; the latest server deployment is run `50323686727` (run 677), also successful. The latest recorded full repository-integrity run `50323338969` passed the pinned-source, 243-section/1,693-clause index, 33-section review log, amendment, case-law and 108-cell section 7(2) guards. The section 7(2) matrix remains 0 assessed / 108 unassessed; all 1,693 clause/text records remain UNASSESSED. No factual compliance or current-law conclusion is inferred.
