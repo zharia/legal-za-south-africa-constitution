@@ -44,6 +44,9 @@ def main() -> None:
     doctors = by_citation.get("[2006] ZACC 11")
     if doctors is None or "129" not in doctors["pinpoint_paragraphs"]:
         raise SystemExit("Doctors for Life must retain the two-component participation-duty pinpoint")
+    hyundai = by_citation.get("[2000] ZACC 12")
+    if hyundai is None or hyundai["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "hyundai_prefers_reasonably_available_constitutional_meaning" not in hyundai["model_link"]:
+        raise SystemExit("Hyundai section 39(2) interpretive proposition must be linked to its bounded model")
     du_toit = by_citation.get("[2005] ZACC 9")
     if du_toit is None or du_toit["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "section25DoesNotRequireEveryListedFactorInEveryCase" not in du_toit["model_link"]:
         raise SystemExit("Du Toit section 25(3) proposition must be linked to its bounded model")
@@ -78,7 +81,7 @@ def main() -> None:
     targeted = sum(row["integration_status"] == "TARGETED_PROPOSITION_MODELLED" for row in rows)
     lineage = sum(row["integration_status"] == "INTERPRETIVE_LINEAGE_MODELLED" for row in rows)
     initial = sum(row["integration_status"] == "INITIAL_REFERENCE_ONLY" for row in rows)
-    if (targeted, lineage, initial) != (6, 1, 4):
+    if (targeted, lineage, initial) != (7, 1, 3):
         raise SystemExit(f"Unexpected bounded case-law integration counts: {(targeted, lineage, initial)}")
     print(f"Validated {len(rows)} Constitutional Court authority records: {targeted} targeted propositions modelled, {lineage} remedial-lineage models, {initial} initial references; none is represented as fully integrated.")
 
