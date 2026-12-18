@@ -1,5 +1,7 @@
 # Formalisation status and audit checklist
 
+- [x] Integrate the main judgment in *Helen Suzman Foundation v President* [2014] ZACC 32: adequate, not absolute, independence; SAPS location and ministerial oversight are not automatically disqualifying. Preserve Cameron J's separate concurrence on appointment as distinct reasoning. Abstract standard only; no factual finding about DPCI adequacy.
+
 - [x] Integrate the *Glenister* majority's section 7(2) anti-corruption mechanism holding (2011 ZACC 6, paras 189–196): reasonable/effective measures, adequate structural and operational autonomy, and protection against undue political interference; preserve State choice among reasonable institutional forms. Targeted proposition only; full judgment and later treatment remain open.
 
 - [x] Prove exact section 1 founding-value catalogue structure (four groups, 3/2/2/7 entries, fourteen distinct elements) and amended section 6(1) language-list integrity (twelve unique official languages, including South African Sign Language). These are enumeration proofs, not complete jurisprudential or implementation models.
