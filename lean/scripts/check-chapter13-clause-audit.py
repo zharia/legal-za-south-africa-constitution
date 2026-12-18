@@ -76,6 +76,12 @@ def main() -> None:
         for declaration in declarations:
             if declaration not in lean_text:
                 fail(f"line {line}: referenced Lean declaration is missing: {declaration}")
+        if row["clause_path"] in ("1", "2") and row["section"] == "230":
+            if "ProvincialLoan" not in declarations:
+                fail(f"line {line}: section 230 provincial borrowing must map to ProvincialLoan")
+        if row["clause_path"] in ("3", "3.1", "3.2", "4") and row["section"] == "230":
+            if "MunicipalLoan" not in declarations:
+                fail(f"line {line}: section 230A municipal borrowing must map to MunicipalLoan")
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 13 clause set")
