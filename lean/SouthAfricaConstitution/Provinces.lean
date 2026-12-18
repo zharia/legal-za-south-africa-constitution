@@ -73,14 +73,17 @@ members; a vacancy election is held within 30 days. -/
 structure PremierElection where
   electedByProvincialLegislature : Prop
   electedFromAmongItsMembers : Prop
-  firstSittingOrVacancy : Prop
+  firstSittingAfterElection : Prop
+  fillsPremierVacancy : Prop
   vacancyElectionWithinDays : Nat
   judgePresides : Prop
+  schedule3PartAProcedureApplied : Prop
 
 def PremierElection.valid (e : PremierElection) : Prop :=
   e.electedByProvincialLegislature ∧ e.electedFromAmongItsMembers ∧
-  e.firstSittingOrVacancy ∧ e.vacancyElectionWithinDays ≤ 30 ∧
-  e.judgePresides
+  e.firstSittingAfterElection ∧
+  (e.fillsPremierVacancy → e.vacancyElectionWithinDays ≤ 30) ∧
+  e.judgePresides ∧ e.schedule3PartAProcedureApplied
 
 structure PremierAssumptionOfOffice where
   daysAfterElection : Nat
@@ -184,6 +187,270 @@ def ProvincialConstitutionAdoption.valid
   c.withinProvincialCompetence ∧
   c.certifiedByConstitutionalCourt ∧
   c.assentedAndSignedByPremier ∧ c.publishedInGovernmentGazette
+
+
+/-! ## Provincial executive, intervention and constitutional provisions
+(sections 126–145) -/
+
+/-- Section 126: MEC-to-municipality assignments require an agreement,
+consistency with the enabling Act and proclamation by the Premier. -/
+structure ProvincialFunctionAssignment where
+  functionConferredByParliamentaryOrProvincialAct : Prop
+  agreementWithMunicipalCouncil : Prop
+  consistentWithEnablingAct : Prop
+  proclaimedByPremier : Prop
+
+def ProvincialFunctionAssignment.valid
+    (a : ProvincialFunctionAssignment) : Prop :=
+  a.functionConferredByParliamentaryOrProvincialAct ∧
+  a.agreementWithMunicipalCouncil ∧ a.consistentWithEnablingAct ∧
+  a.proclaimedByPremier
+
+/-- Section 127: Premier's Head-of-Province functions. -/
+inductive PremierFunction where
+  | assentAndSignProvincialBills
+  | referBillToLegislatureForReconsideration
+  | referBillToConstitutionalCourt
+  | summonExtraordinaryLegislatureSitting
+  | appointCommissionOfInquiry
+  | callReferendumUnderNationalLegislation
+  deriving DecidableEq, Repr
+
+def premierEnumeratedFunctions : List PremierFunction :=
+  [ .assentAndSignProvincialBills,
+    .referBillToLegislatureForReconsideration,
+    .referBillToConstitutionalCourt,
+    .summonExtraordinaryLegislatureSitting,
+    .appointCommissionOfInquiry,
+    .callReferendumUnderNationalLegislation ]
+
+theorem premier_has_six_enumerated_function_classes :
+    premierEnumeratedFunctions.length = 6 := by rfl
+
+/-- Section 130(3)–(4): removal requires two-thirds support and a specified
+ground; removal for serious violation or misconduct carries the additional
+benefit and public-office disqualification consequences. -/
+inductive PremierRemovalGround where
+  | seriousViolationOfConstitutionOrLaw
+  | seriousMisconduct
+  | inabilityToPerformFunctions
+  deriving DecidableEq, Repr
+
+structure PremierRemovalConsequences where
+  votesFor : Nat
+  totalLegislatureMembers : Nat
+  ground : PremierRemovalGround
+  removed : Prop
+  receivesBenefitsOfOffice : Prop
+  servesInPublicOffice : Prop
+
+def PremierRemovalConsequences.valid
+    (r : PremierRemovalConsequences) : Prop :=
+  r.votesFor * 3 ≥ r.totalLegislatureMembers * 2 ∧
+  (r.removed →
+    (match r.ground with
+    | .seriousViolationOfConstitutionOrLaw | .seriousMisconduct =>
+        ¬ r.receivesBenefitsOfOffice ∧ ¬ r.servesInPublicOffice
+    | .inabilityToPerformFunctions => True))
+
+/-- Section 131: Acting Premier succession and oath conditions. -/
+inductive ActingPremierSource where
+  | premierDesignatedExecutiveCouncilMember
+  | executiveCouncilDesignatedMember
+  | speakerPendingLegislatureDesignation
+  deriving DecidableEq, Repr
+
+structure ActingPremierSuccession where
+  premierAbsent : Prop
+  premierUnableToFulfilDuties : Prop
+  premierOfficeVacant : Prop
+  source : ActingPremierSource
+  premierDesignatedMemberUnavailable : Prop
+  councilDesignatedMemberUnavailable : Prop
+  sourceDulyDesignated : Prop
+  legislatureDesignatedAnotherMember : Prop
+  speakerContinuesActing : Prop
+  hasPremierResponsibilitiesPowersAndFunctions : Prop
+  assumesFunctions : Prop
+  oathTakenBeforeAssumption : Prop
+
+def ActingPremierSuccession.valid
+    (a : ActingPremierSuccession) : Prop :=
+  (a.premierAbsent ∨ a.premierUnableToFulfilDuties ∨
+    a.premierOfficeVacant) ∧
+  a.sourceDulyDesignated ∧
+  (a.source = .executiveCouncilDesignatedMember →
+    a.premierDesignatedMemberUnavailable) ∧
+  (a.source = .speakerPendingLegislatureDesignation →
+    a.premierDesignatedMemberUnavailable ∧
+    a.councilDesignatedMemberUnavailable ∧
+    (a.legislatureDesignatedAnotherMember → ¬ a.speakerContinuesActing)) ∧
+  a.hasPremierResponsibilitiesPowersAndFunctions ∧
+  (a.assumesFunctions → a.oathTakenBeforeAssumption)
+
+/-- Sections 132–136: Executive Council membership, assignment,
+accountability, continuity, oath and ethics. -/
+structure ProvincialExecutiveCouncilGovernance where
+  membersExcludingPremier : Nat
+  allMembersAreLegislators : Prop
+  appointedByPremier : Prop
+  powersAndFunctionsAssignedByPremier : Prop
+  premierMayDismissMembers : Prop
+  membersResponsibleForAssignedFunctions : Prop
+  collectivelyAndIndividuallyAccountable : Prop
+  actsUnderNationalAndProvincialConstitutions : Prop
+  fullAndRegularReports : Prop
+  councilContinuesAfterElectionUntilNewPremierAssumes : Prop
+  oathBeforeFunctions : Prop
+  compliesWithNationalEthicsCode : Prop
+  undertakesNoOtherPaidWork : Prop
+  avoidsConflictAndInconsistentConduct : Prop
+  doesNotImproperlyEnrichSelfOrOthers : Prop
+
+def ProvincialExecutiveCouncilGovernance.valid
+    (c : ProvincialExecutiveCouncilGovernance) : Prop :=
+  5 ≤ c.membersExcludingPremier ∧ c.membersExcludingPremier ≤ 10 ∧
+  c.allMembersAreLegislators ∧ c.appointedByPremier ∧
+  c.powersAndFunctionsAssignedByPremier ∧ c.premierMayDismissMembers ∧
+  c.membersResponsibleForAssignedFunctions ∧
+  c.collectivelyAndIndividuallyAccountable ∧
+  c.actsUnderNationalAndProvincialConstitutions ∧ c.fullAndRegularReports ∧
+  c.councilContinuesAfterElectionUntilNewPremierAssumes ∧
+  c.oathBeforeFunctions ∧ c.compliesWithNationalEthicsCode ∧
+  c.undertakesNoOtherPaidWork ∧ c.avoidsConflictAndInconsistentConduct ∧
+  c.doesNotImproperlyEnrichSelfOrOthers
+
+/-- Sections 137–138: distinguish proclamation-based transfer from
+temporary assignment triggered by absence or inability. -/
+structure ProvincialExecutiveFunctionTransfer where
+  transferredByPremierProclamation : Prop
+  legislationAdministrationOrStatutoryFunctionEntrustedToAnotherMEC : Prop
+  transferredToAnotherMEC : Prop
+
+def ProvincialExecutiveFunctionTransfer.valid
+    (t : ProvincialExecutiveFunctionTransfer) : Prop :=
+  t.transferredByPremierProclamation ∧
+  t.legislationAdministrationOrStatutoryFunctionEntrustedToAnotherMEC ∧
+  t.transferredToAnotherMEC
+
+structure ProvincialTemporaryFunctionAssignment where
+  otherMECAbsent : Prop
+  otherMECUnableToAct : Prop
+  functionBelongsToOtherMEC : Prop
+  assignedToMEC : Prop
+
+def ProvincialTemporaryFunctionAssignment.valid
+    (a : ProvincialTemporaryFunctionAssignment) : Prop :=
+  (a.otherMECAbsent ∨ a.otherMECUnableToAct) ∧
+  a.functionBelongsToOtherMEC ∧ a.assignedToMEC
+
+/-- Section 139: the intervention routes have different triggers, mandatory
+steps, notice periods and termination safeguards. -/
+structure ProvincialLocalGovernmentIntervention where
+  municipalityFailsExecutiveObligation : Prop
+  directiveIssued : Prop
+  directiveDescribesFailureAndRequiredSteps : Prop
+  responsibilityAssumed : Prop
+  maintainsNationalOrMinimumServiceStandards : Prop
+  preventsUnreasonablePrejudiceToMunicipalityOrProvince : Prop
+  maintainsEconomicUnity : Prop
+  dissolvesCouncilUnderExceptionalCircumstances : Prop
+  administratorAppointedUntilNewCouncil : Prop
+  writtenNoticeForSubsection1b : Prop
+  noticeToMinisterAndLegislatureAndNCOPWithinDays : Nat
+  ministerDisapprovesOrFailsToApproveWithin28Days : Prop
+  ncopDisapprovesOrFailsToApproveWithin180Days : Prop
+  councilReviewsInterventionRegularly : Prop
+  councilMayRecommendMeasures : Prop
+  dissolutionNoticeImmediatelySubmitted : Prop
+  daysUntilDissolutionEffective : Nat
+  dissolutionSetAsideWithin14Days : Prop
+  budgetOrRevenueApprovalFailure : Prop
+  mandatoryBudgetIntervention : Prop
+  temporaryBudgetOrRevenueMeasuresApproved : Prop
+  financialCrisisOrSeriousPersistentMaterialBreach : Prop
+  recoveryPlanImposed : Prop
+  recoveryPlanPreparedUnderNationalLaw : Prop
+  recoveryPlanBindsOnlyToExtentNecessary : Prop
+  municipalityFailsToAdoptRecoveryMeasures : Prop
+  councilDissolvedForRecoveryPlan : Prop
+  provincialExecutiveAssumesRecoveryImplementation : Prop
+  subsection4Or5NoticeWithinSevenDays : Prop
+  nationalExecutiveMustInterveneIfProvinceFails : Prop
+
+def ProvincialLocalGovernmentIntervention.valid
+    (i : ProvincialLocalGovernmentIntervention) : Prop :=
+  i.municipalityFailsExecutiveObligation ∧
+  (i.directiveIssued → i.directiveDescribesFailureAndRequiredSteps) ∧
+  (i.responsibilityAssumed →
+    (i.maintainsNationalOrMinimumServiceStandards ∨
+      i.preventsUnreasonablePrejudiceToMunicipalityOrProvince ∨
+      i.maintainsEconomicUnity)) ∧
+  (i.dissolvesCouncilUnderExceptionalCircumstances →
+    i.administratorAppointedUntilNewCouncil) ∧
+  (i.responsibilityAssumed →
+    i.writtenNoticeForSubsection1b ∧
+    i.noticeToMinisterAndLegislatureAndNCOPWithinDays ≤ 14 ∧
+    ¬ i.ministerDisapprovesOrFailsToApproveWithin28Days ∧
+    ¬ i.ncopDisapprovesOrFailsToApproveWithin180Days ∧
+    i.councilReviewsInterventionRegularly ∧
+    i.councilMayRecommendMeasures) ∧
+  (i.dissolvesCouncilUnderExceptionalCircumstances →
+    i.dissolutionNoticeImmediatelySubmitted ∧
+    i.daysUntilDissolutionEffective = 14 ∧
+    ¬ i.dissolutionSetAsideWithin14Days) ∧
+  (i.budgetOrRevenueApprovalFailure →
+    i.mandatoryBudgetIntervention ∧
+    i.temporaryBudgetOrRevenueMeasuresApproved) ∧
+  (i.financialCrisisOrSeriousPersistentMaterialBreach →
+    i.recoveryPlanImposed ∧ i.recoveryPlanPreparedUnderNationalLaw ∧
+    i.recoveryPlanBindsOnlyToExtentNecessary) ∧
+  (i.municipalityFailsToAdoptRecoveryMeasures →
+    i.councilDissolvedForRecoveryPlan ∨
+    i.provincialExecutiveAssumesRecoveryImplementation) ∧
+  ((i.budgetOrRevenueApprovalFailure ∨
+    i.financialCrisisOrSeriousPersistentMaterialBreach) →
+    i.subsection4Or5NoticeWithinSevenDays) ∧
+  ((i.budgetOrRevenueApprovalFailure ∨
+    i.financialCrisisOrSeriousPersistentMaterialBreach) →
+    i.nationalExecutiveMustInterveneIfProvinceFails)
+
+/-- Section 140: written decisions, countersignature, accessibility and
+conditional legislative tabling/approval. -/
+structure ProvincialExecutiveDecision where
+  takenUnderLegislationOrHasLegalConsequences : Prop
+  decisionInWriting : Prop
+  concernsFunctionAssignedToOtherMEC : Prop
+  countersignedByAssignedMEC : Prop
+  subordinateInstrumentsPubliclyAccessible : Prop
+  legislationSpecifiesTabling : Prop
+  instrumentsTabledAsRequired : Prop
+  legislationSpecifiesApproval : Prop
+  instrumentsApprovedAsRequired : Prop
+
+def ProvincialExecutiveDecision.valid
+    (d : ProvincialExecutiveDecision) : Prop :=
+  (d.takenUnderLegislationOrHasLegalConsequences → d.decisionInWriting) ∧
+  (d.concernsFunctionAssignedToOtherMEC → d.countersignedByAssignedMEC) ∧
+  d.subordinateInstrumentsPubliclyAccessible ∧
+  (d.legislationSpecifiesTabling → d.instrumentsTabledAsRequired) ∧
+  (d.legislationSpecifiesApproval → d.instrumentsApprovedAsRequired)
+
+/-- Section 141: no-confidence motions use a majority of all provincial
+legislature members, with distinct consequences for the Council and Premier. -/
+structure ProvincialNoConfidenceMotion where
+  votesFor : Nat
+  totalMembers : Nat
+  excludesPremier : Prop
+  targetsPremier : Prop
+  premierReconstitutesExecutiveCouncil : Prop
+  premierAndCouncilResign : Prop
+
+def ProvincialNoConfidenceMotion.valid
+    (m : ProvincialNoConfidenceMotion) : Prop :=
+  m.votesFor * 2 > m.totalMembers ∧
+  (m.excludesPremier → m.premierReconstitutesExecutiveCouncil) ∧
+  (m.targetsPremier → m.premierAndCouncilResign)
 
 /-- Section 146(2)–(3): national legislation prevails over Schedule 4
 provincial legislation only on the listed national-interest/coordination
