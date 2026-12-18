@@ -8,7 +8,7 @@
 - [x] Section 36 heading error in `en/02.md` recorded and mapped to canonical section 36; the source incorrectly labels the limitation provision as section 26. Section 26 Housing now retains its own source span and clauses.
 - [x] Pin exact source commit and blob hashes for all 33 English Markdown files in `SOURCE_MANIFEST.tsv`; CI verifies them.
 - [ ] Compare every section and schedule with the authoritative consolidated constitutional text and amendments.
-- [ ] Complete provision-level amendment audits for all eighteen enacted instruments. First–Fifth and Eighteenth are now audited against their Gazette texts (6/18); twelve remain. The register records the operative changes and commencement/transition findings for the six audited instruments, but their resulting consolidated provisions still need model-by-model reconciliation.
+- [ ] Complete provision-level amendment audits for all eighteen enacted instruments. First–Eleventh and Eighteenth are now audited against their Gazette texts (12/18); six remain. The register records the operative changes and commencement/transition findings for the six audited instruments, but their resulting consolidated provisions still need model-by-model reconciliation.
 - [ ] Obtain legal review of the canonical current-law baseline.
 - [x] Track pending constitutional amendment Bills 19–25 separately from enacted amendments. B13-2026 proposes sections 47, 106 and 158 eligibility changes and is shown as sent for assent by Parliament but remains listed as a Bill by Justice; operative Lean models intentionally retain current enacted text pending verified enactment and commencement. B37-2026 proposes repeal of section 235 and remains a Bill; section 235 stays in the operative model.
 
@@ -34,10 +34,17 @@
 - [x] Third Amendment Act 87 of 1998: Gazette audit of ss 155(6A) and 157(4).
 - [x] Fourth Amendment Act 3 of 1999: Gazette audit of s 108(2) and Schedule 3 Part B item 3.
 - [x] Fifth Amendment Act 2 of 1999: Gazette audit of ss 49(2) and 221(1)(a).
+- [x] Sixth Amendment Act 34 of 2001: Gazette audit of judicial leadership, appointment/tenure, parliamentary and provincial sitting, Deputy Minister, municipal borrowing and oath/schedule amendments; Schedule 6 transition recorded.
+- [x] Seventh Amendment Act 61 of 2001: Gazette audit of ss 73, 77, 120, 163, 216, 217, 221, 226, 228 and 230; staggered commencement for sections 4 and 7 recorded.
+- [x] Eighth Amendment Act 18 of 2002: Gazette audit of s 157 and Schedule 6A municipal floor-crossing/transitional framework.
+- [x] Ninth Amendment Act 21 of 2002: Gazette audit of ss 61–62 and Schedule 3 Part B item 3.
+- [x] Tenth Amendment Act 2 of 2003: Gazette audit of ss 46–47, 105–106, Schedule 6A/6B, transitional Schedule 2 and repeal of Act 22 of 2002.
+- [x] Eleventh Amendment Act 3 of 2003: Gazette audit of ss 76, 100, 103 and 139.
 - [x] Eighteenth Amendment Act 3 of 2023: Gazette audit of the two s 6 substitutions and commencement instruments; precise commencement date remains disputed.
-- [ ] Provision-level Gazette audit of the Sixth–Seventeenth Amendment Acts (twelve instruments).
+- [ ] Provision-level Gazette audit of the Twelfth–Seventeenth Amendment Acts (six instruments).
 - [ ] Cross-check every amendment effect against current Lean declarations, consolidated text and later amendment history. The text audit does not itself prove model currency.
 - [ ] Independent legal review of the consolidated current-law baseline.
+
 
 ## Coverage by chapter
 
