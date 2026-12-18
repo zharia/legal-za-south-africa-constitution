@@ -31,7 +31,7 @@
 - [x] Section 36(1) five enumerated considerations represented and explicitly required to be accounted for without treating them as five independent merits hurdles.
 - [x] Section 36(1) general-application, open-and-democratic-society, constitutional-values, reasonableness and relevant-factor gates represented.
 - [x] Section 37 non-derogable table represented at provision level.
-- [ ] Formalise the detailed content and qualifications of every right (sections 9–35).\n- [x] Add detailed section 9 equality structure, including affirmative measures, direct/indirect discrimination, horizontal prohibition, legislation duty and listed-ground presumption.\n- [x] Add selected sections 10, 11, 14, 15 and 16 protections.
+- [ ] Formalise the detailed content and qualifications of every right (sections 9–35).\n- [x] Add clause-level models for sections 12–13, 17–28 and 30–35 in `SouthAfricaConstitution/Rights/Detailed.lean`.\n- [x] Add detailed section 9 equality structure, including affirmative measures, direct/indirect discrimination, horizontal prohibition, legislation duty and listed-ground presumption.\n- [x] Add selected sections 10, 11, 14, 15 and 16 protections.
 - [x] Enumerate section 9(3) listed discrimination grounds.
 - [x] Separate section 12(1) personal-security protections.
 - [x] Distinguish section 29 basic-education and further-education guarantees.
