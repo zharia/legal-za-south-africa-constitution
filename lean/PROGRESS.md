@@ -3,12 +3,21 @@
 **Project:** South African Constitution, Lean 4 formalisation  
 **Working branch:** `master`  
 **Tracker owner:** implementation workstream  
-**Last verified baseline:** commit `e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49`  
+**Last verified source baseline:** commit `e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49`  
+**Latest implementation commits:** `3668c77` (section 9 equality predicates), `14d59b9` and `7b5d095` (section 8 horizontal-application rules).  
 **Current status:** active; substantial formal model; not yet a complete semantic formalisation of current constitutional law.
 
 This file is the working progress ledger. It supersedes informal status summaries. Every item is classified as complete, in progress, or externally blocked. A checkbox is not marked complete merely because a heading or data type exists: semantic coverage requires the operative rule, qualifications, exceptions and temporal scope to be represented.
 
 ## 1. Completed in this workstream
+
+### Latest implementation delta (18 December 2026)
+
+- [x] Refined section 9 discrimination modelling so listed-ground unfairness remains an explicit fairness determination and a presumption is only raised where discrimination is established.
+- [x] Added explicit section 8(3)(a) common-law rights-development, section 8(3)(b) section-36-constrained limiting development, and section 8(4) juristic-person entitlement records.
+- [x] Corrected the README's overconfident section 6 commencement statement: the publication/signature-date discrepancy remains unresolved and is now stated as such.
+- [ ] Confirm the Lean CI run for these latest changes before treating the implementation delta as verified.
+
 
 - [x] Created and pinned the Lean 4 / Lake project and CI build.
 - [x] Imported the Preamble and all fourteen constitutional chapter modules into the root project.
