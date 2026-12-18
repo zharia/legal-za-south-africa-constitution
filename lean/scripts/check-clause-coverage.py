@@ -28,7 +28,7 @@ CHAPTER14_AUDIT = Path("CHAPTER14_CLAUSE_AUDIT.tsv")
 REQUIRED_COLUMNS = {
     "record_type", "section", "clause_path", "source_file", "line_start",
     "line_end", "lean_module", "source_mapping_status",
-    "semantic_assessment", "legal_currency_status", "notes",
+    "semantic_assessment", "legal_currency_status", "notes", "provision_ref",
 }
 
 
@@ -109,6 +109,8 @@ def main() -> None:
             fail(f"section {number} is absent from PROVISION_COVERAGE.tsv")
         if row["source_file"] != source["source"] or row["lean_module"] != source["lean_module"]:
             fail(f"section {number} source/module mapping differs from PROVISION_COVERAGE.tsv")
+        if row["provision_ref"] != str(number):
+            fail(f"section {number} has an unexpected suffix-bearing provision reference")
         if row["semantic_assessment"] != "UNASSESSED":
             fail(f"section {number} was incorrectly marked semantically assessed")
         if row["legal_currency_status"] != "NOT_A_CURRENT_LAW_AUDIT":
@@ -132,19 +134,19 @@ def main() -> None:
         with audit_path.open(encoding="utf-8", newline="") as handle:
             audit_rows.extend(csv.DictReader(handle, delimiter="\t"))
     audit_by_span = {
-        (int(row["section"]), row["source_file"], row["source_line_start"], row["source_line_end"]): row
+        (row.get("provision_ref", row["section"]), row["source_file"], row["source_line_start"], row["source_line_end"]): row
         for row in audit_rows
     }
     if len(audit_rows) != 1579 or len(audit_by_span) != 1579:
         fail("Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 7, Chapter 8, Chapter 9, Chapter 10, Chapter 11, Chapter 12, Chapter 13 and Chapter 14 audits must contain 1579 unique numbered-clause source spans")
 
-    matched_audit: set[tuple[int, str, str, str]] = set()
+    matched_audit: set[tuple[str, str, str, str]] = set()
     matched_unnumbered: set[tuple[str, str, str]] = set()
     for row in clauses:
         number = int(row["section"])
         if number not in expected:
             fail(f"clause references unknown section {number}")
-        key = (number, row["source_file"], row["line_start"], row["line_end"])
+        key = (row["provision_ref"], row["source_file"], row["line_start"], row["line_end"])
         audit = audit_by_span.get(key)
         expected_status = audit["coverage_class"] if audit else "UNASSESSED"
         expected_currency = audit["legal_currency_status"] if audit else "NOT_A_CURRENT_LAW_AUDIT"
@@ -160,6 +162,9 @@ def main() -> None:
             else unnumbered["review_status"] if clause_path == "text" and unnumbered
             else "NUMBERED_CLAUSE_UNASSESSED"
         )
+        expected_provision_ref = audit.get("provision_ref", str(number)) if audit else str(number)
+        if row["provision_ref"] != expected_provision_ref:
+            fail(f"section {number} clause {clause_path} has provision_ref {row['provision_ref']}; expected {expected_provision_ref}")
         mapping_status = row["source_mapping_status"]
         if mapping_status != expected_mapping:
             fail(f"section {number} clause {clause_path} has source-mapping status {mapping_status}; expected {expected_mapping}")
