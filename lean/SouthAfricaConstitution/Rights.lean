@@ -87,11 +87,12 @@ def RightDutyAssessment.compliant
 This is a coverage requirement, not a claim that all four duties apply
 identically or simultaneously to every right in every factual setting. -/
 def allSection7RightDutyPairs : List (Right × StateDuty) :=
-  allBillOfRights.flatMap fun r =>
-    section7StateDuties.map fun d => (r, d)
+  allBillOfRights.flatMap (fun (r : Right) =>
+    section7StateDuties.map (fun (d : StateDuty) => (r, d)))
 
 theorem section7_right_duty_matrix_has_108_cells :
-    allSection7RightDutyPairs.length = 108 := by decide
+    allSection7RightDutyPairs.length = 108 := by
+  simp [allSection7RightDutyPairs, allBillOfRights, section7StateDuties]
 
 structure Section7DutyMatrix where
   assessments : List RightDutyAssessment
@@ -101,7 +102,7 @@ def Section7DutyMatrix.complete
   (∀ r, r ∈ allBillOfRights →
     ∀ d, d ∈ section7StateDuties →
       ∃ a, a ∈ m.assessments ∧ a.right = r ∧ a.duty = d) ∧
-  (∀ a, a ∈ m.assessments → a.compliant)
+  (∀ (a : RightDutyAssessment), a ∈ m.assessments → a.compliant)
 
 /-- Public and private duty-bearing actors recognised by section 8. -/
 inductive DutyBearer where
