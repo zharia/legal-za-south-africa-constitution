@@ -118,17 +118,63 @@ def PresidentialElection.valid (e : PresidentialElection) : Prop :=
   e.chiefJusticeOrDesignatedJudgePresides ∧
   e.schedule3PartAElectionProcedureApplied
 
+/-- The First Amendment's Schedule 2 item 1 wording expressly covers both
+the President and Acting President. -/
+inductive PresidentOrActingPresident where
+  | president
+  | actingPresident
+  deriving DecidableEq, Repr
+
+inductive PresidentialOathMode where
+  | oath
+  | solemnAffirmation
+  deriving DecidableEq, Repr
+
+/-- Schedule 2 item 1: the oath/affirmation is administered before the Chief
+Justice or a judge designated by the Chief Justice and carries the specified
+constitutional and public-duty commitments. -/
+structure Schedule2PresidentOath where
+  officeholder : PresidentOrActingPresident
+  mode : PresidentialOathMode
+  takenBeforeAssumption : Prop
+  administeredByChiefJusticeOrDesignatedJudge : Prop
+  faithfulToRepublic : Prop
+  obeyObserveUpholdMaintainConstitutionAndOtherLaw : Prop
+  promoteAllThatAdvancesRepublicAndOpposeHarm : Prop
+  beTrueAndFaithfulCounsellor : Prop
+  dischargeDutiesWithStrengthTalentKnowledgeAbilityAndConscience : Prop
+  doJusticeToAll : Prop
+  devoteToWellbeingOfRepublicAndAllItsPeople : Prop
+
+def Schedule2PresidentOath.valid (o : Schedule2PresidentOath) : Prop :=
+  o.takenBeforeAssumption ∧
+  o.administeredByChiefJusticeOrDesignatedJudge ∧
+  o.faithfulToRepublic ∧
+  o.obeyObserveUpholdMaintainConstitutionAndOtherLaw ∧
+  o.promoteAllThatAdvancesRepublicAndOpposeHarm ∧
+  o.beTrueAndFaithfulCounsellor ∧
+  o.dischargeDutiesWithStrengthTalentKnowledgeAbilityAndConscience ∧
+  o.doJusticeToAll ∧
+  o.devoteToWellbeingOfRepublicAndAllItsPeople
+
+theorem first_amendment_schedule2_item1_covers_acting_president
+    (o : Schedule2PresidentOath)
+    (h : o.valid)
+    (hActingPresident : o.officeholder = .actingPresident) :
+    o.administeredByChiefJusticeOrDesignatedJudge :=
+  h.2.1
+
 /-- Section 87: the President assumes office within five days and takes the
-prescribed oath or affirmation. -/
+Schedule 2 President oath/affirmation. -/
 structure PresidentialAssumptionOfOffice where
   ceasesToBeAssemblyMember : Prop
   daysAfterElection : Nat
-  swearsOrAffirmsFaithfulnessAndConstitutionalObedience : Prop
+  schedule2Oath : Schedule2PresidentOath
 
 def PresidentialAssumptionOfOffice.valid
     (a : PresidentialAssumptionOfOffice) : Prop :=
   a.ceasesToBeAssemblyMember ∧ a.daysAfterElection ≤ 5 ∧
-  a.swearsOrAffirmsFaithfulnessAndConstitutionalObedience
+  a.schedule2Oath.officeholder = .president ∧ a.schedule2Oath.valid
 
 /-- Section 88: a person may hold the presidency for no more than two terms;
 a partial vacancy-filling period is not counted as a term. -/
@@ -206,22 +252,31 @@ def ActingPresidentSuccession.valid
     (s.assemblyHasDesignatedAnotherMember → ¬ s.speakerContinuesActing))
 
 /-- Sections 90(2)–(4): an Acting President exercises presidential powers,
-takes the prescribed oath before acting, and need not repeat it during the
-same inter-election period after having taken it once. -/
+takes the Schedule 2 oath before acting, and need not repeat it during the
+same inter-election period after already swearing or affirming. -/
 structure ActingPresidentAuthority where
   hasPresidentialResponsibilitiesPowersAndFunctions : Prop
   assumesFunctions : Prop
-  prescribedOathTakenBeforeAssumption : Prop
+  schedule2Oath : Schedule2PresidentOath
   previouslySwornInSameInterElectionPeriod : Prop
   repeatsOath : Prop
 
 def ActingPresidentAuthority.valid
     (a : ActingPresidentAuthority) : Prop :=
   a.hasPresidentialResponsibilitiesPowersAndFunctions ∧
+  a.schedule2Oath.officeholder = .actingPresident ∧
+  a.schedule2Oath.valid ∧
   (a.assumesFunctions →
-    (a.prescribedOathTakenBeforeAssumption ∨
+    (a.schedule2Oath.takenBeforeAssumption ∨
       a.previouslySwornInSameInterElectionPeriod)) ∧
   (a.previouslySwornInSameInterElectionPeriod → ¬ a.repeatsOath)
+
+theorem section90_four_previously_sworn_acting_president_does_not_repeat_oath
+    (a : ActingPresidentAuthority)
+    (h : a.valid)
+    (hPreviouslySworn : a.previouslySwornInSameInterElectionPeriod) :
+    ¬ a.repeatsOath :=
+  h.2.2.2.2 hPreviouslySworn
 
 /-- Section 91: Cabinet membership and appointment constraints. -/
 structure CabinetComposition where
