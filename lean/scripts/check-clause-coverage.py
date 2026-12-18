@@ -30,13 +30,13 @@ def main() -> None:
         lines = [line for line in handle if not line.startswith("#")]
     if not lines:
         fail("register contains no tabular data")
-    reader = csv.DictReader(lines, delimiter="\\t")
+    reader = csv.DictReader(lines, delimiter="\t")
     if not REQUIRED_COLUMNS.issubset(reader.fieldnames or []):
         fail("register columns do not match the required schema")
     rows = list(reader)
 
     with INDEX.open(encoding="utf-8", newline="") as handle:
-        index_rows = list(csv.DictReader(handle, delimiter="\\t"))
+        index_rows = list(csv.DictReader(handle, delimiter="\t"))
     expected = {int(row["section"]): row for row in index_rows}
     sections = [row for row in rows if row["record_type"] == "section"]
     clauses = [row for row in rows if row["record_type"] == "clause"]
