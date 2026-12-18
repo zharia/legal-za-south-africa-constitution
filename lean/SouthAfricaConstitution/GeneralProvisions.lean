@@ -70,6 +70,12 @@ def InternationalLawInterpretation.compliant
     i.alternativeInterpretationInconsistentWithInternationalLaw) →
     i.courtPrefersConsistentInterpretation
 
+/-- Section 235: recognition of community self-determination is not an
+automatic territorial-autonomy entitlement. Any recognised form must remain
+within the national self-determination framework and be determined by
+national legislation. The Justice amendments page records the Twenty-Fifth
+Amendment Bill (B37-2026), proposing repeal of section 235, as a Bill
+introduced on 2 December 2026, not as an enacted amendment. -/
 structure CommunitySelfDetermination where
   communitySharesCommonCulturalAndLanguageHeritage : Prop
   recognitionWithinFrameworkOfNationalSelfDetermination : Prop
