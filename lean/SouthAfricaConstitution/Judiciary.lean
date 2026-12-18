@@ -197,20 +197,6 @@ def NationalProsecutingAuthority.compliant
   p.mayInstituteCriminalProceedingsForState ∧
   p.actsWithoutFearFavourOrPrejudice ∧ p.justiceMinisterHasFinalResponsibility
 
-/-- Section 179(5): prosecution policy, directives and review powers of the
-National Director are separately recorded. -/
-structure NationalDirectorProsecutionPowers where
-  policyDeterminedWithJusticeMinisterConcurrence : Prop
-  directorsConsultedOnPolicy : Prop
-  policyDirectivesIssued : Prop
-  mayInterveneWhenDirectivesNotCompliedWith : Prop
-  mayReviewDecisionAfterConsultationAndRepresentations : Prop
-
-def NationalDirectorProsecutionPowers.valid
-    (p : NationalDirectorProsecutionPowers) : Prop :=
-  p.policyDeterminedWithJusticeMinisterConcurrence ∧
-  p.directorsConsultedOnPolicy ∧ p.policyDirectivesIssued
-
 
 /-! ## Judicial process, appointments, discipline and prosecuting authority
 (sections 171–180) -/
