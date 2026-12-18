@@ -8,7 +8,8 @@
 - [x] Section 36 heading error in `en/02.md` recorded and mapped to canonical section 36; the source incorrectly labels the limitation provision as section 26. Section 26 Housing now retains its own source span and clauses.
 - [x] Pin exact source commit and blob hashes for all 33 English Markdown files in `SOURCE_MANIFEST.tsv`; CI verifies them.
 - [ ] Compare every section and schedule with the authoritative consolidated constitutional text and amendments.
-- [ ] Complete provision-level amendment audits for all eighteen enacted instruments. First–Eleventh and Eighteenth are now audited against their Gazette texts (12/18); six remain. The register records the operative changes and commencement/transition findings for the six audited instruments, but their resulting consolidated provisions still need model-by-model reconciliation.
+- [x] Complete provision-level source audits for all eighteen enacted constitutional amendment instruments. The register records each instrument's amended provisions and available commencement/transition findings against the Gazette texts. This is an instrument-text audit, not proof that the consolidated current law has been fully replayed into every Lean declaration.
+- [ ] Replay all eighteen instruments chronologically against the pinned baseline and reconcile each insertion, substitution, deletion, repeal, commencement and transition against current Lean declarations and the authoritative consolidated text.
 - [ ] Obtain legal review of the canonical current-law baseline.
 - [x] Track pending constitutional amendment Bills 19–25 separately from enacted amendments. B13-2026 proposes sections 47, 106 and 158 eligibility changes and is shown as sent for assent by Parliament but remains listed as a Bill by Justice; operative Lean models intentionally retain current enacted text pending verified enactment and commencement. B37-2026 proposes repeal of section 235 and remains a Bill; section 235 stays in the operative model.
 
@@ -29,20 +30,16 @@
 
 ## Amendment audit status (18 December 2026)
 
-- [x] First Amendment Act 35 of 1997: Gazette audit of s 90(4), Schedule 2 item 1 and Schedule 6 item 22(2); express deemed-effective date of 4 February 1997 recorded.
-- [x] Second Amendment Act 65 of 1998: Gazette audit of ss 159, 178 and 196(4)(g), the SAHRC naming substitution and Schedule 6 item 26 transitional changes.
-- [x] Third Amendment Act 87 of 1998: Gazette audit of ss 155(6A) and 157(4).
-- [x] Fourth Amendment Act 3 of 1999: Gazette audit of s 108(2) and Schedule 3 Part B item 3.
-- [x] Fifth Amendment Act 2 of 1999: Gazette audit of ss 49(2) and 221(1)(a).
-- [x] Sixth Amendment Act 34 of 2001: Gazette audit of judicial leadership, appointment/tenure, parliamentary and provincial sitting, Deputy Minister, municipal borrowing and oath/schedule amendments; Schedule 6 transition recorded.
-- [x] Seventh Amendment Act 61 of 2001: Gazette audit of ss 73, 77, 120, 163, 216, 217, 221, 226, 228 and 230; staggered commencement for sections 4 and 7 recorded.
-- [x] Eighth Amendment Act 18 of 2002: Gazette audit of s 157 and Schedule 6A municipal floor-crossing/transitional framework.
-- [x] Ninth Amendment Act 21 of 2002: Gazette audit of ss 61–62 and Schedule 3 Part B item 3.
-- [x] Tenth Amendment Act 2 of 2003: Gazette audit of ss 46–47, 105–106, Schedule 6A/6B, transitional Schedule 2 and repeal of Act 22 of 2002.
-- [x] Eleventh Amendment Act 3 of 2003: Gazette audit of ss 76, 100, 103 and 139.
-- [x] Eighteenth Amendment Act 3 of 2023: Gazette audit of the two s 6 substitutions and commencement instruments; precise commencement date remains disputed.
-- [ ] Provision-level Gazette audit of the Twelfth–Seventeenth Amendment Acts (six instruments).
-- [ ] Cross-check every amendment effect against current Lean declarations, consolidated text and later amendment history. The text audit does not itself prove model currency.
+- [x] First–Eleventh Amendment Acts: provision-level Gazette audits recorded in `AMENDMENT_REGISTER.md`, including the Seventh Amendment's staggered commencement and the floor-crossing amendments.
+- [x] Twelfth Amendment Act of 2005: s 103 substitution, deletion of ss 155(6A) and 157(4)(b), Schedule 1A insertion, split commencement and delayed provincial-transfer rule recorded.
+- [x] Thirteenth Amendment Act 23 of 2007: Schedule 1A corrections for Eastern Cape and KwaZulu-Natal recorded.
+- [x] Fourteenth Amendment Act of 2008: ss 61, 62, 105 and 106, Schedule 3 and repeal of Schedule 6A recorded.
+- [x] Fifteenth Amendment Act of 2008: ss 46, 47, 157 and 158 and repeal of Schedule 6B recorded.
+- [x] Sixteenth Amendment Act of 2009: Gauteng and North West Schedule 1A map-reference changes recorded.
+- [x] Seventeenth Amendment Act of 2012: ss 165–170, 172, 173, 175 and 178 recorded.
+- [x] Eighteenth Amendment Act 3 of 2023: both s 6 substitutions and commencement instruments audited; exact commencement date remains disputed.
+- [ ] Chronologically replay all eighteen instruments against the pinned source baseline and current consolidated text; resolve later deletions/replacements and verify the current Lean model provision by provision.
+- [ ] Acquire and validate the official geospatial source maps underlying Schedule 1A.
 - [ ] Independent legal review of the consolidated current-law baseline.
 
 
