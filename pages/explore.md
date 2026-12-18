@@ -25,7 +25,7 @@ seo_image_alt: "Union Buildings in Pretoria"
     <div class="explorer-layout">
       <section class="explorer-map-panel" aria-labelledby="map-heading">
         <div class="explorer-panel-heading"><div><span class="kicker">The structure</span><h3 id="map-heading">Constitutional network</h3></div><span class="map-hint">Select a node · drag to arrange · scroll to zoom</span></div>
-        <div id="constitution-network" role="img" aria-label="Interactive network map of constitutional chapters and sections. An equivalent searchable section list follows." aria-describedby="map-description"></div>
+        <div id="constitution-network" data-index-url="{{ '/assets/data/constitution-map.json' | relative_url }}" role="img" aria-label="Interactive network map of constitutional chapters and sections. An equivalent searchable section list follows." aria-describedby="map-description"></div>
         <p id="map-description" class="small-note">Chapter nodes organise their sections. Fine connecting lines show editorial thematic pathways between related provisions; they are not exhaustive legal citations.</p>
       </section>
       <aside class="explorer-detail" id="section-detail" aria-live="polite" aria-label="Selected provision">
