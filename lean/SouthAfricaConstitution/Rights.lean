@@ -51,6 +51,49 @@ def section7StateDuties : List StateDuty :=
 theorem section7_has_four_distinct_duties :
     section7StateDuties.length = 4 := by rfl
 
+/-- Public and private duty-bearing actors recognised by section 8. -/
+inductive DutyBearer where
+  | state
+  | legislature
+  | executive
+  | judiciary
+  | organOfState
+  | naturalPerson
+  | juristicPerson
+  | court
+  deriving DecidableEq, Repr
+
+/-- The principal right-bearing provisions in sections 9–35. -/
+inductive Right where
+  | equality
+  | humanDignity
+  | life
+  | freedomAndSecurityOfPerson
+  | slaveryServitudeForcedLabour
+  | privacy
+  | religionBeliefOpinion
+  | expression
+  | assemblyDemonstrationPicketPetition
+  | association
+  | politicalRights
+  | citizenship
+  | movementAndResidence
+  | tradeOccupationProfession
+  | labourRelations
+  | environment
+  | property
+  | housing
+  | healthFoodWaterSocialSecurity
+  | children
+  | education
+  | languageAndCulture
+  | culturalReligiousLinguisticCommunities
+  | accessToInformation
+  | justAdministrativeAction
+  | accessToCourts
+  | arrestedDetainedAccusedPersons
+  deriving DecidableEq, Repr
+
 /-- Every principal Chapter 2 right is kept in the section 7(2) duty
 assessment domain. -/
 def allBillOfRights : List Right :=
@@ -104,48 +147,6 @@ def Section7DutyMatrix.complete
       ∃ a, a ∈ m.assessments ∧ a.right = r ∧ a.duty = d) ∧
   (∀ (a : RightDutyAssessment), a ∈ m.assessments → a.compliant)
 
-/-- Public and private duty-bearing actors recognised by section 8. -/
-inductive DutyBearer where
-  | state
-  | legislature
-  | executive
-  | judiciary
-  | organOfState
-  | naturalPerson
-  | juristicPerson
-  | court
-  deriving DecidableEq, Repr
-
-/-- The principal right-bearing provisions in sections 9–35. -/
-inductive Right where
-  | equality
-  | humanDignity
-  | life
-  | freedomAndSecurityOfPerson
-  | slaveryServitudeForcedLabour
-  | privacy
-  | religionBeliefOpinion
-  | expression
-  | assemblyDemonstrationPicketPetition
-  | association
-  | politicalRights
-  | citizenship
-  | movementAndResidence
-  | tradeOccupationProfession
-  | labourRelations
-  | environment
-  | property
-  | housing
-  | healthFoodWaterSocialSecurity
-  | children
-  | education
-  | languageAndCulture
-  | culturalReligiousLinguisticCommunities
-  | accessToInformation
-  | justAdministrativeAction
-  | accessToCourts
-  | arrestedDetainedAccusedPersons
-  deriving DecidableEq, Repr
 
 /-- Link a right to its principal constitutional section. -/
 def sectionOf : Right → Nat
