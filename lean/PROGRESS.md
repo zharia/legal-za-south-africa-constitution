@@ -19,7 +19,7 @@ This file is the working progress ledger. It supersedes informal status summarie
 - [x] Distinguished repealed historical Schedules 6A and 6B from active schedules.
 - [x] Enumerated all eleven Acts in the supplied Schedule 7 repeal table, retaining Act number, year and title.
 - [x] Added count theorems for the Schedule 6 items, annexures and Schedule 7 entries.
-- [x] Pinned the Git blob IDs of all 33 English Markdown source files in `SOURCE_MANIFEST.tsv`.
+- [x] Pinned the Git blob IDs of all 33 English Markdown source files in `SOURCE_MANIFEST.tsv`.\n- [x] Added a 243-section source-to-module index in `PROVISION_COVERAGE.md`, with known source numbering defects called out.\n- [x] Added an interpretation/evidence assessment schema in `SouthAfricaConstitution/Interpretation.lean`.\n- [x] Added an 18-instrument constitutional amendment inventory in `AMENDMENT_REGISTER.md`.
 - [x] Added `scripts/check-source-baseline.sh` and made CI verify every pinned source file has remained unchanged.
 - [x] Preserved the historical source corpus rather than silently editing it to resemble amended law.
 - [x] Recorded the known section 6 amendment and section 36 numbering defect in `SOURCE_BASELINE.md`.
@@ -28,7 +28,7 @@ This file is the working progress ledger. It supersedes informal status summarie
 
 ### 2.1 Clause-level constitutional semantics
 
-- [ ] Complete a clause-by-clause source-to-model matrix for sections 1–243. Each subsection and paragraph must have a provision reference, source citation, amendment status, model location and coverage classification.
+- [x] Create a section-level source-to-module index for sections 1–243.\n- [ ] Complete the clause-by-clause matrix beneath each section: every subsection and paragraph needs a source citation, amendment status, model location and coverage classification.
 - [ ] Replace remaining chapter-level structural placeholders with operative rules, including all qualifications, exceptions, cross-references, deadlines, voting thresholds and review procedures.
 - [ ] Complete the Bill of Rights clause audit, especially the detailed scope of each guarantee and every qualification or internal cross-reference.
 - [ ] Formalise the full content and implementation of section 7(2)'s duties to respect, protect, promote and fulfil rights, including the fact that the duties differ by right and context.
@@ -37,12 +37,12 @@ This file is the working progress ledger. It supersedes informal status summarie
 - [ ] Formalise Schedule 6's operative clauses and temporal conditions, not merely its 28-item index. Identify expired transitional provisions separately from provisions with continuing effect.
 - [ ] Formalise the substantive contents of Schedule 6 Annexures A–D, not merely their names.
 - [ ] Complete Schedule 1A's underlying geospatial boundary representation from authoritative map data; the current model identifies map references only.
-- [ ] Add a complete current amendment register, including enactment, assent, commencement, repeal and transitional effects.
-- [ ] Add source-to-provision traceability for all schedules and annexures.
+- [x] Inventory all eighteen enacted amendment Acts identified by the Department of Justice.\n- [ ] Complete the instrument-level amendment audit: every insertion, deletion, substitution, commencement date, saving clause and transitional effect.
+- [ ] Add subsection-level source-to-provision traceability for all schedules and annexures.
 
 ### 2.2 Legal interpretation and proof quality
 
-- [ ] Maintain an interpretation register for open-textured terms such as reasonable, justifiable, necessary, fair, appropriate, effective and in the public interest.
+- [x] Add a traceable interpretation/evidence data model for open-textured standards, authorities, evidence, assumptions and review state.\n- [ ] Populate it with case-specific assessments and binding precedent for each relevant provision.
 - [ ] Separate constitutional text, binding judicial interpretation, legislation, factual predicates and modelling assumptions.
 - [ ] Add negative consistency tests demonstrating that a conclusion cannot be derived when a required premise is absent.
 - [ ] Audit all axioms, imported modules, theorem dependencies and the Lean trusted computing base.
@@ -55,7 +55,7 @@ This file is the working progress ledger. It supersedes informal status summarie
 
 - [x] Pin the English Markdown source snapshot by Git object IDs.
 - [x] Fail CI if any pinned source Markdown file changes without an intentional baseline update.
-- [ ] Add automated provision-reference resolution and ensure every modelled provision maps to a source clause.
+- [ ] Add automated section/subsection reference resolution and ensure every modelled declaration maps to a source clause.
 - [ ] Add a generated coverage report showing modelled, partially modelled and unmodelled clauses.
 - [ ] Add CI checks for unreviewed axioms, duplicate provision identifiers and stale amendment metadata.
 - [ ] Publish a reproducible proof/build report and document exact Lean version, Lake dependencies and trusted assumptions.
