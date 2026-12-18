@@ -1,0 +1,116 @@
+import Lean
+
+/-!
+# Chapter 3: Co-operative Government
+
+This module records the three-sphere structure and the mandatory principles
+of co-operative government, including the pre-litigation dispute-settlement
+sequence in section 41(3).
+-/
+
+namespace SouthAfricaConstitution.Government
+
+inductive Sphere where
+  | national
+  | provincial
+  | local
+  deriving DecidableEq, Repr
+
+def spheres : List Sphere := [ .national, .provincial, .local ]
+
+theorem government_has_three_spheres : spheres.length = 3 := by rfl
+
+/-- Section 40(1): all three spheres are distinctive, interdependent and
+interrelated. -/
+structure SphereRelationship where
+  distinctive : Prop
+  interdependent : Prop
+  interrelated : Prop
+
+def SphereRelationship.constitutionalModel
+    (r : SphereRelationship) : Prop :=
+  r.distinctive ∧ r.interdependent ∧ r.interrelated
+
+/-- Section 41(1)(a)–(h): the eight principal duties. -/
+inductive CooperativeGovernmentPrinciple where
+  | preservePeaceNationalUnityAndIndivisibility
+  | secureWellBeingOfPeople
+  | effectiveTransparentAccountableAndCoherentGovernment
+  | loyaltyToConstitutionRepublicAndPeople
+  | respectOtherSpheresConstitutionalStatusInstitutionsPowersFunctions
+  | exerciseOnlyConstitutionallyConferredPowers
+  | doNotEncroachOnOtherSpheresIntegrity
+  | cooperateInMutualTrustAndGoodFaith
+  deriving DecidableEq, Repr
+
+def section41Principles : List CooperativeGovernmentPrinciple :=
+  [ .preservePeaceNationalUnityAndIndivisibility
+  , .secureWellBeingOfPeople
+  , .effectiveTransparentAccountableAndCoherentGovernment
+  , .loyaltyToConstitutionRepublicAndPeople
+  , .respectOtherSpheresConstitutionalStatusInstitutionsPowersFunctions
+  , .exerciseOnlyConstitutionallyConferredPowers
+  , .doNotEncroachOnOtherSpheresIntegrity
+  , .cooperateInMutualTrustAndGoodFaith ]
+
+theorem section41_has_eight_principal_duties :
+    section41Principles.length = 8 := by rfl
+
+/-- Section 41(1)(h)(i)–(vi): the concrete forms of good-faith co-operation. -/
+inductive CooperationMechanism where
+  | fosterFriendlyRelations
+  | assistAndSupportOneAnother
+  | informAndConsultOnCommonInterest
+  | coordinateActionsAndLegislation
+  | adhereToAgreedProcedures
+  | avoidLegalProceedingsAgainstOneAnother
+  deriving DecidableEq, Repr
+
+def section41CooperationMechanisms : List CooperationMechanism :=
+  [ .fosterFriendlyRelations, .assistAndSupportOneAnother
+  , .informAndConsultOnCommonInterest, .coordinateActionsAndLegislation
+  , .adhereToAgreedProcedures, .avoidLegalProceedingsAgainstOneAnother ]
+
+theorem section41_has_six_cooperation_mechanisms :
+    section41CooperationMechanisms.length = 6 := by rfl
+
+/-- Section 41(2): national legislation must provide both intergovernmental
+relations structures and dispute-settlement mechanisms. -/
+structure IntergovernmentalRelationsLegislation where
+  structuresAndInstitutionsProvided : Prop
+  disputeSettlementMechanismsAndProceduresProvided : Prop
+
+def IntergovernmentalRelationsLegislation.complete
+    (l : IntergovernmentalRelationsLegislation) : Prop :=
+  l.structuresAndInstitutionsProvided ∧
+  l.disputeSettlementMechanismsAndProceduresProvided
+
+/-- Section 41(3): reasonable settlement efforts and exhaustion of available
+remedies precede court proceedings between organs of state. -/
+structure IntergovernmentalDispute where
+  organsOfStateInvolved : Prop
+  reasonableEffortToSettleThroughProvidedMechanisms : Prop
+  allOtherRemediesExhausted : Prop
+  courtApproached : Prop
+
+def IntergovernmentalDispute.preconditionsSatisfied
+    (d : IntergovernmentalDispute) : Prop :=
+  d.organsOfStateInvolved ∧
+  d.reasonableEffortToSettleThroughProvidedMechanisms ∧
+  d.allOtherRemediesExhausted
+
+def IntergovernmentalDispute.properlyBroughtToCourt
+    (d : IntergovernmentalDispute) : Prop :=
+  d.courtApproached → d.preconditionsSatisfied
+
+/-- Section 41(4): a court may remit the dispute if section 41(3)'s
+preconditions have not been met. -/
+structure DisputeRemittal where
+  dispute : IntergovernmentalDispute
+  courtNotSatisfiedRequirementsMet : Prop
+  courtRefersDisputeBack : Prop
+
+def DisputeRemittal.authorised (r : DisputeRemittal) : Prop :=
+  r.courtNotSatisfiedRequirementsMet → r.courtRefersDisputeBack
+
+end SouthAfricaConstitution.Government
