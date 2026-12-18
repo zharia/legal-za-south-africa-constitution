@@ -61,8 +61,8 @@ def main() -> None:
                 fail(f"line {line}: {audit_field} differs from generated source index")
         start, end = int(row["source_line_start"]), int(row["source_line_end"])
         if not (1 <= start <= end <= len(source_lines)):
-            fail(f"line {line}: source range outside en/05.md")
-        if row["source_file"] != "en/05.md":
+            fail(f"line {line}: source range outside en/06.md")
+        if row["source_file"] != "en/06.md":
             fail(f"line {line}: unexpected source file")
         if row["coverage_class"] != "PARTIAL":
             fail(f"line {line}: Chapter 6 records must remain PARTIAL until doctrinal review")
