@@ -482,3 +482,18 @@ Proof anchors:
 This is a bounded representation of the majority judgment, not a universal
 numerical standard for water access. The actual reasonableness of a policy
 remains dependent on its evidence, context and current circumstances.
+
+
+The parallel detailed-rights module now distinguishes the institution's
+structural/operational independence and protection from undue interference
+from the State's section 7(2) reasonableness and international-law assessment,
+and from the judicial principle that the State retains a choice among
+reasonable institutional designs. Additional theorem anchors are
+`glenister_anti_corruption_body_requires_structural_and_operational_independence`,
+`glenister_anti_corruption_body_requires_protection_from_undue_interference`,
+`glenister_state_duty_requires_reasonable_effective_measures`,
+`glenister_state_duty_considers_international_law` and
+`glenister_state_retains_reasonable_institutional_design_choice`.
+Secure tenure, resources and investigative capacity remain recorded
+institutional features for contextual evaluation rather than universal
+conjunctive prerequisites.
