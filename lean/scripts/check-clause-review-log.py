@@ -29,6 +29,19 @@ def main() -> None:
         rows = list(reader)
 
     source_lines = (ROOT.parent / "en/02.md").read_text(encoding="utf-8").splitlines()
+    coverage_path = ROOT / "CLAUSE_COVERAGE.tsv"
+    with coverage_path.open(encoding="utf-8", newline="") as stream:
+        coverage_reader = csv.DictReader(
+            (line for line in stream if not line.startswith("#")),
+            delimiter="\\t",
+        )
+        section_spans = {
+            int(row["section"]): row
+            for row in coverage_reader
+            if row["record_type"] == "section"
+        }
+    source_lines = (ROOT.parent / "en" / "02.md").read_text(encoding="utf-8").splitlines()
+
     seen: set[int] = set()
     for line_number, row in enumerate(rows, start=2):
         try:
@@ -60,8 +73,23 @@ def main() -> None:
             )
         if row["source_file"] != "en/02.md":
             raise SystemExit(f"Unexpected source file at review-log line {line_number}")
+        if end > len(source_lines):
+            raise SystemExit(f"Source line range exceeds en/02.md at review-log line {line_number}")
+        span = section_spans.get(section)
+        if span is None or start < int(span["line_start"]) or end > int(span["line_end"]):
+            raise SystemExit(
+                f"Review range {start}–{end} lies outside section {section} source span "
+                f"at review-log line {line_number}"
+            )
         if not row["lean_file"].startswith("lean/SouthAfricaConstitution/"):
             raise SystemExit(f"Unexpected Lean path at review-log line {line_number}")
+        lean_path = ROOT / row["lean_file"].removeprefix("lean/")
+        if not lean_path.is_file():
+            raise SystemExit(f"Missing Lean file at review-log line {line_number}")
+        lean_content = lean_path.read_text(encoding="utf-8")
+        declaration_names = [name.strip() for name in row["declarations"].split(";")]
+        if any(not name or name not in lean_content for name in declaration_names):
+            raise SystemExit(f"Unresolved Lean declaration mapping at review-log line {line_number}")
         for field in ("declarations", "review_scope", "remaining_limitations"):
             if not row[field].strip():
                 raise SystemExit(f"Empty {field} at review-log line {line_number}")
