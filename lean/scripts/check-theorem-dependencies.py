@@ -72,6 +72,8 @@ CHAIN_ANCHORS = {
         "section82_requires_constitutional_court_custody",
         "doctors_for_life_assembly_requires_meaningful_opportunity",
         "doctors_for_life_ncop_requires_meaningful_opportunity",
+        "bhf_information_sufficiency_is_subject_matter_specific",
+        "bhf_participation_information_is_not_substantive_rationality_review",
     ],
     "SouthAfricaConstitution/Provinces.lean": [
         "doctors_for_life_provincial_legislature_requires_meaningful_opportunity",
