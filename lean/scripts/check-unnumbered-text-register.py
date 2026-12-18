@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Validate classification and model traceability for unnumbered source spans."""
+
+from __future__ import annotations
+
+import csv
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+REGISTER = ROOT / "UNNUMBERED_TEXT_REGISTER.tsv"
+EXPECTED_FIELDS = {
+    "record_id", "section", "source_file", "line_start", "line_end",
+    "lean_module", "record_kind", "review_status", "source_text",
+    "audit_note", "model_reference", "reconciliation_status",
+}
+
+
+def main() -> None:
+    with REGISTER.open(encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle, delimiter="\t")
+        if reader.fieldnames is None or set(reader.fieldnames) != EXPECTED_FIELDS:
+            raise SystemExit("Invalid unnumbered-text register header")
+        rows = list(reader)
+
+    if len(rows) != 121:
+        raise SystemExit(f"Expected 121 unnumbered source records; found {len(rows)}")
+    ids = [row["record_id"] for row in rows]
+    expected_ids = [f"U{number:03d}" for number in range(1, 122)]
+    if ids != expected_ids:
+        raise SystemExit("Unnumbered source record IDs must be contiguous U001–U121")
+
+    counts: dict[str, int] = {}
+    for row in rows:
+        status = row["review_status"]
+        counts[status] = counts.get(status, 0) + 1
+        if not row["source_file"] or not row["line_start"] or not row["line_end"]:
+            raise SystemExit(f"{row['record_id']} lacks a source span")
+        if not row["audit_note"]:
+            raise SystemExit(f"{row['record_id']} lacks an audit note")
+        if status == "SUBSTANTIVE_REVIEW_REQUIRED" and not row["model_reference"]:
+            raise SystemExit(f"{row['record_id']} has substantive text but no linked model declaration")
+        if status == "HISTORICAL_SUPERSEDED" and row["record_id"] != "U054":
+            raise SystemExit(f"Unexpected superseded record: {row['record_id']}")
+        if status == "SOURCE_METADATA_CLASSIFIED" and row["record_kind"] != "AMENDMENT_OR_COMMENCEMENT_PROVENANCE_NOTE":
+            raise SystemExit(f"{row['record_id']} metadata classification does not match its record kind")
+
+    expected_counts = {
+        "SOURCE_METADATA_CLASSIFIED": 78,
+        "SUBSTANTIVE_REVIEW_REQUIRED": 42,
+        "HISTORICAL_SUPERSEDED": 1,
+    }
+    if counts != expected_counts:
+        raise SystemExit(f"Unexpected unnumbered-text classification counts: {counts}")
+
+    def require(path: str, phrases: list[str]) -> None:
+        source = (ROOT / path).read_text(encoding="utf-8")
+        for phrase in phrases:
+            if phrase not in source:
+                raise SystemExit(f"{path} missing required model element: {phrase}")
+
+    require("SouthAfricaConstitution/Parliament.lean", [
+        "afterPublicationEntrustedToConstitutionalCourt",
+        "section82_requires_constitutional_court_custody",
+    ])
+    require("SouthAfricaConstitution/SecurityServices.lean", [
+        "civilianDefenceSecretariatUnderDirectionOfResponsibleCabinetMember",
+        "section204_secretariat_functions_under_responsible_cabinet_member",
+    ])
+    require("SouthAfricaConstitution/Finance.lean", [
+        "nationalLawProvidesForPremiersParticipationInListCompilation",
+        "nationalLawProvidesForOrganisedLocalGovernmentParticipationInListCompilation",
+        "section221_oneA_requires_both_list_compilation_participation_routes",
+    ])
+    require("SouthAfricaConstitution/LocalGovernment.lean", [
+        "MunicipalCouncilPrivilegeFramework.authorised",
+        "ResidualLocalGovernmentLegislation.authorisedPrescription",
+    ])
+
+    parliament = (ROOT / "SouthAfricaConstitution/Parliament.lean").read_text(encoding="utf-8")
+    if "signedOriginalEntrustedToPresident" in parliament or "presidentKeepsOriginalSafely" in parliament:
+        raise SystemExit("Section 82 retains the incorrect President-custody model")
+
+    mapped = sum(bool(row["model_reference"]) for row in rows)
+    print(
+        "Validated 121 unnumbered source spans: "
+        f"{counts['SOURCE_METADATA_CLASSIFIED']} amendment/commencement notes classified, "
+        f"{counts['SUBSTANTIVE_REVIEW_REQUIRED']} substantive records linked to model declarations "
+        f"but still requiring semantic/legal review, and "
+        f"{counts['HISTORICAL_SUPERSEDED']} deleted-provision placeholder classified as superseded. "
+        f"{mapped} records have explicit model/history references."
+    )
+
+
+if __name__ == "__main__":
+    main()
