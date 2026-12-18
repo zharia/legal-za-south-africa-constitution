@@ -38,6 +38,7 @@ reconciliation is incomplete and is tracked explicitly.
 - `CHAPTER2_CLAUSE_AUDIT.tsv`: 250 Bill of Rights source records linked to section-level model declarations; all are explicitly PARTIAL.
 - `CHAPTER3_CLAUSE_AUDIT.tsv`: clause-by-clause Chapter 3 source mapping, model links and limitations.
 - `CHAPTER4_CLAUSE_AUDIT.tsv`: 338 Chapter 4 source records linked to Parliament-model declarations; all remain PARTIAL and historical-source-only.
+- `CHAPTER5_CLAUSE_AUDIT.tsv`: 105 Chapter 5 source records linked to Executive-model declarations; all remain PARTIAL and historical-source-only.
 - `CHAPTER12_CLAUSE_AUDIT.tsv`: clause-by-clause Chapter 12 source mapping, model links and limitations.
 - `CHAPTER14_CLAUSE_AUDIT.tsv`: clause-by-clause Chapter 14 coverage classification and outstanding gaps.
 - `SOURCE_BASELINE.md`: source provenance and discrepancy register.
@@ -69,6 +70,7 @@ accounted for, not five independent merits hurdles.
 - [Chapter 2 clause audit](CHAPTER2_CLAUSE_AUDIT.tsv)
 - [Chapter 3 clause audit](CHAPTER3_CLAUSE_AUDIT.tsv)
 - [Chapter 4 clause audit](CHAPTER4_CLAUSE_AUDIT.tsv)
+- [Chapter 5 clause audit](CHAPTER5_CLAUSE_AUDIT.tsv)
 - [Chapter 12 clause audit](CHAPTER12_CLAUSE_AUDIT.tsv)
 - [Chapter 14 clause audit](CHAPTER14_CLAUSE_AUDIT.tsv)
 - [Pinned English source manifest](SOURCE_MANIFEST.tsv)
