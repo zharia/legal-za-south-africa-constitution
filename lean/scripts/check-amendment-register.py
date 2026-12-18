@@ -69,6 +69,15 @@ def main() -> None:
         "B37-2026",
         "not as an enacted amendment",
     ])
+    require("SouthAfricaConstitution/Executive.lean", [
+        "Schedule2PresidentOath",
+        "first_amendment_schedule2_item1_covers_acting_president",
+        "section90_four_previously_sworn_acting_president_does_not_repeat_oath",
+    ])
+    require("SouthAfricaConstitution/Schedules.lean", [
+        "Schedule6AmnestyDateCorrection",
+        "first_amendment_schedule6_amnesty_cutoff_reads_11_may_1994",
+    ])
     require("SouthAfricaConstitution/LocalGovernment.lean", [
         "MunicipalCouncilContinuity",
         "section159_council_remains_competent_until_successor_declared",
