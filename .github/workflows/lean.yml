@@ -38,6 +38,7 @@ jobs:
           python3 scripts/check-section7-matrix.py
           python3 scripts/check-case-law-register.py
           python3 scripts/check-clause-review-log.py
+          python3 scripts/check-chapter14-review-log.py
           python3 scripts/check-amendment-register.py
           python3 scripts/generate-clause-coverage.py --check
           python3 scripts/generate-coverage-report.py --check
@@ -57,6 +58,6 @@ jobs:
             echo "- Lake project: `$(lake --version)`"
             echo "- External Lake dependencies: none declared; only Lean core/standard library imports are used."
             echo "- Build: all default constitutional-model targets compiled successfully."
-            echo "- Repository guards: pinned source baseline, 243-section index, 108-cell section 7 matrix, case-law register, 33-entry Bill of Rights review log, amendment consistency, generated clause register/report, and placeholder scan."
+            echo "- Repository guards: pinned source baseline, 243-section index, 108-cell section 7 matrix, case-law register, 33-entry Bill of Rights and 13-entry Chapter 14 review logs, amendment consistency, generated clause register/report, and placeholder scan."
             echo "- Trust assumptions and reproducibility limits: see `lean/BUILD_AND_TRUST.md`."
           } >> "$GITHUB_STEP_SUMMARY"
