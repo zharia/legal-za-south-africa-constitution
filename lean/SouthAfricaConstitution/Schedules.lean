@@ -796,7 +796,9 @@ theorem schedule6_initial_ncop_delegation_table_has_unique_provinces :
 theorem schedule6_initial_ncop_delegation_table_covers_every_province :
     ∀ province : Schedule6Province,
       ∃ allocation, allocation ∈ schedule6InitialNCOPDelegationTable ∧
-        allocation.province = province := by decide
+        allocation.province = province := by
+  intro province
+  cases province <;> simp [schedule6InitialNCOPDelegationTable]
 
 theorem schedule6_initial_ncop_delegation_table_has_no_duplicate_party_rows :
     ∀ allocation ∈ schedule6InitialNCOPDelegationTable,
