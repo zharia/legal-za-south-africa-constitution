@@ -79,6 +79,9 @@ def main() -> None:
                     else 52 if source == "en/04.md"
                     and source_number == 53
                     and title.lower().startswith("speaker and deputy speaker")
+                    else 192 if source == "en/09.md"
+                    and source_number == 193
+                    and title.lower().startswith("broadcasting authority")
                     else source_number
                 )
                 headings.append({
