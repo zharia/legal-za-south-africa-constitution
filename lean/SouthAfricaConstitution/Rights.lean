@@ -161,11 +161,18 @@ account, not that each must separately be satisfied.
 -/
 structure LimitationAssessment where
   lawOfGeneralApplication : Prop
+  openAndDemocraticSociety : Prop
+  basedOnHumanDignityEqualityAndFreedom : Prop
   reasonableAndJustifiable : Prop
   factorsTakenIntoAccount : List LimitationFactor
+  allRelevantFactorsConsidered : Prop
 
 def LimitationAssessment.permitted (a : LimitationAssessment) : Prop :=
-  a.lawOfGeneralApplication ∧ a.reasonableAndJustifiable
+  a.lawOfGeneralApplication ∧
+  a.openAndDemocraticSociety ∧
+  a.basedOnHumanDignityEqualityAndFreedom ∧
+  a.reasonableAndJustifiable ∧
+  a.allRelevantFactorsConsidered
 
 /-- Section 36(2): absent an authorised limitation, no right may be limited. -/
 structure LimitationRule where
