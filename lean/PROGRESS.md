@@ -4,7 +4,7 @@
 **Working branch:** `master`  
 **Tracker owner:** implementation workstream  
 **Last verified source baseline:** commit `e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49`  
-**Latest implementation commit:** `e3f1491` (sections 8 and 39 semantics; section 37 prospective operation and duration limits).  
+**Latest implementation commit:** `e6bb690` (sections 8 and 39 semantics; section 37 prospective operation and duration limits; declaration order corrected for Lean).  
 **Current status:** active; substantial formal model; not yet a complete semantic formalisation of current constitutional law.
 
 This file is the working progress ledger. It supersedes informal status summaries. Every item is classified as complete, in progress, or externally blocked. A checkbox is not marked complete merely because a heading or data type exists: semantic coverage requires the operative rule, qualifications, exceptions and temporal scope to be represented.
