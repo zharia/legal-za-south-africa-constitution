@@ -147,6 +147,21 @@ def render() -> str:
     reviewed_sections = sorted({r["section"] for r in all_reviews}, key=int)
     mapping = Counter(r["source_mapping_status"] for r in clauses)
     statuses = Counter(r["semantic_assessment"] for r in clauses)
+    unnumbered_statuses = Counter(
+        r["source_mapping_status"] for r in clauses
+        if r["source_mapping_status"] in {
+            "SOURCE_METADATA_CLASSIFIED", "MODEL_SCOPE_RECONCILED",
+            "SOURCE_STRUCTURE_LINKED", "HISTORICAL_SUPERSEDED",
+        }
+    )
+    expected_unnumbered_statuses = Counter({
+        "SOURCE_METADATA_CLASSIFIED": 78,
+        "MODEL_SCOPE_RECONCILED": 41,
+        "SOURCE_STRUCTURE_LINKED": 1,
+        "HISTORICAL_SUPERSEDED": 1,
+    })
+    if unnumbered_statuses != expected_unnumbered_statuses:
+        raise SystemExit(f"Unexpected unnumbered-source classification: {unnumbered_statuses}")
 
     lines = [
         "# Clause coverage and review status",
@@ -192,6 +207,20 @@ def render() -> str:
     ]
     for status, count in sorted(mapping.items()):
         lines.append(f"| {status} | {count:,} |")
+
+    lines += [
+        "",
+        "## Unnumbered-source classification",
+        "",
+        "| Classification | Records |",
+        "|---|---:|",
+    ]
+    for status, count in sorted(unnumbered_statuses.items()):
+        lines.append(f"| {status} | {count:,} |")
+    lines += [
+        "",
+        "All 121 unnumbered spans are now individually source-classified: 78 amendment/commencement provenance notes, 41 bounded source-to-model reconciliations, one structural table caption and one deleted historical placeholder. Their semantic_assessment remains UNASSESSED: a bounded source-to-model match is not a full legal analysis or a factual compliance finding.",
+    ]
 
     lines += [
         "",
