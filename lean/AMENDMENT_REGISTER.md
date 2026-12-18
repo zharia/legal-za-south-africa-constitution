@@ -118,17 +118,28 @@ with all later amendments and precedent.
 
 This completes provision-level text audits for all eighteen enacted instruments (First–Seventeenth and Eighteenth). All eighteen instrument texts have provision-level audit entries; the remaining work is chronological model reconciliation, current-law validation and independent legal review. and the Eighteenth Amendment commencement-date issue remain open.
 
-## Mandatory instrument-level audit for every row
+## Instrument audit completion versus model reconciliation
 
-- [ ] Retrieve the authoritative signed/published Act and Gazette.
-- [ ] Extract every insertion, deletion, substitution, repeal and consequential change.
-- [ ] Identify commencement clause and every commencement proclamation.
-- [ ] Check errata and corrigenda.
-- [ ] Record commencement separately for each provision where staggered.
-- [ ] Identify transitional and saving provisions.
-- [ ] Update affected Lean definitions and source-to-provision mappings.
-- [ ] Add regression theorems for changed thresholds, lists and legal consequences.
-- [ ] Record the official instrument URL, Gazette number/date and verified text hash.
+The first six items below are complete as a **source/instrument audit** for all
+eighteen enacted amendment Acts. They do not imply that every resulting
+provision has been reconciled against every later amendment or fully
+formalised. The remaining three items are model-engineering work and remain
+open where the affected clause audit or Lean proof chain is still partial.
+
+- [x] Retrieve the authoritative published Act and Gazette for all eighteen instruments; primary-source links and Gazette particulars are recorded above.
+- [x] Extract the insertions, deletions, substitutions, repeals and consequential changes at provision level.
+- [x] Identify each commencement clause and the relevant commencement proclamation.
+- [x] Check identified errata and corrigenda, including the Eighteenth Amendment commencement erratum.
+- [x] Record staggered commencement separately where the Act provides it, including the Seventh and Twelfth Amendments.
+- [x] Identify the transitional and saving provisions located in each audited instrument.
+- [ ] Complete chronological replay of each amendment against every affected current Lean declaration, including later substitutions, repeals and savings.
+- [ ] Add regression theorems for every changed threshold, list, allocation rule and legal consequence; existing proofs cover only selected effects.
+- [ ] Record and verify a cryptographic text hash for every amending Act, Gazette and commencement instrument. The existing source manifest pins the English constitutional corpus, not this entire amendment-instrument collection.
+
+**Important distinction:** the phrase "provision-level Gazette audit complete" means
+the instrument's text and commencement/transition instructions have been
+identified. It does not mean the amended constitutional provision has a
+complete semantic model or that the full amendment chain has been replayed.
 
 ## Special case: Eighteenth Amendment
 
