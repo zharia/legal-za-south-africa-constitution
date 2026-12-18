@@ -6,13 +6,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = {
-    "SouthAfricaConstitution/Rights.lean": [
-        "StateDuty.polarity","import Lean"],
-    "SouthAfricaConstitution/Rights/Detailed.lean": [
-        "grootboom_reasonable_housing_programme_must_include_crisis_relief",
-        "grootboom_housing_programme_covers_all_time_horizons",
-        "tac_mother_to_child_programme_must_allow_medically_indicated_treatment",
-        "tac_programme_includes_counselling_testing_and_training","import SouthAfricaConstitution.Rights"],
+    "SouthAfricaConstitution/Rights.lean": ["import Lean"],
+    "SouthAfricaConstitution/Rights/Detailed.lean": ["import SouthAfricaConstitution.Rights"],
     "SouthAfricaConstitution/Government.lean": ["import Lean"],
     "SouthAfricaConstitution/Executive.lean": ["import Lean"],
     "SouthAfricaConstitution/Parliament.lean": ["import Lean"],
@@ -61,6 +56,7 @@ CHAIN_ANCHORS = {
         "first_amendment_schedule6_amnesty_cutoff_reads_11_may_1994",
     ],
     "SouthAfricaConstitution/Rights.lean": [
+        "StateDuty.polarity",
         "completeSection7MatrixHasExactly108UniqueAssessments",
         "section7_no_compliance_if_applicable_duty_undischarged",
         "section36_no_justification_without_law_of_general_application",
@@ -69,6 +65,10 @@ CHAIN_ANCHORS = {
         "section36_no_justification_when_a_listed_factor_is_omitted",
     ],
     "SouthAfricaConstitution/Rights/Detailed.lean": [
+        "grootboom_reasonable_housing_programme_must_include_crisis_relief",
+        "grootboom_housing_programme_covers_all_time_horizons",
+        "tac_mother_to_child_programme_must_allow_medically_indicated_treatment",
+        "tac_programme_includes_counselling_testing_and_training",
         "section30_language_claim_does_not_require_cultural_participation",
         "section30_cultural_claim_does_not_require_language_use",
     ],
