@@ -109,7 +109,7 @@ This is limited to the mother-to-child HIV transmission programme in order parag
   - section36_has_five_enumerated_factors
     - LimitationAssessment.permitted
       - section36_no_justification_without_law_of_general_application
-      - section36_no_justification_when_a_listed_factor_is_omitted
+      - section36_no_justification_when_a_relevant_factor_is_omitted
 
 The negative theorems establish that the encoded section 36(1) route cannot be satisfied without a law of general application or while an enumerated consideration is omitted. They do not decide whether a particular limitation is reasonable and justifiable on evidence.
 
@@ -408,3 +408,24 @@ the actual DPCI satisfies the standard. Cameron J's separate concurrence
 disagreed with the main judgment on the National Head's appointment; that
 reasoning is expressly recorded as separate and is not attributed to the
 majority.
+
+
+## Section 36(1): relevance of the enumerated limitation factors
+
+The limitation model has been corrected to follow the constitutional wording
+"taking into account all relevant factors, including—". The five factors in
+`section36Factors` remain an exact enumeration of paragraphs (a)–(e), but
+they are not treated as five mandatory independent hurdles in every case.
+`LimitationFactor.otherRelevantFactor` preserves the open-ended character
+of "including". Each assessment records its relevant factors and must account
+for every factor identified as relevant.
+
+- `section36_no_justification_when_a_relevant_factor_is_omitted` proves that
+  a factor identified as relevant cannot be omitted.
+- `section36_irrelevant_listed_factor_need_not_be_taken_into_account`
+  constructs a valid abstract assessment in which a listed factor is
+  determined irrelevant and is not counted as a mandatory hurdle.
+
+The relevance determination and the ultimate proportionality conclusion
+remain evaluative inputs; the formal model does not decide them for a real
+limitation case.
