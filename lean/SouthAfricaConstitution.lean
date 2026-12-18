@@ -72,6 +72,15 @@ structure NormativeAnnotation where
   qualification : Option String := none
   deriving Repr
 
+/-- Section 1: the Republic is one sovereign democratic state. -/
+structure RepublicFoundingStatus where
+  oneRepublic : Prop
+  sovereignState : Prop
+  democraticState : Prop
+
+def RepublicFoundingStatus.valid (r : RepublicFoundingStatus) : Prop :=
+  r.oneRepublic ∧ r.sovereignState ∧ r.democraticState
+
 /-- Values expressly enumerated in section 1(a)–(d). -/
 inductive FoundingValue where
   | humanDignity
@@ -147,6 +156,17 @@ The theorem above is a minimal formal rendering of the validity consequence
 expressed in section 2. It does not decide whether any real-world law or
 conduct is inconsistent; that requires separately formalised criteria.
 -/
+
+/-- Section 2 also imposes a positive duty to fulfil constitutional
+obligations, independently of the invalidity consequence for inconsistent
+law or conduct. -/
+structure Section2ConstitutionalObligation where
+  obligationImposedByConstitution : Prop
+  obligationFulfilled : Prop
+
+def Section2ConstitutionalObligation.compliant
+    (o : Section2ConstitutionalObligation) : Prop :=
+  o.obligationImposedByConstitution → o.obligationFulfilled
 
 
 /-! ## Chapter 1: founding provisions beyond the founding-value catalogue -/
