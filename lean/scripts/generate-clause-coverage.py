@@ -67,11 +67,14 @@ def main() -> None:
                 # In en/02.md the section 36 heading is incorrectly labelled
                 # "26. Limitation of rights". Preserve that source label while
                 # assigning its content to constitutional section 36. Section 26
-                # remains the separately headed Housing provision.
+                # remains the separately headed Housing provision.\n                # In en/04.md the Speaker and Deputy Speaker heading is also\n                # misnumbered 53; it is constitutional section 52, distinct\n                # from the correctly numbered Decisions section 53.
                 canonical_number = (
                     36 if source == "en/02.md"
                     and source_number == 26
                     and title.lower().startswith("limitation of rights")
+                    else 52 if source == "en/04.md"
+                    and source_number == 53
+                    and title.lower().startswith("speaker and deputy speaker")
                     else source_number
                 )
                 headings.append({
