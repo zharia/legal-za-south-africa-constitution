@@ -21,6 +21,7 @@
 - [ ] Add negative consistency checks showing unsupported conclusions are not derivable.
 - [x] Add source-corpus integrity check for all 33 English Markdown files in CI.
 - [ ] Add provision-reference resolution checks.
+- [x] Add a source-line clause register for all 243 section references and validate its source bounds, module mappings and deliberately unassessed status in CI. The generated register contains 1,613 clause/text records; its inferred paths still require editorial validation.
 
 ## Coverage by chapter
 
@@ -70,6 +71,7 @@
 - [x] **Chapter 13:** revenue funds, equitable allocation, budgets, treasury, transfer stoppages, procurement, guarantees, remuneration, FFC, Reserve Bank, taxation and borrowing. Expanded clauses now specify national/provincial revenue-fund rules, treasury lapse/renewal process, FFC membership/appointments, fiscal allocations, taxes and municipal/provincial loans. Finance CI runs `50269613186`, `50269666438`, `50269717825` and `50269872012` passed; the Finance/General Provisions documentation run `50269908331` passed.
 - [x] **Chapter 14:** international agreements, customary international law, interpretation, self-determination, party funding, diligent performance, delegation, definitions, text precedence, transition and commencement. Added binding pre-commencement international agreements and the detailed commencement/repeal transition for provisions with staggered effective dates. Lean CI run `50269872012` and the final combined verification run `50269908331` passed.
 - [ ] Complete clause-by-clause audits for sections 42–243; current chapter modules are structural coverage, not exhaustive semantic transcriptions.
+- [x] Generate a navigational clause register from the pinned English source snapshot, with 243 section rows, 1,613 clause/text rows and explicit entries for six missing/defective source headings. CI validates source-line bounds and mapping integrity; all semantic assessments remain UNASSESSED.
 - [ ] Formalise all institutional powers, exceptions, procedures, review mechanisms and temporal conditions in full.
 
 ### Schedules
@@ -108,9 +110,12 @@
 
 The root Lean module imports the formalisation modules for the Preamble and all
 14 chapters. The Bill of Rights has the most detailed treatment, including explicit sections 8(3)–(4) and 39(1)–(3) predicates; the other
-chapters currently have structural models for their principal institutions,
-competences, procedures and thresholds. Schedules 1–5 are partially modelled,
-Schedule 1A has map-reference coverage, and Schedules 6–7 remain outstanding.
+chapters have structural and targeted clause-level models for principal institutions,
+competences, procedures and thresholds, but their exhaustive semantic audits remain
+open. Schedules 1–5 are partially modelled; Schedule 1A has map-reference coverage
+without underlying boundary geometry; Schedule 6 and its annexures have partial
+operative models; Schedule 7 has a repeal inventory but its saving effects remain
+to be audited.
 
 This is **not yet a complete semantic formalisation of the Constitution**.
 Many chapter-level records still use explicit propositions for legal predicates
