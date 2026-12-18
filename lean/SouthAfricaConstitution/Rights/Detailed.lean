@@ -318,13 +318,49 @@ structure AccessToInformationClaim where
   holder : InformationHolder
   informationHeld : Prop
   requiredForExerciseOrProtectionOfRight : Prop
+  /-- Section 32(2): implementation of the right requires national legislation.
+  This is deliberately not an element of the individual's section 32(1) claim. -/
   nationalLegislationEnacted : Prop
 
+/-- Section 32(1): everyone has access to information held by the state;
+information held by another person is covered when required to exercise or
+protect a right. The two limbs are deliberately not collapsed. -/
 def AccessToInformationClaim.withinSection32
     (c : AccessToInformationClaim) : Prop :=
-  c.informationHeld ∧ c.nationalLegislationEnacted ∧
+  c.informationHeld ∧
   (c.holder = InformationHolder.state ∨
    c.requiredForExerciseOrProtectionOfRight)
+
+/-- Section 32(2) imposes a distinct legislative implementation duty. -/
+def AccessToInformationClaim.implementationDutyDischarged
+    (c : AccessToInformationClaim) : Prop :=
+  c.nationalLegislationEnacted
+
+theorem stateHeldInformationDoesNotDependOnPurpose
+    (c : AccessToInformationClaim)
+    (hHeld : c.informationHeld)
+    (hState : c.holder = InformationHolder.state) :
+    c.withinSection32 := by
+  exact ⟨hHeld, Or.inl hState⟩
+
+theorem thirdPartyInformationRequiresRightsPurpose
+    (c : AccessToInformationClaim)
+    (h : c.withinSection32)
+    (hOther : c.holder = InformationHolder.anotherPerson) :
+    c.requiredForExerciseOrProtectionOfRight := by
+  rcases h with ⟨_, hScope⟩
+  rcases hScope with hState | hPurpose
+  · cases hOther.trans hState.symm
+  · exact hPurpose
+
+theorem stateInformationRightSurvivesAbsentImplementingLegislation
+    (c : AccessToInformationClaim)
+    (hHeld : c.informationHeld)
+    (hState : c.holder = InformationHolder.state)
+    (hNoLegislation : ¬ c.nationalLegislationEnacted) :
+    c.withinSection32 ∧ ¬ c.implementationDutyDischarged := by
+  exact ⟨stateHeldInformationDoesNotDependOnPurpose c hHeld hState,
+    hNoLegislation⟩
 
 /-- Section 33: administrative action and reasons are distinct guarantees. -/
 structure AdministrativeActionRight where
