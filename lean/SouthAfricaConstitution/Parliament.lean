@@ -177,6 +177,8 @@ structure NationalAssemblyMemberEligibility where
   southAfricanCitizen : Prop
   qualifiedToVoteForAssembly : Prop
   stateEmployeeOrAppointeeForRemuneration : Prop
+  isPresidentDeputyPresidentMinisterOrDeputyMinister : Prop
+  otherCompatibleOfficeBearerDeclaredByNationalLegislation : Prop
   exceptionUnderNationalLegislation : Prop
   unrehabilitatedInsolvent : Prop
   declaredOfUnsoundMindByCourt : Prop
@@ -191,6 +193,8 @@ def NationalAssemblyMemberEligibility.eligible
     (m : NationalAssemblyMemberEligibility) : Prop :=
   m.southAfricanCitizen ∧ m.qualifiedToVoteForAssembly ∧
   (¬ m.stateEmployeeOrAppointeeForRemuneration ∨
+    m.isPresidentDeputyPresidentMinisterOrDeputyMinister ∨
+    m.otherCompatibleOfficeBearerDeclaredByNationalLegislation ∨
     m.exceptionUnderNationalLegislation) ∧
   ¬ m.unrehabilitatedInsolvent ∧
   ¬ m.declaredOfUnsoundMindByCourt ∧
@@ -269,6 +273,7 @@ election process, with the caretaker period ending at the next Assembly. -/
 structure NationalAssemblyTerm where
   termYears : Nat
   termEndsOrAssemblyDissolved : Prop
+  presidentCallsElectionByProclamation : Prop
   electionWithinDays : Nat
   assemblyContinuesUntilNextElection : Prop
   electionResultNotDeclaredWithinSection190Period : Prop
@@ -278,7 +283,8 @@ structure NationalAssemblyTerm where
 
 def NationalAssemblyTerm.valid (t : NationalAssemblyTerm) : Prop :=
   t.termYears = 5 ∧
-  (t.termEndsOrAssemblyDissolved → t.electionWithinDays ≤ 90) ∧
+  (t.termEndsOrAssemblyDissolved →
+    t.presidentCallsElectionByProclamation ∧ t.electionWithinDays ≤ 90) ∧
   ((t.electionResultNotDeclaredWithinSection190Period ∨
     t.electionSetAsideByCourt) →
     t.presidentCallsRepeatElectionWithin90Days) ∧
@@ -318,6 +324,7 @@ def ParliamentSeatAndExtraordinarySitting.valid
 business of both Houses, including constitutional review. -/
 structure JointRulesAndCommittees where
   jointRulesCommitteeEstablished : Prop
+  equalNumberOfMembersFromEachHouse : Prop
   proceduresAndTimeLimitsForLegislativeProcess : Prop
   jointCommitteesForSections74And75Bills : Prop
   constitutionalReviewCommitteeMeetsAtLeastAnnually : Prop
@@ -326,6 +333,7 @@ structure JointRulesAndCommittees where
 
 def JointRulesAndCommittees.valid (j : JointRulesAndCommittees) : Prop :=
   j.jointRulesCommitteeEstablished ∧
+  j.equalNumberOfMembersFromEachHouse ∧
   j.proceduresAndTimeLimitsForLegislativeProcess ∧
   j.jointCommitteesForSections74And75Bills ∧
   j.constitutionalReviewCommitteeMeetsAtLeastAnnually ∧
@@ -531,6 +539,7 @@ structure NCOPParticipationByNonMembers where
   mayBeRequiredToAttend : Prop
   noVoteForCabinetMemberOrDeputyMinister : Prop
   localGovernmentRepresentatives : Nat
+  representativesArePartTime : Prop
   designatedByOrganisedLocalGovernment : Prop
   representDifferentMunicipalCategories : Prop
   localGovernmentRepresentativesMayParticipate : Prop
@@ -541,6 +550,7 @@ def NCOPParticipationByNonMembers.valid
   p.CabinetMemberOrDeputyMinisterMayAttendAndSpeak ∧
   p.mayBeRequiredToAttend ∧ p.noVoteForCabinetMemberOrDeputyMinister ∧
   p.localGovernmentRepresentatives ≤ 10 ∧
+  p.representativesArePartTime ∧
   p.designatedByOrganisedLocalGovernment ∧
   p.representDifferentMunicipalCategories ∧
   p.localGovernmentRepresentativesMayParticipate ∧
