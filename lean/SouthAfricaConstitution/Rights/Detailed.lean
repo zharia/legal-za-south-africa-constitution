@@ -422,35 +422,101 @@ def SocialRightsGuarantee.complete (r : SocialRightsGuarantee) : Prop :=
   r.reasonableMeasuresWithinAvailableResources ∧
   r.progressiveRealisation ∧ r.emergencyMedicalTreatmentNotRefused
 
-/-- Section 28: the enumerated child-rights categories. -/
+/-- Section 28: the enumerated child-rights categories. Distinct
+requirements within paragraphs (f), (g), (j) and (k) are kept separate. -/
 inductive ChildRight where
   | nameAndNationalityFromBirth
   | familyOrParentalOrAppropriateAlternativeCare
   | basicNutritionShelterBasicHealthAndSocialServices
   | protectionFromMaltreatmentNeglectAbuseOrDegradation
   | protectionFromExploitativeLabour
-  | protectionFromAgeInappropriateOrHarmfulWork
+  | protectionFromAgeInappropriateWork
+  | protectionFromWorkRiskingWellbeingEducationHealthOrDevelopment
   | detentionOnlyAsLastResortAndForShortestAppropriatePeriod
   | separateFromDetainedAdults
   | ageAppropriateTreatmentAndConditions
-  | stateFundedLegalPractitionerInQualifyingCivilProceedings
-  | protectionInArmedConflict
+  | stateFundedLegalPractitionerWhereSubstantialInjusticeWouldOtherwiseResult
+  | notUsedDirectlyInArmedConflict
+  | protectedDuringArmedConflict
   deriving DecidableEq, Repr
 
 def section28ChildRights : List ChildRight :=
   [ .nameAndNationalityFromBirth, .familyOrParentalOrAppropriateAlternativeCare
   , .basicNutritionShelterBasicHealthAndSocialServices
   , .protectionFromMaltreatmentNeglectAbuseOrDegradation
-  , .protectionFromExploitativeLabour
-  , .protectionFromAgeInappropriateOrHarmfulWork
+  , .protectionFromExploitativeLabour, .protectionFromAgeInappropriateWork
+  , .protectionFromWorkRiskingWellbeingEducationHealthOrDevelopment
   , .detentionOnlyAsLastResortAndForShortestAppropriatePeriod
   , .separateFromDetainedAdults, .ageAppropriateTreatmentAndConditions
-  , .stateFundedLegalPractitionerInQualifyingCivilProceedings
-  , .protectionInArmedConflict ]
+  , .stateFundedLegalPractitionerWhereSubstantialInjusticeWouldOtherwiseResult
+  , .notUsedDirectlyInArmedConflict, .protectedDuringArmedConflict ]
+
+theorem section28_has_thirteen_distinct_right_categories :
+    section28ChildRights.length = 13 := by rfl
+
+/-- Section 28(1)(f): work or services are prohibited where either the
+age-inappropriateness or the specified risk condition is present. -/
+structure ChildLabourProtection where
+  workOrServiceRequiredOrPermitted : Prop
+  inappropriateForChildAge : Prop
+  placesChildWellbeingEducationHealthOrDevelopmentAtRisk : Prop
+
+def ChildLabourProtection.compliant (p : ChildLabourProtection) : Prop :=
+  p.workOrServiceRequiredOrPermitted →
+    ¬ p.inappropriateForChildAge ∧
+    ¬ p.placesChildWellbeingEducationHealthOrDevelopmentAtRisk
+
+/-- Section 28(1)(g): detention is permitted only as a last resort and for
+the shortest appropriate period; the child retains sections 12 and 35 rights
+and receives the specified separation and age-appropriate conditions. -/
+structure ChildDetentionConditions where
+  detentionOccurs : Prop
+  measureOfLastResort : Prop
+  shortestAppropriatePeriod : Prop
+  retainsRightsUnderSections12And35 : Prop
+  keptSeparateFromPersonsOver18 : Prop
+  treatedAndKeptInAgeAppropriateConditions : Prop
+
+def ChildDetentionConditions.compliant
+    (d : ChildDetentionConditions) : Prop :=
+  d.detentionOccurs →
+    d.measureOfLastResort ∧ d.shortestAppropriatePeriod ∧
+    d.retainsRightsUnderSections12And35 ∧
+    d.keptSeparateFromPersonsOver18 ∧
+    d.treatedAndKeptInAgeAppropriateConditions
+
+/-- Section 28(1)(j): the assignment and state-expense conditions attach
+where substantial injustice would otherwise result in civil proceedings
+affecting the child. -/
+structure ChildCivilLegalPractitionerAssignment where
+  civilProceedingsAffectChild : Prop
+  substantialInjusticeWouldOtherwiseResult : Prop
+  practitionerAssignedByState : Prop
+  practitionerAtStateExpense : Prop
+
+def ChildCivilLegalPractitionerAssignment.required
+    (a : ChildCivilLegalPractitionerAssignment) : Prop :=
+  (a.civilProceedingsAffectChild ∧
+    a.substantialInjusticeWouldOtherwiseResult) →
+      a.practitionerAssignedByState ∧ a.practitionerAtStateExpense
+
+/-- Section 28(1)(k): direct use of children in armed conflict is prohibited;
+the protection duty is engaged in times of armed conflict. -/
+structure ChildArmedConflictProtection where
+  armedConflictOccurs : Prop
+  childUsedDirectlyInArmedConflict : Prop
+  childProtectedDuringArmedConflict : Prop
+
+def ChildArmedConflictProtection.compliant
+    (a : ChildArmedConflictProtection) : Prop :=
+  ¬ a.childUsedDirectlyInArmedConflict ∧
+  (a.armedConflictOccurs → a.childProtectedDuringArmedConflict)
 
 structure ChildBestInterests where
   paramountInEveryMatterConcerningChild : Prop
 
+/-- Section 28(3): age is measured in completed years for this abstract
+age predicate; production applications should use date-of-birth arithmetic. -/
 structure ChildDefinition where
   ageInYears : Nat
 
