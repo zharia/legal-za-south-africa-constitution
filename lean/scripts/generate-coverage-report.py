@@ -33,7 +33,7 @@ def render() -> str:
     if len(chapter14_audit) != 34:
         raise SystemExit(f"Expected 34 Chapter 14 clause audit rows, found {len(chapter14_audit)}")
     chapter14_classes = Counter(r["coverage_class"] for r in chapter14_audit)
-    if chapter14_classes != Counter({"MODELLED": 32, "PARTIAL": 2, "UNMODELLED": 0}):
+    if chapter14_classes != Counter({"MODELLED": 34, "PARTIAL": 0, "UNMODELLED": 0}):
         raise SystemExit(f"Unexpected Chapter 14 clause audit classification: {chapter14_classes}")
     if {int(r["section"]) for r in chapter14_reviews} != set(range(231, 244)):
         raise SystemExit("Expected targeted Chapter 14 review entries for sections 231–243")
@@ -117,7 +117,7 @@ def render() -> str:
         f"- The {len(clauses):,} clause/text records are a navigational index into the pinned English Markdown snapshot.",
         "- Generated clause paths are inferred from Markdown list indentation and have not been editorially validated.",
         "- A Lean module mapping is not proof that the clause's complete legal meaning is formalised.",
-        f"- The generated source register keeps all {len(clauses):,} records UNASSESSED; the separate Chapter 14 audit classifies its 34 clauses as 32 modelled, 2 partial and 0 unmodelled.",
+        f"- The generated source register keeps all {len(clauses):,} records UNASSESSED; the separate Chapter 14 audit classifies its 34 clauses as 34 modelled, 0 partial and 0 unmodelled.",
         f"- The {len(all_reviews):,} targeted review-log entries record selected section-level model refinements only; they do not certify exhaustive review of every subsection or paragraph within those sections.",
         f"- The {len(reviews):,} Bill of Rights entries and {len(chapter14_reviews):,} Chapter 14 entries are explicitly HISTORICAL_SOURCE_ONLY; neither establishes current-law currency or factual compliance.",
         "- Current-law verification, amendment/commencement analysis, binding precedent integration and independent legal review remain separate tasks.",
