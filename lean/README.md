@@ -50,11 +50,17 @@ lake build from this directory.
 ## Source and legal status
 
 The English Markdown corpus is maintained in the parent repository's en/
-directory. The repository README describes the language corpus and conversion
-quality-assurance process, but also records a 2016 status date. Accordingly,
-the corpus must not be presumed to be a complete statement of all amendments
-in force today. Before substantive proof work, establish a versioned source
-baseline against the authoritative amended text and record every discrepancy.
+directory. Its own project README records a 2016 status date, and the corpus
+contains a now-superseded section 6(1): it lists eleven official languages and
+does not include South African Sign Language. The Constitution Eighteenth
+Amendment Act 3 of 2023 amended section 6(1) and section 6(5)(a); Proclamation
+321 of 2026 brought that Act into operation with immediate effect on 26 June
+2026. The Lean model therefore records the twelve-language current rule while
+the source corpus remains unaltered as historical source material.
+
+See SOURCE_BASELINE.md for the discrepancy record and authoritative sources.
+Before claiming comprehensive legal coverage, reconcile the full corpus with
+the authoritative amended text and record every discrepancy.
 
 This repository is an analytical and educational formalisation. It is not
 legal advice and does not supersede the Constitution, legislation or binding
