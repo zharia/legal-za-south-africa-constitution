@@ -178,3 +178,8 @@ election, based on scientifically based voter data and representations. The
 Lean model therefore treats the number of reserved seats as an input rather
 than reusing superseded historical counts.
 
+
+### Chapter 9 source-heading correction
+
+The pinned English Chapter 9 file labels the Broadcasting Authority heading as section 193, duplicating the following Appointments heading. The provision is constitutionally section 192. The generated source index assigns the Broadcasting Authority text to section 192 and preserves the source's `193` label as an explicit misnumbering note; the single operative sentence remains unnumbered source text and is not fabricated into a subsection. Section 193 remains Appointments. This source correction does not itself establish current-law amendment currency.
+
