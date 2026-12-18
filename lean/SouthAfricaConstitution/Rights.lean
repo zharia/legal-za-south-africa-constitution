@@ -194,28 +194,37 @@ theorem section7_applicable_duty_uses_its_own_criterion
 /-! ## Glenister: section 7(2) anti-corruption protection duty -/
 
 /--
-A bounded representation of the Constitutional Court majority's holding in
-Glenister (2011) ZACC 6, paras 189–196. The Constitution requires an effective
-anti-corruption mechanism with adequate independence. The institutional form
-remains a matter for the State, provided the chosen measures are reasonable
-and secure the required independence.
+A bounded representation of the institutional features required by the
+Constitutional Court majority in Glenister (2011) ZACC 6, paras 189–196.
+The mechanism must have adequate structural and operational autonomy and
+protection from undue political interference. No single institutional
+design is prescribed.
 -/
 structure GlenisterAntiCorruptionMechanism where
   mechanismEstablished : Prop
   structurallyAutonomous : Prop
   operationallyAutonomous : Prop
   protectedFromUnduePoliticalInterference : Prop
-  measuresReasonableAndEffective : Prop
-  internationalLawConsideredInInterpretingDuty : Prop
 
 def GlenisterAntiCorruptionMechanism.constitutionallyAdequate
     (m : GlenisterAntiCorruptionMechanism) : Prop :=
   m.mechanismEstablished ∧
   m.structurallyAutonomous ∧
   m.operationallyAutonomous ∧
-  m.protectedFromUnduePoliticalInterference ∧
-  m.measuresReasonableAndEffective ∧
-  m.internationalLawConsideredInInterpretingDuty
+  m.protectedFromUnduePoliticalInterference
+
+/-- Reasonableness and international-law consideration are requirements
+of the State's section 7(2) assessment, not attributes of the institution. -/
+structure GlenisterSection7Assessment where
+  mechanism : GlenisterAntiCorruptionMechanism
+  measuresReasonableAndEffective : Prop
+  internationalLawConsideredInInterpretingDuty : Prop
+
+def GlenisterSection7Assessment.valid
+    (a : GlenisterSection7Assessment) : Prop :=
+  a.mechanism.constitutionallyAdequate ∧
+  a.measuresReasonableAndEffective ∧
+  a.internationalLawConsideredInInterpretingDuty
 
 theorem glenister_no_adequate_mechanism_without_establishment
     (m : GlenisterAntiCorruptionMechanism)
@@ -237,6 +246,20 @@ theorem glenister_no_adequate_mechanism_without_operational_autonomy
     ¬ m.constitutionallyAdequate := by
   intro h
   exact hNotAutonomous h.2.2.1
+
+theorem glenister_no_valid_assessment_without_reasonable_effective_measures
+    (a : GlenisterSection7Assessment)
+    (hNotReasonable : ¬ a.measuresReasonableAndEffective) :
+    ¬ a.valid := by
+  intro h
+  exact hNotReasonable h.2.1
+
+theorem glenister_no_valid_assessment_without_international_law_consideration
+    (a : GlenisterSection7Assessment)
+    (hNotConsidered : ¬ a.internationalLawConsideredInInterpretingDuty) :
+    ¬ a.valid := by
+  intro h
+  exact hNotConsidered h.2.2
 
 
 /-- Every principal Chapter 2 right is kept in the section 7(2) duty
