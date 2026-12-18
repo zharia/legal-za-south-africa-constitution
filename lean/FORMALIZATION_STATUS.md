@@ -8,7 +8,7 @@
 - [x] Section 36 heading error in `en/02.md` recorded and mapped to canonical section 36; the source incorrectly labels the limitation provision as section 26. Section 26 Housing now retains its own source span and clauses.
 - [x] Pin exact source commit and blob hashes for all 33 English Markdown files in `SOURCE_MANIFEST.tsv`; CI verifies them.
 - [ ] Compare every section and schedule with the authoritative consolidated constitutional text and amendments.
-- [ ] Record every amendment, commencement date, transitional provision and textual discrepancy.
+- [ ] Complete provision-level amendment audits for all eighteen enacted instruments. First–Fifth and Eighteenth are now audited against their Gazette texts (6/18); twelve remain. The register records the operative changes and commencement/transition findings for the six audited instruments, but their resulting consolidated provisions still need model-by-model reconciliation.
 - [ ] Obtain legal review of the canonical current-law baseline.
 - [x] Track pending constitutional amendment Bills 19–25 separately from enacted amendments. B13-2026 proposes sections 47, 106 and 158 eligibility changes and is shown as sent for assent by Parliament but remains listed as a Bill by Justice; operative Lean models intentionally retain current enacted text pending verified enactment and commencement. B37-2026 proposes repeal of section 235 and remains a Bill; section 235 stays in the operative model.
 
@@ -18,7 +18,7 @@
 - [x] Textual provisions, structural definitions and derived theorems are kept distinct in the model.
 - [x] No `sorry` or `admit` placeholders permitted by CI.
 - [ ] Publish a complete interpretation register for contested terms and open-textured standards.
-- [x] Expand the Constitutional Court authority register to eight source-linked records, including Hyundai, Law Society and Glenister with pinpoint paragraphs; all remain explicitly INITIAL_REFERENCE_ONLY, not fully integrated.
+- [x] Expand the Constitutional Court authority register to eight source-linked records, including Hyundai, Law Society and Glenister with pinpoint paragraphs; all remain explicitly INITIAL_REFERENCE_ONLY, not fully integrated. Full doctrinal extraction, treatment of contrary authority and model integration remain open.
 - [ ] Audit all axioms and imported dependencies.
 - [ ] Add negative consistency checks showing unsupported conclusions are not derivable.
 - [x] Add source-corpus integrity check for all 33 English Markdown files in CI.
@@ -26,6 +26,18 @@
 - [x] Add a source-line clause register for all 243 section references and validate its source bounds and module mappings in CI; 24 Chapter 1, 239 Chapter 2, 22 Chapter 3, 320 Chapter 4, 97 Chapter 5, 288 Chapter 6, 103 Chapter 7, 124 Chapter 8, 84 Chapter 9, 63 Chapter 10, 72 Chapter 11, seven Chapter 12 and 112 Chapter 13 numbered records are PARTIAL, 24 Chapter 14 numbered records are MODELLED (all HISTORICAL_SOURCE_ONLY), and the other 121 remain UNASSESSED.
 - [x] Add a targeted Chapter 14 source-to-model review ledger for sections 231–243, with CI validation of source ranges and Lean declaration references.
 - [x] Complete a bounded clause-by-clause audit of all 24 numbered Chapter 14 source records: 24 modelled, none partial or unmodelled at the level of explicit rule/predicate mapping; CI validates the audit against the source index and referenced Lean declarations. Section 231(1)'s negotiating/signing responsibility is now separately represented; sections 233, 235, 238, 239 and 243 also now encode their express contextual triggers and qualifications. This is historical-source-only, not current-law certification. The canonical register now records 1,443 PARTIAL and 24 MODELLED numbered clauses across Chapters 1–11, 12 and 14; 233 clause/text records remain UNASSESSED (all modelled/partial records historical-source-only); inferred paths still require editorial validation. `scripts/generate-clause-coverage.py --check` reproduces the register byte-for-byte in CI. Latest full verification is recorded below after the Chapter 3 audit integration.
+
+## Amendment audit status (18 December 2026)
+
+- [x] First Amendment Act 35 of 1997: Gazette audit of s 90(4), Schedule 2 item 1 and Schedule 6 item 22(2); express deemed-effective date of 4 February 1997 recorded.
+- [x] Second Amendment Act 65 of 1998: Gazette audit of ss 159, 178 and 196(4)(g), the SAHRC naming substitution and Schedule 6 item 26 transitional changes.
+- [x] Third Amendment Act 87 of 1998: Gazette audit of ss 155(6A) and 157(4).
+- [x] Fourth Amendment Act 3 of 1999: Gazette audit of s 108(2) and Schedule 3 Part B item 3.
+- [x] Fifth Amendment Act 2 of 1999: Gazette audit of ss 49(2) and 221(1)(a).
+- [x] Eighteenth Amendment Act 3 of 2023: Gazette audit of the two s 6 substitutions and commencement instruments; precise commencement date remains disputed.
+- [ ] Provision-level Gazette audit of the Sixth–Seventeenth Amendment Acts (twelve instruments).
+- [ ] Cross-check every amendment effect against current Lean declarations, consolidated text and later amendment history. The text audit does not itself prove model currency.
+- [ ] Independent legal review of the consolidated current-law baseline.
 
 ## Coverage by chapter
 
