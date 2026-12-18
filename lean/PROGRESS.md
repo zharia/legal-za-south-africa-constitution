@@ -4,7 +4,7 @@
 **Working branch:** `master`  
 **Tracker owner:** implementation workstream  
 **Last verified source baseline:** commit `e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49`  
-**Latest implementation commits:** `b72cc66` (section 90 succession precedence); `0a39aea` (section 85 exception correction); `35f1e26` (sections 85, 91–93); `cb4d8a8` (sections 97–99 assignment conditions); `31a252f` (sections 84, 86 and 90); `b48c70c` (section 95 oath prerequisite/domain correction); `5d91300` (section 94 continuity and section 95 oath model); `2bba10a` (corrected section 89(2) proof); `4de4986` (initial section 89(2) model); `d043f48`, `eed0ed8`, `9e98d06` (sections 100, 80 and 101).  
+**Latest implementation commits:** `3519531` (sections 106–124 provincial legislative procedure); `b72cc66` (section 90 succession precedence); `0a39aea` (section 85 exception correction); `35f1e26` (sections 85, 91–93); `cb4d8a8` (sections 97–99 assignment conditions); `31a252f` (sections 84, 86 and 90); `b48c70c` (section 95 oath prerequisite/domain correction); `5d91300` (section 94 continuity and section 95 oath model); `2bba10a` (corrected section 89(2) proof); `4de4986` (initial section 89(2) model); `d043f48`, `eed0ed8`, `9e98d06` (sections 100, 80 and 101).  
 **Current status:** active; substantial formal model; not yet a complete semantic formalisation of current constitutional law.
 
 This file is the working progress ledger. It supersedes informal status summaries. Every item is classified as complete, in progress, or externally blocked. A checkbox is not marked complete merely because a heading or data type exists: semantic coverage requires the operative rule, qualifications, exceptions and temporal scope to be represented.
@@ -49,7 +49,12 @@ This file is the working progress ledger. It supersedes informal status summarie
 - [x] Verified section 85 and sections 91–93 changes: Lean CI run `50266842923` passed.
 - [ ] Verify the section 85 exception correction in Lean CI run `50266860445` and the progress documentation run `50266895868`.
 - [x] Tightened section 90's succession model to enforce the constitutional precedence: the Deputy President first, then a presidentially designated Minister, then a Cabinet-designated Minister, and only then the Speaker pending Assembly designation.
-- [ ] Verify the refined section 90 precedence in the Lean CI run triggered by `b72cc66`.
+- [x] Verified the section 90 succession-precedence refinement: Lean CI run `50266950268` passed; both subsequent progress/status documentation runs `50266977914` and `50266984029` passed.
+- [x] Added section 106 eligibility/disqualification and loss-of-membership predicates, including the public-service compatibility and party-membership conditions.
+- [x] Added sections 107–111 oath, election-cycle, dissolution, sitting and presiding-officer conditions.
+- [x] Added sections 112–118 quorum/voting, NCOP delegate participation, legislative oversight/evidence, internal arrangements, privilege and public-access safeguards.
+- [x] Added sections 119–124 money-Bill subject limits and introduction, Premier assent/reconsideration, Constitutional Court challenge thresholds/interim relief/costs, publication and custody.
+- [ ] Verify provincial legislature additions in Lean CI run triggered by `3519531`.
 
 
 - [x] Created and pinned the Lean 4 / Lake project and CI build.
@@ -75,7 +80,7 @@ This file is the working progress ledger. It supersedes informal status summarie
 
 ### 2.1 Clause-level constitutional semantics
 
-**Current implementation notes:** Chapter 3 models section 41(3)'s court-access gate and section 41(4)'s discretionary remittal permission. Chapter 4 has targeted refinements to sections 77–79 and section 80. Chapter 5 now models section 85's allocation of executive authority, section 91's Cabinet appointment/dismissal constraints and section 92–93 accountability/Deputy Minister conditions, alongside section 84's enumerated presidential functions, section 86's vacancy-only 30-day deadline, section 90's acting-presidential succession/oath rules, section 89(2)'s removal consequences, sections 94–95 continuity/oath rules, sections 97–99 transfer, temporary assignment and inter-sphere assignment conditions, section 100 intervention grounds to their respective predicates and captures its NCOP notice/approval safeguards; section 101 includes conditional tabling and approval rules. These targeted refinements do not constitute exhaustive clause audits of those chapters.
+**Current implementation notes:** Chapter 3 models section 41(3)'s court-access gate and section 41(4)'s discretionary remittal permission. Chapter 4 has targeted refinements to sections 77–79 and section 80. Chapter 6 now has additional clause-level models for sections 106–124 covering membership, election cycle, dissolution, sittings, voting, privilege, public participation, money Bills, assent, constitutional challenges and Act custody. Chapter 5 now models section 85's allocation of executive authority, section 91's Cabinet appointment/dismissal constraints and section 92–93 accountability/Deputy Minister conditions, alongside section 84's enumerated presidential functions, section 86's vacancy-only 30-day deadline, section 90's acting-presidential succession/oath rules, section 89(2)'s removal consequences, sections 94–95 continuity/oath rules, sections 97–99 transfer, temporary assignment and inter-sphere assignment conditions, section 100 intervention grounds to their respective predicates and captures its NCOP notice/approval safeguards; section 101 includes conditional tabling and approval rules. These targeted refinements do not constitute exhaustive clause audits of those chapters.
 
 - [x] Create a section-level source-to-module index for sections 1–243.
 - [ ] Complete the clause-by-clause matrix beneath each section: every subsection and paragraph needs a source citation, amendment status, model location and coverage classification. The section index has detected six omitted/defective heading labels and records them explicitly.
