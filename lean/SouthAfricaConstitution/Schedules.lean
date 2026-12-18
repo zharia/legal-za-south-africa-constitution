@@ -1388,6 +1388,32 @@ theorem unityGovernmentPortfolioFractionalQuotaExample :
     unityGovernmentPartyPortfolioQuotient 29 1428 = 2 ∧
     unityGovernmentPartyPortfolioSurplusHundredths 29 1428 = 44 := by decide
 
+/-- Annexures B/C allocate any unfilled portfolio to a party with
+the highest remaining surplus. A tie is intentionally left open because
+the text supplies no further tie-break rule. Surpluses use hundredths of a
+seat, matching the two-decimal quota arithmetic above. -/
+structure UnityGovernmentPortfolioSurplusAward where
+  partySurplusHundredths : Nat
+  competingSurplusesHundredths : List Nat
+  portfoliosRemaining : Nat
+  awardMade : Prop
+
+def UnityGovernmentPortfolioSurplusAward.valid
+    (a : UnityGovernmentPortfolioSurplusAward) : Prop :=
+  a.awardMade →
+    a.portfoliosRemaining > 0 ∧
+    (∀ competingSurplus ∈ a.competingSurplusesHundredths,
+      competingSurplus ≤ a.partySurplusHundredths)
+
+theorem unityGovernmentPortfolioAwardRequiresHighestSurplus
+    (a : UnityGovernmentPortfolioSurplusAward)
+    (h : a.valid)
+    (hAward : a.awardMade) :
+    a.portfoliosRemaining > 0 ∧
+      (∀ competingSurplus ∈ a.competingSurplusesHundredths,
+        competingSurplus ≤ a.partySurplusHundredths) :=
+  h hAward
+
 /-- Annexure B's Government of National Unity readings temporarily changed
 presidential consultation, Executive Deputy President, Cabinet allocation
 and removal provisions until 30 April 1999. -/
