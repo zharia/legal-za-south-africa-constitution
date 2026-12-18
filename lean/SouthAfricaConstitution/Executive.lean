@@ -301,4 +301,32 @@ theorem section89_2_disqualification_for_misconduct
   · rw [hg] at hcon
     exact hcon
 
+
+/-- Section 94: the outgoing Cabinet and Deputy Ministers remain competent
+after an Assembly election until the newly elected President assumes office. -/
+structure ExecutiveContinuityAfterElection where
+  nationalAssemblyElectionHeld : Prop
+  cabinetRemainsCompetent : Prop
+  deputyPresidentRemainsCompetent : Prop
+  ministersRemainCompetent : Prop
+  deputyMinistersRemainCompetent : Prop
+  newlyElectedPresidentHasAssumedOffice : Prop
+
+def ExecutiveContinuityAfterElection.valid
+    (c : ExecutiveContinuityAfterElection) : Prop :=
+  c.nationalAssemblyElectionHeld →
+    (¬ c.newlyElectedPresidentHasAssumedOffice →
+      c.cabinetRemainsCompetent ∧ c.deputyPresidentRemainsCompetent ∧
+      c.ministersRemainCompetent ∧ c.deputyMinistersRemainCompetent)
+
+/-- Section 95: Deputy President, Ministers and Deputy Ministers must take
+the prescribed oath or affirmation before beginning their functions. -/
+structure ExecutiveMemberOath where
+  office : ActingPresidentSource
+  beginsFunctions : Prop
+  prescribedOathTaken : Prop
+
+def ExecutiveMemberOath.valid (o : ExecutiveMemberOath) : Prop :=
+  o.beginsFunctions → o.prescribedOathTaken
+
 end SouthAfricaConstitution.Executive
