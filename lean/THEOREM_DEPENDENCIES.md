@@ -382,3 +382,29 @@ application of section 7(2), not a universal institutional template. The
 State retains a choice among reasonable forms; adequacy and independence
 remain evaluative legal questions. The full majority/minority reasoning and
 later treatment are not claimed to be exhaustively modelled.
+
+
+## Helen Suzman Foundation v President (2014) ZACC 32
+
+The main judgment is modelled separately from the earlier *Glenister* majority
+holding. It held that the DPCI need not be absolutely independent; the
+constitutional standard is adequate structural and operational independence.
+The fact that the DPCI is located within SAPS, or is subject to ministerial
+oversight, is not by itself disqualifying. The statutory autonomy-protecting
+features remain decisive.
+
+`HSFInstitutionalIndependenceAssessment.majorityAdequate` records the
+adequacy criterion separately from absolute independence, location and
+ministerial oversight. Its existential theorems establish that the model
+does not treat absolute independence, SAPS location or ministerial oversight
+as automatic prerequisites or bars:
+
+- `hsf_adequate_independence_does_not_require_absolute`
+- `hsf_saps_location_not_per_se_disqualifying`
+- `hsf_ministerial_oversight_not_per_se_disqualifying`
+
+These are abstract non-disqualification propositions, not a finding that
+the actual DPCI satisfies the standard. Cameron J's separate concurrence
+disagreed with the main judgment on the National Head's appointment; that
+reasoning is expressly recorded as separate and is not attributed to the
+majority.
