@@ -74,6 +74,76 @@ theorem section7_protect_promote_fulfil_are_positive :
     StateDuty.polarity .fulfil = .positive := by
   exact ⟨rfl, rfl, rfl⟩
 
+
+/-! ## Section 7(2): duty-specific discharge criteria -/
+
+/--
+The four section 7(2) duties require distinct inquiries. These fields are
+deliberately propositions rather than pre-filled conclusions: an assessment
+must establish the relevant proposition from the right's content, applicable
+law, context and evidence. The record does not presume that all four duties
+are engaged for every right.
+-/
+structure Section7DutyContent where
+  noUnjustifiedStateInterference : Prop
+  reasonableProtectionAgainstPrivateInterference : Prop
+  rightsAwarenessAndEducationMeasures : Prop
+  positiveMeasuresToRealiseTheRight : Prop
+
+/-- The duty-specific criterion that must be addressed for a given duty. -/
+def Section7DutyContent.dischargeCriterion
+    (c : Section7DutyContent) : StateDuty → Prop
+  | .respect => c.noUnjustifiedStateInterference
+  | .protect => c.reasonableProtectionAgainstPrivateInterference
+  | .promote => c.rightsAwarenessAndEducationMeasures
+  | .fulfil => c.positiveMeasuresToRealiseTheRight
+
+theorem section7_respect_requires_noninterference_record
+    (c : Section7DutyContent) :
+    c.dischargeCriterion .respect =
+      c.noUnjustifiedStateInterference := by rfl
+
+theorem section7_protect_requires_protective_measures_record
+    (c : Section7DutyContent) :
+    c.dischargeCriterion .protect =
+      c.reasonableProtectionAgainstPrivateInterference := by rfl
+
+theorem section7_promote_requires_awareness_measures_record
+    (c : Section7DutyContent) :
+    c.dischargeCriterion .promote =
+      c.rightsAwarenessAndEducationMeasures := by rfl
+
+theorem section7_fulfil_requires_positive_measures_record
+    (c : Section7DutyContent) :
+    c.dischargeCriterion .fulfil =
+      c.positiveMeasuresToRealiseTheRight := by rfl
+
+/-- A discharge record for an applicable right/duty pair must establish
+the criterion corresponding to that duty. It cannot use evidence of one
+kind of state action as a proxy for a different section 7(2) duty. -/
+structure Section7DutyDischargeRecord where
+  right : Right
+  duty : StateDuty
+  content : Section7DutyContent
+  dutyApplicable : Prop
+  criterionEstablished : Prop
+
+def Section7DutyDischargeRecord.valid
+    (r : Section7DutyDischargeRecord) : Prop :=
+  r.dutyApplicable →
+    (r.criterionEstablished =
+      r.content.dischargeCriterion r.duty)
+
+/-- Where a duty is applicable, the recorded criterion must be the
+criterion corresponding to that particular section 7(2) duty. -/
+theorem section7_applicable_duty_uses_its_own_criterion
+    (r : Section7DutyDischargeRecord)
+    (hValid : r.valid)
+    (hApplicable : r.dutyApplicable) :
+    r.criterionEstablished =
+      r.content.dischargeCriterion r.duty :=
+  hValid hApplicable
+
 /-- Public and private duty-bearing actors recognised by section 8. -/
 inductive DutyBearer where
   | state
