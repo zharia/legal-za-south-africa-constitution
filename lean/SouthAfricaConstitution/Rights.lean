@@ -689,6 +689,13 @@ def EqualityAdvancementMeasure.authorised
   m.designedToProtectOrAdvanceDisadvantagedPersons ∧
   m.disadvantageArisesFromUnfairDiscrimination
 
+/-- Section 9(3) gives examples of prohibited grounds; "including" makes
+the list non-exhaustive. -/
+inductive DiscriminationGround where
+  | listed (ground : EqualityGround)
+  | otherGround (description : String)
+  deriving DecidableEq, Repr
+
 /-- Direct and indirect unfair discrimination are both within sections 9(3)
 and 9(4); the actor determines which subsection supplies the prohibition. -/
 inductive DiscriminationActor where
@@ -704,7 +711,7 @@ inductive DiscriminationMode where
 structure DiscriminationClaim where
   actor : DiscriminationActor
   mode : DiscriminationMode
-  ground : EqualityGround
+  ground : DiscriminationGround
   unfair : Prop
 
 def DiscriminationClaim.prohibited (d : DiscriminationClaim) : Prop :=
