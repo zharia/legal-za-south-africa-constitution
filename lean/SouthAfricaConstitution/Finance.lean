@@ -268,20 +268,65 @@ def MunicipalFiscalPower.valid (m : MunicipalFiscalPower) : Prop :=
   m.doesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility ∧
   m.FFCAndOrganisedLocalGovernmentConsultedWhereRequired
 
-structure ProvincialOrMunicipalLoan where
+/-- Section 230: a province may raise capital or current-expenditure
+loans under national legislation. Current-expenditure loans are restricted to
+fiscal-year bridging, and the enabling national legislation follows
+consideration of Financial and Fiscal Commission recommendations. -/
+structure ProvincialLoan where
   loanForCapitalOrCurrentExpenditure : Prop
   isCurrentExpenditureLoan : Prop
   currentExpenditureLoanOnlyForFiscalYearBridging : Prop
   compliesWithNationalLegislation : Prop
   FFCRecommendationsConsideredBeforeEnablingLegislation : Prop
 
-def ProvincialOrMunicipalLoan.valid
-    (l : ProvincialOrMunicipalLoan) : Prop :=
+def ProvincialLoan.valid (l : ProvincialLoan) : Prop :=
   l.loanForCapitalOrCurrentExpenditure ∧
   (l.isCurrentExpenditureLoan →
     l.currentExpenditureLoanOnlyForFiscalYearBridging) ∧
   l.compliesWithNationalLegislation ∧
   l.FFCRecommendationsConsideredBeforeEnablingLegislation
+
+/-- Section 230A: a Municipal Council may raise capital or current-expenditure
+loans under national legislation. It may bind itself and a future Council only
+in the exercise of legislative and executive authority to secure loans or
+investments for the municipality. The enabling national legislation may be
+enacted only after Financial and Fiscal Commission recommendations have been
+considered. -/
+structure MunicipalLoan where
+  loanForCapitalOrCurrentExpenditure : Prop
+  isCurrentExpenditureLoan : Prop
+  currentExpenditureLoanOnlyForFiscalYearBridging : Prop
+  compliesWithNationalLegislation : Prop
+  mayBindItselfAndFutureCouncilToSecureLoansOrInvestments : Prop
+  futureCouncilCommitmentLimitedToSecuringMunicipalLoansOrInvestments : Prop
+  FFCRecommendationsConsideredBeforeEnablingLegislation : Prop
+
+def MunicipalLoan.valid (l : MunicipalLoan) : Prop :=
+  l.loanForCapitalOrCurrentExpenditure ∧
+  (l.isCurrentExpenditureLoan →
+    l.currentExpenditureLoanOnlyForFiscalYearBridging) ∧
+  l.compliesWithNationalLegislation ∧
+  (l.mayBindItselfAndFutureCouncilToSecureLoansOrInvestments →
+    l.futureCouncilCommitmentLimitedToSecuringMunicipalLoansOrInvestments) ∧
+  l.FFCRecommendationsConsideredBeforeEnablingLegislation
+
+theorem provincial_current_expenditure_loan_is_bridging_only
+    (l : ProvincialLoan) (h : l.valid)
+    (hCurrent : l.isCurrentExpenditureLoan) :
+    l.currentExpenditureLoanOnlyForFiscalYearBridging :=
+  h.2.1 hCurrent
+
+theorem municipal_current_expenditure_loan_is_bridging_only
+    (l : MunicipalLoan) (h : l.valid)
+    (hCurrent : l.isCurrentExpenditureLoan) :
+    l.currentExpenditureLoanOnlyForFiscalYearBridging :=
+  h.2.1 hCurrent
+
+theorem municipal_future_council_commitment_is_limited_to_loan_security
+    (l : MunicipalLoan) (h : l.valid)
+    (hBinds : l.mayBindItselfAndFutureCouncilToSecureLoansOrInvestments) :
+    l.futureCouncilCommitmentLimitedToSecuringMunicipalLoansOrInvestments :=
+  h.2.2.2.1 hBinds
 
 
 /-! ## Detailed revenue-fund, budget, treasury and fiscal safeguards -/
