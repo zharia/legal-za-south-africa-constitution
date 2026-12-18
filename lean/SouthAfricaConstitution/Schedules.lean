@@ -1207,6 +1207,18 @@ def Schedule6AnnexureAQuota.valid
     schedule6AmendedVoteQuota q.totalVotes q.partyVotes
       q.assemblySeats q.partySeatsAllocated
 
+theorem schedule6_regional_vote_quota_uses_reserved_seats_plus_one :
+    schedule6RegionalVoteQuota 1000 9 = 101 := by decide
+
+theorem schedule6_national_vote_quota_uses_assembly_seats_plus_one :
+    schedule6NationalVoteQuota 4000 400 = 10 := by decide
+
+theorem schedule6_amended_national_quota_adds_one_after_division :
+    schedule6AmendedVoteQuota 4000 1000 400 100 = 10 := by decide
+
+theorem schedule6_amended_regional_quota_adds_one_after_division :
+    schedule6AmendedRegionalVoteQuota 1000 200 9 2 = 101 := by decide
+
 /-- Annexures B and C portfolio allocation: the quota is the number of
 seats held by participating parties divided by the number of portfolios plus
 one; each party's base allocation and residual are quotient and remainder. -/
