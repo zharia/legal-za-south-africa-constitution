@@ -135,12 +135,6 @@ structure HorizontalApplication where
   natureOfDutyConsidered : Prop
   applicable : Prop
 
-/--
-The model does not infer horizontal application merely from the existence of
-a right. It records the contextual considerations and the applicability
-conclusion independently; section 8(2) does not make those considerations
-automatic sufficient conditions for applicability.
--/
 /-- Section 36(1)'s enumerated considerations. -/
 inductive LimitationFactor where
   | natureOfRight
