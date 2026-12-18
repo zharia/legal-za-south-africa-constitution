@@ -75,6 +75,8 @@ CHAIN_ANCHORS = {
         "grootboom_housing_programme_covers_all_time_horizons",
         "tac_mother_to_child_programme_must_allow_medically_indicated_treatment",
         "tac_programme_includes_counselling_testing_and_training",
+        "expropriationConsidersEveryRelevantListedCompensationCircumstance",
+        "section25DoesNotRequireEveryListedFactorInEveryCase",
         "section30_language_claim_does_not_require_cultural_participation",
         "section30_cultural_claim_does_not_require_language_use",
     ],
