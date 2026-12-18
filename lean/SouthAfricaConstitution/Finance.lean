@@ -397,6 +397,8 @@ structure FinancialAndFiscalCommissionComposition where
   otherAppointments : Nat
   allAppointedByPresident : Prop
   listsCompiledUnderNationalLaw : Prop
+  premiersConsultedOnTheirThreeNominees : Prop
+  organisedLocalGovernmentConsultedOnItsTwoNominees : Prop
   appropriateExpertise : Prop
   termsEstablishedByNationalLegislation : Prop
   presidentMayRemoveForMisconductIncapacityOrIncompetence : Prop
@@ -412,6 +414,8 @@ def FinancialAndFiscalCommissionComposition.valid
     f.organisedLocalGovernmentConsultationAppointments +
     f.otherAppointments = 9 ∧
   f.allAppointedByPresident ∧ f.listsCompiledUnderNationalLaw ∧
+  f.premiersConsultedOnTheirThreeNominees ∧
+  f.organisedLocalGovernmentConsultedOnItsTwoNominees ∧
   f.appropriateExpertise ∧ f.termsEstablishedByNationalLegislation
 
 /-- Section 222: regular FFC reports to Parliament and provincial
@@ -498,6 +502,7 @@ borrowing is confined to fiscal-year bridging; municipalities may bind
 future Councils to secure loans/investments. -/
 structure ProvincialLoanFramework where
   loanForCapitalOrCurrentExpenditure : Prop
+  currentExpenditureLoan : Prop
   currentLoanOnlyForFiscalYearBridging : Prop
   nationalLegislationRegulatesLoans : Prop
   FFCRecommendationsConsideredBeforeEnablingLegislation : Prop
@@ -505,12 +510,14 @@ structure ProvincialLoanFramework where
 def ProvincialLoanFramework.valid
     (l : ProvincialLoanFramework) : Prop :=
   l.loanForCapitalOrCurrentExpenditure ∧
-  l.currentLoanOnlyForFiscalYearBridging ∧
+  (l.currentExpenditureLoan →
+    l.currentLoanOnlyForFiscalYearBridging) ∧
   l.nationalLegislationRegulatesLoans ∧
   l.FFCRecommendationsConsideredBeforeEnablingLegislation
 
 structure MunicipalLoanFramework where
   loanForCapitalOrCurrentExpenditure : Prop
+  currentExpenditureLoan : Prop
   currentLoanOnlyForFiscalYearBridging : Prop
   mayBindFutureCouncilToSecureLoansOrInvestments : Prop
   nationalLegislationRegulatesLoans : Prop
@@ -519,7 +526,8 @@ structure MunicipalLoanFramework where
 def MunicipalLoanFramework.valid
     (l : MunicipalLoanFramework) : Prop :=
   l.loanForCapitalOrCurrentExpenditure ∧
-  l.currentLoanOnlyForFiscalYearBridging ∧
+  (l.currentExpenditureLoan →
+    l.currentLoanOnlyForFiscalYearBridging) ∧
   l.mayBindFutureCouncilToSecureLoansOrInvestments ∧
   l.nationalLegislationRegulatesLoans ∧
   l.FFCRecommendationsConsideredBeforeEnablingLegislation
