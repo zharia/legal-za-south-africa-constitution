@@ -20,6 +20,7 @@ CHAPTER7_AUDIT = Path("CHAPTER7_CLAUSE_AUDIT.tsv")
 CHAPTER8_AUDIT = Path("CHAPTER8_CLAUSE_AUDIT.tsv")
 CHAPTER9_AUDIT = Path("CHAPTER9_CLAUSE_AUDIT.tsv")
 CHAPTER10_AUDIT = Path("CHAPTER10_CLAUSE_AUDIT.tsv")
+CHAPTER11_AUDIT = Path("CHAPTER11_CLAUSE_AUDIT.tsv")
 CHAPTER12_AUDIT = Path("CHAPTER12_CLAUSE_AUDIT.tsv")
 CHAPTER14_AUDIT = Path("CHAPTER14_CLAUSE_AUDIT.tsv")
 REQUIRED_COLUMNS = {
@@ -116,15 +117,15 @@ def main() -> None:
             fail(f"unknown section source-mapping status for section {number}")
 
     audit_rows = []
-    for audit_path in (CHAPTER1_AUDIT, CHAPTER2_AUDIT, CHAPTER3_AUDIT, CHAPTER4_AUDIT, CHAPTER5_AUDIT, CHAPTER6_AUDIT, CHAPTER7_AUDIT, CHAPTER8_AUDIT, CHAPTER9_AUDIT, CHAPTER10_AUDIT, CHAPTER12_AUDIT, CHAPTER14_AUDIT):
+    for audit_path in (CHAPTER1_AUDIT, CHAPTER2_AUDIT, CHAPTER3_AUDIT, CHAPTER4_AUDIT, CHAPTER5_AUDIT, CHAPTER6_AUDIT, CHAPTER7_AUDIT, CHAPTER8_AUDIT, CHAPTER9_AUDIT, CHAPTER10_AUDIT, CHAPTER11_AUDIT, CHAPTER12_AUDIT, CHAPTER14_AUDIT):
         with audit_path.open(encoding="utf-8", newline="") as handle:
             audit_rows.extend(csv.DictReader(handle, delimiter="\t"))
     audit_by_span = {
         (int(row["section"]), row["source_file"], row["source_line_start"], row["source_line_end"]): row
         for row in audit_rows
     }
-    if len(audit_rows) != 1395 or len(audit_by_span) != 1395:
-        fail("Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 7, Chapter 8, Chapter 9, Chapter 10, Chapter 12 and Chapter 14 audits must contain 1395 unique numbered-clause source spans")
+    if len(audit_rows) != 1467 or len(audit_by_span) != 1467:
+        fail("Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 7, Chapter 8, Chapter 9, Chapter 10, Chapter 12 and Chapter 14 audits must contain 1467 unique numbered-clause source spans")
 
     matched_audit: set[tuple[int, str, str, str]] = set()
     for row in clauses:
@@ -157,7 +158,7 @@ def main() -> None:
     print(
         f"Validated {len(sections)} section records and {len(clauses)} clause/text records; "
         f"{defective_headings} source-heading defects remain explicit. "
-        "Chapter 1: 24 partial; Chapter 2: 239 partial; Chapter 3: 22 partial; Chapter 4: 320 partial; Chapter 5: 97 partial; Chapter 6: 288 partial; Chapter 7: 103 partial; Chapter 8: 124 partial; Chapter 9: 84 partial; Chapter 10: 63 partial; Chapter 12: 7 partial; Chapter 14: 24 modelled; unassessed: 305."
+        "Chapter 1: 24 partial; Chapter 2: 239 partial; Chapter 3: 22 partial; Chapter 4: 320 partial; Chapter 5: 97 partial; Chapter 6: 288 partial; Chapter 7: 103 partial; Chapter 8: 124 partial; Chapter 9: 84 partial; Chapter 10: 63 partial; Chapter 11: 72 partial; Chapter 12: 7 partial; Chapter 14: 24 modelled; unassessed: 233."
     )
 
 
