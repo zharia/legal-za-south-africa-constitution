@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "CHAPTER9_CLAUSE_AUDIT.tsv"
 COVERAGE = ROOT / "CLAUSE_COVERAGE.tsv"
-SOURCE = ROOT.parent / "en" / "08.md"
+SOURCE = ROOT.parent / "en" / "09.md"
 LEAN = ROOT / "SouthAfricaConstitution" / "Chapter9.lean"
 FIELDS = {
     "section", "clause_path", "source_file", "source_line_start",
