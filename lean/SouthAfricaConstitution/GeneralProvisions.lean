@@ -191,6 +191,11 @@ def ExecutiveAgencyOrDelegation.authorised
     a.delegationConsistentWithEnablingLegislation) ∨
    a.exerciseOnBehalfOfAnotherExecutiveOrgan)
 
+theorem section238_authorised_route_requires_executive_organ_in_a_sphere
+    (a : ExecutiveAgencyOrDelegation)
+    (h : a.authorised) :
+    a.executiveOrganOfStateInAnySphere := h.1
+
 /-- Section 239's organ-of-state definition excludes courts and judicial
 officers from the residual public-power limb. -/
 structure OrganOfStateClassification where
