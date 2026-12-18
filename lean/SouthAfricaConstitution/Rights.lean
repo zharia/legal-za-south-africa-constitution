@@ -228,6 +228,68 @@ theorem initial_emergency_cap_is_21_days :
 theorem emergency_extension_cap_is_three_months :
     maximumEmergencyExtensionMonths = 3 := by rfl
 
+/-- Equality grounds expressly enumerated in section 9(3). -/
+inductive EqualityGround where
+  | race
+  | gender
+  | sex
+  | pregnancy
+  | maritalStatus
+  | ethnicOrSocialOrigin
+  | colour
+  | sexualOrientation
+  | age
+  | disability
+  | religion
+  | conscience
+  | belief
+  | culture
+  | language
+  | birth
+  deriving DecidableEq, Repr
+
+def section9Grounds : List EqualityGround :=
+  [ .race, .gender, .sex, .pregnancy, .maritalStatus, .ethnicOrSocialOrigin
+  , .colour, .sexualOrientation, .age, .disability, .religion, .conscience
+  , .belief, .culture, .language, .birth
+  ]
+
+theorem section9_has_sixteen_listed_grounds :
+    section9Grounds.length = 16 := by rfl
+
+/-- Section 12(1): principal protections of freedom and security of the person. -/
+inductive PersonalSecurityProtection where
+  | freedomFromViolenceFromPublicOrPrivateSources
+  | noArbitraryDeprivationOfFreedom
+  | noDetentionWithoutTrial
+  | freedomFromTorture
+  | freedomFromCruelInhumanOrDegradingTreatment
+  deriving DecidableEq, Repr
+
+def section12Protections : List PersonalSecurityProtection :=
+  [ .freedomFromViolenceFromPublicOrPrivateSources
+  , .noArbitraryDeprivationOfFreedom, .noDetentionWithoutTrial
+  , .freedomFromTorture, .freedomFromCruelInhumanOrDegradingTreatment
+  ]
+
+theorem section12_has_five_principal_protections :
+    section12Protections.length = 5 := by rfl
+
+/-- Section 29 distinguishes basic education from further education. -/
+inductive EducationGuarantee where
+  | basicEducationEveryone
+  | furtherEducationProgressivelyAccessible
+  | languageOfChoiceWhereReasonablyPracticable
+  | independentEducationalInstitutionsSubjectToConditions
+  deriving DecidableEq, Repr
+
+/-- The two section 29(1) guarantees are not collapsed into one. -/
+def section29CoreGuarantees : List EducationGuarantee :=
+  [ .basicEducationEveryone, .furtherEducationProgressivelyAccessible ]
+
+theorem section29_has_two_core_guarantees :
+    section29CoreGuarantees.length = 2 := by rfl
+
 /-- The section 37 non-derogable table identifies protected portions. -/
 inductive NonDerogableProvision where
   | section9ListedGrounds
