@@ -211,4 +211,237 @@ def NationalDirectorProsecutionPowers.valid
   p.policyDeterminedWithJusticeMinisterConcurrence ∧
   p.directorsConsultedOnPolicy ∧ p.policyDirectivesIssued
 
+
+/-! ## Judicial process, appointments, discipline and prosecuting authority
+(sections 171–180) -/
+
+/-- Section 171: court procedures and rules are governed by national
+legislation. -/
+structure CourtProcedureFramework where
+  allCourtsFunctionUnderNationalLegislation : Prop
+  rulesAndProceduresProvidedByNationalLegislation : Prop
+
+def CourtProcedureFramework.valid
+    (p : CourtProcedureFramework) : Prop :=
+  p.allCourtsFunctionUnderNationalLegislation ∧
+  p.rulesAndProceduresProvidedByNationalLegislation
+
+/-- Section 172(2): lower superior courts may grant temporary relief or
+adjourn while Constitutional Court confirmation is pending; national law
+must provide the referral route. -/
+structure ConstitutionalInvalidityReferral where
+  orderByHighCourtOrSupremeCourtOfAppealOrSimilarStatus : Prop
+  orderOfConstitutionalInvalidity : Prop
+  temporaryInterdictOrReliefGranted : Prop
+  proceedingsAdjournedPendingConfirmation : Prop
+  nationalLawProvidesReferralToConstitutionalCourt : Prop
+  sufficientInterestedPersonOrOrganAppliesDirectly : Prop
+  directApplicationSeeksConfirmationOrVariation : Prop
+
+def ConstitutionalInvalidityReferral.valid
+    (r : ConstitutionalInvalidityReferral) : Prop :=
+  (r.orderByHighCourtOrSupremeCourtOfAppealOrSimilarStatus ∧
+    r.orderOfConstitutionalInvalidity →
+    r.nationalLawProvidesReferralToConstitutionalCourt) ∧
+  (r.temporaryInterdictOrReliefGranted →
+    r.orderOfConstitutionalInvalidity) ∧
+  (r.proceedingsAdjournedPendingConfirmation →
+    r.orderOfConstitutionalInvalidity) ∧
+  (r.sufficientInterestedPersonOrOrganAppliesDirectly →
+    r.directApplicationSeeksConfirmationOrVariation)
+
+/-- Section 173: the Constitutional Court, SCA and High Court retain
+inherent process-regulation and common-law development powers, guided by
+the interests of justice. -/
+structure InherentJudicialPower where
+  courtIsConstitutionalCourtSCAOrHighCourt : Prop
+  protectsAndRegulatesOwnProcess : Prop
+  developsCommonLaw : Prop
+  takesInterestsOfJusticeIntoAccount : Prop
+
+def InherentJudicialPower.valid (p : InherentJudicialPower) : Prop :=
+  p.courtIsConstitutionalCourtSCAOrHighCourt ∧
+  p.protectsAndRegulatesOwnProcess ∧ p.developsCommonLaw ∧
+  p.takesInterestsOfJusticeIntoAccount
+
+/-- Section 174: appointment routes for the senior judiciary, other
+Constitutional Court judges, other judges and judicial officers. -/
+inductive JudicialAppointmentRoute where
+  | chiefJusticeOrDeputyChiefJustice
+  | supremeCourtOfAppealPresidentOrDeputyPresident
+  | otherConstitutionalCourtJudge
+  | judgeOfAnotherCourt
+  | otherJudicialOfficer
+  deriving DecidableEq, Repr
+
+structure DetailedJudicialAppointment where
+  route : JudicialAppointmentRoute
+  appropriatelyQualifiedAndFitAndProper : Prop
+  constitutionalCourtAppointeeIsSouthAfricanCitizen : Prop
+  broadRacialAndGenderCompositionConsidered : Prop
+  presidentAppoints : Prop
+  consultsJSC : Prop
+  consultsNationalAssemblyPartyLeaders : Prop
+  consultsChiefJustice : Prop
+  JSCPreparesListWithThreeMoreNamesThanVacancies : Prop
+  presidentGivesReasonsForUnacceptableNominees : Prop
+  JSCProvidesSupplementaryNominees : Prop
+  remainingAppointmentsFromSupplementedList : Prop
+  atLeastFourConstitutionalCourtJudgesWereJudgesAtAppointment : Prop
+  appointmentOnJSCAdvice : Prop
+  otherOfficerAppointmentGovernedByNationalAct : Prop
+  officerDecisionsWithoutFavourOrPrejudice : Prop
+  oathTakenUnderSchedule2BeforeFunctions : Prop
+
+def DetailedJudicialAppointment.valid
+    (a : DetailedJudicialAppointment) : Prop :=
+  a.appropriatelyQualifiedAndFitAndProper ∧
+  (a.route = .otherConstitutionalCourtJudge →
+    a.constitutionalCourtAppointeeIsSouthAfricanCitizen) ∧
+  a.broadRacialAndGenderCompositionConsidered ∧
+  (a.route = .chiefJusticeOrDeputyChiefJustice →
+    a.presidentAppoints ∧ a.consultsJSC ∧
+      a.consultsNationalAssemblyPartyLeaders) ∧
+  (a.route = .supremeCourtOfAppealPresidentOrDeputyPresident →
+    a.presidentAppoints ∧ a.consultsJSC) ∧
+  (a.route = .otherConstitutionalCourtJudge →
+    a.presidentAppoints ∧ a.consultsChiefJustice ∧
+      a.consultsNationalAssemblyPartyLeaders ∧
+      a.JSCPreparesListWithThreeMoreNamesThanVacancies ∧
+      a.presidentGivesReasonsForUnacceptableNominees ∧
+      a.JSCProvidesSupplementaryNominees ∧
+      a.remainingAppointmentsFromSupplementedList ∧
+      a.atLeastFourConstitutionalCourtJudgesWereJudgesAtAppointment) ∧
+  (a.route = .judgeOfAnotherCourt →
+    a.presidentAppoints ∧ a.appointmentOnJSCAdvice) ∧
+  (a.route = .otherJudicialOfficer →
+    a.otherOfficerAppointmentGovernedByNationalAct ∧
+      a.officerDecisionsWithoutFavourOrPrejudice) ∧
+  a.oathTakenUnderSchedule2BeforeFunctions
+
+/-- Section 175: acting Constitutional Court appointments and acting
+appointments to other courts have distinct recommendation/consultation
+routes and eligibility limits. -/
+structure ActingJudicialAppointment where
+  appointmentToActingDeputyChiefJusticeOrConstitutionalCourt : Prop
+  vacancyOrAbsenceInOffice : Prop
+  recommendedByJusticeCabinetMember : Prop
+  chiefJusticeConcurs : Prop
+  actingDeputyChiefJusticeChosenFromSection174_4Judges : Prop
+  appointmentToOtherCourt : Prop
+  appointedByJusticeCabinetMember : Prop
+  seniorJudgeConsulted : Prop
+
+def ActingJudicialAppointment.valid
+    (a : ActingJudicialAppointment) : Prop :=
+  (a.appointmentToActingDeputyChiefJusticeOrConstitutionalCourt →
+    a.vacancyOrAbsenceInOffice ∧
+    a.recommendedByJusticeCabinetMember ∧ a.chiefJusticeConcurs) ∧
+  (a.actingDeputyChiefJusticeChosenFromSection174_4Judges →
+    a.appointmentToActingDeputyChiefJusticeOrConstitutionalCourt) ∧
+  (a.appointmentToOtherCourt →
+    a.appointedByJusticeCabinetMember ∧ a.seniorJudgeConsulted)
+
+/-- Section 176: other judges remain in office until statutory discharge
+from active service; judicial remuneration is constitutionally protected. -/
+structure JudicialTenureAndRemuneration where
+  constitutionalCourtYearsInOffice : Nat
+  constitutionalCourtAgeAtEnd : Nat
+  constitutionalCourtTermNonRenewable : Prop
+  termExtendedByAct : Prop
+  otherJudgeDischargedUnderNationalAct : Prop
+  judicialSalariesAllowancesBenefitsNotReduced : Prop
+
+def JudicialTenureAndRemuneration.valid
+    (t : JudicialTenureAndRemuneration) : Prop :=
+  ((t.constitutionalCourtYearsInOffice ≤ 12 ∧
+    t.constitutionalCourtAgeAtEnd ≤ 70) ∨ t.termExtendedByAct) ∧
+  t.constitutionalCourtTermNonRenewable ∧
+  t.otherJudgeDischargedUnderNationalAct ∧
+  t.judicialSalariesAllowancesBenefitsNotReduced
+
+/-- Section 177: removal requires both a JSC finding on a specified ground
+and a two-thirds National Assembly resolution; suspension is separate. -/
+structure JudicialRemoval where
+  JSCFindsIncapacityGrossIncompetenceOrGrossMisconduct : Prop
+  nationalAssemblyVotesForRemoval : Nat
+  totalNationalAssemblyMembers : Nat
+  removalResolutionAdopted : Prop
+  presidentRemovesJudge : Prop
+  JSCProcedurePending : Prop
+  JSCAdvisesSuspension : Prop
+  presidentSuspendsJudge : Prop
+
+def JudicialRemoval.valid (r : JudicialRemoval) : Prop :=
+  (r.removalResolutionAdopted →
+    r.JSCFindsIncapacityGrossIncompetenceOrGrossMisconduct ∧
+    r.nationalAssemblyVotesForRemoval * 3 ≥
+      r.totalNationalAssemblyMembers * 2 ∧
+    r.presidentRemovesJudge) ∧
+  (r.presidentSuspendsJudge →
+    r.JSCProcedurePending ∧ r.JSCAdvisesSuspension)
+
+/-- Section 178: Judicial Service Commission composition and decision
+rules, including the NCOP provincial support threshold. -/
+structure JudicialServiceCommissionComposition where
+  chiefJusticePresides : Prop
+  supremeCourtOfAppealPresidentIncluded : Prop
+  judgePresidentDesignatedByJudgesPresidents : Prop
+  justiceCabinetMemberOrAlternateIncluded : Prop
+  practisingAdvocatesNominatedAndAppointed : Nat
+  practisingAttorneysNominatedAndAppointed : Nat
+  lawTeacherDesignatedByUniversityTeachers : Prop
+  nationalAssemblyDesignees : Nat
+  oppositionMembersAmongAssemblyDesignees : Nat
+  NCOPPermanentDelegates : Nat
+  provincesSupportingNCOPDesignation : Nat
+  presidentialDesigneesAfterPartyConsultation : Nat
+  divisionJudgePresidentAndProvincialPremierWhenRelevant : Prop
+  commissionDecisionsSupportedByMajority : Prop
+  nonAppointmentBusinessExcludesAssemblyAndNCOPDesignees : Prop
+
+def JudicialServiceCommissionComposition.valid
+    (j : JudicialServiceCommissionComposition) : Prop :=
+  j.chiefJusticePresides ∧ j.supremeCourtOfAppealPresidentIncluded ∧
+  j.judgePresidentDesignatedByJudgesPresidents ∧
+  j.justiceCabinetMemberOrAlternateIncluded ∧
+  j.practisingAdvocatesNominatedAndAppointed = 2 ∧
+  j.practisingAttorneysNominatedAndAppointed = 2 ∧
+  j.lawTeacherDesignatedByUniversityTeachers ∧
+  j.nationalAssemblyDesignees = 6 ∧
+  j.oppositionMembersAmongAssemblyDesignees ≥ 3 ∧
+  j.NCOPPermanentDelegates = 4 ∧
+  j.provincesSupportingNCOPDesignation ≥ 6 ∧
+  j.presidentialDesigneesAfterPartyConsultation = 4 ∧
+  j.divisionJudgePresidentAndProvincialPremierWhenRelevant ∧
+  j.commissionDecisionsSupportedByMajority ∧
+  j.nonAppointmentBusinessExcludesAssemblyAndNCOPDesignees
+
+/-- Section 179(5): the National Director's intervention and review powers
+are discretionary, while prosecution-policy and directive duties are
+mandatory; review requires consultation and representations. -/
+structure NationalDirectorProsecutionPowers where
+  policyDeterminedWithJusticeMinisterConcurrence : Prop
+  directorsConsultedOnPolicy : Prop
+  policyDirectivesIssued : Prop
+  mayInterveneWhenDirectivesNotCompliedWith : Prop
+  mayReviewDecisionAfterConsultationAndRepresentations : Prop
+  relevantDirectorConsultedForReview : Prop
+  accusedAndComplainantAndRelevantPartiesMayMakeRepresentations : Prop
+
+def NationalDirectorProsecutionPowers.valid
+    (p : NationalDirectorProsecutionPowers) : Prop :=
+  p.policyDeterminedWithJusticeMinisterConcurrence ∧
+  p.directorsConsultedOnPolicy ∧ p.policyDirectivesIssued ∧
+  (p.mayReviewDecisionAfterConsultationAndRepresentations →
+    p.relevantDirectorConsultedForReview ∧
+    p.accusedAndComplainantAndRelevantPartiesMayMakeRepresentations)
+
+/-- Section 180: national legislation may address judicial training,
+complaints and participation of non-judicial persons in decisions. -/
+structure OtherAdministrationOfJusticeMatters where
+  mayProvideForJudicialTraining : Prop
+  mayProvideForJudicialComplaintsProcedures : Prop
+  mayProvideForNonJudicialParticipationInCourtDecisions : Prop
+
 end SouthAfricaConstitution.Judiciary
