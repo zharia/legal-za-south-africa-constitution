@@ -268,6 +268,14 @@ def ConstitutionalCommencement.compliant
   c.financialLegislationMayBeEnactedBeforeCommencement ∧
   c.corresponding1993ProvisionsRemainUntilFinancialCommencement
 
+theorem section243_context_exception_suspends_default_commencement_reference
+    (c : ConstitutionalCommencement)
+    (hContext : c.contextIndicatesOtherwise) :
+    (¬ c.contextIndicatesOtherwise →
+      c.provisionReferencesUseThatProvisionCommencementDate) := by
+  intro hNotContext
+  exact False.elim (hContext hNotContext)
+
 /-- Section 234: Parliament may enact Charters of Rights consistent with
 the Constitution to amplify the culture of democracy and human rights. -/
 structure CharterOfRights where
