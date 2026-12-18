@@ -677,8 +677,8 @@ theorem doctors_for_life_ncop_requires_meaningful_opportunity
 /-- The 2026 BHF judgment's information-sufficiency standard for
 legislative participation. The inquiry is subject-matter specific, considers
 the importance and impact of the legislation, does not demand perfect or
-finalised information as an invariant, and remains distinct from substantive
-rationality review. This is a standard for evaluating a process, not a
+finalised information as an invariant, does not require Parliament to adopt
+every submission, and remains distinct from substantive rationality review. This is a standard for evaluating a process, not a
 finding about any particular Bill. -/
 structure ParliamentaryParticipationInformationAssessment where
   informationSufficientForMeaningfulEngagement : Prop
