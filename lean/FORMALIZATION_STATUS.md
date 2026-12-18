@@ -144,3 +144,8 @@ represented by one of these structures.
 
 The supplied `en/02.md` section 36 numbering defect is preserved and recorded; the generated clause register maps the duplicated source label to canonical section 36 without displacing section 26 Housing. See `BUILD_AND_TRUST.md` for the pinned Lean toolchain, dependency-free build, verification guards and trusted computing base; `SECTION7_METHOD.md` and `CASE_LAW_REGISTER.tsv` for the initial section 7(2) doctrinal method and authorities; `COVERAGE_REPORT.md` for the source-index/review-status summary; and `PROGRESS.md` for the authoritative task ledger. The English Markdown source baseline is pinned in `SOURCE_MANIFEST.tsv` and checked in CI; the Lean 4.37.1 toolchain, dependency-free Lake project and trusted computing base are documented in `BUILD_AND_TRUST.md`;
 the source corpus is not silently rewritten.
+
+
+## Verification status
+
+The latest full Lean CI run `50313424688` passed all 37 build targets and all source, clause-index, review-log, amendment, case-law and section 7 matrix guards. Documentation deployment `50313426252` succeeded.
