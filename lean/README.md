@@ -16,7 +16,7 @@ against authoritative law currently in force.
 ## Architecture
 
 - `SouthAfricaConstitution.lean`: shared vocabulary, founding values, sections 2–6 and language-policy structures.
-- `SouthAfricaConstitution/Rights.lean`: Chapter 2 structural model and sections 7–16 detailed provisions.\n- `SouthAfricaConstitution/Rights/Detailed.lean`: clause-level structures for the remaining selected rights in sections 12–35.\n- `SouthAfricaConstitution/Government.lean`: Chapter 3 spheres, co-operation principles and dispute settlement.\n- `SouthAfricaConstitution/Parliament.lean`: Chapter 4 Houses, legislative authority, amendment thresholds and selected Bill procedures.
+- `SouthAfricaConstitution/Rights.lean`: Chapter 2 structural model and sections 7–16 detailed provisions.\n- `SouthAfricaConstitution/Rights/Detailed.lean`: clause-level structures for the remaining selected rights in sections 12–35.\n- `SouthAfricaConstitution/Government.lean`: Chapter 3 spheres, co-operation principles and dispute settlement.\n- `SouthAfricaConstitution/Parliament.lean`: Chapter 4 Houses, legislative authority, amendment thresholds and selected Bill procedures.\n- `SouthAfricaConstitution/Executive.lean`: Chapter 5 presidential office, Cabinet, accountability, intervention and executive procedure.
 - `FORMALIZATION_STATUS.md`: live coverage and audit checklist.
 - `SOURCE_BASELINE.md`: source provenance and discrepancy register.
 - `Sources/`, `Model/`, `Proofs/`: planned modules for provision text, semantics and theorems.
