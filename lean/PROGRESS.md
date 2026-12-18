@@ -20,7 +20,7 @@ This file is the working progress ledger. It supersedes informal status summarie
 - **Workflow maintenance:** commit `32febd9c` pins `actions/checkout` v7.0.1 by immutable SHA. `BUILD_AND_TRUST.md` now lists all fourteen chapter audit validators and the canonical register/report checks.
 - **Amendment audit:** all eighteen enacted amendment instruments now have provision-level Gazette source audits, with amended provisions, commencement and transition findings recorded in `AMENDMENT_REGISTER.md`. The next task is chronological replay of all amendments against the historical source baseline and reconciliation of every affected Lean declaration with the current consolidated text. This is not yet current-law certification.
 - **Website deployment:** runs [50355736947](https://github.com/zharia/south-africa-constitution/actions/runs/50355736947) and [50355793271](https://github.com/zharia/south-africa-constitution/actions/runs/50355793271) both passed pre-check and skipped the deploy job because the reusable deployment workflow permits only branch names `live` or `staging`; the repository's active branch is `master`. This is a workflow policy mismatch, not a build failure. I have not bypassed the production-branch restriction or claimed a new live publication. The last confirmed successful deployment remains run `50352489987`.
-- **Current limitations:** source-span traceability is not complete clause semantics or current-law verification. Binding-precedent integration, substantive section 7(2) assessments, Schedule 1A authoritative geometry, unnumbered-text review, negative consistency tests, theorem-dependency documentation and independent legal review remain open. No external legal review or current-law certification is claimed.
+- **Current limitations:** source-span traceability is not complete clause semantics or current-law verification. Binding-precedent integration, substantive section 7(2) assessments, Schedule 1A authoritative vector geometry, unnumbered-text review, negative consistency tests, theorem-dependency documentation and independent legal review remain open. No external legal review or current-law certification is claimed.
 
 
 ### Amendment instrument audit milestone (18 December 2026)
@@ -58,6 +58,18 @@ This file is the working progress ledger. It supersedes informal status summarie
 - [ ] Replay all eighteen amendments chronologically against the baseline and reconcile every affected Lean declaration with the current consolidated text, including later repeals and substitutions.
 - [ ] Complete authoritative Schedule 1A geometry acquisition and validation; the constitutional map references are not themselves geographic data.
 - [ ] Resolve the Eighteenth Amendment commencement-date discrepancy and obtain independent legal review.
+
+### Schedule 1A map-source inventory and amendment-model correction (18 December 2026)
+
+- [x] Indexed all 52 operative Schedule 1A map references across the nine provinces in `SCHEDULE_1A_MAP_REGISTER.tsv`, preserving the amended references to Notice 1490 of 2008 for Gauteng map 4 and North West map 5.
+- [x] Added `SCHEDULE_1A_MAP_REGISTER.md` documenting the legal source hierarchy, the Twelfth/Thirteenth/Sixteenth Amendment chain, and the distinction between Gazette map sheets and later secondary GIS datasets.
+- [x] Added `check-schedule1a-map-register.py` and integrated it into Lean CI. It validates all nine province groupings, 52 map references, source metadata and the two amended map references. It deliberately does not certify vector geometry.
+- [ ] Obtain the official raster sheets at adequate resolution, georeference/digitise their boundary linework, validate topology and compare polygons against the authoritative Gazette maps. Do not substitute modern municipal boundaries for the constitutional source.
+- [x] Corrected the section 169(2) model: each High Court Division has one or more seats, not one or two.
+- [x] Split the Finance model's former combined provincial/municipal borrowing abstraction into separate `ProvincialLoan` (s 230) and `MunicipalLoan` (s 230A) structures. Added proofs for current-expenditure bridging restrictions and the limited future-Council loan/investment commitment.
+- [x] Updated the Chapter 13 clause audit to map provincial borrowing clauses to `ProvincialLoan` and municipal borrowing clauses to `MunicipalLoan`, with a CI guard for the distinction.
+- [ ] The pinned source index still collapses the suffix-bearing section 230A heading into the numeric section 230 row. The current module mapping and audit now distinguish the two provisions; a suffix-preserving index schema migration remains open and must not silently change the 243-section baseline.
+- [ ] Re-run the complete Lean workflow after these changes; the earlier run 1053 failed because the old Chapter 13 audit still named the removed combined declaration. That audit mapping has now been corrected.
 
 ## 1. Completed in this workstream
 
