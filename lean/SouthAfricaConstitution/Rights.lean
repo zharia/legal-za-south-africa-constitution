@@ -164,6 +164,17 @@ def RightDutyAssessment.compliant
   (a.applicableInThisLegalAndFactualContext →
     a.stateHasDischargedDuty)
 
+/-- Negative consistency check: once a section 7(2) duty is legally
+applicable, an assessment cannot be compliant if the state has not
+discharged that duty. -/
+theorem section7_no_compliance_if_applicable_duty_undischarged
+    (a : RightDutyAssessment)
+    (hApplicable : a.applicableInThisLegalAndFactualContext)
+    (hUndischarged : ¬ a.stateHasDischargedDuty) :
+    ¬ a.compliant := by
+  intro hCompliant
+  exact hUndischarged (hCompliant.2 hApplicable)
+
 /-- A complete section 7(2) audit accounts for all 108 right/duty pairs.
 This is a coverage requirement, not a claim that all four duties apply
 identically or simultaneously to every right in every factual setting. -/
