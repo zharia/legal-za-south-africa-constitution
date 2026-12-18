@@ -36,6 +36,7 @@ jobs:
           lake build
           bash scripts/check-source-baseline.sh
           bash scripts/check-provision-index.sh
+          python3 scripts/generate-clause-coverage.py --check
           python3 scripts/check-clause-coverage.py
           if grep -R -n -E '^[[:space:]]*(axiom|unsafe|sorry|admit)([[:space:]]|$)' --include='*.lean' .; then
             echo 'Unreviewed axiom, unsafe declaration, or unproven placeholder found in Lean sources.'
