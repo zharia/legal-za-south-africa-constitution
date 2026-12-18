@@ -81,7 +81,9 @@ This file is the working progress ledger. It supersedes informal status summarie
 - [x] Added section 147's separate precedence rules for conflicts with provincial constitutions, including section 44(2) intervention and Schedule 4/5 distinctions.
 - [x] Reworked sections 148–150 as conditional rules: national priority only where a court cannot resolve the conflict, non-prevailing legislation is not invalidated and is inoperative only while conflict remains, and courts prefer reasonable conflict-avoiding interpretations.
 - [x] Consolidated the section 148–150 definition to avoid duplicate declarations.
-- [ ] Verify sections 147–150 in Lean CI runs triggered by `f406057` and `bed3408`.
+- [x] Diagnosed the `f406057` Lean failure: the section 148–150 conflict-resolution structure had been inserted twice.
+- [x] Consolidated the duplicate into one conditional definition in `bed3408`.
+- [ ] Verify the consolidated section 147–150 model and the latest documentation commits in Lean CI runs `50268028094` and `50268056918`.
 
 
 - [x] Created and pinned the Lean 4 / Lake project and CI build.
