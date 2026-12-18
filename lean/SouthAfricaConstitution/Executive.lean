@@ -177,6 +177,10 @@ structure ActingPresidentSuccession where
   presidentOtherwiseUnable : Prop
   presidentialOfficeVacant : Prop
   source : ActingPresidentSource
+  deputyPresidentUnavailable : Prop
+  presidentDesignatedMinisterUnavailable : Prop
+  cabinetDesignatedMinisterUnavailable : Prop
+  sourceIsDulyDesignated : Prop
   speakerActsPendingAssemblyDesignation : Prop
   assemblyHasDesignatedAnotherMember : Prop
   speakerContinuesActing : Prop
@@ -188,8 +192,16 @@ def ActingPresidentSuccession.triggered
 
 def ActingPresidentSuccession.valid
     (s : ActingPresidentSuccession) : Prop :=
-  s.triggered ∧
+  s.triggered ∧ s.sourceIsDulyDesignated ∧
+  (s.source = .ministerDesignatedByPresident →
+    s.deputyPresidentUnavailable) ∧
+  (s.source = .ministerDesignatedByCabinet →
+    s.deputyPresidentUnavailable ∧
+    s.presidentDesignatedMinisterUnavailable) ∧
   (s.source = .speakerPendingAssemblyDesignation →
+    s.deputyPresidentUnavailable ∧
+    s.presidentDesignatedMinisterUnavailable ∧
+    s.cabinetDesignatedMinisterUnavailable ∧
     s.speakerActsPendingAssemblyDesignation ∧
     (s.assemblyHasDesignatedAnotherMember → ¬ s.speakerContinuesActing))
 
