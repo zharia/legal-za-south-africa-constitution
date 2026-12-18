@@ -133,4 +133,116 @@ expressed in section 2. It does not decide whether any real-world law or
 conduct is inconsistent; that requires separately formalised criteria.
 -/
 
+
+/-! ## Chapter 1: founding provisions beyond the founding-value catalogue -/
+
+/-- Section 3: a single common South African citizenship. -/
+structure CitizenshipFramework where
+  commonSouthAfricanCitizenship : Prop
+  citizensEquallyEntitledToRightsPrivilegesAndBenefits : Prop
+  citizensEquallySubjectToDutiesAndResponsibilities : Prop
+  nationalLegislationProvidesForAcquisitionLossAndRestoration : Prop
+
+def CitizenshipFramework.complete (c : CitizenshipFramework) : Prop :=
+  c.commonSouthAfricanCitizenship ∧
+  c.citizensEquallyEntitledToRightsPrivilegesAndBenefits ∧
+  c.citizensEquallySubjectToDutiesAndResponsibilities ∧
+  c.nationalLegislationProvidesForAcquisitionLossAndRestoration
+
+/-- Section 4 assigns determination of the national anthem to the President
+by proclamation; the anthem itself is not hard-coded as a constitutional
+string in this model. -/
+structure NationalAnthemDetermination where
+  determinedByPresident : Prop
+  determinedByProclamation : Prop
+
+def NationalAnthemDetermination.constitutionallySpecified
+    (a : NationalAnthemDetermination) : Prop :=
+  a.determinedByPresident ∧ a.determinedByProclamation
+
+/-- The six colours named in section 5; their arrangement and geometry are
+defined by Schedule 1, not inferred from this colour set. -/
+inductive NationalFlagColour where
+  | black
+  | gold
+  | green
+  | white
+  | red
+  | blue
+  deriving DecidableEq, Repr
+
+def section5FlagColours : List NationalFlagColour :=
+  [ .black, .gold, .green, .white, .red, .blue ]
+
+theorem section5_flag_has_six_named_colours :
+    section5FlagColours.length = 6 := by rfl
+
+/-- Section 6(2): practical and positive state measures to elevate the status
+and advance the use of indigenous languages. -/
+structure IndigenousLanguageAdvancement where
+  practicalMeasuresTaken : Prop
+  positiveMeasuresTaken : Prop
+  statusElevated : Prop
+  useAdvanced : Prop
+
+def IndigenousLanguageAdvancement.dischargeShown
+    (a : IndigenousLanguageAdvancement) : Prop :=
+  a.practicalMeasuresTaken ∧ a.positiveMeasuresTaken ∧
+  a.statusElevated ∧ a.useAdvanced
+
+/-- The considerations governing national/provincial selection of official
+languages under section 6(3)(b). -/
+structure GovernmentLanguageSelection where
+  usageConsidered : Prop
+  practicalityConsidered : Prop
+  expenseConsidered : Prop
+  regionalCircumstancesConsidered : Prop
+  populationNeedsAndPreferencesBalanced : Prop
+  officialLanguagesUsed : List OfficialLanguage
+
+def GovernmentLanguageSelection.compliant
+    (s : GovernmentLanguageSelection) : Prop :=
+  s.usageConsidered ∧ s.practicalityConsidered ∧ s.expenseConsidered ∧
+  s.regionalCircumstancesConsidered ∧ s.populationNeedsAndPreferencesBalanced ∧
+  s.officialLanguagesUsed.length ≥ 2
+
+/-- Section 6(3)(a): municipalities must take resident language usage and
+preferences into account. -/
+structure MunicipalLanguagePolicy where
+  residentLanguageUsageConsidered : Prop
+  residentLanguagePreferencesConsidered : Prop
+
+def MunicipalLanguagePolicy.compliant (p : MunicipalLanguagePolicy) : Prop :=
+  p.residentLanguageUsageConsidered ∧ p.residentLanguagePreferencesConsidered
+
+/-- Section 6(4): regulation/monitoring duties and parity/equitable treatment
+are represented independently. -/
+structure OfficialLanguageAdministration where
+  nationalAndProvincialRegulationAndMonitoring : Prop
+  allLanguagesParityOfEsteem : Prop
+  allLanguagesTreatedEquitably : Prop
+
+def OfficialLanguageAdministration.compliant
+    (a : OfficialLanguageAdministration) : Prop :=
+  a.nationalAndProvincialRegulationAndMonitoring ∧
+  a.allLanguagesParityOfEsteem ∧ a.allLanguagesTreatedEquitably
+
+/-- Section 6(5): language classes for which the Pan South African Language
+Board must promote development/use or respect. -/
+inductive ProtectedLanguageClass where
+  | allOfficialLanguages
+  | khoiNamaAndSanLanguages
+  | signLanguages
+  | languagesCommonlyUsedByCommunities
+  | languagesUsedForReligiousPurposes
+  deriving DecidableEq, Repr
+
+def section6BoardResponsibilities : List ProtectedLanguageClass :=
+  [ .allOfficialLanguages, .khoiNamaAndSanLanguages, .signLanguages
+  , .languagesCommonlyUsedByCommunities, .languagesUsedForReligiousPurposes
+  ]
+
+theorem section6_has_five_board_language_classes :
+    section6BoardResponsibilities.length = 5 := by rfl
+
 end SouthAfricaConstitution
