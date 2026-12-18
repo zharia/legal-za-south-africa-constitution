@@ -138,4 +138,49 @@ def StandardAssessment.isSettled
   | _, .unreviewed => false
   | _, _ => true
 
+/-- Section 39(2), as explained in *Hyundai*: where legislation is
+reasonably capable of a meaning consistent with the Bill of Rights, that
+meaning is preferred; the meaning must remain reasonably ascribable to the
+text and must not be unduly strained. Reading in and severance are distinct
+remedies available only after a finding of constitutional invalidity. -/
+structure ConstitutionConformingInterpretation where
+  constitutionallyConsistentMeaningAvailable : Prop
+  consistentMeaningAdopted : Prop
+  meaningReasonablyAscribedToText : Prop
+  meaningPromotesBillOfRights : Prop
+  meaningNotUndulyStrained : Prop
+  readingInOrSeveranceOnlyAfterInvalidity : Prop
+
+def ConstitutionConformingInterpretation.valid
+    (i : ConstitutionConformingInterpretation) : Prop :=
+  (i.constitutionallyConsistentMeaningAvailable →
+    i.consistentMeaningAdopted) ∧
+  (i.consistentMeaningAdopted →
+    i.meaningReasonablyAscribedToText ∧
+    i.meaningPromotesBillOfRights ∧
+    i.meaningNotUndulyStrained) ∧
+  i.readingInOrSeveranceOnlyAfterInvalidity
+
+theorem hyundai_prefers_reasonably_available_constitutional_meaning
+    (i : ConstitutionConformingInterpretation)
+    (h : i.valid)
+    (hAvailable : i.constitutionallyConsistentMeaningAvailable) :
+    i.consistentMeaningAdopted :=
+  h.1 hAvailable
+
+theorem hyundai_conforming_interpretation_stays_within_textual_meaning
+    (i : ConstitutionConformingInterpretation)
+    (h : i.valid)
+    (hAdopted : i.consistentMeaningAdopted) :
+    i.meaningReasonablyAscribedToText ∧
+      i.meaningPromotesBillOfRights ∧
+      i.meaningNotUndulyStrained :=
+  h.2.1 hAdopted
+
+theorem hyundai_reading_in_and_severance_are_post_invalidity_remedies
+    (i : ConstitutionConformingInterpretation)
+    (h : i.valid) :
+    i.readingInOrSeveranceOnlyAfterInvalidity :=
+  h.2.2
+
 end SouthAfricaConstitution.Interpretation
