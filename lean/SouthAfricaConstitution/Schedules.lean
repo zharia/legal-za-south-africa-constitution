@@ -1182,34 +1182,60 @@ structure Schedule6AnnexureARegionalRecalculation where
   regionalVotes : Nat
   forfeitingPartyVotes : Nat
   seatsReserved : Nat
+  forfeitingPartyProvisionalSeats : Nat
+  forfeitingPartySeatsForfeited : Nat
   forfeitingPartyFinalSeats : Nat
+  forfeitingPartyExcludedFromRecalculation : Prop
   amendedQuota : Nat
 
 def Schedule6AnnexureARegionalRecalculation.valid
     (r : Schedule6AnnexureARegionalRecalculation) : Prop :=
   r.forfeitingPartyVotes ≤ r.regionalVotes ∧
+  r.forfeitingPartySeatsForfeited ≤ r.forfeitingPartyProvisionalSeats ∧
+  r.forfeitingPartyFinalSeats =
+    r.forfeitingPartyProvisionalSeats - r.forfeitingPartySeatsForfeited ∧
   r.forfeitingPartyFinalSeats ≤ r.seatsReserved ∧
+  r.forfeitingPartyExcludedFromRecalculation ∧
   r.amendedQuota = schedule6AmendedRegionalVoteQuota
     r.regionalVotes r.forfeitingPartyVotes
     r.seatsReserved r.forfeitingPartyFinalSeats
+
+theorem schedule6RegionalForfeitureFixesFinalAllocation
+    (r : Schedule6AnnexureARegionalRecalculation)
+    (h : r.valid) :
+    r.forfeitingPartyFinalSeats =
+      r.forfeitingPartyProvisionalSeats - r.forfeitingPartySeatsForfeited :=
+  h.2.2.1
 
 structure Schedule6AnnexureAQuota where
   totalVotes : Nat
   assemblySeats : Nat
   partyVotes : Nat
+  partyProvisionalSeats : Nat
+  partySeatsForfeited : Nat
   partySeatsAllocated : Nat
+  forfeitingPartyExcludedFromRecalculation : Prop
   nationalQuota : Nat
   amendedQuota : Nat
 
 def Schedule6AnnexureAQuota.valid
     (q : Schedule6AnnexureAQuota) : Prop :=
   q.partyVotes ≤ q.totalVotes ∧
+  q.partySeatsForfeited ≤ q.partyProvisionalSeats ∧
+  q.partySeatsAllocated = q.partyProvisionalSeats - q.partySeatsForfeited ∧
   q.partySeatsAllocated ≤ q.assemblySeats ∧
+  q.forfeitingPartyExcludedFromRecalculation ∧
   q.nationalQuota =
     schedule6NationalVoteQuota q.totalVotes q.assemblySeats ∧
   q.amendedQuota =
     schedule6AmendedVoteQuota q.totalVotes q.partyVotes
       q.assemblySeats q.partySeatsAllocated
+
+theorem schedule6NationalForfeitureFixesFinalAllocation
+    (q : Schedule6AnnexureAQuota)
+    (h : q.valid) :
+    q.partySeatsAllocated = q.partyProvisionalSeats - q.partySeatsForfeited :=
+  h.2.2.1
 
 theorem schedule6_regional_vote_quota_uses_reserved_seats_plus_one :
     schedule6RegionalVoteQuota 1000 9 = 101 := by decide
