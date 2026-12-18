@@ -338,3 +338,21 @@ of treating any generic positive measure as evidence of every positive duty:
 The result is a typed proof obligation, not a conclusion that a duty applies
 or has been discharged. The 108 right/duty cells still require contextual
 legal analysis and, for discharge, evidence about actual State conduct.
+
+
+## Sections 1 and 6: exhaustive enumerated catalogues
+
+The root model now proves the structure of the section 1 founding-value list:
+four groups with respective sizes 3, 2, 2 and 7; fourteen entries in total;
+and no duplicate entry across groups. The guarded theorem anchors are
+`section1_has_four_founding_value_groups`,
+`section1_founding_value_group_sizes`,
+`section1_founding_values_are_distinct` and
+`section1_founding_value_count`.
+
+For amended section 6(1), `official_languages_are_distinct` proves that the
+twelve-entry list contains no duplicate language, and
+`south_african_sign_language_is_official` proves the express inclusion of
+South African Sign Language. These are exact catalogue proofs; they do not
+decide the jurisprudential content of the founding values or the practical
+adequacy of language measures.
