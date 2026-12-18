@@ -227,6 +227,16 @@ def PropertyExpropriation.permitted (p : PropertyExpropriation) : Prop :=
       circumstance ∈ p.circumstancesTakenIntoAccount) ∧
     p.relevantCircumstancesConsidered
 
+theorem expropriationConsidersEveryListedCompensationCircumstance
+    (p : PropertyExpropriation)
+    (h : p.permitted)
+    (hExpropriation : p.expropriationOccurs) :
+    ∀ circumstance, circumstance ∈ section25CompensationCircumstances →
+      circumstance ∈ p.circumstancesTakenIntoAccount := by
+  rcases h hExpropriation with
+    ⟨_, _, _, _, _, _, hCircumstances, _⟩
+  exact hCircumstances
+
 /-- Section 25(4): "property" is not confined to land, and public interest
 includes the constitutional commitment to land reform and equitable access
 to all South Africa's natural resources. -/
