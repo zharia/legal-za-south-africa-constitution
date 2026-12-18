@@ -1,5 +1,11 @@
 # Formalisation status and audit checklist
 
+## Theorem dependency documentation
+
+- [x] Document the module import graph and selected proof chains for sections 7(2), 36, 82, 204, 221(1A), 161, 164, 230 and 230A in `THEOREM_DEPENDENCIES.md`.
+- [x] Add a CI guard for the root aggregator, all 16 domain-module import boundaries and the selected theorem-chain anchors.
+- [ ] Generate an exhaustive declaration-level dependency DAG, analyse premise/assumption dependencies and distinguish definitional restatements from substantive derivations.
+
 ## Suffix-bearing provision references
 
 - [x] Add a distinct section 230A heading and clause index in `PROVISION_VARIANTS.tsv`, with clause paths 1, 1.1, 1.2 and 2 mapped to the municipal-loan model. The legacy sequential 1–243 index now labels section 230 as provincial loans only.
