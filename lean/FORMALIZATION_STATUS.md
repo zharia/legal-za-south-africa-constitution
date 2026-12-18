@@ -29,7 +29,7 @@
 - [x] Right-holder and duty-bearer vocabularies.
 - [x] Section 8(2) horizontal-application structure represented as contextual.
 - [x] Section 36(1) five enumerated considerations represented.
-- [x] Section 36(1) general-application and reasonableness/justifiability gates represented.
+- [x] Section 36(1) general-application, open-and-democratic-society, constitutional-values, reasonableness and relevant-factor gates represented.
 - [x] Section 37 non-derogable table represented at provision level.
 - [ ] Formalise the detailed content and qualifications of every right (sections 9–35).
 - [x] Enumerate section 9(3) listed discrimination grounds.
