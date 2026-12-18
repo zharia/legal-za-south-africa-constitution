@@ -77,7 +77,7 @@
       group.open = Boolean(term);
       const summary = document.createElement('summary');
       summary.innerHTML = '<span class="menu-chapter-number">' + String(chapter.number).padStart(2, '0') +
-        '</span><span class="menu-chapter-name"><strong>' + escapeHtml(chapter.title.replace(/^Chapter \\d+: /, '')) +
+        '</span><span class="menu-chapter-name"><strong>' + escapeHtml(chapter.title.replace(/^Chapter \d+: /, '')) +
         '</strong><small>' + escapeHtml(chapter.range ? 'Sections ' + chapter.range : 'General provisions') +
         '</small></span><span class="menu-chapter-count">' + sections.length + '</span>';
       const list = document.createElement('div');
