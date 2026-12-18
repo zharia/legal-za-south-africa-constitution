@@ -43,6 +43,7 @@ ROOT_IMPORTS = [
 CHAIN_ANCHORS = {
     "SouthAfricaConstitution/Rights.lean": [
         "completeSection7MatrixHasExactly108UniqueAssessments",
+        "section7_no_compliance_if_applicable_duty_undischarged",
         "section36_no_justification_without_law_of_general_application",
         "section38_appropriate_relief_must_protect_and_enforce",
         "section38_no_appropriate_relief_without_constitutional_need",
