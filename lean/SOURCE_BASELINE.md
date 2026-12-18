@@ -24,13 +24,15 @@ The Constitution Eighteenth Amendment Act 3 of 2023 amended:
   "sign language" subparagraph.
 
 The Amendment Act was assented to on 19 July 2023, but its commencement was
-deferred to a date fixed by presidential proclamation. Proclamation Notice 321
-of 2026, published in Government Gazette 54901 on 26 June 2026, brought the
-Act into operation with immediate effect.
-
-Consequently, as at the current formalisation baseline (18 December 2026),
-section 6(1) has twelve official languages, including South African Sign
-Language.
+deferred to a date fixed by presidential proclamation. Proclamation Notice 321 of 2026 was published in Government Gazette
+54901 on 26 June 2026 and states that the Act comes into operation immediately.
+However, Erratum Notice 324 (Gazette 54933, 2 July 2026) states that the
+proclamation was signed on 26 March 2026, and the Department of Justice Acts
+index records 26 March 2026 as the commencement date. The date of publication,
+the date stated in the erratum and the date in the Acts index are therefore
+not consistently presented in the official record. The amended wording is
+identified, but the precise commencement-date discrepancy remains flagged
+for legal verification rather than silently resolved.
 
 ### Formalisation treatment
 
