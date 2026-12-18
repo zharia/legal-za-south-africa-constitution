@@ -3,7 +3,6 @@
 # IMPORTANT: every semantic_assessment is UNASSESSED. Module mapping is navigational only and is not proof of semantic coverage.
 # line_start/line_end are 1-based source-file lines. Clause paths are inferred from ordered-list indentation and require editorial validation.
 record_type	section	clause_path	source_file	line_start	line_end	lean_module	source_mapping_status	semantic_assessment	legal_currency_status	notes
-section	NaN		source			lean_module	SOURCE_HEADING_MISSING_OR_DEFECTIVE	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	source_note
 section	1		en/01.md	11	24	SouthAfricaConstitution.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; Republic of South Africa
 clause	1	1	en/01.md	19	19	SouthAfricaConstitution.lean	NUMBERED_CLAUSE_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	{:.unnumbered}The Republic of South Africa is one, sovereign, democratic state founded on the following values:
 clause	1	1.1	en/01.md	20	20	SouthAfricaConstitution.lean	NUMBERED_CLAUSE_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	Human dignity, the achievement of equality and the advancement of human rights and freedoms.
