@@ -1,6 +1,6 @@
 # Clause coverage and review status
 
-Generated from CLAUSE_COVERAGE.tsv, the section review logs, and the Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 12 and Chapter 14 clause audits.
+Generated from CLAUSE_COVERAGE.tsv, the section review logs, and the Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 12 and Chapter 14 clause audits.
 This report distinguishes source indexing from semantic legal review.
 
 ## Indexed source corpus
@@ -38,15 +38,15 @@ This report distinguishes source indexing from semantic legal review.
 | Status | Clause/text records |
 |---|---:|
 | MODELLED | 34 |
-| PARTIAL | 749 |
-| UNASSESSED | 916 |
+| PARTIAL | 1,049 |
+| UNASSESSED | 616 |
 
 ## Source mapping status
 
 | Status | Clause/text records |
 |---|---:|
-| NUMBERED_CLAUSE_UNASSESSED | 820 |
-| SOURCE_SPAN_REVIEWED | 783 |
+| NUMBERED_CLAUSE_UNASSESSED | 520 |
+| SOURCE_SPAN_REVIEWED | 1,083 |
 | UNNUMBERED_TEXT_UNASSESSED | 96 |
 
 ## Chapter 1 clause audit
@@ -89,6 +89,14 @@ Chapter 4 sections 42–82 now have source-ranged records linked to the Parliame
 
 Chapter 5 source records in sections 83–102 are linked to the Executive model, including presidential powers, election and succession, Cabinet, executive accountability, assignments, provincial intervention and no-confidence procedures. All 105 records remain PARTIAL and HISTORICAL_SOURCE_ONLY. Section 95 remains a missing source heading in the pinned corpus and is not silently reconstructed from the Lean model.
 
+## Chapter 6 clause audit
+
+| Coverage class | Clauses |
+|---|---:|
+| Partially modelled | 300 |
+
+Chapter 6 source records in sections 103–150 are linked to the Provinces model, covering provincial legislative institutions, elections, executive powers, provincial constitutions and national/provincial conflicts. All 300 records remain PARTIAL and HISTORICAL_SOURCE_ONLY. Section 146 remains a missing heading in the pinned corpus and is not silently reconstructed from the Lean model.
+
 ## Chapter 12 clause audit
 
 | Coverage class | Clauses |
@@ -105,17 +113,17 @@ Chapter 12 sections 211–212 have been mapped clause-by-clause to traditional-l
 | Partially modelled | 0 |
 | Unmodelled | 0 |
 
-The generated source register incorporates all seven clause audits. The 27 Chapter 1, 250 Chapter 2, 22 Chapter 3, 338 Chapter 4, 105 Chapter 5 and seven Chapter 12 PARTIAL records and 34 Chapter 14 MODELLED records remain historical-source-only and do not establish current law.
+The generated source register incorporates all eight clause audits. The 27 Chapter 1, 250 Chapter 2, 22 Chapter 3, 338 Chapter 4, 105 Chapter 5, 300 Chapter 6 and seven Chapter 12 PARTIAL records and 34 Chapter 14 MODELLED records remain historical-source-only and do not establish current law.
 
 ## Interpretation
 
 - The 1,699 clause/text records are a navigational index into the pinned English Markdown snapshot.
 - Generated clause paths are inferred from Markdown list indentation and have not been editorially validated.
 - A Lean module mapping is not proof that the clause's complete legal meaning is formalised.
-- The Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 12 and Chapter 14 audits classify 783 clauses: 749 PARTIAL and 34 MODELLED; 916 remain UNASSESSED.
-- The generated source register records 27 Chapter 1, 250 Chapter 2, 22 Chapter 3, 338 Chapter 4, 105 Chapter 5 and seven Chapter 12 clauses as PARTIAL and 34 Chapter 14 clauses as MODELLED, all historical-source-only; 916 other clause/text records remain UNASSESSED.
+- The Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 12 and Chapter 14 audits classify 1,083 clauses: 1,049 PARTIAL and 34 MODELLED; 616 remain UNASSESSED.
+- The generated source register records 27 Chapter 1, 250 Chapter 2, 22 Chapter 3, 338 Chapter 4, 105 Chapter 5, 300 Chapter 6 and seven Chapter 12 clauses as PARTIAL and 34 Chapter 14 clauses as MODELLED, all historical-source-only; 616 other clause/text records remain UNASSESSED.
 - The 46 targeted review-log entries record selected section-level model refinements only; they do not certify exhaustive review of every subsection or paragraph within those sections.
-- The 33 Bill of Rights entries, 13 Chapter 14 entries, and all seven clause audit files are explicitly HISTORICAL_SOURCE_ONLY; none establishes current-law currency or factual compliance.
+- The 33 Bill of Rights entries, 13 Chapter 14 entries, and all eight clause audit files are explicitly HISTORICAL_SOURCE_ONLY; none establishes current-law currency or factual compliance.
 - Current-law verification, amendment/commencement analysis, binding precedent integration and independent legal review remain separate tasks.
 
 ## Targeted section review entries
