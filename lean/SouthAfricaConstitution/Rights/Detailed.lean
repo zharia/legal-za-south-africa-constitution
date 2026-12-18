@@ -1242,13 +1242,15 @@ def GrootboomHousingProgramme.compliant
 
 theorem grootboom_reasonable_housing_programme_must_include_crisis_relief
     (p : GrootboomHousingProgramme) (h : p.compliant) :
-    p.temporaryReliefForPeopleInDesperateNeed :=
-  h.2.2.2.2.2.2.2.2.2.2
+    p.temporaryReliefForPeopleInDesperateNeed := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hCrisisRelief⟩
+  exact hCrisisRelief
 
 theorem grootboom_housing_programme_covers_all_time_horizons
     (p : GrootboomHousingProgramme) (h : p.compliant) :
-    p.coversShortMediumAndLongTermNeeds :=
-  h.2.2.2.2.2.1
+    p.coversShortMediumAndLongTermNeeds := by
+  rcases h with ⟨_, _, _, _, _, hTimeHorizons, _, _, _, _⟩
+  exact hTimeHorizons
 
 /-- *Treatment Action Campaign (No 2)* (order para 135): this record is
 limited to the mother-to-child HIV transmission programme litigated in that
@@ -1279,11 +1281,13 @@ def TACMotherToChildTransmissionProgramme.compliant
 theorem tac_mother_to_child_programme_must_allow_medically_indicated_treatment
     (p : TACMotherToChildTransmissionProgramme) (h : p.compliant) :
     p.appropriateTreatmentAvailableWhenMedicallyIndicated ∧
-      p.publicCliniciansMayExerciseCaseSpecificMedicalJudgment :=
-  ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2.1⟩
+      p.publicCliniciansMayExerciseCaseSpecificMedicalJudgment := by
+  rcases h with ⟨_, _, _, _, _, hTreatment, hClinicalJudgment, _⟩
+  exact ⟨hTreatment, hClinicalJudgment⟩
 
 theorem tac_programme_includes_counselling_testing_and_training
     (p : TACMotherToChildTransmissionProgramme) (h : p.compliant) :
     p.counsellingAndTestingForPregnantWomen ∧
-      p.counsellorTrainingProvidedWhereNecessary :=
-  ⟨h.2.2.2.1, h.2.2.2.2.2.2.2.2⟩
+      p.counsellorTrainingProvidedWhereNecessary := by
+  rcases h with ⟨_, _, _, hCounsellingAndTesting, _, _, _, hTraining⟩
+  exact ⟨hCounsellingAndTesting, hTraining⟩
