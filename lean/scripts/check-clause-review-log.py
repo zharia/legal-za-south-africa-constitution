@@ -28,7 +28,7 @@ def main() -> None:
             raise SystemExit("Review-log columns do not match the required schema")
         rows = list(reader)
 
-    source_lines = (ROOT / "en/02.md").read_text(encoding="utf-8").splitlines()
+    source_lines = (ROOT.parent / "en/02.md").read_text(encoding="utf-8").splitlines()
     seen: set[int] = set()
     for line_number, row in enumerate(rows, start=2):
         try:
