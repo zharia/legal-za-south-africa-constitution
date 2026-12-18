@@ -105,7 +105,7 @@ def main() -> None:
             fail(f"unknown section source-mapping status for section {number}")
 
     with CHAPTER14_AUDIT.open(encoding="utf-8", newline="") as handle:
-        audit_rows = list(csv.DictReader(handle, delimiter="\\t"))
+        audit_rows = list(csv.DictReader(handle, delimiter="\t"))
     audit_by_span = {
         (int(row["section"]), row["source_file"], row["source_line_start"], row["source_line_end"]): row
         for row in audit_rows
