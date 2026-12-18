@@ -23,7 +23,8 @@ This file is the working progress ledger. It supersedes informal status summarie
 - [x] Formalised section 78 Mediation Committee composition (nine Assembly members and nine provincial delegates) and its five-from-each-group agreement threshold.
 - [x] Expanded section 79 to encode mandatory NCOP participation triggers, mandatory assent where reservations are accommodated, and the residual Constitutional Court route.
 - [x] Corrected section 77 money-Bill classification to exclude the section 214 direct-charge exception.
-- [x] Lean CI passed for section 41 refinement (`40787a2`); section 78/79/77 changes are awaiting their current run result.
+- [x] Lean CI passed for the section 41 refinement (`40787a2`).
+- [x] Lean CI passed for section 77–79 refinements at documentation head `03311eb` (run `50264620479`): all 37 Lean build jobs, source-baseline verification, sequential section-index verification and placeholder guard completed successfully.
 
 
 - [x] Created and pinned the Lean 4 / Lake project and CI build.
