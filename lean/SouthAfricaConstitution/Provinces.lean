@@ -93,6 +93,7 @@ structure PremierTermAndRemoval where
   termsCounted : Nat
   electedToFillVacancy : Prop
   partialVacancyPeriodExcluded : Prop
+  removalProposed : Prop
   votesForRemoval : Nat
   totalLegislatureMembers : Nat
   removalGroundIsConstitutional : Prop
@@ -100,7 +101,8 @@ structure PremierTermAndRemoval where
 def PremierTermAndRemoval.valid (p : PremierTermAndRemoval) : Prop :=
   p.termsCounted ≤ 2 ∧
   (p.electedToFillVacancy → p.partialVacancyPeriodExcluded) ∧
-  (p.votesForRemoval * 3 ≥ p.totalLegislatureMembers * 2 →
+  (p.removalProposed →
+    p.votesForRemoval * 3 ≥ p.totalLegislatureMembers * 2 ∧
     p.removalGroundIsConstitutional)
 
 /-- Section 132: the Premier heads an Executive Council of five to ten
@@ -120,14 +122,14 @@ def ProvincialExecutiveCouncil.valid
 /-- Section 125(2): executive functions exercised by the Premier with the
 Executive Council. -/
 inductive ProvincialExecutiveFunction where
-  implementProvincialLegislation
-  implementNationalLegislationInSchedule4Or5
-  administerNationalLegislationAssignedByAct
-  developAndImplementProvincialPolicy
-  coordinateProvincialAdministration
-  prepareAndInitiateProvincialLegislation
-  otherConstitutionalOrStatutoryFunction
-  deriving DecidableEq, Repr
+  | implementProvincialLegislation
+  | implementNationalLegislationInSchedule4Or5
+  | administerNationalLegislationAssignedByAct
+  | developAndImplementProvincialPolicy
+  | coordinateProvincialAdministration
+  | prepareAndInitiateProvincialLegislation
+  | otherConstitutionalOrStatutoryFunction
+  | deriving DecidableEq, Repr
 
 def provincialExecutiveFunctions : List ProvincialExecutiveFunction :=
   [ .implementProvincialLegislation
@@ -141,13 +143,14 @@ def provincialExecutiveFunctions : List ProvincialExecutiveFunction :=
 structure ProvincialExecutiveCapacity where
   administrativeCapacityForFunction : Prop
   nationalGovernmentAssistsCapacityDevelopment : Prop
+  capacityDisputeExists : Prop
   disputesReferredToNCOPWithinDays : Nat
 
 def ProvincialExecutiveCapacity.valid
     (c : ProvincialExecutiveCapacity) : Prop :=
   c.administrativeCapacityForFunction ∧
   c.nationalGovernmentAssistsCapacityDevelopment ∧
-  c.disputesReferredToNCOPWithinDays ≤ 30
+  (c.capacityDisputeExists → c.disputesReferredToNCOPWithinDays ≤ 30)
 
 structure ProvincialExecutiveAccountability where
   collectivelyAccountableToLegislature : Prop
@@ -201,14 +204,24 @@ inductive NationalLegislationPrecedenceGround where
 structure LegislativeConflict where
   nationalLegislationAppliesUniformly : Prop
   ground : NationalLegislationPrecedenceGround
+  ncopDecisionReached : Prop
   ncopApprovalObtained : Prop
-  ncopDecisionWithinDays : Nat
+  daysSinceFirstNCOPSitting : Nat
   ncopReasonsIfRejectedForwardedWithinDays : Nat
+
+def LegislativeConflict.ncopApprovalCondition
+    (c : LegislativeConflict) : Prop :=
+  c.ncopApprovalObtained ∨
+  (¬ c.ncopDecisionReached ∧ c.daysSinceFirstNCOPSitting ≥ 30)
 
 def LegislativeConflict.nationalLawPrevails
     (c : LegislativeConflict) : Prop :=
-  c.ncopApprovalObtained ∧
-  (c.ncopDecisionWithinDays ≤ 30 ∨ c.ncopDecisionWithinDays > 30)
+  c.nationalLegislationAppliesUniformly ∧ c.ncopApprovalCondition
+
+def LegislativeConflict.rejectionReasonsTimely
+    (c : LegislativeConflict) : Prop :=
+  ¬ c.ncopApprovalObtained →
+    c.ncopReasonsIfRejectedForwardedWithinDays ≤ 30
 
 def LegislativeConflict.provincialLawPrevailsIfNoGround
     (groundApplies : Prop) : Prop := ¬ groundApplies
