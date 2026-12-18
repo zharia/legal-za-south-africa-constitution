@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 COVERAGE = ROOT / "CLAUSE_COVERAGE.tsv"
 REVIEWS = ROOT / "CLAUSE_REVIEW_LOG.tsv"
+CHAPTER14_REVIEWS = ROOT / "CHAPTER14_REVIEW_LOG.tsv"
 OUTPUT = ROOT / "COVERAGE_REPORT.md"
 
 
@@ -26,6 +27,12 @@ def render() -> str:
     sections = [r for r in rows if r["record_type"] == "section"]
     clauses = [r for r in rows if r["record_type"] == "clause"]
     reviews = read_tsv(REVIEWS)
+    chapter14_reviews = read_tsv(CHAPTER14_REVIEWS)
+    if {int(r["section"]) for r in chapter14_reviews} != set(range(231, 244)):
+        raise SystemExit("Expected targeted Chapter 14 review entries for sections 231–243")
+    if any(r["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY" for r in chapter14_reviews):
+        raise SystemExit("Chapter 14 review log must remain historical-source-only")
+    all_reviews = reviews + chapter14_reviews
 
     if len(sections) != 243:
         raise SystemExit(f"Expected 243 section records, found {len(sections)}")
@@ -37,14 +44,14 @@ def render() -> str:
         raise SystemExit("Coverage source register changed; review this generator before regenerating")
 
     by_source = Counter(r["source_file"] for r in clauses)
-    reviewed_sections = sorted({r["section"] for r in reviews}, key=int)
+    reviewed_sections = sorted({r["section"] for r in all_reviews}, key=int)
     mapping = Counter(r["source_mapping_status"] for r in clauses)
     statuses = Counter(r["semantic_assessment"] for r in clauses)
 
     lines = [
         "# Clause coverage and review status",
         "",
-        "Generated from CLAUSE_COVERAGE.tsv and CLAUSE_REVIEW_LOG.tsv.",
+        "Generated from CLAUSE_COVERAGE.tsv, CLAUSE_REVIEW_LOG.tsv and CHAPTER14_REVIEW_LOG.tsv.",
         "This report distinguishes source indexing from semantic legal review.",
         "",
         "## Indexed source corpus",
@@ -53,7 +60,9 @@ def render() -> str:
         "|---|---:|",
         f"| Constitutional section headings | {len(sections):,} |",
         f"| Numbered clause and unnumbered text records | {len(clauses):,} |",
-        f"| Targeted section-level model review entries | {len(reviews):,} |",
+        f"| Bill of Rights targeted review entries | {len(reviews):,} |",
+        f"| Chapter 14 targeted review entries | {len(chapter14_reviews):,} |",
+        f"| Total targeted section-level model review entries | {len(all_reviews):,} |",
         f"| Sections with at least one targeted review entry | {len(reviewed_sections):,} |",
         "",
         "## Clause records by source chapter",
@@ -92,8 +101,8 @@ def render() -> str:
         "- Generated clause paths are inferred from Markdown list indentation and have not been editorially validated.",
         "- A Lean module mapping is not proof that the clause's complete legal meaning is formalised.",
         f"- All {len(clauses):,} clause/text records remain UNASSESSED at clause level.",
-        f"- The {len(reviews):,} targeted review-log entries record selected section-level model refinements only; they do not certify exhaustive review of every subsection or paragraph within those sections.",
-        "- The review log labels those refinements HISTORICAL_SOURCE_ONLY; it does not establish current-law currency or factual compliance.",
+        f"- The {len(all_reviews):,} targeted review-log entries record selected section-level model refinements only; they do not certify exhaustive review of every subsection or paragraph within those sections.",
+        f"- The {len(reviews):,} Bill of Rights entries and {len(chapter14_reviews):,} Chapter 14 entries are explicitly HISTORICAL_SOURCE_ONLY; neither establishes current-law currency or factual compliance.",
         "- Current-law verification, amendment/commencement analysis, binding precedent integration and independent legal review remain separate tasks.",
         "",
         "## Targeted section review entries",
