@@ -431,11 +431,13 @@ def ProceduralInformationLanguage.compliant
 structure EvidenceExclusionRule where
   evidenceObtainedInViolationOfBillOfRights : Prop
   admissionWouldRenderTrialUnfairOrBeDetrimentalToAdministrationOfJustice : Prop
+  evidenceIsExcluded : Prop
 
 def EvidenceExclusionRule.mustExclude
     (e : EvidenceExclusionRule) : Prop :=
-  e.evidenceObtainedInViolationOfBillOfRights ∧
-  e.admissionWouldRenderTrialUnfairOrBeDetrimentalToAdministrationOfJustice
+  (e.evidenceObtainedInViolationOfBillOfRights ∧
+    e.admissionWouldRenderTrialUnfairOrBeDetrimentalToAdministrationOfJustice) →
+    e.evidenceIsExcluded
 
 
 
