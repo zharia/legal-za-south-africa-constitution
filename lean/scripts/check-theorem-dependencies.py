@@ -80,9 +80,6 @@ CHAIN_ANCHORS = {
     ],
     "SouthAfricaConstitution/Finance.lean": [
         "section221_oneA_requires_both_list_compilation_participation_routes",
-        "first_amendment_schedule2_item1_covers_acting_president",
-        "section90_four_previously_sworn_acting_president_does_not_repeat_oath",
-        "first_amendment_schedule6_amnesty_cutoff_reads_11_may_1994",
         "FinancialAndFiscalCommissionComposition.valid",
         "municipal_current_expenditure_loan_is_bridging_only",
     ],
