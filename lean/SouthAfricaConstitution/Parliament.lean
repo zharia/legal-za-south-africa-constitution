@@ -211,6 +211,59 @@ def NationalAssemblyMemberEligibility.mayStandAsCandidate
       m.appealPendingOrSentenceSetAsideOrReduced ∨
       m.fiveYearsSinceSentenceCompleted))
 
+/-- Section 47(3)–(4): membership ends on ineligibility, specified
+unauthorised absence or departure from the nominating party; vacancies are
+filled under national legislation. -/
+structure AssemblyMembershipLoss where
+  ceasesToBeEligible : Prop
+  absentWithoutPermissionInDisqualifyingCircumstances : Prop
+  ceasesToBeNominatingPartyMember : Prop
+  membershipLost : Prop
+  vacancyFilledUnderNationalLegislation : Prop
+
+def AssemblyMembershipLoss.valid (m : AssemblyMembershipLoss) : Prop :=
+  ((m.ceasesToBeEligible ∨
+    m.absentWithoutPermissionInDisqualifyingCircumstances ∨
+    m.ceasesToBeNominatingPartyMember) → m.membershipLost) ∧
+  (m.membershipLost → m.vacancyFilledUnderNationalLegislation)
+
+/-- Section 50: early dissolution is mandatory only after a majority
+resolution and three years since election; an Acting President must dissolve
+if a presidential vacancy remains unfilled for 30 days. -/
+structure NationalAssemblyDissolution where
+  resolutionToDissolve : Prop
+  votesForResolution : Nat
+  totalAssemblyMembers : Nat
+  yearsSinceElection : Nat
+  presidentMustDissolve : Prop
+  presidentialOfficeVacant : Prop
+  noPresidentElectedWithin30Days : Prop
+  actingPresidentMustDissolve : Prop
+
+def NationalAssemblyDissolution.valid
+    (d : NationalAssemblyDissolution) : Prop :=
+  (d.presidentMustDissolve →
+    d.resolutionToDissolve ∧
+    d.votesForResolution * 2 > d.totalAssemblyMembers ∧
+    d.yearsSinceElection ≥ 3) ∧
+  (d.actingPresidentMustDissolve →
+    d.presidentialOfficeVacant ∧ d.noPresidentElectedWithin30Days)
+
+/-- Section 65(2): national legislation provides a uniform procedure for
+provincial legislatures to confer voting authority on their delegations. -/
+structure NCOPDelegationVotingAuthority where
+  procedureProvidedByActOfParliament : Prop
+  ActPassedUnderSection76_1_or_2 : Prop
+  procedureUniformAcrossProvinces : Prop
+  provincialLegislatureConfersAuthorityOnDelegation : Prop
+
+def NCOPDelegationVotingAuthority.valid
+    (v : NCOPDelegationVotingAuthority) : Prop :=
+  v.procedureProvidedByActOfParliament ∧
+  v.ActPassedUnderSection76_1_or_2 ∧
+  v.procedureUniformAcrossProvinces ∧
+  v.provincialLegislatureConfersAuthorityOnDelegation
+
 /-- Section 49–50: Assembly term and dissolution trigger the general
 election process, with the caretaker period ending at the next Assembly. -/
 structure NationalAssemblyTerm where
@@ -478,6 +531,8 @@ structure NCOPParticipationByNonMembers where
   mayBeRequiredToAttend : Prop
   noVoteForCabinetMemberOrDeputyMinister : Prop
   localGovernmentRepresentatives : Nat
+  designatedByOrganisedLocalGovernment : Prop
+  representDifferentMunicipalCategories : Prop
   localGovernmentRepresentativesMayParticipate : Prop
   localGovernmentRepresentativesMayNotVote : Prop
 
@@ -486,6 +541,8 @@ def NCOPParticipationByNonMembers.valid
   p.CabinetMemberOrDeputyMinisterMayAttendAndSpeak ∧
   p.mayBeRequiredToAttend ∧ p.noVoteForCabinetMemberOrDeputyMinister ∧
   p.localGovernmentRepresentatives ≤ 10 ∧
+  p.designatedByOrganisedLocalGovernment ∧
+  p.representDifferentMunicipalCategories ∧
   p.localGovernmentRepresentativesMayParticipate ∧
   p.localGovernmentRepresentativesMayNotVote
 
