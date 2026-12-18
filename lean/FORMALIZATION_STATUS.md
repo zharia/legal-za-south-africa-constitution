@@ -71,7 +71,7 @@
 - [ ] Complete clause-by-clause source audit for every right, qualification and cross-reference.
 - [ ] Add evidential and interpretive inputs for open-textured standards, including reasonableness, fairness, necessity and proportionality.
 - [ ] Validate section 37 interpretation and non-derogable extents against binding case law.
-- [x] Define the exhaustive 27-right × four-duty section 7(2) assessment domain (108 cells). Matrix completeness now requires every pair exactly once, valid right/duty membership, non-empty legal-authority, factual-evidence and reasoning records, and discharge of every applicable duty. `SECTION7_DUTY_MATRIX.tsv` contains all 108 cells as explicit `UNASSESSED` entries; `scripts/check-section7-matrix.py` validates the template and any future assessments in CI. CI run `50279950297` passed. Actual legal/factual assessments remain unpopulated.
+- [x] Define the 27-right × four-duty section 7(2) assessment work queue (108 cells), without presuming that every duty is independently applicable to every right in every circumstance. Every cell has source pointers to section 7(2) and the corresponding right section; all outcomes remain `UNASSESSED`. `SECTION7_METHOD.md` records the initial case-law framework and assessment discipline. The CI validator enforces unique complete coverage, source pointers and evidence/reasoning/reviewer fields for reviewed assessments. Actual legal/factual assessments remain unpopulated.
 
 ### Chapters 3–14
 
@@ -142,5 +142,5 @@ institutional practice. The model must not be read as proving that a real-world
 law, decision or exercise of power is constitutional merely because it can be
 represented by one of these structures.
 
-The supplied `en/02.md` section 36 numbering defect is preserved and recorded. See `PROGRESS.md` for the authoritative task ledger. The English Markdown source baseline is pinned in `SOURCE_MANIFEST.tsv` and checked in CI;
+The supplied `en/02.md` section 36 numbering defect is preserved and recorded. See `SECTION7_METHOD.md` for the section 7(2) assessment method and `PROGRESS.md` for the authoritative task ledger. The English Markdown source baseline is pinned in `SOURCE_MANIFEST.tsv` and checked in CI;
 the source corpus is not silently rewritten.
