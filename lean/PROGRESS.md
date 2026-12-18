@@ -1,0 +1,106 @@
+# Formalisation progress and outstanding work
+
+**Project:** South African Constitution, Lean 4 formalisation  
+**Working branch:** `master`  
+**Tracker owner:** implementation workstream  
+**Last verified baseline:** commit `e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49`  
+**Current status:** active; substantial formal model; not yet a complete semantic formalisation of current constitutional law.
+
+This file is the working progress ledger. It supersedes informal status summaries. Every item is classified as complete, in progress, or externally blocked. A checkbox is not marked complete merely because a heading or data type exists: semantic coverage requires the operative rule, qualifications, exceptions and temporal scope to be represented.
+
+## 1. Completed in this workstream
+
+- [x] Created and pinned the Lean 4 / Lake project and CI build.
+- [x] Imported the Preamble and all fourteen constitutional chapter modules into the root project.
+- [x] Modelled the principal Bill of Rights structure, selected rights and qualifications, limitation framework, emergency powers, non-derogable rights, standing, remedies and interpretation.
+- [x] Added formal models for the principal institutions, legislative competences, procedures and thresholds across Chapters 3–14.
+- [x] Enumerated Schedules 1–5 to varying levels of detail, including functional-area lists and structural count theorems.
+- [x] Added Schedule 6's complete 28-item subject index and its four annexure identifiers.
+- [x] Distinguished repealed historical Schedules 6A and 6B from active schedules.
+- [x] Enumerated all eleven Acts in the supplied Schedule 7 repeal table, retaining Act number, year and title.
+- [x] Added count theorems for the Schedule 6 items, annexures and Schedule 7 entries.
+- [x] Pinned the Git blob IDs of all 33 English Markdown source files in `SOURCE_MANIFEST.tsv`.
+- [x] Added `scripts/check-source-baseline.sh` and made CI verify every pinned source file has remained unchanged.
+- [x] Preserved the historical source corpus rather than silently editing it to resemble amended law.
+- [x] Recorded the known section 6 amendment and section 36 numbering defect in `SOURCE_BASELINE.md`.
+
+## 2. Work still required inside the repository
+
+### 2.1 Clause-level constitutional semantics
+
+- [ ] Complete a clause-by-clause source-to-model matrix for sections 1–243. Each subsection and paragraph must have a provision reference, source citation, amendment status, model location and coverage classification.
+- [ ] Replace remaining chapter-level structural placeholders with operative rules, including all qualifications, exceptions, cross-references, deadlines, voting thresholds and review procedures.
+- [ ] Complete the Bill of Rights clause audit, especially the detailed scope of each guarantee and every qualification or internal cross-reference.
+- [ ] Formalise the full content and implementation of section 7(2)'s duties to respect, protect, promote and fulfil rights, including the fact that the duties differ by right and context.
+- [ ] Formalise section 8(3) common-law development and section 8(4) juristic-person rights with the correct contextual qualifications.
+- [ ] Formalise each constitutional amendment procedure, including section 74 thresholds, provincial participation and protected provisions.
+- [ ] Formalise Schedule 6's operative clauses and temporal conditions, not merely its 28-item index. Identify expired transitional provisions separately from provisions with continuing effect.
+- [ ] Formalise the substantive contents of Schedule 6 Annexures A–D, not merely their names.
+- [ ] Complete Schedule 1A's underlying geospatial boundary representation from authoritative map data; the current model identifies map references only.
+- [ ] Add a complete current amendment register, including enactment, assent, commencement, repeal and transitional effects.
+- [ ] Add source-to-provision traceability for all schedules and annexures.
+
+### 2.2 Legal interpretation and proof quality
+
+- [ ] Maintain an interpretation register for open-textured terms such as reasonable, justifiable, necessary, fair, appropriate, effective and in the public interest.
+- [ ] Separate constitutional text, binding judicial interpretation, legislation, factual predicates and modelling assumptions.
+- [ ] Add negative consistency tests demonstrating that a conclusion cannot be derived when a required premise is absent.
+- [ ] Audit all axioms, imported modules, theorem dependencies and the Lean trusted computing base.
+- [ ] Strengthen proofs beyond definitional restatements and list-count theorems. Prioritise supremacy, institutional competence, limitation, emergency powers, amendment procedures and intergovernmental allocation.
+- [ ] Validate the section 37 non-derogable-right extents and emergency safeguards against binding Constitutional Court authority.
+- [ ] Record relevant binding judgments with neutral citations, pinpoint paragraphs and the proposition formalised.
+- [ ] Obtain independent South African constitutional-law review before treating the model as authoritative legal analysis.
+
+### 2.3 Engineering and reproducibility
+
+- [x] Pin the English Markdown source snapshot by Git object IDs.
+- [x] Fail CI if any pinned source Markdown file changes without an intentional baseline update.
+- [ ] Add automated provision-reference resolution and ensure every modelled provision maps to a source clause.
+- [ ] Add a generated coverage report showing modelled, partially modelled and unmodelled clauses.
+- [ ] Add CI checks for unreviewed axioms, duplicate provision identifiers and stale amendment metadata.
+- [ ] Publish a reproducible proof/build report and document exact Lean version, Lake dependencies and trusted assumptions.
+- [ ] Add a controlled process for updating the source baseline when the English corpus is intentionally revised.
+
+## 3. External dependencies and limits
+
+These items cannot honestly be closed by writing more Lean code alone:
+
+1. **Authoritative legal baseline.** The supplied `en/` corpus is a historical transcription, not a verified consolidated current Constitution. The source manifest pins that corpus, not the current law. A complete current-law audit requires authoritative consolidated text and every relevant amendment and commencement instrument.
+2. **Geospatial boundaries.** Schedule 1A references demarcation maps. The Markdown corpus does not contain the underlying complete map geometry. Those official map datasets must be obtained and checked before a geospatial formalisation can be claimed.
+3. **Judicial interpretation.** Open-textured constitutional standards cannot be converted into objective machine predicates without stated interpretive premises and authoritative case law. The model must expose those premises rather than inventing them.
+4. **Independent legal review.** No automated build can certify that the interpretation is accepted South African law. A qualified independent review remains necessary.
+
+An external dependency is not silently treated as complete. If the required authoritative source or review is unavailable, the corresponding item remains explicitly blocked.
+
+## 4. Source baseline
+
+The exact English Markdown source snapshot is pinned in [`SOURCE_MANIFEST.tsv`](SOURCE_MANIFEST.tsv). Its baseline Git commit is:
+
+```
+e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49
+```
+
+CI checks the Git blob ID of every listed source file. A changed source file fails the check until the baseline is deliberately reviewed and updated.
+
+See [`SOURCE_BASELINE.md`](SOURCE_BASELINE.md) for the confirmed section 6 and section 36 discrepancies and amendment provenance.
+
+## 5. Verification
+
+- Lean project build: enforced by `.github/workflows/lean.yml`.
+- Placeholder guard: CI rejects `sorry` and `admit`.
+- Source integrity: CI runs `scripts/check-source-baseline.sh`.
+- A successful build establishes that the Lean sources compile; it does not establish that the formal model is a complete or legally authoritative representation.
+
+## 6. Definition of completion
+
+The formalisation is complete only when:
+
+1. every operative constitutional clause and schedule provision is accounted for;
+2. each clause is classified as current, amended, repealed, spent, transitional or not yet commenced;
+3. the operative legal effect, qualifications, exceptions, temporal scope and cross-references are represented;
+4. each formal rule is traceable to authoritative text and, where relevant, binding interpretation;
+5. proofs establish the stated consequences from explicit premises without smuggling legal conclusions into assumptions;
+6. automated source, reference, axiom and build checks pass; and
+7. the legal interpretation has been independently reviewed.
+
+Until then, the project must be described as a substantial, compiling formal model with identified gaps—not as a completed formalisation of the Constitution.
