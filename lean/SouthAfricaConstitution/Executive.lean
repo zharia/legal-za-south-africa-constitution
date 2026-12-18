@@ -266,4 +266,43 @@ def MotionOfNoConfidence.valid (m : MotionOfNoConfidence) : Prop :=
   (¬ m.concernsPresident →
     m.cabinetReconstitutedWhenMotionExcludesPresident)
 
+
+/-- Section 89(2): a President removed for a serious constitutional/legal
+violation or serious misconduct loses the benefits of that office and is
+disqualified from serving in any public office. Removal for inability alone
+does not trigger these additional consequences. -/
+structure PresidentialRemovalConsequences where
+  ground : PresidentialRemovalGround
+  removedFromOffice : Prop
+  receivesBenefitsOfOffice : Prop
+  servesInPublicOffice : Prop
+
+def PresidentialRemovalConsequences.valid
+    (c : PresidentialRemovalConsequences) : Prop :=
+  c.removedFromOffice →
+    (match c.ground with
+    | .seriousViolationOfConstitutionOrLaw | .seriousMisconduct =>
+        ¬ c.receivesBenefitsOfOffice ∧ ¬ c.servesInPublicOffice
+    | .inabilityToPerformFunctions => True)
+
+/-- The subsection (2) disqualification follows from removal on either
+specified misconduct ground; it is not extended to inability. -/
+theorem section89_2_disqualification_for_misconduct
+    (c : PresidentialRemovalConsequences)
+    (h : c.valid)
+    (hr : c.removedFromOffice)
+    (hg : c.ground = .seriousViolationOfConstitutionOrLaw ∨
+      c.ground = .seriousMisconduct) :
+    ¬ c.receivesBenefitsOfOffice ∧ ¬ c.servesInPublicOffice := by
+  have hcon := h hr
+  cases c.ground with
+  | seriousViolationOfConstitutionOrLaw =>
+      exact hcon
+  | seriousMisconduct =>
+      exact hcon
+  | inabilityToPerformFunctions =>
+      cases hg with
+      | inl hbad => cases hbad
+      | inr hbad => cases hbad
+
 end SouthAfricaConstitution.Executive
