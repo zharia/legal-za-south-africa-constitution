@@ -4,7 +4,7 @@
 **Working branch:** `master`  
 **Tracker owner:** implementation workstream  
 **Last verified source baseline:** commit `e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49`  
-**Latest implementation commits:** `d043f48`, `eed0ed8`, `9e98d06` (section 100 national intervention grounds and NCOP safeguards; section 80 interim suspension/costs; section 101 subordinate-instrument tabling and approval). Earlier Chapter 4 refinements are recorded below.  
+**Latest implementation commits:** `4de4986` (section 89(2) removal consequences and disqualification); `d043f48`, `eed0ed8`, `9e98d06` (sections 100, 80 and 101).  
 **Current status:** active; substantial formal model; not yet a complete semantic formalisation of current constitutional law.
 
 This file is the working progress ledger. It supersedes informal status summaries. Every item is classified as complete, in progress, or externally blocked. A checkbox is not marked complete merely because a heading or data type exists: semantic coverage requires the operative rule, qualifications, exceptions and temporal scope to be represented.
@@ -28,7 +28,9 @@ This file is the working progress ledger. It supersedes informal status summarie
 - [x] Section 100 now ties each intervention ground to its corresponding factual predicate, limits assumed responsibility to the necessary extent, treats the directive as an available rather than universally mandatory step, requires written NCOP notice within 14 days when responsibility is assumed, and models the 180-day approval/disapproval termination rules and regular review.
 - [x] Section 80 now distinguishes the Court's discretionary interim suspension and costs powers, with the statutory preconditions represented and proved as implications.
 - [x] Section 101 now models conditional tabling and parliamentary approval requirements for subordinate instruments where national legislation specifies them.
-- [ ] Verify the consolidated section 80/100/101 changes and this progress update in the next Lean CI run.
+- [x] Verified the consolidated section 80/100/101 changes: Lean CI run `50265318299` passed on commit `9ec9361` (all Lean build jobs and repository guards).
+- [x] Added section 89(2): removal for serious constitutional/legal violation or serious misconduct triggers loss of office benefits and disqualification from public office; inability alone does not trigger those consequences.
+- [ ] Verify the section 89(2) implementation and this progress update in the next Lean CI run.
 
 
 - [x] Created and pinned the Lean 4 / Lake project and CI build.
