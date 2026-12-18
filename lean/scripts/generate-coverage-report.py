@@ -127,7 +127,7 @@ def render() -> str:
         f"| Partially modelled | {chapter14_classes['PARTIAL']} |",
         f"| Unmodelled | {chapter14_classes['UNMODELLED']} |",
         "",
-        "The generated source register incorporates the Chapter 14 clause audit; its 34 MODELLED records remain historical-source-only and do not establish current law.",
+        "The generated source register incorporates both clause audits. The 27 Chapter 1 PARTIAL records and 34 Chapter 14 MODELLED records remain historical-source-only and do not establish current law.",
         "",
         "## Interpretation",
         "",
