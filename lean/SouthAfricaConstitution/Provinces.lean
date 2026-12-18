@@ -129,7 +129,7 @@ inductive ProvincialExecutiveFunction where
   | coordinateProvincialAdministration
   | prepareAndInitiateProvincialLegislation
   | otherConstitutionalOrStatutoryFunction
-  | deriving DecidableEq, Repr
+  deriving DecidableEq, Repr
 
 def provincialExecutiveFunctions : List ProvincialExecutiveFunction :=
   [ .implementProvincialLegislation
