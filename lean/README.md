@@ -23,16 +23,18 @@ against authoritative law currently in force.
 
 ## Chapter 2 model
 
-The rights module catalogues the principal rights in sections 9–35, distinguishes
-holders from duty-bearers, records the contextual character of horizontal
-application under section 8(2), and represents section 36's general-application
-and reasonableness/justifiability gates separately from its five enumerated
-considerations. It also records the section 37 non-derogable provisions.
+The rights module catalogues the principal rights in sections 9–35 and
+formalises selected detail across sections 7–16 and 29. It records vertical
+and contextual horizontal application, common-law development and juristic
+persons, the section 36 limitation gates and listed-factor accounting, and
+section 37 emergency declaration, extension, derogation, non-derogable extents
+and detention safeguards. It also models section 38 standing and remedies
+and the interpretive and rights-preservation rules in section 39(1)–(3).
 
-This is a structural model, not yet a complete formalisation of the content,
-scope or judicial interpretation of each right. In particular, section 36's
-factors are considerations to be taken into account, not five independent
-Boolean hurdles.
+This remains a partial formal model, not a complete formalisation of every
+right's content, scope or judicial interpretation. Section 36's factors are
+represented as considerations that must be accounted for, not five independent
+merits hurdles.
 
 ## Build
 
