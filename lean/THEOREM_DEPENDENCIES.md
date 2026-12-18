@@ -162,6 +162,14 @@ The model distinguishes the President's oath from the Acting President's Schedul
 
 The continuity rule applies after dissolution or expiry unless the Council was dissolved following a section 139 intervention, and ends when the successor Council is declared elected.
 
+### Property expropriation factors: *Du Toit*
+
+- `PropertyExpropriation.permitted`
+  - `expropriationConsidersEveryRelevantListedCompensationCircumstance`
+  - `section25DoesNotRequireEveryListedFactorInEveryCase`
+
+The model treats section 25(3)'s listed circumstances as open-ended and case-specific: each relevant circumstance must be considered, but the entire list is not mechanically peremptory in every expropriation. This is a bounded proposition model, not a complete compensation or expropriation doctrine.
+
 ### Public participation information: *Board of Healthcare Funders* (2026)
 
 - `ParliamentaryParticipationInformationAssessment.valid`
