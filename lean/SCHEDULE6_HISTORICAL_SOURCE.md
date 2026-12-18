@@ -43,9 +43,11 @@ The Lean definitions are in `SouthAfricaConstitution/Schedules.lean`:
 
 Regression theorems check representative arithmetic, including the retained post-division increment for the amended national quota.
 
+The Lean structures `Schedule6AnnexureAQuota` and `Schedule6AnnexureARegionalRecalculation` also connect the forfeiting party's provisional allocation, the number of seats forfeited and its final allocation. They require the final allocation to equal provisional seats minus forfeited seats, constrain the final allocation to the relevant Assembly/region, and explicitly exclude the forfeiting party from the recalculation.
+
 ## Remaining source and model work
 
-- Formalise and validate all allocation steps surrounding the quota: base seats, surplus awards, provisional allocation, list forfeiture, recalculation, final allocation and repetition until seats are allocated.
+- Complete the end-to-end allocation chain: base-seat calculation, surplus award ordering, provisional totals, list-size forfeiture, recalculation, final allocation and repetition until all seats are allocated. Quotient/surplus calculations and the forfeiting-party final-seat relation are represented, but the complete iterative allocation process is not yet formalised.
 - Audit the remaining old Schedule 2 items as preserved/amended by Schedule 6 Annexure A, including provincial legislature quota and recalculation under old items 13–14.
 - Validate every formula's input domain explicitly; natural-number subtraction must not silently stand in for a legally impossible or undefined input.
 - Model the complete temporal operation of Schedule 6, distinguishing expired transition rules from provisions with continuing effect.
