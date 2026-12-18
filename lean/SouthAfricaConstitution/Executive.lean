@@ -21,6 +21,50 @@ def PresidentialOffice.compliant (p : PresidentialOffice) : Prop :=
   p.headOfState ∧ p.headOfNationalExecutive ∧
   p.upholdsDefendsAndRespectsConstitution ∧ p.promotesNationalUnityAndRepublic
 
+/-- Section 84(1)–(2): enumerated presidential powers and responsibilities.
+The model distinguishes the President's general constitutional/statutory
+authority from the specific Head-of-State functions listed in subsection (2). -/
+inductive PresidentialFunction where
+  | assentAndSignBills
+  | referBillBackToAssembly
+  | referBillToConstitutionalCourt
+  | summonHouseOrParliamentForSpecialBusiness
+  | makeConstitutionalOrStatutoryAppointmentsOutsideExecutiveHeadRole
+  | appointCommissionsOfInquiry
+  | callReferendumUnderAct
+  | receiveAndRecogniseForeignRepresentatives
+  | appointDiplomaticAndConsularRepresentatives
+  | pardonOrReprieveAndRemitPenalties
+  | conferHonours
+  deriving DecidableEq, Repr
+
+def section84EnumeratedFunctions : List PresidentialFunction :=
+  [ .assentAndSignBills, .referBillBackToAssembly,
+    .referBillToConstitutionalCourt,
+    .summonHouseOrParliamentForSpecialBusiness,
+    .makeConstitutionalOrStatutoryAppointmentsOutsideExecutiveHeadRole,
+    .appointCommissionsOfInquiry, .callReferendumUnderAct,
+    .receiveAndRecogniseForeignRepresentatives,
+    .appointDiplomaticAndConsularRepresentatives,
+    .pardonOrReprieveAndRemitPenalties, .conferHonours ]
+
+theorem section84_has_eleven_enumerated_function_classes :
+    section84EnumeratedFunctions.length = 11 := by rfl
+
+structure PresidentialPowers where
+  powersEntrustedByConstitutionOrLegislation : Prop
+  function : PresidentialFunction
+  statutoryReferendumAuthorisedByAct : Prop
+  appointmentIsOutsideHeadOfNationalExecutiveRole : Prop
+
+def PresidentialPowers.valid (p : PresidentialPowers) : Prop :=
+  p.powersEntrustedByConstitutionOrLegislation ∧
+  (match p.function with
+   | .callReferendumUnderAct => p.statutoryReferendumAuthorisedByAct
+   | .makeConstitutionalOrStatutoryAppointmentsOutsideExecutiveHeadRole =>
+       p.appointmentIsOutsideHeadOfNationalExecutiveRole
+   | _ => True)
+
 /-- Section 85(2): executive functions exercised by the President with Cabinet. -/
 inductive ExecutiveFunction where
   | implementNationalLegislation
@@ -40,15 +84,18 @@ members; a vacancy election is held within 30 days. -/
 structure PresidentialElection where
   electedByNationalAssembly : Prop
   electedFromAmongAssemblyMembers : Prop
-  firstSittingOrVacancy : Prop
+  firstSittingAfterAssemblyElection : Prop
+  fillsPresidentialVacancy : Prop
   vacancyElectionWithinDays : Nat
   chiefJusticeOrDesignatedJudgePresides : Prop
+  schedule3PartAElectionProcedureApplied : Prop
 
 def PresidentialElection.valid (e : PresidentialElection) : Prop :=
   e.electedByNationalAssembly ∧ e.electedFromAmongAssemblyMembers ∧
-  e.firstSittingOrVacancy ∧
-  (e.vacancyElectionWithinDays ≤ 30) ∧
-  e.chiefJusticeOrDesignatedJudgePresides
+  e.firstSittingAfterAssemblyElection ∧
+  (e.fillsPresidentialVacancy → e.vacancyElectionWithinDays ≤ 30) ∧
+  e.chiefJusticeOrDesignatedJudgePresides ∧
+  e.schedule3PartAElectionProcedureApplied
 
 /-- Section 87: the President assumes office within five days and takes the
 prescribed oath or affirmation. -/
@@ -100,6 +147,48 @@ inductive ActingPresidentSource where
 def actingPresidentOrder : List ActingPresidentSource :=
   [ .deputyPresident, .ministerDesignatedByPresident
   , .ministerDesignatedByCabinet, .speakerPendingAssemblyDesignation ]
+
+/-- Section 90(1): the succession sequence is activated by presidential
+absence, inability or vacancy. The Speaker's authority is provisional and
+ends when the Assembly designates one of its other members. -/
+structure ActingPresidentSuccession where
+  presidentAbsentFromRepublic : Prop
+  presidentOtherwiseUnable : Prop
+  presidentialOfficeVacant : Prop
+  source : ActingPresidentSource
+  speakerActsPendingAssemblyDesignation : Prop
+  assemblyHasDesignatedAnotherMember : Prop
+  speakerContinuesActing : Prop
+
+def ActingPresidentSuccession.triggered
+    (s : ActingPresidentSuccession) : Prop :=
+  s.presidentAbsentFromRepublic ∨ s.presidentOtherwiseUnable ∨
+  s.presidentialOfficeVacant
+
+def ActingPresidentSuccession.valid
+    (s : ActingPresidentSuccession) : Prop :=
+  s.triggered ∧
+  (s.source = .speakerPendingAssemblyDesignation →
+    s.speakerActsPendingAssemblyDesignation ∧
+    (s.assemblyHasDesignatedAnotherMember → ¬ s.speakerContinuesActing))
+
+/-- Sections 90(2)–(4): an Acting President exercises presidential powers,
+takes the prescribed oath before acting, and need not repeat it during the
+same inter-election period after having taken it once. -/
+structure ActingPresidentAuthority where
+  hasPresidentialResponsibilitiesPowersAndFunctions : Prop
+  assumesFunctions : Prop
+  prescribedOathTakenBeforeAssumption : Prop
+  previouslySwornInSameInterElectionPeriod : Prop
+  repeatsOath : Prop
+
+def ActingPresidentAuthority.valid
+    (a : ActingPresidentAuthority) : Prop :=
+  a.hasPresidentialResponsibilitiesPowersAndFunctions ∧
+  (a.assumesFunctions →
+    (a.prescribedOathTakenBeforeAssumption ∨
+      a.previouslySwornInSameInterElectionPeriod)) ∧
+  (a.previouslySwornInSameInterElectionPeriod → ¬ a.repeatsOath)
 
 /-- Section 91: Cabinet membership and appointment constraints. -/
 structure CabinetComposition where
