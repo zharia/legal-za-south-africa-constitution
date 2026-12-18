@@ -50,6 +50,10 @@
 - [x] Section 25: expropriation compensation is modelled as payable, all five listed compensation circumstances are required in the assessment, property/public-interest definitions are represented, and land-reform subsections (5)–(9) distinguish citizens' equitable access, the 19 June 1913 threshold, section 36-qualified reform measures and Parliament's separate legislation duty.
 - [x] Section 26: eviction/demolition safeguards are conditional on an eviction or demolition.
 - [x] Section 27: food, water and social security are represented as access rights.
+- [x] Section 19(3): adult-citizen voting entitlement and secret ballot are explicit; standing for public office and holding office if elected are also represented.
+- [x] Section 27(1)(c): appropriate social assistance is modelled as access when the person cannot support themselves and their dependants, not as an unconditional direct-provision guarantee.
+- [x] Section 29(2): the language-of-choice entitlement and state consideration duties are triggered only in public educational institutions; actual language provision is additionally conditional on reasonable practicability.
+- [x] Sections 30–31: language/culture and community activities are represented independently, subject to the express Bill of Rights consistency condition.
 - [x] Section 19(3): adult-citizen voting entitlement and secret ballot are separately explicit; standing for public office and holding office if elected are also represented.
 - [x] Section 27(1)(c): appropriate social assistance is modelled as access when the person cannot support themselves and their dependants, not as an unconditional direct-provision guarantee.
 - [x] Section 29(2): the language-of-choice entitlement and state consideration duties are triggered only in public educational institutions; actual language provision is additionally conditional on reasonable practicability.
