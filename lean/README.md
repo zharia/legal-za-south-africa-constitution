@@ -78,6 +78,7 @@ accounted for, not five independent merits hurdles.
 - [Chapter 9 clause audit](CHAPTER9_CLAUSE_AUDIT.tsv)
 - [Chapter 10 clause audit](CHAPTER10_CLAUSE_AUDIT.tsv)
 - [Chapter 11 clause audit](CHAPTER11_CLAUSE_AUDIT.tsv)
+- [Chapter 13 clause audit](CHAPTER13_CLAUSE_AUDIT.tsv)
 - [Chapter 12 clause audit](CHAPTER12_CLAUSE_AUDIT.tsv)
 - [Chapter 14 clause audit](CHAPTER14_CLAUSE_AUDIT.tsv)
 - [Pinned English source manifest](SOURCE_MANIFEST.tsv)
