@@ -1343,37 +1343,66 @@ theorem mazibuko_judgment_does_not_set_universal_fixed_water_quantity
   h.2
 
 
-/-- *Glenister* (paras 189–208, enessentially 213–227): where the state
-establishes an anti-corruption body to discharge its section 7(2) duties, the
-body must have adequate structural and operational independence. The state
-retains a range of reasonable institutional designs. -/
+/-- *Glenister* (majority, paras 189–196): the anti-corruption
+mechanism must have adequate structural and operational independence and
+protection from undue political interference. Secure tenure, resources and
+investigative capacity are recorded as relevant institutional features, not
+as a rigid checklist that displaces the contextual adequacy inquiry. -/
 structure GlenisterAntiCorruptionInstitution where
-  dischargesPositiveSection7Duty : Prop
   structurallyIndependent : Prop
   operationallyIndependent : Prop
+  protectedFromUnduePoliticalInterference : Prop
   secureTenureSafeguards : Prop
   adequateResources : Prop
   effectiveInvestigativeCapacity : Prop
-  stateRetainsChoiceAmongReasonableDesigns : Prop
 
 def GlenisterAntiCorruptionInstitution.adequate
     (i : GlenisterAntiCorruptionInstitution) : Prop :=
-  i.dischargesPositiveSection7Duty ∧
   i.structurallyIndependent ∧
   i.operationallyIndependent ∧
-  i.secureTenureSafeguards ∧
-  i.adequateResources ∧
-  i.effectiveInvestigativeCapacity ∧
-  i.stateRetainsChoiceAmongReasonableDesigns
+  i.protectedFromUnduePoliticalInterference
 
 theorem glenister_anti_corruption_body_requires_structural_and_operational_independence
     (i : GlenisterAntiCorruptionInstitution) (h : i.adequate) :
     i.structurallyIndependent ∧ i.operationallyIndependent := by
-  rcases h with ⟨_, hStructural, hOperational, _, _, _, _⟩
-  exact ⟨hStructural, hOperational⟩
+  exact ⟨h.1, h.2.1⟩
+
+theorem glenister_anti_corruption_body_requires_protection_from_undue_interference
+    (i : GlenisterAntiCorruptionInstitution) (h : i.adequate) :
+    i.protectedFromUnduePoliticalInterference :=
+  h.2.2
+
+/-- The State's section 7(2) assessment is distinct from the institutional
+features of the anti-corruption body itself. -/
+structure GlenisterStateDutyAssessment where
+  institution : GlenisterAntiCorruptionInstitution
+  reasonableAndEffectiveMeasures : Prop
+  internationalLawConsidered : Prop
+
+def GlenisterStateDutyAssessment.compliant
+    (a : GlenisterStateDutyAssessment) : Prop :=
+  a.institution.adequate ∧
+  a.reasonableAndEffectiveMeasures ∧
+  a.internationalLawConsidered
+
+theorem glenister_state_duty_requires_reasonable_effective_measures
+    (a : GlenisterStateDutyAssessment) (h : a.compliant) :
+    a.reasonableAndEffectiveMeasures :=
+  h.2.1
+
+theorem glenister_state_duty_considers_international_law
+    (a : GlenisterStateDutyAssessment) (h : a.compliant) :
+    a.internationalLawConsidered :=
+  h.2.2
+
+/-- The majority leaves the State a range of reasonable institutional
+designs; that choice is a constraint on prescriptive judicial design, not
+an attribute of the institution. -/
+structure GlenisterJudicialDesignDeference where
+  stateRetainsChoiceAmongReasonableDesigns : Prop
 
 theorem glenister_state_retains_reasonable_institutional_design_choice
-    (i : GlenisterAntiCorruptionInstitution) (h : i.adequate) :
-    i.stateRetainsChoiceAmongReasonableDesigns := by
-  rcases h with ⟨_, _, _, _, _, _, hDesignChoice⟩
-  exact hDesignChoice
+    (d : GlenisterJudicialDesignDeference)
+    (h : d.stateRetainsChoiceAmongReasonableDesigns) :
+    d.stateRetainsChoiceAmongReasonableDesigns :=
+  h
