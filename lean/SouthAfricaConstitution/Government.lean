@@ -125,22 +125,20 @@ theorem section41_3_court_gate_requires_exhaustion
 
 /-- Section 41(4): where the court is not satisfied that section 41(3)'s
 requirements have been met, it has a discretion to remit the dispute.
-This records the trigger and discretionary power, not a duty to remit. -/
+The model records legal permission, not an obligation to remit. -/
 structure DisputeRemittal where
   dispute : IntergovernmentalDispute
   courtNotSatisfiedRequirementsMet : Prop
-  courtExercisesRemittalDiscretion : Prop
+  remittalLegallyPermitted : Prop
 
 def DisputeRemittal.authorised (r : DisputeRemittal) : Prop :=
-  r.courtNotSatisfiedRequirementsMet →
-    r.courtExercisesRemittalDiscretion
+  r.courtNotSatisfiedRequirementsMet → r.remittalLegallyPermitted
 
-theorem section41_4_remittal_requires_court_dissatisfaction
+theorem section41_4_trigger_permits_remittal
     (r : DisputeRemittal)
     (h : r.authorised)
-    (hRemit : r.courtExercisesRemittalDiscretion) :
-    r.courtNotSatisfiedRequirementsMet := by
-  by_contra hNot
-  exact hRemit (h (by assumption))
+    (hTrigger : r.courtNotSatisfiedRequirementsMet) :
+    r.remittalLegallyPermitted :=
+  h hTrigger
 
 end SouthAfricaConstitution.Government
