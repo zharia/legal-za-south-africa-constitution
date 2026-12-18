@@ -4,7 +4,7 @@
 **Working branch:** `master`  
 **Tracker owner:** implementation workstream  
 **Last verified source baseline:** commit `e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49`  
-**Latest implementation commits:** `b48c70c` (section 95 oath prerequisite/domain correction); `5d91300` (section 94 continuity and section 95 oath model); `2bba10a` (corrected section 89(2) proof); `4de4986` (initial section 89(2) model); `d043f48`, `eed0ed8`, `9e98d06` (sections 100, 80 and 101).  
+**Latest implementation commits:** `31a252f` (sections 84, 86 and 90); `b48c70c` (section 95 oath prerequisite/domain correction); `5d91300` (section 94 continuity and section 95 oath model); `2bba10a` (corrected section 89(2) proof); `4de4986` (initial section 89(2) model); `d043f48`, `eed0ed8`, `9e98d06` (sections 100, 80 and 101).  
 **Current status:** active; substantial formal model; not yet a complete semantic formalisation of current constitutional law.
 
 This file is the working progress ledger. It supersedes informal status summaries. Every item is classified as complete, in progress, or externally blocked. A checkbox is not marked complete merely because a heading or data type exists: semantic coverage requires the operative rule, qualifications, exceptions and temporal scope to be represented.
@@ -33,7 +33,11 @@ This file is the working progress ledger. It supersedes informal status summarie
 - [x] Inspected failed Lean CI run `50265831365` (commit `8a4ba40`): `Executive.lean` section 89 theorem failed because Lean did not reduce a match on the structure projection in the attempted case split.
 - [x] Corrected the theorem by rewriting the explicit ground equality into the validity hypothesis (`2bba10a`).
 - [x] Added section 94 post-election executive continuity and section 95 oath-before-function prerequisites (`5d91300`, domain corrected in `b48c70c`).
-- [ ] Verify corrected section 89, sections 94–95, and this documentation in the next Lean CI run.
+- [x] Verified corrected section 89 and sections 94–95: Lean CI runs `50266150800`, `50266169725`, `50266184351` and `50266207863` all passed; deployment run `50266209153` passed.
+- [x] Formalised section 84's eleven enumerated presidential function classes, including conditional authority for statutory referenda and non-executive appointments.
+- [x] Corrected section 86 so the 30-day election deadline applies only to a vacancy election; included the Schedule 3 Part A procedure.
+- [x] Expanded section 90 to represent the triggering circumstances, provisional Speaker role, presidential powers, oath-before-assumption and repeat-oath exception.
+- [ ] Verify the section 84/86/90 changes in the Lean CI run triggered by `31a252f`.
 
 
 - [x] Created and pinned the Lean 4 / Lake project and CI build.
@@ -59,7 +63,7 @@ This file is the working progress ledger. It supersedes informal status summarie
 
 ### 2.1 Clause-level constitutional semantics
 
-**Current implementation notes:** Chapter 3 models section 41(3)'s court-access gate and section 41(4)'s discretionary remittal permission. Chapter 4 has targeted refinements to sections 77–79 and section 80. Chapter 5 now ties section 100 intervention grounds to their respective predicates and captures its NCOP notice/approval safeguards; section 101 includes conditional tabling and approval rules. These targeted refinements do not constitute exhaustive clause audits of those chapters.
+**Current implementation notes:** Chapter 3 models section 41(3)'s court-access gate and section 41(4)'s discretionary remittal permission. Chapter 4 has targeted refinements to sections 77–79 and section 80. Chapter 5 now models section 84's enumerated presidential functions, section 86's vacancy-only 30-day deadline, section 90's acting-presidential succession/oath rules, section 89(2)'s removal consequences, sections 94–95 continuity/oath rules, section 100 intervention grounds to their respective predicates and captures its NCOP notice/approval safeguards; section 101 includes conditional tabling and approval rules. These targeted refinements do not constitute exhaustive clause audits of those chapters.
 
 - [x] Create a section-level source-to-module index for sections 1–243.
 - [ ] Complete the clause-by-clause matrix beneath each section: every subsection and paragraph needs a source citation, amendment status, model location and coverage classification. The section index has detected six omitted/defective heading labels and records them explicitly.
