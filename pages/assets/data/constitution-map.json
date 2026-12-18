@@ -7,7 +7,7 @@
       "number": 1,
       "title": "Chapter 1: Founding provisions",
       "range": "1–6",
-      "file": "01.html",
+      "file": "01.md",
       "sections": [
         {
           "id": "section-1-0",
@@ -52,7 +52,7 @@
       "number": 2,
       "title": "Chapter 2: Bill of rights",
       "range": "7–39",
-      "file": "02.html",
+      "file": "02.md",
       "sections": [
         {
           "id": "section-2-0",
@@ -259,7 +259,7 @@
       "number": 3,
       "title": "Chapter 3: Co-operative government",
       "range": "40–41",
-      "file": "03.html",
+      "file": "03.md",
       "sections": [
         {
           "id": "section-3-0",
@@ -280,7 +280,7 @@
       "number": 4,
       "title": "Chapter 4: Parliament",
       "range": "42–82",
-      "file": "04.html",
+      "file": "04.md",
       "sections": [
         {
           "id": "section-4-0",
@@ -535,7 +535,7 @@
       "number": 5,
       "title": "Chapter 5: The President and National Executive",
       "range": "83–102",
-      "file": "05.html",
+      "file": "05.md",
       "sections": [
         {
           "id": "section-5-0",
@@ -658,7 +658,7 @@
       "number": 6,
       "title": "Chapter 6: Provinces",
       "range": "103–150",
-      "file": "06.html",
+      "file": "06.md",
       "sections": [
         {
           "id": "section-6-0",
@@ -949,7 +949,7 @@
       "number": 7,
       "title": "Chapter 7: Local Government",
       "range": "151–164",
-      "file": "07.html",
+      "file": "07.md",
       "sections": [
         {
           "id": "section-7-0",
@@ -1042,7 +1042,7 @@
       "number": 8,
       "title": "Chapter 8: Courts and Administration of Justice",
       "range": "165–180",
-      "file": "08.html",
+      "file": "08.md",
       "sections": [
         {
           "id": "section-8-0",
@@ -1147,7 +1147,7 @@
       "number": 9,
       "title": "Chapter 9: State Institutions Supporting Constitutional Democracy",
       "range": "181–194",
-      "file": "09.html",
+      "file": "09.md",
       "sections": [
         {
           "id": "section-9-0",
@@ -1240,7 +1240,7 @@
       "number": 10,
       "title": "Chapter 10: Public Administration",
       "range": "195–197",
-      "file": "10.html",
+      "file": "10.md",
       "sections": [
         {
           "id": "section-10-0",
@@ -1267,7 +1267,7 @@
       "number": 11,
       "title": "Chapter 11: Security Services",
       "range": "198–210",
-      "file": "11.html",
+      "file": "11.md",
       "sections": [
         {
           "id": "section-11-0",
@@ -1354,7 +1354,7 @@
       "number": 12,
       "title": "Chapter 12: Traditional Leaders",
       "range": "211–212",
-      "file": "12.html",
+      "file": "12.md",
       "sections": [
         {
           "id": "section-12-0",
@@ -1375,7 +1375,7 @@
       "number": 13,
       "title": "Chapter 13: Finance",
       "range": "",
-      "file": "13.html",
+      "file": "13.md",
       "sections": [
         {
           "id": "section-13-0",
@@ -1492,7 +1492,7 @@
       "number": 14,
       "title": "Chapter 14: General Provisions",
       "range": "",
-      "file": "14.html",
+      "file": "14.md",
       "sections": [
         {
           "id": "section-14-0",
