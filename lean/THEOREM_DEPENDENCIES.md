@@ -146,6 +146,14 @@ The model distinguishes the President's oath from the Acting President's Schedul
 
 The continuity rule applies after dissolution or expiry unless the Council was dissolved following a section 139 intervention, and ends when the successor Council is declared elected.
 
+### Public participation information: *Board of Healthcare Funders* (2026)
+
+- `ParliamentaryParticipationInformationAssessment.valid`
+  - `bhf_information_sufficiency_is_subject_matter_specific`
+  - `bhf_participation_information_is_not_substantive_rationality_review`
+
+The CCT 251/25 unanimous judgment requires information sufficient for meaningful engagement, assessed by reference to the subject matter and legislative importance/impact. It does not impose a universal requirement for perfect or finalised information, and it distinguishes procedural participation review from substantive rationality. This is not a factual conclusion about any Bill. The separate CCT 269/25 majority and minority reasons are not collapsed into this model.
+
 ### Public participation: *Doctors for Life*
 
 - `AssemblyPublicParticipation.compliant`
