@@ -68,6 +68,9 @@ def main() -> None:
     du_toit = by_citation.get("[2005] ZACC 9")
     if du_toit is None or du_toit["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "section25DoesNotRequireEveryListedFactorInEveryCase" not in du_toit["model_link"]:
         raise SystemExit("Du Toit section 25(3) relevance proposition must be linked to its bounded model")
+    law_society = by_citation.get("[2018] ZACC 51")
+    if law_society is None or law_society["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "section231_no_signature_undermining_existing_access_right" not in law_society["model_link"] or "Cameron and Froneman JJ" not in law_society["limitations"]:
+        raise SystemExit("Law Society section 231(1) majority constraint must be linked and separate concurring reasons preserved")
     hsf = by_citation.get("[2014] ZACC 32")
     if hsf is None or hsf["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "HSFInstitutionalIndependenceAssessment.majorityAdequate" not in hsf["model_link"] or "Cameron J" not in hsf["limitations"]:
         raise SystemExit("HSF majority adequate-independence proposition must remain distinct from Cameron J's concurrence")
@@ -87,7 +90,7 @@ def main() -> None:
     targeted = sum(row["integration_status"] == "TARGETED_PROPOSITION_MODELLED" for row in rows)
     lineage = sum(row["integration_status"] == "INTERPRETIVE_LINEAGE_MODELLED" for row in rows)
     initial = sum(row["integration_status"] == "INITIAL_REFERENCE_ONLY" for row in rows)
-    if (targeted, lineage, initial) != (9, 1, 2):
+    if (targeted, lineage, initial) != (10, 1, 1):
         raise SystemExit(f"Unexpected bounded case-law integration counts: {(targeted, lineage, initial)}")
     print(f"Validated {len(rows)} Constitutional Court authority records: {targeted} targeted propositions modelled, {lineage} remedial-lineage models, {initial} initial references; none is represented as fully integrated.")
 
