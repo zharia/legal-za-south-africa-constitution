@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path("..")
 REGISTER = Path("CLAUSE_COVERAGE.tsv")
 INDEX = Path("PROVISION_COVERAGE.tsv")
+UNNUMBERED_REGISTER = Path("UNNUMBERED_TEXT_REGISTER.tsv")
 CHAPTER1_AUDIT = Path("CHAPTER1_CLAUSE_AUDIT.tsv")
 CHAPTER2_AUDIT = Path("CHAPTER2_CLAUSE_AUDIT.tsv")
 CHAPTER3_AUDIT = Path("CHAPTER3_CLAUSE_AUDIT.tsv")
@@ -35,7 +36,7 @@ HEADER = [
 COMMENTS = (
     "# Clause-level source register generated from the pinned English Markdown snapshot.\n"
     "# Source baseline commit: e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49\n"
-    "# IMPORTANT: Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 7, Chapter 8, Chapter 9, Chapter 10, Chapter 11, Chapter 12, Chapter 13 and Chapter 14 outcomes are joined from clause audits and remain HISTORICAL_SOURCE_ONLY; all other clauses are UNASSESSED. Module mapping alone is not proof of semantic coverage.\n"
+    "# IMPORTANT: Chapter 1–14 numbered-clause outcomes are joined from clause audits and remain HISTORICAL_SOURCE_ONLY. Unnumbered text spans are source-classified from UNNUMBERED_TEXT_REGISTER.tsv; their semantic_assessment remains UNASSESSED. Module mapping alone is not proof of semantic coverage.\n"
     "# line_start/line_end are 1-based source-file lines. Clause paths are inferred from ordered-list indentation and require editorial validation.\n"
 )
 
@@ -62,6 +63,15 @@ def main() -> None:
     }
     if len(audit_rows) != 1579 or len(audit_by_span) != 1579:
         raise SystemExit("Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 7, Chapter 8, Chapter 9, Chapter 10, Chapter 11, Chapter 12, Chapter 13 and Chapter 14 clause audits must contain 1579 unique numbered-clause source spans")
+
+    with UNNUMBERED_REGISTER.open(encoding="utf-8", newline="") as handle:
+        unnumbered_rows = list(csv.DictReader(handle, delimiter="\\t"))
+    unnumbered_by_span = {
+        (row["source_file"], int(row["line_start"]), int(row["line_end"])): row
+        for row in unnumbered_rows
+    }
+    if len(unnumbered_rows) != 121 or len(unnumbered_by_span) != 121:
+        raise SystemExit("UNNUMBERED_TEXT_REGISTER.tsv must contain 121 unique source spans")
 
     source_sections: dict[int, dict[str, object]] = {}
     for source in SOURCE_FILES:
@@ -191,6 +201,7 @@ def main() -> None:
         flush_plain()
 
     audited_spans: set[tuple[int, str, int, int]] = set()
+    classified_unnumbered_spans: set[tuple[str, int, int]] = set()
     for row in rows:
         if row[0] != "clause":
             continue
@@ -201,8 +212,17 @@ def main() -> None:
             row[8] = audit["coverage_class"]
             row[9] = audit["legal_currency_status"]
             audited_spans.add(key)
+        elif row[2] == "text":
+            source_key = (str(row[3]), int(row[4]), int(row[5]))
+            unnumbered = unnumbered_by_span.get(source_key)
+            if unnumbered is None:
+                raise SystemExit(f"Unnumbered source span has no reconciliation record: {source_key}")
+            row[7] = unnumbered["review_status"]
+            classified_unnumbered_spans.add(source_key)
     if audited_spans != set(audit_by_span):
         raise SystemExit("Chapter clause audits do not match generated source spans")
+    if classified_unnumbered_spans != set(unnumbered_by_span):
+        raise SystemExit("Unnumbered source register does not match generated source spans")
 
     body = "\n".join("\t".join(str(value if value is not None else "") for value in row) for row in rows)
     generated = COMMENTS + "\t".join(HEADER) + "\n" + body + "\n"
