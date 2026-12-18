@@ -118,32 +118,7 @@ theorem section7_fulfil_requires_positive_measures_record
     c.dischargeCriterion .fulfil =
       c.positiveMeasuresToRealiseTheRight := by rfl
 
-/-- A discharge record for an applicable right/duty pair must establish
-the criterion corresponding to that duty. It cannot use evidence of one
-kind of state action as a proxy for a different section 7(2) duty. -/
-structure Section7DutyDischargeRecord where
-  right : Right
-  duty : StateDuty
-  content : Section7DutyContent
-  dutyApplicable : Prop
-  criterionEstablished : Prop
 
-def Section7DutyDischargeRecord.valid
-    (r : Section7DutyDischargeRecord) : Prop :=
-  r.dutyApplicable →
-    (r.criterionEstablished →
-      r.content.dischargeCriterion r.duty)
-
-/-- Where a duty is applicable, evidence establishing its recorded
-criterion must entail the criterion appropriate to that particular
-section 7(2) duty. -/
-theorem section7_applicable_duty_uses_its_own_criterion
-    (r : Section7DutyDischargeRecord)
-    (hValid : r.valid)
-    (hApplicable : r.dutyApplicable)
-    (hEvidence : r.criterionEstablished) :
-    r.content.dischargeCriterion r.duty :=
-  hValid hApplicable hEvidence
 
 /-- Public and private duty-bearing actors recognised by section 8. -/
 inductive DutyBearer where
@@ -187,6 +162,33 @@ inductive Right where
   | accessToCourts
   | arrestedDetainedAccusedPersons
   deriving DecidableEq, Repr
+
+/-- A discharge record for an applicable right/duty pair must establish
+the criterion corresponding to that duty. It cannot use evidence of one
+kind of state action as a proxy for a different section 7(2) duty. -/
+structure Section7DutyDischargeRecord where
+  right : Right
+  duty : StateDuty
+  content : Section7DutyContent
+  dutyApplicable : Prop
+  criterionEstablished : Prop
+
+def Section7DutyDischargeRecord.valid
+    (r : Section7DutyDischargeRecord) : Prop :=
+  r.dutyApplicable →
+    (r.criterionEstablished →
+      r.content.dischargeCriterion r.duty)
+
+/-- Where a duty is applicable, evidence establishing its recorded
+criterion must entail the criterion appropriate to that particular
+section 7(2) duty. -/
+theorem section7_applicable_duty_uses_its_own_criterion
+    (r : Section7DutyDischargeRecord)
+    (hValid : r.valid)
+    (hApplicable : r.dutyApplicable)
+    (hEvidence : r.criterionEstablished) :
+    r.content.dischargeCriterion r.duty :=
+  hValid hApplicable hEvidence
 
 /-- Every principal Chapter 2 right is kept in the section 7(2) duty
 assessment domain. -/
