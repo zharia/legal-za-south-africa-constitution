@@ -2,6 +2,7 @@ import Lean
 import SouthAfricaConstitution.Rights
 import SouthAfricaConstitution.Rights.Detailed
 import SouthAfricaConstitution.Government
+import SouthAfricaConstitution.Parliament
 
 /-!
 # South African Constitution — formal model
