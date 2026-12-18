@@ -751,6 +751,16 @@
           "title": "Motions of no confidence",
           "slug": "motions-of-no-confidence",
           "line": 194
+        },
+        {
+          "id": "section-5-95",
+          "number": "95",
+          "title": "Oath or affirmation",
+          "slug": "oath-or-affirmation",
+          "line": 123,
+          "chapter": 5,
+          "file": "05.md",
+          "type": "section"
         }
       ]
     },
@@ -1089,6 +1099,17 @@
           "title": "Interpretation of conflicts",
           "slug": "interpretation-of-conflicts",
           "line": 491
+        },
+        {
+          "id": "source-heading-6",
+          "number": "—",
+          "title": "Conflicts between national and provincial legislation",
+          "slug": "",
+          "line": 450,
+          "chapter": 6,
+          "file": "06.md",
+          "type": "section",
+          "sourceHeading": true
         }
       ]
     },
@@ -1424,6 +1445,17 @@
           "title": "Removal from office",
           "slug": "removal-from-office",
           "line": 140
+        },
+        {
+          "id": "source-heading-9",
+          "number": "—",
+          "title": "Independent Authority to Regulate Broadcasting",
+          "slug": "",
+          "line": 113,
+          "chapter": 9,
+          "file": "09.md",
+          "type": "section",
+          "sourceHeading": true
         }
       ]
     },
@@ -1712,6 +1744,17 @@
           "title": "Municipal loans",
           "slug": "a-municipal-loans",
           "line": 243
+        },
+        {
+          "id": "source-heading-13",
+          "number": "—",
+          "title": "Provincial Revenue Funds",
+          "slug": "",
+          "line": 166,
+          "chapter": 13,
+          "file": "13.md",
+          "type": "section",
+          "sourceHeading": true
         }
       ]
     },
