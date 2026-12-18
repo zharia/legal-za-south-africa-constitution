@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Validate the source-line clause register without treating it as semantic coverage."""
+
+from __future__ import annotations
+
+import csv
+import sys
+from pathlib import Path
+
+ROOT = Path("..")
+REGISTER = Path("CLAUSE_COVERAGE.tsv")
+INDEX = Path("PROVISION_COVERAGE.tsv")
+REQUIRED_COLUMNS = {
+    "record_type", "section", "clause_path", "source_file", "line_start",
+    "line_end", "lean_module", "source_mapping_status",
+    "semantic_assessment", "legal_currency_status", "notes",
+}
+
+
+def fail(message: str) -> None:
+    print(f"Clause coverage validation failed: {message}", file=sys.stderr)
+    raise SystemExit(1)
+
+
+def main() -> None:
+    if not REGISTER.is_file() or not INDEX.is_file():
+        fail("missing CLAUSE_COVERAGE.tsv or PROVISION_COVERAGE.tsv")
+
+    with REGISTER.open(encoding="utf-8", newline="") as handle:
+        lines = [line for line in handle if not line.startswith("#")]
+    if not lines:
+        fail("register contains no tabular data")
+    reader = csv.DictReader(lines, delimiter="\\t")
+    if not REQUIRED_COLUMNS.issubset(reader.fieldnames or []):
+        fail("register columns do not match the required schema")
+    rows = list(reader)
+
+    with INDEX.open(encoding="utf-8", newline="") as handle:
+        index_rows = list(csv.DictReader(handle, delimiter="\\t"))
+    expected = {int(row["section"]): row for row in index_rows}
+    sections = [row for row in rows if row["record_type"] == "section"]
+    clauses = [row for row in rows if row["record_type"] == "clause"]
+
+    if len(sections) != 243 or {int(row["section"]) for row in sections} != set(range(1, 244)):
+        fail("register must contain exactly one section record for each section 1–243")
+    if len(sections) + len(clauses) != len(rows):
+        fail("unknown record_type encountered")
+
+    missing_headings = 0
+    for row in sections:
+        number = int(row["section"])
+        source = expected.get(number)
+        if source is None:
+            fail(f"section {number} is absent from PROVISION_COVERAGE.tsv")
+        if row["source_file"] != source["source"] or row["lean_module"] != source["lean_module"]:
+            fail(f"section {number} source/module mapping differs from PROVISION_COVERAGE.tsv")
+        if row["semantic_assessment"] != "UNASSESSED":
+            fail(f"section {number} was incorrectly marked semantically assessed")
+        if row["legal_currency_status"] != "NOT_A_CURRENT_LAW_AUDIT":
+            fail(f"section {number} overstates legal currency")
+        if row["source_mapping_status"] == "SOURCE_HEADING_MISSING_OR_DEFECTIVE":
+            missing_headings += 1
+            if row["line_start"] or row["line_end"]:
+                fail(f"section {number} has invalid source line numbers")
+        else:
+            validate_lines(row, number)
+
+    for row in clauses:
+        number = int(row["section"])
+        if number not in expected:
+            fail(f"clause references unknown section {number}")
+        if row["semantic_assessment"] != "UNASSESSED":
+            fail(f"section {number} clause {row['clause_path']} was marked assessed")
+        if row["legal_currency_status"] != "NOT_A_CURRENT_LAW_AUDIT":
+            fail(f"section {number} clause {row['clause_path']} overstates legal currency")
+        validate_lines(row, number)
+
+    if missing_headings != 6:
+        fail(f"expected six explicitly recorded missing/defective headings, found {missing_headings}")
+
+    print(
+        f"Validated {len(sections)} section records and {len(clauses)} clause/text records; "
+        f"{missing_headings} source-heading defects remain explicit. "
+        "No semantic or current-law coverage is inferred."
+    )
+
+
+def validate_lines(row: dict[str, str], section: int) -> None:
+    source = ROOT / row["source_file"]
+    if not source.is_file():
+        fail(f"section {section} source file not found: {row['source_file']}")
+    try:
+        start, end = int(row["line_start"]), int(row["line_end"])
+    except ValueError:
+        fail(f"section {section} has missing/non-numeric source line numbers")
+    line_count = len(source.read_text(encoding="utf-8").splitlines())
+    if start < 1 or end < start or end > line_count:
+        fail(
+            f"section {section} has out-of-range source lines "
+            f"{start}–{end} in {row['source_file']} ({line_count} lines)"
+        )
+
+
+if __name__ == "__main__":
+    main()
