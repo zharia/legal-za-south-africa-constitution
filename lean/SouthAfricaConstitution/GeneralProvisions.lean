@@ -28,16 +28,50 @@ structure InternationalAgreementStatus where
   consistentWithConstitutionAndActs : Prop
   bindingWhenConstitutionTookEffect : Prop
 
+/-- Section 231(2)–(3): ordinary agreements require approval by both
+Houses to bind the Republic. The specified technical, administrative or
+executive agreements, and agreements not requiring ratification or accession,
+bind when entered into by the national executive without that approval.
+Tabling within a reasonable time is a separate duty, not a condition of
+binding. -/
 def InternationalAgreementStatus.bindsRepublic
     (a : InternationalAgreementStatus) : Prop :=
   a.bindingWhenConstitutionTookEffect ∨
   (a.enteredByNationalExecutive ∧
     (match a.kind with
      | .ordinaryAgreement => a.approvedByNationalAssembly ∧ a.approvedByNCOP
-     | .technicalAdministrativeOrExecutive =>
-         a.tabledInBothHousesWithinReasonableTime
-     | .noRatificationOrAccessionRequired =>
-         a.tabledInBothHousesWithinReasonableTime))
+     | .technicalAdministrativeOrExecutive => True
+     | .noRatificationOrAccessionRequired => True))
+
+/-- Section 231(3)'s tabling duty applies to agreements in either exceptional
+class. It is deliberately separate from the binding rule above. -/
+def InternationalAgreementStatus.mustBeTabledInBothHousesWithinReasonableTime
+    (a : InternationalAgreementStatus) : Prop :=
+  a.enteredByNationalExecutive ∧
+    (match a.kind with
+     | .ordinaryAgreement => False
+     | .technicalAdministrativeOrExecutive => True
+     | .noRatificationOrAccessionRequired => True)
+
+def InternationalAgreementStatus.compliesWithTablingDuty
+    (a : InternationalAgreementStatus) : Prop :=
+  a.mustBeTabledInBothHousesWithinReasonableTime →
+    a.tabledInBothHousesWithinReasonableTime
+
+theorem technical_agreement_binds_without_prior_tabling
+    (a : InternationalAgreementStatus)
+    (hEntered : a.enteredByNationalExecutive)
+    (hKind : a.kind = .technicalAdministrativeOrExecutive) :
+    a.bindsRepublic := by
+  simp [InternationalAgreementStatus.bindsRepublic, hEntered, hKind]
+
+theorem technical_agreement_has_separate_tabling_duty
+    (a : InternationalAgreementStatus)
+    (hEntered : a.enteredByNationalExecutive)
+    (hKind : a.kind = .technicalAdministrativeOrExecutive) :
+    a.mustBeTabledInBothHousesWithinReasonableTime := by
+  simp [InternationalAgreementStatus.mustBeTabledInBothHousesWithinReasonableTime,
+    hEntered, hKind]
 
 def InternationalAgreementStatus.provisionIsDomesticLaw
     (a : InternationalAgreementStatus) : Prop :=
@@ -204,9 +238,18 @@ structure CharterOfRights where
   consistentWithConstitution : Prop
   amplifiesCultureOfDemocracyAndHumanRights : Prop
 
+/-- Section 234 authorises Parliament to adopt Charters of Rights
+consistent with the Constitution. Deepening the culture of democracy is the
+stated constitutional purpose, not an additional factual validity test. -/
 def CharterOfRights.valid (c : CharterOfRights) : Prop :=
-  c.enactedByParliament ∧ c.consistentWithConstitution ∧
-  c.amplifiesCultureOfDemocracyAndHumanRights
+  c.enactedByParliament ∧ c.consistentWithConstitution
+
+theorem charter_validity_requires_enactment_and_consistency_only
+    (c : CharterOfRights)
+    (hEnacted : c.enactedByParliament)
+    (hConsistent : c.consistentWithConstitution) :
+    c.valid := by
+  exact ⟨hEnacted, hConsistent⟩
 
 /-- Section 239: national and provincial legislation each include their
 respective subordinate legislation and qualifying pre-commencement law. -/
