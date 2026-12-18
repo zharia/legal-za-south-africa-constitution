@@ -133,7 +133,9 @@ def StandardAssessment.hasExplicitAssumptions
 assessment from being presented as a settled conclusion. -/
 def StandardAssessment.isSettled
     (a : StandardAssessment) : Bool :=
-  a.outcome != .unresolved &&
-  a.reviewState != .unreviewed
+  match a.outcome, a.reviewState with
+  | .unresolved, _ => false
+  | _, .unreviewed => false
+  | _, _ => true
 
 end SouthAfricaConstitution.Interpretation
