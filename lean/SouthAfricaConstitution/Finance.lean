@@ -482,6 +482,14 @@ def FinancialAndFiscalCommissionComposition.valid
   f.organisedLocalGovernmentConsultedOnItsTwoNominees ∧
   f.appropriateExpertise ∧ f.termsEstablishedByNationalLegislation
 
+theorem section221_oneA_requires_both_list_compilation_participation_routes
+    (f : FinancialAndFiscalCommissionComposition)
+    (h : f.valid) :
+    f.nationalLawProvidesForPremiersParticipationInListCompilation ∧
+    f.nationalLawProvidesForOrganisedLocalGovernmentParticipationInListCompilation := by
+  rcases h with ⟨_, _, _, _, _, _, _, hPremiers, hOrganisedLocalGovernment, _⟩
+  exact ⟨hPremiers, hOrganisedLocalGovernment⟩
+
 /-- Section 222: regular FFC reports to Parliament and provincial
 legislatures. -/
 structure FinancialAndFiscalCommissionReporting where
