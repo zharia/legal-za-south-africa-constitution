@@ -262,6 +262,68 @@ theorem glenister_no_valid_assessment_without_international_law_consideration
   exact hNotConsidered h.2.2
 
 
+/-! ## Helen Suzman Foundation: adequate, not absolute, independence -/
+
+/--
+The majority in Helen Suzman Foundation v President (2014) ZACC 32 held
+that the DPCI need not be absolutely independent. Its institutional location
+within SAPS and ministerial oversight were not, without more, disqualifying;
+the controlling question was whether autonomy-protecting features secured
+adequate structural and operational independence. This record captures
+that limited majority standard. It does not encode Cameron J's separate
+concurrence on the appointment of the National Head.
+-/
+structure HSFInstitutionalIndependenceAssessment where
+  absoluteIndependence : Prop
+  adequateAutonomyProtectingFeatures : Prop
+  locatedWithinSAPS : Prop
+  ministerialOversight : Prop
+
+def HSFInstitutionalIndependenceAssessment.majorityAdequate
+    (a : HSFInstitutionalIndependenceAssessment) : Prop :=
+  a.adequateAutonomyProtectingFeatures
+
+/-- Adequate independence is not identical to absolute independence. -/
+theorem hsf_adequate_independence_does_not_require_absolute :
+    ∃ a : HSFInstitutionalIndependenceAssessment,
+      a.majorityAdequate ∧ ¬ a.absoluteIndependence := by
+  refine ⟨{
+    absoluteIndependence := False
+    adequateAutonomyProtectingFeatures := True
+    locatedWithinSAPS := False
+    ministerialOversight := False
+  }, ?_, ?_⟩
+  · trivial
+  · trivial
+
+/-- Location within SAPS is not, by itself, a bar to adequate independence. -/
+theorem hsf_saps_location_not_per_se_disqualifying :
+    ∃ a : HSFInstitutionalIndependenceAssessment,
+      a.locatedWithinSAPS ∧ a.majorityAdequate := by
+  refine ⟨{
+    absoluteIndependence := False
+    adequateAutonomyProtectingFeatures := True
+    locatedWithinSAPS := True
+    ministerialOversight := False
+  }, ?_, ?_⟩
+  · trivial
+  · trivial
+
+/-- Ministerial oversight is not, by itself, incompatible with adequate
+independence; the autonomy-protecting features remain the decisive inquiry. -/
+theorem hsf_ministerial_oversight_not_per_se_disqualifying :
+    ∃ a : HSFInstitutionalIndependenceAssessment,
+      a.ministerialOversight ∧ a.majorityAdequate := by
+  refine ⟨{
+    absoluteIndependence := False
+    adequateAutonomyProtectingFeatures := True
+    locatedWithinSAPS := False
+    ministerialOversight := True
+  }, ?_, ?_⟩
+  · trivial
+  · trivial
+
+
 /-- Every principal Chapter 2 right is kept in the section 7(2) duty
 assessment domain. -/
 def allBillOfRights : List Right :=
