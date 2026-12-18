@@ -38,7 +38,7 @@ seo_image_alt: "Union Buildings in Pretoria"
         <p class="small-note">The chapter index will appear here. If interactive scripts are unavailable, use the source contents page below.</p>
       </div>
     </section>
-    <div class="callout explorer-note"><strong>About the source:</strong> this explorer is generated from the repository's pinned English contents index. That corpus is a historical source snapshot, not a verified consolidated statement of current law. Some entries in the source contents contain numbering or editorial irregularities; the explorer preserves source labels rather than silently correcting legal text. Consult the official government publication for the current authoritative text.</div>
+    <div class="callout explorer-note"><strong>About the source:</strong> this explorer is generated from the repository's pinned English contents index. That corpus is a historical source snapshot, not a verified consolidated statement of current law. The source contents repeats section labels 53 and 193 and leaves some section-like headings unnumbered. The explorer preserves repeated labels and presents those headings separately rather than silently assigning numbers or altering legal text. Consult the official government publication for the current authoritative text.</div>
     <div class="page-links"><a href="https://github.com/zharia/south-africa-constitution/blob/master/en/0-3-contents.md">Open the source contents ↗</a><a href="https://www.gov.za/documents/constitution-republic-south-africa-1996">Official government Constitution ↗</a><a href="{{ '/constitution/' | relative_url }}">Constitution overview</a></div>
   </div>
 </section>
