@@ -22,6 +22,7 @@ From the `lean/` directory, with the pinned toolchain installed:
 lake build
 bash scripts/check-source-baseline.sh
 bash scripts/check-provision-index.sh
+python3 scripts/check-provision-variants.py
 python3 scripts/check-section7-matrix.py
 python3 scripts/check-case-law-register.py
 python3 scripts/check-clause-review-log.py
