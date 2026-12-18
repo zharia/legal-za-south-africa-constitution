@@ -133,3 +133,38 @@ numbering defects and three headings with omitted section numbers:
 The Lean model and coverage index use the constitutional section numbers.
 The original Markdown files remain unchanged and their Git object IDs are
 pinned in the source manifest.
+
+
+## Historical source: Schedule 6 Annexure A regional allocation formula
+
+The supplied 1996 text of Schedule 6 Annexure A, item 4, changes the lead-in to
+item 5 of Schedule 2 to the previous Constitution; it does not replace the
+regional allocation paragraphs themselves. Those paragraphs therefore require
+the 1993 Constitution, Act 200 of 1993, Schedule 2, item 5(a)–(g).
+
+The Department of Justice's official consolidated copy of the 1993 Constitution
+contains that Schedule 2 text on PDF pages 124–125:
+
+- https://www.justice.gov.za/legislation/constitution/history/interim/interim.pdf#page=124
+
+The preserved regional method is:
+
+1. Determine the regional quota as the regional vote total divided by the
+   reserved regional seats plus one, then add one after disregarding fractions.
+2. Determine each party's base seats by dividing its regional votes by that
+   quota.
+3. Allocate unfilled seats in sequence of the highest remaining party surpluses.
+4. Aggregate the base and surplus awards into provisional regional and national
+   allocations; item 5(g) makes them final unless item 7 requires recalculation.
+5. Item 7 recalculates regional allocations after a party forfeits seats for
+   insufficient candidate lists. Its amended regional quota also adds one
+   after the integer division. The national recalculation in item 7(3) follows
+   the same quotient-plus-one pattern.
+
+The 1993 Schedule 2 item 2 regional seat table is not hard-coded into the
+current Annexure A model: Annexure A item 2 replaced that fixed proposed
+determination with Commission-determined regional seat numbers for the next
+election, based on scientifically based voter data and representations. The
+Lean model therefore treats the number of reserved seats as an input rather
+than reusing superseded historical counts.
+
