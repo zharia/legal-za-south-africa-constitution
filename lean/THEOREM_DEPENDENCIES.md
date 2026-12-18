@@ -50,6 +50,8 @@ These are source-level chains, not a machine-extracted exhaustive proof DAG.
     - Section7DutyMatrix.complete
       - completeSection7MatrixHasExactly108UniqueAssessments
 
+`StateDuty.polarity` is the bounded proposition linked to *Sonke Gender Justice* (paras 40–41): respect is negative, while protect, promote and fulfil are positive duties. This does not complete the right-specific application or assessment of any of the 108 cells.
+
 The first chain proves the domain contains 108 distinct right/duty pairs. The second states what a completed assessment must contain: traceable authority, evidence, reasoning, an explicit applicability premise, discharge where applicable, complete coverage and no duplicate pair. It does not itself supply those legal or factual premises.
 
 ### First Amendment: deemed commencement and Schedule 6 amnesty date
