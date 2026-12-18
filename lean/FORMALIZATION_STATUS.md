@@ -5,7 +5,7 @@
 - [x] Lean 4 / Lake project and GitHub Actions workflow established.
 - [x] English Markdown corpus identified as a historical source snapshot, not presumed to state current law.
 - [x] Eighteenth Amendment commencement verified as 26 March 2026 from the Department of Justice Acts index, Proclamation 321/2026 and Erratum 324/2026; model uses the twelve official languages, including South African Sign Language. The official Justice Chapter 1 webpage and 2026 commemorative PDF still contain superseded section 6 wording.
-- [x] Section 36 heading error in `en/02.md` recorded; the source incorrectly labels the limitation provision as section 26.
+- [x] Section 36 heading error in `en/02.md` recorded and mapped to canonical section 36; the source incorrectly labels the limitation provision as section 26. Section 26 Housing now retains its own source span and clauses.
 - [x] Pin exact source commit and blob hashes for all 33 English Markdown files in `SOURCE_MANIFEST.tsv`; CI verifies them.
 - [ ] Compare every section and schedule with the authoritative consolidated constitutional text and amendments.
 - [ ] Record every amendment, commencement date, transitional provision and textual discrepancy.
@@ -22,7 +22,7 @@
 - [ ] Add negative consistency checks showing unsupported conclusions are not derivable.
 - [x] Add source-corpus integrity check for all 33 English Markdown files in CI.
 - [ ] Add provision-reference resolution checks.
-- [x] Add a source-line clause register for all 243 section references and validate its source bounds, module mappings and deliberately unassessed status in CI. The generated register contains 1,690 clause/text records; its inferred paths still require editorial validation. `scripts/generate-clause-coverage.py --check` reproduces the register byte-for-byte in CI. Lean CI run `50274777247` passed all 37 Lean build jobs, deterministic register generation, and all source/register guards.
+- [x] Add a source-line clause register for all 243 section references and validate its source bounds, module mappings and deliberately unassessed status in CI. The generated register contains 1,693 clause/text records; its inferred paths still require editorial validation. `scripts/generate-clause-coverage.py --check` reproduces the register byte-for-byte in CI. Lean CI run `50274777247` passed all 37 Lean build jobs, deterministic register generation, and all source/register guards.
 
 ## Coverage by chapter
 
@@ -89,7 +89,7 @@
 - [x] **Chapter 14:** international agreements, customary international law, interpretation, self-determination, party funding, diligent performance, delegation, definitions, text precedence, transition and commencement. Added binding pre-commencement international agreements and the detailed commencement/repeal transition for provisions with staggered effective dates. Lean CI run `50269872012` and the final combined verification run `50269908331` passed.
 - [x] Section 235 remains represented as operative constitutional text in the model; the Department of Justice amendments page listed the Twenty-Fifth Amendment Bill (B37-2026), proposing repeal of section 235, as a Bill introduced 2 December 2026, not an enacted amendment.
 - [ ] Complete clause-by-clause audits for sections 42–243; current chapter modules are structural coverage, not exhaustive semantic transcriptions.
-- [x] Generate a navigational clause register from the pinned English source snapshot, with 243 section rows, 1,690 clause/text rows and explicit entries for six missing/defective source headings. CI validates source-line bounds and mapping integrity; all semantic assessments remain UNASSESSED.
+- [x] Generate a navigational clause register from the pinned English source snapshot, with 243 section rows, 1,693 clause/text rows and explicit entries for six missing/defective source headings. CI validates source-line bounds and mapping integrity; all semantic assessments remain UNASSESSED.
 - [ ] Formalise all institutional powers, exceptions, procedures, review mechanisms and temporal conditions in full.
 
 ### Schedules
@@ -142,5 +142,5 @@ institutional practice. The model must not be read as proving that a real-world
 law, decision or exercise of power is constitutional merely because it can be
 represented by one of these structures.
 
-The supplied `en/02.md` section 36 numbering defect is preserved and recorded. See `BUILD_AND_TRUST.md` for the pinned Lean toolchain, dependency-free build, verification guards and trusted computing base; `SECTION7_METHOD.md` and `CASE_LAW_REGISTER.tsv` for the initial section 7(2) doctrinal method and authorities; `COVERAGE_REPORT.md` for the source-index/review-status summary; and `PROGRESS.md` for the authoritative task ledger. The English Markdown source baseline is pinned in `SOURCE_MANIFEST.tsv` and checked in CI; the Lean 4.37.1 toolchain, dependency-free Lake project and trusted computing base are documented in `BUILD_AND_TRUST.md`;
+The supplied `en/02.md` section 36 numbering defect is preserved and recorded; the generated clause register maps the duplicated source label to canonical section 36 without displacing section 26 Housing. See `BUILD_AND_TRUST.md` for the pinned Lean toolchain, dependency-free build, verification guards and trusted computing base; `SECTION7_METHOD.md` and `CASE_LAW_REGISTER.tsv` for the initial section 7(2) doctrinal method and authorities; `COVERAGE_REPORT.md` for the source-index/review-status summary; and `PROGRESS.md` for the authoritative task ledger. The English Markdown source baseline is pinned in `SOURCE_MANIFEST.tsv` and checked in CI; the Lean 4.37.1 toolchain, dependency-free Lake project and trusted computing base are documented in `BUILD_AND_TRUST.md`;
 the source corpus is not silently rewritten.
