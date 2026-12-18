@@ -25,16 +25,26 @@ The Constitution Eighteenth Amendment Act 3 of 2023 amended:
 
 The Amendment Act was assented to on 19 July 2023, with commencement
 deferred to a date fixed by presidential proclamation. Proclamation Notice
-321 of 2026 (Government Gazette 54901, published 26 June 2026) determines
-that the Act comes into operation with immediate effect. Erratum Notice 324
-(Gazette 54933, 2 July 2026) corrects the omitted signature details and
-confirms that the proclamation was signed at Pretoria on 26 March 2026. The
-Department of Justice Acts index expressly records commencement as
-**26 March 2026**. The working legal baseline therefore treats 26 March 2026
-as the commencement date; 26 June and 2 July are the publication dates of the
-proclamation and erratum, respectively. The former commencement-date
-uncertainty is resolved for the model, subject to the ordinary caveat that
-this repository is not an independent legal opinion.
+321 of 2026 was published in Government Gazette 54901 on **26 June 2026** and
+states that the Act commences "with immediate effect". The South African
+Government's notice catalogue classifies P321 under 26 June 2026. Erratum
+Notice 324 (Gazette 54933, 2 July 2026) corrects omitted signature details
+and says that the proclamation was signed at Pretoria on **26 March 2026**.
+The Department of Justice Acts index separately records commencement as
+26 March 2026.
+
+Those sources do not establish the same date. The Gazette publication date
+and the proclamation's "with immediate effect" language support 26 June 2026
+as the date on which the proclamation became operative. The signature date
+alone does not expressly state retrospective operation. The Justice Acts
+index's 26 March entry may reflect the signature date, but the index does not
+resolve the legal effect of publication. The commencement date is therefore
+recorded as **disputed: 26 March (signature/index) versus 26 June 2026
+(publication/immediate effect)**. The model uses the amended twelve-language
+text for the present legal baseline because the Act was in force by 26 June
+2026 at the latest; it does not claim to resolve the precise historical
+commencement date. Independent legal review is required before date-sensitive
+analysis relies on either date.
 
 ### Formalisation treatment
 
@@ -85,8 +95,8 @@ substantive amendment.
 The Department of Justice's 2026 thirtieth-anniversary consolidated PDF and
 its Chapter 1 webpage (text as at 7 May 2026) still reproduce the former
 eleven-language section 6(1) and separate "sign language" wording in section
-6(5), despite the Department's own Acts index recording the Eighteenth
-Amendment as commenced on 26 March 2026. The amendments page, by contrast,
+6(5), despite the Eighteenth Amendment having commenced by 26 June 2026 at the
+latest. The amendments page, by contrast,
 lists the Eighteenth Amendment among the enacted Acts and is marked "Text as
 at Thursday, 3 December, 2026". These pages are internally inconsistent.
 The model follows the commenced Amendment Act and Proclamation/erratum, not
