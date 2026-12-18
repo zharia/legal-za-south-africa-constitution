@@ -144,6 +144,17 @@ The model distinguishes the President's oath from the Acting President's Schedul
 
 The continuity rule applies after dissolution or expiry unless the Council was dissolved following a section 139 intervention, and ends when the successor Council is declared elected.
 
+### Public participation: *Doctors for Life*
+
+- `AssemblyPublicParticipation.compliant`
+  - `doctors_for_life_assembly_requires_meaningful_opportunity`
+- `NCOPPublicParticipation.valid`
+  - `doctors_for_life_ncop_requires_meaningful_opportunity`
+- `ProvincialLegislatureOpennessAndPrivilege.valid`
+  - `doctors_for_life_provincial_legislature_requires_meaningful_opportunity`
+
+The three proofs expose the two-part minimum identified in *Doctors for Life*: a meaningful opportunity to participate and measures enabling the public to use it. The model does not encode all context-sensitive reasonableness factors, the complete manner-and-form doctrine, or the full judgment's subsequent treatment.
+
 ### Schedule 3: NCOP party-delegate allocation
 
 - `ncopPartyDelegateEntitlement` computes the base entitlement using the constitutional quota formula.
