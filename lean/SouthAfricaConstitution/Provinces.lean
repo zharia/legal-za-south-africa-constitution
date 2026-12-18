@@ -204,6 +204,7 @@ inductive NationalLegislationPrecedenceGround where
 structure LegislativeConflict where
   nationalLegislationAppliesUniformly : Prop
   ground : NationalLegislationPrecedenceGround
+  groundApplies : Prop
   ncopDecisionReached : Prop
   ncopApprovalObtained : Prop
   daysSinceFirstNCOPSitting : Nat
@@ -216,7 +217,8 @@ def LegislativeConflict.ncopApprovalCondition
 
 def LegislativeConflict.nationalLawPrevails
     (c : LegislativeConflict) : Prop :=
-  c.nationalLegislationAppliesUniformly ∧ c.ncopApprovalCondition
+  c.nationalLegislationAppliesUniformly ∧ c.groundApplies ∧
+  c.ncopApprovalCondition
 
 def LegislativeConflict.rejectionReasonsTimely
     (c : LegislativeConflict) : Prop :=
