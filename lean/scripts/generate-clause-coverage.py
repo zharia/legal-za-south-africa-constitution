@@ -24,7 +24,7 @@ HEADER = [
 COMMENTS = (
     "# Clause-level source register generated from the pinned English Markdown snapshot.\n"
     "# Source baseline commit: e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49\n"
-    "# IMPORTANT: Chapter 1 and Chapter 14 outcomes are joined from clause audits and remain HISTORICAL_SOURCE_ONLY; all other clauses are UNASSESSED. Module mapping alone is not proof of semantic coverage.\n"
+    "# IMPORTANT: Chapter 1, Chapter 3 and Chapter 14 outcomes are joined from clause audits and remain HISTORICAL_SOURCE_ONLY; all other clauses are UNASSESSED. Module mapping alone is not proof of semantic coverage.\n"
     "# line_start/line_end are 1-based source-file lines. Clause paths are inferred from ordered-list indentation and require editorial validation.\n"
 )
 
