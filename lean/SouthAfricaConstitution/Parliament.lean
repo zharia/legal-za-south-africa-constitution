@@ -169,6 +169,41 @@ structure AssemblyPublicParticipation where
   publicExcludedFromCommittee : Prop
   exclusionOfPublicFromCommitteeReasonableAndJustifiable : Prop
 
+/-- Section 71: NCOP delegates and specified participants have protected
+speech and immunity for parliamentary proceedings and submissions. -/
+structure NCOPPrivilege where
+  freedomOfSpeechSubjectToCouncilRules : Prop
+  noCivilOrCriminalLiabilityForCouncilProceedings : Prop
+  noArrestOrImprisonmentForCouncilProceedings : Prop
+  noDamagesForCouncilProceedings : Prop
+  noLiabilityForEvidenceDerivedFromProceedings : Prop
+  additionalPrivilegesMayBePrescribedByNationalLaw : Prop
+  permanentDelegateRemunerationDirectChargeOnNationalRevenueFund : Prop
+
+def NCOPPrivilege.valid (p : NCOPPrivilege) : Prop :=
+  p.freedomOfSpeechSubjectToCouncilRules ∧
+  p.noCivilOrCriminalLiabilityForCouncilProceedings ∧
+  p.noArrestOrImprisonmentForCouncilProceedings ∧
+  p.noDamagesForCouncilProceedings ∧
+  p.noLiabilityForEvidenceDerivedFromProceedings ∧
+  p.permanentDelegateRemunerationDirectChargeOnNationalRevenueFund
+
+/-- Section 72: the NCOP's public-participation and open-sittings duties,
+with the qualified committee-exclusion power. -/
+structure NCOPPublicParticipation where
+  publicInvolvementFacilitated : Prop
+  businessConductedOpenly : Prop
+  sittingsAndCommitteeSittingsPublic : Prop
+  accessAndSearchMeasuresReasonable : Prop
+  publicExcludedFromCommittee : Prop
+  exclusionReasonableAndJustifiableInOpenDemocracy : Prop
+
+def NCOPPublicParticipation.valid (p : NCOPPublicParticipation) : Prop :=
+  p.publicInvolvementFacilitated ∧ p.businessConductedOpenly ∧
+  p.sittingsAndCommitteeSittingsPublic ∧ p.accessAndSearchMeasuresReasonable ∧
+  (p.publicExcludedFromCommittee →
+    p.exclusionReasonableAndJustifiableInOpenDemocracy)
+
 def AssemblyPublicParticipation.compliant
     (p : AssemblyPublicParticipation) : Prop :=
   p.publicInvolvementFacilitated ∧ p.businessConductedOpenly ∧
@@ -208,6 +243,28 @@ def Section75CouncilVote.passed (v : Section75CouncilVote) : Prop :=
     v.tieResolvedByPresidingDelegate)
 
 
+/-- Section 73: Bill introduction is constrained by House, Bill type
+and the special money-Bill/section 214 finance-Bill reservation. -/
+structure BillIntroductionRoute where
+  billIsSection76_3Bill : Prop
+  billIntroducedInAssembly : Prop
+  billIntroducedInNCOP : Prop
+  introducedByCabinetMemberDeputyMinisterAssemblyMemberOrCommittee : Prop
+  introducedByNCOPMemberOrCommittee : Prop
+  billIsMoneyBill : Prop
+  billProvidesForSection214Legislation : Prop
+  introducedByResponsibleNationalFinanceCabinetMember : Prop
+  referredToOtherHouseAfterPassageWhenRequired : Prop
+
+def BillIntroductionRoute.valid (b : BillIntroductionRoute) : Prop :=
+  (b.billIntroducedInAssembly →
+    b.introducedByCabinetMemberDeputyMinisterAssemblyMemberOrCommittee ∧
+    ((b.billIsMoneyBill ∨ b.billProvidesForSection214Legislation) →
+      b.introducedByResponsibleNationalFinanceCabinetMember)) ∧
+  (b.billIntroducedInNCOP →
+    b.billIsSection76_3Bill ∧ b.introducedByNCOPMemberOrCommittee) ∧
+  b.referredToOtherHouseAfterPassageWhenRequired
+
 /-! ## Section 74: constitutional amendment entrenchment -/
 
 inductive AmendmentCategory where
@@ -221,6 +278,7 @@ structure ConstitutionalAmendmentVote where
   assemblyVotesFor : Nat
   assemblyTotalMembers : Nat
   provincesVotingFor : Nat
+  totalProvinces : Nat
   councilRequiredForThisAmendment : Prop
   affectedProvinceApprovalRequired : Prop
   affectedProvinceApprovalObtained : Prop
@@ -235,7 +293,8 @@ def ConstitutionalAmendmentVote.assemblyThresholdMet
 
 def ConstitutionalAmendmentVote.provinceThresholdMet
     (v : ConstitutionalAmendmentVote) : Prop :=
-  v.provincesVotingFor ≥ 6
+  v.provincesVotingFor ≥ 6 ∧ v.provincesVotingFor ≤ v.totalProvinces ∧
+  v.totalProvinces = 9
 
 def ConstitutionalAmendmentVote.provinceApprovalRequired
     (v : ConstitutionalAmendmentVote) : Prop :=
@@ -254,9 +313,94 @@ institutions or provincial matters. -/
 structure AmendmentPublicProcess where
   particularsPublishedAtLeast30DaysBeforeIntroduction : Prop
   submittedToProvincialLegislaturesForViews : Prop
+  amendmentRequiresNCOPApproval : Prop
   councilPublicDebateWhereCouncilApprovalNotRequired : Prop
   notPutToAssemblyVoteWithin30DaysOfIntroductionOrTabling : Prop
   publicAndProvincialCommentsSubmittedForTabling : Prop
+
+/-- Section 74(4)–(8): amendment Bills contain only connected
+amendment matters, require advance publication/consultation and a 30-day
+cooling-off period, and obtain affected-province approval where applicable. -/
+def AmendmentPublicProcess.valid (p : AmendmentPublicProcess) : Prop :=
+  p.particularsPublishedAtLeast30DaysBeforeIntroduction ∧
+  p.submittedToProvincialLegislaturesForViews ∧
+  (¬ p.amendmentRequiresNCOPApproval →
+    p.councilPublicDebateWhereCouncilApprovalNotRequired) ∧
+  p.notPutToAssemblyVoteWithin30DaysOfIntroductionOrTabling ∧
+  p.publicAndProvincialCommentsSubmittedForTabling
+
+/-- Section 76 applicability includes Schedule 4 Bills and the enumerated
+constitutional/statutory subjects, as well as specified financial Bills. -/
+structure Section76Applicability where
+  schedule4FunctionalAreaBill : Prop
+  legislationUnderSection65_2_163_182_195_196_or_197 : Prop
+  legislationUnderSection44_2_or_220_3 : Prop
+  chapter13BillAffectingProvincialFinancialInterests : Prop
+  legislationUnderSection42_6 : Prop
+  billIsMoneyBill : Prop
+
+def Section76Applicability.required (a : Section76Applicability) : Prop :=
+  ¬ a.billIsMoneyBill ∧
+  (a.schedule4FunctionalAreaBill ∨
+    a.legislationUnderSection65_2_163_182_195_196_or_197 ∨
+    a.legislationUnderSection44_2_or_220_3 ∨
+    a.chapter13BillAffectingProvincialFinancialInterests ∨
+    a.legislationUnderSection42_6)
+
+/-- Section 76 mediation outcomes and the distinct Assembly-originated
+two-thirds fallback versus the NCOP-originated lapse rule. -/
+inductive MediatedBillVersion where
+  | nationalAssemblyVersion
+  | councilVersion
+  | alternativeVersion
+  deriving DecidableEq, Repr
+
+structure Section76BillMediation where
+  originatedInNationalAssembly : Prop
+  mediationCommitteeAgreed : Prop
+  daysInMediation : Nat
+  outcome : MediatedBillVersion
+  nationalAssemblyPassesVersion : Prop
+  councilPassesVersion : Prop
+  nationalAssemblyRepassesWithTwoThirds : Prop
+  billLapses : Prop
+
+def Section76BillMediation.valid (m : Section76BillMediation) : Prop :=
+  m.daysInMediation ≤ 30 ∧
+  (¬ m.mediationCommitteeAgreed →
+    (if m.originatedInNationalAssembly then
+      m.billLapses ∨ m.nationalAssemblyRepassesWithTwoThirds
+     else m.billLapses)) ∧
+  (m.mediationCommitteeAgreed →
+    match m.outcome with
+    | .nationalAssemblyVersion =>
+        m.councilPassesVersion ∨
+          (m.originatedInNationalAssembly ∧
+            m.nationalAssemblyRepassesWithTwoThirds)
+    | .councilVersion =>
+        m.nationalAssemblyPassesVersion ∨
+          (m.originatedInNationalAssembly ∧
+            m.nationalAssemblyRepassesWithTwoThirds)
+    | .alternativeVersion =>
+        (m.nationalAssemblyPassesVersion ∧ m.councilPassesVersion) ∨
+          (m.originatedInNationalAssembly ∧
+            m.nationalAssemblyRepassesWithTwoThirds))
+
+/-- Section 76(5): special NCOP-composition Bills use a majority of all
+Assembly members; mediation routes have their specified majority/two-thirds
+thresholds. -/
+structure NCOPCompositionBillVote where
+  votesFor : Nat
+  totalAssemblyMembers : Nat
+  mediationRouteRequiresTwoThirds : Prop
+  thresholdSatisfied : Prop
+
+def NCOPCompositionBillVote.valid
+    (v : NCOPCompositionBillVote) : Prop :=
+  (v.mediationRouteRequiresTwoThirds →
+    v.votesFor * 3 ≥ v.totalAssemblyMembers * 2) ∧
+  (¬ v.mediationRouteRequiresTwoThirds →
+    v.votesFor * 2 > v.totalAssemblyMembers)
 
 /-- Section 75(2) ordinary Bill route and section 76(1) provincial Bill route
 remain distinct in the principal procedure type above. -/
@@ -427,5 +571,20 @@ structure ActCommencement where
 def ActCommencement.effective (a : ActCommencement) : Prop :=
   a.assentedAndSigned ∧ a.published ∧
   (a.takesEffectOnPublication ∨ a.commencementDateDeterminedByAct)
+
+/-- Section 82: the signed original of every Act is entrusted to the
+President for safekeeping; a copy certified by the President is conclusive
+evidence of the Act's provisions. -/
+structure ParliamentaryActSafekeeping where
+  signedOriginalEntrustedToPresident : Prop
+  presidentKeepsOriginalSafely : Prop
+  certifiedCopyConclusiveEvidence : Prop
+  certifiedCopyAccessibleToPublic : Prop
+
+def ParliamentaryActSafekeeping.valid
+    (a : ParliamentaryActSafekeeping) : Prop :=
+  a.signedOriginalEntrustedToPresident ∧
+  a.presidentKeepsOriginalSafely ∧
+  a.certifiedCopyConclusiveEvidence ∧ a.certifiedCopyAccessibleToPublic
 
 end SouthAfricaConstitution.Parliament
