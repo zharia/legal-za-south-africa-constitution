@@ -52,6 +52,14 @@ These are source-level chains, not a machine-extracted exhaustive proof DAG.
 
 The first chain proves the domain contains 108 distinct right/duty pairs. The second states what a completed assessment must contain: traceable authority, evidence, reasoning, an explicit applicability premise, discharge where applicable, complete coverage and no duplicate pair. It does not itself supply those legal or factual premises.
 
+### Schedule 1: national flag geometry
+
+- FlagGeometry.valid
+  - schedule1_flag_valid_requires_rectangularity
+  - schedule1_flag_valid_requires_hoist_corner_y_start
+
+The model records the 3:2 rectangle, the one-fifth green Y-band, one-fifteenth edging, one-third upper/lower bands, the Y-band's hoist-corner-to-centre-to-fly path, and the specified colours and edging. It is an exact ratio specification rather than a pixel or raster rendering.
+
 ### Section 30: language and cultural participation
 
 - LanguageAndCultureRight.guaranteed
