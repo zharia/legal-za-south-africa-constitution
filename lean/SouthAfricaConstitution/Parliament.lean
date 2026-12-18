@@ -1,0 +1,183 @@
+import Lean
+
+/-!
+# Chapter 4: Parliament
+
+The model separates the two Houses, their constitutional roles, the basic
+membership constraints, legislative competence and the four principal Bill
+routes. Clause-specific voting and participation rules are recorded without
+reducing all legislative procedures to one generic passage rule.
+-/
+
+namespace SouthAfricaConstitution.Parliament
+
+inductive House where
+  | nationalAssembly
+  | nationalCouncilOfProvinces
+  deriving DecidableEq, Repr
+
+def houses : List House := [ .nationalAssembly, .nationalCouncilOfProvinces ]
+
+theorem parliament_has_two_houses : houses.length = 2 := by rfl
+
+/-- Section 42(3)–(4): the Houses have distinct representational functions. -/
+structure NationalAssemblyMandate where
+  representsPeople : Prop
+  choosesPresident : Prop
+  providesNationalPublicForum : Prop
+  passesLegislation : Prop
+  scrutinisesAndOverseesExecutive : Prop
+
+structure NCOPMandate where
+  representsProvinces : Prop
+  provincialInterestsTakenIntoAccountNationally : Prop
+  participatesInNationalLegislativeProcess : Prop
+  providesForumOnProvincialIssues : Prop
+
+/-- Section 43: legislative authority is distributed across three spheres. -/
+inductive LegislativeSphere where
+  | national
+  | provincial
+  | local
+  deriving DecidableEq, Repr
+
+inductive LegislativeInstitution where
+  | parliament
+  | provincialLegislatures
+  | municipalCouncils
+  deriving DecidableEq, Repr
+
+def legislativeAuthorityAllocation :
+    List (LegislativeSphere × LegislativeInstitution) :=
+  [ (.national, .parliament)
+  , (.provincial, .provincialLegislatures)
+  , (.local, .municipalCouncils) ]
+
+theorem legislative_authority_has_three_spheres :
+    legislativeAuthorityAllocation.length = 3 := by rfl
+
+/-- Section 46(1): National Assembly membership bounds and electoral-system
+requirements. -/
+structure NationalAssemblyElection where
+  numberOfMembers : Nat
+  electoralSystemPrescribedByNationalLegislation : Prop
+  basedOnNationalCommonVotersRoll : Prop
+  minimumVotingAge : Nat
+  generallyProportionalRepresentation : Prop
+  statutoryMembershipFormulaProvided : Prop
+
+def NationalAssemblyElection.valid (e : NationalAssemblyElection) : Prop :=
+  350 ≤ e.numberOfMembers ∧ e.numberOfMembers ≤ 400 ∧
+  e.electoralSystemPrescribedByNationalLegislation ∧
+  e.basedOnNationalCommonVotersRoll ∧
+  e.minimumVotingAge = 18 ∧
+  e.generallyProportionalRepresentation ∧
+  e.statutoryMembershipFormulaProvided
+
+/-- Section 60: each province sends ten NCOP delegates, four special and six
+permanent. -/
+structure ProvincialDelegation where
+  totalDelegates : Nat
+  specialDelegates : Nat
+  permanentDelegates : Nat
+  premierOrDesignatedRepresentativeHeadsDelegation : Prop
+
+def ProvincialDelegation.valid (d : ProvincialDelegation) : Prop :=
+  d.totalDelegates = 10 ∧ d.specialDelegates = 4 ∧
+  d.permanentDelegates = 6 ∧
+  d.totalDelegates = d.specialDelegates + d.permanentDelegates ∧
+  d.premierOrDesignatedRepresentativeHeadsDelegation
+
+/-- The Constitution distinguishes four principal legislative routes. -/
+inductive BillProcedure where
+  | constitutionalAmendment
+  | ordinaryBillNotAffectingProvinces
+  | ordinaryBillAffectingProvinces
+  | moneyBill
+  deriving DecidableEq, Repr
+
+def principalBillProcedures : List BillProcedure :=
+  [ .constitutionalAmendment, .ordinaryBillNotAffectingProvinces
+  , .ordinaryBillAffectingProvinces, .moneyBill ]
+
+theorem parliament_has_four_principal_bill_routes :
+    principalBillProcedures.length = 4 := by rfl
+
+/-- Section 44: national legislative competence is constitutionally bounded;
+the National Assembly and NCOP have different roles in the law-making route. -/
+structure NationalLegislativeCompetence where
+  parliamentBoundByConstitution : Prop
+  assemblyMayAmendConstitution : Prop
+  assemblyMayLegislateWithinConstitutionalCompetence : Prop
+  councilParticipatesInConstitutionalAmendments : Prop
+  councilParticipatesInProvincialFunctionalAreaLegislation : Prop
+  councilConsidersOtherAssemblyLegislation : Prop
+  schedule5InterventionGroundsSatisfied : Prop
+
+def NationalLegislativeCompetence.withinConstitution
+    (c : NationalLegislativeCompetence) : Prop :=
+  c.parliamentBoundByConstitution ∧
+  c.assemblyMayAmendConstitution ∧
+  c.assemblyMayLegislateWithinConstitutionalCompetence ∧
+  c.councilParticipatesInConstitutionalAmendments ∧
+  c.councilParticipatesInProvincialFunctionalAreaLegislation ∧
+  c.councilConsidersOtherAssemblyLegislation
+
+/-- Section 44(2) allows national intervention in Schedule 5 matters only
+when at least one enumerated national-interest ground is established. -/
+inductive Schedule5InterventionGround where
+  | nationalSecurity
+  | economicUnity
+  | essentialNationalStandards
+  | minimumServiceStandards
+  | preventUnreasonableProvincialPrejudice
+  deriving DecidableEq, Repr
+
+/-- Section 53(1): default National Assembly quorum and voting rule. -/
+structure AssemblyVote where
+  billOrBillAmendment : Bool
+  membersPresent : Nat
+  totalMembers : Nat
+  votesFor : Nat
+  votesAgainst : Nat
+
+def AssemblyVote.quorumSatisfied (v : AssemblyVote) : Prop :=
+  if v.billOrBillAmendment then
+    v.membersPresent * 2 > v.totalMembers
+  else
+    v.membersPresent * 3 ≥ v.totalMembers
+
+def AssemblyVote.passedByMajorityOfVotesCast (v : AssemblyVote) : Prop :=
+  v.votesFor > v.votesAgainst
+
+/-- Section 59: the National Assembly must facilitate public involvement and
+conduct business openly, subject to the constitutional qualification for
+reasonable access controls and justified exclusion. -/
+structure AssemblyPublicParticipation where
+  publicInvolvementFacilitated : Prop
+  businessConductedOpenly : Prop
+  sittingsPublic : Prop
+  committeeSittingsPublic : Prop
+  accessControlsReasonable : Prop
+  exclusionOfPublicFromCommitteeReasonableAndJustifiable : Prop
+
+def AssemblyPublicParticipation.compliant
+    (p : AssemblyPublicParticipation) : Prop :=
+  p.publicInvolvementFacilitated ∧ p.businessConductedOpenly ∧
+  p.sittingsPublic ∧ p.committeeSittingsPublic ∧ p.accessControlsReasonable
+
+/-- Section 65: in the NCOP, provincial delegations vote as delegations on
+questions where the Constitution prescribes that voting method. -/
+structure NCOPDelegationVote where
+  delegatesPresent : Nat
+  totalDelegates : Nat
+  votesFor : Nat
+  votesAgainst : Nat
+
+def NCOPDelegationVote.quorumSatisfied (v : NCOPDelegationVote) : Prop :=
+  v.delegatesPresent * 3 ≥ v.totalDelegates
+
+def NCOPDelegationVote.passed (v : NCOPDelegationVote) : Prop :=
+  v.votesFor > v.votesAgainst
+
+end SouthAfricaConstitution.Parliament
