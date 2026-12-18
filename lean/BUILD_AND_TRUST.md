@@ -32,7 +32,7 @@ python3 scripts/check-clause-coverage.py
 ```
 
 CI runs the same commands and rejects source-baseline drift, malformed section or
-review indexes, incomplete section 7(2) source mapping, Chapter 1, Chapter 3 and Chapter 14 clause audits, duplicate case citations,
+review indexes, incomplete section 7(2) source mapping, Chapter 1, Chapter 3, Chapter 12 and Chapter 14 clause audits, duplicate case citations,
 inconsistent amendment metadata, stale generated coverage reports, and explicit
 `axiom`, `unsafe`, `sorry` or `admit` declarations in Lean source. A successful
 run also publishes a GitHub Actions job summary with the toolchain and guard results.
