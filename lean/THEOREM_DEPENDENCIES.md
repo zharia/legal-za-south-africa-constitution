@@ -1,0 +1,118 @@
+# Theorem and module dependency map
+
+**Scope:** source-level dependency documentation, 18 December 2026.  
+**Status:** module import graph and selected proof chains are documented; an exhaustive declaration-level dependency DAG has not yet been generated.
+
+## 1. Module import graph
+
+All substantive chapter modules import only Lean's standard library (Lean). The sole module-to-module import among the substantive modules is:
+
+SouthAfricaConstitution.Rights
+    ↑
+SouthAfricaConstitution.Rights.Detailed
+
+The root SouthAfricaConstitution.lean aggregator imports the modules below and makes them part of the default library target. The aggregator is not a logical premise for declarations inside those modules; it is the project-level compilation entry point.
+
+| Module | Imports | Domain |
+|---|---|---|
+| Rights | Lean | Bill of Rights architecture, state duties, horizontal application, limitations, emergency framework |
+| Rights.Detailed | Rights | Right-specific structures and detailed guarantees |
+| Government | Lean | Co-operative government |
+| Executive | Lean | President and national executive |
+| Parliament | Lean | Legislative institutions, procedure, public participation and Acts |
+| Provinces | Lean | Provincial government and legislatures |
+| LocalGovernment | Lean | Municipal powers, duties and institutional rules |
+| Judiciary | Lean | Courts, jurisdiction and judicial administration |
+| Chapter9 | Lean | Chapter 9 institutions |
+| PublicAdministration | Lean | Public administration and public service |
+| SecurityServices | Lean | Defence, police and intelligence |
+| TraditionalLeadership | Lean | Traditional leadership |
+| Finance | Lean | Public finance, FFC, Reserve Bank and borrowing |
+| GeneralProvisions | Lean | International law, definitions, transition and commencement |
+| Schedules | Lean | Constitutional schedules and transitional provisions |
+| Interpretation | Lean | Interpretation principles and source-linked authority framework |
+
+There are no cross-chapter imports between the listed domain modules. This limits accidental logical coupling: a theorem in one chapter cannot silently acquire a premise from another chapter merely because the root aggregator imports both.
+
+## 2. Selected theorem dependency chains
+
+These are source-level chains, not a machine-extracted exhaustive proof DAG.
+
+### Section 7(2): duty matrix coverage
+
+- Right × StateDuty
+  - allSection7RightDutyPairs
+    - section7_right_duty_matrix_has_108_cells
+    - section7_right_duty_pairs_are_distinct
+- RightDutyAssessmentBasis.recorded
+  - RightDutyAssessment.compliant
+    - Section7DutyMatrix.complete
+      - completeSection7MatrixHasExactly108UniqueAssessments
+
+The first chain proves the domain contains 108 distinct right/duty pairs. The second states what a completed assessment must contain: traceable authority, evidence, reasoning, an explicit applicability premise, discharge where applicable, complete coverage and no duplicate pair. It does not itself supply those legal or factual premises.
+
+### Section 36: limitation assessment
+
+- section36Factors
+  - section36_has_five_enumerated_factors
+    - LimitationAssessment.permitted
+      - section36_no_justification_without_law_of_general_application
+      - section36_no_justification_when_a_listed_factor_is_omitted
+
+The negative theorems establish that the encoded section 36(1) route cannot be satisfied without a law of general application or while an enumerated consideration is omitted. They do not decide whether a particular limitation is reasonable and justifiable on evidence.
+
+### Section 82: safekeeping of Acts
+
+- ParliamentaryActSafekeeping.valid
+  - section82_requires_constitutional_court_custody
+
+The model records the correct constitutional custodian: after publication, the signed copy is entrusted to the Constitutional Court, and the signed copy is conclusive evidence of the Act's provisions.
+
+### Section 204: defence civilian secretariat
+
+- DefenceForceMandate.compliant
+  - section204_secretariat_functions_under_responsible_cabinet_member
+
+Compliance entails both establishment by national legislation and operation under the direction of the Cabinet member responsible for defence.
+
+### Section 221(1A): FFC nominee-list participation
+
+- FinancialAndFiscalCommissionComposition.valid
+  - section221_oneA_requires_both_list_compilation_participation_routes
+
+The proof exposes both statutory participation routes: Premiers and organised local government must participate in compilation of their respective nominee lists.
+
+### Sections 161 and 164: local-government legislative authority
+
+- MunicipalCouncilPrivilegeFramework.authorised
+  - section161_provincial_privileges_require_national_framework
+- ResidualLocalGovernmentLegislation.authorisedPrescription
+  - section164_provincial_residual_legislation_requires_framework
+
+The section 164 theorem prevents the provincial route from being used outside the national legislative framework. The section 161 predicate likewise constrains provincial privileges/immunities legislation to that framework.
+
+### Sections 230 and 230A: borrowing
+
+- ProvincialLoan.valid
+  - provincial_current_expenditure_loan_is_bridging_only
+- MunicipalLoan.valid
+  - municipal_current_expenditure_loan_is_bridging_only
+  - municipal_future_council_commitment_is_limited_to_loan_security
+
+The two constitutional provisions remain separate in the model and in the supplementary suffix-bearing source index.
+
+## 3. Trust and interpretation boundary
+
+A theorem's proof term depends on its declaration type, definitions unfolded by the elaborator, imported constants and any assumptions in its context. The absence of custom axioms does not remove the legal-source assumptions encoded as propositions or structure fields. Most legal premises are deliberately represented as inputs; the kernel verifies consequences of those inputs, not their truth in a dispute.
+
+The following remain open:
+
+- exhaustive theorem-level dependency extraction and cycle/assumption analysis;
+- identification of all declarations whose proof is definitional or merely restates its predicate;
+- a machine-checked trace from each theorem premise to an authoritative constitutional clause or binding judgment;
+- negative consistency coverage across all rights, institutional powers, emergency rules and amendment procedures;
+- independent legal review of the source-to-model mapping.
+
+## 4. Reproduction
+
+Run python3 scripts/check-theorem-dependencies.py from lean/. CI checks the module import boundary and the selected theorem-chain anchors in this document. The check is deliberately described as a source-level map, not a full theorem dependency graph.
