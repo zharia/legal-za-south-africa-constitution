@@ -1,5 +1,7 @@
 # Formalisation status and audit checklist
 
+- [x] Correct section 36(1): only relevant factors must be taken into account; the five listed factors are not automatic independent hurdles in every case, and 'including' permits additional relevant factors. Negative proof guards omission of a relevant factor; a constructive proof shows an irrelevant listed factor need not be considered. The relevance and proportionality conclusions remain case-specific.
+
 - [x] Integrate the main judgment in *Helen Suzman Foundation v President* [2014] ZACC 32: adequate, not absolute, independence; SAPS location and ministerial oversight are not automatically disqualifying. Preserve Cameron J's separate concurrence on appointment as distinct reasoning. Abstract standard only; no factual finding about DPCI adequacy.
 
 - [x] Integrate the *Glenister* majority's section 7(2) anti-corruption mechanism holding (2011 ZACC 6, paras 189–196): reasonable/effective measures, adequate structural and operational autonomy, and protection against undue political interference; preserve State choice among reasonable institutional forms. Targeted proposition only; full judgment and later treatment remain open.
