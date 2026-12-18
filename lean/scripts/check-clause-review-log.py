@@ -76,6 +76,11 @@ def main() -> None:
         if end > len(source_lines):
             raise SystemExit(f"Source line range exceeds en/02.md at review-log line {line_number}")
         span = section_spans.get(section)
+        # The supplied source mislabels the section 36 heading as section 26.
+        # The review log follows the constitutional number; its source span
+        # must therefore be checked against the defective section-26 source row.
+        if section == 36 and (span is None or not span["line_start"]):
+            span = section_spans.get(26)
         if span is None or start < int(span["line_start"]) or end > int(span["line_end"]):
             raise SystemExit(
                 f"Review range {start}–{end} lies outside section {section} source span "
