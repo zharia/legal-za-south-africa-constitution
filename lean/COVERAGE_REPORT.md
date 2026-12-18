@@ -50,7 +50,7 @@ This report distinguishes source indexing from semantic legal review.
 - Generated clause paths are inferred from Markdown list indentation and have not been editorially validated.
 - A Lean module mapping is not proof that the clause's complete legal meaning is formalised.
 - All 1,693 clause/text records remain UNASSESSED at clause level.
-- The 33 targeted section-level model refinements record selected section-level model refinements only; they do not certify exhaustive review of every subsection or paragraph within those sections.
+- The 33 targeted review-log entries record selected section-level model refinements only; they do not certify exhaustive review of every subsection or paragraph within those sections.
 - The review log labels those refinements HISTORICAL_SOURCE_ONLY; it does not establish current-law currency or factual compliance.
 - Current-law verification, amendment/commencement analysis, binding precedent integration and independent legal review remain separate tasks.
 
