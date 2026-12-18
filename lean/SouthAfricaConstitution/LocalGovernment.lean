@@ -496,6 +496,6 @@ theorem section163_requires_all_three_participation_procedures
     o.consultationProcedureDetermined ∧
       o.ncopRepresentativeDesignationProcedureDetermined ∧
       o.section221ProcessParticipationProcedureDetermined := by
-  exact ⟨h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2⟩
+  exact ⟨h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2⟩
 
 end SouthAfricaConstitution.LocalGovernment
