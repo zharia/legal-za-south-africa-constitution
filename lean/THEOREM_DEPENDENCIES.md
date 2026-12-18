@@ -52,6 +52,15 @@ These are source-level chains, not a machine-extracted exhaustive proof DAG.
 
 The first chain proves the domain contains 108 distinct right/duty pairs. The second states what a completed assessment must contain: traceable authority, evidence, reasoning, an explicit applicability premise, discharge where applicable, complete coverage and no duplicate pair. It does not itself supply those legal or factual premises.
 
+### First Amendment: deemed commencement and Schedule 6 amnesty date
+
+- `FirstAmendmentCommencement.valid`
+  - `first_amendment_deemed_effective_before_gazette_publication`
+- `Schedule6AmnestyDateCorrection.valid`
+  - `first_amendment_schedule6_amnesty_cutoff_reads_11_may_1994`
+
+The model distinguishes Gazette publication on 29 August 1997 from the Act's express deemed-effective date of 4 February 1997. The Schedule 6 item 22(2) correction is separately proved as a contextual reading of the previous Constitution's National Unity and Reconciliation provisions. This closes that bounded First Amendment chronology/model gap; it does not complete the replay of the other seventeen instruments.
+
 ### Schedule 1: national flag geometry
 
 - FlagGeometry.valid
