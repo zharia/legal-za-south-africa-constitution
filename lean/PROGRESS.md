@@ -19,7 +19,7 @@ This file is the working progress ledger. It supersedes informal status summarie
 - [x] Distinguished repealed historical Schedules 6A and 6B from active schedules.
 - [x] Enumerated all eleven Acts in the supplied Schedule 7 repeal table, retaining Act number, year and title.
 - [x] Added count theorems for the Schedule 6 items, annexures and Schedule 7 entries.
-- [x] Pinned the Git blob IDs of all 33 English Markdown source files in `SOURCE_MANIFEST.tsv`.\n- [x] Added a 243-section source-to-module index in `PROVISION_COVERAGE.md`, with known source numbering defects called out.\n- [x] Added an interpretation/evidence assessment schema in `SouthAfricaConstitution/Interpretation.lean`.\n- [x] Added an 18-instrument constitutional amendment inventory in `AMENDMENT_REGISTER.md`.
+- [x] Pinned the Git blob IDs of all 33 English Markdown source files in `SOURCE_MANIFEST.tsv`.\n- [x] Added a 243-section source-to-module index in `PROVISION_COVERAGE.md`, with known source numbering defects called out.\n- [x] Added an interpretation/evidence assessment schema in `SouthAfricaConstitution/Interpretation.lean`.\n- [x] Added a register of open-textured constitutional standards and formalisation rules in `INTERPRETATION_REGISTER.md`.\n- [x] Added an 18-instrument constitutional amendment inventory in `AMENDMENT_REGISTER.md`.
 - [x] Added `scripts/check-source-baseline.sh` and made CI verify every pinned source file has remained unchanged.
 - [x] Preserved the historical source corpus rather than silently editing it to resemble amended law.
 - [x] Recorded the known section 6 amendment and section 36 numbering defect in `SOURCE_BASELINE.md`.
@@ -28,7 +28,7 @@ This file is the working progress ledger. It supersedes informal status summarie
 
 ### 2.1 Clause-level constitutional semantics
 
-- [x] Create a section-level source-to-module index for sections 1–243.\n- [ ] Complete the clause-by-clause matrix beneath each section: every subsection and paragraph needs a source citation, amendment status, model location and coverage classification.
+- [x] Create a section-level source-to-module index for sections 1–243.\n- [ ] Complete the clause-by-clause matrix beneath each section: every subsection and paragraph needs a source citation, amendment status, model location and coverage classification. The section index has detected six omitted/defective heading labels and records them explicitly.
 - [ ] Replace remaining chapter-level structural placeholders with operative rules, including all qualifications, exceptions, cross-references, deadlines, voting thresholds and review procedures.
 - [ ] Complete the Bill of Rights clause audit, especially the detailed scope of each guarantee and every qualification or internal cross-reference.
 - [ ] Formalise the full content and implementation of section 7(2)'s duties to respect, protect, promote and fulfil rights, including the fact that the duties differ by right and context.
@@ -42,7 +42,7 @@ This file is the working progress ledger. It supersedes informal status summarie
 
 ### 2.2 Legal interpretation and proof quality
 
-- [x] Add a traceable interpretation/evidence data model for open-textured standards, authorities, evidence, assumptions and review state.\n- [ ] Populate it with case-specific assessments and binding precedent for each relevant provision.
+- [x] Add a traceable interpretation/evidence data model for open-textured standards, authorities, evidence, assumptions and review state.\n- [ ] Populate it with case-specific assessments and binding precedent for each relevant provision; independent legal review remains external.
 - [ ] Separate constitutional text, binding judicial interpretation, legislation, factual predicates and modelling assumptions.
 - [ ] Add negative consistency tests demonstrating that a conclusion cannot be derived when a required premise is absent.
 - [ ] Audit all axioms, imported modules, theorem dependencies and the Lean trusted computing base.
