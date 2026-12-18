@@ -124,7 +124,10 @@ def main() -> None:
         expected_currency = audit["legal_currency_status"] if audit else "NOT_A_CURRENT_LAW_AUDIT"
         expected_mapping = "SOURCE_SPAN_REVIEWED" if audit else ("UNNUMBERED_TEXT_UNASSESSED" if row["clause_path"] == "text" else "NUMBERED_CLAUSE_UNASSESSED")
         if row["source_mapping_status"] != expected_mapping:
-            fail(f"section {number} clause {row[\"clause_path\"]} has source-mapping status {row[\"source_mapping_status\"]}; expected {expected_mapping}")
+        clause_path = row["clause_path"]
+        mapping_status = row["source_mapping_status"]
+        if mapping_status != expected_mapping:
+            fail(f"section {number} clause {clause_path} has source-mapping status {mapping_status}; expected {expected_mapping}")
         if row["semantic_assessment"] != expected_status:
             fail(f"section {number} clause {row['clause_path']} has assessment {row['semantic_assessment']}; expected {expected_status}")
         if row["legal_currency_status"] != expected_currency:
