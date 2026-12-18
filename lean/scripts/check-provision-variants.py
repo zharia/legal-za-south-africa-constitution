@@ -59,6 +59,24 @@ def main() -> None:
     if "230\tProvincial loans\t" not in legacy:
         raise SystemExit("Legacy section 230 index still conflates provincial and municipal loans")
 
+    with (ROOT / "CLAUSE_COVERAGE.tsv").open(encoding="utf-8", newline="") as handle:
+        coverage_lines = [line for line in handle if not line.startswith("#")]
+    coverage_rows = list(csv.DictReader(coverage_lines, delimiter="\\t"))
+    coverage_by_span = {
+        (row["source_file"], row["line_start"], row["line_end"]): row
+        for row in coverage_rows if row["record_type"] == "clause"
+    }
+    for clause in clauses:
+        indexed = coverage_by_span.get((clause["source_file"], clause["line_start"], clause["line_end"]))
+        if indexed is None:
+            raise SystemExit(f"Section 230A clause missing from canonical coverage register: {clause['clause_path']}")
+        if indexed["section"] != "230" or indexed["provision_ref"] != "230A" or indexed["clause_path"] != clause["clause_path"]:
+            raise SystemExit(f"Section 230A clause {clause['clause_path']} is not preserved in canonical coverage register")
+    for line_number, path in (("236", "1"), ("237", "2")):
+        provincial = coverage_by_span.get(("en/13.md", line_number, line_number))
+        if provincial is None or provincial["section"] != "230" or provincial["provision_ref"] != "230" or provincial["clause_path"] != path:
+            raise SystemExit(f"Provincial section 230 clause {path} is not kept distinct from section 230A")
+
     print("Validated suffix-preserving section 230A heading and four clause references; provincial s 230 remains separately labelled.")
 
 
