@@ -54,6 +54,7 @@ jobs:
           python3 scripts/check-chapter12-clause-audit.py
           python3 scripts/check-chapter13-clause-audit.py
           python3 scripts/check-amendment-register.py
+          python3 scripts/check-schedule1a-map-register.py
           python3 scripts/generate-clause-coverage.py --check
           python3 scripts/generate-coverage-report.py --check
           python3 scripts/check-clause-coverage.py
