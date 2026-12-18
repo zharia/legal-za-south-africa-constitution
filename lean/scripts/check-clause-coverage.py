@@ -46,6 +46,16 @@ def main() -> None:
     if len(sections) + len(clauses) != len(rows):
         fail("unknown record_type encountered")
 
+    # A clause source span must be indexed exactly once. Repeated inferred
+    # clause_path values can be legitimate where Markdown numbering restarts;
+    # source file/line spans are the stable uniqueness key.
+    source_spans = set()
+    for row in clauses:
+        key = (row["section"], row["source_file"], row["line_start"], row["line_end"])
+        if key in source_spans:
+            fail(f"duplicate clause source span: {key}")
+        source_spans.add(key)
+
     missing_headings = 0
     for row in sections:
         number = int(row["section"])
