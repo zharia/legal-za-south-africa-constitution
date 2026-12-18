@@ -148,11 +148,13 @@ def HighCourtJurisdiction.withinPower
     ¬ j.assignedToSimilarStatusCourtByAct) ∧
   (¬ j.constitutionalMatter → j.otherMatterNotAssignedElsewhere)
 
-/-- Section 169(2)–(3): High Court Divisions, seats, jurisdiction and
-judicial leadership are prescribed by national legislation. -/
+/-- Section 169(2)–(3): national legislation determines High Court Divisions
+and their jurisdiction; each Division has one or more seats and a Judge
+President, may have Deputy Judges President, and has the statutorily
+determined number of other judges. -/
 structure HighCourtDivisionStructure where
   divisionsDeterminedByNationalAct : Prop
-  eachDivisionHasOneOrTwoSeats : Prop
+  eachDivisionHasOneOrMoreSeats : Prop
   jurisdictionAssignedToDivisionOrSeatByAct : Prop
   eachDivisionHasJudgePresident : Prop
   mayHaveDeputyJudgesPresident : Prop
@@ -160,7 +162,7 @@ structure HighCourtDivisionStructure where
 
 def HighCourtDivisionStructure.valid
     (h : HighCourtDivisionStructure) : Prop :=
-  h.divisionsDeterminedByNationalAct ∧ h.eachDivisionHasOneOrTwoSeats ∧
+  h.divisionsDeterminedByNationalAct ∧ h.eachDivisionHasOneOrMoreSeats ∧
   h.jurisdictionAssignedToDivisionOrSeatByAct ∧
   h.eachDivisionHasJudgePresident ∧
   h.numberOfOtherJudgesDeterminedByNationalLaw
