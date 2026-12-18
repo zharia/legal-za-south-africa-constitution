@@ -23,16 +23,18 @@ The Constitution Eighteenth Amendment Act 3 of 2023 amended:
   languages and the Khoi, Nama and San languages, without the former separate
   "sign language" subparagraph.
 
-The Amendment Act was assented to on 19 July 2023, but its commencement was
-deferred to a date fixed by presidential proclamation. Proclamation Notice 321 of 2026 was published in Government Gazette
-54901 on 26 June 2026 and states that the Act comes into operation immediately.
-However, Erratum Notice 324 (Gazette 54933, 2 July 2026) states that the
-proclamation was signed on 26 March 2026, and the Department of Justice Acts
-index records 26 March 2026 as the commencement date. The date of publication,
-the date stated in the erratum and the date in the Acts index are therefore
-not consistently presented in the official record. The amended wording is
-identified, but the precise commencement-date discrepancy remains flagged
-for legal verification rather than silently resolved.
+The Amendment Act was assented to on 19 July 2023, with commencement
+deferred to a date fixed by presidential proclamation. Proclamation Notice
+321 of 2026 (Government Gazette 54901, published 26 June 2026) determines
+that the Act comes into operation with immediate effect. Erratum Notice 324
+(Gazette 54933, 2 July 2026) corrects the omitted signature details and
+confirms that the proclamation was signed at Pretoria on 26 March 2026. The
+Department of Justice Acts index expressly records commencement as
+**26 March 2026**. The working legal baseline therefore treats 26 March 2026
+as the commencement date; 26 June and 2 July are the publication dates of the
+proclamation and erratum, respectively. The former commencement-date
+uncertainty is resolved for the model, subject to the ordinary caveat that
+this repository is not an independent legal opinion.
 
 ### Formalisation treatment
 
@@ -48,10 +50,14 @@ for legal verification rather than silently resolved.
 1. Constitution Eighteenth Amendment Act 3 of 2023, Government Gazette 49041,
    27 July 2023:
    https://www.justice.gov.za/constitution/docs/2023-003-Constitution18thAmendment-gg49041-GoN3730-27Jul2023.pdf
-2. Proclamation Notice 321 of 2026, Government Gazette 54901, 26 June 2026:
+2. Proclamation Notice 321 of 2026, Government Gazette 54901, published 26 June 2026:
    https://www.gov.za/sites/default/files/gcis_document/202607/54901gon321.pdf
-3. South African Government notice page:
-   https://www.gov.za/documents/notices/constitution-eighteenth-amendment-act-commencement-act-26-jun-2026
+3. Erratum Notice 324 of 2026, Government Gazette 54933, 2 July 2026:
+   https://justice.gov.za/legislation/notices/2026/20260702-g54933-gon324-Constitution-18th-Amendment-Act-commencement.pdf
+4. Department of Justice Acts index (records commencement 26 March 2026):
+   https://www.justice.gov.za/legislation/acts/acts_full.html
+5. Department of Justice Chapter 1 webpage (still reproduces pre-amendment section 6, text as at 7 May 2026):
+   https://www.justice.gov.za/constitution/chp01.html
 
 ## Outstanding baseline work
 
@@ -74,32 +80,39 @@ source corpus unchanged. This is a source-corpus numbering error, not a
 substantive amendment.
 
 
-## Additional discrepancy: official 2026 consolidated publication
+## Additional discrepancy: official consolidated text remains stale
 
-The Department of Justice's 2026 thirtieth-anniversary consolidated PDF
-continues to list only the First through Seventeenth Amendment Acts and
-reproduces the former eleven-language section 6(1) and former separate
-"sign language" wording in section 6(5). It therefore does not incorporate
-the Eighteenth Amendment, notwithstanding the separately published
-commencement notice and erratum. This is a material source-version conflict:
-the PDF must not be treated as the current consolidated text for section 6.
+The Department of Justice's 2026 thirtieth-anniversary consolidated PDF and
+its Chapter 1 webpage (text as at 7 May 2026) still reproduce the former
+eleven-language section 6(1) and separate "sign language" wording in section
+6(5), despite the Department's own Acts index recording the Eighteenth
+Amendment as commenced on 26 March 2026. The amendments page, by contrast,
+lists the Eighteenth Amendment among the enacted Acts and is marked "Text as
+at Thursday, 3 December, 2026". These pages are internally inconsistent.
+The model follows the commenced Amendment Act and Proclamation/erratum, not
+the stale Chapter 1 transcription or commemorative PDF.
 
 - 2026 commemorative consolidated PDF:
   https://justice.gov.za/constitution/docs/30y-2026/SAConstitution-30yearsAnniversary-Eng-2026.pdf
-- Proclamation Notice 321, Gazette 54901, 26 June 2026:
-  https://www.gov.za/documents/notices/constitution-eighteenth-amendment-act-commencement-act-26-jun-2026
+- Proclamation Notice 321, Gazette 54901, published 26 June 2026:
+  https://www.gov.za/sites/default/files/gcis_document/202607/54901gon321.pdf
 - Erratum Notice 324, Gazette 54933, 2 July 2026:
-  https://www.justice.gov.za/legislation/notices/notice_list.html
-- Department of Justice Acts index (lists the Eighteenth Amendment as commencing 26 March 2026):
+  https://justice.gov.za/legislation/notices/2026/20260702-g54933-gon324-Constitution-18th-Amendment-Act-commencement.pdf
+- Department of Justice Acts index (lists commencement as 26 March 2026):
   https://www.justice.gov.za/legislation/acts/acts_full.html
+- Department of Justice amendments page (lists eighteen enacted Acts and Bills 19–25; text as at 3 December 2026):
+  https://www.justice.gov.za/constitution/amendments.html
 
 ## Amendment inventory
 
-The Department of Justice amendment index lists the First through Eighteenth
-Amendment Acts. The Nineteenth Amendment appears as a Bill, not an enacted
-Amendment Act, in the Justice constitutional amendments page. The enacted
-amendment inventory is tracked in `AMENDMENT_REGISTER.md`; individual
-commencement dates and textual effects still require instrument-level review.
+The Department of Justice amendments page, marked "Text as at 3 December
+2026", lists eighteen enacted Amendment Acts and separately lists the
+Nineteenth through Twenty-Fifth Amendment proposals as Bills/draft Bills.
+The Twenty-Fifth Amendment Bill (B37-2026), introduced 2 December 2026,
+proposes repeal of section 235; it is not an enacted amendment on the
+published status page. The enacted amendment inventory and pending proposals
+are tracked in `AMENDMENT_REGISTER.md`; individual textual effects and
+commencement dates still require instrument-level review.
 
 
 ## Additional section-heading defects in the supplied Markdown
