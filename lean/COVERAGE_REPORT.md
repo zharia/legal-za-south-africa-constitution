@@ -113,7 +113,7 @@ Chapter 12 sections 211–212 have been mapped clause-by-clause to traditional-l
 | Partially modelled | 0 |
 | Unmodelled | 0 |
 
-The generated source register incorporates all eight clause audits. The 27 Chapter 1, 250 Chapter 2, 22 Chapter 3, 338 Chapter 4, 105 Chapter 5, 300 Chapter 6 and seven Chapter 12 PARTIAL records and 34 Chapter 14 MODELLED records remain historical-source-only and do not establish current law.
+The generated source register incorporates all eight numbered-clause audits. The 24 Chapter 1, 239 Chapter 2, 22 Chapter 3, 320 Chapter 4, 97 Chapter 5, 288 Chapter 6 and seven Chapter 12 PARTIAL records and 24 Chapter 14 MODELLED records remain historical-source-only and do not establish current law.
 
 ## Interpretation
 
@@ -121,7 +121,7 @@ The generated source register incorporates all eight clause audits. The 27 Chapt
 - Generated clause paths are inferred from Markdown list indentation and have not been editorially validated.
 - A Lean module mapping is not proof that the clause's complete legal meaning is formalised.
 - The Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 12 and Chapter 14 audits classify 1,021 numbered clauses: 997 PARTIAL and 24 MODELLED; 678 remain UNASSESSED. All 120 unnumbered text records are excluded from semantic coverage and remain UNASSESSED.
-- The generated source register records 27 Chapter 1, 250 Chapter 2, 22 Chapter 3, 338 Chapter 4, 105 Chapter 5, 300 Chapter 6 and seven Chapter 12 clauses as PARTIAL and 34 Chapter 14 clauses as MODELLED, all historical-source-only; 616 other clause/text records remain UNASSESSED.
+- The generated source register records 24 Chapter 1, 239 Chapter 2, 22 Chapter 3, 320 Chapter 4, 97 Chapter 5, 288 Chapter 6 and seven Chapter 12 numbered clauses as PARTIAL and 24 Chapter 14 numbered clauses as MODELLED, all historical-source-only; 678 other clause/text records remain UNASSESSED.
 - The 46 targeted review-log entries record selected section-level model refinements only; they do not certify exhaustive review of every subsection or paragraph within those sections.
 - The 33 Bill of Rights entries, 13 Chapter 14 entries, and all eight numbered-clause audit files are explicitly HISTORICAL_SOURCE_ONLY; none establishes current-law currency or factual compliance.
 - Current-law verification, amendment/commencement analysis, binding precedent integration and independent legal review remain separate tasks.
