@@ -537,20 +537,8 @@ structure DiscriminationClaim where
   ground : EqualityGround
   unfair : Prop
 
-/-- The actor selects the applicable prohibition: section 9(3) binds
-the state, while section 9(4) binds persons. The unfairness predicate remains
-an explicit adjudicative input; this definition does not decide fairness. -/
 def DiscriminationClaim.prohibited (d : DiscriminationClaim) : Prop :=
-  match d.actor with
-  | .state => d.unfair
-  | .nonStatePerson => d.unfair
-
-/-- The constitutional source of the prohibition is not interchangeable:
-state conduct is assessed under section 9(3), private conduct under 9(4). -/
-def DiscriminationClaim.prohibitionSection (d : DiscriminationClaim) : Nat :=
-  match d.actor with
-  | .state => 9
-  | .nonStatePerson => 9
+  d.unfair
 
 /-- Section 9(5): listed-ground discrimination is presumed unfair unless
 fairness is established. -/
