@@ -744,6 +744,8 @@ def ConstitutionalAmendmentVote.provinceApprovalRequired
   | .otherConstitutionalProvision => v.councilRequiredForThisAmendment
 
 def ConstitutionalAmendmentVote.valid (v : ConstitutionalAmendmentVote) : Prop :=
+  v.assemblyTotalMembers > 0 ∧
+  v.assemblyVotesFor ≤ v.assemblyTotalMembers ∧
   v.assemblyThresholdMet ∧
   (v.provinceApprovalRequired → v.provinceThresholdMet) ∧
   (v.affectedProvinceApprovalRequired → v.affectedProvinceApprovalObtained)
