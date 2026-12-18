@@ -1,0 +1,26 @@
+---
+title: The project
+description: Project principles, current scope, source provenance, limitations and ways to contribute.
+---
+<section class="page-hero"><div class="wrap"><span class="eyebrow">Open work · Explicit limits</span><h1>Rigour is not a claim. It is a process others can inspect.</h1><p>This repository brings together a constitutional text corpus and an evolving Lean formalisation. The work is intentionally transparent about provenance, coverage and unresolved legal questions.</p></div></section>
+<section class="section"><div class="wrap prose"><span class="kicker">Operating principles</span><h2>Five rules for trustworthy formalisation.</h2><div class="accordion">
+<details open><summary>Text before interpretation</summary><p>Formal claims must point to a constitutional provision and a known source version. Historical wording must not be silently presented as current law.</p></details>
+<details><summary>No silent jurisprudence</summary><p>Interpretive choices must be explicit, with relevant authority and evidence recorded. A model should not smuggle contested legal conclusions into definitions.</p></details>
+<details><summary>Separate syntax from semantics</summary><p>A word such as “must” is not a complete legal rule. The actor, object, conditions, exceptions, timing and consequences matter.</p></details>
+<details><summary>No invented entailments</summary><p>Theorems must follow from stated definitions and premises. The model should expose missing premises rather than assume them away.</p></details>
+<details><summary>Amendment-aware provenance</summary><p>Historical source wording and current law must remain distinguishable, with changes and commencement treated explicitly.</p></details>
+</div></div></section>
+<section class="section dark"><div class="wrap"><div class="section-intro"><span class="kicker">Current limits</span><h2>What must not be overstated.</h2></div><div class="grid two">
+<div class="card"><h3>Current-law baseline</h3><p>The pinned English Markdown corpus is a historical transcription. It is not yet a verified consolidated statement of the Constitution currently in force.</p></div>
+<div class="card"><h3>Semantic coverage</h3><p>The section and clause inventories are navigation and audit infrastructure. The repository records that the 1,690 clause/text records remain semantically unassessed.</p></div>
+<div class="card"><h3>Case-law interpretation</h3><p>Open-textured standards require contextual interpretation and binding authority. The model does not algorithmically decide evaluative legal questions.</p></div>
+<div class="card"><h3>Independent legal review</h3><p>A compiling Lean project is not a legal opinion. Independent South African constitutional-law review remains necessary before authoritative use.</p></div>
+</div></div></section>
+<section class="section"><div class="wrap"><div class="section-intro"><span class="kicker">A path to maturity</span><h2>From structural model to trusted resource.</h2></div><div class="timeline">
+<article><h3>Establish the source baseline</h3><p>Pin the text corpus, record provenance and identify known discrepancies. The repository has source manifests and integrity checks.</p></article>
+<article><h3>Complete clause-level semantics</h3><p>Review every operative clause, qualification, exception, cross-reference and temporal condition. Distinguish a source index from a legally reviewed model.</p></article>
+<article><h3>Reconcile amendments and judgments</h3><p>Verify every amendment and commencement instrument; connect relevant binding judgments to the propositions they support.</p></article>
+<article><h3>Strengthen proof quality</h3><p>Build meaningful theorems, negative tests and dependency documentation. Make the trusted computing base and assumptions clear.</p></article>
+<article><h3>Independent review and public tooling</h3><p>Invite legal academics, practitioners, civil-society organisations and technologists to review the model and develop carefully scoped public tools.</p></article>
+</div></div></section>
+<section class="section blue"><div class="wrap prose"><span class="kicker">Contribute</span><h2>Help make the work more exact.</h2><p>Useful contributions include legal source verification, amendment research, case-law mapping, language and accessibility work, Lean engineering, proof review and documentation.</p><ul><li><a href="https://github.com/zharia/south-africa-constitution/tree/master/lean">Read the Lean project</a></li><li><a href="https://github.com/zharia/south-africa-constitution/blob/master/lean/PROGRESS.md">Review outstanding work</a></li><li><a href="https://github.com/zharia/south-africa-constitution/blob/master/lean/SOURCE_BASELINE.md">Inspect source provenance</a></li><li><a href="https://github.com/zharia/south-africa-constitution/blob/master/lean/AMENDMENT_REGISTER.md">Inspect the amendment register</a></li></ul><div class="callout"><strong>Contribution standard:</strong> identify the source, state the claim, show the reasoning, record uncertainty, and make the result reproducible.</div><a class="button" href="https://github.com/zharia/south-africa-constitution">Open the repository ↗</a></div></section>
