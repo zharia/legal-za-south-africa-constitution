@@ -438,6 +438,104 @@ def EvidenceExclusionRule.mustExclude
   e.admissionWouldRenderTrialUnfairOrBeDetrimentalToAdministrationOfJustice
 
 
+
+/-! ## Sections 15, 16, 18 and 29: conscience, expression, association and education -/
+
+/-- Section 15(1): freedom of conscience, religion, thought, belief and opinion. -/
+inductive ConscienceAndReligionFreedom where
+  | conscience
+  | religion
+  | thought
+  | belief
+  | opinion
+  deriving DecidableEq, Repr
+
+def section15Freedoms : List ConscienceAndReligionFreedom :=
+  [ .conscience, .religion, .thought, .belief, .opinion ]
+
+theorem section15_has_five_freedom_categories :
+    section15Freedoms.length = 5 := by rfl
+
+/-- Section 15(3): marriages under traditions, religions or systems of
+personal/family law may be recognised by legislation, subject to the
+Constitution. -/
+structure MarriageRecognition where
+  marriageUnderTraditionReligionOrPersonalFamilyLaw : Prop
+  recognisedByNationalLegislation : Prop
+  recognitionConsistentWithConstitution : Prop
+
+def MarriageRecognition.valid (m : MarriageRecognition) : Prop :=
+  m.marriageUnderTraditionReligionOrPersonalFamilyLaw →
+    m.recognisedByNationalLegislation ∧
+    m.recognitionConsistentWithConstitution
+
+/-- Section 16(1): the five express forms within freedom of expression. -/
+inductive ExpressionGuarantee where
+  | freedomOfPressAndOtherMedia
+  | receiveOrImpartInformationAndIdeas
+  | freedomOfArtisticCreativity
+  | academicFreedom
+  | freedomOfScientificResearch
+  deriving DecidableEq, Repr
+
+def section16ExpressionGuarantees : List ExpressionGuarantee :=
+  [ .freedomOfPressAndOtherMedia, .receiveOrImpartInformationAndIdeas
+  , .freedomOfArtisticCreativity, .academicFreedom
+  , .freedomOfScientificResearch ]
+
+theorem section16_has_five_expression_guarantees :
+    section16ExpressionGuarantees.length = 5 := by rfl
+
+/-- Section 18: everyone has the right to freedom of association. -/
+structure FreedomOfAssociation where
+  everyoneHasFreedomOfAssociation : Prop
+
+def FreedomOfAssociation.guaranteed (a : FreedomOfAssociation) : Prop :=
+  a.everyoneHasFreedomOfAssociation
+
+/-- Section 29(1): basic education (including adult basic education) is
+distinct from further education, which must be made progressively available
+and accessible through reasonable measures. -/
+structure EducationAccessRight where
+  basicEducationEveryone : Prop
+  adultBasicEducationIncluded : Prop
+  furtherEducationProgressivelyAvailableAndAccessible : Prop
+  reasonableMeasuresTakenForFurtherEducation : Prop
+
+def EducationAccessRight.guaranteed (e : EducationAccessRight) : Prop :=
+  e.basicEducationEveryone ∧ e.adultBasicEducationIncluded ∧
+  e.furtherEducationProgressivelyAvailableAndAccessible ∧
+  e.reasonableMeasuresTakenForFurtherEducation
+
+/-- Section 29(2): language-of-choice rights in public education are
+qualified by reasonable practicability, equitable access and redress. -/
+structure PublicEducationLanguageRight where
+  officialLanguageOfChoice : Prop
+  reasonablyPracticable : Prop
+  equitableAccessConsidered : Prop
+  needToRedressPastRacialDiscriminationConsidered : Prop
+
+def PublicEducationLanguageRight.guaranteed
+    (r : PublicEducationLanguageRight) : Prop :=
+  r.officialLanguageOfChoice →
+    (r.reasonablyPracticable ∧ r.equitableAccessConsidered ∧
+      r.needToRedressPastRacialDiscriminationConsidered)
+
+/-- Section 29(3): independent educational institutions may be established
+at private expense, subject to the express non-discrimination, registration
+and standards requirements. -/
+structure IndependentEducationalInstitution where
+  establishedAtOwnExpense : Prop
+  doesNotDiscriminateOnRace : Prop
+  registeredWithState : Prop
+  standardsNotInferiorToComparablePublicInstitutions : Prop
+
+def IndependentEducationalInstitution.permitted
+    (i : IndependentEducationalInstitution) : Prop :=
+  i.establishedAtOwnExpense ∧ i.doesNotDiscriminateOnRace ∧
+  i.registeredWithState ∧
+  i.standardsNotInferiorToComparablePublicInstitutions
+
 /-! ## Structural completeness checks for enumerated clauses -/
 
 theorem section12_integrity_has_three_guarantees :
