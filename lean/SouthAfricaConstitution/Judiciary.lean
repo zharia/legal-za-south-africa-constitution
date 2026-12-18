@@ -117,10 +117,10 @@ structure LowerCourtJurisdiction where
 def LowerCourtJurisdiction.withinPower
     (j : LowerCourtJurisdiction) : Prop :=
   j.matterAssignedByAct ∧
-  ¬ j.courtBelowHighCourtStatus ∨
-  (j.courtBelowHighCourtStatus ∧
-    ¬ j.enquiresIntoConstitutionalityOfLegislation ∧
-    ¬ j.rulesOnConstitutionalityOfPresidentialConduct)
+  (¬ j.courtBelowHighCourtStatus ∨
+    (j.courtBelowHighCourtStatus ∧
+      ¬ j.enquiresIntoConstitutionalityOfLegislation ∧
+      ¬ j.rulesOnConstitutionalityOfPresidentialConduct))
 
 /-- Section 172: constitutional invalidity is mandatory to the extent of
 inconsistency; just-and-equitable remedial orders are discretionary. -/
