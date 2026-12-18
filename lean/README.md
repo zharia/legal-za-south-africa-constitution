@@ -29,6 +29,8 @@ against authoritative law currently in force.
 - `SouthAfricaConstitution/SecurityServices.lean`: Chapter 11 security services.
 - `SouthAfricaConstitution/TraditionalLeadership.lean`: Chapter 12 traditional leadership.
 - `SouthAfricaConstitution/Finance.lean`: Chapter 13 public finance.
+- `SouthAfricaConstitution/GeneralProvisions.lean`: Chapter 14 international law and general provisions.
+- `SouthAfricaConstitution/Schedules.lean`: active schedule index and exhaustive Schedule 4/5 functional-area lists.
 - `FORMALIZATION_STATUS.md`: live coverage and audit checklist.
 - `SOURCE_BASELINE.md`: source provenance and discrepancy register.
 - `Sources/`, `Model/`, `Proofs/`: planned modules for provision text, semantics and theorems.
