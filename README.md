@@ -40,6 +40,7 @@ The ambition is straightforward, but substantial: make the Constitution not only
 | **[Lean source and project records](lean/)** | The formal model, coverage records, registers, proofs and build instructions. |
 | **[Current-law source audit](lean/CURRENT_LAW_SOURCE_AUDIT.md)** | Official source hierarchy, amendment commencement chronology and the limits of the available consolidated text. |
 | **[Unnumbered source audit](lean/UNNUMBERED_TEXT_REGISTER.tsv)** | 121 previously unnumbered source spans classified, with model links and outstanding review status. |
+| **[Theorem dependency map](lean/THEOREM_DEPENDENCIES.md)** | Module import boundaries and selected proof chains, with remaining proof-analysis limits. |
 
 ## Why the Constitution matters
 
