@@ -56,10 +56,10 @@ CHAIN_ANCHORS = {
         "first_amendment_schedule6_amnesty_cutoff_reads_11_may_1994",
     ],
     "SouthAfricaConstitution/Rights.lean": [
+        "StateDuty.polarity",
         "completeSection7MatrixHasExactly108UniqueAssessments",
         "section7_no_compliance_if_applicable_duty_undischarged",
         "section36_no_justification_without_law_of_general_application",
-        "StateDuty.polarity",
         "section38_appropriate_relief_must_protect_and_enforce",
         "section38_no_appropriate_relief_without_constitutional_need",
         "section36_no_justification_when_a_listed_factor_is_omitted",
@@ -111,7 +111,7 @@ def check_unique_dictionary_keys() -> None:
     tree = ast.parse(Path(__file__).read_text(encoding="utf-8"))
     for node in tree.body:
         if isinstance(node, ast.Assign) and any(
-            isinstance(target, ast.Name) and target.id == "EXPECTED"
+            isinstance(target, ast.Name) and target.id in {"EXPECTED", "CHAIN_ANCHORS"}
             for target in node.targets
         ):
             if not isinstance(node.value, ast.Dict):
@@ -119,11 +119,20 @@ def check_unique_dictionary_keys() -> None:
             keys = [key.value for key in node.value.keys if isinstance(key, ast.Constant)]
             if len(keys) != len(set(keys)):
                 raise SystemExit("EXPECTED contains duplicate module keys; an entry would silently overwrite another")
-            if any(not isinstance(value, ast.List) or any(
-                not isinstance(item, ast.Constant) or not isinstance(item.value, str) or not item.value.startswith("import ")
-                for item in value.elts
-            ) for value in node.value.values):
-                raise SystemExit("EXPECTED may contain only literal import-line lists; theorem anchors belong in CHAIN_ANCHORS")
+            if node.targets[0].id == "EXPECTED":
+                if any(not isinstance(value, ast.List) or any(
+                    not isinstance(item, ast.Constant) or not isinstance(item.value, str) or not item.value.startswith("import ")
+                    for item in value.elts
+                ) for value in node.value.values):
+                    raise SystemExit("EXPECTED may contain only literal import-line lists; theorem anchors belong in CHAIN_ANCHORS")
+            else:
+                if any(not isinstance(value, ast.List) or any(
+                    not isinstance(item, ast.Constant) or not isinstance(item.value, str)
+                    for item in value.elts
+                ) for value in node.value.values):
+                    raise SystemExit("CHAIN_ANCHORS must contain only literal theorem-name lists")
+                if any(len([item.value for item in value.elts]) != len(set(item.value for item in value.elts)) for value in node.value.values):
+                    raise SystemExit("CHAIN_ANCHORS contains duplicate theorem names")
             return
     raise SystemExit("EXPECTED import-boundary dictionary was not found")
 
