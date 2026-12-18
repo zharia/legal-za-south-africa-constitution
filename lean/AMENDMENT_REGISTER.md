@@ -39,12 +39,12 @@ is treated here as an enacted amendment.
 | Twenty-First Amendment Bill | B22-2024 | Private Member Bill proposing an Anti-Corruption Commission |
 | Twenty-Second Amendment Draft Bill | X-2025 | Private Member Draft Bill proposing additional ineligibility grounds for elected office |
 | Twenty-Third Amendment Bill | B34-2025 | Private Member Bill proposing abolition of Deputy Ministers, ministerial appointment approval and ministerial no-confidence motions |
-| Twenty-Fourth Amendment Bill | B13-2026 | Private Member Bill proposing additional ineligibility grounds for elected office; Parliament tracker shows stage “Sent for Assent”, but the Justice amendment index still lists it as a Bill, not an enacted Act |
+| Twenty-Fourth Amendment Bill | B13-2026 | Proposed sections 47(1)(f), 106(1)(f) and 158(1)(c): disqualify former judges removed for gross misconduct and Chapter 9 appointees removed for misconduct; Parliament tracker shows “Sent for Assent”, but Justice still lists a Bill, not an enacted Act |
 | Twenty-Fifth Amendment Bill | B37-2026 | Private Member Bill introduced 2 December 2026 proposing repeal of section 235 |
 
 The proposals above are recorded against the Justice amendments page's 3 December
 2026 status and the Parliament tracker for B13-2026 (which shows “Sent for
-Assent”). A Bill is not treated as an operative constitutional amendment until
+Assent”). The official B13-2026 text and memorandum identify sections 47, 106 and 158 and the proposed former-judge/Chapter 9 removal disqualification. A Bill is not treated as an operative constitutional amendment until
 enactment and commencement are verified in the Gazette. Their subsequent
 parliamentary progress must be checked before any later current-law baseline
 is frozen.
@@ -76,6 +76,7 @@ the superseded section 6 text and must not be used as current section 6 text.
 
 - Department of Justice, [Amendments to the Constitution](https://www.justice.gov.za/constitution/amendments.html)
 - Department of Justice, [Acts administered — constitutional amendment Acts and commencement date](https://www.justice.gov.za/legislation/acts/acts_full.html)
+- Parliament, [Constitution Twenty-Fourth Amendment Bill B13-2026](https://justice.gov.za/constitution/docs/B13-2026-Constitution_24th_AB_PM.pdf)
 - Department of Justice, [Government Gazette Erratum Notice 324 of 2026](https://justice.gov.za/legislation/notices/2026/20260702-g54933-gon324-Constitution-18th-Amendment-Act-commencement.pdf)
 - South African Government, [Constitution amendments and Gazette documents](https://www.gov.za/documents/constitution-amendments)
 - South African Parliament, [Constitutional amendments](https://www.parliament.gov.za/constitutional-amendments)
