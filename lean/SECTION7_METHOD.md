@@ -63,6 +63,12 @@ international law informs the content of those duties. The judgment leaves a
 range of reasonable measures open rather than prescribing one institutional
 blueprint.
 
+## Right-specific doctrinal starting points
+
+`SECTION7_DUTY_FRAMEWORK.tsv` supplies a separate, 108-row doctrinal starting point for every right/duty pair. Each row records the general meaning of the relevant duty, a right-specific inquiry, and the principal constitutional/judicial authorities identified for that right. Socio-economic rights receive their own Grootboom/Treatment Action Campaign/Mazibuko references; property and access-to-courts rows carry narrower authority qualifications.
+
+This supplementary framework is not a finding that a duty applies in every case. Every row deliberately retains `CONTEXTUAL_UNASSESSED` for applicability and `FACTUAL_UNASSESSED` for discharge. It is an analytical aid for subsequent legal review, not a completed assessment and not a substitute for a factual record. CI validates all 108 unique pairs, required authorities and those non-conclusive statuses.
+
 ## Register fields
 
 | Field | Meaning |
