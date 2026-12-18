@@ -44,6 +44,9 @@ def main() -> None:
     doctors = by_citation.get("[2006] ZACC 11")
     if doctors is None or "129" not in doctors["pinpoint_paragraphs"]:
         raise SystemExit("Doctors for Life must retain the two-component participation-duty pinpoint")
+    du_toit = by_citation.get("[2005] ZACC 9")
+    if du_toit is None or du_toit["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "section25DoesNotRequireEveryListedFactorInEveryCase" not in du_toit["model_link"]:
+        raise SystemExit("Du Toit section 25(3) proposition must be linked to its bounded model")
     recent = by_citation.get("[2026] ZACC 44")
     if recent is None or "Majiedt J" not in recent["pinpoint_paragraphs"] or "Kollapen J" not in recent["pinpoint_paragraphs"]:
         raise SystemExit("The 2026 consolidated public-participation authority must preserve both judgments")
@@ -67,6 +70,8 @@ def main() -> None:
         raise SystemExit("Sonke section 7(2) duty-polarity proposition must be linked to the model")
     if doctors["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "doctors_for_life_assembly_requires_meaningful_opportunity" not in doctors["model_link"] or "doctors_for_life_ncop_requires_meaningful_opportunity" not in doctors["model_link"]:
         raise SystemExit("Doctors for Life two-part participation proposition must be linked to the model")
+    if recent is None or recent["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "bhf_information_sufficiency_is_subject_matter_specific" not in recent["model_link"]:
+        raise SystemExit("BHF CCT 251/25 information-threshold proposition must be linked to its model")
     fose = by_citation.get("[1997] ZACC 6")
     if fose is None or fose["integration_status"] != "INTERPRETIVE_LINEAGE_MODELLED" or "Interim Constitution s 7(4)(a)" not in fose["constitutional_provisions"] or "not as a direct interpretation" not in fose["proposition_recorded"] or "Section38RemedyAssessment" not in fose["model_link"]:
         raise SystemExit("Fose must retain its interim-Constitution remedial lineage qualification")
