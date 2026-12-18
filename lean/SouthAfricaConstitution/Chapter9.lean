@@ -97,9 +97,9 @@ structure Chapter9Removal where
 
 def Chapter9Removal.valid (r : Chapter9Removal) : Prop :=
   r.committeeFinding ∧ r.assemblyResolutionCallingForRemoval ∧
-  (if r.officeIsPublicProtectorOrAuditorGeneral then
-    r.votesFor * 3 ≥ r.totalAssemblyMembers * 2
-  else
+  (r.officeIsPublicProtectorOrAuditorGeneral →
+    r.votesFor * 3 ≥ r.totalAssemblyMembers * 2) ∧
+  (¬ r.officeIsPublicProtectorOrAuditorGeneral →
     r.votesFor * 2 > r.totalAssemblyMembers) ∧
   r.presidentRemovesAfterResolution
 
@@ -194,6 +194,32 @@ def ElectoralCommissionFunctions.compliant
     (e : ElectoralCommissionFunctions) : Prop :=
   e.managesNationalProvincialAndMunicipalElections ∧
   e.ensuresFreeAndFairElections ∧ e.declaresResultsWithinStatutoryPeriod
+
+
+structure CulturalReligiousLinguisticCommissionFunctions where
+  promotesRespectForCommunityRights : Prop
+  promotesPeaceFriendshipHumanityToleranceAndUnity : Prop
+  basedOnEqualityNonDiscriminationAndFreeAssociation : Prop
+  mayRecommendCommunityCouncils : Prop
+  monitorsInvestigatesResearchesEducatesLobbiesAdvisesAndReports : Prop
+
+def CulturalReligiousLinguisticCommissionFunctions.compliant
+    (c : CulturalReligiousLinguisticCommissionFunctions) : Prop :=
+  c.promotesRespectForCommunityRights ∧
+  c.promotesPeaceFriendshipHumanityToleranceAndUnity ∧
+  c.basedOnEqualityNonDiscriminationAndFreeAssociation ∧
+  c.monitorsInvestigatesResearchesEducatesLobbiesAdvisesAndReports
+
+structure GenderEqualityCommissionFunctions where
+  promotesRespectForGenderEquality : Prop
+  promotesProtectionDevelopmentAndAttainmentOfGenderEquality : Prop
+  monitorsInvestigatesResearchesEducatesLobbiesAdvisesAndReports : Prop
+
+def GenderEqualityCommissionFunctions.compliant
+    (g : GenderEqualityCommissionFunctions) : Prop :=
+  g.promotesRespectForGenderEquality ∧
+  g.promotesProtectionDevelopmentAndAttainmentOfGenderEquality ∧
+  g.monitorsInvestigatesResearchesEducatesLobbiesAdvisesAndReports
 
 structure BroadcastingAuthority where
   establishedByNationalLegislation : Prop
