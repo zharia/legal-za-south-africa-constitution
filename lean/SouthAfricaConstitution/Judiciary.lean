@@ -157,7 +157,7 @@ structure HighCourtDivisionStructure where
   eachDivisionHasOneOrMoreSeats : Prop
   jurisdictionAssignedToDivisionOrSeatByAct : Prop
   eachDivisionHasJudgePresident : Prop
-  mayHaveDeputyJudgesPresident : Prop
+  mayHaveOneOrMoreDeputyJudgesPresident : Prop
   numberOfOtherJudgesDeterminedByNationalLaw : Prop
 
 def HighCourtDivisionStructure.valid
