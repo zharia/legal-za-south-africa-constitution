@@ -96,6 +96,7 @@ inductive RemovalGround where
 
 structure Chapter9Removal where
   ground : RemovalGround
+  committeeFindingGround : RemovalGround
   committeeFinding : Prop
   committeeFindingOnSpecifiedGround : Prop
   assemblyResolutionCallingForRemoval : Prop
@@ -108,6 +109,7 @@ structure Chapter9Removal where
 
 def Chapter9Removal.valid (r : Chapter9Removal) : Prop :=
   r.committeeFinding ∧ r.committeeFindingOnSpecifiedGround ∧
+  r.committeeFindingGround = r.ground ∧
   r.assemblyResolutionCallingForRemoval ∧
   (r.officeIsPublicProtectorOrAuditorGeneral →
     r.votesFor * 3 ≥ r.totalAssemblyMembers * 2) ∧
@@ -328,16 +330,12 @@ auditing, state-finance and public-administration knowledge or experience. -/
 structure AuditorGeneralAppointmentQualifications where
   southAfricanCitizen : Prop
   fitAndProper : Prop
-  specialisedAuditingKnowledgeOrExperienceConsidered : Prop
-  stateFinanceKnowledgeOrExperienceConsidered : Prop
-  publicAdministrationKnowledgeOrExperienceConsidered : Prop
+  dueRegardToSpecialisedKnowledgeOrExperienceInAuditingStateFinanceAndPublicAdministration : Prop
 
 def AuditorGeneralAppointmentQualifications.valid
     (a : AuditorGeneralAppointmentQualifications) : Prop :=
   a.southAfricanCitizen ∧ a.fitAndProper ∧
-  a.specialisedAuditingKnowledgeOrExperienceConsidered ∧
-  a.stateFinanceKnowledgeOrExperienceConsidered ∧
-  a.publicAdministrationKnowledgeOrExperienceConsidered
+  a.dueRegardToSpecialisedKnowledgeOrExperienceInAuditingStateFinanceAndPublicAdministration
 
 /-- Section 193(2): Commission appointments must consider broad racial and
 gender representation; this is a consideration duty, not a rigid quota. -/
