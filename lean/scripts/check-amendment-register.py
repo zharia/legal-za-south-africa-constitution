@@ -87,6 +87,9 @@ def main() -> None:
         "section178_eight_alternate_requires_same_manner_and_temporary_inability",
     ])
     require("SouthAfricaConstitution/Schedules.lean", [
+        "FirstAmendmentCommencement.valid",
+        "first_amendment_deemed_effective_before_gazette_publication",
+        "first_amendment_schedule6_amnesty_cutoff_reads_11_may_1994",
         "ncopPartyDelegateEntitlement",
         "NCOPResidualDelegateAllocation.valid",
     ])
