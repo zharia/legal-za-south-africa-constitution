@@ -298,6 +298,38 @@ theorem ncop_party_delegate_formula_zero_if_no_party_seats
     ncopPartyDelegateEntitlement 0 totalSeats = 0 := by
   simp [ncopPartyDelegateEntitlement]
 
+def ncopPartyDelegateSurplus
+    (partySeats : Nat) (totalProvincialSeats : Nat) : Nat :=
+  (partySeats * 10) % (totalProvincialSeats + 1)
+
+/-- Schedule 3 Part B items 2–4: undistributed seats are allocated by
+descending quota surplus, then descending votes, with a democratic
+legislature determination only if both measures remain tied. -/
+structure NCOPResidualDelegateAllocation where
+  partySeats : Nat
+  totalProvincialSeats : Nat
+  baseDelegatesAllocated : Nat
+  surplus : Nat
+  residualDelegateAvailable : Prop
+  partyHasHighestCompetingSurplus : Prop
+  competingSurplusTied : Prop
+  partyHasMoreVotesThanOtherTiedParties : Prop
+  tiedPartiesHaveSameVotes : Prop
+  provincialLegislatureAllocatesConsistentlyWithDemocracy : Prop
+
+def NCOPResidualDelegateAllocation.valid
+    (a : NCOPResidualDelegateAllocation) : Prop :=
+  a.baseDelegatesAllocated =
+    ncopPartyDelegateEntitlement a.partySeats a.totalProvincialSeats ∧
+  a.surplus = ncopPartyDelegateSurplus a.partySeats a.totalProvincialSeats ∧
+  (a.residualDelegateAvailable →
+    (a.partyHasHighestCompetingSurplus ∨
+      (a.competingSurplusTied ∧
+        (a.partyHasMoreVotesThanOtherTiedParties ∨
+          (a.tiedPartiesHaveSameVotes ∧
+            a.provincialLegislatureAllocatesConsistentlyWithDemocracy)))))
+
+
 
 /-! ## Schedule 1A: provincial boundary map references -/
 
