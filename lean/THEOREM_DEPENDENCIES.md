@@ -284,3 +284,23 @@ This is a formal constraint on the shape of a section 8(2) conclusion. It
 does not decide the evaluative question of applicability, and does not
 collapse the distinct section 8(3) common-law development or section 8(4)
 juristic-person entitlement inquiries into the same test.
+
+
+## Section 9(3)–(5): discrimination
+
+The equality model now distinguishes the constitutional prohibition's source
+from its substantive elements:
+
+- `DiscriminationClaim.prohibitionSource` maps State conduct to section
+  9(3), and conduct by any other person to section 9(4).
+- `DiscriminationClaim.prohibited` requires both an actual discrimination
+  event and unfairness.
+- `section9_no_prohibition_without_discrimination` and
+  `section9_no_prohibition_without_unfairness` establish the corresponding
+  negative consistency constraints.
+- `ListedGroundDiscrimination` remains separately typed over the sixteen
+  enumerated grounds, preserving section 9(5)'s rebuttable fairness
+  presumption without extending it automatically to other grounds.
+
+The model does not decide whether discrimination occurred or whether it was
+unfair; those remain evidence- and context-dependent legal assessments.
