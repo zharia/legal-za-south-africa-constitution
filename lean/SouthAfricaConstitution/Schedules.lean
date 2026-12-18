@@ -1106,10 +1106,12 @@ def schedule6NationalVoteQuota (totalVotes assemblySeats : Nat) : Nat :=
 
 def schedule6AmendedVoteQuota
     (totalVotes partyVotes assemblySeats partySeatsAllocated : Nat) : Nat :=
-  (totalVotes - partyVotes) / (assemblySeats + 1 - partySeatsAllocated)
+  (totalVotes - partyVotes) / (assemblySeats + 1 - partySeatsAllocated) + 1
 
-theorem schedule6AmendedQuotaDoesNotAddOneAfterDivision :
-    schedule6AmendedVoteQuota 100 20 10 2 = 8 := by rfl
+/-- Annexure A replaces only item 7(3)(b); the pre-existing item 7(3)(c)
+continues to require adding one after division and disregarding fractions. -/
+theorem schedule6AmendedQuotaAddsOneAfterDivision :
+    schedule6AmendedVoteQuota 100 20 10 2 = 9 := by rfl
 
 /-- PROVISIONAL HISTORICAL MODEL: this is the working transcription
 hypothesis for old Schedule 2 item 5(a)–(d). The prior Constitution's
