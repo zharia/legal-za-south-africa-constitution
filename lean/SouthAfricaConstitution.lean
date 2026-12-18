@@ -12,7 +12,7 @@ namespace SouthAfricaConstitution
 
 /-- A precise pointer into the source text. -/
 structure ProvisionRef where
-  section : Nat
+  sectionNumber : Nat
   subsection : Option Nat := none
   paragraph : Option String := none
   deriving DecidableEq, Repr
