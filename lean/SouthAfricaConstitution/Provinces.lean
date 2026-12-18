@@ -742,8 +742,11 @@ def ProvincialBoundaryRedetermination.valid
 
 /-- Section 106: eligibility is derived from National Assembly voter
 qualification, subject to the enumerated incompatibilities and
-disqualifications. The public-service exceptions are explicit inputs. -/
-/-- Section 106(1) is modelled as currently enacted. B13-2026 proposes a new paragraph (f) disqualifying former judges and Chapter 9 appointees removed for misconduct; the proposal is not yet listed as an enacted and commenced Amendment Act. -/
+disqualifications. The public-service exceptions are explicit inputs.
+The model reflects currently enacted text. B13-2026 proposes a new paragraph
+(f) disqualifying former judges and Chapter 9 appointees removed for
+misconduct; the proposal is not listed as an enacted and commenced
+Amendment Act. -/
 structure ProvincialLegislatureMembership where
   citizenAndQualifiedForNationalAssembly : Prop
   stateEmployeeOrAppointee : Prop
