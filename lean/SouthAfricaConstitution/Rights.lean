@@ -37,7 +37,9 @@ def BillOfRightsFoundingStatus.valid
   b.cornerstoneOfDemocracy ∧ b.affirmsDignityEqualityAndFreedom ∧
   b.rightsOfAllPeopleEnshrined
 
-/-- The four distinct positive obligations imposed on the state by section 7(2). -/
+/-- The four distinct state obligations imposed by section 7(2). Respect
+is a negative duty; protect, promote and fulfil are positive duties. The
+application and content of each obligation remain right- and context-specific. -/
 inductive StateDuty where
   | respect
   | protect
@@ -50,6 +52,27 @@ def section7StateDuties : List StateDuty :=
 
 theorem section7_has_four_distinct_duties :
     section7StateDuties.length = 4 := by rfl
+
+/-- The broad doctrinal polarity of a section 7(2) obligation. -/
+inductive DutyPolarity where
+  | negative
+  | positive
+  deriving DecidableEq, Repr
+
+def StateDuty.polarity : StateDuty → DutyPolarity
+  | .respect => .negative
+  | .protect => .positive
+  | .promote => .positive
+  | .fulfil => .positive
+
+theorem section7_respect_is_negative :
+    StateDuty.polarity .respect = .negative := by rfl
+
+theorem section7_protect_promote_fulfil_are_positive :
+    StateDuty.polarity .protect = .positive ∧
+    StateDuty.polarity .promote = .positive ∧
+    StateDuty.polarity .fulfil = .positive := by
+  exact ⟨rfl, rfl, rfl⟩
 
 /-- Public and private duty-bearing actors recognised by section 8. -/
 inductive DutyBearer where
