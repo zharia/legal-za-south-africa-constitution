@@ -18,6 +18,7 @@
 - [x] Textual provisions, structural definitions and derived theorems are kept distinct in the model.
 - [x] No `sorry` or `admit` placeholders permitted by CI.
 - [ ] Publish a complete interpretation register for contested terms and open-textured standards.
+- [x] Expand the Constitutional Court authority register to eight source-linked records, including Hyundai, Law Society and Glenister with pinpoint paragraphs; all remain explicitly INITIAL_REFERENCE_ONLY, not fully integrated.
 - [ ] Audit all axioms and imported dependencies.
 - [ ] Add negative consistency checks showing unsupported conclusions are not derivable.
 - [x] Add source-corpus integrity check for all 33 English Markdown files in CI.
