@@ -128,6 +128,54 @@ theorem section233_no_preference_duty_outside_legislation_interpretation
   intro hTrigger
   exact False.elim (hNotInterpreting hTrigger.1)
 
+/-! ## Law Society: constitutional limits on section 231(1) signature power -/
+
+/--
+The majority in Law Society of South Africa v President (2018) ZACC 51,
+paras 72–85, held that the executive's power to negotiate and sign under
+section 231(1) must be exercised consistently with the Constitution. It
+cannot be used to sign away a pre-existing access-to-justice right secured
+by the Constitution and a binding international agreement while those
+instruments remain in force.
+-/
+structure Section231SignatureAssessment where
+  executiveSection231PowerExercised : Prop
+  preExistingAccessToJusticeRight : Prop
+  constitutionAndBindingTreatyRemainInForce : Prop
+  signatureUnderminesThatRight : Prop
+  constitutionalAndInternationalObligationsConsidered : Prop
+
+def Section231SignatureAssessment.constitutionallyPermissible
+    (a : Section231SignatureAssessment) : Prop :=
+  a.executiveSection231PowerExercised ∧
+  a.constitutionalAndInternationalObligationsConsidered ∧
+  ¬ (a.preExistingAccessToJusticeRight ∧
+    a.constitutionAndBindingTreatyRemainInForce ∧
+    a.signatureUnderminesThatRight)
+
+/-- Section 231(1) does not authorise a signature that undermines an
+existing access-to-justice right while the constitutional and treaty
+protections securing it remain in force. -/
+theorem section231_no_signature_undermining_existing_access_right
+    (a : Section231SignatureAssessment)
+    (hRight : a.preExistingAccessToJusticeRight)
+    (hFramework : a.constitutionAndBindingTreatyRemainInForce)
+    (hUndermines : a.signatureUnderminesThatRight) :
+    ¬ a.constitutionallyPermissible := by
+  intro hPermissible
+  exact hPermissible.2.2 ⟨hRight, hFramework, hUndermines⟩
+
+/-- Executive authority to negotiate and sign does not displace the
+requirement to consider the Constitution and relevant international
+obligations when exercising that authority. -/
+theorem section231_signature_requires_constitutional_and_international_consideration
+    (a : Section231SignatureAssessment)
+    (hNotConsidered : ¬ a.constitutionalAndInternationalObligationsConsidered) :
+    ¬ a.constitutionallyPermissible := by
+  intro hPermissible
+  exact hNotConsidered hPermissible.2.1
+
+
 /-- Section 235: recognition of community self-determination is not an
 automatic territorial-autonomy entitlement. Any recognised form must remain
 within the national self-determination framework and be determined by
