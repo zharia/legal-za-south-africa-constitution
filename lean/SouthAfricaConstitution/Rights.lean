@@ -515,8 +515,6 @@ structure LimitationAssessment where
   relevantFactors : List LimitationFactor
   factorsTakenIntoAccount : List LimitationFactor
   relevanceAssessmentComplete : Prop
-  relevantFactorsTakenIntoAccount :
-    ∀ factor, factor ∈ relevantFactors → factor ∈ factorsTakenIntoAccount
 
 def LimitationAssessment.permitted (a : LimitationAssessment) : Prop :=
   a.lawOfGeneralApplication ∧
@@ -560,7 +558,6 @@ theorem section36_irrelevant_listed_factor_need_not_be_taken_into_account :
     relevantFactors := []
     factorsTakenIntoAccount := []
     relevanceAssessmentComplete := True
-    relevantFactorsTakenIntoAccount := by simp
   }, ?_, ?_, ?_⟩
   · exact ⟨trivial, trivial, trivial, trivial, trivial, by simp⟩
   · simp
