@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [[ "${1:-}" != "--reviewed" || $# -ne 1 ]]; then
+if [[ "\${1:-}" != "--reviewed" || $# -ne 1 ]]; then
   echo "Usage: bash scripts/update-source-baseline.sh --reviewed" >&2
   echo "Only run after the revised English source corpus has been legally/editorially reviewed and committed." >&2
   exit 2
@@ -27,18 +27,18 @@ fi
 
 baseline_commit="$(git rev-parse HEAD)"
 manifest="lean/SOURCE_MANIFEST.tsv"
-temporary="$(mktemp "${manifest}.XXXXXX")"
+temporary="$(mktemp "\${manifest}.XXXXXX")"
 trap 'rm -f "$temporary"' EXIT
 
 {
-  printf '# Git blob IDs from baseline commit %s\\n' "$baseline_commit"
-  printf '# path<TAB>blob_sha\\n'
+  printf '# Git blob IDs from baseline commit %s\n' "$baseline_commit"
+  printf '# path<TAB>blob_sha\n'
   git ls-tree -r "$baseline_commit" -- en/ |
-    awk '$2 == "blob" && $4 ~ /^en\\/.*\\.md$/ { print $4 "\\t" $3 }' |
+    awk '$2 == "blob" && $4 ~ /^en\/.*\.md$/ { print $4 "\t" $3 }' |
     LC_ALL=C sort
 } > "$temporary"
 
-count="$(grep -c $'\\t' "$temporary" || true)"
+count="$(grep -c $'\t' "$temporary" || true)"
 if [[ "$count" -eq 0 ]]; then
   echo "No tracked English Markdown source files found; manifest was not changed." >&2
   exit 1
