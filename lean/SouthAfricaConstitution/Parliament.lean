@@ -708,7 +708,7 @@ theorem bhf_participation_information_is_not_substantive_rationality_review
     (a : ParliamentaryParticipationInformationAssessment)
     (h : a.valid) :
     a.processInquiryDistinctFromSubstantiveRationality :=
-  h.2.2.2.2
+  h.2.2.2.2.1
 
 
 /-- Public participation entitles the public to be heard and considered;
