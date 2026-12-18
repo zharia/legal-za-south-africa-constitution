@@ -13,6 +13,7 @@ INDEX = Path("PROVISION_COVERAGE.tsv")
 CHAPTER1_AUDIT = Path("CHAPTER1_CLAUSE_AUDIT.tsv")
 CHAPTER2_AUDIT = Path("CHAPTER2_CLAUSE_AUDIT.tsv")
 CHAPTER3_AUDIT = Path("CHAPTER3_CLAUSE_AUDIT.tsv")
+CHAPTER4_AUDIT = Path("CHAPTER4_CLAUSE_AUDIT.tsv")
 CHAPTER12_AUDIT = Path("CHAPTER12_CLAUSE_AUDIT.tsv")
 CHAPTER14_AUDIT = Path("CHAPTER14_CLAUSE_AUDIT.tsv")
 REQUIRED_COLUMNS = {
@@ -101,7 +102,7 @@ def main() -> None:
         elif row["source_mapping_status"] == "SOURCE_HEADING_MISNUMBERED":
             defective_headings += 1
             validate_lines(row, number)
-            if number != 36 or "source heading is numbered 26" not in row["notes"]:
+            if not ((number == 36 and "source heading is numbered 26" in row["notes"]) or (number == 52 and "source heading is numbered 53" in row["notes"])):
                 fail(f"unexpected misnumbered heading mapping for section {number}")
         elif row["source_mapping_status"] == "HEADING_LOCATED_UNASSESSED":
             validate_lines(row, number)
@@ -109,7 +110,7 @@ def main() -> None:
             fail(f"unknown section source-mapping status for section {number}")
 
     audit_rows = []
-    for audit_path in (CHAPTER1_AUDIT, CHAPTER2_AUDIT, CHAPTER3_AUDIT, CHAPTER12_AUDIT, CHAPTER14_AUDIT):
+    for audit_path in (CHAPTER1_AUDIT, CHAPTER2_AUDIT, CHAPTER3_AUDIT, CHAPTER4_AUDIT, CHAPTER12_AUDIT, CHAPTER14_AUDIT):
         with audit_path.open(encoding="utf-8", newline="") as handle:
             audit_rows.extend(csv.DictReader(handle, delimiter="\t"))
     audit_by_span = {
