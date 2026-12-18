@@ -243,4 +243,319 @@ def ConflictResolutionPrinciples.compliant
   p.nonPrevailingLawInoperativeOnlyWhileConflictRemains ∧
   p.courtPrefersReasonableConflictAvoidingInterpretation
 
+
+/-! ## Provincial legislature procedure and safeguards (sections 106–124) -/
+
+/-- Section 106: eligibility is derived from National Assembly voter
+qualification, subject to the enumerated incompatibilities and
+disqualifications. The public-service exceptions are explicit inputs. -/
+structure ProvincialLegislatureMembership where
+  citizenAndQualifiedForNationalAssembly : Prop
+  stateEmployeeOrAppointee : Prop
+  remunerationForStateService : Prop
+  premierOrExecutiveCouncilMember : Prop
+  compatibleOfficeDeclaredByNationalLegislation : Prop
+  nationalAssemblyMember : Prop
+  permanentNCOPDelegate : Prop
+  municipalCouncillor : Prop
+  unrehabilitatedInsolvent : Prop
+  declaredOfUnsoundMindByCourt : Prop
+  disqualifyingConviction : Prop
+  appealOrAppealPeriodConcluded : Prop
+  sentenceCompleted : Prop
+  yearsSinceSentenceCompleted : Nat
+  absentWithoutPermissionInDisqualifyingCircumstances : Prop
+  ceasedMembershipOfNominatingParty : Prop
+  nationalLawPermitsCandidateDespiteEmploymentOrMembership : Prop
+  vacancyFilledUnderNationalLegislation : Prop
+
+def ProvincialLegislatureMembership.eligible
+    (m : ProvincialLegislatureMembership) : Prop :=
+  m.citizenAndQualifiedForNationalAssembly ∧
+  (¬ (m.stateEmployeeOrAppointee ∧ m.remunerationForStateService) ∨
+    m.premierOrExecutiveCouncilMember ∨
+    m.compatibleOfficeDeclaredByNationalLegislation) ∧
+  (m.nationalLawPermitsCandidateDespiteEmploymentOrMembership ∨
+    ¬ (m.nationalAssemblyMember ∨ m.permanentNCOPDelegate ∨
+      m.municipalCouncillor)) ∧
+  ¬ m.unrehabilitatedInsolvent ∧
+  ¬ m.declaredOfUnsoundMindByCourt ∧
+  (¬ m.disqualifyingConviction ∨
+    ¬ m.appealOrAppealPeriodConcluded ∨
+    (m.sentenceCompleted ∧ m.yearsSinceSentenceCompleted ≥ 5))
+
+def ProvincialLegislatureMembership.retainsSeat
+    (m : ProvincialLegislatureMembership) : Prop :=
+  m.eligible ∧
+  ¬ m.absentWithoutPermissionInDisqualifyingCircumstances ∧
+  ¬ m.ceasedMembershipOfNominatingParty
+
+/-- Section 107: the prescribed Schedule 2 oath precedes performance of
+legislative functions. -/
+structure ProvincialLegislatorOath where
+  beginsLegislativeFunctions : Prop
+  oathOrAffirmationTakenUnderSchedule2 : Prop
+
+def ProvincialLegislatorOath.valid (o : ProvincialLegislatorOath) : Prop :=
+  o.beginsLegislativeFunctions → o.oathOrAffirmationTakenUnderSchedule2
+
+/-- Section 108: ordinary term, election-call deadlines, and caretaker
+competence until the day before polling. -/
+structure ProvincialLegislatureElectionCycle where
+  termYears : Nat
+  dissolutionOrTermExpiry : Prop
+  premierCallsElectionByProclamation : Prop
+  daysUntilElection : Nat
+  electionResultNotDeclaredWithinSection190Period : Prop
+  electionSetAsideByCourt : Prop
+  presidentCallsRepeatElection : Prop
+  repeatElectionDaysAfterTrigger : Nat
+  legislatureContinuesUntilDayBeforePolling : Prop
+
+def ProvincialLegislatureElectionCycle.valid
+    (e : ProvincialLegislatureElectionCycle) : Prop :=
+  e.termYears = 5 ∧
+  (e.dissolutionOrTermExpiry →
+    e.premierCallsElectionByProclamation ∧ e.daysUntilElection ≤ 90) ∧
+  ((e.electionResultNotDeclaredWithinSection190Period ∨
+    e.electionSetAsideByCourt) →
+    e.presidentCallsRepeatElection ∧ e.repeatElectionDaysAfterTrigger ≤ 90) ∧
+  e.legislatureContinuesUntilDayBeforePolling
+
+/-- Section 109: dissolution requires both a majority resolution and at
+least three elapsed years; the Acting Premier's vacancy route is distinct. -/
+structure ProvincialLegislatureDissolution where
+  legislatureResolutionToDissolve : Prop
+  votesFor : Nat
+  totalMembers : Nat
+  yearsSinceElection : Nat
+  premierMustDissolve : Prop
+  vacancyInPremierOffice : Prop
+  newPremierNotElectedWithin30Days : Prop
+  actingPremierMustDissolve : Prop
+
+def ProvincialLegislatureDissolution.valid
+    (d : ProvincialLegislatureDissolution) : Prop :=
+  (d.premierMustDissolve →
+    d.legislatureResolutionToDissolve ∧
+    d.votesFor * 2 > d.totalMembers ∧ d.yearsSinceElection ≥ 3) ∧
+  (d.actingPremierMustDissolve →
+    d.vacancyInPremierOffice ∧ d.newPremierNotElectedWithin30Days)
+
+/-- Sections 110–111: first sitting deadline and presiding-officer election
+procedure. -/
+structure ProvincialLegislatureSittings where
+  firstSittingAfterElection : Prop
+  daysAfterElectionResult : Nat
+  timeAndDateDeterminedByDesignatedJudge : Prop
+  legislatureDeterminesOtherSittingsAndRecess : Prop
+  premierMaySummonExtraordinarySitting : Prop
+  legislatureDeterminesOrdinarySittingPlace : Prop
+  speakerAndDeputyElectedFromMembers : Prop
+  judgePresidesOverSpeakerElection : Prop
+  speakerPresidesOverDeputyElection : Prop
+  schedule3PartAProcedureApplied : Prop
+  removalResolution : Prop
+  majorityOfMembersPresentForRemoval : Prop
+
+def ProvincialLegislatureSittings.valid
+    (s : ProvincialLegislatureSittings) : Prop :=
+  (s.firstSittingAfterElection →
+    s.daysAfterElectionResult ≤ 14 ∧
+    s.timeAndDateDeterminedByDesignatedJudge) ∧
+  s.legislatureDeterminesOtherSittingsAndRecess ∧
+  s.premierMaySummonExtraordinarySitting ∧
+  s.legislatureDeterminesOrdinarySittingPlace ∧
+  s.speakerAndDeputyElectedFromMembers ∧
+  s.judgePresidesOverSpeakerElection ∧
+  s.speakerPresidesOverDeputyElection ∧
+  s.schedule3PartAProcedureApplied ∧
+  (s.removalResolution → s.majorityOfMembersPresentForRemoval)
+
+/-- Section 112: distinct quorum thresholds for Bills and other questions;
+the presiding member's casting and deliberative votes are distinguished. -/
+structure ProvincialLegislatureDecision where
+  totalMembers : Nat
+  membersPresent : Nat
+  isBillOrBillAmendment : Prop
+  isOtherQuestion : Prop
+  votesFor : Nat
+  votesAgainst : Nat
+  presidingMember : Prop
+  equalVotes : Prop
+  questionRequiresTwoThirds : Prop
+  presidingMemberCastsCastingVote : Prop
+  presidingMemberCastsDeliberativeVote : Prop
+
+def ProvincialLegislatureDecision.valid
+    (d : ProvincialLegislatureDecision) : Prop :=
+  (d.isBillOrBillAmendment →
+    d.membersPresent * 2 ≥ d.totalMembers) ∧
+  (d.isOtherQuestion →
+    d.membersPresent * 3 ≥ d.totalMembers) ∧
+  (d.votesFor > d.votesAgainst ∨
+    (d.equalVotes ∧ d.presidingMember ∧
+      d.presidingMemberCastsCastingVote)) ∧
+  (d.presidingMember ∧ ¬ d.questionRequiresTwoThirds →
+    ¬ d.presidingMemberCastsDeliberativeVote)
+
+/-- Section 113: permanent NCOP delegates may attend and speak but cannot
+vote in the provincial legislature or its committees. -/
+structure PermanentDelegateParticipation where
+  mayAttendLegislatureAndCommittees : Prop
+  maySpeak : Prop
+  mayVote : Prop
+  legislatureMayRequireAttendance : Prop
+
+def PermanentDelegateParticipation.valid
+    (p : PermanentDelegateParticipation) : Prop :=
+  p.mayAttendLegislatureAndCommittees ∧ p.maySpeak ∧ ¬ p.mayVote
+
+/-- Sections 114–115: legislative powers, executive oversight and
+compulsory evidence/information mechanisms. -/
+structure ProvincialLegislatureOversight where
+  mayConsiderPassAmendOrRejectBills : Prop
+  mayInitiateOrPrepareNonMoneyBills : Prop
+  accountabilityMechanismsForProvincialExecutiveOrgans : Prop
+  oversightOfExecutiveAuthorityAndImplementation : Prop
+  oversightOfProvincialOrgansOfState : Prop
+  maySummonPersonsForEvidenceOrDocuments : Prop
+  mayRequireReportsFromPersonsOrInstitutions : Prop
+  compulsionAuthorisedByProvincialLawOrRules : Prop
+  mayReceivePetitionsRepresentationsAndSubmissions : Prop
+
+def ProvincialLegislatureOversight.valid
+    (o : ProvincialLegislatureOversight) : Prop :=
+  o.mayConsiderPassAmendOrRejectBills ∧
+  o.mayInitiateOrPrepareNonMoneyBills ∧
+  o.accountabilityMechanismsForProvincialExecutiveOrgans ∧
+  o.oversightOfExecutiveAuthorityAndImplementation ∧
+  o.oversightOfProvincialOrgansOfState ∧
+  o.maySummonPersonsForEvidenceOrDocuments ∧
+  o.mayRequireReportsFromPersonsOrInstitutions ∧
+  o.compulsionAuthorisedByProvincialLawOrRules ∧
+  o.mayReceivePetitionsRepresentationsAndSubmissions
+
+/-- Sections 116–118: internal procedural autonomy is constrained by
+democratic participation, party support, privilege, openness and public
+involvement. -/
+structure ProvincialLegislatureOpennessAndPrivilege where
+  internalRulesRespectRepresentativeAndParticipatoryDemocracy : Prop
+  rulesEnsureAccountabilityTransparencyAndPublicInvolvement : Prop
+  committeesProvidedFor : Prop
+  minorityPartyParticipationProvidedFor : Prop
+  proportionalPartyAndLeaderSupportProvidedFor : Prop
+  oppositionLeaderRecognised : Prop
+  freedomOfSpeechSubjectToRules : Prop
+  protectedLegislativeProceedingsAndSubmissions : Prop
+  memberRemunerationDirectChargeOnProvincialRevenueFund : Prop
+  facilitatesPublicInvolvement : Prop
+  businessAndSittingsOpenToPublic : Prop
+  accessRegulationAndSecurityMeasuresReasonable : Prop
+  committeePublicExclusionReasonableAndJustifiable : Prop
+
+def ProvincialLegislatureOpennessAndPrivilege.valid
+    (p : ProvincialLegislatureOpennessAndPrivilege) : Prop :=
+  p.internalRulesRespectRepresentativeAndParticipatoryDemocracy ∧
+  p.rulesEnsureAccountabilityTransparencyAndPublicInvolvement ∧
+  p.committeesProvidedFor ∧ p.minorityPartyParticipationProvidedFor ∧
+  p.proportionalPartyAndLeaderSupportProvidedFor ∧
+  p.oppositionLeaderRecognised ∧ p.freedomOfSpeechSubjectToRules ∧
+  p.protectedLegislativeProceedingsAndSubmissions ∧
+  p.memberRemunerationDirectChargeOnProvincialRevenueFund ∧
+  p.facilitatesPublicInvolvement ∧ p.businessAndSittingsOpenToPublic ∧
+  p.accessRegulationAndSecurityMeasuresReasonable ∧
+  p.committeePublicExclusionReasonableAndJustifiable
+
+/-- Sections 119–120: only the responsible provincial finance MEC may
+introduce a money Bill; the permitted ancillary subject matter is bounded. -/
+inductive ProvincialMoneyBillSubject where
+  | appropriation
+  | provincialTaxLevyDutyOrSurcharge
+  | abolitionReductionOrExemptionOfProvincialTax
+  | directChargeOnProvincialRevenueFund
+  | subordinateMatterIncidentalToAppropriation
+  deriving DecidableEq, Repr
+
+structure ProvincialMoneyBill where
+  subject : ProvincialMoneyBillSubject
+  introducedByResponsibleFinanceExecutiveMember : Prop
+  provincialActProvidesAmendmentProcedure : Prop
+  containsOnlyPermittedMoneyBillMatters : Prop
+
+def ProvincialMoneyBill.valid (b : ProvincialMoneyBill) : Prop :=
+  b.introducedByResponsibleFinanceExecutiveMember ∧
+  b.provincialActProvidesAmendmentProcedure ∧
+  b.containsOnlyPermittedMoneyBillMatters
+
+/-- Section 121: reconsideration and Constitutional Court referral form a
+conditional assent sequence. -/
+structure ProvincialBillAssent where
+  passedByProvincialLegislature : Prop
+  premierHasConstitutionalityReservations : Prop
+  referredBackForReconsideration : Prop
+  reservationsFullyAccommodated : Prop
+  referredToConstitutionalCourt : Prop
+  courtFindsBillConstitutional : Prop
+  premierAssentsAndSigns : Prop
+
+def ProvincialBillAssent.valid (b : ProvincialBillAssent) : Prop :=
+  b.passedByProvincialLegislature ∧
+  (b.premierHasConstitutionalityReservations →
+    b.referredBackForReconsideration) ∧
+  (b.referredBackForReconsideration ∧ b.reservationsFullyAccommodated →
+    b.premierAssentsAndSigns) ∧
+  (b.referredBackForReconsideration ∧ ¬ b.reservationsFullyAccommodated →
+    (b.premierAssentsAndSigns ∨ b.referredToConstitutionalCourt)) ∧
+  (b.referredToConstitutionalCourt ∧ b.courtFindsBillConstitutional →
+    b.premierAssentsAndSigns)
+
+/-- Section 122: Constitutional Court applications require support from at
+least 20% of legislature members and filing within 30 days of assent. -/
+structure ProvincialActConstitutionalChallenge where
+  applicants : Nat
+  totalLegislatureMembers : Nat
+  daysAfterAssent : Nat
+  applicationForInvalidity : Prop
+  interestsOfJusticeRequireInterimSuspension : Prop
+  reasonableProspectOfSuccess : Prop
+  courtOrdersInterimSuspension : Prop
+  applicationUnsuccessful : Prop
+  applicationLackedReasonableProspect : Prop
+  courtOrdersCosts : Prop
+
+def ProvincialActConstitutionalChallenge.valid
+    (c : ProvincialActConstitutionalChallenge) : Prop :=
+  c.applicationForInvalidity →
+    c.applicants * 5 ≥ c.totalLegislatureMembers ∧
+    c.daysAfterAssent ≤ 30
+
+def ProvincialActConstitutionalChallenge.interimSuspensionPermitted
+    (c : ProvincialActConstitutionalChallenge) : Prop :=
+  c.courtOrdersInterimSuspension →
+    c.interestsOfJusticeRequireInterimSuspension ∧
+    c.reasonableProspectOfSuccess
+
+def ProvincialActConstitutionalChallenge.costsPermitted
+    (c : ProvincialActConstitutionalChallenge) : Prop :=
+  c.courtOrdersCosts →
+    c.applicationUnsuccessful ∧ c.applicationLackedReasonableProspect
+
+/-- Sections 123–124: assent creates a provincial Act; publication controls
+commencement unless the Act specifies a different date, and the signed copy
+is conclusive evidence and is deposited for Constitutional Court custody. -/
+structure ProvincialActPublicationAndCustody where
+  premierAssentedAndSigned : Prop
+  promptlyPublished : Prop
+  takesEffectOnPublicationOrStatutoryDate : Prop
+  signedCopyConclusiveEvidence : Prop
+  signedCopyEntrustedToConstitutionalCourtAfterPublication : Prop
+
+def ProvincialActPublicationAndCustody.valid
+    (a : ProvincialActPublicationAndCustody) : Prop :=
+  a.premierAssentedAndSigned ∧ a.promptlyPublished ∧
+  a.takesEffectOnPublicationOrStatutoryDate ∧
+  a.signedCopyConclusiveEvidence ∧
+  a.signedCopyEntrustedToConstitutionalCourtAfterPublication
+
 end SouthAfricaConstitution.Provinces
