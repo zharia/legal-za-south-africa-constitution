@@ -440,7 +440,7 @@ inductive SocialRight where
 structure SocialRightsGuarantee where
   accessRights : List SocialRight
   unableToSupportSelfAndDependants : Prop
-  appropriateSocialAssistanceProvided : Prop
+  accessToAppropriateSocialAssistance : Prop
   reasonableMeasuresWithinAvailableResources : Prop
   progressiveRealisation : Prop
   emergencyMedicalTreatmentNotRefused : Prop
@@ -452,7 +452,7 @@ def SocialRightsGuarantee.complete (r : SocialRightsGuarantee) : Prop :=
   (r.unableToSupportSelfAndDependants →
     SocialRight.appropriateSocialAssistanceWhenUnableToSupportSelfAndDependants ∈
       r.accessRights) ∧
-  (r.unableToSupportSelfAndDependants → r.appropriateSocialAssistanceProvided) ∧
+  (r.unableToSupportSelfAndDependants → r.accessToAppropriateSocialAssistance) ∧
   r.reasonableMeasuresWithinAvailableResources ∧
   r.progressiveRealisation ∧ r.emergencyMedicalTreatmentNotRefused
 
