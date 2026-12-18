@@ -94,6 +94,27 @@ def NationalDefenceDeclaration.valid
   d.parliamentSummonedWithinSevenDaysIfNotSitting ∧
   d.parliamentApprovalWithinSevenDays
 
+
+structure DefenceForceMandate where
+  disciplinedMilitaryForce : Prop
+  defendsAndProtectsRepublicTerritorialIntegrityAndPeople : Prop
+  conformsToConstitutionAndInternationalLawOnUseOfForce : Prop
+  civilianDefenceSecretariatEstablishedByNationalLegislation : Prop
+
+def DefenceForceMandate.compliant (d : DefenceForceMandate) : Prop :=
+  d.disciplinedMilitaryForce ∧
+  d.defendsAndProtectsRepublicTerritorialIntegrityAndPeople ∧
+  d.conformsToConstitutionAndInternationalLawOnUseOfForce ∧
+  d.civilianDefenceSecretariatEstablishedByNationalLegislation
+
+structure PoliceSecretariat where
+  civilianSecretariatEstablishedByNationalLegislation : Prop
+  functionsUnderCabinetMemberResponsibleForPolicing : Prop
+
+def PoliceSecretariat.compliant (p : PoliceSecretariat) : Prop :=
+  p.civilianSecretariatEstablishedByNationalLegislation ∧
+  p.functionsUnderCabinetMemberResponsibleForPolicing
+
 /-- Section 205: national police service objects. -/
 inductive PoliceServiceObject where
   | preventCombatAndInvestigateCrime
@@ -115,12 +136,24 @@ structure ProvincialPoliceOversight where
   promotesPoliceCommunityRelations : Prop
   assessesVisiblePolicing : Prop
   liaisesOnProvincialCrimeAndPolicing : Prop
+  mayInvestigatePoliceInefficiencyOrCommunityRelationsBreakdown : Prop
+  makesRecommendationsToCabinetMember : Prop
+  independentComplaintsBodyInvestigatesProvincialComplaints : Prop
+  nationalLawProvidesMunicipalPoliceServiceFramework : Prop
+  intergovernmentalPoliceCoordinationCommitteeEstablished : Prop
+  provincialLegislatureMayRequireCommissionerToAppear : Prop
 
 def ProvincialPoliceOversight.compliant
     (p : ProvincialPoliceOversight) : Prop :=
   p.monitorsPoliceConduct ∧ p.overseesEffectivenessAndEfficiency ∧
   p.promotesPoliceCommunityRelations ∧ p.assessesVisiblePolicing ∧
-  p.liaisesOnProvincialCrimeAndPolicing
+  p.liaisesOnProvincialCrimeAndPolicing ∧
+  p.mayInvestigatePoliceInefficiencyOrCommunityRelationsBreakdown ∧
+  p.makesRecommendationsToCabinetMember ∧
+  p.independentComplaintsBodyInvestigatesProvincialComplaints ∧
+  p.nationalLawProvidesMunicipalPoliceServiceFramework ∧
+  p.intergovernmentalPoliceCoordinationCommitteeEstablished ∧
+  p.provincialLegislatureMayRequireCommissionerToAppear
 
 structure PoliceCommissionerAppointment where
   nationalCommissionerAppointedByPresident : Prop
