@@ -45,7 +45,6 @@ This report distinguishes source indexing from semantic legal review.
 
 | Status | Clause/text records |
 |---|---:|
-| NUMBERED_CLAUSE_UNASSESSED | 0 |
 | SOURCE_SPAN_REVIEWED | 1,579 |
 | UNNUMBERED_TEXT_UNASSESSED | 121 |
 
