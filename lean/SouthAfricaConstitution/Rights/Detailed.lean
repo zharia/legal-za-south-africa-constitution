@@ -541,6 +541,53 @@ def IndependentEducationalInstitution.permitted
   i.registeredWithState ∧
   i.standardsNotInferiorToComparablePublicInstitutions
 
+/-- Section 35(1)(d): an arrested person must be brought before court as
+soon as reasonably possible, within 48 hours, or by the end of the first
+ordinary court day after expiry if the 48 hours expire outside ordinary
+court hours or on a non-court day. -/
+structure ArrestFirstAppearanceTiming where
+  broughtBeforeCourt : Prop
+  asSoonAsReasonablyPossible : Prop
+  hoursAfterArrest : Nat
+  48HoursExpiredOutsideOrdinaryCourtHoursOrNonCourtDay : Prop
+  broughtBeforeCourtByEndOfFirstOrdinaryCourtDayAfterExpiry : Prop
+
+def ArrestFirstAppearanceTiming.compliant
+    (t : ArrestFirstAppearanceTiming) : Prop :=
+  t.broughtBeforeCourt ∧ t.asSoonAsReasonablyPossible ∧
+  ((¬ t.48HoursExpiredOutsideOrdinaryCourtHoursOrNonCourtDay →
+      t.hoursAfterArrest ≤ 48) ∧
+   (t.48HoursExpiredOutsideOrdinaryCourtHoursOrNonCourtDay →
+      t.broughtBeforeCourtByEndOfFirstOrdinaryCourtDayAfterExpiry))
+
+/-- Section 35(2)(e): minimum specified conditions of detention. -/
+inductive DignifiedDetentionCondition where
+  | opportunityForExercise
+  | adequateAccommodationAtStateExpense
+  | adequateNutritionAtStateExpense
+  | readingMaterialAtStateExpense
+  | medicalTreatmentAtStateExpense
+  deriving DecidableEq, Repr
+
+def section35DetentionConditions : List DignifiedDetentionCondition :=
+  [ .opportunityForExercise, .adequateAccommodationAtStateExpense
+  , .adequateNutritionAtStateExpense, .readingMaterialAtStateExpense
+  , .medicalTreatmentAtStateExpense ]
+
+/-- Section 35(2)(f): four classes of visitors with whom a detainee may
+communicate and receive visits. -/
+inductive DetaineeVisitor where
+  | spouseOrPartner
+  | nextOfKin
+  | chosenReligiousCounsellor
+  | chosenMedicalPractitioner
+  deriving DecidableEq, Repr
+
+def section35DetaineeVisitors : List DetaineeVisitor :=
+  [ .spouseOrPartner, .nextOfKin, .chosenReligiousCounsellor
+  , .chosenMedicalPractitioner ]
+
+
 /-! ## Structural completeness checks for enumerated clauses -/
 
 theorem section12_integrity_has_three_guarantees :
