@@ -1055,17 +1055,16 @@ def ActCommencement.effective (a : ActCommencement) : Prop :=
   a.assentedAndSigned ∧ a.published ∧
   (a.takesEffectOnPublication ∨ a.commencementDateDeterminedByAct)
 
-/-- Section 82: the signed original of every Act is entrusted to the
-President for safekeeping; a copy certified by the President is conclusive
-evidence of the Act's provisions. -/
+/-- Section 82: the signed copy of an Act is conclusive evidence of its
+provisions and, after publication, must be entrusted to the Constitutional
+Court for safekeeping. The custodian is the Court, not the President. -/
 structure ParliamentaryActSafekeeping where
-  signedOriginalEntrustedToPresident : Prop
-  presidentKeepsOriginalSafely : Prop
-  certifiedCopyConclusiveEvidence : Prop
+  signedCopyIsConclusiveEvidence : Prop
+  afterPublicationEntrustedToConstitutionalCourt : Prop
 
 def ParliamentaryActSafekeeping.valid
     (a : ParliamentaryActSafekeeping) : Prop :=
-  a.signedOriginalEntrustedToPresident ∧
-  a.presidentKeepsOriginalSafely ∧ a.certifiedCopyConclusiveEvidence
+  a.signedCopyIsConclusiveEvidence ∧
+  a.afterPublicationEntrustedToConstitutionalCourt
 
 end SouthAfricaConstitution.Parliament
