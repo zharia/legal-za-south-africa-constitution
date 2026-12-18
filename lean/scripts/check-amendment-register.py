@@ -17,7 +17,32 @@ def require(path: str, phrases: list[str]) -> None:
             raise SystemExit(f"{path} is missing required amendment-baseline marker: {phrase}")
 
 
+def check_instrument_audit_coverage() -> None:
+    content = (ROOT / "AMENDMENT_REGISTER.md").read_text(encoding="utf-8")
+    table_start = content.index("## Enacted amendment Acts")
+    table_end = content.index("## Pending amendment Bills", table_start)
+    table = content[table_start:table_end]
+    rows = [line for line in table.splitlines() if line.startswith("| ") and line.split("|")[1].strip().isdigit()]
+    if len(rows) != 18:
+        raise SystemExit(f"AMENDMENT_REGISTER.md must contain 18 enacted amendment rows; found {len(rows)}")
+    for number, row in enumerate(rows, start=1):
+        if not row.split("|")[1].strip() == str(number):
+            raise SystemExit(f"AMENDMENT_REGISTER.md enacted amendment numbering is not contiguous at row {number}")
+        if "Provision-level audit complete:" not in row:
+            raise SystemExit(f"AMENDMENT_REGISTER.md amendment {number} lacks an explicit provision-level audit status")
+    for heading in (
+        "Completed instrument audits: First to Fifth Amendments",
+        "Completed instrument audits: Sixth to Eleventh Amendments",
+        "Completed instrument audits: Twelfth to Seventeenth Amendments",
+        "Completed instrument audit: Eighteenth Amendment Act 3 of 2023",
+    ):
+        if heading not in content:
+            raise SystemExit(f"AMENDMENT_REGISTER.md is missing audit detail section: {heading}")
+    print("Validated provision-level source-audit coverage for all 18 enacted constitutional amendment instruments.")
+
+
 def main() -> None:
+    check_instrument_audit_coverage()
     require("SOURCE_BASELINE.md", [
         "26 March 2026",
         "South African Sign Language",
