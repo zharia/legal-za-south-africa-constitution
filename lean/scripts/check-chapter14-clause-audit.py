@@ -38,20 +38,22 @@ def main() -> None:
     if set(audit[0]) != FIELDS:
         fail("audit columns do not match the required schema")
 
-    index_by_key = {(r["section"], r["clause_path"]): r for r in indexed}
+    index_by_key = {(r["section"], r["line_start"]): r for r in indexed}
     source_lines = SOURCE.read_text(encoding="utf-8").splitlines()
     lean_text = LEAN.read_text(encoding="utf-8")
     seen: set[tuple[str, str]] = set()
     counts = {key: 0 for key in EXPECTED_COUNTS}
 
     for line, row in enumerate(audit, start=2):
-        key = (row["section"], row["clause_path"])
+        key = (row["section"], row["source_line_start"])
         if key in seen:
             fail(f"line {line}: duplicate clause key {key}")
         seen.add(key)
         indexed_row = index_by_key.get(key)
         if indexed_row is None:
             fail(f"line {line}: clause {key} is not in the generated source index")
+        if row["clause_path"] != indexed_row["clause_path"]:
+            fail(f"line {line}: clause_path differs from the generated source index")
         for field in ("source_file", "source_line_start", "source_line_end"):
             if row[field] != indexed_row[field]:
                 fail(f"line {line}: {field} differs from the generated source index")
