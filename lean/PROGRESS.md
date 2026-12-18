@@ -83,7 +83,7 @@ This file is the working progress ledger. It supersedes informal status summarie
 - [x] Consolidated the section 148–150 definition to avoid duplicate declarations.
 - [x] Diagnosed the `f406057` Lean failure: the section 148–150 conflict-resolution structure had been inserted twice.
 - [x] Consolidated the duplicate into one conditional definition in `bed3408`.
-- [ ] Verify the consolidated section 147–150 model and the latest documentation commits in Lean CI runs `50268028094` and `50268056918`.
+- [x] Verified the consolidated section 147–150 model and documentation: Lean CI run `50268028094` and documentation run `50268056918` passed.
 
 
 - [x] Created and pinned the Lean 4 / Lake project and CI build.
