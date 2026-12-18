@@ -61,7 +61,7 @@ def main() -> None:
 
     with (ROOT / "CLAUSE_COVERAGE.tsv").open(encoding="utf-8", newline="") as handle:
         coverage_lines = [line for line in handle if not line.startswith("#")]
-    coverage_rows = list(csv.DictReader(coverage_lines, delimiter="\\t"))
+    coverage_rows = list(csv.DictReader(coverage_lines, delimiter="\t"))
     coverage_by_span = {
         (row["source_file"], row["line_start"], row["line_end"]): row
         for row in coverage_rows if row["record_type"] == "clause"
