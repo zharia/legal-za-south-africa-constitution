@@ -18,7 +18,7 @@ This file is the working progress ledger. It supersedes informal status summarie
 - **Latest completed Lean verification:** run [50355162888](https://github.com/zharia/south-africa-constitution/actions/runs/50355162888) completed successfully after the reproducible-build instructions were corrected. All 37 build targets and repository guards passed. The subsequent amendment-register and formalisation-status edits are documentation-only; the checker logic itself was unchanged.
 - **Report repair:** commits `9a2137c7`, `d1b4475d` and `19083c00` corrected Chapter 13 provenance, removed a stale zero-count row and reconciled the generated report with its generator. Run 50354625164 passed the reproducibility check.
 - **Workflow maintenance:** commit `32febd9c` pins `actions/checkout` v7.0.1 by immutable SHA. `BUILD_AND_TRUST.md` now lists all fourteen chapter audit validators and the canonical register/report checks.
-- **Amendment audit:** provision-level Gazette audits are recorded for the First–Fifth Amendment Acts and the Eighteenth Amendment Act: six of eighteen enacted instruments. The remaining twelve instruments still require equivalent provision-by-provision review. The first five audits identify their exact amended provisions and commencement/transition treatment; the affected Lean declarations still require systematic current-text reconciliation.
+- **Amendment audit:** provision-level Gazette audits are recorded for the First–Fifth Amendment Acts and the Eighteenth Amendment Act: twelve of eighteen enacted instruments. The remaining six instruments still require equivalent provision-by-provision review. The first five audits identify their exact amended provisions and commencement/transition treatment; the affected Lean declarations still require systematic current-text reconciliation.
 - **Website deployment:** run [50355164781](https://github.com/zharia/south-africa-constitution/actions/runs/50355164781) passed its pre-check but skipped the reusable deploy job. No new live publication is claimed; the last confirmed successful deployment remains run `50352489987`.
 - **Current limitations:** source-span traceability is not complete clause semantics or current-law verification. Binding-precedent integration, substantive section 7(2) assessments, Schedule 1A authoritative geometry, unnumbered-text review, negative consistency tests, theorem-dependency documentation and independent legal review remain open. No external legal review or current-law certification is claimed.
 
@@ -33,6 +33,18 @@ This file is the working progress ledger. It supersedes informal status summarie
 - [x] Recorded operative amendments, commencement findings, transitional clauses, Gazette links and required Lean cross-checks in `AMENDMENT_REGISTER.md`. These are text audits, not proof that the resulting model already reflects every amendment.
 - [ ] Reconcile every affected Lean declaration against the amended consolidated text and later amendments before upgrading any affected model to current-law status.
 - [ ] Twelve other enacted amendment instruments still require the same provision-level audit; independent legal review remains external.
+
+### Amendment instrument audit milestone: Sixth–Eleventh Amendments (18 December 2026)
+
+- [x] Audited Sixth Amendment Act 34 of 2001 against GG 22853: leadership, parliamentary/provincial sitting, Deputy Minister, judicial appointment/tenure, municipal borrowing and oath/schedule amendments; recorded Schedule 6 item 16 continuity and office-transition provisions.
+- [x] Audited Seventh Amendment Act 61 of 2001 against GG 22932: money-Bill routes, Treasury controls, procurement framework, Financial and Fiscal Commission composition, provincial revenue and borrowing; preserved staggered commencement for sections 4 and 7.
+- [x] Audited Eighth Amendment Act 18 of 2002 against GG 23542: municipal electoral-system changes and Schedule 6A floor-crossing/party-restructuring rules, including limited windows and transitional provisions.
+- [x] Audited Ninth Amendment Act 21 of 2002 against GG 23544: NCOP permanent/special delegate allocation, tenure and equal-surplus rule.
+- [x] Audited Tenth Amendment Act 2 of 2003 against GG 24597: National Assembly/provincial legislature eligibility and membership, insertion/renumbering of Schedule 6A/6B, 1993 Schedule 2 changes and repeal of Act 22 of 2002.
+- [x] Audited Eleventh Amendment Act 3 of 2003 against GG 24744: financial-interest bills, national/provincial intervention, Limpopo renaming and municipal intervention/recovery provisions.
+- [x] Recorded Gazette source links, amended provision lists, commencement and transition findings in `AMENDMENT_REGISTER.md`.
+- [ ] Reconcile affected Lean declarations against subsequent amendments and current consolidated text; the floor-crossing provisions are historical and must not be treated as current operative law.
+- [ ] Six enacted amendment instruments remain for provision-level audit; independent legal review remains external.
 
 ## 1. Completed in this workstream
 
