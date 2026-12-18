@@ -136,8 +136,7 @@ The root Lean module imports the formalisation modules for the Preamble and all
 chapters have structural and targeted clause-level models for principal institutions,
 competences, procedures and thresholds, but their exhaustive semantic audits remain
 open. Schedules 1–5 are partially modelled; Schedule 1A has map-reference coverage
-without underlying boundary geometry; Schedule 6 and its annexures have partial
-operative models; Schedule 7 has a repeal inventory but its saving effects remain
+without underlying boundary geometry; Schedule 6 has partial operative models (including initial NCOP delegation, selected transitional conditions and Annexure A national quota arithmetic); its full clause-level and temporal audit, regional prior-Schedule-2 formula source, and Annexures B–D remain incomplete; Schedule 7 has a repeal inventory but its saving effects remain
 to be audited.
 
 This is **not yet a complete semantic formalisation of the Constitution**.
