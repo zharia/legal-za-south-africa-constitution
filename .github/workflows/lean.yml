@@ -32,7 +32,6 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Resolve Lake package and build
         run: |
-          lake update
           lake build
           bash scripts/check-source-baseline.sh
           bash scripts/check-provision-index.sh
@@ -47,3 +46,17 @@ jobs:
             echo 'Unreviewed axiom, unsafe declaration, or unproven placeholder found in Lean sources.'
             exit 1
           fi
+      - name: Publish verification summary
+        if: success()
+        shell: bash
+        run: |
+          {
+            echo "## Lean formalisation verification"
+            echo
+            echo "- Toolchain: `$(lean --version)`"
+            echo "- Lake project: `$(lake --version)`"
+            echo "- External Lake dependencies: none declared; only Lean core/standard library imports are used."
+            echo "- Build: all default constitutional-model targets compiled successfully."
+            echo "- Repository guards: pinned source baseline, 243-section index, 108-cell section 7 matrix, case-law register, 33-entry Bill of Rights review log, amendment consistency, generated clause register/report, and placeholder scan."
+            echo "- Trust assumptions and reproducibility limits: see `lean/BUILD_AND_TRUST.md`."
+          } >> "$GITHUB_STEP_SUMMARY"
