@@ -1,5 +1,7 @@
 # Formalisation status and audit checklist
 
+- [x] Explicitly model the *Board of Healthcare Funders* unanimous CCT 251/25 holding that Parliament must provide sufficient information for meaningful participation but is not obliged to adopt every submission; keep this procedural inquiry distinct from substantive rationality review.
+
 - [x] Formalise the split CCT 269/25 NHI public-participation judgment: Kollapen J's binding majority and Majiedt J's minority analysis are separate structures and proof chains. The minority is not attributed precedential force; the evidential record is not re-adjudicated by the model.
 
 - [x] Integrate *Mazibuko* [2009] ZACC 28: separate section 27 water-policy reasonableness (resources, progressive realisation, reasonable measures and context) from the Court's judicial-role holdings (no preferred-policy substitution; no universal fixed quantity). The latter are not conditions of government-policy compliance.
