@@ -6,8 +6,8 @@
 
 | Amendment | Act identifier | Commencement | Subject / principal effect | Commencement qualification |
 |---|---|---|---|---|
-| First (1997) | Act 35 of 1997 | 4 February 1997 | Acting President oath/affirmation and amnesty cut-off; later provisions also address municipal terms, JSC alternates, SAHRC naming, Public Service Commission and local-government transition. | The DOJ historical poster gives two separate First Amendment summaries; the later commencement is 7 October 1998. |
-| Second (1998) | Act 65 of 1998 | 7 October 1998 | Municipal council term and local-government transition provisions; JSC and public-service changes; the SAHRC name substitution. | The 2005 Citation of Constitutional Laws Act standardised the short title and amendment numbering. |
+| First (1997) | Act 35 of 1997 | 4 February 1997 | Acting President oath/affirmation and extension of the amnesty cut-off date. | The DOJ historical poster gives two separate First Amendment summaries; the later commencement is 7 October 1998. |
+| Second (1998) | Act 65 of 1998 | 7 October 1998 | Extension of municipal council terms; alternate members for certain Judicial Service Commission seats; the South African Human Rights Commission name; Public Service Commission powers; and local-government transition arrangements. | The 2005 Citation of Constitutional Laws Act standardised the short title and amendment numbering. |
 | Third (1998) | Act 87 of 1998 | 30 October 1998 | Municipalities whose boundaries cross provincial boundaries. | Whole-Act date recorded in DOJ historical chronology. |
 | Fourth (1999) | Act 3 of 1999 | 19 March 1999 | Provincial election proclamation timing and allocation of undistributed NCOP delegates where competing slates are equal. | Whole-Act date recorded in DOJ historical chronology. |
 | Fifth (1999) | Act 2 of 1999 | 19 March 1999 | National Assembly election proclamation timing and Financial and Fiscal Commission chair/deputy-chair full-time status. | Whole-Act date recorded in DOJ historical chronology. |
