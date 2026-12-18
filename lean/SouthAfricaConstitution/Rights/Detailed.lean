@@ -451,9 +451,6 @@ def section28ChildRights : List ChildRight :=
   , .stateFundedLegalPractitionerWhereSubstantialInjusticeWouldOtherwiseResult
   , .notUsedDirectlyInArmedConflict, .protectedDuringArmedConflict ]
 
-theorem section28_has_thirteen_distinct_right_categories :
-    section28ChildRights.length = 13 := by rfl
-
 /-- Section 28(1)(f): work or services are prohibited where either the
 age-inappropriateness or the specified risk condition is present. -/
 structure ChildLabourProtection where
@@ -1041,8 +1038,8 @@ theorem section23_has_ten_labour_right_categories :
 theorem section25_has_five_compensation_circumstances :
     section25CompensationCircumstances.length = 5 := by rfl
 
-theorem section28_has_eleven_child_right_categories :
-    section28ChildRights.length = 11 := by rfl
+theorem section28_has_thirteen_child_right_categories :
+    section28ChildRights.length = 13 := by rfl
 
 theorem section35_has_twelve_arrest_and_detention_categories :
     section35ArrestAndDetentionRights.length = 12 := by rfl
