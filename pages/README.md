@@ -23,3 +23,8 @@ The `jekyll-sitemap` plugin generates `sitemap.xml`. The root `robots.txt` permi
 ## Design, performance and accessibility
 
 Responsive editorial layout with page-specific hero photography, prominent locally rendered South African flag, semantic HTML, active-page navigation, keyboard skip link, visible focus indicators, Escape/outside-click mobile menu dismissal, reduced-motion handling and progressive enhancement. Reveal effects never hide content when JavaScript is unavailable. Content images use lazy loading and asynchronous decoding; the landing-page flag is eagerly loaded. A branded, no-index 404 page provides recovery paths. Core content remains available without JavaScript.
+
+
+## Interactive constitutional explorer
+
+The public site includes a searchable chapter/section explorer at `/explore/`. Its source index is `assets/data/constitution-map.json`, generated from the repository's English contents file. Apache ECharts renders the chapter/section network; the same index is exposed as a keyboard-operable, searchable chapter and section list. Gold network links are editorial thematic pathways for discovery, not exhaustive or authoritative legal cross-references. Keep the source provenance and historical-corpus caveat visible when extending the graph. ECharts is loaded from the pinned jsDelivr 5.5.1 distribution.
