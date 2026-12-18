@@ -457,6 +457,8 @@ structure FinancialAndFiscalCommissionComposition where
   otherAppointments : Nat
   allAppointedByPresident : Prop
   listsCompiledUnderNationalLaw : Prop
+  nationalLawProvidesForPremiersParticipationInListCompilation : Prop
+  nationalLawProvidesForOrganisedLocalGovernmentParticipationInListCompilation : Prop
   premiersConsultedOnTheirThreeNominees : Prop
   organisedLocalGovernmentConsultedOnItsTwoNominees : Prop
   appropriateExpertise : Prop
@@ -474,6 +476,8 @@ def FinancialAndFiscalCommissionComposition.valid
     f.organisedLocalGovernmentConsultationAppointments +
     f.otherAppointments = 9 ∧
   f.allAppointedByPresident ∧ f.listsCompiledUnderNationalLaw ∧
+  f.nationalLawProvidesForPremiersParticipationInListCompilation ∧
+  f.nationalLawProvidesForOrganisedLocalGovernmentParticipationInListCompilation ∧
   f.premiersConsultedOnTheirThreeNominees ∧
   f.organisedLocalGovernmentConsultedOnItsTwoNominees ∧
   f.appropriateExpertise ∧ f.termsEstablishedByNationalLegislation
