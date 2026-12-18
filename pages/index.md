@@ -19,6 +19,7 @@ seo_image_alt: "Union Buildings in Pretoria, seat of South Africa's national exe
     <span class="eyebrow">The Republic · The supreme law</span>
     <h1>A nation is stronger when its people can read its rules.</h1>
     <p>South Africa's Constitution is more than a legal text. It is the architecture of our democracy: a promise of dignity, freedom, equality and accountable public power. This project makes that architecture easier to explore—and asks what becomes possible when parts of it are expressed in machine-checkable logic.</p>
+    <p class="hero-note">An independent educational project—not legal advice. The repository’s pinned source corpus is a historical snapshot; consult the current official text for legal use.</p>
     <div class="hero-actions"><a class="button" href="{{ '/constitution/' | relative_url }}">Discover the Constitution <span>→</span></a><a class="button ghost" href="{{ '/formalisation/' | relative_url }}">Why formalise it?</a></div>
   </div>
 </section>
