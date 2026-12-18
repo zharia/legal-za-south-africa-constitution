@@ -120,6 +120,19 @@ def SupremeCourtOfAppealJurisdiction.withinPower
   ¬ j.labourOrCompetitionExceptionApplies ∧
   j.appealOrConnectedIssueOrStatutoryReferral
 
+/-- Section 168(1)–(2): the SCA's leadership and bench size are determined
+by statute. -/
+structure SupremeCourtOfAppealComposition where
+  presidentAndDeputyPresidentAppointed : Prop
+  numberOfAppealJudgesDeterminedByNationalAct : Prop
+  numberOfJudgesForEachMatterDeterminedByNationalAct : Prop
+
+def SupremeCourtOfAppealComposition.valid
+    (c : SupremeCourtOfAppealComposition) : Prop :=
+  c.presidentAndDeputyPresidentAppointed ∧
+  c.numberOfAppealJudgesDeterminedByNationalAct ∧
+  c.numberOfJudgesForEachMatterDeterminedByNationalAct
+
 /-- Section 169: High Court jurisdiction, subject to Constitutional Court
 direct jurisdiction and statutory allocation to a similar-status court. -/
 structure HighCourtJurisdiction where
@@ -134,6 +147,23 @@ def HighCourtJurisdiction.withinPower
     ¬ j.constitutionalCourtHasAgreedToHearDirectly ∧
     ¬ j.assignedToSimilarStatusCourtByAct) ∧
   (¬ j.constitutionalMatter → j.otherMatterNotAssignedElsewhere)
+
+/-- Section 169(2)–(3): High Court Divisions, seats, jurisdiction and
+judicial leadership are prescribed by national legislation. -/
+structure HighCourtDivisionStructure where
+  divisionsDeterminedByNationalAct : Prop
+  eachDivisionHasOneOrTwoSeats : Prop
+  jurisdictionAssignedToDivisionOrSeatByAct : Prop
+  eachDivisionHasJudgePresident : Prop
+  mayHaveDeputyJudgesPresident : Prop
+  numberOfOtherJudgesDeterminedByNationalLaw : Prop
+
+def HighCourtDivisionStructure.valid
+    (h : HighCourtDivisionStructure) : Prop :=
+  h.divisionsDeterminedByNationalAct ∧ h.eachDivisionHasOneOrTwoSeats ∧
+  h.jurisdictionAssignedToDivisionOrSeatByAct ∧
+  h.eachDivisionHasJudgePresident ∧
+  h.numberOfOtherJudgesDeterminedByNationalLaw
 
 /-- Section 170: lower-status courts cannot determine the constitutional
 validity of legislation or conduct of the President. -/
@@ -158,12 +188,18 @@ structure ConstitutionalMatterRemedy where
   declaredInvalidToExtentOfInconsistency : Prop
   justAndEquitableOrderMade : Prop
   retrospectiveEffectLimited : Prop
-  declarationSuspendedOnConditionsAndForPeriod : Prop
+  declarationSuspended : Prop
+  suspensionPeriodDays : Nat
+  suspensionConditionsSpecified : Prop
 
 def ConstitutionalMatterRemedy.compliant
     (r : ConstitutionalMatterRemedy) : Prop :=
   (r.lawOrConductInconsistentWithConstitution →
-    r.declaredInvalidToExtentOfInconsistency)
+    r.declaredInvalidToExtentOfInconsistency) ∧
+  (r.retrospectiveEffectLimited → r.justAndEquitableOrderMade) ∧
+  (r.declarationSuspended →
+    r.justAndEquitableOrderMade ∧ r.suspensionPeriodDays > 0 ∧
+    r.suspensionConditionsSpecified)
 
 /-- Certain constitutional invalidity orders require Constitutional Court
 confirmation before they have force. -/
@@ -443,6 +479,38 @@ def JudicialServiceCommissionComposition.valid
   j.nonAppointmentBusinessExcludesAssemblyAndNCOPDesignees ∧
   j.commissionHasConstitutionalAndStatutoryPowers ∧
   j.mayAdviseNationalGovernmentOnJudiciaryAndJustice
+
+/-- Section 178(5)–(8): professional nominations, membership tenure,
+alternates and Commission advisory work. -/
+structure JudicialServiceCommissionAdditionalRules where
+  advocateNominees : Nat
+  advocateVacancies : Nat
+  attorneyNominees : Nat
+  attorneyVacancies : Nat
+  presidentAppointsAllWhenNomineesEqualVacancies : Prop
+  consultsProfessionWhenNomineesExceedVacancies : Prop
+  appointmentsRepresentProfessionAsWhole : Prop
+  NCOPMembersServeUntilJointReplacementOrVacancy : Prop
+  otherMembersServeUntilReplacedByDesignatingAuthority : Prop
+  mayDesignateAlternatesForSpecifiedMembers : Prop
+  chiefJusticeOrSCAPresidentDeputyActsWhenTemporarilyUnavailable : Prop
+
+def JudicialServiceCommissionAdditionalRules.valid
+    (j : JudicialServiceCommissionAdditionalRules) : Prop :=
+  (j.advocateNominees = j.advocateVacancies →
+    j.presidentAppointsAllWhenNomineesEqualVacancies) ∧
+  (j.advocateNominees > j.advocateVacancies →
+    j.consultsProfessionWhenNomineesExceedVacancies ∧
+    j.appointmentsRepresentProfessionAsWhole) ∧
+  (j.attorneyNominees = j.attorneyVacancies →
+    j.presidentAppointsAllWhenNomineesEqualVacancies) ∧
+  (j.attorneyNominees > j.attorneyVacancies →
+    j.consultsProfessionWhenNomineesExceedVacancies ∧
+    j.appointmentsRepresentProfessionAsWhole) ∧
+  j.NCOPMembersServeUntilJointReplacementOrVacancy ∧
+  j.otherMembersServeUntilReplacedByDesignatingAuthority ∧
+  j.mayDesignateAlternatesForSpecifiedMembers ∧
+  j.chiefJusticeOrSCAPresidentDeputyActsWhenTemporarilyUnavailable
 
 /-- Section 179(5): the National Director's intervention and review powers
 are discretionary, while prosecution-policy and directive duties are
