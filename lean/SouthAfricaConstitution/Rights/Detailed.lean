@@ -214,21 +214,30 @@ def section25CompensationCircumstances : List CompensationCircumstance :=
 /-- Sections 25(5)–(9): land access, tenure security, restitution/redress and
 land-reform measures are kept distinct. -/
 structure LandReformObligation where
-  reasonableMeasuresWithinAvailableResourcesForEquitableLandAccess : Prop
+  reasonableMeasuresWithinAvailableResourcesForCitizensToGainEquitableLandAccess : Prop
   legallyInsecureTenureDueToPastRacialDiscrimination : Prop
   tenureOrComparableRedressProvidedAsLegislationProvides : Prop
-  dispossessionAfter1913DueToPastRacialDiscrimination : Prop
+  dispossessionAfter19June1913DueToPastRacialDiscrimination : Prop
   restitutionOrEquitableRedressProvidedAsLegislationProvides : Prop
   reformMeasureDepartsFromSection25 : Prop
   section36CompliantWhereDepartureOccurs : Prop
+  /-- Section 25(9) is a distinct legislative duty; it is not a universal
+  precondition to the operation of the section 25(5)–(8) obligations. -/
+  section25Subsection6LegislationEnacted : Prop
 
 def LandReformObligation.compliant (r : LandReformObligation) : Prop :=
-  r.reasonableMeasuresWithinAvailableResourcesForEquitableLandAccess ∧
+  r.reasonableMeasuresWithinAvailableResourcesForCitizensToGainEquitableLandAccess ∧
   (r.legallyInsecureTenureDueToPastRacialDiscrimination →
     r.tenureOrComparableRedressProvidedAsLegislationProvides) ∧
-  (r.dispossessionAfter1913DueToPastRacialDiscrimination →
+  (r.dispossessionAfter19June1913DueToPastRacialDiscrimination →
     r.restitutionOrEquitableRedressProvidedAsLegislationProvides) ∧
   (r.reformMeasureDepartsFromSection25 → r.section36CompliantWhereDepartureOccurs)
+
+/-- Section 25(9): Parliament's enactment duty is tracked independently from
+the case-specific tenure, restitution and land-access compliance assessment. -/
+def LandReformObligation.legislativeDutyDischarged
+    (r : LandReformObligation) : Prop :=
+  r.section25Subsection6LegislationEnacted
 
 /-- Section 26: access and progressive-realisation duties are distinct
 from the procedural protections triggered by an eviction or demolition. -/
@@ -344,6 +353,7 @@ structure CommunityCulturalRight where
   mayPractiseReligionWithOtherMembers : Prop
   mayUseLanguageWithOtherMembers : Prop
   mayFormJoinAndMaintainAssociations : Prop
+  mayFormJoinAndMaintainOtherOrgansOfCivilSociety : Prop
   exerciseConsistentWithBillOfRights : Prop
 
 /-- Section 32 distinguishes information held by the state from information
