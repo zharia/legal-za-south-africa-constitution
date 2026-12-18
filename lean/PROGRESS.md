@@ -30,7 +30,7 @@ This file is the working progress ledger. It supersedes informal status summarie
 - [x] Kept section 8(3)(b)'s section 36 constraint and corrected section 8(4) so a claimed juristic-person entitlement must satisfy both nature-of-right and nature-of-entity compatibility predicates.
 - [x] Expanded section 39(1)–(3): mandatory values and international-law consideration, permissive foreign-law consideration, development of legislation/common law/customary law, and preservation of additional consistent rights.
 - [x] Tightened section 37(1)–(2): emergency declarations must operate prospectively and remain within the initial 21-day period; extensions require public debate and a positive duration not exceeding three months.
-- [x] Corrected the README's overconfident section 6 commencement statement: the publication/signature-date discrepancy remains unresolved and is now stated as such.
+- [x] Resolved the Eighteenth Amendment commencement question: the Department of Justice Acts index records 26 March 2026; Proclamation 321/2026 and Erratum 324/2026 establish the immediate commencement and signature date. The separate Justice Chapter 1 webpage and 2026 commemorative PDF remain stale and are not used as current section 6 text.
 - [x] Lean CI passed on `e6bb690` (build, source-baseline check, section-index check and placeholder guard).
 - [x] Formalised section 78 Mediation Committee composition (nine Assembly members and nine provincial delegates) and its five-from-each-group agreement threshold.
 - [x] Expanded section 79 to encode mandatory NCOP participation triggers, mandatory assent where reservations are accommodated, and the residual Constitutional Court route.
