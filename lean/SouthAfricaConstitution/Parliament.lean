@@ -721,6 +721,7 @@ structure PremierNCOPMajorityAssessment where
   publicMeaningfulOpportunity : Prop
   holisticProcessReasonableness : Prop
   gautengReportMissing : Prop
+  gautengReportAbsenceNotAttributableToNCOP : Prop
   gautengConcernsOtherwiseReachedNCOP : Prop
   westernCapeFormalMandateLate : Prop
   westernCapeConcernsConsideredBeforeDecision : Prop
@@ -732,6 +733,7 @@ def PremierNCOPMajorityAssessment.reasonable
     (a : PremierNCOPMajorityAssessment) : Prop :=
   a.publicMeaningfulOpportunity ∧
   a.holisticProcessReasonableness ∧
+  a.gautengReportAbsenceNotAttributableToNCOP ∧
   a.gautengConcernsOtherwiseReachedNCOP ∧
   a.westernCapeConcernsConsideredBeforeDecision ∧
   a.provincialConcernsMeaningfullyConsidered ∧
@@ -762,6 +764,7 @@ theorem premier_ncop_majority_allows_holistic_assessment_despite_formal_defects 
     publicMeaningfulOpportunity := True
     holisticProcessReasonableness := True
     gautengReportMissing := True
+    gautengReportAbsenceNotAttributableToNCOP := True
     gautengConcernsOtherwiseReachedNCOP := True
     westernCapeFormalMandateLate := True
     westernCapeConcernsConsideredBeforeDecision := True
@@ -771,7 +774,7 @@ theorem premier_ncop_majority_allows_holistic_assessment_despite_formal_defects 
   }, ?_, ?_, ?_⟩
   · trivial
   · trivial
-  · exact ⟨trivial, trivial, trivial, trivial, trivial, trivial, trivial⟩
+  · exact ⟨trivial, trivial, trivial, trivial, trivial, trivial, trivial, trivial⟩
 
 /--
 Majiedt J's first judgment in CCT 269/25 (minority on that application)
