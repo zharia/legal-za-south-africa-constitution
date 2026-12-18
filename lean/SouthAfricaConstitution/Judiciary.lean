@@ -309,7 +309,6 @@ structure DetailedJudicialAppointment where
   presidentGivesReasonsForUnacceptableNominees : Prop
   JSCProvidesSupplementaryNominees : Prop
   remainingAppointmentsFromSupplementedList : Prop
-  atLeastFourConstitutionalCourtJudgesWereJudgesAtAppointment : Prop
   appointmentOnJSCAdvice : Prop
   otherOfficerAppointmentGovernedByNationalAct : Prop
   officerDecisionsWithoutFavourOrPrejudice : Prop
@@ -333,8 +332,7 @@ def DetailedJudicialAppointment.valid
       (a.anyNomineeUnacceptableAndAppointmentRemains →
         a.presidentGivesReasonsForUnacceptableNominees) ∧
       a.JSCProvidesSupplementaryNominees ∧
-      a.remainingAppointmentsFromSupplementedList ∧
-      a.atLeastFourConstitutionalCourtJudgesWereJudgesAtAppointment) ∧
+      a.remainingAppointmentsFromSupplementedList) ∧
   (a.route = .judgeOfAnotherCourt →
     a.presidentAppoints ∧ a.appointmentOnJSCAdvice) ∧
   (a.route = .otherJudicialOfficer →
@@ -453,7 +451,10 @@ structure NationalDirectorProsecutionPowers where
   policyDeterminedWithJusticeMinisterConcurrence : Prop
   directorsConsultedOnPolicy : Prop
   policyDirectivesIssued : Prop
+  policyObservedInProsecutionProcess : Prop
   mayInterveneWhenDirectivesNotCompliedWith : Prop
+  directivesNotCompliedWith : Prop
+  intervenesInProsecutionProcess : Prop
   mayReviewDecisionAfterConsultationAndRepresentations : Prop
   relevantDirectorConsultedForReview : Prop
   accusedAndComplainantAndRelevantPartiesMayMakeRepresentations : Prop
@@ -462,6 +463,10 @@ def NationalDirectorProsecutionPowers.valid
     (p : NationalDirectorProsecutionPowers) : Prop :=
   p.policyDeterminedWithJusticeMinisterConcurrence ∧
   p.directorsConsultedOnPolicy ∧ p.policyDirectivesIssued ∧
+  p.policyObservedInProsecutionProcess ∧
+  (p.intervenesInProsecutionProcess →
+    p.mayInterveneWhenDirectivesNotCompliedWith ∧
+    p.directivesNotCompliedWith) ∧
   (p.mayReviewDecisionAfterConsultationAndRepresentations →
     p.relevantDirectorConsultedForReview ∧
     p.accusedAndComplainantAndRelevantPartiesMayMakeRepresentations)
