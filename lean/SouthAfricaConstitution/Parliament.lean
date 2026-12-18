@@ -793,7 +793,7 @@ inductive MediatedBillVersion where
   deriving DecidableEq, Repr
 
 structure Section76BillMediation where
-  originatedInNationalAssembly : Prop
+  originatedInNationalAssembly : Bool
   mediationCommitteeAgreed : Prop
   daysInMediation : Nat
   outcome : MediatedBillVersion
@@ -812,7 +812,7 @@ def Section76BillMediation.valid (m : Section76BillMediation) : Prop :=
     match m.outcome with
     | .nationalAssemblyVersion =>
         m.councilPassesVersion ∨
-          (m.originatedInNationalAssembly ∧
+          (m.originatedInNationalAssembly = true ∧
             m.nationalAssemblyRepassesWithTwoThirds)
     | .councilVersion =>
         m.nationalAssemblyPassesVersion ∨
