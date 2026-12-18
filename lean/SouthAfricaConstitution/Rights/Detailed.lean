@@ -193,25 +193,6 @@ structure PropertyDeprivation where
 def PropertyDeprivation.permitted (p : PropertyDeprivation) : Prop :=
   p.deprivationOccurs → p.lawOfGeneralApplication ∧ p.notArbitrary
 
-structure PropertyExpropriation where
-  expropriationOccurs : Prop
-  lawOfGeneralApplication : Prop
-  publicPurposeOrPublicInterest : Prop
-  compensationPayable : Prop
-  compensationAmountTimeAndMannerAgreedOrDecidedOrApprovedByCourt : Prop
-  compensationJustAndEquitable : Prop
-  equitableBalanceOfPublicAndAffectedInterests : Prop
-  relevantCircumstancesConsidered : Prop
-
-def PropertyExpropriation.permitted (p : PropertyExpropriation) : Prop :=
-  p.expropriationOccurs →
-    p.lawOfGeneralApplication ∧ p.publicPurposeOrPublicInterest ∧
-    p.compensationPayable ∧
-    p.compensationAmountTimeAndMannerAgreedOrDecidedOrApprovedByCourt ∧
-    p.compensationJustAndEquitable ∧
-    p.equitableBalanceOfPublicAndAffectedInterests ∧
-    p.relevantCircumstancesConsidered
-
 inductive CompensationCircumstance where
   | currentUse
   | historyOfAcquisitionAndUse
@@ -223,6 +204,28 @@ inductive CompensationCircumstance where
 def section25CompensationCircumstances : List CompensationCircumstance :=
   [ .currentUse, .historyOfAcquisitionAndUse, .marketValue
   , .directStateInvestmentAndSubsidy, .purposeOfExpropriation ]
+
+structure PropertyExpropriation where
+  expropriationOccurs : Prop
+  lawOfGeneralApplication : Prop
+  publicPurposeOrPublicInterest : Prop
+  compensationPayable : Prop
+  compensationAmountTimeAndMannerAgreedOrDecidedOrApprovedByCourt : Prop
+  compensationJustAndEquitable : Prop
+  equitableBalanceOfPublicAndAffectedInterests : Prop
+  circumstancesTakenIntoAccount : List CompensationCircumstance
+  relevantCircumstancesConsidered : Prop
+
+def PropertyExpropriation.permitted (p : PropertyExpropriation) : Prop :=
+  p.expropriationOccurs →
+    p.lawOfGeneralApplication ∧ p.publicPurposeOrPublicInterest ∧
+    p.compensationPayable ∧
+    p.compensationAmountTimeAndMannerAgreedOrDecidedOrApprovedByCourt ∧
+    p.compensationJustAndEquitable ∧
+    p.equitableBalanceOfPublicAndAffectedInterests ∧
+    (∀ circumstance, circumstance ∈ section25CompensationCircumstances →
+      circumstance ∈ p.circumstancesTakenIntoAccount) ∧
+    p.relevantCircumstancesConsidered
 
 /-- Section 25(4): "property" is not confined to land, and public interest
 includes the constitutional commitment to land reform and equitable access
