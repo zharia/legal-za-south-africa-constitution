@@ -137,6 +137,11 @@ def DefenceForceMandate.compliant (d : DefenceForceMandate) : Prop :=
   d.civilianDefenceSecretariatEstablishedByNationalLegislation ∧
   d.civilianDefenceSecretariatUnderDirectionOfResponsibleCabinetMember
 
+theorem section204_secretariat_functions_under_responsible_cabinet_member
+    (d : DefenceForceMandate)
+    (h : d.compliant) :
+    d.civilianDefenceSecretariatUnderDirectionOfResponsibleCabinetMember := h.2.2.2.2
+
 structure PoliceSecretariat where
   civilianSecretariatEstablishedByNationalLegislation : Prop
   functionsUnderCabinetMemberResponsibleForPolicing : Prop
