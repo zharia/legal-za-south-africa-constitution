@@ -1,0 +1,420 @@
+import SouthAfricaConstitution.Rights
+
+/-!
+# Chapter 2: detailed rights catalogue
+
+This module adds clause-level structures for the rights not yet given detailed
+records in the core structural module. It deliberately records textual
+conditions separately from conclusions about whether a real-world claim meets
+those conditions.
+-/
+
+namespace SouthAfricaConstitution.Rights.Detailed
+
+/-- Section 12(2): bodily and psychological integrity. -/
+inductive BodilyIntegrityGuarantee where
+  | reproductiveDecision
+  | securityAndControlOverBody
+  | noExperimentWithoutInformedConsent
+  deriving DecidableEq, Repr
+
+def section12IntegrityGuarantees : List BodilyIntegrityGuarantee :=
+  [ .reproductiveDecision, .securityAndControlOverBody
+  , .noExperimentWithoutInformedConsent ]
+
+/-- Section 13 keeps slavery, servitude and forced labour distinct. -/
+inductive Section13Prohibition where
+  | slavery
+  | servitude
+  | forcedLabour
+  deriving DecidableEq, Repr
+
+def section13Prohibitions : List Section13Prohibition :=
+  [ .slavery, .servitude, .forcedLabour ]
+
+/-- Section 17: the manner and four forms of protected assembly activity. -/
+structure AssemblyRight where
+  peaceful : Prop
+  unarmed : Prop
+  assemble : Prop
+  demonstrate : Prop
+  picket : Prop
+  presentPetitions : Prop
+
+def AssemblyRight.withinSection17 (r : AssemblyRight) : Prop :=
+  r.peaceful ∧ r.unarmed ∧ r.assemble ∧ r.demonstrate ∧
+  r.picket ∧ r.presentPetitions
+
+/-- Section 19(1): citizen political choice and its express examples. -/
+structure CitizenPoliticalChoice where
+  citizen : Prop
+  freeToMakePoliticalChoices : Prop
+  formPoliticalParty : Prop
+  participateOrRecruitForParty : Prop
+  campaignForPartyOrCause : Prop
+
+def CitizenPoliticalChoice.guaranteed (r : CitizenPoliticalChoice) : Prop :=
+  r.citizen ∧ r.freeToMakePoliticalChoices ∧
+  r.formPoliticalParty ∧ r.participateOrRecruitForParty ∧
+  r.campaignForPartyOrCause
+
+structure ElectoralRight where
+  citizen : Prop
+  freeFairAndRegularLegislativeElections : Prop
+  adultCitizen : Prop
+  voteInSecret : Prop
+  standForPublicOffice : Prop
+  holdOfficeIfElected : Prop
+
+def ElectoralRight.guaranteed (r : ElectoralRight) : Prop :=
+  r.citizen ∧ r.freeFairAndRegularLegislativeElections ∧
+  (r.adultCitizen → r.voteInSecret ∧ r.standForPublicOffice ∧ r.holdOfficeIfElected)
+
+/-- Section 20: citizenship may not be taken from a citizen. -/
+structure CitizenshipNonDeprivation where
+  personIsCitizen : Prop
+  citizenshipNotDeprived : Prop
+
+def CitizenshipNonDeprivation.compliant (r : CitizenshipNonDeprivation) : Prop :=
+  r.personIsCitizen → r.citizenshipNotDeprived
+
+/-- Section 21 distinguishes everyone’s movement/exit rights from citizens’
+entry, residence and passport rights. -/
+structure MovementAndResidenceRight where
+  everyoneHasFreedomOfMovement : Prop
+  everyoneMayLeaveRepublic : Prop
+  citizenMayEnterRepublic : Prop
+  citizenMayRemainInRepublic : Prop
+  citizenMayResideAnywhereInRepublic : Prop
+  citizenHasRightToPassport : Prop
+
+def MovementAndResidenceRight.guaranteed (r : MovementAndResidenceRight) : Prop :=
+  r.everyoneHasFreedomOfMovement ∧ r.everyoneMayLeaveRepublic ∧
+  r.citizenMayEnterRepublic ∧ r.citizenMayRemainInRepublic ∧
+  r.citizenMayResideAnywhereInRepublic ∧ r.citizenHasRightToPassport
+
+/-- Section 22: citizen choice of trade, occupation or profession; practice
+may be regulated by law. -/
+structure TradeOccupationProfessionRight where
+  citizenMayChooseFreely : Prop
+  practiceMayBeRegulatedByLaw : Prop
+
+/-- Section 23: rights are separated by worker, employer and organisation. -/
+inductive LabourRight where
+  everyoneFairLabourPractices
+  workerFormAndJoinTradeUnion
+  workerParticipateInUnionActivities
+  workerStrike
+  employerFormAndJoinEmployersOrganisation
+  employerParticipateInOrganisationActivities
+  organisationDetermineAdministrationAndProgrammes
+  organisationOrganise
+  organisationFormAndJoinFederation
+  unionEmployerAndEmployerCollectiveBargaining
+  deriving DecidableEq, Repr
+
+def section23LabourRights : List LabourRight :=
+  [ .everyoneFairLabourPractices, .workerFormAndJoinTradeUnion
+  , .workerParticipateInUnionActivities, .workerStrike
+  , .employerFormAndJoinEmployersOrganisation
+  , .employerParticipateInOrganisationActivities
+  , .organisationDetermineAdministrationAndProgrammes
+  , .organisationOrganise, .organisationFormAndJoinFederation
+  , .unionEmployerAndEmployerCollectiveBargaining ]
+
+/-- Sections 23(5)–(6): statutory regulation/security arrangements may limit
+Chapter 2 rights only in compliance with section 36(1). -/
+structure LabourRightsLimitation where
+  legislationLimitsChapter2Right : Prop
+  compliesWithSection36 : Prop
+
+def LabourRightsLimitation.permitted (l : LabourRightsLimitation) : Prop :=
+  l.legislationLimitsChapter2Right → l.compliesWithSection36
+
+/-- Section 24: the environmental right has a personal limb and a
+present-and-future-generations protection limb. -/
+inductive EnvironmentalMeasure where
+  preventPollutionAndEcologicalDegradation
+  promoteConservation
+  secureEcologicallySustainableDevelopmentAndResourceUse
+  deriving DecidableEq, Repr
+
+structure EnvironmentalRight where
+  environmentNotHarmfulToHealthOrWellbeing : Prop
+  environmentProtectedForPresentAndFutureGenerations : Prop
+  reasonableLegislativeAndOtherMeasures : List EnvironmentalMeasure
+  economicAndSocialDevelopmentJustifiablyPromoted : Prop
+
+def EnvironmentalRight.guaranteed (r : EnvironmentalRight) : Prop :=
+  r.environmentNotHarmfulToHealthOrWellbeing ∧
+  r.environmentProtectedForPresentAndFutureGenerations ∧
+  (∀ m, m ∈ [EnvironmentalMeasure.preventPollutionAndEcologicalDegradation,
+    .promoteConservation, .secureEcologicallySustainableDevelopmentAndResourceUse] →
+    m ∈ r.reasonableLegislativeAndOtherMeasures) ∧
+  r.economicAndSocialDevelopmentJustifiablyPromoted
+
+/-- Section 25(1)–(3): deprivation, expropriation and compensation are
+separate legal questions. -/
+structure PropertyDeprivation where
+  deprivationOccurs : Prop
+  lawOfGeneralApplication : Prop
+  notArbitrary : Prop
+
+def PropertyDeprivation.permitted (p : PropertyDeprivation) : Prop :=
+  p.deprivationOccurs → p.lawOfGeneralApplication ∧ p.notArbitrary
+
+structure PropertyExpropriation where
+  expropriationOccurs : Prop
+  lawOfGeneralApplication : Prop
+  publicPurposeOrPublicInterest : Prop
+  compensationProvided : Prop
+  compensationAgreedOrDecidedOrApprovedByCourt : Prop
+  compensationJustAndEquitable : Prop
+  equitableBalanceOfPublicAndAffectedInterests : Prop
+  relevantCircumstancesConsidered : Prop
+
+def PropertyExpropriation.permitted (p : PropertyExpropriation) : Prop :=
+  p.expropriationOccurs →
+    p.lawOfGeneralApplication ∧ p.publicPurposeOrPublicInterest ∧
+    p.compensationProvided ∧
+    p.compensationAgreedOrDecidedOrApprovedByCourt ∧
+    p.compensationJustAndEquitable ∧
+    p.equitableBalanceOfPublicAndAffectedInterests ∧
+    p.relevantCircumstancesConsidered
+
+inductive CompensationCircumstance where
+  | currentUse
+  | historyOfAcquisitionAndUse
+  | marketValue
+  | directStateInvestmentAndSubsidy
+  | purposeOfExpropriation
+  deriving DecidableEq, Repr
+
+def section25CompensationCircumstances : List CompensationCircumstance :=
+  [ .currentUse, .historyOfAcquisitionAndUse, .marketValue
+  , .directStateInvestmentAndSubsidy, .purposeOfExpropriation ]
+
+/-- Sections 25(5)–(9): land access, tenure security, restitution/redress and
+land-reform measures are kept distinct. -/
+structure LandReformObligation where
+  reasonableMeasuresWithinAvailableResourcesForEquitableLandAccess : Prop
+  legallyInsecureTenureDueToPastRacialDiscrimination : Prop
+  tenureOrComparableRedressProvidedAsLegislationProvides : Prop
+  dispossessionAfter1913DueToPastRacialDiscrimination : Prop
+  restitutionOrEquitableRedressProvidedAsLegislationProvides : Prop
+  reformMeasuresDoNotImpededBySection25 : Prop
+  section36CompliantWhereDepartureOccurs : Prop
+  legislationForSection25Subsection6Enacted : Prop
+
+def LandReformObligation.compliant (r : LandReformObligation) : Prop :=
+  r.reasonableMeasuresWithinAvailableResourcesForEquitableLandAccess ∧
+  (r.legallyInsecureTenureDueToPastRacialDiscrimination →
+    r.tenureOrComparableRedressProvidedAsLegislationProvides) ∧
+  (r.dispossessionAfter1913DueToPastRacialDiscrimination →
+    r.restitutionOrEquitableRedressProvidedAsLegislationProvides) ∧
+  (r.reformMeasuresDoNotImpededBySection25 → r.section36CompliantWhereDepartureOccurs) ∧
+  r.legislationForSection25Subsection6Enacted
+
+/-- Section 26: progressive realisation and eviction protections. -/
+structure HousingRight where
+  accessToAdequateHousing : Prop
+  reasonableMeasuresWithinAvailableResources : Prop
+  progressiveRealisation : Prop
+  evictionOrDemolitionOnlyByCourtOrder : Prop
+  allRelevantCircumstancesConsideredBeforeOrder : Prop
+  noLegislationPermittingArbitraryEvictions : Prop
+
+def HousingRight.guaranteed (r : HousingRight) : Prop :=
+  r.accessToAdequateHousing ∧ r.reasonableMeasuresWithinAvailableResources ∧
+  r.progressiveRealisation ∧ r.evictionOrDemolitionOnlyByCourtOrder ∧
+  r.allRelevantCircumstancesConsideredBeforeOrder ∧
+  r.noLegislationPermittingArbitraryEvictions
+
+/-- Section 27: health, food, water, social security and emergency treatment. -/
+inductive SocialRight where
+  accessToHealthCareIncludingReproductiveCare
+  sufficientFood
+  sufficientWater
+  socialSecurity
+  appropriateSocialAssistanceWhenUnableToSupportSelfAndDependants
+  deriving DecidableEq, Repr
+
+structure SocialRightsGuarantee where
+  accessRights : List SocialRight
+  reasonableMeasuresWithinAvailableResources : Prop
+  progressiveRealisation : Prop
+  emergencyMedicalTreatmentNotRefused : Prop
+
+def SocialRightsGuarantee.complete (r : SocialRightsGuarantee) : Prop :=
+  (∀ right, right ∈ [SocialRight.accessToHealthCareIncludingReproductiveCare,
+    .sufficientFood, .sufficientWater, .socialSecurity] →
+    right ∈ r.accessRights) ∧
+  r.reasonableMeasuresWithinAvailableResources ∧
+  r.progressiveRealisation ∧ r.emergencyMedicalTreatmentNotRefused
+
+/-- Section 28: the enumerated child-rights categories. -/
+inductive ChildRight where
+  | nameAndNationalityFromBirth
+  | familyOrParentalOrAppropriateAlternativeCare
+  | basicNutritionShelterBasicHealthAndSocialServices
+  | protectionFromMaltreatmentNeglectAbuseOrDegradation
+  | protectionFromExploitativeLabour
+  | protectionFromAgeInappropriateOrHarmfulWork
+  | detentionOnlyAsLastResortAndForShortestAppropriatePeriod
+  | separateFromDetainedAdults
+  | ageAppropriateTreatmentAndConditions
+  | stateFundedLegalPractitionerInQualifyingCivilProceedings
+  | protectionInArmedConflict
+  deriving DecidableEq, Repr
+
+def section28ChildRights : List ChildRight :=
+  [ .nameAndNationalityFromBirth, .familyOrParentalOrAppropriateAlternativeCare
+  , .basicNutritionShelterBasicHealthAndSocialServices
+  , .protectionFromMaltreatmentNeglectAbuseOrDegradation
+  , .protectionFromExploitativeLabour
+  , .protectionFromAgeInappropriateOrHarmfulWork
+  , .detentionOnlyAsLastResortAndForShortestAppropriatePeriod
+  , .separateFromDetainedAdults, .ageAppropriateTreatmentAndConditions
+  , .stateFundedLegalPractitionerInQualifyingCivilProceedings
+  , .protectionInArmedConflict ]
+
+structure ChildBestInterests where
+  paramountInEveryMatterConcerningChild : Prop
+
+structure ChildDefinition where
+  ageInYears : Nat
+
+def ChildDefinition.isChild (p : ChildDefinition) : Prop :=
+  p.ageInYears < 18
+
+/-- Sections 30–31: language/culture and community rights are subject to
+consistency with the rest of the Bill of Rights. -/
+structure LanguageAndCultureRight where
+  mayUseLanguageOfChoice : Prop
+  mayParticipateInCulturalLifeOfChoice : Prop
+  exerciseConsistentWithBillOfRights : Prop
+
+structure CommunityCulturalRight where
+  mayEnjoyCultureWithOtherMembers : Prop
+  mayPractiseReligionWithOtherMembers : Prop
+  mayUseLanguageWithOtherMembers : Prop
+  mayFormJoinAndMaintainAssociations : Prop
+  exerciseConsistentWithBillOfRights : Prop
+
+/-- Section 32 distinguishes information held by the state from information
+held by another person and required to exercise or protect a right. -/
+inductive InformationHolder where
+  | state
+  | anotherPerson
+  deriving DecidableEq, Repr
+
+structure AccessToInformationClaim where
+  holder : InformationHolder
+  informationHeld : Prop
+  requiredForExerciseOrProtectionOfRight : Prop
+
+def AccessToInformationClaim.withinSection32
+    (c : AccessToInformationClaim) : Prop :=
+  c.informationHeld ∧
+  (c.holder = InformationHolder.state ∨
+   c.requiredForExerciseOrProtectionOfRight)
+
+/-- Section 33: administrative action and reasons are distinct guarantees. -/
+structure AdministrativeActionRight where
+  actionLawful : Prop
+  actionReasonable : Prop
+  actionProcedurallyFair : Prop
+  adverseEffectOnRights : Prop
+  writtenReasonsProvided : Prop
+  legislationProvidesCourtOrTribunalReview : Prop
+  legislationImposesStateDutyToGiveEffect : Prop
+  legislationPromotesEfficientAdministration : Prop
+
+def AdministrativeActionRight.compliant
+    (a : AdministrativeActionRight) : Prop :=
+  a.actionLawful ∧ a.actionReasonable ∧ a.actionProcedurallyFair ∧
+  (a.adverseEffectOnRights → a.writtenReasonsProvided) ∧
+  a.legislationProvidesCourtOrTribunalReview ∧
+  a.legislationImposesStateDutyToGiveEffect ∧
+  a.legislationPromotesEfficientAdministration
+
+/-- Section 34: access to a fair public hearing before a court or, where
+appropriate, an independent and impartial tribunal or forum. -/
+structure AccessToCourtsRight where
+  disputeResolvableByLaw : Prop
+  fairPublicHearing : Prop
+  heardByCourtOrAppropriateIndependentImpartialBody : Prop
+
+def AccessToCourtsRight.guaranteed (r : AccessToCourtsRight) : Prop :=
+  r.disputeResolvableByLaw → r.fairPublicHearing ∧
+  r.heardByCourtOrAppropriateIndependentImpartialBody
+
+/-- The section 35(1) and (2) arrest/detention guarantees are itemised without
+collapsing the different procedural stages. -/
+inductive ArrestAndDetentionRight where
+  arrestedRightToSilence
+  promptNoticeOfSilenceRightAndConsequences
+  noCompelledConfessionOrAdmission
+  broughtBeforeCourtWithinConstitutionalTime
+  chargedInformedOrReleasedAtFirstAppearance
+  releaseWhenInterestsOfJusticePermitSubjectToConditions
+  detaineePromptlyInformedOfReasons
+  detaineeMayConsultLegalPractitioner
+  stateFundedPractitionerWhenSubstantialInjusticeOtherwise
+  challengeLawfulnessOfDetentionAndReleaseIfUnlawful
+  conditionsConsistentWithHumanDignity
+  communicateWithAndReceiveVisits
+  deriving DecidableEq, Repr
+
+def section35ArrestAndDetentionRights : List ArrestAndDetentionRight :=
+  [ .arrestedRightToSilence, .promptNoticeOfSilenceRightAndConsequences
+  , .noCompelledConfessionOrAdmission
+  , .broughtBeforeCourtWithinConstitutionalTime
+  , .chargedInformedOrReleasedAtFirstAppearance
+  , .releaseWhenInterestsOfJusticePermitSubjectToConditions
+  , .detaineePromptlyInformedOfReasons, .detaineeMayConsultLegalPractitioner
+  , .stateFundedPractitionerWhenSubstantialInjusticeOtherwise
+  , .challengeLawfulnessOfDetentionAndReleaseIfUnlawful
+  , .conditionsConsistentWithHumanDignity, .communicateWithAndReceiveVisits ]
+
+/-- The fair-trial rights in section 35(3), retaining the textual paragraph
+labels as data so the special exclusion of paragraph (d) in section 37's
+non-derogable table remains auditable. -/
+inductive FairTrialRight where
+  | chargeWithSufficientDetail
+  | adequateTimeAndFacilitiesForDefence
+  | publicTrialBeforeOrdinaryCourt
+  | trialWithoutUnreasonableDelay
+  | presentAtTrial
+  | chooseAndBeRepresentedByLegalPractitioner
+  | stateFundedPractitionerWhenSubstantialInjusticeOtherwise
+  | presumedInnocentAndMayRemainSilent
+  | adduceAndChallengeEvidence
+  | noCompelledSelfIncrimination
+  | trialInUnderstoodLanguageOrInterpretation
+  | noRetroactiveCriminalOffence
+  | noDoubleJeopardy
+  | leastSevereApplicablePunishment
+  | appealOrReviewByHigherCourt
+  deriving DecidableEq, Repr
+
+def section35FairTrialRights : List FairTrialRight :=
+  [ .chargeWithSufficientDetail, .adequateTimeAndFacilitiesForDefence
+  , .publicTrialBeforeOrdinaryCourt, .trialWithoutUnreasonableDelay
+  , .presentAtTrial, .chooseAndBeRepresentedByLegalPractitioner
+  , .stateFundedPractitionerWhenSubstantialInjusticeOtherwise
+  , .presumedInnocentAndMayRemainSilent, .adduceAndChallengeEvidence
+  , .noCompelledSelfIncrimination, .trialInUnderstoodLanguageOrInterpretation
+  , .noRetroactiveCriminalOffence, .noDoubleJeopardy
+  , .leastSevereApplicablePunishment, .appealOrReviewByHigherCourt ]
+
+structure EvidenceExclusionRule where
+  evidenceObtainedInViolationOfBillOfRights : Prop
+  admissionWouldRenderTrialUnfairOrBeDetrimentalToAdministrationOfJustice : Prop
+
+def EvidenceExclusionRule.mustExclude
+    (e : EvidenceExclusionRule) : Prop :=
+  e.evidenceObtainedInViolationOfBillOfRights ∧
+  e.admissionWouldRenderTrialUnfairOrBeDetrimentalToAdministrationOfJustice
+
+end SouthAfricaConstitution.Rights.Detailed
