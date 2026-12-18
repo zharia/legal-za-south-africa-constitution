@@ -562,7 +562,7 @@ theorem item14_proclamation_disapproval_preserves_prior_effects
     a.proclamationLapsed ∧ a.priorActsRemainValid ∧
       a.acquiredRightsAndIncurredDutiesPreserved := by
   rcases h hAssigned with ⟨_, _, _, _, _, _, _, _, _, _, _, hProclamation, _⟩
-  exact hProclamation hAssembly hNCOP
+  exact hProclamation ⟨hAssembly, hNCOP⟩
 
 /-- Item 15: national administration of legislation outside Parliament's
 legislative competence was a temporary bridge, expiring after two years. -/
