@@ -18,6 +18,7 @@ inductive InternationalAgreementKind where
 
 structure InternationalAgreementStatus where
   kind : InternationalAgreementKind
+  negotiatingAndSigningIsNationalExecutiveResponsibility : Prop
   enteredByNationalExecutive : Prop
   approvedByNationalAssembly : Prop
   approvedByNCOP : Prop
@@ -27,6 +28,18 @@ structure InternationalAgreementStatus where
   approvedByParliament : Prop
   consistentWithConstitutionAndActs : Prop
   bindingWhenConstitutionTookEffect : Prop
+
+/-- Section 231(1): negotiating and signing every international agreement
+is the responsibility of the national executive. This is distinct from the
+separate rule governing when an agreement binds the Republic. -/
+def InternationalAgreementStatus.negotiationAndSigningResponsibility
+    (a : InternationalAgreementStatus) : Prop :=
+  a.negotiatingAndSigningIsNationalExecutiveResponsibility
+
+theorem section231_negotiation_and_signing_are_national_executive_responsibility
+    (a : InternationalAgreementStatus)
+    (h : a.negotiatingAndSigningIsNationalExecutiveResponsibility) :
+    a.negotiationAndSigningResponsibility := h
 
 /-- Section 231(2)–(3): ordinary agreements require approval by both
 Houses to bind the Republic. The specified technical, administrative or
