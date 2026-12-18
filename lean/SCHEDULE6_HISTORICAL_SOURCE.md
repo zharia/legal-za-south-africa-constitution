@@ -1,0 +1,54 @@
+# Schedule 6 — historical electoral formula source audit
+
+**Status:** source identified; selected formulas transcribed; full Schedule 6 audit remains incomplete.
+
+## Primary historical source
+
+The Department of Justice and Constitutional Development hosts the official English text of the Interim Constitution of 1993:
+
+- [Constitution of the Republic of South Africa, Act 200 of 1993 (official DOJ PDF)](https://www.justice.gov.za/legislation/constitution/history/interim/interim.pdf)
+- Schedule 2, *System for Election of National Assembly and Provincial Legislatures*, printed pages 124–128 (PDF pages 124–128).
+
+This is a historical source. It is not the current electoral system. Its relevance here is that Schedule 6 to the 1996 Constitution preserves and amends specified provisions of the repealed Constitution for the transitional electoral arrangements.
+
+## Amendment chain
+
+The 1996 Constitution's Schedule 6 Annexure A makes targeted changes to the 1993 Schedule 2:
+
+| 1996 Annexure A provision | Effect on 1993 Schedule 2 |
+|---|---|
+| Item 4 | Changes the lead-in to item 5 to allocate seats referred to in new item 2(a) per region. |
+| Item 5 | Changes item 6's lead-in to allocate new item 2(b) seats nationally and replaces item 6(a)'s national quota formula. |
+| Item 6 | Replaces only item 7(3)(b), the denominator portion of the national recalculation formula. |
+| Item 7 | Replaces item 10 with the number of seats in each provincial legislature as determined under section 105 of the 1996 Constitution. |
+
+The replacement of item 7(3)(b) does **not** repeal item 7(3)(c). The pre-existing paragraph (c), which adds one after division while disregarding fractions, remains part of the amended-quota calculation. The same structure appears in regional recalculation under item 7(2)(b)–(c).
+
+## Formula transcription
+
+For non-negative integer vote and seat inputs within the source formula's valid domain, the quota expressions are represented with integer division (fractional parts discarded) followed by the prescribed increment:
+
+| Formula | Source |
+|---|---|
+| Regional quota: \\(\lfloor V_r/(S_r+1)\rfloor+1\\) | 1993 Schedule 2 item 5(a)–(b) |
+| Regional amended quota: \\(\lfloor(V_r-V_f)/(S_r+1-S_f)\rfloor+1\\) | 1993 Schedule 2 item 7(2)(b)–(c) |
+| National quota: \\(\lfloor V_n/(S_n+1)\rfloor+1\\) | 1996 Annexure A item 5(b), replacing 1993 Schedule 2 item 6(a) |
+| National amended quota: \\(\lfloor(V_n-V_f)/(S_n+1-S_f)\rfloor+1\\) | 1996 Annexure A item 6 replaces item 7(3)(b); retained 1993 item 7(3)(c) supplies the final increment |
+
+The Lean definitions are in `SouthAfricaConstitution/Schedules.lean`:
+- `schedule6RegionalVoteQuota`
+- `schedule6AmendedRegionalVoteQuota`
+- `schedule6NationalVoteQuota`
+- `schedule6AmendedVoteQuota`
+
+Regression theorems check representative arithmetic, including the retained post-division increment for the amended national quota.
+
+## Remaining source and model work
+
+- Formalise and validate all allocation steps surrounding the quota: base seats, surplus awards, provisional allocation, list forfeiture, recalculation, final allocation and repetition until seats are allocated.
+- Audit the remaining old Schedule 2 items as preserved/amended by Schedule 6 Annexure A, including provincial legislature quota and recalculation under old items 13–14.
+- Validate every formula's input domain explicitly; natural-number subtraction must not silently stand in for a legally impossible or undefined input.
+- Model the complete temporal operation of Schedule 6, distinguishing expired transition rules from provisions with continuing effect.
+- Complete Annexures B–D and the associated transitional cross-references.
+
+No formula in this file should be interpreted as describing the current proportional-representation system. Independent legal review and a complete instrument-level amendment audit remain outstanding.
