@@ -168,6 +168,8 @@ conduct business openly, subject to the constitutional qualification for
 reasonable access controls and justified exclusion. -/
 structure AssemblyPublicParticipation where
   publicInvolvementFacilitated : Prop
+  meaningfulOpportunityProvided : Prop
+  measuresEnableUseOfOpportunity : Prop
   businessConductedOpenly : Prop
   sittingsPublic : Prop
   committeeSittingsPublic : Prop
@@ -642,17 +644,33 @@ structure NCOPPublicParticipation where
   exclusionReasonableAndJustifiableInOpenDemocracy : Prop
 
 def NCOPPublicParticipation.valid (p : NCOPPublicParticipation) : Prop :=
-  p.publicInvolvementFacilitated ∧ p.businessConductedOpenly ∧
-  p.sittingsAndCommitteeSittingsPublic ∧ p.accessAndSearchMeasuresReasonable ∧
+  p.publicInvolvementFacilitated ∧
+  p.meaningfulOpportunityProvided ∧ p.measuresEnableUseOfOpportunity ∧
+  p.businessConductedOpenly ∧ p.sittingsAndCommitteeSittingsPublic ∧ p.accessAndSearchMeasuresReasonable ∧
   (p.publicExcludedFromCommittee →
     p.exclusionReasonableAndJustifiableInOpenDemocracy)
 
 def AssemblyPublicParticipation.compliant
     (p : AssemblyPublicParticipation) : Prop :=
-  p.publicInvolvementFacilitated ∧ p.businessConductedOpenly ∧
-  p.sittingsPublic ∧ p.committeeSittingsPublic ∧ p.accessControlsReasonable ∧
+  p.publicInvolvementFacilitated ∧
+  p.meaningfulOpportunityProvided ∧ p.measuresEnableUseOfOpportunity ∧
+  p.businessConductedOpenly ∧ p.sittingsPublic ∧ p.committeeSittingsPublic ∧ p.accessControlsReasonable ∧
   (p.publicExcludedFromCommittee →
     p.exclusionOfPublicFromCommitteeReasonableAndJustifiable)
+
+/-- Doctors for Life: public involvement requires both a meaningful
+opportunity to participate and measures enabling people to use it. This
+captures the judgment's two-aspect procedural minimum for sections 59 and 72;
+it does not purport to encode every contextual reasonableness factor. -/
+theorem doctors_for_life_assembly_requires_meaningful_opportunity
+    (p : AssemblyPublicParticipation) (h : p.compliant) :
+    p.meaningfulOpportunityProvided ∧ p.measuresEnableUseOfOpportunity :=
+  ⟨h.2.1, h.2.2.1⟩
+
+theorem doctors_for_life_ncop_requires_meaningful_opportunity
+    (p : NCOPPublicParticipation) (h : p.valid) :
+    p.meaningfulOpportunityProvided ∧ p.measuresEnableUseOfOpportunity :=
+  ⟨h.2.1, h.2.2.1⟩
 
 /-- Section 65(1): the ordinary NCOP voting rule gives each province
 one vote, and a question is agreed only with at least five provinces in favour. -/
