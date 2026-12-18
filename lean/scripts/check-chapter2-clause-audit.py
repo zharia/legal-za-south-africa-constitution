@@ -21,7 +21,7 @@ def rows(path: Path) -> list[dict[str, str]]:
     with path.open(encoding="utf-8", newline="") as stream:
         return list(csv.DictReader(
             (line for line in stream if line.strip() and not line.startswith("#")),
-            delimiter="\\t",
+            delimiter="\t",
         ))
 
 
