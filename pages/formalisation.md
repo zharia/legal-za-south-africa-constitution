@@ -1,6 +1,17 @@
 ---
 title: Lean & formalisation
-description: What Lean is, how constitutional rules can be represented formally, and what machine-checked proofs can and cannot establish.
+seo_title: "Formalising South Africa's Constitution with Lean 4"
+description: "Learn how Lean 4 and dependent type theory can express constitutional rules, check formal proofs, expose assumptions and support rigorous legal research—without replacing legal interpretation."
+keywords:
+  - "Lean 4"
+  - "formalisation"
+  - "formal verification"
+  - "theorem proving"
+  - "dependent type theory"
+  - "constitutional law"
+  - "machine-checked proofs"
+seo_image: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1200&h=630&q=85"
+seo_image_alt: "Abstract mathematical structures representing formal logic"
 ---
 <section class="page-hero"><div class="wrap"><span class="eyebrow">Law meets formal logic</span><h1>What if constitutional reasoning could be inspected, not merely asserted?</h1><p>Formalisation translates carefully scoped concepts and rules into a precise mathematical language. Lean checks whether proofs follow from the definitions and premises supplied.</p></div></section>
 <section class="section"><div class="wrap split"><div><span class="kicker">Meet Lean 4</span><h2>A proof assistant, not an oracle.</h2><p class="lead">Lean is an interactive theorem prover and programming language based on dependent type theory. It lets researchers define structures, state propositions and construct proofs that its kernel can check.</p><p>For constitutional work, this creates a rigorous environment in which a rule's inputs, exceptions, dependencies and consequences can be made explicit. The computer checks the formal derivation; humans remain responsible for the legal adequacy of the model.</p><a class="button" href="https://lean-lang.org/">Discover Lean ↗</a></div><img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1200&q=85" alt="Abstract mathematical structures" loading="lazy"></div></section>
