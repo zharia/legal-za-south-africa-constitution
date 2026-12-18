@@ -181,4 +181,111 @@ def schedule5PartB : List Schedule5PartB :=
 theorem schedule5_partB_has_twentyThree_areas :
     schedule5PartB.length = 23 := by rfl
 
+
+/-! ## Schedule 1: National Flag geometry -/
+
+/-- Geometric ratios in Schedule 1 are exact integer ratios, not pixel
+measurements. -/
+structure FlagGeometry where
+  lengthNumerator : Nat
+  lengthDenominator : Nat
+  greenYBandWidthNumerator : Nat
+  greenYBandWidthDenominator : Nat
+  edgingWidthNumerator : Nat
+  edgingWidthDenominator : Nat
+  upperAndLowerBandHeightNumerator : Nat
+  upperAndLowerBandHeightDenominator : Nat
+  yBandCentreLinesConvergeAtFlagCentre : Prop
+  yBandContinuesToMiddleOfFreeEdge : Prop
+  blackTriangleAtFlagPost : Prop
+  upperBandChilliRed : Prop
+  lowerBandBlue : Prop
+  whiteEdgingAboveAndBelowGreen : Prop
+  goldEdgingTowardsFlagPost : Prop
+
+def FlagGeometry.valid (g : FlagGeometry) : Prop :=
+  g.lengthNumerator * 2 = g.lengthDenominator * 3 ∧
+  g.greenYBandWidthNumerator * 5 = g.greenYBandWidthDenominator ∧
+  g.edgingWidthNumerator * 15 = g.edgingWidthDenominator ∧
+  g.upperAndLowerBandHeightNumerator * 3 =
+    g.upperAndLowerBandHeightDenominator ∧
+  g.yBandCentreLinesConvergeAtFlagCentre ∧
+  g.yBandContinuesToMiddleOfFreeEdge ∧
+  g.blackTriangleAtFlagPost ∧ g.upperBandChilliRed ∧
+  g.lowerBandBlue ∧ g.whiteEdgingAboveAndBelowGreen ∧
+  g.goldEdgingTowardsFlagPost
+
+/-! ## Schedule 2: Oaths and solemn affirmations -/
+
+inductive Schedule2Office where
+  | president
+  | ministerOrDeputyMinister
+  | nationalAssemblyMemberOrPermanentNCOPDelegateOrProvincialLegislator
+  | premierOrActingPremierOrProvincialExecutiveMember
+  | judgeOrActingJudge
+  deriving DecidableEq, Repr
+
+def schedule2Offices : List Schedule2Office :=
+  [ .president, .ministerOrDeputyMinister
+  , .nationalAssemblyMemberOrPermanentNCOPDelegateOrProvincialLegislator
+  , .premierOrActingPremierOrProvincialExecutiveMember, .judgeOrActingJudge ]
+
+theorem schedule2_has_five_oath_office_groups :
+    schedule2Offices.length = 5 := by rfl
+
+structure JudicialOathCommitment where
+  faithfulToRepublic : Prop
+  upholdAndProtectConstitutionAndHumanRights : Prop
+  administerJusticeWithoutFearFavourOrPrejudice : Prop
+
+def JudicialOathCommitment.compliant
+    (o : JudicialOathCommitment) : Prop :=
+  o.faithfulToRepublic ∧
+  o.upholdAndProtectConstitutionAndHumanRights ∧
+  o.administerJusticeWithoutFearFavourOrPrejudice
+
+/-! ## Schedule 3: election procedures and NCOP delegation allocation -/
+
+structure ElectionNomination where
+  nominationsCalledAtMeeting : Prop
+  requiredTwoMemberOrDelegationNominations : Prop
+  candidateAcceptsNominationInWriting : Prop
+  candidateNamesAnnouncedWithoutDebate : Prop
+
+def ElectionNomination.valid (n : ElectionNomination) : Prop :=
+  n.nominationsCalledAtMeeting ∧
+  n.requiredTwoMemberOrDelegationNominations ∧
+  n.candidateAcceptsNominationInWriting ∧
+  n.candidateNamesAnnouncedWithoutDebate
+
+structure ConstitutionalOfficeElection where
+  candidateCount : Nat
+  secretBallotWhenMultipleCandidates : Prop
+  oneVotePerMemberOrRepresentedProvince : Prop
+  votesForWinner : Nat
+  votesCast : Nat
+  lowestCandidateEliminatedIfNoMajority : Prop
+  tieForLowestResolvedBySeparateVote : Prop
+  finalTieFurtherMeetingWithinDays : Nat
+
+def ConstitutionalOfficeElection.valid
+    (e : ConstitutionalOfficeElection) : Prop :=
+  (e.candidateCount ≤ 1 ∨
+    (e.secretBallotWhenMultipleCandidates ∧
+     e.oneVotePerMemberOrRepresentedProvince)) ∧
+  (e.candidateCount ≤ 1 ∨ e.votesForWinner * 2 > e.votesCast ∨
+    e.lowestCandidateEliminatedIfNoMajority) ∧
+  e.tieForLowestResolvedBySeparateVote ∧
+  (e.finalTieFurtherMeetingWithinDays = 0 ∨
+    e.finalTieFurtherMeetingWithinDays ≤ 7)
+
+def ncopPartyDelegateEntitlement
+    (partySeats : Nat) (totalProvincialSeats : Nat) : Nat :=
+  (partySeats * 10) / (totalProvincialSeats + 1)
+
+theorem ncop_party_delegate_formula_zero_if_no_party_seats
+    (totalSeats : Nat) :
+    ncopPartyDelegateEntitlement 0 totalSeats = 0 := by
+  simp [ncopPartyDelegateEntitlement]
+
 end SouthAfricaConstitution.Schedules
