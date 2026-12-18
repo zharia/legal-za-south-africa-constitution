@@ -47,8 +47,10 @@ def render() -> str:
         raise SystemExit(f"Expected 1,693 clause/text records, found {len(clauses)}")
     if len({r["section"] for r in sections}) != 243:
         raise SystemExit("Section index contains duplicate or missing section numbers")
-    if any(r["semantic_assessment"] != "UNASSESSED" for r in rows):
-        raise SystemExit("Coverage source register changed; review this generator before regenerating")
+    if any(r["semantic_assessment"] != "UNASSESSED" for r in sections):
+        raise SystemExit("Section heading records must remain UNASSESSED")
+    if Counter(r["semantic_assessment"] for r in clauses) != Counter({"MODELLED": 34, "UNASSESSED": 1659}):
+        raise SystemExit("Clause assessment counts differ from the Chapter 14 audit baseline")
 
     by_source = Counter(r["source_file"] for r in clauses)
     reviewed_sections = sorted({r["section"] for r in all_reviews}, key=int)
@@ -110,7 +112,7 @@ def render() -> str:
         f"| Partially modelled | {chapter14_classes['PARTIAL']} |",
         f"| Unmodelled | {chapter14_classes['UNMODELLED']} |",
         "",
-        "The clause audit is a separate assessment ledger; it does not rewrite the generated source index, which continues to label all 1,693 records UNASSESSED until its own full review process is completed.",
+        "The generated source register incorporates the Chapter 14 clause audit; its 34 MODELLED records remain historical-source-only and do not establish current law.",
         "",
         "## Interpretation",
         "",
@@ -118,7 +120,7 @@ def render() -> str:
         "- Generated clause paths are inferred from Markdown list indentation and have not been editorially validated.",
         "- A Lean module mapping is not proof that the clause's complete legal meaning is formalised.",
         f"- The separate Chapter 14 audit classifies 34 clauses; {len(clauses) - len(chapter14_audit):,} clause/text records elsewhere remain without clause-level audit.",
-        f"- The generated source register retains UNASSESSED for all {len(clauses):,} records until reviewed outcomes are deliberately reconciled into it.",
+        f"- The generated source register records 34 Chapter 14 clauses as MODELLED at historical-source level; {len(clauses) - len(chapter14_audit):,} other clause/text records remain UNASSESSED.",
         f"- The {len(all_reviews):,} targeted review-log entries record selected section-level model refinements only; they do not certify exhaustive review of every subsection or paragraph within those sections.",
         f"- The {len(reviews):,} Bill of Rights entries and {len(chapter14_reviews):,} Chapter 14 entries are explicitly HISTORICAL_SOURCE_ONLY; neither establishes current-law currency or factual compliance.",
         "- Current-law verification, amendment/commencement analysis, binding precedent integration and independent legal review remain separate tasks.",
