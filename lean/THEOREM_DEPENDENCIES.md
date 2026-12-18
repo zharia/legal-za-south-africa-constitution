@@ -117,6 +117,22 @@ Compliance entails both establishment by national legislation and operation unde
 
 The proof exposes both statutory participation routes: Premiers and organised local government must participate in compilation of their respective nominee lists.
 
+### Section 159: municipal council continuity
+
+- MunicipalCouncilContinuity.valid
+  - section159_council_remains_competent_until_successor_declared
+
+The continuity rule applies after dissolution or expiry unless the Council was dissolved following a section 139 intervention, and ends when the successor Council is declared elected.
+
+### Schedule 3: NCOP party-delegate allocation
+
+- `ncopPartyDelegateEntitlement` computes the base entitlement using the constitutional quota formula.
+- `ncopPartyDelegateSurplus` computes the residual quota.
+- `NCOPResidualDelegateAllocation.valid` constrains residual allocation to the highest surplus, then the votes tie-break, and finally a democratic provincial-legislature determination if the tie persists.
+- `ncop_party_delegate_formula_zero_if_no_party_seats` supplies a basic boundary-case proof.
+
+The formula and tie-break structure are mapped; exhaustive electoral-law implementation and fact-specific allocation disputes remain outside this theorem chain.
+
 ### Sections 161 and 164: local-government legislative authority
 
 - MunicipalCouncilPrivilegeFramework.authorised
