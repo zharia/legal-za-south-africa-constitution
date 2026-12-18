@@ -32,7 +32,7 @@ def main() -> None:
         raise SystemExit("Section 7 framework must cover respect, protect, promote and fulfil")
 
     with (ROOT / "SECTION7_DUTY_MATRIX.tsv").open(encoding="utf-8", newline="") as handle:
-        matrix_rows = list(csv.DictReader(handle, delimiter="\\t"))
+        matrix_rows = list(csv.DictReader(handle, delimiter="\t"))
     matrix_pairs = {(row["right"], row["state_duty"]) for row in matrix_rows}
     if set(pairs) != matrix_pairs:
         raise SystemExit("Doctrinal framework does not match the canonical 108-cell duty matrix")
