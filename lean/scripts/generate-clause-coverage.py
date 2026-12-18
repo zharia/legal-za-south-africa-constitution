@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path("..")
 REGISTER = Path("CLAUSE_COVERAGE.tsv")
 INDEX = Path("PROVISION_COVERAGE.tsv")
+CHAPTER14_AUDIT = Path("CHAPTER14_CLAUSE_AUDIT.tsv")
 SOURCE_FILES = [f"en/{number:02d}.md" for number in range(1, 15)]
 HEADER = [
     "record_type", "section", "clause_path", "source_file", "line_start",
@@ -38,6 +39,14 @@ def main() -> None:
     with INDEX.open(encoding="utf-8", newline="") as handle:
         provisions = list(csv.DictReader(handle, delimiter="\t"))
     module_by_section = {int(row["section"]): row for row in provisions}
+    with CHAPTER14_AUDIT.open(encoding="utf-8", newline="") as handle:
+        audit_rows = list(csv.DictReader(handle, delimiter="\\t"))
+    audit_by_span = {
+        (int(row["section"]), row["source_file"], int(row["source_line_start"]), int(row["source_line_end"])): row
+        for row in audit_rows
+    }
+    if len(audit_rows) != 34 or len(audit_by_span) != 34:
+        raise SystemExit("Chapter 14 clause audit must contain 34 unique source spans")
 
     source_sections: dict[int, dict[str, object]] = {}
     for source in SOURCE_FILES:
