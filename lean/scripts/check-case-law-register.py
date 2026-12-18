@@ -68,6 +68,9 @@ def main() -> None:
     du_toit = by_citation.get("[2005] ZACC 9")
     if du_toit is None or du_toit["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "section25DoesNotRequireEveryListedFactorInEveryCase" not in du_toit["model_link"]:
         raise SystemExit("Du Toit section 25(3) relevance proposition must be linked to its bounded model")
+    glenister = by_citation.get("[2011] ZACC 6")
+    if glenister is None or glenister["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "GlenisterSection7Assessment.valid" not in glenister["model_link"] or "glenister_no_valid_assessment_without_international_law_consideration" not in glenister["model_link"]:
+        raise SystemExit("Glenister section 7(2) anti-corruption independence proposition must link to its separated mechanism/assessment model")
     sonke = by_citation.get("[2020] ZACC 26")
     if sonke is None or sonke["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "StateDuty.polarity" not in sonke["model_link"]:
         raise SystemExit("Sonke section 7(2) duty-polarity proposition must be linked to the model")
@@ -81,7 +84,7 @@ def main() -> None:
     targeted = sum(row["integration_status"] == "TARGETED_PROPOSITION_MODELLED" for row in rows)
     lineage = sum(row["integration_status"] == "INTERPRETIVE_LINEAGE_MODELLED" for row in rows)
     initial = sum(row["integration_status"] == "INITIAL_REFERENCE_ONLY" for row in rows)
-    if (targeted, lineage, initial) != (7, 1, 3):
+    if (targeted, lineage, initial) != (8, 1, 2):
         raise SystemExit(f"Unexpected bounded case-law integration counts: {(targeted, lineage, initial)}")
     print(f"Validated {len(rows)} Constitutional Court authority records: {targeted} targeted propositions modelled, {lineage} remedial-lineage models, {initial} initial references; none is represented as fully integrated.")
 
