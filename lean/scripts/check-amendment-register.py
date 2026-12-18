@@ -35,7 +35,7 @@ def main() -> None:
     ])
     require("SouthAfricaConstitution/GeneralProvisions.lean", [
         "B37-2026",
-        "not an enacted amendment",
+        "not as an enacted amendment",
     ])
     print("Validated internal amendment baseline: Eighteenth Amendment commencement and pending B13/B37 treatment are consistent.")
 
