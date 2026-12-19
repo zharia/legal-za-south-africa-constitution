@@ -37,6 +37,7 @@ The repository-wide conceptual vocabulary is defined in [`../ontology/CORE_ONTOL
 - `SouthAfricaConstitution/GeneralProvisions.lean`: Chapter 14 international law and general provisions.
 - `SouthAfricaConstitution/Schedules.lean`: active schedule index and exhaustive Schedule 4/5 functional-area lists.
 - `FORMALIZATION_STATUS.md`: live coverage and audit checklist.
+- `STATUS_VOCABULARY.md`: canonical cross-register status dimensions and reporting rules.
 - `CHAPTER14_REVIEW_LOG.tsv`: section-level source-to-model review ledger for sections 231–243.
 - `CHAPTER1_CLAUSE_AUDIT.tsv`: clause-by-clause Chapter 1 source mapping, model links and limitations.
 - `CHAPTER2_CLAUSE_AUDIT.tsv`: 250 Bill of Rights source records linked to section-level model declarations; all are explicitly PARTIAL.
