@@ -22,10 +22,8 @@ ZA-CONST:Authority	Authority	Authority domain	Source relied upon for a legal pro
 ZA-CONST:LegalProposition	Legal proposition	Doctrinal domain	Bounded claim about content, operation or interpretation of law attributed to authority.	interpretedBy;supportedBy	Interpretation register and case-law register	ACTIVE
 ZA-CONST:Interpretation	Interpretation	Doctrinal domain	Reasoned account of meaning or application with method, authority, assumptions, scope and review state.	interpretedBy;formalises	Interpretation.StandardAssessment	ACTIVE
 ZA-CONST:Evidence	Evidence	Epistemic domain	Material relied upon to establish or contest a factual proposition or assessment.	supportedBy	Interpretation.EvidenceReference	ACTIVE
-ZA-CONST:FactualPremise	Factual premise	Epistemic domain	Proposition about circumstances, conduct or events with explicit epistemic status.
-appliesTo	Assessment and case-specific models	ACTIVE
-ZA-CONST:Assessment	Assessment	Evaluation	Scoped evaluation applying law and standards to premises, evidence and context.
-appliesTo;supportedBy	Interpretation.StandardAssessment	ACTIVE
+ZA-CONST:FactualPremise	Factual premise	Epistemic domain	Proposition about circumstances, conduct or events with explicit epistemic status.	appliesTo	Assessment and case-specific models	ACTIVE
+ZA-CONST:Assessment	Assessment	Evaluation	Scoped evaluation applying law and standards to premises, evidence and context.	appliesTo;supportedBy	Interpretation.StandardAssessment	ACTIVE
 ZA-CONST:FormalModel	Formal model	Formalisation	Typed or logical representation of a norm, interpretation, relationship or assessment.	formalises;implementedBy	SouthAfricaConstitution.* namespaces	ACTIVE
 ZA-CONST:FormalDeclaration	Formal declaration	Formalisation	Lean definition, structure, inductive type, predicate, theorem or other declaration.	implementedBy	Lean declarations	ACTIVE
 ZA-CONST:FormalProposition	Formal proposition	Formalisation	Proposition expressed in the formal system and available to be established by proof.	proves	Lean proposition declarations	ACTIVE
