@@ -158,6 +158,50 @@ def main() -> None:
     if grouped_counts != expected_schedule45_counts:
         fail(f"Schedule 4/5 part counts differ from the source inventory: {grouped_counts}")
 
+    schedule6_audit = ROOT / "lean" / "SCHEDULE6_CLAUSE_AUDIT.tsv"
+    with schedule6_audit.open(encoding="utf-8", newline="") as handle:
+        audit_reader = csv.DictReader(handle, delimiter="\t")
+        if audit_reader.fieldnames != expected_audit_columns:
+            fail("unexpected Schedule 6 clause-audit header")
+        schedule6_rows = list(audit_reader)
+    if len(schedule6_rows) != 32:
+        fail(f"Schedule 6 audit must contain 28 items and four annexures, found {len(schedule6_rows)}")
+    schedule6_source = (ROOT / "en" / "schedule-6.md").read_text(encoding="utf-8").splitlines()
+    schedule6_headings = [
+        (int(match.group(1)), index + 1)
+        for index, line in enumerate(schedule6_source)
+        if (match := __import__("re").match(r"^##\s+(\d+)\.", line.strip()))
+    ]
+    if [number for number, _ in schedule6_headings] != list(range(1, 29)):
+        fail("Schedule 6 source headings do not enumerate items 1–28")
+    expected_modelled_items = {
+        1, 2, 3, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+        21, 22, 23, 24, 25, 26, 27, 28,
+    }
+    for index, (number, start_line) in enumerate(schedule6_headings):
+        end_line = (schedule6_headings[index + 1][1] - 1) if index < 27 else len(schedule6_source)
+        audit = next((row for row in schedule6_rows if row["clause_path"] == f"6.{number}"), None)
+        if audit is None or audit["source_file"] != "en/schedule-6.md" or (int(audit["source_line_start"]), int(audit["source_line_end"])) != (start_line, end_line):
+            fail(f"Schedule 6 item {number} has an incorrect or missing source span")
+        expected_status = "PARTIAL" if number in expected_modelled_items else "UNASSESSED"
+        if audit["coverage_class"] != expected_status or audit["legal_currency_status"] != "NOT_A_CURRENT_LAW_AUDIT":
+            fail(f"Schedule 6 item {number} overstates its semantic or currency status")
+        for declaration in audit["lean_declarations"].split("; "):
+            if declaration not in schedules_source:
+                fail(f"Schedule 6 item {number} references a missing Lean declaration: {declaration}")
+    for letter in "ABCD":
+        audit = next((row for row in schedule6_rows if row["clause_path"] == f"6.Annexure.{letter}"), None)
+        source_file = f"en/z-annexure-{letter.lower()}.md"
+        source_path = ROOT / source_file
+        source_count = len(source_path.read_text(encoding="utf-8").splitlines())
+        if audit is None or audit["source_file"] != source_file or (int(audit["source_line_start"]), int(audit["source_line_end"])) != (1, source_count):
+            fail(f"Schedule 6 Annexure {letter} has an incorrect or missing source span")
+        if audit["coverage_class"] != "PARTIAL" or audit["legal_currency_status"] != "HISTORICAL_TRANSITIONAL_SOURCE":
+            fail(f"Schedule 6 Annexure {letter} overstates its status")
+        for declaration in audit["lean_declarations"].split("; "):
+            if declaration not in schedules_source:
+                fail(f"Schedule 6 Annexure {letter} references a missing Lean declaration: {declaration}")
+
     for line, row in enumerate(rows, start=2):
         path = ROOT / row["source_file"]
         if not path.is_file():
@@ -188,6 +232,12 @@ def main() -> None:
         elif row["source_file"] in {"en/schedule-4.md", "en/schedule-5.md"}:
             if row["semantic_status"] != "PARTIAL" or row["model_mapping_status"] != "CLAUSE_AUDIT_PARTIAL":
                 fail(f"{row['source_file']} must remain PARTIAL with its functional-area audit linked")
+        elif row["source_file"] == "en/schedule-6.md":
+            if row["semantic_status"] != "PARTIAL" or row["model_mapping_status"] != "TARGETED_HISTORICAL_MODEL":
+                fail("Schedule 6 must remain PARTIAL with its item-level historical model audit linked")
+        elif row["source_file"].startswith("en/z-annexure-"):
+            if row["semantic_status"] != "PARTIAL" or row["model_mapping_status"] != "TARGETED_HISTORICAL_MODEL":
+                fail(f"{row['source_file']} must remain PARTIAL with its Schedule 6 annexure model linked")
         elif row["semantic_status"] != "UNASSESSED":
             fail(
                 f"line {line}: schedule-level semantic status must remain UNASSESSED "
@@ -208,7 +258,7 @@ def main() -> None:
     print(
         f"Validated {len(rows)} schedule/annexure source files "
         f"({schedule_count} schedules, {annexure_count} annexures); "
-        "Schedule 1 has six MODELLED textual items; Schedules 2 and 3 have six and thirteen PARTIAL items; Schedules 4 and 5 have 48 and 35 PARTIAL functional areas. All five remain PARTIAL at schedule level; the other nine source files remain semantically UNASSESSED."
+        "Schedule 1 has six MODELLED textual items; Schedules 2 and 3 have six and thirteen PARTIAL items; Schedules 4 and 5 have 48 and 35 PARTIAL functional areas. Schedules 1–6 and Annexures A–D have bounded PARTIAL audits; Schedule 6 has 23 PARTIAL and five UNASSESSED items. The remaining four source files are UNASSESSED."
     )
 
 
