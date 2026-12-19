@@ -657,3 +657,10 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - Preserved the respective references to sections 44, 104 and 156 as distinct propositions. Added six projection theorems exposing each vesting relationship and its corresponding cross-reference.
 - Updated all four section 43(1) audit/queue records (parent and three subparagraphs) to point to the clause-specific model.
 - The model does not expand the referenced sections or infer the scope of any institution's powers. Section 43(1) remains PARTIAL / HISTORICAL_SOURCE_ONLY pending analysis of those provisions, current-law reconciliation and independent legal review. Lean verification is pending.
+
+
+### Section 43(1) verification completed
+
+- Lean CI run **1980** passed for commit `24f995d297cebd0eec0d341707f38f2ffce24adf`; deployment run **2182** succeeded.
+- The clause-specific allocation model, six projection theorems, audit mappings and remediation queue passed the repository's verification workflow.
+- The milestone is now checked as technically verified. Its legal assessment remains PARTIAL / HISTORICAL_SOURCE_ONLY pending detailed treatment of sections 44, 104 and 156, current-law reconciliation and independent legal review.
