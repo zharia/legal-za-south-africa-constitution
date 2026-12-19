@@ -790,3 +790,6 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - Section 45: Lean CI run **2022** passed for commit `26adc08d5dd371ad99a93910069e3723dd52076d`; deployment run **2224** succeeded. The consolidated section 45 clause model, audit and remediation mappings are technically verified.
 - Section 46: Lean CI run **2023** passed for commit `b247bafb1ce5b467be008c14d30c6b60605ac38b`; deployment run **2225** succeeded. The section 46 clause model, audit and remediation mappings are technically verified.
 - Both sections remain PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review. Technical verification does not upgrade legal status.
+
+
+- A subsequent Lean CI run **2025** showed that the environment does not provide the `tauto` tactic used in the first correction. Replaced it with an explicit case split over remunerated state service, the senior executive exception, and the conjunctive compatibility/legislative-declaration exception. The proof now uses only core tactics. Verification remains pending.

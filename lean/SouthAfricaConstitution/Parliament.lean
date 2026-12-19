@@ -1069,7 +1069,14 @@ theorem section47_1_remunerated_state_service_exception_for_senior_executive
     (m.otherOfficeBearerFunctionsCompatibleWithAssemblyMembership ∧
       m.otherOfficeBearerDeclaredCompatibleByNationalLegislation) := by
   simp [Section47MembershipEligibility.remuneratedStateServiceDisqualifies] at h
-  tauto
+  by_cases hs : m.remuneratedStateAppointmentOrService
+  · by_cases hp : m.isPresidentDeputyPresidentMinisterOrDeputyMinister
+    · exact Or.inr (Or.inl hp)
+    · by_cases hc : m.otherOfficeBearerFunctionsCompatibleWithAssemblyMembership ∧
+        m.otherOfficeBearerDeclaredCompatibleByNationalLegislation
+      · exact Or.inr (Or.inr hc)
+      · exact False.elim (h ⟨hs, hp, hc⟩)
+  · exact Or.inl hs
 
 /-- Section 47(2): the candidacy permission is confined to persons ineligible
 under subsection (1)(a) or (b), and remains subject to limits or conditions
