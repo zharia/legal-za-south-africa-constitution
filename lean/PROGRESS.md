@@ -647,3 +647,13 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - Lean formalisation CI run **1973** passed for commit `f2ab888d2baced6188c8c1a1d6ec36577b186f02`; deployment run **2175** succeeded.
 - The clause-specific model, audit record, remediation queue and milestone documentation are now checked and green.
 - Section 42(6) remains PARTIAL / HISTORICAL_SOURCE_ONLY: the model does not determine whether any particular Act complies with sections 76(1) and 76(5), and current-law reconciliation and independent legal review remain outstanding.
+
+
+## Section 43(1) formalisation increment — 19 December 2026
+
+- Closed the preceding section 42(6) verification checkpoint: Lean CI run **1973** and deployment run **2175** passed for commit `f2ab888d2baced6188c8c1a1d6ec36577b186f02`.
+- Checked section 43(1) against `en/04.md`, lines 20–23.
+- Added `LegislativeAuthorityAllocation`, preserving the three separate vesting relationships: national authority in Parliament; provincial authority in provincial legislatures; local authority in Municipal Councils.
+- Preserved the respective references to sections 44, 104 and 156 as distinct propositions. Added six projection theorems exposing each vesting relationship and its corresponding cross-reference.
+- Updated all four section 43(1) audit/queue records (parent and three subparagraphs) to point to the clause-specific model.
+- The model does not expand the referenced sections or infer the scope of any institution's powers. Section 43(1) remains PARTIAL / HISTORICAL_SOURCE_ONLY pending analysis of those provisions, current-law reconciliation and independent legal review. Lean verification is pending.
