@@ -66,8 +66,7 @@ def PresidentialPowers.valid (p : PresidentialPowers) : Prop :=
        p.appointmentIsOutsideHeadOfNationalExecutiveRole
    | _ => True)
 
-/-- Section 85(2): executive functions exercised by the President with Cabinet. -/
-/-- Ontology: `ZA-CONST:Power` and `ZA-CONST:Competence`. -/
+/-- Ontology: `ZA-CONST:Power` and `ZA-CONST:Competence`. Section 85(2): executive functions exercised by the President with Cabinet. -/
 inductive ExecutiveFunction where
   | implementNationalLegislation
   | developAndImplementNationalPolicy
