@@ -40,7 +40,8 @@ def BillOfRightsFoundingStatus.valid
 /-- The four distinct state obligations imposed by section 7(2). Respect
 is a negative duty; protect, promote and fulfil are positive duties. The
 application and content of each obligation remain right- and context-specific. -/
-/-- Ontology: `ZA-CONST:Duty`. -/\ninductive StateDuty where
+/-- Ontology: `ZA-CONST:Duty`. -/
+inductive StateDuty where
   | respect
   | protect
   | promote
@@ -133,7 +134,8 @@ inductive DutyBearer where
   deriving DecidableEq, Repr
 
 /-- The principal right-bearing provisions in sections 9–35. -/
-/-- Ontology: `ZA-CONST:Right`. -/\ninductive Right where
+/-- Ontology: `ZA-CONST:Right`. -/
+inductive Right where
   | equality
   | humanDignity
   | life
