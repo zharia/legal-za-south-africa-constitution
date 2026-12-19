@@ -639,7 +639,7 @@ theorem section130_removal_ground_is_constitutional_violation_misconduct_or_inab
     r.ground = .seriousViolationOfConstitutionOrLaw ∨
     r.ground = .seriousMisconduct ∨
     r.ground = .inabilityToPerformFunctions := by
-  cases r.ground <;> simp
+  cases hGround : r.ground <;> simp [hGround]
 
 
 structure PremierRemovalConsequences where
@@ -667,11 +667,7 @@ theorem section130_serious_violation_or_misconduct_removal_bars_benefits_and_pub
     (hGround : r.ground = .seriousViolationOfConstitutionOrLaw ∨
       r.ground = .seriousMisconduct) :
     ¬ r.receivesBenefitsOfOffice ∧ ¬ r.servesInPublicOffice := by
-  rcases hGround with hViolation | hMisconduct
-  · subst r.ground
-    exact h.2 hRemoved
-  · subst r.ground
-    exact h.2 hRemoved
+  cases hGroundValue : r.ground <;> simp_all [PremierRemovalConsequences.valid]
 
 /-- Section 131: Acting Premier succession and oath conditions. -/
 inductive ActingPremierSource where
