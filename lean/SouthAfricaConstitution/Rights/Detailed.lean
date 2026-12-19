@@ -56,7 +56,8 @@ inductive Section13Prohibition where
 def section13Prohibitions : List Section13Prohibition :=
   [ .slavery, .servitude, .forcedLabour ]
 
-/-- Ontology: `ZA-CONST:Assessment` and `ZA-CONST:Evidence`. -/\nstructure Section13ProhibitionClaim where
+/-- Ontology: `ZA-CONST:Assessment` and `ZA-CONST:Evidence`. -/
+structure Section13ProhibitionClaim where
   prohibition : Section13Prohibition
   personIsSubjectedToProhibitedCondition : Prop
 
