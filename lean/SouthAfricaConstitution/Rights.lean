@@ -941,6 +941,28 @@ inductive EducationGuarantee where
   | independentEducationalInstitutionsSubjectToConditions
   deriving DecidableEq, Repr
 
+/-- Distinct textual modes for the section 29 education guarantees. -/
+inductive EducationRealisationMode where
+  | immediatelyRealisable
+  | progressiveAvailabilityAndAccessibility
+  | reasonablePracticability
+  | conditionalIndependentInstitution
+  deriving DecidableEq, Repr
+
+def EducationGuarantee.realisationMode : EducationGuarantee → EducationRealisationMode
+  | .basicEducationEveryone => .immediatelyRealisable
+  | .furtherEducationProgressivelyAccessible => .progressiveAvailabilityAndAccessibility
+  | .languageOfChoiceWhereReasonablyPracticable => .reasonablePracticability
+  | .independentEducationalInstitutionsSubjectToConditions => .conditionalIndependentInstitution
+
+theorem section29_basic_education_is_immediately_realisable :
+    EducationGuarantee.realisationMode .basicEducationEveryone =
+      .immediatelyRealisable := by rfl
+
+theorem section29_further_education_is_progressively_available_and_accessible :
+    EducationGuarantee.realisationMode .furtherEducationProgressivelyAccessible =
+      .progressiveAvailabilityAndAccessibility := by rfl
+
 /-- The two section 29(1) guarantees are not collapsed into one. -/
 def section29CoreGuarantees : List EducationGuarantee :=
   [ .basicEducationEveryone, .furtherEducationProgressivelyAccessible ]
