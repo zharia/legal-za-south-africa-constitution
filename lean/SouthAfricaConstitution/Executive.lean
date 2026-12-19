@@ -810,6 +810,6 @@ theorem section102_presidential_no_confidence_requires_resignation
     (hPresident : m.motionTargetsPresident) :
     m.presidentResigns ∧ m.otherCabinetMembersResign ∧
       m.deputyMinistersResign :=
-  h.2.2.2 hPresident
+  h.2.2.2.1 hPresident
 
 end SouthAfricaConstitution.Executive
