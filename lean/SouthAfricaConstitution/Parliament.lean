@@ -238,32 +238,42 @@ inductive Schedule4IncidentalLegislationBasis where
   | incidentalToEffectiveExercise
   deriving DecidableEq, Repr
 
-/-- The underlying power must concern a Schedule 4 matter, and the
-legislation's relationship to its effective exercise must be one of the two
-alternatives specified in section 44(3). -/
+/-- The underlying power must concern a Schedule 4 matter. The selected
+basis determines which of the two alternative relationship predicates is
+required; the consequence is the Schedule 4 classification for all purposes. -/
 structure Section44Schedule4IncidentalLegislation where
   underlyingPowerConcernsSchedule4Matter : Prop
   basis : Schedule4IncidentalLegislationBasis
-  relationIsToEffectiveExerciseOfThatPower : Prop
+  reasonablyNecessaryForEffectiveExercise : Prop
+  incidentalToEffectiveExercise : Prop
   treatedForAllPurposesAsSchedule4Legislation : Prop
 
 def Section44Schedule4IncidentalLegislation.valid
     (i : Section44Schedule4IncidentalLegislation) : Prop :=
   i.underlyingPowerConcernsSchedule4Matter ∧
-  i.relationIsToEffectiveExerciseOfThatPower ∧
+  (i.basis = .reasonablyNecessaryForEffectiveExercise →
+    i.reasonablyNecessaryForEffectiveExercise) ∧
+  (i.basis = .incidentalToEffectiveExercise →
+    i.incidentalToEffectiveExercise) ∧
   i.treatedForAllPurposesAsSchedule4Legislation
 
 theorem section44_3_underlying_power_concerns_schedule4
     (i : Section44Schedule4IncidentalLegislation) (h : i.valid) :
     i.underlyingPowerConcernsSchedule4Matter := h.1
 
-theorem section44_3_relation_is_to_effective_exercise
-    (i : Section44Schedule4IncidentalLegislation) (h : i.valid) :
-    i.relationIsToEffectiveExerciseOfThatPower := h.2.1
+theorem section44_3_reasonably_necessary_basis_is_preserved
+    (i : Section44Schedule4IncidentalLegislation) (h : i.valid)
+    (hBasis : i.basis = .reasonablyNecessaryForEffectiveExercise) :
+    i.reasonablyNecessaryForEffectiveExercise := h.2.1 hBasis
+
+theorem section44_3_incidental_basis_is_preserved
+    (i : Section44Schedule4IncidentalLegislation) (h : i.valid)
+    (hBasis : i.basis = .incidentalToEffectiveExercise) :
+    i.incidentalToEffectiveExercise := h.2.2.1 hBasis
 
 theorem section44_3_legislation_treated_as_schedule4_for_all_purposes
     (i : Section44Schedule4IncidentalLegislation) (h : i.valid) :
-    i.treatedForAllPurposesAsSchedule4Legislation := h.2.2
+    i.treatedForAllPurposesAsSchedule4Legislation := h.2.2.2
 
 theorem section44_3_basis_is_one_of_the_two_alternatives
     (i : Section44Schedule4IncidentalLegislation) :
