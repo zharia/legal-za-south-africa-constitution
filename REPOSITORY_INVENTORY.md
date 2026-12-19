@@ -14,7 +14,7 @@ This is a navigational inventory, not a certification that every source, transla
 | Formal model | `lean/SouthAfricaConstitution.lean`, `lean/SouthAfricaConstitution/**/*.lean` | Lean 4 model, domain modules, schedule models, detailed rights and theorem declarations. | `lean/lakefile.toml`, `lean/lean-toolchain`, `lean/PROGRESS.md`. |
 | Clause/provision inventory | `lean/PROVISION_COVERAGE.tsv`, `lean/CLAUSE_COVERAGE.tsv`, `lean/PROVISION_VARIANTS.tsv` | Section index, source-span register and suffix-bearing provision identities. | `lean/scripts/check-provision-index.sh`, `check-clause-coverage.py`, generators and CI. |
 | Chapter audits | `lean/CHAPTER1_CLAUSE_AUDIT.tsv` through `CHAPTER14_CLAUSE_AUDIT.tsv` | Fourteen clause-level source-to-model audit ledgers. | Chapter-specific validators in `lean/scripts/`. |
-| Schedule and annexure source inventory | `lean/SCHEDULE_COVERAGE.tsv`, `lean/SCHEDULE1_CLAUSE_AUDIT.tsv`, `lean/SCHEDULE2_CLAUSE_AUDIT.tsv`, `lean/SCHEDULE3_CLAUSE_AUDIT.tsv`, `lean/SCHEDULE45_CLAUSE_AUDIT.tsv`, `lean/SCHEDULE6_CLAUSE_AUDIT.tsv`, `lean/SCHEDULE1A_CLAUSE_AUDIT.tsv`, `lean/SCHEDULE6AB_CLAUSE_AUDIT.tsv`, `lean/SCHEDULE7_CLAUSE_AUDIT.tsv` | Ten schedule files and four annexures are inventoried with source line counts and model links. Schedule 1 has six MODELLED textual items but remains PARTIAL; the other thirteen source files remain semantically UNASSESSED and all current-law checks remain open. | `lean/scripts/check-schedule-coverage.py`; CI also checks ontology mapping. |
+| Schedule and annexure source inventory | `lean/SCHEDULE_COVERAGE.tsv`, `lean/SCHEDULE1_CLAUSE_AUDIT.tsv`, `lean/SCHEDULE2_CLAUSE_AUDIT.tsv`, `lean/SCHEDULE3_CLAUSE_AUDIT.tsv`, `lean/SCHEDULE45_CLAUSE_AUDIT.tsv`, `lean/SCHEDULE6_CLAUSE_AUDIT.tsv`, `lean/SCHEDULE1A_CLAUSE_AUDIT.tsv`, `lean/SCHEDULE6AB_CLAUSE_AUDIT.tsv`, `lean/SCHEDULE7_CLAUSE_AUDIT.tsv` | Ten schedule files and four annexures are inventoried with source line counts and model links. Schedule 1 has six MODELLED textual items but remains PARTIAL; Schedule 2 has six MODELLED oath items; Schedule 3 has thirteen PARTIAL election items; Schedules 4–5 have 83 PARTIAL functional-area entries; Schedule 6 has four MODELLED and twenty-four PARTIAL items; Schedule 1A, Schedules 6A/6B, Schedule 7 and Annexures A–D retain bounded partial/source or lifecycle audits. All fourteen schedule/annexure source files have item-level or bounded audits, while schedule-level completion and current-law checks remain open. | `lean/scripts/check-schedule-coverage.py`; CI also checks ontology mapping. |
 | Unnumbered source audit | `lean/UNNUMBERED_TEXT_REGISTER.tsv` | Classifies 121 unnumbered source spans, preserving provenance notes and operative-text dispositions. | `lean/scripts/check-unnumbered-text-register.py`. |
 | Amendment and temporal audit | `lean/AMENDMENT_REGISTER.md`, `lean/AMENDMENT_COMMENCEMENT_AUDIT.md`, `lean/CURRENT_LAW_SOURCE_AUDIT.md` | Enacted amendment inventory, commencement/transition review and current-law source discrepancies. | `lean/scripts/check-amendment-register.py`; M2 acceptance criteria. |
 | Authority and interpretation | `lean/CASE_LAW_REGISTER.tsv`, `lean/INTERPRETATION_REGISTER.md` | Bounded case-law propositions, court/judgment status, interpretive methods and open-textured standards. | `lean/scripts/check-case-law-register.py`; M4. |
@@ -36,9 +36,9 @@ The English corpus is pinned by `lean/SOURCE_MANIFEST.tsv` to baseline commit `e
 As recorded in the canonical generated clause register on this date:
 
 - 243 section-heading records remain **UNASSESSED**.
-- 1,700 clause/text records comprise 1,555 **PARTIAL**, 24 **MODELLED** and 121 **UNASSESSED** records.
+- 1,700 clause/text records comprise 1,556 **PARTIAL**, 64 **MODELLED** and 80 **UNASSESSED** records.
 - The fourteen numbered chapter audits contain 1,579 rows: 1,555 **PARTIAL** and 24 **MODELLED**.
-- The 121 unnumbered spans have source classifications in the supplementary register, but remain **UNASSESSED** in the canonical semantic field.
+- Of the 121 unnumbered spans, 40 are **MODELLED** and one **PARTIAL** through explicit source-to-model reconciliation; the remaining 80 are **UNASSESSED** metadata, structural or superseded-source records.
 - The section 7(2) matrix has 108 right/duty pairs; contextual legal assessment and factual discharge assessment remain outstanding.
 - The source baseline remains historical English text, not a complete consolidated statement of current law.
 
@@ -46,9 +46,9 @@ These counts are a dated snapshot. Recompute them from the canonical registers b
 
 ## 4. Ontology mapping snapshot
 
-The canonical ontology currently defines 30 entity concepts and 22 relationships. `ontology/TERMS.tsv` is the machine-readable entity index. `ontology/MAPPING_REGISTER.tsv` records the mapping of repository registers, audits, documentation and foundational Lean declarations. Its validator requires mappings for every Lean source module and the principal canonical registers.
+The canonical ontology currently defines 30 entity concepts and 22 relationships. `ontology/TERMS.tsv` is the machine-readable entity index. `ontology/MAPPING_REGISTER.tsv` contains 68 mappings: 50 register/document mappings and 18 declaration-linked mappings, including the section 160 municipal voting model. It records repository registers, audits, documentation, foundational modules and selected clause-level declarations. Its validator requires mappings for every Lean source module and the principal canonical registers.
 
-The current mappings are foundational rather than exhaustive. Clause-level predicates, structures, legal propositions and theorems must be progressively mapped as their semantic work is completed. Do not mark a concept as fully implemented merely because its containing module has a mapping.
+The mappings remain incomplete rather than exhaustive. The section 160 mapping is an initial clause-level declaration mapping; further material predicates, structures, legal propositions and theorems must be progressively mapped as their semantic work is completed. Do not mark a concept as fully implemented merely because its containing module has a mapping.
 
 ## 5. Verification and publication
 
