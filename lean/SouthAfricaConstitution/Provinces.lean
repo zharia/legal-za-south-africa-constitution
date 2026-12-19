@@ -1298,32 +1298,90 @@ theorem section111_other_presiding_officers_may_be_elected_under_rules
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hMayElect, hMembers⟩
   exact ⟨hMayElect, hMembers⟩
 
-/-- Section 112: distinct quorum thresholds for Bills and other questions;
-the presiding member's casting and deliberative votes are distinguished. -/
+/-- Section 112: quorum and ordinary decision rules apply subject to
+constitutional exceptions. A Bill or amendment requires a strict majority
+of the full membership present; another question requires at least one
+third. The presiding member's deciding vote on equality is distinct from
+the exceptional deliberative vote on a two-thirds question. -/
 structure ProvincialLegislatureDecision where
   totalMembers : Nat
   membersPresent : Nat
   isBillOrBillAmendment : Prop
   isOtherQuestion : Prop
+  constitutionProvidesOtherwise : Prop
+  questionDecidedByMajorityOfVotesCast : Prop
   votesFor : Nat
   votesAgainst : Nat
   presidingMember : Prop
-  equalVotes : Prop
-  questionRequiresTwoThirds : Prop
-  presidingMemberCastsCastingVote : Prop
+  presidingMemberCastsDecidingVote : Prop
+  presidingMemberHasNoDeliberativeVoteExceptWhenTwoThirdsRequired : Prop
+  questionRequiresTwoThirdsOfLegislature : Prop
+  presidingMemberMayCastDeliberativeVote : Prop
   presidingMemberCastsDeliberativeVote : Prop
 
 def ProvincialLegislatureDecision.valid
     (d : ProvincialLegislatureDecision) : Prop :=
-  (d.isBillOrBillAmendment →
-    d.membersPresent * 2 ≥ d.totalMembers) ∧
-  (d.isOtherQuestion →
-    d.membersPresent * 3 ≥ d.totalMembers) ∧
-  (d.votesFor > d.votesAgainst ∨
-    (d.equalVotes ∧ d.presidingMember ∧
-      d.presidingMemberCastsCastingVote)) ∧
+  (¬ d.constitutionProvidesOtherwise →
+    ((d.isBillOrBillAmendment →
+        d.membersPresent * 2 > d.totalMembers) ∧
+     (d.isOtherQuestion →
+        d.membersPresent * 3 ≥ d.totalMembers) ∧
+     d.questionDecidedByMajorityOfVotesCast)) ∧
+  (d.votesFor = d.votesAgainst →
+    d.presidingMember ∧ d.presidingMemberCastsDecidingVote) ∧
+  (d.presidingMemberCastsDecidingVote → d.presidingMember) ∧
+  d.presidingMemberHasNoDeliberativeVoteExceptWhenTwoThirdsRequired ∧
+  (d.questionRequiresTwoThirdsOfLegislature →
+    d.presidingMemberMayCastDeliberativeVote) ∧
+  (d.presidingMemberMayCastDeliberativeVote →
+    d.presidingMember ∧ d.questionRequiresTwoThirdsOfLegislature) ∧
   (d.presidingMemberCastsDeliberativeVote →
-    d.presidingMember ∧ d.questionRequiresTwoThirds)
+    d.presidingMember ∧ d.questionRequiresTwoThirdsOfLegislature)
+
+theorem section112_bill_quorum_requires_strict_majority
+    (d : ProvincialLegislatureDecision)
+    (h : d.valid)
+    (hNoException : ¬ d.constitutionProvidesOtherwise)
+    (hBill : d.isBillOrBillAmendment) :
+    d.membersPresent * 2 > d.totalMembers := by
+  rcases h.1 hNoException with ⟨hBillRule, _, _⟩
+  exact hBillRule hBill
+
+theorem section112_other_question_quorum_requires_one_third
+    (d : ProvincialLegislatureDecision)
+    (h : d.valid)
+    (hNoException : ¬ d.constitutionProvidesOtherwise)
+    (hOther : d.isOtherQuestion) :
+    d.membersPresent * 3 ≥ d.totalMembers := by
+  rcases h.1 hNoException with ⟨_, hOtherRule, _⟩
+  exact hOtherRule hOther
+
+theorem section112_questions_decided_by_majority_of_votes_cast
+    (d : ProvincialLegislatureDecision)
+    (h : d.valid)
+    (hNoException : ¬ d.constitutionProvidesOtherwise) :
+    d.questionDecidedByMajorityOfVotesCast := by
+  rcases h.1 hNoException with ⟨_, _, hMajority⟩
+  exact hMajority
+
+theorem section112_equal_votes_require_presiding_deciding_vote
+    (d : ProvincialLegislatureDecision)
+    (h : d.valid)
+    (hEqual : d.votesFor = d.votesAgainst) :
+    d.presidingMember ∧ d.presidingMemberCastsDecidingVote :=
+  h.2.1 hEqual
+
+theorem section112_presiding_member_has_no_ordinary_deliberative_vote
+    (d : ProvincialLegislatureDecision) (h : d.valid) :
+    d.presidingMemberHasNoDeliberativeVoteExceptWhenTwoThirdsRequired :=
+  h.2.2.2.1
+
+theorem section112_deliberative_vote_is_limited_to_two_thirds_question
+    (d : ProvincialLegislatureDecision)
+    (h : d.valid)
+    (hCasts : d.presidingMemberCastsDeliberativeVote) :
+    d.presidingMember ∧ d.questionRequiresTwoThirdsOfLegislature :=
+  h.2.2.2.2.2.2 hCasts
 
 /-- Section 113: permanent NCOP delegates may attend and speak but cannot
 vote in the provincial legislature or its committees. -/
