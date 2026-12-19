@@ -1,3 +1,16 @@
+## Latest increment — Chapter 6, Section 104 provincial legislative authority (19 December 2026)
+
+- Replaced the coarse Section 104 competence representation with four distinct legislative bases: Schedule 4, Schedule 5, express assignment by national legislation, and matters for which the Constitution envisages provincial legislation.
+- Made the vesting of provincial legislative authority in the provincial legislature explicit.
+- Expanded Section 104(1)(a), (c) and subsection (3): provincial-constitution power is tied to sections 142 and 143; the provincial constitution's binding force is conditional on one having been passed; the national-constitution constraints remain distinct; and assignment of provincial legislative powers to a municipal council remains an express power.
+- Formalised subsection (2)'s two-thirds threshold for a province-name-change request, with a structural upper bound on votes cast.
+- Formalised subsection (4)'s two alternative grounds (reasonable necessity OR incidence) and its Schedule 4 classification consequence.
+- Kept subsection (5)'s two recommendation grounds distinct: matters outside provincial competence, and matters where an Act of Parliament prevails.
+- Added direct theorem anchors for legislative-authority vesting, the two-thirds threshold, the vote bound, conditional provincial-constitution constraints and Schedule 4 classification.
+- Updated all 12 Section 104 audit rows and all 12 matching remediation-queue declaration mappings. Rows remain PARTIAL / HISTORICAL_SOURCE_ONLY; no factual compliance or current-law conclusion is asserted.
+- Ontology review: existing competence, power, procedure and legal-source concepts are adequate; no ontology expansion was necessary.
+- Validation: no fresh Lean build or repository-validator result has yet been confirmed for Sections 103–104. Both increments remain technically unverified pending a successful run.
+
 ## Latest increment — Chapter 6, Section 103 provincial boundaries and transition rules (19 December 2026)
 
 - Expanded the Section 103 model beyond the province-name list and a coarse transfer predicate. Section 103(2) now has an explicit source-linked predicate for the Schedule 1A Notice maps; map geometry is deliberately not reconstructed from prose.
