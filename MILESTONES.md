@@ -93,6 +93,7 @@ The golden path is completion of the formalisation. Rechecking is systematic and
 - [ ] Ensure each clause represents actors, powers/duties/rights, conditions, thresholds, exceptions, qualifications, dependencies and temporal operation where applicable, using the canonical ontology vocabulary.
 - [ ] Complete schedules, annexures, transitional provisions and incorporated/historic rules that remain legally relevant.
 - [ ] Replace placeholder, catalogue-only, generic or merely structural declarations where they do not capture operative meaning.
+- [x] Integrate the ten express mandatory implementation clauses and the separate permissive powers in sections 23(5)–(6) into the corresponding four-duty rows of the 108-cell section 7(2) matrix; enforce source-reference retention in CI. This is source mapping, not a finding of applicability or discharge.
 - [ ] Complete the 108 contextual section 7(2) right/duty assessments or explicitly define a principled, legally justified scope boundary for each unresolved context.
 - [ ] Maintain separate modelling of legal rule, evidential premise and factual application.
 - [ ] Update clause audits, coverage, review logs and model links as each unit is completed.
