@@ -76,6 +76,9 @@ The golden path is completion of the formalisation. Rechecking is systematic and
 - [x] Establish clause-level source-to-model audit rows for all nine Part A and four Part B items of Schedule 3; all thirteen remain PARTIAL, with current-law reconciliation explicitly unassessed.
 - [x] Establish source-to-model audit rows for all 83 Schedule 4 and 5 functional areas (48 Schedule 4; 35 Schedule 5), preserving Part A/Part B distinctions and PARTIAL status. Full scope, qualifications, institutional allocation and interpretation remain open.
 - [x] Establish item-level source-to-model audit for all 28 Schedule 6 items and Annexures A–D. Twenty-three Schedule 6 items and all four annexures have bounded PARTIAL models; items 4–8 remain explicitly UNASSESSED. Reconcile temporal survival, repeal, savings and current effect before any stronger status.
+- [x] Establish nine-province source-to-model map-reference audit for Schedule 1A; geospatial boundary geometry remains unvalidated.
+- [x] Record the insertion/renumbering/repeal lifecycle of Schedules 6A and 6B; the substantive text of those repealed schedules is not present in this corpus and is not fabricated.
+- [x] Map all eleven Schedule 7 repealed-law entries to the Lean catalogue; subsequent savings and legal effects remain open.
 
 - [ ] Complete semantic modelling for Chapters 1–14, including all numbered clauses and unnumbered operative text, mapping reusable actors, institutions, norms, rights, duties, powers, competences, procedures and remedies to the core ontology.
 - [ ] Ensure each clause represents actors, powers/duties/rights, conditions, thresholds, exceptions, qualifications, dependencies and temporal operation where applicable, using the canonical ontology vocabulary.
