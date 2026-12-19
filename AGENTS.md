@@ -1,0 +1,70 @@
+# Repository operating instructions
+
+## Mission
+
+Complete a traceable, clause-level formalisation of the Constitution of the Republic of South Africa, 1996, and recheck the model against the law in force. The golden path is completion of the formalisation and its source-to-model audit. Do not let speculative legal research or repeated fact-checking of already settled material displace that deliverable.
+
+## Source and legal-method rules
+
+1. Preserve the supplied historical source corpus. Never silently rewrite a pinned source transcription to make it resemble current law.
+2. Distinguish, in every material record:
+   - source text and provenance;
+   - enacted amendment text and commencement;
+   - current-law wording;
+   - judicial interpretation and its precedential status;
+   - formal model and proof;
+   - factual premises and case-specific application.
+3. Prefer primary legal sources: Government Gazette instruments, enacted Acts, official proclamations, official court judgments and authoritative parliamentary records. Secondary commentary may guide discovery but must not silently become the legal premise.
+4. Treat a Bill as a proposal, not operative law. Record enactment, assent, publication, commencement, savings and transitional provisions separately.
+5. Do not resolve conflicting official sources by silently choosing one. Record the conflict, its practical consequence, the provisional modelling treatment and the review required.
+6. Keep majority holdings, concurrences and minority judgments distinct. Record court, case citation, paragraph pinpoints, proposition and precedential status.
+7. A Lean declaration, type, index entry or successful build is not semantic coverage. A clause is complete only when its operative rule, actors, conditions, exceptions, cross-references and temporal scope are represented and reviewed.
+8. Never claim that Lean proves the correctness of a legal interpretation or the truth of factual premises. It checks derivations within the declared model and assumptions.
+
+## Golden-path workflow
+
+Work through the milestones in `MILESTONES.md` in order, while allowing independent tasks to proceed where dependencies permit.
+
+For each provision or clause:
+
+1. Identify the exact source span and source version.
+2. Reconcile the span with every relevant amendment and commencement instrument.
+3. Identify relevant binding and persuasive authorities; extract bounded propositions with paragraph pinpoints.
+4. Express the rule, actors, conditions, exceptions, dependencies and temporal scope explicitly.
+5. Implement or refine the Lean model and add positive and negative proofs where meaningful.
+6. Update the canonical coverage register, chapter audit, review log, source/authority registers and dependency documentation.
+7. Run the relevant targeted checks and the full Lean/repository integrity build at sensible milestones.
+8. Record what is complete, partial, unassessed, disputed or externally blocked. Never promote status merely because code compiles.
+
+## Work management and SOP
+
+- `MILESTONES.md` is the canonical ordered project plan and progress dashboard. Keep it current in every substantive work session.
+- GitHub Issues are the actionable work queue. Every issue must identify its milestone, scope, dependencies, acceptance criteria and relevant records.
+- Keep tasks cohesive and bounded; avoid one issue per trivial edit or theorem.
+- Update progress records when work is completed, materially changed or blocked. Include commit/CI references where available.
+- Do not create unsolicited branches or pull requests. Work on `master` unless the user expressly authorises a named workstream branch.
+- Do not merge or promote speculative work. Significant, tested milestones are committed directly to the authorised branch, consistent with repository permissions.
+- Do not repeatedly re-audit settled material without a concrete trigger (new source, amendment, judgment, defect, failed check or identified gap).
+- Do not expand a task into unrelated website redesign or broad legal commentary. Website changes are in scope only where needed to accurately expose formalisation status, provenance or limitations.
+
+## Status vocabulary
+
+Use these labels consistently:
+
+- **UNASSESSED** — no substantive assessment recorded.
+- **SOURCE-MAPPED** — source span and provenance are identified.
+- **PARTIAL** — some structure or semantics are represented, but one or more material elements remain outstanding.
+- **MODELLED** — an explicit model exists; this does not imply complete doctrinal validation.
+- **PROVED** — specified propositions are kernel-checked under declared assumptions.
+- **REVIEWED** — source, law, model and limitations have received documented review.
+- **CURRENT-LAW-RECONCILED** — current wording and commencement are reconciled against the relevant primary instruments.
+- **COMPLETE** — all milestone acceptance criteria are met and evidence is recorded.
+- **DISPUTED / BLOCKED** — unresolved source/legal conflict or external dependency is explicitly recorded.
+
+These are not interchangeable. In particular, MODELLED, PROVED and REVIEWED do not alone mean COMPLETE.
+
+## Definition of done
+
+The project is not complete until all constitutional sections, subsections, paragraphs, schedules, annexures, unnumbered operative text and relevant transitional provisions are accounted for; current-law wording is reconciled; material authorities and interpretive dependencies are recorded; semantic models and proof obligations are reviewed; and all known gaps, assumptions and limitations are visible.
+
+The final audit must be reproducible from the repository records and build scripts. No claim of exhaustive completion may exceed the evidence in those records.
