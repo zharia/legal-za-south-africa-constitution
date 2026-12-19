@@ -1,5 +1,7 @@
 # Formalisation progress and outstanding work
 
+> **Governing objective (reaffirmed 19 December 2026):** faithfully formalise the Constitution's complete enacted text and its express structure in Lean 4. The constitutional text is canonical. Formalisation precedes interpretation; no new doctrine, policy theory, factual compliance assessment or inferred constitutional obligation is to be introduced as though it were part of the text. External authority is supplementary, bounded and separately sourced. Uncertainty is recorded rather than resolved by conjecture.
+
 **Project:** South African Constitution, Lean 4 formalisation  
 **Working branch:** `master`  
 **Tracker owner:** implementation workstream  
@@ -547,3 +549,10 @@ Until then, the project must be described as a substantial, compiling formal mod
 - Verification close-out: the first Lean CI attempts exposed two existing/new guard mismatches, not Lean compilation defects. The Constitutional Court guard required explicit separate s 12(2)(a) and s 12(2)(b) tokens rather than a compressed range; the H register entry was made explicit. The new health-consent guard was aligned with the actual register wording for the s 7(1)–(3) range, the *Broude* non-decision, and the *Castell* scope field. These corrections are committed.
 - Final verification on `dd1db9d8ee9541cf553230d75da98f31c3314e0b`: Lean CI run 1921 completed successfully. All 37 Lean build jobs compiled; the full repository guard sequence passed, including the new eight-source health-consent register guard, the 19-record Constitutional Court register, ontology validation (70 artifact mappings), chapter and schedule audits, coverage generation checks and theorem-dependency checks. The workflow summary confirms 108 section 7(2) cells remain unassessed.
 - Deployment workflow run 2122 also completed successfully for the same commit. This establishes deployment workflow success, not an independent live-site content audit.
+
+
+## Scope correction and return to the golden path — 19 December 2026
+
+The recent medical-consent/National Health Act research is supplementary reference material only. It does not advance the primary constitutional formalisation milestone and must not become the project's organising workstream. No new constitutional test, section 7(2) duty, s 12(2)(c) interpretation or compliance conclusion is to be inferred from that research. Retain the material as a clearly separated external-authority record; do not expand it absent a concrete need arising from a constitutional text-to-model gap.
+
+The next work is to resume the ordered M1/M3 source-to-model queue: take the next open constitutional clause from the canonical chapter audit and remediation queue, compare its exact source span with the existing Lean representation, formalise only its express text and necessary structural dependencies, synchronise the chapter audit/remediation queue/review record, and run the relevant validators and Lean CI. Current-law reconciliation is a separate M2 task and must be based on enacted amendment and commencement instruments, not speculative interpretation.
