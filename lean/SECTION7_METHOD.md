@@ -119,6 +119,25 @@ source spans. The affected clauses remain PARTIAL and
 `HISTORICAL_SOURCE_ONLY`; enactment, amendment/commencement, current-law,
 authority and factual assessments remain open.
 
+### Section 29: basic and further education
+
+In *Governing Body of the Juma Musjid Primary School v Essay NO* [2011]
+ZACC 13 para 37, the Constitutional Court distinguishes the immediately
+realisable right to basic education in section 29(1)(a) from the right to
+further education in section 29(1)(b), which the State must make progressively
+available and accessible through reasonable measures. Section 29(1)(a) has no
+internal progressive-realisation or available-resources limitation, although
+it remains subject to a limitation that satisfies section 36. The model in
+`EducationGuarantee.realisationMode` records these distinct modes and does
+not import section 29(1)(b)'s resource/progressive-realisation qualification
+into basic education.
+
+This is a bounded proposition model. It does not set a complete service
+standard, decide actual compliance or exhaust the horizontal-application
+questions. *AB v Pridwin Preparatory School* [2020] ZACC 12 paras 85–89 is
+relevant subsequent treatment of private educational providers and remains
+separately open for detailed integration.
+
 ## Right-specific doctrinal starting points
 
 `SECTION7_DUTY_FRAMEWORK.tsv` supplies a separate, 108-row doctrinal starting point for every right/duty pair. Each row records the general meaning of the relevant duty, a right-specific inquiry, and the principal constitutional/judicial authorities identified for that right. Socio-economic rights receive their own Grootboom/Treatment Action Campaign/Mazibuko references; property and access-to-courts rows carry narrower authority qualifications.
@@ -185,8 +204,8 @@ does not infer that each of the four duties applies to every right.
 ## Binding authorities to integrate
 
 The authority inventory is recorded in `CASE_LAW_REGISTER.tsv` and
-validated by `scripts/check-case-law-register.py`. Its twelve current entries
-are classified as eleven `TARGETED_PROPOSITION_MODELLED` and one
+validated by `scripts/check-case-law-register.py`. Its thirteen current entries
+are classified as twelve `TARGETED_PROPOSITION_MODELLED` and one
 `INTERPRETIVE_LINEAGE_MODELLED`. These are bounded proposition models, not
 complete integrations of the judgments, exhaustive later-treatment reviews
 or findings about present facts.
@@ -209,6 +228,7 @@ or findings about present facts.
 - `Glenister v President of the Republic of South Africa and Others` [2011]
   ZACC 6, paras 190–192 (positive section 7(2) duties and international law).
   <https://collections.concourt.org.za/items/c51a41d7-60fe-41df-9395-35d7be5b5cef/full>
+- `Governing Body of the Juma Musjid Primary School and Others v Essay N.O. and Others` [2011] ZACC 13, para 37 (immediate realisation of basic education distinguished from progressive availability/accessibility of further education). <https://www.saflii.org/za/cases/ZACC/2011/13.pdf>
 
 This is an initial doctrinal index, not an exhaustive case-law corpus or a
 substitute for reading the full judgments and later treatment. Each
