@@ -194,3 +194,6 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - [x] Section 44(2): formalise the permissive Schedule 5 intervention power, section 76(1) route, necessity condition and five enumerated grounds, including both elements of the fifth ground. Lean CI run 1996 and deployment run 2198 passed; clause remains PARTIAL pending broader review/current-law reconciliation.
 
 - [x] Section 44(3): formalise the Schedule 4 incidental-legislation classification, preserving the alternative reasonable-necessity/incidence bases and the effective-exercise relationship. Lean CI run 2004 and deployment run 2206 passed; clause remains PARTIAL pending interpretive and current-law review.
+
+
+- [ ] Section 44(4): formalise Parliament's constitutional constraints in the context of exercising legislative authority, keeping “bound only by”, “in accordance with” and “within the limits of” distinct. Preserve PARTIAL / HISTORICAL_SOURCE_ONLY status pending current-law and independent legal review.
