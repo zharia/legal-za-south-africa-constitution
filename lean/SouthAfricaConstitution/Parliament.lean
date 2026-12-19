@@ -1481,13 +1481,18 @@ structure Section52RemovalOfPresidingOfficer where
 
 def Section52RemovalOfPresidingOfficer.valid
     (r : Section52RemovalOfPresidingOfficer) : Prop :=
-  r.resolutionAdopted →
-    r.membersPresent * 2 > r.totalAssemblyMembers
+  r.mayRemoveByResolution ∧
+    (r.resolutionAdopted →
+      r.membersPresent * 2 > r.totalAssemblyMembers)
+
+theorem section52_4_removal_is_permitted_by_resolution
+    (r : Section52RemovalOfPresidingOfficer) (h : r.valid) :
+    r.mayRemoveByResolution := h.1
 
 theorem section52_4_removal_requires_majority_presence
     (r : Section52RemovalOfPresidingOfficer) (h : r.valid)
     (hr : r.resolutionAdopted) :
-    r.membersPresent * 2 > r.totalAssemblyMembers := h hr
+    r.membersPresent * 2 > r.totalAssemblyMembers := h.2 hr
 
 /-- Section 52(5): additional presiding officers may be elected under the
 Assembly's rules, from among members, to assist both principal officers. -/
@@ -1570,6 +1575,7 @@ structure Section53PresidingMemberVote where
   questionRequiresAtLeastTwoThirdsSupport : Prop
   supportingVotes : Nat
   totalAssemblyMembers : Nat
+  deliberativeVoteCast : Prop
   noDeliberativeVoteOutsideTwoThirdsException : Prop
 
 def Section53PresidingMemberVote.valid
@@ -1579,6 +1585,7 @@ def Section53PresidingMemberVote.valid
   (v.mayCastDeliberativeVote →
     v.isPresidingMember ∧ v.questionRequiresAtLeastTwoThirdsSupport ∧
       v.supportingVotes * 3 ≥ v.totalAssemblyMembers * 2) ∧
+  (v.deliberativeVoteCast → v.mayCastDeliberativeVote) ∧
   v.noDeliberativeVoteOutsideTwoThirdsException
 
 theorem section53_2_presiding_member_deciding_vote_on_tie

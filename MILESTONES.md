@@ -210,3 +210,5 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - [ ] Section 51: clause-specific treatment of first sitting, extraordinary sittings and alternative venues, preserving the 14-day deadline, permissive presidential power, alternative grounds and Assembly rules condition.
 - [ ] Section 52: clause-specific treatment of Speaker and Deputy Speaker election, presiding authority, Schedule 3 Part A, removal quorum and additional presiding officers.
 - [ ] Section 53: clause-specific treatment of voting quorums, majority of votes cast, tie-breaking vote and the two-thirds deliberative-vote exception.
+
+- [ ] Sections 51–53: clause-specific treatment of National Assembly sittings, presiding officers and voting decisions. Preserve the pinned English corpus unchanged; record its duplicated section-heading number as a source discrepancy in `lean/SOURCE_BASELINE.md`.

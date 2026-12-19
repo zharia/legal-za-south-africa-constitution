@@ -838,3 +838,10 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - Corrected an editorial heading error in the English source corpus: the Speaker and Deputy Speaker provision is section 52, not section 53. The following Decisions provision remains section 53. The indexed clause inventory already reflected the correct numbering.
 - The older AssemblySittings, AssemblyPresidingOfficers, AssemblyVote and AssemblyPresidingVote structures remain as legacy aggregate models; clause-specific structures now supply the operative mapping for these provisions.
 - Legal status remains PARTIAL / HISTORICAL_SOURCE_ONLY. Schedule 3 detail, current-law reconciliation, factual date calculations and application remain external. Verification pending.
+
+
+### Pinned-source heading treatment for section 52
+
+- The supplied English corpus labels the Speaker and Deputy Speaker heading as section 53, duplicating the following Decisions heading. The constitutional clause inventory correctly assigns the Speaker provision to section 52 and Decisions to section 53.
+- Preserved `en/04.md` unchanged. The source-baseline guard pins the supplied corpus and its blob IDs; an editorial heading correction must not silently rewrite that canonical historical input.
+- The discrepancy is recorded in `lean/SOURCE_BASELINE.md`; clause audit and Lean models use the constitutional numbering. The source-baseline validation failure from the attempted heading edit is thereby resolved without refreshing or weakening the pinned baseline.
