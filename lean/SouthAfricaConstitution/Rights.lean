@@ -505,6 +505,8 @@ theorem section36_has_five_enumerated_factors :
 
 /-! ## Section 7(3): recognised limitation routes -/
 
+/- Ontology: ZA-CONST:Right; ZA-CONST:LegalNorm; ZA-CONST:FormalModel; ZA-CONST:Proof. -/
+
 /-- Section 7(3) recognises limitations contained in or referred to in
 section 36, and limitations contained elsewhere in the Bill of Rights.
 The second constructor identifies a different Chapter 2 provision; it does
