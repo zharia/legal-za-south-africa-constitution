@@ -835,7 +835,7 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - Section 51 is now represented clause by clause: first-sitting timing and Chief Justice authority; later sittings and recess allocation; the President's permissive extraordinary-sitting power; and the three alternative grounds plus Assembly-rules condition for sittings away from Parliament's seat.
 - Section 52 is now represented clause by clause: mandatory election triggers and membership qualification; the separate presiding authorities for the two elections; Schedule 3 Part A; removal by resolution with a majority-of-all-members presence threshold; and permissive election of additional presiding officers under Assembly rules.
 - Section 53 is now represented clause by clause: Bill-vote quorum, other-question quorum, majority of votes cast, the presiding member's mandatory tie-breaking vote, and the limited deliberative-vote exception requiring at least two-thirds support of all Assembly members.
-- Corrected an editorial heading error in the English source corpus: the Speaker and Deputy Speaker provision is section 52, not section 53. The following Decisions provision remains section 53. The indexed clause inventory already reflected the correct numbering.
+- Identified the duplicated section-heading number in the supplied English source corpus: the Speaker and Deputy Speaker provision is constitutionally section 52, while the following Decisions provision is section 53. Preserved the pinned source corpus unchanged and retained the correct constitutional numbering in the audit and Lean models; the discrepancy is documented in `lean/SOURCE_BASELINE.md`.
 - The older AssemblySittings, AssemblyPresidingOfficers, AssemblyVote and AssemblyPresidingVote structures remain as legacy aggregate models; clause-specific structures now supply the operative mapping for these provisions.
 - Legal status remains PARTIAL / HISTORICAL_SOURCE_ONLY. Schedule 3 detail, current-law reconciliation, factual date calculations and application remain external. Verification pending.
 
@@ -845,3 +845,14 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - The supplied English corpus labels the Speaker and Deputy Speaker heading as section 53, duplicating the following Decisions heading. The constitutional clause inventory correctly assigns the Speaker provision to section 52 and Decisions to section 53.
 - Preserved `en/04.md` unchanged. The source-baseline guard pins the supplied corpus and its blob IDs; an editorial heading correction must not silently rewrite that canonical historical input.
 - The discrepancy is recorded in `lean/SOURCE_BASELINE.md`; clause audit and Lean models use the constitutional numbering. The source-baseline validation failure from the attempted heading edit is thereby resolved without refreshing or weakening the pinned baseline.
+
+
+## Sections 51–53 verification completed — 19 December 2026
+
+- Lean CI **2037** passed for final audit/queue commit `2a4bbb9f5a1dea3f9989f797ced9a2ecb8f7de90`.
+- Deployment **2239** succeeded for the same commit.
+- All 37 Lean build jobs succeeded. The source baseline check verified all 33 pinned English Markdown files and exact manifest coverage.
+- Chapter 4 audit and remediation-queue validators passed, including the declaration-trace checks for sections 51–53.
+- Earlier validation runs exposed two integration issues: an attempted edit to the pinned English source corpus (reverted, preserving its blob baseline), and a non-declaration phrase in the section 53(1) audit trace (replaced with the exact Lean declarations). No source-manifest refresh was performed.
+- The section 52 heading discrepancy remains documented rather than silently edited in the source corpus.
+- Sections 51–53 remain PARTIAL / HISTORICAL_SOURCE_ONLY. Technical compilation and repository validation do not establish current-law status or factual compliance.
