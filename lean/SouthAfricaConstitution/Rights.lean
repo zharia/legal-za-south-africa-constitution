@@ -194,7 +194,7 @@ constitutional source: ss 9(4), 24(1)(b), 25(5), 25(9), 26(2),
 27(2), 29(1)(b), 32(2) and 33(3). -/
 def expressRightImplementationDuties : List ExpressRightImplementationDuty :=
   [ ⟨.equality, "9(4)", .nationalLegislationMustBeEnacted⟩
-  , ⟨.environment, "24(1)(b)", .reasonableLegislativeAndOtherMeasures⟩
+  , ⟨.environment, "24(b)", .reasonableLegislativeAndOtherMeasures⟩
   , ⟨.property, "25(5)", .reasonableLegislativeAndOtherMeasuresWithinAvailableResources⟩
   , ⟨.property, "25(9)", .parliamentMustEnactLegislation⟩
   , ⟨.housing, "26(2)", .reasonableLegislativeAndOtherMeasuresWithinAvailableResources⟩
@@ -214,8 +214,8 @@ theorem section9_four_requires_anti_discrimination_legislation :
     ⟨.equality, "9(4)", .nationalLegislationMustBeEnacted⟩ ∈
       expressRightImplementationDuties := by decide
 
-theorem section24_one_b_requires_environmental_measures :
-    ⟨.environment, "24(1)(b)", .reasonableLegislativeAndOtherMeasures⟩ ∈
+theorem section24_b_requires_environmental_measures :
+    ⟨.environment, "24(b)", .reasonableLegislativeAndOtherMeasures⟩ ∈
       expressRightImplementationDuties := by decide
 
 theorem section25_five_requires_land_access_measures :
