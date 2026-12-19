@@ -2907,7 +2907,7 @@ theorem section70_2_rules_provide_for_committees_provinces_and_minority_parties
     r.rulesProvideForCommitteeEstablishmentCompositionPowersFunctionsProceduresAndDuration ∧
     r.rulesProvideForParticipationOfAllProvincesConsistentWithDemocracy ∧
     r.rulesProvideForMinorityPartyParticipationOnSection75Matters :=
-  ⟨h.2.2.2.2.2, h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
+  ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
 
 /-- Section 71: speech and proceeding-related immunity extend to delegates
 and the persons identified in sections 66 and 67. Additional privileges
