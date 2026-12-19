@@ -456,6 +456,27 @@ theorem section126_assignment_takes_effect_on_premier_proclamation
     (a : ProvincialFunctionAssignment) (h : a.valid) :
     a.proclaimedByPremier := h.2.2.2
 
+/-- Section 127: Premier's Head-of-Province functions. -/
+inductive PremierFunction where
+  | assentAndSignProvincialBills
+  | referBillToLegislatureForReconsideration
+  | referBillToConstitutionalCourt
+  | summonExtraordinaryLegislatureSitting
+  | appointCommissionOfInquiry
+  | callReferendumUnderNationalLegislation
+  deriving DecidableEq, Repr
+
+def premierEnumeratedFunctions : List PremierFunction :=
+  [ .assentAndSignProvincialBills,
+    .referBillToLegislatureForReconsideration,
+    .referBillToConstitutionalCourt,
+    .summonExtraordinaryLegislatureSitting,
+    .appointCommissionOfInquiry,
+    .callReferendumUnderNationalLegislation ]
+
+theorem premier_has_six_enumerated_function_classes :
+    premierEnumeratedFunctions.length = 6 := by rfl
+
 /-- Section 127: each enumerated Premier function is represented in the
 closed list; this is a textual catalogue, not an exhaustive account of
 all powers conferred elsewhere by the Constitution or legislation. -/
@@ -483,26 +504,6 @@ theorem section127_referendum_power_is_enumerated :
     PremierFunction.callReferendumUnderNationalLegislation ∈ premierEnumeratedFunctions := by
   simp [premierEnumeratedFunctions]
 
-/-- Section 127: Premier's Head-of-Province functions. -/
-inductive PremierFunction where
-  | assentAndSignProvincialBills
-  | referBillToLegislatureForReconsideration
-  | referBillToConstitutionalCourt
-  | summonExtraordinaryLegislatureSitting
-  | appointCommissionOfInquiry
-  | callReferendumUnderNationalLegislation
-  deriving DecidableEq, Repr
-
-def premierEnumeratedFunctions : List PremierFunction :=
-  [ .assentAndSignProvincialBills,
-    .referBillToLegislatureForReconsideration,
-    .referBillToConstitutionalCourt,
-    .summonExtraordinaryLegislatureSitting,
-    .appointCommissionOfInquiry,
-    .callReferendumUnderNationalLegislation ]
-
-theorem premier_has_six_enumerated_function_classes :
-    premierEnumeratedFunctions.length = 6 := by rfl
 
 /-- Section 130(3)–(4): removal requires two-thirds support and a specified
 ground; removal for serious violation or misconduct carries the additional
