@@ -230,9 +230,13 @@ structure FlagGeometry where
 
 def FlagGeometry.valid (g : FlagGeometry) : Prop :=
   g.flagIsRectangular ∧
+  g.lengthDenominator > 0 ∧
   g.lengthNumerator * 2 = g.lengthDenominator * 3 ∧
+  g.greenYBandWidthDenominator > 0 ∧
   g.greenYBandWidthNumerator * 5 = g.greenYBandWidthDenominator ∧
+  g.edgingWidthDenominator > 0 ∧
   g.edgingWidthNumerator * 15 = g.edgingWidthDenominator ∧
+  g.upperAndLowerBandHeightDenominator > 0 ∧
   g.upperAndLowerBandHeightNumerator * 3 =
     g.upperAndLowerBandHeightDenominator ∧
   g.yBandCentreLinesStartAtHoistAdjacentCorners ∧
@@ -249,56 +253,79 @@ theorem schedule1_flag_valid_requires_rectangularity
 
 theorem schedule1_flag_valid_requires_hoist_corner_y_start
     (g : FlagGeometry) (h : g.valid) :
-    g.yBandCentreLinesStartAtHoistAdjacentCorners :=
-  h.2.2.2.2.2.1
+    g.yBandCentreLinesStartAtHoistAdjacentCorners := by
+  rcases h with ⟨hRect, hLengthDen, hLength, hYWidthDen, hYWidth,
+    hEdgeDen, hEdge, hBandDen, hBandHeight, hStart, hConverge,
+    hContinue, hBlack, hGreen, hRed, hBlue, hWhite, hGold⟩
+  exact hStart
+
+theorem schedule1_flag_valid_requires_positive_ratio_denominators
+    (g : FlagGeometry) (h : g.valid) :
+    g.lengthDenominator > 0 ∧
+    g.greenYBandWidthDenominator > 0 ∧
+    g.edgingWidthDenominator > 0 ∧
+    g.upperAndLowerBandHeightDenominator > 0 := by
+  rcases h with ⟨hRect, hLengthDen, hLength, hYWidthDen, hYWidth,
+    hEdgeDen, hEdge, hBandDen, hBandHeight, hStart, hConverge,
+    hContinue, hBlack, hGreen, hRed, hBlue, hWhite, hGold⟩
+  exact ⟨hLengthDen, hYWidthDen, hEdgeDen, hBandDen⟩
 
 /-- Schedule 1 item 1: the flag is rectangular and its length/width ratio is 3:2. -/
 theorem schedule1_item1_rectangularity_and_proportion
     (g : FlagGeometry) (h : g.valid) :
     g.flagIsRectangular ∧
+      g.lengthDenominator > 0 ∧
       g.lengthNumerator * 2 = g.lengthDenominator * 3 := by
-  rcases h with ⟨hRect, hLength, hYWidth, hEdge, hBandHeight,
-    hStart, hConverge, hContinue, hBlack, hGreen, hRed, hBlue, hWhite, hGold⟩
-  exact ⟨hRect, hLength⟩
+  rcases h with ⟨hRect, hLengthDen, hLength, hYWidthDen, hYWidth,
+    hEdgeDen, hEdge, hBandDen, hBandHeight, hStart, hConverge,
+    hContinue, hBlack, hGreen, hRed, hBlue, hWhite, hGold⟩
+  exact ⟨hRect, hLengthDen, hLength⟩
 
-/-- Schedule 1 item 3: the Y-band has the stated width and centre-line path. -/
+/-- Schedule 1 item 3: the Y-band has the stated width, colour and centre-line path. -/
 theorem schedule1_item3_y_band_geometry
     (g : FlagGeometry) (h : g.valid) :
+    g.greenYBandWidthDenominator > 0 ∧
     g.greenYBandWidthNumerator * 5 = g.greenYBandWidthDenominator ∧
     g.yBandCentreLinesStartAtHoistAdjacentCorners ∧
     g.yBandCentreLinesConvergeAtFlagCentre ∧
     g.yBandContinuesToMiddleOfFreeEdge ∧ g.greenYBandIsGreen := by
-  rcases h with ⟨hRect, hLength, hYWidth, hEdge, hBandHeight,
-    hStart, hConverge, hContinue, hBlack, hGreen, hRed, hBlue, hWhite, hGold⟩
-  exact ⟨hYWidth, hStart, hConverge, hContinue, hGreen⟩
+  rcases h with ⟨hRect, hLengthDen, hLength, hYWidthDen, hYWidth,
+    hEdgeDen, hEdge, hBandDen, hBandHeight, hStart, hConverge,
+    hContinue, hBlack, hGreen, hRed, hBlue, hWhite, hGold⟩
+  exact ⟨hYWidthDen, hYWidth, hStart, hConverge, hContinue, hGreen⟩
 
 /-- Schedule 1 item 4: white and gold edging and the exact edging ratio. -/
 theorem schedule1_item4_edging_specification
     (g : FlagGeometry) (h : g.valid) :
+    g.edgingWidthDenominator > 0 ∧
     g.edgingWidthNumerator * 15 = g.edgingWidthDenominator ∧
     g.whiteEdgingAboveAndBelowGreen ∧
     g.goldEdgingTowardsFlagPost := by
-  rcases h with ⟨hRect, hLength, hYWidth, hEdge, hBandHeight,
-    hStart, hConverge, hContinue, hBlack, hGreen, hRed, hBlue, hWhite, hGold⟩
-  exact ⟨hEdge, hWhite, hGold⟩
+  rcases h with ⟨hRect, hLengthDen, hLength, hYWidthDen, hYWidth,
+    hEdgeDen, hEdge, hBandDen, hBandHeight, hStart, hConverge,
+    hContinue, hBlack, hGreen, hRed, hBlue, hWhite, hGold⟩
+  exact ⟨hEdgeDen, hEdge, hWhite, hGold⟩
 
 /-- Schedule 1 item 5: the hoist-side triangle is black. -/
 theorem schedule1_item5_black_hoist_triangle
     (g : FlagGeometry) (h : g.valid) :
     g.blackTriangleAtFlagPost := by
-  rcases h with ⟨hRect, hLength, hYWidth, hEdge, hBandHeight,
-    hStart, hConverge, hContinue, hBlack, hGreen, hRed, hBlue, hWhite, hGold⟩
+  rcases h with ⟨hRect, hLengthDen, hLength, hYWidthDen, hYWidth,
+    hEdgeDen, hEdge, hBandDen, hBandHeight, hStart, hConverge,
+    hContinue, hBlack, hGreen, hRed, hBlue, hWhite, hGold⟩
   exact hBlack
 
 /-- Schedule 1 item 6: the upper/lower bands have the stated colours and height. -/
 theorem schedule1_item6_horizontal_band_specification
     (g : FlagGeometry) (h : g.valid) :
+    g.upperAndLowerBandHeightDenominator > 0 ∧
     g.upperAndLowerBandHeightNumerator * 3 =
       g.upperAndLowerBandHeightDenominator ∧
     g.upperBandChilliRed ∧ g.lowerBandBlue := by
-  rcases h with ⟨hRect, hLength, hYWidth, hEdge, hBandHeight,
-    hStart, hConverge, hContinue, hBlack, hGreen, hRed, hBlue, hWhite, hGold⟩
-  exact ⟨hBandHeight, hRed, hBlue⟩
+  rcases h with ⟨hRect, hLengthDen, hLength, hYWidthDen, hYWidth,
+    hEdgeDen, hEdge, hBandDen, hBandHeight, hStart, hConverge,
+    hContinue, hBlack, hGreen, hRed, hBlue, hWhite, hGold⟩
+  exact ⟨hBandDen, hBandHeight, hRed, hBlue⟩
 
 /-! ## Schedule 2: Oaths and solemn affirmations -/
 
