@@ -196,4 +196,6 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - [x] Section 44(3): formalise the Schedule 4 incidental-legislation classification, preserving the alternative reasonable-necessity/incidence bases and the effective-exercise relationship. Lean CI run 2004 and deployment run 2206 passed; clause remains PARTIAL pending interpretive and current-law review.
 
 
-- [ ] Section 44(4): formalise Parliament's constitutional constraints in the context of exercising legislative authority, keeping “bound only by”, “in accordance with” and “within the limits of” distinct. Preserve PARTIAL / HISTORICAL_SOURCE_ONLY status pending current-law and independent legal review.
+- [x] Section 44(4): formalise Parliament's constitutional constraints in the context of exercising legislative authority, keeping “bound only by”, “in accordance with” and “within the limits of” distinct. Lean CI run 2007 passed for implementation; after correcting remediation-queue column alignment, run 2012 passed and deployment 2214 succeeded. Clause remains PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law and independent legal review.
+
+- [ ] Section 45(1): formalise the mandatory establishment of the joint rules committee by both Houses, its joint-business rule-making remit and the inclusive scope of paragraphs (a)–(d). Preserve the subordinate clauses as separate work items and retain PARTIAL / HISTORICAL_SOURCE_ONLY status pending further modelling and review.
