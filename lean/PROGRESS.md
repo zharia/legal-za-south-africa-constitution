@@ -664,3 +664,14 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - Lean CI run **1980** passed for commit `24f995d297cebd0eec0d341707f38f2ffce24adf`; deployment run **2182** succeeded.
 - The clause-specific allocation model, six projection theorems, audit mappings and remediation queue passed the repository's verification workflow.
 - The milestone is now checked as technically verified. Its legal assessment remains PARTIAL / HISTORICAL_SOURCE_ONLY pending detailed treatment of sections 44, 104 and 156, current-law reconciliation and independent legal review.
+
+
+## Section 44(1) formalisation increment — 19 December 2026
+
+- Confirmed section 43(1) documentation verification: Lean CI **1980** and deployment **2182** passed for commit `24f995d297cebd0eec0d341707f38f2ffce24adf`.
+- Checked the canonical section 44(1) wording in `en/04.md`, lines 27–35.
+- Added `NationalAssemblySection44Powers` for the National Assembly's three powers: constitutional amendment; legislation subject to the Schedule 5/subsection (2) qualification; and assignment of legislative powers to a legislative body in another sphere, excluding the constitutional amendment power.
+- Added `NCOPSection44Powers` for the three distinct NCOP powers: participation in constitutional amendment under section 74; passage of Schedule 4 and other constitutionally required section 76 legislation under section 76; and consideration under section 75 of other legislation passed by the National Assembly.
+- Added six projection theorems and updated all nine section 44(1) parent/subclause audit and remediation rows.
+- Kept the earlier aggregate `NationalLegislativeCompetence` declaration intact as a legacy section-level model; it is not treated as a substitute for the new clause-specific mappings.
+- Section 44(1) remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not interpret the Schedules or procedures in sections 74–76, adjudicate concrete competence, or claim current-law reconciliation. Lean verification is pending.
