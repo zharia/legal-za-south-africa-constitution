@@ -495,6 +495,50 @@ theorem section42_6_alternative_seat_route_requires_act_and_both_cross_reference
       s.determiningActCompliesWithSection76_5 :=
   ⟨hRoute.2.1, hRoute.2.2⟩
 
+/-- Section 43(1): legislative authority is vested at the three named
+spheres in the institutions identified by the Constitution. The related
+sections are retained as express cross-references, not expanded here. -/
+structure LegislativeAuthorityAllocation where
+  nationalAuthorityVestedInParliament : Prop
+  provincialAuthorityVestedInProvincialLegislatures : Prop
+  localAuthorityVestedInMunicipalCouncils : Prop
+  nationalAuthorityAsSetOutInSection44 : Prop
+  provincialAuthorityAsSetOutInSection104 : Prop
+  localAuthorityAsSetOutInSection156 : Prop
+
+def LegislativeAuthorityAllocation.valid
+    (a : LegislativeAuthorityAllocation) : Prop :=
+  a.nationalAuthorityVestedInParliament ∧
+  a.nationalAuthorityAsSetOutInSection44 ∧
+  a.provincialAuthorityVestedInProvincialLegislatures ∧
+  a.provincialAuthorityAsSetOutInSection104 ∧
+  a.localAuthorityVestedInMunicipalCouncils ∧
+  a.localAuthorityAsSetOutInSection156
+
+theorem section43_1_national_authority_vested_in_parliament
+    (a : LegislativeAuthorityAllocation) (h : a.valid) :
+    a.nationalAuthorityVestedInParliament := h.1
+
+theorem section43_1_national_authority_cross_reference_section44
+    (a : LegislativeAuthorityAllocation) (h : a.valid) :
+    a.nationalAuthorityAsSetOutInSection44 := h.2.1
+
+theorem section43_1_provincial_authority_vested_in_legislatures
+    (a : LegislativeAuthorityAllocation) (h : a.valid) :
+    a.provincialAuthorityVestedInProvincialLegislatures := h.2.2.1
+
+theorem section43_1_provincial_authority_cross_reference_section104
+    (a : LegislativeAuthorityAllocation) (h : a.valid) :
+    a.provincialAuthorityAsSetOutInSection104 := h.2.2.2.1
+
+theorem section43_1_local_authority_vested_in_municipal_councils
+    (a : LegislativeAuthorityAllocation) (h : a.valid) :
+    a.localAuthorityVestedInMunicipalCouncils := h.2.2.2.2.1
+
+theorem section43_1_local_authority_cross_reference_section156
+    (a : LegislativeAuthorityAllocation) (h : a.valid) :
+    a.localAuthorityAsSetOutInSection156 := h.2.2.2.2.2
+
 /-- Section 45: joint rules and committee arrangements for the joint
 business of both Houses, including constitutional review. -/
 structure JointRulesAndCommittees where
