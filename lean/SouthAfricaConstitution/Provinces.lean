@@ -720,26 +720,83 @@ def OtherNationalProvincialConflict.valid
 /-! ## Provincial legislature procedure and safeguards (sections 106–124) -/
 
 
-/-- Section 103(3): transitional legislation may precede a provincial
-boundary amendment, but transfer of provincial functions, assets, rights,
-duties or liabilities must await the amendment taking effect. -/
+/-- Section 103(2): provincial geographical areas are the sum of the
+areas indicated on the maps identified by the Notice listed in Schedule 1A.
+The map corpus is a source dependency, not reconstructed geometry. -/
+structure ProvincialGeographicalArea where
+  areaComprisesSumOfSchedule1ANoticeMapAreas : Prop
+
+def ProvincialGeographicalArea.valid
+    (a : ProvincialGeographicalArea) : Prop :=
+  a.areaComprisesSumOfSchedule1ANoticeMapAreas
+
+/-- Section 103(3)(a): when a constitutional amendment re-determines a
+province's geographical area, an Act of Parliament may provide measures
+regulating the legal, practical and other consequences within a reasonable
+time. The permissive legislative power is not converted into a duty to
+enact such an Act. -/
 structure ProvincialBoundaryRedetermination where
-  constitutionalBoundaryAmendment : Prop
-  implementingActEnacted : Prop
+  geographicalAreaRedeterminedByConstitutionalAmendment : Prop
   actProvidesForConsequenceMeasures : Prop
+  measuresRegulateLegalConsequences : Prop
+  measuresRegulatePracticalConsequences : Prop
+  measuresRegulateOtherConsequences : Prop
   measuresRegulateConsequencesWithinReasonableTime : Prop
-  implementingActMayPrecedeAmendment : Prop
+  implementingActEnacted : Prop
+  implementingActImplemented : Prop
+  implementingActMayPrecedeAmendmentTakingEffect : Prop
   amendmentHasTakenEffect : Prop
-  transferOfProvincialFunctionsOrAssetsOrLiabilities : Prop
+  transferInTermsOfImplementingAct : Prop
+  transfersProvincialFunctions : Prop
+  transfersProvincialAssets : Prop
+  transfersProvincialRights : Prop
+  transfersProvincialObligations : Prop
+  transfersProvincialDuties : Prop
+  transfersProvincialLiabilities : Prop
+
+def ProvincialBoundaryRedetermination.hasTransfer
+    (r : ProvincialBoundaryRedetermination) : Prop :=
+  r.transfersProvincialFunctions ∨ r.transfersProvincialAssets ∨
+  r.transfersProvincialRights ∨ r.transfersProvincialObligations ∨
+  r.transfersProvincialDuties ∨ r.transfersProvincialLiabilities
 
 def ProvincialBoundaryRedetermination.valid
     (r : ProvincialBoundaryRedetermination) : Prop :=
-  (r.actProvidesForConsequenceMeasures →
-    r.measuresRegulateConsequencesWithinReasonableTime) ∧
-  (r.implementingActMayPrecedeAmendment →
-    r.implementingActEnacted) ∧
-  (r.transferOfProvincialFunctionsOrAssetsOrLiabilities →
+  (r.geographicalAreaRedeterminedByConstitutionalAmendment →
+    (r.actProvidesForConsequenceMeasures →
+      (r.measuresRegulateLegalConsequences ∧
+       r.measuresRegulatePracticalConsequences ∧
+       r.measuresRegulateOtherConsequences ∧
+       r.measuresRegulateConsequencesWithinReasonableTime))) ∧
+  (r.implementingActMayPrecedeAmendmentTakingEffect →
+    (r.implementingActEnacted ∧ r.implementingActImplemented)) ∧
+  (r.transferInTermsOfImplementingAct ∧ r.hasTransfer →
     r.amendmentHasTakenEffect)
+
+theorem section103_nine_constitutional_provinces :
+    provinces.length = 9 := by rfl
+
+theorem section103_geographical_area_uses_schedule1a_maps
+    (a : ProvincialGeographicalArea) (h : a.valid) :
+    a.areaComprisesSumOfSchedule1ANoticeMapAreas := h
+
+theorem section103_consequence_measures_preserve_all_express_categories
+    (r : ProvincialBoundaryRedetermination)
+    (h : r.valid)
+    (hRedetermined : r.geographicalAreaRedeterminedByConstitutionalAmendment)
+    (hAct : r.actProvidesForConsequenceMeasures) :
+    r.measuresRegulateLegalConsequences ∧
+    r.measuresRegulatePracticalConsequences ∧
+    r.measuresRegulateOtherConsequences ∧
+    r.measuresRegulateConsequencesWithinReasonableTime :=
+  (h.1 hRedetermined) hAct
+
+theorem section103_transfer_waits_for_amendment
+    (r : ProvincialBoundaryRedetermination)
+    (h : r.valid)
+    (hTransfer : r.transferInTermsOfImplementingAct ∧ r.hasTransfer) :
+    r.amendmentHasTakenEffect :=
+  h.2.2 hTransfer
 
 /-- Section 106: eligibility is derived from National Assembly voter
 qualification, subject to the enumerated incompatibilities and
