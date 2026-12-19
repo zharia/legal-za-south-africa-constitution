@@ -14,6 +14,10 @@ reconciliation is incomplete and is tracked explicitly.
 5. **Amendment-aware provenance.** Historical source wording and current law remain distinguishable.
 6. **Explicit incompleteness.** Unformalised provisions and unresolved questions remain visible.
 
+## Core ontology
+
+The repository-wide conceptual vocabulary is defined in [`../ontology/CORE_ONTOLOGY.md`](../ontology/CORE_ONTOLOGY.md), with stable identifiers in [`../ontology/TERMS.tsv`](../ontology/TERMS.tsv). The ontology is authoritative for shared domain meanings; Lean is the formal implementation layer. Existing declarations should be mapped to ontology concepts rather than duplicated. The mapping is descriptive and does not imply complete implementation.
+
 ## Architecture
 
 - `SouthAfricaConstitution.lean`: shared vocabulary, Preamble, founding values, sections 1–6 and language-policy structures.
