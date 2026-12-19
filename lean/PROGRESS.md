@@ -25,7 +25,7 @@ This file is the working progress ledger. It supersedes informal status summarie
 
 ## Latest increment — express right-specific implementation duties (19 December 2026)
 
-- Added a typed inventory of nine express mandatory implementation provisions: sections 9(4), 24(1)(b), 25(5), 25(9), 26(2), 27(2), 29(1)(b), 32(2) and 33(3). The model preserves the different textual forms: mandatory national legislation, parliamentary legislation, reasonable legislative and other measures, available-resource qualifications, and progressive availability/accessibility.
+- Added a typed inventory of nine express mandatory implementation provisions: sections 9(4), 24(b), 25(5), 25(9), 26(2), 27(2), 29(1)(b), 32(2) and 33(3). The model preserves the different textual forms: mandatory national legislation, parliamentary legislation, reasonable legislative and other measures, available-resource qualifications, and progressive availability/accessibility.
 - Added source-specific theorem anchors and proofs that the nine-entry inventory is duplicate-free. Sections 23(5) and 23(6), which say national legislation may be enacted, are represented separately as permissive powers and are not misclassified as mandatory duties.
 - Updated the section-level review log, all affected Chapter 2 audit rows and their remediation-queue counterparts, plus ontology mapping MAP-069. The exact target clauses now disclose their specific source-to-model links; all affected clauses remain PARTIAL and HISTORICAL_SOURCE_ONLY.
 - Corrected stale wording in SECTION7_METHOD.md: the case-law register currently has twelve entries (eleven targeted proposition models and one interpretive-lineage model), not entries all marked INITIAL_REFERENCE_ONLY.
