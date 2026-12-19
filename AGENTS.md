@@ -21,6 +21,16 @@ Complete a traceable, clause-level formalisation of the Constitution of the Repu
 7. A Lean declaration, type, index entry or successful build is not semantic coverage. A clause is complete only when its operative rule, actors, conditions, exceptions, cross-references and temporal scope are represented and reviewed.
 8. Never claim that Lean proves the correctness of a legal interpretation or the truth of factual premises. It checks derivations within the declared model and assumptions.
 
+## Core ontology rules
+
+- `ontology/CORE_ONTOLOGY.md` is the canonical conceptual vocabulary for the constitutional-law domain; `ontology/TERMS.tsv` is its compact machine-readable index.
+- Reference stable ontology IDs for reusable concepts across documentation, registers, website content and formal models. Do not create competing local definitions for an existing core concept.
+- Distinguish source artefacts, legal instruments, temporal legal status, legal norms, interpretation, authority, evidence, factual premises, assessments, formal models and proofs. These are separate layers, not interchangeable labels.
+- Treat the ontology as a conceptual model, not a source of law or an assertion that every concept is already implemented in Lean.
+- Map existing Lean declarations to ontology concepts before adding duplicate types. Preserve context-specific distinctions such as `Bearer`, `Rights.Holder` and `Rights.DutyBearer`; do not unify types merely for cosmetic consistency.
+- Add or materially change a core concept in the ontology first, with an immutable stable ID, definition, category, relationships and implementation mapping. Update the TSV index and all affected consumers in the same workstream.
+- Keep ontology versioning and change control current. Do not introduce OWL/RDF or a runtime dependency without a concrete interoperability requirement.
+
 ## Golden-path workflow
 
 Work through the milestones in `MILESTONES.md` in order, while allowing independent tasks to proceed where dependencies permit.
