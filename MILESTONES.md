@@ -1,6 +1,6 @@
 # Constitution formalisation and rechecking — milestone plan
 
-**Status date:** 19 December 2026  
+**Status date:** 20 December 2026  
 **Canonical plan:** this file  
 **Execution branch:** `master`  
 **Overall status:** IN PROGRESS — substantial infrastructure and chapter work exist, but complete semantic formalisation and current-law reconciliation are not yet established.
@@ -246,3 +246,6 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - [x] Section 105: added direct proofs for national prescription, provincial common-roll segment, minimum voting age, general proportional representation, 30–80 membership range and statutory membership formula. All six audit and queue rows now map to the corresponding theorem anchors in commits `a41bdc9`, `e6fe6ba` and `d7c2c27`. Lean build passed in CI [50544495680](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50544495680); the synchronised audit/queue and full validators passed in [50544518707](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50544518707). Coverage remains PARTIAL / HISTORICAL_SOURCE_ONLY.
 
 - [x] Sections 103–105 validation reconciliation: Section 103/104 build and validators passed in CI 50544439161; Section 105 build passed in 50544495680; synchronised Section 105 audit/queue and all repository validators passed in 50544518707; final documentation state passed in 50544531450. Historical-source-only status and legal review gates remain open.
+
+
+- [x] Section 106: formalised voter-qualification eligibility; both limbs and exceptions of the paid-state-service exclusion; incompatible legislative memberships; insolvency, court-declaration and criminal exclusions with all temporal/appeal qualifications; the limited candidacy exception and national-law conditions; all three membership-loss grounds including rules-dependent absence; and mandatory vacancy filling under national legislation. Added direct theorem anchors and synchronised all 14 clause-audit and remediation-queue rows. Lean CI [50545710032](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50545710032) passed all 37 build targets and repository guards. Remains PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
