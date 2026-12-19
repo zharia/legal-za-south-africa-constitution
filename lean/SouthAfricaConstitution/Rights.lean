@@ -518,10 +518,11 @@ inductive Section7LimitationRoute where
   deriving DecidableEq, Repr
 
 /-- A provision described as "elsewhere in the Bill" must be a Chapter 2
-provision other than section 36. -/
+provision other than section 36. Chapter 2 spans sections 7–39. -/
 def Section7LimitationRoute.valid : Section7LimitationRoute → Prop
   | .section36 => True
-  | .elsewhereInBillOfRights sectionNumber => 8 ≤ sectionNumber ∧ sectionNumber ≤ 35
+  | .elsewhereInBillOfRights sectionNumber =>
+      7 ≤ sectionNumber ∧ sectionNumber ≤ 39 ∧ sectionNumber ≠ 36
 
 /-- A reference records the right and source route for a limitation. It
 does not assert that the limitation is constitutionally justified or
@@ -545,7 +546,7 @@ theorem section7_3_reference_has_a_recognised_source
 theorem section7_3_other_route_identifies_another_bill_section
     (sectionNumber : Nat)
     (h : (Section7LimitationRoute.elsewhereInBillOfRights sectionNumber).valid) :
-    8 ≤ sectionNumber ∧ sectionNumber ≤ 35 :=
+    7 ≤ sectionNumber ∧ sectionNumber ≤ 39 ∧ sectionNumber ≠ 36 :=
   h
 
 theorem section7_3_section36_is_a_distinct_route :
