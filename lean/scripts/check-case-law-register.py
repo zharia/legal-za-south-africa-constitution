@@ -23,8 +23,8 @@ def main() -> None:
             raise SystemExit("Invalid case-law register header")
         rows = list(reader)
 
-    if len(rows) != 15:
-        raise SystemExit(f"Expected fifteen authority records, found {len(rows)}")
+    if len(rows) != 16:
+        raise SystemExit(f"Expected sixteen authority records, found {len(rows)}")
     citations = set()
     for line, row in enumerate(rows, start=2):
         if any(not row[field].strip() for field in EXPECTED):
@@ -104,9 +104,12 @@ def main() -> None:
     lineage = sum(row["integration_status"] == "INTERPRETIVE_LINEAGE_MODELLED" for row in rows)
     initial = sum(row["integration_status"] == "INITIAL_REFERENCE_ONLY" for row in rows)
     carmichele = by_citation.get("[2001] ZACC 22")
-    if carmichele is None or carmichele["integration_status"] != "INITIAL_REFERENCE_ONLY" or "s 11" not in carmichele["constitutional_provisions"] or "44" not in carmichele["pinpoint_paragraphs"] or "life / protect" not in carmichele["model_link"]:
+    if carmichele is None or carmichele["integration_status"] != "INITIAL_REFERENCE_ONLY" or "11" not in carmichele["constitutional_provisions"] or "44" not in carmichele["pinpoint_paragraphs"] or "life / protect" not in carmichele["model_link"]:
         raise SystemExit("Carmichele must remain a bounded initial authority pointer for the section 11 protect inquiry")
-    if (targeted, lineage, initial) != (13, 1, 1):
+    dawood = by_citation.get("[2000] ZACC 8")
+    if dawood is None or dawood["integration_status"] != "INITIAL_REFERENCE_ONLY" or "10" not in dawood["constitutional_provisions"] or "35" not in dawood["pinpoint_paragraphs"] or "dignity / respect" not in dawood["model_link"]:
+        raise SystemExit("Dawood must remain a bounded initial authority pointer for the section 10 respect inquiry")
+    if (targeted, lineage, initial) != (13, 1, 2):
         raise SystemExit(f"Unexpected bounded case-law integration counts: {(targeted, lineage, initial)}")
     print(f"Validated {len(rows)} Constitutional Court authority records: {targeted} targeted propositions modelled, {lineage} interpretive-lineage model, {initial} initial references; none is represented as fully integrated.")
 
