@@ -702,3 +702,15 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - The initial audit-only update correctly failed the repository's audit/queue declaration-trace parity check because the corresponding queue row had not yet been updated. The queue was brought into parity; Lean CI runs **1992**, **1993**, **1995** and **1996** passed, with run 1996 covering the final audit/queue wording correction.
 - The clause-specific intervention model, five grounds, fifth-ground predicates, audit records and remediation queue are technically verified. The milestone is checked.
 - Legal status remains PARTIAL / HISTORICAL_SOURCE_ONLY. This is a formal representation of the enacted text, not a judicial determination of any intervention or an interpretation of the substantive grounds.
+
+
+## Section 44(3) formalisation increment — 19 December 2026
+
+- Confirmed section 44(3)'s enacted wording in `en/04.md`, line 42.
+- Added `Schedule4IncidentalLegislationBasis` with distinct alternatives: reasonably necessary for effective exercise, OR incidental to effective exercise.
+- Added `Section44Schedule4IncidentalLegislation`. Its validity predicate requires the underlying power to concern a Schedule 4 matter, then requires the predicate corresponding to the selected alternative, and records the statutory consequence that the legislation is treated as Schedule 4 legislation for all purposes.
+- Added projection theorems for the underlying Schedule 4 power, each alternative basis, and the classification consequence. A separate theorem establishes that the basis is one of the two alternatives.
+- This refinement deliberately avoids making both alternatives cumulative. It also avoids claiming that every item of legislation merely touching Schedule 4 is automatically classified as Schedule 4 legislation: the relationship must be to the effective exercise of a power concerning a Schedule 4 matter.
+- Updated the section 44(3) audit and remediation records to point to the clause-specific model.
+- The older `NationalLegislativeCompetence.schedule4IncidentalLegislationTreatedAsSchedule4` aggregate field remains as a legacy section-level representation; the new clause-specific structure is the operative mapping for this clause.
+- Legal status remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not settle the scope of 'reasonably necessary', 'incidental', 'effective exercise', Schedule 4, or 'for all purposes', and does not displace other constitutional limits. Lean verification is pending.
