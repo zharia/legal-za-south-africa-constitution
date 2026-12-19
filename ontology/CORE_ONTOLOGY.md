@@ -161,7 +161,7 @@ Use the stable identifier when a reference must be unambiguous across files or t
 
 ## 9. Governance and change control
 
-- This file is the canonical conceptual definition; `TERMS.tsv` is its compact machine-readable index.
+- This file is the canonical conceptual definition; `TERMS.tsv` is its compact machine-readable index; `MAPPING_REGISTER.tsv` records its application to repository artefacts and the status of each mapping.
 - Version changes: **patch** for clarification without semantic change; **minor** for backward-compatible additions; **major** for changed or retired meanings or relationship semantics.
 - Stable identifiers are immutable. Retired concepts remain listed with status `DEPRECATED` and a replacement pointer; identifiers are never recycled.
 - A change affecting existing records, Lean declarations, audits or public explanations must update those consumers in the same workstream.
