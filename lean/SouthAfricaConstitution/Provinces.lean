@@ -1733,13 +1733,13 @@ theorem section118_legislature_must_facilitate_meaningful_public_involvement
     p.facilitatesPublicInvolvementInLegislativeAndOtherProcesses ∧
     p.meaningfulOpportunityProvided ∧
     p.measuresEnableUseOfOpportunity := by
-  rcases h with ⟨hFacilitate, hOpportunity, hMeasures, _, _, _, _, _, _, _⟩
+  rcases h with ⟨hFacilitate, hOpportunity, hMeasures, _, _, _, _, _, _⟩
   exact ⟨hFacilitate, hOpportunity, hMeasures⟩
 
 theorem section118_legislative_business_and_sittings_must_be_open_to_public
     (p : ProvincialLegislaturePublicAccess) (h : p.valid) :
     p.businessAndLegislatureAndCommitteeSittingsOpenToPublic := by
-  rcases h with ⟨_, _, _, hOpen, _, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, hOpen, _, _, _, _, _⟩
   exact hOpen
 
 theorem section118_reasonable_access_and_security_measures_are_permitted
