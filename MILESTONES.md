@@ -64,7 +64,7 @@ The golden path is completion of the formalisation. Rechecking is systematic and
 **Status: IN PROGRESS — principal delivery milestone**
 
 - [ ] Complete semantic modelling for Chapters 1–14, including all numbered clauses and unnumbered operative text.
-- [ ] Ensure each clause represents actors, powers/duties/rights, conditions, thresholds, exceptions, qualifications, dependencies and temporal operation where applicable.
+- [ ] Ensure each clause represents actors, powers/duties/rights, conditions, thresholds, exceptions, qualifications, dependencies and temporal operation where applicable, using the canonical ontology vocabulary.
 - [ ] Complete schedules, annexures, transitional provisions and incorporated/historic rules that remain legally relevant.
 - [ ] Replace placeholder, catalogue-only, generic or merely structural declarations where they do not capture operative meaning.
 - [ ] Complete the 108 contextual section 7(2) right/duty assessments or explicitly define a principled, legally justified scope boundary for each unresolved context.
@@ -81,7 +81,7 @@ The golden path is completion of the formalisation. Rechecking is systematic and
 - [ ] Reconcile leading and subsequent Constitutional Court authority, including overruling, qualification and doctrinal development.
 - [ ] Add targeted Lean representations for propositions that materially constrain or clarify the model.
 - [ ] Record unresolved doctrinal disagreement and avoid presenting a contested interpretation as settled law.
-- [ ] Audit cross-chapter dependencies and legal concepts reused across provisions.
+- [ ] Audit cross-chapter dependencies and legal concepts reused across provisions against the canonical ontology; resolve competing definitions and map reusable concepts.
 
 **Acceptance:** every material interpretive premise has traceable authority and status; no model silently elevates minority reasoning or secondary commentary into binding law.
 
@@ -92,6 +92,7 @@ The golden path is completion of the formalisation. Rechecking is systematic and
 - [ ] Add positive, negative and boundary proofs for operative conditions and exceptions where suitable.
 - [ ] Audit axioms, assumptions, admissions, opaque premises and theorem dependencies.
 - [ ] Generate an exhaustive declaration-level dependency graph and distinguish substantive derivations from definitional restatements.
+- [ ] Map ontology concepts to all material Lean declarations and identify unmapped or duplicated foundational concepts.
 - [ ] Check cross-module consistency, unreachable branches, contradictory states and accidental over-constraint.
 - [ ] Verify reproducible builds and all repository guards.
 
