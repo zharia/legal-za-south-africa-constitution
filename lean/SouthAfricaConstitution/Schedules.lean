@@ -492,13 +492,21 @@ form in Schedule 2. -/
 structure JudicialOathCommitment where
   faithfulToRepublic : Prop
   upholdAndProtectConstitutionAndHumanRights : Prop
-  administerJusticeWithoutFearFavourOrPrejudice : Prop
+  administerJusticeToAllPersonsAlike : Prop
+  administerJusticeWithoutFear : Prop
+  administerJusticeWithoutFavour : Prop
+  administerJusticeWithoutPrejudice : Prop
+  administerJusticeInAccordanceWithConstitutionAndLaw : Prop
 
 def JudicialOathCommitment.compliant
     (o : JudicialOathCommitment) : Prop :=
   o.faithfulToRepublic ∧
   o.upholdAndProtectConstitutionAndHumanRights ∧
-  o.administerJusticeWithoutFearFavourOrPrejudice
+  o.administerJusticeToAllPersonsAlike ∧
+  o.administerJusticeWithoutFear ∧
+  o.administerJusticeWithoutFavour ∧
+  o.administerJusticeWithoutPrejudice ∧
+  o.administerJusticeInAccordanceWithConstitutionAndLaw
 
 /-! ## Schedule 3: election procedures and NCOP delegation allocation -/
 
