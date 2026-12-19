@@ -26,14 +26,14 @@ No legal conclusion is inferred merely from a provision's label or prose.
 
 namespace SouthAfricaConstitution
 
-/-- A precise pointer into the source text. -/
+/-- Ontology: `ZA-CONST:Provision`. A precise pointer into the source text. -/
 structure ProvisionRef where
   sectionNumber : Nat
   subsection : Option Nat := none
   paragraph : Option String := none
   deriving DecidableEq, Repr
 
-/-- The constitutional addressee named by a provision. -/
+/-- Ontology: `ZA-CONST:Actor` / `ZA-CONST:LegalRole`. The constitutional addressee named by a provision. -/
 inductive Bearer where
   | everyone
   | person
@@ -50,7 +50,7 @@ inductive Bearer where
   | organOfState
   deriving DecidableEq, Repr
 
-/-- A deliberately small vocabulary for classifying normative language. -/
+/-- Ontology: `ZA-CONST:NormativeElement`. A deliberately small vocabulary for classifying normative language. -/
 inductive NormativeForce where
   | must
   | mustNot
