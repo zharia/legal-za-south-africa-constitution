@@ -107,7 +107,7 @@ def main() -> None:
     if carmichele is None or carmichele["integration_status"] != "INITIAL_REFERENCE_ONLY" or "11" not in carmichele["constitutional_provisions"] or "44" not in carmichele["pinpoint_paragraphs"] or "life / protect" not in carmichele["model_link"]:
         raise SystemExit("Carmichele must remain a bounded initial authority pointer for the section 11 protect inquiry")
     dawood = by_citation.get("[2000] ZACC 8")
-    if dawood is None or dawood["integration_status"] != "INITIAL_REFERENCE_ONLY" or "10" not in dawood["constitutional_provisions"] or "35" not in dawood["pinpoint_paragraphs"] or "dignity / respect" not in dawood["model_link"]:
+    if dawood is None or dawood["integration_status"] != "INITIAL_REFERENCE_ONLY" or "10" not in dawood["constitutional_provisions"] or "35" not in dawood["pinpoint_paragraphs"] or "humanDignity / respect" not in dawood["model_link"]:
         raise SystemExit("Dawood must remain a bounded initial authority pointer for the section 10 respect inquiry")
     if (targeted, lineage, initial) != (13, 1, 2):
         raise SystemExit(f"Unexpected bounded case-law integration counts: {(targeted, lineage, initial)}")
