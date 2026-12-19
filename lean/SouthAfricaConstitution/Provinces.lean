@@ -1987,4 +1987,163 @@ theorem section120_provincial_act_must_provide_amendment_procedure
     b.provincialActProvidesAmendmentProcedure := h.2.2
 
 
+
+
+/-! ## Sections 121–124: clause-specific assent, challenge, publication and custody
+
+These refinements expose the decision points and numerical/time conditions
+directly. They model constitutional rules, not whether a real-world Premier,
+legislature or court has satisfied them.
+-/
+
+/-- Section 121: the constitutionally available Premier decision at each
+stage of the provincial Bill assent sequence. -/
+inductive ProvincialPremierBillDecision where
+  | assentAndSign
+  | returnForReconsideration
+  | referToConstitutionalCourt
+  deriving DecidableEq, Repr
+
+structure ProvincialBillReconsideration where
+  hasConstitutionalityReservations : Prop
+  initialDecision : ProvincialPremierBillDecision
+  reservationsFullyAccommodated : Prop
+  reconsiderationDecision : ProvincialPremierBillDecision
+  courtHasFoundBillConstitutional : Prop
+  postCourtDecision : ProvincialPremierBillDecision
+
+def ProvincialBillReconsideration.valid
+    (b : ProvincialBillReconsideration) : Prop :=
+  (b.hasConstitutionalityReservations →
+    b.initialDecision = .assentAndSign ∨
+    b.initialDecision = .returnForReconsideration) ∧
+  (¬ b.hasConstitutionalityReservations →
+    b.initialDecision = .assentAndSign) ∧
+  (b.initialDecision = .returnForReconsideration →
+    (b.reservationsFullyAccommodated →
+      b.reconsiderationDecision = .assentAndSign) ∧
+    (¬ b.reservationsFullyAccommodated →
+      (b.reconsiderationDecision = .assentAndSign ∨
+       b.reconsiderationDecision = .referToConstitutionalCourt))) ∧
+  (b.reconsiderationDecision = .referToConstitutionalCourt ∧
+    b.courtHasFoundBillConstitutional →
+      b.postCourtDecision = .assentAndSign)
+
+theorem section121_reservations_require_assent_or_reconsideration
+    (b : ProvincialBillReconsideration) (h : b.valid)
+    (hReservations : b.hasConstitutionalityReservations) :
+    b.initialDecision = .assentAndSign ∨
+      b.initialDecision = .returnForReconsideration :=
+  h.1 hReservations
+
+theorem section121_accommodated_reservations_require_assent
+    (b : ProvincialBillReconsideration) (h : b.valid)
+    (hReturned : b.initialDecision = .returnForReconsideration)
+    (hAccommodated : b.reservationsFullyAccommodated) :
+    b.reconsiderationDecision = .assentAndSign :=
+  (h.2.2.1 hReturned).1 hAccommodated
+
+theorem section121_constitutional_court_finding_requires_assent
+    (b : ProvincialBillReconsideration) (h : b.valid)
+    (hReferral : b.reconsiderationDecision = .referToConstitutionalCourt)
+    (hConstitutional : b.courtHasFoundBillConstitutional) :
+    b.postCourtDecision = .assentAndSign :=
+  h.2.2.2 ⟨hReferral, hConstitutional⟩
+
+/-- Section 122(2): the applicant group must consist of members and meet
+the exact 20-percent threshold within the 30-day filing window. -/
+structure ProvincialActChallengeEligibility where
+  applicantsAreLegislatureMembers : Prop
+  applicants : Nat
+  totalLegislatureMembers : Nat
+  daysAfterPremierAssent : Nat
+
+def ProvincialActChallengeEligibility.eligible
+    (c : ProvincialActChallengeEligibility) : Prop :=
+  c.applicantsAreLegislatureMembers ∧
+  0 < c.totalLegislatureMembers ∧
+  c.applicants * 5 ≥ c.totalLegislatureMembers ∧
+  c.daysAfterPremierAssent ≤ 30
+
+theorem section122_eligibility_requires_member_applicants
+    (c : ProvincialActChallengeEligibility) (h : c.eligible) :
+    c.applicantsAreLegislatureMembers := h.1
+
+theorem section122_eligibility_requires_at_least_twenty_percent
+    (c : ProvincialActChallengeEligibility) (h : c.eligible) :
+    c.applicants * 5 ≥ c.totalLegislatureMembers := h.2.2.1
+
+theorem section122_eligibility_requires_thirty_day_filing
+    (c : ProvincialActChallengeEligibility) (h : c.eligible) :
+    c.daysAfterPremierAssent ≤ 30 := h.2.2.2
+
+/-- Section 122(3)–(4): interim suspension and costs are discretionary
+powers whose stated preconditions are separately represented. -/
+structure ProvincialActChallengeDiscretion where
+  interestsOfJusticeRequireSuspension : Prop
+  reasonableProspectOfSuccess : Prop
+  courtOrdersSuspension : Prop
+  applicationUnsuccessful : Prop
+  applicationHadNoReasonableProspect : Prop
+  courtOrdersCostsAgainstApplicants : Prop
+
+def ProvincialActChallengeDiscretion.valid
+    (c : ProvincialActChallengeDiscretion) : Prop :=
+  (c.courtOrdersSuspension →
+    c.interestsOfJusticeRequireSuspension ∧ c.reasonableProspectOfSuccess) ∧
+  (c.courtOrdersCostsAgainstApplicants →
+    c.applicationUnsuccessful ∧ c.applicationHadNoReasonableProspect)
+
+theorem section122_interim_suspension_requires_both_conditions
+    (c : ProvincialActChallengeDiscretion) (h : c.valid)
+    (hOrder : c.courtOrdersSuspension) :
+    c.interestsOfJusticeRequireSuspension ∧ c.reasonableProspectOfSuccess :=
+  h.1 hOrder
+
+theorem section122_costs_require_unsuccessful_application_without_reasonable_prospect
+    (c : ProvincialActChallengeDiscretion) (h : c.valid)
+    (hOrder : c.courtOrdersCostsAgainstApplicants) :
+    c.applicationUnsuccessful ∧ c.applicationHadNoReasonableProspect :=
+  h.2 hOrder
+
+/-- Section 123: the Act takes effect on publication unless the Act itself
+determines another effective date. Dates are abstract ordered day numbers. -/
+structure ProvincialActCommencement where
+  premierAssentedAndSigned : Prop
+  publishedPromptly : Prop
+  publicationDay : Nat
+  actSpecifiedEffectiveDay : Option Nat
+  actualEffectiveDay : Nat
+
+def ProvincialActCommencement.valid (a : ProvincialActCommencement) : Prop :=
+  a.premierAssentedAndSigned ∧ a.publishedPromptly ∧
+  a.actualEffectiveDay = (a.actSpecifiedEffectiveDay.getD a.publicationDay)
+
+theorem section123_effective_day_is_publication_or_act_specified_date
+    (a : ProvincialActCommencement) (h : a.valid) :
+    a.actualEffectiveDay =
+      (a.actSpecifiedEffectiveDay.getD a.publicationDay) := h.2.2
+
+/-- Section 124: evidentiary status and post-publication custody are
+separate obligations attached to the signed copy of the provincial Act. -/
+structure ProvincialActSignedCopy where
+  signedCopyExists : Prop
+  signedCopyIsConclusiveEvidence : Prop
+  publicationHasOccurred : Prop
+  entrustedToConstitutionalCourt : Prop
+
+def ProvincialActSignedCopy.valid (a : ProvincialActSignedCopy) : Prop :=
+  a.signedCopyExists ∧ a.signedCopyIsConclusiveEvidence ∧
+  (a.publicationHasOccurred → a.entrustedToConstitutionalCourt)
+
+theorem section124_signed_copy_is_conclusive_evidence
+    (a : ProvincialActSignedCopy) (h : a.valid) :
+    a.signedCopyIsConclusiveEvidence := h.2.1
+
+theorem section124_published_signed_copy_must_be_entrusted
+    (a : ProvincialActSignedCopy) (h : a.valid)
+    (hPublished : a.publicationHasOccurred) :
+    a.entrustedToConstitutionalCourt := h.2.2 hPublished
+
+
 end SouthAfricaConstitution.Provinces
