@@ -244,9 +244,9 @@ does not infer that each of the four duties applies to every right.
 ## Binding authorities to integrate
 
 The authority inventory is recorded in `CASE_LAW_REGISTER.tsv` and
-validated by `scripts/check-case-law-register.py`. Its fourteen current entries
-are classified as thirteen `TARGETED_PROPOSITION_MODELLED` and one
-`INTERPRETIVE_LINEAGE_MODELLED`. These are bounded proposition models, not
+validated by `scripts/check-case-law-register.py`. Its sixteen current entries
+are classified as thirteen `TARGETED_PROPOSITION_MODELLED`, one
+`INTERPRETIVE_LINEAGE_MODELLED` and two `INITIAL_REFERENCE_ONLY`. These are bounded proposition models, not
 complete integrations of the judgments, exhaustive later-treatment reviews
 or findings about present facts.
 
@@ -269,6 +269,8 @@ or findings about present facts.
   ZACC 6, paras 190–192 (positive section 7(2) duties and international law).
   <https://collections.concourt.org.za/items/c51a41d7-60fe-41df-9395-35d7be5b5cef/full>
 - `Governing Body of the Juma Musjid Primary School and Others v Essay N.O. and Others` [2011] ZACC 13, para 37 (immediate realisation of basic education distinguished from progressive availability/accessibility of further education). <https://www.saflii.org/za/cases/ZACC/2011/13.pdf>
+- `Dawood and Others v Minister of Home Affairs and Others; Shalabi and Others v Minister of Home Affairs and Others; Thomas and Another v Minister of Home Affairs and Others` [2000] ZACC 8, paras 35–37 (section 10 dignity as both a foundational value and an enforceable right; the State's interference with the ability to enter and sustain permanent intimate relationships in the case was assessed primarily through dignity). This is an initial reference for the section 10 / respect cell, not a complete dignity test or factual conclusion. <https://www.saflii.org/za/cases/ZACC/2000/8.html>
+- `Carmichele v Minister of Safety and Security and Another` [2001] ZACC 22, paras 44–45 (bounded initial pointer for the section 11 / protect inquiry; positive protective obligations may arise in defined circumstances). <https://www.saflii.org/za/cases/ZACC/2001/22.html>
 - `AB and Another v Pridwin Preparatory School and Others` [2020] ZACC 12, paras 85–89 (independent-school horizontal duties: no duty to establish/maintain a school; negative duty not to diminish basic education once voluntarily provided; no positive duty to continue providing it). <https://www.saflii.org/za/cases/ZACC/2020/12.html>
 
 This is an initial doctrinal index, not an exhaustive case-law corpus or a
