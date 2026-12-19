@@ -28,9 +28,10 @@ def provinces : List Province :=
 
 theorem republic_has_nine_provinces : provinces.length = 9 := by rfl
 
-/-- Ontology: `ZA-CONST:Competence`. Section 104: provincial legislative competence is limited to the
-enumerated functional areas, express national assignments and matters for
-which the Constitution envisages provincial legislation. -/
+/-- Ontology: `ZA-CONST:Competence`. Section 104(1)(b): the
+four distinct textual bases for provincial legislation. Schedule 4 and
+Schedule 5 remain separate categories; express national assignment and
+constitutional contemplation are not collapsed into either Schedule. -/
 inductive ProvincialLegislativeBasis where
   | schedule4ConcurrentMatter
   | schedule5ExclusiveProvincialMatter
@@ -38,52 +39,117 @@ inductive ProvincialLegislativeBasis where
   | constitutionRequiresProvincialLegislation
   deriving DecidableEq, Repr
 
-/-- Ontology: `ZA-CONST:Competence` and `ZA-CONST:Power`. -/
+/-- Section 104(1): provincial legislative authority is vested in the
+provincial legislature. The competence basis is separately represented,
+rather than inferred from the fact of enactment. -/
 structure ProvincialLegislativeAuthority where
+  legislativeAuthorityVestedInProvincialLegislature : Prop
   basis : ProvincialLegislativeBasis
   actsWithinConstitutionalLimits : Prop
   withinSchedule4FunctionalArea : Prop
   withinSchedule5FunctionalArea : Prop
   expresslyAssignedByNationalLegislation : Prop
   constitutionEnvisagesProvincialLegislation : Prop
-  incidentalToEffectiveSchedule4Power : Prop
 
 def ProvincialLegislativeAuthority.valid
     (a : ProvincialLegislativeAuthority) : Prop :=
+  a.legislativeAuthorityVestedInProvincialLegislature ∧
   a.actsWithinConstitutionalLimits ∧
   (match a.basis with
-   | .schedule4ConcurrentMatter =>
-       a.withinSchedule4FunctionalArea ∨
-         a.incidentalToEffectiveSchedule4Power
-   | .schedule5ExclusiveProvincialMatter =>
-       a.withinSchedule5FunctionalArea
+   | .schedule4ConcurrentMatter => a.withinSchedule4FunctionalArea
+   | .schedule5ExclusiveProvincialMatter => a.withinSchedule5FunctionalArea
    | .expresslyAssignedByNationalLegislation =>
        a.expresslyAssignedByNationalLegislation
    | .constitutionRequiresProvincialLegislation =>
        a.constitutionEnvisagesProvincialLegislation)
 
-/-- Ontology: `ZA-CONST:Power` and `ZA-CONST:Procedure`. Section 104(1)(a), (c) and subsections (2)–(5): additional powers and
-constraints of a provincial legislature. -/
+/-- Ontology: `ZA-CONST:Power`, `ZA-CONST:Procedure` and
+`ZA-CONST:Competence`. Section 104(1)(a), (c) and subsections (2)–(5).
+The model keeps the conditional provincial-constitution constraint, the
+two-thirds request threshold, the alternative Schedule 4 incidental-power
+classification grounds, and the two recommendation grounds distinct. -/
 structure ProvincialLegislatureGeneralPowers where
   mayPassOrAmendProvincialConstitutionUnderSections142And143 : Prop
-  provincialConstitutionAlsoBindingIfEnacted : Prop
-  mayAssignLegislativePowerToMunicipalCouncil : Prop
+  provincialConstitutionPassedUnderSections142And143 : Prop
+  provincialConstitutionExists : Prop
+  boundOnlyByNationalConstitutionAndIfPassedProvincialConstitution : Prop
+  actsInAccordanceWithNationalConstitution : Prop
+  actsWithinLimitsOfNationalConstitution : Prop
+  boundByProvincialConstitutionIfPassed : Prop
+  actsInAccordanceWithProvincialConstitutionIfPassed : Prop
+  actsWithinLimitsOfProvincialConstitutionIfPassed : Prop
+  mayAssignAnyLegislativePowerToMunicipalCouncilInProvince : Prop
   mayRequestProvinceNameChange : Prop
   nameChangeResolutionVotesFor : Nat
   totalLegislatureMembers : Nat
   mayRecommendNationalLegislationOutsideCompetence : Prop
-  mayRecommendLegislationWhereNationalLawPrevails : Prop
+  mayRecommendLegislationWhereActOfParliamentPrevails : Prop
+  provincialLegislationConcernsSchedule4Power : Prop
+  matterReasonablyNecessaryForEffectiveExercise : Prop
+  matterIncidentalToEffectiveExercise : Prop
+  treatedAsSchedule4LegislationForAllPurposes : Prop
 
 def ProvincialLegislatureGeneralPowers.valid
     (p : ProvincialLegislatureGeneralPowers) : Prop :=
-  p.mayPassOrAmendProvincialConstitutionUnderSections142And143 ∧
-  p.provincialConstitutionAlsoBindingIfEnacted ∧
-  p.mayAssignLegislativePowerToMunicipalCouncil ∧
-  (p.mayRequestProvinceNameChange →
-    p.nameChangeResolutionVotesFor * 3 ≥ p.totalLegislatureMembers * 2) ∧
-  p.mayRecommendNationalLegislationOutsideCompetence ∧
-  p.mayRecommendLegislationWhereNationalLawPrevails
+  p.mayPassOrAmendProvincialConstitutionUnderSections142And143 →
+    p.provincialConstitutionPassedUnderSections142And143 ∧
+    p.boundOnlyByNationalConstitutionAndIfPassedProvincialConstitution ∧
+    p.actsInAccordanceWithNationalConstitution ∧
+    p.actsWithinLimitsOfNationalConstitution ∧
+    (p.provincialConstitutionExists →
+      (p.boundByProvincialConstitutionIfPassed ∧
+       p.actsInAccordanceWithProvincialConstitutionIfPassed ∧
+       p.actsWithinLimitsOfProvincialConstitutionIfPassed)) ∧
+    p.mayAssignAnyLegislativePowerToMunicipalCouncilInProvince ∧
+    (p.mayRequestProvinceNameChange →
+      p.nameChangeResolutionVotesFor * 3 ≥ p.totalLegislatureMembers * 2 ∧
+      p.nameChangeResolutionVotesFor ≤ p.totalLegislatureMembers) ∧
+    p.mayRecommendNationalLegislationOutsideCompetence ∧
+    p.mayRecommendLegislationWhereActOfParliamentPrevails ∧
+    (p.provincialLegislationConcernsSchedule4Power ∧
+      (p.matterReasonablyNecessaryForEffectiveExercise ∨
+       p.matterIncidentalToEffectiveExercise) →
+      p.treatedAsSchedule4LegislationForAllPurposes)
 
+theorem section104_legislative_authority_is_vested_in_provincial_legislature
+    (a : ProvincialLegislativeAuthority)
+    (h : a.valid) :
+    a.legislativeAuthorityVestedInProvincialLegislature := h.1
+
+theorem section104_name_change_request_requires_two_thirds
+    (p : ProvincialLegislatureGeneralPowers)
+    (h : p.valid)
+    (hRequest : p.mayRequestProvinceNameChange) :
+    p.nameChangeResolutionVotesFor * 3 ≥ p.totalLegislatureMembers * 2 :=
+  (h hRequest).1
+
+theorem section104_name_change_votes_cannot_exceed_members
+    (p : ProvincialLegislatureGeneralPowers)
+    (h : p.valid)
+    (hRequest : p.mayRequestProvinceNameChange) :
+    p.nameChangeResolutionVotesFor ≤ p.totalLegislatureMembers :=
+  (h hRequest).2.1
+
+theorem section104_provincial_constitution_constraints_are_conditional
+    (p : ProvincialLegislatureGeneralPowers)
+    (h : p.valid)
+    (hPassesConstitution : p.mayPassOrAmendProvincialConstitutionUnderSections142And143)
+    (hExists : p.provincialConstitutionExists) :
+    p.boundByProvincialConstitutionIfPassed ∧
+    p.actsInAccordanceWithProvincialConstitutionIfPassed ∧
+    p.actsWithinLimitsOfProvincialConstitutionIfPassed :=
+  ((h hPassesConstitution).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2) hExists
+
+theorem section104_schedule4_incidental_legislation_classification
+    (p : ProvincialLegislatureGeneralPowers)
+    (h : p.valid)
+    (hSchedule4 : p.provincialLegislationConcernsSchedule4Power)
+    (hNecessaryOrIncidental :
+      p.matterReasonablyNecessaryForEffectiveExercise ∨
+      p.matterIncidentalToEffectiveExercise) :
+    p.treatedAsSchedule4LegislationForAllPurposes :=
+  h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+    ⟨hSchedule4, hNecessaryOrIncidental⟩
 /-- Section 105: a provincial legislature has 30–80 members, elected through
 a nationally prescribed, proportional system based on the province's segment
 of the common voters roll, with minimum voting age 18. -/
