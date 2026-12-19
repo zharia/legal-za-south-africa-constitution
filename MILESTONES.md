@@ -42,6 +42,7 @@ The golden path is completion of the formalisation. Rechecking is systematic and
 
 - [ ] Verify the complete source corpus and provenance for all official-language versions available to the project.
 - [ ] Inventory every numbered provision, subsection, paragraph, schedule, annexure, table, note and unnumbered operative span.
+- [ ] Maintain source-span and provision mappings to `ZA-CONST:SourceArtifact` and `ZA-CONST:Provision` in the ontology mapping register.
 - [ ] Resolve or explicitly register every missing, duplicated, misnumbered, superseded or malformed source span.
 - [ ] Confirm each inventory row has stable source coordinates and a disposition.
 - [ ] Preserve historical source snapshots and hashes.
@@ -55,7 +56,7 @@ The golden path is completion of the formalisation. Rechecking is systematic and
 - [ ] Verify assent, publication, commencement, delayed commencement, savings and transitional effects.
 - [ ] Recheck all proclamations, errata, corrigenda and official notices affecting constitutional text.
 - [ ] Distinguish enacted amendments from pending Bills and draft Bills.
-- [ ] Produce a section-by-section current-law text baseline and amendment impact map.
+- [ ] Produce a section-by-section current-law text baseline and amendment impact map, mapped to `ZA-CONST:LegalInstrument`, `ZA-CONST:TemporalState` and `ZA-CONST:LegalNorm` where applicable.
 - [ ] Resolve or formally bound all source conflicts, including the Eighteenth Amendment commencement-date discrepancy and stale official consolidations.
 - [ ] Identify any subsequent legal changes before each final baseline freeze.
 
@@ -64,7 +65,7 @@ The golden path is completion of the formalisation. Rechecking is systematic and
 ### M3 — Complete clause-level semantic formalisation
 **Status: IN PROGRESS — principal delivery milestone**
 
-- [ ] Complete semantic modelling for Chapters 1–14, including all numbered clauses and unnumbered operative text.
+- [ ] Complete semantic modelling for Chapters 1–14, including all numbered clauses and unnumbered operative text, mapping reusable actors, institutions, norms, rights, duties, powers, competences, procedures and remedies to the core ontology.
 - [ ] Ensure each clause represents actors, powers/duties/rights, conditions, thresholds, exceptions, qualifications, dependencies and temporal operation where applicable, using the canonical ontology vocabulary.
 - [ ] Complete schedules, annexures, transitional provisions and incorporated/historic rules that remain legally relevant.
 - [ ] Replace placeholder, catalogue-only, generic or merely structural declarations where they do not capture operative meaning.
@@ -77,7 +78,7 @@ The golden path is completion of the formalisation. Rechecking is systematic and
 ### M4 — Constitutional interpretation and authority integration
 **Status: IN PROGRESS**
 
-- [ ] Complete the authority inventory for each materially modelled provision.
+- [ ] Complete the authority inventory for each materially modelled provision, using `ZA-CONST:Authority`, `ZA-CONST:LegalProposition` and `ZA-CONST:Interpretation` consistently.
 - [ ] Record binding ratio, relevant obiter, concurrence and minority reasoning distinctly, with paragraph pinpoints.
 - [ ] Reconcile leading and subsequent Constitutional Court authority, including overruling, qualification and doctrinal development.
 - [ ] Add targeted Lean representations for propositions that materially constrain or clarify the model.
@@ -89,7 +90,7 @@ The golden path is completion of the formalisation. Rechecking is systematic and
 ### M5 — Proof completion, consistency and dependency audit
 **Status: IN PROGRESS**
 
-- [ ] Identify substantive proof obligations for each semantic model.
+- [ ] Identify substantive proof obligations for each semantic model, mapping formal declarations, propositions and proofs to their ontology concepts.
 - [ ] Add positive, negative and boundary proofs for operative conditions and exceptions where suitable.
 - [ ] Audit axioms, assumptions, admissions, opaque premises and theorem dependencies.
 - [ ] Generate an exhaustive declaration-level dependency graph and distinguish substantive derivations from definitional restatements.
