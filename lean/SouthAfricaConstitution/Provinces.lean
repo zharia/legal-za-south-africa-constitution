@@ -1548,42 +1548,221 @@ theorem section115_may_receive_interested_persons_submissions
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hReceive⟩
   exact hReceive
 
-/-- Sections 116–118: internal procedural autonomy is constrained by
-democratic participation, party support, privilege, openness and public
-involvement. -/
-structure ProvincialLegislatureOpennessAndPrivilege where
-  internalRulesRespectRepresentativeAndParticipatoryDemocracy : Prop
-  rulesEnsureAccountabilityTransparencyAndPublicInvolvement : Prop
-  committeesProvidedFor : Prop
-  minorityPartyParticipationProvidedFor : Prop
-  proportionalPartyAndLeaderSupportProvidedFor : Prop
-  oppositionLeaderRecognised : Prop
-  freedomOfSpeechSubjectToRules : Prop
-  protectedLegislativeProceedingsAndSubmissions : Prop
-  memberRemunerationDirectChargeOnProvincialRevenueFund : Prop
-  facilitatesPublicInvolvement : Prop
+/-- Section 116: internal procedural autonomy, democratic constraints
+on rules, mandatory committee and minority-party provisions, proportional
+party assistance, and recognition of the largest opposition party's leader. -/
+structure ProvincialLegislatureInternalArrangements where
+  mayDetermineAndControlInternalArrangementsProceedingsAndProcedures : Prop
+  mayMakeRulesAndOrdersConcerningBusiness : Prop
+  rulesRespectRepresentativeAndParticipatoryDemocracy : Prop
+  rulesRespectAccountabilityTransparencyAndPublicInvolvement : Prop
+  committeeEstablishmentProvidedFor : Prop
+  committeeCompositionProvidedFor : Prop
+  committeePowersProvidedFor : Prop
+  committeeFunctionsProvidedFor : Prop
+  committeeProceduresProvidedFor : Prop
+  committeeDurationProvidedFor : Prop
+  minorityPartyParticipationInLegislatureProceedingsProvidedFor : Prop
+  minorityPartyParticipationInCommitteeProceedingsProvidedFor : Prop
+  minorityPartyParticipationConsistentWithDemocracy : Prop
+  financialAssistanceToEachPartyInProportionToRepresentation : Prop
+  administrativeAssistanceToEachPartyInProportionToRepresentation : Prop
+  assistanceEnablesPartyAndLeaderToPerformFunctionsEffectively : Prop
+  largestOppositionPartyLeaderRecognisedAsLeaderOfOpposition : Prop
+
+def ProvincialLegislatureInternalArrangements.valid
+    (p : ProvincialLegislatureInternalArrangements) : Prop :=
+  p.mayDetermineAndControlInternalArrangementsProceedingsAndProcedures ∧
+  p.mayMakeRulesAndOrdersConcerningBusiness ∧
+  p.rulesRespectRepresentativeAndParticipatoryDemocracy ∧
+  p.rulesRespectAccountabilityTransparencyAndPublicInvolvement ∧
+  p.committeeEstablishmentProvidedFor ∧
+  p.committeeCompositionProvidedFor ∧
+  p.committeePowersProvidedFor ∧
+  p.committeeFunctionsProvidedFor ∧
+  p.committeeProceduresProvidedFor ∧
+  p.committeeDurationProvidedFor ∧
+  p.minorityPartyParticipationInLegislatureProceedingsProvidedFor ∧
+  p.minorityPartyParticipationInCommitteeProceedingsProvidedFor ∧
+  p.minorityPartyParticipationConsistentWithDemocracy ∧
+  p.financialAssistanceToEachPartyInProportionToRepresentation ∧
+  p.administrativeAssistanceToEachPartyInProportionToRepresentation ∧
+  p.assistanceEnablesPartyAndLeaderToPerformFunctionsEffectively ∧
+  p.largestOppositionPartyLeaderRecognisedAsLeaderOfOpposition
+
+theorem section116_legislature_may_control_internal_arrangements_and_rules
+    (p : ProvincialLegislatureInternalArrangements) (h : p.valid) :
+    p.mayDetermineAndControlInternalArrangementsProceedingsAndProcedures ∧
+    p.mayMakeRulesAndOrdersConcerningBusiness := by
+  rcases h with ⟨hControl, hRules, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _⟩
+  exact ⟨hControl, hRules⟩
+
+theorem section116_rules_must_respect_democracy_accountability_and_openness
+    (p : ProvincialLegislatureInternalArrangements) (h : p.valid) :
+    p.rulesRespectRepresentativeAndParticipatoryDemocracy ∧
+    p.rulesRespectAccountabilityTransparencyAndPublicInvolvement := by
+  rcases h with ⟨_, _, hDemocracy, hAccountability, _⟩
+  exact ⟨hDemocracy, hAccountability⟩
+
+theorem section116_rules_must_provide_for_all_committee_attributes
+    (p : ProvincialLegislatureInternalArrangements) (h : p.valid) :
+    p.committeeEstablishmentProvidedFor ∧
+    p.committeeCompositionProvidedFor ∧
+    p.committeePowersProvidedFor ∧
+    p.committeeFunctionsProvidedFor ∧
+    p.committeeProceduresProvidedFor ∧
+    p.committeeDurationProvidedFor := by
+  rcases h with ⟨_, _, _, _, hEstablishment, hComposition, hPowers,
+    hFunctions, hProcedures, hDuration, _⟩
+  exact ⟨hEstablishment, hComposition, hPowers, hFunctions, hProcedures, hDuration⟩
+
+theorem section116_minority_parties_must_be_enabled_to_participate
+    (p : ProvincialLegislatureInternalArrangements) (h : p.valid) :
+    p.minorityPartyParticipationInLegislatureProceedingsProvidedFor ∧
+    p.minorityPartyParticipationInCommitteeProceedingsProvidedFor ∧
+    p.minorityPartyParticipationConsistentWithDemocracy := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hLegislature, hCommittees,
+    hDemocratic, _⟩
+  exact ⟨hLegislature, hCommittees, hDemocratic⟩
+
+theorem section116_each_represented_party_must_receive_proportional_support
+    (p : ProvincialLegislatureInternalArrangements) (h : p.valid) :
+    p.financialAssistanceToEachPartyInProportionToRepresentation ∧
+    p.administrativeAssistanceToEachPartyInProportionToRepresentation ∧
+    p.assistanceEnablesPartyAndLeaderToPerformFunctionsEffectively := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _,
+    hFinancial, hAdministrative, hEffective, _⟩
+  exact ⟨hFinancial, hAdministrative, hEffective⟩
+
+theorem section116_largest_opposition_party_leader_is_recognised
+    (p : ProvincialLegislatureInternalArrangements) (h : p.valid) :
+    p.largestOppositionPartyLeaderRecognisedAsLeaderOfOpposition := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hLeader⟩
+  exact hLeader
+
+/-- Section 117: speech and immunity protections for provincial legislators
+and permanent NCOP delegates, the source of any additional privileges, and
+the direct charge for members' salaries, allowances and benefits. -/
+structure ProvincialLegislaturePrivilege where
+  membersAndPermanentDelegatesHaveFreedomOfSpeechSubjectToRules : Prop
+  noCivilOrCriminalProceedingsForProtectedLegislativeMaterial : Prop
+  noArrestForProtectedLegislativeMaterial : Prop
+  noImprisonmentForProtectedLegislativeMaterial : Prop
+  noDamagesForProtectedLegislativeMaterial : Prop
+  immunityCoversThingsSaidProducedOrSubmittedToLegislatureOrCommittees : Prop
+  immunityCoversThingsRevealedAsResultOfProtectedMaterial : Prop
+  otherPrivilegesAndImmunitiesMayBePrescribedByNationalLegislation : Prop
+  salariesAllowancesAndBenefitsDirectChargeProvincialRevenueFund : Prop
+
+def ProvincialLegislaturePrivilege.valid
+    (p : ProvincialLegislaturePrivilege) : Prop :=
+  p.membersAndPermanentDelegatesHaveFreedomOfSpeechSubjectToRules ∧
+  p.noCivilOrCriminalProceedingsForProtectedLegislativeMaterial ∧
+  p.noArrestForProtectedLegislativeMaterial ∧
+  p.noImprisonmentForProtectedLegislativeMaterial ∧
+  p.noDamagesForProtectedLegislativeMaterial ∧
+  p.immunityCoversThingsSaidProducedOrSubmittedToLegislatureOrCommittees ∧
+  p.immunityCoversThingsRevealedAsResultOfProtectedMaterial ∧
+  p.otherPrivilegesAndImmunitiesMayBePrescribedByNationalLegislation ∧
+  p.salariesAllowancesAndBenefitsDirectChargeProvincialRevenueFund
+
+theorem section117_members_and_permanent_delegates_have_protected_speech
+    (p : ProvincialLegislaturePrivilege) (h : p.valid) :
+    p.membersAndPermanentDelegatesHaveFreedomOfSpeechSubjectToRules := h.1
+
+theorem section117_immunity_covers_enumerated_liabilities_and_material
+    (p : ProvincialLegislaturePrivilege) (h : p.valid) :
+    p.noCivilOrCriminalProceedingsForProtectedLegislativeMaterial ∧
+    p.noArrestForProtectedLegislativeMaterial ∧
+    p.noImprisonmentForProtectedLegislativeMaterial ∧
+    p.noDamagesForProtectedLegislativeMaterial ∧
+    p.immunityCoversThingsSaidProducedOrSubmittedToLegislatureOrCommittees ∧
+    p.immunityCoversThingsRevealedAsResultOfProtectedMaterial := by
+  rcases h with ⟨_, hProceedings, hArrest, hImprisonment, hDamages,
+    hMaterial, hRevealed, _⟩
+  exact ⟨hProceedings, hArrest, hImprisonment, hDamages, hMaterial, hRevealed⟩
+
+theorem section117_other_privileges_may_be_prescribed_by_national_law
+    (p : ProvincialLegislaturePrivilege) (h : p.valid) :
+    p.otherPrivilegesAndImmunitiesMayBePrescribedByNationalLegislation := by
+  rcases h with ⟨_, _, _, _, _, _, _, hOtherPrivileges, _⟩
+  exact hOtherPrivileges
+
+theorem section117_member_remuneration_is_direct_charge_on_provincial_revenue
+    (p : ProvincialLegislaturePrivilege) (h : p.valid) :
+    p.salariesAllowancesAndBenefitsDirectChargeProvincialRevenueFund := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, hDirectCharge⟩
+  exact hDirectCharge
+
+/-- Section 118: public involvement and open sittings are mandatory;
+reasonable access/security measures are permitted; committee exclusion is
+prohibited unless reasonable and justifiable in an open democratic society. -/
+structure ProvincialLegislaturePublicAccess where
+  facilitatesPublicInvolvementInLegislativeAndOtherProcesses : Prop
   meaningfulOpportunityProvided : Prop
   measuresEnableUseOfOpportunity : Prop
-  businessAndSittingsOpenToPublic : Prop
-  accessRegulationAndSecurityMeasuresReasonable : Prop
+  businessAndLegislatureAndCommitteeSittingsOpenToPublic : Prop
+  reasonableMeasuresMayRegulatePublicAndMediaAccess : Prop
+  reasonableMeasuresMayProvideForSearchingAnyPerson : Prop
+  reasonableMeasuresMayProvideForRefusalOfEntryWhereAppropriate : Prop
+  reasonableMeasuresMayProvideForRemovalWhereAppropriate : Prop
   publicExcludedFromCommitteeSitting : Prop
   committeePublicExclusionReasonableAndJustifiable : Prop
 
-def ProvincialLegislatureOpennessAndPrivilege.valid
-    (p : ProvincialLegislatureOpennessAndPrivilege) : Prop :=
-  p.internalRulesRespectRepresentativeAndParticipatoryDemocracy ∧
-  p.rulesEnsureAccountabilityTransparencyAndPublicInvolvement ∧
-  p.committeesProvidedFor ∧ p.minorityPartyParticipationProvidedFor ∧
-  p.proportionalPartyAndLeaderSupportProvidedFor ∧
-  p.oppositionLeaderRecognised ∧ p.freedomOfSpeechSubjectToRules ∧
-  p.protectedLegislativeProceedingsAndSubmissions ∧
-  p.memberRemunerationDirectChargeOnProvincialRevenueFund ∧
-  p.facilitatesPublicInvolvement ∧
-  p.meaningfulOpportunityProvided ∧ p.measuresEnableUseOfOpportunity ∧
-  p.businessAndSittingsOpenToPublic ∧
-  p.accessRegulationAndSecurityMeasuresReasonable ∧
+def ProvincialLegislaturePublicAccess.valid
+    (p : ProvincialLegislaturePublicAccess) : Prop :=
+  p.facilitatesPublicInvolvementInLegislativeAndOtherProcesses ∧
+  p.meaningfulOpportunityProvided ∧
+  p.measuresEnableUseOfOpportunity ∧
+  p.businessAndLegislatureAndCommitteeSittingsOpenToPublic ∧
+  p.reasonableMeasuresMayRegulatePublicAndMediaAccess ∧
+  p.reasonableMeasuresMayProvideForSearchingAnyPerson ∧
+  p.reasonableMeasuresMayProvideForRefusalOfEntryWhereAppropriate ∧
+  p.reasonableMeasuresMayProvideForRemovalWhereAppropriate ∧
   (¬ p.publicExcludedFromCommitteeSitting ∨
     p.committeePublicExclusionReasonableAndJustifiable)
+
+theorem section118_legislature_must_facilitate_meaningful_public_involvement
+    (p : ProvincialLegislaturePublicAccess) (h : p.valid) :
+    p.facilitatesPublicInvolvementInLegislativeAndOtherProcesses ∧
+    p.meaningfulOpportunityProvided ∧
+    p.measuresEnableUseOfOpportunity := by
+  rcases h with ⟨hFacilitate, hOpportunity, hMeasures, _⟩
+  exact ⟨hFacilitate, hOpportunity, hMeasures⟩
+
+theorem section118_legislative_business_and_sittings_must_be_open_to_public
+    (p : ProvincialLegislaturePublicAccess) (h : p.valid) :
+    p.businessAndLegislatureAndCommitteeSittingsOpenToPublic := by
+  rcases h with ⟨_, _, _, hOpen, _⟩
+  exact hOpen
+
+theorem section118_reasonable_access_and_security_measures_are_permitted
+    (p : ProvincialLegislaturePublicAccess) (h : p.valid) :
+    p.reasonableMeasuresMayRegulatePublicAndMediaAccess ∧
+    p.reasonableMeasuresMayProvideForSearchingAnyPerson ∧
+    p.reasonableMeasuresMayProvideForRefusalOfEntryWhereAppropriate ∧
+    p.reasonableMeasuresMayProvideForRemovalWhereAppropriate := by
+  rcases h with ⟨_, _, _, _, hAccess, hSearch, hRefusal, hRemoval, _⟩
+  exact ⟨hAccess, hSearch, hRefusal, hRemoval⟩
+
+theorem section118_committee_public_exclusion_requires_justification
+    (p : ProvincialLegislaturePublicAccess) (h : p.valid) :
+    ¬ p.publicExcludedFromCommitteeSitting ∨
+      p.committeePublicExclusionReasonableAndJustifiable := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, hExclusion⟩
+  exact hExclusion
+
+/-- Aggregate Chapter 6 openness, privilege and public-access model. -/
+structure ProvincialLegislatureOpennessAndPrivilege where
+  internalArrangements : ProvincialLegislatureInternalArrangements
+  privilege : ProvincialLegislaturePrivilege
+  publicAccess : ProvincialLegislaturePublicAccess
+
+def ProvincialLegislatureOpennessAndPrivilege.valid
+    (p : ProvincialLegislatureOpennessAndPrivilege) : Prop :=
+  p.internalArrangements.valid ∧
+  p.privilege.valid ∧
+  p.publicAccess.valid
 
 /-- Doctors for Life: provincial legislatures must provide a meaningful
 opportunity to participate and take measures enabling the public to use it.
@@ -1591,9 +1770,10 @@ The theorem captures the procedural floor in section 118, not a complete
 fact-sensitive reasonableness analysis. -/
 theorem doctors_for_life_provincial_legislature_requires_meaningful_opportunity
     (p : ProvincialLegislatureOpennessAndPrivilege) (h : p.valid) :
-    p.meaningfulOpportunityProvided ∧ p.measuresEnableUseOfOpportunity := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hOpportunity, hEnablingMeasures, _⟩
-  exact ⟨hOpportunity, hEnablingMeasures⟩
+    p.publicAccess.meaningfulOpportunityProvided ∧
+    p.publicAccess.measuresEnableUseOfOpportunity := by
+  rcases h.2.2 with ⟨_, hOpportunity, hMeasures, _⟩
+  exact ⟨hOpportunity, hMeasures⟩
 
 /-- Sections 119–120: only the responsible provincial finance MEC may
 introduce a money Bill; the permitted ancillary subject matter is bounded. -/
