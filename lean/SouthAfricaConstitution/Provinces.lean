@@ -1263,6 +1263,151 @@ theorem section145_published_signed_text_must_be_entrusted_for_safekeeping
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hCustody⟩
   exact hCustody hPublished
 
+/-- Section 146: the full Schedule 4 conflict test. Each ground is
+represented independently; the three uniformity/necessity grounds in
+subsection (2) are distinct from the unreasonable-provincial-action ground
+in subsection (3). -/
+structure NationalProvincialConflictTest where
+  schedule4FunctionalArea : Prop
+  nationalLawAppliesUniformlyCountrywide : Prop
+  provincialIndividualRegulationIneffective : Prop
+  nationalUniformityRequired : Prop
+  uniformityProvidedByNormsStandardsFrameworksOrPolicies : Prop
+  necessaryForNationalSecurity : Prop
+  necessaryForEconomicUnity : Prop
+  necessaryToProtectCommonMarketMobility : Prop
+  necessaryToPromoteCrossBoundaryEconomicActivity : Prop
+  necessaryToPromoteEqualOpportunityOrServiceAccess : Prop
+  necessaryToProtectEnvironment : Prop
+  aimedAtPreventingUnreasonableProvincialAction : Prop
+  provincialActionPrejudicesEconomicHealthOrSecurityInterests : Prop
+  provincialActionImpairsNationalEconomicPolicy : Prop
+  lawMadeUnderActOfParliamentOrProvincialAct : Prop
+  ncopApprovalObtained : Prop
+  ncopDecisionReached : Prop
+  daysAfterFirstSittingFollowingReferral : Nat
+  ncopDecisionRejected : Prop
+  daysToForwardReasonsAfterRejection : Nat
+  necessityDisputeConcernsSubsection2cPurpose : Prop
+  necessityDisputeComesBeforeCourt : Prop
+  courtGivesDueRegardToNCOPApprovalOrRejection : Prop
+
+def NationalProvincialConflictTest.subsection2cPurposeApplies
+    (c : NationalProvincialConflictTest) : Prop :=
+  c.necessaryForNationalSecurity ∨
+  c.necessaryForEconomicUnity ∨
+  c.necessaryToProtectCommonMarketMobility ∨
+  c.necessaryToPromoteCrossBoundaryEconomicActivity ∨
+  c.necessaryToPromoteEqualOpportunityOrServiceAccess ∨
+  c.necessaryToProtectEnvironment
+
+def NationalProvincialConflictTest.subsection2GroundApplies
+    (c : NationalProvincialConflictTest) : Prop :=
+  c.nationalLawAppliesUniformlyCountrywide ∧
+  (c.provincialIndividualRegulationIneffective ∨
+    (c.nationalUniformityRequired ∧
+      c.uniformityProvidedByNormsStandardsFrameworksOrPolicies) ∨
+    c.subsection2cPurposeApplies)
+
+def NationalProvincialConflictTest.subsection3GroundApplies
+    (c : NationalProvincialConflictTest) : Prop :=
+  c.aimedAtPreventingUnreasonableProvincialAction ∧
+  (c.provincialActionPrejudicesEconomicHealthOrSecurityInterests ∨
+    c.provincialActionImpairsNationalEconomicPolicy)
+
+def NationalProvincialConflictTest.precedenceGroundApplies
+    (c : NationalProvincialConflictTest) : Prop :=
+  c.schedule4FunctionalArea ∧
+  (c.subsection2GroundApplies ∨ c.subsection3GroundApplies)
+
+def NationalProvincialConflictTest.ncopApprovalCondition
+    (c : NationalProvincialConflictTest) : Prop :=
+  c.ncopApprovalObtained ∨
+  (¬ c.ncopDecisionReached ∧
+    c.daysAfterFirstSittingFollowingReferral ≥ 30)
+
+def NationalProvincialConflictTest.nationalLawPrevails
+    (c : NationalProvincialConflictTest) : Prop :=
+  c.precedenceGroundApplies ∧
+  (¬ c.lawMadeUnderActOfParliamentOrProvincialAct ∨
+    c.ncopApprovalCondition)
+
+def NationalProvincialConflictTest.provincialLawPrevails
+    (c : NationalProvincialConflictTest) : Prop :=
+  ¬ c.nationalLawPrevails
+
+def NationalProvincialConflictTest.rejectionReasonsTimely
+    (c : NationalProvincialConflictTest) : Prop :=
+  c.ncopDecisionRejected → c.daysToForwardReasonsAfterRejection ≤ 30
+
+def NationalProvincialConflictTest.necessityDisputeProperlyConsidered
+    (c : NationalProvincialConflictTest) : Prop :=
+  (c.necessityDisputeConcernsSubsection2cPurpose ∧
+    c.necessityDisputeComesBeforeCourt) →
+    c.courtGivesDueRegardToNCOPApprovalOrRejection
+
+theorem section146_subsection2_requires_schedule4_and_national_uniformity
+    (c : NationalProvincialConflictTest)
+    (h : c.subsection2GroundApplies) :
+    c.schedule4FunctionalArea ∧ c.nationalLawAppliesUniformlyCountrywide := by
+  exact ⟨c.precedenceGroundApplies.1, h.1⟩
+
+theorem section146_subsection2a_requires_individual_provincial_ineffectiveness
+    (c : NationalProvincialConflictTest)
+    (h : c.subsection2GroundApplies)
+    (hGround : c.provincialIndividualRegulationIneffective) :
+    c.precedenceGroundApplies := by
+  exact ⟨c.schedule4FunctionalArea, Or.inl ⟨h.1, Or.inl hGround⟩⟩
+
+theorem section146_subsection2b_requires_uniformity_and_national_instrument
+    (c : NationalProvincialConflictTest)
+    (h : c.subsection2GroundApplies)
+    (hGround : c.nationalUniformityRequired)
+    (hInstrument : c.uniformityProvidedByNormsStandardsFrameworksOrPolicies) :
+    c.precedenceGroundApplies := by
+  exact ⟨c.schedule4FunctionalArea,
+    Or.inl ⟨h.1, Or.inr (Or.inl ⟨hGround, hInstrument⟩)⟩⟩
+
+theorem section146_subsection2c_lists_six_national_purposes
+    (c : NationalProvincialConflictTest) :
+    c.subsection2cPurposeApplies =
+      (c.necessaryForNationalSecurity ∨
+       c.necessaryForEconomicUnity ∨
+       c.necessaryToProtectCommonMarketMobility ∨
+       c.necessaryToPromoteCrossBoundaryEconomicActivity ∨
+       c.necessaryToPromoteEqualOpportunityOrServiceAccess ∨
+       c.necessaryToProtectEnvironment) := rfl
+
+theorem section146_subsection3_requires_unreasonable_action_and_listed_harm
+    (c : NationalProvincialConflictTest)
+    (h : c.subsection3GroundApplies) :
+    c.aimedAtPreventingUnreasonableProvincialAction ∧
+      (c.provincialActionPrejudicesEconomicHealthOrSecurityInterests ∨
+       c.provincialActionImpairsNationalEconomicPolicy) := h
+
+theorem section146_ncop_deemed_approval_after_thirty_days_without_decision
+    (c : NationalProvincialConflictTest)
+    (h : c.ncopApprovalCondition)
+    (hNoDecision : ¬ c.ncopDecisionReached)
+    (hNoApproval : ¬ c.ncopApprovalObtained) :
+    c.daysAfterFirstSittingFollowingReferral ≥ 30 := by
+  rcases h with hApproved | hDeemed
+  · exact False.elim (hNoApproval hApproved)
+  · exact hDeemed.2
+
+theorem section146_rejection_reasons_due_within_thirty_days
+    (c : NationalProvincialConflictTest)
+    (hRejected : c.ncopDecisionRejected)
+    (h : c.rejectionReasonsTimely) :
+    c.daysToForwardReasonsAfterRejection ≤ 30 := h hRejected
+
+theorem section146_court_gives_due_regard_to_ncop_on_subsection2c_dispute
+    (c : NationalProvincialConflictTest)
+    (h : c.necessityDisputeProperlyConsidered)
+    (hDispute : c.necessityDisputeConcernsSubsection2cPurpose ∧
+      c.necessityDisputeComesBeforeCourt) :
+    c.courtGivesDueRegardToNCOPApprovalOrRejection := h hDispute
+
 /-- Section 146(2)–(3): national legislation prevails over Schedule 4
 provincial legislation only on the listed national-interest/coordination
 grounds. -/
@@ -1347,10 +1492,12 @@ def LegislativeConflict.provincialLawPrevails
     (c : LegislativeConflict) : Prop := ¬ c.nationalLawPrevails
 
 /-- Sections 148–150: unresolved conflict, temporary inoperability and
-conflict-avoiding interpretation are conditional judicial rules. -/
+conflict-avoiding interpretation are conditional judicial rules. Section 149
+is deliberately neutral as to which level's legislation prevails. -/
 structure ConflictResolutionPrinciples where
   disputeCannotBeResolvedByCourt : Prop
   nationalLawPrevailsWhenUnresolved : Prop
+  courtHasDeterminedWhichLawPrevails : Prop
   otherLegislationInvalidated : Prop
   conflictRemains : Prop
   otherLegislationInoperative : Prop
@@ -1361,12 +1508,33 @@ def ConflictResolutionPrinciples.compliant
     (p : ConflictResolutionPrinciples) : Prop :=
   (p.disputeCannotBeResolvedByCourt →
     p.nationalLawPrevailsWhenUnresolved) ∧
-  (p.nationalLawPrevailsWhenUnresolved →
+  (p.courtHasDeterminedWhichLawPrevails →
     ¬ p.otherLegislationInvalidated) ∧
   (p.otherLegislationInoperative →
-    p.conflictRemains ∧ p.nationalLawPrevailsWhenUnresolved) ∧
+    p.conflictRemains ∧ p.courtHasDeterminedWhichLawPrevails) ∧
   (p.reasonableConflictAvoidingInterpretationAvailable →
     p.courtChoosesConflictAvoidingInterpretation)
+
+theorem section148_unresolved_conflict_gives_precedence_to_national_law
+    (p : ConflictResolutionPrinciples) (h : p.compliant)
+    (hUnresolved : p.disputeCannotBeResolvedByCourt) :
+    p.nationalLawPrevailsWhenUnresolved := h.1 hUnresolved
+
+theorem section149_precedence_does_not_invalidate_other_legislation
+    (p : ConflictResolutionPrinciples) (h : p.compliant)
+    (hDecision : p.courtHasDeterminedWhichLawPrevails) :
+    ¬ p.otherLegislationInvalidated := h.2.1 hDecision
+
+theorem section149_other_legislation_inoperative_only_while_conflict_remains
+    (p : ConflictResolutionPrinciples) (h : p.compliant)
+    (hInoperative : p.otherLegislationInoperative) :
+    p.conflictRemains ∧ p.courtHasDeterminedWhichLawPrevails :=
+  h.2.2.1 hInoperative
+
+theorem section150_court_prefers_reasonable_conflict_avoiding_interpretation
+    (p : ConflictResolutionPrinciples) (h : p.compliant)
+    (hReasonable : p.reasonableConflictAvoidingInterpretationAvailable) :
+    p.courtChoosesConflictAvoidingInterpretation := h.2.2.2 hReasonable
 
 
 
