@@ -471,6 +471,162 @@ theorem section61_4_special_delegate_designation_requires_concurrence
     d.premierConcurs ∧ d.entitledPartyLeadersConcur := by
   exact ⟨(h required).2.1, (h required).2.2.1⟩
 
+/-- Source record for section 61(2)(b): the pinned English corpus
+marks the paragraph omitted. This records source state, not operative law. -/
+structure Section61ParagraphBSourceRecord where
+  sourceMarksParagraphOmitted : Prop
+  operativeTextAvailableInPinnedSource : Prop
+
+def Section61ParagraphBSourceRecord.valid
+    (r : Section61ParagraphBSourceRecord) : Prop :=
+  r.sourceMarksParagraphOmitted ∧ ¬ r.operativeTextAvailableInPinnedSource
+
+theorem section61_2b_pinned_source_records_omission
+    (r : Section61ParagraphBSourceRecord) (h : r.valid) :
+    r.sourceMarksParagraphOmitted := h.1
+
+/-- Section 62(1): permanent-delegate nomination requires provincial
+legislature membership eligibility. -/
+structure Section62PermanentDelegateEligibility where
+  nominatedAsPermanentDelegate : Prop
+  eligibleForProvincialLegislatureMembership : Prop
+
+def Section62PermanentDelegateEligibility.valid
+    (e : Section62PermanentDelegateEligibility) : Prop :=
+  e.nominatedAsPermanentDelegate →
+    e.eligibleForProvincialLegislatureMembership
+
+/-- Section 62(2): appointment of a serving provincial legislator as a
+permanent delegate terminates provincial-legislature membership. -/
+structure Section62LegislatureMembershipCessation where
+  isProvincialLegislatureMember : Prop
+  appointedAsPermanentDelegate : Prop
+  ceasesProvincialLegislatureMembership : Prop
+
+def Section62LegislatureMembershipCessation.valid
+    (c : Section62LegislatureMembershipCessation) : Prop :=
+  (c.isProvincialLegislatureMember ∧ c.appointedAsPermanentDelegate) →
+    c.ceasesProvincialLegislatureMembership
+
+/-- Section 62(3)(a): term expiry is immediately before the first sitting
+of the provincial legislature after its next election. -/
+structure Section62PermanentDelegateTerm where
+  nextProvincialElectionOccurs : Prop
+  firstSittingOfNewLegislatureOccurs : Prop
+  termExpiresImmediatelyBeforeFirstSitting : Prop
+
+def Section62PermanentDelegateTerm.valid
+    (t : Section62PermanentDelegateTerm) : Prop :=
+  (t.nextProvincialElectionOccurs ∧ t.firstSittingOfNewLegislatureOccurs) →
+    t.termExpiresImmediatelyBeforeFirstSitting
+
+/-- Section 62(3)(b) is marked omitted in the pinned English source.
+No additional term-expiry event is inferred. -/
+structure Section62ParagraphBSourceRecord where
+  sourceMarksParagraphOmitted : Prop
+  operativeTextAvailableInPinnedSource : Prop
+
+def Section62ParagraphBSourceRecord.valid
+    (r : Section62ParagraphBSourceRecord) : Prop :=
+  r.sourceMarksParagraphOmitted ∧ ¬ r.operativeTextAvailableInPinnedSource
+
+theorem section62_3b_pinned_source_records_omission
+    (r : Section62ParagraphBSourceRecord) (h : r.valid) :
+    r.sourceMarksParagraphOmitted := h.1
+
+/-- Section 62(4): five independent cessation grounds. The two party
+grounds retain recall as a conjunct; absence retains the Council-rules
+condition. -/
+structure Section62PermanentDelegateCessation where
+  provincialLegislatureEligibilityLostOtherThanAppointment : Prop
+  becomesCabinetMember : Prop
+  provincialLegislatureConfidenceLost : Prop
+  recalledByNominatingPartyAfterConfidenceLoss : Prop
+  ceasesMembershipOfNominatingParty : Prop
+  recalledByNominatingPartyAfterMembershipLoss : Prop
+  absentFromCouncilWithoutPermission : Prop
+  councilRulesPrescribeLossForAbsenceCircumstances : Prop
+
+def Section62PermanentDelegateCessation.valid
+    (c : Section62PermanentDelegateCessation) : Prop :=
+  c.provincialLegislatureEligibilityLostOtherThanAppointment ∨
+  c.becomesCabinetMember ∨
+  (c.provincialLegislatureConfidenceLost ∧
+    c.recalledByNominatingPartyAfterConfidenceLoss) ∨
+  (c.ceasesMembershipOfNominatingParty ∧
+    c.recalledByNominatingPartyAfterMembershipLoss) ∨
+  (c.absentFromCouncilWithoutPermission ∧
+    c.councilRulesPrescribeLossForAbsenceCircumstances)
+
+/-- Section 62(5): permanent-delegate vacancies are filled under national
+legislation; the implementation mechanism remains an external dependency. -/
+structure Section62PermanentDelegateVacancy where
+  vacancyExists : Prop
+  nationalLegislationGovernsFilling : Prop
+  vacancyFilledInTermsOfNationalLegislation : Prop
+
+def Section62PermanentDelegateVacancy.valid
+    (v : Section62PermanentDelegateVacancy) : Prop :=
+  v.vacancyExists →
+    v.nationalLegislationGovernsFilling ∧
+    v.vacancyFilledInTermsOfNationalLegislation
+
+/-- Section 62(6): before performing NCOP functions, a permanent delegate
+must swear or affirm faithfulness to the Republic and obedience to the
+Constitution in accordance with Schedule 2. -/
+structure Section62PermanentDelegateOath where
+  beginsPerformingCouncilFunctions : Prop
+  oathOrAffirmationMadeBeforeFunctions : Prop
+  faithfulnessToRepublic : Prop
+  obedienceToConstitution : Prop
+  followsSchedule2 : Prop
+
+def Section62PermanentDelegateOath.valid
+    (o : Section62PermanentDelegateOath) : Prop :=
+  o.beginsPerformingCouncilFunctions →
+    o.oathOrAffirmationMadeBeforeFunctions ∧
+    o.faithfulnessToRepublic ∧ o.obedienceToConstitution ∧ o.followsSchedule2
+
+theorem section62_1_nomination_requires_legislature_eligibility
+    (e : Section62PermanentDelegateEligibility) (h : e.valid)
+    (nominated : e.nominatedAsPermanentDelegate) :
+    e.eligibleForProvincialLegislatureMembership := h nominated
+
+theorem section62_2_appointment_terminates_legislature_membership
+    (c : Section62LegislatureMembershipCessation) (h : c.valid)
+    (member : c.isProvincialLegislatureMember)
+    (appointed : c.appointedAsPermanentDelegate) :
+    c.ceasesProvincialLegislatureMembership := h ⟨member, appointed⟩
+
+theorem section62_3a_term_expires_before_first_new_legislature_sitting
+    (t : Section62PermanentDelegateTerm) (h : t.valid)
+    (election : t.nextProvincialElectionOccurs)
+    (sitting : t.firstSittingOfNewLegislatureOccurs) :
+    t.termExpiresImmediatelyBeforeFirstSitting := h ⟨election, sitting⟩
+
+theorem section62_4_cessation_has_one_of_five_constitutional_grounds
+    (c : Section62PermanentDelegateCessation) (h : c.valid) :
+    c.provincialLegislatureEligibilityLostOtherThanAppointment ∨
+    c.becomesCabinetMember ∨
+    (c.provincialLegislatureConfidenceLost ∧
+      c.recalledByNominatingPartyAfterConfidenceLoss) ∨
+    (c.ceasesMembershipOfNominatingParty ∧
+      c.recalledByNominatingPartyAfterMembershipLoss) ∨
+    (c.absentFromCouncilWithoutPermission ∧
+      c.councilRulesPrescribeLossForAbsenceCircumstances) := h
+
+theorem section62_5_vacancies_are_filled_under_national_legislation
+    (v : Section62PermanentDelegateVacancy) (h : v.valid)
+    (vacancy : v.vacancyExists) :
+    v.vacancyFilledInTermsOfNationalLegislation := (h vacancy).2
+
+theorem section62_6_oath_precedes_council_functions_and_tracks_schedule2
+    (o : Section62PermanentDelegateOath) (h : o.valid)
+    (begins : o.beginsPerformingCouncilFunctions) :
+    o.oathOrAffirmationMadeBeforeFunctions ∧
+      o.faithfulnessToRepublic ∧ o.obedienceToConstitution ∧ o.followsSchedule2 :=
+  h begins
+
 /-- Ontology: `ZA-CONST:Procedure` and `ZA-CONST:LegalNorm`. The Constitution distinguishes four principal legislative routes. -/
 inductive BillProcedure where
   | constitutionalAmendment
