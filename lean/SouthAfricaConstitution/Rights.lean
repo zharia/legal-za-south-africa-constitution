@@ -178,6 +178,8 @@ inductive ExpressImplementationForm where
   | reasonableLegislativeAndOtherMeasuresWithinAvailableResources
   | parliamentMustEnactLegislation
   | reasonableMeasuresForProgressiveAvailabilityAndAccessibility
+  | mustConsiderReasonableEducationalAlternatives
+  | nationalLegislationWithReviewAndReasonsFrameworkMustBeEnacted
   deriving DecidableEq, Repr
 
 /-- An express implementation duty attached to a particular right and
@@ -191,7 +193,7 @@ structure ExpressRightImplementationDuty where
 
 /-- Mandatory implementation provisions identified in the English
 constitutional source: ss 9(4), 24(1)(b), 25(5), 25(9), 26(2),
-27(2), 29(1)(b), 32(2) and 33(3). -/
+27(2), 29(1)(b)–(2), 32(2) and 33(3). -/
 def expressRightImplementationDuties : List ExpressRightImplementationDuty :=
   [ ⟨.equality, "9(4)", .nationalLegislationMustBeEnacted⟩
   , ⟨.environment, "24(b)", .reasonableLegislativeAndOtherMeasures⟩
@@ -200,12 +202,13 @@ def expressRightImplementationDuties : List ExpressRightImplementationDuty :=
   , ⟨.housing, "26(2)", .reasonableLegislativeAndOtherMeasuresWithinAvailableResources⟩
   , ⟨.healthFoodWaterSocialSecurity, "27(2)", .reasonableLegislativeAndOtherMeasuresWithinAvailableResources⟩
   , ⟨.education, "29(1)(b)", .reasonableMeasuresForProgressiveAvailabilityAndAccessibility⟩
+  , ⟨.education, "29(2)", .mustConsiderReasonableEducationalAlternatives⟩
   , ⟨.accessToInformation, "32(2)", .nationalLegislationMustBeEnacted⟩
-  , ⟨.justAdministrativeAction, "33(3)", .nationalLegislationMustBeEnacted⟩
+  , ⟨.justAdministrativeAction, "33(3)", .nationalLegislationWithReviewAndReasonsFrameworkMustBeEnacted⟩
   ]
 
-theorem section7_explicit_implementation_duty_inventory_has_nine_entries :
-    expressRightImplementationDuties.length = 9 := by rfl
+theorem section7_explicit_implementation_duty_inventory_has_ten_entries :
+    expressRightImplementationDuties.length = 10 := by rfl
 
 theorem section7_explicit_implementation_duty_inventory_has_no_duplicates :
     expressRightImplementationDuties.Nodup := by decide
@@ -238,12 +241,16 @@ theorem section29_one_b_requires_progressive_further_education_measures :
     ⟨.education, "29(1)(b)", .reasonableMeasuresForProgressiveAvailabilityAndAccessibility⟩ ∈
       expressRightImplementationDuties := by decide
 
+theorem section29_two_requires_consideration_of_reasonable_educational_alternatives :
+    ⟨.education, "29(2)", .mustConsiderReasonableEducationalAlternatives⟩ ∈
+      expressRightImplementationDuties := by decide
+
 theorem section32_two_requires_access_to_information_legislation :
     ⟨.accessToInformation, "32(2)", .nationalLegislationMustBeEnacted⟩ ∈
       expressRightImplementationDuties := by decide
 
 theorem section33_three_requires_administrative_justice_legislation :
-    ⟨.justAdministrativeAction, "33(3)", .nationalLegislationMustBeEnacted⟩ ∈
+    ⟨.justAdministrativeAction, "33(3)", .nationalLegislationWithReviewAndReasonsFrameworkMustBeEnacted⟩ ∈
       expressRightImplementationDuties := by decide
 
 /-- Sections 23(5) and 23(6) authorise, but do not compel, the enactment
