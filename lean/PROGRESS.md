@@ -783,3 +783,10 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - Lean CI run **2024** identified a namespace-resolution error in the proof exposing the two state-service exception routes. The underlying model declarations and the rest of the module built; the failing proof referenced the namespaced predicate without its namespace.
 - Corrected the proof to unfold `Section47MembershipEligibility.remuneratedStateServiceDisqualifies` explicitly and discharge the resulting propositional alternatives.
 - This correction is not considered verified until the subsequent full Lean CI run passes.
+
+
+### Sections 45–46 verification completed
+
+- Section 45: Lean CI run **2022** passed for commit `26adc08d5dd371ad99a93910069e3723dd52076d`; deployment run **2224** succeeded. The consolidated section 45 clause model, audit and remediation mappings are technically verified.
+- Section 46: Lean CI run **2023** passed for commit `b247bafb1ce5b467be008c14d30c6b60605ac38b`; deployment run **2225** succeeded. The section 46 clause model, audit and remediation mappings are technically verified.
+- Both sections remain PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review. Technical verification does not upgrade legal status.
