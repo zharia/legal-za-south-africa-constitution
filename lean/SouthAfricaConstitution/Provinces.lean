@@ -1341,7 +1341,7 @@ def ProvincialLegislatureDecision.valid
   (d.votesFor = d.votesAgainst →
     d.presidingMember ∧ d.presidingMemberCastsDecidingVote) ∧
   (d.presidingMemberCastsDecidingVote →
-    d.presidingMember ∧
+    d.presidingMember ∧ d.votesFor = d.votesAgainst ∧
     (d.presidingMemberCastsDecidingVoteFor ∨
      d.presidingMemberCastsDecidingVoteAgainst)) ∧
   (d.presidingMemberCastsDecidingVoteFor →
@@ -1397,7 +1397,14 @@ theorem section112_deciding_vote_must_choose_one_side
     (hCasts : d.presidingMemberCastsDecidingVote) :
     d.presidingMemberCastsDecidingVoteFor ∨
     d.presidingMemberCastsDecidingVoteAgainst :=
-  (h.2.2.1 hCasts).2
+  (h.2.2.1 hCasts).2.2
+
+theorem section112_deciding_vote_is_only_used_on_equal_votes
+    (d : ProvincialLegislatureDecision)
+    (h : d.valid)
+    (hCasts : d.presidingMemberCastsDecidingVote) :
+    d.votesFor = d.votesAgainst :=
+  (h.2.2.1 hCasts).2.1
 
 theorem section112_presiding_member_has_no_ordinary_deliberative_vote
     (d : ProvincialLegislatureDecision) (h : d.valid) :
