@@ -94,8 +94,8 @@ def main() -> None:
         item = int(audit["clause_path"])
         if audit["source_file"] != "en/schedule-2.md" or (int(audit["source_line_start"]), int(audit["source_line_end"])) != span:
             fail(f"Schedule 2 item {item} has an incorrect source span")
-        if audit["coverage_class"] != "PARTIAL" or audit["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
-            fail(f"Schedule 2 item {item} overstates its status")
+        if audit["coverage_class"] != "PARTIAL" or audit["legal_currency_status"] != "NOT_A_CURRENT_LAW_AUDIT":
+            fail(f"Schedule 2 item {item} overstates its status or implies historical-only legal effect")
         for declaration in audit["lean_declarations"].split("; "):
             if declaration not in schedules_source:
                 fail(f"Schedule 2 item {item} references a missing Lean declaration: {declaration}")
