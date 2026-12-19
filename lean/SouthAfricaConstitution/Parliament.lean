@@ -83,7 +83,7 @@ theorem section42_3_passes_legislation
 
 theorem section42_3_scrutinises_and_oversees_executive
     (m : NationalAssemblyMandate) (h : m.valid) :
-    m.scrutinisesAndOverseesExecutive := h.2.2.2.2.2.1
+    m.scrutinisesAndOverseesExecutive := h.2.2.2.2.2
 
 /-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:Power` and `ZA-CONST:Competence`. -/
 structure NCOPMandate where
