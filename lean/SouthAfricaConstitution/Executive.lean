@@ -577,4 +577,72 @@ def NationalExecutiveNoConfidence.valid
     ¬ m.motionTargetsCabinetExcludingPresident) ∧
   (m.motionTargetsPresident ∨ m.motionTargetsCabinetExcludingPresident)
 
+
+/-! ## Direct proof anchors: presidential office and succession (Sections 83–89) -/
+
+/-- Section 83: the President's constitutional status and core obligations
+are conjunctively represented; the duties are not reduced to mere titles. -/
+theorem section83_president_is_head_of_state_and_national_executive
+    (p : PresidentialOffice) (h : p.compliant) :
+    p.headOfState ∧ p.headOfNationalExecutive := ⟨h.1, h.2.1⟩
+
+theorem section83_president_must_respect_constitution_and_promote_unity
+    (p : PresidentialOffice) (h : p.compliant) :
+    p.upholdsDefendsAndRespectsConstitution ∧ p.promotesNationalUnityAndRepublic :=
+  ⟨h.2.2.1, h.2.2.2⟩
+
+/-- Section 84(2): all eleven listed presidential responsibility classes are
+retained as a finite enumeration. -/
+theorem section84_enumerated_functions_are_eleven :
+    section84EnumeratedFunctions.length = 11 := by rfl
+
+/-- Section 85: executive authority is vested in the President and exercised
+together with the other Cabinet members. -/
+theorem section85_authority_is_vested_in_president
+    (a : NationalExecutiveAuthority) (h : a.valid) :
+    a.authorityVestedInPresident ∧ a.exercisedWithOtherCabinetMembers :=
+  ⟨h.1, h.2.1⟩
+
+/-- Section 86(3): a vacancy election must occur within thirty days. -/
+theorem section86_vacancy_election_within_thirty_days
+    (e : PresidentialElection) (h : e.valid)
+    (hVacancy : e.fillsPresidentialVacancy) :
+    e.vacancyElectionWithinDays ≤ 30 := h.2.2.2.1 hVacancy
+
+/-- Section 87: assumption of office is required within five days and
+requires the prescribed President oath/affirmation. -/
+theorem section87_assumption_within_five_days
+    (a : PresidentialAssumptionOfOffice) (h : a.valid) :
+    a.daysAfterElection ≤ 5 := h.2.1
+
+theorem section87_assumption_requires_prescribed_presidential_oath
+    (a : PresidentialAssumptionOfOffice) (h : a.valid) :
+    a.schedule2Oath.officeholder = .president ∧ a.schedule2Oath.valid :=
+  ⟨h.2.2.1, h.2.2.2⟩
+
+/-- Section 88: the counted-term cap is two; the partial vacancy-filling
+period is excluded when the election fills a vacancy. -/
+theorem section88_counted_presidential_terms_at_most_two
+    (t : PresidentialTermLimit) (h : t.valid) :
+    t.completedOrCountedTerms ≤ 2 := h.1
+
+theorem section88_vacancy_period_excluded_from_term
+    (t : PresidentialTermLimit) (h : t.valid)
+    (hVacancy : t.electedToFillVacancy) :
+    t.partialVacancyPeriodExcluded := h.2 hVacancy
+
+/-- Section 89(1): removal is confined to the three enumerated grounds. -/
+theorem section89_removal_ground_is_one_of_three
+    (r : PresidentialRemoval) :
+    r.ground = .seriousViolationOfConstitutionOrLaw ∨
+      r.ground = .seriousMisconduct ∨
+      r.ground = .inabilityToPerformFunctions := by
+  cases r.ground <;> simp
+
+/-- Section 89(1): the supporting vote is at least two thirds of all
+National Assembly members. -/
+theorem section89_removal_requires_two_thirds
+    (r : PresidentialRemoval) (h : r.valid) :
+    r.votesFor * 3 ≥ r.totalAssemblyMembers * 2 := h
+
 end SouthAfricaConstitution.Executive
