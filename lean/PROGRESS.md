@@ -556,3 +556,12 @@ Until then, the project must be described as a substantial, compiling formal mod
 The recent medical-consent/National Health Act research is supplementary reference material only. It does not advance the primary constitutional formalisation milestone and must not become the project's organising workstream. No new constitutional test, section 7(2) duty, s 12(2)(c) interpretation or compliance conclusion is to be inferred from that research. Retain the material as a clearly separated external-authority record; do not expand it absent a concrete need arising from a constitutional text-to-model gap.
 
 The next work is to resume the ordered M1/M3 source-to-model queue: take the next open constitutional clause from the canonical chapter audit and remediation queue, compare its exact source span with the existing Lean representation, formalise only its express text and necessary structural dependencies, synchronise the chapter audit/remediation queue/review record, and run the relevant validators and Lean CI. Current-law reconciliation is a separate M2 task and must be based on enacted amendment and commencement instruments, not speculative interpretation.
+
+
+## Golden-path formalisation increment — Chapter 3 (19 December 2026)
+
+- Returned implementation to the constitutional text-to-model queue; the immediate target was the exact wording of sections 41(1)(g) and 41(1)(h)(iii) in the pinned `en/03.md` corpus.
+- Section 41(1)(g) expressly names geographical, functional and institutional integrity. `Government.lean` now represents those three dimensions independently, provides a three-item textual inventory and direct projection theorems for each component of the non-encroachment conjunction.
+- Section 41(1)(h)(iii) expressly contains both informing and consulting. The model now records these as two distinct actions and separate conduct fields, while correctly retaining six parent-level cooperation mechanisms because the Constitution presents them as six subparagraphs.
+- Updated the Chapter 3 audit, remediation queue and ontology mapping to match the new declarations. No new doctrine, case-law proposition, factual compliance assessment or inferred duty was introduced.
+- Verification is pending for this increment; do not mark the clauses complete until Lean compilation and repository guards pass.
