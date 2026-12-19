@@ -728,6 +728,39 @@ theorem section43_1_local_authority_cross_reference_section156
     (a : LegislativeAuthorityAllocation) (h : a.valid) :
     a.localAuthorityAsSetOutInSection156 := h.2.2.2.2.2
 
+/-- Section 45(1): the two Houses are jointly required to establish a
+joint rules committee. Its rule-making remit is confined here to the joint
+business of the Assembly and Council, and the inclusive list of matters in
+paragraphs (a)–(d) is retained as an explicit scope condition. -/
+structure Section45JointRulesCommitteeMandate where
+  NationalAssemblyAndNCOPMustEstablishJointRulesCommittee : Prop
+  committeeMustMakeRulesAndOrders : Prop
+  rulesAndOrdersConcernJointBusinessOfBothHouses : Prop
+  rulesAndOrdersIncludeMattersInParagraphsAThroughD : Prop
+
+def Section45JointRulesCommitteeMandate.valid
+    (m : Section45JointRulesCommitteeMandate) : Prop :=
+  m.NationalAssemblyAndNCOPMustEstablishJointRulesCommittee ∧
+  m.committeeMustMakeRulesAndOrders ∧
+  m.rulesAndOrdersConcernJointBusinessOfBothHouses ∧
+  m.rulesAndOrdersIncludeMattersInParagraphsAThroughD
+
+theorem section45_1_both_houses_must_establish_joint_rules_committee
+    (m : Section45JointRulesCommitteeMandate) (h : m.valid) :
+    m.NationalAssemblyAndNCOPMustEstablishJointRulesCommittee := h.1
+
+theorem section45_1_committee_must_make_rules_and_orders
+    (m : Section45JointRulesCommitteeMandate) (h : m.valid) :
+    m.committeeMustMakeRulesAndOrders := h.2.1
+
+theorem section45_1_rules_and_orders_concern_joint_business
+    (m : Section45JointRulesCommitteeMandate) (h : m.valid) :
+    m.rulesAndOrdersConcernJointBusinessOfBothHouses := h.2.2.1
+
+theorem section45_1_rules_and_orders_cover_enumerated_matters
+    (m : Section45JointRulesCommitteeMandate) (h : m.valid) :
+    m.rulesAndOrdersIncludeMattersInParagraphsAThroughD := h.2.2.2
+
 /-- Section 45: joint rules and committee arrangements for the joint
 business of both Houses, including constitutional review. -/
 structure JointRulesAndCommittees where
