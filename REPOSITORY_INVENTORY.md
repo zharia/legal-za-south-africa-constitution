@@ -26,7 +26,7 @@ This is a navigational inventory, not a certification that every source, transla
 
 ## 2. Source-language snapshot
 
-The repository contains eleven textual-language directories: English, Afrikaans, isiNdebele, Sepedi, Sesotho, siSwati, Setswana, Xitsonga, Tshivenda, isiXhosa and isiZulu. The directory names are legacy ISO-style abbreviations. Their presence does not establish that each translation is complete, authoritative, current or aligned clause-for-clause with the English baseline.
+The repository contains eleven textual-language directories: English, Afrikaans, isiNdebele, Sepedi, Sesotho, siSwati, Setswana, Xitsonga, Tshivenda, isiXhosa and isiZulu. The directory names are legacy ISO-style abbreviations. A directory-entry comparison confirms that all eleven language directories contain the same chapter, schedule, annexure and index filenames; the English directory alone additionally contains an `audio/` subdirectory. This is only structural parity: it does not establish that each translation is complete, authoritative, current or aligned clause-for-clause with the English baseline.
 
 The English corpus is pinned by `lean/SOURCE_MANIFEST.tsv` to baseline commit `e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49`, with 33 source-file Git object identities verified by CI. The repository's current language set reflects the pre-South-African-Sign-Language textual corpus; no twelfth textual-language directory is represented in this inventory. M1 must determine the provenance, completeness and legally relevant status of each available language corpus, without assuming that a signed language has a directly equivalent written text corpus.
 
