@@ -115,6 +115,17 @@ permission into a duty to legislate. Likewise, the mandatory implementation
 inventory does not silently transform every qualified right or every
 legislative permission into an immediate State duty.
 
+The canonical `SECTION7_DUTY_MATRIX.tsv` now carries these exact right-specific
+source references in all four duty rows for the relevant rights. The matrix
+therefore distinguishes the general section 7(2) inquiry from the express
+implementation clauses in sections 9(4), 24(b), 25(5), 25(9), 26(2), 27(2),
+29(1)(b), 29(2), 32(2) and 33(3). It also flags sections 23(5)–(6) as
+permissive legislative powers, not mandatory duties. The matrix validator
+requires these references to remain present. These source links do not imply
+that each of the four general duties is independently engaged for every
+right, nor that implementing legislation or measures exist, are adequate,
+or have discharged a duty.
+
 The clause audit and section review log link these declarations to the exact
 source spans. The affected clauses remain PARTIAL and
 `HISTORICAL_SOURCE_ONLY`; enactment, amendment/commencement, current-law,
