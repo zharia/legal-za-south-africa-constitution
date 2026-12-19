@@ -615,16 +615,12 @@ theorem section160_6_permits_committee_bylaws :
   simp [MunicipalCouncilBylawAuthority.mayPrescribe,
     section160_6_bylawSubjects]
 
-/-- Section 160(3)–(4): quorum is a majority; the four non-delegable
-decisions require a majority of all members; by-laws require notice and
-publication for comment. -/
+/-- Canonical section 160(3)–(4) vote validity: retain the quorum,
+attendance-bound ballot and applicable voting threshold from `validDecision`,
+and add the independently mandatory all-members majority plus notice and
+publication requirements whenever the matter is a by-law. -/
 def MunicipalCouncilVote.valid (v : MunicipalCouncilVote) : Prop :=
-  v.quorumSatisfied ∧ v.passed ∧
-  (v.concernsNonDelegableFunction →
-    v.votesFor * 2 > v.totalMembers) ∧
-  (v.passingBylaw →
-    v.allMembersGivenReasonableBylawNotice ∧
-    v.proposedBylawPublishedForPublicComment)
+  v.validDecision ∧ v.validBylawDecision
 
 
 /-! ## Section 139: provincial intervention in municipalities -/
