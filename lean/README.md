@@ -38,6 +38,7 @@ The repository-wide conceptual vocabulary is defined in [`../ontology/CORE_ONTOL
 - `SouthAfricaConstitution/Schedules.lean`: active schedule index and exhaustive Schedule 4/5 functional-area lists.
 - `SCHEDULE_COVERAGE.tsv`: source inventory for all ten schedules and four annexures.
 - `SCHEDULE1_CLAUSE_AUDIT.tsv`: six-item Schedule 1 source-to-model audit; all textual items are MODELLED, while the schedule remains PARTIAL pending illustration and current-law review.
+- `SCHEDULE2_CLAUSE_AUDIT.tsv`: six-item Schedule 2 source-to-model audit; all items remain PARTIAL while the complete oath texts and commitments are modelled.
 - `SCHEDULE_1A_MAP_REGISTER.tsv`: Schedule 1A Gazette map-reference inventory; geospatial boundary geometry remains unvalidated.
 - `FORMALIZATION_STATUS.md`: live coverage and audit checklist.
 - `STATUS_VOCABULARY.md`: canonical cross-register status dimensions and reporting rules.
