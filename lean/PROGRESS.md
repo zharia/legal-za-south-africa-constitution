@@ -818,3 +818,13 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 
 
 - Corrected the section 47 declaration trace in both the Chapter 4 audit and remediation queue to remove the auxiliary theorem deleted after its repeated Lean proof failures. The eligibility and exception predicates remain; the audit no longer references a non-existent declaration.
+
+
+## Verification completed: sections 47–50 — 19 December 2026
+
+- Section 47: after removing the failed auxiliary exception theorem and reconciling its audit/queue declaration trace, Lean CI run **2030** passed for commit `f69410298b84c0e354ae6e62adf35a40b422da1a`; deployment run **2232** succeeded.
+- Section 48: the clause-specific oath/affirmation model compiled in the same Lean CI run. It is a standalone unnumbered constitutional provision, so no synthetic subsection row was added to the indexed clause audit.
+- Section 49: clause-specific models for subsections (1)–(4) compiled in Lean CI run **2030**; deployment run **2232** succeeded.
+- Section 50: separate mandatory dissolution models for the President and Acting President compiled in Lean CI run **2030**; deployment run **2232** succeeded.
+- The audit and remediation queue now point to the clause-specific models for all indexed section 49 and 50 clauses. Section 48 is documented as an unnumbered provision.
+- All four sections remain PARTIAL / HISTORICAL_SOURCE_ONLY. Technical verification does not validate current law, resolve the meaning or application of the provisions, or establish factual compliance.
