@@ -32,7 +32,8 @@ The golden path is completion of the formalisation. Rechecking is systematic and
 - [x] Establish ontology mappings for all foundational Lean modules/declarations and canonical source, amendment, authority, clause-audit, proof and progress registers; record material gaps without duplicating existing types.
 - [ ] Extend ontology mapping from foundational declarations to all material clause-level structures, predicates, propositions and theorem declarations.
 - [x] Add lightweight validation for ontology TSV identifiers, uniqueness, relationship references, mapping paths and consistency with the canonical ontology; CI now runs the validator whenever ontology, governance or Lean files change.
-- [ ] Inventory all source, model, audit, authority, build and publication artefacts; identify stale, duplicate or conflicting trackers.
+- [x] Establish the initial source, model, audit, authority, ontology, build and publication artefact inventory in `REPOSITORY_INVENTORY.md`.
+- [ ] Complete per-language provenance/completeness review and file-level inventory of generated/publication assets; identify stale, duplicate or conflicting trackers.
 - [x] Reconcile current provision/clause counts against the canonical registers: 243 section headings remain UNASSESSED; of 1,700 clause/text records, 1,555 are PARTIAL, 24 MODELLED and 121 UNASSESSED.
 - [ ] Reconcile all remaining tracker and artefact counts against the actual tree; GitHub Issues queue is unavailable because Issues are disabled.
 - [ ] Establish a single canonical status vocabulary and ensure generated reports use it.
