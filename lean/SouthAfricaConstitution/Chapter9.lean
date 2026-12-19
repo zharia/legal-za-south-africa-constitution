@@ -10,7 +10,8 @@ and selected institution-specific constitutional functions.
 
 namespace SouthAfricaConstitution.Chapter9
 
-/-- Ontology: `ZA-CONST:Institution`. -/\ninductive Institution where
+/-- Ontology: `ZA-CONST:Institution`. -/
+inductive Institution where
   | publicProtector
   | southAfricanHumanRightsCommission
   | culturalReligiousAndLinguisticRightsCommission
@@ -27,7 +28,8 @@ def section181Institutions : List Institution :=
 theorem section181_establishes_six_institutions :
     section181Institutions.length = 6 := by rfl
 
-/-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:LegalStandard` and `ZA-CONST:Duty`. -/\nstructure InstitutionalIndependence where
+/-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:LegalStandard` and `ZA-CONST:Duty`. -/
+structure InstitutionalIndependence where
   independent : Prop
   subjectOnlyToConstitutionAndLaw : Prop
   impartialAndActsWithoutFearFavourOrPrejudice : Prop
