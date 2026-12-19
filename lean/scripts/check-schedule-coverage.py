@@ -124,6 +124,40 @@ def main() -> None:
             if declaration not in schedules_source:
                 fail(f"Schedule 3 item {item} references a missing Lean declaration: {declaration}")
 
+    schedule45_audit = ROOT / "lean" / "SCHEDULE45_CLAUSE_AUDIT.tsv"
+    with schedule45_audit.open(encoding="utf-8", newline="") as handle:
+        audit_reader = csv.DictReader(handle, delimiter="\t")
+        if audit_reader.fieldnames != expected_audit_columns:
+            fail("unexpected Schedule 4/5 clause-audit header")
+        schedule45_rows = list(audit_reader)
+    expected_schedule45_counts = {
+        "4.A": 33, "4.B": 15, "5.A": 12, "5.B": 23,
+    }
+    if len(schedule45_rows) != 83:
+        fail(f"Schedule 4/5 audit must contain 83 functional areas, found {len(schedule45_rows)}")
+    grouped_counts: dict[str, int] = {key: 0 for key in expected_schedule45_counts}
+    for audit in schedule45_rows:
+        item = audit["clause_path"]
+        group = ".".join(item.split(".")[:2])
+        if group not in grouped_counts:
+            fail(f"unknown Schedule 4/5 clause path: {item}")
+        grouped_counts[group] += 1
+        source = ROOT / audit["source_file"]
+        try:
+            start_line, end_line = int(audit["source_line_start"]), int(audit["source_line_end"])
+        except ValueError:
+            fail(f"invalid Schedule 4/5 source span for {item}")
+        source_lines = source.read_text(encoding="utf-8").splitlines()
+        if start_line != end_line or start_line < 1 or start_line > len(source_lines) or not source_lines[start_line - 1].lstrip().startswith("*"):
+            fail(f"Schedule 4/5 item {item} does not point to one source list item")
+        if audit["coverage_class"] != "PARTIAL" or audit["legal_currency_status"] != "NOT_A_CURRENT_LAW_AUDIT":
+            fail(f"Schedule 4/5 item {item} overstates its status")
+        for declaration in audit["lean_declarations"].split("; "):
+            if declaration not in schedules_source:
+                fail(f"Schedule 4/5 item {item} references a missing Lean declaration: {declaration}")
+    if grouped_counts != expected_schedule45_counts:
+        fail(f"Schedule 4/5 part counts differ from the source inventory: {grouped_counts}")
+
     for line, row in enumerate(rows, start=2):
         path = ROOT / row["source_file"]
         if not path.is_file():
@@ -151,6 +185,9 @@ def main() -> None:
         elif row["source_file"] == "en/schedule-3.md":
             if row["semantic_status"] != "PARTIAL" or row["model_mapping_status"] != "CLAUSE_AUDIT_PARTIAL":
                 fail("Schedule 3 must remain PARTIAL with its thirteen-item clause audit linked")
+        elif row["source_file"] in {"en/schedule-4.md", "en/schedule-5.md"}:
+            if row["semantic_status"] != "PARTIAL" or row["model_mapping_status"] != "CLAUSE_AUDIT_PARTIAL":
+                fail(f"{row['source_file']} must remain PARTIAL with its functional-area audit linked")
         elif row["semantic_status"] != "UNASSESSED":
             fail(
                 f"line {line}: schedule-level semantic status must remain UNASSESSED "
@@ -171,7 +208,7 @@ def main() -> None:
     print(
         f"Validated {len(rows)} schedule/annexure source files "
         f"({schedule_count} schedules, {annexure_count} annexures); "
-        "Schedule 1 has six MODELLED textual items; Schedules 2 and 3 have six and thirteen PARTIAL items respectively. All three remain PARTIAL at schedule level; the other eleven source files remain semantically UNASSESSED."
+        "Schedule 1 has six MODELLED textual items; Schedules 2 and 3 have six and thirteen PARTIAL items; Schedules 4 and 5 have 48 and 35 PARTIAL functional areas. All five remain PARTIAL at schedule level; the other nine source files remain semantically UNASSESSED."
     )
 
 
