@@ -122,6 +122,7 @@ def main() -> None:
         "REPOSITORY_INVENTORY.md",
         "lean/STATUS_VOCABULARY.md",
         "lean/SCHEDULE_COVERAGE.tsv",
+        "lean/SCHEDULE1_CLAUSE_AUDIT.tsv",
     })
     missing_paths = sorted(required_paths - mapped_paths)
     if missing_paths:
