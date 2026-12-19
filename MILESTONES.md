@@ -185,4 +185,4 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 
 - [x] Section 42(5): preserve the President's permissive 'may', extraordinary sitting, 'at any time', and special-business purpose as distinct formal elements. Lean CI run 1966 and deployment run 2168 passed; clause remains PARTIAL pending broader review/current-law reconciliation.
 
-- [ ] Section 42(6): represent the Cape Town default and the alternative Act route separately, preserving both section 76(1) and 76(5) cross-references. Pending Lean CI; clause remains PARTIAL pending broader review/current-law reconciliation.
+- [x] Section 42(6): represent the Cape Town default and the alternative Act route separately, preserving both section 76(1) and 76(5) cross-references. Lean CI run 1973 and deployment run 2175 passed; clause remains PARTIAL pending broader review/current-law reconciliation.
