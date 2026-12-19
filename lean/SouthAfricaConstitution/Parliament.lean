@@ -85,9 +85,9 @@ theorem section42_3_scrutinises_and_oversees_executive
     (m : NationalAssemblyMandate) (h : m.valid) :
     m.scrutinisesAndOverseesExecutive := h.2.2.2.2.2
 
-/-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:Power` and `ZA-CONST:Competence`. -/
-/-- Section 42(4) uses "mainly" to qualify the two listed means. Keep
-that textual qualifier explicit rather than treating the list as exhaustive. -/
+/-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:Power` and `ZA-CONST:Competence`.
+Section 42(4) uses "mainly" to qualify the two listed means. Keep that
+textual qualifier explicit rather than treating the list as exhaustive. -/
 inductive NCOPMandateMeansQualifier where
   | mainly
   deriving DecidableEq, Repr
