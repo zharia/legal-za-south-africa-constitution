@@ -182,3 +182,5 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - [ ] Update or close the associated GitHub Issue(s).
 - [ ] Record commit and CI evidence.
 - [ ] State the next unblocked golden-path task.
+
+- [ ] Section 42(5): preserve the President's permissive 'may', extraordinary sitting, 'at any time', and special-business purpose as distinct formal elements. Pending Lean CI; clause remains PARTIAL pending broader review/current-law reconciliation.
