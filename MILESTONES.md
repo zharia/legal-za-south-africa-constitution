@@ -264,3 +264,7 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 
 
 - [x] Sections 121–124: formalised Premier assent/reconsideration and Constitutional Court referral; challenge standing and 20%/30-day thresholds; interim suspension and costs preconditions; publication-based or Act-specified commencement; and signed-copy evidentiary status and post-publication custody. Added theorem anchors and synchronised all 15 indexed audit/remediation rows. Lean CI pending; clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
+
+
+- [ ] **Sections 125–127 — provincial executive authority and Premier functions:** added theorem anchors for Premier vesting/joint exercise, administrative capacity and national assistance, the NCOP 30-day dispute route, exclusive provincial-legislation implementation, provincial-constitution compliance, all four municipal assignment safeguards, and all six enumerated Premier function classes. Synchronised all 27 indexed audit/remediation rows. CI pending. Keep clauses PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation, provincial implementing-legislation review and independent legal review.
+- [ ] **Sections 119–124 validation repair:** Lean compilation passed all 37 targets, but the queue guard exposed a malformed Section 119 legal-currency cell. Corrected the queue and audit assessment; rerun CI is pending. Do not mark this block validated until all repository guards pass.
