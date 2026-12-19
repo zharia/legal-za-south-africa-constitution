@@ -639,7 +639,7 @@ theorem section130_removal_ground_is_constitutional_violation_misconduct_or_inab
     r.ground = .seriousViolationOfConstitutionOrLaw ∨
     r.ground = .seriousMisconduct ∨
     r.ground = .inabilityToPerformFunctions := by
-  cases hGround : r.ground <;> simp [hGround]
+  cases hGround : r.ground <;> simp
 
 
 structure PremierRemovalConsequences where
@@ -754,7 +754,7 @@ theorem section131_speaker_tier_requires_both_council_tiers_unavailable
     (hSource : a.source = .speakerPendingLegislatureDesignation) :
     a.premierDesignatedMemberUnavailable ∧
       a.councilDesignatedMemberUnavailable := by
-  exact (h.2.2.2.1 hSource).1
+  exact ⟨(h.2.2.2.1 hSource).1, (h.2.2.2.1 hSource).2.1⟩
 
 theorem section131_acting_premier_has_full_premier_powers
     (a : ActingPremierSuccession) (h : a.valid) :
