@@ -190,3 +190,5 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - [x] Section 43(1): represent national, provincial and local legislative authority vesting separately, retaining the section 44, 104 and 156 cross-references. Lean CI run 1980 and deployment run 2182 passed; clause remains PARTIAL pending broader review/current-law reconciliation.
 
 - [x] Section 44(1): distinguish the National Assembly and NCOP's enumerated legislative powers, preserving Schedule 5 and sections 74–76 qualifications. Lean CI run 1987 and deployment run 2189 passed; clause remains PARTIAL pending broader review/current-law reconciliation.
+
+- [ ] Section 44(2): formalise the permissive Schedule 5 intervention power, section 76(1) route, necessity condition and five enumerated grounds, including both elements of the fifth ground. Pending Lean CI; clause remains PARTIAL pending broader review/current-law reconciliation.
