@@ -285,8 +285,8 @@ theorem section44_1_6_ncop_considers_section75_legislation
     (p : NCOPSection44Powers) (h : p.valid) :
     p.mayConsiderOtherAssemblyLegislationUnderSection75 := h.2.2
 
-/-- Section 44(2) allows national intervention in Schedule 5 matters only
-when at least one enumerated national-interest ground is established. -/
+/-- Section 44(2): the five alternative grounds expressly listed for
+national intervention in a Schedule 5 functional area. -/
 inductive Schedule5InterventionGround where
   | nationalSecurity
   | economicUnity
@@ -294,6 +294,57 @@ inductive Schedule5InterventionGround where
   | minimumServiceStandards
   | preventUnreasonableProvincialPrejudice
   deriving DecidableEq, Repr
+
+/-- Section 44(2) preserves the permissive "may", the Schedule 5 subject
+matter, the section 76(1) legislative route, the necessity condition, and
+the five listed grounds. For the fifth ground, both provincial
+unreasonableness and prejudice to another province or the country are
+represented separately. -/
+inductive ParliamentSchedule5InterventionModality where
+  | may
+  deriving DecidableEq, Repr
+
+structure ParliamentSchedule5Intervention where
+  modality : ParliamentSchedule5InterventionModality
+  matterFallsWithinSchedule5 : Prop
+  legislationPassedInAccordanceWithSection76_1 : Prop
+  interventionIsNecessary : Prop
+  ground : Schedule5InterventionGround
+  provincialActionIsUnreasonable : Prop
+  provincialActionPrejudicesAnotherProvinceOrCountry : Prop
+
+def ParliamentSchedule5Intervention.valid
+    (i : ParliamentSchedule5Intervention) : Prop :=
+  i.modality = .may ∧
+  i.matterFallsWithinSchedule5 ∧
+  i.legislationPassedInAccordanceWithSection76_1 ∧
+  i.interventionIsNecessary ∧
+  (i.ground = .preventUnreasonableProvincialPrejudice →
+    i.provincialActionIsUnreasonable ∧
+    i.provincialActionPrejudicesAnotherProvinceOrCountry)
+
+theorem section44_2_preserves_permissive_may
+    (i : ParliamentSchedule5Intervention) (h : i.valid) :
+    i.modality = .may := h.1
+
+theorem section44_2_is_limited_to_schedule5_matter
+    (i : ParliamentSchedule5Intervention) (h : i.valid) :
+    i.matterFallsWithinSchedule5 := h.2.1
+
+theorem section44_2_requires_section76_1_route
+    (i : ParliamentSchedule5Intervention) (h : i.valid) :
+    i.legislationPassedInAccordanceWithSection76_1 := h.2.2.1
+
+theorem section44_2_requires_necessity
+    (i : ParliamentSchedule5Intervention) (h : i.valid) :
+    i.interventionIsNecessary := h.2.2.2.1
+
+theorem section44_2_fifth_ground_requires_unreasonable_prejudicial_action
+    (i : ParliamentSchedule5Intervention) (h : i.valid)
+    (hGround : i.ground = .preventUnreasonableProvincialPrejudice) :
+    i.provincialActionIsUnreasonable ∧
+      i.provincialActionPrejudicesAnotherProvinceOrCountry :=
+  h.2.2.2.2 hGround
 
 /-- Section 53(1): default National Assembly quorum and voting rule. -/
 structure AssemblyVote where
