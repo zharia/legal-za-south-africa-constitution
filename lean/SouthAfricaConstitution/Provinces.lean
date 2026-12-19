@@ -400,6 +400,86 @@ def ProvincialFunctionAssignment.valid
   a.agreementWithMunicipalCouncil ∧ a.consistentWithEnablingAct ∧
   a.proclaimedByPremier
 
+/-- Section 125: direct theorem anchors for vesting, joint exercise,
+administrative capacity, the NCOP dispute deadline and exclusive
+implementation of provincial legislation. -/
+theorem section125_authority_is_vested_in_premier
+    (a : ProvincialExecutiveAuthority) (h : a.valid) :
+    a.authorityVestedInPremier := h.1
+
+theorem section125_authority_is_exercised_with_executive_council
+    (a : ProvincialExecutiveAuthority) (h : a.valid) :
+    a.exercisedWithExecutiveCouncil := h.2.1
+
+theorem section125_schedule4_or_5_function_requires_capacity
+    (c : ProvincialExecutiveCapacity) (h : c.valid) :
+    c.administrativeCapacityForFunction := h.1
+
+theorem section125_national_government_must_assist_capacity_development
+    (c : ProvincialExecutiveCapacity) (h : c.valid) :
+    c.nationalGovernmentAssistsCapacityDevelopment := h.2.1
+
+theorem section125_capacity_dispute_referred_within_thirty_days
+    (c : ProvincialExecutiveCapacity) (h : c.valid)
+    (hDispute : c.capacityDisputeExists) :
+    c.disputesReferredToNCOPWithinDays ≤ 30 :=
+  h.2.2 hDispute
+
+theorem section125_provincial_legislation_implementation_is_exclusive
+    (a : ProvincialExecutiveAuthority) (h : a.valid) :
+    a.implementationOfProvincialLegislationExclusive := h.2.2.2.2.1
+
+theorem section125_executive_must_follow_provincial_constitution_if_present
+    (a : ProvincialExecutiveAuthority) (h : a.valid)
+    (hExists : a.provincialConstitutionExists) :
+    a.actsInAccordanceWithProvincialConstitution :=
+  h.2.2.2.2.2.2.2 hExists
+
+/-- Section 126: all express assignment safeguards are separately
+recoverable from the validity predicate. -/
+theorem section126_assignment_requires_enabling_act
+    (a : ProvincialFunctionAssignment) (h : a.valid) :
+    a.functionConferredByParliamentaryOrProvincialAct := h.1
+
+theorem section126_assignment_requires_municipal_agreement
+    (a : ProvincialFunctionAssignment) (h : a.valid) :
+    a.agreementWithMunicipalCouncil := h.2.1
+
+theorem section126_assignment_must_be_consistent_with_enabling_act
+    (a : ProvincialFunctionAssignment) (h : a.valid) :
+    a.consistentWithEnablingAct := h.2.2.1
+
+theorem section126_assignment_takes_effect_on_premier_proclamation
+    (a : ProvincialFunctionAssignment) (h : a.valid) :
+    a.proclaimedByPremier := h.2.2.2
+
+/-- Section 127: each enumerated Premier function is represented in the
+closed list; this is a textual catalogue, not an exhaustive account of
+all powers conferred elsewhere by the Constitution or legislation. -/
+theorem section127_assent_and_signing_is_enumerated :
+    PremierFunction.assentAndSignProvincialBills ∈ premierEnumeratedFunctions := by
+  simp [premierEnumeratedFunctions]
+
+theorem section127_bill_reconsideration_is_enumerated :
+    PremierFunction.referBillToLegislatureForReconsideration ∈ premierEnumeratedFunctions := by
+  simp [premierEnumeratedFunctions]
+
+theorem section127_constitutional_court_referral_is_enumerated :
+    PremierFunction.referBillToConstitutionalCourt ∈ premierEnumeratedFunctions := by
+  simp [premierEnumeratedFunctions]
+
+theorem section127_extraordinary_sitting_is_enumerated :
+    PremierFunction.summonExtraordinaryLegislatureSitting ∈ premierEnumeratedFunctions := by
+  simp [premierEnumeratedFunctions]
+
+theorem section127_commission_of_inquiry_is_enumerated :
+    PremierFunction.appointCommissionOfInquiry ∈ premierEnumeratedFunctions := by
+  simp [premierEnumeratedFunctions]
+
+theorem section127_referendum_power_is_enumerated :
+    PremierFunction.callReferendumUnderNationalLegislation ∈ premierEnumeratedFunctions := by
+  simp [premierEnumeratedFunctions]
+
 /-- Section 127: Premier's Head-of-Province functions. -/
 inductive PremierFunction where
   | assentAndSignProvincialBills
