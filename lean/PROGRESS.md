@@ -1,3 +1,16 @@
+## Latest increment — Chapter 6, Section 106 provincial legislature membership (20 December 2026)
+
+- Reworked the Section 106 membership model against the pinned source text. Eligibility now distinguishes citizenship and qualification to vote for the National Assembly from qualification to be an Assembly member.
+- Split the paid-state-service trigger into appointment by the state or service of the state, together with remuneration; retained the Premier/Executive Council exception and the separate compatible-office plus national-legislation declaration requirements.
+- Kept the three incompatible memberships distinct; represented unrehabilitated insolvency and a court declaration by a court of the Republic as separate exclusions.
+- Preserved every criminal-disqualification element: the post-commencement conviction trigger, sentence exceeding 12 months, absence of a fine option, domestic or equivalent foreign conduct, appeal-finality condition, and five years from completion of sentence.
+- Restricted the subsection (2) candidacy exception to the exclusions in subsection (1)(a) and (b); the (1)(c)–(e) exclusions remain, and national-legislation limits/conditions are explicit.
+- Modelled all three subsection (3) membership-loss grounds. Unauthorised absence is not sufficient by itself: the legislature's rules and orders must prescribe loss for the relevant circumstances. Subsection (4) separately requires a vacancy to be filled under national legislation without inventing that statute's mechanism.
+- Added direct theorem anchors for voter qualification, paid-service exceptions, incompatible memberships, insolvency, court declaration, criminal-disqualification timing, candidate conditions, membership-loss grounds, the rules-dependent absence condition and statutory vacancy filling.
+- Updated all 14 Section 106 clause-audit rows and all 14 matching remediation-queue rows to the clause-specific declarations and proof anchors. Rows remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Ontology review: existing eligibility, disqualification, membership, legislative procedure and legal-source concepts suffice; no ontology expansion was warranted.
+- Validation: early CI runs exposed two Lean proof-projection errors in the new paid-service and candidate-condition theorems. Both were corrected; final Lean CI [50545710032](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50545710032) passed all 37 default Lean build targets and the workflow's repository guards. No current-law or independent legal review is implied.
+
 ## Validation reconciliation — Chapter 6 Sections 103–105 (19 December 2026)
 
 - Section 103 and Section 104 Lean models and repository validators passed in CI run [50544439161](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50544439161), commit `a4ad0c3`. This run also validated the corrected Section 102 resignation proof in the Executive module.
