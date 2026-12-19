@@ -998,7 +998,9 @@ theorem section106_paid_state_service_requires_an_express_exception
     m.premierOrExecutiveCouncilMember ∨
       (m.compatibleOfficeFunctions ∧
        m.compatibleOfficeDeclaredByNationalLegislation) := by
-  exact (h.2.1 hPaid).elim Or.inl Or.inr
+  rcases h.2.1 with hNoPaid | hException
+  · exact (hNoPaid hPaid).elim
+  · exact hException
 
 theorem section106_incompatible_legislative_memberships_are_excluded
     (m : ProvincialLegislatureMembership) (h : m.eligible) :
@@ -1024,7 +1026,7 @@ theorem section106_candidate_exception_remains_subject_to_national_conditions
     m.candidateSatisfiesNationalLegislativeLimitsAndConditions := by
   rcases h with hEligible | hException
   · exact (hNotEligible hEligible).elim
-  · exact hException.2.2.2.2.2
+  · exact hException.2.2.2.2
 
 theorem section106_enumerated_membership_loss_grounds_are_sufficient
     (m : ProvincialLegislatureMembership)
@@ -1035,7 +1037,6 @@ theorem section106_enumerated_membership_loss_grounds_are_sufficient
 theorem section106_absence_loss_requires_legislative_rule
     (m : ProvincialLegislatureMembership)
     (h : m.lossGrounds)
-    (hAbsent : m.absentWithoutPermission)
     (hNotCeasedEligibility : ¬ m.ceasesToBeEligible)
     (hParty : ¬ m.ceasesMembershipOfNominatingParty) :
     m.legislatureRulesPrescribeLossForAbsence := by
