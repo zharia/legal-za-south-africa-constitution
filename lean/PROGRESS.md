@@ -11,6 +11,10 @@
 This file is the working progress ledger. It supersedes informal status summaries. Every item is classified as complete, in progress, or externally blocked. A checkbox is not marked complete merely because a heading or data type exists: semantic coverage requires the operative rule, qualifications, exceptions and temporal scope to be represented.
 
 
+## Latest repository state (19 December 2026)
+
+- **Core ontology established:** `ontology/CORE_ONTOLOGY.md` defines the canonical legal-domain concepts, relationships, mandatory distinctions, Lean mappings and governance rules; `ontology/TERMS.tsv` provides stable machine-readable identifiers. Repository `AGENTS.md`, root and Lean READMEs, and the milestone plan now require its reuse. Foundational Lean declarations in the provision, normative-annotation, rights, duty, authority, standard and evidence layers carry ontology references. This is an initial conceptual baseline, not a claim that all declarations or registers are fully mapped. M0 follow-up: complete the mapping audit and add lightweight TSV integrity validation.
+
 ## Latest repository state (18 December 2026)
 
 - **Chapter 1 clause refinements (18 December 2026):** the section 3(3) model now separates acquisition, loss and restoration as three required legislative subjects; section 6(2) models the duty as practical and positive measures directed to elevating status and advancing use, without incorrectly treating immediate outcomes as strict guarantees; section 6(4) separately requires legislative and other measures and distinguishes these from parity/equitable treatment; section 6(5)(a) now expressly models both promotion and creation of conditions for language development/use. The Chapter 1 audit was updated at the corresponding clause rows. Lean CI [run 1507](https://github.com/zharia/south-africa-constitution/actions/runs/50392094020) passed all build targets and repository guards. These refinements close specific modelling omissions only; the affected clauses remain PARTIAL pending current-law, doctrinal and factual work.
