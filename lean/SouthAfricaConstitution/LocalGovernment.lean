@@ -810,7 +810,7 @@ theorem section151_self_government_is_subject_to_higher_law
 or impede municipal ability or rights to exercise powers and functions. -/
 theorem section151_protects_municipal_power_and_function
     (m : MunicipalityStatus) (h : m.compliant) :
-    m.higherSphereDoesNotCompromiseMunicipalPowers := h.2.2.2.2.2
+    m.higherSphereDoesNotCompromiseMunicipalPowers := h.2.2.2.2
 
 /-- Section 152(1): the source text enumerates exactly five local-government
 objects. This is a structural count, not a claim that the objects are
