@@ -1676,6 +1676,310 @@ def NationalAssemblyPrivilege.valid
   p.noLiabilityForEvidenceDerivedFromProceedings ∧
   p.memberRemunerationDirectChargeOnNationalRevenueFund
 
+
+/-! ## Sections 54–59: clause-specific National Assembly formalisation -/
+
+/-- Section 54 is a standalone unnumbered provision. -/
+structure Section54NonMemberExecutiveParticipation where
+  presidentMayAttendAndSpeak : Prop
+  nonMemberCabinetMemberMayAttendAndSpeak : Prop
+  nonMemberDeputyMinisterMayAttendAndSpeak : Prop
+  subjectToAssemblyRulesAndOrders : Prop
+  mayNotVote : Prop
+
+def Section54NonMemberExecutiveParticipation.valid (p : Section54NonMemberExecutiveParticipation) : Prop :=
+  p.presidentMayAttendAndSpeak ∧ p.nonMemberCabinetMemberMayAttendAndSpeak ∧
+  p.nonMemberDeputyMinisterMayAttendAndSpeak ∧ p.subjectToAssemblyRulesAndOrders ∧ p.mayNotVote
+
+theorem section54_non_member_executive_participation (p : Section54NonMemberExecutiveParticipation)
+    (h : p.valid) : p.subjectToAssemblyRulesAndOrders ∧ p.mayNotVote := ⟨h.2.2.2.1, h.2.2.2.2⟩
+
+structure Section55LegislativeDisposition where
+  exercisingLegislativePower : Prop
+  legislationBeforeAssembly : Prop
+  mayConsider : Prop
+  mayPass : Prop
+  mayAmend : Prop
+  mayReject : Prop
+
+def Section55LegislativeDisposition.valid (p : Section55LegislativeDisposition) : Prop :=
+  p.exercisingLegislativePower ∧ (p.legislationBeforeAssembly →
+    (p.mayConsider ∧ p.mayPass ∧ p.mayAmend ∧ p.mayReject))
+
+theorem section55_1_a_legislative_disposition (p : Section55LegislativeDisposition)
+    (h : p.valid) : p.exercisingLegislativePower ∧
+    (p.legislationBeforeAssembly → (p.mayConsider ∧ p.mayPass ∧ p.mayAmend ∧ p.mayReject)) := h
+
+structure Section55LegislativeInitiative where
+  mayInitiateOrPrepare : Prop
+  isMoneyBill : Prop
+
+def Section55LegislativeInitiative.valid (p : Section55LegislativeInitiative) : Prop :=
+  p.mayInitiateOrPrepare → ¬ p.isMoneyBill
+
+theorem section55_1_b_money_bill_exclusion (p : Section55LegislativeInitiative)
+    (h : p.valid) (hm : p.mayInitiateOrPrepare) : ¬ p.isMoneyBill := h hm
+
+structure Section55ExecutiveAccountability where
+  mustProvideMechanisms : Prop
+  allNationalSphereExecutiveOrgansAccountable : Prop
+
+def Section55ExecutiveAccountability.valid (a : Section55ExecutiveAccountability) : Prop :=
+  a.mustProvideMechanisms ∧ a.allNationalSphereExecutiveOrgansAccountable
+
+theorem section55_2_a_accountability_mechanisms (a : Section55ExecutiveAccountability)
+    (h : a.valid) : a.mustProvideMechanisms ∧ a.allNationalSphereExecutiveOrgansAccountable := h
+
+structure Section55OversightScope where
+  mustMaintainOversight : Prop
+  nationalExecutiveAuthority : Prop
+  includesImplementationOfLegislation : Prop
+  anyOrganOfState : Prop
+
+def Section55OversightScope.valid (o : Section55OversightScope) : Prop :=
+  o.mustMaintainOversight ∧ o.nationalExecutiveAuthority ∧
+  o.includesImplementationOfLegislation ∧ o.anyOrganOfState
+
+theorem section55_2_b_oversight_scope (o : Section55OversightScope)
+    (h : o.valid) : o.mustMaintainOversight ∧ o.nationalExecutiveAuthority ∧
+    o.includesImplementationOfLegislation ∧ o.anyOrganOfState := h
+
+structure Section56Summons where
+  assemblyOrCommittee : Prop
+  anyPerson : Prop
+  evidenceOnOathOrAffirmation : Prop
+  productionOfDocuments : Prop
+
+def Section56Summons.valid (s : Section56Summons) : Prop :=
+  s.assemblyOrCommittee ∧ s.anyPerson ∧
+  (s.evidenceOnOathOrAffirmation ∨ s.productionOfDocuments)
+
+theorem section56_a_summons (s : Section56Summons) (h : s.valid) :
+    s.assemblyOrCommittee ∧ s.anyPerson ∧
+    (s.evidenceOnOathOrAffirmation ∨ s.productionOfDocuments) := h
+
+structure Section56ReportingRequirement where
+  assemblyOrCommittee : Prop
+  anyPersonOrInstitution : Prop
+  reportToAssemblyRequired : Prop
+
+def Section56ReportingRequirement.valid (r : Section56ReportingRequirement) : Prop :=
+  r.assemblyOrCommittee ∧ r.anyPersonOrInstitution ∧ r.reportToAssemblyRequired
+
+theorem section56_b_reporting_requirement (r : Section56ReportingRequirement)
+    (h : r.valid) : r.assemblyOrCommittee ∧ r.anyPersonOrInstitution ∧
+    r.reportToAssemblyRequired := h
+
+structure Section56Compulsion where
+  mayCompel : Prop
+  authorisedByNationalLegislationOrAssemblyRules : Prop
+  relatesToSummonsOrReportingRequirementUnderAOrB : Prop
+
+def Section56Compulsion.valid (c : Section56Compulsion) : Prop :=
+  c.mayCompel → c.authorisedByNationalLegislationOrAssemblyRules ∧
+    c.relatesToSummonsOrReportingRequirementUnderAOrB
+
+theorem section56_c_bounded_compulsion (c : Section56Compulsion) (h : c.valid)
+    (hc : c.mayCompel) : c.authorisedByNationalLegislationOrAssemblyRules ∧
+    c.relatesToSummonsOrReportingRequirementUnderAOrB := h hc
+
+structure Section56PetitionsAndSubmissions where
+  mayReceivePetitions : Prop
+  mayReceiveRepresentations : Prop
+  mayReceiveSubmissions : Prop
+  sourceIsInterestedPersonOrInstitution : Prop
+
+def Section56PetitionsAndSubmissions.valid (p : Section56PetitionsAndSubmissions) : Prop :=
+  p.mayReceivePetitions ∧ p.mayReceiveRepresentations ∧ p.mayReceiveSubmissions ∧
+    p.sourceIsInterestedPersonOrInstitution
+
+theorem section56_d_petitions_and_submissions (p : Section56PetitionsAndSubmissions)
+    (h : p.valid) : p.mayReceivePetitions ∧ p.mayReceiveRepresentations ∧
+    p.mayReceiveSubmissions ∧ p.sourceIsInterestedPersonOrInstitution := h
+
+structure Section57InternalControl where
+  mayDetermineAndControlInternalArrangements : Prop
+  mayDetermineAndControlProceedings : Prop
+  mayDetermineAndControlProcedures : Prop
+
+def Section57InternalControl.valid (r : Section57InternalControl) : Prop :=
+  r.mayDetermineAndControlInternalArrangements ∧
+  r.mayDetermineAndControlProceedings ∧ r.mayDetermineAndControlProcedures
+
+theorem section57_1_a_internal_control (r : Section57InternalControl)
+    (h : r.valid) : r.mayDetermineAndControlInternalArrangements ∧
+    r.mayDetermineAndControlProceedings ∧ r.mayDetermineAndControlProcedures := h
+
+structure Section57RulesAndOrders where
+  mayMakeRulesAndOrders : Prop
+  concerningAssemblyBusiness : Prop
+  dueRegardRepresentativeAndParticipatoryDemocracy : Prop
+  dueRegardAccountability : Prop
+  dueRegardTransparency : Prop
+  dueRegardPublicInvolvement : Prop
+
+def Section57RulesAndOrders.valid (r : Section57RulesAndOrders) : Prop :=
+  r.mayMakeRulesAndOrders → r.concerningAssemblyBusiness ∧
+    r.dueRegardRepresentativeAndParticipatoryDemocracy ∧ r.dueRegardAccountability ∧
+    r.dueRegardTransparency ∧ r.dueRegardPublicInvolvement
+
+theorem section57_1_b_due_regard (r : Section57RulesAndOrders) (h : r.valid)
+    (hm : r.mayMakeRulesAndOrders) : r.concerningAssemblyBusiness ∧
+    r.dueRegardRepresentativeAndParticipatoryDemocracy ∧ r.dueRegardAccountability ∧
+    r.dueRegardTransparency ∧ r.dueRegardPublicInvolvement := h hm
+
+structure Section57CommitteeFramework where
+  mustProvideForCommittees : Prop
+  establishment : Prop
+  composition : Prop
+  powers : Prop
+  functions : Prop
+  procedures : Prop
+  duration : Prop
+
+def Section57CommitteeFramework.valid (c : Section57CommitteeFramework) : Prop :=
+  c.mustProvideForCommittees ∧ c.establishment ∧ c.composition ∧ c.powers ∧
+    c.functions ∧ c.procedures ∧ c.duration
+
+theorem section57_2_a_committee_framework (c : Section57CommitteeFramework)
+    (h : c.valid) : c.mustProvideForCommittees ∧ c.establishment ∧ c.composition ∧
+    c.powers ∧ c.functions ∧ c.procedures ∧ c.duration := h
+
+structure Section57MinorityParticipation where
+  representedMinorityParty : Prop
+  assemblyAndCommitteeParticipation : Prop
+  consistentWithDemocracy : Prop
+
+def Section57MinorityParticipation.valid (m : Section57MinorityParticipation) : Prop :=
+  m.representedMinorityParty → m.assemblyAndCommitteeParticipation ∧ m.consistentWithDemocracy
+
+theorem section57_2_b_minority_participation (m : Section57MinorityParticipation)
+    (h : m.valid) (hm : m.representedMinorityParty) :
+    m.assemblyAndCommitteeParticipation ∧ m.consistentWithDemocracy := h hm
+
+structure Section57PartyAssistance where
+  partyRepresented : Prop
+  financialAndAdministrativeAssistance : Prop
+  proportionalToRepresentation : Prop
+  enablesPartyAndLeaderEffectivePerformance : Prop
+
+def Section57PartyAssistance.valid (a : Section57PartyAssistance) : Prop :=
+  a.partyRepresented → a.financialAndAdministrativeAssistance ∧
+    a.proportionalToRepresentation ∧ a.enablesPartyAndLeaderEffectivePerformance
+
+theorem section57_2_c_party_assistance (a : Section57PartyAssistance)
+    (h : a.valid) (hp : a.partyRepresented) :
+    a.financialAndAdministrativeAssistance ∧ a.proportionalToRepresentation ∧
+    a.enablesPartyAndLeaderEffectivePerformance := h hp
+
+structure Section57LeaderOfOpposition where
+  leaderOfLargestOppositionParty : Prop
+  mustBeRecognisedAsLeaderOfOpposition : Prop
+
+def Section57LeaderOfOpposition.valid (o : Section57LeaderOfOpposition) : Prop :=
+  o.leaderOfLargestOppositionParty → o.mustBeRecognisedAsLeaderOfOpposition
+
+theorem section57_2_d_opposition_leader_recognition (o : Section57LeaderOfOpposition)
+    (h : o.valid) (hl : o.leaderOfLargestOppositionParty) :
+    o.mustBeRecognisedAsLeaderOfOpposition := h hl
+
+structure Section58FreedomOfSpeech where
+  beneficiariesAreCabinetDeputyMinistersAndAssemblyMembers : Prop
+  freedomInAssembly : Prop
+  freedomInCommittees : Prop
+  subjectToRulesAndOrders : Prop
+
+def Section58FreedomOfSpeech.valid (p : Section58FreedomOfSpeech) : Prop :=
+  p.beneficiariesAreCabinetDeputyMinistersAndAssemblyMembers ∧
+    p.freedomInAssembly ∧ p.freedomInCommittees ∧ p.subjectToRulesAndOrders
+
+theorem section58_1_a_freedom_of_speech (p : Section58FreedomOfSpeech)
+    (h : p.valid) : p.beneficiariesAreCabinetDeputyMinistersAndAssemblyMembers ∧
+    p.freedomInAssembly ∧ p.freedomInCommittees ∧ p.subjectToRulesAndOrders := h
+
+structure Section58ProceedingsImmunity where
+  beneficiariesAreCabinetDeputyMinistersAndAssemblyMembers : Prop
+  noCivilOrCriminalProceedings : Prop
+  noArrestOrImprisonment : Prop
+  noDamages : Prop
+  coversAnythingSaidProducedOrSubmitted : Prop
+  coversAnythingRevealedAsResult : Prop
+
+def Section58ProceedingsImmunity.valid (i : Section58ProceedingsImmunity) : Prop :=
+  i.beneficiariesAreCabinetDeputyMinistersAndAssemblyMembers ∧
+    i.noCivilOrCriminalProceedings ∧ i.noArrestOrImprisonment ∧ i.noDamages ∧
+    i.coversAnythingSaidProducedOrSubmitted ∧ i.coversAnythingRevealedAsResult
+
+theorem section58_1_b_proceedings_immunity (i : Section58ProceedingsImmunity)
+    (h : i.valid) : i.beneficiariesAreCabinetDeputyMinistersAndAssemblyMembers ∧
+    i.noCivilOrCriminalProceedings ∧ i.noArrestOrImprisonment ∧ i.noDamages ∧
+    i.coversAnythingSaidProducedOrSubmitted ∧ i.coversAnythingRevealedAsResult := h
+
+structure Section58AdditionalPrivileges where
+  nationalLegislationMayPrescribeOtherPrivilegesAndImmunities : Prop
+
+def Section58AdditionalPrivileges.valid (p : Section58AdditionalPrivileges) : Prop :=
+  p.nationalLegislationMayPrescribeOtherPrivilegesAndImmunities
+
+theorem section58_2_other_privileges_by_national_law (p : Section58AdditionalPrivileges)
+    (h : p.valid) : p.nationalLegislationMayPrescribeOtherPrivilegesAndImmunities := h
+
+structure Section58MemberRemuneration where
+  salariesAllowancesOrBenefitsPayable : Prop
+  directChargeAgainstNationalRevenueFund : Prop
+
+def Section58MemberRemuneration.valid (r : Section58MemberRemuneration) : Prop :=
+  r.salariesAllowancesOrBenefitsPayable → r.directChargeAgainstNationalRevenueFund
+
+theorem section58_3_remuneration_direct_charge (r : Section58MemberRemuneration)
+    (h : r.valid) (hp : r.salariesAllowancesOrBenefitsPayable) :
+    r.directChargeAgainstNationalRevenueFund := h hp
+
+structure Section59PublicInvolvement where
+  mustFacilitatePublicInvolvement : Prop
+  legislativeAndOtherAssemblyProcesses : Prop
+  committeeProcesses : Prop
+
+def Section59PublicInvolvement.valid (p : Section59PublicInvolvement) : Prop :=
+  p.mustFacilitatePublicInvolvement ∧ p.legislativeAndOtherAssemblyProcesses ∧
+    p.committeeProcesses
+
+theorem section59_1_a_public_involvement (p : Section59PublicInvolvement)
+    (h : p.valid) : p.mustFacilitatePublicInvolvement ∧
+    p.legislativeAndOtherAssemblyProcesses ∧ p.committeeProcesses := h
+
+structure Section59OpenProceedings where
+  mustConductBusinessOpenly : Prop
+  assemblyAndCommitteeSittingsPublic : Prop
+  reasonableMeasuresTaken : Prop
+  measuresAreReasonable : Prop
+  mayRegulatePublicAndMediaAccess : Prop
+  maySearchPersons : Prop
+  mayRefuseEntryOrRemoveWhereAppropriate : Prop
+
+def Section59OpenProceedings.valid (p : Section59OpenProceedings) : Prop :=
+  p.mustConductBusinessOpenly ∧ p.assemblyAndCommitteeSittingsPublic ∧
+    ((p.mayRegulatePublicAndMediaAccess ∨ p.maySearchPersons ∨
+      p.mayRefuseEntryOrRemoveWhereAppropriate) →
+      p.reasonableMeasuresTaken ∧ p.measuresAreReasonable)
+
+theorem section59_1_b_open_public_proceedings (p : Section59OpenProceedings)
+    (h : p.valid) : p.mustConductBusinessOpenly ∧ p.assemblyAndCommitteeSittingsPublic ∧
+    ((p.mayRegulatePublicAndMediaAccess ∨ p.maySearchPersons ∨
+      p.mayRefuseEntryOrRemoveWhereAppropriate) →
+      p.reasonableMeasuresTaken ∧ p.measuresAreReasonable) := h
+
+structure Section59CommitteeExclusion where
+  publicOrMediaExcluded : Prop
+  reasonableAndJustifiableInOpenDemocraticSociety : Prop
+
+def Section59CommitteeExclusion.valid (e : Section59CommitteeExclusion) : Prop :=
+  e.publicOrMediaExcluded → e.reasonableAndJustifiableInOpenDemocraticSociety
+
+theorem section59_2_committee_exclusion (e : Section59CommitteeExclusion)
+    (h : e.valid) (he : e.publicOrMediaExcluded) :
+    e.reasonableAndJustifiableInOpenDemocraticSociety := h he
+
 /-- Sections 61–62: each provincial delegation designates permanent and
 special delegates; permanent delegates serve at the legislature's pleasure
 for a term not exceeding five years. -/

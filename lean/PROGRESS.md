@@ -856,3 +856,15 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - Earlier validation runs exposed two integration issues: an attempted edit to the pinned English source corpus (reverted, preserving its blob baseline), and a non-declaration phrase in the section 53(1) audit trace (replaced with the exact Lean declarations). No source-manifest refresh was performed.
 - The section 52 heading discrepancy remains documented rather than silently edited in the source corpus.
 - Sections 51–53 remain PARTIAL / HISTORICAL_SOURCE_ONLY. Technical compilation and repository validation do not establish current-law status or factual compliance.
+
+
+## Sections 54–59 formalisation increment — 19 December 2026
+
+- Section 54: standalone unnumbered participation provision for the President and non-member Cabinet members/Deputy Ministers; attendance and speech subject to Assembly rules, with no vote.
+- Section 55: permissive legislative dispositions and money-Bill exclusion separated from mandatory accountability mechanisms and oversight. National executive authority (including implementation of legislation) remains distinct from oversight of any organ of state.
+- Section 56: summons, reporting requirements, bounded compulsion and petitions/submissions formalised separately. Compulsion is tied to national legislation or Assembly rules and only to compliance with paragraphs (a) and (b).
+- Section 57: internal control, permissive rule-making with four due-regard considerations, committee framework, minority participation, proportional party assistance and Leader of the Opposition recognition separated.
+- Section 58: speech freedom, proceedings immunity, causal extension to matters revealed as a result, additional statutory privileges and direct-charge remuneration represented separately.
+- Section 59: public involvement, open business/public sittings, reasonable access/security measures and the committee-exclusion exception represented separately.
+- Legacy aggregate models retained for compatibility. Section 54 is unnumbered and is not assigned a synthetic audit row.
+- Legal status remains PARTIAL / HISTORICAL_SOURCE_ONLY. Verification pending; technical proof does not establish current-law status or factual compliance.

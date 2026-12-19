@@ -212,3 +212,5 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - [ ] Section 53: clause-specific treatment of voting quorums, majority of votes cast, tie-breaking vote and the two-thirds deliberative-vote exception.
 
 - [x] Sections 51–53: clause-specific treatment of National Assembly sittings, presiding officers and voting decisions. Lean CI 2037 and deployment 2239 passed for final commit `2a4bbb9f5a1dea3f9989f797ced9a2ecb8f7de90`. Preserved the pinned English corpus unchanged and recorded its duplicated section-heading number as a source discrepancy in `lean/SOURCE_BASELINE.md`. Remains PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
+
+- [ ] Sections 54–59: clause-specific formalisation of non-member executive participation, Assembly legislative and oversight powers, evidence and compulsion, internal rules and committees, privilege, and public access/involvement.
