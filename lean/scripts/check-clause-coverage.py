@@ -197,6 +197,14 @@ def main() -> None:
     if matched_unnumbered != set(unnumbered_by_span):
         fail("Unnumbered-source classifications do not match the generated clause register")
 
+    semantic_counts = {
+        status: sum(row["semantic_assessment"] == status for row in clauses)
+        for status in ("MODELLED", "PARTIAL", "UNASSESSED")
+    }
+    expected_semantic_counts = {"MODELLED": 64, "PARTIAL": 1556, "UNASSESSED": 80}
+    if semantic_counts != expected_semantic_counts:
+        fail(f"clause semantic totals differ from the audited baseline: {semantic_counts}")
+
     if defective_headings != 6:
         fail(f"expected six explicitly recorded missing/defective headings, found {defective_headings}")
 
