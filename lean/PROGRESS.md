@@ -918,3 +918,15 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - Updated the Chapter 4 clause audit and remediation queue for the Section 61(2)(b) source record and all 13 indexed Section 62 clause rows. The clause mappings now reference concrete Lean declarations rather than the legacy aggregate alone.
 - Section 62(3)(b), like 61(2)(b), remains an omission in the pinned historical source; no substitute expiry event is modelled.
 - Technical verification of this increment is pending. Current-law wording, amendment commencement, implementing legislation, Council rules and independent legal review remain outstanding. Sections 61–62 remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+
+## Section 63–65 NCOP sittings, presiding officers and decisions — 19 December 2026
+
+- Added clause-specific Section 63 models for Council control of its sitting calendar, presidential summoning of extraordinary sittings for special business, and the conjunctive conditions governing sittings away from Parliament's seat.
+- Added clause-specific Section 64 models for election of the Chairperson and two Deputies; the five-year permanent-delegate terms subject to earlier delegate-term expiry; the one-year rotating Deputy; election presiding authority; Schedule 3 Part A procedure; removal; and additional rule-bound presiding officers.
+- Added a Section 65(1) provincial decision model that makes the nine-province denominator, one vote per province, delegation-head casting, constitutional-exception qualification and five-province threshold explicit.
+- Added a Section 65(2) uniform delegation-authority procedure model preserving the section 76(1)/(2) enactment dependency.
+- Added clause-level theorem anchors for Sections 63–65 and replaced the corresponding coarse Chapter 4 audit mappings with concrete declaration references.
+- Repaired the remediation queue schema: `work_status` is a workflow state (`OPEN`), while `PARTIAL` remains the separate audit coverage classification. Removed surplus columns introduced by the earlier Section 62 update. The queue validator had rejected the conflation; no Lean type error caused that failure.
+- Updated all 14 indexed Section 63–65 audit and remediation rows. All remain PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law and amendment/commencement reconciliation, review of Council rules and Schedule 3, and independent legal analysis.
+- Section 64(4) in the pinned corpus carries a note that it was substituted by the Sixth Amendment Act of 2001. The model follows the displayed amended wording but does not independently certify its current legal status.
