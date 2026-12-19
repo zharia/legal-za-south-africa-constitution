@@ -2774,12 +2774,14 @@ structure Section66ExecutiveParticipation where
   cabinetMembersAndDeputyMinistersMayNotVote : Prop
   councilMayRequireCabinetMemberOrDeputyMinisterAttendance : Prop
   councilMayRequireNationalOrProvincialExecutiveOfficialAttendance : Prop
+  requiredAttendanceIsAtCouncilOrCommitteeMeeting : Prop
 
 def Section66ExecutiveParticipation.valid (p : Section66ExecutiveParticipation) : Prop :=
   p.cabinetMembersAndDeputyMinistersMayAttendAndSpeak ∧
   p.cabinetMembersAndDeputyMinistersMayNotVote ∧
   p.councilMayRequireCabinetMemberOrDeputyMinisterAttendance ∧
-  p.councilMayRequireNationalOrProvincialExecutiveOfficialAttendance
+  p.councilMayRequireNationalOrProvincialExecutiveOfficialAttendance ∧
+  p.requiredAttendanceIsAtCouncilOrCommitteeMeeting
 
 theorem section66_1_executive_attendance_is_non_voting
     (p : Section66ExecutiveParticipation)
@@ -2792,8 +2794,10 @@ theorem section66_2_council_may_require_executive_attendance
     (p : Section66ExecutiveParticipation)
     (h : p.valid) :
     p.councilMayRequireCabinetMemberOrDeputyMinisterAttendance ∧
-      p.councilMayRequireNationalOrProvincialExecutiveOfficialAttendance :=
-  ⟨h.2.2.1, h.2.2.2⟩
+      p.councilMayRequireNationalOrProvincialExecutiveOfficialAttendance ∧
+      p.requiredAttendanceIsAtCouncilOrCommitteeMeeting := by
+  rcases h with ⟨h1, h2, h3, h4, h5⟩
+  exact ⟨h3, h4, h5⟩
 
 /-- Section 67: up to ten part-time representatives, designated by organised
 local government under section 163, may participate when necessary; they
@@ -2922,6 +2926,8 @@ structure Section71CouncilPrivilege where
   noLiabilityForMatterRevealedByCouncilProceedings : Prop
   additionalPrivilegesMayBePrescribedByNationalLegislation : Prop
   permanentMemberRemunerationDirectChargeOnNationalRevenueFund : Prop
+  protectedMatterIsSaidProducedOrSubmittedToCouncilOrCommittee : Prop
+  protectedMatterIncludesAnythingRevealedAsResult : Prop
 
 def Section71CouncilPrivilege.valid (p : Section71CouncilPrivilege) : Prop :=
   p.protectedActorsIncludeDelegatesAndSections66And67Persons ∧
@@ -2931,7 +2937,9 @@ def Section71CouncilPrivilege.valid (p : Section71CouncilPrivilege) : Prop :=
   p.noDamagesForCouncilProceedings ∧
   p.noLiabilityForMatterRevealedByCouncilProceedings ∧
   p.additionalPrivilegesMayBePrescribedByNationalLegislation ∧
-  p.permanentMemberRemunerationDirectChargeOnNationalRevenueFund
+  p.permanentMemberRemunerationDirectChargeOnNationalRevenueFund ∧
+  p.protectedMatterIsSaidProducedOrSubmittedToCouncilOrCommittee ∧
+  p.protectedMatterIncludesAnythingRevealedAsResult
 
 theorem section71_1_proceeding_speech_and_immunity_protection
     (p : Section71CouncilPrivilege) (h : p.valid) :
@@ -2952,6 +2960,13 @@ theorem section71_3_permanent_member_remuneration_is_direct_charge
     (p : Section71CouncilPrivilege) (h : p.valid) :
     p.permanentMemberRemunerationDirectChargeOnNationalRevenueFund :=
   h.2.2.2.2.2.2.2
+
+theorem section71_1_immunity_scope_includes_submitted_material_and_derivatives
+    (p : Section71CouncilPrivilege) (h : p.valid) :
+    p.protectedMatterIsSaidProducedOrSubmittedToCouncilOrCommittee ∧
+    p.protectedMatterIncludesAnythingRevealedAsResult := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, hMatter, hDerived⟩
+  exact ⟨hMatter, hDerived⟩
 
 /-- Section 72: the Council must facilitate public involvement and conduct
 business openly; sittings and committee sittings are public subject to
