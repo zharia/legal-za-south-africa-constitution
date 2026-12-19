@@ -38,7 +38,8 @@ inductive ProvincialLegislativeBasis where
   | constitutionRequiresProvincialLegislation
   deriving DecidableEq, Repr
 
-/-- Ontology: `ZA-CONST:Competence` and `ZA-CONST:Power`. -/\nstructure ProvincialLegislativeAuthority where
+/-- Ontology: `ZA-CONST:Competence` and `ZA-CONST:Power`. -/
+structure ProvincialLegislativeAuthority where
   basis : ProvincialLegislativeBasis
   actsWithinConstitutionalLimits : Prop
   withinSchedule4FunctionalArea : Prop
