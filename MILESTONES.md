@@ -36,7 +36,7 @@ The golden path is completion of the formalisation. Rechecking is systematic and
 - [ ] Complete per-language provenance/completeness review and file-level inventory of generated/publication assets; identify stale, duplicate or conflicting trackers.
 - [x] Reconcile current provision/clause counts against the canonical registers: 243 section headings remain UNASSESSED; of 1,700 clause/text records, 1,555 are PARTIAL, 24 MODELLED and 121 UNASSESSED.
 - [ ] Reconcile all remaining tracker and artefact counts against the actual tree; GitHub Issues queue is unavailable because Issues are disabled.
-- [ ] Establish a single canonical status vocabulary and ensure generated reports use it.
+- [x] Establish `lean/STATUS_VOCABULARY.md` as the canonical cross-register status reference; generated semantic coverage reports use the canonical clause register and its validator. Keep register-specific axes distinct.
 
 **Acceptance:** a verified repository inventory, coherent tracker hierarchy, reproducible baseline and no ambiguous source of truth for project status; the core ontology is referenced consistently and its implementation gaps are visible.
 
