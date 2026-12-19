@@ -102,7 +102,7 @@ def main() -> None:
     initial = sum(row["integration_status"] == "INITIAL_REFERENCE_ONLY" for row in rows)
     if (targeted, lineage, initial) != (12, 1, 0):
         raise SystemExit(f"Unexpected bounded case-law integration counts: {(targeted, lineage, initial)}")
-    print(f"Validated {len(rows)} Constitutional Court authority records: {targeted} targeted propositions modelled, {lineage} remedial-lineage models, {initial} initial references; none is represented as fully integrated.")
+    print(f"Validated {len(rows)} Constitutional Court authority records: {targeted} targeted propositions modelled, {lineage} interpretive-lineage model, {initial} initial references; none is represented as fully integrated.")
 
 
 if __name__ == "__main__":
