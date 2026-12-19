@@ -532,13 +532,11 @@ structure AssemblyPublicParticipation where
 
 /-! ## House composition, privileges and parliamentary administration -/
 
-/-- Section 47: Assembly membership eligibility and disqualification.
-The model reflects currently enacted eligibility. The Constitution
-Twenty-Fourth Amendment Bill B13-2026 proposes a new paragraph (f) for former
-judges removed for gross misconduct and Chapter 9 appointees removed for
-misconduct. Parliament's tracker shows the Bill as sent for assent, while the
-Department of Justice amendment index still lists it as a Bill; do not treat
-paragraph (f) as operative until enactment and commencement are verified. -/
+/-- LEGACY aggregate for section 47. It is retained for compatibility only;
+the clause-specific Section47MembershipEligibility, Section47CandidacyPermission,
+Section47MembershipLoss and Section47VacancyFilling structures are the operative
+source mappings. Some older aggregate fields are broader approximations and
+must not be read as additional constitutional disqualifications. -/
 structure NationalAssemblyMemberEligibility where
   southAfricanCitizen : Prop
   qualifiedToVoteForAssembly : Prop
@@ -984,6 +982,174 @@ def JointRulesAndCommittees.valid (j : JointRulesAndCommittees) : Prop :=
   j.constitutionalReviewCommitteeMeetsAtLeastAnnually ∧
   j.jointBusinessAndCommitteeRulesProvided ∧
   j.jointCommitteePrivilegesEqualHousePrivileges
+
+
+/-- Section 47(1): eligibility is based on citizenship and qualification to
+vote, subject to the five express disqualification categories and the two
+specific exceptions within the remunerated state-service category. -/
+structure Section47MembershipEligibility where
+  citizen : Prop
+  qualifiedToVoteForNationalAssembly : Prop
+  remuneratedStateAppointmentOrService : Prop
+  isPresidentDeputyPresidentMinisterOrDeputyMinister : Prop
+  otherOfficeBearerFunctionsCompatibleWithAssemblyMembership : Prop
+  otherOfficeBearerDeclaredCompatibleByNationalLegislation : Prop
+  permanentNCOPDelegateOrProvincialOrMunicipalCouncillor : Prop
+  unrehabilitatedInsolvent : Prop
+  declaredOfUnsoundMindByCourtOfRepublic : Prop
+  convictedAfterSectionTookEffect : Prop
+  imprisonmentMonths : Nat
+  imprisonmentWithoutOptionOfFine : Prop
+  offenceCommittedInRepublic : Prop
+  offenceCommittedOutsideRepublic : Prop
+  foreignConductWouldBeOffenceInRepublic : Prop
+  appealAgainstConvictionOrSentenceDetermined : Prop
+  timeForAppealExpired : Prop
+  fiveYearsSinceSentenceCompleted : Prop
+
+def Section47MembershipEligibility.remuneratedStateServiceDisqualifies
+    (m : Section47MembershipEligibility) : Prop :=
+  m.remuneratedStateAppointmentOrService ∧
+  ¬ m.isPresidentDeputyPresidentMinisterOrDeputyMinister ∧
+  ¬ (m.otherOfficeBearerFunctionsCompatibleWithAssemblyMembership ∧
+    m.otherOfficeBearerDeclaredCompatibleByNationalLegislation)
+
+def Section47MembershipEligibility.criminalDisqualificationApplies
+    (m : Section47MembershipEligibility) : Prop :=
+  m.convictedAfterSectionTookEffect ∧
+  m.imprisonmentMonths > 12 ∧
+  m.imprisonmentWithoutOptionOfFine ∧
+  (m.offenceCommittedInRepublic ∨
+    (m.offenceCommittedOutsideRepublic ∧
+      m.foreignConductWouldBeOffenceInRepublic)) ∧
+  (m.appealAgainstConvictionOrSentenceDetermined ∨ m.timeForAppealExpired) ∧
+  ¬ m.fiveYearsSinceSentenceCompleted
+
+def Section47MembershipEligibility.eligible
+    (m : Section47MembershipEligibility) : Prop :=
+  m.citizen ∧ m.qualifiedToVoteForNationalAssembly ∧
+  ¬ m.remuneratedStateServiceDisqualifies ∧
+  ¬ m.permanentNCOPDelegateOrProvincialOrMunicipalCouncillor ∧
+  ¬ m.unrehabilitatedInsolvent ∧
+  ¬ m.declaredOfUnsoundMindByCourtOfRepublic ∧
+  ¬ m.criminalDisqualificationApplies
+
+theorem section47_1_eligibility_requires_citizenship
+    (m : Section47MembershipEligibility) (h : m.eligible) : m.citizen := h.1
+
+theorem section47_1_eligibility_requires_voting_qualification
+    (m : Section47MembershipEligibility) (h : m.eligible) :
+    m.qualifiedToVoteForNationalAssembly := h.2.1
+
+theorem section47_1_state_service_exclusion_is_qualified
+    (m : Section47MembershipEligibility) (h : m.eligible) :
+    ¬ m.remuneratedStateServiceDisqualifies := h.2.2.1
+
+theorem section47_1_membership_exclusion_for_ncops_and_other_legislatures
+    (m : Section47MembershipEligibility) (h : m.eligible) :
+    ¬ m.permanentNCOPDelegateOrProvincialOrMunicipalCouncillor := h.2.2.2.1
+
+theorem section47_1_unrehabilitated_insolvency_excludes
+    (m : Section47MembershipEligibility) (h : m.eligible) :
+    ¬ m.unrehabilitatedInsolvent := h.2.2.2.2.1
+
+theorem section47_1_court_declaration_exclusion
+    (m : Section47MembershipEligibility) (h : m.eligible) :
+    ¬ m.declaredOfUnsoundMindByCourtOfRepublic := h.2.2.2.2.2.1
+
+theorem section47_1_criminal_disqualification_exclusion
+    (m : Section47MembershipEligibility) (h : m.eligible) :
+    ¬ m.criminalDisqualificationApplies := h.2.2.2.2.2.2
+
+theorem section47_1_remunerated_state_service_exception_for_senior_executive
+    (m : Section47MembershipEligibility)
+    (h : m.remuneratedStateServiceDisqualifies = False) :
+    m.remuneratedStateAppointmentOrService = False ∨
+    m.isPresidentDeputyPresidentMinisterOrDeputyMinister ∨
+    (m.otherOfficeBearerFunctionsCompatibleWithAssemblyMembership ∧
+      m.otherOfficeBearerDeclaredCompatibleByNationalLegislation) := by
+  simp [remuneratedStateServiceDisqualifies] at h
+  rcases h with h | h | h
+  · exact Or.inl h
+  · exact Or.inr (Or.inl h)
+  · exact Or.inr (Or.inr h)
+
+/-- Section 47(2): the candidacy permission is confined to persons ineligible
+under subsection (1)(a) or (b), and remains subject to limits or conditions
+established by national legislation. -/
+structure Section47CandidacyPermission where
+  personIneligibleUnderSubsection1AOrB : Prop
+  mayBeCandidateForAssembly : Prop
+  nationalLegislationImposesApplicableLimitsOrConditions : Prop
+  compliesWithApplicableNationalLegislationLimitsOrConditions : Prop
+
+def Section47CandidacyPermission.valid
+    (c : Section47CandidacyPermission) : Prop :=
+  c.personIneligibleUnderSubsection1AOrB →
+    c.mayBeCandidateForAssembly ∧
+    (c.nationalLegislationImposesApplicableLimitsOrConditions →
+      c.compliesWithApplicableNationalLegislationLimitsOrConditions)
+
+theorem section47_2_a_or_b_ineligible_person_may_be_candidate
+    (c : Section47CandidacyPermission) (h : c.valid)
+    (hi : c.personIneligibleUnderSubsection1AOrB) :
+    c.mayBeCandidateForAssembly := (h hi).1
+
+theorem section47_2_applicable_legislative_candidate_conditions_apply
+    (c : Section47CandidacyPermission) (h : c.valid)
+    (hi : c.personIneligibleUnderSubsection1AOrB)
+    (hl : c.nationalLegislationImposesApplicableLimitsOrConditions) :
+    c.compliesWithApplicableNationalLegislationLimitsOrConditions :=
+  (h hi).2 hl
+
+/-- Section 47(3): each of the three specified events causes loss of
+membership; unauthorised absence is qualified by the Assembly's rules and
+orders prescribing loss in the relevant circumstances. -/
+structure Section47MembershipLoss where
+  ceasesToBeEligible : Prop
+  absentWithoutPermission : Prop
+  assemblyRulesPrescribeLossForThoseAbsenceCircumstances : Prop
+  ceasesToBeMemberOfNominatingParty : Prop
+  losesAssemblyMembership : Prop
+
+def Section47MembershipLoss.valid
+    (m : Section47MembershipLoss) : Prop :=
+  ((m.ceasesToBeEligible ∨
+    (m.absentWithoutPermission ∧
+      m.assemblyRulesPrescribeLossForThoseAbsenceCircumstances) ∨
+    m.ceasesToBeMemberOfNominatingParty) →
+    m.losesAssemblyMembership)
+
+theorem section47_3_ceasing_eligibility_causes_membership_loss
+    (m : Section47MembershipLoss) (h : m.valid)
+    (he : m.ceasesToBeEligible) : m.losesAssemblyMembership :=
+  h (Or.inl he)
+
+theorem section47_3_unauthorised_absence_requires_rule_prescribing_loss
+    (m : Section47MembershipLoss) (h : m.valid)
+    (ha : m.absentWithoutPermission)
+    (hr : m.assemblyRulesPrescribeLossForThoseAbsenceCircumstances) :
+    m.losesAssemblyMembership := h (Or.inr (Or.inl ⟨ha, hr⟩))
+
+theorem section47_3_ceasing_nominating_party_membership_causes_loss
+    (m : Section47MembershipLoss) (h : m.valid)
+    (hp : m.ceasesToBeMemberOfNominatingParty) :
+    m.losesAssemblyMembership := h (Or.inr (Or.inr hp))
+
+/-- Section 47(4): vacancies in the Assembly must be filled under national
+legislation. -/
+structure Section47VacancyFilling where
+  vacancyExists : Prop
+  vacancyFilledInTermsOfNationalLegislation : Prop
+
+def Section47VacancyFilling.valid
+    (v : Section47VacancyFilling) : Prop :=
+  v.vacancyExists → v.vacancyFilledInTermsOfNationalLegislation
+
+theorem section47_4_vacancy_must_be_filled_under_national_legislation
+    (v : Section47VacancyFilling) (h : v.valid)
+    (hv : v.vacancyExists) :
+    v.vacancyFilledInTermsOfNationalLegislation := h hv
 
 /-- Section 48: Assembly members swear or affirm before beginning their
 functions, using the Schedule 2 form. -/

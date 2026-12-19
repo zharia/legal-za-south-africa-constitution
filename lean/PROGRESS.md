@@ -765,3 +765,14 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - Updated all six section 46 audit and remediation rows (46(1), (1)(a)–(d), and (2)) to point to the clause-specific models.
 - The pre-existing `NationalAssemblyElection` aggregate remains as a legacy representation; the new structures are the clause-specific mappings.
 - Legal status remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not settle the content or current legal status of electoral legislation, the design of proportional representation, or factual compliance. Verification is pending.
+
+
+## Section 47 formalisation increment — 19 December 2026
+
+- Replaced the section-level-only mapping with clause-specific models for subsections (1)–(4), including the nested disqualification, exception and membership-loss grounds.
+- Section 47(1) now preserves citizenship and voting qualification as the eligibility basis; the remunerated state-service exclusion and its two express exceptions; the institutional membership exclusion; unrehabilitated insolvency; court declaration; and the detailed criminal-sentence disqualification.
+- The criminal model retains the post-commencement requirement, more-than-12-month threshold, absence of a fine option, domestic/qualifying foreign offence routes, appeal finalisation rule and five-year period after sentence completion.
+- Section 47(2) is a separate permissive candidacy model confined to ineligibility under subsection (1)(a) or (b), subject to applicable national legislative limits or conditions. It does not assert an automatic or unconditional candidacy right.
+- Section 47(3) separates its three membership-loss grounds. Unauthorised absence is conditional on Assembly rules prescribing loss for the relevant circumstances. Section 47(4)'s statutory vacancy-filling duty is modelled separately.
+- The older `NationalAssemblyMemberEligibility` and `AssemblyMembershipLoss` aggregates remain for compatibility only and are explicitly labelled legacy; broad approximations in them are not additional constitutional disqualifications.
+- Updated all 15 section 47 audit and remediation rows. All remain PARTIAL / HISTORICAL_SOURCE_ONLY; current-law reconciliation, amendment commencement, factual eligibility and statutory implementation remain outside this source-text formalisation. Verification is pending.

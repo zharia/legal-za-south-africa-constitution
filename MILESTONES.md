@@ -201,3 +201,5 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - [ ] Section 45: clause-specific formalisation of 45(1) and paragraphs (a)–(d), their enumerated subparagraphs, and 45(2) is implemented; mark technically verified only after Lean CI and deployment pass. Retain PARTIAL / HISTORICAL_SOURCE_ONLY status pending current-law reconciliation and independent legal review.
 
 - [ ] Section 46: clause-specific formalisation of the Assembly's membership range and electoral-system conditions in subsection (1), and the statutory membership-formula duty in subsection (2). Retain PARTIAL / HISTORICAL_SOURCE_ONLY status pending current-law reconciliation and independent legal review.
+
+- [ ] Section 47: clause-specific formalisation of eligibility, each disqualification and exception, the limited candidacy permission, the three membership-loss grounds, and statutory vacancy filling. Retain PARTIAL / HISTORICAL_SOURCE_ONLY status pending current-law reconciliation and independent legal review.
