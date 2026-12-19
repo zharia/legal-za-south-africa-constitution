@@ -1223,44 +1223,44 @@ theorem section144_speaker_must_submit_text_for_certification
 theorem section144_certification_requires_section142_procedure
     (p : ProvincialConstitutionProcedure) (h : p.valid) :
     p.courtCertifiesPassedInAccordanceWithSection142 := by
-  rcases h with ⟨_, _, _, _, _, _, hCertified142, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, hCertified142, _, _, _, _, _, _⟩
   exact hCertified142
 
 theorem section144_certification_requires_section143_compliance
     (p : ProvincialConstitutionProcedure) (h : p.valid) :
     p.courtCertifiesWholeTextCompliesWithSection143 := by
-  rcases h with ⟨_, _, _, _, _, _, _, hCertified143, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, hCertified143, _, _, _, _, _⟩
   exact hCertified143
 
 theorem section145_certified_text_requires_premier_assent_and_signature
     (p : ProvincialConstitutionProcedure) (h : p.valid) :
     p.premierAssentsAndSigns := by
-  rcases h with ⟨_, _, _, _, _, hAssent, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, hAssent, _, _, _, _⟩
   exact hAssent
 
 theorem section145_signed_text_must_be_published_in_national_gazette
     (p : ProvincialConstitutionProcedure) (h : p.valid) :
     p.publishedInNationalGovernmentGazette := by
-  rcases h with ⟨_, _, _, _, _, _, hPublished, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, hPublished, _, _, _⟩
   exact hPublished
 
 theorem section145_commencement_is_publication_or_later_constitutional_date
     (p : ProvincialConstitutionProcedure) (h : p.valid) :
     p.commencementOnPublicationOrLaterConstitutionalDate := by
-  rcases h with ⟨_, _, _, _, _, _, _, hCommencement, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, hCommencement, _, _⟩
   exact hCommencement
 
 theorem section145_signed_text_is_conclusive_evidence
     (p : ProvincialConstitutionProcedure) (h : p.valid) :
     p.signedTextConclusiveEvidence := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, hEvidence, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hEvidence, _⟩
   exact hEvidence
 
 theorem section145_published_signed_text_must_be_entrusted_for_safekeeping
     (p : ProvincialConstitutionProcedure) (h : p.valid)
     (hPublished : p.publishedInNationalGovernmentGazette) :
     p.signedTextEntrustedToConstitutionalCourt := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, hCustody⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hCustody⟩
   exact hCustody hPublished
 
 /-- Section 146(2)–(3): national legislation prevails over Schedule 4
