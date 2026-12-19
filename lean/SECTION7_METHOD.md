@@ -80,6 +80,45 @@ not be conflated with the main judgment. The bounded model in
 `HSFInstitutionalIndependenceAssessment` preserves that distinction.
 
 
+## Express right-specific implementation duties
+
+Section 7(2)'s four general duties must not be collapsed with specific
+implementation obligations imposed by the text of individual rights. The
+Lean inventory `expressRightImplementationDuties` records nine express
+mandatory provisions:
+
+| Source | Right | Textual form retained |
+|---|---|---|
+| s 9(4) | Equality | National legislation must be enacted to prevent or prohibit unfair discrimination. |
+| s 24(1)(b) | Environment | Reasonable legislative and other measures to protect the environment. |
+| s 25(5) | Property / land access | Reasonable legislative and other measures, within available resources, to foster conditions for equitable citizen access to land. |
+| s 25(9) | Property / tenure | Parliament must enact the legislation referred to in s 25(6). |
+| s 26(2) | Housing | Reasonable legislative and other measures, within available resources, for progressive realisation. |
+| s 27(2) | Health, food, water and social security | Reasonable legislative and other measures, within available resources, for progressive realisation of each listed right. |
+| s 29(1)(b) | Further education | Reasonable measures to make further education progressively available and accessible. |
+| s 32(2) | Access to information | National legislation must be enacted to give effect to the right. |
+| s 33(3) | Just administrative action | National legislation must be enacted to give effect to the rights. |
+
+The Lean catalogue preserves the differing legal forms and qualifications,
+proves that its nine entries are distinct, and supplies a source-specific
+membership theorem for each provision. It is a bounded inventory of express
+implementation clauses, not a claim that these are the only positive
+obligations anywhere in Chapter 2. It does not prove that the required laws
+or measures have been enacted, that they are adequate or reasonable, or that
+the State has complied.
+
+Sections 23(5) and 23(6) are modelled separately as permissive legislative
+powers: national legislation *may* regulate collective bargaining or
+recognise union-security arrangements. The model does not convert either
+permission into a duty to legislate. Likewise, the mandatory implementation
+inventory does not silently transform every qualified right or every
+legislative permission into an immediate State duty.
+
+The clause audit and section review log link these declarations to the exact
+source spans. The affected clauses remain PARTIAL and
+`HISTORICAL_SOURCE_ONLY`; enactment, amendment/commencement, current-law,
+authority and factual assessments remain open.
+
 ## Right-specific doctrinal starting points
 
 `SECTION7_DUTY_FRAMEWORK.tsv` supplies a separate, 108-row doctrinal starting point for every right/duty pair. Each row records the general meaning of the relevant duty, a right-specific inquiry, and the principal constitutional/judicial authorities identified for that right. Socio-economic rights receive their own Grootboom/Treatment Action Campaign/Mazibuko references; property and access-to-courts rows carry narrower authority qualifications.
@@ -145,10 +184,12 @@ does not infer that each of the four duties applies to every right.
 
 ## Binding authorities to integrate
 
-The initial authority inventory is recorded in `CASE_LAW_REGISTER.tsv` and
-validated by `scripts/check-case-law-register.py`. Every entry is deliberately
-marked `INITIAL_REFERENCE_ONLY`; this is an indexed starting point, not a
-completed case-law integration.
+The authority inventory is recorded in `CASE_LAW_REGISTER.tsv` and
+validated by `scripts/check-case-law-register.py`. Its twelve current entries
+are classified as eleven `TARGETED_PROPOSITION_MODELLED` and one
+`INTERPRETIVE_LINEAGE_MODELLED`. These are bounded proposition models, not
+complete integrations of the judgments, exhaustive later-treatment reviews
+or findings about present facts.
 
 - `Sonke Gender Justice NPC v President of the Republic of South Africa and
   Others` [2020] ZACC 26, paras 40–41 (nature of the four section 7(2)
