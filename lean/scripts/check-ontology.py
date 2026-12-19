@@ -125,6 +125,7 @@ def main() -> None:
         "lean/SCHEDULE1_CLAUSE_AUDIT.tsv",
         "lean/SCHEDULE2_CLAUSE_AUDIT.tsv",
         "lean/SCHEDULE3_CLAUSE_AUDIT.tsv",
+        "lean/SCHEDULE45_CLAUSE_AUDIT.tsv",
     })
     missing_paths = sorted(required_paths - mapped_paths)
     if missing_paths:
