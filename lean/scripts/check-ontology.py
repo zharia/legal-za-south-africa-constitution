@@ -119,6 +119,7 @@ def main() -> None:
         "lean/SECTION7_METHOD.md",
         "lean/README.md",
         "README.md",
+        "REPOSITORY_INVENTORY.md",
     })
     missing_paths = sorted(required_paths - mapped_paths)
     if missing_paths:
