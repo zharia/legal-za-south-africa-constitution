@@ -38,6 +38,7 @@
 
 - [x] Refine section 160(3)–(4) voting: strict majority quorum, attendance-bounded ballots, separate majority thresholds for non-delegable and ordinary matters, an independently enforced all-members majority for by-law votes, by-law notice/publication conditions, positive projection proofs and exact-half negative boundary proofs. The initial CI failure exposed an exact remediation-queue trace mismatch; all 29 section 160 queue rows were synchronised with the chapter audit.
 - [x] Model section 160(5)–(6) as permissive powers, not duties: national legislation may prescribe criteria for Council size, committee-election eligibility and committee size; Municipal Councils may make by-laws on internal arrangements, business/proceedings and committee matters. The chapter audit and ontology mapping include these declarations. Current-law and actual enactment/application review remain open.
+- [x] Separate section 160(7) open-business/closure rules from section 160(8) participation entitlements and national regulatory power. The model distinguishes Council sittings from committee sittings, participation in Council from committee proceedings, and the mandatory fair-representation/democratic standards from the permissive national regulation power. The model remains bounded; enacted regulations and actual compliance are not assessed.
 
 
 ## Suffix-bearing provision references
