@@ -91,24 +91,24 @@ structure ProvincialLegislatureGeneralPowers where
 
 def ProvincialLegislatureGeneralPowers.valid
     (p : ProvincialLegislatureGeneralPowers) : Prop :=
-  p.mayPassOrAmendProvincialConstitutionUnderSections142And143 →
-    p.provincialConstitutionPassedUnderSections142And143 ∧
-    p.boundOnlyByNationalConstitutionAndIfPassedProvincialConstitution ∧
-    p.actsInAccordanceWithNationalConstitution ∧
-    p.actsWithinLimitsOfNationalConstitution ∧
-    (p.provincialConstitutionExists →
-      (p.boundByProvincialConstitutionIfPassed ∧
-       p.actsInAccordanceWithProvincialConstitutionIfPassed ∧
-       p.actsWithinLimitsOfProvincialConstitutionIfPassed)) ∧
-    p.mayAssignAnyLegislativePowerToMunicipalCouncilInProvince ∧
-    (p.mayRequestProvinceNameChange →
-      p.nameChangeResolutionVotesFor * 3 ≥ p.totalLegislatureMembers * 2 ∧
-      p.nameChangeResolutionVotesFor ≤ p.totalLegislatureMembers) ∧
-    p.mayRecommendNationalLegislationOutsideCompetence ∧
-    p.mayRecommendLegislationWhereActOfParliamentPrevails ∧
-    (p.provincialLegislationConcernsSchedule4Power ∧
+  p.mayPassOrAmendProvincialConstitutionUnderSections142And143 ∧
+  p.boundOnlyByNationalConstitutionAndIfPassedProvincialConstitution ∧
+  p.actsInAccordanceWithNationalConstitution ∧
+  p.actsWithinLimitsOfNationalConstitution ∧
+  (p.provincialConstitutionExists →
+    (p.provincialConstitutionPassedUnderSections142And143 ∧
+     p.boundByProvincialConstitutionIfPassed ∧
+     p.actsInAccordanceWithProvincialConstitutionIfPassed ∧
+     p.actsWithinLimitsOfProvincialConstitutionIfPassed)) ∧
+  p.mayAssignAnyLegislativePowerToMunicipalCouncilInProvince ∧
+  (p.mayRequestProvinceNameChange →
+    p.nameChangeResolutionVotesFor * 3 ≥ p.totalLegislatureMembers * 2 ∧
+    p.nameChangeResolutionVotesFor ≤ p.totalLegislatureMembers) ∧
+  p.mayRecommendNationalLegislationOutsideCompetence ∧
+  p.mayRecommendLegislationWhereActOfParliamentPrevails ∧
+  ((p.provincialLegislationConcernsSchedule4Power ∧
       (p.matterReasonablyNecessaryForEffectiveExercise ∨
-       p.matterIncidentalToEffectiveExercise) →
+       p.matterIncidentalToEffectiveExercise)) →
       p.treatedAsSchedule4LegislationForAllPurposes)
 
 theorem section104_legislative_authority_is_vested_in_provincial_legislature
@@ -120,25 +120,25 @@ theorem section104_name_change_request_requires_two_thirds
     (p : ProvincialLegislatureGeneralPowers)
     (h : p.valid)
     (hRequest : p.mayRequestProvinceNameChange) :
-    p.nameChangeResolutionVotesFor * 3 ≥ p.totalLegislatureMembers * 2 :=
-  (h hRequest).1
+    p.nameChangeResolutionVotesFor * 3 ≥ p.totalLegislatureMembers * 2 := by
+  exact (h.2.2.2.2.2.2.1 hRequest).1
 
 theorem section104_name_change_votes_cannot_exceed_members
     (p : ProvincialLegislatureGeneralPowers)
     (h : p.valid)
     (hRequest : p.mayRequestProvinceNameChange) :
-    p.nameChangeResolutionVotesFor ≤ p.totalLegislatureMembers :=
-  (h hRequest).2.1
+    p.nameChangeResolutionVotesFor ≤ p.totalLegislatureMembers := by
+  exact (h.2.2.2.2.2.2.1 hRequest).2
 
 theorem section104_provincial_constitution_constraints_are_conditional
     (p : ProvincialLegislatureGeneralPowers)
     (h : p.valid)
-    (hPassesConstitution : p.mayPassOrAmendProvincialConstitutionUnderSections142And143)
     (hExists : p.provincialConstitutionExists) :
+    p.provincialConstitutionPassedUnderSections142And143 ∧
     p.boundByProvincialConstitutionIfPassed ∧
     p.actsInAccordanceWithProvincialConstitutionIfPassed ∧
-    p.actsWithinLimitsOfProvincialConstitutionIfPassed :=
-  ((h hPassesConstitution).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2) hExists
+    p.actsWithinLimitsOfProvincialConstitutionIfPassed := by
+  exact h.2.2.2.2.1 hExists
 
 theorem section104_schedule4_incidental_legislation_classification
     (p : ProvincialLegislatureGeneralPowers)
@@ -147,9 +147,10 @@ theorem section104_schedule4_incidental_legislation_classification
     (hNecessaryOrIncidental :
       p.matterReasonablyNecessaryForEffectiveExercise ∨
       p.matterIncidentalToEffectiveExercise) :
-    p.treatedAsSchedule4LegislationForAllPurposes :=
-  h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+    p.treatedAsSchedule4LegislationForAllPurposes := by
+  exact h.2.2.2.2.2.2.2.2.2.2.2
     ⟨hSchedule4, hNecessaryOrIncidental⟩
+
 /-- Section 105: a provincial legislature has 30–80 members, elected through
 a nationally prescribed, proportional system based on the province's segment
 of the common voters roll, with minimum voting age 18. -/
