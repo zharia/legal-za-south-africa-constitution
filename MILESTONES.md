@@ -15,6 +15,7 @@ The golden path is completion of the formalisation. Rechecking is systematic and
 
 - GitHub Issues are the actionable queue; each issue is assigned to one milestone.
 - Update this plan and `lean/PROGRESS.md` as work advances.
+- At each milestone task, check ontology impact. Where reusable concepts, relationships or implementation mappings change, update `ontology/CORE_ONTOLOGY.md`, `TERMS.tsv` and `MAPPING_REGISTER.tsv` together; run the ontology validator. Do not manufacture ontology changes where none are warranted.
 - Existing registers and chapter audits remain canonical detailed evidence; this plan does not duplicate their row-level content.
 - Existing status counts are snapshots, not completion claims. Reconcile them against the live repository before reporting totals.
 - Do not mark a milestone complete until its acceptance criteria are evidenced in committed records and relevant CI.
