@@ -16,7 +16,7 @@ reconciliation is incomplete and is tracked explicitly.
 
 ## Core ontology
 
-The repository-wide conceptual vocabulary is defined in [`../ontology/CORE_ONTOLOGY.md`](../ontology/CORE_ONTOLOGY.md), with stable identifiers in [`../ontology/TERMS.tsv`](../ontology/TERMS.tsv). The ontology is authoritative for shared domain meanings; Lean is the formal implementation layer. Existing declarations should be mapped to ontology concepts rather than duplicated. The mapping is descriptive and does not imply complete implementation.
+The repository-wide conceptual vocabulary is defined in [`../ontology/CORE_ONTOLOGY.md`](../ontology/CORE_ONTOLOGY.md), with stable identifiers in [`../ontology/TERMS.tsv`](../ontology/TERMS.tsv). The ontology is authoritative for shared domain meanings; Lean is the formal implementation layer. Existing declarations should be mapped to ontology concepts rather than duplicated. The [mapping register](../ontology/MAPPING_REGISTER.tsv) records declaration and module mappings and their limitations. `scripts/check-ontology.py` validates ontology identifiers, term-index parity, relationship references, mapping paths and Lean references in CI. The mapping is descriptive and does not imply complete implementation.
 
 ## Architecture
 
