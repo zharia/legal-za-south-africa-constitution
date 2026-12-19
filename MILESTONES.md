@@ -104,6 +104,7 @@ The golden path is completion of the formalisation. Rechecking is systematic and
 **Status: IN PROGRESS**
 
 - [x] Add the initial right-specific Constitutional Court authority pointer for section 11 / protect from *Carmichele* [2001] ZACC 22 paras 44–45; enforce the exact matrix citation and retain INITIAL_REFERENCE_ONLY status. Further doctrinal integration, later treatment and contextual assessment remain open.
+- [x] Add the initial right-specific Constitutional Court authority pointer for section 10 dignity / respect from *Dawood* [2000] ZACC 8 paras 35–37; enforce the exact matrix citation and retain INITIAL_REFERENCE_ONLY status. Further doctrinal integration, later treatment and contextual assessment remain open.
 
 - [ ] Complete the authority inventory for each materially modelled provision, using `ZA-CONST:Authority`, `ZA-CONST:LegalProposition` and `ZA-CONST:Interpretation` consistently.
 - [ ] Record binding ratio, relevant obiter, concurrence and minority reasoning distinctly, with paragraph pinpoints.
