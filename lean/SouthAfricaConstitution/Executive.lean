@@ -450,7 +450,8 @@ def NationalProvincialIntervention.procedurallyValid
 /-- Section 101: decisions with legal consequences or taken under
 legislation must be written; specified decisions require countersignature. -/
 structure PresidentialDecisionForm where
-  takenUnderLegislationOrHasLegalConsequences : Prop
+  takenUnderLegislation : Prop
+  hasLegalConsequences : Prop
   decisionInWriting : Prop
   concernsFunctionAssignedToOtherCabinetMember : Prop
   countersignedByAssignedCabinetMember : Prop
@@ -462,7 +463,7 @@ structure PresidentialDecisionForm where
 
 def PresidentialDecisionForm.compliant
     (d : PresidentialDecisionForm) : Prop :=
-  (d.takenUnderLegislationOrHasLegalConsequences → d.decisionInWriting) ∧
+  ((d.takenUnderLegislation ∨ d.hasLegalConsequences) → d.decisionInWriting) ∧
   (d.concernsFunctionAssignedToOtherCabinetMember →
     d.countersignedByAssignedCabinetMember) ∧
   d.subordinateInstrumentsPubliclyAccessible ∧
@@ -481,6 +482,7 @@ structure MotionOfNoConfidence where
   presidentAndCabinetResignWhenMotionTargetsPresident : Prop
 
 def MotionOfNoConfidence.valid (m : MotionOfNoConfidence) : Prop :=
+  m.votesFor ≤ m.totalAssemblyMembers ∧
   m.votesFor * 2 > m.totalAssemblyMembers ∧
   (m.concernsPresident →
     m.presidentAndCabinetResignWhenMotionTargetsPresident) ∧
@@ -568,6 +570,7 @@ structure NationalExecutiveNoConfidence where
 
 def NationalExecutiveNoConfidence.valid
     (m : NationalExecutiveNoConfidence) : Prop :=
+  m.votesFor ≤ m.totalNationalAssemblyMembers ∧
   m.votesFor * 2 > m.totalNationalAssemblyMembers ∧
   (m.motionTargetsCabinetExcludingPresident →
     m.presidentReconstitutesCabinet) ∧
@@ -716,5 +719,97 @@ theorem section95_oath_required_before_executive_functions
     (o : ExecutiveMemberOath) (h : o.valid)
     (hBegins : o.beginsFunctions) :
     o.prescribedOathTaken := h.2 hBegins
+
+
+/-! ## Direct proof anchors: executive ethics, transfers and national intervention (Sections 96–100) -/
+
+/-- Section 96(1): the prescribed national ethics code applies to Cabinet members and Deputy Ministers. -/
+theorem section96_ethics_code_required
+    (e : ExecutiveEthics) (h : e.compliant) :
+    e.compliesWithNationalEthicsCode := h.1
+
+/-- Section 96(2)(a): other paid work is prohibited. -/
+theorem section96_paid_work_prohibited
+    (e : ExecutiveEthics) (h : e.compliant) :
+    e.undertakesNoOtherPaidWork := h.2.1
+
+/-- Section 96(2)(b): inconsistent conduct and exposure to conflict risk are prohibited. -/
+theorem section96_conflict_and_inconsistent_conduct_prohibited
+    (e : ExecutiveEthics) (h : e.compliant) :
+    e.avoidsInconsistentConductAndConflicts := h.2.2.1
+
+/-- Section 96(2)(c): office or entrusted information may not be used for improper enrichment or benefit. -/
+theorem section96_improper_enrichment_prohibited
+    (e : ExecutiveEthics) (h : e.compliant) :
+    e.doesNotUseOfficeOrInformationForImproperEnrichment := h.2.2.2
+
+/-- Section 97: a transfer is effected by presidential proclamation and concerns an entrustment to another Cabinet member. -/
+theorem section97_transfer_requires_presidential_proclamation
+    (t : InterMemberFunctionTransfer) (h : t.valid) :
+    t.transferByPresidentialProclamation := h.1
+
+/-- Section 98: temporary assignment is conditional on the other member's absence or inability. -/
+theorem section98_temporary_assignment_requires_absence_or_inability
+    (a : TemporaryExecutiveAssignment) (h : a.valid) :
+    a.recipientMemberAbsent ∨ a.recipientMemberUnableToAct := h.1
+
+/-- Section 99: inter-sphere assignment requires an Act-based function, agreement, statutory consistency and presidential proclamation. -/
+theorem section99_assignment_requires_all_constitutional_conditions
+    (a : InterSphereFunctionAssignment) (h : a.valid) :
+    a.powerOrFunctionExercisedUnderActOfParliament ∧
+      a.agreementBetweenCabinetMemberAndRecipient ∧
+      a.consistentWithEnablingAct ∧ a.takesEffectByPresidentialProclamation := h
+
+/-- Section 100(1): intervention presupposes provincial failure to fulfil an executive obligation. -/
+theorem section100_intervention_requires_provincial_executive_failure
+    (i : NationalProvincialIntervention) (h : i.procedurallyValid) :
+    i.provinceFailsToFulfilExecutiveObligation := h.1
+
+/-- Section 100(1)(b): assumed responsibility is bounded by a listed ground and necessity. -/
+theorem section100_assumption_requires_ground_and_necessity
+    (i : NationalProvincialIntervention) (h : i.procedurallyValid)
+    (hAssumes : i.responsibilityAssumed) :
+    i.groundSatisfied ∧ i.responsibilityAssumedOnlyToNecessaryExtent :=
+  h.2.2.1 hAssumes
+
+/-! ## Direct proof anchors: presidential decisions and no-confidence motions (Sections 101–102) -/
+
+/-- Section 101(1): either statutory basis independently triggers the writing requirement. -/
+theorem section101_statutory_decision_must_be_written
+    (d : PresidentialDecisionForm) (h : d.compliant)
+    (hStatutory : d.takenUnderLegislation) :
+    d.decisionInWriting := h.1 (Or.inl hStatutory)
+
+theorem section101_decision_with_legal_consequences_must_be_written
+    (d : PresidentialDecisionForm) (h : d.compliant)
+    (hConsequences : d.hasLegalConsequences) :
+    d.decisionInWriting := h.1 (Or.inr hConsequences)
+
+/-- Section 101(2): an assigned-function decision requires the relevant Cabinet countersignature. -/
+theorem section101_assigned_function_decision_requires_countersignature
+    (d : PresidentialDecisionForm) (h : d.compliant)
+    (hAssigned : d.concernsFunctionAssignedToOtherCabinetMember) :
+    d.countersignedByAssignedCabinetMember := h.2.1 hAssigned
+
+/-- Section 102: the supporting vote cannot exceed the Assembly membership and must exceed one half of all members. -/
+theorem section102_no_confidence_requires_bounded_absolute_majority
+    (m : NationalExecutiveNoConfidence) (h : m.valid) :
+    m.votesFor ≤ m.totalNationalAssemblyMembers ∧
+      m.votesFor * 2 > m.totalNationalAssemblyMembers :=
+  ⟨h.1, h.2.1⟩
+
+/-- Section 102(1): a motion against the Cabinet excluding the President requires reconstitution. -/
+theorem section102_cabinet_no_confidence_requires_reconstitution
+    (m : NationalExecutiveNoConfidence) (h : m.valid)
+    (hCabinet : m.motionTargetsCabinetExcludingPresident) :
+    m.presidentReconstitutesCabinet := h.2.2.1 hCabinet
+
+/-- Section 102(2): a motion against the President requires resignation of the President, Cabinet and Deputy Ministers. -/
+theorem section102_presidential_no_confidence_requires_resignation
+    (m : NationalExecutiveNoConfidence) (h : m.valid)
+    (hPresident : m.motionTargetsPresident) :
+    m.presidentResigns ∧ m.otherCabinetMembersResign ∧
+      m.deputyMinistersResign :=
+  (h.2.2.2 hPresident).1
 
 end SouthAfricaConstitution.Executive
