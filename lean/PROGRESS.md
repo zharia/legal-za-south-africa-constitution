@@ -1,3 +1,13 @@
+## Latest increment — Chapter 6, Section 103 provincial boundaries and transition rules (19 December 2026)
+
+- Expanded the Section 103 model beyond the province-name list and a coarse transfer predicate. Section 103(2) now has an explicit source-linked predicate for the Schedule 1A Notice maps; map geometry is deliberately not reconstructed from prose.
+- Formalised Section 103(3)(a)'s trigger (geographical redetermination by constitutional amendment), the permissive nature of Parliament's power to enact consequence-regulating legislation, the three express consequence categories (legal, practical and other), and the reasonable-time qualification.
+- Formalised Section 103(3)(b)'s temporal distinction: the contemplated Act may be enacted and implemented before the constitutional amendment takes effect, while transfers under that Act of provincial functions, assets, rights, obligations, duties or liabilities are barred until the amendment has taken effect.
+- Added theorem anchors for the nine-province enumeration, Schedule 1A map dependency, all consequence-measure categories and the transfer timing restriction.
+- Updated all 14 Section 103 clause rows in the Chapter 6 audit and the corresponding 14 remediation-queue rows. Both ledgers retain PARTIAL / HISTORICAL_SOURCE_ONLY; no current-law reconciliation or independent legal review is claimed.
+- Ontology review: existing concepts for legal source, temporal operation, competence and formal model are sufficient; no new core concept was necessary.
+- Verification: implementation and ledger changes are committed, but a fresh Lean build and repository-validator run has not yet been obtained. Do not treat this increment as technically verified until CI passes.
+
 ## Latest increment — Chapter 5 executive ethics, function transfers, intervention, decisions and no-confidence (19 December 2026)
 
 - Added direct Lean proof anchors for sections 96–102, covering the ethics-code requirement and each express prohibition; presidential proclamation for section 97 transfers; the absence/inability trigger for temporary assignment; all four section 99 assignment conditions; the provincial executive-failure trigger and necessity/ground bound for section 100; both independent section 101 writing triggers and assigned-function countersignature; and section 102 absolute-majority, bounded-vote and differentiated consequences.
