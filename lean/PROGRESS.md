@@ -8,6 +8,13 @@
 **Latest substantive model commit:** `07f44d3eef94d5689daffee4ee497bd078cbcf9e` on `master` (ten express implementation duties, including the section 29(2) alternative-consideration duty; section 29 immediate basic-education versus progressive further-education realisation; and the bounded *Juma Musjid*/*AB v Pridwin* propositions). **Latest verified integrated build:** Lean CI run [50519244746](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50519244746) passed all 37 build targets, the 14-entry case-law register (13 targeted propositions, one interpretive-lineage model), ontology validation (30 concepts, 22 relationships, 69 mappings), Chapter 2 audit/review-log alignment, clause coverage/report reproducibility and exact remediation-queue parity. Deployment CI [50519245475](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50519245475) also passed.
 **Current status:** active; substantial formal model; not yet a complete semantic formalisation of current constitutional law.
 
+## Latest increment — section 7(2) right-specific source integration (19 December 2026)
+
+- Cross-referenced the ten express mandatory implementation clauses in sections 9(4), 24(b), 25(5), 25(9), 26(2), 27(2), 29(1)(b), 29(2), 32(2) and 33(3) in each of the four duty rows for the corresponding right in `SECTION7_DUTY_MATRIX.tsv` and the matching doctrinal framework rows.
+- Added section 23(5)–(6) to the labour-relations rows as permissive legislative powers, expressly distinguished from mandatory duties.
+- Strengthened `check-section7-matrix.py` so CI fails if any of these source references disappear. The matrix still contains 108 unique right/duty cells and all remain UNASSESSED for contextual applicability and factual discharge; no hypothetical or nationwide compliance finding has been manufactured.
+- No ontology concepts were needed. Existing mappings MAP-009, MAP-010 and MAP-054 were refined to describe the richer source links.
+
 ## Latest increment — section 7(3) limitation routes (19 December 2026)
 
 - Added `Section7LimitationRoute` and `BillOfRightsLimitationReference` in `Rights.lean`. The model distinguishes limitations contained in or referred to in section 36 from limitations contained elsewhere in Chapter 2 (sections 7–39 other than section 36), and checks that the latter route is genuinely a different provision. It does not infer that every right is limited, that a source provision actually limits a particular right, or that a limitation is justified or factually engaged.
