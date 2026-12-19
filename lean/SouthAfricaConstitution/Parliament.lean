@@ -21,6 +21,27 @@ def houses : List House := [ .nationalAssembly, .nationalCouncilOfProvinces ]
 
 theorem parliament_has_two_houses : houses.length = 2 := by rfl
 
+/-- Section 42(2): each House participates in the legislative process
+in the manner prescribed by the Constitution. -/
+structure ParliamentLegislativeParticipation where
+  nationalAssemblyParticipatesAsConstitutionProvides : Prop
+  nationalCouncilOfProvincesParticipatesAsConstitutionProvides : Prop
+
+def ParliamentLegislativeParticipation.valid
+    (p : ParliamentLegislativeParticipation) : Prop :=
+  p.nationalAssemblyParticipatesAsConstitutionProvides ∧
+  p.nationalCouncilOfProvincesParticipatesAsConstitutionProvides
+
+theorem section42_2_requires_national_assembly_participation
+    (p : ParliamentLegislativeParticipation)
+    (h : p.valid) :
+    p.nationalAssemblyParticipatesAsConstitutionProvides := h.1
+
+theorem section42_2_requires_ncop_participation
+    (p : ParliamentLegislativeParticipation)
+    (h : p.valid) :
+    p.nationalCouncilOfProvincesParticipatesAsConstitutionProvides := h.2
+
 /-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:Power` and `ZA-CONST:Competence`. Section 42(3)–(4): the Houses have distinct representational functions. -/
 structure NationalAssemblyMandate where
   representsPeople : Prop
