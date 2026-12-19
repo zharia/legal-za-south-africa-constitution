@@ -627,6 +627,244 @@ theorem section62_6_oath_precedes_council_functions_and_tracks_schedule2
       o.faithfulnessToRepublic ∧ o.obedienceToConstitution ∧ o.followsSchedule2 :=
   h begins
 
+/-- Section 63(1): the Council determines its sitting times, durations
+and recess periods. -/
+structure Section63SittingSchedule where
+  councilDeterminesSittingTimes : Prop
+  councilDeterminesSittingDurations : Prop
+  councilDeterminesRecessPeriods : Prop
+
+def Section63SittingSchedule.valid (s : Section63SittingSchedule) : Prop :=
+  s.councilDeterminesSittingTimes ∧
+  s.councilDeterminesSittingDurations ∧
+  s.councilDeterminesRecessPeriods
+
+/-- Section 63(2): the President may summon an extraordinary NCOP sitting
+at any time for special business. -/
+structure Section63ExtraordinarySitting where
+  extraordinarySittingSummoned : Prop
+  summonedByPresident : Prop
+  mayBeSummonedAtAnyTime : Prop
+  specialBusiness : Prop
+
+def Section63ExtraordinarySitting.valid
+    (s : Section63ExtraordinarySitting) : Prop :=
+  s.extraordinarySittingSummoned →
+    s.summonedByPresident ∧ s.mayBeSummonedAtAnyTime ∧ s.specialBusiness
+
+/-- Section 63(3): an off-seat sitting requires a listed ground and
+provision in the Council's rules and orders. -/
+structure Section63OffsiteSitting where
+  sittingOutsideParliamentSeat : Prop
+  publicInterestGround : Prop
+  securityGround : Prop
+  convenienceGround : Prop
+  providedForInCouncilRulesAndOrders : Prop
+
+def Section63OffsiteSitting.valid (s : Section63OffsiteSitting) : Prop :=
+  s.sittingOutsideParliamentSeat →
+    (s.publicInterestGround ∨ s.securityGround ∨ s.convenienceGround) ∧
+    s.providedForInCouncilRulesAndOrders
+
+/-- Section 64(1): the Council elects one Chairperson and two Deputy
+Chairpersons from among its delegates. -/
+structure Section64PresidingOfficerElection where
+  chairpersonElected : Prop
+  twoDeputyChairpersonsElected : Prop
+  allElectedFromCouncilDelegates : Prop
+
+def Section64PresidingOfficerElection.valid
+    (e : Section64PresidingOfficerElection) : Prop :=
+  e.chairpersonElected ∧ e.twoDeputyChairpersonsElected ∧
+  e.allElectedFromCouncilDelegates
+
+/-- Section 64(2): the Chairperson and one Deputy are elected from
+permanent delegates for five years, unless their delegate terms end sooner. -/
+structure Section64FiveYearPresidingTerms where
+  chairpersonFromPermanentDelegates : Prop
+  oneDeputyFromPermanentDelegates : Prop
+  chairpersonTermYears : Nat
+  deputyTermYears : Nat
+  chairpersonDelegateTermExpiresEarlier : Prop
+  deputyDelegateTermExpiresEarlier : Prop
+
+def Section64FiveYearPresidingTerms.valid
+    (t : Section64FiveYearPresidingTerms) : Prop :=
+  t.chairpersonFromPermanentDelegates ∧
+  t.oneDeputyFromPermanentDelegates ∧
+  (t.chairpersonTermYears = 5 ∨ t.chairpersonDelegateTermExpiresEarlier) ∧
+  (t.deputyTermYears = 5 ∨ t.deputyDelegateTermExpiresEarlier)
+
+/-- Section 64(3): the other Deputy serves one year and is succeeded by
+a delegate from another province, producing provincial rotation. -/
+structure Section64RotatingDeputyTerm where
+  otherDeputyTermYears : Nat
+  successorFromDifferentProvince : Prop
+  everyProvinceRepresentedInTurn : Prop
+
+def Section64RotatingDeputyTerm.valid
+    (t : Section64RotatingDeputyTerm) : Prop :=
+  t.otherDeputyTermYears = 1 ∧
+  t.successorFromDifferentProvince ∧
+  t.everyProvinceRepresentedInTurn
+
+/-- Section 64(4): the Chief Justice presides over the Chairperson's
+election or designates another judge; the Chairperson presides over the
+Deputy Chairpersons' elections. -/
+structure Section64ElectionPresidingAuthority where
+  chiefJusticePresidesOverChairpersonElection : Prop
+  chiefJusticeDesignatesAnotherJudge : Prop
+  designatedJudgePresidesOverChairpersonElection : Prop
+  chairpersonPresidesOverDeputyElections : Prop
+
+def Section64ElectionPresidingAuthority.valid
+    (a : Section64ElectionPresidingAuthority) : Prop :=
+  (a.chiefJusticePresidesOverChairpersonElection ∨
+    (a.chiefJusticeDesignatesAnotherJudge ∧
+      a.designatedJudgePresidesOverChairpersonElection)) ∧
+  a.chairpersonPresidesOverDeputyElections
+
+/-- Section 64(5): Schedule 3 Part A governs the election procedure. -/
+structure Section64Schedule3ElectionProcedure where
+  chairpersonElectionUsesSchedule3PartA : Prop
+  deputyElectionsUseSchedule3PartA : Prop
+
+def Section64Schedule3ElectionProcedure.valid
+    (p : Section64Schedule3ElectionProcedure) : Prop :=
+  p.chairpersonElectionUsesSchedule3PartA ∧
+  p.deputyElectionsUseSchedule3PartA
+
+/-- Section 64(6): the Council may remove its Chairperson or a Deputy
+Chairperson from office. -/
+structure Section64RemovalPower where
+  councilMayRemoveChairperson : Prop
+  councilMayRemoveDeputyChairperson : Prop
+
+def Section64RemovalPower.valid (r : Section64RemovalPower) : Prop :=
+  r.councilMayRemoveChairperson ∧ r.councilMayRemoveDeputyChairperson
+
+/-- Section 64(7): the Council may elect additional presiding officers
+from among delegates, under its rules and orders, to assist the principal
+presiding officers. -/
+structure Section64AdditionalPresidingOfficers where
+  councilElectsAdditionalOfficer : Prop
+  additionalOfficerElectedFromDelegates : Prop
+  electionUnderCouncilRulesAndOrders : Prop
+  assistsChairpersonAndDeputies : Prop
+
+def Section64AdditionalPresidingOfficers.valid
+    (a : Section64AdditionalPresidingOfficers) : Prop :=
+  a.councilElectsAdditionalOfficer →
+    a.additionalOfficerElectedFromDelegates ∧
+    a.electionUnderCouncilRulesAndOrders ∧
+    a.assistsChairpersonAndDeputies
+
+/-- Section 65(1): absent a constitutional exception, each of nine
+provinces casts one vote through its delegation head; five affirmative
+provincial votes carry the question. -/
+structure Section65ProvincialDecision where
+  noConstitutionalExceptionApplies : Prop
+  provinceCount : Nat
+  provincesVotingFor : Nat
+  oneVotePerProvince : Prop
+  voteCastByHeadOfEachDelegation : Prop
+
+def Section65ProvincialDecision.valid
+    (v : Section65ProvincialDecision) : Prop :=
+  v.noConstitutionalExceptionApplies ∧
+  v.provinceCount = 9 ∧
+  v.provincesVotingFor ≤ v.provinceCount ∧
+  v.oneVotePerProvince ∧
+  v.voteCastByHeadOfEachDelegation
+
+def Section65ProvincialDecision.passed
+    (v : Section65ProvincialDecision) : Prop :=
+  v.valid ∧ v.provincesVotingFor ≥ 5
+
+/-- Section 65(2): an Act passed under either section 76(1) or 76(2)
+must provide a uniform mechanism for provincial legislatures to authorise
+their delegations to cast provincial votes. -/
+structure Section65DelegationAuthorityProcedure where
+  ActOfParliamentProvidesProcedure : Prop
+  ActPassedUnderSection76_1Or76_2 : Prop
+  procedureIsUniform : Prop
+  provincialLegislaturesConferAuthorityOnDelegations : Prop
+
+def Section65DelegationAuthorityProcedure.valid
+    (p : Section65DelegationAuthorityProcedure) : Prop :=
+  p.ActOfParliamentProvidesProcedure ∧
+  p.ActPassedUnderSection76_1Or76_2 ∧
+  p.procedureIsUniform ∧
+  p.provincialLegislaturesConferAuthorityOnDelegations
+
+theorem section63_1_council_controls_sitting_calendar
+    (s : Section63SittingSchedule) (h : s.valid) :
+    s.councilDeterminesSittingTimes ∧
+    s.councilDeterminesSittingDurations ∧
+    s.councilDeterminesRecessPeriods := h
+
+theorem section63_2_president_may_summon_extraordinary_sitting
+    (s : Section63ExtraordinarySitting) (h : s.valid)
+    (summoned : s.extraordinarySittingSummoned) :
+    s.summonedByPresident ∧ s.mayBeSummonedAtAnyTime ∧ s.specialBusiness :=
+  h summoned
+
+theorem section63_3_offsite_sitting_requires_ground_and_rules
+    (s : Section63OffsiteSitting) (h : s.valid)
+    (offsite : s.sittingOutsideParliamentSeat) :
+    (s.publicInterestGround ∨ s.securityGround ∨ s.convenienceGround) ∧
+      s.providedForInCouncilRulesAndOrders := h offsite
+
+theorem section64_1_elects_chairperson_and_two_deputies
+    (e : Section64PresidingOfficerElection) (h : e.valid) :
+    e.chairpersonElected ∧ e.twoDeputyChairpersonsElected ∧
+      e.allElectedFromCouncilDelegates := h
+
+theorem section64_2_two_presiding_terms_are_five_years_or_shorter_delegate_terms
+    (t : Section64FiveYearPresidingTerms) (h : t.valid) :
+    (t.chairpersonTermYears = 5 ∨ t.chairpersonDelegateTermExpiresEarlier) ∧
+      (t.deputyTermYears = 5 ∨ t.deputyDelegateTermExpiresEarlier) :=
+  h.2.2
+
+theorem section64_3_other_deputy_rotates_between_provinces
+    (t : Section64RotatingDeputyTerm) (h : t.valid) :
+    t.otherDeputyTermYears = 1 ∧ t.successorFromDifferentProvince ∧
+      t.everyProvinceRepresentedInTurn := h
+
+theorem section64_4_presiding_authority_for_elections
+    (a : Section64ElectionPresidingAuthority) (h : a.valid) :
+    (a.chiefJusticePresidesOverChairpersonElection ∨
+      (a.chiefJusticeDesignatesAnotherJudge ∧
+        a.designatedJudgePresidesOverChairpersonElection)) ∧
+      a.chairpersonPresidesOverDeputyElections := h
+
+theorem section64_5_elections_follow_schedule3_part_a
+    (p : Section64Schedule3ElectionProcedure) (h : p.valid) :
+    p.chairpersonElectionUsesSchedule3PartA ∧
+      p.deputyElectionsUseSchedule3PartA := h
+
+theorem section64_6_council_may_remove_presiding_officers
+    (r : Section64RemovalPower) (h : r.valid) :
+    r.councilMayRemoveChairperson ∧ r.councilMayRemoveDeputyChairperson := h
+
+theorem section64_7_additional_presiding_officers_are_rule_bound
+    (a : Section64AdditionalPresidingOfficers) (h : a.valid)
+    (elects : a.councilElectsAdditionalOfficer) :
+    a.additionalOfficerElectedFromDelegates ∧
+      a.electionUnderCouncilRulesAndOrders ∧
+      a.assistsChairpersonAndDeputies := h elects
+
+theorem section65_1_provincial_vote_requires_five_of_nine
+    (v : Section65ProvincialDecision) (h : v.passed) :
+    v.provincesVotingFor ≥ 5 ∧ v.provinceCount = 9 :=
+  ⟨h.2, h.1.2.1⟩
+
+theorem section65_2_uniform_delegation_authority_procedure
+    (p : Section65DelegationAuthorityProcedure) (h : p.valid) :
+    p.procedureIsUniform ∧
+      p.provincialLegislaturesConferAuthorityOnDelegations :=
+  ⟨h.2.2.1, h.2.2.2⟩
+
 /-- Ontology: `ZA-CONST:Procedure` and `ZA-CONST:LegalNorm`. The Constitution distinguishes four principal legislative routes. -/
 inductive BillProcedure where
   | constitutionalAmendment
