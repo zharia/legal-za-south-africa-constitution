@@ -931,6 +931,12 @@ def TransitionalNationalAssembly.valid
   a.subjectToSection49_4 ∧
   a.existingAssemblyRulesContinueSubjectToAmendmentOrRepeal
 
+theorem transitionalNationalAssembly_has_fourHundred_members
+    (a : TransitionalNationalAssembly) (h : a.valid) :
+    a.membershipCountDuringTransitionalTerm = 400 := by
+  rcases h with ⟨_, _, _, hCount, _, _⟩
+  exact hCount
+
 /-- Item 5: unfinished Assembly business continued in the Assembly under
 the new Constitution; unfinished Senate business transferred to the NCOP. -/
 structure TransitionalParliamentaryBusiness where
@@ -943,6 +949,11 @@ def TransitionalParliamentaryBusiness.valid
   b.unfinishedNationalAssemblyBusinessContinuesUnderNewConstitution ∧
   b.unfinishedSenateBusinessReferredToNCOP ∧
   b.ncopProceedsWithReferredBusinessUnderNewConstitution
+
+theorem transitionalSenateBusiness_is_referred_to_ncop
+    (b : TransitionalParliamentaryBusiness) (h : b.valid) :
+    b.unfinishedSenateBusinessReferredToNCOP :=
+  h.2.1
 
 /-- Item 6: the first National Assembly election used the former Schedule 2
 as amended by Annexure A, subject to the specified transitional suspensions
@@ -965,6 +976,12 @@ def TransitionalNationalAssemblyElection.valid
   e.formerSchedule2AppliesToLossOfMembershipOutsideSection47_3 ∧
   e.formerSchedule2AppliesToVacanciesAndPartyListsUntilSecondElection ∧
   e.section47_4SuspendedUntilSecondElection
+
+theorem transitionalEarlyAssemblyElection_requiresDissolutionAfterNoConfidence
+    (e : TransitionalNationalAssemblyElection) (h : e.valid)
+    (hEarly : e.electionHeldBefore30April1999) :
+    e.assemblyDissolvedUnderSection50_2AfterNoConfidenceUnderSection102_2 :=
+  h.1 hEarly
 
 /-- Item 7's initial NCOP provincial delegation table is preserved as a
 source-level catalogue. Party labels and delegate numbers are not inferred
@@ -1032,6 +1049,12 @@ def TransitionalFormerSenator.valid
   (s.electsNotToJoinProvincialLegislature →
     s.deemedResignedDayBeforeNewConstitution) ∧
   s.salaryAllowancesAndBenefitsNotReducedSolelyByAppointment
+
+theorem transitionalFormerSenator_has_full_voting_membership_entitlement
+    (s : TransitionalFormerSenator) (h : s.valid)
+    (hNotAppointed : s.notAppointedAsPermanentNCOPDelegate) :
+    s.entitledToFullVotingMembershipInNominatingProvince :=
+  h.1 hNotAppointed
 
 
 /-- Annexures A–D form part of the supplied Schedule 6 transitional corpus. -/
