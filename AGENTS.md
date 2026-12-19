@@ -52,7 +52,7 @@ For each provision or clause:
 ## Work management and SOP
 
 - `MILESTONES.md` is the canonical ordered project plan and progress dashboard. Keep it current in every substantive work session.
-- GitHub Issues are the actionable work queue. Every issue must identify its milestone, scope, dependencies, acceptance criteria and relevant records.
+- GitHub Issues are the preferred actionable queue when enabled. Every issue must identify its milestone, scope, dependencies, acceptance criteria and relevant records. If Issues are disabled, record that limitation and use `MILESTONES.md` plus the canonical registers as the actionable queue; do not claim tickets exist.
 - Keep tasks cohesive and bounded; avoid one issue per trivial edit or theorem.
 - Update progress records when work is completed, materially changed or blocked. Include commit/CI references where available.
 - Do not create unsolicited branches or pull requests. Work on `master` unless the user expressly authorises a named workstream branch.
