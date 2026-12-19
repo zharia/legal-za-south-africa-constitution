@@ -257,6 +257,24 @@ theorem municipal_ordinary_vote_requires_majority_of_votes_cast
     v.votesFor > v.votesAgainst :=
   h.2.2.2 hOrdinary
 
+theorem municipal_vote_requires_ballot_within_attendance
+    (v : MunicipalCouncilVote) (h : v.validDecision) :
+    v.membersPresent ≤ v.totalMembers ∧
+      v.votesFor + v.votesAgainst ≤ v.membersPresent :=
+  h.2.1
+
+theorem municipal_exactly_half_is_not_a_quorum
+    (v : MunicipalCouncilVote)
+    (hHalf : v.totalMembers = 2 * v.membersPresent) :
+    ¬ v.quorumSatisfied := by
+  simp [MunicipalCouncilVote.quorumSatisfied, hHalf]
+
+theorem municipal_exactly_half_non_delegable_votes_is_not_a_majority
+    (v : MunicipalCouncilVote)
+    (hHalf : v.totalMembers = 2 * v.votesFor) :
+    ¬ v.votesFor * 2 > v.totalMembers := by
+  omega
+
 def MunicipalCouncilVote.bylawProcedureSatisfied
     (v : MunicipalCouncilVote) : Prop :=
   v.allMembersGivenReasonableBylawNotice ∧
