@@ -202,9 +202,10 @@ def nonDelegableMunicipalFunctions : List NonDelegableMunicipalFunction :=
 theorem municipal_council_has_four_non_delegable_functions :
     nonDelegableMunicipalFunctions.length = 4 := by rfl
 
-/-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:Procedure` and
-`ZA-CONST:LegalNorm`. Section 160(3)–(4): Council quorum, voting thresholds,
-and the additional notice/publication conditions for passing a by-law. -/
+/-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:Procedure`,
+`ZA-CONST:LegalNorm`, `ZA-CONST:FormalModel` and `ZA-CONST:Proof`.
+Section 160(3)–(4): Council quorum, voting thresholds, and the additional
+notice/publication conditions for passing a by-law. -/
 structure MunicipalCouncilVote where
   membersPresent : Nat
   totalMembers : Nat
