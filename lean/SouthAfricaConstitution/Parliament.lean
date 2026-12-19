@@ -230,6 +230,61 @@ def NationalLegislativeCompetence.withinConstitution
     c.schedule5InterventionNecessary ∧
     c.schedule5InterventionUsesSection76Procedure)
 
+/-- Section 44(1): distinct legislative powers conferred on the National
+Assembly and the National Council of Provinces. The scope qualifiers and
+cross-references remain explicit; this declaration does not expand sections
+74–76 or the Schedules. -/
+structure NationalAssemblySection44Powers where
+  mayAmendConstitution : Prop
+  mayPassLegislationOnAnyMatterSubjectToSchedule5AndSubsection2 : Prop
+  mayAssignLegislativePowersToLegislativeBodyInAnotherSphere : Prop
+  assignmentExcludesConstitutionalAmendmentPower : Prop
+
+def NationalAssemblySection44Powers.valid
+    (p : NationalAssemblySection44Powers) : Prop :=
+  p.mayAmendConstitution ∧
+  p.mayPassLegislationOnAnyMatterSubjectToSchedule5AndSubsection2 ∧
+  (p.mayAssignLegislativePowersToLegislativeBodyInAnotherSphere →
+    p.assignmentExcludesConstitutionalAmendmentPower)
+
+theorem section44_1_1_assembly_may_amend_constitution
+    (p : NationalAssemblySection44Powers) (h : p.valid) :
+    p.mayAmendConstitution := h.1
+
+theorem section44_1_2_assembly_legislative_power_is_schedule_qualified
+    (p : NationalAssemblySection44Powers) (h : p.valid) :
+    p.mayPassLegislationOnAnyMatterSubjectToSchedule5AndSubsection2 := h.2.1
+
+theorem section44_1_3_assignment_excludes_amendment_power
+    (p : NationalAssemblySection44Powers) (hAssign :
+      p.mayAssignLegislativePowersToLegislativeBodyInAnotherSphere)
+    (h : p.valid) :
+    p.assignmentExcludesConstitutionalAmendmentPower := h.2.2 hAssign
+
+/-- The NCOP's three section 44(1)(b) powers are kept separate, including
+their respective sections 74, 76 and 75 procedural references. -/
+structure NCOPSection44Powers where
+  mayParticipateInConstitutionalAmendmentUnderSection74 : Prop
+  mayPassSchedule4AndOtherSection76LegislationUnderSection76 : Prop
+  mayConsiderOtherAssemblyLegislationUnderSection75 : Prop
+
+def NCOPSection44Powers.valid (p : NCOPSection44Powers) : Prop :=
+  p.mayParticipateInConstitutionalAmendmentUnderSection74 ∧
+  p.mayPassSchedule4AndOtherSection76LegislationUnderSection76 ∧
+  p.mayConsiderOtherAssemblyLegislationUnderSection75
+
+theorem section44_1_4_ncop_participates_under_section74
+    (p : NCOPSection44Powers) (h : p.valid) :
+    p.mayParticipateInConstitutionalAmendmentUnderSection74 := h.1
+
+theorem section44_1_5_ncop_passes_section76_legislation
+    (p : NCOPSection44Powers) (h : p.valid) :
+    p.mayPassSchedule4AndOtherSection76LegislationUnderSection76 := h.2.1
+
+theorem section44_1_6_ncop_considers_section75_legislation
+    (p : NCOPSection44Powers) (h : p.valid) :
+    p.mayConsiderOtherAssemblyLegislationUnderSection75 := h.2.2
+
 /-- Section 44(2) allows national intervention in Schedule 5 matters only
 when at least one enumerated national-interest ground is established. -/
 inductive Schedule5InterventionGround where
