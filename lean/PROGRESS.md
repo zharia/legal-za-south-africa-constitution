@@ -565,3 +565,12 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - Section 41(1)(h)(iii) expressly contains both informing and consulting. The model now records these as two distinct actions and separate conduct fields, while correctly retaining six parent-level cooperation mechanisms because the Constitution presents them as six subparagraphs.
 - Updated the Chapter 3 audit, remediation queue and ontology mapping to match the new declarations. No new doctrine, case-law proposition, factual compliance assessment or inferred duty was introduced.
 - Verification completed on commit `5672bb9905bb71d9132e29fb708a62928757a0aa`: Lean CI run [1936](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50526490683) passed, including the Lean build and the full repository guard sequence. Deployment workflow run [2138](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50526491414) also succeeded. The two audit rows remain PARTIAL/HISTORICAL_SOURCE_ONLY because broader clause review and current-law reconciliation are not complete; the specific textual refinements are verified.
+
+
+## Golden-path formalisation increment — section 42(2) (19 December 2026)
+
+- Continued from the Chapter 4 source audit, using the pinned `en/04.md` section 42(2) source span (line 12).
+- Added `ParliamentLegislativeParticipation` to `Parliament.lean`, with separate propositions for National Assembly participation and National Council of Provinces participation in the legislative process in the manner set out in the Constitution.
+- Added a conjunction predicate and two direct projection theorems proving that both Houses are represented. The cross-reference is preserved as written; this clause model does not attempt to restate or interpret the detailed procedures in other constitutional provisions.
+- Updated the section 42(2) Chapter 4 audit row and remediation queue to reference the exact declarations and bounded scope. The row remains PARTIAL and HISTORICAL_SOURCE_ONLY; this increment does not claim current-law reconciliation or full semantic completion.
+- Verification pending: Lean build and repository guards must pass before this increment is recorded as verified.
