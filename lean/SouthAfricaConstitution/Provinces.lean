@@ -736,6 +736,123 @@ def ProvincialExecutiveCouncilGovernance.valid
   c.undertakesNoOtherPaidWork ∧ c.avoidsConflictAndInconsistentConduct ∧
   c.doesNotImproperlyEnrichSelfOrOthers
 
+/-- Section 131: the Acting Premier hierarchy is conditional on absence,
+inability or vacancy, and preserves the statutory order of designation. -/
+theorem section131_acting_premier_requires_absence_inability_or_vacancy
+    (a : ActingPremierSuccession) (h : a.valid) :
+    a.premierAbsent ∨ a.premierUnableToFulfilDuties ∨ a.premierOfficeVacant :=
+  h.1
+
+theorem section131_second_tier_requires_first_tier_unavailable
+    (a : ActingPremierSuccession) (h : a.valid)
+    (hSource : a.source = .executiveCouncilDesignatedMember) :
+    a.premierDesignatedMemberUnavailable :=
+  h.2.2.1 hSource
+
+theorem section131_speaker_tier_requires_both_council_tiers_unavailable
+    (a : ActingPremierSuccession) (h : a.valid)
+    (hSource : a.source = .speakerPendingLegislatureDesignation) :
+    a.premierDesignatedMemberUnavailable ∧
+      a.councilDesignatedMemberUnavailable := by
+  exact (h.2.2.2.1 hSource).1
+
+theorem section131_acting_premier_has_full_premier_powers
+    (a : ActingPremierSuccession) (h : a.valid) :
+    a.hasPremierResponsibilitiesPowersAndFunctions :=
+  h.2.2.2.2.1
+
+theorem section131_oath_precedes_assumption_of_functions
+    (a : ActingPremierSuccession) (h : a.valid)
+    (hAssumes : a.assumesFunctions) :
+    a.oathTakenBeforeAssumption :=
+  h.2.2.2.2.2 hAssumes
+
+/-- Sections 132–136: clause-specific theorem anchors for Executive Council
+composition, delegated responsibility, accountability, continuity, oath
+and the statutory ethics restrictions. -/
+theorem section132_executive_council_has_five_to_ten_mecs
+    (c : ProvincialExecutiveCouncilGovernance)
+    (h : c.valid) :
+    5 ≤ c.membersExcludingPremier ∧ c.membersExcludingPremier ≤ 10 := by
+  exact ⟨h.1, h.2.1⟩
+
+theorem section132_members_are_legislators_and_premier_appointed
+    (c : ProvincialExecutiveCouncilGovernance)
+    (h : c.valid) :
+    c.allMembersAreLegislators ∧ c.appointedByPremier := by
+  rcases h with ⟨_, _, hLegislators, hAppointed, _, _, _, _, _, _, _, _, _, _, _, _⟩
+  exact ⟨hLegislators, hAppointed⟩
+
+theorem section132_premier_assigns_functions_and_may_dismiss
+    (c : ProvincialExecutiveCouncilGovernance)
+    (h : c.valid) :
+    c.powersAndFunctionsAssignedByPremier ∧ c.premierMayDismissMembers := by
+  rcases h with ⟨_, _, _, _, hAssigned, hDismiss, _, _, _, _, _, _, _, _, _, _⟩
+  exact ⟨hAssigned, hDismiss⟩
+
+theorem section133_members_responsible_for_assigned_functions
+    (c : ProvincialExecutiveCouncilGovernance)
+    (h : c.valid) :
+    c.membersResponsibleForAssignedFunctions := by
+  rcases h with ⟨_, _, _, _, _, _, hResponsible, _, _, _, _, _, _, _, _, _⟩
+  exact hResponsible
+
+theorem section133_collective_and_individual_accountability
+    (c : ProvincialExecutiveCouncilGovernance)
+    (h : c.valid) :
+    c.collectivelyAndIndividuallyAccountable := by
+  rcases h with ⟨_, _, _, _, _, _, _, hAccountable, _, _, _, _, _, _, _, _⟩
+  exact hAccountable
+
+theorem section133_constitutional_compliance_and_regular_reports
+    (c : ProvincialExecutiveCouncilGovernance)
+    (h : c.valid) :
+    c.actsUnderNationalAndProvincialConstitutions ∧ c.fullAndRegularReports := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, hConstitutions, hReports, _, _, _, _, _, _⟩
+  exact ⟨hConstitutions, hReports⟩
+
+theorem section134_executive_council_continues_until_new_premier_assumes
+    (c : ProvincialExecutiveCouncilGovernance)
+    (h : c.valid) :
+    c.councilContinuesAfterElectionUntilNewPremierAssumes := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hContinuity, _, _, _, _, _⟩
+  exact hContinuity
+
+theorem section135_executive_council_oath_precedes_functions
+    (c : ProvincialExecutiveCouncilGovernance)
+    (h : c.valid) :
+    c.oathBeforeFunctions := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hOath, _, _, _, _⟩
+  exact hOath
+
+theorem section136_members_bound_by_national_ethics_code
+    (c : ProvincialExecutiveCouncilGovernance)
+    (h : c.valid) :
+    c.compliesWithNationalEthicsCode := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hEthics, _, _, _⟩
+  exact hEthics
+
+theorem section136_members_may_not_undertake_other_paid_work
+    (c : ProvincialExecutiveCouncilGovernance)
+    (h : c.valid) :
+    c.undertakesNoOtherPaidWork := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hPaidWork, _, _⟩
+  exact hPaidWork
+
+theorem section136_members_must_avoid_conflicts_and_inconsistent_conduct
+    (c : ProvincialExecutiveCouncilGovernance)
+    (h : c.valid) :
+    c.avoidsConflictAndInconsistentConduct := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, hConflict, _⟩
+  exact hConflict
+
+theorem section136_members_must_not_improperly_enrich_self_or_others
+    (c : ProvincialExecutiveCouncilGovernance)
+    (h : c.valid) :
+    c.doesNotImproperlyEnrichSelfOrOthers := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hEnrichment⟩
+  exact hEnrichment
+
 /-- Sections 137–138: distinguish proclamation-based transfer from
 temporary assignment triggered by absence or inability. -/
 structure ProvincialExecutiveFunctionTransfer where
