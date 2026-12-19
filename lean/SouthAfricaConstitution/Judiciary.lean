@@ -10,7 +10,7 @@ the prosecuting authority.
 
 namespace SouthAfricaConstitution.Judiciary
 
-/-- Section 165: judicial authority, independence and binding force of orders. -/
+/-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:Competence`, `ZA-CONST:Duty` and `ZA-CONST:LegalNorm`. Section 165: judicial authority, independence and binding force of orders. -/
 structure JudicialAuthority where
   vestedInCourts : Prop
   courtsIndependent : Prop
@@ -30,7 +30,7 @@ def JudicialAuthority.compliant (j : JudicialAuthority) : Prop :=
   j.courtOrdersBindPersonsAndOrgansToWhichTheyApply ∧
   j.chiefJusticeHeadsJudiciaryAndMonitorsNorms
 
-inductive Court where
+/-- Ontology: `ZA-CONST:Institution`. -/\ninductive Court where
   | constitutionalCourt
   | supremeCourtOfAppeal
   | highCourtOfSouthAfrica
@@ -45,7 +45,7 @@ def constitutionallyRecognisedCourtTypes : List Court :=
 theorem section166_has_five_court_classes :
     constitutionallyRecognisedCourtTypes.length = 5 := by rfl
 
-/-- Section 167: the Constitutional Court has eleven judges and a minimum
+/-- Ontology: `ZA-CONST:Institution`. Section 167: the Constitutional Court has eleven judges and a minimum
 hearing panel of eight. -/
 structure ConstitutionalCourtComposition where
   chiefJusticeCount : Nat
@@ -63,7 +63,7 @@ def ConstitutionalCourtComposition.valid
     c.chiefJusticeCount + c.deputyChiefJusticeCount + c.otherJudgesCount ∧
   c.atLeastFourWereJudgesAtAppointment
 
-/-- The Constitutional Court is the highest court; it decides constitutional
+/-- Ontology: `ZA-CONST:Competence` and `ZA-CONST:Power`. The Constitutional Court is the highest court; it decides constitutional
 matters and other matters meeting the constitutional leave threshold. -/
 structure ConstitutionalCourtJurisdiction where
   highestCourt : Prop
