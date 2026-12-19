@@ -10,7 +10,7 @@ framework in national and provincial departments.
 
 namespace SouthAfricaConstitution.PublicAdministration
 
-inductive PublicAdministrationValue where
+/-- Ontology: `ZA-CONST:LegalStandard`. -/\ninductive PublicAdministrationValue where
   | highStandardOfProfessionalEthics
   | efficientEconomicAndEffectiveResourceUse
   | developmentOrientedAdministration
@@ -36,7 +36,7 @@ def section195Values : List PublicAdministrationValue :=
 theorem section195_has_nine_values :
     section195Values.length = 9 := by rfl
 
-structure PublicServiceStandards where
+/-- Ontology: `ZA-CONST:LegalStandard`, `ZA-CONST:Duty` and `ZA-CONST:Assessment`. -/\nstructure PublicServiceStandards where
   highStandardOfProfessionalEthicsPromotedAndMaintained : Prop
   efficientEconomicAndEffectiveResourceUsePromoted : Prop
   developmentOrientedAdministration : Prop
