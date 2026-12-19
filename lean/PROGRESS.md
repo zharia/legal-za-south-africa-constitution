@@ -574,3 +574,14 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - Added a conjunction predicate and two direct projection theorems proving that both Houses are represented. The cross-reference is preserved as written; this clause model does not attempt to restate or interpret the detailed procedures in other constitutional provisions.
 - Updated the section 42(2) Chapter 4 audit row and remediation queue to reference the exact declarations and bounded scope. The row remains PARTIAL and HISTORICAL_SOURCE_ONLY; this increment does not claim current-law reconciliation or full semantic completion.
 - Verification pending: Lean build and repository guards must pass before this increment is recorded as verified.
+
+
+## Golden-path formalisation increment — section 42(3) (19 December 2026)
+
+- Confirmed that the section 42(2) increment is verified: Lean CI run 1943 and deployment run 2145 both completed successfully for commit `af7321dfaa4edf2fdc613a3abd74a943bc68c90c`.
+- Continued with the next Chapter 4 source item, section 42(3), using the pinned `en/04.md` source span at line 13.
+- Refined `NationalAssemblyMandate` to represent the two express purposes separately: representing the people and ensuring government by the people under the Constitution.
+- Added the four means expressly listed in the clause to a conjunction predicate and added six projection theorems, one for each purpose/function. This preserves the distinction between the Assembly's stated purposes and the four means by which the text says it acts.
+- Updated the Chapter 4 clause audit, remediation queue and existing parliamentary ontology mapping. No additional constitutional function, substantive judicial test, factual compliance conclusion or current-law claim was introduced.
+- The clause remains PARTIAL and HISTORICAL_SOURCE_ONLY. The source-to-model refinement is not a substitute for amendment/commencement reconciliation, complete semantic review or independent legal review.
+- Verification for this increment is pending until Lean CI and the repository guard sequence complete successfully.
