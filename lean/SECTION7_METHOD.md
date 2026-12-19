@@ -244,9 +244,9 @@ does not infer that each of the four duties applies to every right.
 ## Binding authorities to integrate
 
 The authority inventory is recorded in `CASE_LAW_REGISTER.tsv` and
-validated by `scripts/check-case-law-register.py`. Its sixteen current entries
+validated by `scripts/check-case-law-register.py`. Its seventeen current entries
 are classified as thirteen `TARGETED_PROPOSITION_MODELLED`, one
-`INTERPRETIVE_LINEAGE_MODELLED` and two `INITIAL_REFERENCE_ONLY`. These are bounded proposition models, not
+`INTERPRETIVE_LINEAGE_MODELLED` and three `INITIAL_REFERENCE_ONLY`. These are bounded proposition models, not
 complete integrations of the judgments, exhaustive later-treatment reviews
 or findings about present facts.
 
