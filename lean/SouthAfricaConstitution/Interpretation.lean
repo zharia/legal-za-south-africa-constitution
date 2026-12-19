@@ -12,7 +12,8 @@ state so that conclusions can be audited and replaced.
 
 namespace SouthAfricaConstitution.Interpretation
 
-/-- Ontology: `ZA-CONST:LegalStandard`. -/\ninductive InterpretiveStandard where
+/-- Ontology: `ZA-CONST:LegalStandard`. -/
+inductive InterpretiveStandard where
   | reasonable
   | justifiable
   | necessary
@@ -30,7 +31,8 @@ namespace SouthAfricaConstitution.Interpretation
   | withinAvailableResources
   deriving DecidableEq, Repr
 
-/-- Ontology: `ZA-CONST:Authority` (source kind). -/\ninductive AuthorityKind where
+/-- Ontology: `ZA-CONST:Authority` (source kind). -/
+inductive AuthorityKind where
   | constitutionalText
   | constitutionalAmendment
   | statute
@@ -53,7 +55,8 @@ inductive AuthorityWeight where
   | explicitAssumption
   deriving DecidableEq, Repr
 
-/-- Ontology: `ZA-CONST:Authority`; this record captures an authority and bounded proposition. -/\nstructure InterpretiveAuthority where
+/-- Ontology: `ZA-CONST:Authority`; this record captures an authority and bounded proposition. -/
+structure InterpretiveAuthority where
   kind : AuthorityKind
   weight : AuthorityWeight
   citation : String
@@ -61,7 +64,8 @@ inductive AuthorityWeight where
   propositionReliedOn : String
   deriving Repr
 
-/-- Ontology: `ZA-CONST:Evidence`. -/\nstructure EvidenceReference where
+/-- Ontology: `ZA-CONST:Evidence`. -/
+structure EvidenceReference where
   identifier : String
   description : String
   sourceLocation : String
@@ -82,7 +86,8 @@ inductive ReviewState where
   deriving DecidableEq, Repr
 
 /-- A recorded evaluation, not an executable legal test. -/
-/-- Ontology: `ZA-CONST:Assessment` and `ZA-CONST:Interpretation`. -/\nstructure StandardAssessment where
+/-- Ontology: `ZA-CONST:Assessment` and `ZA-CONST:Interpretation`. -/
+structure StandardAssessment where
   sectionNumber : Nat
   subsection : Option Nat
   paragraph : Option String
