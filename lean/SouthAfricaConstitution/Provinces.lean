@@ -1492,31 +1492,31 @@ def ProvincialLegislatureOversight.valid
 theorem section114_legislature_may_consider_pass_amend_or_reject_bills
     (o : ProvincialLegislatureOversight) (h : o.valid) :
     o.mayConsiderPassAmendOrRejectBills := by
-  rcases h with ⟨hBills, _⟩
+  rcases h with ⟨hBills, _, _, _, _, _, _, _, _, _, _, _, _, _⟩
   exact hBills
 
 theorem section114_legislature_may_initiate_or_prepare_non_money_legislation
     (o : ProvincialLegislatureOversight) (h : o.valid) :
     o.mayInitiateOrPrepareNonMoneyLegislation := by
-  rcases h with ⟨_, hInitiate, _⟩
+  rcases h with ⟨_, hInitiate, _, _, _, _, _, _, _, _, _, _, _, _⟩
   exact hInitiate
 
 theorem section114_must_provide_executive_accountability_mechanisms
     (o : ProvincialLegislatureOversight) (h : o.valid) :
     o.mustProvideExecutiveAccountabilityMechanisms := by
-  rcases h with ⟨_, _, hAccountability, _⟩
+  rcases h with ⟨_, _, hAccountability, _, _, _, _, _, _, _, _, _, _, _⟩
   exact hAccountability
 
 theorem section114_oversight_covers_executive_authority_and_implementation
     (o : ProvincialLegislatureOversight) (h : o.valid) :
     o.mustMaintainOversightOfProvincialExecutiveAuthorityAndImplementation := by
-  rcases h with ⟨_, _, _, hExecutiveOversight, _⟩
+  rcases h with ⟨_, _, _, hExecutiveOversight, _, _, _, _, _, _, _, _, _, _⟩
   exact hExecutiveOversight
 
 theorem section114_oversight_covers_provincial_organs_of_state
     (o : ProvincialLegislatureOversight) (h : o.valid) :
     o.mustMaintainOversightOfProvincialOrgansOfState := by
-  rcases h with ⟨_, _, _, _, hOrgansOversight, _⟩
+  rcases h with ⟨_, _, _, _, hOrgansOversight, _, _, _, _, _, _, _, _, _⟩
   exact hOrgansOversight
 
 theorem section115_legislature_and_committees_may_summon_for_evidence_or_documents
@@ -1525,13 +1525,13 @@ theorem section115_legislature_and_committees_may_summon_for_evidence_or_documen
     o.maySummonAnyPersonToAppearBeforeLegislatureOrCommittee ∧
     o.summonedEvidenceMayBeGivenOnOathOrAffirmation ∧
     o.mayRequireProductionOfDocuments := by
-  rcases h with ⟨_, _, _, _, _, hBody, hSummon, hOath, hDocuments, _⟩
+  rcases h with ⟨_, _, _, _, _, hBody, hSummon, hOath, hDocuments, _, _, _, _, _⟩
   exact ⟨hBody, hSummon, hOath, hDocuments⟩
 
 theorem section115_may_require_reports_from_persons_or_provincial_institutions
     (o : ProvincialLegislatureOversight) (h : o.valid) :
     o.mayRequireAnyPersonOrProvincialInstitutionToReport := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, hReports, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hReports, _, _, _, _⟩
   exact hReports
 
 theorem section115_compulsion_is_authorised_and_limited_to_paragraphs_a_and_b
