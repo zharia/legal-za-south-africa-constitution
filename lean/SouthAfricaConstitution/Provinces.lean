@@ -1644,6 +1644,7 @@ theorem section116_largest_opposition_party_leader_is_recognised
 and permanent NCOP delegates, the source of any additional privileges, and
 the direct charge for members' salaries, allowances and benefits. -/
 structure ProvincialLegislaturePrivilege where
+  immunityAppliesToMembersAndPermanentDelegates : Prop
   membersAndPermanentDelegatesHaveFreedomOfSpeechSubjectToRules : Prop
   noCivilOrCriminalProceedingsForProtectedLegislativeMaterial : Prop
   noArrestForProtectedLegislativeMaterial : Prop
@@ -1656,6 +1657,7 @@ structure ProvincialLegislaturePrivilege where
 
 def ProvincialLegislaturePrivilege.valid
     (p : ProvincialLegislaturePrivilege) : Prop :=
+  p.immunityAppliesToMembersAndPermanentDelegates ∧
   p.membersAndPermanentDelegatesHaveFreedomOfSpeechSubjectToRules ∧
   p.noCivilOrCriminalProceedingsForProtectedLegislativeMaterial ∧
   p.noArrestForProtectedLegislativeMaterial ∧
@@ -1666,9 +1668,13 @@ def ProvincialLegislaturePrivilege.valid
   p.otherPrivilegesAndImmunitiesMayBePrescribedByNationalLegislation ∧
   p.salariesAllowancesAndBenefitsDirectChargeProvincialRevenueFund
 
+theorem section117_immunity_applies_to_members_and_permanent_delegates
+    (p : ProvincialLegislaturePrivilege) (h : p.valid) :
+    p.immunityAppliesToMembersAndPermanentDelegates := h.1
+
 theorem section117_members_and_permanent_delegates_have_protected_speech
     (p : ProvincialLegislaturePrivilege) (h : p.valid) :
-    p.membersAndPermanentDelegatesHaveFreedomOfSpeechSubjectToRules := h.1
+    p.membersAndPermanentDelegatesHaveFreedomOfSpeechSubjectToRules := h.2.1
 
 theorem section117_immunity_covers_enumerated_liabilities_and_material
     (p : ProvincialLegislaturePrivilege) (h : p.valid) :
@@ -1678,20 +1684,20 @@ theorem section117_immunity_covers_enumerated_liabilities_and_material
     p.noDamagesForProtectedLegislativeMaterial ∧
     p.immunityCoversThingsSaidProducedOrSubmittedToLegislatureOrCommittees ∧
     p.immunityCoversThingsRevealedAsResultOfProtectedMaterial := by
-  rcases h with ⟨_, hProceedings, hArrest, hImprisonment, hDamages,
-    hMaterial, hRevealed, _, _⟩
-  exact ⟨hProceedings, hArrest, hImprisonment, hDamages, hMaterial, hRevealed⟩
+  rcases h with ⟨hPersons, _, hProceedings, hArrest, hImprisonment,
+    hDamages, hMaterial, hRevealed, _, _⟩
+  exact ⟨hPersons, hProceedings, hArrest, hImprisonment, hDamages, hMaterial, hRevealed⟩
 
 theorem section117_other_privileges_may_be_prescribed_by_national_law
     (p : ProvincialLegislaturePrivilege) (h : p.valid) :
     p.otherPrivilegesAndImmunitiesMayBePrescribedByNationalLegislation := by
-  rcases h with ⟨_, _, _, _, _, _, _, hOtherPrivileges, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, hOtherPrivileges, _⟩
   exact hOtherPrivileges
 
 theorem section117_member_remuneration_is_direct_charge_on_provincial_revenue
     (p : ProvincialLegislaturePrivilege) (h : p.valid) :
     p.salariesAllowancesAndBenefitsDirectChargeProvincialRevenueFund := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, hDirectCharge⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hDirectCharge⟩
   exact hDirectCharge
 
 /-- Section 118: public involvement and open sittings are mandatory;
