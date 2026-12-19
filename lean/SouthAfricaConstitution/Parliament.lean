@@ -21,8 +21,7 @@ def houses : List House := [ .nationalAssembly, .nationalCouncilOfProvinces ]
 
 theorem parliament_has_two_houses : houses.length = 2 := by rfl
 
-/-- Section 42(3)–(4): the Houses have distinct representational functions. -/
-/-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:Power` and `ZA-CONST:Competence`. -/
+/-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:Power` and `ZA-CONST:Competence`. Section 42(3)–(4): the Houses have distinct representational functions. -/
 structure NationalAssemblyMandate where
   representsPeople : Prop
   choosesPresident : Prop
