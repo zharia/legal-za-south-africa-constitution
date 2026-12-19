@@ -267,10 +267,10 @@ theorem schedule1_item3_y_band_geometry
     g.greenYBandWidthNumerator * 5 = g.greenYBandWidthDenominator ∧
     g.yBandCentreLinesStartAtHoistAdjacentCorners ∧
     g.yBandCentreLinesConvergeAtFlagCentre ∧
-    g.yBandContinuesToMiddleOfFreeEdge := by
+    g.yBandContinuesToMiddleOfFreeEdge ∧ g.greenYBandIsGreen := by
   rcases h with ⟨hRect, hLength, hYWidth, hEdge, hBandHeight,
     hStart, hConverge, hContinue, hBlack, hGreen, hRed, hBlue, hWhite, hGold⟩
-  exact ⟨hYWidth, hStart, hConverge, hContinue⟩
+  exact ⟨hYWidth, hStart, hConverge, hContinue, hGreen⟩
 
 /-- Schedule 1 item 4: white and gold edging and the exact edging ratio. -/
 theorem schedule1_item4_edging_specification
