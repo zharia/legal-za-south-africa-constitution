@@ -45,6 +45,7 @@ DUTIES = {"respect", "protect", "promote", "fulfil"}
 RIGHT_SPECIFIC_AUTHORITIES = {
     (11, "life", "protect"): ("Carmichele v Minister of Safety and Security [2001] ZACC 22 paras 44–45",),
     (10, "humanDignity", "respect"): ("Dawood [2000] ZACC 8 paras 35–37",),
+    (12, "freedomAndSecurityOfPerson", "protect"): ("S v Baloyi [1999] ZACC 19 para 11",),
 }
 RIGHT_SPECIFIC_SOURCES = {
     9: ("s 9(4)",),
