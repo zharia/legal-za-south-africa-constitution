@@ -174,13 +174,13 @@ def main() -> None:
     ]
     if [number for number, _ in schedule6_headings] != list(range(1, 29)):
         fail("Schedule 6 source headings do not enumerate items 1–28")
-    expected_modelled_items = set(range(1, 29))
+    expected_fully_modelled_items = {4, 5, 6, 8}
     for index, (number, start_line) in enumerate(schedule6_headings):
         end_line = (schedule6_headings[index + 1][1] - 1) if index < 27 else len(schedule6_source)
         audit = next((row for row in schedule6_rows if row["clause_path"] == f"6.{number}"), None)
         if audit is None or audit["source_file"] != "en/schedule-6.md" or (int(audit["source_line_start"]), int(audit["source_line_end"])) != (start_line, end_line):
             fail(f"Schedule 6 item {number} has an incorrect or missing source span")
-        expected_status = "PARTIAL" if number in expected_modelled_items else "UNASSESSED"
+        expected_status = "MODELLED" if number in expected_fully_modelled_items else "PARTIAL"
         if audit["coverage_class"] != expected_status or audit["legal_currency_status"] != "NOT_A_CURRENT_LAW_AUDIT":
             fail(f"Schedule 6 item {number} overstates its semantic or currency status")
         for declaration in audit["lean_declarations"].split("; "):
@@ -334,7 +334,7 @@ def main() -> None:
     print(
         f"Validated {len(rows)} schedule/annexure source files "
         f"({schedule_count} schedules, {annexure_count} annexures); "
-        "Schedules 1 and 2 have six MODELLED items each; Schedule 3 has thirteen PARTIAL items; Schedules 4 and 5 have 48 and 35 PARTIAL functional areas. All fourteen schedule and annexure source files have bounded audits. Schedule 6 has 28 PARTIAL items and no UNASSESSED item-level entries; Schedules 6A/6B are lifecycle-only because their substantive text is absent."
+        "Schedules 1 and 2 have six MODELLED items each; Schedule 3 has thirteen PARTIAL items; Schedules 4 and 5 have 48 and 35 PARTIAL functional areas. All fourteen schedule and annexure source files have bounded audits. Schedule 6 has four MODELLED and twenty-four PARTIAL items, with no UNASSESSED item-level entries; Schedules 6A/6B are lifecycle-only because their substantive text is absent."
     )
 
 
