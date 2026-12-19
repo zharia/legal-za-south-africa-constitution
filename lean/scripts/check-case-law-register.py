@@ -23,8 +23,8 @@ def main() -> None:
             raise SystemExit("Invalid case-law register header")
         rows = list(reader)
 
-    if len(rows) != 16:
-        raise SystemExit(f"Expected sixteen authority records, found {len(rows)}")
+    if len(rows) != 17:
+        raise SystemExit(f"Expected seventeen authority records, found {len(rows)}")
     citations = set()
     for line, row in enumerate(rows, start=2):
         if any(not row[field].strip() for field in EXPECTED):
@@ -109,7 +109,10 @@ def main() -> None:
     dawood = by_citation.get("[2000] ZACC 8")
     if dawood is None or dawood["integration_status"] != "INITIAL_REFERENCE_ONLY" or "10" not in dawood["constitutional_provisions"] or "35" not in dawood["pinpoint_paragraphs"] or "humanDignity / respect" not in dawood["model_link"]:
         raise SystemExit("Dawood must remain a bounded initial authority pointer for the section 10 respect inquiry")
-    if (targeted, lineage, initial) != (13, 1, 2):
+    baloyi = by_citation.get("[1999] ZACC 19")
+    if baloyi is None or baloyi["integration_status"] != "INITIAL_REFERENCE_ONLY" or "12(1)(c)" not in baloyi["constitutional_provisions"] or "11" not in baloyi["pinpoint_paragraphs"] or "freedomAndSecurityOfPerson / protect" not in baloyi["model_link"]:
+        raise SystemExit("Baloyi must remain a bounded initial authority pointer for the section 12 protect inquiry")
+    if (targeted, lineage, initial) != (13, 1, 3):
         raise SystemExit(f"Unexpected bounded case-law integration counts: {(targeted, lineage, initial)}")
     print(f"Validated {len(rows)} Constitutional Court authority records: {targeted} targeted propositions modelled, {lineage} interpretive-lineage model, {initial} initial references; none is represented as fully integrated.")
 
