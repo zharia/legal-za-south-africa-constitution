@@ -756,8 +756,7 @@ theorem schedule3_final_two_candidate_tie_requires_meeting_within_seven_days
     e.finalTieFurtherMeetingWithinDays ≤ 7 ∧
     e.furtherMeetingTimeDeterminedByPresidingOfficer ∧
     e.furtherMeetingUsesProcedureAsFirstMeeting := by
-  rcases h with ⟨_, _, _, _, _, _, _, hFurther, _⟩
-  exact hFurther hFinalTie
+  exact h.2.2.2.2.2.2.2.1 hFinalTie
 
 def ncopPartyDelegateEntitlement
     (partySeats : Nat) (totalProvincialSeats : Nat) : Nat :=
