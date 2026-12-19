@@ -683,3 +683,14 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - The intervening Lean CI run 1984 exposed a declaration-trace mismatch between the clause audit and remediation queue. The queue was corrected in the subsequent updates; runs 1985, 1986 and 1987 passed, including the final documentation commit.
 - Section 44(1)'s two House-specific structures, six theorems, audit mappings and remediation records are technically verified.
 - Legal status remains PARTIAL / HISTORICAL_SOURCE_ONLY; no current-law or substantive interpretation claim is made.
+
+
+## Section 44(2) formalisation increment — 19 December 2026
+
+- Closed section 44(1): Lean CI run **1987** and deployment run **2189** passed for commit `de6d818e64cd2ad0c268336a551b5f9a758b2346`. An earlier run 1984 failed the queue declaration-trace parity check; the subsequent queue correction was validated by runs 1985–1987.
+- Checked section 44(2) and its five listed grounds against `en/04.md`, lines 36–41.
+- Added `ParliamentSchedule5Intervention` and an explicit permissive `may` modality. Its validity predicate preserves: a matter within Schedule 5; legislation passed in accordance with section 76(1); necessity; and one of the five enumerated grounds.
+- Retained the five existing `Schedule5InterventionGround` alternatives. The fifth ground additionally requires both unreasonable provincial action and prejudice to another province or the country, represented as separate propositions.
+- Added theorems exposing permissive modality, Schedule 5 scope, section 76(1), necessity and the two-part fifth-ground condition.
+- Updated all six section 44(2) parent/subclause audit and remediation records to reference the clause-specific model.
+- Section 44(2) remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not define the substantive content of the five grounds, establish factual necessity or determine whether a concrete intervention is justified. Section 76(1) and Schedule 5 require their own detailed treatment. Lean verification is pending.
