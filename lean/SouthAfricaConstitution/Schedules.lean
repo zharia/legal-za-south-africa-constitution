@@ -510,6 +510,81 @@ def JudicialOathCommitment.compliant
 
 /-! ## Schedule 3: election procedures and NCOP delegation allocation -/
 
+/-- Ontology: `ZA-CONST:Procedure`, `ZA-CONST:Institution` and
+`ZA-CONST:LegalRole`. These are the eight forum/office combinations to
+which Part A item 1 applies. -/
+inductive Schedule3CoveredElection where
+  | nationalAssemblyPresident
+  | nationalAssemblySpeaker
+  | nationalAssemblyDeputySpeaker
+  | ncopChairperson
+  | ncopDeputyChairperson
+  | provincialLegislaturePremier
+  | provincialLegislatureSpeaker
+  | provincialLegislatureDeputySpeaker
+  deriving DecidableEq, Repr
+
+def schedule3CoveredElections : List Schedule3CoveredElection :=
+  [ .nationalAssemblyPresident, .nationalAssemblySpeaker
+  , .nationalAssemblyDeputySpeaker, .ncopChairperson
+  , .ncopDeputyChairperson, .provincialLegislaturePremier
+  , .provincialLegislatureSpeaker, .provincialLegislatureDeputySpeaker ]
+
+theorem schedule3_has_eight_covered_election_types :
+    schedule3CoveredElections.length = 8 := by rfl
+
+/-- Ontology: `ZA-CONST:Procedure` and `ZA-CONST:LegalNorm`.
+The nomination form and signature route depend on the office being elected. -/
+inductive Schedule3ElectionForum where
+  | nationalAssembly
+  | ncop
+  | provincialLegislature
+  deriving DecidableEq, Repr
+
+structure Schedule3NominationFormalities where
+  forum : Schedule3ElectionForum
+  nominationFormPrescribedByChiefJusticeRules : Prop
+  signedByTwoNationalAssemblyMembers : Prop
+  signedOnBehalfOfTwoProvincialDelegations : Prop
+  signedByTwoRelevantProvincialLegislatureMembers : Prop
+  candidateAcceptsInWriting : Prop
+
+def Schedule3NominationFormalities.valid
+    (n : Schedule3NominationFormalities) : Prop :=
+  n.nominationFormPrescribedByChiefJusticeRules ∧
+  (match n.forum with
+   | .nationalAssembly => n.signedByTwoNationalAssemblyMembers
+   | .ncop => n.signedOnBehalfOfTwoProvincialDelegations
+   | .provincialLegislature =>
+       n.signedByTwoRelevantProvincialLegislatureMembers) ∧
+  n.candidateAcceptsInWriting
+
+/-- Part A item 5: where exactly one candidate is nominated, the presiding
+person must declare that candidate elected. -/
+structure Schedule3SingleCandidateElection where
+  candidateCount : Nat
+  presidingPersonDeclaresCandidateElected : Prop
+
+def Schedule3SingleCandidateElection.valid
+    (e : Schedule3SingleCandidateElection) : Prop :=
+  e.candidateCount = 1 ∧ e.presidingPersonDeclaresCandidateElected
+
+/-- Part A item 9: the Chief Justice prescribes the listed procedural rules,
+which must be made known in the manner the Chief Justice determines. -/
+structure Schedule3Rulemaking where
+  chiefJusticePrescribesMeetingProcedure : Prop
+  chiefJusticePrescribesPresidingAndAssistanceDuties : Prop
+  chiefJusticePrescribesNominationForm : Prop
+  chiefJusticePrescribesVotingMethod : Prop
+  rulesMadeKnownAsChiefJusticeDetermines : Prop
+
+def Schedule3Rulemaking.valid (r : Schedule3Rulemaking) : Prop :=
+  r.chiefJusticePrescribesMeetingProcedure ∧
+  r.chiefJusticePrescribesPresidingAndAssistanceDuties ∧
+  r.chiefJusticePrescribesNominationForm ∧
+  r.chiefJusticePrescribesVotingMethod ∧
+  r.rulesMadeKnownAsChiefJusticeDetermines
+
 structure ElectionNomination where
   nominationsCalledAtMeeting : Prop
   requiredTwoMemberOrDelegationNominations : Prop
@@ -534,6 +609,8 @@ structure ConstitutionalOfficeElection where
   tieForLowestResolvedBySeparateVote : Prop
   finalTieBetweenTwoCandidates : Prop
   finalTieFurtherMeetingWithinDays : Nat
+  furtherMeetingTimeDeterminedByPresidingOfficer : Prop
+  furtherMeetingUsesProcedureAsFirstMeeting : Prop
 
 def ConstitutionalOfficeElection.valid
     (e : ConstitutionalOfficeElection) : Prop :=
@@ -549,9 +626,13 @@ def ConstitutionalOfficeElection.valid
   (e.tieForLowestExists → e.tieForLowestResolvedBySeparateVote) ∧
   (e.finalTieBetweenTwoCandidates →
     1 ≤ e.finalTieFurtherMeetingWithinDays ∧
-    e.finalTieFurtherMeetingWithinDays ≤ 7) ∧
+    e.finalTieFurtherMeetingWithinDays ≤ 7 ∧
+    e.furtherMeetingTimeDeterminedByPresidingOfficer ∧
+    e.furtherMeetingUsesProcedureAsFirstMeeting) ∧
   (¬ e.finalTieBetweenTwoCandidates →
-    e.finalTieFurtherMeetingWithinDays = 0)
+    e.finalTieFurtherMeetingWithinDays = 0 ∧
+    ¬ e.furtherMeetingTimeDeterminedByPresidingOfficer ∧
+    ¬ e.furtherMeetingUsesProcedureAsFirstMeeting)
 
 def ncopPartyDelegateEntitlement
     (partySeats : Nat) (totalProvincialSeats : Nat) : Nat :=
