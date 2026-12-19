@@ -63,7 +63,7 @@ For each provision or clause:
 
 ## Status vocabulary
 
-Use these labels consistently:
+`lean/STATUS_VOCABULARY.md` is the canonical cross-register explanation of status dimensions. Keep it aligned with the executable validators and use these project-level labels consistently:
 
 - **UNASSESSED** — no substantive assessment recorded.
 - **SOURCE-MAPPED** — source span and provenance are identified.
