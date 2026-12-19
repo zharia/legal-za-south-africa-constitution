@@ -776,3 +776,10 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - Section 47(3) separates its three membership-loss grounds. Unauthorised absence is conditional on Assembly rules prescribing loss for the relevant circumstances. Section 47(4)'s statutory vacancy-filling duty is modelled separately.
 - The older `NationalAssemblyMemberEligibility` and `AssemblyMembershipLoss` aggregates remain for compatibility only and are explicitly labelled legacy; broad approximations in them are not additional constitutional disqualifications.
 - Updated all 15 section 47 audit and remediation rows. All remain PARTIAL / HISTORICAL_SOURCE_ONLY; current-law reconciliation, amendment commencement, factual eligibility and statutory implementation remain outside this source-text formalisation. Verification is pending.
+
+
+### Section 47 CI correction
+
+- Lean CI run **2024** identified a namespace-resolution error in the proof exposing the two state-service exception routes. The underlying model declarations and the rest of the module built; the failing proof referenced the namespaced predicate without its namespace.
+- Corrected the proof to unfold `Section47MembershipEligibility.remuneratedStateServiceDisqualifies` explicitly and discharge the resulting propositional alternatives.
+- This correction is not considered verified until the subsequent full Lean CI run passes.
