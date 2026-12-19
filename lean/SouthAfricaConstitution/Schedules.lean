@@ -508,6 +508,87 @@ def JudicialOathCommitment.compliant
   o.administerJusticeWithoutPrejudice ∧
   o.administerJusticeInAccordanceWithConstitutionAndLaw
 
+/-- Ontology: `ZA-CONST:LegalNorm` and `ZA-CONST:Duty`. This sum type
+binds each office to the correct commitment record; other judicial officers
+are governed by the oath requirements of national legislation. -/
+inductive Schedule2OathCommitment where
+  | president : PresidentOathCommitment → Schedule2OathCommitment
+  | deputyPresident : DeputyPresidentOathCommitment → Schedule2OathCommitment
+  | executiveOffice : ExecutiveOfficeOathCommitment → Schedule2OathCommitment
+  | legislativeMember : LegislativeMemberOathCommitment → Schedule2OathCommitment
+  | judge : JudicialOathCommitment → Schedule2OathCommitment
+  | otherJudicialOfficerUnderNationalLaw : Prop → Schedule2OathCommitment
+
+def Schedule2OathCommitment.compliant : Schedule2OathCommitment → Prop
+  | .president o => o.compliant
+  | .deputyPresident o => o.compliant
+  | .executiveOffice o => o.compliant
+  | .legislativeMember o => o.compliant
+  | .judge o => o.compliant
+  | .otherJudicialOfficerUnderNationalLaw rule => rule
+
+def Schedule2OathCommitment.matchesOffice
+    (office : Schedule2Office) : Schedule2OathCommitment → Prop
+  | .president _ => office = .president
+  | .deputyPresident _ => office = .deputyPresident
+  | .executiveOffice _ =>
+      office = .ministerOrDeputyMinister ∨
+      office = .premierOrActingPremierOrProvincialExecutiveCouncilMember
+  | .legislativeMember _ =>
+      office = .nationalAssemblyMemberOrPermanentNCOPDelegateOrProvincialLegislator
+  | .judge _ => office = .judgeOrActingJudge
+  | .otherJudicialOfficerUnderNationalLaw _ => office = .otherJudicialOfficer
+
+/-- Ontology: `ZA-CONST:Procedure`, `ZA-CONST:LegalRole` and
+`ZA-CONST:LegalNorm`. An oath event binds the office, form, commitments
+and administering authority. The special vacancy and new-Chief-Justice
+routes remain explicit rather than being flattened into the ordinary route. -/
+inductive Schedule2AdministeringAuthority where
+  | chiefJusticeOrDesignatedJudge
+  | relevantPresidingOfficerForLegislativeVacancy
+  | deputyChiefJustice
+  | nextMostSeniorAvailableConstitutionalCourtJudge
+  | nationalLegislation
+  deriving DecidableEq, Repr
+
+structure Schedule2OathEvent where
+  office : Schedule2Office
+  commitment : Schedule2OathCommitment
+  invocation : Schedule2Invocation
+  administeringAuthority : Schedule2AdministeringAuthority
+  legislativeVacancy : Prop
+  newChiefJusticeNotAlreadyJudge : Prop
+  oathTakenInPresenceOfAssembly : Prop
+
+def Schedule2OathEvent.valid (e : Schedule2OathEvent) : Prop :=
+  e.commitment.matchesOffice e.office ∧
+  e.commitment.compliant ∧
+  e.invocation.valid ∧
+  (e.legislativeVacancy →
+    e.office = .nationalAssemblyMemberOrPermanentNCOPDelegateOrProvincialLegislator) ∧
+  (e.newChiefJusticeNotAlreadyJudge →
+    e.office = .judgeOrActingJudge) ∧
+  ((e.office = .president ∨ e.office = .deputyPresident) →
+    e.oathTakenInPresenceOfAssembly) ∧
+  ((e.office = .president ∨ e.office = .deputyPresident ∨
+    e.office = .ministerOrDeputyMinister ∨
+    e.office = .premierOrActingPremierOrProvincialExecutiveCouncilMember) →
+    e.administeringAuthority = .chiefJusticeOrDesignatedJudge) ∧
+  (e.office = .nationalAssemblyMemberOrPermanentNCOPDelegateOrProvincialLegislator →
+    (e.legislativeVacancy →
+      e.administeringAuthority = .relevantPresidingOfficerForLegislativeVacancy) ∧
+    (¬ e.legislativeVacancy →
+      e.administeringAuthority = .chiefJusticeOrDesignatedJudge)) ∧
+  (e.office = .judgeOrActingJudge →
+    (e.newChiefJusticeNotAlreadyJudge →
+      (e.administeringAuthority = .deputyChiefJustice ∨
+       e.administeringAuthority = .nextMostSeniorAvailableConstitutionalCourtJudge)) ∧
+    (¬ e.newChiefJusticeNotAlreadyJudge →
+      e.administeringAuthority = .chiefJusticeOrDesignatedJudge)) ∧
+  (e.office = .otherJudicialOfficer →
+    e.administeringAuthority = .nationalLegislation)
+
+
 /-! ## Schedule 3: election procedures and NCOP delegation allocation -/
 
 /-- Ontology: `ZA-CONST:Procedure`, `ZA-CONST:Institution` and
