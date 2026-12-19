@@ -862,7 +862,9 @@ theorem section155_requires_national_establishment_framework
 municipalities must account for equitable and sustainable service delivery. -/
 theorem section155_power_division_accounts_for_service_delivery
     (f : MunicipalEstablishmentFramework) (h : f.valid) :
-    f.powerDivisionAccountsForEquitableAndSustainableServices := h.2.2.2.2.1
+    f.powerDivisionAccountsForEquitableAndSustainableServices := by
+  rcases h with ⟨_, _, _, _, hServices, _, _, _, _, _⟩
+  exact hServices
 
 /-- Section 155(6)–(7): provincial establishment and support functions
 remain bounded by the national framework represented in the model. -/
@@ -871,8 +873,9 @@ theorem section155_requires_provincial_establishment_and_support
     f.provinceEstablishesMunicipalitiesUnderNationalFramework ∧
       f.provincialMonitoringAndSupportProvided ∧
       f.provincialCapacityDevelopmentPromoted :=
-  ⟨h.2.2.2.2.2.2.1.2.1.2.1.2.1.2.1, h.2.2.2.2.2.2.1.2.1.2.1.2.2.1,
-    h.2.2.2.2.2.2.1.2.1.2.1.2.2.2⟩
+  by
+    rcases h with ⟨_, _, _, _, _, _, hEstablish, hMonitor, hCapacity, _⟩
+    exact ⟨hEstablish, hMonitor, hCapacity⟩
 
 /-- Section 156: a municipality must satisfy the competence condition
 associated with the selected Schedule or legislative-assignment basis. -/
@@ -905,7 +908,9 @@ theorem section157_requires_proportional_electoral_framework
     e.nationalLegislationPrescribesSystem ∧
       e.proportionalRepresentationFromMunicipalVotersRoll ∧
       e.partyListOrderOfPreference ∧ e.generallyProportionalResult :=
-  ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.2.1⟩
+  by
+    rcases h with ⟨hNational, hProportional, hLists, _, hGeneral, _, _⟩
+    exact ⟨hNational, hProportional, hLists, hGeneral⟩
 
 /-- Section 157(4): where ward representation is used, ward delimitation
 must be undertaken by an independent authority. -/
