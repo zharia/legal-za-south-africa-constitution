@@ -559,8 +559,16 @@ inductive Schedule2AdministeringAuthority where
   | nationalLegislation
   deriving DecidableEq, Repr
 
+inductive Schedule2JudicialCourt where
+  | constitutionalCourt
+  | supremeCourtOfAppeal
+  | highCourt
+  | otherCourtNamedInSchedule
+  deriving DecidableEq, Repr
+
 structure Schedule2OathEvent where
   office : Schedule2Office
+  judicialCourt : Option Schedule2JudicialCourt
   commitment : Schedule2OathCommitment
   invocation : Schedule2Invocation
   administeringAuthority : Schedule2AdministeringAuthority
@@ -577,6 +585,8 @@ def Schedule2OathEvent.valid (e : Schedule2OathEvent) : Prop :=
     e.office = .nationalAssemblyMemberOrPermanentNCOPDelegateOrProvincialLegislator) ∧
   (e.newChiefJusticeNotAlreadyJudge →
     e.office = .judgeOrActingJudge) ∧
+  (e.office = .judgeOrActingJudge → e.judicialCourt.isSome) ∧
+  (e.office ≠ .judgeOrActingJudge → e.judicialCourt.isNone) ∧
   ((e.office = .president ∨ e.office = .deputyPresident) →
     e.oathTakenInPresenceOfAssembly) ∧
   ((e.office = .president ∨ e.office = .deputyPresident ∨
