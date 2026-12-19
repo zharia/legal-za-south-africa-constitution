@@ -42,6 +42,9 @@ DUTIES = {"respect", "protect", "promote", "fulfil"}
 # Textual implementation duties/powers that must remain visible alongside
 # the general section 7(2) inquiry. These are not interchangeable and do not
 # imply that every section 7(2) duty is engaged for the corresponding right.
+RIGHT_SPECIFIC_AUTHORITIES = {
+    (11, "life", "protect"): ("Carmichele v Minister of Safety and Security [2001] ZACC 22 paras 44–45",),
+}
 RIGHT_SPECIFIC_SOURCES = {
     9: ("s 9(4)",),
     23: ("ss 23(5)–(6)",),
@@ -96,6 +99,9 @@ def main() -> None:
         for source in RIGHT_SPECIFIC_SOURCES.get(section, ()):
             if source not in row["legal_authority"]:
                 fail(f"line {line}: missing right-specific source reference {source}")
+        for authority in RIGHT_SPECIFIC_AUTHORITIES.get(key, ()):
+            if authority not in row["legal_authority"]:
+                fail(f"line {line}: missing right-specific authority {authority}")
         if row["applicability_status"] not in APPLICABILITY:
             fail(f"line {line}: invalid applicability status")
         if row["discharge_status"] not in DISCHARGE:
