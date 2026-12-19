@@ -597,3 +597,10 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - Updated the Chapter 4 clause audit and remediation queue to identify the five represented components and to record the express limitation: the model does not define the full content of provincial representation/interests, infer other means, or assess factual performance.
 - Section 42(4) remains PARTIAL and HISTORICAL_SOURCE_ONLY. Amendment/commencement reconciliation and independent legal review remain outstanding.
 - Verification for this increment is pending until the Lean build and repository guard sequence complete successfully.
+
+
+### Section 42(4) verification correction
+
+- Lean CI runs 1953–1957 exposed a source-level Lean syntax defect in the new documentation comment: two consecutive doc comments preceded the `NCOPMandateMeansQualifier` declaration, so Lean rejected the second comment at parse time. This was not a failure of the clause predicate or its projection proofs; compilation stopped before those could be checked.
+- Consolidated the ontology and section-specific documentation into one declaration comment and committed the correction as `1df3218eddf43fcb06f4b309251432e8591166c5`.
+- Lean CI run 1958 is queued against the corrected commit. Deployment run 2160 is in progress. Section 42(4) remains unverified and its milestone remains unchecked until the complete Lean build and repository guards pass.
