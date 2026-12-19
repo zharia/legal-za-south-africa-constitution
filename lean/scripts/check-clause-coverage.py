@@ -32,6 +32,18 @@ REQUIRED_COLUMNS = {
 }
 
 
+def unnumbered_semantic_assessment(row: dict[str, str]) -> str:
+    if row["review_status"] != "MODEL_SCOPE_RECONCILED":
+        return "UNASSESSED"
+    if row["reconciliation_status"] in {
+        "MODEL_SCOPE_RECONCILED", "NEW_MODEL_ADDED", "NEW_MODEL_REFINEMENT",
+    }:
+        return "MODELLED"
+    if row["reconciliation_status"] == "MODEL_LINKED_REVIEW_REMAINS":
+        return "PARTIAL"
+    return "UNASSESSED"
+
+
 def fail(message: str) -> None:
     print(f"Clause coverage validation failed: {message}", file=sys.stderr)
     raise SystemExit(1)
@@ -148,11 +160,15 @@ def main() -> None:
             fail(f"clause references unknown section {number}")
         key = (row["provision_ref"], row["source_file"], row["line_start"], row["line_end"])
         audit = audit_by_span.get(key)
-        expected_status = audit["coverage_class"] if audit else "UNASSESSED"
         expected_currency = audit["legal_currency_status"] if audit else "NOT_A_CURRENT_LAW_AUDIT"
         clause_path = row["clause_path"]
         unnumbered_key = (row["source_file"], row["line_start"], row["line_end"])
         unnumbered = unnumbered_by_span.get(unnumbered_key) if clause_path == "text" else None
+        expected_status = (
+            audit["coverage_class"] if audit
+            else unnumbered_semantic_assessment(unnumbered) if clause_path == "text" and unnumbered
+            else "UNASSESSED"
+        )
         if not audit and clause_path == "text":
             if unnumbered is None:
                 fail(f"unnumbered source span lacks classification: {unnumbered_key}")
@@ -187,7 +203,7 @@ def main() -> None:
     print(
         f"Validated {len(sections)} section records and {len(clauses)} clause/text records; "
         f"{defective_headings} source-heading defects remain explicit. "
-        "Chapter 1: 24 partial; Chapter 2: 239 partial; Chapter 3: 22 partial; Chapter 4: 320 partial; Chapter 5: 97 partial; Chapter 6: 288 partial; Chapter 7: 103 partial; Chapter 8: 124 partial; Chapter 9: 84 partial; Chapter 10: 63 partial; Chapter 11: 72 partial; Chapter 12: 7 partial; Chapter 13: 112 partial; Chapter 14: 24 modelled; unassessed: 121."
+        "Chapter 1: 24 partial; Chapter 2: 239 partial; Chapter 3: 22 partial; Chapter 4: 320 partial; Chapter 5: 97 partial; Chapter 6: 288 partial; Chapter 7: 103 partial; Chapter 8: 124 partial; Chapter 9: 84 partial; Chapter 10: 63 partial; Chapter 11: 72 partial; Chapter 12: 7 partial; Chapter 13: 112 partial; Chapter 14: 24 modelled; unnumbered text: 40 modelled, 1 partial, 80 unassessed."
     )
 
 
