@@ -640,3 +640,10 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - Retained the older `ParliamentSeatAndExtraordinarySitting` aggregate as a documented legacy compatibility surface; the new clause-specific declarations are the mapping for section 42(6).
 - Updated the Chapter 4 audit and remediation queue. The clause remains PARTIAL / HISTORICAL_SOURCE_ONLY pending detailed section 76 analysis, current-text reconciliation, evidence for the operative seat and wider legal review.
 - Lean verification for section 42(6) is pending.
+
+
+### Section 42(6) verification completed
+
+- Lean formalisation CI run **1973** passed for commit `f2ab888d2baced6188c8c1a1d6ec36577b186f02`; deployment run **2175** succeeded.
+- The clause-specific model, audit record, remediation queue and milestone documentation are now checked and green.
+- Section 42(6) remains PARTIAL / HISTORICAL_SOURCE_ONLY: the model does not determine whether any particular Act complies with sections 76(1) and 76(5), and current-law reconciliation and independent legal review remain outstanding.
