@@ -319,6 +319,13 @@ def MunicipalCouncilOpenProceedings.compliant
   ((p.sittingClosed ∨ p.committeeSittingClosed) →
     p.anyClosureReasonableInLightOfNatureOfBusiness)
 
+theorem municipal_closed_council_or_committee_sitting_requires_reasonableness
+    (p : MunicipalCouncilOpenProceedings)
+    (h : p.compliant)
+    (hClosed : p.sittingClosed ∨ p.committeeSittingClosed) :
+    p.anyClosureReasonableInLightOfNatureOfBusiness :=
+  h.2 hClosed
+
 /-- Ontology: `ZA-CONST:Right`, `ZA-CONST:Institution`,
 `ZA-CONST:LegalNorm` and `ZA-CONST:FormalModel`. Section 160(8)(a)–(b):
 Municipal Council members are entitled to participate in Council and committee
@@ -335,6 +342,12 @@ def MunicipalCouncilParticipation.compliant
   p.membersEntitledToParticipateInCommitteeProceedings ∧
   p.partiesAndInterestsFairlyRepresented ∧
   p.participationConsistentWithDemocracy
+
+theorem municipal_participation_requires_council_and_committee_entitlement
+    (p : MunicipalCouncilParticipation) (h : p.compliant) :
+    p.membersEntitledToParticipateInCouncilProceedings ∧
+      p.membersEntitledToParticipateInCommitteeProceedings :=
+  ⟨h.1, h.2.1⟩
 
 /-- Ontology: `ZA-CONST:Power`, `ZA-CONST:Competence` and
 `ZA-CONST:FormalModel`. Section 160(8)(c) permits national legislation to
