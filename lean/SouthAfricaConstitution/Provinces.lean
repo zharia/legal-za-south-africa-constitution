@@ -28,7 +28,7 @@ def provinces : List Province :=
 
 theorem republic_has_nine_provinces : provinces.length = 9 := by rfl
 
-/-- Section 104: provincial legislative competence is limited to the
+/-- Ontology: `ZA-CONST:Competence`. Section 104: provincial legislative competence is limited to the
 enumerated functional areas, express national assignments and matters for
 which the Constitution envisages provincial legislation. -/
 inductive ProvincialLegislativeBasis where
@@ -38,7 +38,7 @@ inductive ProvincialLegislativeBasis where
   | constitutionRequiresProvincialLegislation
   deriving DecidableEq, Repr
 
-structure ProvincialLegislativeAuthority where
+/-- Ontology: `ZA-CONST:Competence` and `ZA-CONST:Power`. -/\nstructure ProvincialLegislativeAuthority where
   basis : ProvincialLegislativeBasis
   actsWithinConstitutionalLimits : Prop
   withinSchedule4FunctionalArea : Prop
@@ -61,7 +61,7 @@ def ProvincialLegislativeAuthority.valid
    | .constitutionRequiresProvincialLegislation =>
        a.constitutionEnvisagesProvincialLegislation)
 
-/-- Section 104(1)(a), (c) and subsections (2)–(5): additional powers and
+/-- Ontology: `ZA-CONST:Power` and `ZA-CONST:Procedure`. Section 104(1)(a), (c) and subsections (2)–(5): additional powers and
 constraints of a provincial legislature. -/
 structure ProvincialLegislatureGeneralPowers where
   mayPassOrAmendProvincialConstitutionUnderSections142And143 : Prop
