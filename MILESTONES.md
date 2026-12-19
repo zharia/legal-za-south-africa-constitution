@@ -216,3 +216,6 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - [ ] Sections 54–59: clause-specific formalisation of non-member executive participation, Assembly legislative and oversight powers, evidence and compulsion, internal rules and committees, privilege, and public access/involvement.
 
 - [x] Sections 54–59: clause-specific formalisation of National Assembly participation, legislative and oversight powers, evidence and compulsion, internal rules and committees, privilege, and public access/involvement. Lean CI 2039 and deployment 2241 passed for implementation commit `c1acb1836381663d6c83d71545d2dcb17ea714f8`. Remains PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
+
+- [ ] Section 60: replace the aggregate delegation placeholder with clause-specific representation of the nine provincial delegations, ten-member composition, four special/six permanent split, the three additional special delegates, the Premier/designated-member special-delegate fallback, the section 61(2) appointment dependency, and the distinct delegation-head fallback. Preserve PARTIAL / HISTORICAL_SOURCE_ONLY pending CI, current-law reconciliation and independent legal review.
+
