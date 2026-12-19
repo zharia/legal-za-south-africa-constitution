@@ -12,7 +12,7 @@ state so that conclusions can be audited and replaced.
 
 namespace SouthAfricaConstitution.Interpretation
 
-/-- Ontology: `ZA-CONST:LegalStandard`. -/
+/- Ontology: `ZA-CONST:LegalStandard`. -/
 inductive InterpretiveStandard where
   | reasonable
   | justifiable
@@ -31,7 +31,7 @@ inductive InterpretiveStandard where
   | withinAvailableResources
   deriving DecidableEq, Repr
 
-/-- Ontology: `ZA-CONST:Authority` (source kind). -/
+/- Ontology: `ZA-CONST:Authority` (source kind). -/
 inductive AuthorityKind where
   | constitutionalText
   | constitutionalAmendment
@@ -55,7 +55,7 @@ inductive AuthorityWeight where
   | explicitAssumption
   deriving DecidableEq, Repr
 
-/-- Ontology: `ZA-CONST:Authority`; this record captures an authority and bounded proposition. -/
+/- Ontology: `ZA-CONST:Authority`; this record captures an authority and bounded proposition. -/
 structure InterpretiveAuthority where
   kind : AuthorityKind
   weight : AuthorityWeight
@@ -64,7 +64,7 @@ structure InterpretiveAuthority where
   propositionReliedOn : String
   deriving Repr
 
-/-- Ontology: `ZA-CONST:Evidence`. -/
+/- Ontology: `ZA-CONST:Evidence`. -/
 structure EvidenceReference where
   identifier : String
   description : String
@@ -86,7 +86,7 @@ inductive ReviewState where
   deriving DecidableEq, Repr
 
 /-- A recorded evaluation, not an executable legal test. -/
-/-- Ontology: `ZA-CONST:Assessment` and `ZA-CONST:Interpretation`. -/
+/- Ontology: `ZA-CONST:Assessment` and `ZA-CONST:Interpretation`. -/
 structure StandardAssessment where
   sectionNumber : Nat
   subsection : Option Nat
