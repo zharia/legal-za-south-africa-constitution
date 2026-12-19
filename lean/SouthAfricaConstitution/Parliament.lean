@@ -3443,7 +3443,7 @@ def NCOPCompositionBillVote.valid
 /-- Section 75(2) ordinary Bill route and section 76(1) provincial Bill route
 remain distinct in the principal procedure type above. -/
 
-/-! ## Sections 73–76: clause-level legislative route anchors -/
+/- Sections 73–76: clause-level legislative route anchors. -/
 
 /-- Section 73(1)–(5): the Assembly is the general introduction House;
 NCOP introduction is limited to eligible section 76(3) Bills, excluding
@@ -3532,7 +3532,7 @@ theorem section75_reconsideration_takes_ncop_amendments_into_account
     p.assemblyTakesCouncilAmendmentsIntoAccount ∧
     (p.assemblyPassesAgainWithOrWithoutAmendments ∨
       p.assemblyDecidesNotToProceed) :=
-  h.2.2 hReconsideration
+  h.2.1 hReconsideration
 
 /-- Section 76(5) special majority routes. Paragraphs (g) and (h) require
 a majority of all Assembly members; paragraphs (e), (i) and (j) require
@@ -3564,11 +3564,9 @@ theorem section76_special_route_threshold_depends_on_mediation_stage
       v.votesFor * 2 > v.totalAssemblyMembers) ∧
     (v.route = .paragraphE_I_or_J →
       v.votesFor * 3 ≥ v.totalAssemblyMembers * 2) := by
-  cases v.route with
-  | paragraphGOrH =>
-      exact ⟨fun _ => h, fun impossible => by cases impossible⟩
-  | paragraphE_I_or_J =>
-      exact ⟨fun impossible => by cases impossible, fun _ => h⟩
+  cases v with
+  | mk route votes total =>
+      cases route <;> simp [Section76FiveVote.thresholdMet] at h ⊢
 
 theorem section76_mediation_time_limit_and_fallback
     (m : Section76BillMediation) (h : m.valid) :
