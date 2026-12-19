@@ -251,6 +251,92 @@ def ProvincialDelegation.valid (d : ProvincialDelegation) : Prop :=
   d.totalDelegates = d.specialDelegates + d.permanentDelegates ∧
   d.premierOrDesignatedRepresentativeHeadsDelegation
 
+
+/-- Section 60(2)(a)(i): the first special-delegate place is held by the
+Premier, or, if unavailable, by a provincial-legislature member designated
+by the Premier generally or for specified NCOP business. -/
+structure Section60SpecialPremierDelegate where
+  premierAvailable : Prop
+  premierServesAsSpecialDelegate : Prop
+  premierUnavailable : Prop
+  designatedLegislatureMemberServes : Prop
+  designationMadeByPremier : Prop
+  designationIsGeneralOrForSpecificNCOPBusiness : Prop
+
+def Section60SpecialPremierDelegate.valid
+    (d : Section60SpecialPremierDelegate) : Prop :=
+  (d.premierAvailable → d.premierServesAsSpecialDelegate) ∧
+  (d.premierUnavailable →
+    d.designatedLegislatureMemberServes ∧
+    d.designationMadeByPremier ∧
+    d.designationIsGeneralOrForSpecificNCOPBusiness)
+
+/-- Section 60(2)–(3): clause-specific composition of one provincial
+NCOP delegation. The fallback for the special-delegate place is deliberately
+distinct from the fallback for the person who heads the delegation. -/
+structure Section60ProvincialDelegation where
+  totalDelegates : Nat
+  specialDelegates : Nat
+  permanentDelegates : Nat
+  otherSpecialDelegates : Nat
+  premierSpecialDelegate : Section60SpecialPremierDelegate
+  sixPermanentDelegatesAppointedUnderSection61_2 : Prop
+  premierHeadsDelegationWhenAvailable : Prop
+  premierUnavailable : Prop
+  designatedDelegationMemberHeadsDelegation : Prop
+  headDesignationMadeByPremier : Prop
+
+def Section60ProvincialDelegation.valid
+    (d : Section60ProvincialDelegation) : Prop :=
+  d.totalDelegates = 10 ∧
+  d.specialDelegates = 4 ∧
+  d.permanentDelegates = 6 ∧
+  d.otherSpecialDelegates = 3 ∧
+  d.totalDelegates = d.specialDelegates + d.permanentDelegates ∧
+  d.premierSpecialDelegate.valid ∧
+  d.sixPermanentDelegatesAppointedUnderSection61_2 ∧
+  (d.premierUnavailable →
+    d.designatedDelegationMemberHeadsDelegation ∧
+    d.headDesignationMadeByPremier) ∧
+  (d.premierHeadsDelegationWhenAvailable)
+
+theorem section60_one_provincial_delegation_has_ten_delegates
+    (d : Section60ProvincialDelegation)
+    (h : d.valid) : d.totalDelegates = 10 := h.1
+
+theorem section60_four_special_delegates
+    (d : Section60ProvincialDelegation)
+    (h : d.valid) : d.specialDelegates = 4 := h.2.1
+
+theorem section60_six_permanent_delegates
+    (d : Section60ProvincialDelegation)
+    (h : d.valid) : d.permanentDelegates = 6 := h.2.2.1
+
+theorem section60_three_other_special_delegates
+    (d : Section60ProvincialDelegation)
+    (h : d.valid) : d.otherSpecialDelegates = 3 := h.2.2.2.1
+
+theorem section60_permanent_delegates_follow_section61_2
+    (d : Section60ProvincialDelegation)
+    (h : d.valid) :
+    d.sixPermanentDelegatesAppointedUnderSection61_2 :=
+  h.2.2.2.2.2.2.1
+
+/-- Section 60(1): the NCOP has one ten-member delegation from each of
+the nine provinces. This list models the composition constraints, not the
+identity or factual appointment of any current delegate. -/
+structure Section60NCOPComposition where
+  provincialDelegations : List Section60ProvincialDelegation
+
+def Section60NCOPComposition.valid
+    (c : Section60NCOPComposition) : Prop :=
+  c.provincialDelegations.length = 9 ∧
+  ∀ d ∈ c.provincialDelegations, d.valid
+
+theorem section60_ncop_has_nine_provincial_delegations
+    (c : Section60NCOPComposition)
+    (h : c.valid) : c.provincialDelegations.length = 9 := h.1
+
 /-- Ontology: `ZA-CONST:Procedure` and `ZA-CONST:LegalNorm`. The Constitution distinguishes four principal legislative routes. -/
 inductive BillProcedure where
   | constitutionalAmendment
