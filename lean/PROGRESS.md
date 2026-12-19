@@ -741,3 +741,17 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - Updated the section 45(1) chapter audit and remediation queue. The four subordinate paragraphs remain separately identified for further formalisation; their detailed procedural content is not asserted to be complete by the parent model.
 - The pre-existing `JointRulesAndCommittees` aggregate remains as a legacy section-level representation. This clause-specific model does not import unsupported assumptions about committee composition or infer legal effects beyond the enacted wording.
 - Legal status remains PARTIAL / HISTORICAL_SOURCE_ONLY pending subordinate-clause modelling, current-law reconciliation and independent legal review. Lean CI and deployment verification for this increment are pending.
+
+
+## Section 45 completion increment — 19 December 2026
+
+- Lean CI run **2017** passed for the section 45(1) parent-clause commit `fe4614e39b9f2a3c6ef85c90b9296ecf8a4936c1`; deployment run **2219** succeeded.
+- Extended the clause-specific formalisation across section 45(1)(a)–(d), including the four separately enumerated subjects in paragraph (d), and section 45(2).
+- Paragraph (a) preserves the legislative-process facilitation purpose and the included time-limit mechanism. The model does not require a time limit for every step.
+- Paragraph (b) models joint committees with representatives from both Houses, the sections 74/75 Bill scope, referral to the committee, and the duties to consider and report on the referred Bill.
+- Paragraph (c) models establishment of a joint constitutional-review committee and the minimum annual review frequency.
+- Paragraph (d) separately maps regulation of the business of the joint rules committee, Mediation Committee, constitutional review committee and paragraph (b) joint committees.
+- Subsection (2) separately maps the parity of privileges and immunities for Cabinet members, Assembly members and NCOP delegates before a joint committee.
+- Updated the Chapter 4 clause audit and remediation queue for clauses 45(1)(a)–(d), 45(1)(d)(i)–(iv), and 45(2). All remain PARTIAL / HISTORICAL_SOURCE_ONLY: the formalisation does not determine the content of House privileges, detailed committee procedures, current legal force or factual compliance.
+- The earlier broad `JointRulesAndCommittees` aggregate remains a legacy representation; the new clause-specific structures are the operative mappings for the clauses above.
+- Verification of this consolidated increment is pending Lean CI and deployment.
