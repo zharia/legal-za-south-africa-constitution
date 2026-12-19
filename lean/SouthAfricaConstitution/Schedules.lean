@@ -185,6 +185,27 @@ theorem schedule5_partB_has_twentyThree_areas :
 
 /-! ## Schedule 1: National Flag geometry -/
 
+/-- Ontology: `ZA-CONST:Provision` and `ZA-CONST:NormativeElement`. The
+Schedule 1 colour wording is preserved independently of section 5's shorter
+"red" label; no textual equivalence is silently assumed. -/
+inductive Schedule1FlagColour where
+  | black
+  | gold
+  | green
+  | white
+  | chilliRed
+  | blue
+  deriving DecidableEq, Repr
+
+def schedule1FlagColours : List Schedule1FlagColour :=
+  [ .black, .gold, .green, .white, .chilliRed, .blue ]
+
+theorem schedule1_has_six_named_flag_colours :
+    schedule1FlagColours.length = 6 := by rfl
+
+theorem schedule1_flag_colours_are_distinct :
+    schedule1FlagColours.Nodup := by decide
+
 /-- Geometric ratios in Schedule 1 are exact integer ratios, not pixel
 measurements. -/
 structure FlagGeometry where
@@ -230,6 +251,54 @@ theorem schedule1_flag_valid_requires_hoist_corner_y_start
     (g : FlagGeometry) (h : g.valid) :
     g.yBandCentreLinesStartAtHoistAdjacentCorners :=
   h.2.2.2.2.2.1
+
+/-- Schedule 1 item 1: the flag is rectangular and its length/width ratio is 3:2. -/
+theorem schedule1_item1_rectangularity_and_proportion
+    (g : FlagGeometry) (h : g.valid) :
+    g.flagIsRectangular ∧
+      g.lengthNumerator * 2 = g.lengthDenominator * 3 := by
+  rcases h with ⟨hRect, hLength, hYWidth, hEdge, hBandHeight,
+    hStart, hConverge, hContinue, hBlack, hGreen, hRed, hBlue, hWhite, hGold⟩
+  exact ⟨hRect, hLength⟩
+
+/-- Schedule 1 item 3: the Y-band has the stated width and centre-line path. -/
+theorem schedule1_item3_y_band_geometry
+    (g : FlagGeometry) (h : g.valid) :
+    g.greenYBandWidthNumerator * 5 = g.greenYBandWidthDenominator ∧
+    g.yBandCentreLinesStartAtHoistAdjacentCorners ∧
+    g.yBandCentreLinesConvergeAtFlagCentre ∧
+    g.yBandContinuesToMiddleOfFreeEdge := by
+  rcases h with ⟨hRect, hLength, hYWidth, hEdge, hBandHeight,
+    hStart, hConverge, hContinue, hBlack, hGreen, hRed, hBlue, hWhite, hGold⟩
+  exact ⟨hYWidth, hStart, hConverge, hContinue⟩
+
+/-- Schedule 1 item 4: white and gold edging and the exact edging ratio. -/
+theorem schedule1_item4_edging_specification
+    (g : FlagGeometry) (h : g.valid) :
+    g.edgingWidthNumerator * 15 = g.edgingWidthDenominator ∧
+    g.whiteEdgingAboveAndBelowGreen ∧
+    g.goldEdgingTowardsFlagPost := by
+  rcases h with ⟨hRect, hLength, hYWidth, hEdge, hBandHeight,
+    hStart, hConverge, hContinue, hBlack, hGreen, hRed, hBlue, hWhite, hGold⟩
+  exact ⟨hEdge, hWhite, hGold⟩
+
+/-- Schedule 1 item 5: the hoist-side triangle is black. -/
+theorem schedule1_item5_black_hoist_triangle
+    (g : FlagGeometry) (h : g.valid) :
+    g.blackTriangleAtFlagPost := by
+  rcases h with ⟨hRect, hLength, hYWidth, hEdge, hBandHeight,
+    hStart, hConverge, hContinue, hBlack, hGreen, hRed, hBlue, hWhite, hGold⟩
+  exact hBlack
+
+/-- Schedule 1 item 6: the upper/lower bands have the stated colours and height. -/
+theorem schedule1_item6_horizontal_band_specification
+    (g : FlagGeometry) (h : g.valid) :
+    g.upperAndLowerBandHeightNumerator * 3 =
+      g.upperAndLowerBandHeightDenominator ∧
+    g.upperBandChilliRed ∧ g.lowerBandBlue := by
+  rcases h with ⟨hRect, hLength, hYWidth, hEdge, hBandHeight,
+    hStart, hConverge, hContinue, hBlack, hGreen, hRed, hBlue, hWhite, hGold⟩
+  exact ⟨hBandHeight, hRed, hBlue⟩
 
 /-! ## Schedule 2: Oaths and solemn affirmations -/
 
