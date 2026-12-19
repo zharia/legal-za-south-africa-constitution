@@ -192,7 +192,7 @@ structure ExpressRightImplementationDuty where
   deriving DecidableEq, Repr
 
 /-- Mandatory implementation provisions identified in the English
-constitutional source: ss 9(4), 24(1)(b), 25(5), 25(9), 26(2),
+constitutional source: ss 9(4), 24(b), 25(5), 25(9), 26(2),
 27(2), 29(1)(b)–(2), 32(2) and 33(3). -/
 def expressRightImplementationDuties : List ExpressRightImplementationDuty :=
   [ ⟨.equality, "9(4)", .nationalLegislationMustBeEnacted⟩
