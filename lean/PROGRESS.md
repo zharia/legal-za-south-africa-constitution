@@ -1,3 +1,14 @@
+## Latest increment — Chapter 6, Sections 112–115 provincial voting, delegate participation, oversight and evidence (20 December 2026)
+
+- Section 112: corrected the Bill/amendment quorum to a strict majority of the full membership present (more than half), retained the one-third threshold for other questions, and made all subsection (1) rules conditional on the Constitution not providing otherwise.
+- Section 112: represented the majority-of-votes-cast outcome using the ordinary vote counts and the presiding member's separately represented deciding vote. Equal votes require the presiding member to decide; the deciding vote must select one side and is confined to a tie. The presiding member has no ordinary deliberative vote; the exceptional deliberative-vote permission is tied to a question requiring at least two-thirds support.
+- Section 113: completed the omitted power allowing the provincial legislature to require permanent NCOP delegates to attend its meetings or committees, while preserving delegates' attendance/speaking rights and prohibition on voting.
+- Sections 114–115: expanded the model to distinguish all provincial legislative powers, the mandatory accountability and oversight mechanism categories, legislature/committee scope, summons to appear, evidence on oath/affirmation, document production, reports from persons or provincial institutions, the source and subject-matter limits on compulsion, and receipt of interested persons' petitions, representations and submissions.
+- Added direct theorem anchors for the quorum thresholds, majority outcome, deciding-vote conditions, two-thirds deliberative-vote permission, delegate attendance, legislative oversight categories and each evidence/information power.
+- Updated all 21 audit and remediation-queue rows for Sections 112–115. Across Sections 106–115, all 54 affected audit and queue declaration mappings now match exactly.
+- Ontology review: existing voting, legislative authority, participation, oversight, evidence, procedure and legal-source concepts suffice; no ontology expansion was warranted.
+- Validation: the final synchronized run [50546680547](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50546680547) passed all 37 default Lean targets and repository guards. The paired audit/queue state is synchronized. Coverage remains PARTIAL / HISTORICAL_SOURCE_ONLY; current-law reconciliation and independent legal review remain outstanding.
+
 ## Latest increment — Chapter 6, Sections 107–111 oath, election cycle, dissolution and presiding officers (20 December 2026)
 
 - Section 107: separated the two required commitments (faithfulness to the Republic and obedience to the Constitution) from the Schedule 2 form requirement; all must precede the beginning of legislative functions.
