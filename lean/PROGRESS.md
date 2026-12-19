@@ -1,3 +1,12 @@
+## Latest increment — Chapter 5 executive ethics, function transfers, intervention, decisions and no-confidence (19 December 2026)
+
+- Added direct Lean proof anchors for sections 96–102, covering the ethics-code requirement and each express prohibition; presidential proclamation for section 97 transfers; the absence/inability trigger for temporary assignment; all four section 99 assignment conditions; the provincial executive-failure trigger and necessity/ground bound for section 100; both independent section 101 writing triggers and assigned-function countersignature; and section 102 absolute-majority, bounded-vote and differentiated consequences.
+- Corrected section 101's representation so that a decision taken under legislation and a decision with legal consequences are distinct triggers. Either independently entails writing; they are no longer collapsed into a single opaque input.
+- Tightened both section 102 representations with the ballot bound that votes in favour cannot exceed total National Assembly membership. Added a direct proof anchor for the bounded absolute-majority threshold and separate consequence proofs for the two motion targets.
+- Updated every Chapter 5 audit row and matching remediation-queue row for sections 96–102 with the new proof anchors. Existing statuses remain PARTIAL / HISTORICAL_SOURCE_ONLY; no current-law or factual-compliance conclusion is made.
+- Ontology review: no new concept or relationship is required; existing Institution, Actor, Duty, Power, Competence and Procedure concepts cover these refinements.
+- Verification: Lean build and repository validators are triggered by this direct commit. CI result must be checked before treating this increment as technically verified.
+
 # Formalisation progress and outstanding work
 
 > **Governing objective (reaffirmed 19 December 2026):** faithfully formalise the Constitution's complete enacted text and its express structure in Lean 4. The constitutional text is canonical. Formalisation precedes interpretation; no new doctrine, policy theory, factual compliance assessment or inferred constitutional obligation is to be introduced as though it were part of the text. External authority is supplementary, bounded and separately sourced. Uncertainty is recorded rather than resolved by conjecture.
