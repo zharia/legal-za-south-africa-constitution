@@ -10,7 +10,7 @@ sequence in section 41(3).
 
 namespace SouthAfricaConstitution.Government
 
-inductive Sphere where
+/-- Ontology: `ZA-CONST:Institution` and `ZA-CONST:Competence`; a constitutional sphere of government. -/\ninductive Sphere where
   | national
   | provincial
   | local
@@ -20,7 +20,7 @@ def spheres : List Sphere := [ .national, .provincial, .local ]
 
 theorem government_has_three_spheres : spheres.length = 3 := by rfl
 
-/-- Section 40(1): all three spheres are distinctive, interdependent and
+/-- Ontology: `ZA-CONST:Institution` and `ZA-CONST:LegalNorm`. Section 40(1): all three spheres are distinctive, interdependent and
 interrelated. -/
 structure SphereRelationship where
   distinctive : Prop
@@ -31,7 +31,7 @@ def SphereRelationship.constitutionalModel
     (r : SphereRelationship) : Prop :=
   r.distinctive ∧ r.interdependent ∧ r.interrelated
 
-/-- Section 41(1)(a)–(h): the eight principal duties. -/
+/-- Ontology: `ZA-CONST:Duty` and `ZA-CONST:LegalNorm`. Section 41(1)(a)–(h): the eight principal duties. -/
 inductive CooperativeGovernmentPrinciple where
   | preservePeaceNationalUnityAndIndivisibility
   | secureWellBeingOfPeople
@@ -74,7 +74,7 @@ def section41CooperationMechanisms : List CooperationMechanism :=
 theorem section41_has_six_cooperation_mechanisms :
     section41CooperationMechanisms.length = 6 := by rfl
 
-/-- Section 40(2) and 41(1): every sphere and every organ within each sphere
+/-- Ontology: `ZA-CONST:Actor`, `ZA-CONST:Institution` and `ZA-CONST:Duty`. Section 40(2) and 41(1): every sphere and every organ within each sphere
 is bound by the co-operative government principles. -/
 structure CooperativeGovernmentConduct where
   actorsAreAllSpheresAndOrgans : Prop
