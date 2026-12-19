@@ -641,19 +641,6 @@ theorem section130_removal_ground_is_constitutional_violation_misconduct_or_inab
     r.ground = .inabilityToPerformFunctions := by
   cases r.ground <;> simp
 
-/-- Section 130(4): the benefit and public-office bars attach to removals
-on serious-violation or serious-misconduct grounds, not the inability ground. -/
-theorem section130_serious_violation_or_misconduct_removal_bars_benefits_and_public_office
-    (r : PremierRemovalConsequences) (h : r.valid)
-    (hRemoved : r.removed)
-    (hGround : r.ground = .seriousViolationOfConstitutionOrLaw ∨
-      r.ground = .seriousMisconduct) :
-    ¬ r.receivesBenefitsOfOffice ∧ ¬ r.servesInPublicOffice := by
-  rcases hGround with hViolation | hMisconduct
-  · subst r.ground
-    exact h.2 hRemoved
-  · subst r.ground
-    exact h.2 hRemoved
 
 structure PremierRemovalConsequences where
   votesFor : Nat
@@ -671,6 +658,20 @@ def PremierRemovalConsequences.valid
     | .seriousViolationOfConstitutionOrLaw | .seriousMisconduct =>
         ¬ r.receivesBenefitsOfOffice ∧ ¬ r.servesInPublicOffice
     | .inabilityToPerformFunctions => True))
+
+/-- Section 130(4): the benefit and public-office bars attach to removals
+on serious-violation or serious-misconduct grounds, not the inability ground. -/
+theorem section130_serious_violation_or_misconduct_removal_bars_benefits_and_public_office
+    (r : PremierRemovalConsequences) (h : r.valid)
+    (hRemoved : r.removed)
+    (hGround : r.ground = .seriousViolationOfConstitutionOrLaw ∨
+      r.ground = .seriousMisconduct) :
+    ¬ r.receivesBenefitsOfOffice ∧ ¬ r.servesInPublicOffice := by
+  rcases hGround with hViolation | hMisconduct
+  · subst r.ground
+    exact h.2 hRemoved
+  · subst r.ground
+    exact h.2 hRemoved
 
 /-- Section 131: Acting Premier succession and oath conditions. -/
 inductive ActingPremierSource where
