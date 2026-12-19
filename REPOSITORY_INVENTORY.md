@@ -46,7 +46,7 @@ These counts are a dated snapshot. Recompute them from the canonical registers b
 
 ## 4. Ontology mapping snapshot
 
-The canonical ontology currently defines 30 entity concepts and 22 relationships. `ontology/TERMS.tsv` is the machine-readable entity index. `ontology/MAPPING_REGISTER.tsv` contains 68 mappings: 50 register/document mappings and 18 declaration-linked mappings, including the section 160 municipal voting model. It records repository registers, audits, documentation, foundational modules and selected clause-level declarations. Its validator requires mappings for every Lean source module and the principal canonical registers.
+The canonical ontology currently defines 30 entity concepts and 22 relationships. `ontology/TERMS.tsv` is the machine-readable entity index. `ontology/MAPPING_REGISTER.tsv` contains 68 mappings: 50 register/document mappings and 18 declaration-linked mappings, including the section 160 voting, legislative-criteria, by-law, open-proceedings and participation models. It records repository registers, audits, documentation, foundational modules and selected clause-level declarations. Its validator requires mappings for every Lean source module and the principal canonical registers.
 
 The mappings remain incomplete rather than exhaustive. The section 160 mapping is an initial clause-level declaration mapping; further material predicates, structures, legal propositions and theorems must be progressively mapped as their semantic work is completed. Do not mark a concept as fully implemented merely because its containing module has a mapping.
 
