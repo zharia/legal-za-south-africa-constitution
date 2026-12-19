@@ -13,7 +13,7 @@ The golden path is completion of the formalisation. Rechecking is systematic and
 
 ## Progress rules
 
-- GitHub Issues are the actionable queue; each issue is assigned to one milestone.
+- GitHub Issues are the preferred actionable queue when enabled; repository Issues are currently disabled (GitHub API HTTP 410). Until enabled, this milestone plan and the canonical registers are the actionable queue; do not claim issue tickets exist.
 - Update this plan and `lean/PROGRESS.md` as work advances.
 - At each milestone task, check ontology impact. Where reusable concepts, relationships or implementation mappings change, update `ontology/CORE_ONTOLOGY.md`, `TERMS.tsv` and `MAPPING_REGISTER.tsv` together; run the ontology validator. Do not manufacture ontology changes where none are warranted.
 - Existing registers and chapter audits remain canonical detailed evidence; this plan does not duplicate their row-level content.
@@ -30,9 +30,10 @@ The golden path is completion of the formalisation. Rechecking is systematic and
 - [x] Establish this ordered milestone plan.
 - [x] Establish the canonical core ontology and machine-readable term index in `ontology/`.
 - [ ] Map foundational Lean declarations, registers and audit records to ontology concepts; record material gaps without duplicating existing types.
-- [x] Add lightweight validation for ontology TSV identifiers, uniqueness, relationship references, mapping paths and consistency with the canonical ontology (CI verification pending for this commit).
+- [x] Add lightweight validation for ontology TSV identifiers, uniqueness, relationship references, mapping paths and consistency with the canonical ontology; CI now runs the validator whenever ontology, governance or Lean files change.
 - [ ] Inventory all source, model, audit, authority, build and publication artefacts; identify stale, duplicate or conflicting trackers.
-- [ ] Reconcile current progress/status counts and issue queue against the actual tree.
+- [x] Reconcile current provision/clause counts against the canonical registers: 243 section headings remain UNASSESSED; of 1,700 clause/text records, 1,555 are PARTIAL, 24 MODELLED and 121 UNASSESSED.
+- [ ] Reconcile all remaining tracker and artefact counts against the actual tree; GitHub Issues queue is unavailable because Issues are disabled.
 - [ ] Establish a single canonical status vocabulary and ensure generated reports use it.
 
 **Acceptance:** a verified repository inventory, coherent tracker hierarchy, reproducible baseline and no ambiguous source of truth for project status; the core ontology is referenced consistently and its implementation gaps are visible.
