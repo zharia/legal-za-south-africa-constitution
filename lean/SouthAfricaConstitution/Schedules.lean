@@ -417,7 +417,9 @@ structure PresidentOathCommitment where
   promoteWhatAdvancesRepublic : Prop
   opposeWhatMayHarmRepublic : Prop
   protectAndPromoteRightsOfAllSouthAfricans : Prop
-  dischargeDutiesWithStrengthAndAbilityAndConscience : Prop
+  dischargeDutiesWithAllStrengthAndTalents : Prop
+  dischargeDutiesToBestKnowledgeAndAbility : Prop
+  dischargeDutiesTrueToConscience : Prop
   doJusticeToAll : Prop
   devoteToWellbeingOfRepublicAndPeople : Prop
 
@@ -427,7 +429,9 @@ def PresidentOathCommitment.compliant (o : PresidentOathCommitment) : Prop :=
   o.promoteWhatAdvancesRepublic ∧
   o.opposeWhatMayHarmRepublic ∧
   o.protectAndPromoteRightsOfAllSouthAfricans ∧
-  o.dischargeDutiesWithStrengthAndAbilityAndConscience ∧
+  o.dischargeDutiesWithAllStrengthAndTalents ∧
+  o.dischargeDutiesToBestKnowledgeAndAbility ∧
+  o.dischargeDutiesTrueToConscience ∧
   o.doJusticeToAll ∧
   o.devoteToWellbeingOfRepublicAndPeople
 
@@ -439,7 +443,9 @@ structure DeputyPresidentOathCommitment where
   promoteWhatAdvancesRepublic : Prop
   opposeWhatMayHarmRepublic : Prop
   beTrueAndFaithfulCounsellor : Prop
-  dischargeDutiesWithStrengthAndAbilityAndConscience : Prop
+  dischargeDutiesWithAllStrengthAndTalents : Prop
+  dischargeDutiesToBestKnowledgeAndAbility : Prop
+  dischargeDutiesTrueToConscience : Prop
   doJusticeToAll : Prop
   devoteToWellbeingOfRepublicAndPeople : Prop
 
@@ -450,7 +456,9 @@ def DeputyPresidentOathCommitment.compliant
   o.promoteWhatAdvancesRepublic ∧
   o.opposeWhatMayHarmRepublic ∧
   o.beTrueAndFaithfulCounsellor ∧
-  o.dischargeDutiesWithStrengthAndAbilityAndConscience ∧
+  o.dischargeDutiesWithAllStrengthAndTalents ∧
+  o.dischargeDutiesToBestKnowledgeAndAbility ∧
+  o.dischargeDutiesTrueToConscience ∧
   o.doJusticeToAll ∧
   o.devoteToWellbeingOfRepublicAndPeople
 
@@ -462,7 +470,7 @@ structure ExecutiveOfficeOathCommitment where
   obeyRespectAndUpholdConstitutionAndLaw : Prop
   holdOfficeWithHonourAndDignity : Prop
   beTrueAndFaithfulCounsellor : Prop
-  notDivulgeEntrustedSecretMatter : Prop
+  notDivulgeDirectlyOrIndirectlyAnyEntrustedSecretMatter : Prop
   performFunctionsConscientiouslyAndToBestAbility : Prop
 
 def ExecutiveOfficeOathCommitment.compliant
@@ -471,7 +479,7 @@ def ExecutiveOfficeOathCommitment.compliant
   o.obeyRespectAndUpholdConstitutionAndLaw ∧
   o.holdOfficeWithHonourAndDignity ∧
   o.beTrueAndFaithfulCounsellor ∧
-  o.notDivulgeEntrustedSecretMatter ∧
+  o.notDivulgeDirectlyOrIndirectlyAnyEntrustedSecretMatter ∧
   o.performFunctionsConscientiouslyAndToBestAbility
 
 /-- Ontology: `ZA-CONST:Duty` and `ZA-CONST:LegalNorm`. -/
