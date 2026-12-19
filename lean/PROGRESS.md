@@ -1,3 +1,9 @@
+## Validation correction — Section 102 proof projection (19 December 2026)
+
+- The Section 104 module compiled successfully in the Lean build, but the full build exposed an unrelated outstanding projection error in the Section 102 presidential no-confidence resignation theorem.
+- Corrected the theorem to project the three required resignation consequences explicitly from the four-part implication result, without discarding the separate motion-target exclusion.
+- Correction committed as `6f2ea69`. A fresh full Lean build and all repository validators remain required; no success is claimed yet.
+
 ## Latest increment — Chapter 6, Section 104 provincial legislative authority (19 December 2026)
 
 - Replaced the coarse Section 104 competence representation with four distinct legislative bases: Schedule 4, Schedule 5, express assignment by national legislation, and matters for which the Constitution envisages provincial legislation.
@@ -9,7 +15,7 @@
 - Added direct theorem anchors for legislative-authority vesting, the two-thirds threshold, the vote bound, conditional provincial-constitution constraints and Schedule 4 classification.
 - Updated all 12 Section 104 audit rows and all 12 matching remediation-queue declaration mappings. Rows remain PARTIAL / HISTORICAL_SOURCE_ONLY; no factual compliance or current-law conclusion is asserted.
 - Ontology review: existing competence, power, procedure and legal-source concepts are adequate; no ontology expansion was necessary.
-- Validation: no fresh Lean build or repository-validator result has yet been confirmed for Sections 103–104. Both increments remain technically unverified pending a successful run.
+- Validation: the Section 104 module compiled in CI run 50544319734, but the full build failed in the pre-existing Section 102 resignation theorem in the Executive module. The theorem projection has now been corrected in commit `6f2ea69`; fresh full validation is pending. Section 103 remains included in the same outstanding full validation.
 
 ## Latest increment — Chapter 6, Section 103 provincial boundaries and transition rules (19 December 2026)
 
