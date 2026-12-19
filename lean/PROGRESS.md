@@ -499,3 +499,6 @@ Until then, the project must be described as a substantial, compiling formal mod
 - Scope limitation: `Baloyi` adjudicated a reverse-onus issue under the Prevention of Family Violence Act 133 of 1993. It is not treated as an interpretation of the later Domestic Violence Act 116 of 1998 or Domestic Violence Act 14 of 2021, nor as prescribing a universal protective measure.
 - The authority remains `INITIAL_REFERENCE_ONLY`; no Lean theorem, complete doctrinal test, later-treatment audit or factual application is claimed. Section 7(2) matrix applicability and discharge statuses remain unassessed.
 - Verification of the updated validators and Lean build remains pending; no CI pass is claimed until a workflow reports success.
+
+- Final register reconciliation for this increment: 17 Constitutional Court records (13 targeted proposition models, 1 interpretive-lineage model and 3 initial references). The method inventory and validator expectations now agree.
+- The final head is `affca49194d754e6aed3dd9d5de871d01a0a3dce`. GitHub returned no push workflow run and no combined status for this head during this review. The new Python guards and Lean build therefore remain CI-unverified; do not treat the source-level checks above as an executed test pass.
