@@ -1147,8 +1147,10 @@ theorem section108_caretaker_competence_runs_until_day_before_polling
     e.competenceContinuesUntilDayBeforeFirstPolling :=
   h.2.2.2.2 hTrigger
 
-/-- Section 109: dissolution requires both a majority resolution and at
-least three elapsed years; the Acting Premier's vacancy route is distinct. -/
+/-- Section 109: the Premier's mandatory dissolution route requires
+both a majority resolution and three elapsed years. The Acting Premier's
+separate mandatory route requires a Premier-office vacancy and failure to
+elect a successor within 30 days after that vacancy. -/
 structure ProvincialLegislatureDissolution where
   legislatureResolutionToDissolve : Prop
   votesFor : Nat
@@ -1156,7 +1158,7 @@ structure ProvincialLegislatureDissolution where
   yearsSinceElection : Nat
   premierMustDissolve : Prop
   vacancyInPremierOffice : Prop
-  newPremierNotElectedWithin30Days : Prop
+  newPremierNotElectedWithin30DaysAfterVacancy : Prop
   actingPremierMustDissolve : Prop
 
 def ProvincialLegislatureDissolution.valid
@@ -1165,37 +1167,132 @@ def ProvincialLegislatureDissolution.valid
     d.legislatureResolutionToDissolve ∧
     d.votesFor * 2 > d.totalMembers ∧ d.yearsSinceElection ≥ 3) ∧
   (d.actingPremierMustDissolve →
-    d.vacancyInPremierOffice ∧ d.newPremierNotElectedWithin30Days)
+    d.vacancyInPremierOffice ∧
+    d.newPremierNotElectedWithin30DaysAfterVacancy)
 
-/-- Sections 110–111: first sitting deadline and presiding-officer election
-procedure. -/
+theorem section109_premier_must_dissolve_after_majority_and_three_years
+    (d : ProvincialLegislatureDissolution)
+    (h : d.valid)
+    (hMustDissolve : d.premierMustDissolve) :
+    d.legislatureResolutionToDissolve ∧
+    d.votesFor * 2 > d.totalMembers ∧
+    d.yearsSinceElection ≥ 3 :=
+  h.1 hMustDissolve
+
+theorem section109_acting_premier_must_dissolve_after_vacancy_and_30_day_failure
+    (d : ProvincialLegislatureDissolution)
+    (h : d.valid)
+    (hMustDissolve : d.actingPremierMustDissolve) :
+    d.vacancyInPremierOffice ∧
+    d.newPremierNotElectedWithin30DaysAfterVacancy :=
+  h.2 hMustDissolve
+
+/-- Sections 110–111: first sitting, ordinary and extraordinary sittings,
+Speaker/Deputy Speaker elections, presiding authority, Schedule 3 procedure,
+removal quorum and additional presiding officers. The removal threshold is
+a majority of the legislature's full membership present, not a majority of
+those who happen to attend. -/
 structure ProvincialLegislatureSittings where
   firstSittingAfterElection : Prop
   daysAfterElectionResult : Nat
-  timeAndDateDeterminedByDesignatedJudge : Prop
-  legislatureDeterminesOtherSittingsAndRecess : Prop
+  firstSittingTimeAndDateDeterminedByJudgeDesignatedByChiefJustice : Prop
+  legislatureMayDetermineTimeAndDurationOfOtherSittings : Prop
+  legislatureMayDetermineRecessPeriods : Prop
   premierMaySummonExtraordinarySitting : Prop
-  legislatureDeterminesOrdinarySittingPlace : Prop
+  premierMaySummonAtAnyTime : Prop
+  extraordinarySittingConductsSpecialBusiness : Prop
+  legislatureMayDetermineOrdinarySittingPlace : Prop
+  firstSittingAfterElectionOrVacancyToFill : Prop
   speakerAndDeputyElectedFromMembers : Prop
-  judgePresidesOverSpeakerElection : Prop
-  speakerPresidesOverDeputyElection : Prop
+  judgeDesignatedByChiefJusticePresidesOverSpeakerElection : Prop
+  speakerPresidesOverDeputySpeakerElection : Prop
   schedule3PartAProcedureApplied : Prop
-  removalResolution : Prop
-  majorityOfMembersPresentForRemoval : Prop
+  legislatureMayRemoveSpeakerOrDeputyByResolution : Prop
+  removalResolutionAdopted : Prop
+  totalMembers : Nat
+  membersPresentWhenRemovalResolutionAdopted : Nat
+  legislatureMayElectOtherPresidingOfficersUnderRulesAndOrders : Prop
+  otherPresidingOfficersElectedFromMembers : Prop
 
 def ProvincialLegislatureSittings.valid
     (s : ProvincialLegislatureSittings) : Prop :=
   (s.firstSittingAfterElection →
     s.daysAfterElectionResult ≤ 14 ∧
-    s.timeAndDateDeterminedByDesignatedJudge) ∧
-  s.legislatureDeterminesOtherSittingsAndRecess ∧
+    s.firstSittingTimeAndDateDeterminedByJudgeDesignatedByChiefJustice) ∧
+  s.legislatureMayDetermineTimeAndDurationOfOtherSittings ∧
+  s.legislatureMayDetermineRecessPeriods ∧
   s.premierMaySummonExtraordinarySitting ∧
-  s.legislatureDeterminesOrdinarySittingPlace ∧
-  s.speakerAndDeputyElectedFromMembers ∧
-  s.judgePresidesOverSpeakerElection ∧
-  s.speakerPresidesOverDeputyElection ∧
+  s.premierMaySummonAtAnyTime ∧
+  s.extraordinarySittingConductsSpecialBusiness ∧
+  s.legislatureMayDetermineOrdinarySittingPlace ∧
+  (s.firstSittingAfterElectionOrVacancyToFill →
+    s.speakerAndDeputyElectedFromMembers) ∧
+  s.judgeDesignatedByChiefJusticePresidesOverSpeakerElection ∧
+  s.speakerPresidesOverDeputySpeakerElection ∧
   s.schedule3PartAProcedureApplied ∧
-  (s.removalResolution → s.majorityOfMembersPresentForRemoval)
+  s.legislatureMayRemoveSpeakerOrDeputyByResolution ∧
+  (s.removalResolutionAdopted →
+    s.membersPresentWhenRemovalResolutionAdopted * 2 > s.totalMembers) ∧
+  s.legislatureMayElectOtherPresidingOfficersUnderRulesAndOrders ∧
+  s.otherPresidingOfficersElectedFromMembers
+
+theorem section110_first_sitting_within_14_days_under_designated_judge
+    (s : ProvincialLegislatureSittings)
+    (h : s.valid)
+    (hFirstSitting : s.firstSittingAfterElection) :
+    s.daysAfterElectionResult ≤ 14 ∧
+    s.firstSittingTimeAndDateDeterminedByJudgeDesignatedByChiefJustice :=
+  h.1 hFirstSitting
+
+theorem section110_legislature_controls_other_sittings_and_recess_periods
+    (s : ProvincialLegislatureSittings) (h : s.valid) :
+    s.legislatureMayDetermineTimeAndDurationOfOtherSittings ∧
+    s.legislatureMayDetermineRecessPeriods := by
+  rcases h with ⟨_, hOtherSittings, hRecess, _⟩
+  exact ⟨hOtherSittings, hRecess⟩
+
+theorem section110_premier_may_summon_extraordinary_sitting_at_any_time
+    (s : ProvincialLegislatureSittings) (h : s.valid) :
+    s.premierMaySummonExtraordinarySitting ∧
+    s.premierMaySummonAtAnyTime ∧
+    s.extraordinarySittingConductsSpecialBusiness := by
+  rcases h with ⟨_, _, _, hSummon, hAnyTime, hSpecial, _⟩
+  exact ⟨hSummon, hAnyTime, hSpecial⟩
+
+theorem section110_legislature_may_determine_ordinary_sitting_place
+    (s : ProvincialLegislatureSittings) (h : s.valid) :
+    s.legislatureMayDetermineOrdinarySittingPlace := by
+  rcases h with ⟨_, _, _, _, _, _, _, hPlace, _⟩
+  exact hPlace
+
+theorem section111_speaker_and_deputy_must_be_elected_when_required
+    (s : ProvincialLegislatureSittings)
+    (h : s.valid)
+    (hElectionRequired : s.firstSittingAfterElectionOrVacancyToFill) :
+    s.speakerAndDeputyElectedFromMembers :=
+  h.2.2.2.2.2.2.2 hElectionRequired
+
+theorem section111_presiding_authority_and_schedule3_procedure
+    (s : ProvincialLegislatureSittings) (h : s.valid) :
+    s.judgeDesignatedByChiefJusticePresidesOverSpeakerElection ∧
+    s.speakerPresidesOverDeputySpeakerElection ∧
+    s.schedule3PartAProcedureApplied := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, hJudge, hSpeaker, hSchedule, _⟩
+  exact ⟨hJudge, hSpeaker, hSchedule⟩
+
+theorem section111_removal_resolution_requires_majority_of_members_present
+    (s : ProvincialLegislatureSittings)
+    (h : s.valid)
+    (hResolution : s.removalResolutionAdopted) :
+    s.membersPresentWhenRemovalResolutionAdopted * 2 > s.totalMembers :=
+  h.2.2.2.2.2.2.2.2.2.1 hResolution
+
+theorem section111_other_presiding_officers_may_be_elected_under_rules
+    (s : ProvincialLegislatureSittings) (h : s.valid) :
+    s.legislatureMayElectOtherPresidingOfficersUnderRulesAndOrders ∧
+    s.otherPresidingOfficersElectedFromMembers := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, hMayElect, hMembers⟩
+  exact ⟨hMayElect, hMembers⟩
 
 /-- Section 112: distinct quorum thresholds for Bills and other questions;
 the presiding member's casting and deliberative votes are distinguished. -/
