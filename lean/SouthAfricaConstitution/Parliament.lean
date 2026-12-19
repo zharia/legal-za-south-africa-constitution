@@ -2766,6 +2766,229 @@ def NCOPPublicParticipation.valid (p : NCOPPublicParticipation) : Prop :=
   (p.publicExcludedFromCommittee →
     p.exclusionReasonableAndJustifiableInOpenDemocracy)
 
+/-- Section 66: executive participation is non-voting, while the Council
+may require attendance by specified national or provincial executive actors. -/
+structure Section66ExecutiveParticipation where
+  cabinetMembersAndDeputyMinistersMayAttendAndSpeak : Prop
+  cabinetMembersAndDeputyMinistersMayNotVote : Prop
+  councilMayRequireCabinetMemberOrDeputyMinisterAttendance : Prop
+  councilMayRequireNationalOrProvincialExecutiveOfficialAttendance : Prop
+
+def Section66ExecutiveParticipation.valid (p : Section66ExecutiveParticipation) : Prop :=
+  p.cabinetMembersAndDeputyMinistersMayAttendAndSpeak ∧
+  p.cabinetMembersAndDeputyMinistersMayNotVote ∧
+  p.councilMayRequireCabinetMemberOrDeputyMinisterAttendance ∧
+  p.councilMayRequireNationalOrProvincialExecutiveOfficialAttendance
+
+theorem section66_1_executive_attendance_is_non_voting
+    (p : Section66ExecutiveParticipation)
+    (h : p.valid) :
+    p.cabinetMembersAndDeputyMinistersMayAttendAndSpeak ∧
+      p.cabinetMembersAndDeputyMinistersMayNotVote :=
+  ⟨h.1, h.2.1⟩
+
+theorem section66_2_council_may_require_executive_attendance
+    (p : Section66ExecutiveParticipation)
+    (h : p.valid) :
+    p.councilMayRequireCabinetMemberOrDeputyMinisterAttendance ∧
+      p.councilMayRequireNationalOrProvincialExecutiveOfficialAttendance :=
+  ⟨h.2.2.1, h.2.2.2⟩
+
+/-- Section 67: up to ten part-time representatives, designated by organised
+local government under section 163, may participate when necessary; they
+have no vote. No additional actor class is inferred. -/
+structure Section67LocalGovernmentParticipation where
+  representativeCount : Nat
+  representativesArePartTime : Prop
+  designatedByOrganisedLocalGovernmentUnderSection163 : Prop
+  representDifferentMunicipalCategories : Prop
+  participationNecessary : Prop
+  mayParticipateInCouncilProceedings : Prop
+  mayNotVote : Prop
+
+def Section67LocalGovernmentParticipation.valid
+    (p : Section67LocalGovernmentParticipation) : Prop :=
+  p.representativeCount ≤ 10 ∧
+  p.representativesArePartTime ∧
+  p.designatedByOrganisedLocalGovernmentUnderSection163 ∧
+  p.representDifferentMunicipalCategories ∧
+  p.participationNecessary ∧
+  p.mayParticipateInCouncilProceedings ∧
+  p.mayNotVote
+
+theorem section67_participation_is_capped_and_non_voting
+    (p : Section67LocalGovernmentParticipation)
+    (h : p.valid) :
+    p.representativeCount ≤ 10 ∧ p.mayNotVote :=
+  ⟨h.1, h.2.2.2.2.2.2⟩
+
+/-- Section 68: the Council's legislative powers remain subject to this
+Chapter; the initiation/preparation power is limited to Schedule 4 and
+section 76(3) legislation and excludes money Bills. -/
+structure Section68LegislativePowers where
+  mayConsiderPassAmendProposeAmendmentsOrRejectLegislationUnderThisChapter : Prop
+  mayInitiateOrPrepareSchedule4Legislation : Prop
+  mayInitiateOrPrepareOtherSection76_3Legislation : Prop
+  mayNotInitiateOrPrepareMoneyBills : Prop
+
+def Section68LegislativePowers.valid (p : Section68LegislativePowers) : Prop :=
+  p.mayConsiderPassAmendProposeAmendmentsOrRejectLegislationUnderThisChapter ∧
+  p.mayInitiateOrPrepareSchedule4Legislation ∧
+  p.mayInitiateOrPrepareOtherSection76_3Legislation ∧
+  p.mayNotInitiateOrPrepareMoneyBills
+
+theorem section68_1_ncop_legislative_powers_and_money_bill_exclusion
+    (p : Section68LegislativePowers) (h : p.valid) :
+    p.mayConsiderPassAmendProposeAmendmentsOrRejectLegislationUnderThisChapter ∧
+    p.mayInitiateOrPrepareSchedule4Legislation ∧
+    p.mayInitiateOrPrepareOtherSection76_3Legislation ∧
+    p.mayNotInitiateOrPrepareMoneyBills :=
+  h
+
+/-- Section 69: summons, reports, compulsion and receipt of submissions are
+distinct powers. Compulsion must rest on national legislation or Council
+rules and orders; the model preserves this alternative legal basis. -/
+structure Section69EvidenceAndInformation where
+  councilOrCommitteeMaySummonPersonForEvidenceOnOathOrAffirmation : Prop
+  councilOrCommitteeMaySummonPersonToProduceDocuments : Prop
+  mayRequireReportFromAnyPersonOrInstitution : Prop
+  compulsionAuthorisedByNationalLegislationOrCouncilRules : Prop
+  mayReceiveInterestedPersonsOrInstitutionsSubmissions : Prop
+
+def Section69EvidenceAndInformation.valid
+    (e : Section69EvidenceAndInformation) : Prop :=
+  e.councilOrCommitteeMaySummonPersonForEvidenceOnOathOrAffirmation ∧
+  e.councilOrCommitteeMaySummonPersonToProduceDocuments ∧
+  e.mayRequireReportFromAnyPersonOrInstitution ∧
+  e.compulsionAuthorisedByNationalLegislationOrCouncilRules ∧
+  e.mayReceiveInterestedPersonsOrInstitutionsSubmissions
+
+theorem section69_1_evidence_and_information_powers
+    (e : Section69EvidenceAndInformation) (h : e.valid) :
+    e.councilOrCommitteeMaySummonPersonForEvidenceOnOathOrAffirmation ∧
+    e.councilOrCommitteeMaySummonPersonToProduceDocuments ∧
+    e.mayRequireReportFromAnyPersonOrInstitution ∧
+    e.compulsionAuthorisedByNationalLegislationOrCouncilRules ∧
+    e.mayReceiveInterestedPersonsOrInstitutionsSubmissions :=
+  h
+
+/-- Section 70: the Council controls its internal procedure and makes rules
+with specified democratic values; its rules must provide for committees,
+all-province participation, and minority-party participation on section 75
+decisions. -/
+structure Section70CouncilRulesAndProcedure where
+  councilControlsInternalArrangementsProceedingsAndProcedures : Prop
+  councilMayMakeRulesAndOrdersForItsBusiness : Prop
+  rulesHaveRegardToRepresentativeAndParticipatoryDemocracy : Prop
+  rulesHaveRegardToAccountabilityTransparencyAndPublicInvolvement : Prop
+  rulesProvideForCommitteeEstablishmentCompositionPowersFunctionsProceduresAndDuration : Prop
+  rulesProvideForParticipationOfAllProvincesConsistentWithDemocracy : Prop
+  rulesProvideForMinorityPartyParticipationOnSection75Matters : Prop
+
+def Section70CouncilRulesAndProcedure.valid
+    (r : Section70CouncilRulesAndProcedure) : Prop :=
+  r.councilControlsInternalArrangementsProceedingsAndProcedures ∧
+  r.councilMayMakeRulesAndOrdersForItsBusiness ∧
+  r.rulesHaveRegardToRepresentativeAndParticipatoryDemocracy ∧
+  r.rulesHaveRegardToAccountabilityTransparencyAndPublicInvolvement ∧
+  r.rulesProvideForCommitteeEstablishmentCompositionPowersFunctionsProceduresAndDuration ∧
+  r.rulesProvideForParticipationOfAllProvincesConsistentWithDemocracy ∧
+  r.rulesProvideForMinorityPartyParticipationOnSection75Matters
+
+theorem section70_1_council_controls_internal_procedure
+    (r : Section70CouncilRulesAndProcedure) (h : r.valid) :
+    r.councilControlsInternalArrangementsProceedingsAndProcedures ∧
+    r.councilMayMakeRulesAndOrdersForItsBusiness :=
+  ⟨h.1, h.2.1⟩
+
+theorem section70_2_rules_provide_for_committees_provinces_and_minority_parties
+    (r : Section70CouncilRulesAndProcedure) (h : r.valid) :
+    r.rulesProvideForCommitteeEstablishmentCompositionPowersFunctionsProceduresAndDuration ∧
+    r.rulesProvideForParticipationOfAllProvincesConsistentWithDemocracy ∧
+    r.rulesProvideForMinorityPartyParticipationOnSection75Matters :=
+  ⟨h.2.2.2.2.2, h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
+
+/-- Section 71: speech and proceeding-related immunity extend to delegates
+and the persons identified in sections 66 and 67. Additional privileges
+may be prescribed by national legislation; permanent-member remuneration
+is a direct charge on the National Revenue Fund. -/
+structure Section71CouncilPrivilege where
+  protectedActorsIncludeDelegatesAndSections66And67Persons : Prop
+  freedomOfSpeechSubjectToCouncilRules : Prop
+  noCivilOrCriminalProceedingsForCouncilProceedings : Prop
+  noArrestOrImprisonmentForCouncilProceedings : Prop
+  noDamagesForCouncilProceedings : Prop
+  noLiabilityForMatterRevealedByCouncilProceedings : Prop
+  additionalPrivilegesMayBePrescribedByNationalLegislation : Prop
+  permanentMemberRemunerationDirectChargeOnNationalRevenueFund : Prop
+
+def Section71CouncilPrivilege.valid (p : Section71CouncilPrivilege) : Prop :=
+  p.protectedActorsIncludeDelegatesAndSections66And67Persons ∧
+  p.freedomOfSpeechSubjectToCouncilRules ∧
+  p.noCivilOrCriminalProceedingsForCouncilProceedings ∧
+  p.noArrestOrImprisonmentForCouncilProceedings ∧
+  p.noDamagesForCouncilProceedings ∧
+  p.noLiabilityForMatterRevealedByCouncilProceedings ∧
+  p.additionalPrivilegesMayBePrescribedByNationalLegislation ∧
+  p.permanentMemberRemunerationDirectChargeOnNationalRevenueFund
+
+theorem section71_1_proceeding_speech_and_immunity_protection
+    (p : Section71CouncilPrivilege) (h : p.valid) :
+    p.protectedActorsIncludeDelegatesAndSections66And67Persons ∧
+    p.freedomOfSpeechSubjectToCouncilRules ∧
+    p.noCivilOrCriminalProceedingsForCouncilProceedings ∧
+    p.noArrestOrImprisonmentForCouncilProceedings ∧
+    p.noDamagesForCouncilProceedings ∧
+    p.noLiabilityForMatterRevealedByCouncilProceedings :=
+  ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1⟩
+
+theorem section71_2_additional_privileges_are_permissive
+    (p : Section71CouncilPrivilege) (h : p.valid) :
+    p.additionalPrivilegesMayBePrescribedByNationalLegislation :=
+  h.2.2.2.2.2.2.1
+
+theorem section71_3_permanent_member_remuneration_is_direct_charge
+    (p : Section71CouncilPrivilege) (h : p.valid) :
+    p.permanentMemberRemunerationDirectChargeOnNationalRevenueFund :=
+  h.2.2.2.2.2.2.2
+
+/-- Section 72: the Council must facilitate public involvement and conduct
+business openly; sittings and committee sittings are public subject to
+reasonable access/search measures. Committee exclusion is permitted only
+when reasonable and justifiable in an open and democratic society. -/
+structure Section72PublicAccessAndParticipation where
+  councilMustFacilitatePublicInvolvementInItsAndCommitteeProcesses : Prop
+  councilMustConductBusinessOpenly : Prop
+  councilAndCommitteeSittingsMustBePublic : Prop
+  reasonableMeasuresMayRegulatePublicAndMediaAccess : Prop
+  reasonableMeasuresMayProvideForSearchAndRefusalOrRemoval : Prop
+  publicOrMediaExcludedFromCommitteeSitting : Prop
+  committeeExclusionReasonableAndJustifiableInOpenDemocraticSociety : Prop
+
+def Section72PublicAccessAndParticipation.valid
+    (p : Section72PublicAccessAndParticipation) : Prop :=
+  p.councilMustFacilitatePublicInvolvementInItsAndCommitteeProcesses ∧
+  p.councilMustConductBusinessOpenly ∧
+  p.councilAndCommitteeSittingsMustBePublic ∧
+  p.reasonableMeasuresMayRegulatePublicAndMediaAccess ∧
+  p.reasonableMeasuresMayProvideForSearchAndRefusalOrRemoval ∧
+  (p.publicOrMediaExcludedFromCommitteeSitting →
+    p.committeeExclusionReasonableAndJustifiableInOpenDemocraticSociety)
+
+theorem section72_1_public_involvement_and_open_sittings
+    (p : Section72PublicAccessAndParticipation) (h : p.valid) :
+    p.councilMustFacilitatePublicInvolvementInItsAndCommitteeProcesses ∧
+    p.councilMustConductBusinessOpenly ∧
+    p.councilAndCommitteeSittingsMustBePublic :=
+  ⟨h.1, h.2.1, h.2.2.1⟩
+
+theorem section72_2_committee_exclusion_requires_justification
+    (p : Section72PublicAccessAndParticipation) (h : p.valid)
+    (hExcluded : p.publicOrMediaExcludedFromCommitteeSitting) :
+    p.committeeExclusionReasonableAndJustifiableInOpenDemocraticSociety :=
+  h.2.2.2.2.2 hExcluded
+
+
 def AssemblyPublicParticipation.compliant
     (p : AssemblyPublicParticipation) : Prop :=
   p.publicInvolvementFacilitated ∧
