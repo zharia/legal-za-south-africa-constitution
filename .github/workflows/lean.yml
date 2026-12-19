@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - "lean/**"
+      - "ontology/**"
+      - "AGENTS.md"
+      - "MILESTONES.md"
       - ".github/workflows/lean.yml"
   pull_request:
     paths:
