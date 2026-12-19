@@ -207,10 +207,12 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - [x] Section 48: formalise the oath/affirmation timing, substance and Schedule 2 incorporation. Lean CI run 2030 and deployment 2232 passed. This is a standalone unnumbered provision and is not assigned an invented subsection in the clause inventory. Remains PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
 - [x] Sections 49–50: formalise the Assembly term, election triggers and deadlines, caretaker competence, and the two distinct mandatory dissolution routes. Preserve all timing and majority thresholds. Lean CI run 2030 and deployment 2232 passed. Remain PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
 
-- [ ] Section 51: clause-specific treatment of first sitting, extraordinary sittings and alternative venues, preserving the 14-day deadline, permissive presidential power, alternative grounds and Assembly rules condition.
-- [ ] Section 52: clause-specific treatment of Speaker and Deputy Speaker election, presiding authority, Schedule 3 Part A, removal quorum and additional presiding officers.
-- [ ] Section 53: clause-specific treatment of voting quorums, majority of votes cast, tie-breaking vote and the two-thirds deliberative-vote exception.
+- [x] Section 51: first sitting, extraordinary sittings and alternative venues; verified in Lean CI 2037 and deployment 2239.
+- [x] Section 52: Speaker and Deputy Speaker election, presiding authority, Schedule 3 Part A, removal quorum and additional presiding officers; verified in Lean CI 2037 and deployment 2239.
+- [x] Section 53: voting quorums, majority of votes cast, tie-breaking vote and two-thirds deliberative-vote exception; verified in Lean CI 2037 and deployment 2239.
 
 - [x] Sections 51–53: clause-specific treatment of National Assembly sittings, presiding officers and voting decisions. Lean CI 2037 and deployment 2239 passed for final commit `2a4bbb9f5a1dea3f9989f797ced9a2ecb8f7de90`. Preserved the pinned English corpus unchanged and recorded its duplicated section-heading number as a source discrepancy in `lean/SOURCE_BASELINE.md`. Remains PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
 
 - [ ] Sections 54–59: clause-specific formalisation of non-member executive participation, Assembly legislative and oversight powers, evidence and compulsion, internal rules and committees, privilege, and public access/involvement.
+
+- [x] Sections 54–59: clause-specific formalisation of National Assembly participation, legislative and oversight powers, evidence and compulsion, internal rules and committees, privilege, and public access/involvement. Lean CI 2039 and deployment 2241 passed for implementation commit `c1acb1836381663d6c83d71545d2dcb17ea714f8`. Remains PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.

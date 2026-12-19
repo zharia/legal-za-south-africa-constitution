@@ -868,3 +868,13 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - Section 59: public involvement, open business/public sittings, reasonable access/security measures and the committee-exclusion exception represented separately.
 - Legacy aggregate models retained for compatibility. Section 54 is unnumbered and is not assigned a synthetic audit row.
 - Legal status remains PARTIAL / HISTORICAL_SOURCE_ONLY. Verification pending; technical proof does not establish current-law status or factual compliance.
+
+
+## Sections 54–59 verification completed — 19 December 2026
+
+- Lean CI **2039** passed for implementation commit `c1acb1836381663d6c83d71545d2dcb17ea714f8`.
+- Deployment **2241** succeeded for the same commit.
+- Clause audit and remediation queue now map all 34 indexed clauses in sections 55–59 to the clause-specific models and proofs.
+- Section 54 is a standalone unnumbered provision and is not assigned a synthetic subsection row.
+- The legacy aggregate models remain for compatibility. The new clause-specific declarations distinguish permissive powers from mandatory duties and retain the scope and conditions of the relevant provisions.
+- Sections 54–59 remain PARTIAL / HISTORICAL_SOURCE_ONLY. Technical validation does not establish current-law status, legal interpretation or factual compliance.
