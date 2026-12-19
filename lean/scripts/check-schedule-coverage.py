@@ -174,10 +174,7 @@ def main() -> None:
     ]
     if [number for number, _ in schedule6_headings] != list(range(1, 29)):
         fail("Schedule 6 source headings do not enumerate items 1–28")
-    expected_modelled_items = {
-        1, 2, 3, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
-        21, 22, 23, 24, 25, 26, 27, 28,
-    }
+    expected_modelled_items = set(range(1, 29))
     for index, (number, start_line) in enumerate(schedule6_headings):
         end_line = (schedule6_headings[index + 1][1] - 1) if index < 27 else len(schedule6_source)
         audit = next((row for row in schedule6_rows if row["clause_path"] == f"6.{number}"), None)
@@ -337,7 +334,7 @@ def main() -> None:
     print(
         f"Validated {len(rows)} schedule/annexure source files "
         f"({schedule_count} schedules, {annexure_count} annexures); "
-        "Schedules 1 and 2 have six MODELLED items each; Schedule 3 has thirteen PARTIAL items; Schedules 4 and 5 have 48 and 35 PARTIAL functional areas. All fourteen schedule and annexure source files have bounded audits. Schedule 6 has 23 PARTIAL and five UNASSESSED items; Schedules 6A/6B are lifecycle-only because their substantive text is absent."
+        "Schedules 1 and 2 have six MODELLED items each; Schedule 3 has thirteen PARTIAL items; Schedules 4 and 5 have 48 and 35 PARTIAL functional areas. All fourteen schedule and annexure source files have bounded audits. Schedule 6 has 28 PARTIAL items and no UNASSESSED item-level entries; Schedules 6A/6B are lifecycle-only because their substantive text is absent."
     )
 
 
