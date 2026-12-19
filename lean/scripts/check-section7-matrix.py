@@ -44,6 +44,7 @@ DUTIES = {"respect", "protect", "promote", "fulfil"}
 # imply that every section 7(2) duty is engaged for the corresponding right.
 RIGHT_SPECIFIC_AUTHORITIES = {
     (11, "life", "protect"): ("Carmichele v Minister of Safety and Security [2001] ZACC 22 paras 44–45",),
+    (10, "humanDignity", "respect"): ("Dawood and Others v Minister of Home Affairs [2000] ZACC 8 paras 35–37",),
 }
 RIGHT_SPECIFIC_SOURCES = {
     9: ("s 9(4)",),
