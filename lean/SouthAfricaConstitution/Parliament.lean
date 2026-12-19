@@ -3831,8 +3831,9 @@ inductive ActCommencementTrigger where
   | dateDeterminedByAct
   deriving DecidableEq, Repr
 
-noncomputable def ActCommencement.trigger (a : ActCommencement) : ActCommencementTrigger :=
-  if a.takesEffectOnPublication then .publication else .dateDeterminedByAct
+noncomputable def ActCommencement.trigger (a : ActCommencement) : ActCommencementTrigger := by
+  classical
+  exact if a.takesEffectOnPublication then .publication else .dateDeterminedByAct
 
 theorem section81_effective_act_requires_assent_and_publication
     (a : ActCommencement) (h : a.effective) :
