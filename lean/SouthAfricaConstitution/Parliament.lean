@@ -11,7 +11,8 @@ reducing all legislative procedures to one generic passage rule.
 
 namespace SouthAfricaConstitution.Parliament
 
-/-- Ontology: `ZA-CONST:Institution`; the two Houses of Parliament. -/\ninductive House where
+/-- Ontology: `ZA-CONST:Institution`; the two Houses of Parliament. -/
+inductive House where
   | nationalAssembly
   | nationalCouncilOfProvinces
   deriving DecidableEq, Repr
@@ -21,14 +22,16 @@ def houses : List House := [ .nationalAssembly, .nationalCouncilOfProvinces ]
 theorem parliament_has_two_houses : houses.length = 2 := by rfl
 
 /-- Section 42(3)–(4): the Houses have distinct representational functions. -/
-/-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:Power` and `ZA-CONST:Competence`. -/\nstructure NationalAssemblyMandate where
+/-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:Power` and `ZA-CONST:Competence`. -/
+structure NationalAssemblyMandate where
   representsPeople : Prop
   choosesPresident : Prop
   providesNationalPublicForum : Prop
   passesLegislation : Prop
   scrutinisesAndOverseesExecutive : Prop
 
-/-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:Power` and `ZA-CONST:Competence`. -/\nstructure NCOPMandate where
+/-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:Power` and `ZA-CONST:Competence`. -/
+structure NCOPMandate where
   representsProvinces : Prop
   provincialInterestsTakenIntoAccountNationally : Prop
   participatesInNationalLegislativeProcess : Prop
