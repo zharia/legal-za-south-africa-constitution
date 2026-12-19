@@ -1,3 +1,12 @@
+## Latest increment — Chapter 6, Section 105 provincial legislature composition and election (19 December 2026)
+
+- Added direct proof anchors for each Section 105(1) electoral-system condition: national prescription, use of the province's segment of the common voters roll, minimum voting age of 18, and general proportional representation.
+- Added separate proof anchors for the 30–80 membership range and the national-legislation membership formula requirement in subsection (2).
+- Updated all six Section 105 clause-audit rows and all six matching remediation-queue declaration mappings.
+- The model preserves the Constitution's qualification “in general” for proportional representation and does not invent the content of the national electoral system or membership formula.
+- Ontology review: existing election, representation, competence and legal-source concepts suffice.
+- Validation: Section 104's module compiled in an earlier full build, but the full build was blocked by the separate Section 102 proof projection, now corrected in `6f2ea69`. The current Section 103–105 full build and repository validators are pending. Do not mark these increments technically verified until the latest run passes.
+
 ## Validation correction — Section 102 proof projection (19 December 2026)
 
 - The Section 104 module compiled successfully in the Lean build, but the full build exposed an unrelated outstanding projection error in the Section 102 presidential no-confidence resignation theorem.
