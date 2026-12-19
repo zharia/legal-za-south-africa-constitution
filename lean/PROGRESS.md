@@ -906,3 +906,15 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - Preserved section 61(2)(b) as omitted in the pinned English source. No omitted constitutional text was reconstructed from inference.
 - Updated all eight section 61 clause-audit and remediation rows. The omitted paragraph row records the source omission rather than inventing a Lean declaration.
 - Section 61 remains PARTIAL / HISTORICAL_SOURCE_ONLY pending CI, amendment/commencement reconciliation, current national legislation review and independent legal analysis.
+
+
+## Section 61 audit correction and Section 62 NCOP permanent-delegate formalisation — 19 December 2026
+
+- The first Section 61 CI run (Lean workflow **2052**, run **50538457293**) compiled the Lean module successfully, then failed the Chapter 4 audit validator because the paragraph 61(2)(b) row had no declaration trace. The source-omission treatment was correct in substance but did not satisfy the repository's declaration-parity invariant.
+- Added `Section61ParagraphBSourceRecord` and `section61_2b_pinned_source_records_omission`. This formalises only the pinned corpus's explicit omission marker; it does not create or infer operative constitutional text.
+- Added Section 62 clause-specific models for: nomination eligibility; termination of provincial-legislature membership upon appointment; the ordinary term-expiry event before the first sitting of the newly elected provincial legislature; the source omission at paragraph 62(3)(b); all five cessation grounds; vacancy filling under national legislation; and the pre-function oath/affirmation under Schedule 2.
+- The five cessation grounds preserve the two recall requirements as conjunctive conditions and preserve the rule-dependent condition for unauthorised absence. No automatic cessation is inferred from absence alone.
+- Added theorem anchors for each operative Section 62 requirement and source-omission evidence for paragraph 62(3)(b).
+- Updated the Chapter 4 clause audit and remediation queue for the Section 61(2)(b) source record and all 13 indexed Section 62 clause rows. The clause mappings now reference concrete Lean declarations rather than the legacy aggregate alone.
+- Section 62(3)(b), like 61(2)(b), remains an omission in the pinned historical source; no substitute expiry event is modelled.
+- Technical verification of this increment is pending. Current-law wording, amendment commencement, implementing legislation, Council rules and independent legal review remain outstanding. Sections 61–62 remain PARTIAL / HISTORICAL_SOURCE_ONLY.
