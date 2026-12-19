@@ -586,3 +586,14 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - The clause remains PARTIAL and HISTORICAL_SOURCE_ONLY. The source-to-model refinement is not a substitute for amendment/commencement reconciliation, complete semantic review or independent legal review.
 - Initial verification exposed two defects: the final Lean projection proof used one excess `.1` projection, and the remediation queue's unresolved-gap text differed from the authoritative Chapter 4 audit row. The projection was corrected and the queue gap is now copied exactly from the audit record, as required by `lean/scripts/check-clause-remediation-queue.py`.
 - Lean CI runs 1947–1950 exposed these issues; run 1950 also confirmed that the queue guard compares the unresolved-gap field byte-for-byte with the audit. The corrected source and queue now await a fresh complete CI run. Deployment of the preceding commit succeeded, but deployment success is not Lean verification.
+
+
+## Golden-path formalisation increment — section 42(4) (19 December 2026)
+
+- Verified the preceding section 42(3) increment: Lean CI run 1952 and deployment run 2154 both completed successfully for commit `23833ad3cb05d31f17caba8b85d26e652e3bfc09`.
+- Continued with section 42(4), checked against the pinned `en/04.md` source span at line 14.
+- Refined `NCOPMandate` with an explicit conjunction predicate and direct theorems for the two stated purposes and two listed means.
+- Preserved the operative qualifier **"mainly"** in a separate `NCOPMandateMeansQualifier` type and constrained the mandate predicate to that value. This avoids incorrectly representing the two listed means as exhaustive.
+- Updated the Chapter 4 clause audit and remediation queue to identify the five represented components and to record the express limitation: the model does not define the full content of provincial representation/interests, infer other means, or assess factual performance.
+- Section 42(4) remains PARTIAL and HISTORICAL_SOURCE_ONLY. Amendment/commencement reconciliation and independent legal review remain outstanding.
+- Verification for this increment is pending until the Lean build and repository guard sequence complete successfully.
