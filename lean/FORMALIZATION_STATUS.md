@@ -10,6 +10,7 @@
 
 - [x] Connect section 9(5)'s listed-ground rebuttable unfairness presumption to the section 9(3)/(4) discrimination-claim model, preserving the actor/source distinction and preventing automatic extension of the presumption to unlisted grounds.
 
+- [x] Formalise section 7(3)'s separate limitation-source routes: section 36 and limitations contained elsewhere in Chapter 2 (sections 8–35). The model validates the source route without asserting right-specific engagement or justification.
 - [x] Correct section 36(1): only relevant factors must be taken into account; the five listed factors are not automatic independent hurdles in every case, and 'including' permits additional relevant factors. Negative proof guards omission of a relevant factor; a constructive proof shows an irrelevant listed factor need not be considered. The relevance and proportionality conclusions remain case-specific.
 
 - [x] Integrate the main judgment in *Helen Suzman Foundation v President* [2014] ZACC 32: adequate, not absolute, independence; SAPS location and ministerial oversight are not automatically disqualifying. Preserve Cameron J's separate concurrence on appointment as distinct reasoning. Abstract standard only; no factual finding about DPCI adequacy.
