@@ -31,7 +31,7 @@ The `semantic_assessment` / `coverage_class` axis in the canonical clause and ch
 - `PARTIAL` — a model or partial rule mapping exists, but material legal elements remain open;
 - `MODELLED` — the bounded operative rule has an explicit formal representation.
 
-The 19 December 2026 canonical snapshot contains 243 section records marked UNASSESSED and 1,700 clause/text records: 1,555 PARTIAL, 24 MODELLED and 121 UNASSESSED. The 121 unnumbered spans have source classifications in the supplementary register but remain UNASSESSED on this semantic axis. Schedule 1 is PARTIAL at schedule level because all six textual items are MODELLED but the supplied illustration and legal-currency review remain open; the other thirteen schedule/annexure source files remain UNASSESSED at schedule level.
+The 19 December 2026 canonical snapshot contains 243 section records marked UNASSESSED and 1,700 clause/text records: 1,555 PARTIAL, 24 MODELLED and 121 UNASSESSED. The 121 unnumbered spans have source classifications in the supplementary register but remain UNASSESSED on this semantic axis. Schedule 1 is PARTIAL at schedule level because all six textual items are MODELLED but the supplied illustration and legal-currency review remain open; Schedule 2 is PARTIAL because all six numbered items have source-to-model audit rows but full oath commitments remain incomplete; the other twelve schedule/annexure source files remain UNASSESSED at schedule level.
 
 Do not use `PROVED`, `REVIEWED` or `CURRENT-LAW-RECONCILED` as substitutes for a clause's semantic coverage class. Those describe different evidence.
 
