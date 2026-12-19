@@ -10,7 +10,8 @@ and houses/councils of traditional leaders.
 
 namespace SouthAfricaConstitution.TraditionalLeadership
 
-/-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:LegalNorm` and `ZA-CONST:Competence`. -/\nstructure TraditionalLeadershipRecognition where
+/-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:LegalNorm` and `ZA-CONST:Competence`. -/
+structure TraditionalLeadershipRecognition where
   institutionStatusAndRoleRecognisedAccordingToCustomaryLaw : Prop
   recognitionSubjectToConstitution : Prop
   traditionalAuthoritySubjectToApplicableLegislationAndCustoms : Prop
@@ -36,7 +37,8 @@ def CustomaryLawApplication.compliant
     a.consistentWithConstitution ∧
     a.compliesWithLegislationSpecificallyDealingWithCustomaryLaw
 
-/-- Ontology: `ZA-CONST:Institution` and `ZA-CONST:Competence`. -/\nstructure TraditionalLeadershipLocalRole where
+/-- Ontology: `ZA-CONST:Institution` and `ZA-CONST:Competence`. -/
+structure TraditionalLeadershipLocalRole where
   nationalLegislationProvidesLocalInstitutionalRole : Prop
   concernsMattersAffectingLocalCommunities : Prop
 
