@@ -3442,6 +3442,143 @@ def NCOPCompositionBillVote.valid
 
 /-- Section 75(2) ordinary Bill route and section 76(1) provincial Bill route
 remain distinct in the principal procedure type above. -/
+
+/-! ## Sections 73–76: clause-level legislative route anchors -/
+
+/-- Section 73(1)–(5): the Assembly is the general introduction House;
+NCOP introduction is limited to eligible section 76(3) Bills, excluding
+money Bills and section 214 Bills, and House passage triggers referral
+where the Constitution requires the other House to consider the Bill. -/
+theorem section73_assembly_introduction_route
+    (b : BillIntroductionRoute) (h : b.valid)
+    (hAssembly : b.billIntroducedInAssembly) :
+    b.introducedByCabinetMemberDeputyMinisterAssemblyMemberOrCommittee ∧
+    ((b.billIsMoneyBill ∨ b.billProvidesForSection214Legislation) →
+      b.introducedByResponsibleNationalFinanceCabinetMember) :=
+  h.1 hAssembly
+
+theorem section73_ncop_introduction_is_restricted
+    (b : BillIntroductionRoute) (h : b.valid)
+    (hNCOP : b.billIntroducedInNCOP) :
+    b.billIsSection76_3Bill ∧
+    ¬ b.billIsMoneyBill ∧
+    ¬ b.billProvidesForSection214Legislation ∧
+    b.billMayBeIntroducedInNCOPUnderSection73_3 ∧
+    b.introducedByNCOPMemberOrCommittee :=
+  h.2.1 hNCOP
+
+theorem section73_other_house_referral_is_required_by_route
+    (b : BillIntroductionRoute) (h : b.valid) :
+    b.referredToOtherHouseAfterPassageWhenRequired :=
+  h.2.2
+
+/-- Section 74(1)–(3): the category controls the Assembly threshold;
+NCOP approval is mandatory for sections 1 and 74(1), Chapter 2, and
+the specified category of other amendments. -/
+theorem section74_assembly_threshold_is_category_specific
+    (v : ConstitutionalAmendmentVote) (h : v.valid) :
+    v.assemblyThresholdMet :=
+  h.2.2.1
+
+theorem section74_required_provincial_approval_meets_six_provinces
+    (v : ConstitutionalAmendmentVote) (h : v.valid)
+    (hRequired : v.provinceApprovalRequired) :
+    v.provincesVotingFor ≥ 6 ∧ v.provincesVotingFor ≤ v.totalProvinces ∧
+    v.totalProvinces = 9 :=
+  h.2.2.2.1 hRequired
+
+theorem section74_affected_province_approval_is_obligatory
+    (v : ConstitutionalAmendmentVote) (h : v.valid)
+    (hRequired : v.affectedProvinceApprovalRequired) :
+    v.affectedProvinceApprovalObtained :=
+  h.2.2.2.2 hRequired
+
+theorem section74_public_process_requires_advance_publication_and_legislative_views
+    (p : AmendmentPublicProcess) (h : p.valid) :
+    p.particularsPublishedAtLeast30DaysBeforeIntroduction ∧
+    p.submittedToProvincialLegislaturesForViews :=
+  ⟨h.1, h.2.1⟩
+
+theorem section74_public_debate_required_when_ncop_approval_not_required
+    (p : AmendmentPublicProcess) (h : p.valid)
+    (hNoCouncilApproval : ¬ p.amendmentRequiresNCOPApproval) :
+    p.councilPublicDebateWhereCouncilApprovalNotRequired :=
+  h.2.2.1 hNoCouncilApproval
+
+theorem section74_bill_content_and_cooling_off_constraints
+    (p : AmendmentPublicProcess) (h : p.valid) :
+    p.notPutToAssemblyVoteWithin30DaysOfIntroductionOrTabling ∧
+    p.publicAndProvincialCommentsSubmittedForTabling ∧
+    p.containsOnlyConstitutionalAmendmentsAndConnectedMatters :=
+  ⟨h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2⟩
+
+/-- Section 75(2): this voting regime is a self-contained exception to
+section 65, and its pass condition is evaluated only alongside quorum. -/
+theorem section75_vote_uses_delegate_quorum_and_majority
+    (v : Section75CouncilVote)
+    (hQuorum : v.quorumSatisfied)
+    (hPassed : v.passed) :
+    v.oneVotePerDelegate ∧ v.delegatesPresent * 3 ≥ v.totalDelegates ∧
+    (v.votesFor > v.votesAgainst ∨
+      (v.votesFor = v.votesAgainst ∧ v.tieResolvedInFavour ∧
+        v.tieResolvedByPresidingDelegate)) :=
+  ⟨hQuorum.1, hQuorum.2, hPassed⟩
+
+theorem section75_reconsideration_takes_ncop_amendments_into_account
+    (p : Section75OrdinaryBillProcess) (h : p.valid)
+    (hReconsideration : p.councilDecision = .passedWithAmendments ∨
+      p.councilDecision = .rejected) :
+    p.assemblyReconsidersBill ∧
+    p.assemblyTakesCouncilAmendmentsIntoAccount ∧
+    (p.assemblyPassesAgainWithOrWithoutAmendments ∨
+      p.assemblyDecidesNotToProceed) :=
+  h.2.2 hReconsideration
+
+/-- Section 76(5) special majority routes. Paragraphs (g) and (h) require
+a majority of all Assembly members; paragraphs (e), (i) and (j) require
+two thirds. This enum prevents treating the threshold as an unqualified
+boolean disconnected from the subsection's route. -/
+inductive Section76FiveRoute where
+  | paragraphGOrH
+  | paragraphE_I_or_J
+  deriving DecidableEq, Repr
+
+structure Section76FiveVote where
+  route : Section76FiveRoute
+  votesFor : Nat
+  totalAssemblyMembers : Nat
+
+def Section76FiveVote.thresholdMet (v : Section76FiveVote) : Prop :=
+  match v.route with
+  | .paragraphGOrH => v.votesFor * 2 > v.totalAssemblyMembers
+  | .paragraphE_I_or_J => v.votesFor * 3 ≥ v.totalAssemblyMembers * 2
+
+theorem section76_money_bills_excluded_from_provincial_bill_route
+    (a : Section76Applicability) (h : a.required) :
+    ¬ a.billIsMoneyBill :=
+  h.1
+
+theorem section76_special_route_threshold_depends_on_mediation_stage
+    (v : Section76FiveVote) (h : v.thresholdMet) :
+    (v.route = .paragraphGOrH →
+      v.votesFor * 2 > v.totalAssemblyMembers) ∧
+    (v.route = .paragraphE_I_or_J →
+      v.votesFor * 3 ≥ v.totalAssemblyMembers * 2) := by
+  cases v.route with
+  | paragraphGOrH =>
+      exact ⟨fun _ => h, fun impossible => by cases impossible⟩
+  | paragraphE_I_or_J =>
+      exact ⟨fun impossible => by cases impossible, fun _ => h⟩
+
+theorem section76_mediation_time_limit_and_fallback
+    (m : Section76BillMediation) (h : m.valid) :
+    m.daysInMediation ≤ 30 ∧
+    (¬ m.mediationCommitteeAgreed →
+      (if m.originatedInNationalAssembly then
+        m.billLapses ∨ m.nationalAssemblyRepassesWithTwoThirds
+       else m.billLapses)) :=
+  ⟨h.1, h.2.1⟩
+
 inductive MoneyBillSubject where
   | appropriation
   | imposeNationalTaxLevyDutyOrSurcharge
