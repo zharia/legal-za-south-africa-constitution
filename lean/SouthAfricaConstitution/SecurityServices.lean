@@ -9,7 +9,8 @@ for defence, policing and intelligence services.
 
 namespace SouthAfricaConstitution.SecurityServices
 
-/-- Ontology: `ZA-CONST:LegalNorm`, `ZA-CONST:Duty` and `ZA-CONST:Competence`. -/\nstructure NationalSecurityPrinciples where
+/-- Ontology: `ZA-CONST:LegalNorm`, `ZA-CONST:Duty` and `ZA-CONST:Competence`. -/
+structure NationalSecurityPrinciples where
   equalityPeaceHarmonyFreedomFromFearAndWant : Prop
   armedConflictParticipationOnlyAsConstitutionOrLawPermits : Prop
   compliesWithLawIncludingInternationalLaw : Prop
@@ -36,7 +37,8 @@ def section199ServiceClasses : List SecurityService :=
 theorem section199_has_three_security_service_classes :
     section199ServiceClasses.length = 3 := by rfl
 
-/-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:Duty` and `ZA-CONST:LegalNorm`. -/\nstructure SecurityServiceConduct where
+/-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:Duty` and `ZA-CONST:LegalNorm`. -/
+structure SecurityServiceConduct where
   structuredAndRegulatedByNationalLegislation : Prop
   actsInAccordanceWithConstitutionAndLawIncludingInternationalLaw : Prop
   compliesWithCustomaryInternationalLawAndBindingAgreements : Prop
