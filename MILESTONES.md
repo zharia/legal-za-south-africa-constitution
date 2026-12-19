@@ -80,6 +80,7 @@ The golden path is completion of the formalisation. Rechecking is systematic and
 - [x] Record the insertion/renumbering/repeal lifecycle of Schedules 6A and 6B; the substantive text of those repealed schedules is not present in this corpus and is not fabricated.
 - [x] Map all eleven Schedule 7 repealed-law entries to the Lean catalogue; subsequent savings and legal effects remain open.
 
+- [x] Reconcile all 41 substantive unnumbered operative-text/table records to model declarations: 40 MODELLED and one PARTIAL. The remaining 80 unnumbered register records are separately classified as amendment/commencement metadata, a structural caption and a superseded placeholder; they are not treated as operative rules.
 - [ ] Complete semantic modelling for Chapters 1–14, including all numbered clauses and unnumbered operative text, mapping reusable actors, institutions, norms, rights, duties, powers, competences, procedures and remedies to the core ontology.
 - [ ] Ensure each clause represents actors, powers/duties/rights, conditions, thresholds, exceptions, qualifications, dependencies and temporal operation where applicable, using the canonical ontology vocabulary.
 - [ ] Complete schedules, annexures, transitional provisions and incorporated/historic rules that remain legally relevant.
