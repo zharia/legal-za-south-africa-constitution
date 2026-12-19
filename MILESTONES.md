@@ -45,7 +45,9 @@ The golden path is completion of the formalisation. Rechecking is systematic and
 
 - [x] Compare directory-entry sets across the eleven textual-language corpora: chapter, schedule, annexure and index filenames align; the English corpus alone has an additional `audio/` directory.
 - [ ] Verify translation text completeness, provenance, authority, date and clause-level alignment for all official-language versions available to the project; structural filename parity is not semantic verification.
-- [ ] Inventory every numbered provision, subsection, paragraph, schedule, annexure, table, note and unnumbered operative span.
+- [x] Inventory the ten schedule source files and four annexures in `lean/SCHEDULE_COVERAGE.tsv`, with source line counts and CI validation; all fourteen remain semantically UNASSESSED at schedule level.
+- [ ] Complete item-level mapping of every schedule, annexure, table and note to its source, legal status and Lean model; resolve historical/transitional survival and repeal effects.
+- [ ] Complete the remaining numbered provision, subsection, paragraph, table, note and unnumbered operative-span audit.
 - [ ] Maintain source-span and provision mappings to `ZA-CONST:SourceArtifact` and `ZA-CONST:Provision` in the ontology mapping register.
 - [ ] Resolve or explicitly register every missing, duplicated, misnumbered, superseded or malformed source span.
 - [ ] Confirm each inventory row has stable source coordinates and a disposition.
