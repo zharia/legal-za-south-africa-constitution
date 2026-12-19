@@ -675,3 +675,11 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - Added six projection theorems and updated all nine section 44(1) parent/subclause audit and remediation rows.
 - Kept the earlier aggregate `NationalLegislativeCompetence` declaration intact as a legacy section-level model; it is not treated as a substitute for the new clause-specific mappings.
 - Section 44(1) remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not interpret the Schedules or procedures in sections 74–76, adjudicate concrete competence, or claim current-law reconciliation. Lean verification is pending.
+
+
+### Section 44(1) verification completed
+
+- Lean CI run **1987** passed for commit `de6d818e64cd2ad0c268336a551b5f9a758b2346`; deployment run **2189** succeeded.
+- The intervening Lean CI run 1984 exposed a declaration-trace mismatch between the clause audit and remediation queue. The queue was corrected in the subsequent updates; runs 1985, 1986 and 1987 passed, including the final documentation commit.
+- Section 44(1)'s two House-specific structures, six theorems, audit mappings and remediation records are technically verified.
+- Legal status remains PARTIAL / HISTORICAL_SOURCE_ONLY; no current-law or substantive interpretation claim is made.
