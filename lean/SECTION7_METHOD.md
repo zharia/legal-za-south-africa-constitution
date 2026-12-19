@@ -134,9 +134,13 @@ into basic education.
 
 This is a bounded proposition model. It does not set a complete service
 standard, decide actual compliance or exhaust the horizontal-application
-questions. *AB v Pridwin Preparatory School* [2020] ZACC 12 paras 85–89 is
-relevant subsequent treatment of private educational providers and remains
-separately open for detailed integration.
+questions. *AB v Pridwin Preparatory School* [2020] ZACC 12 paras 85–89 is now represented
+separately in `PridwinIndependentSchoolAssessment`: a private entity need not
+establish or maintain an independent school, but a provider that voluntarily
+provides basic education has a negative duty not to diminish the right and no
+positive duty to continue providing it. The model preserves the s 8(2)
+nature-of-right/duty inquiry and is limited to the majority's independent-school
+context; it is not a universal horizontal-duty rule.
 
 ## Right-specific doctrinal starting points
 
@@ -204,8 +208,8 @@ does not infer that each of the four duties applies to every right.
 ## Binding authorities to integrate
 
 The authority inventory is recorded in `CASE_LAW_REGISTER.tsv` and
-validated by `scripts/check-case-law-register.py`. Its thirteen current entries
-are classified as twelve `TARGETED_PROPOSITION_MODELLED` and one
+validated by `scripts/check-case-law-register.py`. Its fourteen current entries
+are classified as thirteen `TARGETED_PROPOSITION_MODELLED` and one
 `INTERPRETIVE_LINEAGE_MODELLED`. These are bounded proposition models, not
 complete integrations of the judgments, exhaustive later-treatment reviews
 or findings about present facts.
@@ -229,6 +233,7 @@ or findings about present facts.
   ZACC 6, paras 190–192 (positive section 7(2) duties and international law).
   <https://collections.concourt.org.za/items/c51a41d7-60fe-41df-9395-35d7be5b5cef/full>
 - `Governing Body of the Juma Musjid Primary School and Others v Essay N.O. and Others` [2011] ZACC 13, para 37 (immediate realisation of basic education distinguished from progressive availability/accessibility of further education). <https://www.saflii.org/za/cases/ZACC/2011/13.pdf>
+- `AB and Another v Pridwin Preparatory School and Others` [2020] ZACC 12, paras 85–89 (independent-school horizontal duties: no duty to establish/maintain a school; negative duty not to diminish basic education once voluntarily provided; no positive duty to continue providing it). <https://www.saflii.org/za/cases/ZACC/2020/12.html>
 
 This is an initial doctrinal index, not an exhaustive case-law corpus or a
 substitute for reading the full judgments and later treatment. Each
