@@ -1025,7 +1025,8 @@ theorem section139_assumed_responsibility_requires_written_notice_within_14_days
     i.writtenNoticeForSubsection1b ∧
       i.noticeToMinisterAndLegislatureAndNCOPWithinDays ≤ 14 := by
   rcases h with ⟨_, _, _, _, hNotice, _, _, _, _, _, _⟩
-  exact hNotice hAssume
+  rcases hNotice hAssume with ⟨hWritten, hDays, _, _, _, _⟩
+  exact ⟨hWritten, hDays⟩
 
 theorem section139_dissolution_requires_immediate_notice_and_14_day_period
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
@@ -1182,7 +1183,74 @@ def ProvincialConstitutionProcedure.valid
   p.premierAssentsAndSigns ∧ p.publishedInNationalGovernmentGazette ∧
   p.commencementOnPublicationOrLaterConstitutionalDate ∧
   p.signedTextConclusiveEvidence ∧
-  p.signedTextEntrustedToConstitutionalCourt
+  (p.publishedInNationalGovernmentGazette →
+    p.signedTextEntrustedToConstitutionalCourt)
+
+/-- Sections 142–145: direct clause-level proof anchors for the provincial
+constitution adoption, content, certification, assent and publication path. -/
+theorem section142_provincial_constitution_requires_two_thirds
+    (p : ProvincialConstitutionProcedure) (h : p.valid) :
+    p.votesFor * 3 ≥ p.totalLegislatureMembers * 2 := by
+  rcases h with ⟨hVote, _, _, _, _, _, _, _, _, _⟩
+  exact hVote
+
+theorem section143_provincial_constitution_must_be_consistent_with_national_constitution
+    (p : ProvincialConstitutionProcedure) (h : p.valid) :
+    p.consistentWithNationalConstitution := by
+  rcases h with ⟨_, _, hConsistent, _, _, _, _, _, _, _⟩
+  exact hConsistent
+
+theorem section143_permitted_alternative_content_must_respect_values_and_competence
+    (p : ProvincialConstitutionProcedure) (h : p.valid)
+    (hIncluded : p.mayVaryProvincialStructuresAndProcedures ∨
+      p.mayProvideForTraditionalMonarch) :
+    p.section1ValuesAndChapter3Respected ∧
+      p.remainsWithinProvincialCompetence := by
+  rcases h with ⟨_, _, _, hContent, _, _, _, _, _, _⟩
+  exact hContent hIncluded
+
+theorem section144_speaker_must_submit_text_for_certification
+    (p : ProvincialConstitutionProcedure) (h : p.valid) :
+    p.textSubmittedBySpeakerToConstitutionalCourt := by
+  rcases h with ⟨_, hSubmitted, _, _, _, _, _, _, _, _⟩
+  exact hSubmitted
+
+theorem section144_constitutional_court_certification_is_required
+    (p : ProvincialConstitutionProcedure) (h : p.valid) :
+    p.constitutionalCourtCertifiesComplianceWithSections142And143 := by
+  rcases h with ⟨_, _, _, _, hCertified, _, _, _, _, _⟩
+  exact hCertified
+
+theorem section145_certified_text_requires_premier_assent_and_signature
+    (p : ProvincialConstitutionProcedure) (h : p.valid) :
+    p.premierAssentsAndSigns := by
+  rcases h with ⟨_, _, _, _, _, hAssent, _, _, _, _⟩
+  exact hAssent
+
+theorem section145_signed_text_must_be_published_in_national_gazette
+    (p : ProvincialConstitutionProcedure) (h : p.valid) :
+    p.publishedInNationalGovernmentGazette := by
+  rcases h with ⟨_, _, _, _, _, _, hPublished, _, _, _⟩
+  exact hPublished
+
+theorem section145_commencement_is_publication_or_later_constitutional_date
+    (p : ProvincialConstitutionProcedure) (h : p.valid) :
+    p.commencementOnPublicationOrLaterConstitutionalDate := by
+  rcases h with ⟨_, _, _, _, _, _, _, hCommencement, _, _⟩
+  exact hCommencement
+
+theorem section145_signed_text_is_conclusive_evidence
+    (p : ProvincialConstitutionProcedure) (h : p.valid) :
+    p.signedTextConclusiveEvidence := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, hEvidence, _⟩
+  exact hEvidence
+
+theorem section145_published_signed_text_must_be_entrusted_for_safekeeping
+    (p : ProvincialConstitutionProcedure) (h : p.valid)
+    (hPublished : p.publishedInNationalGovernmentGazette) :
+    p.signedTextEntrustedToConstitutionalCourt := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hCustody⟩
+  exact hCustody hPublished
 
 /-- Section 146(2)–(3): national legislation prevails over Schedule 4
 provincial legislation only on the listed national-interest/coordination
