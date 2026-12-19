@@ -84,7 +84,7 @@ not be conflated with the main judgment. The bounded model in
 
 Section 7(2)'s four general duties must not be collapsed with specific
 implementation obligations imposed by the text of individual rights. The
-Lean inventory `expressRightImplementationDuties` records nine express
+Lean inventory `expressRightImplementationDuties` records ten express
 mandatory provisions:
 
 | Source | Right | Textual form retained |
