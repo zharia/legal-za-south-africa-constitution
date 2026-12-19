@@ -621,3 +621,10 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - Added four direct theorems exposing those four components.
 - Updated the Chapter 4 clause audit and remediation queue. Explicitly recorded that this is permission, not a duty; the model does not define "special business", infer procedure from other sections, or decide factual legality of a particular summons.
 - Section 42(5) remains PARTIAL / HISTORICAL_SOURCE_ONLY pending current-text reconciliation and wider legal review. CI verification for this increment is pending.
+
+
+### Section 42(5) verification completed
+
+- Lean formalisation CI run **1966** passed for commit `bbd2b706b3aeb3d9839b86ad175d86c8204bfaab`; deployment run **2168** succeeded.
+- The clause-specific model, audit entry, remediation queue and repository guards passed. The technical milestone is marked verified.
+- The legal review status remains PARTIAL / HISTORICAL_SOURCE_ONLY. The successful build does not determine the meaning of "special business", establish the lawfulness of any particular summons, or substitute for current-text and amendment/commencement reconciliation.
