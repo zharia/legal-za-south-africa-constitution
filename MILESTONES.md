@@ -73,8 +73,8 @@ The golden path is, in order: (1) complete and provenance-pin the constitutional
 ### M3 — Complete clause-level textual formalisation
 **Status: IN PROGRESS — principal delivery milestone**
 
-- [ ] Refine section 41(1)(g) to preserve the three express integrity dimensions (geographical, functional and institutional) as separate Lean fields with direct projection proofs.
-- [ ] Refine section 41(1)(h)(iii) to preserve its two express actions (informing and consulting) as distinct Lean fields and inventory entries; retain the six parent-level cooperation mechanisms rather than incorrectly counting the two verbs as separate subparagraphs.
+- [x] Refine section 41(1)(g) to preserve the three express integrity dimensions (geographical, functional and institutional) as separate Lean fields with direct projection proofs.
+- [x] Refine section 41(1)(h)(iii) to preserve its two express actions (informing and consulting) as distinct Lean fields and inventory entries; retain the six parent-level cooperation mechanisms rather than incorrectly counting the two verbs as separate subparagraphs.
 - [ ] Continue clause-by-clause formalisation from the canonical chapter audits and remediation queue. Do not treat unresolved judicial tests or factual applications as missing constitutional text.
 
 - [x] Model all six textual items of Schedule 1 (National Flag) with clause-specific Lean structures/theorems and a source-line audit; retain PARTIAL schedule status pending illustration validation and current-law reconciliation.
