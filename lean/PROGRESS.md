@@ -948,6 +948,18 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - CI diagnostics: the first build exposed an incorrect nested-conjunction projection in the Section 70 theorem; the next exposed the remuneration projection shifting after two additional Section 71 predicates were appended. Both proof projections were corrected in subsequent direct commits. Lean workflow **2074** ([run 50540163548](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50540163548)) compiled past Lean and failed the remediation-queue validator because the queue's unresolved-gap text differed from the Chapter 4 audit's corresponding gap text. Reconciled all 30 Section 66 and 68–72 queue rows to the audit wording. The follow-up Lean workflow **2077** ([run 50540287780](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50540287780)) is queued. No successful Section 66–72 CI result is claimed yet.
 
 
+## Sections 77–82 money Bills, mediation, presidential assent and Acts — 19 December 2026
+
+- Expanded the existing Section 77 model: four money-Bill classification grounds; the section 214 direct-charge exception; four permitted ancillary subject-matter categories; mandatory section 75 procedure; and the statutory duty to provide a procedure for amending money Bills before Parliament.
+- Strengthened Section 78 with explicit committee composition proof (nine National Assembly members and nine NCOP provincial delegates) alongside the existing proportionality/designation predicates and five-from-each-House agreement threshold.
+- Clarified Section 79's two alternative NCOP reconsideration triggers and preserved the President's conditional reconsideration/assent/Constitutional Court paths.
+- Strengthened Section 80 with direct proofs of the one-third applicant threshold, 30-day deadline, and conjunctive conditions for discretionary interim suspension; the separate costs condition remains explicit.
+- Added explicit Section 81 commencement-trigger representation (publication or a date determined under the Act) and proofs that assent/signature and publication precede effectiveness. No calendar date is inferred.
+- Added Section 82 proofs for both the signed copy's conclusive evidentiary status and post-publication custody by the Constitutional Court.
+- Updated the Chapter 4 clause audit for Sections 77–80 and added Sections 81–82 as unnumbered operative provisions using clause path `text`, rather than inventing subsection numbers. Added corresponding Section 81–82 work items to the remediation queue. All six sections remain PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
+- Sections 73–76 verification is now confirmed by Lean CI **2089** ([run 50541841288](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50541841288)). The Sections 77–82 model is committed; its CI validation is pending.
+
+
 ## Sections 73–76 legislative introduction, constitutional amendment and ordinary Bill procedures — 19 December 2026
 
 - Strengthened Section 73 models with theorem anchors for Assembly introduction eligibility and the special national-finance Cabinet-member reservation for money Bills and section 214 Bills; NCOP introduction is restricted to qualifying section 76(3) Bills and the pinned exclusions; inter-House referral is separately anchored.
