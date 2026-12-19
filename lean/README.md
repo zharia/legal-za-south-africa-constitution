@@ -40,6 +40,7 @@ The repository-wide conceptual vocabulary is defined in [`../ontology/CORE_ONTOL
 - `SCHEDULE1_CLAUSE_AUDIT.tsv`: six-item Schedule 1 source-to-model audit; all textual items are MODELLED, while the schedule remains PARTIAL pending illustration and current-law review.
 - `SCHEDULE2_CLAUSE_AUDIT.tsv`: six-item Schedule 2 source-to-model audit; office-specific commitments are modelled, but complete oath/affirmation events remain open.
 - `SCHEDULE3_CLAUSE_AUDIT.tsv`: thirteen-item Schedule 3 source-to-model audit covering all nine Part A and four Part B items; all remain PARTIAL.
+- `SCHEDULE45_CLAUSE_AUDIT.tsv`: item-level source-to-model audit for all 83 Schedule 4 and 5 Part A/Part B functional areas; all remain PARTIAL pending scope and legal interpretation.
 - `SCHEDULE_1A_MAP_REGISTER.tsv`: Schedule 1A Gazette map-reference inventory; geospatial boundary geometry remains unvalidated.
 - `FORMALIZATION_STATUS.md`: live coverage and audit checklist.
 - `STATUS_VOCABULARY.md`: canonical cross-register status dimensions and reporting rules.
