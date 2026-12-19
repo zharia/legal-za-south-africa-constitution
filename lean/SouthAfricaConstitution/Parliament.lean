@@ -3831,16 +3831,16 @@ inductive ActCommencementTrigger where
   | dateDeterminedByAct
   deriving DecidableEq, Repr
 
-def ActCommencement.trigger (a : ActCommencement) : ActCommencementTrigger :=
+noncomputable def ActCommencement.trigger (a : ActCommencement) : ActCommencementTrigger :=
   if a.takesEffectOnPublication then .publication else .dateDeterminedByAct
 
 theorem section81_effective_act_requires_assent_and_publication
     (a : ActCommencement) (h : a.effective) :
-    a.assentedAndSigned ∧ a.published := h.1
+    a.assentedAndSigned ∧ a.published := ⟨h.1, h.2.1⟩
 
 theorem section81_effective_act_uses_one_commencement_alternative
     (a : ActCommencement) (h : a.effective) :
-    a.takesEffectOnPublication ∨ a.commencementDateDeterminedByAct := h.2
+    a.takesEffectOnPublication ∨ a.commencementDateDeterminedByAct := h.2.2
 
 theorem section82_signed_copy_is_conclusive_evidence
     (a : ParliamentaryActSafekeeping) (h : a.valid) :
