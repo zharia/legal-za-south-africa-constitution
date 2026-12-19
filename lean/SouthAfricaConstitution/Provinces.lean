@@ -174,6 +174,34 @@ def ProvincialLegislatureElection.valid
   e.generallyProportionalRepresentation ∧
   e.statutoryMembershipFormulaProvided
 
+/-- Section 105(1): every express electoral-system condition is retained. -/
+theorem section105_electoral_system_is_nationally_prescribed
+    (e : ProvincialLegislatureElection) (h : e.valid) :
+    e.electoralSystemPrescribedByNationalLegislation := h.2.2.1
+
+theorem section105_electoral_system_uses_provincial_common_roll_segment
+    (e : ProvincialLegislatureElection) (h : e.valid) :
+    e.basedOnProvincialSegmentOfCommonVotersRoll := h.2.2.2.1
+
+theorem section105_minimum_voting_age_is_eighteen
+    (e : ProvincialLegislatureElection) (h : e.valid) :
+    e.minimumVotingAge = 18 := h.2.2.2.2.1
+
+theorem section105_system_generally_proportional
+    (e : ProvincialLegislatureElection) (h : e.valid) :
+    e.generallyProportionalRepresentation := h.2.2.2.2.2.1
+
+/-- Section 105(2): the membership range and statutory formula requirement
+are separately recoverable from the model. -/
+theorem section105_membership_between_thirty_and_eighty
+    (e : ProvincialLegislatureElection) (h : e.valid) :
+    30 ≤ e.numberOfMembers ∧ e.numberOfMembers ≤ 80 :=
+  ⟨h.1, h.2.1⟩
+
+theorem section105_membership_formula_is_prescribed_by_national_law
+    (e : ProvincialLegislatureElection) (h : e.valid) :
+    e.statutoryMembershipFormulaProvided := h.2.2.2.2.2.2
+
 def provincialLegislatureTermYears : Nat := 5
 
 theorem provincial_legislature_term_is_five_years :
