@@ -611,3 +611,13 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - Lean formalisation CI run **1959** passed for commit `074dfa69309c2eb0ed0be840b99d153c3a0f8ec0`; deployment run **2161** also succeeded.
 - The corrected source, clause audit and remediation queue passed the repository's Lean build and guard workflow. Section 42(4)'s formalisation milestone is therefore marked verified.
 - This verification is technical, not a declaration that the clause has been fully legally audited. Its status remains PARTIAL / HISTORICAL_SOURCE_ONLY pending amendment and commencement reconciliation, wider legal review, and resolution of the expressly documented semantic boundaries.
+
+
+## Section 42(5) formalisation increment — 19 December 2026
+
+- Verified section 42(4): Lean CI run **1959** and deployment run **2161** both passed for commit `074dfa69309c2eb0ed0be840b99d153c3a0f8ec0`. Its milestone is marked verified; its legal-review status remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Checked the canonical section 42(5) wording in `en/04.md`, line 15.
+- Added `PresidentialExtraordinarySummoning` and `PresidentialSummoningModality`. The model keeps the permissive **"may"**, extraordinary sitting, **"at any time"**, and special-business purpose distinct.
+- Added four direct theorems exposing those four components.
+- Updated the Chapter 4 clause audit and remediation queue. Explicitly recorded that this is permission, not a duty; the model does not define "special business", infer procedure from other sections, or decide factual legality of a particular summons.
+- Section 42(5) remains PARTIAL / HISTORICAL_SOURCE_ONLY pending current-text reconciliation and wider legal review. CI verification for this increment is pending.
