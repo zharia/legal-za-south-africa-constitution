@@ -165,6 +165,102 @@ inductive Right where
   | arrestedDetainedAccusedPersons
   deriving DecidableEq, Repr
 
+/-! ## Express implementation duties within the Bill of Rights -/
+
+/- Ontology: `ZA-CONST:Right; ZA-CONST:Duty; ZA-CONST:LegalNorm; ZA-CONST:FormalModel; ZA-CONST:Proof`. -/
+
+/-- The constitutional form of an express implementation duty. These
+forms preserve the qualifications written into the relevant provision;
+they are not interchangeable generic duties. -/
+inductive ExpressImplementationForm where
+  | nationalLegislationMustBeEnacted
+  | reasonableLegislativeAndOtherMeasures
+  | reasonableLegislativeAndOtherMeasuresWithinAvailableResources
+  | parliamentMustEnactLegislation
+  | reasonableMeasuresForProgressiveAvailabilityAndAccessibility
+  deriving DecidableEq, Repr
+
+/-- An express implementation duty attached to a particular right and
+source provision. This inventory records textual duties, not their
+contextual application or factual discharge. -/
+structure ExpressRightImplementationDuty where
+  right : Right
+  sourceCitation : String
+  form : ExpressImplementationForm
+  deriving DecidableEq, Repr
+
+/-- Mandatory implementation provisions identified in the English
+constitutional source: ss 9(4), 24(1)(b), 25(5), 25(9), 26(2),
+27(2), 29(1)(b), 32(2) and 33(3). -/
+def expressRightImplementationDuties : List ExpressRightImplementationDuty :=
+  [ ⟨.equality, "9(4)", .nationalLegislationMustBeEnacted⟩
+  , ⟨.environment, "24(1)(b)", .reasonableLegislativeAndOtherMeasures⟩
+  , ⟨.property, "25(5)", .reasonableLegislativeAndOtherMeasuresWithinAvailableResources⟩
+  , ⟨.property, "25(9)", .parliamentMustEnactLegislation⟩
+  , ⟨.housing, "26(2)", .reasonableLegislativeAndOtherMeasuresWithinAvailableResources⟩
+  , ⟨.healthFoodWaterSocialSecurity, "27(2)", .reasonableLegislativeAndOtherMeasuresWithinAvailableResources⟩
+  , ⟨.education, "29(1)(b)", .reasonableMeasuresForProgressiveAvailabilityAndAccessibility⟩
+  , ⟨.accessToInformation, "32(2)", .nationalLegislationMustBeEnacted⟩
+  , ⟨.justAdministrativeAction, "33(3)", .nationalLegislationMustBeEnacted⟩
+  ]
+
+theorem section7_explicit_implementation_duty_inventory_has_nine_entries :
+    expressRightImplementationDuties.length = 9 := by rfl
+
+theorem section7_explicit_implementation_duty_inventory_has_no_duplicates :
+    expressRightImplementationDuties.Nodup := by decide
+
+theorem section9_four_requires_anti_discrimination_legislation :
+    ⟨.equality, "9(4)", .nationalLegislationMustBeEnacted⟩ ∈
+      expressRightImplementationDuties := by decide
+
+theorem section24_one_b_requires_environmental_measures :
+    ⟨.environment, "24(1)(b)", .reasonableLegislativeAndOtherMeasures⟩ ∈
+      expressRightImplementationDuties := by decide
+
+theorem section25_five_requires_land_access_measures :
+    ⟨.property, "25(5)", .reasonableLegislativeAndOtherMeasuresWithinAvailableResources⟩ ∈
+      expressRightImplementationDuties := by decide
+
+theorem section25_nine_requires_parliamentary_legislation :
+    ⟨.property, "25(9)", .parliamentMustEnactLegislation⟩ ∈
+      expressRightImplementationDuties := by decide
+
+theorem section26_two_requires_housing_measures :
+    ⟨.housing, "26(2)", .reasonableLegislativeAndOtherMeasuresWithinAvailableResources⟩ ∈
+      expressRightImplementationDuties := by decide
+
+theorem section27_two_requires_social_rights_measures :
+    ⟨.healthFoodWaterSocialSecurity, "27(2)", .reasonableLegislativeAndOtherMeasuresWithinAvailableResources⟩ ∈
+      expressRightImplementationDuties := by decide
+
+theorem section29_one_b_requires_progressive_further_education_measures :
+    ⟨.education, "29(1)(b)", .reasonableMeasuresForProgressiveAvailabilityAndAccessibility⟩ ∈
+      expressRightImplementationDuties := by decide
+
+theorem section32_two_requires_access_to_information_legislation :
+    ⟨.accessToInformation, "32(2)", .nationalLegislationMustBeEnacted⟩ ∈
+      expressRightImplementationDuties := by decide
+
+theorem section33_three_requires_administrative_justice_legislation :
+    ⟨.justAdministrativeAction, "33(3)", .nationalLegislationMustBeEnacted⟩ ∈
+      expressRightImplementationDuties := by decide
+
+/-- Sections 23(5) and 23(6) authorise, but do not compel, the enactment
+of the specified labour-relations legislation. They are kept outside the
+mandatory implementation-duty inventory. -/
+inductive PermissiveRightLegislativePower where
+  | collectiveBargainingRegulation
+  | unionSecurityArrangements
+  deriving DecidableEq, Repr
+
+def permissiveRightLegislativePowers : List PermissiveRightLegislativePower :=
+  [ .collectiveBargainingRegulation, .unionSecurityArrangements ]
+
+theorem section23_legislative_options_are_two_distinct_powers :
+    permissiveRightLegislativePowers.length = 2 ∧
+    permissiveRightLegislativePowers.Nodup := by decide
+
 /-- A discharge record for an applicable right/duty pair must establish
 the criterion corresponding to that duty. It cannot use evidence of one
 kind of state action as a proxy for a different section 7(2) duty. -/
