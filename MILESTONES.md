@@ -5,11 +5,13 @@
 **Execution branch:** `master`  
 **Overall status:** IN PROGRESS — substantial infrastructure and chapter work exist, but complete semantic formalisation and current-law reconciliation are not yet established.
 
-## Objective
+## Objective and scope boundary
 
-Complete the formalisation of the entire Constitution of the Republic of South Africa, 1996, including every section, subsection, paragraph, schedule, annexure, unnumbered operative span and relevant transitional provision. Then perform an integrated recheck of the source baseline, amendments, commencement, case law, formal model, proof dependencies and published claims.
+Complete a faithful, traceable, machine-checkable formalisation of the Constitution of the Republic of South Africa, 1996: every section, subsection, paragraph, schedule, annexure, unnumbered operative span and relevant transitional provision. The Constitution's enacted text is the canonical object. The deliverable is a verified source-to-model representation of its structure and express content, together with proofs of properties that follow from the represented text and explicitly accepted premises.
 
-The golden path is completion of the formalisation. Rechecking is systematic and evidence-led: resolve identified discrepancies and verify the complete model, but do not turn the project into an endless exercise in re-litigating already settled propositions.
+**Formalise before interpreting.** This repository is not tasked with creating a novel constitutional jurisprudence, independently resolving contested legal questions, assessing government compliance, or deriving additional rights and duties beyond what the constitutional text and accepted, binding legal propositions establish. Judicial decisions may be recorded as bounded supporting authority where required to represent an accepted rule; they remain a distinct layer and must not overwrite or be conflated with the constitutional text. Secondary commentary, policy arguments and model-author inferences are not canonical sources. Ambiguity and unresolved doctrine must be marked, not filled by conjecture.
+
+The golden path is, in order: (1) complete and provenance-pin the constitutional source inventory; (2) map every source span to the correct provision and clause; (3) formalise the express textual structure, actors, modalities, conditions, exceptions, cross-references and temporal scope; (4) reconcile enacted amendments and commencement to establish the operative text; (5) prove textual and logical properties within explicit assumptions; (6) perform a bounded source-to-model integrity recheck. Case-law expansion, statutory research, compliance analysis and broad doctrinal modelling are subordinate and must not displace these tasks.
 
 ## Progress rules
 
