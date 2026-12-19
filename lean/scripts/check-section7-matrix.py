@@ -38,6 +38,21 @@ EXPECTED = {
     35: "arrestedDetainedAccusedPersons",
 }
 DUTIES = {"respect", "protect", "promote", "fulfil"}
+
+# Textual implementation duties/powers that must remain visible alongside
+# the general section 7(2) inquiry. These are not interchangeable and do not
+# imply that every section 7(2) duty is engaged for the corresponding right.
+RIGHT_SPECIFIC_SOURCES = {
+    9: ("s 9(4)",),
+    23: ("ss 23(5)–(6)",),
+    24: ("s 24(b)",),
+    25: ("ss 25(5), 25(9)",),
+    26: ("s 26(2)",),
+    27: ("s 27(2)",),
+    29: ("ss 29(1)(b), 29(2)",),
+    32: ("s 32(2)",),
+    33: ("s 33(3)",),
+}
 FIELDS = {
     "section", "right", "state_duty", "applicability_status",
     "discharge_status", "legal_authority", "factual_evidence",
@@ -78,6 +93,9 @@ def main() -> None:
             fail(f"line {line}: unknown state duty {row['state_duty']!r}")
         if not row["legal_authority"]:
             fail(f"line {line}: every right/duty cell needs a constitutional source reference")
+        for source in RIGHT_SPECIFIC_SOURCES.get(section, ()):
+            if source not in row["legal_authority"]:
+                fail(f"line {line}: missing right-specific source reference {source}")
         if row["applicability_status"] not in APPLICABILITY:
             fail(f"line {line}: invalid applicability status")
         if row["discharge_status"] not in DISCHARGE:
