@@ -52,6 +52,7 @@ For each provision or clause:
 ## Work management and SOP
 
 - `MILESTONES.md` is the canonical ordered project plan and progress dashboard. Keep it current in every substantive work session.
+- Keep `REPOSITORY_INVENTORY.md` current when canonical source, model, audit, authority, build, ontology or publication artefacts are added, moved or retired. Treat its counts as dated snapshots, not completion claims.
 - GitHub Issues are the preferred actionable queue when enabled. Every issue must identify its milestone, scope, dependencies, acceptance criteria and relevant records. If Issues are disabled, record that limitation and use `MILESTONES.md` plus the canonical registers as the actionable queue; do not claim tickets exist.
 - Keep tasks cohesive and bounded; avoid one issue per trivial edit or theorem.
 - Update progress records when work is completed, materially changed or blocked. Include commit/CI references where available.
