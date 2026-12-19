@@ -29,6 +29,9 @@ Complete a traceable, clause-level formalisation of the Constitution of the Repu
 - Treat the ontology as a conceptual model, not a source of law or an assertion that every concept is already implemented in Lean.
 - Map existing Lean declarations to ontology concepts before adding duplicate types. Preserve context-specific distinctions such as `Bearer`, `Rights.Holder` and `Rights.DutyBearer`; do not unify types merely for cosmetic consistency.
 - Add or materially change a core concept in the ontology first, with an immutable stable ID, definition, category, relationships and implementation mapping. Update the TSV index and all affected consumers in the same workstream.
+- Keep `ontology/MAPPING_REGISTER.tsv` current as declarations, registers and milestone artefacts are added, completed or materially changed. Use explicit partial/unmapped statuses rather than implying coverage.
+- Run `python3 scripts/check-ontology.py` from `lean/` as part of the relevant verification. The Lean CI workflow must run it.
+- At each milestone close-out, assess whether source, amendment, authority, semantic, proof or publication work changes ontology concepts or mappings; update the ontology, term index and mapping register together where appropriate.
 - Keep ontology versioning and change control current. Do not introduce OWL/RDF or a runtime dependency without a concrete interoperability requirement.
 
 ## Golden-path workflow
