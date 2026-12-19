@@ -1015,21 +1015,25 @@ theorem section139_assumed_responsibility_requires_constitutional_purpose
     (hAssume : i.responsibilityAssumed) :
     i.maintainsNationalOrMinimumServiceStandards ∨
       i.preventsUnreasonablePrejudiceToMunicipalityOrProvince ∨
-      i.maintainsEconomicUnity := (h.2.2.1 hAssume)
+      i.maintainsEconomicUnity := by
+  rcases h with ⟨_, _, hPurpose, _, _, _, _, _, _, _, _⟩
+  exact hPurpose hAssume
 
 theorem section139_assumed_responsibility_requires_written_notice_within_14_days
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
     (hAssume : i.responsibilityAssumed) :
     i.writtenNoticeForSubsection1b ∧
-      i.noticeToMinisterAndLegislatureAndNCOPWithinDays ≤ 14 :=
-  (h.2.2.2.1 hAssume).1
+      i.noticeToMinisterAndLegislatureAndNCOPWithinDays ≤ 14 := by
+  rcases h with ⟨_, _, _, _, hNotice, _, _, _, _, _, _⟩
+  exact hNotice hAssume
 
 theorem section139_dissolution_requires_immediate_notice_and_14_day_period
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
     (hDissolve : i.dissolvesCouncilUnderExceptionalCircumstances) :
     i.dissolutionNoticeImmediatelySubmitted ∧
-      i.daysUntilDissolutionEffective = 14 :=
-  (h.2.2.2.2.2.1 hDissolve)
+      i.daysUntilDissolutionEffective = 14 := by
+  rcases h with ⟨_, _, _, _, _, hNotice, _, _, _, _, _⟩
+  exact hNotice hDissolve
 
 theorem section139_budget_failure_requires_mandatory_intervention
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
@@ -1037,24 +1041,27 @@ theorem section139_budget_failure_requires_mandatory_intervention
     i.mandatoryBudgetIntervention ∧ i.budgetOrRevenueMeasuresApproved ∧
       i.budgetInterventionDissolvesCouncil ∧
       i.budgetInterventionAdministratorUntilNewCouncil ∧
-      i.temporaryBudgetOrRevenueMeasuresApproved :=
-  (h.2.2.2.2.2.2.1 hBudget)
+      i.temporaryBudgetOrRevenueMeasuresApproved := by
+  rcases h with ⟨_, _, _, _, _, _, hBudgetRule, _, _, _, _⟩
+  exact hBudgetRule hBudget
 
 theorem section139_financial_crisis_or_admitted_inability_requires_recovery_plan
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
     (hCrisis : i.financialCrisisOrSeriousPersistentMaterialBreach ∨
       i.municipalityAdmitsInabilityToMeetObligations) :
     i.recoveryPlanImposed ∧ i.recoveryPlanPreparedUnderNationalLaw ∧
-      i.recoveryPlanBindsOnlyToExtentNecessary :=
-  (h.2.2.2.2.2.2.2 hCrisis)
+      i.recoveryPlanBindsOnlyToExtentNecessary := by
+  rcases h with ⟨_, _, _, _, _, _, _, hCrisisRule, _, _, _⟩
+  exact hCrisisRule hCrisis
 
 theorem section139_recovery_plan_requires_notice_within_seven_days
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
     (hTrigger : i.budgetOrRevenueApprovalFailure ∨
       i.financialCrisisOrSeriousPersistentMaterialBreach ∨
       i.municipalityAdmitsInabilityToMeetObligations) :
-    i.subsection4Or5NoticeWithinSevenDays :=
-  (h.2.2.2.2.2.2.4 hTrigger)
+    i.subsection4Or5NoticeWithinSevenDays := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hNotice, _⟩
+  exact hNotice hTrigger
 
 theorem section139_national_executive_must_intervene_if_province_fails
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
@@ -1062,8 +1069,9 @@ theorem section139_national_executive_must_intervene_if_province_fails
       (i.budgetOrRevenueApprovalFailure ∨
         i.financialCrisisOrSeriousPersistentMaterialBreach) ∧
       i.provincialExecutiveCannotOrDoesNotOrInadequatelyExercisesPowers) :
-    i.nationalExecutiveMustInterveneIfProvinceFails :=
-  h.2.2.2.2.2.2.5 hProvincialFailure
+    i.nationalExecutiveMustInterveneIfProvinceFails := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hNational⟩
+  exact hNational hProvincialFailure
 
 /-- Section 140: written decisions, countersignature, accessibility and
 conditional legislative tabling/approval. -/
