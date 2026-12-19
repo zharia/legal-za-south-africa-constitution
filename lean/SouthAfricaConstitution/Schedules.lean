@@ -393,6 +393,99 @@ theorem schedule2_nonjudge_judicial_oaths_are_governed_by_national_law
     a.otherJudicialOfficersOathGovernedByNationalLegislation :=
   h.2.2.2
 
+/-- Ontology: `ZA-CONST:Procedure` and `ZA-CONST:LegalNorm`.
+The prescribed closing words are conditional on the person taking an oath,
+not a solemn affirmation. -/
+inductive Schedule2Form where
+  | oath
+  | solemnAffirmation
+  deriving DecidableEq, Repr
+
+structure Schedule2Invocation where
+  form : Schedule2Form
+  saysSoHelpMeGod : Bool
+
+def Schedule2Invocation.valid (i : Schedule2Invocation) : Prop :=
+  (i.form = .oath -> i.saysSoHelpMeGod = true) ∧
+  (i.form = .solemnAffirmation -> i.saysSoHelpMeGod = false)
+
+/-- Ontology: `ZA-CONST:Duty` and `ZA-CONST:LegalNorm`. Each presidential
+promise is represented separately rather than collapsed into a generic oath. -/
+structure PresidentOathCommitment where
+  faithfulToRepublic : Prop
+  obeyObserveUpholdAndMaintainConstitutionAndLaw : Prop
+  promoteWhatAdvancesRepublic : Prop
+  opposeWhatMayHarmRepublic : Prop
+  protectAndPromoteRightsOfAllSouthAfricans : Prop
+  dischargeDutiesWithStrengthAndAbilityAndConscience : Prop
+  doJusticeToAll : Prop
+  devoteToWellbeingOfRepublicAndPeople : Prop
+
+def PresidentOathCommitment.compliant (o : PresidentOathCommitment) : Prop :=
+  o.faithfulToRepublic ∧
+  o.obeyObserveUpholdAndMaintainConstitutionAndLaw ∧
+  o.promoteWhatAdvancesRepublic ∧
+  o.opposeWhatMayHarmRepublic ∧
+  o.protectAndPromoteRightsOfAllSouthAfricans ∧
+  o.dischargeDutiesWithStrengthAndAbilityAndConscience ∧
+  o.doJusticeToAll ∧
+  o.devoteToWellbeingOfRepublicAndPeople
+
+/-- Ontology: `ZA-CONST:Duty` and `ZA-CONST:LegalNorm`. The Deputy
+President's counsellor promise is distinct from the President's rights promise. -/
+structure DeputyPresidentOathCommitment where
+  faithfulToRepublic : Prop
+  obeyObserveUpholdAndMaintainConstitutionAndLaw : Prop
+  promoteWhatAdvancesRepublic : Prop
+  opposeWhatMayHarmRepublic : Prop
+  beTrueAndFaithfulCounsellor : Prop
+  dischargeDutiesWithStrengthAndAbilityAndConscience : Prop
+  doJusticeToAll : Prop
+  devoteToWellbeingOfRepublicAndPeople : Prop
+
+def DeputyPresidentOathCommitment.compliant
+    (o : DeputyPresidentOathCommitment) : Prop :=
+  o.faithfulToRepublic ∧
+  o.obeyObserveUpholdAndMaintainConstitutionAndLaw ∧
+  o.promoteWhatAdvancesRepublic ∧
+  o.opposeWhatMayHarmRepublic ∧
+  o.beTrueAndFaithfulCounsellor ∧
+  o.dischargeDutiesWithStrengthAndAbilityAndConscience ∧
+  o.doJusticeToAll ∧
+  o.devoteToWellbeingOfRepublicAndPeople
+
+/-- Ontology: `ZA-CONST:Duty` and `ZA-CONST:LegalNorm`. This shared
+form captures the separate express commitments for Ministers, Deputy
+Ministers, Premiers, Acting Premiers and provincial Executive Council members. -/
+structure ExecutiveOfficeOathCommitment where
+  faithfulToRepublic : Prop
+  obeyRespectAndUpholdConstitutionAndLaw : Prop
+  holdOfficeWithHonourAndDignity : Prop
+  beTrueAndFaithfulCounsellor : Prop
+  notDivulgeEntrustedSecretMatter : Prop
+  performFunctionsConscientiouslyAndToBestAbility : Prop
+
+def ExecutiveOfficeOathCommitment.compliant
+    (o : ExecutiveOfficeOathCommitment) : Prop :=
+  o.faithfulToRepublic ∧
+  o.obeyRespectAndUpholdConstitutionAndLaw ∧
+  o.holdOfficeWithHonourAndDignity ∧
+  o.beTrueAndFaithfulCounsellor ∧
+  o.notDivulgeEntrustedSecretMatter ∧
+  o.performFunctionsConscientiouslyAndToBestAbility
+
+/-- Ontology: `ZA-CONST:Duty` and `ZA-CONST:LegalNorm`. -/
+structure LegislativeMemberOathCommitment where
+  faithfulToRepublic : Prop
+  obeyRespectAndUpholdConstitutionAndLaw : Prop
+  performFunctionsToBestAbility : Prop
+
+def LegislativeMemberOathCommitment.compliant
+    (o : LegislativeMemberOathCommitment) : Prop :=
+  o.faithfulToRepublic ∧
+  o.obeyRespectAndUpholdConstitutionAndLaw ∧
+  o.performFunctionsToBestAbility
+
 /-- Ontology: `ZA-CONST:Duty` and `ZA-CONST:LegalNorm`. This bounded
 commitment model captures the express judicial oath duties, not every oath
 form in Schedule 2. -/
