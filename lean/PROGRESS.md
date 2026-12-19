@@ -489,4 +489,4 @@ Until then, the project must be described as a substantial, compiling formal mod
 - Verification pending for this commit series: rerun the Lean workflow and all repository guards. The preceding run built all 37 Lean targets but failed at the Carmichele validator assertion; deployment workflow reported success while its deploy job was skipped.
 
 - Follow-up validator hardening: the Carmichele provision check now recognises the section number in the register's multi-provision field, and the Dawood register guard checks the exact `humanDignity / respect` model link. The matrix guard uses the concise `Dawood [2000] ZACC 8 paras 35–37` citation recorded in the cell.
-- The latest commit is `2eddecc68030f52c8acbe0d89ffbcfe2990c481c`. No workflow run or combined status has yet been returned for this head; successful verification is therefore not claimed. A fresh Lean CI run is still required to close the technical verification gate.
+- No workflow run or combined status was returned for the final commit series during this review; successful verification is therefore not claimed. A fresh Lean CI run is still required to close the technical verification gate.
