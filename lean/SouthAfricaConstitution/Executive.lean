@@ -655,12 +655,8 @@ theorem section90_succession_order_has_four_sources :
 
 theorem section90_acting_president_requires_constitutional_trigger
     (s : ActingPresidentSuccession) (h : s.valid) :
-    s.presidentialOfficeVacant ∨ s.presidentAbsentFromRepublic ∨
-      s.presidentOtherwiseUnable := by
-  rcases h.1 with hVacant | hAbsent | hUnable
-  · exact Or.inl hVacant
-  · exact Or.inr (Or.inl hAbsent)
-  · exact Or.inr (Or.inr hUnable)
+    s.presidentAbsentFromRepublic ∨ s.presidentOtherwiseUnable ∨
+      s.presidentialOfficeVacant := h.1
 
 /-- Section 90(2)–(4): an Acting President exercises the office's powers,
 must take the oath before assuming them unless already sworn in during the
@@ -684,7 +680,7 @@ theorem section91_deputy_president_selected_from_assembly
 
 theorem section91_at_most_two_ministers_from_outside_assembly
     (c : CabinetComposition) (h : c.valid) :
-    c.ministersFromOutsideAssembly ≤ 2 := h.2.2.2.2
+    c.ministersFromOutsideAssembly ≤ 2 := h.2.2.2.2.1
 
 /-- Section 92: Cabinet members are individually and collectively
 accountable to Parliament and owe constitutional/reporting duties. -/
