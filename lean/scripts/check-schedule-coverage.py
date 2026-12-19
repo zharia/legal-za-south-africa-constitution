@@ -58,7 +58,7 @@ def main() -> None:
 
     schedule1_audit = ROOT / "lean" / "SCHEDULE1_CLAUSE_AUDIT.tsv"
     with schedule1_audit.open(encoding="utf-8", newline="") as handle:
-        audit_reader = csv.DictReader(handle, delimiter="\\t")
+        audit_reader = csv.DictReader(handle, delimiter="\t")
         expected_audit_columns = [
             "clause_path", "source_file", "source_line_start", "source_line_end",
             "coverage_class", "lean_declarations", "operative_rule_assessment",
