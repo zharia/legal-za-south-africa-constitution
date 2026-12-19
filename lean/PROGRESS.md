@@ -656,7 +656,7 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - Added `LegislativeAuthorityAllocation`, preserving the three separate vesting relationships: national authority in Parliament; provincial authority in provincial legislatures; local authority in Municipal Councils.
 - Preserved the respective references to sections 44, 104 and 156 as distinct propositions. Added six projection theorems exposing each vesting relationship and its corresponding cross-reference.
 - Updated all four section 43(1) audit/queue records (parent and three subparagraphs) to point to the clause-specific model.
-- The model does not expand the referenced sections or infer the scope of any institution's powers. Section 43(1) remains PARTIAL / HISTORICAL_SOURCE_ONLY pending analysis of those provisions, current-law reconciliation and independent legal review. Lean verification is pending.
+- The model does not expand the referenced sections or infer the scope of any institution's powers. Section 43(1) remains PARTIAL / HISTORICAL_SOURCE_ONLY pending analysis of those provisions, current-law reconciliation and independent legal review. Lean CI run 2007 passed for the implementation commit. A remediation-queue column-alignment defect caused runs 2008–2011 to fail the repository inventory check; the queue row was corrected and Lean CI run 2012 passed. Deployment run 2214 succeeded. The milestone is now eligible to be marked checked.
 
 
 ### Section 43(1) verification completed
@@ -731,3 +731,13 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - Added separate projection theorems for each requirement. The legacy `NationalLegislativeCompetence.parliamentBoundByConstitution` field remains for compatibility and is not treated as the operative clause-specific mapping.
 - Updated the section 44(4) chapter audit and remediation queue to reference the new structure and theorems.
 - The model does not construe the phrase “bound only” as displacing interpretation, adjudication or every other source of law; nor does it establish factual compliance. Legal status remains PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review. Lean verification is pending.
+
+
+## Section 45(1) formalisation increment — 19 December 2026
+
+- Confirmed the enacted wording in `en/04.md`, line 47. Section 45 has no subsection (5); the next provision after section 44(4) is section 45(1). The earlier suggested “section 44(5)” was an incorrect continuation label.
+- Added `Section45JointRulesCommitteeMandate` as a clause-specific model. It preserves the duty on both Houses to establish the joint rules committee, the committee's duty to make rules and orders, the joint-business subject-matter boundary, and the inclusive scope of paragraphs (a)–(d).
+- Added separate projection theorems for each of those four propositions.
+- Updated the section 45(1) chapter audit and remediation queue. The four subordinate paragraphs remain separately identified for further formalisation; their detailed procedural content is not asserted to be complete by the parent model.
+- The pre-existing `JointRulesAndCommittees` aggregate remains as a legacy section-level representation. This clause-specific model does not import unsupported assumptions about committee composition or infer legal effects beyond the enacted wording.
+- Legal status remains PARTIAL / HISTORICAL_SOURCE_ONLY pending subordinate-clause modelling, current-law reconciliation and independent legal review. Lean CI and deployment verification for this increment are pending.
