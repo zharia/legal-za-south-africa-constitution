@@ -964,7 +964,7 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 
 - Added direct proofs for the four-source acting-presidency succession list, constitutional triggers, the Acting President's authority and pre-assumption oath rule; Cabinet appointment limits; collective and individual accountability/reporting; the Deputy Minister outside-Assembly cap; executive continuity after an Assembly election; and the oath required before executive members begin their functions.
 - Corrected two proof-expression defects before validation: the succession theorem now preserves the model's actual absence/inability/vacancy ordering, and the Minister outside-Assembly proof now projects the numerical bound rather than the remaining conjunction.
-- Lean CI **2113** ([run 50542788615](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50542788615)) is pending for these Sections 90–95 proof anchors. Their clause audit and queue mappings will be updated after the build verifies.
+- Lean CI **2113** ([run 50542788615](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50542788615)) passed the Lean build and repository validators for Sections 90–95. All 27 corresponding Chapter 5 audit and remediation rows are now mapped to the new declarations and proofs. Follow-up CI **2117** ([run 50542878071](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50542878071)) is queued to validate the updated ledgers.
 
 ## Chapter 5 — Sections 83–89 presidential office, powers, election, tenure and removal — 19 December 2026
 
