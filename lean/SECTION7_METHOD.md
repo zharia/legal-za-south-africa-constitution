@@ -96,11 +96,12 @@ mandatory provisions:
 | s 26(2) | Housing | Reasonable legislative and other measures, within available resources, for progressive realisation. |
 | s 27(2) | Health, food, water and social security | Reasonable legislative and other measures, within available resources, for progressive realisation of each listed right. |
 | s 29(1)(b) | Further education | Reasonable measures to make further education progressively available and accessible. |
+| s 29(2) | Public-education language choice | The State must consider all reasonable educational alternatives, including single-medium institutions, taking account of equity, practicability and redress of past racial discrimination. |
 | s 32(2) | Access to information | National legislation must be enacted to give effect to the right. |
-| s 33(3) | Just administrative action | National legislation must be enacted to give effect to the rights. |
+| s 33(3) | Just administrative action | National legislation must give effect to the rights, provide for court/tribunal review, impose a State duty to give effect to the rights and promote efficient administration. |
 
 The Lean catalogue preserves the differing legal forms and qualifications,
-proves that its nine entries are distinct, and supplies a source-specific
+proves that its ten entries are distinct, and supplies a source-specific
 membership theorem for each provision. It is a bounded inventory of express
 implementation clauses, not a claim that these are the only positive
 obligations anywhere in Chapter 2. It does not prove that the required laws
