@@ -2659,9 +2659,10 @@ def NCOPMeetingsAndPresidingOfficers.valid
   m.chairpersonPresidesOverDeputyElections ∧
   m.electionsFollowSchedule3PartA
 
-/-- Sections 66–67: Cabinet members may attend and speak without voting;
-municipal representatives and traditional leaders may participate under
-the prescribed statutory or Council arrangements. -/
+/-- Legacy aggregate record for executive and local-government participation.
+The clause-specific Section 66 and Section 67 structures below provide the
+more precise source mapping; section 67's text does not mention traditional
+leaders. -/
 structure NCOPParticipationByNonMembers where
   CabinetMemberOrDeputyMinisterMayAttendAndSpeak : Prop
   mayBeRequiredToAttend : Prop
