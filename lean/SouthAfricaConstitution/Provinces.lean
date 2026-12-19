@@ -1411,6 +1411,14 @@ theorem section112_presiding_member_has_no_ordinary_deliberative_vote
     d.presidingMemberHasNoDeliberativeVoteExceptWhenTwoThirdsRequired :=
   h.2.2.2.2.2.2.1
 
+theorem section112_two_thirds_question_permits_deliberative_vote
+    (d : ProvincialLegislatureDecision)
+    (h : d.valid)
+    (hTwoThirds : d.questionRequiresTwoThirdsOfLegislature) :
+    d.presidingMemberMayCastDeliberativeVote := by
+  rcases h with ⟨_, _, _, _, _, _, _, hMayWhenTwoThirds, _, _⟩
+  exact hMayWhenTwoThirds hTwoThirds
+
 theorem section112_deliberative_vote_is_limited_to_two_thirds_question
     (d : ProvincialLegislatureDecision)
     (h : d.valid)
