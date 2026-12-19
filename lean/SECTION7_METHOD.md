@@ -243,12 +243,18 @@ does not infer that each of the four duties applies to every right.
 
 ## Binding authorities to integrate
 
-The authority inventory is recorded in `CASE_LAW_REGISTER.tsv` and
-validated by `scripts/check-case-law-register.py`. Its seventeen current entries
-are classified as thirteen `TARGETED_PROPOSITION_MODELLED`, one
-`INTERPRETIVE_LINEAGE_MODELLED` and three `INITIAL_REFERENCE_ONLY`. These are bounded proposition models, not
-complete integrations of the judgments, exhaustive later-treatment reviews
-or findings about present facts.
+The Constitutional Court authority inventory is recorded in `CASE_LAW_REGISTER.tsv`
+and validated by `scripts/check-case-law-register.py`. Its nineteen entries are
+classified as thirteen `TARGETED_PROPOSITION_MODELLED`, one
+`INTERPRETIVE_LINEAGE_MODELLED` and five `INITIAL_REFERENCE_ONLY`. These are
+bounded proposition models, not complete integrations of the judgments,
+exhaustive later-treatment reviews or findings about present facts.
+
+The separate `HEALTH_CONSENT_AUTHORITY_REGISTER.tsv` records eight primary
+statutory, regulatory, guideline and non-Constitutional-Court sources. It is
+validated by `scripts/check-health-consent-register.py`. Its mixed authority
+types are deliberately kept outside the Constitutional Court register and
+none is represented as a completed constitutional test.
 
 - `Sonke Gender Justice NPC v President of the Republic of South Africa and
   Others` [2020] ZACC 26, paras 40–41 (nature of the four section 7(2)
@@ -287,3 +293,85 @@ corresponding Bill of Rights section. All remain `UNASSESSED`: no factual
 compliance conclusion has been made. The CI validator enforces complete
 unique coverage, valid status values, constitutional source pointers and
 minimum evidentiary requirements for any row later marked reviewed.
+
+
+## Section 12(2)(b)–(c): clinical consent and human research
+
+The bounded source review distinguishes three legal settings that must not
+be conflated:
+
+1. **Ordinary health services:** National Health Act 61 of 2003 (NHA)
+   sections 6–8 govern user information, informed consent and participation
+   in decisions. Section 6 requires information about health status, available
+   diagnostic procedures and treatment options, their benefits, risks, costs
+   and consequences, and the right to refuse. Section 7 generally prohibits
+   provision without informed consent, subject to its enumerated exceptions,
+   and requires reasonable steps to obtain consent. Section 7(3)'s definition
+   of informed consent is framed for that statutory section and refers to a
+   specified health service and the information in section 6. Section 8
+   separately protects participation in personal health and treatment
+   decisions. Ordinary treatment is not, without more, an experiment.
+2. **A health service for experimental or research purposes:** NHA section 11
+   requires the establishment to inform the user of the experimental/research
+   character and requires prior written authorisation from the user, the
+   responsible treating provider, the head of the establishment and the
+   relevant research ethics committee (or authorised delegate). Section 11
+   is not interchangeable with section 71.
+3. **Research or experimentation on a living person:** NHA section 71 requires
+   the prescribed manner and the person's written consent after information
+   about the research objectives and possible positive or negative health
+   consequences. It supplies additional safeguards for therapeutic and
+   non-therapeutic research involving minors. Sections 72–73 establish the
+   NHREC and require access to a registered research ethics committee, with
+   protocol review and approval functions. Ethics approval is not a substitute
+   for the participant's own statutory consent.
+
+Sections 11 and 71 commenced on 1 March 2012. The 2014 Regulations relating to
+research with human participants (GN R.719, Government Gazette 38000) require
+registered-committee review of human-participant health-research proposals
+and compliance with committee decisions. The 2024 South African Ethics in
+Health Research Guidelines are issued under NHA section 72; the Department of
+Health describes them as setting minimum national norms and standards for
+human-participant health research. Their detailed provisions and any
+subsequent amendments still require clause-level review.
+
+The common-law informed-consent line is relevant but does not itself define
+section 12(2)(c). In *Castell v De Greef* 1994 (4) SA 408 (C), the Cape
+Provincial Division full bench adopted a patient-oriented material-risk
+disclosure approach. The materiality inquiry asks whether a reasonable person
+in the patient's position would likely attach significance to the risk, or
+whether the practitioner knew or ought reasonably to have known that this
+particular patient would likely do so. *Castell* predates the 1996 Constitution
+and the NHA, and concerned consent to treatment, not experimentation.
+
+In *Broude v McIntosh and Another* [1998] ZASCA 28; 1998 (3) SA 60 (SCA),
+the Supreme Court of Appeal questioned the conceptual soundness of pleading
+medical intervention as assault merely because a material risk was not
+disclosed, but expressly declined to decide the point because it had not been
+argued and was unnecessary to the result. It also expressly found it
+unnecessary to decide whether *Castell* was correctly decided. *Broude* must
+therefore not be described as approving or overruling *Castell*.
+
+In *Oliver N.O. v MEC for Health: Western Cape Provincial Department of Health
+and Another* [2022] ZAWCHC 208, para 30, the High Court reproduced section
+12(2) but held that the pleaded medical-negligence facts did not allege
+threatened bodily integrity or subjection to medical/scientific experiments
+without consent. It is a negative boundary example, not a merits
+interpretation of section 12(2)(c).
+
+The review did not identify a Constitutional Court merits judgment defining
+the elements of section 12(2)(c), nor a higher-court decision applying it to
+an actual non-consensual experiment. This is a bounded search result, not
+proof that no such authority exists. The statutory scheme supplies important
+positive-law requirements, but the constitutional meaning of "medical or
+scientific experiments", the relationship between sections 11 and 71, and the
+scope of informed consent under subsection (c) remain open doctrinal tasks.
+No section 7(2) duty cell is assigned on this source review alone.
+
+**Temporal caution:** the official government page for the National Health
+Insurance Act 20 of 2023 states that the Act is "to be proclaimed". Although
+the National Health Act page lists it as an amendment, no commencement of
+that amending Act was identified in this bounded review. The NHA text used
+here is the official 2004 Gazette text, cross-checked against the government's
+commencement information; a full current consolidated-text and amendment
+audit remains open.
