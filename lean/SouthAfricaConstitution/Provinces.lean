@@ -998,7 +998,7 @@ theorem section106_paid_state_service_requires_an_express_exception
     m.premierOrExecutiveCouncilMember ∨
       (m.compatibleOfficeFunctions ∧
        m.compatibleOfficeDeclaredByNationalLegislation) := by
-  exact (h.2.1 hPaid).elim id (Or.inr)
+  exact (h.2.1 hPaid).elim Or.inl Or.inr
 
 theorem section106_incompatible_legislative_memberships_are_excluded
     (m : ProvincialLegislatureMembership) (h : m.eligible) :
