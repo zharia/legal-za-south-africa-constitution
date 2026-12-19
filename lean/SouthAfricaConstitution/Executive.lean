@@ -645,4 +645,80 @@ theorem section89_removal_requires_two_thirds
     (r : PresidentialRemoval) (h : r.valid) :
     r.votesFor * 3 ≥ r.totalAssemblyMembers * 2 := h
 
+
+/-! ## Direct proof anchors: acting President and Cabinet (Sections 90–95) -/
+
+/-- Section 90(1): the succession order contains four distinct constitutional
+sources, with the Speaker last and provisional. -/
+theorem section90_succession_order_has_four_sources :
+    actingPresidentOrder.length = 4 := by rfl
+
+theorem section90_acting_president_requires_constitutional_trigger
+    (s : ActingPresidentSuccession) (h : s.valid) :
+    s.presidentialOfficeVacant ∨ s.presidentAbsentFromRepublic ∨
+      s.presidentOtherwiseUnable := by
+  rcases h.1 with hVacant | hAbsent | hUnable
+  · exact Or.inl hVacant
+  · exact Or.inr (Or.inl hAbsent)
+  · exact Or.inr (Or.inr hUnable)
+
+/-- Section 90(2)–(4): an Acting President exercises the office's powers,
+must take the oath before assuming them unless already sworn in during the
+same inter-election period, and does not repeat that oath. -/
+theorem section90_acting_authority_includes_presidential_powers
+    (a : ActingPresidentAuthority) (h : a.valid) :
+    a.hasPresidentialResponsibilitiesPowersAndFunctions :=
+  h.1
+
+theorem section90_acting_authority_requires_prior_oath_or_same_period_oath
+    (a : ActingPresidentAuthority) (h : a.valid)
+    (hAssumes : a.assumesFunctions) :
+    a.schedule2Oath.takenBeforeAssumption ∨
+      a.previouslySwornInSameInterElectionPeriod := h.2.2.2.1 hAssumes
+
+/-- Section 91: the Deputy President must be selected from the Assembly,
+and no more than two Ministers may be selected from outside it. -/
+theorem section91_deputy_president_selected_from_assembly
+    (c : CabinetComposition) (h : c.valid) :
+    c.deputyPresidentSelectedFromAssembly := h.2.2.2.1
+
+theorem section91_at_most_two_ministers_from_outside_assembly
+    (c : CabinetComposition) (h : c.valid) :
+    c.ministersFromOutsideAssembly ≤ 2 := h.2.2.2.2
+
+/-- Section 92: Cabinet members are individually and collectively
+accountable to Parliament and owe constitutional/reporting duties. -/
+theorem section92_collective_and_individual_accountability
+    (a : CabinetAccountability) (h : a.compliant) :
+    a.collectivelyAccountableToParliament ∧
+      a.individuallyAccountableToParliament := ⟨h.1, h.2.1⟩
+
+theorem section92_constitutional_conduct_and_regular_reporting
+    (a : CabinetAccountability) (h : a.compliant) :
+    a.actsInAccordanceWithConstitution ∧
+      a.fullAndRegularReportsToParliament := ⟨h.2.2.2.1, h.2.2.2.2⟩
+
+/-- Section 93: no more than two Deputy Ministers may be appointed from
+outside the Assembly. -/
+theorem section93_at_most_two_deputy_ministers_from_outside
+    (d : DeputyMinisterAppointments) (h : d.valid) :
+    d.appointedFromOutsideAssembly ≤ 2 := h.1
+
+/-- Section 94: following an Assembly election, the outgoing executive
+remains competent until the newly elected President assumes office. -/
+theorem section94_executive_continues_until_new_president_assumes
+    (c : ExecutiveContinuityAfterElection) (h : c.valid)
+    (hElection : c.nationalAssemblyElectionHeld)
+    (hNotAssumed : ¬ c.newlyElectedPresidentHasAssumedOffice) :
+    c.cabinetRemainsCompetent ∧ c.deputyPresidentRemainsCompetent ∧
+      c.ministersRemainCompetent ∧ c.deputyMinistersRemainCompetent :=
+  h hElection hNotAssumed
+
+/-- Section 95: the prescribed oath/affirmation is a precondition to
+beginning the functions of the listed executive offices. -/
+theorem section95_oath_required_before_executive_functions
+    (o : ExecutiveMemberOath) (h : o.valid)
+    (hBegins : o.beginsFunctions) :
+    o.prescribedOathTaken := h.2 hBegins
+
 end SouthAfricaConstitution.Executive
