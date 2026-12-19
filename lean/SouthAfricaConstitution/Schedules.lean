@@ -706,35 +706,56 @@ structure ConstitutionalOfficeElection where
   votesForWinner : Nat
   votesCast : Nat
   winnerReceivesMajority : Prop
+  lowestCandidateHasFewestVotes : Prop
   lowestCandidateEliminatedIfNoMajority : Prop
   tieForLowestExists : Prop
   tieForLowestResolvedBySeparateVote : Prop
+  separateVoteRepeatedUntilEliminationDetermined : Prop
   finalTieBetweenTwoCandidates : Prop
+  furtherMeetingHeld : Prop
   finalTieFurtherMeetingWithinDays : Nat
   furtherMeetingTimeDeterminedByPresidingOfficer : Prop
   furtherMeetingUsesProcedureAsFirstMeeting : Prop
 
 def ConstitutionalOfficeElection.valid
     (e : ConstitutionalOfficeElection) : Prop :=
-  e.candidateCount ≥ 1 ∧
-  (e.candidateCount ≤ 1 ∨
-    (e.secretBallotWhenMultipleCandidates ∧
-     e.oneVotePerMemberOrRepresentedProvince)) ∧
-  (e.candidateCount ≤ 1 ∨
-    (e.winnerReceivesMajority →
-      e.votesForWinner * 2 > e.votesCast) ∧
-    (¬ e.winnerReceivesMajority →
-      e.lowestCandidateEliminatedIfNoMajority)) ∧
-  (e.tieForLowestExists → e.tieForLowestResolvedBySeparateVote) ∧
+  e.candidateCount > 1 ∧
+  e.secretBallotWhenMultipleCandidates ∧
+  e.oneVotePerMemberOrRepresentedProvince ∧
+  e.votesForWinner ≤ e.votesCast ∧
+  (e.winnerReceivesMajority ↔ e.votesForWinner * 2 > e.votesCast) ∧
+  (¬ e.winnerReceivesMajority →
+    e.lowestCandidateHasFewestVotes ∧
+    e.lowestCandidateEliminatedIfNoMajority) ∧
+  (e.tieForLowestExists →
+    e.tieForLowestResolvedBySeparateVote ∧
+    e.separateVoteRepeatedUntilEliminationDetermined) ∧
   (e.finalTieBetweenTwoCandidates →
-    1 ≤ e.finalTieFurtherMeetingWithinDays ∧
+    e.furtherMeetingHeld ∧
     e.finalTieFurtherMeetingWithinDays ≤ 7 ∧
     e.furtherMeetingTimeDeterminedByPresidingOfficer ∧
     e.furtherMeetingUsesProcedureAsFirstMeeting) ∧
   (¬ e.finalTieBetweenTwoCandidates →
+    ¬ e.furtherMeetingHeld ∧
     e.finalTieFurtherMeetingWithinDays = 0 ∧
     ¬ e.furtherMeetingTimeDeterminedByPresidingOfficer ∧
     ¬ e.furtherMeetingUsesProcedureAsFirstMeeting)
+
+theorem schedule3_no_majority_requires_lowest_candidate_elimination
+    (e : ConstitutionalOfficeElection) (h : e.valid)
+    (hNoMajority : ¬ e.winnerReceivesMajority) :
+    e.lowestCandidateHasFewestVotes ∧
+    e.lowestCandidateEliminatedIfNoMajority :=
+  h.2.2.2.2.2.1 hNoMajority
+
+theorem schedule3_final_two_candidate_tie_requires_meeting_within_seven_days
+    (e : ConstitutionalOfficeElection) (h : e.valid)
+    (hFinalTie : e.finalTieBetweenTwoCandidates) :
+    e.furtherMeetingHeld ∧
+    e.finalTieFurtherMeetingWithinDays ≤ 7 ∧
+    e.furtherMeetingTimeDeterminedByPresidingOfficer ∧
+    e.furtherMeetingUsesProcedureAsFirstMeeting :=
+  h.2.2.2.2.2.2.2 hFinalTie
 
 def ncopPartyDelegateEntitlement
     (partySeats : Nat) (totalProvincialSeats : Nat) : Nat :=
