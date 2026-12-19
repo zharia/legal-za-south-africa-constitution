@@ -416,6 +416,42 @@ def AssemblyPresidingVote.valid (v : AssemblyPresidingVote) : Prop :=
     v.presidingMember ∧ v.questionRequiresSpecifiedConstitutionalThreshold)
 
 
+/-- Section 42(5): preserve the permissive "may", the extraordinary
+character of the sitting, its availability "at any time", and its stated
+purpose as separate elements. -/
+inductive PresidentialSummoningModality where
+  | may
+  deriving DecidableEq, Repr
+
+structure PresidentialExtraordinarySummoning where
+  modality : PresidentialSummoningModality
+  parliamentIsSummonedToExtraordinarySitting : Prop
+  summonMayOccurAtAnyTime : Prop
+  specialBusinessIsTheStatedPurpose : Prop
+
+def PresidentialExtraordinarySummoning.valid
+    (s : PresidentialExtraordinarySummoning) : Prop :=
+  s.modality = .may ∧
+  s.parliamentIsSummonedToExtraordinarySitting ∧
+  s.summonMayOccurAtAnyTime ∧
+  s.specialBusinessIsTheStatedPurpose
+
+theorem section42_5_preserves_permissive_may
+    (s : PresidentialExtraordinarySummoning) (h : s.valid) :
+    s.modality = .may := h.1
+
+theorem section42_5_summons_extraordinary_sitting
+    (s : PresidentialExtraordinarySummoning) (h : s.valid) :
+    s.parliamentIsSummonedToExtraordinarySitting := h.2.1
+
+theorem section42_5_summoning_available_at_any_time
+    (s : PresidentialExtraordinarySummoning) (h : s.valid) :
+    s.summonMayOccurAtAnyTime := h.2.2.1
+
+theorem section42_5_special_business_purpose
+    (s : PresidentialExtraordinarySummoning) (h : s.valid) :
+    s.specialBusinessIsTheStatedPurpose := h.2.2.2
+
 /-- Section 42(5)–(6): the President may summon an extraordinary sitting;
 the seat may be changed only by an Act passed under section 76(1) and (5). -/
 structure ParliamentSeatAndExtraordinarySitting where
