@@ -1,13 +1,15 @@
 # Lean formalisation of the Constitution of the Republic of South Africa, 1996
 
-This project develops a machine-checked formal model of the English-language
-constitutional corpus in the parent directory `en/`. The historical source
-snapshot is reconciled incrementally against authoritative current law; that
-reconciliation is incomplete and is tracked explicitly.
+This project develops a machine-checked formalisation of the Constitution's
+textual structure and express content from the English-language corpus in the
+parent directory `en/`. The constitutional text is canonical. Current-law
+reconciliation is tracked separately and remains incomplete. Judicial
+interpretation is supplementary, bounded and never silently substituted for
+the text; unsettled questions remain unresolved rather than being inferred.
 
 ## Design principles
 
-1. **Text before interpretation.** Formal claims point to a constitutional provision.
+1. **Text before interpretation.** Formal claims point to a constitutional provision. The primary deliverable is a complete source-to-model representation of the Constitution's enacted text, not a novel interpretation of it.
 2. **No silent jurisprudence.** Interpretive choices are explicit and auditable.
 3. **Separate syntax from semantics.** A label such as "must" is not itself a complete legal rule.
 4. **No invented entailments.** Theorems follow only from definitions and stated premises.
@@ -70,11 +72,11 @@ and factor accounting, and section 37 emergency declaration, extension,
 derogation, non-derogable extents and detention safeguards. Sections 38 and
 39 standing, remedies and interpretation are also represented.
 
-This remains a partial formal model, not a complete formalisation of every
-right's content, scope or judicial interpretation. Many open-textured legal
-standards remain explicit propositions requiring evidence and authoritative
-interpretation. Section 36's listed factors are considerations to be
-accounted for, not five independent merits hurdles.
+This remains a partial formalisation. Open-textured wording is preserved as
+textual input; this project does not invent a complete judicial test where
+the canonical sources do not establish one. Section 36's listed factors are
+represented according to the constitutional text and must not be silently
+converted into additional independent hurdles.
 
 ## Progress and source integrity
 
@@ -121,6 +123,6 @@ The supplied `en/06.md` omits the section 146 heading; the corresponding model i
 heading as section 26. That source error is recorded in `SOURCE_BASELINE.md`;
 the source is not silently rewritten.
 
-See `FORMALIZATION_STATUS.md` for outstanding work. This is an analytical
-formalisation, not legal advice, and does not supersede the Constitution,
-legislation or binding judicial interpretation.
+See `FORMALIZATION_STATUS.md` for outstanding work. This is a textual and structural formalisation, not an independent source of
+law or legal advice. It does not supersede the Constitution, legislation or
+binding judicial interpretation.
