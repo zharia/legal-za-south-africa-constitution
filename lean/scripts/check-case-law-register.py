@@ -23,8 +23,8 @@ def main() -> None:
             raise SystemExit("Invalid case-law register header")
         rows = list(reader)
 
-    if len(rows) != 18:
-        raise SystemExit(f"Expected eighteen authority records, found {len(rows)}")
+    if len(rows) != 19:
+        raise SystemExit(f"Expected nineteen authority records, found {len(rows)}")
     citations = set()
     for line, row in enumerate(rows, start=2):
         if any(not row[field].strip() for field in EXPECTED):
@@ -117,7 +117,12 @@ def main() -> None:
         raise SystemExit("AB v Minister of Social Development must preserve separate majority/minority section 12(2) pinpoints")
     if "not binding ratio" not in ab["limitations"] or "no section 7(2) duty cell assigned" not in ab["model_link"]:
         raise SystemExit("AB v Minister of Social Development must not elevate minority reasoning or imply a section 7(2) duty holding")
-    if (targeted, lineage, initial) != (13, 1, 4):
+    h_fetal = by_citation.get("[2014] ZACC 34")
+    if h_fetal is None or h_fetal["integration_status"] != "INITIAL_REFERENCE_ONLY" or "12(2)(a)" not in h_fetal["constitutional_provisions"] or "12(2)(b)" not in h_fetal["constitutional_provisions"] or "59" not in h_fetal["pinpoint_paragraphs"] or "80" not in h_fetal["pinpoint_paragraphs"]:
+        raise SystemExit("H v Fetal Assessment Centre must remain a bounded section 12(2)(a)-(b) contextual authority pointer")
+    if "no section 7(2) duty cell assigned" not in h_fetal["model_link"] or "not a holding" not in h_fetal["limitations"]:
+        raise SystemExit("H v Fetal Assessment Centre must not be represented as a section 7(2) duty or direct section 12 infringement holding")
+    if (targeted, lineage, initial) != (13, 1, 5):
         raise SystemExit(f"Unexpected bounded case-law integration counts: {(targeted, lineage, initial)}")
     print(f"Validated {len(rows)} Constitutional Court authority records: {targeted} targeted propositions modelled, {lineage} interpretive-lineage model, {initial} initial references; none is represented as fully integrated.")
 
