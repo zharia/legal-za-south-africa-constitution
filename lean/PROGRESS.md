@@ -1,3 +1,13 @@
+## Latest increment — Chapter 7, Sections 154–157 proof coverage (20 December 2026)
+
+- Section 154 now has direct theorem anchors for intergovernmental capacity support and the prior-publication/representation requirements for affected draft legislation.
+- Section 155 now has proof anchors for the national municipality-establishment framework, the equitable and sustainable service-delivery constraint on category B/C power division, and provincial establishment, monitoring and capacity-support duties.
+- Section 156 now exposes the selected competence basis and the conditional agreement/conditions requirement for assignment of Schedule 4 Part A or Schedule 5 Part A administration.
+- Section 157 now has proof anchors for the proportional electoral framework, independent ward delimitation where ward representation is used, and the national-law/fair-representation conditions for appointed Council members.
+- Updated the Chapter 7 clause audit and matching remediation-queue declaration mappings for all 40 clause records in Sections 154–157. Records remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN; the new theorem anchors do not establish factual compliance or current-law currency.
+- No ontology change was required: the existing institution, competence, duty, procedure and formal-model concepts remain sufficient for this increment.
+- Lean CI validation is pending; no build pass is claimed until the workflow completes.
+
 ## Latest increment — Chapter 7, Sections 151–153 direct proof anchors (20 December 2026)
 
 - Added direct theorem anchors for Section 151's whole-Republic municipal establishment, authority vested in Municipal Councils, self-government subject to higher law, and protection against higher-sphere compromise or impediment.
