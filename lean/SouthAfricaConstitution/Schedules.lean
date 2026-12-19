@@ -912,6 +912,128 @@ def schedule6Items : List Schedule6Item :=
 theorem schedule6_has_twentyEight_items :
     schedule6Items.length = 28 := by rfl
 
+/-- Item 4: the National Assembly's membership, term and rules continued
+under the new Constitution for the specified transitional period. -/
+structure TransitionalNationalAssembly where
+  existingMembersAndOfficeBearersBecomeNewAssemblyMembers : Prop
+  deemedElectedUnderNewConstitution : Prop
+  termExpiryDate : Nat
+  membershipCountDuringTransitionalTerm : Nat
+  subjectToSection49_4 : Prop
+  existingAssemblyRulesContinueSubjectToAmendmentOrRepeal : Prop
+
+def TransitionalNationalAssembly.valid
+    (a : TransitionalNationalAssembly) : Prop :=
+  a.existingMembersAndOfficeBearersBecomeNewAssemblyMembers ∧
+  a.deemedElectedUnderNewConstitution ∧
+  a.termExpiryDate = 19990430 ∧
+  a.membershipCountDuringTransitionalTerm = 400 ∧
+  a.subjectToSection49_4 ∧
+  a.existingAssemblyRulesContinueSubjectToAmendmentOrRepeal
+
+/-- Item 5: unfinished Assembly business continued in the Assembly under
+the new Constitution; unfinished Senate business transferred to the NCOP. -/
+structure TransitionalParliamentaryBusiness where
+  unfinishedNationalAssemblyBusinessContinuesUnderNewConstitution : Prop
+  unfinishedSenateBusinessReferredToNCOP : Prop
+  ncopProceedsWithReferredBusinessUnderNewConstitution : Prop
+
+def TransitionalParliamentaryBusiness.valid
+    (b : TransitionalParliamentaryBusiness) : Prop :=
+  b.unfinishedNationalAssemblyBusinessContinuesUnderNewConstitution ∧
+  b.unfinishedSenateBusinessReferredToNCOP ∧
+  b.ncopProceedsWithReferredBusinessUnderNewConstitution
+
+/-- Item 6: the first National Assembly election used the former Schedule 2
+as amended by Annexure A, subject to the specified transitional suspensions
+and dissolution exception. -/
+structure TransitionalNationalAssemblyElection where
+  electionHeldBefore30April1999 : Prop
+  assemblyDissolvedUnderSection50_2AfterNoConfidenceUnderSection102_2 : Prop
+  section50_1SuspendedUntil30April1999 : Prop
+  firstElectionUsesPreviousSchedule2AsAmendedByAnnexureA : Prop
+  formerSchedule2AppliesToLossOfMembershipOutsideSection47_3 : Prop
+  formerSchedule2AppliesToVacanciesAndPartyListsUntilSecondElection : Prop
+  section47_4SuspendedUntilSecondElection : Prop
+
+def TransitionalNationalAssemblyElection.valid
+    (e : TransitionalNationalAssemblyElection) : Prop :=
+  (e.electionHeldBefore30April1999 →
+    e.assemblyDissolvedUnderSection50_2AfterNoConfidenceUnderSection102_2) ∧
+  e.section50_1SuspendedUntil30April1999 ∧
+  e.firstElectionUsesPreviousSchedule2AsAmendedByAnnexureA ∧
+  e.formerSchedule2AppliesToLossOfMembershipOutsideSection47_3 ∧
+  e.formerSchedule2AppliesToVacanciesAndPartyListsUntilSecondElection ∧
+  e.section47_4SuspendedUntilSecondElection
+
+/-- Item 7's initial NCOP provincial delegation table is preserved as a
+source-level catalogue. Party labels and delegate numbers are not inferred
+from later election results. -/
+structure Schedule6InitialNCOPDelegation where
+  province : String
+  permanentDelegatesByParty : String
+  specialDelegatesByParty : String
+  deriving Repr
+
+def schedule6InitialNCOPDelegations : List Schedule6InitialNCOPDelegation :=
+  [ ⟨"Eastern Cape", "ANC 5, NP 1", "ANC 4"⟩
+  , ⟨"Free State", "ANC 4, FF 1, NP 1", "ANC 4"⟩
+  , ⟨"Gauteng", "ANC 3, DP 1, FF 1, NP 1", "ANC 3, NP 1"⟩
+  , ⟨"KwaZulu-Natal", "ANC 1, DP 1, IFP 3, NP 1", "ANC 2, IFP 2"⟩
+  , ⟨"Mpumalanga", "ANC 4, FF 1, NP 1", "ANC 4"⟩
+  , ⟨"Northern Cape", "ANC 3, FF 1, NP 2", "ANC 2, NP 2"⟩
+  , ⟨"Northern Province", "ANC 6", "ANC 4"⟩
+  , ⟨"North West", "ANC 4, FF 1, NP 1", "ANC 4"⟩
+  , ⟨"Western Cape", "ANC 2, DP 1, NP 3", "ANC 1, NP 3"⟩ ]
+
+theorem schedule6_initial_ncop_delegations_cover_nine_provinces :
+    schedule6InitialNCOPDelegations.length = 9 := by rfl
+
+/-- Item 7's temporary rules govern representation, nomination and
+appointment of permanent delegates, the first appointment only, and the
+continued application of Senate rules to NCOP business. -/
+structure TransitionalNCOPDelegation where
+  appliesUntilFirstPostElectionProvincialLegislatureSitting : Prop
+  partyRepresentationMatchesFormerSenatorProportions : Prop
+  permanentAndSpecialDelegationsMatchScheduleTable : Prop
+  permanentDelegatesNominatedFromAvailableFormerSenators : Prop
+  otherPermanentNomineesUsedOnlyIfFormerSenatorsInsufficient : Prop
+  provincialLegislatureAppointsAccordingToPartyNominations : Prop
+  formerSenatorNominationRulesApplyOnlyToFirstAppointment : Prop
+  section62_1DoesNotApplyToFormerSenatorAppointment : Prop
+  formerSenateRulesApplyToNCOPBusinessWhereApplicable : Prop
+
+def TransitionalNCOPDelegation.valid
+    (d : TransitionalNCOPDelegation) : Prop :=
+  d.appliesUntilFirstPostElectionProvincialLegislatureSitting ∧
+  d.partyRepresentationMatchesFormerSenatorProportions ∧
+  d.permanentAndSpecialDelegationsMatchScheduleTable ∧
+  d.permanentDelegatesNominatedFromAvailableFormerSenators ∧
+  d.otherPermanentNomineesUsedOnlyIfFormerSenatorsInsufficient ∧
+  d.provincialLegislatureAppointsAccordingToPartyNominations ∧
+  d.formerSenatorNominationRulesApplyOnlyToFirstAppointment ∧
+  d.section62_1DoesNotApplyToFormerSenatorAppointment ∧
+  d.formerSenateRulesApplyToNCOPBusinessWhereApplicable
+
+/-- Item 8: former senators not appointed as permanent NCOP delegates could
+join their nominating province's legislature; refusal constituted resignation,
+and appointment alone could not reduce their remuneration. -/
+structure TransitionalFormerSenator where
+  notAppointedAsPermanentNCOPDelegate : Prop
+  entitledToFullVotingMembershipInNominatingProvince : Prop
+  electsNotToJoinProvincialLegislature : Prop
+  deemedResignedDayBeforeNewConstitution : Prop
+  salaryAllowancesAndBenefitsNotReducedSolelyByAppointment : Prop
+
+def TransitionalFormerSenator.valid
+    (s : TransitionalFormerSenator) : Prop :=
+  (s.notAppointedAsPermanentNCOPDelegate →
+    s.entitledToFullVotingMembershipInNominatingProvince) ∧
+  (s.electsNotToJoinProvincialLegislature →
+    s.deemedResignedDayBeforeNewConstitution) ∧
+  s.salaryAllowancesAndBenefitsNotReducedSolelyByAppointment
+
+
 /-- Annexures A–D form part of the supplied Schedule 6 transitional corpus. -/
 inductive Schedule6Annexure where
   | annexureA
