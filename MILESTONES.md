@@ -71,6 +71,8 @@ The golden path is completion of the formalisation. Rechecking is systematic and
 ### M3 — Complete clause-level semantic formalisation
 **Status: IN PROGRESS — principal delivery milestone**
 
+- [x] Model all six textual items of Schedule 1 (National Flag) with clause-specific Lean structures/theorems and a source-line audit; retain PARTIAL schedule status pending illustration validation and current-law reconciliation.
+
 - [ ] Complete semantic modelling for Chapters 1–14, including all numbered clauses and unnumbered operative text, mapping reusable actors, institutions, norms, rights, duties, powers, competences, procedures and remedies to the core ontology.
 - [ ] Ensure each clause represents actors, powers/duties/rights, conditions, thresholds, exceptions, qualifications, dependencies and temporal operation where applicable, using the canonical ontology vocabulary.
 - [ ] Complete schedules, annexures, transitional provisions and incorporated/historic rules that remain legally relevant.
