@@ -11,7 +11,7 @@ those conditions.
 
 namespace SouthAfricaConstitution.Rights.Detailed
 
-/-- Section 12(1): the five expressly enumerated freedom-and-security
+/-- Ontology: `ZA-CONST:Right` and `ZA-CONST:ProtectedInterest`. Section 12(1): the five expressly enumerated freedom-and-security
 protections. The list describes alternative protected interests, not five
 conditions that a claimant must experience together. -/
 inductive FreedomSecurityProtection where
@@ -46,7 +46,7 @@ def section12IntegrityGuarantees : List BodilyIntegrityGuarantee :=
 theorem section12_has_three_integrity_guarantees :
     section12IntegrityGuarantees.length = 3 := by rfl
 
-/-- Section 13 keeps slavery, servitude and forced labour distinct. -/
+/-- Ontology: `ZA-CONST:Prohibition` and `ZA-CONST:LegalNorm`. Section 13 keeps slavery, servitude and forced labour distinct. -/
 inductive Section13Prohibition where
   | slavery
   | servitude
@@ -56,7 +56,7 @@ inductive Section13Prohibition where
 def section13Prohibitions : List Section13Prohibition :=
   [ .slavery, .servitude, .forcedLabour ]
 
-structure Section13ProhibitionClaim where
+/-- Ontology: `ZA-CONST:Assessment` and `ZA-CONST:Evidence`. -/\nstructure Section13ProhibitionClaim where
   prohibition : Section13Prohibition
   personIsSubjectedToProhibitedCondition : Prop
 
