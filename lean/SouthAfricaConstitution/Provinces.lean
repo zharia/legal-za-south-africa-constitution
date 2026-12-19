@@ -1162,8 +1162,10 @@ structure ProvincialConstitutionProcedure where
   mayVaryProvincialStructuresAndProcedures : Prop
   mayProvideForTraditionalMonarch : Prop
   section1ValuesAndChapter3Respected : Prop
-  remainsWithinProvincialCompetence : Prop
-  constitutionalCourtCertifiesComplianceWithSections142And143 : Prop
+  withinSchedules4And5Competence : Prop
+  withinOtherConstitutionalPowers : Prop
+  courtCertifiesPassedInAccordanceWithSection142 : Prop
+  courtCertifiesWholeTextCompliesWithSection143 : Prop
   premierAssentsAndSigns : Prop
   publishedInNationalGovernmentGazette : Prop
   commencementOnPublicationOrLaterConstitutionalDate : Prop
@@ -1178,8 +1180,10 @@ def ProvincialConstitutionProcedure.valid
   ((p.mayVaryProvincialStructuresAndProcedures ∨
     p.mayProvideForTraditionalMonarch) →
     p.section1ValuesAndChapter3Respected ∧
-    p.remainsWithinProvincialCompetence) ∧
-  p.constitutionalCourtCertifiesComplianceWithSections142And143 ∧
+    p.withinSchedules4And5Competence ∧
+    p.withinOtherConstitutionalPowers) ∧
+  p.courtCertifiesPassedInAccordanceWithSection142 ∧
+  p.courtCertifiesWholeTextCompliesWithSection143 ∧
   p.premierAssentsAndSigns ∧ p.publishedInNationalGovernmentGazette ∧
   p.commencementOnPublicationOrLaterConstitutionalDate ∧
   p.signedTextConclusiveEvidence ∧
@@ -1205,8 +1209,9 @@ theorem section143_permitted_alternative_content_must_respect_values_and_compete
     (hIncluded : p.mayVaryProvincialStructuresAndProcedures ∨
       p.mayProvideForTraditionalMonarch) :
     p.section1ValuesAndChapter3Respected ∧
-      p.remainsWithinProvincialCompetence := by
-  rcases h with ⟨_, _, _, hContent, _, _, _, _, _, _⟩
+      p.withinSchedules4And5Competence ∧
+      p.withinOtherConstitutionalPowers := by
+  rcases h with ⟨_, _, _, hContent, _, _, _, _, _, _, _⟩
   exact hContent hIncluded
 
 theorem section144_speaker_must_submit_text_for_certification
@@ -1215,11 +1220,17 @@ theorem section144_speaker_must_submit_text_for_certification
   rcases h with ⟨_, hSubmitted, _, _, _, _, _, _, _, _⟩
   exact hSubmitted
 
-theorem section144_constitutional_court_certification_is_required
+theorem section144_certification_requires_section142_procedure
     (p : ProvincialConstitutionProcedure) (h : p.valid) :
-    p.constitutionalCourtCertifiesComplianceWithSections142And143 := by
-  rcases h with ⟨_, _, _, _, hCertified, _, _, _, _, _⟩
-  exact hCertified
+    p.courtCertifiesPassedInAccordanceWithSection142 := by
+  rcases h with ⟨_, _, _, _, _, _, hCertified142, _, _, _, _⟩
+  exact hCertified142
+
+theorem section144_certification_requires_section143_compliance
+    (p : ProvincialConstitutionProcedure) (h : p.valid) :
+    p.courtCertifiesWholeTextCompliesWithSection143 := by
+  rcases h with ⟨_, _, _, _, _, _, _, hCertified143, _, _, _⟩
+  exact hCertified143
 
 theorem section145_certified_text_requires_premier_assent_and_signature
     (p : ProvincialConstitutionProcedure) (h : p.valid) :
