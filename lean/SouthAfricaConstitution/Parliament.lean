@@ -86,11 +86,47 @@ theorem section42_3_scrutinises_and_oversees_executive
     m.scrutinisesAndOverseesExecutive := h.2.2.2.2.2
 
 /-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:Power` and `ZA-CONST:Competence`. -/
+/-- Section 42(4) uses "mainly" to qualify the two listed means. Keep
+that textual qualifier explicit rather than treating the list as exhaustive. -/
+inductive NCOPMandateMeansQualifier where
+  | mainly
+  deriving DecidableEq, Repr
+
 structure NCOPMandate where
   representsProvinces : Prop
   provincialInterestsTakenIntoAccountNationally : Prop
   participatesInNationalLegislativeProcess : Prop
   providesForumOnProvincialIssues : Prop
+  listedMeansQualifier : NCOPMandateMeansQualifier
+
+/-- The four express propositions and the non-exhaustive "mainly" qualifier
+from section 42(4), kept as distinct components. -/
+def NCOPMandate.valid (m : NCOPMandate) : Prop :=
+  m.representsProvinces ∧
+  m.provincialInterestsTakenIntoAccountNationally ∧
+  m.participatesInNationalLegislativeProcess ∧
+  m.providesForumOnProvincialIssues ∧
+  m.listedMeansQualifier = .mainly
+
+theorem section42_4_represents_provinces
+    (m : NCOPMandate) (h : m.valid) :
+    m.representsProvinces := h.1
+
+theorem section42_4_provincial_interests_taken_into_account_nationally
+    (m : NCOPMandate) (h : m.valid) :
+    m.provincialInterestsTakenIntoAccountNationally := h.2.1
+
+theorem section42_4_participates_in_national_legislative_process
+    (m : NCOPMandate) (h : m.valid) :
+    m.participatesInNationalLegislativeProcess := h.2.2.1
+
+theorem section42_4_provides_forum_on_provincial_issues
+    (m : NCOPMandate) (h : m.valid) :
+    m.providesForumOnProvincialIssues := h.2.2.2.1
+
+theorem section42_4_listed_means_are_qualified_mainly
+    (m : NCOPMandate) (h : m.valid) :
+    m.listedMeansQualifier = .mainly := h.2.2.2.2
 
 /-- Ontology: `ZA-CONST:Competence` and `ZA-CONST:Institution`. Section 43: legislative authority is distributed across three spheres. -/
 inductive LegislativeSphere where
