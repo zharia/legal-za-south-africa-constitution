@@ -83,6 +83,41 @@ def main() -> None:
     mapping_ids = [row["record_id"] for row in mappings]
     if len(mapping_ids) != len(set(mapping_ids)):
         fail("duplicate mapping record identifiers")
+    mapped_paths = {row["artifact_path"] for row in mappings}
+    required_paths = {"lean/SouthAfricaConstitution.lean"}
+    required_paths.update(
+        str(path.relative_to(ROOT))
+        for path in (ROOT / "lean" / "SouthAfricaConstitution").rglob("*.lean")
+    )
+    required_paths.update(
+        str(path.relative_to(ROOT))
+        for path in (ROOT / "lean").glob("CHAPTER*_CLAUSE_AUDIT.tsv")
+    )
+    required_paths.update({
+        "lean/CHAPTER14_REVIEW_LOG.tsv",
+        "lean/SOURCE_MANIFEST.tsv",
+        "lean/PROVISION_COVERAGE.tsv",
+        "lean/CLAUSE_COVERAGE.tsv",
+        "lean/UNNUMBERED_TEXT_REGISTER.tsv",
+        "lean/AMENDMENT_REGISTER.md",
+        "lean/AMENDMENT_COMMENCEMENT_AUDIT.md",
+        "lean/CASE_LAW_REGISTER.tsv",
+        "lean/INTERPRETATION_REGISTER.md",
+        "lean/SECTION7_DUTY_MATRIX.tsv",
+        "lean/SECTION7_DUTY_FRAMEWORK.tsv",
+        "lean/THEOREM_DEPENDENCIES.md",
+        "lean/FORMALIZATION_STATUS.md",
+        "lean/PROGRESS.md",
+        "lean/CURRENT_LAW_SOURCE_AUDIT.md",
+        "lean/PROVISION_VARIANTS.tsv",
+        "lean/SCHEDULE_1A_MAP_REGISTER.tsv",
+        "lean/SCHEDULE6_HISTORICAL_SOURCE.md",
+        "lean/PROVISION_COVERAGE.md",
+        "lean/COVERAGE_REPORT.md",
+    })
+    missing_paths = sorted(required_paths - mapped_paths)
+    if missing_paths:
+        fail(f"required Lean modules or canonical registers lack ontology mappings: {missing_paths}")
     known_ids = set(term_ids)
     for row in mappings:
         path = (ROOT / row["artifact_path"]).resolve()
