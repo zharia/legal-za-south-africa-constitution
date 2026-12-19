@@ -502,3 +502,15 @@ Until then, the project must be described as a substantial, compiling formal mod
 
 - Final register reconciliation for this increment: 17 Constitutional Court records (13 targeted proposition models, 1 interpretive-lineage model and 3 initial references). The method inventory and validator expectations now agree.
 - The final head is `affca49194d754e6aed3dd9d5de871d01a0a3dce`. GitHub returned no push workflow run and no combined status for this head during this review. The new Python guards and Lean build therefore remain CI-unverified; do not treat the source-level checks above as an executed test pass.
+
+
+## Section 12(2) bodily and psychological integrity authority — 19 December 2026
+
+- Added *AB and Another v Minister of Social Development* [2016] ZACC 43 to the Constitutional Court case-law register as an INITIAL_REFERENCE_ONLY authority for the content of section 12(2).
+- Preserved the judgment's divided structure: Khampepe J's minority reasons are paragraphs 1–236, with the broad section 12(2) analysis at paragraphs 65–72; Nkabinde J's majority reasons are paragraphs 237–330, with the distinct analysis of the surrogacy challenge at paragraphs 307–318.
+- Recorded the minority's account of section 12(2) as a freestanding right to bodily and psychological integrity, including the proposition that non-consensual interference with decisional autonomy may injure psychological integrity. Recorded separately the majority's rejection of the specific section 12(2)(a) challenge to the genetic-link requirement in the statutory surrogacy scheme.
+- Explicitly avoided elevating Khampepe J's broader minority reasoning into binding ratio. Equally, the majority's fact-specific conclusion is not characterised as a general denial of psychological-integrity protection.
+- Deliberately did not assign the case to a section 7(2) duty cell: the recorded propositions clarify the content and limits of section 12(2), but the cited analysis does not itself determine a section 7(2) duty of respect, protection, promotion or fulfilment.
+- Extended the case-law validator to enforce the two-opinion pinpoint distinction, the non-binding status of the broader minority analysis, the absence of a section 7(2) duty-cell mapping, and the reconciled inventory totals.
+- Register total: 18 Constitutional Court authorities (13 targeted proposition models, 1 interpretive-lineage model and 4 initial references). No Lean encoding, complete section 12(2) doctrinal test, later-treatment audit or factual assessment is claimed for this authority.
+- CI and local execution of the updated guards remain unverified at this point; no test pass is claimed.
