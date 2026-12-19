@@ -215,22 +215,77 @@ structure PremierElection where
   electionAtFirstSittingAfterProvincialElection : Prop
   fillsPremierVacancy : Prop
   vacancyElectionWithinDays : Nat
-  judgePresides : Prop
+  vacancyDateDeterminedByChiefJustice : Prop
+  judgeDesignatedByChiefJusticePresides : Prop
   schedule3PartAProcedureApplied : Prop
 
 def PremierElection.valid (e : PremierElection) : Prop :=
   e.electedByProvincialLegislature ∧ e.electedFromAmongItsMembers ∧
   (e.electionAtFirstSittingAfterProvincialElection ∨
     e.fillsPremierVacancy) ∧
-  (e.fillsPremierVacancy → e.vacancyElectionWithinDays ≤ 30) ∧
-  e.judgePresides ∧ e.schedule3PartAProcedureApplied
+  (e.fillsPremierVacancy →
+    e.vacancyDateDeterminedByChiefJustice ∧
+    e.vacancyElectionWithinDays ≤ 30) ∧
+  e.judgeDesignatedByChiefJusticePresides ∧ e.schedule3PartAProcedureApplied
 
 structure PremierAssumptionOfOffice where
   daysAfterElection : Nat
   swearsOrAffirmsFaithfulnessAndObedience : Prop
+  oathConformsToSchedule2 : Prop
 
 def PremierAssumptionOfOffice.valid (a : PremierAssumptionOfOffice) : Prop :=
-  a.daysAfterElection ≤ 5 ∧ a.swearsOrAffirmsFaithfulnessAndObedience
+  a.daysAfterElection ≤ 5 ∧
+  a.swearsOrAffirmsFaithfulnessAndObedience ∧ a.oathConformsToSchedule2
+
+/-- Section 128: each express election safeguard is independently
+recoverable from the clause-level validity predicate. -/
+theorem section128_election_is_by_provincial_legislature
+    (e : PremierElection) (h : e.valid) :
+    e.electedByProvincialLegislature := h.1
+
+theorem section128_premier_is_elected_from_legislature_members
+    (e : PremierElection) (h : e.valid) :
+    e.electedFromAmongItsMembers := h.2.1
+
+theorem section128_election_occurs_at_first_sitting_or_to_fill_vacancy
+    (e : PremierElection) (h : e.valid) :
+    e.electionAtFirstSittingAfterProvincialElection ∨ e.fillsPremierVacancy :=
+  h.2.2.1
+
+theorem section128_vacancy_election_date_is_determined_by_chief_justice
+    (e : PremierElection) (h : e.valid)
+    (hVacancy : e.fillsPremierVacancy) :
+    e.vacancyDateDeterminedByChiefJustice :=
+  (h.2.2.2.1 hVacancy).1
+
+theorem section128_vacancy_election_within_thirty_days
+    (e : PremierElection) (h : e.valid)
+    (hVacancy : e.fillsPremierVacancy) :
+    e.vacancyElectionWithinDays ≤ 30 :=
+  (h.2.2.2.1 hVacancy).2
+
+theorem section128_judge_designated_by_chief_justice_presides
+    (e : PremierElection) (h : e.valid) :
+    e.judgeDesignatedByChiefJusticePresides :=
+  h.2.2.2.2.1
+
+theorem section128_schedule3_part_a_procedure_applies
+    (e : PremierElection) (h : e.valid) :
+    e.schedule3PartAProcedureApplied :=
+  h.2.2.2.2.2
+
+/-- Section 129: five-day assumption, oath/affirmation and Schedule 2 form. -/
+theorem section129_assumption_within_five_days
+    (a : PremierAssumptionOfOffice) (h : a.valid) :
+    a.daysAfterElection ≤ 5 := h.1
+
+theorem section129_faithfulness_and_obedience_oath_required
+    (a : PremierAssumptionOfOffice) (h : a.valid) :
+    a.swearsOrAffirmsFaithfulnessAndObedience := h.2.1
+
+theorem section129_schedule2_oath_form_required
+    (a : PremierAssumptionOfOffice) (h : a.valid) :
+    a.oathConformsToSchedule2 := h.2.2
 
 structure PremierTermAndRemoval where
   termsCounted : Nat
