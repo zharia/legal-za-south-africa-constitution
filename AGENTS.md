@@ -45,7 +45,7 @@ For each provision or clause:
 3. Identify relevant binding and persuasive authorities; extract bounded propositions with paragraph pinpoints.
 4. Express the rule, actors, conditions, exceptions, dependencies and temporal scope explicitly.
 5. Implement or refine the Lean model and add positive and negative proofs where meaningful.
-6. Update the canonical coverage register, chapter audit, review log, source/authority registers and dependency documentation.
+6. Update the canonical coverage register, chapter audit, `CLAUSE_REMEDIATION_QUEUE.tsv` (exact declaration/gap/currency parity with its chapter audit), review log, source/authority registers and dependency documentation. Whenever an audit row changes, synchronise its remediation-queue row in the same increment and run the queue validator.
 7. Run the relevant targeted checks and the full Lean/repository integrity build at sensible milestones.
 8. Record what is complete, partial, unassessed, disputed or externally blocked. Never promote status merely because code compiles.
 
