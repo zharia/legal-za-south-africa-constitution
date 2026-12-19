@@ -8,6 +8,7 @@ ZA-CONST:NormativeElement	Normative element	Normative structure	Component such a
 ZA-CONST:Actor	Actor	Agent	Entity capable of occupying a legally relevant role.	addressedTo;heldBy;owedBy	Bearer; Rights.Holder; Rights.DutyBearer	ACTIVE
 ZA-CONST:Institution	Institution	Institutional domain	Organised public body or constitutional institution with legal identity, composition, function or status.	confers;constrainedBy	Institution-specific chapter modules	ACTIVE
 ZA-CONST:LegalRole	Legal role	Relational role	Capacity in which an actor participates in a legal relation; not a separate actor.	addressedTo;heldBy;owedBy	Context-specific role fields	ACTIVE
+ZA-CONST:ProtectedInterest	Protected interest	Rights domain	Interest, value or legal position protected by a right or norm; not automatically a freestanding right.	protects	Rights and provision-specific models	ACTIVE
 ZA-CONST:Right	Right	Rights domain	Legally protected claim, freedom, entitlement or status held by a recognised holder.	heldBy;protects	Rights.Right and detailed rights models	ACTIVE
 ZA-CONST:Duty	Duty	Normative domain	Required act, omission, restraint, protection or positive measure owed by an identified bearer.	owedBy;requires	Rights.StateDuty and duty-specific models	ACTIVE
 ZA-CONST:Power	Power	Public authority	Legally conferred ability to alter legal relations or produce recognised effects, subject to limits.	confers;constrainedBy	Institutional chapter modules	ACTIVE
@@ -27,5 +28,6 @@ ZA-CONST:Assessment	Assessment	Evaluation	Scoped evaluation applying law and sta
 appliesTo;supportedBy	Interpretation.StandardAssessment	ACTIVE
 ZA-CONST:FormalModel	Formal model	Formalisation	Typed or logical representation of a norm, interpretation, relationship or assessment.	formalises;implementedBy	SouthAfricaConstitution.* namespaces	ACTIVE
 ZA-CONST:FormalDeclaration	Formal declaration	Formalisation	Lean definition, structure, inductive type, predicate, theorem or other declaration.	implementedBy	Lean declarations	ACTIVE
+ZA-CONST:FormalProposition	Formal proposition	Formalisation	Proposition expressed in the formal system and available to be established by proof.	proves	Lean proposition declarations	ACTIVE
 ZA-CONST:Proof	Proof	Formal verification	Kernel-checked derivation from declared definitions and premises.	proves	Lean theorem declarations	ACTIVE
 ZA-CONST:AuditRecord	Audit record	Governance	Traceable source mapping, legal review, semantic coverage, proof review, discrepancy or status record.	tracedBy	Clause audits, registers, review logs and progress ledgers	ACTIVE
