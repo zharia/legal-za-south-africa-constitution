@@ -17,7 +17,8 @@ inductive Sphere where
   | local
   deriving DecidableEq, Repr
 
-/-- Ontology: `ZA-CONST:LegalNorm` and `ZA-CONST:Procedure`. -/\nstructure RevenueFundWithdrawal where
+/-- Ontology: `ZA-CONST:LegalNorm` and `ZA-CONST:Procedure`. -/
+structure RevenueFundWithdrawal where
   moneyReceivedPaidIntoFundUnlessStatutorilyExcluded : Prop
   withdrawalByAppropriation : Prop
   withdrawalByDirectCharge : Prop
@@ -53,7 +54,8 @@ def section214Factors : List EquitableAllocationFactor :=
 theorem section214_has_ten_allocation_factors :
     section214Factors.length = 10 := by rfl
 
-/-- Ontology: `ZA-CONST:LegalNorm` and `ZA-CONST:Procedure`. -/\nstructure EquitableRevenueAllocation where
+/-- Ontology: `ZA-CONST:LegalNorm` and `ZA-CONST:Procedure`. -/
+structure EquitableRevenueAllocation where
   divisionAmongThreeSpheresProvidedByAct : Prop
   provincialEquitableSharesDetermined : Prop
   otherConditionalOrUnconditionalAllocationsProvided : Prop
@@ -74,7 +76,8 @@ def EquitableRevenueAllocation.valid
   a.commissionRecommendationsConsidered ∧
   a.allListedFactorsTakenIntoAccount
 
-/-- Ontology: `ZA-CONST:LegalNorm` and `ZA-CONST:Procedure`. -/\nstructure PublicBudget where
+/-- Ontology: `ZA-CONST:LegalNorm` and `ZA-CONST:Procedure`. -/
+structure PublicBudget where
   transparencyAccountabilityAndEffectiveFinancialManagement : Prop
   revenueSourcesShown : Prop
   expenditureAndComplianceShown : Prop
