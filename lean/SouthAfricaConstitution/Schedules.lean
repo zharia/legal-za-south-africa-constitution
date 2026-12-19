@@ -11,7 +11,8 @@ three spheres.
 
 namespace SouthAfricaConstitution.Schedules
 
-/-- Ontology: `ZA-CONST:Provision` and `ZA-CONST:SourceArtifact`. -/\ninductive ActiveSchedule where
+/-- Ontology: `ZA-CONST:Provision` and `ZA-CONST:SourceArtifact`. -/
+inductive ActiveSchedule where
   | schedule1NationalFlag
   | schedule1AGeographicalAreasOfProvinces
   | schedule2OathsAndSolemnAffirmations
