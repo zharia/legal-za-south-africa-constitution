@@ -339,6 +339,138 @@ theorem section60_ncop_has_nine_provincial_delegations
     (c : Section60NCOPComposition)
     (h : c.valid) : c.provincialDelegations.length = 9 := h.1
 
+
+/-- Section 61(1): parties represented in a provincial legislature have an
+entitlement to delegates in that province's NCOP delegation, with the
+allocation governed by Schedule 3 Part B. The schedule formula is an explicit
+external dependency here; this predicate does not calculate its result. -/
+structure Section61PartyDelegateEntitlement where
+  partyRepresentedInProvincialLegislature : Prop
+  entitlementDeterminedBySchedule3PartB : Prop
+
+def Section61PartyDelegateEntitlement.valid
+    (e : Section61PartyDelegateEntitlement) : Prop :=
+  e.partyRepresentedInProvincialLegislature →
+    e.entitlementDeterminedBySchedule3PartB
+
+/-- Section 61(2)(a): after the provincial election result is declared, the
+provincial legislature has 30 days to determine the permanent/special split
+under national legislation and appoint permanent delegates in accordance
+with party nominations. Paragraph (b) is omitted in the pinned source and is
+not reconstructed by this model. -/
+structure Section61PostElectionAllocation where
+  electionResultDeclared : Prop
+  legislatureDeterminesAllocation : Prop
+  determinationWithin30Days : Prop
+  determinationInAccordanceWithNationalLegislation : Prop
+  permanentDelegateAppointmentsMade : Prop
+  appointmentsFollowPartyNominations : Prop
+
+def Section61PostElectionAllocation.valid
+    (a : Section61PostElectionAllocation) : Prop :=
+  a.electionResultDeclared →
+    a.legislatureDeterminesAllocation ∧
+    a.determinationWithin30Days ∧
+    a.determinationInAccordanceWithNationalLegislation ∧
+    a.permanentDelegateAppointmentsMade ∧
+    a.appointmentsFollowPartyNominations
+
+/-- Section 61(2)(a)(i): the allocation decision determines, for each party,
+the number of permanent and special delegates under national legislation. -/
+structure Section61PartyDelegateSplit where
+  nationalLegislationGovernsSplit : Prop
+  permanentDelegateNumberDetermined : Prop
+  specialDelegateNumberDetermined : Prop
+
+def Section61PartyDelegateSplit.valid
+    (s : Section61PartyDelegateSplit) : Prop :=
+  s.nationalLegislationGovernsSplit ∧
+  s.permanentDelegateNumberDetermined ∧
+  s.specialDelegateNumberDetermined
+
+/-- Section 61(2)(a)(ii): permanent appointments follow party nominations. -/
+structure Section61PermanentDelegateAppointment where
+  partyNominationsMade : Prop
+  legislatureAppointsPermanentDelegates : Prop
+  appointmentsConformToNominations : Prop
+
+def Section61PermanentDelegateAppointment.valid
+    (a : Section61PermanentDelegateAppointment) : Prop :=
+  a.partyNominationsMade →
+    a.legislatureAppointsPermanentDelegates ∧
+    a.appointmentsConformToNominations
+
+/-- Section 61(3): national legislation must secure minority-party
+participation in both delegate components consistently with democracy. -/
+structure Section61MinorityParticipationLegislation where
+  nationalLegislationEnacted : Prop
+  minorityParticipationInPermanentComponent : Prop
+  minorityParticipationInSpecialComponent : Prop
+  participationConsistentWithDemocracy : Prop
+
+def Section61MinorityParticipationLegislation.valid
+    (m : Section61MinorityParticipationLegislation) : Prop :=
+  m.nationalLegislationEnacted →
+    m.minorityParticipationInPermanentComponent ∧
+    m.minorityParticipationInSpecialComponent ∧
+    m.participationConsistentWithDemocracy
+
+/-- Section 61(4): special delegates are designated as required from time
+to time by the provincial legislature, with the concurrence of the Premier
+and leaders of parties entitled to special delegates, from among members of
+that legislature. -/
+structure Section61SpecialDelegateDesignation where
+  designationRequiredFromTimeToTime : Prop
+  provincialLegislatureDesignates : Prop
+  premierConcurs : Prop
+  entitledPartyLeadersConcur : Prop
+  designeesAreLegislatureMembers : Prop
+
+def Section61SpecialDelegateDesignation.valid
+    (d : Section61SpecialDelegateDesignation) : Prop :=
+  d.designationRequiredFromTimeToTime →
+    d.provincialLegislatureDesignates ∧
+    d.premierConcurs ∧
+    d.entitledPartyLeadersConcur ∧
+    d.designeesAreLegislatureMembers
+
+theorem section61_1_represented_party_entitlement_uses_schedule3_part_b
+    (e : Section61PartyDelegateEntitlement) (h : e.valid)
+    (represented : e.partyRepresentedInProvincialLegislature) :
+    e.entitlementDeterminedBySchedule3PartB := h represented
+
+theorem section61_2a_allocation_is_due_within_30_days
+    (a : Section61PostElectionAllocation) (h : a.valid)
+    (declared : a.electionResultDeclared) :
+    a.determinationWithin30Days := (h declared).2.1
+
+theorem section61_2a_i_split_is_determined_under_national_legislation
+    (s : Section61PartyDelegateSplit) (h : s.valid) :
+    s.nationalLegislationGovernsSplit := h.1
+
+theorem section61_2a_ii_permanent_appointments_follow_nominations
+    (a : Section61PermanentDelegateAppointment) (h : a.valid)
+    (nominated : a.partyNominationsMade) :
+    a.appointmentsConformToNominations := (h nominated).2
+
+theorem section61_3_legislation_covers_both_delegate_components
+    (m : Section61MinorityParticipationLegislation) (h : m.valid)
+    (enacted : m.nationalLegislationEnacted) :
+    m.minorityParticipationInPermanentComponent ∧
+      m.minorityParticipationInSpecialComponent := by
+  exact ⟨(h enacted).1, (h enacted).2.1⟩
+
+theorem section61_3_minority_participation_is_democratic
+    (m : Section61MinorityParticipationLegislation) (h : m.valid)
+    (enacted : m.nationalLegislationEnacted) :
+    m.participationConsistentWithDemocracy := (h enacted).2.2
+
+theorem section61_4_special_delegate_designation_requires_concurrence
+    (d : Section61SpecialDelegateDesignation) (h : d.valid)
+    (required : d.designationRequiredFromTimeToTime) :
+    d.premierConcurs ∧ d.entitledPartyLeadersConcur := by
+  exact ⟨(h required).2.1, (h required).2.2.1⟩
+
 /-- Ontology: `ZA-CONST:Procedure` and `ZA-CONST:LegalNorm`. The Constitution distinguishes four principal legislative routes. -/
 inductive BillProcedure where
   | constitutionalAmendment
