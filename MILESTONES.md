@@ -1,0 +1,134 @@
+# Constitution formalisation and rechecking — milestone plan
+
+**Status date:** 19 December 2026  
+**Canonical plan:** this file  
+**Execution branch:** `master`  
+**Overall status:** IN PROGRESS — substantial infrastructure and chapter work exist, but complete semantic formalisation and current-law reconciliation are not yet established.
+
+## Objective
+
+Complete the formalisation of the entire Constitution of the Republic of South Africa, 1996, including every section, subsection, paragraph, schedule, annexure, unnumbered operative span and relevant transitional provision. Then perform an integrated recheck of the source baseline, amendments, commencement, case law, formal model, proof dependencies and published claims.
+
+The golden path is completion of the formalisation. Rechecking is systematic and evidence-led: resolve identified discrepancies and verify the complete model, but do not turn the project into an endless exercise in re-litigating already settled propositions.
+
+## Progress rules
+
+- GitHub Issues are the actionable queue; each issue is assigned to one milestone.
+- Update this plan and `lean/PROGRESS.md` as work advances.
+- Existing registers and chapter audits remain canonical detailed evidence; this plan does not duplicate their row-level content.
+- Existing status counts are snapshots, not completion claims. Reconcile them against the live repository before reporting totals.
+- Do not mark a milestone complete until its acceptance criteria are evidenced in committed records and relevant CI.
+- No new branch or PR unless expressly requested. Use `master`.
+
+## Milestones
+
+### M0 — Governance, inventory and baseline control
+**Status: IN PROGRESS**
+
+- [x] Add repository operating instructions in `AGENTS.md`.
+- [x] Establish this ordered milestone plan.
+- [ ] Inventory all source, model, audit, authority, build and publication artefacts; identify stale, duplicate or conflicting trackers.
+- [ ] Reconcile current progress/status counts and issue queue against the actual tree.
+- [ ] Establish a single canonical status vocabulary and ensure generated reports use it.
+
+**Acceptance:** a verified repository inventory, coherent tracker hierarchy, reproducible baseline and no ambiguous source of truth for project status.
+
+### M1 — Constitutional source corpus and complete provision inventory
+**Status: IN PROGRESS**
+
+- [ ] Verify the complete source corpus and provenance for all official-language versions available to the project.
+- [ ] Inventory every numbered provision, subsection, paragraph, schedule, annexure, table, note and unnumbered operative span.
+- [ ] Resolve or explicitly register every missing, duplicated, misnumbered, superseded or malformed source span.
+- [ ] Confirm each inventory row has stable source coordinates and a disposition.
+- [ ] Preserve historical source snapshots and hashes.
+
+**Acceptance:** every source span is accounted for, traceable to a pinned source, and either mapped or explicitly classified as a gap/non-operative/editorial span.
+
+### M2 — Current-law baseline and amendment reconciliation
+**Status: IN PROGRESS**
+
+- [ ] Reconcile every enacted constitutional amendment against its Gazette text.
+- [ ] Verify assent, publication, commencement, delayed commencement, savings and transitional effects.
+- [ ] Recheck all proclamations, errata, corrigenda and official notices affecting constitutional text.
+- [ ] Distinguish enacted amendments from pending Bills and draft Bills.
+- [ ] Produce a section-by-section current-law text baseline and amendment impact map.
+- [ ] Resolve or formally bound all source conflicts, including the Eighteenth Amendment commencement-date discrepancy and stale official consolidations.
+- [ ] Identify any subsequent legal changes before each final baseline freeze.
+
+**Acceptance:** every operative constitutional provision has a defensible current wording and temporal status, supported by primary instruments; unresolved disputes are explicit and do not silently contaminate the model.
+
+### M3 — Complete clause-level semantic formalisation
+**Status: IN PROGRESS — principal delivery milestone**
+
+- [ ] Complete semantic modelling for Chapters 1–14, including all numbered clauses and unnumbered operative text.
+- [ ] Ensure each clause represents actors, powers/duties/rights, conditions, thresholds, exceptions, qualifications, dependencies and temporal operation where applicable.
+- [ ] Complete schedules, annexures, transitional provisions and incorporated/historic rules that remain legally relevant.
+- [ ] Replace placeholder, catalogue-only, generic or merely structural declarations where they do not capture operative meaning.
+- [ ] Complete the 108 contextual section 7(2) right/duty assessments or explicitly define a principled, legally justified scope boundary for each unresolved context.
+- [ ] Maintain separate modelling of legal rule, evidential premise and factual application.
+- [ ] Update clause audits, coverage, review logs and model links as each unit is completed.
+
+**Acceptance:** no operative constitutional text remains UNASSESSED; every clause is either semantically formalised and reviewed or has a specifically documented legal/source blocker with a bounded reason. No PARTIAL status is concealed by section-level declarations.
+
+### M4 — Constitutional interpretation and authority integration
+**Status: IN PROGRESS**
+
+- [ ] Complete the authority inventory for each materially modelled provision.
+- [ ] Record binding ratio, relevant obiter, concurrence and minority reasoning distinctly, with paragraph pinpoints.
+- [ ] Reconcile leading and subsequent Constitutional Court authority, including overruling, qualification and doctrinal development.
+- [ ] Add targeted Lean representations for propositions that materially constrain or clarify the model.
+- [ ] Record unresolved doctrinal disagreement and avoid presenting a contested interpretation as settled law.
+- [ ] Audit cross-chapter dependencies and legal concepts reused across provisions.
+
+**Acceptance:** every material interpretive premise has traceable authority and status; no model silently elevates minority reasoning or secondary commentary into binding law.
+
+### M5 — Proof completion, consistency and dependency audit
+**Status: IN PROGRESS**
+
+- [ ] Identify substantive proof obligations for each semantic model.
+- [ ] Add positive, negative and boundary proofs for operative conditions and exceptions where suitable.
+- [ ] Audit axioms, assumptions, admissions, opaque premises and theorem dependencies.
+- [ ] Generate an exhaustive declaration-level dependency graph and distinguish substantive derivations from definitional restatements.
+- [ ] Check cross-module consistency, unreachable branches, contradictory states and accidental over-constraint.
+- [ ] Verify reproducible builds and all repository guards.
+
+**Acceptance:** the Lean build is reproducible; proof trust boundaries and all non-kernel assumptions are explicit; critical rule constraints have meaningful proof coverage; dependency and consistency audits are recorded.
+
+### M6 — Integrated legal and source-to-model recheck
+**Status: NOT STARTED**
+
+- [ ] Recheck every provision against the frozen current-law baseline.
+- [ ] Recheck every amendment effect, commencement date and temporal transition.
+- [ ] Recheck every material authority proposition and citation pinpoint.
+- [ ] Reconcile source-to-model coverage and ensure no orphaned source or model declarations.
+- [ ] Review all known discrepancies, disputed points, gaps and external blockers.
+- [ ] Perform an independent second-pass review of high-impact rights, institutional powers, amendment rules and constitutional procedures.
+- [ ] Confirm that every conclusion is limited to its premises and the model's stated scope.
+
+**Acceptance:** signed-off, reproducible integrated audit with a disposition for every inventory item and no unreported critical mismatch between current law, source corpus and formal model.
+
+### M7 — Documentation, public presentation and release
+**Status: NOT STARTED**
+
+- [ ] Bring README, formalisation status, progress, coverage reports and source/authority documentation into alignment.
+- [ ] Ensure public website explanations distinguish text, current law, interpretation, model and proof.
+- [ ] Publish clear coverage and limitation summaries without overstating completeness.
+- [ ] Verify navigation links, generated reports, downloadable source material and build instructions.
+- [ ] Run final CI and reproduce the release build from a clean checkout.
+- [ ] Tag or otherwise record the completed baseline and audit evidence.
+
+**Acceptance:** public and technical documentation agree with the verified repository state; release claims are evidence-backed; the final source/model/audit baseline is reproducible.
+
+## Existing work to carry forward
+
+The repository already contains substantial work: a pinned historical English corpus; chapter-level clause audits; amendment, source, interpretation and case-law registers; coverage and review logs; Lean models and theorem anchors; CI guards; and a current-law source audit. These are inputs to the milestones, not proof that the corresponding milestone is complete.
+
+Known open work includes (at minimum): complete current-law comparison; full semantic treatment of clause inventories still marked PARTIAL or UNASSESSED; review of all unnumbered source spans; remaining contextual section 7(2) assessments; exhaustive declaration-level dependency analysis; and the integrated second-pass audit. The detailed records in `lean/` govern exact work-item status.
+
+## Session close-out checklist
+
+- [ ] Update the relevant chapter audit and canonical registers.
+- [ ] Update `lean/PROGRESS.md` and this plan.
+- [ ] Update or close the associated GitHub Issue(s).
+- [ ] Record commit and CI evidence.
+- [ ] State the next unblocked golden-path task.
