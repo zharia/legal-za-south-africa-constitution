@@ -27,11 +27,14 @@ The golden path is completion of the formalisation. Rechecking is systematic and
 
 - [x] Add repository operating instructions in `AGENTS.md`.
 - [x] Establish this ordered milestone plan.
+- [x] Establish the canonical core ontology and machine-readable term index in `ontology/`.
+- [ ] Map foundational Lean declarations, registers and audit records to ontology concepts; record material gaps without duplicating existing types.
+- [ ] Add lightweight validation for ontology TSV identifiers, uniqueness and consistency with the canonical ontology.
 - [ ] Inventory all source, model, audit, authority, build and publication artefacts; identify stale, duplicate or conflicting trackers.
 - [ ] Reconcile current progress/status counts and issue queue against the actual tree.
 - [ ] Establish a single canonical status vocabulary and ensure generated reports use it.
 
-**Acceptance:** a verified repository inventory, coherent tracker hierarchy, reproducible baseline and no ambiguous source of truth for project status.
+**Acceptance:** a verified repository inventory, coherent tracker hierarchy, reproducible baseline and no ambiguous source of truth for project status; the core ontology is referenced consistently and its implementation gaps are visible.
 
 ### M1 — Constitutional source corpus and complete provision inventory
 **Status: IN PROGRESS**
