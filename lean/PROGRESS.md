@@ -888,3 +888,11 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - Retained the express section 61(2) appointment dependency for permanent delegates.
 - Added direct Lean theorem anchors for the delegation counts and appointment dependency; synchronised all seven section 60 clause rows in the Chapter 4 audit and remediation queue.
 - Section 60 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not establish actual appointments, current-law wording or factual compliance. CI verification is pending.
+
+
+### Section 60 verification completed — 19 December 2026
+
+- Lean CI **2043** passed for implementation commit `13c5b9e3d2f7a100aa581503ff65c80acb54cbcd` ([run 50538168230](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50538168230)). The Lean build, pinned-source checks, ontology validator, Chapter 4 audit validator, generated coverage checks and remediation-queue parity validator all passed.
+- Deployment **2245** succeeded for the same implementation commit ([run 50538168886](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50538168886)).
+- The seven section 60 audit and remediation rows now point to the new clause-specific declarations and theorem anchors.
+- Section 60 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Technical verification does not establish current-law wording, valid real-world appointments, interpretation or factual compliance.
