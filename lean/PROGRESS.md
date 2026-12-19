@@ -1153,3 +1153,15 @@ Implemented the remaining clause-specific models in this Chapter 6 execution blo
 - **Legal qualification:** models are conditional on supplied facts and do not establish the validity of an actual election, oath, term count, legislative vote or removal. All affected records remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN pending current-law amendment/commencement reconciliation and independent legal review.
 
 **Validation status:** Lean CI and repository guards are pending for this increment. No successful build is claimed until the workflow completes.
+
+
+## Sections 131–136 — Acting Premier and Executive Council (20 December 2026)
+
+- **Section 131:** strengthened the Acting Premier succession model with explicit triggering conditions (absence, inability or vacancy), ordered designation safeguards (the Premier-designated member before the Council-designated member, then the Speaker pending legislative designation), full Premier powers and the pre-assumption oath requirement. Added direct theorem anchors for the trigger, fallback hierarchy, powers and oath.
+- **Sections 132–133:** added theorem anchors for the five-to-ten MEC range, legislative membership, Premier appointment/assignment/dismissal, responsibility for assigned functions, collective and individual accountability, constitutional compliance and full/regular reporting.
+- **Sections 134–136:** added theorem anchors for continuity of the Executive Council until the successor Premier assumes office, the oath before members begin functions, compliance with the national ethics code, the prohibition on other paid work, conflict/inconsistent conduct restrictions and the prohibition on improper enrichment.
+- **Formal build repair:** the previous Section 128–130 CI run exposed two Lean 4 proof-script errors in Section 130's inductive-ground proofs (attempted elimination of structure projections as variables). Replaced these with equality-case analysis and simplification. The repair is committed with this increment; successful CI is not yet claimed.
+- **Ledger synchronisation:** refreshed all 20 indexed clause records across Sections 131–136 in the Chapter 6 audit and remediation queue with the new declaration mappings. No synthetic rows were added. All remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN.
+- **Legal qualification:** the models prove conditional consequences from supplied predicates; they do not determine who is lawfully designated, whether a person is conflicted, whether conduct breaches an ethics code, or whether any factual event occurred. Current consolidated-law reconciliation, relevant national/provincial implementing-law review and independent legal review remain outstanding.
+
+**Validation status:** the earlier Section 128–130 run failed on the two Section 130 proof scripts described above. The repair and Sections 131–136 additions are committed; the updated full Lean build and repository guards must pass before these clauses are marked validated. Deployment/legal currency are separate gates.
