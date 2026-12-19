@@ -1875,4 +1875,116 @@ def ProvincialActPublicationAndCustody.valid
   a.signedCopyConclusiveEvidence ∧
   a.signedCopyEntrustedToConstitutionalCourtAfterPublication
 
+
+
+/-! ## Sections 119–120: clause-specific provincial Bill controls
+
+The earlier section-level models above are retained for compatibility. These
+refinements separate the general introducer class from the money-Bill
+restriction, and distinguish the four classification grounds from the
+closed ancillary-matter list in section 120(2).
+-/
+
+/-- Section 119(1): the exhaustive classes of persons/bodies permitted to
+introduce a provincial Bill. -/
+inductive ProvincialBillIntroducer where
+  | executiveCouncilMember
+  | legislatureCommittee
+  | legislatureMember
+  deriving DecidableEq, Repr
+
+/-- Section 119(1): a money Bill is reserved to the Executive Council member
+responsible for provincial financial matters. -/
+structure ProvincialBillIntroductionEligibility where
+  introducer : ProvincialBillIntroducer
+  isMoneyBill : Prop
+  introducedByFinanceMEC : Prop
+
+def ProvincialBillIntroductionEligibility.valid
+    (b : ProvincialBillIntroductionEligibility) : Prop :=
+  b.isMoneyBill → b.introducer = .executiveCouncilMember ∧
+    b.introducedByFinanceMEC
+
+theorem section119_only_enumerated_introducers_are_permitted
+    (b : ProvincialBillIntroductionEligibility) :
+    b.introducer = .executiveCouncilMember ∨
+    b.introducer = .legislatureCommittee ∨
+    b.introducer = .legislatureMember := by
+  cases b.introducer <;> simp
+
+theorem section119_money_bill_requires_finance_mec
+    (b : ProvincialBillIntroductionEligibility)
+    (h : b.valid) (hMoney : b.isMoneyBill) :
+    b.introducer = .executiveCouncilMember ∧ b.introducedByFinanceMEC :=
+  h hMoney
+
+/-- Section 120(1): the four independent textual grounds for classifying a
+provincial Bill as a money Bill. -/
+structure ProvincialMoneyBillClassification where
+  appropriatesMoney : Prop
+  imposesProvincialTaxLevyDutyOrSurcharge : Prop
+  abolishesReducesOrGrantsExemptionFromProvincialTax : Prop
+  authorisesDirectChargeAgainstProvincialRevenueFund : Prop
+
+def ProvincialMoneyBillClassification.isMoneyBill
+    (b : ProvincialMoneyBillClassification) : Prop :=
+  b.appropriatesMoney ∨
+  b.imposesProvincialTaxLevyDutyOrSurcharge ∨
+  b.abolishesReducesOrGrantsExemptionFromProvincialTax ∨
+  b.authorisesDirectChargeAgainstProvincialRevenueFund
+
+theorem section120_money_bill_classification_has_four_express_grounds
+    (b : ProvincialMoneyBillClassification) :
+    b.isMoneyBill =
+      (b.appropriatesMoney ∨
+       b.imposesProvincialTaxLevyDutyOrSurcharge ∨
+       b.abolishesReducesOrGrantsExemptionFromProvincialTax ∨
+       b.authorisesDirectChargeAgainstProvincialRevenueFund) := by
+  rfl
+
+/-- Section 120(2): only these ancillary matter classes may accompany a
+money Bill. The enum is intentionally closed; it does not purport to decide
+whether a real provision is legally incidental or within a tax category. -/
+inductive ProvincialMoneyBillAncillaryMatter where
+  | subordinateMatterIncidentalToAppropriation
+  | impositionAbolitionOrReductionOfProvincialTax
+  | exemptionFromProvincialTax
+  | authorisationOfDirectChargeAgainstProvincialRevenueFund
+  deriving DecidableEq, Repr
+
+def permittedProvincialMoneyBillAncillaryMatters :
+    List ProvincialMoneyBillAncillaryMatter :=
+  [ .subordinateMatterIncidentalToAppropriation
+  , .impositionAbolitionOrReductionOfProvincialTax
+  , .exemptionFromProvincialTax
+  , .authorisationOfDirectChargeAgainstProvincialRevenueFund ]
+
+theorem section120_ancillary_matter_catalogue_is_closed_and_complete :
+    permittedProvincialMoneyBillAncillaryMatters.length = 4 ∧
+    permittedProvincialMoneyBillAncillaryMatters.Nodup := by
+  constructor <;> decide
+
+/-- A provincial money Bill may contain only its money-Bill subject matter
+and the enumerated ancillary classes; a provincial Act must separately
+provide a procedure for legislative amendment of money Bills. -/
+structure ProvincialMoneyBillScopeAndProcedure where
+  moneyBill : ProvincialMoneyBillClassification
+  containsNoOtherMatter : Prop
+  provincialActProvidesAmendmentProcedure : Prop
+
+def ProvincialMoneyBillScopeAndProcedure.valid
+    (b : ProvincialMoneyBillScopeAndProcedure) : Prop :=
+  b.moneyBill.isMoneyBill ∧ b.containsNoOtherMatter ∧
+  b.provincialActProvidesAmendmentProcedure
+
+theorem section120_money_bill_must_be_confined_to_permitted_matter
+    (b : ProvincialMoneyBillScopeAndProcedure) (h : b.valid) :
+    b.moneyBill.isMoneyBill ∧ b.containsNoOtherMatter := by
+  exact ⟨h.1, h.2.1⟩
+
+theorem section120_provincial_act_must_provide_amendment_procedure
+    (b : ProvincialMoneyBillScopeAndProcedure) (h : b.valid) :
+    b.provincialActProvidesAmendmentProcedure := h.2.2
+
+
 end SouthAfricaConstitution.Provinces
