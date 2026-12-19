@@ -452,8 +452,9 @@ theorem section42_5_special_business_purpose
     (s : PresidentialExtraordinarySummoning) (h : s.valid) :
     s.specialBusinessIsTheStatedPurpose := h.2.2.2
 
-/-- Section 42(5)–(6): the President may summon an extraordinary sitting;
-the seat may be changed only by an Act passed under section 76(1) and (5). -/
+/-- Legacy section-level aggregate retained as a compatibility surface.
+Clause-specific declarations below are the authoritative formal mappings for
+sections 42(5) and 42(6). -/
 structure ParliamentSeatAndExtraordinarySitting where
   presidentMaySummonParliamentForSpecialBusiness : Prop
   seatIsCapeTownUnlessChangedByAct : Prop
@@ -463,6 +464,36 @@ def ParliamentSeatAndExtraordinarySitting.valid
     (p : ParliamentSeatAndExtraordinarySitting) : Prop :=
   p.presidentMaySummonParliamentForSpecialBusiness ∧
   p.seatIsCapeTownUnlessChangedByAct ∧ p.seatChangeActFollowsSection76_1_and_5
+
+/-- Section 42(6): the constitutional default is Cape Town. The clause
+permits a different seat to be determined by an Act of Parliament enacted
+in accordance with both section 76(1) and section 76(5). -/
+structure ParliamentSeatDetermination where
+  seatIsCapeTown : Prop
+  seatDeterminedElsewhereByAct : Prop
+  determiningActCompliesWithSection76_1 : Prop
+  determiningActCompliesWithSection76_5 : Prop
+
+def ParliamentSeatDetermination.valid
+    (s : ParliamentSeatDetermination) : Prop :=
+  s.seatIsCapeTown ∨
+    (s.seatDeterminedElsewhereByAct ∧
+      s.determiningActCompliesWithSection76_1 ∧
+      s.determiningActCompliesWithSection76_5)
+
+theorem section42_6_cape_town_is_constitutional_seat
+    (s : ParliamentSeatDetermination)
+    (hCapeTown : s.seatIsCapeTown) :
+    s.valid := Or.inl hCapeTown
+
+theorem section42_6_alternative_seat_route_requires_act_and_both_cross_references
+    (s : ParliamentSeatDetermination)
+    (hRoute : s.seatDeterminedElsewhereByAct ∧
+      s.determiningActCompliesWithSection76_1 ∧
+      s.determiningActCompliesWithSection76_5) :
+    s.determiningActCompliesWithSection76_1 ∧
+      s.determiningActCompliesWithSection76_5 :=
+  ⟨hRoute.2.1, hRoute.2.2⟩
 
 /-- Section 45: joint rules and committee arrangements for the joint
 business of both Houses, including constitutional review. -/
