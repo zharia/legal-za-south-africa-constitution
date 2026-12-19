@@ -722,3 +722,12 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - The first audit-only update triggered a declaration-trace parity failure in CI run 2001. The remediation queue was then updated to match the clause-specific declarations; CI run **2002** passed. CI run **2004** passed for the combined progress/milestone documentation commit.
 - Section 44(3)'s clause-specific formalisation and its audit/queue records are technically verified. The milestone is checked.
 - Legal status remains PARTIAL / HISTORICAL_SOURCE_ONLY; formal verification does not resolve the interpretive standards or the factual application of the clause.
+
+
+## Section 44(4) formalisation increment — 19 December 2026
+
+- Confirmed the enacted wording in `en/04.md`, line 43.
+- Added `ParliamentSection44ConstitutionalConstraint` as a clause-specific model. Its explicit context is Parliament exercising its legislative authority; under that context it preserves the three separate requirements that Parliament is bound only by the Constitution, must act in accordance with it, and must act within its limits.
+- Added separate projection theorems for each requirement. The legacy `NationalLegislativeCompetence.parliamentBoundByConstitution` field remains for compatibility and is not treated as the operative clause-specific mapping.
+- Updated the section 44(4) chapter audit and remediation queue to reference the new structure and theorems.
+- The model does not construe the phrase “bound only” as displacing interpretation, adjudication or every other source of law; nor does it establish factual compliance. Legal status remains PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review. Lean verification is pending.
