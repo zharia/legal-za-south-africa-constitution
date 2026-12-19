@@ -896,3 +896,13 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - Deployment **2245** succeeded for the same implementation commit ([run 50538168886](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50538168886)).
 - The seven section 60 audit and remediation rows now point to the new clause-specific declarations and theorem anchors.
 - Section 60 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Technical verification does not establish current-law wording, valid real-world appointments, interpretation or factual compliance.
+
+
+## Section 61 NCOP delegate allocation formalisation — 19 December 2026
+
+- Added clause-specific predicates for party entitlement under Schedule 3 Part B, the 30-day post-election allocation process, the permanent/special split under national legislation, permanent appointments in accordance with party nominations, minority-party participation in both components consistently with democracy, and special-delegate designation with concurrence of the Premier and entitled-party leaders.
+- Added theorem anchors for the 30-day trigger, the statutory split dependency, nomination-conforming permanent appointments, minority participation in both components, democratic consistency and special-delegate concurrence.
+- Explicitly retained Schedule 3 Part B and national implementing legislation as external dependencies; the model does not calculate allocation numbers or assert actual appointments.
+- Preserved section 61(2)(b) as omitted in the pinned English source. No omitted constitutional text was reconstructed from inference.
+- Updated all eight section 61 clause-audit and remediation rows. The omitted paragraph row records the source omission rather than inventing a Lean declaration.
+- Section 61 remains PARTIAL / HISTORICAL_SOURCE_ONLY pending CI, amendment/commencement reconciliation, current national legislation review and independent legal analysis.
