@@ -427,13 +427,16 @@ theorem section125_capacity_dispute_referred_within_thirty_days
 
 theorem section125_provincial_legislation_implementation_is_exclusive
     (a : ProvincialExecutiveAuthority) (h : a.valid) :
-    a.implementationOfProvincialLegislationExclusive := h.2.2.2.2.1
+    a.implementationOfProvincialLegislationExclusive := by
+  rcases h with ⟨_, _, _, hExclusive, _, _, _⟩
+  exact hExclusive
 
 theorem section125_executive_must_follow_provincial_constitution_if_present
     (a : ProvincialExecutiveAuthority) (h : a.valid)
     (hExists : a.provincialConstitutionExists) :
-    a.actsInAccordanceWithProvincialConstitution :=
-  h.2.2.2.2.2.2.2 hExists
+    a.actsInAccordanceWithProvincialConstitution := by
+  rcases h with ⟨_, _, _, _, _, _, hProvincial⟩
+  exact hProvincial hExists
 
 /-- Section 126: all express assignment safeguards are separately
 recoverable from the validity predicate. -/
