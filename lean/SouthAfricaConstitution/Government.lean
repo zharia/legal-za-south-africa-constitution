@@ -10,7 +10,8 @@ sequence in section 41(3).
 
 namespace SouthAfricaConstitution.Government
 
-/-- Ontology: `ZA-CONST:Institution` and `ZA-CONST:Competence`; a constitutional sphere of government. -/\ninductive Sphere where
+/-- Ontology: `ZA-CONST:Institution` and `ZA-CONST:Competence`; a constitutional sphere of government. -/
+inductive Sphere where
   | national
   | provincial
   | local
