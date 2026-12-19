@@ -1248,7 +1248,7 @@ theorem section110_legislature_controls_other_sittings_and_recess_periods
     (s : ProvincialLegislatureSittings) (h : s.valid) :
     s.legislatureMayDetermineTimeAndDurationOfOtherSittings ∧
     s.legislatureMayDetermineRecessPeriods := by
-  rcases h with ⟨_, hOtherSittings, hRecess, _⟩
+  rcases h with ⟨_, hOtherSittings, hRecess, _, _, _, _, _, _, _, _, _, _, _, _⟩
   exact ⟨hOtherSittings, hRecess⟩
 
 theorem section110_premier_may_summon_extraordinary_sitting_at_any_time
@@ -1256,13 +1256,13 @@ theorem section110_premier_may_summon_extraordinary_sitting_at_any_time
     s.premierMaySummonExtraordinarySitting ∧
     s.premierMaySummonAtAnyTime ∧
     s.extraordinarySittingConductsSpecialBusiness := by
-  rcases h with ⟨_, _, _, hSummon, hAnyTime, hSpecial, _⟩
+  rcases h with ⟨_, _, _, hSummon, hAnyTime, hSpecial, _, _, _, _, _, _, _, _, _⟩
   exact ⟨hSummon, hAnyTime, hSpecial⟩
 
 theorem section110_legislature_may_determine_ordinary_sitting_place
     (s : ProvincialLegislatureSittings) (h : s.valid) :
     s.legislatureMayDetermineOrdinarySittingPlace := by
-  rcases h with ⟨_, _, _, _, _, _, _, hPlace, _⟩
+  rcases h with ⟨_, _, _, _, _, _, hPlace, _, _, _, _, _, _, _, _⟩
   exact hPlace
 
 theorem section111_speaker_and_deputy_must_be_elected_when_required
@@ -1270,14 +1270,16 @@ theorem section111_speaker_and_deputy_must_be_elected_when_required
     (h : s.valid)
     (hElectionRequired : s.firstSittingAfterElectionOrVacancyToFill) :
     s.speakerAndDeputyElectedFromMembers :=
-  h.2.2.2.2.2.2.2 hElectionRequired
+  by
+    rcases h with ⟨_, _, _, _, _, _, _, hElection, _, _, _, _, _, _, _⟩
+    exact hElection hElectionRequired
 
 theorem section111_presiding_authority_and_schedule3_procedure
     (s : ProvincialLegislatureSittings) (h : s.valid) :
     s.judgeDesignatedByChiefJusticePresidesOverSpeakerElection ∧
     s.speakerPresidesOverDeputySpeakerElection ∧
     s.schedule3PartAProcedureApplied := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, hJudge, hSpeaker, hSchedule, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, hJudge, hSpeaker, hSchedule, _, _, _, _⟩
   exact ⟨hJudge, hSpeaker, hSchedule⟩
 
 theorem section111_removal_resolution_requires_majority_of_members_present
@@ -1285,13 +1287,15 @@ theorem section111_removal_resolution_requires_majority_of_members_present
     (h : s.valid)
     (hResolution : s.removalResolutionAdopted) :
     s.membersPresentWhenRemovalResolutionAdopted * 2 > s.totalMembers :=
-  h.2.2.2.2.2.2.2.2.2.1 hResolution
+  by
+    rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hRemovalQuorum, _, _⟩
+    exact hRemovalQuorum hResolution
 
 theorem section111_other_presiding_officers_may_be_elected_under_rules
     (s : ProvincialLegislatureSittings) (h : s.valid) :
     s.legislatureMayElectOtherPresidingOfficersUnderRulesAndOrders ∧
     s.otherPresidingOfficersElectedFromMembers := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, hMayElect, hMembers⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hMayElect, hMembers⟩
   exact ⟨hMayElect, hMembers⟩
 
 /-- Section 112: distinct quorum thresholds for Bills and other questions;
