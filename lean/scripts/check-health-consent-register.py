@@ -46,7 +46,7 @@ def main() -> None:
         raise SystemExit("Human-subject research consent and ethics-committee provisions must remain linked")
     if "reasonable person" not in by_id["CASE-001"]["proposition_recorded"] or "not a s 12(2)(c)" not in by_id["CASE-001"]["model_link"]:
         raise SystemExit("Castell must remain a treatment-disclosure authority, not an experimentation holding")
-    if "unnecessary to decide the correctness" not in by_id["CASE-002"]["proposition_recorded"] or "not authority approving or overruling" not in by_id["CASE-002"]["limitations"]:
+    if "unnecessary to decide the correctness" not in by_id["CASE-002"]["proposition_recorded"] or "Not authority approving or overruling" not in by_id["CASE-002"]["limitations"]:
         raise SystemExit("Broude must preserve its express non-decision on Castell")
     if "no allegation" not in by_id["CASE-003"]["proposition_recorded"] or "did not decide a s 12(2)(c)" not in by_id["CASE-003"]["limitations"]:
         raise SystemExit("Oliver must remain a negative boundary example, not a s 12(2)(c) merits holding")
