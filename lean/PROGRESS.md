@@ -809,3 +809,9 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 
 - Lean CI runs 2024–2027 exposed a failing auxiliary theorem intended to derive the state-service exception alternatives from a negated disqualification predicate. Removed that auxiliary theorem rather than retain a defective proof. The substantive eligibility predicate continues to encode both constitutional exceptions directly.
 - Section 47 remains unverified until the next full Lean CI run passes. Its milestone remains unchecked.
+
+
+### Section 48 audit inventory treatment
+
+- Section 48 is an unnumbered standalone provision rather than a numbered subsection/paragraph in the clause inventory. The audit validator correctly rejected a synthetic `48(1)` row because it is not an indexed clause.
+- Removed the invented audit/queue row while retaining the clause-specific Lean structure and the progress/milestone documentation. The standalone provision remains covered in the formalisation; it is not misrepresented as a numbered subsection.

@@ -1234,17 +1234,23 @@ theorem section49_3_election_failure_or_set_aside_requires_repeat_election
 polling for its successor. -/
 structure Section49CaretakerCompetence where
   dissolutionOrExpiryDay : Nat
+  competenceBeginsOnDissolutionOrExpiry : Prop
+  assemblyRemainsCompetentThroughFinalDay : Prop
   finalDayOfAssemblyCompetence : Nat
   firstPollingDayForNextAssembly : Nat
 
 def Section49CaretakerCompetence.valid
     (c : Section49CaretakerCompetence) : Prop :=
+  c.competenceBeginsOnDissolutionOrExpiry ∧
+  c.assemblyRemainsCompetentThroughFinalDay ∧
   c.dissolutionOrExpiryDay ≤ c.finalDayOfAssemblyCompetence ∧
   c.finalDayOfAssemblyCompetence + 1 = c.firstPollingDayForNextAssembly
 
 theorem section49_4_assembly_competence_runs_until_day_before_polling
     (c : Section49CaretakerCompetence) (h : c.valid) :
-    c.finalDayOfAssemblyCompetence + 1 = c.firstPollingDayForNextAssembly := h.2
+    c.assemblyRemainsCompetentThroughFinalDay ∧
+      c.finalDayOfAssemblyCompetence + 1 = c.firstPollingDayForNextAssembly :=
+  ⟨h.2.1, h.2.2.2⟩
 
 /-- Section 50(1): both a majority resolution of all Assembly members and
 three years since election trigger the President's dissolution duty. -/
