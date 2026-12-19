@@ -322,7 +322,7 @@ theorem section60_permanent_delegates_follow_section61_2
     (d : Section60ProvincialDelegation)
     (h : d.valid) :
     d.sixPermanentDelegatesAppointedUnderSection61_2 :=
-  h.2.2.2.2.2.1
+  h.2.2.2.2.2.2.1
 
 /-- Section 60(1): the NCOP has one ten-member delegation from each of
 the nine provinces. This list models the composition constraints, not the
