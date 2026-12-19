@@ -5,7 +5,7 @@
 - Tightened both section 102 representations with the ballot bound that votes in favour cannot exceed total National Assembly membership. Added a direct proof anchor for the bounded absolute-majority threshold and separate consequence proofs for the two motion targets.
 - Updated every Chapter 5 audit row and matching remediation-queue row for sections 96–102 with the new proof anchors. Existing statuses remain PARTIAL / HISTORICAL_SOURCE_ONLY; no current-law or factual-compliance conclusion is made.
 - Ontology review: no new concept or relationship is required; existing Institution, Actor, Duty, Power, Competence and Procedure concepts cover these refinements.
-- Verification: Lean build and repository validators are triggered by this direct commit. CI result must be checked before treating this increment as technically verified.
+- Verification: Lean CI run [2120](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50543133018) compiled 36/37 targets but failed in the new section 102 resignation proof because its conjunction projection selected the wrong component. Corrected the projection in commit `9b55c46ded741beda47e53f51218b7b6068e55c0`; the run predates that correction. A fresh full validator result is not yet available, so this increment remains technically unverified.
 
 # Formalisation progress and outstanding work
 
