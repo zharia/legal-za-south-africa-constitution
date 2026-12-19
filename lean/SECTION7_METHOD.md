@@ -46,6 +46,30 @@ extent of section 7(2) obligations is the implicated right itself. The duty
 must therefore not be reduced to a generic checklist detached from the
 guarantee.
 
+
+### Right-specific protective authority: life (section 11)
+
+*Carmichele v Minister of Safety and Security and Another* [2001] ZACC 22,
+paras 44–45, supplies an initial Constitutional Court authority pointer for
+the section 11 **protect** inquiry. The Court held that the State and its
+organs are bound not to infringe the rights to life, dignity and freedom and
+security, and that in appropriate circumstances a positive component
+requires appropriate protection through laws and structures. In discussing
+the right to life, the judgment adopted the proposition that preventive
+operational measures may be required in well-defined circumstances where an
+individual's life is at risk from another person's criminal acts.
+
+This is deliberately an authority pointer, not a completed test or model.
+The judgment arose from particular police and prosecutorial omissions and a
+delict claim. It does not impose strict liability, a guarantee against all
+private violence, or an automatic operational duty whenever harm is
+foreseeable. The precise risk threshold, knowledge, reasonableness, causation,
+wrongfulness and later doctrinal treatment require further authority review
+and a defined factual context. Accordingly only the 11 / life / protect
+cell receives this additional citation; the other three life cells remain
+without a proposition-specific Carmichele mapping. All four life cells
+remain contextually and factually UNASSESSED.
+
 Socio-economic rights require additional, right-specific analysis. In
 `Government of the Republic of South Africa v Grootboom` [2000] ZACC 19 and
 `Minister of Health v Treatment Action Campaign (No 2)` [2002] ZACC 15,
