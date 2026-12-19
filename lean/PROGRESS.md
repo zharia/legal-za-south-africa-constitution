@@ -920,7 +920,7 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - Technical verification of this increment is pending. Current-law wording, amendment commencement, implementing legislation, Council rules and independent legal review remain outstanding. Sections 61–62 remain PARTIAL / HISTORICAL_SOURCE_ONLY.
 
 
-## Section 63–65 NCOP sittings, presiding officers and decisions — 19 December 2026
+## Section 63–65 NCOP sittings, presiding officers and decisions — 19 December 2026 (verified)
 
 - Added clause-specific Section 63 models for Council control of its sitting calendar, presidential summoning of extraordinary sittings for special business, and the conjunctive conditions governing sittings away from Parliament's seat.
 - Added clause-specific Section 64 models for election of the Chairperson and two Deputies; the five-year permanent-delegate terms subject to earlier delegate-term expiry; the one-year rotating Deputy; election presiding authority; Schedule 3 Part A procedure; removal; and additional rule-bound presiding officers.
@@ -930,3 +930,19 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - Repaired the remediation queue schema: `work_status` is a workflow state (`OPEN`), while `PARTIAL` remains the separate audit coverage classification. Removed surplus columns introduced by the earlier Section 62 update. The queue validator had rejected the conflation; no Lean type error caused that failure.
 - Updated all 14 indexed Section 63–65 audit and remediation rows. All remain PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law and amendment/commencement reconciliation, review of Council rules and Schedule 3, and independent legal analysis.
 - Section 64(4) in the pinned corpus carries a note that it was substituted by the Sixth Amendment Act of 2001. The model follows the displayed amended wording but does not independently certify its current legal status.
+- Verification: Lean CI workflow run **2062** ([run 50539533888](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50539533888)) completed successfully, including Lake build and verification-summary publication. This verifies compilation and repository checks for the then-current Section 63–65 increment; it does not resolve legal currency.
+
+
+## Section 66–72 NCOP participation, powers, procedure, privilege and public access — 19 December 2026
+
+- Added clause-specific Section 66 representation distinguishing the permissive attendance/speaking rights of Cabinet members and Deputy Ministers (without a vote) from the Council's power to require attendance by specified national or provincial executive actors.
+- Added a standalone Section 67 model for up to ten part-time local-government representatives designated by organised local government under section 163, representing different municipal categories, participating when necessary and without a vote. The pinned provision does not mention traditional leaders; the legacy aggregate model comment was corrected to avoid implying that it does.
+- Added Section 68 legislative-power predicates preserving the Council's Chapter-bound legislative consideration powers, Schedule 4 and section 76(3) initiation/preparation routes, and the express money-Bill exclusion.
+- Added Section 69 evidence/information predicates for sworn/affirmed evidence, document production, reports, interested submissions and compulsion under national legislation OR Council rules and orders. The alternative legal basis is preserved rather than incorrectly requiring both.
+- Added Section 70 predicates for internal control, rule-making values, committee architecture, participation of all provinces and minority-party participation when section 75 applies.
+- Added Section 71 actor scope, freedom of speech subject to Council rules, proceeding-related immunities, permissive additional statutory privileges and the direct-charge treatment of permanent-member remuneration.
+- Added Section 72 duties of public involvement, open business and public sittings, reasonable access/search measures, and the conjunctive reasonableness/justifiability condition on committee exclusion.
+- Added direct theorem anchors and mapped all 30 indexed Section 66 and 68–72 audit rows and their remediation-queue counterparts to the clause-specific structures. Section 67 is a standalone unnumbered provision in the pinned corpus and was modelled separately; it was not assigned an artificial subsection number in the clause inventory.
+- Existing Section 72 public-participation authority models (including *Doctors for Life* and the BHF information-sufficiency analysis) remain distinct from the new constitutional source predicates; they do not turn factual compliance into a theorem.
+- All these clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY pending current consolidated text, amendment/commencement reconciliation, applicable legislation and Council rules, contextual authority review, factual application and independent legal review.
+- Verification of the Section 66–72 increment is pending CI.
