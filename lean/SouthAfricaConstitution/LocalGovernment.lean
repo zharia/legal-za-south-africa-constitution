@@ -285,7 +285,23 @@ def MunicipalCouncilVote.bylawProcedureSatisfied
 publication conditions in section 160(4). -/
 def MunicipalCouncilVote.validBylawDecision
     (v : MunicipalCouncilVote) : Prop :=
-  v.passingBylaw → v.validDecision ∧ v.bylawProcedureSatisfied
+  v.passingBylaw →
+    v.validDecision ∧
+    v.votesFor * 2 > v.totalMembers ∧
+    v.bylawProcedureSatisfied
+
+theorem municipal_bylaw_vote_requires_majority_of_all_members
+    (v : MunicipalCouncilVote) (h : v.validBylawDecision)
+    (hBylaw : v.passingBylaw) :
+    v.votesFor * 2 > v.totalMembers :=
+  (h hBylaw).2.1
+
+theorem municipal_bylaw_requires_notice_and_publication
+    (v : MunicipalCouncilVote) (h : v.validBylawDecision)
+    (hBylaw : v.passingBylaw) :
+    v.allMembersGivenReasonableBylawNotice ∧
+      v.proposedBylawPublishedForPublicComment :=
+  (h hBylaw).2.2
 
 structure MunicipalCouncilOpenProceedings where
   businessConductedOpenly : Prop
