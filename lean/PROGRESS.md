@@ -1,3 +1,11 @@
+## Validation reconciliation — Chapter 6 Sections 103–105 (19 December 2026)
+
+- Section 103 and Section 104 Lean models and repository validators passed in CI run [50544439161](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50544439161), commit `a4ad0c3`. This run also validated the corrected Section 102 resignation proof in the Executive module.
+- Section 105 Lean model passed in CI run [50544495680](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50544495680), commit `a41bdc9`.
+- The intermediate audit-only commit failed the remediation-queue trace check because the audit had been updated before its paired queue update. The queue was synchronised in `d7c2c27`; CI run [50544518707](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50544518707) then passed the Lean build and all repository validators.
+- The complete documentation state at commit `45df737` also passed CI run [50544531450](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50544531450).
+- These results establish technical compilation and repository-ledger validation only. Sections 103–105 remain PARTIAL / HISTORICAL_SOURCE_ONLY pending authoritative current-law reconciliation and independent legal review.
+
 ## Latest increment — Chapter 6, Section 105 provincial legislature composition and election (19 December 2026)
 
 - Added direct proof anchors for each Section 105(1) electoral-system condition: national prescription, use of the province's segment of the common voters roll, minimum voting age of 18, and general proportional representation.
