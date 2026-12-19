@@ -782,4 +782,49 @@ theorem section164_provincial_residual_legislation_requires_framework
     r.provincialLegislationWithinNationalFramework := by
   exact h.2.resolve_left hNotNational |>.2
 
+
+/-! ## Direct proof anchors for Sections 151–153 -/
+
+/-- Section 151(1): the municipal local-government sphere covers the whole
+territory of the Republic. -/
+theorem section151_requires_municipal_establishment_for_whole_republic
+    (m : MunicipalityStatus) (h : m.compliant) :
+    m.establishedForWholeRepublic := h.1
+
+/-- Section 151(2): municipal executive and legislative authority is vested
+in the Municipal Council. -/
+theorem section151_vests_municipal_authority_in_council
+    (m : MunicipalityStatus) (h : m.compliant) :
+    m.authorityVestedInMunicipalCouncil := h.2.1
+
+/-- Section 151(3): municipal self-government is exercised on the
+municipality's own initiative, subject to the Constitution and national and
+provincial legislation. -/
+theorem section151_self_government_is_subject_to_higher_law
+    (m : MunicipalityStatus) (h : m.compliant) :
+    m.governsLocalAffairsOnOwnInitiative ∧
+      m.subjectToConstitutionAndNationalProvincialLaw :=
+  ⟨h.2.2.1, h.2.2.2.1⟩
+
+/-- Section 151(4): neither national nor provincial government may compromise
+or impede municipal ability or rights to exercise powers and functions. -/
+theorem section151_protects_municipal_power_and_function
+    (m : MunicipalityStatus) (h : m.compliant) :
+    m.higherSphereDoesNotCompromiseMunicipalPowers := h.2.2.2.2.2
+
+/-- Section 152(1): the source text enumerates exactly five local-government
+objects. This is a structural count, not a claim that the objects are
+exhaustively interpreted. -/
+theorem section152_enumerates_five_objects :
+    section152Objects.length = 5 := by rfl
+
+/-- Section 153(1): the three municipal developmental duties are conjunctive,
+including participation in national and provincial development programmes. -/
+theorem section153_requires_all_developmental_duties
+    (d : MunicipalDevelopmentDuty) (h : d.compliant) :
+    d.prioritisesBasicCommunityNeedsInAdministrationBudgetingAndPlanning ∧
+      d.promotesSocialAndEconomicDevelopment ∧
+      d.participatesInNationalAndProvincialDevelopmentProgrammes :=
+  ⟨h.1, h.2.1, h.2.2.1⟩
+
 end SouthAfricaConstitution.LocalGovernment
