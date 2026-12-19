@@ -30,7 +30,8 @@ def JudicialAuthority.compliant (j : JudicialAuthority) : Prop :=
   j.courtOrdersBindPersonsAndOrgansToWhichTheyApply ∧
   j.chiefJusticeHeadsJudiciaryAndMonitorsNorms
 
-/-- Ontology: `ZA-CONST:Institution`. -/\ninductive Court where
+/-- Ontology: `ZA-CONST:Institution`. -/
+inductive Court where
   | constitutionalCourt
   | supremeCourtOfAppeal
   | highCourtOfSouthAfrica
