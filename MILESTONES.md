@@ -222,4 +222,7 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 
 - [ ] Sections 61–62: clause-specific NCOP delegate entitlement, allocation, permanent-delegate eligibility, tenure, cessation, vacancies and oath models are implemented; source omissions are recorded without reconstructing text. Technical verification pending after the audit validator identified the missing source-omission declaration for section 61(2)(b). Both sections remain PARTIAL / HISTORICAL_SOURCE_ONLY pending CI, current-law reconciliation and independent legal review.
 
-- [ ] Sections 63–65: clause-specific NCOP sitting, presiding-officer and provincial voting models implemented; audit/queue mappings updated. Awaiting full CI verification and current-law review. Status remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+- [x] Sections 63–65: clause-specific NCOP sitting, presiding-officer and provincial voting models implemented; audit/queue mappings updated. Lean CI **2062** passed (run [50539533888](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50539533888)), including the Lake build and verification summary. Remains PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law and independent legal review.
+
+
+- [ ] Sections 66–72: clause-specific NCOP executive participation, local-government participation, legislative powers, evidence and information, internal rules, privilege, and public access/involvement have been implemented and mapped to the audit and remediation queue. CI verification pending. All remain PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation, amendment/commencement review and independent legal analysis.
