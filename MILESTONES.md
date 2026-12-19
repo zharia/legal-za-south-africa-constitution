@@ -75,7 +75,7 @@ The golden path is, in order: (1) complete and provenance-pin the constitutional
 
 - [x] Section 42(2): represent National Assembly and NCOP participation separately, retain the express cross-reference to the Constitution's legislative procedures, and prove both components of the conjunction. The clause remains PARTIAL pending broader review/current-law reconciliation.
 - [x] Section 42(3): represent the Assembly's two express purposes and four listed means separately, with a projection proof for each. Lean CI run 1952 and deployment run 2154 passed; the clause remains PARTIAL pending broader review/current-law reconciliation.
-- [ ] Section 42(4): represent the NCOP's two stated purposes and two listed means separately, preserving the express qualifier 'mainly' so the listed means are not treated as exhaustive. Pending Lean CI; the clause remains PARTIAL pending broader review/current-law reconciliation.
+- [x] Section 42(4): represent the NCOP's two stated purposes and two listed means separately, preserving the express qualifier 'mainly' so the listed means are not treated as exhaustive. Lean CI run 1959 and deployment run 2161 passed; the clause remains PARTIAL pending broader review/current-law reconciliation.
 
 - [x] Refine section 41(1)(g) to preserve the three express integrity dimensions (geographical, functional and institutional) as separate Lean fields with direct projection proofs.
 - [x] Refine section 41(1)(h)(iii) to preserve its two express actions (informing and consulting) as distinct Lean fields and inventory entries; retain the six parent-level cooperation mechanisms rather than incorrectly counting the two verbs as separate subparagraphs.
