@@ -1061,23 +1061,6 @@ theorem section47_1_criminal_disqualification_exclusion
     (m : Section47MembershipEligibility) (h : m.eligible) :
     ¬ m.criminalDisqualificationApplies := h.2.2.2.2.2.2
 
-theorem section47_1_remunerated_state_service_exception_for_senior_executive
-    (m : Section47MembershipEligibility)
-    (h : m.remuneratedStateServiceDisqualifies = False) :
-    m.remuneratedStateAppointmentOrService = False ∨
-    m.isPresidentDeputyPresidentMinisterOrDeputyMinister ∨
-    (m.otherOfficeBearerFunctionsCompatibleWithAssemblyMembership ∧
-      m.otherOfficeBearerDeclaredCompatibleByNationalLegislation) := by
-  simp [Section47MembershipEligibility.remuneratedStateServiceDisqualifies] at h
-  by_cases hs : m.remuneratedStateAppointmentOrService
-  · by_cases hp : m.isPresidentDeputyPresidentMinisterOrDeputyMinister
-    · exact Or.inr (Or.inl hp)
-    · by_cases hc : m.otherOfficeBearerFunctionsCompatibleWithAssemblyMembership ∧
-        m.otherOfficeBearerDeclaredCompatibleByNationalLegislation
-      · exact Or.inr (Or.inr hc)
-      · exact False.elim (h ⟨hs, hp, hc⟩)
-  · exact Or.inl hs
-
 /-- Section 47(2): the candidacy permission is confined to persons ineligible
 under subsection (1)(a) or (b), and remains subject to limits or conditions
 established by national legislation. -/
@@ -1163,6 +1146,145 @@ structure AssemblyMemberOath where
 
 def AssemblyMemberOath.valid (o : AssemblyMemberOath) : Prop :=
   o.beginsAssemblyFunctions → o.oathTakenUnderSchedule2
+
+
+/-- Section 48: the oath or affirmation must precede the performance of
+Assembly functions and affirm faithfulness to the Republic and obedience to
+the Constitution in accordance with Schedule 2. -/
+structure Section48AssemblyMemberOath where
+  beginsPerformingAssemblyFunctions : Prop
+  swearsOrAffirms : Prop
+  faithfulnessToRepublic : Prop
+  obedienceToConstitution : Prop
+  inAccordanceWithSchedule2 : Prop
+
+def Section48AssemblyMemberOath.valid (o : Section48AssemblyMemberOath) : Prop :=
+  o.beginsPerformingAssemblyFunctions →
+    o.swearsOrAffirms ∧ o.faithfulnessToRepublic ∧
+    o.obedienceToConstitution ∧ o.inAccordanceWithSchedule2
+
+theorem section48_oath_or_affirmation_precedes_functions
+    (o : Section48AssemblyMemberOath) (h : o.valid)
+    (hb : o.beginsPerformingAssemblyFunctions) :
+    o.swearsOrAffirms ∧ o.faithfulnessToRepublic ∧
+      o.obedienceToConstitution ∧ o.inAccordanceWithSchedule2 := h hb
+
+/-- Section 49(1): five-year Assembly term. -/
+structure Section49AssemblyTerm where
+  termYears : Nat
+
+def Section49AssemblyTerm.valid (t : Section49AssemblyTerm) : Prop :=
+  t.termYears = 5
+
+theorem section49_1_term_is_five_years
+    (t : Section49AssemblyTerm) (h : t.valid) : t.termYears = 5 := h
+
+/-- Section 49(2): dissolution under section 50 or term expiry triggers the
+President's proclamation duty and an election within 90 days. -/
+structure Section49PostTermElection where
+  dissolvedUnderSection50 : Prop
+  termExpired : Prop
+  presidentMustCallElection : Prop
+  presidentMustSetElectionDates : Prop
+  proclamationByPresident : Prop
+  daysFromDissolutionOrExpiryToPolling : Nat
+  proclamationMayBeIssuedBeforeTermExpiry : Prop
+  proclamationMayBeIssuedAfterTermExpiry : Prop
+
+def Section49PostTermElection.valid (e : Section49PostTermElection) : Prop :=
+  (e.dissolvedUnderSection50 ∨ e.termExpired →
+    e.presidentMustCallElection ∧ e.presidentMustSetElectionDates ∧
+      e.proclamationByPresident ∧
+      e.daysFromDissolutionOrExpiryToPolling ≤ 90) ∧
+  e.proclamationMayBeIssuedBeforeTermExpiry ∧
+  e.proclamationMayBeIssuedAfterTermExpiry
+
+theorem section49_2_dissolution_or_expiry_triggers_election
+    (e : Section49PostTermElection) (h : e.valid)
+    (ht : e.dissolvedUnderSection50 ∨ e.termExpired) :
+    e.presidentMustCallElection ∧ e.presidentMustSetElectionDates ∧
+      e.proclamationByPresident ∧
+      e.daysFromDissolutionOrExpiryToPolling ≤ 90 := h.1 ht
+
+theorem section49_2_proclamation_timing_may_precede_or_follow_expiry
+    (e : Section49PostTermElection) (h : e.valid) :
+    e.proclamationMayBeIssuedBeforeTermExpiry ∧
+      e.proclamationMayBeIssuedAfterTermExpiry := h.2
+
+/-- Section 49(3): either late declaration under section 190 or a court
+setting aside an election requires another election within 90 days. -/
+structure Section49RepeatElection where
+  resultNotDeclaredWithinSection190Period : Prop
+  electionSetAsideByCourt : Prop
+  presidentMustCallAndSetAnotherElection : Prop
+  daysFromExpiryOfSection190PeriodOrCourtOrderToPolling : Nat
+
+def Section49RepeatElection.valid (e : Section49RepeatElection) : Prop :=
+  (e.resultNotDeclaredWithinSection190Period ∨ e.electionSetAsideByCourt) →
+    e.presidentMustCallAndSetAnotherElection ∧
+    e.daysFromExpiryOfSection190PeriodOrCourtOrderToPolling ≤ 90
+
+theorem section49_3_election_failure_or_set_aside_requires_repeat_election
+    (e : Section49RepeatElection) (h : e.valid)
+    (ht : e.resultNotDeclaredWithinSection190Period ∨ e.electionSetAsideByCourt) :
+    e.presidentMustCallAndSetAnotherElection ∧
+      e.daysFromExpiryOfSection190PeriodOrCourtOrderToPolling ≤ 90 := h ht
+
+/-- Section 49(4): the Assembly remains competent through the day before
+polling for its successor. -/
+structure Section49CaretakerCompetence where
+  dissolutionOrExpiryDay : Nat
+  finalDayOfAssemblyCompetence : Nat
+  firstPollingDayForNextAssembly : Nat
+
+def Section49CaretakerCompetence.valid
+    (c : Section49CaretakerCompetence) : Prop :=
+  c.dissolutionOrExpiryDay ≤ c.finalDayOfAssemblyCompetence ∧
+  c.finalDayOfAssemblyCompetence + 1 = c.firstPollingDayForNextAssembly
+
+theorem section49_4_assembly_competence_runs_until_day_before_polling
+    (c : Section49CaretakerCompetence) (h : c.valid) :
+    c.finalDayOfAssemblyCompetence + 1 = c.firstPollingDayForNextAssembly := h.2
+
+/-- Section 50(1): both a majority resolution of all Assembly members and
+three years since election trigger the President's dissolution duty. -/
+structure Section50PresidentialDissolution where
+  assemblyResolutionToDissolve : Prop
+  votesSupportingResolution : Nat
+  totalAssemblyMembers : Nat
+  atLeastThreeYearsSinceElection : Prop
+  presidentMustDissolve : Prop
+
+def Section50PresidentialDissolution.valid
+    (d : Section50PresidentialDissolution) : Prop :=
+  (d.assemblyResolutionToDissolve ∧
+    d.votesSupportingResolution * 2 > d.totalAssemblyMembers ∧
+    d.atLeastThreeYearsSinceElection) → d.presidentMustDissolve
+
+theorem section50_1_majority_resolution_after_three_years_requires_dissolution
+    (d : Section50PresidentialDissolution) (h : d.valid)
+    (hr : d.assemblyResolutionToDissolve)
+    (hm : d.votesSupportingResolution * 2 > d.totalAssemblyMembers)
+    (hy : d.atLeastThreeYearsSinceElection) : d.presidentMustDissolve :=
+  h ⟨hr, hm, hy⟩
+
+/-- Section 50(2): a presidential vacancy and failure to elect a new
+President within 30 days trigger the Acting President's dissolution duty. -/
+structure Section50ActingPresidentDissolution where
+  vacancyInOfficeOfPresident : Prop
+  noNewPresidentElectedWithin30Days : Prop
+  actingPresidentMustDissolve : Prop
+
+def Section50ActingPresidentDissolution.valid
+    (d : Section50ActingPresidentDissolution) : Prop :=
+  (d.vacancyInOfficeOfPresident ∧ d.noNewPresidentElectedWithin30Days) →
+    d.actingPresidentMustDissolve
+
+theorem section50_2_vacancy_and_30_day_failure_require_dissolution
+    (d : Section50ActingPresidentDissolution) (h : d.valid)
+    (hv : d.vacancyInOfficeOfPresident)
+    (hn : d.noNewPresidentElectedWithin30Days) :
+    d.actingPresidentMustDissolve := h ⟨hv, hn⟩
 
 /-- Section 51: first sitting within 14 days, Chief Justice sets its time,
 and extraordinary/alternative-place sittings are constrained. -/

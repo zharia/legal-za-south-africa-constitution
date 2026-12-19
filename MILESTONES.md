@@ -203,3 +203,6 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - [x] Section 46: clause-specific formalisation of the Assembly's membership range, electoral-system conditions in subsection (1), and statutory membership-formula duty in subsection (2). Lean CI run 2023 and deployment 2225 passed. Remains PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
 
 - [ ] Section 47: clause-specific formalisation of eligibility, each disqualification and exception, the limited candidacy permission, the three membership-loss grounds, and statutory vacancy filling. Retain PARTIAL / HISTORICAL_SOURCE_ONLY status pending current-law reconciliation and independent legal review.
+
+- [ ] Section 48: formalise the oath/affirmation timing, substance and Schedule 2 incorporation. Retain PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
+- [ ] Sections 49–50: formalise the Assembly term, election triggers and deadlines, caretaker competence, and the two distinct mandatory dissolution routes. Preserve all timing and majority thresholds. Retain PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.

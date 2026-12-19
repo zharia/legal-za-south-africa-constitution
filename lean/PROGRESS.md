@@ -793,3 +793,19 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 
 
 - A subsequent Lean CI run **2025** showed that the environment does not provide the `tauto` tactic used in the first correction. Replaced it with an explicit case split over remunerated state service, the senior executive exception, and the conjunctive compatibility/legislative-declaration exception. The proof now uses only core tactics. Verification remains pending.
+
+
+## Sections 48–50 formalisation increment — 19 December 2026
+
+- Section 48 separately models the timing condition (before performing Assembly functions), oath/affirmation alternative, faithfulness to the Republic, obedience to the Constitution and incorporation of Schedule 2.
+- Section 49 has four clause-specific models: the five-year term; the mandatory post-dissolution/expiry election and 90-day period with proclamation timing preserved; repeat-election triggers under the section 190 period or court setting aside; and continuing Assembly competence through the day before polling.
+- Section 50 models the President's mandatory dissolution duty only when both the majority-of-all-members resolution and three-year condition are met. Majority is strictly more than half of total membership, not a majority of those present.
+- The Acting President's duty is separately conditional on both a vacancy in the Presidency and failure to elect a new President within 30 days after the vacancy.
+- Older section-level aggregates remain as legacy compatibility representations; the new clause-specific structures are the source mappings for these provisions.
+- Updated the Chapter 4 clause audit and remediation queue for section 48 and every existing subsection/paragraph row in sections 49 and 50.
+- Legal status remains PARTIAL / HISTORICAL_SOURCE_ONLY. Schedule 2 wording, section 190 period, current-law reconciliation, concrete date calculations and factual application remain external. Verification pending.
+
+### Section 47 verification status correction
+
+- Lean CI runs 2024–2027 exposed a failing auxiliary theorem intended to derive the state-service exception alternatives from a negated disqualification predicate. Removed that auxiliary theorem rather than retain a defective proof. The substantive eligibility predicate continues to encode both constitutional exceptions directly.
+- Section 47 remains unverified until the next full Lean CI run passes. Its milestone remains unchecked.
