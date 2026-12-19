@@ -1678,6 +1678,7 @@ theorem section117_members_and_permanent_delegates_have_protected_speech
 
 theorem section117_immunity_covers_enumerated_liabilities_and_material
     (p : ProvincialLegislaturePrivilege) (h : p.valid) :
+    p.immunityAppliesToMembersAndPermanentDelegates ∧
     p.noCivilOrCriminalProceedingsForProtectedLegislativeMaterial ∧
     p.noArrestForProtectedLegislativeMaterial ∧
     p.noImprisonmentForProtectedLegislativeMaterial ∧
