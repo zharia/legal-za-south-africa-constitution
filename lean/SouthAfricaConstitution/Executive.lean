@@ -10,7 +10,7 @@ constitutional thresholds and temporal conditions explicit.
 
 namespace SouthAfricaConstitution.Executive
 
-/-- Section 83: constitutional office and core obligations of the President. -/
+/-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:Actor` and `ZA-CONST:Duty`. Section 83: constitutional office and core obligations of the President. -/
 structure PresidentialOffice where
   headOfState : Prop
   headOfNationalExecutive : Prop
@@ -21,7 +21,7 @@ def PresidentialOffice.compliant (p : PresidentialOffice) : Prop :=
   p.headOfState ∧ p.headOfNationalExecutive ∧
   p.upholdsDefendsAndRespectsConstitution ∧ p.promotesNationalUnityAndRepublic
 
-/-- Section 84(1)–(2): enumerated presidential powers and responsibilities.
+/-- Ontology: `ZA-CONST:Power` and `ZA-CONST:Competence`. Section 84(1)–(2): enumerated presidential powers and responsibilities.
 The model distinguishes the President's general constitutional/statutory
 authority from the specific Head-of-State functions listed in subsection (2). -/
 inductive PresidentialFunction where
@@ -51,7 +51,7 @@ def section84EnumeratedFunctions : List PresidentialFunction :=
 theorem section84_has_eleven_enumerated_function_classes :
     section84EnumeratedFunctions.length = 11 := by rfl
 
-structure PresidentialPowers where
+/-- Ontology: `ZA-CONST:Power` and `ZA-CONST:Competence`. -/\nstructure PresidentialPowers where
   powersEntrustedByConstitutionOrLegislation : Prop
   function : PresidentialFunction
   statutoryReferendumAuthorisedByAct : Prop
@@ -66,7 +66,7 @@ def PresidentialPowers.valid (p : PresidentialPowers) : Prop :=
    | _ => True)
 
 /-- Section 85(2): executive functions exercised by the President with Cabinet. -/
-inductive ExecutiveFunction where
+/-- Ontology: `ZA-CONST:Power` and `ZA-CONST:Competence`. -/\ninductive ExecutiveFunction where
   | implementNationalLegislation
   | developAndImplementNationalPolicy
   | coordinateDepartmentsAndAdministrations
@@ -79,7 +79,7 @@ def section85ExecutiveFunctions : List ExecutiveFunction :=
   , .coordinateDepartmentsAndAdministrations, .prepareAndInitiateLegislation
   , .otherConstitutionalOrStatutoryExecutiveFunction ]
 
-/-- Section 85(1)–(2): executive authority is vested in the President and
+/-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:Power` and `ZA-CONST:Competence`. Section 85(1)–(2): executive authority is vested in the President and
 exercised together with Cabinet through the enumerated functions. -/
 structure NationalExecutiveAuthority where
   authorityVestedInPresident : Prop
