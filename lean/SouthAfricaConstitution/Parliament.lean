@@ -281,6 +281,38 @@ theorem section44_3_basis_is_one_of_the_two_alternatives
       i.basis = .incidentalToEffectiveExercise := by
   cases i.basis <;> simp
 
+/-- Section 44(4): the constitutional constraint applies when Parliament
+exercises its legislative authority. The text's three propositions remain
+distinct: the exclusive stated source of binding, action in accordance with
+the Constitution, and action within its limits. -/
+structure ParliamentSection44ConstitutionalConstraint where
+  exercisingLegislativeAuthority : Prop
+  boundOnlyByTheConstitution : Prop
+  mustActInAccordanceWithTheConstitution : Prop
+  mustActWithinTheLimitsOfTheConstitution : Prop
+
+def ParliamentSection44ConstitutionalConstraint.valid
+    (c : ParliamentSection44ConstitutionalConstraint) : Prop :=
+  c.exercisingLegislativeAuthority →
+    c.boundOnlyByTheConstitution ∧
+    c.mustActInAccordanceWithTheConstitution ∧
+    c.mustActWithinTheLimitsOfTheConstitution
+
+theorem section44_4_parliament_bound_only_by_constitution
+    (c : ParliamentSection44ConstitutionalConstraint)
+    (h : c.valid) (hExercise : c.exercisingLegislativeAuthority) :
+    c.boundOnlyByTheConstitution := (h hExercise).1
+
+theorem section44_4_parliament_must_act_in_accordance
+    (c : ParliamentSection44ConstitutionalConstraint)
+    (h : c.valid) (hExercise : c.exercisingLegislativeAuthority) :
+    c.mustActInAccordanceWithTheConstitution := (h hExercise).2.1
+
+theorem section44_4_parliament_must_act_within_constitutional_limits
+    (c : ParliamentSection44ConstitutionalConstraint)
+    (h : c.valid) (hExercise : c.exercisingLegislativeAuthority) :
+    c.mustActWithinTheLimitsOfTheConstitution := (h hExercise).2.2
+
 /-- Section 44(1): distinct legislative powers conferred on the National
 Assembly and the National Council of Provinces. The scope qualifiers and
 cross-references remain explicit; this declaration does not expand sections
