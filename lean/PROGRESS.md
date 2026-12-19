@@ -490,3 +490,12 @@ Until then, the project must be described as a substantial, compiling formal mod
 
 - Follow-up validator hardening: the Carmichele provision check now recognises the section number in the register's multi-provision field, and the Dawood register guard checks the exact `humanDignity / respect` model link. The matrix guard uses the concise `Dawood [2000] ZACC 8 paras 35–37` citation recorded in the cell.
 - No workflow run or combined status was returned for the final commit series during this review; successful verification is therefore not claimed. A fresh Lean CI run is still required to close the technical verification gate.
+
+## Section 12 freedom and security authority integration — 19 December 2026
+
+- Added `S v Baloyi and Others` [1999] ZACC 19, para 11 (with paras 12–13 as context), as an initial Constitutional Court authority pointer for section 12(1)(c) and the section 7(2) duty to protect. The Court states that section 12(1)(c), read with section 7(2), directly obliges the State to protect everyone against private or domestic violence.
+- Added the authority to the case-law register and the section 12 / freedomAndSecurityOfPerson / protect matrix cell only. The matrix validator now enforces the exact citation and pinpoint; the case-law validator enforces the authority's provision, pinpoint, model link and INITIAL_REFERENCE_ONLY status.
+- The judgment also recognises overlapping protections (including bodily and psychological integrity and dignity) and the need to reconcile protective measures with fair-trial rights. Those propositions are recorded as context, not collapsed into one undifferentiated legal test.
+- Scope limitation: `Baloyi` adjudicated a reverse-onus issue under the Prevention of Family Violence Act 133 of 1993. It is not treated as an interpretation of the later Domestic Violence Act 116 of 1998 or Domestic Violence Act 14 of 2021, nor as prescribing a universal protective measure.
+- The authority remains `INITIAL_REFERENCE_ONLY`; no Lean theorem, complete doctrinal test, later-treatment audit or factual application is claimed. Section 7(2) matrix applicability and discharge statuses remain unassessed.
+- Verification of the updated validators and Lean build remains pending; no CI pass is claimed until a workflow reports success.
