@@ -827,4 +827,102 @@ theorem section153_requires_all_developmental_duties
       d.participatesInNationalAndProvincialDevelopmentProgrammes :=
   ⟨h.1, h.2.1, h.2.2.1⟩
 
+
+/-! ## Direct proof anchors for Sections 154–157 -/
+
+/-- Section 154(1): both national and provincial governments bear the
+capacity-support duty represented by the common support predicate. -/
+theorem section154_requires_intergovernmental_capacity_support
+    (s : IntergovernmentalMunicipalSupport) (h : s.compliant) :
+    s.nationalAndProvincialCapacitySupport := h.1
+
+/-- Section 154(2): affected draft legislation must be published before
+introduction, with representation opportunities for organised local
+government, municipalities and other interested persons. -/
+theorem section154_requires_prior_publication_and_representations
+    (s : IntergovernmentalMunicipalSupport) (h : s.compliant) :
+    s.draftLegislationPublishedBeforeIntroduction ∧
+      s.organisedLocalGovernmentCanMakeRepresentations ∧
+      s.municipalitiesAndInterestedPersonsCanMakeRepresentations :=
+  ⟨h.2.1, h.2.2.1, h.2.2.2⟩
+
+/-- Section 155(1)–(3): national legislation defines municipality types,
+category thresholds and the independent boundary authority; the category
+arrangement must also provide for the division of powers between category B
+and C municipalities. -/
+theorem section155_requires_national_establishment_framework
+    (f : MunicipalEstablishmentFramework) (h : f.valid) :
+    f.nationalLawDefinesMunicipalityTypesByCategory ∧
+      f.nationalLawSetsCategoryAOrBAndCThresholds ∧
+      f.independentBoundaryAuthorityEstablishedByNationalLaw ∧
+      f.nationalLawProvidesBAndCPowerDivision :=
+  ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1⟩
+
+/-- Section 155(3)(c): the division of powers between category B and C
+municipalities must account for equitable and sustainable service delivery. -/
+theorem section155_power_division_accounts_for_service_delivery
+    (f : MunicipalEstablishmentFramework) (h : f.valid) :
+    f.powerDivisionAccountsForEquitableAndSustainableServices := h.2.2.2.2.1
+
+/-- Section 155(6)–(7): provincial establishment and support functions
+remain bounded by the national framework represented in the model. -/
+theorem section155_requires_provincial_establishment_and_support
+    (f : MunicipalEstablishmentFramework) (h : f.valid) :
+    f.provinceEstablishesMunicipalitiesUnderNationalFramework ∧
+      f.provincialMonitoringAndSupportProvided ∧
+      f.provincialCapacityDevelopmentPromoted :=
+  ⟨h.2.2.2.2.2.2.1.2.1.2.1.2.1.2.1, h.2.2.2.2.2.2.1.2.1.2.1.2.2.1,
+    h.2.2.2.2.2.2.1.2.1.2.1.2.2.2⟩
+
+/-- Section 156: a municipality must satisfy the competence condition
+associated with the selected Schedule or legislative-assignment basis. -/
+theorem section156_requires_selected_competence_basis
+    (c : MunicipalCompetence) (h : c.valid) :
+    (match c.basis with
+     | .schedule4PartB => c.withinSchedule4PartB
+     | .schedule5PartB => c.withinSchedule5PartB
+     | .assignedByNationalLegislation => c.assignedByNationalLegislation
+     | .assignedByProvincialLegislation => c.assignedByProvincialLegislation) :=
+  h.1
+
+/-- Section 156(4): where local necessity, effective local administration
+and municipal capacity are present, assignment is conditioned on agreement
+and its conditions. -/
+theorem section156_assignment_requires_agreement_and_conditions
+    (a : MunicipalFunctionAssignment) (h : a.valid)
+    (hNecessary : a.relatesNecessarilyToLocalGovernment)
+    (hEffective : a.mostEffectivelyAdministeredLocally)
+    (hCapacity : a.municipalityHasAdministrativeCapacity) :
+    a.agreementAndConditionsProvided ∧ a.assignmentMade :=
+  h ⟨hNecessary, hEffective, hCapacity⟩
+
+/-- Section 157(2)–(3): the national electoral framework must provide
+proportional representation based on the municipal segment of the national
+common voters roll, with party-list ordering, and a generally proportional
+result. -/
+theorem section157_requires_proportional_electoral_framework
+    (e : MunicipalCouncilElectoralSystem) (h : e.valid) :
+    e.nationalLegislationPrescribesSystem ∧
+      e.proportionalRepresentationFromMunicipalVotersRoll ∧
+      e.partyListOrderOfPreference ∧ e.generallyProportionalResult :=
+  ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.2.1⟩
+
+/-- Section 157(4): where ward representation is used, ward delimitation
+must be undertaken by an independent authority. -/
+theorem section157_ward_delimitation_requires_independent_authority
+    (e : MunicipalCouncilElectoralSystem) (h : e.valid)
+    (hWardSystem : e.mayCombineWardRepresentation) :
+    e.wardBoundariesDelimitedByIndependentAuthority :=
+  h.2.2.2.1 hWardSystem
+
+/-- Section 157(6): appointments from another Council are constrained by
+national legislation and fair representation of that Council's parties
+and interests. -/
+theorem section157_appointments_require_fair_representation
+    (c : MunicipalCouncilComposition) (h : c.valid)
+    (hAppointed : c.appointedMembers > 0) :
+    c.appointmentAuthorisedByNationalLegislation ∧
+      c.fairRepresentationOfAppointingCouncilPartiesAndInterests :=
+  h.2 hAppointed
+
 end SouthAfricaConstitution.LocalGovernment
