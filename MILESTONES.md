@@ -199,3 +199,5 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - [x] Section 44(4): formalise Parliament's constitutional constraints in the context of exercising legislative authority, keeping “bound only by”, “in accordance with” and “within the limits of” distinct. Lean CI run 2007 passed for implementation; after correcting remediation-queue column alignment, run 2012 passed and deployment 2214 succeeded. Clause remains PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law and independent legal review.
 
 - [ ] Section 45: clause-specific formalisation of 45(1) and paragraphs (a)–(d), their enumerated subparagraphs, and 45(2) is implemented; mark technically verified only after Lean CI and deployment pass. Retain PARTIAL / HISTORICAL_SOURCE_ONLY status pending current-law reconciliation and independent legal review.
+
+- [ ] Section 46: clause-specific formalisation of the Assembly's membership range and electoral-system conditions in subsection (1), and the statutory membership-formula duty in subsection (2). Retain PARTIAL / HISTORICAL_SOURCE_ONLY status pending current-law reconciliation and independent legal review.

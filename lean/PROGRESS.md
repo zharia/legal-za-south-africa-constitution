@@ -755,3 +755,13 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - Updated the Chapter 4 clause audit and remediation queue for clauses 45(1)(a)–(d), 45(1)(d)(i)–(iv), and 45(2). All remain PARTIAL / HISTORICAL_SOURCE_ONLY: the formalisation does not determine the content of House privileges, detailed committee procedures, current legal force or factual compliance.
 - The earlier broad `JointRulesAndCommittees` aggregate remains a legacy representation; the new clause-specific structures are the operative mappings for the clauses above.
 - Verification of this consolidated increment is pending Lean CI and deployment.
+
+
+## Section 46 formalisation increment — 19 December 2026
+
+- Added `Section46NationalAssemblyComposition` for subsection (1), with separate predicates and projection theorems for the 350–400 membership range, women and men elected as members, and all four electoral-system conditions.
+- Preserved the qualifier “in general” for proportional representation. The minimum age of 18 is explicitly the minimum voting age provided by the electoral system, not an age qualification for Assembly membership.
+- Added `Section46MembershipDeterminationFormula` for subsection (2), separating the requirement for an Act of Parliament from the formula's function of determining Assembly membership numbers.
+- Updated all six section 46 audit and remediation rows (46(1), (1)(a)–(d), and (2)) to point to the clause-specific models.
+- The pre-existing `NationalAssemblyElection` aggregate remains as a legacy representation; the new structures are the clause-specific mappings.
+- Legal status remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not settle the content or current legal status of electoral legislation, the design of proportional representation, or factual compliance. Verification is pending.

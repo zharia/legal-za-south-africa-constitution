@@ -168,6 +168,75 @@ def NationalAssemblyElection.valid (e : NationalAssemblyElection) : Prop :=
   e.generallyProportionalRepresentation ∧
   e.statutoryMembershipFormulaProvided
 
+
+/-- Section 46(1): the Assembly's membership range, the elected women and men,
+and each express condition imposed on the electoral system are represented
+separately. The age condition concerns the minimum voting age, not a minimum
+age for Assembly membership. -/
+structure Section46NationalAssemblyComposition where
+  numberOfMembers : Nat
+  womenAndMenElectedAsMembers : Prop
+  electoralSystemPrescribedByNationalLegislation : Prop
+  basedOnNationalCommonVotersRoll : Prop
+  minimumVotingAge : Nat
+  generallyProportionalRepresentation : Prop
+
+def Section46NationalAssemblyComposition.valid
+    (c : Section46NationalAssemblyComposition) : Prop :=
+  350 ≤ c.numberOfMembers ∧ c.numberOfMembers ≤ 400 ∧
+  c.womenAndMenElectedAsMembers ∧
+  c.electoralSystemPrescribedByNationalLegislation ∧
+  c.basedOnNationalCommonVotersRoll ∧
+  c.minimumVotingAge = 18 ∧
+  c.generallyProportionalRepresentation
+
+theorem section46_1_membership_minimum_is_350
+    (c : Section46NationalAssemblyComposition) (h : c.valid) :
+    350 ≤ c.numberOfMembers := h.1
+
+theorem section46_1_membership_maximum_is_400
+    (c : Section46NationalAssemblyComposition) (h : c.valid) :
+    c.numberOfMembers ≤ 400 := h.2.1
+
+theorem section46_1_women_and_men_elected_as_members
+    (c : Section46NationalAssemblyComposition) (h : c.valid) :
+    c.womenAndMenElectedAsMembers := h.2.2.1
+
+theorem section46_1_electoral_system_prescribed_by_national_legislation
+    (c : Section46NationalAssemblyComposition) (h : c.valid) :
+    c.electoralSystemPrescribedByNationalLegislation := h.2.2.2.1
+
+theorem section46_1_electoral_system_based_on_national_common_voters_roll
+    (c : Section46NationalAssemblyComposition) (h : c.valid) :
+    c.basedOnNationalCommonVotersRoll := h.2.2.2.2.1
+
+theorem section46_1_minimum_voting_age_is_18
+    (c : Section46NationalAssemblyComposition) (h : c.valid) :
+    c.minimumVotingAge = 18 := h.2.2.2.2.2.1
+
+theorem section46_1_electoral_system_generally_proportional
+    (c : Section46NationalAssemblyComposition) (h : c.valid) :
+    c.generallyProportionalRepresentation := h.2.2.2.2.2.2
+
+/-- Section 46(2): an Act of Parliament is required to provide a formula for
+determining the number of National Assembly members. -/
+structure Section46MembershipDeterminationFormula where
+  actOfParliamentProvidesFormula : Prop
+  formulaDeterminesNumberOfAssemblyMembers : Prop
+
+def Section46MembershipDeterminationFormula.valid
+    (f : Section46MembershipDeterminationFormula) : Prop :=
+  f.actOfParliamentProvidesFormula ∧
+  f.formulaDeterminesNumberOfAssemblyMembers
+
+theorem section46_2_act_must_provide_membership_formula
+    (f : Section46MembershipDeterminationFormula) (h : f.valid) :
+    f.actOfParliamentProvidesFormula := h.1
+
+theorem section46_2_formula_determines_assembly_size
+    (f : Section46MembershipDeterminationFormula) (h : f.valid) :
+    f.formulaDeterminesNumberOfAssemblyMembers := h.2
+
 /-- Section 60: each province sends ten NCOP delegates, four special and six
 permanent. -/
 structure ProvincialDelegation where
