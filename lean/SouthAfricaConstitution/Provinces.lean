@@ -1348,24 +1348,27 @@ def NationalProvincialConflictTest.necessityDisputeProperlyConsidered
 
 theorem section146_subsection2_requires_schedule4_and_national_uniformity
     (c : NationalProvincialConflictTest)
+    (hSchedule4 : c.schedule4FunctionalArea)
     (h : c.subsection2GroundApplies) :
     c.schedule4FunctionalArea ∧ c.nationalLawAppliesUniformlyCountrywide := by
-  exact ⟨c.precedenceGroundApplies.1, h.1⟩
+  exact ⟨hSchedule4, h.1⟩
 
 theorem section146_subsection2a_requires_individual_provincial_ineffectiveness
     (c : NationalProvincialConflictTest)
+    (hSchedule4 : c.schedule4FunctionalArea)
     (h : c.subsection2GroundApplies)
     (hGround : c.provincialIndividualRegulationIneffective) :
     c.precedenceGroundApplies := by
-  exact ⟨c.schedule4FunctionalArea, Or.inl ⟨h.1, Or.inl hGround⟩⟩
+  exact ⟨hSchedule4, Or.inl ⟨h.1, Or.inl hGround⟩⟩
 
 theorem section146_subsection2b_requires_uniformity_and_national_instrument
     (c : NationalProvincialConflictTest)
+    (hSchedule4 : c.schedule4FunctionalArea)
     (h : c.subsection2GroundApplies)
     (hGround : c.nationalUniformityRequired)
     (hInstrument : c.uniformityProvidedByNormsStandardsFrameworksOrPolicies) :
     c.precedenceGroundApplies := by
-  exact ⟨c.schedule4FunctionalArea,
+  exact ⟨hSchedule4,
     Or.inl ⟨h.1, Or.inr (Or.inl ⟨hGround, hInstrument⟩)⟩⟩
 
 theorem section146_subsection2c_lists_six_national_purposes
@@ -1490,6 +1493,31 @@ def LegislativeConflict.necessityDisputeProperlyConsidered
 
 def LegislativeConflict.provincialLawPrevails
     (c : LegislativeConflict) : Prop := ¬ c.nationalLawPrevails
+
+theorem section147_provincial_constitution_yields_to_required_national_law
+    (c : OtherNationalProvincialConflict) (h : c.valid)
+    (hConflict : c.conflictWithProvincialConstitution)
+    (hRequired : c.constitutionSpecificallyRequiresOrEnvisagesNationalLegislation) :
+    c.nationalLegislationPrevailsOverConstitution := h.1 ⟨hConflict, hRequired⟩
+
+theorem section147_section44_2_intervention_yields_to_national_law
+    (c : OtherNationalProvincialConflict) (h : c.valid)
+    (hConflict : c.conflictWithProvincialConstitution)
+    (hIntervention : c.nationalInterventionUnderSection44_2) :
+    c.nationalLegislationPrevailsOverConstitution := h.2.1 ⟨hConflict, hIntervention⟩
+
+theorem section147_schedule4_constitutional_conflict_applies_section146
+    (c : OtherNationalProvincialConflict) (h : c.valid)
+    (hConflict : c.conflictWithProvincialConstitution)
+    (hSchedule4 : c.matterWithinSchedule4) :
+    c.section146AppliedToProvincialConstitutionConflict := h.2.2.1 ⟨hConflict, hSchedule4⟩
+
+theorem section147_section44_2_schedule5_conflict_yields_to_national_law
+    (c : OtherNationalProvincialConflict) (h : c.valid)
+    (hSchedule5 : c.matterWithinSchedule5)
+    (hIntervention : c.nationalInterventionUnderSection44_2) :
+    c.section44_2NationalLawPrevailsOverSchedule5ProvincialLaw :=
+  h.2.2.2 ⟨hSchedule5, hIntervention⟩
 
 /-- Sections 148–150: unresolved conflict, temporary inoperability and
 conflict-avoiding interpretation are conditional judicial rules. Section 149
