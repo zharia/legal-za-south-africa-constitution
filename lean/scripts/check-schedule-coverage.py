@@ -94,8 +94,8 @@ def main() -> None:
         item = int(audit["clause_path"])
         if audit["source_file"] != "en/schedule-2.md" or (int(audit["source_line_start"]), int(audit["source_line_end"])) != span:
             fail(f"Schedule 2 item {item} has an incorrect source span")
-        if audit["coverage_class"] != "PARTIAL" or audit["legal_currency_status"] != "NOT_A_CURRENT_LAW_AUDIT":
-            fail(f"Schedule 2 item {item} overstates its status or implies historical-only legal effect")
+        if audit["coverage_class"] != "MODELLED" or audit["legal_currency_status"] != "NOT_A_CURRENT_LAW_AUDIT":
+            fail(f"Schedule 2 item {item} overstates its semantic or currency status")
         for declaration in audit["lean_declarations"].split("; "):
             if declaration not in schedules_source:
                 fail(f"Schedule 2 item {item} references a missing Lean declaration: {declaration}")
@@ -297,8 +297,8 @@ def main() -> None:
             if row["semantic_status"] != "PARTIAL" or row["model_mapping_status"] != "CLAUSE_AUDIT_MODELLED":
                 fail("Schedule 1 must remain PARTIAL with its six-item clause audit linked")
         elif row["source_file"] == "en/schedule-2.md":
-            if row["semantic_status"] != "PARTIAL" or row["model_mapping_status"] != "CLAUSE_AUDIT_PARTIAL":
-                fail("Schedule 2 must remain PARTIAL with its six-item clause audit linked")
+            if row["semantic_status"] != "MODELLED" or row["model_mapping_status"] != "CLAUSE_AUDIT_MODELLED":
+                fail("Schedule 2 must remain MODELLED with its six-item clause audit linked")
         elif row["source_file"] == "en/schedule-3.md":
             if row["semantic_status"] != "PARTIAL" or row["model_mapping_status"] != "CLAUSE_AUDIT_PARTIAL":
                 fail("Schedule 3 must remain PARTIAL with its thirteen-item clause audit linked")
@@ -337,7 +337,7 @@ def main() -> None:
     print(
         f"Validated {len(rows)} schedule/annexure source files "
         f"({schedule_count} schedules, {annexure_count} annexures); "
-        "Schedule 1 has six MODELLED textual items; Schedules 2 and 3 have six and thirteen PARTIAL items; Schedules 4 and 5 have 48 and 35 PARTIAL functional areas. All fourteen schedule and annexure source files have bounded audits. Schedule 6 has 23 PARTIAL and five UNASSESSED items; Schedules 6A/6B are lifecycle-only because their substantive text is absent."
+        "Schedules 1 and 2 have six MODELLED items each; Schedule 3 has thirteen PARTIAL items; Schedules 4 and 5 have 48 and 35 PARTIAL functional areas. All fourteen schedule and annexure source files have bounded audits. Schedule 6 has 23 PARTIAL and five UNASSESSED items; Schedules 6A/6B are lifecycle-only because their substantive text is absent."
     )
 
 
