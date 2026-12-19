@@ -303,19 +303,69 @@ theorem municipal_bylaw_requires_notice_and_publication
       v.proposedBylawPublishedForPublicComment :=
   (h hBylaw).2.2
 
+/-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:Procedure` and
+`ZA-CONST:LegalNorm`. Section 160(7): Council business must be open; both
+Council and committee sittings may be closed only on a reasonable basis having
+regard to the nature of the business. -/
 structure MunicipalCouncilOpenProceedings where
   businessConductedOpenly : Prop
   sittingClosed : Prop
+  committeeSittingClosed : Prop
   anyClosureReasonableInLightOfNatureOfBusiness : Prop
-  partiesAndInterestsFairlyRepresented : Prop
-  participationConsistentWithDemocracy : Prop
 
 def MunicipalCouncilOpenProceedings.compliant
     (p : MunicipalCouncilOpenProceedings) : Prop :=
   p.businessConductedOpenly ∧
-  (p.sittingClosed → p.anyClosureReasonableInLightOfNatureOfBusiness) ∧
+  ((p.sittingClosed ∨ p.committeeSittingClosed) →
+    p.anyClosureReasonableInLightOfNatureOfBusiness)
+
+/-- Ontology: `ZA-CONST:Right`, `ZA-CONST:Institution`,
+`ZA-CONST:LegalNorm` and `ZA-CONST:FormalModel`. Section 160(8)(a)–(b):
+Municipal Council members are entitled to participate in Council and committee
+proceedings, subject to fair representation and democratic consistency. -/
+structure MunicipalCouncilParticipation where
+  membersEntitledToParticipateInCouncilProceedings : Prop
+  membersEntitledToParticipateInCommitteeProceedings : Prop
+  partiesAndInterestsFairlyRepresented : Prop
+  participationConsistentWithDemocracy : Prop
+
+def MunicipalCouncilParticipation.compliant
+    (p : MunicipalCouncilParticipation) : Prop :=
+  p.membersEntitledToParticipateInCouncilProceedings ∧
+  p.membersEntitledToParticipateInCommitteeProceedings ∧
   p.partiesAndInterestsFairlyRepresented ∧
   p.participationConsistentWithDemocracy
+
+/-- Ontology: `ZA-CONST:Power`, `ZA-CONST:Competence` and
+`ZA-CONST:FormalModel`. Section 160(8)(c) permits national legislation to
+regulate participation in Council and committee proceedings. This records
+the scope of the power, not the enactment of any particular regulation. -/
+inductive MunicipalParticipationRegulationSubject where
+  | councilProceedings
+  | committeeProceedings
+  deriving DecidableEq, Repr
+
+def section160_8_regulationSubjects : List MunicipalParticipationRegulationSubject :=
+  [ .councilProceedings, .committeeProceedings ]
+
+def NationalMunicipalParticipationRegulationPower.mayRegulate
+    (subject : MunicipalParticipationRegulationSubject) : Prop :=
+  subject ∈ section160_8_regulationSubjects
+
+theorem section160_8_has_two_regulation_subjects :
+    section160_8_regulationSubjects.length = 2 := by rfl
+
+theorem section160_8_permits_regulation_of_council_participation :
+    NationalMunicipalParticipationRegulationPower.mayRegulate
+      .councilProceedings := by
+  simp [NationalMunicipalParticipationRegulationPower.mayRegulate,
+    section160_8_regulationSubjects]
+
+theorem section160_8_permits_regulation_of_committee_participation :
+    NationalMunicipalParticipationRegulationPower.mayRegulate
+      .committeeProceedings := by
+  simp [NationalMunicipalParticipationRegulationPower.mayRegulate,
+    section160_8_regulationSubjects]
 
 /-- Section 162: a by-law is enforceable only after publication in the
 relevant provincial official gazette and must be publicly accessible. -/
