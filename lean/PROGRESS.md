@@ -604,3 +604,10 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - Lean CI runs 1953–1957 exposed a source-level Lean syntax defect in the new documentation comment: two consecutive doc comments preceded the `NCOPMandateMeansQualifier` declaration, so Lean rejected the second comment at parse time. This was not a failure of the clause predicate or its projection proofs; compilation stopped before those could be checked.
 - Consolidated the ontology and section-specific documentation into one declaration comment and committed the correction as `1df3218eddf43fcb06f4b309251432e8591166c5`.
 - Lean CI run 1958 is queued against the corrected commit. Deployment run 2160 is in progress. Section 42(4) remains unverified and its milestone remains unchecked until the complete Lean build and repository guards pass.
+
+
+### Section 42(4) verification completed
+
+- Lean formalisation CI run **1959** passed for commit `074dfa69309c2eb0ed0be840b99d153c3a0f8ec0`; deployment run **2161** also succeeded.
+- The corrected source, clause audit and remediation queue passed the repository's Lean build and guard workflow. Section 42(4)'s formalisation milestone is therefore marked verified.
+- This verification is technical, not a declaration that the clause has been fully legally audited. Its status remains PARTIAL / HISTORICAL_SOURCE_ONLY pending amendment and commencement reconciliation, wider legal review, and resolution of the expressly documented semantic boundaries.
