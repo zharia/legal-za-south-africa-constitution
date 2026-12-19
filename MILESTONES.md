@@ -30,7 +30,7 @@ The golden path is completion of the formalisation. Rechecking is systematic and
 - [x] Establish this ordered milestone plan.
 - [x] Establish the canonical core ontology and machine-readable term index in `ontology/`.
 - [ ] Map foundational Lean declarations, registers and audit records to ontology concepts; record material gaps without duplicating existing types.
-- [ ] Add lightweight validation for ontology TSV identifiers, uniqueness and consistency with the canonical ontology.
+- [x] Add lightweight validation for ontology TSV identifiers, uniqueness, relationship references, mapping paths and consistency with the canonical ontology (CI verification pending for this commit).
 - [ ] Inventory all source, model, audit, authority, build and publication artefacts; identify stale, duplicate or conflicting trackers.
 - [ ] Reconcile current progress/status counts and issue queue against the actual tree.
 - [ ] Establish a single canonical status vocabulary and ensure generated reports use it.
