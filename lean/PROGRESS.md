@@ -1139,3 +1139,17 @@ Implemented the remaining clause-specific models in this Chapter 6 execution blo
 - **Legal status:** all affected records remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN. No assertion is made about current-law currency, factual compliance, the operation of provincial implementing legislation or judicial interpretation.
 
 **Validation status:** Lean formalisation and all repository guards passed in CI run [50548984019](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50548984019) after the Section 119–124 currency-cell repair and the Section 127 declaration-order correction. All 37 Lean build targets completed successfully. Deployment also succeeded in run [50548984614](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50548984614). The successful run validates the committed Sections 125–127 models and the synchronised ledger state. Current-law reconciliation and independent legal review remain outstanding.
+
+
+## Sections 128–130 — Premier election, assumption, term and removal (20 December 2026)
+
+- **Section 128:** strengthened the election model to require a judge designated by the Chief Justice to preside, Schedule 3 Part A procedure, and (for a vacancy election) a date determined by the Chief Justice with a 30-day maximum. Added theorem anchors for legislature election, member eligibility, first-sitting/vacancy triggers, presiding judge and vacancy timing.
+- **Section 129:** strengthened the assumption-of-office model to distinguish the five-day deadline, the faithfulness/obedience oath or affirmation and conformity with Schedule 2. Added direct theorem anchors for each requirement.
+- **Section 130(1)–(2):** added explicit term-boundary and term-limit models. The term begins on assumption and ends on vacancy or the next Premier's assumption; no more than two terms may be counted, and the partial vacancy interval is excluded where the Premier was elected to fill a vacancy.
+- **Section 130(3):** added a resolution-based removal model with a non-zero legislature denominator, bounded vote count, two-thirds threshold and closed enumeration of the three constitutional grounds.
+- **Section 130(4):** added a theorem anchor for the loss of office benefits and public-office disqualification following removal for serious constitutional/legal violation or serious misconduct; the inability ground does not trigger those subsection (4) consequences.
+- **Ledger synchronisation:** updated all 11 indexed audit and remediation records for Sections 128–130 with clause-specific declaration mappings and operative-rule assessments. No synthetic rows were added.
+- **Ontology review:** no new top-level concepts were required; the work refines existing PremierElection, PremierAssumptionOfOffice, PremierTermAndRemoval and PremierRemovalConsequences concepts.
+- **Legal qualification:** models are conditional on supplied facts and do not establish the validity of an actual election, oath, term count, legislative vote or removal. All affected records remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN pending current-law amendment/commencement reconciliation and independent legal review.
+
+**Validation status:** Lean CI and repository guards are pending for this increment. No successful build is claimed until the workflow completes.
