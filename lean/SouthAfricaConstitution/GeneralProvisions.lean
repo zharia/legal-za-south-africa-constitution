@@ -10,13 +10,13 @@ agency/delegation, definitions and commencement.
 
 namespace SouthAfricaConstitution.GeneralProvisions
 
-inductive InternationalAgreementKind where
+/-- Ontology: `ZA-CONST:LegalInstrument`. -/\ninductive InternationalAgreementKind where
   | ordinaryAgreement
   | technicalAdministrativeOrExecutive
   | noRatificationOrAccessionRequired
   deriving DecidableEq, Repr
 
-structure InternationalAgreementStatus where
+/-- Ontology: `ZA-CONST:LegalInstrument`, `ZA-CONST:TemporalState`, `ZA-CONST:LegalNorm` and `ZA-CONST:Procedure`. -/\nstructure InternationalAgreementStatus where
   kind : InternationalAgreementKind
   negotiatingAndSigningIsNationalExecutiveResponsibility : Prop
   enteredByNationalExecutive : Prop
