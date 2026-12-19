@@ -267,7 +267,8 @@ theorem municipal_exactly_half_is_not_a_quorum
     (v : MunicipalCouncilVote)
     (hHalf : v.totalMembers = 2 * v.membersPresent) :
     ¬ v.quorumSatisfied := by
-  simp [MunicipalCouncilVote.quorumSatisfied, hHalf]
+  unfold MunicipalCouncilVote.quorumSatisfied
+  omega
 
 theorem municipal_exactly_half_non_delegable_votes_is_not_a_majority
     (v : MunicipalCouncilVote)
