@@ -220,3 +220,7 @@ Please open an [issue](https://github.com/zharia/south-africa-constitution/issue
 <p align="center">
   <strong>Make the law legible. Make the reasoning explicit. Keep the source open to scrutiny.</strong>
 </p>
+
+## Project governance and milestones
+
+The repository-wide operating procedures, legal-method rules and completion criteria are defined in [AGENTS.md](AGENTS.md). The ordered plan for completing and rechecking the entire constitutional formalisation is tracked in [MILESTONES.md](MILESTONES.md). These are the canonical governance and milestone records; update them alongside the detailed `lean/` registers as work progresses.
