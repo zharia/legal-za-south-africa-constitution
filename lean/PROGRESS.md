@@ -1127,3 +1127,15 @@ Implemented the remaining clause-specific models in this Chapter 6 execution blo
 - **Ontology review:** no new top-level concepts were needed. The decision, eligibility, commencement and custody structures refine existing provincial legislative-process concepts.
 
 **Validation status:** Lean CI and repository guards have not yet been confirmed for this increment. The models formalise the stated conditions; they do not prove actual constitutional compliance, factual inputs, the exercise of judicial discretion, or the current legal effect of amendment and commencement instruments. Section 120's Seventh Amendment reconciliation gate remains in force. Independent legal review remains outstanding.
+
+
+## Sections 125–127 — provincial executive authority and Premier functions (20 December 2026)
+
+- **Section 125:** added theorem anchors for vesting in the Premier, joint exercise with the Executive Council, the administrative-capacity condition, national assistance in capacity development, the 30-day NCOP dispute deadline, exclusive implementation of provincial legislation, and conditional compliance with a provincial constitution.
+- **Section 126:** added separate theorem anchors for the enabling-Act source, municipal agreement, consistency with the enabling Act and effectiveness upon Premier's proclamation.
+- **Section 127:** proved membership of each of the six enumerated Premier-function classes in the closed catalogue. The catalogue is expressly not treated as exhaustive of powers conferred elsewhere by the Constitution or legislation.
+- **Ledger synchronisation:** refreshed the Lean declaration mapping for all 27 indexed audit and remediation records across Sections 125–127. No synthetic clause rows were introduced.
+- **Validation repair:** CI for the previous Section 119–124 increment had compiled all 37 Lean targets but failed at the remediation queue because the Section 119 currency-status cell contained explanatory prose rather than the required HISTORICAL_SOURCE_ONLY value. Corrected that cell, aligned the Section 119 audit assessment with the clause-specific model, and retained the outstanding current-law and independent-review work in the remediation field.
+- **Legal status:** all affected records remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN. No assertion is made about current-law currency, factual compliance, the operation of provincial implementing legislation or judicial interpretation.
+
+**Validation status:** CI was queued for the Section 119–124 ledger repair and is pending. The Sections 125–127 Lean and ledger changes have been committed; their full build and repository guards remain pending. No successful validation is claimed until those workflows complete.
