@@ -628,3 +628,15 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - Lean formalisation CI run **1966** passed for commit `bbd2b706b3aeb3d9839b86ad175d86c8204bfaab`; deployment run **2168** succeeded.
 - The clause-specific model, audit entry, remediation queue and repository guards passed. The technical milestone is marked verified.
 - The legal review status remains PARTIAL / HISTORICAL_SOURCE_ONLY. The successful build does not determine the meaning of "special business", establish the lawfulness of any particular summons, or substitute for current-text and amendment/commencement reconciliation.
+
+
+## Section 42(6) formalisation increment — 19 December 2026
+
+- Closed section 42(5): Lean CI run **1966** and deployment run **2168** passed for commit `bbd2b706b3aeb3d9839b86ad175d86c8204bfaab`; its technical milestone is verified.
+- Checked the canonical section 42(6) wording in `en/04.md`, line 16.
+- Added `ParliamentSeatDetermination` with the Cape Town constitutional default and a distinct alternative-seat route requiring an Act of Parliament.
+- Preserved the section 76(1) and section 76(5) cross-references as separate conjunctive conditions on the alternative route. The model deliberately does not reproduce or interpret those sections' detailed procedures.
+- Added a theorem exposing the Cape Town default and a theorem exposing both cross-reference conditions on the alternative route.
+- Retained the older `ParliamentSeatAndExtraordinarySitting` aggregate as a documented legacy compatibility surface; the new clause-specific declarations are the mapping for section 42(6).
+- Updated the Chapter 4 audit and remediation queue. The clause remains PARTIAL / HISTORICAL_SOURCE_ONLY pending detailed section 76 analysis, current-text reconciliation, evidence for the operative seat and wider legal review.
+- Lean verification for section 42(6) is pending.
