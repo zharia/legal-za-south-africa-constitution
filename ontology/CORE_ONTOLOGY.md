@@ -39,6 +39,7 @@ The ontology describes the domain; it does not itself establish the content of S
 | `ZA-CONST:Actor` | Actor | An entity capable of occupying a legally relevant role, including a natural person, juristic person, State or public institution. |
 | `ZA-CONST:Institution` | Institution | An organised public body or constitutional institution with a legally defined identity, composition, function or status. |
 | `ZA-CONST:LegalRole` | Legal role | The capacity in which an actor participates in a particular legal relation, such as right-holder, duty-bearer, decision-maker, applicant, respondent or oversight body. A role is not a separate actor. |
+| `ZA-CONST:ProtectedInterest` | Protected interest | The interest, value or legal position that a right or norm is directed to protect; it is not automatically a freestanding right. |
 | `ZA-CONST:Right` | Right | A legally protected claim, freedom, entitlement or status held by a recognised holder, subject to its constitutional scope and qualifications. |
 | `ZA-CONST:Duty` | Duty | A legally required act, omission, restraint, protection or positive measure owed by an identified bearer within a defined scope. |
 | `ZA-CONST:Power` | Power | A legally conferred ability to alter legal relations or produce legally recognised effects, subject to conditions and limits. |
@@ -56,6 +57,7 @@ The ontology describes the domain; it does not itself establish the content of S
 | `ZA-CONST:Assessment` | Assessment | A scoped evaluation applying legal standards and norms to identified premises, evidence and context, with outcome and uncertainty recorded. |
 | `ZA-CONST:FormalModel` | Formal model | A typed or logical representation of a legal norm, interpretation, relationship or assessment. It is a model of the domain, not an independent legal authority. |
 | `ZA-CONST:FormalDeclaration` | Formal declaration | A Lean definition, structure, inductive type, predicate, theorem or other declaration implementing part of a formal model. |
+| `ZA-CONST:FormalProposition` | Formal proposition | A proposition expressed in the formal system and available to be established by a proof. |
 | `ZA-CONST:Proof` | Proof | A kernel-checked derivation establishing a formal proposition from declared definitions and premises. |
 | `ZA-CONST:AuditRecord` | Audit record | A traceable record of source mapping, legal review, semantic coverage, proof review, discrepancy or status. |
 
@@ -151,7 +153,7 @@ This mapping is intentionally descriptive. It does not assert that every ontolog
 
 Use the stable identifier when a reference must be unambiguous across files or tools. Use the preferred label in prose.
 
-- Markdown: `[Right](../ontology/CORE_ONTOLOGY.md#right)` where a local relative link is appropriate; use the stable ID in data or cross-repository interfaces.
+- Markdown: link to the relevant ontology section (for example, [Core entity classes](CORE_ONTOLOGY.md#3-core-entity-classes)); use the stable ID in data or cross-repository interfaces.
 - TSV/CSV: use the stable ID in a dedicated `ontology_id` column when the record is genuinely about a core concept. Do not retrofit every row where the type is already unambiguous or where it would add noise.
 - Lean: use existing domain namespaces and declarations; add a doc comment linking to the ontology ID for foundational or cross-cutting declarations when practical. Do not add stringly typed ontology IDs to runtime structures without a concrete consumer.
 - Website: explain concepts in accessible language and link to the ontology where a technical definition or relationship is relevant.
