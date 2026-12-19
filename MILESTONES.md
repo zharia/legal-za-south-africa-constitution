@@ -43,7 +43,8 @@ The golden path is completion of the formalisation. Rechecking is systematic and
 ### M1 — Constitutional source corpus and complete provision inventory
 **Status: IN PROGRESS**
 
-- [ ] Verify the complete source corpus and provenance for all official-language versions available to the project.
+- [x] Compare directory-entry sets across the eleven textual-language corpora: chapter, schedule, annexure and index filenames align; the English corpus alone has an additional `audio/` directory.
+- [ ] Verify translation text completeness, provenance, authority, date and clause-level alignment for all official-language versions available to the project; structural filename parity is not semantic verification.
 - [ ] Inventory every numbered provision, subsection, paragraph, schedule, annexure, table, note and unnumbered operative span.
 - [ ] Maintain source-span and provision mappings to `ZA-CONST:SourceArtifact` and `ZA-CONST:Provision` in the ontology mapping register.
 - [ ] Resolve or explicitly register every missing, duplicated, misnumbered, superseded or malformed source span.
