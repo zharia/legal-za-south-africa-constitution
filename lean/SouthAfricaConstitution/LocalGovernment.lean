@@ -16,7 +16,8 @@ inductive MunicipalityCategory where
   | categoryC
   deriving DecidableEq, Repr
 
-/-- Ontology: `ZA-CONST:Institution` and `ZA-CONST:Competence`. -/\nstructure MunicipalityStatus where
+/-- Ontology: `ZA-CONST:Institution` and `ZA-CONST:Competence`. -/
+structure MunicipalityStatus where
   establishedForWholeRepublic : Prop
   authorityVestedInMunicipalCouncil : Prop
   governsLocalAffairsOnOwnInitiative : Prop
@@ -46,7 +47,8 @@ def section152Objects : List LocalGovernmentObject :=
 theorem local_government_has_five_constitutional_objects :
     section152Objects.length = 5 := by rfl
 
-/-- Ontology: `ZA-CONST:Duty`. -/\nstructure MunicipalDevelopmentDuty where
+/-- Ontology: `ZA-CONST:Duty`. -/
+structure MunicipalDevelopmentDuty where
   prioritisesBasicCommunityNeedsInAdministrationBudgetingAndPlanning : Prop
   promotesSocialAndEconomicDevelopment : Prop
   participatesInNationalAndProvincialDevelopmentProgrammes : Prop
