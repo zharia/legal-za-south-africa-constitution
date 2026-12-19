@@ -16,7 +16,7 @@ inductive MunicipalityCategory where
   | categoryC
   deriving DecidableEq, Repr
 
-structure MunicipalityStatus where
+/-- Ontology: `ZA-CONST:Institution` and `ZA-CONST:Competence`. -/\nstructure MunicipalityStatus where
   establishedForWholeRepublic : Prop
   authorityVestedInMunicipalCouncil : Prop
   governsLocalAffairsOnOwnInitiative : Prop
@@ -29,7 +29,7 @@ def MunicipalityStatus.compliant (m : MunicipalityStatus) : Prop :=
   m.subjectToConstitutionAndNationalProvincialLaw ∧
   m.higherSphereDoesNotCompromiseMunicipalPowers
 
-/-- Section 152(1): the five objects of local government. -/
+/-- Ontology: `ZA-CONST:LegalNorm` and `ZA-CONST:Duty`. Section 152(1): the five objects of local government. -/
 inductive LocalGovernmentObject where
   | democraticAndAccountableLocalGovernment
   | sustainableCommunityServices
@@ -46,7 +46,7 @@ def section152Objects : List LocalGovernmentObject :=
 theorem local_government_has_five_constitutional_objects :
     section152Objects.length = 5 := by rfl
 
-structure MunicipalDevelopmentDuty where
+/-- Ontology: `ZA-CONST:Duty`. -/\nstructure MunicipalDevelopmentDuty where
   prioritisesBasicCommunityNeedsInAdministrationBudgetingAndPlanning : Prop
   promotesSocialAndEconomicDevelopment : Prop
   participatesInNationalAndProvincialDevelopmentProgrammes : Prop
@@ -59,7 +59,7 @@ def MunicipalDevelopmentDuty.compliant
   d.participatesInNationalAndProvincialDevelopmentProgrammes ∧
   d.actsWithinFinancialAndAdministrativeCapacity
 
-/-- Section 155(1): the constitutional authority arrangement for each
+/-- Ontology: `ZA-CONST:Institution` and `ZA-CONST:Competence`. Section 155(1): the constitutional authority arrangement for each
 municipality category. -/
 structure MunicipalityCategoryDefinition where
   category : MunicipalityCategory
@@ -74,7 +74,7 @@ def MunicipalityCategoryDefinition.valid
   | .categoryB => d.sharesAuthorityWithCategoryC
   | .categoryC => d.categoryCAuthorityCoversMultipleMunicipalities
 
-/-- Section 154: support/capacity-building and prior public comment on draft
+/-- Ontology: `ZA-CONST:Duty` and `ZA-CONST:Procedure`. Section 154: support/capacity-building and prior public comment on draft
 legislation affecting local government. -/
 structure IntergovernmentalMunicipalSupport where
   nationalAndProvincialCapacitySupport : Prop
