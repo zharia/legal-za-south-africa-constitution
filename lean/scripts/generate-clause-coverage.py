@@ -37,13 +37,26 @@ HEADER = [
 COMMENTS = (
     "# Clause-level source register generated from the pinned English Markdown snapshot.\n"
     "# Source baseline commit: e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49\n"
-    "# IMPORTANT: Chapter 1–14 numbered-clause outcomes are joined from clause audits and remain HISTORICAL_SOURCE_ONLY. Unnumbered text spans are source-classified from UNNUMBERED_TEXT_REGISTER.tsv; their semantic_assessment remains UNASSESSED. Module mapping alone is not proof of semantic coverage.\n"
+    "# IMPORTANT: Chapter 1–14 numbered-clause outcomes are joined from clause audits and remain HISTORICAL_SOURCE_ONLY. Unnumbered text semantic status is derived only from explicit reconciliation records: reconciled models are MODELLED, linked-but-review-open models are PARTIAL, and metadata/structural records remain UNASSESSED. Module mapping alone is not proof of semantic coverage.\n"
     "# line_start/line_end are 1-based source-file lines. Clause paths are inferred from ordered-list indentation and require editorial validation.\n"
 )
 
 
 def clean(value: str) -> str:
     return re.sub(r"\s+", " ", value.replace("\t", " ").replace("\r", " ").replace("\n", " ")).strip()
+
+
+def unnumbered_semantic_assessment(row: dict[str, str]) -> str:
+    """Map explicit source-to-model reconciliation to semantic coverage."""
+    if row["review_status"] != "MODEL_SCOPE_RECONCILED":
+        return "UNASSESSED"
+    if row["reconciliation_status"] in {
+        "MODEL_SCOPE_RECONCILED", "NEW_MODEL_ADDED", "NEW_MODEL_REFINEMENT",
+    }:
+        return "MODELLED"
+    if row["reconciliation_status"] == "MODEL_LINKED_REVIEW_REMAINS":
+        return "PARTIAL"
+    return "UNASSESSED"
 
 
 def main() -> None:
@@ -231,6 +244,7 @@ def main() -> None:
             if unnumbered is None:
                 raise SystemExit(f"Unnumbered source span has no reconciliation record: {source_key}")
             row[7] = unnumbered["review_status"]
+            row[8] = unnumbered_semantic_assessment(unnumbered)
             classified_unnumbered_spans.add(source_key)
     if audited_spans != set(audit_by_span):
         raise SystemExit("Chapter clause audits do not match generated source spans")
