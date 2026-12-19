@@ -11,6 +11,7 @@
 - [x] Connect section 9(5)'s listed-ground rebuttable unfairness presumption to the section 9(3)/(4) discrimination-claim model, preserving the actor/source distinction and preventing automatic extension of the presumption to unlisted grounds.
 
 - [x] Formalise section 7(3)'s separate limitation-source routes: section 36 and limitations contained elsewhere in Chapter 2 (sections 7–39 other than section 36). The model validates the source route without asserting right-specific engagement or justification.
+- [x] Distinguish section 29(1)(a)'s immediately realisable basic-education right from section 29(1)(b)'s progressively available and accessible further-education right, using *Juma Musjid* [2011] ZACC 13 para 37 and separate Lean realisation modes.
 - [x] Formalise nine express right-specific implementation provisions (ss 9(4), 24(b), 25(5), 25(9), 26(2), 27(2), 29(1)(b), 32(2), 33(3)) with their distinct modalities and qualifications; keep permissive s 23(5)–(6) legislative powers separate. The source-text inventory does not establish enactment, adequacy, reasonableness or factual discharge.
 - [x] Correct section 36(1): only relevant factors must be taken into account; the five listed factors are not automatic independent hurdles in every case, and 'including' permits additional relevant factors. Negative proof guards omission of a relevant factor; a constructive proof shows an irrelevant listed factor need not be considered. The relevance and proportionality conclusions remain case-specific.
 
