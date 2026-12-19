@@ -74,6 +74,7 @@ The golden path is, in order: (1) complete and provenance-pin the constitutional
 **Status: IN PROGRESS — principal delivery milestone**
 
 - [x] Section 42(2): represent National Assembly and NCOP participation separately, retain the express cross-reference to the Constitution's legislative procedures, and prove both components of the conjunction. The clause remains PARTIAL pending broader review/current-law reconciliation.
+- [ ] Section 42(3): represent the Assembly's two express purposes and four listed means separately, with a projection proof for each. The clause remains PARTIAL pending broader review/current-law reconciliation and CI verification.
 
 - [x] Refine section 41(1)(g) to preserve the three express integrity dimensions (geographical, functional and institutional) as separate Lean fields with direct projection proofs.
 - [x] Refine section 41(1)(h)(iii) to preserve its two express actions (informing and consulting) as distinct Lean fields and inventory entries; retain the six parent-level cooperation mechanisms rather than incorrectly counting the two verbs as separate subparagraphs.
