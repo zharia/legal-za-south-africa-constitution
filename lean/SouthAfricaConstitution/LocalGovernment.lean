@@ -202,6 +202,9 @@ def nonDelegableMunicipalFunctions : List NonDelegableMunicipalFunction :=
 theorem municipal_council_has_four_non_delegable_functions :
     nonDelegableMunicipalFunctions.length = 4 := by rfl
 
+/-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:Procedure` and
+`ZA-CONST:LegalNorm`. Section 160(3)–(4): Council quorum, voting thresholds,
+and the additional notice/publication conditions for passing a by-law. -/
 structure MunicipalCouncilVote where
   membersPresent : Nat
   totalMembers : Nat
@@ -212,19 +215,57 @@ structure MunicipalCouncilVote where
   allMembersGivenReasonableBylawNotice : Prop
   proposedBylawPublishedForPublicComment : Prop
 
+/-- A majority of all Council members must be present before any vote. -/
 def MunicipalCouncilVote.quorumSatisfied (v : MunicipalCouncilVote) : Prop :=
   v.membersPresent * 2 > v.totalMembers
 
+/-- Each recorded vote must be cast by a member present; abstentions are
+permitted and are not counted as votes for or against. -/
+def MunicipalCouncilVote.ballotWithinAttendance
+    (v : MunicipalCouncilVote) : Prop :=
+  v.membersPresent ≤ v.totalMembers ∧
+  v.votesFor + v.votesAgainst ≤ v.membersPresent
+
+/-- Section 160(3): non-delegable matters require a majority of all Council
+members; other questions require a majority of votes cast. -/
 def MunicipalCouncilVote.passed (v : MunicipalCouncilVote) : Prop :=
   (v.concernsNonDelegableFunction →
     v.votesFor * 2 > v.totalMembers) ∧
   (¬ v.concernsNonDelegableFunction →
     v.votesFor > v.votesAgainst)
 
+/-- A vote is constitutionally well-formed only if quorum and ballot bounds
+are satisfied and the applicable voting threshold is met. -/
+def MunicipalCouncilVote.validDecision (v : MunicipalCouncilVote) : Prop :=
+  v.quorumSatisfied ∧ v.ballotWithinAttendance ∧ v.passed
+
+theorem municipal_vote_requires_majority_quorum
+    (v : MunicipalCouncilVote) (h : v.validDecision) :
+    v.membersPresent * 2 > v.totalMembers :=
+  h.1
+
+theorem municipal_non_delegable_vote_requires_majority_of_all_members
+    (v : MunicipalCouncilVote) (h : v.validDecision)
+    (hNonDelegable : v.concernsNonDelegableFunction) :
+    v.votesFor * 2 > v.totalMembers :=
+  h.2.2.1 hNonDelegable
+
+theorem municipal_ordinary_vote_requires_majority_of_votes_cast
+    (v : MunicipalCouncilVote) (h : v.validDecision)
+    (hOrdinary : ¬ v.concernsNonDelegableFunction) :
+    v.votesFor > v.votesAgainst :=
+  h.2.2.2 hOrdinary
+
 def MunicipalCouncilVote.bylawProcedureSatisfied
     (v : MunicipalCouncilVote) : Prop :=
   v.allMembersGivenReasonableBylawNotice ∧
   v.proposedBylawPublishedForPublicComment
+
+/-- A by-law additionally requires the all-member notice and public-comment
+publication conditions in section 160(4). -/
+def MunicipalCouncilVote.validBylawDecision
+    (v : MunicipalCouncilVote) : Prop :=
+  v.passingBylaw → v.validDecision ∧ v.bylawProcedureSatisfied
 
 structure MunicipalCouncilOpenProceedings where
   businessConductedOpenly : Prop
