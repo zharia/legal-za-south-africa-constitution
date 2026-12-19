@@ -34,7 +34,7 @@ The golden path is completion of the formalisation. Rechecking is systematic and
 - [x] Add lightweight validation for ontology TSV identifiers, uniqueness, relationship references, mapping paths and consistency with the canonical ontology; CI now runs the validator whenever ontology, governance or Lean files change.
 - [x] Establish the initial source, model, audit, authority, ontology, build and publication artefact inventory in `REPOSITORY_INVENTORY.md`.
 - [ ] Complete per-language provenance/completeness review and file-level inventory of generated/publication assets; identify stale, duplicate or conflicting trackers.
-- [x] Reconcile current provision/clause counts against the canonical registers: 243 section headings remain UNASSESSED; of 1,700 clause/text records, 1,556 are PARTIAL, 64 MODELLED and 80 UNASSESSED (including 40 MODELLED and one PARTIAL unnumbered operative-text records).
+- [x] Reconcile current provision/clause counts against the canonical registers: 243 section headings remain UNASSESSED; of 1,700 clause/text records, 1,556 are PARTIAL, 64 MODELLED and 80 UNASSESSED; the 121 unnumbered spans contribute 40 MODELLED, one PARTIAL and 80 UNASSESSED records.
 - [ ] Reconcile all remaining tracker and artefact counts against the actual tree; GitHub Issues queue is unavailable because Issues are disabled.
 - [x] Establish `lean/STATUS_VOCABULARY.md` as the canonical cross-register status reference; generated semantic coverage reports use the canonical clause register and its validator. Keep register-specific axes distinct.
 
