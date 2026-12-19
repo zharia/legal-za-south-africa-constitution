@@ -51,7 +51,8 @@ def section84EnumeratedFunctions : List PresidentialFunction :=
 theorem section84_has_eleven_enumerated_function_classes :
     section84EnumeratedFunctions.length = 11 := by rfl
 
-/-- Ontology: `ZA-CONST:Power` and `ZA-CONST:Competence`. -/\nstructure PresidentialPowers where
+/-- Ontology: `ZA-CONST:Power` and `ZA-CONST:Competence`. -/
+structure PresidentialPowers where
   powersEntrustedByConstitutionOrLegislation : Prop
   function : PresidentialFunction
   statutoryReferendumAuthorisedByAct : Prop
@@ -66,7 +67,8 @@ def PresidentialPowers.valid (p : PresidentialPowers) : Prop :=
    | _ => True)
 
 /-- Section 85(2): executive functions exercised by the President with Cabinet. -/
-/-- Ontology: `ZA-CONST:Power` and `ZA-CONST:Competence`. -/\ninductive ExecutiveFunction where
+/-- Ontology: `ZA-CONST:Power` and `ZA-CONST:Competence`. -/
+inductive ExecutiveFunction where
   | implementNationalLegislation
   | developAndImplementNationalPolicy
   | coordinateDepartmentsAndAdministrations
