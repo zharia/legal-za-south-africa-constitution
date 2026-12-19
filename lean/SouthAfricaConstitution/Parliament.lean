@@ -2959,7 +2959,7 @@ theorem section71_2_additional_privileges_are_permissive
 theorem section71_3_permanent_member_remuneration_is_direct_charge
     (p : Section71CouncilPrivilege) (h : p.valid) :
     p.permanentMemberRemunerationDirectChargeOnNationalRevenueFund :=
-  h.2.2.2.2.2.2.2
+  h.2.2.2.2.2.2.2.1
 
 theorem section71_1_immunity_scope_includes_submitted_material_and_derivatives
     (p : Section71CouncilPrivilege) (h : p.valid) :
