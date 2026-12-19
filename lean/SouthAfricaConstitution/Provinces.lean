@@ -569,6 +569,92 @@ inductive PremierRemovalGround where
   | inabilityToPerformFunctions
   deriving DecidableEq, Repr
 
+/-- Section 130(1): the Premier's term is bounded by assumption of
+office and ends on vacancy or assumption by the next elected Premier. -/
+structure PremierTermBoundary where
+  beginsOnAssumptionOfOffice : Prop
+  endsOnVacancyOrSuccessorAssumption : Prop
+
+def PremierTermBoundary.valid (t : PremierTermBoundary) : Prop :=
+  t.beginsOnAssumptionOfOffice ∧ t.endsOnVacancyOrSuccessorAssumption
+
+theorem section130_term_begins_on_assumption
+    (t : PremierTermBoundary) (h : t.valid) :
+    t.beginsOnAssumptionOfOffice := h.1
+
+theorem section130_term_ends_on_vacancy_or_successor_assumption
+    (t : PremierTermBoundary) (h : t.valid) :
+    t.endsOnVacancyOrSuccessorAssumption := h.2
+
+/-- Section 130(2): the cap is two terms; a partial interval after a
+vacancy election is not counted as a term. -/
+structure PremierTermLimit where
+  termsCounted : Nat
+  electedToFillVacancy : Prop
+  vacancyPeriodCountedAsTerm : Prop
+
+def PremierTermLimit.valid (t : PremierTermLimit) : Prop :=
+  t.termsCounted ≤ 2 ∧
+  (t.electedToFillVacancy → ¬ t.vacancyPeriodCountedAsTerm)
+
+theorem section130_no_more_than_two_terms
+    (t : PremierTermLimit) (h : t.valid) :
+    t.termsCounted ≤ 2 := h.1
+
+theorem section130_vacancy_period_is_not_a_term
+    (t : PremierTermLimit) (h : t.valid)
+    (hVacancy : t.electedToFillVacancy) :
+    ¬ t.vacancyPeriodCountedAsTerm := h.2 hVacancy
+
+/-- Section 130(3): removal is effected by a provincial-legislature
+resolution, supported by at least two thirds, and only on an enumerated
+constitutional ground. -/
+structure PremierRemovalResolution where
+  totalLegislatureMembers : Nat
+  votesForRemoval : Nat
+  resolutionAdopted : Prop
+  removalOccurs : Prop
+  ground : PremierRemovalGround
+
+def PremierRemovalResolution.valid (r : PremierRemovalResolution) : Prop :=
+  0 < r.totalLegislatureMembers ∧
+  r.votesForRemoval ≤ r.totalLegislatureMembers ∧
+  (r.removalOccurs →
+    r.resolutionAdopted ∧
+    r.votesForRemoval * 3 ≥ r.totalLegislatureMembers * 2)
+
+theorem section130_removal_requires_legislature_resolution
+    (r : PremierRemovalResolution) (h : r.valid)
+    (hRemoved : r.removalOccurs) :
+    r.resolutionAdopted := (h.2.2 hRemoved).1
+
+theorem section130_removal_requires_two_thirds_support
+    (r : PremierRemovalResolution) (h : r.valid)
+    (hRemoved : r.removalOccurs) :
+    r.votesForRemoval * 3 ≥ r.totalLegislatureMembers * 2 :=
+  (h.2.2 hRemoved).2
+
+theorem section130_removal_ground_is_constitutional_violation_misconduct_or_inability
+    (r : PremierRemovalResolution) :
+    r.ground = .seriousViolationOfConstitutionOrLaw ∨
+    r.ground = .seriousMisconduct ∨
+    r.ground = .inabilityToPerformFunctions := by
+  cases r.ground <;> simp
+
+/-- Section 130(4): the benefit and public-office bars attach to removals
+on serious-violation or serious-misconduct grounds, not the inability ground. -/
+theorem section130_serious_violation_or_misconduct_removal_bars_benefits_and_public_office
+    (r : PremierRemovalConsequences) (h : r.valid)
+    (hRemoved : r.removed)
+    (hGround : r.ground = .seriousViolationOfConstitutionOrLaw ∨
+      r.ground = .seriousMisconduct) :
+    ¬ r.receivesBenefitsOfOffice ∧ ¬ r.servesInPublicOffice := by
+  rcases hGround with hViolation | hMisconduct
+  · subst r.ground
+    exact h.2 hRemoved
+  · subst r.ground
+    exact h.2 hRemoved
+
 structure PremierRemovalConsequences where
   votesFor : Nat
   totalLegislatureMembers : Nat
