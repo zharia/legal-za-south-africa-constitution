@@ -566,6 +566,7 @@ structure Schedule2OathEvent where
   administeringAuthority : Schedule2AdministeringAuthority
   legislativeVacancy : Prop
   newChiefJusticeNotAlreadyJudge : Prop
+  deputyChiefJusticeAvailable : Prop
   oathTakenInPresenceOfAssembly : Prop
 
 def Schedule2OathEvent.valid (e : Schedule2OathEvent) : Prop :=
@@ -589,8 +590,10 @@ def Schedule2OathEvent.valid (e : Schedule2OathEvent) : Prop :=
       e.administeringAuthority = .chiefJusticeOrDesignatedJudge)) ∧
   (e.office = .judgeOrActingJudge →
     (e.newChiefJusticeNotAlreadyJudge →
-      (e.administeringAuthority = .deputyChiefJustice ∨
-       e.administeringAuthority = .nextMostSeniorAvailableConstitutionalCourtJudge)) ∧
+      (e.deputyChiefJusticeAvailable →
+        e.administeringAuthority = .deputyChiefJustice) ∧
+      (¬ e.deputyChiefJusticeAvailable →
+        e.administeringAuthority = .nextMostSeniorAvailableConstitutionalCourtJudge)) ∧
     (¬ e.newChiefJusticeNotAlreadyJudge →
       e.administeringAuthority = .chiefJusticeOrDesignatedJudge)) ∧
   (e.office = .otherJudicialOfficer →
