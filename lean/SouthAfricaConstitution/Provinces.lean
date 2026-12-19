@@ -1494,31 +1494,6 @@ def LegislativeConflict.necessityDisputeProperlyConsidered
 def LegislativeConflict.provincialLawPrevails
     (c : LegislativeConflict) : Prop := ¬ c.nationalLawPrevails
 
-theorem section147_provincial_constitution_yields_to_required_national_law
-    (c : OtherNationalProvincialConflict) (h : c.valid)
-    (hConflict : c.conflictWithProvincialConstitution)
-    (hRequired : c.constitutionSpecificallyRequiresOrEnvisagesNationalLegislation) :
-    c.nationalLegislationPrevailsOverConstitution := h.1 ⟨hConflict, hRequired⟩
-
-theorem section147_section44_2_intervention_yields_to_national_law
-    (c : OtherNationalProvincialConflict) (h : c.valid)
-    (hConflict : c.conflictWithProvincialConstitution)
-    (hIntervention : c.nationalInterventionUnderSection44_2) :
-    c.nationalLegislationPrevailsOverConstitution := h.2.1 ⟨hConflict, hIntervention⟩
-
-theorem section147_schedule4_constitutional_conflict_applies_section146
-    (c : OtherNationalProvincialConflict) (h : c.valid)
-    (hConflict : c.conflictWithProvincialConstitution)
-    (hSchedule4 : c.matterWithinSchedule4) :
-    c.section146AppliedToProvincialConstitutionConflict := h.2.2.1 ⟨hConflict, hSchedule4⟩
-
-theorem section147_section44_2_schedule5_conflict_yields_to_national_law
-    (c : OtherNationalProvincialConflict) (h : c.valid)
-    (hSchedule5 : c.matterWithinSchedule5)
-    (hIntervention : c.nationalInterventionUnderSection44_2) :
-    c.section44_2NationalLawPrevailsOverSchedule5ProvincialLaw :=
-  h.2.2.2 ⟨hSchedule5, hIntervention⟩
-
 /-- Sections 148–150: unresolved conflict, temporary inoperability and
 conflict-avoiding interpretation are conditional judicial rules. Section 149
 is deliberately neutral as to which level's legislation prevails. -/
@@ -1591,6 +1566,32 @@ def OtherNationalProvincialConflict.valid
     c.section146AppliedToProvincialConstitutionConflict) ∧
   (c.matterWithinSchedule5 ∧ c.nationalInterventionUnderSection44_2 →
     c.section44_2NationalLawPrevailsOverSchedule5ProvincialLaw)
+
+theorem section147_provincial_constitution_yields_to_required_national_law
+    (c : OtherNationalProvincialConflict) (h : c.valid)
+    (hConflict : c.conflictWithProvincialConstitution)
+    (hRequired : c.constitutionSpecificallyRequiresOrEnvisagesNationalLegislation) :
+    c.nationalLegislationPrevailsOverConstitution := h.1 ⟨hConflict, hRequired⟩
+
+theorem section147_section44_2_intervention_yields_to_national_law
+    (c : OtherNationalProvincialConflict) (h : c.valid)
+    (hConflict : c.conflictWithProvincialConstitution)
+    (hIntervention : c.nationalInterventionUnderSection44_2) :
+    c.nationalLegislationPrevailsOverConstitution := h.2.1 ⟨hConflict, hIntervention⟩
+
+theorem section147_schedule4_constitutional_conflict_applies_section146
+    (c : OtherNationalProvincialConflict) (h : c.valid)
+    (hConflict : c.conflictWithProvincialConstitution)
+    (hSchedule4 : c.matterWithinSchedule4) :
+    c.section146AppliedToProvincialConstitutionConflict := h.2.2.1 ⟨hConflict, hSchedule4⟩
+
+theorem section147_section44_2_schedule5_conflict_yields_to_national_law
+    (c : OtherNationalProvincialConflict) (h : c.valid)
+    (hSchedule5 : c.matterWithinSchedule5)
+    (hIntervention : c.nationalInterventionUnderSection44_2) :
+    c.section44_2NationalLawPrevailsOverSchedule5ProvincialLaw :=
+  h.2.2.2 ⟨hSchedule5, hIntervention⟩
+
 
 /-! ## Provincial legislature procedure and safeguards (sections 106–124) -/
 
