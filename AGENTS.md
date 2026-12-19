@@ -77,6 +77,10 @@ For each provision or clause:
 
 These are not interchangeable. In particular, MODELLED, PROVED and REVIEWED do not alone mean COMPLETE.
 
+### Unnumbered source text
+
+`lean/UNNUMBERED_TEXT_REGISTER.tsv` is the controlling inventory for unnumbered source spans. Derive semantic status from its explicit reconciliation fields, not from source indexing alone: reconciled source-to-model records may be MODELLED or PARTIAL; amendment/commencement metadata, structural captions and superseded placeholders remain separately classified and must not be counted as unmodelled operative rules. Keep `CLAUSE_COVERAGE.tsv`, its generator, its validator and `COVERAGE_REPORT.md` in lockstep. Never edit generated coverage artefacts without updating the generator and reproducibly regenerating the output.
+
 ## Definition of done
 
 The project is not complete until all constitutional sections, subsections, paragraphs, schedules, annexures, unnumbered operative text and relevant transitional provisions are accounted for; current-law wording is reconciled; material authorities and interpretive dependencies are recorded; semantic models and proof obligations are reviewed; and all known gaps, assumptions and limitations are visible.
