@@ -11,7 +11,7 @@ three spheres.
 
 namespace SouthAfricaConstitution.Schedules
 
-inductive ActiveSchedule where
+/-- Ontology: `ZA-CONST:Provision` and `ZA-CONST:SourceArtifact`. -/\ninductive ActiveSchedule where
   | schedule1NationalFlag
   | schedule1AGeographicalAreasOfProvinces
   | schedule2OathsAndSolemnAffirmations
@@ -22,7 +22,7 @@ inductive ActiveSchedule where
   | schedule7LawsRepealed
   deriving DecidableEq, Repr
 
-/-- Schedule 4 Part A: concurrent national/provincial functional areas. -/
+/-- Ontology: `ZA-CONST:Competence`. Schedule 4 Part A: concurrent national/provincial functional areas. -/
 inductive Schedule4PartA where
   | administrationOfIndigenousForests
   | agriculture
