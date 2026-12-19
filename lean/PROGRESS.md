@@ -714,3 +714,11 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - Updated the section 44(3) audit and remediation records to point to the clause-specific model.
 - The older `NationalLegislativeCompetence.schedule4IncidentalLegislationTreatedAsSchedule4` aggregate field remains as a legacy section-level representation; the new clause-specific structure is the operative mapping for this clause.
 - Legal status remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not settle the scope of 'reasonably necessary', 'incidental', 'effective exercise', Schedule 4, or 'for all purposes', and does not displace other constitutional limits. Lean verification is pending.
+
+
+### Section 44(3) verification completed
+
+- Lean CI run **2004** passed for commit `6841f8ffeff55309c44399e32d7e2908228819a5`; deployment run **2206** succeeded.
+- The first audit-only update triggered a declaration-trace parity failure in CI run 2001. The remediation queue was then updated to match the clause-specific declarations; CI run **2002** passed. CI run **2004** passed for the combined progress/milestone documentation commit.
+- Section 44(3)'s clause-specific formalisation and its audit/queue records are technically verified. The milestone is checked.
+- Legal status remains PARTIAL / HISTORICAL_SOURCE_ONLY; formal verification does not resolve the interpretive standards or the factual application of the clause.
