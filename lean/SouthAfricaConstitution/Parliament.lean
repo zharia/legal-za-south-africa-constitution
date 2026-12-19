@@ -3759,4 +3759,95 @@ theorem section82_requires_constitutional_court_custody
     (h : a.valid) :
     a.afterPublicationEntrustedToConstitutionalCourt := h.2
 
+
+/-- Section 77(2): the permitted ancillary subject-matter categories are
+exhaustive in the pinned text. This scope predicate is distinct from the
+classification of a Bill under subsection (1). -/
+inductive MoneyBillPermittedMatter where
+  | subordinateMatterIncidentalToAppropriation
+  | impositionAbolitionOrReductionOfNationalTax
+  | exemptionFromNationalTax
+  | authorisationOfDirectCharge
+  deriving DecidableEq, Repr
+
+def section77PermittedMatters : List MoneyBillPermittedMatter :=
+  [ .subordinateMatterIncidentalToAppropriation
+  , .impositionAbolitionOrReductionOfNationalTax
+  , .exemptionFromNationalTax
+  , .authorisationOfDirectCharge ]
+
+theorem section77_has_four_classification_subjects :
+    section77MoneyBillSubjects.length = 4 := by rfl
+
+theorem section77_has_four_permitted_matter_categories :
+    section77PermittedMatters.length = 4 := by rfl
+
+/-- Section 77(3): money Bills use the section 75 procedure, while
+Parliament must legislate a procedure for amending them before Parliament. -/
+structure Section77MoneyBillProcedure where
+  usesSection75Procedure : Prop
+  ActProvidesPreParliamentAmendmentProcedure : Prop
+
+def Section77MoneyBillProcedure.valid (p : Section77MoneyBillProcedure) : Prop :=
+  p.usesSection75Procedure ∧ p.ActProvidesPreParliamentAmendmentProcedure
+
+theorem section77_money_bills_use_section75
+    (p : Section77MoneyBillProcedure) (h : p.valid) :
+    p.usesSection75Procedure := h.1
+
+theorem section77_amendment_procedure_must_be_provided_by_act
+    (p : Section77MoneyBillProcedure) (h : p.valid) :
+    p.ActProvidesPreParliamentAmendmentProcedure := h.2
+
+theorem section78_committee_has_nine_assembly_and_nine_provincial_members
+    (m : MediationCommitteeComposition) (h : m.valid) :
+    m.assemblyRepresentatives = 9 ∧ m.ncopProvincialDelegates = 9 :=
+  ⟨h.1, h.2.1⟩
+
+theorem section79_ncop_participation_trigger_has_two_alternative_bases
+    (d : PresidentialBillDecision) :
+    d.ncopParticipationRequired =
+      (d.reservationsConcernNCOPProceduralMatter ∨
+       d.originalBillUsedSection74_1_2_or_3b_orSection76) := rfl
+
+theorem section80_application_threshold_is_at_least_one_third
+    (a : ParliamentaryConstitutionalChallenge) (h : a.eligible) :
+    a.membersSupporting * 3 ≥ a.totalAssemblyMembers := h.1
+
+theorem section80_application_deadline_is_thirty_days
+    (a : ParliamentaryConstitutionalChallenge) (h : a.eligible) :
+    a.daysAfterAssent ≤ 30 := h.2.1
+
+theorem section80_interim_suspension_is_discretionary_and_conditioned
+    (a : ParliamentaryConstitutionalChallenge)
+    (h : a.compliant) (hOrder : a.courtOrdersInterimSuspension) :
+    a.interestsOfJusticeRequireInterimSuspension ∧
+      a.applicationHasReasonableProspectOfSuccess := h.1 hOrder
+
+/-- Section 81's commencement alternatives are publication itself or a
+different date determined under the Act. No calendar date is inferred. -/
+inductive ActCommencementTrigger where
+  | publication
+  | dateDeterminedByAct
+  deriving DecidableEq, Repr
+
+def ActCommencement.trigger (a : ActCommencement) : ActCommencementTrigger :=
+  if a.takesEffectOnPublication then .publication else .dateDeterminedByAct
+
+theorem section81_effective_act_requires_assent_and_publication
+    (a : ActCommencement) (h : a.effective) :
+    a.assentedAndSigned ∧ a.published := h.1
+
+theorem section81_effective_act_uses_one_commencement_alternative
+    (a : ActCommencement) (h : a.effective) :
+    a.takesEffectOnPublication ∨ a.commencementDateDeterminedByAct := h.2
+
+theorem section82_signed_copy_is_conclusive_evidence
+    (a : ParliamentaryActSafekeeping) (h : a.valid) :
+    a.signedCopyIsConclusiveEvidence := h.1
+
+theorem section82_custody_follows_publication
+    (a : ParliamentaryActSafekeeping) (h : a.valid) :
+    a.afterPublicationEntrustedToConstitutionalCourt := h.2
+
 end SouthAfricaConstitution.Parliament
