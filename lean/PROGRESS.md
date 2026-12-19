@@ -1097,4 +1097,19 @@ The Sections 116–118 increment is complete and its full CI/ledger validation p
 
 Source cross-check: the South African Government's Chapter 6 page and the Department of Justice's Chapter 6 text reproduce the section 119 introducer restriction and substituted section 120 categories/ancillary-matter list. This is discovery evidence only; it does not reconcile the pinned historical corpus with all amendment instruments, commencement, provincial implementing legislation or current law. No clause status is promoted by this note.
 
-**Execution state:** source scope identified; Lean implementation, clause-specific theorem anchors, Chapter 6 audit/remediation synchronisation and full CI remain outstanding. The existing section-level ProvincialMoneyBill mapping is not semantic completion. Ontology review is pending implementation; do not add concepts unless the concrete model requires them.
+**Execution state:** Sections 119–120 now have clause-specific models, theorem anchors and synchronised audit/remediation mappings; Sections 121–124 and full CI remain outstanding.
+
+
+## Sections 119–120 — provincial Bill introduction and money Bills (20 December 2026)
+
+Implemented the first substantive part of the queued Chapter 6 block.
+
+- **Section 119:** added an explicit introducer enumeration (Executive Council member, provincial legislature committee, or provincial legislator) and a separate money-Bill restriction requiring the finance-responsible Executive Council member. Added theorem anchors for exhaustive introducer classes and the money-Bill restriction.
+- **Section 120(1):** added four distinct classification predicates: appropriation, imposition of provincial taxes/levies/duties/surcharges, abolition/reduction/exemption, and direct charges against the Provincial Revenue Fund.
+- **Section 120(2):** introduced a closed four-entry ancillary-matter enumeration and proved its cardinality and absence of duplicates. The scope model separately requires exclusion of other subject matter.
+- **Section 120(3):** represented and proved the provincial-Act duty to provide a procedure for legislative amendment of money Bills.
+- **Ledger synchronisation:** updated all 12 indexed Section 119–120 clause rows in CHAPTER6_CLAUSE_AUDIT.tsv and the matching remediation-queue rows. No synthetic section-only audit rows were added. All rows remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN; no legal-currency status was promoted.
+- **Ontology review:** the existing concepts (Bill, Introducer, Money Bill, Provincial Revenue Fund, Procedure) suffice. The ancillary-matter enum is a controlled classification, not a new top-level ontology concept.
+- **Source limitation:** section 120's Seventh Amendment substitution is retained as an explicit reconciliation gate. The model does not infer provincial implementing legislation, decide whether a real provision is incidental, or establish current-law status.
+
+**Remaining in this block:** Sections 121–124 still need clause-specific strengthening and theorem anchors. Full Lean build, repository validators and CI for this increment have not yet been confirmed. The previous coarse models remain for compatibility; the new clause-specific models supplement them rather than silently changing their semantics.
