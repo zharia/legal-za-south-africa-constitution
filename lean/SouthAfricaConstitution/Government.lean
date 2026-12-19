@@ -75,6 +75,50 @@ def section41CooperationMechanisms : List CooperationMechanism :=
 theorem section41_has_six_cooperation_mechanisms :
     section41CooperationMechanisms.length = 6 := by rfl
 
+/-- Section 41(1)(h)(iii) contains two distinct actions: informing and consulting. -/
+inductive CooperationInformationAction where
+  | informOtherSpheresOfCommonInterest
+  | consultOtherSpheresOnCommonInterest
+  deriving DecidableEq, Repr
+
+def section41InformationActions : List CooperationInformationAction :=
+  [ .informOtherSpheresOfCommonInterest
+  , .consultOtherSpheresOnCommonInterest ]
+
+theorem section41_h_iii_has_two_information_actions :
+    section41InformationActions.length = 2 := by rfl
+
+/-- Section 41(1)(g) expressly identifies three dimensions of another sphere's integrity. -/
+inductive SphereIntegrityDimension where
+  | geographical
+  | functional
+  | institutional
+  deriving DecidableEq, Repr
+
+def section41IntegrityDimensions : List SphereIntegrityDimension :=
+  [ .geographical, .functional, .institutional ]
+
+theorem section41_g_has_three_integrity_dimensions :
+    section41IntegrityDimensions.length = 3 := by rfl
+
+/-- The three non-encroachment dimensions are retained separately. -/
+structure SphereIntegrity where
+  geographical : Prop
+  functional : Prop
+  institutional : Prop
+
+def SphereIntegrity.noEncroachment (i : SphereIntegrity) : Prop :=
+  i.geographical ∧ i.functional ∧ i.institutional
+
+theorem section41_g_requires_geographical_integrity
+    (i : SphereIntegrity) (h : i.noEncroachment) : i.geographical := h.1
+
+theorem section41_g_requires_functional_integrity
+    (i : SphereIntegrity) (h : i.noEncroachment) : i.functional := h.2.1
+
+theorem section41_g_requires_institutional_integrity
+    (i : SphereIntegrity) (h : i.noEncroachment) : i.institutional := h.2.2
+
 /-- Ontology: `ZA-CONST:Actor`, `ZA-CONST:Institution` and `ZA-CONST:Duty`. Section 40(2) and 41(1): every sphere and every organ within each sphere
 is bound by the co-operative government principles. -/
 structure CooperativeGovernmentConduct where
@@ -85,10 +129,13 @@ structure CooperativeGovernmentConduct where
   loyalToConstitutionRepublicAndPeople : Prop
   respectsOtherSpheresStatusInstitutionsPowersAndFunctions : Prop
   exercisesOnlyConferredPowersAndFunctions : Prop
-  avoidsEncroachmentOnOtherSpheresIntegrity : Prop
+  avoidsGeographicalEncroachmentOnOtherSpheres : Prop
+  avoidsFunctionalEncroachmentOnOtherSpheres : Prop
+  avoidsInstitutionalEncroachmentOnOtherSpheres : Prop
   fostersFriendlyRelations : Prop
   assistsAndSupportsOtherSpheres : Prop
-  informsAndConsultsOnCommonInterest : Prop
+  informsOtherSpheresOfCommonInterest : Prop
+  consultsOtherSpheresOnCommonInterest : Prop
   coordinatesActionsAndLegislation : Prop
   adheresToAgreedProcedures : Prop
   avoidsLegalProceedingsAgainstOtherSpheres : Prop
@@ -102,9 +149,12 @@ def CooperativeGovernmentConduct.compliant
   c.loyalToConstitutionRepublicAndPeople ∧
   c.respectsOtherSpheresStatusInstitutionsPowersAndFunctions ∧
   c.exercisesOnlyConferredPowersAndFunctions ∧
-  c.avoidsEncroachmentOnOtherSpheresIntegrity ∧
+  c.avoidsGeographicalEncroachmentOnOtherSpheres ∧
+  c.avoidsFunctionalEncroachmentOnOtherSpheres ∧
+  c.avoidsInstitutionalEncroachmentOnOtherSpheres ∧
   c.fostersFriendlyRelations ∧ c.assistsAndSupportsOtherSpheres ∧
-  c.informsAndConsultsOnCommonInterest ∧
+  c.informsOtherSpheresOfCommonInterest ∧
+  c.consultsOtherSpheresOnCommonInterest ∧
   c.coordinatesActionsAndLegislation ∧
   c.adheresToAgreedProcedures ∧
   c.avoidsLegalProceedingsAgainstOtherSpheres
