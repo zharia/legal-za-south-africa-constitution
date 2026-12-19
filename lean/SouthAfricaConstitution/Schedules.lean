@@ -745,8 +745,9 @@ theorem schedule3_no_majority_requires_lowest_candidate_elimination
     (e : ConstitutionalOfficeElection) (h : e.valid)
     (hNoMajority : ¬ e.winnerReceivesMajority) :
     e.lowestCandidateHasFewestVotes ∧
-    e.lowestCandidateEliminatedIfNoMajority :=
-  h.2.2.2.2.2.1 hNoMajority
+    e.lowestCandidateEliminatedIfNoMajority := by
+  rcases h with ⟨_, _, _, _, _, hElimination, _, _, _⟩
+  exact hElimination hNoMajority
 
 theorem schedule3_final_two_candidate_tie_requires_meeting_within_seven_days
     (e : ConstitutionalOfficeElection) (h : e.valid)
@@ -754,8 +755,9 @@ theorem schedule3_final_two_candidate_tie_requires_meeting_within_seven_days
     e.furtherMeetingHeld ∧
     e.finalTieFurtherMeetingWithinDays ≤ 7 ∧
     e.furtherMeetingTimeDeterminedByPresidingOfficer ∧
-    e.furtherMeetingUsesProcedureAsFirstMeeting :=
-  h.2.2.2.2.2.2.2 hFinalTie
+    e.furtherMeetingUsesProcedureAsFirstMeeting := by
+  rcases h with ⟨_, _, _, _, _, _, _, hFurther, _⟩
+  exact hFurther hFinalTie
 
 def ncopPartyDelegateEntitlement
     (partySeats : Nat) (totalProvincialSeats : Nat) : Nat :=
