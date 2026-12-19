@@ -896,24 +896,25 @@ theorem section103_transfer_waits_for_amendment
     r.amendmentHasTakenEffect :=
   h.2.2 hTransfer
 
-/-- Section 106: eligibility is derived from National Assembly voter
-qualification, subject to the enumerated incompatibilities and
-disqualifications. The public-service exceptions are explicit inputs.
-The model reflects currently enacted text. B13-2026 proposes a new paragraph
-(f) disqualifying former judges and Chapter 9 appointees removed for
-misconduct; the proposal is not listed as an enacted and commenced
-Amendment Act. -/
+/-- Section 106(1): eligibility begins with citizenship and qualification
+to vote for the National Assembly (not qualification to be an Assembly
+member). Each exclusion is represented separately, including both limbs of
+the paid-state-service trigger, its two exceptions, the three incompatible
+memberships, and the temporal and procedural elements of the criminal
+disqualification. -/
 structure ProvincialLegislatureMembership where
-  citizenAndQualifiedForNationalAssembly : Prop
-  stateEmployeeOrAppointee : Prop
-  remunerationForStateService : Prop
+  citizenAndQualifiedToVoteForNationalAssembly : Prop
+  appointedByState : Prop
+  inServiceOfState : Prop
+  remuneratedForStateAppointmentOrService : Prop
   premierOrExecutiveCouncilMember : Prop
+  compatibleOfficeFunctions : Prop
   compatibleOfficeDeclaredByNationalLegislation : Prop
   nationalAssemblyMember : Prop
   permanentNCOPDelegate : Prop
   municipalCouncillor : Prop
   unrehabilitatedInsolvent : Prop
-  declaredOfUnsoundMindByCourt : Prop
+  declaredOfUnsoundMindByCourtOfRepublic : Prop
   convictedAfterSectionTookEffect : Prop
   sentenceExceeds12Months : Prop
   sentenceWithoutOptionOfFine : Prop
@@ -921,48 +922,133 @@ structure ProvincialLegislatureMembership where
   appealOrAppealPeriodConcluded : Prop
   sentenceCompleted : Prop
   yearsSinceSentenceCompleted : Nat
-  absentWithoutPermissionInDisqualifyingCircumstances : Prop
-  ceasedMembershipOfNominatingParty : Prop
-  nationalLawPermitsCandidateDespiteEmploymentOrMembership : Prop
+  candidateSatisfiesNationalLegislativeLimitsAndConditions : Prop
+  ceasesToBeEligible : Prop
+  absentWithoutPermission : Prop
+  legislatureRulesPrescribeLossForAbsence : Prop
+  ceasesMembershipOfNominatingParty : Prop
+  membershipLost : Prop
+  vacancyExists : Prop
   vacancyFilledUnderNationalLegislation : Prop
 
-def ProvincialLegislatureMembership.eligible
+def ProvincialLegislatureMembership.criminalDisqualificationDoesNotApply
     (m : ProvincialLegislatureMembership) : Prop :=
-  m.citizenAndQualifiedForNationalAssembly ∧
-  (¬ (m.stateEmployeeOrAppointee ∧ m.remunerationForStateService) ∨
-    m.premierOrExecutiveCouncilMember ∨
-    m.compatibleOfficeDeclaredByNationalLegislation) ∧
-  ¬ (m.nationalAssemblyMember ∨ m.permanentNCOPDelegate ∨
-      m.municipalCouncillor) ∧
-  ¬ m.unrehabilitatedInsolvent ∧
-  ¬ m.declaredOfUnsoundMindByCourt ∧
-  (¬ (m.convictedAfterSectionTookEffect ∧ m.sentenceExceeds12Months ∧
+  ¬ (m.convictedAfterSectionTookEffect ∧ m.sentenceExceeds12Months ∧
       m.sentenceWithoutOptionOfFine ∧
       m.offenceCommittedInRepublicOrEquivalentForeignConduct) ∨
     ¬ m.appealOrAppealPeriodConcluded ∨
-    (m.sentenceCompleted ∧ m.yearsSinceSentenceCompleted ≥ 5))
+    (m.sentenceCompleted ∧ m.yearsSinceSentenceCompleted ≥ 5)
 
-def ProvincialLegislatureMembership.retainsSeat
+def ProvincialLegislatureMembership.eligible
     (m : ProvincialLegislatureMembership) : Prop :=
-  m.eligible ∧
-  ¬ m.absentWithoutPermissionInDisqualifyingCircumstances ∧
-  ¬ m.ceasedMembershipOfNominatingParty
+  m.citizenAndQualifiedToVoteForNationalAssembly ∧
+  (¬ ((m.appointedByState ∨ m.inServiceOfState) ∧
+       m.remuneratedForStateAppointmentOrService) ∨
+    m.premierOrExecutiveCouncilMember ∨
+    (m.compatibleOfficeFunctions ∧
+     m.compatibleOfficeDeclaredByNationalLegislation)) ∧
+  ¬ (m.nationalAssemblyMember ∨ m.permanentNCOPDelegate ∨
+      m.municipalCouncillor) ∧
+  ¬ m.unrehabilitatedInsolvent ∧
+  ¬ m.declaredOfUnsoundMindByCourtOfRepublic ∧
+  m.criminalDisqualificationDoesNotApply
 
-/-- Section 106(2): national legislation may permit candidacy despite the
-specified state-service or incompatible-office restrictions in subsection
-(1)(a)–(b); this does not waive the remaining disqualifications. -/
+/-- Section 106(2): the candidacy exception applies to the exclusions in
+subsection (1)(a) and (b), not to the insolvency, court-declaration or
+criminal exclusions in (1)(c)–(e). Any national-legislation limits or
+conditions remain operative. -/
 def ProvincialLegislatureMembership.mayStandAsCandidate
     (m : ProvincialLegislatureMembership) : Prop :=
-  (m.eligible ∨
-    (m.nationalLawPermitsCandidateDespiteEmploymentOrMembership ∧
-      m.citizenAndQualifiedForNationalAssembly ∧
-      ¬ m.unrehabilitatedInsolvent ∧
-      ¬ m.declaredOfUnsoundMindByCourt ∧
-      (¬ (m.convictedAfterSectionTookEffect ∧ m.sentenceExceeds12Months ∧
-        m.sentenceWithoutOptionOfFine ∧
-        m.offenceCommittedInRepublicOrEquivalentForeignConduct) ∨
-        ¬ m.appealOrAppealPeriodConcluded ∨
-        (m.sentenceCompleted ∧ m.yearsSinceSentenceCompleted ≥ 5))))
+  m.eligible ∨
+    (m.citizenAndQualifiedToVoteForNationalAssembly ∧
+     ¬ m.unrehabilitatedInsolvent ∧
+     ¬ m.declaredOfUnsoundMindByCourtOfRepublic ∧
+     m.criminalDisqualificationDoesNotApply ∧
+     m.candidateSatisfiesNationalLegislativeLimitsAndConditions)
+
+def ProvincialLegislatureMembership.lossGrounds
+    (m : ProvincialLegislatureMembership) : Prop :=
+  m.ceasesToBeEligible ∨
+  (m.absentWithoutPermission ∧
+   m.legislatureRulesPrescribeLossForAbsence) ∨
+  m.ceasesMembershipOfNominatingParty
+
+/-- The listed subsection (3) grounds entail loss of membership. The
+absence ground is conditional on the legislature's rules and orders
+prescribing loss for the relevant circumstances. -/
+def ProvincialLegislatureMembership.lossRuleValid
+    (m : ProvincialLegislatureMembership) : Prop :=
+  m.lossGrounds → m.membershipLost
+
+/-- Section 106(4): a vacancy, when it exists, must be filled under national
+legislation. The model does not invent the statutory filling mechanism. -/
+def ProvincialLegislatureMembership.vacancyRuleValid
+    (m : ProvincialLegislatureMembership) : Prop :=
+  m.vacancyExists → m.vacancyFilledUnderNationalLegislation
+
+theorem section106_eligibility_requires_national_assembly_voter_qualification
+    (m : ProvincialLegislatureMembership) (h : m.eligible) :
+    m.citizenAndQualifiedToVoteForNationalAssembly := h.1
+
+theorem section106_paid_state_service_requires_an_express_exception
+    (m : ProvincialLegislatureMembership)
+    (h : m.eligible)
+    (hPaid : (m.appointedByState ∨ m.inServiceOfState) ∧
+      m.remuneratedForStateAppointmentOrService) :
+    m.premierOrExecutiveCouncilMember ∨
+      (m.compatibleOfficeFunctions ∧
+       m.compatibleOfficeDeclaredByNationalLegislation) := by
+  exact (h.2.1 hPaid).elim id (Or.inr)
+
+theorem section106_incompatible_legislative_memberships_are_excluded
+    (m : ProvincialLegislatureMembership) (h : m.eligible) :
+    ¬ (m.nationalAssemblyMember ∨ m.permanentNCOPDelegate ∨
+        m.municipalCouncillor) := h.2.2.1
+
+theorem section106_unrehabilitated_insolvency_is_disqualifying
+    (m : ProvincialLegislatureMembership) (h : m.eligible) :
+    ¬ m.unrehabilitatedInsolvent := h.2.2.2.1
+
+theorem section106_court_declaration_is_disqualifying
+    (m : ProvincialLegislatureMembership) (h : m.eligible) :
+    ¬ m.declaredOfUnsoundMindByCourtOfRepublic := h.2.2.2.2.1
+
+theorem section106_criminal_disqualification_preserves_appeal_and_five_year_rule
+    (m : ProvincialLegislatureMembership) (h : m.eligible) :
+    m.criminalDisqualificationDoesNotApply := h.2.2.2.2.2
+
+theorem section106_candidate_exception_remains_subject_to_national_conditions
+    (m : ProvincialLegislatureMembership)
+    (h : m.mayStandAsCandidate)
+    (hNotEligible : ¬ m.eligible) :
+    m.candidateSatisfiesNationalLegislativeLimitsAndConditions := by
+  rcases h with hEligible | hException
+  · exact (hNotEligible hEligible).elim
+  · exact hException.2.2.2.2.2
+
+theorem section106_enumerated_membership_loss_grounds_are_sufficient
+    (m : ProvincialLegislatureMembership)
+    (h : m.lossRuleValid)
+    (hGround : m.lossGrounds) :
+    m.membershipLost := h hGround
+
+theorem section106_absence_loss_requires_legislative_rule
+    (m : ProvincialLegislatureMembership)
+    (h : m.lossGrounds)
+    (hAbsent : m.absentWithoutPermission)
+    (hNotCeasedEligibility : ¬ m.ceasesToBeEligible)
+    (hParty : ¬ m.ceasesMembershipOfNominatingParty) :
+    m.legislatureRulesPrescribeLossForAbsence := by
+  rcases h with hEligibility | hAbsence | hPartyLoss
+  · exact (hNotCeasedEligibility hEligibility).elim
+  · exact hAbsence.2
+  · exact (hParty hPartyLoss).elim
+
+theorem section106_vacancy_must_be_filled_under_national_legislation
+    (m : ProvincialLegislatureMembership)
+    (h : m.vacancyRuleValid)
+    (hVacancy : m.vacancyExists) :
+    m.vacancyFilledUnderNationalLegislation := h hVacancy
 
 /-- Section 107: the prescribed Schedule 2 oath precedes performance of
 legislative functions. -/
