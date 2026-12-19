@@ -865,13 +865,15 @@ theorem section136_members_must_not_improperly_enrich_self_or_others
 temporary assignment triggered by absence or inability. -/
 structure ProvincialExecutiveFunctionTransfer where
   transferredByPremierProclamation : Prop
-  legislationAdministrationOrStatutoryFunctionEntrustedToAnotherMEC : Prop
+  administrationOfLegislationEntrustedToAnotherMEC : Prop
+  powerOrFunctionConferredByLegislationEntrustedToAnotherMEC : Prop
   transferredToAnotherMEC : Prop
 
 def ProvincialExecutiveFunctionTransfer.valid
     (t : ProvincialExecutiveFunctionTransfer) : Prop :=
   t.transferredByPremierProclamation ∧
-  t.legislationAdministrationOrStatutoryFunctionEntrustedToAnotherMEC ∧
+  (t.administrationOfLegislationEntrustedToAnotherMEC ∨
+    t.powerOrFunctionConferredByLegislationEntrustedToAnotherMEC) ∧
   t.transferredToAnotherMEC
 
 structure ProvincialTemporaryFunctionAssignment where
@@ -908,13 +910,19 @@ structure ProvincialLocalGovernmentIntervention where
   dissolutionSetAsideWithin14Days : Prop
   budgetOrRevenueApprovalFailure : Prop
   mandatoryBudgetIntervention : Prop
+  budgetOrRevenueMeasuresApproved : Prop
+  budgetInterventionDissolvesCouncil : Prop
+  budgetInterventionAdministratorUntilNewCouncil : Prop
   temporaryBudgetOrRevenueMeasuresApproved : Prop
   financialCrisisOrSeriousPersistentMaterialBreach : Prop
+  municipalityAdmitsInabilityToMeetObligations : Prop
   recoveryPlanImposed : Prop
   recoveryPlanPreparedUnderNationalLaw : Prop
   recoveryPlanBindsOnlyToExtentNecessary : Prop
   municipalityFailsToAdoptRecoveryMeasures : Prop
   councilDissolvedForRecoveryPlan : Prop
+  recoveryPlanAdministratorUntilNewCouncil : Prop
+  recoveryPlanTemporaryBudgetOrRevenueOrOtherMeasuresApproved : Prop
   provincialExecutiveAssumesRecoveryImplementation : Prop
   subsection4Or5NoticeWithinSevenDays : Prop
   provincialExecutiveCannotOrDoesNotOrInadequatelyExercisesPowers : Prop
@@ -939,24 +947,123 @@ def ProvincialLocalGovernmentIntervention.valid
     i.councilMayRecommendMeasures) ∧
   (i.dissolvesCouncilUnderExceptionalCircumstances →
     i.dissolutionNoticeImmediatelySubmitted ∧
-    i.daysUntilDissolutionEffective = 14 ∧
-    ¬ i.dissolutionSetAsideWithin14Days) ∧
+    i.daysUntilDissolutionEffective = 14) ∧
   (i.budgetOrRevenueApprovalFailure →
-    i.mandatoryBudgetIntervention ∧
+    i.mandatoryBudgetIntervention ∧ i.budgetOrRevenueMeasuresApproved ∧
+    i.budgetInterventionDissolvesCouncil ∧
+    i.budgetInterventionAdministratorUntilNewCouncil ∧
     i.temporaryBudgetOrRevenueMeasuresApproved) ∧
-  (i.financialCrisisOrSeriousPersistentMaterialBreach →
+  ((i.financialCrisisOrSeriousPersistentMaterialBreach ∨
+    i.municipalityAdmitsInabilityToMeetObligations) →
     i.recoveryPlanImposed ∧ i.recoveryPlanPreparedUnderNationalLaw ∧
     i.recoveryPlanBindsOnlyToExtentNecessary) ∧
   (i.municipalityFailsToAdoptRecoveryMeasures →
-    i.councilDissolvedForRecoveryPlan ∨
-    i.provincialExecutiveAssumesRecoveryImplementation) ∧
+    (i.councilDissolvedForRecoveryPlan ∧
+      i.recoveryPlanAdministratorUntilNewCouncil ∧
+      i.recoveryPlanTemporaryBudgetOrRevenueOrOtherMeasuresApproved) ∨
+    (¬ i.councilDissolvedForRecoveryPlan ∧
+      i.provincialExecutiveAssumesRecoveryImplementation)) ∧
   ((i.budgetOrRevenueApprovalFailure ∨
-    i.financialCrisisOrSeriousPersistentMaterialBreach) →
+    i.financialCrisisOrSeriousPersistentMaterialBreach ∨
+    i.municipalityAdmitsInabilityToMeetObligations) →
     i.subsection4Or5NoticeWithinSevenDays) ∧
   ((i.budgetOrRevenueApprovalFailure ∨
     i.financialCrisisOrSeriousPersistentMaterialBreach) ∧
     i.provincialExecutiveCannotOrDoesNotOrInadequatelyExercisesPowers →
     i.nationalExecutiveMustInterveneIfProvinceFails)
+
+/-- Sections 137–138: theorem anchors preserve the distinct transfer
+and temporary-assignment mechanisms. -/
+theorem section137_transfer_requires_premier_proclamation
+    (t : ProvincialExecutiveFunctionTransfer) (h : t.valid) :
+    t.transferredByPremierProclamation := h.1
+
+theorem section137_transfer_covers_administration_or_legislative_function
+    (t : ProvincialExecutiveFunctionTransfer) (h : t.valid) :
+    t.administrationOfLegislationEntrustedToAnotherMEC ∨
+      t.powerOrFunctionConferredByLegislationEntrustedToAnotherMEC := h.2.1
+
+theorem section137_transfer_must_be_to_another_mec
+    (t : ProvincialExecutiveFunctionTransfer) (h : t.valid) :
+    t.transferredToAnotherMEC := h.2.2
+
+theorem section138_temporary_assignment_requires_absence_or_inability
+    (a : ProvincialTemporaryFunctionAssignment) (h : a.valid) :
+    a.otherMECAbsent ∨ a.otherMECUnableToAct := h.1
+
+theorem section138_temporary_assignment_is_of_another_mecs_function
+    (a : ProvincialTemporaryFunctionAssignment) (h : a.valid) :
+    a.functionBelongsToOtherMEC := h.2.1
+
+theorem section138_temporary_assignment_is_to_an_mec
+    (a : ProvincialTemporaryFunctionAssignment) (h : a.valid) :
+    a.assignedToMEC := h.2.2
+
+/-- Section 139: explicit proof anchors for distinct intervention pathways
+and their notice, review, termination and recovery-plan safeguards. -/
+theorem section139_intervention_requires_municipal_executive_failure
+    (i : ProvincialLocalGovernmentIntervention) (h : i.valid) :
+    i.municipalityFailsExecutiveObligation := h.1
+
+theorem section139_directive_must_describe_failure_and_required_steps
+    (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
+    (hDirective : i.directiveIssued) :
+    i.directiveDescribesFailureAndRequiredSteps := h.2.1 hDirective
+
+theorem section139_assumed_responsibility_requires_constitutional_purpose
+    (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
+    (hAssume : i.responsibilityAssumed) :
+    i.maintainsNationalOrMinimumServiceStandards ∨
+      i.preventsUnreasonablePrejudiceToMunicipalityOrProvince ∨
+      i.maintainsEconomicUnity := (h.2.2.1 hAssume)
+
+theorem section139_assumed_responsibility_requires_written_notice_within_14_days
+    (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
+    (hAssume : i.responsibilityAssumed) :
+    i.writtenNoticeForSubsection1b ∧
+      i.noticeToMinisterAndLegislatureAndNCOPWithinDays ≤ 14 :=
+  (h.2.2.2.1 hAssume).1
+
+theorem section139_dissolution_requires_immediate_notice_and_14_day_period
+    (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
+    (hDissolve : i.dissolvesCouncilUnderExceptionalCircumstances) :
+    i.dissolutionNoticeImmediatelySubmitted ∧
+      i.daysUntilDissolutionEffective = 14 :=
+  (h.2.2.2.2.2.1 hDissolve)
+
+theorem section139_budget_failure_requires_mandatory_intervention
+    (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
+    (hBudget : i.budgetOrRevenueApprovalFailure) :
+    i.mandatoryBudgetIntervention ∧ i.budgetOrRevenueMeasuresApproved ∧
+      i.budgetInterventionDissolvesCouncil ∧
+      i.budgetInterventionAdministratorUntilNewCouncil ∧
+      i.temporaryBudgetOrRevenueMeasuresApproved :=
+  (h.2.2.2.2.2.2.1 hBudget)
+
+theorem section139_financial_crisis_or_admitted_inability_requires_recovery_plan
+    (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
+    (hCrisis : i.financialCrisisOrSeriousPersistentMaterialBreach ∨
+      i.municipalityAdmitsInabilityToMeetObligations) :
+    i.recoveryPlanImposed ∧ i.recoveryPlanPreparedUnderNationalLaw ∧
+      i.recoveryPlanBindsOnlyToExtentNecessary :=
+  (h.2.2.2.2.2.2.2 hCrisis)
+
+theorem section139_recovery_plan_requires_notice_within_seven_days
+    (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
+    (hTrigger : i.budgetOrRevenueApprovalFailure ∨
+      i.financialCrisisOrSeriousPersistentMaterialBreach ∨
+      i.municipalityAdmitsInabilityToMeetObligations) :
+    i.subsection4Or5NoticeWithinSevenDays :=
+  (h.2.2.2.2.2.2.4 hTrigger)
+
+theorem section139_national_executive_must_intervene_if_province_fails
+    (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
+    (hProvincialFailure :
+      (i.budgetOrRevenueApprovalFailure ∨
+        i.financialCrisisOrSeriousPersistentMaterialBreach) ∧
+      i.provincialExecutiveCannotOrDoesNotOrInadequatelyExercisesPowers) :
+    i.nationalExecutiveMustInterveneIfProvinceFails :=
+  h.2.2.2.2.2.2.5 hProvincialFailure
 
 /-- Section 140: written decisions, countersignature, accessibility and
 conditional legislative tabling/approval. -/
@@ -995,6 +1102,46 @@ def ProvincialNoConfidenceMotion.valid
   (m.excludesPremier → m.premierReconstitutesExecutiveCouncil) ∧
   (m.targetsPremier → m.premierAndCouncilResign)
 
+
+/-- Sections 140–141: direct theorem anchors for written decisions,
+public accessibility, conditional legislative control and no-confidence. -/
+theorem section140_decisions_with_legal_effect_must_be_written
+    (d : ProvincialExecutiveDecision) (h : d.valid)
+    (hTrigger : d.takenUnderLegislationOrHasLegalConsequences) :
+    d.decisionInWriting := h.1 hTrigger
+
+theorem section140_assigned_function_decisions_require_countersignature
+    (d : ProvincialExecutiveDecision) (h : d.valid)
+    (hAssigned : d.concernsFunctionAssignedToOtherMEC) :
+    d.countersignedByAssignedMEC := h.2.1 hAssigned
+
+theorem section140_subordinate_instruments_must_be_publicly_accessible
+    (d : ProvincialExecutiveDecision) (h : d.valid) :
+    d.subordinateInstrumentsPubliclyAccessible := h.2.2.1
+
+theorem section140_tabling_is_required_when_legislation_specifies
+    (d : ProvincialExecutiveDecision) (h : d.valid)
+    (hSpecified : d.legislationSpecifiesTabling) :
+    d.instrumentsTabledAsRequired := h.2.2.2.1 hSpecified
+
+theorem section140_approval_is_required_when_legislation_specifies
+    (d : ProvincialExecutiveDecision) (h : d.valid)
+    (hSpecified : d.legislationSpecifiesApproval) :
+    d.instrumentsApprovedAsRequired := h.2.2.2.2 hSpecified
+
+theorem section141_no_confidence_requires_majority_of_all_members
+    (m : ProvincialNoConfidenceMotion) (h : m.valid) :
+    m.votesFor * 2 > m.totalMembers := h.1
+
+theorem section141_council_only_no_confidence_requires_reconstitution
+    (m : ProvincialNoConfidenceMotion) (h : m.valid)
+    (hCouncilOnly : m.excludesPremier) :
+    m.premierReconstitutesExecutiveCouncil := h.2.1 hCouncilOnly
+
+theorem section141_premier_no_confidence_requires_premier_and_council_resignation
+    (m : ProvincialNoConfidenceMotion) (h : m.valid)
+    (hPremier : m.targetsPremier) :
+    m.premierAndCouncilResign := h.2.2 hPremier
 
 /-- Sections 142–145: adoption, permissible content, certification,
 assent, publication and custody of a provincial constitution. -/
