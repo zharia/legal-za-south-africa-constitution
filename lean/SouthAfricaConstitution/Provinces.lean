@@ -1601,7 +1601,7 @@ theorem section116_rules_must_respect_democracy_accountability_and_openness
     (p : ProvincialLegislatureInternalArrangements) (h : p.valid) :
     p.rulesRespectRepresentativeAndParticipatoryDemocracy ∧
     p.rulesRespectAccountabilityTransparencyAndPublicInvolvement := by
-  rcases h with ⟨_, _, hDemocracy, hAccountability, _⟩
+  rcases h with ⟨_, _, hDemocracy, hAccountability, _, _, _, _, _, _, _, _, _, _, _, _, _⟩
   exact ⟨hDemocracy, hAccountability⟩
 
 theorem section116_rules_must_provide_for_all_committee_attributes
@@ -1613,7 +1613,7 @@ theorem section116_rules_must_provide_for_all_committee_attributes
     p.committeeProceduresProvidedFor ∧
     p.committeeDurationProvidedFor := by
   rcases h with ⟨_, _, _, _, hEstablishment, hComposition, hPowers,
-    hFunctions, hProcedures, hDuration, _⟩
+    hFunctions, hProcedures, hDuration, _, _, _, _, _, _, _⟩
   exact ⟨hEstablishment, hComposition, hPowers, hFunctions, hProcedures, hDuration⟩
 
 theorem section116_minority_parties_must_be_enabled_to_participate
@@ -1622,7 +1622,7 @@ theorem section116_minority_parties_must_be_enabled_to_participate
     p.minorityPartyParticipationInCommitteeProceedingsProvidedFor ∧
     p.minorityPartyParticipationConsistentWithDemocracy := by
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hLegislature, hCommittees,
-    hDemocratic, _⟩
+    hDemocratic, _, _, _, _⟩
   exact ⟨hLegislature, hCommittees, hDemocratic⟩
 
 theorem section116_each_represented_party_must_receive_proportional_support
@@ -1679,7 +1679,7 @@ theorem section117_immunity_covers_enumerated_liabilities_and_material
     p.immunityCoversThingsSaidProducedOrSubmittedToLegislatureOrCommittees ∧
     p.immunityCoversThingsRevealedAsResultOfProtectedMaterial := by
   rcases h with ⟨_, hProceedings, hArrest, hImprisonment, hDamages,
-    hMaterial, hRevealed, _⟩
+    hMaterial, hRevealed, _, _⟩
   exact ⟨hProceedings, hArrest, hImprisonment, hDamages, hMaterial, hRevealed⟩
 
 theorem section117_other_privileges_may_be_prescribed_by_national_law
@@ -1727,13 +1727,13 @@ theorem section118_legislature_must_facilitate_meaningful_public_involvement
     p.facilitatesPublicInvolvementInLegislativeAndOtherProcesses ∧
     p.meaningfulOpportunityProvided ∧
     p.measuresEnableUseOfOpportunity := by
-  rcases h with ⟨hFacilitate, hOpportunity, hMeasures, _⟩
+  rcases h with ⟨hFacilitate, hOpportunity, hMeasures, _, _, _, _, _, _, _⟩
   exact ⟨hFacilitate, hOpportunity, hMeasures⟩
 
 theorem section118_legislative_business_and_sittings_must_be_open_to_public
     (p : ProvincialLegislaturePublicAccess) (h : p.valid) :
     p.businessAndLegislatureAndCommitteeSittingsOpenToPublic := by
-  rcases h with ⟨_, _, _, hOpen, _⟩
+  rcases h with ⟨_, _, _, hOpen, _, _, _, _, _, _⟩
   exact hOpen
 
 theorem section118_reasonable_access_and_security_measures_are_permitted
@@ -1772,7 +1772,7 @@ theorem doctors_for_life_provincial_legislature_requires_meaningful_opportunity
     (p : ProvincialLegislatureOpennessAndPrivilege) (h : p.valid) :
     p.publicAccess.meaningfulOpportunityProvided ∧
     p.publicAccess.measuresEnableUseOfOpportunity := by
-  rcases h.2.2 with ⟨_, hOpportunity, hMeasures, _⟩
+  rcases h.2.2 with ⟨_, hOpportunity, hMeasures, _, _, _, _, _, _⟩
   exact ⟨hOpportunity, hMeasures⟩
 
 /-- Sections 119–120: only the responsible provincial finance MEC may
