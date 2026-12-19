@@ -83,7 +83,7 @@ def main() -> None:
 
     schedule2_audit = ROOT / "lean" / "SCHEDULE2_CLAUSE_AUDIT.tsv"
     with schedule2_audit.open(encoding="utf-8", newline="") as handle:
-        audit_reader = csv.DictReader(handle, delimiter="\\t")
+        audit_reader = csv.DictReader(handle, delimiter="\t")
         if audit_reader.fieldnames != expected_audit_columns:
             fail("unexpected Schedule 2 clause-audit header")
         schedule2_rows = list(audit_reader)
