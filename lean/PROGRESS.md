@@ -1113,3 +1113,17 @@ Implemented the first substantive part of the queued Chapter 6 block.
 - **Source limitation:** section 120's Seventh Amendment substitution is retained as an explicit reconciliation gate. The model does not infer provincial implementing legislation, decide whether a real provision is incidental, or establish current-law status.
 
 **Remaining in this block:** Sections 121–124 still need clause-specific strengthening and theorem anchors. Full Lean build, repository validators and CI for this increment have not yet been confirmed. The previous coarse models remain for compatibility; the new clause-specific models supplement them rather than silently changing their semantics.
+
+
+## Sections 121–124 — assent, constitutional challenge and provincial Acts (20 December 2026)
+
+Implemented the remaining clause-specific models in this Chapter 6 execution block.
+
+- **Section 121:** added an explicit Premier decision enumeration and conditional model for initial assent or reconsideration, mandatory assent where reservations are fully accommodated, the alternative of assent or Constitutional Court referral where they are not, and mandatory assent following a Constitutional Court finding of constitutionality. Added theorem anchors for the principal transitions.
+- **Section 122:** separated eligibility from judicial discretion. Eligibility now explicitly requires applicants to be provincial legislature members, a non-zero legislature denominator, at least 20 per cent support (`applicants * 5 ≥ total members`) and filing within 30 days of assent. Interim suspension and costs have separate, proved precondition pairs.
+- **Section 123:** represented commencement as the Act's specified effective day when present, otherwise the publication day. Prompt publication and assent/signature remain explicit predicates.
+- **Section 124:** separated the signed copy's conclusive evidentiary status from the obligation to entrust it to the Constitutional Court after publication.
+- **Ledger synchronisation:** updated all 15 indexed clause rows across Sections 121–124 in the Chapter 6 audit and remediation queue. All remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN.
+- **Ontology review:** no new top-level concepts were needed. The decision, eligibility, commencement and custody structures refine existing provincial legislative-process concepts.
+
+**Validation status:** Lean CI and repository guards have not yet been confirmed for this increment. The models formalise the stated conditions; they do not prove actual constitutional compliance, factual inputs, the exercise of judicial discretion, or the current legal effect of amendment and commencement instruments. Section 120's Seventh Amendment reconciliation gate remains in force. Independent legal review remains outstanding.
