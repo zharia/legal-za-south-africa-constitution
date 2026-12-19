@@ -815,3 +815,6 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 
 - Section 48 is an unnumbered standalone provision rather than a numbered subsection/paragraph in the clause inventory. The audit validator correctly rejected a synthetic `48(1)` row because it is not an indexed clause.
 - Removed the invented audit/queue row while retaining the clause-specific Lean structure and the progress/milestone documentation. The standalone provision remains covered in the formalisation; it is not misrepresented as a numbered subsection.
+
+
+- Corrected the section 47 declaration trace in both the Chapter 4 audit and remediation queue to remove the auxiliary theorem deleted after its repeated Lean proof failures. The eligibility and exception predicates remain; the audit no longer references a non-existent declaration.
