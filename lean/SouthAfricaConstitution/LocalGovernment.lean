@@ -448,20 +448,93 @@ def MunicipalCouncilElectionCycle.valid
     e.councilContinuesUntilNewCouncilDeclared)
 
 /-- Section 160(1): council-wide authority, chairperson election and
-committee/personnel powers. -/
+committee/personnel powers. The by-law-making permission in subsection (6)
+is modelled separately and is not turned into a duty to enact by-laws. -/
 structure MunicipalCouncilGovernance where
   councilMakesDecisionsOnMunicipalPowersAndFunctions : Prop
   councilElectsChairperson : Prop
   mayElectExecutiveAndOtherCommitteesUnderNationalLaw : Prop
   mayEmployNecessaryPersonnel : Prop
-  internalBylawsAndCommitteeRulesProvided : Prop
 
 def MunicipalCouncilGovernance.valid
     (g : MunicipalCouncilGovernance) : Prop :=
   g.councilMakesDecisionsOnMunicipalPowersAndFunctions ∧
   g.councilElectsChairperson ∧
   g.mayElectExecutiveAndOtherCommitteesUnderNationalLaw ∧
-  g.mayEmployNecessaryPersonnel ∧ g.internalBylawsAndCommitteeRulesProvided
+  g.mayEmployNecessaryPersonnel
+
+/-- Ontology: `ZA-CONST:Power`, `ZA-CONST:LegalNorm` and
+`ZA-CONST:FormalModel`. Section 160(5) identifies the matters for which
+national legislation may provide Council/committee criteria. This is a
+permissive legislative competence, not a requirement that criteria exist. -/
+inductive MunicipalCouncilCriteriaSubject where
+  | councilSize
+  | whetherCommitteesMayBeElected
+  | committeeSize
+  deriving DecidableEq, Repr
+
+def section160_5_criteriaSubjects : List MunicipalCouncilCriteriaSubject :=
+  [ .councilSize, .whetherCommitteesMayBeElected, .committeeSize ]
+
+def NationalMunicipalCouncilCriteriaPower.mayPrescribe
+    (subject : MunicipalCouncilCriteriaSubject) : Prop :=
+  subject ∈ section160_5_criteriaSubjects
+
+theorem section160_5_has_three_criteria_subjects :
+    section160_5_criteriaSubjects.length = 3 := by rfl
+
+theorem section160_5_permits_council_size_criteria :
+    NationalMunicipalCouncilCriteriaPower.mayPrescribe .councilSize := by
+  simp [NationalMunicipalCouncilCriteriaPower.mayPrescribe,
+    section160_5_criteriaSubjects]
+
+theorem section160_5_permits_committee_election_criteria :
+    NationalMunicipalCouncilCriteriaPower.mayPrescribe
+      .whetherCommitteesMayBeElected := by
+  simp [NationalMunicipalCouncilCriteriaPower.mayPrescribe,
+    section160_5_criteriaSubjects]
+
+theorem section160_5_permits_committee_size_criteria :
+    NationalMunicipalCouncilCriteriaPower.mayPrescribe .committeeSize := by
+  simp [NationalMunicipalCouncilCriteriaPower.mayPrescribe,
+    section160_5_criteriaSubjects]
+
+/-- Ontology: `ZA-CONST:Power`, `ZA-CONST:LegalNorm` and
+`ZA-CONST:FormalModel`. Section 160(6) permits Municipal Councils to make
+by-laws for exactly the three listed subject groups. The permission is not
+an obligation to enact such by-laws. -/
+inductive MunicipalCouncilBylawSubject where
+  | internalArrangements
+  | businessAndProceedings
+  | committeeEstablishmentCompositionProceduresPowersAndFunctions
+  deriving DecidableEq, Repr
+
+def section160_6_bylawSubjects : List MunicipalCouncilBylawSubject :=
+  [ .internalArrangements, .businessAndProceedings,
+    .committeeEstablishmentCompositionProceduresPowersAndFunctions ]
+
+def MunicipalCouncilBylawAuthority.mayPrescribe
+    (subject : MunicipalCouncilBylawSubject) : Prop :=
+  subject ∈ section160_6_bylawSubjects
+
+theorem section160_6_has_three_bylaw_subject_groups :
+    section160_6_bylawSubjects.length = 3 := by rfl
+
+theorem section160_6_permits_internal_arrangement_bylaws :
+    MunicipalCouncilBylawAuthority.mayPrescribe .internalArrangements := by
+  simp [MunicipalCouncilBylawAuthority.mayPrescribe,
+    section160_6_bylawSubjects]
+
+theorem section160_6_permits_business_and_proceedings_bylaws :
+    MunicipalCouncilBylawAuthority.mayPrescribe .businessAndProceedings := by
+  simp [MunicipalCouncilBylawAuthority.mayPrescribe,
+    section160_6_bylawSubjects]
+
+theorem section160_6_permits_committee_bylaws :
+    MunicipalCouncilBylawAuthority.mayPrescribe
+      .committeeEstablishmentCompositionProceduresPowersAndFunctions := by
+  simp [MunicipalCouncilBylawAuthority.mayPrescribe,
+    section160_6_bylawSubjects]
 
 /-- Section 160(3)–(4): quorum is a majority; the four non-delegable
 decisions require a majority of all members; by-laws require notice and
