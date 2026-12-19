@@ -1051,37 +1051,101 @@ theorem section106_vacancy_must_be_filled_under_national_legislation
     (hVacancy : m.vacancyExists) :
     m.vacancyFilledUnderNationalLegislation := h hVacancy
 
-/-- Section 107: the prescribed Schedule 2 oath precedes performance of
-legislative functions. -/
+/-- Section 107: before beginning legislative functions, each member
+must swear or affirm both faithfulness to the Republic and obedience to
+the Constitution, in accordance with Schedule 2. -/
 structure ProvincialLegislatorOath where
   beginsLegislativeFunctions : Prop
-  oathOrAffirmationTakenUnderSchedule2 : Prop
+  faithfulnessToRepublicSwornOrAffirmed : Prop
+  obedienceToConstitutionSwornOrAffirmed : Prop
+  oathOrAffirmationInAccordanceWithSchedule2 : Prop
 
 def ProvincialLegislatorOath.valid (o : ProvincialLegislatorOath) : Prop :=
-  o.beginsLegislativeFunctions → o.oathOrAffirmationTakenUnderSchedule2
+  o.beginsLegislativeFunctions →
+    (o.faithfulnessToRepublicSwornOrAffirmed ∧
+     o.obedienceToConstitutionSwornOrAffirmed ∧
+     o.oathOrAffirmationInAccordanceWithSchedule2)
 
-/-- Section 108: ordinary term, election-call deadlines, and caretaker
-competence until the day before polling. -/
+theorem section107_functions_require_prior_constitutional_oath
+    (o : ProvincialLegislatorOath)
+    (h : o.valid)
+    (hBegins : o.beginsLegislativeFunctions) :
+    o.faithfulnessToRepublicSwornOrAffirmed ∧
+    o.obedienceToConstitutionSwornOrAffirmed ∧
+    o.oathOrAffirmationInAccordanceWithSchedule2 :=
+  h hBegins
+
+/-- Section 108: five-year term, Premier election proclamation and its
+90-day deadline, the express before/after-term timing permission, the
+President's distinct repeat-election triggers and deadline anchors, and
+the legislature's caretaker competence through the day before polling. -/
 structure ProvincialLegislatureElectionCycle where
   termYears : Nat
   dissolutionOrTermExpiry : Prop
-  premierCallsElectionByProclamation : Prop
+  premierCallsAndSetsElectionDatesByProclamation : Prop
   daysUntilElection : Nat
+  premierMayIssueProclamationBeforeOrAfterTermExpiry : Prop
   electionResultNotDeclaredWithinSection190Period : Prop
+  daysFromExpiryOfSection190PeriodToRepeatElection : Nat
   electionSetAsideByCourt : Prop
-  presidentCallsRepeatElection : Prop
-  repeatElectionDaysAfterTrigger : Nat
-  legislatureContinuesUntilDayBeforePolling : Prop
+  daysFromCourtSetAsideToRepeatElection : Nat
+  presidentCallsAndSetsAnotherElectionByProclamation : Prop
+  legislatureRemainsCompetentFromDissolutionOrTermExpiry : Prop
+  competenceContinuesUntilDayBeforeFirstPolling : Prop
 
 def ProvincialLegislatureElectionCycle.valid
     (e : ProvincialLegislatureElectionCycle) : Prop :=
   e.termYears = 5 ∧
   (e.dissolutionOrTermExpiry →
-    e.premierCallsElectionByProclamation ∧ e.daysUntilElection ≤ 90) ∧
+    e.premierCallsAndSetsElectionDatesByProclamation ∧
+    e.daysUntilElection ≤ 90) ∧
+  e.premierMayIssueProclamationBeforeOrAfterTermExpiry ∧
   ((e.electionResultNotDeclaredWithinSection190Period ∨
     e.electionSetAsideByCourt) →
-    e.presidentCallsRepeatElection ∧ e.repeatElectionDaysAfterTrigger ≤ 90) ∧
-  e.legislatureContinuesUntilDayBeforePolling
+    (e.presidentCallsAndSetsAnotherElectionByProclamation ∧
+     (e.electionResultNotDeclaredWithinSection190Period →
+       e.daysFromExpiryOfSection190PeriodToRepeatElection ≤ 90) ∧
+     (e.electionSetAsideByCourt →
+       e.daysFromCourtSetAsideToRepeatElection ≤ 90))) ∧
+  (e.dissolutionOrTermExpiry →
+    e.legislatureRemainsCompetentFromDissolutionOrTermExpiry ∧
+    e.competenceContinuesUntilDayBeforeFirstPolling)
+
+theorem section108_provincial_legislature_term_is_five_years
+    (e : ProvincialLegislatureElectionCycle) (h : e.valid) :
+    e.termYears = 5 := h.1
+
+theorem section108_premier_must_call_election_within_90_days
+    (e : ProvincialLegislatureElectionCycle)
+    (h : e.valid)
+    (hTrigger : e.dissolutionOrTermExpiry) :
+    e.premierCallsAndSetsElectionDatesByProclamation ∧
+    e.daysUntilElection ≤ 90 := by
+  exact h.2.1 hTrigger
+
+theorem section108_premier_proclamation_may_precede_or_follow_term_expiry
+    (e : ProvincialLegislatureElectionCycle) (h : e.valid) :
+    e.premierMayIssueProclamationBeforeOrAfterTermExpiry := h.2.2.1
+
+theorem section108_presidential_repeat_election_preserves_both_trigger_deadlines
+    (e : ProvincialLegislatureElectionCycle)
+    (h : e.valid)
+    (hTrigger : e.electionResultNotDeclaredWithinSection190Period ∨
+      e.electionSetAsideByCourt) :
+    e.presidentCallsAndSetsAnotherElectionByProclamation ∧
+    (e.electionResultNotDeclaredWithinSection190Period →
+      e.daysFromExpiryOfSection190PeriodToRepeatElection ≤ 90) ∧
+    (e.electionSetAsideByCourt →
+      e.daysFromCourtSetAsideToRepeatElection ≤ 90) :=
+  h.2.2.2.1 hTrigger
+
+theorem section108_caretaker_competence_runs_until_day_before_polling
+    (e : ProvincialLegislatureElectionCycle)
+    (h : e.valid)
+    (hTrigger : e.dissolutionOrTermExpiry) :
+    e.legislatureRemainsCompetentFromDissolutionOrTermExpiry ∧
+    e.competenceContinuesUntilDayBeforeFirstPolling :=
+  h.2.2.2.2 hTrigger
 
 /-- Section 109: dissolution requires both a majority resolution and at
 least three elapsed years; the Acting Premier's vacancy route is distinct. -/
