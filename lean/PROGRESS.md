@@ -828,3 +828,13 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - Section 50: separate mandatory dissolution models for the President and Acting President compiled in Lean CI run **2030**; deployment run **2232** succeeded.
 - The audit and remediation queue now point to the clause-specific models for all indexed section 49 and 50 clauses. Section 48 is documented as an unnumbered provision.
 - All four sections remain PARTIAL / HISTORICAL_SOURCE_ONLY. Technical verification does not validate current law, resolve the meaning or application of the provisions, or establish factual compliance.
+
+
+## Sections 51–53 formalisation increment — 19 December 2026
+
+- Section 51 is now represented clause by clause: first-sitting timing and Chief Justice authority; later sittings and recess allocation; the President's permissive extraordinary-sitting power; and the three alternative grounds plus Assembly-rules condition for sittings away from Parliament's seat.
+- Section 52 is now represented clause by clause: mandatory election triggers and membership qualification; the separate presiding authorities for the two elections; Schedule 3 Part A; removal by resolution with a majority-of-all-members presence threshold; and permissive election of additional presiding officers under Assembly rules.
+- Section 53 is now represented clause by clause: Bill-vote quorum, other-question quorum, majority of votes cast, the presiding member's mandatory tie-breaking vote, and the limited deliberative-vote exception requiring at least two-thirds support of all Assembly members.
+- Corrected an editorial heading error in the English source corpus: the Speaker and Deputy Speaker provision is section 52, not section 53. The following Decisions provision remains section 53. The indexed clause inventory already reflected the correct numbering.
+- The older AssemblySittings, AssemblyPresidingOfficers, AssemblyVote and AssemblyPresidingVote structures remain as legacy aggregate models; clause-specific structures now supply the operative mapping for these provisions.
+- Legal status remains PARTIAL / HISTORICAL_SOURCE_ONLY. Schedule 3 detail, current-law reconciliation, factual date calculations and application remain external. Verification pending.

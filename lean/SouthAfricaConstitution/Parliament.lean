@@ -1332,6 +1332,266 @@ def AssemblyPresidingOfficers.valid
   p.speakerPresidesOverDeputyElection ∧ p.schedule3PartAProcedureApplied ∧
   (p.removalByAssemblyResolution → p.majorityOfMembersPresentForRemoval)
 
+
+/-! ## Clause-specific formalisation: National Assembly sittings -/
+
+/-- Section 51(1): first sitting after election within 14 days of result
+declaration, timed and dated by the Chief Justice; later sittings and recess
+periods are determined by the Assembly. -/
+structure Section51FirstSitting where
+  firstSittingAfterElection : Prop
+  daysAfterElectionResultDeclared : Nat
+  chiefJusticeDeterminesTimeAndDate : Prop
+  assemblyDeterminesTimeOfOtherSittings : Prop
+  assemblyDeterminesDurationOfOtherSittings : Prop
+  assemblyDeterminesRecessPeriods : Prop
+
+def Section51FirstSitting.valid (s : Section51FirstSitting) : Prop :=
+  (s.firstSittingAfterElection →
+    s.daysAfterElectionResultDeclared ≤ 14 ∧ s.chiefJusticeDeterminesTimeAndDate) ∧
+  s.assemblyDeterminesTimeOfOtherSittings ∧
+  s.assemblyDeterminesDurationOfOtherSittings ∧ s.assemblyDeterminesRecessPeriods
+
+theorem section51_1_first_sitting_within_fourteen_days
+    (s : Section51FirstSitting) (h : s.valid)
+    (hf : s.firstSittingAfterElection) :
+    s.daysAfterElectionResultDeclared ≤ 14 ∧
+      s.chiefJusticeDeterminesTimeAndDate := h.1 hf
+
+theorem section51_1_assembly_determines_later_sittings_and_recess
+    (s : Section51FirstSitting) (h : s.valid) :
+    s.assemblyDeterminesTimeOfOtherSittings ∧
+      s.assemblyDeterminesDurationOfOtherSittings ∧
+      s.assemblyDeterminesRecessPeriods := ⟨h.2.1, h.2.2.1, h.2.2.2⟩
+
+/-- Section 51(2): permissive presidential power, extraordinary sitting,
+availability at any time, and special-business purpose. -/
+structure Section51ExtraordinarySitting where
+  presidentMaySummon : Prop
+  extraordinarySitting : Prop
+  maySummonAtAnyTime : Prop
+  specialBusinessPurpose : Prop
+
+def Section51ExtraordinarySitting.valid (s : Section51ExtraordinarySitting) : Prop :=
+  s.presidentMaySummon ∧ s.extraordinarySitting ∧
+    s.maySummonAtAnyTime ∧ s.specialBusinessPurpose
+
+theorem section51_2_presidential_extraordinary_sitting
+    (s : Section51ExtraordinarySitting) (h : s.valid) :
+    s.presidentMaySummon ∧ s.extraordinarySitting ∧
+      s.maySummonAtAnyTime ∧ s.specialBusinessPurpose := h
+
+inductive Section51AlternativePlaceGround where
+  | publicInterest
+  | security
+  | convenience
+  deriving DecidableEq, Repr
+
+/-- Section 51(3): an alternative venue requires one permitted ground and
+provision in the Assembly's rules and orders. -/
+structure Section51AlternativePlaceSitting where
+  sittingAwayFromSeat : Prop
+  ground : Section51AlternativePlaceGround
+  publicInterestGround : Prop
+  securityGround : Prop
+  convenienceGround : Prop
+  providedForInAssemblyRulesAndOrders : Prop
+
+def Section51AlternativePlaceSitting.valid
+    (s : Section51AlternativePlaceSitting) : Prop :=
+  (s.sittingAwayFromSeat →
+    ((s.ground = .publicInterest → s.publicInterestGround) ∧
+     (s.ground = .security → s.securityGround) ∧
+     (s.ground = .convenience → s.convenienceGround)) ∧
+    s.providedForInAssemblyRulesAndOrders)
+
+theorem section51_3_alternative_place_constraints
+    (s : Section51AlternativePlaceSitting) (h : s.valid)
+    (ha : s.sittingAwayFromSeat) :
+    ((s.ground = .publicInterest → s.publicInterestGround) ∧
+     (s.ground = .security → s.securityGround) ∧
+     (s.ground = .convenience → s.convenienceGround)) ∧
+      s.providedForInAssemblyRulesAndOrders := h ha
+
+/-! ## Clause-specific formalisation: Speaker and Deputy Speaker -/
+
+/-- Section 52(1): mandatory election at the first sitting after an election
+or when necessary to fill a vacancy. -/
+structure Section52ElectionOfPresidingOfficers where
+  firstSittingAfterElection : Prop
+  vacancyRequiresFilling : Prop
+  mustElectSpeakerAndDeputySpeaker : Prop
+  electedFromAmongAssemblyMembers : Prop
+
+def Section52ElectionOfPresidingOfficers.valid
+    (e : Section52ElectionOfPresidingOfficers) : Prop :=
+  (e.firstSittingAfterElection ∨ e.vacancyRequiresFilling) →
+    e.mustElectSpeakerAndDeputySpeaker ∧ e.electedFromAmongAssemblyMembers
+
+theorem section52_1_election_required
+    (e : Section52ElectionOfPresidingOfficers) (h : e.valid)
+    (ht : e.firstSittingAfterElection ∨ e.vacancyRequiresFilling) :
+    e.mustElectSpeakerAndDeputySpeaker ∧
+      e.electedFromAmongAssemblyMembers := h ht
+
+/-- Section 52(2): the Chief Justice presides or designates another judge
+for the Speaker election; the Speaker presides over the Deputy election. -/
+structure Section52ElectionPresidingAuthority where
+  chiefJusticePresidesOverSpeakerElection : Prop
+  chiefJusticeDesignatesAnotherJudge : Prop
+  designatedJudgePresidesOverSpeakerElection : Prop
+  speakerPresidesOverDeputySpeakerElection : Prop
+
+def Section52ElectionPresidingAuthority.valid
+    (a : Section52ElectionPresidingAuthority) : Prop :=
+  (a.chiefJusticePresidesOverSpeakerElection ∨
+    (a.chiefJusticeDesignatesAnotherJudge ∧
+      a.designatedJudgePresidesOverSpeakerElection)) ∧
+  a.speakerPresidesOverDeputySpeakerElection
+
+theorem section52_2_election_presiding_authorities
+    (a : Section52ElectionPresidingAuthority) (h : a.valid) :
+    (a.chiefJusticePresidesOverSpeakerElection ∨
+      (a.chiefJusticeDesignatesAnotherJudge ∧
+        a.designatedJudgePresidesOverSpeakerElection)) ∧
+      a.speakerPresidesOverDeputySpeakerElection := h
+
+/-- Section 52(3): Schedule 3 Part A applies to both elections. -/
+structure Section52Schedule3Procedure where
+  speakerElectionFollowsSchedule3PartA : Prop
+  deputySpeakerElectionFollowsSchedule3PartA : Prop
+
+def Section52Schedule3Procedure.valid
+    (p : Section52Schedule3Procedure) : Prop :=
+  p.speakerElectionFollowsSchedule3PartA ∧
+    p.deputySpeakerElectionFollowsSchedule3PartA
+
+theorem section52_3_schedule3_part_a_applies
+    (p : Section52Schedule3Procedure) (h : p.valid) :
+    p.speakerElectionFollowsSchedule3PartA ∧
+      p.deputySpeakerElectionFollowsSchedule3PartA := h
+
+/-- Section 52(4): removal is by resolution, and a majority of all members
+must be present when it is adopted. -/
+structure Section52RemovalOfPresidingOfficer where
+  mayRemoveByResolution : Prop
+  resolutionAdopted : Prop
+  membersPresent : Nat
+  totalAssemblyMembers : Nat
+
+def Section52RemovalOfPresidingOfficer.valid
+    (r : Section52RemovalOfPresidingOfficer) : Prop :=
+  r.resolutionAdopted →
+    r.membersPresent * 2 > r.totalAssemblyMembers
+
+theorem section52_4_removal_requires_majority_presence
+    (r : Section52RemovalOfPresidingOfficer) (h : r.valid)
+    (hr : r.resolutionAdopted) :
+    r.membersPresent * 2 > r.totalAssemblyMembers := h hr
+
+/-- Section 52(5): additional presiding officers may be elected under the
+Assembly's rules, from among members, to assist both principal officers. -/
+structure Section52AdditionalPresidingOfficers where
+  assemblyMayElectUnderRulesAndOrders : Prop
+  electedFromAmongMembers : Prop
+  assistSpeaker : Prop
+  assistDeputySpeaker : Prop
+
+def Section52AdditionalPresidingOfficers.valid
+    (p : Section52AdditionalPresidingOfficers) : Prop :=
+  p.assemblyMayElectUnderRulesAndOrders ∧ p.electedFromAmongMembers ∧
+    p.assistSpeaker ∧ p.assistDeputySpeaker
+
+theorem section52_5_additional_presiding_officers
+    (p : Section52AdditionalPresidingOfficers) (h : p.valid) :
+    p.assemblyMayElectUnderRulesAndOrders ∧ p.electedFromAmongMembers ∧
+      p.assistSpeaker ∧ p.assistDeputySpeaker := h
+
+/-! ## Clause-specific formalisation: Assembly decisions -/
+
+/-- Section 53(1)(a): absent a constitutional exception, a majority of all
+members must be present before a vote on a Bill or Bill amendment. -/
+structure Section53BillVoteQuorum where
+  membersPresent : Nat
+  totalAssemblyMembers : Nat
+  constitutionProvidesOtherwise : Prop
+
+def Section53BillVoteQuorum.valid (q : Section53BillVoteQuorum) : Prop :=
+  ¬ q.constitutionProvidesOtherwise →
+    q.membersPresent * 2 > q.totalAssemblyMembers
+
+theorem section53_1_1_bill_vote_majority_quorum
+    (q : Section53BillVoteQuorum) (h : q.valid)
+    (hex : ¬ q.constitutionProvidesOtherwise) :
+    q.membersPresent * 2 > q.totalAssemblyMembers := h hex
+
+/-- Section 53(1)(b): absent a constitutional exception, at least one third
+of all members must be present before a vote on any other question. -/
+structure Section53OtherQuestionQuorum where
+  membersPresent : Nat
+  totalAssemblyMembers : Nat
+  constitutionProvidesOtherwise : Prop
+
+def Section53OtherQuestionQuorum.valid
+    (q : Section53OtherQuestionQuorum) : Prop :=
+  ¬ q.constitutionProvidesOtherwise →
+    q.membersPresent * 3 ≥ q.totalAssemblyMembers
+
+theorem section53_1_2_other_question_one_third_quorum
+    (q : Section53OtherQuestionQuorum) (h : q.valid)
+    (hex : ¬ q.constitutionProvidesOtherwise) :
+    q.membersPresent * 3 ≥ q.totalAssemblyMembers := h hex
+
+/-- Section 53(1)(c): absent a constitutional exception, a majority of all
+votes cast decides the question. -/
+structure Section53MajorityOfVotesCast where
+  votesFor : Nat
+  totalVotesCast : Nat
+  constitutionProvidesOtherwise : Prop
+
+def Section53MajorityOfVotesCast.valid
+    (v : Section53MajorityOfVotesCast) : Prop :=
+  ¬ v.constitutionProvidesOtherwise →
+    v.votesFor * 2 > v.totalVotesCast
+
+theorem section53_1_3_majority_of_votes_cast
+    (v : Section53MajorityOfVotesCast) (h : v.valid)
+    (hex : ¬ v.constitutionProvidesOtherwise) :
+    v.votesFor * 2 > v.totalVotesCast := h hex
+
+/-- Section 53(2): the presiding member must cast a deciding vote on a tie;
+a deliberative vote is permitted only on a question requiring at least
+two-thirds support of all Assembly members. -/
+structure Section53PresidingMemberVote where
+  isPresidingMember : Prop
+  equalNumberOfVotesOnEachSide : Prop
+  mustCastDecidingVoteOnTie : Prop
+  mayCastDeliberativeVote : Prop
+  questionRequiresAtLeastTwoThirdsSupport : Prop
+  supportingVotes : Nat
+  totalAssemblyMembers : Nat
+  noDeliberativeVoteOutsideTwoThirdsException : Prop
+
+def Section53PresidingMemberVote.valid
+    (v : Section53PresidingMemberVote) : Prop :=
+  (v.equalNumberOfVotesOnEachSide →
+    v.isPresidingMember ∧ v.mustCastDecidingVoteOnTie) ∧
+  (v.mayCastDeliberativeVote →
+    v.isPresidingMember ∧ v.questionRequiresAtLeastTwoThirdsSupport ∧
+      v.supportingVotes * 3 ≥ v.totalAssemblyMembers * 2) ∧
+  v.noDeliberativeVoteOutsideTwoThirdsException
+
+theorem section53_2_presiding_member_deciding_vote_on_tie
+    (v : Section53PresidingMemberVote) (h : v.valid)
+    (ht : v.equalNumberOfVotesOnEachSide) :
+    v.isPresidingMember ∧ v.mustCastDecidingVoteOnTie := h.1 ht
+
+theorem section53_2_deliberative_vote_two_thirds_exception
+    (v : Section53PresidingMemberVote) (h : v.valid)
+    (hm : v.mayCastDeliberativeVote) :
+    v.isPresidingMember ∧ v.questionRequiresAtLeastTwoThirdsSupport ∧
+      v.supportingVotes * 3 ≥ v.totalAssemblyMembers * 2 := h.2.1 hm
+
 /-- Section 54: non-member Cabinet members and Deputy Ministers may attend
 and speak in the Assembly, but may not vote. -/
 structure NonMemberExecutiveAssemblyParticipation where

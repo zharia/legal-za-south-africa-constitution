@@ -206,3 +206,7 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 
 - [x] Section 48: formalise the oath/affirmation timing, substance and Schedule 2 incorporation. Lean CI run 2030 and deployment 2232 passed. This is a standalone unnumbered provision and is not assigned an invented subsection in the clause inventory. Remains PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
 - [x] Sections 49–50: formalise the Assembly term, election triggers and deadlines, caretaker competence, and the two distinct mandatory dissolution routes. Preserve all timing and majority thresholds. Lean CI run 2030 and deployment 2232 passed. Remain PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
+
+- [ ] Section 51: clause-specific treatment of first sitting, extraordinary sittings and alternative venues, preserving the 14-day deadline, permissive presidential power, alternative grounds and Assembly rules condition.
+- [ ] Section 52: clause-specific treatment of Speaker and Deputy Speaker election, presiding authority, Schedule 3 Part A, removal quorum and additional presiding officers.
+- [ ] Section 53: clause-specific treatment of voting quorums, majority of votes cast, tie-breaking vote and the two-thirds deliberative-vote exception.
