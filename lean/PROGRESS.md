@@ -878,3 +878,13 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - Section 54 is a standalone unnumbered provision and is not assigned a synthetic subsection row.
 - The legacy aggregate models remain for compatibility. The new clause-specific declarations distinguish permissive powers from mandatory duties and retain the scope and conditions of the relevant provisions.
 - Sections 54–59 remain PARTIAL / HISTORICAL_SOURCE_ONLY. Technical validation does not establish current-law status, legal interpretation or factual compliance.
+
+
+## Section 60 NCOP composition formalisation — 19 December 2026
+
+- Replaced the section-level-only audit mapping with a clause-specific model for the nine provincial delegations and their ten-member composition.
+- Modelled four special delegates and six permanent delegates separately; the three other special delegates are distinct from the Premier/designated-member place.
+- Preserved the Premier's special-delegate fallback (a provincial-legislature member designated generally or for specific NCOP business) separately from the fallback for heading the delegation (a member of that province's delegation designated by the Premier).
+- Retained the express section 61(2) appointment dependency for permanent delegates.
+- Added direct Lean theorem anchors for the delegation counts and appointment dependency; synchronised all seven section 60 clause rows in the Chapter 4 audit and remediation queue.
+- Section 60 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not establish actual appointments, current-law wording or factual compliance. CI verification is pending.
