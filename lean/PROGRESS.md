@@ -1,3 +1,13 @@
+## Latest increment — Chapter 7, Sections 151–153 direct proof anchors (20 December 2026)
+
+- Added direct theorem anchors for Section 151's whole-Republic municipal establishment, authority vested in Municipal Councils, self-government subject to higher law, and protection against higher-sphere compromise or impediment.
+- Added a structural proof that Section 152 enumerates five constitutional objects.
+- Added a conjunctive proof anchor for Section 153's three developmental duties, retaining the financial and administrative capacity qualification in the underlying model.
+- No new ontology terms were needed: the existing institution, competence, duty and legal-norm concepts cover this increment.
+- The Chapter 7 clause audit already maps the relevant source spans to the existing section-level declarations; the new theorems strengthen proof coverage without changing audit scope or overstating clause completeness.
+- All affected Chapter 7 records remain PARTIAL / HISTORICAL_SOURCE_ONLY. Current-law reconciliation and independent legal review remain outstanding.
+- Validation is pending the CI run triggered by this increment; no technical pass is claimed until that run completes.
+
 ## Latest increment — Chapter 6, Sections 116–118 internal rules, privilege and public access (20 December 2026)
 
 - Section 116 is now split into a dedicated internal-arrangements model. It preserves the legislature's permissive control of internal arrangements and rule-making; the four due-regard considerations; all six mandatory committee-rule attributes; minority-party participation in both legislature and committee proceedings with democratic consistency; financial and administrative assistance to each represented party in proportion to representation; the effectiveness purpose for each party and its leader; and recognition of the largest opposition party's leader.
