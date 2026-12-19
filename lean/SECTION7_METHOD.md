@@ -90,7 +90,7 @@ mandatory provisions:
 | Source | Right | Textual form retained |
 |---|---|---|
 | s 9(4) | Equality | National legislation must be enacted to prevent or prohibit unfair discrimination. |
-| s 24(1)(b) | Environment | Reasonable legislative and other measures to protect the environment. |
+| s 24(b) | Environment | Reasonable legislative and other measures to protect the environment. |
 | s 25(5) | Property / land access | Reasonable legislative and other measures, within available resources, to foster conditions for equitable citizen access to land. |
 | s 25(9) | Property / tenure | Parliament must enact the legislation referred to in s 25(6). |
 | s 26(2) | Housing | Reasonable legislative and other measures, within available resources, for progressive realisation. |
