@@ -114,6 +114,11 @@ def main() -> None:
         "lean/SCHEDULE6_HISTORICAL_SOURCE.md",
         "lean/PROVISION_COVERAGE.md",
         "lean/COVERAGE_REPORT.md",
+        "lean/BUILD_AND_TRUST.md",
+        "lean/SOURCE_BASELINE.md",
+        "lean/SECTION7_METHOD.md",
+        "lean/README.md",
+        "README.md",
     })
     missing_paths = sorted(required_paths - mapped_paths)
     if missing_paths:
