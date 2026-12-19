@@ -963,6 +963,47 @@ theorem section29_further_education_is_progressively_available_and_accessible :
     EducationGuarantee.realisationMode .furtherEducationProgressivelyAccessible =
       .progressiveAvailabilityAndAccessibility := by rfl
 
+/-! ## AB v Pridwin: private independent-school duties -/
+
+/- Ontology: `ZA-CONST:Right; ZA-CONST:Duty; ZA-CONST:LegalNorm; ZA-CONST:FormalModel; ZA-CONST:Proof`. -/
+
+/-- A bounded model of the Constitutional Court majority's distinction
+between the absence of a duty to establish/maintain an independent school
+and the negative duty not to diminish basic education once voluntarily
+provided. The s 8(2) contextual inquiry remains explicit. -/
+structure PridwinIndependentSchoolAssessment where
+  section8NatureOfRightAndDutyConsidered : Prop
+  noDutyToEstablishOrMaintainIndependentSchool : Prop
+  voluntarilyProvidesBasicEducation : Prop
+  negativeDutyNotToDiminishBasicEducation : Prop
+  positiveDutyToContinueProvidingBasicEducation : Prop
+
+def PridwinIndependentSchoolAssessment.valid
+    (a : PridwinIndependentSchoolAssessment) : Prop :=
+  a.section8NatureOfRightAndDutyConsidered ∧
+  a.noDutyToEstablishOrMaintainIndependentSchool ∧
+  (a.voluntarilyProvidesBasicEducation →
+    (a.negativeDutyNotToDiminishBasicEducation ∧
+      ¬ a.positiveDutyToContinueProvidingBasicEducation))
+
+theorem pridwin_no_duty_to_establish_or_maintain_independent_school
+    (a : PridwinIndependentSchoolAssessment) (h : a.valid) :
+    a.noDutyToEstablishOrMaintainIndependentSchool := h.2.1
+
+theorem pridwin_voluntary_provider_must_not_diminish_basic_education
+    (a : PridwinIndependentSchoolAssessment)
+    (h : a.valid)
+    (hProvides : a.voluntarilyProvidesBasicEducation) :
+    a.negativeDutyNotToDiminishBasicEducation :=
+  (h.2.2 hProvides).1
+
+theorem pridwin_voluntary_provider_has_no_positive_duty_to_continue
+    (a : PridwinIndependentSchoolAssessment)
+    (h : a.valid)
+    (hProvides : a.voluntarilyProvidesBasicEducation) :
+    ¬ a.positiveDutyToContinueProvidingBasicEducation :=
+  (h.2.2 hProvides).2
+
 /-- The two section 29(1) guarantees are not collapsed into one. -/
 def section29CoreGuarantees : List EducationGuarantee :=
   [ .basicEducationEveryone, .furtherEducationProgressivelyAccessible ]
