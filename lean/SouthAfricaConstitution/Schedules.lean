@@ -329,22 +329,73 @@ theorem schedule1_item6_horizontal_band_specification
 
 /-! ## Schedule 2: Oaths and solemn affirmations -/
 
+/-- Ontology: `ZA-CONST:Provision` and `ZA-CONST:Procedure`. The six
+numbered Schedule 2 items remain distinct from the office categories within
+those items. -/
+inductive Schedule2Item where
+  | president
+  | deputyPresident
+  | ministersAndDeputyMinisters
+  | legislativeMembers
+  | premiersAndProvincialExecutiveCouncil
+  | judicialOfficers
+  deriving DecidableEq, Repr
+
+def schedule2Items : List Schedule2Item :=
+  [ .president, .deputyPresident, .ministersAndDeputyMinisters
+  , .legislativeMembers, .premiersAndProvincialExecutiveCouncil
+  , .judicialOfficers ]
+
+theorem schedule2_has_six_numbered_items :
+    schedule2Items.length = 6 := by rfl
+
+/-- Ontology: `ZA-CONST:Institution` and `ZA-CONST:LegalRole`. -/
 inductive Schedule2Office where
   | president
+  | deputyPresident
   | ministerOrDeputyMinister
   | nationalAssemblyMemberOrPermanentNCOPDelegateOrProvincialLegislator
-  | premierOrActingPremierOrProvincialExecutiveMember
+  | premierOrActingPremierOrProvincialExecutiveCouncilMember
   | judgeOrActingJudge
+  | otherJudicialOfficer
   deriving DecidableEq, Repr
 
 def schedule2Offices : List Schedule2Office :=
-  [ .president, .ministerOrDeputyMinister
+  [ .president, .deputyPresident, .ministerOrDeputyMinister
   , .nationalAssemblyMemberOrPermanentNCOPDelegateOrProvincialLegislator
-  , .premierOrActingPremierOrProvincialExecutiveMember, .judgeOrActingJudge ]
+  , .premierOrActingPremierOrProvincialExecutiveCouncilMember
+  , .judgeOrActingJudge, .otherJudicialOfficer ]
 
-theorem schedule2_has_five_oath_office_groups :
-    schedule2Offices.length = 5 := by rfl
+theorem schedule2_has_seven_oath_office_categories :
+    schedule2Offices.length = 7 := by rfl
 
+/-- Ontology: `ZA-CONST:Procedure` and `ZA-CONST:LegalNorm`. This models
+who may administer each class of oath; the vacancy route is permissive. -/
+structure Schedule2Administration where
+  ordinaryOathsBeforeChiefJusticeOrDesignatedJudge : Prop
+  legislativeVacancyOathMayBeBeforePresidingOfficer : Prop
+  newChiefJusticeOathBeforeDeputyChiefJusticeOrSeniorAvailableConstitutionalCourtJudge : Prop
+  otherJudicialOfficersOathGovernedByNationalLegislation : Prop
+
+def Schedule2Administration.valid (a : Schedule2Administration) : Prop :=
+  a.ordinaryOathsBeforeChiefJusticeOrDesignatedJudge ∧
+  a.legislativeVacancyOathMayBeBeforePresidingOfficer ∧
+  a.newChiefJusticeOathBeforeDeputyChiefJusticeOrSeniorAvailableConstitutionalCourtJudge ∧
+  a.otherJudicialOfficersOathGovernedByNationalLegislation
+
+theorem schedule2_vacancy_oath_has_presiding_officer_alternative
+    (a : Schedule2Administration) (h : a.valid) :
+    a.legislativeVacancyOathMayBeBeforePresidingOfficer :=
+  h.2.1
+
+theorem schedule2_nonjudge_judicial_oaths_are_governed_by_national_law
+    (a : Schedule2Administration) (h : a.valid) :
+    a.otherJudicialOfficersOathGovernedByNationalLegislation :=
+  h.2.2.2
+
+/-- Ontology: `ZA-CONST:Duty` and `ZA-CONST:LegalNorm`. This bounded
+commitment model captures the express judicial oath duties, not every oath
+form in Schedule 2. -/
 structure JudicialOathCommitment where
   faithfulToRepublic : Prop
   upholdAndProtectConstitutionAndHumanRights : Prop
