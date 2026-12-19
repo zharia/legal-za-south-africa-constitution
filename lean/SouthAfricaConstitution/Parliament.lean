@@ -761,6 +761,141 @@ theorem section45_1_rules_and_orders_cover_enumerated_matters
     (m : Section45JointRulesCommitteeMandate) (h : m.valid) :
     m.rulesAndOrdersIncludeMattersInParagraphsAThroughD := h.2.2.2
 
+
+/-- Section 45(1)(a): the joint rules committee determines procedures that
+facilitate the legislative process. The inclusive example of setting a time
+limit is represented as a facility concerning completion of any step; it is
+not converted into a requirement to impose a limit on every step. -/
+structure Section45LegislativeProcessProcedures where
+  proceduresFacilitateLegislativeProcess : Prop
+  rulesMaySetTimeLimitForCompletionOfAnyStep : Prop
+
+def Section45LegislativeProcessProcedures.valid
+    (p : Section45LegislativeProcessProcedures) : Prop :=
+  p.proceduresFacilitateLegislativeProcess ∧
+  p.rulesMaySetTimeLimitForCompletionOfAnyStep
+
+theorem section45_1a_procedures_facilitate_legislative_process
+    (p : Section45LegislativeProcessProcedures) (h : p.valid) :
+    p.proceduresFacilitateLegislativeProcess := h.1
+
+theorem section45_1a_time_limit_may_be_set_for_any_step
+    (p : Section45LegislativeProcessProcedures) (h : p.valid) :
+    p.rulesMaySetTimeLimitForCompletionOfAnyStep := h.2
+
+/-- Section 45(1)(b): the rules provide for joint committees of representatives
+from both Houses to consider and report on referred Bills within the stated
+sections 74 and 75 scope. -/
+structure Section45JointCommitteeForBills where
+  jointCommitteeEstablished : Prop
+  composedOfRepresentativesFromBothHouses : Prop
+  billEnvisagedInSection74Or75 : Prop
+  billReferredToSuchCommittee : Prop
+  committeeConsidersBill : Prop
+  committeeReportsOnBill : Prop
+
+def Section45JointCommitteeForBills.valid
+    (c : Section45JointCommitteeForBills) : Prop :=
+  c.jointCommitteeEstablished ∧
+  c.composedOfRepresentativesFromBothHouses ∧
+  (c.billReferredToSuchCommittee →
+    c.billEnvisagedInSection74Or75 ∧
+    c.committeeConsidersBill ∧ c.committeeReportsOnBill)
+
+theorem section45_1b_joint_committee_has_both_houses_represented
+    (c : Section45JointCommitteeForBills) (h : c.valid) :
+    c.composedOfRepresentativesFromBothHouses := h.2.1
+
+theorem section45_1b_referred_bill_is_within_sections74_or75
+    (c : Section45JointCommitteeForBills) (h : c.valid)
+    (hr : c.billReferredToSuchCommittee) :
+    c.billEnvisagedInSection74Or75 := (h.2.2 hr).1
+
+theorem section45_1b_committee_considers_referred_bill
+    (c : Section45JointCommitteeForBills) (h : c.valid)
+    (hr : c.billReferredToSuchCommittee) :
+    c.committeeConsidersBill := (h.2.2 hr).2.1
+
+theorem section45_1b_committee_reports_on_referred_bill
+    (c : Section45JointCommitteeForBills) (h : c.valid)
+    (hr : c.billReferredToSuchCommittee) :
+    c.committeeReportsOnBill := (h.2.2 hr).2.2
+
+/-- Section 45(1)(c): a joint committee is established to review the
+Constitution at least annually. -/
+structure Section45ConstitutionalReviewCommittee where
+  jointCommitteeEstablished : Prop
+  reviewsConstitutionAtLeastAnnually : Prop
+
+def Section45ConstitutionalReviewCommittee.valid
+    (c : Section45ConstitutionalReviewCommittee) : Prop :=
+  c.jointCommitteeEstablished ∧ c.reviewsConstitutionAtLeastAnnually
+
+theorem section45_1c_constitutional_review_committee_established
+    (c : Section45ConstitutionalReviewCommittee) (h : c.valid) :
+    c.jointCommitteeEstablished := h.1
+
+theorem section45_1c_constitution_reviewed_at_least_annually
+    (c : Section45ConstitutionalReviewCommittee) (h : c.valid) :
+    c.reviewsConstitutionAtLeastAnnually := h.2
+
+/-- Section 45(1)(d): the joint rules make provision to regulate the business
+of each of the four expressly identified committee bodies. -/
+structure Section45JointCommitteeBusinessRegulation where
+  regulatesJointRulesCommitteeBusiness : Prop
+  regulatesMediationCommitteeBusiness : Prop
+  regulatesConstitutionalReviewCommitteeBusiness : Prop
+  regulatesParagraphBJointCommitteesBusiness : Prop
+
+def Section45JointCommitteeBusinessRegulation.valid
+    (r : Section45JointCommitteeBusinessRegulation) : Prop :=
+  r.regulatesJointRulesCommitteeBusiness ∧
+  r.regulatesMediationCommitteeBusiness ∧
+  r.regulatesConstitutionalReviewCommitteeBusiness ∧
+  r.regulatesParagraphBJointCommitteesBusiness
+
+theorem section45_1d_regulates_joint_rules_committee_business
+    (r : Section45JointCommitteeBusinessRegulation) (h : r.valid) :
+    r.regulatesJointRulesCommitteeBusiness := h.1
+
+theorem section45_1d_regulates_mediation_committee_business
+    (r : Section45JointCommitteeBusinessRegulation) (h : r.valid) :
+    r.regulatesMediationCommitteeBusiness := h.2.1
+
+theorem section45_1d_regulates_constitutional_review_committee_business
+    (r : Section45JointCommitteeBusinessRegulation) (h : r.valid) :
+    r.regulatesConstitutionalReviewCommitteeBusiness := h.2.2.1
+
+theorem section45_1d_regulates_paragraph_b_joint_committee_business
+    (r : Section45JointCommitteeBusinessRegulation) (h : r.valid) :
+    r.regulatesParagraphBJointCommitteesBusiness := h.2.2.2
+
+/-- Section 45(2): the three named classes of office-holder/member have the
+same privileges and immunities before a joint committee as before the
+Assembly or the Council. -/
+structure Section45JointCommitteePrivileges where
+  cabinetMembersHaveSamePrivilegesAndImmunities : Prop
+  assemblyMembersHaveSamePrivilegesAndImmunities : Prop
+  ncopDelegatesHaveSamePrivilegesAndImmunities : Prop
+
+def Section45JointCommitteePrivileges.valid
+    (p : Section45JointCommitteePrivileges) : Prop :=
+  p.cabinetMembersHaveSamePrivilegesAndImmunities ∧
+  p.assemblyMembersHaveSamePrivilegesAndImmunities ∧
+  p.ncopDelegatesHaveSamePrivilegesAndImmunities
+
+theorem section45_2_cabinet_members_same_privileges_and_immunities
+    (p : Section45JointCommitteePrivileges) (h : p.valid) :
+    p.cabinetMembersHaveSamePrivilegesAndImmunities := h.1
+
+theorem section45_2_assembly_members_same_privileges_and_immunities
+    (p : Section45JointCommitteePrivileges) (h : p.valid) :
+    p.assemblyMembersHaveSamePrivilegesAndImmunities := h.2.1
+
+theorem section45_2_ncop_delegates_same_privileges_and_immunities
+    (p : Section45JointCommitteePrivileges) (h : p.valid) :
+    p.ncopDelegatesHaveSamePrivilegesAndImmunities := h.2.2
+
 /-- Section 45: joint rules and committee arrangements for the joint
 business of both Houses, including constitutional review. -/
 structure JointRulesAndCommittees where
