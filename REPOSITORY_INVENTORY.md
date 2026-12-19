@@ -1,0 +1,66 @@
+# Repository inventory and artefact map
+
+**Snapshot date:** 19 December 2026  
+**Execution branch:** `master`  
+**Purpose:** initial M0 inventory of the constitutional source corpus, formal model, legal/audit registers, ontology, website and verification/deployment machinery.
+
+This is a navigational inventory, not a certification that every source, translation, legal instrument, declaration or published asset has been fully reviewed. Detailed status belongs in the linked canonical registers.
+
+## 1. Repository structure
+
+| Area | Location | Contents / role | Canonical control |
+|---|---|---|---|
+| Constitutional language corpora | `en/`, `af/`, `nr/`, `nso/`, `ss/`, `st/`, `tn/`, `ts/`, `ve/`, `xh/`, `zu/` | Eleven textual-language directories, each carrying chapter and schedule material. The English corpus is the formalisation baseline. | `lean/SOURCE_MANIFEST.tsv`; language-by-language completeness and provenance audit remains M1 work. |
+| Formal model | `lean/SouthAfricaConstitution.lean`, `lean/SouthAfricaConstitution/**/*.lean` | Lean 4 model, domain modules, schedule models, detailed rights and theorem declarations. | `lean/lakefile.toml`, `lean/lean-toolchain`, `lean/PROGRESS.md`. |
+| Clause/provision inventory | `lean/PROVISION_COVERAGE.tsv`, `lean/CLAUSE_COVERAGE.tsv`, `lean/PROVISION_VARIANTS.tsv` | Section index, source-span register and suffix-bearing provision identities. | `lean/scripts/check-provision-index.sh`, `check-clause-coverage.py`, generators and CI. |
+| Chapter audits | `lean/CHAPTER1_CLAUSE_AUDIT.tsv` through `CHAPTER14_CLAUSE_AUDIT.tsv` | Fourteen clause-level source-to-model audit ledgers. | Chapter-specific validators in `lean/scripts/`. |
+| Unnumbered source audit | `lean/UNNUMBERED_TEXT_REGISTER.tsv` | Classifies 121 unnumbered source spans, preserving provenance notes and operative-text dispositions. | `lean/scripts/check-unnumbered-text-register.py`. |
+| Amendment and temporal audit | `lean/AMENDMENT_REGISTER.md`, `lean/AMENDMENT_COMMENCEMENT_AUDIT.md`, `lean/CURRENT_LAW_SOURCE_AUDIT.md` | Enacted amendment inventory, commencement/transition review and current-law source discrepancies. | `lean/scripts/check-amendment-register.py`; M2 acceptance criteria. |
+| Authority and interpretation | `lean/CASE_LAW_REGISTER.tsv`, `lean/INTERPRETATION_REGISTER.md` | Bounded case-law propositions, court/judgment status, interpretive methods and open-textured standards. | `lean/scripts/check-case-law-register.py`; M4. |
+| Rights/duty methodology | `lean/SECTION7_DUTY_MATRIX.tsv`, `lean/SECTION7_DUTY_FRAMEWORK.tsv`, `lean/SECTION7_METHOD.md` | Right/duty context matrix and the four distinct section 7(2) duties. | `check-section7-matrix.py`, `check-section7-framework.py`; 108 contextual assessments remain open. |
+| Proof and trust records | `lean/THEOREM_DEPENDENCIES.md`, `lean/BUILD_AND_TRUST.md` | Selected theorem/declaration dependencies, proof assumptions and reproducibility limits. | `lean/scripts/check-theorem-dependencies.py`; exhaustive dependency DAG remains M5 work. |
+| Ontology | `ontology/` | Canonical conceptual ontology, stable term index and mapping register. | `lean/scripts/check-ontology.py`; M0/M3/M4/M5 ontology-impact checks. |
+| Governance and progress | `AGENTS.md`, `MILESTONES.md`, `lean/PROGRESS.md`, `lean/FORMALIZATION_STATUS.md` | SOP, ordered milestone plan, working progress ledger and formalisation checklist. | `MILESTONES.md` is the ordered project tracker; Issues are currently disabled. |
+| Public website | `_config.yml`, `_configs/`, `_data/`, `_includes/`, `_layouts/`, `_source/`, `pages/`, `css/`, `download/`, `index.md` | Jekyll website, navigation/data, page content, styles and downloadable/public assets. | `.github/workflows/pages.yml` and `deploy-ftp-ssh.yml`; publication and claim alignment is M7. |
+| Build and deployment | `.github/workflows/`, `lean/scripts/`, `Gemfile`, `Gemfile.lock` | Lean build/guards, Pages build and deployment workflows, source/register validators and generators. | CI workflow files and their job results. |
+
+## 2. Source-language snapshot
+
+The repository contains eleven textual-language directories: English, Afrikaans, isiNdebele, Sepedi, Sesotho, siSwati, Setswana, Xitsonga, Tshivenda, isiXhosa and isiZulu. The directory names are legacy ISO-style abbreviations. Their presence does not establish that each translation is complete, authoritative, current or aligned clause-for-clause with the English baseline.
+
+The English corpus is pinned by `lean/SOURCE_MANIFEST.tsv` to baseline commit `e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49`, with 33 source-file Git object identities verified by CI. The repository's current language set reflects the pre-South-African-Sign-Language textual corpus; no twelfth textual-language directory is represented in this inventory. M1 must determine the provenance, completeness and legally relevant status of each available language corpus, without assuming that a signed language has a directly equivalent written text corpus.
+
+## 3. Formalisation and audit snapshot
+
+As recorded in the canonical generated clause register on this date:
+
+- 243 section-heading records remain **UNASSESSED**.
+- 1,700 clause/text records comprise 1,555 **PARTIAL**, 24 **MODELLED** and 121 **UNASSESSED** records.
+- The fourteen numbered chapter audits contain 1,579 rows: 1,555 **PARTIAL** and 24 **MODELLED**.
+- The 121 unnumbered spans have source classifications in the supplementary register, but remain **UNASSESSED** in the canonical semantic field.
+- The section 7(2) matrix has 108 right/duty pairs; contextual legal assessment and factual discharge assessment remain outstanding.
+- The source baseline remains historical English text, not a complete consolidated statement of current law.
+
+These counts are a dated snapshot. Recompute them from the canonical registers before using them in a public claim or changing a milestone status.
+
+## 4. Ontology mapping snapshot
+
+The canonical ontology currently defines 30 entity concepts and 22 relationships. `ontology/TERMS.tsv` is the machine-readable entity index. `ontology/MAPPING_REGISTER.tsv` records the mapping of repository registers, audits, documentation and foundational Lean declarations. Its validator requires mappings for every Lean source module and the principal canonical registers.
+
+The current mappings are foundational rather than exhaustive. Clause-level predicates, structures, legal propositions and theorems must be progressively mapped as their semantic work is completed. Do not mark a concept as fully implemented merely because its containing module has a mapping.
+
+## 5. Verification and publication
+
+- Lean CI builds the constitutional model and runs source-baseline, provision, amendment, chapter-audit, section 7(2), theorem-dependency, ontology and generated-report guards.
+- The Jekyll/Pages and FTP/SSH deployment workflows are separate from Lean verification.
+- A successful Lean build establishes compilation and declared guard success; it does not establish legal currency, doctrinal completeness or semantic coverage.
+- A successful website deployment does not certify the correctness or completeness of the public legal content.
+- GitHub Issues are disabled in this repository (API response HTTP 410). Until enabled, the milestone plan and canonical registers are the actionable work queue.
+
+## 6. Outstanding inventory work
+
+1. Complete language-by-language source provenance and completeness review, including translation alignment and source-date evidence.
+2. Inventory all generated website artefacts and reconcile their public legal claims with the formalisation status.
+3. Verify that every source, model, audit, authority, build and publication artefact has an appropriate ontology mapping where it expresses a reusable domain concept.
+4. Reconcile stale or duplicated status statements across `README.md`, `lean/README.md`, `FORMALIZATION_STATUS.md`, `PROGRESS.md` and generated reports.
+5. Keep this inventory current when repository structure, canonical registers, workflows or publication architecture materially changes.
