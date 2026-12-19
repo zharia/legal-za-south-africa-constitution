@@ -1426,8 +1426,9 @@ theorem section112_deliberative_vote_is_limited_to_two_thirds_question
     d.presidingMember ∧ d.questionRequiresTwoThirdsOfLegislature :=
   h.2.2.2.2.2.2.2.2.2 hCasts
 
-/-- Section 113: permanent NCOP delegates may attend and speak but cannot
-vote in the provincial legislature or its committees. -/
+/-- Section 113: permanent NCOP delegates may attend and speak in the
+provincial legislature and its committees, may not vote, and may be
+required by the legislature to attend its meetings or committees. -/
 structure PermanentDelegateParticipation where
   mayAttendLegislatureAndCommittees : Prop
   maySpeak : Prop
@@ -1436,7 +1437,19 @@ structure PermanentDelegateParticipation where
 
 def PermanentDelegateParticipation.valid
     (p : PermanentDelegateParticipation) : Prop :=
-  p.mayAttendLegislatureAndCommittees ∧ p.maySpeak ∧ ¬ p.mayVote
+  p.mayAttendLegislatureAndCommittees ∧
+  p.maySpeak ∧
+  ¬ p.mayVote ∧
+  p.legislatureMayRequireAttendance
+
+theorem section113_permanent_delegates_may_attend_and_speak_but_not_vote
+    (p : PermanentDelegateParticipation) (h : p.valid) :
+    p.mayAttendLegislatureAndCommittees ∧ p.maySpeak ∧ ¬ p.mayVote :=
+  ⟨h.1, h.2.1, h.2.2.1⟩
+
+theorem section113_legislature_may_require_delegate_attendance
+    (p : PermanentDelegateParticipation) (h : p.valid) :
+    p.legislatureMayRequireAttendance := h.2.2.2
 
 /-- Sections 114–115: legislative powers, executive oversight and
 compulsory evidence/information mechanisms. -/
