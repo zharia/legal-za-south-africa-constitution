@@ -23,8 +23,8 @@ def main() -> None:
             raise SystemExit("Invalid case-law register header")
         rows = list(reader)
 
-    if len(rows) != 13:
-        raise SystemExit(f"Expected thirteen authority records, found {len(rows)}")
+    if len(rows) != 14:
+        raise SystemExit(f"Expected fourteen authority records, found {len(rows)}")
     citations = set()
     for line, row in enumerate(rows, start=2):
         if any(not row[field].strip() for field in EXPECTED):
@@ -87,6 +87,9 @@ def main() -> None:
     juma = by_citation.get("[2011] ZACC 13")
     if juma is None or juma["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "section29_basic_education_is_immediately_realisable" not in juma["model_link"] or "section29_further_education_is_progressively_available_and_accessible" not in juma["model_link"]:
         raise SystemExit("Juma Musjid basic/further education distinction must link to separate realisation modes")
+    pridwin = by_citation.get("[2020] ZACC 12")
+    if pridwin is None or pridwin["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "pridwin_no_duty_to_establish_or_maintain_independent_school" not in pridwin["model_link"] or "pridwin_voluntary_provider_must_not_diminish_basic_education" not in pridwin["model_link"] or "pridwin_voluntary_provider_has_no_positive_duty_to_continue" not in pridwin["model_link"]:
+        raise SystemExit("AB v Pridwin private-school negative-duty distinction must link to its bounded model")
     sonke = by_citation.get("[2020] ZACC 26")
     if sonke is None or sonke["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "StateDuty.polarity" not in sonke["model_link"]:
         raise SystemExit("Sonke section 7(2) duty-polarity proposition must be linked to the model")
@@ -100,7 +103,7 @@ def main() -> None:
     targeted = sum(row["integration_status"] == "TARGETED_PROPOSITION_MODELLED" for row in rows)
     lineage = sum(row["integration_status"] == "INTERPRETIVE_LINEAGE_MODELLED" for row in rows)
     initial = sum(row["integration_status"] == "INITIAL_REFERENCE_ONLY" for row in rows)
-    if (targeted, lineage, initial) != (12, 1, 0):
+    if (targeted, lineage, initial) != (13, 1, 0):
         raise SystemExit(f"Unexpected bounded case-law integration counts: {(targeted, lineage, initial)}")
     print(f"Validated {len(rows)} Constitutional Court authority records: {targeted} targeted propositions modelled, {lineage} interpretive-lineage model, {initial} initial references; none is represented as fully integrated.")
 
