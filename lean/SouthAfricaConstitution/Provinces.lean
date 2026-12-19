@@ -700,7 +700,8 @@ def ActingPremierSuccession.valid
   (a.source = .speakerPendingLegislatureDesignation →
     a.premierDesignatedMemberUnavailable ∧
     a.councilDesignatedMemberUnavailable ∧
-    (a.legislatureDesignatedAnotherMember → ¬ a.speakerContinuesActing)) ∧
+    (a.legislatureDesignatedAnotherMember → ¬ a.speakerContinuesActing) ∧
+    (¬ a.legislatureDesignatedAnotherMember → a.speakerContinuesActing)) ∧
   a.hasPremierResponsibilitiesPowersAndFunctions ∧
   (a.assumesFunctions → a.oathTakenBeforeAssumption)
 
@@ -755,6 +756,13 @@ theorem section131_speaker_tier_requires_both_council_tiers_unavailable
     a.premierDesignatedMemberUnavailable ∧
       a.councilDesignatedMemberUnavailable := by
   exact ⟨(h.2.2.2.1 hSource).1, (h.2.2.2.1 hSource).2.1⟩
+
+theorem section131_speaker_acts_until_legislature_designates_successor
+    (a : ActingPremierSuccession) (h : a.valid)
+    (hSource : a.source = .speakerPendingLegislatureDesignation)
+    (hNoDesignation : ¬ a.legislatureDesignatedAnotherMember) :
+    a.speakerContinuesActing := by
+  exact (h.2.2.2.1 hSource).2.2.2 hNoDesignation
 
 theorem section131_acting_premier_has_full_premier_powers
     (a : ActingPremierSuccession) (h : a.valid) :
