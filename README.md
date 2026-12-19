@@ -221,6 +221,12 @@ Please open an [issue](https://github.com/zharia/south-africa-constitution/issue
   <strong>Make the law legible. Make the reasoning explicit. Keep the source open to scrutiny.</strong>
 </p>
 
+## Core legal ontology
+
+The repository uses a shared [core ontology](ontology/CORE_ONTOLOGY.md) to keep its legal vocabulary and conceptual relationships consistent across source records, constitutional provisions, legal norms, rights, duties, powers, institutions, authorities, evidence, interpretations, assessments and Lean models. Its [machine-readable term index](ontology/TERMS.tsv) provides stable identifiers for reuse.
+
+The ontology is the canonical conceptual reference, not a source of law. It expressly separates historical source text, operative legal status, legal interpretation, factual premises, formal representation and machine-checked proof. Existing Lean declarations are mapped to these concepts; the ontology does not imply that every concept is already fully implemented or semantically complete.
+
 ## Project governance and milestones
 
 The repository-wide operating procedures, legal-method rules and completion criteria are defined in [AGENTS.md](AGENTS.md). The ordered plan for completing and rechecking the entire constitutional formalisation is tracked in [MILESTONES.md](MILESTONES.md). These are the canonical governance and milestone records; update them alongside the detailed `lean/` registers as work progresses.
