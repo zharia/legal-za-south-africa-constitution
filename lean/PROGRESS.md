@@ -694,3 +694,11 @@ The next work is to resume the ordered M1/M3 source-to-model queue: take the nex
 - Added theorems exposing permissive modality, Schedule 5 scope, section 76(1), necessity and the two-part fifth-ground condition.
 - Updated all six section 44(2) parent/subclause audit and remediation records to reference the clause-specific model.
 - Section 44(2) remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not define the substantive content of the five grounds, establish factual necessity or determine whether a concrete intervention is justified. Section 76(1) and Schedule 5 require their own detailed treatment. Lean verification is pending.
+
+
+### Section 44(2) verification completed
+
+- Lean CI run **1996** passed for commit `252bffb5f00ff70fe872f415ae9aa4df06228446`; deployment run **2198** succeeded.
+- The initial audit-only update correctly failed the repository's audit/queue declaration-trace parity check because the corresponding queue row had not yet been updated. The queue was brought into parity; Lean CI runs **1992**, **1993**, **1995** and **1996** passed, with run 1996 covering the final audit/queue wording correction.
+- The clause-specific intervention model, five grounds, fifth-ground predicates, audit records and remediation queue are technically verified. The milestone is checked.
+- Legal status remains PARTIAL / HISTORICAL_SOURCE_ONLY. This is a formal representation of the enacted text, not a judicial determination of any intervention or an interpretation of the substantive grounds.
