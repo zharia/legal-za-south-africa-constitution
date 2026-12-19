@@ -8,6 +8,12 @@
 **Latest substantive model commit:** `b89fce17c12f0290c1b9a4f2bce51c38296de855` on `master` (canonical aggregation of complete municipal vote validity). **Latest verified integrated build:** Lean CI run [50514405193](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50514405193) passed all 37 build targets, ontology validation (30 concepts, 22 relationships, 68 mappings), clause coverage/report reproducibility and exact remediation-queue parity. Documentation and deployment CI also passed: [Lean run 50514454922](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50514454922), [deployment run 50514455628](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50514455628).
 **Current status:** active; substantial formal model; not yet a complete semantic formalisation of current constitutional law.
 
+## Latest increment — section 7(3) limitation routes (19 December 2026)
+
+- Added `Section7LimitationRoute` and `BillOfRightsLimitationReference` in `Rights.lean`. The model distinguishes limitations contained in or referred to in section 36 from limitations contained elsewhere in Chapter 2 (sections 8–35), and checks that the latter route is genuinely a different provision. It does not infer that every right is limited, that a source provision actually limits a particular right, or that a limitation is justified or factually engaged.
+- Added direct proof anchors for recognised source routes, the bounded 'elsewhere' section range and the distinction between section 36 and the other-provision route.
+- Updated the section 7(3) Chapter 2 audit row, its remediation-queue counterpart and ontology mapping `MAP-018`. Section 7(3) remains PARTIAL pending exhaustive right-specific limitation inventory, current-law reconciliation, binding authority review and factual application. The 108 section 7(2) applicability/discharge cells remain UNASSESSED.
+
 This file is the working progress ledger. It supersedes informal status summaries. Every item is classified as complete, in progress, or externally blocked. A checkbox is not marked complete merely because a heading or data type exists: semantic coverage requires the operative rule, qualifications, exceptions and temporal scope to be represented.
 
 
