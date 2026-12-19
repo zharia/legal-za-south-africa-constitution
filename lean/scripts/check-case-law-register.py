@@ -23,8 +23,8 @@ def main() -> None:
             raise SystemExit("Invalid case-law register header")
         rows = list(reader)
 
-    if len(rows) != 17:
-        raise SystemExit(f"Expected seventeen authority records, found {len(rows)}")
+    if len(rows) != 18:
+        raise SystemExit(f"Expected eighteen authority records, found {len(rows)}")
     citations = set()
     for line, row in enumerate(rows, start=2):
         if any(not row[field].strip() for field in EXPECTED):
@@ -112,7 +112,12 @@ def main() -> None:
     baloyi = by_citation.get("[1999] ZACC 19")
     if baloyi is None or baloyi["integration_status"] != "INITIAL_REFERENCE_ONLY" or "12(1)(c)" not in baloyi["constitutional_provisions"] or "11" not in baloyi["pinpoint_paragraphs"] or "freedomAndSecurityOfPerson / protect" not in baloyi["model_link"]:
         raise SystemExit("Baloyi must remain a bounded initial authority pointer for the section 12 protect inquiry")
-    if (targeted, lineage, initial) != (13, 1, 3):
+    ab = by_citation.get("[2016] ZACC 43")
+    if ab is None or ab["integration_status"] != "INITIAL_REFERENCE_ONLY" or "12(2)" not in ab["constitutional_provisions"] or "Khampepe J (minority) 65–72" not in ab["pinpoint_paragraphs"] or "Nkabinde J (majority) 307–318" not in ab["pinpoint_paragraphs"]:
+        raise SystemExit("AB v Minister of Social Development must preserve separate majority/minority section 12(2) pinpoints")
+    if "not binding ratio" not in ab["limitations"] or "no section 7(2) duty cell assigned" not in ab["model_link"]:
+        raise SystemExit("AB v Minister of Social Development must not elevate minority reasoning or imply a section 7(2) duty holding")
+    if (targeted, lineage, initial) != (13, 1, 4):
         raise SystemExit(f"Unexpected bounded case-law integration counts: {(targeted, lineage, initial)}")
     print(f"Validated {len(rows)} Constitutional Court authority records: {targeted} targeted propositions modelled, {lineage} interpretive-lineage model, {initial} initial references; none is represented as fully integrated.")
 
