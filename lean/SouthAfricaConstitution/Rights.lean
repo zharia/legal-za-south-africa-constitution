@@ -503,6 +503,56 @@ def section36Factors : List LimitationFactor :=
 theorem section36_has_five_enumerated_factors :
     section36Factors.length = 5 := by rfl
 
+/-! ## Section 7(3): recognised limitation routes -/
+
+/-- Section 7(3) recognises limitations contained in or referred to in
+section 36, and limitations contained elsewhere in the Bill of Rights.
+The second constructor identifies a different Chapter 2 provision; it does
+not treat every provision as a limitation or decide whether a limitation
+applies to a particular right. -/
+inductive Section7LimitationRoute where
+  | section36
+  | elsewhereInBillOfRights (section : Nat)
+  deriving DecidableEq, Repr
+
+/-- A provision described as "elsewhere in the Bill" must be a Chapter 2
+provision other than section 36. -/
+def Section7LimitationRoute.valid : Section7LimitationRoute → Prop
+  | .section36 => True
+  | .elsewhereInBillOfRights section => 8 ≤ section ∧ section ≤ 35
+
+/-- A reference records the right and source route for a limitation. It
+does not assert that the limitation is constitutionally justified or
+factually engaged. Those questions remain governed by the source provision,
+section 36 where applicable, interpretation and evidence. -/
+structure BillOfRightsLimitationReference where
+  right : Right
+  route : Section7LimitationRoute
+  limitationIsContainedOrReferredTo : Prop
+
+def BillOfRightsLimitationReference.valid
+    (r : BillOfRightsLimitationReference) : Prop :=
+  r.route.valid ∧ r.limitationIsContainedOrReferredTo
+
+theorem section7_3_reference_has_a_recognised_source
+    (r : BillOfRightsLimitationReference)
+    (h : r.valid) :
+    r.route.valid :=
+  h.1
+
+theorem section7_3_other_route_identifies_another_bill_section
+    (section : Nat)
+    (h : (Section7LimitationRoute.elsewhereInBillOfRights section).valid) :
+    8 ≤ section ∧ section ≤ 35 :=
+  h
+
+theorem section7_3_section36_is_a_distinct_route :
+    Section7LimitationRoute.section36 ≠
+      Section7LimitationRoute.elsewhereInBillOfRights 36 := by
+  decide
+
+
+
 /--
 A section 36 assessment identifies which listed and additional factors are
 relevant in the particular case. Only relevant factors must be taken into
