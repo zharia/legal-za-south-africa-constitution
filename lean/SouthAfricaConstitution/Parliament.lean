@@ -282,6 +282,7 @@ structure Section60ProvincialDelegation where
   premierSpecialDelegate : Section60SpecialPremierDelegate
   sixPermanentDelegatesAppointedUnderSection61_2 : Prop
   premierHeadsDelegationWhenAvailable : Prop
+  premierAvailable : Prop
   premierUnavailable : Prop
   designatedDelegationMemberHeadsDelegation : Prop
   headDesignationMadeByPremier : Prop
@@ -295,10 +296,11 @@ def Section60ProvincialDelegation.valid
   d.totalDelegates = d.specialDelegates + d.permanentDelegates ∧
   d.premierSpecialDelegate.valid ∧
   d.sixPermanentDelegatesAppointedUnderSection61_2 ∧
+  (d.premierUnavailable ↔ ¬ d.premierAvailable) ∧
+  (d.premierAvailable → d.premierHeadsDelegationWhenAvailable) ∧
   (d.premierUnavailable →
     d.designatedDelegationMemberHeadsDelegation ∧
-    d.headDesignationMadeByPremier) ∧
-  (d.premierHeadsDelegationWhenAvailable)
+    d.headDesignationMadeByPremier)
 
 theorem section60_one_provincial_delegation_has_ten_delegates
     (d : Section60ProvincialDelegation)
@@ -320,7 +322,7 @@ theorem section60_permanent_delegates_follow_section61_2
     (d : Section60ProvincialDelegation)
     (h : d.valid) :
     d.sixPermanentDelegatesAppointedUnderSection61_2 :=
-  h.2.2.2.2.2.2.1
+  h.2.2.2.2.2.1
 
 /-- Section 60(1): the NCOP has one ten-member delegation from each of
 the nine provinces. This list models the composition constraints, not the
