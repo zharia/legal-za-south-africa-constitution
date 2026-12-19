@@ -10,7 +10,7 @@ and houses/councils of traditional leaders.
 
 namespace SouthAfricaConstitution.TraditionalLeadership
 
-structure TraditionalLeadershipRecognition where
+/-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:LegalNorm` and `ZA-CONST:Competence`. -/\nstructure TraditionalLeadershipRecognition where
   institutionStatusAndRoleRecognisedAccordingToCustomaryLaw : Prop
   recognitionSubjectToConstitution : Prop
   traditionalAuthoritySubjectToApplicableLegislationAndCustoms : Prop
@@ -21,7 +21,7 @@ def TraditionalLeadershipRecognition.compliant
   r.recognitionSubjectToConstitution ∧
   r.traditionalAuthoritySubjectToApplicableLegislationAndCustoms
 
-/-- Section 211(3): courts apply customary law when applicable, subject to
+/-- Ontology: `ZA-CONST:LegalNorm`, `ZA-CONST:Procedure` and `ZA-CONST:Interpretation`. Section 211(3): courts apply customary law when applicable, subject to
 the Constitution and legislation specifically dealing with customary law. -/
 structure CustomaryLawApplication where
   customaryLawApplicable : Prop
@@ -36,7 +36,7 @@ def CustomaryLawApplication.compliant
     a.consistentWithConstitution ∧
     a.compliesWithLegislationSpecificallyDealingWithCustomaryLaw
 
-structure TraditionalLeadershipLocalRole where
+/-- Ontology: `ZA-CONST:Institution` and `ZA-CONST:Competence`. -/\nstructure TraditionalLeadershipLocalRole where
   nationalLegislationProvidesLocalInstitutionalRole : Prop
   concernsMattersAffectingLocalCommunities : Prop
 
