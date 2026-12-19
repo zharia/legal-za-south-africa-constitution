@@ -1,8 +1,12 @@
 # Repository operating instructions
 
-## Mission
+## Mission — canonical constitutional formalisation
 
-Complete a traceable, clause-level formalisation of the Constitution of the Republic of South Africa, 1996, and recheck the model against the law in force. The golden path is completion of the formalisation and its source-to-model audit. Do not let speculative legal research or repeated fact-checking of already settled material displace that deliverable.
+The primary deliverable is a faithful, complete, machine-checkable formalisation of the Constitution of the Republic of South Africa, 1996. The Constitution's enacted text is the canonical object of this repository. The golden path is to account for every provision and source span, represent its express structure and operative content accurately, and prove the structural and logical properties that follow from the text and explicitly accepted canonical sources.
+
+**Formalise before interpreting.** Do not expand the project into an independent theory of constitutional law, rights, State duties, policy, institutional performance or factual compliance. Do not invent legal tests, obligations, implications or definitions. Encode judicially settled propositions only when they are necessary to represent an accepted legal rule, and keep them explicitly sourced, bounded and separate from the textual model. Where the law is unsettled or the source does not decide a question, preserve that boundary rather than resolving it by inference.
+
+The priority order is: (1) source completeness and provenance; (2) exact provision/clause structure; (3) faithful representation of express actors, modalities, conditions, exceptions, cross-references and temporal operation; (4) amendment/current-text reconciliation; (5) Lean definitions and proofs of textual/logical properties; (6) bounded external authority alignment where necessary; (7) publication of verified coverage and limitations. Secondary legal research must not displace unfinished constitutional formalisation.
 
 ## Source and legal-method rules
 
