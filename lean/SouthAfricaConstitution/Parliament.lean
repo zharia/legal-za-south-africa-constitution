@@ -230,6 +230,47 @@ def NationalLegislativeCompetence.withinConstitution
     c.schedule5InterventionNecessary ∧
     c.schedule5InterventionUsesSection76Procedure)
 
+/-- Section 44(3): either reasonable necessity or incidence to the
+effective exercise of a power concerning a Schedule 4 matter supplies the
+specified connection. The alternatives are not made cumulative. -/
+inductive Schedule4IncidentalLegislationBasis where
+  | reasonablyNecessaryForEffectiveExercise
+  | incidentalToEffectiveExercise
+  deriving DecidableEq, Repr
+
+/-- The underlying power must concern a Schedule 4 matter, and the
+legislation's relationship to its effective exercise must be one of the two
+alternatives specified in section 44(3). -/
+structure Section44Schedule4IncidentalLegislation where
+  underlyingPowerConcernsSchedule4Matter : Prop
+  basis : Schedule4IncidentalLegislationBasis
+  relationIsToEffectiveExerciseOfThatPower : Prop
+  treatedForAllPurposesAsSchedule4Legislation : Prop
+
+def Section44Schedule4IncidentalLegislation.valid
+    (i : Section44Schedule4IncidentalLegislation) : Prop :=
+  i.underlyingPowerConcernsSchedule4Matter ∧
+  i.relationIsToEffectiveExerciseOfThatPower ∧
+  i.treatedForAllPurposesAsSchedule4Legislation
+
+theorem section44_3_underlying_power_concerns_schedule4
+    (i : Section44Schedule4IncidentalLegislation) (h : i.valid) :
+    i.underlyingPowerConcernsSchedule4Matter := h.1
+
+theorem section44_3_relation_is_to_effective_exercise
+    (i : Section44Schedule4IncidentalLegislation) (h : i.valid) :
+    i.relationIsToEffectiveExerciseOfThatPower := h.2.1
+
+theorem section44_3_legislation_treated_as_schedule4_for_all_purposes
+    (i : Section44Schedule4IncidentalLegislation) (h : i.valid) :
+    i.treatedForAllPurposesAsSchedule4Legislation := h.2.2
+
+theorem section44_3_basis_is_one_of_the_two_alternatives
+    (i : Section44Schedule4IncidentalLegislation) :
+    i.basis = .reasonablyNecessaryForEffectiveExercise ∨
+      i.basis = .incidentalToEffectiveExercise := by
+  cases i.basis <;> simp
+
 /-- Section 44(1): distinct legislative powers conferred on the National
 Assembly and the National Council of Provinces. The scope qualifiers and
 cross-references remain explicit; this declaration does not expand sections
