@@ -45,10 +45,45 @@ theorem section42_2_requires_ncop_participation
 /-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:Power` and `ZA-CONST:Competence`. Section 42(3)–(4): the Houses have distinct representational functions. -/
 structure NationalAssemblyMandate where
   representsPeople : Prop
+  ensuresGovernmentByPeopleUnderConstitution : Prop
   choosesPresident : Prop
   providesNationalPublicForum : Prop
   passesLegislation : Prop
   scrutinisesAndOverseesExecutive : Prop
+
+/-- Section 42(3): the National Assembly's representative purpose and each
+of the four expressly listed means are represented as distinct propositions. -/
+def NationalAssemblyMandate.valid (m : NationalAssemblyMandate) : Prop :=
+  m.representsPeople ∧
+  m.ensuresGovernmentByPeopleUnderConstitution ∧
+  m.choosesPresident ∧
+  m.providesNationalPublicForum ∧
+  m.passesLegislation ∧
+  m.scrutinisesAndOverseesExecutive
+
+theorem section42_3_represents_people
+    (m : NationalAssemblyMandate) (h : m.valid) :
+    m.representsPeople := h.1
+
+theorem section42_3_ensures_government_by_people
+    (m : NationalAssemblyMandate) (h : m.valid) :
+    m.ensuresGovernmentByPeopleUnderConstitution := h.2.1
+
+theorem section42_3_chooses_president
+    (m : NationalAssemblyMandate) (h : m.valid) :
+    m.choosesPresident := h.2.2.1
+
+theorem section42_3_provides_national_public_forum
+    (m : NationalAssemblyMandate) (h : m.valid) :
+    m.providesNationalPublicForum := h.2.2.2.1
+
+theorem section42_3_passes_legislation
+    (m : NationalAssemblyMandate) (h : m.valid) :
+    m.passesLegislation := h.2.2.2.2.1
+
+theorem section42_3_scrutinises_and_oversees_executive
+    (m : NationalAssemblyMandate) (h : m.valid) :
+    m.scrutinisesAndOverseesExecutive := h.2.2.2.2.2.1
 
 /-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:Power` and `ZA-CONST:Competence`. -/
 structure NCOPMandate where
