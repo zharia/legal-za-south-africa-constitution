@@ -17,7 +17,7 @@ inductive Sphere where
   | local
   deriving DecidableEq, Repr
 
-structure RevenueFundWithdrawal where
+/-- Ontology: `ZA-CONST:LegalNorm` and `ZA-CONST:Procedure`. -/\nstructure RevenueFundWithdrawal where
   moneyReceivedPaidIntoFundUnlessStatutorilyExcluded : Prop
   withdrawalByAppropriation : Prop
   withdrawalByDirectCharge : Prop
@@ -29,7 +29,7 @@ def RevenueFundWithdrawal.valid (w : RevenueFundWithdrawal) : Prop :=
   (w.withdrawalByDirectCharge →
     w.directChargeHasConstitutionalOrStatutoryAuthority)
 
-/-- Section 214(2): objective considerations governing equitable allocation. -/
+/-- Ontology: `ZA-CONST:LegalStandard`. Section 214(2): objective considerations governing equitable allocation. -/
 inductive EquitableAllocationFactor where
   | nationalInterest
   | nationalDebtAndOtherObligations
@@ -53,7 +53,7 @@ def section214Factors : List EquitableAllocationFactor :=
 theorem section214_has_ten_allocation_factors :
     section214Factors.length = 10 := by rfl
 
-structure EquitableRevenueAllocation where
+/-- Ontology: `ZA-CONST:LegalNorm` and `ZA-CONST:Procedure`. -/\nstructure EquitableRevenueAllocation where
   divisionAmongThreeSpheresProvidedByAct : Prop
   provincialEquitableSharesDetermined : Prop
   otherConditionalOrUnconditionalAllocationsProvided : Prop
@@ -74,7 +74,7 @@ def EquitableRevenueAllocation.valid
   a.commissionRecommendationsConsidered ∧
   a.allListedFactorsTakenIntoAccount
 
-structure PublicBudget where
+/-- Ontology: `ZA-CONST:LegalNorm` and `ZA-CONST:Procedure`. -/\nstructure PublicBudget where
   transparencyAccountabilityAndEffectiveFinancialManagement : Prop
   revenueSourcesShown : Prop
   expenditureAndComplianceShown : Prop
