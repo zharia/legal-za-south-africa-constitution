@@ -1,5 +1,10 @@
 # Formalisation status and audit checklist
 
+> **Controlling execution plan: [GOLDEN_PATH.md](GOLDEN_PATH.md).** The sole project objective is completion of the Constitution's source-traceable Lean formalisation, including operative amendments, schedules and annexures. Work proceeds through the Golden Path in order. The immediate priority is Gate 2: complete semantic formalisation of the constitutional clauses in canonical order. Section 161 is one bounded Chapter 7 dependency; it is not a separate programme or a blocker to unrelated provisions.
+
+**Current measured baseline:** 1,700 clause/text records = 1,556 PARTIAL, 64 MODELLED and 80 UNASSESSED. The 243-section index, module imports and successful builds establish structural and engineering coverage, not complete legal semantics. See GOLDEN_PATH.md for the definitions, exit conditions and work-selection rule. The historical amendment/source baseline, unresolved current-law questions and factual limits remain separately classified.
+
+
 - [x] Explicitly model the *Board of Healthcare Funders* unanimous CCT 251/25 holding that Parliament must provide sufficient information for meaningful participation. Model the separate response rule that submissions must be considered but need not be adopted; neither rule is conflated with substantive rationality review.
 
 - [x] Formalise the split CCT 269/25 NHI public-participation judgment: Kollapen J's binding majority and Majiedt J's minority analysis are separate structures and proof chains. The minority is not attributed precedential force; the evidential record is not re-adjudicated by the model.
