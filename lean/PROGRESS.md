@@ -1920,3 +1920,14 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Confirmed that the UFS-hosted Northern Cape Provincial Gazette Extraordinary No. 555 (22 September 2000) is not the Act: its relevant text is municipal-establishment material containing only a definition that refers to the Act. The 2016 Constitutional Court heads of argument independently corroborates the Act's existence and subject matter, but is not a substitute for the primary text.
 - Updated the Northern Cape register row to distinguish positive enactment identification from failed primary-text access and to record the exact source-access limitation. The five-act inventory is frozen; the four unresolved provinces remain unchanged.
 - **Gate remains open:** obtain the complete signed Act/original Gazette from an accessible authoritative repository, then verify title, operative privilege provisions, commencement and subsequent amendment/repeal status. Section 161 remains PARTIAL / HISTORICAL_SOURCE_ONLY. No CI or legal-currency closure is claimed by this source-access pass.
+
+
+## Schedule 7 repeal qualifications and savings model (20 December 2026)
+
+- Advanced the existing eleven-Act Schedule 7 inventory; no entries were recreated or renumbered.
+- Added a source-bounded section 242 repeal assessment that makes the Schedule 7 listing, commencement of the relevant constitutional provision and Schedule 6 preservation qualification explicit inputs. Presence in the historical list alone is not treated as proof of an immediate, unconditional repeal.
+- Added section 243(4)'s corresponding-1993-provision/same-date rule, keeping the proclamation's identification as documentary evidence rather than guessing it.
+- Enumerated the ten provisions whose commencement section 243(5) fixed at 1 January 1998 and modelled the continued force of corresponding/incidental 1993 provisions before that date.
+- Added a separate conditional model of Interpretation Act 33 of 1957 section 12(2): previous operation and things done, accrued rights and liabilities, penalties, and pending investigations/proceedings/remedies are preserved only where the Act applies and no contrary intention appears. The model deliberately does not decide those threshold questions for any Schedule 7 Act.
+- Updated all eleven Schedule 7 audit rows to link the framework and state the remaining instrument-specific work. All rows remain PARTIAL / NOT_A_CURRENT_LAW_AUDIT; no legal-currency or historical-fact conclusion is claimed.
+- Primary source basis: Constitution sections 242–243 and Schedule 7; Interpretation Act 33 of 1957 section 12(2). Full CI validation is the acceptance gate.
