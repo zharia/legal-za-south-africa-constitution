@@ -1571,7 +1571,7 @@ theorem item15_assignment_ends_national_competence
     (hAssigned : a.assignedToProvincialExecutive) :
     ¬ a.remainsCompetentToAdminister := by
   intro hCompetent
-  have hConditions := (h.2.2).mp hCompetent
+  have hConditions := (h.2).mp hCompetent
   exact hConditions.2.1 hAssigned
 
 /-- Schedule 6 item 15: the two-year lapse is an absolute endpoint, even
@@ -1582,7 +1582,7 @@ theorem item15_two_year_lapse_ends_national_competence
     (hExpired : a.yearsSinceCommencement ≥ 2) :
     ¬ a.remainsCompetentToAdminister := by
   intro hCompetent
-  have hConditions := (h.2.2).mp hCompetent
+  have hConditions := (h.2).mp hCompetent
   exact (Nat.not_lt_of_ge hExpired) hConditions.2.2
 
 /-- Schedule 6 item 15: before the two-year endpoint, an unassigned
@@ -1595,7 +1595,7 @@ theorem item15_unassigned_authority_retains_competence_before_expiry
     (hNotAssigned : ¬ a.assignedToProvincialExecutive)
     (hBeforeExpiry : a.yearsSinceCommencement < 2) :
     a.remainsCompetentToAdminister :=
-  (h.2.2).mpr ⟨hCommencementAuthority, hNotAssigned, hBeforeExpiry⟩
+  (h.2).mpr ⟨hCommencementAuthority, hNotAssigned, hBeforeExpiry⟩
 
 /-- Item 17: pending proceedings followed the former constitutional
 position unless the interests of justice required otherwise. -/
