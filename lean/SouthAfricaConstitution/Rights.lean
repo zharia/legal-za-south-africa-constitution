@@ -37,6 +37,39 @@ def BillOfRightsFoundingStatus.valid
   b.cornerstoneOfDemocracy ∧ b.affirmsDignityEqualityAndFreedom ∧
   b.rightsOfAllPeopleEnshrined
 
+
+/-- The three democratic values expressly affirmed by section 7(1). This
+catalogue is distinct from the broader fourteen-value catalogue in section 1. -/
+inductive Section7DemocraticValue where
+  | humanDignity
+  | equality
+  | freedom
+  deriving DecidableEq, Repr
+
+def section7DemocraticValues : List Section7DemocraticValue :=
+  [ .humanDignity, .equality, .freedom ]
+
+theorem section7_1_affirms_three_distinct_democratic_values :
+    section7DemocraticValues.length = 3 ∧
+    section7DemocraticValues.Nodup := by
+  exact ⟨by rfl, by decide⟩
+
+/-- Section 7(1)'s rights-bearing scope is universal as to persons in the
+Republic. The relation records that rights are enshrined for a person without
+incorrectly asserting that every individual holds every right in Chapter 2;
+right-specific eligibility remains represented by the individual provisions. -/
+structure Section7UniversalRightsEnshrinement (Person : Type) where
+  withinRepublic : Person → Prop
+  rightsEnshrinedForPerson : Person → Prop
+  allPeopleInRepublicAreCovered :
+    ∀ person, withinRepublic person → rightsEnshrinedForPerson person
+
+theorem section7_1_enshrines_rights_for_every_person_in_republic
+    {Person : Type} (scope : Section7UniversalRightsEnshrinement Person)
+    (person : Person) (inside : scope.withinRepublic person) :
+    scope.rightsEnshrinedForPerson person :=
+  scope.allPeopleInRepublicAreCovered person inside
+
 /-- The four distinct state obligations imposed by section 7(2). Respect
 is a negative duty; protect, promote and fulfil are positive duties. The
 application and content of each obligation remain right- and context-specific. -/
