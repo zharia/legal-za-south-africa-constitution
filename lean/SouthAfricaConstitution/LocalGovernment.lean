@@ -1121,6 +1121,26 @@ theorem section163_requires_consultation_ncop_and_section221_procedures
       o.section221ProcessParticipationProcedureDetermined :=
   ⟨h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2⟩
 
+/-- Section 163(1)(b)(i): organised local government must have a
+procedure for consultation with national or provincial government. -/
+theorem section163_requires_intergovernmental_consultation_procedure
+    (o : OrganisedLocalGovernment) (h : o.valid) :
+    o.consultationProcedureDetermined := h.2.2.2.1
+
+/-- Section 163(1)(b)(ii): organised local government must have a
+procedure for designating NCOP representatives. -/
+theorem section163_requires_ncop_representative_procedure
+    (o : OrganisedLocalGovernment) (h : o.valid) :
+    o.ncopRepresentativeDesignationProcedureDetermined :=
+  h.2.2.2.2.1
+
+/-- Section 163(1)(b)(iii): organised local government must have a
+procedure for participation in the section 221(1)(c) process. -/
+theorem section163_requires_section221_process_procedure
+    (o : OrganisedLocalGovernment) (h : o.valid) :
+    o.section221ProcessParticipationProcedureDetermined :=
+  h.2.2.2.2.2
+
 /-- Section 164: residual matters must be outside the Constitution and
 prescribed through one of the two constitutionally permitted legislative
 routes. -/
