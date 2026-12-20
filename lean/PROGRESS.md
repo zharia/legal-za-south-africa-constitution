@@ -1,3 +1,12 @@
+## Formalisation execution reset — Golden Path established (20 December 2026)
+
+- Reasserted the sole project objective: complete the source-traceable Lean formalisation of the Constitution of the Republic of South Africa, including operative amendments, schedules and annexures.
+- Added lean/GOLDEN_PATH.md as the controlling ordered execution plan, with explicit gates for canonical source coverage, semantic clause formalisation, schedules/annexures, chronological amendment replay, interpretive dependencies, proof integrity and final review.
+- Linked the Golden Path from the repository README and placed it at the top of FORMALIZATION_STATUS.md. The existing status checklist remains the detailed task ledger; it is subordinate to the ordered Golden Path and must not be treated as a collection of parallel workstreams.
+- Baseline remains 1,700 clause/text records: 1,556 PARTIAL, 64 MODELLED and 80 UNASSESSED. Structural indexing, module imports and CI success are not semantic completion.
+- Execution rule: work on the earliest open Golden Path gate; within semantic formalisation, proceed in canonical constitutional order and close each source unit before moving on. Section 161 remains a bounded Chapter 7 dependency, not a separate research programme or blocker to unrelated provisions.
+- No legal completion, current-law certification or milestone closure is claimed by this documentation change. Next substantive work is Gate 2, beginning with the earliest incomplete constitutional source unit.
+
 ## Schedule 6 item 15 — exact transitional competence boundary (20 December 2026)
 
 - Tightened the competence predicate to an exact equivalence: the commencement-time national administering authority remains competent if and only if the legislation has not been assigned to a provincial executive and fewer than two years have elapsed.
