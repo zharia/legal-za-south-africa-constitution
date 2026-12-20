@@ -1,3 +1,10 @@
+## Validation — Schedule 2 complete oath-event binding (20 December 2026)
+
+- All six Schedule 2 items now trace through Schedule2OathEvent, binding the office-specific commitment, oath/affirmation invocation, administering authority, judicial-court context and required Assembly presence.
+- Direct theorem anchors cover the executive-office authority route, legislative vacancy alternative, new-Chief-Justice fallback order, other judicial officers under national law and oath-only closing words.
+- Full 37-target Lean build and repository validation passed: [50564714315](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50564714315); website deployment passed: [50564715017](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50564715017).
+- Actual performance by individual office-holders and current-law/doctrinal reconciliation remain outside the formal text model.
+
 ## Schedule 2 — complete oath-event binding (20 December 2026)
 
 - Added event-level theorem anchors that bind each Schedule 2 office to the correct commitment record, distinguish oath from solemn affirmation, and prove the prescribed administering-authority routes.
