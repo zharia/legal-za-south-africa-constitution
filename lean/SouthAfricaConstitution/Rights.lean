@@ -1473,6 +1473,48 @@ theorem section9_four_person_prohibition_source
     d.prohibitionSource = .section9Four := by
   simp [DiscriminationClaim.prohibitionSource, h]
 
+/-- Section 9(3) models the State's prohibition as applying to each person,
+to direct and indirect discrimination, and to one or more grounds. The
+ground list is deliberately open-ended: the constitutional list is
+illustrative, not exhaustive. -/
+structure Section9ThreeStateClaim (Person : Type) where
+  grounds : List DiscriminationGround
+  atLeastOneGround : grounds ≠ []
+  mode : DiscriminationMode
+  discriminationOccurred : Prop
+  unfair : Prop
+
+def Section9ThreeStateClaim.prohibited
+    {Person : Type} (d : Section9ThreeStateClaim Person) : Prop :=
+  d.discriminationOccurred ∧ d.unfair
+
+/-- "Against anyone" is represented by a claim supplied for every member
+of the person domain; the State may not unfairly discriminate in any such
+claim once discrimination and unfairness are established. -/
+structure Section9ThreeStateRule (Person : Type) where
+  claimAgainst : Person → Section9ThreeStateClaim Person
+
+theorem section9_3_state_may_not_unfairly_discriminate
+    {Person : Type}
+    (rule : Section9ThreeStateRule Person)
+    (person : Person)
+    (hOccurred : (rule.claimAgainst person).discriminationOccurred)
+    (hUnfair : (rule.claimAgainst person).unfair) :
+    (rule.claimAgainst person).prohibited :=
+  ⟨hOccurred, hUnfair⟩
+
+theorem section9_3_claim_has_at_least_one_ground
+    {Person : Type} (d : Section9ThreeStateClaim Person) :
+    d.grounds ≠ [] :=
+  d.atLeastOneGround
+
+theorem section9_3_direct_and_indirect_modes_are_exhaustive :
+    ∀ mode : DiscriminationMode,
+      mode = .direct ∨ mode = .indirect := by
+  intro mode
+  cases mode <;> simp
+
+
 theorem section9_no_prohibition_without_discrimination
     (d : DiscriminationClaim) (h : ¬ d.discriminationOccurred) :
     ¬ d.prohibited := by
