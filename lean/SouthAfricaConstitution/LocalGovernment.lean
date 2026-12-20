@@ -863,17 +863,13 @@ def ProvincialMunicipalIntervention.valid
 
 /-! ## Section 163: organised local government -/
 
-/-- Section 163 requires a national Act, enacted under section 76, to
-recognise national and provincial organisations representing municipalities
-and to determine procedures for the three listed forms of participation.
-These are statutory-framework requirements, not a claim that a municipality
-must exercise every procedure in every instance. -/
-/-- Section 163(1): the mandatory duty is imposed on Parliament to enact
-a section 76 Act providing for organisational recognition and procedures
-through which local government may consult, designate NCOP representatives
-and participate in the section 221(1)(c) process. The model requires those
-procedures to be established; it does not require local government actually
-to exercise every optional participatory route. -/
+/-- Section 163(1) imposes a mandatory duty on Parliament to enact a
+section 76 Act providing for recognition of national and provincial
+municipal organisations and procedures through which local government may
+consult, designate NCOP representatives and participate in the section
+221(1)(c) process. The model requires the procedures to be established; it
+does not require local government actually to exercise every optional
+participatory route. -/
 structure OrganisedLocalGovernment where
   nationalActEnacted : Prop
   section76ProcedureFollowed : Prop
