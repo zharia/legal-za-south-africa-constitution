@@ -1744,3 +1744,10 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Separated the competence basis and matter-scope condition from the distinct condition that a particular power is reasonably necessary or incidental to effective performance. Added direct theorem anchors for the by-law authority and conditional incidental-power right.
 - Updated the Section 156(2) and 156(5) clause audit and their remediation-queue traces to state the permission/duty distinction and the remaining interpretive/factual limits. All clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY; no claim is made about any particular municipality or by-law.
 - Full Lean build and repository validators are the acceptance gate.
+
+
+## Section 156 validation follow-up (20 December 2026)
+
+- The Lean build itself completed successfully (37/37 targets), and all source, chapter, ontology, amendment, schedule and coverage checks passed for commit `63e8f7b`.
+- The workflow failed at the final remediation-queue validator because the Chapter 1, section 3(2) queue row (`en/01.md:33`) had been overwritten with Section 156(2) wording. This is an unrelated trace-corruption defect, not a Lean compilation or Section 156 proof failure.
+- Restored that queue row's operative-rule and unresolved-gap fields verbatim from the canonical Chapter 1 clause audit. Preserved its declaration, historical-source status, remediation plan, completion gate and OPEN work status. The Section 156 clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY; a fresh full workflow is required.

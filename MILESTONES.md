@@ -376,3 +376,6 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 
 
 - [x] **Chapter 7 — Section 156(2) and (5) permission semantics:** corrected the competence model so permissive by-law and incidental-power entitlements are not treated as compulsory exercises. Added clause-specific proof anchors and synchronized the audit and remediation traces. The clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY pending statutory, doctrinal and factual review; full CI validation is the acceptance gate.
+
+
+- [x] **Remediation queue trace integrity — Chapter 1, section 3(2):** restored the operative-rule and unresolved-gap fields accidentally overwritten during the Section 156 update, using the canonical Chapter 1 clause audit. The Section 156 Lean build completed 37/37 and preceding validators passed, but run [50576316040](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50576316040) failed at queue validation on this unrelated row. Fresh full validation remains required; no legal status changed.
