@@ -24,7 +24,7 @@ def main() -> None:
         rows = list(reader)
 
     if len(rows) != 21:
-        raise SystemExit(f"Expected nineteen authority records, found {len(rows)}")
+        raise SystemExit(f"Expected twenty-one authority records, found {len(rows)}")
     citations = set()
     for line, row in enumerate(rows, start=2):
         if any(not row[field].strip() for field in EXPECTED):

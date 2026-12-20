@@ -33,6 +33,32 @@ The Constitutional Court's *Swartbooi* judgment treats the statutory privilege a
 
 The available consolidated Act text is stated to be updated to 1 November 2022. The source comparison and Constitutional Court authorities establish the statutory framework and its interpretation, but do not establish a complete current inventory of provincial privilege Acts, their commencement and amendments, or whether every province has enacted legislation contemplated by section 28(1). Section 161 therefore remains historical-source-only for legal-currency purposes. The Lean model records the national minimum and interim fallback only; it does not determine the validity or application of a particular provincial provision.
 
+
+## Section 161 — provincial enactment inventory (20 December 2026)
+
+The first province-by-province source pass identifies two provincial enactments, but their currency evidence is unequal:
+
+| Province | Identified legislation | Current verification |
+|---|---|---|
+| North West | North West Municipal Structures Act 3 of 2000, s 3 | Existence and section 3's municipal privilege effect are confirmed by *Dikoko* (2006). Act 4 of 2000 is listed as an amending Act, but its effect on section 3, commencement and the current consolidated text remain unverified. |
+| Western Cape | Western Cape Privileges and Immunities of Councillors Act 7 of 2011, ss 2–4 | Assent, publication and commencement are recorded as 12–13 December 2011. The available version states that amendments published through 10 October 2025 are included. Official Gazette and amendment-by-amendment reconciliation remain outstanding. |
+| Eastern Cape, Free State, Gauteng, KwaZulu-Natal, Limpopo, Mpumalanga, Northern Cape | No province-specific Act identified in this source pass | This is a research status, not a finding that no Act exists. For Free State, *Swartbooi* records non-commencement at the historical time of the 2000 resolutions only; it does not establish the current position. |
+
+The North West source trail is *Dikoko v Mokhatla* [2006] ZACC 10, paragraphs 10–11 and 32, read with the provincial legislation index identifying Act 3 of 2000 and Act 4 of 2000. The judgment confirms that section 3 of the North West Act provided councillor speech and immunity protections corresponding to national section 28. The amendment's effect on section 3 has not been established.
+
+The Western Cape Act 7 of 2011 has a broader express scheme than the national minimum: section 2 addresses speech in council, committees, subcouncils and mayoral committees; section 3 addresses immunity, including protection connected with a councillor's dissent from specified decisions; section 4 regulates arrest and service of court documents in council precincts while relevant meetings are sitting. The 2024 Western Cape High Court judgment in *MEC for Local Government v Knysna Municipality* [2024] ZAWCHC 167 identifies sections 2 and 3 of the provincial Act and section 28 of the national Act. This is a High Court authority, not a Constitutional Court precedent.
+
+The nine-province register is lean/SECTION161_PROVINCIAL_LEGISLATION.tsv; lean/scripts/check-section161-provincial-register.py validates one row per province and prevents an unverified search result from being reported as proof of non-enactment. The register deliberately distinguishes identified legislation and verified commencement; historical enactment evidence whose current status is unresolved; and provinces in which no enactment was identified during this review.
+
+**Legal-currency conclusion:** the inventory is a source-reconciliation milestone, not a completed current-law opinion. In provinces where no provincial legislation has in fact been enacted, section 28(2) supplies the national statutory interim privileges. The present inventory does not yet establish that factual precondition province by province. Section 161 therefore remains HISTORICAL_SOURCE_ONLY.
+
+Sources:
+- [North West Municipal Structures Act 3 of 2000 — provincial legislation index](https://www.legalb.co.za/SAPROV/NW_Leg_Orig.htm) and [Act overview](https://www.legalb.co.za/SAPROV/NW/nw_2000_003_000-Ove-v20000726.html).
+- [Dikoko v Mokhatla [2006] ZACC 10](https://www3.saflii.org/za/cases/ZACC/2006/10.html).
+- [Western Cape Privileges and Immunities of Councillors Act 7 of 2011 — version metadata and text](https://media.lawlibrary.org.za/media/legislation/2399/source_file/13485ff57722378f/2011-7.pdf).
+- [MEC for Local Government v Knysna Municipality [2024] ZAWCHC 167](https://www3.saflii.org/za/cases/ZAWCHC/2024/167.html).
+- [Western Cape Department of Local Government Annual Report 2023/24](https://www.wcpp.gov.za/sites/default/files/DLG-%20Final%20Annual%20Report%202023-24.pdf).
+
 ## Source hierarchy and use
 
 | Source | What it establishes | What it does not establish | Model treatment |

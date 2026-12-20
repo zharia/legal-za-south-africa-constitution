@@ -1845,3 +1845,13 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 
 - The first CI run after adding the Section 163 actor/modality comment found two adjacent Lean documentation comments before the same declaration. Merged them into one declaration comment; no theorem or legal model semantics changed.
 - A fresh full CI run is required for the corrected source.
+
+
+## Section 161 provincial enactment inventory — first source pass (20 December 2026)
+
+- Created a nine-province register. The first source pass positively identifies North West Municipal Structures Act 3 of 2000, section 3, and Western Cape Privileges and Immunities of Councillors Act 7 of 2011, sections 2–4.
+- Dikoko [2006] ZACC 10 confirms the North West Act's existence and the substance of section 3. The provincial index also identifies North-West Municipality Structures Amendment Act 4 of 2000; whether it amended section 3, and the original Act's commencement instrument, remain unverified.
+- The Western Cape Act is recorded as assented 12 December 2011, published and commenced 13 December 2011. The available consolidated-version metadata states coverage through 10 October 2025. The official Gazette and complete amendment chain still require reconciliation.
+- No province-specific enactment was identified in the reviewed sources for Eastern Cape, Free State, Gauteng, KwaZulu-Natal, Limpopo, Mpumalanga or Northern Cape. This is explicitly a search result, not proof that no enactment exists. Swartbooi records only the historical Free State position at the time of the 2000 resolutions.
+- Added a dedicated register validator and wired it into the Lean CI workflow. The guard requires exactly one row for each province and rejects treating an unverified absence as an established fact.
+- Section 161 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Outstanding: authoritative provincial Gazette texts, commencement notices, amendments/repeals, and subsequent judicial treatment. No province-by-province current-law conclusion is claimed.

@@ -472,3 +472,11 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 
 - The first CI run after adding the Section 163 actor/modality comment found two adjacent Lean documentation comments before the same declaration. Merged them into one declaration comment; no theorem or legal model semantics changed.
 - A fresh full CI run is required for the corrected source.
+
+
+## Section 161 provincial enactment inventory — first source pass (20 December 2026)
+
+- Nine-province inventory established as a controlled source register.
+- Positively identified North West Municipal Structures Act 3 of 2000, s 3 (historical evidence; current consolidated status and Act 4 of 2000 amendment effect open), and Western Cape Privileges and Immunities of Councillors Act 7 of 2011, ss 2–4 (commencement verified; amendment chain still open).
+- Seven provinces remain NOT IDENTIFIED IN THIS REVIEW, not declared to have no legislation. Free State's non-commencement statement in Swartbooi is historical only.
+- Added automated nine-province inventory validation to the Lean workflow. Section 161 legal-currency status remains HISTORICAL_SOURCE_ONLY pending primary Gazette and amendment reconciliation.
