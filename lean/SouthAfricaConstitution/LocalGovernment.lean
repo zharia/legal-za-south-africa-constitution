@@ -1015,7 +1015,7 @@ theorem section158_candidate_exception_is_bounded
           m.disqualifiedByNationalLawForOtherSphereEmployment) ∨
         ((m.memberOfNationalAssembly ∨ m.ncopDelegate ∨
             m.provincialLegislatureMember) ∧
-          ¬ m.localGovernmentNCOPRepresentative) ∨
+          ¬ (m.ncopDelegate ∧ m.localGovernmentNCOPRepresentative)) ∨
         (m.memberOfAnotherMunicipalCouncil ∧
           ¬ m.representsCouncilInDifferentCategoryMunicipality)) := by
   rcases h with hEligible | hException
