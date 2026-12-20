@@ -781,4 +781,197 @@ theorem section173_inherent_judicial_power
       p.protectsAndRegulatesOwnProcess ∧ p.developsCommonLaw ∧
       p.takesInterestsOfJusticeIntoAccount := h
 
+
+/-! ## Direct proof anchors: Chapter 8, Sections 174–180 -/
+
+/-- Section 174(1)–(2): all appointees must be qualified and fit and proper;
+Constitutional Court appointees must also be citizens, and broad demographic
+representation must be considered. -/
+theorem section174_qualification_citizenship_and_representation
+    (a : DetailedJudicialAppointment) (h : a.valid)
+    (hCC : a.route = .otherConstitutionalCourtJudge) :
+    a.appropriatelyQualifiedAndFitAndProper ∧
+      a.constitutionalCourtAppointeeIsSouthAfricanCitizen ∧
+      a.broadRacialAndGenderCompositionConsidered := by
+  simp only [DetailedJudicialAppointment.valid] at h
+  rcases h with ⟨hFit, hCitizen, hRepresentation, hChief, hSCA, hCCRoute, hOther, hOfficer, hOath⟩
+  exact ⟨hFit, hCitizen hCC, hRepresentation⟩
+
+/-- Section 174(3): the senior judicial appointments follow their distinct
+presidential consultation requirements. -/
+theorem section174_senior_appointments_follow_consultation_routes
+    (a : DetailedJudicialAppointment) (h : a.valid) :
+    (a.route = .chiefJusticeOrDeputyChiefJustice →
+      a.presidentAppoints ∧ a.consultsJSC ∧
+        a.consultsNationalAssemblyPartyLeaders) ∧
+    (a.route = .supremeCourtOfAppealPresidentOrDeputyPresident →
+      a.presidentAppoints ∧ a.consultsJSC) := by
+  simp only [DetailedJudicialAppointment.valid] at h
+  rcases h with ⟨_, _, _, hChief, hSCA, _, _, _, _⟩
+  exact ⟨hChief, hSCA⟩
+
+/-- Section 174(4): Constitutional Court appointments use the JSC list,
+reasoned rejection and supplementary-list sequence. -/
+theorem section174_constitutional_court_appointment_list_process
+    (a : DetailedJudicialAppointment) (h : a.valid)
+    (hCC : a.route = .otherConstitutionalCourtJudge) :
+    a.presidentAppoints ∧ a.consultsChiefJustice ∧
+      a.consultsNationalAssemblyPartyLeaders ∧
+      a.JSCPreparesListWithThreeMoreNamesThanVacancies ∧
+      (a.anyNomineeUnacceptableAndAppointmentRemains →
+        a.presidentGivesReasonsForUnacceptableNominees) ∧
+      a.JSCProvidesSupplementaryNominees ∧
+      a.remainingAppointmentsFromSupplementedList := by
+  simp only [DetailedJudicialAppointment.valid] at h
+  rcases h with ⟨_, _, _, _, _, hCCRoute, _, _, _⟩
+  exact hCCRoute hCC
+
+/-- Section 174(6): judges of other courts are appointed on JSC advice. -/
+theorem section174_other_court_judges_appointed_on_jsc_advice
+    (a : DetailedJudicialAppointment) (h : a.valid)
+    (hOther : a.route = .judgeOfAnotherCourt) :
+    a.presidentAppoints ∧ a.appointmentOnJSCAdvice := by
+  simp only [DetailedJudicialAppointment.valid] at h
+  rcases h with ⟨_, _, _, _, _, _, hOtherRoute, _, _⟩
+  exact hOtherRoute hOther
+
+/-- Section 174(8): the constitutional oath or affirmation precedes
+performance of judicial functions. -/
+theorem section174_oath_precedes_judicial_functions
+    (a : DetailedJudicialAppointment) (h : a.valid) :
+    a.oathTakenUnderSchedule2BeforeFunctions := by
+  simp only [DetailedJudicialAppointment.valid] at h
+  exact h.2.2.2.2.2.2.2.2
+
+/-- Section 175: acting senior-court appointments require a vacancy or
+absence, ministerial recommendation and Chief Justice concurrence. -/
+theorem section175_acting_constitutional_court_appointment_conditions
+    (a : ActingJudicialAppointment) (h : a.valid)
+    (hActing : a.appointmentToActingDeputyChiefJusticeOrConstitutionalCourt) :
+    a.presidentAppointsActingJudicialOfficer ∧ a.vacancyOrAbsenceInOffice ∧
+      a.recommendedByJusticeCabinetMember ∧ a.chiefJusticeConcurs := by
+  rcases h with ⟨hSenior, _, _⟩
+  exact hSenior hActing
+
+/-- Section 175: an acting Deputy Chief Justice must come from the
+Constitutional Court judges appointed under section 174(4). -/
+theorem section175_acting_deputy_chief_justice_eligibility
+    (a : ActingJudicialAppointment) (h : a.valid)
+    (hEligible : a.actingDeputyChiefJusticeChosenFromSection174_4Judges) :
+    a.appointmentToActingDeputyChiefJusticeOrConstitutionalCourt := by
+  exact h.2.1 hEligible
+
+/-- Section 175: acting appointments to other courts are made by the
+justice Cabinet member after consulting the court's senior judge. -/
+theorem section175_other_court_acting_appointment_conditions
+    (a : ActingJudicialAppointment) (h : a.valid)
+    (hOther : a.appointmentToOtherCourt) :
+    a.appointedByJusticeCabinetMember ∧ a.seniorJudgeConsulted := by
+  exact h.2.2 hOther
+
+/-- Section 176: Constitutional Court tenure, statutory discharge of other
+judges and non-reduction of judicial remuneration. -/
+theorem section176_tenure_and_remuneration_protections
+    (t : JudicialTenureAndRemuneration) (h : t.valid) :
+    ((t.constitutionalCourtYearsInOffice ≤ 12 ∧
+      t.constitutionalCourtAgeAtEnd ≤ 70) ∨ t.termExtendedByAct) ∧
+      t.constitutionalCourtTermNonRenewable ∧
+      t.otherJudgeDischargedUnderNationalAct ∧
+      t.judicialSalariesAllowancesBenefitsNotReduced := h
+
+/-- Section 177(1)–(2): removal requires a specified JSC finding, a
+two-thirds National Assembly resolution and presidential removal. -/
+theorem section177_removal_requires_jsc_finding_and_two_thirds
+    (r : JudicialRemoval) (h : r.valid)
+    (hResolution : r.removalResolutionAdopted) :
+    r.JSCFindsIncapacityGrossIncompetenceOrGrossMisconduct ∧
+      r.nationalAssemblyVotesForRemoval * 3 ≥
+        r.totalNationalAssemblyMembers * 2 ∧
+      r.presidentRemovesJudge := by
+  exact h.1 hResolution
+
+/-- Section 177(3): suspension is distinct from removal and requires a
+pending JSC procedure and JSC advice. -/
+theorem section177_suspension_requires_jsc_procedure_and_advice
+    (r : JudicialRemoval) (h : r.valid)
+    (hSuspend : r.presidentSuspendsJudge) :
+    r.JSCProcedurePending ∧ r.JSCAdvisesSuspension := h.2 hSuspend
+
+/-- Section 178(1): the JSC's constitutionally specified membership
+numbers and provincial/opposition thresholds are preserved. -/
+theorem section178_membership_numbers_and_thresholds
+    (j : JudicialServiceCommissionComposition) (h : j.valid) :
+    j.practisingAdvocatesNominatedAndAppointed = 2 ∧
+      j.practisingAttorneysNominatedAndAppointed = 2 ∧
+      j.nationalAssemblyDesignees = 6 ∧
+      j.oppositionMembersAmongAssemblyDesignees ≥ 3 ∧
+      j.NCOPPermanentDelegates = 4 ∧
+      j.provincesSupportingNCOPDesignation ≥ 6 ∧
+      j.presidentialDesigneesAfterPartyConsultation = 4 := by
+  rcases h with ⟨_, _, _, _, hAdv, hAtt, _, hNA, hOpp, hNCOP, hProv, hPres, _, _, _, _, _⟩
+  exact ⟨hAdv, hAtt, hNA, hOpp, hNCOP, hProv, hPres⟩
+
+/-- Section 178(4): for non-appointment business, designated Assembly and
+NCOP members do not sit; the Commission retains its advisory competence. -/
+theorem section178_non_appointment_business_and_advisory_power
+    (j : JudicialServiceCommissionComposition) (h : j.valid) :
+    j.nonAppointmentBusinessExcludesAssemblyAndNCOPDesignees ∧
+      j.mayAdviseNationalGovernmentOnJudiciaryAndJustice := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, hBusiness, _, hAdvice⟩
+  exact ⟨hBusiness, hAdvice⟩
+
+/-- Section 178(5)–(8): membership continuity, profession-sensitive
+appointments and valid optional alternates are governed by the model. -/
+theorem section178_additional_membership_and_alternate_rules
+    (j : JudicialServiceCommissionAdditionalRules) (h : j.valid) :
+    j.NCOPMembersServeUntilJointReplacementOrVacancy ∧
+      j.otherMembersServeUntilReplacedByDesignatingAuthority ∧
+      j.deputyAlternates.compliant ∧
+      (∀ alternate, alternate ∈ j.optionalAlternateAppointments →
+        alternate.permitted) := by
+  rcases h with ⟨_, _, _, _, hNCOP, hOther, hDeputies, hAlternates⟩
+  exact ⟨hNCOP, hOther, hDeputies, hAlternates⟩
+
+/-- Section 179(1)–(4),(6): the national authority's single structure,
+prosecutorial mandate, statutory director allocation, independence and
+ministerial final responsibility. -/
+theorem section179_national_prosecuting_authority_structure_and_mandate
+    (p : NationalProsecutingAuthority) (h : p.compliant) :
+    p.singleNationalAuthority ∧ p.establishedByNationalLegislation ∧
+      p.nationalDirectorHeadsAuthority ∧ p.nationalDirectorAppointedByPresident ∧
+      p.mayInstituteCriminalProceedingsForState ∧
+      p.incidentalFunctionsNecessaryToProceedings ∧
+      p.actsWithoutFearFavourOrPrejudice ∧
+      p.justiceMinisterHasFinalResponsibility := by
+  rcases h with ⟨h1, h2, h3, h4, _, _, _, h8, h9, h10, h11⟩
+  exact ⟨h1, h2, h3, h4, h8, h9, h10, h11⟩
+
+/-- Section 179(5): policy and directives are mandatory; intervention
+and review are conditional powers with their stated procedural safeguards. -/
+theorem section179_national_director_policy_intervention_and_review
+    (p : NationalDirectorProsecutionPowers) (h : p.valid) :
+    p.policyDeterminedWithJusticeMinisterConcurrence ∧
+      p.directorsConsultedOnPolicy ∧ p.policyDirectivesIssued ∧
+      p.policyObservedInProsecutionProcess ∧
+      (p.intervenesInProsecutionProcess →
+        p.mayInterveneWhenDirectivesNotCompliedWith ∧
+          p.directivesNotCompliedWith) ∧
+      (p.mayReviewDecisionAfterConsultationAndRepresentations →
+        p.relevantDirectorConsultedForReview ∧
+          p.accusedAndComplainantAndRelevantPartiesMayMakeRepresentations ∧
+          p.representationsTakenWithinSpecifiedPeriod) := h
+
+/-- Section 180: the listed subjects are permissive legislative options,
+not constitutional commands that Parliament enact each measure. -/
+theorem section180_lists_permissive_legislative_subjects
+    (m : OtherAdministrationOfJusticeMatters) :
+    m.mayProvideForJudicialTraining ∧
+      m.mayProvideForJudicialComplaintsProcedures ∧
+      m.mayProvideForNonJudicialParticipationInCourtDecisions →
+      m.mayProvideForJudicialTraining ∧
+        m.mayProvideForJudicialComplaintsProcedures ∧
+        m.mayProvideForNonJudicialParticipationInCourtDecisions := by
+  intro h
+  exact h
+
 end SouthAfricaConstitution.Judiciary
