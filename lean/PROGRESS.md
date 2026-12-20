@@ -1559,3 +1559,11 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - The model preserves the distinction between a deadline, a restriction on enforceability and an interim allocation/continuity rule. It does not collapse them into a generic “legislation enacted” condition.
 - Updated the Schedule 6 audit row from PARTIAL to MODELLED. Historical dates, the open-textured reasonable-period assessment, particular provincial procedures, municipal authorisations and later legislation remain external evidence/reconciliation tasks. This is not a current-law audit.
 - CI investigation: the Lean build itself completed successfully on the preceding run. The job failed in `check-ontology.py` because MAP-032 asserted six ontology concepts not literally referenced in `Schedules.lean`. The mapping is narrowed to the six concepts actually referenced; no ontology concept was added merely to satisfy a brittle register claim.
+
+
+## Schedule 6 item 22 — national unity and reconciliation (20 December 2026)
+
+- Expanded the amnesty transition predicate to preserve every express qualifier: notwithstanding the other provisions of the new Constitution, despite repeal of the previous Constitution, deemed inclusion of the previous-Constitution amnesty provisions, the specific Promotion of National Unity and Reconciliation Act 34 of 1995 purpose as amended, and the express inclusion of that Act's validity.
+- Preserved the amendment provenance of subitem (2), added by the Constitution First Amendment Act of 1997, and modelled its substitution of 11 May 1994 for 6 December 1993 independently.
+- Added theorem anchors for the continuity/statutory-purpose limb and the date substitution; promoted the clause audit from PARTIAL to MODELLED.
+- The model does not purport to formalise the substantive content or resolve the validity/application of individual amnesty decisions. Statutory and case-law review, subsequent legal effects and temporal reconciliation remain separate tasks; no current-law certification is made.
