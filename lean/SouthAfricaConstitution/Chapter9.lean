@@ -199,22 +199,26 @@ structure AuditorGeneralFunctions where
   mayAuditPubliclyFundedOrPublicPurposeEntities : Prop
   reportsToInterestedLegislatures : Prop
   reportsMadePublic : Prop
+  additionalNationalLegislationPowersProvided : Prop
 
 def AuditorGeneralFunctions.compliant
     (a : AuditorGeneralFunctions) : Prop :=
   a.auditsNationalAndProvincialDepartments ∧ a.auditsMunicipalities ∧
   a.auditsOtherStatutorilyRequiredEntities ∧
-  a.reportsToInterestedLegislatures ∧ a.reportsMadePublic
+  a.reportsToInterestedLegislatures ∧ a.reportsMadePublic ∧
+  a.additionalNationalLegislationPowersProvided
 
 structure ElectoralCommissionFunctions where
   managesNationalProvincialAndMunicipalElections : Prop
   ensuresFreeAndFairElections : Prop
   declaresResultsWithinStatutoryPeriod : Prop
+  additionalNationalLegislationPowersProvided : Prop
 
 def ElectoralCommissionFunctions.compliant
     (e : ElectoralCommissionFunctions) : Prop :=
   e.managesNationalProvincialAndMunicipalElections ∧
-  e.ensuresFreeAndFairElections ∧ e.declaresResultsWithinStatutoryPeriod
+  e.ensuresFreeAndFairElections ∧ e.declaresResultsWithinStatutoryPeriod ∧
+  e.additionalNationalLegislationPowersProvided
 
 
 structure CulturalReligiousLinguisticCommissionFunctions where
@@ -453,5 +457,134 @@ theorem section187_additional_statutory_powers
     (g : GenderEqualityCommissionFunctions) (h : g.compliant) :
     g.additionalNationalLegislationPowersProvided := by
   exact h.2.2.2
+
+
+/-! ## Clause-level proof anchors: Sections 188–194 -/
+
+/-- Section 188(1): the mandatory audit remit covers all three textual classes. -/
+theorem section188_mandatory_audit_scope
+    (a : AuditorGeneralFunctions) (h : a.compliant) :
+    a.auditsNationalAndProvincialDepartments ∧
+    a.auditsMunicipalities ∧ a.auditsOtherStatutorilyRequiredEntities := by
+  exact ⟨h.1, h.2.1, h.2.2.1⟩
+
+/-- Section 188(2): the two alternative public-funding/public-purpose gateways
+remain alternatives, and the audit is discretionary. -/
+theorem section188_discretionary_audit_scope
+    (a : AuditorGeneralDiscretionaryAudit) (h : a.withinPower) :
+    (a.institutionFundedByNationalOrProvincialRevenueFundOrMunicipality ∨
+      a.institutionAuthorisedByLawToReceivePublicPurposeMoney) ∧
+    a.auditAndReportOnAccountsAndFinancialManagement := h
+
+/-- Section 188(3): reports are directed to legislatures with a direct interest,
+other nationally prescribed authorities, and the public. -/
+theorem section188_public_reporting
+    (r : AuditorGeneralReporting) (h : r.valid) :
+    r.submittedToLegislatureWithDirectInterest ∧
+    r.submittedToOtherAuthorityPrescribedByNationalLaw ∧ r.reportMadePublic := h
+
+/-- Section 188(4): additional powers and functions are supplied by national
+legislation; this is not an invented catalogue of those powers. -/
+theorem section188_additional_statutory_powers
+    (a : AuditorGeneralFunctions) (h : a.compliant) :
+    a.additionalNationalLegislationPowersProvided := h.2.2.2.2.2
+
+/-- Section 189: the Auditor-General's term is bounded inclusively by five
+and ten years and is non-renewable. -/
+theorem section189_term_bounds_and_nonrenewal
+    (t : AuditorGeneralTenure) (h : t.valid) :
+    5 ≤ t.yearsInOffice ∧ t.yearsInOffice ≤ 10 ∧ t.nonRenewable := h
+
+/-- Section 190(1): election management, fairness and the result-declaration
+deadline are distinct mandatory elements. -/
+theorem section190_election_management_and_fairness
+    (e : ElectoralCommissionFunctions) (h : e.compliant) :
+    e.managesNationalProvincialAndMunicipalElections ∧
+    e.ensuresFreeAndFairElections ∧ e.declaresResultsWithinStatutoryPeriod := by
+  exact ⟨h.1, h.2.1, h.2.2.1⟩
+
+/-- Section 190(1): the statutory period must be as short as reasonably
+possible, in addition to being prescribed and observed. -/
+theorem section190_result_deadline
+    (e : ElectoralCommissionResultDeadline) (h : e.valid) :
+    e.periodPrescribedByNationalLegislation ∧
+    e.periodAsShortAsReasonablyPossible ∧
+    e.declaresResultsWithinPrescribedPeriod := h
+
+/-- Section 190(2): additional powers and functions are supplied by national
+legislation. -/
+theorem section190_additional_statutory_powers
+    (e : ElectoralCommissionFunctions) (h : e.compliant) :
+    e.additionalNationalLegislationPowersProvided := h.2.2.2
+
+/-- Section 191: at least three members are required; number and terms are
+prescribed by national legislation. -/
+theorem section191_minimum_composition_and_statutory_terms
+    (e : ElectoralCommissionComposition) (h : e.valid) :
+    e.members ≥ 3 ∧ e.numberPrescribedByNationalLegislation ∧
+    e.termsPrescribedByNationalLegislation := h
+
+/-- Section 193(1): baseline citizenship, fitness and statutory qualifications
+are cumulative requirements for the covered offices. -/
+theorem section193_baseline_qualifications
+    (q : Chapter9AppointmentQualifications) (h : q.valid) :
+    q.southAfricanCitizen ∧ q.fitAndProperForOffice ∧
+    q.meetsOtherStatutoryRequirements := h
+
+/-- Section 193(2): broad racial and gender composition are considerations,
+not mechanically imposed quotas. -/
+theorem section193_commission_representation_consideration
+    (a : CommissionAppointmentRepresentation) (h : a.valid) :
+    a.commissionMemberAppointment →
+      a.broadRaceCompositionConsidered ∧ a.broadGenderCompositionConsidered := h
+
+/-- Section 193(3): the Auditor-General's specialised knowledge or experience
+must receive due regard in the appointment. -/
+theorem section193_ag_specialist_due_regard
+    (a : AuditorGeneralAppointmentQualifications) (h : a.valid) :
+    a.southAfricanCitizen ∧ a.fitAndProper ∧
+    a.dueRegardToSpecialisedKnowledgeOrExperienceInAuditingStateFinanceAndPublicAdministration := h
+
+/-- Section 193(5): the applicable Assembly threshold is category-specific. -/
+theorem section193_appointment_thresholds
+    (a : NationalAssemblyAppointmentRecommendation) (h : a.valid) :
+    a.thresholdMet := h.1
+
+/-- Section 193(5): for the two appointment categories governed by this route,
+the recommendation is committee-nominated and the President appoints on it. -/
+theorem section193_proportional_nomination_and_presidential_appointment
+    (a : NationalAssemblyAppointmentRecommendation) (h : a.valid)
+    (category : a.category = .publicProtectorOrAuditorGeneral ∨
+      a.category = .humanRightsGenderOrElectoralCommissionMember) :
+    a.nominatedByProportionallyComposedCommittee ∧
+    a.presidentAppointsOnAssemblyRecommendation := h.2 category
+
+/-- Section 194(1): removal requires a specified ground, a committee finding
+on that ground, and an Assembly resolution calling for removal. -/
+theorem section194_removal_grounds_and_finding
+    (r : Chapter9Removal) (h : r.valid) :
+    r.committeeFinding ∧ r.committeeFindingOnSpecifiedGround ∧
+    r.committeeFindingGround = r.ground ∧
+    r.assemblyResolutionCallingForRemoval := by
+  exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1⟩
+
+/-- Section 194(2): the Assembly vote threshold differs between the Public
+Protector/Auditor-General and a Commission member. -/
+theorem section194_removal_vote_thresholds
+    (r : Chapter9Removal) (h : r.valid) :
+    (r.officeIsPublicProtectorOrAuditorGeneral →
+      r.votesFor * 3 ≥ r.totalAssemblyMembers * 2) ∧
+    (¬ r.officeIsPublicProtectorOrAuditorGeneral →
+      r.votesFor * 2 > r.totalAssemblyMembers) := by
+  exact ⟨h.2.2.2.2.1, h.2.2.2.2.2⟩
+
+/-- Section 194(3): suspension is permissive after proceedings commence;
+removal by the President is mandatory upon the Assembly resolution. -/
+theorem section194_presidential_suspension_and_removal
+    (r : Chapter9Removal) (h : r.valid) :
+    r.presidentRemovesAfterResolution ∧
+    (r.presidentSuspendsDuringProceedings → r.removalProceedingsStarted) := by
+  exact ⟨h.2.2.2.2.2.2, h.2.2.2.2.2.2.2⟩
+
 
 end SouthAfricaConstitution.Chapter9
