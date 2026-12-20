@@ -1,3 +1,10 @@
+## Validation — Chapter 11 Sections 198–210 (20 December 2026)
+
+- The corrected Section 201/203 notification requirements compiled successfully in the full 37-target Lean build.
+- Chapter 11 clause-audit checks and repository guards passed; the Chapter 11 audit/remediation declaration mappings have exact parity across all 72 rows.
+- Website deployment passed: Lean run [50562852703](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50562852703); deployment [50562853289](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50562853289).
+- Chapter 11's formalisation increment is closed. Current-law, factual application and independent legal review remain separate open gates.
+
 ## Latest increment — Chapter 12, Sections 211–212 formalisation (20 December 2026)
 
 - Extended the Section 211(2) traditional-authority model to retain the express reference to amendments and repeal of applicable legislation or customs.
