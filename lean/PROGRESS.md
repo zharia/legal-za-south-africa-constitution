@@ -1,3 +1,10 @@
+## Schedule 6 item 1 — definitions and contextual qualifier (20 December 2026)
+
+- Refined Schedule6Definitions to include the global "unless inconsistent with context" qualification, the Republic-territory element of "homeland", its pre-previous-Constitution legislative status, and the four defined terms.
+- Added a direct theorem anchor proving all definition components are present in a valid model.
+- Upgraded item 1 from PARTIAL to MODELLED at the source-bounded clause level. Context-specific interpretation in individual historical instruments and current legal effect remain outside this model.
+- Together with the strengthened item 7 table, Schedule 6 now has five MODELLED and twenty-three PARTIAL items; Annexures A–D remain targeted PARTIAL models.
+
 ## Schedule 6 item 7 — initial NCOP delegation table verification (20 December 2026)
 
 - Expanded the item 7 audit mapping to include the explicit nine-province numeric table, its validity predicate and all existing kernel-checked theorems.
