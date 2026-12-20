@@ -498,7 +498,8 @@ def MunicipalCouncilMembership.eligible
   ¬ m.disqualifiedFromNationalAssemblyVoting ∧
   ¬ m.disqualifiedUnderSection47_1_c_d_or_e ∧
   (¬ (m.memberOfNationalAssembly ∨ m.ncopDelegate ∨
-      m.provincialLegislatureMember) ∨ m.localGovernmentNCOPRepresentative) ∧
+      m.provincialLegislatureMember) ∨
+    (m.ncopDelegate ∧ m.localGovernmentNCOPRepresentative)) ∧
   (¬ m.memberOfAnotherMunicipalCouncil ∨
     m.representsCouncilInDifferentCategoryMunicipality)
 
@@ -515,7 +516,7 @@ def MunicipalCouncilMembership.mayStandAsCandidate
         m.disqualifiedByNationalLawForOtherSphereEmployment) ∨
       ((m.memberOfNationalAssembly ∨ m.ncopDelegate ∨
           m.provincialLegislatureMember) ∧
-        ¬ m.localGovernmentNCOPRepresentative) ∨
+        ¬ (m.ncopDelegate ∧ m.localGovernmentNCOPRepresentative)) ∨
       (m.memberOfAnotherMunicipalCouncil ∧
         ¬ m.representsCouncilInDifferentCategoryMunicipality)))
 
@@ -987,7 +988,7 @@ theorem section158_legislative_membership_requires_exception
     (m : MunicipalCouncilMembership) (h : m.eligible) :
     ¬ (m.memberOfNationalAssembly ∨ m.ncopDelegate ∨
         m.provincialLegislatureMember) ∨
-      m.localGovernmentNCOPRepresentative :=
+      (m.ncopDelegate ∧ m.localGovernmentNCOPRepresentative) :=
   h.2.2.2.2.2.1
 
 /-- Section 158(1)(e): membership of another Municipal Council is
