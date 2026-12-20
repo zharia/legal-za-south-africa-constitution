@@ -1003,7 +1003,7 @@ def NCOPResidualDelegateAllocation.valid
       (a.competingSurplusTied ∧
         (a.partyHasMoreVotesThanOtherTiedParties ∨
           (a.tiedPartiesHaveSameVotes ∧
-            a.provincialLegislatureAllocatesConsistentlyWithDemocracy))))))
+            a.provincialLegislatureAllocatesConsistentlyWithDemocracy)))))
 
 
 
