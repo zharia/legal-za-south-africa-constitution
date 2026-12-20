@@ -1402,6 +1402,121 @@ def schedule7ActIdentifiers : List (Nat × Nat) :=
 theorem schedule7_act_identifier_count :
     schedule7ActIdentifiers.length = 11 := by rfl
 
+/-- Section 242: a Schedule 7 repeal is subject to the commencement rules
+in section 243 and the transitional qualifications in Schedule 6. -/
+structure Schedule7RepealAssessment where
+  lawListedInSchedule7 : Prop
+  relevantConstitutionalProvisionHasCommenced : Prop
+  schedule6PreservesRelevantProvisionOrEffect : Prop
+  repealHasTakenEffect : Prop
+
+def Schedule7RepealAssessment.valid
+    (r : Schedule7RepealAssessment) : Prop :=
+  r.repealHasTakenEffect →
+    r.lawListedInSchedule7 ∧
+    r.relevantConstitutionalProvisionHasCommenced ∧
+    ¬ r.schedule6PreservesRelevantProvisionOrEffect
+
+theorem schedule7_repeal_is_subject_to_commencement_and_schedule6
+    (r : Schedule7RepealAssessment) (h : r.valid)
+    (hRepealed : r.repealHasTakenEffect) :
+    r.lawListedInSchedule7 ∧
+    r.relevantConstitutionalProvisionHasCommenced ∧
+    ¬ r.schedule6PreservesRelevantProvisionOrEffect :=
+  h hRepealed
+
+/-- Section 243(4): a corresponding 1993 Constitution provision identified
+in a different-commencement proclamation is repealed on that same date. -/
+structure Section243DifferentDateRepeal where
+  differentCommencementDateSet : Prop
+  corresponding1993ProvisionMentionedInProclamation : Prop
+  correspondingProvisionRepealedOnSameDate : Prop
+
+def Section243DifferentDateRepeal.valid
+    (r : Section243DifferentDateRepeal) : Prop :=
+  r.differentCommencementDateSet →
+    r.corresponding1993ProvisionMentionedInProclamation →
+      r.correspondingProvisionRepealedOnSameDate
+
+theorem section243_4_repeals_corresponding_1993_provision_on_same_date
+    (r : Section243DifferentDateRepeal) (h : r.valid)
+    (hDifferentDate : r.differentCommencementDateSet)
+    (hMentioned : r.corresponding1993ProvisionMentionedInProclamation) :
+    r.correspondingProvisionRepealedOnSameDate :=
+  h hDifferentDate hMentioned
+
+/-- The ten provisions whose commencement section 243(5) fixed at
+1 January 1998. This is a delayed-commencement list, not a repeal list. -/
+inductive Section243DelayedProvision where
+  | section213
+  | section214
+  | section215
+  | section216
+  | section218
+  | section226
+  | section227
+  | section228
+  | section229
+  | section230
+  deriving DecidableEq, Repr
+
+def section243DelayedProvisions : List Section243DelayedProvision :=
+  [ .section213, .section214, .section215, .section216, .section218
+  , .section226, .section227, .section228, .section229, .section230 ]
+
+theorem section243_delayed_provisions_count :
+    section243DelayedProvisions.length = 10 := by rfl
+
+/-- Section 243(5): before 1 January 1998, corresponding and incidental
+provisions of the 1993 Constitution remained in force. -/
+structure Section243DelayedCommencement where
+  provision : Section243DelayedProvision
+  dateIsBeforeFirstJanuary1998 : Prop
+  corresponding1993ProvisionRemainsInForce : Prop
+
+def Section243DelayedCommencement.valid
+    (d : Section243DelayedCommencement) : Prop :=
+  d.dateIsBeforeFirstJanuary1998 →
+    d.corresponding1993ProvisionRemainsInForce
+
+theorem section243_5_preserves_corresponding_old_provisions_before_1_january_1998
+    (d : Section243DelayedCommencement) (h : d.valid)
+    (hBefore : d.dateIsBeforeFirstJanuary1998) :
+    d.corresponding1993ProvisionRemainsInForce :=
+  h hBefore
+
+/-- Interpretation Act 33 of 1957, section 12(2), supplies general repeal
+savings unless a contrary intention appears. Its application to a
+particular Schedule 7 repeal remains an explicit legal premise. -/
+structure GeneralRepealSavings where
+  interpretationActSection12Applies : Prop
+  noContraryIntentionAppears : Prop
+  previousOperationAndThingsDoneUnaffected : Prop
+  accruedRightsPrivilegesObligationsAndLiabilitiesUnaffected : Prop
+  penaltiesForfeituresAndPunishmentsUnaffected : Prop
+  investigationsProceedingsAndRemediesMayContinue : Prop
+  noRevivalOfAnythingNotInForceAtRepeal : Prop
+
+def GeneralRepealSavings.valid
+    (s : GeneralRepealSavings) : Prop :=
+  (s.interpretationActSection12Applies ∧ s.noContraryIntentionAppears) →
+    s.previousOperationAndThingsDoneUnaffected ∧
+    s.accruedRightsPrivilegesObligationsAndLiabilitiesUnaffected ∧
+    s.penaltiesForfeituresAndPunishmentsUnaffected ∧
+    s.investigationsProceedingsAndRemediesMayContinue ∧
+    s.noRevivalOfAnythingNotInForceAtRepeal
+
+theorem interpretation_act_section12_repeal_savings_are_conditional
+    (s : GeneralRepealSavings) (h : s.valid)
+    (hApplies : s.interpretationActSection12Applies)
+    (hNoContraryIntention : s.noContraryIntentionAppears) :
+    s.previousOperationAndThingsDoneUnaffected ∧
+    s.accruedRightsPrivilegesObligationsAndLiabilitiesUnaffected ∧
+    s.penaltiesForfeituresAndPunishmentsUnaffected ∧
+    s.investigationsProceedingsAndRemediesMayContinue ∧
+    s.noRevivalOfAnythingNotInForceAtRepeal :=
+  h ⟨hApplies, hNoContraryIntention⟩
+
 
 /-! ### Schedule 6: selected operative transitional rules -/
 
