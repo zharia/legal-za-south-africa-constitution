@@ -3296,6 +3296,112 @@ def Schedule6AnnexureC.valid (c : Schedule6AnnexureC) : Prop :=
   c.membersMustImplementCouncilPolicy ∧
   c.temporaryReadingExpiresAtNewPremierOrProvincialConstitution
 
+/-- Annexure C, section 132(1)–(4): provincial Executive Council composition,
+participation threshold, proportional portfolio allocation and the Premier's
+consultation-bound appointment, variation, termination and vacancy powers. -/
+structure Schedule6AnnexureCExecutiveCouncilGovernance where
+  councilHasPremierAndAtMostTenMembers : Prop
+  participatingPartyMustHoldAtLeastTenPercentAndOptIn : Prop
+  participatingPartiesReceivePortfoliosProportionally : Prop
+  section91_9QuotaFormulaAppliesWithProvincialSubstitutions : Prop
+  premierConsultsParticipatingPartyLeaders : Prop
+  premierDeterminesSpecificPortfoliosByPartyAllocation : Prop
+  appointeeIsProvincialLegislatorAndMemberOfAllocatedParty : Prop
+  portfolioVariationRemainsSubjectToAllocationFormula : Prop
+  terminationOnRequestOfAppointeesPartyLeader : Prop
+  terminationForConstitutionOrGoodGovernmentNecessity : Prop
+  vacancyFilledSubjectToPartyAppointmentRequirement : Prop
+
+def Schedule6AnnexureCExecutiveCouncilGovernance.valid
+    (g : Schedule6AnnexureCExecutiveCouncilGovernance) : Prop :=
+  g.councilHasPremierAndAtMostTenMembers ∧
+  g.participatingPartyMustHoldAtLeastTenPercentAndOptIn ∧
+  g.participatingPartiesReceivePortfoliosProportionally ∧
+  g.section91_9QuotaFormulaAppliesWithProvincialSubstitutions ∧
+  g.premierConsultsParticipatingPartyLeaders ∧
+  g.premierDeterminesSpecificPortfoliosByPartyAllocation ∧
+  g.appointeeIsProvincialLegislatorAndMemberOfAllocatedParty ∧
+  g.portfolioVariationRemainsSubjectToAllocationFormula ∧
+  g.terminationOnRequestOfAppointeesPartyLeader ∧
+  g.terminationForConstitutionOrGoodGovernmentNecessity ∧
+  g.vacancyFilledSubjectToPartyAppointmentRequirement
+
+/-- Annexure C, section 132(5)–(8): consensus is the governing aim, but the
+text assigns decision precedence according to the power exercised and the
+party membership of the affected person. The Premier presides; consensus
+does not displace the need for effective government. -/
+structure Schedule6AnnexureCConsensusAndCouncilOperation where
+  consensusSoughtAtAllTimes : Prop
+  premierPrevailsOnPortfolioDeterminationVariationAndGoodGovernmentTermination : Prop
+  affectedPartyLeaderPrevailsOnAppointmentPartyRequestedTerminationAndVacancyForNonPremierPartyMember : Prop
+  premierPrevailsOnAppointmentOrVacancyForPremierPartyMember : Prop
+  variationRequiresAffectedMembersToVacatePortfolios : Prop
+  affectedMembersMayBeReappointedToOtherPortfoliosOfTheirParty : Prop
+  premierPresidesAtExecutiveCouncilMeetings : Prop
+  consensusSpiritBalancedWithEffectiveGovernment : Prop
+
+def Schedule6AnnexureCConsensusAndCouncilOperation.valid
+    (g : Schedule6AnnexureCConsensusAndCouncilOperation) : Prop :=
+  g.consensusSoughtAtAllTimes ∧
+  g.premierPrevailsOnPortfolioDeterminationVariationAndGoodGovernmentTermination ∧
+  g.affectedPartyLeaderPrevailsOnAppointmentPartyRequestedTerminationAndVacancyForNonPremierPartyMember ∧
+  g.premierPrevailsOnAppointmentOrVacancyForPremierPartyMember ∧
+  g.variationRequiresAffectedMembersToVacatePortfolios ∧
+  g.affectedMembersMayBeReappointedToOtherPortfoliosOfTheirParty ∧
+  g.premierPresidesAtExecutiveCouncilMeetings ∧
+  g.consensusSpiritBalancedWithEffectiveGovernment
+
+/-- Annexure C, section 136(3)–(6): individual accountability runs to both
+the Premier and provincial legislature; collective accountability concerns
+provincial-government functions and policy. Portfolio administration follows
+Executive Council policy, with a direction and consultation-based removal
+route for non-compliance. -/
+structure Schedule6AnnexureCAccountability where
+  individualAccountabilityToPremierAndProvincialLegislature : Prop
+  collectiveAccountabilityForGovernmentFunctionsAndPolicies : Prop
+  portfolioAdministeredAccordingToExecutiveCouncilPolicy : Prop
+  premierMayRequirePolicyConformity : Prop
+  removalAfterFailureToComplyIsPermitted : Prop
+  consultationWithMemberBeforeRemoval : Prop
+  additionalConsultationWithPartyLeaderWhereRequired : Prop
+
+def Schedule6AnnexureCAccountability.valid
+    (a : Schedule6AnnexureCAccountability) : Prop :=
+  a.individualAccountabilityToPremierAndProvincialLegislature ∧
+  a.collectiveAccountabilityForGovernmentFunctionsAndPolicies ∧
+  a.portfolioAdministeredAccordingToExecutiveCouncilPolicy ∧
+  a.premierMayRequirePolicyConformity ∧
+  a.removalAfterFailureToComplyIsPermitted ∧
+  a.consultationWithMemberBeforeRemoval ∧
+  a.additionalConsultationWithPartyLeaderWhereRequired
+
+theorem schedule6_annexure_c_executive_council_governance_is_source_bounded
+    (g : Schedule6AnnexureCExecutiveCouncilGovernance)
+    (h : g.valid) :
+    g.councilHasPremierAndAtMostTenMembers ∧
+    g.participatingPartyMustHoldAtLeastTenPercentAndOptIn ∧
+    g.participatingPartiesReceivePortfoliosProportionally ∧
+    g.section91_9QuotaFormulaAppliesWithProvincialSubstitutions ∧
+    g.premierConsultsParticipatingPartyLeaders ∧
+    g.premierDeterminesSpecificPortfoliosByPartyAllocation ∧
+    g.appointeeIsProvincialLegislatorAndMemberOfAllocatedParty ∧
+    g.portfolioVariationRemainsSubjectToAllocationFormula ∧
+    g.terminationOnRequestOfAppointeesPartyLeader ∧
+    g.terminationForConstitutionOrGoodGovernmentNecessity ∧
+    g.vacancyFilledSubjectToPartyAppointmentRequirement := h
+
+theorem schedule6_annexure_c_accountability_is_source_bounded
+    (a : Schedule6AnnexureCAccountability)
+    (h : a.valid) :
+    a.individualAccountabilityToPremierAndProvincialLegislature ∧
+    a.collectiveAccountabilityForGovernmentFunctionsAndPolicies ∧
+    a.portfolioAdministeredAccordingToExecutiveCouncilPolicy ∧
+    a.premierMayRequirePolicyConformity ∧
+    a.removalAfterFailureToComplyIsPermitted ∧
+    a.consultationWithMemberBeforeRemoval ∧
+    a.additionalConsultationWithPartyLeaderWhereRequired := h
+
+
 inductive PreviousConstitutionSectionAmendedByAnnexureD where
   | section218
   | section219

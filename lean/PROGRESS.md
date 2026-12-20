@@ -1685,3 +1685,13 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Added theorem anchors for the consultation scope, 80-seat designation threshold and Cabinet composition limits. Existing quota/surplus arithmetic remains separately modelled.
 - Updated the Annexure B audit row and retained PARTIAL / HISTORICAL_TRANSITIONAL_SOURCE. No claim is made about historical political events or current executive-government law.
 - Fresh full Lean and deployment workflows are the acceptance gate for this commit.
+
+
+## Schedule 6 Annexure C — provincial GNU formalisation and CI queue repair (20 December 2026)
+
+- Inspected failed Lean run [50572582145](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50572582145). The Lean build itself completed all 37 targets; the workflow failed at the clause-remediation queue validator because the Section 151(1) queue declaration trace had drifted from the canonical Chapter 7 audit. Reconciled that queue field to the audit's current clause-specific declarations; no legal semantics or work status were changed.
+- Extended Annexure C beyond the earlier summary predicates. Added separate source-bounded structures for section 132(1)–(4) Executive Council composition, the 10% opt-in threshold, section 91(9) quota application, party-qualified appointments, variation, termination and vacancies; section 132(5)–(8) consensus, decision precedence, portfolio consequences, presiding and effective-government balance; and section 136(3)–(6) individual/collective accountability, Council policy, Premier directions and consultation before removal.
+- Added theorem anchors for the detailed governance and accountability predicates. Reused the existing quota/surplus arithmetic rather than duplicating it.
+- Updated the Annexure C audit row. It remains PARTIAL / HISTORICAL_TRANSITIONAL_SOURCE: actual provincial appointments and events, the historical expiry trigger, and later legal survival/current effect are not established by this model.
+- Ontology impact reviewed: no new reusable ontology concept or relation is introduced; the work refines existing institution, party, portfolio, appointment, accountability and policy concepts.
+- The prior website deployment passed ([50572582672](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50572582672)); the fresh Lean run for this commit is the acceptance gate.

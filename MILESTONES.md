@@ -353,3 +353,7 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 
 - [x] **Schedule 6 Annexure B — national Government of National Unity:** decomposed the broad transitional model into item-level structures for consultation, Executive Deputy Presidents, Cabinet composition, portfolio governance/consensus, deputy ministers and accountability. Added theorem anchors and updated the Schedule 6 audit. Annexure B remains PARTIAL / HISTORICAL_TRANSITIONAL_SOURCE pending temporal reconciliation and factual historical evidence.
 - [x] **Schedule 6 Annexure A — Lean projection correction:** corrected the invalid right-associated conjunction projection reported by run 50572148507; fresh CI is required.
+
+
+- [x] **Schedule 6 Annexure C — provincial Government of National Unity:** decomposed section 132(1)–(8) and section 136(3)–(6) into dedicated governance, consensus/decision-precedence and accountability models with theorem anchors. Reused the shared section 91(9) quota/surplus model. Annexure C remains PARTIAL / HISTORICAL_TRANSITIONAL_SOURCE pending historical event evidence and temporal reconciliation.
+- [x] **Clause-remediation queue trace repair:** corrected the Section 151(1) declaration trace to match the canonical Chapter 7 audit after CI exposed drift; no clause status or substantive model was changed. Fresh CI remains the acceptance gate.
