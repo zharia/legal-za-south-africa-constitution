@@ -336,8 +336,9 @@ def LanguageBoardMandate.dischargeShown (m : LanguageBoardMandate) : Prop :=
   m.promotesAndEnsuresRespectForReligiousLanguages
 
 
-/-! ## Preamble and detailed section 1 founding clauses -/
+/-! ## Preamble — source-bounded declaration, adoption and closing invocation -/
 
+/-- The four acknowledgements made by the people in the Preamble. -/
 inductive PreambleAcknowledgement where
   | recognisesInjusticesOfPast
   | honoursThoseWhoSufferedForJusticeAndFreedom
@@ -353,6 +354,10 @@ def preambleAcknowledgements : List PreambleAcknowledgement :=
 theorem preamble_has_four_acknowledgements :
     preambleAcknowledgements.length = 4 := by rfl
 
+theorem preamble_acknowledgements_are_distinct :
+    preambleAcknowledgements.Nodup := by decide
+
+/-- The four purposes expressly connected to the adoption of the Constitution. -/
 inductive PreamblePurpose where
   | healPastDivisionsAndEstablishRightsBasedSociety
   | establishDemocraticOpenAndEquallyProtectedSociety
@@ -368,6 +373,98 @@ def preamblePurposes : List PreamblePurpose :=
 
 theorem preamble_has_four_constitutional_purposes :
     preamblePurposes.length = 4 := by rfl
+
+theorem preamble_purposes_are_distinct :
+    preamblePurposes.Nodup := by decide
+
+/--
+The closing seven-line invocation is retained as textual material. Its
+enumeration does not convert the invocation into an independently enforceable
+duty or a condition of constitutional validity.
+-/
+inductive PreambleClosingInvocation where
+  | mayGodProtectOurPeople
+  | nkosiSikelelAfrika
+  | morenaBolokaSetjhabaSaHeso
+  | godSeenSuidAfrika
+  | godBlessSouthAfrica
+  | mudzimuFhatutshedzaAfurika
+  | hosiKatekisaAfrika
+  deriving DecidableEq, Repr
+
+def preambleClosingInvocations : List PreambleClosingInvocation :=
+  [ .mayGodProtectOurPeople, .nkosiSikelelAfrika
+  , .morenaBolokaSetjhabaSaHeso, .godSeenSuidAfrika
+  , .godBlessSouthAfrica, .mudzimuFhatutshedzaAfurika
+  , .hosiKatekisaAfrika ]
+
+theorem preamble_has_seven_closing_invocations :
+    preambleClosingInvocations.length = 7 := by rfl
+
+theorem preamble_closing_invocations_are_distinct :
+    preambleClosingInvocations.Nodup := by decide
+
+/--
+The Preamble identifies the people of South Africa as its speaking subject and
+records four distinct acknowledgements. These are textual propositions, not
+factual findings about the present population.
+-/
+structure PreamblePeopleDeclaration where
+  peopleOfSouthAfricaAreSpeaker : Prop
+  recognisesInjusticesOfPast : Prop
+  honoursThoseWhoSufferedForJusticeAndFreedom : Prop
+  respectsThoseWhoWorkedToBuildAndDevelopTheCountry : Prop
+  believesCountryBelongsToAllWhoLiveInItUnitedInDiversity : Prop
+
+def PreamblePeopleDeclaration.complete (p : PreamblePeopleDeclaration) : Prop :=
+  p.peopleOfSouthAfricaAreSpeaker ∧
+  p.recognisesInjusticesOfPast ∧
+  p.honoursThoseWhoSufferedForJusticeAndFreedom ∧
+  p.respectsThoseWhoWorkedToBuildAndDevelopTheCountry ∧
+  p.believesCountryBelongsToAllWhoLiveInItUnitedInDiversity
+
+theorem preamble_declaration_requires_all_four_acknowledgements
+    (p : PreamblePeopleDeclaration)
+    (h : p.complete) :
+    p.recognisesInjusticesOfPast ∧
+    p.honoursThoseWhoSufferedForJusticeAndFreedom ∧
+    p.respectsThoseWhoWorkedToBuildAndDevelopTheCountry ∧
+    p.believesCountryBelongsToAllWhoLiveInItUnitedInDiversity :=
+  ⟨h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩
+
+/--
+The adoption recital binds the stated adopting actor, the freely elected
+representative route, adoption of this Constitution, its status as the
+Republic's supreme law, and the four purposes introduced by "so as to".
+-/
+structure PreambleAdoption where
+  adoptedByPeopleOfSouthAfrica : Prop
+  throughFreelyElectedRepresentatives : Prop
+  adoptsThisConstitution : Prop
+  adoptedAsSupremeLawOfRepublic : Prop
+  purposes : List PreamblePurpose
+
+def PreambleAdoption.complete (a : PreambleAdoption) : Prop :=
+  a.adoptedByPeopleOfSouthAfrica ∧
+  a.throughFreelyElectedRepresentatives ∧
+  a.adoptsThisConstitution ∧
+  a.adoptedAsSupremeLawOfRepublic ∧
+  a.purposes = preamblePurposes
+
+theorem preamble_adoption_requires_freely_elected_representatives
+    (a : PreambleAdoption)
+    (h : a.complete) :
+    a.throughFreelyElectedRepresentatives := h.2.1
+
+theorem preamble_adoption_identifies_constitution_as_supreme_law
+    (a : PreambleAdoption)
+    (h : a.complete) :
+    a.adoptedAsSupremeLawOfRepublic := h.2.2.2.1
+
+theorem preamble_adoption_preserves_all_four_purposes
+    (a : PreambleAdoption)
+    (h : a.complete) :
+    a.purposes = preamblePurposes := h.2.2.2.2
 
 inductive Section1FoundingElement where
   | humanDignity
