@@ -1,3 +1,12 @@
+## Schedule 6 items 9–13 — national and provincial institutional transitions (20 December 2026)
+
+- Added a direct proof for item 9's national executive continuity, Annexure B temporary reading/deadline and former-senator Minister route.
+- Refined item 10 to distinguish former provincial membership, the former-constitution membership count plus former senators, and existing rules subject to amendment/repeal.
+- Refined item 11 into the three distinct former Schedule 2 application routes and the section 106(4) suspension until the second election.
+- Added direct proofs for item 12's Premier/Executive Council continuity and Annexure C expiry trigger, and item 13's section 143 compliance requirement.
+- Upgraded items 9–13 to MODELLED at the source-bounded clause level. Actual historical office-holders, election/vacancy records, provincial-constitution enactment and temporal endpoints remain external.
+- Schedule 6 now has seventeen MODELLED and eleven PARTIAL items.
+
 ## Schedule 6 items 3 and 17–19 — contextual interpretation and transitional rules (20 December 2026)
 
 - Completed the item 3 reference-translation model: it now distinguishes legislation existing at commencement from remaining old-order legislation, preserves the territorial-area exclusion, item 9 and item 12 qualifications, and the national/provincial administration-dependent mappings.
