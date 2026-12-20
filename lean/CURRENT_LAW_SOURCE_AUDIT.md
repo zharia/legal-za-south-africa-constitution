@@ -123,3 +123,42 @@ Sources:
 - [Sabinet — South African Provincial Gazettes and Provincial Legislation collections](https://discover.sabinet.co.za/products/provinciallegislation)
 - [Western Cape Government — Provincial Government Gazette archive](https://www.westerncape.gov.za/department-premier/documents?folder=9784&media_category=9651)
 - [University of KwaZulu-Natal law library guide — provincial Gazette research routes](https://libguides.ukzn.ac.za/c.php?g=771123&p=5531321)
+
+
+## Section 161 provincial enactments — third source pass (20 December 2026)
+
+This pass materially changes the provincial inventory. In addition to North West and Western Cape, primary Gazette or judicially corroborated evidence now identifies **Gauteng, Free State and Northern Cape** enactments. The prior statement that seven provinces remained unlocated is superseded: only Eastern Cape, KwaZulu-Natal, Limpopo and Mpumalanga remain NOT_IDENTIFIED_IN_REVIEW.
+
+### Gauteng — Act 1 of 2002
+
+Gauteng Provincial Gazette Extraordinary, Vol. 8 No. 90, dated 8 April 2002, publishes the **Privileges and Immunities of Councillors Act, 2002 (Act 1 of 2002)** under Premier's Notice No. 7. The Gazette records assent on 28 March 2002. Section 2(1) provides freedom of speech in council and committee meetings. Section 2(2) provides immunity for statements, material submitted and revelations, and also for lawful acts done under council authority. The Act additionally excludes protection for unlawful acts (s 2(3)); provides an exoneration mechanism for a councillor whose dissent is recorded in specified ultra vires/illegal matters (s 2(4)); regulates arrest and service of court documents during sittings and creates an offence (ss 2(5)–(6)); and protects specified confidential information (s 2(7)). No separate delayed commencement clause appears in the published Act; the constitutional publication rule in section 123 is relevant. Current amendments, repeal and consolidation remain unverified.
+
+### Free State — Act 2 of 2002
+
+The official Free State Provincial Gazette No. 50, dated 2 August 2002, publishes the **Free State Privileges and Immunities of Municipal Councillors Act, 2002 (Act 2 of 2002)**. Section 2 provides speech and immunity protections but expressly qualifies them by a public-interest requirement. *Swartbooi and Others v Brink and Another (2)* [2003] ZACC 25, para 9 footnote 7, records that the Act was published and came into effect on 2 August 2002; the Court also records that it was not yet in force when the 2001 council resolutions before it were adopted. This resolves the historical timing question, but not the Act's present amendment/repeal status. The public-interest limitation is a material textual departure from the unqualified minimum wording in Municipal Structures Act s 28(1), and requires a focused compatibility analysis; no conclusion on validity is made here.
+
+### Northern Cape — Act 7 of 2000
+
+LegalB's Northern Cape original-legislation index lists **Act 7 of 2000**, titled *Northern Cape Determination of Types of Municipalities and Regulation of Privileges and Immunities of Council Members Act*. The 2016 Constitutional Court heads of argument in *Democratic Alliance v Speaker of the National Assembly* independently identifies this enactment among provincial municipal-councillor privilege laws. A UFS-hosted reproduction of Northern Cape Provincial Gazette Extraordinary No. 555, dated 22 September 2000, contains a definition referring to the same Act but uses a variant title (“…Regulation of Privileges and Immunities of Municipal Council Members Act”). That Gazette is not the Act's complete text. The precise official title, privilege provisions, publication/commencement instrument and current status therefore remain open. This is a positive enactment identification, not a completed source verification.
+
+### Revised province inventory
+
+- Positively identified: Free State, Gauteng, Northern Cape, North West and Western Cape.
+- Not identified in this review: Eastern Cape, KwaZulu-Natal, Limpopo and Mpumalanga. This remains a bounded search finding, not proof of non-enactment.
+- North West Act 3 of 2000 and its Act 4 of 2000 amendment/current status remain unresolved.
+- Western Cape Act 7 of 2011 commencement remains supported by available Act/version metadata; Gazette 6937 and the full amendment chain still require primary-source reconciliation.
+
+### Section 28(2) consequence
+
+For Free State, the Constitutional Court supplies a clear historical transition: the national s 28(2) fallback applied to the 2001 events because the Free State Act had not yet commenced, and the provincial Act came into effect on 2 August 2002. For Gauteng and Northern Cape, the enactments are now identified, but the exact commencement and current survival/repeal status still require verification. The same current-status qualification remains for North West and Western Cape. No province-by-province present-day conclusion about the operation of s 28(2) is made. The four unlocated provinces cannot be treated as provinces in which no Act has been enacted.
+
+Sources:
+- [Gauteng Provincial Gazette Extraordinary No. 90, 8 April 2002, Act 1 of 2002](https://archive.opengazettes.org.za/archive/ZA-GT/2002/provincial-gazette-ZA-GT-vol-8-no-90-dated-2002-04-08.pdf).
+- [Free State Provincial Gazette No. 50, 2 August 2002, Act 2 of 2002](https://www.fsonline.fs.gov.za/wp-content/uploads/2025/02/Free-State-Privileges-and-Immunities-of-Municipal-Councillors-Act-No-2-of-2002.pdf).
+- [Swartbooi [2003] ZACC 25](https://www3.saflii.org/za/cases/ZACC/2003/25.html).
+- [Northern Cape original legislation index](https://www.legalb.co.za/SAPROV/NC_Leg_Orig.htm).
+- [Democratic Alliance v Speaker — Constitutional Court heads of argument (2016)](https://www.saflii.org/za/cases/ZACC/2016/8hoa.pdf).
+- [Northern Cape Provincial Gazette Extraordinary No. 555, 22 September 2000 (UFS-hosted reproduction)](https://scholar.ufs.ac.za/server/api/core/bitstreams/787918b1-ec2c-4b33-83f4-4b5eb107595e/content).
+- [Municipal Structures Act, section 28](https://www.gov.za/sites/default/files/gcis_document/201409/a117-980.pdf#page=17).
+
+**Classification:** this is a significant improvement in enactment identification, not a legal-currency closure. Section 161 remains PARTIAL / HISTORICAL_SOURCE_ONLY pending primary-text, commencement, amendment/repeal and compatibility review.

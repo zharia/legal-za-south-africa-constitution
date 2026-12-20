@@ -496,3 +496,13 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - Confirmed that the exact Western Cape Gazette 6937 issue PDF, North West Act 3/2000 and Act 4/2000 commencement/amendment instruments, and the seven remaining provinces' complete Gazette histories are still outstanding.
 - Kept all seven unlocated provinces as NOT_IDENTIFIED_IN_REVIEW rather than treating search silence as proof of non-enactment. No province-specific section 28(2) fallback conclusion is made.
 - Section 161 remains PARTIAL / HISTORICAL_SOURCE_ONLY. This is a source-access and search-methodology refinement, not a legal-completion claim.
+
+
+## Section 161 — five provincial enactments identified (20 December 2026)
+
+- Identified Gauteng Privileges and Immunities of Councillors Act 1 of 2002 from Gauteng Provincial Gazette Extraordinary No. 90, 8 April 2002; recorded s 2's speech, immunity, unlawful-act, dissent, arrest/service and confidentiality provisions.
+- Identified Free State Privileges and Immunities of Municipal Councillors Act 2 of 2002 from official Provincial Gazette No. 50, 2 August 2002. Swartbooi [2003] ZACC 25, para 9 fn 7, confirms publication and commencement on that date. Recorded its public-interest qualification as a live compatibility issue, not a resolved invalidity finding.
+- Identified Northern Cape Act 7 of 2000 from the provincial original-legislation index and corroborating Constitutional Court litigation material. Exact official title, operative sections, primary Act text, commencement and current status remain open.
+- Together with North West Act 3 of 2000 and Western Cape Act 7 of 2011, five provinces now have positively identified enactments. Eastern Cape, KwaZulu-Natal, Limpopo and Mpumalanga remain NOT_IDENTIFIED_IN_REVIEW, not confirmed non-enactment.
+- Revised the provincial register and source audit to supersede the earlier seven-province search result. No current province-specific section 28(2) fallback conclusion is made.
+- Section 161 remains PARTIAL / HISTORICAL_SOURCE_ONLY pending primary text and current legal-currency verification.
