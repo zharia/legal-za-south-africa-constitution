@@ -2678,6 +2678,65 @@ def Schedule6AnnexureA.valid (a : Schedule6AnnexureA) : Prop :=
   a.items24And26Deleted ∧ a.commissionAndNewConstitutionDefinitionsUpdated ∧
   a.provincialLegislatureSeatsDeterminedUnderSection105
 
+/-- Annexure A items 1–3: a party contesting the National Assembly
+must submit a nationally compliant list. The list is an ordered sequence,
+so the party's chosen preference order is represented directly rather than
+as an unstructured collection. -/
+structure Schedule6AnnexureAPartyList where
+  partyRegisteredUnderNationalLegislation : Prop
+  partyContestsNationalAssemblyElection : Prop
+  listPreparedUnderNationalLegislation : Prop
+  assemblySeats : Nat
+  candidatesInPartyPreferenceOrder : List Nat
+  candidateCountWithinAssemblySeatLimit :
+    candidatesInPartyPreferenceOrder.length ≤ assemblySeats
+
+def Schedule6AnnexureAPartyList.valid
+    (p : Schedule6AnnexureAPartyList) : Prop :=
+  p.partyRegisteredUnderNationalLegislation ∧
+  p.partyContestsNationalAssemblyElection ∧
+  p.listPreparedUnderNationalLegislation ∧
+  p.candidateCountWithinAssemblySeatLimit
+
+theorem schedule6_annexure_a_party_list_respects_assembly_seat_limit
+    (p : Schedule6AnnexureAPartyList)
+    (h : p.valid) :
+    p.candidatesInPartyPreferenceOrder.length ≤ p.assemblySeats :=
+  h.2.2.2
+
+/-- Annexure A item 2 divides Assembly seats equally between regional and
+national-list allocation. Where a party has no national list, its regional
+list supplies the second half. Regional seat reservations must be grounded
+in scientifically based voter data and interested-party representations. -/
+structure Schedule6AnnexureASeatSplit where
+  assemblySeats : Nat
+  regionalListSeats : Nat
+  otherHalfSeats : Nat
+  nationalListSubmitted : Bool
+  otherHalfUsesNationalList : Bool
+  regionalReservationEvidence : Prop
+
+def Schedule6AnnexureASeatSplit.valid
+    (s : Schedule6AnnexureASeatSplit) : Prop :=
+  s.regionalListSeats = s.otherHalfSeats ∧
+  s.regionalListSeats + s.otherHalfSeats = s.assemblySeats ∧
+  s.otherHalfUsesNationalList = s.nationalListSubmitted ∧
+  s.regionalReservationEvidence
+
+theorem schedule6_annexure_a_seat_split_is_equal
+    (s : Schedule6AnnexureASeatSplit)
+    (h : s.valid) :
+    s.regionalListSeats = s.otherHalfSeats :=
+  h.1
+
+theorem schedule6_annexure_a_fallback_uses_regional_list
+    (s : Schedule6AnnexureASeatSplit)
+    (h : s.valid)
+    (hNoNationalList : s.nationalListSubmitted = false) :
+    s.otherHalfUsesNationalList = false := by
+  rw [h.2.1]
+  exact hNoNationalList
+
 /-- Annexure A items 5–6: the national quota and amended quota are
 calculated from national votes and seats using the prescribed denominators. -/
 def schedule6NationalVoteQuota (totalVotes assemblySeats : Nat) : Nat :=

@@ -335,3 +335,6 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 
 
 - [x] **Chapter 7 — Section 151 remediation parity:** synchronized declaration, unresolved-gap and legal-currency traces for all four Section 151 clauses against the canonical chapter audit after the full validator exposed successive row-level drift. The Section 151 clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY. Full Lean validation is still required; this is not a substantive legal-completion claim.
+
+
+- [x] **Schedule 6 Annexure A — items 1–3:** added explicit party-list and equal seat-split models, including preference ordering, candidate-count cap, national-list/regional-list fallback and regional reservation evidence; added theorem anchors and updated the audit register. Annexure A remains PARTIAL / HISTORICAL_TRANSITIONAL_SOURCE pending remaining item-level work and temporal legal review.

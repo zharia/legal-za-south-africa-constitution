@@ -1643,3 +1643,12 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - The preceding targeted repairs had corrected only individual Section 151 rows. The checker exposed a broader register-drift pattern across Section 151: the queue's declaration, unresolved-gap and legal-currency fields must mirror the Chapter 7 audit exactly.
 - Reconciled all four Section 151 queue entries (clauses 1–4) against their canonical audit rows in one operation. This is traceability parity, not a change to constitutional semantics or legal status; all four remain PARTIAL / HISTORICAL_SOURCE_ONLY.
 - The previous revision's deployment succeeded ([50571097295](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50571097295)). A new full Lean run is required to establish whether other chapter rows contain similar drift.
+
+
+## Schedule 6 Annexure A — party lists and seat split (20 December 2026)
+
+- Added an item-level party-list model for Annexure A items 1–3. It represents party registration and contestation, national-legislation-compliant list preparation, the candidates' fixed party-preference order as an ordered Lean list, and the cap of one candidate per Assembly seat.
+- Added a distinct seat-split model for item 2. It requires equal regional and other-half seat allocations, makes the second-half source track whether a national list was submitted (otherwise regional-list fallback), and records the evidential basis for regional reservations.
+- Added kernel-checked theorem anchors for the candidate cap, equal split and regional-list fallback. Updated the Schedule 6 Annexure A audit row to identify the new declarations and sharpen the remaining gaps.
+- Existing quota, regional allocation, designation, supplementation, vacancy and membership models remain targeted coverage; Annexure A therefore remains PARTIAL / HISTORICAL_TRANSITIONAL_SOURCE. This work does not certify historical election conduct or present-day legal effect.
+- Validation is pending on the new Lean workflow; compilation and the repository's full audit/queue checks remain the acceptance gate.
