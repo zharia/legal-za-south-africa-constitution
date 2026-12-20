@@ -1712,3 +1712,11 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - The full Lean workflow for Annexure D commit 9c36e25 completed all 37 Lean targets and every preceding source, chapter, ontology, schedule and coverage check, then failed because the Section 151(1) remediation queue's unresolved-gap field contained the audit summary rather than the canonical unresolved-gap text.
 - Corrected the queue's unresolved-gap field to the exact Chapter 7 audit value. The declaration trace, legal-currency status, constitutional model and PARTIAL classification are unchanged.
 - The Annexure D commit therefore remains unaccepted by full CI until a fresh workflow passes. The Annexure E source file is not present in the repository's English source corpus; no Annexure E model is inferred or fabricated.
+
+
+## Section 151 full-clause remediation trace reconciliation (20 December 2026)
+
+- Inspected the failed Lean run [50574077350](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50574077350). The Lean build completed all 37 targets and all preceding validators passed; the queue validator then identified a declaration-trace mismatch at section 151(2).
+- Compared all four Section 151 queue records against the canonical Chapter 7 clause audit. Corrected clauses 1–4, including declaration lists, unresolved-gap statements and legal-currency fields, to match their exact clause-level audit records. This supersedes the narrower earlier note that only clause 1 required correction.
+- This is a complete four-clause metadata reconciliation, not a change to Lean semantics or legal conclusions. All four remain PARTIAL / HISTORICAL_SOURCE_ONLY. The full Lean workflow is the acceptance gate.
+- Annexure E remains out of scope: no English source file exists for it in this repository. Continue with evidence-backed audit and formalisation of the actual source corpus rather than creating a speculative annexure.
