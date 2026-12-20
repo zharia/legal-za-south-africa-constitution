@@ -1355,16 +1355,70 @@ theorem section9_1_guarantees_three_distinct_limb_types
       (e.equalBeforeLaw ∧ e.equalProtectionOfLaw ∧ e.equalBenefitOfLaw) :=
   Iff.rfl
 
-/-- Section 9(2): equality includes full and equal enjoyment of all rights
-and freedoms; remedial measures are permitted for disadvantaged persons. -/
+/-- The beneficiary class named in section 9(2) may be an individual
+person or a category of persons. -/
+inductive EqualityAdvancementBeneficiary where
+  | person
+  | categoryOfPersons
+  deriving DecidableEq, Repr
+
+/-- Section 9(2)'s equality-content limb. Full and equal enjoyment is part
+of the conception of equality. The predicates describe the content of that
+conception; they do not assert that every person in fact enjoys every right
+or freedom, or erase right-specific scope and eligibility rules. -/
+structure Section9FullEqualEnjoyment (Person RightOrFreedom : Type) where
+  fullEnjoyment : Person → RightOrFreedom → Prop
+  equalEnjoyment : Person → RightOrFreedom → Prop
+  equalityIncludesEnjoyment : Person → RightOrFreedom → Prop
+  fullAndEqualEnjoymentFormsPartOfEquality :
+    ∀ person rightOrFreedom,
+      fullEnjoyment person rightOrFreedom →
+      equalEnjoyment person rightOrFreedom →
+      equalityIncludesEnjoyment person rightOrFreedom
+
+theorem section9_2_full_and_equal_enjoyment_is_part_of_equality
+    {Person RightOrFreedom : Type}
+    (e : Section9FullEqualEnjoyment Person RightOrFreedom)
+    (person : Person) (rightOrFreedom : RightOrFreedom)
+    (hFull : e.fullEnjoyment person rightOrFreedom)
+    (hEqual : e.equalEnjoyment person rightOrFreedom) :
+    e.equalityIncludesEnjoyment person rightOrFreedom :=
+  e.fullAndEqualEnjoymentFormsPartOfEquality person rightOrFreedom hFull hEqual
+
+/-- Section 9(2)'s remedial-measure limb. The measure must be legislative
+or another kind of measure, be designed to protect or advance a beneficiary
+who is a person or category of persons, and address disadvantage arising
+from unfair discrimination. The propositions are legal qualification inputs,
+not findings that a real measure meets them. -/
 structure EqualityAdvancementMeasure where
+  beneficiaryKind : EqualityAdvancementBeneficiary
+  legislativeOrOtherMeasure : Prop
   designedToProtectOrAdvanceDisadvantagedPersons : Prop
   disadvantageArisesFromUnfairDiscrimination : Prop
 
 def EqualityAdvancementMeasure.authorised
     (m : EqualityAdvancementMeasure) : Prop :=
+  m.legislativeOrOtherMeasure ∧
   m.designedToProtectOrAdvanceDisadvantagedPersons ∧
   m.disadvantageArisesFromUnfairDiscrimination
+
+/-- Section 9(2) says a qualifying measure may be taken. This is a
+permission, not a free-standing command to adopt every possible measure. -/
+def EqualityAdvancementMeasure.mayBeTaken
+    (m : EqualityAdvancementMeasure) : Prop :=
+  m.authorised
+
+theorem section9_2_qualifying_measure_may_be_taken
+    (m : EqualityAdvancementMeasure)
+    (hQualifies : m.authorised) :
+    m.mayBeTaken :=
+  hQualifies
+
+theorem section9_2_measure_requires_disadvantage_from_unfair_discrimination
+    (m : EqualityAdvancementMeasure)
+    (hAuthorised : m.authorised) :
+    m.disadvantageArisesFromUnfairDiscrimination :=
+  hAuthorised.2.2
 
 /-- Section 9(3) gives examples of prohibited grounds; "including" makes
 the list non-exhaustive. -/
