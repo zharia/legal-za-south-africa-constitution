@@ -56,6 +56,7 @@ This is the principal outstanding work and the immediate priority.
 - Preserve repealed schedules as historical source records; do not model them as current operative provisions.
 - Complete Schedule 1A's 52 map-reference reconciliation and acquire/validate the authoritative boundary geometry where it is part of the legal source. Do not substitute modern municipal boundaries.
 - Complete Schedule 6's clause-level and temporal semantics, including the detailed Annexure A–D edge cases and savings effects.
+- Complete Schedule 7's repeal effects against sections 242–243 and Schedule 6; distinguish the eleven-law inventory from provision-specific commencement, transitional preservation and conditional general repeal savings.
 - **Exit condition:** each schedule/annexure source unit has a reviewed model or a precise, bounded reason why its legal effect depends on unavailable external evidence; all schedule coverage and source-reference validators pass.
 
 ### Gate 4 — replay the amendment history into the model
