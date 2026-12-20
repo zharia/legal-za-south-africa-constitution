@@ -2350,18 +2350,39 @@ def TransitionalLegislationDeadlines.valid
   t.provincialLegislatureMaySetNCOPDelegationVotingProcedureUntilAct ∧
   t.municipalityRetainsPreCommencementTaxesUntilSection229_1bAct
 
-/-- Item 22: previous-constitution amnesty provisions remain operative for
-the statutory national-unity and reconciliation purposes, with the
-specified date substitution. -/
+/-- Item 22: the previous-Constitution amnesty provisions are carried
+into the new Constitution for the specific statutory purpose, notwithstanding
+the repeal of the previous Constitution and the other provisions of the new
+Constitution. The 1997 amendment added the date substitution. -/
 structure TransitionalAmnesty where
+  operatesNotwithstandingOtherNewConstitutionProvisions : Prop
+  operatesDespiteRepealOfPreviousConstitution : Prop
   formerAmnestyProvisionsDeemedPartOfNewConstitution : Prop
-  appliesForPromotionOfNationalUnityAndReconciliationAct : Prop
+  appliesForPromotionOfNationalUnityAndReconciliationActAsAmended : Prop
+  includesPurposeOfActValidity : Prop
   formerDate6December1993ReadAs11May1994 : Prop
 
 def TransitionalAmnesty.valid (a : TransitionalAmnesty) : Prop :=
+  a.operatesNotwithstandingOtherNewConstitutionProvisions ∧
+  a.operatesDespiteRepealOfPreviousConstitution ∧
   a.formerAmnestyProvisionsDeemedPartOfNewConstitution ∧
-  a.appliesForPromotionOfNationalUnityAndReconciliationAct ∧
+  a.appliesForPromotionOfNationalUnityAndReconciliationActAsAmended ∧
+  a.includesPurposeOfActValidity ∧
   a.formerDate6December1993ReadAs11May1994
+
+theorem schedule6_item22_amnesty_continuity_and_statutory_purpose
+    (a : TransitionalAmnesty) (h : a.valid) :
+    a.operatesNotwithstandingOtherNewConstitutionProvisions ∧
+    a.operatesDespiteRepealOfPreviousConstitution ∧
+    a.formerAmnestyProvisionsDeemedPartOfNewConstitution ∧
+    a.appliesForPromotionOfNationalUnityAndReconciliationActAsAmended ∧
+    a.includesPurposeOfActValidity := by
+  rcases h with ⟨hNotwithstanding, hDespiteRepeal, hDeemed, hAct, hValidity, hDate⟩
+  exact ⟨hNotwithstanding, hDespiteRepeal, hDeemed, hAct, hValidity⟩
+
+theorem schedule6_item22_first_amendment_date_substitution
+    (a : TransitionalAmnesty) (h : a.valid) :
+    a.formerDate6December1993ReadAs11May1994 := h.2.2.2.2.2.2
 
 /-- Item 23: delayed access-to-information and administrative-justice
 legislation, interim rights text and three-year lapse conditions. -/
