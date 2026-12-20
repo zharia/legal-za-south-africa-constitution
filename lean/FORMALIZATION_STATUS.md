@@ -55,6 +55,10 @@
 - [x] Add a distinct section 230A heading and clause index in `PROVISION_VARIANTS.tsv`, with clause paths 1, 1.1, 1.2 and 2 mapped to the municipal-loan model. The legacy sequential 1–243 index now labels section 230 as provincial loans only.
 - [x] Add `provision_ref` to the canonical `CLAUSE_COVERAGE.tsv` schema. The four municipal borrowing rows now carry `provision_ref=230A` and clause paths 1, 1.1, 1.2 and 2; provincial s 230 remains `provision_ref=230` with paths 1 and 2. The Chapter 13 audit, generator, coverage validator and report generator preserve the distinction.
 
+## Section 7(1) universal rights-bearing scope
+
+- [x] Formalise the three democratic values named in section 7(1) as a distinct, source-ordered and duplicate-free catalogue; universally quantify the rights-bearing scope over every person within the Republic without asserting that every person holds every right irrespective of right-specific qualifications. Add a theorem and update the clause audit. The meanings of the values, 'cornerstone', right-specific entitlement and factual application remain separate legal questions.
+
 ## Section 7(2) right-specific doctrinal framework
 
 - [x] Add `SECTION7_DUTY_FRAMEWORK.tsv` with a right-specific doctrinal starting point, inquiry and authorities for all 108 right/duty pairs.
