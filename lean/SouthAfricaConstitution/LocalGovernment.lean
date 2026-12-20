@@ -384,7 +384,16 @@ theorem section160_8_permits_regulation_of_committee_participation :
 relevant provincial official gazette and must be publicly accessible. -/
 structure MunicipalBylawPublication where
   publishedInRelevantProvincialGazette : Prop
+  municipalityRequestsPublication : Prop
+  provincialOfficialGazettePublishesUponRequest : Prop
   publiclyAccessible : Prop
+
+/-- Publication on request is a separate duty from the publication
+precondition for enforcement and the public-accessibility requirement. -/
+def MunicipalBylawPublication.publicationRequestHonoured
+    (p : MunicipalBylawPublication) : Prop :=
+  p.municipalityRequestsPublication →
+    p.provincialOfficialGazettePublishesUponRequest
 
 def MunicipalBylawPublication.enforceable
     (p : MunicipalBylawPublication) : Prop :=
@@ -1061,6 +1070,68 @@ theorem section160_committee_and_personnel_powers_are_permissions
     g.mayElectExecutiveAndOtherCommitteesUnderNationalLaw ∧
       g.mayEmployNecessaryPersonnel :=
   ⟨h.2.2.1, h.2.2.2⟩
+
+
+
+/-! ## Direct proof anchors for Sections 161–164 -/
+
+/-- Section 161: provincial privileges and immunities are authorised only
+within the framework of national legislation; the provision is permissive. -/
+theorem section161_privileges_are_conditionally_authorised
+    (p : MunicipalCouncilPrivilegeFramework)
+    (h : p.authorised)
+    (hProvided : p.privilegesOrImmunitiesProvided) :
+    p.nationalLegislationFrameworkExists ∧
+      p.provincialLegislationWithinNationalFramework :=
+  h hProvided
+
+/-- Section 162(1): enforcement presupposes publication in the relevant
+provincial official gazette. -/
+theorem section162_enforcement_requires_gazette_publication
+    (p : MunicipalBylawPublication) (h : p.enforceable) :
+    p.publishedInRelevantProvincialGazette := h.1
+
+/-- Section 162(2): the provincial official gazette must publish a by-law
+when the municipality requests publication. -/
+theorem section162_gazette_must_publish_on_municipal_request
+    (p : MunicipalBylawPublication)
+    (h : p.publicationRequestHonoured)
+    (hRequested : p.municipalityRequestsPublication) :
+    p.provincialOfficialGazettePublishesUponRequest :=
+  h hRequested
+
+/-- Section 162(3): municipal by-laws must be publicly accessible. -/
+theorem section162_by_laws_must_be_publicly_accessible
+    (p : MunicipalBylawPublication) (h : p.enforceable) :
+    p.publiclyAccessible := h.2
+
+/-- Section 163(1): the section 76 Act must recognise national and
+provincial organisations representing municipalities. -/
+theorem section163_requires_recognition_of_municipal_organisations
+    (o : OrganisedLocalGovernment) (h : o.valid) :
+    o.nationalAndProvincialMunicipalOrganisationsRecognised :=
+  h.2.2.1
+
+/-- Section 163(1)(b): the national Act must establish all three listed
+local-government participation procedures. -/
+theorem section163_requires_consultation_ncop_and_section221_procedures
+    (o : OrganisedLocalGovernment) (h : o.valid) :
+    o.consultationProcedureDetermined ∧
+      o.ncopRepresentativeDesignationProcedureDetermined ∧
+      o.section221ProcessParticipationProcedureDetermined :=
+  ⟨h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2⟩
+
+/-- Section 164: residual matters must be outside the Constitution and
+prescribed through one of the two constitutionally permitted legislative
+routes. -/
+theorem section164_residual_matter_requires_permitted_legislative_route
+    (r : ResidualLocalGovernmentLegislation)
+    (h : r.authorisedPrescription) :
+    r.matterNotDealtWithInConstitution ∧
+      (r.prescribedByNationalLegislation ∨
+        (r.prescribedByProvincialLegislation ∧
+          r.provincialLegislationWithinNationalFramework)) :=
+  h
 
 
 end SouthAfricaConstitution.LocalGovernment
