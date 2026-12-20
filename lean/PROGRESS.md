@@ -1893,3 +1893,12 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - KwaZulu-Natal Provincial Gazette Extraordinary No. 894 (12 February 2013) contains a Greater Kokstad Municipality by-law on powers, privileges and immunities; the Gazette classifies it as a municipal notice. It is not a province-wide provincial Act.
 - Updated the register source trails and unresolved-work descriptions. Eastern Cape and KwaZulu-Natal remain NOT_IDENTIFIED_IN_REVIEW; Limpopo and Mpumalanga likewise remain unlocated. None is represented as confirmed non-enactment.
 - This screening prevents a Gazette search false positive from being mistaken for province-wide section 161 implementation. The current count remains five identified provincial enactments and four provinces not identified in the review.
+
+
+## Section 161 — Northern Cape Act 7 of 2000 primary-text access attempt (20 December 2026)
+
+- Followed the Northern Cape Act 7 of 2000 entry in LegalB's original-legislation index to its dedicated version page. The page identifies an unamended version dated 18 May 2001 and provides an official-Gazette-PDF access point.
+- Following that access point redirects to a LegalB subscriber-login page. The complete Act was therefore not retrieved or inspected; no privilege section, commencement clause or commencement date is inferred from the index or version metadata.
+- Confirmed that the UFS-hosted Northern Cape Provincial Gazette Extraordinary No. 555 (22 September 2000) is not the Act: its relevant text is municipal-establishment material containing only a definition that refers to the Act. The 2016 Constitutional Court heads of argument independently corroborates the Act's existence and subject matter, but is not a substitute for the primary text.
+- Updated the Northern Cape register row to distinguish positive enactment identification from failed primary-text access and to record the exact source-access limitation. The five-act inventory is frozen; the four unresolved provinces remain unchanged.
+- **Gate remains open:** obtain the complete signed Act/original Gazette from an accessible authoritative repository, then verify title, operative privilege provisions, commencement and subsequent amendment/repeal status. Section 161 remains PARTIAL / HISTORICAL_SOURCE_ONLY. No CI or legal-currency closure is claimed by this source-access pass.
