@@ -1262,3 +1262,14 @@ Implemented the remaining clause-specific models in this Chapter 6 execution blo
 - **Legal qualification:** all clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN. The formalisation does not resolve current-law amendments, statutory jurisdictional allocations, judicial interpretation or factual application.
 
 **Validation status:** implementation and ledger updates are committed on `master`; Lean compilation and exact audit/queue parity are to be confirmed by the ensuing CI run.
+## Chapter 8 — Sections 169–173 (20 December 2026)
+
+- **Section 169:** added proof anchors for High Court jurisdiction boundaries and the statutory Division/seat/jurisdiction framework.
+- **Section 170:** added a direct anchor for the constitutional jurisdiction limit on courts below High Court status.
+- **Section 171:** anchored the requirement that court operation, rules and procedures are provided for in national legislation.
+- **Section 172:** separated the mandatory invalidity consequence from discretionary just-and-equitable remedial tailoring; anchored Constitutional Court confirmation, referral, interim relief and sufficient-interest direct application conditions.
+- **Section 173:** anchored the inherent process-regulation and common-law development powers of the Constitutional Court, Supreme Court of Appeal and High Court, including the interests-of-justice constraint.
+- **Audit/remediation:** updated the existing Chapter 8 clause records for Sections 169–173 with direct theorem references. Source text and legal-currency statuses remain unchanged.
+- **Legal qualification:** all clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN. The proofs do not decide actual jurisdiction, constitutional validity, remedy appropriateness or current-law status.
+
+**Validation status:** theorem and ledger commits are on `master`; complete Lean compilation and exact audit/queue parity remain subject to CI.
