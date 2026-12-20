@@ -1550,3 +1550,12 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Corrected the assignment-termination and two-year-lapse proofs to use the exact current predicate shape. The pre-expiry proof already used the correct h.2 projection.
 - This was a proof implementation defect, not a change to the constitutional rule or its assumptions. The exact source-derived rule remains: national administrative competence requires commencement-time national administration, no provincial assignment, and a period strictly before two years.
 - Full Lean CI is the acceptance gate for the repair and the item 16/item 20 additions.
+
+
+## Schedule 6 item 21 — required legislation and interim rules (20 December 2026)
+
+- Replaced the item-level partial placeholder with a dedicated `Schedule6Item21` predicate that separately represents every subitem of the source.
+- Added theorem anchors for the reasonable-period enactment duty; the section 198(b) non-enforcement gate; the three-month section 199(3)(a) delay; the section 217(3) three-year deadline; the distinct rule that absence of section 217(3) legislation does not prevent implementation of section 217(2) policy; the interim provincial-legislature procedure for authorising NCOP delegation votes; and the interim continuation of municipal taxes, levies and duties previously authorised at commencement.
+- The model preserves the distinction between a deadline, a restriction on enforceability and an interim allocation/continuity rule. It does not collapse them into a generic “legislation enacted” condition.
+- Updated the Schedule 6 audit row from PARTIAL to MODELLED. Historical dates, the open-textured reasonable-period assessment, particular provincial procedures, municipal authorisations and later legislation remain external evidence/reconciliation tasks. This is not a current-law audit.
+- CI investigation: the Lean build itself completed successfully on the preceding run. The job failed in `check-ontology.py` because MAP-032 asserted six ontology concepts not literally referenced in `Schedules.lean`. The mapping is narrowed to the six concepts actually referenced; no ontology concept was added merely to satisfy a brittle register claim.
