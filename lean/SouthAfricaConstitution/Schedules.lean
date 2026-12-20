@@ -3015,7 +3015,7 @@ theorem schedule6_annexure_a_item15_updates_definitions
 
 theorem schedule6_annexure_a_item16_deletes_item26
     (e : Schedule6AnnexureAEditorialAmendments)
-    (h : e.valid) : e.item26Deleted := h.2.2.2.2
+    (h : e.valid) : e.item26Deleted := h.2.2.2
 
 /-- Annexures B and C prescribe a portfolio quota to two decimal
 places: divide participating-party seats by portfolios plus one, discard
@@ -3135,6 +3135,138 @@ def Schedule6AnnexureB.valid (b : Schedule6AnnexureB) : Prop :=
   b.ministersIndividuallyAndCollectivelyAccountable ∧
   b.ministersMustImplementCabinetPolicy ∧
   b.temporaryReadingExpires30April1999
+
+/-- Annexure B paragraph 1: the President's consultation duty extends to
+policy development and execution, Cabinet management, assignment of Deputy
+President functions, constitutional and statutory appointments, commissions
+of inquiry, referendums, and pardons or reprieves. -/
+structure Schedule6AnnexureBConsultation where
+  nationalPolicyDevelopmentAndExecution : Prop
+  cabinetManagementAndBusiness : Prop
+  assignmentOfExecutiveDeputyPresidentFunctions : Prop
+  appointmentsUnderConstitutionOrLegislation : Prop
+  commissionsOfInquiry : Prop
+  referendums : Prop
+  pardonsOrReprieves : Prop
+
+def Schedule6AnnexureBConsultation.valid
+    (c : Schedule6AnnexureBConsultation) : Prop :=
+  c.nationalPolicyDevelopmentAndExecution ∧
+  c.cabinetManagementAndBusiness ∧
+  c.assignmentOfExecutiveDeputyPresidentFunctions ∧
+  c.appointmentsUnderConstitutionOrLegislation ∧
+  c.commissionsOfInquiry ∧ c.referendums ∧ c.pardonsOrReprieves
+
+theorem schedule6_annexure_b_consultation_covers_seven_subjects
+    (c : Schedule6AnnexureBConsultation) (h : c.valid) :
+    c.nationalPolicyDevelopmentAndExecution ∧
+    c.cabinetManagementAndBusiness ∧
+    c.assignmentOfExecutiveDeputyPresidentFunctions ∧
+    c.appointmentsUnderConstitutionOrLegislation ∧
+    c.commissionsOfInquiry ∧ c.referendums ∧ c.pardonsOrReprieves := h
+
+/-- Annexure B paragraphs 2–3: Executive Deputy Presidents are subject to
+the relevant removal provisions; one is designated under the 80-seat rule,
+with the largest/second-largest fallback where fewer than two parties reach
+that threshold. Designation permits an election to retain or leave Assembly
+membership, and office has a fixed transitional endpoint. -/
+structure Schedule6AnnexureBDeputyPresident where
+  removalProvisionsApply : Prop
+  partySeatThreshold : Nat
+  fallbackForLargestTwoParties : Prop
+  mayChooseAssemblyMembershipStatus : Prop
+  powersAndFunctionsAreDefined : Prop
+  officeVacancyMayBeFilledByDesignatingParty : Prop
+  officeEndsBy30April1999OrEarlierPresidentialSuccession : Prop
+
+def Schedule6AnnexureBDeputyPresident.valid
+    (d : Schedule6AnnexureBDeputyPresident) : Prop :=
+  d.removalProvisionsApply ∧ d.partySeatThreshold = 80 ∧
+  d.fallbackForLargestTwoParties ∧ d.mayChooseAssemblyMembershipStatus ∧
+  d.powersAndFunctionsAreDefined ∧
+  d.officeVacancyMayBeFilledByDesignatingParty ∧
+  d.officeEndsBy30April1999OrEarlierPresidentialSuccession
+
+theorem schedule6_annexure_b_deputy_president_threshold_is_eighty
+    (d : Schedule6AnnexureBDeputyPresident) (h : d.valid) :
+    d.partySeatThreshold = 80 := h.2.1
+
+/-- Annexure B paragraph 3, section 91: Cabinet size limits and party
+eligibility are kept distinct from the portfolio allocation calculation. -/
+structure Schedule6AnnexureBCabinetComposition where
+  ministersFromAssemblyMaximum : Nat
+  ministersOutsideAssemblyMaximum : Nat
+  outsideMemberAppointmentRequiresConsultationAndExpediency : Prop
+  participatingPartyMinimumSeats : Nat
+  participatingPartyMustOptIntoUnityGovernment : Prop
+
+def Schedule6AnnexureBCabinetComposition.valid
+    (c : Schedule6AnnexureBCabinetComposition) : Prop :=
+  c.ministersFromAssemblyMaximum = 27 ∧
+  c.ministersOutsideAssemblyMaximum = 1 ∧
+  c.outsideMemberAppointmentRequiresConsultationAndExpediency ∧
+  c.participatingPartyMinimumSeats = 20 ∧
+  c.participatingPartyMustOptIntoUnityGovernment
+
+theorem schedule6_annexure_b_cabinet_composition_limits
+    (c : Schedule6AnnexureBCabinetComposition)
+    (h : c.valid) :
+    c.ministersFromAssemblyMaximum = 27 ∧
+    c.ministersOutsideAssemblyMaximum = 1 := ⟨h.1, h.2.1⟩
+
+/-- Annexure B paragraph 3, section 91(10)–(13): portfolio designation,
+appointment, variation, termination and vacancy filling are subject to
+consultation and the stated consensus/decision-precedence rules. -/
+structure Schedule6AnnexureBPortfolioGovernance where
+  presidentConsultsDeputyPresidentsAndPartyLeaders : Prop
+  ministerMustBelongToAllocatedParty : Prop
+  portfolioVariationForConstitutionOrGoodGovernment : Prop
+  partyLeaderMayRequestMinisterTermination : Prop
+  consensusSoughtForImplementation : Prop
+  presidentPrevailsOnSpecifiedGovernmentalDecisions : Prop
+  affectedPartyLeaderPrevailsOnSpecifiedPersonnelDecisions : Prop
+  reallocationRequiresAffectedMinistersToVacate : Prop
+  cabinetPresidingAndRotationalDeputyPresidency : Prop
+  unitySpiritBalancedWithEffectiveGovernment : Prop
+
+def Schedule6AnnexureBPortfolioGovernance.valid
+    (g : Schedule6AnnexureBPortfolioGovernance) : Prop :=
+  g.presidentConsultsDeputyPresidentsAndPartyLeaders ∧
+  g.ministerMustBelongToAllocatedParty ∧
+  g.portfolioVariationForConstitutionOrGoodGovernment ∧
+  g.partyLeaderMayRequestMinisterTermination ∧
+  g.consensusSoughtForImplementation ∧
+  g.presidentPrevailsOnSpecifiedGovernmentalDecisions ∧
+  g.affectedPartyLeaderPrevailsOnSpecifiedPersonnelDecisions ∧
+  g.reallocationRequiresAffectedMinistersToVacate ∧
+  g.cabinetPresidingAndRotationalDeputyPresidency ∧
+  g.unitySpiritBalancedWithEffectiveGovernment
+
+/-- Annexure B paragraphs 4–5: deputy-minister allocation and delegated
+functions, acting appointments, ministerial accountability and Cabinet-policy
+compliance/removal are represented separately from Cabinet composition. -/
+structure Schedule6AnnexureBDeputyMinistersAndAccountability where
+  deputyMinisterPostsUseSamePartyAllocationFormula : Prop
+  ministerialPowersMayBeAssignedSubjectToPresidentialDirections : Prop
+  statutoryReferencesIncludeAssignedDeputyMinister : Prop
+  presidentMayAppointActingDeputyMinister : Prop
+  ministersIndividuallyAccountableToPresidentAndAssembly : Prop
+  cabinetCollectivelyAccountable : Prop
+  ministersMustAdministerAccordingToCabinetPolicy : Prop
+  presidentMayRequirePolicyCompliance : Prop
+  removalAfterNoncomplianceFollowsConsultationRules : Prop
+
+def Schedule6AnnexureBDeputyMinistersAndAccountability.valid
+    (d : Schedule6AnnexureBDeputyMinistersAndAccountability) : Prop :=
+  d.deputyMinisterPostsUseSamePartyAllocationFormula ∧
+  d.ministerialPowersMayBeAssignedSubjectToPresidentialDirections ∧
+  d.statutoryReferencesIncludeAssignedDeputyMinister ∧
+  d.presidentMayAppointActingDeputyMinister ∧
+  d.ministersIndividuallyAccountableToPresidentAndAssembly ∧
+  d.cabinetCollectivelyAccountable ∧
+  d.ministersMustAdministerAccordingToCabinetPolicy ∧
+  d.presidentMayRequirePolicyCompliance ∧
+  d.removalAfterNoncomplianceFollowsConsultationRules
 
 /-- Annexure C applied the Government of National Unity portfolio-allocation
 and consensus rules to provincial Executive Councils. -/

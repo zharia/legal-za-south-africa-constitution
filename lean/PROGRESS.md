@@ -1676,3 +1676,12 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - The prior CI failure exposed two defects in the preceding Annexure A work: an unrelated Schedule 2 theorem body had been overwritten, and the candidate-count field was encoded with an invalid dependent field shape. Restored the Schedule 2 theorem from its own validity conjunction and represented the candidate-count condition explicitly as a proposition in the party-list validity predicate.
 - Annexure A remains PARTIAL / HISTORICAL_TRANSITIONAL_SOURCE. Historical legal effect and later electoral-law interaction remain outside this formal source model.
 - Fresh Lean validation is required; no passing status is claimed until CI completes.
+
+
+## Schedule 6 Annexure B — item-level national GNU formalisation and Lean repair (20 December 2026)
+
+- Inspected failed Lean run [50572148507](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50572148507). The build reached the Schedules target and isolated one invalid projection in the Annexure A item 16 theorem. Corrected the right-associated conjunction projection; the previous deployment had succeeded ([50572149102](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50572149102)).
+- Decomposed Annexure B's broad model into separate structures for the seven presidential consultation subjects; Executive Deputy President designation, fallback, membership choice, powers, vacancies and transitional tenure; Cabinet composition limits and participating-party threshold; portfolio governance, consensus and decision precedence; and Deputy Minister delegation plus ministerial accountability and Cabinet-policy compliance.
+- Added theorem anchors for the consultation scope, 80-seat designation threshold and Cabinet composition limits. Existing quota/surplus arithmetic remains separately modelled.
+- Updated the Annexure B audit row and retained PARTIAL / HISTORICAL_TRANSITIONAL_SOURCE. No claim is made about historical political events or current executive-government law.
+- Fresh full Lean and deployment workflows are the acceptance gate for this commit.

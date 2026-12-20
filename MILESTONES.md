@@ -347,3 +347,9 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 
 
 - [x] **Schedule 6 Annexure A — items 14–16:** modelled the deletion of former items 24 and 26 and the two definition operations in former item 25. The model records historical editorial changes only. Also repaired the two compile defects identified in the preceding CI run; fresh full Lean validation remains the acceptance gate. Annexure A remains PARTIAL / HISTORICAL_TRANSITIONAL_SOURCE.
+
+
+
+
+- [x] **Schedule 6 Annexure B — national Government of National Unity:** decomposed the broad transitional model into item-level structures for consultation, Executive Deputy Presidents, Cabinet composition, portfolio governance/consensus, deputy ministers and accountability. Added theorem anchors and updated the Schedule 6 audit. Annexure B remains PARTIAL / HISTORICAL_TRANSITIONAL_SOURCE pending temporal reconciliation and factual historical evidence.
+- [x] **Schedule 6 Annexure A — Lean projection correction:** corrected the invalid right-associated conjunction projection reported by run 50572148507; fresh CI is required.
