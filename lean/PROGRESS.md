@@ -1610,3 +1610,11 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Added direct theorem anchors for section 151(4), section 152(2) and the complete section 153(1) conjunction. Updated all 14 existing clause-audit rows for sections 151–153 with provision-specific model declarations and source-specific assessments.
 - The chapter audit remains PARTIAL / HISTORICAL_SOURCE_ONLY; this completes the bounded textual model, not doctrinal review, current-law reconciliation or factual municipal-compliance assessment. No new ontology concepts were needed; MAP-024 now records the refined declarations.
 - Validation and deployment evidence are recorded after the corresponding CI runs.
+
+
+## Chapter 7 clause-remediation trace repair (20 December 2026)
+
+- The Section 151–153 refinement compiled successfully in Lean (37/37 targets), and the source, chapter audits, ontology, amendment, schedule and coverage validators passed.
+- The full workflow then failed at the final remediation-queue consistency check: the Section 151(1) queue row still listed only `MunicipalityStatus`, while the Chapter 7 clause audit had been refined to include `section151_requires_municipal_establishment_for_whole_republic`.
+- Synchronized the queue row to the exact audit declaration trace. This is a register-consistency repair; it does not alter the constitutional model or promote the clause beyond PARTIAL / HISTORICAL_SOURCE_ONLY.
+- The failed validation run is [50570396742](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50570396742). A fresh full Lean workflow is required to confirm the repaired queue and the complete 1,555-row remediation parity.
