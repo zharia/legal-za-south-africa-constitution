@@ -1,3 +1,10 @@
+## Latest increment — Chapter 12, Sections 211–212 formalisation (20 December 2026)
+
+- Extended the Section 211(2) traditional-authority model to retain the express reference to amendments and repeal of applicable legislation or customs.
+- Added direct theorem anchors for constitutional recognition of traditional leadership; the temporal scope of applicable customary law/legislation; judicial application of customary law subject to the Constitution and specific legislation; and the permissive local role and differentiated national/provincial legislative authority for houses and councils.
+- Updated all existing Chapter 12 clause-audit and remediation declaration mappings. Existing records remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN; the model does not decide when customary law is applicable or resolve factual conflicts between customary law, legislation and the Constitution.
+- No ontology expansion was required. Validation pending; no build pass is claimed.
+
 ## Latest increment — Chapter 11, Sections 198–210 formalisation and defect correction (20 December 2026)
 
 - Corrected Section 201(3) modelling: prompt and appropriately detailed notice to Parliament is now mandatory for every covered deployment; the first-seven-days non-sitting condition adds the oversight-committee notification rather than displacing Parliament's notification.
