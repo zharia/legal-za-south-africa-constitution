@@ -1720,3 +1720,11 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Compared all four Section 151 queue records against the canonical Chapter 7 clause audit. Corrected clauses 1–4, including declaration lists, unresolved-gap statements and legal-currency fields, to match their exact clause-level audit records. This supersedes the narrower earlier note that only clause 1 required correction.
 - This is a complete four-clause metadata reconciliation, not a change to Lean semantics or legal conclusions. All four remain PARTIAL / HISTORICAL_SOURCE_ONLY. The full Lean workflow is the acceptance gate.
 - Annexure E remains out of scope: no English source file exists for it in this repository. Continue with evidence-backed audit and formalisation of the actual source corpus rather than creating a speculative annexure.
+
+
+## Section 151 queue field-mapping correction (20 December 2026)
+
+- The full Lean workflow for commit `69c6110` built all 37 Lean targets and passed every preceding source, chapter, ontology, schedule and coverage guard, but the remediation-queue validator still failed at Section 151(1) `unresolved_gap` parity.
+- Root cause: the four Section 151 queue rows had copied the Chapter 7 audit's `operative_rule_assessment` into the queue's `unresolved_gap` column, and the audit's `unresolved_gap` into `legal_currency_status`. Earlier reconciliation had matched the wrong values rather than the queue schema's actual fields.
+- Corrected all four rows: queue `unresolved_gap` now carries the exact audit `unresolved_gap`; queue `legal_currency_status` is `HISTORICAL_SOURCE_ONLY`. Retained the queue's separate operative-rule assessment and all work statuses. No Lean semantics or legal conclusions changed.
+- The next full workflow is the acceptance gate. All four Section 151 clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY.

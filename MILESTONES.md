@@ -367,3 +367,6 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 
 
 - [x] **Section 151(1)–(4) remediation trace reconciliation:** aligned all four queue rows' declaration, unresolved-gap and legal-currency fields with the canonical Chapter 7 clause audit. The failed workflow exposed the clause 2 mismatch; full reconciliation also corrected stale fields in clauses 1, 3 and 4. No model semantics or status changed. All four clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY; full Lean validation is required.
+
+
+- [x] **Section 151 queue field mapping:** corrected the four Section 151 queue rows after CI exposed that the audit's operative-rule text and unresolved-gap text had been placed in the wrong queue columns. The queue's unresolved-gap and legal-currency fields now match the canonical audit schema; all four remain PARTIAL / HISTORICAL_SOURCE_ONLY. Fresh Lean validation is required.
