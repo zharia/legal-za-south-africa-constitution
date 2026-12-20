@@ -2186,21 +2186,90 @@ theorem schedule6_item20_has_eight_institutions :
 under their existing legislation, subject to amendment and consistency. -/
 structure PreviousConstitutionalInstitutionsTransition where
   listedInstitutionsContinue : Prop
-  incumbentOfficeHoldersContinue : Prop
+  commissionMembersContinue : Prop
+  reserveBankBoardAndLanguageBoardMembersContinue : Prop
+  publicProtectorAndAuditorGeneralContinue : Prop
   continuationSubjectToAmendmentRepealAndConstitutionalConsistency : Prop
-  specifiedPreviousConstitutionProvisionsContinueUntilRepealed : Prop
-  formerJSCMembersCeaseWhenNewNCOPDelegatesAppointed : Prop
-  formerVolkstaatCouncilContinuesSubjectToLawAndConstitution : Prop
-  specifiedVolkstaatProvisionsContinueUntilRepealed : Prop
+  specifiedPreviousConstitutionProvisionsContinueUntilRepealedBySection75Act : Prop
+  formerJSCMembersCeaseWhenNewSection178_1_iMembersAreAppointed : Prop
+  formerVolkstaatCouncilContinuesUnderApplicableLegislation : Prop
+  formerVolkstaatCouncilMembersContinueUnderApplicableLegislation : Prop
+  formerVolkstaatCouncilContinuitySubjectToAmendmentRepealAndConstitutionalConsistency : Prop
+  specifiedVolkstaatProvisionsContinueUntilRepealedBySection75Act : Prop
 
 def PreviousConstitutionalInstitutionsTransition.valid
     (t : PreviousConstitutionalInstitutionsTransition) : Prop :=
-  t.listedInstitutionsContinue ∧ t.incumbentOfficeHoldersContinue ∧
+  t.listedInstitutionsContinue ∧
+  t.commissionMembersContinue ∧
+  t.reserveBankBoardAndLanguageBoardMembersContinue ∧
+  t.publicProtectorAndAuditorGeneralContinue ∧
   t.continuationSubjectToAmendmentRepealAndConstitutionalConsistency ∧
-  t.specifiedPreviousConstitutionProvisionsContinueUntilRepealed ∧
-  t.formerJSCMembersCeaseWhenNewNCOPDelegatesAppointed ∧
-  t.formerVolkstaatCouncilContinuesSubjectToLawAndConstitution ∧
-  t.specifiedVolkstaatProvisionsContinueUntilRepealed
+  t.specifiedPreviousConstitutionProvisionsContinueUntilRepealedBySection75Act ∧
+  t.formerJSCMembersCeaseWhenNewSection178_1_iMembersAreAppointed ∧
+  t.formerVolkstaatCouncilContinuesUnderApplicableLegislation ∧
+  t.formerVolkstaatCouncilMembersContinueUnderApplicableLegislation ∧
+  t.formerVolkstaatCouncilContinuitySubjectToAmendmentRepealAndConstitutionalConsistency ∧
+  t.specifiedVolkstaatProvisionsContinueUntilRepealedBySection75Act
+
+/-- Schedule 6 item 20(1): the eight constitutional institutions are
+identified exactly, including the South African Reserve Bank and the
+Pan South African Language Board. -/
+theorem schedule6_item20_institution_catalogue_exact :
+    schedule6ConstitutionalInstitutions =
+      [ .publicProtector, .humanRightsCommission, .commissionOnGenderEquality
+      , .auditorGeneral, .reserveBank, .financialAndFiscalCommission
+      , .judicialServiceCommission, .panSouthAfricanLanguageBoard ] := by
+  rfl
+
+/-- Schedule 6 item 20(2): institutions and the expressly identified
+classes of incumbent office-holders continue under their applicable
+legislation, subject to amendment/repeal and constitutional consistency. -/
+theorem schedule6_item20_institution_and_officeholder_continuity
+    (t : PreviousConstitutionalInstitutionsTransition) (h : t.valid) :
+    t.listedInstitutionsContinue ∧
+    t.commissionMembersContinue ∧
+    t.reserveBankBoardAndLanguageBoardMembersContinue ∧
+    t.publicProtectorAndAuditorGeneralContinue ∧
+    t.continuationSubjectToAmendmentRepealAndConstitutionalConsistency := by
+  rcases h with ⟨h1, h2, h3, h4, h5, _, _, _, _, _, _⟩
+  exact ⟨h1, h2, h3, h4, h5⟩
+
+/-- Schedule 6 item 20(3): the enumerated former-Constitution security
+provisions continue only until repeal by an Act of Parliament passed under
+section 75 of the new Constitution. -/
+theorem schedule6_item20_previous_constitution_provisions_until_section75_repeal
+    (t : PreviousConstitutionalInstitutionsTransition) (h : t.valid) :
+    t.specifiedPreviousConstitutionProvisionsContinueUntilRepealedBySection75Act := by
+  rcases h with ⟨_, _, _, _, _, h6, _, _, _, _, _⟩
+  exact h6
+
+/-- Schedule 6 item 20(4): the specified former Judicial Service Commission
+members cease membership when the new section 178(1)(i) members are
+appointed. This is not a reference to NCOP delegates. -/
+theorem schedule6_item20_former_jsc_membership_endpoint
+    (t : PreviousConstitutionalInstitutionsTransition) (h : t.valid) :
+    t.formerJSCMembersCeaseWhenNewSection178_1_iMembersAreAppointed := by
+  rcases h with ⟨_, _, _, _, _, _, h7, _, _, _, _⟩
+  exact h7
+
+/-- Schedule 6 item 20(5)(a): the former Volkstaat Council and its
+incumbent members continue under the applicable legislation, subject to
+amendment/repeal and consistency with the new Constitution. -/
+theorem schedule6_item20_volkstaat_council_and_members_continue
+    (t : PreviousConstitutionalInstitutionsTransition) (h : t.valid) :
+    t.formerVolkstaatCouncilContinuesUnderApplicableLegislation ∧
+    t.formerVolkstaatCouncilMembersContinueUnderApplicableLegislation ∧
+    t.formerVolkstaatCouncilContinuitySubjectToAmendmentRepealAndConstitutionalConsistency := by
+  rcases h with ⟨_, _, _, _, _, _, _, h8, h9, h10, _⟩
+  exact ⟨h8, h9, h10⟩
+
+/-- Schedule 6 item 20(5)(b): the specified former-Constitution
+Volkstaat provisions continue until repeal by a section 75 Act. -/
+theorem schedule6_item20_volkstaat_provisions_until_section75_repeal
+    (t : PreviousConstitutionalInstitutionsTransition) (h : t.valid) :
+    t.specifiedVolkstaatProvisionsContinueUntilRepealedBySection75Act := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, h11⟩
+  exact h11
 
 /-- Item 21: temporary non-enforcement and legacy competence rules pending
 the enactment of specified legislation. -/
