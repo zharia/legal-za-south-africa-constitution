@@ -1635,3 +1635,11 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Synchronized the queue declaration, unresolved-gap and legal-currency fields to the canonical Chapter 7 audit row. This is a traceability repair only; Section 151(2) remains PARTIAL / HISTORICAL_SOURCE_ONLY.
 - Failed validation runs: [50570789909](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50570789909), [50570795258](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50570795258), [50570798304](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50570798304). Each reached the final queue checker after Lean compilation and preceding validators.
 - A new full validation is required; no green status is claimed.
+
+
+## Chapter 7 Section 151 remediation parity repair (20 December 2026)
+
+- The full Lean run [50571096661](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50571096661) built all 37 Lean targets and passed the preceding source, chapter, ontology, amendment, schedule and coverage validators, then failed at the clause-remediation checker on Section 151(3).
+- The preceding targeted repairs had corrected only individual Section 151 rows. The checker exposed a broader register-drift pattern across Section 151: the queue's declaration, unresolved-gap and legal-currency fields must mirror the Chapter 7 audit exactly.
+- Reconciled all four Section 151 queue entries (clauses 1–4) against their canonical audit rows in one operation. This is traceability parity, not a change to constitutional semantics or legal status; all four remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- The previous revision's deployment succeeded ([50571097295](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50571097295)). A new full Lean run is required to establish whether other chapter rows contain similar drift.

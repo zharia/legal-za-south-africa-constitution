@@ -332,3 +332,6 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 
 
 - [x] **Chapter 7 — Section 151(2) remediation trace:** corrected the actual failing queue key (Section 151(2), not Section 151(1)) by synchronizing its Lean declaration, unresolved gap and legal-currency status to the chapter audit. This changes no constitutional model or legal status. Runs [50570789909](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50570789909), [50570795258](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50570795258) and [50570798304](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50570798304) exposed the same trace drift; a fresh full workflow remains the acceptance gate.
+
+
+- [x] **Chapter 7 — Section 151 remediation parity:** synchronized declaration, unresolved-gap and legal-currency traces for all four Section 151 clauses against the canonical chapter audit after the full validator exposed successive row-level drift. The Section 151 clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY. Full Lean validation is still required; this is not a substantive legal-completion claim.
