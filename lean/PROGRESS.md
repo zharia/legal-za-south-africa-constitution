@@ -1925,7 +1925,7 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 ## Schedule 7 repeal qualifications and savings model (20 December 2026)
 
 - Advanced the existing eleven-Act Schedule 7 inventory; no entries were recreated or renumbered.
-- Added a source-bounded section 242 repeal assessment that makes the Schedule 7 listing, commencement of the relevant constitutional provision and Schedule 6 preservation qualification explicit inputs. Presence in the historical list alone is not treated as proof of an immediate, unconditional repeal.
+- Added a source-bounded section 242 repeal assessment that makes the Schedule 7 listing and commencement of the relevant constitutional provision explicit inputs, while modelling Schedule 6 preservation independently. Repeal of a listed law does not imply that every provision or effect is extinguished.
 - Added section 243(4)'s corresponding-1993-provision/same-date rule, keeping the proclamation's identification as documentary evidence rather than guessing it.
 - Enumerated the ten provisions whose commencement section 243(5) fixed at 1 January 1998 and modelled the continued force of corresponding/incidental 1993 provisions before that date.
 - Added a separate conditional model of Interpretation Act 33 of 1957 section 12(2): previous operation and things done, accrued rights and liabilities, penalties, and pending investigations/proceedings/remedies are preserved only where the Act applies and no contrary intention appears. The model deliberately does not decide those threshold questions for any Schedule 7 Act.
