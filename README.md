@@ -40,6 +40,7 @@ The ambition is straightforward, but substantial: make the Constitution not only
 | **[What becomes possible](https://zharia.github.io/south-africa-constitution/possibilities/)** | Potential applications in research, civic technology, legislative analysis and public accountability. |
 | **[Project scope and principles](https://zharia.github.io/south-africa-constitution/project/)** | Source provenance, limitations, methodology and contribution guidance. |
 | **[Lean source and project records](lean/)** | The formal model, coverage records, registers, proofs and build instructions. |
+| **[Golden Path — complete constitutional formalisation](lean/GOLDEN_PATH.md)** | The controlling ordered execution plan, completion gates and scope boundaries. |
 | **[Current-law source audit](lean/CURRENT_LAW_SOURCE_AUDIT.md)** | Official source hierarchy, amendment commencement chronology and the limits of the available consolidated text. |
 | **[Unnumbered source audit](lean/UNNUMBERED_TEXT_REGISTER.tsv)** | 121 previously unnumbered source spans classified, with model links and outstanding review status. |
 | **[Theorem dependency map](lean/THEOREM_DEPENDENCIES.md)** | Module import boundaries and selected proof chains, with remaining proof-analysis limits. |
