@@ -1,3 +1,10 @@
+## Schedule 6 item 14 — assignment necessity and disapproval savings (20 December 2026)
+
+- Refined the assignment model to express the necessity limits on amendment/adaptation, partial repeal/re-enactment and ancillary transfer regulation.
+- Preserved the source's 10-day tabling deadline and the requirement that both Houses disapprove before the proclamation or affected provision lapses.
+- Replaced broad savings shorthand with explicit preservation of anything done before lapse and of rights, privileges, obligations and liabilities acquired or incurred before lapse.
+- Added direct proof anchors for the complete assignment scope/necessity rule and each disapproval/savings branch. Item 14 remains PARTIAL pending actual proclamations, tabling dates, resolutions and temporal-effect evidence.
+
 ## Validation — Schedule 6 expanded formalisation (20 December 2026)
 
 - The expanded item-level audit and model passed the full 37-target Lean build and schedule-coverage validator. Schedule 6 now has 17 MODELLED and 11 PARTIAL items; all 28 items and Annexures A–D remain source-indexed.
