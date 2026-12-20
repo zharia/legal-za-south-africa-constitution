@@ -1435,8 +1435,11 @@ structure TransitionalLegislationAssignment where
   proclamationCopySubmittedToNCOP : Prop
   daysUntilSubmission : Nat
   mayAmendOrAdaptInterpretationOrApplication : Prop
+  amendmentOrAdaptationLimitedToWhatIsNecessaryForEffectiveAssignment : Prop
   mayPartiallyRepealAndReenactAssignedProvisions : Prop
+  partialRepealAndReenactmentLimitedToWhatIsNecessaryForEffectiveAssignment : Prop
   mayRegulateTransferOrSecondmentOfStaffAndAssetsAndLiabilities : Prop
+  ancillaryRegulationLimitedToWhatIsNecessaryForEffectiveAssignment : Prop
   referencesConformedToNewAdministeringAuthority : Prop
   priorSection235_8AssignmentsTreatedAsItem14Assignments : Prop
   nationalAssemblyDisapprovesProclamation : Prop
@@ -1445,8 +1448,9 @@ structure TransitionalLegislationAssignment where
   ncopDisapprovesProvision : Prop
   proclamationLapsed : Prop
   provisionLapsed : Prop
-  priorActsRemainValid : Prop
-  acquiredRightsAndIncurredDutiesPreserved : Prop
+  anythingDoneUnderProclamationBeforeLapseRemainsValid : Prop
+  anythingDoneUnderProvisionBeforeLapseRemainsValid : Prop
+  rightsPrivilegesObligationsAndLiabilitiesAcquiredOrIncurredBeforeLapsePreserved : Prop
 
 def TransitionalLegislationAssignment.compliant
     (a : TransitionalLegislationAssignment) : Prop :=
@@ -1458,18 +1462,47 @@ def TransitionalLegislationAssignment.compliant
     a.proclamationCopySubmittedToNCOP ∧
     a.daysUntilSubmission ≤ 10 ∧
     a.mayAmendOrAdaptInterpretationOrApplication ∧
+    a.amendmentOrAdaptationLimitedToWhatIsNecessaryForEffectiveAssignment ∧
     a.mayPartiallyRepealAndReenactAssignedProvisions ∧
+    a.partialRepealAndReenactmentLimitedToWhatIsNecessaryForEffectiveAssignment ∧
     a.mayRegulateTransferOrSecondmentOfStaffAndAssetsAndLiabilities ∧
+    a.ancillaryRegulationLimitedToWhatIsNecessaryForEffectiveAssignment ∧
     a.referencesConformedToNewAdministeringAuthority ∧
     a.priorSection235_8AssignmentsTreatedAsItem14Assignments ∧
     ((a.nationalAssemblyDisapprovesProclamation ∧
       a.ncopDisapprovesProclamation) →
-      a.proclamationLapsed ∧ a.priorActsRemainValid ∧
-      a.acquiredRightsAndIncurredDutiesPreserved) ∧
+      a.proclamationLapsed ∧
+      a.anythingDoneUnderProclamationBeforeLapseRemainsValid ∧
+      a.rightsPrivilegesObligationsAndLiabilitiesAcquiredOrIncurredBeforeLapsePreserved) ∧
     ((a.nationalAssemblyDisapprovesProvision ∧
       a.ncopDisapprovesProvision) →
-      a.provisionLapsed ∧ a.priorActsRemainValid ∧
-      a.acquiredRightsAndIncurredDutiesPreserved)
+      a.provisionLapsed ∧
+      a.anythingDoneUnderProvisionBeforeLapseRemainsValid ∧
+      a.rightsPrivilegesObligationsAndLiabilitiesAcquiredOrIncurredBeforeLapsePreserved)
+
+/-- Schedule 6 item 14: assignment powers, the 10-day tabling deadline,
+necessity limits, reference conversion, prior section 235(8) assignments and
+both Houses' disapproval/savings consequences are all represented. -/
+theorem schedule6_item14_assignment_scope_necessity_and_savings
+    (a : TransitionalLegislationAssignment) (h : a.compliant)
+    (hAssigned : a.assignedByPresidentialProclamation) :
+    a.legislationWithinSchedule4Or5FunctionalArea ∧
+    a.administeredByNationalExecutiveAtCommencement ∧
+    a.provincialExecutiveCouncilDesignatedAuthority ∧
+    a.proclamationCopySubmittedToNationalAssembly ∧
+    a.proclamationCopySubmittedToNCOP ∧
+    a.daysUntilSubmission ≤ 10 ∧
+    a.mayAmendOrAdaptInterpretationOrApplication ∧
+    a.amendmentOrAdaptationLimitedToWhatIsNecessaryForEffectiveAssignment ∧
+    a.mayPartiallyRepealAndReenactAssignedProvisions ∧
+    a.partialRepealAndReenactmentLimitedToWhatIsNecessaryForEffectiveAssignment ∧
+    a.mayRegulateTransferOrSecondmentOfStaffAndAssetsAndLiabilities ∧
+    a.ancillaryRegulationLimitedToWhatIsNecessaryForEffectiveAssignment ∧
+    a.referencesConformedToNewAdministeringAuthority ∧
+    a.priorSection235_8AssignmentsTreatedAsItem14Assignments := by
+  rcases h hAssigned with
+    ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, _, _⟩
+  exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14⟩
 
 theorem item14_proclamation_disapproval_preserves_prior_effects
     (a : TransitionalLegislationAssignment)
@@ -1477,9 +1510,10 @@ theorem item14_proclamation_disapproval_preserves_prior_effects
     (hAssigned : a.assignedByPresidentialProclamation)
     (hAssembly : a.nationalAssemblyDisapprovesProclamation)
     (hNCOP : a.ncopDisapprovesProclamation) :
-    a.proclamationLapsed ∧ a.priorActsRemainValid ∧
-      a.acquiredRightsAndIncurredDutiesPreserved := by
-  rcases h hAssigned with ⟨_, _, _, _, _, _, _, _, _, _, _, hProclamation, _⟩
+    a.proclamationLapsed ∧
+      a.anythingDoneUnderProclamationBeforeLapseRemainsValid ∧
+      a.rightsPrivilegesObligationsAndLiabilitiesAcquiredOrIncurredBeforeLapsePreserved := by
+  rcases h hAssigned with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, hProclamation, _⟩
   exact hProclamation ⟨hAssembly, hNCOP⟩
 
 theorem item14_provision_disapproval_preserves_prior_effects
@@ -1488,9 +1522,10 @@ theorem item14_provision_disapproval_preserves_prior_effects
     (hAssigned : a.assignedByPresidentialProclamation)
     (hAssembly : a.nationalAssemblyDisapprovesProvision)
     (hNCOP : a.ncopDisapprovesProvision) :
-    a.provisionLapsed ∧ a.priorActsRemainValid ∧
-      a.acquiredRightsAndIncurredDutiesPreserved := by
-  rcases h hAssigned with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hProvision⟩
+    a.provisionLapsed ∧
+      a.anythingDoneUnderProvisionBeforeLapseRemainsValid ∧
+      a.rightsPrivilegesObligationsAndLiabilitiesAcquiredOrIncurredBeforeLapsePreserved := by
+  rcases h hAssigned with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hProvision⟩
   exact hProvision ⟨hAssembly, hNCOP⟩
 
 /-- Item 15: national administration of legislation outside Parliament's
