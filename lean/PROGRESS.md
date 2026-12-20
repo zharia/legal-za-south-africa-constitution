@@ -1585,3 +1585,11 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Promoted items 23–26 from PARTIAL to MODELLED in the clause audit and synchronized the source inventory and coverage validator. Schedule 6 now has 26 MODELLED and two PARTIAL items; the two remaining partial items are deliberately bounded, and the schedule as a whole remains PARTIAL.
 - CI defect repair: the latest Lean run failed at the item 22 date-substitution proof because it projected one conjunction too far. Corrected the proof projection (five right projections reach the sixth conjunct); subsequent build is the acceptance gate.
 - These are historical transition models. Enactment dates, actual election declarations, officeholder/service-commission abolition instruments, prosecution/sentence records and repeal histories remain matters for documentary reconciliation. No current-law certification is made.
+
+
+## Schedule 6 items 7 and 14 — close-out of all item-level clause audits (20 December 2026)
+
+- Item 7: added a direct theorem over the complete temporary NCOP delegation predicate. This links the verified nine-province table and 90-seat arithmetic to the first-post-election-sitting endpoint, former-senator proportional basis and nomination priority, provincial appointment, first-appointment scope, section 62(1) exception and continued application of former Senate rules where applicable.
+- Item 14: reviewed the existing assignment predicate and its three theorem anchors against all six subitems. The model covers the commencement-time and functional-area gateway, proclamation/designated authority, 10-day tabling in both Houses, necessity-limited adaptations and transfers, reference conversion, prior section 235(8) assignments, both-House disapproval and savings. Promoted its audit from PARTIAL to MODELLED.
+- Promoted item 7 to MODELLED and synchronized the Schedule 6 inventory and validator. All 28 Schedule 6 numbered items now have MODELLED item-level audits; Annexures A–D remain PARTIAL historical models. This does not make Schedule 6 or its annexures a current-law audit.
+- Documentary reconciliation remains for historical party representation and appointments, actual assignment proclamations, tabling, resolutions, and pre-lapse legal effects.
