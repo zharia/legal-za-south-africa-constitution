@@ -1,3 +1,9 @@
+## Schedule 6 items 27–28 — safekeeping and state-property registration (20 December 2026)
+
+- Added direct theorem anchors for the protection of pre-commencement Acts' safekeeping arrangements and the mandatory registration/no-charge consequences following a competent vesting certificate.
+- Upgraded items 27 and 28 to MODELLED at the source-bounded clause level; actual property certificates, title-register entries and current custody arrangements remain fact/current-law verification tasks.
+- Schedule 6 now has seven MODELLED and twenty-one PARTIAL items; all four annexures remain targeted PARTIAL models.
+
 ## Schedule 6 item 1 — definitions and contextual qualifier (20 December 2026)
 
 - Refined Schedule6Definitions to include the global "unless inconsistent with context" qualification, the Republic-territory element of "homeland", its pre-previous-Constitution legislative status, and the four defined terms.
