@@ -1,3 +1,9 @@
+## Source-index correction — Section 95 oath heading (20 December 2026)
+
+- The English source heading is "95 Oath or affirmation": the section number is present but the required period is omitted. The source-index generator now resolves the unique heading by title and retains the punctuation defect as an explicit source-mapping status.
+- Reassigned the sole oath clause from Section 94(2) to Section 95(1), reset its clause path, and mapped it to the existing ExecutiveMemberOath model and direct pre-function oath theorem. Section 94 now contains only its actual continuation clause.
+- Updated the generated source-coverage record and synchronised Chapter 5 audit/remediation rows. Validation pending.
+
 ## Validation — Sections 146–150 source-index and clause-path repair (20 December 2026)
 
 - The English source heading for Section 146 omits its number. The source-index generator now resolves the unique title "Conflicts between national and provincial legislation" while preserving the defect as a heading-number omission; the enacted/source text was not altered.
