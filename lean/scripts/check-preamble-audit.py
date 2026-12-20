@@ -19,7 +19,7 @@ EXPECTED = {
     "P004": (17, 17, ("PreambleAcknowledgement", "preambleAcknowledgements",)),
     "P005": (19, 19, ("PreambleAcknowledgement", "preambleAcknowledgements",)),
     "P006": (21, 21, ("PreambleAdoption.complete", "preamble_adoption_requires_freely_elected_representatives",
-                     "preamble_adoption_identifies_constitution_as_supreme_law_of_republic",
+                     "preamble_adoption_identifies_constitution_as_supreme_law",
                      "preamble_adoption_preserves_all_four_purposes")),
     "P007": (23, 23, ("PreamblePurpose", "preamblePurposes",)),
     "P008": (24, 24, ("PreamblePurpose", "preamblePurposes",)),
