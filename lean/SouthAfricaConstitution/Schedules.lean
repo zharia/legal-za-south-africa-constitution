@@ -1533,7 +1533,6 @@ legislative competence was a temporary bridge, expiring after two years. -/
 structure TransitionalNationalAdministration where
   legislationOutsideParliamentsLegislativePower : Prop
   administeredByNationalExecutiveAtCommencement : Prop
-  administeredByNationalExecutive : Prop
   assignedToProvincialExecutive : Prop
   yearsSinceCommencement : Nat
   remainsCompetentToAdminister : Prop
@@ -1541,8 +1540,6 @@ structure TransitionalNationalAdministration where
 def TransitionalNationalAdministration.compliant
     (a : TransitionalNationalAdministration) : Prop :=
   a.legislationOutsideParliamentsLegislativePower ∧
-  (a.administeredByNationalExecutiveAtCommencement →
-    a.administeredByNationalExecutive ∨ a.assignedToProvincialExecutive) ∧
   (a.remainsCompetentToAdminister ↔
     (a.administeredByNationalExecutiveAtCommencement ∧
       ¬ a.assignedToProvincialExecutive ∧ a.yearsSinceCommencement < 2))
@@ -1554,7 +1551,7 @@ theorem item15_national_competence_continues_before_expiry
     (hNotAssigned : ¬ a.assignedToProvincialExecutive)
     (hBeforeExpiry : a.yearsSinceCommencement < 2) :
     a.remainsCompetentToAdminister := by
-  exact (h.2.2).mpr ⟨hCommencementAuthority,
+  exact (h.2).mpr ⟨hCommencementAuthority,
     hNotAssigned, hBeforeExpiry⟩
 
 theorem item15_national_competence_ends_at_expiry
@@ -1563,7 +1560,7 @@ theorem item15_national_competence_ends_at_expiry
     (hExpired : a.yearsSinceCommencement ≥ 2) :
     ¬ a.remainsCompetentToAdminister := by
   intro hCompetent
-  have hConditions := (h.2.2).mp hCompetent
+  have hConditions := (h.2).mp hCompetent
   exact (Nat.not_lt_of_ge hExpired) hConditions.2.2
 
 /-- Schedule 6 item 15: assignment to a provincial executive ends the
