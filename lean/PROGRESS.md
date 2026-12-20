@@ -1783,3 +1783,10 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - The previous predicate incorrectly required committee-election authority and personnel-employment necessity as conditions of every valid Council. The revised predicate instead constrains those actions only when undertaken.
 - Added separate proof anchors for the two mandatory duties and the two conditional permissions. Updated the Section 160(1) clause audit and remediation record.
 - The clause remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not resolve detailed national committee legislation, staffing facts or the validity of particular institutional acts. Full validation pending.
+
+
+## Section 160(1) CI correction (20 December 2026)
+
+- The first validation of commit `912a445` exposed a source-integration defect: the new Section 160(1) proof anchors duplicated declarations already present beside the governance structure, and a second aggregate theorem referred to a field name removed by the revised structure.
+- Removed the redundant late declarations. Retained the canonical proof anchors adjacent to the structure, including the mandatory Council decision and chairperson duties and the conditional committee/personnel constraints.
+- This is a Lean declaration/field-reference correction; it does not alter the intended legal model. The corrected commit requires a fresh full CI run.

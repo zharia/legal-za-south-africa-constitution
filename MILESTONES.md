@@ -411,3 +411,10 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - The previous predicate incorrectly required committee-election authority and personnel-employment necessity as conditions of every valid Council. The revised predicate instead constrains those actions only when undertaken.
 - Added separate proof anchors for the two mandatory duties and the two conditional permissions. Updated the Section 160(1) clause audit and remediation record.
 - The clause remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not resolve detailed national committee legislation, staffing facts or the validity of particular institutional acts. Full validation pending.
+
+
+## Section 160(1) Lean integration correction (20 December 2026)
+
+- Corrected the duplicate theorem declarations and obsolete committee-permission field reference detected by CI for `912a445`.
+- Kept the original Section 160(1) model and its four direct proof anchors as the single canonical implementation.
+- Full repository validation is pending on the correction commit.

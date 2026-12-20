@@ -1254,27 +1254,6 @@ theorem section159_continuity_excludes_section139_dissolution
     e.councilContinuesUntilNewCouncilDeclared :=
   h.2.2 hNotIntervention
 
-/-- Section 160(1)(a): the Council makes decisions concerning the exercise
-of municipal powers and performance of municipal functions. -/
-theorem section160_council_retains_decision_authority
-    (g : MunicipalCouncilGovernance) (h : g.valid) :
-    g.councilMakesDecisionsOnMunicipalPowersAndFunctions := h.1
-
-/-- Section 160(1)(b): the Council elects its chairperson. -/
-theorem section160_council_must_elect_chairperson
-    (g : MunicipalCouncilGovernance) (h : g.valid) :
-    g.councilElectsChairperson := h.2.1
-
-/-- Section 160(1)(c)–(d): committee election and personnel employment
-are permissions, not freestanding constitutional duties. -/
-theorem section160_committee_and_personnel_powers_are_permissions
-    (g : MunicipalCouncilGovernance) (h : g.valid) :
-    g.mayElectExecutiveAndOtherCommitteesUnderNationalLaw ∧
-      g.mayEmployNecessaryPersonnel :=
-  ⟨h.2.2.1, h.2.2.2⟩
-
-
-
 /-! ## Direct proof anchors for Sections 161–164 -/
 
 /-- Section 161: provincial privileges and immunities are authorised only
