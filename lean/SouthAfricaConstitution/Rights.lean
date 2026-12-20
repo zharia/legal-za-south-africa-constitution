@@ -1545,6 +1545,37 @@ theorem section8_binds_four_institutional_classes :
     section8BoundInstitutions.length = 4 := by rfl
 
 
+theorem section8_bound_institution_classes_are_distinct :
+    section8BoundInstitutions.Nodup := by decide
+
+/-- Section 8(1): for an arbitrary domain of laws, the model requires the
+Bill of Rights to apply to every law and to bind each of the four
+institutional classes expressly named by the text. The law domain and
+institutional facts are abstract inputs; this does not decide whether a
+particular instrument is law or whether a particular body is an organ of state. -/
+structure Section8GeneralApplication (Law : Type) where
+  billOfRightsAppliesToLaw : Law → Prop
+  everyLawIsSubjectToBillOfRights :
+    ∀ law, billOfRightsAppliesToLaw law
+  institutionBound : Section8StateInstitution → Prop
+  everyListedInstitutionIsBound :
+    ∀ institution, institution ∈ section8BoundInstitutions →
+      institutionBound institution
+
+theorem section8_1_applies_to_every_law
+    {Law : Type} (application : Section8GeneralApplication Law)
+    (law : Law) :
+    application.billOfRightsAppliesToLaw law :=
+  application.everyLawIsSubjectToBillOfRights law
+
+theorem section8_1_binds_each_named_institution
+    {Law : Type} (application : Section8GeneralApplication Law)
+    (institution : Section8StateInstitution)
+    (listed : institution ∈ section8BoundInstitutions) :
+    application.institutionBound institution :=
+  application.everyListedInstitutionIsBound institution listed
+
+
 /-! ## Section 8(3)–(4): horizontal application and juristic persons -/
 
 /-- Section 8(3)(a): where legislation does not give effect to a right,
