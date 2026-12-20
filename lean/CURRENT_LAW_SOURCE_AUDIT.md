@@ -11,6 +11,28 @@ The Department's linked consolidated Constitution PDF (Act 108 of 1996) is not a
 
 The Eighteenth Amendment Act was published in GG 49041 on 27 July 2023. Proclamation 321 was published in GG 54901 on 26 June 2026 and says the Act commences "with immediate effect". Erratum Notice 324, GG 54933, published 2 July 2026, supplies the omitted signature particulars and confirms signature at Pretoria on 26 March 2026. The DOJ Acts index records 26 March 2026. The primary documents establish both dates. The remaining uncertainty is the legal construction of "a date fixed by the President by proclamation in the Gazette": whether the operative date is the corrected signature date or Gazette publication. The model uses the amended section 6 text, which was operative no later than 26 June 2026, but does not encode a definitive historical commencement date.
 
+
+## Section 161 and the national municipal-privilege framework
+
+Section 161 of the Constitution states that provincial legislation *may* provide privileges and immunities for Municipal Councils and their members, within the framework of national legislation. That constitutional authorisation must be read with section 28 of the Local Government: Municipal Structures Act 117 of 1998. Section 28(1) requires provincial legislation enacted in terms of section 161 to provide at least:
+
+- councillors' freedom of speech in a Municipal Council and its committees, subject to the relevant Council's rules and orders under Constitution section 160(6);
+- immunity from civil or criminal proceedings, arrest, imprisonment or damages for anything said in, produced before or submitted to the Council or its committees; and
+- the same specified immunity for anything revealed as a result of such statements, productions or submissions.
+
+Section 28(2) provides an interim default: until the contemplated provincial legislation has been enacted, those privileges apply to all Municipal Councils in the province concerned. Thus section 161 itself is permissive, but the national framework imposes minimum legislative requirements and prevents a protection gap pending provincial enactment.
+
+The Constitutional Court's *Swartbooi* judgment treats the statutory privilege as applying to deliberations of the full Council in the course of its legitimate business, not only to legislative functions. *Dikoko* confirms the statutory wording's focus on Council and committee proceedings and leaves open whether protection extends to Council business outside those proceedings or to executive functions. The model must not silently resolve those open questions or treat the privilege as a general immunity for any councillor statement.
+
+**Sources and currency limits**
+
+- [Local Government: Municipal Structures Act 117 of 1998 — official South African Government Act page and original PDF](https://www.gov.za/documents/local-government-municipal-structures-act). The page records commencement on 1 February 1999.
+- [Municipal Structures Act consolidated text, SAFlii (updated to 1 November 2022)](https://www.saflii.org/za/legis/consol_act/lgmsa1998425/). Section 28(1)–(2) contains the minimums and interim rule.
+- [*Swartbooi and Others v Brink and Another (2)* [2003] ZACC 25](https://www3.saflii.org/za/cases/ZACC/2003/25.html), especially paragraphs 8–9 and 13–16.
+- [*Dikoko v Mokhatla* [2006] ZACC 10](https://www3.saflii.org/za/cases/ZACC/2006/10.html), especially paragraphs 9–11, 32–41 and 50.
+
+The available consolidated Act text is stated to be updated to 1 November 2022. The source comparison and Constitutional Court authorities establish the statutory framework and its interpretation, but do not establish a complete current inventory of provincial privilege Acts, their commencement and amendments, or whether every province has enacted legislation contemplated by section 28(1). Section 161 therefore remains historical-source-only for legal-currency purposes. The Lean model records the national minimum and interim fallback only; it does not determine the validity or application of a particular provincial provision.
+
 ## Source hierarchy and use
 
 | Source | What it establishes | What it does not establish | Model treatment |

@@ -1822,3 +1822,12 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Removed the misclassified Section 161 row from the clause audit and its mirrored clause-remediation queue. This does not remove the Section 161 Lean model or proof anchor, nor does it close the substantive legal gap.
 - Section 161 remains documented here as section-level coverage only: provincial legislation is permissive, and any privileges or immunities provided must remain within the framework of national legislation. Identification, commencement, scope and application of the relevant legislation remain open.
 - The Chapter 7 clause audit and queue now retain the exact indexed clause scope. Full validation is required on this correction; no CI success is claimed in advance.
+
+
+## Section 161 statutory framework and authority reconciliation (20 December 2026)
+
+- Reconciled the constitutional permission in section 161 with section 28 of the Local Government: Municipal Structures Act 117 of 1998. The national framework requires provincial legislation to provide minimum freedom-of-speech and immunity protections, subject to Council rules, and supplies an interim default for all Municipal Councils in a province until provincial legislation is enacted.
+- Expanded the Lean model with MunicipalCouncilPrivilegeMinimums and separate proof anchors for the enacted-provincial-law minimums and the interim statutory protection. The earlier generic framework model remains as the high-level constitutional constraint.
+- Added bounded Constitutional Court authority records for Swartbooi [2003] ZACC 25 and Dikoko [2006] ZACC 10. The record distinguishes the protection for full-Council deliberations on legitimate Council business from the questions Dikoko left open concerning activity outside Council/committee proceedings and executive functions.
+- Updated the case-law register validator to expect 21 authority records: 13 targeted propositions, one interpretive-lineage model and seven initial references. No authority is represented as fully integrated.
+- Remaining work: inventory provincial privilege legislation and verify enactment, commencement and amendments province by province; complete subsequent-treatment review; and assess any particular privilege claim against the statutory and judicial limits. No current-law or factual-compliance conclusion is claimed.

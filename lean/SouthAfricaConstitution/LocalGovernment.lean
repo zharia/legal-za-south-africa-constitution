@@ -896,10 +896,11 @@ theorem section163_requires_all_three_participation_procedures
       o.section221ProcessParticipationProcedureDetermined := by
   exact ⟨h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2⟩
 
-/-- Section 161: provincial legislation may provide Municipal Councils
-and their members with privileges and immunities, but only within the
-framework of national legislation. The Constitution does not itself require
-a province to enact such legislation. -/
+/-- Section 161 is permissive at constitutional level. Read with
+section 28 of the Local Government: Municipal Structures Act 117 of 1998,
+however, provincial legislation must provide at least the statutory minimum
+privileges and immunities; the national Act also supplies an interim default
+until provincial legislation is enacted. -/
 structure MunicipalCouncilPrivilegeFramework where
   nationalLegislationFrameworkExists : Prop
   provincialLegislationWithinNationalFramework : Prop
@@ -917,6 +918,61 @@ theorem section161_provincial_privileges_require_national_framework
     p.privilegesOrImmunitiesProvided →
       p.nationalLegislationFrameworkExists ∧
       p.provincialLegislationWithinNationalFramework := h
+
+
+/-- Section 161 read with section 28 of the Local Government: Municipal
+Structures Act 117 of 1998. The national framework requires provincial
+legislation, when enacted, to provide the stated minimum protections. Until
+that provincial legislation is enacted, the statutory privileges apply to
+all Municipal Councils in the province. This models the statutory floor and
+interim default, not the content or commencement of any particular provincial
+Act or the complete judicial interpretation of the privilege. -/
+structure MunicipalCouncilPrivilegeMinimums where
+  provincialLegislationEnacted : Prop
+  provincialLegislationWithinNationalFramework : Prop
+  provincialLawProvidesFreedomOfSpeech : Prop
+  freedomOfSpeechSubjectToCouncilRulesAndOrders : Prop
+  provincialLawProvidesSpecifiedImmunity : Prop
+  immunityCoversCouncilAndCommitteeStatements : Prop
+  immunityCoversConsequentRevelations : Prop
+  interimPrivilegesApplyToAllMunicipalCouncilsInProvince : Prop
+
+def MunicipalCouncilPrivilegeMinimums.compliant
+    (f : MunicipalCouncilPrivilegeMinimums) : Prop :=
+  (f.provincialLegislationEnacted →
+    f.provincialLegislationWithinNationalFramework ∧
+    f.provincialLawProvidesFreedomOfSpeech ∧
+    f.freedomOfSpeechSubjectToCouncilRulesAndOrders ∧
+    f.provincialLawProvidesSpecifiedImmunity ∧
+    f.immunityCoversCouncilAndCommitteeStatements ∧
+    f.immunityCoversConsequentRevelations) ∧
+  (¬ f.provincialLegislationEnacted →
+    f.interimPrivilegesApplyToAllMunicipalCouncilsInProvince)
+
+/-- Section 28(1): enacted provincial legislation must meet the national
+minimum for freedom of speech, subject to Council rules, and specified
+immunity for Council/committee statements and resulting revelations. -/
+theorem section161_national_framework_requires_provincial_minimums
+    (f : MunicipalCouncilPrivilegeMinimums)
+    (h : f.compliant)
+    (hProvincialLaw : f.provincialLegislationEnacted) :
+    f.provincialLegislationWithinNationalFramework ∧
+    f.provincialLawProvidesFreedomOfSpeech ∧
+    f.freedomOfSpeechSubjectToCouncilRulesAndOrders ∧
+    f.provincialLawProvidesSpecifiedImmunity ∧
+    f.immunityCoversCouncilAndCommitteeStatements ∧
+    f.immunityCoversConsequentRevelations :=
+  h.1 hProvincialLaw
+
+/-- Section 28(2): the national statutory privileges apply to every
+Municipal Council in a province until the contemplated provincial law is
+enacted. -/
+theorem section161_interim_privileges_apply_until_provincial_law
+    (f : MunicipalCouncilPrivilegeMinimums)
+    (h : f.compliant)
+    (hNoProvincialLaw : ¬ f.provincialLegislationEnacted) :
+    f.interimPrivilegesApplyToAllMunicipalCouncilsInProvince :=
+  h.2 hNoProvincialLaw
 
 /-- Section 164: residual local-government matters may be prescribed by
 national legislation or by provincial legislation within the framework of

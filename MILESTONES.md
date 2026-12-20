@@ -450,3 +450,11 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - Removed the misclassified Section 161 row from the clause audit and its mirrored clause-remediation queue. This does not remove the Section 161 Lean model or proof anchor, nor does it close the substantive legal gap.
 - Section 161 remains documented here as section-level coverage only: provincial legislation is permissive, and any privileges or immunities provided must remain within the framework of national legislation. Identification, commencement, scope and application of the relevant legislation remain open.
 - The Chapter 7 clause audit and queue now retain the exact indexed clause scope. Full validation is required on this correction; no CI success is claimed in advance.
+
+
+## Section 161 statutory framework and authority reconciliation (20 December 2026)
+
+- Reconciled Constitution section 161 with section 28 of the Local Government: Municipal Structures Act 117 of 1998. Provincial legislation must provide the statutory minimum protections; until enacted, section 28(2) applies the privileges to all Municipal Councils in the province.
+- Added Lean representation of the national minimums and interim fallback, with separate proof anchors.
+- Registered Swartbooi [2003] ZACC 25 and Dikoko [2006] ZACC 10 as bounded initial authority references. The recorded scope preserves Dikoko's express reservation of questions about protection outside Council/committee proceedings and executive functions.
+- Provincial enactment/commencement inventory, amendments and later-treatment review remain open. Section 161 remains historical-source-only for currency purposes.
