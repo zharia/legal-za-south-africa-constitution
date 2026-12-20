@@ -20,7 +20,8 @@ def TraditionalLeadershipRecognition.compliant
     (r : TraditionalLeadershipRecognition) : Prop :=
   r.institutionStatusAndRoleRecognisedAccordingToCustomaryLaw ∧
   r.recognitionSubjectToConstitution ∧
-  r.traditionalAuthoritySubjectToApplicableLegislationAndCustoms
+  r.traditionalAuthoritySubjectToApplicableLegislationAndCustoms ∧
+  r.applicableLegislationAndCustomsIncludeAmendmentsAndRepeal
 
 /-- Ontology: `ZA-CONST:LegalNorm`, `ZA-CONST:Procedure` and `ZA-CONST:Interpretation`. Section 211(3): courts apply customary law when applicable, subject to
 the Constitution and legislation specifically dealing with customary law. -/
@@ -74,5 +75,61 @@ def TraditionalLeadershipBodyEstablishment.valid
   (b.body = .councilOfTraditionalLeaders →
     b.authority = .nationalLegislationOnly) ∧
   b.dealsWithTraditionalLeadershipOrCustomaryLawOrCommunityCustoms
+
+
+/-! ## Clause-level proof anchors: Sections 211–212 -/
+
+/-- Section 211(1): the institution, status and role of traditional
+leadership are recognised according to customary law, subject to the
+Constitution. -/
+theorem section211_traditional_leadership_recognition
+    (r : TraditionalLeadershipRecognition) (h : r.compliant) :
+    r.institutionStatusAndRoleRecognisedAccordingToCustomaryLaw ∧
+    r.recognitionSubjectToConstitution ∧
+    r.traditionalAuthoritySubjectToApplicableLegislationAndCustoms ∧
+    r.applicableLegislationAndCustomsIncludeAmendmentsAndRepeal := h
+
+/-- Section 211(2): applicable legislation and customs include amendments
+and repeals; the source's express temporal qualification is retained. -/
+theorem section211_customary_authority_temporal_scope
+    (r : TraditionalLeadershipRecognition) (h : r.compliant) :
+    r.applicableLegislationAndCustomsIncludeAmendmentsAndRepeal := h.2.2.2
+
+/-- Section 211(3): where customary law is applicable, courts apply it
+subject to the Constitution and legislation specifically dealing with it. -/
+theorem section211_court_application_of_customary_law
+    (a : CustomaryLawApplication) (h : a.compliant) :
+    a.customaryLawApplicable →
+      a.courtAppliesCustomaryLaw ∧
+      a.consistentWithConstitution ∧
+      a.compliesWithLegislationSpecificallyDealingWithCustomaryLaw := h
+
+/-- Section 212(1): national legislation may provide a local institutional
+role for traditional leadership on matters affecting local communities. -/
+theorem section212_local_traditional_leadership_role
+    (r : TraditionalLeadershipLocalRole) (h : r.authorised) :
+    r.nationalLegislationProvidesLocalInstitutionalRole ∧
+    r.concernsMattersAffectingLocalCommunities := h
+
+/-- Section 212(2)(a): houses may be established by national or provincial
+legislation for the specified traditional-leadership/customary-law matters. -/
+theorem section212_house_establishment_authority
+    (b : TraditionalLeadershipBodyEstablishment)
+    (h : b.valid) (isHouse : b.body = .houseOfTraditionalLeaders) :
+    b.authority = .nationalOrProvincialLegislation := h.1 isHouse
+
+/-- Section 212(2)(b): a council of traditional leaders may be established
+only by national legislation for the specified subject matters. -/
+theorem section212_council_establishment_authority
+    (b : TraditionalLeadershipBodyEstablishment)
+    (h : b.valid) (isCouncil : b.body = .councilOfTraditionalLeaders) :
+    b.authority = .nationalLegislationOnly := h.2.1 isCouncil
+
+/-- Section 212(2): each permitted representative body is directed to
+traditional leadership, customary law or the customs of relevant communities. -/
+theorem section212_representative_body_subject_matter
+    (b : TraditionalLeadershipBodyEstablishment) (h : b.valid) :
+    b.dealsWithTraditionalLeadershipOrCustomaryLawOrCommunityCustoms := h.2.2
+
 
 end SouthAfricaConstitution.TraditionalLeadership
