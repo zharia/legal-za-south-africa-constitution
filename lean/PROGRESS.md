@@ -1542,3 +1542,11 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Added six theorem anchors covering the exact eight-institution catalogue, institution/office-holder continuity, both section 75 repeal routes, the JSC membership endpoint and Volkstaat Council/member continuity.
 - The source's 1998 amendment note to the Human Rights Commission entry remains a provenance fact. Item 20 remains MODELLED / NOT_A_CURRENT_LAW_AUDIT; actual appointments, repeal dates, later amendments and legal effects remain outstanding.
 - Validation: committed directly to master; full Lean CI and repository guards are the acceptance gate.
+
+
+## Schedule 6 item 15 — proof projection repair (20 December 2026)
+
+- The first full Lean build after the item 16 increment exposed stale conjunction projections in three item 15 theorems. The model's compliance predicate now has only one outer conjunction, with the competence equivalence at h.2; two theorems still attempted to project h.2.2.
+- Corrected the assignment-termination and two-year-lapse proofs to use the exact current predicate shape. The pre-expiry proof already used the correct h.2 projection.
+- This was a proof implementation defect, not a change to the constitutional rule or its assumptions. The exact source-derived rule remains: national administrative competence requires commencement-time national administration, no provincial assignment, and a period strictly before two years.
+- Full Lean CI is the acceptance gate for the repair and the item 16/item 20 additions.
