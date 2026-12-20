@@ -1728,3 +1728,11 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Root cause: the four Section 151 queue rows had copied the Chapter 7 audit's `operative_rule_assessment` into the queue's `unresolved_gap` column, and the audit's `unresolved_gap` into `legal_currency_status`. Earlier reconciliation had matched the wrong values rather than the queue schema's actual fields.
 - Corrected all four rows: queue `unresolved_gap` now carries the exact audit `unresolved_gap`; queue `legal_currency_status` is `HISTORICAL_SOURCE_ONLY`. Retained the queue's separate operative-rule assessment and all work statuses. No Lean semantics or legal conclusions changed.
 - The next full workflow is the acceptance gate. All four Section 151 clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+
+## Full remediation-queue audit-trace reconciliation (20 December 2026)
+
+- The full Lean workflow for commit `2090b80` built all 37 Lean targets and passed source, chapter, ontology, schedule and coverage guards, then failed the remediation queue validator at Chapter 7, section 152(1), declaration-trace parity.
+- Compared all 1,555 PARTIAL queue entries against the canonical audits for Chapters 1–13. The repository-wide comparison found 86 stale metadata fields across 80 rows: 78 declaration traces, 8 unresolved-gap traces and 0 legal-currency traces. All discrepancies were in Chapter 7; other chapters were already in parity.
+- Reconciled those fields directly from the matching canonical Chapter 7 audit records. Preserved operative-rule assessments, required remediation, completion gates and work statuses. No Lean model semantics or substantive legal classifications changed.
+- The queue retains one-to-one cardinality with the 1,555 PARTIAL audit entries. A fresh full Lean workflow is required to establish validator acceptance; no pass is claimed yet.
