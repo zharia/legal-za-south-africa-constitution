@@ -1,3 +1,10 @@
+## Schedule 2 — complete oath-event binding (20 December 2026)
+
+- Added event-level theorem anchors that bind each Schedule 2 office to the correct commitment record, distinguish oath from solemn affirmation, and prove the prescribed administering-authority routes.
+- Explicitly anchored the President/Deputy President presence requirement, legislative-member vacancy alternative, new-Chief-Justice swearing route and national-law route for other judicial officers.
+- Updated all six Schedule 2 audit rows and the schedule coverage register. The formal model now binds the complete event structure; current-law certification and proof that a particular office-holder actually took the oath remain open.
+- Validation pending.
+
 ## Schedule 1 — National Flag illustration review (20 December 2026)
 
 - Retrieved and visually inspected the exact repository illustration referenced by en/schedule-1.md. The monochrome diagram labels all six prescribed colours and qualitatively matches the flag's Y-band orientation, hoist-side triangle, edging and upper/lower band arrangement.
