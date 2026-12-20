@@ -972,6 +972,24 @@ theorem section158_national_assembly_disqualifications_exclude
       ¬ m.disqualifiedUnderSection47_1_c_d_or_e :=
   ⟨h.2.2.2.1, h.2.2.2.2.1⟩
 
+/-- Section 158(1)(d): legislative membership is incompatible with
+Municipal Council membership except for the express local-government NCOP
+representative exception. -/
+theorem section158_legislative_membership_requires_exception
+    (m : MunicipalCouncilMembership) (h : m.eligible) :
+    ¬ (m.memberOfNationalAssembly ∨ m.ncopDelegate ∨
+        m.provincialLegislatureMember) ∨
+      m.localGovernmentNCOPRepresentative :=
+  h.2.2.2.2.2.1
+
+/-- Section 158(1)(e): membership of another Municipal Council is
+incompatible except when representing that Council in a different category. -/
+theorem section158_other_council_membership_requires_different_category
+    (m : MunicipalCouncilMembership) (h : m.eligible) :
+    ¬ m.memberOfAnotherMunicipalCouncil ∨
+      m.representsCouncilInDifferentCategoryMunicipality :=
+  h.2.2.2.2.2.2
+
 /-- Section 158(2): the candidacy exception is confined to the four
 specified incompatibility classes and cannot override subsection (1)(c). -/
 theorem section158_candidate_exception_is_bounded
@@ -994,12 +1012,6 @@ theorem section158_candidate_exception_is_bounded
   rcases h with hEligible | hException
   · exact False.elim (hNotEligible hEligible)
   · exact hException
-
-/-- Section 158(3): a Municipal Council vacancy is filled under national
-legislation. -/
-theorem section158_vacancies_filled_under_national_legislation
-    (m : MunicipalCouncilMembership) (h : m.vacancyFilledUnderNationalLegislation) :
-    m.vacancyFilledUnderNationalLegislation := h
 
 /-- Section 159(1): the Council term is capped at five years. -/
 theorem section159_council_term_cannot_exceed_five_years
