@@ -1,3 +1,11 @@
+## Latest increment — Chapter 11, Sections 198–210 formalisation and defect correction (20 December 2026)
+
+- Corrected Section 201(3) modelling: prompt and appropriately detailed notice to Parliament is now mandatory for every covered deployment; the first-seven-days non-sitting condition adds the oversight-committee notification rather than displacing Parliament's notification.
+- Corrected Section 203(1) modelling by adding prompt and appropriately detailed Parliamentary notification as an express validity requirement for a state-of-national-defence declaration.
+- Added direct Lean theorem anchors for the Section 198 national-security principles; Section 199 service classes and conduct rules; defence mandate, political responsibility, deployment, command and national-defence declaration; police objects/framework, national policy, provincial oversight and commissioner control; civilian police secretariat; intelligence establishment and civilian oversight.
+- Updated existing Chapter 11 clause-audit and remediation declaration mappings by section. All clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN; no current-law or factual-compliance claim is made.
+- Validation pending; no Lean or repository pass is claimed.
+
 ## Validation repair — Chapter 9 ontology mapping (20 December 2026)
 
 - Corrected ontology mapping MAP-026 after CI identified four undeclared concept identifiers. The mapping now uses only the four canonical ontology concepts already registered for the Chapter 9 module; the ontology validator was not weakened and no concepts were fabricated.
