@@ -357,3 +357,7 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 
 - [x] **Schedule 6 Annexure C — provincial Government of National Unity:** decomposed section 132(1)–(8) and section 136(3)–(6) into dedicated governance, consensus/decision-precedence and accountability models with theorem anchors. Reused the shared section 91(9) quota/surplus model. Annexure C remains PARTIAL / HISTORICAL_TRANSITIONAL_SOURCE pending historical event evidence and temporal reconciliation.
 - [x] **Clause-remediation queue trace repair:** corrected the Section 151(1) declaration trace to match the canonical Chapter 7 audit after CI exposed drift; no clause status or substantive model was changed. Fresh CI remains the acceptance gate.
+
+
+- [x] **Schedule 6 Annexure D — former-Constitution amendments:** decomposed the seven amended provisions into targeted models covering policing command, former-force integration, Defence Force mandate, public-service continuity/review, rationalisation and asset/liability devolution. Added theorem anchors and expanded the Schedule 6 audit. Annexure D remains PARTIAL / HISTORICAL_TRANSITIONAL_SOURCE; historical facts and current legal effect are not inferred.
+- [x] **Section 151(1) remediation queue trace:** synchronized both the declaration and unresolved-gap fields to the canonical Chapter 7 audit after CI exposed the remaining drift; validator and legal status remain unchanged.

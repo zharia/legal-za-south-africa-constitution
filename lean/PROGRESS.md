@@ -1695,3 +1695,13 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Updated the Annexure C audit row. It remains PARTIAL / HISTORICAL_TRANSITIONAL_SOURCE: actual provincial appointments and events, the historical expiry trigger, and later legal survival/current effect are not established by this model.
 - Ontology impact reviewed: no new reusable ontology concept or relation is introduced; the work refines existing institution, party, portfolio, appointment, accountability and policy concepts.
 - The prior website deployment passed ([50572582672](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50572582672)); the fresh Lean run for this commit is the acceptance gate.
+
+
+## Schedule 6 Annexure D — provision-level former-Constitution amendment model (20 December 2026)
+
+- Diagnosed the failed Lean workflow for commit 5986284. The Lean compiler completed all 37 targets; the failure was the Section 151(1) remediation queue's unresolved-gap trace, not a Lean proof failure. The earlier repair had updated the declaration trace but not the unresolved-gap trace. Both queue fields are now synchronized to the canonical Chapter 7 audit; the validator remains unchanged.
+- Decomposed Annexure D's seven amendments into bounded models: national commissioner directions/functions and provincial public-order deployment; provincial commissioner subordination to section 218; former armed-force personnel-list and political-organisation transitional conditions; Defence Force mandate and public-service/security-service continuity; the President's historical review commission and its date/scope/remedy conditions; national/provincial administration rationalisation and cooperation; and devolution of former-force assets, rights, duties and liabilities subject to law and ministerial directions.
+- Added theorem anchors for national policing, historical review, rationalisation and former-force devolution. Retained the existing seven-section amendment inventory.
+- Updated the Annexure D audit and this progress record. Annexure D remains PARTIAL / HISTORICAL_TRANSITIONAL_SOURCE: source text describes amendments to the former 1993 Constitution; actual eligibility, appointments, commission decisions, institutional rationalisation and transfers are historical/factual questions, and no present-day effect is inferred.
+- Ontology impact reviewed: no new ontology primitive required; models refine existing policing, public service, defence, appointment, commission, asset and liability concepts.
+- Fresh Lean and deployment workflows are the acceptance gate for this commit.

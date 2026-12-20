@@ -3448,4 +3448,145 @@ def Schedule6AnnexureD.valid (d : Schedule6AnnexureD) : Prop :=
   d.section237NationalResponsibilityExercisedWithProvincialCooperation ∧
   d.section239FormerForceAssetsRightsDutiesAndLiabilitiesDevolveToSANDF
 
+
+
+/-- Annexure D item 1: the amended section 218(1) places the National
+Commissioner under the Minister's directions and specifies national
+commissioner appointment, specialised national investigations and a public
+order unit deployed at the Provincial Commissioner's request. -/
+structure Schedule6AnnexureDNationalPolicing where
+  nationalCommissionerSubjectToMinisterialDirections : Prop
+  nationalCommissionerAppointsProvincialCommissioners : Prop
+  nationalCommissionerHandlesOrganisedOrNationallySpecialisedCrime : Prop
+  nationalPublicOrderUnitEstablishedAndMaintained : Prop
+  publicOrderUnitDeploymentRequiresProvincialCommissionerRequest : Prop
+
+def Schedule6AnnexureDNationalPolicing.valid
+    (p : Schedule6AnnexureDNationalPolicing) : Prop :=
+  p.nationalCommissionerSubjectToMinisterialDirections ∧
+  p.nationalCommissionerAppointsProvincialCommissioners ∧
+  p.nationalCommissionerHandlesOrganisedOrNationallySpecialisedCrime ∧
+  p.nationalPublicOrderUnitEstablishedAndMaintained ∧
+  p.publicOrderUnitDeploymentRequiresProvincialCommissionerRequest
+
+/-- Annexure D item 2: the provincial command provision is expressly made
+subject to section 218(1), preserving the national/provincial relationship
+created by the amended text. -/
+structure Schedule6AnnexureDProvincialPolicing where
+  provincialCommissionerResponsibilitiesSubjectToSection218 : Prop
+
+def Schedule6AnnexureDProvincialPolicing.valid
+    (p : Schedule6AnnexureDProvincialPolicing) : Prop :=
+  p.provincialCommissionerResponsibilitiesSubjectToSection218
+
+/-- Annexure D item 3: the former armed-force integration proviso is
+extended to a defined post-commencement/pre-adoption personnel-list window,
+subject to the political organisation's specified transitional participation. -/
+structure Schedule6AnnexureDFormerForceIntegration where
+  personnelListSubmittedAfter1993ConstitutionCommencement : Prop
+  personnelListSubmittedBeforeNewTextAdoption : Prop
+  associatedPoliticalOrganisationParticipatedInTECOrFirstElection : Prop
+  provisoAppliesOnlyWhenAllTransitionalConditionsHold : Prop
+
+def Schedule6AnnexureDFormerForceIntegration.valid
+    (f : Schedule6AnnexureDFormerForceIntegration) : Prop :=
+  f.personnelListSubmittedAfter1993ConstitutionCommencement ∧
+  f.personnelListSubmittedBeforeNewTextAdoption ∧
+  f.associatedPoliticalOrganisationParticipatedInTECOrFirstElection ∧
+  f.provisoAppliesOnlyWhenAllTransitionalConditionsHold
+
+/-- Annexure D items 4–5: the Defence Force's mandate is tied to the
+national interest and Chapter 11; continuity of inherited public institutions
+is preserved pending abolition, incorporation, integration or rationalisation.
+The replacement of "this Constitution" is recorded as a terminology operation. -/
+structure Schedule6AnnexureDDefenceAndPublicServiceContinuity where
+  defenceForceActsSolelyInNationalInterest : Prop
+  defenceForceFunctionsGovernedByChapter11 : Prop
+  inheritedPublicAndSecurityInstitutionsContinueUnderApplicableLegislation : Prop
+  continuityEndsOnAbolitionIncorporationIntegrationOrRationalisation : Prop
+  section236ReferencesUpdatedToNewConstitution : Prop
+
+def Schedule6AnnexureDDefenceAndPublicServiceContinuity.valid
+    (d : Schedule6AnnexureDDefenceAndPublicServiceContinuity) : Prop :=
+  d.defenceForceActsSolelyInNationalInterest ∧
+  d.defenceForceFunctionsGovernedByChapter11 ∧
+  d.inheritedPublicAndSecurityInstitutionsContinueUnderApplicableLegislation ∧
+  d.continuityEndsOnAbolitionIncorporationIntegrationOrRationalisation ∧
+  d.section236ReferencesUpdatedToNewConstitution
+
+/-- Annexure D item 5(2): the President may establish a commission to review
+specified contracts, appointments, promotions and service-benefit awards in
+the stated 1993–1994 period; alteration is conditional on impropriety or lack
+of justification in the circumstances. -/
+structure Schedule6AnnexureDHistoricalReviewCommission where
+  presidentialCommissionAppointmentIsDiscretionary : Prop
+  reviewPeriodIs27April1993Through30September1994 : Prop
+  reviewCoversContractsAppointmentsPromotionsAndServiceBenefits : Prop
+  reviewMayReverseOrAlterIfNotProperOrJustifiable : Prop
+
+def Schedule6AnnexureDHistoricalReviewCommission.valid
+    (r : Schedule6AnnexureDHistoricalReviewCommission) : Prop :=
+  r.presidentialCommissionAppointmentIsDiscretionary ∧
+  r.reviewPeriodIs27April1993Through30September1994 ∧
+  r.reviewCoversContractsAppointmentsPromotionsAndServiceBenefits ∧
+  r.reviewMayReverseOrAlterIfNotProperOrJustifiable
+
+/-- Annexure D item 6: rationalisation is directed towards effective national
+and provincial administrations; institutional responsibility is national,
+exercised in cooperation with provincial governments. -/
+structure Schedule6AnnexureDRationalisation where
+  effectiveNationalAdministrationForNationalJurisdiction : Prop
+  effectiveAdministrationForEachProvince : Prop
+  nationalGovernmentHoldsInstitutionalResponsibility : Prop
+  nationalResponsibilityExercisedInCooperationWithProvinces : Prop
+
+def Schedule6AnnexureDRationalisation.valid
+    (r : Schedule6AnnexureDRationalisation) : Prop :=
+  r.effectiveNationalAdministrationForNationalJurisdiction ∧
+  r.effectiveAdministrationForEachProvince ∧
+  r.nationalGovernmentHoldsInstitutionalResponsibility ∧
+  r.nationalResponsibilityExercisedInCooperationWithProvinces
+
+/-- Annexure D item 7: subject to applicable law and the Defence Minister's
+directions, the specified former-force assets, rights, duties and liabilities
+devolve upon the National Defence Force. -/
+structure Schedule6AnnexureDFormerForceDevolution where
+  devolutionIsSubjectToApplicableLaw : Prop
+  devolutionFollowsMinisterOfDefenceDirections : Prop
+  assetsRightsDutiesAndLiabilitiesDevolveToNationalDefenceForce : Prop
+
+def Schedule6AnnexureDFormerForceDevolution.valid
+    (d : Schedule6AnnexureDFormerForceDevolution) : Prop :=
+  d.devolutionIsSubjectToApplicableLaw ∧
+  d.devolutionFollowsMinisterOfDefenceDirections ∧
+  d.assetsRightsDutiesAndLiabilitiesDevolveToNationalDefenceForce
+
+theorem schedule6_annexure_d_national_policing_is_source_bounded
+    (p : Schedule6AnnexureDNationalPolicing) (h : p.valid) :
+    p.nationalCommissionerSubjectToMinisterialDirections ∧
+    p.nationalCommissionerAppointsProvincialCommissioners ∧
+    p.nationalCommissionerHandlesOrganisedOrNationallySpecialisedCrime ∧
+    p.nationalPublicOrderUnitEstablishedAndMaintained ∧
+    p.publicOrderUnitDeploymentRequiresProvincialCommissionerRequest := h
+
+theorem schedule6_annexure_d_historical_review_is_source_bounded
+    (r : Schedule6AnnexureDHistoricalReviewCommission) (h : r.valid) :
+    r.presidentialCommissionAppointmentIsDiscretionary ∧
+    r.reviewPeriodIs27April1993Through30September1994 ∧
+    r.reviewCoversContractsAppointmentsPromotionsAndServiceBenefits ∧
+    r.reviewMayReverseOrAlterIfNotProperOrJustifiable := h
+
+theorem schedule6_annexure_d_rationalisation_is_source_bounded
+    (r : Schedule6AnnexureDRationalisation) (h : r.valid) :
+    r.effectiveNationalAdministrationForNationalJurisdiction ∧
+    r.effectiveAdministrationForEachProvince ∧
+    r.nationalGovernmentHoldsInstitutionalResponsibility ∧
+    r.nationalResponsibilityExercisedInCooperationWithProvinces := h
+
+theorem schedule6_annexure_d_former_force_devolution_is_source_bounded
+    (d : Schedule6AnnexureDFormerForceDevolution) (h : d.valid) :
+    d.devolutionIsSubjectToApplicableLaw ∧
+    d.devolutionFollowsMinisterOfDefenceDirections ∧
+    d.assetsRightsDutiesAndLiabilitiesDevolveToNationalDefenceForce := h
+
 end SouthAfricaConstitution.Schedules
