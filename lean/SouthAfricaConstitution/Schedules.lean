@@ -2049,6 +2049,21 @@ def TransitionalStatePropertyRegistration.valid
     p.registrarMakesNecessaryRegisterAndTitleEntries ∧
     p.noDutyFeeOrOtherChargePayable
 
+/-- Schedule 6 item 27: the new constitutional custody provisions do
+not disturb the safekeeping arrangements for Acts passed before commencement. -/
+theorem schedule6_item27_precommencement_act_safekeeping
+    (s : TransitionalActSafekeeping) (h : s.valid) :
+    s.preCommencementActsRemainUnderExistingSafekeepingArrangements := h
+
+/-- Schedule 6 item 28: once a competent authority certifies vesting under
+former section 239, the registrar must make the necessary entries and no
+registration duty, fee or other charge is payable. -/
+theorem schedule6_item28_certificate_registration_and_no_charge
+    (p : TransitionalStatePropertyRegistration) (h : p.valid)
+    (hCertificate : p.competentAuthorityCertifiesVestingUnderFormerSection239) :
+    p.registrarMakesNecessaryRegisterAndTitleEntries ∧
+    p.noDutyFeeOrOtherChargePayable := h hCertificate
+
 /-! ### Schedule 6 Annexures A–D: substantive transition subjects -/
 
 /-- Annexure A amended the former Schedule 2 election system: half the
