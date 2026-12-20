@@ -1942,3 +1942,12 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Added a parameterised universal-scope model: every person within the Republic is within the rights-bearing scope of the Bill of Rights. The model deliberately does not claim that each person holds every right regardless of the holder qualifications in individual rights provisions.
 - Added the universal-scope theorem, updated the section 7(1) clause audit and formalisation checklist. The row remains PARTIAL because doctrinal meaning, right-specific eligibility, current-law concordance and factual application are not settled by this textual model.
 - Validation for the section 7(1) addition is pending its own CI run. No coverage totals are promoted and no claim is made that section 7 or Gate 2 is complete.
+
+
+## Section 8(1) universal application and institutional scope (20 December 2026)
+
+- Continued Gate 2 in canonical order after section 7(1). The section 8(1) audit row still recorded only section-level mapping, although the source clause supplies two determinate universal rules.
+- Added a parameterised model over an abstract domain of laws: every member of that domain is subject to the Bill of Rights. This preserves the universal quantifier without deciding whether a particular instrument qualifies as law.
+- Retained the four expressly named institutional classes (legislature, executive, judiciary and organs of state), added a duplicate-free proof for the catalogue, and added separate theorems for universal application and binding effect.
+- Updated the section 8(1) audit row and formalisation checklist. The row remains PARTIAL because the classification of particular laws and bodies, detailed legal effect, interpretive qualifications, amendment concordance and factual application remain open.
+- The section 7(1) and section 8(1) model changes have individual successful preliminary builds on their Lean source commits; the full CI runs for the final audit/documentation commits are pending. No coverage totals are promoted.
