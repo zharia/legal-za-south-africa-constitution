@@ -886,6 +886,14 @@ theorem section155_requires_provincial_establishment_and_support
     rcases h with ⟨_, _, _, _, _, _, hEstablish, hMonitor, hCapacity, _⟩
     exact ⟨hEstablish, hMonitor, hCapacity⟩
 
+/-- Section 155(5): provincial legislation determines the types of
+municipality to be established in the province. -/
+theorem section155_provincial_law_determines_municipality_types
+    (f : MunicipalEstablishmentFramework) (h : f.valid) :
+    f.provincialLawDeterminesMunicipalityTypes := by
+  rcases h with ⟨_, _, _, _, _, hProvincialLaw, _, _, _, _⟩
+  exact hProvincialLaw
+
 /-- Section 156: a municipality must satisfy the competence condition
 associated with the selected Schedule or legislative-assignment basis. -/
 theorem section156_requires_selected_competence_basis
