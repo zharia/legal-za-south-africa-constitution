@@ -1,3 +1,10 @@
+## Schedule 6 item 2 — existing-law continuity and application scope (20 December 2026)
+
+- Refined ExistingLawContinuity so old-order legislation may have wider territorial or other application only where subsequently amended to do so; the previous model incorrectly treated non-expansion as unconditional.
+- Added a direct theorem for the full item 2 rule: continuation versus amendment/repeal, constitutional consistency, the conditional application limit and continuity of the previously responsible administering authority.
+- Upgraded item 2 to MODELLED at the source-bounded clause level. Instrument-specific survival, amendment history, administration and current legal effect remain open.
+- Schedule 6 now has eight MODELLED and twenty PARTIAL items.
+
 ## Schedule 6 items 27–28 — safekeeping and state-property registration (20 December 2026)
 
 - Added direct theorem anchors for the protection of pre-commencement Acts' safekeeping arrangements and the mandatory registration/no-charge consequences following a competent vesting certificate.
