@@ -1,0 +1,123 @@
+# Golden Path — complete constitutional formalisation
+
+**Mission:** complete the faithful, source-traceable Lean 4 formalisation of the Constitution of the Republic of South Africa, 1996, including its operative amendments, schedules and annexures. This is the controlling execution plan for the repository. Work not advancing one of the gates below is out of scope.
+
+## Governing rule
+
+The enacted constitutional text is the canonical object. Formalisation must distinguish:
+
+1. **Text** — what the Constitution expressly provides, including actors, powers, duties, permissions, prohibitions, conditions, exceptions, procedures, thresholds, deadlines and cross-references.
+2. **Amendment state** — when each provision was inserted, substituted, amended, repealed or brought into force, including savings and transitional effects.
+3. **Interpretation** — binding judicial propositions and any genuinely necessary interpretive premise, kept distinct from the text.
+4. **Assumptions and evidence** — facts, statutory implementation, institutional practice and evaluative inputs that the formal model cannot establish from the constitutional text.
+5. **Derivation** — what follows from the foregoing premises, proved by Lean rather than asserted in commentary.
+
+No model may silently turn a contested interpretation, factual assumption, secondary commentary or historical rule into constitutional text or current law. MODELLED means the stated source-bounded rule is represented and anchored; it does not certify legal currency, factual compliance or the correctness of every possible interpretation.
+
+## Current baseline
+
+The canonical source inventory and build controls already exist. The latest coverage report records **1,700 clause/text records**:
+
+- 1,579 numbered records: **1,555 PARTIAL and 24 MODELLED**.
+- 121 unnumbered records: **40 MODELLED, 1 PARTIAL and 80 UNASSESSED**.
+- Aggregate: **1,556 PARTIAL, 64 MODELLED and 80 UNASSESSED**.
+- All fourteen numbered chapter audits are historical-source-only. Chapters 1–13 remain PARTIAL; Chapter 14 has 24 source-bounded MODELLED records.
+- All 243 section headings are indexed, but source heading defects and unnumbered text are separately classified.
+- Schedule 2 has six item-level MODELLED records. Schedules 1, 1A, 3–7 and Annexures A–D still contain substantive or evidential gaps. Schedule 6 item-level model anchors do not mean the transitional schedule and annexures are fully formalised.
+- The root Lean aggregator imports the Preamble and all fourteen chapter modules. Importing a module is not proof that its provisions are semantically complete.
+
+These figures are a baseline, not a completion claim. The generated CLAUSE_COVERAGE.tsv, chapter audits, SCHEDULE_COVERAGE.tsv, UNNUMBERED_TEXT_REGISTER.tsv and their validators remain the evidence for changing coverage status.
+
+## Ordered execution gates
+
+### Gate 1 — freeze and validate the canonical source corpus
+
+- Preserve the pinned English source snapshot and its manifest; never silently edit historical source text to resemble a later consolidation.
+- Reconcile the Preamble, sections 1–243, every schedule and annexure, all suffix-bearing provisions, headings, paragraphs, tables, footnotes and unnumbered spans against authoritative constitutional source material.
+- Keep known transcription/numbering defects explicit and source-bounded; do not reconstruct missing text from a Lean model.
+- Maintain a single canonical provision reference for each source unit, including distinct references such as section 230A.
+- **Exit condition:** every source span has a stable reference, exact source location, classification and source provenance; all source-index and generated-register checks pass.
+
+### Gate 2 — complete semantic clause formalisation
+
+This is the principal outstanding work and the immediate priority.
+
+- Work through the Constitution in canonical order: Preamble; Chapters 1–14; Schedules 1–7; then their annexures and transitional material.
+- For every subsection, paragraph, subparagraph, table row and operative unnumbered span, encode the complete source-bounded rule: the correct actor, normative force, subject, trigger, conditions, qualifications, exceptions, temporal limits, procedures, thresholds, consequences and cross-references.
+- Replace chapter-level structural placeholders with operative predicates. A generic Boolean field or a module mapping is not enough where the source supplies a determinate rule.
+- Add direct source-to-declaration links and theorem anchors for material rules. Prove non-trivial consequences and boundary cases; do not inflate proof counts with tautological restatements.
+- Keep fact-dependent, evaluative and legally open elements as explicit inputs. Do not invent facts or decide open-textured standards by fiat.
+- Upgrade a clause from PARTIAL only when its operative source content has been represented and the clause audit explains what remains outside the model.
+- **Exit condition:** no constitutional source clause remains PARTIAL or UNASSESSED merely because it has not yet been semantically reviewed; every remaining limitation is a specific external fact, legal interpretation, source-access or current-law issue rather than an unformalised textual rule.
+
+### Gate 3 — complete schedules, annexures and temporal provisions
+
+- Formalise the full operative content of Schedules 1–7 and Annexures A–D, including all table entries, formulae, cross-references, exceptions and temporal effects.
+- Preserve repealed schedules as historical source records; do not model them as current operative provisions.
+- Complete Schedule 1A's 52 map-reference reconciliation and acquire/validate the authoritative boundary geometry where it is part of the legal source. Do not substitute modern municipal boundaries.
+- Complete Schedule 6's clause-level and temporal semantics, including the detailed Annexure A–D edge cases and savings effects.
+- **Exit condition:** each schedule/annexure source unit has a reviewed model or a precise, bounded reason why its legal effect depends on unavailable external evidence; all schedule coverage and source-reference validators pass.
+
+### Gate 4 — replay the amendment history into the model
+
+- Start from the pinned enacted source baseline and replay all eighteen enacted constitutional amendment instruments chronologically.
+- For every affected provision, represent insertion, substitution, deletion, repeal, commencement, delayed commencement, savings and transitional effects.
+- Reconcile the final model against the best available authoritative current text and official amendment/commencement instruments.
+- Keep pending amendment Bills separate from enacted law; do not change operative models merely because a Bill proposes a change.
+- Resolve the Eighteenth Amendment commencement construction from authoritative instruments and legal analysis, or preserve it as a named unresolved legal question without obscuring the operative amended text.
+- **Exit condition:** every amendment effect has a provision-level concordance to the affected Lean declarations and current text; no amendment is treated as operative solely from assent or a stale consolidated PDF.
+
+### Gate 5 — integrate interpretation and external legal dependencies
+
+- Maintain separate registers for binding judicial holdings, persuasive authority, legislation, factual predicates and modelling assumptions.
+- Integrate only propositions needed to formalise the Constitution's operative meaning; record neutral citations and pinpoint paragraphs, majority/minority status, ratio/scope and subsequent treatment.
+- Complete the interpretation register for contested and open-textured terms. Keep evaluative standards such as reasonableness, fairness, necessity and proportionality as explicit legal inputs unless a bounded rule is established by authority.
+- Keep the 108 section 7(2) right/duty pairs as a structured queue; assess applicability and discharge only in a defined legal/factual context.
+- Treat section 161 provincial legislation as a bounded Chapter 7 dependency. It must not become a separate research programme or block formalisation of unrelated constitutional provisions.
+- **Exit condition:** every external legal dependency used by a theorem is classified, sourced and scoped; no minority reasoning is represented as binding; unresolved doctrine remains visible.
+
+### Gate 6 — strengthen proof quality and global consistency
+
+- Audit axioms, imported dependencies, theorem assumptions and the Lean trusted computing base.
+- Generate the declaration-level dependency graph and distinguish substantive derivations from definitional restatements.
+- Extend negative consistency tests so conclusions cannot be derived when necessary premises are absent.
+- Test constitutional supremacy/invalidity, institutional competence, allocation of powers, rights application/limitation, emergency powers, amendment procedures, entrenchment and intergovernmental relationships.
+- Check cross-module consistency without presuming the constitutional text itself is contradiction-free.
+- **Exit condition:** no sorry, admit, project axioms or unsafe escape hatches; all proof and dependency guards pass; the remaining assumptions are explicit and justified.
+
+### Gate 7 — final audit, independent review and release
+
+- Regenerate all coverage reports and confirm source-to-model, audit-to-queue and declaration-reference parity.
+- Run the complete pinned Lean build and every repository integrity guard.
+- Publish a reproducible proof-status report that distinguishes source coverage, semantic formalisation, theorem verification, amendment currency, interpretation and factual application.
+- Obtain independent South African constitutional-law review of the consolidated legal baseline and material interpretive models.
+- Record all residual limitations explicitly. Do not claim that Lean proves legal correctness or real-world compliance.
+- **Exit condition:** every preceding gate is closed or has a formally accepted, narrowly bounded external dependency; the project status and public documentation accurately reflect that position.
+
+## Work selection rule
+
+At any point, work on the earliest open gate in the ordered sequence. Within Gate 2, take the next uncompleted source unit in constitutional order and complete its operative semantics before opening another topic. Do not start a new research branch, broaden an inventory, refactor unrelated infrastructure, or revisit a completed proposition unless a concrete source or validation defect requires it.
+
+A CI failure is a defect to diagnose and repair when it blocks the formalisation path. A successful CI run validates the checked artefacts; it does not itself close a legal or semantic gate.
+
+## Explicit exclusions
+
+The following do not constitute the project objective and must not displace the Golden Path:
+
+- indiscriminate Gazette or case-law discovery without a provision-specific formalisation need;
+- exhaustive current-law or factual-compliance research where the immediate task is to encode the constitutional text;
+- new infrastructure, parallel workstreams, speculative features or unrelated website changes;
+- treating a declaration, heading index, module import, audit row or successful build as proof that a clause is fully formalised;
+- promoting PARTIAL or UNASSESSED records without source-bounded semantic work.
+
+## Controlling records
+
+- FORMALIZATION_STATUS.md — status checklist and chapter-level formalisation gates.
+- PROGRESS.md — chronological record of completed work and validation.
+- PROVISION_COVERAGE.md, COVERAGE_REPORT.md, CLAUSE_COVERAGE.tsv — source and semantic coverage.
+- CHAPTER*_CLAUSE_AUDIT.tsv and CHAPTER*_REMEDIATION_QUEUE.tsv — clause-level model and remediation evidence.
+- SCHEDULE_COVERAGE.tsv and schedule audit records — schedules and annexures.
+- SOURCE_MANIFEST.tsv, AMENDMENT_REGISTER.md, AMENDMENT_COMMENCEMENT_AUDIT.md, CURRENT_LAW_SOURCE_AUDIT.md — provenance and legal currency.
+- BUILD_AND_TRUST.md, THEOREM_DEPENDENCIES.md — proof integrity and trust boundary.
+
+**Current execution position:** Gate 1 is substantially established as an indexed historical source corpus, subject to its listed source defects and editorial path validation. Gate 2 is OPEN and is the immediate priority. Gates 3–7 remain open to the extent specified above. Section 161 is one bounded Chapter 7 item, not the controlling workstream.
