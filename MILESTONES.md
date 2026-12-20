@@ -370,3 +370,6 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 
 
 - [x] **Section 151 queue field mapping:** corrected the four Section 151 queue rows after CI exposed that the audit's operative-rule text and unresolved-gap text had been placed in the wrong queue columns. The queue's unresolved-gap and legal-currency fields now match the canonical audit schema; all four remain PARTIAL / HISTORICAL_SOURCE_ONLY. Fresh Lean validation is required.
+
+
+- [x] **Full Chapter 7 remediation-queue trace reconciliation:** after CI exposed further drift at section 152(1), compared all 1,555 PARTIAL queue records against the canonical audits for Chapters 1–13. Corrected 86 stale declaration/unresolved-gap fields across 80 Chapter 7 rows; other chapters were already in parity. Preserved operative assessments, remediation plans, gates and work statuses. No Lean semantics or legal classifications changed. Fresh full CI remains the acceptance gate.
