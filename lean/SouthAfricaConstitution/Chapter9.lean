@@ -135,6 +135,7 @@ structure PublicProtectorFunctions where
   doesNotInvestigateCourtDecisions : Prop
   accessibleToAllPersonsAndCommunities : Prop
   reportsOpenToPublicUnlessExceptionalStatutoryConfidentiality : Prop
+  additionalNationalLegislationPowersProvided : Prop
 
 def PublicProtectorFunctions.compliant
     (p : PublicProtectorFunctions) : Prop :=
@@ -142,7 +143,8 @@ def PublicProtectorFunctions.compliant
   p.reportsOnInvestigations ∧ p.takesAppropriateRemedialAction ∧
   p.doesNotInvestigateCourtDecisions ∧
   p.accessibleToAllPersonsAndCommunities ∧
-  p.reportsOpenToPublicUnlessExceptionalStatutoryConfidentiality
+  p.reportsOpenToPublicUnlessExceptionalStatutoryConfidentiality ∧
+  p.additionalNationalLegislationPowersProvided
 
 /-- Section 184(3): the annual human-rights information request covers seven
 specified socioeconomic and environmental rights. -/
@@ -170,6 +172,7 @@ structure HumanRightsCommissionFunctions where
   securesAppropriateRedress : Prop
   researchesAndEducates : Prop
   requestsAnnualStateInformationOnSection184Rights : Prop
+  additionalNationalLegislationPowersProvided : Prop
 
 def HumanRightsCommissionFunctions.compliant
     (h : HumanRightsCommissionFunctions) : Prop :=
@@ -177,7 +180,8 @@ def HumanRightsCommissionFunctions.compliant
   h.promotesProtectionDevelopmentAndAttainment ∧
   h.monitorsAndAssessesObservance ∧ h.investigatesAndReports ∧
   h.securesAppropriateRedress ∧ h.researchesAndEducates ∧
-  h.requestsAnnualStateInformationOnSection184Rights
+  h.requestsAnnualStateInformationOnSection184Rights ∧
+  h.additionalNationalLegislationPowersProvided
 
 /-- Section 189: the Auditor-General's term is fixed and non-renewable,
 between five and ten years. -/
@@ -218,25 +222,31 @@ structure CulturalReligiousLinguisticCommissionFunctions where
   promotesPeaceFriendshipHumanityToleranceAndUnity : Prop
   basedOnEqualityNonDiscriminationAndFreeAssociation : Prop
   mayRecommendCommunityCouncils : Prop
+  recommendsCouncilsInAccordanceWithNationalLegislation : Prop
   monitorsInvestigatesResearchesEducatesLobbiesAdvisesAndReports : Prop
+  additionalNationalLegislationPowersProvided : Prop
 
 def CulturalReligiousLinguisticCommissionFunctions.compliant
     (c : CulturalReligiousLinguisticCommissionFunctions) : Prop :=
   c.promotesRespectForCommunityRights ∧
   c.promotesPeaceFriendshipHumanityToleranceAndUnity ∧
   c.basedOnEqualityNonDiscriminationAndFreeAssociation ∧
-  c.monitorsInvestigatesResearchesEducatesLobbiesAdvisesAndReports
+  c.recommendsCouncilsInAccordanceWithNationalLegislation ∧
+  c.monitorsInvestigatesResearchesEducatesLobbiesAdvisesAndReports ∧
+  c.additionalNationalLegislationPowersProvided
 
 structure GenderEqualityCommissionFunctions where
   promotesRespectForGenderEquality : Prop
   promotesProtectionDevelopmentAndAttainmentOfGenderEquality : Prop
   monitorsInvestigatesResearchesEducatesLobbiesAdvisesAndReports : Prop
+  additionalNationalLegislationPowersProvided : Prop
 
 def GenderEqualityCommissionFunctions.compliant
     (g : GenderEqualityCommissionFunctions) : Prop :=
   g.promotesRespectForGenderEquality ∧
   g.promotesProtectionDevelopmentAndAttainmentOfGenderEquality ∧
-  g.monitorsInvestigatesResearchesEducatesLobbiesAdvisesAndReports
+  g.monitorsInvestigatesResearchesEducatesLobbiesAdvisesAndReports ∧
+  g.additionalNationalLegislationPowersProvided
 
 structure BroadcastingAuthority where
   establishedByNationalLegislation : Prop
@@ -350,5 +360,98 @@ def CommissionAppointmentRepresentation.valid
     (a : CommissionAppointmentRepresentation) : Prop :=
   a.commissionMemberAppointment →
     a.broadRaceCompositionConsidered ∧ a.broadGenderCompositionConsidered
+
+/-! ## Clause-level proof anchors: Sections 181–187 -/
+
+/-- Section 181(1): the six named institutions are distinct entries. -/
+theorem section181_six_institutions_are_distinct :
+    section181Institutions.Nodup := by decide
+
+theorem section181_independence_has_seven_guarantees
+    (i : InstitutionalIndependence) (h : i.compliant) :
+    i.independent ∧ i.subjectOnlyToConstitutionAndLaw ∧
+    i.impartialAndActsWithoutFearFavourOrPrejudice ∧
+    i.stateAssistsAndProtectsInstitution ∧
+    i.noInterferenceWithFunctioning ∧ i.accountableToNationalAssembly ∧
+    i.reportsAtLeastAnnuallyToAssembly := by
+  exact h
+
+theorem section182_three_core_functions
+    (p : PublicProtectorFunctions) (h : p.compliant) :
+    p.investigatesImproperStateOrPublicAdministrationConduct ∧
+    p.reportsOnInvestigations ∧ p.takesAppropriateRemedialAction := by
+  exact ⟨h.1, h.2.1, h.2.2.1⟩
+
+theorem section182_judicial_decisions_excluded
+    (p : PublicProtectorFunctions) (h : p.compliant) :
+    p.doesNotInvestigateCourtDecisions := by
+  exact h.2.2.2.1
+
+theorem section182_accessibility_and_public_reports
+    (p : PublicProtectorFunctions) (h : p.compliant) :
+    p.accessibleToAllPersonsAndCommunities ∧
+    p.reportsOpenToPublicUnlessExceptionalStatutoryConfidentiality := by
+  exact ⟨h.2.2.2.2.1, h.2.2.2.2.2.1⟩
+
+theorem section182_additional_statutory_powers
+    (p : PublicProtectorFunctions) (h : p.compliant) :
+    p.additionalNationalLegislationPowersProvided := by
+  exact h.2.2.2.2.2.2
+
+theorem section183_seven_year_nonrenewable
+    (t : PublicProtectorTenure) (h : t.valid) :
+    t.yearsInOffice = 7 ∧ t.nonRenewable := h
+
+theorem section184_mandatory_functions
+    (h : HumanRightsCommissionFunctions) (proof : h.compliant) :
+    h.promotesRespectAndCultureOfHumanRights ∧
+    h.promotesProtectionDevelopmentAndAttainment ∧
+    h.monitorsAndAssessesObservance := by
+  exact ⟨proof.1, proof.2.1, proof.2.2.1⟩
+
+theorem section184_seven_rights_information_categories :
+    section184AnnualInformation.length = 7 := by rfl
+
+theorem section184_additional_statutory_powers
+    (h : HumanRightsCommissionFunctions) (proof : h.compliant) :
+    h.additionalNationalLegislationPowersProvided := by
+  exact proof.2.2.2.2.2.2.2
+
+theorem section185_three_primary_objects
+    (c : CulturalReligiousLinguisticCommissionFunctions)
+    (h : c.compliant) :
+    c.promotesRespectForCommunityRights ∧
+    c.promotesPeaceFriendshipHumanityToleranceAndUnity ∧
+    c.basedOnEqualityNonDiscriminationAndFreeAssociation := by
+  exact ⟨h.1, h.2.1, h.2.2.1⟩
+
+theorem section185_council_recommendation_is_legislation_bounded
+    (c : CulturalReligiousLinguisticCommissionFunctions)
+    (h : c.compliant) :
+    c.recommendsCouncilsInAccordanceWithNationalLegislation := by
+  exact h.2.2.2.1
+
+theorem section185_additional_statutory_powers
+    (c : CulturalReligiousLinguisticCommissionFunctions)
+    (h : c.compliant) :
+    c.additionalNationalLegislationPowersProvided := by
+  exact h.2.2.2.2.2
+
+theorem section186_composition_requirements
+    (c : CulturalCommissionComposition) (h : c.valid) :
+    c.numberAppointmentAndTermsPrescribedByNationalLaw ∧
+    c.broadlyRepresentsMainCulturalReligiousLinguisticCommunities ∧
+    c.broadlyReflectsNationalGenderComposition := h
+
+theorem section187_gender_equality_mandate
+    (g : GenderEqualityCommissionFunctions) (h : g.compliant) :
+    g.promotesRespectForGenderEquality ∧
+    g.promotesProtectionDevelopmentAndAttainmentOfGenderEquality := by
+  exact ⟨h.1, h.2.1⟩
+
+theorem section187_additional_statutory_powers
+    (g : GenderEqualityCommissionFunctions) (h : g.compliant) :
+    g.additionalNationalLegislationPowersProvided := by
+  exact h.2.2.2
 
 end SouthAfricaConstitution.Chapter9
