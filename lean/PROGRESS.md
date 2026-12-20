@@ -1,3 +1,11 @@
+## Latest increment — Chapter 13 finance-model corrections (20 December 2026)
+
+- Corrected National and Provincial Revenue Fund withdrawal rules: appropriation and authorised direct charge are alternatives, not cumulative conditions imposed on each withdrawal.
+- Corrected Section 229 modelling: the five-criterion division duty is conditional on overlapping municipal fiscal powers/functions in the same area; consultation and consideration of FFC recommendations are conditional on enactment of national legislation under the section. Revenue sharing remains a permissive possibility, not a mandatory compliance condition.
+- Added direct proof anchors for the Section 213 and 226 withdrawal alternatives, Section 229 overlap/consultation conditions and Section 217's five procurement principles.
+- Replaced the generic/incorrect Chapter 13 clause declaration mappings with provision-specific Finance model declarations across all existing audit and remediation rows. Section 226 remains absent from the generated audit because the English source heading is unnumbered; this provenance/index gap is retained for explicit repair rather than silently ignored.
+- All existing clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN. Validation pending; no Lean or repository pass is claimed.
+
 ## Validation — Chapter 11 Sections 198–210 (20 December 2026)
 
 - The corrected Section 201/203 notification requirements compiled successfully in the full 37-target Lean build.
