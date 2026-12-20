@@ -1407,23 +1407,30 @@ in section 243 and the transitional qualifications in Schedule 6. -/
 structure Schedule7RepealAssessment where
   lawListedInSchedule7 : Prop
   relevantConstitutionalProvisionHasCommenced : Prop
-  schedule6PreservesRelevantProvisionOrEffect : Prop
   repealHasTakenEffect : Prop
+  schedule6PreservesSpecifiedProvisionOrEffect : Prop
+  schedule6PreservationRemainsEffective : Prop
 
 def Schedule7RepealAssessment.valid
     (r : Schedule7RepealAssessment) : Prop :=
-  r.repealHasTakenEffect →
+  (r.repealHasTakenEffect →
     r.lawListedInSchedule7 ∧
-    r.relevantConstitutionalProvisionHasCommenced ∧
-    ¬ r.schedule6PreservesRelevantProvisionOrEffect
+    r.relevantConstitutionalProvisionHasCommenced) ∧
+  (r.schedule6PreservesSpecifiedProvisionOrEffect →
+    r.schedule6PreservationRemainsEffective)
 
+/-- Repeal under section 242 requires a listed law and the relevant
+commencement, while Schedule 6 preservation remains independently effective.
+A preserved provision/effect may therefore survive the repeal of its parent
+law; the model does not equate repeal with total historical erasure. -/
 theorem schedule7_repeal_is_subject_to_commencement_and_schedule6
     (r : Schedule7RepealAssessment) (h : r.valid)
     (hRepealed : r.repealHasTakenEffect) :
     r.lawListedInSchedule7 ∧
     r.relevantConstitutionalProvisionHasCommenced ∧
-    ¬ r.schedule6PreservesRelevantProvisionOrEffect :=
-  h hRepealed
+    (r.schedule6PreservesSpecifiedProvisionOrEffect →
+      r.schedule6PreservationRemainsEffective) := by
+  exact ⟨h.1 hRepealed, h.2⟩
 
 /-- Section 243(4): a corresponding 1993 Constitution provision identified
 in a different-commencement proclamation is repealed on that same date. -/
