@@ -1855,3 +1855,10 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - No province-specific enactment was identified in the reviewed sources for Eastern Cape, Free State, Gauteng, KwaZulu-Natal, Limpopo, Mpumalanga or Northern Cape. This is explicitly a search result, not proof that no enactment exists. Swartbooi records only the historical Free State position at the time of the 2000 resolutions.
 - Added a dedicated register validator and wired it into the Lean CI workflow. The guard requires exactly one row for each province and rejects treating an unverified absence as an established fact.
 - Section 161 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Outstanding: authoritative provincial Gazette texts, commencement notices, amendments/repeals, and subsequent judicial treatment. No province-by-province current-law conclusion is claimed.
+
+
+## Section 161 inventory validation correction (20 December 2026)
+
+- The first CI execution reached the new register guard and correctly rejected the Free State row because its enactment-description field did not use the same explicit NOT IDENTIFIED IN THIS REVIEW wording as the other unverified provinces.
+- Corrected the row to distinguish the historical 2000 non-commencement evidence from the unresolved present-day position.
+- Recorded a conflicting Western Cape Department annual-report Act number (Act 2 of 2011) against the primary Act/Gazette and Provincial Legislature evidence identifying Act 7 of 2011. The register follows the primary-source identification and preserves the discrepancy for reconciliation.

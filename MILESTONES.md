@@ -480,3 +480,10 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - Positively identified North West Municipal Structures Act 3 of 2000, s 3 (historical evidence; current consolidated status and Act 4 of 2000 amendment effect open), and Western Cape Privileges and Immunities of Councillors Act 7 of 2011, ss 2–4 (commencement verified; amendment chain still open).
 - Seven provinces remain NOT IDENTIFIED IN THIS REVIEW, not declared to have no legislation. Free State's non-commencement statement in Swartbooi is historical only.
 - Added automated nine-province inventory validation to the Lean workflow. Section 161 legal-currency status remains HISTORICAL_SOURCE_ONLY pending primary Gazette and amendment reconciliation.
+
+
+## Section 161 inventory validation correction (20 December 2026)
+
+- The first CI execution reached the new register guard and correctly rejected the Free State row because its enactment-description field did not use the same explicit NOT IDENTIFIED IN THIS REVIEW wording as the other unverified provinces.
+- Corrected the row to distinguish the historical 2000 non-commencement evidence from the unresolved present-day position.
+- Recorded a conflicting Western Cape Department annual-report Act number (Act 2 of 2011) against the primary Act/Gazette and Provincial Legislature evidence identifying Act 7 of 2011. The register follows the primary-source identification and preserves the discrepancy for reconciliation.
