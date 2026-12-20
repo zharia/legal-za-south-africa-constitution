@@ -1554,8 +1554,8 @@ theorem item15_national_competence_continues_before_expiry
     (hNotAssigned : ¬ a.assignedToProvincialExecutive)
     (hBeforeExpiry : a.yearsSinceCommencement < 2) :
     a.remainsCompetentToAdminister := by
-  rcases h with ⟨_, _, hTemporal⟩
-  exact (hTemporal ⟨hAdministered, hNotAssigned⟩).1 hBeforeExpiry
+  exact (h.2.2).mpr ⟨a.administeredByNationalExecutiveAtCommencement,
+    hNotAssigned, hBeforeExpiry⟩
 
 theorem item15_national_competence_ends_at_expiry
     (a : TransitionalNationalAdministration)
@@ -1564,8 +1564,9 @@ theorem item15_national_competence_ends_at_expiry
     (hNotAssigned : ¬ a.assignedToProvincialExecutive)
     (hExpired : a.yearsSinceCommencement ≥ 2) :
     ¬ a.remainsCompetentToAdminister := by
-  rcases h with ⟨_, _, hTemporal⟩
-  exact (hTemporal ⟨hAdministered, hNotAssigned⟩).2 hExpired
+  intro hCompetent
+  have hConditions := (h.2.2).mp hCompetent
+  exact (Nat.not_lt_of_ge hExpired) hConditions.2.2
 
 /-- Schedule 6 item 15: assignment to a provincial executive ends the
 former national authority's transitional competence immediately. -/
@@ -1574,11 +1575,9 @@ theorem item15_assignment_ends_national_competence
     (h : a.compliant)
     (hAssigned : a.assignedToProvincialExecutive) :
     ¬ a.remainsCompetentToAdminister := by
-  have hNotCompetent : ¬ (a.administeredByNationalExecutiveAtCommencement ∧
-      ¬ a.assignedToProvincialExecutive ∧ a.yearsSinceCommencement < 2) := by
-    intro hConditions
-    exact hConditions.2.1 hAssigned
-  exact (h.2.2).not.mpr hNotCompetent
+  intro hCompetent
+  have hConditions := (h.2.2).mp hCompetent
+  exact hConditions.2.1 hAssigned
 
 /-- Schedule 6 item 15: the two-year lapse is an absolute endpoint, even
 where no provincial assignment has occurred. -/
@@ -1587,8 +1586,8 @@ theorem item15_two_year_lapse_ends_national_competence
     (h : a.compliant)
     (hExpired : a.yearsSinceCommencement ≥ 2) :
     ¬ a.remainsCompetentToAdminister := by
-  apply (h.2.2).not.mpr
-  intro hConditions
+  intro hCompetent
+  have hConditions := (h.2.2).mp hCompetent
   exact (Nat.not_lt_of_ge hExpired) hConditions.2.2
 
 /-- Schedule 6 item 15: before the two-year endpoint, an unassigned
