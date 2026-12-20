@@ -1,3 +1,10 @@
+## Validation — Schedule 3 integrated election and delegation models (20 December 2026)
+
+- The integrated Schedule3ElectionProcess and NCOPProvincialDelegationAllocation compile in the full 37-target build.
+- The Schedule 3 coverage guard validates all thirteen item-level audit rows against their exact source spans and Lean declarations; all retain PARTIAL / NOT_A_CURRENT_LAW_AUDIT.
+- Full Lean build and repository guards passed: [50565016712](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50565016712); website deployment passed: [50565017363](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50565017363).
+- Remaining work is substantive rather than merely enumerative: iterative election termination, candidate/meeting evidence, global residual-seat ordering, actual rule instruments and current-law analysis.
+
 ## Schedule 3 — integrated election process and delegation allocation (20 December 2026)
 
 - Added a Schedule3CoveredElection-to-forum mapping for all eight constitutional office election types.
