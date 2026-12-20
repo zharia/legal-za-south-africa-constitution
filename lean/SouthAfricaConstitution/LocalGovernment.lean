@@ -648,21 +648,59 @@ def MunicipalCouncilElectionCycle.valid
   (¬ e.dissolvedFollowingSection139Intervention →
     e.councilContinuesUntilNewCouncilDeclared)
 
-/-- Section 160(1): council-wide authority, chairperson election and
-committee/personnel powers. The by-law-making permission in subsection (6)
-is modelled separately and is not turned into a duty to enact by-laws. -/
+/-- Section 160(1): Council decision-making and election of a
+chairperson are mandatory. Committee election and personnel employment are
+permissions, bounded respectively by national legislation and necessity for
+effective performance; neither permission compels its exercise. -/
 structure MunicipalCouncilGovernance where
   councilMakesDecisionsOnMunicipalPowersAndFunctions : Prop
   councilElectsChairperson : Prop
-  mayElectExecutiveAndOtherCommitteesUnderNationalLaw : Prop
-  mayEmployNecessaryPersonnel : Prop
+  nationalLegislationPermitsCommittees : Prop
+  committeesElected : Prop
+  personnelEmployed : Prop
+  personnelNecessaryForEffectivePerformance : Prop
+
+def MunicipalCouncilGovernance.mayElectCommittees
+    (g : MunicipalCouncilGovernance) : Prop :=
+  g.nationalLegislationPermitsCommittees
+
+def MunicipalCouncilGovernance.mayEmployNecessaryPersonnel
+    (g : MunicipalCouncilGovernance) : Prop :=
+  g.personnelNecessaryForEffectivePerformance
 
 def MunicipalCouncilGovernance.valid
     (g : MunicipalCouncilGovernance) : Prop :=
   g.councilMakesDecisionsOnMunicipalPowersAndFunctions ∧
   g.councilElectsChairperson ∧
-  g.mayElectExecutiveAndOtherCommitteesUnderNationalLaw ∧
-  g.mayEmployNecessaryPersonnel
+  (g.committeesElected → g.mayElectCommittees) ∧
+  (g.personnelEmployed → g.mayEmployNecessaryPersonnel)
+
+
+/-- Section 160(1)(a)–(b): Council decision-making authority and
+election of a chairperson are mandatory governance requirements. -/
+theorem section160_council_retains_decision_authority
+    (g : MunicipalCouncilGovernance) (h : g.valid) :
+    g.councilMakesDecisionsOnMunicipalPowersAndFunctions := h.1
+
+theorem section160_council_must_elect_chairperson
+    (g : MunicipalCouncilGovernance) (h : g.valid) :
+    g.councilElectsChairperson := h.2.1
+
+/-- Section 160(1)(c): committee election is a permission constrained by
+national legislation, not a mandatory act. -/
+theorem section160_committee_election_requires_national_authorisation
+    (g : MunicipalCouncilGovernance) (h : g.valid)
+    (hElected : g.committeesElected) :
+    g.nationalLegislationPermitsCommittees :=
+  h.2.2.1 hElected
+
+/-- Section 160(1)(d): personnel may be employed only where necessary for
+the effective performance of municipal functions. -/
+theorem section160_personnel_employment_is_necessity_limited
+    (g : MunicipalCouncilGovernance) (h : g.valid)
+    (hEmployed : g.personnelEmployed) :
+    g.personnelNecessaryForEffectivePerformance :=
+  h.2.2.2 hEmployed
 
 /-- Ontology: `ZA-CONST:Power`, `ZA-CONST:LegalNorm` and
 `ZA-CONST:FormalModel`. Section 160(5) identifies the matters for which

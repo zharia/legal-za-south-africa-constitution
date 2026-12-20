@@ -1775,3 +1775,11 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Added a dedicated `MunicipalCouncilVacancy` model for Section 158(3). It separates an existing vacancy, the national-legislation filling procedure, and the act of filling under that procedure. Added a direct conditional proof anchor.
 - Removed the vacancy-filling field from the membership-eligibility structure: vacancy procedure is not an individual eligibility condition. Updated the Section 158(3) audit and queue records accordingly.
 - Section 158(3) remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not identify or validate the applicable statute, prove commencement, or establish facts about a particular vacancy. Full CI validation is pending.
+
+
+## Section 160(1) mandatory duties and permissive powers (20 December 2026)
+
+- Corrected the Section 160(1) governance model: Council decision-making and election of a chairperson remain mandatory; election of committees is permissive and subject to national legislation; employment of personnel is permissive and limited to personnel necessary for effective performance.
+- The previous predicate incorrectly required committee-election authority and personnel-employment necessity as conditions of every valid Council. The revised predicate instead constrains those actions only when undertaken.
+- Added separate proof anchors for the two mandatory duties and the two conditional permissions. Updated the Section 160(1) clause audit and remediation record.
+- The clause remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not resolve detailed national committee legislation, staffing facts or the validity of particular institutional acts. Full validation pending.
