@@ -134,7 +134,7 @@ def main() -> None:
         elif row["source_mapping_status"] == "SOURCE_HEADING_MISNUMBERED":
             defective_headings += 1
             validate_lines(row, number)
-            if not ((number == 36 and "source heading is numbered 26" in row["notes"]) or (number == 52 and "source heading is numbered 53" in row["notes"]) or (number == 192 and "source heading is numbered 193" in row["notes"])):
+            if not ((number == 36 and "source heading is numbered 26" in row["notes"]) or (number == 52 and "source heading is numbered 53" in row["notes"]) or (number == 192 and "source heading is numbered 193" in row["notes"]) or (number == 226 and "source heading omits section number" in row["notes"])):
                 fail(f"unexpected misnumbered heading mapping for section {number}")
         elif row["source_mapping_status"] == "HEADING_LOCATED_UNASSESSED":
             validate_lines(row, number)
