@@ -1951,3 +1951,13 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Retained the four expressly named institutional classes (legislature, executive, judiciary and organs of state), added a duplicate-free proof for the catalogue, and added separate theorems for universal application and binding effect.
 - Updated the section 8(1) audit row and formalisation checklist. The row remains PARTIAL because the classification of particular laws and bodies, detailed legal effect, interpretive qualifications, amendment concordance and factual application remain open.
 - The section 7(1) and section 8(1) model changes have individual successful preliminary builds on their Lean source commits; the full CI runs for the final audit/documentation commits are pending. No coverage totals are promoted.
+
+
+## Section 9(1) universal equality guarantees (20 December 2026)
+
+- Repaired the prior Chapter 2 remediation-queue failure: the CI log showed the Lean build and other audit checks passed, but the queue's declaration trace had drifted from the Chapter 2 audit. Reconciled all 239 Chapter 2 queue rows against their exact audit keys and synchronised declaration, unresolved-gap and legal-currency fields.
+- Continued Gate 2 in canonical order. Section 9(1) was the next clause whose audit still described only section-level mapping despite an existing coarse equality record.
+- Added `Section9UniversalEquality`, parameterised over persons, with separate predicates and universal rules for equality before the law, equal protection and equal benefit of the law.
+- Added projection theorems for each universal guarantee and an equivalence theorem preserving the three distinct limbs of the existing equality record.
+- Updated the section 9(1) clause audit, section-level review log and formalisation checklist. The clause remains PARTIAL: the model does not resolve substantive equality doctrine, comparator/differentiation analysis, remedies, section 36 interaction, binding authority, statutory implementation, current-law concordance or factual application.
+- The full CI run for the latest commit is pending. No aggregate coverage figures have been promoted.
