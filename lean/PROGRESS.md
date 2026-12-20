@@ -1261,7 +1261,7 @@ Implemented the remaining clause-specific models in this Chapter 6 execution blo
 - **Audit/remediation:** mapped the new anchors into the existing Chapter 8 audit and remediation records for Sections 165–168. No source text or legal-currency status was changed.
 - **Legal qualification:** all clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN. The formalisation does not resolve current-law amendments, statutory jurisdictional allocations, judicial interpretation or factual application.
 
-**Validation status:** implementation and ledger updates are committed on `master`; Lean compilation and exact audit/queue parity are to be confirmed by the ensuing CI run.
+**Validation status:** the corrected full Lean build passed all 37 targets and all repository guards in [50560036421](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50560036421). Chapter 8's 124-row audit and the 1,555-row remediation queue passed exact parity; the source manifest, 243-section index, amendment audits and schedule coverage guards also passed. Website deployment succeeded in [50560037041](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50560037041).
 ## Chapter 8 — Sections 169–173 (20 December 2026)
 
 - **Section 169:** added proof anchors for High Court jurisdiction boundaries and the statutory Division/seat/jurisdiction framework.
@@ -1272,4 +1272,4 @@ Implemented the remaining clause-specific models in this Chapter 6 execution blo
 - **Audit/remediation:** updated the existing Chapter 8 clause records for Sections 169–173 with direct theorem references. Source text and legal-currency statuses remain unchanged.
 - **Legal qualification:** all clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN. The proofs do not decide actual jurisdiction, constitutional validity, remedy appropriateness or current-law status.
 
-**Validation status:** theorem and ledger commits are on `master`; complete Lean compilation and exact audit/queue parity remain subject to CI.
+**Validation status:** the Sections 169–173 additions were included in the successful full build and repository-guard run [50560036421](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50560036421), which compiled all 37 targets and passed exact audit/queue parity. Website deployment succeeded in [50560037041](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50560037041).
