@@ -705,7 +705,7 @@ protection or enforcement of the Constitution. -/
 theorem section167_constitutional_matter_scope
     (j : ConstitutionalCourtExclusiveJurisdiction) (h : j.valid) :
     j.constitutionalMatterInvolvesInterpretationProtectionOrEnforcement :=
-  h.2.2.2.2.2.2.2.2.1
+  h.2.2.2.2.2.2.2.2
 
 /-- Section 168(1)–(2): SCA composition and bench size are statutory. -/
 theorem section168_sca_composition_is_statutorily_determined
