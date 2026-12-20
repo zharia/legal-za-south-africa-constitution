@@ -103,6 +103,25 @@ def main() -> None:
     if sum(int(row["section"]) == 36 for row in clauses) != 7:
         fail("section 36 limitation clauses are incomplete")
 
+    if any(row["source_mapping_status"] == "SOURCE_HEADING_MISSING_OR_DEFECTIVE" for row in sections):
+        fail("all constitutional section headings must be located or explicitly title-mapped")
+
+    # Source headings 95, 146 and 226 omit punctuation/section numbers. Their
+    # unique titles are resolved to the canonical provision while the defect
+    # remains explicit in the source-mapping status.
+    for number, start, end, note_fragment, expected_clauses in (
+        (95, "123", "126", "omits the period after section number", 1),
+        (146, "450", "474", "omits section number", 22),
+        (226, "166", "182", "omits section number", 8),
+    ):
+        row = section_rows[number]
+        if (
+            row["line_start"], row["line_end"], row["source_mapping_status"]
+        ) != (start, end, "SOURCE_HEADING_MISNUMBERED") or note_fragment not in row["notes"]:
+            fail(f"section {number} heading title-mapping regression")
+        if sum(int(clause["section"]) == number for clause in clauses) != expected_clauses:
+            fail(f"section {number} clause boundary regression")
+
     # A clause source span must be indexed exactly once. Repeated inferred
     # clause_path values can be legitimate where Markdown numbering restarts;
     # source file/line spans are the stable uniqueness key.
