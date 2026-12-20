@@ -1,3 +1,9 @@
+## Validation — Section 95 source-heading correction (20 December 2026)
+
+- Resolved the malformed "95 Oath or affirmation" heading by exact title, preserving the omitted period as a source defect rather than changing the source text.
+- Reassigned the oath clause from Section 94(2) to Section 95(1); Section 94 now has one clause and Section 95 one clause. The Chapter 5 audit/remediation ledger has 97 rows with exact declaration parity.
+- Full 37-target Lean build, source-index and repository validators passed: [50563998197](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50563998197); deployment passed: [50563998845](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50563998845).
+
 ## Source-index correction — Section 95 oath heading (20 December 2026)
 
 - The English source heading is "95 Oath or affirmation": the section number is present but the required period is omitted. The source-index generator now resolves the unique heading by title and retains the punctuation defect as an explicit source-mapping status.
