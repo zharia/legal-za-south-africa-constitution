@@ -1736,3 +1736,11 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Compared all 1,555 PARTIAL queue entries against the canonical audits for Chapters 1–13. The repository-wide comparison found 86 stale metadata fields across 80 rows: 78 declaration traces, 8 unresolved-gap traces and 0 legal-currency traces. All discrepancies were in Chapter 7; other chapters were already in parity.
 - Reconciled those fields directly from the matching canonical Chapter 7 audit records. Preserved operative-rule assessments, required remediation, completion gates and work statuses. No Lean model semantics or substantive legal classifications changed.
 - The queue retains one-to-one cardinality with the 1,555 PARTIAL audit entries. A fresh full Lean workflow is required to establish validator acceptance; no pass is claimed yet.
+
+
+## Chapter 7 — Section 156 permissions separated from duties (20 December 2026)
+
+- Corrected the municipal-competence model so Section 156(2)'s by-law authority and Section 156(5)'s incidental-power entitlement are represented as permissions, not mandatory acts required for a municipality to satisfy the competence predicate.
+- Separated the competence basis and matter-scope condition from the distinct condition that a particular power is reasonably necessary or incidental to effective performance. Added direct theorem anchors for the by-law authority and conditional incidental-power right.
+- Updated the Section 156(2) and 156(5) clause audit and their remediation-queue traces to state the permission/duty distinction and the remaining interpretive/factual limits. All clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY; no claim is made about any particular municipality or by-law.
+- Full Lean build and repository validators are the acceptance gate.

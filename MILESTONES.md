@@ -373,3 +373,6 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 
 
 - [x] **Full Chapter 7 remediation-queue trace reconciliation:** after CI exposed further drift at section 152(1), compared all 1,555 PARTIAL queue records against the canonical audits for Chapters 1–13. Corrected 86 stale declaration/unresolved-gap fields across 80 Chapter 7 rows; other chapters were already in parity. Preserved operative assessments, remediation plans, gates and work statuses. No Lean semantics or legal classifications changed. Fresh full CI remains the acceptance gate.
+
+
+- [x] **Chapter 7 — Section 156(2) and (5) permission semantics:** corrected the competence model so permissive by-law and incidental-power entitlements are not treated as compulsory exercises. Added clause-specific proof anchors and synchronized the audit and remediation traces. The clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY pending statutory, doctrinal and factual review; full CI validation is the acceptance gate.

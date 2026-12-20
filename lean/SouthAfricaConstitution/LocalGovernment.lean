@@ -491,18 +491,43 @@ structure MunicipalCompetence where
   withinSchedule5PartB : Prop
   assignedByNationalLegislation : Prop
   assignedByProvincialLegislation : Prop
-  administersCompetentMatter : Prop
-  makesBylawForEffectiveAdministration : Prop
-  exercisesReasonablyNecessaryOrIncidentalPower : Prop
+  matterWithinMunicipalAdministrationCompetence : Prop
+  powerReasonablyNecessaryOrIncidentalToEffectivePerformance : Prop
 
+/-- Section 156(1): the competence basis and the matter's inclusion in the
+municipality's administrative sphere define the relevant right to administer.
+The predicate does not require proof that the municipality actually exercises
+that right. -/
 def MunicipalCompetence.valid (c : MunicipalCompetence) : Prop :=
   (match c.basis with
    | .schedule4PartB => c.withinSchedule4PartB
    | .schedule5PartB => c.withinSchedule5PartB
    | .assignedByNationalLegislation => c.assignedByNationalLegislation
    | .assignedByProvincialLegislation => c.assignedByProvincialLegislation) ∧
-  c.administersCompetentMatter ∧ c.makesBylawForEffectiveAdministration ∧
-  c.exercisesReasonablyNecessaryOrIncidentalPower
+  c.matterWithinMunicipalAdministrationCompetence
+
+/-- Section 156(2): a municipality has permission, not an obligation, to make
+and administer by-laws for effective administration of matters within its
+competence. -/
+def MunicipalCompetence.mayMakeAndAdministerBylaws
+    (c : MunicipalCompetence) : Prop :=
+  c.valid
+
+/-- Section 156(5): the municipality's incidental-power entitlement applies
+to a power reasonably necessary for, or incidental to, effective performance
+of its functions. This is a permission, not a duty to exercise the power. -/
+def MunicipalCompetence.mayExerciseIncidentalPower
+    (c : MunicipalCompetence) : Prop :=
+  c.valid ∧ c.powerReasonablyNecessaryOrIncidentalToEffectivePerformance
+
+theorem section156_by_law_authority_is_permissive
+    (c : MunicipalCompetence) (h : c.valid) :
+    c.mayMakeAndAdministerBylaws := h
+
+theorem section156_incidental_power_is_conditioned_and_permissive
+    (c : MunicipalCompetence) (h : c.mayExerciseIncidentalPower) :
+    c.powerReasonablyNecessaryOrIncidentalToEffectivePerformance :=
+  h.2
 
 /-- Section 157: elected members use a generally proportional electoral
 system; appointed members are permitted only by national legislation and
