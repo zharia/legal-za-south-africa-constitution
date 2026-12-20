@@ -1652,3 +1652,10 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Added kernel-checked theorem anchors for the candidate cap, equal split and regional-list fallback. Updated the Schedule 6 Annexure A audit row to identify the new declarations and sharpen the remaining gaps.
 - Existing quota, regional allocation, designation, supplementation, vacancy and membership models remain targeted coverage; Annexure A therefore remains PARTIAL / HISTORICAL_TRANSITIONAL_SOURCE. This work does not certify historical election conduct or present-day legal effect.
 - Validation is pending on the new Lean workflow; compilation and the repository's full audit/queue checks remain the acceptance gate.
+
+
+## Chapter 7 remediation queue full-chapter reconciliation (20 December 2026)
+
+- Run [50571459862](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50571459862) confirmed that the earlier Section 151-only parity repair advanced the checker to a further mismatch at Section 152(1). This demonstrates the drift is not confined to Section 151.
+- Reconciled declaration, unresolved-gap and legal-currency fields for every Chapter 7 remediation-queue row against its matching canonical Chapter 7 clause-audit record, rather than continuing one-clause-at-a-time repairs. 85 rows were changed.
+- This is a mechanical audit/queue parity repair; it does not change Lean propositions, source interpretations or legal-currency classifications. The full Lean workflow on the current source revision remains the acceptance gate.

@@ -338,3 +338,6 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 
 
 - [x] **Schedule 6 Annexure A — items 1–3:** added explicit party-list and equal seat-split models, including preference ordering, candidate-count cap, national-list/regional-list fallback and regional reservation evidence; added theorem anchors and updated the audit register. Annexure A remains PARTIAL / HISTORICAL_TRANSITIONAL_SOURCE pending remaining item-level work and temporal legal review.
+
+
+- [x] **Chapter 7 remediation queue full-chapter reconciliation:** synchronized all Chapter 7 queue declaration, unresolved-gap and legal-currency traces against the canonical clause audit after sequential failures exposed drift beyond Section 151. No constitutional semantics or legal status were altered; full Lean validation remains pending.
