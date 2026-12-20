@@ -1550,18 +1550,16 @@ def TransitionalNationalAdministration.compliant
 theorem item15_national_competence_continues_before_expiry
     (a : TransitionalNationalAdministration)
     (h : a.compliant)
-    (hAdministered : a.administeredByNationalExecutive)
+    (hCommencementAuthority : a.administeredByNationalExecutiveAtCommencement)
     (hNotAssigned : ¬ a.assignedToProvincialExecutive)
     (hBeforeExpiry : a.yearsSinceCommencement < 2) :
     a.remainsCompetentToAdminister := by
-  exact (h.2.2).mpr ⟨a.administeredByNationalExecutiveAtCommencement,
+  exact (h.2.2).mpr ⟨hCommencementAuthority,
     hNotAssigned, hBeforeExpiry⟩
 
 theorem item15_national_competence_ends_at_expiry
     (a : TransitionalNationalAdministration)
     (h : a.compliant)
-    (hAdministered : a.administeredByNationalExecutive)
-    (hNotAssigned : ¬ a.assignedToProvincialExecutive)
     (hExpired : a.yearsSinceCommencement ≥ 2) :
     ¬ a.remainsCompetentToAdminister := by
   intro hCompetent
