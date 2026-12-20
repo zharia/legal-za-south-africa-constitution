@@ -1961,3 +1961,12 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Added projection theorems for each universal guarantee and an equivalence theorem preserving the three distinct limbs of the existing equality record.
 - Updated the section 9(1) clause audit, section-level review log and formalisation checklist. The clause remains PARTIAL: the model does not resolve substantive equality doctrine, comparator/differentiation analysis, remedies, section 36 interaction, binding authority, statutory implementation, current-law concordance or factual application.
 - The full CI run for the latest commit is pending. No aggregate coverage figures have been promoted.
+
+
+## Section 9(2) equality content and remedial-measure permission (20 December 2026)
+
+- Added `Section9FullEqualEnjoyment` and a projection theorem: full and equal enjoyment of a right or freedom forms part of the conception of equality. This is a normative content rule, not a factual assertion that every person enjoys every right or freedom, and it preserves right-specific scope.
+- Refined `EqualityAdvancementMeasure` to distinguish person and category-of-person beneficiaries, legislative and other measures, the design to protect or advance, and disadvantage arising from unfair discrimination.
+- Added the `mayBeTaken` permission and proof that a qualifying measure falls within it. The model does not turn section 9(2)'s permissive wording into a general obligation to adopt every possible remedial measure.
+- Reconciled the Chapter 2 audit, section review log and remediation queue. All section 9 clause records remain PARTIAL and HISTORICAL_SOURCE_ONLY; actual enjoyment, the qualification of real measures, substantive equality doctrine, binding authority, current-law concordance and factual application remain open.
+- CI follow-up: the prior run failed at the Chapter 2 audit because the section 9(1) clause-specific assessment did not also disclose that wider section-level links remain. The audit record has now been corrected to state both levels of mapping.
