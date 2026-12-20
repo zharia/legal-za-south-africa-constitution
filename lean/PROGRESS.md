@@ -1,3 +1,10 @@
+## Validation — heading boundary guards and ontology mapping (20 December 2026)
+
+- The corrected source-index guard now confirms all 243 constitutional section headings are located or explicitly title-mapped; zero section records remain SOURCE_HEADING_MISSING_OR_DEFECTIVE. Six known malformed/misnumbered headings remain explicitly classified and guarded: Sections 36, 52, 95, 146, 192 and 226.
+- Added regression checks for the exact Section 95, 146 and 226 source boundaries and numbered-clause counts, excluding separately classified metadata spans.
+- Expanded ontology mapping descriptions for the Executive, Provinces, Local Government, Judiciary and Chapters 9–14 modules to cover their material institutions, powers, duties, procedures and proof anchors. The mapping validator rejected tags not annotated in the source modules; those tags were removed rather than weakening the validator. The final mapping uses only source-declared ontology concepts.
+- Full 37-target Lean build, source-index, ontology, audit, remediation and repository validation passed: [50564347997](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50564347997). Website deployment passed: [50564348845](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50564348845).
+
 ## Validation guard correction — source-heading boundary checks (20 December 2026)
 
 - The first run after adding regression guards for all three title-mapped headings passed Lean and all chapter audit checks but failed the new Section 226 clause-count assertion because it included two source-metadata text spans alongside the eight numbered clauses.
