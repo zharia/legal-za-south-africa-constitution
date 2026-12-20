@@ -738,22 +738,41 @@ inductive Schedule3ElectionForum where
   | provincialLegislature
   deriving DecidableEq, Repr
 
+def Schedule3CoveredElection.forum : Schedule3CoveredElection → Schedule3ElectionForum
+  | .nationalAssemblyPresident | .nationalAssemblySpeaker |
+    .nationalAssemblyDeputySpeaker => .nationalAssembly
+  | .ncopChairperson | .ncopDeputyChairperson => .ncop
+  | .provincialLegislaturePremier | .provincialLegislatureSpeaker |
+    .provincialLegislatureDeputySpeaker => .provincialLegislature
+
 structure Schedule3NominationFormalities where
   forum : Schedule3ElectionForum
   nominationFormPrescribedByChiefJusticeRules : Prop
   signedByTwoNationalAssemblyMembers : Prop
+  nationalAssemblySignatoriesAreMembers : Prop
   signedOnBehalfOfTwoProvincialDelegations : Prop
+  ncopSignatoriesAuthorisedByProvincialDelegations : Prop
   signedByTwoRelevantProvincialLegislatureMembers : Prop
+  provincialLegislatureSignatoriesAreMembers : Prop
   candidateAcceptsInWriting : Prop
+
+def Schedule3NominationFormalities.signatureRouteValid
+    (n : Schedule3NominationFormalities) : Prop :=
+  match n.forum with
+  | .nationalAssembly =>
+      n.signedByTwoNationalAssemblyMembers ∧
+      n.nationalAssemblySignatoriesAreMembers
+  | .ncop =>
+      n.signedOnBehalfOfTwoProvincialDelegations ∧
+      n.ncopSignatoriesAuthorisedByProvincialDelegations
+  | .provincialLegislature =>
+      n.signedByTwoRelevantProvincialLegislatureMembers ∧
+      n.provincialLegislatureSignatoriesAreMembers
 
 def Schedule3NominationFormalities.valid
     (n : Schedule3NominationFormalities) : Prop :=
   n.nominationFormPrescribedByChiefJusticeRules ∧
-  (match n.forum with
-   | .nationalAssembly => n.signedByTwoNationalAssemblyMembers
-   | .ncop => n.signedOnBehalfOfTwoProvincialDelegations
-   | .provincialLegislature =>
-       n.signedByTwoRelevantProvincialLegislatureMembers) ∧
+  n.signatureRouteValid ∧
   n.candidateAcceptsInWriting
 
 /-- Part A item 5: where exactly one candidate is nominated, the presiding
@@ -836,6 +855,93 @@ def ConstitutionalOfficeElection.valid
     ¬ e.furtherMeetingTimeDeterminedByPresidingOfficer ∧
     ¬ e.furtherMeetingUsesProcedureAsFirstMeeting)
 
+
+/-- An integrated Schedule 3 Part A election event. The procedure is tied to
+the office/forum, meeting authority, candidate-eligibility gate, formal
+nomination, and exactly one of the single-candidate or contested-election
+branches. Eligibility is an explicit cross-reference input to the relevant
+constitutional office provisions, not inferred from Schedule 3 alone. -/
+structure Schedule3ElectionProcess where
+  coveredElection : Schedule3CoveredElection
+  meetingConstitutedUnderApplicableConstitutionalAndHouseRules : Prop
+  presidingPersonAuthorisedForForum : Prop
+  allNominatedCandidatesMeetApplicableConstitutionalEligibility : Prop
+  nominationFormalities : Schedule3NominationFormalities
+  nomination : ElectionNomination
+  candidateCount : Nat
+  singleCandidateElection : Option Schedule3SingleCandidateElection
+  contestedElection : Option ConstitutionalOfficeElection
+
+def Schedule3ElectionProcess.valid (p : Schedule3ElectionProcess) : Prop :=
+  p.candidateCount > 0 ∧
+  p.meetingConstitutedUnderApplicableConstitutionalAndHouseRules ∧
+  p.presidingPersonAuthorisedForForum ∧
+  p.allNominatedCandidatesMeetApplicableConstitutionalEligibility ∧
+  p.nominationFormalities.forum = p.coveredElection.forum ∧
+  p.nominationFormalities.valid ∧
+  p.nomination.valid ∧
+  (p.nomination.requiredTwoMemberOrDelegationNominations ↔
+    p.nominationFormalities.signatureRouteValid) ∧
+  (p.nomination.candidateAcceptsNominationInWriting ↔
+    p.nominationFormalities.candidateAcceptsInWriting) ∧
+  (p.candidateCount = 1 →
+    ∃ single, p.singleCandidateElection = some single ∧
+      single.candidateCount = 1 ∧ single.valid) ∧
+  (p.candidateCount > 1 →
+    ∃ contested, p.contestedElection = some contested ∧
+      contested.candidateCount = p.candidateCount ∧ contested.valid) ∧
+  (p.candidateCount = 1 → p.contestedElection = none) ∧
+  (p.candidateCount > 1 → p.singleCandidateElection = none)
+
+theorem schedule3_process_forum_and_meeting_binding
+    (p : Schedule3ElectionProcess) (h : p.valid) :
+    p.nominationFormalities.forum = p.coveredElection.forum ∧
+    p.meetingConstitutedUnderApplicableConstitutionalAndHouseRules ∧
+    p.presidingPersonAuthorisedForForum := by
+  rcases h with ⟨_, hMeeting, hPresiding, _, hForum, _, _, _, _, _, _, _, _⟩
+  exact ⟨hForum, hMeeting, hPresiding⟩
+
+theorem schedule3_process_nomination_chain
+    (p : Schedule3ElectionProcess) (h : p.valid) :
+    p.nominationFormalities.valid ∧ p.nomination.valid ∧
+    (p.nomination.requiredTwoMemberOrDelegationNominations ↔
+      p.nominationFormalities.signatureRouteValid) ∧
+    (p.nomination.candidateAcceptsNominationInWriting ↔
+      p.nominationFormalities.candidateAcceptsInWriting) := by
+  rcases h with ⟨_, _, _, _, _, hFormalities, hNomination,
+    hSignatures, hAcceptance, _, _, _, _⟩
+  exact ⟨hFormalities, hNomination, hSignatures, hAcceptance⟩
+
+theorem schedule3_process_candidate_eligibility
+    (p : Schedule3ElectionProcess) (h : p.valid) :
+    p.allNominatedCandidatesMeetApplicableConstitutionalEligibility := by
+  rcases h with ⟨_, _, _, hEligibility, _, _, _, _, _, _, _, _, _⟩
+  exact hEligibility
+
+theorem schedule3_process_single_candidate_branch
+    (p : Schedule3ElectionProcess) (h : p.valid)
+    (hSingle : p.candidateCount = 1) :
+    ∃ single, p.singleCandidateElection = some single ∧
+      single.candidateCount = 1 ∧ single.valid := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hBranch, _, _, _⟩
+  exact hBranch hSingle
+
+theorem schedule3_process_contested_candidate_branch
+    (p : Schedule3ElectionProcess) (h : p.valid)
+    (hMultiple : p.candidateCount > 1) :
+    ∃ contested, p.contestedElection = some contested ∧
+      contested.candidateCount = p.candidateCount ∧ contested.valid := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hBranch, _, _⟩
+  exact hBranch hMultiple
+
+theorem schedule3_process_candidate_branches_exclusive
+    (p : Schedule3ElectionProcess) (h : p.valid) :
+    (p.candidateCount = 1 → p.contestedElection = none) ∧
+    (p.candidateCount > 1 → p.singleCandidateElection = none) := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hNoContested, hNoSingle⟩
+  exact ⟨hNoContested, hNoSingle⟩
+
+
 theorem schedule3_no_majority_requires_lowest_candidate_elimination
     (e : ConstitutionalOfficeElection) (h : e.valid)
     (hNoMajority : ¬ e.winnerReceivesMajority) :
@@ -874,6 +980,7 @@ structure NCOPResidualDelegateAllocation where
   totalProvincialSeats : Nat
   baseDelegatesAllocated : Nat
   surplus : Nat
+  residualDelegatesAllocated : Nat
   residualDelegateAvailable : Prop
   partyHasHighestCompetingSurplus : Prop
   competingSurplusTied : Prop
@@ -883,16 +990,59 @@ structure NCOPResidualDelegateAllocation where
 
 def NCOPResidualDelegateAllocation.valid
     (a : NCOPResidualDelegateAllocation) : Prop :=
+  a.partySeats ≤ a.totalProvincialSeats ∧
   a.baseDelegatesAllocated =
     ncopPartyDelegateEntitlement a.partySeats a.totalProvincialSeats ∧
+  a.baseDelegatesAllocated ≤ 10 ∧
   a.surplus = ncopPartyDelegateSurplus a.partySeats a.totalProvincialSeats ∧
+  a.surplus < a.totalProvincialSeats + 1 ∧
+  (a.residualDelegateAvailable → a.residualDelegatesAllocated > 0) ∧
+  (¬ a.residualDelegateAvailable → a.residualDelegatesAllocated = 0) ∧
   (a.residualDelegateAvailable →
     (a.partyHasHighestCompetingSurplus ∨
       (a.competingSurplusTied ∧
         (a.partyHasMoreVotesThanOtherTiedParties ∨
           (a.tiedPartiesHaveSameVotes ∧
-            a.provincialLegislatureAllocatesConsistentlyWithDemocracy)))))
+            a.provincialLegislatureAllocatesConsistentlyWithDemocracy))))))
 
+
+
+
+/-- Aggregate Part B allocation: the full provincial delegation is accounted
+for across the complete party set, with base entitlements and residual seats
+summing to ten delegates. -/
+structure NCOPProvincialDelegationAllocation where
+  partyAllocations : List NCOPResidualDelegateAllocation
+  completePartySetRepresented : Prop
+  totalDelegates : Nat
+
+def NCOPProvincialDelegationAllocation.valid
+    (a : NCOPProvincialDelegationAllocation) : Prop :=
+  a.completePartySetRepresented ∧
+  (∀ party ∈ a.partyAllocations, party.valid) ∧
+  ((a.partyAllocations.map (fun party => party.baseDelegatesAllocated)).sum +
+    (a.partyAllocations.map (fun party => party.residualDelegatesAllocated)).sum =
+      a.totalDelegates) ∧
+  a.totalDelegates = 10
+
+theorem schedule3_partB_party_quota_bounds
+    (a : NCOPResidualDelegateAllocation) (h : a.valid) :
+    a.partySeats ≤ a.totalProvincialSeats ∧
+    a.baseDelegatesAllocated ≤ 10 ∧
+    a.surplus < a.totalProvincialSeats + 1 := by
+  rcases h with ⟨hSeats, _, hBaseBound, _, hSurplusBound, _, _, _⟩
+  exact ⟨hSeats, hBaseBound, hSurplusBound⟩
+
+theorem schedule3_partB_total_ten_delegate_allocation
+    (a : NCOPProvincialDelegationAllocation) (h : a.valid) :
+    (a.partyAllocations.map (fun party => party.baseDelegatesAllocated)).sum +
+      (a.partyAllocations.map (fun party => party.residualDelegatesAllocated)).sum = 10 := by
+  rcases h with ⟨_, _, hSum, hTotal⟩
+  calc
+    (a.partyAllocations.map (fun party => party.baseDelegatesAllocated)).sum +
+        (a.partyAllocations.map (fun party => party.residualDelegatesAllocated)).sum
+      = a.totalDelegates := hSum
+    _ = 10 := hTotal
 
 
 /-! ## Schedule 1A: provincial boundary map references -/
