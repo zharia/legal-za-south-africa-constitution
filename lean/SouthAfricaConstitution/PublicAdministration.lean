@@ -269,4 +269,129 @@ def PublicServicePoliticalNeutralityAndProvincialControl.valid
   p.provincialGovernmentControlsRecruitmentAppointmentPromotionTransferAndDismissal ∧
   p.provincialPersonnelDecisionsWithinUniformNationalNormsAndStandards
 
+
+/-! ## Clause-level proof anchors: Sections 195–197 -/
+
+/-- Section 195(1): the nine enumerated constitutional values are represented
+as a finite list without collapsing their distinct content. -/
+theorem section195_nine_enumerated_values :
+    section195Values.length = 9 := by
+  exact section195_has_nine_values
+
+/-- Section 195(1): all twelve explicit service-standard limbs represented
+by the model are cumulative requirements. -/
+theorem section195_public_service_standards
+    (s : PublicServiceStandards) (h : s.compliant) :
+    s.highStandardOfProfessionalEthicsPromotedAndMaintained ∧
+    s.efficientEconomicAndEffectiveResourceUsePromoted ∧
+    s.developmentOrientedAdministration ∧
+    s.servicesImpartialFairEquitableAndUnbiased ∧
+    s.respondsToPeoplesNeeds ∧
+    s.publicEncouragedToParticipateInPolicyMaking ∧
+    s.accountableAdministration ∧
+    s.timelyAccessibleAndAccurateInformationProvided ∧
+    s.goodHRManagementAndCareerDevelopment ∧
+    s.broadRepresentation ∧
+    s.employmentBasedOnAbilityObjectivityAndFairness ∧
+    s.pastImbalancesRedressed := h
+
+/-- Section 195(2)–(6): scope, statutory implementation, the conditional
+regulation of policy appointments, and relevant institutional differentiation. -/
+theorem section195_legislative_framework
+    (f : PublicAdministrationLegislativeFramework)
+    (h : f.valid) :
+    f.appliesToEverySphere ∧ f.appliesToOrgansOfState ∧
+    f.appliesToPublicEnterprises ∧
+    f.nationalLegislationEnsuresPromotionOfValues ∧
+    (f.policyAppointmentsNotPrecluded →
+      f.policyAppointmentsInPublicServiceRegulatedByNationalLaw) ∧
+    f.natureAndFunctionsTakenIntoAccountWhenRegulating := h
+
+/-- Section 196(1)–(5): singular national commission, independence,
+non-interference, state protection, accountability and annual reporting. -/
+theorem section196_commission_safeguards
+    (c : PublicServiceCommissionSafeguards) (h : c.valid) :
+    c.singleCommissionForRepublic ∧ c.independentAndImpartial ∧
+    c.actsWithoutFearFavourOrPrejudice ∧
+    c.servesEffectiveEfficientAdministrationAndProfessionalEthics ∧
+    c.regulatedByNationalLegislation ∧ c.stateAssistsAndProtectsCommission ∧
+    c.noInterferenceWithCommission ∧ c.accountableToNationalAssembly ∧
+    c.reportsAtLeastAnnuallyToNationalAssembly ∧
+    c.annualReportsToProvincialLegislatureForProvincialActivities := h
+
+/-- Section 196(4): the listed oversight, investigation, direction, reporting,
+grievance and advisory functions remain separately represented. -/
+theorem section196_commission_functions
+    (f : PublicServiceCommissionFunctions) (h : f.valid) :
+    f.promotesSection195ValuesThroughoutPublicService ∧
+    f.investigatesMonitorsAndEvaluatesOrganisationAdministrationAndPersonnel ∧
+    f.proposesMeasuresForEffectiveAndEfficientPerformance ∧
+    f.directsPersonnelProceduresToComplyWithSection195 ∧
+    f.reportsFindingsDirectionsAdviceAndComplianceEvaluation ∧
+    f.investigatesAndEvaluatesPersonnelPracticesOnOwnAccordOrComplaint ∧
+    f.reportsToRelevantExecutiveAuthorityAndLegislature ∧
+    f.investigatesEmployeeGrievancesAndRecommendsRemedies ∧
+    f.monitorsAdherenceToApplicablePublicServiceProcedures ∧
+    f.advisesNationalAndProvincialOrgansOnPersonnelPractices := h
+
+/-- Section 196(7): five national and nine provincial commissioners make
+the constitutionally specified fourteen-member Commission. -/
+theorem section196_fourteen_member_composition
+    (c : PublicServiceCommissionComposition) (h : c.valid) :
+    c.nationalCommissioners = 5 ∧ c.provincialCommissioners = 9 ∧
+    c.totalCommissioners = 14 ∧
+    c.totalCommissioners = c.nationalCommissioners + c.provincialCommissioners ∧
+    c.nationalAssemblyApprovesFive ∧ c.eachProvincialPremierNominatesOne ∧
+    c.allCommissionersAppointedByPresident := h
+
+/-- Section 196(8)–(10): proportional committee recommendation, majority
+approval in the relevant legislature and statutory procedure. -/
+theorem section196_appointment_routes
+    (a : PublicServiceCommissionAppointment) (h : a.valid) :
+    (a.recommendedByProportionallyComposedAssemblyCommittee →
+      a.nationalAssemblyApprovalVotes * 2 >
+        a.totalNationalAssemblyMembers) ∧
+    (a.provincialNomineeRecommendedByProportionallyComposedCommittee →
+      a.provincialLegislatureApprovalVotes * 2 >
+        a.totalProvincialLegislatureMembers) ∧
+    a.appointmentProcedureRegulatedByNationalAct := h
+
+/-- Section 196(11)–(13): citizenship, fitness, relevant expertise,
+five-year renewable-once tenure and the conditional removal route. -/
+theorem section196_commissioner_eligibility_tenure_and_removal
+    (c : PublicServiceCommissionerTenure) (h : c.valid) :
+    c.southAfricanCitizen ∧ c.fitAndProper ∧
+    c.knowledgeOrExperienceInAdministrationManagementOrPublicServices ∧
+    c.termYears = 5 ∧ 1 ≤ c.termsServed ∧ c.termsServed ≤ 2 ∧
+    c.additionalTermOnlyOnce ∧ c.appointedByPresident ∧
+    (c.removalProposed →
+      c.misconductIncapacityOrIncompetenceFoundByCommittee ∧
+      c.committeeBelongsToNationalOrRelevantProvincialLegislature ∧
+      c.removalResolutionAdopted ∧
+      c.removalResolutionVotes * 2 > c.totalRelevantLegislatureMembers ∧
+      (¬ c.nominatedByPremier ∨ c.premierProvidesWrittenRemovalNotification) ∧
+      c.presidentRemovesAfterResolutionOrPremierNotice) := h
+
+/-- Section 197(1)–(2): the Republic's public service executes lawful policy,
+and statutory regulation governs structure, employment conditions and pension. -/
+theorem section197_public_service_employment
+    (e : PublicServiceEmployment) (h : e.compliant) :
+    e.nationalAndProvincialDepartments ∧
+    e.publicServiceStructuredByNationalLegislation ∧
+    e.loyallyExecutesLawfulPoliciesOfGovernmentOfDay ∧
+    e.employmentConditionsRegulatedByNationalLegislation ∧
+    e.fairPensionEntitlementProvidedByNationalLegislation ∧
+    e.appointmentsAndPromotionsBasedOnAbilityObjectivityAndFairness ∧
+    e.personnelPracticesDoNotUnfairlyDiscriminate := h
+
+/-- Section 197(3)–(4): political support alone is not a lawful basis for
+favour or prejudice; provincial personnel control operates within uniform norms. -/
+theorem section197_political_neutrality_and_provincial_control
+    (p : PublicServicePoliticalNeutralityAndProvincialControl)
+    (h : p.valid) :
+    p.noFavourOrPrejudiceSolelyForPoliticalSupport ∧
+    p.provincialGovernmentControlsRecruitmentAppointmentPromotionTransferAndDismissal ∧
+    p.provincialPersonnelDecisionsWithinUniformNationalNormsAndStandards := h
+
+
 end SouthAfricaConstitution.PublicAdministration
