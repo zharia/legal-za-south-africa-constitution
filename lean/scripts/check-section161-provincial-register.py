@@ -26,7 +26,7 @@ ALLOWED_STATUSES = {
 
 def main() -> None:
     with PATH.open(encoding="utf-8", newline="") as handle:
-        reader = csv.DictReader(handle, delimiter="\\t")
+        reader = csv.DictReader(handle, delimiter="\t")
         if reader.fieldnames is None or set(reader.fieldnames) != EXPECTED_FIELDS:
             raise SystemExit("Invalid section 161 provincial register header")
         rows = list(reader)
