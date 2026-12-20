@@ -1299,6 +1299,23 @@ def TransitionalNCOPDelegation.valid
   d.section62_1DoesNotApplyToFormerSenatorAppointment ∧
   d.formerSenateRulesApplyToNCOPBusinessWhereApplicable
 
+/-- Schedule 6 item 7: the temporary NCOP delegation rules preserve
+the pre-first-post-election-sitting proportional basis, the initial
+permanent/special allocation, former-senator priority, provincial appointment
+by party nomination, the first-appointment limit, the section 62(1)
+exception and applicable former Senate rules. -/
+theorem schedule6_item7_temporary_ncop_delegation_rules
+    (d : TransitionalNCOPDelegation) (h : d.valid) :
+    d.appliesUntilFirstPostElectionProvincialLegislatureSitting ∧
+    d.partyRepresentationMatchesFormerSenatorProportions ∧
+    d.permanentAndSpecialDelegationsMatchScheduleTable ∧
+    d.permanentDelegatesNominatedFromAvailableFormerSenators ∧
+    d.otherPermanentNomineesUsedOnlyIfFormerSenatorsInsufficient ∧
+    d.provincialLegislatureAppointsAccordingToPartyNominations ∧
+    d.formerSenatorNominationRulesApplyOnlyToFirstAppointment ∧
+    d.section62_1DoesNotApplyToFormerSenatorAppointment ∧
+    d.formerSenateRulesApplyToNCOPBusinessWhereApplicable := h
+
 /-- Item 8: former senators not appointed as permanent NCOP delegates could
 join their nominating province's legislature; refusal constituted resignation,
 and appointment alone could not reduce their remuneration. -/
