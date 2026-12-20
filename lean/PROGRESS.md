@@ -1289,3 +1289,16 @@ Implemented the remaining clause-specific models in this Chapter 6 execution blo
 - **Scope corrections:** a final source-to-model pass identified two gaps. Section 174(5)'s minimum of four Constitutional Court members who were judges at appointment is now an explicit cardinality model and theorem. Section 180 now explicitly conditions its residual legislative authority on the matter not already being dealt with in the Constitution; its examples remain permissive rather than mandatory.
 
 These two refinements are included in the Chapter 8 audit and remediation traces. CI validation remains pending.
+
+## Latest increment — Chapter 9, Sections 181–187 (20 December 2026)
+
+- Expanded the Section 181 model with a duplicate-free proof for the six enumerated institutions and explicit projection of all seven common independence, protection, non-interference and accountability guarantees.
+- Strengthened Section 182 by making the additional national-legislation powers an explicit part of the Public Protector function model; added proof anchors for the three core functions, the court-decision exclusion, accessibility/public-report requirements and the statutory-powers limb.
+- Added a direct Section 183 proof for the seven-year, non-renewable Public Protector term.
+- Strengthened Section 184 so the Human Rights Commission's additional statutory powers are represented alongside its mandatory functions; retained the seven-item annual information-request catalogue and added clause-level proof anchors.
+- Corrected the Section 185 model's omission of the third primary object: recommending establishment or recognition of community councils in accordance with national legislation. The model now also represents the Commission's additional statutory powers; added proof anchors for all three primary objects and the legislation-bounded recommendation route.
+- Added a proof projection for Section 186's statutory membership/appointment/term prescription and representative-composition requirements.
+- Strengthened Section 187 to represent the Commission for Gender Equality's additional statutory powers and added direct mandate/power proof anchors.
+- Updated all 44 existing Chapter 9 audit rows and the corresponding 44 remediation-queue traces for Sections 181–187. No source records were invented; all clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN.
+- The previous Chapter 8 documentation-only Lean and website deployment runs both passed: [Lean 50560556033](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50560556033), [deployment 50560556807](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50560556807). Validation of this increment is pending.
+- Outstanding: full Chapter 9 semantic audit and current-law reconciliation; statutory framework and precedent review; Section 192 source-heading/numbering anomaly in the pinned English source must be resolved through provenance review, not silent source editing; independent legal review remains open.
