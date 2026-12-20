@@ -1600,3 +1600,13 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - The first full validation after closing all 28 numbered-item audits found a stale theorem identifier in the item 7 audit register. The Lean declaration itself exists and the Lean build completed; the register incorrectly inserted `delegation` into the theorem name for the 54-permanent-delegate arithmetic proof.
 - Corrected the audit mapping to the exact declaration name in `Schedules.lean`. No model, theorem, source classification or legal-status claim was changed.
 - The failed validator run is [50569689881](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50569689881). The correction is committed as a single master change; the next full Lean workflow is the acceptance gate. Deployment of the preceding commit succeeded.
+
+
+## Chapter 7 — Sections 151–153 source-to-model refinement (20 December 2026)
+
+- Section 151(4): replaced the single coarse higher-sphere non-interference field with sixteen separate propositions: national/provincial actor × compromise/impediment × ability/right × exercise of powers/performance of functions.
+- Section 152(2): introduced a dedicated `MunicipalObjectsDuty` for the duty to strive to achieve the five subsection (1) objects, with financial and administrative capacity as separate qualifications.
+- Section 153(1): removed the section 152 capacity qualification from the developmental-duty model. The revised predicate separately represents structuring/managing administration, budgeting and planning; prioritising basic community needs; promoting social/economic development; and participation in national and provincial development programmes as distinct cumulative elements.
+- Added direct theorem anchors for section 151(4), section 152(2) and the complete section 153(1) conjunction. Updated all 14 existing clause-audit rows for sections 151–153 with provision-specific model declarations and source-specific assessments.
+- The chapter audit remains PARTIAL / HISTORICAL_SOURCE_ONLY; this completes the bounded textual model, not doctrinal review, current-law reconciliation or factual municipal-compliance assessment. No new ontology concepts were needed; MAP-024 now records the refined declarations.
+- Validation and deployment evidence are recorded after the corresponding CI runs.

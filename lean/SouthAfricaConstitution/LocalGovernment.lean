@@ -22,13 +22,62 @@ structure MunicipalityStatus where
   authorityVestedInMunicipalCouncil : Prop
   governsLocalAffairsOnOwnInitiative : Prop
   subjectToConstitutionAndNationalProvincialLaw : Prop
-  higherSphereDoesNotCompromiseMunicipalPowers : Prop
 
 def MunicipalityStatus.compliant (m : MunicipalityStatus) : Prop :=
   m.establishedForWholeRepublic ∧ m.authorityVestedInMunicipalCouncil ∧
   m.governsLocalAffairsOnOwnInitiative ∧
-  m.subjectToConstitutionAndNationalProvincialLaw ∧
-  m.higherSphereDoesNotCompromiseMunicipalPowers
+  m.subjectToConstitutionAndNationalProvincialLaw
+
+/-- Section 151(4): national and provincial government are separately
+prohibited from compromising or impeding the ability or right to exercise
+municipal powers or perform municipal functions. -/
+structure MunicipalHigherSphereNonInterference where
+  nationalDoesNotCompromiseAbilityToExercisePowers : Prop
+  nationalDoesNotCompromiseAbilityToPerformFunctions : Prop
+  nationalDoesNotCompromiseRightToExercisePowers : Prop
+  nationalDoesNotCompromiseRightToPerformFunctions : Prop
+  nationalDoesNotImpedeAbilityToExercisePowers : Prop
+  nationalDoesNotImpedeAbilityToPerformFunctions : Prop
+  nationalDoesNotImpedeRightToExercisePowers : Prop
+  nationalDoesNotImpedeRightToPerformFunctions : Prop
+  provincialDoesNotCompromiseAbilityToExercisePowers : Prop
+  provincialDoesNotCompromiseAbilityToPerformFunctions : Prop
+  provincialDoesNotCompromiseRightToExercisePowers : Prop
+  provincialDoesNotCompromiseRightToPerformFunctions : Prop
+  provincialDoesNotImpedeAbilityToExercisePowers : Prop
+  provincialDoesNotImpedeAbilityToPerformFunctions : Prop
+  provincialDoesNotImpedeRightToExercisePowers : Prop
+  provincialDoesNotImpedeRightToPerformFunctions : Prop
+
+def MunicipalHigherSphereNonInterference.compliant
+    (n : MunicipalHigherSphereNonInterference) : Prop :=
+  n.nationalDoesNotCompromiseAbilityToExercisePowers ∧
+  n.nationalDoesNotCompromiseAbilityToPerformFunctions ∧
+  n.nationalDoesNotCompromiseRightToExercisePowers ∧
+  n.nationalDoesNotCompromiseRightToPerformFunctions ∧
+  n.nationalDoesNotImpedeAbilityToExercisePowers ∧
+  n.nationalDoesNotImpedeAbilityToPerformFunctions ∧
+  n.nationalDoesNotImpedeRightToExercisePowers ∧
+  n.nationalDoesNotImpedeRightToPerformFunctions ∧
+  n.provincialDoesNotCompromiseAbilityToExercisePowers ∧
+  n.provincialDoesNotCompromiseAbilityToPerformFunctions ∧
+  n.provincialDoesNotCompromiseRightToExercisePowers ∧
+  n.provincialDoesNotCompromiseRightToPerformFunctions ∧
+  n.provincialDoesNotImpedeAbilityToExercisePowers ∧
+  n.provincialDoesNotImpedeAbilityToPerformFunctions ∧
+  n.provincialDoesNotImpedeRightToExercisePowers ∧
+  n.provincialDoesNotImpedeRightToPerformFunctions
+
+/-- Section 152(2): the municipality must strive to achieve the subsection
+(1) objects, subject to both financial and administrative capacity. -/
+structure MunicipalObjectsDuty where
+  strivesToAchieveSection152Objects : Prop
+  withinFinancialCapacity : Prop
+  withinAdministrativeCapacity : Prop
+
+def MunicipalObjectsDuty.compliant (d : MunicipalObjectsDuty) : Prop :=
+  d.strivesToAchieveSection152Objects ∧
+  d.withinFinancialCapacity ∧ d.withinAdministrativeCapacity
 
 /-- Ontology: `ZA-CONST:LegalNorm` and `ZA-CONST:Duty`. Section 152(1): the five objects of local government. -/
 inductive LocalGovernmentObject where
@@ -47,19 +96,24 @@ def section152Objects : List LocalGovernmentObject :=
 theorem local_government_has_five_constitutional_objects :
     section152Objects.length = 5 := by rfl
 
-/-- Ontology: `ZA-CONST:Duty`. -/
+/-- Ontology: `ZA-CONST:Duty`. Section 153(1): the administration/planning
+process, its two stated purposes, and participation in both spheres'
+development programmes. The capacity qualification belongs to section 152(2).
+-/
 structure MunicipalDevelopmentDuty where
-  prioritisesBasicCommunityNeedsInAdministrationBudgetingAndPlanning : Prop
+  structuresAndManagesAdministrationBudgetingAndPlanning : Prop
+  prioritisesBasicCommunityNeeds : Prop
   promotesSocialAndEconomicDevelopment : Prop
-  participatesInNationalAndProvincialDevelopmentProgrammes : Prop
-  actsWithinFinancialAndAdministrativeCapacity : Prop
+  participatesInNationalDevelopmentProgrammes : Prop
+  participatesInProvincialDevelopmentProgrammes : Prop
 
 def MunicipalDevelopmentDuty.compliant
     (d : MunicipalDevelopmentDuty) : Prop :=
-  d.prioritisesBasicCommunityNeedsInAdministrationBudgetingAndPlanning ∧
+  d.structuresAndManagesAdministrationBudgetingAndPlanning ∧
+  d.prioritisesBasicCommunityNeeds ∧
   d.promotesSocialAndEconomicDevelopment ∧
-  d.participatesInNationalAndProvincialDevelopmentProgrammes ∧
-  d.actsWithinFinancialAndAdministrativeCapacity
+  d.participatesInNationalDevelopmentProgrammes ∧
+  d.participatesInProvincialDevelopmentProgrammes
 
 /-- Ontology: `ZA-CONST:Institution` and `ZA-CONST:Competence`. Section 155(1): the constitutional authority arrangement for each
 municipality category. -/
@@ -823,13 +877,29 @@ theorem section151_self_government_is_subject_to_higher_law
     (m : MunicipalityStatus) (h : m.compliant) :
     m.governsLocalAffairsOnOwnInitiative ∧
       m.subjectToConstitutionAndNationalProvincialLaw :=
-  ⟨h.2.2.1, h.2.2.2.1⟩
+  ⟨h.2.2.1, h.2.2.2⟩
 
-/-- Section 151(4): neither national nor provincial government may compromise
-or impede municipal ability or rights to exercise powers and functions. -/
-theorem section151_protects_municipal_power_and_function
-    (m : MunicipalityStatus) (h : m.compliant) :
-    m.higherSphereDoesNotCompromiseMunicipalPowers := h.2.2.2.2
+/-- Section 151(4): all sixteen actor/action/interest combinations are
+represented separately for both higher spheres. -/
+theorem section151_binds_both_higher_spheres_to_non_interference
+    (n : MunicipalHigherSphereNonInterference)
+    (h : n.compliant) :
+    n.nationalDoesNotCompromiseAbilityToExercisePowers ∧
+    n.nationalDoesNotCompromiseAbilityToPerformFunctions ∧
+    n.nationalDoesNotCompromiseRightToExercisePowers ∧
+    n.nationalDoesNotCompromiseRightToPerformFunctions ∧
+    n.nationalDoesNotImpedeAbilityToExercisePowers ∧
+    n.nationalDoesNotImpedeAbilityToPerformFunctions ∧
+    n.nationalDoesNotImpedeRightToExercisePowers ∧
+    n.nationalDoesNotImpedeRightToPerformFunctions ∧
+    n.provincialDoesNotCompromiseAbilityToExercisePowers ∧
+    n.provincialDoesNotCompromiseAbilityToPerformFunctions ∧
+    n.provincialDoesNotCompromiseRightToExercisePowers ∧
+    n.provincialDoesNotCompromiseRightToPerformFunctions ∧
+    n.provincialDoesNotImpedeAbilityToExercisePowers ∧
+    n.provincialDoesNotImpedeAbilityToPerformFunctions ∧
+    n.provincialDoesNotImpedeRightToExercisePowers ∧
+    n.provincialDoesNotImpedeRightToPerformFunctions := h
 
 /-- Section 152(1): the source text enumerates exactly five local-government
 objects. This is a structural count, not a claim that the objects are
@@ -837,14 +907,22 @@ exhaustively interpreted. -/
 theorem section152_enumerates_five_objects :
     section152Objects.length = 5 := by rfl
 
-/-- Section 153(1): the three municipal developmental duties are conjunctive,
-including participation in national and provincial development programmes. -/
+/-- Section 152(2): the duty to strive for the five subsection (1) objects
+is qualified by both financial and administrative capacity. -/
+theorem section152_striving_duty_is_capacity_qualified
+    (d : MunicipalObjectsDuty) (h : d.compliant) :
+    d.strivesToAchieveSection152Objects ∧
+    d.withinFinancialCapacity ∧ d.withinAdministrativeCapacity := h
+
+/-- Section 153(1): the administration/planning requirements and participation
+in national and provincial development programmes are cumulative duties. -/
 theorem section153_requires_all_developmental_duties
     (d : MunicipalDevelopmentDuty) (h : d.compliant) :
-    d.prioritisesBasicCommunityNeedsInAdministrationBudgetingAndPlanning ∧
-      d.promotesSocialAndEconomicDevelopment ∧
-      d.participatesInNationalAndProvincialDevelopmentProgrammes :=
-  ⟨h.1, h.2.1, h.2.2.1⟩
+    d.structuresAndManagesAdministrationBudgetingAndPlanning ∧
+    d.prioritisesBasicCommunityNeeds ∧
+    d.promotesSocialAndEconomicDevelopment ∧
+    d.participatesInNationalDevelopmentProgrammes ∧
+    d.participatesInProvincialDevelopmentProgrammes := h
 
 
 /-! ## Direct proof anchors for Sections 154–157 -/
