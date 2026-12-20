@@ -1516,6 +1516,47 @@ theorem section9_3_direct_and_indirect_modes_are_exhaustive :
   intro mode
   cases mode <;> simp
 
+/-- Section 9(4) applies to every person as discriminator and anyone as
+the affected target. Its grounds are one or more grounds within the
+section 9(3) framework; direct and indirect modes are both represented. -/
+structure Section9FourPersonClaim (Person : Type) where
+  discriminator : Person
+  target : Person
+  grounds : List DiscriminationGround
+  atLeastOneGround : grounds ≠ []
+  mode : DiscriminationMode
+  discriminationOccurred : Prop
+  unfair : Prop
+
+def Section9FourPersonClaim.prohibited
+    {Person : Type} (d : Section9FourPersonClaim Person) : Prop :=
+  d.discriminationOccurred ∧ d.unfair
+
+/-- The rule ranges over every discriminator/target pair. The explicit
+party invariant prevents a claim supplied for one pair being silently
+reused as a claim about another pair. -/
+structure Section9FourPersonRule (Person : Type) where
+  claimBetween : Person → Person → Section9FourPersonClaim Person
+  claimPartiesMatch : ∀ discriminator target,
+    (claimBetween discriminator target).discriminator = discriminator ∧
+    (claimBetween discriminator target).target = target
+
+theorem section9_4_no_person_may_unfairly_discriminate
+    {Person : Type}
+    (rule : Section9FourPersonRule Person)
+    (discriminator target : Person)
+    (hOccurred :
+      (rule.claimBetween discriminator target).discriminationOccurred)
+    (hUnfair : (rule.claimBetween discriminator target).unfair) :
+    (rule.claimBetween discriminator target).prohibited :=
+  ⟨hOccurred, hUnfair⟩
+
+theorem section9_4_claim_has_at_least_one_ground
+    {Person : Type} (d : Section9FourPersonClaim Person) :
+    d.grounds ≠ [] :=
+  d.atLeastOneGround
+
+
 
 theorem section9_no_prohibition_without_discrimination
     (d : DiscriminationClaim) (h : ¬ d.discriminationOccurred) :
