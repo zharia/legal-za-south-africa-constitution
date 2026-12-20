@@ -1,3 +1,11 @@
+## Validation — Chapter 13 and Section 226 source-index correction (20 December 2026)
+
+- The Finance model corrections passed the full 37-target Lean build and repository guards.
+- Section 226's unnumbered English heading is now resolved by its unique title in the source-index generator. The defect remains explicitly classified as a heading-number omission; the source text itself was not altered.
+- Reassigned all eight Provincial Revenue Fund clauses and the two related amendment/commencement metadata spans from the erroneous Section 225 boundary to Section 226. Section 225 now correctly maps only the Reserve Bank powers paragraph; Section 226 has eight numbered audit rows.
+- Corrected Chapter 13 provision-specific declaration mappings; all 112 audit rows have matching remediation traces and remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Lean validation [50563534917](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50563534917); deployment [50563535581](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50563535581).
+
 ## Source-index correction — Section 226 heading (20 December 2026)
 
 - Reconciled the unnumbered English Markdown heading "Provincial Revenue Funds" to constitutional Section 226 by its unique title, without altering the source text. The generated index now preserves the defect as a heading-number omission while assigning the correct section boundary.
