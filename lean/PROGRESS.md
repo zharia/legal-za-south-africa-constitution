@@ -1,3 +1,12 @@
+## Preamble — complete source-to-model formalisation (20 December 2026)
+
+- Replaced the prior catalogue-only treatment with a source-bounded model of the entire Preamble: the people of South Africa as the speaking/adopting subject; the four acknowledgements; adoption through freely elected representatives; adoption of the Constitution as the Republic's supreme law; the four purposes linked by "so as to"; and the seven closing invocation lines.
+- Added direct theorem anchors for the representative route, supreme-law adoption and preservation of all four purposes; added distinctness/cardinality proofs for the four acknowledgements, four purposes and seven closing invocations.
+- Kept the closing invocation as textual material and did not infer an enforceable religious duty or a condition of constitutional validity. The model does not turn historical acknowledgements into factual findings.
+- Added PREAMBLE_AUDIT.tsv with eleven source records covering all operative Preamble lines, plus scripts/check-preamble-audit.py to validate exact source boundaries, declaration links and status.
+- Wired the Preamble audit into the Lean CI workflow and documented its reproducible command in BUILD_AND_TRUST.md. Updated FORMALIZATION_STATUS.md.
+- Validation pending. Preamble source coverage is now separately audited; it is not included in the 1,700 section-clause/text aggregate.
+
 ## Formalisation execution reset — Golden Path established (20 December 2026)
 
 - Reasserted the sole project objective: complete the source-traceable Lean formalisation of the Constitution of the Republic of South Africa, including operative amendments, schedules and annexures.
