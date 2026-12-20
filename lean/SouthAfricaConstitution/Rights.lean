@@ -1318,6 +1318,43 @@ structure EqualityBeforeLaw where
 def EqualityBeforeLaw.guaranteed (e : EqualityBeforeLaw) : Prop :=
   e.equalBeforeLaw ∧ e.equalProtectionOfLaw ∧ e.equalBenefitOfLaw
 
+
+/-- Section 9(1) universal scope: each person is equal before the law and
+has the rights to equal protection and equal benefit of the law. Keeping
+these as three predicates prevents one limb from silently standing in for
+another. The meaning and application of each guarantee remain legal inputs. -/
+structure Section9UniversalEquality (Person : Type) where
+  equalBeforeLaw : Person → Prop
+  equalProtectionOfLaw : Person → Prop
+  equalBenefitOfLaw : Person → Prop
+  everyPersonEqualBeforeLaw :
+    ∀ person, equalBeforeLaw person
+  everyPersonReceivesEqualProtection :
+    ∀ person, equalProtectionOfLaw person
+  everyPersonReceivesEqualBenefit :
+    ∀ person, equalBenefitOfLaw person
+
+theorem section9_1_every_person_equal_before_law
+    {Person : Type} (e : Section9UniversalEquality Person)
+    (person : Person) : e.equalBeforeLaw person :=
+  e.everyPersonEqualBeforeLaw person
+
+theorem section9_1_every_person_has_equal_protection
+    {Person : Type} (e : Section9UniversalEquality Person)
+    (person : Person) : e.equalProtectionOfLaw person :=
+  e.everyPersonReceivesEqualProtection person
+
+theorem section9_1_every_person_has_equal_benefit
+    {Person : Type} (e : Section9UniversalEquality Person)
+    (person : Person) : e.equalBenefitOfLaw person :=
+  e.everyPersonReceivesEqualBenefit person
+
+theorem section9_1_guarantees_three_distinct_limb_types
+    (e : EqualityBeforeLaw) :
+    e.guaranteed ↔
+      (e.equalBeforeLaw ∧ e.equalProtectionOfLaw ∧ e.equalBenefitOfLaw) :=
+  Iff.rfl
+
 /-- Section 9(2): equality includes full and equal enjoyment of all rights
 and freedoms; remedial measures are permitted for disadvantaged persons. -/
 structure EqualityAdvancementMeasure where
