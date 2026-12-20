@@ -119,7 +119,10 @@ def main() -> None:
             row["line_start"], row["line_end"], row["source_mapping_status"]
         ) != (start, end, "SOURCE_HEADING_MISNUMBERED") or note_fragment not in row["notes"]:
             fail(f"section {number} heading title-mapping regression")
-        if sum(int(clause["section"]) == number for clause in clauses) != expected_clauses:
+        if sum(
+            int(clause["section"]) == number and clause["clause_path"] != "text"
+            for clause in clauses
+        ) != expected_clauses:
             fail(f"section {number} clause boundary regression")
 
     # A clause source span must be indexed exactly once. Repeated inferred
