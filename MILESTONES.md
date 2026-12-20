@@ -313,3 +313,11 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 
 
 - [x] **Schedule 6 item 7 validation-reference repair:** corrected the stale theorem identifier in the clause audit. The declared Lean theorem `schedule6_initial_ncop_table_has_fiftyFour_permanent_delegates` was already present and the Lean build passed; only the audit register had the incorrect `...delegation_table...` spelling. No scope expansion or annexure work was undertaken. Full Lean validation after this repair remains the acceptance gate.
+
+
+## Chapter 7 clause-remediation trace repair (20 December 2026)
+
+- The Section 151–153 refinement compiled successfully in Lean (37/37 targets), and the source, chapter audits, ontology, amendment, schedule and coverage validators passed.
+- The full workflow then failed at the final remediation-queue consistency check: the Section 151(1) queue row still listed only `MunicipalityStatus`, while the Chapter 7 clause audit had been refined to include `section151_requires_municipal_establishment_for_whole_republic`.
+- Synchronized the queue row to the exact audit declaration trace. This is a register-consistency repair; it does not alter the constitutional model or promote the clause beyond PARTIAL / HISTORICAL_SOURCE_ONLY.
+- The failed validation run is [50570396742](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50570396742). A fresh full Lean workflow is required to confirm the repaired queue and the complete 1,555-row remediation parity.
