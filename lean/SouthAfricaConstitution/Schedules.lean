@@ -1545,6 +1545,15 @@ def TransitionalPendingProceeding.compliant
     (p.interestsOfJusticeRequireOtherwise ∨
       p.disposedAsIfNewConstitutionNotEnacted)
 
+/-- Schedule 6 item 17: pending court proceedings continue under the
+former constitutional position unless the interests of justice require
+otherwise. -/
+theorem schedule6_item17_pending_proceedings
+    (p : TransitionalPendingProceeding) (h : p.compliant)
+    (hPending : p.pendingAtCommencement) :
+    p.interestsOfJusticeRequireOtherwise ∨
+      p.disposedAsIfNewConstitutionNotEnacted := h hPending
+
 /-- Item 21: required national or provincial legislation was to be enacted
 within a reasonable period; specific item 21 subitems imposed additional
 historical deadlines which are recorded separately in the source text. -/
@@ -1623,26 +1632,63 @@ theorem schedule6_item1_definitions_complete
 constitutional institutions, subject to context and appropriateness. -/
 structure ExistingLegislationReferenceInterpretation where
   contextConsistentAndNotClearlyInappropriate : Prop
+  appliesToLegislationExistingAtCommencement : Prop
+  appliesToRemainingOldOrderLegislation : Prop
+  oldRepublicOrHomelandReferenceIsNotTerritorial : Prop
   oldRepublicOrHomelandReferenceReadAsNewRepublic : Prop
   oldParliamentOrSenateReferenceReadAsNewHouses : Prop
   oldExecutiveOfficeReferenceReadAsNewExecutiveOffice : Prop
+  executiveOfficeReferenceSubjectToItem9 : Prop
   oldSenatePresidentReferenceReadAsNCOPChairperson : Prop
   oldProvincialOfficeReferenceReadAsNewProvincialOffice : Prop
+  provincialOfficeReferenceSubjectToItem12 : Prop
   oldOfficialLanguageReferenceReadAsNewOfficialLanguages : Prop
-  oldLegislativeBodyReferenceFollowsAllocatedAdministration : Prop
-  oldChiefExecutiveReferenceFollowsAllocatedAdministration : Prop
+  oldLegislativeBodyReferenceUsesNationalParliamentWhenNationallyAdministered : Prop
+  oldLegislativeBodyReferenceUsesProvincialLegislatureWhenProvinciallyAdministered : Prop
+  oldChiefExecutiveReferenceUsesPresidentWhenNationallyAdministered : Prop
+  oldChiefExecutiveReferenceUsesPremierWhenProvinciallyAdministered : Prop
 
 def ExistingLegislationReferenceInterpretation.valid
     (r : ExistingLegislationReferenceInterpretation) : Prop :=
   r.contextConsistentAndNotClearlyInappropriate →
+    r.appliesToLegislationExistingAtCommencement ∧
+    r.appliesToRemainingOldOrderLegislation ∧
+    r.oldRepublicOrHomelandReferenceIsNotTerritorial ∧
     r.oldRepublicOrHomelandReferenceReadAsNewRepublic ∧
     r.oldParliamentOrSenateReferenceReadAsNewHouses ∧
     r.oldExecutiveOfficeReferenceReadAsNewExecutiveOffice ∧
+    r.executiveOfficeReferenceSubjectToItem9 ∧
     r.oldSenatePresidentReferenceReadAsNCOPChairperson ∧
     r.oldProvincialOfficeReferenceReadAsNewProvincialOffice ∧
+    r.provincialOfficeReferenceSubjectToItem12 ∧
     r.oldOfficialLanguageReferenceReadAsNewOfficialLanguages ∧
-    r.oldLegislativeBodyReferenceFollowsAllocatedAdministration ∧
-    r.oldChiefExecutiveReferenceFollowsAllocatedAdministration
+    r.oldLegislativeBodyReferenceUsesNationalParliamentWhenNationallyAdministered ∧
+    r.oldLegislativeBodyReferenceUsesProvincialLegislatureWhenProvinciallyAdministered ∧
+    r.oldChiefExecutiveReferenceUsesPresidentWhenNationallyAdministered ∧
+    r.oldChiefExecutiveReferenceUsesPremierWhenProvinciallyAdministered
+
+/-- Schedule 6 item 3: the contextual qualifier, two legislation scopes,
+territorial-area exclusion, item 9/12 qualifications and all reference
+translation routes are explicit. -/
+theorem schedule6_item3_existing_legislation_reference_translation
+    (r : ExistingLegislationReferenceInterpretation) (h : r.valid)
+    (hContext : r.contextConsistentAndNotClearlyInappropriate) :
+    r.appliesToLegislationExistingAtCommencement ∧
+    r.appliesToRemainingOldOrderLegislation ∧
+    r.oldRepublicOrHomelandReferenceIsNotTerritorial ∧
+    r.oldRepublicOrHomelandReferenceReadAsNewRepublic ∧
+    r.oldParliamentOrSenateReferenceReadAsNewHouses ∧
+    r.oldExecutiveOfficeReferenceReadAsNewExecutiveOffice ∧
+    r.executiveOfficeReferenceSubjectToItem9 ∧
+    r.oldSenatePresidentReferenceReadAsNCOPChairperson ∧
+    r.oldProvincialOfficeReferenceReadAsNewProvincialOffice ∧
+    r.provincialOfficeReferenceSubjectToItem12 ∧
+    r.oldOfficialLanguageReferenceReadAsNewOfficialLanguages ∧
+    r.oldLegislativeBodyReferenceUsesNationalParliamentWhenNationallyAdministered ∧
+    r.oldLegislativeBodyReferenceUsesProvincialLegislatureWhenProvinciallyAdministered ∧
+    r.oldChiefExecutiveReferenceUsesPresidentWhenNationallyAdministered ∧
+    r.oldChiefExecutiveReferenceUsesPremierWhenProvinciallyAdministered :=
+  h hContext
 
 /-- Items 4–6: the first National Assembly continued with 400 members and
 a fixed transitional term; old electoral-list rules continued for specified
@@ -1903,6 +1949,15 @@ def ProsecutingAuthorityTransition.valid
   t.appointmentOfNationalDirectorUnaffected ∧
   t.incumbentAttorneyGeneralContinuesUnderApplicableLaw
 
+/-- Schedule 6 item 18: former section 108, the National Director's
+appointment and incumbent Attorney-General continuity are preserved for
+the specified transitional period. -/
+theorem schedule6_item18_prosecuting_authority_transition
+    (t : ProsecutingAuthorityTransition) (h : t.valid) :
+    t.formerSection108ContinuesUntilSection179Act ∧
+    t.appointmentOfNationalDirectorUnaffected ∧
+    t.incumbentAttorneyGeneralContinuesUnderApplicableLaw := h
+
 /-- Item 19: an incumbent who already took the previous constitutional
 oath need not repeat it merely because the new Constitution commenced. -/
 structure TransitionalOathRecognition where
@@ -1915,6 +1970,14 @@ def TransitionalOathRecognition.valid
   (o.continuesInOfficeUnderSchedule6 ∧
     o.oathOrAffirmationTakenUnderPreviousConstitution) →
     o.notRequiredToRepeatOath
+
+/-- Schedule 6 item 19: a continuing office-holder who already took
+the former constitutional oath or affirmation is not required to repeat it. -/
+theorem schedule6_item19_oath_nonrepetition
+    (o : TransitionalOathRecognition) (h : o.valid)
+    (hPreviousOath : o.continuesInOfficeUnderSchedule6 ∧
+      o.oathOrAffirmationTakenUnderPreviousConstitution) :
+    o.notRequiredToRepeatOath := h hPreviousOath
 
 inductive Schedule6ConstitutionalInstitution where
   | publicProtector
