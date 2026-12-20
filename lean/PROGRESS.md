@@ -1251,3 +1251,14 @@ Implemented the remaining clause-specific models in this Chapter 6 execution blo
 - **Legal qualification:** all clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN. These models do not establish current legal currency, enactment of any implementing legislation, or factual compliance.
 
 **Validation status:** the Section 161–164 Lean source build passed in [50559209272](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50559209272). The corrected 103-clause Chapter 7 audit and full remediation queue passed in [50559336652](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50559336652); the final documentation commit also passed Lean CI in [50559363738](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50559363738), and deployment succeeded in [50559364429](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50559364429).
+
+## Chapter 8 — Sections 165–168 (20 December 2026)
+
+- **Section 165:** added six direct proof anchors separating vesting of judicial authority, judicial independence and impartiality, non-interference, state support, binding court orders and the Chief Justice's judicial leadership/norms function.
+- **Section 166:** made the five constitutionally enumerated court classes explicit in a reproducible enumeration theorem, preserving the statutory character of the residual court category.
+- **Section 167:** added proof anchors for Constitutional Court composition and minimum panel size, ordinary jurisdiction and leave threshold, enumerated exclusive jurisdiction, direct access/appeal leave, and the constitutional-matter definition.
+- **Section 168:** added separate proof anchors for statutory composition/bench size and the bounded appellate jurisdiction of the Supreme Court of Appeal.
+- **Audit/remediation:** mapped the new anchors into the existing Chapter 8 audit and remediation records for Sections 165–168. No source text or legal-currency status was changed.
+- **Legal qualification:** all clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN. The formalisation does not resolve current-law amendments, statutory jurisdictional allocations, judicial interpretation or factual application.
+
+**Validation status:** implementation and ledger updates are committed on `master`; Lean compilation and exact audit/queue parity are to be confirmed by the ensuing CI run.
