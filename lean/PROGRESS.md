@@ -1798,3 +1798,12 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Reconciled those rows to the canonical conditional proof anchors: committee election requires national authorisation; personnel employment is limited by necessity for effective performance.
 - The remediation queue already referenced these canonical declarations and required no change. This was a traceability defect, not a further change to the legal model.
 - The failed run therefore confirms Lean compilation but not a complete repository validation. A fresh full CI run is required after this audit correction.
+
+
+## Section 161 privilege provision audit coverage (20 December 2026)
+
+- Identified a Chapter 7 coverage omission: Section 161 had a Lean model and proof anchor but no corresponding clause-audit or remediation-queue record.
+- Added the missing Section 161 audit and queue entries, linked to `MunicipalCouncilPrivilegeFramework` and `section161_provincial_privileges_require_national_framework`.
+- The assessment preserves the provision's permissive character: provincial legislation may provide privileges and immunities, but must remain within the national legislative framework. It does not imply a duty to legislate.
+- Recorded the remaining legal work: identify and reconcile the operative national framework and provincial enactments, including commencement and scope. The clause remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Queue/audit parity and full CI validation are pending.
