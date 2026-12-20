@@ -1870,14 +1870,28 @@ def NationalExecutiveTransition.valid
   t.annexureBReadingExpires30April1999 ∧
   t.formerSenatorMinisterMayContinueUnderAnnexureB
 
+/-- Schedule 6 item 9: former national executive office-holders continue,
+Annexure B temporarily governs the specified provisions until 30 April 1999,
+and the former-senator Minister route is preserved. -/
+theorem schedule6_item9_national_executive_transition
+    (t : NationalExecutiveTransition) (h : t.valid) :
+    t.previousPresidentDeputyPresidentsMinistersAndDeputyMinistersContinue ∧
+    t.annexureBReadingAppliesToSections84_89_90_91_93_96 ∧
+    t.annexureBReadingExpires30April1999 ∧
+    t.formerSenatorMinisterMayContinueUnderAnnexureB := h
+
 /-- Items 10–13: provincial legislatures and executives continued with
 their transitional membership, election and Annexure C arrangements. -/
 structure ProvincialInstitutionsTransition where
   existingProvincialLegislatorsAndOfficeBearersContinue : Prop
   provincialTermExpires30April1999 : Prop
   membershipIncludesFormerSenators : Prop
+  membershipCountEqualsFormerConstitutionCountPlusFormerSenators : Prop
   existingProvincialRulesContinue : Prop
-  oldSchedule2ElectionRulesApplyUntilSecondElection : Prop
+  existingProvincialRulesSubjectToAmendmentOrRepeal : Prop
+  oldSchedule2RulesApplyToFirstProvincialElection : Prop
+  oldSchedule2RulesApplyToNonSection106_3LossOfMembership : Prop
+  oldSchedule2RulesApplyToVacanciesAndPartyListsUntilSecondElection : Prop
   section106_4SuspendedUntilSecondElection : Prop
   formerPremierAndExecutiveCouncilContinue : Prop
   annexureCReadingAppliesToSections132And136 : Prop
@@ -1887,14 +1901,53 @@ structure ProvincialInstitutionsTransition where
 def ProvincialInstitutionsTransition.valid
     (t : ProvincialInstitutionsTransition) : Prop :=
   t.existingProvincialLegislatorsAndOfficeBearersContinue ∧
-  t.provincialTermExpires30April1999 ∧ t.membershipIncludesFormerSenators ∧
+  t.provincialTermExpires30April1999 ∧
+  t.membershipIncludesFormerSenators ∧
+  t.membershipCountEqualsFormerConstitutionCountPlusFormerSenators ∧
   t.existingProvincialRulesContinue ∧
-  t.oldSchedule2ElectionRulesApplyUntilSecondElection ∧
+  t.existingProvincialRulesSubjectToAmendmentOrRepeal ∧
+  t.oldSchedule2RulesApplyToFirstProvincialElection ∧
+  t.oldSchedule2RulesApplyToNonSection106_3LossOfMembership ∧
+  t.oldSchedule2RulesApplyToVacanciesAndPartyListsUntilSecondElection ∧
   t.section106_4SuspendedUntilSecondElection ∧
   t.formerPremierAndExecutiveCouncilContinue ∧
   t.annexureCReadingAppliesToSections132And136 ∧
   t.annexureCExpiresAtNewPremierOrProvincialConstitution ∧
   t.preExistingProvincialConstitutionCompliesWithSection143
+
+theorem schedule6_item10_provincial_legislature_continuity
+    (t : ProvincialInstitutionsTransition) (h : t.valid) :
+    t.existingProvincialLegislatorsAndOfficeBearersContinue ∧
+    t.provincialTermExpires30April1999 ∧
+    t.membershipIncludesFormerSenators ∧
+    t.membershipCountEqualsFormerConstitutionCountPlusFormerSenators ∧
+    t.existingProvincialRulesContinue ∧
+    t.existingProvincialRulesSubjectToAmendmentOrRepeal := by
+  rcases h with ⟨h1, h2, h3, h4, h5, h6, _, _, _, _, _, _, _, _⟩
+  exact ⟨h1, h2, h3, h4, h5, h6⟩
+
+theorem schedule6_item11_provincial_election_transition
+    (t : ProvincialInstitutionsTransition) (h : t.valid) :
+    t.oldSchedule2RulesApplyToFirstProvincialElection ∧
+    t.oldSchedule2RulesApplyToNonSection106_3LossOfMembership ∧
+    t.oldSchedule2RulesApplyToVacanciesAndPartyListsUntilSecondElection ∧
+    t.section106_4SuspendedUntilSecondElection := by
+  rcases h with ⟨_, _, _, _, _, _, h7, h8, h9, h10, _, _, _, _⟩
+  exact ⟨h7, h8, h9, h10⟩
+
+theorem schedule6_item12_provincial_executive_transition
+    (t : ProvincialInstitutionsTransition) (h : t.valid) :
+    t.formerPremierAndExecutiveCouncilContinue ∧
+    t.annexureCReadingAppliesToSections132And136 ∧
+    t.annexureCExpiresAtNewPremierOrProvincialConstitution := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, h11, h12, h13, _⟩
+  exact ⟨h11, h12, h13⟩
+
+theorem schedule6_item13_provincial_constitution_compliance
+    (t : ProvincialInstitutionsTransition) (h : t.valid) :
+    t.preExistingProvincialConstitutionCompliesWithSection143 := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, h14⟩
+  exact h14
 
 /-- Item 16: existing courts and judicial officers continued, with the
 specified renaming and later rationalisation of the judicial system. -/
