@@ -1711,6 +1711,31 @@ def TransitionalLegislativeDisqualification.compliant
       ¬ d.sentenceReducedOnAppealToNonDisqualifyingTerm ∧
       d.yearsSinceSentenceCompleted < 5)
 
+theorem schedule6_item25_disqualification_eligibility_conditions
+    (d : TransitionalLegislativeDisqualification)
+    (h : d.compliant) :
+    d.disqualificationApplies →
+      d.servingSentenceAtCommencement ∧ d.sentenceMonths > 12 ∧
+      d.withoutOptionOfFine ∧ ¬ d.convictionSetAsideOnAppeal ∧
+      ¬ d.sentenceReducedOnAppealToNonDisqualifyingTerm ∧
+      d.yearsSinceSentenceCompleted < 5 :=
+  h.mp
+
+theorem schedule6_item25_appeal_and_five_year_endpoints
+    (d : TransitionalLegislativeDisqualification)
+    (h : d.compliant) :
+    (d.convictionSetAsideOnAppeal ∨
+      d.sentenceReducedOnAppealToNonDisqualifyingTerm ∨
+      d.yearsSinceSentenceCompleted ≥ 5) →
+      ¬ d.disqualificationApplies := by
+  intro hEndpoint hDisqualified
+  have hConditions := h.mp hDisqualified
+  rcases hConditions with ⟨_, _, _, hNotSetAside, hNotReduced, hWithinFiveYears⟩
+  rcases hEndpoint with hSetAside | hReduced | hFiveYears
+  · exact hNotSetAside hSetAside
+  · exact hNotReduced hReduced
+  · exact (Nat.not_lt_of_ge hFiveYears) hWithinFiveYears
+
 
 
 /-! ### Schedule 6: remaining operative transition rules
@@ -2382,22 +2407,66 @@ theorem schedule6_item22_amnesty_continuity_and_statutory_purpose
 
 theorem schedule6_item22_first_amendment_date_substitution
     (a : TransitionalAmnesty) (h : a.valid) :
-    a.formerDate6December1993ReadAs11May1994 := h.2.2.2.2.2.2
+    a.formerDate6December1993ReadAs11May1994 := h.2.2.2.2.2
 
 /-- Item 23: delayed access-to-information and administrative-justice
 legislation, interim rights text and three-year lapse conditions. -/
 structure TransitionalBillOfRightsLegislation where
   sections9_4_32_2_33_3LegislationWithinThreeYears : Prop
   interimSection32_1TextAppliesUntilEnactment : Prop
+  interimSection32_1CoversStateHeldInformationNeededToExerciseOrProtectRights : Prop
   interimSection33_1And2TextAppliesUntilEnactment : Prop
-  sections32_2And33_3LapseIfLegislationNotEnactedWithinThreeYears : Prop
+  interimAdministrativeJusticeIncludesLawfulAndProcedurallyFairAction : Prop
+  interimAdministrativeJusticeIncludesWrittenReasonsUnlessMadePublic : Prop
+  interimAdministrativeJusticeActionJustifiableAgainstReasonsGiven : Prop
+  section32_2LapsesIfItsLegislationNotEnactedWithinThreeYears : Prop
+  section33_3LapsesIfItsLegislationNotEnactedWithinThreeYears : Prop
 
 def TransitionalBillOfRightsLegislation.valid
     (b : TransitionalBillOfRightsLegislation) : Prop :=
   b.sections9_4_32_2_33_3LegislationWithinThreeYears ∧
   b.interimSection32_1TextAppliesUntilEnactment ∧
+  b.interimSection32_1CoversStateHeldInformationNeededToExerciseOrProtectRights ∧
   b.interimSection33_1And2TextAppliesUntilEnactment ∧
-  b.sections32_2And33_3LapseIfLegislationNotEnactedWithinThreeYears
+  b.interimAdministrativeJusticeIncludesLawfulAndProcedurallyFairAction ∧
+  b.interimAdministrativeJusticeIncludesWrittenReasonsUnlessMadePublic ∧
+  b.interimAdministrativeJusticeActionJustifiableAgainstReasonsGiven ∧
+  b.section32_2LapsesIfItsLegislationNotEnactedWithinThreeYears ∧
+  b.section33_3LapsesIfItsLegislationNotEnactedWithinThreeYears
+
+theorem schedule6_item23_three_year_enactment_duty
+    (b : TransitionalBillOfRightsLegislation) (h : b.valid) :
+    b.sections9_4_32_2_33_3LegislationWithinThreeYears := by
+  rcases h with ⟨h1, _, _, _, _, _, _, _, _⟩
+  exact h1
+
+theorem schedule6_item23_interim_information_access_right
+    (b : TransitionalBillOfRightsLegislation) (h : b.valid) :
+    b.interimSection32_1TextAppliesUntilEnactment ∧
+    b.interimSection32_1CoversStateHeldInformationNeededToExerciseOrProtectRights := by
+  rcases h with ⟨_, h2, h3, _, _, _, _, _, _⟩
+  exact ⟨h2, h3⟩
+
+theorem schedule6_item23_interim_administrative_justice_rights
+    (b : TransitionalBillOfRightsLegislation) (h : b.valid) :
+    b.interimSection33_1And2TextAppliesUntilEnactment ∧
+    b.interimAdministrativeJusticeIncludesLawfulAndProcedurallyFairAction ∧
+    b.interimAdministrativeJusticeIncludesWrittenReasonsUnlessMadePublic ∧
+    b.interimAdministrativeJusticeActionJustifiableAgainstReasonsGiven := by
+  rcases h with ⟨_, _, _, h4, h5, h6, h7, _, _⟩
+  exact ⟨h4, h5, h6, h7⟩
+
+theorem schedule6_item23_section32_2_three_year_lapse
+    (b : TransitionalBillOfRightsLegislation) (h : b.valid) :
+    b.section32_2LapsesIfItsLegislationNotEnactedWithinThreeYears := by
+  rcases h with ⟨_, _, _, _, _, _, _, h8, _⟩
+  exact h8
+
+theorem schedule6_item23_section33_3_three_year_lapse
+    (b : TransitionalBillOfRightsLegislation) (h : b.valid) :
+    b.section33_3LapsesIfItsLegislationNotEnactedWithinThreeYears := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, h9⟩
+  exact h9
 
 /-- Item 24: specified former-constitution public-administration and
 security provisions, service commissions and proclamations continued
@@ -2405,39 +2474,102 @@ subject to amendment, repeal and constitutional consistency. -/
 structure TransitionalPublicAdministrationAndSecurity where
   specifiedPreviousConstitutionProvisionsContinue : Prop
   annexureDAmendmentsApply : Prop
-  furtherNationalAmendmentOrRepealPermitted : Prop
+  furtherAmendmentOrRepealBySection75ActPermitted : Prop
   continuitySubjectToNewConstitution : Prop
-  formerPublicServiceCommissionsContinueUntilAbolishedByAct : Prop
-  formerSection237_3ProclamationsContinueSubjectToAmendmentRepealAndConsistency : Prop
+  formerPublicServiceCommissionAndProvincialCommissionsContinueUnderChapter13 : Prop
+  commissionsContinueUntilAbolishedBySection75Act : Prop
+  formerSection237_3ProclamationsUnaffectedByRepeal : Prop
+  proclamationsContinueSubjectToAmendmentOrRepeal : Prop
+  proclamationsContinueSubjectToNewConstitutionConsistency : Prop
 
 def TransitionalPublicAdministrationAndSecurity.valid
     (t : TransitionalPublicAdministrationAndSecurity) : Prop :=
   t.specifiedPreviousConstitutionProvisionsContinue ∧
   t.annexureDAmendmentsApply ∧
-  t.furtherNationalAmendmentOrRepealPermitted ∧
+  t.furtherAmendmentOrRepealBySection75ActPermitted ∧
   t.continuitySubjectToNewConstitution ∧
-  t.formerPublicServiceCommissionsContinueUntilAbolishedByAct ∧
-  t.formerSection237_3ProclamationsContinueSubjectToAmendmentRepealAndConsistency
+  t.formerPublicServiceCommissionAndProvincialCommissionsContinueUnderChapter13 ∧
+  t.commissionsContinueUntilAbolishedBySection75Act ∧
+  t.formerSection237_3ProclamationsUnaffectedByRepeal ∧
+  t.proclamationsContinueSubjectToAmendmentOrRepeal ∧
+  t.proclamationsContinueSubjectToNewConstitutionConsistency
+
+theorem schedule6_item24_specified_provisions_and_annexure_d
+    (t : TransitionalPublicAdministrationAndSecurity) (h : t.valid) :
+    t.specifiedPreviousConstitutionProvisionsContinue ∧
+    t.annexureDAmendmentsApply ∧
+    t.furtherAmendmentOrRepealBySection75ActPermitted ∧
+    t.continuitySubjectToNewConstitution := by
+  rcases h with ⟨h1, h2, h3, h4, _, _, _, _, _⟩
+  exact ⟨h1, h2, h3, h4⟩
+
+theorem schedule6_item24_service_commission_continuity
+    (t : TransitionalPublicAdministrationAndSecurity) (h : t.valid) :
+    t.formerPublicServiceCommissionAndProvincialCommissionsContinueUnderChapter13 ∧
+    t.commissionsContinueUntilAbolishedBySection75Act := by
+  rcases h with ⟨_, _, _, _, h5, h6, _, _, _⟩
+  exact ⟨h5, h6⟩
+
+theorem schedule6_item24_proclamation_savings
+    (t : TransitionalPublicAdministrationAndSecurity) (h : t.valid) :
+    t.formerSection237_3ProclamationsUnaffectedByRepeal ∧
+    t.proclamationsContinueSubjectToAmendmentOrRepeal ∧
+    t.proclamationsContinueSubjectToNewConstitutionConsistency := by
+  rcases h with ⟨_, _, _, _, _, _, h7, h8, h9⟩
+  exact ⟨h7, h8, h9⟩
 
 /-- Item 26: transitional local-government law and identified traditional
 leaders continued until the first replacement municipal councils were
 declared elected. -/
 structure TransitionalLocalGovernment where
-  localGovernmentTransitionActContinuesForExistingCouncil : Prop
-  amendmentsRemainConsistentWithNewConstitution : Prop
+  notwithstandingSections151_155_156_157 : Prop
+  localGovernmentTransitionAct209Of1993ContinuesForExistingCouncil : Prop
+  nationalAmendmentsToTransitionActRemainConstitutionallyConsistent : Prop
+  identifiedTraditionalLeaderMeetsFormerSection182Identification : Prop
+  traditionalLeaderCommunityObservesIndigenousLaw : Prop
+  traditionalLeaderResidesWithinSpecifiedTransitionalCouncilArea : Prop
   identifiedTraditionalLeaderExOfficioCouncilMember : Prop
-  bothContinuitiesEndWhenReplacementCouncilDeclaredElected : Prop
+  bothContinuitiesEndWhenReplacementMunicipalCouncilDeclaredElected : Prop
   formerSection245_4ContinuesUntilApplicationLapses : Prop
-  specifiedTransitionActProvisionsNotRepealedBefore30April2000 : Prop
+  transitionActSections16_5_And_16_6NotRepealedBefore30April2000 : Prop
 
 def TransitionalLocalGovernment.valid
     (t : TransitionalLocalGovernment) : Prop :=
-  t.localGovernmentTransitionActContinuesForExistingCouncil ∧
-  t.amendmentsRemainConsistentWithNewConstitution ∧
+  t.notwithstandingSections151_155_156_157 ∧
+  t.localGovernmentTransitionAct209Of1993ContinuesForExistingCouncil ∧
+  t.nationalAmendmentsToTransitionActRemainConstitutionallyConsistent ∧
+  t.identifiedTraditionalLeaderMeetsFormerSection182Identification ∧
+  t.traditionalLeaderCommunityObservesIndigenousLaw ∧
+  t.traditionalLeaderResidesWithinSpecifiedTransitionalCouncilArea ∧
   t.identifiedTraditionalLeaderExOfficioCouncilMember ∧
-  t.bothContinuitiesEndWhenReplacementCouncilDeclaredElected ∧
+  t.bothContinuitiesEndWhenReplacementMunicipalCouncilDeclaredElected ∧
   t.formerSection245_4ContinuesUntilApplicationLapses ∧
-  t.specifiedTransitionActProvisionsNotRepealedBefore30April2000
+  t.transitionActSections16_5_And_16_6NotRepealedBefore30April2000
+
+theorem schedule6_item26_transitional_act_and_constitutional_override
+    (t : TransitionalLocalGovernment) (h : t.valid) :
+    t.notwithstandingSections151_155_156_157 ∧
+    t.localGovernmentTransitionAct209Of1993ContinuesForExistingCouncil ∧
+    t.nationalAmendmentsToTransitionActRemainConstitutionallyConsistent := by
+  rcases h with ⟨h1, h2, h3, _, _, _, _, _, _, _⟩
+  exact ⟨h1, h2, h3⟩
+
+theorem schedule6_item26_traditional_leader_eligibility_and_endpoint
+    (t : TransitionalLocalGovernment) (h : t.valid) :
+    t.identifiedTraditionalLeaderMeetsFormerSection182Identification ∧
+    t.traditionalLeaderCommunityObservesIndigenousLaw ∧
+    t.traditionalLeaderResidesWithinSpecifiedTransitionalCouncilArea ∧
+    t.identifiedTraditionalLeaderExOfficioCouncilMember ∧
+    t.bothContinuitiesEndWhenReplacementMunicipalCouncilDeclaredElected := by
+  rcases h with ⟨_, _, _, h4, h5, h6, h7, h8, _, _⟩
+  exact ⟨h4, h5, h6, h7, h8⟩
+
+theorem schedule6_item26_section245_and_nonrepeal_cutoff
+    (t : TransitionalLocalGovernment) (h : t.valid) :
+    t.formerSection245_4ContinuesUntilApplicationLapses ∧
+    t.transitionActSections16_5_And_16_6NotRepealedBefore30April2000 := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, h9, h10⟩
+  exact ⟨h9, h10⟩
 
 /-- Item 27: the new custody provisions do not disturb safekeeping of
 pre-commencement Acts of Parliament or provincial Acts. -/
