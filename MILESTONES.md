@@ -487,3 +487,12 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - The first CI execution reached the new register guard and correctly rejected the Free State row because its enactment-description field did not use the same explicit NOT IDENTIFIED IN THIS REVIEW wording as the other unverified provinces.
 - Corrected the row to distinguish the historical 2000 non-commencement evidence from the unresolved present-day position.
 - Recorded a conflicting Western Cape Department annual-report Act number (Act 2 of 2011) against the primary Act/Gazette and Provincial Legislature evidence identifying Act 7 of 2011. The register follows the primary-source identification and preserves the discrepancy for reconciliation.
+
+
+## Section 161 provincial Gazette discovery audit (20 December 2026)
+
+- Added the public SAFLII provincial-Gazette index and official Western Cape Gazette archive to the source-discovery record.
+- Recorded that Sabinet advertises comprehensive provincial Gazette and point-in-time provincial legislation collections, but those subscription corpora were not searched in this pass.
+- Confirmed that the exact Western Cape Gazette 6937 issue PDF, North West Act 3/2000 and Act 4/2000 commencement/amendment instruments, and the seven remaining provinces' complete Gazette histories are still outstanding.
+- Kept all seven unlocated provinces as NOT_IDENTIFIED_IN_REVIEW rather than treating search silence as proof of non-enactment. No province-specific section 28(2) fallback conclusion is made.
+- Section 161 remains PARTIAL / HISTORICAL_SOURCE_ONLY. This is a source-access and search-methodology refinement, not a legal-completion claim.

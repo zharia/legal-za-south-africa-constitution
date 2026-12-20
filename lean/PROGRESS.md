@@ -1862,3 +1862,13 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - The first CI execution reached the new register guard and correctly rejected the Free State row because its enactment-description field did not use the same explicit NOT IDENTIFIED IN THIS REVIEW wording as the other unverified provinces.
 - Corrected the row to distinguish the historical 2000 non-commencement evidence from the unresolved present-day position.
 - Recorded a conflicting Western Cape Department annual-report Act number (Act 2 of 2011) against the primary Act/Gazette and Provincial Legislature evidence identifying Act 7 of 2011. The register follows the primary-source identification and preserves the discrepancy for reconciliation.
+
+
+## Section 161 provincial Gazette discovery audit (20 December 2026)
+
+- Ran a second source-discovery pass against the national statutory framework, the public SAFLII provincial-Gazette index, official Western Cape Gazette archive information, and legal-library descriptions of the Sabinet provincial Gazette and legislation collections.
+- Confirmed the practical distinction between public discovery and exhaustive source verification: SAFLII provides province-specific Gazette collections, while Sabinet describes comprehensive provincial Gazette and point-in-time legislation coverage; the latter is subscription access and was not available for a full corpus search in this pass.
+- Located the Western Cape Government's official Gazette archive page, including year/month groupings for 2011, but did not retrieve the exact Gazette 6937 issue PDF. The Western Cape Act's commencement remains supported by the available Act/version metadata, not by a newly verified official issue scan.
+- No new province-specific municipal councillor privileges enactment was positively identified. The seven provinces therefore remain NOT_IDENTIFIED_IN_REVIEW, not confirmed non-enactment. North West's original/amending Act and commencement chain also remain open.
+- Expanded the provincial register's source trail and unresolved-work descriptions to identify the Gazette discovery routes and the precise source-access limitations. Expanded the current-law audit and milestone record accordingly.
+- No province-by-province section 28(2) fallback conclusion is drawn. Section 161 remains PARTIAL / HISTORICAL_SOURCE_ONLY; the next decisive step is a systematic province-specific Gazette/legislation database search followed by primary Gazette retrieval.

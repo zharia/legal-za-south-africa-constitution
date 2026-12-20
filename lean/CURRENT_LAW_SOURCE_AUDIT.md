@@ -100,3 +100,26 @@ Sources:
 - [ ] Establish a defensible legal conclusion on the Eighteenth Amendment commencement date, or retain the issue as explicitly unresolved after independent advice.
 - [ ] Obtain a legally reviewed consolidated current-law source baseline; no located official consolidated PDF incorporates the Eighteenth Amendment.
 - [ ] Recheck the Justice amendments index, Gazette and Parliament trackers immediately before any claim of current-law status.
+
+
+## Section 161 provincial Gazette discovery and source-access audit (20 December 2026)
+
+A second source pass tested whether the first inventory's seven NOT IDENTIFIED entries could be upgraded using open provincial-Gazette discovery sources. It did not establish any further provincial councillor-privilege enactment, and it does not establish that none exists.
+
+- The South African Government's section 161 page confirms the constitutional provision; the Department of Public Service and Administration-hosted Municipal Structures Act consolidation reproduces section 28(1)–(2), including the province-specific interim fallback. These national sources establish the framework, not the enactment status of any province.
+- SAFLII exposes a public index linking the provincial Gazette collections for all nine provinces. The index is a useful discovery route, but the search undertaken here did not exhaust the underlying provincial collections or verify every Gazette year and issue. It is therefore not a negative-evidence source.
+- University law-library guides identify Sabinet's South African Provincial Gazettes (1995 onward) and Provincial Legislation collections as comprehensive searchable resources, including point-in-time legislation and linked Gazette material. Those are subscription databases; access to the full search corpus was not available in this review. The absence of results from ordinary open-web searches cannot substitute for that corpus search.
+- The Western Cape Government maintains an official provincial-Gazette archive page with year/month groupings, including 2011. The exact official Gazette 6937 issue PDF was not retrieved in this pass. The Act's publication, assent and commencement particulars remain corroborated by the accessible Act text/version metadata, not upgraded to a direct official-Gazette citation.
+- The North West original Act, Act 4 of 2000 and commencement notices remain unresolved. No official North West Gazette issue was located that could establish the exact publication or commencement chain.
+
+**Register consequence:** the seven provinces remain `NOT_IDENTIFIED_IN_REVIEW`; North West remains historical enactment/current status unverified; Western Cape remains commencement verified with amendment-history reconciliation open. No province is classified as having no provincial Act. The interim operation of section 28(2) is consequently not assigned to any province on this evidence.
+
+**Next evidential step:** search the province-specific Gazette collections in SAFLII and, where necessary, Sabinet Provincial Gazettes/Provincial Legislation; then obtain the primary Gazette PDFs and commencement instruments for every candidate Act. For Western Cape, retrieve Gazette 6937 and all amendments; for North West, retrieve the original Act, Act 4 of 2000 and commencement/repeal instruments. Until then Section 161 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+Sources:
+- [South African Government — Constitution section 161](https://www.gov.za/documents/constitution/constitution-republic-south-africa-1996-chapter-7-local-government-07-feb)
+- [Municipal Structures Act, section 28, DPSA-hosted consolidated PDF](https://www.dpsa.gov.za/ethicsofficerguide/resources/lg/Municipal%20Structures%20Act_up%20to%20Nov2022.pdf)
+- [SAFLII — South African provincial Gazette index](https://www3.saflii.org/content/south-africa-index.html)
+- [Sabinet — South African Provincial Gazettes and Provincial Legislation collections](https://discover.sabinet.co.za/products/provinciallegislation)
+- [Western Cape Government — Provincial Government Gazette archive](https://www.westerncape.gov.za/department-premier/documents?folder=9784&media_category=9651)
+- [University of KwaZulu-Natal law library guide — provincial Gazette research routes](https://libguides.ukzn.ac.za/c.php?g=771123&p=5531321)
