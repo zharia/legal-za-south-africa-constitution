@@ -1,3 +1,9 @@
+## Validation — Chapter 12 Sections 211–212 (20 December 2026)
+
+- The Section 211(2) temporal-scope field was added to the structure after CI caught the missing declaration field; the existing validity predicate and theorem anchors now compile against the actual structure.
+- Full 37-target Lean build, Chapter 12 audit checks and repository guards passed; website deployment passed. Lean run [50563020597](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50563020597); deployment [50563021275](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50563021275).
+- Chapter 12's formalisation increment is closed. Determining customary-law applicability, conflicts and current-law currency remain open legal-review tasks.
+
 ## Latest increment — Chapter 13 finance-model corrections (20 December 2026)
 
 - Corrected National and Provincial Revenue Fund withdrawal rules: appropriation and authorised direct charge are alternatives, not cumulative conditions imposed on each withdrawal.
