@@ -576,7 +576,7 @@ theorem section194_removal_vote_thresholds
       r.votesFor * 3 ≥ r.totalAssemblyMembers * 2) ∧
     (¬ r.officeIsPublicProtectorOrAuditorGeneral →
       r.votesFor * 2 > r.totalAssemblyMembers) := by
-  exact ⟨h.2.2.2.2.1, h.2.2.2.2.2⟩
+  exact ⟨h.2.2.2.2.1, h.2.2.2.2.2.1⟩
 
 /-- Section 194(3): suspension is permissive after proceedings commence;
 removal by the President is mandatory upon the Assembly resolution. -/
@@ -584,7 +584,7 @@ theorem section194_presidential_suspension_and_removal
     (r : Chapter9Removal) (h : r.valid) :
     r.presidentRemovesAfterResolution ∧
     (r.presidentSuspendsDuringProceedings → r.removalProceedingsStarted) := by
-  exact ⟨h.2.2.2.2.2.2, h.2.2.2.2.2.2.2⟩
+  exact ⟨h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
 
 
 end SouthAfricaConstitution.Chapter9
