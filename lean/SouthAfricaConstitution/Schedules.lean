@@ -1396,6 +1396,7 @@ structure ExistingLawContinuity where
   subsequentlyAmendedOrRepealed : Prop
   consistentWithNewConstitution : Prop
   oldOrderApplicationNotExpanded : Prop
+  subsequentlyAmendedToExpandApplication : Prop
   administeredByPreviouslyResponsibleAuthority : Prop
 
 def ExistingLawContinuity.compliant
@@ -1404,8 +1405,24 @@ def ExistingLawContinuity.compliant
     (l.subsequentlyAmendedOrRepealed ∨ l.continuesInForce) ∧
     (l.continuesInForce →
       l.consistentWithNewConstitution ∧
-      l.oldOrderApplicationNotExpanded ∧
+      (l.oldOrderApplicationNotExpanded ∨
+        l.subsequentlyAmendedToExpandApplication) ∧
       l.administeredByPreviouslyResponsibleAuthority)
+
+/-- Schedule 6 item 2: law in force at commencement either continues
+or has been amended/repealed; continuing old-order legislation remains
+constitutionally consistent, does not acquire wider application unless
+subsequently amended to do so, and remains administered by the previously
+responsible authority subject to the new Constitution. -/
+theorem schedule6_item2_existing_law_continuity_and_scope
+    (l : ExistingLawContinuity) (h : l.compliant)
+    (hInForce : l.lawWasInForceAtCommencement) :
+    (l.subsequentlyAmendedOrRepealed ∨ l.continuesInForce) ∧
+    (l.continuesInForce →
+      l.consistentWithNewConstitution ∧
+      (l.oldOrderApplicationNotExpanded ∨
+        l.subsequentlyAmendedToExpandApplication) ∧
+      l.administeredByPreviouslyResponsibleAuthority) := h hInForce
 
 /-- Item 14: assignment of national-administered legislation to a province
 required a presidential proclamation and parliamentary notification. -/
