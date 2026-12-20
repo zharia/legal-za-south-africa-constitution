@@ -391,7 +391,7 @@ theorem schedule2_vacancy_oath_has_presiding_officer_alternative
 theorem schedule2_nonjudge_judicial_oaths_are_governed_by_national_law
     (a : Schedule2Administration) (h : a.valid) :
     a.otherJudicialOfficersOathGovernedByNationalLegislation :=
-  h.2.2.2
+  p.candidateCountWithinAssemblySeatLimit
 
 /-- Ontology: `ZA-CONST:Procedure` and `ZA-CONST:LegalNorm`.
 The prescribed closing words are conditional on the person taking an oath,
@@ -2734,7 +2734,7 @@ theorem schedule6_annexure_a_fallback_uses_regional_list
     (h : s.valid)
     (hNoNationalList : s.nationalListSubmitted = false) :
     s.otherHalfUsesNationalList = false := by
-  rw [h.2.1]
+  rw [h.2.2.1]
   exact hNoNationalList
 
 /-- Annexure A items 5–6: the national quota and amended quota are
@@ -2886,6 +2886,105 @@ theorem schedule6_amended_national_quota_adds_one_after_division :
 
 theorem schedule6_amended_regional_quota_adds_one_after_division :
     schedule6AmendedRegionalVoteQuota 1000 200 9 2 = 101 := by decide
+
+/-- Annexure A items 7–8: provincial legislature seats follow section 105,
+and parties contesting a provincial election nominate candidates on
+provincial lists prepared under the transitional Schedule and national law. -/
+structure Schedule6AnnexureAProvincialList where
+  partyRegisteredUnderNationalLegislation : Prop
+  partyContestsProvincialElection : Prop
+  listPreparedUnderScheduleAndNationalLegislation : Prop
+  provincialSeatsDeterminedUnderSection105 : Prop
+
+def Schedule6AnnexureAProvincialList.valid
+    (p : Schedule6AnnexureAProvincialList) : Prop :=
+  p.partyRegisteredUnderNationalLegislation ∧
+  p.partyContestsProvincialElection ∧
+  p.listPreparedUnderScheduleAndNationalLegislation ∧
+  p.provincialSeatsDeterminedUnderSection105
+
+theorem schedule6_annexure_a_provincial_list_requires_section105_seats
+    (p : Schedule6AnnexureAProvincialList)
+    (h : p.valid) : p.provincialSeatsDeterminedUnderSection105 :=
+  h.2.2.2
+
+/-- Annexure A item 9: Commission designation follows the declared result;
+all party representatives are designated within two days, duplicate
+candidacies are resolved by the submitting party within the same period,
+and the Commission publishes the resulting list. -/
+structure Schedule6AnnexureARepresentativeDesignation where
+  electionResultDeclared : Prop
+  designationDaysAfterDeclaration : Nat
+  partyDesignationCompleted : Prop
+  duplicateCandidacyExists : Prop
+  partyResolvesDuplicateWithinTwoDays : Prop
+  duplicateCandidateDeletedFromOtherLists : Prop
+  finalRepresentativeListPublished : Prop
+
+def Schedule6AnnexureARepresentativeDesignation.valid
+    (d : Schedule6AnnexureARepresentativeDesignation) : Prop :=
+  d.electionResultDeclared ∧
+  d.designationDaysAfterDeclaration ≤ 2 ∧
+  d.partyDesignationCompleted ∧
+  (d.duplicateCandidacyExists →
+    d.partyResolvesDuplicateWithinTwoDays ∧
+    d.duplicateCandidateDeletedFromOtherLists) ∧
+  d.finalRepresentativeListPublished
+
+theorem schedule6_annexure_a_designation_is_time_limited
+    (d : Schedule6AnnexureARepresentativeDesignation)
+    (h : d.valid) : d.designationDaysAfterDeclaration ≤ 2 :=
+  h.2.1
+
+/-- Annexure A items 10–13: the model keeps distinct the permanent NCOP
+appointment ground, one-off supplementation window, original-list vacancy
+rule and party-membership loss rule, including the express name-change and
+legislative accommodation provisions. -/
+structure Schedule6AnnexureAContinuity where
+  permanentNCOPAppointment : Prop
+  permanentNCOPAppointmentTerminatesLegislatureMembership : Prop
+  supplementationCount : Nat
+  monthsAfterInitialDesignation : Nat
+  supplementationAtEndOfList : Prop
+  vacancyExists : Prop
+  vacancyCandidateFromOriginalList : Prop
+  vacancyCandidateNextQualifiedAndAvailable : Prop
+  vacancyNominationInWritingToSpeaker : Prop
+  partyMembershipCeased : Prop
+  membershipLossFollowsCessation : Prop
+  existingPartyNameChangePermitted : Prop
+  enablingLegislationMayProvideRetentionAndPartyReorganisation : Prop
+
+def Schedule6AnnexureAContinuity.valid
+    (c : Schedule6AnnexureAContinuity) : Prop :=
+  (c.permanentNCOPAppointment →
+    c.permanentNCOPAppointmentTerminatesLegislatureMembership) ∧
+  (c.supplementationCount > 0 →
+    c.supplementationCount ≤ 1 ∧
+    c.monthsAfterInitialDesignation ≤ 12 ∧ c.supplementationAtEndOfList) ∧
+  (c.vacancyExists →
+    c.vacancyCandidateFromOriginalList ∧
+    c.vacancyCandidateNextQualifiedAndAvailable ∧
+    c.vacancyNominationInWritingToSpeaker) ∧
+  (c.partyMembershipCeased → c.membershipLossFollowsCessation) ∧
+  c.existingPartyNameChangePermitted ∧
+  c.enablingLegislationMayProvideRetentionAndPartyReorganisation
+
+theorem schedule6_annexure_a_supplementation_is_single_and_time_limited
+    (c : Schedule6AnnexureAContinuity)
+    (h : c.valid)
+    (hSupplemented : c.supplementationCount > 0) :
+    c.supplementationCount ≤ 1 ∧ c.monthsAfterInitialDesignation ≤ 12 :=
+  ⟨(h.2.1 hSupplemented).1, (h.2.1 hSupplemented).2.1⟩
+
+theorem schedule6_annexure_a_vacancy_uses_original_list
+    (c : Schedule6AnnexureAContinuity)
+    (h : c.valid)
+    (hVacancy : c.vacancyExists) :
+    c.vacancyCandidateFromOriginalList ∧
+    c.vacancyCandidateNextQualifiedAndAvailable ∧
+    c.vacancyNominationInWritingToSpeaker :=
+  h.2.2.1 hVacancy
 
 /-- Annexures B and C prescribe a portfolio quota to two decimal
 places: divide participating-party seats by portfolios plus one, discard

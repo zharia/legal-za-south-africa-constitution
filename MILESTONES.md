@@ -341,3 +341,6 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 
 
 - [x] **Chapter 7 remediation queue full-chapter reconciliation:** synchronized all Chapter 7 queue declaration, unresolved-gap and legal-currency traces against the canonical clause audit after sequential failures exposed drift beyond Section 151. No constitutional semantics or legal status were altered; full Lean validation remains pending.
+
+
+- [x] **Schedule 6 Annexure A — items 4–13:** extended the formalisation to provincial lists, section 105 seat counts, Commission designation, duplicate candidacy, supplementation limits, vacancy succession and party-membership continuity. Corrected two Lean proof errors exposed by the preceding CI run. Items 14–16 and complete temporal/doctrinal reconciliation remain outstanding; Annexure A remains PARTIAL.

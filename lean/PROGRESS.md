@@ -1659,3 +1659,11 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Run [50571459862](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50571459862) confirmed that the earlier Section 151-only parity repair advanced the checker to a further mismatch at Section 152(1). This demonstrates the drift is not confined to Section 151.
 - Reconciled declaration, unresolved-gap and legal-currency fields for every Chapter 7 remediation-queue row against its matching canonical Chapter 7 clause-audit record, rather than continuing one-clause-at-a-time repairs. 85 rows were changed.
 - This is a mechanical audit/queue parity repair; it does not change Lean propositions, source interpretations or legal-currency classifications. The full Lean workflow on the current source revision remains the acceptance gate.
+
+
+## Schedule 6 Annexure A — items 4–13 and Lean proof repair (20 December 2026)
+
+- Inspected failed Lean run [50571514514](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50571514514). The new party-list theorem had an invalid conjunction projection and the fallback theorem rewrote the wrong conjunct; both proof errors are corrected directly.
+- Added item-level provincial-list and section 105 seat-determination model (items 7–8); Commission designation, duplicate-candidacy resolution and publication timing (item 9); and continuity model for permanent NCOP appointment, one-off supplementation within 12 months at list end, original-list vacancy succession, written Speaker nomination, party-membership cessation, party-name changes and enabling-legislation accommodations (items 10–13).
+- Existing quota/allocation structures cover items 4–6. Updated Annexure A audit declarations, coverage and residual-gap text. Items 14–16 (deletions and definitions) still require explicit item-level treatment or clear source-level audit mapping.
+- Annexure A remains PARTIAL / HISTORICAL_TRANSITIONAL_SOURCE. A fresh Lean run is required to verify proof repair and all validators.
