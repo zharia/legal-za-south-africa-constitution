@@ -458,3 +458,11 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - Added Lean representation of the national minimums and interim fallback, with separate proof anchors.
 - Registered Swartbooi [2003] ZACC 25 and Dikoko [2006] ZACC 10 as bounded initial authority references. The recorded scope preserves Dikoko's express reservation of questions about protection outside Council/committee proceedings and executive functions.
 - Provincial enactment/commencement inventory, amendments and later-treatment review remain open. Section 161 remains historical-source-only for currency purposes.
+
+
+## Section 163 procedural-duty interpretation (20 December 2026)
+
+- Reviewed the Section 163(1) source text and the existing OrganisedLocalGovernment model and proof anchors.
+- The mandatory constitutional duty is imposed on Parliament: a section 76 Act must provide for recognition of national and provincial municipal organisations and determine procedures through which local government may consult, designate NCOP representatives and participate in the section 221(1)(c) process.
+- The word “may” qualifies the participatory acts available to local government. It does not convert those acts into three unconditional duties to participate. The existing model correctly requires the procedures to be established while not representing actual exercise of every procedure as a validity condition.
+- Added an explanatory Lean comment to preserve this actor/modality distinction. Existing clause-level proof anchors remain unchanged; Section 163 remains PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law and amendment reconciliation, provincial/national implementation evidence and independent review.
