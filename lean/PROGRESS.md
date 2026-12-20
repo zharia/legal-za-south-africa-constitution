@@ -1931,3 +1931,14 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Added a separate conditional model of Interpretation Act 33 of 1957 section 12(2): previous operation and things done, accrued rights and liabilities, penalties, and pending investigations/proceedings/remedies are preserved only where the Act applies and no contrary intention appears. The model deliberately does not decide those threshold questions for any Schedule 7 Act.
 - Updated all eleven Schedule 7 audit rows to link the framework and state the remaining instrument-specific work. All rows remain PARTIAL / NOT_A_CURRENT_LAW_AUDIT; no legal-currency or historical-fact conclusion is claimed.
 - Primary source basis: Constitution sections 242–243 and Schedule 7; Interpretation Act 33 of 1957 section 12(2). Full CI validation is the acceptance gate.
+
+
+## Section 7(1) universal rights-bearing scope and Schedule 7 build correction (20 December 2026)
+
+- Diagnosed the failed Schedule 7 CI run from its job log. The error was a proof projection mismatch: the repeal premise yielded a conjunction, but the theorem attempted to use that conjunction as the first conjunct of its result.
+- Corrected the proof to project separately the Schedule 7 listing and commencement premises while retaining the independent Schedule 6 preservation implication. The corrected Lean build passed on commit `6fe2085a8e8c58f4fb64eacd32cb9c5f6d2ea982` (workflow run `50645041000`). A duplicate workflow run for the same commit was still in progress at the time of this record; the successful run compiled the model.
+- Continued Gate 2 in canonical order after reconciling the earlier Chapter 1 models. Section 7(1) was the next clause whose audit expressly recorded only section-level mapping and no clause-specific rule.
+- Added a distinct, source-ordered catalogue of the three values section 7(1) names: human dignity, equality and freedom; proved its exact size and distinctness.
+- Added a parameterised universal-scope model: every person within the Republic is within the rights-bearing scope of the Bill of Rights. The model deliberately does not claim that each person holds every right regardless of the holder qualifications in individual rights provisions.
+- Added the universal-scope theorem, updated the section 7(1) clause audit and formalisation checklist. The row remains PARTIAL because doctrinal meaning, right-specific eligibility, current-law concordance and factual application are not settled by this textual model.
+- Validation for the section 7(1) addition is pending its own CI run. No coverage totals are promoted and no claim is made that section 7 or Gate 2 is complete.
