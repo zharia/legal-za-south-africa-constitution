@@ -1,3 +1,13 @@
+## Latest increment — Chapter 10, Sections 195–197 proof coverage (20 December 2026)
+
+- Added direct Lean theorem anchors for the nine enumerated Section 195 values, all twelve represented service-standard limbs, the scope and legislative framework, and conditional regulation of policy appointments.
+- Added Section 196 anchors for the single independent Commission, protection and non-interference, accountability and annual reporting; its listed oversight and grievance functions; the 14-member national/provincial composition; proportional committee recommendation and majority approval routes; and commissioner eligibility, tenure and removal conditions.
+- Added Section 197 anchors for public-service structure, lawful-policy execution, employment conditions and pension, political neutrality, and provincial personnel administration within uniform norms.
+- Updated the Chapter 10 clause audit and corresponding remediation queue declaration traces for all 63 existing clause records. Every affected row remains PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN; these proofs do not establish factual administrative compliance or current-law currency.
+- Existing model fields that overlap with Section 195 standards are not reclassified as independent Section 197 constitutional text; the Section 197 political-neutrality/provincial-control model remains separately anchored.
+- Ontology expansion was not needed. The prior Chapter 9 mapping regression was repaired by restricting MAP-026 to concepts actually registered in the canonical ontology; validation is running separately.
+- Lean and repository validation for this Chapter 10 increment is pending; no pass is claimed.
+
 ## Latest increment — Chapter 9, Sections 188–194 formalisation (20 December 2026)
 
 - Extended the Auditor-General model to include the additional national-legislation powers limb in Section 188(4); added direct proofs for the mandatory audit remit, the two alternative discretionary-audit gateways, report recipients/publication and the statutory-powers limb.
