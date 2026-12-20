@@ -50,6 +50,7 @@ jobs:
           python3 scripts/check-chapter14-review-log.py
           python3 scripts/check-chapter14-clause-audit.py
           python3 scripts/check-chapter1-clause-audit.py
+          python3 scripts/check-preamble-audit.py
           python3 scripts/check-chapter2-clause-audit.py
           python3 scripts/check-chapter3-clause-audit.py
           python3 scripts/check-chapter4-clause-audit.py
