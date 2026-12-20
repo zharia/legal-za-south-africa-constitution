@@ -1531,3 +1531,14 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Updated the Schedule 6 item 16 audit row with the theorem anchors and explicit limits. The deleted subitems (2)(b) and (3)(b), and the insertion of subitem (7) by section 20 of the Sixth Amendment, remain amendment-provenance facts rather than invented operative rules.
 - Status remains MODELLED at item level, not COMPLETE or current-law certified. Historical office-holder identities, actual commencement, context-dependent reference translation, rationalisation history and subsequent amendments remain external evidence/review tasks.
 - Validation: implementation committed to master; full Lean CI and repository guards are the next acceptance gate. No new ontology concept was required; existing court, judicial-office, legal-instrument and temporal-state concepts remain applicable.
+
+
+## Schedule 6 item 20 — other constitutional institutions (20 December 2026)
+
+- Replaced the coarse incumbent-continuity field with the three categories stated in the source: commission members; members of the Reserve Bank and Pan South African Language Board boards; and the Public Protector/Auditor-General. Retained the shared amendment/repeal and constitutional-consistency qualifications.
+- Made the section 75 repeal condition explicit for both the enumerated former-Constitution security provisions and the specified Volkstaat provisions.
+- Split continuity of the former Volkstaat Council from continuity of its incumbent members and retained the shared qualifications.
+- Corrected a substantive model defect: the former field said that former Judicial Service Commission members ceased when new NCOP delegates were appointed. Item 20(4) actually ties cessation to appointment of the new section 178(1)(i) JSC members. The model, audit and proof now use that precise trigger.
+- Added six theorem anchors covering the exact eight-institution catalogue, institution/office-holder continuity, both section 75 repeal routes, the JSC membership endpoint and Volkstaat Council/member continuity.
+- The source's 1998 amendment note to the Human Rights Commission entry remains a provenance fact. Item 20 remains MODELLED / NOT_A_CURRENT_LAW_AUDIT; actual appointments, repeal dates, later amendments and legal effects remain outstanding.
+- Validation: committed directly to master; full Lean CI and repository guards are the acceptance gate.
