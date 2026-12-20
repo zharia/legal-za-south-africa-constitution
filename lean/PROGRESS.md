@@ -1705,3 +1705,10 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Updated the Annexure D audit and this progress record. Annexure D remains PARTIAL / HISTORICAL_TRANSITIONAL_SOURCE: source text describes amendments to the former 1993 Constitution; actual eligibility, appointments, commission decisions, institutional rationalisation and transfers are historical/factual questions, and no present-day effect is inferred.
 - Ontology impact reviewed: no new ontology primitive required; models refine existing policing, public service, defence, appointment, commission, asset and liability concepts.
 - Fresh Lean and deployment workflows are the acceptance gate for this commit.
+
+
+## Section 151(1) queue-gap trace correction (20 December 2026)
+
+- The full Lean workflow for Annexure D commit 9c36e25 completed all 37 Lean targets and every preceding source, chapter, ontology, schedule and coverage check, then failed because the Section 151(1) remediation queue's unresolved-gap field contained the audit summary rather than the canonical unresolved-gap text.
+- Corrected the queue's unresolved-gap field to the exact Chapter 7 audit value. The declaration trace, legal-currency status, constitutional model and PARTIAL classification are unchanged.
+- The Annexure D commit therefore remains unaccepted by full CI until a fresh workflow passes. The Annexure E source file is not present in the repository's English source corpus; no Annexure E model is inferred or fabricated.

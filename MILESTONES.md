@@ -361,3 +361,6 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 
 - [x] **Schedule 6 Annexure D — former-Constitution amendments:** decomposed the seven amended provisions into targeted models covering policing command, former-force integration, Defence Force mandate, public-service continuity/review, rationalisation and asset/liability devolution. Added theorem anchors and expanded the Schedule 6 audit. Annexure D remains PARTIAL / HISTORICAL_TRANSITIONAL_SOURCE; historical facts and current legal effect are not inferred.
 - [x] **Section 151(1) remediation queue trace:** synchronized both the declaration and unresolved-gap fields to the canonical Chapter 7 audit after CI exposed the remaining drift; validator and legal status remain unchanged.
+
+
+- [x] **Section 151(1) queue-gap trace correction:** replaced the queue's copied audit summary with the canonical unresolved-gap text. This repairs metadata parity only; no constitutional semantics or legal status changed. The prior Annexure D Lean run [50573310365](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50573310365) built all 37 Lean targets but failed this queue check; a fresh full workflow is required.
