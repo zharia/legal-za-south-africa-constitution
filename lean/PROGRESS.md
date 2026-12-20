@@ -1759,3 +1759,11 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Reconstructed the four mirrored queue fields (declarations, operative-rule assessment, unresolved gap and legal-currency status) against the corresponding chapter audit for all 1,555 PARTIAL records. Corrected 585 field mismatches; all 1,555 records matched a canonical source row, with no unmatched keys.
 - Restored the twelve unrelated Chapter 7 audit rows from the preceding verified audit snapshot. Retained the two intended Section 156(2)/(5) audit refinements from the current model and kept both clauses PARTIAL / HISTORICAL_SOURCE_ONLY.
 - No legal classifications, remediation plans, completion gates or work statuses were upgraded. The next full CI run is the acceptance gate for this repair.
+
+
+## Chapter 7 — Section 157 composition and municipal voting (20 December 2026)
+
+- Bound section 157(1)'s elected, nationally authorised appointed, and mixed Council-composition routes in one predicate. Elected members require the subsection (2)–(3) electoral framework; appointed members require national legislative authority and fair representation of the appointing Council's parties and interests.
+- Added direct proof anchors for each composition route and non-empty Council composition. Added a separate section 157(5) proof anchor exposing the requirement that a voter be registered on the relevant municipality's segment of the national common voters roll.
+- Updated the two clause-audit and remediation rows. Both remain PARTIAL / HISTORICAL_SOURCE_ONLY: actual membership, implementing legislation, roll accuracy and election administration are not established by the formal model.
+- Full Lean and repository validation pending.

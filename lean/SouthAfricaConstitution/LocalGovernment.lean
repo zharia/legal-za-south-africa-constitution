@@ -206,6 +206,19 @@ def MunicipalCouncilComposition.valid
     c.appointmentAuthorisedByNationalLegislation ∧
     c.fairRepresentationOfAppointingCouncilPartiesAndInterests)
 
+/-- Section 157(1): the elected route is governed by the subsection (2)–(3)
+electoral system; any appointed route requires national legislative authority
+and fair representation of the appointing Council's parties and interests.
+This also preserves the mixed-composition case: each route's conditions apply
+when that route contributes members. -/
+def MunicipalCouncilComposition.validWithElectoralSystem
+    (c : MunicipalCouncilComposition) (e : MunicipalCouncilElectoralSystem) : Prop :=
+  c.electedMembers + c.appointedMembers > 0 ∧
+  (c.electedMembers > 0 → e.valid) ∧
+  (c.appointedMembers > 0 →
+    c.appointmentAuthorisedByNationalLegislation ∧
+    c.fairRepresentationOfAppointingCouncilPartiesAndInterests)
+
 /-- Section 159: a Municipal Council's term may not exceed five years;
 elections follow dissolution or expiry within 90 days. -/
 structure MunicipalCouncilTerm where
@@ -1029,6 +1042,26 @@ theorem section156_assignment_requires_agreement_and_conditions
     a.agreementAndConditionsProvided ∧ a.assignmentMade :=
   h ⟨hNecessary, hEffective, hCapacity⟩
 
+/-- Section 157(1): a Municipal Council has at least one member and
+uses only the elected route, the nationally authorised appointed route, or
+both; each route is subject to its own constitutional conditions. -/
+theorem section157_elected_members_follow_subsections_two_and_three
+    (c : MunicipalCouncilComposition) (e : MunicipalCouncilElectoralSystem)
+    (h : c.validWithElectoralSystem e) (hElected : c.electedMembers > 0) :
+    e.valid := h.2.1 hElected
+
+theorem section157_appointed_members_require_national_law_and_fair_representation
+    (c : MunicipalCouncilComposition) (e : MunicipalCouncilElectoralSystem)
+    (h : c.validWithElectoralSystem e) (hAppointed : c.appointedMembers > 0) :
+    c.appointmentAuthorisedByNationalLegislation ∧
+      c.fairRepresentationOfAppointingCouncilPartiesAndInterests :=
+  h.2.2 hAppointed
+
+theorem section157_council_composition_is_nonempty
+    (c : MunicipalCouncilComposition) (e : MunicipalCouncilElectoralSystem)
+    (h : c.validWithElectoralSystem e) :
+    c.electedMembers + c.appointedMembers > 0 := h.1
+
 /-- Section 157(2)–(3): the national electoral framework must provide
 proportional representation based on the municipal segment of the national
 common voters roll, with party-list ordering, and a generally proportional
@@ -1049,6 +1082,14 @@ theorem section157_ward_delimitation_requires_independent_authority
     (hWardSystem : e.mayCombineWardRepresentation) :
     e.wardBoundariesDelimitedByIndependentAuthority :=
   h.2.2.2.1 hWardSystem
+
+/-- Section 157(5): a person may vote in a municipality only when
+registered on that municipality's segment of the national common voters roll. -/
+theorem section157_voting_requires_registration_on_municipal_roll_segment
+    (e : MunicipalCouncilElectoralSystem) (h : e.valid) :
+    e.votersRegisteredOnMunicipalSegment := by
+  rcases h with ⟨_, _, _, _, _, hRegistered, _⟩
+  exact hRegistered
 
 /-- Section 157(6): appointments from another Council are constrained by
 national legislation and fair representation of that Council's parties
