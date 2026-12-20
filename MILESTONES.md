@@ -442,3 +442,11 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - The next full CI run confirmed that the Chapter 7 audit now referenced the canonical Section 160(1)(c) and (d) theorems, but the mirrored remediation-queue rows still carried the removed aggregate theorem name.
 - Updated both queue declaration references to match the audit and the Lean source. This restores exact audit/queue declaration trace parity for those clauses.
 - The missing Section 161 audit and queue coverage was added in the preceding commit. Both changes now await validation together.
+
+
+## Section 161 scope correction and Chapter 7 audit reconciliation (20 December 2026)
+
+- The first validation after adding a Section 161 audit row showed 104 audit records against 103 indexed Chapter 7 clauses. Inspection of the generated source index and audit gate established the scope distinction: Section 161 is an unnumbered section-level provision, not a numbered clause record in the 103-clause inventory.
+- Removed the misclassified Section 161 row from the clause audit and its mirrored clause-remediation queue. This does not remove the Section 161 Lean model or proof anchor, nor does it close the substantive legal gap.
+- Section 161 remains documented here as section-level coverage only: provincial legislation is permissive, and any privileges or immunities provided must remain within the framework of national legislation. Identification, commencement, scope and application of the relevant legislation remain open.
+- The Chapter 7 clause audit and queue now retain the exact indexed clause scope. Full validation is required on this correction; no CI success is claimed in advance.
