@@ -391,7 +391,7 @@ theorem schedule2_vacancy_oath_has_presiding_officer_alternative
 theorem schedule2_nonjudge_judicial_oaths_are_governed_by_national_law
     (a : Schedule2Administration) (h : a.valid) :
     a.otherJudicialOfficersOathGovernedByNationalLegislation :=
-  p.candidateCountWithinAssemblySeatLimit
+  h.2.2.2
 
 /-- Ontology: `ZA-CONST:Procedure` and `ZA-CONST:LegalNorm`.
 The prescribed closing words are conditional on the person taking an oath,
@@ -2688,21 +2688,21 @@ structure Schedule6AnnexureAPartyList where
   listPreparedUnderNationalLegislation : Prop
   assemblySeats : Nat
   candidatesInPartyPreferenceOrder : List Nat
-  candidateCountWithinAssemblySeatLimit :
-    candidatesInPartyPreferenceOrder.length ≤ assemblySeats
+  candidateCountWithinAssemblySeatLimit : Prop
 
 def Schedule6AnnexureAPartyList.valid
     (p : Schedule6AnnexureAPartyList) : Prop :=
   p.partyRegisteredUnderNationalLegislation ∧
   p.partyContestsNationalAssemblyElection ∧
   p.listPreparedUnderNationalLegislation ∧
-  p.candidateCountWithinAssemblySeatLimit
+  p.candidateCountWithinAssemblySeatLimit ∧
+  p.candidatesInPartyPreferenceOrder.length ≤ p.assemblySeats
 
 theorem schedule6_annexure_a_party_list_respects_assembly_seat_limit
     (p : Schedule6AnnexureAPartyList)
     (h : p.valid) :
     p.candidatesInPartyPreferenceOrder.length ≤ p.assemblySeats :=
-  h.2.2.2
+  h.2.2.2.2
 
 /-- Annexure A item 2 divides Assembly seats equally between regional and
 national-list allocation. Where a party has no national list, its regional
@@ -2985,6 +2985,37 @@ theorem schedule6_annexure_a_vacancy_uses_original_list
     c.vacancyCandidateNextQualifiedAndAvailable ∧
     c.vacancyNominationInWritingToSpeaker :=
   h.2.2.1 hVacancy
+
+/-- Annexure A items 14–16 are editorial amendments to the former
+Schedule 2: item 24 and item 26 are deleted; item 25's Commission
+definition is replaced and the defined term "new Constitution" is inserted.
+These are source-text operations, not independent current-law rules. -/
+structure Schedule6AnnexureAEditorialAmendments where
+  item24Deleted : Prop
+  commissionDefinitionReplacedWithSection190ElectoralCommission : Prop
+  newConstitutionDefinitionInserted : Prop
+  item26Deleted : Prop
+
+def Schedule6AnnexureAEditorialAmendments.valid
+    (e : Schedule6AnnexureAEditorialAmendments) : Prop :=
+  e.item24Deleted ∧
+  e.commissionDefinitionReplacedWithSection190ElectoralCommission ∧
+  e.newConstitutionDefinitionInserted ∧
+  e.item26Deleted
+
+theorem schedule6_annexure_a_item14_deletes_item24
+    (e : Schedule6AnnexureAEditorialAmendments)
+    (h : e.valid) : e.item24Deleted := h.1
+
+theorem schedule6_annexure_a_item15_updates_definitions
+    (e : Schedule6AnnexureAEditorialAmendments)
+    (h : e.valid) :
+    e.commissionDefinitionReplacedWithSection190ElectoralCommission ∧
+    e.newConstitutionDefinitionInserted := ⟨h.2.1, h.2.2.1⟩
+
+theorem schedule6_annexure_a_item16_deletes_item26
+    (e : Schedule6AnnexureAEditorialAmendments)
+    (h : e.valid) : e.item26Deleted := h.2.2.2.2
 
 /-- Annexures B and C prescribe a portfolio quota to two decimal
 places: divide participating-party seats by portfolios plus one, discard

@@ -344,3 +344,6 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 
 
 - [x] **Schedule 6 Annexure A — items 4–13:** extended the formalisation to provincial lists, section 105 seat counts, Commission designation, duplicate candidacy, supplementation limits, vacancy succession and party-membership continuity. Corrected two Lean proof errors exposed by the preceding CI run. Items 14–16 and complete temporal/doctrinal reconciliation remain outstanding; Annexure A remains PARTIAL.
+
+
+- [x] **Schedule 6 Annexure A — items 14–16:** modelled the deletion of former items 24 and 26 and the two definition operations in former item 25. The model records historical editorial changes only. Also repaired the two compile defects identified in the preceding CI run; fresh full Lean validation remains the acceptance gate. Annexure A remains PARTIAL / HISTORICAL_TRANSITIONAL_SOURCE.

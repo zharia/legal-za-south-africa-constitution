@@ -1667,3 +1667,12 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Added item-level provincial-list and section 105 seat-determination model (items 7–8); Commission designation, duplicate-candidacy resolution and publication timing (item 9); and continuity model for permanent NCOP appointment, one-off supplementation within 12 months at list end, original-list vacancy succession, written Speaker nomination, party-membership cessation, party-name changes and enabling-legislation accommodations (items 10–13).
 - Existing quota/allocation structures cover items 4–6. Updated Annexure A audit declarations, coverage and residual-gap text. Items 14–16 (deletions and definitions) still require explicit item-level treatment or clear source-level audit mapping.
 - Annexure A remains PARTIAL / HISTORICAL_TRANSITIONAL_SOURCE. A fresh Lean run is required to verify proof repair and all validators.
+
+
+## Schedule 6 Annexure A — items 14–16 and validation repair (20 December 2026)
+
+- Completed explicit item-level treatment of the remaining Annexure A amendments: item 14 deletes former item 24; item 15 replaces the “Commission” definition with the section 190 Electoral Commission reference and inserts “new Constitution”; item 16 deletes former item 26.
+- Added a dedicated editorial-amendment structure and theorem anchors, keeping these as historical source-edit operations rather than asserting current legal effect.
+- The prior CI failure exposed two defects in the preceding Annexure A work: an unrelated Schedule 2 theorem body had been overwritten, and the candidate-count field was encoded with an invalid dependent field shape. Restored the Schedule 2 theorem from its own validity conjunction and represented the candidate-count condition explicitly as a proposition in the party-list validity predicate.
+- Annexure A remains PARTIAL / HISTORICAL_TRANSITIONAL_SOURCE. Historical legal effect and later electoral-law interaction remain outside this formal source model.
+- Fresh Lean validation is required; no passing status is claimed until CI completes.
