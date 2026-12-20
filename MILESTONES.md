@@ -395,3 +395,11 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - Added direct proof anchors for each composition route and non-empty Council composition. Added a separate section 157(5) proof anchor exposing the requirement that a voter be registered on the relevant municipality's segment of the national common voters roll.
 - Updated the two clause-audit and remediation rows. Both remain PARTIAL / HISTORICAL_SOURCE_ONLY: actual membership, implementing legislation, roll accuracy and election administration are not established by the formal model.
 - Full Lean and repository validation pending.
+
+
+## Section 157 build correction and Section 158(3) vacancy formalisation (20 December 2026)
+
+- CI for commit `1a7114c` built the other targets but failed in `LocalGovernment.lean`: the Section 157 composition predicate referenced `MunicipalCouncilElectoralSystem` before that structure was declared. Moved the predicate below the electoral-system declaration, preserving its semantics.
+- Added a dedicated `MunicipalCouncilVacancy` model for Section 158(3). It separates an existing vacancy, the national-legislation filling procedure, and the act of filling under that procedure. Added a direct conditional proof anchor.
+- Removed the vacancy-filling field from the membership-eligibility structure: vacancy procedure is not an individual eligibility condition. Updated the Section 158(3) audit and queue records accordingly.
+- Section 158(3) remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not identify or validate the applicable statute, prove commencement, or establish facts about a particular vacancy. Full CI validation is pending.

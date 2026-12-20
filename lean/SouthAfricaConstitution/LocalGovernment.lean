@@ -206,19 +206,6 @@ def MunicipalCouncilComposition.valid
     c.appointmentAuthorisedByNationalLegislation ∧
     c.fairRepresentationOfAppointingCouncilPartiesAndInterests)
 
-/-- Section 157(1): the elected route is governed by the subsection (2)–(3)
-electoral system; any appointed route requires national legislative authority
-and fair representation of the appointing Council's parties and interests.
-This also preserves the mixed-composition case: each route's conditions apply
-when that route contributes members. -/
-def MunicipalCouncilComposition.validWithElectoralSystem
-    (c : MunicipalCouncilComposition) (e : MunicipalCouncilElectoralSystem) : Prop :=
-  c.electedMembers + c.appointedMembers > 0 ∧
-  (c.electedMembers > 0 → e.valid) ∧
-  (c.appointedMembers > 0 →
-    c.appointmentAuthorisedByNationalLegislation ∧
-    c.fairRepresentationOfAppointingCouncilPartiesAndInterests)
-
 /-- Section 159: a Municipal Council's term may not exceed five years;
 elections follow dissolution or expiry within 90 days. -/
 structure MunicipalCouncilTerm where
@@ -567,6 +554,31 @@ def MunicipalCouncilElectoralSystem.valid
   (e.appointedMembersProvidedByNationalLaw →
     e.appointingCouncilPartiesAndInterestsFairlyRepresented)
 
+/-- Section 157(1): elected members are governed by the electoral
+framework, while appointed members require national legislative authority
+and fair representation. The mixed-composition case applies both conditions
+to the route actually used. -/
+def MunicipalCouncilComposition.validWithElectoralSystem
+    (c : MunicipalCouncilComposition) (e : MunicipalCouncilElectoralSystem) : Prop :=
+  c.electedMembers + c.appointedMembers > 0 ∧
+  (c.electedMembers > 0 → e.valid) ∧
+  (c.appointedMembers > 0 →
+    c.appointmentAuthorisedByNationalLegislation ∧
+    c.fairRepresentationOfAppointingCouncilPartiesAndInterests)
+
+/-- Section 158(3): the filling of an existing Municipal Council
+vacancy is governed by national legislation. The model separates the
+existence of a vacancy, the statutory framework, and the act of filling it. -/
+structure MunicipalCouncilVacancy where
+  vacancyExists : Prop
+  nationalLegislationProvidesFillingProcedure : Prop
+  vacancyFilledUnderThatLegislation : Prop
+
+def MunicipalCouncilVacancy.valid (v : MunicipalCouncilVacancy) : Prop :=
+  v.vacancyExists →
+    v.nationalLegislationProvidesFillingProcedure ∧
+    v.vacancyFilledUnderThatLegislation
+
 /-- Section 158: municipal membership exclusions and candidate exceptions
 are distinguished; vacancies are filled under national legislation.
 Section 158(1)(c) retains its current cross-reference to section 47(1)(c),
@@ -587,7 +599,6 @@ structure MunicipalCouncilMembership where
   memberOfAnotherMunicipalCouncil : Prop
   representsCouncilInDifferentCategoryMunicipality : Prop
   nationalLawPermitsCandidacyDespiteSpecifiedIncompatibility : Prop
-  vacancyFilledUnderNationalLegislation : Prop
 
 def MunicipalCouncilMembership.eligible
     (m : MunicipalCouncilMembership) : Prop :=
@@ -1174,6 +1185,15 @@ theorem section158_candidate_exception_is_bounded
   rcases h with hEligible | hException
   · exact False.elim (hNotEligible hEligible)
   · exact hException
+
+/-- Section 158(3): when a Municipal Council vacancy exists, its
+filling must be provided for and effected under national legislation. -/
+theorem section158_vacancy_filled_under_national_legislation
+    (v : MunicipalCouncilVacancy) (h : v.valid)
+    (hVacancy : v.vacancyExists) :
+    v.nationalLegislationProvidesFillingProcedure ∧
+      v.vacancyFilledUnderThatLegislation :=
+  h hVacancy
 
 /-- Section 159(1): the Council term is capped at five years. -/
 theorem section159_council_term_cannot_exceed_five_years
