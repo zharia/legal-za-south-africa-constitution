@@ -641,6 +641,28 @@ theorem schedule2_presidential_oath_presence
   rcases h with ⟨_, _, _, _, _, _, _, hAssembly, _, _, _, _⟩
   exact hAssembly
 
+/-- Schedule 2 items 1–3 and 5: the President, Deputy President,
+Ministers, Deputy Ministers, Premiers and provincial Executive Council
+members take the oath or affirmation before the Chief Justice or a judge
+designated by the Chief Justice. -/
+theorem schedule2_executive_office_administering_authority
+    (e : Schedule2OathEvent) (h : e.valid) :
+    (e.office = .president ∨ e.office = .deputyPresident ∨
+      e.office = .ministerOrDeputyMinister ∨
+      e.office = .premierOrActingPremierOrProvincialExecutiveCouncilMember) →
+      e.administeringAuthority = .chiefJusticeOrDesignatedJudge := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, hAuthority, _, _, _⟩
+  exact hAuthority
+
+/-- Schedule 2 item 6: judicial officers are associated with a listed court;
+non-judicial offices do not carry a judicial-court designation. -/
+theorem schedule2_judicial_court_context
+    (e : Schedule2OathEvent) (h : e.valid) :
+    (e.office = .judgeOrActingJudge → e.judicialCourt.isSome) ∧
+    (e.office ≠ .judgeOrActingJudge → e.judicialCourt.isNone) := by
+  rcases h with ⟨_, _, _, _, _, hJudgeCourt, hNonJudgeCourt, _, _, _, _, _⟩
+  exact ⟨hJudgeCourt, hNonJudgeCourt⟩
+
 /-- Schedule 2 item 4: the legislative vacancy route permits the relevant
 presiding officer; the ordinary route remains before the Chief Justice or
 a designated judge. -/
