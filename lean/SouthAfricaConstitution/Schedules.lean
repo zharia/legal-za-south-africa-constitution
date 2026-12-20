@@ -610,6 +610,79 @@ def Schedule2OathEvent.valid (e : Schedule2OathEvent) : Prop :=
     e.administeringAuthority = .nationalLegislation)
 
 
+
+/-- Schedule 2 event-level proof: the selected office and its exact
+office-specific commitment record must agree, and the commitment must
+satisfy every represented undertaking. -/
+theorem schedule2_event_office_commitment_binding
+    (e : Schedule2OathEvent) (h : e.valid) :
+    e.commitment.matchesOffice e.office ∧ e.commitment.compliant := by
+  rcases h with ⟨hOffice, hCommitment, hInvocation, hVacancy, hChief,
+    hJudicialCourt, hNonJudicialCourt, hAssembly, hExecutiveAuthority,
+    hLegislativeAuthority, hJudicialAuthority, hOtherAuthority⟩
+  exact ⟨hOffice, hCommitment⟩
+
+/-- Schedule 2 event-level proof: the closing invocation distinguishes an
+oath from a solemn affirmation. -/
+theorem schedule2_event_invocation_form
+    (e : Schedule2OathEvent) (h : e.valid) :
+    (e.invocation.form = .oath → e.invocation.saysSoHelpMeGod = true) ∧
+    (e.invocation.form = .solemnAffirmation →
+      e.invocation.saysSoHelpMeGod = false) := by
+  rcases h with ⟨_, _, hInvocation, _, _, _, _, _, _, _, _, _⟩
+  exact hInvocation
+
+/-- Schedule 2 item 1: the President and Deputy President take the oath or
+affirmation in the presence of the National Assembly. -/
+theorem schedule2_presidential_oath_presence
+    (e : Schedule2OathEvent) (h : e.valid) :
+    (e.office = .president ∨ e.office = .deputyPresident) →
+      e.oathTakenInPresenceOfAssembly := by
+  rcases h with ⟨_, _, _, _, _, _, _, hAssembly, _, _, _, _⟩
+  exact hAssembly
+
+/-- Schedule 2 item 4: the legislative vacancy route permits the relevant
+presiding officer; the ordinary route remains before the Chief Justice or
+a designated judge. -/
+theorem schedule2_legislative_member_administering_authority
+    (e : Schedule2OathEvent) (h : e.valid) :
+    e.office = .nationalAssemblyMemberOrPermanentNCOPDelegateOrProvincialLegislator →
+      (e.legislativeVacancy →
+        e.administeringAuthority =
+          .relevantPresidingOfficerForLegislativeVacancy) ∧
+      (¬ e.legislativeVacancy →
+        e.administeringAuthority = .chiefJusticeOrDesignatedJudge) := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hAuthority, _, _⟩
+  exact hAuthority
+
+/-- Schedule 2 item 6: a newly appointed Chief Justice who is not already a
+Constitutional Court judge is sworn by the Deputy Chief Justice, or by the
+next most senior available Constitutional Court judge if the Deputy Chief
+Justice is unavailable. -/
+theorem schedule2_new_chief_justice_administering_authority
+    (e : Schedule2OathEvent) (h : e.valid) :
+    e.office = .judgeOrActingJudge →
+      (e.newChiefJusticeNotAlreadyJudge →
+        (e.deputyChiefJusticeAvailable →
+          e.administeringAuthority = .deputyChiefJustice) ∧
+        (¬ e.deputyChiefJusticeAvailable →
+          e.administeringAuthority =
+            .nextMostSeniorAvailableConstitutionalCourtJudge)) ∧
+      (¬ e.newChiefJusticeNotAlreadyJudge →
+        e.administeringAuthority = .chiefJusticeOrDesignatedJudge) := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hAuthority, _⟩
+  exact hAuthority
+
+/-- Schedule 2 item 6: other judicial officers take the oath or affirmation
+prescribed by national legislation. -/
+theorem schedule2_other_judicial_officer_national_law
+    (e : Schedule2OathEvent) (h : e.valid) :
+    e.office = .otherJudicialOfficer →
+      e.administeringAuthority = .nationalLegislation := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hAuthority⟩
+  exact hAuthority
+
+
 /-! ## Schedule 3: election procedures and NCOP delegation allocation -/
 
 /-- Ontology: `ZA-CONST:Procedure`, `ZA-CONST:Institution` and
