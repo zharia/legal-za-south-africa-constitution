@@ -15,6 +15,7 @@ structure TraditionalLeadershipRecognition where
   institutionStatusAndRoleRecognisedAccordingToCustomaryLaw : Prop
   recognitionSubjectToConstitution : Prop
   traditionalAuthoritySubjectToApplicableLegislationAndCustoms : Prop
+  applicableLegislationAndCustomsIncludeAmendmentsAndRepeal : Prop
 
 def TraditionalLeadershipRecognition.compliant
     (r : TraditionalLeadershipRecognition) : Prop :=
