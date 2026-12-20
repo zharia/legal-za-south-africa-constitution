@@ -1632,6 +1632,64 @@ def TransitionalRequiredLegislation.compliant
   l.legislationRequiredByNewConstitution →
     l.enactedByRelevantAuthority ∧ l.enactedWithinReasonablePeriod
 
+/-- Schedule 6 item 21: clause-level model of all six subitems.
+The model distinguishes the general reasonable-period duty, delayed
+enforceability, the three-year procurement-legislation deadline and the two
+interim institutional/fiscal arrangements. These are historical transition
+rules, not claims that the powers or deadlines remain operative today. -/
+structure Schedule6Item21 where
+  requiredNationalOrProvincialLegislationEnactedWithinReasonablePeriod : Prop
+  section198bNotEnforcedUntilSection198LegislationEnacted : Prop
+  section1993aNotEnforcedBeforeThreeMonthsAfterSection199LegislationEnacted : Prop
+  section2173NationalLegislationEnactedWithinThreeYears : Prop
+  section2172PolicyMayBeImplementedDespiteAbsenceOfSection2173LegislationDuringPeriod : Prop
+  provincialLegislatureMayDetermineNCOPDelegationVotingProcedureUntilSection65_2Act : Prop
+  municipalityRetainsPreviouslyAuthorisedTaxLevyOrDutyUntilSection229_1_bLegislation : Prop
+
+def Schedule6Item21.valid (i : Schedule6Item21) : Prop :=
+  i.requiredNationalOrProvincialLegislationEnactedWithinReasonablePeriod ∧
+  i.section198bNotEnforcedUntilSection198LegislationEnacted ∧
+  i.section1993aNotEnforcedBeforeThreeMonthsAfterSection199LegislationEnacted ∧
+  i.section2173NationalLegislationEnactedWithinThreeYears ∧
+  i.section2172PolicyMayBeImplementedDespiteAbsenceOfSection2173LegislationDuringPeriod ∧
+  i.provincialLegislatureMayDetermineNCOPDelegationVotingProcedureUntilSection65_2Act ∧
+  i.municipalityRetainsPreviouslyAuthorisedTaxLevyOrDutyUntilSection229_1_bLegislation
+
+theorem schedule6_item21_reasonable_period_enactment
+    (i : Schedule6Item21) (h : i.valid) :
+    i.requiredNationalOrProvincialLegislationEnactedWithinReasonablePeriod :=
+  h.1
+
+theorem schedule6_item21_section198b_enforcement_gate
+    (i : Schedule6Item21) (h : i.valid) :
+    i.section198bNotEnforcedUntilSection198LegislationEnacted :=
+  h.2.1
+
+theorem schedule6_item21_section1993a_three_month_delay
+    (i : Schedule6Item21) (h : i.valid) :
+    i.section1993aNotEnforcedBeforeThreeMonthsAfterSection199LegislationEnacted :=
+  h.2.2.1
+
+theorem schedule6_item21_section2173_three_year_deadline
+    (i : Schedule6Item21) (h : i.valid) :
+    i.section2173NationalLegislationEnactedWithinThreeYears :=
+  h.2.2.2.1
+
+theorem schedule6_item21_section2172_policy_not_blocked
+    (i : Schedule6Item21) (h : i.valid) :
+    i.section2172PolicyMayBeImplementedDespiteAbsenceOfSection2173LegislationDuringPeriod :=
+  h.2.2.2.2.1
+
+theorem schedule6_item21_interim_ncop_voting_procedure
+    (i : Schedule6Item21) (h : i.valid) :
+    i.provincialLegislatureMayDetermineNCOPDelegationVotingProcedureUntilSection65_2Act :=
+  h.2.2.2.2.2.1
+
+theorem schedule6_item21_interim_municipal_taxing_authority
+    (i : Schedule6Item21) (h : i.valid) :
+    i.municipalityRetainsPreviouslyAuthorisedTaxLevyOrDutyUntilSection229_1_bLegislation :=
+  h.2.2.2.2.2.2
+
 /-- Item 25: the additional transitional disqualification applied to a
 person serving a sentence exceeding twelve months without the option of a
 fine; it ended five years after sentence completion and fell away on the
