@@ -66,6 +66,10 @@
 - [x] Add a negative consistency theorem: where a duty is applicable but has not been discharged, the RightDutyAssessment cannot be compliant.
 - [ ] Complete the substantive legal assessment of each pair in an identified legal context, then assess discharge/breach only against a supported factual record.
 
+## Section 8(1) universal application and institutional scope
+
+- [x] Formalise the rule that the Bill of Rights applies to every law and binds each expressly named institutional class (legislature, executive, judiciary and organs of state). Prove the four-class catalogue is duplicate-free and expose separate universal-application and institutional-binding theorems. Classification of particular laws/bodies, legal effect, interpretation and factual application remain external.
+
 ## Unnumbered source-span classification
 
 - [x] Classify all 121 unnumbered source spans in `UNNUMBERED_TEXT_REGISTER.tsv`: 78 amendment/commencement provenance notes, 41 substantive source-to-model reconciliations, one structural table caption and one superseded section 155(6A) placeholder.
