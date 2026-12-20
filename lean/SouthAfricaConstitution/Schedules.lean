@@ -1572,16 +1572,35 @@ assert that a transitional power or deadline remains operative today. -/
 /-- Item 1: Schedule 6's defined terms identify the previous and new
 constitutional orders and the territorial meaning of "homeland". -/
 structure Schedule6Definitions where
+  definitionsApplyUnlessInconsistentWithContext : Prop
+  homelandIsPartOfRepublic : Prop
+  homelandStatusWasDefinedInSouthAfricanLegislationBeforePreviousConstitution : Prop
   homelandMeansFormerIndependentOrSelfGoverningTerritory : Prop
   newConstitutionIdentifiedAs1996Constitution : Prop
   oldOrderLegislationMeansPrePreviousConstitutionLegislation : Prop
   previousConstitutionIdentifiedAsAct200Of1993 : Prop
 
 def Schedule6Definitions.valid (d : Schedule6Definitions) : Prop :=
+  d.definitionsApplyUnlessInconsistentWithContext ∧
+  d.homelandIsPartOfRepublic ∧
+  d.homelandStatusWasDefinedInSouthAfricanLegislationBeforePreviousConstitution ∧
   d.homelandMeansFormerIndependentOrSelfGoverningTerritory ∧
   d.newConstitutionIdentifiedAs1996Constitution ∧
   d.oldOrderLegislationMeansPrePreviousConstitutionLegislation ∧
   d.previousConstitutionIdentifiedAsAct200Of1993
+
+/-- Schedule 6 item 1: all four defined terms and the global contextual
+qualification are retained as express components of the transitional
+definitions rule. -/
+theorem schedule6_item1_definitions_complete
+    (d : Schedule6Definitions) (h : d.valid) :
+    d.definitionsApplyUnlessInconsistentWithContext ∧
+    d.homelandIsPartOfRepublic ∧
+    d.homelandStatusWasDefinedInSouthAfricanLegislationBeforePreviousConstitution ∧
+    d.homelandMeansFormerIndependentOrSelfGoverningTerritory ∧
+    d.newConstitutionIdentifiedAs1996Constitution ∧
+    d.oldOrderLegislationMeansPrePreviousConstitutionLegislation ∧
+    d.previousConstitutionIdentifiedAsAct200Of1993 := h
 
 /-- Item 3: references in old legislation are translated to the new
 constitutional institutions, subject to context and appropriateness. -/
