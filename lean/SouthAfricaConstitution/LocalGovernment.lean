@@ -508,7 +508,16 @@ def MunicipalCouncilMembership.mayStandAsCandidate
   (m.nationalLawPermitsCandidacyDespiteSpecifiedIncompatibility ∧
     m.citizenAndQualifiedToVoteForCouncil ∧
     ¬ m.disqualifiedFromNationalAssemblyVoting ∧
-    ¬ m.disqualifiedUnderSection47_1_c_d_or_e)
+    ¬ m.disqualifiedUnderSection47_1_c_d_or_e ∧
+    ((m.employedByOrAppointedToMunicipalityForRemuneration ∧
+        ¬ m.exemptedFromMunicipalEmploymentDisqualificationByNationalLaw) ∨
+      (m.stateEmployeeInAnotherSphereForRemuneration ∧
+        m.disqualifiedByNationalLawForOtherSphereEmployment) ∨
+      ((m.memberOfNationalAssembly ∨ m.ncopDelegate ∨
+          m.provincialLegislatureMember) ∧
+        ¬ m.localGovernmentNCOPRepresentative) ∨
+      (m.memberOfAnotherMunicipalCouncil ∧
+        ¬ m.representsCouncilInDifferentCategoryMunicipality)))
 
 /-- Section 159: councils dissolved through section 139 do not enjoy the
 ordinary caretaker continuation after dissolution. -/
@@ -929,5 +938,108 @@ theorem section157_appointments_require_fair_representation
     c.appointmentAuthorisedByNationalLegislation ∧
       c.fairRepresentationOfAppointingCouncilPartiesAndInterests :=
   h.2 hAppointed
+
+
+/-! ## Sections 158–160: direct clause-level proof anchors -/
+
+/-- Section 158(1): eligibility begins with citizenship and qualification
+to vote for the relevant Municipal Council. -/
+theorem section158_membership_requires_citizen_qualified_to_vote
+    (m : MunicipalCouncilMembership) (h : m.eligible) :
+    m.citizenAndQualifiedToVoteForCouncil := h.1
+
+/-- Section 158(1)(a): remunerated municipal employment is disqualifying
+unless national legislation provides an exemption. -/
+theorem section158_municipal_employment_requires_exemption
+    (m : MunicipalCouncilMembership) (h : m.eligible)
+    (hEmployed : m.employedByOrAppointedToMunicipalityForRemuneration) :
+    m.exemptedFromMunicipalEmploymentDisqualificationByNationalLaw :=
+  h.2.1.elim (fun hNotEmployed => False.elim (hNotEmployed hEmployed)) id
+
+/-- Section 158(1)(b): service in another sphere is disqualifying only
+where national legislation has disqualified the person. -/
+theorem section158_other_sphere_disqualification_is_legislation_dependent
+    (m : MunicipalCouncilMembership) (h : m.eligible)
+    (hEmployee : m.stateEmployeeInAnotherSphereForRemuneration) :
+    ¬ m.disqualifiedByNationalLawForOtherSphereEmployment :=
+  h.2.2.1.elim (fun hNotEmployee => False.elim (hNotEmployee hEmployee)) id
+
+/-- Section 158(1)(c): National Assembly voting disqualification and the
+specified section 47(1) disqualifications remain categorical exclusions. -/
+theorem section158_national_assembly_disqualifications_exclude
+    (m : MunicipalCouncilMembership) (h : m.eligible) :
+    ¬ m.disqualifiedFromNationalAssemblyVoting ∧
+      ¬ m.disqualifiedUnderSection47_1_c_d_or_e :=
+  ⟨h.2.2.2.1, h.2.2.2.2.1⟩
+
+/-- Section 158(2): the candidacy exception is confined to the four
+specified incompatibility classes and cannot override subsection (1)(c). -/
+theorem section158_candidate_exception_is_bounded
+    (m : MunicipalCouncilMembership)
+    (h : m.mayStandAsCandidate)
+    (hNotEligible : ¬ m.eligible) :
+    m.nationalLawPermitsCandidacyDespiteSpecifiedIncompatibility ∧
+      m.citizenAndQualifiedToVoteForCouncil ∧
+      ¬ m.disqualifiedFromNationalAssemblyVoting ∧
+      ¬ m.disqualifiedUnderSection47_1_c_d_or_e ∧
+      ((m.employedByOrAppointedToMunicipalityForRemuneration ∧
+          ¬ m.exemptedFromMunicipalEmploymentDisqualificationByNationalLaw) ∨
+        (m.stateEmployeeInAnotherSphereForRemuneration ∧
+          m.disqualifiedByNationalLawForOtherSphereEmployment) ∨
+        ((m.memberOfNationalAssembly ∨ m.ncopDelegate ∨
+            m.provincialLegislatureMember) ∧
+          ¬ m.localGovernmentNCOPRepresentative) ∨
+        (m.memberOfAnotherMunicipalCouncil ∧
+          ¬ m.representsCouncilInDifferentCategoryMunicipality)) := by
+  rcases h with hEligible | hException
+  · exact False.elim (hNotEligible hEligible)
+  · exact hException
+
+/-- Section 158(3): a Municipal Council vacancy is filled under national
+legislation. -/
+theorem section158_vacancies_filled_under_national_legislation
+    (m : MunicipalCouncilMembership) (h : m.vacancyFilledUnderNationalLegislation) :
+    m.vacancyFilledUnderNationalLegislation := h
+
+/-- Section 159(1): the Council term is capped at five years. -/
+theorem section159_council_term_cannot_exceed_five_years
+    (e : MunicipalCouncilElectionCycle) (h : e.valid) :
+    e.termYears ≤ 5 := h.1
+
+/-- Section 159(2): dissolution or expiry triggers an election within
+90 days. -/
+theorem section159_election_due_within_ninety_days
+    (e : MunicipalCouncilElectionCycle) (h : e.valid)
+    (hDissolvedOrExpired : e.dissolutionOrTermExpiry) :
+    e.electionWithinDays ≤ 90 :=
+  h.2.1 hDissolvedOrExpired
+
+/-- Section 159(3): caretaker continuity applies unless dissolution
+followed a section 139 intervention. -/
+theorem section159_continuity_excludes_section139_dissolution
+    (e : MunicipalCouncilElectionCycle) (h : e.valid)
+    (hNotIntervention : ¬ e.dissolvedFollowingSection139Intervention) :
+    e.councilContinuesUntilNewCouncilDeclared :=
+  h.2.2 hNotIntervention
+
+/-- Section 160(1)(a): the Council makes decisions concerning the exercise
+of municipal powers and performance of municipal functions. -/
+theorem section160_council_retains_decision_authority
+    (g : MunicipalCouncilGovernance) (h : g.valid) :
+    g.councilMakesDecisionsOnMunicipalPowersAndFunctions := h.1
+
+/-- Section 160(1)(b): the Council elects its chairperson. -/
+theorem section160_council_must_elect_chairperson
+    (g : MunicipalCouncilGovernance) (h : g.valid) :
+    g.councilElectsChairperson := h.2.1
+
+/-- Section 160(1)(c)–(d): committee election and personnel employment
+are permissions, not freestanding constitutional duties. -/
+theorem section160_committee_and_personnel_powers_are_permissions
+    (g : MunicipalCouncilGovernance) (h : g.valid) :
+    g.mayElectExecutiveAndOtherCommitteesUnderNationalLaw ∧
+      g.mayEmployNecessaryPersonnel :=
+  ⟨h.2.2.1, h.2.2.2⟩
+
 
 end SouthAfricaConstitution.LocalGovernment
