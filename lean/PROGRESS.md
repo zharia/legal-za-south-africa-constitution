@@ -1273,3 +1273,16 @@ Implemented the remaining clause-specific models in this Chapter 6 execution blo
 - **Legal qualification:** all clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN. The proofs do not decide actual jurisdiction, constitutional validity, remedy appropriateness or current-law status.
 
 **Validation status:** the Sections 169–173 additions were included in the successful full build and repository-guard run [50560036421](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50560036421), which compiled all 37 targets and passed exact audit/queue parity. Website deployment succeeded in [50560037041](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50560037041).
+## Chapter 8 — Sections 174–180 (20 December 2026)
+
+- **Section 174:** extended the appointment model with direct anchors for qualification, fitness, Constitutional Court citizenship, representivity considerations, distinct senior-judicial consultation routes, the Constitutional Court JSC nominee-list/supplementation sequence, appointment of other judges on JSC advice, and the pre-function oath.
+- **Section 175:** added distinct proof anchors for acting Constitutional Court/senior appointments, the section 174(4) eligibility restriction for an acting Deputy Chief Justice, and acting appointments to other courts after consultation with the senior judge.
+- **Section 176:** exposed the existing tenure and remuneration model as a direct proof anchor, retaining the non-renewable Constitutional Court term, statutory extension/discharge qualifications and non-reduction protection.
+- **Section 177:** separated the removal threshold (JSC finding plus two-thirds National Assembly support and presidential removal) from the distinct JSC-advised suspension route.
+- **Section 178:** added anchors for JSC membership numbers, opposition and provincial thresholds, non-appointment sitting restrictions, advisory competence, membership continuity and alternate rules. Existing deputy-alternate and same-manner proofs were retained and mapped.
+- **Section 179:** added direct anchors for the single national prosecuting authority, its prosecutorial mandate and independence, ministerial final responsibility, and the National Director's mandatory policy/direction duties versus conditional intervention and review powers.
+- **Section 180:** recorded the listed administration-of-justice subjects as permissive legislative options, not mandatory enactments.
+- **Audit/remediation:** mapped the new anchors to the existing numbered clause records for Sections 174–180. No new source-corpus or clause-index entries were fabricated.
+- **Legal qualification:** clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN. The model does not establish current-law currency, actual appointment/removal compliance, prosecutorial independence in practice, or the validity of any particular prosecution.
+
+**Validation status:** Lean compilation, repository guards and exact audit/queue parity are pending the CI run triggered by these commits.
