@@ -1,3 +1,9 @@
+## Validation — Schedule 6 expanded formalisation (20 December 2026)
+
+- The expanded item-level audit and model passed the full 37-target Lean build and schedule-coverage validator. Schedule 6 now has 17 MODELLED and 11 PARTIAL items; all 28 items and Annexures A–D remain source-indexed.
+- CI run [50565859644](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50565859644) passed; deployment [50565860690](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50565860690) passed.
+- All MODELLED statuses are source-bounded only. Historical events, instrument-specific application, and survival/repeal/current-law effects remain separate open gates.
+
 ## Schedule 6 items 9–13 — national and provincial institutional transitions (20 December 2026)
 
 - Added a direct proof for item 9's national executive continuity, Annexure B temporary reading/deadline and former-senator Minister route.
