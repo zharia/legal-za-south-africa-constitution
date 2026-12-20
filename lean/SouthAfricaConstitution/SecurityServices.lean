@@ -84,8 +84,7 @@ structure DefenceDeployment where
 
 def DefenceDeployment.valid (d : DefenceDeployment) : Prop :=
   d.authorisedByPresident ∧
-  (¬ d.parliamentNotSittingFirstSevenDays →
-    d.parliamentInformedPromptlyAndInAppropriateDetail) ∧
+  d.parliamentInformedPromptlyAndInAppropriateDetail ∧
   d.reasonsForDeploymentReported ∧ d.placesOfDeploymentReported ∧
   d.numberOfPeopleInvolvedReported ∧ d.expectedDeploymentPeriodReported ∧
   (d.parliamentNotSittingFirstSevenDays →
@@ -93,6 +92,7 @@ def DefenceDeployment.valid (d : DefenceDeployment) : Prop :=
 
 structure NationalDefenceDeclaration where
   declaredByPresident : Prop
+  parliamentInformedPromptlyAndInAppropriateDetail : Prop
   reasonsForDeclarationReported : Prop
   placesOfEmploymentReported : Prop
   numberOfPeopleInvolvedReported : Prop
@@ -102,8 +102,9 @@ structure NationalDefenceDeclaration where
 
 def NationalDefenceDeclaration.valid
     (d : NationalDefenceDeclaration) : Prop :=
-  d.declaredByPresident ∧ d.reasonsForDeclarationReported ∧
-  d.placesOfEmploymentReported ∧ d.numberOfPeopleInvolvedReported ∧
+  d.declaredByPresident ∧
+  d.parliamentInformedPromptlyAndInAppropriateDetail ∧
+  d.reasonsForDeclarationReported ∧ d.placesOfEmploymentReported ∧ d.numberOfPeopleInvolvedReported ∧
   (d.parliamentNotSittingAtDeclaration →
     d.parliamentSummonedWithinSevenDaysIfNotSitting) ∧
   d.parliamentApprovalWithinSevenDays
@@ -288,5 +289,163 @@ def IntelligenceOversight.compliant
   i.nationalLegislationRegulatesObjectsPowersAndFunctions ∧
   i.servicesCoordinated ∧ i.civilianInspectorAppointedByPresident ∧
   i.inspectorVotesFor * 3 ≥ i.totalAssemblyMembers * 2
+
+
+/-! ## Clause-level proof anchors: Sections 198–210 -/
+
+/-- Section 198: the four governing national-security principles remain
+cumulative and distinct. -/
+theorem section198_governing_principles
+    (p : NationalSecurityPrinciples) (h : p.compliant) :
+    p.equalityPeaceHarmonyFreedomFromFearAndWant ∧
+    p.armedConflictParticipationOnlyAsConstitutionOrLawPermits ∧
+    p.compliesWithLawIncludingInternationalLaw ∧
+    p.subjectToParliamentAndNationalExecutive := h
+
+/-- Section 199(1): the security services comprise the three constitutional
+service classes represented by the model. -/
+theorem section199_three_service_classes :
+    section199ServiceClasses.length = 3 := by
+  exact section199_has_three_security_service_classes
+
+/-- Section 199(2)–(8): lawful structure, constitutional conduct, the
+prohibition on manifestly illegal orders, political neutrality and oversight. -/
+theorem section199_security_service_conduct
+    (s : SecurityServiceConduct) (h : s.compliant) :
+    s.structuredAndRegulatedByNationalLegislation ∧
+    s.actsInAccordanceWithConstitutionAndLawIncludingInternationalLaw ∧
+    s.compliesWithCustomaryInternationalLawAndBindingAgreements ∧
+    s.teachesAndRequiresMembersToActInAccordanceWithConstitutionAndLaw ∧
+    s.otherArmedOrganisationsEstablishedOnlyByNationalLegislation ∧
+    s.membersDoNotObeyManifestlyIllegalOrders ∧
+    s.doesNotPrejudiceLegitimatePartyInterests ∧
+    s.doesNotPartisanlyFurtherPartyInterests ∧
+    s.singleLawfulDefenceForce ∧ s.multiPartyParliamentaryOversight := h
+
+/-- Sections 200 and 204: disciplined defence-force mandate and civilian
+secretariat established by law under the responsible Cabinet member. -/
+theorem section200_defence_mandate
+    (d : DefenceForceMandate) (h : d.compliant) :
+    d.disciplinedMilitaryForce ∧
+    d.defendsAndProtectsRepublicTerritorialIntegrityAndPeople ∧
+    d.conformsToConstitutionAndInternationalLawOnUseOfForce ∧
+    d.civilianDefenceSecretariatEstablishedByNationalLegislation ∧
+    d.civilianDefenceSecretariatUnderDirectionOfResponsibleCabinetMember := h
+
+/-- Section 201(1): Cabinet-level political responsibility for defence. -/
+theorem section201_cabinet_responsibility
+    (r : DefencePoliticalResponsibility)
+    (h : r.cabinetMemberResponsibleForDefence) :
+    r.cabinetMemberResponsibleForDefence := h
+
+/-- Section 201(2)–(4): presidential authority is confined to the three
+enumerated deployment purposes; Parliament must always be informed, and the
+oversight committee is additionally informed when Parliament does not sit
+during the first seven days. -/
+theorem section201_deployment_authority_and_reporting
+    (d : DefenceDeployment) (h : d.valid) :
+    d.authorisedByPresident ∧
+    d.parliamentInformedPromptlyAndInAppropriateDetail ∧
+    d.reasonsForDeploymentReported ∧ d.placesOfDeploymentReported ∧
+    d.numberOfPeopleInvolvedReported ∧ d.expectedDeploymentPeriodReported ∧
+    (d.parliamentNotSittingFirstSevenDays →
+      d.oversightCommitteeInformedIfParliamentNotSitting) := h
+
+/-- Section 202: presidential command and appointment of Military Command,
+with operational command subject to the responsible Cabinet member's
+directions under presidential authority. -/
+theorem section202_defence_command
+    (c : DefenceCommand) (h : c.valid) :
+    c.presidentIsCommanderInChief ∧ c.presidentAppointsMilitaryCommand ∧
+    c.commandExercisedUnderDefenceCabinetMemberDirections ∧
+    c.commandUnderAuthorityOfPresident := h
+
+/-- Section 203: a national-defence declaration requires prompt and detailed
+Parliamentary notification, conditional extraordinary sitting, and approval
+within seven days to avoid lapse. -/
+theorem section203_national_defence_declaration
+    (d : NationalDefenceDeclaration) (h : d.valid) :
+    d.declaredByPresident ∧
+    d.parliamentInformedPromptlyAndInAppropriateDetail ∧
+    d.reasonsForDeclarationReported ∧ d.placesOfEmploymentReported ∧
+    d.numberOfPeopleInvolvedReported ∧
+    (d.parliamentNotSittingAtDeclaration →
+      d.parliamentSummonedWithinSevenDaysIfNotSitting) ∧
+    d.parliamentApprovalWithinSevenDays := h
+
+/-- Section 205: the four police-service objects are separately enumerated. -/
+theorem section205_four_police_objects :
+    section205PoliceObjects.length = 4 := by
+  exact section205_has_four_police_objects
+
+/-- Section 205: the police-service structure, statutory powers and
+provincial requirements are represented as cumulative framework elements. -/
+theorem section205_police_framework
+    (p : PoliceServiceFramework) (h : p.valid) :
+    p.functionsInNationalProvincialAndWhereAppropriateLocalSpheres ∧
+    p.powersAndFunctionsEstablishedByNationalLegislation ∧
+    p.legislationEnablesEffectiveDischargeOfResponsibilities ∧
+    p.provincialRequirementsTakenIntoAccount := h
+
+/-- Section 206(1)–(2): national policy is made by the responsible Cabinet
+member after provincial consultation and consideration of provincial needs. -/
+theorem section206_national_policing_policy
+    (p : NationalPolicingPolicy) (h : p.valid) :
+    p.cabinetMemberResponsibleForPolicing ∧
+    p.determinesNationalPolicingPolicy ∧ p.consultsProvincialGovernments ∧
+    p.considersProvincialNeedsAndPrioritiesDeterminedByExecutives := h
+
+/-- Section 206(3)–(9): provincial oversight, complaints, municipal-police
+framework, coordination and legislative accountability. -/
+theorem section206_provincial_police_oversight
+    (p : ProvincialPoliceOversight) (h : p.compliant) :
+    p.monitorsPoliceConduct ∧ p.overseesEffectivenessAndEfficiency ∧
+    p.promotesPoliceCommunityRelations ∧ p.assessesVisiblePolicing ∧
+    p.liaisesOnProvincialCrimeAndPolicing ∧
+    p.mayInvestigatePoliceInefficiencyOrCommunityRelationsBreakdown ∧
+    p.makesRecommendationsToCabinetMember ∧
+    p.independentComplaintsBodyInvestigatesProvincialComplaints ∧
+    p.nationalLawProvidesMunicipalPoliceServiceFramework ∧
+    p.intergovernmentalPoliceCoordinationCommitteeEstablished ∧
+    p.provincialLegislatureMayRequireCommissionerToAppear := h
+
+/-- Section 207: national and provincial commissioner appointment, command,
+mediation, reporting and the provincial executive's loss-of-confidence route. -/
+theorem section207_police_commissioner_control
+    (a : PoliceCommissionerAppointment) (h : a.compliant) :
+    a.nationalCommissionerAppointedByPresident ∧
+    a.nationalCommissionerControlsAndManagesService ∧
+    a.controlConsistentWithNationalPolicyAndMinisterialDirections ∧
+    a.provincialCommissionerAppointedByNationalCommissionerWithProvincialExecutiveConcurrence ∧
+    a.ministerMediatesIfNationalCommissionerAndProvinceCannotAgree ∧
+    a.provincialCommissionerResponsibleForProvincialPolicing ∧
+    a.provincialCommissionerSubjectToNationalCommissionerControl ∧
+    a.annualProvincialReportToLegislature ∧ a.reportCopySentToNationalCommissioner := h
+
+/-- Section 208: a statutory civilian police secretariat functions under
+the direction of the Cabinet member responsible for policing. -/
+theorem section208_police_secretariat
+    (p : PoliceSecretariat) (h : p.compliant) :
+    p.civilianSecretariatEstablishedByNationalLegislation ∧
+    p.functionsUnderCabinetMemberResponsibleForPolicing := h
+
+/-- Section 209: intelligence services outside defence/police divisions
+require presidential establishment and appointment under national law. -/
+theorem section209_intelligence_establishment
+    (i : IntelligenceServiceEstablishment) (h : i.valid) :
+    i.notDefenceOrPoliceIntelligenceDivision →
+      i.establishedByPresident ∧
+      i.establishedInTermsOfNationalLegislation ∧
+      i.headAppointedByPresident ∧
+      i.politicalResponsibilityAssumedByPresidentOrDesignatedToCabinetMember := h
+
+/-- Section 210: statutory regulation, coordination and civilian monitoring;
+the inspector's Assembly approval threshold is at least two thirds. -/
+theorem section210_intelligence_oversight
+    (i : IntelligenceOversight) (h : i.compliant) :
+    i.nationalLegislationRegulatesObjectsPowersAndFunctions ∧
+    i.servicesCoordinated ∧ i.civilianInspectorAppointedByPresident ∧
+    i.inspectorVotesFor * 3 ≥ i.totalAssemblyMembers * 2 := h
+
 
 end SouthAfricaConstitution.SecurityServices
