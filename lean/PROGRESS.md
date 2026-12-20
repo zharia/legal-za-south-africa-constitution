@@ -1239,3 +1239,15 @@ Implemented the remaining clause-specific models in this Chapter 6 execution blo
 - **Legal qualification:** Section 158(1)(c) continues to use the source's section 47(1)(c), (d) and (e) cross-reference. B13-2026 is not treated as operative without verified enactment and commencement. All clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN; the formal models do not determine factual eligibility, actual Council compliance or current-law status.
 
 **Validation status:** full Lean build and repository validators passed on the corrected source, Chapter 7 audit and remediation queue in run [50558728028](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50558728028). The Section 155(5) proof and the refined Section 158 NCOP candidacy exception compile. The source-only build also passed in [50558728896](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50558728896). Documentation deployment passed in [50558761734](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50558761734).
+
+
+## Chapter 7 — Sections 161–164 (20 December 2026)
+
+- **Section 161:** retained the permissive character of the provision. Provincial legislation may confer privileges and immunities, but only within the framework of national legislation; no false positive duty to legislate was introduced.
+- **Section 162:** refined `MunicipalBylawPublication` to distinguish three legal requirements: publication in the relevant provincial official gazette as a precondition to enforcement; the provincial gazette's duty to publish when the municipality requests publication; and public accessibility. Added separate proof anchors for each requirement.
+- **Section 163:** retained the section 76 national-Act framework and added direct proof anchors for recognition of municipal organisations and each of the three statutory participation procedures: intergovernmental consultation, NCOP representation and the section 221(1)(c) process.
+- **Section 164:** added a direct proof anchor for the two permitted legislative routes for residual local-government matters, preserving the condition that the matter is not dealt with in the Constitution and that provincial legislation remains within the national framework.
+- **Audit/remediation:** added the previously absent Section 161 and Section 164 clause records; refined the Section 162 and 163 mappings to point to clause-specific proofs. The tranche now has 11 audit records and 11 matching remediation records, with no unmatched or stale mappings.
+- **Legal qualification:** all clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN. These models do not establish current legal currency, enactment of any implementing legislation, or factual compliance.
+
+**Validation status:** the Section 161–164 Lean source and ledger commits have been submitted to CI. The initial source build for the publication model passed; the complete tranche build and final ledger validators are still running. No final validation pass is claimed until the latest run reports success.
