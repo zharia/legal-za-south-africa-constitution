@@ -2054,6 +2054,72 @@ def ExistingCourtTransition.valid (t : ExistingCourtTransition) : Prop :=
     t.existingRulesRegulationsAndDirectionsContinueUntilRepealedOrAmended ∧
     t.referencesToChiefJusticeReadAsSection167ChiefJustice)
 
+/-- Schedule 6 item 16(1): existing courts (including traditional-leader
+courts) and judicial officers continue under their applicable legislation,
+subject to amendment/repeal and consistency with the new Constitution. -/
+theorem item16_existing_courts_and_judicial_officers_continue
+    (t : ExistingCourtTransition) (h : t.valid) :
+    t.existingCourtsContinueUnderApplicableLegislation ∧
+    t.existingJudicialOfficersContinue ∧
+    t.continuitySubjectToAmendmentRepealAndConstitutionalConsistency := by
+  rcases h with ⟨h1, h2, h3, _, _, _, _, _, _, _, _⟩
+  exact ⟨h1, h2, h3⟩
+
+/-- Schedule 6 item 16(2)–(3): the former Constitutional Court and
+Appellate Division become their named successor courts. -/
+theorem item16_successor_court_identity
+    (t : ExistingCourtTransition) (h : t.valid) :
+    t.formerConstitutionalCourtBecomesNewConstitutionalCourt ∧
+    t.formerAppellateDivisionBecomesSupremeCourtOfAppeal := by
+  rcases h with ⟨_, _, _, h4, h5, _, _, _, _, _, _⟩
+  exact ⟨h4, h5⟩
+
+/-- Schedule 6 item 16(4): the specified provincial, local and former
+homeland supreme-court divisions become High Courts, with jurisdiction
+areas continuing subject to rationalisation. -/
+theorem item16_high_court_conversion_and_jurisdiction
+    (t : ExistingCourtTransition) (h : t.valid) :
+    t.formerProvincialAndLocalDivisionsBecomeHighCourts ∧
+    t.jurisdictionAreasContinueSubjectToRationalisation := by
+  rcases h with ⟨_, _, _, _, _, h6, h7, _, _, _, _⟩
+  exact ⟨h6, h7⟩
+
+/-- Schedule 6 item 16(5): references in legislation and process to the
+former courts are translated to their successor courts, subject to the
+stated contextual and clear-inappropriateness qualification. -/
+theorem item16_legacy_court_reference_translation
+    (t : ExistingCourtTransition) (h : t.valid) :
+    t.referencesInLawAndProcessConformedToNewCourtNames := by
+  rcases h with ⟨_, _, _, _, _, _, _, h8, _, _, _⟩
+  exact h8
+
+/-- Schedule 6 item 16(6): all courts, their structure, composition,
+functioning and jurisdiction, and relevant legislation are to be rationalised
+as soon as practical; the responsible Cabinet member manages the process
+after consultation with the Judicial Service Commission. -/
+theorem item16_rationalisation_and_jsc_consultation
+    (t : ExistingCourtTransition) (h : t.valid) :
+    t.allCourtsAndRelevantLegislationRationalisedAsSoonAsPractical ∧
+    t.justiceCabinetMemberManagesRationalisationAfterJSCConsultation := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, h9, h10, _⟩
+  exact ⟨h9, h10⟩
+
+/-- Schedule 6 item 16(7), inserted by section 20(b) of the Sixth
+Amendment: the four specified judicial leadership offices are translated
+when the 2001 Amendment Act takes effect; existing rules, regulations and
+directions continue until amended or repealed, and references are conformed. -/
+theorem item16_sixth_amendment_judicial_office_transition
+    (t : ExistingCourtTransition) (h : t.valid)
+    (hAmendmentEffective : t.constitutionAmendmentAct2001TookEffect) :
+    t.formerConstitutionalCourtPresidentBecomesChiefJustice ∧
+    t.formerConstitutionalCourtDeputyPresidentBecomesDeputyChiefJustice ∧
+    t.formerChiefJusticeBecomesPresidentOfSupremeCourtOfAppeal ∧
+    t.formerDeputyChiefJusticeBecomesDeputyPresidentOfSupremeCourtOfAppeal ∧
+    t.existingRulesRegulationsAndDirectionsContinueUntilRepealedOrAmended ∧
+    t.referencesToChiefJusticeReadAsSection167ChiefJustice := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, h2001⟩
+  exact h2001 hAmendmentEffective
+
 /-- Item 18: the former prosecuting-authority provision and incumbents
 continued until the section 179 implementing Act took effect. -/
 structure ProsecutingAuthorityTransition where
