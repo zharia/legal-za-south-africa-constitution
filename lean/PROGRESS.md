@@ -1,3 +1,11 @@
+## Validation — Sections 146–150 source-index and clause-path repair (20 December 2026)
+
+- The English source heading for Section 146 omits its number. The source-index generator now resolves the unique title "Conflicts between national and provincial legislation" while preserving the defect as a heading-number omission; the enacted/source text was not altered.
+- Reassigned 22 clauses previously attributed to Section 145 to Section 146, resetting their paths to the actual subsection/paragraph hierarchy. Section 145 now has its three actual clauses; Section 146 has 22.
+- Mapped all 22 Section 146 audit rows to the existing NationalProvincialConflictTest model and the targeted Section 146 theorem anchors. Updated the matching remediation rows; all 288 Chapter 6 audit/queue records have exact parity.
+- Full 37-target Lean build, generated source-index checks and repository guards passed: [50563793542](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50563793542). Website deployment passed: [50563794122](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50563794122).
+- All clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law, authority and independent legal review.
+
 ## Source-index correction — Section 146 heading and clause boundary (20 December 2026)
 
 - Reconciled the unnumbered English heading "Conflicts between national and provincial legislation" to Section 146 by its unique title, while preserving the heading-number omission as a source-provenance defect.
