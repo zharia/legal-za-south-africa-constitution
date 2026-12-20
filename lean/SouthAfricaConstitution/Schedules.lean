@@ -1430,7 +1430,7 @@ theorem schedule7_repeal_is_subject_to_commencement_and_schedule6
     r.relevantConstitutionalProvisionHasCommenced ∧
     (r.schedule6PreservesSpecifiedProvisionOrEffect →
       r.schedule6PreservationRemainsEffective) := by
-  exact ⟨h.1 hRepealed, h.2⟩
+  exact ⟨(h.1 hRepealed).1, (h.1 hRepealed).2, h.2⟩
 
 /-- Section 243(4): a corresponding 1993 Constitution provision identified
 in a different-commencement proclamation is repealed on that same date. -/
