@@ -1,3 +1,12 @@
+## Schedule 3 — integrated election process and delegation allocation (20 December 2026)
+
+- Added a Schedule3CoveredElection-to-forum mapping for all eight constitutional office election types.
+- Added forum-specific signatory identity/authorisation predicates and tied them to the nomination record, prescribed form and written candidate acceptance.
+- Added an integrated Schedule3ElectionProcess binding the meeting, presiding authority, applicable constitutional candidate-eligibility gate, nomination call/announcement/no-debate duties and exclusive single-candidate/contested-election branches.
+- Retained explicit contested-election majority, secret-ballot, elimination, tie-break and seven-day further-meeting semantics; iterative termination and complete candidate-by-candidate tallies remain open.
+- Added per-party quota bounds and a complete Part B aggregate allocation model requiring base and residual allocations to sum to ten delegates; evidence that the input party set is complete and global residual ranking remains open.
+- Updated all thirteen Schedule 3 audit rows to the integrated models and precise remaining limitations. All remain PARTIAL / NOT_A_CURRENT_LAW_AUDIT pending validation and legal review.
+
 ## Validation — Schedule 2 complete oath-event binding (20 December 2026)
 
 - All six Schedule 2 items now trace through Schedule2OathEvent, binding the office-specific commitment, oath/affirmation invocation, administering authority, judicial-court context and required Assembly presence.
