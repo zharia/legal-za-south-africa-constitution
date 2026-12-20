@@ -619,6 +619,8 @@ def NationalDirectorProsecutionPowers.valid
 /-- Section 180: national legislation may address judicial training,
 complaints and participation of non-judicial persons in decisions. -/
 structure OtherAdministrationOfJusticeMatters where
+  matterNotDealtWithInConstitution : Prop
+  nationalLegislationMayProvideForMatter : Prop
   mayProvideForJudicialTraining : Prop
   mayProvideForJudicialComplaintsProcedures : Prop
   mayProvideForNonJudicialParticipationInCourtDecisions : Prop
@@ -973,5 +975,30 @@ theorem section180_lists_permissive_legislative_subjects
         m.mayProvideForNonJudicialParticipationInCourtDecisions := by
   intro h
   exact h
+
+/-- Section 174(5): at least four Constitutional Court members must have
+been judges when appointed to that Court. -/
+structure ConstitutionalCourtPriorJudicialService where
+  membersWhoWereJudgesAtAppointment : Nat
+
+def ConstitutionalCourtPriorJudicialService.valid
+    (c : ConstitutionalCourtPriorJudicialService) : Prop :=
+  c.membersWhoWereJudgesAtAppointment ≥ 4
+
+theorem section174_four_constitutional_court_members_were_judges
+    (c : ConstitutionalCourtPriorJudicialService) (h : c.valid) :
+    c.membersWhoWereJudgesAtAppointment ≥ 4 := h
+
+/-- Section 180: the residual legislative authority concerns matters not
+dealt with in the Constitution; the listed subjects remain permissive. -/
+def OtherAdministrationOfJusticeMatters.permitted
+    (m : OtherAdministrationOfJusticeMatters) : Prop :=
+  m.matterNotDealtWithInConstitution →
+    m.nationalLegislationMayProvideForMatter
+
+theorem section180_residual_legislation_requires_unaddressed_matter
+    (m : OtherAdministrationOfJusticeMatters) (h : m.permitted)
+    (hUnaddressed : m.matterNotDealtWithInConstitution) :
+    m.nationalLegislationMayProvideForMatter := h hUnaddressed
 
 end SouthAfricaConstitution.Judiciary
