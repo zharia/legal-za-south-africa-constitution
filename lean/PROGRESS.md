@@ -1,3 +1,10 @@
+## Source-index correction — Section 146 heading and clause boundary (20 December 2026)
+
+- Reconciled the unnumbered English heading "Conflicts between national and provincial legislation" to Section 146 by its unique title, while preserving the heading-number omission as a source-provenance defect.
+- Reassigned the 22 operative clause spans previously attributed to Section 145 to Section 146, resetting clause paths to the correct subsection/paragraph hierarchy (146(1)–(8), including nested grounds and six Section 146(2)(c) purposes).
+- Mapped the clauses to the existing detailed NationalProvincialConflictTest model and its Section 146 theorem anchors; synchronised the Chapter 6 audit and remediation queue.
+- Updated the generated coverage records and heading validator to retain the missing-number status without fabricating source text. All records remain PARTIAL / HISTORICAL_SOURCE_ONLY; validation pending.
+
 ## Validation — Chapter 13 and Section 226 source-index correction (20 December 2026)
 
 - The Finance model corrections passed the full 37-target Lean build and repository guards.
