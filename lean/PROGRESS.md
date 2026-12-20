@@ -1,3 +1,14 @@
+## Latest increment — Chapter 9, Sections 188–194 formalisation (20 December 2026)
+
+- Extended the Auditor-General model to include the additional national-legislation powers limb in Section 188(4); added direct proofs for the mandatory audit remit, the two alternative discretionary-audit gateways, report recipients/publication and the statutory-powers limb.
+- Added the Section 189 proof anchor for the inclusive five-to-ten-year term bounds and non-renewability.
+- Extended the Electoral Commission function model to include additional national-legislation powers; added proof anchors for election management, free/fair elections, the reasonably-short statutory result deadline and Section 191's minimum composition/statutory term requirements.
+- Added Section 193 proof anchors for baseline qualifications, commission representivity as a consideration (not a quota), the Auditor-General's specialised-knowledge due-regard requirement, category-specific Assembly thresholds, proportional committee nomination and presidential appointment.
+- Added Section 194 proof anchors for specified removal grounds and committee findings, the distinct two-thirds/majority Assembly thresholds, permissive suspension after proceedings commence, and mandatory presidential removal after the resolution.
+- Updated every existing Chapter 9 audit row and matching remediation-queue row for Sections 188, 190, 193 and 194 with the new declaration anchors. No audit rows were fabricated for Sections 189 or 191 because the current source-derived audit does not contain them; Section 192 remains blocked by the known duplicated/misnumbered source heading and requires provenance correction.
+- No ontology expansion was required: existing institution, legal-standard, procedure, competence and duty concepts cover the refined structures.
+- All affected rows remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN. Full Lean and repository validation is pending; no pass is claimed.
+
 ## Latest increment — Chapter 7, Sections 154–157 proof coverage (20 December 2026)
 
 - Section 154 now has direct theorem anchors for intergovernmental capacity support and the prior-publication/representation requirements for affected draft legislation.
