@@ -102,6 +102,16 @@ def main() -> None:
             # The English source omits the number from the "Provincial Revenue
             # Funds" heading. Resolve it by its unique title while preserving
             # the source defect in the generated section mapping status.
+            if source == "en/05.md" and line.strip() == "## 95 Oath or affirmation":
+                headings.append({
+                    "number": 95,
+                    "source_number": 95,
+                    "title": "Oath or affirmation",
+                    "index": index,
+                    "number_omitted": True,
+                    "source_note": "source heading omits the period after section number; matched by title to canonical section 95",
+                })
+                continue
             if source == "en/06.md" and line.strip() == "### Conflicts between national and provincial legislation":
                 headings.append({
                     "number": 146,
@@ -182,6 +192,7 @@ def main() -> None:
             else "HEADING_LOCATED_UNASSESSED"
         )
         source_note = (
+            str(section["source_note"]) if section.get("source_note") else
             "source heading omits section number; matched by title "
             f"to canonical section {number}"
             if section.get("number_omitted") else
