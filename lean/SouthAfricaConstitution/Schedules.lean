@@ -1543,9 +1543,9 @@ def TransitionalNationalAdministration.compliant
   a.legislationOutsideParliamentsLegislativePower ∧
   (a.administeredByNationalExecutiveAtCommencement →
     a.administeredByNationalExecutive ∨ a.assignedToProvincialExecutive) ∧
-  (a.administeredByNationalExecutive ∧ ¬ a.assignedToProvincialExecutive →
-    (a.yearsSinceCommencement < 2 → a.remainsCompetentToAdminister) ∧
-    (a.yearsSinceCommencement ≥ 2 → ¬ a.remainsCompetentToAdminister))
+  (a.remainsCompetentToAdminister ↔
+    (a.administeredByNationalExecutiveAtCommencement ∧
+      ¬ a.assignedToProvincialExecutive ∧ a.yearsSinceCommencement < 2))
 
 theorem item15_national_competence_continues_before_expiry
     (a : TransitionalNationalAdministration)
@@ -1566,6 +1566,42 @@ theorem item15_national_competence_ends_at_expiry
     ¬ a.remainsCompetentToAdminister := by
   rcases h with ⟨_, _, hTemporal⟩
   exact (hTemporal ⟨hAdministered, hNotAssigned⟩).2 hExpired
+
+/-- Schedule 6 item 15: assignment to a provincial executive ends the
+former national authority's transitional competence immediately. -/
+theorem item15_assignment_ends_national_competence
+    (a : TransitionalNationalAdministration)
+    (h : a.compliant)
+    (hAssigned : a.assignedToProvincialExecutive) :
+    ¬ a.remainsCompetentToAdminister := by
+  have hNotCompetent : ¬ (a.administeredByNationalExecutiveAtCommencement ∧
+      ¬ a.assignedToProvincialExecutive ∧ a.yearsSinceCommencement < 2) := by
+    intro hConditions
+    exact hConditions.2.1 hAssigned
+  exact (h.2.2).not.mpr hNotCompetent
+
+/-- Schedule 6 item 15: the two-year lapse is an absolute endpoint, even
+where no provincial assignment has occurred. -/
+theorem item15_two_year_lapse_ends_national_competence
+    (a : TransitionalNationalAdministration)
+    (h : a.compliant)
+    (hExpired : a.yearsSinceCommencement ≥ 2) :
+    ¬ a.remainsCompetentToAdminister := by
+  apply (h.2.2).not.mpr
+  intro hConditions
+  exact (Nat.not_lt_of_ge hExpired) hConditions.2.2
+
+/-- Schedule 6 item 15: before the two-year endpoint, an unassigned
+authority that administered the legislation at commencement remains
+competent to administer it. -/
+theorem item15_unassigned_authority_retains_competence_before_expiry
+    (a : TransitionalNationalAdministration)
+    (h : a.compliant)
+    (hCommencementAuthority : a.administeredByNationalExecutiveAtCommencement)
+    (hNotAssigned : ¬ a.assignedToProvincialExecutive)
+    (hBeforeExpiry : a.yearsSinceCommencement < 2) :
+    a.remainsCompetentToAdminister :=
+  (h.2.2).mpr ⟨hCommencementAuthority, hNotAssigned, hBeforeExpiry⟩
 
 /-- Item 17: pending proceedings followed the former constitutional
 position unless the interests of justice required otherwise. -/
