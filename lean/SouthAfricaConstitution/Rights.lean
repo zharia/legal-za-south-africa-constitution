@@ -1478,6 +1478,7 @@ to direct and indirect discrimination, and to one or more grounds. The
 ground list is deliberately open-ended: the constitutional list is
 illustrative, not exhaustive. -/
 structure Section9ThreeStateClaim (Person : Type) where
+  affectedPerson : Person
   grounds : List DiscriminationGround
   atLeastOneGround : grounds ≠ []
   mode : DiscriminationMode
@@ -1493,6 +1494,7 @@ of the person domain; the State may not unfairly discriminate in any such
 claim once discrimination and unfairness are established. -/
 structure Section9ThreeStateRule (Person : Type) where
   claimAgainst : Person → Section9ThreeStateClaim Person
+  claimTargetsSubject : ∀ person, (claimAgainst person).affectedPerson = person
 
 theorem section9_3_state_may_not_unfairly_discriminate
     {Person : Type}
