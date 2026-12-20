@@ -99,6 +99,18 @@ def main() -> None:
         lines = (ROOT / source).read_text(encoding="utf-8").splitlines()
         headings: list[dict[str, object]] = []
         for index, line in enumerate(lines):
+            # The English source omits the number from the "Provincial Revenue
+            # Funds" heading. Resolve it by its unique title while preserving
+            # the source defect in the generated section mapping status.
+            if source == "en/13.md" and line.strip() == "### Provincial Revenue Funds":
+                headings.append({
+                    "number": 226,
+                    "source_number": 226,
+                    "title": "Provincial Revenue Funds",
+                    "index": index,
+                    "number_omitted": True,
+                })
+                continue
             match = re.match(r"^#{2,3}\s+(\d+)\.\s+(.+?)\s*$", line)
             if match:
                 title = re.sub(r"\s+#.*$", "", match.group(2))
@@ -155,12 +167,15 @@ def main() -> None:
             if any(re.search(r"\[Sub-s\.|\[Date of commencement|\[S\. \d+ amended|\[Item \d+ amended", line, re.I) for line in block)
             else "NO_NOTE_DETECTED"
         )
-        misnumbered = int(section["source_number"]) != number
+        misnumbered = int(section["source_number"]) != number or bool(section.get("number_omitted"))
         mapping_status = (
             "SOURCE_HEADING_MISNUMBERED" if misnumbered
             else "HEADING_LOCATED_UNASSESSED"
         )
         source_note = (
+            "source heading omits section number; matched by title "
+            f"to canonical section {number}"
+            if section.get("number_omitted") else
             f"source heading is numbered {section['source_number']}; "
             f"canonical section is {number}"
             if misnumbered else clean(str(section["title"]))
