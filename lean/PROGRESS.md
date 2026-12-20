@@ -1,3 +1,9 @@
+## Validation repair — Chapter 9 ontology mapping (20 December 2026)
+
+- Corrected ontology mapping MAP-026 after CI identified four undeclared concept identifiers. The mapping now uses only the four canonical ontology concepts already registered for the Chapter 9 module; the ontology validator was not weakened and no concepts were fabricated.
+- The corrected Chapter 9 increment passed the full 37-target Lean build, Chapter 9 clause audit, repository validation suite and website deployment: Lean run [50562580746](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50562580746); deployment [50562581345](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50562581345).
+- Chapter 9 Sections 188–194 milestone is therefore closed for this formalisation increment. Its legal-currency and independent-review gates remain open; this is not a claim that the clauses are legally complete.
+
 ## Latest increment — Chapter 10, Sections 195–197 proof coverage (20 December 2026)
 
 - Added direct Lean theorem anchors for the nine enumerated Section 195 values, all twelve represented service-standard limbs, the scope and legislative framework, and conditional regulation of policy appointments.
