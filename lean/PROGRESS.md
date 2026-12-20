@@ -1884,3 +1884,12 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Updated the nine-province register, current-law source audit and milestone record. The register continues to distinguish enactment identification from current legal status.
 - Section 28(2) is confirmed historically as operative in Free State for the 2001 events litigated in Swartbooi and as ceasing to be the applicable interim rule once the Free State Act commenced on 2 August 2002. No present-day province-by-province fallback conclusion is made because current repeal/amendment status remains open for the identified Acts and absence is unproven in the other four provinces.
 - Section 161 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Next work: retrieve the Northern Cape Act itself; obtain the current provincial consolidations and repeal/amendment histories for the five identified enactments; investigate the four remaining provincial Gazette collections.
+
+
+## Section 161 municipal-by-law false-positive screening (20 December 2026)
+
+- Screened apparent Eastern Cape and KwaZulu-Natal Gazette hits to distinguish provincial Acts from municipal subordinate legislation.
+- Eastern Cape Provincial Gazette Extraordinary No. 3328 (22 January 2015) contains Port St Johns municipal rules and procedures by-laws, including s 85 on privileges and immunities; this is a municipal by-law, not a province-wide provincial Act.
+- KwaZulu-Natal Provincial Gazette Extraordinary No. 894 (12 February 2013) contains a Greater Kokstad Municipality by-law on powers, privileges and immunities; the Gazette classifies it as a municipal notice. It is not a province-wide provincial Act.
+- Updated the register source trails and unresolved-work descriptions. Eastern Cape and KwaZulu-Natal remain NOT_IDENTIFIED_IN_REVIEW; Limpopo and Mpumalanga likewise remain unlocated. None is represented as confirmed non-enactment.
+- This screening prevents a Gazette search false positive from being mistaken for province-wide section 161 implementation. The current count remains five identified provincial enactments and four provinces not identified in the review.

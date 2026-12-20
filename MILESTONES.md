@@ -506,3 +506,11 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - Together with North West Act 3 of 2000 and Western Cape Act 7 of 2011, five provinces now have positively identified enactments. Eastern Cape, KwaZulu-Natal, Limpopo and Mpumalanga remain NOT_IDENTIFIED_IN_REVIEW, not confirmed non-enactment.
 - Revised the provincial register and source audit to supersede the earlier seven-province search result. No current province-specific section 28(2) fallback conclusion is made.
 - Section 161 remains PARTIAL / HISTORICAL_SOURCE_ONLY pending primary text and current legal-currency verification.
+
+
+## Section 161 municipal subordinate-legislation screening (20 December 2026)
+
+- Reviewed apparent Eastern Cape and KwaZulu-Natal Gazette hits for municipal councillor privilege language.
+- Classified the Port St Johns rules and procedures by-law (Eastern Cape, 2015) and Greater Kokstad powers/privileges/immunities by-law (KwaZulu-Natal, 2013) as municipal subordinate legislation, not province-wide Acts enacted under section 161.
+- Kept Eastern Cape and KwaZulu-Natal, together with Limpopo and Mpumalanga, as NOT_IDENTIFIED_IN_REVIEW rather than asserting non-enactment.
+- The inventory remains five identified provincial enactments, four not identified in the review. Section 161 remains PARTIAL / HISTORICAL_SOURCE_ONLY.

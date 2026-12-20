@@ -162,3 +162,20 @@ Sources:
 - [Municipal Structures Act, section 28](https://www.gov.za/sites/default/files/gcis_document/201409/a117-980.pdf#page=17).
 
 **Classification:** this is a significant improvement in enactment identification, not a legal-currency closure. Section 161 remains PARTIAL / HISTORICAL_SOURCE_ONLY pending primary-text, commencement, amendment/repeal and compatibility review.
+
+
+## Screening municipal by-laws from province-wide section 161 enactments (20 December 2026)
+
+A further Gazette check screened apparent privileges-and-immunities hits in Eastern Cape and KwaZulu-Natal. Neither hit establishes a province-wide provincial Act under section 161:
+
+- **Eastern Cape:** Provincial Gazette Extraordinary No. 3328 (22 January 2015) publishes amended rules and procedures by-laws of the Municipality of Port St Johns under a Local Authority Notice. The by-law's s 85 concerns privileges and immunities, and its text preserves protections under Municipal Structures Act s 28. This is municipal subordinate legislation, not an Eastern Cape provincial Act. It cannot be used to mark the province as having enacted section 161 legislation.
+- **KwaZulu-Natal:** Provincial Gazette Extraordinary No. 894 (12 February 2013) publishes a Greater Kokstad Municipality by-law on powers, privileges and immunities of the Municipal Council. The Gazette contents classify it as a municipal notice; it is not a province-wide provincial Act. The appearance of this document in the provincial Gazette archive is therefore a false positive for the present inventory question.
+- A 2020 KwaZulu-Natal Gazette result also contains councillor privilege language, but it concerns a municipal meeting procedure context and does not on its own establish provincial legislation.
+
+These examples illustrate why a Gazette keyword match is not enough: the issuer and legal form must be classified. The Eastern Cape and KwaZulu-Natal rows remain NOT_IDENTIFIED_IN_REVIEW. Limpopo and Mpumalanga also remain NOT_IDENTIFIED_IN_REVIEW; no province-wide Act was positively located in this pass. This is not a finding of non-enactment in any of the four provinces.
+
+Sources:
+- [Eastern Cape Provincial Gazette Extraordinary No. 3328 — Port St Johns municipal rules by-law](https://www.saflii.org/za/gaz/ZAECPrGaz/2015/6.pdf).
+- [KwaZulu-Natal Provincial Gazette Extraordinary No. 894 — Greater Kokstad municipal notices and by-law](https://archive.opengazettes.org.za/archive/ZA-NL/2013/provincial-gazette-ZA-NL-vol-7-no-894-dated-2013-02-12.pdf).
+
+**Register consequence:** five provincial enactments identified; four remain unlocated in the present review. No section 28(2) fallback conclusion is made for the four unlocated provinces because the search is not exhaustive.
