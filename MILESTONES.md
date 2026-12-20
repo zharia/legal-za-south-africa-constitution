@@ -321,3 +321,11 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - The full workflow then failed at the final remediation-queue consistency check: the Section 151(1) queue row still listed only `MunicipalityStatus`, while the Chapter 7 clause audit had been refined to include `section151_requires_municipal_establishment_for_whole_republic`.
 - Synchronized the queue row to the exact audit declaration trace. This is a register-consistency repair; it does not alter the constitutional model or promote the clause beyond PARTIAL / HISTORICAL_SOURCE_ONLY.
 - The failed validation run is [50570396742](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50570396742). A fresh full Lean workflow is required to confirm the repaired queue and the complete 1,555-row remediation parity.
+
+
+## Chapter 7 clause-remediation gap-trace repair (20 December 2026)
+
+- The next full Lean workflow confirmed that the earlier declaration-trace correction was incomplete: the remediation queue also retains an exact copy of each clause audit's `unresolved_gap` field.
+- Updated the Section 151(1) queue entry to match the Chapter 7 audit's current unresolved-gap wording exactly. The queue checker compares declaration, gap and legal-currency traces byte-for-byte; this repair addresses the identified gap-trace drift only.
+- Lean compilation and all preceding source, chapter, ontology, schedule and coverage checks completed before the queue checker failed. The failed run is [50570615281](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50570615281). Deployment succeeded on the same revision.
+- A fresh full validation is the acceptance gate. Section 151(1) remains PARTIAL / HISTORICAL_SOURCE_ONLY; no legal-completion claim is made.
