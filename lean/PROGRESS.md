@@ -1980,3 +1980,11 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - CI diagnosis: the preceding full Lean build succeeded, but the repository guard stopped at the Chapter 2 audit's section 9(3) row because its unresolved-gap wording did not satisfy the validator's clause-specific-gap check. The section 9 rows now consistently disclose both section-level links and clause-specific residual gaps.
 
 - Follow-up CI diagnosis: the Lean build and all chapter audits passed, but the exact-parity queue guard detected stale unresolved-gap text on the section 9(1) record. Synced declaration, gap and legal-currency fields for all five section 9 queue rows directly from their audit counterparts.
+
+
+## Section 9(4) prohibition applying to persons generally (20 December 2026)
+
+- Added `Section9FourPersonClaim` with distinct discriminator and target, a non-empty ground set, direct/indirect mode, and separate occurrence and unfairness predicates.
+- Added `Section9FourPersonRule`, indexed over every discriminator/target pair, with a party-consistency invariant so claims cannot be silently reassigned to different parties. Added a theorem deriving the prohibition for any such pair where discrimination occurred and is unfair.
+- Preserved the separate mandatory national-legislation duty and its existing express implementation-duty inventory proof; the new person-to-person model does not collapse that positive legislative duty into the conduct prohibition.
+- Updated the Chapter 2 clause audit, section review log, remediation queue, formalisation status and progress record. All section 9 clauses remain PARTIAL/HISTORICAL_SOURCE_ONLY. The meaning and scope of person (including juristic persons), real-world discrimination/unfairness, evidential burdens, statutory adequacy and operation, analogous grounds, section 36 interaction, binding authority, current-law concordance and factual application remain open.
