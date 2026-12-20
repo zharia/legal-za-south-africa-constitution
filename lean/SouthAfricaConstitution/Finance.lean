@@ -349,8 +349,8 @@ def NationalRevenueFundControl.valid
     (f : NationalRevenueFundControl) : Prop :=
   f.allNationalGovernmentMoneyPaidIntoFund ∧
   (f.moneyExcludedByActOfParliament → f.exclusionIsReasonable) ∧
-  f.withdrawalsByParliamentaryAppropriation ∧
-  f.withdrawalsByConstitutionalOrStatutoryDirectCharge ∧
+  (f.withdrawalsByParliamentaryAppropriation ∨
+    f.withdrawalsByConstitutionalOrStatutoryDirectCharge) ∧
   f.provincialEquitableShareIsDirectCharge
 
 structure ProvincialRevenueFundControl where
@@ -366,8 +366,8 @@ def ProvincialRevenueFundControl.valid
     (f : ProvincialRevenueFundControl) : Prop :=
   f.allProvincialGovernmentMoneyPaidIntoFund ∧
   (f.moneyExcludedByActOfParliament → f.exclusionIsReasonable) ∧
-  f.withdrawalsByProvincialAppropriation ∧
-  f.withdrawalsByConstitutionalOrProvincialActDirectCharge ∧
+  (f.withdrawalsByProvincialAppropriation ∨
+    f.withdrawalsByConstitutionalOrProvincialActDirectCharge) ∧
   f.localGovernmentAllocationIsDirectCharge ∧
   f.nationalLawFrameworkForDirectChargesAndMunicipalPayments
 
@@ -549,6 +549,7 @@ equitable statutory division based on five constitutional criteria; revenue
 sharing is permitted and the framework follows consultation. -/
 structure MunicipalFiscalPowerDivision where
   twoMunicipalitiesHaveSameFiscalPowerInSameArea : Prop
+  nationalLegislationEnacted : Prop
   divisionProvidedByNationalLegislation : Prop
   soundTaxationPrinciplesConsidered : Prop
   powersAndFunctionsOfEachMunicipalityConsidered : Prop
@@ -568,9 +569,9 @@ def MunicipalFiscalPowerDivision.valid
     d.fiscalCapacityOfEachMunicipalityConsidered ∧
     d.effectivenessAndEfficiencyOfRevenueRaisingConsidered ∧
     d.equityConsidered) ∧
-  d.municipalitiesMayShareRevenue ∧
-  d.organisedLocalGovernmentConsulted ∧
-  d.FFCConsultedAndRecommendationsConsidered
+  (d.nationalLegislationEnacted →
+    d.organisedLocalGovernmentConsulted ∧
+    d.FFCConsultedAndRecommendationsConsidered)
 
 /-- Sections 230 and 230A: provincial and municipal current-expenditure
 borrowing is confined to fiscal-year bridging; municipalities may bind
@@ -606,5 +607,54 @@ def MunicipalLoanFramework.valid
   l.mayBindFutureCouncilToSecureLoansOrInvestments ∧
   l.nationalLegislationRegulatesLoans ∧
   l.FFCRecommendationsConsideredBeforeEnablingLegislation
+
+
+/-! ## Clause-level proof anchors: Sections 213, 226 and 229 -/
+
+/-- Section 213(2): National Revenue Fund withdrawals use either the
+appropriation route or an authorised direct-charge route, not both
+cumulatively for each withdrawal. -/
+theorem section213_national_revenue_withdrawal_alternatives
+    (f : NationalRevenueFundControl) (h : f.valid) :
+    f.withdrawalsByParliamentaryAppropriation ∨
+    f.withdrawalsByConstitutionalOrStatutoryDirectCharge := h.2.2.1
+
+/-- Section 226(2): Provincial Revenue Fund withdrawals likewise use
+appropriation or a constitutionally/statutorily authorised direct charge. -/
+theorem section226_provincial_revenue_withdrawal_alternatives
+    (f : ProvincialRevenueFundControl) (h : f.valid) :
+    f.withdrawalsByProvincialAppropriation ∨
+    f.withdrawalsByConstitutionalOrProvincialActDirectCharge := h.2.2.1
+
+/-- Section 229(3): where two municipalities have the same fiscal powers
+and functions in the same area, national legislation must divide them after
+considering each of the five specified criteria. -/
+theorem section229_overlapping_municipal_power_division
+    (d : MunicipalFiscalPowerDivision) (h : d.valid)
+    (hOverlap : d.twoMunicipalitiesHaveSameFiscalPowerInSameArea) :
+    d.divisionProvidedByNationalLegislation ∧
+    d.soundTaxationPrinciplesConsidered ∧
+    d.powersAndFunctionsOfEachMunicipalityConsidered ∧
+    d.fiscalCapacityOfEachMunicipalityConsidered ∧
+    d.effectivenessAndEfficiencyOfRevenueRaisingConsidered ∧
+    d.equityConsidered := h.1 hOverlap
+
+/-- Section 229(5): consultation with organised local government and the
+Financial and Fiscal Commission, including consideration of Commission
+recommendations, is a condition on enactment of national legislation under
+the section; it is not a free-standing condition when no such legislation
+is enacted. -/
+theorem section229_national_legislation_consultation
+    (d : MunicipalFiscalPowerDivision) (h : d.valid)
+    (hEnacted : d.nationalLegislationEnacted) :
+    d.organisedLocalGovernmentConsulted ∧
+    d.FFCConsultedAndRecommendationsConsidered := h.2 hEnacted
+
+/-- Section 217(1): procurement systems observe all five constitutional
+principles cumulatively. -/
+theorem section217_five_procurement_principles
+    (p : PublicProcurementSystem) (h : p.compliant) :
+    p.fair ∧ p.equitable ∧ p.transparent ∧ p.competitive ∧ p.costEffective := h
+
 
 end SouthAfricaConstitution.Finance
