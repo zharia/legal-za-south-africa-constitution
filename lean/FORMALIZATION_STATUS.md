@@ -13,6 +13,7 @@
 
 - [x] Integrate *Law Society of South Africa v President* [2018] ZACC 51 (majority): section 231(1) signature power cannot be used to undermine a pre-existing access-to-justice right secured by the Constitution and binding treaty while those protections remain in force. Keep section 231(2) approval distinct and preserve the separate concurrence.
 
+- [x] Formalise section 9(1)'s universal personal scope with three separately typed guarantees: equality before the law, equal protection and equal benefit. Add universal quantification and projection theorems without purporting to resolve the substantive equality doctrine or factual application.
 - [x] Connect section 9(5)'s listed-ground rebuttable unfairness presumption to the section 9(3)/(4) discrimination-claim model, preserving the actor/source distinction and preventing automatic extension of the presumption to unlisted grounds.
 
 - [x] Formalise section 7(3)'s separate limitation-source routes: section 36 and limitations contained elsewhere in Chapter 2 (sections 7–39 other than section 36). The model validates the source route without asserting right-specific engagement or justification.
