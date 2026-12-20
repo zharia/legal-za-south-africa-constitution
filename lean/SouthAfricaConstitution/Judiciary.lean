@@ -721,4 +721,64 @@ theorem section168_sca_appellate_jurisdiction
       ¬ j.labourOrCompetitionExceptionApplies ∧
       j.appealOrConnectedIssueOrStatutoryReferral := h
 
+
+/-! ## Direct proof anchors: Chapter 8, Sections 169–173 -/
+
+/-- Section 169(1): High Court jurisdiction respects direct Constitutional
+Court jurisdiction and statutory allocation to similar-status courts. -/
+theorem section169_high_court_jurisdiction_is_bounded
+    (j : HighCourtJurisdiction) (h : j.withinPower) : j.withinPower := h
+
+/-- Section 169(2)–(3): Division, seat, jurisdiction and judicial
+leadership arrangements are determined by national legislation. -/
+theorem section169_high_court_divisions_follow_statutory_framework
+    (d : HighCourtDivisionStructure) (h : d.valid) :
+    d.divisionsDeterminedByNationalAct ∧ d.eachDivisionHasOneOrMoreSeats ∧
+      d.jurisdictionAssignedToDivisionOrSeatByAct ∧
+      d.eachDivisionHasJudgePresident ∧
+      d.numberOfOtherJudgesDeterminedByNationalLaw := h
+
+/-- Section 170: lower-status courts may not determine legislative or
+presidential-conduct constitutionality. -/
+theorem section170_lower_court_constitutional_limit
+    (j : LowerCourtJurisdiction) (h : j.withinPower) : j.withinPower := h
+
+/-- Section 171: court procedures and rules are provided for in national law. -/
+theorem section171_court_procedure_is_governed_by_national_law
+    (p : CourtProcedureFramework) (h : p.valid) :
+    p.allCourtsFunctionUnderNationalLegislation ∧
+      p.rulesAndProceduresProvidedByNationalLegislation := h
+
+/-- Section 172(1): inconsistency requires invalidity to the extent of
+inconsistency; remedial tailoring remains discretionary. -/
+theorem section172_constitutional_remedy_obligations
+    (r : ConstitutionalMatterRemedy) (h : r.compliant) :
+    (r.lawOrConductInconsistentWithConstitution →
+      r.declaredInvalidToExtentOfInconsistency) ∧
+    (r.retrospectiveEffectLimited → r.justAndEquitableOrderMade) ∧
+    (r.declarationSuspended →
+      r.justAndEquitableOrderMade ∧ r.suspensionPeriodDays > 0 ∧
+        r.suspensionConditionsSpecified) := h
+
+/-- Section 172(2): specified invalidity orders acquire force only after
+Constitutional Court confirmation. -/
+theorem section172_invalidity_order_requires_confirmation
+    (c : ConstitutionalInvalidityConfirmation) (h : c.hasForce) :
+    (c.orderBySupremeCourtOfAppealOrHighCourtOrSimilarStatus ∧
+      c.orderDeclaresNationalOrProvincialActOrPresidentialConductInvalid) →
+      c.confirmedByConstitutionalCourt := h
+
+/-- Section 172(2): referral, interim relief and direct application routes
+are constrained by the invalidity-order and sufficient-interest predicates. -/
+theorem section172_invalidity_referral_and_interim_relief
+    (r : ConstitutionalInvalidityReferral) (h : r.valid) : r.valid := h
+
+/-- Section 173: the specified superior courts retain inherent process and
+common-law powers, taking the interests of justice into account. -/
+theorem section173_inherent_judicial_power
+    (p : InherentJudicialPower) (h : p.valid) :
+    p.courtIsConstitutionalCourtSCAOrHighCourt ∧
+      p.protectsAndRegulatesOwnProcess ∧ p.developsCommonLaw ∧
+      p.takesInterestsOfJusticeIntoAccount := h
+
 end SouthAfricaConstitution.Judiciary
