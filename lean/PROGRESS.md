@@ -1593,3 +1593,10 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Item 14: reviewed the existing assignment predicate and its three theorem anchors against all six subitems. The model covers the commencement-time and functional-area gateway, proclamation/designated authority, 10-day tabling in both Houses, necessity-limited adaptations and transfers, reference conversion, prior section 235(8) assignments, both-House disapproval and savings. Promoted its audit from PARTIAL to MODELLED.
 - Promoted item 7 to MODELLED and synchronized the Schedule 6 inventory and validator. All 28 Schedule 6 numbered items now have MODELLED item-level audits; Annexures A–D remain PARTIAL historical models. This does not make Schedule 6 or its annexures a current-law audit.
 - Documentary reconciliation remains for historical party representation and appointments, actual assignment proclamations, tabling, resolutions, and pre-lapse legal effects.
+
+
+## Schedule 6 item 7 audit-reference repair (20 December 2026)
+
+- The first full validation after closing all 28 numbered-item audits found a stale theorem identifier in the item 7 audit register. The Lean declaration itself exists and the Lean build completed; the register incorrectly inserted `delegation` into the theorem name for the 54-permanent-delegate arithmetic proof.
+- Corrected the audit mapping to the exact declaration name in `Schedules.lean`. No model, theorem, source classification or legal-status claim was changed.
+- The failed validator run is [50569689881](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50569689881). The correction is committed as a single master change; the next full Lean workflow is the acceptance gate. Deployment of the preceding commit succeeded.
