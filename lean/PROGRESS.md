@@ -1807,3 +1807,10 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - The assessment preserves the provision's permissive character: provincial legislation may provide privileges and immunities, but must remain within the national legislative framework. It does not imply a duty to legislate.
 - Recorded the remaining legal work: identify and reconcile the operative national framework and provincial enactments, including commencement and scope. The clause remains PARTIAL / HISTORICAL_SOURCE_ONLY.
 - Queue/audit parity and full CI validation are pending.
+
+
+## Section 160 remediation-queue trace correction (20 December 2026)
+
+- The next full CI run confirmed that the Chapter 7 audit now referenced the canonical Section 160(1)(c) and (d) theorems, but the mirrored remediation-queue rows still carried the removed aggregate theorem name.
+- Updated both queue declaration references to match the audit and the Lean source. This restores exact audit/queue declaration trace parity for those clauses.
+- The missing Section 161 audit and queue coverage was added in the preceding commit. Both changes now await validation together.
