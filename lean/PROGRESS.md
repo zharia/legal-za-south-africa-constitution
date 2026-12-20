@@ -1,3 +1,9 @@
+## Schedule 6 item 15 — exact transitional competence boundary (20 December 2026)
+
+- Tightened the competence predicate to an exact equivalence: the commencement-time national administering authority remains competent if and only if the legislation has not been assigned to a provincial executive and fewer than two years have elapsed.
+- Added direct proofs for pre-expiry continuation, immediate termination upon provincial assignment and the absolute two-year lapse.
+- Upgraded item 15 from PARTIAL to MODELLED. Whether a particular instrument fell outside Parliament's legislative power, the responsible authority at commencement and the occurrence of assignment remain historical evidence questions.
+
 ## Validation — Schedule 6 item 14 assignment refinement (20 December 2026)
 
 - The refined item 14 model compiles and the Schedule 6 audit validator passes. The source's 10-day tabling deadline and both-Houses disapproval condition were retained after checking the exact source text; the model now also captures the necessity limits and exact pre-lapse savings.
