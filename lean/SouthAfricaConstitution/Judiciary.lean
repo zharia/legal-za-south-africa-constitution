@@ -623,4 +623,102 @@ structure OtherAdministrationOfJusticeMatters where
   mayProvideForJudicialComplaintsProcedures : Prop
   mayProvideForNonJudicialParticipationInCourtDecisions : Prop
 
+
+/-! ## Direct proof anchors: Chapter 8, Sections 165–168 -/
+
+/-- Section 165(1): judicial authority is vested in the courts. -/
+theorem section165_judicial_authority_vested_in_courts
+    (j : JudicialAuthority) (h : j.compliant) : j.vestedInCourts := h.1
+
+/-- Section 165(2): judicial independence and impartial application. -/
+theorem section165_judicial_independence_and_impartiality
+    (j : JudicialAuthority) (h : j.compliant) :
+    j.courtsIndependent ∧ j.subjectOnlyToConstitutionAndLaw ∧
+      j.appliesLawImpartiallyWithoutFearFavourOrPrejudice :=
+  ⟨h.2.1, h.2.2.1, h.2.2.2.1⟩
+
+/-- Section 165(3): non-interference with court functioning. -/
+theorem section165_prohibits_interference_with_courts
+    (j : JudicialAuthority) (h : j.compliant) :
+    j.noInterferenceWithCourtFunctioning := h.2.2.2.2.1
+
+/-- Section 165(4): state assistance and protection of courts. -/
+theorem section165_state_must_assist_and_protect_courts
+    (j : JudicialAuthority) (h : j.compliant) :
+    j.stateAssistsAndProtectsJudicialIndependence := h.2.2.2.2.2.1
+
+/-- Section 165(5): binding force of court orders. -/
+theorem section165_court_orders_are_binding
+    (j : JudicialAuthority) (h : j.compliant) :
+    j.courtOrdersBindPersonsAndOrgansToWhichTheyApply := h.2.2.2.2.2.2.1
+
+/-- Section 165(6): Chief Justice heads judiciary and monitors norms. -/
+theorem section165_chief_justice_heads_judiciary
+    (j : JudicialAuthority) (h : j.compliant) :
+    j.chiefJusticeHeadsJudiciaryAndMonitorsNorms := h.2.2.2.2.2.2.2
+
+/-- Section 166: all five court classes are explicitly enumerated. -/
+theorem section166_five_constitutional_court_classes_are_enumerated :
+    constitutionallyRecognisedCourtTypes =
+      [ .constitutionalCourt, .supremeCourtOfAppeal,
+        .highCourtOfSouthAfrica, .magistratesCourt,
+        .otherStatutoryOrRecognisedCourt ] := by
+  rfl
+
+/-- Section 167(1)–(2): composition and minimum hearing panel. -/
+theorem section167_composition_and_minimum_panel
+    (c : ConstitutionalCourtComposition) (h : c.valid) :
+    c.chiefJusticeCount = 1 ∧ c.deputyChiefJusticeCount = 1 ∧
+      c.otherJudgesCount = 9 ∧ c.judgesHearingMatter ≥ 8 := by
+  rcases h with ⟨h1, h2, h3, h4, h5, h6⟩
+  exact ⟨h1, h2, h3, h4⟩
+
+/-- Section 167(3): ordinary Constitutional Court jurisdiction. -/
+theorem section167_constitutional_court_jurisdiction
+    (j : ConstitutionalCourtJurisdiction) (h : j.withinPower) :
+    j.highestCourt ∧ j.finalDecisionOnOwnJurisdiction ∧
+      (j.constitutionalMatter ∨
+        (j.nonConstitutionalMatter ∧ j.leaveToAppealGranted ∧
+          j.arguablePointOfLawOfGeneralPublicImportance)) := h
+
+/-- Section 167(4): enumerated exclusive jurisdiction categories. -/
+theorem section167_exclusive_jurisdiction_categories
+    (j : ConstitutionalCourtExclusiveJurisdiction) (h : j.valid) :
+    j.decidesNationalOrProvincialOrganStatusPowersOrFunctionsDisputes ∧
+      j.decidesBillsOnlyUnderSections79Or121 ∧
+      j.decidesApplicationsUnderSections80Or122 ∧
+      j.decidesConstitutionalAmendmentValidity ∧
+      j.decidesParliamentOrPresidentConstitutionalFailure ∧
+      j.certifiesProvincialConstitutionsUnderSection144 ∧
+      j.finalDecisionOnActsAndPresidentialConduct := by
+  rcases h with ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩
+  exact ⟨h1, h2, h3, h4, h5, h6, h7⟩
+
+/-- Section 167(6): direct access/appeal is conditional on leave. -/
+theorem section167_direct_access_requires_leave
+    (j : ConstitutionalCourtExclusiveJurisdiction) (h : j.valid)
+    (hDirect : j.directAccessOrAppealInInterestsOfJustice) :
+    j.leaveGrantedForDirectAccessOrAppeal := h.2.2.2.2.2.2.2.2 hDirect
+
+/-- Section 167(7): constitutional matter includes interpretation,
+protection or enforcement of the Constitution. -/
+theorem section167_constitutional_matter_scope
+    (j : ConstitutionalCourtExclusiveJurisdiction) (h : j.valid) :
+    j.constitutionalMatterInvolvesInterpretationProtectionOrEnforcement :=
+  h.2.2.2.2.2.2.2.2.2
+
+/-- Section 168(1)–(2): SCA composition and bench size are statutory. -/
+theorem section168_sca_composition_is_statutorily_determined
+    (c : SupremeCourtOfAppealComposition) (h : c.valid) :
+    c.presidentAndDeputyPresidentAppointed ∧
+      c.numberOfAppealJudgesDeterminedByNationalAct ∧
+      c.numberOfJudgesForEachMatterDeterminedByNationalAct := h
+
+/-- Section 168(3): bounded appellate jurisdiction of the SCA. -/
+theorem section168_sca_appellate_jurisdiction
+    (j : SupremeCourtOfAppealJurisdiction) (h : j.withinPower) :
+    j.matterArisesFromHighCourtOrSimilarStatusCourt ∧
+      ¬ j.labourOrCompetitionExceptionApplies ∧
+      j.appealOrConnectedIssueOrStatutoryReferral := h
+
 end SouthAfricaConstitution.Judiciary
