@@ -1,3 +1,10 @@
+## Schedule 6 items 3 and 17–19 — contextual interpretation and transitional rules (20 December 2026)
+
+- Completed the item 3 reference-translation model: it now distinguishes legislation existing at commencement from remaining old-order legislation, preserves the territorial-area exclusion, item 9 and item 12 qualifications, and the national/provincial administration-dependent mappings.
+- Added direct proof anchors for item 17's pending-proceedings/justice exception, item 18's prosecuting-authority transition and item 19's oath non-repetition rule.
+- Upgraded items 3, 17, 18 and 19 to MODELLED at the source-bounded clause level. Application to particular instruments, proceedings, office-holders and historical oath evidence remains external.
+- Schedule 6 now has twelve MODELLED and sixteen PARTIAL items; all four annexures remain targeted PARTIAL models.
+
 ## Schedule 6 item 2 — existing-law continuity and application scope (20 December 2026)
 
 - Refined ExistingLawContinuity so old-order legislation may have wider territorial or other application only where subsequently amended to do so; the previous model incorrectly treated non-expansion as unconditional.
