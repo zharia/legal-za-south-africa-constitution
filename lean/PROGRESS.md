@@ -1626,3 +1626,12 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Updated the Section 151(1) queue entry to match the Chapter 7 audit's current unresolved-gap wording exactly. The queue checker compares declaration, gap and legal-currency traces byte-for-byte; this repair addresses the identified gap-trace drift only.
 - Lean compilation and all preceding source, chapter, ontology, schedule and coverage checks completed before the queue checker failed. The failed run is [50570615281](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50570615281). Deployment succeeded on the same revision.
 - A fresh full validation is the acceptance gate. Section 151(1) remains PARTIAL / HISTORICAL_SOURCE_ONLY; no legal-completion claim is made.
+
+
+## Chapter 7 Section 151(2) remediation-trace correction (20 December 2026)
+
+- Inspection of the three consecutive full Lean failures showed that the earlier repairs had targeted Section 151(1), while the validator's actual failing key was Section 151(2) (source line 10).
+- The Section 151(2) chapter audit had already been refined to identify `section151_vests_municipal_authority_in_council`; the remediation queue still named only `MunicipalityStatus` and retained generic gap text.
+- Synchronized the queue declaration, unresolved-gap and legal-currency fields to the canonical Chapter 7 audit row. This is a traceability repair only; Section 151(2) remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Failed validation runs: [50570789909](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50570789909), [50570795258](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50570795258), [50570798304](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50570798304). Each reached the final queue checker after Lean compilation and preceding validators.
+- A new full validation is required; no green status is claimed.
