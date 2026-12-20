@@ -1,3 +1,8 @@
+## Validation — Schedule 6 item 14 assignment refinement (20 December 2026)
+
+- The refined item 14 model compiles and the Schedule 6 audit validator passes. The source's 10-day tabling deadline and both-Houses disapproval condition were retained after checking the exact source text; the model now also captures the necessity limits and exact pre-lapse savings.
+- Full 37-target Lean build and Schedule 6 audit validation passed: [50566085468](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50566085468); website deployment passed: [50566085935](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50566085935).
+
 ## Schedule 6 item 14 — assignment necessity and disapproval savings (20 December 2026)
 
 - Refined the assignment model to express the necessity limits on amendment/adaptation, partial repeal/re-enactment and ancillary transfer regulation.
