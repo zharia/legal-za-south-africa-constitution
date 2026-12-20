@@ -698,14 +698,14 @@ theorem section167_exclusive_jurisdiction_categories
 theorem section167_direct_access_requires_leave
     (j : ConstitutionalCourtExclusiveJurisdiction) (h : j.valid)
     (hDirect : j.directAccessOrAppealInInterestsOfJustice) :
-    j.leaveGrantedForDirectAccessOrAppeal := h.2.2.2.2.2.2.2.2 hDirect
+    j.leaveGrantedForDirectAccessOrAppeal := h.2.2.2.2.2.2.2.1 hDirect
 
 /-- Section 167(7): constitutional matter includes interpretation,
 protection or enforcement of the Constitution. -/
 theorem section167_constitutional_matter_scope
     (j : ConstitutionalCourtExclusiveJurisdiction) (h : j.valid) :
     j.constitutionalMatterInvolvesInterpretationProtectionOrEnforcement :=
-  h.2.2.2.2.2.2.2.2.2
+  h.2.2.2.2.2.2.2.2.1
 
 /-- Section 168(1)–(2): SCA composition and bench size are statutory. -/
 theorem section168_sca_composition_is_statutorily_determined
