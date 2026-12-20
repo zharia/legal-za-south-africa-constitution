@@ -1751,3 +1751,11 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - The Lean build itself completed successfully (37/37 targets), and all source, chapter, ontology, amendment, schedule and coverage checks passed for commit `63e8f7b`.
 - The workflow failed at the final remediation-queue validator because the Chapter 1, section 3(2) queue row (`en/01.md:33`) had been overwritten with Section 156(2) wording. This is an unrelated trace-corruption defect, not a Lean compilation or Section 156 proof failure.
 - Restored that queue row's operative-rule and unresolved-gap fields verbatim from the canonical Chapter 1 clause audit. Preserved its declaration, historical-source status, remediation plan, completion gate and OPEN work status. The Section 156 clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY; a fresh full workflow is required.
+
+
+## Remediation trace integrity repair after Section 156 refinement (20 December 2026)
+
+- The Section 156(2)/(5) Lean changes compiled successfully (37/37 targets), but run [50576316040](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50576316040) exposed remediation-trace corruption at Chapter 1, section 3(2). Further reconciliation showed the same Section 156 wording had propagated into unrelated queue records and twelve unrelated Chapter 7 audit rows.
+- Reconstructed the four mirrored queue fields (declarations, operative-rule assessment, unresolved gap and legal-currency status) against the corresponding chapter audit for all 1,555 PARTIAL records. Corrected 585 field mismatches; all 1,555 records matched a canonical source row, with no unmatched keys.
+- Restored the twelve unrelated Chapter 7 audit rows from the preceding verified audit snapshot. Retained the two intended Section 156(2)/(5) audit refinements from the current model and kept both clauses PARTIAL / HISTORICAL_SOURCE_ONLY.
+- No legal classifications, remediation plans, completion gates or work statuses were upgraded. The next full CI run is the acceptance gate for this repair.

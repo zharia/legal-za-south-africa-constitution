@@ -379,3 +379,11 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 
 
 - [x] **Remediation queue trace integrity — Chapter 1, section 3(2):** restored the operative-rule and unresolved-gap fields accidentally overwritten during the Section 156 update, using the canonical Chapter 1 clause audit. The Section 156 Lean build completed 37/37 and preceding validators passed, but run [50576316040](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50576316040) failed at queue validation on this unrelated row. Fresh full validation remains required; no legal status changed.
+
+
+## Section 156 semantic refinement — trace-integrity follow-up (20 December 2026)
+
+- Section 156(2) by-law authority and section 156(5) incidental-power entitlement remain modelled as permissive/conditional rights, not compulsory exercises.
+- The first post-change CI run built all 37 Lean targets but failed the remediation-queue validator. Investigation found that Section 156 wording had been copied into unrelated queue assessments/gaps and twelve unrelated Chapter 7 audit rows.
+- Rebuilt the queue's four mirrored fields from chapter audits across all 1,555 PARTIAL records, correcting 585 field mismatches with zero unmatched records. Restored the twelve unrelated Chapter 7 audit rows from the prior verified audit snapshot; retained the intended current Section 156(2)/(5) audit entries.
+- All affected clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY. No current-law or factual compliance conclusion is made. Full CI revalidation is pending.
