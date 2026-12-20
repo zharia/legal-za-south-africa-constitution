@@ -418,3 +418,11 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - Corrected the duplicate theorem declarations and obsolete committee-permission field reference detected by CI for `912a445`.
 - Kept the original Section 160(1) model and its four direct proof anchors as the single canonical implementation.
 - Full repository validation is pending on the correction commit.
+
+
+## Section 160 audit-to-model reconciliation (20 December 2026)
+
+- The corrected Lean source compiled successfully in CI, but the Chapter 7 audit gate then found two stale proof-anchor references in the Section 160(1)(c) and (d) audit rows.
+- Reconciled those rows to the canonical conditional proof anchors: committee election requires national authorisation; personnel employment is limited by necessity for effective performance.
+- The remediation queue already referenced these canonical declarations and required no change. This was a traceability defect, not a further change to the legal model.
+- The failed run therefore confirms Lean compilation but not a complete repository validation. A fresh full CI run is required after this audit correction.

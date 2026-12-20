@@ -1790,3 +1790,11 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - The first validation of commit `912a445` exposed a source-integration defect: the new Section 160(1) proof anchors duplicated declarations already present beside the governance structure, and a second aggregate theorem referred to a field name removed by the revised structure.
 - Removed the redundant late declarations. Retained the canonical proof anchors adjacent to the structure, including the mandatory Council decision and chairperson duties and the conditional committee/personnel constraints.
 - This is a Lean declaration/field-reference correction; it does not alter the intended legal model. The corrected commit requires a fresh full CI run.
+
+
+## Section 160 audit-to-model reconciliation (20 December 2026)
+
+- The corrected Lean source compiled successfully in CI, but the Chapter 7 audit gate then found two stale proof-anchor references in the Section 160(1)(c) and (d) audit rows.
+- Reconciled those rows to the canonical conditional proof anchors: committee election requires national authorisation; personnel employment is limited by necessity for effective performance.
+- The remediation queue already referenced these canonical declarations and required no change. This was a traceability defect, not a further change to the legal model.
+- The failed run therefore confirms Lean compilation but not a complete repository validation. A fresh full CI run is required after this audit correction.
