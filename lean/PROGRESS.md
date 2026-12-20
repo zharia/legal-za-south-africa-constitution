@@ -1,3 +1,9 @@
+## Schedule 6 item 7 — initial NCOP delegation table verification (20 December 2026)
+
+- Expanded the item 7 audit mapping to include the explicit nine-province numeric table, its validity predicate and all existing kernel-checked theorems.
+- Verified table cardinality, unique province coverage, no duplicate party rows, six permanent plus four special delegates per province, 54 permanent delegates, 36 special delegates and 90 total.
+- Narrowed the unresolved gap to actual historical party-seat basis, nomination/appointment evidence, first-term operation and temporal endpoint application. The item remains PARTIAL / NOT_A_CURRENT_LAW_AUDIT.
+
 ## Validation — Schedule 3 integrated election and delegation models (20 December 2026)
 
 - The integrated Schedule3ElectionProcess and NCOPProvincialDelegationAllocation compile in the full 37-target build.
