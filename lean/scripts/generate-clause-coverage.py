@@ -102,6 +102,15 @@ def main() -> None:
             # The English source omits the number from the "Provincial Revenue
             # Funds" heading. Resolve it by its unique title while preserving
             # the source defect in the generated section mapping status.
+            if source == "en/06.md" and line.strip() == "### Conflicts between national and provincial legislation":
+                headings.append({
+                    "number": 146,
+                    "source_number": 146,
+                    "title": "Conflicts between national and provincial legislation",
+                    "index": index,
+                    "number_omitted": True,
+                })
+                continue
             if source == "en/13.md" and line.strip() == "### Provincial Revenue Funds":
                 headings.append({
                     "number": 226,
