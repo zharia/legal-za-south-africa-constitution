@@ -1,3 +1,10 @@
+## Source-index correction — Section 226 heading (20 December 2026)
+
+- Reconciled the unnumbered English Markdown heading "Provincial Revenue Funds" to constitutional Section 226 by its unique title, without altering the source text. The generated index now preserves the defect as a heading-number omission while assigning the correct section boundary.
+- Reassigned the eight Section 226 operative clause rows previously misattributed to Section 225, and reassigned the two associated amendment/commencement metadata spans in the unnumbered register.
+- Updated Chapter 13 audit/remediation rows and generated coverage records so Section 225 contains its actual Reserve Bank powers paragraph and Section 226 contains the Provincial Revenue Funds provisions.
+- The total numbered-clause and unnumbered-source span counts remain unchanged; full generator, source coverage, Chapter 13 audit and remediation validators are pending.
+
 ## Validation — Chapter 12 Sections 211–212 (20 December 2026)
 
 - The Section 211(2) temporal-scope field was added to the structure after CI caught the missing declaration field; the existing validity predicate and theorem anchors now compile against the actual structure.
