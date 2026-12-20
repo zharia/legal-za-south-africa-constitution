@@ -1,3 +1,9 @@
+## Validation guard correction — source-heading boundary checks (20 December 2026)
+
+- The first run after adding regression guards for all three title-mapped headings passed Lean and all chapter audit checks but failed the new Section 226 clause-count assertion because it included two source-metadata text spans alongside the eight numbered clauses.
+- Corrected the guard to count only numbered clause paths, excluding metadata rows where clause_path equals text. The Section 226 source register remains unchanged: eight numbered clauses plus two separately classified metadata spans.
+- The Section 95 source-index/audit changes are implemented and Chapter 5 audit/remediation parity is 97/97; final full CI and deployment after the guard correction are pending.
+
 ## Validation — Section 95 source-heading correction (20 December 2026)
 
 - Resolved the malformed "95 Oath or affirmation" heading by exact title, preserving the omitted period as a source defect rather than changing the source text.
