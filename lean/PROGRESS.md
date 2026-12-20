@@ -1,3 +1,9 @@
+## Schedule 1 — National Flag illustration review (20 December 2026)
+
+- Retrieved and visually inspected the exact repository illustration referenced by en/schedule-1.md. The monochrome diagram labels all six prescribed colours and qualitatively matches the flag's Y-band orientation, hoist-side triangle, edging and upper/lower band arrangement.
+- Updated all six Schedule 1 audit limitations to distinguish visual correspondence from exact geometric proof. Ratios remain text-derived; the raster is not treated as a scale-certified source, and monochrome labels do not certify pigment or colour-space values.
+- Schedule 1 remains MODELLED at clause level, but its current-law certification and technical geometric tolerances remain open.
+
 ## Validation — heading boundary guards and ontology mapping (20 December 2026)
 
 - The corrected source-index guard now confirms all 243 constitutional section headings are located or explicitly title-mapped; zero section records remain SOURCE_HEADING_MISSING_OR_DEFECTIVE. Six known malformed/misnumbered headings remain explicitly classified and guarded: Sections 36, 52, 95, 146, 192 and 226.
