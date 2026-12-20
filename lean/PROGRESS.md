@@ -1567,3 +1567,10 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Preserved the amendment provenance of subitem (2), added by the Constitution First Amendment Act of 1997, and modelled its substitution of 11 May 1994 for 6 December 1993 independently.
 - Added theorem anchors for the continuity/statutory-purpose limb and the date substitution; promoted the clause audit from PARTIAL to MODELLED.
 - The model does not purport to formalise the substantive content or resolve the validity/application of individual amnesty decisions. Statutory and case-law review, subsequent legal effects and temporal reconciliation remain separate tasks; no current-law certification is made.
+
+
+## Schedule coverage validator reconciliation (20 December 2026)
+
+- The expanded item-level audit exposed a stale hard-coded allowlist in `check-schedule-coverage.py`: it still treated Schedule 6 items 15, 16 and 20 as PARTIAL even though their clause audit rows and direct theorem anchors had already promoted them to MODELLED.
+- Updated the validator's expected set to include all currently MODELLED Schedule 6 items, including the newly completed items 21 and 22, and corrected its aggregate count to 22 MODELLED / six PARTIAL.
+- Updated the Schedule 6 source-inventory note to reflect the expanded clause-level work. This is a validator/register consistency correction; it does not promote Schedule 6 as a whole beyond PARTIAL.
