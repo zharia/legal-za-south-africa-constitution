@@ -1286,3 +1286,6 @@ Implemented the remaining clause-specific models in this Chapter 6 execution blo
 - **Legal qualification:** clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN. The model does not establish current-law currency, actual appointment/removal compliance, prosecutorial independence in practice, or the validity of any particular prosecution.
 
 **Validation status:** Lean compilation, repository guards and exact audit/queue parity are pending the CI run triggered by these commits.
+- **Scope corrections:** a final source-to-model pass identified two gaps. Section 174(5)'s minimum of four Constitutional Court members who were judges at appointment is now an explicit cardinality model and theorem. Section 180 now explicitly conditions its residual legislative authority on the matter not already being dealt with in the Constitution; its examples remain permissive rather than mandatory.
+
+These two refinements are included in the Chapter 8 audit and remediation traces. CI validation remains pending.
