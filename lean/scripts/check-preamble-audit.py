@@ -7,7 +7,7 @@ import csv
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT.parent / "en" / "0-5-preamble.md"
 LEAN = ROOT / "SouthAfricaConstitution.lean"
 AUDIT = ROOT / "PREAMBLE_AUDIT.tsv"
