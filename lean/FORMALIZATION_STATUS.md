@@ -284,3 +284,5 @@ Lean CI run [50519244746](https://github.com/zharia/legal-za-south-africa-consti
 - [x] Formalise section 9(3)'s State-specific prohibition for every person, including direct and indirect discrimination and one or more non-exhaustive grounds; preserve occurrence and unfairness as distinct predicates.
 
 - [x] Formalise section 9(4)'s prohibition across every discriminator/target pair, preserving direct and indirect modes, one or more grounds in the section 9(3) framework, and the separate mandatory national-legislation duty.
+
+- [x] Refine section 9(5) to represent its express 'one or more' cardinality with a non-empty set of subsection (3) grounds; prove the presumption requires actual discrimination and is rebutted by established fairness. Retain the earlier single-ground adapter only as a per-ground path. Substantive fairness doctrine and evidential burden remain open.
