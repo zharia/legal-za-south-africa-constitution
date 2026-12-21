@@ -2010,3 +2010,5 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - The preceding Lean run exposed a pre-existing section 9(5) proof-direction error in the rebuttal theorem (`hFair h.2`). Corrected it to apply the negated-fairness premise to the established-fairness proof (`h.2 hFair`); fresh full validation pending.
 
 - Follow-up validation found that the section 9(5) proof correction had been lost when the subsequent source-index reconciliation tree was based on the earlier commit. Reapplied the correction on top of the reconciled tree; the final validation run must include both the Section 10 unnumbered-text registration and the corrected Section 9(5) proof.
+
+- Final audit reconciliation: the Chapter 2 validator requires one section-level declaration inventory to be repeated consistently across all subsection rows. Unified the five section 9 audit rows, section 9 review-log entry and corresponding remediation-queue declaration mappings to the union of the existing section 9 declarations. Clause-specific operative assessments remain distinct; this is a traceability correction, not a claim that every declaration proves every subsection.
