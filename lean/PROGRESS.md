@@ -2008,3 +2008,5 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 
 - Validation correction: section 10's operative sentence is an unnumbered text record (`U004`), not a numbered clause-audit entry. The generated clause index correctly excludes it from the 239 numbered Chapter 2 audit rows. Removed the provisional extra audit/queue rows and recorded the refined model in `UNNUMBERED_TEXT_REGISTER.tsv` instead; this preserves the generated-index parity rather than altering the index artificially.
 - The preceding Lean run exposed a pre-existing section 9(5) proof-direction error in the rebuttal theorem (`hFair h.2`). Corrected it to apply the negated-fairness premise to the established-fairness proof (`h.2 hFair`); fresh full validation pending.
+
+- Follow-up validation found that the section 9(5) proof correction had been lost when the subsequent source-index reconciliation tree was based on the earlier commit. Reapplied the correction on top of the reconciled tree; the final validation run must include both the Section 10 unnumbered-text registration and the corrected Section 9(5) proof.

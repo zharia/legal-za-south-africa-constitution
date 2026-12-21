@@ -1639,7 +1639,7 @@ theorem section9_5_established_fairness_rebuts_presumption
     (hFair : d.fairnessEstablished) :
     ¬ d.presumedUnfair := by
   intro h
-  exact hFair h.2
+  exact h.2 hFair
 
 theorem section9_5_unfairness_presumed_until_fairness_established
     (d : Section9FiveListedGroundDiscrimination)
