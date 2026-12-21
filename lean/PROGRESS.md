@@ -1988,3 +1988,11 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Added `Section9FourPersonRule`, indexed over every discriminator/target pair, with a party-consistency invariant so claims cannot be silently reassigned to different parties. Added a theorem deriving the prohibition for any such pair where discrimination occurred and is unfair.
 - Preserved the separate mandatory national-legislation duty and its existing express implementation-duty inventory proof; the new person-to-person model does not collapse that positive legislative duty into the conduct prohibition.
 - Updated the Chapter 2 clause audit, section review log, remediation queue, formalisation status and progress record. All section 9 clauses remain PARTIAL/HISTORICAL_SOURCE_ONLY. The meaning and scope of person (including juristic persons), real-world discrimination/unfairness, evidential burdens, statutory adequacy and operation, analogous grounds, section 36 interaction, binding authority, current-law concordance and factual application remain open.
+
+## Section 9(5) — multi-ground rebuttable presumption (22 December 2026)
+
+- Reconciled the subsection's express 'one or more grounds' wording with the prior single-ground assessment. Added a set-level record whose non-empty list is typed to the subsection (3) ground catalogue.
+- Added direct theorems proving the minimum-one-listed-ground condition, that no presumption arises without actual discrimination, that established fairness rebuts the presumption, and that occurrence plus failure to establish fairness yields the presumption.
+- Retained the existing single-ground conversion into the section 9(3)/(4) claim model as a per-ground adapter; it is no longer presented as the complete cardinality representation.
+- Updated the clause audit, review log and remediation queue; synchronised section 9 queue records with audit rows. Section 9(5) remains PARTIAL / HISTORICAL_SOURCE_ONLY pending substantive fairness doctrine, evidential burden, multi-ground causal analysis, precedent, current-law concordance and factual application.
+- Validation pending.
