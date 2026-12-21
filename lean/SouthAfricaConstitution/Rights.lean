@@ -1605,6 +1605,49 @@ theorem section9_five_listed_ground_presumption_flows_into_claim
   simp [ListedGroundDiscrimination.toClaim,
     DiscriminationClaim.prohibited, ListedGroundDiscrimination.presumedUnfair]
 
+/-- Section 9(5) applies to discrimination on one or more subsection
+(3) grounds. This set-level record prevents the single-ground adapter above
+from being mistaken for the full cardinality of the constitutional rule.
+The ground type itself restricts every member to the subsection (3) list. -/
+structure Section9FiveListedGroundDiscrimination where
+  grounds : List EqualityGround
+  atLeastOneListedGround : grounds ≠ []
+  discriminationOccurred : Prop
+  fairnessEstablished : Prop
+
+/-- The section 9(5) presumption attaches to the discrimination event
+where at least one listed ground is present, and is rebutted when fairness
+is established. -/
+def Section9FiveListedGroundDiscrimination.presumedUnfair
+    (d : Section9FiveListedGroundDiscrimination) : Prop :=
+  d.discriminationOccurred ∧ ¬ d.fairnessEstablished
+
+theorem section9_5_claim_has_one_or_more_listed_grounds
+    (d : Section9FiveListedGroundDiscrimination) :
+    d.grounds ≠ [] :=
+  d.atLeastOneListedGround
+
+theorem section9_5_presumption_requires_discrimination
+    (d : Section9FiveListedGroundDiscrimination)
+    (hNoDiscrimination : ¬ d.discriminationOccurred) :
+    ¬ d.presumedUnfair := by
+  intro h
+  exact hNoDiscrimination h.1
+
+theorem section9_5_established_fairness_rebuts_presumption
+    (d : Section9FiveListedGroundDiscrimination)
+    (hFair : d.fairnessEstablished) :
+    ¬ d.presumedUnfair := by
+  intro h
+  exact hFair h.2
+
+theorem section9_5_unfairness_presumed_until_fairness_established
+    (d : Section9FiveListedGroundDiscrimination)
+    (hOccurred : d.discriminationOccurred)
+    (hNotEstablishedFair : ¬ d.fairnessEstablished) :
+    d.presumedUnfair :=
+  ⟨hOccurred, hNotEstablishedFair⟩
+
 /-- Section 9(4) separately requires national legislation to prevent or
 prohibit unfair discrimination. -/
 structure EqualityLegislationDuty where
