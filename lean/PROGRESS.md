@@ -1996,3 +1996,12 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Retained the existing single-ground conversion into the section 9(3)/(4) claim model as a per-ground adapter; it is no longer presented as the complete cardinality representation.
 - Updated the clause audit, review log and remediation queue; synchronised section 9 queue records with audit rows. Section 9(5) remains PARTIAL / HISTORICAL_SOURCE_ONLY pending substantive fairness doctrine, evidential burden, multi-ground causal analysis, precedent, current-law concordance and factual application.
 - Validation pending.
+
+## Latest increment — Chapter 2, Section 10 human dignity (22 December 2026)
+
+- Scope correction: section 9 ends at subsection (5). There is no section 9(6) in the repository's current constitutional text; the next provision after section 9(5) is section 10. Work therefore proceeds on section 10 rather than inventing a subsection.
+- Added `Section10DignityGuarantee`, universally quantified over the person domain. Inherent dignity, the right to have dignity respected and the right to have dignity protected are represented as distinct predicates, not a single undifferentiated dignity flag.
+- Added projection theorems for each universal guarantee and a theorem preserving respect and protection as separate entitlements. Retained the earlier compact `DignityGuarantee` record for compatibility.
+- Updated the Chapter 2 clause audit with the previously absent section 10 row, reconciled the targeted review entry, and added the missing section 10 remediation-queue row. The queue and audit now have a corresponding clause-level trace.
+- The case-law register already contains *Dawood and Others v Minister of Home Affairs* [2000] ZACC 8, paragraphs 35–37. The review now makes its limited status explicit: an initial authority pointer arising from immigration interference with intimate relationships, not an exhaustive dignity test or universal factual rule.
+- Section 10 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Substantive thresholds, positive protective duties, horizontal application, section 7(3)/36 limitations, conflicts, remedies, later treatment and current-law concordance remain open. Validation pending.

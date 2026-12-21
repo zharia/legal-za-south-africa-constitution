@@ -1668,6 +1668,40 @@ structure DignityGuarantee where
 def DignityGuarantee.satisfied (d : DignityGuarantee) : Prop :=
   d.inherentDignityRecognised ∧ d.dignityRespected ∧ d.dignityProtected
 
+
+/-- Section 10 gives everyone an inherent dignity and two separately stated
+rights: to have that dignity respected and to have it protected. The universal
+predicates are kept distinct; this record does not collapse respect into
+protection or treat inherent dignity as something conferred by the State. -/
+structure Section10DignityGuarantee (Person : Type) where
+  inherentDignity : Person → Prop
+  rightToRespect : Person → Prop
+  rightToProtection : Person → Prop
+  everyoneHasInherentDignity : ∀ person, inherentDignity person
+  everyoneHasRightToRespect : ∀ person, rightToRespect person
+  everyoneHasRightToProtection : ∀ person, rightToProtection person
+
+theorem section10_everyone_has_inherent_dignity
+    (g : Section10DignityGuarantee Person) :
+    ∀ person, g.inherentDignity person :=
+  g.everyoneHasInherentDignity
+
+theorem section10_everyone_has_right_to_respect
+    (g : Section10DignityGuarantee Person) :
+    ∀ person, g.rightToRespect person :=
+  g.everyoneHasRightToRespect
+
+theorem section10_everyone_has_right_to_protection
+    (g : Section10DignityGuarantee Person) :
+    ∀ person, g.rightToProtection person :=
+  g.everyoneHasRightToProtection
+
+theorem section10_respect_and_protection_are_separate_entitlements
+    (g : Section10DignityGuarantee Person) :
+    (∀ person, g.rightToRespect person) ∧
+    (∀ person, g.rightToProtection person) :=
+  ⟨g.everyoneHasRightToRespect, g.everyoneHasRightToProtection⟩
+
 /-- Section 11: everyone has the right to life. -/
 structure LifeGuarantee where
   everyoneHasRightToLife : Prop
