@@ -2533,3 +2533,23 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - The operative predicates and direct proof anchors already cover the source's mandatory and permissive modalities. No duplicate Lean structures or redundant proof declarations were added.
 - Audit/queue parity is exact (10/10), and all declaration references resolve to the Parliament module.
 - Section 45 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not establish adequacy of actual parliamentary rules, the scope of privileges/immunities in a particular proceeding, current procedural law or factual compliance. This review did not require a code change.
+
+
+## Section 44 — successful full verification (22 December 2026)
+
+- Full Lean build and all repository validators passed for the refined National Assembly Schedule 4/5 scope, five-ground intervention inventory and 17 reconciled audit/queue records on commit `67abaa6dd015b1fa0e7ebb9aab859287de43e0e5`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51005022772).
+- Deployment pre-check passed; deployment was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51005024052).
+- Section 44 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+## Section 45 — existing joint-committee model confirmed
+
+- The ten clause records and model references were checked against the source. The existing model already distinguishes the mandatory joint rules committee, legislative-process procedures and time limits, joint committees for referred sections 74/75 Bills, annual constitutional review, regulation of the four committee bodies, and the three classes of participants entitled to the same privileges and immunities.
+- Exact audit/queue parity is verified (10/10), and every declaration reference resolves to the Parliament module. No duplicate model or proof was added.
+- Section 45 remains PARTIAL / HISTORICAL_SOURCE_ONLY; actual rule adequacy, privilege scope and factual compliance remain open.
+
+## Section 46 — National Assembly composition and electoral-system model confirmed (22 December 2026)
+
+- Reviewed the six source records and existing models. `Section46NationalAssemblyComposition` preserves the 350–400 membership range, women-and-men wording, national legislation, national common voters roll, minimum voting age of 18 and the qualifier that proportional representation is required “in general”. `Section46MembershipDeterminationFormula` separately models the subsection (2) Act/formula duty.
+- Marked the older `NationalAssemblyElection` aggregate as legacy compatibility-only because it conflated subsection (1) composition requirements with the subsection (2) statutory-formula duty and omitted the express women-and-men wording. The clause audit continues to use the two operative structures.
+- Audit/queue parity is exact (6/6), and all Section 46 declarations resolve to the Parliament module. No duplicate formalisation was warranted.
+- Section 46 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Electoral-system design, current legislation, voter-roll administration, formula contents and factual application remain open. Full CI for the legacy clarification is pending.
