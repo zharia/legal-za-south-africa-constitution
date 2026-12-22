@@ -147,16 +147,14 @@ def render() -> str:
     reviewed_sections = sorted({r["section"] for r in all_reviews}, key=int)
     mapping = Counter(r["source_mapping_status"] for r in clauses)
     statuses = Counter(r["semantic_assessment"] for r in clauses)
-    unnumbered_statuses = Counter(
-        r["source_mapping_status"] for r in clauses
-        if r["source_mapping_status"] in {
-            "SOURCE_METADATA_CLASSIFIED", "MODEL_SCOPE_RECONCILED",
-            "SOURCE_STRUCTURE_LINKED", "HISTORICAL_SUPERSEDED",
-        }
-    )
+    # This table describes the supplementary register itself, not only the
+    # standalone text rows in CLAUSE_COVERAGE.tsv. Three registered markers
+    # overlap numbered clause-audit spans and therefore do not create extra
+    # clause/text rows, but they remain distinct source-register records.
+    unnumbered_statuses = Counter(r["review_status"] for r in unnumbered_rows)
     expected_unnumbered_statuses = Counter({
         "SOURCE_METADATA_CLASSIFIED": 78,
-        "MODEL_SCOPE_RECONCILED": 41,
+        "MODEL_SCOPE_RECONCILED": 44,
         "SOURCE_STRUCTURE_LINKED": 1,
         "HISTORICAL_SUPERSEDED": 1,
     })
