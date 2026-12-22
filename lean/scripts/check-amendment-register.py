@@ -560,10 +560,20 @@ def main() -> None:
 
     matrix = (ROOT / "AMENDMENT_REPLAY.tsv").read_text(encoding="utf-8")
     for gap_id in ("A06-02", "A06-03", "A06-04"):
-        if f"{gap_id}\t" not in matrix or "PARTIAL_MODEL_GAP" not in next(
-            line for line in matrix.splitlines() if line.startswith(gap_id + "\t")
-        ):
-            raise SystemExit(f"{gap_id} must remain explicitly classified as a partial model gap")
+        line = next(line for line in matrix.splitlines() if line.startswith(gap_id + "\\t"))
+        fields = line.split("\\t")
+        if fields[9] != "CURRENT_RULE_REPRESENTED":
+            raise SystemExit(f"{gap_id} must be closed as CURRENT_RULE_REPRESENTED")
+    require("SouthAfricaConstitution/Parliament.lean", [
+        "Section52ElectionPresidingAuthority.valid",
+        "section52_2_election_presiding_authorities",
+        "Section54NonMemberExecutiveParticipation.valid",
+        "section54_all_participation_conditions",
+        "Section58FreedomOfSpeech.valid",
+        "section58_1_a_freedom_of_speech",
+        "Section58ProceedingsImmunity.valid",
+        "section58_1_b_proceedings_immunity",
+    ])
     require("SouthAfricaConstitution/Chapter9.lean", [
         "southAfricanHumanRightsCommission",
         "SouthAfricanHumanRightsCommissionFunctions",
