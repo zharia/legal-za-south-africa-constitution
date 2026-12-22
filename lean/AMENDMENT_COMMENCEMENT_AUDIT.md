@@ -2,6 +2,10 @@
 
 **Scope:** commencement and high-level subject baseline for the First to Eighteenth Constitutional Amendment Acts. This is an instrument inventory and chronology, not a full provision-by-provision redline or a legal opinion on every transitional effect. Entries retain their instrument-specific source and legal-currency qualifications; the Eighteenth Amendment commencement date remains disputed.
 
+## Current replay cross-reference — 22 December 2026
+
+All eighteen enacted amendment instruments now have chronological effect entries in `AMENDMENT_REPLAY.tsv` (101 effects). This commencement table remains a high-level instrument chronology; it does not replace the per-effect record or prove every affected declaration's historical lineage. The Eighteenth Amendment's operative date remains qualified: 26 March 2026 is the corrected signature date and DOJ index entry; 26 June 2026 is the Gazette publication date and the replay's provisional date under the section 13(1) default analysis. Independent legal review remains outstanding.
+
 ## Verified chronology
 
 | Amendment | Act identifier | Commencement | Subject / principal effect | Commencement qualification |
