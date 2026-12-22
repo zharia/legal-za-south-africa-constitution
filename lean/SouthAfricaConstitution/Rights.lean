@@ -2214,8 +2214,9 @@ inductive RightsLimitationSource where
   | anotherProvisionOfTheBill
   deriving DecidableEq, Repr
 
-/-- Section 8(1) binds all law and names the four branches/institutional
-classes expressly identified by the text. -/
+/-- Section 8(1) binds all law and names four separately stated public
+institutional references. The labels are distinct in the text; this does not
+assert that their real-world membership is mutually exclusive. -/
 inductive Section8StateInstitution where
   | legislature
   | executive
@@ -2230,7 +2231,7 @@ theorem section8_binds_four_institutional_classes :
     section8BoundInstitutions.length = 4 := by rfl
 
 
-theorem section8_bound_institution_classes_are_distinct :
+theorem section8_four_named_institutional_references_are_distinct :
     section8BoundInstitutions.Nodup := by decide
 
 /-- Section 8(1): for an arbitrary domain of laws, the model requires the
