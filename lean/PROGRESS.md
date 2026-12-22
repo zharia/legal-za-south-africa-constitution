@@ -1,3 +1,13 @@
+## 23 December 2026 — Section 9 prohibition-route semantic audit
+
+- Audited the five Section 9 source clauses against the pinned English text and the existing Rights.lean declarations. The audit found that the shared DiscriminationClaim.prohibited predicate required only that discrimination occurred and was unfair; it did not require the actor to fall within either constitutional prohibition route.
+- Corrected the generic claim adapter. DiscriminationClaim.prohibitionSources now determines whether section 9(3), section 9(4), or both routes apply; hasProhibitionSource is a required conjunct of prohibited. A generic claim with no applicable route can no longer be classified as prohibited merely because discrimination and unfairness inputs are true.
+- Added section9_no_prohibition_without_prohibition_source as an explicit negative-consistency theorem. Updated the listed-ground conversion theorem so its equivalence is conditional on an applicable route; this prevents the section 9(5) presumption from manufacturing a prohibition route by itself.
+- Preserved the legal boundary: State capacity and section 9(4) person status remain independent classification inputs. The model does not decide whether a particular State entity is a "person" for section 9(4), nor whether discrimination, unfairness or the relevant facts are established.
+- Updated all five Section 9 clause-audit declaration lists, the Section 9 review-log anchors, the canonical remediation queue entries, the selected theorem-dependency guard and the existing ontology mapping. No new concepts or authority records were added.
+- All five Section 9 rows remain PARTIAL / HISTORICAL_SOURCE_ONLY; the remediation queue remains OPEN. This correction closes one formal logic defect in the shared claim adapter, not the wider Section 9 semantic or legal review.
+- Verification limitation: GitHub Actions did not return a workflow run for the latest code/guard commit at the time of this entry. The execution environment has no Lean toolchain and cannot reach GitHub to clone the repository. The source-level ordering and trace updates were inspected, but Lean compilation and repository guards are NOT YET VERIFIED. Do not treat this tranche as CI-verified until a workflow run for the resulting commit passes.
+
 ## 22 December 2026 — Latest integrated verification
 
 - Full Lean CI passed on `5677eba7e4cf6fc43e525d8016eed843971c81e7` (run [51181409873](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51181409873)); all 37 build targets and configured repository guards passed.
