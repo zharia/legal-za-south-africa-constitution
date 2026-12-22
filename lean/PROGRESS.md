@@ -1,3 +1,11 @@
+## 22 December 2026 — Sections 14 and 16 inclusion structures
+
+- Extended the umbrella/component audit beyond section 12. Sections 14 and 16 both use express "includes" language; their component catalogues and universal right models had not been structurally linked.
+- Section 14: added `Section14UmbrellaRight`, component-to-parent mapping and theorem; connected each `PrivacyProtection` constructor to its universal person-level predicate; added a per-person projection from `Section14UniversalPrivacyGuarantees` to the compact `PrivacyGuarantees` record with a completeness theorem.
+- Section 16: added `Section16UmbrellaRight`, component-to-parent mapping and theorem; connected all five `ExpressionGuarantee` constructors to the corresponding universal predicates and proved every listed form is universally held.
+- Updated Chapter 2 clause rows, section review entries and ontology MAP-051. These structures preserve non-exhaustiveness and do not settle doctrinal scope.
+- Next: verify all Section 7–16 model and audit changes, then continue with sections 17–20 and the remaining Chapter 2 rights.
+
 ## 22 December 2026 — Sections 10 and 11 representation consistency
 
 - Found duplicate compact and universal representations for sections 10 and 11: `DignityGuarantee` / `Section10DignityGuarantee`, and `LifeGuarantee` / `Section11UniversalLifeRight`. The compact records previously had no formal relationship to the universal person-indexed models.
