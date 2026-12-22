@@ -3897,3 +3897,27 @@ theorem schedule6_annexure_d_former_force_devolution_is_source_bounded
     d.assetsRightsDutiesAndLiabilitiesDevolveToNationalDefenceForce := h
 
 end SouthAfricaConstitution.Schedules
+
+
+/-- The Fifteenth Amendment repealed the municipal Schedule 6B on
+17 April 2009. This is distinct from the national/provincial Schedule 6A,
+repealed by the Fourteenth Amendment on the same date. -/
+structure FifteenthAmendmentSchedule6BRepeal where
+  municipalSchedule6BInsertedByEighthAndRenumberedByTenth : Prop
+  municipalSchedule6BRepealedByFifteenth : Prop
+  nationalProvincialSchedule6ARepealedSeparatelyByFourteenth : Prop
+  bothRepealsEffective17April2009 : Prop
+
+def FifteenthAmendmentSchedule6BRepeal.valid
+    (r : FifteenthAmendmentSchedule6BRepeal) : Prop :=
+  r.municipalSchedule6BInsertedByEighthAndRenumberedByTenth ∧
+  r.municipalSchedule6BRepealedByFifteenth ∧
+  r.nationalProvincialSchedule6ARepealedSeparatelyByFourteenth ∧
+  r.bothRepealsEffective17April2009
+
+theorem fifteenth_amendment_schedule6b_repeal_preserves_distinct_lineage
+    (r : FifteenthAmendmentSchedule6BRepeal) (h : r.valid) :
+    r.municipalSchedule6BInsertedByEighthAndRenumberedByTenth ∧
+    r.municipalSchedule6BRepealedByFifteenth ∧
+    r.nationalProvincialSchedule6ARepealedSeparatelyByFourteenth ∧
+    r.bothRepealsEffective17April2009 := h
