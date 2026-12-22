@@ -1947,6 +1947,105 @@ def section35FairTrialRights : List FairTrialRight :=
   , .noRetroactiveCriminalOffence, .noDoubleJeopardy
   , .leastSevereApplicablePunishment, .appealOrReviewByHigherCourt ]
 
+/-- Section 35(1) and (2) rights are classified by the procedural stage and
+holder class in the text; the combined catalogue does not erase that split. -/
+inductive Section35ProceduralStage where
+  | arrested
+  | detained
+  deriving DecidableEq, Repr
+
+def ArrestAndDetentionRight.proceduralStage :
+    ArrestAndDetentionRight → Section35ProceduralStage
+  | .arrestedRightToSilence => .arrested
+  | .promptNoticeOfSilenceRightAndConsequences => .arrested
+  | .noCompelledConfessionOrAdmission => .arrested
+  | .broughtBeforeCourtWithinConstitutionalTime => .arrested
+  | .chargedInformedOrReleasedAtFirstAppearance => .arrested
+  | .releaseWhenInterestsOfJusticePermitSubjectToConditions => .arrested
+  | .detaineePromptlyInformedOfReasons => .detained
+  | .detaineeMayConsultLegalPractitioner => .detained
+  | .stateFundedPractitionerWhenSubstantialInjusticeOtherwise => .detained
+  | .challengeLawfulnessOfDetentionAndReleaseIfUnlawful => .detained
+  | .conditionsConsistentWithHumanDignity => .detained
+  | .communicateWithAndReceiveVisits => .detained
+
+def section35ArrestedPersonRights : List ArrestAndDetentionRight :=
+  section35ArrestAndDetentionRights.filter
+    (fun right => right.proceduralStage = .arrested)
+
+def section35DetainedPersonRights : List ArrestAndDetentionRight :=
+  section35ArrestAndDetentionRights.filter
+    (fun right => right.proceduralStage = .detained)
+
+theorem section35_arrested_and_detained_rights_partition_the_catalogue :
+    section35ArrestedPersonRights.length = 6 ∧
+    section35DetainedPersonRights.length = 6 ∧
+    section35ArrestedPersonRights.length +
+      section35DetainedPersonRights.length =
+        section35ArrestAndDetentionRights.length := by
+  decide
+
+theorem section35_every_arrest_right_is_classified_as_arrested :
+    ∀ right ∈ section35ArrestedPersonRights,
+      right.proceduralStage = .arrested := by
+  intro right hMember
+  have hFilter := List.mem_filter.mp hMember
+  exact hFilter.2
+
+theorem section35_every_detention_right_is_classified_as_detained :
+    ∀ right ∈ section35DetainedPersonRights,
+      right.proceduralStage = .detained := by
+  intro right hMember
+  have hFilter := List.mem_filter.mp hMember
+  exact hFilter.2
+
+/-- Section 35 holder classes are universal but stage-specific: arrested
+persons, all detained persons (including sentenced prisoners), and accused
+persons receive distinct indexed catalogues. -/
+structure Section35UniversalProceduralRights (Person : Type) where
+  arrestedForAllegedOffence : Person → Prop
+  detained : Person → Prop
+  accused : Person → Prop
+  arrestedPersonRight : ArrestAndDetentionRight → Person → Prop
+  detainedPersonRight : ArrestAndDetentionRight → Person → Prop
+  accusedFairTrialRight : FairTrialRight → Person → Prop
+  everyArrestedPersonHasEachRight :
+    ∀ person, arrestedForAllegedOffence person →
+      ∀ right, right ∈ section35ArrestedPersonRights →
+        arrestedPersonRight right person
+  everyDetainedPersonHasEachRight :
+    ∀ person, detained person →
+      ∀ right, right ∈ section35DetainedPersonRights →
+        detainedPersonRight right person
+  everyAccusedPersonHasEachFairTrialRight :
+    ∀ person, accused person →
+      ∀ right, right ∈ section35FairTrialRights →
+        accusedFairTrialRight right person
+
+theorem section35_every_arrested_person_has_each_arrest_right
+    {Person : Type} (rights : Section35UniversalProceduralRights Person)
+    (person : Person) (hArrested : rights.arrestedForAllegedOffence person)
+    (right : ArrestAndDetentionRight)
+    (hListed : right ∈ section35ArrestedPersonRights) :
+    rights.arrestedPersonRight right person :=
+  rights.everyArrestedPersonHasEachRight person hArrested right hListed
+
+theorem section35_every_detained_person_has_each_detention_right
+    {Person : Type} (rights : Section35UniversalProceduralRights Person)
+    (person : Person) (hDetained : rights.detained person)
+    (right : ArrestAndDetentionRight)
+    (hListed : right ∈ section35DetainedPersonRights) :
+    rights.detainedPersonRight right person :=
+  rights.everyDetainedPersonHasEachRight person hDetained right hListed
+
+theorem section35_every_accused_person_has_each_fair_trial_right
+    {Person : Type} (rights : Section35UniversalProceduralRights Person)
+    (person : Person) (hAccused : rights.accused person)
+    (right : FairTrialRight) (hListed : right ∈ section35FairTrialRights) :
+    rights.accusedFairTrialRight right person :=
+  rights.everyAccusedPersonHasEachFairTrialRight person hAccused right hListed
+
+
 
 /-- Section 35(4): information required by section 35 must be communicated
 in a language the person understands. -/
