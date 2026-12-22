@@ -325,3 +325,8 @@ The current registers were compared rather than treated as interchangeable:
 ## Verification update
 
 The first audit tranche's Lean build and configured repository guards passed on commit `c05afe8c2479f59fcbac71c5960d6ad1f1832eee` (workflow run `51160164571`). The deployment pre-check passed (run `51160166961`); the actual deployment job was skipped. Later changes to the audit/progress documents do not alter Lean source or validator code.
+
+
+## Section 7(2) assessment-boundary refinement — 22 December 2026
+
+The four general duties in section 7(2) are attached to the rights in the Bill of Rights. The concrete measures and positive responses required under those duties remain dependent on the implicated right and factual setting. The earlier wording risked conflating the general duty domain with whether a particular positive measure was triggered. The method and all 108 doctrinal starting-point notes now make that distinction explicit. The 108-cell matrix has an `assessment_context` field; it is blank for every unassessed row and required for any reviewed outcome. The validator now prevents a `NOT_APPLICABLE` result from being treated as an unbounded categorical exclusion. The Lean evidence schema now names its input `contextualDutyEngaged`. All 108 contextual assessment and discharge outcomes remain unassessed.
