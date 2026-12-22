@@ -1982,32 +1982,37 @@ theorem section8_1_binds_each_named_institution
 
 /-! ## Section 8(3)–(4): horizontal application and juristic persons -/
 
-/-- Section 8(3)(a): where legislation does not give effect to a right,
-the court must apply common law or, if necessary, develop it so that the
-right is given effect. The record distinguishes application from development. -/
-structure CommonLawRightsDevelopment where
-  legislationGivesEffectToRight : Prop
-  courtAppliesCommonLaw : Prop
-  developmentNecessary : Prop
-  courtDevelopsCommonLaw : Prop
-  commonLawRuleGivesEffectToRight : Prop
+/-- Section 8(3)(a): legislation may give effect to a right only in
+particular respects. The model therefore indexes the statutory and common-law
+routes by an abstract extent instead of using one global yes/no proposition. -/
+structure CommonLawRightsDevelopment (Extent : Type) where
+  legislationGivesEffectToRight : Extent → Prop
+  courtAppliesCommonLaw : Extent → Prop
+  developmentNecessary : Extent → Prop
+  courtDevelopsCommonLaw : Extent → Prop
+  commonLawRuleGivesEffectToRight : Extent → Prop
 
+/-- At each extent, either legislation gives effect to the right, or the
+court's common-law route must give effect to it by application or, where
+necessary, development. -/
 def CommonLawRightsDevelopment.discharge
-    (d : CommonLawRightsDevelopment) : Prop :=
-  d.legislationGivesEffectToRight ∨
-  (¬ d.legislationGivesEffectToRight ∧
-    d.commonLawRuleGivesEffectToRight ∧
-    (d.courtAppliesCommonLaw ∨
-      (d.developmentNecessary ∧ d.courtDevelopsCommonLaw)))
+    {Extent : Type} (d : CommonLawRightsDevelopment Extent) : Prop :=
+  ∀ extent,
+    d.legislationGivesEffectToRight extent ∨
+    (¬ d.legislationGivesEffectToRight extent ∧
+      d.commonLawRuleGivesEffectToRight extent ∧
+      (d.courtAppliesCommonLaw extent ∨
+        (d.developmentNecessary extent ∧ d.courtDevelopsCommonLaw extent)))
 
 theorem common_law_development_cannot_replace_effective_legislation
-    (d : CommonLawRightsDevelopment)
+    {Extent : Type} (d : CommonLawRightsDevelopment Extent)
+    (extent : Extent)
     (h : d.discharge)
-    (hNoLegislation : ¬ d.legislationGivesEffectToRight) :
-    d.commonLawRuleGivesEffectToRight ∧
-      (d.courtAppliesCommonLaw ∨
-        (d.developmentNecessary ∧ d.courtDevelopsCommonLaw)) := by
-  rcases h with hLegislation | hCommonLaw
+    (hNoLegislation : ¬ d.legislationGivesEffectToRight extent) :
+    d.commonLawRuleGivesEffectToRight extent ∧
+      (d.courtAppliesCommonLaw extent ∨
+        (d.developmentNecessary extent ∧ d.courtDevelopsCommonLaw extent)) := by
+  rcases h extent with hLegislation | hCommonLaw
   · exact False.elim (hNoLegislation hLegislation)
   · exact ⟨hCommonLaw.2.1, hCommonLaw.2.2⟩
 
