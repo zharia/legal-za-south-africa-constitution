@@ -574,3 +574,6 @@ outcome; the first judgment is preserved as minority reasoning. The model
 records the competing standards and factual predicates but does not
 re-adjudicate the evidential record or claim the minority's reasoning is the
 Court's holding.
+
+
+Section 15(1) source-catalogue traceability is checked by `section15_every_included_freedom_is_universally_held` and `section15_freedom_catalogue_is_duplicate_free` in `SouthAfricaConstitution/Rights/Detailed.lean`.
