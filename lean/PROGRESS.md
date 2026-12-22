@@ -1,3 +1,11 @@
+## 22 December 2026 — Section 8(2) private duty-bearer domain
+
+- Added a dedicated `Section8PrivateDutyBearer` type with exactly two constructors: `naturalPerson` and `juristicPerson`, matching the express section 8(2) text.
+- Changed both section 8(2) horizontal-application records to use this restricted type rather than the general `DutyBearer` ontology, which also contains the State, legislature, executive, judiciary, organs of state and courts.
+- Added a duplicate-free two-entry catalogue theorem and linked its anchors through all five Section 8 clause audit rows, the section review log and the Section 8(2) remediation queue entry.
+- This closes a type-level category leak: the section 8(2) private-person route can no longer be instantiated with a State/public institution actor. It does not decide whether a particular natural or juristic person is bound in a particular matter, or the extent of that duty.
+- Section 8 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Further work remains on the legal classification of particular bodies/instruments, horizontal application, common-law development, juristic-person compatibility, binding authority and current-law/factual application.
+
 ## 22 December 2026 — Section 7(2) contextual assessment boundary
 
 - Reconciled the constitutional duty domain with the case-specific engagement inquiry. Section 7(2) attaches the four general duties to the rights in the Bill of Rights; the particular measure, positive response, intensity and factual trigger remain right- and context-specific.
