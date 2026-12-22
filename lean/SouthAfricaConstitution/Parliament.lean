@@ -2358,8 +2358,9 @@ def HouseRulesAndCommittees.valid (h : HouseRulesAndCommittees) : Prop :=
   h.representativeAndParticipatoryDemocracyRespected ∧
   h.accountabilityAndTransparencyPromoted ∧ h.publicInvolvementProvidedFor
 
-/-- Section 58: Assembly members and specified participants have protected
-speech and immunity for parliamentary proceedings and submissions. -/
+/-- Legacy compatibility aggregate only. Section 58 source mapping uses
+the separate freedom-of-speech, proceedings-immunity, additional-privilege
+and remuneration structures below. -/
 structure NationalAssemblyPrivilege where
   freedomOfSpeechSubjectToAssemblyRules : Prop
   noCivilOrCriminalLiabilityForProceedings : Prop
