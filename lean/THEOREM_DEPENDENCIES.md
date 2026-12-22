@@ -367,7 +367,8 @@ constitutional prohibition and the substantive elements of a prohibited act:
 - `section9_no_prohibition_without_prohibition_source` and the concrete
   witness `section9_claim_without_actor_route_is_not_prohibited` prove that
   discrimination and unfairness inputs alone cannot create a prohibition
-  where neither actor route applies; `section9_no_prohibition_without_discrimination` and
+  where neither actor route applies;
+  `section9_no_prohibition_without_discrimination` and
   `section9_no_prohibition_without_unfairness` establish the corresponding
   negative consistency constraints.
 - `ListedGroundDiscrimination` remains separately typed over the sixteen
@@ -387,7 +388,7 @@ including `section8_two_private_duty_confined_to_applicable_extent`,
 `section9_three_state_prohibition_source`,
 `section9_four_person_prohibition_source`,
 `section9_no_prohibition_without_prohibition_source`,
-`section9_no_prohibition_without_discrimination` and
+`section9_no_prohibition_without_discrimination`,
 `section9_no_prohibition_without_unfairness` and
 `section9_claim_without_actor_route_is_not_prohibited`. This protects the documented
 proof chain against accidental deletion or renaming; it does not prove that
