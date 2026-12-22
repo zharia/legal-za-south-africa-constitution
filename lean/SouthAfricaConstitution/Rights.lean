@@ -762,6 +762,19 @@ structure LimitationRule where
 def LimitationRule.permitted (r : LimitationRule) : Prop :=
   r.assessment.permitted ∨ r.constitutionProvidesOtherAuthority
 
+/-- Section 36(2): a law may not limit a Bill of Rights right unless the
+limitation is justified under subsection (1) or another constitutional
+provision authorises it. This makes the residual prohibition explicit. -/
+theorem section36_2_no_limitation_without_authorised_route
+    (r : LimitationRule)
+    (hNoSection36Justification : ¬ r.assessment.permitted)
+    (hNoOtherConstitutionalAuthority : ¬ r.constitutionProvidesOtherAuthority) :
+    ¬ r.permitted := by
+  intro hPermitted
+  rcases hPermitted with hSection36 | hOtherAuthority
+  · exact hNoSection36Justification hSection36
+  · exact hNoOtherConstitutionalAuthority hOtherAuthority
+
 /-- The five standing categories in section 38( a )–( e ). -/
 inductive StandingBasis where
   | ownInterest
