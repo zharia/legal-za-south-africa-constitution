@@ -1,3 +1,13 @@
+## 22 December 2026 — Section 7(2) contextual assessment boundary
+
+- Reconciled the constitutional duty domain with the case-specific engagement inquiry. Section 7(2) attaches the four general duties to the rights in the Bill of Rights; the particular measure, positive response, intensity and factual trigger remain right- and context-specific.
+- Corrected the method text so that a context-specific finding that a particular measure is not required cannot be mistaken for a categorical exclusion of one of the four duties from a right.
+- Added an explicit `assessment_context` field to all 108 rows in `SECTION7_DUTY_MATRIX.tsv`. It remains blank for all unassessed rows and is now mandatory for any row advanced to review. A `NOT_APPLICABLE` outcome must be tied to that bounded context.
+- Strengthened `check-section7-matrix.py` to reject reviewed rows without a defined context and to reject unassessed rows containing contextual findings. The 108 rows remain unassessed; no factual compliance, breach or blanket inapplicability finding has been manufactured.
+- Renamed the Lean evidence-schema field `dutyApplicable` to `contextualDutyEngaged`, clarifying that it is a case-specific input and not a categorical right/duty classification.
+- Updated the 108 doctrinal starting-point notes, source method, README target summary and reconnaissance/progress records. The Section 7(2) clause remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Next: verify the Lean build and all register guards; then continue the ordered Chapter 2 source-to-model review, beginning with the exact duty-bearer/holder and internal qualification semantics in sections 8–11.
+
 ## 22 December 2026 — Full verification after source-register and coverage-report corrections
 
 - Full Lean build and all repository guards passed on commit `4d8a48c2627f1eb3207cc5963ecb63a59c1f6c17` (run [51176653090](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51176653090)).
