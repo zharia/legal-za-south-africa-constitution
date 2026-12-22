@@ -1472,26 +1472,75 @@ def section30Activities : List LanguageCultureActivity :=
 theorem section30_has_two_distinct_activities :
     section30Activities.length = 2 := by rfl
 
+/-- Section 30(1): everyone has separate rights to use a language of
+choice and to participate in the cultural life of choice. -/
+structure Section30UniversalLanguageCultureEntitlement (Person : Type) where
+  rightToUseLanguageOfChoice : Person → Prop
+  rightToParticipateInCulturalLifeOfChoice : Person → Prop
+  universalLanguageRight : ∀ person, rightToUseLanguageOfChoice person
+  universalCulturalRight :
+    ∀ person, rightToParticipateInCulturalLifeOfChoice person
+
+theorem section30_everyone_has_language_and_cultural_choice_rights
+    {Person : Type} (right : Section30UniversalLanguageCultureEntitlement Person)
+    (person : Person) :
+    right.rightToUseLanguageOfChoice person ∧
+      right.rightToParticipateInCulturalLifeOfChoice person :=
+  ⟨right.universalLanguageRight person, right.universalCulturalRight person⟩
+
 structure LanguageAndCultureRight where
   activity : LanguageCultureActivity
   personHasRightToExerciseActivity : Prop
+  exerciseOccurs : Prop
   exerciseConsistentWithBillOfRights : Prop
 
+/-- The consistency qualification governs exercise; it does not extinguish
+the underlying entitlement when no exercise occurs. -/
 def LanguageAndCultureRight.guaranteed (r : LanguageAndCultureRight) : Prop :=
   r.personHasRightToExerciseActivity ∧
-    r.exerciseConsistentWithBillOfRights
+    (r.exerciseOccurs → r.exerciseConsistentWithBillOfRights)
 
 theorem section30_language_claim_does_not_require_cultural_participation
-    (hEntitled : Prop) (hConsistent : Prop)
-    (hEntitledProof : hEntitled) (hConsistentProof : hConsistent) :
-    (LanguageAndCultureRight.mk .useLanguageOfChoice hEntitled hConsistent).guaranteed :=
-  ⟨hEntitledProof, hConsistentProof⟩
+    (hEntitled hExercise hConsistent : Prop)
+    (hEntitledProof : hEntitled)
+    (hConsistencyProof : hExercise → hConsistent) :
+    (LanguageAndCultureRight.mk .useLanguageOfChoice hEntitled hExercise hConsistent).guaranteed :=
+  ⟨hEntitledProof, hConsistencyProof⟩
 
 theorem section30_cultural_claim_does_not_require_language_use
-    (hEntitled : Prop) (hConsistent : Prop)
-    (hEntitledProof : hEntitled) (hConsistentProof : hConsistent) :
-    (LanguageAndCultureRight.mk .participateInCulturalLifeOfChoice hEntitled hConsistent).guaranteed :=
-  ⟨hEntitledProof, hConsistentProof⟩
+    (hEntitled hExercise hConsistent : Prop)
+    (hEntitledProof : hEntitled)
+    (hConsistencyProof : hExercise → hConsistent) :
+    (LanguageAndCultureRight.mk .participateInCulturalLifeOfChoice
+      hEntitled hExercise hConsistent).guaranteed :=
+  ⟨hEntitledProof, hConsistencyProof⟩
+
+def Section30UniversalLanguageCultureEntitlement.atPerson
+    {Person : Type} (right : Section30UniversalLanguageCultureEntitlement Person)
+    (person : Person) (activity : LanguageCultureActivity)
+    (exerciseOccurs : Prop) (exerciseConsistentWithBillOfRights : Prop) :
+    LanguageAndCultureRight :=
+  { activity := activity
+    personHasRightToExerciseActivity :=
+      match activity with
+      | .useLanguageOfChoice => right.rightToUseLanguageOfChoice person
+      | .participateInCulturalLifeOfChoice =>
+          right.rightToParticipateInCulturalLifeOfChoice person
+    exerciseOccurs := exerciseOccurs
+    exerciseConsistentWithBillOfRights := exerciseConsistentWithBillOfRights }
+
+theorem section30_universal_model_instantiates_each_activity_right
+    {Person : Type} (right : Section30UniversalLanguageCultureEntitlement Person)
+    (person : Person) (activity : LanguageCultureActivity)
+    (exerciseOccurs exerciseConsistentWithBillOfRights : Prop)
+    (hExerciseConsistency : exerciseOccurs → exerciseConsistentWithBillOfRights) :
+    (right.atPerson person activity exerciseOccurs
+      exerciseConsistentWithBillOfRights).guaranteed := by
+  cases activity with
+  | useLanguageOfChoice =>
+      exact ⟨right.universalLanguageRight person, hExerciseConsistency⟩
+  | participateInCulturalLifeOfChoice =>
+      exact ⟨right.universalCulturalRight person, hExerciseConsistency⟩
 
 /-- Section 31 protects five distinct community activities, each subject to
 the consistency qualification; no claimant must exercise all five together. -/
@@ -2090,6 +2139,30 @@ def EducationAccessRight.guaranteed (e : EducationAccessRight) : Prop :=
   e.basicEducationEveryone ∧ e.adultBasicEducationIncluded ∧
   e.furtherEducationProgressivelyAvailableAndAccessible ∧
   e.reasonableMeasuresTakenForFurtherEducation
+
+/-- Section 29(1): basic education (including adult basic education) and
+further education are rights held by everyone; the progressive State duty
+for further education remains separately represented in EducationAccessRight. -/
+structure Section29UniversalEducationEntitlement (Person : Type) where
+  rightToBasicEducation : Person → Prop
+  rightToAdultBasicEducation : Person → Prop
+  rightToFurtherEducation : Person → Prop
+  everyoneHasBasicAndAdultBasicEducation :
+    ∀ person, rightToBasicEducation person ∧ rightToAdultBasicEducation person
+  everyoneHasRightToFurtherEducation :
+    ∀ person, rightToFurtherEducation person
+
+theorem section29_everyone_has_basic_and_adult_basic_education_rights
+    {Person : Type} (right : Section29UniversalEducationEntitlement Person)
+    (person : Person) :
+    right.rightToBasicEducation person ∧ right.rightToAdultBasicEducation person :=
+  right.everyoneHasBasicAndAdultBasicEducation person
+
+theorem section29_everyone_has_right_to_further_education
+    {Person : Type} (right : Section29UniversalEducationEntitlement Person)
+    (person : Person) :
+    right.rightToFurtherEducation person :=
+  right.everyoneHasRightToFurtherEducation person
 
 /-- Section 29(2): language-of-choice rights in public education are
 qualified by reasonable practicability, equitable access and redress. -/
