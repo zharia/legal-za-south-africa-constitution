@@ -1,3 +1,12 @@
+## 22 December 2026 — Milestone backlog activation and Chapter 2 refinements
+
+- Updated `MILESTONES.md` with a consolidated, ordered outstanding-work backlog. It is now the primary execution target: Chapter 2 semantic audit; Section 7 duty applicability/evidence; Section 12 inclusion structure; temporal/current-law semantics; primary-source provenance and hashes; clause-to-model semantic completeness; ontology/proof-strength audit; corpus/translations/schedules; and final bounded recheck with independent legal review.
+- Updated the README with a prominent **Primary work target** section linking directly to that backlog. The README now makes clear that the amendment replay and a green build do not constitute completion.
+- Section 12: added `Section12UmbrellaRight`, component-to-parent mappings for all five section 12(1) protections and all three section 12(2) guarantees, and theorems proving that each listed component belongs to its corresponding umbrella right. The model explicitly does not make the lists exhaustive or claim that component predicates entail one another. Updated the Chapter 2 clause audit, section review log and ontology mapping MAP-051.
+- Section 7: replaced the misleading `Section7DutyDischargeRecord` / `criterionEstablished` naming with `Section7DutyEvidenceAssessment` / `evidenceSupportsCriterion`. Its proof field states only that an accepted evidential premise supports the duty-specific criterion. Applicability, the truth/admissibility/sufficiency of evidence, and actual discharge or breach remain external and unassessed. Updated the Section 7 method and ontology mapping MAP-018.
+- The 108-cell Section 7 matrix remains entirely UNASSESSED; no applicability or factual outcome was fabricated. The 239 Chapter 2 numbered clause rows remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Next: verify the latest Lean build and validators; then continue clause-level review with section 8 (horizontal application) and section 9 (equality), keeping the Chapter 2 audit in constitutional order.
+
 ## 22 December 2026 — Verification update
 
 - The combined Lean build and repository guards passed on commit `c05afe8c2479f59fcbac71c5960d6ad1f1832eee`, workflow run `51160164571`. This run includes the Preamble/Chapter 1 model refinements, corrected Section 13 theorem names and review-log references, U006 guard, and Chapter 2 audit-validator changes.
