@@ -28,6 +28,23 @@ def provinces : List Province :=
 
 theorem republic_has_nine_provinces : provinces.length = 9 := by rfl
 
+/-- The Eleventh Amendment replaced the historical provincial name
+"Northern Province" with "Limpopo" in section 103(1)(g). This small
+lineage type keeps the former name historical rather than treating it as a
+tenth or current province. -/
+inductive EleventhAmendmentProvinceName where
+  | northernProvince
+  | limpopo
+  deriving DecidableEq, Repr
+
+def eleventhAmendmentProvinceName : EleventhAmendmentProvinceName := .limpopo
+
+theorem eleventh_amendment_renames_northern_province_to_limpopo :
+    eleventhAmendmentProvinceName = .limpopo := by rfl
+
+theorem current_province_list_uses_limpopo_not_northern_province :
+    Province.limpopo ∈ provinces := by simp [provinces]
+
 /-- Ontology: `ZA-CONST:Competence`. Section 104(1)(b): the
 four distinct textual bases for provincial legislation. Schedule 4 and
 Schedule 5 remain separate categories; express national assignment and
@@ -947,7 +964,8 @@ def ProvincialLocalGovernmentIntervention.valid
     i.councilMayRecommendMeasures) ∧
   (i.dissolvesCouncilUnderExceptionalCircumstances →
     i.dissolutionNoticeImmediatelySubmitted ∧
-    i.daysUntilDissolutionEffective = 14) ∧
+    i.daysUntilDissolutionEffective = 14 ∧
+    ¬ i.dissolutionSetAsideWithin14Days) ∧
   (i.budgetOrRevenueApprovalFailure →
     i.mandatoryBudgetIntervention ∧ i.budgetOrRevenueMeasuresApproved ∧
     i.budgetInterventionDissolvesCouncil ∧
@@ -968,7 +986,8 @@ def ProvincialLocalGovernmentIntervention.valid
     i.municipalityAdmitsInabilityToMeetObligations) →
     i.subsection4Or5NoticeWithinSevenDays) ∧
   ((i.budgetOrRevenueApprovalFailure ∨
-    i.financialCrisisOrSeriousPersistentMaterialBreach) ∧
+    i.financialCrisisOrSeriousPersistentMaterialBreach ∨
+    i.municipalityAdmitsInabilityToMeetObligations) ∧
     i.provincialExecutiveCannotOrDoesNotOrInadequatelyExercisesPowers →
     i.nationalExecutiveMustInterveneIfProvinceFails)
 
@@ -1032,7 +1051,8 @@ theorem section139_dissolution_requires_immediate_notice_and_14_day_period
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
     (hDissolve : i.dissolvesCouncilUnderExceptionalCircumstances) :
     i.dissolutionNoticeImmediatelySubmitted ∧
-      i.daysUntilDissolutionEffective = 14 := by
+      i.daysUntilDissolutionEffective = 14 ∧
+      ¬ i.dissolutionSetAsideWithin14Days := by
   rcases h with ⟨_, _, _, _, _, hNotice, _, _, _, _, _⟩
   exact hNotice hDissolve
 
@@ -1068,7 +1088,8 @@ theorem section139_national_executive_must_intervene_if_province_fails
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
     (hProvincialFailure :
       (i.budgetOrRevenueApprovalFailure ∨
-        i.financialCrisisOrSeriousPersistentMaterialBreach) ∧
+        i.financialCrisisOrSeriousPersistentMaterialBreach ∨
+        i.municipalityAdmitsInabilityToMeetObligations) ∧
       i.provincialExecutiveCannotOrDoesNotOrInadequatelyExercisesPowers) :
     i.nationalExecutiveMustInterveneIfProvinceFails := by
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hNational⟩
