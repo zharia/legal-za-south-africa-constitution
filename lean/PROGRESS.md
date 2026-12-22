@@ -1,3 +1,12 @@
+## 22 December 2026 — Sections 25–27 refinement
+
+- Section 25(1): separated the independent no-arbitrary-deprivation rule from the conditional law-of-general-application/non-arbitrariness test for an actual deprivation. Added `Section25UniversalPropertyProtection`, person-indexed holder/deprivation predicates and a bridge to the compact `PropertyDeprivation` record.
+- Section 25(5): split the land-access duty into reasonable legislative measures and reasonable other measures, both within available resources. Updated the non-conflation theorem so both measure forms are required while section 25(9)'s separate enactment duty remains independent.
+- Section 26: added `Section26UniversalHousingEntitlement` for everyone's access-to-adequate-housing right. Refined the case model to distinguish reasonable legislative and other measures within available resources; updated the eviction safeguard theorem.
+- Section 27: added `Section27UniversalSocialRightsEntitlement` for core access rights, conditional appropriate social assistance and emergency medical treatment. Reworked `SocialRightsGuarantee.complete` so legislative measures, other measures, resource availability and progressive realisation are indexed by each access right, instead of a single global assertion.
+- Updated the Chapter 2 clause audit and section review log. These are normative models and conditional structures, not findings of actual State compliance or adequacy.
+- CI verification remains pending after the latest corrections.
+
 ## 22 December 2026 — Sections 21–23 refinement
 
 - Section 21: linked the universal person-indexed movement/exit and citizen-only entry/residence/passport model to the compact `MovementAndResidenceRight` record through `atPerson` and a theorem proving the compact guarantee.
