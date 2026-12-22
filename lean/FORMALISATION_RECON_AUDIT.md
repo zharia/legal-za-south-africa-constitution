@@ -22,6 +22,12 @@ The current system is best described as a source-traceable, partially formalised
 - The ontology contains 30 entity concepts and 22 relationships. Its mapping register has 68 artifact mappings, including 18 declaration-linked mappings.
 - The latest Lean workflow for this audited commit, run **51154837157**, completed successfully. The build and configured repository guards passed. The paired deployment workflow's pre-check passed, but the actual deployment job was skipped.
 
+### Sections 13 and 15 — category-to-entitlement reconciliation
+
+- **Section 13:** the three prohibition categories (slavery, servitude and forced labour) were listed and individually universally quantified, but the source catalogue was not connected by a single constructor-to-predicate mapping. Added `Section13UniversalProhibitions.includedProhibition`, a theorem covering every listed category and a duplicate-free catalogue proof. Updated unnumbered record U006 and the review log.
+- **Section 15(1):** added the corresponding constructor-to-predicate mapping for conscience, religion, thought, belief and opinion, a universal coverage theorem and a duplicate-free catalogue proof. Updated the clause audit and review log.
+- Both changes close source-catalogue traceability gaps, not substantive doctrinal questions. The boundaries of the protected categories, statutory effects, limitations and fact-specific applications remain open.
+
 ### Section 15 — constructor-to-entitlement reconciliation
 
 - Section 15(1) already had five separate universal person-indexed freedoms and one theorem per freedom, but the five-constructor source catalogue was not formally connected to those five predicates. Added `Section15UniversalFreedoms.includedFreedom`, a theorem that every catalogue constructor maps to a universally held freedom, and a duplicate-free proof for the catalogue.
