@@ -140,6 +140,14 @@ Two additional semantic boundaries are now on the open list:
 - **Section 12 inclusion relation:** the detailed model enumerates the five section 12(1) protections and three section 12(2) integrity guarantees, but the current record does not encode the textual relationship that those listed protections are included within the respective umbrella rights of freedom and security, and bodily and psychological integrity. The entries are distinct, but their parent/part relationship is not yet formalised.
 - **Section 7 discharge terminology:** `Section7DutyDischargeRecord.valid` is a conditional implication from a supplied `criterionEstablished` proposition to the duty-specific criterion. It is not a proof that the duty is applicable or discharged. The matrix correctly leaves all 108 cells unassessed, but the record's name should not be mistaken for a substantive discharge result.
 
+### Sections 32–35 — access, administrative justice and procedural holder classes
+
+- **Section 32:** added a person/information-indexed model. State-held information has no additional rights-purpose condition; information held by another person is accessible where required to exercise or protect a right. The two limbs have separate universal theorems.
+- **Section 33:** added a person/action-indexed administrative-action model and a projection to the case-level record. Lawfulness, reasonableness and procedural fairness apply when action affects the person; written reasons are separately triggered by adverse effect on that person's rights. The section 33(3) national legislative framework remains a distinct State duty.
+- **Section 34:** added a universal person/dispute model for disputes capable of resolution by application of law and updated unnumbered record U012. Appropriateness and independence of a particular forum remain legal inputs.
+- **Section 35:** introduced explicit arrested, detained and accused holder classes. The twelve arrest/detention catalogue entries are partitioned into six arrested-person and six detained-person rights; the seventeen fair-trial rights remain a distinct accused-person catalogue. A universal holder model and projection theorems preserve the stage boundaries.
+- These refinements do not resolve case-specific standards, procedural thresholds, remedies, implementing legislation, binding precedent or factual application.
+
 ### Sections 28–31 — child, education, language and community holder scope
 
 - **Section 28(1):** added a person-indexed child-rights model that binds every child to each of the thirteen listed rights. The list is checked for exact cardinality and no duplicates. Paragraphs (f), (g), (j) and (k) retain their distinct conditional structures. Section 28(2)'s best-interests principle is now conditional on the matter concerning a child; section 28(3)'s under-18 definition remains separate.
