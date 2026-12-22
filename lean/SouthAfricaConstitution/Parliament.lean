@@ -724,6 +724,7 @@ structure TenthAmendmentPartyChangeRetention where
   nominatingPartySeats : Nat
   participatingMembersLeavingDuringWindow : Nat
   memberJoinsDifferentParty : Prop
+  newPartyParticipationStatusDoesNotBarRetention : Prop
   newPartyAcceptedMemberInWriting : Prop
   memberNotifiesSpeakerInWriting : Prop
   ordinaryWindowOpen : Prop
@@ -738,6 +739,7 @@ def TenthAmendmentPartyChangeRetention.thresholdSatisfied
 def TenthAmendmentPartyChangeRetention.valid
     (p : TenthAmendmentPartyChangeRetention) : Prop :=
   p.memberJoinsDifferentParty ∧
+  p.newPartyParticipationStatusDoesNotBarRetention ∧
   p.newPartyAcceptedMemberInWriting ∧
   p.memberNotifiesSpeakerInWriting ∧
   p.ordinaryWindowOpen ∧
@@ -769,6 +771,7 @@ structure TenthAmendmentPartyReorganisation where
   partyActsOnlyOnceInWindow : Prop
   writtenNoticeToSpeaker : Prop
   writtenConfirmationOfMembersAndAcceptance : Prop
+  otherPartyParticipationStatusDoesNotBarReorganisation : Prop
   resultingSeatsAllocatedToRepresentedParty : Prop
   membersRemainMembersOfLegislature : Prop
 
@@ -787,6 +790,7 @@ def TenthAmendmentPartyReorganisation.valid
   p.partyActsOnlyOnceInWindow ∧
   p.writtenNoticeToSpeaker ∧
   p.writtenConfirmationOfMembersAndAcceptance ∧
+  p.otherPartyParticipationStatusDoesNotBarReorganisation ∧
   p.thresholdSatisfied ∧
   p.resultingSeatsAllocatedToRepresentedParty ∧
   p.membersRemainMembersOfLegislature
@@ -856,6 +860,7 @@ specified procedural safeguards and item 5 continued to apply. -/
 structure TenthAmendmentInitialTransition where
   withinFirst15DaysAfterScheduleCommencement : Prop
   memberMayChangePartyOrPartyMayReorganise : Prop
+  newOrOtherPartyParticipationStatusDoesNotBarTransition : Prop
   membersRemainInLegislature : Prop
   seatsAllocatedToNewOrResultingParty : Prop
   noTenPercentThresholdApplies : Prop
@@ -866,6 +871,7 @@ def TenthAmendmentInitialTransition.valid
     (t : TenthAmendmentInitialTransition) : Prop :=
   t.withinFirst15DaysAfterScheduleCommencement →
     t.memberMayChangePartyOrPartyMayReorganise ∧
+    t.newOrOtherPartyParticipationStatusDoesNotBarTransition ∧
     t.membersRemainInLegislature ∧
     t.seatsAllocatedToNewOrResultingParty ∧
     t.noTenPercentThresholdApplies ∧
@@ -902,7 +908,7 @@ structure TenthAmendmentScheduleLineage where
   municipalSchedule6ARenumberedAs6BByTenth : Prop
   municipalSchedule6BRepealedByFifteenth : Prop
   fourteenthAndFifteenthRepealsEffective17April2009 : Prop
-  currentConstitutionContainsNeitherSchedule : Prop
+  currentConstitutionHasNoOperativeSchedule6AOr6B : Prop
 
 def TenthAmendmentScheduleLineage.valid
     (l : TenthAmendmentScheduleLineage) : Prop :=
@@ -912,7 +918,7 @@ def TenthAmendmentScheduleLineage.valid
   l.municipalSchedule6ARenumberedAs6BByTenth ∧
   l.municipalSchedule6BRepealedByFifteenth ∧
   l.fourteenthAndFifteenthRepealsEffective17April2009 ∧
-  l.currentConstitutionContainsNeitherSchedule
+  l.currentConstitutionHasNoOperativeSchedule6AOr6B
 
 theorem tenth_amendment_initial_window_has_no_ten_percent_threshold
     (t : TenthAmendmentInitialTransition) (h : t.valid)
