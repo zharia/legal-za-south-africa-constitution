@@ -521,3 +521,10 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - Section 17's single operative sentence is an unnumbered text span, already reconciled in U007. Removed its erroneous duplicate entry from the numbered Chapter 2 audit and the PARTIAL remediation queue; retain the existing section-level review record and unnumbered-text classification.
 - Section 18's universal holder is now explicit in Lean: `Section18UniversalAssociationEntitlement (Person)` quantifies the freedom-of-association guarantee over an arbitrary person, with a kernel-checked projection theorem. Updated U008 and the Section 18 review record.
 - No ontology concept change was required: the work refines the existing right-bearing person and right concepts. Final verification is pending on the combined commit.
+
+
+## 22 December 2026 — Section 19(1) political-choice formalisation
+
+- Added a person-indexed citizen entitlement for the general freedom of political choice and each of the three included rights in section 19(1), with four direct proof projections.
+- Reconciled the four section 19(1) Chapter 2 audit and remediation records with the full section-level declaration inventory. Preserved the distinction between subsections (2) and (3) and the adult-citizen scope in subsection (3).
+- The work remains source-text formalisation, not a determination of electoral-law compliance, party-registration eligibility, campaign restrictions or any particular person's legal status.

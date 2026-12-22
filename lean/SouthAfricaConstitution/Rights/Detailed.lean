@@ -248,6 +248,51 @@ def section19PoliticalChoiceActivities : List PoliticalChoiceActivity :=
 theorem section19_has_three_listed_political_choice_activities :
     section19PoliticalChoiceActivities.length = 3 := by rfl
 
+/-- Section 19(1): every citizen has the general freedom of political choice
+and each of the three expressly included political-choice entitlements. -/
+structure Section19PoliticalChoiceEntitlement (Person : Type) where
+  citizen : Person → Prop
+  freeToMakePoliticalChoices : Person → Prop
+  mayFormPoliticalParty : Person → Prop
+  mayParticipateOrRecruitForPoliticalParty : Person → Prop
+  mayCampaignForPoliticalPartyOrCause : Person → Prop
+
+def Section19PoliticalChoiceEntitlement.guaranteed
+    {Person : Type} (r : Section19PoliticalChoiceEntitlement Person) : Prop :=
+  ∀ person, r.citizen person →
+    r.freeToMakePoliticalChoices person ∧
+    r.mayFormPoliticalParty person ∧
+    r.mayParticipateOrRecruitForPoliticalParty person ∧
+    r.mayCampaignForPoliticalPartyOrCause person
+
+theorem section19_every_citizen_is_free_to_make_political_choices
+    {Person : Type} (r : Section19PoliticalChoiceEntitlement Person)
+    (person : Person) (hCitizen : r.citizen person)
+    (h : r.guaranteed) :
+    r.freeToMakePoliticalChoices person :=
+  (h person hCitizen).1
+
+theorem section19_every_citizen_may_form_political_party
+    {Person : Type} (r : Section19PoliticalChoiceEntitlement Person)
+    (person : Person) (hCitizen : r.citizen person)
+    (h : r.guaranteed) :
+    r.mayFormPoliticalParty person :=
+  (h person hCitizen).2.1
+
+theorem section19_every_citizen_may_participate_or_recruit_for_political_party
+    {Person : Type} (r : Section19PoliticalChoiceEntitlement Person)
+    (person : Person) (hCitizen : r.citizen person)
+    (h : r.guaranteed) :
+    r.mayParticipateOrRecruitForPoliticalParty person :=
+  (h person hCitizen).2.2.1
+
+theorem section19_every_citizen_may_campaign_for_political_party_or_cause
+    {Person : Type} (r : Section19PoliticalChoiceEntitlement Person)
+    (person : Person) (hCitizen : r.citizen person)
+    (h : r.guaranteed) :
+    r.mayCampaignForPoliticalPartyOrCause person :=
+  (h person hCitizen).2.2.2
+
 structure CitizenPoliticalChoice where
   citizen : Prop
   freeToMakePoliticalChoices : Prop

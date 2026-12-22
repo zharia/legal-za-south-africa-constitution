@@ -2136,3 +2136,12 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Extended Section 18's existing `FreedomOfAssociation` proposition with `Section18UniversalAssociationEntitlement (Person)` and a direct theorem establishing the entitlement for an arbitrary person. This makes the source's universal holder explicit without adding citizenship, association purpose or other unstated restrictions.
 - Updated U008 and the Section 18 review log to reference the person-indexed model. Section 18 remains source-modelled and historical-source-only; doctrinal scope, statutory interactions, precedent, current-law reconciliation and fact-specific application remain outside this source-text proof.
 - The relevant acceptance gate is the complete Lean build and repository validators, including exact Chapter 2 audit cardinality (239) and remediation queue parity (1,555 PARTIAL numbered clauses). No CI success is claimed until the combined run passes.
+
+
+## Section 19(1) — universal political-choice entitlements (22 December 2026)
+
+- Rechecked `en/02.md` lines 98–101 and the existing section 19 model. The prior activity catalogue distinguished the three examples, but the model did not explicitly guarantee each included entitlement to every citizen.
+- Added `Section19PoliticalChoiceEntitlement (Person)` with a citizen predicate, the general freedom of political choice, and three separate person-indexed entitlements: forming a political party; participating in party activities or recruiting members; and campaigning for a party or cause.
+- Added four direct projection theorems, one for the general freedom and each included entitlement. The model does not turn the three activities into cumulative duties or conditions for exercising political choice.
+- Updated all four section 19(1) audit and remediation records and the existing section 19 review entry. All eight section 19 source records remain PARTIAL / HISTORICAL_SOURCE_ONLY; subsections (2) and (3), including adult-citizen electoral rights, remain distinct and are not upgraded by this increment.
+- Remaining work includes statutory/electoral administration, party registration, campaign regulation, eligibility rules, binding precedent, section 36, current-law/amendment reconciliation and fact-specific application. Final Lean and repository verification is pending.
