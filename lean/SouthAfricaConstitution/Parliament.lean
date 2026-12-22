@@ -155,6 +155,20 @@ def legislativeAuthorityAllocation :
 theorem legislative_authority_has_three_spheres :
     legislativeAuthorityAllocation.length = 3 := by rfl
 
+theorem section43_every_sphere_has_its_constitutional_institution :
+    ∀ sphere : LegislativeSphere,
+      ∃ institution : LegislativeInstitution,
+        (sphere, institution) ∈ legislativeAuthorityAllocation := by
+  intro sphere
+  cases sphere <;> simp [legislativeAuthorityAllocation]
+
+theorem section43_every_legislative_institution_is_allocated :
+    ∀ institution : LegislativeInstitution,
+      ∃ sphere : LegislativeSphere,
+        (sphere, institution) ∈ legislativeAuthorityAllocation := by
+  intro institution
+  cases institution <;> simp [legislativeAuthorityAllocation]
+
 /-- Section 46(1): National Assembly membership bounds and electoral-system
 requirements. -/
 structure NationalAssemblyElection where
