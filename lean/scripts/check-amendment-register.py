@@ -59,12 +59,13 @@ def check_chronological_replay_matrix() -> None:
         + [f"A03-{n:02d}" for n in range(1, 4)]
         + [f"A04-{n:02d}" for n in range(1, 3)]
         + [f"A05-{n:02d}" for n in range(1, 3)]
+        + [f"A06-{n:02d}" for n in range(1, 21)]
     )
     actual_ids = [row.get("instrument_id", "") for row in rows]
     if actual_ids != expected_ids:
         raise SystemExit(
-            "AMENDMENT_REPLAY.tsv must contain the ordered 17-effect replay "
-            f"for Amendments 1–5; found {actual_ids}"
+            "AMENDMENT_REPLAY.tsv must contain the ordered 37-effect replay "
+            f"for Amendments 1–6; found {actual_ids}"
         )
     required = (
         "act", "gazette_date", "effective_date", "target", "change_kind",
@@ -86,8 +87,8 @@ def check_chronological_replay_matrix() -> None:
                 f"AMENDMENT_REPLAY.tsv {row['instrument_id']} has an unqualified model gap"
             )
     print(
-        "Validated chronological amendment replay for 17 effects across the "
-        "First to Fifth Amendment Acts; later amendments and legal review remain open."
+        "Validated chronological amendment replay for 37 effects across the "
+        "First to Sixth Amendment Acts; later amendments and legal review remain open."
     )
 
 
@@ -153,6 +154,37 @@ def main() -> None:
     require("SouthAfricaConstitution/Judiciary.lean", [
         "section178_one_k_allows_each_officeholder_to_designate_alternate",
     ])
+    require("SouthAfricaConstitution/Parliament.lean", [
+        "Section51FirstSitting",
+        "Section64ElectionPresidingAuthority",
+        "section64_4_presiding_authority_for_elections",
+    ])
+    require("SouthAfricaConstitution/Executive.lean", [
+        "DeputyMinisterAppointments",
+        "section93_at_most_two_deputy_ministers_from_outside",
+    ])
+    require("SouthAfricaConstitution/Judiciary.lean", [
+        "section167_composition_and_minimum_panel",
+        "section168_sca_composition_is_statutorily_determined",
+        "section174_senior_appointments_follow_consultation_routes",
+        "section175_acting_constitutional_court_appointment_conditions",
+        "section176_tenure_and_remuneration_protections",
+    ])
+    require("SouthAfricaConstitution/Finance.lean", [
+        "structure MunicipalLoan",
+        "def MunicipalLoan.valid",
+    ])
+    require("SouthAfricaConstitution/Schedules.lean", [
+        "Schedule3Rulemaking",
+        "item16_sixth_amendment_judicial_office_transition",
+        "schedule2_has_six_numbered_items",
+    ])
+    matrix = (ROOT / "AMENDMENT_REPLAY.tsv").read_text(encoding="utf-8")
+    for gap_id in ("A06-02", "A06-03", "A06-04"):
+        if f"{gap_id}\\t" not in matrix or "PARTIAL_MODEL_GAP" not in next(
+            line for line in matrix.splitlines() if line.startswith(gap_id + "\\t")
+        ):
+            raise SystemExit(f"{gap_id} must remain explicitly classified as a partial model gap")
     require("SouthAfricaConstitution/Chapter9.lean", [
         "southAfricanHumanRightsCommission",
         "SouthAfricanHumanRightsCommissionFunctions",
