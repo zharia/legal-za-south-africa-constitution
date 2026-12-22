@@ -320,21 +320,6 @@ theorem section19_all_listed_activities_belong_to_political_choice :
   intro activity _membership
   cases activity <;> rfl
 
-theorem section19_every_included_activity_is_guaranteed_to_each_citizen
-    {Person : Type} (r : Section19PoliticalChoiceEntitlement Person) :
-    ∀ activity person, r.citizen person →
-      r.includedActivity activity person := by
-  intro activity person hCitizen
-  cases activity with
-  | formPoliticalParty =>
-      exact section19_every_citizen_may_form_political_party r person hCitizen r.guaranteed
-  | participateOrRecruitForParty =>
-      exact section19_every_citizen_may_participate_or_recruit_for_political_party
-        r person hCitizen r.guaranteed
-  | campaignForPartyOrCause =>
-      exact section19_every_citizen_may_campaign_for_political_party_or_cause
-        r person hCitizen r.guaranteed
-
 def Section19PoliticalChoiceEntitlement.guaranteed
     {Person : Type} (r : Section19PoliticalChoiceEntitlement Person) : Prop :=
   ∀ person, r.citizen person →
@@ -370,6 +355,21 @@ theorem section19_every_citizen_may_campaign_for_political_party_or_cause
     (h : r.guaranteed) :
     r.mayCampaignForPoliticalPartyOrCause person :=
   (h person hCitizen).2.2.2
+
+theorem section19_every_included_activity_is_guaranteed_to_each_citizen
+    {Person : Type} (r : Section19PoliticalChoiceEntitlement Person) :
+    ∀ activity person, r.citizen person →
+      r.includedActivity activity person := by
+  intro activity person hCitizen
+  cases activity with
+  | formPoliticalParty =>
+      exact section19_every_citizen_may_form_political_party r person hCitizen r.guaranteed
+  | participateOrRecruitForParty =>
+      exact section19_every_citizen_may_participate_or_recruit_for_political_party
+        r person hCitizen r.guaranteed
+  | campaignForPartyOrCause =>
+      exact section19_every_citizen_may_campaign_for_political_party_or_cause
+        r person hCitizen r.guaranteed
 
 /-- A compact per-person/per-body electoral record. The explicit
 implication prevents the adult-citizen entitlements from being detached
