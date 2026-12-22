@@ -486,7 +486,7 @@ theorem adultCitizenElectoralRightIncludesVoteAndSecretBallot
     (h : r.guaranteed)
     (hAdultCitizen : r.adultCitizen) :
     r.mayVoteInLegislativeElection ∧ r.voteInSecret := by
-  have hRights := h.2.2.2 hAdultCitizen
+  have hRights := h.2.2 hAdultCitizen
   exact ⟨hRights.1, hRights.2.1⟩
 
 /-- Section 20: citizenship may not be taken from a citizen. -/
