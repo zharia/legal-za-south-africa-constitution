@@ -513,7 +513,7 @@ theorem section20_no_citizen_may_be_deprived_of_citizenship
 citizenship protection, not an independent premise. -/
 def Section20UniversalCitizenshipProtection.atPerson
     {Person : Type} (right : Section20UniversalCitizenshipProtection Person)
-    (person : Person) : SouthAfricaConstitution.Rights.CitizenshipNonDeprivation :=
+    (person : Person) : CitizenshipNonDeprivation :=
   { personIsCitizen := right.citizen person
     citizenshipNotDeprived := ¬ right.deprivedOfCitizenship person }
 
@@ -521,6 +521,7 @@ theorem section20_universal_model_instantiates_compact_record
     {Person : Type} (right : Section20UniversalCitizenshipProtection Person)
     (person : Person) :
     (right.atPerson person).compliant := by
+  change right.citizen person → ¬ right.deprivedOfCitizenship person
   intro hCitizen
   exact right.protection person hCitizen
 
