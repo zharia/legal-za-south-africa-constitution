@@ -1,3 +1,11 @@
+## 22 December 2026 — Sections 12 and 14 catalogue completeness
+
+- Section 12(1): added duplicate-free and exhaustive-relative-to-type proofs for all five freedom/security catalogue constructors.
+- Section 12(2): added the corresponding proofs for all three bodily/psychological integrity catalogue constructors. The separate umbrella-right mappings remain unchanged.
+- Section 14: added duplicate-free and exhaustive-relative-to-type proofs for all four privacy catalogue constructors in `Rights.lean`.
+- Updated Chapter 2 audit and review-log anchors; added the new proof anchors to the theorem-dependency CI guard.
+- The latest workflow for the guard changes is still running; no green result is claimed for these additions yet.
+
 ## 22 December 2026 — Section 38 remedy relationship refinement
 
 - Added `Section38RemedialPower.declarationOfRightsIsIncludedInAppropriateRelief` and `section38_declaration_of_rights_is_a_form_of_appropriate_relief`, connecting the expressly named declaration-of-rights option to the general appropriate-relief power.
