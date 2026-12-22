@@ -179,6 +179,13 @@ Two additional semantic boundaries are now on the open list:
 - **Section 39:** mandatory consideration of international law is distinguished from permissive consideration of foreign law. The spirit, purport and objects duties are represented separately for legislation interpretation and common/customary-law development. The three instruction, founding-value, development-task and additional-right-source catalogues now have uniqueness checks.
 - The review of sections 36–39 is a structural and proof-strength audit, not a determination of a concrete limitation, emergency, standing issue, remedy or interpretation dispute.
 
+### Section 37 — qualifying threats and judicial-review scope
+
+- Added an explicit six-constructor catalogue for the qualifying emergency-threat categories, with cardinality, duplicate-freedom and completeness proofs.
+- Corrected the reviewable-matter constructor to cover legislation or **any other action** consequent on an emergency declaration, rather than narrowing the constitutional text to executive action.
+- The Section 37(2) extension model now carries the underlying declaration and requires that declaration to satisfy the initial validity predicate. The three-month cap, first/subsequent voting thresholds and public-debate requirement remain separate.
+- These are textual-structure controls. They do not establish that an emergency exists, that the national-life threshold is met, or that a real measure is necessary, strictly required or compliant with international law.
+
 ### Sections 38–39 — standing capacity and interpreter triggers
 
 - **Section 38:** the earlier generic claim carried a five-way `StandingBasis` value but did not prove that the actor satisfied the selected basis. Added five actor-capacity predicates in `Section38StandingFacts`, a constructor-specific mapping, and `Section38GroundedEnforcementClaim` whose access predicate requires the actor's corresponding fact, an alleged infringement/threat and competent-court availability. The generic record now also carries an explicit standing-established premise. This is a structural correction; it does not determine the doctrinal threshold for each category.
