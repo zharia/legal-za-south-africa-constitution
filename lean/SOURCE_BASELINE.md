@@ -111,19 +111,31 @@ the stale Chapter 1 transcription or commemorative PDF.
   https://justice.gov.za/legislation/notices/2026/20260702-g54933-gon324-Constitution-18th-Amendment-Act-commencement.pdf
 - Department of Justice Acts index (lists commencement as 26 March 2026):
   https://www.justice.gov.za/legislation/acts/acts_full.html
-- Department of Justice amendments page (lists eighteen enacted Acts and Bills 19–25; text as at 3 December 2026):
+- Department of Justice amendments page (still lists eighteen enacted Acts and Bills 19–25; text as at 3 December 2026, rechecked 22 December 2026):
   https://www.justice.gov.za/constitution/amendments.html
+- Parliament Bills Before Parliament, 11 December 2026:
+  https://www.parliament.gov.za/storage/app/media/Docs/bbp/01ls62wghjbl5osvllwndzs4nugnmnyl3l.pdf
+- Parliament Order Paper 66–2026, 10 December 2026:
+  https://www.parliament.gov.za/storage/app/media/Docs/order_pap/01pv5mf2gtehzitettwje3h6evgaxeruox.pdf
+- Constitution Twenty-Fifth Amendment Bill B37-2026:
+  https://www.justice.gov.za/legislation/bills/2026-B37-Constitution_25th_AB-PrivateMembersBill.pdf
 
 ## Amendment inventory
 
 The Department of Justice amendments page, marked "Text as at 3 December
-2026", lists eighteen enacted Amendment Acts and separately lists the
-Nineteenth through Twenty-Fifth Amendment proposals as Bills/draft Bills.
-The Twenty-Fifth Amendment Bill (B37-2026), introduced 2 December 2026,
-proposes repeal of section 235; it is not an enacted amendment on the
-published status page. The enacted amendment inventory and pending proposals
-are tracked in `AMENDMENT_REGISTER.md`; individual textual effects and
-commencement dates still require instrument-level review.
+2026" and rechecked on 22 December 2026, still lists eighteen enacted
+Amendment Acts and separately lists the Nineteenth through Twenty-Fifth
+Amendment proposals as Bills/draft Bills. The Twenty-Fifth Amendment Bill
+(B37-2026), introduced 2 December 2026, proposes repeal of section 235; the
+Justice page lists it as a Bill and Parliament's 10 December Order Paper lists
+it as referred to the Joint Tagging Mechanism. B13-2026 remains listed as a
+Bill by Justice; Parliament's tracker stage display and its 11 December Bills
+Before Parliament list are not consistent about its latest stage. No Gazette
+enactment/commencement instrument for either B13-2026 or B37-2026 was
+identified. Neither proposal is treated as operative law. The enacted
+amendment inventory and pending proposals are tracked in
+`AMENDMENT_REGISTER.md`; individual textual effects and commencement dates
+still require chronological model replay and legal review.
 
 
 ## Additional section-heading defects in the supplied Markdown
