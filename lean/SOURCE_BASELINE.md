@@ -132,7 +132,7 @@ it as referred to the Joint Tagging Mechanism. B13-2026 remains listed as a
 Bill by Justice; Parliament's tracker stage display and its 11 December Bills
 Before Parliament list are not consistent about its latest stage. No Gazette
 enactment/commencement instrument for either B13-2026 or B37-2026 was
-identified. Neither proposal is treated as operative law. The enacted
+identified. Each remains a Bill and it is not an enacted amendment; neither proposal is treated as operative law. The enacted
 amendment inventory and pending proposals are tracked in
 `AMENDMENT_REGISTER.md`; individual textual effects and commencement dates
 still require chronological model replay and legal review.
