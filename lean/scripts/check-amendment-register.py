@@ -194,6 +194,7 @@ def check_chronological_replay_matrix() -> None:
         "tenth_amendment_party_change_requires_ten_percent",
         "TenthAmendmentPartyReorganisation.valid",
         "tenth_amendment_reorganisation_threshold_distinguishes_merger",
+        "tenth_amendment_merger_is_not_subject_to_ten_percent_threshold",
         "TenthAmendmentOrdinaryWindowAndSafeguards.valid",
         "TenthAmendmentPostWindowReconstitution.valid",
         "TenthAmendmentInitialTransition.valid",
