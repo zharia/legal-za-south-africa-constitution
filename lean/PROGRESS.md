@@ -2231,7 +2231,7 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 
 ## Section 25 — clause audit reconciled to existing property model (22 December 2026)
 
-- Reconciled all 19 Section 25 source records (subsections 1–9 and the operative nested paragraphs) against the existing detailed Lean model rather than creating duplicate property abstractions.
+- Reconciled all 18 Section 25 source records (subsections 1–9 and the operative nested paragraphs) against the existing detailed Lean model rather than creating duplicate property abstractions.
 - Replaced misleading section-level-only audit descriptions with clause-specific mappings for deprivation/non-arbitrariness; expropriation authority, purpose/public interest and compensation route; just-and-equitable compensation and its five listed circumstances; the section-wide property/public-interest meanings; land access; tenure security; restitution/redress; land/water reform and section 36(1); and Parliament's distinct subsection (9) enactment duty.
 - Preserved the legal distinctions in the model: deprivation is not equated with expropriation; compensation payable is not represented as payment already made; listed subsection (3) circumstances are considered when relevant rather than presumed universally relevant; the subsection (5) resource qualifier remains local to that clause; and subsection (9) is not a precondition to subsections (5)–(8).
 - Kept all 19 audit and remediation records PARTIAL / HISTORICAL_SOURCE_ONLY. This is deliberate: model traceability does not settle case-specific facts, the evaluative reasonableness/compensation standards, binding authority, implementing legislation, amendment currency or current-law effect.
