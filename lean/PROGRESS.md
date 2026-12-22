@@ -2062,3 +2062,9 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - The review log also contained an earlier Section 13 entry and the latest incremental entry had been appended rather than reconciled. Consolidated these into one complete Section 13 record containing the new universal-prohibition declarations. The log remains one entry per section, 7–39.
 - This correction is included in the final Section 14 validation cycle; prior failing CI runs are not represented as successful.
 - Follow-up normalisation: the repaired Section 12 record now conforms to the exact ten-column review-log schema; the review log has 33 unique section entries covering sections 7–39.
+
+## Section 14 Lean build correction
+
+- CI isolated one new compile defect: the detailed module could not resolve the core-module catalogue name `section14Protections` from its namespace. The catalogue and its four-item theorem already exist in the core rights module, so duplicating that cardinality theorem in the detailed module was unnecessary.
+- Removed the redundant detailed-module theorem and its declaration-map references. The four universal person-level entitlements and their projection theorems remain unchanged; the existing core catalogue continues to provide the four-category invariant.
+- The next complete build will validate this correction and the review-log schema repairs.
