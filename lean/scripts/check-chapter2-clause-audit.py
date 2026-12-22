@@ -71,15 +71,15 @@ def main() -> None:
             fail(f"line {number}: missing section-level review entry")
         declarations = [x.strip() for x in row["lean_declarations"].split(";") if x.strip()]
         expected = [x.strip() for x in section_review["declarations"].split(";") if x.strip()]
-        if any(declaration not in lean_text for declaration in declarations):
-            fail(f"line {number}: unresolved clause-level Lean declaration reference")
-        if any(declaration not in lean_text for declaration in expected):
-            fail(f"line {number}: unresolved section-level Lean declaration reference")
         lean_paths = [
             ROOT / p.strip().removeprefix("lean/")
             for p in section_review["lean_file"].split(";")
         ]
         lean_text = "\\n".join(p.read_text(encoding="utf-8") for p in lean_paths)
+        if any(declaration not in lean_text for declaration in declarations):
+            fail(f"line {number}: unresolved clause-level Lean declaration reference")
+        if any(declaration not in lean_text for declaration in expected):
+            fail(f"line {number}: unresolved section-level Lean declaration reference")
         for field in ("operative_rule_assessment", "unresolved_gap"):
             if not row[field].strip():
                 fail(f"line {number}: {field} must not be empty")
