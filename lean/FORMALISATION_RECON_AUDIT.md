@@ -268,6 +268,16 @@ The later amendment tranche and documentation audit changes the following findin
 The earlier measured coverage counts remain the latest recorded baseline unless the generated coverage scripts are rerun and produce different values. The latest documentation commit's Lean workflow must pass before these documentation edits are considered CI-verified. This follow-up is not a clause-by-clause legal correctness audit and does not close the ordered Preamble/Chapter 1 audit.
 
 
+## Repository-wide source-span and coverage reconciliation
+
+The current registers were compared rather than treated as interchangeable:
+
+- `CLAUSE_COVERAGE.tsv` contains 1,943 records: 243 section headings and 1,700 clause/text spans. The 1,700 spans classify as 64 `MODELLED`, 1,556 `PARTIAL` and 80 `UNASSESSED`.
+- `CLAUSE_REMEDIATION_QUEUE.tsv` contains 1,555 open rows because its validator covers numbered `PARTIAL` clause rows from Chapter 1–13 audits. The remaining 1,556th `PARTIAL` text span is section 82's unnumbered operative text; it is tracked separately as U033 in `UNNUMBERED_TEXT_REGISTER.tsv` with `MODEL_LINKED_REVIEW_REMAINS`. This is a scope distinction, not a missing queue row.
+- The 121-entry unnumbered register classifies 40 operative-text spans, 78 amendment/commencement provenance notes, two constitutional reference tables and one superseded-provision placeholder. U004's record-kind column had incorrectly contained the reconciliation status; it has been restored to `UNNUMBERED_OPERATIVE_TEXT`.
+- Six source headings are flagged for authoritative reconciliation: section 36 is headed "26"; section 52 is headed "53"; section 95 lacks the period after its number; section 146 has no number in its heading; section 192 is headed "193"; and section 226 has no number in its heading. The coverage index maps each to its canonical provision, but the Markdown source has not been silently rewritten. Verify each against the authoritative source, then correct the transcription and refresh the source-baseline hashes where warranted.
+- The 243 section-heading records include 237 `HEADING_LOCATED_UNASSESSED` entries. Heading discovery is not clause semantics or a current-law audit.
+
 ## Verification update
 
 The first audit tranche's Lean build and configured repository guards passed on commit `c05afe8c2479f59fcbac71c5960d6ad1f1832eee` (workflow run `51160164571`). The deployment pre-check passed (run `51160166961`); the actual deployment job was skipped. Later changes to the audit/progress documents do not alter Lean source or validator code.
