@@ -2905,3 +2905,9 @@ Refinement after initial CI review: the 10% calculation now expressly requires t
 - Official current text: https://www.justice.gov.za/legislation/constitution/chp04.html. The official Chapter 4 page confirms the current text of sections 52(2), 54 and 58(1), including the Deputy Minister coverage and the distinct non-voting and privilege rules.
 - The Eighteenth Amendment replay remains at 101 effects; the three Sixth Amendment gaps are now closed at the clause-model level. This does not close broader current-law/precedent reconciliation, source-hash verification or independent legal review.
 
+22 December 2026 — Replay and validator follow-through
+
+- Corrected the replay validator's A18-02 history field so it records the 26 March 2026 signature date explicitly, as it already did for A18-01; both rows now carry the same commencement qualification.
+- Corrected the validator's final replay diagnostic to report all 101 effects across eighteen enacted amendment Acts. The previous diagnostic still described the Eighteenth Amendment as outstanding.
+- The three Sixth Amendment clause-level gaps (A06-02, A06-03 and A06-04) are now marked CURRENT_RULE_REPRESENTED and are enforced by explicit model/proof checks.
+
