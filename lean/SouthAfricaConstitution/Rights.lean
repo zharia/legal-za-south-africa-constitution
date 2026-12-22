@@ -2161,7 +2161,7 @@ theorem king_victor_concurrence_records_equality_act_subsidiarity
     (h : r.capturesConcurrence) :
     r.EqualityActIsBenchmark ∧
     r.constitutionalSubsidiarityPrecludesCircumvention :=
-  ⟨h.2.1, h.2.2.2.2.2⟩
+  ⟨h.2.1, h.2.2.2.2⟩
 
 /-- Actor capacities are independent attributes, not mutually exclusive
 categories. In particular, the model does not decide by fiat whether a
