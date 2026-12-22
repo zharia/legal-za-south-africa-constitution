@@ -2402,3 +2402,19 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Strengthened repeated-review modelling: it now includes the detainee's express right to apply for further review after ten days, personal appearance, legal representation, representations against continued detention, State written reasons, and delivery of a copy at least two days before review. Added a proof anchor for the further-review application right.
 - Reconciled all 31 Section 37 clause records in the audit and remediation queue. Each row now identifies the specific operative model element or condition and its unresolved legal questions. Exact audit/queue parity is verified (31/31); every declaration in the review log resolves to Lean source.
 - Section 37 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not determine emergency-law validity in an actual event, complete international humanitarian-law obligations, proportionality or strict-necessity evidence, statutory implementation, judicial-review doctrine or case-specific remedies. Full Lean build and repository validators are pending.
+
+
+## Section 37 — successful full verification (22 December 2026)
+
+- Full Lean build and all repository validators passed for the strengthened extension and emergency-detention safeguards, 31 reconciled audit/queue rows and updated section review log on commit `6a8e79d35a036e8f1841491ddf4121819ed94d20`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51001285533).
+- Deployment pre-check passed; deployment was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51001286567).
+- Section 37 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Formal validation does not establish the lawfulness of any actual emergency, detention or derogation.
+
+## Section 38 — standing inventory and permissive remedial power clarified (22 December 2026)
+
+- Reviewed the five standing categories and existing approach-to-court and remedial models.
+- Identified a logical overstatement in `Section38RemedialPower.withinSection38`: it required both appropriate relief and a declaration of rights, despite the source making a declaration merely one possible form of relief.
+- Corrected the predicate so the availability of appropriate relief is independent of whether a declaration is granted. Added a witness theorem proving that appropriate relief may be available without a declaration of rights.
+- Added a completeness theorem proving that every constructor in the five-way `StandingBasis` type appears in the enumerated standing list.
+- Reconciled all six Section 38 audit/remediation rows with clause-specific standing references and remedial semantics; updated the review log. Audit/queue parity is exact (6/6), and all review-log declarations resolve to Lean source.
+- Section 38 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Standing thresholds, competent-court doctrine, costs, procedure, current remedial jurisprudence and case-specific application remain open. Full CI for the Section 38 changes is pending.
