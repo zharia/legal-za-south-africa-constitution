@@ -220,9 +220,11 @@ than reusing superseded historical counts.
 The pinned English Chapter 9 file labels the Broadcasting Authority heading as section 193, duplicating the following Appointments heading. The provision is constitutionally section 192. The generated source index assigns the Broadcasting Authority text to section 192 and preserves the source's `193` label as an explicit misnumbering note; the single operative sentence remains unnumbered source text and is not fabricated into a subsection. Section 193 remains Appointments. This source correction does not itself establish current-law amendment currency.
 
 
-### Chapter 13 source gap
+### Chapter 13 section 226 heading omission (not a source gap)
 
-The pinned English Chapter 13 source jumps from section 225 to section 227. Section 226's heading and text are absent from this snapshot. The canonical section index records section 226 as a source gap; no provision text is reconstructed from Finance.lean or another derivative model. The 112 source-ranged Chapter 13 clause audit rows therefore cover only the clauses actually present in the pinned source. This does not establish current-law currency.
+The pinned English Chapter 13 source contains the full section 226 operative text at `en/13.md` lines 167–174, under the unnumbered heading "Provincial Revenue Funds". The section number is omitted from the heading; the text itself is present. The source also contains the section 226 amendment and commencement notes at lines 176 and 179. The coverage index maps the heading by its unique title to constitutional section 226, and `CHAPTER13_CLAUSE_AUDIT.tsv` contains eight operative clause rows for section 226. Two associated amendment/commencement metadata spans are tracked separately. No section 226 text is reconstructed from `Finance.lean` or another derivative model.
+
+An earlier statement in this file that section 226's heading and body were absent was incorrect and is superseded by this source-line audit. Section 226 is a heading-number omission, not a missing-provision gap. This correction does not establish current-law currency.
 
 
 
