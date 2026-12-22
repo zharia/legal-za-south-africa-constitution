@@ -2308,3 +2308,19 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Refined the subsection (2) model so the Bill of Rights consistency qualification is conditional on exercise; it does not extinguish or condition the underlying non-denial entitlement.
 - Updated the Section 31 review log and all four Chapter 2 audit/remediation records. Audit/queue source-key, declaration, operative-assessment, gap and currency parity is exact (4/4).
 - The new model does not determine whether a particular person belongs to a protected community, the scope of collective exercise, the identity of duty-bearers, or the outcome of a conflict with another Bill of Rights provision. All four records remain PARTIAL / HISTORICAL_SOURCE_ONLY. Full CI and independent legal review remain pending.
+
+
+## Section 31 — non-denial and exercise-qualification verification (22 December 2026)
+
+- The revised Section 31 Lean model and four-row audit/remediation reconciliation compiled and passed the full repository validator workflow on commit `2ceabcfdc026a096f1468fec6d17567fa31a6f5c`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50996578976). Deployment pre-check passed; the deploy stage was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50996581074).
+- The section review log was subsequently updated to include the new declaration inventory and to state the outstanding legal questions. The current documentation-only commit is undergoing a further full workflow run.
+- Section 31 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Formal proof of the abstract rule is not a finding about an actual person's community membership or a particular exercise of the right.
+
+## Section 32 — access-to-information claim and implementation duty separated (22 December 2026)
+
+- Reviewed the existing Section 32 model and corrected a structural inconsistency: the individual section 32(1) access-claim structure contained a subsection (2) national-legislation field even though its comment and operative predicate said the implementation duty was separate.
+- Removed the implementation field from `AccessToInformationClaim` and introduced `AccessToInformationImplementation` as a separate model. The individual access claim therefore no longer depends structurally on enactment of implementing legislation.
+- The implementation model requires national legislation and treats burden-alleviation measures as optional; if provided, they must be reasonable. Added direct proof anchors for the mandatory legislation duty and the conditional reasonableness requirement.
+- Preserved the two section 32(1) access limbs: State-held information does not require a rights-purpose nexus; information held by another person must be required for the exercise or protection of rights. The existing theorems continue to prove these distinct conditions.
+- Updated the Section 32 review log and all four Chapter 2 audit/remediation rows. Audit/queue source-key, declaration, operative-assessment, gap and currency parity is exact (4/4); all new declaration references were independently checked against the Lean source.
+- All four records remain PARTIAL / HISTORICAL_SOURCE_ONLY. The content and adequacy of implementing legislation, scope of information held, third-party rights-purpose threshold, exclusions, privacy/confidentiality interaction, statutory remedies, current-law concordance and factual application remain open. Full CI for the Section 32 model and combined repository state is pending.
