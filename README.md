@@ -261,3 +261,6 @@ The repository-wide operating procedures, legal-method rules and completion crit
 
 
 The Section 9 authority review has been corrected to preserve separate majority and dissenting reasoning in *Mahlangu* and *Daniels*, and to model State/person capacities independently. See [Section 9 authority review](lean/SECTION9_AUTHORITY_REVIEW.md).
+
+
+Section 9 authority records now distinguish the *Mahlangu* and *Daniels* majority judgments from their separate dissenting opinions. The actor model no longer forces State capacity and section 9(4) person status into mutually exclusive categories. See [the Section 9 authority review](lean/SECTION9_AUTHORITY_REVIEW.md) and [progress log](lean/PROGRESS.md).
