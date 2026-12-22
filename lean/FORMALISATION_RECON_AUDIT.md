@@ -140,6 +140,12 @@ Two additional semantic boundaries are now on the open list:
 - **Section 12 inclusion relation:** the detailed model enumerates the five section 12(1) protections and three section 12(2) integrity guarantees, but the current record does not encode the textual relationship that those listed protections are included within the respective umbrella rights of freedom and security, and bodily and psychological integrity. The entries are distinct, but their parent/part relationship is not yet formalised.
 - **Section 7 discharge terminology:** `Section7DutyDischargeRecord.valid` is a conditional implication from a supplied `criterionEstablished` proposition to the duty-specific criterion. It is not a proof that the duty is applicable or discharged. The matrix correctly leaves all 108 cells unassessed, but the record's name should not be mistaken for a substantive discharge result.
 
+### Sections 10–11 — representation consistency
+
+- The unnumbered-text register identifies sections 10 and 11 as distinct operative spans. Their detailed universal models were accompanied by compact aggregate records (`DignityGuarantee` and `LifeGuarantee`) that had no formal relationship to the universal models. This allowed the two representations to drift.
+- Added `Section10DignityGuarantee.atPerson` and `Section11UniversalLifeRight.atPerson`, with theorems proving that each compact per-person record is instantiated from the corresponding universal model. The compact structures are now derived views, not independent premises.
+- Updated U004/U005 in the unnumbered-text register and the section review log with the new source-to-model anchors. This is a consistency link, not a promotion of the unnumbered entries to a claim of doctrinal completeness or current-law certification.
+
 ### Sections 8–9 — second-pass findings
 
 - **Section 8(3)(a), extent of legislative effect:** the former model used one global proposition for whether legislation gives effect to a right. That loses the clause's express "to the extent" qualification where legislation may give effect in some respects but not others. `CommonLawRightsDevelopment` is now indexed by an abstract `Extent`; its duty predicate is checked independently at each extent, requiring the common-law application/development route only where legislation does not give effect. The correct legal granularity of an extent, the relevant common-law rule and necessity of development remain contextual legal inputs.
