@@ -211,6 +211,7 @@ def check_chronological_replay_matrix() -> None:
         "vacancyMayUseListSubmittedUnderTenthAmendmentSchedule6AItem5",
         "dissolvedPartySeatsTreatedAsForfeitedAndReallocatedUnderItem7Or14",
         "partyMayChangeNameDespiteSections47And106",
+        "previousSchedule2Item23AReplacedByPartyNameRule",
     ])
 
     print(
