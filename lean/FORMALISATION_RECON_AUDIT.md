@@ -140,6 +140,13 @@ Two additional semantic boundaries are now on the open list:
 - **Section 12 inclusion relation:** the detailed model enumerates the five section 12(1) protections and three section 12(2) integrity guarantees, but the current record does not encode the textual relationship that those listed protections are included within the respective umbrella rights of freedom and security, and bodily and psychological integrity. The entries are distinct, but their parent/part relationship is not yet formalised.
 - **Section 7 discharge terminology:** `Section7DutyDischargeRecord.valid` is a conditional implication from a supplied `criterionEstablished` proposition to the duty-specific criterion. It is not a proof that the duty is applicable or discharged. The matrix correctly leaves all 108 cells unassessed, but the record's name should not be mistaken for a substantive discharge result.
 
+### Sections 21–23 — holder scope and labour-right completeness
+
+- **Section 21:** the universal model correctly separates everyone’s movement/exit rights from citizen-only entry, remaining, residence and passport rights. The compact `MovementAndResidenceRight` record was not linked to it. Added a per-person projection and theorem showing that the compact record is derived from the universal model.
+- **Section 22:** similarly linked the compact `TradeOccupationProfessionRight` record to the universal citizen-indexed entitlement through a per-person projection and proof. The separate permissive authority to regulate practice by law remains distinct from the free-choice entitlement.
+- **Section 23(5):** the existing `LabourRight` catalogue named collective bargaining, and the model represented the permissive legislative regulation power and section 36 constraint, but no clause-specific entitlement model covered the express right of every trade union, employers' organisation and employer to engage in collective bargaining. Added `Section23CollectiveBargainingEntitlement` with three distinct holder domains and separate universal theorems.
+- Updated Chapter 2 clause rows and section review anchors. The actual content of the "free" choice right, election/border/professional regulation, labour statutes, collective agreements and factual application remain open.
+
 ### Sections 19–20 — electoral scope and compact-record consistency
 
 - **Section 19(1):** the three political-choice activities are now structurally assigned to the general political-choice right and connected to their corresponding person-indexed entitlements. The unused `CitizenPoliticalChoice` record was removed because its `activity` field did not participate in its guarantee predicate and duplicated the stronger universal model.
