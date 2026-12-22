@@ -123,8 +123,17 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 6(2) must preserve indigenous-language scope and both ends")
-        if key == ("6", "53") and "OfficialLanguageAdministration.compliant" in declarations:
-            fail(f"line {line}: use the clause-specific section 6(4) model, not the superseded broad record")
+        if key == ("6", "53"):
+            required = {
+                "preservesSection6_2Duty",
+                "allOfficialLanguagesEnjoyParityOfEsteem",
+                "allOfficialLanguagesTreatedEquitably",
+                "section6_4_compliance_preserves_subsection2_and_all_language_treatment",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 6(4) must preserve subsection (2) and cover all official languages")
+            if "OfficialLanguageAdministration.compliant" in declarations:
+                fail(f"line {line}: use the clause-specific section 6(4) model, not the superseded broad record")
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 1 clause set")
