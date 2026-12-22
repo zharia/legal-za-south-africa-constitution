@@ -2122,6 +2122,33 @@ structure Section15UniversalFreedoms (Person : Type) where
   everyoneHasFreedomOfBelief : ∀ person, freedomOfBelief person
   everyoneHasFreedomOfOpinion : ∀ person, freedomOfOpinion person
 
+/-- Connect the five-item source catalogue to the corresponding universal
+person-indexed entitlement. The catalogue is a source inventory, not a
+claim that no other conscience or religious interest can be protected. -/
+def Section15UniversalFreedoms.includedFreedom
+    {Person : Type} (g : Section15UniversalFreedoms Person) :
+    ConscienceAndReligionFreedom → Person → Prop
+  | .conscience => g.freedomOfConscience
+  | .religion => g.freedomOfReligion
+  | .thought => g.freedomOfThought
+  | .belief => g.freedomOfBelief
+  | .opinion => g.freedomOfOpinion
+
+theorem section15_every_included_freedom_is_universally_held
+    {Person : Type} (g : Section15UniversalFreedoms Person) :
+    ∀ freedom person, g.includedFreedom freedom person := by
+  intro freedom person
+  cases freedom with
+  | conscience => exact g.everyoneHasFreedomOfConscience person
+  | religion => exact g.everyoneHasFreedomOfReligion person
+  | thought => exact g.everyoneHasFreedomOfThought person
+  | belief => exact g.everyoneHasFreedomOfBelief person
+  | opinion => exact g.everyoneHasFreedomOfOpinion person
+
+theorem section15_freedom_catalogue_is_duplicate_free :
+    section15Freedoms.Nodup := by
+  decide
+
 theorem section15_everyone_has_freedom_of_conscience
     (g : Section15UniversalFreedoms Person) (person : Person) :
     g.freedomOfConscience person :=
