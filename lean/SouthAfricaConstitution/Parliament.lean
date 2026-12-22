@@ -713,13 +713,12 @@ structure TenthAmendmentMembershipLoss where
 
 def TenthAmendmentMembershipLoss.valid
     (m : TenthAmendmentMembershipLoss) : Prop :=
-  (m.ceasesToBeMemberOfNominatingParty ∧
+  ((m.ceasesToBeMemberOfNominatingParty ∧
     ¬ m.becomesMemberOfAnotherPartyInAccordanceWithSchedule6A) →
-      m.membershipLost
-  ∧
-  (m.ceasesToBeMemberOfNominatingParty ∧
+      m.membershipLost) ∧
+  ((m.ceasesToBeMemberOfNominatingParty ∧
     m.becomesMemberOfAnotherPartyInAccordanceWithSchedule6A) →
-      m.membershipRetained
+      m.membershipRetained)
 
 theorem tenth_amendment_qualifying_party_change_preserves_membership
     (m : TenthAmendmentMembershipLoss) (h : m.valid)
