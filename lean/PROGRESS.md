@@ -2508,3 +2508,13 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Full Lean build and all repository validators passed for the Section 43 legislative-authority allocation completeness proofs and four reconciled audit/queue records on commit `9f127c68b1e602685831d5b35990c4a7bceb2e70`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51004303947).
 - Deployment pre-check passed; deployment was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51004305118).
 - Section 43 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+
+## Section 44 — National Assembly Schedule 4/5 scope and intervention grounds separated (22 December 2026)
+
+- Reviewed the existing National Assembly and NCOP powers, Schedule 5 intervention, Schedule 4 incidental-legislation and constitutional-constraint models.
+- Refined the National Assembly's Section 44(1)(a)(ii) power so three propositions are explicit rather than compressed into one field: power to legislate on any matter, inclusion of Schedule 4 functional areas, and exclusion of Schedule 5 matters subject to the subsection (2) intervention route. Added direct proof anchors for Schedule 4 inclusion and the qualified Schedule 5 exclusion.
+- Added an explicit five-ground Schedule 5 intervention inventory, a count theorem and a completeness proof. Preserved the fifth ground's two cumulative conditions: provincial action must be unreasonable AND prejudicial to another province or the country as a whole.
+- Retained the existing distinctions between National Assembly and NCOP powers, constitutional-amendment non-assignment, permissive intervention modality, section 76(1) route, necessity, Schedule 4 incidental-legislation alternatives, and Parliament's constitutional constraints.
+- Reconciled all 17 Section 44 audit/remediation records with clause-specific model declarations. Exact audit/queue parity is verified (17/17), and every declaration reference resolves to the Parliament module.
+- Section 44 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not expand Schedules 4/5, sections 74–76, or resolve functional-area boundaries, necessity in a real intervention, assignment scope, or current-law competence. Full CI for the Section 44 changes is pending.
