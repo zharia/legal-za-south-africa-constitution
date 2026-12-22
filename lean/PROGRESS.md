@@ -1,3 +1,15 @@
+## 22 December 2026 — Chapter 2 initial reconnaissance
+
+- Began the next constitutional tranche after the Preamble and Chapter 1. Inspected the 239 numbered Chapter 2 audit records, Chapter 2 source spans, Rights and Detailed Rights Lean modules, section 7 duty framework/matrix, unnumbered-text register and corresponding validators.
+- Confirmed that all 239 numbered Chapter 2 records remain PARTIAL / HISTORICAL_SOURCE_ONLY. Most are deliberately linked to section-level models rather than clause-specific formal semantics; sections 24 and 28 are separately treated. The audit text discloses the remaining clause-specific semantic gaps.
+- Strengthened `check-chapter2-clause-audit.py`: each clause row must now retain all section-level declarations in the review log and may not duplicate declaration anchors. This closes a traceability gap where the two sets were independently checked for existence but not related to one another.
+- Confirmed the section 7(2) framework contains 108 right/duty cells (27 rights × four duties). All 108 applicability and factual-discharge cells remain UNASSESSED; the separate framework records doctrinal starting points only. No duty is presumed applicable to every right.
+- Corrected three inverted Section 13 theorem names: the old names said people were not protected from slavery, servitude or forced labour, while their conclusions correctly said no person may be subjected to them. The corrected names now state the prohibition accurately, and the unnumbered-text validator rejects reintroduction of the inverted names.
+- Recorded that Section 13 is in the unnumbered-text register (U006), not the 239-row numbered Chapter 2 audit. The audit must reconcile both registers; the absence of a numbered row is not evidence of omitted source text.
+- The Section 7 duty-discharge record remains a conditional evidence-soundness schema, not proof of real-world applicability or discharge. The 108-cell matrix remains explicitly unassessed. Detailed-rights structures and projection theorems continue to require clause-by-clause semantic-strength review.
+- Updated `FORMALISATION_RECON_AUDIT.md` with the Chapter 2 findings. Latest Lean run for commit `d8970fe8014231647c54daeec9042a239c43bde2` (run `51159226233`) was still in progress at this update. The earlier corrected Chapter 1 audit commit `a9cee91f0fb5c985c5e7c92d885ed2470fbdb107` passed Lean CI (run `51158526619`).
+- Next: finish the Chapter 2 pass on section 7's evidence/discharge contract and the detailed models for sections 8, 9, 12 and 13, then proceed through the remaining rights.
+
 ## 22 December 2026 — Preamble and Chapter 1 formalisation audit
 
 - Completed the first clause-level pass over all eleven Preamble audit records, all 24 numbered Chapter 1 clauses, and the three Chapter 1 unnumbered operative-text records for sections 2, 4 and 5.
