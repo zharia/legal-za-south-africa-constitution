@@ -12,11 +12,17 @@ The repository has a disciplined audit vocabulary and unusually explicit limitat
 
 The current system is best described as a source-traceable, partially formalised constitutional model with selected machine-checked deductions. It is not yet a complete formal semantics of the Constitution, nor a fully reconciled current-law model. The project documentation generally says this correctly; this audit tests whether the controls enforce the same distinction.
 
+### Unnumbered source-marker reconciliation
+
+- A direct scan of the 14 pinned English Markdown files found three explicit `unnumbered` markers. The register had omitted all three: the Section 1 opening operative span, Section 24(1)'s introductory rights span and Section 38(1)'s opening standing/remedy span.
+- Added records U122–U124 with their exact source spans and existing model links. The register now contains 124 contiguous records; model-scope-reconciled records increase from 41 to 44.
+- Strengthened `check-unnumbered-text-register.py` to scan every English Markdown source file and fail if any explicit unnumbered marker is not covered by a register record. This closes a source-inventory omission, not the legal/semantic review of the affected provisions.
+
 ## Verified baseline
 
 - The formalisation comprises 17 Lean source files. A static inventory of the current tree found 668 structures, 163 inductive declarations, 830 definitions and 1,191 theorem declarations. These are source counts, not measures of legal coverage or proof depth.
 - The clause register contains 1,700 clause/text records: 64 `MODELLED`, 1,556 `PARTIAL` and 80 `UNASSESSED`. The 243 section-heading records are separately `UNASSESSED`.
-- The fourteen chapter audits cover 1,579 numbered source spans: 24 `MODELLED` and 1,555 `PARTIAL`. The 121 unnumbered source spans are separately classified. The Preamble has a distinct 11-record audit and is not included in the 1,700 clause/text total.
+- The fourteen chapter audits cover 1,579 numbered source spans: 24 `MODELLED` and 1,555 `PARTIAL`. The 124 unnumbered source spans are separately classified. The Preamble has a distinct 11-record audit and is not included in the 1,700 clause/text total.
 - The English source baseline consists of 33 pinned Markdown files at baseline commit `e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49`. It is a historical edition, not a current consolidated text. The edition's own note lists amendments only through the Seventeenth Amendment.
 - The amendment replay contains 101 effects across eighteen enacted amendment Acts. The Eighteenth Amendment commencement question remains expressly disputed; the replay provisionally uses 26 June 2026 while preserving the 26 March 2026 signature/Justice-index discrepancy.
 - The ontology contains 30 entity concepts and 22 relationships. Its mapping register has 68 artifact mappings, including 18 declaration-linked mappings.
