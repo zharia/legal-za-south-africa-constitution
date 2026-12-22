@@ -1021,14 +1021,18 @@ cross-references remain explicit; this declaration does not expand sections
 74–76 or the Schedules. -/
 structure NationalAssemblySection44Powers where
   mayAmendConstitution : Prop
-  mayPassLegislationOnAnyMatterSubjectToSchedule5AndSubsection2 : Prop
+  mayPassLegislationOnAnyMatter : Prop
+  schedule4FunctionalAreasIncluded : Prop
+  schedule5FunctionalAreasExcludedExceptWhereSubsection2PermitsIntervention : Prop
   mayAssignLegislativePowersToLegislativeBodyInAnotherSphere : Prop
   assignmentExcludesConstitutionalAmendmentPower : Prop
 
 def NationalAssemblySection44Powers.valid
     (p : NationalAssemblySection44Powers) : Prop :=
   p.mayAmendConstitution ∧
-  p.mayPassLegislationOnAnyMatterSubjectToSchedule5AndSubsection2 ∧
+  p.mayPassLegislationOnAnyMatter ∧
+  p.schedule4FunctionalAreasIncluded ∧
+  p.schedule5FunctionalAreasExcludedExceptWhereSubsection2PermitsIntervention ∧
   (p.mayAssignLegislativePowersToLegislativeBodyInAnotherSphere →
     p.assignmentExcludesConstitutionalAmendmentPower)
 
@@ -1038,13 +1042,26 @@ theorem section44_1_1_assembly_may_amend_constitution
 
 theorem section44_1_2_assembly_legislative_power_is_schedule_qualified
     (p : NationalAssemblySection44Powers) (h : p.valid) :
-    p.mayPassLegislationOnAnyMatterSubjectToSchedule5AndSubsection2 := h.2.1
+    p.mayPassLegislationOnAnyMatter ∧
+      p.schedule4FunctionalAreasIncluded ∧
+      p.schedule5FunctionalAreasExcludedExceptWhereSubsection2PermitsIntervention :=
+  ⟨h.2.1, h.2.2.1, h.2.2.2.1⟩
+
+theorem section44_1_2_includes_schedule4_functional_areas
+    (p : NationalAssemblySection44Powers) (h : p.valid) :
+    p.schedule4FunctionalAreasIncluded :=
+  h.2.2.1
+
+theorem section44_1_2_excludes_schedule5_subject_to_subsection2
+    (p : NationalAssemblySection44Powers) (h : p.valid) :
+    p.schedule5FunctionalAreasExcludedExceptWhereSubsection2PermitsIntervention :=
+  h.2.2.2.1
 
 theorem section44_1_3_assignment_excludes_amendment_power
     (p : NationalAssemblySection44Powers) (hAssign :
       p.mayAssignLegislativePowersToLegislativeBodyInAnotherSphere)
     (h : p.valid) :
-    p.assignmentExcludesConstitutionalAmendmentPower := h.2.2 hAssign
+    p.assignmentExcludesConstitutionalAmendmentPower := h.2.2.2.2 hAssign
 
 /-- The NCOP's three section 44(1)(b) powers are kept separate, including
 their respective sections 74, 76 and 75 procedural references. -/
@@ -1079,6 +1096,16 @@ inductive Schedule5InterventionGround where
   | minimumServiceStandards
   | preventUnreasonableProvincialPrejudice
   deriving DecidableEq, Repr
+
+def section44Schedule5InterventionGrounds : List Schedule5InterventionGround :=
+  [ .nationalSecurity, .economicUnity, .essentialNationalStandards
+  , .minimumServiceStandards, .preventUnreasonableProvincialPrejudice ]
+
+theorem section44_every_schedule5_intervention_ground_is_listed :
+    ∀ ground : Schedule5InterventionGround,
+      ground ∈ section44Schedule5InterventionGrounds := by
+  intro ground
+  cases ground <;> simp [section44Schedule5InterventionGrounds]
 
 /-- Section 44(2) preserves the permissive "may", the Schedule 5 subject
 matter, the section 76(1) legislative route, the necessity condition, and
