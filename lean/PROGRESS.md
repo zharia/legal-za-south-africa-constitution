@@ -3232,3 +3232,16 @@ Refinement after initial CI review: the 10% calculation now expressly requires t
 - Corrected the validator's final replay diagnostic to report all 101 effects across eighteen enacted amendment Acts. The previous diagnostic still described the Eighteenth Amendment as outstanding.
 - The three Sixth Amendment clause-level gaps (A06-02, A06-03 and A06-04) are now marked CURRENT_RULE_REPRESENTED and are enforced by explicit model/proof checks.
 
+
+
+## 23 December 2026 — Section 9 subsection architecture and obligation separation
+
+- Began the ordered Section 9 tranche against the pinned English source span in `en/02.md` (lines 24–28) and the official Department of Justice constitutional text.
+- Added a five-constructor `Section9Subsection` catalogue, with separate proofs of its five-entry length, duplicate freedom and constructor completeness. The catalogue records the five textual components without collapsing their legal functions.
+- Added `Section9ProhibitionRoute` to keep the State prohibition in subsection (3) distinct from the person prohibition in subsection (4). This is a textual route classification, not a final determination of the legal classification of every public or private actor.
+- Added `Section9FourCompositeObligation` to make the subsection (4) person-prohibition record and national-legislation duty independently addressable. The legislation component is not inferred from an individual discrimination claim; enactment and the stated preventive/prohibitory purpose remain separate inputs.
+- Added duplicate-free and constructor-completeness proofs for all sixteen expressly listed subsection (3) grounds. The catalogue is expressly non-exhaustive because the constitutional text uses "including".
+- Updated all five Section 9 rows in `CHAPTER2_CLAUSE_AUDIT.tsv` and the corresponding five remediation-queue rows with the new Lean anchors and the bounded semantic explanation. All five rows remain PARTIAL / HISTORICAL_SOURCE_ONLY; no doctrinal, current-law or factual closure is claimed.
+- The existing models for subsection (1)'s three guarantees, subsection (2)'s permissive advancement measures, subsections (3)–(4)'s separate prohibitions, and subsection (5)'s rebuttable listed-ground presumption were retained.
+- Verification limitation: the GitHub Actions run lookup returned no push-triggered workflow for the API-created audit commits. No Lean build or CI pass is claimed for this tranche. A full integrated Lean build and repository guards remain required before treating the code changes as verified.
+- Next: execute the full Lean build and audit validators; then review Section 9 authority and model assumptions, especially the meaning of "person", the relationship between listed and analogous grounds, substantive unfairness, multi-ground analysis, section 36 interaction and the legal effect/adequacy of the national legislation.
