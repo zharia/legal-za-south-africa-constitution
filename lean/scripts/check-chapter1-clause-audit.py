@@ -90,6 +90,10 @@ def main() -> None:
         # Clause-specific guards for refinements discovered during the
         # foundational audit. These prevent a broad section-level record from
         # silently standing in for the operative subclause model.
+        if key == ("1", "19"):
+            required = {"foundingValues", "section1_founding_status_uses_all_enumerated_values"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 1 must link the Republic's founding status to its enumerated values")
         citizenship_fields = {
             ("3", "32"): {"commonSouthAfricanCitizenship"},
             ("3", "33"): {
