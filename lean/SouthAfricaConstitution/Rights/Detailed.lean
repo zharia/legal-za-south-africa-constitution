@@ -446,6 +446,37 @@ theorem section23_everyone_has_right_to_fair_labour_practices
     right.hasRightToFairLabourPractices person :=
   right.universal person
 
+/-- Section 23(2): each worker has three distinct rights concerning trade
+unions and industrial action. -/
+structure Section23WorkerRightsEntitlement (Person : Type) where
+  worker : Person → Prop
+  mayFormAndJoinTradeUnion : Person → Prop
+  mayParticipateInTradeUnionActivitiesAndProgrammes : Person → Prop
+  mayStrike : Person → Prop
+  universalWorkerRights :
+    ∀ person, worker person →
+      mayFormAndJoinTradeUnion person ∧
+      mayParticipateInTradeUnionActivitiesAndProgrammes person ∧
+      mayStrike person
+
+theorem section23_every_worker_may_form_and_join_trade_union
+    {Person : Type} (right : Section23WorkerRightsEntitlement Person)
+    (person : Person) (hWorker : right.worker person) :
+    right.mayFormAndJoinTradeUnion person :=
+  (right.universalWorkerRights person hWorker).1
+
+theorem section23_every_worker_may_participate_in_trade_union_activities
+    {Person : Type} (right : Section23WorkerRightsEntitlement Person)
+    (person : Person) (hWorker : right.worker person) :
+    right.mayParticipateInTradeUnionActivitiesAndProgrammes person :=
+  (right.universalWorkerRights person hWorker).2.1
+
+theorem section23_every_worker_may_strike
+    {Person : Type} (right : Section23WorkerRightsEntitlement Person)
+    (person : Person) (hWorker : right.worker person) :
+    right.mayStrike person :=
+  (right.universalWorkerRights person hWorker).2.2
+
 /-- Sections 23(5)–(6): statutory regulation/security arrangements may limit
 Chapter 2 rights only in compliance with section 36(1). -/
 structure LabourRightsLimitation where

@@ -2181,3 +2181,12 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - The model captures the word “everyone” without inventing a substantive test for fair labour practices. Worker, employer and organisation-specific rights in subsections (2)–(4), and the permissive legislative powers in subsections (5)–(6), remain separate.
 - Updated the section 23 declaration inventory and its section 23(1) audit/queue record. All fourteen section 23 source records remain PARTIAL / HISTORICAL_SOURCE_ONLY.
 - Remaining work includes the substantive legal content of fair labour practices, labour legislation, collective-agreement facts, labour-court precedent, section 36, current-law/amendment reconciliation and factual application. Verification is pending.
+
+
+## Section 23(2) — worker and trade-union rights (22 December 2026)
+
+- Rechecked `en/02.md` lines 125–128 and the existing section 23 right catalogue.
+- Added `Section23WorkerRightsEntitlement (Person)` with a worker predicate and three separately represented entitlements: forming/joining a trade union, participating in its activities and programmes, and striking.
+- Added three direct projection theorems. The model does not treat the rights as cumulative conditions, define worker status, or invent a test for lawful industrial action.
+- Updated all four subsection (2) audit/remediation records and the full section 23 declaration inventory. All fourteen section 23 source records remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Remaining work includes worker-status doctrine, union registration, strike regulation, labour legislation, collective-agreement facts, labour-court precedent, section 36, current-law reconciliation and factual application. Verification is pending.

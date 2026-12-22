@@ -556,3 +556,10 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - Added the universal person-indexed fair-labour-practices entitlement and its direct projection theorem.
 - Reconciled the section 23 declaration inventory and the subsection (1) audit/remediation record; preserved the distinct holder classes and permissive statutory powers in subsections (2)–(6).
 - No substantive fairness test, statutory compliance finding or fact-specific application is claimed.
+
+
+## 22 December 2026 — Section 23(2) worker rights
+
+- Added a person-indexed worker entitlement for the three distinct rights in subsection (2), with direct proof projections.
+- Updated all four subsection (2) audit/remediation rows and the section-level declaration inventory; preserved employer and organisation rights as separate later clauses.
+- No worker-status test, statutory compliance or lawful-strike determination is claimed.
