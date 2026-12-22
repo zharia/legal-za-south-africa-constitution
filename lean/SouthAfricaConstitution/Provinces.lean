@@ -1695,6 +1695,27 @@ theorem section103_transfer_waits_for_amendment
     r.amendmentHasTakenEffect :=
   h.2.2 hTransfer
 
+/-- The Twelfth Amendment had split commencement. Section 103(3), including
+the advance enactment/implementation authority in paragraph (b), took effect
+on publication; the substituted provincial list, map-based areas and the
+remainder of the Act commenced on 1 March 2006. Dates use YYYYMMDD. -/
+structure TwelfthAmendmentCommencement where
+  section103Subsections1And2EffectiveDate : Nat
+  section103Subsection3EffectiveDate : Nat
+  remainderOfActEffectiveDate : Nat
+
+def TwelfthAmendmentCommencement.valid
+    (c : TwelfthAmendmentCommencement) : Prop :=
+  c.section103Subsections1And2EffectiveDate = 20060301 ∧
+  c.section103Subsection3EffectiveDate = 20051223 ∧
+  c.remainderOfActEffectiveDate = 20060301
+
+theorem twelfth_amendment_preserves_split_commencement
+    (c : TwelfthAmendmentCommencement) (h : c.valid) :
+    c.section103Subsections1And2EffectiveDate = 20060301 ∧
+    c.section103Subsection3EffectiveDate = 20051223 ∧
+    c.remainderOfActEffectiveDate = 20060301 := h
+
 /-- Section 106(1): eligibility begins with citizenship and qualification
 to vote for the National Assembly (not qualification to be an Assembly
 member). Each exclusion is represented separately, including both limbs of
