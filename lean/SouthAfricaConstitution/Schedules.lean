@@ -1127,7 +1127,11 @@ theorem thirteenth_amendment_substitutes_two_schedule1a_determinations :
 
 theorem thirteenth_amendment_reenacts_same_map_allocations :
     thirteenthEasternCapeSchedule1ASubstitution.valid ∧
-    thirteenthKwaZuluNatalSchedule1ASubstitution.valid := by decide
+    thirteenthKwaZuluNatalSchedule1ASubstitution.valid := by
+  constructor <;>
+    simp [ThirteenthAmendmentSchedule1ASubstitution.valid,
+      thirteenthEasternCapeSchedule1ASubstitution,
+      thirteenthKwaZuluNatalSchedule1ASubstitution]
 
 /-- The B24-2007 memorandum states the required fresh section 74 process:
 publication for public comment and submission to provincial legislatures
