@@ -1212,8 +1212,9 @@ theorem stateInformationRightSurvivesAbsentImplementingLegislation
   exact ⟨stateHeldInformationDoesNotDependOnPurpose c hHeld hState,
     hNoLegislation⟩
 
-/-- Section 33 separates the conditional guarantees governing a
-particular administrative action from the state's legislative framework duty. -/
+/-- Section 33(1)–(2): guarantees governing a particular administrative
+action are conditional on that action occurring. The written-reasons right is
+further conditional on the action adversely affecting rights. -/
 structure AdministrativeActionRight where
   administrativeActionOccurs : Prop
   actionLawful : Prop
@@ -1221,19 +1222,29 @@ structure AdministrativeActionRight where
   actionProcedurallyFair : Prop
   adverseEffectOnRights : Prop
   writtenReasonsProvided : Prop
-  nationalLegislationEnacted : Prop
-  legislationProvidesCourtOrTribunalReview : Prop
-  legislationImposesStateDutyToGiveEffect : Prop
-  legislationPromotesEfficientAdministration : Prop
 
 def AdministrativeActionRight.compliant
     (a : AdministrativeActionRight) : Prop :=
-  (a.administrativeActionOccurs →
+  a.administrativeActionOccurs →
     a.actionLawful ∧ a.actionReasonable ∧ a.actionProcedurallyFair ∧
-    (a.adverseEffectOnRights → a.writtenReasonsProvided)) ∧
-  a.nationalLegislationEnacted ∧ a.legislationProvidesCourtOrTribunalReview ∧
-  a.legislationImposesStateDutyToGiveEffect ∧
-  a.legislationPromotesEfficientAdministration
+    (a.adverseEffectOnRights → a.writtenReasonsProvided)
+
+/-- Section 33(3): the national legislative framework is a distinct State
+implementation duty, not a condition of an individual administrative-action
+claim. The review route preserves the court alternative and, where
+appropriate, an independent and impartial tribunal. -/
+structure AdministrativeJusticeImplementation where
+  nationalLegislationEnacted : Prop
+  legislationProvidesCourtOrAppropriateIndependentImpartialTribunalReview : Prop
+  legislationImposesStateDutyToGiveEffectToSubsectionsOneAndTwo : Prop
+  legislationPromotesEfficientAdministration : Prop
+
+def AdministrativeJusticeImplementation.compliant
+    (i : AdministrativeJusticeImplementation) : Prop :=
+  i.nationalLegislationEnacted ∧
+    i.legislationProvidesCourtOrAppropriateIndependentImpartialTribunalReview ∧
+    i.legislationImposesStateDutyToGiveEffectToSubsectionsOneAndTwo ∧
+    i.legislationPromotesEfficientAdministration
 
 theorem administrativeActionMustMeetSection33Standards
     (a : AdministrativeActionRight)
@@ -1241,17 +1252,38 @@ theorem administrativeActionMustMeetSection33Standards
     (hAction : a.administrativeActionOccurs) :
     a.actionLawful ∧ a.actionReasonable ∧ a.actionProcedurallyFair ∧
       (a.adverseEffectOnRights → a.writtenReasonsProvided) :=
-  h.1 hAction
+  h hAction
 
-theorem absenceOfAdministrativeActionDoesNotImposeActionSpecificConditions
+theorem absenceOfAdministrativeActionDoesNotEngageActionSpecificConditions
     (a : AdministrativeActionRight)
-    (h : a.compliant)
-    (_hNoAction : ¬ a.administrativeActionOccurs) :
-    a.nationalLegislationEnacted ∧
-      a.legislationProvidesCourtOrTribunalReview ∧
-      a.legislationImposesStateDutyToGiveEffect ∧
-      a.legislationPromotesEfficientAdministration :=
-  ⟨h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩
+    (hNoAction : ¬ a.administrativeActionOccurs) :
+    a.compliant := by
+  intro hAction
+  exact False.elim (hNoAction hAction)
+
+theorem section33_implementationRequiresNationalLegislation
+    (i : AdministrativeJusticeImplementation)
+    (h : i.compliant) :
+    i.nationalLegislationEnacted :=
+  h.1
+
+theorem section33_implementationProvidesQualifiedReviewRoute
+    (i : AdministrativeJusticeImplementation)
+    (h : i.compliant) :
+    i.legislationProvidesCourtOrAppropriateIndependentImpartialTribunalReview :=
+  h.2.1
+
+theorem section33_implementationImposesStateDuty
+    (i : AdministrativeJusticeImplementation)
+    (h : i.compliant) :
+    i.legislationImposesStateDutyToGiveEffectToSubsectionsOneAndTwo :=
+  h.2.2.1
+
+theorem section33_implementationPromotesEfficientAdministration
+    (i : AdministrativeJusticeImplementation)
+    (h : i.compliant) :
+    i.legislationPromotesEfficientAdministration :=
+  h.2.2.2
 
 /-- Section 34: access to a fair public hearing before a court or, where
 appropriate, an independent and impartial tribunal or forum. -/
