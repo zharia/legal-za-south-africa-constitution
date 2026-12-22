@@ -419,8 +419,8 @@ def check_chronological_replay_matrix() -> None:
         "seventeenth_amendment_judicial_restructuring_effects",
     ])
     print(
-        "Validated chronological amendment replay for 99 effects across the "
-        "First to Seventeenth Amendment Acts; the Eighteenth Amendment and legal review remain open."
+        "Validated chronological amendment replay for 101 effects across all "
+        "Eighteen enacted constitutional amendment Acts; broader legal review remains open."
     )
 
 
