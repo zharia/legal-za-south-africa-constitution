@@ -49,7 +49,6 @@ def main() -> None:
     section13 = next(row for row in rows if row["record_id"] == "U006")
     section13_anchors = {
         "section13_every_included_prohibition_is_universal",
-        "section13_every_included_prohibition_is_universal",
         "section13_prohibition_catalogue_is_duplicate_free",
     }
     if not section13_anchors.issubset(set(section13["model_reference"].replace(" ", "").split(";"))):
