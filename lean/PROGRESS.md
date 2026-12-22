@@ -3259,3 +3259,10 @@ Refinement after initial CI review: the 10% calculation now expressly requires t
 - Audit finding retained as OPEN: the current actor model routes State discrimination to subsection (3) and non-State conduct to subsection (4). The constitutional text's different addressees do not, without further authority, justify assuming those categories are mutually exclusive. The meaning of "person", including juristic persons and organs of state, requires a separate legal review before changing the model.
 - Verification limitation: local Lean tooling is absent and a repository clone failed because GitHub network access was unavailable. No `lake build`, repository guard pass or CI pass is claimed. The new code and validator changes remain uncompiled/unexecuted until a workflow run is observed.
 - Next: resolve actor overlap and the meaning of "person"; integrate intersectionality and section 36 authority; assess the PEPUDA implementation duty and the legal effect of the Equality Act; then strengthen the model before attempting semantic closure.
+
+
+23 December 2026 — Section 9 authority verification follow-through
+
+- GitHub Actions run 51183944501 compiled all 37 Lean build targets successfully, including `SouthAfricaConstitution.Rights`; the new Section 9 definitions and proofs are therefore Lean-kernel accepted.
+- The first full workflow then stopped at `check-case-law-register.py`, not at Lean compilation or a Section 9 clause-audit check. The validator's record count had been updated to 24, but its aggregate status tuple still expected the prior 13 targeted / 1 lineage / 7 initial distribution. The actual, intentional distribution is 16 / 1 / 7 after adding the three targeted equality authorities.
+- Corrected the stale aggregate expectation to 16 / 1 / 7. The complete workflow must rerun from the new commit; no repository-guard pass is yet claimed.
