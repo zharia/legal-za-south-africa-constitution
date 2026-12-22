@@ -2,7 +2,8 @@
 
 **Audit date:** 22 December 2026  
 **Audited branch:** `master`  
-**Audited commit:** `e3961608af0114ce863e04ced78d61a53434ce60`  
+**Initial audited commit:** `e3961608af0114ce863e04ced78d61a53434ce60`  
+**Documentation follow-up:** 22 December 2026; see the latest repository commit and `PROGRESS.md`.  
 **Scope:** repository architecture, source provenance, formal model shape, clause and schedule coverage, ontology mappings, validators, proof trust and CI. This is a reconnaissance report, not yet a clause-by-clause legal correctness audit.
 
 ## Executive assessment
@@ -114,3 +115,16 @@ For each clause, the audit will ask: what exactly is the source text; what is it
 ## Immediate next work
 
 The next substantive tranche is the Preamble followed by sections 1–6. No clause will be promoted merely because it has a declaration or a compiling theorem. Any defect will be recorded with its source span, affected declaration, consequence, proposed correction and verification result.
+
+
+## Follow-up audit — amendment replay and documentation (22 December 2026)
+
+The later amendment tranche and documentation audit changes the following findings:
+
+- The chronological replay is no longer limited to the First through Seventeenth Amendments: the current matrix contains 101 effects across all eighteen enacted Acts, including A18-01 and A18-02.
+- The three Sixth Amendment entries previously described as partial model gaps (A06-02/A06-03/A06-04) are now marked `CURRENT_RULE_REPRESENTED`. Their section 52(2), 54 and 58(1) model/proof anchors are enforced by the amendment validator.
+- The amendment register's obsolete statement that only amendments one to five had been replayed has been replaced. The register now distinguishes completion of the instrument-level ledger from the still-open exhaustive declaration-lineage and transitional-effects analysis.
+- The Eighteenth Amendment commencement issue remains a legal qualification, not a settled fact: the 26 March 2026 signature/DOJ index date conflicts with the 26 June 2026 Gazette-publication/default-commencement analysis. The replay provisionally uses 26 June and preserves the issue for independent review.
+- The 33 English Markdown files remain Git-blob-pinned. External Act, Gazette, proclamation, erratum, case-law and translated-source provenance is not thereby complete.
+
+The earlier measured coverage counts remain the latest recorded baseline unless the generated coverage scripts are rerun and produce different values. The latest documentation commit's Lean workflow must pass before these documentation edits are considered CI-verified. This follow-up is not a clause-by-clause legal correctness audit and does not close the ordered Preamble/Chapter 1 audit.
