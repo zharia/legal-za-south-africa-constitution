@@ -2571,3 +2571,23 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Marked that older aggregate legacy compatibility-only. Corrected U016 to point to the operative `Section48AssemblyMemberOath` structure and its direct proof theorem; updated the register's assessment accordingly.
 - Section 48 is an unnumbered operative source span and therefore remains in the unnumbered-text register rather than receiving an invented numbered clause-audit row. The entry remains MODEL_SCOPE_RECONCILED, not a claim of current-law or factual compliance.
 - Full CI for the Section 48 source-mapping correction is pending. The scope of Schedule 2, oath administration and consequences of non-compliance remain open.
+
+
+## Section 47 — successful full verification (22 December 2026)
+
+- Full Lean build and all repository validators passed for the two Section 47 remunerated-State-service exception proofs and 14 reconciled audit/queue records on commit `3055fe11d52438a38e8cbca1fa32b7aae7ff62f1`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51006411001).
+- Deployment pre-check passed; deployment was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51006412267).
+- Section 47 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+## Section 48 — successful full verification (22 December 2026)
+
+- Full Lean build and all repository validators passed for the corrected U016 unnumbered-text mapping and legacy-oath-model clarification on commit `95c597303aa19438ca6409793f12825e6ea78061`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51006844653).
+- Deployment pre-check passed; deployment was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51006845851).
+- Section 48 remains MODEL_SCOPE_RECONCILED / HISTORICAL_SOURCE_ONLY. The source-to-model link is corrected; Schedule 2 content and administration, consequences of non-compliance and current-law application remain open.
+
+## Section 49 — Assembly term, election deadlines and caretaker competence model review confirmed (22 December 2026)
+
+- Reviewed the four Section 49 clause records and existing models for the five-year Assembly term, election after dissolution/expiry, repeat election after delayed declaration or court-set-aside, and continuity of Assembly competence until the day before polling.
+- Confirmed the models preserve the two alternative proclamation timing possibilities under subsection (2), the 90-day deadline from the applicable trigger, the separate section 190 trigger for subsection (3), and the caretaker-period end boundary.
+- No duplicate model or proof was warranted. Exact audit/queue parity is verified (4/4), and all declaration references resolve to the Parliament module.
+- Section 49 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Calendar computation, section 190 period, legal effect of dissolution/court orders, interaction with section 50 and factual election dates remain open.
