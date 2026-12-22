@@ -2501,3 +2501,10 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Added two completeness proofs: every legislative sphere has a corresponding institution in the allocation, and every listed legislative institution is assigned to a sphere.
 - Reconciled all four Section 43 audit/remediation records to the parent allocation and the three individual sphere/institution pairs. Exact audit/queue parity is verified (4/4), and all Lean declaration references resolve to the Parliament module.
 - Section 43 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The scope of powers under sections 44, 104 and 156, cross-sphere competence, amendments/current law and factual application remain open. Full CI for the Section 43 changes is pending.
+
+
+## Section 43 — successful full verification (22 December 2026)
+
+- Full Lean build and all repository validators passed for the Section 43 legislative-authority allocation completeness proofs and four reconciled audit/queue records on commit `9f127c68b1e602685831d5b35990c4a7bceb2e70`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51004303947).
+- Deployment pre-check passed; deployment was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51004305118).
+- Section 43 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
