@@ -2642,3 +2642,12 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Marked the older `NationalAssemblyOversightAndEvidence` aggregate compatibility-only because it combines Sections 55–56 and narrows the unqualified Section 55 phrase "any organ of state" to a national organ. The source mapping continues to use the separate Section 55 and Section 56 structures.
 - Section 55 audit/queue parity is exact (8/8); all clause-level declaration references resolve to the Parliament module. Section 54 U020 now resolves to the detailed operative declaration and theorem.
 - Sections 54–55 remain PARTIAL / HISTORICAL_SOURCE_ONLY (Section 54's source-to-model scope is reconciled). This work does not determine what qualifies as a money Bill, the adequacy of accountability/oversight mechanisms, or the application of these powers in a real parliamentary matter. CI for these final mapping and compatibility annotations is pending.
+
+
+## Section 56 — compulsion target class made explicit (22 December 2026)
+
+- Reviewed the four distinct powers in Section 56(1): summons for evidence/documents, reporting requirements, bounded compulsion and receipt of petitions/representations/submissions.
+- Identified one missing source element in the existing compulsion model: the text authorises compulsion of "any person or institution", but the predicate previously represented only the authority source and the subject matter of compulsion.
+- Added `Section56Compulsion.anyPersonOrInstitution` and made it a cumulative condition whenever the compulsion power is exercised. The proof theorem now exposes the target class alongside the national-legislation/Assembly-rules authority and the required link to a paragraph (a) or (b) summons/report.
+- Updated the aggregate and subsection (1)(c) audit/queue references and description. Exact Section 56 audit/queue parity is verified (5/5); declaration references resolve to the Parliament module.
+- Section 56 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not specify the content of national legislation or Assembly rules, privileges/immunities, proportionality, procedural safeguards or remedies. Full CI for the Section 54–56 updates is pending.
