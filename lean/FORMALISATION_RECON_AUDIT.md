@@ -123,6 +123,20 @@ The source-to-model mappings and validators have been strengthened, but all 24 C
 
 The latest official Chapter 1 HTML display is not a reliable current section 6 baseline: it continues to show the old eleven-language list and former separate sign-language limb, while the Eighteenth Amendment Act and the later proclamation/erratum form a separate primary-source chain. See `CURRENT_LAW_SOURCE_AUDIT.md` and the Eighteenth Amendment commencement qualification.
 
+## Chapter 2 — initial reconnaissance
+
+The first Chapter 2 pass inspected the 239 numbered source-span records, the Chapter 2 source file, the chapter validator, the structural Rights module, the detailed-rights module, the section 7 duty framework and matrix, and the unnumbered-text register.
+
+- All 239 numbered Chapter 2 audit records remain `PARTIAL` and `HISTORICAL_SOURCE_ONLY`. Most rows deliberately carry section-level model links rather than clause-specific semantics; sections 24 and 28 are separately treated in the validator. This is an explicit coverage limitation, not a completed clause formalisation.
+- The Chapter 2 validator checks source-span/index correspondence, historical-only status, declaration resolution, and that the audit discloses clause-specific semantic gaps. It previously did not require each row to include the full section-level declaration set recorded in the section review log. It now requires that set as a subset of each row's anchors and rejects duplicate declaration anchors.
+- Section 7's 108-cell matrix is the cross-product of 27 principal rights and four duties. All 108 applicability and factual-discharge assessments remain unassessed. The separate 108-row framework records doctrinal starting points only. This correctly avoids treating every duty as automatically applicable to every right.
+- The Section 7 duty-polarity mapping and duty-specific criterion selector are useful structural abstractions, but their theorems are definitional or assumption projections. `Section7DutyDischargeRecord` is a conditional evidence-soundness schema; it does not establish that any real-world duty is applicable or discharged. The matrix and documentation preserve that boundary.
+- The detailed-rights module contains further proposition-bearing records and projection theorems (for example the universal guarantees in section 12). They represent the rights' stated scope and protected interests, but do not independently derive the legal propositions from a fact model or settle their judicial interpretation. This confirms the need for the F-02 classification of model inputs and proof strength.
+- Section 13 is represented in the unnumbered-text register (U006), not the numbered Chapter 2 audit. Three theorem names said that no one was "protected from" slavery, servitude and forced labour, while their conclusions correctly stated that no person may be subjected to those conditions. The names were semantically inverted and have been corrected to `section13_no_one_is_subject_to_...`; the unnumbered-text validator now guards against reintroduction of the inverted names.
+- The 239 numbered rows and 121 unnumbered spans are distinct coverage layers. The audit must reconcile both; absence of a numbered audit row for a section is not evidence that the source text was omitted.
+
+This is an initial Chapter 2 pass, not a complete semantic review of sections 7–39. The next Chapter 2 work will examine the section 7 evidence/discharge contract and the clause-specific models for sections 8, 9, 12 and 13 before moving through the remaining rights.
+
 ## Ordered audit execution
 
 The audit will proceed in constitutional order, not by whichever module has the largest theorem count:
