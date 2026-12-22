@@ -661,3 +661,13 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - The s 230 row records the repeal of the former 12-month repayment limit; no such limit is reintroduced into the current model. The staggered commencement of ss 163 and 221 is explicitly guarded by the amendment validator.
 - Updated the amendment replay validator for 47 ordered effects, exact commencement dates and relevant Lean anchors. Full CI verification for this tranche is pending its workflow run; no deployment is claimed.
 - Amendments Eight to Eighteen remain for chronological replay. The three Sixth Amendment partial model gaps and broader legal/current-text review remain open.
+
+## 22 December 2026 — chronological amendment replay, tranche 4 (Eighth Amendment)
+
+- Added seven provision/effect rows for s 157(1), s 157(3), and all nine items of the municipal Schedule 6A inserted by Act 18 of 2002. The ordered replay now contains 54 effects across Amendments One to Eight.
+- Added historical Lean structures for the membership-loss default, party-change and party-reorganisation retention routes, the conditional 10% threshold, ordinary floor-crossing windows, post-window Council reconstitution, the Constitutional Court's initial-window order, vacancy filling, the section 76(1) schedule-amendment route, and the Schedule 6A/Schedule 6B/repeal lineage.
+- Recorded the Court's 4 October 2002 order: Act 18/2002 survived; Act 22/2002 alone was invalidated; the one-off 15-day Schedule 6A window was deemed to commence 8 October 2002. The legal commencement/publication date remains 20 June 2002, distinct from the period of suspended operation and the Court-ordered window.
+- Preserved the legal distinctions that the 10% threshold applied to party-list and party-nominated ward councillor changes, not the independent ward-candidate route; and applied to subdivision departures, not a merger simpliciter. The special initial window did not carry the 10% threshold.
+- Tracked the Eighth Amendment's municipal Schedule 6A as renumbered Schedule 6B by the Tenth Amendment and repealed by the Fifteenth Amendment. The separate national/provincial Schedule 6A created by the Tenth Amendment is not conflated with this schedule.
+- Updated the amendment validator to enforce the 54-effect sequence, commencement metadata, judicially adjusted window date, repeal lineage and historical Lean anchors. Lean CI is pending; no deployment is claimed.
+- Remaining chronological replay: Amendments Nine to Eighteen. Existing Sixth Amendment partial model gaps, current-law/case-law reconciliation, source hash verification and independent legal review remain open.
