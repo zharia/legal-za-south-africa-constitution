@@ -592,3 +592,10 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - Refined the existing environmental-right model to distinguish reasonable legislative and other measures, cover all three enumerated aims and preserve the justifiable economic/social development qualification.
 - Updated all six clause audit/remediation records, the section-level review log, the Chapter 2 audit validator, the declaration mapping and the ontology mapping. Corrected the review description to refer to paragraphs (a) and (b), not fictitious numbered subsections.
 - No finding is made about actual environmental conditions, adequacy or implementation. The six records remain PARTIAL / HISTORICAL_SOURCE_ONLY; CI and further legal review remain required.
+
+
+## 22 December 2026 — Section 25–27 audit reconciliation and Section 28 next task
+
+- Section 25's 18 source records and Section 26's three records were reconciled to their existing detailed models; their audit/queue parity and full CI were verified on commit `35830f7419f21c9e5872047ded19e67bf4ba6197`.
+- Section 27's six source records were reconciled to the existing `SocialRightsGuarantee` model. Exact audit/queue parity, full Lean build and repository validators passed on commit `a0111734d1d4943a4e5f288d518e9663390070e5`; subsequent validation was recorded on `624421d492cd3cc3f225d173535666c4461bfcec`. Section 27 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Section 28 is the active Chapter 2 task. Its 16 clause records have now been reconciled against the existing detailed child-rights model; verification is pending. All records remain PARTIAL / HISTORICAL_SOURCE_ONLY until authority, implementation and current-law work is completed.
