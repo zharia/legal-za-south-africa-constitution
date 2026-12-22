@@ -55,7 +55,7 @@ def check_chronological_replay_matrix() -> None:
         rows = list(csv.DictReader(stream, delimiter="\t"))
     expected_ids = (
         [f"A01-{n:02d}" for n in range(1, 4)]
-        + [f"A02-{n:02d}" for n in range(1, 7)]
+        + [f"A02-{n:02d}" for n in range(1, 8)]
         + [f"A03-{n:02d}" for n in range(1, 4)]
         + [f"A04-{n:02d}" for n in range(1, 3)]
         + [f"A05-{n:02d}" for n in range(1, 3)]
