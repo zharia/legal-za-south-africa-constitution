@@ -61,12 +61,13 @@ def check_chronological_replay_matrix() -> None:
         + [f"A05-{n:02d}" for n in range(1, 3)]
         + [f"A06-{n:02d}" for n in range(1, 21)]
         + [f"A07-{n:02d}" for n in range(1, 11)]
+        + [f"A08-{n:02d}" for n in range(1, 8)]
     )
     actual_ids = [row.get("instrument_id", "") for row in rows]
     if actual_ids != expected_ids:
         raise SystemExit(
-            "AMENDMENT_REPLAY.tsv must contain the ordered 47-effect replay "
-            f"for Amendments 1–7; found {actual_ids}"
+            "AMENDMENT_REPLAY.tsv must contain the ordered 54-effect replay "
+            f"for Amendments 1–8; found {actual_ids}"
         )
     required = (
         "act", "gazette_date", "effective_date", "target", "change_kind",
@@ -104,9 +105,37 @@ def check_chronological_replay_matrix() -> None:
         if row["instrument_id"].startswith("A07-") and row["gazette_date"] != "2001-12-14":
             raise SystemExit(f"{row['instrument_id']} has an incorrect Gazette publication date")
 
+
+    require("SouthAfricaConstitution/LocalGovernment.lean", [
+        "EighthAmendmentCouncilMembershipLoss.valid",
+        "EighthAmendmentCouncilPartyChange.valid",
+        "eighth_amendment_party_change_requires_ten_percent",
+        "EighthAmendmentCouncilPartyReorganisation.valid",
+        "eighth_amendment_party_reorganisation_requires_ten_percent",
+        "EighthAmendmentCouncilWindow.valid",
+        "EighthAmendmentCouncilPostWindowTransition.valid",
+        "EighthAmendmentCourtOrderedTransition.valid",
+        "eighth_amendment_initial_window_follows_constitutional_court_order",
+        "EighthAmendmentHistoricalVacancyRule.valid",
+        "EighthAmendmentScheduleAmendmentRoute.valid",
+        "EighthAmendmentScheduleLineage.valid",
+        "eighth_amendment_schedule_is_historical_not_current",
+    ])
+
+    by_id = {row["instrument_id"]: row for row in rows}
+    for row in rows:
+        if row["instrument_id"].startswith("A08-") and (
+            row["gazette_date"] != "2002-06-20" or row["effective_date"] != "2002-06-20"
+        ):
+            raise SystemExit(f"{row['instrument_id']} must record 20 June 2002 publication/commencement")
+    if "8 October 2002" not in by_id["A08-06"]["operative_effect"]:
+        raise SystemExit("A08-06 must preserve the Constitutional Court's deemed initial-window date")
+    if "Fifteenth Amendment" not in by_id["A08-07"]["subsequent_history"]:
+        raise SystemExit("A08-07 must preserve the Schedule 6B repeal lineage")
+
     print(
-        "Validated chronological amendment replay for 47 effects across the "
-        "First to Seventh Amendment Acts; later amendments and legal review remain open."
+        "Validated chronological amendment replay for 54 effects across the "
+        "First to Eighth Amendment Acts; later amendments and legal review remain open."
     )
 
 
