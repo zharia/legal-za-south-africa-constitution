@@ -149,7 +149,448 @@ This is limited to the mother-to-child HIV transmission programme in order parag
 - `non_derogable_table_entries_are_distinct` and `section37_protected_extents_are_distinct` guard against duplicate entries satisfying the seven-provision and twenty-extent cardinality checks.
 - The extension duration remains expressed in calendar months rather than an assumed 90-day conversion. The exact commencement/end-date computation and interpretation of calendar-month boundaries remain external temporal inputs.
 
+### Sections 38–39: standing capacity and interpreter triggers
+
+- `Section38StandingFacts.establishes` connects each of the five standing categories to its corresponding actor capacity. `Section38GroundedEnforcementClaim` carries the actor and facts, and `section38_grounded_claim_requires_its_standing_facts` ensures a category label alone cannot establish standing.
+- `section38_no_approach_without_established_standing` and `section38_no_grounded_claim_without_standing_facts` preserve the standing condition alongside an alleged infringement/threat and competent-court availability.
+- `Section39UniversalInterpretationDuties` quantifies the section 39(1) mandatory duties over courts, tribunals and forums, but only when they are interpreting the Bill of Rights. Foreign-law consideration remains permissive.
+- `Section39UniversalDevelopmentDuties` binds the section 39(2) spirit/purport/objects duties to the listed interpreter and task.
+- These models encode textual actor and trigger conditions; they do not resolve the doctrinal boundaries of standing, the substantive content of interpretive values, international-law weight or case-specific application.
+
 ### Section 36: limitation assessment
+
+- section36Factors
+  - section36_has_five_enumerated_factors
+    - LimitationAssessment.permitted
+      - section36_no_justification_without_law_of_general_application
+      - section36_no_justification_when_a_relevant_factor_is_omitted
+
+The negative theorems establish that the encoded section 36(1) route cannot be satisfied without a law of general application or while an enumerated consideration is omitted. They do not decide whether a particular limitation is reasonable and justifiable on evidence.
+
+### Section 38: appropriate relief
+
+- Section38RemedyAssessment.appropriate
+  - section38_appropriate_relief_must_protect_and_enforce
+  - section38_no_appropriate_relief_without_constitutional_need
+
+The Fose remedial principle is recorded as interpretive lineage from the interim Constitution's predecessor provision. The model requires a selected remedy to be necessary to protect and enforce the Constitution and tailored to the circumstances; it does not treat constitutional damages as automatic.
+
+### Section 178: Judicial Service Commission alternates
+
+- JudicialServiceCommissionDeputyAlternates.compliant
+  - section178_seven_deputy_chief_justice_acts_when_required
+  - section178_seven_deputy_sca_president_acts_when_required
+- JudicialServiceCommissionAlternateAppointment.permitted
+  - section178_eight_alternate_requires_same_manner_and_temporary_inability
+
+Subsection (7)'s deputy substitutions are distinct from subsection (8)'s optional alternates. Subsection (8) appointments are limited to the member categories enumerated by the provision, made in the same manner as the original designation, and serve only during temporary inability for incapacity, absence from the Republic or another sufficient reason.
+
+### Section 82: safekeeping of Acts
+
+- ParliamentaryActSafekeeping.valid
+  - section82_requires_constitutional_court_custody
+
+The model records the correct constitutional custodian: after publication, the signed copy is entrusted to the Constitutional Court, and the signed copy is conclusive evidence of the Act's provisions.
+
+### Section 204: defence civilian secretariat
+
+- DefenceForceMandate.compliant
+  - section204_secretariat_functions_under_responsible_cabinet_member
+
+Compliance entails both establishment by national legislation and operation under the direction of the Cabinet member responsible for defence.
+
+### Section 221(1A): FFC nominee-list participation
+
+- FinancialAndFiscalCommissionComposition.valid
+  - section221_oneA_requires_both_list_compilation_participation_routes
+
+The proof exposes both statutory participation routes: Premiers and organised local government must participate in compilation of their respective nominee lists.
+
+### First Amendment: Acting President oath and amnesty transition
+
+- `Schedule2PresidentOath.valid`
+  - `first_amendment_schedule2_item1_covers_acting_president`
+- `ActingPresidentAuthority.valid`
+  - `section90_four_previously_sworn_acting_president_does_not_repeat_oath`
+- `Schedule6AmnestyDateCorrection.valid`
+  - `first_amendment_schedule6_amnesty_cutoff_reads_11_may_1994`
+
+The model distinguishes the President's oath from the Acting President's Schedule 2 oath, records the authorised oath administrator and substantive commitments, proves the section 90(4) non-repetition rule within the same inter-election period, and preserves the Schedule 6 item 22(2) date correction for the former Constitution's National Unity and Reconciliation provisions.
+
+### Section 159: municipal council continuity
+
+- MunicipalCouncilContinuity.valid
+  - section159_council_remains_competent_until_successor_declared
+
+The continuity rule applies after dissolution or expiry unless the Council was dissolved following a section 139 intervention, and ends when the successor Council is declared elected.
+
+### Constitution-conforming interpretation: *Hyundai*
+
+- `ConstitutionConformingInterpretation.valid`
+  - `hyundai_prefers_reasonably_available_constitutional_meaning`
+  - `hyundai_conforming_interpretation_stays_within_textual_meaning`
+  - `hyundai_reading_in_and_severance_are_post_invalidity_remedies`
+
+The model distinguishes section 39(2) interpretation from section 172 remedies: a reasonably available Bill-of-Rights-consistent meaning is preferred, but the interpretation must remain within the text and not be unduly strained. Reading in and severance follow only after invalidity; they are not interpretive shortcuts.
+
+### Property expropriation factors: *Du Toit*
+
+- `PropertyExpropriation.permitted`
+  - `expropriationConsidersEveryRelevantListedCompensationCircumstance`
+  - `section25DoesNotRequireEveryListedFactorInEveryCase`
+
+The model treats section 25(3)'s listed circumstances as open-ended and case-specific: each relevant circumstance must be considered, but the entire list is not mechanically peremptory in every expropriation. This is a bounded proposition model, not a complete compensation or expropriation doctrine.
+
+### Public participation information: *Board of Healthcare Funders* (2026)
+
+- `ParliamentaryParticipationInformationAssessment.valid`
+  - `bhf_information_sufficiency_is_subject_matter_specific`
+  - `bhf_participation_information_is_not_substantive_rationality_review`
+
+The CCT 251/25 unanimous judgment requires information sufficient for meaningful engagement, assessed by reference to the subject matter and legislative importance/impact. It does not impose a universal requirement for perfect or finalised information, and it distinguishes procedural participation review from substantive rationality. This is not a factual conclusion about any Bill. The separate CCT 269/25 majority and minority reasons are not collapsed into this model.
+
+### Public participation: *Doctors for Life*
+
+- `AssemblyPublicParticipation.compliant`
+  - `doctors_for_life_assembly_requires_meaningful_opportunity`
+- `NCOPPublicParticipation.valid`
+  - `doctors_for_life_ncop_requires_meaningful_opportunity`
+- `ProvincialLegislatureOpennessAndPrivilege.valid`
+  - `doctors_for_life_provincial_legislature_requires_meaningful_opportunity`
+
+The three proofs expose the two-part minimum identified in *Doctors for Life*: a meaningful opportunity to participate and measures enabling the public to use it. The model does not encode all context-sensitive reasonableness factors, the complete manner-and-form doctrine, or the full judgment's subsequent treatment.
+
+### Public participation information — *Board of Healthcare Funders* (CCT 251/25)
+
+- `ParliamentaryParticipationInformationAssessment`
+  - `bhf_information_sufficiency_is_subject_matter_specific`
+  - `bhf_participation_information_is_not_substantive_rationality_review`
+- `ParliamentarySubmissionResponseAssessment`
+  - `bhf_received_public_submission_must_be_considered`
+  - `bhf_parliament_not_bound_to_adopt_public_submissions`
+
+The submission-response model is separate from the information-sufficiency assessment: Parliament must consider submissions received through a meaningful process, but is not obliged to adopt them. This avoids making non-adoption a condition of adequate information. It does not collapse the distinct, split CCT 269/25 judgment or its majority/minority reasoning into the unanimous ruling.
+
+### Schedule 3: NCOP party-delegate allocation
+
+- `ncopPartyDelegateEntitlement` computes the base entitlement using the constitutional quota formula.
+- `ncopPartyDelegateSurplus` computes the residual quota.
+- `NCOPResidualDelegateAllocation.valid` constrains residual allocation to the highest surplus, then the votes tie-break, and finally a democratic provincial-legislature determination if the tie persists.
+- `ncop_party_delegate_formula_zero_if_no_party_seats` supplies a basic boundary-case proof.
+
+The formula and tie-break structure are mapped; exhaustive electoral-law implementation and fact-specific allocation disputes remain outside this theorem chain.
+
+### Sections 161 and 164: local-government legislative authority
+
+- MunicipalCouncilPrivilegeFramework.authorised
+  - section161_provincial_privileges_require_national_framework
+- ResidualLocalGovernmentLegislation.authorisedPrescription
+  - section164_provincial_residual_legislation_requires_framework
+
+The section 164 theorem prevents the provincial route from being used outside the national legislative framework. The section 161 predicate likewise constrains provincial privileges/immunities legislation to that framework.
+
+### Sections 230 and 230A: borrowing
+
+- ProvincialLoan.valid
+  - provincial_current_expenditure_loan_is_bridging_only
+- MunicipalLoan.valid
+  - municipal_current_expenditure_loan_is_bridging_only
+  - municipal_future_council_commitment_is_limited_to_loan_security
+
+The two constitutional provisions remain separate in the model and in the canonical clause register: section 230A has its own provision_ref and clause paths 1, 1.1, 1.2 and 2, while section 230 retains paths 1 and 2.
+
+## 3. Trust and interpretation boundary
+
+A theorem's proof term depends on its declaration type, definitions unfolded by the elaborator, imported constants and any assumptions in its context. The absence of custom axioms does not remove the legal-source assumptions encoded as propositions or structure fields. Most legal premises are deliberately represented as inputs; the kernel verifies consequences of those inputs, not their truth in a dispute.
+
+The following remain open:
+
+- exhaustive theorem-level dependency extraction and cycle/assumption analysis;
+- identification of all declarations whose proof is definitional or merely restates its predicate;
+- a machine-checked trace from each theorem premise to an authoritative constitutional clause or binding judgment;
+- negative consistency coverage across all rights, institutional powers, emergency rules and amendment procedures;
+- independent legal review of the source-to-model mapping.
+
+## 4. Reproduction
+
+Run python3 scripts/check-theorem-dependencies.py from lean/. CI checks the module import boundary and the selected theorem-chain anchors in this document. The check is deliberately described as a source-level map, not a full theorem dependency graph.
+
+
+## Section 8(2): contextual horizontal application
+
+The section 8(2) refinement in `Rights.lean` separates the contextual
+applicability determination from the consequence for a private duty-bearer:
+
+- `HorizontalDutyAssessment.compliant` requires consideration of both the
+  nature of the right and the nature of the duty, and constrains any duty
+  imposed to the identified extent of applicability.
+- `section8_two_private_duty_confined_to_applicable_extent` extracts that
+  bound from a compliant assessment.
+- `section8_two_no_private_duty_outside_applicable_extent` proves the
+  negative consequence where the right is not applicable to the identified
+  extent.
+- `section8_three_b_limiting_development_requires_section36` proves that a
+  common-law rule limiting a right cannot be permitted without section 36(1)
+  compliance.
+- `section8_four_no_entitlement_without_both_compatibilities` and
+  `section8_four_no_entitlement_without_entity_compatibility` reject a
+  juristic-person entitlement extent that is incompatible with either the
+  nature of the right or the nature of the entity.
+
+This is a formal constraint on the shape of a section 8(2) conclusion. It
+does not decide the evaluative question of applicability, and does not
+collapse the distinct section 8(3) common-law development or section 8(4)
+juristic-person entitlement inquiries into the same test.
+
+
+## Section 9(3)–(5): discrimination
+
+The equality model now distinguishes the constitutional prohibition's source
+from its substantive elements:
+
+- `DiscriminationClaim.prohibitionSource` maps State conduct to section
+  9(3), and conduct by any other person to section 9(4).
+- `DiscriminationClaim.prohibited` requires both an actual discrimination
+  event and unfairness.
+- `section9_no_prohibition_without_discrimination` and
+  `section9_no_prohibition_without_unfairness` establish the corresponding
+  negative consistency constraints.
+- `ListedGroundDiscrimination` remains separately typed over the sixteen
+  enumerated grounds, preserving section 9(5)'s rebuttable fairness
+  presumption without extending it automatically to other grounds.
+
+The model does not decide whether discrimination occurred or whether it was
+unfair; those remain evidence- and context-dependent legal assessments.
+
+
+CI now guards the section 8 and section 9 theorem names as source anchors,
+including `section8_two_private_duty_confined_to_applicable_extent`,
+`section8_three_b_limiting_development_requires_section36`,
+`section8_four_no_entitlement_without_both_compatibilities`,
+`section9_three_state_prohibition_source`,
+`section9_four_person_prohibition_source`,
+`section9_no_prohibition_without_discrimination` and
+`section9_no_prohibition_without_unfairness`. This protects the documented
+proof chain against accidental deletion or renaming; it does not prove that
+the legal interpretation is exhaustive.
+
+
+## Section 7(2): duty-specific discharge criteria
+
+The section 7 model now separates the four forms of State obligation instead
+of treating any generic positive measure as evidence of every positive duty:
+
+- `Section7DutyContent.dischargeCriterion` selects the non-interference,
+  protection, awareness/promotion or positive-realisation criterion according
+  to the duty under review.
+- `section7_respect_requires_noninterference_record`,
+  `section7_protect_requires_protective_measures_record`,
+  `section7_promote_requires_awareness_measures_record` and
+  `section7_fulfil_requires_positive_measures_record` preserve those
+  distinctions.
+- `section7_applicable_duty_uses_its_own_criterion` requires recorded
+  evidence for an applicable duty to entail the criterion selected for that
+  duty.
+
+The result is a typed proof obligation, not a conclusion that a duty applies
+or has been discharged. The 108 right/duty cells still require contextual
+legal analysis and, for discharge, evidence about actual State conduct.
+
+
+## Sections 1 and 6: exhaustive enumerated catalogues
+
+The root model now proves the structure of the section 1 founding-value list:
+four groups with respective sizes 3, 2, 2 and 7; fourteen entries in total;
+and no duplicate entry across groups. The guarded theorem anchors are
+`section1_has_four_founding_value_groups`,
+`section1_founding_value_group_sizes`,
+`section1_founding_values_are_distinct` and
+`section1_founding_value_count`.
+
+For amended section 6(1), `official_languages_are_distinct` proves that the
+twelve-entry list contains no duplicate language, and
+`south_african_sign_language_is_official` proves the express inclusion of
+South African Sign Language. These are exact catalogue proofs; they do not
+decide the jurisprudential content of the founding values or the practical
+adequacy of language measures.
+
+
+## Glenister: section 7(2) and anti-corruption independence
+
+The majority's holding in *Glenister v President* [2011] ZACC 6,
+paragraphs 189–196, is represented by two deliberately separate records.
+`GlenisterAntiCorruptionMechanism.constitutionallyAdequate` records the
+institutional attributes: establishment, structural and operational autonomy,
+and protection from undue political interference.
+`GlenisterSection7Assessment.valid` records the State's reasonable/effective
+measures and the interpretive requirement to consider international law.
+The latter are assessment criteria, not fictional attributes of the agency.
+
+The negative proof anchors are:
+
+- `glenister_no_adequate_mechanism_without_establishment`
+- `glenister_no_adequate_mechanism_without_structural_autonomy`
+- `glenister_no_adequate_mechanism_without_operational_autonomy`
+- `glenister_no_valid_assessment_without_reasonable_effective_measures`
+- `glenister_no_valid_assessment_without_international_law_consideration`
+
+This is a targeted formalisation of the majority's corruption-specific
+application of section 7(2), not a universal institutional template. The
+State retains a choice among reasonable forms; adequacy and independence
+remain evaluative legal questions. The full majority/minority reasoning and
+later treatment are not claimed to be exhaustively modelled.
+
+
+## Helen Suzman Foundation v President (2014) ZACC 32
+
+The main judgment is modelled separately from the earlier *Glenister* majority
+holding. It held that the DPCI need not be absolutely independent; the
+constitutional standard is adequate structural and operational independence.
+The fact that the DPCI is located within SAPS, or is subject to ministerial
+oversight, is not by itself disqualifying. The statutory autonomy-protecting
+features remain decisive.
+
+`HSFInstitutionalIndependenceAssessment.majorityAdequate` records the
+adequacy criterion separately from absolute independence, location and
+ministerial oversight. Its existential theorems establish that the model
+does not treat absolute independence, SAPS location or ministerial oversight
+as automatic prerequisites or bars:
+
+- `hsf_adequate_independence_does_not_require_absolute`
+- `hsf_saps_location_not_per_se_disqualifying`
+- `hsf_ministerial_oversight_not_per_se_disqualifying`
+
+These are abstract non-disqualification propositions, not a finding that
+the actual DPCI satisfies the standard. Cameron J's separate concurrence
+disagreed with the main judgment on the National Head's appointment; that
+reasoning is expressly recorded as separate and is not attributed to the
+majority.
+
+
+## Section 36(1): relevance of the enumerated limitation factors
+
+The limitation model has been corrected to follow the constitutional wording
+"taking into account all relevant factors, including—". The five factors in
+`section36Factors` remain an exact enumeration of paragraphs (a)–(e), but
+they are not treated as five mandatory independent hurdles in every case.
+`LimitationFactor.otherRelevantFactor` preserves the open-ended character
+of "including". Each assessment records its relevant factors and must account
+for every factor identified as relevant.
+
+- `section36_no_justification_when_a_relevant_factor_is_omitted` proves that
+  a factor identified as relevant cannot be omitted.
+- `section36_irrelevant_listed_factor_need_not_be_taken_into_account`
+  constructs a valid abstract assessment in which a listed factor is
+  determined irrelevant and is not counted as a mandatory hurdle.
+
+The relevance determination and the ultimate proportionality conclusion
+remain evaluative inputs; the formal model does not decide them for a real
+limitation case.
+
+
+The section 9(5) listed-ground presumption is now connected to the claim
+model rather than remaining an isolated status record.
+`ListedGroundDiscrimination.toClaim` carries the listed ground, actor and
+mode into `DiscriminationClaim`, with the rebuttable presumption supplying
+the unfairness premise. Theorem
+`section9_five_listed_ground_presumption_flows_into_claim` proves that the
+resulting prohibition is exactly the presumption's discrimination-plus-
+unrebutted-unfairness condition. The listed-ground type prevents this
+presumption from being silently extended to the open-ended other-ground
+category.
+
+
+## Law Society of South Africa v President (2018) ZACC 51
+
+The Mogoeng CJ majority's section 231(1) holding is represented by
+`Section231SignatureAssessment.constitutionallyPermissible`. It separates
+the executive's authority to negotiate and sign from the constitutional
+constraints on exercising that authority. A signature may not undermine a
+pre-existing access-to-justice right secured by the Constitution and a
+binding international agreement while those protections remain in force;
+international and constitutional obligations must be considered.
+
+The proof anchors are:
+
+- `section231_no_signature_undermining_existing_access_right`
+- `section231_signature_requires_constitutional_and_international_consideration`
+
+This is not a model of the whole SADC Tribunal dispute or of section 231(2)'s
+parliamentary approval process. Cameron and Froneman JJ's concurring reasons
+are preserved as distinct reasoning rather than attributed to the majority.
+
+
+## Mazibuko: section 27 water-policy reasonableness
+
+The *Mazibuko* model now separates the State's water-policy assessment from
+the judicial-role holdings. `MazibukoWaterPolicyAssessment.reasonable`
+records available resources, progressive realisation, reasonable measures
+and contextual evaluation. The Court's refusal to prescribe a universal
+water quantity and its restraint against substituting a preferred policy
+are recorded separately in `MazibukoJudicialReviewApproach`.
+
+Proof anchors:
+
+- `mazibuko_water_policy_requires_progressive_realisation`
+- `mazibuko_water_policy_requires_available_resources`
+- `mazibuko_reasonableness_review_does_not_substitute_preferred_policy`
+- `mazibuko_judgment_does_not_set_universal_fixed_water_quantity`
+
+This is a bounded representation of the majority judgment, not a universal
+numerical standard for water access. The actual reasonableness of a policy
+remains dependent on its evidence, context and current circumstances.
+
+
+The parallel detailed-rights module now distinguishes the institution's
+structural/operational independence and protection from undue interference
+from the State's section 7(2) reasonableness and international-law assessment,
+and from the judicial principle that the State retains a choice among
+reasonable institutional designs. Additional theorem anchors are
+`glenister_anti_corruption_body_requires_structural_and_operational_independence`,
+`glenister_anti_corruption_body_requires_protection_from_undue_interference`,
+`glenister_state_duty_requires_reasonable_effective_measures`,
+`glenister_state_duty_considers_international_law` and
+`glenister_state_retains_reasonable_institutional_design_choice`.
+Secure tenure, resources and investigative capacity remain recorded
+institutional features for contextual evaluation rather than universal
+conjunctive prerequisites.
+
+
+## CCT 269/25: separate NCOP majority and minority judgments
+
+The 2026 consolidated judgment in *Board of Healthcare Funders* / *Premier
+of the Western Cape* [2026] ZACC 44 is now modelled as two distinct analyses.
+The BHF CCT 251/25 unanimous judgment remains represented by
+`ParliamentaryParticipationInformationAssessment`. The Premier CCT 269/25
+split is separately recorded:
+
+- `PremierNCOPMajorityAssessment.reasonable` models Kollapen J's majority:
+  a holistic assessment; meaningful consideration of provincial concerns;
+  the Gauteng report's absence and the late formal Western Cape mandate are
+  not automatically fatal where the substance of those concerns reached the
+  NCOP in time; and Parliament need not adopt every submission.
+- `PremierNCOPMinorityAssessment.unreasonable` models Majiedt J's first
+  judgment: the NHI Act's importance and impact require commensurate
+  procedural care, and the three cumulative defects were the absence of
+  deliberation on provincial amendments, the missing Gauteng report, and
+  Western Cape inputs arriving too late to influence the decision.
+
+The theorem anchors are
+`premier_ncop_majority_requires_holistic_reasonableness`,
+`premier_ncop_majority_requires_provincial_concerns_considered`,
+`premier_ncop_majority_explains_missing_gauteng_report`,
+`premier_ncop_majority_allows_holistic_assessment_despite_formal_defects`,
+`premier_ncop_minority_identifies_three_cumulative_defects` and
+`premier_ncop_minority_scales_procedural_care_to_impact`.
+
+The two analyses are not collapsed. The majority's dismissal is the binding
+outcome; the first judgment is preserved as minority reasoning. The model
+records the competing standards and factual predicates but does not
+re-adjudicate the evidential record or claim the minority's reasoning is the
+Court's holding.
+
+
+Section 15(1) source-catalogue traceability is checked by `section15_every_included_freedom_is_universally_held` and `section15_freedom_catalogue_is_duplicate_free` in `SouthAfricaConstitution/Rights/Detailed.lean`.
 
 - section36Factors
   - section36_has_five_enumerated_factors
