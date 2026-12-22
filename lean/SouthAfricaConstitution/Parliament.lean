@@ -21,6 +21,11 @@ def houses : List House := [ .nationalAssembly, .nationalCouncilOfProvinces ]
 
 theorem parliament_has_two_houses : houses.length = 2 := by rfl
 
+theorem parliament_every_house_is_listed :
+    ∀ house : House, house ∈ houses := by
+  intro house
+  cases house <;> simp [houses]
+
 /-- Section 42(2): each House participates in the legislative process
 in the manner prescribed by the Constitution. -/
 structure ParliamentLegislativeParticipation where
