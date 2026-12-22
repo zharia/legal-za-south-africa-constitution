@@ -3,7 +3,7 @@
 **Status date:** 22 December 2026 — formalisation audit backlog activated; Chapter 2 refinement underway  
 **Canonical plan:** this file  
 **Execution branch:** `master`  
-**Overall status:** IN PROGRESS — amendment replay closed (101 effects / 18 Acts); primary work target is the outstanding formalisation audit backlog below. Chapter 2 semantic work is active; full source-to-model completeness and current-law reconciliation remain outstanding.
+**Overall status:** IN PROGRESS — amendment replay closed (101 effects / 18 Acts); primary work target is the outstanding formalisation audit backlog below. Chapter 2 semantic work is active through sections 38–39; full source-to-model completeness and current-law reconciliation remain outstanding.
 
 ## Objective and scope boundary
 
@@ -846,7 +846,7 @@ Refinement after initial CI review: the 10% calculation now expressly requires t
 
 ## Remaining priority order
 
-1. Continue the Preamble and Chapter 1 clause-by-clause source-to-rule-to-model audit in canonical order.
+1. Continue the Chapter 2 clause-by-clause semantic audit from sections 7–39, then proceed to the Preamble and Chapter 1 in constitutional order.
 2. Reconcile each amendment effect to every affected current declaration and transitional provision; the 101-row instrument replay is not itself an exhaustive declaration-lineage proof.
 3. Expand source provenance/hash coverage beyond the 33 pinned English Markdown files.
 4. Integrate binding precedent as bounded, separately typed propositions and validate the case-law register.
