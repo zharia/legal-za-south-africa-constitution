@@ -2104,3 +2104,9 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - The Section 12(1) correction is the parent clause, not Section 12(1.2); the earlier progress note's identification of the child clause was inaccurate. The Section 9(5) row was not the cause of the reported validator failure; that earlier diagnosis is superseded by this correction. No constitutional semantics in Sections 9 or 12 were changed by this trace repair.
 - Outstanding Section 16 work: substantive scope of expression/media/academic/scientific freedom; doctrinal tests for propaganda for war, imminence, hatred, incitement and harm; section 36 analysis; applicable legislation; binding precedent; remedies; current-law/amendment concordance and fact-specific application.
 - All nine Section 16 clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY. The final combined workflow is the acceptance gate; no CI success is claimed until the updated 37-target build and all repository guards pass on the final documentation commit.
+
+
+## Section 16 audit-guard final schema alignment
+
+- The validator's clause-gap token check is case-sensitive. The first repair used a capitalised initial in “Clause-specific”, so the semantic disclosure was present but did not satisfy the literal guard. Replaced it with the exact lower-case token `clause-specific` in all 24 affected Section 14–16 audit rows and synchronised the corresponding 24 remediation records.
+- This is a validator/schema wording correction only; no legal rule or model status changed. The final acceptance run must include the subsequent audit, queue and progress commits.
