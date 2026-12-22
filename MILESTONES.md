@@ -651,3 +651,13 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - Updated the amendment-register validator to enforce row ordering, coverage, required metadata, primary-source links and key Lean anchors.
 - The initial Lean run exposed a shifted Section 178 tuple projection; corrected it and reran successfully. Full Lean CI passed all 37 build jobs and the replay/instrument validators on commit `b56eb0dab9bb504175be86eec730db6766d463cf` ([CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51039583949)); deployment pre-check passed and deployment was skipped ([deployment](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51039585562)).
 - Amendments Six to Eighteen remain outstanding for chronological model replay. Hash verification of every amendment instrument and commencement notice, current-law/precedent reconciliation and independent legal review remain open.
+
+
+## 22 December 2026 — chronological amendment replay, tranche 3 (Seventh Amendment)
+
+- Added ten provision/effect rows for all operative amending sections of the Seventh Amendment Act 61 of 2001, extending the ordered replay matrix to 47 effects across the First to Seventh Amendment Acts.
+- Verified Gazette publication on 14 December 2001 and both commencement proclamations. Sections 1, 2, 3, 5, 6, 8, 9 and 10 commenced 26 April 2002; sections 4 and 7 commenced 1 December 2003. The replay and validator preserve the split dates.
+- Traced s 73 and national s 77 to Parliament's Bill-introduction and Money-Bill models; s 120 to provincial Money-Bill models; s 163 to organised-local-government participation; ss 216–217 to treasury and procurement models; s 221 to FFC composition; s 226 and s 228 to provincial revenue and tax models; and s 230 to the provincial-loan model, keeping municipal s 230A separate.
+- The s 230 row records the repeal of the former 12-month repayment limit; no such limit is reintroduced into the current model. The staggered commencement of ss 163 and 221 is explicitly guarded by the amendment validator.
+- Updated the amendment replay validator for 47 ordered effects, exact commencement dates and relevant Lean anchors. Full CI verification for this tranche is pending its workflow run; no deployment is claimed.
+- Amendments Eight to Eighteen remain for chronological replay. The three Sixth Amendment partial model gaps and broader legal/current-text review remain open.
