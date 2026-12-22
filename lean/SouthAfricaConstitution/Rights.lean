@@ -2366,9 +2366,9 @@ theorem section9_five_listed_ground_presumption_flows_into_claim
     (d.toClaim actor mode).prohibited ↔ d.presumedUnfair := by
   constructor
   · intro h
-    exact ⟨h.2.1, h.2.2⟩
+    exact h.2.2
   · intro h
-    exact ⟨hSource, h.1, h.2⟩
+    exact ⟨hSource, h.1, h⟩
 
 /-- Section 9(5) applies to discrimination on one or more subsection
 (3) grounds. This set-level record prevents the single-ground adapter above
