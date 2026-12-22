@@ -2472,3 +2472,18 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Full Lean build and all repository validators passed for the Section 41 completeness proofs and 20 reconciled Chapter 3 audit/queue records on commit `f09bfbc2b0da76faa54d6c2aa23af0ba4e43f790`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51003444261).
 - Deployment pre-check passed; deployment was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51003445603).
 - Section 41 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The formal inventories and proofs do not determine the substantive content of co-operative duties or compliance in a real intergovernmental dispute.
+
+
+## Section 41 — successful full verification (22 December 2026)
+
+- Full Lean build and all repository validators passed for the four Section 41 inventory-completeness proofs and 20 reconciled Chapter 3 audit/queue records on commit `f09bfbc2b0da76faa54d6c2aa23af0ba4e43f790`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51003444261).
+- Deployment pre-check passed; deployment was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51003445603).
+- Section 41 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+## Section 42 — House-composition mapping corrected and completeness-proved (22 December 2026)
+
+- Reviewed the existing Parliament model and identified a traceability defect in the Section 42(1) audit: the three composition records pointed to mandate/seat models rather than to the actual two-House inventory.
+- Added `parliament_every_house_is_listed`, proving both constructors in the `House` type occur in the canonical `houses` list; retained the existing two-House count theorem.
+- Corrected the Section 42(1), (1)(a) and (1)(b) audit mappings to the House type, canonical list and completeness proof. The other Section 42 models already separately capture both-House legislative participation, National Assembly purposes and means, NCOP representation and its non-exhaustive “mainly” qualifier, permissive extraordinary summoning, and the Cape Town seat/default alternative statutory route.
+- Updated the corresponding remediation records. Exact audit/queue parity is verified (8/8), and all Section 42 declaration references resolve to the Parliament module.
+- Section 42 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Detailed House powers, electoral/representation procedures, legislative-process cross-references, statutory seat changes and current-law application remain open. Full CI for the Section 42 change is pending.
