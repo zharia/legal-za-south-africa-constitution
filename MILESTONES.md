@@ -671,3 +671,9 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - Tracked the Eighth Amendment's municipal Schedule 6A as renumbered Schedule 6B by the Tenth Amendment and repealed by the Fifteenth Amendment. The separate national/provincial Schedule 6A created by the Tenth Amendment is not conflated with this schedule.
 - Updated the amendment validator to enforce the 54-effect sequence, commencement metadata, judicially adjusted window date, repeal lineage and historical Lean anchors. Lean CI is pending; no deployment is claimed.
 - Remaining chronological replay: Amendments Nine to Eighteen. Existing Sixth Amendment partial model gaps, current-law/case-law reconciliation, source hash verification and independent legal review remain open.
+
+## 22 December 2026 — Eighth Amendment verification closure
+
+- Initial CI identified two Lean proof-projection errors in conditional 10% threshold theorems. Corrected both by introducing the statutory-route antecedent and extracting the threshold from the resulting conjunction.
+- Full Lean CI passed on `2920a79d6dc1f70affc43795bfe2c50ac5ba6f1f` ([run 51043909914](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51043909914)). Amendment-validator pre-check passed; deployment was skipped ([run 51043911553](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51043911553)).
+- The 54-effect replay and historical Eighth Amendment model are build-verified. This is technical verification, not independent legal sign-off.
