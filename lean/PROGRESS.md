@@ -2127,3 +2127,12 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Added the missing Section 17 Chapter 2 audit and remediation-queue records for source lines 88–90, aligned the declaration inventory with the existing review-log entry, and recorded the outstanding doctrinal and legal-currency work. The section remains PARTIAL / HISTORICAL_SOURCE_ONLY.
 - Outstanding: authoritative tests for peacefulness and unarmed status; boundaries between assembly and the listed forms; public-order legislation and practice; section 36; binding precedent; remedies; amendment/current-law concordance; and fact-specific application.
 - Final CI must validate the Lean build, audit/review/queue parity and documentation on the final commit; no acceptance claim is made before that run completes.
+
+
+## Section 17 audit reconciliation and Section 18 universal holder model (22 December 2026)
+
+- Rechecked the Section 17 source coordinates against the generated clause register and the controlling unnumbered-text register. Section 17 is a standalone unnumbered operative sentence (`clause_path=text`), already classified `MODEL_SCOPE_RECONCILED` in unnumbered record U007. It is not one of the 239 numbered Chapter 2 clause-audit records and must not be duplicated in that audit or in the PARTIAL-clause remediation queue.
+- Removed the erroneous Section 17 row from `CHAPTER2_CLAUSE_AUDIT.tsv` and its corresponding queue row. The section-level review record and U007 source-to-model reconciliation remain authoritative. This corrects the earlier progress entry that described adding Section 17 to the clause audit and queue.
+- Extended Section 18's existing `FreedomOfAssociation` proposition with `Section18UniversalAssociationEntitlement (Person)` and a direct theorem establishing the entitlement for an arbitrary person. This makes the source's universal holder explicit without adding citizenship, association purpose or other unstated restrictions.
+- Updated U008 and the Section 18 review log to reference the person-indexed model. Section 18 remains source-modelled and historical-source-only; doctrinal scope, statutory interactions, precedent, current-law reconciliation and fact-specific application remain outside this source-text proof.
+- The relevant acceptance gate is the complete Lean build and repository validators, including exact Chapter 2 audit cardinality (239) and remediation queue parity (1,555 PARTIAL numbered clauses). No CI success is claimed until the combined run passes.

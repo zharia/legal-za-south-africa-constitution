@@ -514,3 +514,10 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - Classified the Port St Johns rules and procedures by-law (Eastern Cape, 2015) and Greater Kokstad powers/privileges/immunities by-law (KwaZulu-Natal, 2013) as municipal subordinate legislation, not province-wide Acts enacted under section 161.
 - Kept Eastern Cape and KwaZulu-Natal, together with Limpopo and Mpumalanga, as NOT_IDENTIFIED_IN_REVIEW rather than asserting non-enactment.
 - The inventory remains five identified provincial enactments, four not identified in the review. Section 161 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+
+## 22 December 2026 — Section 17 audit correction and Section 18 formalisation
+
+- Section 17's single operative sentence is an unnumbered text span, already reconciled in U007. Removed its erroneous duplicate entry from the numbered Chapter 2 audit and the PARTIAL remediation queue; retain the existing section-level review record and unnumbered-text classification.
+- Section 18's universal holder is now explicit in Lean: `Section18UniversalAssociationEntitlement (Person)` quantifies the freedom-of-association guarantee over an arbitrary person, with a kernel-checked projection theorem. Updated U008 and the Section 18 review record.
+- No ontology concept change was required: the work refines the existing right-bearing person and right concepts. Final verification is pending on the combined commit.

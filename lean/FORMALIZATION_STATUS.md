@@ -306,3 +306,7 @@ Lean CI run [50519244746](https://github.com/zharia/legal-za-south-africa-consti
 
 
 - [x] **Section 17:** added a universal person-indexed entitlement over each of the four separately selectable activities (assembly, demonstration, picket and petition). Peacefulness and being unarmed remain cumulative conditions on the selected activity; no person is required to undertake all four together. The section remains PARTIAL / HISTORICAL_SOURCE_ONLY pending doctrinal, statutory, section 36, precedent, current-law and fact-specific work.
+
+
+- [x] **Section 18:** strengthen the existing freedom-of-association model with a person-indexed universal entitlement and a direct projection theorem. The source remains historical-source-only; this does not resolve doctrinal scope, statutory interaction or factual application.
+- [x] Correct the Section 17 audit classification: its standalone operative sentence is governed by unnumbered-text record U007 and the generated `text` source entry, not by the numbered Chapter 2 clause audit or PARTIAL remediation queue. The Chapter 2 audit therefore remains exactly 239 records.

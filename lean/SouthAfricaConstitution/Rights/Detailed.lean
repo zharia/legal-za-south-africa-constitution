@@ -1193,6 +1193,17 @@ structure FreedomOfAssociation where
 def FreedomOfAssociation.guaranteed (a : FreedomOfAssociation) : Prop :=
   a.everyoneHasFreedomOfAssociation
 
+/-- Section 18: the freedom of association belongs to every person. -/
+structure Section18UniversalAssociationEntitlement (Person : Type) where
+  hasFreedomOfAssociation : Person → Prop
+  universal : ∀ person, hasFreedomOfAssociation person
+
+theorem section18_every_person_has_freedom_of_association
+    {Person : Type} (right : Section18UniversalAssociationEntitlement Person)
+    (person : Person) :
+    right.hasFreedomOfAssociation person :=
+  right.universal person
+
 /-- Section 29(1): basic education (including adult basic education) is
 distinct from further education, which must be made progressively available
 and accessible through reasonable measures. -/
