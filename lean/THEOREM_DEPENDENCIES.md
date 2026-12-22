@@ -118,7 +118,7 @@ This is limited to the mother-to-child HIV transmission programme in order parag
 ### Sections 19–31: holder-scope and conditional models
 
 - `section19_universal_electoral_model_instantiates_compact_record` links universal person/body electoral rights to the per-person/per-body record, including the adult-citizen/citizen relation.
-- `section23_every_trade_union_has_collective_bargaining_right` is one of three separate holder-class proofs for trade unions, employers' organisations and employers.
+- `section23_every_trade_union_has_collective_bargaining_right`, `section23_every_employers_organisation_has_collective_bargaining_right` and `section23_every_employer_has_collective_bargaining_right` prove the collective-bargaining entitlement separately for each of the three holder classes; all three anchors are now enforced by CI.
 - `section25_universal_property_model_instantiates_compact_record`, `section26_everyone_has_right_to_access_adequate_housing` and `section27_every_person_has_core_access_rights` preserve universal holders and the distinct resource/measure duties.
 - `section28_every_child_holds_each_listed_right`, `section29_everyone_has_basic_and_adult_basic_education_rights`, `section30_universal_model_instantiates_each_activity_right` and `section31_universal_model_instantiates_community_member_record` connect the respective right catalogues to their holder, activity and condition models.
 - These theorems establish the stated model implications only. They do not prove current legal effect, factual compliance, statutory sufficiency or the resolution of open-textured constitutional standards.
