@@ -23,7 +23,7 @@ def main() -> None:
             raise SystemExit("Invalid case-law register header")
         rows = list(reader)
 
-    if len(rows) != 24:
+    if len(rows) != 28:
         raise SystemExit(f"Expected twenty-four authority records, found {len(rows)}")
     citations = set()
     for line, row in enumerate(rows, start=2):
@@ -109,6 +109,18 @@ def main() -> None:
     national_coalition = by_citation.get("[1998] ZACC 15")
     if national_coalition is None or national_coalition["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "NationalCoalitionSubstantiveEqualityPrinciple" not in national_coalition["model_link"] or "interim Constitution" not in national_coalition["limitations"]:
         raise SystemExit("National Coalition's substantive-equality proposition must be model-linked and historically qualified")
+    mahlangu = by_citation.get("[2020] ZACC 24")
+    if mahlangu is None or mahlangu["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "HarksenClaimBasis" not in mahlangu["model_link"] or "MahlanguIntersectionalImpactAssessment" not in mahlangu["model_link"]:
+        raise SystemExit("Mahlangu's section 9(1)/(3) route distinction and impact model must be linked")
+    daniels = by_citation.get("[2017] ZACC 13")
+    if daniels is None or daniels["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "DanielsHorizontalEqualityPrinciple" not in daniels["model_link"] or "s 8(2)" not in daniels["limitations"]:
+        raise SystemExit("Daniels horizontal-equality principle must retain section 8(2) applicability limits")
+    pillay = by_citation.get("[2007] ZACC 21")
+    if pillay is None or pillay["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "PillayEqualityActRoute" not in pillay["model_link"] or "EqualityActSection14Assessment" not in pillay["model_link"]:
+        raise SystemExit("Pillay's Equality Act statutory route and fairness framework must be linked")
+    king = by_citation.get("[2021] ZACC 4")
+    if king is None or king["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "KingSection36Observation" not in king["model_link"] or "not a final holding" not in king["limitations"]:
+        raise SystemExit("King's section 36 caution must retain its non-final status")
     targeted = sum(row["integration_status"] == "TARGETED_PROPOSITION_MODELLED" for row in rows)
     lineage = sum(row["integration_status"] == "INTERPRETIVE_LINEAGE_MODELLED" for row in rows)
     initial = sum(row["integration_status"] == "INITIAL_REFERENCE_ONLY" for row in rows)
@@ -131,7 +143,7 @@ def main() -> None:
         raise SystemExit("H v Fetal Assessment Centre must remain a bounded section 12(2)(a)-(b) contextual authority pointer")
     if "no section 7(2) duty cell assigned" not in h_fetal["model_link"] or "not a holding" not in h_fetal["limitations"]:
         raise SystemExit("H v Fetal Assessment Centre must not be represented as a section 7(2) duty or direct section 12 infringement holding")
-    if (targeted, lineage, initial) != (16, 1, 7):
+    if (targeted, lineage, initial) != (20, 1, 7):
         raise SystemExit(f"Unexpected bounded case-law integration counts: {(targeted, lineage, initial)}")
     print(f"Validated {len(rows)} Constitutional Court authority records: {targeted} targeted propositions modelled, {lineage} interpretive-lineage model, {initial} initial references; none is represented as fully integrated.")
 
