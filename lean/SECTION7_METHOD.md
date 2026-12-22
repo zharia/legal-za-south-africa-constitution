@@ -211,9 +211,12 @@ names in the theorem-dependency check.
 
 This formalises the distinct shape of the inquiry; it does not decide whether
 a measure is reasonable, whether State conduct is unjustified, whether a
-particular duty is engaged, or whether evidence is sufficient. Those remain
-right-specific legal and factual determinations. In particular, the model
-does not infer that each of the four duties applies to every right.
+particular positive measure or protective response is required in a defined
+context, or whether evidence is sufficient. Those remain right-specific legal
+and factual determinations. The four general duties are attached to the Bill
+of Rights guarantees by section 7(2); this model does not infer that every
+possible measure or operational response under each duty is required in every
+factual setting.
 
 ## Register fields
 
@@ -223,7 +226,7 @@ does not infer that each of the four duties applies to every right.
 | `applicability_status` | `UNASSESSED`, `APPLICABLE` or `NOT_APPLICABLE` in the identified assessment context only. |
 | `discharge_status` | `UNASSESSED`, `DISCHARGED`, `NOT_DISCHARGED` or `NOT_APPLICABLE`. |
 | `legal_authority` | Constitutional provisions and, when assessed, binding authority with pinpoint references. |
-| `assessment_context` | The defined factual/legal setting and alleged state conduct or omission to which any reviewed outcome is limited. Required for every reviewed row; blank while unassessed. | 
+| `assessment_context` | The defined factual/legal setting and alleged state conduct or omission to which any reviewed outcome is limited. Required for every reviewed row; blank while unassessed. |
 | `factual_evidence` | Evidence relevant to the identified state conduct, omission or protective framework. |
 | `reasoning` | The link between the right, duty, legal test, evidence and conclusion. |
 | `review_status` | Source, legal or independent review stage. |
@@ -308,7 +311,7 @@ It does not establish:
 - that the State has complied with or breached the duty; or
 - that the selected criterion exhausts the right-specific legal standard.
 
-The matrix remains the assessment queue. A future assessed cell must separately record the bounded assessment context, the source of the applicable legal standard, the factual/evidential basis, the reasoning connecting evidence to criterion, the context-specific engagement conclusion and the discharge/breach conclusion. A context-specific finding must not be presented as a categorical exclusion of a section 7(2) duty from a right.
+The matrix remains the assessment queue. A future assessed cell must separately record the bounded assessment context, the source of the applicable legal standard, the factual/evidential basis, the reasoning connecting evidence to criterion, the context-specific measure/engagement conclusion and the discharge/breach conclusion. A context-specific finding must not be presented as a categorical exclusion of a section 7(2) duty from a right.
 
 ## Current status
 
