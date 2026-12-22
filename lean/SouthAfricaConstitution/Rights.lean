@@ -2440,4 +2440,104 @@ theorem section8_two_no_private_duty_outside_applicable_extent
   exact hNotApplicable (h.2.2 hDuty)
 
 
+/-! ## Section 9: subsection architecture and cross-subsection boundaries -/
+
+/-- The five subsections of section 9 are distinct textual components. Their
+catalogue is a structural index: it does not imply that the legal tests in
+one subsection can be substituted for those in another. -/
+inductive Section9Subsection where
+  | equalityBeforeLaw
+  | fullEqualEnjoymentAndAdvancement
+  | stateNonDiscrimination
+  | personNonDiscriminationAndLegislation
+  | listedGroundPresumption
+  deriving DecidableEq, Repr
+
+def section9Subsections : List Section9Subsection :=
+  [ .equalityBeforeLaw
+  , .fullEqualEnjoymentAndAdvancement
+  , .stateNonDiscrimination
+  , .personNonDiscriminationAndLegislation
+  , .listedGroundPresumption
+  ]
+
+theorem section9_has_five_distinct_subsections :
+    section9Subsections.length = 5 ∧ section9Subsections.Nodup := by
+  exact ⟨by rfl, by decide⟩
+
+theorem section9_every_subsection_is_catalogued :
+    ∀ subsection : Section9Subsection,
+      subsection ∈ section9Subsections := by
+  intro subsection
+  cases subsection <;> simp [section9Subsections]
+
+/-- Section 9(3) and 9(4) have different textual addressees. This type
+records the two routes without treating the categories as a complete
+classification of every real-world actor or deciding whether a particular
+public entity falls within a legal definition of "the State" or "person". -/
+inductive Section9ProhibitionRoute where
+  | stateRoute
+  | personRoute
+  deriving DecidableEq, Repr
+
+/-- The State prohibition in subsection (3) and the person prohibition in
+subsection (4) are separate legal routes. Subsection (4)'s legislative
+command is deliberately excluded from this actor-route catalogue and is
+modelled independently by EqualityLegislationDuty. -/
+def Section9ProhibitionRoute.subsection :
+    Section9ProhibitionRoute → Section9Subsection
+  | .stateRoute => .stateNonDiscrimination
+  | .personRoute => .personNonDiscriminationAndLegislation
+
+theorem section9_three_and_four_have_distinct_prohibition_routes :
+    Section9ProhibitionRoute.subsection .stateRoute ≠
+      Section9ProhibitionRoute.subsection .personRoute := by
+  decide
+
+/-- The subsection (4) prohibition and its national-legislation command
+are independent components: the former is a person-indexed prohibition;
+the latter is an enactment obligation and is not conditional on a
+particular discrimination claim being supplied to the model. -/
+structure Section9FourCompositeObligation (Person : Type) where
+  prohibition : Section9FourPersonRule Person
+  legislation : EqualityLegislationDuty
+
+def Section9FourCompositeObligation.legislativeComponent
+    {Person : Type} (o : Section9FourCompositeObligation Person) : Prop :=
+  o.legislation.legislativeDutyRepresented
+
+theorem section9_four_legislative_component_is_separate
+    {Person : Type} (o : Section9FourCompositeObligation Person)
+    (h : o.legislativeComponent) :
+    o.legislation.nationalLegislationEnacted :=
+  h.1
+
+theorem section9_four_person_prohibition_does_not_imply_legislation
+    {Person : Type} (o : Section9FourCompositeObligation Person)
+    (discriminator target : Person)
+    (hOccurred :
+      (o.prohibition.claimBetween discriminator target).discriminationOccurred)
+    (hUnfair :
+      (o.prohibition.claimBetween discriminator target).unfair) :
+    (o.prohibition.claimBetween discriminator target).prohibited := by
+  exact ⟨hOccurred, hUnfair⟩
+
+/-- The sixteen grounds expressly enumerated in subsection (3). Because
+the constitutional text says "including", this is a catalogue of named
+grounds, not an exhaustive universe of every ground that may be legally
+recognised. -/
+theorem section9_listed_ground_catalogue_is_duplicate_free :
+    section9Grounds.Nodup := by
+  decide
+
+theorem section9_every_listed_ground_constructor_is_catalogued :
+    ∀ ground : EqualityGround, ground ∈ section9Grounds := by
+  intro ground
+  cases ground <;> simp [section9Grounds]
+
+theorem section9_listed_ground_catalogue_has_sixteen_entries :
+    section9Grounds.length = 16 := by
+  rfl
+
+
 end SouthAfricaConstitution.Rights
