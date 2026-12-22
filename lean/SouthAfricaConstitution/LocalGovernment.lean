@@ -1661,3 +1661,39 @@ theorem section164_residual_matter_requires_permitted_legislative_route
 
 
 end SouthAfricaConstitution.LocalGovernment
+
+
+/-! ## Fifteenth Amendment: municipal composition, vacancies and floor-crossing
+
+The Act removes the remaining Schedule 6A qualification from section 157(1),
+adds section 158(3), and repeals the municipal Schedule 6B. The amendment's
+section 157 text itself says "Schedule 6A", although the municipal schedule
+had been renumbered Schedule 6B by the Tenth Amendment. The source wording
+is preserved here; the separate schedule lineage remains explicit.
+-/
+
+/-- Sections 157(1) and 158(3), and the related municipal schedule repeal. -/
+structure FifteenthAmendmentMunicipalCouncilRules where
+  section157FormerSchedule6AQualificationRemoved : Prop
+  municipalCouncilVacanciesFilledUnderNationalLegislation : Prop
+  municipalSchedule6BRepealed : Prop
+  commencementOn17April2009 : Prop
+
+def FifteenthAmendmentMunicipalCouncilRules.valid
+    (r : FifteenthAmendmentMunicipalCouncilRules) : Prop :=
+  r.section157FormerSchedule6AQualificationRemoved ∧
+  r.municipalCouncilVacanciesFilledUnderNationalLegislation ∧
+  r.municipalSchedule6BRepealed ∧
+  r.commencementOn17April2009
+
+theorem fifteenth_amendment_removes_section157_schedule_qualification
+    (r : FifteenthAmendmentMunicipalCouncilRules) (h : r.valid) :
+    r.section157FormerSchedule6AQualificationRemoved := h.1
+
+theorem fifteenth_amendment_requires_national_legislation_for_municipal_vacancies
+    (r : FifteenthAmendmentMunicipalCouncilRules) (h : r.valid) :
+    r.municipalCouncilVacanciesFilledUnderNationalLegislation := h.2.1
+
+theorem fifteenth_amendment_repeals_municipal_schedule6b
+    (r : FifteenthAmendmentMunicipalCouncilRules) (h : r.valid) :
+    r.municipalSchedule6BRepealed := h.2.2.1
