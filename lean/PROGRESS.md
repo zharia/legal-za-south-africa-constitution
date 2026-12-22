@@ -2591,3 +2591,12 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Confirmed the models preserve the two alternative proclamation timing possibilities under subsection (2), the 90-day deadline from the applicable trigger, the separate section 190 trigger for subsection (3), and the caretaker-period end boundary.
 - No duplicate model or proof was warranted. Exact audit/queue parity is verified (4/4), and all declaration references resolve to the Parliament module.
 - Section 49 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Calendar computation, section 190 period, legal effect of dissolution/court orders, interaction with section 50 and factual election dates remain open.
+
+
+## Section 50 — pre-term dissolution triggers reconciled (22 December 2026)
+
+- Reviewed the existing `Section50PresidentialDissolution` and `Section50ActingPresidentDissolution` models against the source.
+- Confirmed that subsection (1) requires both a resolution supported by a majority of the Assembly's total membership AND at least three years since election; neither condition is an alternative to the other.
+- Confirmed that subsection (2) imposes a distinct mandatory duty on the Acting President where a presidential vacancy exists AND the Assembly fails to elect a new President within 30 days after that vacancy.
+- No new Lean structure was required. Rewrote all six Section 50 audit/remediation records to identify the separate triggers, vote denominator, office-holder and mandatory consequences, with explicit unresolved questions.
+- Exact audit/queue parity is verified (6/6), and all declaration references resolve to the Parliament module. Section 50 remains PARTIAL / HISTORICAL_SOURCE_ONLY; date computation, vote denominator, vacancy timing, election procedure and factual application remain open.
