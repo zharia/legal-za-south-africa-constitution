@@ -64,6 +64,7 @@ def check_chronological_replay_matrix() -> None:
         + [f"A08-{n:02d}" for n in range(1, 8)]
         + [f"A09-{n:02d}" for n in range(1, 4)]
         + [f"A10-{n:02d}" for n in range(1, 7)]
+        + [f"A11-{n:02d}" for n in range(1, 5)]
     )
     actual_ids = [row.get("instrument_id", "") for row in rows]
     if actual_ids != expected_ids:
@@ -220,9 +221,44 @@ def check_chronological_replay_matrix() -> None:
         "previousSchedule2Item23AReplacedByPartyNameRule",
     ])
 
+    # Eleventh Amendment: the four operative constitutional amendments
+    # commenced together on 11 July 2003 under Proclamation R53, Gazette 25206.
+    for number in range(1, 5):
+        row = by_id[f"A11-{number:02d}"]
+        if row["gazette_date"] != "2003-04-11" or row["effective_date"] != "2003-07-11":
+            raise SystemExit(f"{row['instrument_id']} must record Gazette 11 April and commencement 11 July 2003")
+        if "justice.gov.za/legislation/constitution/amendments.html" not in row["primary_source"]:
+            raise SystemExit(f"{row['instrument_id']} must cite the official Justice amendment chronology")
+    if "includes any provision affecting" not in by_id["A11-01"]["operative_effect"]:
+        raise SystemExit("A11-01 must preserve the section 76(4)(b) 'includes any provision' scope")
+    if "14 days" not in by_id["A11-02"]["operative_effect"] or "180 days" not in by_id["A11-02"]["operative_effect"]:
+        raise SystemExit("A11-02 must preserve the section 100 notice and NCOP approval periods")
+    if "Limpopo" not in by_id["A11-03"]["operative_effect"] or "Northern Province" not in by_id["A11-03"]["operative_effect"]:
+        raise SystemExit("A11-03 must preserve the province-name substitution")
+    if "admitted inability" not in by_id["A11-04"]["operative_effect"]:
+        raise SystemExit("A11-04 must preserve the section 139 admitted-inability recovery route")
+
+    require("SouthAfricaConstitution/Executive.lean", [
+        "NationalProvincialIntervention.procedurallyValid",
+        "section100_assumed_responsibility_requires_written_notice_within_14_days",
+        "section100_intervention_continuing_after_180_days_requires_ncop_approval",
+    ])
+    require("SouthAfricaConstitution/Parliament.lean", [
+        "Section76Applicability.required",
+        "section76_chapter13_bill_with_provincial_financial_provision_uses_section76",
+    ])
+    require("SouthAfricaConstitution/Provinces.lean", [
+        "EleventhAmendmentProvinceName",
+        "eleventh_amendment_renames_northern_province_to_limpopo",
+        "ProvincialLocalGovernmentIntervention.valid",
+        "section139_dissolution_requires_immediate_notice_and_14_day_period",
+        "section139_national_executive_must_intervene_if_province_fails",
+        "i.municipalityAdmitsInabilityToMeetObligations) ∧",
+    ])
+
     print(
-        "Validated chronological amendment replay for 63 effects across the "
-        "First to Tenth Amendment Acts; later amendments and legal review remain open."
+        "Validated chronological amendment replay for 67 effects across the "
+        "First to Eleventh Amendment Acts; later amendments and legal review remain open."
     )
 
 
