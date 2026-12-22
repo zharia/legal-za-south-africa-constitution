@@ -363,14 +363,14 @@ collective agreement and recognised by national legislation; any limitation
 of a Chapter 2 right must satisfy section 36(1). -/
 structure UnionSecurityArrangementRecognition where
   arrangementContainedInCollectiveAgreement : Prop
-  recognisedByNationalLegislation : Prop
+  recognisedByLegislation : Prop
   limitsChapter2Right : Prop
   compliesWithSection36 : Prop
 
 def UnionSecurityArrangementRecognition.permitted
     (r : UnionSecurityArrangementRecognition) : Prop :=
   r.arrangementContainedInCollectiveAgreement ∧
-  r.recognisedByNationalLegislation ∧
+  r.recognisedByLegislation ∧
   (r.limitsChapter2Right → r.compliesWithSection36)
 
 /-- Section 24: the environmental right has a personal limb and a
@@ -983,22 +983,63 @@ def section15Freedoms : List ConscienceAndReligionFreedom :=
 theorem section15_has_five_freedom_categories :
     section15Freedoms.length = 5 := by rfl
 
-/-- Section 15(3): marriages under traditions, religions or systems of
-personal/family law may be recognised by legislation, subject to the
-Constitution. -/
+/-- Section 15(1): each person holds each of the five expressly named
+freedoms. These are separate guarantees, not a single indivisible predicate. -/
+structure Section15UniversalFreedoms (Person : Type) where
+  freedomOfConscience : Person → Prop
+  freedomOfReligion : Person → Prop
+  freedomOfThought : Person → Prop
+  freedomOfBelief : Person → Prop
+  freedomOfOpinion : Person → Prop
+  everyoneHasFreedomOfConscience : ∀ person, freedomOfConscience person
+  everyoneHasFreedomOfReligion : ∀ person, freedomOfReligion person
+  everyoneHasFreedomOfThought : ∀ person, freedomOfThought person
+  everyoneHasFreedomOfBelief : ∀ person, freedomOfBelief person
+  everyoneHasFreedomOfOpinion : ∀ person, freedomOfOpinion person
+
+theorem section15_everyone_has_freedom_of_conscience
+    (g : Section15UniversalFreedoms Person) (person : Person) :
+    g.freedomOfConscience person :=
+  g.everyoneHasFreedomOfConscience person
+
+theorem section15_everyone_has_freedom_of_religion
+    (g : Section15UniversalFreedoms Person) (person : Person) :
+    g.freedomOfReligion person :=
+  g.everyoneHasFreedomOfReligion person
+
+theorem section15_everyone_has_freedom_of_thought
+    (g : Section15UniversalFreedoms Person) (person : Person) :
+    g.freedomOfThought person :=
+  g.everyoneHasFreedomOfThought person
+
+theorem section15_everyone_has_freedom_of_belief
+    (g : Section15UniversalFreedoms Person) (person : Person) :
+    g.freedomOfBelief person :=
+  g.everyoneHasFreedomOfBelief person
+
+theorem section15_everyone_has_freedom_of_opinion
+    (g : Section15UniversalFreedoms Person) (person : Person) :
+    g.freedomOfOpinion person :=
+  g.everyoneHasFreedomOfOpinion person
+
+
+/-- Section 15(3)(a)(i)–(b): marriages under a tradition or a system of
+religious, personal or family law may be recognised by legislation, subject
+to consistency with section 15 and the other provisions of the Constitution. -/
 structure MarriageRecognition where
   marriageUnderTraditionReligionOrPersonalFamilyLaw : Prop
   recognisedByNationalLegislation : Prop
-  recognitionConsistentWithConstitution : Prop
+  recognitionConsistentWithSection15AndConstitution : Prop
 
 def MarriageRecognition.valid (m : MarriageRecognition) : Prop :=
   (m.marriageUnderTraditionReligionOrPersonalFamilyLaw ∧
-    m.recognisedByNationalLegislation) →
-    m.recognitionConsistentWithConstitution
+    m.recognisedByLegislation) →
+    m.recognitionConsistentWithSection15AndConstitution
 
 /-- Section 15(3)(a)(ii)–(b): legislation may recognise systems of personal
-and family law under a tradition or adhered to by persons professing a
-particular religion, subject to the Constitution. -/
+and family law under any tradition or adhered to by persons professing a
+particular religion, subject to consistency with section 15 and the other
+provisions of the Constitution. -/
 structure PersonalFamilyLawSystemRecognition where
   systemUnderTraditionOrReligiousPersonalFamilyLaw : Prop
   recognisedByNationalLegislation : Prop
