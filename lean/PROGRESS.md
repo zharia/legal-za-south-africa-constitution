@@ -1,3 +1,11 @@
+## 22 December 2026 — Latest integrated verification
+
+- Full Lean CI passed on `5677eba7e4cf6fc43e525d8016eed843971c81e7` (run [51181409873](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51181409873)); all 37 build targets and configured repository guards passed.
+- Verified 108 unique Section 7(2) right/duty cells (0 assessed / 108 unassessed), all 108 doctrinal starting points, all 239 Chapter 2 source records still PARTIAL / HISTORICAL_SOURCE_ONLY, and exact parity for all 1,555 remediation-queue rows.
+- Ontology validation passed: 30 concepts, 22 relationships, 70 artifact mappings and 23 Lean ontology references.
+- The workflow summary now reports the current 124-record unnumbered source register (44 model-scope reconciled, 78 amendment/commencement notes, one structural table caption and one superseded placeholder); the stale 121-record diagnostic is corrected.
+- Deployment pre-check passed (run [51181412413](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51181412413)); actual deployment was skipped.
+
 ## 22 December 2026 — Section 8(1) institutional-reference catalogue completeness
 
 - Added `section8_every_named_institutional_reference_is_listed` to prove that every constructor in the four-label Section 8(1) institutional-reference type appears in its catalogue.
