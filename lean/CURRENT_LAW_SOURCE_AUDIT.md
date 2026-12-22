@@ -1,6 +1,6 @@
 # Current-law source audit and consolidation limits
 
-**Audit date:** 18 December 2026  
+**Audit date:** 22 December 2026 (follow-up status reconciliation)  
 **Purpose:** establish what the available official sources do and do not establish for a current-law baseline. This register is not a legal opinion.
 
 ## Executive finding
@@ -11,6 +11,10 @@ The Department's linked consolidated Constitution PDF (Act 108 of 1996) is not a
 
 The Eighteenth Amendment Act was published in GG 49041 on 27 July 2023. Proclamation 321 was published in GG 54901 on 26 June 2026 and says the Act commences "with immediate effect". Erratum Notice 324, GG 54933, published 2 July 2026, supplies the omitted signature particulars and confirms signature at Pretoria on 26 March 2026. The DOJ Acts index records 26 March 2026. The primary documents establish both dates. The remaining uncertainty is the legal construction of "a date fixed by the President by proclamation in the Gazette": whether the operative date is the corrected signature date or Gazette publication. The model uses the amended section 6 text, which was operative no later than 26 June 2026, but does not encode a definitive historical commencement date.
 
+
+## Follow-up status — 22 December 2026
+
+The amendment replay now contains 101 effects across all eighteen enacted amendment Acts. This strengthens the historical change inventory but does not cure the consolidated-text limitation described above: the Department's linked consolidated PDF remains pre-commencement for the Eighteenth Amendment and must not be treated as current section 6 wording. The Lean model and replay use the amended twelve-language text while retaining the date discrepancy. The date is not conclusively resolved by the source audit; independent legal review is still required.
 
 ## Section 161 and the national municipal-privilege framework
 
