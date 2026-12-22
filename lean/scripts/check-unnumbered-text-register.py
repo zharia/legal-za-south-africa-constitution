@@ -181,7 +181,7 @@ def main() -> None:
 
     mapped = sum(bool(row["model_reference"]) for row in rows)
     print(
-        "Validated 121 unnumbered source spans: "
+        "Validated 124 unnumbered source spans: "
         f"{counts['SOURCE_METADATA_CLASSIFIED']} amendment/commencement notes classified, "
         f"{counts['SUBSTANTIVE_REVIEW_REQUIRED']} substantive records linked to model declarations "
         f"but still requiring semantic/legal review, "
