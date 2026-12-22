@@ -320,11 +320,12 @@ structure Section7DutyEvidenceAssessment where
 /-- If applicability and the stated evidential premise are independently
 established, the evidence supports the criterion assigned to that duty. -/
 theorem section7_applicable_duty_evidence_supports_its_own_criterion
-    (r : Section7DutyEvidenceAssessment)
-    (hApplicable : r.dutyApplicable)
-    (hEvidence : r.evidenceSupportsCriterion) :
-    r.content.dischargeCriterion r.duty :=
-  r.evidenceEntailsDutyCriterion hEvidence
+    (r : Section7DutyEvidenceAssessment) :
+    r.dutyApplicable →
+      r.evidenceSupportsCriterion →
+      r.content.dischargeCriterion r.duty := by
+  intro _hApplicable hEvidence
+  exact r.evidenceEntailsDutyCriterion hEvidence
 
 
 /-! ## Glenister: section 7(2) anti-corruption protection duty -/
