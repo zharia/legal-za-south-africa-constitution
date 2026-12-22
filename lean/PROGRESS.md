@@ -2561,4 +2561,13 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Added direct proofs for both express exceptions to the remunerated-State-service disqualification: the President, Deputy President, Ministers and Deputy Ministers; and other office bearers whose functions are compatible with Assembly membership and who are declared compatible by national legislation.
 - Reconciled all 14 Section 47 audit/remediation records with the specific eligibility fields, exception proofs, criminal-disqualification conditions, candidacy exception, three membership-loss triggers and statutory vacancy-filling requirement.
 - Exact audit/queue parity is verified (14/14), and every declaration reference resolves to the Parliament module.
-- Section 47 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Qualification/voting rules, State-service classification, office compatibility, criminal-sentence computation, candidacy conditions, absence rules, party membership status, vacancy formula and current-law application remain open. Full CI for the Section 47 changes is pending.
+- Section 47 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Qualification/voting rules, State-service classification, office compatibility, criminal-sentence computation, candidacy conditions, absence rules, party membership status, vacancy formula and current-law application remain open. Full Lean build and repository validators passed on commit `3055fe11d52438a38e8cbca1fa32b7aae7ff62f1`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51006411001). Deployment pre-check passed; deployment was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51006412267).
+
+
+## Section 48 — oath/affirmation source mapping corrected (22 December 2026)
+
+- Reviewed the unnumbered operative Section 48 source span and its existing oath models.
+- Identified that register entry U016 pointed to the older `AssemblyMemberOath` aggregate, which did not separately represent the oath/affirmation modality, faithfulness to the Republic, obedience to the Constitution, Schedule 2 conformity and timing before functions begin.
+- Marked that older aggregate legacy compatibility-only. Corrected U016 to point to the operative `Section48AssemblyMemberOath` structure and its direct proof theorem; updated the register's assessment accordingly.
+- Section 48 is an unnumbered operative source span and therefore remains in the unnumbered-text register rather than receiving an invented numbered clause-audit row. The entry remains MODEL_SCOPE_RECONCILED, not a claim of current-law or factual compliance.
+- Full CI for the Section 48 source-mapping correction is pending. The scope of Schedule 2, oath administration and consequences of non-compliance remain open.
