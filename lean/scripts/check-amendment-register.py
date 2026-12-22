@@ -560,8 +560,8 @@ def main() -> None:
 
     matrix = (ROOT / "AMENDMENT_REPLAY.tsv").read_text(encoding="utf-8")
     for gap_id in ("A06-02", "A06-03", "A06-04"):
-        line = next(line for line in matrix.splitlines() if line.startswith(gap_id + "\\t"))
-        fields = line.split("\\t")
+        line = next(line for line in matrix.splitlines() if line.startswith(gap_id + "\t"))
+        fields = line.split("\t")
         if fields[9] != "CURRENT_RULE_REPRESENTED":
             raise SystemExit(f"{gap_id} must be closed as CURRENT_RULE_REPRESENTED")
     require("SouthAfricaConstitution/Parliament.lean", [
