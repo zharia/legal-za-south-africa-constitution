@@ -2518,3 +2518,18 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Retained the existing distinctions between National Assembly and NCOP powers, constitutional-amendment non-assignment, permissive intervention modality, section 76(1) route, necessity, Schedule 4 incidental-legislation alternatives, and Parliament's constitutional constraints.
 - Reconciled all 17 Section 44 audit/remediation records with clause-specific model declarations. Exact audit/queue parity is verified (17/17), and every declaration reference resolves to the Parliament module.
 - Section 44 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not expand Schedules 4/5, sections 74–76, or resolve functional-area boundaries, necessity in a real intervention, assignment scope, or current-law competence. Full CI for the Section 44 changes is pending.
+
+
+## Section 44 — successful full verification (22 December 2026)
+
+- Full Lean build and all repository validators passed for the refined National Assembly Schedule 4/5 scope, five-ground intervention inventory, 17 reconciled audit/queue records and Parliament module on commit `67abaa6dd015b1fa0e7ebb9aab859287de43e0e5`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51005022772).
+- Deployment pre-check passed; deployment was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51005024052).
+- Section 44 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+## Section 45 — joint rules, committees and privileges model review confirmed (22 December 2026)
+
+- Reviewed the existing ten clause records against the source and the Section 45 structures in the Parliament module.
+- Confirmed the model already separates the mandatory joint rules committee, legislative-process/time-limit procedures, joint committees for referred sections 74/75 Bills, annual constitutional review, regulation of the four specified committee bodies, and equal privileges/immunities for Cabinet members, Assembly members and NCOP delegates before a joint committee.
+- The operative predicates and direct proof anchors already cover the source's mandatory and permissive modalities. No duplicate Lean structures or redundant proof declarations were added.
+- Audit/queue parity is exact (10/10), and all declaration references resolve to the Parliament module.
+- Section 45 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not establish adequacy of actual parliamentary rules, the scope of privileges/immunities in a particular proceeding, current procedural law or factual compliance. This review did not require a code change.
