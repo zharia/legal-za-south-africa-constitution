@@ -170,3 +170,8 @@ The later amendment tranche and documentation audit changes the following findin
 - The 33 English Markdown files remain Git-blob-pinned. External Act, Gazette, proclamation, erratum, case-law and translated-source provenance is not thereby complete.
 
 The earlier measured coverage counts remain the latest recorded baseline unless the generated coverage scripts are rerun and produce different values. The latest documentation commit's Lean workflow must pass before these documentation edits are considered CI-verified. This follow-up is not a clause-by-clause legal correctness audit and does not close the ordered Preamble/Chapter 1 audit.
+
+
+## Verification update
+
+The first audit tranche's Lean build and configured repository guards passed on commit `c05afe8c2479f59fcbac71c5960d6ad1f1832eee` (workflow run `51160164571`). The deployment pre-check passed (run `51160166961`); the actual deployment job was skipped. Later changes to the audit/progress documents do not alter Lean source or validator code.
