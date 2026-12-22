@@ -3874,6 +3874,19 @@ def Section76Applicability.required (a : Section76Applicability) : Prop :=
     a.chapter13BillAffectingProvincialFinancialInterests ∨
     a.legislationUnderSection42_6)
 
+/-- Section 76(4)(b), as substituted by the Eleventh Amendment: a Chapter 13
+Bill is routed through section 76 where it includes any provision affecting
+the financial interests of the provincial sphere. Money Bills remain outside
+this route. -/
+theorem section76_chapter13_bill_with_provincial_financial_provision_uses_section76
+    (a : Section76Applicability)
+    (hNotMoneyBill : ¬ a.billIsMoneyBill)
+    (hAffectsProvincialFinancialInterests :
+      a.chapter13BillAffectingProvincialFinancialInterests) :
+    a.required := by
+  exact ⟨hNotMoneyBill,
+    Or.inr (Or.inr (Or.inr (Or.inl hAffectsProvincialFinancialInterests)))⟩
+
 /-- Section 76 mediation outcomes and the distinct Assembly-originated
 two-thirds fallback versus the NCOP-originated lapse rule. -/
 inductive MediatedBillVersion where
