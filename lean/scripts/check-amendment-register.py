@@ -62,11 +62,12 @@ def check_chronological_replay_matrix() -> None:
         + [f"A06-{n:02d}" for n in range(1, 21)]
         + [f"A07-{n:02d}" for n in range(1, 11)]
         + [f"A08-{n:02d}" for n in range(1, 8)]
+        + [f"A09-{n:02d}" for n in range(1, 4)]
     )
     actual_ids = [row.get("instrument_id", "") for row in rows]
     if actual_ids != expected_ids:
         raise SystemExit(
-            "AMENDMENT_REPLAY.tsv must contain the ordered 54-effect replay "
+            "AMENDMENT_REPLAY.tsv must contain the ordered 57-effect replay "
             f"for Amendments 1–8; found {actual_ids}"
         )
     required = (
@@ -135,9 +136,37 @@ def check_chronological_replay_matrix() -> None:
     if "Fifteenth Amendment" not in by_id["A08-07"]["subsequent_history"]:
         raise SystemExit("A08-07 must preserve the Schedule 6B repeal lineage")
 
+    # Ninth Amendment: all three effects commenced on Gazette publication
+    # day under Interpretation Act 13(1), and were later superseded by the
+    # Fourteenth Amendment with effect from 17 April 2009.
+    for number in (1, 2, 3):
+        row = by_id[f"A09-{number:02d}"]
+        if row["gazette_date"] != "2002-06-20" or row["effective_date"] != "2002-06-20":
+            raise SystemExit(f"{row['instrument_id']} must record 20 June 2002 publication/commencement")
+        if "Fourteenth Amendment" not in row["subsequent_history"]:
+            raise SystemExit(f"{row['instrument_id']} must preserve Fourteenth Amendment supersession")
+    if "within 30 days" not in by_id["A09-01"]["operative_effect"]:
+        raise SystemExit("A09-01 must preserve the 30-day NCOP reallocation deadline")
+    if "day before" not in by_id["A09-02"]["operative_effect"]:
+        raise SystemExit("A09-02 must preserve the precise replacement-appointment term endpoint")
+    if "manner which is consistent with democracy" not in by_id["A09-03"]["operative_effect"]:
+        raise SystemExit("A09-03 must preserve the special democratic allocation route")
+
+    require("SouthAfricaConstitution/Parliament.lean", [
+        "NinthAmendmentProvincialCompositionChangeCause",
+        "NinthAmendmentNCOPReallocation.valid",
+        "NinthAmendmentNCOPReplacementDelegateTerm.valid",
+        "NinthAmendmentNCOPResidualDelegateTieBreak.valid",
+        "ninth_amendment_section61_reallocation_requires_30_day_recalculation",
+        "ninth_amendment_section62_term_ends_before_replacement_appointments",
+        "ninth_amendment_schedule3_new_party_tie_requires_democratic_allocation",
+        "NinthAmendmentNCOPRuleLineage.valid",
+        "ninth_amendment_rule_lineage_is_historical",
+    ])
+
     print(
-        "Validated chronological amendment replay for 54 effects across the "
-        "First to Eighth Amendment Acts; later amendments and legal review remain open."
+        "Validated chronological amendment replay for 57 effects across the "
+        "First to Ninth Amendment Acts; later amendments and legal review remain open."
     )
 
 
