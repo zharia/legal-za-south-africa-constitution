@@ -2,7 +2,7 @@
 
 - Began the next constitutional tranche after the Preamble and Chapter 1. Inspected the 239 numbered Chapter 2 audit records, Chapter 2 source spans, Rights and Detailed Rights Lean modules, section 7 duty framework/matrix, unnumbered-text register and corresponding validators.
 - Confirmed that all 239 numbered Chapter 2 records remain PARTIAL / HISTORICAL_SOURCE_ONLY. Most are deliberately linked to section-level models rather than clause-specific formal semantics; sections 24 and 28 are separately treated. The audit text discloses the remaining clause-specific semantic gaps.
-- Strengthened `check-chapter2-clause-audit.py`: each clause row must now retain all section-level declarations in the review log and may not duplicate declaration anchors. This closes a traceability gap where the two sets were independently checked for existence but not related to one another.
+- Strengthened `check-chapter2-clause-audit.py`: each section-level row must now retain all section-level declarations in the review log and may not duplicate declaration anchors; sections 24 and 28 retain clause-specific mappings and are exempt from that subset rule. This closes a traceability gap where the two sets were independently checked for existence but not related to one another.
 - Confirmed the section 7(2) framework contains 108 right/duty cells (27 rights × four duties). All 108 applicability and factual-discharge cells remain UNASSESSED; the separate framework records doctrinal starting points only. No duty is presumed applicable to every right.
 - Corrected three inverted Section 13 theorem names: the old names said people were not protected from slavery, servitude or forced labour, while their conclusions correctly said no person may be subjected to them. The corrected names now state the prohibition accurately, and the unnumbered-text validator rejects reintroduction of the inverted names.
 - Recorded that Section 13 is in the unnumbered-text register (U006), not the 239-row numbered Chapter 2 audit. The audit must reconcile both registers; the absence of a numbered row is not evidence of omitted source text.
@@ -13,7 +13,7 @@
 ## 22 December 2026 — Chapter 2 follow-up findings
 
 - Added two open semantic findings to the audit: section 12's detailed model lists the subsection guarantees but does not yet encode their "includes" relationship to the umbrella rights; and the section 7 duty-discharge record is a conditional evidence implication, not a finding of applicability or discharge. The 108-cell matrix remains unassessed.
-- The Section 13 theorem-name correction exposed a stale reference in the section review log. That reference was updated, and the unnumbered-text validator now requires the corrected theorem names in U006. The Chapter 2 validator's section-level declaration-subset check remains in place.
+- The Section 13 theorem-name correction exposed a stale reference in the section review log. That reference was updated, and the unnumbered-text validator now requires the corrected theorem names in U006. The Chapter 2 validator's section-level declaration-subset check applies to section-level rows while preserving the clause-specific Section 24 and Section 28 mappings.
 - CI for the earlier Chapter 2 commit failed because the section review log still referenced the old Section 13 theorem names; the reference was corrected. Verification for the latest commit is pending.
 
 ## 22 December 2026 — Preamble and Chapter 1 formalisation audit
