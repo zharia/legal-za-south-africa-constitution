@@ -2340,3 +2340,21 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Added direct proof anchors for each of the four implementation requirements. The no-action theorem now establishes that action-specific conditions are not engaged when no administrative action occurs; it no longer derives legislative duties from the action-right structure.
 - Updated the Section 33 review log and all six Chapter 2 audit/remediation rows. Exact source-key, declaration, operative-assessment, gap and currency parity is verified (6/6); all new declaration references were checked against the Lean source files.
 - All six records remain PARTIAL / HISTORICAL_SOURCE_ONLY. The definition and scope of administrative action, PAJA and other implementing law, substantive review standards, adverse-effect threshold, tribunal appropriateness/independence, remedies, current-law concordance and factual application remain open. Full CI for the Section 33 changes is pending.
+
+
+## Section 33 — successful full verification (22 December 2026)
+
+- Full Lean build and all repository validators passed for the separated Section 33 action-right and implementation models, the six reconciled audit/queue records and the updated review log on commit `674c1004472e4953ea518d92bafd9fc9ee4057c0`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50997312711).
+- Deployment workflow completed successfully; its deployment stage was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50997314064).
+- Section 33 remains PARTIAL / HISTORICAL_SOURCE_ONLY. This verifies the formal model and traceability controls, not the legal adequacy of PAJA or any particular administrative act.
+
+## Section 34 — access-to-courts source/model reconciliation confirmed (22 December 2026)
+
+- Confirmed the existing unnumbered-text register entry U012 and section review record against the source text and `AccessToCourtsRight` model.
+- The model preserves the trigger (a dispute capable of resolution by application of law), the fair-public-hearing requirement, and the court or, where appropriate, independent and impartial tribunal/forum alternative.
+- Section 34 is a single unnumbered operative source span; no numbered clause-audit row or duplicate Lean declaration is required. No further model change was justified in this review.
+- Court-access doctrine, tribunal/forum appropriateness, independence and impartiality, fair-hearing standards, remedies, current-law concordance and case-specific application remain open. The record remains historical-source-only.
+
+## Section 35 — next Chapter 2 review task
+
+- Review the existing arrest, detention and accused-person models against the detailed source clauses before changing them. Preserve the separate procedural stages and do not duplicate existing declarations.
