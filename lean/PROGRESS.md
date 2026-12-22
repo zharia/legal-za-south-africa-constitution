@@ -2237,3 +2237,12 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Kept all 19 audit and remediation records PARTIAL / HISTORICAL_SOURCE_ONLY. This is deliberate: model traceability does not settle case-specific facts, the evaluative reasonableness/compensation standards, binding authority, implementing legislation, amendment currency or current-law effect.
 - The existing property model includes `PropertyDeprivation`, `PropertyExpropriation`, `CompensationCircumstance`, `Section25PropertyAndPublicInterestScope` and `LandReformObligation`; existing theorem anchors include the relevant-circumstance rule, the five-factor inventory, the subsection (5) measure duty and the separate subsection (9) legislative duty. No unsupported new proof claim is made in this audit-only reconciliation.
 - Validation pending: run the Chapter 2 audit/queue validators and full Lean CI before treating this ledger reconciliation as verified.
+
+
+## Section 26 — housing clause audit reconciled to detailed model (22 December 2026)
+
+- Reconciled all three Section 26 clause records against the existing `HousingRight` model and its direct theorem anchors.
+- Section 26(1) now maps to the universal right of access to adequate housing; subsection (2) maps to reasonable legislative and other measures, the available-resources qualifier and progressive realisation; subsection (3) separately maps the court-order requirement, prior consideration of all relevant circumstances, and prohibition on legislation permitting arbitrary evictions.
+- Preserved the trigger distinction: the court-order and circumstances safeguards apply when eviction or demolition occurs; the ban on legislation permitting arbitrary evictions is a separate rule. The model does not assert actual housing adequacy, programme reasonableness, resource sufficiency or the facts/legal character of an eviction.
+- All three records remain PARTIAL / HISTORICAL_SOURCE_ONLY pending doctrinal and authority review, implementation evidence, amendment/current-law concordance and fact-specific application. The existing Grootboom programme model is a separate bounded authority proposition, not a substitute for the text model.
+- Section 26 ledger reconciliation is documented; validation pending with the full Lean and repository CI.
