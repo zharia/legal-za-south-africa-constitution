@@ -873,3 +873,9 @@ Acceptance remains blocked. All five Section 9 rows remain PARTIAL / HISTORICAL_
 Added bounded models for *Mahlangu*'s distinction between combined section 9(1)/(3) claims and section 9(3)-only claims, its intersectional impact analysis, *Daniels*' vertical/horizontal equality and section 8(2) limits, *Pillay*'s Equality Act statutory route and section 14 factors, and *King*'s non-final section 36 caution. The case-law register now contains 28 authorities (20 targeted proposition models, one interpretive-lineage model, seven initial references). See [Section 9 authority review](lean/SECTION9_AUTHORITY_REVIEW.md).
 
 Acceptance remains open: all five Section 9 rows remain PARTIAL / HISTORICAL_SOURCE_ONLY. A new full Lean build and repository guard run is required. PEPUDA post-April-2024 currency, opinion-level attribution in *Mahlangu*, section 8(2) treatment of public/juristic persons, and later treatment of *King* remain unresolved.
+
+
+
+## Section 9 — opinion-level correction and actor-capacity model (23 December 2026)
+
+Corrected the attribution of *Mahlangu* para 157 to Jafta J's dissent, while retaining Victor AJ's majority intersectionality analysis at paras 73–93. Corrected *Daniels*: Madlanga J's majority paras 38–41 supply the contextual section 8(2) horizontal-application analysis; Jafta J's paras 156–162 are dissenting reasoning. Added separate Lean models and validator assertions for both opinions. Replaced the exclusive State/non-State actor enum with independent actor capacities and a multi-source section 9(3)/(4) route representation. All five Section 9 rows remain PARTIAL / HISTORICAL_SOURCE_ONLY. PEPUDA's official consolidation linked by Government remains dated 3 April 2024; no current-law completeness claim is made. Full Lean and guard workflow must rerun after these changes.
