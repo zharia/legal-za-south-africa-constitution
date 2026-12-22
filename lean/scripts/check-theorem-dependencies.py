@@ -100,6 +100,8 @@ CHAIN_ANCHORS = {
         "valid_emergency_extension_follows_valid_declaration",
         "non_derogable_table_entries_are_distinct",
         "section37_protected_extents_are_distinct",
+        "emergency_threat_catalogue_has_six_distinct_categories",
+        "every_emergency_threat_category_is_listed",
         "section38_standing_bases_are_distinct",
         "section39_instructions_are_distinct",
         "section39_founding_values_are_distinct",
