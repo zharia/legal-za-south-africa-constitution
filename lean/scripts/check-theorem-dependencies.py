@@ -176,6 +176,8 @@ CHAIN_ANCHORS = {
         "section24_environmental_measure_catalogue_is_duplicate_free",
         "section24_every_environmental_measure_is_listed",
         "section24_sustainable_development_measure_retains_justifiable_development_qualification",
+            "section35_arrested_and_detained_lists_are_disjoint",
+            "section35_every_procedural_right_has_exactly_one_stage",
     ],
     "SouthAfricaConstitution/Interpretation.lean": [
         "hyundai_prefers_reasonably_available_constitutional_meaning",
