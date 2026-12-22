@@ -160,17 +160,17 @@ structure Section13UniversalProhibitions (Person : Type) where
   noOneIsSubjectedToServitude : ∀ person, notSubjectedToServitude person
   noOneIsSubjectedToForcedLabour : ∀ person, notSubjectedToForcedLabour person
 
-theorem section13_no_one_is_protected_from_slavery
+theorem section13_no_one_is_subject_to_slavery
     {Person : Type} (r : Section13UniversalProhibitions Person)
     (person : Person) : r.notSubjectedToSlavery person :=
   r.noOneIsSubjectedToSlavery person
 
-theorem section13_no_one_is_protected_from_servitude
+theorem section13_no_one_is_subject_to_servitude
     {Person : Type} (r : Section13UniversalProhibitions Person)
     (person : Person) : r.notSubjectedToServitude person :=
   r.noOneIsSubjectedToServitude person
 
-theorem section13_no_one_is_protected_from_forced_labour
+theorem section13_no_one_is_subject_to_forced_labour
     {Person : Type} (r : Section13UniversalProhibitions Person)
     (person : Person) : r.notSubjectedToForcedLabour person :=
   r.noOneIsSubjectedToForcedLabour person
