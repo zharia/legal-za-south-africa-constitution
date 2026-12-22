@@ -2857,6 +2857,18 @@ def Section54NonMemberExecutiveParticipation.valid (p : Section54NonMemberExecut
 theorem section54_non_member_executive_participation (p : Section54NonMemberExecutiveParticipation)
     (h : p.valid) : p.subjectToAssemblyRulesAndOrders ∧ p.mayNotVote := ⟨h.2.2.2.1, h.2.2.2.2⟩
 
+/-- Section 54's complete entitlement and limitation set: the President,
+non-member Cabinet members and non-member Deputy Ministers may attend and
+speak subject to Assembly rules and orders, but none thereby gains a vote. -/
+theorem section54_all_participation_conditions
+    (p : Section54NonMemberExecutiveParticipation)
+    (h : p.valid) :
+    p.presidentMayAttendAndSpeak ∧
+    p.nonMemberCabinetMemberMayAttendAndSpeak ∧
+    p.nonMemberDeputyMinisterMayAttendAndSpeak ∧
+    p.subjectToAssemblyRulesAndOrders ∧
+    p.mayNotVote := h
+
 structure Section55LegislativeDisposition where
   exercisingLegislativePower : Prop
   legislationBeforeAssembly : Prop
