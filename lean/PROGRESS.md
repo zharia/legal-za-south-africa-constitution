@@ -1,3 +1,13 @@
+## 22 December 2026 — Sections 38–39 refinement and guard repair
+
+- Section 38: added `Section38StandingFacts` so each of the five constitutional standing bases maps to its corresponding actor capacity. Added `Section38GroundedEnforcementClaim`, requiring the actor to satisfy the selected basis in addition to an alleged infringement/threat and competent-court availability. The generic claim now also requires an explicit standing-established premise.
+- Section 39(1): added `Section39UniversalInterpretationDuties`, indexing the mandatory duties over courts, tribunals and forums and triggering them only when interpreting the Bill of Rights. Foreign-law consideration remains permissive.
+- Section 39(2): added `Section39UniversalDevelopmentDuties`, binding spirit, purport and objects promotion to the decision-maker and the listed task.
+- Corrected the theorem-dependency guard's module map: 24 Chapter 2 anchors previously checked in `Rights.lean` actually reside in `Rights/Detailed.lean`. Corrected U006 and its guard to use the current Section 13 universal-catalogue and duplicate-free proof names.
+- CI exposed three actual guard/build defects during this tranche: stale module paths, obsolete U006 theorem names, and an initial Section 39 theorem projection arity mismatch. These are corrected in committed source and validation files. Latest verification is pending; deployment has not been requested or claimed.
+- Updated Chapter 2 clause audit, targeted review log, theorem dependency guard/documentation and reconnaissance report. README continues to identify the formalisation audit backlog as the primary work target.
+- Next: confirm the corrected Lean workflow, then continue the full Chapter 2 source-to-model audit and the outstanding provenance/current-law work. Do not mark Chapter 2 semantically complete: all 239 numbered Chapter 2 rows remain PARTIAL/HISTORICAL_SOURCE_ONLY.
+
 ## 22 December 2026 — Section 17 activity catalogue verification
 
 - Added `section17_activity_catalogue_is_duplicate_free` and `section17_every_activity_constructor_is_listed`. Together these prove that the four source-listed assembly activities are represented exactly once in the finite activity type.
