@@ -285,6 +285,17 @@ def section19PoliticalChoiceActivities : List PoliticalChoiceActivity :=
 theorem section19_has_three_listed_political_choice_activities :
     section19PoliticalChoiceActivities.length = 3 := by rfl
 
+/-- The umbrella right named in section 19(1). -/
+inductive Section19PoliticalChoiceRight where
+  | politicalChoice
+  deriving DecidableEq, Repr
+
+/-- Each listed political-choice activity is a component of the general
+freedom to make political choices. -/
+def PoliticalChoiceActivity.parentRight
+    (_activity : PoliticalChoiceActivity) : Section19PoliticalChoiceRight :=
+  .politicalChoice
+
 /-- Section 19(1): every citizen has the general freedom of political choice
 and each of the three expressly included political-choice entitlements. -/
 structure Section19PoliticalChoiceEntitlement (Person : Type) where
@@ -293,6 +304,36 @@ structure Section19PoliticalChoiceEntitlement (Person : Type) where
   mayFormPoliticalParty : Person → Prop
   mayParticipateOrRecruitForPoliticalParty : Person → Prop
   mayCampaignForPoliticalPartyOrCause : Person → Prop
+
+/-- Resolve each activity catalogue constructor to its corresponding
+person-indexed entitlement. -/
+def Section19PoliticalChoiceEntitlement.includedActivity
+    {Person : Type} (r : Section19PoliticalChoiceEntitlement Person) :
+    PoliticalChoiceActivity → Person → Prop
+  | .formPoliticalParty => r.mayFormPoliticalParty
+  | .participateOrRecruitForParty => r.mayParticipateOrRecruitForPoliticalParty
+  | .campaignForPartyOrCause => r.mayCampaignForPoliticalPartyOrCause
+
+theorem section19_all_listed_activities_belong_to_political_choice :
+    ∀ activity ∈ section19PoliticalChoiceActivities,
+      activity.parentRight = .politicalChoice := by
+  intro activity _membership
+  cases activity <;> rfl
+
+theorem section19_every_included_activity_is_guaranteed_to_each_citizen
+    {Person : Type} (r : Section19PoliticalChoiceEntitlement Person) :
+    ∀ activity person, r.citizen person →
+      r.includedActivity activity person := by
+  intro activity person hCitizen
+  cases activity with
+  | formPoliticalParty =>
+      exact section19_every_citizen_may_form_political_party r person hCitizen r.guaranteed
+  | participateOrRecruitForParty =>
+      exact section19_every_citizen_may_participate_or_recruit_for_political_party
+        r person hCitizen r.guaranteed
+  | campaignForPartyOrCause =>
+      exact section19_every_citizen_may_campaign_for_political_party_or_cause
+        r person hCitizen r.guaranteed
 
 def Section19PoliticalChoiceEntitlement.guaranteed
     {Person : Type} (r : Section19PoliticalChoiceEntitlement Person) : Prop :=
@@ -429,10 +470,11 @@ theorem section19_universal_electoral_model_instantiates_compact_record
     e.everyCitizenHasFreeFairAndRegularElections person body hCitizen hBody,
     e.everyAdultCitizenIsCitizen person, ?_⟩
   intro hAdultCitizen
-  exact e.everyAdultCitizenMayVoteAndVoteInSecret person body hAdultCitizen hBody |>.1,
-    e.everyAdultCitizenMayVoteAndVoteInSecret person body hAdultCitizen hBody |>.2,
-    e.everyAdultCitizenMayStandAndHoldOffice person hAdultCitizen |>.1,
-    e.everyAdultCitizenMayStandAndHoldOffice person hAdultCitizen |>.2
+  have hVote :=
+    e.everyAdultCitizenMayVoteAndVoteInSecret person body hAdultCitizen hBody
+  have hOffice :=
+    e.everyAdultCitizenMayStandAndHoldOffice person hAdultCitizen
+  exact ⟨hVote.1, hVote.2, hOffice.1, hOffice.2⟩
 
 theorem adultCitizenElectoralRightIncludesVoteAndSecretBallot
     (r : ElectoralRight)
