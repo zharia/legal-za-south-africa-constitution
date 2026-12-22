@@ -1,3 +1,10 @@
+## 22 December 2026 — Verification and reconciliation checkpoint
+
+- The finite catalogue additions for Sections 12–17 and 19 are present in the model, audit registers and theorem-dependency guard. A static source check found all 89 configured anchors (49 in `Rights.lean`, 40 in `Rights/Detailed.lean`) in their declared modules after the Section 14 anchors were relocated correctly.
+- The remediation queue was rechecked against all thirteen chapter audits after the latest Chapter 2 catalogue changes: 1,555 expected PARTIAL spans, 1,555 queue entries, zero missing, zero extra and zero declaration/gap/currency drift.
+- Full Lean CI passed on commit `afa20b1` (run 51172446250). The paired deployment workflow's configuration/branch pre-check passed (run 51172447919); the actual deployment job was skipped. A later theorem-dependency script normalisation commit `d666441` is still undergoing its own Lean verification, so the passing run is not represented as verification of that later commit.
+- No clause was reclassified as legally complete or current-law verified. The Chapter 2 rows remain PARTIAL / HISTORICAL_SOURCE_ONLY; the remediation queue is an open execution inventory.
+
 ## 22 December 2026 — Sections 12 and 14 catalogue completeness
 
 - Section 12(1): added duplicate-free and exhaustive-relative-to-type proofs for all five freedom/security catalogue constructors.
