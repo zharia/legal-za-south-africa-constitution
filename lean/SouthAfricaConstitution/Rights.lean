@@ -2097,6 +2097,15 @@ def section14Protections : List PrivacyProtection :=
 theorem section14_has_four_listed_privacy_protections :
     section14Protections.length = 4 := by rfl
 
+theorem section14_privacy_catalogue_is_duplicate_free :
+    section14Protections.Nodup := by
+  decide
+
+theorem section14_every_privacy_constructor_is_listed :
+    ∀ protection : PrivacyProtection, protection ∈ section14Protections := by
+  intro protection
+  cases protection <;> simp [section14Protections]
+
 /-- The umbrella right expressly named in section 14. -/
 inductive Section14UmbrellaRight where
   | privacy
