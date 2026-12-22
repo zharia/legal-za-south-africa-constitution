@@ -228,7 +228,7 @@ theorem eighteenth_amendment_commencement_evidence_preserves_date_issue
     e.proclamationGazettePublicationDate = 20260626 ∧
     e.erratumGazettePublicationDate = 20260702 ∧
     e.legalCommencementDateRequiresResolution :=
-  ⟨h.2.2.2.1.1.1.1, h.2.2.2.1.1.2.1, h.2.2.2.1.1.2.2, h.2.2.2.2.2⟩
+  ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
 
 /-- A law considered by the abstract validity model. -/
 structure Law where
