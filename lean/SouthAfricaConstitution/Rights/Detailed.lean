@@ -433,6 +433,19 @@ def section23LabourRights : List LabourRight :=
   , .organisationOrganise, .organisationFormAndJoinFederation
   , .unionEmployerAndEmployerCollectiveBargaining ]
 
+/-- Section 23(1): everyone has a universal right to fair labour practices.
+The model records the holder scope without inventing a substantive test for
+fairness. -/
+structure Section23UniversalFairLabourPracticesEntitlement (Person : Type) where
+  hasRightToFairLabourPractices : Person → Prop
+  universal : ∀ person, hasRightToFairLabourPractices person
+
+theorem section23_everyone_has_right_to_fair_labour_practices
+    {Person : Type} (right : Section23UniversalFairLabourPracticesEntitlement Person)
+    (person : Person) :
+    right.hasRightToFairLabourPractices person :=
+  right.universal person
+
 /-- Sections 23(5)–(6): statutory regulation/security arrangements may limit
 Chapter 2 rights only in compliance with section 36(1). -/
 structure LabourRightsLimitation where

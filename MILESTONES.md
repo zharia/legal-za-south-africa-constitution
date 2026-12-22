@@ -549,3 +549,10 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - Added a person-indexed citizen entitlement and projection theorem for the free choice of trade, occupation or profession.
 - Preserved the distinct permissive rule that practice may be regulated by law; no validity of a particular regulatory scheme is inferred.
 - Updated U010 and the existing section 22 review log. Current-law, statutory and factual review remains open.
+
+
+## 22 December 2026 — Section 23(1) fair labour practices
+
+- Added the universal person-indexed fair-labour-practices entitlement and its direct projection theorem.
+- Reconciled the section 23 declaration inventory and the subsection (1) audit/remediation record; preserved the distinct holder classes and permissive statutory powers in subsections (2)–(6).
+- No substantive fairness test, statutory compliance finding or fact-specific application is claimed.

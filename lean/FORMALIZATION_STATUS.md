@@ -318,3 +318,5 @@ Lean CI run [50519244746](https://github.com/zharia/legal-za-south-africa-consti
 - [x] **Section 21:** explicitly quantify freedom of movement and the right to leave the Republic over everyone, while preserving the citizen-only scope of entry, remaining, residence and passport rights. Six direct projection theorems were added; all four clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY.
 
 - [x] **Section 22:** quantify the free-choice right over every citizen and prove it for an arbitrary citizen, while keeping the separate permission to regulate professional practice by law distinct.
+
+- [x] **Section 23(1):** explicitly quantify the right to fair labour practices over every person and prove it for an arbitrary person, without inventing a substantive fairness test. All fourteen section 23 records remain PARTIAL / HISTORICAL_SOURCE_ONLY.

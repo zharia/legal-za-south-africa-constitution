@@ -2172,3 +2172,12 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Preserved the distinction between the citizen's free-choice right and the separate permissive constitutional authority to regulate professional practice by law. The model does not infer that every regulation is valid or that a particular person may practise without satisfying applicable law.
 - Updated unnumbered-text record U010 and the existing section 22 review entry. The record remains MODEL_SCOPE_RECONCILED / HISTORICAL_SOURCE_ONLY; detailed statutory/professional regulation, precedent, current-law reconciliation and factual application remain open.
 - Final Lean and repository verification is pending.
+
+
+## Section 23(1) — universal fair-labour-practices entitlement (22 December 2026)
+
+- Rechecked the pinned source at `en/02.md` line 124 and the existing section 23 right catalogue.
+- Added `Section23UniversalFairLabourPracticesEntitlement (Person)` and a direct theorem establishing the section 23(1) entitlement for an arbitrary person.
+- The model captures the word “everyone” without inventing a substantive test for fair labour practices. Worker, employer and organisation-specific rights in subsections (2)–(4), and the permissive legislative powers in subsections (5)–(6), remain separate.
+- Updated the section 23 declaration inventory and its section 23(1) audit/queue record. All fourteen section 23 source records remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Remaining work includes the substantive legal content of fair labour practices, labour legislation, collective-agreement facts, labour-court precedent, section 36, current-law/amendment reconciliation and factual application. Verification is pending.
