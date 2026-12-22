@@ -810,7 +810,7 @@ def TenthAmendmentPartyReorganisation.valid
 or subdivision-and-merger, but not to a merger simpliciter. -/
 theorem tenth_amendment_reorganisation_threshold_distinguishes_merger
     (p : TenthAmendmentPartyReorganisation) (h : p.valid) :
-    p.thresholdSatisfied := h.2.2.2.2.2.1
+    p.thresholdSatisfied := h.2.2.2.2.2.2.1
 
 theorem tenth_amendment_merger_is_not_subject_to_ten_percent_threshold
     (p : TenthAmendmentPartyReorganisation)
