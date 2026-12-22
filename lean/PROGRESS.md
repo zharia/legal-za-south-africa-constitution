@@ -1,3 +1,12 @@
+## 22 December 2026 — Sections 32–35 refinement
+
+- Section 32: added `Section32UniversalAccessToInformationEntitlement Person Information` with separate theorems for State-held information (no rights-purpose condition) and qualifying third-party information. Updated clause/review mappings.
+- Section 33: added `Section33UniversalAdministrativeActionEntitlement Person Action` and a per-person/per-action projection to the compact action record. The adverse-effect trigger for written reasons remains separate from the general administrative-action guarantees.
+- Section 34: added `Section34UniversalAccessToCourtsEntitlement Person Dispute` for fair public hearings in disputes resolvable by application of law; updated unnumbered source record U012 and review log.
+- Section 35: introduced an explicit procedural-stage classifier and partitioned the twelve arrest/detention rights into six arrested-person and six detained-person rights. Added `Section35UniversalProceduralRights` with separate arrested, detained and accused holder predicates; the seventeen fair-trial rights remain a distinct catalogue. Updated clause/review records and theorem dependency documentation.
+- These are holder-scope and structural proofs, not findings about actual access, administrative action, tribunal appropriateness, detention, trial fairness or compliance.
+- CI verification is pending for the latest changes.
+
 ## 22 December 2026 — Sections 28–31 refinement
 
 - Section 28: added `Section28UniversalChildRightsEntitlement` to bind every child to each of the thirteen listed rights; added cardinality/distinctness proof. Refined `ChildBestInterests` so the paramountcy rule is conditional on a matter concerning a child. Updated review and clause anchors.
