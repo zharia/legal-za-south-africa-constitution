@@ -125,6 +125,23 @@ def main() -> None:
             if phrase not in source:
                 raise SystemExit(f"{path} missing required model element: {phrase}")
 
+    require("SouthAfricaConstitution.lean", [
+        "RepublicFoundingStatus",
+        "foundingValueGroups",
+        "section1_founding_value_count",
+    ])
+    require("SouthAfricaConstitution/Rights/Detailed.lean", [
+        "Section24UniversalEnvironmentalEntitlement",
+        "section24_everyone_has_right_to_environment_not_harmful_to_health_or_wellbeing",
+        "section24_everyone_has_right_to_environment_protected_for_present_and_future_generations",
+        "section24_environmental_measure_catalogue_is_duplicate_free",
+        "section24_every_environmental_measure_is_listed",
+    ])
+    require("SouthAfricaConstitution/Rights.lean", [
+        "Section38GroundedEnforcementClaim",
+        "Section38StandingFacts.establishes",
+        "section38_declaration_of_rights_is_a_form_of_appropriate_relief",
+    ])
     require("SouthAfricaConstitution/Parliament.lean", [
         "afterPublicationEntrustedToConstitutionalCourt",
         "section82_requires_constitutional_court_custody",
