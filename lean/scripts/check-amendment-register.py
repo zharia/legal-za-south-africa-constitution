@@ -52,7 +52,7 @@ def check_instrument_audit_coverage() -> None:
 def check_chronological_replay_matrix() -> None:
     path = ROOT / "AMENDMENT_REPLAY.tsv"
     with path.open(encoding="utf-8", newline="") as stream:
-        rows = list(csv.DictReader(stream, delimiter="\\t"))
+        rows = list(csv.DictReader(stream, delimiter="\t"))
     expected_ids = (
         [f"A01-{n:02d}" for n in range(1, 4)]
         + [f"A02-{n:02d}" for n in range(1, 7)]
