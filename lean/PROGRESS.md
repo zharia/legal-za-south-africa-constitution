@@ -1,3 +1,13 @@
+## 22 December 2026 — Consolidated documentation and status audit
+
+- Audited the repository's public summary, inventory, milestone plan, Lean README, formalisation checklist, amendment register, commencement audit and reconnaissance report against the current replay matrix and Lean/validator anchors.
+- Confirmed 101 chronological effects across eighteen enacted amendment Acts. A18-01 and A18-02 capture the Eighteenth Amendment's section 6 substitutions and preserve the commencement discrepancy.
+- Confirmed A06-02/A06-03/A06-04 are `CURRENT_RULE_REPRESENTED` and guarded by explicit checks for the section 52(2), section 54 and section 58(1) models/proofs. A06-04 is classified narrowly as substitution of introductory words.
+- Corrected the stale closing statement in `AMENDMENT_REGISTER.md` that still described the replay as a first tranche covering only amendments one to five.
+- Updated repository-level and Lean-level status summaries, milestone records and inventory. Kept generated coverage reports untouched because they must be regenerated from their source ledgers using the repository scripts.
+- Reconfirmed the distinction between the 33 hash-pinned historical English source files and the still-incomplete provenance/hash register for external legal instruments and authorities.
+- CI status is not carried forward from an earlier commit: the latest documentation commit's Lean workflow must complete before this audit is called verified. No deployment is claimed.
+
 ## 22 December 2026 — Formalisation reconnaissance and first-pass audit
 
 - Began a repository-wide audit from the formalisation foundations rather than adding another constitutional amendment tranche. Added `FORMALISATION_RECON_AUDIT.md` with the audited commit, measured baseline, assurance boundaries, findings and ordered audit method.
