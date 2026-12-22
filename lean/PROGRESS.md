@@ -2163,3 +2163,12 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Added six direct projection theorems covering each distinct entitlement. No citizenship condition is imposed on subsections (1) and (2), and no section 21 entry/residence/passport entitlement is inferred for non-citizens.
 - Updated all four Chapter 2 audit and remediation rows and the existing section 21 review entry. All four remain PARTIAL / HISTORICAL_SOURCE_ONLY.
 - Remaining work includes statutory and doctrinal treatment of border control, immigration, residence and passports; lawful restrictions, section 36, binding precedent, current-law/amendment reconciliation and fact-specific application. Final verification is pending.
+
+
+## Section 22 — universal citizen choice of trade, occupation or profession (22 December 2026)
+
+- Rechecked the pinned source at `en/02.md` line 120 and the existing `TradeOccupationProfessionRight` and `TradeOccupationProfessionRegulation` structures.
+- Added `Section22UniversalTradeOccupationProfessionRight (Person)` and a direct theorem establishing the free-choice entitlement for an arbitrary citizen.
+- Preserved the distinction between the citizen's free-choice right and the separate permissive constitutional authority to regulate professional practice by law. The model does not infer that every regulation is valid or that a particular person may practise without satisfying applicable law.
+- Updated unnumbered-text record U010 and the existing section 22 review entry. The record remains MODEL_SCOPE_RECONCILED / HISTORICAL_SOURCE_ONLY; detailed statutory/professional regulation, precedent, current-law reconciliation and factual application remain open.
+- Final Lean and repository verification is pending.

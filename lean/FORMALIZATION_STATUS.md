@@ -316,3 +316,5 @@ Lean CI run [50519244746](https://github.com/zharia/legal-za-south-africa-consti
 - [x] **Section 20:** make the citizen-specific prohibition on deprivation universally person-indexed and prove it for an arbitrary citizen. No section 20 entitlement is inferred for non-citizens; statutory, doctrinal, current-law and factual review remains open.
 
 - [x] **Section 21:** explicitly quantify freedom of movement and the right to leave the Republic over everyone, while preserving the citizen-only scope of entry, remaining, residence and passport rights. Six direct projection theorems were added; all four clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+- [x] **Section 22:** quantify the free-choice right over every citizen and prove it for an arbitrary citizen, while keeping the separate permission to regulate professional practice by law distinct.

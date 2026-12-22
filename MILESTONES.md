@@ -542,3 +542,10 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - Added a person-indexed model for the two universal rights and four citizen-specific rights in section 21, with six direct proof projections.
 - Updated all four Chapter 2 audit and remediation records and the existing section-level review entry. Preserved the exact difference between “everyone” and “every citizen”.
 - Legal restrictions, border-control and immigration legislation, current-law reconciliation and factual application remain open.
+
+
+## 22 December 2026 — Section 22 trade and profession choice
+
+- Added a person-indexed citizen entitlement and projection theorem for the free choice of trade, occupation or profession.
+- Preserved the distinct permissive rule that practice may be regulated by law; no validity of a particular regulatory scheme is inferred.
+- Updated U010 and the existing section 22 review log. Current-law, statutory and factual review remains open.

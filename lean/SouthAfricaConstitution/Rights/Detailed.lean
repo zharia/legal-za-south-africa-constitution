@@ -385,6 +385,21 @@ def TradeOccupationProfessionRight.guaranteed
     (r : TradeOccupationProfessionRight) : Prop :=
   r.claimantIsCitizen → r.citizenMayChooseFreely
 
+/-- Section 22: every citizen has a person-indexed right to choose a trade,
+occupation or profession freely. The separate power to regulate practice by
+law remains in TradeOccupationProfessionRegulation. -/
+structure Section22UniversalTradeOccupationProfessionRight (Person : Type) where
+  citizen : Person → Prop
+  mayChooseTradeOccupationOrProfessionFreely : Person → Prop
+  universalChoice : ∀ person, citizen person →
+    mayChooseTradeOccupationOrProfessionFreely person
+
+theorem section22_every_citizen_may_choose_trade_occupation_or_profession_freely
+    {Person : Type} (right : Section22UniversalTradeOccupationProfessionRight Person)
+    (person : Person) (hCitizen : right.citizen person) :
+    right.mayChooseTradeOccupationOrProfessionFreely person :=
+  right.universalChoice person hCitizen
+
 /-- Section 22 permits regulation of professional practice by law; it does
 not make regulation mandatory or allow regulation without legal authority. -/
 structure TradeOccupationProfessionRegulation where
