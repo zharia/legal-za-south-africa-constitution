@@ -3309,3 +3309,10 @@ Refinement after initial CI review: the 10% calculation now expressly requires t
 - Removed the obsolete comment and removed the invalid tautological theorem. The section 8(2) applicability remains an independent proposition-valued field on the actor record; it is not converted into a proved fact by the model.
 - Removed the corresponding obsolete theorem anchor from the five Section 9 audit rows and synchronised all five remediation rows.
 - A fresh Lean workflow is required for the corrected source. No compile or guard pass is claimed until that run completes.
+
+
+23 December 2026 — second Lean compiler correction
+
+- The next build isolated one remaining syntax defect: an obsolete comment describing the *Mahlangu* paragraph 157 proposition as a general Court clarification remained immediately before the replacement dissent-specific docstring. Lean rejected the consecutive doc comments.
+- Removed the obsolete comment. The dissent-specific declaration and its explicit attribution remain intact. The prior type error is also resolved; no other compiler error was reported in that run.
+- A fresh build is now required against the corrected file. The opinion attribution and actor-capacity changes remain unverified until the new workflow passes.
