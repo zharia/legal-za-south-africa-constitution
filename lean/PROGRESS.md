@@ -1,3 +1,12 @@
+## 22 December 2026 — Sections 36–39 refinement
+
+- Section 36: reviewed the limitation assessment. The model correctly requires law of general application and a case-specific relevance assessment; only factors found relevant must be considered. The relevance decision remains an external legal input.
+- Section 37: each extension now contains an actual `EmergencyDeclaration` and requires its `valid` proof. Added uniqueness checks for the seven non-derogable provisions and twenty protected extents. Extension duration remains expressed in calendar months, not a fixed 90-day conversion.
+- Section 38: added uniqueness proof for the five standing bases. The remedy assessment remains conditional on an alleged infringement/threat, necessity and tailoring; Fose is kept as interpretive lineage rather than direct authority on the 1996 text.
+- Section 39: added no-duplicate proofs for the three interpretive instructions, three founding values, three development tasks and three additional-right sources. Mandatory international-law consideration remains distinct from permissive foreign-law consideration.
+- Updated Chapter 2 audit/review records and theorem-dependency documentation. No case-specific limitation, emergency, standing, remedy or interpretive outcome is inferred.
+- Second-pass review has now reached sections 7–39. The 239 numbered Chapter 2 source-span records remain PARTIAL / HISTORICAL_SOURCE_ONLY; the remaining work is individual clause-level semantic closure, full unnumbered-span reconciliation and doctrinal integration.
+
 ## 22 December 2026 — Sections 13 and 15 catalogue reconciliation
 
 - Section 13: added `Section13UniversalProhibitions.includedProhibition`, mapping slavery, servitude and forced labour to their separate universal person-level protections. Added a theorem covering every constructor and a duplicate-free catalogue proof. Updated U006 and the section review log.
