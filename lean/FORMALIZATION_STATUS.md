@@ -298,3 +298,5 @@ Lean CI run [50519244746](https://github.com/zharia/legal-za-south-africa-consti
 - [x] **Section 14:** added a universal-person privacy entitlement and separate universal predicates/projection theorems for person-or-home searches, property searches, seizure of possessions and communications privacy. The four protections remain distinct. This is not a categorical prohibition on every search, seizure or interference; lawful authority, limitations, doctrine, remedies and factual application remain open. All five clause records remain PARTIAL / HISTORICAL_SOURCE_ONLY.
 
 - Validation correction: repaired the Section 12 review-log legal-currency field and consolidated the Section 13 review entry after CI exposed the schema/duplicate-record defects. The next Lean workflow will validate these corrections together with Section 14.
+
+- Section 14 validation correction: removed a redundant catalogue-cardinality theorem from the detailed namespace after CI showed that the core module's catalogue name was not resolvable there. The core module already proves the four-item catalogue; the new universal entitlement model remains intact. Final build revalidation is pending.
