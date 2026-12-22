@@ -2239,6 +2239,11 @@ theorem section8_binds_four_institutional_classes :
 theorem section8_four_named_institutional_references_are_distinct :
     section8BoundInstitutions.Nodup := by decide
 
+theorem section8_every_named_institutional_reference_is_listed
+    (institution : Section8StateInstitution) :
+    institution ∈ section8BoundInstitutions := by
+  cases institution <;> simp [section8BoundInstitutions]
+
 /-- Section 8(1): for an arbitrary domain of laws, the model requires the
 Bill of Rights to apply to every law and to bind each of the four
 institutional classes expressly named by the text. The law domain and
