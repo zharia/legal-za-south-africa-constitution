@@ -160,7 +160,7 @@
 - [x] Section 32 right/implementation distinction, including formal proofs of the state-information and third-party-information limbs.
 - [x] Section 9(3) listed grounds remain non-exhaustive in the model.
 - [x] Section 25(6) tenure relief remains conditional on the qualifying insecure-tenure circumstance.
-- [x] Sections 15(2)–(3) and 16(2): public-institution religious observances, recognition of personal/family-law systems and the exact excluded-expression categories.
+- [x] Section 15: five universal conscience/religion/thought/belief/opinion freedoms; the permissive state/state-aided observance rule with all three cumulative conditions; both legislative marriage and personal/family-law recognition categories; and the express consistency qualification in section 15(3)(b). Recognition is not treated as mandatory or automatic. Section 16(2)'s exact excluded-expression categories are separately represented.
 - [x] Section 21: universal movement/exit rights are distinguished from citizen-only entry/residence/passport rights.
 - [x] Section 22: citizen choice right is separated from the permission to regulate practice by law.
 - [x] Section 25: expropriation compensation is modelled as payable, all relevant circumstances are considered, with the listed section 25(3) factors included when relevant rather than presumed universally relevant, property/public-interest definitions are represented, and land-reform subsections (5)–(9) distinguish citizens' equitable access, the 19 June 1913 threshold, section 36-qualified reform measures and Parliament's separate legislation duty.
@@ -181,7 +181,7 @@
 - [x] Main rights catalogue, holders, duty-bearers and four section 7(2) state duties; the 108-cell right/duty coverage schema is defined, but factual/legal assessments are not populated.
 - [x] Sections 7–8: limitation-source distinction, institutional binding, horizontal application, conditional common-law application/development, section 36 constraint and dual-nature juristic-person compatibility.
 - [x] Section 9: equality, affirmative measures, direct/indirect discrimination, horizontal prohibition, legislative duty and listed-ground presumption.
-- [x] Sections 10–18: dignity, life, personal security, slavery/servitude/forced labour, privacy, conscience/religion, expression, assembly and association.
+- [x] Sections 10–18: dignity, life, personal security, slavery/servitude/forced labour, privacy, conscience/religion, expression, assembly and association. Section 15 now has a distinct universal-person layer and clause-specific observance/recognition conditions; all relevant clause rows remain PARTIAL / HISTORICAL_SOURCE_ONLY.
 - [x] Sections 19–24: political rights, citizenship, movement/residence, trade/occupation, labour relations and environment.
 - [x] Sections 25–29: property, housing, health/food/water/social security, children and education.
 - [x] Sections 30–35: language/culture, community rights, information, administrative action, access to courts and criminal-process/fair-trial guarantees.
