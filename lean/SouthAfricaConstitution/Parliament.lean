@@ -683,6 +683,73 @@ theorem ninth_amendment_rule_lineage_is_historical
       l.currentSection61ParagraphBIsOmitted ∧
       l.currentSection62ParagraphBIsOmitted := h
 
+/-- The Fourteenth Amendment removed the national/provincial floor-crossing
+framework created by the Tenth Amendment. These are historical repeal effects,
+not a current permission to change party membership while retaining office. -/
+structure FourteenthAmendmentNationalProvincialFloorCrossingRepeal where
+  nationalProvincialSchedule6ARepealed : Prop
+  section105Schedule6AQualificationRemoved : Prop
+  section106Schedule6AExceptionRemoved : Prop
+  currentProvincialMembershipLossHasNoSchedule6AException : Prop
+  commencementOn17April2009 : Prop
+
+def FourteenthAmendmentNationalProvincialFloorCrossingRepeal.valid
+    (r : FourteenthAmendmentNationalProvincialFloorCrossingRepeal) : Prop :=
+  r.nationalProvincialSchedule6ARepealed ∧
+  r.section105Schedule6AQualificationRemoved ∧
+  r.section106Schedule6AExceptionRemoved ∧
+  r.currentProvincialMembershipLossHasNoSchedule6AException ∧
+  r.commencementOn17April2009
+
+/-- Sections 61(2) and 62(3): the Fourteenth Amendment removed the
+party-composition-change recalculation route and its linked delegate-term
+endpoint. Allocation is now tied to the declared provincial election result;
+the ordinary delegate term ends immediately before the first sitting after
+the next provincial election. -/
+structure FourteenthAmendmentNCOPPostElectionRule where
+  electionResultDeclared : Prop
+  allocationDeterminedWithin30Days : Prop
+  permanentAndSpecialSplitUsesNationalLegislation : Prop
+  permanentAppointmentsFollowPartyNominations : Prop
+  partyCompositionChangeAloneDoesNotTriggerReallocation : Prop
+  permanentDelegateTermExpiresBeforeFirstSittingAfterNextElection : Prop
+
+def FourteenthAmendmentNCOPPostElectionRule.valid
+    (r : FourteenthAmendmentNCOPPostElectionRule) : Prop :=
+  (r.electionResultDeclared →
+    r.allocationDeterminedWithin30Days ∧
+    r.permanentAndSpecialSplitUsesNationalLegislation ∧
+    r.permanentAppointmentsFollowPartyNominations) ∧
+  r.partyCompositionChangeAloneDoesNotTriggerReallocation ∧
+  r.permanentDelegateTermExpiresBeforeFirstSittingAfterNextElection
+
+theorem fourteenth_amendment_ncop_allocation_is_post_election_only
+    (r : FourteenthAmendmentNCOPPostElectionRule) (h : r.valid)
+    (hElection : r.electionResultDeclared) :
+    r.allocationDeterminedWithin30Days ∧
+      r.permanentAndSpecialSplitUsesNationalLegislation ∧
+      r.permanentAppointmentsFollowPartyNominations :=
+  h.1 hElection
+
+theorem fourteenth_amendment_removes_party_change_reallocation
+    (r : FourteenthAmendmentNCOPPostElectionRule) (h : r.valid) :
+    r.partyCompositionChangeAloneDoesNotTriggerReallocation :=
+  h.2.1
+
+theorem fourteenth_amendment_restores_electoral_delegate_term_endpoint
+    (r : FourteenthAmendmentNCOPPostElectionRule) (h : r.valid) :
+    r.permanentDelegateTermExpiresBeforeFirstSittingAfterNextElection :=
+  h.2.2
+
+theorem fourteenth_amendment_repeals_national_provincial_floor_crossing
+    (r : FourteenthAmendmentNationalProvincialFloorCrossingRepeal)
+    (h : r.valid) :
+    r.nationalProvincialSchedule6ARepealed ∧
+      r.section105Schedule6AQualificationRemoved ∧
+      r.section106Schedule6AExceptionRemoved ∧
+      r.currentProvincialMembershipLossHasNoSchedule6AException ∧
+      r.commencementOn17April2009 := h
+
 /-! ## Historical Tenth Amendment national/provincial floor-crossing
 
 The Tenth Amendment (Act 2 of 2003) inserted a distinct Schedule 6A for
