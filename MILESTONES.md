@@ -866,3 +866,10 @@ The five clause-audit rows and their remediation-queue counterparts now point to
 The first authority-integration tranche adds bounded models for the Harksen discrimination sequence, the Van Heerden section 9(2) remedial-measure test, and National Coalition's substantive-equality propositions. The case-law register and validator now include all three decisions, and all five Section 9 clause audit/remediation records point to the relevant declarations. Detailed analysis and limitations are in [Section 9 authority review](lean/SECTION9_AUTHORITY_REVIEW.md).
 
 Acceptance remains blocked. All five Section 9 rows remain PARTIAL / HISTORICAL_SOURCE_ONLY, and the new Lean code has not yet been compiled or run through repository guards. The next work must resolve the potential overlap between State actors under section 9(3) and "person" under section 9(4), the meaning of person, intersectional discrimination, section 36 interaction, and the implementation and adequacy of the legislation contemplated by section 9(4). No semantic closure or current-law certification is implied.
+
+
+## Section 9 — later equality authority and route-specific analysis (23 December 2026)
+
+Added bounded models for *Mahlangu*'s distinction between combined section 9(1)/(3) claims and section 9(3)-only claims, its intersectional impact analysis, *Daniels*' vertical/horizontal equality and section 8(2) limits, *Pillay*'s Equality Act statutory route and section 14 factors, and *King*'s non-final section 36 caution. The case-law register now contains 28 authorities (20 targeted proposition models, one interpretive-lineage model, seven initial references). See [Section 9 authority review](lean/SECTION9_AUTHORITY_REVIEW.md).
+
+Acceptance remains open: all five Section 9 rows remain PARTIAL / HISTORICAL_SOURCE_ONLY. A new full Lean build and repository guard run is required. PEPUDA post-April-2024 currency, opinion-level attribution in *Mahlangu*, section 8(2) treatment of public/juristic persons, and later treatment of *King* remain unresolved.
