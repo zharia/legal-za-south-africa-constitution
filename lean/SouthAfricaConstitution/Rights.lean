@@ -432,7 +432,7 @@ theorem hsf_adequate_independence_does_not_require_absolute :
     ministerialOversight := False
   }, ?_, ?_⟩
   · trivial
-  · simp [Section38RemedialPower.declarationOfRightsAvailable]
+  · trivial
 
 /-- Location within SAPS is not, by itself, a bar to adequate independence. -/
 theorem hsf_saps_location_not_per_se_disqualifying :
@@ -835,7 +835,7 @@ theorem section38_declaration_of_rights_is_permissive :
     declarationOfRightsMayBeGranted := False
   }, ?_, ?_⟩
   · trivial
-  · trivial
+  · simp [Section38RemedialPower.declarationOfRightsAvailable]
 
 /-- Forms of relief identified in the Constitutional Court's remedial
 jurisprudence. The final category preserves the Court's ability to fashion
