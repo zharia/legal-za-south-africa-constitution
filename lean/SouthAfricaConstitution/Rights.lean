@@ -2020,7 +2020,6 @@ def PillayEqualityActRoute.respectsStatutoryFramework
 theorem pillay_unchallenged_equality_act_claim_respects_statutory_framework
     (r : PillayEqualityActRoute)
     (hClaim : r.claimBroughtUnderEqualityAct)
-    (hNotChallenged : ¬ r.EqualityActItselfDirectlyChallenged)
     (hWithinAct : r.determinedWithinStatutoryFramework)
     (hAct : r.ActGivesEffectToSection9Four) :
     r.respectsStatutoryFramework :=
