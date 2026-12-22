@@ -212,19 +212,23 @@ The entitlement is indexed by one selected activity; peacefulness and
 being unarmed are cumulative conditions on that exercise, not a demand
 that a person undertake all four activities together. -/
 structure Section17UniversalAssemblyEntitlement (Person : Type) where
-  mayExercisePeacefulAndUnarmed : Person → AssemblyActivity → Prop
+  mayExerciseWhenPeacefulAndUnarmed :
+    Person → AssemblyActivity → AssemblyRight → Prop
 
 theorem section17_every_person_has_each_activity
     {Person : Type} (right : Section17UniversalAssemblyEntitlement Person) :
-    ∀ person activity, right.mayExercisePeacefulAndUnarmed person activity := by
-  intro person activity
-  exact right.mayExercisePeacefulAndUnarmed person activity
+    ∀ person activity conditions,
+      AssemblyRight.withinSection17 conditions →
+      right.mayExerciseWhenPeacefulAndUnarmed person activity conditions := by
+  intro person activity conditions within
+  exact right.mayExerciseWhenPeacefulAndUnarmed person activity conditions
 
 theorem section17_activity_is_individually_selectable
     {Person : Type} (right : Section17UniversalAssemblyEntitlement Person)
-    (person : Person) (activity : AssemblyActivity) :
-    right.mayExercisePeacefulAndUnarmed person activity :=
-  right.mayExercisePeacefulAndUnarmed person activity
+    (person : Person) (activity : AssemblyActivity) (conditions : AssemblyRight)
+    (within : AssemblyRight.withinSection17 conditions) :
+    right.mayExerciseWhenPeacefulAndUnarmed person activity conditions :=
+  right.mayExerciseWhenPeacefulAndUnarmed person activity conditions
 
 /-- Section 19(1): the citizen's political-choice right and its
 independently protected examples. The examples are alternatives, not
