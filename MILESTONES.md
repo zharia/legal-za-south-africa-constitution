@@ -630,3 +630,11 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - The official Justice index continues to identify eighteen enacted constitutional amendment Acts; it separately lists B13-2026 and B37-2026 as Bills. Parliament's 10–11 December records provide additional stage information, including B37's referral to the Joint Tagging Mechanism and conflicting B13 stage records.
 - No Gazette enactment/commencement instrument for B13-2026 or B37-2026 was identified. Neither is treated as operative law. The Eighteenth Amendment commencement-date discrepancy remains expressly unresolved.
 - This completes the dated status snapshot only. Chronological replay of all amendment effects against every affected declaration, cryptographic Gazette/Act hashes and independent legal analysis remain open.
+
+
+## 22 December 2026 — full repository verification baseline
+
+- Latest full Lean workflow passed on commit `2711700dd7879ef19760fcf0d40093427a868d8f` ([CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51028815832)); deployment pre-check passed and deployment was skipped ([deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51028818452)).
+- All 37 Lean build jobs passed. All 14 chapter audit validators passed (24, 239, 22, 320, 97, 288, 103, 124, 84, 63, 72, 7, 112 and 24 records respectively); the 33-entry Bill of Rights review log, 13-entry Chapter 14 review log, 243-section index, 121 classified unnumbered spans, all 14 schedule/annexure audits and all-eighteen amendment source-audit register passed.
+- The latest run supersedes earlier technical-CI-pending notices for the audited repository state, including the parliamentary, provincial, local-government and Schedule 6 workstreams. It does not supersede open substantive legal work.
+- Remaining principal tasks: chronological replay of the eighteen enacted amendments against every affected Lean declaration; hash verification of each Act/Gazette/proclamation; resolution or formal legal treatment of the Eighteenth Amendment commencement-date discrepancy; continued official-source monitoring of B13-2026/B37-2026; current-law and precedent reconciliation; and independent legal review. The 22 December amendment status snapshot records both B13-2026 and B37-2026 as Bills, not operative amendments.
