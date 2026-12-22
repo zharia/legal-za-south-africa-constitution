@@ -1,9 +1,9 @@
 # Constitution formalisation and rechecking — milestone plan
 
-**Status date:** 22 December 2026  
+**Status date:** 22 December 2026 — amendment replay milestone updated  
 **Canonical plan:** this file  
 **Execution branch:** `master`  
-**Overall status:** IN PROGRESS — substantial infrastructure and chapter work exist, but complete semantic formalisation and current-law reconciliation are not yet established.
+**Overall status:** IN PROGRESS — chronological amendment replay closed (101 effects / 18 Acts); three Sixth Amendment clause-model gaps closed; full semantic formalisation and current-law reconciliation remain outstanding.
 
 ## Objective and scope boundary
 
@@ -817,3 +817,21 @@ Refinement after initial CI review: the 10% calculation now expressly requires t
 - Corrected the validator's final replay diagnostic to report all 101 effects across eighteen enacted amendment Acts. The previous diagnostic still described the Eighteenth Amendment as outstanding.
 - The three Sixth Amendment clause-level gaps (A06-02, A06-03 and A06-04) are now marked CURRENT_RULE_REPRESENTED and are enforced by explicit model/proof checks.
 
+
+
+## 22 December 2026 — consolidated progress and documentation audit
+
+- Closed the chronological amendment replay at 101 effects across all eighteen enacted constitutional amendment Acts. A18-01/A18-02 represent the two section 6 substitutions in the Eighteenth Amendment; the 26 March/26 June 2026 commencement discrepancy remains explicitly qualified.
+- Closed A06-02, A06-03 and A06-04 at clause-model level. Section 52(2), section 54 and section 58(1) now have explicit model/proof anchors checked by the replay validator. A06-04's change kind is recorded as substitution of introductory words, rather than a whole-provision substitution.
+- Audited and corrected the amendment register's obsolete statement that only the first five amendments had been replayed. The register now distinguishes the instrument inventory and replay matrix from a complete provision-by-provision historical redline.
+- Reconciled top-level project summaries and the formalisation status documentation with the actual current coverage counts and the amendment milestone. Updated repository inventory and the reconnaissance audit to identify remaining assurance work.
+- The 33-file historical English source corpus remains pinned by Git blob ID. That does not yet constitute a complete cryptographic provenance register for all Gazette instruments, proclamations, consolidated texts, translations and case-law sources.
+- Verification boundary: the latest documentation commit must pass the Lean workflow before this tranche is marked CI-verified. A successful build validates compilation and configured guards, not legal correctness or completeness. No deployment is claimed.
+
+## Remaining priority order
+
+1. Continue the Preamble and Chapter 1 clause-by-clause source-to-rule-to-model audit in canonical order.
+2. Reconcile each amendment effect to every affected current declaration and transitional provision; the 101-row instrument replay is not itself an exhaustive declaration-lineage proof.
+3. Expand source provenance/hash coverage beyond the 33 pinned English Markdown files.
+4. Integrate binding precedent as bounded, separately typed propositions and validate the case-law register.
+5. Complete schedule/annexure semantic audits, translation provenance and independent legal review.
