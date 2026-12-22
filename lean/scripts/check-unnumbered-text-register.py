@@ -71,7 +71,13 @@ def main() -> None:
     require("SouthAfricaConstitution/Rights/Detailed.lean", [
         "section30_language_claim_does_not_require_cultural_participation",
         "section30_cultural_claim_does_not_require_language_use",
+        "section13_no_one_is_subject_to_slavery",
+        "section13_no_one_is_subject_to_servitude",
+        "section13_no_one_is_subject_to_forced_labour",
     ])
+    detailed_rights = (ROOT / "SouthAfricaConstitution/Rights/Detailed.lean").read_text(encoding="utf-8")
+    if "section13_no_one_is_protected_from_" in detailed_rights:
+        raise SystemExit("Section 13 prohibition theorem names must not invert the protected person's position")
     require("SouthAfricaConstitution/SecurityServices.lean", [
         "civilianDefenceSecretariatUnderDirectionOfResponsibleCabinetMember",
         "section204_secretariat_functions_under_responsible_cabinet_member",
