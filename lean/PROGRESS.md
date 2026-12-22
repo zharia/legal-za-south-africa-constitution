@@ -2700,3 +2700,13 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Updated `AMENDMENT_REGISTER.md` and `SOURCE_BASELINE.md` with the 22 December status snapshot and primary links to the official Justice page, Parliament's 10–11 December records and the B37-2026 text.
 - The Eighteenth Amendment commencement discrepancy remains open: the Justice Acts index records 26 March 2026, while the proclamation's Gazette publication is 26 June 2026. The register preserves both dates and the interpretive issue.
 - This closes the dated enacted-versus-proposed status recheck, not the wider amendment audit. Chronological replay of all eighteen amendments against every affected Lean declaration, amendment/Gazette hash verification, and independent interpretation of commencement/savings effects remain open.
+
+
+## Full repository verification baseline (22 December 2026)
+
+- The latest full Lean workflow passed on commit `2711700dd7879ef19760fcf0d40093427a868d8f` ([Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51028815832)); the deployment workflow's pre-check passed and the deployment stage was skipped ([deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51028818452)).
+- All 37 Lean build jobs completed successfully. The review-log validator accepted 33 section entries, all explicitly historical-source-only.
+- All fourteen chapter audit validators passed: Chapter 1 (24), Chapter 2 (239), Chapter 3 (22), Chapter 4 (320), Chapter 5 (97), Chapter 6 (288), Chapter 7 (103), Chapter 8 (124), Chapter 9 (84), Chapter 10 (63), Chapter 11 (72), Chapter 12 (7), Chapter 13 (112) and Chapter 14 (24).
+- All fourteen schedule/annexure source files passed bounded audit validation. Schedule 6 has 28 modelled items; Schedules 6A/6B remain lifecycle-only because their substantive text is absent. The all-eighteen amendment source-audit register passed its consistency guard.
+- Repository guards also passed for the 243-section index, the 121 classified unnumbered source spans, the 33-entry Bill of Rights review log, 13-entry Chapter 14 review log, the 21-record Constitutional Court case-law register, the nine-province section 161 enactment inventory, and the separate health-consent/research source register.
+- This is a technical build and traceability baseline, not a finding of complete law, current legal accuracy, factual compliance or independent legal review. All clause records retain PARTIAL / HISTORICAL_SOURCE_ONLY unless separately documented otherwise.
