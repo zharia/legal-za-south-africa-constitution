@@ -2061,3 +2061,4 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - The Section 13 CI run exposed a pre-existing Section 12 review-log schema defect: its legal-currency status field was absent, shifting the scope and limitations columns. Restored the explicit `HISTORICAL_SOURCE_ONLY` field.
 - The review log also contained an earlier Section 13 entry and the latest incremental entry had been appended rather than reconciled. Consolidated these into one complete Section 13 record containing the new universal-prohibition declarations. The log remains one entry per section, 7–39.
 - This correction is included in the final Section 14 validation cycle; prior failing CI runs are not represented as successful.
+- Follow-up normalisation: the repaired Section 12 record now conforms to the exact ten-column review-log schema; the review log has 33 unique section entries covering sections 7–39.
