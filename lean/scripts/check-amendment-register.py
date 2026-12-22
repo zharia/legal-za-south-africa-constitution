@@ -149,7 +149,7 @@ def check_chronological_replay_matrix() -> None:
         raise SystemExit("A09-01 must preserve the 30-day NCOP reallocation deadline")
     if "day before" not in by_id["A09-02"]["operative_effect"]:
         raise SystemExit("A09-02 must preserve the precise replacement-appointment term endpoint")
-    if "manner which is consistent with democracy" not in by_id["A09-03"]["operative_effect"]:
+    if "manner consistent with democracy" not in by_id["A09-03"]["operative_effect"]:
         raise SystemExit("A09-03 must preserve the special democratic allocation route")
 
     require("SouthAfricaConstitution/Parliament.lean", [
