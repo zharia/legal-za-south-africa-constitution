@@ -929,7 +929,7 @@ theorem section178_membership_numbers_and_thresholds
       j.NCOPPermanentDelegates = 4 ∧
       j.provincesSupportingNCOPDesignation ≥ 6 ∧
       j.presidentialDesigneesAfterPartyConsultation = 4 := by
-  rcases h with ⟨_, _, _, _, hAdv, hAtt, _, hNA, hOpp, hNCOP, hProv, hPres, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, hAdv, hAtt, _, hNA, hOpp, hNCOP, hProv, hPres, _, _, _, _, _, _, _, _⟩
   exact ⟨hAdv, hAtt, hNA, hOpp, hNCOP, hProv, hPres⟩
 
 /-- Section 178(4): for non-appointment business, designated Assembly and
@@ -938,7 +938,7 @@ theorem section178_non_appointment_business_and_advisory_power
     (j : JudicialServiceCommissionComposition) (h : j.valid) :
     j.nonAppointmentBusinessExcludesAssemblyAndNCOPDesignees ∧
       j.mayAdviseNationalGovernmentOnJudiciaryAndJustice := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, hBusiness, _, hAdvice⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hBusiness, _, hAdvice⟩
   exact ⟨hBusiness, hAdvice⟩
 
 /-- Section 178(5)–(8): membership continuity, profession-sensitive
