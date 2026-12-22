@@ -41,6 +41,13 @@ The current system is best described as a source-traceable, partially formalised
 - The mapping deliberately treats the five named freedoms as express inclusions, not an exhaustive definition of every protected conscience/religion interest.
 - Section 15(2) remains a permissive institutional-observance rule with all three cumulative conditions. Section 15(3)(a)(i)–(ii) remains two distinct legislative-recognition permissions, both subject to the consistency rule in section 15(3)(b). No statutory validity or factual observance conclusion is inferred.
 
+### Sections 12 and 14 — finite catalogue integrity
+
+- **Section 12(1):** the five Freedom and Security protections now have duplicate-free and constructor-exhaustive catalogue proofs.
+- **Section 12(2):** the three Bodily and Psychological Integrity guarantees now have the same checks. The distinct parent-right mapping remains unchanged.
+- **Section 14:** the four listed privacy protections now have duplicate-free and constructor-exhaustive proofs, alongside the existing mapping to the privacy umbrella right and universal person-level entitlements.
+- The Section 12 and 14 catalogue proofs are enforced by the theorem-dependency guard. These proofs verify that the finite source lists and Lean inductive types agree; they do not make the lists exhaustive of the broader constitutional rights or resolve doctrine.
+
 ### Finite catalogue proof coverage — Sections 13, 15–17 and 19
 
 The finite source catalogues in these sections now have stronger machine-checked integrity controls:
