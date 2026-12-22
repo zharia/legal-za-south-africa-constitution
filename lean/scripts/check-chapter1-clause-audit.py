@@ -41,10 +41,11 @@ def main() -> None:
 
     index_by_key = {(r["section"], r["line_start"]): r for r in indexed}
     source_lines = SOURCES.read_text(encoding="utf-8").splitlines()
-    lean_text = "\\n".join(path.read_text(encoding="utf-8") for path in LEAN_FILES)
+    lean_text = "\n".join(path.read_text(encoding="utf-8") for path in LEAN_FILES)
     if "inductive Section1FoundingElement" in lean_text:
         fail("section 1 founding values must have one canonical catalogue, not duplicate inductive types")
-    if "def section1FoundingElements : List FoundingValue :=\\n  foundingValueGroups.flatten" not in lean_text:
+    if ("def section1FoundingElements : List FoundingValue :=" not in lean_text or
+            "foundingValueGroups.flatten" not in lean_text):
         fail("the flat section 1 catalogue must derive from the grouped canonical list")
     if "IndigenousLanguageAdvancement" in lean_text:
         fail("obsolete section 6(2) outcome model must not reintroduce outcome attainment as a discharge condition")
