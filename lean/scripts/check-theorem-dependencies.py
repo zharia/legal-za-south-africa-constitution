@@ -92,6 +92,8 @@ CHAIN_ANCHORS = {
         "section8_two_private_duty_confined_to_applicable_extent",
         "section7_applicable_duty_evidence_supports_its_own_criterion",
         "section14_every_included_protection_is_universally_held",
+        "section15_every_included_freedom_is_universally_held",
+        "section15_freedom_catalogue_is_duplicate_free",
         "section16_every_included_form_is_universally_held",
         "section19_universal_electoral_model_instantiates_compact_record",
         "section23_every_trade_union_has_collective_bargaining_right",
