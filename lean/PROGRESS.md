@@ -3266,3 +3266,19 @@ Refinement after initial CI review: the 10% calculation now expressly requires t
 - GitHub Actions run 51183944501 compiled all 37 Lean build targets successfully, including `SouthAfricaConstitution.Rights`; the new Section 9 definitions and proofs are therefore Lean-kernel accepted.
 - The first full workflow then stopped at `check-case-law-register.py`, not at Lean compilation or a Section 9 clause-audit check. The validator's record count had been updated to 24, but its aggregate status tuple still expected the prior 13 targeted / 1 lineage / 7 initial distribution. The actual, intentional distribution is 16 / 1 / 7 after adding the three targeted equality authorities.
 - Corrected the stale aggregate expectation to 16 / 1 / 7. The complete workflow must rerun from the new commit; no repository-guard pass is yet claimed.
+
+
+23 December 2026 — Section 9 later-authority integration and rationality-route correction
+
+- Reviewed *Mahlangu v Minister of Labour* [2020] ZACC 24, *Daniels v Scribante* [2017] ZACC 13, *Pillay* [2007] ZACC 21 and *King NO v De Jager* [2021] ZACC 4 against the reported judgments, including the relevant pinpoint passages.
+- Corrected a material Harksen-model ambiguity: `HarksenClaimBasis` now distinguishes a combined section 9(1)/(3) claim, for which the preliminary rationality inquiry applies, from a claim confined to section 9(3), for which *Mahlangu* para 157 says that preliminary stage is inapposite.
+- Added `MahlanguIntersectionalImpactAssessment` to preserve multiple grounds, their interaction, structural/historical disadvantage and group/person impact. The register separates the para 157 route proposition from the intersectionality discussion at paras 73–93 and explicitly flags opinion-level attribution for further audit.
+- Added `DanielsHorizontalEqualityPrinciple` for vertical and horizontal equality, the negative nature of the section 9(4) private-person duty and section 8(2)'s context-dependent natural/juristic-person application.
+- Added `PillayEqualityActRoute` and `EqualityActSection14Assessment` to distinguish an Equality Act cause of action from direct constitutional claims and to keep the statutory fairness factors separate from the constitutional Harksen analysis.
+- Added `KingSection36Observation` to record the section 9(4)/section 36 caution at paras 140–141 without converting the Court's expressed doubt into a definitive universal holding. *King*'s statement that section 9(4) prohibits every person, including a testator, is recorded separately.
+- Added four authorities to `CASE_LAW_REGISTER.tsv`; expanded the register validator to require 28 records and the 20 targeted / 1 interpretive-lineage / 7 initial-reference distribution, with checks for the four new model links.
+- Updated all five Section 9 clause audit rows and all five remediation rows with the new authority anchors and revised semantic gaps. The records remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Expanded `SECTION9_AUTHORITY_REVIEW.md` with detailed authority summaries, opinion/holding limitations, statutory currency caveats and the revised actor-scope analysis.
+- Statutory currency caveat: the South African Government Act page points to a PEPUDA consolidation updated to 3 April 2024. That does not establish the absence of later amendments or commencement instruments by the present review date. No complete post-April-2024 currency certification is claimed.
+- Verification: fresh integrated Lean build and repository guards are required after these commits. No CI pass is claimed until the new workflow run completes successfully.
+- Next: complete opinion-level audit of *Mahlangu*; refine actor capacity and section 8(2) applicability for public/juristic persons; verify PEPUDA's current consolidated text and commencement/amendment history; review later treatment of *King* and the boundaries of section 36; then apply the resulting model to clause-specific test cases.
