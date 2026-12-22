@@ -2046,3 +2046,12 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Updated U006 in `UNNUMBERED_TEXT_REGISTER.tsv` and added a targeted Section 13 entry to `CLAUSE_REVIEW_LOG.tsv`. As Section 13 is an unnumbered operative sentence, no numbered clause-audit or remediation-queue row was fabricated.
 - Section 13 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Doctrinal boundaries, statutory implementation, section 36 interaction, evidential and factual classification, remedies, binding precedent, amendment/current-law concordance and factual application remain open.
 - Final source/model/documentation commit validation is pending; no CI success is claimed until the full Lean build and repository guards complete on the final commit.
+
+## Latest increment — section 14 privacy (22 December 2026)
+
+- Inspected the pinned source at `en/02.md` lines 55–61, the existing privacy catalogue and all five Chapter 2 audit/queue records before editing.
+- The existing core model already enumerated the four express inclusions and represented their conjunction as a completeness catalogue. Retained that work.
+- Added `Section14UniversalPrivacyGuarantees (Person)` in `Rights/Detailed.lean`: the general right to privacy and four separate person-level entitlements concerning searches of the person/home, searches of property, seizure of possessions and communications privacy. Added projection theorems for each and retained the four-item catalogue invariant.
+- Explicitly documented the interpretive boundary: the right is not encoded as an absolute rule that every search, seizure or communications interference is unlawful. Search/seizure authority, reasonableness, communications interception regimes, section 36, statutory implementation, binding precedent, remedies, current-law concordance and factual application remain open.
+- Updated the five section 14 audit records with clause-specific declarations and gaps, synchronised their remediation-queue mappings, and refreshed the section 14 targeted review-log entry. All five remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Final Lean build and repository guard validation is pending on the resulting documentation commit; no CI success is claimed before completion.
