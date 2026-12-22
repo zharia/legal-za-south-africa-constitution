@@ -90,10 +90,24 @@ def main() -> None:
         # Clause-specific guards for refinements discovered during the
         # foundational audit. These prevent a broad section-level record from
         # silently standing in for the operative subclause model.
-        if key == ("3", "34") and "citizensEquallyEntitledToRightsPrivilegesAndBenefits" not in declarations:
-            fail(f"line {line}: section 3(2)(a) must map its entitlement field")
-        if key == ("3", "35") and "citizensEquallySubjectToDutiesAndResponsibilities" not in declarations:
-            fail(f"line {line}: section 3(2)(b) must map its duties field")
+        citizenship_fields = {
+            ("3", "32"): {"commonSouthAfricanCitizenship"},
+            ("3", "33"): {
+                "citizensEquallyEntitledToRightsPrivilegesAndBenefits",
+                "citizensEquallySubjectToDutiesAndResponsibilities",
+            },
+            ("3", "34"): {"citizensEquallyEntitledToRightsPrivilegesAndBenefits"},
+            ("3", "35"): {"citizensEquallySubjectToDutiesAndResponsibilities"},
+            ("3", "36"): {
+                "CitizenshipLegislationDuty.discharge",
+                "section3_3_requires_all_three_legislative_subjects",
+            },
+        }
+        if key in citizenship_fields:
+            if not citizenship_fields[key].issubset(set(declarations)):
+                fail(f"line {line}: citizenship clause must map its exact operative fields")
+            if "CitizenshipFramework.complete" in declarations:
+                fail(f"line {line}: do not use the whole citizenship conjunction as a substitute for the clause-specific field")
         if key == ("6", "51"):
             required = {
                 "section6_3_a_requires_two_distinct_official_languages",
