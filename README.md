@@ -38,6 +38,20 @@ This is an instrument-level replay milestone, not a claim that every amendment h
 
 The formalisation remains partial: the historical English corpus has 1,700 clause/text records (64 MODELLED, 1,556 PARTIAL and 80 UNASSESSED), in addition to 243 section-heading records. The latest master commit's Lean workflow is still running at the time of this update; earlier CI success must not be represented as verification of this documentation commit. No deployment is claimed.
 
+## Primary work target — outstanding formalisation audit
+
+The chronological amendment replay is an important prerequisite, not the completion criterion. The **primary work target is now the outstanding formalisation audit backlog** in the canonical [milestone plan](MILESTONES.md#primary-outstanding-work-target--formalisation-audit-backlog). It governs the next work in constitutional order and records the unresolved requirements for:
+
+- the clause-by-clause semantic audit of Chapter 2, including the Section 7(2) duty/evidence framework and Section 12's express inclusion structure;
+- provision-version and date-indexed current-law semantics, including commencement, savings and transitional effects;
+- complete primary-source provenance and cryptographic hashes for the Constitution and its amending instruments;
+- clause-to-model semantic relevance and completeness, beyond declaration-name resolution;
+- ontology coverage, proof assumptions and dependency strength;
+- source corpus, translation, schedule, annexure and unnumbered-span reconciliation; and
+- a final bounded source-to-model recheck and independent legal review.
+
+The milestone backlog is the single controlling queue; [the detailed reconnaissance report](lean/FORMALISATION_RECON_AUDIT.md) records findings, and [the progress ledger](lean/PROGRESS.md) records execution. Green CI verifies the checked artefacts—it does not close legal or semantic audit items.
+
 ## Start exploring
 
 | Resource | What you'll find |
