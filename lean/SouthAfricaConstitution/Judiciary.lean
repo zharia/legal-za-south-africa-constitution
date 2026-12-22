@@ -1020,4 +1020,60 @@ theorem section180_residual_legislation_requires_unaddressed_matter
     (hUnaddressed : m.matterNotDealtWithInConstitution) :
     m.nationalLegislationMayProvideForMatter := h hUnaddressed
 
+
+/-! ## Seventeenth Amendment: judicial-system restructuring
+
+The Seventeenth Amendment (assented to 1 February 2013; commenced
+23 August 2013) altered the constitutional architecture of Chapter 8.
+This summary structure captures the Act's eleven distinct operative
+changes without treating the later Superior Courts Act as part of the
+constitutional amendment itself.
+-/
+
+/-- The Seventeenth Amendment's Chapter 8 change-set. Each field states
+one bounded effect of sections 1–10 of the Act. -/
+structure SeventeenthAmendmentJudicialRestructuring where
+  chiefJusticeHeadsJudiciaryAndSetsCourtNormsAndStandards : Prop
+  singleHighCourtOfSouthAfricaAndSimilarStatusAppealCourtsRecognised : Prop
+  constitutionalCourtHighestCourtInAllMattersWithLeaveForOtherMatters : Prop
+  constitutionalCourtConfirmsSpecifiedInvalidityOrders : Prop
+  supremeCourtOfAppealJurisdictionReframedAsAppealsAndStatutoryReferrals : Prop
+  highCourtOfSouthAfricaDivisionsAndSeatsStatutorilyDetermined : Prop
+  lowerStatusCourtsCannotRuleOnLegislationOrPresidentialConductValidity : Prop
+  specifiedInvalidityOrdersRequireConstitutionalCourtConfirmation : Prop
+  superiorCourtsRetainInherentProcessAndCommonLawPower : Prop
+  actingDeputyChiefJusticeAndActingJudicialAppointmentsRegulated : Prop
+  judicialServiceCommissionProvincialMembershipTiedToHighCourtDivision : Prop
+
+def SeventeenthAmendmentJudicialRestructuring.valid
+    (a : SeventeenthAmendmentJudicialRestructuring) : Prop :=
+  a.chiefJusticeHeadsJudiciaryAndSetsCourtNormsAndStandards ∧
+  a.singleHighCourtOfSouthAfricaAndSimilarStatusAppealCourtsRecognised ∧
+  a.constitutionalCourtHighestCourtInAllMattersWithLeaveForOtherMatters ∧
+  a.constitutionalCourtConfirmsSpecifiedInvalidityOrders ∧
+  a.supremeCourtOfAppealJurisdictionReframedAsAppealsAndStatutoryReferrals ∧
+  a.highCourtOfSouthAfricaDivisionsAndSeatsStatutorilyDetermined ∧
+  a.lowerStatusCourtsCannotRuleOnLegislationOrPresidentialConductValidity ∧
+  a.specifiedInvalidityOrdersRequireConstitutionalCourtConfirmation ∧
+  a.superiorCourtsRetainInherentProcessAndCommonLawPower ∧
+  a.actingDeputyChiefJusticeAndActingJudicialAppointmentsRegulated ∧
+  a.judicialServiceCommissionProvincialMembershipTiedToHighCourtDivision
+
+/-- A complete Seventeenth Amendment change-set entails all eleven
+separately registered constitutional effects. -/
+theorem seventeenth_amendment_judicial_restructuring_effects
+    (a : SeventeenthAmendmentJudicialRestructuring)
+    (h : a.valid) :
+    a.chiefJusticeHeadsJudiciaryAndSetsCourtNormsAndStandards ∧
+    a.singleHighCourtOfSouthAfricaAndSimilarStatusAppealCourtsRecognised ∧
+    a.constitutionalCourtHighestCourtInAllMattersWithLeaveForOtherMatters ∧
+    a.constitutionalCourtConfirmsSpecifiedInvalidityOrders ∧
+    a.supremeCourtOfAppealJurisdictionReframedAsAppealsAndStatutoryReferrals ∧
+    a.highCourtOfSouthAfricaDivisionsAndSeatsStatutorilyDetermined ∧
+    a.lowerStatusCourtsCannotRuleOnLegislationOrPresidentialConductValidity ∧
+    a.specifiedInvalidityOrdersRequireConstitutionalCourtConfirmation ∧
+    a.superiorCourtsRetainInherentProcessAndCommonLawPower ∧
+    a.actingDeputyChiefJusticeAndActingJudicialAppointmentsRegulated ∧
+    a.judicialServiceCommissionProvincialMembershipTiedToHighCourtDivision := h
+
 end SouthAfricaConstitution.Judiciary
