@@ -20,7 +20,7 @@ The current system is best described as a source-traceable, partially formalised
 - The English source baseline consists of 33 pinned Markdown files at baseline commit `e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49`. It is a historical edition, not a current consolidated text. The edition's own note lists amendments only through the Seventeenth Amendment.
 - The amendment replay contains 101 effects across eighteen enacted amendment Acts. The Eighteenth Amendment commencement question remains expressly disputed; the replay provisionally uses 26 June 2026 while preserving the 26 March 2026 signature/Justice-index discrepancy.
 - The ontology contains 30 entity concepts and 22 relationships. Its mapping register has 68 artifact mappings, including 18 declaration-linked mappings.
-- The latest Lean workflow for this audited commit, run **51154837157**, completed successfully. The build and configured repository guards passed. The paired deployment workflow's pre-check passed, but the actual deployment job was skipped.
+- Full Lean CI for the current catalogue/queue tranche passed on commit `afa20b1` (run [51172446250](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51172446250)); the configured repository guards and build completed successfully. The paired deployment workflow's configuration/branch pre-check passed (run [51172447919](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51172447919)); the actual deployment job was skipped. A later theorem-dependency script normalisation commit `d666441` was still running at the time of this update, so the successful run is not claimed for that later commit.
 
 ### Sections 13, 15, 17 — finite catalogue integrity
 
