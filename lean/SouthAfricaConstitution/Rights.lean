@@ -432,7 +432,7 @@ theorem hsf_adequate_independence_does_not_require_absolute :
     ministerialOversight := False
   }, ?_, ?_⟩
   · trivial
-  · trivial
+  · simp [Section38RemedialPower.declarationOfRightsAvailable]
 
 /-- Location within SAPS is not, by itself, a bar to adequate independence. -/
 theorem hsf_saps_location_not_per_se_disqualifying :
