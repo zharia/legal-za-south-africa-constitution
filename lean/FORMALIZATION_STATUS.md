@@ -328,3 +328,5 @@ Lean CI run [50519244746](https://github.com/zharia/legal-za-south-africa-consti
 - [x] **Section 23(4):** represent the three organisational rights of every trade union and employers' organisation over a distinct organisation domain, with separate proof projections. Legal definitions, registration and application remain open.
 
 - [x] **Section 23(5)–(6):** add direct proof anchors for the permissive national-legislation routes, the collective-agreement condition and the conditional section 36(1) requirements. Neither subsection is treated as compelling enactment or proving actual compliance.
+
+- [x] **Section 24:** explicitly quantify both environmental rights over everyone; distinguish reasonable legislative measures from other measures; require all three constitutional aims to be addressed; preserve the justifiable economic/social development qualification. Six clause audit/queue records are now clause-specific but remain PARTIAL / HISTORICAL_SOURCE_ONLY pending doctrine, legislation, precedent, current-law and factual review.

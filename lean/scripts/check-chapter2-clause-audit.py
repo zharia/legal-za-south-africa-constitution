@@ -83,7 +83,12 @@ def main() -> None:
         for field in ("operative_rule_assessment", "unresolved_gap"):
             if not row[field].strip():
                 fail(f"line {number}: {field} must not be empty")
-        if "section-level model links" not in row["operative_rule_assessment"].lower():
+        if row["section"] == "24":
+            if "clause-specific" not in row["operative_rule_assessment"].lower():
+                fail(f"line {number}: section 24 must have a clause-specific model assessment")
+            if "section-level model links" in row["operative_rule_assessment"].lower():
+                fail(f"line {number}: section 24 must not be described as section-level only")
+        elif "section-level model links" not in row["operative_rule_assessment"].lower():
             fail(f"line {number}: must disclose section-level (not clause-specific) mapping")
         if "clause-specific" not in row["unresolved_gap"]:
             fail(f"line {number}: must disclose clause-specific semantic gap")

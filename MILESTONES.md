@@ -584,3 +584,11 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - Added direct theorem anchors for the national-legislation route and conditional section 36(1) rule in subsection (5), and for the collective-agreement/legislation route and conditional section 36(1) rule in subsection (6).
 - Updated the two audit/remediation records and the section-level declaration inventory. Preserved the permissive character of both powers.
 - No actual enactment, arrangement validity, adequacy or factual compliance is claimed.
+
+
+## 22 December 2026 — Section 24 environmental-rights formalisation
+
+- Added the unrestricted person-indexed entitlement for both rights in section 24(a) and (b), with separate proof projections.
+- Refined the existing environmental-right model to distinguish reasonable legislative and other measures, cover all three enumerated aims and preserve the justifiable economic/social development qualification.
+- Updated all six clause audit/remediation records, the section-level review log, the Chapter 2 audit validator, the declaration mapping and the ontology mapping. Corrected the review description to refer to paragraphs (a) and (b), not fictitious numbered subsections.
+- No finding is made about actual environmental conditions, adequacy or implementation. The six records remain PARTIAL / HISTORICAL_SOURCE_ONLY; CI and further legal review remain required.

@@ -2217,3 +2217,13 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Preserved the constitutional text's permissive character: neither subsection compels Parliament to enact legislation or recognises a particular arrangement automatically. No enactment, validity, adequacy or factual compliance is inferred.
 - Updated the two audit/remediation records and the full section 23 declaration inventory. All fourteen Chapter 2 records for section 23 remain PARTIAL / HISTORICAL_SOURCE_ONLY; the model and proof anchors are source-bounded only.
 - Remaining work includes primary labour legislation, collective-agreement evidence, labour-court precedent, current-law reconciliation and case-specific section 36 application. Verification is pending.
+
+
+## Section 24 — universal environmental rights and clause-specific measure model (22 December 2026)
+
+- Rechecked the pinned English source at `en/02.md` lines 139–146 and the existing `EnvironmentalMeasure`, `EnvironmentalRight` and express implementation-duty inventory.
+- Added `Section24UniversalEnvironmentalEntitlement (Person)`: both the right to an environment not harmful to health or well-being and the right to have the environment protected for present and future generations are explicitly held by everyone, with separate projection theorems and no citizenship predicate.
+- Refined the existing `EnvironmentalRight` rather than creating a duplicate environmental framework. Reasonable legislative measures and other measures are now distinct; both forms are represented, all three enumerated aims must be addressed across them, and the justifiable economic/social development qualification remains explicit.
+- Added direct proof projections for the two measure forms, coverage of all three constitutional aims and the development qualification. Preserved the separate mandatory section 24(b) entry in the express implementation-duty inventory; did not import an 'within available resources' limitation absent from section 24(b).
+- Reconciled all six section 24 clause-audit and remediation records to clause-specific declarations and operative assessments. Corrected the review-log description: section 24 has paragraphs (a) and (b), not numbered subsections (1) and (2). The six clause records remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Outstanding: authoritative tests for harmfulness and reasonableness; relevant environmental legislation and binding environmental/climate precedent; amendment/commencement and current-law reconciliation; evidential application to actual measures and environmental facts. The model does not establish actual implementation, adequacy or compliance. Final CI is required before this increment is considered verified.

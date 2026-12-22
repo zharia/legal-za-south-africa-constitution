@@ -614,18 +614,71 @@ def section24EnvironmentalMeasures : List EnvironmentalMeasure :=
 theorem section24_has_three_environmental_measures :
     section24EnvironmentalMeasures.length = 3 := by rfl
 
+/-- The section 24(b) protection programme keeps the two constitutional
+forms of measures distinct. Each of the three textual aims must be addressed
+by at least one of those forms; the final development qualification remains
+attached to ecologically sustainable development and resource use. -/
 structure EnvironmentalRight where
   environmentNotHarmfulToHealthOrWellbeing : Prop
-  environmentProtectedForPresentAndFutureGenerations : Prop
-  reasonableLegislativeAndOtherMeasures : List EnvironmentalMeasure
+  environmentProtectedForPresentGenerations : Prop
+  environmentProtectedForFutureGenerations : Prop
+  reasonableLegislativeMeasures : List EnvironmentalMeasure
+  reasonableOtherMeasures : List EnvironmentalMeasure
   economicAndSocialDevelopmentJustifiablyPromoted : Prop
 
 def EnvironmentalRight.guaranteed (r : EnvironmentalRight) : Prop :=
   r.environmentNotHarmfulToHealthOrWellbeing ∧
-  r.environmentProtectedForPresentAndFutureGenerations ∧
+  r.environmentProtectedForPresentGenerations ∧
+  r.environmentProtectedForFutureGenerations ∧
+  r.reasonableLegislativeMeasures ≠ [] ∧
+  r.reasonableOtherMeasures ≠ [] ∧
   (∀ m, m ∈ section24EnvironmentalMeasures →
-    m ∈ r.reasonableLegislativeAndOtherMeasures) ∧
+    m ∈ r.reasonableLegislativeMeasures ∨ m ∈ r.reasonableOtherMeasures) ∧
   r.economicAndSocialDevelopmentJustifiablyPromoted
+
+/-- Section 24's opening words confer both environmental rights on everyone.
+The person domain is unrestricted: no citizenship or other status condition is
+introduced. -/
+structure Section24UniversalEnvironmentalEntitlement (Person : Type) where
+  rightToEnvironmentNotHarmfulToHealthOrWellbeing : Person → Prop
+  rightToEnvironmentProtectedForPresentAndFutureGenerations : Person → Prop
+  universalRights :
+    ∀ person,
+      rightToEnvironmentNotHarmfulToHealthOrWellbeing person ∧
+      rightToEnvironmentProtectedForPresentAndFutureGenerations person
+
+theorem section24_everyone_has_right_to_environment_not_harmful_to_health_or_wellbeing
+    {Person : Type} (right : Section24UniversalEnvironmentalEntitlement Person)
+    (person : Person) :
+    right.rightToEnvironmentNotHarmfulToHealthOrWellbeing person :=
+  (right.universalRights person).1
+
+theorem section24_everyone_has_right_to_environment_protected_for_present_and_future_generations
+    {Person : Type} (right : Section24UniversalEnvironmentalEntitlement Person)
+    (person : Person) :
+    right.rightToEnvironmentProtectedForPresentAndFutureGenerations person :=
+  (right.universalRights person).2
+
+theorem section24_environmental_right_uses_both_measure_forms
+    (right : EnvironmentalRight) (h : right.guaranteed) :
+    right.reasonableLegislativeMeasures ≠ [] ∧
+      right.reasonableOtherMeasures ≠ [] := by
+  rcases h with ⟨_, _, _, hLegislative, hOther, _, _⟩
+  exact ⟨hLegislative, hOther⟩
+
+theorem section24_environmental_right_covers_all_three_measure_aims
+    (right : EnvironmentalRight) (h : right.guaranteed) :
+    ∀ measure, measure ∈ section24EnvironmentalMeasures →
+      measure ∈ right.reasonableLegislativeMeasures ∨
+        measure ∈ right.reasonableOtherMeasures := by
+  rcases h with ⟨_, _, _, _, _, hMeasures, _⟩
+  exact hMeasures
+
+theorem section24_ecologically_sustainable_development_retains_justifiable_development_qualification
+    (right : EnvironmentalRight) (h : right.guaranteed) :
+    right.economicAndSocialDevelopmentJustifiablyPromoted := by
+  rcases h with ⟨_, _, _, _, _, _, hDevelopment⟩
+  exact hDevelopment
 
 /-- Section 25(1)–(3): deprivation, expropriation and compensation are
 separate legal questions. -/
