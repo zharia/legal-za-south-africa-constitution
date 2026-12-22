@@ -21,6 +21,11 @@ def spheres : List Sphere := [ .national, .provincial, .local ]
 
 theorem government_has_three_spheres : spheres.length = 3 := by rfl
 
+theorem government_every_constitutional_sphere_is_listed :
+    ∀ sphere : Sphere, sphere ∈ spheres := by
+  intro sphere
+  cases sphere <;> simp [spheres]
+
 /-- Ontology: `ZA-CONST:Institution` and `ZA-CONST:LegalNorm`. Section 40(1): all three spheres are distinctive, interdependent and
 interrelated. -/
 structure SphereRelationship where
