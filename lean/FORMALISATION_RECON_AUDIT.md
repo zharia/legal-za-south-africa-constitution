@@ -41,6 +41,18 @@ The current system is best described as a source-traceable, partially formalised
 - The mapping deliberately treats the five named freedoms as express inclusions, not an exhaustive definition of every protected conscience/religion interest.
 - Section 15(2) remains a permissive institutional-observance rule with all three cumulative conditions. Section 15(3)(a)(i)–(ii) remains two distinct legislative-recognition permissions, both subject to the consistency rule in section 15(3)(b). No statutory validity or factual observance conclusion is inferred.
 
+### Finite catalogue proof coverage — Sections 13, 15–17 and 19
+
+The finite source catalogues in these sections now have stronger machine-checked integrity controls:
+
+- Section 13: three prohibition constructors; duplicate-free list; every constructor listed; each maps to a universal person-level prohibition.
+- Section 15(1): five freedom constructors; duplicate-free list; every constructor listed; each maps to a universal person-level freedom.
+- Section 16(1): five expression-form constructors; duplicate-free list; every constructor listed; each maps to a universal person-level entitlement. The list remains an inclusion catalogue, not an exhaustive definition of expression.
+- Section 17: four activity constructors; duplicate-free list; every constructor listed; exercise remains conditional on peacefulness and being unarmed.
+- Section 19(1): three political-choice activity constructors; duplicate-free list; every constructor listed; citizen-only holder scope is retained.
+
+The theorem-dependency guard checks these anchors in `Rights/Detailed.lean`, where the declarations actually reside. This followed CI failures that exposed stale module assignments in the guard and an overwritten U006 anchor list. Those controls were corrected; the original three Section 13 individual theorem anchors were restored alongside the new mapping proofs. The clause-audit guard also caught missing section-level disclosure on the parent rows for Sections 16 and 19; that disclosure is now restored. The newest full CI run is still pending, so these corrections are not yet declared green.
+
 ## Findings
 
 ### F-01 — Source corpus and legal authority are distinct layers
