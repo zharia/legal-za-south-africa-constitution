@@ -30,6 +30,14 @@ The ambition is straightforward, but substantial: make the Constitution not only
 
 > **A constitutional rule should be possible to trace from its source, through its interpretation and assumptions, to the conclusions claimed on its authority.**
 
+## Formalisation status — 22 December 2026
+
+The chronological amendment replay is complete at **101 recorded effects across all 18 enacted constitutional amendment Acts**. The three previously open Sixth Amendment clause-model entries (A06-02, A06-03 and A06-04) are now represented as `CURRENT_RULE_REPRESENTED` and enforced by the amendment-register validator. The Eighteenth Amendment's two section 6 substitutions are represented separately in Lean and in the replay.
+
+This is an instrument-level replay milestone, not a claim that every amendment has been exhaustively reconciled against every affected declaration, transitional provision or later authority. The Eighteenth Amendment's March signature / June Gazette-publication commencement discrepancy remains explicitly qualified; the model uses 26 June 2026 provisionally and preserves the Department of Justice index's 26 March entry for legal review.
+
+The formalisation remains partial: the historical English corpus has 1,700 clause/text records (64 MODELLED, 1,556 PARTIAL and 80 UNASSESSED), in addition to 243 section-heading records. The latest master commit's Lean workflow is still running at the time of this update; earlier CI success must not be represented as verification of this documentation commit. No deployment is claimed.
+
 ## Start exploring
 
 | Resource | What you'll find |
