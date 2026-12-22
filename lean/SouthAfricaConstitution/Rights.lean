@@ -1216,7 +1216,7 @@ theorem valid_emergency_extension_at_most_three_months
 theorem valid_emergency_extension_is_national_assembly_resolution
     (e : EmergencyExtension) (h : e.valid) :
     e.adoptedByNationalAssemblyResolution :=
-  h.2.2.2.2.2.2.2.2
+  h.2.2.2.2.2.2.2
 
 /-- Section 37(3): the validity of each emergency measure is judicially reviewable. -/
 inductive ReviewableEmergencyMatter where
