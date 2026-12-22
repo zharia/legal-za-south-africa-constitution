@@ -1526,3 +1526,52 @@ theorem glenister_state_retains_reasonable_institutional_design_choice
     (h : d.stateRetainsChoiceAmongReasonableDesigns) :
     d.stateRetainsChoiceAmongReasonableDesigns :=
   h
+
+
+/-- Section 14's universal privacy entitlement and its four express
+included protections. These are rights held by every person, not categorical
+rules that every search, seizure or interference is necessarily unlawful;
+limitations and lawful justification require separate legal analysis. -/
+structure Section14UniversalPrivacyGuarantees (Person : Type) where
+  rightToPrivacy : Person → Prop
+  rightNotToHavePersonOrHomeSearched : Person → Prop
+  rightNotToHavePropertySearched : Person → Prop
+  rightNotToHavePossessionsSeized : Person → Prop
+  rightToPrivacyOfCommunicationsNotInfringed : Person → Prop
+  everyoneHasRightToPrivacy : ∀ person, rightToPrivacy person
+  everyoneHasRightNotToHavePersonOrHomeSearched :
+    ∀ person, rightNotToHavePersonOrHomeSearched person
+  everyoneHasRightNotToHavePropertySearched :
+    ∀ person, rightNotToHavePropertySearched person
+  everyoneHasRightNotToHavePossessionsSeized :
+    ∀ person, rightNotToHavePossessionsSeized person
+  everyoneHasRightToPrivacyOfCommunicationsNotInfringed :
+    ∀ person, rightToPrivacyOfCommunicationsNotInfringed person
+
+theorem section14_everyone_has_right_to_privacy
+    {Person : Type} (r : Section14UniversalPrivacyGuarantees Person)
+    (person : Person) : r.rightToPrivacy person :=
+  r.everyoneHasRightToPrivacy person
+
+theorem section14_everyone_has_person_and_home_search_privacy
+    {Person : Type} (r : Section14UniversalPrivacyGuarantees Person)
+    (person : Person) : r.rightNotToHavePersonOrHomeSearched person :=
+  r.everyoneHasRightNotToHavePersonOrHomeSearched person
+
+theorem section14_everyone_has_property_search_privacy
+    {Person : Type} (r : Section14UniversalPrivacyGuarantees Person)
+    (person : Person) : r.rightNotToHavePropertySearched person :=
+  r.everyoneHasRightNotToHavePropertySearched person
+
+theorem section14_everyone_has_possessions_seizure_privacy
+    {Person : Type} (r : Section14UniversalPrivacyGuarantees Person)
+    (person : Person) : r.rightNotToHavePossessionsSeized person :=
+  r.everyoneHasRightNotToHavePossessionsSeized person
+
+theorem section14_everyone_has_communications_privacy
+    {Person : Type} (r : Section14UniversalPrivacyGuarantees Person)
+    (person : Person) : r.rightToPrivacyOfCommunicationsNotInfringed person :=
+  r.everyoneHasRightToPrivacyOfCommunicationsNotInfringed person
+
+theorem section14_preserves_four_distinct_included_protections :
+    section14Protections.length = 4 := by rfl
