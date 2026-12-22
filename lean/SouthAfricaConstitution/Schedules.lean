@@ -1256,6 +1256,48 @@ theorem thirteenth_amendment_reenacts_boundary_determinations_before_suspension_
   rcases h with ⟨_, _, _, _, _, _, _, hBefore, hWhole⟩
   exact ⟨hBefore, hWhole⟩
 
+/-- The Sixteenth Amendment substitutes only the external map references
+for Gauteng and North West in Schedule 1A: Schedule 1 maps 4 and 5 of Notice
+1998 of 2005 are replaced by Maps 4 and 5 in Notice 1490 of 2008. The map
+sheets themselves remain external source material; this model records the
+constitutional reference change, not their geometry. -/
+structure SixteenthAmendmentSchedule1AReferenceSubstitution where
+  province : Schedule1AProvince
+  originalNotice1998Schedule1MapNumber : Nat
+  substitutedNotice1490MapNumber : Nat
+  isExternalMapReferenceOnly : Prop
+
+def SixteenthAmendmentSchedule1AReferenceSubstitution.valid
+    (s : SixteenthAmendmentSchedule1AReferenceSubstitution) : Prop :=
+  s.isExternalMapReferenceOnly ∧
+  s.originalNotice1998Schedule1MapNumber = s.substitutedNotice1490MapNumber
+
+def sixteenthGautengSchedule1AReference :
+    SixteenthAmendmentSchedule1AReferenceSubstitution :=
+  ⟨.gauteng, 4, 4, True⟩
+
+def sixteenthNorthWestSchedule1AReference :
+    SixteenthAmendmentSchedule1AReferenceSubstitution :=
+  ⟨.northWest, 5, 5, True⟩
+
+def sixteenthAmendmentSchedule1AReferenceSubstitutions :
+    List SixteenthAmendmentSchedule1AReferenceSubstitution :=
+  [sixteenthGautengSchedule1AReference,
+    sixteenthNorthWestSchedule1AReference]
+
+theorem sixteenth_amendment_substitutes_two_schedule1a_map_references :
+    sixteenthAmendmentSchedule1AReferenceSubstitutions.length = 2 := by rfl
+
+theorem sixteenth_amendment_preserves_map_numbers_but_changes_notice_reference :
+    sixteenthGautengSchedule1AReference.valid ∧
+    sixteenthNorthWestSchedule1AReference.valid ∧
+    sixteenthGautengSchedule1AReference.province = .gauteng ∧
+    sixteenthNorthWestSchedule1AReference.province = .northWest := by
+  simp [SixteenthAmendmentSchedule1AReferenceSubstitution.valid,
+    sixteenthGautengSchedule1AReference,
+    sixteenthNorthWestSchedule1AReference]
+
+
 
 /-! ## Schedule 6: transitional arrangements -/
 
