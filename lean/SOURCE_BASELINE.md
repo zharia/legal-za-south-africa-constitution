@@ -224,3 +224,17 @@ The pinned English Chapter 9 file labels the Broadcasting Authority heading as s
 
 The pinned English Chapter 13 source jumps from section 225 to section 227. Section 226's heading and text are absent from this snapshot. The canonical section index records section 226 as a source gap; no provision text is reconstructed from Finance.lean or another derivative model. The 112 source-ranged Chapter 13 clause audit rows therefore cover only the clauses actually present in the pinned source. This does not establish current-law currency.
 
+
+
+### Primary-source verification of heading anomalies (22 December 2026)
+
+The six heading defects above have now been checked against the Department of Justice's official chapter pages. The constitutional section numbers are confirmed as follows:
+
+- Section 36 — Limitation of rights: https://www.justice.gov.za/legislation/constitution/chp02.html
+- Section 52 — Speaker and Deputy Speaker: https://www.justice.gov.za/legislation/constitution/chp04.html
+- Section 95 — Oath or affirmation: https://www.justice.gov.za/legislation/constitution/chp05.html
+- Section 146 — Conflicts between national and provincial legislation: https://www.justice.gov.za/legislation/constitution/chp06.html
+- Section 192 — Independent Authority to Regulate Broadcasting: https://www.justice.gov.za/legislation/constitution/chp09.html
+- Section 226 — Provincial Revenue Funds: https://www.justice.gov.za/legislation/constitution/chp13.html
+
+The supplied Markdown headings remain unchanged. The coverage index and formalisation use the constitutionally correct section numbers. Any later transcription correction must follow the controlled source-baseline refresh procedure in `scripts/update-source-baseline.sh`, including its explicit `--reviewed` acknowledgement and regenerated source manifest; no source file or pinned Git object has been silently rewritten.
