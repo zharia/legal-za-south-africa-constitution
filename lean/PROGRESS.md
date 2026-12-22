@@ -10,6 +10,12 @@
 - Updated `FORMALISATION_RECON_AUDIT.md` with the Chapter 2 findings. Latest Lean run for commit `d8970fe8014231647c54daeec9042a239c43bde2` (run `51159226233`) was still in progress at this update. The earlier corrected Chapter 1 audit commit `a9cee91f0fb5c985c5e7c92d885ed2470fbdb107` passed Lean CI (run `51158526619`).
 - Next: finish the Chapter 2 pass on section 7's evidence/discharge contract and the detailed models for sections 8, 9, 12 and 13, then proceed through the remaining rights.
 
+## 22 December 2026 — Chapter 2 follow-up findings
+
+- Added two open semantic findings to the audit: section 12's detailed model lists the subsection guarantees but does not yet encode their "includes" relationship to the umbrella rights; and the section 7 duty-discharge record is a conditional evidence implication, not a finding of applicability or discharge. The 108-cell matrix remains unassessed.
+- The Section 13 theorem-name correction exposed a stale reference in the section review log. That reference was updated, and the unnumbered-text validator now requires the corrected theorem names in U006. The Chapter 2 validator's section-level declaration-subset check remains in place.
+- CI for the earlier Chapter 2 commit failed because the section review log still referenced the old Section 13 theorem names; the reference was corrected. Verification for the latest commit is pending.
+
 ## 22 December 2026 — Preamble and Chapter 1 formalisation audit
 
 - Completed the first clause-level pass over all eleven Preamble audit records, all 24 numbered Chapter 1 clauses, and the three Chapter 1 unnumbered operative-text records for sections 2, 4 and 5.
