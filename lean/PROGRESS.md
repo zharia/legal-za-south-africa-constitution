@@ -1,3 +1,13 @@
+## Sixth Amendment chronological replay — bounded tranche (22 December 2026)
+
+- Replayed the Sixth Amendment Act 34 of 2001 as twenty ordered provision-level effects, covering sections 51, 52, 54, 58, 64, 86, 93, 110, 111, 128, 167, 168, 174–176, 178 and 230A, plus Schedule 2, Schedule 3 Part A item 9 and Schedule 6 item 16.
+- Used the official Government Gazette Act (Government Gazette 22853, published 21 November 2001) as the primary source. The Act's 20 numbered clauses are individually represented in the replay matrix; commencement is recorded as 21 November 2001.
+- Mapped current Lean anchors where identifiable, including first sittings, NCOP presiding authority, presidential and provincial election procedures, Deputy Minister appointment limits, judicial composition/appointments/tenure/JSC composition, municipal loans, Schedule 2 oath events, Schedule 3 rulemaking and the historical Schedule 6 judicial-office transition.
+- Explicitly left sections 52(2), 54 and 58(1) as PARTIAL_MODEL_GAP because no dedicated provision-specific declarations were identified in the current Lean modules. These are actionable formalisation gaps, not silently treated as covered by adjacent models.
+- Preserved the distinction between the 2001 historical rule and later Seventeenth Amendment changes to judicial offices, appointment routes, tenure and JSC composition. Schedule 6 item 16(7) is recorded as a completed historical transition, not a current appointment power.
+- Extended the amendment replay validator from 17 to 37 ordered effects and added guards for the Sixth Amendment's model anchors and explicit partial-gap classifications. Full CI verification is pending.
+- No ontology change was required: this tranche adds temporal/legal-instrument replay links to existing provision, institutional, model and proof concepts without introducing a new reusable concept.
+
 ## Preamble — complete source-to-model formalisation (20 December 2026)
 
 - Replaced the prior catalogue-only treatment with a source-bounded model of the entire Preamble: the people of South Africa as the speaking/adopting subject; the four acknowledgements; adoption through freely elected representatives; adoption of the Constitution as the Republic's supreme law; the four purposes linked by "so as to"; and the seven closing invocation lines.
