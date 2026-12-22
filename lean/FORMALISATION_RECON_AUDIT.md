@@ -22,6 +22,13 @@ The current system is best described as a source-traceable, partially formalised
 - The ontology contains 30 entity concepts and 22 relationships. Its mapping register has 68 artifact mappings, including 18 declaration-linked mappings.
 - The latest Lean workflow for this audited commit, run **51154837157**, completed successfully. The build and configured repository guards passed. The paired deployment workflow's pre-check passed, but the actual deployment job was skipped.
 
+### Sections 13, 15, 17 — finite catalogue integrity
+
+- **Section 13:** each of the three source prohibition categories now maps to its own universal person-level predicate; the theorem covers every constructor and the list is duplicate-free.
+- **Section 15(1):** each of the five source freedoms now maps to its own universal person-level predicate; the theorem covers every constructor and the list is duplicate-free.
+- **Section 17:** the four-activity catalogue is now proved duplicate-free and exhaustive relative to the four-constructor activity type. The person-level right remains conditional on peaceful and unarmed exercise, and each selected activity is independent of the other three.
+- CI theorem-dependency guards now enforce the Section 13, 15 and 17 proofs. These proofs establish catalogue-to-model integrity, not the legal boundaries or factual satisfaction of the rights.
+
 ### Sections 13 and 15 — category-to-entitlement reconciliation
 
 - **Section 13:** the three prohibition categories (slavery, servitude and forced labour) were listed and individually universally quantified, but the source catalogue was not connected by a single constructor-to-predicate mapping. Added `Section13UniversalProhibitions.includedProhibition`, a theorem covering every listed category and a duplicate-free catalogue proof. Updated unnumbered record U006 and the review log.
