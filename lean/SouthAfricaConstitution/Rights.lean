@@ -2332,7 +2332,7 @@ theorem section9_claim_without_actor_route_is_not_prohibited :
       isNaturalPerson := false
       isJuristicPerson := false
       isPersonForSection9Four := false
-      section8TwoHorizontalApplicability := True
+      section8TwoHorizontalApplicability := False
     }
     mode := .direct
     ground := .otherGround "unclassified actor"
