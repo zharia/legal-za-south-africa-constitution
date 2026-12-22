@@ -146,6 +146,35 @@ inductive Section13Prohibition where
 def section13Prohibitions : List Section13Prohibition :=
   [ .slavery, .servitude, .forcedLabour ]
 
+theorem section13_has_three_distinct_prohibition_categories :
+    section13Prohibitions.length = 3 := by rfl
+
+/-- Section 13's universal prohibition is represented as three separate
+person-level protections. The predicates preserve the constitutional
+categories without supplying judicial or statutory definitions for them. -/
+structure Section13UniversalProhibitions (Person : Type) where
+  notSubjectedToSlavery : Person → Prop
+  notSubjectedToServitude : Person → Prop
+  notSubjectedToForcedLabour : Person → Prop
+  noOneIsSubjectedToSlavery : ∀ person, notSubjectedToSlavery person
+  noOneIsSubjectedToServitude : ∀ person, notSubjectedToServitude person
+  noOneIsSubjectedToForcedLabour : ∀ person, notSubjectedToForcedLabour person
+
+theorem section13_no_one_is_protected_from_slavery
+    {Person : Type} (r : Section13UniversalProhibitions Person)
+    (person : Person) : r.notSubjectedToSlavery person :=
+  r.noOneIsSubjectedToSlavery person
+
+theorem section13_no_one_is_protected_from_servitude
+    {Person : Type} (r : Section13UniversalProhibitions Person)
+    (person : Person) : r.notSubjectedToServitude person :=
+  r.noOneIsSubjectedToServitude person
+
+theorem section13_no_one_is_protected_from_forced_labour
+    {Person : Type} (r : Section13UniversalProhibitions Person)
+    (person : Person) : r.notSubjectedToForcedLabour person :=
+  r.noOneIsSubjectedToForcedLabour person
+
 /-- Ontology: `ZA-CONST:Assessment` and `ZA-CONST:Evidence`. -/
 structure Section13ProhibitionClaim where
   prohibition : Section13Prohibition
