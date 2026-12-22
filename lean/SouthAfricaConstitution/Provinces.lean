@@ -1412,7 +1412,7 @@ theorem section146_subsection3_requires_unreasonable_action_and_listed_harm
 theorem section146_ncop_deemed_approval_after_thirty_days_without_decision
     (c : NationalProvincialConflictTest)
     (h : c.ncopApprovalCondition)
-    (hNoDecision : ¬ c.ncopDecisionReached)
+    (_hNoDecision : ¬ c.ncopDecisionReached)
     (hNoApproval : ¬ c.ncopApprovalObtained) :
     c.daysAfterFirstSittingFollowingReferral ≥ 30 := by
   rcases h with hApproved | hDeemed
