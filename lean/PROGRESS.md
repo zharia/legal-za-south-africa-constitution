@@ -2117,3 +2117,13 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - The next validator pass exposed a pre-existing trace mismatch in all five Section 14 audit rows: the audit had clause-specific declaration fragments while the section review log held the canonical full declaration inventory. The validator requires exact section-level declaration parity.
 - Reconciled all five Section 14 audit rows to the existing review-log inventory and synchronised the five corresponding queue rows. No Section 14 Lean semantics or legal status changed.
 - Rechecked all 239 Chapter 2 audit records against the 33 section review entries: zero declaration-inventory mismatches, zero missing section-level disclosures, zero missing lower-case `clause-specific` gap disclosures, and zero queue/audit parity failures across the 1,555 queue records.
+
+
+## Section 17 — assembly, demonstration, picket and petition (22 December 2026)
+
+- Inspected the pinned source at `en/02.md` lines 88–90 and the existing detailed declarations before changing the model. The four activities were already separately enumerated, and the existing `AssemblyRight` retained peacefulness and unarmed status as cumulative conditions.
+- Added `Section17UniversalAssemblyEntitlement (Person)`, indexing the entitlement by both person and one selected `AssemblyActivity`. Added universal and individual-selection projection theorems. This closes the missing person-level holder link without turning the four listed activities into a cumulative participation requirement.
+- Preserved the source's exact conjunction: the selected activity must be peaceful and unarmed. The model does not infer that any particular gathering is lawful or unlawful.
+- Added the missing Section 17 Chapter 2 audit and remediation-queue records for source lines 88–90, aligned the declaration inventory with the existing review-log entry, and recorded the outstanding doctrinal and legal-currency work. The section remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Outstanding: authoritative tests for peacefulness and unarmed status; boundaries between assembly and the listed forms; public-order legislation and practice; section 36; binding precedent; remedies; amendment/current-law concordance; and fact-specific application.
+- Final CI must validate the Lean build, audit/review/queue parity and documentation on the final commit; no acceptance claim is made before that run completes.
