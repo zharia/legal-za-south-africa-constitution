@@ -1,3 +1,12 @@
+## 22 December 2026 — Sections 19 and 20 refinement
+
+- Section 19(1): added `Section19PoliticalChoiceRight`, parent mapping for all three `PoliticalChoiceActivity` constructors, a mapping to the universal person-indexed entitlements and a theorem proving every listed activity for every citizen.
+- Removed the unused `CitizenPoliticalChoice` record. Its `activity` field was not used by its `guaranteed` predicate and the record duplicated the stronger `Section19PoliticalChoiceEntitlement` model.
+- Section 19(2)–(3): added `Section19UniversalElectoralEntitlement Person LegislativeBody`. It quantifies elections over every constitutional legislative body, constrains every adult citizen to be a citizen, and distinguishes voting/secret ballot from standing for and holding public office. Added projection theorems and a bridge to the compact `ElectoralRight` record; the compact guarantee now requires the adult-citizen-to-citizen implication.
+- Section 20: added a per-person projection from `Section20UniversalCitizenshipProtection` to the compact `CitizenshipNonDeprivation` record, with a proof of the citizen-only non-deprivation guarantee. Updated U009.
+- Updated Chapter 2 audit rows, section review log and ontology MAP-051. Electoral legislation, election administration, body classification and factual/legal application remain open.
+- CI verification of the latest Chapter 2 code and register changes is pending.
+
 ## 22 December 2026 — Sections 14 and 16 inclusion structures
 
 - Extended the umbrella/component audit beyond section 12. Sections 14 and 16 both use express "includes" language; their component catalogues and universal right models had not been structurally linked.
