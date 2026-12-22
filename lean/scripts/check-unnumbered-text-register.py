@@ -29,8 +29,18 @@ def main() -> None:
     if ids != expected_ids:
         raise SystemExit("Unnumbered source record IDs must be contiguous U001–U121")
 
+    allowed_record_kinds = {
+        "UNNUMBERED_OPERATIVE_TEXT",
+        "AMENDMENT_OR_COMMENCEMENT_PROVENANCE_NOTE",
+        "CONSTITUTIONAL_REFERENCE_TABLE",
+        "SUPERSEDED_PROVISION_PLACEHOLDER",
+    }
     counts: dict[str, int] = {}
     for row in rows:
+        if row["record_kind"] not in allowed_record_kinds:
+            raise SystemExit(
+                f"{row['record_id']} has invalid record_kind {row['record_kind']!r}"
+            )
         status = row["review_status"]
         counts[status] = counts.get(status, 0) + 1
         if not row["source_file"] or not row["line_start"] or not row["line_end"]:
@@ -52,7 +62,7 @@ def main() -> None:
         "section13_prohibition_catalogue_is_duplicate_free",
     }
     if not section13_anchors.issubset(set(section13["model_reference"].replace(" ", "").split(";"))):
-        raise SystemExit("U006 must map all three correctly named Section 13 prohibition theorems")
+        raise SystemExit("U006 must map the universal Section 13 prohibition model and duplicate-free catalogue theorem")
 
     counts.setdefault("SUBSTANTIVE_REVIEW_REQUIRED", 0)
 
@@ -79,7 +89,6 @@ def main() -> None:
     require("SouthAfricaConstitution/Rights/Detailed.lean", [
         "section30_language_claim_does_not_require_cultural_participation",
         "section30_cultural_claim_does_not_require_language_use",
-        "section13_every_included_prohibition_is_universal",
         "section13_every_included_prohibition_is_universal",
         "section13_prohibition_catalogue_is_duplicate_free",
     ])
