@@ -1,3 +1,11 @@
+## 22 December 2026 — Sections 21–23 refinement
+
+- Section 21: linked the universal person-indexed movement/exit and citizen-only entry/residence/passport model to the compact `MovementAndResidenceRight` record through `atPerson` and a theorem proving the compact guarantee.
+- Section 22: linked the universal citizen-indexed free-choice entitlement to the compact `TradeOccupationProfessionRight` record with a per-person projection theorem. The permissive power to regulate practice remains separate.
+- Section 23(5): added `Section23CollectiveBargainingEntitlement` with distinct trade-union, employers' organisation and employer domains, and separate theorems establishing the express collective-bargaining right for each class. The permissive national-legislation power and section 36 limitation condition remain separate.
+- Updated Chapter 2 clause audit and section review log. No labour statutes, collective agreements or factual compliance are inferred.
+- Next: continue the source-to-model review with sections 24–28, then sections 29–35 and the remaining unnumbered text.
+
 ## 22 December 2026 — Sections 19 and 20 refinement
 
 - Section 19(1): added `Section19PoliticalChoiceRight`, parent mapping for all three `PoliticalChoiceActivity` constructors, a mapping to the universal person-indexed entitlements and a theorem proving every listed activity for every citizen.
