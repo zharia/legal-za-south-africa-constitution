@@ -1918,6 +1918,169 @@ theorem national_coalition_substantive_equality_has_three_distinct_propositions
     p.uniformTreatmentNotRequired ∧
     p.differenceNotGroundForExclusionMarginalisationStigmaOrPunishment := h
 
+/-! ## Later section 9 authorities: scope, impact, statutory route and limits -/
+
+/-- *Mahlangu* clarifies that the rationality limb is relevant when an
+equality challenge invokes both section 9(1) and section 9(3). A claim
+confined to section 9(3)'s unfair-discrimination prohibition does not
+require the preliminary section 9(1) rationality inquiry. -/
+inductive HarksenClaimBasis where
+  | section9OneAndThree
+  | section9ThreeOnly
+  deriving DecidableEq, Repr
+
+def HarksenClaimBasis.requiresRationalityInquiry
+    (basis : HarksenClaimBasis) : Bool :=
+  match basis with
+  | .section9OneAndThree => true
+  | .section9ThreeOnly => false
+
+theorem section9_one_and_three_claim_includes_rationality_inquiry :
+    HarksenClaimBasis.section9OneAndThree.requiresRationalityInquiry = true := rfl
+
+theorem section9_three_only_claim_omits_preliminary_rationality_inquiry :
+    HarksenClaimBasis.section9ThreeOnly.requiresRationalityInquiry = false := rfl
+
+/-- A context-sensitive impact record for multi-ground and structural
+disadvantage analysis. It requires the assessor to preserve each pleaded
+ground and examine their interaction; it does not presume that every
+multi-ground claim succeeds or prescribe a numerical weighting. -/
+structure MahlanguIntersectionalImpactAssessment where
+  grounds : List DiscriminationGround
+  atLeastOneGround : grounds ≠ []
+  interactionBetweenGroundsAssessed : Prop
+  structuralOrHistoricalDisadvantageConsidered : Prop
+  impactOnAffectedPersonAndGroupConsidered : Prop
+
+def MahlanguIntersectionalImpactAssessment.isContextuallyAssessed
+    (a : MahlanguIntersectionalImpactAssessment) : Prop :=
+  a.interactionBetweenGroundsAssessed ∧
+  a.structuralOrHistoricalDisadvantageConsidered ∧
+  a.impactOnAffectedPersonAndGroupConsidered
+
+theorem mahlangu_contextual_assessment_preserves_multiple_grounds
+    (a : MahlanguIntersectionalImpactAssessment) :
+    a.grounds ≠ [] :=
+  a.atLeastOneGround
+
+theorem mahlangu_contextual_assessment_requires_interaction_and_impact
+    (a : MahlanguIntersectionalImpactAssessment)
+    (h : a.isContextuallyAssessed) :
+    a.interactionBetweenGroundsAssessed ∧
+    a.structuralOrHistoricalDisadvantageConsidered ∧
+    a.impactOnAffectedPersonAndGroupConsidered := h
+
+/-- *Daniels* confirms that equality is enforceable vertically and
+horizontally. Section 9(4)'s duty on private persons is negative in nature.
+The natural/juristic distinction is retained because section 8(2) makes
+horizontal application depend on the right's and duty's nature. -/
+inductive HorizontalEqualityDutyBearer where
+  | naturalPerson
+  | juristicPerson
+  deriving DecidableEq, Repr
+
+structure DanielsHorizontalEqualityPrinciple where
+  equalityRightAppliesVertically : Prop
+  equalityRightAppliesHorizontally : Prop
+  privatePersonDutyIsNegative : Prop
+  juristicPersonApplicationIsSection8TwoConditioned : Prop
+
+def DanielsHorizontalEqualityPrinciple.capturesHolding
+    (p : DanielsHorizontalEqualityPrinciple) : Prop :=
+  p.equalityRightAppliesVertically ∧
+  p.equalityRightAppliesHorizontally ∧
+  p.privatePersonDutyIsNegative ∧
+  p.juristicPersonApplicationIsSection8TwoConditioned
+
+theorem daniels_horizontal_equality_requires_both_axes_and_negative_private_duty
+    (p : DanielsHorizontalEqualityPrinciple)
+    (h : p.capturesHolding) :
+    p.equalityRightAppliesVertically ∧
+    p.equalityRightAppliesHorizontally ∧
+    p.privatePersonDutyIsNegative ∧
+    p.juristicPersonApplicationIsSection8TwoConditioned := h
+
+/-- *Pillay* identifies the Equality Act as the legislation contemplated
+by section 9(4). A claim brought under that Act is determined within its
+statutory framework unless the Act itself is challenged. This record keeps
+the statutory cause of action distinct from a direct constitutional claim. -/
+structure PillayEqualityActRoute where
+  claimBroughtUnderEqualityAct : Prop
+  EqualityActItselfDirectlyChallenged : Prop
+  determinedWithinStatutoryFramework : Prop
+  ActGivesEffectToSection9Four : Prop
+
+def PillayEqualityActRoute.respectsStatutoryFramework
+    (r : PillayEqualityActRoute) : Prop :=
+  r.claimBroughtUnderEqualityAct ∧
+  (¬ r.EqualityActItselfDirectlyChallenged →
+    r.determinedWithinStatutoryFramework) ∧
+  r.ActGivesEffectToSection9Four
+
+theorem pillay_unchallenged_equality_act_claim_respects_statutory_framework
+    (r : PillayEqualityActRoute)
+    (hClaim : r.claimBroughtUnderEqualityAct)
+    (hNotChallenged : ¬ r.EqualityActItselfDirectlyChallenged)
+    (hWithinAct : r.determinedWithinStatutoryFramework)
+    (hAct : r.ActGivesEffectToSection9Four) :
+    r.respectsStatutoryFramework :=
+  ⟨hClaim, fun _ => hWithinAct, hAct⟩
+
+/-- Section 14 of the Equality Act supplies a statutory fairness framework
+that includes context, dignity, impact, disadvantage, systemic character,
+purpose, efficacy, less restrictive means and reasonable accommodation.
+This is deliberately not collapsed into the constitutional Harksen test. -/
+structure EqualityActSection14Assessment where
+  contextConsidered : Prop
+  dignityImpactConsidered : Prop
+  complainantImpactAndDisadvantageConsidered : Prop
+  systemicCharacterConsidered : Prop
+  purposeAndEfficacyConsidered : Prop
+  lessRestrictiveMeansConsidered : Prop
+  reasonableAccommodationConsidered : Prop
+
+def EqualityActSection14Assessment.hasRecordedStatutoryFactors
+    (a : EqualityActSection14Assessment) : Prop :=
+  a.contextConsidered ∧
+  a.dignityImpactConsidered ∧
+  a.complainantImpactAndDisadvantageConsidered ∧
+  a.systemicCharacterConsidered ∧
+  a.purposeAndEfficacyConsidered ∧
+  a.lessRestrictiveMeansConsidered ∧
+  a.reasonableAccommodationConsidered
+
+theorem equality_act_section14_assessment_keeps_statutory_factors_distinct
+    (a : EqualityActSection14Assessment)
+    (h : a.hasRecordedStatutoryFactors) :
+    a.contextConsidered ∧
+    a.dignityImpactConsidered ∧
+    a.complainantImpactAndDisadvantageConsidered ∧
+    a.systemicCharacterConsidered ∧
+    a.purposeAndEfficacyConsidered ∧
+    a.lessRestrictiveMeansConsidered ∧
+    a.reasonableAccommodationConsidered := h
+
+/-- *King NO v De Jager* records a caution, not a definitive holding, that
+unfair discrimination expressly prohibited by section 9(4) may not be
+capable of justification under section 36. The proposition remains an
+open interpretive issue; no theorem here treats it as settled law. -/
+structure KingSection36Observation where
+  limitationMustBeInLawOfGeneralApplication : Prop
+  section9FourProhibitionConflictWithSection36Identified : Prop
+  courtExpressedDoubtRatherThanFinalHolding : Prop
+
+def KingSection36Observation.recordsCaution
+    (o : KingSection36Observation) : Prop :=
+  o.limitationMustBeInLawOfGeneralApplication ∧
+  o.section9FourProhibitionConflictWithSection36Identified ∧
+  o.courtExpressedDoubtRatherThanFinalHolding
+
+theorem king_section36_caution_preserves_nonfinal_status
+    (o : KingSection36Observation)
+    (h : o.recordsCaution) :
+    o.courtExpressedDoubtRatherThanFinalHolding :=
+  h.2.2
+
 /-- Direct and indirect unfair discrimination are both within sections 9(3)
 and 9(4); the actor determines which subsection supplies the prohibition. -/
 inductive DiscriminationActor where
