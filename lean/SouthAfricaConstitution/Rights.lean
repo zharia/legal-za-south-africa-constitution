@@ -2319,6 +2319,29 @@ theorem section9_no_prohibition_without_prohibition_source
   intro hProhibited
   exact h hProhibited.1
 
+/-- A concrete negative-consistency witness: even when discrimination and
+unfairness inputs are true, a claim whose actor has neither constitutional
+prohibition capacity is not classified as prohibited. -/
+theorem section9_claim_without_actor_route_is_not_prohibited :
+    ∃ d : DiscriminationClaim,
+      d.discriminationOccurred ∧ d.unfair ∧
+        ¬ d.hasProhibitionSource ∧ ¬ d.prohibited := by
+  refine ⟨{
+    actor := {
+      isStateActor := false
+      isNaturalPerson := false
+      isJuristicPerson := false
+      isPersonForSection9Four := false
+      section8TwoHorizontalApplicability := True
+    }
+    mode := .direct
+    ground := .otherGround "unclassified actor"
+    discriminationOccurred := True
+    unfair := True
+  }, ?_⟩
+  simp [DiscriminationClaim.hasProhibitionSource,
+    DiscriminationClaim.prohibitionSources, DiscriminationClaim.prohibited]
+
 theorem section9_no_prohibition_without_discrimination
     (d : DiscriminationClaim) (h : ¬ d.discriminationOccurred) :
     ¬ d.prohibited := by
