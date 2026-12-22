@@ -143,8 +143,8 @@ def check_chronological_replay_matrix() -> None:
         row = by_id[f"A09-{number:02d}"]
         if row["gazette_date"] != "2002-06-20" or row["effective_date"] != "2002-06-20":
             raise SystemExit(f"{row['instrument_id']} must record 20 June 2002 publication/commencement")
-        if "Fourteenth Amendment" not in row["subsequent_history"]:
-            raise SystemExit(f"{row['instrument_id']} must preserve Fourteenth Amendment supersession")
+        if "Fourteenth Amendment" not in row["subsequent_history"] or "17 April 2009" not in row["subsequent_history"]:
+            raise SystemExit(f"{row['instrument_id']} must preserve Fourteenth Amendment supersession and its 17 April 2009 commencement")
     if "within 30 days" not in by_id["A09-01"]["operative_effect"]:
         raise SystemExit("A09-01 must preserve the 30-day NCOP reallocation deadline")
     if "day before" not in by_id["A09-02"]["operative_effect"]:
