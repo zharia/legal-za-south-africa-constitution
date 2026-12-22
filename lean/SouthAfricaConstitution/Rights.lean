@@ -1840,6 +1840,22 @@ theorem section10_respect_and_protection_are_separate_entitlements
     (∀ person, g.rightToProtection person) :=
   ⟨g.everyoneHasRightToRespect, g.everyoneHasRightToProtection⟩
 
+/-- The compact dignity record is a per-person view of the universal model,
+not an independent source of dignity propositions. -/
+def Section10DignityGuarantee.atPerson
+    (g : Section10DignityGuarantee Person) (person : Person) :
+    DignityGuarantee :=
+  { inherentDignityRecognised := g.inherentDignity person
+    dignityRespected := g.rightToRespect person
+    dignityProtected := g.rightToProtection person }
+
+theorem section10_universal_model_instantiates_compact_person_record
+    (g : Section10DignityGuarantee Person) (person : Person) :
+    (g.atPerson person).satisfied := by
+  exact ⟨g.everyoneHasInherentDignity person,
+    g.everyoneHasRightToRespect person,
+    g.everyoneHasRightToProtection person⟩
+
 /-- Section 11: everyone has the right to life. -/
 structure LifeGuarantee where
   everyoneHasRightToLife : Prop
@@ -1858,6 +1874,19 @@ structure Section11UniversalLifeRight (Person : Type) where
 theorem section11_every_person_has_right_to_life
     {Person : Type} (life : Section11UniversalLifeRight Person)
     (person : Person) : life.rightToLife person :=
+  life.everyoneHasRightToLife person
+
+/-- The compact life record is a per-person view of the universal
+entitlement, not an independent guarantee of survival. -/
+def Section11UniversalLifeRight.atPerson
+    {Person : Type} (life : Section11UniversalLifeRight Person)
+    (person : Person) : LifeGuarantee :=
+  { everyoneHasRightToLife := life.rightToLife person }
+
+theorem section11_universal_model_instantiates_compact_person_record
+    {Person : Type} (life : Section11UniversalLifeRight Person)
+    (person : Person) :
+    (life.atPerson person).satisfied :=
   life.everyoneHasRightToLife person
 
 /-- Section 14's four express inclusions within the right to privacy. -/
