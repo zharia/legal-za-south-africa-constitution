@@ -71,8 +71,8 @@ def main() -> None:
         (row["source_file"], row["line_start"], row["line_end"]): row
         for row in unnumbered_rows
     }
-    if len(unnumbered_by_span) != 121:
-        fail("unnumbered source register must contain 121 unique source spans")
+    if len(unnumbered_by_span) != 124:
+        fail("unnumbered source register must contain 124 unique source spans")
     expected = {int(row["section"]): row for row in index_rows}
     sections = [row for row in rows if row["record_type"] == "section"]
     clauses = [row for row in rows if row["record_type"] == "clause"]
