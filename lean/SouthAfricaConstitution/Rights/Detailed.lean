@@ -580,6 +580,21 @@ theorem section22_every_citizen_may_choose_trade_occupation_or_profession_freely
     right.mayChooseTradeOccupationOrProfessionFreely person :=
   right.universalChoice person hCitizen
 
+/-- The compact section 22 choice record is derived per person from the
+universal citizen-indexed entitlement. -/
+def Section22UniversalTradeOccupationProfessionRight.atPerson
+    {Person : Type} (right : Section22UniversalTradeOccupationProfessionRight Person)
+    (person : Person) : TradeOccupationProfessionRight :=
+  { claimantIsCitizen := right.citizen person
+    citizenMayChooseFreely := right.mayChooseTradeOccupationOrProfessionFreely person }
+
+theorem section22_universal_model_instantiates_compact_person_record
+    {Person : Type} (right : Section22UniversalTradeOccupationProfessionRight Person)
+    (person : Person) :
+    (right.atPerson person).guaranteed := by
+  intro hCitizen
+  exact right.universalChoice person hCitizen
+
 /-- Section 22 permits regulation of professional practice by law; it does
 not make regulation mandatory or allow regulation without legal authority. -/
 structure TradeOccupationProfessionRegulation where
@@ -715,6 +730,44 @@ theorem section23_every_labour_organisation_may_form_and_join_federation
     (hOrganisation : right.isTradeUnion organisation ∨ right.isEmployersOrganisation organisation) :
     right.mayFormAndJoinFederation organisation :=
   (right.universalOrganisationRights organisation hOrganisation).2.2
+
+/-- Section 23(5): every trade union, employers' organisation and
+employer has a right to engage in collective bargaining. The three holder
+classes remain distinct rather than being collapsed into one undifferentiated
+actor domain. -/
+structure Section23CollectiveBargainingEntitlement
+    (TradeUnion EmployerOrganisation Employer : Type) where
+  tradeUnionMayEngageInCollectiveBargaining : TradeUnion → Prop
+  everyTradeUnionMayEngage :
+    ∀ union, tradeUnionMayEngageInCollectiveBargaining union
+  employersOrganisationMayEngageInCollectiveBargaining :
+    EmployerOrganisation → Prop
+  everyEmployersOrganisationMayEngage :
+    ∀ organisation, employersOrganisationMayEngageInCollectiveBargaining organisation
+  employerMayEngageInCollectiveBargaining : Employer → Prop
+  everyEmployerMayEngage :
+    ∀ employer, employerMayEngageInCollectiveBargaining employer
+
+theorem section23_every_trade_union_has_collective_bargaining_right
+    {TradeUnion EmployerOrganisation Employer : Type}
+    (r : Section23CollectiveBargainingEntitlement TradeUnion EmployerOrganisation Employer)
+    (union : TradeUnion) :
+    r.tradeUnionMayEngageInCollectiveBargaining union :=
+  r.everyTradeUnionMayEngage union
+
+theorem section23_every_employers_organisation_has_collective_bargaining_right
+    {TradeUnion EmployerOrganisation Employer : Type}
+    (r : Section23CollectiveBargainingEntitlement TradeUnion EmployerOrganisation Employer)
+    (organisation : EmployerOrganisation) :
+    r.employersOrganisationMayEngageInCollectiveBargaining organisation :=
+  r.everyEmployersOrganisationMayEngage organisation
+
+theorem section23_every_employer_has_collective_bargaining_right
+    {TradeUnion EmployerOrganisation Employer : Type}
+    (r : Section23CollectiveBargainingEntitlement TradeUnion EmployerOrganisation Employer)
+    (employer : Employer) :
+    r.employerMayEngageInCollectiveBargaining employer :=
+  r.everyEmployerMayEngage employer
 
 /-- Sections 23(5)–(6): statutory regulation/security arrangements may limit
 Chapter 2 rights only in compliance with section 36(1). -/
@@ -1088,6 +1141,28 @@ theorem section21_every_citizen_has_right_to_a_passport
     (person : Person) (hCitizen : right.citizen person) :
     right.hasRightToPassport person :=
   (right.citizenEntryResidencePassport person hCitizen).2.2.2
+
+/-- The compact section 21 record is a per-person projection from the
+universal model; the citizen-only entitlements remain conditional on the
+person's citizenship predicate. -/
+def Section21UniversalMovementAndResidenceEntitlement.atPerson
+    {Person : Type} (right : Section21UniversalMovementAndResidenceEntitlement Person)
+    (person : Person) : MovementAndResidenceRight :=
+  { claimantIsCitizen := right.citizen person
+    everyoneHasFreedomOfMovement := right.hasFreedomOfMovement person
+    everyoneMayLeaveRepublic := right.mayLeaveRepublic person
+    citizenMayEnterRepublic := right.mayEnterRepublic person
+    citizenMayRemainInRepublic := right.mayRemainInRepublic person
+    citizenMayResideAnywhereInRepublic := right.mayResideAnywhereInRepublic person
+    citizenHasRightToPassport := right.hasRightToPassport person }
+
+theorem section21_universal_model_instantiates_compact_person_record
+    {Person : Type} (right : Section21UniversalMovementAndResidenceEntitlement Person)
+    (person : Person) :
+    (right.atPerson person).guaranteed := by
+  refine ⟨right.universalMovement person, right.universalExit person, ?_⟩
+  intro hCitizen
+  exact right.citizenEntryResidencePassport person hCitizen
 theorem housingProtectionWithoutEvictionDoesNotDemandCourtOrder
     (r : HousingRight)
     (hAccess : r.accessToAdequateHousing)
