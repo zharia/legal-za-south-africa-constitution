@@ -91,6 +91,8 @@ CHAIN_ANCHORS = {
         "section38_no_appropriate_relief_without_constitutional_need",
         "section8_two_private_duty_confined_to_applicable_extent",
         "section7_applicable_duty_evidence_supports_its_own_criterion",
+        "section13_every_included_prohibition_is_universal",
+        "section13_prohibition_catalogue_is_duplicate_free",
         "section14_every_included_protection_is_universally_held",
         "section15_every_included_freedom_is_universally_held",
         "section15_freedom_catalogue_is_duplicate_free",
