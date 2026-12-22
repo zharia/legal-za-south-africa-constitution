@@ -2190,3 +2190,12 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Added three direct projection theorems. The model does not treat the rights as cumulative conditions, define worker status, or invent a test for lawful industrial action.
 - Updated all four subsection (2) audit/remediation records and the full section 23 declaration inventory. All fourteen section 23 source records remain PARTIAL / HISTORICAL_SOURCE_ONLY.
 - Remaining work includes worker-status doctrine, union registration, strike regulation, labour legislation, collective-agreement facts, labour-court precedent, section 36, current-law reconciliation and factual application. Verification is pending.
+
+
+## Section 23(3) — employer and employers' organisation rights (22 December 2026)
+
+- Rechecked `en/02.md` lines 129–131 and the existing section 23 right catalogue.
+- Added `Section23EmployerRightsEntitlement (Person)` with an employer predicate and two separate entitlements: forming/joining an employers' organisation and participating in its activities and programmes.
+- Added two direct projection theorems. The model does not infer employer status, registration eligibility or a substantive test for participation.
+- Updated all three subsection (3) audit/remediation records and the full section 23 declaration inventory. All fourteen section 23 source records remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Remaining work includes employer-status doctrine, registration rules, labour legislation, collective-agreement facts, labour-court precedent, section 36, current-law reconciliation and factual application. Verification is pending.

@@ -322,3 +322,5 @@ Lean CI run [50519244746](https://github.com/zharia/legal-za-south-africa-consti
 - [x] **Section 23(1):** explicitly quantify the right to fair labour practices over every person and prove it for an arbitrary person, without inventing a substantive fairness test. All fourteen section 23 records remain PARTIAL / HISTORICAL_SOURCE_ONLY.
 
 - [x] **Section 23(2):** quantify the rights to form/join a trade union, participate in union activities/programmes and strike over every worker, with separate proof projections. Worker status and lawful industrial-action tests remain open.
+
+- [x] **Section 23(3):** quantify the two organisational rights over every employer and prove each separately. Employer status, registration and substantive participation questions remain open.

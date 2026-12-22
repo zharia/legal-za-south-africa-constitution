@@ -563,3 +563,10 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - Added a person-indexed worker entitlement for the three distinct rights in subsection (2), with direct proof projections.
 - Updated all four subsection (2) audit/remediation rows and the section-level declaration inventory; preserved employer and organisation rights as separate later clauses.
 - No worker-status test, statutory compliance or lawful-strike determination is claimed.
+
+
+## 22 December 2026 — Section 23(3) employer rights
+
+- Added a person-indexed employer entitlement for forming/joining an employers' organisation and participating in its activities/programmes, with separate proof projections.
+- Updated all three subsection (3) audit/remediation rows and the section-level declaration inventory. Preserved the distinction between workers, employers and organisations.
+- No employer-status determination, statutory compliance or fact-specific application is claimed.

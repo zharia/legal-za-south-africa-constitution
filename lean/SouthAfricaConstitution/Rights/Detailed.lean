@@ -477,6 +477,29 @@ theorem section23_every_worker_may_strike
     right.mayStrike person :=
   (right.universalWorkerRights person hWorker).2.2
 
+/-- Section 23(3): every employer has separate rights to form/join an
+employers' organisation and participate in its activities and programmes. -/
+structure Section23EmployerRightsEntitlement (Person : Type) where
+  employer : Person → Prop
+  mayFormAndJoinEmployersOrganisation : Person → Prop
+  mayParticipateInEmployersOrganisationActivitiesAndProgrammes : Person → Prop
+  universalEmployerRights :
+    ∀ person, employer person →
+      mayFormAndJoinEmployersOrganisation person ∧
+      mayParticipateInEmployersOrganisationActivitiesAndProgrammes person
+
+theorem section23_every_employer_may_form_and_join_employers_organisation
+    {Person : Type} (right : Section23EmployerRightsEntitlement Person)
+    (person : Person) (hEmployer : right.employer person) :
+    right.mayFormAndJoinEmployersOrganisation person :=
+  (right.universalEmployerRights person hEmployer).1
+
+theorem section23_every_employer_may_participate_in_employers_organisation_activities
+    {Person : Type} (right : Section23EmployerRightsEntitlement Person)
+    (person : Person) (hEmployer : right.employer person) :
+    right.mayParticipateInEmployersOrganisationActivitiesAndProgrammes person :=
+  (right.universalEmployerRights person hEmployer).2
+
 /-- Sections 23(5)–(6): statutory regulation/security arrangements may limit
 Chapter 2 rights only in compliance with section 36(1). -/
 structure LabourRightsLimitation where
