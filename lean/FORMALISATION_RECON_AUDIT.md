@@ -65,7 +65,7 @@ The canonical `CLAUSE_REMEDIATION_QUEUE.tsv` had drifted from the chapter audits
 
 The source manifest pins the historical English Markdown corpus, not the signed constitutional instrument, all eighteen Amendment Acts, commencement proclamations, errata, or judgments. Those primary materials are cited in separate registers, but the manifest does not yet provide a cryptographic provenance record for the full legal source chain.
 
-The corpus itself contains known numbering/heading defects and missing material (including the recorded section 95, 146 and 226 source defects). It also predates the Eighteenth Amendment. These are not reasons to discard the corpus; they are reasons to keep its historical identity explicit and ensure that every current-law proposition is reconstructed from the relevant primary instruments.
+The corpus itself contains known numbering/heading defects and separately identified source gaps. Section 226 is not missing: its eight operative clause spans are present under an unnumbered title and are mapped in the Chapter 13 audit. The section 95, 146 and 226 defects concern heading punctuation/numbering, not absent operative text. The corpus also predates the Eighteenth Amendment. These are reasons to keep its historical identity explicit and ensure that every current-law proposition is reconstructed from the relevant primary instruments.
 
 **Required treatment:** maintain the historical corpus unchanged; add a separate source-artifact manifest for amendment Acts, proclamations, errata and relied-upon judgments, with issuer, instrument/citation, date, official URL, retrieval metadata and content hash. Do not describe the historical English snapshot as the current Constitution.
 
