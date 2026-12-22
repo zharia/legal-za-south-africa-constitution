@@ -1788,7 +1788,22 @@ structure HatredAdvocacy where
 
 def HatredAdvocacy.withinSection16Exclusion
     (h : HatredAdvocacy) : Prop :=
+  h.ground ∈ [HatredGround.race, HatredGround.ethnicity,
+    HatredGround.gender, HatredGround.religion] ∧
   h.constitutesIncitementToCauseHarm
+
+theorem section16_hate_exclusion_requires_listed_ground_and_harm_incitation
+    (h : HatredAdvocacy) (excluded : h.withinSection16Exclusion) :
+    h.ground ∈ [HatredGround.race, HatredGround.ethnicity,
+      HatredGround.gender, HatredGround.religion] ∧
+    h.constitutesIncitementToCauseHarm :=
+  excluded
+
+theorem section16_each_hatred_ground_is_one_of_the_four_listed
+    (ground : HatredGround) :
+    ground ∈ [HatredGround.race, HatredGround.ethnicity,
+      HatredGround.gender, HatredGround.religion] := by
+  cases ground <;> simp
 
 
 /-! ## Sections 7(3) and 8(1): scope and institutional binding -/
