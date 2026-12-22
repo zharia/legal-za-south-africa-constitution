@@ -83,24 +83,24 @@ The next milestone is to resolve these interpretive questions and strengthen the
 **Authority:** *Mahlangu and Another v Minister of Labour and Others* [2020] ZACC 24, paras 72–93 and 152–157.  
 **Primary record:** [SAFLII judgment](https://www3.saflii.org/za/cases/ZACC/2020/24.html).
 
-The judgment makes an important route distinction. Where the equality claim invokes both section 9(1) and section 9(3), the full Harksen sequence includes the preliminary rationality inquiry. Where the claim is confined to section 9(3), which is directed to unfair discrimination, that preliminary section 9(1) rationality stage is inapposite. The former model's undifferentiated presentation of the rationality limb risked suggesting that it was compulsory in every unfair-discrimination claim.
+The judgment contains separate opinions and the attribution is decisive. Victor AJ's majority judgment is paragraphs 1–131; Jafta J's dissent is paragraphs 132–182; Mhlantla J separately concurs. The intersectionality analysis at paragraphs 73–93 is in Victor AJ's majority. The route distinction at paragraph 157—full Harksen sequence for a combined section 9(1)/(3) claim, but no preliminary rationality stage for a section 9(3)-only claim—is in Jafta J's dissent. It must not be attributed to the Court as a unanimous or majority holding. It is retained as a dissenting interpretive proposition pending an audit of later majority treatment.
 
-The code now introduces `HarksenClaimBasis` with two explicit routes and proofs:
+The code now introduces `MahlanguJaftaDissentClaimBasis`, explicitly labelled as Jafta J's dissent, with two routes and proofs:
 - `section9_one_and_three_claim_includes_rationality_inquiry`;
 - `section9_three_only_claim_omits_preliminary_rationality_inquiry`.
 
 *Mahlangu* also contains an explicit intersectionality analysis of the compounded and qualitatively distinct effects of race, sex and gender discrimination affecting domestic workers (paras 73–93). The new `MahlanguIntersectionalImpactAssessment` requires multiple pleaded grounds to be preserved, their interaction to be assessed, structural or historical disadvantage to be considered, and impact on the affected person and group to be considered. This is an assessment discipline, not a presumption that every multi-ground claim succeeds.
 
-**Opinion qualification:** the register records the rationality-route proposition at para 157 separately from the intersectionality analysis at paras 73–93. The precise attribution and precedential status of each passage must be retained when the judgment's multiple opinions are fully audited. No broader unanimous-ratio claim is made.
+**Opinion qualification:** the rationality-route proposition at para 157 is dissenting reasoning; the intersectionality analysis at paras 73–93 is in Victor AJ's majority judgment. The register and validator now enforce this distinction. The dissent's route formulation is not treated as a majority rule merely because it appears in the same reported judgment.
 
 ### 7.2 Daniels — vertical and horizontal equality
 
 **Authority:** *Daniels v Scribante and Another* [2017] ZACC 13, paras 158–159.  
 **Primary record:** [SAFLII judgment](https://www3.saflii.org/za/cases/ZACC/2017/13.html).
 
-The Court states that section 9 is enforceable vertically and horizontally. It describes the duty imposed by section 9(4) on private persons as negative: the corresponding duty is not to unfairly discriminate. Horizontal application to natural and juristic persons remains governed by section 8(2), which asks whether and to what extent the right applies in light of the nature of the right and the duty.
+Daniels contains materially different majority and dissenting approaches. Madlanga J's majority at paragraphs 38–41 explains that section 8(2) requires a contextual inquiry. The nature of the right, its history and purpose, the potential for invasion by private persons, the risk of negating its essential content, and the nature of the duty all matter. A positive duty's character is relevant but not dispositive; the majority does not rule out positive obligations on private actors in principle. Jafta J's dissent at paragraphs 156–162 accepts horizontal application but rejects positive duties on private persons. Paragraphs 158–159, often cited for the proposition that equality applies horizontally and section 9(4) imposes only a negative duty, are part of that dissent—not the majority.
 
-The new `DanielsHorizontalEqualityPrinciple` records vertical application, horizontal application, the negative character of the private-person duty, and the section 8(2) condition for juristic-person application. This does not make all rights horizontally applicable in the same way, nor does it collapse the State's section 9(3) obligation into the private-person duty under section 9(4).
+The code now separates `DanielsMadlangaMajorityHorizontalApplication` from `DanielsJaftaDissentHorizontalEqualityPrinciple`. The former records the majority's contextual section 8(2) factors and the non-dispositive character of a positive duty; the latter preserves the dissent's narrower negative-duty-only position. The express negative prohibition in section 9(4) is grounded in the constitutional text itself, not attributed to the dissent as if it were the majority's ratio.
 
 ### 7.3 Pillay — the statutory cause of action is not interchangeable with a direct constitutional claim
 
@@ -126,13 +126,13 @@ The new `KingSection36Observation` records the caution and, crucially, records t
 
 ### 7.5 Actor scope and the meaning of "person"
 
-The earlier concern about mutually exclusive actor routes is narrowed, but not eliminated:
-- Section 9(3) expressly addresses the State.
-- *Daniels* identifies section 9(4)'s negative duty on private persons and grounds horizontal application in section 8(2).
-- *King* describes section 9(4) as prohibiting every person, including a testator.
-- Section 8(2) expressly refers to natural and juristic persons and makes horizontal applicability dependent on the right and duty.
+The earlier actor model was too exclusive: it made State status and section 9(4) person status mutually exclusive by construction. The model has now been corrected. Actor capacity is represented through independent fields, so that:
+- Section 9(3) expressly addresses State conduct.
+- Section 9(4) uses the wider phrase “No person”; *King* confirms that it reaches a testator.
+- The actor record can carry State capacity and section 9(4) person status independently; the two prohibition sources may overlap where the legal classification supports both.
+- Natural-person and juristic-person status are separately recorded, while section 8(2) applicability remains its own contextual input.
 
-The existing state/non-State actor routing is retained as a distinction between the State prohibition and private-person horizontal duty, not as a claim that a public entity can never also be a juristic person or that every juristic person is bound identically. A future refinement should model the actor's constitutional capacity and the section 8(2) applicability question, rather than infer the answer solely from the word "juristic". No unsupported blanket overlap rule is introduced in this tranche.
+The old mutually exclusive `state` / `nonStatePerson` enum and single-valued `prohibitionSource` have been replaced by `DiscriminationActor` capacity fields and `DiscriminationClaim.prohibitionSources`. A State route and a section 9(4) person route can now both be present; the model does not assert that every State entity necessarily satisfies the latter classification. Section 8(2) applicability is not inferred solely from natural/juristic status. The legal classification and applicability findings remain explicit inputs for the relevant case.
 
 ### 7.6 PEPUDA currency limitation
 
@@ -145,3 +145,38 @@ The South African Government's Act page identifies PEPUDA as Act 4 of 2000, reco
 The four new authority records are linked to bounded Lean models. All five Section 9 clause audit rows and remediation rows now carry the new authority anchors. All five remain PARTIAL / HISTORICAL_SOURCE_ONLY.
 
 The next acceptance gate is a fresh full Lean build and every repository guard. Legal work still outstanding includes full opinion-level treatment of *Mahlangu*, the precise section 8(2) application to different juristic and public entities, PEPUDA's post-April-2024 statutory currency and complete operation, section 36's boundaries, later treatment of *King*, and evidence-dependent application. Independent South African legal review remains necessary before any clause is marked complete.
+
+
+## 8. Critical opinion-attribution and actor-capacity correction (23 December 2026)
+
+A review of the complete reported judgments identified two attribution defects in the previous tranche. They have been corrected in the formal model, register, validator, clause audit and remediation queue.
+
+### 8.1 *Mahlangu*: paragraph 157 is Jafta J's dissent
+
+The judgment identifies Victor AJ's majority judgment as paragraphs 1–131, Jafta J's dissent as paragraphs 132–182, and Mhlantla J's concurrence as paragraphs 183–196. The route-specific rationality formulation at paragraph 157 is therefore **Jafta J's dissent**, not the majority's holding. By contrast, the intersectionality analysis at paragraphs 73–93 appears in Victor AJ's majority judgment.
+
+The Lean type is renamed `MahlanguJaftaDissentClaimBasis`; the declarations explicitly identify the dissent. The case-law register now records separate pinpoints and limitations. The validator requires the dissent attribution. The route-specific proposition remains available for analysis, but it is not treated as binding majority ratio.
+
+### 8.2 *Daniels*: paragraphs 158–159 are Jafta J's dissent
+
+The same opinion-level audit corrects the previous treatment of *Daniels*. Madlanga J's majority reasoning at paragraphs 38–41 treats section 8(2) horizontal application as contextual. It weighs the nature, history and purpose of the right, the potential for private invasion, the risk of negating the right's essential content, and the nature of the duty. A positive duty is relevant but not dispositive; the majority does not categorically exclude positive obligations on private actors.
+
+Paragraphs 158–159, which state that equality is horizontally enforceable and that section 9(4)'s private-person duty is negative, are in Jafta J's dissent (paragraphs 156–162). The prior model incorrectly presented those paragraphs as the Court's undifferentiated holding.
+
+The code now separates `DanielsMadlangaMajorityHorizontalApplication` from `DanielsJaftaDissentHorizontalEqualityPrinciple`. The majority model captures the contextual section 8(2) factors. The dissent model preserves the narrower negative-duty-only view without elevating it to the controlling majority position. Section 9(4)'s express negative prohibition is independently grounded in its own text.
+
+### 8.3 Actor capacity: section 9(3) and section 9(4) are not exclusive actor labels
+
+The prior `DiscriminationActor` enum forced every actor into either `state` or `nonStatePerson`, and `prohibitionSource` returned exactly one subsection. That was too rigid for the text: section 9(3) addresses the State, while section 9(4) says “No person”. The model now records State capacity, natural-person status, juristic-person status, section 9(4) person classification and section 8(2) applicability as separate inputs.
+
+`DiscriminationClaim.prohibitionSources` can represent both constitutional routes for one actor where the legal classification supports both. This is a modelling correction, not a holding that every organ of state or public entity necessarily falls within section 9(4)'s “person” category. That interpretive question remains open to authority-based resolution.
+
+### 8.4 PEPUDA source currency
+
+The South African Government's official Act page currently identifies PEPUDA as Act 4 of 2000, lists the amendments including the Judicial Matters Amendment Act 15 of 2023, and links to a consolidated text updated to 3 April 2024. The official page is useful provenance, but the consolidated text is not current through the review date of 23 December 2026. No later amendment was identified in the official listing checked for this tranche, but the page's update date does not prove the absence of a later Gazette, commencement notice or amendment. The model therefore remains expressly non-current-law-complete.
+
+Sources: [Official Act page](https://www.gov.za/documents/promotion-equality-and-prevention-unfair-discrimination-act); [Mahlangu judgment](https://www3.saflii.org/za/cases/ZACC/2020/24.html); [Daniels judgment](https://www3.saflii.org/za/cases/ZACC/2017/13.html).
+
+### 8.5 Acceptance position
+
+The register now separates majority and dissenting propositions for both *Mahlangu* and *Daniels*. The validator checks those attributions. The five Section 9 audit records and queue entries now point to the corrected declarations. All five remain PARTIAL / HISTORICAL_SOURCE_ONLY. The next acceptance gate is a fresh complete Lean build and all configured repository guards; no pass is claimed before the workflow completes.
