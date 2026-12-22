@@ -801,6 +801,12 @@ theorem tenth_amendment_reorganisation_threshold_distinguishes_merger
     (p : TenthAmendmentPartyReorganisation) (h : p.valid) :
     p.thresholdSatisfied := h.2.2.2.2.2.1
 
+theorem tenth_amendment_merger_is_not_subject_to_ten_percent_threshold
+    (p : TenthAmendmentPartyReorganisation)
+    (hMerger : p.kind = .merger) :
+    p.thresholdSatisfied := by
+  simp [TenthAmendmentPartyReorganisation.thresholdSatisfied, hMerger]
+
 /-- Schedule 6A item 4: the ordinary windows were 1–15 September in the
 second and fourth 365-day years after the relevant legislature's election. -/
 structure TenthAmendmentOrdinaryWindowAndSafeguards where
