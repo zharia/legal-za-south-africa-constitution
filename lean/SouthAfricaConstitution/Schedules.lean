@@ -2769,8 +2769,12 @@ structure Schedule6AnnexureA where
   supplementationOnlyAtEndOfList : Prop
   vacanciesFilledByNextQualifiedAvailableCandidateOnOriginalList : Prop
   vacancyNominationSubmittedToSpeakerInWriting : Prop
+  vacancyFilledByPartyRepresentedByVacatingMember : Prop
+  vacancyMayUseListSubmittedUnderTenthAmendmentSchedule6AItem5 : Prop
   partyMembershipCessationCausesLossOfMembershipSubjectToEnablingAct : Prop
   partyDissolutionOrCessationSeatsReallocatedToRemainingParties : Prop
+  dissolvedPartySeatsTreatedAsForfeitedAndReallocatedUnderItem7Or14 : Prop
+  partyMayChangeNameDespiteSections47And106 : Prop
   permanentNCOPDelegateAppointmentCausesLegislatureMembershipLoss : Prop
   existingPartyMayChangeName : Prop
   items24And26Deleted : Prop
@@ -2793,8 +2797,12 @@ def Schedule6AnnexureA.valid (a : Schedule6AnnexureA) : Prop :=
   a.supplementationOnlyAtEndOfList ∧
   a.vacanciesFilledByNextQualifiedAvailableCandidateOnOriginalList ∧
   a.vacancyNominationSubmittedToSpeakerInWriting ∧
+  a.vacancyFilledByPartyRepresentedByVacatingMember ∧
+  a.vacancyMayUseListSubmittedUnderTenthAmendmentSchedule6AItem5 ∧
   a.partyMembershipCessationCausesLossOfMembershipSubjectToEnablingAct ∧
   a.partyDissolutionOrCessationSeatsReallocatedToRemainingParties ∧
+  a.dissolvedPartySeatsTreatedAsForfeitedAndReallocatedUnderItem7Or14 ∧
+  a.partyMayChangeNameDespiteSections47And106 ∧
   a.permanentNCOPDelegateAppointmentCausesLegislatureMembershipLoss ∧
   a.existingPartyMayChangeName ∧
   a.items24And26Deleted ∧ a.commissionAndNewConstitutionDefinitionsUpdated ∧
