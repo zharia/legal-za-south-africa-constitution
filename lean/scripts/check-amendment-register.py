@@ -5,6 +5,7 @@ This is not an online freshness check. It prevents contradictory repository
 metadata; authoritative external status still requires periodic human review.
 """
 
+import csv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,8 +49,51 @@ def check_instrument_audit_coverage() -> None:
     print("Validated provision-level source-audit coverage for all 18 enacted constitutional amendment instruments.")
 
 
+def check_chronological_replay_matrix() -> None:
+    path = ROOT / "AMENDMENT_REPLAY.tsv"
+    with path.open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream, delimiter="\\t"))
+    expected_ids = (
+        [f"A01-{n:02d}" for n in range(1, 4)]
+        + [f"A02-{n:02d}" for n in range(1, 7)]
+        + [f"A03-{n:02d}" for n in range(1, 4)]
+        + [f"A04-{n:02d}" for n in range(1, 3)]
+        + [f"A05-{n:02d}" for n in range(1, 3)]
+    )
+    actual_ids = [row.get("instrument_id", "") for row in rows]
+    if actual_ids != expected_ids:
+        raise SystemExit(
+            "AMENDMENT_REPLAY.tsv must contain the ordered 17-effect replay "
+            f"for Amendments 1–5; found {actual_ids}"
+        )
+    required = (
+        "act", "gazette_date", "effective_date", "target", "change_kind",
+        "operative_effect", "subsequent_history", "lean_anchor",
+        "replay_disposition", "remaining_work", "primary_source",
+    )
+    for row in rows:
+        missing = [field for field in required if not row.get(field, "").strip()]
+        if missing:
+            raise SystemExit(
+                f"AMENDMENT_REPLAY.tsv {row['instrument_id']} lacks fields: {missing}"
+            )
+        if not row["primary_source"].startswith("https://"):
+            raise SystemExit(
+                f"AMENDMENT_REPLAY.tsv {row['instrument_id']} lacks an HTTPS primary source"
+            )
+        if row["replay_disposition"] == "PARTIAL_MODEL_GAP" and not row["remaining_work"].strip():
+            raise SystemExit(
+                f"AMENDMENT_REPLAY.tsv {row['instrument_id']} has an unqualified model gap"
+            )
+    print(
+        "Validated chronological amendment replay for 17 effects across the "
+        "First to Fifth Amendment Acts; later amendments and legal review remain open."
+    )
+
+
 def main() -> None:
     check_instrument_audit_coverage()
+    check_chronological_replay_matrix()
     require("SOURCE_BASELINE.md", [
         "26 March 2026",
         "South African Sign Language",
@@ -101,6 +145,18 @@ def main() -> None:
     require("SouthAfricaConstitution/Finance.lean", [
         "FinancialAndFiscalCommissionComposition.valid",
         "section221_oneA_requires_both_list_compilation_participation_routes",
+    ])
+    require("SouthAfricaConstitution/PublicAdministration.lean", [
+        "f.additionalPowersMayBeAssignedByAct",
+        "section196_additional_statutory_powers_require_act_route",
+    ])
+    require("SouthAfricaConstitution/Judiciary.lean", [
+        "section178_one_k_allows_each_officeholder_to_designate_alternate",
+    ])
+    require("SouthAfricaConstitution/Chapter9.lean", [
+        "southAfricanHumanRightsCommission",
+        "SouthAfricanHumanRightsCommissionFunctions",
+        "mayReportMatterToSouthAfricanHumanRightsCommissionForInvestigation",
     ])
     reject("SouthAfricaConstitution/LocalGovernment.lean", [
         "CrossBoundaryMunicipality",
