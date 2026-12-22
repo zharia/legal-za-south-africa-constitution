@@ -2474,15 +2474,19 @@ theorem section56_b_reporting_requirement (r : Section56ReportingRequirement)
 
 structure Section56Compulsion where
   mayCompel : Prop
+  anyPersonOrInstitution : Prop
   authorisedByNationalLegislationOrAssemblyRules : Prop
   relatesToSummonsOrReportingRequirementUnderAOrB : Prop
 
 def Section56Compulsion.valid (c : Section56Compulsion) : Prop :=
-  c.mayCompel → c.authorisedByNationalLegislationOrAssemblyRules ∧
+  c.mayCompel →
+    c.anyPersonOrInstitution ∧
+    c.authorisedByNationalLegislationOrAssemblyRules ∧
     c.relatesToSummonsOrReportingRequirementUnderAOrB
 
 theorem section56_c_bounded_compulsion (c : Section56Compulsion) (h : c.valid)
-    (hc : c.mayCompel) : c.authorisedByNationalLegislationOrAssemblyRules ∧
+    (hc : c.mayCompel) : c.anyPersonOrInstitution ∧
+    c.authorisedByNationalLegislationOrAssemblyRules ∧
     c.relatesToSummonsOrReportingRequirementUnderAOrB := h hc
 
 structure Section56PetitionsAndSubmissions where
