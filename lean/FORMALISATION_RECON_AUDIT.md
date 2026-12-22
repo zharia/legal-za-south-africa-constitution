@@ -100,6 +100,29 @@ At the audited commit, `BUILD_AND_TRUST.md` said its manual reproduction command
 
 **Correction:** update both documents in this tranche. The Eighteenth Amendment commencement qualification must remain explicit.
 
+## First clause-level findings — Preamble and Chapter 1
+
+The first detailed pass has now examined all eleven Preamble audit records, the 24 numbered Chapter 1 clause records, and the three Chapter 1 unnumbered operative-text records for sections 2, 4 and 5.
+
+| Finding | Original defect or limitation | Correction / disposition |
+|---|---|---|
+| F-09 — Preamble speaker mapping | P001 pointed to `PreamblePeopleDeclaration.complete`, a conjunction that also bundled all four acknowledgements, although the source span is only the speaking-subject declaration. | P001 now maps to the speaker field and its explicit projection theorem. |
+| F-10 — Duplicate Preamble acknowledgement representation | The four acknowledgements existed both as proposition fields and as an ordered enum list, with no equality connecting the two representations. | The record now stores the single canonical ordered acknowledgement list; its completeness predicate requires equality with the source-order list. The Preamble validator checks exact constructor order for acknowledgements, purposes and closing invocations. |
+| F-11 — Duplicate section 1 value catalogues | Two independent fourteen-element inductive/list catalogues represented the same founding values and could drift. | The duplicate type was removed. The flat list is derived from the four-group canonical catalogue. |
+| F-12 — Missing section 1 relationship | `RepublicFoundingStatus.valid` represented "one, sovereign, democratic" but did not link the Republic's founding status to the enumerated values. | The record now carries the founding-value list and validity requires equality with the canonical grouped catalogue. A theorem exposes that relationship. |
+| F-13 — Over-broad citizenship traceability | Several section 3 clause rows mapped to the entire `CitizenshipFramework.complete` conjunction instead of their individual operative fields. | Rows now map common citizenship, equal entitlement, equal duties, and the acquisition/loss/restoration legislative duty to their specific fields and proof anchor. The Chapter 1 validator enforces those mappings. |
+| F-14 — Section 6(2) target scope and legacy outcome model | The active duty record did not expressly encode that measures address indigenous languages. An unused legacy record made actual elevation and increased use necessary outcomes for discharge, stronger than the text's requirement to take measures directed to those ends. | The legacy record was removed. The active duty model now explicitly includes indigenous-language scope, practical and positive measures, and both stated ends without imposing guaranteed outcomes. |
+| F-15 — Section 6(3)(a) duplicate-language defect | A list containing the same official language twice could satisfy the length-two test. | Compliance now requires both at least two entries and `List.Nodup`; positive and negative theorems expose the condition. |
+| F-16 — Section 6(4) omitted qualifications and scope | The refined model did not explicitly preserve the subsection (2) non-derogation clause or identify parity/equitable treatment as applying to all official languages. | The clause-specific model now carries both qualifications, with a theorem exposing them. The older broad abstraction was removed. |
+| F-17 — Official current-text page is stale | The Justice Chapter 1 HTML page retrieved on 22 December 2026 still displays the pre-Eighteenth-Amendment eleven-language list and separate sign-language limb. | Recorded in `CURRENT_LAW_SOURCE_AUDIT.md` as an official-source discrepancy. The page is not treated as the operative post-commencement text. |
+| F-18 — Preamble status boundary | The Preamble's `MODELLED` classification represents textual catalogues and adoption structure; it does not establish doctrinal consequences or historical facts. | No promotion or claim of substantive legal effect. The audit retains `HISTORICAL_SOURCE_ONLY` and records the limits explicitly. |
+
+### Chapter 1 disposition
+
+The source-to-model mappings and validators have been strengthened, but all 24 Chapter 1 numbered clauses remain `PARTIAL` and `HISTORICAL_SOURCE_ONLY`. The Preamble's eleven records remain textual `MODELLED` entries and `HISTORICAL_SOURCE_ONLY`. Sections 2, 4 and 5 remain in the unnumbered operative-text register with their bounded source-to-model treatment. No current-law or doctrinal-completeness promotion is justified.
+
+The latest official Chapter 1 HTML display is not a reliable current section 6 baseline: it continues to show the old eleven-language list and former separate sign-language limb, while the Eighteenth Amendment Act and the later proclamation/erratum form a separate primary-source chain. See `CURRENT_LAW_SOURCE_AUDIT.md` and the Eighteenth Amendment commencement qualification.
+
 ## Ordered audit execution
 
 The audit will proceed in constitutional order, not by whichever module has the largest theorem count:
