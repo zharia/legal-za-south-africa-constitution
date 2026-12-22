@@ -1782,8 +1782,7 @@ def AccusedTrialLanguage.compliant
 theorem section35_trial_language_requires_interpretation_when_needed
     (l : AccusedTrialLanguage)
     (h : l.compliant)
-    (hNotUnderstoodLanguage : ¬ l.trialConductedInLanguageAccusedUnderstands)
-    (hNotPracticable : ¬ l.trialInUnderstoodLanguageIsPracticable) :
+    (hNotUnderstoodLanguage : ¬ l.trialConductedInLanguageAccusedUnderstands) :
     l.proceedingsInterpretedInLanguageAccusedUnderstands := by
   rcases h with hDirect | ⟨_, hInterpretation⟩
   · exact False.elim (hNotUnderstoodLanguage hDirect)
