@@ -48,9 +48,9 @@ def main() -> None:
 
     section13 = next(row for row in rows if row["record_id"] == "U006")
     section13_anchors = {
-        "section13_no_one_is_subject_to_slavery",
-        "section13_no_one_is_subject_to_servitude",
-        "section13_no_one_is_subject_to_forced_labour",
+        "section13_every_included_prohibition_is_universal",
+        "section13_every_included_prohibition_is_universal",
+        "section13_prohibition_catalogue_is_duplicate_free",
     }
     if not section13_anchors.issubset(set(section13["model_reference"].replace(" ", "").split(";"))):
         raise SystemExit("U006 must map all three correctly named Section 13 prohibition theorems")
@@ -80,9 +80,9 @@ def main() -> None:
     require("SouthAfricaConstitution/Rights/Detailed.lean", [
         "section30_language_claim_does_not_require_cultural_participation",
         "section30_cultural_claim_does_not_require_language_use",
-        "section13_no_one_is_subject_to_slavery",
-        "section13_no_one_is_subject_to_servitude",
-        "section13_no_one_is_subject_to_forced_labour",
+        "section13_every_included_prohibition_is_universal",
+        "section13_every_included_prohibition_is_universal",
+        "section13_prohibition_catalogue_is_duplicate_free",
     ])
     detailed_rights = (ROOT / "SouthAfricaConstitution/Rights/Detailed.lean").read_text(encoding="utf-8")
     if "section13_no_one_is_protected_from_" in detailed_rights:
