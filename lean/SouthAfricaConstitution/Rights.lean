@@ -893,6 +893,8 @@ case. -/
 structure Section38RemedialPower where
   appropriateReliefMayBeGranted : Prop
   declarationOfRightsMayBeGranted : Prop
+  declarationOfRightsIsIncludedInAppropriateRelief :
+    declarationOfRightsMayBeGranted → appropriateReliefMayBeGranted
 
 /-- Section 38 makes appropriate relief available; a declaration of
 rights is one permissive example, not a mandatory component of every remedy. -/
@@ -904,12 +906,21 @@ def Section38RemedialPower.declarationOfRightsAvailable
     (r : Section38RemedialPower) : Prop :=
   r.declarationOfRightsMayBeGranted
 
+theorem section38_declaration_of_rights_is_a_form_of_appropriate_relief
+    (r : Section38RemedialPower)
+    (hDeclaration : r.declarationOfRightsAvailable) :
+    r.withinSection38 :=
+  r.declarationOfRightsIsIncludedInAppropriateRelief hDeclaration
+
 theorem section38_declaration_of_rights_is_permissive :
     ∃ r : Section38RemedialPower,
       r.withinSection38 ∧ ¬ r.declarationOfRightsAvailable := by
   refine ⟨{
     appropriateReliefMayBeGranted := True
     declarationOfRightsMayBeGranted := False
+    declarationOfRightsIsIncludedInAppropriateRelief := by
+      intro hDeclaration
+      exact False.elim hDeclaration
   }, ?_, ?_⟩
   · trivial
   · simp [Section38RemedialPower.declarationOfRightsAvailable]
