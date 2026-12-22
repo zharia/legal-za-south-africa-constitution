@@ -69,12 +69,13 @@ def check_chronological_replay_matrix() -> None:
         + [f"A13-{n:02d}" for n in range(1, 3)]
         + [f"A14-{n:02d}" for n in range(1, 8)]
         + [f"A15-{n:02d}" for n in range(1, 6)]
+        + [f"A16-{n:02d}" for n in range(1, 3)]
     )
     actual_ids = [row.get("instrument_id", "") for row in rows]
     if actual_ids != expected_ids:
         raise SystemExit(
-            "AMENDMENT_REPLAY.tsv must contain the ordered 86-effect replay "
-            "for Amendments 1–15; found " + str(actual_ids)
+            "AMENDMENT_REPLAY.tsv must contain the ordered 88-effect replay "
+            "for Amendments 1–16; found " + str(actual_ids)
         )
     required = (
         "act", "gazette_date", "effective_date", "target", "change_kind",
@@ -385,9 +386,27 @@ def check_chronological_replay_matrix() -> None:
         "FifteenthAmendmentSchedule6BRepeal.valid",
         "fifteenth_amendment_schedule6b_repeal_preserves_distinct_lineage",
     ])
+
+    # Sixteenth Amendment: only the Gauteng and North West Schedule 1A
+    # external map references change; the map numbers remain 4 and 5.
+    for number in (1, 2):
+        row = by_id[f"A16-{number:02d}"]
+        if row["gazette_date"] != "2009-03-26" or row["effective_date"] != "2009-04-03":
+            raise SystemExit(f"{row['instrument_id']} must record Gazette 26 March and commencement 3 April 2009")
+        if "const16th_2009gg.pdf" not in row["primary_source"] or "3209120rg9065.pdf" not in row["primary_source"]:
+            raise SystemExit(f"{row['instrument_id']} must cite the official Act and Proclamation R20")
+    if "Gauteng" not in by_id["A16-01"]["operative_effect"] or "Map No. 4" not in by_id["A16-01"]["operative_effect"] or "Notice 1490 of 2008" not in by_id["A16-01"]["operative_effect"]:
+        raise SystemExit("A16-01 must preserve the exact Gauteng Schedule 1A reference substitution")
+    if "North West" not in by_id["A16-02"]["operative_effect"] or "Map No. 5" not in by_id["A16-02"]["operative_effect"] or "Notice 1490 of 2008" not in by_id["A16-02"]["operative_effect"]:
+        raise SystemExit("A16-02 must preserve the exact North West Schedule 1A reference substitution")
+    require("SouthAfricaConstitution/Schedules.lean", [
+        "SixteenthAmendmentSchedule1AReferenceSubstitution.valid",
+        "sixteenth_amendment_substitutes_two_schedule1a_map_references",
+        "sixteenth_amendment_preserves_map_numbers_but_changes_notice_reference",
+    ])
     print(
-        "Validated chronological amendment replay for 86 effects across the "
-        "First to Fifteenth Amendment Acts; later amendments and legal review remain open."
+        "Validated chronological amendment replay for 88 effects across the "
+        "First to Sixteenth Amendment Acts; later amendments and legal review remain open."
     )
 
 
