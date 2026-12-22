@@ -1640,6 +1640,41 @@ def AccessToInformationClaim.withinSection32
   (c.holder = InformationHolder.state ∨
    c.requiredForExerciseOrProtectionOfRight)
 
+/-- Section 32(1): the access entitlement is indexed by person and
+information. State-held information has no additional rights-purpose
+condition; third-party information does. -/
+structure Section32UniversalAccessToInformationEntitlement
+    (Person Information : Type) where
+  heldByState : Information → Prop
+  heldByAnotherPerson : Information → Prop
+  requiredForExerciseOrProtectionOfRight : Person → Information → Prop
+  mayAccessInformation : Person → Information → Prop
+  everyoneMayAccessStateInformation :
+    ∀ person information, heldByState information →
+      mayAccessInformation person information
+  everyoneMayAccessRequiredThirdPartyInformation :
+    ∀ person information, heldByAnotherPerson information →
+      requiredForExerciseOrProtectionOfRight person information →
+      mayAccessInformation person information
+
+theorem section32_everyone_may_access_state_held_information
+    {Person Information : Type}
+    (right : Section32UniversalAccessToInformationEntitlement Person Information)
+    (person : Person) (information : Information)
+    (hHeld : right.heldByState information) :
+    right.mayAccessInformation person information :=
+  right.everyoneMayAccessStateInformation person information hHeld
+
+theorem section32_everyone_may_access_qualifying_third_party_information
+    {Person Information : Type}
+    (right : Section32UniversalAccessToInformationEntitlement Person Information)
+    (person : Person) (information : Information)
+    (hHeld : right.heldByAnotherPerson information)
+    (hPurpose : right.requiredForExerciseOrProtectionOfRight person information) :
+    right.mayAccessInformation person information :=
+  right.everyoneMayAccessRequiredThirdPartyInformation
+    person information hHeld hPurpose
+
 /-- Section 32(2): Parliament must enact national legislation to give effect
 to the access right. Any burden-alleviation measures included in that
 legislation are permissive, but must be reasonable. -/
@@ -1717,6 +1752,48 @@ def AdministrativeActionRight.compliant
     a.actionLawful ∧ a.actionReasonable ∧ a.actionProcedurallyFair ∧
     (a.adverseEffectOnRights → a.writtenReasonsProvided)
 
+/-- Section 33(1)–(2): universal holder/action model. The right to lawful,
+reasonable and procedurally fair administrative action applies when action
+affects the person; written reasons are separately triggered by adverse
+effect on that person's rights. -/
+structure Section33UniversalAdministrativeActionEntitlement
+    (Person Action : Type) where
+  actionAffectsPerson : Person → Action → Prop
+  actionLawful : Action → Prop
+  actionReasonable : Action → Prop
+  actionProcedurallyFair : Action → Prop
+  adverselyAffectsRights : Person → Action → Prop
+  writtenReasonsProvided : Person → Action → Prop
+  standardsForEveryAffectedPerson :
+    ∀ person action, actionAffectsPerson person action →
+      actionLawful action ∧ actionReasonable action ∧
+      actionProcedurallyFair action ∧
+      (adverselyAffectsRights person action →
+        writtenReasonsProvided person action)
+
+def Section33UniversalAdministrativeActionEntitlement.atPersonAndAction
+    {Person Action : Type}
+    (right : Section33UniversalAdministrativeActionEntitlement Person Action)
+    (person : Person) (action : Action) : AdministrativeActionRight :=
+  { administrativeActionOccurs := right.actionAffectsPerson person action
+    actionLawful := right.actionLawful action
+    actionReasonable := right.actionReasonable action
+    actionProcedurallyFair := right.actionProcedurallyFair action
+    adverseEffectOnRights := right.adverselyAffectsRights person action
+    writtenReasonsProvided := right.writtenReasonsProvided person action }
+
+theorem section33_universal_model_instantiates_action_record
+    {Person Action : Type}
+    (right : Section33UniversalAdministrativeActionEntitlement Person Action)
+    (person : Person) (action : Action) :
+    (right.atPersonAndAction person action).compliant := by
+  change right.actionAffectsPerson person action →
+    right.actionLawful action ∧ right.actionReasonable action ∧
+    right.actionProcedurallyFair action ∧
+    (right.adverselyAffectsRights person action →
+      right.writtenReasonsProvided person action)
+  exact right.standardsForEveryAffectedPerson person action
+
 /-- Section 33(3): the national legislative framework is a distinct State
 implementation duty, not a condition of an individual administrative-action
 claim. The review route preserves the court alternative and, where
@@ -1783,6 +1860,28 @@ structure AccessToCourtsRight where
 def AccessToCourtsRight.guaranteed (r : AccessToCourtsRight) : Prop :=
   r.disputeResolvableByLaw → r.fairPublicHearing ∧
   r.heardByCourtOrAppropriateIndependentImpartialBody
+
+/-- Section 34: everyone has access to a fair public hearing for a dispute
+capable of resolution by application of law. The decision-maker alternative
+is represented separately from the universal holder. -/
+structure Section34UniversalAccessToCourtsEntitlement
+    (Person Dispute : Type) where
+  disputeResolvableByLaw : Dispute → Prop
+  fairPublicHearing : Person → Dispute → Prop
+  heardByCourtOrAppropriateIndependentImpartialBody : Person → Dispute → Prop
+  everyoneHasFairPublicHearing :
+    ∀ person dispute, disputeResolvableByLaw dispute →
+      fairPublicHearing person dispute ∧
+      heardByCourtOrAppropriateIndependentImpartialBody person dispute
+
+theorem section34_everyone_has_fair_public_hearing_for_legal_dispute
+    {Person Dispute : Type}
+    (right : Section34UniversalAccessToCourtsEntitlement Person Dispute)
+    (person : Person) (dispute : Dispute)
+    (hResolvable : right.disputeResolvableByLaw dispute) :
+    right.fairPublicHearing person dispute ∧
+      right.heardByCourtOrAppropriateIndependentImpartialBody person dispute :=
+  right.everyoneHasFairPublicHearing person dispute hResolvable
 
 /-- The section 35(1) and (2) arrest/detention guarantees are itemised without
 collapsing the different procedural stages. -/
