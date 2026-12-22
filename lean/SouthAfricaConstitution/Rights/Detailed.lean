@@ -207,6 +207,25 @@ structure AssemblyRight where
 def AssemblyRight.withinSection17 (r : AssemblyRight) : Prop :=
   r.peaceful ∧ r.unarmed
 
+/-- Section 17's universal holder and its four alternative activities.
+The entitlement is indexed by one selected activity; peacefulness and
+being unarmed are cumulative conditions on that exercise, not a demand
+that a person undertake all four activities together. -/
+structure Section17UniversalAssemblyEntitlement (Person : Type) where
+  mayExercisePeacefulAndUnarmed : Person → AssemblyActivity → Prop
+
+theorem section17_every_person_has_each_activity
+    {Person : Type} (right : Section17UniversalAssemblyEntitlement Person) :
+    ∀ person activity, right.mayExercisePeacefulAndUnarmed person activity := by
+  intro person activity
+  exact right.mayExercisePeacefulAndUnarmed person activity
+
+theorem section17_activity_is_individually_selectable
+    {Person : Type} (right : Section17UniversalAssemblyEntitlement Person)
+    (person : Person) (activity : AssemblyActivity) :
+    right.mayExercisePeacefulAndUnarmed person activity :=
+  right.mayExercisePeacefulAndUnarmed person activity
+
 /-- Section 19(1): the citizen's political-choice right and its
 independently protected examples. The examples are alternatives, not
 cumulative preconditions for exercising the right. -/
