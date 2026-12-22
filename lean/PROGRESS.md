@@ -2208,3 +2208,12 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Added three direct projection theorems. The model uses an organisation domain distinct from the natural-person worker and employer models and does not invent legal definitions or registration criteria.
 - Updated all four subsection (4) audit/remediation records and the full section 23 declaration inventory. All fourteen section 23 source records remain PARTIAL / HISTORICAL_SOURCE_ONLY.
 - Remaining work includes organisational-status and autonomy doctrine, labour legislation, collective-agreement facts, labour-court precedent, section 36, current-law reconciliation and factual application. Verification is pending.
+
+
+## Section 23(5)–(6) — permissive legislative powers and limitation conditions (22 December 2026)
+
+- Rechecked `en/02.md` lines 136–137 and the existing collective-bargaining and union-security structures.
+- Added direct proof anchors for the permissive national-legislation route and the conditional section 36(1) requirement in subsection (5), and for the collective-agreement/legislation conditions and conditional section 36(1) requirement in subsection (6).
+- Preserved the constitutional text's permissive character: neither subsection compels Parliament to enact legislation or recognises a particular arrangement automatically. No enactment, validity, adequacy or factual compliance is inferred.
+- Updated the two audit/remediation records and the full section 23 declaration inventory. All fourteen Chapter 2 records for section 23 remain PARTIAL / HISTORICAL_SOURCE_ONLY; the model and proof anchors are source-bounded only.
+- Remaining work includes primary labour legislation, collective-agreement evidence, labour-court precedent, current-law reconciliation and case-specific section 36 application. Verification is pending.

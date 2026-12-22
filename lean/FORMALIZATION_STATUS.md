@@ -326,3 +326,5 @@ Lean CI run [50519244746](https://github.com/zharia/legal-za-south-africa-consti
 - [x] **Section 23(3):** quantify the two organisational rights over every employer and prove each separately. Employer status, registration and substantive participation questions remain open.
 
 - [x] **Section 23(4):** represent the three organisational rights of every trade union and employers' organisation over a distinct organisation domain, with separate proof projections. Legal definitions, registration and application remain open.
+
+- [x] **Section 23(5)–(6):** add direct proof anchors for the permissive national-legislation routes, the collective-agreement condition and the conditional section 36(1) requirements. Neither subsection is treated as compelling enactment or proving actual compliance.

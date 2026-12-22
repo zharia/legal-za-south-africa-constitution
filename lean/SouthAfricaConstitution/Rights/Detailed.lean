@@ -573,6 +573,32 @@ def UnionSecurityArrangementRecognition.permitted
   r.recognisedByLegislation ∧
   (r.limitsChapter2Right → r.compliesWithSection36)
 
+theorem section23_5_collective_bargaining_regulation_uses_national_legislation
+    (r : CollectiveBargainingRegulation)
+    (h : r.permitted) :
+    r.nationalLegislationEnacted ∧ r.regulatesCollectiveBargaining :=
+  ⟨h.1, h.2.1⟩
+
+theorem section23_5_any_legislative_limitation_requires_section36
+    (r : CollectiveBargainingRegulation)
+    (h : r.permitted)
+    (hLimits : r.limitsChapter2Right) :
+    r.compliesWithSection36 :=
+  h.2.2 hLimits
+
+theorem section23_6_union_security_requires_collective_agreement_and_legislation
+    (r : UnionSecurityArrangementRecognition)
+    (h : r.permitted) :
+    r.arrangementContainedInCollectiveAgreement ∧ r.recognisedByLegislation :=
+  ⟨h.1, h.2.1⟩
+
+theorem section23_6_any_union_security_limitation_requires_section36
+    (r : UnionSecurityArrangementRecognition)
+    (h : r.permitted)
+    (hLimits : r.limitsChapter2Right) :
+    r.compliesWithSection36 :=
+  h.2.2 hLimits
+
 /-- Section 24: the environmental right has a personal limb and a
 present-and-future-generations protection limb. -/
 inductive EnvironmentalMeasure where

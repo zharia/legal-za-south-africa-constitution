@@ -577,3 +577,10 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - Added a distinct organisation-domain model for trade unions and employers' organisations and their three constitutional rights, with separate proof projections.
 - Updated all four subsection (4) audit/remediation rows and the full section 23 declaration inventory. Kept organisation rights distinct from worker and employer personal rights.
 - No registration, organisational-autonomy or statutory-compliance conclusion is claimed.
+
+
+## 22 December 2026 — Section 23(5)–(6) legislative powers
+
+- Added direct theorem anchors for the national-legislation route and conditional section 36(1) rule in subsection (5), and for the collective-agreement/legislation route and conditional section 36(1) rule in subsection (6).
+- Updated the two audit/remediation records and the section-level declaration inventory. Preserved the permissive character of both powers.
+- No actual enactment, arrangement validity, adequacy or factual compliance is claimed.
