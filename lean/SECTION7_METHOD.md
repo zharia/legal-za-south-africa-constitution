@@ -4,15 +4,24 @@
 
 `SECTION7_DUTY_MATRIX.tsv` is a structured assessment work queue. It enumerates
 27 principal Bill of Rights guarantees against the four verbs in section 7(2):
-respect, protect, promote and fulfil. The resulting 108 cells are an analytical
-cross-product, **not a legal conclusion that every duty is independently
-applicable to every right in every circumstance**.
+respect, protect, promote and fulfil. The resulting 108 cells represent the
+textual right/duty domain of section 7(2); they are not 108 findings that each
+duty requires the same concrete measure, or that every positive component is
+triggered in every factual setting.
 
-The starting point is always the text, scope, bearer, qualifications and
-context of the particular right. The nature and extent of the state's section
-7(2) obligations depend on the implicated right and the circumstances. A
-cell may ultimately be marked `NOT_APPLICABLE`, but only with a reasoned
-legal basis; absence of an assessment is never a finding of inapplicability.
+The general duty is constitutionally attached to the rights in the Bill of
+Rights. The nature, content and extent of the response required are determined
+from the implicated right, its holder and qualifications, the conduct or
+omission, and the circumstances. In particular, a context-specific finding
+that a particular positive measure is not required must not be recast as a
+categorical exclusion of one of the four section 7(2) duties from that right.
+
+A cell may be marked `NOT_APPLICABLE` only in relation to an identified
+factual/legal assessment context and a reasoned proposition about the
+particular duty or measure in issue. It may not be used to declare that a
+duty is categorically absent from a right. The matrix now records that bounded
+context separately from evidence and reasoning. Absence of an assessment is
+never a finding of inapplicability.
 
 ## Section 7(3): limitation-source routes
 
@@ -211,9 +220,10 @@ does not infer that each of the four duties applies to every right.
 | Field | Meaning |
 |---|---|
 | `section`, `right`, `state_duty` | Stable key for the guarantee/duty pair. |
-| `applicability_status` | `UNASSESSED`, `APPLICABLE` or `NOT_APPLICABLE`. |
+| `applicability_status` | `UNASSESSED`, `APPLICABLE` or `NOT_APPLICABLE` in the identified assessment context only. |
 | `discharge_status` | `UNASSESSED`, `DISCHARGED`, `NOT_DISCHARGED` or `NOT_APPLICABLE`. |
 | `legal_authority` | Constitutional provisions and, when assessed, binding authority with pinpoint references. |
+| `assessment_context` | The defined factual/legal setting and alleged state conduct or omission to which any reviewed outcome is limited. Required for every reviewed row; blank while unassessed. | 
 | `factual_evidence` | Evidence relevant to the identified state conduct, omission or protective framework. |
 | `reasoning` | The link between the right, duty, legal test, evidence and conclusion. |
 | `review_status` | Source, legal or independent review stage. |
@@ -227,9 +237,11 @@ does not infer that each of the four duties applies to every right.
 2. Identify the relevant state actor and conduct or omission. Distinguish
    direct state interference from a failure to protect against private
    interference, and from a failure to take positive measures.
-3. Determine whether the particular duty is engaged. Do not assume all four
-   duty categories are separately engaged merely because they are present in
-   the matrix.
+3. Determine what the right/duty combination requires in the defined
+   context. Distinguish the general section 7(2) duty from a context-specific
+   positive measure or protective obligation. Do not turn the absence of a
+   particular trigger or measure into a categorical exclusion of a duty from
+   the right.
 4. Select the applicable doctrinal standard from the right's text and binding
    authority. Resource availability, progressive realisation, reasonableness,
    urgency and minimum-core arguments must be treated only where the relevant
@@ -296,7 +308,7 @@ It does not establish:
 - that the State has complied with or breached the duty; or
 - that the selected criterion exhausts the right-specific legal standard.
 
-The matrix remains the assessment queue. A future assessed cell must separately record the source of the applicable legal standard, the factual/evidential basis, the reasoning connecting evidence to criterion, the applicability conclusion and the discharge/breach conclusion. The four duty labels must not be treated as a universal checklist applicable to every right.
+The matrix remains the assessment queue. A future assessed cell must separately record the bounded assessment context, the source of the applicable legal standard, the factual/evidential basis, the reasoning connecting evidence to criterion, the context-specific engagement conclusion and the discharge/breach conclusion. A context-specific finding must not be presented as a categorical exclusion of a section 7(2) duty from a right.
 
 ## Current status
 
