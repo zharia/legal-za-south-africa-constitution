@@ -1,3 +1,12 @@
+## 22 December 2026 — Sections 28–31 refinement
+
+- Section 28: added `Section28UniversalChildRightsEntitlement` to bind every child to each of the thirteen listed rights; added cardinality/distinctness proof. Refined `ChildBestInterests` so the paramountcy rule is conditional on a matter concerning a child. Updated review and clause anchors.
+- Section 29(1): added `Section29UniversalEducationEntitlement` with person-indexed rights to basic education, adult basic education and further education. The progressive State duty for further education remains distinct.
+- Section 30: corrected `LanguageAndCultureRight.guaranteed` so consistency with the Bill of Rights is a condition on exercise, not on holding the right. Added a universal person-indexed model and a projection for each separate activity; updated U011 and section review log.
+- Section 31: replaced duplicate unlinked `rightNotDenied` and `rightAvailableWithOtherMembers` propositions with one operative availability entitlement. Added `Section31UniversalCommunityEntitlement Person Community` indexed by member, community and activity, with a projection theorem. The exercise qualification remains separate.
+- Updated Chapter 2 audit rows, review log and unnumbered-text register. These models do not decide case-specific standards, factual application or limitations.
+- Next: verify the latest build/guards, then continue sections 32–35 and complete the unnumbered-text reconciliation.
+
 ## 22 December 2026 — Sections 25–27 refinement
 
 - Section 25(1): separated the independent no-arbitrary-deprivation rule from the conditional law-of-general-application/non-arbitrariness test for an actual deprivation. Added `Section25UniversalPropertyProtection`, person-indexed holder/deprivation predicates and a bridge to the compact `PropertyDeprivation` record.
