@@ -301,32 +301,30 @@ theorem section23_legislative_options_are_two_distinct_powers :
     permissiveRightLegislativePowers.length = 2 ∧
     permissiveRightLegislativePowers.Nodup := by decide
 
-/-- A discharge record for an applicable right/duty pair must establish
-the criterion corresponding to that duty. It cannot use evidence of one
-kind of state action as a proxy for a different section 7(2) duty. -/
-structure Section7DutyDischargeRecord where
+/--
+An evidence-inference record for a right/duty pair. Applicability and the
+evidential premise are explicit inputs, not conclusions of this structure.
+The evidence-soundness field states what follows if that premise is accepted;
+it does not establish the truth of the evidence, decide applicability, or
+find that the State has discharged or breached a constitutional duty.
+-/
+structure Section7DutyEvidenceAssessment where
   right : Right
   duty : StateDuty
   content : Section7DutyContent
   dutyApplicable : Prop
-  criterionEstablished : Prop
+  evidenceSupportsCriterion : Prop
+  evidenceEntailsDutyCriterion :
+    evidenceSupportsCriterion → content.dischargeCriterion duty
 
-def Section7DutyDischargeRecord.valid
-    (r : Section7DutyDischargeRecord) : Prop :=
-  r.dutyApplicable →
-    (r.criterionEstablished →
-      r.content.dischargeCriterion r.duty)
-
-/-- Where a duty is applicable, evidence establishing its recorded
-criterion must entail the criterion appropriate to that particular
-section 7(2) duty. -/
-theorem section7_applicable_duty_uses_its_own_criterion
-    (r : Section7DutyDischargeRecord)
-    (hValid : r.valid)
+/-- If applicability and the stated evidential premise are independently
+established, the evidence supports the criterion assigned to that duty. -/
+theorem section7_applicable_duty_evidence_supports_its_own_criterion
+    (r : Section7DutyEvidenceAssessment)
     (hApplicable : r.dutyApplicable)
-    (hEvidence : r.criterionEstablished) :
+    (hEvidence : r.evidenceSupportsCriterion) :
     r.content.dischargeCriterion r.duty :=
-  hValid hApplicable hEvidence
+  r.evidenceEntailsDutyCriterion hEvidence
 
 
 /-! ## Glenister: section 7(2) anti-corruption protection duty -/
