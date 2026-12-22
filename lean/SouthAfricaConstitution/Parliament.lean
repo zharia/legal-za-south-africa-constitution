@@ -709,12 +709,24 @@ structure TenthAmendmentMembershipLoss where
   ceasesToBeMemberOfNominatingParty : Prop
   becomesMemberOfAnotherPartyInAccordanceWithSchedule6A : Prop
   membershipLost : Prop
+  membershipRetained : Prop
 
 def TenthAmendmentMembershipLoss.valid
     (m : TenthAmendmentMembershipLoss) : Prop :=
   (m.ceasesToBeMemberOfNominatingParty ∧
     ¬ m.becomesMemberOfAnotherPartyInAccordanceWithSchedule6A) →
       m.membershipLost
+  ∧
+  (m.ceasesToBeMemberOfNominatingParty ∧
+    m.becomesMemberOfAnotherPartyInAccordanceWithSchedule6A) →
+      m.membershipRetained
+
+theorem tenth_amendment_qualifying_party_change_preserves_membership
+    (m : TenthAmendmentMembershipLoss) (h : m.valid)
+    (hLeaves : m.ceasesToBeMemberOfNominatingParty)
+    (hQualifies : m.becomesMemberOfAnotherPartyInAccordanceWithSchedule6A) :
+    m.membershipRetained :=
+  h.2 ⟨hLeaves, hQualifies⟩
 
 /-- Schedule 6A item 2: a party change was protected only if the member,
 alone or together with other members leaving the nominating party in the
