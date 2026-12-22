@@ -143,6 +143,12 @@ This is limited to the mother-to-child HIV transmission programme in order parag
 - `section39_instructions_are_distinct`, `section39_founding_values_are_distinct`, `section39_development_tasks_are_distinct` and `section39_additional_right_sources_are_distinct` ensure the four interpretive catalogues cannot satisfy their cardinality/coverage checks through duplicate constructors.
 - These checks protect catalogue integrity; they do not determine standing in a real proceeding or resolve the substantive interpretation of the Bill of Rights.
 
+### Section 24: environmental measure catalogue and qualification
+
+- `section24_environmental_measure_catalogue_is_duplicate_free` and `section24_every_environmental_measure_is_listed` guard the three textual measure aims against omissions and duplicate constructors.
+- `section24_sustainable_development_measure_retains_justifiable_development_qualification` links the justifiable economic/social development qualification specifically to the ecologically sustainable development and resource-use aim.
+- The proofs preserve the two distinct environmental rights and the separate reasonable legislative/other measure forms. They do not establish environmental adequacy, actual implementation, ecological sustainability in a factual case or the judicial standard for harmfulness.
+
 ### Section 37: emergency extension and protected-extent integrity
 
 - `valid_emergency_extension_follows_valid_declaration` prevents an extension record from standing alone without an underlying valid emergency declaration.
