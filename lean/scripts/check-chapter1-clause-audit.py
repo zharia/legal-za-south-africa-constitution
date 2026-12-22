@@ -78,6 +78,21 @@ def main() -> None:
             if declaration not in lean_text:
                 fail(f"line {line}: referenced Lean declaration is missing: {declaration}")
 
+        # Clause-specific guards for refinements discovered during the
+        # foundational audit. These prevent a broad section-level record from
+        # silently standing in for the operative subclause model.
+        if key == ("3", "34") and "citizensEquallyEntitledToRightsPrivilegesAndBenefits" not in declarations:
+            fail(f"line {line}: section 3(2)(a) must map its entitlement field")
+        if key == ("3", "35") and "citizensEquallySubjectToDutiesAndResponsibilities" not in declarations:
+            fail(f"line {line}: section 3(2)(b) must map its duties field")
+        if key == ("6", "51"):
+            required = {
+                "section6_3_a_requires_two_distinct_official_languages",
+                "section6_3_a_rejects_duplicate_language_entries",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 6(3)(a) must enforce and test distinct official languages")
+
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 1 clause set")
     print("Validated all 24 Chapter 1 clauses: 24 partial; historical-source-only.")
