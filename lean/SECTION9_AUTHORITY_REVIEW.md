@@ -202,3 +202,16 @@ The Lean model now separates:
 - `KingSection36Observation`: Jafta J's majority's hypothetical, non-final section 36 caution.
 
 The register and validator require all three model anchors and preserve the opinion limitations. This also qualifies the earlier *Pillay* statutory-route model: a claim brought under the Equality Act must be dealt with under that Act, but *King* does not support a universal proposition that the Act extinguishes every distinct common-law public-policy route.
+
+
+## 8. Formalisation audit correction — prohibition-source eligibility (23 December 2026)
+
+A source-to-model review identified a defect in the shared generic claim adapter. Before this correction, DiscriminationClaim.prohibited required only that discrimination occurred and was unfair. It did not require that the discriminator fell within either constitutional prohibition route. Consequently, an abstract actor with neither State capacity under section 9(3) nor person status under section 9(4) could satisfy the generic predicate if the two factual/evaluative inputs were supplied.
+
+The adapter now derives its route list from the independent actor-capacity inputs and requires that list to be non-empty before a generic claim can be classified as prohibited. The new negative theorem, section9_no_prohibition_without_prohibition_source, makes the missing-route case explicit. The listed-ground conversion theorem is correspondingly conditional on an applicable route: section 9(5)'s unfairness presumption does not itself create the actor/source jurisdiction for a prohibition.
+
+This is a formalisation correction, not a new legal proposition. It makes the generic adapter respect the source structure already represented by sections 9(3) and 9(4). It does not resolve the meaning of "person", the possible overlap between State and person capacities, or whether a real actor falls within either category. The specialised Section9ThreeStateClaim and Section9FourPersonClaim models remain separately typed route-specific representations.
+
+The five Section 9 clause audit rows, targeted review-log declaration anchors, remediation queue, selected theorem-dependency guard and existing ontology mapping were updated. All five rows remain PARTIAL / HISTORICAL_SOURCE_ONLY and all five remediation items remain OPEN.
+
+**Verification status:** source and register edits were inspected, but this correction is not yet Lean/CI verified. The environment could not reach GitHub for a local clone and has no installed Lean toolchain; no GitHub Actions run was returned for the code/guard commit at the time of documentation. A passing workflow for the final commit is required before verification can be claimed.
