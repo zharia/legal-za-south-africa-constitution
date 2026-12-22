@@ -604,11 +604,27 @@ def catalogue : List Right :=
 
 theorem catalogue_has_27_entries : catalogue.length = 27 := by rfl
 
+/-- Section 8(2) applies to private natural and juristic persons. The
+type deliberately excludes the State and its organs, which are already bound
+under section 8(1); it does not imply that every private person is bound in
+every matter or to the same extent. -/
+inductive Section8PrivateDutyBearer where
+  | naturalPerson
+  | juristicPerson
+  deriving DecidableEq, Repr
+
+def section8PrivateDutyBearers : List Section8PrivateDutyBearer :=
+  [ .naturalPerson, .juristicPerson ]
+
+theorem section8_two_private_duty_bearers_are_distinct_and_complete :
+    section8PrivateDutyBearers.length = 2 ∧
+    section8PrivateDutyBearers.Nodup := by decide
+
 /-- A section 8(2) applicability determination is contextual, not automatic. -/
 structure HorizontalApplication where
   right : Right
   holder : Holder
-  dutyBearer : DutyBearer
+  dutyBearer : Section8PrivateDutyBearer
   natureOfRightConsidered : Prop
   natureOfDutyConsidered : Prop
   applicable : Prop
@@ -2349,7 +2365,7 @@ theorem juristic_person_entitlement_requires_both_compatibilities
 structure HorizontalDutyAssessment where
   right : Right
   holder : Holder
-  dutyBearer : DutyBearer
+  dutyBearer : Section8PrivateDutyBearer
   natureOfRightConsidered : Prop
   natureOfDutyConsidered : Prop
   applicableToIdentifiedExtent : Prop
