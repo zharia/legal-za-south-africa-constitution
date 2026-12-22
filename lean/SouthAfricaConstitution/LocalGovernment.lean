@@ -1302,6 +1302,7 @@ structure EighthAmendmentCouncilPartyChange where
   councillorJoinsNewParty : Prop
   originalPartySeats : Nat
   participatingCouncillors : Nat
+  tenPercentThresholdApplies : Prop
   permittedWindow : Prop
   requiredWrittenElectoralCommissionNotice : Prop
   partyAcceptanceConfirmedInWriting : Prop
@@ -1314,8 +1315,9 @@ def EighthAmendmentCouncilPartyChange.valid
     (c.councillorRepresentsWard ∧ c.originalPartyNominatedCouncillor ∧
       c.councillorCeasesOriginalParty)) ∧
   c.permittedWindow ∧
-  c.originalPartySeats > 0 ∧
-  c.participatingCouncillors * 10 ≥ c.originalPartySeats ∧
+  (c.tenPercentThresholdApplies →
+    c.originalPartySeats > 0 ∧
+    c.participatingCouncillors * 10 ≥ c.originalPartySeats) ∧
   c.requiredWrittenElectoralCommissionNotice ∧
   (c.councillorJoinsNewParty → c.partyAcceptanceConfirmedInWriting) ∧
   c.seatOrWardReallocationRecorded
@@ -1327,6 +1329,7 @@ structure EighthAmendmentCouncilPartyReorganisation where
   originalPartyRepresentedInCouncil : Prop
   originalPartySeats : Nat
   departingSubdivisionCouncillors : Nat
+  subdivisionOccurs : Prop
   permittedWindow : Prop
   mergerOrSubdivisionNotifiedInWritingToElectoralCommission : Prop
   councillorsIdentifiedAndPartyAcceptanceConfirmed : Prop
@@ -1337,8 +1340,9 @@ def EighthAmendmentCouncilPartyReorganisation.valid
     (r : EighthAmendmentCouncilPartyReorganisation) : Prop :=
   r.originalPartyRepresentedInCouncil ∧
   r.permittedWindow ∧
-  r.originalPartySeats > 0 ∧
-  r.departingSubdivisionCouncillors * 10 ≥ r.originalPartySeats ∧
+  (r.subdivisionOccurs →
+    r.originalPartySeats > 0 ∧
+    r.departingSubdivisionCouncillors * 10 ≥ r.originalPartySeats) ∧
   r.mergerOrSubdivisionNotifiedInWritingToElectoralCommission ∧
   r.councillorsIdentifiedAndPartyAcceptanceConfirmed ∧
   r.councilMembershipRetained ∧ r.seatsReallocatedToResultingParty
@@ -1381,6 +1385,23 @@ def EighthAmendmentCourtOrderedTransition.valid
   t.initialWindowDeemedToCommence8October2002 ∧
   t.interimProtectionsContinueThroughInitialWindow
 
+/-- Schedule 6A items 5 and 6: Council composition produced by a
+permitted reconstitution continued until the next general election, a later
+permitted reconstitution or a by-election. Appointing Councils and Council
+structures then had statutory 15-day and 30-day reconstitution deadlines. -/
+structure EighthAmendmentCouncilPostWindowTransition where
+  councilCompositionMaintainedUntilSpecifiedEndpoint : Prop
+  appointingCouncilRepeatsAppointmentProcedureWithin15Days : Prop
+  categoryAAndBStructuresReconstitutedWithin30Days : Prop
+  categoryCStructuresReconstitutedAfterAppointmentsWithin30Days : Prop
+
+def EighthAmendmentCouncilPostWindowTransition.valid
+    (t : EighthAmendmentCouncilPostWindowTransition) : Prop :=
+  t.councilCompositionMaintainedUntilSpecifiedEndpoint ∧
+  t.appointingCouncilRepeatsAppointmentProcedureWithin15Days ∧
+  t.categoryAAndBStructuresReconstitutedWithin30Days ∧
+  t.categoryCStructuresReconstitutedAfterAppointmentsWithin30Days
+
 /-- Schedule 6A item 8 made Council vacancies subject to national
 legislation. This historical rule is distinct from the later addition of
 section 158(3) by the Fifteenth Amendment. -/
@@ -1409,20 +1430,25 @@ def EighthAmendmentScheduleLineage.valid
 theorem eighth_amendment_party_change_requires_ten_percent
     (c : EighthAmendmentCouncilPartyChange)
     (h : c.valid) :
-    c.participatingCouncillors * 10 ≥ c.originalPartySeats :=
-  h.2.2.2.2.2.1
+    c.tenPercentThresholdApplies →
+    c.participatingCouncillors * 10 ≥ c.originalPartySeats := by
+  rcases h with ⟨_, _, _, hThreshold, _, _, _, _⟩
+  exact hThreshold.2
 
 theorem eighth_amendment_party_reorganisation_requires_ten_percent
     (r : EighthAmendmentCouncilPartyReorganisation)
     (h : r.valid) :
-    r.departingSubdivisionCouncillors * 10 ≥ r.originalPartySeats :=
-  h.2.2.2.2.1
+    r.subdivisionOccurs →
+    r.departingSubdivisionCouncillors * 10 ≥ r.originalPartySeats := by
+  rcases h with ⟨_, _, hThreshold, _, _, _, _⟩
+  exact hThreshold.2
 
 theorem eighth_amendment_initial_window_follows_constitutional_court_order
     (t : EighthAmendmentCourtOrderedTransition)
     (h : t.valid) :
-    t.initialWindowDeemedToCommence8October2002 :=
-  h.2.2.2.2.1
+    t.initialWindowDeemedToCommence8October2002 := by
+  rcases h with ⟨_, _, _, _, hInitial, _⟩
+  exact hInitial
 
 theorem eighth_amendment_schedule_is_historical_not_current
     (s : EighthAmendmentScheduleLineage)
