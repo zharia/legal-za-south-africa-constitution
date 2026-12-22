@@ -1819,8 +1819,10 @@ theorem section47_4_vacancy_must_be_filled_under_national_legislation
     (hv : v.vacancyExists) :
     v.vacancyFilledInTermsOfNationalLegislation := h hv
 
-/-- Section 48: Assembly members swear or affirm before beginning their
-functions, using the Schedule 2 form. -/
+/-- LEGACY aggregate retained for compatibility only. The operative
+Section 48 source mapping is Section48AssemblyMemberOath, which separately
+records the oath/affirmation, faithfulness to the Republic, obedience to the
+Constitution, Schedule 2 conformity and timing before functions begin. -/
 structure AssemblyMemberOath where
   beginsAssemblyFunctions : Prop
   oathTakenUnderSchedule2 : Prop
