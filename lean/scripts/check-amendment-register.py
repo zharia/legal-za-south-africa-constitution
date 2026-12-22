@@ -66,12 +66,13 @@ def check_chronological_replay_matrix() -> None:
         + [f"A10-{n:02d}" for n in range(1, 7)]
         + [f"A11-{n:02d}" for n in range(1, 5)]
         + [f"A12-{n:02d}" for n in range(1, 6)]
+        + [f"A13-{n:02d}" for n in range(1, 3)]
     )
     actual_ids = [row.get("instrument_id", "") for row in rows]
     if actual_ids != expected_ids:
         raise SystemExit(
-            "AMENDMENT_REPLAY.tsv must contain the ordered 72-effect replay "
-            "for Amendments 1–12; found " + str(actual_ids)
+            "AMENDMENT_REPLAY.tsv must contain the ordered 74-effect replay "
+            "for Amendments 1–13; found " + str(actual_ids)
         )
     required = (
         "act", "gazette_date", "effective_date", "target", "change_kind",
@@ -287,9 +288,34 @@ def check_chronological_replay_matrix() -> None:
         "notice1998Schedule1MapNumber : Option Nat",
         "schedule1A_records_all_three_schedule1_map_references",
     ])
+    # Thirteenth Amendment: fresh Schedule 1A substitutions/re-enactments
+    # for Eastern Cape and KwaZulu-Natal, effective on publication.
+    for number in (1, 2):
+        row = by_id[f"A13-{number:02d}"]
+        if row["gazette_date"] != "2007-12-14" or row["effective_date"] != "2007-12-14":
+            raise SystemExit(f"{row['instrument_id']} must record publication and commencement on 14 December 2007")
+        if "Matatiele" not in row["subsequent_history"] or "18 months" not in row["subsequent_history"]:
+            raise SystemExit(f"{row['instrument_id']} must preserve the narrow Matatiele invalidity and suspension")
+        if "const13th-2007gg.pdf" not in row["primary_source"] or "b24-07.pdf" not in row["primary_source"]:
+            raise SystemExit(f"{row['instrument_id']} must cite the official Act and Bill memorandum")
+    if "textually identical" not in by_id["A13-01"]["operative_effect"] or "Map 3" not in by_id["A13-01"]["operative_effect"]:
+        raise SystemExit("A13-01 must distinguish fresh Eastern Cape re-enactment from a new map allocation")
+    if "textually identical" not in by_id["A13-02"]["operative_effect"] or "Maps 22–32" not in by_id["A13-02"]["operative_effect"]:
+        raise SystemExit("A13-02 must distinguish fresh KwaZulu-Natal re-enactment from a new map allocation")
+    if "KZ5a3" not in by_id["A12-05"]["subsequent_history"]:
+        raise SystemExit("A12-05 must preserve the specific Matatiele municipality designation")
+
+    require("SouthAfricaConstitution/Schedules.lean", [
+        "ThirteenthAmendmentSchedule1ASubstitution.valid",
+        "thirteenthAmendmentSchedule1ASubstitutions",
+        "thirteenth_amendment_substitutes_two_schedule1a_determinations",
+        "thirteenth_amendment_reenacts_same_map_allocations",
+        "MatatieleBoundaryInvalidityAndReenactment.valid",
+        "thirteenth_amendment_reenacts_boundary_determinations_before_suspension_expiry",
+    ])
     print(
-        "Validated chronological amendment replay for 72 effects across the "
-        "First to Twelfth Amendment Acts; later amendments and legal review remain open."
+        "Validated chronological amendment replay for 74 effects across the "
+        "First to Thirteenth Amendment Acts; later amendments and legal review remain open."
     )
 
 
