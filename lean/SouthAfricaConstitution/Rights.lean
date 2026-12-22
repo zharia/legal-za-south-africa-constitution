@@ -895,6 +895,12 @@ def section39Instructions : List InterpretationInstruction :=
 theorem section39_has_three_instructions :
     section39Instructions.length = 3 := by rfl
 
+theorem section39_every_interpretive_instruction_is_listed :
+    ∀ instruction : InterpretationInstruction,
+      instruction ∈ section39Instructions := by
+  intro instruction
+  cases instruction <;> simp [section39Instructions]
+
 /-- The three values expressly named in section 39(1)(a). -/
 inductive Section39FoundingValue where
   | humanDignity
@@ -904,6 +910,11 @@ inductive Section39FoundingValue where
 
 def section39FoundingValues : List Section39FoundingValue :=
   [ .humanDignity, .equality, .freedom ]
+
+theorem section39_every_founding_value_is_listed :
+    ∀ value : Section39FoundingValue, value ∈ section39FoundingValues := by
+  intro value
+  cases value <;> simp [section39FoundingValues]
 
 /-- Section 39(1): a court, tribunal or forum must promote the named values
 and consider international law; foreign law is permissive, not mandatory. -/
@@ -920,6 +931,22 @@ def Section39Interpretation.dischargeMandatoryDuties
   i.openAndDemocraticSocietyPromoted ∧ i.humanDignityPromoted ∧
   i.equalityPromoted ∧ i.freedomPromoted ∧ i.internationalLawConsidered
 
+/-- Foreign law is permissive under section 39(1)(c): all mandatory
+section 39(1)(a)–(b) duties can be discharged without considering foreign law. -/
+theorem section39_foreign_law_consideration_is_permissive :
+    ∃ i : Section39Interpretation,
+      i.dischargeMandatoryDuties ∧ ¬ i.foreignLawConsidered := by
+  refine ⟨{
+    openAndDemocraticSocietyPromoted := True
+    humanDignityPromoted := True
+    equalityPromoted := True
+    freedomPromoted := True
+    internationalLawConsidered := True
+    foreignLawConsidered := False
+  }, ?_, ?_⟩
+  · simp [Section39Interpretation.dischargeMandatoryDuties]
+  · simp
+
 /-- Section 39(2): when interpreting legislation or developing common or
 customary law, the decision-maker must promote the spirit, purport and
 objects of the Bill of Rights. -/
@@ -928,6 +955,14 @@ inductive Section39Task where
   | developingCommonLaw
   | developingCustomaryLaw
   deriving DecidableEq, Repr
+
+def section39DevelopmentTasks : List Section39Task :=
+  [ .interpretingLegislation, .developingCommonLaw, .developingCustomaryLaw ]
+
+theorem section39_every_development_task_is_listed :
+    ∀ task : Section39Task, task ∈ section39DevelopmentTasks := by
+  intro task
+  cases task <;> simp [section39DevelopmentTasks]
 
 structure Section39Development where
   task : Section39Task
@@ -939,6 +974,12 @@ def Section39Development.discharge
     (d : Section39Development) : Prop :=
   d.spiritPromoted ∧ d.purportPromoted ∧ d.objectsPromoted
 
+theorem section39_development_requires_spirit_purport_and_objects
+    (d : Section39Development)
+    (h : d.discharge) :
+    d.spiritPromoted ∧ d.purportPromoted ∧ d.objectsPromoted :=
+  h
+
 /-- Section 39(3): other rights and freedoms are preserved only to the
 extent that they are consistent with the Bill of Rights. -/
 inductive AdditionalRightSource where
@@ -946,6 +987,15 @@ inductive AdditionalRightSource where
   | customaryLaw
   | legislation
   deriving DecidableEq, Repr
+
+def section39AdditionalRightSources : List AdditionalRightSource :=
+  [ .commonLaw, .customaryLaw, .legislation ]
+
+theorem section39_every_additional_right_source_is_listed :
+    ∀ source : AdditionalRightSource,
+      source ∈ section39AdditionalRightSources := by
+  intro source
+  cases source <;> simp [section39AdditionalRightSources]
 
 structure AdditionalRight where
   source : AdditionalRightSource
