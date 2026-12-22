@@ -1,3 +1,13 @@
+## 22 December 2026 — Sections 13, 15–17 and 19 catalogue proof coverage
+
+- Extended Section 13 and Section 15 beyond duplicate-free lists: each finite catalogue is now proved to include every constructor of its corresponding inductive type.
+- Added the same exhaustive-and-duplicate-free checks for Section 16's five expression forms and Section 19's three political-choice activities.
+- Section 17's four activities already had exhaustive and duplicate-free proofs; both remain in the theorem-dependency guard.
+- Corrected theorem-dependency module assignments: 29 anchors had been listed under `Rights.lean` despite their declarations residing in `Rights/Detailed.lean`. The guard now checks the declarations in their actual source module; a static cross-check found zero missing anchors in either module.
+- CI exposed two further register issues and they were corrected: U006 again contains all three original Section 13 individual theorem anchors (plus the new catalogue proofs), and parent rows in Sections 16/19 disclose the wider section-level mapping as required. Section 39 parent rows were normalised to the same disclosure rule.
+- The current Lean run on commit `217f4e6` is still in progress. Earlier failures are not counted as successful verification; deployment status is not inferred from a pre-check.
+- Next: continue the chapter-level semantic audit, with priority on Sections 12–20 catalogue/holder/condition fidelity, then recheck the remainder of Chapter 2 and move to current-law temporal semantics and primary-source provenance.
+
 ## 22 December 2026 — Repository-wide source-span reconciliation
 
 - Reconciled the coverage index, remediation queue and unnumbered register rather than treating their row counts as interchangeable.
