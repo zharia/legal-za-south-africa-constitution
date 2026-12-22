@@ -38,7 +38,7 @@ This is an instrument-level replay milestone, not a claim that every amendment h
 
 The formalisation remains partial: the historical English corpus has 1,700 clause/text records (64 MODELLED, 1,556 PARTIAL and 80 UNASSESSED), in addition to 243 section-heading records. The latest master commit's Lean workflow is still running at the time of this update; earlier CI success must not be represented as verification of this documentation commit. No deployment is claimed.
 
-The current Chapter 2 refinement has reached sections 37–39: standing categories are now grounded in actor-specific capacities, and interpretation duties are tied to the decision-maker and statutory trigger. This is a continuing semantic audit, not closure of Chapter 2; all 239 numbered Chapter 2 records remain partial and historical-source-only.
+The second-pass semantic review of Chapter 2 has reached sections 7–39. Recent refinements add duplicate-free and constructor-complete catalogues for Sections 12 and 14 (alongside the finite catalogues in Sections 13, 15–17 and 19), and connect Section 38's declaration-of-rights option to the appropriate-relief power without making it mandatory. This is a continuing semantic audit, not clause-level closure; all 239 numbered Chapter 2 records remain partial and historical-source-only.
 
 ## Primary work target — outstanding formalisation audit
 
