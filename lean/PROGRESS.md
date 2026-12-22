@@ -1,3 +1,12 @@
+## 22 December 2026 — Full remediation queue reconciliation
+
+- Compared `CLAUSE_REMEDIATION_QUEUE.tsv` against all thirteen `CHAPTER*_CLAUSE_AUDIT.tsv` files using the canonical five-field source-span key.
+- Result: 1,555 PARTIAL audit rows and 1,555 queue rows; zero missing, zero extra and zero declaration/gap/legal-currency drift. Refreshed 226 Chapter 2 queue rows from the canonical audit register.
+- This repairs tracker integrity only. It does not close any clause or convert historical-source-only status into current-law verification.
+- The Lean workflow on commit `ed7f35d` passed (run 51171138413); its paired deployment pre-check passed (run 51171140213), while the actual deploy job was skipped. A later guard-only commit `2cf3e3b` is currently undergoing its own Lean run.
+- The latest unnumbered-register guard now requires the Section 13 universal and duplicate-free catalogue anchors; U006 retains the three original individual prohibition theorem references as well.
+- Next: continue semantic audit of Chapter 2 and then provision-version/current-law and primary-source provenance work. The README continues to point to the milestone backlog as the controlling target.
+
 ## 22 December 2026 — Section 37 emergency model refinement
 
 - Added `emergencyThreatCategories`, a six-entry catalogue for the statutory qualifying threat categories, with cardinality, duplicate-freedom and completeness proofs.
