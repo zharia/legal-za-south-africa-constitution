@@ -1,3 +1,11 @@
+## 22 December 2026 — Full verification after source-register and coverage-report corrections
+
+- Full Lean build and all repository guards passed on commit `4d8a48c2627f1eb3207cc5963ecb63a59c1f6c17` (run [51176653090](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51176653090)).
+- This run includes the 124-row unnumbered source register, explicit-marker coverage check across all 14 English source files, overlap handling for the three unnumbered markers already represented in numbered clause audits, 1,700-row generated clause register, 124-record coverage report and exact remediation-queue parity.
+- The paired deployment pre-check passed (run [51176654049](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51176654049)); the actual deployment job was skipped. No deployment is claimed.
+- The validation failures encountered while changing the register were guard/report defects, not Lean proof failures: stale 121-row assumptions, failure to count audit-overlapping unnumbered markers as reconciled, and a report-generator reference to an unloaded register variable. Each was corrected and the final complete run passed.
+- Current status remains intentionally conservative: 239 numbered Chapter 2 audit rows are still PARTIAL / HISTORICAL_SOURCE_ONLY; the unnumbered register's 44 model-scope reconciliations are bounded source-to-model links, not a certification of current law or exhaustive legal semantics.
+
 ## 22 December 2026 — Unnumbered source-marker completeness and Section 24
 
 - Scanned all 14 pinned English Markdown source files for explicit `unnumbered` markers. Three operative spans were absent from the register: Section 1's opening state-character statement, Section 24(1)'s introductory rights span, and Section 38(1)'s opening standing/remedy span.
