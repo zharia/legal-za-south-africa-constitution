@@ -585,14 +585,17 @@ separate requirements, not synonyms for regulation. -/
 structure Section6_4LanguageAdministration where
   legislativeMeasuresForRegulationAndMonitoring : Prop
   otherMeasuresForRegulationAndMonitoring : Prop
-  parityOfEsteem : Prop
-  equitableTreatment : Prop
+  preservesSection6_2Duty : Prop
+  allOfficialLanguagesEnjoyParityOfEsteem : Prop
+  allOfficialLanguagesTreatedEquitably : Prop
 
 def Section6_4LanguageAdministration.compliant
     (a : Section6_4LanguageAdministration) : Prop :=
   a.legislativeMeasuresForRegulationAndMonitoring ∧
   a.otherMeasuresForRegulationAndMonitoring ∧
-  a.parityOfEsteem ∧ a.equitableTreatment
+  a.preservesSection6_2Duty ∧
+  a.allOfficialLanguagesEnjoyParityOfEsteem ∧
+  a.allOfficialLanguagesTreatedEquitably
 
 theorem section6_4_compliance_requires_both_measure_types
     (a : Section6_4LanguageAdministration)
@@ -600,6 +603,13 @@ theorem section6_4_compliance_requires_both_measure_types
     a.legislativeMeasuresForRegulationAndMonitoring ∧
       a.otherMeasuresForRegulationAndMonitoring :=
   ⟨h.1, h.2.1⟩
+
+theorem section6_4_compliance_preserves_subsection2_and_all_language_treatment
+    (a : Section6_4LanguageAdministration) (h : a.compliant) :
+    a.preservesSection6_2Duty ∧
+    a.allOfficialLanguagesEnjoyParityOfEsteem ∧
+    a.allOfficialLanguagesTreatedEquitably :=
+  ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩
 
 /-- Section 6(5)(a): the Board's function includes creating conditions for
 development and use, not merely recording promotional activity. -/
