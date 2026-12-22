@@ -2616,3 +2616,19 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Marked the older `AssemblySittings` aggregate legacy compatibility-only; the operative source mapping uses the three clause-specific Section 51 structures.
 - Reconciled all three Section 51 audit/remediation records. Exact parity is verified (3/3), and every declaration reference resolves to the Parliament module.
 - Section 51 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Calendar computation, election-result disputes, meaning/evidence of alternative-venue grounds, parliamentary scheduling and current procedural law remain open. Full CI for the Section 51 changes is pending.
+
+
+## Section 51 — successful full verification (22 December 2026)
+
+- Full Lean build and all repository validators passed for the mandatory first-sitting trigger, three-ground alternative-venue inventory and three reconciled audit/queue rows on commit `448d219bfc11c3f597022edd633653dd4e62b585`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51007911081).
+- Deployment pre-check passed; deployment was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51007912820).
+- Section 51 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+## Section 52 — Speaker and Deputy Speaker model review confirmed (22 December 2026)
+
+- Reviewed all five Section 52 clause records against the source and the operative Parliament models.
+- Confirmed separate treatment of the mandatory election at the first sitting or when a vacancy requires filling; the Chief Justice/designated-judge and Speaker presiding roles; Schedule 3 Part A procedure; permissive removal by resolution subject to majority presence; and permissive election of additional presiding officers under Assembly rules.
+- Confirmed that the removal model does not invent a majority-vote threshold: the source requires a majority of members to be present when the resolution is adopted.
+- Exact audit/queue parity is verified (5/5), and all declaration references resolve to the Parliament module. No duplicate model or proof was warranted.
+- The source transcription labels the Speaker/Deputy Speaker heading “53”; the audit correctly maps that span to constitutional Section 52. The original source heading is preserved rather than silently rewritten.
+- Section 52 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Schedule 3 procedure, actual parliamentary rules, vacancy circumstances, privileges and factual application remain open.
