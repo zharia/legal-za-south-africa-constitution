@@ -60,8 +60,9 @@ RIGHT_SPECIFIC_SOURCES = {
 }
 FIELDS = {
     "section", "right", "state_duty", "applicability_status",
-    "discharge_status", "legal_authority", "factual_evidence",
-    "reasoning", "review_status", "reviewer", "review_date", "notes",
+    "discharge_status", "legal_authority", "assessment_context",
+    "factual_evidence", "reasoning", "review_status", "reviewer",
+    "review_date", "notes",
 }
 APPLICABILITY = {"UNASSESSED", "APPLICABLE", "NOT_APPLICABLE"}
 DISCHARGE = {"UNASSESSED", "DISCHARGED", "NOT_DISCHARGED", "NOT_APPLICABLE"}
@@ -115,9 +116,11 @@ def main() -> None:
         if row["review_status"] == "UNASSESSED":
             if row["applicability_status"] != "UNASSESSED" or row["discharge_status"] != "UNASSESSED":
                 fail(f"line {line}: unassessed row has an assessment outcome")
-            if row["factual_evidence"] or row["reasoning"] or row["reviewer"] or row["review_date"]:
-                fail(f"line {line}: unassessed row contains factual findings or reviewer metadata")
+            if row["assessment_context"] or row["factual_evidence"] or row["reasoning"] or row["reviewer"] or row["review_date"]:
+                fail(f"line {line}: unassessed row contains contextual findings or reviewer metadata")
         else:
+            if not row["assessment_context"]:
+                fail(f"line {line}: reviewed row must identify the bounded factual/legal assessment context")
             if not all(evidence):
                 fail(f"line {line}: reviewed row needs legal authority, factual evidence and reasoning")
             if not row["reviewer"] or not row["review_date"]:
@@ -132,6 +135,8 @@ def main() -> None:
                 fail(f"line {line}: applicable duty needs a discharge assessment")
             if row["applicability_status"] == "NOT_APPLICABLE" and row["discharge_status"] != "NOT_APPLICABLE":
                 fail(f"line {line}: inapplicable duty must use NOT_APPLICABLE discharge status")
+            if row["applicability_status"] == "NOT_APPLICABLE" and not row["assessment_context"]:
+                fail(f"line {line}: NOT_APPLICABLE must be limited to a defined context, never a categorical right/duty exclusion")
 
     if seen != expected:
         missing = sorted(expected - seen)
