@@ -360,18 +360,6 @@ structure MunicipalLanguagePolicy where
 def MunicipalLanguagePolicy.compliant (p : MunicipalLanguagePolicy) : Prop :=
   p.residentLanguageUsageConsidered ∧ p.residentLanguagePreferencesConsidered
 
-/-- Section 6(4): regulation/monitoring duties and parity/equitable treatment
-are represented independently. -/
-structure OfficialLanguageAdministration where
-  nationalAndProvincialRegulationAndMonitoring : Prop
-  allLanguagesParityOfEsteem : Prop
-  allLanguagesTreatedEquitably : Prop
-
-def OfficialLanguageAdministration.compliant
-    (a : OfficialLanguageAdministration) : Prop :=
-  a.nationalAndProvincialRegulationAndMonitoring ∧
-  a.allLanguagesParityOfEsteem ∧ a.allLanguagesTreatedEquitably
-
 /-- Section 6(5): language classes for which the Pan South African Language
 Board must promote development/use or respect. -/
 inductive ProtectedLanguageClass where
@@ -481,31 +469,20 @@ factual findings about the present population.
 -/
 structure PreamblePeopleDeclaration where
   peopleOfSouthAfricaAreSpeaker : Prop
-  recognisesInjusticesOfPast : Prop
-  honoursThoseWhoSufferedForJusticeAndFreedom : Prop
-  respectsThoseWhoWorkedToBuildAndDevelopTheCountry : Prop
-  believesCountryBelongsToAllWhoLiveInItUnitedInDiversity : Prop
+  acknowledgements : List PreambleAcknowledgement
 
 def PreamblePeopleDeclaration.complete (p : PreamblePeopleDeclaration) : Prop :=
-  p.peopleOfSouthAfricaAreSpeaker ∧
-  p.recognisesInjusticesOfPast ∧
-  p.honoursThoseWhoSufferedForJusticeAndFreedom ∧
-  p.respectsThoseWhoWorkedToBuildAndDevelopTheCountry ∧
-  p.believesCountryBelongsToAllWhoLiveInItUnitedInDiversity
+  p.peopleOfSouthAfricaAreSpeaker ∧ p.acknowledgements = preambleAcknowledgements
 
 theorem preamble_people_declaration_names_its_speaker
     (p : PreamblePeopleDeclaration) (h : p.complete) :
     p.peopleOfSouthAfricaAreSpeaker :=
   h.1
 
-theorem preamble_declaration_requires_all_four_acknowledgements
-    (p : PreamblePeopleDeclaration)
-    (h : p.complete) :
-    p.recognisesInjusticesOfPast ∧
-    p.honoursThoseWhoSufferedForJusticeAndFreedom ∧
-    p.respectsThoseWhoWorkedToBuildAndDevelopTheCountry ∧
-    p.believesCountryBelongsToAllWhoLiveInItUnitedInDiversity :=
-  ⟨h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩
+theorem preamble_declaration_preserves_all_four_acknowledgements
+    (p : PreamblePeopleDeclaration) (h : p.complete) :
+    p.acknowledgements = preambleAcknowledgements :=
+  h.2
 
 /--
 The adoption recital binds the stated adopting actor, the freely elected
@@ -576,12 +553,14 @@ strict guarantee that every measure immediately achieves its intended result. -/
 structure Section6_2LanguageDuty where
   practicalMeasuresTaken : Prop
   positiveMeasuresTaken : Prop
+  measuresAddressIndigenousLanguages : Prop
   measuresDirectedToElevatingStatus : Prop
   measuresDirectedToAdvancingUse : Prop
 
 def Section6_2LanguageDuty.discharge
     (d : Section6_2LanguageDuty) : Prop :=
   d.practicalMeasuresTaken ∧ d.positiveMeasuresTaken ∧
+  d.measuresAddressIndigenousLanguages ∧
   d.measuresDirectedToElevatingStatus ∧ d.measuresDirectedToAdvancingUse
 
 theorem section6_2_discharge_requires_practical_and_positive_measures
@@ -589,6 +568,16 @@ theorem section6_2_discharge_requires_practical_and_positive_measures
     (h : d.discharge) :
     d.practicalMeasuresTaken ∧ d.positiveMeasuresTaken :=
   ⟨h.1, h.2.1⟩
+
+theorem section6_2_discharge_targets_indigenous_languages
+    (d : Section6_2LanguageDuty) (h : d.discharge) :
+    d.measuresAddressIndigenousLanguages :=
+  h.2.2.1
+
+theorem section6_2_discharge_preserves_both_stated_ends
+    (d : Section6_2LanguageDuty) (h : d.discharge) :
+    d.measuresDirectedToElevatingStatus ∧ d.measuresDirectedToAdvancingUse :=
+  ⟨h.2.2.2.1, h.2.2.2.2⟩
 
 /-- Section 6(4): regulation and monitoring must be pursued through both
 legislative and other measures; parity of esteem and equitable treatment are
