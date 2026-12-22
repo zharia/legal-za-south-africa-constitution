@@ -2512,15 +2512,35 @@ theorem section9_four_legislative_component_is_separate
     o.legislation.nationalLegislationEnacted :=
   h.1
 
-theorem section9_four_person_prohibition_does_not_imply_legislation
-    {Person : Type} (o : Section9FourCompositeObligation Person)
-    (discriminator target : Person)
-    (hOccurred :
-      (o.prohibition.claimBetween discriminator target).discriminationOccurred)
-    (hUnfair :
-      (o.prohibition.claimBetween discriminator target).unfair) :
-    (o.prohibition.claimBetween discriminator target).prohibited := by
-  exact ⟨hOccurred, hUnfair⟩
+/-- A separation witness: the formal inputs permit a person-level
+prohibition claim while the separate enactment obligation is false. This
+proves that the former does not logically entail the latter; it is not a
+claim that the Republic has failed to enact the required legislation. -/
+def section9FourSeparationWitness :
+    Section9FourCompositeObligation Unit :=
+  { prohibition :=
+      { claimBetween := fun discriminator target =>
+          { discriminator := discriminator
+            target := target
+            grounds := [.listed .race]
+            atLeastOneGround := by simp
+            mode := .direct
+            discriminationOccurred := True
+            unfair := True }
+        claimPartiesMatch := by
+          intro discriminator target
+          exact ⟨rfl, rfl⟩ }
+    legislation :=
+      { nationalLegislationEnacted := False
+        legislationIsDirectedToPreventOrProhibitUnfairDiscrimination := False } }
+
+theorem section9_four_person_prohibition_does_not_entail_legislative_component :
+    (section9FourSeparationWitness.prohibition.claimBetween () ()).prohibited ∧
+    ¬ section9FourSeparationWitness.legislativeComponent := by
+  constructor
+  · exact ⟨True.intro, True.intro⟩
+  · intro h
+    exact h.1
 
 /-- The sixteen grounds expressly enumerated in subsection (3). Because
 the constitutional text says "including", this is a catalogue of named
