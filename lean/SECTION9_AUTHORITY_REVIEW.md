@@ -107,7 +107,7 @@ The code now separates `DanielsMadlangaMajorityHorizontalApplication` from `Dani
 **Authority:** *MEC for Education: KwaZulu-Natal and Others v Pillay* [2007] ZACC 21, paras 39–41, 69–72 and 138–139.  
 **Primary record:** [SAFLII judgment](https://www3.saflii.org/za/cases/ZACC/2007/21.html).
 
-The Court identifies the Promotion of Equality and Prevention of Unfair Discrimination Act 4 of 2000 (PEPUDA / the Equality Act) as the legislation contemplated by section 9(4). It holds that a claim brought under that Act must be determined within the Act's statutory framework unless the Act itself is challenged. The judgment also discusses the statutory definition of discrimination, the section 14 fairness factors, reasonable accommodation and the Equality Court's remedial powers.
+The Court identifies the Promotion of Equality and Prevention of Unfair Discrimination Act 4 of 2000 (PEPUDA / the Equality Act) as the legislation contemplated by section 9(4). *Pillay* holds that a claim actually brought under that Act must be determined within the Act's statutory framework. That proposition must not be inflated into an assertion that every private equality dispute has only one possible route: *King* later contains separate reasoning on the relationship between the Act and common-law public policy in testamentary cases. The judgment also discusses the statutory definition of discrimination, the section 14 fairness factors, reasonable accommodation and the Equality Court's remedial powers.
 
 The code now distinguishes:
 - `PillayEqualityActRoute`: a claim under the Equality Act, the absence or presence of a direct challenge to the Act, and the requirement to decide an unchallenged statutory claim within its statutory framework;
@@ -122,7 +122,13 @@ This statutory fairness model is not silently substituted for the constitutional
 
 The Court states that section 9(4) prohibits every person, including a testator, from unfairly discriminating against another person. At paras 140–141, it notes that section 36 justification requires a law of general application and expresses doubt whether unfair discrimination expressly prohibited by section 9(4) could itself be justified under section 36 without creating constitutional conflict. The Court also identifies the Equality Act as the legislation contemplated by section 9(4).
 
-The new `KingSection36Observation` records the caution and, crucially, records that the Court expressed doubt rather than announcing a final, universal holding. No theorem says that section 9(4) can never be limited. The precise scope of section 36 in relation to the different kinds of section 9 claims remains for further authority review. *Qwelane* demonstrates that section 36 can be relevant where the challenged Equality Act provision limits a different right, such as freedom of expression; that is not the same question as justifying the unfair discrimination prohibited by section 9(4).
+The new `KingSection36Observation` records Jafta J's majority caution and, crucially, preserves its non-final formulation. No theorem says that section 9(4) can never be limited. The precise scope of section 36 in relation to the different kinds of section 9 claims remains for further authority review.
+
+*King* also exposes a material route distinction:
+- Jafta J's majority at paragraph 41 holds that the Equality Act does not codify the common-law public-policy standard or the limits of freedom of testation; a common-law public-policy route is not barred merely because the Equality Act gives effect to section 9.
+- Victor AJ's separate concurrence at paragraphs 191–200 treats the Equality Act as the benchmark for private equality conduct and applies constitutional subsidiarity where the Act is unchallenged and gives effect to the right.
+
+These propositions are not merged. The new `KingJaftaMajorityCommonLawRoute` and `KingVictorConcurrenceSubsidiarityRoute` preserve their separate opinion sources. The common-law route is tied to the specific public-policy/freedom-of-testation context and is not a general licence to circumvent statutory causes of action. *Qwelane* demonstrates that section 36 can be relevant where the challenged Equality Act provision limits a different right, such as freedom of expression; that is not the same question as justifying the unfair discrimination prohibited by section 9(4).
 
 ### 7.5 Actor scope and the meaning of "person"
 
@@ -180,3 +186,19 @@ Sources: [Official Act page](https://www.gov.za/documents/promotion-equality-and
 ### 8.5 Acceptance position
 
 The register now separates majority and dissenting propositions for both *Mahlangu* and *Daniels*. The validator checks those attributions. The five Section 9 audit records and queue entries now point to the corrected declarations. All five remain PARTIAL / HISTORICAL_SOURCE_ONLY. The next acceptance gate is a fresh complete Lean build and all configured repository guards; no pass is claimed before the workflow completes.
+
+
+## 9. *King*: majority and concurrence on statutory subsidiarity
+
+The opinion-level audit of *King* requires more than the earlier section 36 qualification. The reported judgment identifies Mhlantla J's minority at paragraphs 1–88, Jafta J's majority at paragraphs 89–163, and Victor AJ's separate concurrence at paragraphs 164–246.
+
+Jafta J's majority at paragraph 41 states that the Equality Act does not codify the common-law public-policy standard or the limits of freedom of testation, and that the common-law route is not barred merely because the Equality Act gives effect to section 9. This is specific to the common-law public-policy challenge to a testamentary provision; it is not a general permission to evade a statutory cause of action.
+
+Victor AJ's concurrence at paragraphs 191–200 takes a distinct approach: for private equality conduct, the Equality Act is the benchmark, and constitutional subsidiarity prevents circumvention where the Act is unchallenged and gives effect to the right. This concurrence must not be folded into Jafta J's majority reasoning.
+
+The Lean model now separates:
+- `KingJaftaMajorityCommonLawRoute`: the majority's common-law public-policy route;
+- `KingVictorConcurrenceSubsidiarityRoute`: the concurrence's Equality Act benchmark and subsidiarity reasoning;
+- `KingSection36Observation`: Jafta J's majority's hypothetical, non-final section 36 caution.
+
+The register and validator require all three model anchors and preserve the opinion limitations. This also qualifies the earlier *Pillay* statutory-route model: a claim brought under the Equality Act must be dealt with under that Act, but *King* does not support a universal proposition that the Act extinguishes every distinct common-law public-policy route.
