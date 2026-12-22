@@ -273,6 +273,12 @@ def main() -> None:
             row[9] = audit["legal_currency_status"]
             row[2] = audit["clause_path"]
             audited_spans.add(key)
+            # Some explicitly unnumbered source markers introduce a numbered
+            # subsection. Their span is classified by the clause audit, but
+            # must still be acknowledged in the supplementary register.
+            source_key = (str(row[3]), int(row[4]), int(row[5]))
+            if source_key in unnumbered_by_span:
+                classified_unnumbered_spans.add(source_key)
         elif row[2] == "text":
             source_key = (str(row[3]), int(row[4]), int(row[5]))
             unnumbered = unnumbered_by_span.get(source_key)
