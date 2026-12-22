@@ -150,7 +150,7 @@ The South African Government's Act page identifies PEPUDA as Act 4 of 2000, reco
 
 The four new authority records are linked to bounded Lean models. All five Section 9 clause audit rows and remediation rows now carry the new authority anchors. All five remain PARTIAL / HISTORICAL_SOURCE_ONLY.
 
-The next acceptance gate is a fresh full Lean build and every repository guard. Legal work still outstanding includes full opinion-level treatment of *Mahlangu*, the precise section 8(2) application to different juristic and public entities, PEPUDA's post-April-2024 statutory currency and complete operation, section 36's boundaries, later treatment of *King*, and evidence-dependent application. Independent South African legal review remains necessary before any clause is marked complete.
+The full Lean build and configured repository guards have since passed on commit `209b81ccaa059ef90a6755ffeb5a8460c24097b1` (run [51191042169](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51191042169)). This is verification of the checked model and registers, not semantic closure. The next acceptance gate remains clause-by-clause source-to-model review, beginning with the next unresolved operative condition in constitutional order; legal work still outstanding includes the precise section 8(2) application to different juristic and public entities, section 36's boundaries, later treatment and evidence-dependent application. Independent South African legal review remains necessary before any clause is marked complete.
 
 
 ## 8. Critical opinion-attribution and actor-capacity correction (23 December 2026)
