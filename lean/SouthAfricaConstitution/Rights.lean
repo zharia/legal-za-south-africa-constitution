@@ -1759,12 +1759,160 @@ theorem section9_2_measure_requires_disadvantage_from_unfair_discrimination
     m.disadvantageArisesFromUnfairDiscrimination :=
   hAuthorised.2.2
 
+/-! ## Section 9(2): Van Heerden remedial-measure test -/
+
+/--
+The three requirements identified by the Constitutional Court majority in
+Minister of Finance v Van Heerden [2004] ZACC 3, para 37. The third limb
+records promotion of equality as an evaluative conclusion informed by the
+measure's reasonably likely effects in context. This is a bounded model of
+the majority's internal section 9(2) test, not a universal policy formula.
+-/
+structure VanHeerdenSection9TwoAssessment where
+  targetsPersonsDisadvantagedByUnfairDiscrimination : Prop
+  designedToProtectOrAdvanceThem : Prop
+  reasonablyLikelyToPromoteEquality : Prop
+  strictNecessityOfDifferentiationEstablished : Prop
+
+def VanHeerdenSection9TwoAssessment.satisfiesInternalTest
+    (a : VanHeerdenSection9TwoAssessment) : Prop :=
+  a.targetsPersonsDisadvantagedByUnfairDiscrimination ∧
+  a.designedToProtectOrAdvanceThem ∧
+  a.reasonablyLikelyToPromoteEquality
+
+theorem van_heerden_internal_test_requires_all_three_limbs
+    (a : VanHeerdenSection9TwoAssessment)
+    (h : a.satisfiesInternalTest) :
+    a.targetsPersonsDisadvantagedByUnfairDiscrimination ∧
+    a.designedToProtectOrAdvanceThem ∧
+    a.reasonablyLikelyToPromoteEquality := h
+
+/-- The majority rejected a strict necessity requirement. This witness
+keeps necessity visible as a diagnostic but outside the three-limb test. -/
+theorem van_heerden_section9_two_does_not_require_strict_necessity :
+    ∃ a : VanHeerdenSection9TwoAssessment,
+      a.satisfiesInternalTest ∧
+      ¬ a.strictNecessityOfDifferentiationEstablished := by
+  refine ⟨{
+    targetsPersonsDisadvantagedByUnfairDiscrimination := True
+    designedToProtectOrAdvanceThem := True
+    reasonablyLikelyToPromoteEquality := True
+    strictNecessityOfDifferentiationEstablished := False
+  }, ?_, ?_⟩
+  · exact ⟨True.intro, True.intro, True.intro⟩
+  · exact fun h => h
+
 /-- Section 9(3) gives examples of prohibited grounds; "including" makes
 the list non-exhaustive. -/
 inductive DiscriminationGround where
   | listed (ground : EqualityGround)
   | otherGround (description : String)
   deriving DecidableEq, Repr
+
+/-! ## Section 9(1), (3) and (5): Harksen discrimination sequence -/
+
+/--
+The initial Harksen differentiation inquiry: differentiation without a
+rational connection to a legitimate governmental purpose violates the
+equality-before-law guarantee. Harksen construed interim Constitution
+s 8(1); later Constitutional Court decisions use the sequence in applying
+the 1996 Constitution's s 9. It is not a substitute for the later unfairness
+and section 9(2) inquiries.
+-/
+structure HarksenDifferentiationAssessment where
+  differentiatesPeopleOrCategories : Prop
+  rationalConnectionToLegitimateGovernmentPurpose : Prop
+
+def HarksenDifferentiationAssessment.violatesEqualityBeforeLaw
+    (a : HarksenDifferentiationAssessment) : Prop :=
+  a.differentiatesPeopleOrCategories ∧
+  ¬ a.rationalConnectionToLegitimateGovernmentPurpose
+
+theorem harksen_differentiation_without_rational_connection_violates_equality_before_law
+    (a : HarksenDifferentiationAssessment)
+    (hDifferent : a.differentiatesPeopleOrCategories)
+    (hNoRationalConnection : ¬ a.rationalConnectionToLegitimateGovernmentPurpose) :
+    a.violatesEqualityBeforeLaw :=
+  ⟨hDifferent, hNoRationalConnection⟩
+
+/-- Harksen's objective route for an unspecified/analogous ground. The
+ground must rest on attributes or characteristics with the potential to
+impair fundamental human dignity or to affect persons adversely in a
+comparably serious manner. -/
+structure HarksenGroundAssessment where
+  ground : DiscriminationGround
+  differentiation : Prop
+  unspecifiedGroundHasDignityOrComparableSeriousImpact : Prop
+
+def HarksenGroundAssessment.discriminationEstablished
+    (a : HarksenGroundAssessment) : Prop :=
+  a.differentiation ∧
+    (match a.ground with
+     | .listed _ => True
+     | .otherGround _ => a.unspecifiedGroundHasDignityOrComparableSeriousImpact)
+
+theorem harksen_listed_ground_establishes_discrimination
+    (a : HarksenGroundAssessment)
+    (hListed : ∃ ground, a.ground = .listed ground)
+    (hDifferent : a.differentiation) :
+    a.discriminationEstablished := by
+  rcases hListed with ⟨ground, rfl⟩
+  exact ⟨hDifferent, True.intro⟩
+
+theorem harksen_unspecified_ground_requires_dignity_or_comparable_serious_impact
+    (a : HarksenGroundAssessment)
+    (hUnspecified : ∃ description, a.ground = .otherGround description)
+    (hDifferent : a.differentiation)
+    (hGroundQualifies : a.unspecifiedGroundHasDignityOrComparableSeriousImpact) :
+    a.discriminationEstablished := by
+  rcases hUnspecified with ⟨description, rfl⟩
+  exact ⟨hDifferent, hGroundQualifies⟩
+
+/-- For an unspecified ground, the claimant must establish unfairness;
+the impact on the complainant and others in the same situation is the
+primary focus. This record makes both the burden and the impact inquiry
+visible without pretending that the assessment is mechanically decidable. -/
+structure HarksenUnspecifiedGroundUnfairnessAssessment where
+  discriminationEstablished : Prop
+  impactOnComplainantAndOthersConsidered : Prop
+  complainantEstablishesUnfairness : Prop
+
+def HarksenUnspecifiedGroundUnfairnessAssessment.supportsUnfairnessFinding
+    (a : HarksenUnspecifiedGroundUnfairnessAssessment) : Prop :=
+  a.discriminationEstablished ∧
+  a.impactOnComplainantAndOthersConsidered ∧
+  a.complainantEstablishesUnfairness
+
+theorem harksen_unspecified_ground_requires_complainant_unfairness_proof
+    (a : HarksenUnspecifiedGroundUnfairnessAssessment)
+    (h : a.supportsUnfairnessFinding) :
+    a.complainantEstablishesUnfairness :=
+  h.2.2
+
+/--
+National Coalition's substantive-equality propositions: equality is not
+uniformity; it requires equal concern and respect while recognising
+difference, and difference must not become a basis for exclusion,
+marginalisation, stigma or punishment. This is a statement of the judgment's
+principle, not a complete adjudicative test.
+-/
+structure NationalCoalitionSubstantiveEqualityPrinciple where
+  equalConcernAndRespect : Prop
+  uniformTreatmentNotRequired : Prop
+  differenceNotGroundForExclusionMarginalisationStigmaOrPunishment : Prop
+
+def NationalCoalitionSubstantiveEqualityPrinciple.capturesCoreProposition
+    (p : NationalCoalitionSubstantiveEqualityPrinciple) : Prop :=
+  p.equalConcernAndRespect ∧
+  p.uniformTreatmentNotRequired ∧
+  p.differenceNotGroundForExclusionMarginalisationStigmaOrPunishment
+
+theorem national_coalition_substantive_equality_has_three_distinct_propositions
+    (p : NationalCoalitionSubstantiveEqualityPrinciple)
+    (h : p.capturesCoreProposition) :
+    p.equalConcernAndRespect ∧
+    p.uniformTreatmentNotRequired ∧
+    p.differenceNotGroundForExclusionMarginalisationStigmaOrPunishment := h
 
 /-- Direct and indirect unfair discrimination are both within sections 9(3)
 and 9(4); the actor determines which subsection supplies the prohibition. -/
