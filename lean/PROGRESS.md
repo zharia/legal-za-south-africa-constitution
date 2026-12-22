@@ -1,3 +1,11 @@
+## 22 December 2026 — Unnumbered source-marker completeness and Section 24
+
+- Scanned all 14 pinned English Markdown source files for explicit `unnumbered` markers. Three operative spans were absent from the register: Section 1's opening state-character statement, Section 24(1)'s introductory rights span, and Section 38(1)'s opening standing/remedy span.
+- Added records U122–U124 with exact file/line spans and links to the existing formal models. The register now has 124 contiguous records; `MODEL_SCOPE_RECONCILED` rises from 41 to 44.
+- Strengthened the unnumbered-register validator to scan the source corpus and require every explicit unnumbered marker to be covered by a record. This catches omissions that contiguous record IDs and expected counts cannot detect.
+- Section 24: added duplicate-free and exhaustive-relative-to-type proofs for the three environmental-measure constructors, plus a theorem explicitly connecting the justifiable economic/social development qualification to the sustainable-development/resource-use measure. Updated clause/review mappings, theorem guard and remediation queue.
+- The 239 numbered Chapter 2 rows remain PARTIAL/HISTORICAL_SOURCE_ONLY; these source inventory and structural proof improvements do not close the underlying legal review.
+
 ## 22 December 2026 — Sections 23, 25, 28 and 35 catalogue completeness
 
 - Section 23: added duplicate-free and constructor-exhaustive proofs for all ten LabourRight categories.
