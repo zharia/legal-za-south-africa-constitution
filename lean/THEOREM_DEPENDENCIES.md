@@ -351,22 +351,31 @@ juristic-person entitlement inquiries into the same test.
 
 ## Section 9(3)–(5): discrimination
 
-The equality model now distinguishes the constitutional prohibition's source
-from its substantive elements:
+The equality model distinguishes actor classification, the source of a
+constitutional prohibition and the substantive elements of a prohibited act:
 
-- `DiscriminationClaim.prohibitionSource` maps State conduct to section
-  9(3), and conduct by any other person to section 9(4).
-- `DiscriminationClaim.prohibited` requires both an actual discrimination
-  event and unfairness.
-- `section9_no_prohibition_without_discrimination` and
+- `DiscriminationActor` stores State capacity, natural-person status,
+  juristic-person status and section 9(4) person status as independent inputs.
+  The model does not infer the last classification from the others.
+- `DiscriminationClaim.prohibitionSources` records section 9(3) where State
+  capacity is established and section 9(4) where person status is established;
+  both routes may apply to one actor where the legal classification supports
+  both.
+- `DiscriminationClaim.hasProhibitionSource` requires at least one applicable
+  route. `DiscriminationClaim.prohibited` then requires that route together
+  with an actual discrimination event and unfairness.
+- `section9_no_prohibition_without_prohibition_source`,
+  `section9_no_prohibition_without_discrimination` and
   `section9_no_prohibition_without_unfairness` establish the corresponding
   negative consistency constraints.
 - `ListedGroundDiscrimination` remains separately typed over the sixteen
-  enumerated grounds, preserving section 9(5)'s rebuttable fairness
-  presumption without extending it automatically to other grounds.
+  enumerated grounds. Its conversion to a generic prohibited claim is
+  conditional on an applicable actor route, so section 9(5)'s rebuttable
+  unfairness presumption does not itself create a prohibition source.
 
-The model does not decide whether discrimination occurred or whether it was
-unfair; those remain evidence- and context-dependent legal assessments.
+The model does not decide whether a real actor is a State actor or a "person"
+for section 9(4), whether discrimination occurred, or whether it was unfair;
+those remain legal, evidential and context-dependent assessments.
 
 
 CI now guards the section 8 and section 9 theorem names as source anchors,
@@ -375,6 +384,7 @@ including `section8_two_private_duty_confined_to_applicable_extent`,
 `section8_four_no_entitlement_without_both_compatibilities`,
 `section9_three_state_prohibition_source`,
 `section9_four_person_prohibition_source`,
+`section9_no_prohibition_without_prohibition_source`,
 `section9_no_prohibition_without_discrimination` and
 `section9_no_prohibition_without_unfairness`. This protects the documented
 proof chain against accidental deletion or renaming; it does not prove that
