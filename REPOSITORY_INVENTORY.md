@@ -1,6 +1,6 @@
 # Repository inventory and artefact map
 
-**Snapshot date:** 19 December 2026  
+**Snapshot date:** 22 December 2026  
 **Execution branch:** `master`  
 **Purpose:** initial M0 inventory of the constitutional source corpus, formal model, legal/audit registers, ontology, website and verification/deployment machinery.
 
@@ -11,7 +11,7 @@ This is a navigational inventory, not a certification that every source, transla
 | Area | Location | Contents / role | Canonical control |
 |---|---|---|---|
 | Constitutional language corpora | `en/`, `af/`, `nr/`, `nso/`, `ss/`, `st/`, `tn/`, `ts/`, `ve/`, `xh/`, `zu/` | Eleven textual-language directories, each carrying chapter and schedule material. The English corpus is the formalisation baseline. | `lean/SOURCE_MANIFEST.tsv`; language-by-language completeness and provenance audit remains M1 work. |
-| Formal model | `lean/SouthAfricaConstitution.lean`, `lean/SouthAfricaConstitution/**/*.lean` | Lean 4 model, domain modules, schedule models, detailed rights and theorem declarations. | `lean/lakefile.toml`, `lean/lean-toolchain`, `lean/PROGRESS.md`. |
+| Formal model | `lean/SouthAfricaConstitution.lean`, `lean/SouthAfricaConstitution/**/*.lean` | Lean 4 model, domain modules, schedule models, detailed rights and theorem declarations. | `lean/lakefile.toml`, `lean/lean-toolchain`, `lean/PROGRESS.md`, `lean/FORMALISATION_RECON_AUDIT.md`. |
 | Clause/provision inventory | `lean/PROVISION_COVERAGE.tsv`, `lean/CLAUSE_COVERAGE.tsv`, `lean/PROVISION_VARIANTS.tsv` | Section index, source-span register and suffix-bearing provision identities. | `lean/scripts/check-provision-index.sh`, `check-clause-coverage.py`, generators and CI. |
 | Chapter audits | `lean/CHAPTER1_CLAUSE_AUDIT.tsv` through `CHAPTER14_CLAUSE_AUDIT.tsv` | Fourteen clause-level source-to-model audit ledgers. | Chapter-specific validators in `lean/scripts/`. |
 | Schedule and annexure source inventory | `lean/SCHEDULE_COVERAGE.tsv`, `lean/SCHEDULE1_CLAUSE_AUDIT.tsv`, `lean/SCHEDULE2_CLAUSE_AUDIT.tsv`, `lean/SCHEDULE3_CLAUSE_AUDIT.tsv`, `lean/SCHEDULE45_CLAUSE_AUDIT.tsv`, `lean/SCHEDULE6_CLAUSE_AUDIT.tsv`, `lean/SCHEDULE1A_CLAUSE_AUDIT.tsv`, `lean/SCHEDULE6AB_CLAUSE_AUDIT.tsv`, `lean/SCHEDULE7_CLAUSE_AUDIT.tsv` | Ten schedule files and four annexures are inventoried with source line counts and model links. Schedule 1 has six MODELLED textual items but remains PARTIAL; Schedule 2 has six MODELLED oath items; Schedule 3 has thirteen PARTIAL election items; Schedules 4–5 have 83 PARTIAL functional-area entries; Schedule 6 has four MODELLED and twenty-four PARTIAL items; Schedule 1A, Schedules 6A/6B, Schedule 7 and Annexures A–D retain bounded partial/source or lifecycle audits. All fourteen schedule/annexure source files have item-level or bounded audits, while schedule-level completion and current-law checks remain open. | `lean/scripts/check-schedule-coverage.py`; CI also checks ontology mapping. |
