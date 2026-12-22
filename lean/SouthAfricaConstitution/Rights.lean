@@ -1920,10 +1920,6 @@ theorem national_coalition_substantive_equality_has_three_distinct_propositions
 
 /-! ## Later section 9 authorities: scope, impact, statutory route and limits -/
 
-/-- *Mahlangu* clarifies that the rationality limb is relevant when an
-equality challenge invokes both section 9(1) and section 9(3). A claim
-confined to section 9(3)'s unfair-discrimination prohibition does not
-require the preliminary section 9(1) rationality inquiry. -/
 /-- Jafta J's dissent in *Mahlangu* [2020] ZACC 24, paras 152–157,
 sets out a route-specific account of the Harksen sequence. This is recorded
 as dissenting reasoning, not attributed to Victor AJ's majority judgment
