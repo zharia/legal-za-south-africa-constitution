@@ -2324,3 +2324,19 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Preserved the two section 32(1) access limbs: State-held information does not require a rights-purpose nexus; information held by another person must be required for the exercise or protection of rights. The existing theorems continue to prove these distinct conditions.
 - Updated the Section 32 review log and all four Chapter 2 audit/remediation rows. Audit/queue source-key, declaration, operative-assessment, gap and currency parity is exact (4/4); all new declaration references were independently checked against the Lean source.
 - All four records remain PARTIAL / HISTORICAL_SOURCE_ONLY. The content and adequacy of implementing legislation, scope of information held, third-party rights-purpose threshold, exclusions, privacy/confidentiality interaction, statutory remedies, current-law concordance and factual application remain open. Full CI for the Section 32 model and combined repository state is pending.
+
+
+## Section 32 — successful build and repository validation (22 December 2026)
+
+- Full Lean build and repository validators passed for the Section 32 model and audit/queue changes on commit `278fc1a6af9f25ee591547cf2198e731e3826651`.
+- The subsequent combined Section 28–32 documentation state also passed full Lean build and repository validators on commit `143f47fb8fb5c25d5411b45942ad71a2b47b05a8`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50997010507). Deployment workflow completed successfully; the deploy stage was skipped by its conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50997011738).
+- The Section 32 model remains a source-text abstraction. Successful validation does not establish the adequacy of implementing legislation, the validity of a particular refusal, or factual compliance. All four records remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+## Section 33 — administrative-action rights and implementation framework separated (22 December 2026)
+
+- Reviewed the existing model and identified the same structural conflation previously corrected in Section 32: individual administrative-action conditions and the State's legislative implementation duty were fields in one structure, despite being distinct constitutional obligations.
+- Refactored `AdministrativeActionRight` to contain only the conditional standards for a particular action: lawfulness, reasonableness and procedural fairness, with written reasons additionally conditional on adverse effect on rights.
+- Introduced a separate `AdministrativeJusticeImplementation` structure for the mandatory national legislative framework. It separately records review by a court or, where appropriate, an independent and impartial tribunal; a State duty to give effect to subsections (1) and (2); and promotion of efficient administration.
+- Added direct proof anchors for each of the four implementation requirements. The no-action theorem now establishes that action-specific conditions are not engaged when no administrative action occurs; it no longer derives legislative duties from the action-right structure.
+- Updated the Section 33 review log and all six Chapter 2 audit/remediation rows. Exact source-key, declaration, operative-assessment, gap and currency parity is verified (6/6); all new declaration references were checked against the Lean source files.
+- All six records remain PARTIAL / HISTORICAL_SOURCE_ONLY. The definition and scope of administrative action, PAJA and other implementing law, substantive review standards, adverse-effect threshold, tribunal appropriateness/independence, remedies, current-law concordance and factual application remain open. Full CI for the Section 33 changes is pending.
