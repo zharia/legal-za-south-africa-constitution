@@ -161,6 +161,7 @@ CHAIN_ANCHORS = {
         "section30_universal_model_instantiates_each_activity_right",
         "section31_universal_model_instantiates_community_member_record",
         "section13_every_included_prohibition_is_universal",
+        "section13_prohibition_catalogue_is_duplicate_free",
     ],
     "SouthAfricaConstitution/Interpretation.lean": [
         "hyundai_prefers_reasonably_available_constitutional_meaning",
