@@ -190,6 +190,7 @@ def check_chronological_replay_matrix() -> None:
     require("SouthAfricaConstitution/Parliament.lean", [
         "TenthAmendmentLegislatureComposition.valid",
         "TenthAmendmentMembershipLoss.valid",
+        "tenth_amendment_qualifying_party_change_preserves_membership",
         "TenthAmendmentPartyChangeRetention.valid",
         "tenth_amendment_party_change_requires_ten_percent",
         "TenthAmendmentPartyReorganisation.valid",
