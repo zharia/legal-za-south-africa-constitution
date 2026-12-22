@@ -46,6 +46,43 @@ def section12IntegrityGuarantees : List BodilyIntegrityGuarantee :=
 theorem section12_has_three_integrity_guarantees :
     section12IntegrityGuarantees.length = 3 := by rfl
 
+/-- The two umbrella rights named by section 12(1) and (2). -/
+inductive Section12UmbrellaRight where
+  | freedomAndSecurity
+  | bodilyAndPsychologicalIntegrity
+  deriving DecidableEq, Repr
+
+/-- Section 12(1)'s five listed protections are components of the
+freedom-and-security umbrella right. This is a structural inclusion
+relationship; it does not assert that the component predicates entail
+one another or exhaust every possible aspect of the umbrella right. -/
+def FreedomSecurityProtection.parentRight
+    (_protection : FreedomSecurityProtection) : Section12UmbrellaRight :=
+  .freedomAndSecurity
+
+/-- Section 12(2)'s three listed guarantees are components of the bodily
+and psychological integrity umbrella right. -/
+def BodilyIntegrityGuarantee.parentRight
+    (_guarantee : BodilyIntegrityGuarantee) : Section12UmbrellaRight :=
+  .bodilyAndPsychologicalIntegrity
+
+theorem section12_1_all_listed_protections_belong_to_freedom_and_security :
+    ∀ protection ∈ section12FreedomSecurityProtections,
+      protection.parentRight = .freedomAndSecurity := by
+  intro protection _membership
+  cases protection <;> rfl
+
+theorem section12_2_all_listed_guarantees_belong_to_bodily_and_psychological_integrity :
+    ∀ guarantee ∈ section12IntegrityGuarantees,
+      guarantee.parentRight = .bodilyAndPsychologicalIntegrity := by
+  intro guarantee _membership
+  cases guarantee <;> rfl
+
+theorem section12_umbrella_rights_are_distinct :
+    Section12UmbrellaRight.freedomAndSecurity ≠
+      Section12UmbrellaRight.bodilyAndPsychologicalIntegrity := by
+  decide
+
 /-- Section 12's express guarantees, universally quantified over persons.
 The eight included protections are represented as distinct entitlements:
 the first five belong to section 12(1), and the latter three to section
