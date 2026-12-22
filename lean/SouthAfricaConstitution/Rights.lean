@@ -1116,6 +1116,7 @@ structure EmergencyExtension where
   totalMembers : Nat
   publicDebateHeld : Prop
   durationMonths : Nat
+  adoptedByNationalAssemblyResolution : Prop
 
 def EmergencyExtension.valid (e : EmergencyExtension) : Prop :=
   e.publicDebateHeld ∧
@@ -1123,10 +1124,11 @@ def EmergencyExtension.valid (e : EmergencyExtension) : Prop :=
   e.durationMonths ≤ maximumEmergencyExtensionMonths ∧
   0 < e.totalMembers ∧
   e.votesFor ≤ e.totalMembers ∧
-  if e.isFirstExtension then
+  (if e.isFirstExtension then
     e.votesFor * 2 > e.totalMembers
   else
-    e.votesFor * 100 ≥ e.totalMembers * 60
+    e.votesFor * 100 ≥ e.totalMembers * 60) ∧
+  e.adoptedByNationalAssemblyResolution
 
 theorem valid_emergency_extension_has_public_debate
     (e : EmergencyExtension) (h : e.valid) : e.publicDebateHeld := h.1
@@ -1135,12 +1137,29 @@ theorem valid_emergency_extension_at_most_three_months
     (e : EmergencyExtension) (h : e.valid) :
     e.durationMonths ≤ 3 := h.2.2.1
 
+theorem valid_emergency_extension_is_national_assembly_resolution
+    (e : EmergencyExtension) (h : e.valid) :
+    e.adoptedByNationalAssemblyResolution :=
+  h.2.2.2.2.2.2
+
 /-- Section 37(3): the validity of each emergency measure is judicially reviewable. -/
 inductive ReviewableEmergencyMatter where
   | declaration
   | extension
   | legislationOrExecutiveAction
   deriving DecidableEq, Repr
+
+/-- Section 37(3): a competent court may determine the validity of each
+listed emergency matter. This records the review route without asserting
+that a challenge will succeed. -/
+structure EmergencyJudicialReview where
+  courtIsCompetent : Prop
+  matter : ReviewableEmergencyMatter
+  courtMayDetermineValidity : Prop
+
+def EmergencyJudicialReview.withinSection37Three
+    (r : EmergencyJudicialReview) : Prop :=
+  r.courtIsCompetent ∧ r.courtMayDetermineValidity
 
 /-- Conditions for derogation legislation under section 37(4)–(5). -/
 structure EmergencyDerogation where
@@ -1247,12 +1266,13 @@ structure EmergencyDetentionSafeguards where
   detaineeMayChooseLegalRepresentative : Prop
   legalVisitsAllowedAtReasonableTimes : Prop
   initialCourtReviewWithinDays : Nat
+  initialCourtReviewAsSoonAsReasonablyPossible : Prop
   courtReleasesUnlessContinuedDetentionNecessary : Prop
   detaineeMayAppearPersonally : Prop
   detaineeMayBeRepresentedAtReview : Prop
   detaineeMayMakeRepresentations : Prop
   writtenReasonsPresentedByState : Prop
-  writtenReasonsProvidedAtLeastDaysBeforeReview : Nat
+  writtenReasonsCopyGivenToDetaineeAtLeastDaysBeforeReview : Nat
 
 def EmergencyDetentionSafeguards.valid
     (s : EmergencyDetentionSafeguards) : Prop :=
@@ -1265,28 +1285,43 @@ def EmergencyDetentionSafeguards.valid
   s.detaineeMayChooseLegalRepresentative ∧
   s.legalVisitsAllowedAtReasonableTimes ∧
   s.initialCourtReviewWithinDays ≤ 10 ∧
+  s.initialCourtReviewAsSoonAsReasonablyPossible ∧
   s.courtReleasesUnlessContinuedDetentionNecessary ∧
   s.detaineeMayAppearPersonally ∧
   s.detaineeMayBeRepresentedAtReview ∧
   s.detaineeMayMakeRepresentations ∧
   s.writtenReasonsPresentedByState ∧
-  s.writtenReasonsProvidedAtLeastDaysBeforeReview ≥ 2
+  s.writtenReasonsCopyGivenToDetaineeAtLeastDaysBeforeReview ≥ 2
 
 /-- A further review may be sought once ten days have elapsed since the
 previous review; release remains mandatory unless continued detention is
 still necessary to restore peace and order. -/
 structure RepeatedEmergencyDetentionReview where
   daysSincePreviousReview : Nat
+  detaineeMayApplyForFurtherReview : Prop
   courtReleasesUnlessStillNecessary : Prop
-  detaineeMayAppearAndMakeRepresentations : Prop
+  detaineeMayAppearPersonally : Prop
+  detaineeMayBeRepresentedByLegalPractitioner : Prop
+  detaineeMayMakeRepresentations : Prop
   stateProvidesWrittenReasons : Prop
+  writtenReasonsCopyGivenToDetaineeAtLeastDaysBeforeReview : Nat
 
 def RepeatedEmergencyDetentionReview.valid
     (r : RepeatedEmergencyDetentionReview) : Prop :=
   r.daysSincePreviousReview ≥ 10 ∧
+  r.detaineeMayApplyForFurtherReview ∧
   r.courtReleasesUnlessStillNecessary ∧
-  r.detaineeMayAppearAndMakeRepresentations ∧
-  r.stateProvidesWrittenReasons
+  r.detaineeMayAppearPersonally ∧
+  r.detaineeMayBeRepresentedByLegalPractitioner ∧
+  r.detaineeMayMakeRepresentations ∧
+  r.stateProvidesWrittenReasons ∧
+  r.writtenReasonsCopyGivenToDetaineeAtLeastDaysBeforeReview ≥ 2
+
+theorem valid_repeated_emergency_review_preserves_application_right
+    (r : RepeatedEmergencyDetentionReview)
+    (h : r.valid) :
+    r.detaineeMayApplyForFurtherReview :=
+  h.2.1
 
 /-- Section 37(7): release bars re-detention on the same grounds unless a
 court is first shown good cause. -/
