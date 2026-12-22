@@ -1083,6 +1083,58 @@ def section16ExpressionGuarantees : List ExpressionGuarantee :=
 theorem section16_has_five_expression_guarantees :
     section16ExpressionGuarantees.length = 5 := by rfl
 
+/-- Section 16(1): everyone holds the general expression right and each
+expressly included form. The inclusion list does not exhaust all possible
+expression interests or settle their doctrinal scope. -/
+structure Section16UniversalExpressionRights (Person : Type) where
+  freedomOfExpression : Person → Prop
+  freedomOfPressAndOtherMedia : Person → Prop
+  freedomToReceiveOrImpartInformationAndIdeas : Person → Prop
+  freedomOfArtisticCreativity : Person → Prop
+  academicFreedom : Person → Prop
+  freedomOfScientificResearch : Person → Prop
+  everyoneHasFreedomOfExpression : ∀ person, freedomOfExpression person
+  everyoneHasFreedomOfPressAndOtherMedia :
+    ∀ person, freedomOfPressAndOtherMedia person
+  everyoneMayReceiveOrImpartInformationAndIdeas :
+    ∀ person, freedomToReceiveOrImpartInformationAndIdeas person
+  everyoneHasFreedomOfArtisticCreativity :
+    ∀ person, freedomOfArtisticCreativity person
+  everyoneHasAcademicFreedom : ∀ person, academicFreedom person
+  everyoneHasFreedomOfScientificResearch :
+    ∀ person, freedomOfScientificResearch person
+
+theorem section16_everyone_has_freedom_of_expression
+    (g : Section16UniversalExpressionRights Person) (person : Person) :
+    g.freedomOfExpression person :=
+  g.everyoneHasFreedomOfExpression person
+
+theorem section16_everyone_has_press_and_media_freedom
+    (g : Section16UniversalExpressionRights Person) (person : Person) :
+    g.freedomOfPressAndOtherMedia person :=
+  g.everyoneHasFreedomOfPressAndOtherMedia person
+
+theorem section16_everyone_may_receive_or_impart_information_and_ideas
+    (g : Section16UniversalExpressionRights Person) (person : Person) :
+    g.freedomToReceiveOrImpartInformationAndIdeas person :=
+  g.everyoneMayReceiveOrImpartInformationAndIdeas person
+
+theorem section16_everyone_has_artistic_creativity_freedom
+    (g : Section16UniversalExpressionRights Person) (person : Person) :
+    g.freedomOfArtisticCreativity person :=
+  g.everyoneHasFreedomOfArtisticCreativity person
+
+theorem section16_everyone_has_academic_freedom
+    (g : Section16UniversalExpressionRights Person) (person : Person) :
+    g.academicFreedom person :=
+  g.everyoneHasAcademicFreedom person
+
+theorem section16_everyone_has_scientific_research_freedom
+    (g : Section16UniversalExpressionRights Person) (person : Person) :
+    g.freedomOfScientificResearch person :=
+  g.everyoneHasFreedomOfScientificResearch person
+
+
 /-- Section 16(2): these categories are outside the protection conferred by
 section 16(1), with the incitement-to-harm element required for the hatred limb. -/
 structure ExpressionExclusion where
