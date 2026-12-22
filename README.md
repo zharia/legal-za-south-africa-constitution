@@ -47,7 +47,7 @@ The chronological amendment replay is an important prerequisite, not the complet
 - individual clause-to-model semantic closure across Chapter 2 sections 7–39 (the second-pass review is complete, but all 239 numbered rows remain partial), including the 108 unassessed Section 7(2) right/duty combinations and finite catalogue/holder alignment in Sections 13, 15–17 and 19;
 - provision-version and date-indexed current-law semantics, including commencement, savings and transitional effects;
 - complete primary-source provenance and cryptographic hashes for the Constitution and its amending instruments;
-- clause-to-model semantic relevance and completeness, beyond declaration-name resolution, including all unnumbered operative-text spans;
+- clause-to-model semantic relevance and completeness, beyond declaration-name resolution, including all unnumbered operative-text spans; the 1,555-row remediation queue is reconciled exactly to all thirteen chapter audits but remains an open work inventory;
 - ontology coverage, proof assumptions and dependency strength;
 - source corpus, translation, schedule, annexure and unnumbered-span reconciliation; and
 - a final bounded source-to-model recheck and independent legal review.
