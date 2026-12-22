@@ -2435,3 +2435,18 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Added an explicit inventory and completeness proof for the three Section 39(3) sources of additional rights: common law, customary law and legislation. Retained the condition that an additional right is preserved only to the extent it is consistent with the Bill of Rights.
 - Reconciled all six Section 39 audit/remediation records with clause-specific references and updated the review log. Audit/queue parity is exact (6/6), and all review-log declaration references resolve to Lean source.
 - Section 39 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The meaning and weight of interpretive values, international-law hierarchy, foreign-law methodology, doctrinal development, additional-right recognition/consistency, binding precedent and fact-specific application remain open. Full CI for the Section 39 changes is pending.
+
+
+## Section 39 — successful full verification (22 December 2026)
+
+- Full Lean build and all repository validators passed for the Section 39 interpretive-duty distinctions, completeness proofs, six reconciled audit/queue rows and updated review log on commit `405b598468fb53154e29789441765607c68e73d0`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51002487020).
+- Deployment pre-check passed; deployment was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51002488393).
+- Section 39 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Compilation and category proofs do not settle interpretive doctrine or the weight of particular authorities.
+
+## Section 40 — three-sphere constitutional structure reviewed (22 December 2026)
+
+- Reviewed the existing Section 40 model before changing it. The three sphere constructors, the distinctiveness/interdependence/interrelationship predicate, and per-sphere Chapter 3 compliance model were already present; no duplicate structures were added.
+- Added `government_every_constitutional_sphere_is_listed`, proving that every member of the three-way `Sphere` type appears in the canonical `spheres` list.
+- Reconciled both Section 40 audit and remediation records to the completeness proof and existing operative predicates. The subsection (2) record retains the distinction between observing Chapter 3 principles and conducting activities within Chapter 3 parameters.
+- Audit/queue parity is exact (2/2). The Chapter 3 audit file is updated; no separate Chapter 3 section-review-log artifact exists in the repository, so the review is recorded here and in the project milestone.
+- Section 40 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The legal content of distinctiveness, interdependence and interrelationship, competence allocation, institutional attribution, remedies and factual compliance remain open. Full CI for Section 40 is pending.
