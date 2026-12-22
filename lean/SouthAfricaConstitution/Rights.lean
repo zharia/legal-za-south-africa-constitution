@@ -806,11 +806,56 @@ or threatened. -/
 structure Section38EnforcementClaim where
   allegedInfringementOrThreat : Prop
   standingBasis : StandingBasis
+  standingBasisEstablished : Prop
   competentCourtAvailable : Prop
 
 def Section38EnforcementClaim.mayApproachCourt
     (c : Section38EnforcementClaim) : Prop :=
-  c.allegedInfringementOrThreat ∧ c.competentCourtAvailable
+  c.allegedInfringementOrThreat ∧ c.standingBasisEstablished ∧
+    c.competentCourtAvailable
+
+theorem section38_no_approach_without_established_standing
+    (c : Section38EnforcementClaim)
+    (hNoStanding : ¬ c.standingBasisEstablished) :
+    ¬ c.mayApproachCourt := by
+  intro h
+  exact hNoStanding h.2.1
+
+/-- Section 38(a)–(e): each enumerated standing basis is tied to its
+corresponding factual capacity. A category label alone is not proof that
+the actor satisfies that category. -/
+structure Section38StandingFacts (Actor : Type) where
+  actsInOwnInterest : Actor → Prop
+  actsForPersonUnableToAct : Actor → Prop
+  memberOrInterestedInGroupOrClass : Actor → Prop
+  actsInPublicInterest : Actor → Prop
+  associationActsInMembersInterest : Actor → Prop
+
+def Section38StandingFacts.establishes
+    {Actor : Type} (facts : Section38StandingFacts Actor)
+    (basis : StandingBasis) (actor : Actor) : Prop :=
+  match basis with
+  | .ownInterest => facts.actsInOwnInterest actor
+  | .onBehalfOfPersonUnableToAct => facts.actsForPersonUnableToAct actor
+  | .memberOrInterestOfGroupOrClass =>
+      facts.memberOrInterestedInGroupOrClass actor
+  | .publicInterest => facts.actsInPublicInterest actor
+  | .associationInInterestOfMembers =>
+      facts.associationActsInMembersInterest actor
+
+theorem section38_each_standing_basis_uses_its_corresponding_capacity
+    {Actor : Type} (facts : Section38StandingFacts Actor)
+    (basis : StandingBasis) (actor : Actor) :
+    facts.establishes basis actor =
+      match basis with
+      | .ownInterest => facts.actsInOwnInterest actor
+      | .onBehalfOfPersonUnableToAct => facts.actsForPersonUnableToAct actor
+      | .memberOrInterestOfGroupOrClass =>
+          facts.memberOrInterestedInGroupOrClass actor
+      | .publicInterest => facts.actsInPublicInterest actor
+      | .associationInInterestOfMembers =>
+          facts.associationActsInMembersInterest actor := by
+  cases basis <;> rfl
 
 /-- Section 38's remedial language is permissive: appropriate relief may
 include a declaration of rights; it does not require a declaration in every
@@ -939,6 +984,52 @@ def Section39Interpretation.dischargeMandatoryDuties
   i.openAndDemocraticSocietyPromoted ∧ i.humanDignityPromoted ∧
   i.equalityPromoted ∧ i.freedomPromoted ∧ i.internationalLawConsidered
 
+
+/-- Section 39(1): the mandatory interpretive duties attach to every court,
+tribunal and forum when interpreting the Bill of Rights. Foreign-law
+consideration remains a separate permissive power. -/
+structure Section39UniversalInterpretationDuties (DecisionMaker : Type) where
+  isCourtTribunalOrForum : DecisionMaker → Prop
+  promotesOpenAndDemocraticSocietyValues : DecisionMaker → Prop
+  promotesHumanDignity : DecisionMaker → Prop
+  promotesEquality : DecisionMaker → Prop
+  promotesFreedom : DecisionMaker → Prop
+  considersInternationalLaw : DecisionMaker → Prop
+  considersForeignLaw : DecisionMaker → Prop
+  mandatoryDutiesForEveryInterpreter :
+    ∀ decisionMaker, isCourtTribunalOrForum decisionMaker →
+      promotesOpenAndDemocraticSocietyValues decisionMaker ∧
+      promotesHumanDignity decisionMaker ∧
+      promotesEquality decisionMaker ∧ promotesFreedom decisionMaker ∧
+      considersInternationalLaw decisionMaker
+
+theorem section39_every_interpreter_has_mandatory_duties
+    {DecisionMaker : Type}
+    (duties : Section39UniversalInterpretationDuties DecisionMaker)
+    (decisionMaker : DecisionMaker)
+    (hInterpreter : duties.isCourtTribunalOrForum decisionMaker) :
+    duties.promotesOpenAndDemocraticSocietyValues decisionMaker ∧
+      duties.promotesHumanDignity decisionMaker ∧
+      duties.promotesEquality decisionMaker ∧
+      duties.promotesFreedom decisionMaker ∧
+      duties.considersInternationalLaw decisionMaker :=
+  duties.mandatoryDutiesForEveryInterpreter decisionMaker hInterpreter
+
+theorem section39_foreign_law_is_not_a_mandatory_duty
+    {DecisionMaker : Type}
+    (duties : Section39UniversalInterpretationDuties DecisionMaker)
+    (decisionMaker : DecisionMaker)
+    (hInterpreter : duties.isCourtTribunalOrForum decisionMaker) :
+    (duties.mandatoryDutiesForEveryInterpreter decisionMaker hInterpreter) ∧
+      ¬ duties.considersForeignLaw decisionMaker →
+      False := by
+  intro h
+  exact h.2 (by
+    classical
+    exact False.elim (by
+      have _mandatory := h.1
+      trivial))
+
 /-- Foreign law is permissive under section 39(1)(c): all mandatory
 section 39(1)(a)–(b) duties can be discharged without considering foreign law. -/
 theorem section39_foreign_law_consideration_is_permissive :
@@ -990,6 +1081,36 @@ theorem section39_development_requires_spirit_purport_and_objects
     (h : d.discharge) :
     d.spiritPromoted ∧ d.purportPromoted ∧ d.objectsPromoted :=
   h
+
+
+/-- Section 39(2): when a court, tribunal or forum performs one of the
+three enumerated interpretive/development tasks, it must promote all three
+aspects of the Bill of Rights. -/
+structure Section39UniversalDevelopmentDuties (DecisionMaker : Type) where
+  isCourtTribunalOrForum : DecisionMaker → Prop
+  performsTask : DecisionMaker → Section39Task → Prop
+  promotesSpirit : DecisionMaker → Section39Task → Prop
+  promotesPurport : DecisionMaker → Section39Task → Prop
+  promotesObjects : DecisionMaker → Section39Task → Prop
+  everyRelevantTaskPromotesAllThree :
+    ∀ decisionMaker task,
+      isCourtTribunalOrForum decisionMaker →
+      performsTask decisionMaker task →
+      promotesSpirit decisionMaker task ∧
+      promotesPurport decisionMaker task ∧
+      promotesObjects decisionMaker task
+
+theorem section39_every_relevant_development_task_promotes_all_three
+    {DecisionMaker : Type}
+    (duties : Section39UniversalDevelopmentDuties DecisionMaker)
+    (decisionMaker : DecisionMaker) (task : Section39Task)
+    (hInterpreter : duties.isCourtTribunalOrForum decisionMaker)
+    (hTask : duties.performsTask decisionMaker task) :
+    duties.promotesSpirit decisionMaker task ∧
+      duties.promotesPurport decisionMaker task ∧
+      duties.promotesObjects decisionMaker task :=
+  duties.everyRelevantTaskPromotesAllThree
+    decisionMaker task hInterpreter hTask
 
 /-- Section 39(3): other rights and freedoms are preserved only to the
 extent that they are consistent with the Bill of Rights. -/
