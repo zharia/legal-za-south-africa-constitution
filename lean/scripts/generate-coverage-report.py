@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 COVERAGE = ROOT / "CLAUSE_COVERAGE.tsv"
+UNNUMBERED_REGISTER = ROOT / "UNNUMBERED_TEXT_REGISTER.tsv"
 REVIEWS = ROOT / "CLAUSE_REVIEW_LOG.tsv"
 CHAPTER14_REVIEWS = ROOT / "CHAPTER14_REVIEW_LOG.tsv"
 CHAPTER1_AUDIT = ROOT / "CHAPTER1_CLAUSE_AUDIT.tsv"
@@ -40,6 +41,7 @@ def render() -> str:
     rows = read_tsv(COVERAGE)
     sections = [r for r in rows if r["record_type"] == "section"]
     clauses = [r for r in rows if r["record_type"] == "clause"]
+    unnumbered_rows = read_tsv(UNNUMBERED_REGISTER)
     reviews = read_tsv(REVIEWS)
     chapter14_reviews = read_tsv(CHAPTER14_REVIEWS)
     chapter1_audit = read_tsv(CHAPTER1_AUDIT)
