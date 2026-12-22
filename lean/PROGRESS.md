@@ -2632,3 +2632,13 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Exact audit/queue parity is verified (5/5), and all declaration references resolve to the Parliament module. No duplicate model or proof was warranted.
 - The source transcription labels the Speaker/Deputy Speaker heading “53”; the audit correctly maps that span to constitutional Section 52. The original source heading is preserved rather than silently rewritten.
 - Section 52 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Schedule 3 procedure, actual parliamentary rules, vacancy circumstances, privileges and factual application remain open.
+
+
+## Sections 54–55 — source-to-model reconciliation tightened (22 December 2026)
+
+- Section 54 is an unnumbered operative provision, so it remains in `UNNUMBERED_TEXT_REGISTER.tsv` and receives no synthetic subsection audit row. Corrected U020 to point to the detailed `Section54NonMemberExecutiveParticipation.valid` structure and `section54_non_member_executive_participation` theorem. This model separately represents the President, non-member Cabinet members and non-member Deputy Ministers, the Assembly-rules qualification, and the prohibition on voting.
+- Marked the older `NonMemberExecutiveAssemblyParticipation` aggregate compatibility-only; it omitted the President as a distinct beneficiary class.
+- Reviewed the eight Section 55 clause records against the operative Parliament models. Confirmed the four permissive legislative dispositions, the money-Bill exclusion on legislative initiation/preparation, the mandatory national-sphere executive-accountability mechanism, and the distinct oversight objects (national executive authority, including implementation of legislation, and any organ of state).
+- Marked the older `NationalAssemblyOversightAndEvidence` aggregate compatibility-only because it combines Sections 55–56 and narrows the unqualified Section 55 phrase "any organ of state" to a national organ. The source mapping continues to use the separate Section 55 and Section 56 structures.
+- Section 55 audit/queue parity is exact (8/8); all clause-level declaration references resolve to the Parliament module. Section 54 U020 now resolves to the detailed operative declaration and theorem.
+- Sections 54–55 remain PARTIAL / HISTORICAL_SOURCE_ONLY (Section 54's source-to-model scope is reconciled). This work does not determine what qualifies as a money Bill, the adequacy of accountability/oversight mechanisms, or the application of these powers in a real parliamentary matter. CI for these final mapping and compatibility annotations is pending.
