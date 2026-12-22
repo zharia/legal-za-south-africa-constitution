@@ -188,6 +188,10 @@ def check_chronological_replay_matrix() -> None:
         raise SystemExit("A10-05 must preserve the initial 15-day transition dates")
     if "Act 22 of 2002" not in by_id["A10-06"]["operative_effect"]:
         raise SystemExit("A10-06 must preserve repeal of Act 22 of 2002")
+    if "UDM v President (No 2)" not in by_id["A10-06"]["subsequent_history"] or "4 October 2002" not in by_id["A10-06"]["subsequent_history"]:
+        raise SystemExit("A10-06 must distinguish the prior invalidation of Act 22 from the later Tenth Amendment")
+    if "ZACC/2002/21.html" not in by_id["A10-06"]["primary_source"]:
+        raise SystemExit("A10-06 must cite UDM v President (No 2) for the predecessor Act 22 history")
 
     require("SouthAfricaConstitution/Parliament.lean", [
         "TenthAmendmentLegislatureComposition.valid",
