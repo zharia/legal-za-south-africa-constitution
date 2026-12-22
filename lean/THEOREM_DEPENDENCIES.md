@@ -152,7 +152,7 @@ This is limited to the mother-to-child HIV transmission programme in order parag
 ### Sections 38–39: standing capacity and interpreter triggers
 
 - `Section38StandingFacts.establishes` connects each of the five standing categories to its corresponding actor capacity. `Section38GroundedEnforcementClaim` carries the actor and facts, and `section38_grounded_claim_requires_its_standing_facts` ensures a category label alone cannot establish standing.
-- `section38_no_approach_without_established_standing` and `section38_no_grounded_claim_without_standing_facts` preserve the standing condition alongside an alleged infringement/threat and competent-court availability.
+- `section38_no_approach_without_established_standing` and `section38_no_grounded_claim_without_standing_facts` preserve the standing condition alongside an alleged infringement/threat and competent-court availability. `section38_declaration_of_rights_is_a_form_of_appropriate_relief` links the permissive declaration option to the general appropriate-relief power.
 - `Section39UniversalInterpretationDuties` quantifies the section 39(1) mandatory duties over courts, tribunals and forums, but only when they are interpreting the Bill of Rights. Foreign-law consideration remains permissive.
 - `Section39UniversalDevelopmentDuties` binds the section 39(2) spirit/purport/objects duties to the listed interpreter and task.
 - These models encode textual actor and trigger conditions; they do not resolve the doctrinal boundaries of standing, the substantive content of interpretive values, international-law weight or case-specific application.
