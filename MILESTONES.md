@@ -852,3 +852,10 @@ Refinement after initial CI review: the 10% calculation now expressly requires t
 3. Expand source provenance/hash coverage beyond the 33 pinned English Markdown files.
 4. Integrate binding precedent as bounded, separately typed propositions and validate the case-law register.
 5. Complete schedule/annexure semantic audits, translation provenance and independent legal review.
+
+
+## Section 9 — Equality: initial structural tranche (23 December 2026)
+
+The five subsection structures are now explicitly catalogued and machine-checked for distinctness and constructor completeness. The model preserves the different textual routes: subsection (3)'s State prohibition; subsection (4)'s person prohibition; and subsection (4)'s separate mandatory national-legislation obligation. The sixteen expressly named subsection (3) grounds have duplicate-free and constructor-completeness proofs, but remain a non-exhaustive catalogue.
+
+The five clause-audit rows and their remediation-queue counterparts now point to the new declarations. This is a structural formalisation milestone only. All five rows remain PARTIAL / HISTORICAL_SOURCE_ONLY. The next acceptance gate is a successful full Lean build and all repository validators, followed by bounded authority review of the meaning of "person", substantive unfairness, analogous grounds, multi-ground analysis, section 36 interaction, and the implementation/adequacy of the required national legislation. No factual compliance or current-law conclusion is implied.
