@@ -181,8 +181,8 @@ def main() -> None:
     ])
     matrix = (ROOT / "AMENDMENT_REPLAY.tsv").read_text(encoding="utf-8")
     for gap_id in ("A06-02", "A06-03", "A06-04"):
-        if f"{gap_id}\\t" not in matrix or "PARTIAL_MODEL_GAP" not in next(
-            line for line in matrix.splitlines() if line.startswith(gap_id + "\\t")
+        if f"{gap_id}\t" not in matrix or "PARTIAL_MODEL_GAP" not in next(
+            line for line in matrix.splitlines() if line.startswith(gap_id + "\t")
         ):
             raise SystemExit(f"{gap_id} must remain explicitly classified as a partial model gap")
     require("SouthAfricaConstitution/Chapter9.lean", [
