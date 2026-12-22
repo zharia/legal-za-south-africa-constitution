@@ -220,6 +220,12 @@ theorem section13_prohibition_catalogue_is_duplicate_free :
     section13Prohibitions.Nodup := by
   decide
 
+theorem section13_every_prohibition_constructor_is_listed :
+    ∀ prohibition : Section13Prohibition,
+      prohibition ∈ section13Prohibitions := by
+  intro prohibition
+  cases prohibition <;> simp [section13Prohibitions]
+
 theorem section13_no_one_is_subject_to_slavery
     {Person : Type} (r : Section13UniversalProhibitions Person)
     (person : Person) : r.notSubjectedToSlavery person :=
@@ -316,6 +322,16 @@ def section19PoliticalChoiceActivities : List PoliticalChoiceActivity :=
 
 theorem section19_has_three_listed_political_choice_activities :
     section19PoliticalChoiceActivities.length = 3 := by rfl
+
+theorem section19_political_choice_catalogue_is_duplicate_free :
+    section19PoliticalChoiceActivities.Nodup := by
+  decide
+
+theorem section19_every_political_choice_constructor_is_listed :
+    ∀ activity : PoliticalChoiceActivity,
+      activity ∈ section19PoliticalChoiceActivities := by
+  intro activity
+  cases activity <;> simp [section19PoliticalChoiceActivities]
 
 /-- The umbrella right named in section 19(1). -/
 inductive Section19PoliticalChoiceRight where
@@ -2181,6 +2197,12 @@ theorem section15_freedom_catalogue_is_duplicate_free :
     section15Freedoms.Nodup := by
   decide
 
+theorem section15_every_freedom_constructor_is_listed :
+    ∀ freedom : ConscienceAndReligionFreedom,
+      freedom ∈ section15Freedoms := by
+  intro freedom
+  cases freedom <;> simp [section15Freedoms]
+
 theorem section15_everyone_has_freedom_of_conscience
     (g : Section15UniversalFreedoms Person) (person : Person) :
     g.freedomOfConscience person :=
@@ -2266,6 +2288,16 @@ def section16ExpressionGuarantees : List ExpressionGuarantee :=
 
 theorem section16_has_five_expression_guarantees :
     section16ExpressionGuarantees.length = 5 := by rfl
+
+theorem section16_expression_catalogue_is_duplicate_free :
+    section16ExpressionGuarantees.Nodup := by
+  decide
+
+theorem section16_every_expression_constructor_is_listed :
+    ∀ guarantee : ExpressionGuarantee,
+      guarantee ∈ section16ExpressionGuarantees := by
+  intro guarantee
+  cases guarantee <;> simp [section16ExpressionGuarantees]
 
 /-- The umbrella right named in section 16(1). -/
 inductive Section16UmbrellaRight where
