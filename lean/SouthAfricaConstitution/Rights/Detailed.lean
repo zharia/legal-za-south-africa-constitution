@@ -2120,7 +2120,8 @@ theorem section35_arrested_and_detained_rights_partition_the_catalogue :
 theorem section35_arrested_and_detained_lists_are_disjoint :
     ∀ right, right ∈ section35ArrestedPersonRights →
       right ∉ section35DetainedPersonRights := by
-  decide
+  intro right
+  cases right <;> decide
 
 theorem section35_every_procedural_right_has_exactly_one_stage :
     ∀ right : ArrestAndDetentionRight,
@@ -2128,7 +2129,8 @@ theorem section35_every_procedural_right_has_exactly_one_stage :
         right ∉ section35DetainedPersonRights) ∨
       (right ∈ section35DetainedPersonRights ∧
         right ∉ section35ArrestedPersonRights) := by
-  decide
+  intro right
+  cases right <;> decide
 
 theorem section35_every_arrest_right_is_classified_as_arrested :
     ∀ right ∈ section35ArrestedPersonRights,
