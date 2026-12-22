@@ -65,12 +65,13 @@ def check_chronological_replay_matrix() -> None:
         + [f"A09-{n:02d}" for n in range(1, 4)]
         + [f"A10-{n:02d}" for n in range(1, 7)]
         + [f"A11-{n:02d}" for n in range(1, 5)]
+        + [f"A12-{n:02d}" for n in range(1, 6)]
     )
     actual_ids = [row.get("instrument_id", "") for row in rows]
     if actual_ids != expected_ids:
         raise SystemExit(
-            "AMENDMENT_REPLAY.tsv must contain the ordered 63-effect replay "
-            f"for Amendments 1–10; found {actual_ids}"
+            "AMENDMENT_REPLAY.tsv must contain the ordered 72-effect replay "
+            "for Amendments 1–12; found " + str(actual_ids)
         )
     required = (
         "act", "gazette_date", "effective_date", "target", "change_kind",
@@ -256,9 +257,39 @@ def check_chronological_replay_matrix() -> None:
         "i.municipalityAdmitsInabilityToMeetObligations) ∧",
     ])
 
+    # Twelfth Amendment: section 103(3) commenced on publication, while
+    # the remaining provisions commenced on 1 March 2006 under Proclamation R8.
+    if by_id["A12-01"]["gazette_date"] != "2005-12-23" or by_id["A12-01"]["effective_date"] != "2006-03-01":
+        raise SystemExit("A12-01 must distinguish Gazette publication from 1 March 2006 commencement")
+    if by_id["A12-02"]["gazette_date"] != "2005-12-23" or by_id["A12-02"]["effective_date"] != "2005-12-23":
+        raise SystemExit("A12-02 section 103(3) must retain its 23 December 2005 commencement")
+    for number in (3, 4, 5):
+        row = by_id[f"A12-{number:02d}"]
+        if row["gazette_date"] != "2005-12-23" or row["effective_date"] != "2006-03-01":
+            raise SystemExit(f"{row['instrument_id']} must record commencement on 1 March 2006")
+    if "18 months" not in by_id["A12-05"]["subsequent_history"] or "Matatiele" not in by_id["A12-05"]["subsequent_history"]:
+        raise SystemExit("A12-05 must preserve the narrow Matatiele invalidity and 18-month suspension")
+    if "Thirteenth Amendment" not in by_id["A12-05"]["subsequent_history"]:
+        raise SystemExit("A12-05 must preserve the subsequent Thirteenth Amendment correction")
+
+    require("SouthAfricaConstitution/Provinces.lean", [
+        "TwelfthAmendmentCommencement.valid",
+        "twelfth_amendment_preserves_split_commencement",
+        "section103_transfer_waits_for_amendment",
+    ])
+    require("SouthAfricaConstitution/LocalGovernment.lean", [
+        "FormerInterprovincialMunicipalAreaFramework.valid",
+        "twelfth_amendment_replay_preserves_former_section155_6a_conditions",
+        "FormerInterprovincialWardBoundaryRule.valid",
+        "twelfth_amendment_replay_preserves_former_section157_4b_ward_limit",
+    ])
+    require("SouthAfricaConstitution/Schedules.lean", [
+        "notice1998Schedule1MapNumber : Option Nat",
+        "schedule1A_records_all_three_schedule1_map_references",
+    ])
     print(
-        "Validated chronological amendment replay for 67 effects across the "
-        "First to Eleventh Amendment Acts; later amendments and legal review remain open."
+        "Validated chronological amendment replay for 72 effects across the "
+        "First to Twelfth Amendment Acts; later amendments and legal review remain open."
     )
 
 
