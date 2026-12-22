@@ -1,3 +1,10 @@
+## 22 December 2026 — Section 17 activity catalogue verification
+
+- Added `section17_activity_catalogue_is_duplicate_free` and `section17_every_activity_constructor_is_listed`. Together these prove that the four source-listed assembly activities are represented exactly once in the finite activity type.
+- The universal right remains per-person and per-selected-activity, subject to both peacefulness and being unarmed. This does not require a person to exercise all four activities, and it does not assess any particular gathering.
+- Updated U007, the Section 17 review log and theorem-dependency CI guard. The three current catalogue-integrity additions (Sections 13, 15 and 17) are now in the enforced proof-anchor list.
+- Verification of the newest CI run remains pending.
+
 ## 22 December 2026 — Sections 36–39 refinement
 
 - Section 36: reviewed the limitation assessment. The model correctly requires law of general application and a case-specific relevance assessment; only factors found relevant must be considered. The relevance decision remains an external legal input.
