@@ -53,6 +53,10 @@ The finite source catalogues in these sections now have stronger machine-checked
 
 The theorem-dependency guard checks these anchors in `Rights/Detailed.lean`, where the declarations actually reside. This followed CI failures that exposed stale module assignments in the guard and an overwritten U006 anchor list. Those controls were corrected; the original three Section 13 individual theorem anchors were restored alongside the new mapping proofs. The clause-audit guard also caught missing section-level disclosure on the parent rows for Sections 16 and 19; that disclosure is now restored. The newest full CI run is still pending, so these corrections are not yet declared green.
 
+### Clause remediation queue parity — all 13 chapter audits
+
+The canonical `CLAUSE_REMEDIATION_QUEUE.tsv` had drifted from the chapter audits after earlier model and audit-row changes. A full key-based comparison across all thirteen chapter audit files found 1,555 PARTIAL source rows and 1,555 queue rows. It found no missing rows, no extra rows and no declaration/gap/currency trace drift after reconciliation. The 226 affected queue rows were refreshed from their canonical audit entries. This establishes inventory parity only: all 1,555 queue items remain open unless their own work status says otherwise, and no legal-semantic completion is inferred.
+
 ## Findings
 
 ### F-01 — Source corpus and legal authority are distinct layers
