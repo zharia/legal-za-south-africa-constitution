@@ -2016,3 +2016,13 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Chapter 2 audit guard follow-up: preserved the required disclosure that section-level model dependencies remain on every section 9 audit row, including subsection (5), while retaining each subsection's separate operative assessment. The section 9 audit and remediation queue now carry matching operative-rule text. Validation pending.
 
 - Chapter 2 audit guard follow-up: added an explicit clause-specific semantic-gap disclosure to the section 9(5) audit record (and synchronised all five section 9 queue rows to the audit). This retains the distinction between the formal presumption and the unresolved substantive fairness doctrine. Final combined validation subsequently passed in run [50919243101](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50919243101).
+
+
+## Latest increment — section 11 right-to-life scope (22 December 2026)
+
+- Corrected the next-provision sequence: section 9 ends at subsection (5); section 10 is followed by section 11, whose operative sentence is an unnumbered source span (register record U005), not a numbered subsection.
+- Added `Section11UniversalLifeRight (Person)`, making the right-holder domain and universal entitlement explicit, with `section11_every_person_has_right_to_life` as its projection theorem. The existing compact `LifeGuarantee` remains for compatibility.
+- Added `section11_entire_right_is_listed_as_non_derogable`, proving that section 37(5) lists the whole of section 11 as non-derogable. This is a source-table link, not a claim that every operational question or State obligation is absolute.
+- Updated the section 11 review-log entry and U005 source register record. No numbered Chapter 2 audit or remediation-queue row was fabricated for this unnumbered sentence.
+- Section 11 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The scope and thresholds of positive protection, private-actor duties, risk and knowledge standards, reasonableness, remedies, later case-law treatment, current-law reconciliation and factual application remain open. *Carmichele* [2001] ZACC 22 paras 44–45 remains a contextual authority pointer, not a complete test; no strict liability or universal prevention duty is inferred.
+- Validation of the final documentation/source commit is pending; no CI success is claimed until the final master commit has passed the full workflow.
