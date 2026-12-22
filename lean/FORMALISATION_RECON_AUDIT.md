@@ -135,6 +135,11 @@ The first Chapter 2 pass inspected the 239 numbered source-span records, the Cha
 - Section 13 is represented in the unnumbered-text register (U006), not the numbered Chapter 2 audit. Three theorem names said that no one was "protected from" slavery, servitude and forced labour, while their conclusions correctly stated that no person may be subjected to those conditions. The names were semantically inverted and have been corrected to `section13_no_one_is_subject_to_...`; the unnumbered-text validator now guards against reintroduction of the inverted names.
 - The 239 numbered rows and 121 unnumbered spans are distinct coverage layers. The audit must reconcile both; absence of a numbered audit row for a section is not evidence that the source text was omitted.
 
+Two additional semantic boundaries are now on the open list:
+
+- **Section 12 inclusion relation:** the detailed model enumerates the five section 12(1) protections and three section 12(2) integrity guarantees, but the current record does not encode the textual relationship that those listed protections are included within the respective umbrella rights of freedom and security, and bodily and psychological integrity. The entries are distinct, but their parent/part relationship is not yet formalised.
+- **Section 7 discharge terminology:** `Section7DutyDischargeRecord.valid` is a conditional implication from a supplied `criterionEstablished` proposition to the duty-specific criterion. It is not a proof that the duty is applicable or discharged. The matrix correctly leaves all 108 cells unassessed, but the record's name should not be mistaken for a substantive discharge result.
+
 This is an initial Chapter 2 pass, not a complete semantic review of sections 7–39. The next Chapter 2 work will examine the section 7 evidence/discharge contract and the clause-specific models for sections 8, 9, 12 and 13 before moving through the remaining rights.
 
 ## Ordered audit execution
