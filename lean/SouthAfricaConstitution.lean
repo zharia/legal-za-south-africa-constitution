@@ -319,19 +319,6 @@ def section5FlagColours : List NationalFlagColour :=
 theorem section5_flag_has_six_named_colours :
     section5FlagColours.length = 6 := by rfl
 
-/-- Section 6(2): practical and positive state measures to elevate the status
-and advance the use of indigenous languages. -/
-structure IndigenousLanguageAdvancement where
-  practicalMeasuresTaken : Prop
-  positiveMeasuresTaken : Prop
-  statusElevated : Prop
-  useAdvanced : Prop
-
-def IndigenousLanguageAdvancement.dischargeShown
-    (a : IndigenousLanguageAdvancement) : Prop :=
-  a.practicalMeasuresTaken ∧ a.positiveMeasuresTaken ∧
-  a.statusElevated ∧ a.useAdvanced
-
 /-- The considerations governing national/provincial selection of official
 languages under section 6(3)(a). -/
 structure GovernmentLanguageSelection where
@@ -346,7 +333,23 @@ def GovernmentLanguageSelection.compliant
     (s : GovernmentLanguageSelection) : Prop :=
   s.usageConsidered ∧ s.practicalityConsidered ∧ s.expenseConsidered ∧
   s.regionalCircumstancesConsidered ∧ s.populationNeedsAndPreferencesBalanced ∧
-  s.officialLanguagesUsed.length ≥ 2
+  s.officialLanguagesUsed.length ≥ 2 ∧ s.officialLanguagesUsed.Nodup
+
+/-- Section 6(3)(a) requires at least two distinct official languages, not
+merely a list containing two entries that may name the same language. -/
+theorem section6_3_a_requires_two_distinct_official_languages
+    (s : GovernmentLanguageSelection) (h : s.compliant) :
+    s.officialLanguagesUsed.length ≥ 2 ∧ s.officialLanguagesUsed.Nodup := by
+  exact ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2⟩
+
+/-- Duplicate entries cannot satisfy the constitutional minimum of two
+official languages. -/
+theorem section6_3_a_rejects_duplicate_language_entries
+    (s : GovernmentLanguageSelection)
+    (hDuplicate : ¬ s.officialLanguagesUsed.Nodup) :
+    ¬ s.compliant := by
+  intro h
+  exact h.2.2.2.2.2.2 hDuplicate
 
 /-- Section 6(3)(b): municipalities must take resident language usage and
 preferences into account. -/
@@ -490,6 +493,11 @@ def PreamblePeopleDeclaration.complete (p : PreamblePeopleDeclaration) : Prop :=
   p.respectsThoseWhoWorkedToBuildAndDevelopTheCountry ∧
   p.believesCountryBelongsToAllWhoLiveInItUnitedInDiversity
 
+theorem preamble_people_declaration_names_its_speaker
+    (p : PreamblePeopleDeclaration) :
+    p.peopleOfSouthAfricaAreSpeaker := by
+  exact p.peopleOfSouthAfricaAreSpeaker
+
 theorem preamble_declaration_requires_all_four_acknowledgements
     (p : PreamblePeopleDeclaration)
     (h : p.complete) :
@@ -533,33 +541,14 @@ theorem preamble_adoption_preserves_all_four_purposes
     (h : a.complete) :
     a.purposes = preamblePurposes := h.2.2.2.2
 
-inductive Section1FoundingElement where
-  | humanDignity
-  | achievementOfEquality
-  | advancementOfHumanRightsAndFreedoms
-  | nonRacialism
-  | nonSexism
-  | supremacyOfConstitution
-  | ruleOfLaw
-  | universalAdultSuffrage
-  | nationalCommonVotersRoll
-  | regularElections
-  | multipartyDemocraticGovernment
-  | accountability
-  | responsiveness
-  | openness
-  deriving DecidableEq, Repr
-
-def section1FoundingElements : List Section1FoundingElement :=
-  [ .humanDignity, .achievementOfEquality
-  , .advancementOfHumanRightsAndFreedoms, .nonRacialism, .nonSexism
-  , .supremacyOfConstitution, .ruleOfLaw, .universalAdultSuffrage
-  , .nationalCommonVotersRoll, .regularElections
-  , .multipartyDemocraticGovernment, .accountability, .responsiveness
-  , .openness ]
+/-- A flat view of the section 1 catalogue, derived from the grouped
+enumeration so the same fourteen values cannot drift across duplicate lists. -/
+def section1FoundingElements : List FoundingValue :=
+  foundingValueGroups.flatten
 
 theorem section1_has_fourteen_enumerated_elements :
-    section1FoundingElements.length = 14 := by rfl
+    section1FoundingElements.length = 14 := by
+  simpa [section1FoundingElements] using section1_founding_value_count
 
 
 /-! ## Clause-level refinements: citizenship and language duties -/
