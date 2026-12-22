@@ -2450,3 +2450,18 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Reconciled both Section 40 audit and remediation records to the completeness proof and existing operative predicates. The subsection (2) record retains the distinction between observing Chapter 3 principles and conducting activities within Chapter 3 parameters.
 - Audit/queue parity is exact (2/2). The Chapter 3 audit file is updated; no separate Chapter 3 section-review-log artifact exists in the repository, so the review is recorded here and in the project milestone.
 - Section 40 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The legal content of distinctiveness, interdependence and interrelationship, competence allocation, institutional attribution, remedies and factual compliance remain open. Full CI for Section 40 is pending.
+
+
+## Section 40 — successful full verification (22 December 2026)
+
+- Full Lean build and all repository validators passed for the three-sphere completeness theorem and reconciled Section 40 audit/queue records on commit `2449ed2070773fb59817a1fdccd4827c112412bc`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51002971147).
+- Deployment pre-check passed; deployment was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51002972477).
+- Section 40 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Formal completeness of the sphere inventory does not settle the substantive meaning of the relational principles or disputed competence.
+
+## Section 41 — co-operative-government inventories completeness-proved (22 December 2026)
+
+- Reviewed the existing eight principal duties, six co-operation mechanisms, two distinct information actions in paragraph (h)(iii), three integrity dimensions, national-legislation requirements, dispute-settlement gate and permissive remittal model. No duplicate substantive structures were added.
+- Added completeness proofs for all eight principal duties, all six co-operation mechanisms, both information/consultation actions and all three integrity dimensions.
+- Preserved the separate duty to inform and the duty to consult; preserved the three geographical, functional and institutional integrity dimensions; and retained the requirement that both reasonable settlement efforts and exhaustion of all other remedies precede court proceedings.
+- Reconciled all 20 Section 41 clause records in the Chapter 3 audit and remediation queue. Each record now maps to its specific model constructor, field or proof anchor. Exact audit/queue parity is verified (20/20), and every Lean declaration reference resolves to the Government module.
+- Section 41 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The content and weight of co-operative duties, what counts as reasonable settlement effort, remedy exhaustion, urgent exceptions, statutory implementation, judicial remittal discretion and factual application remain open. Full CI for the Section 41 changes is pending.
