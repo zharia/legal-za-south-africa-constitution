@@ -919,10 +919,24 @@ separate legal questions. -/
 structure PropertyDeprivation where
   deprivationOccurs : Prop
   lawOfGeneralApplication : Prop
-  notArbitrary : Prop
+  deprivationNotArbitrary : Prop
+  noLawPermitsArbitraryDeprivation : Prop
 
 def PropertyDeprivation.permitted (p : PropertyDeprivation) : Prop :=
-  p.deprivationOccurs → p.lawOfGeneralApplication ∧ p.notArbitrary
+  p.noLawPermitsArbitraryDeprivation ∧
+    (p.deprivationOccurs →
+      p.lawOfGeneralApplication ∧ p.deprivationNotArbitrary)
+
+theorem section25_1_no_law_may_permit_arbitrary_deprivation
+    (p : PropertyDeprivation) (h : p.permitted) :
+    p.noLawPermitsArbitraryDeprivation :=
+  h.1
+
+theorem section25_1_deprivation_requires_general_law_and_non_arbitrariness
+    (p : PropertyDeprivation) (h : p.permitted)
+    (hDeprivation : p.deprivationOccurs) :
+    p.lawOfGeneralApplication ∧ p.deprivationNotArbitrary :=
+  h.2 hDeprivation
 
 inductive CompensationCircumstance where
   | currentUse
@@ -1012,7 +1026,8 @@ def Section25PropertyAndPublicInterestScope.complete
 /-- Sections 25(5)–(9): land access, tenure security, restitution/redress and
 land-reform measures are kept distinct. -/
 structure LandReformObligation where
-  reasonableMeasuresWithinAvailableResourcesForCitizensToGainEquitableLandAccess : Prop
+  reasonableLegislativeMeasuresWithinAvailableResourcesForCitizensToGainEquitableLandAccess : Prop
+  reasonableOtherMeasuresWithinAvailableResourcesForCitizensToGainEquitableLandAccess : Prop
   legallyInsecureTenureDueToPastRacialDiscrimination : Prop
   tenureOrComparableRedressProvidedAsLegislationProvides : Prop
   dispossessionAfter19June1913DueToPastRacialDiscrimination : Prop
@@ -1025,7 +1040,8 @@ structure LandReformObligation where
   section25Subsection9LegislationEnacted : Prop
 
 def LandReformObligation.compliant (r : LandReformObligation) : Prop :=
-  r.reasonableMeasuresWithinAvailableResourcesForCitizensToGainEquitableLandAccess ∧
+  r.reasonableLegislativeMeasuresWithinAvailableResourcesForCitizensToGainEquitableLandAccess ∧
+  r.reasonableOtherMeasuresWithinAvailableResourcesForCitizensToGainEquitableLandAccess ∧
   (r.legallyInsecureTenureDueToPastRacialDiscrimination →
     r.tenureOrComparableRedressProvidedAsLegislationProvides) ∧
   (r.dispossessionAfter19June1913DueToPastRacialDiscrimination →
@@ -1042,8 +1058,10 @@ def LandReformObligation.legislativeDutyDischarged
 
 theorem landReformAssessmentDoesNotConflateSection25NineDuty
     (r : LandReformObligation)
-    (hMeasures :
-      r.reasonableMeasuresWithinAvailableResourcesForCitizensToGainEquitableLandAccess)
+    (hLegislativeMeasures :
+      r.reasonableLegislativeMeasuresWithinAvailableResourcesForCitizensToGainEquitableLandAccess)
+    (hOtherMeasures :
+      r.reasonableOtherMeasuresWithinAvailableResourcesForCitizensToGainEquitableLandAccess)
     (hNoInsecureTenure :
       ¬ r.legallyInsecureTenureDueToPastRacialDiscrimination)
     (hNoQualifyingDispossession :
@@ -1052,7 +1070,7 @@ theorem landReformAssessmentDoesNotConflateSection25NineDuty
     (hLegislationAbsent : ¬ r.legislativeDutyDischarged) :
     r.compliant ∧ ¬ r.legislativeDutyDischarged := by
   refine ⟨?_, hLegislationAbsent⟩
-  refine ⟨hMeasures, ?_, ?_, ?_⟩
+  refine ⟨hLegislativeMeasures, hOtherMeasures, ?_, ?_, ?_⟩
   · intro h
     exact False.elim (hNoInsecureTenure h)
   · intro h
@@ -1064,7 +1082,8 @@ theorem landReformAssessmentDoesNotConflateSection25NineDuty
 from the procedural protections triggered by an eviction or demolition. -/
 structure HousingRight where
   accessToAdequateHousing : Prop
-  reasonableMeasuresWithinAvailableResources : Prop
+  reasonableLegislativeMeasuresWithinAvailableResources : Prop
+  reasonableOtherMeasuresWithinAvailableResources : Prop
   progressiveRealisation : Prop
   evictionOrDemolitionOccurs : Prop
   evictionOrDemolitionOnlyByCourtOrder : Prop
@@ -1072,7 +1091,9 @@ structure HousingRight where
   noLegislationPermittingArbitraryEvictions : Prop
 
 def HousingRight.guaranteed (r : HousingRight) : Prop :=
-  r.accessToAdequateHousing ∧ r.reasonableMeasuresWithinAvailableResources ∧
+  r.accessToAdequateHousing ∧
+  r.reasonableLegislativeMeasuresWithinAvailableResources ∧
+  r.reasonableOtherMeasuresWithinAvailableResources ∧
   r.progressiveRealisation ∧
   (r.evictionOrDemolitionOccurs →
     r.evictionOrDemolitionOnlyByCourtOrder ∧
@@ -1084,8 +1105,20 @@ theorem housingEvictionRequiresCourtOrderAndCircumstances
     (h : r.guaranteed)
     (hEviction : r.evictionOrDemolitionOccurs) :
     r.evictionOrDemolitionOnlyByCourtOrder ∧
-      r.allRelevantCircumstancesConsideredBeforeOrder :=
-  h.2.2.2.1 hEviction
+      r.allRelevantCircumstancesConsideredBeforeOrder := by
+  rcases h with ⟨_, _, _, _, hEvictionRules, _⟩
+  exact hEvictionRules hEviction
+
+/-- Section 26(1): every person has the right to access adequate housing. -/
+structure Section26UniversalHousingEntitlement (Person : Type) where
+  rightToAccessAdequateHousing : Person → Prop
+  universalAccess : ∀ person, rightToAccessAdequateHousing person
+
+theorem section26_everyone_has_right_to_access_adequate_housing
+    {Person : Type} (right : Section26UniversalHousingEntitlement Person)
+    (person : Person) :
+    right.rightToAccessAdequateHousing person :=
+  right.universalAccess person
 
 
 /-- Section 21: movement and exit belong to everyone; entry, remaining,
@@ -1185,24 +1218,75 @@ inductive SocialRight where
   | appropriateSocialAssistanceWhenUnableToSupportSelfAndDependants
   deriving DecidableEq, Repr
 
+def section27CoreAccessRights : List SocialRight :=
+  [ .accessToHealthCareIncludingReproductiveCare, .accessToSufficientFood
+  , .accessToSufficientWater, .accessToSocialSecurity ]
+
 structure SocialRightsGuarantee where
   accessRights : List SocialRight
   unableToSupportSelfAndDependants : Prop
   accessToAppropriateSocialAssistance : Prop
-  reasonableMeasuresWithinAvailableResources : Prop
-  progressiveRealisation : Prop
+  reasonableLegislativeMeasures : SocialRight → Prop
+  reasonableOtherMeasures : SocialRight → Prop
+  measuresWithinAvailableResources : SocialRight → Prop
+  progressiveRealisation : SocialRight → Prop
   emergencyMedicalTreatmentNotRefused : Prop
 
 def SocialRightsGuarantee.complete (r : SocialRightsGuarantee) : Prop :=
-  (∀ right, right ∈ [SocialRight.accessToHealthCareIncludingReproductiveCare,
-    .accessToSufficientFood, .accessToSufficientWater, .accessToSocialSecurity] →
+  (∀ right, right ∈ section27CoreAccessRights →
     right ∈ r.accessRights) ∧
   (r.unableToSupportSelfAndDependants →
     SocialRight.appropriateSocialAssistanceWhenUnableToSupportSelfAndDependants ∈
       r.accessRights) ∧
   (r.unableToSupportSelfAndDependants → r.accessToAppropriateSocialAssistance) ∧
-  r.reasonableMeasuresWithinAvailableResources ∧
-  r.progressiveRealisation ∧ r.emergencyMedicalTreatmentNotRefused
+  (∀ right, right ∈ r.accessRights →
+    r.reasonableLegislativeMeasures right ∧
+    r.reasonableOtherMeasures right ∧
+    r.measuresWithinAvailableResources right ∧
+    r.progressiveRealisation right) ∧
+  r.emergencyMedicalTreatmentNotRefused
+
+/-- Section 27(1) and (3): the access rights belong to everyone; appropriate
+social assistance is conditional on inability to support oneself and
+dependants, while emergency medical treatment may not be refused to anyone. -/
+structure Section27UniversalSocialRightsEntitlement (Person : Type) where
+  accessToHealthcareIncludingReproductiveCare : Person → Prop
+  accessToSufficientFood : Person → Prop
+  accessToSufficientWater : Person → Prop
+  accessToSocialSecurity : Person → Prop
+  unableToSupportSelfAndDependants : Person → Prop
+  accessToAppropriateSocialAssistance : Person → Prop
+  emergencyMedicalTreatmentNotRefused : Person → Prop
+  universalCoreAccess :
+    ∀ person,
+      accessToHealthcareIncludingReproductiveCare person ∧
+      accessToSufficientFood person ∧
+      accessToSufficientWater person ∧ accessToSocialSecurity person
+  assistanceWhenUnable :
+    ∀ person, unableToSupportSelfAndDependants person →
+      accessToAppropriateSocialAssistance person
+  emergencyTreatmentUniversal :
+    ∀ person, emergencyMedicalTreatmentNotRefused person
+
+theorem section27_every_person_has_core_access_rights
+    {Person : Type} (right : Section27UniversalSocialRightsEntitlement Person)
+    (person : Person) :
+    right.accessToHealthcareIncludingReproductiveCare person ∧
+    right.accessToSufficientFood person ∧
+    right.accessToSufficientWater person ∧ right.accessToSocialSecurity person :=
+  right.universalCoreAccess person
+
+theorem section27_everyone_universally_protected_from_refusal_of_emergency_treatment
+    {Person : Type} (right : Section27UniversalSocialRightsEntitlement Person)
+    (person : Person) :
+    right.emergencyMedicalTreatmentNotRefused person :=
+  right.emergencyTreatmentUniversal person
+
+theorem section27_appropriate_social_assistance_is_conditional
+    {Person : Type} (right : Section27UniversalSocialRightsEntitlement Person)
+    (person : Person) (hUnable : right.unableToSupportSelfAndDependants person) :
+    right.accessToAppropriateSocialAssistance person :=
+  right.assistanceWhenUnable person hUnable
 
 /-- Section 28: the enumerated child-rights categories. Distinct
 requirements within paragraphs (f), (g), (j) and (k) are kept separate. -/
