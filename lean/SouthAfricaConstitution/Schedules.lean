@@ -1107,20 +1107,27 @@ def ThirteenthAmendmentSchedule1ASubstitution.valid
   s.originalSchedule1MapNumber = s.substitutedSchedule1MapNumber ∧
   s.originalSchedule2MapNumbers = s.substitutedSchedule2MapNumbers
 
+def thirteenthEasternCapeSchedule1ASubstitution :
+    ThirteenthAmendmentSchedule1ASubstitution :=
+  ⟨.easternCape, some 3, some 3, [6, 7, 8, 9, 10, 11],
+    [6, 7, 8, 9, 10, 11], True⟩
+
+def thirteenthKwaZuluNatalSchedule1ASubstitution :
+    ThirteenthAmendmentSchedule1ASubstitution :=
+  ⟨.kwaZuluNatal, none, none, [22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32],
+    [22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32], True⟩
+
 def thirteenthAmendmentSchedule1ASubstitutions :
     List ThirteenthAmendmentSchedule1ASubstitution :=
-  [ ⟨.easternCape, some 3, some 3, [6, 7, 8, 9, 10, 11],
-      [6, 7, 8, 9, 10, 11], True⟩
-  , ⟨.kwaZuluNatal, none, none, [22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32],
-      [22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32], True⟩
-  ]
+  [thirteenthEasternCapeSchedule1ASubstitution,
+    thirteenthKwaZuluNatalSchedule1ASubstitution]
 
 theorem thirteenth_amendment_substitutes_two_schedule1a_determinations :
     thirteenthAmendmentSchedule1ASubstitutions.length = 2 := by rfl
 
 theorem thirteenth_amendment_reenacts_same_map_allocations :
-    ∀ s ∈ thirteenthAmendmentSchedule1ASubstitutions,
-      s.valid := by decide
+    thirteenthEasternCapeSchedule1ASubstitution.valid ∧
+    thirteenthKwaZuluNatalSchedule1ASubstitution.valid := by decide
 
 /-- The B24-2007 memorandum states the required fresh section 74 process:
 publication for public comment and submission to provincial legislatures
