@@ -9,6 +9,8 @@ The Department of Justice's constitutional amendments index, marked **text as at
 
 The Department's linked consolidated Constitution PDF (Act 108 of 1996) is not a current consolidated text for the Eighteenth Amendment. It records the Eighteenth Amendment in its commencement table as "a date to be proclaimed - see PENDLEX", and its section 6 text retains the pre-amendment language with notes that the substitutions await proclamation. This conflicts with the later official Proclamation 321 of 2026 and Erratum Notice 324 of 2026. The PDF's own download metadata dates it to 28 May 2025. It must therefore not be treated as a post-commencement consolidated text.
 
+The Department's separate [Chapter 1 HTML page](https://www.justice.gov.za/legislation/constitution/chp01.html), retrieved on 22 December 2026, also still displays the pre-Eighteenth-Amendment eleven-language list in section 6(1) and the former separate "sign language" limb in section 6(5)(a). Although hosted on the official Justice site, that page is not synchronised with the later Act and commencement instruments. It must not be treated as the operative post-commencement wording for section 6. This is a further official-source discrepancy, not evidence that the Eighteenth Amendment failed to commence.
+
 The Eighteenth Amendment Act was published in GG 49041 on 27 July 2023. Proclamation 321 was published in GG 54901 on 26 June 2026 and says the Act commences "with immediate effect". Erratum Notice 324, GG 54933, published 2 July 2026, supplies the omitted signature particulars and confirms signature at Pretoria on 26 March 2026. The DOJ Acts index records 26 March 2026. The primary documents establish both dates. The remaining uncertainty is the legal construction of "a date fixed by the President by proclamation in the Gazette": whether the operative date is the corrected signature date or Gazette publication. The model uses the amended section 6 text, which was operative no later than 26 June 2026, but does not encode a definitive historical commencement date.
 
 
@@ -69,6 +71,7 @@ Sources:
 
 | Source | What it establishes | What it does not establish | Model treatment |
 |---|---|---|---|
+| Department of Justice Chapter 1 HTML page (retrieved 22 December 2026) | Provides an official online presentation of Chapter 1, sections 1–6. | Its section 6(1) and 6(5)(a) text still displays the pre-Eighteenth-Amendment eleven-language list and separate sign-language limb. | Historical/pre-amendment display only for section 6; not a current post-Eighteenth-Amendment consolidation. |
 | Constitution, Act 108 of 1996, as amended through the Seventeenth Amendment (DOJ/Juta consolidated PDF, downloaded 28 May 2025) | Consolidated text and commencement history through the Seventeenth Amendment; section-by-section text and historical footnotes. | It does not incorporate the operative Eighteenth Amendment; its section 6 and PENDLEX note are stale after Proclamation 321/Erratum 324. | Historical consolidation baseline only; never the sole authority for current section 6. |
 | Constitution Eighteenth Amendment Act 3 of 2023, GG 49041 | Exact amendments to section 6(1) and section 6(5)(a); commencement mechanism. | By itself, does not establish the later commencement date. | Primary amending text. |
 | Proclamation 321 of 2026, GG 54901 | Presidential proclamation that the Eighteenth Amendment commences "with immediate effect"; Gazette publication 26 June 2026. | The published copy omitted signature particulars; it does not alone show the date of signature. | Primary commencement instrument, read with erratum. |
@@ -91,6 +94,7 @@ Sources:
 
 - [Department of Justice — Amendments to the Constitution (text as at 3 December 2026)](https://justice.gov.za/constitution/amendments.html)
 - [Department of Justice — Constitution Act 108 of 1996 consolidated PDF](https://www.justice.gov.za/legislation/acts/1996-108.pdf)
+- [Department of Justice — Chapter 1 HTML page (pre-amendment section 6 wording as retrieved 22 December 2026)](https://www.justice.gov.za/legislation/constitution/chp01.html)
 - [Constitution Eighteenth Amendment Act 3 of 2023, GG 49041](https://www.gov.za/sites/default/files/gcis_document/202307/49041-27-7-consteighteenthamendac32023.pdf)
 - [Proclamation 321 of 2026 — commencement, GG 54901](https://www.gov.za/documents/notices/constitution-eighteenth-amendment-act-commencement-act-26-jun-2026)
 - [Erratum Notice 324 of 2026, GG 54933](https://www.justice.gov.za/legislation/notices/notice_list.html)
