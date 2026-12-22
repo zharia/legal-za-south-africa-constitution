@@ -2037,3 +2037,12 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Updated all ten section 12 numbered audit records with the clause-specific declaration inventory and distinct semantic-gap assessments; updated the section 12 review-log entry and synchronised the ten corresponding remediation-queue records with the audit.
 - Section 12 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Open issues include the meaning of arbitrariness and just cause; the scope of trial and lawful detention; positive duties concerning public/private violence; definitions and thresholds for torture and degrading treatment; reproductive autonomy and bodily control; informed-consent doctrine; section 36; remedies; legislation; binding precedent; current-law concordance and factual application.
 - Validation of the final documentation commit is pending. No CI success is claimed until the complete Lean build and repository guards pass on the final `master` commit.
+
+## Latest increment — section 13 slavery, servitude and forced labour (22 December 2026)
+
+- Inspected the pinned source at `en/02.md` line 53 and the existing Section 13 model before editing. The repository already had three distinct prohibition constructors and a claim-level violation predicate; these were retained rather than duplicated.
+- Added `Section13UniversalProhibitions (Person)` with separate person-level predicates and universal guarantees for not being subjected to slavery, servitude or forced labour. Added projection theorems for each guarantee and an explicit three-category catalogue cardinality theorem.
+- The model follows the source's “No one” scope without collapsing the three legal categories. It does not invent substantive definitions, exceptions or a test for classifying facts as slavery, servitude or forced labour.
+- Updated U006 in `UNNUMBERED_TEXT_REGISTER.tsv` and added a targeted Section 13 entry to `CLAUSE_REVIEW_LOG.tsv`. As Section 13 is an unnumbered operative sentence, no numbered clause-audit or remediation-queue row was fabricated.
+- Section 13 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Doctrinal boundaries, statutory implementation, section 36 interaction, evidential and factual classification, remedies, binding precedent, amendment/current-law concordance and factual application remain open.
+- Final source/model/documentation commit validation is pending; no CI success is claimed until the full Lean build and repository guards complete on the final commit.
