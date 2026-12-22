@@ -3700,14 +3700,16 @@ only with support from at least five members of each group. -/
 structure MediationCommitteeComposition where
   assemblyRepresentatives : Nat
   ncopProvincialDelegates : Nat
-  assemblyMembersElectedUnderProportionalPartyRepresentation : Prop
+  assemblyElectionProcedurePrescribedByAssemblyRulesAndOrders : Prop
+  partiesRepresentedInSubstantiallySameProportionAsInAssembly : Prop
   oneDelegateDesignatedByEachProvince : Prop
 
 def MediationCommitteeComposition.valid
     (m : MediationCommitteeComposition) : Prop :=
   m.assemblyRepresentatives = 9 ∧
   m.ncopProvincialDelegates = 9 ∧
-  m.assemblyMembersElectedUnderProportionalPartyRepresentation ∧
+  m.assemblyElectionProcedurePrescribedByAssemblyRulesAndOrders ∧
+  m.partiesRepresentedInSubstantiallySameProportionAsInAssembly ∧
   m.oneDelegateDesignatedByEachProvince
 
 structure MediationCommitteeDecision where
@@ -3724,6 +3726,25 @@ theorem section78_agreement_requires_five_from_each_group
     (h : d.agreed) :
     d.assemblyRepresentativesSupporting ≥ 5 ∧
     d.ncopRepresentativesSupporting ≥ 5 := h
+
+/-- Section 79(2): the joint rules and orders must provide both the
+National Assembly reconsideration procedure and NCOP participation in it. -/
+structure Section79ReconsiderationProcedure where
+  jointRulesAndOrdersProvideForReconsideration : Prop
+  nationalAssemblyReconsiderationProcedureProvided : Prop
+  ncopParticipationInReconsiderationProvided : Prop
+
+def Section79ReconsiderationProcedure.valid
+    (p : Section79ReconsiderationProcedure) : Prop :=
+  p.jointRulesAndOrdersProvideForReconsideration ∧
+  p.nationalAssemblyReconsiderationProcedureProvided ∧
+  p.ncopParticipationInReconsiderationProvided
+
+theorem section79_joint_rules_provide_reconsideration_and_ncop_participation
+    (p : Section79ReconsiderationProcedure) (h : p.valid) :
+    p.nationalAssemblyReconsiderationProcedureProvided ∧
+    p.ncopParticipationInReconsiderationProvided :=
+  ⟨h.2.1, h.2.2⟩
 
 /-- Section 79: the NCOP participates in reconsideration when the
 President's reservations concern an NCOP procedural matter or the original
@@ -3781,6 +3802,7 @@ theorem section79_accommodated_reservations_require_assent
 /-- Section 80: one third of National Assembly members may apply within
 30 days after assent for constitutional review of an Act. -/
 structure ParliamentaryConstitutionalChallenge where
+  applicantsAreNationalAssemblyMembers : Prop
   membersSupporting : Nat
   totalAssemblyMembers : Nat
   daysAfterAssent : Nat
@@ -3794,6 +3816,9 @@ structure ParliamentaryConstitutionalChallenge where
 
 def ParliamentaryConstitutionalChallenge.eligible
     (a : ParliamentaryConstitutionalChallenge) : Prop :=
+  a.applicantsAreNationalAssemblyMembers ∧
+  0 < a.totalAssemblyMembers ∧
+  a.membersSupporting ≤ a.totalAssemblyMembers ∧
   a.membersSupporting * 3 ≥ a.totalAssemblyMembers ∧
   a.daysAfterAssent ≤ 30 ∧ a.seeksDeclarationOfUnconstitutionality
 
@@ -3831,11 +3856,12 @@ determined by the Act. -/
 structure ActCommencement where
   assentedAndSigned : Prop
   published : Prop
+  publishedPromptly : Prop
   takesEffectOnPublication : Prop
   commencementDateDeterminedByAct : Prop
 
 def ActCommencement.effective (a : ActCommencement) : Prop :=
-  a.assentedAndSigned ∧ a.published ∧
+  a.assentedAndSigned ∧ a.published ∧ a.publishedPromptly ∧
   (a.takesEffectOnPublication ∨ a.commencementDateDeterminedByAct)
 
 /-- Section 82: the signed copy of an Act is conclusive evidence of its
@@ -3900,6 +3926,12 @@ theorem section78_committee_has_nine_assembly_and_nine_provincial_members
     m.assemblyRepresentatives = 9 ∧ m.ncopProvincialDelegates = 9 :=
   ⟨h.1, h.2.1⟩
 
+theorem section78_assembly_representation_uses_rules_and_proportionality
+    (m : MediationCommitteeComposition) (h : m.valid) :
+    m.assemblyElectionProcedurePrescribedByAssemblyRulesAndOrders ∧
+    m.partiesRepresentedInSubstantiallySameProportionAsInAssembly :=
+  ⟨h.2.2.1, h.2.2.2.1⟩
+
 theorem section79_ncop_participation_trigger_has_two_alternative_bases
     (d : PresidentialBillDecision) :
     d.ncopParticipationRequired =
@@ -3908,11 +3940,15 @@ theorem section79_ncop_participation_trigger_has_two_alternative_bases
 
 theorem section80_application_threshold_is_at_least_one_third
     (a : ParliamentaryConstitutionalChallenge) (h : a.eligible) :
-    a.membersSupporting * 3 ≥ a.totalAssemblyMembers := h.1
+    a.membersSupporting * 3 ≥ a.totalAssemblyMembers := h.2.2.2.1
 
 theorem section80_application_deadline_is_thirty_days
     (a : ParliamentaryConstitutionalChallenge) (h : a.eligible) :
-    a.daysAfterAssent ≤ 30 := h.2.1
+    a.daysAfterAssent ≤ 30 := h.2.2.2.2.1
+
+theorem section80_applicants_are_assembly_members
+    (a : ParliamentaryConstitutionalChallenge) (h : a.eligible) :
+    a.applicantsAreNationalAssemblyMembers := h.1
 
 theorem section80_interim_suspension_is_discretionary_and_conditioned
     (a : ParliamentaryConstitutionalChallenge)
@@ -3937,7 +3973,11 @@ theorem section81_effective_act_requires_assent_and_publication
 
 theorem section81_effective_act_uses_one_commencement_alternative
     (a : ActCommencement) (h : a.effective) :
-    a.takesEffectOnPublication ∨ a.commencementDateDeterminedByAct := h.2.2
+    a.takesEffectOnPublication ∨ a.commencementDateDeterminedByAct := h.2.2.2
+
+theorem section81_effective_act_requires_prompt_publication
+    (a : ActCommencement) (h : a.effective) :
+    a.publishedPromptly := h.2.2.1
 
 theorem section82_signed_copy_is_conclusive_evidence
     (a : ParliamentaryActSafekeeping) (h : a.valid) :
