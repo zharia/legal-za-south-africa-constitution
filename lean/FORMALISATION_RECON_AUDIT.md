@@ -22,6 +22,12 @@ The current system is best described as a source-traceable, partially formalised
 - The ontology contains 30 entity concepts and 22 relationships. Its mapping register has 68 artifact mappings, including 18 declaration-linked mappings.
 - The latest Lean workflow for this audited commit, run **51154837157**, completed successfully. The build and configured repository guards passed. The paired deployment workflow's pre-check passed, but the actual deployment job was skipped.
 
+### Section 15 — constructor-to-entitlement reconciliation
+
+- Section 15(1) already had five separate universal person-indexed freedoms and one theorem per freedom, but the five-constructor source catalogue was not formally connected to those five predicates. Added `Section15UniversalFreedoms.includedFreedom`, a theorem that every catalogue constructor maps to a universally held freedom, and a duplicate-free proof for the catalogue.
+- The mapping deliberately treats the five named freedoms as express inclusions, not an exhaustive definition of every protected conscience/religion interest.
+- Section 15(2) remains a permissive institutional-observance rule with all three cumulative conditions. Section 15(3)(a)(i)–(ii) remains two distinct legislative-recognition permissions, both subject to the consistency rule in section 15(3)(b). No statutory validity or factual observance conclusion is inferred.
+
 ## Findings
 
 ### F-01 — Source corpus and legal authority are distinct layers
