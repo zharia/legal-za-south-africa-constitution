@@ -1326,7 +1326,9 @@ def section35ArrestAndDetentionRights : List ArrestAndDetentionRight :=
 
 /-- The fair-trial rights in section 35(3), retaining the textual paragraph
 labels as data so the special exclusion of paragraph (d) in section 37's
-non-derogable table remains auditable. -/
+non-derogable table remains auditable. Paragraph (h)'s presumption of
+innocence, right to remain silent and protection against compelled testimony
+are represented as three distinct guarantees. -/
 inductive FairTrialRight where
   | chargeWithSufficientDetail
   | adequateTimeAndFacilitiesForDefence
@@ -1335,7 +1337,8 @@ inductive FairTrialRight where
   | presentAtTrial
   | chooseAndBeRepresentedByLegalPractitioner
   | stateFundedPractitionerWhenSubstantialInjusticeOtherwise
-  | presumedInnocentAndMayRemainSilent
+  | presumedInnocent
+  | mayRemainSilent
   | notRequiredToTestifyDuringProceedings
   | adduceAndChallengeEvidence
   | noCompelledSelfIncrimination
@@ -1351,7 +1354,7 @@ def section35FairTrialRights : List FairTrialRight :=
   , .publicTrialBeforeOrdinaryCourt, .trialWithoutUnreasonableDelay
   , .presentAtTrial, .chooseAndBeRepresentedByLegalPractitioner
   , .stateFundedPractitionerWhenSubstantialInjusticeOtherwise
-  , .presumedInnocentAndMayRemainSilent, .notRequiredToTestifyDuringProceedings
+  , .presumedInnocent, .mayRemainSilent, .notRequiredToTestifyDuringProceedings
   , .adduceAndChallengeEvidence
   , .noCompelledSelfIncrimination, .trialInUnderstoodLanguageOrInterpretation
   , .noRetroactiveCriminalOffence, .noDoubleJeopardy
@@ -1371,14 +1374,34 @@ def ProceduralInformationLanguage.compliant
 
 structure EvidenceExclusionRule where
   evidenceObtainedInViolationOfBillOfRights : Prop
-  admissionWouldRenderTrialUnfairOrBeDetrimentalToAdministrationOfJustice : Prop
+  admissionWouldRenderTrialUnfair : Prop
+  admissionWouldBeDetrimentalToAdministrationOfJustice : Prop
   evidenceIsExcluded : Prop
 
+/-- Section 35(5) states two alternative consequences that independently
+trigger exclusion; neither ground is made dependent on the other. -/
 def EvidenceExclusionRule.mustExclude
     (e : EvidenceExclusionRule) : Prop :=
   (e.evidenceObtainedInViolationOfBillOfRights ∧
-    e.admissionWouldRenderTrialUnfairOrBeDetrimentalToAdministrationOfJustice) →
+    (e.admissionWouldRenderTrialUnfair ∨
+     e.admissionWouldBeDetrimentalToAdministrationOfJustice)) →
     e.evidenceIsExcluded
+
+theorem section35_evidence_exclusion_unfair_trial_ground
+    (e : EvidenceExclusionRule)
+    (h : e.mustExclude)
+    (hViolation : e.evidenceObtainedInViolationOfBillOfRights)
+    (hUnfair : e.admissionWouldRenderTrialUnfair) :
+    e.evidenceIsExcluded :=
+  h ⟨hViolation, Or.inl hUnfair⟩
+
+theorem section35_evidence_exclusion_administration_of_justice_ground
+    (e : EvidenceExclusionRule)
+    (h : e.mustExclude)
+    (hViolation : e.evidenceObtainedInViolationOfBillOfRights)
+    (hDetrimental : e.admissionWouldBeDetrimentalToAdministrationOfJustice) :
+    e.evidenceIsExcluded :=
+  h ⟨hViolation, Or.inr hDetrimental⟩
 
 
 
@@ -1684,6 +1707,88 @@ def section35DetentionConditions : List DignifiedDetentionCondition :=
   , .adequateNutritionAtStateExpense, .readingMaterialAtStateExpense
   , .medicalTreatmentAtStateExpense ]
 
+/-- Section 35(2)(e): the overarching human-dignity standard and the five
+minimum detention conditions are cumulative, not alternatives. -/
+structure DignifiedDetentionConditions where
+  conditionsConsistentWithHumanDignity : Prop
+  opportunityForExercise : Prop
+  adequateAccommodationAtStateExpense : Prop
+  adequateNutritionAtStateExpense : Prop
+  readingMaterialAtStateExpense : Prop
+  medicalTreatmentAtStateExpense : Prop
+
+def DignifiedDetentionConditions.compliant
+    (c : DignifiedDetentionConditions) : Prop :=
+  c.conditionsConsistentWithHumanDignity ∧
+  c.opportunityForExercise ∧
+  c.adequateAccommodationAtStateExpense ∧
+  c.adequateNutritionAtStateExpense ∧
+  c.readingMaterialAtStateExpense ∧
+  c.medicalTreatmentAtStateExpense
+
+/-- Section 35(1)(e): at the first court appearance the arrested person
+must be charged, informed why detention is to continue, or released. The
+alternatives are represented disjunctively without imposing exclusivity. -/
+structure ArrestFirstAppearanceOutcome where
+  firstCourtAppearanceOccurs : Prop
+  charged : Prop
+  reasonForContinuedDetentionGiven : Prop
+  released : Prop
+
+def ArrestFirstAppearanceOutcome.compliant
+    (o : ArrestFirstAppearanceOutcome) : Prop :=
+  o.firstCourtAppearanceOccurs →
+    (o.charged ∨ o.reasonForContinuedDetentionGiven ∨ o.released)
+
+/-- Section 35(1)(f): release follows where the interests of justice permit;
+any conditions imposed on release must be reasonable. -/
+structure PretrialReleaseEntitlement where
+  interestsOfJusticePermitRelease : Prop
+  released : Prop
+  conditionsImposed : Prop
+  conditionsAreReasonable : Prop
+
+def PretrialReleaseEntitlement.compliant
+    (r : PretrialReleaseEntitlement) : Prop :=
+  (r.interestsOfJusticePermitRelease → r.released) ∧
+  (r.conditionsImposed → r.conditionsAreReasonable)
+
+/-- Section 35(2)(d): the detained person must be able personally to
+challenge detention lawfulness before a court; unlawful detention requires
+release. -/
+structure DetentionLawfulnessChallenge where
+  mayChallengePersonallyBeforeCourt : Prop
+  detentionIsUnlawful : Prop
+  releasedIfUnlawful : Prop
+
+def DetentionLawfulnessChallenge.compliant
+    (c : DetentionLawfulnessChallenge) : Prop :=
+  c.mayChallengePersonallyBeforeCourt ∧
+  (c.detentionIsUnlawful → c.releasedIfUnlawful)
+
+/-- Section 35(3)(k): trial in an understood language is the primary
+guarantee; interpretation is the alternative when that is not practicable. -/
+structure AccusedTrialLanguage where
+  trialConductedInLanguageAccusedUnderstands : Prop
+  trialInUnderstoodLanguageIsPracticable : Prop
+  proceedingsInterpretedInLanguageAccusedUnderstands : Prop
+
+def AccusedTrialLanguage.compliant
+    (l : AccusedTrialLanguage) : Prop :=
+  l.trialConductedInLanguageAccusedUnderstands ∨
+    (¬ l.trialInUnderstoodLanguageIsPracticable ∧
+      l.proceedingsInterpretedInLanguageAccusedUnderstands)
+
+theorem section35_trial_language_requires_interpretation_when_needed
+    (l : AccusedTrialLanguage)
+    (h : l.compliant)
+    (hNotUnderstoodLanguage : ¬ l.trialConductedInLanguageAccusedUnderstands)
+    (hNotPracticable : ¬ l.trialInUnderstoodLanguageIsPracticable) :
+    l.proceedingsInterpretedInLanguageAccusedUnderstands := by
+  rcases h with hDirect | ⟨_, hInterpretation⟩
+  · exact False.elim (hNotUnderstoodLanguage hDirect)
+  · exact hInterpretation
+
 /-- Section 35(2)(b)–(c): the detained person's choice/consultation
 right and the conditional state-funded assignment right, including prompt
 notice of both rights. -/
@@ -1843,7 +1948,7 @@ theorem section35_has_twelve_arrest_and_detention_categories :
     section35ArrestAndDetentionRights.length = 12 := by rfl
 
 theorem section35_has_sixteen_fair_trial_categories :
-    section35FairTrialRights.length = 16 := by rfl
+    section35FairTrialRights.length = 17 := by rfl
 
 end SouthAfricaConstitution.Rights.Detailed
 
