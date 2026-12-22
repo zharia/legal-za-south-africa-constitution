@@ -259,6 +259,15 @@ def section17Activities : List AssemblyActivity :=
 theorem section17_has_four_protected_activities :
     section17Activities.length = 4 := by rfl
 
+theorem section17_activity_catalogue_is_duplicate_free :
+    section17Activities.Nodup := by
+  decide
+
+theorem section17_every_activity_constructor_is_listed :
+    ∀ activity : AssemblyActivity, activity ∈ section17Activities := by
+  intro activity
+  cases activity <;> simp [section17Activities]
+
 structure AssemblyRight where
   peaceful : Prop
   unarmed : Prop
