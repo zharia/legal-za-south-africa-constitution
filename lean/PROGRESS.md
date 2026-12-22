@@ -2600,3 +2600,19 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Confirmed that subsection (2) imposes a distinct mandatory duty on the Acting President where a presidential vacancy exists AND the Assembly fails to elect a new President within 30 days after that vacancy.
 - No new Lean structure was required. Rewrote all six Section 50 audit/remediation records to identify the separate triggers, vote denominator, office-holder and mandatory consequences, with explicit unresolved questions.
 - Exact audit/queue parity is verified (6/6), and all declaration references resolve to the Parliament module. Section 50 remains PARTIAL / HISTORICAL_SOURCE_ONLY; date computation, vote denominator, vacancy timing, election procedure and factual application remain open.
+
+
+## Section 50 — successful full verification (22 December 2026)
+
+- Full Lean build and all repository validators passed for the six clause-specific Section 50 dissolution records on commit `227c5aed3ef6233e05f0d770cb63551b3ce688c6`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51007421298).
+- Deployment pre-check passed; deployment was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51007422739).
+- Section 50 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+## Section 51 — mandatory first sitting and alternative-venue grounds formalised (22 December 2026)
+
+- Reviewed the existing Section 51 models and found a material logical omission: `Section51FirstSitting.valid` only constrained the first sitting if one occurred; it did not require a first sitting after an election.
+- Refined the model to include the election trigger and an explicit mandatory first-sitting duty. Where an election occurs, the first sitting must take place, within 14 days after the result is declared, at a time/date determined by the Chief Justice. The Assembly's separate authority over later sittings, their duration and recess periods remains distinct.
+- Added an explicit inventory and completeness proof for the three permitted alternative-venue grounds: public interest, security and convenience. The requirement that the venue also be provided for in Assembly rules and orders remains cumulative.
+- Marked the older `AssemblySittings` aggregate legacy compatibility-only; the operative source mapping uses the three clause-specific Section 51 structures.
+- Reconciled all three Section 51 audit/remediation records. Exact parity is verified (3/3), and every declaration reference resolves to the Parliament module.
+- Section 51 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Calendar computation, election-result disputes, meaning/evidence of alternative-venue grounds, parliamentary scheduling and current procedural law remain open. Full CI for the Section 51 changes is pending.
