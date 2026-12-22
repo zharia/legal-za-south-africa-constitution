@@ -1101,6 +1101,9 @@ def section44Schedule5InterventionGrounds : List Schedule5InterventionGround :=
   [ .nationalSecurity, .economicUnity, .essentialNationalStandards
   , .minimumServiceStandards, .preventUnreasonableProvincialPrejudice ]
 
+theorem section44_has_five_schedule5_intervention_grounds :
+    section44Schedule5InterventionGrounds.length = 5 := by rfl
+
 theorem section44_every_schedule5_intervention_ground_is_listed :
     ∀ ground : Schedule5InterventionGround,
       ground ∈ section44Schedule5InterventionGrounds := by
