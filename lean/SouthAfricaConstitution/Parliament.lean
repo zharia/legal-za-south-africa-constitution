@@ -169,8 +169,11 @@ theorem section43_every_legislative_institution_is_allocated :
   intro institution
   cases institution <;> simp [legislativeAuthorityAllocation]
 
-/-- Section 46(1): National Assembly membership bounds and electoral-system
-requirements. -/
+/-- LEGACY aggregate retained for compatibility only. The operative
+Section 46 mapping is split between Section46NationalAssemblyComposition
+(subsection (1)) and Section46MembershipDeterminationFormula (subsection
+(2)); this older aggregate conflates those duties and omits the express
+women-and-men wording, so it must not be used for new source mappings. -/
 structure NationalAssemblyElection where
   numberOfMembers : Nat
   electoralSystemPrescribedByNationalLegislation : Prop
