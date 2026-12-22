@@ -27,21 +27,42 @@ python3 scripts/check-provision-variants.py
 python3 scripts/check-section7-matrix.py
 python3 scripts/check-section7-framework.py
 python3 scripts/check-case-law-register.py
+python3 scripts/check-section161-provincial-register.py
+python3 scripts/check-health-consent-register.py
+python3 scripts/check-ontology.py
 python3 scripts/check-clause-review-log.py
+python3 scripts/check-chapter14-review-log.py
+python3 scripts/check-chapter14-clause-audit.py
+python3 scripts/check-chapter1-clause-audit.py
+python3 scripts/check-preamble-audit.py
+python3 scripts/check-chapter2-clause-audit.py
+python3 scripts/check-chapter3-clause-audit.py
+python3 scripts/check-chapter4-clause-audit.py
+python3 scripts/check-chapter5-clause-audit.py
+python3 scripts/check-chapter6-clause-audit.py
+python3 scripts/check-chapter7-clause-audit.py
+python3 scripts/check-chapter8-clause-audit.py
+python3 scripts/check-chapter9-clause-audit.py
+python3 scripts/check-chapter10-clause-audit.py
+python3 scripts/check-chapter11-clause-audit.py
+python3 scripts/check-chapter12-clause-audit.py
+python3 scripts/check-chapter13-clause-audit.py
 python3 scripts/check-amendment-register.py
 python3 scripts/check-unnumbered-text-register.py
 python3 scripts/check-theorem-dependencies.py
 python3 scripts/check-schedule1a-map-register.py
+python3 scripts/check-schedule-coverage.py
 python3 scripts/generate-clause-coverage.py --check
 python3 scripts/generate-coverage-report.py --check
 python3 scripts/check-clause-coverage.py
+python3 scripts/check-clause-remediation-queue.py
+if grep -R -n -E '^[[:space:]]*(axiom|unsafe|sorry|admit)([[:space:]]|$)' --include='*.lean' .; then
+  echo 'Unreviewed axiom, unsafe declaration, or unproven placeholder found in Lean sources.'
+  exit 1
+fi
 ```
 
-CI runs the same commands and rejects source-baseline drift, duplicate or malformed manifest entries, and any tracked English Markdown file omitted from the 33-file pinned manifest; it also rejects malformed section or
-review indexes, incomplete section 7(2) source mapping, initial section 36 negative-consistency proofs, classification and model-link integrity for all 121 unnumbered source spans, the Preamble source-to-model audit, all fourteen chapter
-clause audits (Chapters 1–14), all 52 Schedule 1A map references, duplicate case citations, inconsistent amendment
-metadata, stale generated clause registers and coverage reports, and explicit
-`axiom`, `unsafe`, `sorry` or `admit` declarations in Lean source. A successful
+CI runs this command sequence from the `lean/` directory. It also verifies the pinned 33-file English source manifest against every tracked English Markdown file; section/provision indexes; the section 7(2) matrix and framework; the section 161 and health-consent registers; ontology mappings; review logs; the Preamble and all fourteen chapter audits; the amendment and unnumbered-text registers; theorem dependencies; Schedule 1A and schedule coverage; generated clause and coverage reports; the remediation queue; and the absence of explicit `axiom`, `unsafe`, `sorry` or `admit` declarations in Lean source. Keep this reproduction list aligned with `.github/workflows/lean.yml` whenever either changes. A successful
 run also publishes a GitHub Actions job summary with the toolchain and guard results.
 
 ## What the proof checker establishes
