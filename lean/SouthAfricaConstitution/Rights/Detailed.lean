@@ -938,6 +938,39 @@ theorem section25_1_deprivation_requires_general_law_and_non_arbitrariness
     p.lawOfGeneralApplication ∧ p.deprivationNotArbitrary :=
   h.2 hDeprivation
 
+/-- Section 25(1): the deprivation rule is person-indexed, and the separate
+prohibition on laws permitting arbitrary deprivation is retained globally. -/
+structure Section25UniversalPropertyProtection (Person : Type) where
+  propertyHolder : Person → Prop
+  deprivationOccurs : Person → Prop
+  deprivationInTermsOfGeneralApplicationLaw : Person → Prop
+  deprivationNotArbitrary : Person → Prop
+  noLawPermitsArbitraryDeprivation : Prop
+  protection :
+    ∀ person, propertyHolder person → deprivationOccurs person →
+      deprivationInTermsOfGeneralApplicationLaw person ∧
+      deprivationNotArbitrary person
+
+def Section25UniversalPropertyProtection.atPerson
+    {Person : Type} (right : Section25UniversalPropertyProtection Person)
+    (person : Person) : PropertyDeprivation :=
+  { deprivationOccurs := right.propertyHolder person ∧ right.deprivationOccurs person
+    lawOfGeneralApplication := right.deprivationInTermsOfGeneralApplicationLaw person
+    deprivationNotArbitrary := right.deprivationNotArbitrary person
+    noLawPermitsArbitraryDeprivation := right.noLawPermitsArbitraryDeprivation }
+
+theorem section25_universal_property_model_instantiates_compact_record
+    {Person : Type} (right : Section25UniversalPropertyProtection Person)
+    (person : Person) :
+    (right.atPerson person).permitted := by
+  change right.noLawPermitsArbitraryDeprivation ∧
+    ((right.propertyHolder person ∧ right.deprivationOccurs person) →
+      right.deprivationInTermsOfGeneralApplicationLaw person ∧
+      right.deprivationNotArbitrary person)
+  refine ⟨right.noLawPermitsArbitraryDeprivation, ?_⟩
+  intro hDeprivation
+  exact right.protection person hDeprivation.1 hDeprivation.2
+
 inductive CompensationCircumstance where
   | currentUse
   | historyOfAcquisitionAndUse
