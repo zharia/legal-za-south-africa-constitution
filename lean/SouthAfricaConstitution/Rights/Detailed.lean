@@ -1559,6 +1559,24 @@ def section16ExpressionGuarantees : List ExpressionGuarantee :=
 theorem section16_has_five_expression_guarantees :
     section16ExpressionGuarantees.length = 5 := by rfl
 
+/-- The umbrella right named in section 16(1). -/
+inductive Section16UmbrellaRight where
+  | freedomOfExpression
+  deriving DecidableEq, Repr
+
+/-- The five expressly listed forms are components of freedom of
+expression; the list is not treated as exhaustive of every expression
+interest. -/
+def ExpressionGuarantee.parentRight
+    (_guarantee : ExpressionGuarantee) : Section16UmbrellaRight :=
+  .freedomOfExpression
+
+theorem section16_all_listed_guarantees_belong_to_expression :
+    ∀ guarantee ∈ section16ExpressionGuarantees,
+      guarantee.parentRight = .freedomOfExpression := by
+  intro guarantee _membership
+  cases guarantee <;> rfl
+
 /-- Section 16(1): everyone holds the general expression right and each
 expressly included form. The inclusion list does not exhaust all possible
 expression interests or settle their doctrinal scope. -/
@@ -1579,6 +1597,34 @@ structure Section16UniversalExpressionRights (Person : Type) where
   everyoneHasAcademicFreedom : ∀ person, academicFreedom person
   everyoneHasFreedomOfScientificResearch :
     ∀ person, freedomOfScientificResearch person
+
+/-- Resolve each catalogue constructor to its corresponding universal
+person-level entitlement, keeping the catalogue and model fields connected. -/
+def Section16UniversalExpressionRights.includedGuarantee
+    {Person : Type} (g : Section16UniversalExpressionRights Person) :
+    ExpressionGuarantee → Person → Prop
+  | .freedomOfPressAndOtherMedia => g.freedomOfPressAndOtherMedia
+  | .receiveOrImpartInformationAndIdeas =>
+      g.freedomToReceiveOrImpartInformationAndIdeas
+  | .freedomOfArtisticCreativity => g.freedomOfArtisticCreativity
+  | .academicFreedom => g.academicFreedom
+  | .freedomOfScientificResearch => g.freedomOfScientificResearch
+
+theorem section16_every_included_form_is_universally_held
+    {Person : Type} (g : Section16UniversalExpressionRights Person) :
+    ∀ guarantee person, g.includedGuarantee guarantee person := by
+  intro guarantee person
+  cases guarantee with
+  | freedomOfPressAndOtherMedia =>
+      exact g.everyoneHasFreedomOfPressAndOtherMedia person
+  | receiveOrImpartInformationAndIdeas =>
+      exact g.everyoneMayReceiveOrImpartInformationAndIdeas person
+  | freedomOfArtisticCreativity =>
+      exact g.everyoneHasFreedomOfArtisticCreativity person
+  | academicFreedom =>
+      exact g.everyoneHasAcademicFreedom person
+  | freedomOfScientificResearch =>
+      exact g.everyoneHasFreedomOfScientificResearch person
 
 theorem section16_everyone_has_freedom_of_expression
     (g : Section16UniversalExpressionRights Person) (person : Person) :
@@ -2233,3 +2279,23 @@ theorem section14_everyone_has_communications_privacy
     {Person : Type} (r : Section14UniversalPrivacyGuarantees Person)
     (person : Person) : r.rightToPrivacyOfCommunicationsNotInfringed person :=
   r.everyoneHasRightToPrivacyOfCommunicationsNotInfringed person
+
+/-- The compact four-interest catalogue is a per-person view of the
+universal privacy model, not a separate set of unlinked premises. -/
+def Section14UniversalPrivacyGuarantees.atPerson
+    {Person : Type} (r : Section14UniversalPrivacyGuarantees Person)
+    (person : Person) : PrivacyGuarantees :=
+  { personOrHomeNotSearched := r.rightNotToHavePersonOrHomeSearched person
+    propertyNotSearched := r.rightNotToHavePropertySearched person
+    possessionsNotSeized := r.rightNotToHavePossessionsSeized person
+    communicationsPrivacyNotInfringed :=
+      r.rightToPrivacyOfCommunicationsNotInfringed person }
+
+theorem section14_universal_model_instantiates_compact_privacy_record
+    {Person : Type} (r : Section14UniversalPrivacyGuarantees Person)
+    (person : Person) :
+    (r.atPerson person).complete := by
+  exact ⟨r.everyoneHasRightNotToHavePersonOrHomeSearched person,
+    r.everyoneHasRightNotToHavePropertySearched person,
+    r.everyoneHasRightNotToHavePossessionsSeized person,
+    r.everyoneHasRightToPrivacyOfCommunicationsNotInfringed person⟩
