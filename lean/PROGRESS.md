@@ -2253,3 +2253,11 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Rechecked exact source-key parity for all 18 Section 25 records and all 3 Section 26 records; all 21 audit rows have matching queue entries and all queue rows retain the 14-column schema.
 - Full Lean build and repository validators passed on commit `35830f7419f21c9e5872047ded19e67bf4ba6197`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50993080070). Deployment passed: [deployment](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50993081346).
 - These are audit/traceability corrections only. Section 25 and Section 26 remain PARTIAL / HISTORICAL_SOURCE_ONLY; neither the successful build nor the reconciled ledger resolves legal doctrine, current-law currency or factual application.
+
+
+## Section 27 — social-rights clause audit reconciled to detailed model (22 December 2026)
+
+- Reconciled all six Section 27 source records (subsection (1), its three listed access categories, subsection (2) and subsection (3)) against the existing `SocialRightsGuarantee` model.
+- The audit now distinguishes the four general access-right categories, including reproductive health care, sufficient food, sufficient water and social security; the conditional appropriate-social-assistance limb for persons unable to support themselves and their dependants; the State's reasonable-measures/available-resources/progressive-realisation duty; and the separate prohibition on refusing emergency medical treatment.
+- The distinction between social-security access and conditional social assistance is retained. Emergency medical treatment is not reduced to a progressive-realisation limb. The model does not assert actual access, resource sufficiency, programme reasonableness or factual compliance.
+- All six records remain PARTIAL / HISTORICAL_SOURCE_ONLY. Binding authority, implementing legislation, amendment/current-law concordance and evidence-based application remain open. Validation pending.
