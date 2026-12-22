@@ -1181,16 +1181,16 @@ def maximumEmergencyExtensionMonths : Nat := 3
 
 /-- Section 37(2)(b): first and later extensions have different vote thresholds. -/
 structure EmergencyExtension where
+  underlyingDeclaration : EmergencyDeclaration
   isFirstExtension : Bool
   votesFor : Nat
   totalMembers : Nat
   publicDebateHeld : Prop
   durationMonths : Nat
-  extensionOfValidEmergency : Prop
   adoptedByNationalAssemblyResolution : Prop
 
 def EmergencyExtension.valid (e : EmergencyExtension) : Prop :=
-  e.extensionOfValidEmergency ∧
+  e.underlyingDeclaration.valid ∧
   e.publicDebateHeld ∧
   0 < e.durationMonths ∧
   e.durationMonths ≤ maximumEmergencyExtensionMonths ∧
@@ -1204,7 +1204,7 @@ def EmergencyExtension.valid (e : EmergencyExtension) : Prop :=
 
 theorem valid_emergency_extension_follows_valid_declaration
     (e : EmergencyExtension) (h : e.valid) :
-    e.extensionOfValidEmergency := h.1
+    e.underlyingDeclaration.valid := h.1
 
 theorem valid_emergency_extension_has_public_debate
     (e : EmergencyExtension) (h : e.valid) : e.publicDebateHeld := h.2.1
