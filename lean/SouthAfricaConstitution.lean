@@ -349,7 +349,7 @@ theorem section6_3_a_rejects_duplicate_language_entries
     (hDuplicate : ¬ s.officialLanguagesUsed.Nodup) :
     ¬ s.compliant := by
   intro h
-  exact h.2.2.2.2.2.2 hDuplicate
+  exact hDuplicate h.2.2.2.2.2.2
 
 /-- Section 6(3)(b): municipalities must take resident language usage and
 preferences into account. -/
