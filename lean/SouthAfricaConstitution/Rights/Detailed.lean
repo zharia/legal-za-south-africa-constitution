@@ -1440,15 +1440,15 @@ jurisdictional/contextual trigger, not as a free-standing conclusion about
 matters that do not concern a child. -/
 structure ChildBestInterests where
   matterConcernsChild : Prop
-  child'sBestInterestsAreParamount : Prop
+  childBestInterestsAreParamount : Prop
 
 def ChildBestInterests.applies (b : ChildBestInterests) : Prop :=
-  b.matterConcernsChild → b.child'sBestInterestsAreParamount
+  b.matterConcernsChild → b.childBestInterestsAreParamount
 
 theorem section28_best_interests_are_paramount_when_matter_concerns_child
     (b : ChildBestInterests) (h : b.applies)
     (hMatter : b.matterConcernsChild) :
-    b.child'sBestInterestsAreParamount :=
+    b.childBestInterestsAreParamount :=
   h hMatter
 
 /-- Section 28(3): age is measured in completed years for this abstract
