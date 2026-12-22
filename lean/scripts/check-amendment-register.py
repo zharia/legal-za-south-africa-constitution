@@ -109,8 +109,10 @@ def check_chronological_replay_matrix() -> None:
     require("SouthAfricaConstitution/LocalGovernment.lean", [
         "EighthAmendmentCouncilMembershipLoss.valid",
         "EighthAmendmentCouncilPartyChange.valid",
+        "participatingCouncillorsCeasedOriginalPartyDuringWindow",
         "eighth_amendment_party_change_requires_ten_percent",
         "EighthAmendmentCouncilPartyReorganisation.valid",
+        "departingSubdivisionCouncillorsLeftOriginalPartyDuringWindow",
         "eighth_amendment_party_reorganisation_requires_ten_percent",
         "EighthAmendmentCouncilWindow.valid",
         "EighthAmendmentCouncilPostWindowTransition.valid",
