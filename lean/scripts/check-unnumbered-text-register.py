@@ -56,9 +56,15 @@ def main() -> None:
         if status == "SOURCE_METADATA_CLASSIFIED" and row["record_kind"] != "AMENDMENT_OR_COMMENCEMENT_PROVENANCE_NOTE":
             raise SystemExit(f"{row['record_id']} metadata classification does not match its record kind")
 
+    def model_refs(row: dict[str, str]) -> set[str]:
+        # Strip the leading module path before splitting the semicolon-delimited
+        # declaration list; the first declaration follows the module colon.
+        declarations = row["model_reference"].split(":", 1)[-1]
+        return set(declarations.replace(" ", "").split(";"))
+
     section1 = next(row for row in rows if row["record_id"] == "U122")
     if not {"RepublicFoundingStatus", "foundingValueGroups", "section1_founding_value_count"}.issubset(
-        set(section1["model_reference"].replace(" ", "").split(";"))
+        model_refs(section1)
     ):
         raise SystemExit("U122 must map the Section 1 founding-status and value catalogue model")
 
@@ -67,7 +73,7 @@ def main() -> None:
         "Section24UniversalEnvironmentalEntitlement",
         "section24_everyone_has_right_to_environment_not_harmful_to_health_or_wellbeing",
         "section24_everyone_has_right_to_environment_protected_for_present_and_future_generations",
-    }.issubset(set(section24["model_reference"].replace(" ", "").split(";"))):
+    }.issubset(model_refs(section24)):
         raise SystemExit("U123 must map both universal Section 24 environmental entitlements")
 
     section38 = next(row for row in rows if row["record_id"] == "U124")
@@ -75,7 +81,7 @@ def main() -> None:
         "Section38GroundedEnforcementClaim",
         "Section38StandingFacts.establishes",
         "section38_declaration_of_rights_is_a_form_of_appropriate_relief",
-    }.issubset(set(section38["model_reference"].replace(" ", "").split(";"))):
+    }.issubset(model_refs(section38)):
         raise SystemExit("U124 must map the grounded Section 38 standing and remedial model")
 
     # Every source marker explicitly labelled unnumbered must be represented
@@ -104,7 +110,7 @@ def main() -> None:
         "section13_every_included_prohibition_is_universal",
         "section13_prohibition_catalogue_is_duplicate_free",
     }
-    if not section13_anchors.issubset(set(section13["model_reference"].replace(" ", "").split(";"))):
+    if not section13_anchors.issubset(model_refs(section13)):
         raise SystemExit("U006 must map the universal Section 13 prohibition model and duplicate-free catalogue theorem")
 
     counts.setdefault("SUBSTANTIVE_REVIEW_REQUIRED", 0)
