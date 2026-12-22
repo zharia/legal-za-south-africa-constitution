@@ -264,3 +264,6 @@ The Section 9 authority review has been corrected to preserve separate majority 
 
 
 Section 9 authority records now distinguish the *Mahlangu* and *Daniels* majority judgments from their separate dissenting opinions. The actor model no longer forces State capacity and section 9(4) person status into mutually exclusive categories. See [the Section 9 authority review](lean/SECTION9_AUTHORITY_REVIEW.md) and [progress log](lean/PROGRESS.md).
+
+
+The latest Section 9 authority tranche now preserves separate majority and dissenting reasoning in *Mahlangu* and *Daniels*, distinct majority/concurrence routes in *King*, and non-exclusive State/person actor capacities. The 28-record case-law register and repository guards passed in [Lean workflow run 3542](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51186758027). Section 9 remains partial; see the [authority review](lean/SECTION9_AUTHORITY_REVIEW.md) and [progress log](lean/PROGRESS.md).
