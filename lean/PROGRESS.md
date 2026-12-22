@@ -3282,3 +3282,11 @@ Refinement after initial CI review: the 10% calculation now expressly requires t
 - Statutory currency caveat: the South African Government Act page points to a PEPUDA consolidation updated to 3 April 2024. That does not establish the absence of later amendments or commencement instruments by the present review date. No complete post-April-2024 currency certification is claimed.
 - Verification: fresh integrated Lean build and repository guards are required after these commits. No CI pass is claimed until the new workflow run completes successfully.
 - Next: complete opinion-level audit of *Mahlangu*; refine actor capacity and section 8(2) applicability for public/juristic persons; verify PEPUDA's current consolidated text and commencement/amendment history; review later treatment of *King* and the boundaries of section 36; then apply the resulting model to clause-specific test cases.
+
+
+23 December 2026 — CI guard correction
+
+- The integrated Lean build completed successfully across all 37 jobs, including `Rights.lean`.
+- The first full guard run then failed only in the newly added Daniels case-law assertion: the validator expected the literal phrase "s 8(2)", while the register correctly used "Section 8(2)". Corrected the validator to match the register's explicit wording; no legal or model condition was relaxed.
+- Lean also emitted one unused-parameter warning in the new Pillay theorem. Removed the redundant parameter. The theorem still proves that an unchallenged Equality Act claim is determined within the statutory framework; the implication is represented directly.
+- All other guards reached before the Daniels assertion passed, including source baseline, section 7 matrices, case-law register structure, and the Section 9 chapter audit. A fresh workflow run is required to establish the complete guard result after these corrections.
