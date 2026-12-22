@@ -167,6 +167,14 @@ Two additional semantic boundaries are now on the open list:
 - **Section 39:** mandatory consideration of international law is distinguished from permissive consideration of foreign law. The spirit, purport and objects duties are represented separately for legislation interpretation and common/customary-law development. The three instruction, founding-value, development-task and additional-right-source catalogues now have uniqueness checks.
 - The review of sections 36–39 is a structural and proof-strength audit, not a determination of a concrete limitation, emergency, standing issue, remedy or interpretation dispute.
 
+### Sections 38–39 — standing capacity and interpreter triggers
+
+- **Section 38:** the earlier generic claim carried a five-way `StandingBasis` value but did not prove that the actor satisfied the selected basis. Added five actor-capacity predicates in `Section38StandingFacts`, a constructor-specific mapping, and `Section38GroundedEnforcementClaim` whose access predicate requires the actor's corresponding fact, an alleged infringement/threat and competent-court availability. The generic record now also carries an explicit standing-established premise. This is a structural correction; it does not determine the doctrinal threshold for each category.
+- **Section 39(1):** added `Section39UniversalInterpretationDuties` for courts, tribunals and forums. The mandatory value-promotion and international-law duties are now triggered only when the decision-maker is interpreting the Bill of Rights. Foreign-law consideration remains permissive.
+- **Section 39(2):** added `Section39UniversalDevelopmentDuties`, linking the three required interpretive objectives to the relevant decision-maker and one of the three listed tasks.
+- The dependency guard now checks the new Section 38 and 39 theorem anchors. The earlier CI failures in this tranche exposed (a) a module-location mismatch in the proof guard, (b) obsolete Section 13 theorem names in U006, and (c) an initial Section 39 projection arity error. Each was corrected in source/guard records; the latest commit remains subject to a fresh Lean build.
+- Remaining doctrine: standing thresholds, competent-court meaning, appropriate relief, the substantive content of spirit/purport/objects, international-law source and weight, and fact-specific application.
+
 ### Sections 32–35 — access, administrative justice and procedural holder classes
 
 - **Section 32:** added a person/information-indexed model. State-held information has no additional rights-purpose condition; information held by another person is accessible where required to exercise or protect a right. The two limbs have separate universal theorems.
