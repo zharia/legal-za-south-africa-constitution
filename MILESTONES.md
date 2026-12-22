@@ -60,11 +60,12 @@ The golden path is, in order: (1) complete and provenance-pin the constitutional
 ### M2 — Current-law baseline and amendment reconciliation
 **Status: IN PROGRESS**
 
-- [ ] Reconcile every enacted constitutional amendment against its Gazette text.
-- [ ] Verify assent, publication, commencement, delayed commencement, savings and transitional effects.
+- [x] Complete the provision-level Gazette text audit for all 18 enacted constitutional amendment Acts; the separate chronological replay against current Lean declarations remains in progress.
+- [x] Record assent, publication, commencement, delayed commencement, savings and transitional effects for all 18 instruments; the Eighteenth Amendment's signature-versus-publication legal effect remains unresolved.
 - [ ] Recheck all proclamations, errata, corrigenda and official notices affecting constitutional text.
 - [x] Distinguish enacted constitutional amendments from pending Bills/draft Bills in the source baseline. Rechecked official Justice and Parliament records on 22 December 2026: the Justice index still lists 18 enacted Acts; B13-2026 and B37-2026 remain Bills, with a conflicting B13 stage display explicitly recorded. Neither is applied as operative law. The wider chronological replay of amendment effects, Gazette hashes and independent commencement/savings analysis remains open.
 - [ ] Produce a section-by-section current-law text baseline and amendment impact map, mapped to `ZA-CONST:LegalInstrument`, `ZA-CONST:TemporalState` and `ZA-CONST:LegalNorm` where applicable.
+- [x] Start the chronological amendment replay matrix: 17 effects from the First to Fifth Amendment Acts are mapped to current Lean anchors, subsequent amendment treatment and remaining gaps. Amendments Six to Eighteen remain to be replayed.
 - [ ] Resolve or formally bound all source conflicts, including the Eighteenth Amendment commencement-date discrepancy and stale official consolidations.
 - [ ] Identify any subsequent legal changes before each final baseline freeze.
 
@@ -638,3 +639,14 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - All 37 Lean build jobs passed. All 14 chapter audit validators passed (24, 239, 22, 320, 97, 288, 103, 124, 84, 63, 72, 7, 112 and 24 records respectively); the 33-entry Bill of Rights review log, 13-entry Chapter 14 review log, 243-section index, 121 classified unnumbered spans, all 14 schedule/annexure audits and all-eighteen amendment source-audit register passed.
 - The latest run supersedes earlier technical-CI-pending notices for the audited repository state, including the parliamentary, provincial, local-government and Schedule 6 workstreams. It does not supersede open substantive legal work.
 - Remaining principal tasks: chronological replay of the eighteen enacted amendments against every affected Lean declaration; hash verification of each Act/Gazette/proclamation; resolution or formal legal treatment of the Eighteenth Amendment commencement-date discrepancy; continued official-source monitoring of B13-2026/B37-2026; current-law and precedent reconciliation; and independent legal review. The 22 December amendment status snapshot records both B13-2026 and B37-2026 as Bills, not operative amendments.
+
+
+## 22 December 2026 — chronological amendment replay, tranche 1
+
+- Added `lean/AMENDMENT_REPLAY.tsv` with 17 ordered amendment-effect rows for the First to Fifth Amendment Acts, linked to their official Gazette PDFs and current Lean anchors.
+- Corrected the Section 196(4)(g) validity predicate so the additional-powers-by-Act route is not merely a declared but unused field; added a dedicated proof.
+- Made Section 178(1)(k)'s two alternate-designation routes explicit and separately tied each alternate to the corresponding officeholder; added a dedicated proof.
+- Aligned Chapter 9's Human Rights Commission model identifiers with the statutory South African Human Rights Commission name.
+- The replay matrix explicitly records supersession of the Third Amendment's cross-boundary provisions by the Twelfth Amendment and the Fourth Amendment's Schedule 3 tie-break by the Fourteenth Amendment. It does not revive expired transitional provisions.
+- Updated the amendment-register validator to enforce row ordering, coverage, required metadata, primary-source links and key Lean anchors.
+- Amendments Six to Eighteen remain outstanding for chronological model replay. Hash verification of every amendment instrument and commencement notice, current-law/precedent reconciliation and independent legal review remain open.
