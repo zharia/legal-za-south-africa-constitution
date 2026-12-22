@@ -2465,3 +2465,10 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Preserved the separate duty to inform and the duty to consult; preserved the three geographical, functional and institutional integrity dimensions; and retained the requirement that both reasonable settlement efforts and exhaustion of all other remedies precede court proceedings.
 - Reconciled all 20 Section 41 clause records in the Chapter 3 audit and remediation queue. Each record now maps to its specific model constructor, field or proof anchor. Exact audit/queue parity is verified (20/20), and every Lean declaration reference resolves to the Government module.
 - Section 41 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The content and weight of co-operative duties, what counts as reasonable settlement effort, remedy exhaustion, urgent exceptions, statutory implementation, judicial remittal discretion and factual application remain open. Full CI for the Section 41 changes is pending.
+
+
+## Section 41 — successful full verification (22 December 2026)
+
+- Full Lean build and all repository validators passed for the Section 41 completeness proofs and 20 reconciled Chapter 3 audit/queue records on commit `f09bfbc2b0da76faa54d6c2aa23af0ba4e43f790`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51003444261).
+- Deployment pre-check passed; deployment was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51003445603).
+- Section 41 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The formal inventories and proofs do not determine the substantive content of co-operative duties or compliance in a real intergovernmental dispute.
