@@ -2284,7 +2284,7 @@ theorem section14_everyone_has_communications_privacy
 universal privacy model, not a separate set of unlinked premises. -/
 def Section14UniversalPrivacyGuarantees.atPerson
     {Person : Type} (r : Section14UniversalPrivacyGuarantees Person)
-    (person : Person) : PrivacyGuarantees :=
+    (person : Person) : SouthAfricaConstitution.Rights.PrivacyGuarantees :=
   { personOrHomeNotSearched := r.rightNotToHavePersonOrHomeSearched person
     propertyNotSearched := r.rightNotToHavePropertySearched person
     possessionsNotSeized := r.rightNotToHavePossessionsSeized person
@@ -2295,7 +2295,7 @@ def Section14UniversalPrivacyGuarantees.atPerson
 universal person-level entitlement. -/
 def Section14UniversalPrivacyGuarantees.includedProtection
     {Person : Type} (r : Section14UniversalPrivacyGuarantees Person) :
-    PrivacyProtection → Person → Prop
+    SouthAfricaConstitution.Rights.PrivacyProtection → Person → Prop
   | .personOrHomeNotSearched => r.rightNotToHavePersonOrHomeSearched
   | .propertyNotSearched => r.rightNotToHavePropertySearched
   | .possessionsNotSeized => r.rightNotToHavePossessionsSeized
