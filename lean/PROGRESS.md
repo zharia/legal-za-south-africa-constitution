@@ -2110,3 +2110,10 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 
 - The validator's clause-gap token check is case-sensitive. The first repair used a capitalised initial in “Clause-specific”, so the semantic disclosure was present but did not satisfy the literal guard. Replaced it with the exact lower-case token `clause-specific` in all 24 affected Section 14–16 audit rows and synchronised the corresponding 24 remediation records.
 - This is a validator/schema wording correction only; no legal rule or model status changed. The final acceptance run must include the subsequent audit, queue and progress commits.
+
+
+## Section 14 audit declaration inventory reconciliation
+
+- The next validator pass exposed a pre-existing trace mismatch in all five Section 14 audit rows: the audit had clause-specific declaration fragments while the section review log held the canonical full declaration inventory. The validator requires exact section-level declaration parity.
+- Reconciled all five Section 14 audit rows to the existing review-log inventory and synchronised the five corresponding queue rows. No Section 14 Lean semantics or legal status changed.
+- Rechecked all 239 Chapter 2 audit records against the 33 section review entries: zero declaration-inventory mismatches, zero missing section-level disclosures, zero missing lower-case `clause-specific` gap disclosures, and zero queue/audit parity failures across the 1,555 queue records.
