@@ -164,7 +164,7 @@ def section184AnnualInformation : List AnnualHumanRightsInformation :=
 theorem section184_has_seven_annual_information_categories :
     section184AnnualInformation.length = 7 := by rfl
 
-structure HumanRightsCommissionFunctions where
+structure SouthAfricanHumanRightsCommissionFunctions where
   promotesRespectAndCultureOfHumanRights : Prop
   promotesProtectionDevelopmentAndAttainment : Prop
   monitorsAndAssessesObservance : Prop
@@ -174,8 +174,8 @@ structure HumanRightsCommissionFunctions where
   requestsAnnualStateInformationOnSection184Rights : Prop
   additionalNationalLegislationPowersProvided : Prop
 
-def HumanRightsCommissionFunctions.compliant
-    (h : HumanRightsCommissionFunctions) : Prop :=
+def SouthAfricanHumanRightsCommissionFunctions.compliant
+    (h : SouthAfricanHumanRightsCommissionFunctions) : Prop :=
   h.promotesRespectAndCultureOfHumanRights ∧
   h.promotesProtectionDevelopmentAndAttainment ∧
   h.monitorsAndAssessesObservance ∧ h.investigatesAndReports ∧
@@ -270,12 +270,12 @@ def BroadcastingAuthority.compliant (b : BroadcastingAuthority) : Prop :=
 /-- Section 185(2)–(3): the Cultural, Religious and Linguistic Communities
 Commission may report matters to the SAHRC and has further statutory powers. -/
 structure CulturalCommunityCommissionAdditionalPowers where
-  mayReportMatterToHumanRightsCommissionForInvestigation : Prop
+  mayReportMatterToSouthAfricanHumanRightsCommissionForInvestigation : Prop
   additionalNationalLegislationPowersProvided : Prop
 
 def CulturalCommunityCommissionAdditionalPowers.valid
     (p : CulturalCommunityCommissionAdditionalPowers) : Prop :=
-  p.mayReportMatterToHumanRightsCommissionForInvestigation ∧
+  p.mayReportMatterToSouthAfricanHumanRightsCommissionForInvestigation ∧
   p.additionalNationalLegislationPowersProvided
 
 /-- Section 186: CRL Commission membership, appointment and tenure are
@@ -407,7 +407,7 @@ theorem section183_seven_year_nonrenewable
     t.yearsInOffice = 7 ∧ t.nonRenewable := h
 
 theorem section184_mandatory_functions
-    (h : HumanRightsCommissionFunctions) (proof : h.compliant) :
+    (h : SouthAfricanHumanRightsCommissionFunctions) (proof : h.compliant) :
     h.promotesRespectAndCultureOfHumanRights ∧
     h.promotesProtectionDevelopmentAndAttainment ∧
     h.monitorsAndAssessesObservance := by
@@ -417,7 +417,7 @@ theorem section184_seven_rights_information_categories :
     section184AnnualInformation.length = 7 := by rfl
 
 theorem section184_additional_statutory_powers
-    (h : HumanRightsCommissionFunctions) (proof : h.compliant) :
+    (h : SouthAfricanHumanRightsCommissionFunctions) (proof : h.compliant) :
     h.additionalNationalLegislationPowersProvided := by
   exact proof.2.2.2.2.2.2.2
 
