@@ -683,6 +683,249 @@ theorem ninth_amendment_rule_lineage_is_historical
       l.currentSection61ParagraphBIsOmitted ∧
       l.currentSection62ParagraphBIsOmitted := h
 
+/-! ## Historical Tenth Amendment national/provincial floor-crossing
+
+The Tenth Amendment (Act 2 of 2003) inserted a distinct Schedule 6A for
+National Assembly and provincial-legislature members. It also renumbered the
+Eighth Amendment's municipal Schedule 6A as Schedule 6B. The national/
+provincial Schedule 6A was repealed by the Fourteenth Amendment; the municipal
+Schedule 6B was separately repealed by the Fifteenth Amendment. These
+historical predicates do not create a present right to cross the floor.
+-/
+
+/-- The Tenth Amendment made the composition provisions in sections 46 and
+105 subject to its new national/provincial Schedule 6A. -/
+structure TenthAmendmentLegislatureComposition where
+  section46Or105CompositionSubjectToSchedule6A : Prop
+
+def TenthAmendmentLegislatureComposition.valid
+    (c : TenthAmendmentLegislatureComposition) : Prop :=
+  c.section46Or105CompositionSubjectToSchedule6A
+
+/-- Sections 47(3)(c) and 106(3)(c), in their Tenth Amendment form, allowed
+party departure without loss only where the member changed party in
+accordance with the new Schedule 6A. The exception is historical. -/
+structure TenthAmendmentMembershipLoss where
+  ceasesToBeMemberOfNominatingParty : Prop
+  becomesMemberOfAnotherPartyInAccordanceWithSchedule6A : Prop
+  membershipLost : Prop
+
+def TenthAmendmentMembershipLoss.valid
+    (m : TenthAmendmentMembershipLoss) : Prop :=
+  (m.ceasesToBeMemberOfNominatingParty ∧
+    ¬ m.becomesMemberOfAnotherPartyInAccordanceWithSchedule6A) →
+      m.membershipLost
+
+/-- Schedule 6A item 2: a party change was protected only if the member,
+alone or together with other members leaving the nominating party in the
+same window, represented at least ten per cent of the nominating party's
+seats in that legislature. -/
+structure TenthAmendmentPartyChangeRetention where
+  nominatingPartySeats : Nat
+  participatingMembersLeavingDuringWindow : Nat
+  memberJoinsDifferentParty : Prop
+  newPartyAcceptedMemberInWriting : Prop
+  memberNotifiesSpeakerInWriting : Prop
+  ordinaryWindowOpen : Prop
+  memberActsOnlyOnceInWindow : Prop
+  seatAllocatedToNewParty : Prop
+  membershipRetained : Prop
+
+def TenthAmendmentPartyChangeRetention.thresholdSatisfied
+    (p : TenthAmendmentPartyChangeRetention) : Prop :=
+  10 * p.participatingMembersLeavingDuringWindow ≥ p.nominatingPartySeats
+
+def TenthAmendmentPartyChangeRetention.valid
+    (p : TenthAmendmentPartyChangeRetention) : Prop :=
+  p.memberJoinsDifferentParty ∧
+  p.newPartyAcceptedMemberInWriting ∧
+  p.memberNotifiesSpeakerInWriting ∧
+  p.ordinaryWindowOpen ∧
+  p.memberActsOnlyOnceInWindow ∧
+  p.thresholdSatisfied ∧
+  p.seatAllocatedToNewParty ∧
+  p.membershipRetained
+
+/-- A party-change retention claim necessarily satisfies the ten-per-cent
+threshold against the seats held by the nominating party in that legislature. -/
+theorem tenth_amendment_party_change_requires_ten_percent
+    (p : TenthAmendmentPartyChangeRetention) (h : p.valid) :
+    p.thresholdSatisfied := h.2.2.2.2.2.1
+
+inductive TenthAmendmentPartyReorganisationKind where
+  | merger
+  | subdivision
+  | subdivisionAndMerger
+  deriving DecidableEq, Repr
+
+/-- Schedule 6A item 3: an ordinary merger had no ten-per-cent threshold;
+a subdivision, including subdivision followed by merger, did. -/
+structure TenthAmendmentPartyReorganisation where
+  kind : TenthAmendmentPartyReorganisationKind
+  originalPartySeats : Nat
+  membersLeavingInSubdivision : Nat
+  reorganisationOccurs : Prop
+  ordinaryWindowOpen : Prop
+  partyActsOnlyOnceInWindow : Prop
+  writtenNoticeToSpeaker : Prop
+  writtenConfirmationOfMembersAndAcceptance : Prop
+  resultingSeatsAllocatedToRepresentedParty : Prop
+  membersRemainMembersOfLegislature : Prop
+
+def TenthAmendmentPartyReorganisation.thresholdSatisfied
+    (p : TenthAmendmentPartyReorganisation) : Prop :=
+  match p.kind with
+  | .merger => True
+  | .subdivision => 10 * p.membersLeavingInSubdivision ≥ p.originalPartySeats
+  | .subdivisionAndMerger =>
+      10 * p.membersLeavingInSubdivision ≥ p.originalPartySeats
+
+def TenthAmendmentPartyReorganisation.valid
+    (p : TenthAmendmentPartyReorganisation) : Prop :=
+  p.reorganisationOccurs ∧
+  p.ordinaryWindowOpen ∧
+  p.partyActsOnlyOnceInWindow ∧
+  p.writtenNoticeToSpeaker ∧
+  p.writtenConfirmationOfMembersAndAcceptance ∧
+  p.thresholdSatisfied ∧
+  p.resultingSeatsAllocatedToRepresentedParty ∧
+  p.membersRemainMembersOfLegislature
+
+/-- The Tenth Amendment's ten-per-cent condition attaches to a subdivision
+or subdivision-and-merger, but not to a merger simpliciter. -/
+theorem tenth_amendment_reorganisation_threshold_distinguishes_merger
+    (p : TenthAmendmentPartyReorganisation) (h : p.valid) :
+    p.thresholdSatisfied := h.2.2.2.2.2.1
+
+/-- Schedule 6A item 4: the ordinary windows were 1–15 September in the
+second and fourth 365-day years after the relevant legislature's election. -/
+structure TenthAmendmentOrdinaryWindowAndSafeguards where
+  septemberFirstToFifteenth : Prop
+  yearMeasuredAs365Days : Prop
+  secondOrFourthYearAfterLegislatureElection : Prop
+  memberPartyChangeAtMostOnce : Prop
+  partyReorganisationAtMostOnce : Prop
+  memberGivesWrittenNoticeAndPartyAcceptance : Prop
+  partyGivesWrittenNoticeAndMemberNamesAndAcceptance : Prop
+  partyCannotSuspendOrTerminateMembershipWithoutWrittenConsent : Prop
+  partyCannotOtherwiseCauseDisqualificationWithoutWrittenConsent : Prop
+  unregisteredPartyTreatedAsPartyForSchedule : Prop
+  unregisteredPartyAppliesForRegistrationDuringWindow : Prop
+  unregisteredPartyNotRegisteredWithinFourMonthsAfterWindow : Prop
+  unregisteredPartyThenCeasesAndSeatsReallocatedUnderLaw : Prop
+
+def TenthAmendmentOrdinaryWindowAndSafeguards.valid
+    (w : TenthAmendmentOrdinaryWindowAndSafeguards) : Prop :=
+  w.septemberFirstToFifteenth ∧
+  w.yearMeasuredAs365Days ∧
+  w.secondOrFourthYearAfterLegislatureElection ∧
+  w.memberPartyChangeAtMostOnce ∧
+  w.partyReorganisationAtMostOnce ∧
+  w.memberGivesWrittenNoticeAndPartyAcceptance ∧
+  w.partyGivesWrittenNoticeAndMemberNamesAndAcceptance ∧
+  w.partyCannotSuspendOrTerminateMembershipWithoutWrittenConsent ∧
+  w.partyCannotOtherwiseCauseDisqualificationWithoutWrittenConsent ∧
+  (w.unregisteredPartyTreatedAsPartyForSchedule →
+    w.unregisteredPartyAppliesForRegistrationDuringWindow ∧
+    (w.unregisteredPartyNotRegisteredWithinFourMonthsAfterWindow →
+      w.unregisteredPartyThenCeasesAndSeatsReallocatedUnderLaw))
+
+/-- Schedule 6A item 5: a reconstituted legislature's composition continued
+after the window; candidate lists and the Speaker's Gazette notice were due
+within seven days after expiry. -/
+structure TenthAmendmentPostWindowReconstitution where
+  legislatureReconstitutedUnderItem2Or3 : Prop
+  compositionMaintainedUntilNextElectionOrFurtherReconstitution : Prop
+  eachPartySubmitsCandidateListWithinSevenDays : Prop
+  speakerPublishesGazetteNoticeWithinSevenDays : Prop
+  noticeStatesPartySeatAllocations : Prop
+  noticeIdentifiesEachMemberAndParty : Prop
+
+def TenthAmendmentPostWindowReconstitution.valid
+    (r : TenthAmendmentPostWindowReconstitution) : Prop :=
+  r.legislatureReconstitutedUnderItem2Or3 →
+    r.compositionMaintainedUntilNextElectionOrFurtherReconstitution ∧
+    r.eachPartySubmitsCandidateListWithinSevenDays ∧
+    r.speakerPublishesGazetteNoticeWithinSevenDays ∧
+    r.noticeStatesPartySeatAllocations ∧
+    r.noticeIdentifiesEachMemberAndParty
+
+/-- Schedule 6A item 6: the first 15 days after commencement formed a
+once-off transitional window without the ordinary ten-per-cent threshold;
+specified procedural safeguards and item 5 continued to apply. -/
+structure TenthAmendmentInitialTransition where
+  withinFirst15DaysAfterScheduleCommencement : Prop
+  memberMayChangePartyOrPartyMayReorganise : Prop
+  membersRemainInLegislature : Prop
+  seatsAllocatedToNewOrResultingParty : Prop
+  noTenPercentThresholdApplies : Prop
+  item4ProceduralSafeguardsApply : Prop
+  item5PostWindowReconstitutionApplies : Prop
+
+def TenthAmendmentInitialTransition.valid
+    (t : TenthAmendmentInitialTransition) : Prop :=
+  t.withinFirst15DaysAfterScheduleCommencement →
+    t.memberMayChangePartyOrPartyMayReorganise ∧
+    t.membersRemainInLegislature ∧
+    t.seatsAllocatedToNewOrResultingParty ∧
+    t.noTenPercentThresholdApplies ∧
+    t.item4ProceduralSafeguardsApply ∧
+    t.item5PostWindowReconstitutionApplies
+
+/-- Tenth Amendment transitional and consequential provisions: the previous
+Constitution's Schedule 2 vacancy and party-name rules were adjusted, Act 22
+of 2002 was repealed, and municipal legislation's Schedule 6A references
+were changed to Schedule 6B. -/
+structure TenthAmendmentConsequentialTransition where
+  previousConstitutionVacancyUsesOriginalOrUpdatedPartyList : Prop
+  dissolvedPartySeatsReallocatedToRemainingParties : Prop
+  existingPartyMayChangeNameAtAnyTime : Prop
+  lossOrRetentionAct22Of2002Repealed : Prop
+  municipalStructuresLegislationReferencesSchedule6B : Prop
+
+def TenthAmendmentConsequentialTransition.valid
+    (t : TenthAmendmentConsequentialTransition) : Prop :=
+  t.previousConstitutionVacancyUsesOriginalOrUpdatedPartyList ∧
+  t.dissolvedPartySeatsReallocatedToRemainingParties ∧
+  t.existingPartyMayChangeNameAtAnyTime ∧
+  t.lossOrRetentionAct22Of2002Repealed ∧
+  t.municipalStructuresLegislationReferencesSchedule6B
+
+/-- Schedule lineage: the Tenth Amendment inserted a new national/provincial
+Schedule 6A, amended and renumbered the municipal Schedule 6A as 6B; the
+former was repealed by the Fourteenth Amendment and the latter by the
+Fifteenth Amendment. -/
+structure TenthAmendmentScheduleLineage where
+  nationalProvincialSchedule6AInsertedByTenth : Prop
+  nationalProvincialSchedule6ARepealedByFourteenth : Prop
+  municipalSchedule6AItem9DeletedByTenth : Prop
+  municipalSchedule6ARenumberedAs6BByTenth : Prop
+  municipalSchedule6BRepealedByFifteenth : Prop
+  fourteenthAndFifteenthRepealsEffective17April2009 : Prop
+  currentConstitutionContainsNeitherSchedule : Prop
+
+def TenthAmendmentScheduleLineage.valid
+    (l : TenthAmendmentScheduleLineage) : Prop :=
+  l.nationalProvincialSchedule6AInsertedByTenth ∧
+  l.nationalProvincialSchedule6ARepealedByFourteenth ∧
+  l.municipalSchedule6AItem9DeletedByTenth ∧
+  l.municipalSchedule6ARenumberedAs6BByTenth ∧
+  l.municipalSchedule6BRepealedByFifteenth ∧
+  l.fourteenthAndFifteenthRepealsEffective17April2009 ∧
+  l.currentConstitutionContainsNeitherSchedule
+
+theorem tenth_amendment_initial_window_has_no_ten_percent_threshold
+    (t : TenthAmendmentInitialTransition) (h : t.valid)
+    (hWindow : t.withinFirst15DaysAfterScheduleCommencement) :
+    t.noTenPercentThresholdApplies := (h hWindow).2.2.2.2.1
+
+theorem tenth_amendment_schedule_lineage_is_historical
+    (l : TenthAmendmentScheduleLineage) (h : l.valid) :
+    l.nationalProvincialSchedule6ARepealedByFourteenth ∧
+    l.municipalSchedule6BRepealedByFifteenth ∧
+    l.fourteenthAndFifteenthRepealsEffective17April2009 :=
+  ⟨h.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1⟩
+
 /-- Section 62(4): five independent cessation grounds. The two party
 grounds retain recall as a conjunct; absence retains the Council-rules
 condition. -/
