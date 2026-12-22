@@ -74,3 +74,74 @@ The repository's Lean toolchain is pinned to Lean 4.37.1. This environment could
 6. **Section 9(1):** further authority is required on equal protection and benefit, differentiation, comparators, and the relationship between rationality and unfair discrimination.
 
 The next milestone is to resolve these interpretive questions and strengthen the section 9(3)–(4) actor model before any Section 9 row can be considered for semantic closure.
+
+
+## 7. Later authority integration and model corrections (23 December 2026)
+
+### 7.1 Mahlangu — the rationality stage is claim-dependent
+
+**Authority:** *Mahlangu and Another v Minister of Labour and Others* [2020] ZACC 24, paras 72–93 and 152–157.  
+**Primary record:** [SAFLII judgment](https://www3.saflii.org/za/cases/ZACC/2020/24.html).
+
+The judgment makes an important route distinction. Where the equality claim invokes both section 9(1) and section 9(3), the full Harksen sequence includes the preliminary rationality inquiry. Where the claim is confined to section 9(3), which is directed to unfair discrimination, that preliminary section 9(1) rationality stage is inapposite. The former model's undifferentiated presentation of the rationality limb risked suggesting that it was compulsory in every unfair-discrimination claim.
+
+The code now introduces `HarksenClaimBasis` with two explicit routes and proofs:
+- `section9_one_and_three_claim_includes_rationality_inquiry`;
+- `section9_three_only_claim_omits_preliminary_rationality_inquiry`.
+
+*Mahlangu* also contains an explicit intersectionality analysis of the compounded and qualitatively distinct effects of race, sex and gender discrimination affecting domestic workers (paras 73–93). The new `MahlanguIntersectionalImpactAssessment` requires multiple pleaded grounds to be preserved, their interaction to be assessed, structural or historical disadvantage to be considered, and impact on the affected person and group to be considered. This is an assessment discipline, not a presumption that every multi-ground claim succeeds.
+
+**Opinion qualification:** the register records the rationality-route proposition at para 157 separately from the intersectionality analysis at paras 73–93. The precise attribution and precedential status of each passage must be retained when the judgment's multiple opinions are fully audited. No broader unanimous-ratio claim is made.
+
+### 7.2 Daniels — vertical and horizontal equality
+
+**Authority:** *Daniels v Scribante and Another* [2017] ZACC 13, paras 158–159.  
+**Primary record:** [SAFLII judgment](https://www3.saflii.org/za/cases/ZACC/2017/13.html).
+
+The Court states that section 9 is enforceable vertically and horizontally. It describes the duty imposed by section 9(4) on private persons as negative: the corresponding duty is not to unfairly discriminate. Horizontal application to natural and juristic persons remains governed by section 8(2), which asks whether and to what extent the right applies in light of the nature of the right and the duty.
+
+The new `DanielsHorizontalEqualityPrinciple` records vertical application, horizontal application, the negative character of the private-person duty, and the section 8(2) condition for juristic-person application. This does not make all rights horizontally applicable in the same way, nor does it collapse the State's section 9(3) obligation into the private-person duty under section 9(4).
+
+### 7.3 Pillay — the statutory cause of action is not interchangeable with a direct constitutional claim
+
+**Authority:** *MEC for Education: KwaZulu-Natal and Others v Pillay* [2007] ZACC 21, paras 39–41, 69–72 and 138–139.  
+**Primary record:** [SAFLII judgment](https://www3.saflii.org/za/cases/ZACC/2007/21.html).
+
+The Court identifies the Promotion of Equality and Prevention of Unfair Discrimination Act 4 of 2000 (PEPUDA / the Equality Act) as the legislation contemplated by section 9(4). It holds that a claim brought under that Act must be determined within the Act's statutory framework unless the Act itself is challenged. The judgment also discusses the statutory definition of discrimination, the section 14 fairness factors, reasonable accommodation and the Equality Court's remedial powers.
+
+The code now distinguishes:
+- `PillayEqualityActRoute`: a claim under the Equality Act, the absence or presence of a direct challenge to the Act, and the requirement to decide an unchallenged statutory claim within its statutory framework;
+- `EqualityActSection14Assessment`: separate statutory inputs for context, dignity, complainant impact/disadvantage, systemic character, purpose and efficacy, less restrictive means, and reasonable accommodation.
+
+This statutory fairness model is not silently substituted for the constitutional Harksen test. Nor does this tranche purport to encode the complete Act, all procedure, jurisdiction, remedies or amendments.
+
+### 7.4 King — section 36 remains a qualified question
+
+**Authority:** *King N.O. and Others v De Jager and Others* [2021] ZACC 4, paras 132–141 and 199–200.  
+**Primary record:** [SAFLII judgment](https://www3.saflii.org/za/cases/ZACC/2021/4.html).
+
+The Court states that section 9(4) prohibits every person, including a testator, from unfairly discriminating against another person. At paras 140–141, it notes that section 36 justification requires a law of general application and expresses doubt whether unfair discrimination expressly prohibited by section 9(4) could itself be justified under section 36 without creating constitutional conflict. The Court also identifies the Equality Act as the legislation contemplated by section 9(4).
+
+The new `KingSection36Observation` records the caution and, crucially, records that the Court expressed doubt rather than announcing a final, universal holding. No theorem says that section 9(4) can never be limited. The precise scope of section 36 in relation to the different kinds of section 9 claims remains for further authority review. *Qwelane* demonstrates that section 36 can be relevant where the challenged Equality Act provision limits a different right, such as freedom of expression; that is not the same question as justifying the unfair discrimination prohibited by section 9(4).
+
+### 7.5 Actor scope and the meaning of "person"
+
+The earlier concern about mutually exclusive actor routes is narrowed, but not eliminated:
+- Section 9(3) expressly addresses the State.
+- *Daniels* identifies section 9(4)'s negative duty on private persons and grounds horizontal application in section 8(2).
+- *King* describes section 9(4) as prohibiting every person, including a testator.
+- Section 8(2) expressly refers to natural and juristic persons and makes horizontal applicability dependent on the right and duty.
+
+The existing state/non-State actor routing is retained as a distinction between the State prohibition and private-person horizontal duty, not as a claim that a public entity can never also be a juristic person or that every juristic person is bound identically. A future refinement should model the actor's constitutional capacity and the section 8(2) applicability question, rather than infer the answer solely from the word "juristic". No unsupported blanket overlap rule is introduced in this tranche.
+
+### 7.6 PEPUDA currency limitation
+
+The South African Government's Act page identifies PEPUDA as Act 4 of 2000, records commencement provisions and lists amendments. It points to a consolidated version updated to 3 April 2024. That is useful statutory provenance, but it is not proof that no later amendment or relevant commencement instrument exists as at this review date. The statutory model therefore remains limited to the provisions discussed in *Pillay* and is not labelled current-law complete.
+
+**Official Act record:** [South African Government — Promotion of Equality and Prevention of Unfair Discrimination Act 4 of 2000](https://www.gov.za/documents/promotion-equality-and-prevention-unfair-discrimination-act).
+
+### 7.7 Updated acceptance position
+
+The four new authority records are linked to bounded Lean models. All five Section 9 clause audit rows and remediation rows now carry the new authority anchors. All five remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+The next acceptance gate is a fresh full Lean build and every repository guard. Legal work still outstanding includes full opinion-level treatment of *Mahlangu*, the precise section 8(2) application to different juristic and public entities, PEPUDA's post-April-2024 statutory currency and complete operation, section 36's boundaries, later treatment of *King*, and evidence-dependent application. Independent South African legal review remains necessary before any clause is marked complete.
