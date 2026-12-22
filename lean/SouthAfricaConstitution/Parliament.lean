@@ -4476,3 +4476,36 @@ theorem section82_custody_follows_publication
     a.afterPublicationEntrustedToConstitutionalCourt := h.2
 
 end SouthAfricaConstitution.Parliament
+
+
+/-! ## Fifteenth Amendment: National Assembly floor-crossing repeal
+
+The Fifteenth Amendment removed the residual Schedule 6A qualification
+from section 46(1) and the Schedule 6A exception in section 47(3)(c).
+The national/provincial Schedule 6A had already been repealed by the
+Fourteenth Amendment, which commenced on the same date. These provisions
+are recorded as consequential textual cleanup and removal of the remaining
+membership exception, not as a revival or extension of floor-crossing.
+-/
+
+/-- Sections 46(1) and 47(3)(c), as amended by the Fifteenth Amendment. -/
+structure FifteenthAmendmentNationalAssemblyFloorCrossing where
+  section46Schedule6AQualificationRemoved : Prop
+  section47PartyDepartureExceptionRemoved : Prop
+  nationalProvincialSchedule6AAlreadyRepealedByFourteenth : Prop
+  commencementOn17April2009 : Prop
+
+def FifteenthAmendmentNationalAssemblyFloorCrossing.valid
+    (r : FifteenthAmendmentNationalAssemblyFloorCrossing) : Prop :=
+  r.section46Schedule6AQualificationRemoved ∧
+  r.section47PartyDepartureExceptionRemoved ∧
+  r.nationalProvincialSchedule6AAlreadyRepealedByFourteenth ∧
+  r.commencementOn17April2009
+
+theorem fifteenth_amendment_removes_national_assembly_schedule6a_qualification
+    (r : FifteenthAmendmentNationalAssemblyFloorCrossing) (h : r.valid) :
+    r.section46Schedule6AQualificationRemoved := h.1
+
+theorem fifteenth_amendment_removes_national_assembly_party_departure_exception
+    (r : FifteenthAmendmentNationalAssemblyFloorCrossing) (h : r.valid) :
+    r.section47PartyDepartureExceptionRemoved := h.2.1
