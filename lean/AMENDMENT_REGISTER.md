@@ -207,4 +207,9 @@ The machine-readable replay is maintained in `AMENDMENT_REPLAY.tsv`. This first 
 - **Fourth Amendment (Act 3 of 1999):** section 108(2)'s before/after proclamation permission is mapped to the current provincial election-cycle model. The 1999 Schedule 3 residual-delegate tie-break is distinguished from the later Fourteenth Amendment rule represented in the current model.
 - **Fifth Amendment (Act 2 of 1999):** section 49(2)'s National Assembly election proclamation timing and 90-day deadline are mapped; the removal of the FFC chair/deputy full-time requirement is recorded without reintroducing that restriction into the current composition model.
 
-This is a first replay tranche, not completion of the full amendment chain. The Second Amendment's later Section 178 lineage, the Twelfth/Fourteenth supersessions, date-indexed historical election reconstruction, statutory implementation, and independent legal interpretation remain open. Amendments Six through Eighteen have not yet been chronologically replayed against every affected current declaration.
+## Chronological replay status
+
+The instrument-level chronological replay is now complete: **101 ordered effects across all eighteen enacted amendment Acts**. The machine-readable record is `AMENDMENT_REPLAY.tsv`, and `scripts/check-amendment-register.py` validates the effect count, order, source identifiers, key Lean anchors, the Eighteenth Amendment commencement qualification and the closure of Sixth Amendment entries A06-02/A06-03/A06-04.
+
+This does **not** mean that every affected current declaration has been exhaustively reconciled to every historical amendment, nor that every transitional consequence has been modelled. The replay is an instrument-level change ledger. Declaration-level lineage, date-indexed historical reconstruction, statutory implementation, broader current-law reconciliation and independent legal interpretation remain open. The Eighteenth Amendment's commencement remains date-qualified (26 March signature/DOJ index versus 26 June Gazette publication); see `AMENDMENT_COMMENCEMENT_AUDIT.md` and `SOURCE_BASELINE.md`.
+
