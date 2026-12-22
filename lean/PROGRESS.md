@@ -2690,3 +2690,13 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Sections 77–80 have exact audit/queue parity (11/11, 6/6, 9/9 and 8/8), and all declarations resolve. The source-to-model register now points U032 to the new prompt-publication theorem.
 - Full Lean build and all repository validators passed on commit `7d114466dca25b9dd9f02598136fa00a2f405495` ([Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51026752207)); deployment pre-check passed and deployment was skipped ([deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51026753993)).
 - Sections 77–82 remain PARTIAL / HISTORICAL_SOURCE_ONLY. Money-Bill classification doctrine, parliamentary rules, the meaning of substantial proportionality, presidential constitutional-reservation practice, standing and interim-relief applications, prompt-publication timing and current-law reconciliation remain open.
+
+
+## Amendment-status baseline — official-source recheck (22 December 2026)
+
+- Rechecked the Department of Justice constitutional-amendments page. It continues to list eighteen enacted constitutional amendment Acts and separately lists B13-2026 and B37-2026 as Bills; no nineteenth or later enacted Amendment Act appears in that official index.
+- B13-2026 remains listed by Justice as a Bill. Parliament's bill page displays a “Sent for Assent” stage label, but the 11 December 2026 Bills Before Parliament list places B13-2026 among bills before National Assembly committees. The discrepancy is recorded as unresolved; no final passage, assent or enactment is inferred from the stage graphic.
+- B37-2026 remains listed by Justice as a Bill introduced on 2 December 2026. Parliament's 10 December 2026 Order Paper lists it among Bills referred to the Joint Tagging Mechanism. No Gazette enactment or commencement instrument was identified for either Bill. Neither proposal is applied as operative law.
+- Updated `AMENDMENT_REGISTER.md` and `SOURCE_BASELINE.md` with the 22 December status snapshot and primary links to the official Justice page, Parliament's 10–11 December records and the B37-2026 text.
+- The Eighteenth Amendment commencement discrepancy remains open: the Justice Acts index records 26 March 2026, while the proclamation's Gazette publication is 26 June 2026. The register preserves both dates and the interpretive issue.
+- This closes the dated enacted-versus-proposed status recheck, not the wider amendment audit. Chronological replay of all eighteen amendments against every affected Lean declaration, amendment/Gazette hash verification, and independent interpretation of commencement/savings effects remain open.
