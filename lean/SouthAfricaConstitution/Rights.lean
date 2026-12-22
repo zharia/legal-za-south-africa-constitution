@@ -2317,7 +2317,7 @@ theorem section8_three_a_development_required_when_necessary
   · exact False.elim (hNoLegislation hLegislation)
   · exact hCommonLaw.2.2.elim
       (fun hDevelop => hDevelop.2)
-      (fun hApply => False.elim (hNecessary hApply.1))
+      (fun hApply => False.elim (hApply.1 hNecessary))
 
 /-- Where legislation does not give effect but development is not necessary,
 the section 8(3)(a) route is application of the existing common law. -/
