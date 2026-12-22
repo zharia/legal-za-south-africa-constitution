@@ -153,6 +153,8 @@ CHAIN_ANCHORS = {
         "section21_universal_model_instantiates_compact_person_record",
         "section22_universal_model_instantiates_compact_person_record",
         "section23_every_trade_union_has_collective_bargaining_right",
+        "section23_every_employers_organisation_has_collective_bargaining_right",
+        "section23_every_employer_has_collective_bargaining_right",
         "section25_universal_property_model_instantiates_compact_record",
         "section26_everyone_has_right_to_access_adequate_housing",
         "section27_every_person_has_core_access_rights",
