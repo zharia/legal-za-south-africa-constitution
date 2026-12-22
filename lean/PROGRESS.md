@@ -2291,3 +2291,20 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Preserved the independent-institution conditions as separate requirements: non-discrimination on grounds of race, State registration, and standards not inferior to comparable public institutions. Section 29(4) is treated as permissive non-preclusion of State subsidies, not a duty to subsidise or an entitlement to funding.
 - Recorded the model's limits: no determination of the adequacy or reasonableness of education measures, actual provision, a particular language-policy decision, registration or standards compliance, or any subsidy decision. The precise scope of the establishment/maintenance entitlement and the detailed statutory and evidentiary tests remain open.
 - All 12 audit and remediation records remain PARTIAL / HISTORICAL_SOURCE_ONLY. Exact source-key, declaration, operative-assessment, unresolved-gap and legal-currency parity was verified across the 12 rows. Full CI for the combined Section 28/29 ledger and validator changes is pending.
+
+
+## Section 30 — language and cultural-life rights review confirmed (22 December 2026)
+
+- Confirmed the existing Section 30 source-to-model reconciliation in unnumbered-text register entry U011 and the section review log.
+- The existing model represents use of a language of choice and participation in cultural life of choice as two independent activities. Separate proof theorems establish that neither entitlement depends on exercising the other.
+- The Bill of Rights consistency qualification remains attached to the exercise of each right. No numbered clause-audit record is added because Section 30 is an unnumbered operative source span already classified in the unnumbered-text register.
+- No new Lean changes were required. Case-specific conflicts, authoritative interpretation, current-law concordance and factual application remain open; the record remains historical-source-only.
+
+## Section 31 — community non-denial entitlement formalised (22 December 2026)
+
+- Reviewed the existing five-activity model and identified a material omission: it enumerated protected activities and represented the subsection (2) consistency qualification, but did not model subsection (1)'s operative non-denial guarantee for persons belonging to a cultural, religious or linguistic community.
+- Added `CommunityCulturalEntitlement`, which separately represents community membership, non-denial and availability of the right with other members, together with a direct theorem proving the entitlement for a member of the relevant community.
+- Kept the five activities distinct: enjoying culture, practising religion, using language, forming/joining/maintaining community associations, and forming/joining/maintaining other organs of civil society.
+- Refined the subsection (2) model so the Bill of Rights consistency qualification is conditional on exercise; it does not extinguish or condition the underlying non-denial entitlement.
+- Updated the Section 31 review log and all four Chapter 2 audit/remediation records. Audit/queue source-key, declaration, operative-assessment, gap and currency parity is exact (4/4).
+- The new model does not determine whether a particular person belongs to a protected community, the scope of collective exercise, the identity of duty-bearers, or the outcome of a conflict with another Bill of Rights provision. All four records remain PARTIAL / HISTORICAL_SOURCE_ONLY. Full CI and independent legal review remain pending.
