@@ -140,6 +140,13 @@ Two additional semantic boundaries are now on the open list:
 - **Section 12 inclusion relation:** the detailed model enumerates the five section 12(1) protections and three section 12(2) integrity guarantees, but the current record does not encode the textual relationship that those listed protections are included within the respective umbrella rights of freedom and security, and bodily and psychological integrity. The entries are distinct, but their parent/part relationship is not yet formalised.
 - **Section 7 discharge terminology:** `Section7DutyDischargeRecord.valid` is a conditional implication from a supplied `criterionEstablished` proposition to the duty-specific criterion. It is not a proof that the duty is applicable or discharged. The matrix correctly leaves all 108 cells unassessed, but the record's name should not be mistaken for a substantive discharge result.
 
+### Sections 19–20 — electoral scope and compact-record consistency
+
+- **Section 19(1):** the three political-choice activities are now structurally assigned to the general political-choice right and connected to their corresponding person-indexed entitlements. The unused `CitizenPoliticalChoice` record was removed because its `activity` field did not participate in its guarantee predicate and duplicated the stronger universal model.
+- **Section 19(2)–(3):** the former compact `ElectoralRight` record did not quantify over persons or constitutional legislative bodies and did not enforce the relationship between "adult citizen" and "citizen". Added `Section19UniversalElectoralEntitlement Person LegislativeBody`, with universal quantification over each citizen and constitutional legislative body, explicit adult-citizen inclusion, secret-ballot rights, and the separate standing/holding-office entitlements. The compact record is now a per-person/per-body projection with a theorem proving its guarantees from the universal model.
+- **Section 20:** connected the compact `CitizenshipNonDeprivation` record to `Section20UniversalCitizenshipProtection` through a per-person projection and proof. The citizen-only scope is preserved.
+- Updated the Chapter 2 clause audit, section review log, unnumbered record U009 and ontology MAP-051. Electoral legislation, body classification, election quality, eligibility and case-specific application remain open.
+
 ### Sections 14 and 16 — express inclusion relations
 
 - The same semantic omission found in section 12 also appeared in sections 14 and 16: their models listed the component protections/forms and separately represented the umbrella right, but did not explicitly connect each catalogue constructor to its parent right and corresponding universal person-level predicate.
