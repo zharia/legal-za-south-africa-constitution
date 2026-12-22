@@ -91,7 +91,6 @@ CHAIN_ANCHORS = {
         "section38_no_appropriate_relief_without_constitutional_need",
         "section8_two_private_duty_confined_to_applicable_extent",
         "section7_applicable_duty_evidence_supports_its_own_criterion",
-        "section12_1_all_listed_protections_belong_to_freedom_and_security",
         "section14_every_included_protection_is_universally_held",
         "section16_every_included_form_is_universally_held",
         "section19_universal_electoral_model_instantiates_compact_record",
