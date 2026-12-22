@@ -63,12 +63,13 @@ def check_chronological_replay_matrix() -> None:
         + [f"A07-{n:02d}" for n in range(1, 11)]
         + [f"A08-{n:02d}" for n in range(1, 8)]
         + [f"A09-{n:02d}" for n in range(1, 4)]
+        + [f"A10-{n:02d}" for n in range(1, 7)]
     )
     actual_ids = [row.get("instrument_id", "") for row in rows]
     if actual_ids != expected_ids:
         raise SystemExit(
-            "AMENDMENT_REPLAY.tsv must contain the ordered 57-effect replay "
-            f"for Amendments 1–8; found {actual_ids}"
+            "AMENDMENT_REPLAY.tsv must contain the ordered 63-effect replay "
+            f"for Amendments 1–10; found {actual_ids}"
         )
     required = (
         "act", "gazette_date", "effective_date", "target", "change_kind",
@@ -166,9 +167,49 @@ def check_chronological_replay_matrix() -> None:
         "ninth_amendment_rule_lineage_is_historical",
     ])
 
+    # Tenth Amendment: the six effect rows all commenced on 20 March 2003
+    # under Proclamation R22; the two Schedule 6A lineages were later repealed
+    # separately by the Fourteenth and Fifteenth Amendments.
+    for number in range(1, 7):
+        row = by_id[f"A10-{number:02d}"]
+        if row["gazette_date"] != "2003-03-19" or row["effective_date"] != "2003-03-20":
+            raise SystemExit(f"{row['instrument_id']} must record Gazette 19 March and commencement 20 March 2003")
+        if "Fourteenth Amendment" not in row["subsequent_history"] or "17 April 2009" not in row["subsequent_history"]:
+            raise SystemExit(f"{row['instrument_id']} must preserve the Fourteenth Amendment repeal date")
+    if "Fifteenth Amendment" not in by_id["A10-06"]["subsequent_history"]:
+        raise SystemExit("A10-06 must preserve the separate municipal Schedule 6B repeal by the Fifteenth Amendment")
+    if "10%" not in by_id["A10-03"]["operative_effect"]:
+        raise SystemExit("A10-03 must preserve the ten-per-cent threshold")
+    if "without that threshold" not in by_id["A10-03"]["operative_effect"]:
+        raise SystemExit("A10-03 must preserve the merger/subdivision threshold distinction")
+    if "21 March–4 April 2003" not in by_id["A10-05"]["operative_effect"]:
+        raise SystemExit("A10-05 must preserve the initial 15-day transition dates")
+    if "Act 22 of 2002" not in by_id["A10-06"]["operative_effect"]:
+        raise SystemExit("A10-06 must preserve repeal of Act 22 of 2002")
+
+    require("SouthAfricaConstitution/Parliament.lean", [
+        "TenthAmendmentLegislatureComposition.valid",
+        "TenthAmendmentMembershipLoss.valid",
+        "TenthAmendmentPartyChangeRetention.valid",
+        "tenth_amendment_party_change_requires_ten_percent",
+        "TenthAmendmentPartyReorganisation.valid",
+        "tenth_amendment_reorganisation_threshold_distinguishes_merger",
+        "TenthAmendmentOrdinaryWindowAndSafeguards.valid",
+        "TenthAmendmentPostWindowReconstitution.valid",
+        "TenthAmendmentInitialTransition.valid",
+        "tenth_amendment_initial_window_has_no_ten_percent_threshold",
+        "TenthAmendmentConsequentialTransition.valid",
+        "TenthAmendmentScheduleLineage.valid",
+        "tenth_amendment_schedule_lineage_is_historical",
+    ])
+    require("SouthAfricaConstitution/Schedules.lean", [
+        "formerSchedule6AInsertedByTenthAmendmentAndRepealedByFourteenth",
+        "formerSchedule6BRenumberedAndRepealedByFifteenth",
+    ])
+
     print(
-        "Validated chronological amendment replay for 57 effects across the "
-        "First to Ninth Amendment Acts; later amendments and legal review remain open."
+        "Validated chronological amendment replay for 63 effects across the "
+        "First to Tenth Amendment Acts; later amendments and legal review remain open."
     )
 
 
