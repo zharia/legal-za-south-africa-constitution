@@ -2119,8 +2119,6 @@ theorem king_section36_caution_preserves_nonfinal_status
     o.courtExpressedDoubtRatherThanFinalHolding :=
   h.2.2
 
-/-- Direct and indirect unfair discrimination are both within sections 9(3)
-and 9(4); the actor determines which subsection supplies the prohibition. -/
 /-- Actor capacities are independent attributes, not mutually exclusive
 categories. In particular, the model does not decide by fiat whether a
 particular State entity also falls within "person" in section 9(4). That
@@ -2178,11 +2176,6 @@ theorem section9_three_and_four_routes_can_overlap
     (hPerson : d.actor.isPersonForSection9Four = true) :
     d.prohibitionSources = [.section9Three, .section9Four] := by
   simp [DiscriminationClaim.prohibitionSources, hState, hPerson]
-
-theorem section8_two_applicability_is_an_independent_actor_input
-    (d : DiscriminationClaim) :
-    d.actor.section8TwoHorizontalApplicability :=
-  d.actor.section8TwoHorizontalApplicability
 
 /-- Section 9(3) models the State's prohibition as applying to each person,
 to direct and indirect discrimination, and to one or more grounds. The
