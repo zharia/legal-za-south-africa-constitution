@@ -772,6 +772,26 @@ theorem section100_assumption_requires_ground_and_necessity
     i.groundSatisfied ∧ i.responsibilityAssumedOnlyToNecessaryExtent :=
   h.2.2.1 hAssumes
 
+/-- Section 100(2)(a): when the national executive assumes responsibility
+under subsection (1)(b), written notice must reach the NCOP within 14 days
+after the intervention began. -/
+theorem section100_assumed_responsibility_requires_written_notice_within_14_days
+    (i : NationalProvincialIntervention) (h : i.procedurallyValid)
+    (hAssumes : i.responsibilityAssumed) :
+    i.writtenNoticeSubmittedToNCOP ∧ i.noticeToNCOPWithinDays ≤ 14 :=
+  h.2.2.2.1 hAssumes
+
+/-- Section 100(2)(b): an intervention under subsection (1)(b) cannot
+continue beyond 180 days unless the NCOP has approved it. -/
+theorem section100_intervention_continuing_after_180_days_requires_ncop_approval
+    (i : NationalProvincialIntervention) (h : i.procedurallyValid)
+    (hContinues : i.interventionContinues)
+    (h180DaysElapsed : i.daysSinceInterventionStarted ≥ 180) :
+    i.councilApprovedWithin180Days := by
+  have hNoNonapproval := (h.2.2.2.2 hContinues).2.1
+  by_contra hNotApproved
+  exact hNoNonapproval ⟨h180DaysElapsed, hNotApproved⟩
+
 /-! ## Direct proof anchors: presidential decisions and no-confidence motions (Sections 101–102) -/
 
 /-- Section 101(1): either statutory basis independently triggers the writing requirement. -/
