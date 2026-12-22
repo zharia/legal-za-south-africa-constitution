@@ -1290,12 +1290,42 @@ Tenth Amendment and repealed by the Fifteenth Amendment. These predicates
 preserve its historical conditions without treating floor crossing as a
 present constitutional entitlement. -/
 
+/-- Schedule 6A item 1: outside the express retention exceptions, a
+party-list councillor lost membership on leaving the nominating party; a ward
+councillor lost membership on leaving the nominating party, or an independent
+ward councillor lost membership on joining a party. -/
+structure EighthAmendmentCouncilMembershipLoss where
+  partyListCouncillorLeavesNominatingParty : Prop
+  wardPartyNomineeLeavesNominatingParty : Prop
+  independentWardCouncillorJoinsParty : Prop
+  schedule6ARetentionExceptionApplies : Prop
+  councilMembershipLost : Prop
+
+def EighthAmendmentCouncilMembershipLoss.valid
+    (m : EighthAmendmentCouncilMembershipLoss) : Prop :=
+  ((m.partyListCouncillorLeavesNominatingParty ∨
+    m.wardPartyNomineeLeavesNominatingParty ∨
+    m.independentWardCouncillorJoinsParty) ∧
+    ¬ m.schedule6ARetentionExceptionApplies) →
+      m.councilMembershipLost
+
+/-- Schedule 6A item 9 permitted amendment of the schedule only by an Act
+of Parliament passed under section 76(1). -/
+structure EighthAmendmentScheduleAmendmentRoute where
+  amendedByActOfParliament : Prop
+  section76_1ProcedureFollowed : Prop
+
+def EighthAmendmentScheduleAmendmentRoute.valid
+    (r : EighthAmendmentScheduleAmendmentRoute) : Prop :=
+  r.amendedByActOfParliament → r.section76_1ProcedureFollowed
+
 /-- Schedule 6A item 2: a councillor's party change retained Council
 membership only during a permitted window and, for the ordinary route,
 when the participating councillors reached at least ten per cent of the
 original party's seats in that Council. -/
 structure EighthAmendmentCouncilPartyChange where
   originalPartyRepresentedInCouncil : Prop
+  originalPartyRepresentationRequired : Prop
   councillorRepresentsWard : Prop
   originalPartyNominatedCouncillor : Prop
   councillorCeasesOriginalParty : Prop
@@ -1310,7 +1340,7 @@ structure EighthAmendmentCouncilPartyChange where
 
 def EighthAmendmentCouncilPartyChange.valid
     (c : EighthAmendmentCouncilPartyChange) : Prop :=
-  c.originalPartyRepresentedInCouncil ∧
+  (c.originalPartyRepresentationRequired → c.originalPartyRepresentedInCouncil) ∧
   (c.councillorJoinsNewParty ∨
     (c.councillorRepresentsWard ∧ c.originalPartyNominatedCouncillor ∧
       c.councillorCeasesOriginalParty)) ∧
@@ -1374,6 +1404,7 @@ structure EighthAmendmentCourtOrderedTransition where
   constitutionalCourtInterimOrder4July2002 : Prop
   eighthAmendmentValidityUpheld4October2002 : Prop
   initialWindowDeemedToCommence8October2002 : Prop
+  initialWindowAllowsFloorCrossingWithoutTenPercentThreshold : Prop
   interimProtectionsContinueThroughInitialWindow : Prop
 
 def EighthAmendmentCourtOrderedTransition.valid
@@ -1383,6 +1414,7 @@ def EighthAmendmentCourtOrderedTransition.valid
   t.constitutionalCourtInterimOrder4July2002 ∧
   t.eighthAmendmentValidityUpheld4October2002 ∧
   t.initialWindowDeemedToCommence8October2002 ∧
+  t.initialWindowAllowsFloorCrossingWithoutTenPercentThreshold ∧
   t.interimProtectionsContinueThroughInitialWindow
 
 /-- Schedule 6A items 5 and 6: Council composition produced by a
@@ -1432,7 +1464,7 @@ theorem eighth_amendment_party_change_requires_ten_percent
     (h : c.valid) :
     c.tenPercentThresholdApplies →
     c.participatingCouncillors * 10 ≥ c.originalPartySeats := by
-  rcases h with ⟨_, _, _, hThreshold, _, _, _, _⟩
+  rcases h with ⟨_, _, _, hThreshold, _, _, _⟩
   exact hThreshold.2
 
 theorem eighth_amendment_party_reorganisation_requires_ten_percent
@@ -1447,7 +1479,7 @@ theorem eighth_amendment_initial_window_follows_constitutional_court_order
     (t : EighthAmendmentCourtOrderedTransition)
     (h : t.valid) :
     t.initialWindowDeemedToCommence8October2002 := by
-  rcases h with ⟨_, _, _, _, hInitial, _⟩
+  rcases h with ⟨_, _, _, _, hInitial, _, _⟩
   exact hInitial
 
 theorem eighth_amendment_schedule_is_historical_not_current
