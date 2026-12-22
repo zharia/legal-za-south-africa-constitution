@@ -1947,7 +1947,7 @@ theorem section28_has_thirteen_child_right_categories :
 theorem section35_has_twelve_arrest_and_detention_categories :
     section35ArrestAndDetentionRights.length = 12 := by rfl
 
-theorem section35_has_sixteen_fair_trial_categories :
+theorem section35_has_seventeen_fair_trial_categories :
     section35FairTrialRights.length = 17 := by rfl
 
 end SouthAfricaConstitution.Rights.Detailed
