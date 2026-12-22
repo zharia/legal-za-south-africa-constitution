@@ -459,6 +459,9 @@ structure JudicialServiceCommissionComposition where
   provincesSupportingNCOPDesignation : Nat
   presidentialDesigneesAfterPartyConsultation : Nat
   divisionJudgePresidentAndProvincialPremierWhenRelevant : Prop
+  judgePresidentOrDesignatedAlternateParticipatesWhenRelevant : Prop
+  provincialPremierOrDesignatedAlternateParticipatesWhenRelevant : Prop
+  eachAlternateDesignatedByTheCorrespondingOfficeholder : Prop
   commissionDecisionsSupportedByMajority : Prop
   nonAppointmentBusinessExcludesAssemblyAndNCOPDesignees : Prop
   commissionHasConstitutionalAndStatutoryPowers : Prop
@@ -478,10 +481,26 @@ def JudicialServiceCommissionComposition.valid
   j.provincesSupportingNCOPDesignation ≥ 6 ∧
   j.presidentialDesigneesAfterPartyConsultation = 4 ∧
   j.divisionJudgePresidentAndProvincialPremierWhenRelevant ∧
+  j.judgePresidentOrDesignatedAlternateParticipatesWhenRelevant ∧
+  j.provincialPremierOrDesignatedAlternateParticipatesWhenRelevant ∧
+  j.eachAlternateDesignatedByTheCorrespondingOfficeholder ∧
   j.commissionDecisionsSupportedByMajority ∧
   j.nonAppointmentBusinessExcludesAssemblyAndNCOPDesignees ∧
   j.commissionHasConstitutionalAndStatutoryPowers ∧
   j.mayAdviseNationalGovernmentOnJudiciaryAndJustice
+
+/-- Section 178(1)(k): where a Division-specific matter is considered,
+the Judge President and provincial Premier participate, or each may be
+represented by an alternate designated by that respective officeholder. -/
+theorem section178_one_k_allows_each_officeholder_to_designate_alternate
+    (j : JudicialServiceCommissionComposition)
+    (h : j.valid) :
+    j.judgePresidentOrDesignatedAlternateParticipatesWhenRelevant ∧
+    j.provincialPremierOrDesignatedAlternateParticipatesWhenRelevant ∧
+    j.eachAlternateDesignatedByTheCorrespondingOfficeholder := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hJudge, hPremier,
+    hAuthority, _⟩
+  exact ⟨hJudge, hPremier, hAuthority⟩
 
 /-- Section 178(7): deputies act as automatic alternates for the
 Chief Justice and the President of the Supreme Court of Appeal when either
