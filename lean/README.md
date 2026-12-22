@@ -106,6 +106,11 @@ The CI build checks both Lean compilation and the Git object identities of all
 33 English Markdown source files. The pinned corpus is a historical source
 snapshot, not a consolidated statement of current law.
 
+
+## Current formalisation milestone (22 December 2026)
+
+The amendment replay records 101 effects across all eighteen enacted amendment Acts. The three Sixth Amendment clause-model gaps A06-02/A06-03/A06-04 are closed and validator-guarded. The Eighteenth Amendment section 6 substitutions are represented in Lean. These are amendment-history and selected-clause milestones; the wider clause corpus remains partial and current-law reconciliation is incomplete. See `PROGRESS.md`, `AMENDMENT_REGISTER.md` and `AMENDMENT_COMMENCEMENT_AUDIT.md`.
+
 ## Build
 
 From this directory, with the toolchain in `lean-toolchain` installed:
@@ -118,7 +123,7 @@ lake build
 
 The English Markdown corpus is a historical source snapshot and is not assumed
 to be a consolidated statement of current law. For example, section 6 was
-amended by the Constitution Eighteenth Amendment Act 3 of 2023. Its commencement was fixed by Proclamation 321 of 2026 and is recorded by the Department of Justice Acts index as **26 March 2026**. The Proclamation and Erratum were published later, on 26 June and 2 July 2026 respectively. The model reflects the amended twelve official languages while preserving the historical source wording; see `SOURCE_BASELINE.md` and `AMENDMENT_REGISTER.md`.
+amended by the Constitution Eighteenth Amendment Act 3 of 2023. Its commencement was fixed by Proclamation 321 of 2026. The proclamation was signed on 26 March 2026, published in Gazette 54901 on 26 June 2026, and corrected by Erratum 324 published on 2 July 2026. The Department of Justice Acts index records 26 March as commencement, while the Gazette-publication/default-commencement analysis supports 26 June absent an express earlier operative date. The model provisionally records 26 June and preserves the discrepancy for independent legal review. The model reflects the amended twelve official languages while preserving the historical source wording; see `SOURCE_BASELINE.md` and `AMENDMENT_REGISTER.md`.
 
 The supplied `en/06.md` omits the section 146 heading; the corresponding model is not treated as evidence of source text. The supplied `en/04.md` mislabels the Speaker and Deputy Speaker heading as section 53; it is canonical section 52, distinct from the Decisions provision in section 53. The generated clause index preserves the source heading while assigning the five clauses to section 52. The supplied `en/02.md` also mislabels the section 36 limitation-of-rights
 heading as section 26. That source error is recorded in `SOURCE_BASELINE.md`;
