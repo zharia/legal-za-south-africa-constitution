@@ -542,8 +542,8 @@ def Section62PermanentDelegateTerm.valid
   (t.nextProvincialElectionOccurs ∧ t.firstSittingOfNewLegislatureOccurs) →
     t.termExpiresImmediatelyBeforeFirstSitting
 
-/-- Section 62(3)(b) is marked omitted in the pinned English source.
-No additional term-expiry event is inferred. -/
+/-- Section 62(3)(b) is omitted from the current consolidated text.
+Its historical Ninth Amendment term-expiry rule is modelled separately below. -/
 structure Section62ParagraphBSourceRecord where
   sourceMarksParagraphOmitted : Prop
   operativeTextAvailableInPinnedSource : Prop
@@ -555,6 +555,133 @@ def Section62ParagraphBSourceRecord.valid
 theorem section62_3b_pinned_source_records_omission
     (r : Section62ParagraphBSourceRecord) (h : r.valid) :
     r.sourceMarksParagraphOmitted := h.1
+
+
+/-! ## Historical Ninth Amendment NCOP delegation recalculation
+
+The Ninth Amendment (Act 21 of 2002, originally gazetted under the title
+"Second Amendment Act") supplied a constitutional mechanism for recalculating
+a provincial NCOP delegation after specified changes in the composition of
+the provincial legislature. The Fourteenth Amendment later removed that
+mechanism and its linked delegate-term endpoint. These historical predicates
+must not be read as present floor-crossing authority. -/
+
+/-- Section 61(2)(b), as inserted by the Ninth Amendment: the qualifying
+provincial-legislature composition changes that triggered a fresh NCOP
+delegation allocation. -/
+inductive NinthAmendmentProvincialCompositionChangeCause where
+  | partyMembershipChange
+  | partyMerger
+  | partySubdivision
+  | partySubdivisionAndMerger
+
+/-- The Ninth Amendment required a recalculation within 30 days of a
+qualifying change, using the national-law permanent/special split and party
+nominations for permanent-delegate appointments. -/
+structure NinthAmendmentNCOPReallocation where
+  cause : NinthAmendmentProvincialCompositionChangeCause
+  allocationRecalculatedWithin30Days : Prop
+  permanentAndSpecialSplitDeterminedUnderNationalLegislation : Prop
+  permanentDelegatesAppointedOnPartyNominations : Prop
+
+def NinthAmendmentNCOPReallocation.valid
+    (a : NinthAmendmentNCOPReallocation) : Prop :=
+  a.allocationRecalculatedWithin30Days ∧
+  a.permanentAndSpecialSplitDeterminedUnderNationalLegislation ∧
+  a.permanentDelegatesAppointedOnPartyNominations
+
+/-- Section 62(3)(b), as inserted by the Ninth Amendment: the incumbent
+permanent delegate's term ended on the day before replacement appointments
+under section 61(2)(b)(ii) took effect. -/
+structure NinthAmendmentNCOPReplacementDelegateTerm where
+  replacementAppointmentUnderSection61_2b_iiTakesEffect : Prop
+  incumbentTermExpiresOnPreviousDay : Prop
+
+def NinthAmendmentNCOPReplacementDelegateTerm.valid
+    (t : NinthAmendmentNCOPReplacementDelegateTerm) : Prop :=
+  t.replacementAppointmentUnderSection61_2b_iiTakesEffect →
+    t.incumbentTermExpiresOnPreviousDay
+
+/-- Schedule 3 Part B item 3, as substituted by the Ninth Amendment:
+equal competing surpluses were ordinarily resolved by descending votes at
+the last provincial election (using combined votes for a merged party).
+Where a tied party had arisen from party-membership changes or subdivision
+and had not contested that election, the legislature instead had to allocate
+the residual delegates consistently with democracy. -/
+structure NinthAmendmentNCOPResidualDelegateTieBreak where
+  competingSurplusesEqual : Prop
+  undistributedDelegatesRemain : Prop
+  partiesHaveSameSurplus : Prop
+  qualifyingNewPartyWithSameSurplusFormedByMembershipChangeOrSubdivision : Prop
+  qualifyingNewPartyDidNotParticipateInLastProvincialElection : Prop
+  allocationConsistentWithDemocracy : Prop
+  allocationFollowsDescendingLastElectionVoteTotals : Prop
+  mergedPartyIsAmongTiedParties : Prop
+  mergedPartyUsesCombinedLastElectionVotes : Prop
+
+def NinthAmendmentNCOPResidualDelegateTieBreak.valid
+    (t : NinthAmendmentNCOPResidualDelegateTieBreak) : Prop :=
+  (t.competingSurplusesEqual ∧ t.undistributedDelegatesRemain) →
+    t.partiesHaveSameSurplus ∧
+      ((t.qualifyingNewPartyWithSameSurplusFormedByMembershipChangeOrSubdivision ∧
+          t.qualifyingNewPartyDidNotParticipateInLastProvincialElection) →
+        t.allocationConsistentWithDemocracy) ∧
+      (¬ (t.qualifyingNewPartyWithSameSurplusFormedByMembershipChangeOrSubdivision ∧
+          t.qualifyingNewPartyDidNotParticipateInLastProvincialElection) →
+        t.allocationFollowsDescendingLastElectionVoteTotals) ∧
+      (t.mergedPartyIsAmongTiedParties →
+        t.mergedPartyUsesCombinedLastElectionVotes)
+
+/-- The Fourteenth Amendment removed the Ninth Amendment's provincial
+party-change reallocation paragraph and linked term-expiry endpoint, and
+replaced its Schedule 3 Part B item 3. The historical predicates above are
+therefore not current constitutional rules. -/
+structure NinthAmendmentNCOPRuleLineage where
+  section61PartyChangeReallocationRemovedByFourteenthAmendment : Prop
+  section62ReplacementAppointmentTermEndpointRemovedByFourteenthAmendment : Prop
+  schedule3PartBItem3ReplacedByFourteenthAmendment : Prop
+  currentSection61ParagraphBIsOmitted : Prop
+  currentSection62ParagraphBIsOmitted : Prop
+
+def NinthAmendmentNCOPRuleLineage.valid
+    (l : NinthAmendmentNCOPRuleLineage) : Prop :=
+  l.section61PartyChangeReallocationRemovedByFourteenthAmendment ∧
+  l.section62ReplacementAppointmentTermEndpointRemovedByFourteenthAmendment ∧
+  l.schedule3PartBItem3ReplacedByFourteenthAmendment ∧
+  l.currentSection61ParagraphBIsOmitted ∧
+  l.currentSection62ParagraphBIsOmitted
+
+theorem ninth_amendment_section61_reallocation_requires_30_day_recalculation
+    (a : NinthAmendmentNCOPReallocation) (h : a.valid) :
+    a.allocationRecalculatedWithin30Days := h.1
+
+theorem ninth_amendment_section61_reallocation_uses_national_split_and_party_nominations
+    (a : NinthAmendmentNCOPReallocation) (h : a.valid) :
+    a.permanentAndSpecialSplitDeterminedUnderNationalLegislation ∧
+      a.permanentDelegatesAppointedOnPartyNominations :=
+  ⟨h.2.1, h.2.2⟩
+
+theorem ninth_amendment_section62_term_ends_before_replacement_appointments
+    (t : NinthAmendmentNCOPReplacementDelegateTerm) (h : t.valid)
+    (replacementTakesEffect : t.replacementAppointmentUnderSection61_2b_iiTakesEffect) :
+    t.incumbentTermExpiresOnPreviousDay := h replacementTakesEffect
+
+theorem ninth_amendment_schedule3_new_party_tie_requires_democratic_allocation
+    (t : NinthAmendmentNCOPResidualDelegateTieBreak) (h : t.valid)
+    (hEqualSurplus : t.competingSurplusesEqual)
+    (hUndistributed : t.undistributedDelegatesRemain)
+    (hNewParty : t.qualifyingNewPartyWithSameSurplusFormedByMembershipChangeOrSubdivision)
+    (hDidNotContest : t.qualifyingNewPartyDidNotParticipateInLastProvincialElection) :
+    t.allocationConsistentWithDemocracy :=
+  ((h ⟨hEqualSurplus, hUndistributed⟩).2.1 ⟨hNewParty, hDidNotContest⟩)
+
+theorem ninth_amendment_rule_lineage_is_historical
+    (l : NinthAmendmentNCOPRuleLineage) (h : l.valid) :
+    l.section61PartyChangeReallocationRemovedByFourteenthAmendment ∧
+      l.section62ReplacementAppointmentTermEndpointRemovedByFourteenthAmendment ∧
+      l.schedule3PartBItem3ReplacedByFourteenthAmendment ∧
+      l.currentSection61ParagraphBIsOmitted ∧
+      l.currentSection62ParagraphBIsOmitted := h
 
 /-- Section 62(4): five independent cessation grounds. The two party
 grounds retain recall as a conjunct; absence retains the Council-rules
