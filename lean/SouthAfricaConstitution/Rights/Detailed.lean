@@ -946,6 +946,7 @@ structure Section25UniversalPropertyProtection (Person : Type) where
   deprivationInTermsOfGeneralApplicationLaw : Person → Prop
   deprivationNotArbitrary : Person → Prop
   noLawPermitsArbitraryDeprivation : Prop
+  noLawPermitsArbitraryDeprivationEvidence : noLawPermitsArbitraryDeprivation
   protection :
     ∀ person, propertyHolder person → deprivationOccurs person →
       deprivationInTermsOfGeneralApplicationLaw person ∧
@@ -967,7 +968,7 @@ theorem section25_universal_property_model_instantiates_compact_record
     ((right.propertyHolder person ∧ right.deprivationOccurs person) →
       right.deprivationInTermsOfGeneralApplicationLaw person ∧
       right.deprivationNotArbitrary person)
-  refine ⟨right.noLawPermitsArbitraryDeprivation, ?_⟩
+  refine ⟨right.noLawPermitsArbitraryDeprivationEvidence, ?_⟩
   intro hDeprivation
   exact right.protection person hDeprivation.1 hDeprivation.2
 
@@ -1233,12 +1234,14 @@ theorem section21_universal_model_instantiates_compact_person_record
 theorem housingProtectionWithoutEvictionDoesNotDemandCourtOrder
     (r : HousingRight)
     (hAccess : r.accessToAdequateHousing)
-    (hMeasures : r.reasonableMeasuresWithinAvailableResources)
+    (hLegislativeMeasures : r.reasonableLegislativeMeasuresWithinAvailableResources)
+    (hOtherMeasures : r.reasonableOtherMeasuresWithinAvailableResources)
     (hProgress : r.progressiveRealisation)
     (hNoEviction : ¬ r.evictionOrDemolitionOccurs)
     (hNoArbitraryLaw : r.noLegislationPermittingArbitraryEvictions) :
     r.guaranteed := by
-  refine ⟨hAccess, hMeasures, hProgress, ?_, hNoArbitraryLaw⟩
+  refine ⟨hAccess, hLegislativeMeasures, hOtherMeasures, hProgress, ?_,
+    hNoArbitraryLaw⟩
   intro hEviction
   exact False.elim (hNoEviction hEviction)
 
