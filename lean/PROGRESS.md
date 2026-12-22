@@ -1,3 +1,10 @@
+## 22 December 2026 — Section 7/8 tranche verification
+
+- Lean CI passed on commit `e0263302cd5ca6dfea08213d923465316e221d9` (run [51180677355](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51180677355)): all 37 build targets and configured repository guards passed.
+- Confirmed 108 Section 7(2) right/duty cells, all still unassessed; 108 right-specific doctrinal starting points validated; the 239 Chapter 2 source records remain PARTIAL / HISTORICAL_SOURCE_ONLY; the 1,555-row remediation queue has exact audit parity; and ontology validation passed (30 concepts, 22 relationships, 70 artifact mappings).
+- The paired deployment pre-check passed (run [51180679366](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51180679366)); actual deployment was skipped.
+- The CI verification summary was corrected to report the current 124-record unnumbered register rather than its stale 121-record count. This summary-only correction is included in the subsequent verification run.
+
 ## 22 December 2026 — Section 8(3)(a) apply/develop branch correction
 
 - Tightened `CommonLawRightsDevelopment.discharge`: where legislation does not give effect to a right, the model now requires common-law development if development is necessary; otherwise it requires application of existing common law.
