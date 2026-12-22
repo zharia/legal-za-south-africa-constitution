@@ -300,3 +300,5 @@ Lean CI run [50519244746](https://github.com/zharia/legal-za-south-africa-consti
 - Validation correction: repaired the Section 12 review-log legal-currency field and consolidated the Section 13 review entry after CI exposed the schema/duplicate-record defects. The next Lean workflow will validate these corrections together with Section 14.
 
 - Section 14 validation correction: removed a redundant catalogue-cardinality theorem from the detailed namespace after CI showed that the core module's catalogue name was not resolvable there. The core module already proves the four-item catalogue; the new universal entitlement model remains intact. Final build revalidation is pending.
+
+- Review-log provenance correction: Section 13's targeted review range now begins at the section heading (lines 51–53), as required by the source-span validator. Final validation remains pending.
