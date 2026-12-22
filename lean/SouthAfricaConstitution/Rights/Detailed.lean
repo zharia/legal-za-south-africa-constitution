@@ -500,6 +500,42 @@ theorem section23_every_employer_may_participate_in_employers_organisation_activ
     right.mayParticipateInEmployersOrganisationActivitiesAndProgrammes person :=
   (right.universalEmployerRights person hEmployer).2
 
+/-- Section 23(4): every trade union and every employers' organisation has
+the same three separately represented organisational rights. -/
+structure Section23OrganisationRightsEntitlement (Organisation : Type) where
+  isTradeUnion : Organisation → Prop
+  isEmployersOrganisation : Organisation → Prop
+  mayDetermineOwnAdministrationProgrammesAndActivities : Organisation → Prop
+  mayOrganise : Organisation → Prop
+  mayFormAndJoinFederation : Organisation → Prop
+  universalOrganisationRights :
+    ∀ organisation,
+      (isTradeUnion organisation ∨ isEmployersOrganisation organisation) →
+        mayDetermineOwnAdministrationProgrammesAndActivities organisation ∧
+        mayOrganise organisation ∧
+        mayFormAndJoinFederation organisation
+
+theorem section23_every_labour_organisation_may_determine_own_administration_programmes_and_activities
+    {Organisation : Type} (right : Section23OrganisationRightsEntitlement Organisation)
+    (organisation : Organisation)
+    (hOrganisation : right.isTradeUnion organisation ∨ right.isEmployersOrganisation organisation) :
+    right.mayDetermineOwnAdministrationProgrammesAndActivities organisation :=
+  (right.universalOrganisationRights organisation hOrganisation).1
+
+theorem section23_every_labour_organisation_may_organise
+    {Organisation : Type} (right : Section23OrganisationRightsEntitlement Organisation)
+    (organisation : Organisation)
+    (hOrganisation : right.isTradeUnion organisation ∨ right.isEmployersOrganisation organisation) :
+    right.mayOrganise organisation :=
+  (right.universalOrganisationRights organisation hOrganisation).2.1
+
+theorem section23_every_labour_organisation_may_form_and_join_federation
+    {Organisation : Type} (right : Section23OrganisationRightsEntitlement Organisation)
+    (organisation : Organisation)
+    (hOrganisation : right.isTradeUnion organisation ∨ right.isEmployersOrganisation organisation) :
+    right.mayFormAndJoinFederation organisation :=
+  (right.universalOrganisationRights organisation hOrganisation).2.2
+
 /-- Sections 23(5)–(6): statutory regulation/security arrangements may limit
 Chapter 2 rights only in compliance with section 36(1). -/
 structure LabourRightsLimitation where

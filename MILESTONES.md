@@ -570,3 +570,10 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - Added a person-indexed employer entitlement for forming/joining an employers' organisation and participating in its activities/programmes, with separate proof projections.
 - Updated all three subsection (3) audit/remediation rows and the section-level declaration inventory. Preserved the distinction between workers, employers and organisations.
 - No employer-status determination, statutory compliance or fact-specific application is claimed.
+
+
+## 22 December 2026 — Section 23(4) labour-organisation rights
+
+- Added a distinct organisation-domain model for trade unions and employers' organisations and their three constitutional rights, with separate proof projections.
+- Updated all four subsection (4) audit/remediation rows and the full section 23 declaration inventory. Kept organisation rights distinct from worker and employer personal rights.
+- No registration, organisational-autonomy or statutory-compliance conclusion is claimed.

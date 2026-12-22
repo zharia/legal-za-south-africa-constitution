@@ -324,3 +324,5 @@ Lean CI run [50519244746](https://github.com/zharia/legal-za-south-africa-consti
 - [x] **Section 23(2):** quantify the rights to form/join a trade union, participate in union activities/programmes and strike over every worker, with separate proof projections. Worker status and lawful industrial-action tests remain open.
 
 - [x] **Section 23(3):** quantify the two organisational rights over every employer and prove each separately. Employer status, registration and substantive participation questions remain open.
+
+- [x] **Section 23(4):** represent the three organisational rights of every trade union and employers' organisation over a distinct organisation domain, with separate proof projections. Legal definitions, registration and application remain open.
