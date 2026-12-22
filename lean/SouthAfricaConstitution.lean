@@ -163,6 +163,73 @@ theorem south_african_sign_language_is_official :
     OfficialLanguage.southAfricanSignLanguage ∈ officialLanguages := by
   decide
 
+/-! ## Eighteenth Amendment: official-language change-set
+
+The Eighteenth Amendment Act 3 of 2023 changes only section 6(1) and
+section 6(5)(a). Its commencement evidence is modelled separately because
+the corrected proclamation records a March signature date but was published
+in the Gazette in June 2026, while the Justice Acts index records the former
+as the commencement date.
+-/
+
+/-- The two substantive section 6 changes made by the Eighteenth Amendment. -/
+structure EighteenthAmendmentSection6ChangeSet where
+  section6OneIncludesSouthAfricanSignLanguage : Prop
+  section6OneListsTwelveOfficialLanguages : Prop
+  section6FiveAUsesAllOfficialLanguagesAndKhoiNamaSan : Prop
+  formerSeparateSignLanguageLimbRemoved : Prop
+
+def EighteenthAmendmentSection6ChangeSet.valid
+    (a : EighteenthAmendmentSection6ChangeSet) : Prop :=
+  a.section6OneIncludesSouthAfricanSignLanguage ∧
+  a.section6OneListsTwelveOfficialLanguages ∧
+  a.section6FiveAUsesAllOfficialLanguagesAndKhoiNamaSan ∧
+  a.formerSeparateSignLanguageLimbRemoved
+
+/-- The amendment's two substantive changes are separately exposed. -/
+theorem eighteenth_amendment_section6_change_set
+    (a : EighteenthAmendmentSection6ChangeSet)
+    (h : a.valid) :
+    a.section6OneIncludesSouthAfricanSignLanguage ∧
+    a.section6OneListsTwelveOfficialLanguages ∧
+    a.section6FiveAUsesAllOfficialLanguagesAndKhoiNamaSan ∧
+    a.formerSeparateSignLanguageLimbRemoved := h
+
+/-- Dated primary-source evidence relevant to commencement. The date fields
+are YYYYMMDD. This record deliberately preserves both official dates rather
+than silently choosing between the signature date and Gazette publication. -/
+structure EighteenthAmendmentCommencementEvidence where
+  assentDate : Nat
+  ActGazettePublicationDate : Nat
+  proclamationSignatureDate : Nat
+  proclamationGazettePublicationDate : Nat
+  erratumGazettePublicationDate : Nat
+  proclamationStatesImmediateEffect : Prop
+  JusticeIndexRecordsSignatureDateAsCommencement : Prop
+  legalCommencementDateRequiresResolution : Prop
+
+def EighteenthAmendmentCommencementEvidence.valid
+    (e : EighteenthAmendmentCommencementEvidence) : Prop :=
+  e.assentDate = 20230719 ∧
+  e.ActGazettePublicationDate = 20230727 ∧
+  e.proclamationSignatureDate = 20260326 ∧
+  e.proclamationGazettePublicationDate = 20260626 ∧
+  e.erratumGazettePublicationDate = 20260702 ∧
+  e.proclamationStatesImmediateEffect ∧
+  e.JusticeIndexRecordsSignatureDateAsCommencement ∧
+  e.legalCommencementDateRequiresResolution
+
+/-- The commencement model retains the conflicting dated evidence and
+does not equate signature with promulgation. -/
+theorem eighteenth_amendment_commencement_evidence_preserves_date_issue
+    (e : EighteenthAmendmentCommencementEvidence)
+    (h : e.valid) :
+    e.proclamationSignatureDate = 20260326 ∧
+    e.proclamationGazettePublicationDate = 20260626 ∧
+    e.erratumGazettePublicationDate = 20260702 ∧
+    e.legalCommencementDateRequiresResolution :=
+  ⟨h.2.2.2.1.1.1.1, h.2.2.2.1.1.2.1, h.2.2.2.1.1.2.2, h.2.2.2.2.2⟩
+
 /-- A law considered by the abstract validity model. -/
 structure Law where
   name : String
