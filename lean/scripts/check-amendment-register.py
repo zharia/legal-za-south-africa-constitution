@@ -71,12 +71,13 @@ def check_chronological_replay_matrix() -> None:
         + [f"A15-{n:02d}" for n in range(1, 6)]
         + [f"A16-{n:02d}" for n in range(1, 3)]
         + [f"A17-{n:02d}" for n in range(1, 12)]
+        + [f"A18-{n:02d}" for n in range(1, 3)]
     )
     actual_ids = [row.get("instrument_id", "") for row in rows]
     if actual_ids != expected_ids:
         raise SystemExit(
-            "AMENDMENT_REPLAY.tsv must contain the ordered 99-effect replay "
-            "for Amendments 1–17; found " + str(actual_ids)
+            "AMENDMENT_REPLAY.tsv must contain the ordered 101-effect replay "
+            "for Amendments 1–18; found " + str(actual_ids)
         )
     required = (
         "act", "gazette_date", "effective_date", "target", "change_kind",
@@ -440,7 +441,24 @@ def main() -> None:
     ])
     require("SouthAfricaConstitution.lean", [
         "southAfricanSignLanguage",
+        "EighteenthAmendmentSection6ChangeSet.valid",
+        "eighteenth_amendment_section6_change_set",
+        "EighteenthAmendmentCommencementEvidence.valid",
+        "eighteenth_amendment_commencement_evidence_preserves_date_issue",
     ])
+    for number in (1, 2):
+        row = by_id[f"A18-{number:02d}"]
+        if row["gazette_date"] != "2023-07-27" or row["effective_date"] != "2026-06-26":
+            raise SystemExit(f"{row['instrument_id']} must record Act Gazette date and conservative Gazette-publication commencement date")
+        for source_name in (
+            "2023-003-Constitution18thAmendment-gg49041-GoN3730-27Jul2023.pdf",
+            "54901gon321.pdf",
+            "20260702-g54933-gon324-Constitution-18th-Amendment-Act-commencement.pdf",
+        ):
+            if source_name not in row["primary_source"]:
+                raise SystemExit(f"{row['instrument_id']} must cite {source_name}")
+        if "26 March 2026" not in row["subsequent_history"] or "commencement" not in row["remaining_work"].lower():
+            raise SystemExit(f"{row['instrument_id']} must preserve the commencement-date qualification")
     require("SouthAfricaConstitution/GeneralProvisions.lean", [
         "B37-2026",
         "not as an enacted amendment",
@@ -551,7 +569,7 @@ def main() -> None:
     reject("SouthAfricaConstitution/LocalGovernment.lean", [
         "CrossBoundaryMunicipality",
     ])
-    print("Validated internal amendment baseline: Eighteenth Amendment commencement and pending B13/B37 treatment are consistent.")
+    print("Validated internal amendment baseline: 18 enacted Acts, 101 chronological effects, commencement qualification, and pending B13/B37 treatment.")
 
 
 if __name__ == "__main__":
