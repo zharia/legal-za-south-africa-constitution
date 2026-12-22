@@ -46,6 +46,96 @@ def section12IntegrityGuarantees : List BodilyIntegrityGuarantee :=
 theorem section12_has_three_integrity_guarantees :
     section12IntegrityGuarantees.length = 3 := by rfl
 
+/-- Section 12's express guarantees, universally quantified over persons.
+The eight included protections are represented as distinct entitlements:
+the first five belong to section 12(1), and the latter three to section
+12(2). This is a normative model, not a factual assessment of compliance. -/
+structure Section12UniversalGuarantees (Person : Type) where
+  freedomAndSecurity : Person → Prop
+  noArbitraryOrUnjustifiedDeprivation : Person → Prop
+  noDetentionWithoutTrial : Person → Prop
+  freedomFromPublicOrPrivateViolence : Person → Prop
+  freedomFromTorture : Person → Prop
+  freedomFromCruelInhumanOrDegradingTreatmentOrPunishment : Person → Prop
+  bodilyAndPsychologicalIntegrity : Person → Prop
+  reproductiveDecisionMaking : Person → Prop
+  bodilySecurityAndControl : Person → Prop
+  noExperimentWithoutInformedConsent : Person → Prop
+  everyoneHasFreedomAndSecurity : ∀ person, freedomAndSecurity person
+  everyoneHasNoArbitraryOrUnjustifiedDeprivation :
+    ∀ person, noArbitraryOrUnjustifiedDeprivation person
+  everyoneHasNoDetentionWithoutTrial :
+    ∀ person, noDetentionWithoutTrial person
+  everyoneHasFreedomFromPublicOrPrivateViolence :
+    ∀ person, freedomFromPublicOrPrivateViolence person
+  everyoneHasFreedomFromTorture : ∀ person, freedomFromTorture person
+  everyoneHasFreedomFromCruelInhumanOrDegradingTreatmentOrPunishment :
+    ∀ person, freedomFromCruelInhumanOrDegradingTreatmentOrPunishment person
+  everyoneHasBodilyAndPsychologicalIntegrity :
+    ∀ person, bodilyAndPsychologicalIntegrity person
+  everyoneHasReproductiveDecisionMaking :
+    ∀ person, reproductiveDecisionMaking person
+  everyoneHasBodilySecurityAndControl :
+    ∀ person, bodilySecurityAndControl person
+  everyoneHasNoExperimentWithoutInformedConsent :
+    ∀ person, noExperimentWithoutInformedConsent person
+
+theorem section12_1_everyone_has_freedom_and_security
+    {Person : Type} (r : Section12UniversalGuarantees Person)
+    (person : Person) : r.freedomAndSecurity person :=
+  r.everyoneHasFreedomAndSecurity person
+
+theorem section12_1_everyone_is_protected_from_arbitrary_deprivation
+    {Person : Type} (r : Section12UniversalGuarantees Person)
+    (person : Person) : r.noArbitraryOrUnjustifiedDeprivation person :=
+  r.everyoneHasNoArbitraryOrUnjustifiedDeprivation person
+
+theorem section12_1_everyone_is_protected_from_detention_without_trial
+    {Person : Type} (r : Section12UniversalGuarantees Person)
+    (person : Person) : r.noDetentionWithoutTrial person :=
+  r.everyoneHasNoDetentionWithoutTrial person
+
+theorem section12_1_everyone_is_protected_from_public_or_private_violence
+    {Person : Type} (r : Section12UniversalGuarantees Person)
+    (person : Person) : r.freedomFromPublicOrPrivateViolence person :=
+  r.everyoneHasFreedomFromPublicOrPrivateViolence person
+
+theorem section12_1_everyone_is_protected_from_torture
+    {Person : Type} (r : Section12UniversalGuarantees Person)
+    (person : Person) : r.freedomFromTorture person :=
+  r.everyoneHasFreedomFromTorture person
+
+theorem section12_1_everyone_is_protected_from_cruel_inhuman_or_degrading_treatment
+    {Person : Type} (r : Section12UniversalGuarantees Person)
+    (person : Person) :
+    r.freedomFromCruelInhumanOrDegradingTreatmentOrPunishment person :=
+  r.everyoneHasFreedomFromCruelInhumanOrDegradingTreatmentOrPunishment person
+
+theorem section12_2_everyone_has_bodily_and_psychological_integrity
+    {Person : Type} (r : Section12UniversalGuarantees Person)
+    (person : Person) : r.bodilyAndPsychologicalIntegrity person :=
+  r.everyoneHasBodilyAndPsychologicalIntegrity person
+
+theorem section12_2_everyone_has_reproductive_decision_right
+    {Person : Type} (r : Section12UniversalGuarantees Person)
+    (person : Person) : r.reproductiveDecisionMaking person :=
+  r.everyoneHasReproductiveDecisionMaking person
+
+theorem section12_2_everyone_has_bodily_security_and_control
+    {Person : Type} (r : Section12UniversalGuarantees Person)
+    (person : Person) : r.bodilySecurityAndControl person :=
+  r.everyoneHasBodilySecurityAndControl person
+
+theorem section12_2_experiment_requires_informed_consent_protection
+    {Person : Type} (r : Section12UniversalGuarantees Person)
+    (person : Person) : r.noExperimentWithoutInformedConsent person :=
+  r.everyoneHasNoExperimentWithoutInformedConsent person
+
+theorem section12_preserves_distinct_subsection_groups :
+    section12FreedomSecurityProtections.length = 5 ∧
+    section12IntegrityGuarantees.length = 3 := by
+  exact ⟨rfl, rfl⟩
+
 /-- Ontology: `ZA-CONST:Prohibition` and `ZA-CONST:LegalNorm`. Section 13 keeps slavery, servitude and forced labour distinct. -/
 inductive Section13Prohibition where
   | slavery
