@@ -65,7 +65,7 @@ The golden path is, in order: (1) complete and provenance-pin the constitutional
 - [ ] Recheck all proclamations, errata, corrigenda and official notices affecting constitutional text.
 - [x] Distinguish enacted constitutional amendments from pending Bills/draft Bills in the source baseline. Rechecked official Justice and Parliament records on 22 December 2026: the Justice index still lists 18 enacted Acts; B13-2026 and B37-2026 remain Bills, with a conflicting B13 stage display explicitly recorded. Neither is applied as operative law. The wider chronological replay of amendment effects, Gazette hashes and independent commencement/savings analysis remains open.
 - [ ] Produce a section-by-section current-law text baseline and amendment impact map, mapped to `ZA-CONST:LegalInstrument`, `ZA-CONST:TemporalState` and `ZA-CONST:LegalNorm` where applicable.
-- [x] Start the chronological amendment replay matrix: 17 effects from the First to Fifth Amendment Acts are mapped to current Lean anchors, subsequent amendment treatment and remaining gaps. Amendments Six to Eighteen remain to be replayed.
+- [x] Start the chronological amendment replay matrix: 37 effects from the First to Sixth Amendment Acts are mapped to current Lean anchors, subsequent amendment treatment and remaining gaps. The Sixth Amendment tranche records 20 effects; sections 52(2), 54 and 58(1) remain explicit model gaps. Amendments Seven to Eighteen remain to be replayed.
 - [ ] Resolve or formally bound all source conflicts, including the Eighteenth Amendment commencement-date discrepancy and stale official consolidations.
 - [ ] Identify any subsequent legal changes before each final baseline freeze.
 
