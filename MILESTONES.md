@@ -879,3 +879,9 @@ Acceptance remains open: all five Section 9 rows remain PARTIAL / HISTORICAL_SOU
 ## Section 9 — opinion-level correction and actor-capacity model (23 December 2026)
 
 Corrected the attribution of *Mahlangu* para 157 to Jafta J's dissent, while retaining Victor AJ's majority intersectionality analysis at paras 73–93. Corrected *Daniels*: Madlanga J's majority paras 38–41 supply the contextual section 8(2) horizontal-application analysis; Jafta J's paras 156–162 are dissenting reasoning. Added separate Lean models and validator assertions for both opinions. Replaced the exclusive State/non-State actor enum with independent actor capacities and a multi-source section 9(3)/(4) route representation. All five Section 9 rows remain PARTIAL / HISTORICAL_SOURCE_ONLY. PEPUDA's official consolidation linked by Government remains dated 3 April 2024; no current-law completeness claim is made. Full Lean and guard workflow must rerun after these changes.
+
+
+
+## Section 9 — opinion attribution, actor overlap and King route distinction (23 December 2026)
+
+Corrected *Mahlangu* and *Daniels* majority/dissent attribution; represented the contextual section 8(2) majority analysis separately from Jafta J's dissent in *Daniels*; replaced exclusive State/non-State actor categories with independent capacities and multi-route applicability; and separated *King* Jafta J majority reasoning from Victor AJ's concurrence on statutory subsidiarity. The 28-record case-law register and all five Section 9 audit/queue rows were updated. Full Lean and repository guards passed in [workflow run 3542](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51186758027), including all 37 Lean targets. All five Section 9 rows remain PARTIAL / HISTORICAL_SOURCE_ONLY. PEPUDA/EEA boundary, statutory currency, later treatment, actor meaning and fact-sensitive application remain open.
