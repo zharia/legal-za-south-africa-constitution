@@ -1020,6 +1020,7 @@ tribunal and forum when interpreting the Bill of Rights. Foreign-law
 consideration remains a separate permissive power. -/
 structure Section39UniversalInterpretationDuties (DecisionMaker : Type) where
   isCourtTribunalOrForum : DecisionMaker → Prop
+  interpretingBillOfRights : DecisionMaker → Prop
   promotesOpenAndDemocraticSocietyValues : DecisionMaker → Prop
   promotesHumanDignity : DecisionMaker → Prop
   promotesEquality : DecisionMaker → Prop
@@ -1028,6 +1029,7 @@ structure Section39UniversalInterpretationDuties (DecisionMaker : Type) where
   considersForeignLaw : DecisionMaker → Prop
   mandatoryDutiesForEveryInterpreter :
     ∀ decisionMaker, isCourtTribunalOrForum decisionMaker →
+      interpretingBillOfRights decisionMaker →
       promotesOpenAndDemocraticSocietyValues decisionMaker ∧
       promotesHumanDignity decisionMaker ∧
       promotesEquality decisionMaker ∧ promotesFreedom decisionMaker ∧
@@ -1037,13 +1039,14 @@ theorem section39_every_interpreter_has_mandatory_duties
     {DecisionMaker : Type}
     (duties : Section39UniversalInterpretationDuties DecisionMaker)
     (decisionMaker : DecisionMaker)
-    (hInterpreter : duties.isCourtTribunalOrForum decisionMaker) :
+    (hInterpreter : duties.isCourtTribunalOrForum decisionMaker)
+    (hTask : duties.interpretingBillOfRights decisionMaker) :
     duties.promotesOpenAndDemocraticSocietyValues decisionMaker ∧
       duties.promotesHumanDignity decisionMaker ∧
       duties.promotesEquality decisionMaker ∧
       duties.promotesFreedom decisionMaker ∧
       duties.considersInternationalLaw decisionMaker :=
-  duties.mandatoryDutiesForEveryInterpreter decisionMaker hInterpreter
+  duties.mandatoryDutiesForEveryInterpreter decisionMaker hInterpreter hTask
 
 
 /-- Foreign law is permissive under section 39(1)(c): all mandatory
