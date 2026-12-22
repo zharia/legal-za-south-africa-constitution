@@ -2358,3 +2358,19 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 ## Section 35 — next Chapter 2 review task
 
 - Review the existing arrest, detention and accused-person models against the detailed source clauses before changing them. Preserve the separate procedural stages and do not duplicate existing declarations.
+
+
+## Section 35 — clause-level procedural guarantees formalised and reconciled (22 December 2026)
+
+- Reviewed the full Section 35 source span and the existing arrest, detention, legal-assistance, fair-trial, procedural-language and evidence-exclusion models before changing declarations.
+- Preserved the separate arrested-person, detained-person and accused-person stages. Existing arrest-time computation and conditional legal-assistance models were retained rather than duplicated.
+- Added `ArrestFirstAppearanceOutcome`: at the first court appearance, charge, reasons for continued detention, or release are represented as alternative outcomes.
+- Added `PretrialReleaseEntitlement`: release is required when the interests of justice permit; any conditions imposed must be reasonable.
+- Added `DetentionLawfulnessChallenge`: a detained person must be able personally to challenge lawfulness before a court, and unlawful detention entails release.
+- Added `DignifiedDetentionConditions`: the overarching human-dignity requirement is cumulative with the five specified minimum conditions (exercise, adequate accommodation, nutrition, reading material and medical treatment at State expense).
+- Split paragraph 35(3)(h) into three distinct fair-trial categories: presumption of innocence, right to remain silent, and protection against being required to testify. The inventory now contains 17 categories rather than 16.
+- Added `AccusedTrialLanguage` to preserve the primary understood-language guarantee and the interpretation alternative where trial in that language is not practicable.
+- Refined `EvidenceExclusionRule`: violation of a Bill of Rights right plus either an unfair trial OR detriment to the administration of justice triggers exclusion. Added a separate proof anchor for each alternative ground.
+- Reconciled all 40 Section 35 clause records in both the Chapter 2 audit and remediation queue. Each record now has clause-specific model references, operative assessment and explicit unresolved questions. The Section 35 review log records the same model inventory and limitations.
+- Outstanding matters include interpretation of constitutional standards, time computation and court calendars, statutory implementation, current-law concordance, binding precedent, remedies and factual application. No conclusion is made about any actual arrest, detention, prosecution or trial.
+- All 40 records remain PARTIAL / HISTORICAL_SOURCE_ONLY. Full Lean build and repository validators are pending; Section 35 is not marked verified until those checks pass.
