@@ -2552,4 +2552,13 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Reviewed the six source records and existing models. `Section46NationalAssemblyComposition` preserves the 350–400 membership range, women-and-men wording, national legislation, national common voters roll, minimum voting age of 18 and the qualifier that proportional representation is required “in general”. `Section46MembershipDeterminationFormula` separately models the subsection (2) Act/formula duty.
 - Marked the older `NationalAssemblyElection` aggregate as legacy compatibility-only because it conflated subsection (1) composition requirements with the subsection (2) statutory-formula duty and omitted the express women-and-men wording. The clause audit continues to use the two operative structures.
 - Audit/queue parity is exact (6/6), and all Section 46 declarations resolve to the Parliament module. No duplicate formalisation was warranted.
-- Section 46 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Electoral-system design, current legislation, voter-roll administration, formula contents and factual application remain open. Full CI for the legacy clarification is pending.
+- Section 46 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Electoral-system design, current legislation, voter-roll administration, formula contents and factual application remain open. Full Lean build and repository validators passed on commit `61e4a4df55fd390ae2146c9f11e5f8044756262b`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51005759908). Deployment workflow completed successfully: [deployment](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51005760609).
+
+
+## Section 47 — National Assembly eligibility exceptions and membership-loss triggers refined (22 December 2026)
+
+- Reviewed the existing clause-specific models for membership eligibility, candidacy permission, membership loss and vacancy filling.
+- Added direct proofs for both express exceptions to the remunerated-State-service disqualification: the President, Deputy President, Ministers and Deputy Ministers; and other office bearers whose functions are compatible with Assembly membership and who are declared compatible by national legislation.
+- Reconciled all 14 Section 47 audit/remediation records with the specific eligibility fields, exception proofs, criminal-disqualification conditions, candidacy exception, three membership-loss triggers and statutory vacancy-filling requirement.
+- Exact audit/queue parity is verified (14/14), and every declaration reference resolves to the Parliament module.
+- Section 47 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Qualification/voting rules, State-service classification, office compatibility, criminal-sentence computation, candidacy conditions, absence rules, party membership status, vacancy formula and current-law application remain open. Full CI for the Section 47 changes is pending.
