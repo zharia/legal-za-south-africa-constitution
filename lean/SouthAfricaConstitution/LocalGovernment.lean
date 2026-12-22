@@ -1465,7 +1465,8 @@ theorem eighth_amendment_party_change_requires_ten_percent
     c.tenPercentThresholdApplies →
     c.participatingCouncillors * 10 ≥ c.originalPartySeats := by
   rcases h with ⟨_, _, _, hThreshold, _, _, _⟩
-  exact hThreshold.2
+  intro hApplies
+  exact (hThreshold hApplies).2
 
 theorem eighth_amendment_party_reorganisation_requires_ten_percent
     (r : EighthAmendmentCouncilPartyReorganisation)
@@ -1473,7 +1474,8 @@ theorem eighth_amendment_party_reorganisation_requires_ten_percent
     r.subdivisionOccurs →
     r.departingSubdivisionCouncillors * 10 ≥ r.originalPartySeats := by
   rcases h with ⟨_, _, hThreshold, _, _, _, _⟩
-  exact hThreshold.2
+  intro hSubdivision
+  exact (hThreshold hSubdivision).2
 
 theorem eighth_amendment_initial_window_follows_constitutional_court_order
     (t : EighthAmendmentCourtOrderedTransition)
