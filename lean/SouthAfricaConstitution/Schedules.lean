@@ -1122,6 +1122,38 @@ theorem thirteenth_amendment_reenacts_same_map_allocations :
     ∀ s ∈ thirteenthAmendmentSchedule1ASubstitutions,
       s.valid := by decide
 
+/-- The B24-2007 memorandum states the required fresh section 74 process:
+publication for public comment and submission to provincial legislatures
+under section 74(5), approval by both affected provincial legislatures under
+section 74(8), and public involvement by both when considering their parts
+under section 118(1)(a). These are recorded as procedural requirements, not
+as a substitute for auditing the underlying hearing and voting records. -/
+structure ThirteenthAmendmentBillProcessRequirements where
+  processedAfreshAfterMatatiele : Prop
+  publishedForPublicCommentUnderSection74_5 : Prop
+  submittedToProvincialLegislaturesUnderSection74_5 : Prop
+  bothProvincialLegislaturesApprovalRequiredUnderSection74_8 : Prop
+  bothProvincialLegislaturesMustFacilitatePublicInvolvementUnderSection118_1_a : Prop
+
+def ThirteenthAmendmentBillProcessRequirements.valid
+    (p : ThirteenthAmendmentBillProcessRequirements) : Prop :=
+  p.processedAfreshAfterMatatiele ∧
+  p.publishedForPublicCommentUnderSection74_5 ∧
+  p.submittedToProvincialLegislaturesUnderSection74_5 ∧
+  p.bothProvincialLegislaturesApprovalRequiredUnderSection74_8 ∧
+  p.bothProvincialLegislaturesMustFacilitatePublicInvolvementUnderSection118_1_a
+
+def thirteenthAmendmentBillProcessRequirements :
+    ThirteenthAmendmentBillProcessRequirements :=
+  ⟨True, True, True, True, True⟩
+
+theorem thirteenth_amendment_process_requires_both_provinces_to_facilitate_public_involvement
+    (p : ThirteenthAmendmentBillProcessRequirements)
+    (h : p.valid) :
+    p.bothProvincialLegislaturesApprovalRequiredUnderSection74_8 ∧
+    p.bothProvincialLegislaturesMustFacilitatePublicInvolvementUnderSection118_1_a :=
+  ⟨h.2.2.2.1, h.2.2.2.2⟩
+
 /-- The Constitutional Court's Matatiele II order was narrow: it invalidated
 the transfer of the former Matatiele Local Municipality (KZ5a3), not the
 whole Twelfth Amendment. The invalidity order was suspended for 18 months.
