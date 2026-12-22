@@ -46,6 +46,15 @@ def main() -> None:
         if status == "SOURCE_METADATA_CLASSIFIED" and row["record_kind"] != "AMENDMENT_OR_COMMENCEMENT_PROVENANCE_NOTE":
             raise SystemExit(f"{row['record_id']} metadata classification does not match its record kind")
 
+    section13 = next(row for row in rows if row["record_id"] == "U006")
+    section13_anchors = {
+        "section13_no_one_is_subject_to_slavery",
+        "section13_no_one_is_subject_to_servitude",
+        "section13_no_one_is_subject_to_forced_labour",
+    }
+    if not section13_anchors.issubset(set(section13["model_reference"].replace(" ", "").split(";"))):
+        raise SystemExit("U006 must map all three correctly named Section 13 prohibition theorems")
+
     counts.setdefault("SUBSTANTIVE_REVIEW_REQUIRED", 0)
 
     expected_counts = {
