@@ -1,3 +1,9 @@
+## 22 December 2026 — Section 8(2) catalogue proof precision
+
+- Refined the private duty-bearer proof names so the two-entry length/duplicate theorem does not overclaim completeness by itself.
+- Added `section8_every_private_duty_bearer_is_listed`, which proves membership for both constructors of the dedicated natural-person/juristic-person type.
+- Updated Chapter 2 audit anchors, section review log, remediation queue and ontology mapping. Section 8 remains PARTIAL / HISTORICAL_SOURCE_ONLY; the new proofs establish the type domain only, not the applicability of section 8(2) to any particular person or dispute.
+
 ## 22 December 2026 — Section 8(2) private duty-bearer domain
 
 - Added a dedicated `Section8PrivateDutyBearer` type with exactly two constructors: `naturalPerson` and `juristicPerson`, matching the express section 8(2) text.
