@@ -89,6 +89,7 @@ CHAIN_ANCHORS = {
         "section36_irrelevant_listed_factor_need_not_be_taken_into_account",
         "section38_appropriate_relief_must_protect_and_enforce",
         "section38_no_appropriate_relief_without_constitutional_need",
+        "section38_declaration_of_rights_is_a_form_of_appropriate_relief",
         "section38_no_approach_without_established_standing",
         "section38_each_standing_basis_uses_its_corresponding_capacity",
         "section38_grounded_claim_requires_its_standing_facts",
