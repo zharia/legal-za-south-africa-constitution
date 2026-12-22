@@ -1560,10 +1560,6 @@ def section31Activities : List CommunityCulturalActivity :=
 theorem section31_has_five_distinct_activities :
     section31Activities.length = 5 := by rfl
 
-/-- Section 31(1): a person who belongs to a cultural, religious or
-linguistic community may not be denied the corresponding right with other
-members of that community. Availability with other community members is
-represented separately from the later qualification on exercise. -/
 /-- Section 31(1): the entitlement is indexed by both the person and
 the cultural, religious or linguistic community to which that person belongs. -/
 structure Section31UniversalCommunityEntitlement (Person Community : Type) where
