@@ -1,3 +1,9 @@
+## 22 December 2026 — Section 23 collective-bargaining proof guard
+
+- Confirmed that the formal model already separates the three section 23(5) holder classes: trade unions, employers' organisations and employers.
+- The Chapter 2 clause audit and targeted review log already listed all three proofs, but the theorem-dependency CI guard checked only the trade-union theorem. Added the employers' organisation and employer theorems to the guard.
+- Updated the dependency documentation to name all three proofs explicitly. No change to the substantive model was required; this closes a proof-governance gap, not the outstanding labour-law doctrine or current-law review.
+
 ## 22 December 2026 — Verification and reconciliation checkpoint
 
 - The finite catalogue additions for Sections 12–17 and 19 are present in the model, audit registers and theorem-dependency guard. A static source check found all 89 configured anchors (49 in `Rights.lean`, 40 in `Rights/Detailed.lean`) in their declared modules after the Section 14 anchors were relocated correctly.
