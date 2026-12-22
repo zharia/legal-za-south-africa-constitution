@@ -499,7 +499,7 @@ theorem section178_one_k_allows_each_officeholder_to_designate_alternate
     j.provincialPremierOrDesignatedAlternateParticipatesWhenRelevant ∧
     j.eachAlternateDesignatedByTheCorrespondingOfficeholder := by
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hJudge, hPremier,
-    hAuthority, _⟩
+    hAuthority, _, _, _, _⟩
   exact ⟨hJudge, hPremier, hAuthority⟩
 
 /-- Section 178(7): deputies act as automatic alternates for the
