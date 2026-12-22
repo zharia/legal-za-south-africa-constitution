@@ -56,7 +56,7 @@ This report distinguishes source indexing from semantic legal review.
 | Classification | Records |
 |---|---:|
 | HISTORICAL_SUPERSEDED | 1 |
-| MODEL_SCOPE_RECONCILED | 41 |
+| MODEL_SCOPE_RECONCILED | 44 |
 | SOURCE_METADATA_CLASSIFIED | 78 |
 | SOURCE_STRUCTURE_LINKED | 1 |
 
