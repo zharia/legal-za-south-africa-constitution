@@ -1008,6 +1008,63 @@ def NCOPResidualDelegateAllocation.valid
 
 
 
+/-- Schedule 3 Part B items 3–4 as substituted/inserted by the
+Fourteenth Amendment. Equal-surplus allocation follows descending last-election
+votes, except for the specified new-party case and the distinct equal-vote tie;
+both exceptions require an allocation consistent with democracy. -/
+structure FourteenthAmendmentNCOPResidualDelegateTieBreak where
+  competingSurplusesEqual : Prop
+  undistributedDelegatesRemain : Prop
+  partiesHaveSameSurplus : Prop
+  qualifyingNewPartyFromMembershipChangeOrSubdivision : Prop
+  qualifyingNewPartyDidNotContestLastElection : Prop
+  tiedPartiesRecordedSameVotes : Prop
+  allocationConsistentWithDemocracy : Prop
+  allocationFollowsDescendingLastElectionVotes : Prop
+
+def FourteenthAmendmentNCOPResidualDelegateTieBreak.valid
+    (t : FourteenthAmendmentNCOPResidualDelegateTieBreak) : Prop :=
+  (t.competingSurplusesEqual ∧ t.undistributedDelegatesRemain →
+    t.partiesHaveSameSurplus ∧
+    ((t.qualifyingNewPartyFromMembershipChangeOrSubdivision ∧
+      t.qualifyingNewPartyDidNotContestLastElection) →
+        t.allocationConsistentWithDemocracy) ∧
+    (¬ (t.qualifyingNewPartyFromMembershipChangeOrSubdivision ∧
+        t.qualifyingNewPartyDidNotContestLastElection) →
+      ((t.tiedPartiesRecordedSameVotes →
+          t.allocationConsistentWithDemocracy) ∧
+       (¬ t.tiedPartiesRecordedSameVotes →
+          t.allocationFollowsDescendingLastElectionVotes))))
+
+theorem fourteenth_amendment_schedule3_item3_preserves_new_party_democratic_exception
+    (t : FourteenthAmendmentNCOPResidualDelegateTieBreak) (h : t.valid)
+    (hEqualSurplus : t.competingSurplusesEqual)
+    (hUndistributed : t.undistributedDelegatesRemain)
+    (hNewParty : t.qualifyingNewPartyFromMembershipChangeOrSubdivision)
+    (hNoElection : t.qualifyingNewPartyDidNotContestLastElection) :
+    t.allocationConsistentWithDemocracy :=
+  ((h ⟨hEqualSurplus, hUndistributed⟩).2.1 ⟨hNewParty, hNoElection⟩)
+
+theorem fourteenth_amendment_schedule3_item4_equal_vote_tie_requires_democratic_allocation
+    (t : FourteenthAmendmentNCOPResidualDelegateTieBreak) (h : t.valid)
+    (hEqualSurplus : t.competingSurplusesEqual)
+    (hUndistributed : t.undistributedDelegatesRemain)
+    (hNotNewParty : ¬ (t.qualifyingNewPartyFromMembershipChangeOrSubdivision ∧
+      t.qualifyingNewPartyDidNotContestLastElection))
+    (hSameVotes : t.tiedPartiesRecordedSameVotes) :
+    t.allocationConsistentWithDemocracy :=
+  ((h ⟨hEqualSurplus, hUndistributed⟩).2.2 hNotNewParty).1 hSameVotes
+
+theorem fourteenth_amendment_schedule3_item3_uses_descending_votes_outside_exceptions
+    (t : FourteenthAmendmentNCOPResidualDelegateTieBreak) (h : t.valid)
+    (hEqualSurplus : t.competingSurplusesEqual)
+    (hUndistributed : t.undistributedDelegatesRemain)
+    (hNotNewParty : ¬ (t.qualifyingNewPartyFromMembershipChangeOrSubdivision ∧
+      t.qualifyingNewPartyDidNotContestLastElection))
+    (hDifferentVotes : ¬ t.tiedPartiesRecordedSameVotes) :
+    t.allocationFollowsDescendingLastElectionVotes :=
+  ((h ⟨hEqualSurplus, hUndistributed⟩).2.2 hNotNewParty).2 hDifferentVotes
+
 /-- Aggregate Part B allocation: the full provincial delegation is accounted
 for across the complete party set, with base entitlements and residual seats
 summing to ten delegates. -/
