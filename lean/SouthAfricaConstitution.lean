@@ -72,15 +72,6 @@ structure NormativeAnnotation where
   qualification : Option String := none
   deriving Repr
 
-/-- Section 1: the Republic is one sovereign democratic state. -/
-structure RepublicFoundingStatus where
-  oneRepublic : Prop
-  sovereignState : Prop
-  democraticState : Prop
-
-def RepublicFoundingStatus.valid (r : RepublicFoundingStatus) : Prop :=
-  r.oneRepublic ∧ r.sovereignState ∧ r.democraticState
-
 /-- Values expressly enumerated in section 1(a)–(d). -/
 inductive FoundingValue where
   | humanDignity
@@ -109,6 +100,23 @@ def foundingValueGroups : List (List FoundingValue) :=
       .regularElections, .multiPartyDemocraticGovernment,
       .accountability, .responsiveness, .openness ]
   ]
+
+/-- Section 1: the Republic is one sovereign democratic state founded
+on the canonical grouped catalogue of section 1(a)–(d) values. -/
+structure RepublicFoundingStatus where
+  oneRepublic : Prop
+  sovereignState : Prop
+  democraticState : Prop
+  foundingValues : List FoundingValue
+
+def RepublicFoundingStatus.valid (r : RepublicFoundingStatus) : Prop :=
+  r.oneRepublic ∧ r.sovereignState ∧ r.democraticState ∧
+  r.foundingValues = foundingValueGroups.flatten
+
+theorem section1_founding_status_uses_all_enumerated_values
+    (r : RepublicFoundingStatus) (h : r.valid) :
+    r.foundingValues = foundingValueGroups.flatten :=
+  h.2.2.2
 
 /-- Section 1(a)–(d) contains four textual groups of founding values. -/
 theorem section1_has_four_founding_value_groups :
