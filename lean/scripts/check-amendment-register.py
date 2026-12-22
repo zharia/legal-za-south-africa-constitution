@@ -176,6 +176,8 @@ def check_chronological_replay_matrix() -> None:
             raise SystemExit(f"{row['instrument_id']} must record Gazette 19 March and commencement 20 March 2003")
         if "Fourteenth Amendment" not in row["subsequent_history"] or "17 April 2009" not in row["subsequent_history"]:
             raise SystemExit(f"{row['instrument_id']} must preserve the Fourteenth Amendment repeal date")
+        if "justice.gov.za/legislation/constitution/amendments.html" not in row["primary_source"]:
+            raise SystemExit(f"{row['instrument_id']} must cite the official Justice commencement chronology")
     if "Fifteenth Amendment" not in by_id["A10-06"]["subsequent_history"]:
         raise SystemExit("A10-06 must preserve the separate municipal Schedule 6B repeal by the Fifteenth Amendment")
     if "10%" not in by_id["A10-03"]["operative_effect"]:
