@@ -2418,3 +2418,20 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Added a completeness theorem proving that every constructor in the five-way `StandingBasis` type appears in the enumerated standing list.
 - Reconciled all six Section 38 audit/remediation rows with clause-specific standing references and remedial semantics; updated the review log. Audit/queue parity is exact (6/6), and all review-log declarations resolve to Lean source.
 - Section 38 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Standing thresholds, competent-court doctrine, costs, procedure, current remedial jurisprudence and case-specific application remain open. Full CI for the Section 38 changes is pending.
+
+
+## Section 38 — successful full verification (22 December 2026)
+
+- The first Lean run exposed a misplaced proof tactic in an unrelated human-rights commission witness, while the intended Section 38 witness still lacked its simplification proof. The unrelated proof was restored, and the Section 38 theorem was corrected at its own declaration.
+- Full Lean build and repository validators then passed for the corrected Section 38 remedial predicate, five standing-basis completeness proof, six reconciled audit/queue rows and updated review log on commit `f6c06fd61c39d714cf6ba81857fb82f66565bfaf`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51002046554).
+- Deployment pre-check passed; deployment was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51002046678).
+- Section 38 remains PARTIAL / HISTORICAL_SOURCE_ONLY. This verifies the model's logical structure and traceability, not standing in an actual proceeding or the appropriateness of a particular remedy.
+
+## Section 39 — interpretive duties and preserved additional rights formalised (22 December 2026)
+
+- Reviewed the existing interpretation model. Preserved the distinction between mandatory promotion of the underlying values and consideration of international law, and the permissive option to consider foreign law.
+- Added completeness proofs for the three interpretive instructions and the three founding values. Added a witness proving the mandatory Section 39(1)(a)–(b) duties can be discharged without considering foreign law.
+- Added an explicit inventory and completeness proof for the three Section 39(2) tasks: interpreting legislation, developing common law and developing customary law. Added a proof anchor that each task requires promotion of the spirit, purport and objects of the Bill of Rights.
+- Added an explicit inventory and completeness proof for the three Section 39(3) sources of additional rights: common law, customary law and legislation. Retained the condition that an additional right is preserved only to the extent it is consistent with the Bill of Rights.
+- Reconciled all six Section 39 audit/remediation records with clause-specific references and updated the review log. Audit/queue parity is exact (6/6), and all review-log declaration references resolve to Lean source.
+- Section 39 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The meaning and weight of interpretive values, international-law hierarchy, foreign-law methodology, doctrinal development, additional-right recognition/consistency, binding precedent and fact-specific application remain open. Full CI for the Section 39 changes is pending.
