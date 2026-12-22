@@ -2,7 +2,17 @@
 
 > **Controlling execution plan: [GOLDEN_PATH.md](GOLDEN_PATH.md).** The sole project objective is completion of the Constitution's source-traceable Lean formalisation, including operative amendments, schedules and annexures. Work proceeds through the Golden Path in order. The immediate priority is Gate 2: complete semantic formalisation of the constitutional clauses in canonical order. Section 161 is one bounded Chapter 7 dependency; it is not a separate programme or a blocker to unrelated provisions.
 
-**Current measured baseline:** 1,700 clause/text records = 1,556 PARTIAL, 64 MODELLED and 80 UNASSESSED. The 243-section index, module imports and successful builds establish structural and engineering coverage, not complete legal semantics. See GOLDEN_PATH.md for the definitions, exit conditions and work-selection rule. The historical amendment/source baseline, unresolved current-law questions and factual limits remain separately classified.
+**Current measured baseline (22 December 2026):** 1,700 clause/text records = 1,556 PARTIAL, 64 MODELLED and 80 UNASSESSED; 243 section-heading records remain separately indexed. The amendment replay is closed at 101 effects across eighteen Acts, and Sixth Amendment entries A06-02/A06-03/A06-04 are now clause-modelled and validator-guarded. The 243-section index, module imports and successful builds establish structural and engineering coverage, not complete legal semantics. See GOLDEN_PATH.md for the definitions, exit conditions and work-selection rule. The historical amendment/source baseline, unresolved current-law questions and factual limits remain separately classified.
+
+
+## Amendment milestone — 22 December 2026
+
+- [x] Chronological instrument replay: 101 effects across all eighteen enacted constitutional amendment Acts.
+- [x] Eighteenth Amendment section 6(1) and 6(5)(a) substitutions represented separately, with the 26 March/26 June 2026 commencement discrepancy preserved.
+- [x] Sixth Amendment A06-02 (s 52(2)), A06-03 (s 54) and A06-04 (s 58(1)) closed at clause-model level and enforced by `check-amendment-register.py`.
+- [ ] Exhaustively reconcile every replay effect to every affected current declaration and transitional provision.
+- [ ] Complete external legal-source provenance/hash coverage; the 33-file English Markdown baseline alone is not sufficient.
+- [ ] Complete independent legal review and broader current-law/precedent reconciliation.
 
 
 - [x] Explicitly model the *Board of Healthcare Funders* unanimous CCT 251/25 holding that Parliament must provide sufficient information for meaningful participation. Model the separate response rule that submissions must be considered but need not be adopted; neither rule is conflated with substantive rationality review.
