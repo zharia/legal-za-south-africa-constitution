@@ -616,9 +616,14 @@ inductive Section8PrivateDutyBearer where
 def section8PrivateDutyBearers : List Section8PrivateDutyBearer :=
   [ .naturalPerson, .juristicPerson ]
 
-theorem section8_two_private_duty_bearers_are_distinct_and_complete :
+theorem section8_private_duty_bearer_catalogue_has_two_distinct_entries :
     section8PrivateDutyBearers.length = 2 ∧
     section8PrivateDutyBearers.Nodup := by decide
+
+theorem section8_every_private_duty_bearer_is_listed
+    (bearer : Section8PrivateDutyBearer) :
+    bearer ∈ section8PrivateDutyBearers := by
+  cases bearer <;> simp [section8PrivateDutyBearers]
 
 /-- A section 8(2) applicability determination is contextual, not automatic. -/
 structure HorizontalApplication where
