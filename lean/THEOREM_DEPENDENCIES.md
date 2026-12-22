@@ -137,6 +137,12 @@ This is limited to the mother-to-child HIV transmission programme in order parag
 - `section35_every_accused_person_has_each_fair_trial_right` keeps the seventeen fair-trial rights in a separate accused-person catalogue.
 - The proofs do not resolve the substantive standards, procedural time calculations, legal-assistance thresholds, remedies, statutory implementation or case-specific application.
 
+### Section 37: emergency extension and protected-extent integrity
+
+- `valid_emergency_extension_follows_valid_declaration` prevents an extension record from standing alone without an underlying valid emergency declaration.
+- `non_derogable_table_entries_are_distinct` and `section37_protected_extents_are_distinct` guard against duplicate entries satisfying the seven-provision and twenty-extent cardinality checks.
+- The extension duration remains expressed in calendar months rather than an assumed 90-day conversion. The exact commencement/end-date computation and interpretation of calendar-month boundaries remain external temporal inputs.
+
 ### Section 36: limitation assessment
 
 - section36Factors
