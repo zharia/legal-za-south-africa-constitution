@@ -1,3 +1,11 @@
+## 22 December 2026 — Sections 13 and 15 catalogue reconciliation
+
+- Section 13: added `Section13UniversalProhibitions.includedProhibition`, mapping slavery, servitude and forced labour to their separate universal person-level protections. Added a theorem covering every constructor and a duplicate-free catalogue proof. Updated U006 and the section review log.
+- Section 15(1): added `Section15UniversalFreedoms.includedFreedom`, a theorem covering every listed freedom and a duplicate-free catalogue proof. Updated the Chapter 2 clause audit and review log.
+- Updated the theorem-dependency guard so the Section 12 anchors are checked in their actual module (`Rights/Detailed.lean`) and Sections 13 and 15 catalogue proofs are now enforced in CI.
+- A prior CI failure was a stale module-location guard, not a Lean theorem failure. The corrected guard is under fresh CI verification; deployment pre-checks from the affected commits passed, but no deployment is claimed.
+- Next: continue the source-to-model audit of the remaining Chapter 2 rights, checking constructor/catalogue mappings, holder scopes, conditional triggers and cross-references; then reconcile temporal/current-law and primary-source provenance gaps.
+
 ## 22 December 2026 — Section 15 source-catalogue mapping
 
 - Added `Section15UniversalFreedoms.includedFreedom`, connecting each of the five source catalogue constructors (conscience, religion, thought, belief and opinion) to its own person-indexed entitlement.
