@@ -207,6 +207,10 @@ def check_chronological_replay_matrix() -> None:
     require("SouthAfricaConstitution/Schedules.lean", [
         "formerSchedule6AInsertedByTenthAmendmentAndRepealedByFourteenth",
         "formerSchedule6BRenumberedAndRepealedByFifteenth",
+        "vacancyFilledByPartyRepresentedByVacatingMember",
+        "vacancyMayUseListSubmittedUnderTenthAmendmentSchedule6AItem5",
+        "dissolvedPartySeatsTreatedAsForfeitedAndReallocatedUnderItem7Or14",
+        "partyMayChangeNameDespiteSections47And106",
     ])
 
     print(
