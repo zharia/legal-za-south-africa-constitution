@@ -41,6 +41,14 @@ The current system is best described as a source-traceable, partially formalised
 - The mapping deliberately treats the five named freedoms as express inclusions, not an exhaustive definition of every protected conscience/religion interest.
 - Section 15(2) remains a permissive institutional-observance rule with all three cumulative conditions. Section 15(3)(a)(i)–(ii) remains two distinct legislative-recognition permissions, both subject to the consistency rule in section 15(3)(b). No statutory validity or factual observance conclusion is inferred.
 
+### Sections 23, 25, 28 and 35 — finite catalogue integrity
+
+- **Section 23:** all ten LabourRight constructors are now represented exactly once in the source catalogue.
+- **Section 25(3):** all five CompensationCircumstance constructors are represented exactly once. This is a source-list integrity result; it does not make every factor relevant in every expropriation.
+- **Section 28(1):** the thirteen child-right constructors are proved completely represented by the source list, complementing the existing cardinality and duplicate-free theorem.
+- **Section 35:** the twelve arrested/detained right categories and seventeen fair-trial right categories are each proved duplicate-free and exhaustive relative to their respective inductive types. The separate procedural-stage partition and holder-class model remain intact.
+- The new proof anchors are enforced by the theorem-dependency guard and traced in the Chapter 2 clause audit and review log. They establish source-catalogue consistency, not substantive doctrinal completeness.
+
 ### Sections 12 and 14 — finite catalogue integrity
 
 - **Section 12(1):** the five Freedom and Security protections now have duplicate-free and constructor-exhaustive catalogue proofs.
