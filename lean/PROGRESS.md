@@ -1,3 +1,10 @@
+## 22 December 2026 — Section 38 remedy relationship refinement
+
+- Added `Section38RemedialPower.declarationOfRightsIsIncludedInAppropriateRelief` and `section38_declaration_of_rights_is_a_form_of_appropriate_relief`, connecting the expressly named declaration-of-rights option to the general appropriate-relief power.
+- Preserved the separate witness that appropriate relief may be available without a declaration, so the inclusion relationship is not misread as making declarations mandatory.
+- Updated the Section 38 clause audit, review log, theorem-dependency guard/documentation, reconnaissance report and remediation queue. The queue now mirrors the clause audit's declaration traces and unresolved gaps.
+- This is a structural source-faithfulness refinement; it does not settle which remedy is appropriate in a particular case.
+
 ## 22 December 2026 — Full remediation queue reconciliation
 
 - Compared `CLAUSE_REMEDIATION_QUEUE.tsv` against all thirteen `CHAPTER*_CLAUSE_AUDIT.tsv` files using the canonical five-field source-span key.
