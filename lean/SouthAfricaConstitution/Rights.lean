@@ -2191,13 +2191,6 @@ structure DiscriminationClaim where
 or non-occurring act. State capacity and section 9(4) person status are
 independent inputs; both routes may apply to the same actor where the law
 supports both classifications. -/
-/-- A generic discrimination claim is prohibited only where at least one
-constitutional prohibition route applies to its discriminator, and both
-discrimination and unfairness are established. A bare allegation cannot
-create a prohibition source. -/
-def DiscriminationClaim.prohibited (d : DiscriminationClaim) : Prop :=
-  d.hasProhibitionSource ∧ d.discriminationOccurred ∧ d.unfair
-
 inductive DiscriminationProhibitionSource where
   | section9Three
   | section9Four
@@ -2210,6 +2203,13 @@ def DiscriminationClaim.prohibitionSources
 
 def DiscriminationClaim.hasProhibitionSource (d : DiscriminationClaim) : Prop :=
   d.prohibitionSources ≠ []
+
+/-- A generic discrimination claim is prohibited only where at least one
+constitutional prohibition route applies to its discriminator, and both
+discrimination and unfairness are established. A bare allegation cannot
+create a prohibition source. -/
+def DiscriminationClaim.prohibited (d : DiscriminationClaim) : Prop :=
+  d.hasProhibitionSource ∧ d.discriminationOccurred ∧ d.unfair
 
 theorem section9_three_state_prohibition_source
     (d : DiscriminationClaim) (h : d.actor.isStateActor = true) :
