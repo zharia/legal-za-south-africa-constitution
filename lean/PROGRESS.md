@@ -2085,3 +2085,10 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Corrected the separate CI guard defect on Chapter 2 audit line 18 (section 12(1.2)): the clause-specific assessment now also discloses that wider section-level model links remain, as required by the audit validator. The corresponding queue record was synchronised.
 - Remaining work includes doctrinal scope of the five freedoms; institutional equity and voluntariness tests; the legal effects and constitutional validity of specific recognition statutes; conflicts with other rights; section 36; statutory implementation; binding precedent; current-law/amendment concordance and fact-specific application.
 - Validation of the final combined model, audit, queue and documentation commit is pending. No CI success is claimed until all 37 Lean targets and repository guards pass on the final commit.
+
+
+## Section 15 validation corrections
+
+- The first Section 15 build exposed stale references to the prior `recognisedByNationalLegislation` field name after the recognition records were deliberately broadened to the source's unqualified “legislation”. Both recognition structures and their validity predicates now use the consistent `recognisedByLegislation` field; the corrected detailed module compiled successfully in the subsequent 37-target build.
+- The review-log validator then showed that Section 15's review entry referenced declarations from both the core rights module and the detailed module while listing only the latter as its source file. The review entry now names both Lean files, so its declaration inventory is checked against the actual modules containing those declarations.
+- The preceding full build passed 37/37 targets, but the review-log guard failed on this path declaration issue. The corrected review entry is now on `master`; the final combined workflow remains the acceptance gate.
