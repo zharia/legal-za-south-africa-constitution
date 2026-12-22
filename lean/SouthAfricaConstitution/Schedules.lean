@@ -1119,8 +1119,8 @@ theorem thirteenth_amendment_substitutes_two_schedule1a_determinations :
     thirteenthAmendmentSchedule1ASubstitutions.length = 2 := by rfl
 
 theorem thirteenth_amendment_reenacts_same_map_allocations :
-    thirteenthAmendmentSchedule1ASubstitutions.all
-      ThirteenthAmendmentSchedule1ASubstitution.valid = true := by decide
+    ∀ s ∈ thirteenthAmendmentSchedule1ASubstitutions,
+      s.valid := by decide
 
 /-- The Constitutional Court's Matatiele II order was narrow: it invalidated
 the transfer of the former Matatiele Local Municipality (KZ5a3), not the
@@ -1152,8 +1152,9 @@ def MatatieleBoundaryInvalidityAndReenactment.valid
 theorem thirteenth_amendment_reenacts_boundary_determinations_before_suspension_expiry
     (m : MatatieleBoundaryInvalidityAndReenactment) (h : m.valid) :
     m.thirteenthAmendmentPublicationAndCommencementDate < m.suspensionExpiryDate ∧
-    ¬ m.wholeTwelfthAmendmentInvalidated :=
-  ⟨h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2⟩
+    ¬ m.wholeTwelfthAmendmentInvalidated := by
+  rcases h with ⟨_, _, _, _, _, _, _, hBefore, hWhole⟩
+  exact ⟨hBefore, hWhole⟩
 
 
 /-! ## Schedule 6: transitional arrangements -/
