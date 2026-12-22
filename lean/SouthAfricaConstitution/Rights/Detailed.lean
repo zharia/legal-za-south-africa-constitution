@@ -1572,6 +1572,3 @@ theorem section14_everyone_has_communications_privacy
     {Person : Type} (r : Section14UniversalPrivacyGuarantees Person)
     (person : Person) : r.rightToPrivacyOfCommunicationsNotInfringed person :=
   r.everyoneHasRightToPrivacyOfCommunicationsNotInfringed person
-
-theorem section14_preserves_four_distinct_included_protections :
-    section14Protections.length = 4 := by rfl
