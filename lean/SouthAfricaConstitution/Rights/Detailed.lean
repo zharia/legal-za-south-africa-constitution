@@ -330,18 +330,14 @@ theorem section19_every_citizen_may_campaign_for_political_party_or_cause
     r.mayCampaignForPoliticalPartyOrCause person :=
   (h person hCitizen).2.2.2
 
-structure CitizenPoliticalChoice where
-  citizen : Prop
-  freeToMakePoliticalChoices : Prop
-  activity : PoliticalChoiceActivity
-
-def CitizenPoliticalChoice.guaranteed (r : CitizenPoliticalChoice) : Prop :=
-  r.citizen ∧ r.freeToMakePoliticalChoices
-
+/-- A compact per-person/per-body electoral record. The explicit
+implication prevents the adult-citizen entitlements from being detached
+from citizenship. -/
 structure ElectoralRight where
   citizen : Prop
   freeFairAndRegularLegislativeElections : Prop
   adultCitizen : Prop
+  adultCitizenImpliesCitizen : adultCitizen → citizen
   mayVoteInLegislativeElection : Prop
   voteInSecret : Prop
   standForPublicOffice : Prop
@@ -349,16 +345,101 @@ structure ElectoralRight where
 
 def ElectoralRight.guaranteed (r : ElectoralRight) : Prop :=
   r.citizen ∧ r.freeFairAndRegularLegislativeElections ∧
+  r.adultCitizenImpliesCitizen ∧
   (r.adultCitizen →
     r.mayVoteInLegislativeElection ∧ r.voteInSecret ∧
     r.standForPublicOffice ∧ r.holdOfficeIfElected)
+
+/-- Section 19(2)–(3) quantified over every citizen and every legislative
+body established in terms of the Constitution. The adult-citizen predicate
+is explicitly constrained to citizens; voting/secret ballot are body-specific,
+while standing for and holding public office are not tied to a particular
+legislative body. -/
+structure Section19UniversalElectoralEntitlement
+    (Person LegislativeBody : Type) where
+  citizen : Person → Prop
+  adultCitizen : Person → Prop
+  constitutionalLegislativeBody : LegislativeBody → Prop
+  freeFairAndRegularElections : Person → LegislativeBody → Prop
+  mayVoteInElection : Person → LegislativeBody → Prop
+  voteInSecret : Person → LegislativeBody → Prop
+  mayStandForPublicOffice : Person → Prop
+  mayHoldOfficeIfElected : Person → Prop
+  everyAdultCitizenIsCitizen :
+    ∀ person, adultCitizen person → citizen person
+  everyCitizenHasFreeFairAndRegularElections :
+    ∀ person body, citizen person →
+      constitutionalLegislativeBody body →
+      freeFairAndRegularElections person body
+  everyAdultCitizenMayVoteAndVoteInSecret :
+    ∀ person body, adultCitizen person →
+      constitutionalLegislativeBody body →
+      mayVoteInElection person body ∧ voteInSecret person body
+  everyAdultCitizenMayStandAndHoldOffice :
+    ∀ person, adultCitizen person →
+      mayStandForPublicOffice person ∧ mayHoldOfficeIfElected person
+
+theorem section19_every_citizen_has_free_fair_regular_elections
+    {Person LegislativeBody : Type}
+    (e : Section19UniversalElectoralEntitlement Person LegislativeBody)
+    (person : Person) (body : LegislativeBody)
+    (hCitizen : e.citizen person)
+    (hBody : e.constitutionalLegislativeBody body) :
+    e.freeFairAndRegularElections person body :=
+  e.everyCitizenHasFreeFairAndRegularElections person body hCitizen hBody
+
+theorem section19_every_adult_citizen_may_vote_in_secret
+    {Person LegislativeBody : Type}
+    (e : Section19UniversalElectoralEntitlement Person LegislativeBody)
+    (person : Person) (body : LegislativeBody)
+    (hAdultCitizen : e.adultCitizen person)
+    (hBody : e.constitutionalLegislativeBody body) :
+    e.mayVoteInElection person body ∧ e.voteInSecret person body :=
+  e.everyAdultCitizenMayVoteAndVoteInSecret person body hAdultCitizen hBody
+
+theorem section19_every_adult_citizen_may_stand_and_hold_public_office
+    {Person LegislativeBody : Type}
+    (e : Section19UniversalElectoralEntitlement Person LegislativeBody)
+    (person : Person) (hAdultCitizen : e.adultCitizen person) :
+    e.mayStandForPublicOffice person ∧ e.mayHoldOfficeIfElected person :=
+  e.everyAdultCitizenMayStandAndHoldOffice person hAdultCitizen
+
+def Section19UniversalElectoralEntitlement.atPersonAndBody
+    {Person LegislativeBody : Type}
+    (e : Section19UniversalElectoralEntitlement Person LegislativeBody)
+    (person : Person) (body : LegislativeBody) : ElectoralRight :=
+  { citizen := e.citizen person
+    freeFairAndRegularLegislativeElections :=
+      e.freeFairAndRegularElections person body
+    adultCitizen := e.adultCitizen person
+    adultCitizenImpliesCitizen := e.everyAdultCitizenIsCitizen person
+    mayVoteInLegislativeElection := e.mayVoteInElection person body
+    voteInSecret := e.voteInSecret person body
+    standForPublicOffice := e.mayStandForPublicOffice person
+    holdOfficeIfElected := e.mayHoldOfficeIfElected person }
+
+theorem section19_universal_electoral_model_instantiates_compact_record
+    {Person LegislativeBody : Type}
+    (e : Section19UniversalElectoralEntitlement Person LegislativeBody)
+    (person : Person) (body : LegislativeBody)
+    (hCitizen : e.citizen person)
+    (hBody : e.constitutionalLegislativeBody body) :
+    (e.atPersonAndBody person body).guaranteed := by
+  refine ⟨hCitizen,
+    e.everyCitizenHasFreeFairAndRegularElections person body hCitizen hBody,
+    e.everyAdultCitizenIsCitizen person, ?_⟩
+  intro hAdultCitizen
+  exact e.everyAdultCitizenMayVoteAndVoteInSecret person body hAdultCitizen hBody |>.1,
+    e.everyAdultCitizenMayVoteAndVoteInSecret person body hAdultCitizen hBody |>.2,
+    e.everyAdultCitizenMayStandAndHoldOffice person hAdultCitizen |>.1,
+    e.everyAdultCitizenMayStandAndHoldOffice person hAdultCitizen |>.2
 
 theorem adultCitizenElectoralRightIncludesVoteAndSecretBallot
     (r : ElectoralRight)
     (h : r.guaranteed)
     (hAdultCitizen : r.adultCitizen) :
     r.mayVoteInLegislativeElection ∧ r.voteInSecret := by
-  have hRights := h.2.2 hAdultCitizen
+  have hRights := h.2.2.2 hAdultCitizen
   exact ⟨hRights.1, hRights.2.1⟩
 
 /-- Section 20: citizenship may not be taken from a citizen. -/
@@ -380,6 +461,21 @@ theorem section20_no_citizen_may_be_deprived_of_citizenship
     (person : Person) (hCitizen : right.citizen person) :
     ¬ right.deprivedOfCitizenship person :=
   right.protection person hCitizen
+
+/-- The compact section 20 record is a per-person view of the universal
+citizenship protection, not an independent premise. -/
+def Section20UniversalCitizenshipProtection.atPerson
+    {Person : Type} (right : Section20UniversalCitizenshipProtection Person)
+    (person : Person) : CitizenshipNonDeprivation :=
+  { personIsCitizen := right.citizen person
+    citizenshipNotDeprived := ¬ right.deprivedOfCitizenship person }
+
+theorem section20_universal_model_instantiates_compact_record
+    {Person : Type} (right : Section20UniversalCitizenshipProtection Person)
+    (person : Person) :
+    (right.atPerson person).compliant := by
+  intro hCitizen
+  exact right.protection person hCitizen
 
 /-- Section 21 distinguishes everyone's movement/exit rights from the
 entry, residence and passport rights held specifically by citizens. -/
