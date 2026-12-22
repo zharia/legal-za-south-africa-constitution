@@ -1711,6 +1711,21 @@ theorem section47_1_state_service_exclusion_is_qualified
     (m : Section47MembershipEligibility) (h : m.eligible) :
     ¬ m.remuneratedStateServiceDisqualifies := h.2.2.1
 
+theorem section47_1_president_and_ministers_are_exempt_from_state_service_exclusion
+    (m : Section47MembershipEligibility)
+    (hOffice : m.isPresidentDeputyPresidentMinisterOrDeputyMinister) :
+    ¬ m.remuneratedStateServiceDisqualifies := by
+  intro hDisqualifies
+  exact hDisqualifies.2.1 hOffice
+
+theorem section47_1_compatible_declared_office_bearer_is_exempt
+    (m : Section47MembershipEligibility)
+    (hCompatible : m.otherOfficeBearerFunctionsCompatibleWithAssemblyMembership)
+    (hDeclared : m.otherOfficeBearerDeclaredCompatibleByNationalLegislation) :
+    ¬ m.remuneratedStateServiceDisqualifies := by
+  intro hDisqualifies
+  exact hDisqualifies.2.2 ⟨hCompatible, hDeclared⟩
+
 theorem section47_1_membership_exclusion_for_ncops_and_other_legislatures
     (m : Section47MembershipEligibility) (h : m.eligible) :
     ¬ m.permanentNCOPDelegateOrProvincialOrMunicipalCouncillor := h.2.2.2.1
