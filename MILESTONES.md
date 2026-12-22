@@ -1,6 +1,6 @@
 # Constitution formalisation and rechecking — milestone plan
 
-**Status date:** 20 December 2026  
+**Status date:** 22 December 2026  
 **Canonical plan:** this file  
 **Execution branch:** `master`  
 **Overall status:** IN PROGRESS — substantial infrastructure and chapter work exist, but complete semantic formalisation and current-law reconciliation are not yet established.
