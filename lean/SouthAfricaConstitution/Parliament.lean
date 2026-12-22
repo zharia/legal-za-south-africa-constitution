@@ -2310,8 +2310,10 @@ def NonMemberExecutiveAssemblyParticipation.valid
     (p : NonMemberExecutiveAssemblyParticipation) : Prop :=
   p.mayAttendAndSpeak ∧ p.subjectToAssemblyRules ∧ p.mayNotVote
 
-/-- Sections 55–56: legislative initiative, executive accountability,
-oversight, compulsory evidence and petitions. -/
+/-- Legacy compatibility aggregate only. It combines Sections 55 and 56
+and narrows the unqualified Section 55 oversight reference to a national
+organ. Source mapping uses the clause-specific Section 55 and Section 56
+structures below. -/
 structure NationalAssemblyOversightAndEvidence where
   mayConsiderPassAmendOrRejectLegislation : Prop
   mayInitiateOrPrepareNonMoneyBills : Prop
