@@ -3719,13 +3719,20 @@ structure MediationCommitteeDecision where
 def MediationCommitteeDecision.agreed
     (d : MediationCommitteeDecision) : Prop :=
   d.assemblyRepresentativesSupporting ≥ 5 ∧
-  d.ncopRepresentativesSupporting ≥ 5
+  d.assemblyRepresentativesSupporting ≤ 9 ∧
+  d.ncopRepresentativesSupporting ≥ 5 ∧
+  d.ncopRepresentativesSupporting ≤ 9
 
 theorem section78_agreement_requires_five_from_each_group
     (d : MediationCommitteeDecision)
     (h : d.agreed) :
     d.assemblyRepresentativesSupporting ≥ 5 ∧
-    d.ncopRepresentativesSupporting ≥ 5 := h
+    d.ncopRepresentativesSupporting ≥ 5 := ⟨h.1, h.2.2.1⟩
+
+theorem section78_agreement_support_counts_do_not_exceed_group_size
+    (d : MediationCommitteeDecision) (h : d.agreed) :
+    d.assemblyRepresentativesSupporting ≤ 9 ∧
+    d.ncopRepresentativesSupporting ≤ 9 := ⟨h.2.1, h.2.2.2⟩
 
 /-- Section 79(2): the joint rules and orders must provide both the
 National Assembly reconsideration procedure and NCOP participation in it. -/
@@ -3809,6 +3816,8 @@ structure ParliamentaryConstitutionalChallenge where
   seeksDeclarationOfUnconstitutionality : Prop
   interestsOfJusticeRequireInterimSuspension : Prop
   applicationHasReasonableProspectOfSuccess : Prop
+  interimSuspensionCoversOnlyAllOrPartOfChallengedAct : Prop
+  interimSuspensionContinuesOnlyUntilCourtDecidesApplication : Prop
   courtOrdersInterimSuspension : Prop
   applicationUnsuccessful : Prop
   applicationLackedReasonableProspectOfSuccess : Prop
@@ -3825,7 +3834,9 @@ def ParliamentaryConstitutionalChallenge.eligible
 def ParliamentaryConstitutionalChallenge.interimSuspensionAuthorised
     (a : ParliamentaryConstitutionalChallenge) : Prop :=
   a.interestsOfJusticeRequireInterimSuspension ∧
-  a.applicationHasReasonableProspectOfSuccess
+  a.applicationHasReasonableProspectOfSuccess ∧
+  a.interimSuspensionCoversOnlyAllOrPartOfChallengedAct ∧
+  a.interimSuspensionContinuesOnlyUntilCourtDecidesApplication
 
 def ParliamentaryConstitutionalChallenge.compliant
     (a : ParliamentaryConstitutionalChallenge) : Prop :=
@@ -3835,12 +3846,14 @@ def ParliamentaryConstitutionalChallenge.compliant
     a.applicationUnsuccessful ∧
     a.applicationLackedReasonableProspectOfSuccess)
 
-theorem section80_interim_suspension_requires_both_conditions
+theorem section80_interim_suspension_requires_all_conditions
     (a : ParliamentaryConstitutionalChallenge)
     (h : a.compliant)
     (hOrder : a.courtOrdersInterimSuspension) :
     a.interestsOfJusticeRequireInterimSuspension ∧
-    a.applicationHasReasonableProspectOfSuccess :=
+    a.applicationHasReasonableProspectOfSuccess ∧
+    a.interimSuspensionCoversOnlyAllOrPartOfChallengedAct ∧
+    a.interimSuspensionContinuesOnlyUntilCourtDecidesApplication :=
   h.1 hOrder
 
 theorem section80_costs_require_unsuccessful_weak_application
@@ -3954,7 +3967,9 @@ theorem section80_interim_suspension_is_discretionary_and_conditioned
     (a : ParliamentaryConstitutionalChallenge)
     (h : a.compliant) (hOrder : a.courtOrdersInterimSuspension) :
     a.interestsOfJusticeRequireInterimSuspension ∧
-      a.applicationHasReasonableProspectOfSuccess := h.1 hOrder
+      a.applicationHasReasonableProspectOfSuccess ∧
+      a.interimSuspensionCoversOnlyAllOrPartOfChallengedAct ∧
+      a.interimSuspensionContinuesOnlyUntilCourtDecidesApplication := h.1 hOrder
 
 /-- Section 81's commencement alternatives are publication itself or a
 different date determined under the Act. No calendar date is inferred. -/
