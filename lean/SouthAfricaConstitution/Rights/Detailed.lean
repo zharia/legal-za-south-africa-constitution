@@ -1028,7 +1028,7 @@ religious, personal or family law may be recognised by legislation, subject
 to consistency with section 15 and the other provisions of the Constitution. -/
 structure MarriageRecognition where
   marriageUnderTraditionReligionOrPersonalFamilyLaw : Prop
-  recognisedByNationalLegislation : Prop
+  recognisedByLegislation : Prop
   recognitionConsistentWithSection15AndConstitution : Prop
 
 def MarriageRecognition.valid (m : MarriageRecognition) : Prop :=
@@ -1042,13 +1042,13 @@ particular religion, subject to consistency with section 15 and the other
 provisions of the Constitution. -/
 structure PersonalFamilyLawSystemRecognition where
   systemUnderTraditionOrReligiousPersonalFamilyLaw : Prop
-  recognisedByNationalLegislation : Prop
+  recognisedByLegislation : Prop
   recognitionConsistentWithSection15AndConstitution : Prop
 
 def PersonalFamilyLawSystemRecognition.valid
     (r : PersonalFamilyLawSystemRecognition) : Prop :=
   (r.systemUnderTraditionOrReligiousPersonalFamilyLaw ∧
-    r.recognisedByNationalLegislation) →
+    r.recognisedByLegislation) →
     r.recognitionConsistentWithSection15AndConstitution
 
 /-- Section 15(2): observances at state or state-aided institutions are
