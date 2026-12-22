@@ -2374,3 +2374,20 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Reconciled all 40 Section 35 clause records in both the Chapter 2 audit and remediation queue. Each record now has clause-specific model references, operative assessment and explicit unresolved questions. The Section 35 review log records the same model inventory and limitations.
 - Outstanding matters include interpretation of constitutional standards, time computation and court calendars, statutory implementation, current-law concordance, binding precedent, remedies and factual application. No conclusion is made about any actual arrest, detention, prosecution or trial.
 - All 40 records remain PARTIAL / HISTORICAL_SOURCE_ONLY. Full Lean build and repository validators are pending; Section 35 is not marked verified until those checks pass.
+
+
+## Section 35 — validator correction and re-run (22 December 2026)
+
+- The first full Lean workflow compiled all 37 Lean build jobs successfully, including `Rights.Detailed`. It then failed in the Chapter 2 audit validator because the newly clause-specific records did not also retain the validator-required explicit section-level provenance phrase. This was an audit metadata contract failure, not a Lean compilation failure.
+- Restored the explicit section-level provenance marker on all 40 Section 35 audit and queue rows while retaining the clause-specific constructor/predicate references and semantic gaps. Updated every gap to disclose that clause-specific semantic questions remain open.
+- Removed an unused theorem hypothesis identified by Lean's linter. The fair-trial count theorem was renamed to match the 17-category inventory.
+- The corrected audit/queue ledgers have exact parity (40/40), and the review-log declarations all resolve to Lean source. A new combined validation run is pending; Section 35 is not yet marked CI-verified.
+
+## Section 36 — limitation-of-rights model and source reconciliation (22 December 2026)
+
+- Reviewed the existing `LimitationAssessment` and `LimitationRule` models before making changes. The model already preserves the law-of-general-application threshold, the open-and-democratic-society and human-dignity/equality/freedom standard, reasonable-and-justifiable assessment, relevance filtering, all five listed factors and the possibility of additional relevant factors.
+- Confirmed that the five listed factors are not five automatic hurdles in every case: only factors found relevant must be considered. The existing negative proof for omission of a relevant factor and witness showing an irrelevant listed factor need not be considered were retained.
+- Added `section36_2_no_limitation_without_authorised_route`, an explicit proof that a law cannot limit a Bill of Rights right where neither a subsection (1) justification nor other constitutional authority is available.
+- Reconciled all seven Section 36 clause records in the audit and remediation queue. Each listed factor has its own model reference and operative assessment; subsection (2) is recorded as a distinct residual prohibition. Audit/queue parity is exact (7/7), and all review-log declaration references resolve to the Lean source.
+- Corrected the erroneous source heading in `en/02.md` from Section 26 to Section 36 and refreshed the pinned blob identifier in `lean/SOURCE_MANIFEST.tsv`; the manifest hash matches the current source blob.
+- The model does not decide the weight of factors, proportionality methodology, evidential burden, right-specific limitation rules, current precedent or factual application. All seven records remain PARTIAL / HISTORICAL_SOURCE_ONLY. Full CI for the combined Section 35–36 state is pending.
