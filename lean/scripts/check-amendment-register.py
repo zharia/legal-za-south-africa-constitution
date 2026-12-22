@@ -446,8 +446,11 @@ def main() -> None:
         "EighteenthAmendmentCommencementEvidence.valid",
         "eighteenth_amendment_commencement_evidence_preserves_date_issue",
     ])
+    with (ROOT / "AMENDMENT_REPLAY.tsv").open(encoding="utf-8", newline="") as stream:
+        amendment_rows = list(csv.DictReader(stream, delimiter="\t"))
+    amendment_by_id = {row["instrument_id"]: row for row in amendment_rows}
     for number in (1, 2):
-        row = by_id[f"A18-{number:02d}"]
+        row = amendment_by_id[f"A18-{number:02d}"]
         if row["gazette_date"] != "2023-07-27" or row["effective_date"] != "2026-06-26":
             raise SystemExit(f"{row['instrument_id']} must record Act Gazette date and conservative Gazette-publication commencement date")
         for source_name in (
