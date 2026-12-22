@@ -60,12 +60,13 @@ def check_chronological_replay_matrix() -> None:
         + [f"A04-{n:02d}" for n in range(1, 3)]
         + [f"A05-{n:02d}" for n in range(1, 3)]
         + [f"A06-{n:02d}" for n in range(1, 21)]
+        + [f"A07-{n:02d}" for n in range(1, 11)]
     )
     actual_ids = [row.get("instrument_id", "") for row in rows]
     if actual_ids != expected_ids:
         raise SystemExit(
-            "AMENDMENT_REPLAY.tsv must contain the ordered 37-effect replay "
-            f"for Amendments 1–6; found {actual_ids}"
+            "AMENDMENT_REPLAY.tsv must contain the ordered 47-effect replay "
+            f"for Amendments 1–7; found {actual_ids}"
         )
     required = (
         "act", "gazette_date", "effective_date", "target", "change_kind",
@@ -86,9 +87,26 @@ def check_chronological_replay_matrix() -> None:
             raise SystemExit(
                 f"AMENDMENT_REPLAY.tsv {row['instrument_id']} has an unqualified model gap"
             )
+
+    # Seventh Amendment commencement is deliberately split: sections 1, 2, 3,
+    # 5, 6, 8, 9 and 10 commenced on 26 April 2002; sections 4 and 7 on
+    # 1 December 2003. The Gazette publication date is not the effective date.
+    by_id = {row["instrument_id"]: row for row in rows}
+    for number in (1, 2, 3, 5, 6, 8, 9, 10):
+        row = by_id[f"A07-{number:02d}"]
+        if row["effective_date"] != "2002-04-26":
+            raise SystemExit(f"{row['instrument_id']} has an incorrect commencement date")
+    for number in (4, 7):
+        row = by_id[f"A07-{number:02d}"]
+        if row["effective_date"] != "2003-12-01":
+            raise SystemExit(f"{row['instrument_id']} must retain the delayed 1 December 2003 commencement")
+    for row in rows:
+        if row["instrument_id"].startswith("A07-") and row["gazette_date"] != "2001-12-14":
+            raise SystemExit(f"{row['instrument_id']} has an incorrect Gazette publication date")
+
     print(
-        "Validated chronological amendment replay for 37 effects across the "
-        "First to Sixth Amendment Acts; later amendments and legal review remain open."
+        "Validated chronological amendment replay for 47 effects across the "
+        "First to Seventh Amendment Acts; later amendments and legal review remain open."
     )
 
 
@@ -179,6 +197,33 @@ def main() -> None:
         "item16_sixth_amendment_judicial_office_transition",
         "schedule2_has_six_numbered_items",
     ])
+
+    require("SouthAfricaConstitution/Parliament.lean", [
+        "section73_assembly_introduction_route",
+        "section73_ncop_introduction_is_restricted",
+        "section77_has_four_classification_subjects",
+        "section77_has_four_permitted_matter_categories",
+        "section77_money_bills_use_section75",
+    ])
+    require("SouthAfricaConstitution/Provinces.lean", [
+        "section120_money_bill_classification_has_four_express_grounds",
+        "section120_ancillary_matter_catalogue_is_closed_and_complete",
+    ])
+    require("SouthAfricaConstitution/LocalGovernment.lean", [
+        "section163_requires_section76_national_legislation",
+        "section163_requires_all_three_participation_procedures",
+    ])
+    require("SouthAfricaConstitution/Finance.lean", [
+        "TreasuryTransferStopProcedure.valid",
+        "ProcurementPreferencePolicy.valid",
+        "FinancialAndFiscalCommissionComposition.valid",
+        "section221_oneA_requires_both_list_compilation_participation_routes",
+        "ProvincialRevenueFundControl.valid",
+        "ProvincialTaxAndSurchargePower.valid",
+        "ProvincialLoanFramework.valid",
+        "MunicipalLoanFramework.valid",
+    ])
+
     matrix = (ROOT / "AMENDMENT_REPLAY.tsv").read_text(encoding="utf-8")
     for gap_id in ("A06-02", "A06-03", "A06-04"):
         if f"{gap_id}\t" not in matrix or "PARTIAL_MODEL_GAP" not in next(
