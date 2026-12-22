@@ -2072,3 +2072,16 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 ## Section 13 review-span correction
 
 - The Lean build completed all 37 targets on the corrected Section 14 model. The next repository guard identified that the consolidated Section 13 review record began at line 53 instead of the section heading at line 51. Corrected the review span to lines 51–53; no model declarations changed.
+
+
+## Section 15 — freedom of conscience, religion, thought, belief and opinion (22 December 2026)
+
+- Inspected the pinned constitutional source at `en/02.md` lines 63–74 and the existing core/detailed declarations, audit rows, queue entries and review log before extending the model. The five freedom categories and conditional observance/recognition structures already existed; this increment refines their universal and clause-specific semantics rather than duplicating the catalogues.
+- Added `Section15UniversalFreedoms (Person)` in `Rights/Detailed.lean`, with five distinct person-indexed predicates and universal guarantees, plus five projection theorems. The model does not collapse conscience, religion, thought, belief and opinion into one undifferentiated entitlement.
+- Retained the section 15(2) distinction between permission to conduct observances at state or state-aided institutions and the three cumulative conditions: appropriate public-authority rules, equitable conduct, and free and voluntary attendance. No duty to conduct observances is inferred.
+- Refined the section 15(3) recognition records to refer to legislation without narrowing the source to national legislation. Marriage recognition now carries the same express consistency qualification as personal/family-law system recognition: consistency with section 15 and the other provisions of the Constitution. The two paragraph (a) subject matters remain distinct.
+- The section 15(3) model preserves the provision's permissive character: it does not compel enactment or make a marriage/system automatically recognised. It records the constitutional boundary on recognition legislation.
+- Updated all ten section 15 Chapter 2 audit rows with clause-specific mappings and distinct operative assessments; synchronised the ten remediation-queue rows; updated the existing section 15 targeted review-log record and the formalisation status. No duplicate review record was added. All ten remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Corrected the separate CI guard defect on Chapter 2 audit line 18 (section 12(1.2)): the clause-specific assessment now also discloses that wider section-level model links remain, as required by the audit validator. The corresponding queue record was synchronised.
+- Remaining work includes doctrinal scope of the five freedoms; institutional equity and voluntariness tests; the legal effects and constitutional validity of specific recognition statutes; conflicts with other rights; section 36; statutory implementation; binding precedent; current-law/amendment concordance and fact-specific application.
+- Validation of the final combined model, audit, queue and documentation commit is pending. No CI success is claimed until all 37 Lean targets and repository guards pass on the final commit.
