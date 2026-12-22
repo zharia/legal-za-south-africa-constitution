@@ -302,8 +302,10 @@ theorem section23_legislative_options_are_two_distinct_powers :
     permissiveRightLegislativePowers.Nodup := by decide
 
 /--
-An evidence-inference record for a right/duty pair. Applicability and the
-evidential premise are explicit inputs, not conclusions of this structure.
+An evidence-inference record for a right/duty pair. Context-specific engagement and
+the evidential premise are explicit inputs, not conclusions of this structure.
+The field records whether this duty is engaged in the assessment context; it
+does not classify the duty as categorically absent from the right.
 The evidence-soundness field states what follows if that premise is accepted;
 it does not establish the truth of the evidence, decide applicability, or
 find that the State has discharged or breached a constitutional duty.
@@ -312,7 +314,7 @@ structure Section7DutyEvidenceAssessment where
   right : Right
   duty : StateDuty
   content : Section7DutyContent
-  dutyApplicable : Prop
+  contextualDutyEngaged : Prop
   evidenceSupportsCriterion : Prop
   evidenceEntailsDutyCriterion :
     evidenceSupportsCriterion → content.dischargeCriterion duty
@@ -321,7 +323,7 @@ structure Section7DutyEvidenceAssessment where
 established, the evidence supports the criterion assigned to that duty. -/
 theorem section7_applicable_duty_evidence_supports_its_own_criterion
     (r : Section7DutyEvidenceAssessment) :
-    r.dutyApplicable →
+    r.contextualDutyEngaged →
       r.evidenceSupportsCriterion →
       r.content.dischargeCriterion r.duty := by
   intro _hApplicable hEvidence
