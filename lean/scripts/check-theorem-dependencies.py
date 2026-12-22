@@ -115,6 +115,7 @@ CHAIN_ANCHORS = {
         "section9_three_state_prohibition_source",
         "section9_four_person_prohibition_source",
         "section9_no_prohibition_without_prohibition_source",
+        "section9_claim_without_actor_route_is_not_prohibited",
         "section9_no_prohibition_without_discrimination",
         "section9_no_prohibition_without_unfairness",
         "section9_five_listed_ground_presumption_flows_into_claim",
