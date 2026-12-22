@@ -1,3 +1,11 @@
+## 22 December 2026 — Section 37 emergency model refinement
+
+- Added `emergencyThreatCategories`, a six-entry catalogue for the statutory qualifying threat categories, with cardinality, duplicate-freedom and completeness proofs.
+- Corrected `ReviewableEmergencyMatter` so section 37(3) covers legislation or any other action consequent on an emergency declaration, not only executive action.
+- Confirmed the extension model carries an underlying declaration and requires its validity before extension. The first/subsequent vote thresholds, public debate and three-calendar-month limit remain distinct conditions.
+- Updated the Chapter 2 clause audit, targeted review log and theorem-dependency guard. This does not determine the factual national-life threshold, necessity, strict necessity, international-law compliance or exact calendar computations.
+- CI is running against the current changes; no deployment is claimed.
+
 ## 22 December 2026 — Sections 13, 15–17 and 19 catalogue proof coverage
 
 - Extended Section 13 and Section 15 beyond duplicate-free lists: each finite catalogue is now proved to include every constructor of its corresponding inductive type.
