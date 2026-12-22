@@ -312,6 +312,9 @@ def check_chronological_replay_matrix() -> None:
         "thirteenth_amendment_reenacts_same_map_allocations",
         "MatatieleBoundaryInvalidityAndReenactment.valid",
         "thirteenth_amendment_reenacts_boundary_determinations_before_suspension_expiry",
+        "ThirteenthAmendmentBillProcessRequirements.valid",
+        "thirteenthAmendmentBillProcessRequirements",
+        "thirteenth_amendment_process_requires_both_provinces_to_facilitate_public_involvement",
     ])
     print(
         "Validated chronological amendment replay for 74 effects across the "
