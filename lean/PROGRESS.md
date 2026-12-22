@@ -2487,3 +2487,17 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Corrected the Section 42(1), (1)(a) and (1)(b) audit mappings to the House type, canonical list and completeness proof. The other Section 42 models already separately capture both-House legislative participation, National Assembly purposes and means, NCOP representation and its non-exhaustive “mainly” qualifier, permissive extraordinary summoning, and the Cape Town seat/default alternative statutory route.
 - Updated the corresponding remediation records. Exact audit/queue parity is verified (8/8), and all Section 42 declaration references resolve to the Parliament module.
 - Section 42 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Detailed House powers, electoral/representation procedures, legislative-process cross-references, statutory seat changes and current-law application remain open. Full CI for the Section 42 change is pending.
+
+
+## Section 42 — successful full verification (22 December 2026)
+
+- Full Lean build and all repository validators passed for the corrected two-House source mapping, House-inventory completeness theorem and reconciled Section 42 audit/queue records on commit `476fb2738d75a86d176dc90c8f052af0c67a0509`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51003930884).
+- Deployment pre-check passed; deployment was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51003932020).
+- Section 42 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+## Section 43 — three-sphere legislative-authority allocation completeness-proved (22 December 2026)
+
+- Reviewed the existing Section 43 allocation model. It already records the national/Parliament, provincial/provincial-legislatures and local/municipal-councils pairs, with separate projection theorems for each vesting statement and its cross-reference.
+- Added two completeness proofs: every legislative sphere has a corresponding institution in the allocation, and every listed legislative institution is assigned to a sphere.
+- Reconciled all four Section 43 audit/remediation records to the parent allocation and the three individual sphere/institution pairs. Exact audit/queue parity is verified (4/4), and all Lean declaration references resolve to the Parliament module.
+- Section 43 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The scope of powers under sections 44, 104 and 156, cross-sphere competence, amendments/current law and factual application remain open. Full CI for the Section 43 changes is pending.
