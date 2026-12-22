@@ -1098,12 +1098,38 @@ def section31Activities : List CommunityCulturalActivity :=
 theorem section31_has_five_distinct_activities :
     section31Activities.length = 5 := by rfl
 
+/-- Section 31(1): a person who belongs to a cultural, religious or
+linguistic community may not be denied the corresponding right with other
+members of that community. Availability with other community members is
+represented separately from the later qualification on exercise. -/
+structure CommunityCulturalEntitlement where
+  activity : CommunityCulturalActivity
+  personBelongsToCommunity : Prop
+  rightNotDenied : Prop
+  rightAvailableWithOtherMembers : Prop
+
+def CommunityCulturalEntitlement.guaranteed
+    (r : CommunityCulturalEntitlement) : Prop :=
+  r.personBelongsToCommunity →
+    r.rightNotDenied ∧ r.rightAvailableWithOtherMembers
+
+theorem section31_community_member_has_non_denial_entitlement
+    (r : CommunityCulturalEntitlement)
+    (hMember : r.personBelongsToCommunity)
+    (hGuarantee : r.guaranteed) :
+    r.rightNotDenied ∧ r.rightAvailableWithOtherMembers :=
+  hGuarantee hMember
+
+/-- Section 31(2): the consistency limitation governs exercise of a
+subsection (1) right, rather than extinguishing the underlying entitlement. -/
 structure CommunityCulturalRight where
   activity : CommunityCulturalActivity
+  exerciseOccurs : Prop
   exerciseConsistentWithBillOfRights : Prop
 
-def CommunityCulturalRight.guaranteed (r : CommunityCulturalRight) : Prop :=
-  r.exerciseConsistentWithBillOfRights
+def CommunityCulturalRight.exercisePermitted
+    (r : CommunityCulturalRight) : Prop :=
+  r.exerciseOccurs → r.exerciseConsistentWithBillOfRights
 
 /-- Section 32 distinguishes information held by the state from information
 held by another person and required to exercise or protect a right. -/
