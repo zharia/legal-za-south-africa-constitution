@@ -1990,14 +1990,14 @@ theorem section35_every_arrest_right_is_classified_as_arrested :
       right.proceduralStage = .arrested := by
   intro right hMember
   have hFilter := List.mem_filter.mp hMember
-  exact hFilter.2
+  exact of_decide_eq_true hFilter.2
 
 theorem section35_every_detention_right_is_classified_as_detained :
     ∀ right ∈ section35DetainedPersonRights,
       right.proceduralStage = .detained := by
   intro right hMember
   have hFilter := List.mem_filter.mp hMember
-  exact hFilter.2
+  exact of_decide_eq_true hFilter.2
 
 /-- Section 35 holder classes are universal but stage-specific: arrested
 persons, all detained persons (including sentenced prisoners), and accused
