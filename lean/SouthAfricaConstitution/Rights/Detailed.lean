@@ -32,6 +32,16 @@ def section12FreedomSecurityProtections : List FreedomSecurityProtection :=
 theorem section12_has_five_freedom_security_protections :
     section12FreedomSecurityProtections.length = 5 := by rfl
 
+theorem section12_freedom_security_catalogue_is_duplicate_free :
+    section12FreedomSecurityProtections.Nodup := by
+  decide
+
+theorem section12_every_freedom_security_constructor_is_listed :
+    ∀ protection : FreedomSecurityProtection,
+      protection ∈ section12FreedomSecurityProtections := by
+  intro protection
+  cases protection <;> simp [section12FreedomSecurityProtections]
+
 /-- Section 12(2): bodily and psychological integrity. -/
 inductive BodilyIntegrityGuarantee where
   | reproductiveDecision
@@ -45,6 +55,16 @@ def section12IntegrityGuarantees : List BodilyIntegrityGuarantee :=
 
 theorem section12_has_three_integrity_guarantees :
     section12IntegrityGuarantees.length = 3 := by rfl
+
+theorem section12_integrity_catalogue_is_duplicate_free :
+    section12IntegrityGuarantees.Nodup := by
+  decide
+
+theorem section12_every_integrity_constructor_is_listed :
+    ∀ guarantee : BodilyIntegrityGuarantee,
+      guarantee ∈ section12IntegrityGuarantees := by
+  intro guarantee
+  cases guarantee <;> simp [section12IntegrityGuarantees]
 
 /-- The two umbrella rights named by section 12(1) and (2). -/
 inductive Section12UmbrellaRight where
