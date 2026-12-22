@@ -80,6 +80,10 @@ def main() -> None:
             fail(f"line {number}: missing section-level review entry")
         declarations = [x.strip() for x in row["lean_declarations"].split(";") if x.strip()]
         expected = [x.strip() for x in section_review["declarations"].split(";") if x.strip()]
+        if len(declarations) != len(set(declarations)):
+            fail(f"line {number}: duplicate Lean declaration anchors")
+        if not set(expected).issubset(set(declarations)):
+            fail(f"line {number}: clause row omits one or more section-level model anchors")
         lean_paths = [
             ROOT / p.strip().removeprefix("lean/")
             for p in section_review["lean_file"].split(";")
