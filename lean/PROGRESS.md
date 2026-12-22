@@ -1,3 +1,10 @@
+## 22 December 2026 — Sections 10 and 11 representation consistency
+
+- Found duplicate compact and universal representations for sections 10 and 11: `DignityGuarantee` / `Section10DignityGuarantee`, and `LifeGuarantee` / `Section11UniversalLifeRight`. The compact records previously had no formal relationship to the universal person-indexed models.
+- Added `Section10DignityGuarantee.atPerson` and `section10_universal_model_instantiates_compact_person_record`; added the corresponding Section 11 per-person projection and theorem. The compact records are now derived views from the universal models.
+- Updated unnumbered source records U004/U005 and the section review log with the new declaration anchors. The records remain bounded textual reconciliations, not claims of doctrinal completeness or current-law certification.
+- CI has caught stale audit wording after the Section 8 extent-indexed refinement; the required section-level mapping and clause-specific gap disclosures have been restored. Verification of the latest commit remains pending.
+
 ## 22 December 2026 — Chapter 2 sections 7–9 refinement
 
 - Section 7: renamed the conditional evidence model to `Section7DutyEvidenceAssessment`; its theorem now explicitly has applicability and evidence as premises. Updated clause and section review anchors, method documentation and ontology MAP-018. All 108 matrix cells remain UNASSESSED.
