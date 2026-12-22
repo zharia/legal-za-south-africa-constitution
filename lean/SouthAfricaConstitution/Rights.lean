@@ -1853,19 +1853,23 @@ def HarksenGroundAssessment.discriminationEstablished
 
 theorem harksen_listed_ground_establishes_discrimination
     (a : HarksenGroundAssessment)
-    (hListed : ∃ ground, a.ground = .listed ground)
+    (ground : EqualityGround)
+    (hListed : a.ground = .listed ground)
     (hDifferent : a.differentiation) :
     a.discriminationEstablished := by
-  rcases hListed with ⟨ground, rfl⟩
+  unfold HarksenGroundAssessment.discriminationEstablished
+  rw [hListed]
   exact ⟨hDifferent, True.intro⟩
 
 theorem harksen_unspecified_ground_requires_dignity_or_comparable_serious_impact
     (a : HarksenGroundAssessment)
-    (hUnspecified : ∃ description, a.ground = .otherGround description)
+    (description : String)
+    (hUnspecified : a.ground = .otherGround description)
     (hDifferent : a.differentiation)
     (hGroundQualifies : a.unspecifiedGroundHasDignityOrComparableSeriousImpact) :
     a.discriminationEstablished := by
-  rcases hUnspecified with ⟨description, rfl⟩
+  unfold HarksenGroundAssessment.discriminationEstablished
+  rw [hUnspecified]
   exact ⟨hDifferent, hGroundQualifies⟩
 
 /-- For an unspecified ground, the claimant must establish unfairness;
