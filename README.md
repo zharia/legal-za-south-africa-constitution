@@ -157,7 +157,7 @@ This is an active research and engineering project, not a claim that the Constit
 The formalisation records currently report:
 
 - **243** section-level coverage records;
-- **1,703** clause/text inventory records, each tied to a source span in the pinned English corpus;
+- **1,700** clause/text inventory records, each tied to a source span in the pinned English corpus;
 - bounded clause audits for Chapters 1–13 and 14: **24** Chapter 1, **239** Chapter 2, **22** Chapter 3, **320** Chapter 4, **97** Chapter 5, **288** Chapter 6, **103** Chapter 7, **124** Chapter 8, **84** Chapter 9, **63** Chapter 10, **72** Chapter 11 and **7** Chapter 12 and **112** Chapter 13 numbered clauses are PARTIAL, **24** Chapter 14 numbered clauses are MODELLED; the **124** unnumbered spans comprise **44 model-scope-reconciled operative spans** (three overlap numbered clause-audit spans), **78** provenance notes, **one** structural caption and **one** superseded placeholder; the **121** standalone unnumbered-text records contribute **40 MODELLED**, **one PARTIAL** and **80 UNASSESSED**;
 - targeted section-level review entries for all Bill of Rights sections 7–39 and Chapter 14 sections 231–243;
 - amendment, source-provenance and interpretation registers;
