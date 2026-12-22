@@ -2094,10 +2094,10 @@ theorem equality_act_section14_assessment_keeps_statutory_factors_distinct
     a.lessRestrictiveMeansConsidered ∧
     a.reasonableAccommodationConsidered := h
 
-/-- *King NO v De Jager* records a caution, not a definitive holding, that
-unfair discrimination expressly prohibited by section 9(4) may not be
-capable of justification under section 36. The proposition remains an
-open interpretive issue; no theorem here treats it as settled law. -/
+/-- Jafta J's majority judgment in *King NO v De Jager* records a
+caution, not a definitive holding, that unfair discrimination expressly
+prohibited by section 9(4) may not be capable of justification under
+section 36. The proposition remains an open interpretive issue. -/
 structure KingSection36Observation where
   limitationMustBeInLawOfGeneralApplication : Prop
   section9FourProhibitionConflictWithSection36Identified : Prop
@@ -2114,6 +2114,54 @@ theorem king_section36_caution_preserves_nonfinal_status
     (h : o.recordsCaution) :
     o.courtExpressedDoubtRatherThanFinalHolding :=
   h.2.2
+
+/-- Jafta J's majority judgment in *King* [2021] ZACC 4, para 41,
+holds that the Equality Act does not codify the common-law public-policy
+standard or the limits of freedom of testation; a common-law route is not
+barred merely because the Act gives effect to section 9. -/
+structure KingJaftaMajorityCommonLawRoute where
+  EqualityActDoesNotCodifyCommonLawPublicPolicy : Prop
+  commonLawPublicPolicyRouteNotBarred : Prop
+  routeConcernsDevelopmentOrApplicationOfCommonLaw : Prop
+
+def KingJaftaMajorityCommonLawRoute.capturesMajorityReasoning
+    (r : KingJaftaMajorityCommonLawRoute) : Prop :=
+  r.EqualityActDoesNotCodifyCommonLawPublicPolicy ∧
+  r.commonLawPublicPolicyRouteNotBarred ∧
+  r.routeConcernsDevelopmentOrApplicationOfCommonLaw
+
+theorem king_jafta_majority_preserves_common_law_public_policy_route
+    (r : KingJaftaMajorityCommonLawRoute)
+    (h : r.capturesMajorityReasoning) :
+    r.commonLawPublicPolicyRouteNotBarred :=
+  h.2.1
+
+/-- Victor AJ's separate concurrence in *King*, paras 191–200, advances
+a distinct subsidiarity analysis: for private equality conduct, the
+Equality Act is the benchmark, and common-law development is available
+only if the legislation does not give effect to the right. This is kept
+separate from Jafta J's majority reasoning. -/
+structure KingVictorConcurrenceSubsidiarityRoute where
+  privateEqualityConduct : Prop
+  EqualityActIsBenchmark : Prop
+  ActNotChallenged : Prop
+  legislationGivesEffectToRight : Prop
+  constitutionalSubsidiarityPrecludesCircumvention : Prop
+
+def KingVictorConcurrenceSubsidiarityRoute.capturesConcurrence
+    (r : KingVictorConcurrenceSubsidiarityRoute) : Prop :=
+  r.privateEqualityConduct ∧
+  r.EqualityActIsBenchmark ∧
+  r.ActNotChallenged ∧
+  r.legislationGivesEffectToRight ∧
+  r.constitutionalSubsidiarityPrecludesCircumvention
+
+theorem king_victor_concurrence_records_equality_act_subsidiarity
+    (r : KingVictorConcurrenceSubsidiarityRoute)
+    (h : r.capturesConcurrence) :
+    r.EqualityActIsBenchmark ∧
+    r.constitutionalSubsidiarityPrecludesCircumvention :=
+  ⟨h.2.1, h.2.2.2.2.2⟩
 
 /-- Actor capacities are independent attributes, not mutually exclusive
 categories. In particular, the model does not decide by fiat whether a
