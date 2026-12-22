@@ -494,9 +494,9 @@ def PreamblePeopleDeclaration.complete (p : PreamblePeopleDeclaration) : Prop :=
   p.believesCountryBelongsToAllWhoLiveInItUnitedInDiversity
 
 theorem preamble_people_declaration_names_its_speaker
-    (p : PreamblePeopleDeclaration) :
-    p.peopleOfSouthAfricaAreSpeaker := by
-  exact p.peopleOfSouthAfricaAreSpeaker
+    (p : PreamblePeopleDeclaration) (h : p.complete) :
+    p.peopleOfSouthAfricaAreSpeaker :=
+  h.1
 
 theorem preamble_declaration_requires_all_four_acknowledgements
     (p : PreamblePeopleDeclaration)
