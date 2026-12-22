@@ -123,6 +123,13 @@ This is limited to the mother-to-child HIV transmission programme in order parag
 - `section28_every_child_holds_each_listed_right`, `section29_everyone_has_basic_and_adult_basic_education_rights`, `section30_universal_model_instantiates_each_activity_right` and `section31_universal_model_instantiates_community_member_record` connect the respective right catalogues to their holder, activity and condition models.
 - These theorems establish the stated model implications only. They do not prove current legal effect, factual compliance, statutory sufficiency or the resolution of open-textured constitutional standards.
 
+### Sections 32–34: access and administrative justice
+
+- `section32_everyone_may_access_state_held_information` and `section32_everyone_may_access_qualifying_third_party_information` preserve the two distinct information-holder limbs and their different thresholds.
+- `section33_universal_model_instantiates_action_record` links a person/action-indexed model to the action-specific lawful, reasonable and procedurally fair guarantees; written reasons are separately triggered by adverse effect on rights.
+- `section34_everyone_has_fair_public_hearing_for_legal_dispute` proves the universal holder/dispute rule for disputes capable of resolution by application of law.
+- These structures do not decide the meaning of information, the substantive administrative-action tests, the appropriateness/independence of a particular tribunal, or case-specific remedies.
+
 ### Section 36: limitation assessment
 
 - section36Factors
