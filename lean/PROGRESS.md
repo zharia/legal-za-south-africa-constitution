@@ -1,3 +1,14 @@
+## 22 December 2026 — Formalisation reconnaissance and first-pass audit
+
+- Began a repository-wide audit from the formalisation foundations rather than adding another constitutional amendment tranche. Added `FORMALISATION_RECON_AUDIT.md` with the audited commit, measured baseline, assurance boundaries, findings and ordered audit method.
+- Inspected the historical source manifest, Preamble audit, all seventeen Lean source files, clause and schedule registers, ontology and mapping register, proof-dependency record, validation scripts and Lean CI workflow.
+- Recorded the current baseline: 1,700 clause/text records (64 MODELLED, 1,556 PARTIAL, 80 UNASSESSED), 243 separately UNASSESSED section-heading records, 1,579 numbered chapter-audit spans, 121 unnumbered spans and a separate 11-record Preamble audit. The English source snapshot is 33 pinned Markdown files at baseline commit `e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49`; it is historical, not a consolidated current-law text.
+- Confirmed that the latest Lean workflow for audited commit `e3961608af0114ce863e04ced78d61a53434ce60` passed (run `51154837157`). This confirms compilation and the configured guards, not semantic or legal completeness.
+- Identified the principal assurance risk: many Lean records carry `Prop`-valued fields and their validity predicates conjoin those fields; a number of theorems project assumptions rather than derive the legal condition from typed inputs. This can be appropriate for evidence and open-textured assessments, but must not be mistaken for a complete encoding of determinate rules.
+- Identified that current validators establish register integrity and source/declaration traceability, not the legal-semantic correctness of each declaration. The clause-path generator also relies on inferred Markdown indentation paths that still require editorial validation. The ontology and theorem-dependency maps are useful but not exhaustive at declaration level.
+- Corrected two documentation defects found during reconnaissance: `BUILD_AND_TRUST.md` now lists the full Lean CI guard sequence, and `AMENDMENT_COMMENCEMENT_AUDIT.md` now includes the Eighteenth Amendment and preserves the disputed 26 March/26 June 2026 commencement evidence.
+- No constitutional rule or model was rewritten during this reconnaissance tranche. The next audit begins with the Preamble and then proceeds through Chapter 1, sections 1–6, checking source text, rule components, Lean representation, proof substance and status promotion clause by clause.
+
 ## Fourteenth Amendment chronological replay — implementation tranche (22 December 2026)
 
 - Added seven ordered effects (A14-01–A14-07) for sections 61, 62, 105 and 106, Schedule 3 Part B items 3–4, and repeal of the national/provincial Schedule 6A. The replay matrix now contains 81 effects across the First to Fourteenth Amendments.
