@@ -1727,11 +1727,6 @@ theorem section11_every_person_has_right_to_life
     (person : Person) : life.rightToLife person :=
   life.everyoneHasRightToLife person
 
-theorem section11_universal_right_is_not_a_survival_outcome_claim
-    {Person : Type} (life : Section11UniversalLifeRight Person)
-    (person : Person) : life.rightToLife person :=
-  life.everyoneHasRightToLife person
-
 /-- Section 14's four express inclusions within the right to privacy. -/
 inductive PrivacyProtection where
   | personOrHomeNotSearched
