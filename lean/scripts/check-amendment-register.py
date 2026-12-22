@@ -67,6 +67,7 @@ def check_chronological_replay_matrix() -> None:
         + [f"A11-{n:02d}" for n in range(1, 5)]
         + [f"A12-{n:02d}" for n in range(1, 6)]
         + [f"A13-{n:02d}" for n in range(1, 3)]
+        + [f"A14-{n:02d}" for n in range(1, 8)]
     )
     actual_ids = [row.get("instrument_id", "") for row in rows]
     if actual_ids != expected_ids:
@@ -316,9 +317,42 @@ def check_chronological_replay_matrix() -> None:
         "thirteenthAmendmentBillProcessRequirements",
         "thirteenth_amendment_process_requires_both_provinces_to_facilitate_public_involvement",
     ])
+    # Fourteenth Amendment: Gazette publication and proclamation commencement
+    # are distinct. Proclamation R21 (GG 32130) fixed 17 April 2009.
+    for number in range(1, 8):
+        row = by_id[f"A14-{number:02d}"]
+        if row["gazette_date"] != "2009-01-09" or row["effective_date"] != "2009-04-17":
+            raise SystemExit(f"{row['instrument_id']} must record Gazette 9 January and commencement 17 April 2009")
+        if "const14th_2008gg.pdf" not in row["primary_source"]:
+            raise SystemExit(f"{row['instrument_id']} must cite the official Fourteenth Amendment Gazette")
+    if "party-composition-change" not in by_id["A14-01"]["operative_effect"] or "30 days" not in by_id["A14-01"]["operative_effect"]:
+        raise SystemExit("A14-01 must preserve the post-election-only 30-day section 61(2) route")
+    if "first sitting" not in by_id["A14-02"]["operative_effect"]:
+        raise SystemExit("A14-02 must preserve the ordinary section 62(3) term endpoint")
+    if "Schedule 6A" not in by_id["A14-03"]["operative_effect"] or "Schedule 6A" not in by_id["A14-04"]["operative_effect"]:
+        raise SystemExit("A14-03/A14-04 must remove the national/provincial Schedule 6A qualifications")
+    if "same number of votes" not in by_id["A14-06"]["operative_effect"] or "democracy" not in by_id["A14-06"]["operative_effect"]:
+        raise SystemExit("A14-06 must preserve the equal-vote democratic tie-break")
+    if "Schedule 6A" not in by_id["A14-07"]["target"] or "Fifteenth Amendment" not in by_id["A14-07"]["subsequent_history"]:
+        raise SystemExit("A14-07 must distinguish national/provincial Schedule 6A from municipal Schedule 6B")
+
+    require("SouthAfricaConstitution/Parliament.lean", [
+        "FourteenthAmendmentNationalProvincialFloorCrossingRepeal.valid",
+        "FourteenthAmendmentNCOPPostElectionRule.valid",
+        "fourteenth_amendment_ncop_allocation_is_post_election_only",
+        "fourteenth_amendment_removes_party_change_reallocation",
+        "fourteenth_amendment_restores_electoral_delegate_term_endpoint",
+        "fourteenth_amendment_repeals_national_provincial_floor_crossing",
+    ])
+    require("SouthAfricaConstitution/Schedules.lean", [
+        "FourteenthAmendmentNCOPResidualDelegateTieBreak.valid",
+        "fourteenth_amendment_schedule3_item3_preserves_new_party_democratic_exception",
+        "fourteenth_amendment_schedule3_item4_equal_vote_tie_requires_democratic_allocation",
+        "fourteenth_amendment_schedule3_item3_uses_descending_votes_outside_exceptions",
+    ])
     print(
-        "Validated chronological amendment replay for 74 effects across the "
-        "First to Thirteenth Amendment Acts; later amendments and legal review remain open."
+        "Validated chronological amendment replay for 81 effects across the "
+        "First to Fourteenth Amendment Acts; later amendments and legal review remain open."
     )
 
 
