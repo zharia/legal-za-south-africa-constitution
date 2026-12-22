@@ -2291,6 +2291,31 @@ def Section14UniversalPrivacyGuarantees.atPerson
     communicationsPrivacyNotInfringed :=
       r.rightToPrivacyOfCommunicationsNotInfringed person }
 
+/-- Resolve each section 14 catalogue constructor to its corresponding
+universal person-level entitlement. -/
+def Section14UniversalPrivacyGuarantees.includedProtection
+    {Person : Type} (r : Section14UniversalPrivacyGuarantees Person) :
+    PrivacyProtection → Person → Prop
+  | .personOrHomeNotSearched => r.rightNotToHavePersonOrHomeSearched
+  | .propertyNotSearched => r.rightNotToHavePropertySearched
+  | .possessionsNotSeized => r.rightNotToHavePossessionsSeized
+  | .communicationsPrivacyNotInfringed =>
+      r.rightToPrivacyOfCommunicationsNotInfringed
+
+theorem section14_every_included_protection_is_universally_held
+    {Person : Type} (r : Section14UniversalPrivacyGuarantees Person) :
+    ∀ protection person, r.includedProtection protection person := by
+  intro protection person
+  cases protection with
+  | personOrHomeNotSearched =>
+      exact r.everyoneHasRightNotToHavePersonOrHomeSearched person
+  | propertyNotSearched =>
+      exact r.everyoneHasRightNotToHavePropertySearched person
+  | possessionsNotSeized =>
+      exact r.everyoneHasRightNotToHavePossessionsSeized person
+  | communicationsPrivacyNotInfringed =>
+      exact r.everyoneHasRightToPrivacyOfCommunicationsNotInfringed person
+
 theorem section14_universal_model_instantiates_compact_privacy_record
     {Person : Type} (r : Section14UniversalPrivacyGuarantees Person)
     (person : Person) :
