@@ -483,6 +483,61 @@ def MunicipalEstablishmentFramework.valid
   f.provincialCapacityDevelopmentPromoted ∧
   f.nationalAndProvincialGovernmentsMayRegulateMunicipalExecutiveAuthority
 
+/-- Historical section 155(6A), deleted by the Twelfth Amendment: an
+interprovincial municipal boundary was permissible only where the section
+155(3)(b) criteria could not otherwise be fulfilled, both provinces
+concurred, and national legislation authorised the provincial executives.
+The former legislation could establish an agreed municipality, regulate
+provincial executive authority, and provide for boundary redetermination if
+a province withdrew support. This is a historical model, not current power. -/
+structure FormerInterprovincialMunicipalAreaFramework where
+  ordinaryMunicipalCriteriaCannotOtherwiseBeFulfilled : Prop
+  provincesConcernedConcur : Prop
+  provincialExecutivesAuthorisedByNationalLegislation : Prop
+  municipalityTypeAgreedBetweenProvinces : Prop
+  nationalLawProvidesForMunicipalityEstablishment : Prop
+  nationalLawFrameworkForProvincialExecutiveAuthority : Prop
+  nationalLawAllowsBoundaryRedeterminationOnWithdrawalOfSupport : Prop
+
+def FormerInterprovincialMunicipalAreaFramework.valid
+    (f : FormerInterprovincialMunicipalAreaFramework) : Prop :=
+  f.ordinaryMunicipalCriteriaCannotOtherwiseBeFulfilled ∧
+  f.provincesConcernedConcur ∧
+  f.provincialExecutivesAuthorisedByNationalLegislation ∧
+  (f.nationalLawProvidesForMunicipalityEstablishment →
+    f.municipalityTypeAgreedBetweenProvinces) ∧
+  f.nationalLawFrameworkForProvincialExecutiveAuthority ∧
+  f.nationalLawAllowsBoundaryRedeterminationOnWithdrawalOfSupport
+
+/-- Historical section 157(4)(b), deleted by the Twelfth Amendment: where
+the former section 155(6A) route was used, a ward within that municipal
+boundary could not extend across the provincial boundary concerned. -/
+structure FormerInterprovincialWardBoundaryRule where
+  municipalBoundaryDeterminedUnderFormerSection155_6A : Prop
+  wardDelimitedWithinThatMunicipalBoundary : Prop
+  wardDoesNotExtendAcrossProvincialBoundary : Prop
+
+def FormerInterprovincialWardBoundaryRule.valid
+    (r : FormerInterprovincialWardBoundaryRule) : Prop :=
+  (r.municipalBoundaryDeterminedUnderFormerSection155_6A ∧
+    r.wardDelimitedWithinThatMunicipalBoundary) →
+    r.wardDoesNotExtendAcrossProvincialBoundary
+
+theorem twelfth_amendment_replay_preserves_former_section155_6a_conditions
+    (f : FormerInterprovincialMunicipalAreaFramework)
+    (h : f.valid) :
+    f.ordinaryMunicipalCriteriaCannotOtherwiseBeFulfilled ∧
+    f.provincesConcernedConcur ∧
+    f.provincialExecutivesAuthorisedByNationalLegislation :=
+  ⟨h.1, h.2.1, h.2.2.1⟩
+
+theorem twelfth_amendment_replay_preserves_former_section157_4b_ward_limit
+    (r : FormerInterprovincialWardBoundaryRule) (h : r.valid)
+    (hFormerBoundary :
+      r.municipalBoundaryDeterminedUnderFormerSection155_6A ∧
+      r.wardDelimitedWithinThatMunicipalBoundary) :
+    r.wardDoesNotExtendAcrossProvincialBoundary := h hFormerBoundary
+
 /-- Section 156: municipal competence includes Part B Schedule 4/5 matters,
 legislative assignments and incidental powers. -/
 structure MunicipalCompetence where
