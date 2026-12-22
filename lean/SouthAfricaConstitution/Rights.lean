@@ -2288,8 +2288,8 @@ def CommonLawRightsDevelopment.discharge
     d.legislationGivesEffectToRight extent ∨
     (¬ d.legislationGivesEffectToRight extent ∧
       d.commonLawRuleGivesEffectToRight extent ∧
-      (d.courtAppliesCommonLaw extent ∨
-        (d.developmentNecessary extent ∧ d.courtDevelopsCommonLaw extent)))
+      ((d.developmentNecessary extent ∧ d.courtDevelopsCommonLaw extent) ∨
+        (¬ d.developmentNecessary extent ∧ d.courtAppliesCommonLaw extent)))
 
 theorem common_law_development_cannot_replace_effective_legislation
     {Extent : Type} (d : CommonLawRightsDevelopment Extent)
@@ -2297,11 +2297,42 @@ theorem common_law_development_cannot_replace_effective_legislation
     (h : d.discharge)
     (hNoLegislation : ¬ d.legislationGivesEffectToRight extent) :
     d.commonLawRuleGivesEffectToRight extent ∧
-      (d.courtAppliesCommonLaw extent ∨
-        (d.developmentNecessary extent ∧ d.courtDevelopsCommonLaw extent)) := by
+      ((d.developmentNecessary extent ∧ d.courtDevelopsCommonLaw extent) ∨
+        (¬ d.developmentNecessary extent ∧ d.courtAppliesCommonLaw extent)) := by
   rcases h extent with hLegislation | hCommonLaw
   · exact False.elim (hNoLegislation hLegislation)
   · exact ⟨hCommonLaw.2.1, hCommonLaw.2.2⟩
+
+/-- Where legislation does not give effect and common-law development is
+necessary, section 8(3)(a)'s conditional route requires development rather
+than mere application of an inadequate existing rule. -/
+theorem section8_three_a_development_required_when_necessary
+    {Extent : Type} (d : CommonLawRightsDevelopment Extent)
+    (extent : Extent)
+    (h : d.discharge)
+    (hNoLegislation : ¬ d.legislationGivesEffectToRight extent)
+    (hNecessary : d.developmentNecessary extent) :
+    d.courtDevelopsCommonLaw extent := by
+  rcases h extent with hLegislation | hCommonLaw
+  · exact False.elim (hNoLegislation hLegislation)
+  · exact hCommonLaw.2.2.elim
+      (fun hDevelop => hDevelop.2)
+      (fun hApply => False.elim (hNecessary hApply.1))
+
+/-- Where legislation does not give effect but development is not necessary,
+the section 8(3)(a) route is application of the existing common law. -/
+theorem section8_three_a_existing_common_law_applied_when_sufficient
+    {Extent : Type} (d : CommonLawRightsDevelopment Extent)
+    (extent : Extent)
+    (h : d.discharge)
+    (hNoLegislation : ¬ d.legislationGivesEffectToRight extent)
+    (hNotNecessary : ¬ d.developmentNecessary extent) :
+    d.courtAppliesCommonLaw extent := by
+  rcases h extent with hLegislation | hCommonLaw
+  · exact False.elim (hNoLegislation hLegislation)
+  · exact hCommonLaw.2.2.elim
+      (fun hDevelop => False.elim (hNotNecessary hDevelop.1))
+      (fun hApply => hApply.2)
 
 /-- Section 8(3)(b): common-law development that limits a right is
 permissible only where the limitation complies with section 36(1). -/
