@@ -1061,25 +1061,32 @@ inductive Schedule1AProvince where
 
 structure ProvinceBoundaryMapSet where
   province : Schedule1AProvince
-  notice1998Schedule1Map3Referenced : Prop
+  notice1998Schedule1MapNumber : Option Nat
   notice1998Schedule2MapNumbers : List Nat
   notice1490Of2008SpecialMap : Option Nat
   amendedByThirteenthOrSixteenthAmendment : Prop
 
 def schedule1ABoundaryMapSets : List ProvinceBoundaryMapSet :=
-  [ ⟨.easternCape, True, [6, 7, 8, 9, 10, 11], none, True⟩
-  , ⟨.freeState, False, [12, 13, 14, 15, 16], none, False⟩
-  , ⟨.gauteng, False, [17, 18, 19, 20, 21], some 4, True⟩
-  , ⟨.kwaZuluNatal, False, [22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32], none, True⟩
-  , ⟨.limpopo, False, [33, 34, 35, 36, 37], none, False⟩
-  , ⟨.mpumalanga, False, [38, 39, 40], none, False⟩
-  , ⟨.northernCape, False, [41, 42, 43, 44, 45], none, False⟩
-  , ⟨.northWest, False, [46, 47, 48], some 5, True⟩
-  , ⟨.westernCape, False, [49, 50, 51, 52, 53, 54], none, False⟩
+  [ ⟨.easternCape, some 3, [6, 7, 8, 9, 10, 11], none, True⟩
+  , ⟨.freeState, none, [12, 13, 14, 15, 16], none, False⟩
+  , ⟨.gauteng, some 4, [17, 18, 19, 20, 21], some 4, True⟩
+  , ⟨.kwaZuluNatal, none, [22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32], none, True⟩
+  , ⟨.limpopo, none, [33, 34, 35, 36, 37], none, False⟩
+  , ⟨.mpumalanga, none, [38, 39, 40], none, False⟩
+  , ⟨.northernCape, none, [41, 42, 43, 44, 45], none, False⟩
+  , ⟨.northWest, some 5, [46, 47, 48], some 5, True⟩
+  , ⟨.westernCape, none, [49, 50, 51, 52, 53, 54], none, False⟩
   ]
 
 theorem schedule1A_has_nine_provincial_boundary_entries :
     schedule1ABoundaryMapSets.length = 9 := by rfl
+
+/-- Schedule 1A's original Notice 1998 of 2005 references include all
+three Schedule 1 map sheets: Map 3 for the Eastern Cape, Map 4 for Gauteng,
+and Map 5 for North West. -/
+theorem schedule1A_records_all_three_schedule1_map_references :
+    (schedule1ABoundaryMapSets.filter
+      (fun entry => entry.notice1998Schedule1MapNumber.isSome)).length = 3 := by rfl
 
 
 /-! ## Schedule 6: transitional arrangements -/
