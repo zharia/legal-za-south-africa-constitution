@@ -752,7 +752,7 @@ def TenthAmendmentPartyChangeRetention.valid
 threshold against the seats held by the nominating party in that legislature. -/
 theorem tenth_amendment_party_change_requires_ten_percent
     (p : TenthAmendmentPartyChangeRetention) (h : p.valid) :
-    p.thresholdSatisfied := h.2.2.2.2.2.1
+    p.thresholdSatisfied := h.2.2.2.2.2.2.1
 
 inductive TenthAmendmentPartyReorganisationKind where
   | merger
