@@ -1,0 +1,116 @@
+# Formalisation reconnaissance and first-pass audit
+
+**Audit date:** 22 December 2026  
+**Audited branch:** `master`  
+**Audited commit:** `e3961608af0114ce863e04ced78d61a53434ce60`  
+**Scope:** repository architecture, source provenance, formal model shape, clause and schedule coverage, ontology mappings, validators, proof trust and CI. This is a reconnaissance report, not yet a clause-by-clause legal correctness audit.
+
+## Executive assessment
+
+The repository has a disciplined audit vocabulary and unusually explicit limitations. Its source inventory, amendment replay, Lean build, and machine-readable ledgers are substantial. The principal risk is not compilation failure. It is the gap between **a declaration being present and verified**, and **the declaration faithfully encoding the complete constitutional rule**.
+
+The current system is best described as a source-traceable, partially formalised constitutional model with selected machine-checked deductions. It is not yet a complete formal semantics of the Constitution, nor a fully reconciled current-law model. The project documentation generally says this correctly; this audit tests whether the controls enforce the same distinction.
+
+## Verified baseline
+
+- The formalisation comprises 17 Lean source files. A static inventory of the current tree found 668 structures, 163 inductive declarations, 830 definitions and 1,191 theorem declarations. These are source counts, not measures of legal coverage or proof depth.
+- The clause register contains 1,700 clause/text records: 64 `MODELLED`, 1,556 `PARTIAL` and 80 `UNASSESSED`. The 243 section-heading records are separately `UNASSESSED`.
+- The fourteen chapter audits cover 1,579 numbered source spans: 24 `MODELLED` and 1,555 `PARTIAL`. The 121 unnumbered source spans are separately classified. The Preamble has a distinct 11-record audit and is not included in the 1,700 clause/text total.
+- The English source baseline consists of 33 pinned Markdown files at baseline commit `e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49`. It is a historical edition, not a current consolidated text. The edition's own note lists amendments only through the Seventeenth Amendment.
+- The amendment replay contains 101 effects across eighteen enacted amendment Acts. The Eighteenth Amendment commencement question remains expressly disputed; the replay provisionally uses 26 June 2026 while preserving the 26 March 2026 signature/Justice-index discrepancy.
+- The ontology contains 30 entity concepts and 22 relationships. Its mapping register has 68 artifact mappings, including 18 declaration-linked mappings.
+- The latest Lean workflow for this audited commit, run **51154837157**, completed successfully. The build and configured repository guards passed. The paired deployment workflow's pre-check passed, but the actual deployment job was skipped.
+
+## Findings
+
+### F-01 — Source corpus and legal authority are distinct layers
+
+**Severity: High — provenance and temporal correctness**
+
+The source manifest pins the historical English Markdown corpus, not the signed constitutional instrument, all eighteen Amendment Acts, commencement proclamations, errata, or judgments. Those primary materials are cited in separate registers, but the manifest does not yet provide a cryptographic provenance record for the full legal source chain.
+
+The corpus itself contains known numbering/heading defects and missing material (including the recorded section 95, 146 and 226 source defects). It also predates the Eighteenth Amendment. These are not reasons to discard the corpus; they are reasons to keep its historical identity explicit and ensure that every current-law proposition is reconstructed from the relevant primary instruments.
+
+**Required treatment:** maintain the historical corpus unchanged; add a separate source-artifact manifest for amendment Acts, proclamations, errata and relied-upon judgments, with issuer, instrument/citation, date, official URL, retrieval metadata and content hash. Do not describe the historical English snapshot as the current Constitution.
+
+### F-02 — The Lean model mixes normative rules with proposition-bearing records
+
+**Severity: High — semantic fidelity**
+
+Many structures use `Prop`-valued fields and define a `.valid` or `.compliant` predicate as a conjunction of those fields. Theorems then project one or more fields from that conjunction. Examples include `NationalAssemblyMandate` in `Parliament.lean` and `Section12UniversalGuarantees` in `Rights/Detailed.lean`.
+
+This is a legitimate representation for assumptions, evidence, open-textured assessments and externally established facts. It is not sufficient on its own for determinate constitutional rules. A theorem that extracts `representsPeople` from a record's `valid` field proves the record's internal conjunction; it does not independently derive that proposition from constitutional conditions.
+
+**Required treatment:** classify each model field as one of (a) source-text data, (b) legal rule/constraint, (c) interpretive premise, (d) factual/evidential input, or (e) assessment outcome. For determinate rules, encode the constraint as a function/predicate over typed inputs rather than merely storing the desired conclusion as an unconstrained `Prop` field. Retain `Prop` inputs where the legal question is genuinely external or evaluative. Do not perform a blanket rewrite.
+
+### F-03 — Coverage validators establish register integrity, not legal-semantic correctness
+
+**Severity: High — assurance boundary**
+
+The clause pipeline provides valuable controls: source line bounds, uniqueness of source spans, correspondence between the generated register and chapter audits, declaration-name presence, and explicit status totals. The chapter audit prose also records unresolved gaps.
+
+However, a validator can confirm that a named Lean declaration exists without establishing that its type captures every actor, modality, trigger, qualification, exception, consequence and cross-reference in the source clause. The ontology validator similarly checks identifier parity, paths and the presence of ontology identifiers in mapped source files; it does not prove semantic implementation of those concepts.
+
+The exact expected counts (including 1,579 numbered audit rows, 121 unnumbered spans and the 64/1,556/80 semantic totals) are hard-coded. This is a useful regression lock for the present baseline, but it makes register evolution depend on coordinated validator edits and is not a substitute for source-derived completeness.
+
+**Required treatment:** preserve the integrity checks, but add a semantic audit schema that records the source-derived rule components and maps each component to a specific declaration or explicit external input. Add negative tests for omitted conditions and deliberately weakened predicates. A declaration-name match must never automatically promote a clause.
+
+### F-04 — Clause-path inference remains an editorial dependency
+
+**Severity: Medium — source indexing**
+
+The clause generator infers clause paths from Markdown list indentation. Its own comments say those paths require editorial validation. The validators establish source-span bounds and register correspondence, but a line-range match does not itself prove that a nested paragraph or subparagraph has been assigned the correct legal parent.
+
+**Required treatment:** use the constitutional provision identity as the canonical legal key; retain inferred clause paths as navigation metadata until editorially checked. Add explicit boundary review for nested lists, tables, unnumbered operative text and numbering restarts.
+
+### F-05 — Temporal state is recorded, but not yet a general date-indexed semantics
+
+**Severity: High — historical/current-law separation**
+
+The amendment replay is a major improvement and preserves instrument-level effects. However, the replay is primarily a register of textual effects with date strings and instrument-specific Lean structures. It is not yet a general model that answers, for an arbitrary provision and date, which wording and legal effect applies after insertion, substitution, repeal, delayed commencement and savings.
+
+The Eighteenth Amendment demonstrates why this matters: the amended twelve-language list is represented in the main Lean model, while the historical corpus contains eleven languages and the commencement date remains disputed. That is appropriate for a current baseline only if time-sensitive queries cannot silently treat the amended wording as operative before its commencement.
+
+**Required treatment:** introduce a provision-version/temporal-state layer after the source and semantic audits establish stable provision identities. Keep commencement disputes as explicit alternative or unresolved states; do not collapse them into a single unqualified date.
+
+### F-06 — Ontology mapping is a useful index, not yet a declaration-level semantic map
+
+**Severity: Medium — conceptual consistency**
+
+The ontology establishes a coherent vocabulary and useful distinctions between source, law, interpretation, evidence, model and proof. Its validator checks term/relationship parity and ensures required artifacts are mapped. For `DECLARATION_LINKED` rows, it checks that ontology identifiers occur in the source file. That is a lightweight textual anchor, not a declaration-level mapping or a check that the declaration implements the concept's definition and relationships.
+
+**Required treatment:** progressively map individual declarations and their roles, rather than treating a whole module's occurrence of an ontology ID as implementation evidence. Keep mapping status explicitly partial until the declaration and its source scope are reviewed.
+
+### F-07 — Proof trust is soundly bounded, but proof-dependency analysis is incomplete
+
+**Severity: Medium — proof assurance**
+
+The current CI rejects explicit `axiom`, `unsafe`, `sorry` and `admit` declarations. The project has no third-party Lake dependencies and pins Lean 4.37.1. The trust documentation correctly includes the kernel/toolchain, environment, source premises and authors' formalisation choices.
+
+The dependency document explicitly describes selected proof chains rather than an exhaustive declaration-level dependency DAG. The present theorem count must therefore not be used as a proxy for independent substantive derivations.
+
+**Required treatment:** generate a declaration-level dependency graph and classify proofs as catalogue/integrity checks, assumption projections, definitional consequences, substantive derivations or negative/boundary tests. Prioritise proof quality and premise scrutiny over theorem volume.
+
+### F-08 — Two audit documents had fallen behind the current execution state
+
+**Severity: Medium — documentary consistency**
+
+At the audited commit, `BUILD_AND_TRUST.md` said its manual reproduction commands were the same as CI, but its command list omitted several guards that the workflow actually runs. `AMENDMENT_COMMENCEMENT_AUDIT.md` still described its scope as First to Seventeenth Amendments and omitted the Eighteenth Amendment chronology.
+
+**Correction:** update both documents in this tranche. The Eighteenth Amendment commencement qualification must remain explicit.
+
+## Ordered audit execution
+
+The audit will proceed in constitutional order, not by whichever module has the largest theorem count:
+
+1. **Preamble:** verify every source span, textual classification, model declaration and the limits of each `MODELLED` status.
+2. **Chapter 1, sections 1–6:** audit every clause against its historical source and the relevant amendment instruments; distinguish exact enumeration from substantive legal semantics.
+3. **Chapters 2–14:** repeat the same source-to-rule-to-declaration review, preserving open-textured standards and external facts as explicit inputs.
+4. **Schedules and annexures:** audit every item, table, formula, map reference, repeal and transitional effect.
+5. **Cross-cutting layers:** reconcile amendment chronology, current-law state, case-law propositions, ontology mappings and theorem dependencies against the clause findings.
+
+For each clause, the audit will ask: what exactly is the source text; what is its legal form; who is the actor/right-holder/duty-bearer; what is the modality; what triggers it; what conditions, qualifications and exceptions apply; what temporal rule applies; what external law or evidence is needed; which Lean declaration represents each part; and what non-trivial consequences are actually proved?
+
+## Immediate next work
+
+The next substantive tranche is the Preamble followed by sections 1–6. No clause will be promoted merely because it has a declaration or a compiling theorem. Any defect will be recorded with its source span, affected declaration, consequence, proposed correction and verification result.
