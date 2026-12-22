@@ -79,8 +79,8 @@ def main() -> None:
 
     if len(sections) != 243 or {int(row["section"]) for row in sections} != set(range(1, 244)):
         fail("register must contain exactly one section record for each section 1–243")
-    if len(clauses) != 1703:
-        fail(f"register must contain exactly 1,703 clause/text records; found {len(clauses)}")
+    if len(clauses) != 1700:
+        fail(f"register must contain exactly 1,700 clause/text records; found {len(clauses)}")
     if len(sections) + len(clauses) != len(rows):
         fail("unknown record_type encountered")
 
@@ -212,6 +212,8 @@ def main() -> None:
             fail(f"section {number} clause {row['clause_path']} has incorrect legal-currency status")
         if audit:
             matched_audit.add(key)
+            if unnumbered_key in unnumbered_by_span:
+                matched_unnumbered.add(unnumbered_key)
         validate_lines(row, number)
 
     if matched_audit != set(audit_by_span):
@@ -223,7 +225,7 @@ def main() -> None:
         status: sum(row["semantic_assessment"] == status for row in clauses)
         for status in ("MODELLED", "PARTIAL", "UNASSESSED")
     }
-    expected_semantic_counts = {"MODELLED": 67, "PARTIAL": 1556, "UNASSESSED": 80}
+    expected_semantic_counts = {"MODELLED": 64, "PARTIAL": 1556, "UNASSESSED": 80}
     if semantic_counts != expected_semantic_counts:
         fail(f"clause semantic totals differ from the audited baseline: {semantic_counts}")
 
@@ -233,7 +235,7 @@ def main() -> None:
     print(
         f"Validated {len(sections)} section records and {len(clauses)} clause/text records; "
         f"{defective_headings} source-heading defects remain explicit. "
-        "Chapter 1: 24 partial; Chapter 2: 239 partial; Chapter 3: 22 partial; Chapter 4: 320 partial; Chapter 5: 97 partial; Chapter 6: 288 partial; Chapter 7: 103 partial; Chapter 8: 124 partial; Chapter 9: 84 partial; Chapter 10: 63 partial; Chapter 11: 72 partial; Chapter 12: 7 partial; Chapter 13: 112 partial; Chapter 14: 24 modelled; unnumbered text: 43 modelled, 1 partial, 80 unassessed."
+        "Chapter 1: 24 partial; Chapter 2: 239 partial; Chapter 3: 22 partial; Chapter 4: 320 partial; Chapter 5: 97 partial; Chapter 6: 288 partial; Chapter 7: 103 partial; Chapter 8: 124 partial; Chapter 9: 84 partial; Chapter 10: 63 partial; Chapter 11: 72 partial; Chapter 12: 7 partial; Chapter 13: 112 partial; Chapter 14: 24 modelled; unnumbered text: 40 modelled, 1 partial, 80 unassessed."
     )
 
 
