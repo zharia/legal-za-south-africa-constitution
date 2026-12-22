@@ -1088,6 +1088,73 @@ theorem schedule1A_records_all_three_schedule1_map_references :
     (schedule1ABoundaryMapSets.filter
       (fun entry => entry.notice1998Schedule1MapNumber.isSome)).length = 3 := by rfl
 
+/-- The Thirteenth Amendment formally substituted the Eastern Cape and
+KwaZulu-Natal Schedule 1A determinations after the Matatiele judgment.
+The map allocations themselves are textually identical to the Twelfth
+Amendment's original entries: the legal operation is fresh substitution
+and re-enactment, not a new cartographic allocation. -/
+structure ThirteenthAmendmentSchedule1ASubstitution where
+  province : Schedule1AProvince
+  originalSchedule1MapNumber : Option Nat
+  substitutedSchedule1MapNumber : Option Nat
+  originalSchedule2MapNumbers : List Nat
+  substitutedSchedule2MapNumbers : List Nat
+  formallySubstitutesExistingDetermination : Prop
+
+def ThirteenthAmendmentSchedule1ASubstitution.valid
+    (s : ThirteenthAmendmentSchedule1ASubstitution) : Prop :=
+  s.formallySubstitutesExistingDetermination ∧
+  s.originalSchedule1MapNumber = s.substitutedSchedule1MapNumber ∧
+  s.originalSchedule2MapNumbers = s.substitutedSchedule2MapNumbers
+
+def thirteenthAmendmentSchedule1ASubstitutions :
+    List ThirteenthAmendmentSchedule1ASubstitution :=
+  [ ⟨.easternCape, some 3, some 3, [6, 7, 8, 9, 10, 11],
+      [6, 7, 8, 9, 10, 11], True⟩
+  , ⟨.kwaZuluNatal, none, none, [22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32],
+      [22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32], True⟩
+  ]
+
+theorem thirteenth_amendment_substitutes_two_schedule1a_determinations :
+    thirteenthAmendmentSchedule1ASubstitutions.length = 2 := by rfl
+
+theorem thirteenth_amendment_reenacts_same_map_allocations :
+    thirteenthAmendmentSchedule1ASubstitutions.all
+      ThirteenthAmendmentSchedule1ASubstitution.valid = true := by decide
+
+/-- The Constitutional Court's Matatiele II order was narrow: it invalidated
+the transfer of the former Matatiele Local Municipality (KZ5a3), not the
+whole Twelfth Amendment. The invalidity order was suspended for 18 months.
+The Thirteenth Amendment was published and commenced before the suspension
+period expired. Dates use YYYYMMDD. -/
+structure MatatieleBoundaryInvalidityAndReenactment where
+  judgmentDate : Nat
+  invalidatedTransferWasKZ5a3 : Prop
+  KwaZuluNatalFailedPublicInvolvement : Prop
+  section118_1_aAnd74_8Violated : Prop
+  invalidityOrderSuspensionMonths : Nat
+  suspensionExpiryDate : Nat
+  thirteenthAmendmentPublicationAndCommencementDate : Nat
+  wholeTwelfthAmendmentInvalidated : Prop
+
+def MatatieleBoundaryInvalidityAndReenactment.valid
+    (m : MatatieleBoundaryInvalidityAndReenactment) : Prop :=
+  m.judgmentDate = 20060818 ∧
+  m.invalidatedTransferWasKZ5a3 ∧
+  m.KwaZuluNatalFailedPublicInvolvement ∧
+  m.section118_1_aAnd74_8Violated ∧
+  m.invalidityOrderSuspensionMonths = 18 ∧
+  m.suspensionExpiryDate = 20080218 ∧
+  m.thirteenthAmendmentPublicationAndCommencementDate = 20071214 ∧
+  m.thirteenthAmendmentPublicationAndCommencementDate < m.suspensionExpiryDate ∧
+  ¬ m.wholeTwelfthAmendmentInvalidated
+
+theorem thirteenth_amendment_reenacts_boundary_determinations_before_suspension_expiry
+    (m : MatatieleBoundaryInvalidityAndReenactment) (h : m.valid) :
+    m.thirteenthAmendmentPublicationAndCommencementDate < m.suspensionExpiryDate ∧
+    ¬ m.wholeTwelfthAmendmentInvalidated :=
+  ⟨h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2⟩
+
 
 /-! ## Schedule 6: transitional arrangements -/
 
