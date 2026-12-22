@@ -1,3 +1,13 @@
+## 22 December 2026 — Sections 23, 25, 28 and 35 catalogue completeness
+
+- Section 23: added duplicate-free and constructor-exhaustive proofs for all ten LabourRight categories.
+- Section 25(3): added duplicate-free and constructor-exhaustive proofs for all five compensation circumstances. Case-specific relevance remains independently modelled; no rule that every factor applies in every case has been introduced.
+- Section 28: added an exhaustive-constructor proof for all thirteen child-right categories; the existing length and duplicate-free proof remains.
+- Section 35: added duplicate-free and exhaustive-constructor proofs for the twelve arrested/detained categories and seventeen fair-trial categories. The arrest/detention stage partition and separate arrested, detained and accused holder triggers remain unchanged.
+- Updated Chapter 2 audit rows, review log and theorem-dependency guard. Reconciled 88 affected remediation-queue rows; a fresh comparison against all thirteen chapter audits again shows 1,555 expected/actual PARTIAL rows and zero missing, extra or trace drift.
+- Full Lean CI passed on commit `5ec9dcc` (run 51173522410). The paired deployment pre-check passed (run 51173524223); actual deployment was skipped.
+- Next: continue clause-level semantic review beyond finite catalogue integrity, then complete current-law temporal and primary-source provenance work.
+
 ## 22 December 2026 — Section 23 collective-bargaining proof guard
 
 - Confirmed that the formal model already separates the three section 23(5) holder classes: trade unions, employers' organisations and employers.
