@@ -789,8 +789,9 @@ theorem section100_intervention_continuing_after_180_days_requires_ncop_approval
     (h180DaysElapsed : i.daysSinceInterventionStarted ≥ 180) :
     i.councilApprovedWithin180Days := by
   have hNoNonapproval := (h.2.2.2.2 hContinues).2.1
-  by_contra hNotApproved
-  exact hNoNonapproval ⟨h180DaysElapsed, hNotApproved⟩
+  by_cases hApproved : i.councilApprovedWithin180Days
+  · exact hApproved
+  · exact False.elim (hNoNonapproval ⟨h180DaysElapsed, hApproved⟩)
 
 /-! ## Direct proof anchors: presidential decisions and no-confidence motions (Sections 101–102) -/
 
