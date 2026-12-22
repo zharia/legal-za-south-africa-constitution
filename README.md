@@ -38,6 +38,8 @@ This is an instrument-level replay milestone, not a claim that every amendment h
 
 The formalisation remains partial: the historical English corpus has 1,700 clause/text records (64 MODELLED, 1,556 PARTIAL and 80 UNASSESSED), in addition to 243 section-heading records. The latest master commit's Lean workflow is still running at the time of this update; earlier CI success must not be represented as verification of this documentation commit. No deployment is claimed.
 
+The current Chapter 2 refinement has reached sections 38–39: standing categories are now grounded in actor-specific capacities, and interpretation duties are tied to the decision-maker and statutory trigger. This is a continuing semantic audit, not closure of Chapter 2; all 239 numbered Chapter 2 records remain partial and historical-source-only.
+
 ## Primary work target — outstanding formalisation audit
 
 The chronological amendment replay is an important prerequisite, not the completion criterion. The **primary work target is now the outstanding formalisation audit backlog** in the canonical [milestone plan](MILESTONES.md#primary-outstanding-work-target--formalisation-audit-backlog). It governs the next work in constitutional order and records the unresolved requirements for:
