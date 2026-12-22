@@ -1,3 +1,10 @@
+## 22 December 2026 — Section 8(3)(a) apply/develop branch correction
+
+- Tightened `CommonLawRightsDevelopment.discharge`: where legislation does not give effect to a right, the model now requires common-law development if development is necessary; otherwise it requires application of existing common law.
+- The earlier disjunction allowed a court to satisfy the model by applying existing common law even when the model's own `developmentNecessary` input was true. That logical branch was too permissive and has been removed.
+- Added separate Lean theorems for the necessary-development and existing-law-application branches. The necessity determination remains an external legal input; the model does not decide it.
+- Updated the Section 8(3)(a) clause audit, review log and remediation queue. Section 8 remains PARTIAL / HISTORICAL_SOURCE_ONLY pending authority, extent and case-specific analysis.
+
 ## 22 December 2026 — Section 8(2) catalogue proof precision
 
 - Refined the private duty-bearer proof names so the two-entry length/duplicate theorem does not overclaim completeness by itself.
