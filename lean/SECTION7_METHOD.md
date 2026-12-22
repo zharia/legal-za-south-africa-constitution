@@ -23,6 +23,18 @@ duty is categorically absent from a right. The matrix now records that bounded
 context separately from evidence and reasoning. Absence of an assessment is
 never a finding of inapplicability.
 
+## Section 8(2): private duty-bearer domain
+
+The Lean type `Section8PrivateDutyBearer` is deliberately distinct from the
+broader `DutyBearer` ontology. It contains only natural persons and juristic
+persons, the two classes named in section 8(2). State institutions remain
+within section 8(1)'s public binding route and cannot be supplied as a private
+duty-bearer in a section 8(2) assessment. The type restriction does not mean
+that every natural or juristic person is bound in every matter: applicability
+and extent still depend on the nature of the right and the nature of the duty,
+as the subsection expressly provides. This is a category constraint, not a
+finding about any particular actor or dispute.
+
 ## Section 7(3): limitation-source routes
 
 Section 7(3) recognises limitations contained in or referred to in section 36, as well as limitations contained elsewhere in the Bill of Rights. `Section7LimitationRoute` keeps these routes distinct; an `elsewhereInBillOfRights` reference is restricted to another Chapter 2 provision (sections 7–39 other than section 36). `BillOfRightsLimitationReference` records the right and source route without presuming that a limitation applies, is justified under section 36, or is factually engaged. The source-route model is not an exhaustive inventory of every right-specific limitation.
