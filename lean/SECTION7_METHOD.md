@@ -286,6 +286,18 @@ This is an initial doctrinal index, not an exhaustive case-law corpus or a
 substitute for reading the full judgments and later treatment. Each
 right-specific assessment still needs its own verified pinpoint authorities.
 
+## Formal evidence model: what it does and does not establish
+
+The Lean structure `Section7DutyEvidenceAssessment` is deliberately an evidence-inference schema, not a duty-discharge verdict. Its inputs include a right/duty pair, a contextual applicability proposition and an evidential premise. Its proof field establishes only that, **if** the stated evidential premise is accepted, it supports the criterion assigned to that duty.
+
+It does not establish:
+- that the duty is applicable in the case;
+- that the asserted evidence exists, is admissible, reliable or sufficient;
+- that the State has complied with or breached the duty; or
+- that the selected criterion exhausts the right-specific legal standard.
+
+The matrix remains the assessment queue. A future assessed cell must separately record the source of the applicable legal standard, the factual/evidential basis, the reasoning connecting evidence to criterion, the applicability conclusion and the discharge/breach conclusion. The four duty labels must not be treated as a universal checklist applicable to every right.
+
 ## Current status
 
 All 108 cells have constitutional source pointers to section 7(2) and the
