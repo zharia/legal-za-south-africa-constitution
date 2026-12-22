@@ -303,3 +303,6 @@ Lean CI run [50519244746](https://github.com/zharia/legal-za-south-africa-consti
 - Section 14 validation correction: removed a redundant catalogue-cardinality theorem from the detailed namespace after CI showed that the core module's catalogue name was not resolvable there. The core module already proves the four-item catalogue; the new universal entitlement model remains intact. Final build revalidation is pending.
 
 - Review-log provenance correction: Section 13's targeted review range now begins at the section heading (lines 51–53), as required by the source-span validator. Final validation remains pending.
+
+
+- [x] **Section 17:** added a universal person-indexed entitlement over each of the four separately selectable activities (assembly, demonstration, picket and petition). Peacefulness and being unarmed remain cumulative conditions on the selected activity; no person is required to undertake all four together. The section remains PARTIAL / HISTORICAL_SOURCE_ONLY pending doctrinal, statutory, section 36, precedent, current-law and fact-specific work.
