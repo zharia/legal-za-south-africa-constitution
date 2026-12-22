@@ -793,6 +793,11 @@ def section38StandingBases : List StandingBasis :=
 theorem section38_has_five_standing_bases :
     section38StandingBases.length = 5 := by rfl
 
+theorem section38_every_standing_basis_is_listed :
+    ∀ basis : StandingBasis, basis ∈ section38StandingBases := by
+  intro basis
+  cases basis <;> simp [section38StandingBases]
+
 /-- Section 38: a person with one of the five enumerated standing bases may
 approach a competent court alleging that a Bill of Rights right is infringed
 or threatened. -/
@@ -812,9 +817,25 @@ structure Section38RemedialPower where
   appropriateReliefMayBeGranted : Prop
   declarationOfRightsMayBeGranted : Prop
 
+/-- Section 38 makes appropriate relief available; a declaration of
+rights is one permissive example, not a mandatory component of every remedy. -/
 def Section38RemedialPower.withinSection38
     (r : Section38RemedialPower) : Prop :=
-  r.appropriateReliefMayBeGranted ∧ r.declarationOfRightsMayBeGranted
+  r.appropriateReliefMayBeGranted
+
+def Section38RemedialPower.declarationOfRightsAvailable
+    (r : Section38RemedialPower) : Prop :=
+  r.declarationOfRightsMayBeGranted
+
+theorem section38_declaration_of_rights_is_permissive :
+    ∃ r : Section38RemedialPower,
+      r.withinSection38 ∧ ¬ r.declarationOfRightsAvailable := by
+  refine ⟨{
+    appropriateReliefMayBeGranted := True
+    declarationOfRightsMayBeGranted := False
+  }, ?_, ?_⟩
+  · trivial
+  · trivial
 
 /-- Forms of relief identified in the Constitutional Court's remedial
 jurisprudence. The final category preserves the Court's ability to fashion
