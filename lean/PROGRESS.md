@@ -1,3 +1,13 @@
+## Fourteenth Amendment chronological replay — implementation tranche (22 December 2026)
+
+- Added seven ordered effects (A14-01–A14-07) for sections 61, 62, 105 and 106, Schedule 3 Part B items 3–4, and repeal of the national/provincial Schedule 6A. The replay matrix now contains 81 effects across the First to Fourteenth Amendments.
+- Verified the Act's assent on 6 January 2009 and publication in Government Gazette 31791 on 9 January 2009. The Act delegated commencement to presidential proclamation; Proclamation R21, published in Gazette 32130 on 16 April 2009, fixed commencement for 17 April 2009. The Gazette date is not treated as the operative date.
+- Added a source-bounded Parliament model for the restored post-election-only NCOP delegation allocation, removal of party-composition-change recalculation and restoration of the ordinary delegate-term endpoint.
+- Added explicit repeal-state predicates for the Tenth Amendment's national/provincial floor-crossing Schedule 6A and removal of the related sections 105 and 106 qualifications. Preserved the distinction from the Eighth Amendment's municipal Schedule 6A, renumbered Schedule 6B and repealed separately by the Fifteenth Amendment.
+- Added a separate Schedule 3 Part B items 3–4 model: descending last-election vote totals, the qualifying-new-party democratic exception, and the distinct equal-surplus/equal-vote democratic tie-break.
+- Extended the chronological replay validator to require all seven Fourteenth Amendment effects, the 9 January 2009 Gazette date, 17 April 2009 commencement, source links and Lean proof anchors.
+- Implementation committed for CI verification; no Lean build or workflow pass is claimed until the repository workflow completes. The remaining chronological replay is Amendments Fifteen to Eighteen. The three Sixth Amendment partial model gaps, broader current-law/precedent reconciliation, source-hash verification and independent legal review remain open.
+
 ## Sixth Amendment chronological replay — bounded tranche (22 December 2026)
 
 - Replayed the Sixth Amendment Act 34 of 2001 as twenty ordered provision-level effects, covering sections 51, 52, 54, 58, 64, 86, 93, 110, 111, 128, 167, 168, 174–176, 178 and 230A, plus Schedule 2, Schedule 3 Part A item 9 and Schedule 6 item 16.
