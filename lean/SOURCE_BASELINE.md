@@ -46,6 +46,29 @@ text for the present legal baseline because the Act was in force by 26 June
 commencement date. Independent legal review is required before date-sensitive
 analysis relies on either date.
 
+### Commencement-date legal framework (22 December 2026)
+
+The commencement question has also been checked against section 13(1) of the
+Interpretation Act 33 of 1957 and *Block v Upington Correctional Supervision
+and Parole Board and Others* [2023] ZANCHC 72, paragraphs 38–39. Section
+13(1) makes first Gazette publication the default commencement date unless
+another day is fixed by or under the law. *Block* treats the date of a
+proclamation, absent an expressly fixed earlier date, as its publication
+date rather than its signature date.
+
+Proclamation 321 states that the Eighteenth Amendment commences "with
+immediate effect", but does not itself state 26 March 2026 as the operative
+date. The corrected signature particulars establish that it was signed on
+26 March; they do not expressly say that it operates retrospectively.
+Accordingly, the replay provisionally records 26 June 2026, the date of
+Gazette publication, as the operative date, while retaining the Department
+of Justice Acts index's contrary 26 March 2026 entry as an official
+administrative discrepancy. This is a source-supported provisional reading,
+not a final judicial determination; independent legal review remains open.
+
+Sources: [Interpretation Act 33 of 1957, s 13](https://www.justice.gov.za/legislation/acts/1957-033.pdf);
+[*Block v Upington Correctional Supervision and Parole Board* [2023] ZANCHC 72, paras 38–39](https://www3.saflii.org/za/cases/ZANCHC/2023/72.html).
+
 ### Formalisation treatment
 
 - Preserve en/01.md unchanged as the supplied source corpus.
