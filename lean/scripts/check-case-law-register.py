@@ -113,7 +113,7 @@ def main() -> None:
     if mahlangu is None or mahlangu["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "HarksenClaimBasis" not in mahlangu["model_link"] or "MahlanguIntersectionalImpactAssessment" not in mahlangu["model_link"]:
         raise SystemExit("Mahlangu's section 9(1)/(3) route distinction and impact model must be linked")
     daniels = by_citation.get("[2017] ZACC 13")
-    if daniels is None or daniels["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "DanielsHorizontalEqualityPrinciple" not in daniels["model_link"] or "s 8(2)" not in daniels["limitations"]:
+    if daniels is None or daniels["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "DanielsHorizontalEqualityPrinciple" not in daniels["model_link"] or "section 8(2)" not in daniels["limitations"]:
         raise SystemExit("Daniels horizontal-equality principle must retain section 8(2) applicability limits")
     pillay = by_citation.get("[2007] ZACC 21")
     if pillay is None or pillay["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "PillayEqualityActRoute" not in pillay["model_link"] or "EqualityActSection14Assessment" not in pillay["model_link"]:
