@@ -1142,9 +1142,6 @@ structure AccessToInformationClaim where
   holder : InformationHolder
   informationHeld : Prop
   requiredForExerciseOrProtectionOfRight : Prop
-  /-- Section 32(2): implementation of the right requires national legislation.
-  This is deliberately not an element of the individual's section 32(1) claim. -/
-  nationalLegislationEnacted : Prop
 
 /-- Section 32(1): everyone has access to information held by the state;
 information held by another person is covered when required to exercise or
@@ -1155,10 +1152,36 @@ def AccessToInformationClaim.withinSection32
   (c.holder = InformationHolder.state ∨
    c.requiredForExerciseOrProtectionOfRight)
 
-/-- Section 32(2) imposes a distinct legislative implementation duty. -/
-def AccessToInformationClaim.implementationDutyDischarged
-    (c : AccessToInformationClaim) : Prop :=
-  c.nationalLegislationEnacted
+/-- Section 32(2): Parliament must enact national legislation to give effect
+to the access right. Any burden-alleviation measures included in that
+legislation are permissive, but must be reasonable. -/
+structure AccessToInformationImplementation where
+  nationalLegislationEnacted : Prop
+  burdenAlleviationMeasuresProvided : Prop
+  burdenAlleviationMeasuresReasonable : Prop
+
+def AccessToInformationImplementation.compliant
+    (i : AccessToInformationImplementation) : Prop :=
+  i.nationalLegislationEnacted ∧
+    (i.burdenAlleviationMeasuresProvided →
+      i.burdenAlleviationMeasuresReasonable)
+
+def AccessToInformationImplementation.implementationDutyDischarged
+    (i : AccessToInformationImplementation) : Prop :=
+  i.nationalLegislationEnacted
+
+theorem section32_implementation_requires_national_legislation
+    (i : AccessToInformationImplementation)
+    (h : i.compliant) :
+    i.nationalLegislationEnacted :=
+  h.1
+
+theorem section32_optional_burden_relief_must_be_reasonable
+    (i : AccessToInformationImplementation)
+    (h : i.compliant)
+    (hProvided : i.burdenAlleviationMeasuresProvided) :
+    i.burdenAlleviationMeasuresReasonable :=
+  h.2 hProvided
 
 theorem stateHeldInformationDoesNotDependOnPurpose
     (c : AccessToInformationClaim)
@@ -1181,10 +1204,11 @@ theorem thirdPartyInformationRequiresRightsPurpose
 
 theorem stateInformationRightSurvivesAbsentImplementingLegislation
     (c : AccessToInformationClaim)
+    (i : AccessToInformationImplementation)
     (hHeld : c.informationHeld)
     (hState : c.holder = InformationHolder.state)
-    (hNoLegislation : ¬ c.nationalLegislationEnacted) :
-    c.withinSection32 ∧ ¬ c.implementationDutyDischarged := by
+    (hNoLegislation : ¬ i.nationalLegislationEnacted) :
+    c.withinSection32 ∧ ¬ i.implementationDutyDischarged := by
   exact ⟨stateHeldInformationDoesNotDependOnPurpose c hHeld hState,
     hNoLegislation⟩
 
