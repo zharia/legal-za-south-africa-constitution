@@ -195,3 +195,16 @@ the discrepancy recorded above.
 **Caution:** this register does not establish that the historical 2026
 commemorative consolidated PDF is current. That PDF still reproduces the
 pre-Eighteenth-Amendment section 6 text. See `SOURCE_BASELINE.md`.
+
+
+## Chronological replay tranche 1 — First to Fifth Amendment Acts (22 December 2026)
+
+The machine-readable replay is maintained in `AMENDMENT_REPLAY.tsv`. This first tranche records 17 discrete amendment effects across the First to Fifth Amendment Acts, in chronological and provision order. It is deliberately separate from the source/instrument inventory above: each row records the historical change, its commencement basis, subsequent treatment, current Lean anchor, replay disposition and remaining work.
+
+- **First Amendment (Act 35 of 1997):** the Acting President's non-repetition rule, the Schedule 2 oath-administrator change, and the Schedule 6 amnesty-date correction are mapped to existing Lean declarations. The Act's deemed 4 February 1997 commencement is kept distinct from Gazette publication on 29 August 1997.
+- **Second Amendment (Act 65 of 1998):** section 159's municipal term/election/continuity rules are mapped; section 178(1)(k) now separately models alternates designated by the Judge President and Premier; sections 178(7)–(8) retain their distinct automatic-deputy and optional-alternate routes; section 196(4)(g)'s statutory-powers route is now included in the validity predicate and has a dedicated theorem; the South African Human Rights Commission model uses the statutory name; Schedule 6 item 26 remains a historical transitional model.
+- **Third Amendment (Act 87 of 1998):** the inserted cross-provincial municipal boundary framework and related ward restriction are explicitly treated as superseded by the Twelfth Amendment. The independent ward-delimitation authority limb remains represented; the deleted cross-boundary restriction is not carried forward as current law.
+- **Fourth Amendment (Act 3 of 1999):** section 108(2)'s before/after proclamation permission is mapped to the current provincial election-cycle model. The 1999 Schedule 3 residual-delegate tie-break is distinguished from the later Fourteenth Amendment rule represented in the current model.
+- **Fifth Amendment (Act 2 of 1999):** section 49(2)'s National Assembly election proclamation timing and 90-day deadline are mapped; the removal of the FFC chair/deputy full-time requirement is recorded without reintroducing that restriction into the current composition model.
+
+This is a first replay tranche, not completion of the full amendment chain. The Second Amendment's later Section 178 lineage, the Twelfth/Fourteenth supersessions, date-indexed historical election reconstruction, statutory implementation, and independent legal interpretation remain open. Amendments Six through Eighteen have not yet been chronologically replayed against every affected current declaration.
