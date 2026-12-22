@@ -1282,6 +1282,154 @@ theorem section158_candidate_exception_is_bounded
   · exact False.elim (hNotEligible hEligible)
   · exact hException
 
+/-! ## Historical Eighth Amendment municipal floor-crossing regime
+
+The Eighth Amendment's Schedule 6A was a temporary constitutional regime,
+not part of current section 157. It was later renumbered Schedule 6B by the
+Tenth Amendment and repealed by the Fifteenth Amendment. These predicates
+preserve its historical conditions without treating floor crossing as a
+present constitutional entitlement. -/
+
+/-- Schedule 6A item 2: a councillor's party change retained Council
+membership only during a permitted window and, for the ordinary route,
+when the participating councillors reached at least ten per cent of the
+original party's seats in that Council. -/
+structure EighthAmendmentCouncilPartyChange where
+  originalPartyRepresentedInCouncil : Prop
+  councillorRepresentsWard : Prop
+  originalPartyNominatedCouncillor : Prop
+  councillorCeasesOriginalParty : Prop
+  councillorJoinsNewParty : Prop
+  originalPartySeats : Nat
+  participatingCouncillors : Nat
+  permittedWindow : Prop
+  requiredWrittenElectoralCommissionNotice : Prop
+  partyAcceptanceConfirmedInWriting : Prop
+  seatOrWardReallocationRecorded : Prop
+
+def EighthAmendmentCouncilPartyChange.valid
+    (c : EighthAmendmentCouncilPartyChange) : Prop :=
+  c.originalPartyRepresentedInCouncil ∧
+  (c.councillorJoinsNewParty ∨
+    (c.councillorRepresentsWard ∧ c.originalPartyNominatedCouncillor ∧
+      c.councillorCeasesOriginalParty)) ∧
+  c.permittedWindow ∧
+  c.originalPartySeats > 0 ∧
+  c.participatingCouncillors * 10 ≥ c.originalPartySeats ∧
+  c.requiredWrittenElectoralCommissionNotice ∧
+  (c.councillorJoinsNewParty → c.partyAcceptanceConfirmedInWriting) ∧
+  c.seatOrWardReallocationRecorded
+
+/-- Schedule 6A item 3: a represented party could merge, subdivide, or
+subdivide and merge during a permitted window. A departing subdivision
+needed at least ten per cent of the original party's Council seats. -/
+structure EighthAmendmentCouncilPartyReorganisation where
+  originalPartyRepresentedInCouncil : Prop
+  originalPartySeats : Nat
+  departingSubdivisionCouncillors : Nat
+  permittedWindow : Prop
+  mergerOrSubdivisionNotifiedInWritingToElectoralCommission : Prop
+  councillorsIdentifiedAndPartyAcceptanceConfirmed : Prop
+  councilMembershipRetained : Prop
+  seatsReallocatedToResultingParty : Prop
+
+def EighthAmendmentCouncilPartyReorganisation.valid
+    (r : EighthAmendmentCouncilPartyReorganisation) : Prop :=
+  r.originalPartyRepresentedInCouncil ∧
+  r.permittedWindow ∧
+  r.originalPartySeats > 0 ∧
+  r.departingSubdivisionCouncillors * 10 ≥ r.originalPartySeats ∧
+  r.mergerOrSubdivisionNotifiedInWritingToElectoralCommission ∧
+  r.councillorsIdentifiedAndPartyAcceptanceConfirmed ∧
+  r.councilMembershipRetained ∧ r.seatsReallocatedToResultingParty
+
+/-- Schedule 6A item 4: the ordinary floor-crossing windows were the first
+15 days of September in the second and fourth 365-day years after a local
+election. They did not apply during the year ending 31 December 2002. -/
+structure EighthAmendmentCouncilWindow where
+  yearAfterElection : Nat
+  dayOfSeptember : Nat
+  yearEnding2002 : Prop
+  councillorOrPartyActsOnlyOnce : Prop
+  partyCannotSuspendOrTerminateWithoutCouncillorConsent : Prop
+
+def EighthAmendmentCouncilWindow.valid
+    (w : EighthAmendmentCouncilWindow) : Prop :=
+  (w.yearAfterElection = 2 ∨ w.yearAfterElection = 4) ∧
+  1 ≤ w.dayOfSeptember ∧ w.dayOfSeptember ≤ 15 ∧
+  ¬ w.yearEnding2002 ∧
+  w.councillorOrPartyActsOnlyOnce ∧
+  w.partyCannotSuspendOrTerminateWithoutCouncillorConsent
+
+/-- The Constitutional Court's UDM v President order deemed the initial
+15-day Schedule 6A item 7 window to commence on 8 October 2002, following
+the interim suspension of the floor-crossing package. -/
+structure EighthAmendmentCourtOrderedTransition where
+  actPublishedAndCommenced20June2002 : Prop
+  operationSuspendedByHighCourt20June2002 : Prop
+  constitutionalCourtInterimOrder4July2002 : Prop
+  eighthAmendmentValidityUpheld4October2002 : Prop
+  initialWindowDeemedToCommence8October2002 : Prop
+  interimProtectionsContinueThroughInitialWindow : Prop
+
+def EighthAmendmentCourtOrderedTransition.valid
+    (t : EighthAmendmentCourtOrderedTransition) : Prop :=
+  t.actPublishedAndCommenced20June2002 ∧
+  t.operationSuspendedByHighCourt20June2002 ∧
+  t.constitutionalCourtInterimOrder4July2002 ∧
+  t.eighthAmendmentValidityUpheld4October2002 ∧
+  t.initialWindowDeemedToCommence8October2002 ∧
+  t.interimProtectionsContinueThroughInitialWindow
+
+/-- Schedule 6A item 8 made Council vacancies subject to national
+legislation. This historical rule is distinct from the later addition of
+section 158(3) by the Fifteenth Amendment. -/
+structure EighthAmendmentHistoricalVacancyRule where
+  vacancyFilledUnderNationalLegislation : Prop
+
+def EighthAmendmentHistoricalVacancyRule.valid
+    (v : EighthAmendmentHistoricalVacancyRule) : Prop :=
+  v.vacancyFilledUnderNationalLegislation
+
+/-- The Eighth Amendment schedule's lineage: Schedule 6A (2002), Schedule
+6B after the Tenth Amendment (2003), and repeal by the Fifteenth Amendment
+(2008). It is not current constitutional law. -/
+structure EighthAmendmentScheduleLineage where
+  insertedAsSchedule6AIn2002 : Prop
+  renumberedSchedule6BByTenthAmendment2003 : Prop
+  repealedByFifteenthAmendment2008 : Prop
+  notCurrentLaw : Prop
+
+def EighthAmendmentScheduleLineage.valid
+    (s : EighthAmendmentScheduleLineage) : Prop :=
+  s.insertedAsSchedule6AIn2002 ∧
+  s.renumberedSchedule6BByTenthAmendment2003 ∧
+  s.repealedByFifteenthAmendment2008 ∧ s.notCurrentLaw
+
+theorem eighth_amendment_party_change_requires_ten_percent
+    (c : EighthAmendmentCouncilPartyChange)
+    (h : c.valid) :
+    c.participatingCouncillors * 10 ≥ c.originalPartySeats :=
+  h.2.2.2.2.2.1
+
+theorem eighth_amendment_party_reorganisation_requires_ten_percent
+    (r : EighthAmendmentCouncilPartyReorganisation)
+    (h : r.valid) :
+    r.departingSubdivisionCouncillors * 10 ≥ r.originalPartySeats :=
+  h.2.2.2.2.1
+
+theorem eighth_amendment_initial_window_follows_constitutional_court_order
+    (t : EighthAmendmentCourtOrderedTransition)
+    (h : t.valid) :
+    t.initialWindowDeemedToCommence8October2002 :=
+  h.2.2.2.2.1
+
+theorem eighth_amendment_schedule_is_historical_not_current
+    (s : EighthAmendmentScheduleLineage)
+    (h : s.valid) :
+    s.repealedByFifteenthAmendment2008 ∧ s.notCurrentLaw :=
+  ⟨h.2.2.1, h.2.2.2⟩
+
 /-- Section 158(3): when a Municipal Council vacancy exists, its
 filling must be provided for and effected under national legislation. -/
 theorem section158_vacancy_filled_under_national_legislation
