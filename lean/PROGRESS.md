@@ -1,3 +1,17 @@
+## 22 December 2026 — Preamble and Chapter 1 formalisation audit
+
+- Completed the first clause-level pass over all eleven Preamble audit records, all 24 numbered Chapter 1 clauses, and the three Chapter 1 unnumbered operative-text records for sections 2, 4 and 5.
+- Unified the Preamble acknowledgement representation: `PreamblePeopleDeclaration` now carries the canonical ordered `preambleAcknowledgements` list rather than four parallel proposition fields. Its completeness predicate binds the record to that list. P001 now maps specifically to the speaker field; P002–P005 map to the exact acknowledgement constructors. The Preamble validator now checks exact source-order catalogues for acknowledgements, purposes and closing invocations.
+- Removed the duplicate section 1 founding-value type/list. `section1FoundingElements` is now derived from the grouped catalogue. `RepublicFoundingStatus.valid` now binds the Republic's founding status to the canonical fourteen-value list, with an explicit theorem and audit anchor.
+- Replaced broad section 3 audit mappings with the exact citizenship fields for common citizenship, equal entitlement, equal duties, and the acquisition/loss/restoration legislative duty. The Chapter 1 validator now requires those clause-specific anchors.
+- Refined section 6(2): the duty model explicitly identifies indigenous languages as its target and preserves both statutory ends, without requiring proof that the ends have already been achieved. Removed the unused outcome-based legacy model.
+- Corrected section 6(3)(a): a two-entry list containing the same language twice no longer satisfies the constitutional minimum. Compliance requires at least two distinct official languages; Lean now exposes both the positive condition and a negative duplicate-entry theorem.
+- Refined section 6(4): the model expressly preserves the subsection (2) non-derogation clause and scopes parity of esteem/equitable treatment to all official languages. Removed the older, broader abstraction in favour of the clause-specific model.
+- Recorded a further source conflict in `CURRENT_LAW_SOURCE_AUDIT.md`: the Department of Justice Chapter 1 HTML page retrieved on 22 December 2026 still displays the pre-Eighteenth-Amendment eleven-language list and the former separate sign-language limb. It is not treated as the operative post-commencement wording.
+- The Preamble remains textual `MODELLED` / `HISTORICAL_SOURCE_ONLY`; all 24 Chapter 1 clauses remain `PARTIAL` / `HISTORICAL_SOURCE_ONLY`. No semantic or legal-currency promotion was made.
+- Intermediate CI attempts caught two audit-ledger column-alignment errors during these edits; both were traced to the TSV schema and corrected. The latest correction is commit `a9cee91f0fb5c985c5e7c92d885ed2470fbdb107`; its Lean workflow run `51158526619` was queued at the time of this update. The prior successful run `51154837157` verifies only the pre-audit baseline, not these latest changes.
+- Next: complete the Preamble/Chapter 1 review against the final passing CI result, then proceed to Chapter 2 with the same source-rule-model-proof method.
+
 ## 22 December 2026 — Consolidated documentation and status audit
 
 - Audited the repository's public summary, inventory, milestone plan, Lean README, formalisation checklist, amendment register, commencement audit and reconnaissance report against the current replay matrix and Lean/validator anchors.
