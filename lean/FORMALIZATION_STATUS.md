@@ -312,3 +312,5 @@ Lean CI run [50519244746](https://github.com/zharia/legal-za-south-africa-consti
 - [x] Correct the Section 17 audit classification: its standalone operative sentence is governed by unnumbered-text record U007 and the generated `text` source entry, not by the numbered Chapter 2 clause audit or PARTIAL remediation queue. The Chapter 2 audit therefore remains exactly 239 records.
 
 - [x] **Section 19(1):** explicitly guarantee the general freedom of political choice and each of its three included political entitlements to every citizen, with separate projection theorems. The three activities are not cumulative duties. All eight section 19 records remain PARTIAL / HISTORICAL_SOURCE_ONLY pending their respective legal, temporal and factual review.
+
+- [x] **Section 20:** make the citizen-specific prohibition on deprivation universally person-indexed and prove it for an arbitrary citizen. No section 20 entitlement is inferred for non-citizens; statutory, doctrinal, current-law and factual review remains open.

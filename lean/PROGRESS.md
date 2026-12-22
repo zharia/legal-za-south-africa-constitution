@@ -2145,3 +2145,12 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Added four direct projection theorems, one for the general freedom and each included entitlement. The model does not turn the three activities into cumulative duties or conditions for exercising political choice.
 - Updated all four section 19(1) audit and remediation records and the existing section 19 review entry. All eight section 19 source records remain PARTIAL / HISTORICAL_SOURCE_ONLY; subsections (2) and (3), including adult-citizen electoral rights, remain distinct and are not upgraded by this increment.
 - Remaining work includes statutory/electoral administration, party registration, campaign regulation, eligibility rules, binding precedent, section 36, current-law/amendment reconciliation and fact-specific application. Final Lean and repository verification is pending.
+
+
+## Section 20 — universal citizenship non-deprivation prohibition (22 December 2026)
+
+- Rechecked the pinned source at `en/02.md` line 109 and the existing conditional `CitizenshipNonDeprivation` model.
+- Added `Section20UniversalCitizenshipProtection (Person)` with a person-indexed citizen predicate and an explicit prohibition on deprivation for every person satisfying that predicate. Added a direct theorem for an arbitrary citizen.
+- Preserved the source's precise holder boundary: section 20 protects citizens; no parallel protection is inferred for non-citizens.
+- Updated unnumbered-text record U009 and the existing section 20 review entry. The record remains MODEL_SCOPE_RECONCILED / HISTORICAL_SOURCE_ONLY; citizenship legislation, acquisition/loss/restoration rules, precedent, current-law reconciliation and factual application remain open.
+- Final Lean and repository verification is pending.

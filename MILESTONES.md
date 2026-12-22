@@ -528,3 +528,10 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - Added a person-indexed citizen entitlement for the general freedom of political choice and each of the three included rights in section 19(1), with four direct proof projections.
 - Reconciled the four section 19(1) Chapter 2 audit and remediation records with the full section-level declaration inventory. Preserved the distinction between subsections (2) and (3) and the adult-citizen scope in subsection (3).
 - The work remains source-text formalisation, not a determination of electoral-law compliance, party-registration eligibility, campaign restrictions or any particular person's legal status.
+
+
+## 22 December 2026 — Section 20 citizenship protection
+
+- Added a universally quantified, citizen-specific prohibition on deprivation of citizenship, with a direct theorem for an arbitrary citizen.
+- Updated U009 and the existing section 20 review log; retained the boundary that the section does not create a corresponding non-citizen entitlement.
+- Current-law, statutory and fact-specific citizenship questions remain unassessed.

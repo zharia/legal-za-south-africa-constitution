@@ -332,6 +332,18 @@ structure CitizenshipNonDeprivation where
 def CitizenshipNonDeprivation.compliant (r : CitizenshipNonDeprivation) : Prop :=
   r.personIsCitizen → r.citizenshipNotDeprived
 
+/-- Section 20: no person who is a citizen may be deprived of citizenship. -/
+structure Section20UniversalCitizenshipProtection (Person : Type) where
+  citizen : Person → Prop
+  deprivedOfCitizenship : Person → Prop
+  protection : ∀ person, citizen person → ¬ deprivedOfCitizenship person
+
+theorem section20_no_citizen_may_be_deprived_of_citizenship
+    {Person : Type} (right : Section20UniversalCitizenshipProtection Person)
+    (person : Person) (hCitizen : right.citizen person) :
+    ¬ right.deprivedOfCitizenship person :=
+  right.protection person hCitizen
+
 /-- Section 21 distinguishes everyone's movement/exit rights from the
 entry, residence and passport rights held specifically by citizens. -/
 structure MovementAndResidenceRight where
