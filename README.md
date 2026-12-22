@@ -42,10 +42,10 @@ The formalisation remains partial: the historical English corpus has 1,700 claus
 
 The chronological amendment replay is an important prerequisite, not the completion criterion. The **primary work target is now the outstanding formalisation audit backlog** in the canonical [milestone plan](MILESTONES.md#primary-outstanding-work-target--formalisation-audit-backlog). It governs the next work in constitutional order and records the unresolved requirements for:
 
-- the clause-by-clause semantic audit of Chapter 2, including the Section 7(2) duty/evidence framework and Section 12's express inclusion structure;
+- individual clause-to-model semantic closure across Chapter 2 sections 7–39 (the second-pass review is complete, but all 239 numbered rows remain partial), including the 108 unassessed Section 7(2) right/duty combinations;
 - provision-version and date-indexed current-law semantics, including commencement, savings and transitional effects;
 - complete primary-source provenance and cryptographic hashes for the Constitution and its amending instruments;
-- clause-to-model semantic relevance and completeness, beyond declaration-name resolution;
+- clause-to-model semantic relevance and completeness, beyond declaration-name resolution, including all unnumbered operative-text spans;
 - ontology coverage, proof assumptions and dependency strength;
 - source corpus, translation, schedule, annexure and unnumbered-span reconciliation; and
 - a final bounded source-to-model recheck and independent legal review.
