@@ -2055,3 +2055,9 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Explicitly documented the interpretive boundary: the right is not encoded as an absolute rule that every search, seizure or communications interference is unlawful. Search/seizure authority, reasonableness, communications interception regimes, section 36, statutory implementation, binding precedent, remedies, current-law concordance and factual application remain open.
 - Updated the five section 14 audit records with clause-specific declarations and gaps, synchronised their remediation-queue mappings, and refreshed the section 14 targeted review-log entry. All five remain PARTIAL / HISTORICAL_SOURCE_ONLY.
 - Final Lean build and repository guard validation is pending on the resulting documentation commit; no CI success is claimed before completion.
+
+## Validation correction — review-log integrity
+
+- The Section 13 CI run exposed a pre-existing Section 12 review-log schema defect: its legal-currency status field was absent, shifting the scope and limitations columns. Restored the explicit `HISTORICAL_SOURCE_ONLY` field.
+- The review log also contained an earlier Section 13 entry and the latest incremental entry had been appended rather than reconciled. Consolidated these into one complete Section 13 record containing the new universal-prohibition declarations. The log remains one entry per section, 7–39.
+- This correction is included in the final Section 14 validation cycle; prior failing CI runs are not represented as successful.
