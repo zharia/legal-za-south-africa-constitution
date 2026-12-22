@@ -1564,23 +1564,53 @@ theorem section31_has_five_distinct_activities :
 linguistic community may not be denied the corresponding right with other
 members of that community. Availability with other community members is
 represented separately from the later qualification on exercise. -/
+/-- Section 31(1): the entitlement is indexed by both the person and
+the cultural, religious or linguistic community to which that person belongs. -/
+structure Section31UniversalCommunityEntitlement (Person Community : Type) where
+  belongsToCommunity : Person → Community → Prop
+  rightAvailableWithOtherMembers :
+    CommunityCulturalActivity → Person → Community → Prop
+  everyMemberHasEachCommunityRight :
+    ∀ person community, belongsToCommunity person community →
+      ∀ activity, rightAvailableWithOtherMembers activity person community
+
 structure CommunityCulturalEntitlement where
   activity : CommunityCulturalActivity
   personBelongsToCommunity : Prop
-  rightNotDenied : Prop
   rightAvailableWithOtherMembers : Prop
 
 def CommunityCulturalEntitlement.guaranteed
     (r : CommunityCulturalEntitlement) : Prop :=
-  r.personBelongsToCommunity →
-    r.rightNotDenied ∧ r.rightAvailableWithOtherMembers
+  r.personBelongsToCommunity → r.rightAvailableWithOtherMembers
+
+def Section31UniversalCommunityEntitlement.atPerson
+    {Person Community : Type}
+    (right : Section31UniversalCommunityEntitlement Person Community)
+    (person : Person) (community : Community)
+    (activity : CommunityCulturalActivity) : CommunityCulturalEntitlement :=
+  { activity := activity
+    personBelongsToCommunity := right.belongsToCommunity person community
+    rightAvailableWithOtherMembers :=
+      right.rightAvailableWithOtherMembers activity person community }
 
 theorem section31_community_member_has_non_denial_entitlement
     (r : CommunityCulturalEntitlement)
     (hMember : r.personBelongsToCommunity)
     (hGuarantee : r.guaranteed) :
-    r.rightNotDenied ∧ r.rightAvailableWithOtherMembers :=
+    r.rightAvailableWithOtherMembers :=
   hGuarantee hMember
+
+theorem section31_universal_model_instantiates_community_member_record
+    {Person Community : Type}
+    (right : Section31UniversalCommunityEntitlement Person Community)
+    (person : Person) (community : Community)
+    (activity : CommunityCulturalActivity)
+    (hMember : right.belongsToCommunity person community) :
+    (right.atPerson person community activity).guaranteed := by
+  change right.belongsToCommunity person community →
+    right.rightAvailableWithOtherMembers activity person community
+  exact fun _ => right.everyMemberHasEachCommunityRight
+    person community hMember activity
 
 /-- Section 31(2): the consistency limitation governs exercise of a
 subsection (1) right, rather than extinguishing the underlying entitlement. -/
