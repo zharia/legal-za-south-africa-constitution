@@ -1904,6 +1904,23 @@ def section14Protections : List PrivacyProtection :=
 theorem section14_has_four_listed_privacy_protections :
     section14Protections.length = 4 := by rfl
 
+/-- The umbrella right expressly named in section 14. -/
+inductive Section14UmbrellaRight where
+  | privacy
+  deriving DecidableEq, Repr
+
+/-- Each listed section 14 protection is structurally included in the
+umbrella right to privacy; this does not make the list exhaustive. -/
+def PrivacyProtection.parentRight
+    (_protection : PrivacyProtection) : Section14UmbrellaRight :=
+  .privacy
+
+theorem section14_all_listed_protections_belong_to_privacy :
+    ∀ protection ∈ section14Protections,
+      protection.parentRight = .privacy := by
+  intro protection _membership
+  cases protection <;> rfl
+
 /-- The four listed privacy interests. This conjunction records completeness
 of the catalogue; an individual privacy dispute may concern only one of them. -/
 structure PrivacyGuarantees where
