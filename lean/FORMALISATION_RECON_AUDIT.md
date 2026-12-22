@@ -140,6 +140,13 @@ Two additional semantic boundaries are now on the open list:
 - **Section 12 inclusion relation:** the detailed model enumerates the five section 12(1) protections and three section 12(2) integrity guarantees, but the current record does not encode the textual relationship that those listed protections are included within the respective umbrella rights of freedom and security, and bodily and psychological integrity. The entries are distinct, but their parent/part relationship is not yet formalised.
 - **Section 7 discharge terminology:** `Section7DutyDischargeRecord.valid` is a conditional implication from a supplied `criterionEstablished` proposition to the duty-specific criterion. It is not a proof that the duty is applicable or discharged. The matrix correctly leaves all 108 cells unassessed, but the record's name should not be mistaken for a substantive discharge result.
 
+### Sections 14 and 16 — express inclusion relations
+
+- The same semantic omission found in section 12 also appeared in sections 14 and 16: their models listed the component protections/forms and separately represented the umbrella right, but did not explicitly connect each catalogue constructor to its parent right and corresponding universal person-level predicate.
+- Section 14 now has `Section14UmbrellaRight`, `PrivacyProtection.parentRight`, a per-constructor inclusion theorem, and a `Section14UniversalPrivacyGuarantees.includedProtection` mapping to the universal person-level predicates. The compact `PrivacyGuarantees` record is now instantiated per person from the universal model with a proof of completeness.
+- Section 16 now has `Section16UmbrellaRight`, `ExpressionGuarantee.parentRight`, a per-constructor inclusion theorem, and a mapping from each listed expression form to the corresponding universal predicate, with a theorem establishing every included form for every person.
+- Updated the Chapter 2 clause audit, section review log and ontology mapping MAP-051. The lists remain non-exhaustive; the model does not imply that the components entail one another or settle the doctrinal scope of privacy or expression.
+
 ### Sections 10–11 — representation consistency
 
 - The unnumbered-text register identifies sections 10 and 11 as distinct operative spans. Their detailed universal models were accompanied by compact aggregate records (`DignityGuarantee` and `LifeGuarantee`) that had no formal relationship to the universal models. This allowed the two representations to drift.
