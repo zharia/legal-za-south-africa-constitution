@@ -697,6 +697,15 @@ def section23LabourRights : List LabourRight :=
   , .organisationOrganise, .organisationFormAndJoinFederation
   , .unionEmployerAndEmployerCollectiveBargaining ]
 
+theorem section23_labour_right_catalogue_is_duplicate_free :
+    section23LabourRights.Nodup := by
+  decide
+
+theorem section23_every_labour_right_constructor_is_listed :
+    ∀ right : LabourRight, right ∈ section23LabourRights := by
+  intro right
+  cases right <;> simp [section23LabourRights]
+
 /-- Section 23(1): everyone has a universal right to fair labour practices.
 The model records the holder scope without inventing a substantive test for
 fairness. -/
@@ -1051,6 +1060,16 @@ inductive CompensationCircumstance where
 def section25CompensationCircumstances : List CompensationCircumstance :=
   [ .currentUse, .historyOfAcquisitionAndUse, .marketValue
   , .directStateInvestmentAndSubsidy, .purposeOfExpropriation ]
+
+theorem section25_compensation_catalogue_is_duplicate_free :
+    section25CompensationCircumstances.Nodup := by
+  decide
+
+theorem section25_every_compensation_constructor_is_listed :
+    ∀ circumstance : CompensationCircumstance,
+      circumstance ∈ section25CompensationCircumstances := by
+  intro circumstance
+  cases circumstance <;> simp [section25CompensationCircumstances]
 
 structure PropertyExpropriation where
   expropriationOccurs : Prop
@@ -1424,6 +1443,11 @@ def section28ChildRights : List ChildRight :=
 theorem section28_has_thirteen_distinct_listed_rights :
     section28ChildRights.length = 13 ∧ section28ChildRights.Nodup := by
   exact ⟨by rfl, by decide⟩
+
+theorem section28_every_child_right_constructor_is_listed :
+    ∀ right : ChildRight, right ∈ section28ChildRights := by
+  intro right
+  cases right <;> simp [section28ChildRights]
 
 /-- Section 28(1): every child holds each of the enumerated rights. The
 right predicate is indexed by both the child and the catalogue constructor,
@@ -2014,6 +2038,25 @@ def section35FairTrialRights : List FairTrialRight :=
   , .noCompelledSelfIncrimination, .trialInUnderstoodLanguageOrInterpretation
   , .noRetroactiveCriminalOffence, .noDoubleJeopardy
   , .leastSevereApplicablePunishment, .appealOrReviewByHigherCourt ]
+
+theorem section35_arrest_detention_catalogue_is_duplicate_free :
+    section35ArrestAndDetentionRights.Nodup := by
+  decide
+
+theorem section35_every_arrest_detention_constructor_is_listed :
+    ∀ right : ArrestAndDetentionRight,
+      right ∈ section35ArrestAndDetentionRights := by
+  intro right
+  cases right <;> simp [section35ArrestAndDetentionRights]
+
+theorem section35_fair_trial_catalogue_is_duplicate_free :
+    section35FairTrialRights.Nodup := by
+  decide
+
+theorem section35_every_fair_trial_constructor_is_listed :
+    ∀ right : FairTrialRight, right ∈ section35FairTrialRights := by
+  intro right
+  cases right <;> simp [section35FairTrialRights]
 
 /-- Section 35(1) and (2) rights are classified by the procedural stage and
 holder class in the text; the combined catalogue does not erase that split. -/
