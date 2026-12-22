@@ -857,6 +857,36 @@ theorem section38_each_standing_basis_uses_its_corresponding_capacity
           facts.associationActsInMembersInterest actor := by
   cases basis <;> rfl
 
+
+/-- A grounded section 38 claim carries the actor and the facts that satisfy
+the selected standing basis. A bare enum value is not itself standing. -/
+structure Section38GroundedEnforcementClaim (Actor : Type) where
+  actor : Actor
+  facts : Section38StandingFacts Actor
+  allegedInfringementOrThreat : Prop
+  standingBasis : StandingBasis
+  competentCourtAvailable : Prop
+
+def Section38GroundedEnforcementClaim.mayApproachCourt
+    {Actor : Type} (claim : Section38GroundedEnforcementClaim Actor) : Prop :=
+  claim.allegedInfringementOrThreat ∧
+    claim.facts.establishes claim.standingBasis claim.actor ∧
+    claim.competentCourtAvailable
+
+theorem section38_grounded_claim_requires_its_standing_facts
+    {Actor : Type} (claim : Section38GroundedEnforcementClaim Actor)
+    (h : claim.mayApproachCourt) :
+    claim.facts.establishes claim.standingBasis claim.actor :=
+  h.2.1
+
+theorem section38_no_grounded_claim_without_standing_facts
+    {Actor : Type} (claim : Section38GroundedEnforcementClaim Actor)
+    (hNoStanding :
+      ¬ claim.facts.establishes claim.standingBasis claim.actor) :
+    ¬ claim.mayApproachCourt := by
+  intro h
+  exact hNoStanding h.2.1
+
 /-- Section 38's remedial language is permissive: appropriate relief may
 include a declaration of rights; it does not require a declaration in every
 case. -/
@@ -1015,20 +1045,6 @@ theorem section39_every_interpreter_has_mandatory_duties
       duties.considersInternationalLaw decisionMaker :=
   duties.mandatoryDutiesForEveryInterpreter decisionMaker hInterpreter
 
-theorem section39_foreign_law_is_not_a_mandatory_duty
-    {DecisionMaker : Type}
-    (duties : Section39UniversalInterpretationDuties DecisionMaker)
-    (decisionMaker : DecisionMaker)
-    (hInterpreter : duties.isCourtTribunalOrForum decisionMaker) :
-    (duties.mandatoryDutiesForEveryInterpreter decisionMaker hInterpreter) ∧
-      ¬ duties.considersForeignLaw decisionMaker →
-      False := by
-  intro h
-  exact h.2 (by
-    classical
-    exact False.elim (by
-      have _mandatory := h.1
-      trivial))
 
 /-- Foreign law is permissive under section 39(1)(c): all mandatory
 section 39(1)(a)–(b) duties can be discharged without considering foreign law. -/
