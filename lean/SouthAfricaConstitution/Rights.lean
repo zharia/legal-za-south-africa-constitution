@@ -1771,16 +1771,31 @@ theorem section9_5_unfairness_presumed_until_fairness_established
     d.presumedUnfair :=
   ⟨hOccurred, hNotEstablishedFair⟩
 
-/-- Section 9(4) separately requires national legislation to prevent or
-prohibit unfair discrimination. -/
+/-- Section 9(4) requires national legislation to be enacted for the
+purpose of preventing or prohibiting unfair discrimination. This record
+represents enactment and the legislation's constitutional purpose; it does
+not assert that discrimination is in fact prevented or that the legislation
+is adequate, effective or properly implemented. -/
 structure EqualityLegislationDuty where
   nationalLegislationEnacted : Prop
-  legislationPreventsOrProhibitsUnfairDiscrimination : Prop
+  legislationIsDirectedToPreventOrProhibitUnfairDiscrimination : Prop
 
-def EqualityLegislationDuty.dischargeShown
+def EqualityLegislationDuty.legislativeDutyRepresented
     (d : EqualityLegislationDuty) : Prop :=
   d.nationalLegislationEnacted ∧
-  d.legislationPreventsOrProhibitsUnfairDiscrimination
+  d.legislationIsDirectedToPreventOrProhibitUnfairDiscrimination
+
+theorem section9_4_legislative_duty_requires_enactment
+    (d : EqualityLegislationDuty)
+    (h : d.legislativeDutyRepresented) :
+    d.nationalLegislationEnacted :=
+  h.1
+
+theorem section9_4_legislation_has_anti_discrimination_purpose
+    (d : EqualityLegislationDuty)
+    (h : d.legislativeDutyRepresented) :
+    d.legislationIsDirectedToPreventOrProhibitUnfairDiscrimination :=
+  h.2
 
 /-- Section 10 protects inherent dignity and requires respect and protection. -/
 structure DignityGuarantee where
