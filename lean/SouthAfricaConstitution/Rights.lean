@@ -1924,22 +1924,26 @@ theorem national_coalition_substantive_equality_has_three_distinct_propositions
 equality challenge invokes both section 9(1) and section 9(3). A claim
 confined to section 9(3)'s unfair-discrimination prohibition does not
 require the preliminary section 9(1) rationality inquiry. -/
-inductive HarksenClaimBasis where
+/-- Jafta J's dissent in *Mahlangu* [2020] ZACC 24, paras 152–157,
+sets out a route-specific account of the Harksen sequence. This is recorded
+as dissenting reasoning, not attributed to Victor AJ's majority judgment
+and not elevated here into a freestanding majority holding. -/
+inductive MahlanguJaftaDissentClaimBasis where
   | section9OneAndThree
   | section9ThreeOnly
   deriving DecidableEq, Repr
 
-def HarksenClaimBasis.requiresRationalityInquiry
-    (basis : HarksenClaimBasis) : Bool :=
+def MahlanguJaftaDissentClaimBasis.includesRationalityStage
+    (basis : MahlanguJaftaDissentClaimBasis) : Bool :=
   match basis with
   | .section9OneAndThree => true
   | .section9ThreeOnly => false
 
-theorem section9_one_and_three_claim_includes_rationality_inquiry :
-    HarksenClaimBasis.section9OneAndThree.requiresRationalityInquiry = true := rfl
+theorem mahlangu_jafta_dissent_combined_claim_includes_rationality_stage :
+    MahlanguJaftaDissentClaimBasis.section9OneAndThree.includesRationalityStage = true := rfl
 
-theorem section9_three_only_claim_omits_preliminary_rationality_inquiry :
-    HarksenClaimBasis.section9ThreeOnly.requiresRationalityInquiry = false := rfl
+theorem mahlangu_jafta_dissent_section9_three_only_claim_omits_rationality_stage :
+    MahlanguJaftaDissentClaimBasis.section9ThreeOnly.includesRationalityStage = false := rfl
 
 /-- A context-sensitive impact record for multi-ground and structural
 disadvantage analysis. It requires the assessor to preserve each pleaded
@@ -1970,35 +1974,70 @@ theorem mahlangu_contextual_assessment_requires_interaction_and_impact
     a.structuralOrHistoricalDisadvantageConsidered ∧
     a.impactOnAffectedPersonAndGroupConsidered := h
 
-/-- *Daniels* confirms that equality is enforceable vertically and
-horizontally. Section 9(4)'s duty on private persons is negative in nature.
-The natural/juristic distinction is retained because section 8(2) makes
-horizontal application depend on the right's and duty's nature. -/
+/-- Natural and juristic persons are the private-actor classes named
+in section 8(2). This type is a classification aid, not a claim that every
+right applies horizontally to every such actor. -/
 inductive HorizontalEqualityDutyBearer where
   | naturalPerson
   | juristicPerson
   deriving DecidableEq, Repr
 
-structure DanielsHorizontalEqualityPrinciple where
+/-- Madlanga J's majority reasoning in *Daniels* [2017] ZACC 13, paras
+38–41: section 8(2) is contextual; the positive character of a duty is
+relevant but not dispositive; and the inquiry weighs the nature, history,
+purpose and essential content of the right, the potential for private
+invasion, and the practical position of private actors. -/
+structure DanielsMadlangaMajorityHorizontalApplication where
+  natureOfRightConsidered : Prop
+  historyAndPurposeOfRightConsidered : Prop
+  potentialPrivateInvasionConsidered : Prop
+  essentialContentWouldBeNegatedIfPrivateActorsExcluded : Prop
+  natureOfDutyConsideredButNotTreatedAsDispositive : Prop
+  privateActorResourcesAndPositionConsidered : Prop
+
+def DanielsMadlangaMajorityHorizontalApplication.isContextualSection8TwoInquiry
+    (a : DanielsMadlangaMajorityHorizontalApplication) : Prop :=
+  a.natureOfRightConsidered ∧
+  a.historyAndPurposeOfRightConsidered ∧
+  a.potentialPrivateInvasionConsidered ∧
+  a.essentialContentWouldBeNegatedIfPrivateActorsExcluded ∧
+  a.natureOfDutyConsideredButNotTreatedAsDispositive ∧
+  a.privateActorResourcesAndPositionConsidered
+
+theorem daniels_majority_section8_two_inquiry_is_contextual
+    (a : DanielsMadlangaMajorityHorizontalApplication)
+    (h : a.isContextualSection8TwoInquiry) :
+    a.natureOfRightConsidered ∧
+    a.historyAndPurposeOfRightConsidered ∧
+    a.potentialPrivateInvasionConsidered ∧
+    a.essentialContentWouldBeNegatedIfPrivateActorsExcluded ∧
+    a.natureOfDutyConsideredButNotTreatedAsDispositive ∧
+    a.privateActorResourcesAndPositionConsidered := h
+
+/-- Jafta J's dissent in *Daniels*, paras 156–162, accepts horizontal
+application but rejects the proposition that section 8(2) can impose a
+positive duty on a private person. The dissent's narrower position must
+not be attributed to Madlanga J's majority reasoning. -/
+structure DanielsJaftaDissentHorizontalEqualityPrinciple where
   equalityRightAppliesVertically : Prop
   equalityRightAppliesHorizontally : Prop
-  privatePersonDutyIsNegative : Prop
-  juristicPersonApplicationIsSection8TwoConditioned : Prop
+  section9FourPrivateDutyIsNegative : Prop
+  privatePositiveDutyRejectedByDissent : Prop
 
-def DanielsHorizontalEqualityPrinciple.capturesHolding
-    (p : DanielsHorizontalEqualityPrinciple) : Prop :=
+def DanielsJaftaDissentHorizontalEqualityPrinciple.capturesDissent
+    (p : DanielsJaftaDissentHorizontalEqualityPrinciple) : Prop :=
   p.equalityRightAppliesVertically ∧
   p.equalityRightAppliesHorizontally ∧
-  p.privatePersonDutyIsNegative ∧
-  p.juristicPersonApplicationIsSection8TwoConditioned
+  p.section9FourPrivateDutyIsNegative ∧
+  p.privatePositiveDutyRejectedByDissent
 
-theorem daniels_horizontal_equality_requires_both_axes_and_negative_private_duty
-    (p : DanielsHorizontalEqualityPrinciple)
-    (h : p.capturesHolding) :
-    p.equalityRightAppliesVertically ∧
+theorem daniels_jafta_dissent_records_horizontal_negative_duty
+    (p : DanielsJaftaDissentHorizontalEqualityPrinciple)
+    (h : p.capturesDissent) :
     p.equalityRightAppliesHorizontally ∧
-    p.privatePersonDutyIsNegative ∧
-    p.juristicPersonApplicationIsSection8TwoConditioned := h
+    p.section9FourPrivateDutyIsNegative ∧
+    p.privatePositiveDutyRejectedByDissent :=
+  ⟨h.2.1, h.2.2.1, h.2.2.2⟩
 
 /-- *Pillay* identifies the Equality Act as the legislation contemplated
 by section 9(4). A claim brought under that Act is determined within its
@@ -2082,10 +2121,17 @@ theorem king_section36_caution_preserves_nonfinal_status
 
 /-- Direct and indirect unfair discrimination are both within sections 9(3)
 and 9(4); the actor determines which subsection supplies the prohibition. -/
-inductive DiscriminationActor where
-  | state
-  | nonStatePerson
-  deriving DecidableEq, Repr
+/-- Actor capacities are independent attributes, not mutually exclusive
+categories. In particular, the model does not decide by fiat whether a
+particular State entity also falls within "person" in section 9(4). That
+classification is an explicit legal input. Section 8(2) applicability is
+also recorded separately from the actor's natural/juristic classification. -/
+structure DiscriminationActor where
+  isStateActor : Bool
+  isNaturalPerson : Bool
+  isJuristicPerson : Bool
+  isPersonForSection9Four : Bool
+  section8TwoHorizontalApplicability : Prop
 
 inductive DiscriminationMode where
   | direct
@@ -2100,8 +2146,9 @@ structure DiscriminationClaim where
   unfair : Prop
 
 /-- Sections 9(3)–(4) prohibit unfair discrimination, not a merely alleged
-or non-occurring act. The actor selects the constitutional source of the
-prohibition: section 9(3) for the State and section 9(4) for any person. -/
+or non-occurring act. State capacity and section 9(4) person status are
+independent inputs; both routes may apply to the same actor where the law
+supports both classifications. -/
 def DiscriminationClaim.prohibited (d : DiscriminationClaim) : Prop :=
   d.discriminationOccurred ∧ d.unfair
 
@@ -2110,21 +2157,32 @@ inductive DiscriminationProhibitionSource where
   | section9Four
   deriving DecidableEq, Repr
 
-def DiscriminationClaim.prohibitionSource
-    (d : DiscriminationClaim) : DiscriminationProhibitionSource :=
-  match d.actor with
-  | .state => .section9Three
-  | .nonStatePerson => .section9Four
+def DiscriminationClaim.prohibitionSources
+    (d : DiscriminationClaim) : List DiscriminationProhibitionSource :=
+  (if d.actor.isStateActor then [.section9Three] else []) ++
+  (if d.actor.isPersonForSection9Four then [.section9Four] else [])
 
 theorem section9_three_state_prohibition_source
-    (d : DiscriminationClaim) (h : d.actor = .state) :
-    d.prohibitionSource = .section9Three := by
-  simp [DiscriminationClaim.prohibitionSource, h]
+    (d : DiscriminationClaim) (h : d.actor.isStateActor = true) :
+    DiscriminationProhibitionSource.section9Three ∈ d.prohibitionSources := by
+  simp [DiscriminationClaim.prohibitionSources, h]
 
 theorem section9_four_person_prohibition_source
-    (d : DiscriminationClaim) (h : d.actor = .nonStatePerson) :
-    d.prohibitionSource = .section9Four := by
-  simp [DiscriminationClaim.prohibitionSource, h]
+    (d : DiscriminationClaim) (h : d.actor.isPersonForSection9Four = true) :
+    DiscriminationProhibitionSource.section9Four ∈ d.prohibitionSources := by
+  simp [DiscriminationClaim.prohibitionSources, h]
+
+theorem section9_three_and_four_routes_can_overlap
+    (d : DiscriminationClaim)
+    (hState : d.actor.isStateActor = true)
+    (hPerson : d.actor.isPersonForSection9Four = true) :
+    d.prohibitionSources = [.section9Three, .section9Four] := by
+  simp [DiscriminationClaim.prohibitionSources, hState, hPerson]
+
+theorem section8_two_applicability_is_an_independent_actor_input
+    (d : DiscriminationClaim) :
+    d.actor.section8TwoHorizontalApplicability :=
+  d.actor.section8TwoHorizontalApplicability
 
 /-- Section 9(3) models the State's prohibition as applying to each person,
 to direct and indirect discrimination, and to one or more grounds. The
