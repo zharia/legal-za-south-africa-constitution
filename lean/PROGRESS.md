@@ -1,3 +1,9 @@
+## 22 December 2026 — Verification update
+
+- The combined Lean build and repository guards passed on commit `c05afe8c2479f59fcbac71c5960d6ad1f1832eee`, workflow run `51160164571`. This run includes the Preamble/Chapter 1 model refinements, corrected Section 13 theorem names and review-log references, U006 guard, and Chapter 2 audit-validator changes.
+- Deployment pre-check passed on run `51160166961`; the actual deploy-to-web-server job was skipped. No deployment is claimed.
+- The latest commit `3f4960e70552e21c43ed2406c796057c9ff95693` changes only audit/progress documentation after the passing code verification; its CI run `51160232642` was queued at this update.
+
 ## 22 December 2026 — Chapter 2 initial reconnaissance
 
 - Began the next constitutional tranche after the Preamble and Chapter 1. Inspected the 239 numbered Chapter 2 audit records, Chapter 2 source spans, Rights and Detailed Rights Lean modules, section 7 duty framework/matrix, unnumbered-text register and corresponding validators.
