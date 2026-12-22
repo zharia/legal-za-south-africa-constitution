@@ -23,8 +23,8 @@ def main() -> None:
             raise SystemExit("Invalid case-law register header")
         rows = list(reader)
 
-    if len(rows) != 21:
-        raise SystemExit(f"Expected twenty-one authority records, found {len(rows)}")
+    if len(rows) != 24:
+        raise SystemExit(f"Expected twenty-four authority records, found {len(rows)}")
     citations = set()
     for line, row in enumerate(rows, start=2):
         if any(not row[field].strip() for field in EXPECTED):
@@ -100,6 +100,15 @@ def main() -> None:
     fose = by_citation.get("[1997] ZACC 6")
     if fose is None or fose["integration_status"] != "INTERPRETIVE_LINEAGE_MODELLED" or "Interim Constitution s 7(4)(a)" not in fose["constitutional_provisions"] or "not as a direct interpretation" not in fose["proposition_recorded"] or "Section38RemedyAssessment" not in fose["model_link"]:
         raise SystemExit("Fose must retain its interim-Constitution remedial lineage qualification")
+    harksen = by_citation.get("[1997] ZACC 12")
+    if harksen is None or harksen["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "HarksenGroundAssessment" not in harksen["model_link"] or "interim Constitution" not in harksen["limitations"]:
+        raise SystemExit("Harksen discrimination sequence must be model-linked and retain its interim-Constitution lineage")
+    van_heerden = by_citation.get("[2004] ZACC 3")
+    if van_heerden is None or van_heerden["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "VanHeerdenSection9TwoAssessment" not in van_heerden["model_link"] or "Moseneke J's main judgment" not in van_heerden["limitations"]:
+        raise SystemExit("Van Heerden's three-limb section 9(2) majority test must be model-linked")
+    national_coalition = by_citation.get("[1998] ZACC 15")
+    if national_coalition is None or national_coalition["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "NationalCoalitionSubstantiveEqualityPrinciple" not in national_coalition["model_link"] or "interim Constitution" not in national_coalition["limitations"]:
+        raise SystemExit("National Coalition's substantive-equality proposition must be model-linked and historically qualified")
     targeted = sum(row["integration_status"] == "TARGETED_PROPOSITION_MODELLED" for row in rows)
     lineage = sum(row["integration_status"] == "INTERPRETIVE_LINEAGE_MODELLED" for row in rows)
     initial = sum(row["integration_status"] == "INITIAL_REFERENCE_ONLY" for row in rows)
