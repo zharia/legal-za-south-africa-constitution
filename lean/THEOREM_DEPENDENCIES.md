@@ -137,6 +137,12 @@ This is limited to the mother-to-child HIV transmission programme in order parag
 - `section35_every_accused_person_has_each_fair_trial_right` keeps the seventeen fair-trial rights in a separate accused-person catalogue.
 - The proofs do not resolve the substantive standards, procedural time calculations, legal-assistance thresholds, remedies, statutory implementation or case-specific application.
 
+### Sections 38–39: standing and interpretive catalogue integrity
+
+- `section38_standing_bases_are_distinct` supplements the five-standing-bases coverage theorem with a no-duplicates proof.
+- `section39_instructions_are_distinct`, `section39_founding_values_are_distinct`, `section39_development_tasks_are_distinct` and `section39_additional_right_sources_are_distinct` ensure the four interpretive catalogues cannot satisfy their cardinality/coverage checks through duplicate constructors.
+- These checks protect catalogue integrity; they do not determine standing in a real proceeding or resolve the substantive interpretation of the Bill of Rights.
+
 ### Section 37: emergency extension and protected-extent integrity
 
 - `valid_emergency_extension_follows_valid_declaration` prevents an extension record from standing alone without an underlying valid emergency declaration.
