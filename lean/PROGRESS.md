@@ -1,3 +1,11 @@
+## 22 December 2026 — Section 15 source-catalogue mapping
+
+- Added `Section15UniversalFreedoms.includedFreedom`, connecting each of the five source catalogue constructors (conscience, religion, thought, belief and opinion) to its own person-indexed entitlement.
+- Added `section15_every_included_freedom_is_universally_held` and `section15_freedom_catalogue_is_duplicate_free`. This closes a traceability gap; it does not expand the substantive right or treat the five listed freedoms as exhaustive.
+- Updated the Section 15 clause audit, review log and theorem-dependency CI guard.
+- The previous Lean run failed at the theorem-dependency guard because Section 12 anchors had been moved from `Rights.lean` to `Rights/Detailed.lean`; the check now points to the actual module. The new Section 15 anchor is also enforced. Verification of the latest commit is pending.
+- Next: complete the active Chapter 2 source-to-model pass, prioritising any catalogue/field mismatches and the unnumbered operative-text records; then audit current-law temporal semantics and provenance.
+
 ## 22 December 2026 — Sections 32–35 refinement
 
 - Section 32: added `Section32UniversalAccessToInformationEntitlement Person Information` with separate theorems for State-held information (no rights-purpose condition) and qualifying third-party information. Updated clause/review mappings.
