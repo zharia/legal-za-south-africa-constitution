@@ -1,3 +1,12 @@
+## 22 December 2026 — Chapter 2 sections 7–9 refinement
+
+- Section 7: renamed the conditional evidence model to `Section7DutyEvidenceAssessment`; its theorem now explicitly has applicability and evidence as premises. Updated clause and section review anchors, method documentation and ontology MAP-018. All 108 matrix cells remain UNASSESSED.
+- Section 8(3)(a): replaced the global legislation-gives-effect proposition with an extent-indexed `CommonLawRightsDevelopment Extent`. For each extent, the model distinguishes legislative coverage from the common-law application/development route. Updated the Chapter 2 clause and review records. The legal granularity of an extent and contextual common-law questions remain open.
+- Section 9(4): corrected the legislative-duty model to record enactment for the purpose of preventing/prohibiting unfair discrimination, rather than suggesting that actual prevention is guaranteed. Added separate theorem anchors for enactment and statutory purpose. Updated the Chapter 2 clause and review records.
+- Reviewed sections 8 and 9 against the pinned English source spans. Section 8(2)/(4) remain contextual/evaluative; the Pridwin model is bounded. Section 9(3)–(5) preserves the open-ended grounds, direct/indirect modes and rebuttable listed-ground presumption; substantive unfairness and evidential standards remain open.
+- Added these findings to `FORMALISATION_RECON_AUDIT.md`. All 239 Chapter 2 numbered rows remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- CI previously caught stale section 7 review-log anchors after the model rename; those references are now updated. Verification for the latest source and register changes is pending.
+
 ## 22 December 2026 — Milestone backlog activation and Chapter 2 refinements
 
 - Updated `MILESTONES.md` with a consolidated, ordered outstanding-work backlog. It is now the primary execution target: Chapter 2 semantic audit; Section 7 duty applicability/evidence; Section 12 inclusion structure; temporal/current-law semantics; primary-source provenance and hashes; clause-to-model semantic completeness; ontology/proof-strength audit; corpus/translations/schedules; and final bounded recheck with independent legal review.
