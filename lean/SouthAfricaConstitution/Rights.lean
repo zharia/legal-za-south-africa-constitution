@@ -792,6 +792,9 @@ def section38StandingBases : List StandingBasis :=
 theorem section38_has_five_standing_bases :
     section38StandingBases.length = 5 := by rfl
 
+theorem section38_standing_bases_are_distinct :
+    section38StandingBases.Nodup := by decide
+
 theorem section38_every_standing_basis_is_listed :
     ∀ basis : StandingBasis, basis ∈ section38StandingBases := by
   intro basis
@@ -894,6 +897,9 @@ def section39Instructions : List InterpretationInstruction :=
 theorem section39_has_three_instructions :
     section39Instructions.length = 3 := by rfl
 
+theorem section39_instructions_are_distinct :
+    section39Instructions.Nodup := by decide
+
 theorem section39_every_interpretive_instruction_is_listed :
     ∀ instruction : InterpretationInstruction,
       instruction ∈ section39Instructions := by
@@ -914,6 +920,9 @@ theorem section39_every_founding_value_is_listed :
     ∀ value : Section39FoundingValue, value ∈ section39FoundingValues := by
   intro value
   cases value <;> simp [section39FoundingValues]
+
+theorem section39_founding_values_are_distinct :
+    section39FoundingValues.Nodup := by decide
 
 /-- Section 39(1): a court, tribunal or forum must promote the named values
 and consider international law; foreign law is permissive, not mandatory. -/
@@ -963,6 +972,9 @@ theorem section39_every_development_task_is_listed :
   intro task
   cases task <;> simp [section39DevelopmentTasks]
 
+theorem section39_development_tasks_are_distinct :
+    section39DevelopmentTasks.Nodup := by decide
+
 structure Section39Development where
   task : Section39Task
   spiritPromoted : Prop
@@ -995,6 +1007,9 @@ theorem section39_every_additional_right_source_is_listed :
       source ∈ section39AdditionalRightSources := by
   intro source
   cases source <;> simp [section39AdditionalRightSources]
+
+theorem section39_additional_right_sources_are_distinct :
+    section39AdditionalRightSources.Nodup := by decide
 
 structure AdditionalRight where
   source : AdditionalRightSource
