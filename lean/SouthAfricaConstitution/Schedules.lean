@@ -2775,6 +2775,7 @@ structure Schedule6AnnexureA where
   partyDissolutionOrCessationSeatsReallocatedToRemainingParties : Prop
   dissolvedPartySeatsTreatedAsForfeitedAndReallocatedUnderItem7Or14 : Prop
   partyMayChangeNameDespiteSections47And106 : Prop
+  previousSchedule2Item23AReplacedByPartyNameRule : Prop
   permanentNCOPDelegateAppointmentCausesLegislatureMembershipLoss : Prop
   existingPartyMayChangeName : Prop
   items24And26Deleted : Prop
@@ -2803,6 +2804,7 @@ def Schedule6AnnexureA.valid (a : Schedule6AnnexureA) : Prop :=
   a.partyDissolutionOrCessationSeatsReallocatedToRemainingParties ∧
   a.dissolvedPartySeatsTreatedAsForfeitedAndReallocatedUnderItem7Or14 ∧
   a.partyMayChangeNameDespiteSections47And106 ∧
+  a.previousSchedule2Item23AReplacedByPartyNameRule ∧
   a.permanentNCOPDelegateAppointmentCausesLegislatureMembershipLoss ∧
   a.existingPartyMayChangeName ∧
   a.items24And26Deleted ∧ a.commissionAndNewConstitutionDefinitionsUpdated ∧
