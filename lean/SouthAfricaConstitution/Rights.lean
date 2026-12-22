@@ -1305,6 +1305,21 @@ inductive EmergencyThreat where
   | otherPublicEmergency
   deriving DecidableEq, Repr
 
+def emergencyThreatCategories : List EmergencyThreat :=
+  [ .war, .invasion, .generalInsurrection, .disorder
+  , .naturalDisaster, .otherPublicEmergency ]
+
+theorem emergency_threat_catalogue_has_six_distinct_categories :
+    emergencyThreatCategories.length = 6 ∧
+      emergencyThreatCategories.Nodup := by
+  exact ⟨by rfl, by decide⟩
+
+theorem every_emergency_threat_category_is_listed :
+    ∀ category : EmergencyThreat,
+      category ∈ emergencyThreatCategories := by
+  intro category
+  cases category <;> simp [emergencyThreatCategories]
+
 /-- Section 37(1): threat, statutory authority and necessity are cumulative. -/
 structure EmergencyDeclaration where
   authorisedByActOfParliament : Prop
