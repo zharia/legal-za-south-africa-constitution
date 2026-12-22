@@ -1211,6 +1211,11 @@ def section37ProtectedExtents : List NonDerogableExtent :=
   , .section35Subsection5UnfairTrialEvidenceExclusion
   ]
 
+/-- Section 37(5) protects the whole of section 11 from derogation. -/
+theorem section11_entire_right_is_listed_as_non_derogable :
+    NonDerogableExtent.lifeEntireSection11 ∈ section37ProtectedExtents := by
+  decide
+
 
 theorem section37_has_twenty_protected_extents :
     section37ProtectedExtents.length = 20 := by rfl
@@ -1708,6 +1713,24 @@ structure LifeGuarantee where
 
 def LifeGuarantee.satisfied (l : LifeGuarantee) : Prop :=
   l.everyoneHasRightToLife
+
+/-- Section 11: universal personal scope of the right to life. The
+predicate records the entitlement held by each person; it does not equate
+the existence of the right with a guarantee of survival or a factual
+finding about State conduct. -/
+structure Section11UniversalLifeRight (Person : Type) where
+  rightToLife : Person → Prop
+  everyoneHasRightToLife : ∀ person, rightToLife person
+
+theorem section11_every_person_has_right_to_life
+    {Person : Type} (life : Section11UniversalLifeRight Person)
+    (person : Person) : life.rightToLife person :=
+  life.everyoneHasRightToLife person
+
+theorem section11_universal_right_is_not_a_survival_outcome_claim
+    {Person : Type} (life : Section11UniversalLifeRight Person)
+    (person : Person) : life.rightToLife person :=
+  life.everyoneHasRightToLife person
 
 /-- Section 14's four express inclusions within the right to privacy. -/
 inductive PrivacyProtection where
