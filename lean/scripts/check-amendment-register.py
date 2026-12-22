@@ -68,12 +68,13 @@ def check_chronological_replay_matrix() -> None:
         + [f"A12-{n:02d}" for n in range(1, 6)]
         + [f"A13-{n:02d}" for n in range(1, 3)]
         + [f"A14-{n:02d}" for n in range(1, 8)]
+        + [f"A15-{n:02d}" for n in range(1, 6)]
     )
     actual_ids = [row.get("instrument_id", "") for row in rows]
     if actual_ids != expected_ids:
         raise SystemExit(
-            "AMENDMENT_REPLAY.tsv must contain the ordered 81-effect replay "
-            "for Amendments 1–14; found " + str(actual_ids)
+            "AMENDMENT_REPLAY.tsv must contain the ordered 86-effect replay "
+            "for Amendments 1–15; found " + str(actual_ids)
         )
     required = (
         "act", "gazette_date", "effective_date", "target", "change_kind",
@@ -350,9 +351,43 @@ def check_chronological_replay_matrix() -> None:
         "fourteenth_amendment_schedule3_item4_equal_vote_tie_requires_democratic_allocation",
         "fourteenth_amendment_schedule3_item3_uses_descending_votes_outside_exceptions",
     ])
+    # Fifteenth Amendment: Gazette publication and proclamation commencement
+    # are distinct. Proclamation R22 (GG 32130) fixed 17 April 2009.
+    for number in range(1, 6):
+        row = by_id[f"A15-{number:02d}"]
+        if row["gazette_date"] != "2009-01-09" or row["effective_date"] != "2009-04-17":
+            raise SystemExit(f"{row['instrument_id']} must record Gazette 9 January and commencement 17 April 2009")
+        if "const15th_2008gg.pdf" not in row["primary_source"] or "constitution-fifteenth-amendment-act-commencement" not in row["primary_source"]:
+            raise SystemExit(f"{row['instrument_id']} must cite the official Act and Proclamation R22")
+    if "Schedule 6A" not in by_id["A15-01"]["operative_effect"] or "Fourteenth Amendment" not in by_id["A15-01"]["subsequent_history"]:
+        raise SystemExit("A15-01 must preserve the consequential removal after the Fourteenth Amendment")
+    if "Schedule 6A" not in by_id["A15-02"]["operative_effect"] or "Fourteenth Amendment" not in by_id["A15-02"]["subsequent_history"]:
+        raise SystemExit("A15-02 must preserve the residual section 47 party-departure exception removal")
+    if "Schedule 6A" not in by_id["A15-03"]["operative_effect"] or "renumbered Schedule 6B" not in by_id["A15-03"]["subsequent_history"]:
+        raise SystemExit("A15-03 must preserve the enacted Schedule 6A wording and distinct Schedule 6B lineage")
+    if "national legislation" not in by_id["A15-04"]["operative_effect"]:
+        raise SystemExit("A15-04 must preserve the national-legislation vacancy rule")
+    if "Schedule 6B" not in by_id["A15-05"]["target"] or "Fourteenth Amendment" not in by_id["A15-05"]["subsequent_history"]:
+        raise SystemExit("A15-05 must distinguish municipal Schedule 6B from national/provincial Schedule 6A")
+
+    require("SouthAfricaConstitution/Parliament.lean", [
+        "FifteenthAmendmentNationalAssemblyFloorCrossing.valid",
+        "fifteenth_amendment_removes_national_assembly_schedule6a_qualification",
+        "fifteenth_amendment_removes_national_assembly_party_departure_exception",
+    ])
+    require("SouthAfricaConstitution/LocalGovernment.lean", [
+        "FifteenthAmendmentMunicipalCouncilRules.valid",
+        "fifteenth_amendment_removes_section157_schedule_qualification",
+        "fifteenth_amendment_requires_national_legislation_for_municipal_vacancies",
+        "fifteenth_amendment_repeals_municipal_schedule6b",
+    ])
+    require("SouthAfricaConstitution/Schedules.lean", [
+        "FifteenthAmendmentSchedule6BRepeal.valid",
+        "fifteenth_amendment_schedule6b_repeal_preserves_distinct_lineage",
+    ])
     print(
-        "Validated chronological amendment replay for 81 effects across the "
-        "First to Fourteenth Amendment Acts; later amendments and legal review remain open."
+        "Validated chronological amendment replay for 86 effects across the "
+        "First to Fifteenth Amendment Acts; later amendments and legal review remain open."
     )
 
 
