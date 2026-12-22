@@ -130,6 +130,13 @@ This is limited to the mother-to-child HIV transmission programme in order parag
 - `section34_everyone_has_fair_public_hearing_for_legal_dispute` proves the universal holder/dispute rule for disputes capable of resolution by application of law.
 - These structures do not decide the meaning of information, the substantive administrative-action tests, the appropriateness/independence of a particular tribunal, or case-specific remedies.
 
+### Section 35: arrested, detained and accused holder classes
+
+- `section35_arrested_and_detained_rights_partition_the_catalogue` proves the twelve arrest/detention categories split into six arrested-person rights and six detained-person rights.
+- `section35_every_arrested_person_has_each_arrest_right` and `section35_every_detained_person_has_each_detention_right` quantify the appropriate rights over their respective holder classes.
+- `section35_every_accused_person_has_each_fair_trial_right` keeps the seventeen fair-trial rights in a separate accused-person catalogue.
+- The proofs do not resolve the substantive standards, procedural time calculations, legal-assistance thresholds, remedies, statutory implementation or case-specific application.
+
 ### Section 36: limitation assessment
 
 - section36Factors
