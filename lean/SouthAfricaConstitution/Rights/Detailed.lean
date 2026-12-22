@@ -925,6 +925,15 @@ def section24EnvironmentalMeasures : List EnvironmentalMeasure :=
 theorem section24_has_three_environmental_measures :
     section24EnvironmentalMeasures.length = 3 := by rfl
 
+theorem section24_environmental_measure_catalogue_is_duplicate_free :
+    section24EnvironmentalMeasures.Nodup := by decide
+
+theorem section24_every_environmental_measure_is_listed :
+    ∀ measure : EnvironmentalMeasure,
+      measure ∈ section24EnvironmentalMeasures := by
+  intro measure
+  cases measure <;> simp [section24EnvironmentalMeasures]
+
 /-- The section 24(b) protection programme keeps the two constitutional
 forms of measures distinct. Each of the three textual aims must be addressed
 by at least one of those forms; the final development qualification remains
@@ -990,6 +999,18 @@ theorem section24_ecologically_sustainable_development_retains_justifiable_devel
     right.economicAndSocialDevelopmentJustifiablyPromoted := by
   rcases h with ⟨_, _, _, _, _, _, hDevelopment⟩
   exact hDevelopment
+
+theorem section24_sustainable_development_measure_retains_justifiable_development_qualification
+    (right : EnvironmentalRight) (h : right.guaranteed) :
+    (EnvironmentalMeasure.secureEcologicallySustainableDevelopmentAndResourceUse ∈
+      right.reasonableLegislativeMeasures ∨
+     EnvironmentalMeasure.secureEcologicallySustainableDevelopmentAndResourceUse ∈
+      right.reasonableOtherMeasures) ∧
+      right.economicAndSocialDevelopmentJustifiablyPromoted := by
+  rcases h with ⟨_, _, _, _, _, hMeasures, hDevelopment⟩
+  exact ⟨hMeasures
+    .secureEcologicallySustainableDevelopmentAndResourceUse
+    (by simp [section24EnvironmentalMeasures]), hDevelopment⟩
 
 /-- Section 25(1)–(3): deprivation, expropriation and compensation are
 separate legal questions. -/
