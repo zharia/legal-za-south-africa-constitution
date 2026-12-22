@@ -97,6 +97,8 @@ CHAIN_ANCHORS = {
         "section15_every_included_freedom_is_universally_held",
         "section15_freedom_catalogue_is_duplicate_free",
         "section16_every_included_form_is_universally_held",
+        "section17_activity_catalogue_is_duplicate_free",
+        "section17_every_activity_constructor_is_listed",
         "section19_universal_electoral_model_instantiates_compact_record",
         "section23_every_trade_union_has_collective_bargaining_right",
         "section25_universal_property_model_instantiates_compact_record",
