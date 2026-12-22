@@ -1353,6 +1353,29 @@ def section28ChildRights : List ChildRight :=
   , .stateFundedLegalPractitionerWhereSubstantialInjusticeWouldOtherwiseResult
   , .notUsedDirectlyInArmedConflict, .protectedDuringArmedConflict ]
 
+theorem section28_has_thirteen_distinct_listed_rights :
+    section28ChildRights.length = 13 ∧ section28ChildRights.Nodup := by
+  exact ⟨by rfl, by decide⟩
+
+/-- Section 28(1): every child holds each of the enumerated rights. The
+right predicate is indexed by both the child and the catalogue constructor,
+so separate paragraphs are not collapsed into one undifferentiated claim. -/
+structure Section28UniversalChildRightsEntitlement (Person : Type) where
+  isChild : Person → Prop
+  holdsListedRight : ChildRight → Person → Prop
+  everyChildHoldsEveryListedRight :
+    ∀ person, isChild person →
+      ∀ right, right ∈ section28ChildRights →
+        holdsListedRight right person
+
+theorem section28_every_child_holds_each_listed_right
+    {Person : Type} (rights : Section28UniversalChildRightsEntitlement Person)
+    (person : Person) (hChild : rights.isChild person)
+    (right : ChildRight) (hListed : right ∈ section28ChildRights) :
+    rights.holdsListedRight right person :=
+  rights.everyChildHoldsEveryListedRight person hChild right hListed
+
+
 /-- Section 28(1)(f): work or services are prohibited where either the
 age-inappropriateness or the specified risk condition is present. -/
 structure ChildLabourProtection where
@@ -1411,8 +1434,22 @@ def ChildArmedConflictProtection.compliant
   ¬ a.childUsedDirectlyInArmedConflict ∧
   (a.armedConflictOccurs → a.childProtectedDuringArmedConflict)
 
+/-- Section 28(2): the best-interests principle applies in every matter
+concerning a child. Its application is modelled conditionally on that
+jurisdictional/contextual trigger, not as a free-standing conclusion about
+matters that do not concern a child. -/
 structure ChildBestInterests where
-  paramountInEveryMatterConcerningChild : Prop
+  matterConcernsChild : Prop
+  child'sBestInterestsAreParamount : Prop
+
+def ChildBestInterests.applies (b : ChildBestInterests) : Prop :=
+  b.matterConcernsChild → b.child'sBestInterestsAreParamount
+
+theorem section28_best_interests_are_paramount_when_matter_concerns_child
+    (b : ChildBestInterests) (h : b.applies)
+    (hMatter : b.matterConcernsChild) :
+    b.child'sBestInterestsAreParamount :=
+  h hMatter
 
 /-- Section 28(3): age is measured in completed years for this abstract
 age predicate; production applications should use date-of-birth arithmetic. -/
