@@ -72,8 +72,8 @@ def check_chronological_replay_matrix() -> None:
     actual_ids = [row.get("instrument_id", "") for row in rows]
     if actual_ids != expected_ids:
         raise SystemExit(
-            "AMENDMENT_REPLAY.tsv must contain the ordered 74-effect replay "
-            "for Amendments 1–13; found " + str(actual_ids)
+            "AMENDMENT_REPLAY.tsv must contain the ordered 81-effect replay "
+            "for Amendments 1–14; found " + str(actual_ids)
         )
     required = (
         "act", "gazette_date", "effective_date", "target", "change_kind",
