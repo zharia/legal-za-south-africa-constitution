@@ -197,6 +197,29 @@ structure Section13UniversalProhibitions (Person : Type) where
   noOneIsSubjectedToServitude : ∀ person, notSubjectedToServitude person
   noOneIsSubjectedToForcedLabour : ∀ person, notSubjectedToForcedLabour person
 
+/-- Link each of the three source categories to its universal person-level
+prohibition. This mapping preserves the distinct categories without
+attempting to define their legal boundaries. -/
+def Section13UniversalProhibitions.includedProhibition
+    {Person : Type} (r : Section13UniversalProhibitions Person) :
+    Section13Prohibition → Person → Prop
+  | .slavery => r.notSubjectedToSlavery
+  | .servitude => r.notSubjectedToServitude
+  | .forcedLabour => r.notSubjectedToForcedLabour
+
+theorem section13_every_included_prohibition_is_universal
+    {Person : Type} (r : Section13UniversalProhibitions Person) :
+    ∀ prohibition person, r.includedProhibition prohibition person := by
+  intro prohibition person
+  cases prohibition with
+  | slavery => exact r.noOneIsSubjectedToSlavery person
+  | servitude => exact r.noOneIsSubjectedToServitude person
+  | forcedLabour => exact r.noOneIsSubjectedToForcedLabour person
+
+theorem section13_prohibition_catalogue_is_duplicate_free :
+    section13Prohibitions.Nodup := by
+  decide
+
 theorem section13_no_one_is_subject_to_slavery
     {Person : Type} (r : Section13UniversalProhibitions Person)
     (person : Person) : r.notSubjectedToSlavery person :=
