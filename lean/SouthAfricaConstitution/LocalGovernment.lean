@@ -1332,6 +1332,7 @@ structure EighthAmendmentCouncilPartyChange where
   councillorJoinsNewParty : Prop
   originalPartySeats : Nat
   participatingCouncillors : Nat
+  participatingCouncillorsCeasedOriginalPartyDuringWindow : Prop
   tenPercentThresholdApplies : Prop
   permittedWindow : Prop
   requiredWrittenElectoralCommissionNotice : Prop
@@ -1347,7 +1348,8 @@ def EighthAmendmentCouncilPartyChange.valid
   c.permittedWindow ∧
   (c.tenPercentThresholdApplies →
     c.originalPartySeats > 0 ∧
-    c.participatingCouncillors * 10 ≥ c.originalPartySeats) ∧
+    c.participatingCouncillors * 10 ≥ c.originalPartySeats ∧
+    c.participatingCouncillorsCeasedOriginalPartyDuringWindow) ∧
   c.requiredWrittenElectoralCommissionNotice ∧
   (c.councillorJoinsNewParty → c.partyAcceptanceConfirmedInWriting) ∧
   c.seatOrWardReallocationRecorded
@@ -1359,6 +1361,7 @@ structure EighthAmendmentCouncilPartyReorganisation where
   originalPartyRepresentedInCouncil : Prop
   originalPartySeats : Nat
   departingSubdivisionCouncillors : Nat
+  departingSubdivisionCouncillorsLeftOriginalPartyDuringWindow : Prop
   subdivisionOccurs : Prop
   permittedWindow : Prop
   mergerOrSubdivisionNotifiedInWritingToElectoralCommission : Prop
@@ -1372,7 +1375,8 @@ def EighthAmendmentCouncilPartyReorganisation.valid
   r.permittedWindow ∧
   (r.subdivisionOccurs →
     r.originalPartySeats > 0 ∧
-    r.departingSubdivisionCouncillors * 10 ≥ r.originalPartySeats) ∧
+    r.departingSubdivisionCouncillors * 10 ≥ r.originalPartySeats ∧
+    r.departingSubdivisionCouncillorsLeftOriginalPartyDuringWindow) ∧
   r.mergerOrSubdivisionNotifiedInWritingToElectoralCommission ∧
   r.councillorsIdentifiedAndPartyAcceptanceConfirmed ∧
   r.councilMembershipRetained ∧ r.seatsReallocatedToResultingParty
