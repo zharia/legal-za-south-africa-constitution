@@ -62,6 +62,12 @@ def section41Principles : List CooperativeGovernmentPrinciple :=
 theorem section41_has_eight_principal_duties :
     section41Principles.length = 8 := by rfl
 
+theorem section41_every_principal_duty_is_listed :
+    ∀ principle : CooperativeGovernmentPrinciple,
+      principle ∈ section41Principles := by
+  intro principle
+  cases principle <;> simp [section41Principles]
+
 /-- Section 41(1)(h)(i)–(vi): the concrete forms of good-faith co-operation. -/
 inductive CooperationMechanism where
   | fosterFriendlyRelations
@@ -80,6 +86,12 @@ def section41CooperationMechanisms : List CooperationMechanism :=
 theorem section41_has_six_cooperation_mechanisms :
     section41CooperationMechanisms.length = 6 := by rfl
 
+theorem section41_every_cooperation_mechanism_is_listed :
+    ∀ mechanism : CooperationMechanism,
+      mechanism ∈ section41CooperationMechanisms := by
+  intro mechanism
+  cases mechanism <;> simp [section41CooperationMechanisms]
+
 /-- Section 41(1)(h)(iii) contains two distinct actions: informing and consulting. -/
 inductive CooperationInformationAction where
   | informOtherSpheresOfCommonInterest
@@ -93,6 +105,12 @@ def section41InformationActions : List CooperationInformationAction :=
 theorem section41_h_iii_has_two_information_actions :
     section41InformationActions.length = 2 := by rfl
 
+theorem section41_every_information_action_is_listed :
+    ∀ action : CooperationInformationAction,
+      action ∈ section41InformationActions := by
+  intro action
+  cases action <;> simp [section41InformationActions]
+
 /-- Section 41(1)(g) expressly identifies three dimensions of another sphere's integrity. -/
 inductive SphereIntegrityDimension where
   | geographical
@@ -105,6 +123,12 @@ def section41IntegrityDimensions : List SphereIntegrityDimension :=
 
 theorem section41_g_has_three_integrity_dimensions :
     section41IntegrityDimensions.length = 3 := by rfl
+
+theorem section41_every_integrity_dimension_is_listed :
+    ∀ dimension : SphereIntegrityDimension,
+      dimension ∈ section41IntegrityDimensions := by
+  intro dimension
+  cases dimension <;> simp [section41IntegrityDimensions]
 
 /-- The three non-encroachment dimensions are retained separately. -/
 structure SphereIntegrity where
