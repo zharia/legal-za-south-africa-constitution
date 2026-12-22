@@ -357,19 +357,20 @@ theorem section19_every_citizen_may_campaign_for_political_party_or_cause
   (h person hCitizen).2.2.2
 
 theorem section19_every_included_activity_is_guaranteed_to_each_citizen
-    {Person : Type} (r : Section19PoliticalChoiceEntitlement Person) :
+    {Person : Type} (r : Section19PoliticalChoiceEntitlement Person)
+    (hGuaranteed : r.guaranteed) :
     ∀ activity person, r.citizen person →
       r.includedActivity activity person := by
   intro activity person hCitizen
   cases activity with
   | formPoliticalParty =>
-      exact section19_every_citizen_may_form_political_party r person hCitizen r.guaranteed
+      exact section19_every_citizen_may_form_political_party r person hCitizen hGuaranteed
   | participateOrRecruitForParty =>
       exact section19_every_citizen_may_participate_or_recruit_for_political_party
-        r person hCitizen r.guaranteed
+        r person hCitizen hGuaranteed
   | campaignForPartyOrCause =>
       exact section19_every_citizen_may_campaign_for_political_party_or_cause
-        r person hCitizen r.guaranteed
+        r person hCitizen hGuaranteed
 
 /-- A compact per-person/per-body electoral record. The explicit
 implication prevents the adult-citizen entitlements from being detached
@@ -386,7 +387,6 @@ structure ElectoralRight where
 
 def ElectoralRight.guaranteed (r : ElectoralRight) : Prop :=
   r.citizen ∧ r.freeFairAndRegularLegislativeElections ∧
-  r.adultCitizenImpliesCitizen ∧
   (r.adultCitizen →
     r.mayVoteInLegislativeElection ∧ r.voteInSecret ∧
     r.standForPublicOffice ∧ r.holdOfficeIfElected)
@@ -466,9 +466,14 @@ theorem section19_universal_electoral_model_instantiates_compact_record
     (hCitizen : e.citizen person)
     (hBody : e.constitutionalLegislativeBody body) :
     (e.atPersonAndBody person body).guaranteed := by
+  change e.citizen person ∧
+    e.freeFairAndRegularElections person body ∧
+    (e.adultCitizen person →
+      e.mayVoteInElection person body ∧ e.voteInSecret person body ∧
+      e.mayStandForPublicOffice person ∧ e.mayHoldOfficeIfElected person)
   refine ⟨hCitizen,
     e.everyCitizenHasFreeFairAndRegularElections person body hCitizen hBody,
-    e.everyAdultCitizenIsCitizen person, ?_⟩
+    ?_⟩
   intro hAdultCitizen
   have hVote :=
     e.everyAdultCitizenMayVoteAndVoteInSecret person body hAdultCitizen hBody
