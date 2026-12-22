@@ -1,3 +1,9 @@
+## 22 December 2026 — Section 8(1) institutional-reference catalogue completeness
+
+- Added `section8_every_named_institutional_reference_is_listed` to prove that every constructor in the four-label Section 8(1) institutional-reference type appears in its catalogue.
+- The existing duplicate-free theorem and four-entry list-length theorem remain separate. The model asserts distinct textual references, not mutually exclusive real-world institutional membership.
+- Updated the Section 8 audit anchors, remediation queue, review log and ontology mapping. This closes catalogue completeness only; classification of particular institutions and bodies remains open.
+
 ## 22 December 2026 — Section 7/8 tranche verification
 
 - Lean CI passed on commit `e0263302cd5ca6dfea08213d923465316e221d9` (run [51180677355](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51180677355)): all 37 build targets and configured repository guards passed.
