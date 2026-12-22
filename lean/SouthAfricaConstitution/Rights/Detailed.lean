@@ -656,6 +656,61 @@ theorem housingEvictionRequiresCourtOrderAndCircumstances
       r.allRelevantCircumstancesConsideredBeforeOrder :=
   h.2.2.2.1 hEviction
 
+
+/-- Section 21: movement and exit belong to everyone; entry, remaining,
+residence and passport rights are reserved by the text to citizens. -/
+structure Section21UniversalMovementAndResidenceEntitlement (Person : Type) where
+  citizen : Person → Prop
+  hasFreedomOfMovement : Person → Prop
+  mayLeaveRepublic : Person → Prop
+  mayEnterRepublic : Person → Prop
+  mayRemainInRepublic : Person → Prop
+  mayResideAnywhereInRepublic : Person → Prop
+  hasRightToPassport : Person → Prop
+  universalMovement : ∀ person, hasFreedomOfMovement person
+  universalExit : ∀ person, mayLeaveRepublic person
+  citizenEntryResidencePassport :
+    ∀ person, citizen person →
+      mayEnterRepublic person ∧
+      mayRemainInRepublic person ∧
+      mayResideAnywhereInRepublic person ∧
+      hasRightToPassport person
+
+theorem section21_everyone_has_freedom_of_movement
+    {Person : Type} (right : Section21UniversalMovementAndResidenceEntitlement Person)
+    (person : Person) :
+    right.hasFreedomOfMovement person :=
+  right.universalMovement person
+
+theorem section21_everyone_may_leave_the_republic
+    {Person : Type} (right : Section21UniversalMovementAndResidenceEntitlement Person)
+    (person : Person) :
+    right.mayLeaveRepublic person :=
+  right.universalExit person
+
+theorem section21_every_citizen_may_enter_the_republic
+    {Person : Type} (right : Section21UniversalMovementAndResidenceEntitlement Person)
+    (person : Person) (hCitizen : right.citizen person) :
+    right.mayEnterRepublic person :=
+  (right.citizenEntryResidencePassport person hCitizen).1
+
+theorem section21_every_citizen_may_remain_in_the_republic
+    {Person : Type} (right : Section21UniversalMovementAndResidenceEntitlement Person)
+    (person : Person) (hCitizen : right.citizen person) :
+    right.mayRemainInRepublic person :=
+  (right.citizenEntryResidencePassport person hCitizen).2.1
+
+theorem section21_every_citizen_may_reside_anywhere_in_the_republic
+    {Person : Type} (right : Section21UniversalMovementAndResidenceEntitlement Person)
+    (person : Person) (hCitizen : right.citizen person) :
+    right.mayResideAnywhereInRepublic person :=
+  (right.citizenEntryResidencePassport person hCitizen).2.2.1
+
+theorem section21_every_citizen_has_right_to_a_passport
+    {Person : Type} (right : Section21UniversalMovementAndResidenceEntitlement Person)
+    (person : Person) (hCitizen : right.citizen person) :
+    right.hasRightToPassport person :=
+  (right.citizenEntryResidencePassport person hCitizen).2.2.2
 theorem housingProtectionWithoutEvictionDoesNotDemandCourtOrder
     (r : HousingRight)
     (hAccess : r.accessToAdequateHousing)

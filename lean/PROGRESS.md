@@ -2154,3 +2154,12 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - Preserved the source's precise holder boundary: section 20 protects citizens; no parallel protection is inferred for non-citizens.
 - Updated unnumbered-text record U009 and the existing section 20 review entry. The record remains MODEL_SCOPE_RECONCILED / HISTORICAL_SOURCE_ONLY; citizenship legislation, acquisition/loss/restoration rules, precedent, current-law reconciliation and factual application remain open.
 - Final Lean and repository verification is pending.
+
+
+## Section 21 — universal movement and citizen-specific residence rights (22 December 2026)
+
+- Rechecked `en/02.md` lines 113–116 and the existing section-level `MovementAndResidenceRight` model.
+- Added `Section21UniversalMovementAndResidenceEntitlement (Person)`, explicitly quantifying freedom of movement and the right to leave the Republic over every person, while retaining the citizen condition for entry, remaining, residence anywhere in the Republic and the right to a passport.
+- Added six direct projection theorems covering each distinct entitlement. No citizenship condition is imposed on subsections (1) and (2), and no section 21 entry/residence/passport entitlement is inferred for non-citizens.
+- Updated all four Chapter 2 audit and remediation rows and the existing section 21 review entry. All four remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Remaining work includes statutory and doctrinal treatment of border control, immigration, residence and passports; lawful restrictions, section 36, binding precedent, current-law/amendment reconciliation and fact-specific application. Final verification is pending.

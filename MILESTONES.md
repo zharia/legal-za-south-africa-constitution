@@ -535,3 +535,10 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - Added a universally quantified, citizen-specific prohibition on deprivation of citizenship, with a direct theorem for an arbitrary citizen.
 - Updated U009 and the existing section 20 review log; retained the boundary that the section does not create a corresponding non-citizen entitlement.
 - Current-law, statutory and fact-specific citizenship questions remain unassessed.
+
+
+## 22 December 2026 — Section 21 movement and residence formalisation
+
+- Added a person-indexed model for the two universal rights and four citizen-specific rights in section 21, with six direct proof projections.
+- Updated all four Chapter 2 audit and remediation records and the existing section-level review entry. Preserved the exact difference between “everyone” and “every citizen”.
+- Legal restrictions, border-control and immigration legislation, current-law reconciliation and factual application remain open.
