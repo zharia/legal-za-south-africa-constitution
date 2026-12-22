@@ -131,7 +131,7 @@ def main() -> None:
         raise SystemExit("H v Fetal Assessment Centre must remain a bounded section 12(2)(a)-(b) contextual authority pointer")
     if "no section 7(2) duty cell assigned" not in h_fetal["model_link"] or "not a holding" not in h_fetal["limitations"]:
         raise SystemExit("H v Fetal Assessment Centre must not be represented as a section 7(2) duty or direct section 12 infringement holding")
-    if (targeted, lineage, initial) != (13, 1, 7):
+    if (targeted, lineage, initial) != (16, 1, 7):
         raise SystemExit(f"Unexpected bounded case-law integration counts: {(targeted, lineage, initial)}")
     print(f"Validated {len(rows)} Constitutional Court authority records: {targeted} targeted propositions modelled, {lineage} interpretive-lineage model, {initial} initial references; none is represented as fully integrated.")
 
