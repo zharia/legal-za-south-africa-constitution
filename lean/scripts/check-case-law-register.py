@@ -24,7 +24,7 @@ def main() -> None:
         rows = list(reader)
 
     if len(rows) != 28:
-        raise SystemExit(f"Expected twenty-four authority records, found {len(rows)}")
+        raise SystemExit(f"Expected twenty-eight authority records, found {len(rows)}")
     citations = set()
     for line, row in enumerate(rows, start=2):
         if any(not row[field].strip() for field in EXPECTED):
@@ -110,11 +110,11 @@ def main() -> None:
     if national_coalition is None or national_coalition["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "NationalCoalitionSubstantiveEqualityPrinciple" not in national_coalition["model_link"] or "interim Constitution" not in national_coalition["limitations"]:
         raise SystemExit("National Coalition's substantive-equality proposition must be model-linked and historically qualified")
     mahlangu = by_citation.get("[2020] ZACC 24")
-    if mahlangu is None or mahlangu["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "HarksenClaimBasis" not in mahlangu["model_link"] or "MahlanguIntersectionalImpactAssessment" not in mahlangu["model_link"]:
-        raise SystemExit("Mahlangu's section 9(1)/(3) route distinction and impact model must be linked")
+    if mahlangu is None or mahlangu["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "MahlanguJaftaDissentClaimBasis" not in mahlangu["model_link"] or "MahlanguIntersectionalImpactAssessment" not in mahlangu["model_link"] or "Jafta J's dissent" not in mahlangu["limitations"]:
+        raise SystemExit("Mahlangu must preserve the majority intersectionality analysis and identify the rationality-route proposition as Jafta J's dissent")
     daniels = by_citation.get("[2017] ZACC 13")
-    if daniels is None or daniels["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "DanielsHorizontalEqualityPrinciple" not in daniels["model_link"] or "section 8(2)" not in daniels["limitations"]:
-        raise SystemExit("Daniels horizontal-equality principle must retain section 8(2) applicability limits")
+    if daniels is None or daniels["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "DanielsMadlangaMajorityHorizontalApplication" not in daniels["model_link"] or "DanielsJaftaDissentHorizontalEqualityPrinciple" not in daniels["model_link"] or "Jafta J's narrower negative-duty-only position is dissenting reasoning" not in daniels["limitations"]:
+        raise SystemExit("Daniels majority and dissent must have separate horizontal-application models")
     pillay = by_citation.get("[2007] ZACC 21")
     if pillay is None or pillay["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "PillayEqualityActRoute" not in pillay["model_link"] or "EqualityActSection14Assessment" not in pillay["model_link"]:
         raise SystemExit("Pillay's Equality Act statutory route and fairness framework must be linked")
