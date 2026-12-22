@@ -3,7 +3,7 @@
 **Status date:** 22 December 2026 — formalisation audit backlog activated; Chapter 2 refinement underway  
 **Canonical plan:** this file  
 **Execution branch:** `master`  
-**Overall status:** IN PROGRESS — amendment replay closed (101 effects / 18 Acts); primary work target is the outstanding formalisation audit backlog below. Chapter 2 semantic work is active through sections 38–39; full source-to-model completeness and current-law reconciliation remain outstanding.
+**Overall status:** IN PROGRESS — amendment replay closed (101 effects / 18 Acts); primary work target is the outstanding formalisation audit backlog below. Chapter 2 semantic work is active through sections 37–39; full source-to-model completeness and current-law reconciliation remain outstanding.
 
 ## Objective and scope boundary
 
