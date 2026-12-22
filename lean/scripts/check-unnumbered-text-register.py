@@ -22,12 +22,12 @@ def main() -> None:
             raise SystemExit("Invalid unnumbered-text register header")
         rows = list(reader)
 
-    if len(rows) != 121:
-        raise SystemExit(f"Expected 121 unnumbered source records; found {len(rows)}")
+    if len(rows) != 124:
+        raise SystemExit(f"Expected 124 unnumbered source records; found {len(rows)}")
     ids = [row["record_id"] for row in rows]
-    expected_ids = [f"U{number:03d}" for number in range(1, 122)]
+    expected_ids = [f"U{number:03d}" for number in range(1, 125)]
     if ids != expected_ids:
-        raise SystemExit("Unnumbered source record IDs must be contiguous U001–U121")
+        raise SystemExit("Unnumbered source record IDs must be contiguous U001–U124")
 
     allowed_record_kinds = {
         "UNNUMBERED_OPERATIVE_TEXT",
@@ -56,6 +56,49 @@ def main() -> None:
         if status == "SOURCE_METADATA_CLASSIFIED" and row["record_kind"] != "AMENDMENT_OR_COMMENCEMENT_PROVENANCE_NOTE":
             raise SystemExit(f"{row['record_id']} metadata classification does not match its record kind")
 
+    section1 = next(row for row in rows if row["record_id"] == "U122")
+    if not {"RepublicFoundingStatus", "foundingValueGroups", "section1_founding_value_count"}.issubset(
+        set(section1["model_reference"].replace(" ", "").split(";"))
+    ):
+        raise SystemExit("U122 must map the Section 1 founding-status and value catalogue model")
+
+    section24 = next(row for row in rows if row["record_id"] == "U123")
+    if not {
+        "Section24UniversalEnvironmentalEntitlement",
+        "section24_everyone_has_right_to_environment_not_harmful_to_health_or_wellbeing",
+        "section24_everyone_has_right_to_environment_protected_for_present_and_future_generations",
+    }.issubset(set(section24["model_reference"].replace(" ", "").split(";"))):
+        raise SystemExit("U123 must map both universal Section 24 environmental entitlements")
+
+    section38 = next(row for row in rows if row["record_id"] == "U124")
+    if not {
+        "Section38GroundedEnforcementClaim",
+        "Section38StandingFacts.establishes",
+        "section38_declaration_of_rights_is_a_form_of_appropriate_relief",
+    }.issubset(set(section38["model_reference"].replace(" ", "").split(";"))):
+        raise SystemExit("U124 must map the grounded Section 38 standing and remedial model")
+
+    # Every source marker explicitly labelled unnumbered must be represented
+    # by a source-span record. This catches omissions that contiguous IDs alone
+    # cannot reveal.
+    for source_path in sorted((ROOT.parent / "en").glob("*.md")):
+        relative_path = source_path.relative_to(ROOT.parent).as_posix()
+        for line_number, line in enumerate(
+            source_path.read_text(encoding="utf-8").splitlines(), start=1
+        ):
+            if "unnumbered" not in line:
+                continue
+            covered = any(
+                row["source_file"] == relative_path
+                and int(row["line_start"]) <= line_number <= int(row["line_end"])
+                for row in rows
+            )
+            if not covered:
+                raise SystemExit(
+                    f"Unnumbered source marker missing from register: "
+                    f"{relative_path}:{line_number}"
+                )
+
     section13 = next(row for row in rows if row["record_id"] == "U006")
     section13_anchors = {
         "section13_every_included_prohibition_is_universal",
@@ -70,7 +113,7 @@ def main() -> None:
         "SOURCE_METADATA_CLASSIFIED": 78,
         "SUBSTANTIVE_REVIEW_REQUIRED": 0,
         "SOURCE_STRUCTURE_LINKED": 1,
-        "MODEL_SCOPE_RECONCILED": 41,
+        "MODEL_SCOPE_RECONCILED": 44,
         "HISTORICAL_SUPERSEDED": 1,
     }
     if counts != expected_counts:
