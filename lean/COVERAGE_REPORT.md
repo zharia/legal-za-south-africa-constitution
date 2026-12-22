@@ -60,7 +60,7 @@ This report distinguishes source indexing from semantic legal review.
 | SOURCE_METADATA_CLASSIFIED | 78 |
 | SOURCE_STRUCTURE_LINKED | 1 |
 
-All 121 unnumbered spans are now individually source-classified: 78 amendment/commencement provenance notes, 41 bounded source-to-model reconciliations, one structural table caption and one deleted historical placeholder. Forty of those reconciled records are MODELLED and one is PARTIAL; the remaining 80 UNASSESSED records are metadata, structure or superseded-source records rather than unmodelled operative rules.
+All 124 unnumbered source spans are individually classified: 78 amendment/commencement provenance notes, 44 model-scope-reconciled operative spans, one structural table caption and one deleted historical placeholder. Three of the 44 model-scope records overlap numbered clause-audit spans and retain their audit status there; the remaining 41 standalone unnumbered-source records comprise 40 MODELLED and one PARTIAL. The 80 UNASSESSED records are metadata, structure or superseded-source records rather than unmodelled operative rules.
 
 ## Chapter 1 clause audit
 
