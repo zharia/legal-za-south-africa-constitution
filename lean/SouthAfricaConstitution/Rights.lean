@@ -1186,9 +1186,11 @@ structure EmergencyExtension where
   totalMembers : Nat
   publicDebateHeld : Prop
   durationMonths : Nat
+  extensionOfValidEmergency : Prop
   adoptedByNationalAssemblyResolution : Prop
 
 def EmergencyExtension.valid (e : EmergencyExtension) : Prop :=
+  e.extensionOfValidEmergency ∧
   e.publicDebateHeld ∧
   0 < e.durationMonths ∧
   e.durationMonths ≤ maximumEmergencyExtensionMonths ∧
@@ -1200,17 +1202,21 @@ def EmergencyExtension.valid (e : EmergencyExtension) : Prop :=
     e.votesFor * 100 ≥ e.totalMembers * 60) ∧
   e.adoptedByNationalAssemblyResolution
 
+theorem valid_emergency_extension_follows_valid_declaration
+    (e : EmergencyExtension) (h : e.valid) :
+    e.extensionOfValidEmergency := h.1
+
 theorem valid_emergency_extension_has_public_debate
-    (e : EmergencyExtension) (h : e.valid) : e.publicDebateHeld := h.1
+    (e : EmergencyExtension) (h : e.valid) : e.publicDebateHeld := h.2.1
 
 theorem valid_emergency_extension_at_most_three_months
     (e : EmergencyExtension) (h : e.valid) :
-    e.durationMonths ≤ 3 := h.2.2.1
+    e.durationMonths ≤ 3 := h.2.2.2.1
 
 theorem valid_emergency_extension_is_national_assembly_resolution
     (e : EmergencyExtension) (h : e.valid) :
     e.adoptedByNationalAssemblyResolution :=
-  h.2.2.2.2.2.2
+  h.2.2.2.2.2.2.2.2
 
 /-- Section 37(3): the validity of each emergency measure is judicially reviewable. -/
 inductive ReviewableEmergencyMatter where
@@ -1273,6 +1279,9 @@ def nonDerogableProvisions : List NonDerogableProvision :=
 theorem non_derogable_table_has_seven_entries :
     nonDerogableProvisions.length = 7 := by rfl
 
+theorem non_derogable_table_entries_are_distinct :
+    nonDerogableProvisions.Nodup := by decide
+
 /-- Exact protected extents transcribed from the section 37(5) table.
 These are portions of rights, not declarations that every subsection is
 non-derogable. -/
@@ -1321,6 +1330,9 @@ theorem section11_entire_right_is_listed_as_non_derogable :
 
 theorem section37_has_twenty_protected_extents :
     section37ProtectedExtents.length = 20 := by rfl
+
+theorem section37_protected_extents_are_distinct :
+    section37ProtectedExtents.Nodup := by decide
 
 /-! ## Sections 37(6)–(8): emergency detention safeguards -/
 
