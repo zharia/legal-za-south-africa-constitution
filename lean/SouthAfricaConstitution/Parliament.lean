@@ -2298,8 +2298,9 @@ theorem section53_2_deliberative_vote_two_thirds_exception
     v.isPresidingMember ∧ v.questionRequiresAtLeastTwoThirdsSupport ∧
       v.supportingVotes * 3 ≥ v.totalAssemblyMembers * 2 := h.2.1 hm
 
-/-- Section 54: non-member Cabinet members and Deputy Ministers may attend
-and speak in the Assembly, but may not vote. -/
+/-- Legacy compatibility aggregate only. Section 54 source mapping uses
+`Section54NonMemberExecutiveParticipation`, which distinguishes the President,
+non-member Cabinet members and non-member Deputy Ministers. -/
 structure NonMemberExecutiveAssemblyParticipation where
   mayAttendAndSpeak : Prop
   subjectToAssemblyRules : Prop
