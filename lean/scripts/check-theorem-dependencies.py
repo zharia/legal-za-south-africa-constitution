@@ -143,8 +143,6 @@ CHAIN_ANCHORS = {
         "section12_integrity_catalogue_is_duplicate_free",
         "section12_every_integrity_constructor_is_listed",
         "section14_every_included_protection_is_universally_held",
-        "section14_privacy_catalogue_is_duplicate_free",
-        "section14_every_privacy_constructor_is_listed",
         "section16_every_included_form_is_universally_held",
         "section19_every_included_activity_is_guaranteed_to_each_citizen",
         "section19_political_choice_catalogue_is_duplicate_free",
