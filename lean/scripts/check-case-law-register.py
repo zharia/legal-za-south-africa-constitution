@@ -121,8 +121,10 @@ def main() -> None:
     if pillay is None or pillay["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "PillayEqualityActRoute" not in pillay["model_link"] or "EqualityActSection14Assessment" not in pillay["model_link"]:
         raise SystemExit("Pillay's Equality Act statutory route and fairness framework must be linked")
     king = by_citation.get("[2021] ZACC 4")
-    if king is None or king["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "KingSection36Observation" not in king["model_link"] or "not a final holding" not in king["limitations"]:
-        raise SystemExit("King's section 36 caution must retain its non-final status")
+    if king is None or king["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "KingSection36Observation" not in king["model_link"] or "KingJaftaMajorityCommonLawRoute" not in king["model_link"] or "KingVictorConcurrenceSubsidiarityRoute" not in king["model_link"]:
+        raise SystemExit("King must preserve the majority common-law route, section 36 caution and separate concurrence subsidiarity model")
+    if "hypothetical and expressed as doubt" not in king["limitations"] or "separate concurrence" not in king["limitations"]:
+        raise SystemExit("King's section 36 caution and separate Victor AJ concurrence must retain their opinion-level limits")
     targeted = sum(row["integration_status"] == "TARGETED_PROPOSITION_MODELLED" for row in rows)
     lineage = sum(row["integration_status"] == "INTERPRETIVE_LINEAGE_MODELLED" for row in rows)
     initial = sum(row["integration_status"] == "INITIAL_REFERENCE_ONLY" for row in rows)
