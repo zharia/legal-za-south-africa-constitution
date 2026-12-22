@@ -594,8 +594,10 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - No finding is made about actual environmental conditions, adequacy or implementation. The six records remain PARTIAL / HISTORICAL_SOURCE_ONLY; CI and further legal review remain required.
 
 
-## 22 December 2026 — Section 25–27 audit reconciliation and Section 28 next task
+## 22 December 2026 — Sections 25–29 audit reconciliation
 
 - Section 25's 18 source records and Section 26's three records were reconciled to their existing detailed models; their audit/queue parity and full CI were verified on commit `35830f7419f21c9e5872047ded19e67bf4ba6197`.
-- Section 27's six source records were reconciled to the existing `SocialRightsGuarantee` model. Exact audit/queue parity, full Lean build and repository validators passed on commit `a0111734d1d4943a4e5f288d518e9663390070e5`; subsequent validation was recorded on `624421d492cd3cc3f225d173535666c4461bfcec`. Section 27 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
-- Section 28 is the active Chapter 2 task. Its 16 clause records have now been reconciled against the existing detailed child-rights model; verification is pending. All records remain PARTIAL / HISTORICAL_SOURCE_ONLY until authority, implementation and current-law work is completed.
+- Section 27's six source records were reconciled to the existing `SocialRightsGuarantee` model. Exact audit/queue parity, full Lean build and repository validators passed on commit `a0111734d1d4943a4e5f288d518e9663390070e5`; subsequent validation was recorded on `624421d492cd3cc3f225d173535666c4461bfcec`.
+- Section 28's 16 records were reconciled to the existing child-rights model. The Chapter 2 validator was corrected to accept independently traceable clause-level declarations and qualified Lean constructors; all 16 audit/queue records match. Full Lean build and repository validators passed on `e5f22da03459312c014d20d0d66fc32836686273` ([CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50996120563)). Section 28 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Section 29's 12 records have been reconciled to the existing education model, preserving the distinct basic/further education realisation regimes, the public-institution language-right conditions, all three alternatives-assessment factors, the independent-institution conditions and the permissive subsidy rule. Audit/queue parity is exact; CI for the combined Section 28/29 changes is pending. Section 29 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Section 30 (language and culture) is the next Chapter 2 task. Review the existing model before deciding whether further formalisation is warranted; do not duplicate existing declarations.
