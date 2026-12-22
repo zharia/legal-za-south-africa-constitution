@@ -305,7 +305,7 @@ Lean CI run [50519244746](https://github.com/zharia/legal-za-south-africa-consti
 - Review-log provenance correction: Section 13's targeted review range now begins at the section heading (lines 51–53), as required by the source-span validator. Final validation remains pending.
 
 
-- [x] **Section 17:** added a universal person-indexed entitlement over each of the four separately selectable activities (assembly, demonstration, picket and petition). Peacefulness and being unarmed remain cumulative conditions on the selected activity; no person is required to undertake all four together. The section remains PARTIAL / HISTORICAL_SOURCE_ONLY pending doctrinal, statutory, section 36, precedent, current-law and fact-specific work.
+- [x] **Section 17:** added a universal person-indexed entitlement over each of the four separately selectable activities (assembly, demonstration, picket and petition). Peacefulness and being unarmed remain cumulative conditions on the selected activity; no person is required to undertake all four together. The source-to-model record is MODELLED / HISTORICAL_SOURCE_ONLY; doctrinal, statutory, section 36, precedent, current-law and fact-specific work remains open.
 
 
 - [x] **Section 18:** strengthen the existing freedom-of-association model with a person-indexed universal entitlement and a direct projection theorem. The source remains historical-source-only; this does not resolve doctrinal scope, statutory interaction or factual application.
