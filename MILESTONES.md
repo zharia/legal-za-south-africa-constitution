@@ -679,3 +679,14 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - The 54-effect replay and historical Eighth Amendment model are build-verified. This is technical verification, not independent legal sign-off.
 
 Refinement after initial CI review: the 10% calculation now expressly requires the counted councillors to have left the original party during the same qualifying window; the party-reorganisation threshold likewise ties the departing subdivision count to departures during that window. The validator checks both fields. The A08 rows now cite the official Interpretation Act 33 of 1957, s 13(1), as the commencement default supporting 20 June 2002. The final build after this refinement is tracked separately from the earlier successful build.
+
+ 
+## 22 December 2026 — chronological amendment replay, tranche 5 (Ninth Amendment)
+
+- Added three ordered replay effects (A09-01–A09-03) for Constitution s 61(2)(b), s 62(3)(b), and Schedule 3 Part B item 3. The matrix now contains 57 effects across the First to Ninth Amendment Acts.
+- Confirmed Gazette 23544 publication on 20 June 2002 and assent on 19 June 2002. No separate commencement clause appears in the Act; commencement is publication day under Interpretation Act 33 of 1957, s 13(1). The 2005 Citation of Constitutional Laws Act standardised the instrument's short title as the Ninth Amendment Act, although its original Gazette title is Second Amendment Act.
+- Added Lean historical predicates for the four provincial composition-change causes, 30-day NCOP delegation recalculation, the precise day-before replacement-appointment expiry rule, and the Schedule 3 equal-surplus rule (merged-party combined votes and the democratic allocation exception for qualifying new parties that did not contest the last election).
+- Added explicit Fourteenth Amendment lineage: effective 17 April 2009, it deleted s 61(2)(b), removed s 62(3)(b), replaced Schedule 3 Part B item 3 and added item 4. Current s 61 and s 62 display the relevant paragraphs as omitted. The historical Ninth Amendment mechanism is not treated as present floor-crossing law.
+- Recorded UDM v President (No 2), [2002] ZACC 21: the Constitutional Court dismissed the challenge to the constitutional amendments and invalidated Act 22 of 2002 alone.
+- Updated the commencement audit, amendment register, chronological matrix and validator. Full Lean/validator CI is pending; no deployment is claimed.
+- Remaining chronological replay: Amendments Ten to Eighteen. The three Sixth Amendment partial model gaps, broader current-law and precedent reconciliation, instrument hash verification and independent legal review remain open.
