@@ -752,3 +752,16 @@ Refinement after initial CI review: the 10% calculation now expressly requires t
 - Added source-bounded Lean models and theorem anchors in Parliament.lean and Schedules.lean, and extended the amendment replay validator to require all seven effects, exact dates, source references and proof anchors.
 - Final Lean CI passed on commit `36b7506ad0411ee4d1ee6feb95d4569167b65418` ([run 51150833537](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51150833537)): the Lean build and all repository guards, including the 18 instrument source-audit checks and 81-effect chronological replay validator, passed. Deployment pre-check passed and deployment was skipped ([run 51150834382](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51150834382)); no deployment is claimed.
 - Remaining chronological replay: Amendments Fifteen to Eighteen. The three Sixth Amendment partial model gaps, broader current-law/precedent reconciliation, source-hash verification and independent legal review remain open.
+
+
+## 22 December 2026 — chronological amendment replay, tranche 11 (Fifteenth Amendment)
+
+- Added A15-01–A15-05, extending the ordered replay to 86 effects across Amendments One to Fifteen.
+- Recorded assent (6 January 2009), Gazette publication (9 January 2009, GG 31792) and proclamation commencement (17 April 2009 under Proclamation R22, GG 32130) as distinct events.
+- Replayed sections 46(1) and 47(3)(c), removing the residual National Assembly Schedule 6A qualification and party-departure exception after the Fourteenth Amendment's national/provincial Schedule 6A repeal.
+- Replayed section 157(1) using the Act's exact "Subject to Schedule 6A" wording. The record expressly notes that the municipal schedule had been renumbered Schedule 6B by the Tenth Amendment; the source wording is not silently corrected.
+- Replayed section 158(3), requiring municipal-council vacancies to be filled under national legislation. The model does not speculate about the contents of the implementing legislation.
+- Replayed the repeal of municipal Schedule 6B, keeping it distinct from national/provincial Schedule 6A repealed by the Fourteenth Amendment. Both commenced 17 April 2009.
+- Added Lean models/proof anchors in Parliament.lean, LocalGovernment.lean and Schedules.lean, plus validator checks for all five effects, source references, dates, statutory wording and schedule lineage.
+- Primary sources: [Fifteenth Amendment Act, Gazette 31792](https://www.justice.gov.za/legislation/acts/const15th_2008gg.pdf); [Proclamation R22, Gazette 32130](https://www.gov.za/documents/notices/constitution-fifteenth-amendment-act-commencement-16-apr-2009); [Justice schedule annotations](https://www.justice.gov.za/legislation/constitution/sch.html).
+- Remaining chronological replay: Amendments Sixteen to Eighteen. The three Sixth Amendment partial model gaps, broader current-law/precedent reconciliation, source-hash verification and independent legal review remain open.
