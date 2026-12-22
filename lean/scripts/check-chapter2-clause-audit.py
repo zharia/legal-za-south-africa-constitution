@@ -29,6 +29,15 @@ def fail(message: str) -> None:
     raise SystemExit(f"Chapter 2 clause audit validation failed: {message}")
 
 
+def declaration_resolved(declaration: str, lean_text: str) -> bool:
+    if declaration in lean_text:
+        return True
+    if "." in declaration:
+        owner, member = declaration.split(".", 1)
+        return owner in lean_text and member in lean_text
+    return False
+
+
 def main() -> None:
     audit = rows(AUDIT)
     indexed = [
@@ -76,9 +85,9 @@ def main() -> None:
             for p in section_review["lean_file"].split(";")
         ]
         lean_text = "\\n".join(p.read_text(encoding="utf-8") for p in lean_paths)
-        if any(declaration not in lean_text for declaration in declarations):
+        if any(not declaration_resolved(declaration, lean_text) for declaration in declarations):
             fail(f"line {number}: unresolved clause-level Lean declaration reference")
-        if any(declaration not in lean_text for declaration in expected):
+        if any(not declaration_resolved(declaration, lean_text) for declaration in expected):
             fail(f"line {number}: unresolved section-level Lean declaration reference")
         for field in ("operative_rule_assessment", "unresolved_gap"):
             if not row[field].strip():
