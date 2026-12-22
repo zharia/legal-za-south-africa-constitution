@@ -3301,3 +3301,11 @@ Refinement after initial CI review: the 10% calculation now expressly requires t
 - Checked the official South African Government PEPUDA page. It lists amendments through the Judicial Matters Amendment Act 15 of 2023 and links to a consolidated text updated to 3 April 2024. No later amendment was identified in the official listing checked, but the consolidation is not current through 23 December 2026; no post-April-2024 completeness certification is claimed.
 - The preceding Lean workflow (run 51185096334) built all 37 targets successfully, including Rights.lean, but failed at the case-law validator. The failure was the validator's case-sensitive search for lower-case "section 8(2)" while the register uses "Section 8(2)". Corrected the guard to compare the limitations field case-insensitively. A fresh workflow is required; this correction has not yet been CI-verified.
 - Next: run the complete Lean build and all guards; continue the opinion-level review of equality authorities; resolve the section 9(4) meaning of "person" and section 8(2) applicability for State/juristic actors; complete PEPUDA amendment/commencement provenance; and formalise representative fact/evidence-sensitive claims. Independent South African legal review remains required.
+
+
+23 December 2026 — Lean compiler feedback and correction
+
+- The first build after the opinion/actor refactor failed in `Rights.lean`, not in a repository guard. The compiler identified a duplicated consecutive doc-comment before `DiscriminationActor`, and an invalid theorem attempting to use a proposition-valued field as though the proposition itself were a proof.
+- Removed the obsolete comment and removed the invalid tautological theorem. The section 8(2) applicability remains an independent proposition-valued field on the actor record; it is not converted into a proved fact by the model.
+- Removed the corresponding obsolete theorem anchor from the five Section 9 audit rows and synchronised all five remediation rows.
+- A fresh Lean workflow is required for the corrected source. No compile or guard pass is claimed until that run completes.
