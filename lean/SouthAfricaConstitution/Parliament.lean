@@ -1975,8 +1975,11 @@ theorem section50_2_vacancy_and_30_day_failure_require_dissolution
     (hn : d.noNewPresidentElectedWithin30Days) :
     d.actingPresidentMustDissolve := h ⟨hv, hn⟩
 
-/-- Section 51: first sitting within 14 days, Chief Justice sets its time,
-and extraordinary/alternative-place sittings are constrained. -/
+/-- LEGACY aggregate retained for compatibility only. The operative
+Section 51 mapping is split across Section51FirstSitting,
+Section51ExtraordinarySitting and Section51AlternativePlaceSitting, which
+separately model the mandatory first sitting, permissive presidential power
+and conditional alternative-venue restrictions. -/
 structure AssemblySittings where
   firstSittingAfterElection : Prop
   daysAfterElectionResult : Nat
@@ -2022,7 +2025,8 @@ def AssemblyPresidingOfficers.valid
 declaration, timed and dated by the Chief Justice; later sittings and recess
 periods are determined by the Assembly. -/
 structure Section51FirstSitting where
-  firstSittingAfterElection : Prop
+  electionOccurred : Prop
+  firstSittingMustTakePlace : Prop
   daysAfterElectionResultDeclared : Nat
   chiefJusticeDeterminesTimeAndDate : Prop
   assemblyDeterminesTimeOfOtherSittings : Prop
@@ -2030,16 +2034,19 @@ structure Section51FirstSitting where
   assemblyDeterminesRecessPeriods : Prop
 
 def Section51FirstSitting.valid (s : Section51FirstSitting) : Prop :=
-  (s.firstSittingAfterElection →
-    s.daysAfterElectionResultDeclared ≤ 14 ∧ s.chiefJusticeDeterminesTimeAndDate) ∧
+  (s.electionOccurred →
+    s.firstSittingMustTakePlace ∧
+    s.daysAfterElectionResultDeclared ≤ 14 ∧
+    s.chiefJusticeDeterminesTimeAndDate) ∧
   s.assemblyDeterminesTimeOfOtherSittings ∧
   s.assemblyDeterminesDurationOfOtherSittings ∧ s.assemblyDeterminesRecessPeriods
 
 theorem section51_1_first_sitting_within_fourteen_days
     (s : Section51FirstSitting) (h : s.valid)
-    (hf : s.firstSittingAfterElection) :
-    s.daysAfterElectionResultDeclared ≤ 14 ∧
-      s.chiefJusticeDeterminesTimeAndDate := h.1 hf
+    (he : s.electionOccurred) :
+    s.firstSittingMustTakePlace ∧
+      s.daysAfterElectionResultDeclared ≤ 14 ∧
+      s.chiefJusticeDeterminesTimeAndDate := h.1 he
 
 theorem section51_1_assembly_determines_later_sittings_and_recess
     (s : Section51FirstSitting) (h : s.valid) :
@@ -2069,6 +2076,15 @@ inductive Section51AlternativePlaceGround where
   | security
   | convenience
   deriving DecidableEq, Repr
+
+def section51AlternativePlaceGrounds : List Section51AlternativePlaceGround :=
+  [ .publicInterest, .security, .convenience ]
+
+theorem section51_every_alternative_place_ground_is_listed :
+    ∀ ground : Section51AlternativePlaceGround,
+      ground ∈ section51AlternativePlaceGrounds := by
+  intro ground
+  cases ground <;> simp [section51AlternativePlaceGrounds]
 
 /-- Section 51(3): an alternative venue requires one permitted ground and
 provision in the Assembly's rules and orders. -/
