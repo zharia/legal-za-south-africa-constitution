@@ -2605,6 +2605,7 @@ theorem section58_1_a_freedom_of_speech (p : Section58FreedomOfSpeech)
 
 structure Section58ProceedingsImmunity where
   beneficiariesAreCabinetDeputyMinistersAndAssemblyMembers : Prop
+  withinOrBeforeAssemblyOrCommitteeProceedings : Prop
   noCivilOrCriminalProceedings : Prop
   noArrestOrImprisonment : Prop
   noDamages : Prop
@@ -2613,11 +2614,13 @@ structure Section58ProceedingsImmunity where
 
 def Section58ProceedingsImmunity.valid (i : Section58ProceedingsImmunity) : Prop :=
   i.beneficiariesAreCabinetDeputyMinistersAndAssemblyMembers ∧
+    i.withinOrBeforeAssemblyOrCommitteeProceedings ∧
     i.noCivilOrCriminalProceedings ∧ i.noArrestOrImprisonment ∧ i.noDamages ∧
     i.coversAnythingSaidProducedOrSubmitted ∧ i.coversAnythingRevealedAsResult
 
 theorem section58_1_b_proceedings_immunity (i : Section58ProceedingsImmunity)
     (h : i.valid) : i.beneficiariesAreCabinetDeputyMinistersAndAssemblyMembers ∧
+    i.withinOrBeforeAssemblyOrCommitteeProceedings ∧
     i.noCivilOrCriminalProceedings ∧ i.noArrestOrImprisonment ∧ i.noDamages ∧
     i.coversAnythingSaidProducedOrSubmitted ∧ i.coversAnythingRevealedAsResult := h
 
