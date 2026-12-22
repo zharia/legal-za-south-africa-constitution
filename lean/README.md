@@ -49,6 +49,7 @@ The repository-wide conceptual vocabulary is defined in [`../ontology/CORE_ONTOL
 - `SCHEDULE7_CLAUSE_AUDIT.tsv`: item-level audit for all eleven Schedule 7 repealed-law entries.
 - `SCHEDULE_1A_MAP_REGISTER.tsv`: Schedule 1A Gazette map-reference inventory; geospatial boundary geometry remains unvalidated.
 - `FORMALIZATION_STATUS.md`: live coverage and audit checklist.
+- `FORMALISATION_RECON_AUDIT.md`: foundational repository audit, assurance findings and ordered clause-by-clause audit method.
 - `STATUS_VOCABULARY.md`: canonical cross-register status dimensions and reporting rules.
 - `CHAPTER14_REVIEW_LOG.tsv`: section-level source-to-model review ledger for sections 231–243.
 - `CHAPTER1_CLAUSE_AUDIT.tsv`: clause-by-clause Chapter 1 source mapping, model links and limitations.
