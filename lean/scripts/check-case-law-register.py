@@ -113,6 +113,8 @@ def main() -> None:
     if mahlangu is None or mahlangu["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "MahlanguJaftaDissentClaimBasis" not in mahlangu["model_link"] or "MahlanguIntersectionalImpactAssessment" not in mahlangu["model_link"] or "Jafta J's dissent" not in mahlangu["limitations"]:
         raise SystemExit("Mahlangu must preserve the majority intersectionality analysis and identify the rationality-route proposition as Jafta J's dissent")
     daniels = by_citation.get("[2017] ZACC 13")
+    if daniels is None or "section 8(2)" not in daniels["limitations"].casefold():
+        raise SystemExit("Daniels must preserve contextual section 8(2) applicability limits")
     if daniels is None or daniels["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or "DanielsMadlangaMajorityHorizontalApplication" not in daniels["model_link"] or "DanielsJaftaDissentHorizontalEqualityPrinciple" not in daniels["model_link"] or "Jafta J's narrower negative-duty-only position is dissenting reasoning" not in daniels["limitations"]:
         raise SystemExit("Daniels majority and dissent must have separate horizontal-application models")
     pillay = by_citation.get("[2007] ZACC 21")
