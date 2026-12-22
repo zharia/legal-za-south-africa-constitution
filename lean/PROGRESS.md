@@ -2068,3 +2068,7 @@ These two refinements are included in the Chapter 8 audit and remediation traces
 - CI isolated one new compile defect: the detailed module could not resolve the core-module catalogue name `section14Protections` from its namespace. The catalogue and its four-item theorem already exist in the core rights module, so duplicating that cardinality theorem in the detailed module was unnecessary.
 - Removed the redundant detailed-module theorem and its declaration-map references. The four universal person-level entitlements and their projection theorems remain unchanged; the existing core catalogue continues to provide the four-category invariant.
 - The next complete build will validate this correction and the review-log schema repairs.
+
+## Section 13 review-span correction
+
+- The Lean build completed all 37 targets on the corrected Section 14 model. The next repository guard identified that the consolidated Section 13 review record began at line 53 instead of the section heading at line 51. Corrected the review span to lines 51–53; no model declarations changed.
