@@ -288,3 +288,7 @@ Lean CI run [50519244746](https://github.com/zharia/legal-za-south-africa-consti
 - [x] Refine section 9(5) to represent its express 'one or more' cardinality with a non-empty set of subsection (3) grounds; prove the presumption requires actual discrimination and is rebutted by established fairness. Retain the earlier single-ground adapter only as a per-ground path. Substantive fairness doctrine and evidential burden remain open.
 
 - [x] **Section 10:** added a universal-person dignity model separating inherent dignity, the right to respect and the right to protection; added direct projection proofs. Dawood [2000] ZACC 8, paras 35–37, remains an initial, context-specific authority pointer rather than an exhaustive doctrine review. Section 10 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+
+- [x] **Section 11:** universal-person right-to-life entitlement is explicitly represented; section 37(5)'s listing of the whole of section 11 as non-derogable is proved. Positive operational protection, liability thresholds, remedies and case-law integration remain open.
+- [x] **Section 12:** universal freedom-and-security and bodily/psychological-integrity entitlements are represented separately, with all five section 12(1) and three section 12(2) included protections modelled as distinct predicates. This is semantic representation, not a finding that any real-world treatment, detention or experiment complies with the Constitution. Evaluative doctrine, authorised detention regimes, positive duties, informed-consent standards, section 36 and remedies remain open.
