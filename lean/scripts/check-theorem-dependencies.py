@@ -117,6 +117,8 @@ CHAIN_ANCHORS = {
         "section9_no_prohibition_without_discrimination",
         "section9_no_prohibition_without_unfairness",
         "section9_five_listed_ground_presumption_flows_into_claim",
+        "section14_privacy_catalogue_is_duplicate_free",
+        "section14_every_privacy_constructor_is_listed",
     ],
     "SouthAfricaConstitution/Rights/Detailed.lean": [
         "grootboom_reasonable_housing_programme_must_include_crisis_relief",
@@ -158,8 +160,8 @@ CHAIN_ANCHORS = {
         "section29_everyone_has_basic_and_adult_basic_education_rights",
         "section30_universal_model_instantiates_each_activity_right",
         "section31_universal_model_instantiates_community_member_record",
-            "section13_every_included_prohibition_is_universal",
-],
+        "section13_every_included_prohibition_is_universal",
+    ],
     "SouthAfricaConstitution/Interpretation.lean": [
         "hyundai_prefers_reasonably_available_constitutional_meaning",
         "hyundai_conforming_interpretation_stays_within_textual_meaning",
