@@ -2191,8 +2191,15 @@ structure DiscriminationClaim where
 or non-occurring act. State capacity and section 9(4) person status are
 independent inputs; both routes may apply to the same actor where the law
 supports both classifications. -/
+def DiscriminationClaim.hasProhibitionSource (d : DiscriminationClaim) : Prop :=
+  d.prohibitionSources ≠ []
+
+/-- A generic discrimination claim is prohibited only where at least one
+constitutional prohibition route applies to its discriminator, and both
+discrimination and unfairness are established. A bare allegation cannot
+create a prohibition source. -/
 def DiscriminationClaim.prohibited (d : DiscriminationClaim) : Prop :=
-  d.discriminationOccurred ∧ d.unfair
+  d.hasProhibitionSource ∧ d.discriminationOccurred ∧ d.unfair
 
 inductive DiscriminationProhibitionSource where
   | section9Three
@@ -2306,17 +2313,23 @@ theorem section9_4_claim_has_at_least_one_ground
 
 
 
+theorem section9_no_prohibition_without_prohibition_source
+    (d : DiscriminationClaim) (h : ¬ d.hasProhibitionSource) :
+    ¬ d.prohibited := by
+  intro hProhibited
+  exact h hProhibited.1
+
 theorem section9_no_prohibition_without_discrimination
     (d : DiscriminationClaim) (h : ¬ d.discriminationOccurred) :
     ¬ d.prohibited := by
   intro hProhibited
-  exact h hProhibited.1
+  exact h hProhibited.2.1
 
 theorem section9_no_prohibition_without_unfairness
     (d : DiscriminationClaim) (h : ¬ d.unfair) :
     ¬ d.prohibited := by
   intro hProhibited
-  exact h hProhibited.2
+  exact h hProhibited.2.2
 
 /-- Section 9(5): listed-ground discrimination is presumed unfair unless
 fairness is established. -/
@@ -2348,10 +2361,14 @@ occurred and the presumption of unfairness has not been rebutted. -/
 theorem section9_five_listed_ground_presumption_flows_into_claim
     (d : ListedGroundDiscrimination)
     (actor : DiscriminationActor)
-    (mode : DiscriminationMode) :
+    (mode : DiscriminationMode)
+    (hSource : (d.toClaim actor mode).hasProhibitionSource) :
     (d.toClaim actor mode).prohibited ↔ d.presumedUnfair := by
-  simp [ListedGroundDiscrimination.toClaim,
-    DiscriminationClaim.prohibited, ListedGroundDiscrimination.presumedUnfair]
+  constructor
+  · intro h
+    exact ⟨h.2.1, h.2.2⟩
+  · intro h
+    exact ⟨hSource, h.1, h.2⟩
 
 /-- Section 9(5) applies to discrimination on one or more subsection
 (3) grounds. This set-level record prevents the single-ground adapter above
