@@ -91,8 +91,8 @@ def main() -> None:
         (row["source_file"], int(row["line_start"]), int(row["line_end"])): row
         for row in unnumbered_rows
     }
-    if len(unnumbered_rows) != 121 or len(unnumbered_by_span) != 121:
-        raise SystemExit("UNNUMBERED_TEXT_REGISTER.tsv must contain 121 unique source spans")
+    if len(unnumbered_rows) != 124 or len(unnumbered_by_span) != 124:
+        raise SystemExit("UNNUMBERED_TEXT_REGISTER.tsv must contain 124 unique source spans")
 
     source_sections: dict[int, dict[str, object]] = {}
     for source in SOURCE_FILES:
