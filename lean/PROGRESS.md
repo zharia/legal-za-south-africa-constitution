@@ -4887,3 +4887,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Linked both countermodels to the section 162(1) and 162(3) audit records. The existing municipal-request/publication duty remains separately modelled.
 - The clause records remain PARTIAL: the model does not decide the sufficiency of particular publication methods, accessibility in a concrete case, commencement, or the validity of any actual by-law.
 - Lean verification for the new code commit is pending.
+
+
+## 23 December 2026 — Section 146(5) precedence correction
+
+- Corrected the formal meaning of section 146(5): provincial legislation prevails when neither subsection (2) nor subsection (3) applies. It is not simply the negation of national legislation prevailing.
+- Separated substantive national-precedence grounds from the additional NCOP approval condition in subsection (6), including the deemed-approval rule after 30 days without a decision.
+- Added a countermodel for an Act-based national law with a substantive subsection (2) ground but no NCOP approval and no deemed approval. In that case the model proves neither national precedence nor subsection (5) provincial precedence; lack of approval alone does not manufacture the latter.
+- Linked the correction and countermodel to the section 146(5)–(6) audit rows. All rows remain PARTIAL pending full doctrinal and application review.
+- Source: Department of Justice and Constitutional Development, Constitution, section 146(2)–(7), https://www.justice.gov.za/legislation/constitution/chp06.html.
+- Code commit: da6d21edfb13a02a36a152891a79abc22761de33. The later section 139 countermodel namespace correction is in commit f886caed07c9583fb04e190b25f8ccb1e08d3c27; exact-head CI is pending.
