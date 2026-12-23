@@ -139,3 +139,6 @@ Key findings and qualifications:
 - The official notice index identifies several 2026 instruments, including scope-of-practice, registration-qualification, professional-board and disciplinary instruments. The inventory is a discovery baseline, not yet a complete Gazette-level current-law register.
 
 Section 22 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The statutory audit is SOURCE-MAPPED / PARTIAL; no HPA-wide current-law reconciliation or constitutionality conclusion is claimed.
+
+
+**Statutory audit cross-reference:** the first bounded occupational-regime review is now in `lean/SECTION22_OCCUPATIONAL_REGIME_AUDIT.md` and `lean/SECTION22_OCCUPATIONAL_REGIME_REGISTER.tsv`. The HPA's original commencement has been reconciled to 21 February 1975 under Proclamation R52 / GG4594; the 16 October 1974 gov.za landing-page date is the Act's publication date. The full HPA amendment chain and its 2026 subordinate instruments remain open. The HPA review does not change the classification of section 22 itself: `PARTIAL / HISTORICAL_SOURCE_ONLY`.
