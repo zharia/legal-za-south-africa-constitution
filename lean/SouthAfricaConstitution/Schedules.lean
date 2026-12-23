@@ -3990,18 +3990,50 @@ theorem schedule45_parts_have_pairwise_distinct_constitutional_characters :
     (Schedule45Part.schedule5PartA.constitutionalCharacter ≠
       Schedule45Part.schedule5PartB.constitutionalCharacter) := by decide
 
-/-- The Schedule 5 Part A classification does not erase the express
-section 44(2) national-intervention exception. This theorem records only the
-availability of the constitutional exception; whether its requirements are
-met remains a separate section 44(2)/147 question. -/
-theorem schedule5_partA_national_intervention_is_exceptional_not_automatic
-    (interventionGroundSatisfied : Prop) :
-    interventionGroundSatisfied → interventionGroundSatisfied := fun h => h
+/-- Section 44(2)(a)–(e): the five exhaustive constitutional
+grounds on which Parliament may intervene in a Schedule 5 matter. -/
+inductive Schedule5NationalInterventionGround where
+  | nationalSecurity
+  | economicUnity
+  | essentialNationalStandards
+  | minimumStandardsForRenderingServices
+  | preventionOfUnreasonablePrejudicialProvincialAction
+  deriving DecidableEq, Repr
 
-/-- Schedule 4 Part A's concurrent classification is not a claim that every
-individual exercise of provincial legislative power prevails. Conflicts are
-separately tested under section 146. -/
-theorem schedule4_partA_conflict_question_is_not_resolved_by_listing_alone
-    (section146ConditionsSatisfied : Prop) :
-    section146ConditionsSatisfied → section146ConditionsSatisfied :=
-  fun h => h
+def schedule5NationalInterventionGrounds :
+    List Schedule5NationalInterventionGround :=
+  [ .nationalSecurity, .economicUnity, .essentialNationalStandards
+  , .minimumStandardsForRenderingServices
+  , .preventionOfUnreasonablePrejudicialProvincialAction ]
+
+theorem section44_2_has_five_enumerated_schedule5_intervention_grounds :
+    schedule5NationalInterventionGrounds.length = 5 := by rfl
+
+theorem section44_2_intervention_grounds_are_distinct :
+    schedule5NationalInterventionGrounds.Nodup := by decide
+
+/-- The national override is available only where at least one enumerated
+section 44(2) ground is established. This is a gateway model, not a claim
+that the ground is automatically established by Parliament's assertion. -/
+structure Schedule5NationalIntervention where
+  matterWithinSchedule5 : Prop
+  nationalLegislationEnacted : Prop
+  ground : Schedule5NationalInterventionGround
+  constitutionalGroundEstablished : Prop
+
+def Schedule5NationalIntervention.valid
+    (i : Schedule5NationalIntervention) : Prop :=
+  i.matterWithinSchedule5 ∧ i.nationalLegislationEnacted ∧
+  i.constitutionalGroundEstablished
+
+theorem section44_2_national_override_requires_schedule5_matter
+    (i : Schedule5NationalIntervention) (h : i.valid) :
+    i.matterWithinSchedule5 := h.1
+
+theorem section44_2_national_override_requires_enacted_national_legislation
+    (i : Schedule5NationalIntervention) (h : i.valid) :
+    i.nationalLegislationEnacted := h.2.1
+
+theorem section44_2_national_override_requires_established_constitutional_ground
+    (i : Schedule5NationalIntervention) (h : i.valid) :
+    i.constitutionalGroundEstablished := h.2.2
