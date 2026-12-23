@@ -5053,3 +5053,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - The latest pipeline compiled all 37 Lean targets and passed the Chapter 6 clause-audit validator after the declaration-scope and field-reference corrections. It then found declaration-trace drift in the cross-chapter remediation queue, beginning with section 125.
 - Reconciled the queue against the authoritative clause-audit records for all 13 chapters, updating the three fields the queue validator requires to remain exact: existing Lean declarations, unresolved gap and legal-currency status. Preserved each queue item's remediation instructions, completion gate and work status. Forty-seven queue rows were synchronized; the queue remains an inventory, not a completion claim.
 - Queue synchronization commit: 1852a5aea94960751622958b42af4800d429b2dc. Fresh exact-head CI pending.
+
+
+## 23 December 2026 — Section 130(3)–(4): removal threshold applies only to an actual removal
+
+- Corrected the section 130(4) consequences model, which previously required a two-thirds vote even when no removal had occurred. The Constitution attaches the threshold to removal under subsection (3), and attaches the benefits/public-office bars only to an actual removal on serious-violation or serious-misconduct grounds.
+- The revised predicate validates the legislature size and vote bounds, then conditionally requires the two-thirds threshold and the subsection (4) consequences only when removal occurs. The inability-to-perform-functions ground remains excluded from the subsection (4) bars.
+- Added a valid no-removal countermodel with a below-threshold vote and an invalid actual-removal countermodel with the same vote count. Added a theorem extracting the conditional threshold.
+- Updated section 130 audit links and synchronized all seven affected section 130 rows in the remediation queue.
+- Source: Department of Justice and Constitutional Development, Constitution, section 130(3)–(4), https://www.justice.gov.za/legislation/constitution/chp06.html (accessed 23 December 2026).
+- Code commit: b22da9238d717b79949f999bf3dfb992980406d0. Audit commit: b6c9120ecd91b4845b9ec72ff1883517e61d76d5. Queue commit: 3be897b814f08cd2e23ef8a77652ac40e89ee26e. Exact-head CI pending.
