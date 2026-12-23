@@ -1190,13 +1190,9 @@ theorem section35_alone_does_not_authorise_child_special_personal_information :
       nhaSection71ParentOrGuardianConsentSatisfied := False
     }
   }, ?_⟩
-  constructor
-  · exact ⟨trivial, Or.inl ⟨trivial, trivial⟩⟩
-  · constructor
-    · intro h
-      exact h.2.1
-    · intro h
-      exact h.1
+  simp [Section4_5ChildSpecialPersonalInformationProcessing.authorisedBySection4_5,
+    Section27SpecialPersonalInformationResearchProcessing.authorisedBySection27_1_d,
+    Section35ChildResearchDataProcessing.authorisedBySection35_1_d]
 
 theorem section12_2c_prohibition_requires_experiment_and_absence_of_informed_consent
     (a : Section12ExperimentConsentAssessment)
