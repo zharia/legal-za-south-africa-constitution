@@ -949,3 +949,10 @@ Added an actor-bound ground-sensitive base claim and distinct Section 9(3) State
 Refined the actor-bound grounded claim to store one case-specific discriminatorActor record rather than a classifier function. Kept the section 9(4) prohibition route distinct from section 8(2) horizontal applicability: enforceability on the person route requires both the same-ground section 9(4) prohibition conditions and an explicit case-specific section 8(2) applicable-extent finding. Added proof anchors for the non-entailment of horizontal applicability from person status and for the exact conjunction defining enforceability.
 
 This avoids both errors: treating private-person status as sufficient to establish horizontal applicability, and silently folding section 8(2) into the definition of the section 9(4) prohibition route. The section 8(2) assessment remains contextual and right-specific. Lean verification is pending; Section 9 statuses remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+
+## Harksen — evidence-linked unspecified-ground unfairness assessment (23 December 2026)
+
+Added HarksenUnspecifiedGroundIntegratedAssessment to compose the qualifying objective threshold for an unspecified ground with the distinct claimant-borne unfairness inquiry. The model explicitly records impact consideration and the claimant's establishment of unfairness, and ties the discrimination proposition to the same Harksen ground assessment. Added proof anchors and theorem-dependency guards.
+
+This is an intermediate milestone, not a completed migration: Section9IntegratedGroundAssessment still contains the older free-standing unlistedGroundUnfairnessEstablished proposition, and the new evidence-bearing assessment is not yet consumed by Section9ActorBoundGroundedClaim. Next work is to integrate the new assessment into the ground-specific claim path and prove that listed-ground Section 9(5) treatment remains unaffected. Latest CI verification is pending.
