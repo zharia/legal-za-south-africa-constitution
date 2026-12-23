@@ -1,3 +1,10 @@
+## 23 December 2026 — Pharmacy regulation 14 reconstruction
+
+- Reconstructed the full GN7842/2026 substitution of Pharmacy Practice Regulations regulation 14 against the SAPC-hosted 2024 consolidated regulations. Exact staffing ratios are now recorded for community/institutional pharmacies, wholesale/manufacturing pharmacies, pharmacist tutors at approved providers and indirect supervision at PHC/Council-approved facilities.
+- Updated the occupational-regime instrument register with the reconstructed text and remaining Council-guideline/work-based-learning questions. This resolves the immediate scope-source ambiguity created by BN1026's deletion of GPP Annexure A: scope remains in the Practice Regulations.
+- The ratio rule is classified as a supervision/workforce-capacity constraint, not an occupational qualification or registration gate. Actual effect on training capacity and occupational opportunity remains evidentially open.
+- No Lean declaration added; broader Pharmacy Act current-law reconciliation remains partial. Integrated CI for this documentation increment is still running; no success is claimed.
+
 ## 23 December 2026 — Section 22 pharmacy, allied-health and THP source tranche
 
 - Clarified BN1026 / GG55920: GPP Annexure A is deleted, but GPP rule 3.1 now points directly to the Pharmacy Act Practice Regulations for personnel scope. This is not evidence that the scope rules themselves were repealed. Reconstruct current reg 14 from the 2024 SAPC consolidated regulations plus GN7842/2026.
