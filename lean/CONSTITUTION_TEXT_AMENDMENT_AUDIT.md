@@ -67,8 +67,8 @@ The current register records eighteen enacted constitutional amendment instrumen
 - [ ] Determine the precise source status of every official-language version used by the project; do not assume that an English text file is a verified translation of every other version.
 
 ### B. Complete the chronological textual replay
-- [ ] For each of the 101 replay effects, verify the exact amending section and exact constitutional target (section, subsection, paragraph, schedule item or annexure); the Eighteenth Amendment section 6 effects now have a separate concordance.
-- [ ] Reconstruct each target's text in chronological order, including interactions where a later Act amends, deletes, renumbers or repeals an earlier amendment's target.
+- [ ] For each of the 101 replay effects, verify the exact amending section and exact constitutional target (section, subsection, paragraph, schedule item or annexure); separate concordances now cover A04/A05, A03/A12 and A18 textual chains.
+- [ ] Reconstruct each target's text in chronological order, including interactions where a later Act amends, deletes, renumbers or repeals an earlier amendment's target; the Third-to-Twelfth chain for ss 155 and 157 is documented.
 - [ ] Verify all commencement clauses and proclamations, including staggered dates and any provisions commencing on publication.
 - [ ] Extract and model express transitional, savings, validation, repeal and consequential provisions from each Amendment Act.
 - [ ] Preserve superseded wording and schedule lineage as historical states; do not conflate identically numbered schedules from different periods.
