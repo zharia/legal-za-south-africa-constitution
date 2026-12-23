@@ -732,8 +732,9 @@ def NationalDirectorProsecutionPowers.valid
   p.directorsConsultedOnPolicy ∧ p.policyDirectivesIssued ∧
   p.policyObservedInProsecutionProcess ∧
   p.policyDirectivesObservedInProsecutionProcess ∧
+  p.mayInterveneWhenDirectivesNotCompliedWith ∧
+  p.mayReviewDecisionToProsecuteOrNot ∧
   (p.intervenesInProsecutionProcess →
-    p.mayInterveneWhenDirectivesNotCompliedWith ∧
     p.directivesNotCompliedWith) ∧
   (p.reviewOccurs →
     p.mayReviewDecisionToProsecuteOrNot ∧
@@ -1135,11 +1136,11 @@ theorem section179_national_director_policy_intervention_and_review
       p.directorsConsultedOnPolicy ∧ p.policyDirectivesIssued ∧
       p.policyObservedInProsecutionProcess ∧
       p.policyDirectivesObservedInProsecutionProcess ∧
+      p.mayInterveneWhenDirectivesNotCompliedWith ∧
+      p.mayReviewDecisionToProsecuteOrNot ∧
       (p.intervenesInProsecutionProcess →
-        p.mayInterveneWhenDirectivesNotCompliedWith ∧
-          p.directivesNotCompliedWith) ∧
+        p.directivesNotCompliedWith) ∧
       (p.reviewOccurs →
-        p.mayReviewDecisionToProsecuteOrNot ∧
         p.relevantDirectorConsultedForReview ∧
         p.accusedRepresentationsTaken ∧
         p.complainantRepresentationsTaken ∧
@@ -1188,7 +1189,7 @@ theorem section179_review_requires_consultation_and_representations
       (p.otherPartyConsideredRelevant →
         p.otherRelevantPartyRepresentationsTaken) ∧
       p.representationsTakenWithinSpecifiedPeriod :=
-  (h.2.2.2.2.2 hReview).2.2.2.2.2
+  (h.2.2.2.2.2.2 hReview).2
 
 /-- Section 180: the listed subjects are permissive legislative options,
 not constitutional commands that Parliament enact each measure. -/
