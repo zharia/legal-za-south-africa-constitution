@@ -3530,12 +3530,12 @@ theorem section9_grounded_no_person_route_no_section9_four_prohibition
   cases hFalseTrue
 
 /--
-Evidence-bearing replacement for the earlier coarse-grained integrated
-ground record. Listed grounds retain the section 9(5) presumption route.
-Unlisted grounds require a Harksen assessment and a claimant-borne impact /
-unfairness record tied to that exact assessment. The earlier
-Section9IntegratedGroundAssessment remains available as a historical
-compatibility view, but is not used by this evidence-bearing claim path.
+Evidence-bearing alternative and intended migration target for the earlier
+coarse-grained integrated ground record. Listed grounds retain the section
+9(5) presumption route. Unlisted grounds require a Harksen assessment and a
+claimant-borne impact / unfairness record tied to that exact assessment.
+The earlier Section9IntegratedGroundAssessment remains in use by existing
+claim wrappers; migration to this evidence-bearing path is outstanding.
 -/
 structure Section9EvidenceGroundAssessment where
   harksenAssessment : HarksenGroundAssessment
@@ -3613,10 +3613,11 @@ theorem section9_evidence_unlisted_without_assessment_not_unfair
   rw [hGround]
   simp [hNoEvidence]
 
-/-- Canonical evidence-bearing actor-bound Section 9 claim. The discriminator
-classification is explicit, and each ground's unfairness route is derived
-from its own evidence-bearing assessment. Section 8(2) remains a separate
-horizontal-applicability question. -/
+/-- Evidence-bearing actor-bound Section 9 claim intended as the migration target
+for existing wrappers. The discriminator classification is explicit, and
+each ground's unfairness route is derived from its own evidence-bearing
+assessment. Section 8(2) remains a separate horizontal-applicability question.
+The existing clause-specific wrappers have not yet been migrated to this type. -/
 structure Section9EvidenceActorBoundClaim (Person : Type) where
   discriminator : Person
   affectedPerson : Person
