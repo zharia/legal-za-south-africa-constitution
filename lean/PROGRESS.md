@@ -5202,3 +5202,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Linked all five section 92 clause audit rows to the detailed model and proofs; synchronized all five remediation-queue rows. Section 92 remains PARTIAL because concrete assignment validity, factual discharge, report adequacy and constitutional application require external evidence and legal review.
 - Source: repository's pinned English Constitution corpus, `en/05.md`, section 92 (subsections 1–3); current-law reconciliation remains separately tracked.
 - Code commit: b37a0813e0d968395b355104b258e4e5ba5101bd. Audit commit: 944465c22d8ddfb3686d74280db88dfd6b58ab91. Queue commit: 5f1166521f66f1ab3706dad1a323e9c69f70e322. Exact-head Lean CI pending.
+
+
+## 23 December 2026 — Section 92: distinct assignment, accountability and reporting duties
+
+- Replaced the coarse CabinetAccountability record with actor-specific assignment predicates for the Deputy President and Ministers. Responsibility for assigned executive functions is conditional on an assignment by the President; a valid no-assignment model demonstrates that section 92(1) does not itself compel the President to make an assignment.
+- Separated collective accountability from individual accountability to Parliament, and proved each as an independent obligation. Added countermodels showing neither form entails the other.
+- Split the section 92(3)(b) reporting obligation into reports to Parliament, full reports, regular reports and reports concerning matters under the member's control. Added countermodels for incomplete, irregular and misdirected/out-of-scope reporting, plus a countermodel for unconstitutional conduct.
+- Added direct theorem anchors for each limb and a fully compliant example. Updated all five section 92 audit rows and synchronized all five remediation-queue rows.
+- Section 92 remains PARTIAL because the model does not determine the validity of a real assignment, assess whether particular conduct is constitutional, or adjudicate the adequacy of a concrete report.
+- Code commits: b37a0813e0d968395b355104b258e4e5ba5101bd, 722498c8a31a15a9f9a45e698659a91520033aeb and 1b371baed58e30509f3ea07df9257f8a39b8f7fb. Audit commit: 14b866ce03bc5e0c1ad7b22aa842e49086ee9235. Queue commit: 472e185d4df5712a001d7d219e5851f5637fb110. Exact-head Lean workflow 51422858585 was in progress at time of entry.
