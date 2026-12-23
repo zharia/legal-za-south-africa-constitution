@@ -29,8 +29,8 @@ def main() -> None:
         "HC-001", "HC-002", "HC-003", "HC-004", "HC-005", "HC-006", "HC-007", "HC-008", "HC-009", "GUIDE-MINOR-001", "DELEGATION-001",
         "REG-001", "GUIDE-001", "CASE-001", "CASE-002", "CASE-003", "CASE-004",
     }
-    if len(rows) != 17:
-        raise SystemExit(f"Expected seventeen health-consent sources, found {len(rows)}")
+    if len(rows) != 18:
+        raise SystemExit(f"Expected eighteen health-consent sources, found {len(rows)}")
     ids = [row["authority_id"] for row in rows]
     if len(set(ids)) != len(ids):
         raise SystemExit("Duplicate health-consent authority ID")
@@ -77,6 +77,11 @@ def main() -> None:
     delegation = by_id["DELEGATION-001"]
     if "s 92(a)(ii)" not in delegation["provisions_or_pinpoints"] or "Medical Research Council Ethics Committee" not in delegation["proposition_recorded"] or "not evidence of an unrestricted delegation" not in delegation["limitations"]:
         raise SystemExit("The MRC delegation instrument must remain bounded to its named REC and conditions")
+    current_hrec = by_id["HC-010"]
+    if "23 October 2026" not in current_hrec["citation_or_instrument"] or "SAMRC-HREC as Registered" not in current_hrec["proposition_recorded"] or "Registration alone is not proof" not in current_hrec["limitations"]:
+        raise SystemExit("Current NHREC registration must not be conflated with continuing delegated authority")
+    if "lists SAMRC-HREC as Registered" not in delegation["limitations"] or "does not itself evidence current compliance" not in delegation["limitations"]:
+        raise SystemExit("MRC delegation record must distinguish current registration from continuing delegated authority")
     current_children = by_id["HC-007"]
     if "updated to 28 may 2025" not in current_children["citation_or_instrument"].lower() or "s 129 is limited to medical treatment" not in current_children["proposition_recorded"].lower() or "no provision in ss 129–134" not in current_children["limitations"].lower():
         raise SystemExit("Current consolidated Children's Act source must preserve the treatment/research boundary")
@@ -89,7 +94,7 @@ def main() -> None:
     guideline = by_id["GUIDE-001"]
     if "s 35(1)(d)" not in guideline["proposition_recorded"] or "no statutory exception is assumed" not in guideline["limitations"]:
         raise SystemExit("Guideline/POPIA tension must be recorded without assuming statutory override")
-    print("Validated seventeen health-consent and human-research sources, including current Children's Act text, POPIA research-processing bases, s 71 commencement, the bounded MRC delegation instrument and constitutional authority; no source is represented as a completed s 12(2)(c) constitutional test.")
+    print("Validated eighteen health-consent and human-research sources, including current Children's Act text, POPIA research-processing bases, s 71 commencement, the bounded MRC delegation instrument and constitutional authority; no source is represented as a completed s 12(2)(c) constitutional test.")
 
 
 if __name__ == "__main__":
