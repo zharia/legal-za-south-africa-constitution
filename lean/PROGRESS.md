@@ -1,3 +1,14 @@
+## 23 December 2026 — Founding chapter formalisation increment
+
+- Section 1: introduced a typed text model for the Republic's three constitutional characterisations and the exact ordered four-group/fourteen-value catalogue. Kernel-checked results preserve the grouping, ordering, distinctness and count.
+- Section 2: added a three-limb supremacy rule separating constitutional supremacy, invalidity consequences for inconsistent law and conduct, and fulfilment of constitutional obligations. The consistency relation and the content/discharge of particular obligations remain substantive inputs, not guessed by the generic rule.
+- Section 3: added explicit proof projections for the common citizenship framework, equal citizenship entitlements, equal duties and the national legislative triad of acquisition, loss and restoration.
+- Section 4: added the two-part rule requiring determination by the President and by proclamation.
+- Section 5: added a model that keeps the six named colours distinct from the incorporated Schedule 1 description and sketch. Geometry remains open.
+- Updated the Chapter 1 clause audit and remediation queue to include previously absent section 2, 4 and 5 source rows and to link the new section 3–5 declarations. The rows remain PARTIAL because remaining semantic, source or interpretive work is real; no blanket status promotion was made.
+- CI found and exposed a bad conjunction projection in the first section 2 build. That defect was corrected in commit `86f24fcaff875de7d4072bd269bbe044e404c4ad`. The subsequent exact-head workflow result has not yet been retrieved; do not treat this increment as CI-verified until it passes.
+- Scope remains the complete Constitution: Preamble, sections 1–243 (including all subsections and paragraphs), unnumbered operative text, all Schedules and annexures, and amendment/commencement/transition state. This increment is only the founding chapter's opening provisions.
+
 ## 23 December 2026 — Section 1 constitutional-text formalisation
 
 - Added `Section1RepublicText`, a typed representation of the opening constitutional identity rule. It preserves the three distinct predicates (one Republic, sovereign Republic, democratic Republic) and the four founding-value groups as an ordered nested structure.
