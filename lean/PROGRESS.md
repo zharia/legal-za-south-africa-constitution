@@ -5249,3 +5249,17 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - The existing natural-number threshold continues to require votes not exceeding Assembly membership and strictly greater than half of all members; abstentions and absences therefore do not reduce the denominator.
 - Updated both section 102 audit rows and synchronized both remediation-queue entries. Section 102 remains PARTIAL pending vote-record evidence, sitting-specific membership and confirmation of implementation of the required consequences.
 - Code commit: b51e53675fe00508fbf3d1295c036a374a9c79d9. Audit commit: 3c8a024cd4dd744691d7549e8e337cff806416b3. Queue commit: cd9d16e43f75ea0f5aeafbade7a3b3f8f376c476. A subsequent section 95 proof correction was committed as 3aa3fb93a9c20a22f88951f7315537073d190273; exact-head Lean CI pending.
+
+
+## 23 December 2026 — Section 88(2): reconcile counted terms with full terms and the vacancy period
+
+- Strengthened the term-limit model so `totalCountedTerms` is not an unconnected number: it must equal full terms held plus one only if the partial vacancy-filling period is (impermissibly) counted.
+- The model separately enforces the two-term maximum and prohibits counting the partial period when the President was elected to fill a vacancy. The positive vacancy model now explicitly represents two full terms plus the excluded partial period, still yielding two counted terms.
+- Added a countermodel for an internally inconsistent term total, alongside the existing countermodel for counting the vacancy period and the three-term limit.
+- Updated both section 88 audit rows and synchronized the related queue entries. Section 88 remains PARTIAL pending a person's complete term chronology and factual classification of vacancy-filling elections.
+- Code commit: 346192ca9a3540bbbd737a45ae8d5e91fa0c0fe2. Audit commit: 959c41deeb048fd817b5f94191f8397357256aed. Queue commit: fa74241c9f8bc167a33883a64ed4b1d6547b9d41.
+
+## Verification repair — superseded audit identifiers
+
+- The CI audit validator exposed stale section 96 references to the former combined conflict/enrichment predicates, and a stale section 98 proof identifier after the source-member terminology correction. Removed those superseded identifiers from the clause audit and synchronized the affected Chapter 5 queue rows.
+- Audit commit: f8814085af09546aec7ef16a0988e30161b1de59. Queue commit: f3553fa49e6f21bac926a149fa526736467df948. The prior exact-head Lean run 51424396305 therefore remains failed; a new exact-head run is required.
