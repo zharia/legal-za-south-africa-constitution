@@ -3811,3 +3811,14 @@ public-order regime, policy or external doctrine was introduced. Sections
 17 and 18 remain `TARGETED_MODEL_REVIEWED / HISTORICAL_SOURCE_ONLY`;
 the prima facie interference thresholds and fact-specific section 36
 assessments remain open. CI pending.
+
+Verification — integrated Lean workflow
+[51316782250](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51316782250)
+passed on commit `126076fcdbfb954077749a2b5f93f378ffd6ea81` after the
+Sections 17 and 18 additions. All 37 Lean targets built; the 239 Chapter 2
+records, 243 section records, 1,700 clause/text records and 1,555-entry
+PARTIAL remediation queue validated; and the 101-effect chronological
+replay across all eighteen enacted Constitutional Amendment Acts passed.
+The six source-heading defects remain explicit. The deployment workflow
+passed pre-check but skipped publication because `master` is not an
+allowed deployment branch. No live deployment is claimed.
