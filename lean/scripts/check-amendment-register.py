@@ -463,7 +463,7 @@ def main() -> None:
     require("AMENDMENT_REGISTER.md", [
         "B13-2026",
         "B37-2026",
-        "not an enacted Act",
+        "not enacted Amendment Acts",
         "not treated as an operative constitutional amendment",
     ])
     require("SouthAfricaConstitution.lean", [
