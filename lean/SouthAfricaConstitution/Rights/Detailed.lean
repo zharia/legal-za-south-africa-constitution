@@ -2122,6 +2122,15 @@ theorem section19_universal_electoral_model_instantiates_compact_record
       e.mayStandForPublicOffice person ∧ e.mayHoldOfficeIfElected person)
   refine ⟨hCitizen,
 
+    e.everyCitizenHasFreeFairAndRegularElections person body hCitizen hBody,
+    ?_⟩
+  intro hAdultCitizen
+  have hVote :=
+    e.everyAdultCitizenMayVoteAndVoteInSecret person body hAdultCitizen hBody
+  have hOffice :=
+    e.everyAdultCitizenMayStandAndHoldOffice person hAdultCitizen
+  exact ⟨hVote.1, hVote.2, hOffice.1, hOffice.2⟩
+
 
 /-! ## Section 19 and section 36: political-rights limitation route
 
@@ -2179,14 +2188,6 @@ theorem section19_no_political_rights_interference_needs_no_section36_justificat
     (hNoInterference : ¬ a.primaFaciePoliticalRightsInterference) :
     a.constitutionallyPermitted :=
   Or.inl hNoInterference
-    e.everyCitizenHasFreeFairAndRegularElections person body hCitizen hBody,
-    ?_⟩
-  intro hAdultCitizen
-  have hVote :=
-    e.everyAdultCitizenMayVoteAndVoteInSecret person body hAdultCitizen hBody
-  have hOffice :=
-    e.everyAdultCitizenMayStandAndHoldOffice person hAdultCitizen
-  exact ⟨hVote.1, hVote.2, hOffice.1, hOffice.2⟩
 
 theorem adultCitizenElectoralRightIncludesVoteAndSecretBallot
     (r : ElectoralRight)
