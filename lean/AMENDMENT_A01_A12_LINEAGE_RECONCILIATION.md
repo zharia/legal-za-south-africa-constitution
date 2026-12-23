@@ -32,7 +32,7 @@ The machine-readable review is `AMENDMENT_A01_A12_LINEAGE_RECONCILIATION.tsv`. I
 - Retrieved the nine referenced Lean modules: Executive, Schedules, LocalGovernment, Judiciary, Parliament, Provinces, Finance, PublicAdministration and Chapter9.
 - Checked 74 identifier/field-leaf references extracted from the replay anchors against the corresponding module text.
 - Found and corrected one stale type-name anchor: A06-08 previously named `Section110FirstSitting`, which is not a declaration in the module. The actual structure is `ProvincialLegislatureSittings`; the linked theorem `section110_first_sitting_within_14_days_under_designated_judge` is present and projects the 14-day deadline and designated-judge determination.
-- The dotted references in A02-05, A02-06 and A12-05 resolve to fields whose leaf identifiers are present in the named modules. They are not missing declarations merely because the full dotted path is not a standalone declaration.
+- All 207 extracted declaration/field-leaf references are present in the named module text. Dotted field references are validated by their leaf identifiers rather than treated as standalone declarations.
 - A03-01 and A03-03 intentionally have no current operative declaration: their replay dispositions identify the former provisions as superseded by A12. Their historical status must remain visible rather than be repaired by reintroducing current-law predicates.
 
 ## Material lineage and scope issues retained
@@ -43,6 +43,11 @@ The machine-readable review is `AMENDMENT_A01_A12_LINEAGE_RECONCILIATION.tsv`. I
 4. **A08-06 — scope conflict.** Its current replay anchor expressly names a court-order-dependent transition model. The constitutional amendment audit's declared scope excludes judicial decisions. The row therefore remains open for a text-only treatment based on the enacted Schedule 6A wording; no court-order proposition is accepted as an amendment-text source.
 5. **A08–A10 — repealed Schedule 6A/6B history.** The historical model must preserve the distinct national/provincial and municipal schedule lineages and their repeal/renumbering sequence; no former floor-crossing rule is to be presented as current law.
 6. **A12-05 — Schedule 1A map references.** The model contains the map-reference fields, but the underlying historical map instruments and geographic boundary data are not thereby independently validated.
+
+
+7. **A02-03 — section 178(7) historical wording corrected.** The Second Amendment's 1998 text names the Deputy President of the Constitutional Court, not the Deputy President of the Supreme Court of Appeal. The Sixth Amendment's section 16(c) later substituted the President/Deputy President of the Constitutional Court with the President/Deputy President of the Supreme Court of Appeal. The replay now records the 1998 wording and later substitution separately. A dedicated `SecondAmendmentSection178Seven` Lean structure and projection theorems preserve the 1998 state alongside the current `JudicialServiceCommissionDeputyAlternates` structure.
+8. **A02-04 — section 178(8) eligible categories corrected.** The previous model enum incorrectly included a Judge President designee and omitted the President's appointees under section 178(1)(c). The enum now represents the four categories expressly listed by subsection (8): presidential appointees, practising advocates, practising attorneys and law teachers. The same-manner and temporary-inability conditions remain separate predicates.
+9. **A01-01 — exact temporal endpoint sharpened.** The replay now preserves the Act's express endpoint: the period ending when the person next elected President assumes office, rather than the looser phrase "same inter-election period."
 
 ## What this pass establishes—and what it does not
 
@@ -57,3 +62,12 @@ The 24 registered official source PDFs remain SHA-256 verified under the existin
 - Resolve the A08-06 court-order dependency within the text-only scope.
 - Independently extract Gazette text and compare it with the replayed instructions and authored Lean payloads.
 - Continue the provision-by-provision semantic audit; compilation and identifier presence are not completion criteria.
+
+
+## Primary Gazette text checked
+
+- [First Amendment Act 35 of 1997, Gazette 18240](https://www.gov.za/sites/default/files/a35-97-1.pdf): sections 1–4, including the exact s 90(4) endpoint, Schedule 2 item 1 introductory wording, Schedule 6 item 22(2), and deemed commencement on 4 February 1997.
+- [Second Amendment Act 65 of 1998, Gazette 19321](https://www.gov.za/sites/default/files/a65-98.pdf): sections 1–6, including s 159, the original 1998 s 178(7) office titles, the four s 178(8) member categories, s 196(4)(g), the terminology substitution and Schedule 6 item 26 transition.
+- [Sixth Amendment Act 34 of 2001, Gazette 22853](https://justice.gov.za/legislation/acts/const6th-2001gg.pdf): section 16(c), which changes the s 178(7) institutional references, and section 18, which substitutes Schedule 2.
+
+The official Gazette text has now been checked for the A01/A02 effects described above. This is a source comparison for those identified clauses, not a declaration that every effect in A01–A12 has received independent PDF text extraction or semantic closure.
