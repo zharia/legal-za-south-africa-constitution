@@ -985,7 +985,8 @@ theorem section176_tenure_and_remuneration_protections
     ((t.constitutionalCourtYearsInOffice ≤ 12 ∧
       t.constitutionalCourtAgeAtEnd ≤ 70) ∨ t.termExtendedByAct) ∧
       t.constitutionalCourtTermNonRenewable ∧
-      t.otherJudgeDischargedUnderNationalAct ∧
+      (t.otherJudgeStillInOffice ↔
+        ¬ t.otherJudgeDischargedUnderNationalAct) ∧
       t.judicialSalariesAllowancesBenefitsNotReduced := h
 
 /-- Section 177(1)–(2): removal requires a specified JSC finding, a
