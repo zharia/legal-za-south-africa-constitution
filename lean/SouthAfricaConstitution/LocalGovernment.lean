@@ -1074,6 +1074,7 @@ def MunicipalCouncilVote.valid (v : MunicipalCouncilVote) : Prop :=
 /-! ## Section 139: provincial intervention in municipalities -/
 
 structure ProvincialMunicipalIntervention where
+  interventionTaken : Prop
   municipalityFailsOrIsUnableToFulfilExecutiveObligation : Prop
   obligationArisesUnderConstitution : Prop
   obligationArisesUnderLegislation : Prop
@@ -1113,10 +1114,11 @@ structure ProvincialMunicipalIntervention where
 
 def ProvincialMunicipalIntervention.valid
     (i : ProvincialMunicipalIntervention) : Prop :=
-  (i.municipalityFailsOrIsUnableToFulfilExecutiveObligation →
-    (i.obligationArisesUnderConstitution ∨
-      i.obligationArisesUnderLegislation) ∧
-    i.appropriateStepsTakenToEnsureFulfilment) ∧
+  (i.interventionTaken →
+    (i.municipalityFailsOrIsUnableToFulfilExecutiveObligation ∧
+      (i.obligationArisesUnderConstitution ∨
+        i.obligationArisesUnderLegislation) ∧
+      i.appropriateStepsTakenToEnsureFulfilment)) ∧
   (i.directiveIssuedToMunicipality →
     i.directiveDescribesFailureAndRequiredSteps) ∧
   (i.provincialExecutiveAssumesResponsibility →
@@ -1156,18 +1158,79 @@ def ProvincialMunicipalIntervention.valid
 /-- Section 139(1): a provincial intervention is not constitutionally
 triggered by a municipal failure unrelated to an obligation arising under
 the Constitution or legislation. -/
+theorem section139_intervention_requires_municipal_executive_failure
+    (i : ProvincialMunicipalIntervention) (h : i.valid)
+    (hIntervention : i.interventionTaken) :
+    i.municipalityFailsOrIsUnableToFulfilExecutiveObligation :=
+  (h.1 hIntervention).1
+
 theorem section139_failed_municipal_obligation_must_arise_under_constitution_or_legislation
     (i : ProvincialMunicipalIntervention) (h : i.valid)
-    (hFailure : i.municipalityFailsOrIsUnableToFulfilExecutiveObligation) :
+    (hIntervention : i.interventionTaken) :
     i.obligationArisesUnderConstitution ∨
       i.obligationArisesUnderLegislation :=
-  (h.1 hFailure).1
+  (h.1 hIntervention).2.1
+
+theorem section139_intervention_steps_must_be_appropriate
+    (i : ProvincialMunicipalIntervention) (h : i.valid)
+    (hIntervention : i.interventionTaken) :
+    i.appropriateStepsTakenToEnsureFulfilment :=
+  (h.1 hIntervention).2.2
+
+/-- Section 139(1) is permissive: a municipality's failure does not compel
+the provincial executive to intervene. Without an intervention, the
+appropriate-steps and source preconditions are not activated. -/
+def section139_no_intervention_despite_municipal_failure :
+    ProvincialMunicipalIntervention where
+  interventionTaken := False
+  municipalityFailsOrIsUnableToFulfilExecutiveObligation := True
+  obligationArisesUnderConstitution := False
+  obligationArisesUnderLegislation := False
+  appropriateStepsTakenToEnsureFulfilment := False
+  directiveIssuedToMunicipality := False
+  directiveDescribesFailureAndRequiredSteps := False
+  provincialExecutiveAssumesResponsibility := False
+  responsibilityAssumedOnlyToNecessaryExtent := False
+  essentialOrMinimumServiceStandardsMaintained := False
+  unreasonablePrejudiceToAnotherMunicipalityOrProvincePrevented := False
+  economicUnityMaintained := False
+  municipalityDissolvedInExceptionalCircumstances := False
+  administratorAppointedUntilNewCouncil := False
+  dissolutionNoticeImmediatelySubmitted := False
+  dissolutionEffectiveAfter14Days := False
+  dissolutionSetAsideBeforeEffectiveDate := False
+  writtenNoticeWithin14DaysForResponsibilityAssumption := False
+  ministerApprovesWithin28Days := False
+  ncopApprovesWithin180Days := False
+  interventionReviewedRegularly := False
+  budgetOrRevenueMeasuresFailure := False
+  appropriateBudgetStepsTaken := False
+  temporaryBudgetOrRevenueMeasuresApproved := False
+  financialCrisis := False
+  recoveryPlanImposed := False
+  recoveryPlanPreparedUnderNationalLegislation := False
+  recoveryPlanBindsOnlyToNecessaryExtent := False
+  municipalityFailsToAdoptRecoveryMeasures := False
+  councilDissolvedForRecoveryPlan := False
+  administratorAppointedForRecoveryPlan := False
+  temporaryMeasuresApprovedForRecoveryPlan := False
+  provincialExecutiveAssumesRecoveryImplementation := False
+  noticeForSubsection4Or5WithinSevenDays := False
+  provincialExecutiveCannotOrFailsOrInadequatelyExercisesPowers := False
+  nationalExecutiveIntervenesInProvincialExecutiveStead := False
+  electionWithinDaysAfterDissolution := 0
+
+theorem section139_no_intervention_does_not_create_mandatory_step_duty :
+    section139_no_intervention_despite_municipal_failure.valid := by
+  simp [ProvincialMunicipalIntervention.valid,
+    section139_no_intervention_despite_municipal_failure]
 
 /-- Countermodel: even if appropriate steps are proposed, an alleged
 municipal failure with no constitutional or legislative source is not a
 valid section 139(1) intervention trigger. -/
 def section139_failure_without_constitutional_or_legislative_source :
     ProvincialMunicipalIntervention where
+  interventionTaken := True
   municipalityFailsOrIsUnableToFulfilExecutiveObligation := True
   obligationArisesUnderConstitution := False
   obligationArisesUnderLegislation := False
