@@ -4731,3 +4731,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added the section 20 clause audit and remediation-queue entry, sourced to `en/02.md:109`.
 - Coverage remains PARTIAL/OPEN/HISTORICAL_SOURCE_ONLY. Acquisition, renunciation, statutory loss/deprivation, current Citizenship Act reconciliation, precedent, remedies and application remain outstanding.
 - Exact-head Lean CI is pending; no build-success claim is made.
+
+
+## 23 December 2026 — Section 21 movement and residence rights
+
+- Added a six-component Lean catalogue preserving source order and proving distinctness.
+- Modelled the holder distinction: movement and departure rights for everyone; entry, remaining, residence within the Republic and passport rights for citizens.
+- Added the Chapter 2 audit and remediation-queue entries against `en/02.md:113–116`.
+- Coverage remains PARTIAL/OPEN/HISTORICAL_SOURCE_ONLY pending citizenship, immigration, passport and travel-law reconciliation, doctrine, limitations, remedies and application. Exact-head CI is pending.
