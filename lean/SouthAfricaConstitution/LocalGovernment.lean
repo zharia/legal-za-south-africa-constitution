@@ -1075,6 +1075,8 @@ def MunicipalCouncilVote.valid (v : MunicipalCouncilVote) : Prop :=
 
 structure ProvincialMunicipalIntervention where
   municipalityFailsOrIsUnableToFulfilExecutiveObligation : Prop
+  obligationArisesUnderConstitution : Prop
+  obligationArisesUnderLegislation : Prop
   appropriateStepsTakenToEnsureFulfilment : Prop
   directiveIssuedToMunicipality : Prop
   directiveDescribesFailureAndRequiredSteps : Prop
@@ -1112,6 +1114,8 @@ structure ProvincialMunicipalIntervention where
 def ProvincialMunicipalIntervention.valid
     (i : ProvincialMunicipalIntervention) : Prop :=
   (i.municipalityFailsOrIsUnableToFulfilExecutiveObligation →
+    (i.obligationArisesUnderConstitution ∨
+      i.obligationArisesUnderLegislation) ∧
     i.appropriateStepsTakenToEnsureFulfilment) ∧
   (i.directiveIssuedToMunicipality →
     i.directiveDescribesFailureAndRequiredSteps) ∧
@@ -1147,6 +1151,64 @@ def ProvincialMunicipalIntervention.valid
   ((i.budgetOrRevenueMeasuresFailure ∨ i.financialCrisis) ∧
     i.provincialExecutiveCannotOrFailsOrInadequatelyExercisesPowers →
     i.nationalExecutiveIntervenesInProvincialExecutiveStead)
+
+
+/-- Section 139(1): a provincial intervention is not constitutionally
+triggered by a municipal failure unrelated to an obligation arising under
+the Constitution or legislation. -/
+theorem section139_failed_municipal_obligation_must_arise_under_constitution_or_legislation
+    (i : ProvincialMunicipalIntervention) (h : i.valid)
+    (hFailure : i.municipalityFailsOrIsUnableToFulfilExecutiveObligation) :
+    i.obligationArisesUnderConstitution ∨
+      i.obligationArisesUnderLegislation :=
+  (h.1 hFailure).1
+
+/-- Countermodel: even if appropriate steps are proposed, an alleged
+municipal failure with no constitutional or legislative source is not a
+valid section 139(1) intervention trigger. -/
+def section139_failure_without_constitutional_or_legislative_source :
+    ProvincialMunicipalIntervention where
+  municipalityFailsOrIsUnableToFulfilExecutiveObligation := True
+  obligationArisesUnderConstitution := False
+  obligationArisesUnderLegislation := False
+  appropriateStepsTakenToEnsureFulfilment := True
+  directiveIssuedToMunicipality := False
+  directiveDescribesFailureAndRequiredSteps := False
+  provincialExecutiveAssumesResponsibility := False
+  responsibilityAssumedOnlyToNecessaryExtent := False
+  essentialOrMinimumServiceStandardsMaintained := False
+  unreasonablePrejudiceToAnotherMunicipalityOrProvincePrevented := False
+  economicUnityMaintained := False
+  municipalityDissolvedInExceptionalCircumstances := False
+  administratorAppointedUntilNewCouncil := False
+  dissolutionNoticeImmediatelySubmitted := False
+  dissolutionEffectiveAfter14Days := False
+  dissolutionSetAsideBeforeEffectiveDate := False
+  writtenNoticeWithin14DaysForResponsibilityAssumption := False
+  ministerApprovesWithin28Days := False
+  ncopApprovesWithin180Days := False
+  interventionReviewedRegularly := False
+  budgetOrRevenueMeasuresFailure := False
+  appropriateBudgetStepsTaken := False
+  temporaryBudgetOrRevenueMeasuresApproved := False
+  financialCrisis := False
+  recoveryPlanImposed := False
+  recoveryPlanPreparedUnderNationalLegislation := False
+  recoveryPlanBindsOnlyToNecessaryExtent := False
+  municipalityFailsToAdoptRecoveryMeasures := False
+  councilDissolvedForRecoveryPlan := False
+  administratorAppointedForRecoveryPlan := False
+  temporaryMeasuresApprovedForRecoveryPlan := False
+  provincialExecutiveAssumesRecoveryImplementation := False
+  noticeForSubsection4Or5WithinSevenDays := False
+  provincialExecutiveCannotOrFailsOrInadequatelyExercisesPowers := False
+  nationalExecutiveIntervenesInProvincialExecutiveStead := False
+  electionWithinDaysAfterDissolution := 0
+
+theorem section139_failure_without_constitutional_or_legislative_source_is_invalid :
+    ¬ section139_failure_without_constitutional_or_legislative_source.valid := by
+  simp [ProvincialMunicipalIntervention.valid,
+    section139_failure_without_constitutional_or_legislative_source]
 
 
 /-! ## Section 163: organised local government -/
