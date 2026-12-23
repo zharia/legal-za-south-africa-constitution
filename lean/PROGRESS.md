@@ -4859,3 +4859,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated the three section 159 audit links to point to the actual Lean declarations.
 - The clause records remain PARTIAL. These results prove consequences of the encoded predicates; they do not independently establish all statutory triggers, interpretive questions, source currency or factual application.
 - Lean verification was initiated for the code changes; the audit-only commit's exact-head workflow status is not yet confirmed.
+
+
+## 23 December 2026 — Section 139 semantic countermodels
+
+- Added an explicit countermodel in which a municipal budget-approval failure triggers provincial intervention without dissolving the Municipal Council. This demonstrates that dissolution is an available route, not an automatic consequence of every subsection (4) intervention.
+- Added a second countermodel with no section 139(5) financial-crisis trigger and no recovery plan, preserving the threshold conditions rather than treating any financial difficulty as sufficient.
+- Both countermodels are machine-checked propositions over the route-specific structures; neither asserts facts about a real municipality.
+- Code commit: 4b3f1999c7981a43fb009d17843165dee4a56e28. Exact-head CI pending.
