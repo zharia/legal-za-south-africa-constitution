@@ -5024,3 +5024,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated the Chapter 6 section 125 audit links and the operative-rule assessments for subsections (3) and (4). These remain PARTIAL pending further statutory and case-specific review.
 - Source: Department of Justice and Constitutional Development, Constitution, section 125(3)–(4), https://www.justice.gov.za/legislation/constitution/chp06.html (accessed 23 December 2026).
 - Code commit: ba35352470bdbb2d3ca4076d13c531ba4fef7d85. Audit commit: 5cae602778e4b93567ba59a37233a90db24b7b8f. Exact-head Lean CI pending.
+
+
+## 23 December 2026 — Section 160(2)–(4): enforce the by-law/non-delegable link
+
+- Tightened the by-law validity predicate so a proposed by-law passage must be classified as a subsection (2) non-delegable function, in addition to satisfying the all-members majority and section 160(4) notice/publication requirements.
+- Added a theorem extracting that classification requirement and linked it to the section 160(3)–(4) audit records. This closes the remaining route by which a by-law could have been described as an ordinary question even though the separate validity predicate still imposed the stricter vote threshold.
+- The ordinary-question countermodel remains distinct from the attempted by-law vote using the same ballot; no by-law is modelled as an ordinary-majority decision.
+- Code commit: 782faf337ded89819ac72373317aed39df17a60c. Audit commit: d4044d075a6a33cc130952692e5aff6f74874f4e. Exact-head Lean CI pending.
