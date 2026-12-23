@@ -787,6 +787,32 @@ theorem section158_national_assembly_membership_not_saved_by_ncop_exception :
   simp [MunicipalCouncilMembership.eligible,
     section158_national_assembly_member_with_ncopp_role_countermodel]
 
+
+/-- The exception remains available to the municipal representative who is
+an NCOP delegate but is not simultaneously a National Assembly member or a
+provincial legislator. -/
+def section158_permitted_local_government_ncop_delegate :
+    MunicipalCouncilMembership where
+  citizenAndQualifiedToVoteForCouncil := True
+  employedByOrAppointedToMunicipalityForRemuneration := False
+  exemptedFromMunicipalEmploymentDisqualificationByNationalLaw := False
+  stateEmployeeInAnotherSphereForRemuneration := False
+  disqualifiedByNationalLawForOtherSphereEmployment := False
+  disqualifiedFromNationalAssemblyVoting := False
+  disqualifiedUnderSection47_1_c_d_or_e := False
+  memberOfNationalAssembly := False
+  ncopDelegate := True
+  provincialLegislatureMember := False
+  localGovernmentNCOPRepresentative := True
+  memberOfAnotherMunicipalCouncil := False
+  representsCouncilInDifferentCategoryMunicipality := False
+  nationalLawPermitsCandidacyDespiteSpecifiedIncompatibility := False
+
+theorem section158_local_government_ncop_delegate_falls_within_exception :
+    section158_permitted_local_government_ncop_delegate.eligible := by
+  simp [MunicipalCouncilMembership.eligible,
+    section158_permitted_local_government_ncop_delegate]
+
 def MunicipalCouncilMembership.mayStandAsCandidate
     (m : MunicipalCouncilMembership) : Prop :=
   m.eligible ∨
