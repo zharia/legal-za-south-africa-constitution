@@ -3389,3 +3389,20 @@ No clause status is promoted. The five Section 9 clause rows remain PARTIAL / HI
 ### Compatibility boundary clarified (23 December 2026)
 
 The older `Section9ThreeStateClaim` and `Section9FourPersonClaim` wrappers are now explicitly documented in source as coarse-grained compatibility views, not ground-sensitive multi-ground models. The integrated claim exposes independent State and Section 9(4) route predicates, with a proof that both can apply concurrently. Added a proof that established fairness defeats the Section 9(5) presumption for the corresponding listed ground. CI theorem-source guards were extended accordingly. These changes do not migrate or delete the compatibility wrappers.
+
+
+### Migration audit — legacy subsection wrappers (23 December 2026)
+
+The legacy wrappers were inspected against the integrated claim's required data and invariants. Neither admits a semantics-preserving total conversion as currently defined:
+
+- `Section9ThreeStateClaim` has an affected person, ground list, exact Harksen assessment correspondence and a claim-level unfairness proposition. It has no discriminator value or `DiscriminationActor` record. The integrated type requires both. More importantly, its free-standing `unfair` proposition cannot be assigned to any particular ground assessment without adding a new ground-indexed premise. Supplying an arbitrary actor/discriminator or copying `unfair` to every ground would invent facts or strengthen/weaken the claim.
+- `Section9FourPersonClaim` has discriminator and target values and a ground list, but no actor-capacity classification, no Harksen assessment list, and independent claim-level `discriminationOccurred`/`unfair` propositions. Exact ground mapping alone cannot prove that the old discrimination proposition is equivalent to any assessment-derived discrimination conclusion, nor can the old unfairness proposition be assigned to the same ground.
+
+Accordingly, no implicit or total adapter is sound. The wrappers remain source-compatible legacy views and are not canonical for multi-ground outcomes. A future migration should introduce clause-specific grounded records (or require explicit caller-supplied evidence/assessment correspondence) and prove one-way preservation theorems before replacing existing constructors. The Section 9(3) and Section 9(4) statutory routes must remain separately visible; the generic integrated claim's route disjunction must not erase their clause-specific scope.
+
+This is a structural type audit, not a conclusion about the legal meaning of "State", "person", or the evidential burdens in a particular case.
+
+
+### Lean build failure and correction (23 December 2026)
+
+Workflow 3653 reached the Rights module and failed at the two branches of `section9_integrated_claim_requires_actor_route`: `simp` made no progress when asked to contradict the actor's false and true Boolean equalities. Replaced those ineffective simplifier calls with explicit equality elimination. The earlier 3653 failure remains recorded; the corrective commit requires a fresh full workflow.
