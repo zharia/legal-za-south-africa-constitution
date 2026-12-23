@@ -712,11 +712,7 @@ structure NationalDirectorProsecutionPowers where
   policyDeterminedWithJusticeMinisterConcurrence : Prop
   directorsConsultedOnPolicy : Prop
   policyDirectivesIssued : Prop
-  policyObservedInProsecutionProcess : Prop
-  policyDirectivesObservedInProsecutionProcess : Prop
   mayInterveneWhenDirectivesNotCompliedWith : Prop
-  directivesNotCompliedWith : Prop
-  intervenesInProsecutionProcess : Prop
   mayReviewDecisionToProsecuteOrNot : Prop
   reviewOccurs : Prop
   relevantDirectorConsultedForReview : Prop
@@ -730,20 +726,63 @@ def NationalDirectorProsecutionPowers.valid
     (p : NationalDirectorProsecutionPowers) : Prop :=
   p.policyDeterminedWithJusticeMinisterConcurrence ∧
   p.directorsConsultedOnPolicy ∧ p.policyDirectivesIssued ∧
-  p.policyObservedInProsecutionProcess ∧
-  p.policyDirectivesObservedInProsecutionProcess ∧
   p.mayInterveneWhenDirectivesNotCompliedWith ∧
   p.mayReviewDecisionToProsecuteOrNot ∧
-  (p.intervenesInProsecutionProcess →
-    p.directivesNotCompliedWith) ∧
   (p.reviewOccurs →
-    p.mayReviewDecisionToProsecuteOrNot ∧
     p.relevantDirectorConsultedForReview ∧
     p.accusedRepresentationsTaken ∧
     p.complainantRepresentationsTaken ∧
     (p.otherPartyConsideredRelevant →
       p.otherRelevantPartyRepresentationsTaken) ∧
     p.representationsTakenWithinSpecifiedPeriod)
+
+/-- Section 179(4)–(5)(b): prosecution policy and policy directives must
+be observed in the prosecution process. This process-level obligation is
+kept separate from the existence of the NDPP's powers. -/
+structure ProsecutionProcessCompliance where
+  prosecutionPolicyObserved : Prop
+  policyDirectivesObserved : Prop
+
+def ProsecutionProcessCompliance.valid
+    (p : ProsecutionProcessCompliance) : Prop :=
+  p.prosecutionPolicyObserved ∧ p.policyDirectivesObserved
+
+/-- Section 179(5)(c): the NDPP has intervention authority when directives
+are not complied with. An intervention, if made, is tied to non-compliance;
+the Constitution does not require intervention in every such instance. -/
+structure ProsecutionDirectiveIntervention where
+  ndppHasInterventionPower : Prop
+  directivesNotCompliedWith : Prop
+  interventionOccurs : Prop
+
+def ProsecutionDirectiveIntervention.valid
+    (i : ProsecutionDirectiveIntervention) : Prop :=
+  i.ndppHasInterventionPower ∧
+    (i.interventionOccurs → i.directivesNotCompliedWith)
+
+def section179_directive_breach_without_intervention :
+    ProsecutionDirectiveIntervention where
+  ndppHasInterventionPower := True
+  directivesNotCompliedWith := True
+  interventionOccurs := False
+
+theorem section179_intervention_is_discretionary :
+    section179_directive_breach_without_intervention.valid ∧
+      section179_directive_breach_without_intervention.directivesNotCompliedWith ∧
+      ¬ section179_directive_breach_without_intervention.interventionOccurs := by
+  simp [ProsecutionDirectiveIntervention.valid,
+    section179_directive_breach_without_intervention]
+
+def section179_directive_breach_with_intervention :
+    ProsecutionDirectiveIntervention where
+  ndppHasInterventionPower := True
+  directivesNotCompliedWith := True
+  interventionOccurs := True
+
+theorem section179_intervention_is_permitted_on_noncompliance :
+    section179_directive_breach_with_intervention.valid := by
+  simp [ProsecutionDirectiveIntervention.valid,
+    section179_directive_breach_with_intervention]
 
 /-- Section 180: national legislation may address judicial training,
 complaints and participation of non-judicial persons in decisions. -/
@@ -1134,12 +1173,8 @@ theorem section179_national_director_policy_intervention_and_review
     (p : NationalDirectorProsecutionPowers) (h : p.valid) :
     p.policyDeterminedWithJusticeMinisterConcurrence ∧
       p.directorsConsultedOnPolicy ∧ p.policyDirectivesIssued ∧
-      p.policyObservedInProsecutionProcess ∧
-      p.policyDirectivesObservedInProsecutionProcess ∧
       p.mayInterveneWhenDirectivesNotCompliedWith ∧
       p.mayReviewDecisionToProsecuteOrNot ∧
-      (p.intervenesInProsecutionProcess →
-        p.directivesNotCompliedWith) ∧
       (p.reviewOccurs →
         p.relevantDirectorConsultedForReview ∧
         p.accusedRepresentationsTaken ∧
@@ -1147,6 +1182,21 @@ theorem section179_national_director_policy_intervention_and_review
         (p.otherPartyConsideredRelevant →
           p.otherRelevantPartyRepresentationsTaken) ∧
         p.representationsTakenWithinSpecifiedPeriod) := h
+
+theorem section179_prosecution_process_must_observe_policy_and_directives
+    (p : ProsecutionProcessCompliance) (h : p.valid) :
+    p.prosecutionPolicyObserved ∧ p.policyDirectivesObserved := h
+
+theorem section179_review_requires_consultation_and_representations
+    (p : NationalDirectorProsecutionPowers) (h : p.valid)
+    (hReview : p.reviewOccurs) :
+    p.relevantDirectorConsultedForReview ∧
+      p.accusedRepresentationsTaken ∧
+      p.complainantRepresentationsTaken ∧
+      (p.otherPartyConsideredRelevant →
+        p.otherRelevantPartyRepresentationsTaken) ∧
+      p.representationsTakenWithinSpecifiedPeriod := by
+  exact h.2.2.2.2.2 hReview
 
 /-- A prosecution-directive breach permits intervention but does not
 compel the NDPP to intervene in every instance. -/
