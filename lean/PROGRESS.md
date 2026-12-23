@@ -4848,3 +4848,14 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Restored the section 156(3) coverage class to PARTIAL and retained its model declarations in the declaration field. This is a data-integrity repair to the audit, not a change to section 156's legal model.
 - The exact-head CI after this repair is pending.
 - Audit commit: 06b2b3dbe434f3ad9d85eb3020f1f250e99b8c30.
+
+
+## 23 December 2026 — Chapter 7 section 159: election cycle and continuity
+
+- Added explicit theorem extraction for the five-year maximum Council term.
+- Added explicit theorem extraction for the 90-day election deadline when a Council is dissolved or its term expires.
+- Added a valid countermodel for the section 139 dissolution exception: the ordinary caretaker-continuity condition does not force a dissolved Council to remain competent until its successor is declared.
+- Removed a non-substantive placeholder theorem during review; only the substantive extraction theorems and countermodel remain.
+- Updated the three section 159 audit links to point to the actual Lean declarations.
+- The clause records remain PARTIAL. These results prove consequences of the encoded predicates; they do not independently establish all statutory triggers, interpretive questions, source currency or factual application.
+- Lean verification was initiated for the code changes; the audit-only commit's exact-head workflow status is not yet confirmed.
