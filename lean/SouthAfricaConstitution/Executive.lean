@@ -2536,7 +2536,7 @@ theorem section96_inconsistent_conduct_prohibited
 
 theorem section96_conflict_risk_exposure_prohibited
     (e : ExecutiveEthics) (h : e.compliant) :
-    e.doesNotExposeToConflictRisk := h.2.2.2.2
+    e.doesNotExposeToConflictRisk := h.2.2.2.2.1
 
 /-- Section 96(2)(c): neither office nor entrusted information may be used
 to enrich the member or improperly benefit another person. -/
