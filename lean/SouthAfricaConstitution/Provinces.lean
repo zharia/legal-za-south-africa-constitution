@@ -3380,9 +3380,10 @@ def LegislativeConflict.subsection2GroundApplies
 def LegislativeConflict.subsection3GroundApplies
     (c : LegislativeConflict) : Prop :=
   c.aimedAtPreventingUnreasonableProvincialAction ∧
-  c.groundApplies ∧
-  (c.ground = .unreasonableProvincialPrejudiceToOtherProvinceOrCountry ∨
-    c.ground = .impedesNationalEconomicPolicy)
+  ((c.ground = .unreasonableProvincialPrejudiceToOtherProvinceOrCountry ∧
+      c.provincialActionPrejudicesEconomicHealthOrSecurityInterests) ∨
+    (c.ground = .impedesNationalEconomicPolicy ∧
+      c.provincialActionImpairsNationalEconomicPolicy))
 
 theorem section146_3_legislative_conflict_requires_unreasonable_action_purpose
     (c : LegislativeConflict) (h : c.subsection3GroundApplies) :
@@ -3392,8 +3393,9 @@ theorem section146_3_legislative_conflict_requires_listed_provincial_harm
     (c : LegislativeConflict) (h : c.subsection3GroundApplies) :
     c.provincialActionPrejudicesEconomicHealthOrSecurityInterests ∨
       c.provincialActionImpairsNationalEconomicPolicy := by
-  rcases h with ⟨_, hGround, hKind⟩
-  cases c.ground <;> simp_all [LegislativeConflict.groundApplies]
+  rcases h.2 with hPrejudice | hPolicy
+  · exact Or.inl hPrejudice.2
+  · exact Or.inr hPolicy.2
 
 def LegislativeConflict.nationalLawPrevails
     (c : LegislativeConflict) : Prop :=
