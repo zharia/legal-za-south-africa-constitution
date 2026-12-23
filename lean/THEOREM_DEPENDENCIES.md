@@ -422,6 +422,37 @@ The model does not decide whether a real actor is a State actor or a "person"
 for section 9(4), whether discrimination occurred, or whether it was unfair;
 those remain legal, evidential and context-dependent assessments.
 
+Section 9(3)'s State-claim representation has also been tightened against
+the clause's words "on one or more grounds":
+
+- `Section9ThreeStateClaim.groundAssessments` carries a Harksen
+  assessment for each pleaded ground, and `assessmentsMatchGrounds`
+  requires exact correspondence between the assessment grounds and the
+  pleaded ground list.
+- `Section9ThreeStateClaim.discriminationOccurred` is derived from
+  at least one matching assessment satisfying the listed-ground or
+  analogous-ground test. It is no longer an unrelated free-standing
+  proposition.
+- `section9_3_every_pleaded_ground_has_matching_assessment` proves
+  that no pleaded ground is silently omitted; the existential discrimination
+  predicate allows a claim to be established by at least one qualifying
+  ground assessment.
+- Direct and indirect modes have separate representability witnesses, in
+  addition to the exhaustive two-constructor proof.
+- `section9_3_unlisted_ground_without_qualifying_impact_not_discrimination`
+  is a negative witness: an unlisted attribute does not establish
+  discrimination without the Harksen dignity/comparable-serious-impact
+  threshold.
+
+The unfairness input remains separate from discrimination. Section 9(5)'s
+listed-ground presumption is still represented in its own model and has not
+yet been wired into `Section9ThreeStateClaim`; that integration must preserve
+the distinction between proving discrimination and determining unfairness.
+The State is represented by the dedicated `Section9ThreeStateRule` type,
+which supplies a claim for every person. The model does not establish that
+any real institution or conduct falls within that constitutional category.
+
+
 
 CI now guards the section 8 and section 9 theorem names as source anchors,
 including `section8_two_private_duty_confined_to_applicable_extent`,
