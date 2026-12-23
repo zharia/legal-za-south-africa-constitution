@@ -1,4 +1,5 @@
 import Lean
+import SouthAfricaConstitution.Schedules
 
 /-!
 # Chapter 6: Provinces
@@ -9,6 +10,8 @@ constitutions, and the central national/provincial legislative-conflict rules.
 -/
 
 namespace SouthAfricaConstitution.Provinces
+
+open SouthAfricaConstitution.Schedules
 
 inductive Province where
   | easternCape
@@ -247,12 +250,18 @@ def PremierElection.valid (e : PremierElection) : Prop :=
 
 structure PremierAssumptionOfOffice where
   daysAfterElection : Nat
-  swearsOrAffirmsFaithfulnessAndObedience : Prop
-  oathConformsToSchedule2 : Prop
+  schedule2OathEvent : Schedule2OathEvent
+  oathTakenBeforeAssumption : Prop
 
+/-- Section 129 binds the Premier to the Premier/Acting Premier/Executive
+Council office category in Schedule 2 and requires the oath or affirmation
+to precede assumption of office within five days of election. -/
 def PremierAssumptionOfOffice.valid (a : PremierAssumptionOfOffice) : Prop :=
   a.daysAfterElection ≤ 5 ∧
-  a.swearsOrAffirmsFaithfulnessAndObedience ∧ a.oathConformsToSchedule2
+  a.schedule2OathEvent.office =
+    .premierOrActingPremierOrProvincialExecutiveCouncilMember ∧
+  a.schedule2OathEvent.valid ∧
+  a.oathTakenBeforeAssumption
 
 /-- Section 128: each express election safeguard is independently
 recoverable from the clause-level validity predicate. -/
@@ -296,13 +305,120 @@ theorem section129_assumption_within_five_days
     (a : PremierAssumptionOfOffice) (h : a.valid) :
     a.daysAfterElection ≤ 5 := h.1
 
-theorem section129_faithfulness_and_obedience_oath_required
+theorem section129_oath_event_must_match_premier_schedule2_office
     (a : PremierAssumptionOfOffice) (h : a.valid) :
-    a.swearsOrAffirmsFaithfulnessAndObedience := h.2.1
+    a.schedule2OathEvent.office =
+      .premierOrActingPremierOrProvincialExecutiveCouncilMember := h.2.1
 
 theorem section129_schedule2_oath_form_required
     (a : PremierAssumptionOfOffice) (h : a.valid) :
-    a.oathConformsToSchedule2 := h.2.2
+    a.schedule2OathEvent.valid ∧ a.oathTakenBeforeAssumption :=
+  ⟨h.2.2.1, h.2.2.2⟩
+
+/-- A valid Schedule 2 oath/affirmation event for a Premier, using
+the executive-office commitments and the prescribed administering judge. -/
+def section129_valid_premier_schedule2_oath_event : Schedule2OathEvent where
+  office := .premierOrActingPremierOrProvincialExecutiveCouncilMember
+  judicialCourt := none
+  commitment := .executiveOffice {
+    faithfulToRepublic := True
+    obeyRespectAndUpholdConstitutionAndLaw := True
+    holdOfficeWithHonourAndDignity := True
+    beTrueAndFaithfulCounsellor := True
+    notDivulgeDirectlyOrIndirectlyAnyEntrustedSecretMatter := True
+    performFunctionsConscientiouslyAndToBestAbility := True
+  }
+  invocation := { form := .oath, saysSoHelpMeGod := true }
+  administeringAuthority := .chiefJusticeOrDesignatedJudge
+  legislativeVacancy := False
+  newChiefJusticeNotAlreadyJudge := False
+  deputyChiefJusticeAvailable := False
+  oathTakenInPresenceOfAssembly := False
+
+theorem section129_valid_premier_schedule2_oath_event_is_valid :
+    section129_valid_premier_schedule2_oath_event.valid := by
+  simp [Schedule2OathEvent.valid,
+    Schedule2OathCommitment.matchesOffice,
+    Schedule2OathCommitment.compliant,
+    ExecutiveOfficeOathCommitment.compliant,
+    Schedule2Invocation.valid,
+    section129_valid_premier_schedule2_oath_event]
+
+/-- A Premier who assumes office within five days after taking the correct
+Schedule 2 oath satisfies section 129. -/
+def section129_valid_premier_assumption : PremierAssumptionOfOffice where
+  daysAfterElection := 5
+  schedule2OathEvent := section129_valid_premier_schedule2_oath_event
+  oathTakenBeforeAssumption := True
+
+theorem section129_valid_premier_assumption_is_valid :
+    section129_valid_premier_assumption.valid := by
+  refine ⟨by decide, rfl,
+    section129_valid_premier_schedule2_oath_event_is_valid, True.intro⟩
+
+/-- Assumption on the sixth day exceeds the section 129 deadline. -/
+def section129_late_premier_assumption : PremierAssumptionOfOffice where
+  daysAfterElection := 6
+  schedule2OathEvent := section129_valid_premier_schedule2_oath_event
+  oathTakenBeforeAssumption := True
+
+theorem section129_late_premier_assumption_is_invalid :
+    ¬ section129_late_premier_assumption.valid := by
+  simp [PremierAssumptionOfOffice.valid,
+    section129_late_premier_assumption]
+
+/-- A valid Schedule 2 Minister oath event is not a substitute for the
+Premier-specific office category required by section 129. -/
+def section129_mismatched_minister_oath_event : Schedule2OathEvent where
+  office := .ministerOrDeputyMinister
+  judicialCourt := none
+  commitment := .executiveOffice {
+    faithfulToRepublic := True
+    obeyRespectAndUpholdConstitutionAndLaw := True
+    holdOfficeWithHonourAndDignity := True
+    beTrueAndFaithfulCounsellor := True
+    notDivulgeDirectlyOrIndirectlyAnyEntrustedSecretMatter := True
+    performFunctionsConscientiouslyAndToBestAbility := True
+  }
+  invocation := { form := .oath, saysSoHelpMeGod := true }
+  administeringAuthority := .chiefJusticeOrDesignatedJudge
+  legislativeVacancy := False
+  newChiefJusticeNotAlreadyJudge := False
+  deputyChiefJusticeAvailable := False
+  oathTakenInPresenceOfAssembly := False
+
+theorem section129_mismatched_minister_oath_event_is_valid_schedule2_event :
+    section129_mismatched_minister_oath_event.valid := by
+  simp [Schedule2OathEvent.valid,
+    Schedule2OathCommitment.matchesOffice,
+    Schedule2OathCommitment.compliant,
+    ExecutiveOfficeOathCommitment.compliant,
+    Schedule2Invocation.valid,
+    section129_mismatched_minister_oath_event]
+
+def section129_premier_uses_minister_oath_event : PremierAssumptionOfOffice where
+  daysAfterElection := 3
+  schedule2OathEvent := section129_mismatched_minister_oath_event
+  oathTakenBeforeAssumption := True
+
+theorem section129_premier_uses_minister_oath_event_is_invalid :
+    ¬ section129_premier_uses_minister_oath_event.valid := by
+  simp [PremierAssumptionOfOffice.valid,
+    section129_premier_uses_minister_oath_event,
+    section129_mismatched_minister_oath_event]
+
+/-- The Schedule 2 form does not cure an oath taken only after the Premier
+has already assumed office. -/
+def section129_premier_assumes_before_oath : PremierAssumptionOfOffice where
+  daysAfterElection := 3
+  schedule2OathEvent := section129_valid_premier_schedule2_oath_event
+  oathTakenBeforeAssumption := False
+
+theorem section129_premier_assumes_before_oath_is_invalid :
+    ¬ section129_premier_assumes_before_oath.valid := by
+  simp [PremierAssumptionOfOffice.valid,
+    section129_premier_assumes_before_oath,
+    section129_valid_premier_schedule2_oath_event_is_valid]
 
 structure PremierTermAndRemoval where
   termsCounted : Nat
