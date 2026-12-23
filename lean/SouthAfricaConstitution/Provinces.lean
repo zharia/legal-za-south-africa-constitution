@@ -2014,49 +2014,49 @@ theorem section136_national_ethics_code_must_be_prescribed_by_legislation
     (c : ProvincialExecutiveCouncilGovernance)
     (h : c.valid) :
     c.nationalEthicsCodePrescribedByNationalLegislation := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hPrescribed, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hPrescribed, _, _, _, _, _, _⟩
   exact hPrescribed
 
 theorem section136_members_must_comply_with_national_ethics_code
     (c : ProvincialExecutiveCouncilGovernance)
     (h : c.valid) :
     c.compliesWithNationalEthicsCode := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hEthics, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hEthics, _, _, _, _, _⟩
   exact hEthics
 
 theorem section136_members_may_not_undertake_other_paid_work
     (c : ProvincialExecutiveCouncilGovernance)
     (h : c.valid) :
     c.undertakesNoOtherPaidWork := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hPaidWork, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hPaidWork, _, _, _, _⟩
   exact hPaidWork
 
 theorem section136_members_must_not_act_inconsistently_with_office
     (c : ProvincialExecutiveCouncilGovernance)
     (h : c.valid) :
     c.doesNotActInconsistentlyWithOffice := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, hInconsistent, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hInconsistent, _, _, _⟩
   exact hInconsistent
 
 theorem section136_members_must_not_expose_themselves_to_conflict_risk
     (c : ProvincialExecutiveCouncilGovernance)
     (h : c.valid) :
     c.doesNotExposeToConflictOfInterestRisk := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hConflict, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, hConflict, _, _⟩
   exact hConflict
 
 theorem section136_members_must_not_misuse_position_for_improper_benefit
     (c : ProvincialExecutiveCouncilGovernance)
     (h : c.valid) :
     c.doesNotUsePositionForImproperBenefit := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hPosition⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hPosition, _⟩
   exact hPosition
 
 theorem section136_members_must_not_misuse_entrusted_information_for_improper_benefit
     (c : ProvincialExecutiveCouncilGovernance)
     (h : c.valid) :
     c.doesNotUseEntrustedInformationForImproperBenefit := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hInformation⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hInformation, ⟩
   exact hInformation
 
 /-- A council cannot satisfy section 136(1) merely by claiming to
