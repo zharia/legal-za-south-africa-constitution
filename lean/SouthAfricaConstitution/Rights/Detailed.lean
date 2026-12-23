@@ -3416,6 +3416,36 @@ theorem section30_universal_model_instantiates_each_activity_right
   | participateInCulturalLifeOfChoice =>
       exact ⟨right.universalCulturalRight person, hExerciseConsistency⟩
 
+/-- A Section 30 exercise must be consistent with every provision in the
+Bill of Rights, not merely with a selected or convenient subset. The
+provision type is supplied by the constitutional model using this assessment. -/
+structure Section30ExerciseConsistency (BillOfRightsProvision : Type) where
+  activity : LanguageCultureActivity
+  exerciseOccurs : Prop
+  consistentWithProvision : BillOfRightsProvision → Prop
+  exerciseRespectsEveryProvision :
+    exerciseOccurs → ∀ provision : BillOfRightsProvision,
+      consistentWithProvision provision
+
+theorem section30_exercise_consistency_covers_every_bill_of_rights_provision
+    {BillOfRightsProvision : Type}
+    (assessment : Section30ExerciseConsistency BillOfRightsProvision)
+    (hExercise : assessment.exerciseOccurs)
+    (provision : BillOfRightsProvision) :
+    assessment.consistentWithProvision provision :=
+  assessment.exerciseRespectsEveryProvision hExercise provision
+
+/-- The consistency qualification applies to exercise; the underlying
+entitlement remains when the person is not exercising the activity. -/
+theorem section30_entitlement_persists_without_exercise
+    (right : LanguageAndCultureRight)
+    (hEntitled : right.personHasRightToExerciseActivity)
+    (hNotExercising : ¬ right.exerciseOccurs) :
+    right.guaranteed := by
+  refine ⟨hEntitled, ?_⟩
+  intro hExercise
+  exact False.elim (hNotExercising hExercise)
+
 /-- Section 31 protects five distinct community activities, each subject to
 the consistency qualification; no claimant must exercise all five together. -/
 inductive CommunityCulturalActivity where
