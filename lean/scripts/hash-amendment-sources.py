@@ -49,7 +49,7 @@ def main() -> int:
             headers={"User-Agent": "constitution-source-audit/1.0 (+https://github.com/zharia/legal-za-south-africa-constitution)"},
         )
         try:
-            with urllib.request.urlopen(request, timeout=45) as response:
+            with urllib.request.urlopen(request, timeout=90) as response:
                 content = response.read()
                 final_url = response.geturl()
             if not content.startswith(b"%PDF-"):
