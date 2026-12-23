@@ -3,7 +3,7 @@
 - Reviewed the official Pharmacy Amendment Act 88 of 1997 and Pharmacy Amendment Act 1 of 2000. Section 13 of the 1997 Act substituted the registration gate for pharmacy services and required registration of the speciality for specialist practice; the official commencement record gives 20 November 2000 for the relevant provisions. Act 1 of 2000 inserted section 14A, requiring first-time pharmacist registrants to perform one year of remunerated pharmaceutical community service, with registration entitlement on completion; it commenced on the same date.
 - Added `PharmacyActSection13RegistrationGate` and `PharmacyActSection14ACommunityService` to `Rights/Detailed.lean`, with bounded theorems for the ordinary registration gate, specialist-category registration, first-time community-service duty and completion condition.
 - These declarations transcribe identified provisions; they do not certify the full current Pharmacy Act text or the constitutional validity of the restrictions. The linked SAFLII consolidation is only updated to 1 July 2005; current subordinate rules and later amendments remain open.
-- Integrated CI for latest code commit `49a12e23256dbb54822a9d7aac3bba86f93568f9` has been triggered; verification pending.
+- Integrated Lean workflow [51338907646](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51338907646) passed on code commit `49a12e23256dbb54822a9d7aac3bba86f93568f9`. All 37 Lean jobs completed; 33 Constitutional Court authority records, all 239 Chapter 2 records, 243 section records, 1,700 clause/text records, exact 1,555-item remediation parity and the 101-effect amendment replay validated. Six source-heading defects remain explicit.
 
 ## 23 December 2026 — Nursing Act section 31 formalised
 
