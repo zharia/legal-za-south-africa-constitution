@@ -48,3 +48,38 @@ The Section 12(1)(a) model records substantive and procedural facets as conjunct
 The Section 12(1)(b) model does not equate every pre-trial detention with detention without trial. It keeps the legal characterisation, pending criminal process, judicial oversight and section 35 safeguards separate. The current model does not decide whether a particular detention regime meets those requirements.
 
 Section 12(1)(a) and (b) remain distinct clause rows and both remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+## Section 12(1)(c) — further authority and contextual evidence review (23 December 2026)
+
+### Later Constitutional Court and SCA authority
+
+- *Rail Commuters Action Group v Transnet Ltd t/a Metrorail* [2004] ZACC 20, paras 84–88. The Constitutional Court recognised a positive public duty on the commuter-rail entities to ensure reasonable measures for commuter security. The duty was formulated as responsibility to ensure measures are in place, not to personally provide each measure. Its scope is incremental and context-driven. Relevant factors include the nature of the duty, social/economic context, the duty-bearer's core functions, the threat to rights and intensity of potential harm. This authority broadens the analysis beyond policing alone.
+- *Mashongwa v Passenger Rail Agency of South Africa* [2015] ZACC 36, unanimous judgment, paras 13, 18, 29–42, 52 and 66–70. Sections 7(2) and 12(1)(c) were foundational to the public transport security duty. The Court applied a "reasonable organ of State" standard rather than simply importing the private reasonable-person standard; it required evidence about resources, available measures and reasons for the measures adopted. Wrongfulness, negligence and causation remained distinct.
+- *AK v Minister of Police* [2022] ZACC 14. The judgment division is material: Tlaletsi AJ delivered the majority ([1]–[129]); Theron J concurred ([130]–[148]); Pillay AJ dissented ([149]–[287]). The majority addresses police search and investigation obligations and the causal significance of omissions, including the positive constitutional context of sections 7(2), 12 and 205(3). The concurring judgment adds analysis. The dissent's later discussion of wrongfulness must not be attributed to the Court majority. The case is fact-specific and does not create an unqualified liability rule for every police omission.
+- *Minister of Safety and Security v Van Duivenboden* [2002] ZASCA 79, paras 20–23. The State's positive duty is coupled with public accountability, but not every constitutional duty automatically becomes a private-law damages duty. Alternative remedies, the nature of the function, operational choices, resources and priorities may matter.
+- *F v Minister of Safety and Security* [2011] ZACC 37, paras 139–142, reiterates the State's positive protection duty and the particular vulnerability context in that case.
+
+### Formalisation changes
+
+The assessment now distinguishes:
+1. The risk's specificity (a person or class), nature, severity and likelihood.
+2. The risk's timing/immediacy.
+3. State knowledge/foreseeability and whether that issue has been assessed.
+4. The constitutional/statutory mandate and institutional control/function.
+5. Measures reasonably available and whether availability has been assessed.
+6. Operational resources and priorities.
+7. Measures actually taken and whether the response has been assessed.
+8. The reasonableness of the measures.
+9. Alternative accountability/remedial routes.
+
+The `contextualReviewComplete` predicate means these evidence dimensions have been assessed. It does not mean the risk was in fact known, measures were available, or a positive duty necessarily exists. A proof witness demonstrates that a complete contextual record does not logically entail that the positive duty is established.
+
+The delictual route now expressly records wrongfulness, negligence/fault, damage and causation, in addition to the public-law duty and breach. A constitutional duty/breach is not treated as sufficient proof of damages liability.
+
+### Outstanding work
+
+- Reconcile the detailed duties under sections 7(2), 8, 38, 39(2) and 205(3), plus the SAPS Act, relevant protective statutes and current case law.
+- Complete the section 8(2) horizontal-application boundary for private actors without importing the section 9 *Daniels* majority/dissent split.
+- Separate positive public-law remedies (including interdict/mandamus and structural relief) from delictual damages and vicarious liability.
+- Keep the assessment contextual; do not hard-code one universal "real and immediate risk" threshold from foreign right-to-life jurisprudence as the South African section 12(1)(c) test.
+- Keep the clause PARTIAL / HISTORICAL_SOURCE_ONLY pending source reconciliation, full cross-clause review and independent legal review.
