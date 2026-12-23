@@ -428,7 +428,6 @@ theorem section160_4_countermodel_is_valid_ordinary_decision :
     MunicipalCouncilVote.ballotWithinAttendance,
     MunicipalCouncilVote.passed,
     section160_4_ordinary_majority_not_sufficient_for_bylaw]
-  omega
 
 theorem section160_4_countermodel_is_not_valid_bylaw_decision :
     ¬ section160_4_bylaw_attempt_with_same_ballot.validBylawDecision := by
