@@ -3571,3 +3571,6 @@ Added explicit mappings from the section 12(1)(d) torture protection, section 12
 Updated the three corresponding Chapter 2 clause-audit rows and the theorem-dependency guard. No semantic audit status was promoted: all section 12 clause rows remain PARTIAL / HISTORICAL_SOURCE_ONLY. This is a structural cross-reference to the section 37(5) table, not a conclusion that every aspect of section 12 is non-derogable or that the protected guarantees are absolute against every limitation.
 
 Lean and repository validation pending.
+
+
+The first full run on the new audit rows correctly failed the clause-remediation parity guard because the queue still held the previous declaration/gap traces for clauses 12(1)(d), 12(1)(e) and 12(2)(c). The three queue entries were synchronised with the audit; the guard was not weakened. Full Lean CI then passed on commit `357563d483d1e2e7f388090cd455e4666ae1d2cd` in [workflow 51262231743](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51262231743). This includes the Lake build, source/index checks, all Chapter audits, theorem-dependency guard, clause coverage and exact remediation-queue parity. Deployment pre-check passed, but deploy-to-web-server was skipped.
