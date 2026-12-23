@@ -4,7 +4,7 @@
 - Added a separate section 8(3)(b) model for permissive development of a common-law rule limiting a right. The model requires section 36(1) compliance as a distinct condition; development alone does not establish constitutional authorisation.
 - Added a section 8(4) juristic-person entitlement model requiring compatibility with both the nature of the right and the nature of the juristic person. Negative theorems show that neither compatibility alone is sufficient.
 - Updated the Chapter 2 clause audit and remediation queue for sections 8(3)(a), 8(3)(b) and 8(4). The queue remains OPEN; this increment does not decide the legal unit of extent, the necessity/content of common-law development, the section 36 merits, or the compatibility of any real juristic person with a particular right.
-- Code commit: `f7d03b91bdd9780a474d948a15989958ac9f70a0`. Audit commit: `a80fea075276e0e7fb8c8f8dd843da627c81c8d0`. Queue commit: `382d7445971f64d71c39bc5bb3f4ff4b4744794a`.
+- Code commit: `f7d03b91bdd9780a474d948a15989958ac9f70a0`, refined in `c82db784bf70576c6a0191863b31ac5b459428e9` to use proposition-valued response existence and add a negative witness showing sufficient legislation need not trigger common-law substitution. Audit commit: `a80fea075276e0e7fb8c8f8dd843da627c81c8d0`. Queue commit: `382d7445971f64d71c39bc5bb3f4ff4b4744794a`.
 - Exact-head CI has not yet been verified. The full Constitution remains incomplete; no PARTIAL row is promoted by this increment.
 
 ## 23 December 2026 — A04/A05 source text review
