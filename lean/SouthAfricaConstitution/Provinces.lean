@@ -948,22 +948,84 @@ theorem section130_term_ends_on_vacancy_or_successor_assumption
 /-- Section 130(2): the cap is two terms; a partial interval after a
 vacancy election is not counted as a term. -/
 structure PremierTermLimit where
+  fullTermsHeld : Nat
   termsCounted : Nat
   electedToFillVacancy : Prop
-  vacancyPeriodCountedAsTerm : Prop
+  vacancyPeriodCountedAsTerm : Bool
 
+/-- The counted Premier-term total is reconciled to completed full terms
+plus a partial vacancy period only if that interval is counted; section
+130(2) prohibits counting that partial interval when filling a vacancy. -/
 def PremierTermLimit.valid (t : PremierTermLimit) : Prop :=
+  t.termsCounted =
+    t.fullTermsHeld + (if t.vacancyPeriodCountedAsTerm then 1 else 0) ∧
   t.termsCounted ≤ 2 ∧
-  (t.electedToFillVacancy → ¬ t.vacancyPeriodCountedAsTerm)
+  (t.electedToFillVacancy → t.vacancyPeriodCountedAsTerm = false)
+
+theorem section130_term_count_is_reconciled_to_full_and_partial_periods
+    (t : PremierTermLimit) (h : t.valid) :
+    t.termsCounted =
+      t.fullTermsHeld + (if t.vacancyPeriodCountedAsTerm then 1 else 0) :=
+  h.1
 
 theorem section130_no_more_than_two_terms
     (t : PremierTermLimit) (h : t.valid) :
-    t.termsCounted ≤ 2 := h.1
+    t.termsCounted ≤ 2 := h.2.1
 
 theorem section130_vacancy_period_is_not_a_term
     (t : PremierTermLimit) (h : t.valid)
     (hVacancy : t.electedToFillVacancy) :
-    ¬ t.vacancyPeriodCountedAsTerm := h.2 hVacancy
+    t.vacancyPeriodCountedAsTerm = false := h.2.2 hVacancy
+
+/-- Two full Premier terms plus the excluded vacancy-filling interval
+still amount to two counted terms. -/
+def section130_two_terms_plus_vacancy_period : PremierTermLimit where
+  fullTermsHeld := 2
+  termsCounted := 2
+  electedToFillVacancy := True
+  vacancyPeriodCountedAsTerm := false
+
+theorem section130_two_terms_plus_vacancy_period_is_valid :
+    section130_two_terms_plus_vacancy_period.valid := by
+  simp [PremierTermLimit.valid,
+    section130_two_terms_plus_vacancy_period]
+
+/-- Three full Premier terms exceed the constitutional maximum. -/
+def section130_three_full_terms : PremierTermLimit where
+  fullTermsHeld := 3
+  termsCounted := 3
+  electedToFillVacancy := False
+  vacancyPeriodCountedAsTerm := false
+
+theorem section130_three_full_terms_is_invalid :
+    ¬ section130_three_full_terms.valid := by
+  simp [PremierTermLimit.valid, section130_three_full_terms]
+
+/-- Counting the partial vacancy-filling period as a term is invalid even
+where the resulting total would otherwise be two. -/
+def section130_vacancy_period_wrongly_counted : PremierTermLimit where
+  fullTermsHeld := 1
+  termsCounted := 2
+  electedToFillVacancy := True
+  vacancyPeriodCountedAsTerm := true
+
+theorem section130_vacancy_period_wrongly_counted_is_invalid :
+    ¬ section130_vacancy_period_wrongly_counted.valid := by
+  simp [PremierTermLimit.valid,
+    section130_vacancy_period_wrongly_counted]
+
+/-- A term total that cannot be reconciled to the full terms and any
+counted partial period is not a coherent term-count record. -/
+def section130_unreconciled_term_total : PremierTermLimit where
+  fullTermsHeld := 2
+  termsCounted := 1
+  electedToFillVacancy := False
+  vacancyPeriodCountedAsTerm := false
+
+theorem section130_unreconciled_term_total_is_invalid :
+    ¬ section130_unreconciled_term_total.valid := by
+  simp [PremierTermLimit.valid,
+    section130_unreconciled_term_total]
 
 /-- Section 130(3): removal is effected by a provincial-legislature
 resolution, supported by at least two thirds, and only on an enumerated
