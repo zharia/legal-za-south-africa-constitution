@@ -30,7 +30,9 @@ The ambition is straightforward, but substantial: make the Constitution not only
 
 > **A constitutional rule should be possible to trace from its source, through its interpretation and assumptions, to the conclusions claimed on its authority.**
 
-## Formalisation status — 22 December 2026
+## Formalisation status — 23 December 2026
+
+The latest master verification is [CI run 51308006877](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51308006877), on commit `dd6db840deb003b382f11d2c834e04e1dcf5f718`: all 37 Lean targets and repository guards passed. The decoded log confirms 1,943 reproducible clause-register records, 243 section records, 1,700 clause/text records and exact parity for the 1,555-row PARTIAL remediation queue. Six source-heading defects and the semantic/legal audit backlog remain open; green CI is not legal or semantic closure. The latest milestone and Section 12 review record the 23 December source and consent refinements.
 
 The chronological amendment replay is complete at **101 recorded effects across all 18 enacted constitutional amendment Acts**. The three previously open Sixth Amendment clause-model entries (A06-02, A06-03 and A06-04) are now represented as `CURRENT_RULE_REPRESENTED` and enforced by the amendment-register validator. The Eighteenth Amendment's two section 6 substitutions are represented separately in Lean and in the replay.
 
