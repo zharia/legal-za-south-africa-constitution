@@ -2556,6 +2556,19 @@ theorem section97_transfer_requires_presidential_proclamation
     (t : InterMemberFunctionTransfer) (h : t.valid) :
     t.transferByPresidentialProclamation := h.1
 
+/-- Section 97's transfer kind selects the corresponding source and target
+requirements; the administration route cannot be substituted for the
+statutory-power/function route or vice versa. -/
+theorem section97_transfer_must_match_one_of_two_constitutional_routes
+    (t : InterMemberFunctionTransfer) (h : t.valid) :
+    match t.kind with
+    | .administrationOfLegislation =>
+        t.administrationOfLegislationEntrustedToAnotherMember ∧
+          t.administrationTransferredToCabinetMember
+    | .statutoryPowerOrFunction =>
+        t.statutoryPowerOrFunctionEntrustedByLegislationToAnotherMember ∧
+          t.statutoryPowerOrFunctionTransferredToCabinetMember := h.2
+
 /-- Section 98: temporary assignment is conditional on the other member's absence or inability. -/
 theorem section98_temporary_assignment_requires_source_absence_or_inability
     (a : TemporaryExecutiveAssignment) (h : a.valid) :
