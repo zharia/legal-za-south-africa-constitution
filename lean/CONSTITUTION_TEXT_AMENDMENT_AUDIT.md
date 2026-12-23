@@ -204,3 +204,8 @@ Added `seventeenthAmendmentSourcePayloads`, an ordered list of eleven replacemen
 ## Reproducible source-binary provenance — 23 December 2026
 
 Added `lean/scripts/hash-amendment-sources.py` and `.github/workflows/amendment-source-hashes.yml`. The utility retrieves official Act PDFs and official commencement PDFs from the source manifest, confirms the response begins with the PDF signature, calculates SHA-256, and writes `AMENDMENT_SOURCE_HASH_RESULTS.tsv`. The dedicated workflow uploads this result as an artifact. Ordinary Lean CI is not made dependent on external Gazette availability. Hashes remain `NOT_COMPUTED` until a successful binary retrieval is recorded and reviewed.
+
+
+## Source-binary provenance — hash tranche 1 (23 December 2026)
+
+The dedicated hash workflow retrieved PDF binaries and verified their `%PDF-` signature before computing SHA-256. All 18 Amendment Act PDFs now have SHA-256 values in `AMENDMENT_SOURCE_MANIFEST.tsv`. Five commencement/erratum PDFs are hashed in `AMENDMENT_COMMENCEMENT_SOURCE_HASHES.tsv`: A14 R21, A15 R22, A16 R20, A18 R321 and A18 Erratum 324. Workflow run 51375827484 reported 23 successful binary verifications and one retrieval failure. The failure was A17 R35 because the previously recorded URL returned 404. The official DOJ notice index supplied the corrected URL, now in the manifest; its hash is pending a fresh run. The recorded hashes are source-byte provenance, not proof that the source text has been transcribed or semantically modelled completely.

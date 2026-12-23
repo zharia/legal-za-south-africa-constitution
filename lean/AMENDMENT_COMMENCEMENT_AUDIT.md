@@ -54,3 +54,8 @@ All eighteen enacted amendment instruments now have chronological effect entries
 - [Proclamation 321 of 2026, Gazette 54901](https://www.gov.za/sites/default/files/gcis_document/202607/54901gon321.pdf)
 - [Erratum Proclamation Notice 324 of 2026, Gazette 54933](https://justice.gov.za/legislation/notices/2026/20260702-g54933-gon324-Constitution-18th-Amendment-Act-commencement.pdf)
 - [Justice: Citation of Constitutional Laws Act 5 of 2005](https://www.justice.gov.za/legislation/acts/2005-005.pdf)
+
+
+## Binary source hashes — 23 December 2026
+
+The source-hash workflow retrieved 23 official PDF binaries and confirmed the PDF signature before computing SHA-256. The 18 Amendment Act hashes are stored in `AMENDMENT_SOURCE_MANIFEST.tsv`; five commencement/erratum hashes are in `AMENDMENT_COMMENCEMENT_SOURCE_HASHES.tsv`. A17 Proclamation R35's old URL returned 404; the official DOJ notice index supplied the corrected PDF URL, and the hash is pending rerun. Hashes prove identity of the retrieved bytes only; they do not establish completeness of legal analysis or text-model equivalence.

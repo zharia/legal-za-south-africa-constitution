@@ -4504,3 +4504,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added `lean/scripts/hash-amendment-sources.py` to retrieve official Act PDFs and official commencement PDFs linked in the source manifest, reject non-PDF responses, calculate SHA-256 and emit a tab-separated result file.
 - Added `.github/workflows/amendment-source-hashes.yml`, triggered only when the hash utility, workflow or source manifest changes (or manually), and configured it to preserve the result file as a workflow artifact.
 - The hash workflow will report inaccessible sources without inventing hashes or failing the ordinary Lean build. Manifest hashes will only be populated from verified PDF results.
+
+
+## 23 December 2026 — Primary-source SHA-256 tranche 1
+
+- The dedicated GitHub Actions hash workflow retrieved and PDF-signature-verified all 18 official Amendment Act PDFs. SHA-256 values are now populated in `AMENDMENT_SOURCE_MANIFEST.tsv` with status `SHA256_VERIFIED_2026-12-23`.
+- It also retrieved and hashed five commencement/erratum PDFs: A14 Proclamation R21; A15 Proclamation R22; A16 Proclamation R20; A18 Proclamation 321; and A18 Erratum 324. Values are recorded in `AMENDMENT_COMMENCEMENT_SOURCE_HASHES.tsv`.
+- The A17 Proclamation R35 URL previously recorded in the manifest returned HTTP 404. The DOJ notice index exposed the correct official PDF URL; the manifest and A17 concordance now use that corrected URL. Its hash remains pending the next hash workflow run.
+- Hash workflow run [51375827484](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51375827484) reported 23 verified PDFs and one failed retrieval (the obsolete A17 URL). No hash is recorded for the failed URL.
+- Exact-head Lean CI for `3fd6e6396d1c62990ba07f71efcc7e937bf7756e` passed all 37 build targets and all repository guards: [run 51375827696](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51375827696).

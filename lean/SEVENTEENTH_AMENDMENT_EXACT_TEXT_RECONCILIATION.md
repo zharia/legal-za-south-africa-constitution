@@ -43,7 +43,7 @@ It is not a verbatim transcription of sections 165–178. In particular, the cur
 - [x] Link every effect to the corresponding field in the existing Lean change-set structure.
 - [x] Preserve section 11 as a separate commencement provision.
 - [x] Record the R35/GG36774 commencement reference and 23 August 2013 date.
-- [ ] Independently retrieve the official proclamation binary and compute its SHA-256 hash. The DOJ official PDF URL is recorded in the manifest; binary retrieval/hash remains unverified in this execution environment.
+- [x] Verified the official DOJ Proclamation R35 PDF URL from the DOJ notice index and added it to the manifest. The previous URL was a 404 and has been replaced. The corrected binary's SHA-256 remains pending the dedicated hash run.
 - [ ] Expand the compressed Lean predicates for sections 166, 167, 168, 169 and 175 where the source text contains distinct conditions.
 - [x] Added `seventeenthAmendmentSourcePayloads` and theorem `seventeenth_amendment_exact_replacement_payloads` for the eleven distinct replacement/insertion payloads across Act sections 1–10 (section 3 contributes two payloads). The list retains the Gazette's square-bracketed deletion markers and internal line breaks; outer quotation delimiters and layout indentation are excluded.
 - [ ] Independently compare the Lean payload register against extracted official PDF text and compute the Act/proclamation SHA-256 hashes.
@@ -69,3 +69,6 @@ These predicates increase clause-level traceability. They do not encode the comp
 The Lean source now carries an ordered list of eleven source payloads covering: section 165(6); section 166(c) and (e); section 167(3) and (5); section 168(3); section 169; section 170; section 172(2)(a); section 173; section 175; and section 178(1)(k). The list retains the amendment Gazette's square-bracketed deletion text and internal line breaks. The theorem `seventeenth_amendment_exact_replacement_payloads` proves that the ordered payload list equals its authored literal.
 
 This is stronger than the earlier proposition-only representation, but it is not yet independent source verification: the literal list was authored from the official Gazette transcription, and a separate extraction comparison against the original PDF plus SHA-256 provenance remains required. Official Gazette source: https://www.justice.gov.za/legislation/acts/const17th_2013gg36128no72.pdf.
+
+
+The official DOJ index lists the Seventeenth Amendment commencement as Proclamation R35, GG 36774, dated 22 August 2013, with commencement on 23 August 2013. The official binary URL now recorded is https://www.justice.gov.za/legislation/notices/2013/20130822-gg36774-nor35-const17th-commence.pdf. The prior manifest URL returned HTTP 404 and has been superseded.

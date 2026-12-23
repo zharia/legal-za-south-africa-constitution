@@ -4479,3 +4479,11 @@ The amendment-register guard had been enforcing judicial-history and Bill-memora
 - Added an isolated workflow to retrieve official amendment/commencement PDFs, verify the PDF signature, compute SHA-256, and preserve results as an artifact.
 - The workflow is separate from ordinary Lean CI and reports unavailable sources without asserting unverified hashes.
 - Next: consume verified results into the manifest and retain explicit unresolved rows where official binaries cannot be retrieved.
+
+
+## 23 December 2026 — Primary-source hash tranche 1
+
+- Calculated and recorded SHA-256 hashes for all 18 official Amendment Act PDFs.
+- Calculated and recorded five official commencement/erratum PDF hashes (A14, A15, A16, A18 proclamation and A18 erratum).
+- Corrected the A17 Proclamation R35 official PDF URL after the previous link returned 404; its binary hash is pending rerun.
+- Exact-head Lean CI passed all 37 targets and repository guards on `3fd6e6396d1c62990ba07f71efcc7e937bf7756e`.
