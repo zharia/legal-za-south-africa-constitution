@@ -1,0 +1,90 @@
+# Section 12(2)(c) — informed consent and experimentation authority review
+
+**Status:** initial source reconciliation and formal assessment implemented; clause remains `PARTIAL / HISTORICAL_SOURCE_ONLY`.
+
+## 1. Constitutional rule
+
+Section 12(2)(c) protects everyone against being subjected to medical or scientific experiments without their informed consent. Section 37(5) expressly identifies section 12(2)(c) as one of the protected non-derogable extents. The mapping is limited to this paragraph; it does not make all of section 12 non-derogable.
+
+The constitutional predicate is represented by four distinct inputs:
+- a living-person subject;
+- a medical or scientific experiment;
+- the person being subjected to that experiment; and
+- absence of informed consent.
+
+The model does not purport to resolve the complete judicial meaning of "medical or scientific experiments", the threshold for being "subjected to" an experiment, or every possible boundary case.
+
+## 2. Distinguish experimentation from treatment
+
+The constitutional text does not say that every medical treatment is an experiment. Sections 6–8 of the National Health Act regulate information, informed consent for health services and participation in treatment decisions. Those provisions are relevant to clinical consent but must not be imported wholesale as the definition of section 12(2)(c).
+
+The model therefore permits a medical treatment event with no experiment predicate to remain outside the section 12(2)(c) prohibition, without expressing any conclusion about whether the treatment complies with sections 6–8, section 12(2)(b), the common law or other law.
+
+## 3. National Health Act 61 of 2003
+
+### Section 71
+
+Section 71 applies to research or experimentation on a living person and provides that it may only be conducted in the prescribed manner and with written consent after the person has been informed of the objects of the research/experimentation and possible positive or negative consequences for their health.
+
+The model records separately:
+- written consent;
+- disclosure of the objects;
+- disclosure of possible positive health consequences;
+- disclosure of possible negative health consequences; and
+- compliance with the prescribed manner.
+
+Section 71 also has distinct minor pathways:
+- therapeutic research: best interests, prescribed conditions, parent/guardian consent and the minor's consent if capable of understanding;
+- non-therapeutic research: prescribed conditions, Ministerial consent, parent/guardian consent and the minor's consent if capable, subject to statutory limits on Ministerial consent.
+
+The current model records the existence of minor safeguards and the separate consent actors, but does not yet formalise every statutory condition or risk-benefit prohibition. No conclusion is drawn that a representative's consent invariably satisfies the constitutional phrase "their informed consent".
+
+The South African Government's Act portal records section 71's commencement on 1 March 2012. It also lists the National Health Insurance Act 20 of 2023 among amendments to the NHA. The official portal entry is not a consolidated current text and does not by itself establish which later amendment provisions have commenced or altered section 71. That reconciliation remains outstanding.
+
+## 4. Regulations relating to Research with Human Participants, GN R.719 (2014)
+
+The Regulations:
+- require health research involving human participants to follow national ethical guidelines at minimum;
+- require appropriate consent processes and independent review by a registered health research ethics committee;
+- require researchers to submit proposals for ethics approval before commencing where the Regulations apply;
+- provide additional protections for vulnerable participants, minors, adults with decision-making incapacity and persons in dependent relationships;
+- identify research information to be disclosed, including purpose, methods, alternatives, risks, expected benefits, freedom to decline or withdraw without penalty or reason, confidentiality, contact details, incentives, sponsor, conflicts and relevant approvals.
+
+These are research-governance and consent-process requirements. Ethics committee approval is not participant consent; participant consent is not ethics committee approval. The Lean model makes that non-substitution explicit.
+
+## 5. 2024 South African Ethics in Health Research Guidelines
+
+The NHREC/NDoH 2024 third-edition v3.2 Guidelines are issued under section 72 of the NHA. The Department of Health describes them as establishing binding minimum norms and standards for health and health-related research involving human participants in South Africa.
+
+The source register records the official landing page and version. Detailed extraction of the PDF's operative consent, capacity, vulnerability, withdrawal and waiver provisions remains outstanding. The Guidelines are not treated as a substitute for the Act or Regulations.
+
+## 6. Consent quality — modelling boundary
+
+The Lean assessment records, independently:
+- specificity to the experiment;
+- voluntariness;
+- participant understanding;
+- assessment of capacity or any legally relevant representation route;
+- disclosure of the objects;
+- disclosure of possible positive health consequences; and
+- disclosure of possible negative health consequences.
+
+These are evidence dimensions for review, not a declaration of an exhaustive constitutional test. A signature alone does not prove comprehension, voluntariness or disclosure. Conversely, the model does not decide every legally permissible route where a participant cannot personally consent.
+
+Withdrawal, continuing consent, therapeutic/non-therapeutic distinctions, data/specimen reuse, incidental findings, emergency exceptions, and capacity/representation remain open.
+
+## 7. Authorities and legal currency
+
+The current authority review is primarily statutory and regulatory. The official constitutional text, NHA, R.719 Gazette and 2024 Guidelines are listed in `SECTION12_EXPERIMENT_SOURCE_REGISTER.tsv`.
+
+No binding Constitutional Court test for the full scope of "medical or scientific experiments" or "informed consent" has been established by this initial review. That is an outstanding research task, not a premise silently filled by the model.
+
+## 8. Outstanding work
+
+1. Reconcile the NHA against a current consolidated text, all amendments, relevant commencement proclamations and regulations; determine whether any post-2013 amendment changes the provisions modelled here.
+2. Extract the full 2024 Guidelines provisions on consent, capacity, vulnerable participants, withdrawal, waiver and research with minors/adults lacking decision-making capacity.
+3. Formalise the distinct section 71 therapeutic and non-therapeutic minor pathways, including the statutory limits on Ministerial consent.
+4. Review binding and persuasive case law on experimentation, consent, bodily integrity, capacity, waiver and withdrawal.
+5. Determine the legal boundary between clinical treatment, innovation, clinical trials, research, and medical/scientific experimentation without assuming they are coextensive.
+6. Reconcile sections 8, 12(2)(b), 12(2)(c), 36 and 37(5), and the applicable statutory regimes.
+7. Keep clause status `PARTIAL / HISTORICAL_SOURCE_ONLY` until source reconciliation, doctrine review and independent legal review are complete.
