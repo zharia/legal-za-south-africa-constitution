@@ -1024,3 +1024,11 @@ Updated the three corresponding Chapter 2 clause-audit rows and theorem-dependen
 
 
 The initial Section 12 audit update exposed an exact-trace mismatch in the remediation queue. The three affected queue rows were synchronised with their Chapter 2 audit records; no validator was relaxed. Full Lean CI passed on commit `357563d483d1e2e7f388090cd455e4666ae1d2cd` in [workflow 51262231743](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51262231743), including Lake build, theorem-dependency guard, all chapter/source validators, generated coverage checks and exact remediation-queue parity. Deployment pre-check succeeded; the deploy job was skipped. Section 12 clause review remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+## Section 12(1)(c) — public/private violence and positive State protection (23 December 2026)
+
+Added a clause-specific separation between the source of violence, the alleged constitutional duty-bearer, and the State's positive protective duty against third-party violence. Direct State non-infliction is routed through section 8(1); a private person's non-infliction duty requires an express, right-specific section 8(2) applicability determination. Actor capacities are represented independently rather than as mutually exclusive labels.
+
+The positive-protection assessment preserves knowledge/foreseeability, available protective measures, response, constitutional duty and breach, and the separate delictual elements of wrongfulness, negligence and causation. Proof anchors show that private violence can be the subject of a State-protection assessment, while private violence alone does not establish State duty or breach. This is a logical boundary, not a substantive legal threshold.
+
+Recorded targeted authority review of *Van Eeden*, *Carmichele*, *F*, *Booysen* and *Zuma* in `lean/SECTION12_VIOLENCE_AUTHORITY_REVIEW.md`. Updated the Section 12(1)(c) clause audit and remediation queue in exact parity. The clause remains PARTIAL / HISTORICAL_SOURCE_ONLY; no legal acceptance or deployment is claimed. Lean and repository validation pending.
