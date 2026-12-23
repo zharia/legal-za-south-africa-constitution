@@ -1,3 +1,9 @@
+## 23 December 2026 — Occupational instrument register integrity check
+
+- Ran a structural check across the 57-row occupational instrument register. It identified five duplicate HPA instrument IDs, including stale rows that incorrectly classified GN8166 and GN7950 as made instruments and carried outdated Gazette metadata.
+- Removed the superseded duplicate rows, retaining the later, more complete source records. The register now has one row per instrument ID, 11 tab-separated fields on every row, and no duplicate identifiers.
+- This was a documentation-integrity correction only; no Lean declarations or constitutional conclusions changed. Latest Lean validation for the current master head remains in progress.
+
 ## 23 December 2026 — Pharmacy ownership and GPP training rules expanded
 
 - Located and read GN7854/2026: it proposes that only Council-registered pharmacists may own or hold a beneficial interest in a consultant pharmacy. The proposal is not operative; the comment period has elapsed, but no final instrument has been located.
