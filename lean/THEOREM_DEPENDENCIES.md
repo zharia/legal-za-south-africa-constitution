@@ -1117,3 +1117,32 @@ Court's holding.
 
 
 Section 15(1) source-catalogue traceability is checked by `section15_every_included_freedom_is_universally_held` and `section15_freedom_catalogue_is_duplicate_free` in `SouthAfricaConstitution/Rights/Detailed.lean`.
+
+
+## Section 9(5): listed-ground discrimination and ground-scoped fairness
+
+The multi-ground model is `Section9FiveGroundClaim`. Each pleaded
+listed ground has exactly one corresponding `Section9FiveGroundAssessment`.
+Its discrimination conclusion is derived from the matching
+`HarksenGroundAssessment`, rather than supplied as an independent
+Boolean. `presumedUnfairOn` requires discrimination on that same ground
+and the absence of an established fairness finding for that ground.
+`presumedUnfair` aggregates only those ground-specific presumptions.
+
+The proof anchors are:
+
+- `section9_5_each_pleaded_ground_has_matching_assessment`
+- `section9_5_presumption_requires_same_ground_discrimination`
+- `section9_5_fairness_rebuts_only_its_own_ground`
+- `section9_5_fairness_on_one_ground_does_not_transfer_to_another`
+
+This preserves the distinction between discrimination and unfairness:
+Section 9(5) does not create discrimination; it changes the unfairness
+position only after listed-ground discrimination is established. An
+unlisted ground cannot enter this listed-ground presumption type and remains
+subject to the separate Harksen analogous-ground and claimant-unfairness
+route. The older `Section9FiveListedGroundDiscrimination` record remains
+a single-event compatibility abstraction; the ground-scoped claim is the
+multi-ground model. These declarations formalise logical structure, not
+evidence, factual causation, the substantive fairness merits, or a judicial
+finding in an actual dispute.
