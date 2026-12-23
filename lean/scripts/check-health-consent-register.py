@@ -26,11 +26,11 @@ def main() -> None:
             raise SystemExit("Invalid health-consent authority register header")
         rows = list(reader)
     expected_ids = {
-        "HC-001", "HC-002", "HC-003", "HC-004", "HC-005", "HC-006", "GUIDE-MINOR-001", "DELEGATION-001",
+        "HC-001", "HC-002", "HC-003", "HC-004", "HC-005", "HC-006", "HC-007", "HC-008", "HC-009", "GUIDE-MINOR-001", "DELEGATION-001",
         "REG-001", "GUIDE-001", "CASE-001", "CASE-002", "CASE-003", "CASE-004",
     }
-    if len(rows) != 14:
-        raise SystemExit(f"Expected fourteen health-consent sources, found {len(rows)}")
+    if len(rows) != 17:
+        raise SystemExit(f"Expected seventeen health-consent sources, found {len(rows)}")
     ids = [row["authority_id"] for row in rows]
     if len(set(ids)) != len(ids):
         raise SystemExit("Duplicate health-consent authority ID")
@@ -41,7 +41,7 @@ def main() -> None:
     for line, row in enumerate(rows, start=2):
         if any(not row[field].strip() for field in FIELDS):
             raise SystemExit(f"Health-consent register line {line} has an empty required field")
-        expected_status = "TARGETED_SCOPE_REVIEW" if row["authority_id"] in {"HC-004", "HC-005", "DELEGATION-001"} else "INITIAL_SOURCE_REVIEW"
+        expected_status = "TARGETED_SCOPE_REVIEW" if row["authority_id"] in {"HC-004", "HC-005", "HC-007", "HC-008", "HC-009", "DELEGATION-001"} else "INITIAL_SOURCE_REVIEW"
         if row["integration_status"] != expected_status:
             raise SystemExit(f"Unexpected integration status on line {line}")
         if not row["primary_source_url"].startswith("https://"):
@@ -77,7 +77,19 @@ def main() -> None:
     delegation = by_id["DELEGATION-001"]
     if "s 92(a)(ii)" not in delegation["provisions_or_pinpoints"] or "Medical Research Council Ethics Committee" not in delegation["proposition_recorded"] or "not evidence of an unrestricted delegation" not in delegation["limitations"]:
         raise SystemExit("The MRC delegation instrument must remain bounded to its named REC and conditions")
-    print("Validated fourteen health-consent and human-research sources, including the bounded MRC delegation instrument, amendment scope, commencement, minor ministerial-consent guidance and constitutional authority; no source is represented as a completed s 12(2)(c) constitutional test.")
+    current_children = by_id["HC-007"]
+    if "updated to 28 May 2025" not in current_children["citation_or_instrument"] or "s 129 is limited to medical treatment" not in current_children["proposition_recorded"] or "no provision in ss 129–134" not in current_children["limitations"]:
+        raise SystemExit("Current consolidated Children's Act source must preserve the treatment/research boundary")
+    popia = by_id["HC-008"]
+    if "s 35(1)(d)" not in popia["provisions_or_pinpoints"] or "not consent to participation" not in popia["proposition_recorded"] or "does not itself waive NHA s 71 consent" not in popia["limitations"]:
+        raise SystemExit("POPIA research-processing authorisation must remain distinct from NHA participant consent")
+    commencement = by_id["HC-009"]
+    if "1 March 2012" not in commencement["proposition_recorded"] or "s 71" not in commencement["provisions_or_pinpoints"]:
+        raise SystemExit("NHA s 71 commencement proclamation must remain explicit")
+    guideline = by_id["GUIDE-001"]
+    if "s 35(1)(d)" not in guideline["proposition_recorded"] or "no statutory exception is assumed" not in guideline["limitations"]:
+        raise SystemExit("Guideline/POPIA tension must be recorded without assuming statutory override")
+    print("Validated seventeen health-consent and human-research sources, including current Children's Act text, POPIA research-processing bases, s 71 commencement, the bounded MRC delegation instrument and constitutional authority; no source is represented as a completed s 12(2)(c) constitutional test.")
 
 
 if __name__ == "__main__":
