@@ -405,23 +405,19 @@ def section160_4_ordinary_majority_not_sufficient_for_bylaw :
 
 theorem section160_4_countermodel_is_valid_ordinary_decision :
     section160_4_ordinary_majority_not_sufficient_for_bylaw.validDecision := by
-  unfold MunicipalCouncilVote.validDecision
-    MunicipalCouncilVote.quorumSatisfied
-    MunicipalCouncilVote.ballotWithinAttendance
-    MunicipalCouncilVote.passed
-    section160_4_ordinary_majority_not_sufficient_for_bylaw
-  decide
+  change 6 * 2 > 10 ∧
+    (6 ≤ 10 ∧ 4 + 2 ≤ 6) ∧
+    ((False : Prop) → 4 * 2 > 10) ∧
+    (¬ (False : Prop) → 4 > 2)
+  norm_num
 
 theorem section160_4_countermodel_is_not_valid_bylaw_decision :
     ¬ section160_4_ordinary_majority_not_sufficient_for_bylaw.validBylawDecision := by
-  unfold MunicipalCouncilVote.validBylawDecision
-    MunicipalCouncilVote.validDecision
-    MunicipalCouncilVote.quorumSatisfied
-    MunicipalCouncilVote.ballotWithinAttendance
-    MunicipalCouncilVote.passed
-    MunicipalCouncilVote.bylawProcedureSatisfied
-    section160_4_ordinary_majority_not_sufficient_for_bylaw
-  decide
+  intro h
+  have hDecision := h True
+  have hThreshold : 4 * 2 > 10 := hDecision.2.1
+  norm_num at hThreshold
+
 
 /-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:Procedure` and
 `ZA-CONST:LegalNorm`. Section 160(7): Council business must be open; both
