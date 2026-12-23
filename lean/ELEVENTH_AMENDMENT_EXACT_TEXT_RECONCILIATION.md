@@ -27,7 +27,7 @@ This is a semantic correction, not merely a naming change. It prevents a general
 ## Scope and remaining work
 
 - The source-to-replay target mapping for all four Eleventh Amendment provisions is now explicit.
-- The s 139(5)(b) trigger and s 139(5)(c) extent limitation have been corrected in the Lean structure.
+- The s 139(5)(b) trigger and s 139(5)(c) extent limitation have been corrected in the Lean structure and are exposed by dedicated Lean theorem anchors.
 - This does not establish verbatim equality between every consolidated constitutional clause and the Lean model. The model remains a structured representation of selected conditions, not a source-text encoding.
 - Exact clause-by-clause equality checks, source PDF hashes and official-domain commencement-proclamation copies remain outstanding.
 - No judicial decisions, commentary, ordinary implementing legislation or subordinate instruments were used.

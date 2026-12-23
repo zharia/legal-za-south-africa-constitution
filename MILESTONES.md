@@ -4384,3 +4384,6 @@ The final documentation corrections were also verified by [CI 51340942794](https
 - Added the section 139(5)(c) limit that provincial assumption of implementation extends only as far as the municipality cannot or does not otherwise implement the recovery plan.
 - Remaining acceptance work: verify the updated Lean build; add positive/negative proofs for the two narrowed predicates; perform exact-text checks for the complete Sixth–Eleventh target set; acquire and hash original commencement Gazette binaries; then continue the Thirteenth–Seventeenth Amendment concordances.
 - No branches or pull requests created; work remains on `master`.
+
+
+The Eleventh Amendment correction now includes theorem anchors for the dissolution follow-on measures and the bounded non-dissolution implementation route; replay row A11-04 is aligned with the corrected predicates. Final acceptance remains conditional on Lean CI.

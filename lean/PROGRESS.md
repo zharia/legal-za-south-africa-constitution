@@ -4400,3 +4400,6 @@ Inspected the Eleventh Amendment Gazette page images. The s 100 amendment is exp
 - No historical source transcription or replay row was rewritten. The correction changes the Lean model only; exact text-equality automation remains outstanding.
 - Official Gazette source: https://www.justice.gov.za/legislation/acts/const11th-2003gg.pdf. Source hashes remain uncomputed.
 - CI verification is required before this correction is marked verified.
+
+
+The s 139(5)(b) and (c) predicates now have dedicated theorem anchors, and replay row A11-04 has been tightened to state the exact statutory trigger and extent limitation. The first corrective commit also contained a duplicate field declaration, detected during diff review and removed in the immediate follow-up commit before relying on CI. Final verification is against the latest `master` head only.

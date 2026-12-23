@@ -1077,6 +1077,34 @@ theorem section139_financial_crisis_or_admitted_inability_requires_recovery_plan
   rcases h with ⟨_, _, _, _, _, _, _, hCrisisRule, _, _, _⟩
   exact hCrisisRule hCrisis
 
+/-- Section 139(5)(b): the dissolution route carries the administrator
+and temporary-budget/revenue/other-measures requirements once the exact
+legislative-measure trigger is present and the Council is dissolved. -/
+theorem section139_recovery_plan_dissolution_requires_follow_on_measures
+    (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
+    (hTrigger : i.councilCannotOrDoesNotApproveNecessaryRecoveryLegislativeMeasures)
+    (hDissolved : i.councilDissolvedForRecoveryPlan) :
+    i.recoveryPlanAdministratorUntilNewCouncil ∧
+      i.recoveryPlanTemporaryBudgetOrRevenueOrOtherMeasuresApproved := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, hRecoveryBranch, _, _⟩
+  rcases hRecoveryBranch hTrigger with hDissolvedBranch | hImplementationBranch
+  · exact ⟨hDissolvedBranch.2.1, hDissolvedBranch.2.2⟩
+  · exact False.elim (hDissolved hImplementationBranch.1)
+
+/-- Section 139(5)(c): the non-dissolution implementation route requires
+provincial assumption of implementation and preserves the constitutional
+limit to the municipality's inability or failure to implement the plan. -/
+theorem section139_recovery_implementation_preserves_extent_limit
+    (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
+    (hTrigger : i.councilCannotOrDoesNotApproveNecessaryRecoveryLegislativeMeasures)
+    (hNotDissolved : ¬ i.councilDissolvedForRecoveryPlan) :
+    i.provincialExecutiveAssumesRecoveryImplementation ∧
+      i.recoveryImplementationLimitedToMunicipalInabilityOrNonImplementation := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, hRecoveryBranch, _, _⟩
+  rcases hRecoveryBranch hTrigger with hDissolvedBranch | hImplementationBranch
+  · exact False.elim (hNotDissolved hDissolvedBranch.1)
+  · exact ⟨hImplementationBranch.2.1, hImplementationBranch.2.2⟩
+
 theorem section139_recovery_plan_requires_notice_within_seven_days
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
     (hTrigger : i.budgetOrRevenueApprovalFailure ∨
