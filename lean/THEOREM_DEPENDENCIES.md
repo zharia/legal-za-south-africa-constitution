@@ -3071,3 +3071,16 @@ are separately enumerated, with exact catalogue checks. The section 36 route
 applies only after a prima facie interference with expression protected by
 section 16(1) is identified; subsection 16(2)'s scope exclusions are not
 relabelled as section 36 limitations.
+
+## Sections 17 and 18 — assembly, association and section 36
+
+- `section17_protected_assembly_interference_requires_section36_justification`
+- `section17_no_protected_assembly_interference_needs_no_section36_justification`
+- `section18_association_interference_requires_section36_justification`
+- `section18_no_association_interference_needs_no_section36_justification`
+
+For section 17, peacefulness and being unarmed remain the constitutional
+conditions defining the protected exercise; the typed section 36 route is
+separate and applies only after prima facie interference with such an
+exercise is established. Section 18's universal association entitlement is
+likewise kept separate from the fact-specific section 36 assessment.
