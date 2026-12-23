@@ -1,0 +1,29 @@
+name: Amendment source SHA-256 audit
+
+on:
+  push:
+    paths:
+      - "lean/scripts/hash-amendment-sources.py"
+      - ".github/workflows/amendment-source-hashes.yml"
+      - "lean/AMENDMENT_SOURCE_MANIFEST.tsv"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hash-official-sources:
+    name: Retrieve and hash official amendment PDFs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Retrieve official source PDFs and calculate SHA-256
+        run: python3 lean/scripts/hash-amendment-sources.py
+      - name: Preserve hash results as an artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: amendment-source-sha256-results
+          path: lean/AMENDMENT_SOURCE_HASH_RESULTS.tsv
+          if-no-files-found: error
+          retention-days: 30

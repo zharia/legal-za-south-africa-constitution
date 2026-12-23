@@ -4497,3 +4497,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Retained square-bracketed deletion text and internal line breaks from the Gazette. Outer quotation delimiters and layout indentation are excluded and documented.
 - Added the theorem to the amendment-register CI guard.
 - Independent extraction comparison against the official PDF and SHA-256 acquisition remain outstanding; no claim of binary verification is made.
+
+
+## 23 December 2026 — Reproducible official-source hash retrieval
+
+- Added `lean/scripts/hash-amendment-sources.py` to retrieve official Act PDFs and official commencement PDFs linked in the source manifest, reject non-PDF responses, calculate SHA-256 and emit a tab-separated result file.
+- Added `.github/workflows/amendment-source-hashes.yml`, triggered only when the hash utility, workflow or source manifest changes (or manually), and configured it to preserve the result file as a workflow artifact.
+- The hash workflow will report inaccessible sources without inventing hashes or failing the ordinary Lean build. Manifest hashes will only be populated from verified PDF results.

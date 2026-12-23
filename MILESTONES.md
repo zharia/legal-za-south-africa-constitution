@@ -4472,3 +4472,10 @@ The amendment-register guard had been enforcing judicial-history and Bill-memora
 - Added exact authored source-payload strings for eleven distinct replacement/insertion clauses from Act sections 1–10, preserving Gazette deletion markers and line breaks.
 - Added a Lean equality theorem and CI guard requirement.
 - Independent PDF extraction comparison and original-file hashes remain outstanding.
+
+
+## 23 December 2026 — Reproducible source hashing
+
+- Added an isolated workflow to retrieve official amendment/commencement PDFs, verify the PDF signature, compute SHA-256, and preserve results as an artifact.
+- The workflow is separate from ordinary Lean CI and reports unavailable sources without asserting unverified hashes.
+- Next: consume verified results into the manifest and retain explicit unresolved rows where official binaries cannot be retrieved.

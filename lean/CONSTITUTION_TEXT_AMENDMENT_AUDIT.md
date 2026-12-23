@@ -199,3 +199,8 @@ Added `eighteenthAmendmentSection6_1SourceText` and `eighteenthAmendmentSection6
 ## Seventeenth Amendment literal replacement payloads — 23 December 2026
 
 Added `seventeenthAmendmentSourcePayloads`, an ordered list of eleven replacement/insertion payloads, and theorem `seventeenth_amendment_exact_replacement_payloads`. Coverage: s165(6), s166(c),(e), s167(3),(5), s168(3), s169, s170, s172(2)(a), s173, s175 and s178(1)(k). The list preserves bracketed deletions and internal line breaks; it omits outer quotation marks and layout indentation. The theorem proves the list equals the authored literal, not independent equality with the PDF. PDF text extraction comparison and SHA-256 provenance remain open.
+
+
+## Reproducible source-binary provenance — 23 December 2026
+
+Added `lean/scripts/hash-amendment-sources.py` and `.github/workflows/amendment-source-hashes.yml`. The utility retrieves official Act PDFs and official commencement PDFs from the source manifest, confirms the response begins with the PDF signature, calculates SHA-256, and writes `AMENDMENT_SOURCE_HASH_RESULTS.tsv`. The dedicated workflow uploads this result as an artifact. Ordinary Lean CI is not made dependent on external Gazette availability. Hashes remain `NOT_COMPUTED` until a successful binary retrieval is recorded and reviewed.
