@@ -1,3 +1,12 @@
+## 23 December 2026 — Section 8(3)–(4) clause-specific formalisation
+
+- Added a typed section 8(3)(a) common-law response model. It treats each supplied extent independently, requires a court response where legislation does not give effect to the right, and keeps applying existing common law distinct from developing it.
+- Added a separate section 8(3)(b) model for permissive development of a common-law rule limiting a right. The model requires section 36(1) compliance as a distinct condition; development alone does not establish constitutional authorisation.
+- Added a section 8(4) juristic-person entitlement model requiring compatibility with both the nature of the right and the nature of the juristic person. Negative theorems show that neither compatibility alone is sufficient.
+- Updated the Chapter 2 clause audit and remediation queue for sections 8(3)(a), 8(3)(b) and 8(4). The queue remains OPEN; this increment does not decide the legal unit of extent, the necessity/content of common-law development, the section 36 merits, or the compatibility of any real juristic person with a particular right.
+- Code commit: `f7d03b91bdd9780a474d948a15989958ac9f70a0`. Audit commit: `a80fea075276e0e7fb8c8f8dd843da627c81c8d0`. Queue commit: `382d7445971f64d71c39bc5bb3f4ff4b4744794a`.
+- Exact-head CI has not yet been verified. The full Constitution remains incomplete; no PARTIAL row is promoted by this increment.
+
 ## 23 December 2026 — Section 7(2) fourfold duty model and whole-instrument coverage reconciliation
 
 - In `SouthAfricaConstitution/Rights.lean`, added kernel-checked theorems proving that section 7(2)'s duty catalogue contains exactly four distinct duties and preserves the enacted order: respect, protect, promote, fulfil.
