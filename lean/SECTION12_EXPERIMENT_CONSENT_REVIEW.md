@@ -28,7 +28,7 @@ Section 71 applies to research or experimentation on a living person and provide
 
 ### Section 11 experimental-purpose health services
 
-The separate fourteen-entry `HEALTH_CONSENT_AUTHORITY_REGISTER.tsv` also records
+The separate seventeen-entry `HEALTH_CONSENT_AUTHORITY_REGISTER.tsv` also records
 section 11. Before a health establishment provides a health service for
 experimental or research purposes, section 11 requires prior written
 authorisation by the user, the responsible treating provider, the head of the
@@ -134,23 +134,36 @@ The Children's Act 38 of 2005 must be considered, but its health-consent provisi
 
 The official Justice PDF used for the provision-level reading is the Act as amended by Act 41 of 2007, not a fully current consolidation. The South African Government's Act portal lists later amendments, including Children's Amendment Act 17 of 2022. The current amendment history of s 129 and related provisions must therefore be reconciled before asserting current consolidated wording. The new HC-006 register entry is deliberately INITIAL_SOURCE_REVIEW, not a current-law closure.
 
-### 7.4 Bounded modelling result
+### 7.5 Bounded modelling result
 
 The Lean module now contains a separate Section71MinorResearchSafeguards record for the two statutory pathways and the five ministerial non-consent restrictions, plus Section71RegulationMinorResearchEligibility for the distinct R.719 reg 4.1 risk routes. The non-therapeutic pathway separately requires a recorded valid-authority condition, so the existence of a consent decision cannot itself prove that the decision-maker held delegated power. It includes theorem boundary checks for the parent/minor consent gates, adult-alternative/significant-risk bars, the regulatory adult-participant and condition-knowledge gates, and the non-substitution of reg 4.1 eligibility for ministerial consent. A separate Section71MinorGuidelineDeparture record prevents independent minor choice or a parental-permission waiver from being silently conflated with statutory consent. These are structural tests of the recorded requirements, not factual determinations or a complete interpretation of the Children’s Act, POPIA, s 92 delegation law, or all research regulations.
 
-### 7.5 Regulation 4.1 is an independent eligibility gate
+### 7.6 Regulation 4.1 is an independent eligibility gate
 
 The three R.719 reg 4.1 risk routes are now represented separately from s 71's minor consent pathways. The regulatory test requires adults to be inappropriate participants plus one permitted risk route. A protocol satisfying reg 4.1 does not thereby acquire ministerial consent under s 71(3)(a)(ii), nor does it satisfy parent/guardian or capable-minor consent. The potential interpretive relationship between reg 4.1(d)'s generalisable-knowledge route and s 71(3)(b)(ii)'s significant-benefit wording remains open; the model records both without treating one as a gloss on the other.
 
+### 7.7 POPIA: child data and special personal information
+
+The POPIA interface requires a further distinction between permission to participate in research and lawful processing of the participant's information.
+
+- Section 34 generally prohibits processing personal information concerning a child, subject to section 35. Section 35(1)(d) contains a specific historical/statistical/research route where the purpose serves a public interest and processing is necessary, or where asking for consent is impossible or disproportionate and sufficient privacy guarantees are provided.
+- Health information is a special personal-information category under section 26(a). Where the child's information is also special personal information, POPIA section 4(5) requires both the section 27 and section 35 regimes to apply. Section 27(1)(d) contains a parallel research-purpose authorisation with the public-interest/necessity or disproportionate-consent/safeguards alternatives.
+- The section 4(5) route is not satisfied merely by showing that section 35(1)(d) applies. The responsible party must also satisfy the applicable section 27 regime. The ordinary Chapter 3 lawful-processing conditions remain relevant, subject to the Act's provisions.
+- Sections 27(2) and 35(2) provide separate Information Regulator authorisation routes. The current Lean research-exception model does not formalise those alternative routes, nor every Chapter 3 condition; these remain outside its present scope.
+- The model now represents section 27(1)(d) and section 35(1)(d) as separate propositions and composes them for the narrow section 4(5) child-special-data research exception. A counterexample theorem shows that a section 35 research basis alone does not establish the combined section 4(5) research exception.
+- Neither POPIA data-processing authorisation is consent for participation under NHA section 71. The model retains that separation. Equally, POPIA's research-purpose exceptions mean that the 2024 Guidelines' broad statement that parental/guardian consent is required for processing children's personal information should not be read without the statutory exceptions in ss 35(1)(d), 27(1)(d) and 4(5).
+
+This is a bounded reading of the statutory research routes, not a conclusion that all processing in a particular study is lawful. The data categories, purpose, necessity, public-interest basis, safeguards, responsible-party role, other Chapter 3 conditions and any applicable Regulator authorisation must be assessed on the facts.
+
 ## 8. Authorities and legal currency
 
-The current authority review is primarily statutory and regulatory. The fourteen-entry `HEALTH_CONSENT_AUTHORITY_REGISTER.tsv` records the NHA provisions, the 2013 amending Act, the enacted-but-uncommenced NHI Act and its targeted NHA Schedule effect, R.719 Regulations, 2024 Guidelines and four bounded case-law references. The register deliberately distinguishes authority types and limits the case-law entries: *Castell* concerns treatment disclosure; *Broude* expressly did not decide its correctness; *Oliver* did not decide a section 12(2)(c) merits claim.
+The current authority review is primarily statutory and regulatory. The seventeen-entry `HEALTH_CONSENT_AUTHORITY_REGISTER.tsv` records the NHA provisions, the 2013 amending Act, the enacted-but-uncommenced NHI Act and its targeted NHA Schedule effect, R.719 Regulations, 2024 Guidelines and four bounded case-law references. The register deliberately distinguishes authority types and limits the case-law entries: *Castell* concerns treatment disclosure; *Broude* expressly did not decide its correctness; *Oliver* did not decide a section 12(2)(c) merits claim.
 
 No binding Constitutional Court test for the full scope of "medical or scientific experiments" or "informed consent" has been established by this initial review. That is an outstanding research task, not a premise silently filled by the model.
 
 ## 9. Source-reconciliation result (23 December 2026)
 
-The targeted amendment/commencement trace is now recorded in the canonical fourteen-entry authority register. Sections 11 and 71 both commenced on 1 March 2012 under Proclamation 11 of 2012. The 2013 National Health Amendment Act did not amend either provision. The NHI Act 20 of 2023 contains future amendments to the NHA but its Schedule does not amend either section 11 or section 71; section 59 makes the Act commencement-proclamation dependent, and the official Government portal currently records it as 'To be proclaimed'.
+The targeted amendment/commencement trace is now recorded in the canonical seventeen-entry authority register. Sections 11 and 71 both commenced on 1 March 2012 under Proclamation 11 of 2012. The 2013 National Health Amendment Act did not amend either provision. The NHI Act 20 of 2023 contains future amendments to the NHA but its Schedule does not amend either section 11 or section 71; section 59 makes the Act commencement-proclamation dependent, and the official Government portal currently records it as 'To be proclaimed'.
 
 **Bounded result:** the source record supports continuing to model the original NHA text of ss 11 and 71 as operative for this review, subject to their regulations and later delegated instruments. It does not support calling the entire NHA fully consolidated or treating the NHI Act's future amendments as currently operative. The source gap is narrowed, not closed.
 
@@ -159,8 +172,9 @@ The targeted amendment/commencement trace is now recorded in the canonical fourt
 1. Obtain or reconstruct a fully consolidated NHA text with provision-level provenance. The targeted check found no amendment to ss 11 or 71 in Act 12 of 2013 or the uncommenced NHI Act Schedule, but this is not a complete Act-wide consolidation or proof that every relevant delegated instrument has been found.
 2. Verify current NHREC registration and compliance, continuing delegation and any variation/revocation for the MRC Ethics Committee; identify and obtain equivalent instruments for any other REC claiming delegated authority. The MRC instrument itself is now located and recorded, but its current operative status is not established.
 3. Complete legal analysis of the tension between s 71's parental/minor consent wording and the 2024 Guidelines' independent minor-choice and parental-permission waiver route; reconcile the current amended text of the Children's Act ss 9, 31 and 129–134 and the POPIA interfaces. The initial statutory review indicates that s 129 concerns treatment/surgery, not research, and does not itself create a general research-consent exception.
-4. Extract and formalise the remaining 2024 Guidelines provisions on consent, capacity, vulnerable participants, withdrawal, waiver and research with adults lacking decision-making incapacity.
-5. Review binding and persuasive case law on experimentation, consent, bodily integrity, capacity, waiver and withdrawal.
-6. Determine the legal boundary between clinical treatment, innovation, clinical trials, research, and medical/scientific experimentation without assuming they are coextensive.
-7. Reconcile sections 8, 12(2)(b), 12(2)(c), 36 and 37(5), and the applicable statutory regimes.
-8. Keep clause status `PARTIAL / HISTORICAL_SOURCE_ONLY` until source reconciliation, doctrine review and independent legal review are complete.
+4. Extend the POPIA model beyond the s 27(1)(d)/s 35(1)(d) research exception to the separate Regulator-authorisation routes in ss 27(2) and 35(2), and to the Chapter 3 lawful-processing conditions; verify the practical interpretation of the 2024 Guidelines' general POPIA statement against the Information Regulator's guidance.
+5. Extract and formalise the remaining 2024 Guidelines provisions on consent, capacity, vulnerable participants, withdrawal, waiver and research with adults lacking decision-making incapacity.
+6. Review binding and persuasive case law on experimentation, consent, bodily integrity, capacity, waiver and withdrawal.
+7. Determine the legal boundary between clinical treatment, innovation, clinical trials, research, and medical/scientific experimentation without assuming they are coextensive.
+8. Reconcile sections 8, 12(2)(b), 12(2)(c), 36 and 37(5), and the applicable statutory regimes.
+9. Keep clause status `PARTIAL / HISTORICAL_SOURCE_ONLY` until source reconciliation, doctrine review and independent legal review are complete.
