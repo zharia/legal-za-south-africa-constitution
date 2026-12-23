@@ -2817,4 +2817,111 @@ theorem section102_presidential_no_confidence_requires_resignation
   have hConsequences := h.2.2.2.1 hPresident
   exact ⟨hConsequences.1, hConsequences.2.1, hConsequences.2.2.1⟩
 
+
+/-- Valid section 102(1) motion: a majority of the full Assembly supports
+no confidence in the Cabinet excluding the President, and the President
+reconstitutes the Cabinet. This branch does not impose the subsection (2)
+resignation consequence. -/
+def section102_valid_cabinet_only_no_confidence : NationalExecutiveNoConfidence where
+  votesFor := 51
+  totalNationalAssemblyMembers := 100
+  motionTargetsPresident := False
+  motionTargetsCabinetExcludingPresident := True
+  presidentReconstitutesCabinet := True
+  presidentResigns := False
+  otherCabinetMembersResign := False
+  deputyMinistersResign := False
+
+theorem section102_valid_cabinet_only_no_confidence_is_valid :
+    section102_valid_cabinet_only_no_confidence.valid := by
+  simp [NationalExecutiveNoConfidence.valid,
+    section102_valid_cabinet_only_no_confidence]
+
+/-- Valid section 102(2) motion: a majority supports no confidence in the
+President, requiring the President, other Cabinet members and Deputy
+Ministers to resign. -/
+def section102_valid_presidential_no_confidence : NationalExecutiveNoConfidence where
+  votesFor := 51
+  totalNationalAssemblyMembers := 100
+  motionTargetsPresident := True
+  motionTargetsCabinetExcludingPresident := False
+  presidentReconstitutesCabinet := False
+  presidentResigns := True
+  otherCabinetMembersResign := True
+  deputyMinistersResign := True
+
+theorem section102_valid_presidential_no_confidence_is_valid :
+    section102_valid_presidential_no_confidence.valid := by
+  simp [NationalExecutiveNoConfidence.valid,
+    section102_valid_presidential_no_confidence]
+
+/-- Exactly half of the full Assembly is not a majority of all members. -/
+def section102_exactly_half_votes_is_insufficient : NationalExecutiveNoConfidence where
+  votesFor := 50
+  totalNationalAssemblyMembers := 100
+  motionTargetsPresident := False
+  motionTargetsCabinetExcludingPresident := True
+  presidentReconstitutesCabinet := True
+  presidentResigns := False
+  otherCabinetMembersResign := False
+  deputyMinistersResign := False
+
+theorem section102_exactly_half_votes_is_invalid :
+    ¬ section102_exactly_half_votes_is_insufficient.valid := by
+  simp [NationalExecutiveNoConfidence.valid,
+    section102_exactly_half_votes_is_insufficient]
+
+/-- A successful Cabinet-only motion cannot be followed by the President
+simply retaining the existing Cabinet unchanged. -/
+def section102_cabinet_motion_without_reconstitution : NationalExecutiveNoConfidence where
+  votesFor := 51
+  totalNationalAssemblyMembers := 100
+  motionTargetsPresident := False
+  motionTargetsCabinetExcludingPresident := True
+  presidentReconstitutesCabinet := False
+  presidentResigns := False
+  otherCabinetMembersResign := False
+  deputyMinistersResign := False
+
+theorem section102_cabinet_motion_without_reconstitution_is_invalid :
+    ¬ section102_cabinet_motion_without_reconstitution.valid := by
+  simp [NationalExecutiveNoConfidence.valid,
+    section102_cabinet_motion_without_reconstitution]
+
+/-- A successful no-confidence motion against the President includes
+resignation of Deputy Ministers as well as the President and other Cabinet
+members. -/
+def section102_presidential_motion_without_deputy_minister_resignation :
+    NationalExecutiveNoConfidence where
+  votesFor := 51
+  totalNationalAssemblyMembers := 100
+  motionTargetsPresident := True
+  motionTargetsCabinetExcludingPresident := False
+  presidentReconstitutesCabinet := False
+  presidentResigns := True
+  otherCabinetMembersResign := True
+  deputyMinistersResign := False
+
+theorem section102_presidential_motion_without_deputy_minister_resignation_is_invalid :
+    ¬ section102_presidential_motion_without_deputy_minister_resignation.valid := by
+  simp [NationalExecutiveNoConfidence.valid,
+    section102_presidential_motion_without_deputy_minister_resignation]
+
+/-- The two constitutionally distinct no-confidence motion targets cannot
+be represented as one simultaneous motion category. -/
+def section102_motion_targets_both_categories : NationalExecutiveNoConfidence where
+  votesFor := 51
+  totalNationalAssemblyMembers := 100
+  motionTargetsPresident := True
+  motionTargetsCabinetExcludingPresident := True
+  presidentReconstitutesCabinet := True
+  presidentResigns := True
+  otherCabinetMembersResign := True
+  deputyMinistersResign := True
+
+theorem section102_motion_targets_both_categories_is_invalid :
+    ¬ section102_motion_targets_both_categories.valid := by
+  simp [NationalExecutiveNoConfidence.valid,
+    section102_motion_targets_both_categories]
+
 end SouthAfricaConstitution.Executive
