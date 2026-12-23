@@ -2163,6 +2163,30 @@ def ProvincialTemporaryFunctionAssignment.valid
   a.functionBelongsToOtherMEC ∧ a.assignedToMEC ∧
   a.sourceMEC ≠ a.recipientMEC
 
+/-- Section 139(2): continuation of a subsection (1)(b) intervention
+is conditional on the Minister's 28-day approval window, the NCOP's
+180-day approval window, and regular Council review while the intervention
+continues. -/
+structure ProvincialInterventionContinuation where
+  daysSinceInterventionStarted : Nat
+  interventionContinues : Prop
+  ministerDisapprovedWithin28Days : Prop
+  ministerApprovalObtained : Prop
+  ncopDisapprovedWithin180Days : Prop
+  ncopApprovalObtained : Prop
+  councilReviewsInterventionRegularly : Prop
+  councilHasPowerToRecommendMeasures : Prop
+
+def ProvincialInterventionContinuation.valid
+    (c : ProvincialInterventionContinuation) : Prop :=
+  c.interventionContinues →
+    ¬ c.ministerDisapprovedWithin28Days ∧
+    (c.daysSinceInterventionStarted < 28 ∨ c.ministerApprovalObtained) ∧
+    ¬ c.ncopDisapprovedWithin180Days ∧
+    (c.daysSinceInterventionStarted < 180 ∨ c.ncopApprovalObtained) ∧
+    c.councilReviewsInterventionRegularly ∧
+    c.councilHasPowerToRecommendMeasures
+
 /-- Section 139: the intervention routes have different triggers, mandatory
 steps, notice periods and termination safeguards. -/
 structure ProvincialLocalGovernmentIntervention where
@@ -2177,10 +2201,7 @@ structure ProvincialLocalGovernmentIntervention where
   administratorAppointedUntilNewCouncil : Prop
   writtenNoticeForSubsection1b : Prop
   noticeToMinisterAndLegislatureAndNCOPWithinDays : Nat
-  ministerDisapprovesOrFailsToApproveWithin28Days : Prop
-  ncopDisapprovesOrFailsToApproveWithin180Days : Prop
-  councilReviewsInterventionRegularly : Prop
-  councilMayRecommendMeasures : Prop
+  subsection2Continuation : ProvincialInterventionContinuation
   dissolutionNoticeImmediatelySubmitted : Prop
   daysUntilDissolutionEffective : Nat
   dissolutionSetAsideWithin14Days : Prop
@@ -2222,10 +2243,7 @@ def ProvincialLocalGovernmentIntervention.valid
   (i.responsibilityAssumed →
     i.writtenNoticeForSubsection1b ∧
     i.noticeToMinisterAndLegislatureAndNCOPWithinDays ≤ 14 ∧
-    ¬ i.ministerDisapprovesOrFailsToApproveWithin28Days ∧
-    ¬ i.ncopDisapprovesOrFailsToApproveWithin180Days ∧
-    i.councilReviewsInterventionRegularly ∧
-    i.councilMayRecommendMeasures) ∧
+    i.subsection2Continuation.valid) ∧
   (i.dissolvesCouncilUnderExceptionalCircumstances →
     i.dissolutionNoticeImmediatelySubmitted ∧
     i.daysUntilDissolutionEffective = 14 ∧
@@ -2256,6 +2274,56 @@ def ProvincialLocalGovernmentIntervention.valid
     i.municipalityAdmitsInabilityToMeetObligations) ∧
     i.provincialExecutiveCannotOrDoesNotOrInadequatelyExercisesPowers →
     i.nationalExecutiveMustInterveneIfProvinceFails)
+
+/-- A timely Ministerial disapproval terminates a continuing
+subsection (1)(b) intervention. -/
+theorem section139_intervention_must_end_after_minister_disapproval
+    (c : ProvincialInterventionContinuation) (h : c.valid)
+    (hDisapproval : c.ministerDisapprovedWithin28Days) :
+    ¬ c.interventionContinues := by
+  intro hContinues
+  exact (h hContinues).1 hDisapproval
+
+/-- A continuing intervention requires Ministerial approval by the end
+of the 28-day period. -/
+theorem section139_continuation_after_28_days_requires_minister_approval
+    (c : ProvincialInterventionContinuation) (h : c.valid)
+    (hContinues : c.interventionContinues)
+    (hDeadline : 28 ≤ c.daysSinceInterventionStarted) :
+    c.ministerApprovalObtained := by
+  rcases h hContinues with ⟨_, hApproval, _, _, _, _⟩
+  rcases hApproval with hBefore | hApproved
+  · omega
+  · exact hApproved
+
+/-- A timely NCOP disapproval terminates a continuing subsection (1)(b)
+intervention. -/
+theorem section139_intervention_must_end_after_ncop_disapproval
+    (c : ProvincialInterventionContinuation) (h : c.valid)
+    (hDisapproval : c.ncopDisapprovedWithin180Days) :
+    ¬ c.interventionContinues := by
+  intro hContinues
+  exact (h hContinues).2.2.1 hDisapproval
+
+/-- A continuing intervention requires NCOP approval by the end of the
+180-day period. -/
+theorem section139_continuation_after_180_days_requires_ncop_approval
+    (c : ProvincialInterventionContinuation) (h : c.valid)
+    (hContinues : c.interventionContinues)
+    (hDeadline : 180 ≤ c.daysSinceInterventionStarted) :
+    c.ncopApprovalObtained := by
+  rcases h hContinues with ⟨_, _, _, hApproval, _, _⟩
+  rcases hApproval with hBefore | hApproved
+  · omega
+  · exact hApproved
+
+/-- Regular Council review is required only while the intervention
+continues; an intervention may validly remain on record after it ends. -/
+theorem section139_council_reviews_while_intervention_continues
+    (c : ProvincialInterventionContinuation) (h : c.valid)
+    (hContinues : c.interventionContinues) :
+    c.councilReviewsInterventionRegularly :=
+  (h hContinues).2.2.2.2.1
 
 /-- Sections 137–138: theorem anchors preserve the distinct transfer
 and temporary-assignment mechanisms. -/
@@ -2435,7 +2503,7 @@ theorem section139_assumed_responsibility_requires_written_notice_within_14_days
     i.writtenNoticeForSubsection1b ∧
       i.noticeToMinisterAndLegislatureAndNCOPWithinDays ≤ 14 := by
   rcases h with ⟨_, _, _, _, hNotice, _, _, _, _, _, _⟩
-  rcases hNotice hAssume with ⟨hWritten, hDays, _, _, _, _⟩
+  rcases hNotice hAssume with ⟨hWritten, hDays, _⟩
   exact ⟨hWritten, hDays⟩
 
 theorem section139_dissolution_requires_immediate_notice_and_14_day_period
