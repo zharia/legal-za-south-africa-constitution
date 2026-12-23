@@ -1,3 +1,11 @@
+## 23 December 2026 — Section 22 choice-impact evidence routes
+
+- Continued the Section 22 doctrinal refinement using *South African Diamond Producers Organisation* [2017] ZACC 26, paras 66–71, and *One Movement South Africa* [2023] ZACC 42, para 244.
+- Added Section22ChoiceImpactEvidence with separate legal-barrier and effective-limit predicates plus an explicit objective-assessment premise. Added one theorem for each route and connected this evidence type to Section22PracticeRegulationAssessment, so the section 36 dependency is not triggered by the mere existence of regulation.
+- A legal barrier covers prohibition of entry or exclusion from continued practice. An effective limit captures a measure that makes practice so undesirable, difficult or unprofitable that occupational choice is constrained. Whether either condition is established remains a fact-and-evidence question; the model does not decide it.
+- Updated lean/SECTION22_AUDIT.md. Section 22 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Integrated CI for code commit e2737a850109bc227bba333179bf11f8d73e0ed2 has been triggered; its workflow result is pending retrieval. The previous increment passed run [51335328560](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51335328560), all 37 Lean jobs and repository guards.
+
 ## 23 December 2026 — Section 22 doctrinal model and current-law reconciliation
 
 - Continued the existing Section 22 audit rather than restarting the constitutional formalisation review. Confirmed the provision's unnumbered status and retained it in the separate section-level source coverage; the 239-row numbered Chapter 2 audit and its remediation queue were not altered.
