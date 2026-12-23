@@ -26,6 +26,20 @@ The model therefore permits a medical treatment event with no experiment predica
 
 Section 71 applies to research or experimentation on a living person and provides that it may only be conducted in the prescribed manner and with written consent after the person has been informed of the objects of the research/experimentation and possible positive or negative consequences for their health.
 
+### Section 11 experimental-purpose health services
+
+The separate eight-entry `HEALTH_CONSENT_AUTHORITY_REGISTER.tsv` also records
+section 11. Before a health establishment provides a health service for
+experimental or research purposes, section 11 requires prior written
+authorisation by the user, the responsible treating provider, the head of the
+health establishment, and the relevant health research ethics committee or
+authorised delegate. This multi-party authorisation is distinct from section
+71's written consent of the person for research or experimentation on a
+living person. The model records all four authorisations and the experimental-
+purpose health-service condition separately; a theorem witness demonstrates
+that this section 11 route does not itself satisfy section 71's personal
+written-consent requirement.
+
 The model records separately:
 - written consent;
 - disclosure of the objects;
@@ -75,7 +89,7 @@ Withdrawal, continuing consent, therapeutic/non-therapeutic distinctions, data/s
 
 ## 7. Authorities and legal currency
 
-The current authority review is primarily statutory and regulatory. The official constitutional text, NHA, R.719 Gazette and 2024 Guidelines are listed in `SECTION12_EXPERIMENT_SOURCE_REGISTER.tsv`.
+The current authority review is primarily statutory and regulatory. The eight-entry `HEALTH_CONSENT_AUTHORITY_REGISTER.tsv` records the NHA provisions, R.719 Regulations, 2024 Guidelines and three bounded case-law references. The register deliberately distinguishes authority types and limits the case-law entries: *Castell* concerns treatment disclosure; *Broude* expressly did not decide its correctness; *Oliver* did not decide a section 12(2)(c) merits claim.
 
 No binding Constitutional Court test for the full scope of "medical or scientific experiments" or "informed consent" has been established by this initial review. That is an outstanding research task, not a premise silently filled by the model.
 
