@@ -4839,3 +4839,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Replaced the initial proposition-shaped placeholder with a typed two-subject catalogue: regulation of section 139 implementation generally, and regulation of the processes established by the section.
 - Proved both subjects are within the constitutional permission. This models the scope of the power without asserting that Parliament has enacted any particular implementing legislation.
 - Code commit: aa9e927434214bce75edab149d149c4662aba38d. Exact-head Lean CI pending.
+
+
+## 23 December 2026 — Section 139 audit reconciliation and CI repair
+
+- Linked the refined section 139(2)–(8) structures and theorem anchors to the corresponding subsection and paragraph rows in the Chapter 6 clause audit. All affected rows remain PARTIAL; the new models do not claim full doctrinal or application-level completion.
+- The first full CI run after the section 139 additions compiled all 37 Lean build targets successfully, including LocalGovernment.lean. The workflow then failed in the independent Chapter 7 audit validator because the section 156(3) row's coverage-class and declaration fields had been transposed.
+- Restored the section 156(3) coverage class to PARTIAL and retained its model declarations in the declaration field. This is a data-integrity repair to the audit, not a change to section 156's legal model.
+- The exact-head CI after this repair is pending.
+- Audit commit: 06b2b3dbe434f3ad9d85eb3020f1f250e99b8c30.
