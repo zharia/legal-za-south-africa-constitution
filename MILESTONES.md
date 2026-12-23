@@ -1,3 +1,10 @@
+## 23 December 2026 — HPA, Allied Health and Dental Technicians Gazette inventory expanded
+
+- Added the May 2026 health notices to the instrument register and corrected the Notice 7445/7446 numbering error: 7445 is the Allied Health acupuncture scope regulation; 7446 is a Medicines Act schedule notice. The source register now includes 7445.
+- Added Dental Technicians Act GN7443/7444. They amend dental-laboratory fees and unmounted-artificial-teeth trader/supplier permit fees, respectively. These are business-level registration/permit costs, not individual technician qualification gates.
+- Expanded the HPA 2026 chronology to include GN7441/7442/7447/7448/7781/7878/7893/7925/7949/7950/8010/8165/8166. Consultation proposals remain non-operative; GN7442/7447/7448/8165 are made instruments with distinct additional-qualification, disciplinary, title and scope effects.
+- HPA, Allied Health and Dental Technicians source maps remain partial; detailed clauses, transitions and current-law chains remain outstanding. No Lean declaration added. CI success is not claimed for this documentation increment.
+
 ## 23 December 2026 — Pharmacy regulation 14 reconstruction
 
 - Reconstructed the full GN7842/2026 substitution of Pharmacy Practice Regulations regulation 14 against the SAPC-hosted 2024 consolidated regulations. Exact staffing ratios are now recorded for community/institutional pharmacies, wholesale/manufacturing pharmacies, pharmacist tutors at approved providers and indirect supervision at PHC/Council-approved facilities.
