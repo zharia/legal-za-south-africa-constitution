@@ -1,10 +1,10 @@
 # Constitutional amendment commencement audit
 
-**Scope:** commencement and high-level subject baseline for the First to Eighteenth Constitutional Amendment Acts. This is an instrument inventory and chronology, not a full provision-by-provision redline or a legal opinion on every transitional effect. Entries retain their instrument-specific source and legal-currency qualifications; the Eighteenth Amendment commencement date remains disputed.
+**Scope:** commencement and high-level subject baseline for the First to Eighteenth Constitutional Amendment Acts. This is an instrument inventory and chronology, not a full provision-by-provision redline or a legal opinion on every transitional effect. Entries retain their instrument-specific source and commencement qualifications. The Eighteenth Amendment signature/publication dates are recorded as separate source facts; this audit makes no interpretive determination.
 
 ## Current replay cross-reference — 22 December 2026
 
-All eighteen enacted amendment instruments now have chronological effect entries in `AMENDMENT_REPLAY.tsv` (101 effects). This commencement table remains a high-level instrument chronology; it does not replace the per-effect record or prove every affected declaration's historical lineage. The Eighteenth Amendment's operative date remains qualified: 26 March 2026 is the corrected signature date and DOJ index entry; 26 June 2026 is the Gazette publication date and the replay's provisional date under the section 13(1) default analysis. Independent legal review remains outstanding.
+All eighteen enacted amendment instruments now have chronological effect entries in `AMENDMENT_REPLAY.tsv` (101 effects). This commencement table remains a high-level instrument chronology; it does not replace the per-effect record or prove every affected declaration's historical lineage. For the Eighteenth Amendment, 26 March 2026 is the corrected signature date and DOJ index entry; 26 June 2026 is the Gazette publication date. The source record does not state one unambiguous date in a single place, so the replay retains both without choosing between them.
 
 ## Verified chronology
 
@@ -27,7 +27,7 @@ All eighteen enacted amendment instruments now have chronological effect entries
 | Fifteenth (2008) | Act number not stated in the Justice amendment index | 17 April 2009 | Consequential floor-crossing repeal; municipal council vacancies and abolition of municipal floor-crossing. | Commencement fixed by proclamation; DOJ chronology records 17 April 2009. |
 | Sixteenth (2009) | Act number not stated in the Justice amendment index | 3 April 2009 | Re-determines Gauteng and North West provincial boundaries through Schedule 1A map references. | Commencement fixed by Proclamation R20 of 2009. |
 | Seventeenth (2012) | Government Notice No. 72 of 2013 (not an Act number; short title refers to 2012) | 23 August 2013 | Judicial structure: Chief Justice, Constitutional Court as highest court in all matters, High Court structure and appellate jurisdiction. | Commencement fixed by Proclamation R35 of 2013. The Gazette notice number must not be mistaken for an Act number. |
-| Eighteenth (2023) | Act 3 of 2023 | Provisionally 26 June 2026 (Gazette publication); 26 March 2026 is the proclamation signature date and the DOJ index entry | South African Sign Language added as an official language; Pan South African Language Board mandate revised (s 6(1), s 6(5)(a)). | Section 2 deferred commencement to proclamation. Proclamation 321 states immediate effect and was published in Gazette 54901 on 26 June 2026; Erratum 324 records signature at Pretoria on 26 March 2026. The Justice Acts index records 26 March as commencement. The model provisionally uses publication/immediate effect (26 June) while preserving the conflict for independent legal review. |
+| Eighteenth (2023) | Act 3 of 2023 | Date unresolved: signature 26 March 2026; Gazette publication 26 June 2026 | South African Sign Language added as an official language; Pan South African Language Board mandate revised (s 6(1), s 6(5)(a)). | Section 2 defers commencement to a date fixed by proclamation in the Gazette. Proclamation 321 states immediate effect; Erratum 324 records signature at Pretoria on 26 March 2026; Gazette 54901 records publication on 26 June 2026; the DOJ Acts index records 26 March as commencement. This audit records the source facts only and selects neither date. |
 
 ## Source hierarchy and limitations
 
@@ -35,7 +35,7 @@ All eighteen enacted amendment instruments now have chronological effect entries
 2. The Department of Justice's historical amendment poster supplies high-level subject descriptions and dates for most of the early Acts. The consolidated Constitution records the dated amendments through the Seventeenth Amendment; the Eighteenth Amendment must be read from its separate Act and commencement instruments.
 3. The Sixth Amendment date is corroborated by the official Act's Gazette date and the consolidated Constitution. The Seventh and Twelfth Amendments have staggered commencement and are explicitly recorded as such.
 4. The Citation of Constitutional Laws Act 5 of 2005 standardised the short titles of earlier instruments; pre-2005 titles and Act numbers must be cross-referenced rather than silently normalised.
-5. This chronology does not certify that every amended provision has been reconciled with the repository's pinned English text, the current official text, subsequent amending instruments, savings clauses, transitional rules or case law. That provision-level reconciliation remains an open audit task.
+5. This chronology does not certify that every amended provision has been reconciled with the pinned English text, the current official text, subsequent amending instruments, or express savings and transitional clauses. That provision-level textual reconciliation remains open.
 
 ## Primary sources
 
@@ -53,6 +53,4 @@ All eighteen enacted amendment instruments now have chronological effect entries
 - [Eighteenth Amendment Act 3 of 2023, Gazette 49041](https://justice.gov.za/legislation/acts/2023-003-Constitution18thAmendment-gg49041-GoN3730-27Jul2023.pdf)
 - [Proclamation 321 of 2026, Gazette 54901](https://www.gov.za/sites/default/files/gcis_document/202607/54901gon321.pdf)
 - [Erratum Proclamation Notice 324 of 2026, Gazette 54933](https://justice.gov.za/legislation/notices/2026/20260702-g54933-gon324-Constitution-18th-Amendment-Act-commencement.pdf)
-- [Interpretation Act 33 of 1957](https://www.justice.gov.za/legislation/acts/1957-033.pdf)
-- [Block v Upington Correctional Supervision and Parole Board and Others [2023] ZANCHC 72](https://www3.saflii.org/za/cases/ZANCHC/2023/72.html)
 - [Justice: Citation of Constitutional Laws Act 5 of 2005](https://www.justice.gov.za/legislation/acts/2005-005.pdf)
