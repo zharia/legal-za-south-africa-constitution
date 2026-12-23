@@ -2706,9 +2706,17 @@ structure Section9IntegratedClaim (Person : Type) where
   groundAssessments : List Section9IntegratedGroundAssessment
   atLeastOneGround : groundAssessments ≠ []
 
+def Section9IntegratedClaim.hasStateProhibitionRoute
+    {Person : Type} (d : Section9IntegratedClaim Person) : Prop :=
+  d.actor.isStateActor = true
+
+def Section9IntegratedClaim.hasSection9FourProhibitionRoute
+    {Person : Type} (d : Section9IntegratedClaim Person) : Prop :=
+  d.actor.isPersonForSection9Four = true
+
 def Section9IntegratedClaim.hasApplicableProhibitionRoute
     {Person : Type} (d : Section9IntegratedClaim Person) : Prop :=
-  d.actor.isStateActor = true ∨ d.actor.isPersonForSection9Four = true
+  d.hasStateProhibitionRoute ∨ d.hasSection9FourProhibitionRoute
 
 def Section9IntegratedClaim.prohibited
     {Person : Type} (d : Section9IntegratedClaim Person) : Prop :=
@@ -2759,8 +2767,8 @@ theorem section9_integrated_state_and_person_routes_can_overlap
     {Person : Type} (d : Section9IntegratedClaim Person)
     (hState : d.actor.isStateActor = true)
     (hPerson : d.actor.isPersonForSection9Four = true) :
-    d.hasApplicableProhibitionRoute := by
-  exact Or.inl hState
+    d.hasStateProhibitionRoute ∧ d.hasSection9FourProhibitionRoute := by
+  exact ⟨hState, hPerson⟩
 
 theorem section9_integrated_claim_requires_actor_route
     {Person : Type} (d : Section9IntegratedClaim Person)
