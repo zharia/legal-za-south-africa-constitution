@@ -356,16 +356,21 @@ def provincialExecutiveFunctions : List ProvincialExecutiveFunction :=
   , .otherConstitutionalOrStatutoryFunction ]
 
 structure ProvincialExecutiveCapacity where
+  exercisesSection125_2bExecutiveAuthority : Prop
   administrativeCapacityForFunction : Prop
   nationalGovernmentAssistsCapacityDevelopment : Prop
   capacityDisputeExists : Prop
-  disputesReferredToNCOPWithinDays : Nat
+  capacityDisputeReferredToNCOP : Prop
+  daysToResolveDisputeAfterReferral : Nat
 
 def ProvincialExecutiveCapacity.valid
     (c : ProvincialExecutiveCapacity) : Prop :=
-  c.administrativeCapacityForFunction ∧
+  (c.exercisesSection125_2bExecutiveAuthority →
+    c.administrativeCapacityForFunction) ∧
   c.nationalGovernmentAssistsCapacityDevelopment ∧
-  (c.capacityDisputeExists → c.disputesReferredToNCOPWithinDays ≤ 30)
+  (c.capacityDisputeExists →
+    c.capacityDisputeReferredToNCOP ∧
+    c.daysToResolveDisputeAfterReferral ≤ 30)
 
 structure ProvincialExecutiveAccountability where
   collectivelyAccountableToLegislature : Prop
@@ -484,18 +489,55 @@ theorem section125_authority_is_exercised_with_executive_council
     a.exercisedWithExecutiveCouncil := h.2.1
 
 theorem section125_schedule4_or_5_function_requires_capacity
-    (c : ProvincialExecutiveCapacity) (h : c.valid) :
-    c.administrativeCapacityForFunction := h.1
+    (c : ProvincialExecutiveCapacity) (h : c.valid)
+    (hExercisesAuthority : c.exercisesSection125_2bExecutiveAuthority) :
+    c.administrativeCapacityForFunction :=
+  h.1 hExercisesAuthority
 
 theorem section125_national_government_must_assist_capacity_development
     (c : ProvincialExecutiveCapacity) (h : c.valid) :
     c.nationalGovernmentAssistsCapacityDevelopment := h.2.1
 
-theorem section125_capacity_dispute_referred_within_thirty_days
+theorem section125_capacity_dispute_must_be_referred_and_resolved_within_thirty_days
     (c : ProvincialExecutiveCapacity) (h : c.valid)
     (hDispute : c.capacityDisputeExists) :
-    c.disputesReferredToNCOPWithinDays ≤ 30 :=
+    c.capacityDisputeReferredToNCOP ∧
+      c.daysToResolveDisputeAfterReferral ≤ 30 :=
   h.2.2 hDispute
+
+/-- A province may lack capacity for a particular Schedule 4/5 function;
+the constitutional limit is that it may not exercise the corresponding
+section 125(2)(b) executive authority without that capacity. -/
+def section125_no_capacity_no_authority_countermodel :
+    ProvincialExecutiveCapacity where
+  exercisesSection125_2bExecutiveAuthority := False
+  administrativeCapacityForFunction := False
+  nationalGovernmentAssistsCapacityDevelopment := True
+  capacityDisputeExists := False
+  capacityDisputeReferredToNCOP := False
+  daysToResolveDisputeAfterReferral := 0
+
+theorem section125_no_capacity_no_authority_countermodel_is_valid :
+    section125_no_capacity_no_authority_countermodel.valid := by
+  simp [ProvincialExecutiveCapacity.valid,
+    section125_no_capacity_no_authority_countermodel]
+
+/-- Countermodel: the province cannot claim section 125(2)(b) authority for
+a function for which it lacks the administrative capacity to assume effective
+responsibility. -/
+def section125_authority_without_capacity_countermodel :
+    ProvincialExecutiveCapacity where
+  exercisesSection125_2bExecutiveAuthority := True
+  administrativeCapacityForFunction := False
+  nationalGovernmentAssistsCapacityDevelopment := True
+  capacityDisputeExists := False
+  capacityDisputeReferredToNCOP := False
+  daysToResolveDisputeAfterReferral := 0
+
+theorem section125_authority_without_capacity_is_invalid :
+    ¬ section125_authority_without_capacity_countermodel.valid := by
+  simp [ProvincialExecutiveCapacity.valid,
+    section125_authority_without_capacity_countermodel]
 
 theorem section125_provincial_legislation_implementation_is_exclusive
     (a : ProvincialExecutiveAuthority) (h : a.valid) :
