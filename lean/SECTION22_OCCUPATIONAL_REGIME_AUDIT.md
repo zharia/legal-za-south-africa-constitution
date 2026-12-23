@@ -138,3 +138,21 @@ Primary sources: [Pharmacy Amendment Act 88 of 1997](https://www.gov.za/sites/de
 
 
 **Integrated verification:** Lean workflow [51338907646](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51338907646) passed on commit `49a12e23256dbb54822a9d7aac3bba86f93568f9`. All 37 Lean jobs completed; 33 Constitutional Court authority records, all 239 Chapter 2 records, 243 section records, 1,700 clause/text records, exact 1,555-item remediation parity and the 101-effect amendment replay validated. Six source-heading defects remain explicit. The Pharmacy Act section 13 registration gate, specialist registration condition and section 14A first-time community-service rules compile under the full gate.
+
+
+### Allied Health Professions Act — registration, internship and unregistered-practice gates
+
+The official Act 50 of 2000 amending instrument and its commencement record were reviewed. Act 50 of 2000 commenced on 12 February 2001 (Proclamation R16 / Gazette 22052). It materially recast the Allied Health Professions Act, including:
+
+- **Section 15:** practitioner registration applications and Council approval/registration process, including relevant professional-board review;
+- **Section 16:** Gazette-based extension of the Act to further professions, express exclusions and profession-specific scope-of-practice regulations;
+- **Section 16A:** approval of education/training programmes before they may be offered for professions within the Act;
+- **Sections 16B–16C:** prescribed and alternative/temporary qualification routes;
+- **Section 19:** internship registration and the rule that no person may be registered as a practitioner unless graduated and having completed the prescribed internship;
+- **Section 31:** offence for specified for-gain practice, performance of acts, holding out or protected-title use by a person unregistered in the particular profession, subject to subsection (2) cross-profession exceptions and the section 41 saving.
+
+Added `AlliedHealthSection19PractitionerRegistrationGate` and `AlliedHealthSection31UnregisteredPracticeGate`, plus a conditional `AlliedHealthSection31ChoiceImpactAssessment` bridge to the section 22 evidence schema. The section 31 model keeps both statutory savings explicit. The bridge requires a person seeking to practise for gain, no registration in the particular profession, no subsection (2) exception, no section 41 saving, and an objective impact assessment. It does not equate every unregistered act with an offence or every offence provision with a justified constitutional limitation.
+
+The model does not yet encode the section 15/16 decision process, the section 16A education-provider gate, the detailed qualification/temporary-registration routes, the complete profession declaration and scope notices, or the later statutory amendments. The instrument register now records Act 50 of 2000 and its 12 February 2001 commencement separately.
+
+Primary sources: [Act 50 of 2000, official Gazette PDF](https://www.gov.za/sites/default/files/gcis_document/201409/a50-000.pdf); [official commencement record](https://www.gov.za/ve/documents/chiropractors-homeopaths-and-allied-health-service-professions-second-amendment-act); [Proclamation R16 / Gazette 22052](https://www.gov.za/sites/default/files/gcis_document/201409/22052b0.pdf).
