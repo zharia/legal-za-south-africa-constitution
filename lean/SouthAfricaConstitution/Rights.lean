@@ -3548,7 +3548,7 @@ unfairness finding on this ground. The per-ground assessment records remain
 independent; this theorem does not transfer either finding between grounds. -/
 theorem section9_evidence_other_ground_fairness_is_independent
     (a b : Section9EvidenceGroundAssessment)
-    (hDistinct : a.ground ≠ b.ground)
+    (_hDistinct : a.ground ≠ b.ground)
     (hUnfairA : a.unfairnessEstablished)
     (hFairB : b.fairnessEstablished) :
     a.unfairnessEstablished ∧ b.fairnessEstablished := by
