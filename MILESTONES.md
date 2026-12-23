@@ -4285,3 +4285,14 @@ The Dental Technicians Act amendment reconciliation corrects the preliminary 197
 
 
 The final documentation corrections were also verified by [CI 51340942794](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51340942794) and [CI 51340965826](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51340965826). Both full runs passed: 37 Lean jobs; 33 case-law records; 239 Chapter 2 numbered records; 243 section records; 1,700 clause/text records; exact 1,555-entry remediation parity; and 101 constitutional amendment-replay effects. Six source-heading defects remain open.
+
+
+## 23 December 2026 — constitutional text and amendment audit scope reset
+
+- Active work is confined to the Constitution and enacted constitutional amendment instruments, including commencement, transitional, savings, repeal and consequential text.
+- Excluded judicial decisions, precedent, external interpretation, ordinary implementing legislation, subordinate instruments, occupational regimes and policy analysis from the active acceptance criteria.
+- Added `lean/CONSTITUTION_TEXT_AMENDMENT_AUDIT.md` and aligned `AGENTS.md`.
+- Confirmed the pinned 33-file English corpus is historical through the Seventeenth Amendment; the separate amendment replay contains 101 effects across eighteen enacted Acts.
+- Retained the six source-heading defects and the 124 unnumbered-span inventory as explicit source-reconciliation tasks.
+- Re-recorded the Eighteenth Amendment commencement facts without deciding between the 26 March 2026 signature/index date and the 26 June 2026 Gazette publication date. No case-law or interpretive research is to be used to settle it.
+- No constitutional transcription or Lean declaration changed. Full constitutional text concordance, amendment hashes, replay verification and express transitional/savings reconciliation remain open.
