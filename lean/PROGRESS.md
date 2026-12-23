@@ -4739,3 +4739,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Modelled the holder distinction: movement and departure rights for everyone; entry, remaining, residence within the Republic and passport rights for citizens.
 - Added the Chapter 2 audit and remediation-queue entries against `en/02.md:113–116`.
 - Coverage remains PARTIAL/OPEN/HISTORICAL_SOURCE_ONLY pending citizenship, immigration, passport and travel-law reconciliation, doctrine, limitations, remedies and application. Exact-head CI is pending.
+
+
+## 23 December 2026 — Section 22 vocational freedom
+
+- Added a citizen-indexed free-choice guarantee for an open vocation type, with trade, occupation and profession represented as three distinct categories.
+- Kept the permissive legal-regulation limb for practice separate from the constitutional freedom to choose.
+- Added Chapter 2 audit and remediation-queue entries against `en/02.md:120`.
+- Coverage remains PARTIAL/OPEN/HISTORICAL_SOURCE_ONLY pending current licensing, labour and professional-regulation law, constitutional limitation analysis, precedent and application. Exact-head CI is pending.
