@@ -3082,6 +3082,38 @@ theorem section16_each_hatred_ground_is_one_of_the_four_listed
   section16_every_hatred_ground_is_listed ground
 
 
+/-! ## Section 16(1) and section 36: expression-right limitation route
+
+The section 16(2) categories above delimit the protection conferred by
+section 16(1); they are not recast as section 36 limitations. Separately,
+where a prima facie interference with expression protected by section 16(1)
+is established, the general section 36 assessment is required. -/
+
+structure Section16ExpressionLimitationAssessment where
+  primaFacieExpressionInterference : Prop
+  section36Assessment : LimitationAssessment
+
+def Section16ExpressionLimitationAssessment.constitutionallyPermitted
+    (a : Section16ExpressionLimitationAssessment) : Prop :=
+  ¬ a.primaFacieExpressionInterference ∨
+    LimitationAssessment.permitted a.section36Assessment
+
+theorem section16_expression_interference_requires_section36_justification
+    (a : Section16ExpressionLimitationAssessment)
+    (hPermitted : a.constitutionallyPermitted)
+    (hInterference : a.primaFacieExpressionInterference) :
+    LimitationAssessment.permitted a.section36Assessment := by
+  rcases hPermitted with hNoInterference | hJustified
+  · exact False.elim (hNoInterference hInterference)
+  · exact hJustified
+
+theorem section16_no_expression_interference_needs_no_section36_justification
+    (a : Section16ExpressionLimitationAssessment)
+    (hNoInterference : ¬ a.primaFacieExpressionInterference) :
+    a.constitutionallyPermitted :=
+  Or.inl hNoInterference
+
+
 /-! ## Sections 7(3) and 8(1): scope and institutional binding -/
 
 /-- Section 7(3): Bill of Rights limitations may arise under section 36 or
