@@ -5014,3 +5014,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - After widening the Chapter 6 validator to the full Lean source tree, the next check correctly exposed a separate audit error: the section 146(8) row named a structure field as though it were a source-level declaration (`NationalProvincialConflictTest.lawReferredToNCOP`). The field is present in the structure, but Lean source declares it without that qualified string.
 - Replaced the non-declaration field reference with the actual referral-prerequisite theorem `section146_ncop_approval_condition_requires_referral`. The subsection (8) reasons-timing theorem remains linked and now has the referral premise in its type.
 - The latest run 51409658270 compiled all 37 Lean targets and passed source-baseline, index, ontology and Chapters 1–5 validators before reaching this Chapter 6 audit-reference defect. The corrected audit is committed in 3196a99b8f478388bd06faebfe22a019064ab9af; fresh exact-head CI is pending.
+
+
+## 23 December 2026 — Section 125(3)–(4): capacity is a limit on authority, not a universal prerequisite
+
+- Corrected an over-strong section 125(3) model that required a province to have administrative capacity for every Schedule 4/5 function. The Constitution limits the province's section 125(2)(b) executive authority to the extent that it has capacity; it does not require capacity to exist for every function.
+- The revised predicate makes the exercise of section 125(2)(b) authority imply capacity, while allowing a valid scenario in which capacity is absent and the province does not exercise that authority. Added positive and negative countermodels for those two cases.
+- Corrected section 125(4)'s timing model. The previous field described a dispute as being “referred within 30 days”; the constitutional text requires referral to the NCOP for resolution within 30 days after referral. The revised model records referral separately and measures the 30-day period as time to resolution after referral.
+- Updated the Chapter 6 section 125 audit links and the operative-rule assessments for subsections (3) and (4). These remain PARTIAL pending further statutory and case-specific review.
+- Source: Department of Justice and Constitutional Development, Constitution, section 125(3)–(4), https://www.justice.gov.za/legislation/constitution/chp06.html (accessed 23 December 2026).
+- Code commit: ba35352470bdbb2d3ca4076d13c531ba4fef7d85. Audit commit: 5cae602778e4b93567ba59a37233a90db24b7b8f. Exact-head Lean CI pending.
