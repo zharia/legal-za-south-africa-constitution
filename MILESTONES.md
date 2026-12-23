@@ -890,3 +890,29 @@ Corrected *Mahlangu* and *Daniels* majority/dissent attribution; represented the
 ## Section 9(3) — ground-to-discrimination formalisation audit (23 December 2026)
 
 The Section 9(3) State-claim model no longer accepts an unconstrained `discriminationOccurred` proposition. Each pleaded ground must correspond exactly to a `HarksenGroundAssessment`; discrimination is derived from at least one assessment satisfying the listed-ground or analogous-ground test. The model now has explicit proofs for matching ground coverage, qualifying assessment, direct and indirect mode representability, and a negative unlisted-ground example where the dignity/comparable-serious-impact threshold is absent. Unfairness remains separate, and the Section 9(5) presumption has not yet been integrated into the State-claim type. All five Section 9 rows remain PARTIAL / HISTORICAL_SOURCE_ONLY. Full Lean CI passed on commit `503f8f9ffd0b65e48f8a2a4ed902cf462187963b` (run [51253342663](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51253342663)): all 37 targets and configured repository guards passed. The deployment pre-check passed, but the actual deployment job was skipped; no deployment is claimed.
+
+
+## Section 9(5) — ground-scoped listed-ground presumption (23 December 2026)
+
+Added `Section9FiveGroundClaim` and `Section9FiveGroundAssessment`
+to connect the Section 9(5) listed-ground presumption to the Section 9(3)
+Harksen ground assessment without an independent discrimination Boolean.
+Each pleaded listed ground must have a matching assessment. Discrimination
+is derived from that assessment; the unfairness presumption is scoped to
+the same ground and is rebutted only by a fairness finding for that ground.
+The new proofs cover matching assessment coverage, same-ground
+discrimination, same-ground rebuttal, and a counterexample showing that
+fairness on one ground does not transfer to a distinct ground.
+
+Updated `lean/THEOREM_DEPENDENCIES.md` and the dependency guard. The
+legacy single-event Section 9(5) abstraction remains for compatibility; the
+new ground-scoped structure is the multi-ground representation. The
+unlisted-ground Harksen threshold and claimant's separate unfairness burden
+remain distinct and are not imported into the listed-ground presumption.
+
+This work is not yet CI-verified. All five Section 9 clause records remain
+PARTIAL / HISTORICAL_SOURCE_ONLY; no current-law completeness or legal
+acceptance is claimed. Next: compile the Lean module, run all 37 targets and
+repository guards, correct any failures, then inspect whether the new
+ground-scoped presumption should be composed directly into the Section 9(3)
+and Section 9(4) claim wrappers without collapsing their separate routes.
