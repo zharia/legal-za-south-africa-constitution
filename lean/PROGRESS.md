@@ -5276,3 +5276,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - Lean workflow `51425169127` completed successfully on code commit `67cad8d84f05c836b1154580e9e38a95f984b4b5`. The full default constitutional-model build and verification summary passed, including Chapter 5 audit validation and remediation-queue parity.
 - The deploy workflow for that code commit also succeeded (`51425170457`). The workflow summary continues to classify Chapter 5's clause records as PARTIAL/HISTORICAL_SOURCE_ONLY; successful compilation is not being treated as substantive legal completion.
+
+
+## 23 December 2026 — Section 126: provincial executive assignment to municipalities
+
+- Strengthened `ProvincialFunctionAssignment` to model the actual constitutional actor and recipient explicitly: the assignment decision must be made by a member of the provincial Executive Council and the recipient must be a Municipal Council.
+- Retained and made jointly necessary the remaining section 126 conditions: the function must be conferred by an Act of Parliament or provincial Act; there must be an agreement with the Municipal Council; the assignment must be consistent with the enabling Act; and it takes effect on proclamation by the Premier.
+- Added direct theorem anchors for the actor and recipient boundaries, a valid municipal assignment, and countermodels for an assignment by a non-MEC, to a non-municipal recipient, without agreement, and without Premier's proclamation.
+- Updated all four section 126 clause-audit rows and synchronized all four remediation-queue entries. Section 126 remains PARTIAL pending enabling-Act identification and validation of actual agreements/proclamations and authority evidence.
+- Code commit: be74719c92db0108190b838a2f50d5a516a10678. Audit commit: a71eb3a33181e1db2889c22f1584c708c2165d6d. Queue commit: 721f0e7b7124bf84f5f551d13fe5719bcb90a432. Exact-head CI pending.
