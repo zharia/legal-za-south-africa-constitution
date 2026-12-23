@@ -5072,3 +5072,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added separate theorem anchors for the conditions and application, plus a countermodel showing that a Schedule 4 conflict cannot validly claim section 146 application while its conditions are false.
 - Updated the section 147(1)(c) audit row and synchronized all five section 147 rows in the remediation queue.
 - Code commit: 0057dada2dc888745976af0fe70359873f849326. Audit commit: 309e94cd459d90b69b4d356dd1f528163da253ff. Queue commit: e114cbd1f81a293cc5430b6b06b33bd4d5c0144c. Exact-head CI pending.
+
+
+## 23 December 2026 — Section 91: Minister appointment counts and Assembly status
+
+- Found that CabinetComposition carried a ministersSelectedFromAssembly count but did not use it, while ministersAppointed was only a Boolean. The model therefore capped outside Ministers at two without reconciling the total number appointed against the Assembly/outside categories.
+- Replaced the Boolean with an explicit total Minister count and require it to equal Ministers selected from the Assembly plus Ministers appointed from outside. The model also requires a non-empty Minister complement, while retaining the two-outside-Minister cap and Deputy President's Assembly-membership rule.
+- Added a valid three-Minister example (two from the Assembly, one from outside), an invalid unreconciled-count countermodel, and an invalid three-outside-Minister countermodel. The section 91 audit now states that the Constitution supplies no total-Minister cap in this section; selection discretion and actual appointment facts remain open.
+- Updated all eight section 91 audit rows and synchronized all eight corresponding remediation-queue rows.
+- Code commit: 7c74e53d3e7679b417f74f684612ad68e6fd6f44. Audit commit: 1e80c7475bd7cf30a53db5c677ba5bd85c26a667. Queue commit: f7003b83a22eef5be1c999a46385be07f2b2a6b4. Exact-head CI pending.
