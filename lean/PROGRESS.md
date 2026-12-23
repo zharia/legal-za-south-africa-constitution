@@ -3592,3 +3592,11 @@ Added separate clause-level models for arbitrary/unjustified deprivation of free
 Added three proof anchors and theorem-dependency guards. Recorded targeted authority review of *Smit*, *Lawyers for Human Rights*, *De Klerk* and *Zealand* in the Section 12 authority review. Updated Chapter 2 audit and remediation queue for clauses 12(1.1), 12(1.2), and corrected the existing 12(1.5) unresolved-gap field to satisfy the mandatory clause-specific-gap schema. All legal statuses remain PARTIAL / HISTORICAL_SOURCE_ONLY. Full CI pending.
 
 The subsequent CI run compiled all Lean targets successfully but again stopped at the Chapter 2 audit validator on clause 12(1)(e): the unresolved-gap field contained the phrase "clause-specific protected interest" but did not explicitly identify a "clause-specific semantic gap", which is what the validator requires. Corrected that exact field and its remediation-queue mirror. No validator was weakened.
+
+## 23 December 2026 — Section 12(2)(a) reproductive decision-making
+
+Added an authority-sensitive assessment for reproductive decision-making. The model separates the impugned law/conduct, prevention or inhibition of a decision, reproductive subject matter, detrimental psychological effect, the claimant's own reproductive body, a third-party body, any particular outcome, and section 36 justification.
+
+A material doctrinal correction is recorded: in *AB v Minister of Social Development* [2016] ZACC 43, Khampepe J's three-part inquiry is the minority approach; Nkabinde J delivered the majority judgment. The model attributes the three-part test to the minority and separately records the majority's own-body focus and the case-specific surrogacy holding. It does not present the minority formulation as binding majority law.
+
+Added three theorem anchors and dependency guards, a dedicated authority review, and corresponding Chapter 2 audit/remediation entries. Also corrected the 12(1)(c) unresolved-gap disclosure to use the validator's exact lowercase clause-specific phrase. The Section 12(2)(a) clause remains PARTIAL / HISTORICAL_SOURCE_ONLY. Full CI pending.
