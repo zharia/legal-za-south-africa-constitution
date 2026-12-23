@@ -1,3 +1,14 @@
+## 23 December 2026 — Section 92(a)(ii) minor-research delegation evidence and model gate
+
+- Located the primary one-page Minister of Health delegation letter hosted by the South African Medical Research Council. It is addressed to the MRC Ethics Committee chairperson (REC reference REC-050809-22-RA Level 02) and delegates the s 71(3)(a)(ii) power under NHA s 92(a)(ii), subject to NHREC registration under s 73 and adherence to NHREC research-ethics norms and standards.
+- The handwritten date appears to read 7 October 2014; it is expressly recorded as provisional. The instrument names the MRC Ethics Committee. It is not treated as a blanket delegation to every NHREC-registered REC.
+- Added source record DELEGATION-001 to the health-consent authority register and extended its validator to require the named-REC and limited-scope caveats.
+- Tightened Section71MinorResearchSafeguards: the non-therapeutic pathway now requires both a consent decision and a separate recorded proposition that the decision-maker's authority is valid. This prevents a mere ministerial/delegated-consent flag from silently proving the delegate's legal authority.
+- Reconciled the Section 12(2)(c) review's stale source counts and outdated description of the minor-research model. The review now distinguishes the located MRC instrument from unresolved current registration/compliance, continued delegation, later variation/revocation and other RECs' instruments.
+- No constitutional clause status was promoted. Section 12(2)(c) remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Sources: [SAMRC-hosted Minister of Health delegation letter](https://www.mrc.ac.za/sites/default/files/attachments/2022-12/MOHletter.pdf); SAMRC's [HREC guideline page](https://www.mrc.ac.za/research/rio-hrec-guideline-documents) identifies the letter and describes the conditions.
+- CI verification is pending for this commit; no deployment is claimed.
+
 ## 23 December 2026 — Section 9(3) ground-to-discrimination audit
 
 - Compared the pinned clause in `en/02.md` with the State-claim representation. The claim already carried a non-empty open-ended ground list and a direct/indirect mode, but its `discriminationOccurred` proposition was unconstrained and could be asserted without a qualifying ground assessment.
