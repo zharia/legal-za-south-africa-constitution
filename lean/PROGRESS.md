@@ -1,3 +1,12 @@
+## 23 December 2026 — Section 7(2) fourfold duty model and whole-instrument coverage reconciliation
+
+- In `SouthAfricaConstitution/Rights.lean`, added kernel-checked theorems proving that section 7(2)'s duty catalogue contains exactly four distinct duties and preserves the enacted order: respect, protect, promote, fulfil.
+- The existing model classifies respect as negative and protect/promote/fulfil as positive, and maps each verb to its own discharge criterion. The 108 right/duty pairs remain a contextual assessment domain; no assumption is made that every duty applies identically to every right or that State compliance has been factually established.
+- Updated the section 7(2) clause audit and its queue trace to distinguish the clause-specific duty model from wider section-level review. The checker enforces that scope distinction.
+- CI initially rejected the audit update because the audit's required section-level scope disclosure was omitted; the audit wording and queue trace were corrected. Exact-head CI passed on `a1769709973481ec7c3e940b867d05ba76fcf78c`, workflow [51390704436](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51390704436).
+- The full coverage validator reports 243 section records and 1,700 clause/text records. It reports 6 source-heading defects still explicit. Chapter-level PARTIAL counts: Ch 1 24; Ch 2 239; Ch 3 22; Ch 4 320; Ch 5 97; Ch 6 288; Ch 7 103; Ch 8 124; Ch 9 84; Ch 10 63; Ch 11 72; Ch 12 7; Ch 13 112; Ch 14 24 MODELLED. Unnumbered text: 40 MODELLED, 1 PARTIAL, 80 UNASSESSED. The numbered remediation queue contains 1,555 PARTIAL records.
+- These figures expose the scale of the remaining work; they are not a completion claim. The primary task remains formalising every provision and Schedule, validating each model against its exact source text and amendment state, and only then closing its audit record.
+
 ## 23 December 2026 — Founding provisions and audit integrity correction
 
 - Added section 1's explicit typed constitutional identity model and proofs for its four ordered value groups, 3/2/2/7 group sizes and fourteen-value catalogue.
