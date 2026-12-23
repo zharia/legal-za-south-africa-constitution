@@ -4625,3 +4625,8 @@ The amendment-register guard had been enforcing judicial-history and Bill-memora
 - All 37 Lean build targets passed. The amendment guard verified all 18 Act PDF SHA-256 entries and all six commencement/erratum PDF SHA-256 entries.
 - The only warning remains the pre-existing unused-variable warning at `Rights/Detailed.lean:2535` (`hFirstTime`).
 - This CI result validates the 72-row reconciliation ledger and source-review metadata as well as the compiled Lean project; it does not turn source review or identifier presence into semantic proof.
+
+
+## 23 December 2026 — Section 18 source-level formalisation
+
+Section 18 now has a minimal Lean representation of its universal freedom-of-association entitlement, indexed by person and association, with a theorem projecting the universal guarantee. The Chapter 2 audit and remediation queue now include section 18. This is textual formalisation only: positive/negative dimensions, scope, permissible regulation, case-law interpretation, remedies, current-law concordance and fact-specific application remain open. The audit row remains PARTIAL/OPEN and HISTORICAL_SOURCE_ONLY. Exact-head Lean CI has not been verified; no compilation claim is made.
