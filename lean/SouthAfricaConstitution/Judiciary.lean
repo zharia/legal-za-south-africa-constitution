@@ -1175,8 +1175,17 @@ theorem section178_membership_numbers_and_thresholds
   rcases h with ⟨_, _, _, _, hAdv, hAtt, _, hNA, hOpp, hNCOP, hProv, hPres, _, _, _, _, _, _, _, _⟩
   exact ⟨hAdv, hAtt, hNA, hOpp, hNCOP, hProv, hPres⟩
 
-/-- Section 178(4): for non-appointment business, designated Assembly and
-NCOP members do not sit; the Commission retains its advisory competence. -/
+/-- Section 178(4): the Commission has the powers and functions
+assigned to it by the Constitution and national legislation. -/
+theorem section178_four_commission_powers_and_functions
+    (j : JudicialServiceCommissionComposition) (h : j.valid) :
+    j.commissionHasConstitutionalAndStatutoryPowers := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hPowers, _⟩
+  exact hPowers
+
+/-- Section 178(5): for non-appointment business, designated Assembly and
+NCOP members do not sit; the Commission may advise national government on
+judiciary and administration-of-justice matters. -/
 theorem section178_non_appointment_business_and_advisory_power
     (j : JudicialServiceCommissionComposition) (h : j.valid) :
     j.nonAppointmentBusinessExcludesAssemblyAndNCOPDesignees ∧
