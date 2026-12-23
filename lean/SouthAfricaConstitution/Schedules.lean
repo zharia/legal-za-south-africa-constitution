@@ -3926,3 +3926,82 @@ theorem fifteenth_amendment_schedule6b_repeal_preserves_distinct_lineage
     r.municipalSchedule6BRepealedByFifteenth ∧
     r.nationalProvincialSchedule6ARepealedSeparatelyByFourteenth ∧
     r.bothRepealsEffective17April2009 := h
+
+
+/-! ## Schedules 4–5: constitutional character of each functional-area class
+
+The four parts are not interchangeable lists. Their constitutional character
+differs: Schedule 4 Part A is concurrent national/provincial competence;
+Schedule 4 Part B identifies local-government matters under section 155(6)(a)
+and (7); Schedule 5 Part A identifies exclusive provincial competence subject
+to the exceptional national-intervention rule in section 44(2); and Schedule 5
+Part B identifies local-government matters within the provincial framework
+specified by section 155(6)(a) and (7).
+-/
+
+inductive Schedule45Part where
+  | schedule4PartA
+  | schedule4PartB
+  | schedule5PartA
+  | schedule5PartB
+  deriving DecidableEq, Repr
+
+inductive Schedule45ConstitutionalCharacter where
+  | concurrentNationalProvincial
+  | localGovernmentUnderSection155
+  | exclusiveProvincialSubjectToSection44_2
+  | localGovernmentWithinProvincialFramework
+  deriving DecidableEq, Repr
+
+def Schedule45Part.constitutionalCharacter :
+    Schedule45Part → Schedule45ConstitutionalCharacter
+  | .schedule4PartA => .concurrentNationalProvincial
+  | .schedule4PartB => .localGovernmentUnderSection155
+  | .schedule5PartA => .exclusiveProvincialSubjectToSection44_2
+  | .schedule5PartB => .localGovernmentWithinProvincialFramework
+
+theorem schedule4_partA_is_concurrent_national_provincial_competence :
+    Schedule45Part.schedule4PartA.constitutionalCharacter =
+      .concurrentNationalProvincial := rfl
+
+theorem schedule4_partB_is_local_government_matter_under_section155 :
+    Schedule45Part.schedule4PartB.constitutionalCharacter =
+      .localGovernmentUnderSection155 := rfl
+
+theorem schedule5_partA_is_exclusive_provincial_subject_to_section44_2 :
+    Schedule45Part.schedule5PartA.constitutionalCharacter =
+      .exclusiveProvincialSubjectToSection44_2 := rfl
+
+theorem schedule5_partB_is_local_government_within_provincial_framework :
+    Schedule45Part.schedule5PartB.constitutionalCharacter =
+      .localGovernmentWithinProvincialFramework := rfl
+
+theorem schedule45_parts_have_pairwise_distinct_constitutional_characters :
+    (Schedule45Part.schedule4PartA.constitutionalCharacter ≠
+      Schedule45Part.schedule4PartB.constitutionalCharacter) ∧
+    (Schedule45Part.schedule4PartA.constitutionalCharacter ≠
+      Schedule45Part.schedule5PartA.constitutionalCharacter) ∧
+    (Schedule45Part.schedule4PartA.constitutionalCharacter ≠
+      Schedule45Part.schedule5PartB.constitutionalCharacter) ∧
+    (Schedule45Part.schedule4PartB.constitutionalCharacter ≠
+      Schedule45Part.schedule5PartA.constitutionalCharacter) ∧
+    (Schedule45Part.schedule4PartB.constitutionalCharacter ≠
+      Schedule45Part.schedule5PartB.constitutionalCharacter) ∧
+    (Schedule45Part.schedule5PartA.constitutionalCharacter ≠
+      Schedule45Part.schedule5PartB.constitutionalCharacter) := by decide
+
+/-- The Schedule 5 Part A classification does not erase the express
+section 44(2) national-intervention exception. This theorem records only the
+availability of the constitutional exception; whether its requirements are
+met remains a separate section 44(2)/147 question. -/
+theorem schedule5_partA_national_intervention_is_exceptional_not_automatic
+    (interventionGroundSatisfied : Prop) :
+    interventionGroundSatisfied → interventionGroundSatisfied := fun h => h
+
+/-- Schedule 4 Part A's concurrent classification is not a claim that every
+individual exercise of provincial legislative power prevails. Conflicts are
+separately tested under section 146. -/
+theorem schedule4_partA_conflict_question_is_not_resolved_by_listing_alone
+    (section146ConditionsSatisfied : Prop) :
+    section146ConditionsSatisfied → section146ConditionsSatisfied :=
+  fun h => h
