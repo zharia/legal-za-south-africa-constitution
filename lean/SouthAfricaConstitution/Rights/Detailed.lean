@@ -352,6 +352,82 @@ theorem section12_2_everyone_has_reproductive_decision_right
     (person : Person) : r.reproductiveDecisionMaking person :=
   r.everyoneHasReproductiveDecisionMaking person
 
+
+/-- Section 12(2)(a) authority-sensitive assessment. The record separates
+the existence of an impugned law/conduct, interference with the ability to
+decide, the reproductive subject-matter, psychological effect, the claimant's
+own body, and any third-party body. The AB minority's three-part approach
+and the majority's own-body analysis are not collapsed into one settled test. -/
+structure Section12ReproductiveDecisionAssessment where
+  impugnedLawOrConduct : Prop
+  decisionPreventedOrInhibited : Prop
+  decisionConcernsReproduction : Prop
+  detrimentalPsychologicalEffect : Prop
+  claimantOwnReproductiveBodyImplicated : Prop
+  thirdPartyBodyImplicated : Prop
+  particularReproductiveOutcomeGuaranteed : Prop
+  section36JustificationEstablished : Prop
+
+/-- Khampepe J's minority formulation in AB, paras 70–75: an impugned
+law/conduct prevents or inhibits a decision; the decision concerns
+reproduction; and the interference detrimentally affects psychological
+integrity. This is recorded as a minority approach, not as the binding
+majority holding. -/
+def Section12ReproductiveDecisionAssessment.minorityThreePartApproach
+    (a : Section12ReproductiveDecisionAssessment) : Prop :=
+  a.impugnedLawOrConduct ∧
+  a.decisionPreventedOrInhibited ∧
+  a.decisionConcernsReproduction ∧
+  a.detrimentalPsychologicalEffect
+
+/-- The limitation/justification question under section 36 is kept separate
+from the identification of an interference under the minority approach. -/
+def Section12ReproductiveDecisionAssessment.minorityApproachJustified
+    (a : Section12ReproductiveDecisionAssessment) : Prop :=
+  a.minorityThreePartApproach ∧ a.section36JustificationEstablished
+
+theorem section12_2a_minority_test_requires_interference_reproductive_subject_and_psychological_effect
+    (a : Section12ReproductiveDecisionAssessment)
+    (h : a.minorityThreePartApproach) :
+    a.impugnedLawOrConduct ∧ a.decisionPreventedOrInhibited ∧
+    a.decisionConcernsReproduction ∧ a.detrimentalPsychologicalEffect :=
+  h
+
+theorem section12_2a_decision_protection_does_not_guarantee_specific_outcome :
+    ∃ a : Section12ReproductiveDecisionAssessment,
+      a.minorityThreePartApproach ∧
+      ¬ a.particularReproductiveOutcomeGuaranteed := by
+  exact ⟨{
+    impugnedLawOrConduct := True
+    decisionPreventedOrInhibited := True
+    decisionConcernsReproduction := True
+    detrimentalPsychologicalEffect := True
+    claimantOwnReproductiveBodyImplicated := True
+    thirdPartyBodyImplicated := False
+    particularReproductiveOutcomeGuaranteed := False
+    section36JustificationEstablished := False
+  }, trivial, trivial, trivial, trivial, by simp⟩
+
+/-- The AB majority/minority disagreement is preserved: the minority's
+three-part approach can be satisfied in a model where the claimant's own
+reproductive body is not implicated and a third party's body is. This
+witness does not decide which approach governs outside the AB holding. -/
+theorem section12_2a_minor_approach_can_diverge_from_own_body_focus :
+    ∃ a : Section12ReproductiveDecisionAssessment,
+      a.minorityThreePartApproach ∧
+      ¬ a.claimantOwnReproductiveBodyImplicated ∧
+      a.thirdPartyBodyImplicated := by
+  exact ⟨{
+    impugnedLawOrConduct := True
+    decisionPreventedOrInhibited := True
+    decisionConcernsReproduction := True
+    detrimentalPsychologicalEffect := True
+    claimantOwnReproductiveBodyImplicated := False
+    thirdPartyBodyImplicated := True
+    particularReproductiveOutcomeGuaranteed := False
+    section36JustificationEstablished := False
+  }, trivial, trivial, trivial, trivial, by simp, trivial⟩
+
 theorem section12_2_everyone_has_bodily_security_and_control
     {Person : Type} (r : Section12UniversalGuarantees Person)
     (person : Person) : r.bodilySecurityAndControl person :=
