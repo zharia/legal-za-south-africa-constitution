@@ -1929,7 +1929,7 @@ theorem section139_3_dissolution_effective_only_after_fourteen_days_and_no_set_a
     d.daysSinceCouncilReceivedNotice ≥ 14 ∧
     ¬ d.setAsideByCabinetMemberBeforeExpiry ∧
     ¬ d.setAsideByNationalCouncilBeforeExpiry :=
-  (h hDissolved).2.2.2.2.2.2.2.mp hEffective
+  (h hDissolved).2.2.2.2.2.2.mp hEffective
 
 theorem section139_3_set_aside_prevents_dissolution_taking_effect
     (d : Section139DissolutionNotice)
@@ -1938,7 +1938,7 @@ theorem section139_3_set_aside_prevents_dissolution_taking_effect
     (hCabinetSetAside : d.setAsideByCabinetMemberBeforeExpiry) :
     ¬ d.dissolutionHasTakenEffect := by
   intro hEffective
-  exact (h hDissolved).2.2.2.2.2.2.2.mp hEffective |>.2.1 hCabinetSetAside
+  exact ((h hDissolved).2.2.2.2.2.2.mp hEffective).2.1 hCabinetSetAside
 
 theorem section139_3_council_set_aside_prevents_dissolution_taking_effect
     (d : Section139DissolutionNotice)
@@ -1947,6 +1947,6 @@ theorem section139_3_council_set_aside_prevents_dissolution_taking_effect
     (hCouncilSetAside : d.setAsideByNationalCouncilBeforeExpiry) :
     ¬ d.dissolutionHasTakenEffect := by
   intro hEffective
-  exact (h hDissolved).2.2.2.2.2.2.2.mp hEffective |>.2.2 hCouncilSetAside
+  exact ((h hDissolved).2.2.2.2.2.2.mp hEffective).2.2 hCouncilSetAside
 
 end SouthAfricaConstitution.LocalGovernment
