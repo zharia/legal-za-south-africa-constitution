@@ -362,12 +362,12 @@ theorem section12_positive_state_duty_can_address_private_violence :
     specificPersonOrClassRiskAssessed := True
     natureSeverityAndLikelihoodOfRiskAssessed := True
     riskTimeframeAndImmediacyAssessed := True
-    stateKnowledgeOrReasonableForeseeability := True
+    stateKnowledgeOrReasonableForeseeability := False
     stateKnowledgeAssessmentCompleted := True
     constitutionalOrStatutoryMandateIdentified := True
     mandateAssessmentCompleted := True
     institutionalControlAndFunctionAssessed := True
-    reasonableProtectiveMeasuresAvailable := True
+    reasonableProtectiveMeasuresAvailable := False
     availableMeasuresAssessmentCompleted := True
     operationalResourcesAndPrioritiesAssessed := True
     protectiveMeasuresTaken := False
@@ -388,12 +388,12 @@ theorem section12_positive_state_duty_assessment_records_contextual_factors
     a.specificPersonOrClassRiskAssessed ∧
     a.natureSeverityAndLikelihoodOfRiskAssessed ∧
     a.riskTimeframeAndImmediacyAssessed ∧
-    a.stateKnowledgeOrReasonableForeseeability ∧
-    a.constitutionalOrStatutoryMandateIdentified ∧
+    a.stateKnowledgeAssessmentCompleted ∧
+    a.mandateAssessmentCompleted ∧
     a.institutionalControlAndFunctionAssessed ∧
-    a.reasonableProtectiveMeasuresAvailable ∧
+    a.availableMeasuresAssessmentCompleted ∧
     a.operationalResourcesAndPrioritiesAssessed ∧
-    a.protectiveMeasuresTaken ∧
+    a.protectiveMeasuresTakenAssessed ∧
     a.reasonablenessOfMeasuresAssessed ∧
     a.alternativeAccountabilityOrRemedyAssessed :=
   h
