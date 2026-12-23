@@ -1118,6 +1118,78 @@ theorem section71_guideline_independent_choice_does_not_itself_establish_statuto
   }, ?_⟩
   exact ⟨⟨trivial, trivial, trivial⟩, id, trivial⟩
 
+-- Withdrawal from participation and withdrawal of permission to retain
+-- stored human biological material/data are distinct consent decisions.
+structure Section71GuidelineParticipationWithdrawal where
+  participantWithdrawalRequested : Prop
+  futureParticipationCeased : Prop
+  withdrawalWithoutExplanation : Prop
+  noPenaltyOrPrejudice : Prop
+
+def Section71GuidelineParticipationWithdrawal.withdrawalRespectSatisfied
+    (a : Section71GuidelineParticipationWithdrawal) : Prop :=
+  a.participantWithdrawalRequested →
+    a.futureParticipationCeased ∧
+      a.withdrawalWithoutExplanation ∧ a.noPenaltyOrPrejudice
+
+theorem section71_guideline_participation_withdrawal_requires_cessation_without_prejudice
+    (a : Section71GuidelineParticipationWithdrawal)
+    (h : a.withdrawalRespectSatisfied)
+    (hRequested : a.participantWithdrawalRequested) :
+    a.futureParticipationCeased ∧
+      a.withdrawalWithoutExplanation ∧ a.noPenaltyOrPrejudice :=
+  h hRequested
+
+structure Section71GuidelineStorageWithdrawal where
+  storageWithdrawalRequested : Prop
+  withdrawalEffectFeasible : Prop
+  samplesReturnedOrDestroyed : Prop
+  dataReturnedOrDestroyed : Prop
+  furtherUseCeased : Prop
+  remainingHumanBiologicalMaterialReturnedOrDestroyed : Prop
+  withdrawalLimitationsExplainedDuringConsent : Prop
+  continuedDataRetentionHasIndependentLawfulBasis : Prop
+
+def Section71GuidelineStorageWithdrawal.storageWithdrawalRespectSatisfied
+    (a : Section71GuidelineStorageWithdrawal) : Prop :=
+  a.storageWithdrawalRequested →
+    a.furtherUseCeased ∧
+      a.remainingHumanBiologicalMaterialReturnedOrDestroyed ∧
+      (if a.withdrawalEffectFeasible then
+        a.samplesReturnedOrDestroyed ∧ a.dataReturnedOrDestroyed
+      else
+        a.withdrawalLimitationsExplainedDuringConsent ∧
+          a.continuedDataRetentionHasIndependentLawfulBasis)
+
+theorem section71_guideline_storage_withdrawal_always_stops_further_use_and_returns_remaining_material
+    (a : Section71GuidelineStorageWithdrawal)
+    (h : a.storageWithdrawalRespectSatisfied)
+    (hRequested : a.storageWithdrawalRequested) :
+    a.furtherUseCeased ∧ a.remainingHumanBiologicalMaterialReturnedOrDestroyed := by
+  have hResult := h hRequested
+  exact ⟨hResult.1, hResult.2.1⟩
+
+theorem section71_guideline_feasible_storage_withdrawal_returns_or_destroys_samples_and_data
+    (a : Section71GuidelineStorageWithdrawal)
+    (h : a.storageWithdrawalRespectSatisfied)
+    (hRequested : a.storageWithdrawalRequested)
+    (hFeasible : a.withdrawalEffectFeasible) :
+    a.samplesReturnedOrDestroyed ∧ a.dataReturnedOrDestroyed := by
+  have hResult := h hRequested
+  simp [hFeasible] at hResult
+  exact hResult.2.2
+
+theorem section71_guideline_infeasible_data_withdrawal_requires_disclosed_limits_and_lawful_retention
+    (a : Section71GuidelineStorageWithdrawal)
+    (h : a.storageWithdrawalRespectSatisfied)
+    (hRequested : a.storageWithdrawalRequested)
+    (hInfeasible : ¬ a.withdrawalEffectFeasible) :
+    a.withdrawalLimitationsExplainedDuringConsent ∧
+      a.continuedDataRetentionHasIndependentLawfulBasis := by
+  have hResult := h hRequested
+  simp [hInfeasible] at hResult
+  exact hResult.2.2
+
 /-- POPIA s 35(1)(d) provides a conditional legal basis for processing
 children's personal information for historical, statistical or research
 purposes. It is a data-processing authorisation, not permission for the
