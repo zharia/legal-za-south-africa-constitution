@@ -193,3 +193,38 @@ Added `DentalTechniciansActSection27RegistrationGate`, `DentalTechniciansActSect
 
 
 **Integrated verification:** Lean workflow [51340299195](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51340299195) passed on code commit `7155c851f246b5b10c546243aac3606afebd861a`. All 37 Lean jobs completed; 33 Constitutional Court authority records, all 239 Chapter 2 records, 243 section records, 1,700 clause/text records, exact 1,555-item remediation parity and the 101-effect amendment replay validated. Six source-heading defects remain explicit. The dental technician registration and independent-practice gates compile within the full repository gate.
+
+
+## 8. Gazette-level update — 23 December 2026
+
+This update advances the HPA and Pharmacy Act work from discovery lists to a bounded review of selected 2026 instruments. It does not close either statute's full current-law ledger.
+
+### Health Professions Act — 2026 instruments
+
+**Notice 8101, Government Gazette 55638 (30 October 2026): biokinetics scope.** The Minister made the regulations under HPA section 33(1), on the recommendation of the HPCSA and the relevant Professional Board. The schedule identifies acts specially pertaining to biokinetics, including assessment, clinical reasoning, collaborative care planning, therapeutic and conditioning exercise, rehabilitation, counselling, assistive-device recommendations, monitoring, consultancy and medico-legal assessment. Clause 3 expressly repeals the 1994 biokinetics scope regulations (GN R1746, GG 16021, 14 October 1994). This is an operative scope instrument, not merely a proposal. The precise effect on adjacent professions, overlap disputes, individual registration categories and the instrument's application in practice remain unassessed.
+
+**Notice 8166, Government Gazette 55718 (13 November 2026): proposed medical-laboratory-scientist qualifications.** This notice is expressly an invitation for comments on regulations the Minister *intends* to make under section 24. It is not a final regulation and must not be loaded into the operative qualification rules. The notice invited representations within three months. The proposal is therefore tracked as a pending lawmaking process; a later final notice, response record and any supersession of existing qualification instruments must be located before modelling a new registration gate.
+
+The May 2026 notices 7429, 7442 and 7447, and September 2026 notice 7950, remain in the discovery ledger. Their full texts, enabling provisions, commencement/effective wording, supersession chains and legal effects have not all been individually reconciled. The instrument inventory must not be described as complete.
+
+### Pharmacy Act — current-law and subordinate-instrument update
+
+The SAFLII consolidation now identifies its text as updated to **22 August 2025**, not 1 July 2005. This corrects the earlier audit's stale description of that source. It remains a consolidation with a finite cut-off, not proof of the law as at December 2026. The official government principal-Act page still supplies the original commencement and historical amendment list; the 2025 consolidation and post-cut-off Gazette instruments must be read together.
+
+The following 2026 instruments have now been located in official Gazette copies:
+
+- **Notice 7842, GG 55226 (21 August 2026): Practice of Pharmacy Regulations amendment.** Made under sections 49(1)(a) and (3), read with section 5. It substitutes regulation 14 of GN R1158 of 2000. The replacement sets supervision ceilings and differentiated ratios for pharmacy support personnel and pharmacist interns in community/institutional, wholesale/manufacturing and approved primary-health-care settings; it also authorises Council to determine ratios for work-based learning. This is a practice/workforce-supervision instrument, not a new general registration category.
+- **Board Notice 976, GG 55252 (26 August 2026): Good Pharmacy Practice Annexure A amendment.** Located in the official notices index. The exact amended text and its relationship to the later December correction notice remain to be reconciled clause by clause.
+- **Board Notice 1026, GG 55920 (14 December 2026): Good Pharmacy Practice corrections.** The notice corrects the 2004 Good Pharmacy Practice rules, updates references to SAHPRA and other legislation, adds specified responsible-pharmacist and licensing-support requirements, and deletes Annexure A. The deletion is recorded as a material source/version event; no assumption is made that the deleted annexure's personnel-scope content was thereby transferred to another instrument. The interaction with BN 976 and the current scope rules for pharmacy personnel remains open.
+- **Board Notice 1027, GG 55920 (14 December 2026): pharmacist-fee rules.** The notice expressly replaces BN 868 of 17 December 2025. It is made under sections 35A(b)(iii) and 49(4). It governs the services for which fees may be levied and requires competence/training or prior Council authorisation where applicable, patient fee disclosure before service, visible display of service fees and itemised receipts. It also preserves the ability to provide listed services without charging. The rule is relevant to practice conditions and service delivery, but does not itself create a universal occupational-entry qualification.
+- **Board Notice 1028, GG 55920 (14 December 2026): continuing professional development.** Made under CPD regulation 2(1)(a) and Pharmacy Act section 33(1)(o). It brings registered basic and post-basic pharmacist assistants and pharmacy technicians into the specified CPD recording requirements from **1 July 2027**, with at least four CPD activities to be submitted by 30 June annually. The delayed effective date is preserved; it is not treated as an already-operative 2026 obligation for those categories.
+
+These instruments materially improve the currency of the pharmacy source map but do not complete it. The full post-2005 amending-Act chain, all operative regulations and rules, amendments/repeals, ownership/licensing requirements, registration and removal criteria, appeals, and the interaction of the GPP instruments still require a consolidated section-by-section ledger.
+
+### Section 22 implications and modelling boundary
+
+The new source work identifies potential occupational effects at different levels: professional scope boundaries (HPA biokinetics); qualification pathways (the HPA proposal, not yet law); staffing/supervision capacity (Pharmacy regulation 14); ongoing competence/CPD (Pharmacy BN 1028, prospectively); and conditions on charging for professional services (Pharmacy BN 1027). These are not interchangeable with an entry prohibition. For each, a later section 22 assessment must identify the person, intended occupation/activity, actual legal condition, exceptions, commencement date, decision-maker and evidence of effect on occupational choice.
+
+No new Lean declaration is added in this documentation increment. The existing formal models remain bounded transcriptions of selected statutory gates. A scope notice, proposed regulation or professional compliance rule must not be represented as a constitutional limitation without the separate objective-impact analysis already required by the section 22 evidence bridge.
+
+**Updated classification:** HPA and Pharmacy Act remain SOURCE-MAPPED / PARTIAL. The HPA 8166 proposal is PENDING / NOT OPERATIVE. Pharmacy BN 1028 is PROSPECTIVE for the named categories from 1 July 2027. The complete statutory and subordinate-instrument audit remains open.
