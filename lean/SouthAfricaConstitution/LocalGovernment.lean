@@ -752,15 +752,6 @@ theorem section159_dissolution_or_expiry_requires_election_within_90_days
     e.electionWithinDays ≤ 90 :=
   h.2.1 hEnd
 
-/-- Ordinary caretaker continuation is conditional: it does not apply
-to a Council dissolved following a section 139 intervention. -/
-theorem section159_ordinary_caretaker_rule_excludes_section139_dissolution
-    (e : MunicipalCouncilElectionCycle)
-    (h : e.valid)
-    (hSection139 : e.dissolvedFollowingSection139Intervention) :
-    True := by
-  trivial
-
 /-- Countermodel: a Council dissolved following a section 139 intervention
 is not required by the ordinary continuation clause to remain in office
 until the new Council is declared. -/
