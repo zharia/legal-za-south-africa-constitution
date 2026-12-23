@@ -2307,10 +2307,10 @@ def section95_minister_oath_taken_before_functions : ExecutiveMemberOath where
 
 theorem section95_minister_oath_taken_before_functions_is_valid :
     section95_minister_oath_taken_before_functions.valid := by
-  simp [ExecutiveMemberOath.valid,
-    section95_minister_oath_taken_before_functions,
-    section95_valid_minister_schedule2_oath_event,
-    section95_valid_minister_schedule2_oath_event_is_valid]
+  refine ⟨Or.inr rfl, rfl,
+    section95_valid_minister_schedule2_oath_event_is_valid, ?_⟩
+  intro _
+  exact True.intro
 
 /-- Beginning ministerial functions without first taking the oath is
 invalid even when the prescribed Schedule 2 event form is otherwise valid. -/
@@ -2322,9 +2322,10 @@ def section95_minister_begins_without_prior_oath : ExecutiveMemberOath where
 
 theorem section95_minister_begins_without_prior_oath_is_invalid :
     ¬ section95_minister_begins_without_prior_oath.valid := by
-  simp [ExecutiveMemberOath.valid,
-    section95_minister_begins_without_prior_oath,
-    section95_valid_minister_schedule2_oath_event_is_valid]
+  intro h
+  have hOathTaken :=
+    h.2.2.2 section95_minister_begins_without_prior_oath.beginsFunctions
+  exact hOathTaken
 
 
 /-! ## Direct proof anchors: executive ethics, transfers and national intervention (Sections 96–100) -/
