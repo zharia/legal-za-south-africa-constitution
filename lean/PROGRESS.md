@@ -1,3 +1,12 @@
+## 23 December 2026 — A01–A12 amendment-to-declaration lineage pass
+
+- Reconciled the 72 non-empty replay effects across A01–A12 against their named Lean modules. The review covers Executive, Schedules, LocalGovernment, Judiciary, Parliament, Provinces, Finance, PublicAdministration and Chapter9.
+- Checked 74 identifier/field-leaf references. Corrected the stale A06-08 type anchor from `Section110FirstSitting` to `ProvincialLegislatureSittings`; the 14-day/designated-judge theorem is present. Dotted field references in A02-05, A02-06 and A12-05 resolve to their leaf identifiers.
+- Confirmed that A03-01 and A03-03 intentionally have no current operative declaration because A12 superseded those former provisions.
+- Flagged A08-06 for scope reconciliation: its replay anchor names a court-order-dependent model, while this audit's declared scope excludes judicial decisions. No judicial proposition is accepted as amendment-text evidence.
+- Added `AMENDMENT_A01_A12_LINEAGE_RECONCILIATION.md` and `AMENDMENT_A01_A12_LINEAGE_RECONCILIATION.tsv`; corrected the A06-08 replay anchor.
+- This is reference-integrity work, not semantic completion. Exact historical wording, dated state transitions, savings clauses and independent Gazette extraction comparisons remain open. The 24 registered PDF SHA-256 checks remain complete.
+
 ## 23 December 2026 — Legal Practice Act initial occupational source map
 
 - Extended the Section 22 occupational-regime audit beyond health to the Legal Practice Act 28 of 2014. The official Act preamble expressly refers to section 22 and recognises historic entry barriers as a concern; this is contextual legislative purpose, not a finding that the current admission scheme is valid or invalid.
