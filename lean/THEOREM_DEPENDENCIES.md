@@ -2992,3 +2992,10 @@ exercise the shared section 36 model only; they are not findings about any
 real law or interference. The section 36 factors remain case-sensitive and
 only factors relevant to the particular limitation must be taken into
 account.
+
+The `Section12PositiveProtectionRemedyAssessment` links the Section 12(1)(c)
+public-law breach route to the section 38 `Section38RemedyAssessment`.
+Public-law relief requires the section 38 necessity-and-tailoring assessment.
+The separate delictual damages route continues to require wrongfulness,
+negligence/fault, damage and causation; a theorem witness shows that
+appropriate public-law relief does not itself establish damages liability.
