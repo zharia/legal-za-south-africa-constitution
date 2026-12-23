@@ -451,8 +451,8 @@ def main() -> None:
     amendment_by_id = {row["instrument_id"]: row for row in amendment_rows}
     for number in (1, 2):
         row = amendment_by_id[f"A18-{number:02d}"]
-        if row["gazette_date"] != "2023-07-27" or row["effective_date"] != "2026-06-26":
-            raise SystemExit(f"{row['instrument_id']} must record Act Gazette date and conservative Gazette-publication commencement date")
+        if row["gazette_date"] != "2023-07-27" or row["effective_date"] != "UNRESOLVED: signature 2026-03-26 / Gazette publication 2026-06-26":
+            raise SystemExit(f"{row['instrument_id']} must preserve the unresolved signature/publication date facts")
         for source_name in (
             "2023-003-Constitution18thAmendment-gg49041-GoN3730-27Jul2023.pdf",
             "54901gon321.pdf",
@@ -460,8 +460,12 @@ def main() -> None:
         ):
             if source_name not in row["primary_source"]:
                 raise SystemExit(f"{row['instrument_id']} must cite {source_name}")
-        if "26 March 2026" not in row["subsequent_history"] or "commencement" not in row["remaining_work"].lower():
-            raise SystemExit(f"{row['instrument_id']} must preserve the commencement-date qualification")
+        if "26 March 2026" not in row["subsequent_history"] or "26 June 2026" not in row["subsequent_history"] or "immediate effect" not in row["subsequent_history"]:
+            raise SystemExit(f"{row['instrument_id']} must preserve both dated source facts and the proclamation's operative words")
+        if "commencement" not in row["remaining_work"].lower() or "judicial" not in row["remaining_work"].lower():
+            raise SystemExit(f"{row['instrument_id']} must keep commencement unresolved without external interpretation")
+        if "Block v" in row["remaining_work"] or "Interpretation Act" in row["remaining_work"]:
+            raise SystemExit(f"{row['instrument_id']} must not rely on judicial or external interpretive material")
     require("SouthAfricaConstitution/GeneralProvisions.lean", [
         "B37-2026",
         "not as an enacted amendment",
