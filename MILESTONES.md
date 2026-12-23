@@ -4305,3 +4305,11 @@ The final documentation corrections were also verified by [CI 51340942794](https
 - Updated the commencement audit, source-baseline note, README, progress log and active audit scope.
 - The 101-effect chronological amendment ledger remains intact. No constitutional transcription or Lean declaration changed.
 - Integrated CI is required before this increment can be marked verified.
+
+
+## 23 December 2026 — 2026 consolidated Constitution PDF discrepancy
+
+- Inspected the Department of Justice's 2026 anniversary Constitution PDF.
+- Confirmed its amendment list stops at the Seventeenth Amendment and section 6 retains the pre-Eighteenth-Amendment language.
+- Recorded that it is a 2026 publication but not a consolidated text incorporating the Eighteenth Amendment.
+- Preserved the pinned historical source corpus and the separate amendment replay; no transcription was overwritten.
