@@ -1073,19 +1073,73 @@ definition alone, discharge the express parent/guardian and, where capable,
 minor-consent requirements in s 71(2) or (3). Whether a particular guideline
 route is legally available under another statutory power remains a separate
 question. -/
+/-- The 2024 Guidelines' waiver concerns written parental permission.
+It is kept distinct from the substantive parent/guardian-consent requirement
+recorded under NHA s 71. A waiver of a written formality does not, by itself,
+prove either the presence or absence of substantive consent. -/
 structure Section71MinorGuidelineDeparture where
   RECApprovalRecorded : Prop
-  parentalPermissionWaiverRecommendedOrApproved : Prop
+  writtenParentalPermissionWaiverRecommendedOrApproved : Prop
   independentMinorChoiceRecorded : Prop
   statutoryParentOrGuardianConsentSatisfied : Prop
   statutoryMinorConsentIfCapableSatisfied : Prop
 
-def Section71MinorGuidelineDeparture.statutoryConsentGapsRecorded
+def Section71MinorGuidelineDeparture.independentChoiceWithoutRecordedParentConsent
     (a : Section71MinorGuidelineDeparture) : Prop :=
-  (a.parentalPermissionWaiverRecommendedOrApproved →
-    ¬ a.statutoryParentOrGuardianConsentSatisfied) ∨
-  (a.independentMinorChoiceRecorded →
-    ¬ a.statutoryParentOrGuardianConsentSatisfied)
+  a.independentMinorChoiceRecorded ∧
+    ¬ a.statutoryParentOrGuardianConsentSatisfied
+
+theorem section71_written_permission_waiver_does_not_entail_absence_of_parental_consent :
+    ∃ a : Section71MinorGuidelineDeparture,
+      a.writtenParentalPermissionWaiverRecommendedOrApproved ∧
+      a.statutoryParentOrGuardianConsentSatisfied := by
+  exact ⟨{
+    RECApprovalRecorded := True
+    writtenParentalPermissionWaiverRecommendedOrApproved := True
+    independentMinorChoiceRecorded := False
+    statutoryParentOrGuardianConsentSatisfied := True
+    statutoryMinorConsentIfCapableSatisfied := True
+  }, trivial, trivial⟩
+
+/-- POPIA s 35(1)(d) provides a conditional legal basis for processing
+children's personal information for historical, statistical or research
+purposes. It is a data-processing authorisation, not permission for the
+child to participate in research under NHA s 71. -/
+structure Section35ChildResearchDataProcessing where
+  researchPurpose : Prop
+  purposeServesPublicInterest : Prop
+  processingNecessaryForPurpose : Prop
+  obtainingConsentImpossibleOrDisproportionate : Prop
+  sufficientGuaranteesAgainstDisproportionatePrivacyImpact : Prop
+
+def Section35ChildResearchDataProcessing.authorisedBySection35_1_d
+    (a : Section35ChildResearchDataProcessing) : Prop :=
+  a.researchPurpose ∧
+    ((a.purposeServesPublicInterest ∧ a.processingNecessaryForPurpose) ∨
+      (a.obtainingConsentImpossibleOrDisproportionate ∧
+        a.sufficientGuaranteesAgainstDisproportionatePrivacyImpact))
+
+/-- A POPIA s 35(1)(d) data-processing basis can be satisfied while the
+separate NHA s 71 parent/guardian-consent requirement remains unsatisfied.
+The model deliberately does not infer participation consent from data
+processing authority. -/
+theorem section35_child_research_data_processing_basis_does_not_supply_nha_parental_consent :
+    ∃ a : Section35ChildResearchDataProcessing,
+      a.authorisedBySection35_1_d ∧
+      ¬ (∃ p : Section71MinorGuidelineDeparture,
+        p.statutoryParentOrGuardianConsentSatisfied) := by
+  refine ⟨{
+    researchPurpose := True
+    purposeServesPublicInterest := True
+    processingNecessaryForPurpose := True
+    obtainingConsentImpossibleOrDisproportionate := False
+    sufficientGuaranteesAgainstDisproportionatePrivacyImpact := False
+  }, ?_, ?_⟩
+  · exact ⟨trivial, Or.inl ⟨trivial, trivial⟩⟩
+  · intro h
+    rcases h with ⟨p, hp⟩
+    exact False.elim (by trivial)
+
 
 theorem section12_2c_prohibition_requires_experiment_and_absence_of_informed_consent
     (a : Section12ExperimentConsentAssessment)
