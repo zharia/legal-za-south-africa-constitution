@@ -886,7 +886,7 @@ structure Section71MinorResearchSafeguards where
   minorConsentIfCapable : Prop
   ministerialConsentGranted : Prop
   researchObjectivesCannotBeAchievedWithAdults : Prop
-  likelySignificantImprovementInScientificUnderstanding : Prop
+  likelySignificantImprovementAndSignificantBenefitForMinorOrOtherMinors : Prop
   consentReasonsConsistentWithPublicPolicy : Prop
   significantRiskToMinor : Prop
   someRiskToHealthOrWellbeing : Prop
@@ -899,7 +899,7 @@ outweighed risk each bars ministerial consent on the statutory wording. -/
 def Section71MinorResearchSafeguards.ministerialConsentConditionsSatisfied
     (a : Section71MinorResearchSafeguards) : Prop :=
   a.researchObjectivesCannotBeAchievedWithAdults ∧
-    a.likelySignificantImprovementInScientificUnderstanding ∧
+    a.likelySignificantImprovementAndSignificantBenefitForMinorOrOtherMinors ∧
     a.consentReasonsConsistentWithPublicPolicy ∧
     ¬ a.significantRiskToMinor ∧
     (¬ a.someRiskToHealthOrWellbeing ∨
@@ -996,6 +996,69 @@ theorem section71_therapeutic_and_nontherapeutic_pathways_are_distinct
     (a.minorCapableOfUnderstanding → a.minorConsentIfCapable) ∧
     a.ministerialConsentConditionsSatisfied) at h
   exact Section71MinorResearchPurpose.noConfusion (h.1.1.symm.trans h.2.1)
+
+
+/-- GN R.719 regulation 4.1's additional minor-research risk routes. This
+regulatory eligibility test is kept separate from the NHA s 71(2)/(3)
+consent pathways and from ministerial permission. -/
+inductive Section71RegulationMinorRiskRoute where
+  | noMoreThanMinimalRisk
+  | greaterThanMinimalWithProspectOfDirectBenefit
+  | minorIncreaseOverMinimalWithoutDirectBenefit
+  deriving DecidableEq, Repr
+
+structure Section71RegulationMinorResearchEligibility where
+  adultsNotAppropriateParticipants : Prop
+  riskRoute : Section71RegulationMinorRiskRoute
+  generalizableKnowledgeAboutConditionUnderStudy : Prop
+
+def Section71RegulationMinorResearchEligibility.satisfiesRegulation4_1
+    (a : Section71RegulationMinorResearchEligibility) : Prop :=
+  a.adultsNotAppropriateParticipants ∧
+    match a.riskRoute with
+    | .noMoreThanMinimalRisk => True
+    | .greaterThanMinimalWithProspectOfDirectBenefit => True
+    | .minorIncreaseOverMinimalWithoutDirectBenefit =>
+        a.generalizableKnowledgeAboutConditionUnderStudy
+
+theorem section71_regulation4_1_requires_adults_not_appropriate
+    (a : Section71RegulationMinorResearchEligibility)
+    (h : a.satisfiesRegulation4_1) :
+    a.adultsNotAppropriateParticipants :=
+  h.1
+
+theorem section71_regulation4_1_minor_increase_route_requires_condition_knowledge
+    (a : Section71RegulationMinorResearchEligibility)
+    (hRoute : a.riskRoute =
+      .minorIncreaseOverMinimalWithoutDirectBenefit)
+    (h : a.satisfiesRegulation4_1) :
+    a.generalizableKnowledgeAboutConditionUnderStudy := by
+  rcases h with ⟨_, hRisk⟩
+  rw [hRoute] at hRisk
+  exact hRisk
+
+/-- Regulatory eligibility under R.719 reg 4.1 does not itself grant the
+separate ministerial consent required by NHA s 71(3)(a)(ii) for
+non-therapeutic minor research. -/
+structure Section71MinorResearchRegulatoryAssessment where
+  eligibility : Section71RegulationMinorResearchEligibility
+  researchIsNonTherapeutic : Prop
+  ministerialConsentGranted : Prop
+
+theorem section71_regulation_eligibility_does_not_itself_grant_ministerial_consent :
+    ∃ a : Section71MinorResearchRegulatoryAssessment,
+      a.eligibility.satisfiesRegulation4_1 ∧
+      a.researchIsNonTherapeutic ∧ ¬ a.ministerialConsentGranted := by
+  refine ⟨{
+    eligibility := {
+      adultsNotAppropriateParticipants := True
+      riskRoute := .minorIncreaseOverMinimalWithoutDirectBenefit
+      generalizableKnowledgeAboutConditionUnderStudy := True
+    }
+    researchIsNonTherapeutic := True
+    ministerialConsentGranted := False
+  }, ?_⟩
+  simp [Section71RegulationMinorResearchEligibility.satisfiesRegulation4_1]
 
 /-- A Guidelines-based waiver or independent-consent recommendation is
 recorded separately from the statutory s 71 minor pathway. It cannot, by
