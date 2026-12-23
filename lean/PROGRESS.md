@@ -4336,3 +4336,12 @@ Created `lean/SECTION6_EIGHTEENTH_AMENDMENT_CONCORDANCE.md`. It records the pinn
 Updated `check-amendment-register.py` to validate the 18-row source manifest, ordered unique IDs, HTTPS source URLs, honest hash status, and the distinct Eighteenth Amendment date facts. README now links to the manifest and concordances.
 
 No Lean declaration or constitutional source transcription changed. The next audit tranche is exact binary source acquisition/hash recording, completion of commencement-instrument references, and provision-level concordance for the remaining 99 replay effects.
+
+
+## 23 December 2026 — commencement scope cleanup and sections 155/157 lineage
+
+Removed the remaining external commencement inference from the active amendment commencement audit: the Ninth Amendment Act has no express commencement clause, and its Gazette publication date is recorded without deriving an effective date from the Interpretation Act. Replaced the earlier Eighteenth Amendment legal-construction narrative with the distinct source facts only. Updated `SOURCE_BASELINE.md` so the post-Eighteenth-Amendment section 6 wording is treated as a textual state, not an independently reasoned current-law conclusion. The amendment register's Eighteenth Amendment entry now follows the same source-only method.
+
+Added `lean/SECTION155_157_THIRD_TO_TWELFTH_CONCORDANCE.md`. It traces the Third Amendment's insertion of section 155(6A) and substitution of section 157(4), then the Twelfth Amendment's express deletion of section 155(6A) and section 157(4)(b), while keeping section 157(4)(a) distinct. This is a provision-level historical text chain, not an interpretive analysis.
+
+README now links all three concordance/source-reconciliation documents. No source transcription or Lean declaration changed. Integrated CI remains pending.
