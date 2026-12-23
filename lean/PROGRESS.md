@@ -5672,3 +5672,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Exact-head Lean formalisation workflow passed on commit `524ea536c0b2f57f3f1a7c066dfb6393819717ee` (run 51451059507). This includes the section 146/148 corrections, section 157 alternative composition and appointing-council conditions, section 162 necessary-publication model, and corrected section 157/159/162 proof obligations.
 - The earlier Chapter 7 audit-count failure was resolved by restoring the proper division: the 103 numbered clauses belong in `CHAPTER7_CLAUSE_AUDIT.tsv` and the numbered remediation queue; sections 161 and 164 are unnumbered operative text, already reconciled in `UNNUMBERED_TEXT_REGISTER.tsv` and generated `CLAUSE_COVERAGE.tsv`. They are not extra numbered audit rows.
 - Chapter 7 numbered audit and queue are again aligned at 103 records. The source register retains the separate unnumbered records for sections 161 and 164. The current Chapter 7 models remain partial pending full doctrinal, current-law and case-law review; a passing Lean build verifies proofs, not exhaustive legal correctness.
+
+
+## 23 December 2026 — Section 173: distinguish vested inherent power from its exercise
+
+- Review of the Judiciary model found that `InherentJudicialPower.valid` required a listed court to be actively protecting/regulating its process and developing common law in every represented case. Section 173 vests those inherent powers; it does not command both powers to be exercised continuously or in every matter.
+- Changed the validity predicate to identify the three constitutional holders (Constitutional Court, Supreme Court of Appeal and High Court of South Africa). Added a separate exercise-compliance predicate: when either aspect is exercised, the interests of justice must be taken into account. Added a countermodel showing that a listed court retains the inherent power even when neither aspect is currently exercised.
+- Updated unnumbered-text record U077 with the corrected semantics and new proof anchors. Section 173 remains partial pending deeper case-law analysis of the scope and limits of inherent jurisdiction.
+- Code commit: `5c723515c57089cd399b38ed9f366c47c94b2a4c`. Unnumbered-text register commit: `991bb8d2bc5f976eca775c00ae3bd88e644ee24b`. Exact-head CI pending.
