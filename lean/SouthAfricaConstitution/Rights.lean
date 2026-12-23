@@ -4116,10 +4116,17 @@ theorem section17_unarmed_condition_is_not_redundant :
     entitlement := fun _ _ => False
     peaceful := fun _ _ => True
     unarmed := fun _ _ => False
-    everyoneHasConditionalEntitlement := ?_
-  }, trivial, (by intro h; exact h), (by intro h; exact h), ?_⟩
-  · intro person activity hPeaceful hUnarmed
-    exact False.elim (hUnarmed)
+    everyoneHasConditionalEntitlement := by
+      intro person activity hPeaceful hUnarmed
+      exact False.elim hUnarmed
+  }, ?_⟩
+  constructor
+  · trivial
+  constructor
+  · intro h
+    exact h
+  · intro h
+    exact h
 
 
 /-- The peaceful condition is independently operative; the right is not
@@ -4134,10 +4141,16 @@ theorem section17_peaceful_condition_is_not_redundant :
     entitlement := fun _ _ => False
     peaceful := fun _ _ => False
     unarmed := fun _ _ => True
-    everyoneHasConditionalEntitlement := ?_
-  }, trivial, trivial, ?_⟩
-  · intro person activity hPeaceful hUnarmed
-    exact False.elim hPeaceful
+    everyoneHasConditionalEntitlement := by
+      intro person activity hPeaceful hUnarmed
+      exact False.elim hPeaceful
+  }, ?_⟩
+  constructor
+  · trivial
+  constructor
+  · trivial
+  · intro h
+    exact h
 
 
 end SouthAfricaConstitution.Rights
