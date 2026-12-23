@@ -3406,17 +3406,6 @@ def LegislativeConflict.nationalLawPrevails
   (¬ c.lawMadeUnderActOfParliamentOrProvincialAct ∨
     c.ncopApprovalCondition)
 
-theorem section146_legislative_conflict_requires_schedule4_scope
-    (c : LegislativeConflict)
-    (h : c.nationalLawPrevails ∨ c.provincialLawPrevails) :
-    c.schedule4FunctionalArea := by
-  rcases h with hNational | hProvincial
-  · rcases hNational with ⟨hGround, _⟩
-    rcases hGround with hSubsection2 | hSubsection3
-    · exact hSubsection2.1
-    · exact hSubsection3.1
-  · exact hProvincial.1
-
 def LegislativeConflict.rejectionReasonsTimely
     (c : LegislativeConflict) : Prop :=
   (c.lawReferredToNCOP ∧ c.ncopDecisionRejected) →
@@ -3448,6 +3437,17 @@ theorem section146_6_act_based_law_precedence_requires_ncop_approval
   rcases h.2.2.2.2 with hNotActBased | hApproved
   · exact False.elim (hNotActBased hActBased)
   · exact hApproved
+
+theorem section146_legislative_conflict_requires_schedule4_scope
+    (c : LegislativeConflict)
+    (h : c.nationalLawPrevails ∨ c.provincialLawPrevails) :
+    c.schedule4FunctionalArea := by
+  rcases h with hNational | hProvincial
+  · rcases hNational with ⟨hGround, _⟩
+    rcases hGround with hSubsection2 | hSubsection3
+    · exact hSubsection2.1
+    · exact hSubsection3.1
+  · exact hProvincial.1
 
 /-- Sections 148–150: unresolved conflict, temporary inoperability and
 conflict-avoiding interpretation are conditional judicial rules. Section 149
