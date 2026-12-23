@@ -5510,3 +5510,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The first build after adding the forwarding-event requirement failed because two new proof blocks were placed before the later declaration of the rejected-law countermodel and before the `LegislativeConflict` structure. The failure was a declaration-order error, not a defect in the revised 30-day predicate.
 - Moved those proofs to follow the relevant model and countermodel declarations. The corrected exact-head commit `9748dc4f9885215b893e8d0fde7f45bebe29f418` passed the Lean formalisation workflow 51441947044 and deployment workflow 51441948492. The immediately preceding failed build is retained in the history; it is not represented as a successful run.
+
+
+## 23 December 2026 — Section 146(3): unreasonable-action purpose is an independent condition
+
+- Reviewed the parallel enumerated-ground `LegislativeConflict` model against section 146(3). Unlike the earlier `NationalProvincialConflictTest`, it encoded the two listed forms of harm but omitted the separate statutory requirement that the national legislation be aimed at preventing unreasonable action by a province.
+- Added `aimedAtPreventingUnreasonableProvincialAction` and made it an independent conjunct of `LegislativeConflict.subsection3GroundApplies`. Added theorem projections proving both the purpose condition and one of the two specified harms.
+- Corrected the parallel Schedule 4(2)(c) fields so that the grounds are expressed as necessity conditions (national security, economic unity, common-market mobility, cross-boundary economic activity, equal opportunity/service access, and environmental protection), rather than merely desirable outcomes. The first `NationalProvincialConflictTest` model already represented these as necessity predicates.
+- Updated the section 146(3), (3)(a) and (3)(b) audit rows and synchronized all three corresponding remediation-queue records. Legal unreasonableness, actual harm and legislative purpose remain case-specific legal/evidential inputs.
+- Source: Department of Justice and Constitutional Development, Constitution, section 146(2)–(3), https://www.justice.gov.za/legislation/constitution/chp06.html (accessed 23 December 2026).
+- Code commit: 30232371c845d250715db8fb399ca9a972fe013b. Audit commit: 69bc5437554fd1812ca2f6ea5e4e13d32ee518b0. Queue commit: 0854618eb164dbe44ff75da9910cf3f7bfa582b6. Exact-head Lean CI pending.
