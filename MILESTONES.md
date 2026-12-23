@@ -1,3 +1,10 @@
+## 23 December 2026 — THP/Dental draft-status correction and Pharmacy fee schedule
+
+- Corrected GN4986/2024: it is a consultation draft, not promulgated Traditional Health Practitioners Regulations. The Act itself is fully commenced in stages through 1 October 2018; implementation is impaired by the absence of final regulations and a functional register, as Parliament reported in May 2026.
+- Added Dental Technicians GN8247/2026 as a proposed regulation only. Its institutional approval, student training, enrolment and occupational role provisions are not yet operative.
+- Clause-mapped Pharmacy BN1017/2026 for 2027, including initial/annual fees and category due dates. Separated tutor registration GN4937/2024, supervision ratios GN7842/2026 and GPP training premises BN978/2026 as three distinct conditions.
+- Updated audit, register, progress and milestone documentation. No Lean declaration added; no full constitutional conclusion asserted.
+
 ## 23 December 2026 — Occupational register deduplication
 
 - Structural validation found five duplicated HPA instrument IDs in the occupational-regime TSV, including stale and misclassified entries. Removed the obsolete rows and retained the detailed records with corrected Gazette/status information.
