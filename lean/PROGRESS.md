@@ -5130,3 +5130,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated all seven section 85 audit rows and synchronized the seven corresponding remediation-queue rows. The section remains PARTIAL because the model does not decide whether an exception applies in a real case, exhaustively model the substantive content of each function, or resolve all statutory allocations and case-law questions.
 - Code commit: 5b1c5ccd1c0ac1fad2eafb06c1bdbe0657db9a0b. Audit commit: 72fa109200081874abec2f9f24ae40a63fdeda10. Queue commit: 0cd3c18845376f657c8390292f5417c31ec4f895. Exact-head CI pending.
 - The explicit next task is section 86 (presidential election), recorded in lean/WORKSTREAM_HANDOFF.md.
+
+
+## 23 December 2026 — Verification and section 86 election semantics
+
+- Exact-head verification for the section 85 implementation-exception changes succeeded: Lean workflow 51416188470 completed successfully on code commit 5b1c5ccd1c0ac1fad2eafb06c1bdbe0657db9a0b; deployment workflow 51416189790 also succeeded. The later documentation-only commits do not alter the verified Lean code.
+- Section 86: corrected the election-occasion predicate so the ordinary first-sitting election and a vacancy election are distinct authorised occasions; the 30-day limit applies only to vacancy elections. Replaced the opaque presiding-authority Boolean with distinct Chief Justice and designated-judge conditions. Schedule 3 Part A remains a separate mandatory condition.
+- Added theorem anchors for authorised election occasions and presiding authority, plus valid vacancy-election and invalid countermodels for no authorised occasion, an undesignated judge, missing Schedule 3 procedure, a vacancy election after 30 days, and a candidate who is not an Assembly member.
+- Updated all three section 86 audit rows and synchronized the three corresponding remediation-queue rows. Section 86 remains PARTIAL because Schedule 3 Part A's detailed nomination, voting, ballot and result mechanics are not yet itemised in the model.
+- Section 86 code commits: 92afeb9be9126f6739dbb5556aa94390add0b784 and f7894e0fd01a719f81e7d324e0903822f8f44e99. Audit commit: da867d84836043abd4981489c6e828f93706c009. Queue commit: 87b6019cb5f19bbfa5cef07b79c0118f8ecb8b9e. Exact-head CI for section 86 pending.
