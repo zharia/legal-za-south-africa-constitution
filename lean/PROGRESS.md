@@ -4,7 +4,7 @@
 - Added Section22ChoiceImpactEvidence with separate legal-barrier and effective-limit predicates plus an explicit objective-assessment premise. Added one theorem for each route and connected this evidence type to Section22PracticeRegulationAssessment, so the section 36 dependency is not triggered by the mere existence of regulation.
 - A legal barrier covers prohibition of entry or exclusion from continued practice. An effective limit captures a measure that makes practice so undesirable, difficult or unprofitable that occupational choice is constrained. Whether either condition is established remains a fact-and-evidence question; the model does not decide it.
 - Updated lean/SECTION22_AUDIT.md. Section 22 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
-- Integrated CI for code commit e2737a850109bc227bba333179bf11f8d73e0ed2 has been triggered; its workflow result is pending retrieval. The previous increment passed run [51335328560](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51335328560), all 37 Lean jobs and repository guards.
+- Integrated CI [51335666403](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51335666403) passed on code commit e2737a850109bc227bba333179bf11f8d73e0ed2. The log confirms all 37 Lean build jobs, all 239 Chapter 2 numbered records, 243 section records, 1,700 clause/text records, exact 1,555-entry remediation-queue parity, and the 101-effect amendment replay. Six source-heading defects remain explicit.
 
 ## 23 December 2026 — Section 22 doctrinal model and current-law reconciliation
 
