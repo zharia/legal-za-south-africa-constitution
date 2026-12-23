@@ -569,6 +569,8 @@ structure Section12ExperimentConsentAssessment where
   treatingProviderPriorWrittenAuthorisationForSection11 : Prop
   establishmentHeadPriorWrittenAuthorisationForSection11 : Prop
   ethicsCommitteeOrDelegatePriorWrittenAuthorisationForSection11 : Prop
+  researchEthicsWaiverOfConsentApproved : Prop
+  alternativeConsentFormatApprovedByResearchEthicsCommittee : Prop
 
 /-- The constitutional prohibition is engaged only where a living person is
 subjected to a medical or scientific experiment without informed consent.
@@ -619,6 +621,14 @@ def Section12ExperimentConsentAssessment.section11AuthorisationRecorded
     a.establishmentHeadPriorWrittenAuthorisationForSection11 ∧
     a.ethicsCommitteeOrDelegatePriorWrittenAuthorisationForSection11
 
+/-- A REC-approved waiver or alternative consent format is recorded as a
+research-ethics decision. It is not defined as constitutional informed
+consent, nor as an amendment to the statutory wording of NHA s 71. -/
+def Section12ExperimentConsentAssessment.ethicsConsentModificationRecorded
+    (a : Section12ExperimentConsentAssessment) : Prop :=
+  a.researchEthicsWaiverOfConsentApproved ∨
+    a.alternativeConsentFormatApprovedByResearchEthicsCommittee
+
 theorem section12_2c_prohibition_requires_experiment_and_absence_of_informed_consent
     (a : Section12ExperimentConsentAssessment)
     (h : a.constitutionalProhibitionEngaged) :
@@ -657,6 +667,8 @@ theorem section12_2c_medical_treatment_without_experiment_is_not_enough :
     treatingProviderPriorWrittenAuthorisationForSection11 := False
     establishmentHeadPriorWrittenAuthorisationForSection11 := False
     ethicsCommitteeOrDelegatePriorWrittenAuthorisationForSection11 := False
+    researchEthicsWaiverOfConsentApproved := False
+    alternativeConsentFormatApprovedByResearchEthicsCommittee := False
   }, ?_⟩
   simp [Section12ExperimentConsentAssessment.constitutionalProhibitionEngaged]
 
@@ -690,6 +702,8 @@ theorem section12_2c_ethics_approval_does_not_substitute_for_informed_consent :
     treatingProviderPriorWrittenAuthorisationForSection11 := False
     establishmentHeadPriorWrittenAuthorisationForSection11 := False
     ethicsCommitteeOrDelegatePriorWrittenAuthorisationForSection11 := False
+    researchEthicsWaiverOfConsentApproved := False
+    alternativeConsentFormatApprovedByResearchEthicsCommittee := False
   }, ?_⟩
   simp [Section12ExperimentConsentAssessment.constitutionalProhibitionEngaged]
 
@@ -724,8 +738,45 @@ theorem section12_2c_written_form_alone_does_not_establish_disclosure :
     treatingProviderPriorWrittenAuthorisationForSection11 := False
     establishmentHeadPriorWrittenAuthorisationForSection11 := False
     ethicsCommitteeOrDelegatePriorWrittenAuthorisationForSection11 := False
+    researchEthicsWaiverOfConsentApproved := False
+    alternativeConsentFormatApprovedByResearchEthicsCommittee := False
   }, ?_⟩
   simp [Section12ExperimentConsentAssessment.consentQualityEvidenceRecorded]
+
+theorem section12_2c_ethics_waiver_is_not_itself_constitutional_consent :
+    ∃ a : Section12ExperimentConsentAssessment,
+      a.researchEthicsWaiverOfConsentApproved ∧
+      a.constitutionalProhibitionEngaged := by
+  refine ⟨{
+    livingPersonSubject := True
+    medicalOrScientificExperiment := True
+    personSubjectedToExperiment := True
+    informedConsentObtained := False
+    consentSpecificToExperiment := False
+    consentVoluntarinessAssessed := True
+    participantUnderstandingAssessed := False
+    capacityOrRepresentationRouteAssessed := True
+    objectsOfResearchOrExperimentDisclosed := False
+    possiblePositiveHealthConsequencesDisclosed := False
+    possibleNegativeHealthConsequencesDisclosed := False
+    writtenConsentRecorded := False
+    prescribedResearchMannerSatisfied := False
+    researchEthicsApprovalWhereRequired := True
+    minorSafeguardsSatisfiedWhereApplicable := True
+    participantIsMinor := False
+    researchIsTherapeuticForMinor := False
+    parentOrGuardianConsent := False
+    minorConsentIfCapable := False
+    ministerialConsentForNonTherapeuticMinorResearch := False
+    experimentalPurposeHealthServiceAtHealthEstablishment := False
+    userPriorWrittenAuthorisationForSection11 := False
+    treatingProviderPriorWrittenAuthorisationForSection11 := False
+    establishmentHeadPriorWrittenAuthorisationForSection11 := False
+    ethicsCommitteeOrDelegatePriorWrittenAuthorisationForSection11 := False
+    researchEthicsWaiverOfConsentApproved := True
+    alternativeConsentFormatApprovedByResearchEthicsCommittee := False
+  }, ?_⟩
+  simp [Section12ExperimentConsentAssessment.constitutionalProhibitionEngaged]
 
 theorem section12_2c_section11_authorisation_does_not_replace_section71_consent :
     ∃ a : Section12ExperimentConsentAssessment,
@@ -793,6 +844,8 @@ theorem section12_2c_section71_requirements_are_separately_recorded :
     treatingProviderPriorWrittenAuthorisationForSection11 := False
     establishmentHeadPriorWrittenAuthorisationForSection11 := False
     ethicsCommitteeOrDelegatePriorWrittenAuthorisationForSection11 := False
+    researchEthicsWaiverOfConsentApproved := False
+    alternativeConsentFormatApprovedByResearchEthicsCommittee := False
   }, ?_⟩
   simp [Section12ExperimentConsentAssessment.section71CoreRequirementsRecorded,
     Section12ExperimentConsentAssessment.researchGovernanceRecorded]
