@@ -2233,6 +2233,40 @@ theorem section20_universal_model_instantiates_compact_record
   intro hCitizen
   exact right.protection person hCitizen
 
+
+/-! ## Section 20 and section 36: non-deprivation of citizenship
+
+The categorical wording of section 20 is preserved as a prohibition on
+depriving a citizen of citizenship. The general section 36 limitation
+assessment is modelled separately: if a prima facie deprivation engaging
+the section 20 protection is established, constitutional permission requires
+the section 36 assessment. This does not imply that any particular
+deprivation can satisfy that test. -/
+
+structure Section20CitizenshipLimitationAssessment where
+  primaFacieCitizenshipDeprivation : Prop
+  section36Assessment : SouthAfricaConstitution.Rights.LimitationAssessment
+
+def Section20CitizenshipLimitationAssessment.constitutionallyPermitted
+    (a : Section20CitizenshipLimitationAssessment) : Prop :=
+  ¬ a.primaFacieCitizenshipDeprivation ∨
+    SouthAfricaConstitution.Rights.LimitationAssessment.permitted a.section36Assessment
+
+theorem section20_citizenship_deprivation_requires_section36_justification
+    (a : Section20CitizenshipLimitationAssessment)
+    (hPermitted : a.constitutionallyPermitted)
+    (hDeprivation : a.primaFacieCitizenshipDeprivation) :
+    SouthAfricaConstitution.Rights.LimitationAssessment.permitted a.section36Assessment := by
+  rcases hPermitted with hNoDeprivation | hJustified
+  · exact False.elim (hNoDeprivation hDeprivation)
+  · exact hJustified
+
+theorem section20_no_citizenship_deprivation_needs_no_section36_justification
+    (a : Section20CitizenshipLimitationAssessment)
+    (hNoDeprivation : ¬ a.primaFacieCitizenshipDeprivation) :
+    a.constitutionallyPermitted :=
+  Or.inl hNoDeprivation
+
 /-- Section 21 distinguishes everyone's movement/exit rights from the
 entry, residence and passport rights held specifically by citizens. -/
 structure MovementAndResidenceRight where
