@@ -3480,3 +3480,27 @@ The theorem-dependency guard is being extended for the new proof anchors.
 CI verification for the implementation commit is pending at the time of this
 entry; no deployment is claimed.
 
+## 23 December 2026 — Section 9 clause-wrapper migration
+
+Migrated the clause-specific `Section9ThreeGroundedClaim` and
+`Section9FourGroundedClaim` wrappers to consume
+`Section9EvidenceActorBoundClaim`. The operative clause-specific wrapper
+path now uses evidence-bearing per-ground Harksen assessments; it no longer
+uses the older coarse-grained actor-bound claim.
+
+Added a ground-scoped claim predicate and theorem showing that a claim-level
+unfair-discrimination finding is equivalent to the existence of a particular
+ground assessment carrying both discrimination and unfairness for that same
+ground. Added explicit wrapper proofs preserving the State route for
+section 9(3) and person route for section 9(4). The theorem-dependency guard
+now checks these proof anchors.
+
+The older `Section9ActorBoundGroundedClaim` and
+`Section9IntegratedGroundAssessment` remain as compatibility structures.
+Their eventual retirement requires a repository-wide consumer audit and
+migration of any remaining users; they are not used by the migrated
+clause-specific wrappers.
+
+The Lean build and deployment pre-check for this tranche are pending. No
+deployment is claimed.
+
