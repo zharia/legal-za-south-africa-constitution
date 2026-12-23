@@ -144,3 +144,10 @@ reuse the section 9 *Daniels* majority/dissent split as a general section
 8(2) rule. The theorem tests expressly prevent actor classification or
 positive/negative duty character from deciding applicability by itself.
 Section 12 legal status remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+
+### Current Section 12(2)(c) research-consent refinement
+
+The Section 12(2)(c) model now separates the constitutional prohibition, the National Health Act section 71 statutory consent gates, the minor-specific therapeutic/non-therapeutic pathways, and the additional risk eligibility requirements in GN R.719 regulation 4.1. The model also records the distinct section 71(3)(b) ministerial refusal conditions and keeps REC-approved waivers/alternative formats or independent minor choice separate from statutory consent. The official NHREC 2015 Operational Guidelines are included in the eleven-entry health-consent authority register; the actual section 92(a) delegation instrument and current delegation status of individual RECs remain unverified.
+
+The key statutory/guideline tensions remain open: section 71's written, parent/guardian and capable-minor consent requirements are not assumed to be displaced by the 2024 Guidelines' waiver or independent-choice provisions. Regulation 4.1 eligibility is not treated as a substitute for ministerial or participant consent. See [SECTION12_EXPERIMENT_CONSENT_REVIEW.md](SECTION12_EXPERIMENT_CONSENT_REVIEW.md) and HEALTH_CONSENT_AUTHORITY_REGISTER.tsv. Section 12(2)(c) remains PARTIAL / HISTORICAL_SOURCE_ONLY; no completed constitutional test is claimed.
