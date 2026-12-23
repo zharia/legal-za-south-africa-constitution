@@ -4743,11 +4743,12 @@ assessment. Conversely, section 36 justification is not a substitute for
 establishing that a privacy interference occurred. -/
 structure Section14PrivacyLimitationAssessment where
   primaFaciePrivacyInterference : Prop
-  section36Assessment : LimitationAssessment
+  section36Assessment : SouthAfricaConstitution.Rights.LimitationAssessment
 
 def Section14PrivacyLimitationAssessment.constitutionallyPermitted
     (a : Section14PrivacyLimitationAssessment) : Prop :=
-  ¬ a.primaFaciePrivacyInterference ∨ a.section36Assessment.permitted
+  ¬ a.primaFaciePrivacyInterference ∨
+    SouthAfricaConstitution.Rights.LimitationAssessment.permitted a.section36Assessment
 
 theorem section14_privacy_interference_requires_section36_justification
     (a : Section14PrivacyLimitationAssessment)
