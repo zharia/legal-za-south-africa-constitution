@@ -4425,3 +4425,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 
 **Scope correction following CI review — 23 December 2026:** the A13 amendment-register guard was found to require judicial-history and Bill-memorandum material even though the formalisation audit is restricted to constitutional and amendment texts. Removed those ancillary requirements from `check-amendment-register.py`, removed the corresponding non-textual auxiliary structures from `Schedules.lean`, and cleaned the A12-05/A13 replay history and source references. The statutory map-reference comparison remains fully checked against the Twelfth and Thirteenth Amendment Acts. The failed run [51369291144](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51369291144) had a successful 37-target Lean build; its failure occurred in the amendment-register guard after that build, because of the out-of-scope assertions. Exact-head CI must rerun after this scope correction.
+
+
+## 23 December 2026 — Fourteenth/Fifteenth Amendment exact-text tranche
+
+- Reconciled Fourteenth Amendment Act sections 1–7 and Fifteenth Amendment Act sections 1–6 against their official Gazette PDFs, mapping every operative section to source line spans, replay rows and existing Lean declarations.
+- Verified official Proclamation R21/2009 (GG 32130) and R22/2009 (GG 32130) independently fix 17 April 2009 as the commencement date for the respective entire Acts; added direct official proclamation PDF URLs to the source manifest and replay rows.
+- Preserved the distinction between national/provincial Schedule 6A (repealed by the Fourteenth Amendment) and municipal Schedule 6B (repealed by the Fifteenth Amendment), despite their same-day commencement.
+- Preserved the Fifteenth Amendment's literal removal of the “Subject to Schedule 6A” qualification in section 157(1); did not silently correct it to Schedule 6B.
+- Added `lean/FOURTEENTH_FIFTEENTH_AMENDMENT_EXACT_TEXT_RECONCILIATION.md` with complete Act-section/source-span/replay/Lean mapping.
+- Existing Lean predicates remain structural abstractions; exact clause equality and source-binary SHA-256 checks remain outstanding.

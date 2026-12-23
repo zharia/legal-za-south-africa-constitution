@@ -4409,3 +4409,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 ## 23 December 2026 — A13 audit scope correction
 
 The amendment-register guard had been enforcing judicial-history and Bill-memorandum content for the Twelfth/Thirteenth Amendment replay. That conflicted with the defined audit scope of enacted constitutional and amendment texts only. Removed those assertions and the corresponding non-textual auxiliary Lean structures; removed judicial and memorandum references from the A12-05/A13 replay source/history fields. Retained the exact statutory substitution model, map-list comparison, Gazette source spans and Lean theorem. The previous run's Lean build itself succeeded, but the overall run failed at the scope-inconsistent amendment-register guard. Exact-head CI is pending.
+
+
+## 23 December 2026 — Fourteenth and Fifteenth Amendment source reconciliation
+
+- Added exact section-to-Gazette-span-to-replay-to-Lean mapping for all operative sections in Acts 14 and 15.
+- Added official commencement proclamation PDFs R21/2009 and R22/2009 to the source manifest and replay entries; both independently fix 17 April 2009.
+- Confirmed separate Schedule 6A and Schedule 6B repeal lineages, and preserved the Fifteenth Amendment's enacted “Schedule 6A” wording in section 157(1).
+- Remaining acceptance work: full-text equality automation, source PDF hashes, and deeper review of the Fourteenth/Fifteenth Lean predicates against the complete clause wording.

@@ -157,3 +157,8 @@ Act 23 of 2007 section 1(a)–(b) formally substitutes the Eastern Cape and KwaZ
 ## Scope correction — 23 December 2026
 
 The amendment formalisation audit is restricted to the Constitution, amendment Acts, commencement instruments and expressly enacted transitional text. A CI guard had inadvertently required judicial-history and Bill-memorandum material for the Twelfth/Thirteenth Amendment entries. Those assertions and the corresponding ancillary Lean structures have been removed; A12-05/A13 replay history and sources now cite only the Twelfth and Thirteenth Amendment Acts. The statutory comparison of the Schedule 1A replacement map lists remains unchanged. This removes non-statutory material from the amendment acceptance path rather than weakening any enacted-text check.
+
+
+## Fourteenth and Fifteenth Amendment exact-text reconciliation — 23 December 2026
+
+Added `lean/FOURTEENTH_FIFTEENTH_AMENDMENT_EXACT_TEXT_RECONCILIATION.md`. Every operative Act section in the Fourteenth Amendment (sections 1–6) and Fifteenth Amendment (sections 1–5) is mapped to official Gazette source spans, replay rows and existing Lean declarations. Commencement evidence is separately recorded: Proclamation R21/2009 and R22/2009, both in GG 32130 of 16 April 2009, independently fix 17 April 2009 as the date each entire Act comes into operation. The distinct national/provincial Schedule 6A and municipal Schedule 6B repeals remain separate. The literal section 157(1) “Schedule 6A” amendment wording is preserved. This is source-to-model mapping, not verbatim equality; full-text checks and source hashes remain open.
