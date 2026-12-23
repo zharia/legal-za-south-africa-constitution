@@ -1,5 +1,14 @@
 
 
+## 23 December 2026 — Section 19 political rights
+
+- Added a three-constructor catalogue for the political-choice freedoms in section 19(1), with source order and distinctness proved.
+- Added `Section19PoliticalRights` to keep the three constitutional holder/rule groups separate: every citizen's political choices; every citizen's entitlement to free, fair and regular elections for each constitutionally established legislative body; and every adult citizen's vote, secret ballot, candidacy and office-holding-if-elected rights.
+- Added projections for each group. Citizenship/adult status, election quality, legislative-body scope, electoral-system detail and candidacy qualifications remain explicit unresolved legal inputs rather than invented definitions.
+- Added section 19 to the Chapter 2 audit and remediation queue. It remains PARTIAL/OPEN and HISTORICAL_SOURCE_ONLY pending authoritative doctrinal/current-law analysis, application and CI.
+- Source: `en/02.md:96–105`. Lean compilation and CI are not claimed in this increment.
+
+
 ## 23 December 2026 — Section 18 freedom of association
 
 - Added `Section18AssociationFreedom`, indexing the universal holder and the association parameter explicitly; proved the universal entitlement projection.
