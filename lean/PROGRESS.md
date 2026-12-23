@@ -3537,3 +3537,14 @@ The theorem-dependency map and source comments now describe the migrated path ac
 ## 23 December 2026 — Section 9 wrapper regression guard
 
 Extended `lean/scripts/check-theorem-dependencies.py` to enforce two structural invariants: each clause-specific wrapper declaration must precede theorem signatures that reference it, and both wrappers must consume `Section9EvidenceActorBoundClaim`. This directly guards against the declaration-order failure encountered during migration and prevents accidental reversion to the coarse-grained actor-bound type. The guard passed in full Lean workflow [51260421760](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51260421760) on commit `1a54dd8c0521d8a4da7e9a9d8ca499943925e86b`; all 37 build jobs and configured repository checks succeeded.
+
+
+## 23 December 2026 — Section 9 compatibility declaration retirement
+
+A further internal API audit found that the earlier `Section9ActorBoundGroundedClaim` had only two remaining in-module consumers: the section 8(2) non-entailment and route-separation theorem signatures. Both theorem signatures have now been migrated to `Section9EvidenceActorBoundClaim`. The superseded actor-bound structure and its duplicate route/accessor definitions have been removed from `Rights.lean`; the theorem names and proof obligations are retained.
+
+The coarser `Section9IntegratedGroundAssessment` / `Section9IntegratedClaim` model remains deliberately as a historical compatibility abstraction with its own proof anchors. It is not used by the evidence-bearing clause-specific wrappers. The genuinely legacy `Section9ThreeStateClaim` and `Section9FourPersonClaim` remain because they preserve older public claim shapes; their adapters are not semantics-preserving without additional premises, as recorded in the prior migration audit.
+
+The cross-ground theorem was also renamed and strengthened from a tautological restatement of the first unfairness premise to an explicit compatibility result: unfairness on assessment A and fairness on a distinct assessment B coexist in the model. This is still a logical independence result, not a substantive evidential or legal finding.
+
+The theorem-dependency guard now rejects reintroduction of the retired actor-bound type and checks that both section 8(2) theorems consume the evidence-bearing claim. The Lean build and full repository validators are pending for this change. No Section 9 clause audit status is promoted; all five remain PARTIAL / HISTORICAL_SOURCE_ONLY.
