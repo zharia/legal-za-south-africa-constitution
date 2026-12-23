@@ -925,3 +925,10 @@ Implemented `Section9IntegratedGroundAssessment` and `Section9IntegratedClaim` i
 Added theorem anchors covering listed-ground presumption composition, unlisted-ground burden preservation, actor-route necessity and the requirement that a prohibited claim contain a specific ground assessment establishing both discrimination and unfairness. The older Section 9(3) and Section 9(4) structures remain unchanged pending a deliberate compatibility/migration audit; this milestone does not claim that all existing wrappers have been migrated.
 
 Verification is pending. Section 9 clause audit statuses remain PARTIAL / HISTORICAL_SOURCE_ONLY. No conclusion is made about evidential sufficiency, case-specific horizontal applicability, substantive fairness or legal completeness.
+
+
+## Section 9 integration — compatibility boundary and route overlap (23 December 2026)
+
+Clarified in source and theorem documentation that `Section9ThreeStateClaim` and `Section9FourPersonClaim` are coarse-grained compatibility views; they do not encode same-ground unfairness and must not be treated as the ground-sensitive multi-ground model. The integrated claim is the ground-sensitive abstraction. Its State and Section 9(4) route predicates are now separately named, and a theorem confirms that both can apply concurrently. Added a theorem that established fairness defeats the listed-ground unfairness presumption. Extended the theorem-dependency source guard.
+
+The compatibility wrappers remain in place pending a deliberate migration audit. No Section 9 clause status is promoted.
