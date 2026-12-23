@@ -3126,6 +3126,7 @@ structure NationalProvincialConflictTest where
   necessaryToProtectEnvironment : Prop
   aimedAtPreventingUnreasonableProvincialAction : Prop
   provincialActionPrejudicesEconomicHealthOrSecurityInterests : Prop
+  prejudiceAffectsAnotherProvinceOrCountry : Prop
   provincialActionImpairsNationalEconomicPolicy : Prop
   lawMadeUnderActOfParliamentOrProvincialAct : Prop
   ncopApprovalObtained : Prop
@@ -3159,7 +3160,8 @@ def NationalProvincialConflictTest.subsection2GroundApplies
 def NationalProvincialConflictTest.subsection3GroundApplies
     (c : NationalProvincialConflictTest) : Prop :=
   c.aimedAtPreventingUnreasonableProvincialAction ∧
-  (c.provincialActionPrejudicesEconomicHealthOrSecurityInterests ∨
+  ((c.provincialActionPrejudicesEconomicHealthOrSecurityInterests ∧
+      c.prejudiceAffectsAnotherProvinceOrCountry) ∨
     c.provincialActionImpairsNationalEconomicPolicy)
 
 def NationalProvincialConflictTest.precedenceGroundApplies
@@ -3255,8 +3257,18 @@ theorem section146_subsection3_requires_unreasonable_action_and_listed_harm
     (c : NationalProvincialConflictTest)
     (h : c.subsection3GroundApplies) :
     c.aimedAtPreventingUnreasonableProvincialAction ∧
-      (c.provincialActionPrejudicesEconomicHealthOrSecurityInterests ∨
+      ((c.provincialActionPrejudicesEconomicHealthOrSecurityInterests ∧
+        c.prejudiceAffectsAnotherProvinceOrCountry) ∨
        c.provincialActionImpairsNationalEconomicPolicy) := h
+
+theorem section146_subsection3_prejudice_must_affect_another_province_or_country
+    (c : NationalProvincialConflictTest)
+    (h : c.subsection3GroundApplies)
+    (hNoPolicyImpairment : ¬ c.provincialActionImpairsNationalEconomicPolicy) :
+    c.prejudiceAffectsAnotherProvinceOrCountry := by
+  rcases h.2 with hPrejudice | hPolicy
+  · exact hPrejudice.2
+  · exact False.elim (hNoPolicyImpairment hPolicy)
 
 theorem section146_ncop_approval_condition_requires_referral
     (c : NationalProvincialConflictTest)
@@ -3326,6 +3338,7 @@ structure LegislativeConflict where
   necessaryToProtectEnvironment : Prop
   aimedAtPreventingUnreasonableProvincialAction : Prop
   provincialActionPrejudicesEconomicHealthOrSecurityInterests : Prop
+  prejudiceAffectsAnotherProvinceOrCountry : Prop
   provincialActionImpairsNationalEconomicPolicy : Prop
   ncopDecisionReached : Prop
   ncopApprovalObtained : Prop
@@ -3384,7 +3397,8 @@ def LegislativeConflict.subsection3GroundApplies
   c.schedule4FunctionalArea ∧
   c.aimedAtPreventingUnreasonableProvincialAction ∧
   ((c.ground = .unreasonableProvincialPrejudiceToOtherProvinceOrCountry ∧
-      c.provincialActionPrejudicesEconomicHealthOrSecurityInterests) ∨
+      c.provincialActionPrejudicesEconomicHealthOrSecurityInterests ∧
+      c.prejudiceAffectsAnotherProvinceOrCountry) ∨
     (c.ground = .impedesNationalEconomicPolicy ∧
       c.provincialActionImpairsNationalEconomicPolicy))
 
@@ -3392,12 +3406,20 @@ theorem section146_3_legislative_conflict_requires_unreasonable_action_purpose
     (c : LegislativeConflict) (h : c.subsection3GroundApplies) :
     c.aimedAtPreventingUnreasonableProvincialAction := h.2.1
 
+theorem section146_3_legislative_conflict_prejudice_must_affect_another_province_or_country
+    (c : LegislativeConflict) (h : c.subsection3GroundApplies)
+    (hNoPolicyImpairment : ¬ c.provincialActionImpairsNationalEconomicPolicy) :
+    c.prejudiceAffectsAnotherProvinceOrCountry := by
+  rcases h.2.2 with hPrejudice | hPolicy
+  · exact hPrejudice.2.2
+  · exact False.elim (hNoPolicyImpairment hPolicy.2)
+
 theorem section146_3_legislative_conflict_requires_listed_provincial_harm
     (c : LegislativeConflict) (h : c.subsection3GroundApplies) :
     c.provincialActionPrejudicesEconomicHealthOrSecurityInterests ∨
       c.provincialActionImpairsNationalEconomicPolicy := by
   rcases h.2.2 with hPrejudice | hPolicy
-  · exact Or.inl hPrejudice.2
+  · exact Or.inl hPrejudice.2.1
   · exact Or.inr hPolicy.2
 
 def LegislativeConflict.nationalLawPrevails
@@ -4977,6 +4999,7 @@ def section146_act_law_ground_without_ncop_approval :
   necessaryToProtectEnvironment := False
   aimedAtPreventingUnreasonableProvincialAction := False
   provincialActionPrejudicesEconomicHealthOrSecurityInterests := False
+  prejudiceAffectsAnotherProvinceOrCountry := False
   provincialActionImpairsNationalEconomicPolicy := False
   lawMadeUnderActOfParliamentOrProvincialAct := True
   ncopApprovalObtained := False
@@ -5025,6 +5048,7 @@ def section146_unreferred_law_after_thirty_days :
   necessaryToProtectEnvironment := False
   aimedAtPreventingUnreasonableProvincialAction := False
   provincialActionPrejudicesEconomicHealthOrSecurityInterests := False
+  prejudiceAffectsAnotherProvinceOrCountry := False
   provincialActionImpairsNationalEconomicPolicy := False
   lawMadeUnderActOfParliamentOrProvincialAct := True
   ncopApprovalObtained := False
