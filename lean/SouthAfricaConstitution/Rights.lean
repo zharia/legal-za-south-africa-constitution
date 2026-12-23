@@ -4352,3 +4352,40 @@ theorem section21_every_citizen_has_entry_residence_and_passport_rights
   obtain ⟨hEnter, hRemain, hReside⟩ :=
     r.everyCitizenMayEnterRemainAndReside person hCitizen
   exact ⟨hEnter, hRemain, hReside, r.everyCitizenHasPassportRight person hCitizen⟩
+
+
+/-! ## Section 22: freedom of trade, occupation and profession
+
+Section 22 protects a citizen's free choice of trade, occupation or profession
+while separately acknowledging that the practice of the chosen activity may
+be regulated by law. Choice and practice are not collapsed into an absolute
+immunity from regulation.
+-/
+
+inductive Section22VocationKind where
+  | trade
+  | occupation
+  | profession
+  deriving DecidableEq, Repr
+
+/-- The open vocation parameter avoids imposing a closed constitutional list. -/
+structure Section22VocationalFreedom (Person Vocation : Type) where
+  isCitizen : Person → Prop
+  vocationKind : Vocation → Section22VocationKind
+  mayChooseFreely : Person → Vocation → Prop
+  practiceMayBeRegulatedByLaw : Vocation → Prop
+  everyCitizenMayChooseFreely : ∀ person vocation,
+    isCitizen person → mayChooseFreely person vocation
+
+theorem section22_three_vocation_kinds_are_distinct :
+    Section22VocationKind.trade ≠ .occupation ∧
+    Section22VocationKind.occupation ≠ .profession ∧
+    Section22VocationKind.trade ≠ .profession := by
+  decide
+
+theorem section22_every_citizen_may_choose_any_vocation_freely
+    {Person Vocation : Type} (r : Section22VocationalFreedom Person Vocation)
+    (person : Person) (vocation : Vocation)
+    (hCitizen : r.isCitizen person) :
+    r.mayChooseFreely person vocation :=
+  r.everyCitizenMayChooseFreely person vocation hCitizen
