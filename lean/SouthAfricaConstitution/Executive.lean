@@ -144,7 +144,7 @@ def section86_schedule3_presidential_single_candidate_process :
     section86_schedule3_presidential_single_candidate_process.coveredElection =
       .nationalAssemblyPresident := rfl
 
-theorem section86_schedule3_presidential_process_is_valid :
+@[simp] theorem section86_schedule3_presidential_process_is_valid :
     section86_schedule3_presidential_single_candidate_process.valid := by
   simp [Schedule3ElectionProcess.valid,
     Schedule3NominationFormalities.valid,
