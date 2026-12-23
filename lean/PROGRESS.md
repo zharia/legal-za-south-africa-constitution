@@ -4999,3 +4999,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Linked the new model and countermodels to both section 141 audit rows.
 - The preceding exact-head Lean run (51409157413) reached the build and compiled the Provinces module, including the section 146 and 149 changes, but failed in LocalGovernment.lean because an obsolete duplicate documentation comment remained immediately before the replacement section 160 comment. Removed that parser defect; a fresh exact-head build is required.
 - Code commits: db190a2fd465d84caf4d968dd18aee9241aa5cc5 (section 141 model) and 045c50640a122f1b68b05196dc91037bc2d875fa (Chapter 7 parser repair). Audit commit: 81540035f4633c68fe9af3a1144107fcb7b1a24b. Exact-head CI pending.
+
+
+## 23 December 2026 — Chapter 6 audit-validator scope correction
+
+- The full Lean build completed successfully with all 37 targets compiled in workflow 51409389224; the pipeline then failed at the Chapter 6 audit validator, not at Lean compilation. The failure identified Section139AssumptionNotice as missing because check-chapter6-clause-audit.py searched only Provinces.lean even though the section 139 notice/continuation structures and theorem anchors are correctly declared in LocalGovernment.lean.
+- Corrected the validator to search all Lean source modules under SouthAfricaConstitution, preserving exact declaration-name checks while recognising the repository's cross-module formalisation layout. This avoids falsely treating a valid declaration in another domain module as absent.
+- The same validator-scope defect caused the later runs 51409389224 and 51409451190 to fail after successful Lean compilation; those failures are not being reported as green.
+- Validator fix commit: 1d0c9e11b0b59da866e278b73fa2e993fc068677. Exact-head Lean run 51409658270 and deployment run 51409659189 were queued when this entry was written.
