@@ -2056,7 +2056,7 @@ theorem section136_members_must_not_misuse_entrusted_information_for_improper_be
     (c : ProvincialExecutiveCouncilGovernance)
     (h : c.valid) :
     c.doesNotUseEntrustedInformationForImproperBenefit := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hInformation⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hInformation⟩
   exact hInformation
 
 /-- A council cannot satisfy section 136(1) merely by claiming to
