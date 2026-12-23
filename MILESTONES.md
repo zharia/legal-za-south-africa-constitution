@@ -1,3 +1,10 @@
+## 23 December 2026 — Legal Practice Act occupational source mapping
+
+- Added the Legal Practice Act 28 of 2014 as the first non-health occupational regime in this audit tranche, together with its 2017 Amendment Act.
+- Reconciled staged commencement and identified the remainder still to be proclaimed. Mapped s24 admission/enrolment and eligibility, s26 qualifications/training/assessment, ss27–29 vocational training/community service, s30 enrolment and s31 suspension/cancellation.
+- The Act's preamble expressly recognises section 22 and historical barriers to entry, but no constitutional conclusion is drawn. Current LPC Rules and amendment/savings effects remain outstanding.
+- Register now contains 55 unique instrument records with 11 columns per row. No Lean declaration added.
+
 ## 23 December 2026 — HPA biokinetics and podiatry clauses
 
 - GN7878/2026 mapped: five additional university qualifications are added to the biokineticist registration qualification list; separate from GN8101 scope rules.
