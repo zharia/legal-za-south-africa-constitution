@@ -2497,10 +2497,11 @@ theorem pharmacy_section13_unregistered_practice_is_prohibited
 speciality in respect of the practitioner. -/
 theorem pharmacy_section13_specialist_practice_requires_speciality_registration
     (gate : PharmacyActSection13RegistrationGate)
+    (hSeeksSpecialist : gate.seeksSpecialistPharmacyPractice)
     (hMayPractise : gate.mayPractiseAsSpecialist) :
     gate.specialityRegisteredForPerson :=
-  (hMayPractise.2.resolve_left
-    (fun hNotSpecialist => hNotSpecialist gate.seeksSpecialistPharmacyPractice))
+  hMayPractise.2.resolve_left
+    (fun hNotSpecialist => hNotSpecialist hSeeksSpecialist)
 
 /-- Pharmacy Amendment Act 1 of 2000, section 1, inserted section 14A:
 a person registering for the first time as a pharmacist must perform
