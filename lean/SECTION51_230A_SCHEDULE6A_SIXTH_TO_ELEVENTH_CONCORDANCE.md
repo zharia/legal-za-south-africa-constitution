@@ -45,7 +45,7 @@ The Act changes office titles and appointment/election provisions, makes related
 
 **Express transitional text:** the new Schedule 6 item 16(7) maps incumbent judicial office-holders to the renamed offices; continues specified rules, regulations and directions until amended or repealed; and supplies a reference rule for references to the Chief Justice or President of the Constitutional Court. These are separate from the permanent substitutions and must be represented as transition/savings data.
 
-**Commencement:** section 21 is headed “Short title and commencement”; the exact operative sentence and commencement date require a source-span check against the PDF image/text and the DOJ commencement record before date-indexed replay is certified. Do not infer from Gazette date alone.
+**Commencement:** the Gazette page image confirms that section 21 contains only the short title; despite the heading “Short title and commencement”, no commencement sentence follows. The Act text therefore supplies no express commencement clause. The Gazette publication date (21 November 2001) and DOJ chronology entry must be recorded separately; this audit does not derive a commencement date from an external statute.
 
 ## 2. Seventh Amendment — Act 61 of 2001
 
@@ -96,7 +96,7 @@ The Act changes office titles and appointment/election provisions, makes related
 ## 6. Eleventh Amendment — Act 3 of 2003
 
 - Section 1 substitutes s 76(4)(b), changing the paragraph's description of Bills concerning Chapter 13 and provisions affecting provincial-sphere financial interests.
-- Section 2 (the Gazette text's numbering is not fully reliable in the OCR extraction; inspect the page image before asserting section numbering) amends s 100: heading, opening words of subsection (1), and subsection (2), including the written notice and NCOP time requirements.
+- Section 2 amends s 100: heading, opening words of subsection (1), and subsection (2), including the written notice and NCOP time requirements. The Gazette page image was inspected and confirms section number 2; the OCR extraction had dropped that numeral.
 - Section 3 substitutes s 103(1)(g), replacing “Northern Province” with “Limpopo”.
 - Section 4 substitutes s 139, including provincial intervention provisions and subsections dealing with notice, review, dissolution, budget/recovery-plan intervention and national intervention in the stead of a provincial executive.
 - Section 5 provides short title and commencement by presidential proclamation in the Gazette.
@@ -111,9 +111,9 @@ The amendment text includes multiple paragraph/subsection substitutions within s
 - [x] Identify the Eighth/Tenth Amendment Schedule 6A → Schedule 6B lineage and the Tenth Amendment's new Schedule 6A.
 - [x] Identify the Seventh, Tenth and Eleventh Acts' proclamation-based commencement clauses; identify the Ninth Act's absence of a separate commencement clause.
 - [ ] Attach and verify the exact commencement proclamations for the Seventh, Tenth and Eleventh Amendments, including the Seventh Amendment's staggered dates.
-- [ ] Verify the Sixth Amendment section 21 commencement sentence against the Gazette page image and official commencement index.
+- [x] Inspect the Sixth Amendment's final Gazette page image: section 21 contains only the short title, notwithstanding the compound heading; no express commencement clause appears.
 - [ ] Extract exact full replacement/insertion text and source page/line spans for every listed target.
-- [ ] Resolve the Eleventh Amendment OCR/section-numbering ambiguity against the page image.
+- [x] Resolve the Eleventh Amendment OCR/section-numbering ambiguity against the Gazette page image: the s 100 amendments are section 2.
 - [ ] Link every target to the exact amendment-effect row and Lean declaration; add mechanical equality tests.
 - [ ] Record SHA-256 hashes after acquiring the exact source PDF bytes. The source manifest continues to mark hashes NOT_COMPUTED.
 
