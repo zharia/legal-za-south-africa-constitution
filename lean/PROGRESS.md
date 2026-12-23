@@ -4800,3 +4800,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added explicit membership proofs for the airport, gambling, education, cultural-institution, veterinary, harbour, police, provincial-media and traditional-leadership boundaries.
 - Linked the relevant Schedule 4/5 audit rows to these declarations. These entries remain subject to further legal interpretation and statutory-interface analysis; the proofs formalise the express textual boundaries, not every possible competence dispute.
 - Exact-head Lean verification passed on commit `5c898c0f4adb876f13c2a340e2e1a2fc2de4e3b2`: [workflow 51405319119](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51405319119).
+
+
+## 23 December 2026 — Chapter 7 section 156(3)–(4) semantic refinement
+
+- Refined section 156(3)'s temporary by-law-validity rule so it applies only where the by-law conflicts with the higher-sphere legislation **and** that legislation is inoperative under section 149. Mere inoperability, without the specified conflict, no longer suffices.
+- Added a theorem projecting temporary validity when both constitutional predicates hold, plus a countermodel proving that inoperability without conflict does not entail temporary by-law validity.
+- Added a section 156(4) countermodel showing that the mandatory assignment duty is not triggered when municipal administrative capacity is absent. The existing implication is retained: section 156(4) says government **must assign** when all three constitutional conditions are met. No permissive-power interpretation has been introduced.
+- The new countermodels preserve the distinction between a conditional constitutional duty and facts that do not satisfy its trigger. No Chapter 7 clause is promoted to complete by this increment.
+- Lean verification for the first code commit is in progress; exact-head verification of the subsequent section 156(3) refinement remains pending.
