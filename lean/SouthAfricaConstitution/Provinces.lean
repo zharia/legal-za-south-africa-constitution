@@ -1549,8 +1549,9 @@ theorem section132_each_mec_is_a_legislature_member_and_premier_appointed
     (c : ProvincialExecutiveCouncilGovernance)
     (h : c.valid) (member : ProvincialMECAppointment)
     (hMember : member ∈ c.members) :
-    member.isMemberOfProvincialLegislature ∧ member.appointedByPremier :=
-  h.2.2.1 member hMember
+    member.isMemberOfProvincialLegislature ∧ member.appointedByPremier := by
+  have hMemberValid := h.2.2.1 member hMember
+  exact ⟨hMemberValid.1, hMemberValid.2.1⟩
 
 /-- Five MECs is the inclusive lower boundary under section 132(1). -/
 def section132_five_mec_council : ProvincialExecutiveCouncilGovernance where
