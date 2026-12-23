@@ -1055,6 +1055,149 @@ theorem section87_assumption_requires_prescribed_presidential_oath
     a.schedule2Oath.officeholder = .president ∧ a.schedule2Oath.valid :=
   ⟨h.2.2.1, h.2.2.2⟩
 
+theorem section87_elected_president_ceases_assembly_membership
+    (a : PresidentialAssumptionOfOffice) (h : a.valid) :
+    a.ceasesToBeAssemblyMember := h.1
+
+theorem section87_schedule2_oath_precedes_assumption
+    (a : PresidentialAssumptionOfOffice) (h : a.valid) :
+    a.schedule2Oath.takenBeforeAssumption := h.2.2.2.1
+
+theorem section87_schedule2_oath_has_authorised_administrator
+    (a : PresidentialAssumptionOfOffice) (h : a.valid) :
+    a.schedule2Oath.administeredByChiefJusticeOrDesignatedJudge :=
+  h.2.2.2.2.1
+
+/-- Under Schedule 2 item 1, the “So help me God” clause belongs to the
+oath mode and is not imposed on the solemn-affirmation mode. -/
+theorem schedule2_oath_mode_requires_so_help_me_god
+    (o : Schedule2PresidentOath) (h : o.valid)
+    (hOath : o.mode = .oath) :
+    o.soHelpMeGodWhenOath := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hOathClause⟩
+  exact hOathClause hOath
+
+/-- A fully specified example of a section 87 presidential oath. -/
+def section87_valid_presidential_oath : Schedule2PresidentOath where
+  officeholder := .president
+  mode := .oath
+  takenBeforeAssumption := True
+  administeredByChiefJusticeOrDesignatedJudge := True
+  faithfulToRepublic := True
+  obeyObserveUpholdMaintainConstitutionAndOtherLaw := True
+  promoteAllThatAdvancesRepublicAndOpposeHarm := True
+  beTrueAndFaithfulCounsellor := True
+  dischargeDutiesWithStrengthTalentKnowledgeAbilityAndConscience := True
+  doJusticeToAll := True
+  devoteToWellbeingOfRepublicAndAllItsPeople := True
+  soHelpMeGodWhenOath := True
+
+theorem section87_valid_presidential_oath_is_valid :
+    section87_valid_presidential_oath.valid := by
+  simp [Schedule2PresidentOath.valid,
+    section87_valid_presidential_oath]
+
+def section87_valid_assumption : PresidentialAssumptionOfOffice where
+  ceasesToBeAssemblyMember := True
+  daysAfterElection := 5
+  schedule2Oath := section87_valid_presidential_oath
+
+theorem section87_valid_assumption_is_valid :
+    section87_valid_assumption.valid := by
+  simp [PresidentialAssumptionOfOffice.valid,
+    section87_valid_assumption,
+    Schedule2PresidentOath.valid,
+    section87_valid_presidential_oath]
+
+/-- Assumption on day six exceeds the constitutional five-day limit. -/
+def section87_late_assumption : PresidentialAssumptionOfOffice where
+  ceasesToBeAssemblyMember := True
+  daysAfterElection := 6
+  schedule2Oath := section87_valid_presidential_oath
+
+theorem section87_late_assumption_is_invalid :
+    ¬ section87_late_assumption.valid := by
+  simp [PresidentialAssumptionOfOffice.valid,
+    section87_late_assumption,
+    Schedule2PresidentOath.valid,
+    section87_valid_presidential_oath]
+
+/-- The elected President must cease to be a member of the Assembly. -/
+def section87_assumption_without_ceasing_assembly_membership :
+    PresidentialAssumptionOfOffice where
+  ceasesToBeAssemblyMember := False
+  daysAfterElection := 1
+  schedule2Oath := section87_valid_presidential_oath
+
+theorem section87_assumption_without_ceasing_assembly_membership_is_invalid :
+    ¬ section87_assumption_without_ceasing_assembly_membership.valid := by
+  simp [PresidentialAssumptionOfOffice.valid,
+    section87_assumption_without_ceasing_assembly_membership,
+    Schedule2PresidentOath.valid,
+    section87_valid_presidential_oath]
+
+/-- An oath administered after assumption of office does not satisfy
+Schedule 2 item 1. -/
+def section87_assumption_before_oath : PresidentialAssumptionOfOffice where
+  ceasesToBeAssemblyMember := True
+  daysAfterElection := 1
+  schedule2Oath :=
+    { section87_valid_presidential_oath with takenBeforeAssumption := False }
+
+theorem section87_assumption_before_oath_is_invalid :
+    ¬ section87_assumption_before_oath.valid := by
+  simp [PresidentialAssumptionOfOffice.valid,
+    section87_assumption_before_oath,
+    Schedule2PresidentOath.valid,
+    section87_valid_presidential_oath]
+
+/-- The oath must be administered before the Chief Justice or a judge
+designated by the Chief Justice. -/
+def section87_assumption_with_unauthorised_oath_administrator :
+    PresidentialAssumptionOfOffice where
+  ceasesToBeAssemblyMember := True
+  daysAfterElection := 1
+  schedule2Oath :=
+    { section87_valid_presidential_oath with
+      administeredByChiefJusticeOrDesignatedJudge := False }
+
+theorem section87_assumption_with_unauthorised_oath_administrator_is_invalid :
+    ¬ section87_assumption_with_unauthorised_oath_administrator.valid := by
+  simp [PresidentialAssumptionOfOffice.valid,
+    section87_assumption_with_unauthorised_oath_administrator,
+    Schedule2PresidentOath.valid,
+    section87_valid_presidential_oath]
+
+/-- Section 87 concerns the elected President; the Acting President's
+separate Schedule 2 status under section 90 does not replace this condition. -/
+def section87_wrong_officeholder_oath : PresidentialAssumptionOfOffice where
+  ceasesToBeAssemblyMember := True
+  daysAfterElection := 1
+  schedule2Oath :=
+    { section87_valid_presidential_oath with officeholder := .actingPresident }
+
+theorem section87_wrong_officeholder_oath_is_invalid :
+    ¬ section87_wrong_officeholder_oath.valid := by
+  simp [PresidentialAssumptionOfOffice.valid,
+    section87_wrong_officeholder_oath,
+    Schedule2PresidentOath.valid,
+    section87_valid_presidential_oath]
+
+/-- Every substantive Schedule 2 commitment remains required; this
+countermodel omits the duty to do justice to all. -/
+def section87_incomplete_oath_commitment : PresidentialAssumptionOfOffice where
+  ceasesToBeAssemblyMember := True
+  daysAfterElection := 1
+  schedule2Oath :=
+    { section87_valid_presidential_oath with doJusticeToAll := False }
+
+theorem section87_incomplete_oath_commitment_is_invalid :
+    ¬ section87_incomplete_oath_commitment.valid := by
+  simp [PresidentialAssumptionOfOffice.valid,
+    section87_incomplete_oath_commitment,
+    Schedule2PresidentOath.valid,
+    section87_valid_presidential_oath]
+
 /-- Section 88: the counted-term cap is two; the partial vacancy-filling
 period is excluded when the election fills a vacancy. -/
 theorem section88_counted_presidential_terms_at_most_two
