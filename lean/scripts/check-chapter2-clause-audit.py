@@ -104,7 +104,7 @@ def main() -> None:
                 fail(f"line {number}: section 24 must not be described as section-level only")
         elif row["section"] != "28" and "section-level model links" not in row["operative_rule_assessment"].lower():
             fail(f"line {number}: must disclose section-level (not clause-specific) mapping")
-        if "clause-specific" not in row["unresolved_gap"]:
+        if "clause-specific" not in row["unresolved_gap"].lower():
             fail(f"line {number}: must disclose clause-specific semantic gap")
     if seen != set(index_by_span):
         fail("audit does not cover the exact Chapter 2 source-index set")
