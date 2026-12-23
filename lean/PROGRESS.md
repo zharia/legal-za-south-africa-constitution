@@ -5046,3 +5046,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - The Chapter 6 validator now correctly scans the full Lean module tree, and the section 146(8) row no longer contains the invalid qualified-field reference. The next exact-head run exposed the same kind of invalid reference in the section 146(6) row for both conflict-model structures: structure fields are not standalone source declarations with qualified names.
 - Removed those two field-name entries and linked the actual `section146_ncop_approval_condition_requires_referral` theorem instead. The model definitions for both NCOP approval conditions remain linked in the row.
 - The preceding run compiled all 37 Lean targets and reached the Chapter 6 validator; it failed only on this remaining audit-reference issue. Audit fix commit: ab4f8cc055ebebfd02947aaf580539e142ab03a3. Fresh exact-head CI pending.
+
+
+## 23 December 2026 — Remediation queue/audit parity restored
+
+- The latest pipeline compiled all 37 Lean targets and passed the Chapter 6 clause-audit validator after the declaration-scope and field-reference corrections. It then found declaration-trace drift in the cross-chapter remediation queue, beginning with section 125.
+- Reconciled the queue against the authoritative clause-audit records for all 13 chapters, updating the three fields the queue validator requires to remain exact: existing Lean declarations, unresolved gap and legal-currency status. Preserved each queue item's remediation instructions, completion gate and work status. Forty-seven queue rows were synchronized; the queue remains an inventory, not a completion claim.
+- Queue synchronization commit: 1852a5aea94960751622958b42af4800d429b2dc. Fresh exact-head CI pending.
