@@ -5551,3 +5551,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added theorem projections for the affected-interest requirement and updated the section 146(3), (3)(a) and (3)(b) audit records; synchronized all three remediation-queue records. The identity and impact of the affected interest remain factual/legal inputs in an actual dispute.
 - Source: Department of Justice and Constitutional Development, Constitution, section 146(3)(a)–(b), https://www.justice.gov.za/legislation/constitution/chp06.html (accessed 23 December 2026).
 - Code commit: `5f6df0cf6b3f7a88813cd391103dbb7b59c73d1b`. Audit commit: `5cde4dfa586f03f4f74e7cebc4a82a88d761bdc0`. Queue commit: `4f97b03811e3235d4358559d034fdb2680430542`. Exact-head Lean CI pending.
+
+
+## 23 December 2026 — Section 154: distinguish intergovernmental support and condition draft-publication duties
+
+- Replaced the single undifferentiated section 154(1) support predicate with separate national/provincial government duties, legislative/other measures, and the three stated municipal capacity dimensions: managing own affairs, exercising powers and performing functions.
+- Corrected section 154(2)'s trigger. Publication and representation-opportunity duties now arise only where draft national or provincial legislation affects the status, institutions, powers or functions of local government. For an affected draft, the model requires publication for public comment before introduction and an opportunity for organised local government, municipalities and other interested persons to make representations; it does not require actual representations to be made.
+- Added a valid unaffected-draft countermodel with no section 154(2) publication, and an invalid affected-draft countermodel where publication occurs only after introduction. Added direct theorem anchors for the support dimensions and conditional publication/participation duties.
+- Updated both section 154 audit rows and synchronized both remediation-queue records. The legal classification of whether a particular draft affects local government remains a case-specific input.
+- Source: Department of Justice and Constitutional Development, Constitution, section 154(1)–(2), https://www.justice.gov.za/legislation/constitution/chp07.html (accessed 23 December 2026).
+- Code commits: `bbb2e1f4db3a198e758aa71653140c302abf2ba3` and `151b486529e8be74d5fe42e9573db04ecafb9853`. The first Lean build failed because older theorem anchors still referenced the replaced fields; those anchors were updated to the new predicates. Exact-head Lean workflow 51444524788 and deployment workflow 51444526300 were queued at the time of this record update.
