@@ -124,6 +124,7 @@ CHAIN_ANCHORS = {
         "section9_2_inclusion_does_not_assert_actual_enjoyment",
         "section9_2_permission_does_not_require_adoption",
         "section9_2_category_beneficiary_can_contain_multiple_persons",
+        "section9_2_individual_beneficiary_contains_only_named_person",
         "section9_five_listed_ground_presumption_flows_into_claim",
         "section14_privacy_catalogue_is_duplicate_free",
         "section14_every_privacy_constructor_is_listed",
