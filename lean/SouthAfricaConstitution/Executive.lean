@@ -108,17 +108,20 @@ members; a vacancy election is held within 30 days. -/
 structure PresidentialElection where
   electedByNationalAssembly : Prop
   electedFromAmongAssemblyMembers : Prop
-  firstSittingAfterAssemblyElection : Prop
+  electionAtFirstSittingAfterAssemblyElection : Prop
   fillsPresidentialVacancy : Prop
   vacancyElectionWithinDays : Nat
-  chiefJusticeOrDesignatedJudgePresides : Prop
+  chiefJusticePresides : Prop
+  anotherJudgePresides : Prop
+  anotherJudgeDesignatedByChiefJustice : Prop
   schedule3PartAElectionProcedureApplied : Prop
 
 def PresidentialElection.valid (e : PresidentialElection) : Prop :=
   e.electedByNationalAssembly ∧ e.electedFromAmongAssemblyMembers ∧
-  e.firstSittingAfterAssemblyElection ∧
+  (e.electionAtFirstSittingAfterAssemblyElection ∨ e.fillsPresidentialVacancy) ∧
   (e.fillsPresidentialVacancy → e.vacancyElectionWithinDays ≤ 30) ∧
-  e.chiefJusticeOrDesignatedJudgePresides ∧
+  (e.chiefJusticePresides ∨
+    (e.anotherJudgePresides ∧ e.anotherJudgeDesignatedByChiefJustice)) ∧
   e.schedule3PartAElectionProcedureApplied
 
 /-- The First Amendment's Schedule 2 item 1 wording expressly covers both
@@ -800,6 +803,94 @@ theorem section86_vacancy_election_within_thirty_days
     (e : PresidentialElection) (h : e.valid)
     (hVacancy : e.fillsPresidentialVacancy) :
     e.vacancyElectionWithinDays ≤ 30 := h.2.2.2.1 hVacancy
+
+/-- Section 86(1): an ordinary election is valid at the first sitting
+after the National Assembly's election; a vacancy election is a separate
+constitutional occasion and need not be the Assembly's first sitting. -/
+theorem section86_election_occurs_on_authorised_occasion
+    (e : PresidentialElection) (h : e.valid) :
+    e.electionAtFirstSittingAfterAssemblyElection ∨
+      e.fillsPresidentialVacancy := h.2.2.1
+
+/-- Section 86(2): the Chief Justice may preside personally, or another
+judge may preside only when designated by the Chief Justice. -/
+theorem section86_presiding_judge_is_authorised
+    (e : PresidentialElection) (h : e.valid) :
+    e.chiefJusticePresides ∨
+      (e.anotherJudgePresides ∧ e.anotherJudgeDesignatedByChiefJustice) :=
+  h.2.2.2.2.1
+
+/-- A vacancy election within the 30-day period is valid independently of
+whether it is the Assembly's first sitting. -/
+def section86_vacancy_election_within_deadline : PresidentialElection where
+  electedByNationalAssembly := True
+  electedFromAmongAssemblyMembers := True
+  electionAtFirstSittingAfterAssemblyElection := False
+  fillsPresidentialVacancy := True
+  vacancyElectionWithinDays := 30
+  chiefJusticePresides := True
+  anotherJudgePresides := False
+  anotherJudgeDesignatedByChiefJustice := False
+  schedule3PartAElectionProcedureApplied := True
+
+theorem section86_vacancy_election_within_deadline_is_valid :
+    section86_vacancy_election_within_deadline.valid := by
+  simp [PresidentialElection.valid,
+    section86_vacancy_election_within_deadline]
+
+/-- An election that is neither at the first sitting nor to fill a vacancy
+has no section 86(1) occasion. -/
+def section86_election_without_authorised_occasion : PresidentialElection where
+  electedByNationalAssembly := True
+  electedFromAmongAssemblyMembers := True
+  electionAtFirstSittingAfterAssemblyElection := False
+  fillsPresidentialVacancy := False
+  vacancyElectionWithinDays := 0
+  chiefJusticePresides := True
+  anotherJudgePresides := False
+  anotherJudgeDesignatedByChiefJustice := False
+  schedule3PartAElectionProcedureApplied := True
+
+theorem section86_election_without_authorised_occasion_is_invalid :
+    ¬ section86_election_without_authorised_occasion.valid := by
+  simp [PresidentialElection.valid,
+    section86_election_without_authorised_occasion]
+
+/-- Another judge's participation without designation by the Chief Justice
+does not satisfy section 86(2). -/
+def section86_undesignated_judge_presides : PresidentialElection where
+  electedByNationalAssembly := True
+  electedFromAmongAssemblyMembers := True
+  electionAtFirstSittingAfterAssemblyElection := True
+  fillsPresidentialVacancy := False
+  vacancyElectionWithinDays := 0
+  chiefJusticePresides := False
+  anotherJudgePresides := True
+  anotherJudgeDesignatedByChiefJustice := False
+  schedule3PartAElectionProcedureApplied := True
+
+theorem section86_undesignated_judge_presides_is_invalid :
+    ¬ section86_undesignated_judge_presides.valid := by
+  simp [PresidentialElection.valid,
+    section86_undesignated_judge_presides]
+
+/-- Schedule 3 Part A remains a separate mandatory procedural condition;
+meeting the actor and timing requirements does not waive it. -/
+def section86_election_without_schedule3_procedure : PresidentialElection where
+  electedByNationalAssembly := True
+  electedFromAmongAssemblyMembers := True
+  electionAtFirstSittingAfterAssemblyElection := True
+  fillsPresidentialVacancy := False
+  vacancyElectionWithinDays := 0
+  chiefJusticePresides := True
+  anotherJudgePresides := False
+  anotherJudgeDesignatedByChiefJustice := False
+  schedule3PartAElectionProcedureApplied := False
+
+theorem section86_election_without_schedule3_procedure_is_invalid :
+    ¬ section86_election_without_schedule3_procedure.valid := by
+  simp [PresidentialElection.valid,
+    section86_election_without_schedule3_procedure]
 
 /-- Section 87: assumption of office is required within five days and
 requires the prescribed President oath/affirmation. -/
