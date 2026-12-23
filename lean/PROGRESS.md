@@ -4913,3 +4913,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Split that model's substantive grounds into explicit subsection (2) and subsection (3) predicates, preserving the countrywide-uniformity condition for subsection (2) and not imposing it on subsection (3).
 - Linked both conflict models to the section 146(5)–(6) audit rows. The clause classifications remain PARTIAL.
 - Code commit: 1d48878985099bd88cafcd6030491043b0a1adba; audit commit: 80d5309ca568faa48cd379d6bc74fe75eaea1c2f. Exact-head CI pending.
+
+
+## 23 December 2026 — Chapter 7 section 158(1)(d): NCOP exception scope
+
+- Reconciled the section 158 membership predicate against the current text published by the Department of Justice.
+- Corrected the disqualification logic: the local-government NCOP representative exception applies to the NCOP-delegate disqualification only. It cannot excuse simultaneous membership of the National Assembly or a provincial legislature.
+- Added a countermodel in which a person is an NCOP delegate representing local government and is also a National Assembly member; the model now correctly proves that the person remains ineligible for municipal Council membership.
+- Linked the countermodel to the section 158(1)(d) audit record. The provision remains PARTIAL because statutory candidate conditions and case-specific eligibility are not exhaustively modelled.
+- Authoritative text consulted: Department of Justice, Constitution, Chapter 7, section 158.
