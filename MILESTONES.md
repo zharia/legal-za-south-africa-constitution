@@ -1032,3 +1032,9 @@ Added a clause-specific separation between the source of violence, the alleged c
 The positive-protection assessment preserves knowledge/foreseeability, available protective measures, response, constitutional duty and breach, and the separate delictual elements of wrongfulness, negligence and causation. Proof anchors show that private violence can be the subject of a State-protection assessment, while private violence alone does not establish State duty or breach. This is a logical boundary, not a substantive legal threshold.
 
 Recorded targeted authority review of *Van Eeden*, *Carmichele*, *F*, *Booysen* and *Zuma* in `lean/SECTION12_VIOLENCE_AUTHORITY_REVIEW.md`. Updated the Section 12(1)(c) clause audit and remediation queue in exact parity. The clause remains PARTIAL / HISTORICAL_SOURCE_ONLY; no legal acceptance or deployment is claimed. Lean and repository validation pending.
+
+## Section 12(1)(a)–(b) — deprivation of freedom and detention without trial (23 December 2026)
+
+Added separate clause-level models. Section 12(1)(a) separates the substantive requirements of objectively determinable purpose, rational connection and just cause from procedural fairness, and makes the two facets conjunctive. Section 12(1)(b) does not equate pre-trial custody with detention without trial merely because trial has not yet concluded; judicial oversight and section 35 safeguards remain distinct assessment inputs.
+
+Added theorem anchors, theorem-dependency checks, targeted authority notes for *Smit*, *Lawyers for Human Rights*, *De Klerk* and *Zealand*, and matching Chapter 2 audit/remediation entries. Also corrected the pre-existing 12(1)(e) unresolved-gap row to include the validator-required clause-specific semantic-gap disclosure. No clause status is promoted; both new clause models remain PARTIAL / HISTORICAL_SOURCE_ONLY. CI pending.
