@@ -5465,3 +5465,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated the section 139(1) audit entry and synchronized all 36 section 139 remediation-queue rows.
 - Source: Department of Justice and Constitutional Development, Constitution, section 139(1), https://www.justice.gov.za/legislation/constitution/chp06.html; *Premier, Gauteng and Others v Democratic Alliance and Others* [2021] ZACC 34, paras 161–162, https://www3.saflii.org/za/cases/ZACC/2021/34.html (accessed 23 December 2026).
 - Code commit: d513079b1ff6c5ee6c195e17c0a54841cb240660. Audit commit: a9a4143bdd46bc90cb980becb871be01534d3927. Queue commit: d5139d6a3ef8c3f78d6ce367e76b55578ee44616. Exact-head CI pending.
+
+
+## 23 December 2026 — Section 140(3)–(4): provincial subordinate-instrument duties depend on instrument existence
+
+- Compared the provincial executive-decision model with the official text of section 140. It repeated the earlier section 101 modelling defect: public accessibility was required unconditionally, and tabling/approval requirements were applied without representing whether any subordinate instrument existed.
+- Added `subordinateInstrumentsExist`. Public accessibility is now required only for an existing instrument; tabling and approval are required only where an instrument exists and provincial legislation specifies the relevant requirement.
+- Added theorem anchors for the conditional duties, a valid no-instrument configuration, and an invalid existing-but-inaccessible instrument countermodel. Updated all eight section 140 audit rows and synchronized all eight corresponding remediation-queue records.
+- Source: Department of Justice and Constitutional Development, Constitution, section 140(3)–(4), https://www.justice.gov.za/legislation/constitution/chp06.html (accessed 23 December 2026).
+- Code commit: 83a9becc22f15612206221b78e57adb47f9bf03a. Audit commit: 944223bc5ea8ee90d4a0676be3438ef7a1635c86. Queue commit: 63470e8734b3a0db7bc37cd8488ecd8ccfd27ec2. Exact-head CI pending.
