@@ -3331,6 +3331,39 @@ theorem section25DoesNotRequireEveryListedFactorInEveryCase :
   · intro circumstance hListed
     simp [p]
 
+/-- A non-vacuous section 25(3) countermodel: in a case where current
+use and market value are relevant, those factors are considered, while the
+remaining listed factors need not be treated as relevant merely because they
+appear in the constitutional list. -/
+theorem section25_3_nonempty_proper_subset_of_relevant_factors_is_sufficient :
+    ∃ p : PropertyExpropriation,
+      p.permitted ∧
+      p.relevantListedCircumstances ≠ [] ∧
+      p.relevantListedCircumstances.length <
+        section25CompensationCircumstances.length ∧
+      (∀ circumstance,
+        circumstance ∈ p.relevantListedCircumstances →
+        circumstance ∈ p.circumstancesTakenIntoAccount) := by
+  let relevant : List CompensationCircumstance :=
+    [.currentUse, .marketValue]
+  let p : PropertyExpropriation :=
+    { expropriationOccurs := True
+      lawOfGeneralApplication := True
+      publicPurposeOrPublicInterest := True
+      compensationPayable := True
+      compensationAmountTimeAndMannerAgreedOrDecidedOrApprovedByCourt := True
+      compensationJustAndEquitable := True
+      equitableBalanceOfPublicAndAffectedInterests := True
+      relevantListedCircumstances := relevant
+      circumstancesTakenIntoAccount := relevant
+      relevantCircumstancesConsidered := True }
+  refine ⟨p, ?_, ?_, ?_, ?_⟩
+  · simp [PropertyExpropriation.permitted, p, relevant]
+  · simp [p, relevant]
+  · simp [p, relevant, section25CompensationCircumstances]
+  · intro circumstance hRelevant
+    exact hRelevant
+
 /-- Section 25(4): "property" is not confined to land, and public interest
 includes the constitutional commitment to land reform and equitable access
 to all South Africa's natural resources. -/
