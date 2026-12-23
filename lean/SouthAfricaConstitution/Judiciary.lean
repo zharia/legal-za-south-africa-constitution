@@ -853,8 +853,10 @@ theorem section179_intervention_is_permitted_on_noncompliance :
 /-- Section 180: national legislation may address judicial training,
 complaints and participation of non-judicial persons in decisions. -/
 structure OtherAdministrationOfJusticeMatters where
+  matterConcerningAdministrationOfJustice : Prop
   matterNotDealtWithInConstitution : Prop
   nationalLegislationMayProvideForMatter : Prop
+  nationalLegislationEnactedForMatter : Prop
   mayProvideForJudicialTraining : Prop
   mayProvideForJudicialComplaintsProcedures : Prop
   mayProvideForNonJudicialParticipationInCourtDecisions : Prop
@@ -1362,18 +1364,16 @@ theorem section179_review_requires_consultation_and_representations
       p.representationsTakenWithinSpecifiedPeriod := by
   exact h.2.2.2.2.2 hReview
 
-/-- Section 180: the listed subjects are permissive legislative options,
-not constitutional commands that Parliament enact each measure. -/
+/-- Section 180's listed subjects are permissive legislative
+competences; their availability is not itself an enactment event. -/
 theorem section180_lists_permissive_legislative_subjects
     (m : OtherAdministrationOfJusticeMatters) :
     m.mayProvideForJudicialTraining ∧
       m.mayProvideForJudicialComplaintsProcedures ∧
-      m.mayProvideForNonJudicialParticipationInCourtDecisions →
-      m.mayProvideForJudicialTraining ∧
-        m.mayProvideForJudicialComplaintsProcedures ∧
-        m.mayProvideForNonJudicialParticipationInCourtDecisions := by
-  intro h
-  exact h
+      m.mayProvideForNonJudicialParticipationInCourtDecisions :=
+  ⟨m.mayProvideForJudicialTraining,
+    m.mayProvideForJudicialComplaintsProcedures,
+    m.mayProvideForNonJudicialParticipationInCourtDecisions⟩
 
 /-- Section 174(5): at least four Constitutional Court members must have
 been judges when appointed to that Court. -/
@@ -1392,13 +1392,34 @@ theorem section174_four_constitutional_court_members_were_judges
 dealt with in the Constitution; the listed subjects remain permissive. -/
 def OtherAdministrationOfJusticeMatters.permitted
     (m : OtherAdministrationOfJusticeMatters) : Prop :=
-  m.matterNotDealtWithInConstitution →
-    m.nationalLegislationMayProvideForMatter
+  m.matterConcerningAdministrationOfJustice ∧
+    (m.matterNotDealtWithInConstitution →
+      m.nationalLegislationMayProvideForMatter)
 
 theorem section180_residual_legislation_requires_unaddressed_matter
     (m : OtherAdministrationOfJusticeMatters) (h : m.permitted)
     (hUnaddressed : m.matterNotDealtWithInConstitution) :
-    m.nationalLegislationMayProvideForMatter := h hUnaddressed
+    m.nationalLegislationMayProvideForMatter := h.2 hUnaddressed
+
+/-- A residual administration-of-justice matter may remain unlegislated:
+section 180 grants legislative competence but does not impose a duty to
+enact legislation for every qualifying matter. -/
+def section180_residual_matter_left_unlegislated :
+    OtherAdministrationOfJusticeMatters where
+  matterConcerningAdministrationOfJustice := True
+  matterNotDealtWithInConstitution := True
+  nationalLegislationMayProvideForMatter := True
+  nationalLegislationEnactedForMatter := False
+  mayProvideForJudicialTraining := True
+  mayProvideForJudicialComplaintsProcedures := True
+  mayProvideForNonJudicialParticipationInCourtDecisions := True
+
+theorem section180_residual_legislative_permission_does_not_compel_enactment :
+    section180_residual_matter_left_unlegislated.permitted ∧
+      section180_residual_matter_left_unlegislated.nationalLegislationMayProvideForMatter ∧
+      ¬ section180_residual_matter_left_unlegislated.nationalLegislationEnactedForMatter := by
+  simp [OtherAdministrationOfJusticeMatters.permitted,
+    section180_residual_matter_left_unlegislated]
 
 
 /-! ## Seventeenth Amendment: judicial-system restructuring
