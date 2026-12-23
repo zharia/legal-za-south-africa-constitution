@@ -464,7 +464,7 @@ def check_amendment_source_manifest() -> None:
             raise SystemExit(f"{row['instrument_id']} {row['source_kind']} is still missing a source hash")
         else:
             raise SystemExit(f"{row['instrument_id']} {row['source_kind']} has an unrecognised hash status")
-    print("Validated six commencement/erratum PDF source records; unresolved hashes remain explicit.")
+    print("Validated six commencement/erratum PDF source records and all six SHA-256 hashes.")
 
 
 def main() -> None:

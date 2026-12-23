@@ -219,3 +219,10 @@ Added `fourteenthFifteenthSixteenthAmendmentSourcePayloads` and theorem `fourtee
 ## Registered amendment source hashes complete — 23 December 2026
 
 The official-source hash workflow run 51377314203 retrieved 24 PDFs and verified the `%PDF-` signature for each before calculating SHA-256: all 18 Amendment Act PDFs and six commencement/erratum instruments (A14 R21, A15 R22, A16 R20, A17 R35, A18 Proclamation 321 and A18 Erratum 324). There were zero retrieval failures. The A17 R35 hash is `a9f8214849e0bf5662615cfdb89f338d0eafb23b1b45f3e09a511a76dce0a6cf`. `AMENDMENT_SOURCE_MANIFEST.tsv` and `AMENDMENT_COMMENCEMENT_SOURCE_HASHES.tsv` contain the values, and the CI guard rejects pending source hashes. This closes binary identity provenance for the 24 registered files; it does not certify text transcription completeness or semantic model completeness.
+
+
+## Exact-head verification — 23 December 2026
+
+Commit `423a51fe39d97499349fe77f4f8b7a7303d66e9e` passed exact-head Lean CI (workflow 51378343625): all 37 build targets and all repository guards succeeded. The guard verified all 18 Act hashes and all six commencement/erratum hashes. Dedicated hash workflow 51378343706 reported 24 verified PDFs and zero retrieval failures. The A14/A15/A16 16-entry source-payload theorem compiled and is required by CI.
+
+This closes the registered source-binary provenance tranche and the selected exact-payload increments A13–A18. It does not close the full constitutional formalisation audit: the repository still reports 1,555 PARTIAL clause records and the amendment ledger still explicitly says full provision-by-provision text concordance and declaration-level lineage remain open.

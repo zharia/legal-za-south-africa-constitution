@@ -4509,3 +4509,11 @@ The amendment-register guard had been enforcing judicial-history and Bill-memora
 - A17 Proclamation R35 hash recorded: `a9f8214849e0bf5662615cfdb89f338d0eafb23b1b45f3e09a511a76dce0a6cf`.
 - The CI guard now rejects any pending commencement/erratum hash.
 - The A14/A15/A16 literal payload theorem covers 16 source entries; exact-head CI is running.
+
+
+## 23 December 2026 — Exact-head verification closed for this tranche
+
+- Exact-head Lean CI passed all 37 targets and all repository guards on `423a51fe39d97499349fe77f4f8b7a7303d66e9e`.
+- Source-hash workflow verified 24/24 registered official PDFs, with zero failures.
+- The 16-entry A14/A15/A16 source-payload equality theorem is compiled and CI-guarded.
+- The overall amendment audit remains open at the wider provision-by-provision and semantic reconciliation level; this milestone closes the current source-hash and A13–A18 payload tranche, not all 1,555 partial constitutional clauses.

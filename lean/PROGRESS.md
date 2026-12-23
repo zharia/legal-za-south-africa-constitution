@@ -4545,3 +4545,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - A17 Proclamation R35 SHA-256: `a9f8214849e0bf5662615cfdb89f338d0eafb23b1b45f3e09a511a76dce0a6cf`. Its hash is now recorded in `AMENDMENT_COMMENCEMENT_SOURCE_HASHES.tsv`.
 - Upgraded the CI guard so no pending commencement/erratum hash is accepted.
 - The A14/A15/A16 exact-payload register contains 16 entries; the Lean equality theorem is included in the current build tranche.
+
+
+## 23 December 2026 — Exact-head audit verification
+
+- Exact-head Lean workflow [51378343625](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51378343625) passed: all 37 build targets and every repository guard succeeded on commit `423a51fe39d97499349fe77f4f8b7a7303d66e9e`.
+- The amendment-register guard verified all 18 Act PDF hashes and all six commencement/erratum PDF hashes. The dedicated source-hash workflow [51378343706](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51378343706) independently reported 24 verified, zero failed.
+- The new A14/A15/A16 16-entry payload theorem compiled and is required by the amendment-register guard.
+- Corrected the checker success message so it reports all six commencement/erratum hashes verified rather than suggesting unresolved hashes remain.

@@ -62,3 +62,8 @@ The source-hash workflow retrieved 23 official PDF binaries and confirmed the PD
 
 
 The official DOJ-hosted R35 PDF was opened at the `www.justice.gov.za` host variant; it fixes 23 August 2013 as commencement and identifies R35/2013 in GG 36774 of 22 August 2013. The non-`www` URL used in the first retry timed out; the `www` variant is retained as the canonical retrievable link for the hash audit.
+
+
+## Final hash verification and exact-head CI — 23 December 2026
+
+The corrected A17 Proclamation R35 URL was successfully retrieved and hashed. Hash workflow 51378343706 verified all 24 registered PDFs (18 Amendment Acts and six commencement/erratum sources), zero failures. The exact-head Lean build 51378343625 passed all 37 targets and repository guards. The commencement chronology itself remains qualified for A18: this source-only audit retains the signature date, Gazette publication date, Erratum and DOJ index entry separately and makes no legal interpretation.
