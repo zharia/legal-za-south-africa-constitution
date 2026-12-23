@@ -2537,6 +2537,104 @@ theorem pharmacy_section14A_completion_satisfies_registration_condition
     a.entitledToRegistrationOnCompletion :=
   fun _ => hCompleted
 
+
+/-- Allied Health Professions Act 63 of 1982, section 19(4), inserted by
+Act 50 of 2000: practitioner registration requires graduation and completion
+of the prescribed internship. These are necessary conditions, not a complete
+statement of every registration criterion. -/
+structure AlliedHealthSection19PractitionerRegistrationGate where
+  registeredAsPractitioner : Prop
+  hasGraduated : Prop
+  completedPrescribedInternship : Prop
+
+def AlliedHealthSection19PractitionerRegistrationGate.registrationPrerequisites
+    (a : AlliedHealthSection19PractitionerRegistrationGate) : Prop :=
+  a.hasGraduated ∧ a.completedPrescribedInternship
+
+/-- Registration as an allied-health practitioner entails graduation and
+completion of the prescribed internship under section 19(4). -/
+theorem allied_health_section19_registration_requires_graduation_and_internship
+    (a : AlliedHealthSection19PractitionerRegistrationGate)
+    (hRegistered : a.registeredAsPractitioner)
+    (hStatutoryGate :
+      a.registeredAsPractitioner → a.registrationPrerequisites) :
+    a.registrationPrerequisites :=
+  hStatutoryGate hRegistered
+
+/-- Bounded transcription of Allied Health Professions Act section 31(1)–(2)
+as substituted by Act 50 of 2000, with the separate section 41 saving. The
+statutory offence applies to specified for-gain practice/acts, holding out or
+protected-title use by an unregistered person, subject to the express
+cross-profession and section 41 exceptions. -/
+structure AlliedHealthSection31UnregisteredPracticeGate where
+  registeredInParticularProfession : Prop
+  practisesProfessionForGain : Prop
+  performsActForGainSpeciallyPertainingToProfession : Prop
+  holdsOutAsPractitioner : Prop
+  usesProtectedProfessionalTitle : Prop
+  section31SubsectionTwoExceptionApplies : Prop
+  section41SavingApplies : Prop
+
+def AlliedHealthSection31UnregisteredPracticeGate.prohibitedConduct
+    (a : AlliedHealthSection31UnregisteredPracticeGate) : Prop :=
+  a.practisesProfessionForGain ∨
+    a.performsActForGainSpeciallyPertainingToProfession ∨
+    a.holdsOutAsPractitioner ∨ a.usesProtectedProfessionalTitle
+
+def AlliedHealthSection31UnregisteredPracticeGate.commitsOffence
+    (a : AlliedHealthSection31UnregisteredPracticeGate) : Prop :=
+  ¬ a.registeredInParticularProfession ∧
+    a.prohibitedConduct ∧
+    ¬ a.section31SubsectionTwoExceptionApplies ∧
+    ¬ a.section41SavingApplies
+
+/-- The section 31 offence requires the absence of registration in the
+particular profession and the absence of both express statutory savings. -/
+theorem allied_health_section31_offence_requires_unregistered_status_and_no_savings
+    (a : AlliedHealthSection31UnregisteredPracticeGate)
+    (hOffence : a.commitsOffence) :
+    ¬ a.registeredInParticularProfession ∧
+      ¬ a.section31SubsectionTwoExceptionApplies ∧
+      ¬ a.section41SavingApplies :=
+  ⟨hOffence.1, hOffence.2.2.1, hOffence.2.2.2⟩
+
+/-- Where a person seeks to practise for gain, is unregistered in the
+particular profession, and neither statutory saving applies, section 31
+supplies a formal legal barrier relevant to section 22. Objective assessment
+of the impact remains a separate premise. -/
+structure AlliedHealthSection31ChoiceImpactAssessment where
+  personSeeksToPractiseForGain : Prop
+  registeredInParticularProfession : Prop
+  section31SubsectionTwoExceptionApplies : Prop
+  section41SavingApplies : Prop
+  objectiveAssessmentSupportsImpact : Prop
+
+def AlliedHealthSection31ChoiceImpactAssessment.section22Evidence
+    (a : AlliedHealthSection31ChoiceImpactAssessment) :
+    Section22ChoiceImpactEvidence :=
+  { objectiveAssessmentSupportsImpact := a.objectiveAssessmentSupportsImpact
+    legalBarrierToEntryOrContinuation :=
+      a.personSeeksToPractiseForGain ∧
+      ¬ a.registeredInParticularProfession ∧
+      ¬ a.section31SubsectionTwoExceptionApplies ∧
+      ¬ a.section41SavingApplies
+    effectiveLimitMakesPracticeUndesirableDifficultOrUnprofitable := False }
+
+/-- The allied-health registration offence can feed the section 22
+legal-barrier evidence route only on the stated individual facts and with
+an explicit objective impact premise. -/
+theorem allied_health_section31_gate_can_supply_section22_choice_impact
+    (a : AlliedHealthSection31ChoiceImpactAssessment)
+    (hObjective : a.objectiveAssessmentSupportsImpact)
+    (hSeeks : a.personSeeksToPractiseForGain)
+    (hNotRegistered : ¬ a.registeredInParticularProfession)
+    (hNoS31Exception : ¬ a.section31SubsectionTwoExceptionApplies)
+    (hNoS41Saving : ¬ a.section41SavingApplies) :
+    a.section22Evidence.indicatesNegativeImpact := by
+  exact section22_legal_barrier_establishes_choice_impact
+    a.section22Evidence hObjective
+    ⟨hSeeks, hNotRegistered, hNoS31Exception, hNoS41Saving⟩
+
 /-- Section 22 doctrine, following *Affordable Medicines* paras 62–80 and
 *South African Diamond Producers Organisation* paras 65–71: regulation of
 practice that objectively affects occupational choice, or limits another
