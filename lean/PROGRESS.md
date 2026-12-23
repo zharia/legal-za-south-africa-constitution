@@ -6,7 +6,7 @@
 - Made the remedial-measure alternatives operative: beneficiary is either one person or a non-empty category; measure form is legislative or other; each target beneficiary must be disadvantaged by unfair discrimination and within the measure's design to protect or advance. Qualification, the constitutional permission to take the measure, and actual adoption are now distinct propositions, with an explicit permission rule and a non-adoption witness.
 - Kept the Van Heerden three-limb internal test as a separate authority-derived assessment. No new case-law records, statutory corpus or wider subject matter were added.
 - Updated the Section 9(1) and 9(2) clause-audit declaration anchors and limitations, the consolidated Section 9 review log, exact remediation-queue mirrors and theorem-dependency documentation. Added CI guards for each new counterexample witness. Both clause rows remain PARTIAL / HISTORICAL_SOURCE_ONLY and OPEN in the remediation queue.
-- CI verification is pending for this tranche; do not infer compilation from the source edits. The next report will record the final build and repository-guard result.
+- Verification sequence: the first CI run exposed Lean pattern/proposition mistakes in the new beneficiary and permission definitions; these were corrected. The next run compiled all 37 Lean targets successfully but the review-log guard rejected a generated structure-field projection incorrectly written as a namespaced declaration. The review-log and audit anchors were corrected to the actual field name, and the remediation queue was resynchronised. A final full workflow is pending; repository-guard success is not yet claimed.
 
 ## 23 December 2026 — Section 9 prohibition-route semantic audit
 
