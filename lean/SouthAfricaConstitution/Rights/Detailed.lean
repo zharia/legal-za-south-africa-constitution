@@ -2348,6 +2348,23 @@ def TradeOccupationProfessionRegulation.permitted
     (r : TradeOccupationProfessionRegulation) : Prop :=
   r.practiceIsRegulated → r.regulationAuthorisedByLaw
 
+/-- An unregulated practice is compatible with section 22's permissive
+regulatory limb. This countermodel prevents the permission from being read
+as a duty to regulate every trade, occupation or profession. -/
+def TradeOccupationProfessionRegulation.noRegulation :
+    TradeOccupationProfessionRegulation :=
+  { practiceIsRegulated := False
+    regulationAuthorisedByLaw := False }
+
+theorem section22_regulation_is_not_mandatory :
+    ¬ TradeOccupationProfessionRegulation.noRegulation.practiceIsRegulated := by
+  simp [TradeOccupationProfessionRegulation.noRegulation]
+
+theorem section22_no_regulation_satisfies_regulatory_legality_condition :
+    TradeOccupationProfessionRegulation.noRegulation.permitted := by
+  simp [TradeOccupationProfessionRegulation.permitted,
+    TradeOccupationProfessionRegulation.noRegulation]
+
 /-- Section 23: rights are separated by worker, employer and organisation. -/
 inductive LabourRight where
   | everyoneFairLabourPractices
