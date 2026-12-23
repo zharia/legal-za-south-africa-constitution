@@ -4487,3 +4487,9 @@ The amendment-register guard had been enforcing judicial-history and Bill-memora
 - Calculated and recorded five official commencement/erratum PDF hashes (A14, A15, A16, A18 proclamation and A18 erratum).
 - Corrected the A17 Proclamation R35 official PDF URL after the previous link returned 404; its binary hash is pending rerun.
 - Exact-head Lean CI passed all 37 targets and repository guards on `3fd6e6396d1c62990ba07f71efcc7e937bf7756e`.
+
+
+## 23 December 2026 — A17 commencement source retrieval
+
+- Verified the official DOJ R35/2013 proclamation PDF through the `www.justice.gov.za` host; its text fixes commencement at 23 August 2013.
+- Updated the hash register URL after the non-`www` host timed out. The SHA-256 remains pending a successful binary retrieval.

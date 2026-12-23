@@ -59,3 +59,6 @@ All eighteen enacted amendment instruments now have chronological effect entries
 ## Binary source hashes — 23 December 2026
 
 The source-hash workflow retrieved 23 official PDF binaries and confirmed the PDF signature before computing SHA-256. The 18 Amendment Act hashes are stored in `AMENDMENT_SOURCE_MANIFEST.tsv`; five commencement/erratum hashes are in `AMENDMENT_COMMENCEMENT_SOURCE_HASHES.tsv`. A17 Proclamation R35's old URL returned 404; the official DOJ notice index supplied the corrected PDF URL, and the hash is pending rerun. Hashes prove identity of the retrieved bytes only; they do not establish completeness of legal analysis or text-model equivalence.
+
+
+The official DOJ-hosted R35 PDF was opened at the `www.justice.gov.za` host variant; it fixes 23 August 2013 as commencement and identifies R35/2013 in GG 36774 of 22 August 2013. The non-`www` URL used in the first retry timed out; the `www` variant is retained as the canonical retrievable link for the hash audit.

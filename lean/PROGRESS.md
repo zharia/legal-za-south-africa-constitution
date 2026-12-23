@@ -4520,3 +4520,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Extended `check-amendment-register.py` to require all 18 Act PDF SHA-256 entries to be present and well-formed.
 - Added validation of the six-row commencement/erratum hash register, including source-kind identity, PDF URLs, 64-character hexadecimal hashes and explicit pending status where a hash has not yet been retrieved.
 - The A17 R35 official PDF URL is corrected; its hash is awaiting the follow-up retrieval workflow.
+
+
+## 23 December 2026 — A17 Proclamation R35 source URL refinement
+
+- The corrected DOJ R35 PDF is readable through the `www.justice.gov.za` host variant and confirms the operative commencement date of 23 August 2013 in GG 36774.
+- The non-`www` host timed out in the hash runner; updated the source manifest and commencement hash register to the `www` URL for the next retrieval attempt.
+- No commencement-date change; only the source URL host variant changed.
