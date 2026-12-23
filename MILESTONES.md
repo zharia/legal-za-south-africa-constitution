@@ -967,3 +967,10 @@ This is an intermediate milestone, not a completed migration: Section9Integrated
   remain outstanding. Earlier integrated claim structures are retained as
   compatibility views and must not be mistaken for the new canonical path.
 
+- [ ] **Section 9 clause-wrapper migration:** the Section 9(3) and 9(4)
+  grounded clause wrappers now consume `Section9EvidenceActorBoundClaim`.
+  Added ground-specificity and clause actor-route theorem anchors and added
+  them to the dependency guard. The earlier actor-bound and integrated
+  assessment structures remain as compatibility types pending a complete
+  downstream consumer audit. CI verification is pending.
+
