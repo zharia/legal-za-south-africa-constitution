@@ -2659,6 +2659,100 @@ theorem section9_5_fairness_on_one_ground_does_not_transfer_to_another
   exact ⟨hFirstFair, Ne.symm hDistinct, hSecondDiscrimination,
     hSecondNotFair⟩
 
+/--
+An integrated per-ground assessment for the operative Section 9(3)/(4)
+prohibition routes. Listed grounds use the Section 9(5) fairness
+presumption; an unlisted ground retains the claimant's separate burden to
+establish unfairness. The two routes are deliberately disjoint.
+-/
+structure Section9IntegratedGroundAssessment where
+  harksenAssessment : HarksenGroundAssessment
+  fairnessEstablished : Prop
+  unlistedGroundUnfairnessEstablished : Prop
+
+def Section9IntegratedGroundAssessment.ground
+    (a : Section9IntegratedGroundAssessment) : DiscriminationGround :=
+  a.harksenAssessment.ground
+
+def Section9IntegratedGroundAssessment.discriminationEstablished
+    (a : Section9IntegratedGroundAssessment) : Prop :=
+  a.harksenAssessment.discriminationEstablished
+
+def Section9IntegratedGroundAssessment.unfairnessEstablished
+    (a : Section9IntegratedGroundAssessment) : Prop :=
+  match a.ground with
+  | .listed _ =>
+      a.discriminationEstablished ∧ ¬ a.fairnessEstablished
+  | .otherGround _ =>
+      a.discriminationEstablished ∧ a.unlistedGroundUnfairnessEstablished
+
+/-- A single constitutional claim can carry multiple independent grounds.
+Each assessment retains its own discrimination and unfairness route. -/
+structure Section9IntegratedClaim (Person : Type) where
+  discriminator : Person
+  affectedPerson : Person
+  actor : DiscriminationActor
+  mode : DiscriminationMode
+  groundAssessments : List Section9IntegratedGroundAssessment
+  atLeastOneGround : groundAssessments ≠ []
+
+def Section9IntegratedClaim.hasApplicableProhibitionRoute
+    {Person : Type} (d : Section9IntegratedClaim Person) : Prop :=
+  d.actor.isStateActor = true ∨ d.actor.isPersonForSection9Four = true
+
+def Section9IntegratedClaim.prohibited
+    {Person : Type} (d : Section9IntegratedClaim Person) : Prop :=
+  d.hasApplicableProhibitionRoute ∧
+    ∃ assessment, assessment ∈ d.groundAssessments ∧
+      assessment.discriminationEstablished ∧
+      assessment.unfairnessEstablished
+
+theorem section9_integrated_listed_ground_uses_section9_five_presumption
+    (a : Section9IntegratedGroundAssessment)
+    (ground : EqualityGround)
+    (hGround : a.ground = .listed ground) :
+    a.unfairnessEstablished ↔
+      a.discriminationEstablished ∧ ¬ a.fairnessEstablished := by
+  simp [Section9IntegratedGroundAssessment.unfairnessEstablished, hGround]
+
+theorem section9_integrated_unlisted_ground_keeps_claimant_burden
+    (a : Section9IntegratedGroundAssessment)
+    (description : String)
+    (hGround : a.ground = .otherGround description) :
+    a.unfairnessEstablished ↔
+      a.discriminationEstablished ∧
+      a.unlistedGroundUnfairnessEstablished := by
+  simp [Section9IntegratedGroundAssessment.unfairnessEstablished, hGround]
+
+theorem section9_integrated_unlisted_ground_not_rebutted_by_listed_fairness
+    (a : Section9IntegratedGroundAssessment)
+    (description : String)
+    (hGround : a.ground = .otherGround description)
+    (hDiscrimination : a.discriminationEstablished)
+    (hClaimantBurden : a.unlistedGroundUnfairnessEstablished) :
+    a.unfairnessEstablished := by
+  rw [section9_integrated_unlisted_ground_keeps_claimant_burden
+    a description hGround]
+  exact ⟨hDiscrimination, hClaimantBurden⟩
+
+theorem section9_integrated_claim_requires_actor_route
+    {Person : Type} (d : Section9IntegratedClaim Person)
+    (hNoState : d.actor.isStateActor = false)
+    (hNoPerson : d.actor.isPersonForSection9Four = false) :
+    ¬ d.prohibited := by
+  intro h
+  rcases h.1 with hState | hPerson
+  · simp [hNoState] at hState
+  · simp [hNoPerson] at hPerson
+
+theorem section9_integrated_prohibition_preserves_ground_specific_unfairness
+    {Person : Type} (d : Section9IntegratedClaim Person)
+    (h : d.prohibited) :
+    ∃ assessment, assessment ∈ d.groundAssessments ∧
+      assessment.discriminationEstablished ∧
+      assessment.unfairnessEstablished :=
+  h.2
+
 /-- Section 9(4) requires national legislation to be enacted for the
 purpose of preventing or prohibiting unfair discrimination. This record
 represents enactment and the legislation's constitutional purpose; it does
