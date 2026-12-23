@@ -4139,3 +4139,26 @@ theorem section17_peaceful_condition_is_not_redundant :
   · exact id
 
 end SouthAfricaConstitution.Rights
+
+
+/-! ## Section 18: freedom of association
+
+Section 18 states the right universally: everyone has freedom of association.
+The source-level model keeps the holder universal and the association
+parameter explicit. It does not silently add a closed list of association
+types, a compelled-membership rule, or a complete account of permissible
+statutory regulation; those require separate doctrinal and source analysis.
+-/
+
+/-- The section 18 freedom, indexed by persons and the association with
+which they may choose to associate. -/
+structure Section18AssociationFreedom (Person Association : Type) where
+  mayAssociate : Person → Association → Prop
+  everyoneHasFreedomOfAssociation : ∀ person association,
+    mayAssociate person association
+
+theorem section18_everyone_has_association_freedom
+    {Person Association : Type} (r : Section18AssociationFreedom Person Association)
+    (person : Person) (association : Association) :
+    r.mayAssociate person association :=
+  r.everyoneHasFreedomOfAssociation person association
