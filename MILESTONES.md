@@ -937,3 +937,8 @@ The compatibility wrappers remain in place pending a deliberate migration audit.
 ## Section 9 — legacy wrapper migration audit (23 December 2026)
 
 Audited `Section9ThreeStateClaim` and `Section9FourPersonClaim` against `Section9IntegratedClaim`. A semantics-preserving total adapter is not available from the legacy fields: the State wrapper lacks discriminator/actor data and only has claim-level unfairness; the person wrapper lacks actor-capacity data and ground-linked Harksen assessments, while its discrimination and unfairness propositions are independent. No fabricated defaults or silent reinterpretation were introduced. Future migration requires clause-specific grounded records or explicit caller-supplied assessment/evidence links and preservation theorems. The two constitutional routes remain distinct. The failed 3653 Lean build was traced to two ineffective `simp` contradiction steps and corrected; a fresh full CI run is required. All Section 9 clause rows remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+
+## Section 9 — actor-bound clause-specific grounded claims (23 December 2026)
+
+Added an actor-bound ground-sensitive base claim and distinct Section 9(3) State-route and Section 9(4) person-route wrappers. The discriminator's actor classification is now resolved by identity through a classification function, preventing an unrelated actor record from supplying the route. Both wrappers retain same-assessment discrimination/unfairness correspondence and require their own statutory route. Legacy wrappers and the generic integrated model remain unchanged. The actor classification itself remains an explicit legal input. Fresh CI verification is pending; Section 9 clause statuses remain PARTIAL / HISTORICAL_SOURCE_ONLY.
