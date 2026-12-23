@@ -1067,16 +1067,9 @@ theorem section71_regulation_eligibility_does_not_itself_grant_ministerial_conse
   }, ?_⟩
   simp [Section71RegulationMinorResearchEligibility.satisfiesRegulation4_1]
 
-/-- A Guidelines-based waiver or independent-consent recommendation is
-recorded separately from the statutory s 71 minor pathway. It cannot, by
-definition alone, discharge the express parent/guardian and, where capable,
-minor-consent requirements in s 71(2) or (3). Whether a particular guideline
-route is legally available under another statutory power remains a separate
-question. -/
-/-- The 2024 Guidelines' waiver concerns written parental permission.
-It is kept distinct from the substantive parent/guardian-consent requirement
-recorded under NHA s 71. A waiver of a written formality does not, by itself,
-prove either the presence or absence of substantive consent. -/
+-- Guidelines-based waivers and independent-consent recommendations are
+-- recorded separately from statutory s 71 consent. A waiver of written
+-- parental permission does not itself prove substantive consent or authority.
 structure Section71MinorGuidelineDeparture where
   RECApprovalRecorded : Prop
   writtenParentalPermissionWaiverRecommendedOrApproved : Prop
