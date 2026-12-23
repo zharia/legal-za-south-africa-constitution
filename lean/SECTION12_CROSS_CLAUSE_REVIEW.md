@@ -83,7 +83,7 @@ For Section 12(1)(c), possible routes must remain distinct:
 - vicarious liability; and
 - statutory or other accountability mechanisms.
 
-The Section 12(1)(c) damages route now separately records wrongfulness, negligence/fault, damage and causation in addition to the public-law duty/breach. Alternative remedies/accountability are recorded as part of the contextual review.
+The Section 12(1)(c) damages route separately records wrongfulness, negligence/fault, damage and causation in addition to the public-law duty/breach. A new typed `Section12PositiveProtectionRemedyAssessment` links public-law relief to the section 38 `Section38RemedyAssessment` necessity-and-tailoring test, while preserving delictual damages as a separate route. A proof witness shows that appropriate public-law relief does not itself imply damages liability. Alternative remedies/accountability remain part of the contextual review.
 
 ## 7. Section 39: interpretation and common-law development
 
@@ -120,7 +120,7 @@ The Section 12(1)(c) assessment now records whether section 205(3)'s applicabili
 
 1. Add a typed section 36 limitation-assessment link for Section 12(2)(b), and consider the same interface for other Section 12 limitation routes.
 2. Add targeted theorem guards for the non-equivalence of sections 12(1)(a)/(b) and section 35 safeguards.
-3. Link section 38 remedies to the Section 12 positive-duty route without assuming damages are the default remedy.
+3. Complete source and fact-sensitive mapping of section 38 remedies to the Section 12 positive-duty route; the typed necessity/tailoring link is now in place, without assuming damages are the default remedy.
 4. Complete section 8(2) horizontal-application review for private violence fact patterns.
 5. Reconcile the source and commencement position for all statutory interfaces before any clause is promoted.
 6. Keep all Section 12 statuses PARTIAL / HISTORICAL_SOURCE_ONLY until independent legal review.
