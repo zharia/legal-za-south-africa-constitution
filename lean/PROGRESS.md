@@ -5347,3 +5347,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The build's Lean compilation completed but the module-boundary guard rejected the new direct dependency from `Provinces.lean` to `Schedules.lean` required to bind sections 128–129 to the Schedule 3 and Schedule 2 event types. Updated the explicit import-boundary allow-list in `check-theorem-dependencies.py`; no root aggregation order was changed.
 - Guard update commit: 5518ba989b30fce4e692f20bc6f176884d5df319.
+
+
+## 23 December 2026 — Section 132(1): roster-based provincial Executive Council composition
+
+- Replaced the abstract MEC count plus two aggregate membership/appointment propositions with an explicit `List ProvincialMECAppointment`. The Premier is excluded from the roster; its length is the number of MECs.
+- The validity predicate now requires between five and ten MECs inclusive and checks each listed member individually: every MEC must be a member of the provincial legislature and must have been appointed by the Premier.
+- Added a valid five-MEC boundary model and countermodels for four MECs, eleven MECs, a non-legislator MEC, and a MEC not appointed by the Premier. Repaired the downstream section 132–136 theorem projections for the narrower roster-based predicate.
+- Updated the section 132(1) audit row and synchronized both section 132 remediation-queue records. The section remains PARTIAL pending documentary verification of actual appointments and current-law review.
+- Code commits: 29bdd1e7a1e3f89c057a3decbe7548a1503b60ed and 6084e98e8439b7abdf1806fd973c1427b460e70c. Audit commit: aaa1ce0a3afd715e1c2edb6fa9175b11e356c7d1. Queue commit: 01be8b0e6f78da3895d64c900299a35deccac042. Exact-head CI pending.
