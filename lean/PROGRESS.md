@@ -5494,3 +5494,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated all four section 144 and all three section 145 audit rows, and synchronized all seven corresponding remediation-queue records.
 - Source: Department of Justice and Constitutional Development, Constitution, sections 144–145, https://www.justice.gov.za/legislation/constitution/chp06.html (accessed 23 December 2026).
 - Code commit: 5f1025663f100c1c3038043909e615789771f12d. Audit commit: f208a80ac426147e537c08856c7e82f5c1eb8248. Queue commit: a022e379cd44de770755809d254ce3e977ca9497. Exact-head CI pending.
+
+
+## 23 December 2026 — Section 146(8): actual forwarding of NCOP rejection reasons
+
+- Found a substantive gap in the Schedule 4 conflict model: the existing 30-day predicate constrained only the elapsed-day value. It could therefore treat a zero-day value as compliance even where no reasons had actually been forwarded.
+- Added an explicit `rejectionReasonsForwarded` event to `NationalProvincialConflictTest` and `ncopReasonsForwarded` to the parallel `LegislativeConflict` abstraction. Both section 146(8) predicates now require actual forwarding and a duration no greater than 30 days, conditional on a referred law being rejected.
+- Added projections for the forwarding event and deadline in both abstractions, plus a counterexample showing that a nominal zero-day duration without transmission does not satisfy section 146(8).
+- Updated the section 146(8) audit row and synchronized its corresponding remediation-queue record. The model still does not prove the decision date, destination authority or actual transmission/receipt in a real case.
+- Source: Department of Justice and Constitutional Development, Constitution, section 146(8), https://www.justice.gov.za/legislation/constitution/chp06.html (accessed 23 December 2026).
+- Code commits: 95754b5c92a8a8f29035b85dbef9d43426ea2339 and 77d050fc1348b1df2ffd4884b51f9524ae7e5fec. Audit commit: a3e6f218fb835bf2241bedaae2059ef600b8af70. Queue commit: 051aff475a7ac35517c431780824f4b87872d4d9. Exact-head CI pending.
