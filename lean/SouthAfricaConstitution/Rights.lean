@@ -3529,6 +3529,140 @@ theorem section9_grounded_no_person_route_no_section9_four_prohibition
   have hFalseTrue : false = true := hNoPerson.symm.trans h.1
   cases hFalseTrue
 
+/--
+Evidence-bearing replacement for the earlier coarse-grained integrated
+ground record. Listed grounds retain the section 9(5) presumption route.
+Unlisted grounds require a Harksen assessment and a claimant-borne impact /
+unfairness record tied to that exact assessment. The earlier
+Section9IntegratedGroundAssessment remains available as a historical
+compatibility view, but is not used by this evidence-bearing claim path.
+-/
+structure Section9EvidenceGroundAssessment where
+  harksenAssessment : HarksenGroundAssessment
+  fairnessEstablished : Prop
+  unlistedGroundAssessment :
+    Option HarksenUnspecifiedGroundIntegratedAssessment
+  unlistedAssessmentMatchesGround :
+    ∀ evidence, unlistedGroundAssessment = some evidence →
+      evidence.groundAssessment = harksenAssessment
+
+def Section9EvidenceGroundAssessment.ground
+    (a : Section9EvidenceGroundAssessment) : DiscriminationGround :=
+  a.harksenAssessment.ground
+
+def Section9EvidenceGroundAssessment.discriminationEstablished
+    (a : Section9EvidenceGroundAssessment) : Prop :=
+  a.harksenAssessment.discriminationEstablished
+
+def Section9EvidenceGroundAssessment.unfairnessEstablished
+    (a : Section9EvidenceGroundAssessment) : Prop :=
+  match a.ground with
+  | .listed _ =>
+      a.discriminationEstablished ∧ ¬ a.fairnessEstablished
+  | .otherGround _ =>
+      ∃ evidence, a.unlistedGroundAssessment = some evidence ∧
+        evidence.groundAssessment = a.harksenAssessment ∧
+        evidence.supportsUnfairDiscrimination
+
+theorem section9_evidence_unlisted_requires_same_harksen_assessment
+    (a : Section9EvidenceGroundAssessment)
+    (description : String)
+    (hGround : a.ground = .otherGround description)
+    (hUnfair : a.unfairnessEstablished) :
+    ∃ evidence,
+      a.unlistedGroundAssessment = some evidence ∧
+      evidence.groundAssessment = a.harksenAssessment ∧
+      evidence.supportsUnfairDiscrimination := by
+  simpa [Section9EvidenceGroundAssessment.unfairnessEstablished,
+    Section9EvidenceGroundAssessment.ground, hGround] using hUnfair
+
+theorem section9_evidence_unlisted_requires_claimant_borne_unfairness
+    (a : Section9EvidenceGroundAssessment)
+    (description : String)
+    (hGround : a.ground = .otherGround description)
+    (hUnfair : a.unfairnessEstablished) :
+    ∃ evidence,
+      evidence.unfairnessAssessment.impactOnComplainantAndOthersConsidered ∧
+      evidence.unfairnessAssessment.complainantEstablishesUnfairness := by
+  obtain ⟨evidence, _hPresent, _hSame, hSupports⟩ :=
+    section9_evidence_unlisted_requires_same_harksen_assessment
+      a description hGround hUnfair
+  exact ⟨hSupports.2.1, hSupports.2.2⟩
+
+theorem section9_evidence_listed_fairness_rebuts_presumption
+    (a : Section9EvidenceGroundAssessment)
+    (ground : EqualityGround)
+    (hGround : a.ground = .listed ground)
+    (hFair : a.fairnessEstablished) :
+    ¬ a.unfairnessEstablished := by
+  simp [Section9EvidenceGroundAssessment.unfairnessEstablished,
+    Section9EvidenceGroundAssessment.ground, hGround, hFair]
+
+theorem section9_evidence_unlisted_without_assessment_not_unfair
+    (a : Section9EvidenceGroundAssessment)
+    (description : String)
+    (hGround : a.ground = .otherGround description)
+    (hNoEvidence : a.unlistedGroundAssessment = none) :
+    ¬ a.unfairnessEstablished := by
+  simp [Section9EvidenceGroundAssessment.unfairnessEstablished,
+    Section9EvidenceGroundAssessment.ground, hGround, hNoEvidence]
+
+/-- Canonical evidence-bearing actor-bound Section 9 claim. The discriminator
+classification is explicit, and each ground's unfairness route is derived
+from its own evidence-bearing assessment. Section 8(2) remains a separate
+horizontal-applicability question. -/
+structure Section9EvidenceActorBoundClaim (Person : Type) where
+  discriminator : Person
+  affectedPerson : Person
+  discriminatorActor : DiscriminationActor
+  mode : DiscriminationMode
+  groundAssessments : List Section9EvidenceGroundAssessment
+  atLeastOneGround : groundAssessments ≠ []
+
+def Section9EvidenceActorBoundClaim.hasStateRoute
+    {Person : Type} (d : Section9EvidenceActorBoundClaim Person) : Prop :=
+  d.discriminatorActor.isStateActor = true
+
+def Section9EvidenceActorBoundClaim.hasSection9FourPersonRoute
+    {Person : Type} (d : Section9EvidenceActorBoundClaim Person) : Prop :=
+  d.discriminatorActor.isPersonForSection9Four = true
+
+def Section9EvidenceActorBoundClaim.hasSection8TwoApplicableExtent
+    {Person : Type} (d : Section9EvidenceActorBoundClaim Person) : Prop :=
+  d.discriminatorActor.section8TwoHorizontalApplicability
+
+def Section9EvidenceActorBoundClaim.hasGroundSpecificUnfairDiscrimination
+    {Person : Type} (d : Section9EvidenceActorBoundClaim Person) : Prop :=
+  ∃ assessment, assessment ∈ d.groundAssessments ∧
+    assessment.discriminationEstablished ∧ assessment.unfairnessEstablished
+
+def Section9EvidenceActorBoundClaim.prohibitedOnStateRoute
+    {Person : Type} (d : Section9EvidenceActorBoundClaim Person) : Prop :=
+  d.hasStateRoute ∧ d.hasGroundSpecificUnfairDiscrimination
+
+def Section9EvidenceActorBoundClaim.prohibitedOnPersonRoute
+    {Person : Type} (d : Section9EvidenceActorBoundClaim Person) : Prop :=
+  d.hasSection9FourPersonRoute ∧ d.hasGroundSpecificUnfairDiscrimination
+
+def Section9EvidenceActorBoundClaim.enforceableOnPersonRoute
+    {Person : Type} (d : Section9EvidenceActorBoundClaim Person) : Prop :=
+  d.prohibitedOnPersonRoute ∧ d.hasSection8TwoApplicableExtent
+
+theorem section9_evidence_claim_no_state_route_no_state_prohibition
+    {Person : Type} (d : Section9EvidenceActorBoundClaim Person)
+    (hNoState : d.discriminatorActor.isStateActor = false) :
+    ¬ d.prohibitedOnStateRoute := by
+  intro h
+  have hFalseTrue : false = true := hNoState.symm.trans h.1
+  cases hFalseTrue
+
+theorem section9_evidence_claim_person_route_requires_section8_two_extent
+    {Person : Type} (d : Section9EvidenceActorBoundClaim Person)
+    (hNoExtent : ¬ d.hasSection8TwoApplicableExtent) :
+    ¬ d.enforceableOnPersonRoute := by
+  intro h
+  exact hNoExtent h.2
+
 /-- Person status alone does not establish section 8(2) applicability. -/
 theorem section9_four_person_status_does_not_entail_section8_two_applicability
     {Person : Type} (d : Section9ActorBoundGroundedClaim Person)
