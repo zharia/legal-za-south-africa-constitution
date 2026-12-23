@@ -3402,12 +3402,6 @@ def Section9ActorBoundGroundedClaim.hasSection8TwoApplicableExtent
     {Person : Type} (d : Section9ActorBoundGroundedClaim Person) : Prop :=
   d.discriminatorActor.section8TwoHorizontalApplicability
 
-/-- A section 9(4) prohibition route and the section 8(2) question whether
-the relevant right binds this private actor are distinct inquiries. -/
-def Section9ActorBoundGroundedClaim.enforceableOnPersonRoute
-    {Person : Type} (d : Section9ActorBoundGroundedClaim Person) : Prop :=
-  d.prohibitedOnPersonRoute ∧ d.hasSection8TwoApplicableExtent
-
 def Section9ActorBoundGroundedClaim.hasStateRoute
     {Person : Type} (d : Section9ActorBoundGroundedClaim Person) : Prop :=
   d.discriminatorActor.isStateActor = true
@@ -3428,6 +3422,12 @@ def Section9ActorBoundGroundedClaim.prohibitedOnStateRoute
 def Section9ActorBoundGroundedClaim.prohibitedOnPersonRoute
     {Person : Type} (d : Section9ActorBoundGroundedClaim Person) : Prop :=
   d.hasSection9FourPersonRoute ∧ d.hasGroundSpecificUnfairDiscrimination
+
+/-- A section 9(4) prohibition route and the section 8(2) question whether
+the relevant right binds this private actor are distinct inquiries. -/
+def Section9ActorBoundGroundedClaim.enforceableOnPersonRoute
+    {Person : Type} (d : Section9ActorBoundGroundedClaim Person) : Prop :=
+  d.prohibitedOnPersonRoute ∧ d.hasSection8TwoApplicableExtent
 
 /-- Clause-specific Section 9(3) claim. The discriminator's own actor
 classification must establish State capacity. -/
