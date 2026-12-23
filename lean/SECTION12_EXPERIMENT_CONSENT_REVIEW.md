@@ -87,20 +87,51 @@ The Lean assessment records, independently:
 
 These are evidence dimensions for review, not a declaration of an exhaustive constitutional test. A signature alone does not prove comprehension, voluntariness or disclosure. Conversely, the model does not decide every legally permissible route where a participant cannot personally consent.
 
-Further formalisation remains required for ongoing consent, withdrawal, therapeutic/non-therapeutic distinctions, data/specimen reuse, incidental findings, emergency/deferred consent, and capacity/representation. The Guidelines' version history must be tracked: v3.2 includes May 2026 changes, including removal of section 4.3.2 on heritable human genome editing pending further stakeholder engagement.
+Further formalisation remains required for ongoing consent, withdrawal, data/specimen reuse, incidental findings, emergency/deferred consent, and capacity/representation. The distinct statutory therapeutic and non-therapeutic minor pathways are now separately modelled in Lean; their legal application and the guideline/statute tensions remain under review. The Guidelines' version history must be tracked: v3.2 includes May 2026 changes, including removal of section 4.3.2 on heritable human genome editing pending further stakeholder engagement.
 
-## 7. Authorities and legal currency
+## 7. Minor research: statutory pathways and guidance tensions
 
-The current authority review is primarily statutory and regulatory. The ten-entry `HEALTH_CONSENT_AUTHORITY_REGISTER.tsv` records the NHA provisions, the 2013 amending Act, the enacted-but-uncommenced NHI Act and its targeted NHA Schedule effect, R.719 Regulations, 2024 Guidelines and three bounded case-law references. The register deliberately distinguishes authority types and limits the case-law entries: *Castell* concerns treatment disclosure; *Broude* expressly did not decide its correctness; *Oliver* did not decide a section 12(2)(c) merits claim.
+### 7.1 National Health Act section 71
+
+Section 71(2) and section 71(3) create materially different pathways:
+
+- **Therapeutic research (s 71(2)):** the research must be in the minor's best interests, conducted in the prescribed manner, have parent/guardian consent, and—if the minor is capable of understanding—the minor's consent.
+- **Non-therapeutic research (s 71(3)(a)):** the research must be conducted in the prescribed manner and have ministerial consent, parent/guardian consent and—if the minor is capable of understanding—the minor's consent.
+- **Ministerial limits (s 71(3)(b)):** the Minister may not consent where the objectives can be achieved with adults; the research is not likely to improve scientific understanding of the minor's condition to the extent of significant benefit to the minor or other minors; the reasons for consent are contrary to public policy; the research poses significant risk; or some risk exists without potential benefit significantly outweighing it.
+
+The statutory text uses the word "consent" for the minor where capable. The 2024 Guidelines note that, generally, a minor provides assent unless a statutory exception applies. This terminology difference is recorded rather than silently harmonised.
+
+### 7.2 GN R.719 and ministerial delegation
+
+The 2014 Regulations define therapeutic research by the prospect of direct benefit to the participant and non-therapeutic research by the absence of direct benefit to that participant coupled with the prospect of generalisable knowledge. Regulation 4.1 provides safeguards for research with minors, including adult-participant suitability and risk/benefit thresholds. Regulation 7 requires ministerial consent under s 71(3)(a)(ii), or consent from a delegated authority under s 92(a), for non-therapeutic research with minors. The protocol is first reviewed by a registered HREC; the minister/delegate then considers the additional ministerial-consent application. The Regulations commenced on publication, 19 September 2014.
+
+The official NHREC **2015 Operational Guidelines for Ministerial Consent** state that the Minister delegated the power to RECs that passed the audit and achieved full NHREC registration. They say therapeutic minor research does not require this additional ministerial review. The Guidelines are operational guidance, not the instrument of delegation itself. The actual s 92(a) delegation instrument(s), and current delegation status of each REC exercising the power, remain to be verified. The 2015 document itself refers to law reform of s 71 as a medium-term objective; it is not an amendment.
+
+### 7.3 2024 Guidelines: independent minor choice
+
+The 2024 Guidelines distinguish parental permission from the minor's own choice. Section 3.2.2.2 says parental/guardian permission is sought for the child to be approached, but the factual decision whether to participate belongs to the child; a child who declines cannot be overridden by a parent. Section 3.2.2.4 contemplates REC-approved independent choice, especially for older adolescents (generally 16 years and older) in sensitive contexts, usually only for minimal-risk research, supported by community engagement and documented justification. It says the REC may waive written parental permission.
+
+**Unresolved statutory tension:** sections 71(2)(c) and 71(3)(a)(iii) expressly require parent/guardian consent; where the minor can understand, the adjacent provisions also require the minor's consent. The Guidelines' independent-choice route and parental-permission waiver cannot simply be treated as an implied amendment or automatic exception to those statutory requirements. The legal source and scope of any exception under the Act must be established. The Lean model records independent choice/REC waiver separately and does not treat either as satisfying the statutory parent/guardian-consent field.
+
+The same discipline applies to the 2024 Guidelines' general waiver and alternative-format provisions: they expressly acknowledge that the NHA requires written consent. A REC decision to approve oral consent or a waiver is not, without further legal analysis, proof that the statutory s 71 written-consent condition has been displaced.
+
+### 7.4 Bounded modelling result
+
+The Lean module now contains a separate Section71MinorResearchSafeguards record for the two statutory pathways and the five ministerial non-consent restrictions. It includes theorem boundary checks for the parent/minor consent gates and the adult-alternative/significant-risk bars. A separate Section71MinorGuidelineDeparture record prevents independent minor choice or a parental-permission waiver from being silently conflated with statutory consent. These are structural tests of the recorded requirements, not factual determinations or a complete interpretation of the Children’s Act, POPIA, s 92 delegation law, or all research regulations.
+
+## 8. Authorities and legal currency
+
+The current authority review is primarily statutory and regulatory. The eleven-entry `HEALTH_CONSENT_AUTHORITY_REGISTER.tsv` records the NHA provisions, the 2013 amending Act, the enacted-but-uncommenced NHI Act and its targeted NHA Schedule effect, R.719 Regulations, 2024 Guidelines and three bounded case-law references. The register deliberately distinguishes authority types and limits the case-law entries: *Castell* concerns treatment disclosure; *Broude* expressly did not decide its correctness; *Oliver* did not decide a section 12(2)(c) merits claim.
 
 No binding Constitutional Court test for the full scope of "medical or scientific experiments" or "informed consent" has been established by this initial review. That is an outstanding research task, not a premise silently filled by the model.
 
-## 8. Source-reconciliation result (23 December 2026)\n\nThe targeted amendment/commencement trace is now recorded in the canonical ten-entry authority register. Sections 11 and 71 both commenced on 1 March 2012 under Proclamation 11 of 2012. The 2013 National Health Amendment Act did not amend either provision. The NHI Act 20 of 2023 contains future amendments to the NHA but its Schedule does not amend either section 11 or section 71; section 59 makes the Act commencement-proclamation dependent, and the official Government portal currently records it as 'To be proclaimed'.\n\n**Bounded result:** the source record supports continuing to model the original NHA text of ss 11 and 71 as operative for this review, subject to their regulations and later delegated instruments. It does not support calling the entire NHA fully consolidated or treating the NHI Act's future amendments as currently operative. The source gap is narrowed, not closed.\n\n## 9. Outstanding work
+## 9. Source-reconciliation result (23 December 2026)\n\nThe targeted amendment/commencement trace is now recorded in the canonical ten-entry authority register. Sections 11 and 71 both commenced on 1 March 2012 under Proclamation 11 of 2012. The 2013 National Health Amendment Act did not amend either provision. The NHI Act 20 of 2023 contains future amendments to the NHA but its Schedule does not amend either section 11 or section 71; section 59 makes the Act commencement-proclamation dependent, and the official Government portal currently records it as 'To be proclaimed'.\n\n**Bounded result:** the source record supports continuing to model the original NHA text of ss 11 and 71 as operative for this review, subject to their regulations and later delegated instruments. It does not support calling the entire NHA fully consolidated or treating the NHI Act's future amendments as currently operative. The source gap is narrowed, not closed.\n\n## 10. Outstanding work
 
 1. Obtain or reconstruct a fully consolidated NHA text with provision-level provenance. The targeted check found no amendment to ss 11 or 71 in Act 12 of 2013 or the uncommenced NHI Act Schedule, but this is not a complete Act-wide consolidation or proof that every relevant delegated instrument has been found.
-2. Extract the full 2024 Guidelines provisions on consent, capacity, vulnerable participants, withdrawal, waiver and research with minors/adults lacking decision-making capacity.
-3. Formalise the distinct section 71 therapeutic and non-therapeutic minor pathways, including the statutory limits on Ministerial consent.
-4. Review binding and persuasive case law on experimentation, consent, bodily integrity, capacity, waiver and withdrawal.
-5. Determine the legal boundary between clinical treatment, innovation, clinical trials, research, and medical/scientific experimentation without assuming they are coextensive.
-6. Reconcile sections 8, 12(2)(b), 12(2)(c), 36 and 37(5), and the applicable statutory regimes.
-7. Keep clause status `PARTIAL / HISTORICAL_SOURCE_ONLY` until source reconciliation, doctrine review and independent legal review are complete.
+2. Verify the actual Ministerial delegation instrument(s) under s 92(a), and the current authority of individual RECs to grant ministerial consent under s 71(3)(a)(ii).
+3. Complete legal analysis of the tension between s 71's parental/minor consent wording and the 2024 Guidelines' independent minor-choice and parental-permission waiver route; check the Children’s Act and POPIA interfaces.
+4. Extract and formalise the remaining 2024 Guidelines provisions on consent, capacity, vulnerable participants, withdrawal, waiver and research with adults lacking decision-making incapacity.
+5. Review binding and persuasive case law on experimentation, consent, bodily integrity, capacity, waiver and withdrawal.
+6. Determine the legal boundary between clinical treatment, innovation, clinical trials, research, and medical/scientific experimentation without assuming they are coextensive.
+7. Reconcile sections 8, 12(2)(b), 12(2)(c), 36 and 37(5), and the applicable statutory regimes.
+8. Keep clause status `PARTIAL / HISTORICAL_SOURCE_ONLY` until source reconciliation, doctrine review and independent legal review are complete.
