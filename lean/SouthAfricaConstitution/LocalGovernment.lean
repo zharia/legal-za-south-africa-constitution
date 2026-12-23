@@ -172,8 +172,40 @@ def MunicipalBylawConflict.validityRule
   (c.conflictsWithHigherSphereLegislation ∧
     ¬ c.higherSphereLegislationInoperativeUnderSection149 →
       c.bylawInvalidWhileHigherLawOperative) ∧
-  (c.higherSphereLegislationInoperativeUnderSection149 →
-    c.bylawTreatedAsValidWhileHigherLawInoperative)
+  (c.conflictsWithHigherSphereLegislation ∧
+    c.higherSphereLegislationInoperativeUnderSection149 →
+      c.bylawTreatedAsValidWhileHigherLawInoperative)
+
+theorem section156_3_conflicting_bylaw_is_valid_during_section149_inoperability
+    (c : MunicipalBylawConflict) (h : c.validityRule)
+    (hConflict : c.conflictsWithHigherSphereLegislation)
+    (hInoperative : c.higherSphereLegislationInoperativeUnderSection149) :
+    c.bylawTreatedAsValidWhileHigherLawInoperative :=
+  h.2 ⟨hConflict, hInoperative⟩
+
+/-- Section 156(3)'s temporary-validity rule is not triggered merely
+because some higher-sphere legislation is inoperative: a conflict with that
+legislation is also required. -/
+def section156_3_inoperative_without_conflict_countermodel :
+    MunicipalBylawConflict :=
+  { conflictsWithHigherSphereLegislation := False
+    higherSphereLegislationInoperativeUnderSection149 := True
+    bylawInvalidWhileHigherLawOperative := False
+    bylawTreatedAsValidWhileHigherLawInoperative := False }
+
+theorem section156_3_inoperability_without_conflict_satisfies_rule :
+    section156_3_inoperative_without_conflict_countermodel.validityRule := by
+  unfold MunicipalBylawConflict.validityRule
+    section156_3_inoperative_without_conflict_countermodel
+  constructor
+  · intro h
+    exact False.elim h.1
+  · intro h
+    exact False.elim h.1
+
+theorem section156_3_inoperability_without_conflict_does_not_validate_bylaw :
+    ¬ section156_3_inoperative_without_conflict_countermodel.bylawTreatedAsValidWhileHigherLawInoperative := by
+  rfl
 
 /-- Section 156(4): assignment of Part A functional-area administration
 requires local necessity, effectiveness, capacity and agreement. -/
