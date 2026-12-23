@@ -3,7 +3,7 @@
 - Reviewed the official Nursing Act 33 of 2005 Gazette PDF, including section 31. Added `NursingActSection31RegistrationGate` and `NursingActSection31ChoiceImpactAssessment` to `Rights/Detailed.lean`.
 - The Lean model records the section 31(1)–(2) registration prerequisite, including Gazette-created registration categories and the section 37 exception. A second theorem bridges the statutory gate to the section 22 legal-barrier evidence route only where the person seeks to practise, lacks recognised registration, has no section 37 exception, and an objective assessment supports negative impact.
 - This is a bounded statutory transcription, not a finding that the registration gate is unconstitutional. The employer, protected-title, registration-criteria, removal/restoration, CPD, community-service, discipline and appeal provisions remain outside this increment.
-- Integrated CI for code commit `dba81ddddad90ea53762a8d250dda7b84a2d7d5f` has been triggered; verification pending.
+- Integrated CI for code commit `dba81ddddad90ea53762a8d250dda7b84a2d7d5f` passed in [workflow 51338487330](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51338487330). All 37 Lean jobs completed; the log also confirms 33 Constitutional Court authority records, all 239 Chapter 2 records, 243 section records, 1,700 clause/text records, exact 1,555-item remediation parity and the 101-effect amendment replay. Six source-heading defects remain explicit.
 
 ## 23 December 2026 — Separate health-profession statutes and NHI commencement update
 
