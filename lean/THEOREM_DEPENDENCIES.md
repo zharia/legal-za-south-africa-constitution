@@ -1307,3 +1307,17 @@ The cleanup and guard changes passed full Lean CI on commit `b4b312fc9bb0277f38e
 
 
 The source comments were corrected and compiled on `de878a2a7a55551e4e7a34e22071242e6c45d9b0`; full Lean CI passed in [workflow 51261225108](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51261225108). The evidence-bearing claim is the canonical clause-wrapper path; the integrated model is historical compatibility only.
+
+
+## Section 12 — section 37(5) protected-extent mapping
+
+The detailed section 12 model maps only three component guarantees to the section 37(5) non-derogable extent register: section 12(1)(d) freedom from torture; section 12(1)(e) freedom from cruel, inhuman or degrading treatment or punishment; and section 12(2)(c) no medical or scientific experiment without informed consent. The remaining section 12 components map to no non-derogable extent in this model.
+
+Proof anchors:
+- `section12_non_derogable_extent_catalogue_has_three_entries`
+- `section12_non_derogable_extent_catalogue_is_duplicate_free`
+- `section12_freedom_security_non_derogable_mapping_is_exact`
+- `section12_integrity_non_derogable_mapping_is_exact`
+- `section12_non_derogable_extents_are_section37_protected`
+
+The dependency guard requires all five anchors. This formalises the cross-reference between section 12 and the section 37(5) table only; it does not elevate the section 12 clause audit from PARTIAL / HISTORICAL_SOURCE_ONLY or settle interpretation and limitations doctrine.
