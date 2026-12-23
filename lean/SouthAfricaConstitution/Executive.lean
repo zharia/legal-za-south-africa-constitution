@@ -1,4 +1,5 @@
 import Lean
+import SouthAfricaConstitution.Schedules
 
 /-!
 # Chapter 5: The President and National Executive
@@ -9,6 +10,8 @@ constitutional thresholds and temporal conditions explicit.
 -/
 
 namespace SouthAfricaConstitution.Executive
+
+open SouthAfricaConstitution.Schedules
 
 /-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:Actor` and `ZA-CONST:Duty`. Section 83: constitutional office and core obligations of the President. -/
 structure PresidentialOffice where
@@ -103,6 +106,64 @@ def NationalExecutiveAuthority.valid
   a.preparationAndInitiationOfLegislation ∧
   a.otherConstitutionalOrStatutoryExecutiveFunction
 
+/-- A concrete valid Schedule 3 Part A process for a presidential
+single-candidate election. The reusable process supplies the detailed
+Schedule 3 nomination and single-candidate branch; section 86 separately
+supplies the constitutional candidate, occasion, presiding and timing rules. -/
+def section86_schedule3_presidential_single_candidate_process :
+    Schedule3ElectionProcess where
+  coveredElection := .nationalAssemblyPresident
+  meetingConstitutedUnderApplicableConstitutionalAndHouseRules := True
+  presidingPersonAuthorisedForForum := True
+  allNominatedCandidatesMeetApplicableConstitutionalEligibility := True
+  nominationFormalities := {
+    forum := .nationalAssembly
+    nominationFormPrescribedByChiefJusticeRules := True
+    signedByTwoNationalAssemblyMembers := True
+    nationalAssemblySignatoriesAreMembers := True
+    signedOnBehalfOfTwoProvincialDelegations := False
+    ncopSignatoriesAuthorisedByProvincialDelegations := False
+    signedByTwoRelevantProvincialLegislatureMembers := False
+    provincialLegislatureSignatoriesAreMembers := False
+    candidateAcceptsInWriting := True
+  }
+  nomination := {
+    nominationsCalledAtMeeting := True
+    requiredTwoMemberOrDelegationNominations := True
+    candidateAcceptsNominationInWriting := True
+    candidateNamesAnnouncedWithoutDebate := True
+  }
+  candidateCount := 1
+  singleCandidateElection := some {
+    candidateCount := 1
+    presidingPersonDeclaresCandidateElected := True
+  }
+  contestedElection := none
+
+theorem section86_schedule3_presidential_process_is_valid :
+    section86_schedule3_presidential_single_candidate_process.valid := by
+  simp [Schedule3ElectionProcess.valid,
+    Schedule3NominationFormalities.valid,
+    Schedule3NominationFormalities.signatureRouteValid,
+    ElectionNomination.valid,
+    Schedule3SingleCandidateElection.valid,
+    section86_schedule3_presidential_single_candidate_process]
+
+/-- Schedule 3 Part A item 9: the Chief Justice's rules cover meeting
+procedure, presiding/assistance duties, nomination forms and voting, and
+must be made known as the Chief Justice determines. -/
+def section86_schedule3_presidential_rules : Schedule3Rulemaking where
+  chiefJusticePrescribesMeetingProcedure := True
+  chiefJusticePrescribesPresidingAndAssistanceDuties := True
+  chiefJusticePrescribesNominationForm := True
+  chiefJusticePrescribesVotingMethod := True
+  rulesMadeKnownAsChiefJusticeDetermines := True
+
+theorem section86_schedule3_presidential_rules_are_valid :
+    section86_schedule3_presidential_rules.valid := by
+  simp [Schedule3Rulemaking.valid,
+    section86_schedule3_presidential_rules]
+
 /-- Section 86: the National Assembly elects the President from among its
 members; a vacancy election is held within 30 days. -/
 structure PresidentialElection where
@@ -114,7 +175,8 @@ structure PresidentialElection where
   chiefJusticePresides : Prop
   anotherJudgePresides : Prop
   anotherJudgeDesignatedByChiefJustice : Prop
-  schedule3PartAElectionProcedureApplied : Prop
+  schedule3Process : Schedule3ElectionProcess
+  schedule3Rules : Schedule3Rulemaking
 
 def PresidentialElection.valid (e : PresidentialElection) : Prop :=
   e.electedByNationalAssembly ∧ e.electedFromAmongAssemblyMembers ∧
@@ -122,7 +184,8 @@ def PresidentialElection.valid (e : PresidentialElection) : Prop :=
   (e.fillsPresidentialVacancy → e.vacancyElectionWithinDays ≤ 30) ∧
   (e.chiefJusticePresides ∨
     (e.anotherJudgePresides ∧ e.anotherJudgeDesignatedByChiefJustice)) ∧
-  e.schedule3PartAElectionProcedureApplied
+  e.schedule3Process.coveredElection = .nationalAssemblyPresident ∧
+  e.schedule3Process.valid ∧ e.schedule3Rules.valid
 
 /-- The First Amendment's Schedule 2 item 1 wording expressly covers both
 the President and Acting President. -/
@@ -831,7 +894,8 @@ def section86_vacancy_election_within_deadline : PresidentialElection where
   chiefJusticePresides := True
   anotherJudgePresides := False
   anotherJudgeDesignatedByChiefJustice := False
-  schedule3PartAElectionProcedureApplied := True
+  schedule3Process := section86_schedule3_presidential_single_candidate_process
+  schedule3Rules := section86_schedule3_presidential_rules
 
 theorem section86_vacancy_election_within_deadline_is_valid :
     section86_vacancy_election_within_deadline.valid := by
@@ -849,7 +913,8 @@ def section86_election_without_authorised_occasion : PresidentialElection where
   chiefJusticePresides := True
   anotherJudgePresides := False
   anotherJudgeDesignatedByChiefJustice := False
-  schedule3PartAElectionProcedureApplied := True
+  schedule3Process := section86_schedule3_presidential_single_candidate_process
+  schedule3Rules := section86_schedule3_presidential_rules
 
 theorem section86_election_without_authorised_occasion_is_invalid :
     ¬ section86_election_without_authorised_occasion.valid := by
@@ -867,7 +932,8 @@ def section86_undesignated_judge_presides : PresidentialElection where
   chiefJusticePresides := False
   anotherJudgePresides := True
   anotherJudgeDesignatedByChiefJustice := False
-  schedule3PartAElectionProcedureApplied := True
+  schedule3Process := section86_schedule3_presidential_single_candidate_process
+  schedule3Rules := section86_schedule3_presidential_rules
 
 theorem section86_undesignated_judge_presides_is_invalid :
     ¬ section86_undesignated_judge_presides.valid := by
@@ -885,7 +951,8 @@ def section86_election_without_schedule3_procedure : PresidentialElection where
   chiefJusticePresides := True
   anotherJudgePresides := False
   anotherJudgeDesignatedByChiefJustice := False
-  schedule3PartAElectionProcedureApplied := False
+  schedule3Process := section86_schedule3_presidential_single_candidate_process
+  schedule3Rules := section86_schedule3_presidential_rules
 
 theorem section86_election_without_schedule3_procedure_is_invalid :
     ¬ section86_election_without_schedule3_procedure.valid := by
@@ -903,7 +970,8 @@ def section86_vacancy_election_after_deadline : PresidentialElection where
   chiefJusticePresides := True
   anotherJudgePresides := False
   anotherJudgeDesignatedByChiefJustice := False
-  schedule3PartAElectionProcedureApplied := True
+  schedule3Process := section86_schedule3_presidential_single_candidate_process
+  schedule3Rules := section86_schedule3_presidential_rules
 
 theorem section86_vacancy_election_after_deadline_is_invalid :
     ¬ section86_vacancy_election_after_deadline.valid := by
@@ -921,7 +989,8 @@ def section86_non_member_elected : PresidentialElection where
   chiefJusticePresides := True
   anotherJudgePresides := False
   anotherJudgeDesignatedByChiefJustice := False
-  schedule3PartAElectionProcedureApplied := True
+  schedule3Process := section86_schedule3_presidential_single_candidate_process
+  schedule3Rules := section86_schedule3_presidential_rules
 
 theorem section86_non_member_elected_is_invalid :
     ¬ section86_non_member_elected.valid := by
