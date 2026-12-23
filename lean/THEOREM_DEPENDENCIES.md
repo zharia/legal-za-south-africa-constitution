@@ -2977,3 +2977,10 @@ These authorities do not establish one universal operational-risk formula.
 The positive duty and reasonable measures inquiry remains context-sensitive.
 The model deliberately avoids hard-coding a single foreseeability or
 immediacy threshold as a universal rule.
+
+The contextual positive-protection review now records explicit assessment of
+the section 7(2) duty to protect, the applicability of section 205(3)'s police
+mandate, and whether section 39(2) common-law development is implicated.
+These are assessment flags, not presumptions that section 205(3) applies to
+every State institution or that every case requires common-law development.
+The source and scope of any case-specific duty remain legal inputs.
