@@ -4203,3 +4203,6 @@ The Dental Technicians Act registration/practice gate and National Higher Diplom
 
 
 The Dental Technicians Act amendment reconciliation corrects the preliminary 1979-text reading: section 27(6), as substituted by Act 43 of 1997, requires a National Higher Diploma in Dental Technology for independent practice, subject to grandfathering, rather than the original three-year employment condition. The 2004 Act's restricted-registration s 23A is not treated as operative because only ss 3 and 4 are recorded as commenced. The corrected audit/register documentation passed [CI 51340593099](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51340593099) with the complete 37-job build and repository guards green.
+
+
+The final documentation corrections were also verified by [CI 51340942794](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51340942794) and [CI 51340965826](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51340965826). Both full runs passed: 37 Lean jobs; 33 case-law records; 239 Chapter 2 numbered records; 243 section records; 1,700 clause/text records; exact 1,555-entry remediation parity; and 101 constitutional amendment-replay effects. Six source-heading defects remain open.
