@@ -5091,3 +5091,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated all four section 93 audit rows and synchronized the corresponding remediation-queue rows.
 - Source: Department of Justice and Constitutional Development, Constitution, section 93, https://www.justice.gov.za/constitution/chp05.html (accessed 23 December 2026).
 - Code commit: 36bee8438cc6ef8e7f2305b5926dc21e83538056. Audit commit: 98e906f7cc81e37217d892107b6302e46693f384. Queue commit: 06232330962d9c3f19a307c10f34724bee29ab2d. Exact-head CI pending.
+
+
+## 23 December 2026 — Section 100(2)(b): NCOP disapproval terminates intervention
+
+- Found a temporal loophole in the section 100 intervention predicate: it prohibited continuation after NCOP disapproval only while the model's current elapsed-day count was still at or below 180. That allowed a previously disapproved intervention to be represented as continuing after day 180.
+- Corrected the predicate so any NCOP disapproval within the 180-day period bars continuation, irrespective of the later elapsed-day count. The separate end-of-period rule still bars continuation after day 180 where approval was not obtained.
+- Added a theorem proving termination after disapproval, a valid ended-intervention record, a countermodel for continuation after prior disapproval, and a countermodel for continuation after day 180 without approval.
+- Updated section 100(2)(b) audit links and synchronized all twelve section 100 remediation-queue rows.
+- Source: Department of Justice and Constitutional Development, Constitution, section 100(2)(b), https://www.justice.gov.za/constitution/chp05.html (accessed 23 December 2026).
+- Code commits: fd10d8f77e61f5b97ba07feb2f5ee4a50a743a9a and fca6c596c53ae47ca240e08788f1e37ca6464741. Audit commit: 007bb9ddf0466a84ea16f46435668b592898f365. Queue commit: fc46521e80402807558bfa819b5f4467aca3f6cb. Exact-head CI pending.
