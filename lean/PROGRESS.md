@@ -4877,3 +4877,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Linked the countermodel and both proofs to the section 160(3) clause-audit entry. This makes the distinction between ordinary decisions and by-law decisions executable rather than merely descriptive.
 - This is a model-level counterexample, not a finding about any actual municipal vote. The clause remains PARTIAL pending full source and legal review.
 - Lean verification for the new code commit is pending; no success is claimed until the exact build result is available.
+
+
+## 23 December 2026 — Chapter 7 section 162: enforceability of municipal by-laws
+
+- Added two countermodels separating the two cumulative constitutional preconditions for enforcement: publication in the relevant provincial official gazette and public accessibility.
+- Proved that gazette publication without public accessibility is insufficient for enforceability.
+- Proved that public accessibility without gazette publication is likewise insufficient.
+- Linked both countermodels to the section 162(1) and 162(3) audit records. The existing municipal-request/publication duty remains separately modelled.
+- The clause records remain PARTIAL: the model does not decide the sufficiency of particular publication methods, accessibility in a concrete case, commencement, or the validity of any actual by-law.
+- Lean verification for the new code commit is pending.
