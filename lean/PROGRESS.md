@@ -4990,3 +4990,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated the section 149 clause-audit link and operative-rule assessment. The clause remains PARTIAL pending case-specific conflict determination and broader legal review.
 - Source: Department of Justice and Constitutional Development, Constitution, section 149, https://www.justice.gov.za/legislation/constitution/chp06.html (accessed 23 December 2026).
 - Code commit: 39400da17d2460525bcac8cc58da0b6e512ff45f. Audit commit: 90562f2126268ece7298f5f4048c3689eefadc9d. Exact-head Lean CI is not yet available; no successful build is claimed.
+
+
+## 23 December 2026 — Section 141 motion types and Chapter 7 parser repair
+
+- Tightened section 141 so a no-confidence motion must have exactly one of the two constitutional targets: the Executive Council excluding the Premier, or the Premier. A motion with neither target or both targets is now rejected by the formal predicate.
+- Added concrete countermodels for both malformed cases and a theorem extracting the exclusive-target condition. The distinct consequences remain: Council-only no confidence requires reconstitution; Premier no confidence requires the Premier and Executive Council to resign.
+- Linked the new model and countermodels to both section 141 audit rows.
+- The preceding exact-head Lean run (51409157413) reached the build and compiled the Provinces module, including the section 146 and 149 changes, but failed in LocalGovernment.lean because an obsolete duplicate documentation comment remained immediately before the replacement section 160 comment. Removed that parser defect; a fresh exact-head build is required.
+- Code commits: db190a2fd465d84caf4d968dd18aee9241aa5cc5 (section 141 model) and 045c50640a122f1b68b05196dc91037bc2d875fa (Chapter 7 parser repair). Audit commit: 81540035f4633c68fe9af3a1144107fcb7b1a24b. Exact-head CI pending.
