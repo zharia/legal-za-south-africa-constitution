@@ -1,3 +1,10 @@
+## 23 December 2026 — Pharmacy ownership and GPP training instrument tranche
+
+- Added GN7854/2026 as a pending consultant-pharmacy ownership proposal; not operative without a final instrument.
+- Clause-mapped BN978/2026: training premises must meet exposure and inspection criteria, and tutor registration must be linked to an approved training pharmacy. Move or ownership change lapses the training approval.
+- Added BN977/982 GPP proposals, BN975 disciplinary proposal, BN952 anti-fronting proposal, BN955 good-standing certificate proposal, BN965/966 cross-professional training proposals, BN972 proposed fees and BN1017 later fee instrument.
+- The Pharmacy Act remains partial; proposal/final status and full fee chain require further reconciliation. No Lean declaration added.
+
 ## 23 December 2026 — HPA qualification clause mapping
 
 - GN7893/2026 now clause-mapped: optometrist registration requires listed qualification plus the Professional Board's national examination; GN7442 remains a separate additional-qualification registration instrument.
