@@ -4292,3 +4292,63 @@ theorem section20_no_citizen_may_be_deprived
     (person : Person) (hCitizen : r.isCitizen person) :
     ¬ r.deprivationOfCitizenship person :=
   r.noCitizenIsDeprived person hCitizen
+
+
+/-! ## Section 21: freedom of movement and residence
+
+Section 21 separates rights held by everyone (movement and departure) from
+rights expressly reserved to citizens (entry, remaining, residence within the
+Republic, and a passport). These holder distinctions are preserved rather
+than flattened into one universal entitlement.
+-/
+
+inductive Section21Right where
+  | freedomOfMovement
+  | leaveRepublic
+  | enterRepublic
+  | remainInRepublic
+  | resideAnywhereInRepublic
+  | passport
+  deriving DecidableEq, Repr
+
+def section21Rights : List Section21Right :=
+  [.freedomOfMovement, .leaveRepublic, .enterRepublic,
+   .remainInRepublic, .resideAnywhereInRepublic, .passport]
+
+/-- The two holder classes and six enumerated guarantees in section 21. -/
+structure Section21MovementRights (Person : Type) where
+  isCitizen : Person → Prop
+  mayMove : Person → Prop
+  mayLeaveRepublic : Person → Prop
+  mayEnterRepublic : Person → Prop
+  mayRemainInRepublic : Person → Prop
+  mayResideAnywhereInRepublic : Person → Prop
+  hasRightToPassport : Person → Prop
+  everyoneMayMove : ∀ person, mayMove person
+  everyoneMayLeaveRepublic : ∀ person, mayLeaveRepublic person
+  everyCitizenMayEnterRemainAndReside : ∀ person,
+    isCitizen person → mayEnterRepublic person ∧
+      mayRemainInRepublic person ∧ mayResideAnywhereInRepublic person
+  everyCitizenHasPassportRight : ∀ person,
+    isCitizen person → hasRightToPassport person
+
+theorem section21_six_right_components_are_distinct_and_source_ordered :
+    section21Rights =
+      [.freedomOfMovement, .leaveRepublic, .enterRepublic,
+       .remainInRepublic, .resideAnywhereInRepublic, .passport] ∧
+    section21Rights.length = 6 ∧ section21Rights.Nodup := by
+  exact ⟨rfl, by rfl, by decide⟩
+
+theorem section21_every_person_has_movement_and_departure_rights
+    {Person : Type} (r : Section21MovementRights Person) (person : Person) :
+    r.mayMove person ∧ r.mayLeaveRepublic person :=
+  ⟨r.everyoneMayMove person, r.everyoneMayLeaveRepublic person⟩
+
+theorem section21_every_citizen_has_entry_residence_and_passport_rights
+    {Person : Type} (r : Section21MovementRights Person) (person : Person)
+    (hCitizen : r.isCitizen person) :
+    r.mayEnterRepublic person ∧ r.mayRemainInRepublic person ∧
+      r.mayResideAnywhereInRepublic person ∧ r.hasRightToPassport person := by
+  obtain ⟨hEnter, hRemain, hReside⟩ :=
+    r.everyCitizenMayEnterRemainAndReside person hCitizen
+  exact ⟨hEnter, hRemain, hReside, r.everyCitizenHasPassportRight person hCitizen⟩
