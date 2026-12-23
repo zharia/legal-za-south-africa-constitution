@@ -138,10 +138,12 @@ def main() -> None:
     if baloyi is None or baloyi["integration_status"] != "INITIAL_REFERENCE_ONLY" or "12(1)(c)" not in baloyi["constitutional_provisions"] or "11" not in baloyi["pinpoint_paragraphs"] or "freedomAndSecurityOfPerson / protect" not in baloyi["model_link"]:
         raise SystemExit("Baloyi must remain a bounded initial authority pointer for the section 12 protect inquiry")
     ab = by_citation.get("[2016] ZACC 43")
-    if ab is None or ab["integration_status"] != "INITIAL_REFERENCE_ONLY" or "12(2)" not in ab["constitutional_provisions"] or "Khampepe J (minority) 65–72" not in ab["pinpoint_paragraphs"] or "Nkabinde J (majority) 307–318" not in ab["pinpoint_paragraphs"]:
+    if ab is None or ab["integration_status"] != "INITIAL_REFERENCE_ONLY" or "12(2)" not in ab["constitutional_provisions"] or "Khampepe J (minority) 63–69, especially para 66" not in ab["pinpoint_paragraphs"] or "Nkabinde J (majority) 307–318" not in ab["pinpoint_paragraphs"]:
         raise SystemExit("AB v Minister of Social Development must preserve separate majority/minority section 12(2) pinpoints")
-    if "not binding ratio" not in ab["limitations"] or "no section 7(2) duty cell assigned" not in ab["model_link"]:
-        raise SystemExit("AB v Minister of Social Development must not elevate minority reasoning or imply a section 7(2) duty holding")
+    if "not binding ratio" not in ab["limitations"] or "no section 7(2) duty cell assigned" not in ab["model_link"] or "does not define medical or scientific experiment or informed consent" not in ab["limitations"]:
+        raise SystemExit("AB v Minister of Social Development must preserve the minority-only s 12(2)(c) observation and unresolved experiment/consent definitions")
+    if "section 12(2)(c)" not in ab["proposition_recorded"] or "majority does not determine the meaning" not in ab["proposition_recorded"]:
+        raise SystemExit("AB v Minister of Social Development must distinguish the minority s 12(2)(c) observation from the majority's s 12(2)(a) holding")
     h_fetal = by_citation.get("[2014] ZACC 34")
     if h_fetal is None or h_fetal["integration_status"] != "INITIAL_REFERENCE_ONLY" or "12(2)(a)" not in h_fetal["constitutional_provisions"] or "12(2)(b)" not in h_fetal["constitutional_provisions"] or "59" not in h_fetal["pinpoint_paragraphs"] or "80" not in h_fetal["pinpoint_paragraphs"]:
         raise SystemExit("H v Fetal Assessment Centre must remain a bounded section 12(2)(a)-(b) contextual authority pointer")
