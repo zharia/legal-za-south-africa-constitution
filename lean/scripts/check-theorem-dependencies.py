@@ -115,6 +115,7 @@ CHAIN_ANCHORS = {
         "section9_three_state_prohibition_source",
         "section9_four_person_prohibition_source",
         "Section9ThreeStateRule",
+        "Section9ThreeStateClaim.prohibited",
         "groundAssessments",
         "assessmentsMatchGrounds",
         "Section9ThreeStateClaim.discriminationOccurred",
