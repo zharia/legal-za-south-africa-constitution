@@ -4589,3 +4589,5 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Rechecked the Twelfth Amendment's split commencement and Schedule 1A map-reference list. Section 103(3) commenced on publication; the main amendment had separate proclamation commencement. Map references are verified as printed, but the external map sheets and geometry remain unverified.
 - Added `AMENDMENT_A03_A06_A08_A12_RECONCILIATION.md` and `AMENDMENT_JUDICIAL_OVERLAYS.tsv`; indexed both in `lean/README.md`.
 - Exact-head Lean CI for this documentation/replay update is pending; no claim of build success is made until the run completes. The 1,555 PARTIAL clause records and the wider semantic audit remain open.
+
+- Follow-up precision correction: A08-06 now records 20 June 2002 as the Act's publication date and marks a separate Schedule commencement date as not specified in the Act text; its operation is classified as insertion only. The judicial overlay register retains the court-determined operational chronology separately.
