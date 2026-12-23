@@ -1372,7 +1372,7 @@ def section89_inability_removal_without_subsection_two_disqualification : Presid
 
 theorem section89_inability_removal_without_subsection_two_disqualification_is_valid :
     section89_inability_removal_without_subsection_two_disqualification.valid := by
-  simp [PresidentialRemoval.valid,
+  simp [PresidentialRemoval.valid, PresidentialRemovalConsequences.valid,
     section89_inability_removal_without_subsection_two_disqualification]
 
 /-- A serious-misconduct removal must carry both subsection (2)
@@ -1393,7 +1393,7 @@ def section89_serious_misconduct_removal_with_consequences : PresidentialRemoval
 
 theorem section89_serious_misconduct_removal_with_consequences_is_valid :
     section89_serious_misconduct_removal_with_consequences.valid := by
-  simp [PresidentialRemoval.valid,
+  simp [PresidentialRemoval.valid, PresidentialRemovalConsequences.valid,
     section89_serious_misconduct_removal_with_consequences]
 
 /-- A two-thirds threshold is calculated against all Assembly members;
@@ -1414,7 +1414,7 @@ def section89_removal_below_two_thirds : PresidentialRemoval where
 
 theorem section89_removal_below_two_thirds_is_invalid :
     ¬ section89_removal_below_two_thirds.valid := by
-  simp [PresidentialRemoval.valid, section89_removal_below_two_thirds]
+  simp [PresidentialRemoval.valid, PresidentialRemovalConsequences.valid, section89_removal_below_two_thirds]
 
 /-- A removal cannot occur without an adopted National Assembly resolution. -/
 def section89_removal_without_resolution : PresidentialRemoval where
@@ -1433,7 +1433,7 @@ def section89_removal_without_resolution : PresidentialRemoval where
 
 theorem section89_removal_without_resolution_is_invalid :
     ¬ section89_removal_without_resolution.valid := by
-  simp [PresidentialRemoval.valid, section89_removal_without_resolution]
+  simp [PresidentialRemoval.valid, PresidentialRemovalConsequences.valid, section89_removal_without_resolution]
 
 /-- A listed ground must actually be established before removal occurs. -/
 def section89_removal_without_established_ground : PresidentialRemoval where
@@ -1452,7 +1452,7 @@ def section89_removal_without_established_ground : PresidentialRemoval where
 
 theorem section89_removal_without_established_ground_is_invalid :
     ¬ section89_removal_without_established_ground.valid := by
-  simp [PresidentialRemoval.valid,
+  simp [PresidentialRemoval.valid, PresidentialRemovalConsequences.valid,
     section89_removal_without_established_ground]
 
 /-- The constitutional power is permissive: even with a ground, resolution
@@ -1473,7 +1473,7 @@ def section89_conditions_met_but_removal_not_exercised : PresidentialRemoval whe
 
 theorem section89_conditions_met_but_removal_not_exercised_is_valid :
     section89_conditions_met_but_removal_not_exercised.valid := by
-  simp [PresidentialRemoval.valid,
+  simp [PresidentialRemoval.valid, PresidentialRemovalConsequences.valid,
     section89_conditions_met_but_removal_not_exercised]
 
 /-- Subsection (2) applies to a serious constitutional/law violation:
@@ -1494,7 +1494,7 @@ def section89_serious_violation_removal_retains_benefits : PresidentialRemoval w
 
 theorem section89_serious_violation_removal_retains_benefits_is_invalid :
     ¬ section89_serious_violation_removal_retains_benefits.valid := by
-  simp [PresidentialRemoval.valid,
+  simp [PresidentialRemoval.valid, PresidentialRemovalConsequences.valid,
     section89_serious_violation_removal_retains_benefits]
 
 /-- Subsection (2) also bars a person removed for serious misconduct from
@@ -1515,7 +1515,7 @@ def section89_serious_misconduct_removal_serves_publicly : PresidentialRemoval w
 
 theorem section89_serious_misconduct_removal_serves_publicly_is_invalid :
     ¬ section89_serious_misconduct_removal_serves_publicly.valid := by
-  simp [PresidentialRemoval.valid,
+  simp [PresidentialRemoval.valid, PresidentialRemovalConsequences.valid,
     section89_serious_misconduct_removal_serves_publicly]
 
 
