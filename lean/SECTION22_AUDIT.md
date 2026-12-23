@@ -56,3 +56,14 @@ The attempted insertion was rejected by the existing validator because it raised
 6. Verify the new declarations and audit artefact through full Lean CI and repository guards.
 
 No semantic closure or current-law certification is claimed.
+
+
+## Formalisation increment — permissive regulation boundary
+
+Added two Lean declarations immediately after `TradeOccupationProfessionRegulation.permitted`:
+
+- `TradeOccupationProfessionRegulation.noRegulation`, a countermodel with no practice regulation and no claimed statutory authorisation.
+- `section22_regulation_is_not_mandatory`, proving the model does not require every practice to be regulated.
+- `section22_no_regulation_satisfies_regulatory_legality_condition`, proving the unregulated case satisfies the model's legality implication.
+
+This closes a narrow logical ambiguity in the model: a permissive regulation limb must not be read as a universal duty to regulate. It does not establish the validity of any existing regulation, define occupational freedom's full doctrinal scope, or resolve the application of section 36. CI for commit `f3fac06f0f16bd23ed6c001b82a24dda1fe59770` has not yet been located; the declarations remain pending full Lean verification.
