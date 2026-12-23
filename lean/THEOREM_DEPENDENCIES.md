@@ -1175,3 +1175,21 @@ The legacy wrappers were inspected against the integrated claim's required data 
 Accordingly, no implicit or total adapter is sound. The wrappers remain source-compatible legacy views and are not canonical for multi-ground outcomes. A future migration should introduce clause-specific grounded records (or require explicit caller-supplied evidence/assessment correspondence) and prove one-way preservation theorems before replacing existing constructors. The Section 9(3) and Section 9(4) statutory routes must remain separately visible; the generic integrated claim's route disjunction must not erase their clause-specific scope.
 
 This is a structural type audit, not a conclusion about the legal meaning of "State", "person", or the evidential burdens in a particular case.
+
+
+## Section 9: actor-bound clause-specific claim layer (23 December 2026)
+
+Added `Section9ActorBoundGroundedClaim`. Unlike the earlier generic integrated claim, this record stores an actor-classification function keyed by the person identity and obtains the discriminator's classification by applying that function to the actual discriminator. The State and subsection (4) routes can therefore no longer be supplied by an unrelated actor classification.
+
+Added distinct `Section9ThreeGroundedClaim` and `Section9FourGroundedClaim` wrappers. Each requires its own route proof. Both reuse the same per-ground Harksen/fairness assessments, while their prohibited predicates remain route-specific. The shared unfair-discrimination condition still requires one and the same assessment to establish discrimination and unfairness.
+
+Proof anchors:
+- `section9_3_grounded_claim_uses_discriminator_actor`
+- `section9_3_grounded_prohibition_requires_ground_specific_unfair_discrimination`
+- `section9_4_grounded_claim_uses_discriminator_actor`
+- `section9_4_grounded_prohibition_requires_ground_specific_unfair_discrimination`
+- `section9_grounded_routes_remain_independent`
+- `section9_grounded_no_state_route_no_section9_three_prohibition`
+- `section9_grounded_no_person_route_no_section9_four_prohibition`
+
+This is an additional grounded claim layer, not a silent rewrite of the legacy wrappers or the earlier integrated abstraction. The actor-classification function is an explicit legal input; the model does not determine whether a real actor is the State or a person for subsection (4). Nor does this layer decide evidential sufficiency, horizontal applicability, or substantive unfairness. The section-specific wrappers are the preferred representation for new Section 9(3) and 9(4) claims; the generic integrated type remains useful for comparative route reasoning but does not itself bind actor classification to discriminator identity.
