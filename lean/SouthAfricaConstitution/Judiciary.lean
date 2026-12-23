@@ -686,8 +686,7 @@ structure JudicialServiceCommissionAdditionalRules where
   presidentAppointsAllWhenNomineesEqualVacancies : Prop
   consultsProfessionWhenNomineesExceedVacancies : Prop
   appointmentsRepresentProfessionAsWhole : Prop
-  NCOPMembersServeUntilJointReplacementOrVacancy : Prop
-  otherMembersServeUntilReplacedByDesignatingAuthority : Prop
+  memberTenure : JudicialServiceCommissionMemberTenure
   deputyAlternates : JudicialServiceCommissionDeputyAlternates
   optionalAlternateAppointments : List JudicialServiceCommissionAlternateAppointment
 
@@ -709,8 +708,7 @@ def JudicialServiceCommissionAdditionalRules.valid
     j.consultsProfessionWhenNomineesExceedVacancies ∧
     j.appointmentsRepresentProfessionAsWhole ∧
     j.attorneysAppointed = j.attorneyVacancies) ∧
-  j.NCOPMembersServeUntilJointReplacementOrVacancy ∧
-  j.otherMembersServeUntilReplacedByDesignatingAuthority ∧
+  j.memberTenure.valid ∧
   j.deputyAlternates.compliant ∧
   ∀ alternate, alternate ∈ j.optionalAlternateAppointments →
     alternate.permitted
@@ -1231,8 +1229,12 @@ def section178_advocate_vacancies_underfilled :
   presidentAppointsAllWhenNomineesEqualVacancies := True
   consultsProfessionWhenNomineesExceedVacancies := True
   appointmentsRepresentProfessionAsWhole := True
-  NCOPMembersServeUntilJointReplacementOrVacancy := True
-  otherMembersServeUntilReplacedByDesignatingAuthority := True
+  memberTenure := {
+    NCOPMembersStillServing := True
+    NCOPMembersReplacedTogether := False
+    VacancyOccurredInNCOPMemberNumber := False
+    OtherMembersStillServing := True
+    OtherMembersReplacedByDesignatingOrNominatingAuthority := False }
   deputyAlternates := {
     chiefJusticeTemporarilyUnable := False
     deputyChiefJusticeActsAsAlternate := False
@@ -1246,17 +1248,47 @@ theorem section178_underfilled_professional_vacancies_are_invalid :
     section178_advocate_vacancies_underfilled,
     JudicialServiceCommissionDeputyAlternates.compliant]
 
+/-- Section 178(3): NCOP-designated members serve until they are
+replaced together or a vacancy occurs in their number; other members serve
+until replaced by the authority that designated or nominated them. -/
+structure JudicialServiceCommissionMemberTenure where
+  NCOPMembersStillServing : Prop
+  NCOPMembersReplacedTogether : Prop
+  VacancyOccurredInNCOPMemberNumber : Prop
+  OtherMembersStillServing : Prop
+  OtherMembersReplacedByDesignatingOrNominatingAuthority : Prop
+
+def JudicialServiceCommissionMemberTenure.valid
+    (t : JudicialServiceCommissionMemberTenure) : Prop :=
+  (t.NCOPMembersStillServing ↔
+    ¬ t.NCOPMembersReplacedTogether ∧
+      ¬ t.VacancyOccurredInNCOPMemberNumber) ∧
+  (t.OtherMembersStillServing ↔
+    ¬ t.OtherMembersReplacedByDesignatingOrNominatingAuthority)
+
+theorem section178_three_NCOP_member_tenure_ends_on_joint_replacement_or_vacancy
+    (t : JudicialServiceCommissionMemberTenure) (h : t.valid) :
+    (t.NCOPMembersStillServing ↔
+      ¬ t.NCOPMembersReplacedTogether ∧
+        ¬ t.VacancyOccurredInNCOPMemberNumber) :=
+  h.1
+
+theorem section178_three_other_member_tenure_ends_on_replacement
+    (t : JudicialServiceCommissionMemberTenure) (h : t.valid) :
+    (t.OtherMembersStillServing ↔
+      ¬ t.OtherMembersReplacedByDesignatingOrNominatingAuthority) :=
+  h.2
+
 /-- Section 178(5)–(8): membership continuity, profession-sensitive
 appointments and valid optional alternates are governed by the model. -/
 theorem section178_additional_membership_and_alternate_rules
     (j : JudicialServiceCommissionAdditionalRules) (h : j.valid) :
-    j.NCOPMembersServeUntilJointReplacementOrVacancy ∧
-      j.otherMembersServeUntilReplacedByDesignatingAuthority ∧
+    j.memberTenure.valid ∧
       j.deputyAlternates.compliant ∧
       (∀ alternate, alternate ∈ j.optionalAlternateAppointments →
         alternate.permitted) := by
-  rcases h with ⟨_, _, _, _, _, _, hNCOP, hOther, hDeputies, hAlternates⟩
-  exact ⟨hNCOP, hOther, hDeputies, hAlternates⟩
+  rcases h with ⟨_, _, _, _, _, _, hTenure, hDeputies, hAlternates⟩
+  exact ⟨hTenure, hDeputies, hAlternates⟩
 
 /-- Section 179(1)–(4),(6): the national authority's single structure,
 prosecutorial mandate, statutory director allocation, independence and
