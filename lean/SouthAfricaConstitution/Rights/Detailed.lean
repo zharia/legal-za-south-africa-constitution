@@ -1152,36 +1152,38 @@ def Section27SpecialPersonalInformationResearchProcessing.authorisedBySection27_
 /-- POPIA s 4(5) requires both the section 27 and section 35 regimes when the
 child's data is also special personal information. The Chapter 3 processing
 conditions remain applicable, subject to the Act's other provisions. -/
-structure Section4_5ChildSpecialPersonalInformationProcessing where
-  section27 : Section27SpecialPersonalInformationResearchProcessing
-  section35 : Section35ChildResearchDataProcessing
+structure Section4_5ChildSpecialPersonalInformationResearchException where
+  section27ResearchException : Section27SpecialPersonalInformationResearchProcessing
+  section35ResearchException : Section35ChildResearchDataProcessing
 
-def Section4_5ChildSpecialPersonalInformationProcessing.authorisedBySection4_5
-    (a : Section4_5ChildSpecialPersonalInformationProcessing) : Prop :=
-  a.section27.authorisedBySection27_1_d ∧ a.section35.authorisedBySection35_1_d
+def Section4_5ChildSpecialPersonalInformationResearchException.researchExceptionSatisfied
+    (a : Section4_5ChildSpecialPersonalInformationResearchException) : Prop :=
+  a.section27ResearchException.authorisedBySection27_1_d ∧
+    a.section35ResearchException.authorisedBySection35_1_d
 
-theorem section4_5_child_special_personal_information_requires_both_section27_and_section35
-    (a : Section4_5ChildSpecialPersonalInformationProcessing)
-    (h : a.authorisedBySection4_5) :
-    a.section27.authorisedBySection27_1_d ∧ a.section35.authorisedBySection35_1_d :=
+theorem section4_5_child_special_personal_information_research_exception_requires_both_section27_and_section35_research_bases
+    (a : Section4_5ChildSpecialPersonalInformationResearchException)
+    (h : a.researchExceptionSatisfied) :
+    a.section27ResearchException.authorisedBySection27_1_d ∧
+      a.section35ResearchException.authorisedBySection35_1_d :=
   h
 
 /-- A section 35 child-data research basis alone does not satisfy s 4(5) for
 a child's special personal information: the separate s 27 route is absent. -/
-theorem section35_alone_does_not_authorise_child_special_personal_information :
-    ∃ a : Section4_5ChildSpecialPersonalInformationProcessing,
-      a.section35.authorisedBySection35_1_d ∧
-      ¬ a.section27.authorisedBySection27_1_d ∧
-      ¬ a.authorisedBySection4_5 := by
+theorem section35_child_research_exception_alone_does_not_authorise_child_special_personal_information :
+    ∃ a : Section4_5ChildSpecialPersonalInformationResearchException,
+      a.section35ResearchException.authorisedBySection35_1_d ∧
+      ¬ a.section27ResearchException.authorisedBySection27_1_d ∧
+      ¬ a.researchExceptionSatisfied := by
   refine ⟨{
-    section27 := {
+    section27ResearchException := {
       researchPurpose := True
       purposeServesPublicInterest := False
       processingNecessaryForPurpose := False
       obtainingConsentImpossibleOrDisproportionate := False
       sufficientGuaranteesAgainstDisproportionatePrivacyImpact := False
     }
-    section35 := {
+    section35ResearchException := {
       researchPurpose := True
       purposeServesPublicInterest := True
       processingNecessaryForPurpose := True
@@ -1190,7 +1192,7 @@ theorem section35_alone_does_not_authorise_child_special_personal_information :
       nhaSection71ParentOrGuardianConsentSatisfied := False
     }
   }, ?_⟩
-  simp [Section4_5ChildSpecialPersonalInformationProcessing.authorisedBySection4_5,
+  simp [Section4_5ChildSpecialPersonalInformationResearchException.researchExceptionSatisfied,
     Section27SpecialPersonalInformationResearchProcessing.authorisedBySection27_1_d,
     Section35ChildResearchDataProcessing.authorisedBySection35_1_d]
 
