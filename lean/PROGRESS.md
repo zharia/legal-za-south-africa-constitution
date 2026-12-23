@@ -3646,3 +3646,33 @@ Section 12 / section 36 typed integration verification: workflow 51277350922 pas
 Section 12 / section 38 integration: added `Section12PositiveProtectionRemedyAssessment`, linking public-law relief to the section 38 necessity-and-tailoring assessment. Delictual damages remain separate and require wrongfulness, negligence/fault, damage and causation. Added theorem guards proving the public-law remedy gate and that appropriate public-law relief does not itself imply damages liability. Audit and queue declarations synchronised. CI pending.
 
 Section 12 / section 38 remedy integration verified: workflow 51277680242 passed all 37 Lean targets, 239 Chapter 2 source records, theorem dependency checks and the 1,555-entry exact-parity remediation queue. The new public-law remedy route requires section 38 necessity and tailoring; a theorem witness confirms that such relief does not itself imply delictual damages. Deployment pre-check 51277681197 passed; deployment was skipped. No deployment is claimed.
+
+
+## Section 13 — section 37(5)(c) protected-extent audit
+
+Resumed from the existing Section 13 targeted review rather than repeating its
+source/model work. The existing model already represented the three distinct
+section 13 categories and their universal person-level prohibitions. The
+remaining constitutional-text gap was the relationship to the section 37(5)
+non-derogation table.
+
+Added an exact mapping from section 13 slavery and servitude to the two
+protected extents named in section 37(5)(c). Forced labour is deliberately
+mapped to no section 37(5)(c) protected extent: the constitutional table says
+"slavery and servitude", not all three section 13 categories. Added proofs for
+the exact mapping, the two-entry distinct list, membership in the section 37
+protected-extent register, and the absence of a forced-labour mapping.
+
+Updated the Section 13 targeted review row, unnumbered operative-text record
+U006, theorem dependency map and dependency guard. This is strictly a
+Constitution-to-Constitution cross-reference. It does not assert that forced
+labour is otherwise unregulated or automatically derogable in every setting.
+The 101-effect replay of all eighteen enacted Constitutional Amendment Acts
+contains no direct amendment effect targeting section 13; this is not an
+exhaustive finding about indirect or transitional effects.
+
+Section 13 remains `TARGETED_MODEL_REVIEWED / HISTORICAL_SOURCE_ONLY`;
+its substantive category boundaries and fact-specific classification remain
+open. The next sequential Chapter 2 provision is section 14 (privacy); its
+existing model and targeted review are retained as completed work, and only
+the remaining source-text, amendment and cross-clause gaps are to be advanced.
