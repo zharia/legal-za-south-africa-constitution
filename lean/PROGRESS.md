@@ -4370,3 +4370,10 @@ Added lean/SECTION51_230A_SCHEDULE6A_SIXTH_TO_ELEVENTH_CONCORDANCE.md after open
 The concordance explicitly records two important historical-text dependencies: (1) Sixth Amendment Schedule 6 item 16(7) contains office-holder transition, continuation of specified rules and a reference rule; (2) the Eighth Amendment's municipal Schedule 6A becomes Schedule 6B when the Tenth Amendment inserts a distinct Schedule 6A for national/provincial legislatures. The Seventh Act's staggered commencement and the Tenth/Eleventh Acts' proclamation-based commencement remain open for instrument-level verification. The Sixth Act's commencement sentence and the Eleventh Act OCR/section-numbering issue are flagged for page-image verification.
 
 No exact-text equality tests or Lean declarations were added; no pinned source text was modified. Source hashes remain NOT_COMPUTED. The audit document and README were updated to link the new concordance. Latest known CI on the prior milestone commit 55765b1b275c5e8602e27b4aa353ae253d185af7 passed: Lean run 51360821770 and deployment run 51360823105. This new documentation commit still requires CI.
+
+
+### Source-image verification correction — Sixth and Eleventh Amendments
+
+Inspected the final page image of the Sixth Amendment Gazette. Section 21 contains only the short title; despite the compound heading “Short title and commencement”, no commencement sentence appears. Corrected A06 in AMENDMENT_SOURCE_MANIFEST.tsv to record no express commencement clause and to keep the Gazette publication date and DOJ chronology entry separate. This supersedes the earlier provisional note that a commencement sentence still needed checking.
+
+Inspected the Eleventh Amendment Gazette page images. The s 100 amendment is expressly section 2; the OCR omission of the numeral is corrected in the concordance. The section 139 substitution is section 4 and the Act's proclamation clause is section 5. These page-image checks remove the earlier numbering uncertainty. No external commencement inference has been introduced.
