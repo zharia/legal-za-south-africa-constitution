@@ -319,10 +319,43 @@ structure InherentJudicialPower where
   developsCommonLaw : Prop
   takesInterestsOfJusticeIntoAccount : Prop
 
+/-- Section 173 vests the inherent power in the three identified superior
+courts. The vesting of the power is not a command that each court must
+continuously exercise both aspects of it. -/
 def InherentJudicialPower.valid (p : InherentJudicialPower) : Prop :=
-  p.courtIsConstitutionalCourtSCAOrHighCourt ∧
-  p.protectsAndRegulatesOwnProcess ∧ p.developsCommonLaw ∧
-  p.takesInterestsOfJusticeIntoAccount
+  p.courtIsConstitutionalCourtSCAOrHighCourt
+
+/-- When a listed court exercises either inherent power, it must take the
+interests of justice into account. -/
+def InherentJudicialPower.exerciseCompliant
+    (p : InherentJudicialPower) : Prop :=
+  (p.protectsAndRegulatesOwnProcess ∨ p.developsCommonLaw) →
+    p.takesInterestsOfJusticeIntoAccount
+
+theorem section173_inherent_power_vested_in_listed_superior_courts
+    (p : InherentJudicialPower) (h : p.valid) :
+    p.courtIsConstitutionalCourtSCAOrHighCourt := h
+
+theorem section173_exercise_must_take_interests_of_justice_into_account
+    (p : InherentJudicialPower) (h : p.exerciseCompliant)
+    (hExercise : p.protectsAndRegulatesOwnProcess ∨ p.developsCommonLaw) :
+    p.takesInterestsOfJusticeIntoAccount := h hExercise
+
+/-- A listed court possesses the inherent power even where neither aspect
+is being exercised in the represented situation. Section 173 is a vesting
+provision, not a duty to exercise both powers in every case. -/
+def section173_power_without_current_exercise : InherentJudicialPower where
+  courtIsConstitutionalCourtSCAOrHighCourt := True
+  protectsAndRegulatesOwnProcess := False
+  developsCommonLaw := False
+  takesInterestsOfJusticeIntoAccount := False
+
+theorem section173_power_without_current_exercise_is_valid :
+    section173_power_without_current_exercise.valid ∧
+      section173_power_without_current_exercise.exerciseCompliant := by
+  simp [InherentJudicialPower.valid,
+    InherentJudicialPower.exerciseCompliant,
+    section173_power_without_current_exercise]
 
 /-- Section 174: appointment routes for the senior judiciary, other
 Constitutional Court judges, other judges and judicial officers. -/
