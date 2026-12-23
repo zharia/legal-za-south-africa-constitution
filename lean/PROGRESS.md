@@ -5081,3 +5081,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a valid three-Minister example (two from the Assembly, one from outside), an invalid unreconciled-count countermodel, and an invalid three-outside-Minister countermodel. The section 91 audit now states that the Constitution supplies no total-Minister cap in this section; selection discretion and actual appointment facts remain open.
 - Updated all eight section 91 audit rows and synchronized all eight corresponding remediation-queue rows.
 - Code commit: 7c74e53d3e7679b417f74f684612ad68e6fd6f44. Audit commit: 1e80c7475bd7cf30a53db5c677ba5bd85c26a667. Queue commit: f7003b83a22eef5be1c999a46385be07f2b2a6b4. Exact-head CI pending.
+
+
+## 23 December 2026 — Section 93: Deputy Minister appointment count and conditional accountability
+
+- Replaced the section 93 model's incomplete count representation with an explicit total Deputy Minister count reconciled against appointments from the Assembly and appointments from outside it. The outside-Assembly category remains capped at two; zero Deputy Ministers remains a valid configuration because the President's appointment power is permissive.
+- Corrected the subsection (2) accountability representation: the Constitution expressly applies that accountability duty to Deputy Ministers appointed from outside the Assembly, not indiscriminately to every Deputy Minister. The model now activates that duty only when the outside-appointment count is positive.
+- Added a valid zero-appointment case, a valid mixed appointment case, an invalid count-mismatch countermodel, and an invalid three-outside-Deputy-Minister countermodel. Added the count-partition and conditional-accountability theorems.
+- Updated all four section 93 audit rows and synchronized the corresponding remediation-queue rows.
+- Source: Department of Justice and Constitutional Development, Constitution, section 93, https://www.justice.gov.za/constitution/chp05.html (accessed 23 December 2026).
+- Code commit: 36bee8438cc6ef8e7f2305b5926dc21e83538056. Audit commit: 98e906f7cc81e37217d892107b6302e46693f384. Queue commit: 06232330962d9c3f19a307c10f34724bee29ab2d. Exact-head CI pending.
