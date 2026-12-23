@@ -237,7 +237,8 @@ structure PremierElection where
   vacancyElectionWithinDays : Nat
   vacancyDateDeterminedByChiefJustice : Prop
   judgeDesignatedByChiefJusticePresides : Prop
-  schedule3PartAProcedureApplied : Prop
+  schedule3Process : Schedule3ElectionProcess
+  schedule3Rules : Schedule3Rulemaking
 
 def PremierElection.valid (e : PremierElection) : Prop :=
   e.electedByProvincialLegislature ∧ e.electedFromAmongItsMembers ∧
@@ -246,7 +247,9 @@ def PremierElection.valid (e : PremierElection) : Prop :=
   (e.fillsPremierVacancy →
     e.vacancyDateDeterminedByChiefJustice ∧
     e.vacancyElectionWithinDays ≤ 30) ∧
-  e.judgeDesignatedByChiefJusticePresides ∧ e.schedule3PartAProcedureApplied
+  e.judgeDesignatedByChiefJusticePresides ∧
+  e.schedule3Process.coveredElection = .provincialLegislaturePremier ∧
+  e.schedule3Process.valid ∧ e.schedule3Rules.valid
 
 structure PremierAssumptionOfOffice where
   daysAfterElection : Nat
@@ -297,8 +300,146 @@ theorem section128_judge_designated_by_chief_justice_presides
 
 theorem section128_schedule3_part_a_procedure_applies
     (e : PremierElection) (h : e.valid) :
-    e.schedule3PartAProcedureApplied :=
-  h.2.2.2.2.2
+    e.schedule3Process.coveredElection = .provincialLegislaturePremier ∧
+      e.schedule3Process.valid ∧ e.schedule3Rules.valid :=
+  ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
+
+/-- A valid Schedule 3 Part A process for electing a Premier by the
+provincial legislature, including the provincial nomination signature
+route and the single-candidate outcome. -/
+def section128_valid_premier_schedule3_process : Schedule3ElectionProcess where
+  coveredElection := .provincialLegislaturePremier
+  meetingConstitutedUnderApplicableConstitutionalAndHouseRules := True
+  presidingPersonAuthorisedForForum := True
+  allNominatedCandidatesMeetApplicableConstitutionalEligibility := True
+  nominationFormalities := {
+    forum := .provincialLegislature
+    nominationFormPrescribedByChiefJusticeRules := True
+    signedByTwoNationalAssemblyMembers := False
+    nationalAssemblySignatoriesAreMembers := False
+    signedOnBehalfOfTwoProvincialDelegations := False
+    ncopSignatoriesAuthorisedByProvincialDelegations := False
+    signedByTwoRelevantProvincialLegislatureMembers := True
+    provincialLegislatureSignatoriesAreMembers := True
+    candidateAcceptsInWriting := True
+  }
+  nomination := {
+    nominationsCalledAtMeeting := True
+    requiredTwoMemberOrDelegationNominations := True
+    candidateAcceptsNominationInWriting := True
+    candidateNamesAnnouncedWithoutDebate := True
+  }
+  candidateCount := 1
+  singleCandidateElection := some {
+    candidateCount := 1
+    presidingPersonDeclaresCandidateElected := True
+  }
+  contestedElection := none
+
+def section128_valid_premier_schedule3_rules : Schedule3Rulemaking where
+  chiefJusticePrescribesMeetingProcedure := True
+  chiefJusticePrescribesPresidingAndAssistanceDuties := True
+  chiefJusticePrescribesNominationForm := True
+  chiefJusticePrescribesVotingMethod := True
+  rulesMadeKnownAsChiefJusticeDetermines := True
+
+theorem section128_valid_premier_schedule3_process_is_valid :
+    section128_valid_premier_schedule3_process.valid := by
+  simp [Schedule3ElectionProcess.valid,
+    Schedule3NominationFormalities.valid,
+    Schedule3NominationFormalities.signatureRouteValid,
+    ElectionNomination.valid,
+    Schedule3SingleCandidateElection.valid,
+    section128_valid_premier_schedule3_process]
+
+theorem section128_valid_premier_schedule3_rules_are_valid :
+    section128_valid_premier_schedule3_rules.valid := by
+  simp [Schedule3Rulemaking.valid,
+    section128_valid_premier_schedule3_rules]
+
+/-- A Premier election meeting all section 128 requirements and the full
+Schedule 3 Part A process. -/
+def section128_valid_premier_election : PremierElection where
+  electedByProvincialLegislature := True
+  electedFromAmongItsMembers := True
+  electionAtFirstSittingAfterProvincialElection := True
+  fillsPremierVacancy := False
+  vacancyElectionWithinDays := 0
+  vacancyDateDeterminedByChiefJustice := False
+  judgeDesignatedByChiefJusticePresides := True
+  schedule3Process := section128_valid_premier_schedule3_process
+  schedule3Rules := section128_valid_premier_schedule3_rules
+
+theorem section128_valid_premier_election_is_valid :
+    section128_valid_premier_election.valid := by
+  refine ⟨True.intro, True.intro, Or.inl True.intro, ?_,
+    True.intro, rfl,
+    section128_valid_premier_schedule3_process_is_valid,
+    section128_valid_premier_schedule3_rules_are_valid⟩
+  intro hVacancy
+  exact False.elim hVacancy
+
+/-- A Schedule 3 process for electing the National Assembly President may
+itself be valid, but it cannot be substituted for the provincial Premier
+election procedure. -/
+def section128_wrong_national_assembly_schedule3_process :
+    Schedule3ElectionProcess where
+  coveredElection := .nationalAssemblyPresident
+  meetingConstitutedUnderApplicableConstitutionalAndHouseRules := True
+  presidingPersonAuthorisedForForum := True
+  allNominatedCandidatesMeetApplicableConstitutionalEligibility := True
+  nominationFormalities := {
+    forum := .nationalAssembly
+    nominationFormPrescribedByChiefJusticeRules := True
+    signedByTwoNationalAssemblyMembers := True
+    nationalAssemblySignatoriesAreMembers := True
+    signedOnBehalfOfTwoProvincialDelegations := False
+    ncopSignatoriesAuthorisedByProvincialDelegations := False
+    signedByTwoRelevantProvincialLegislatureMembers := False
+    provincialLegislatureSignatoriesAreMembers := False
+    candidateAcceptsInWriting := True
+  }
+  nomination := {
+    nominationsCalledAtMeeting := True
+    requiredTwoMemberOrDelegationNominations := True
+    candidateAcceptsNominationInWriting := True
+    candidateNamesAnnouncedWithoutDebate := True
+  }
+  candidateCount := 1
+  singleCandidateElection := some {
+    candidateCount := 1
+    presidingPersonDeclaresCandidateElected := True
+  }
+  contestedElection := none
+
+theorem section128_wrong_national_assembly_schedule3_process_is_valid :
+    section128_wrong_national_assembly_schedule3_process.valid := by
+  simp [Schedule3ElectionProcess.valid,
+    Schedule3NominationFormalities.valid,
+    Schedule3NominationFormalities.signatureRouteValid,
+    ElectionNomination.valid,
+    Schedule3SingleCandidateElection.valid,
+    section128_wrong_national_assembly_schedule3_process]
+
+def section128_premier_election_uses_wrong_schedule3_forum : PremierElection where
+  electedByProvincialLegislature := True
+  electedFromAmongItsMembers := True
+  electionAtFirstSittingAfterProvincialElection := True
+  fillsPremierVacancy := False
+  vacancyElectionWithinDays := 0
+  vacancyDateDeterminedByChiefJustice := False
+  judgeDesignatedByChiefJusticePresides := True
+  schedule3Process := section128_wrong_national_assembly_schedule3_process
+  schedule3Rules := section128_valid_premier_schedule3_rules
+
+theorem section128_premier_election_uses_wrong_schedule3_forum_is_invalid :
+    ¬ section128_premier_election_uses_wrong_schedule3_forum.valid := by
+  simp [PremierElection.valid,
+    section128_premier_election_uses_wrong_schedule3_forum,
+    section128_wrong_national_assembly_schedule3_process,
+    section128_valid_premier_schedule3_rules,
+    Schedule3Rulemaking.valid,
+    section128_wrong_national_assembly_schedule3_process_is_valid]
 
 /-- Section 129: five-day assumption, oath/affirmation and Schedule 2 form. -/
 theorem section129_assumption_within_five_days
