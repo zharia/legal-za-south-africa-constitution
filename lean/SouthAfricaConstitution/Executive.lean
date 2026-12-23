@@ -164,6 +164,24 @@ theorem section86_schedule3_presidential_rules_are_valid :
   simp [Schedule3Rulemaking.valid,
     section86_schedule3_presidential_rules]
 
+/-- A malformed Schedule 3 process with no call for nominations
+fails Part A item 2 and cannot satisfy section 86's incorporated procedure. -/
+def section86_schedule3_missing_nomination_call_process :
+    Schedule3ElectionProcess :=
+  { section86_schedule3_presidential_single_candidate_process with
+    nomination :=
+      { section86_schedule3_presidential_single_candidate_process.nomination with
+        nominationsCalledAtMeeting := False } }
+
+theorem section86_schedule3_missing_nomination_call_process_is_invalid :
+    ¬ section86_schedule3_missing_nomination_call_process.valid := by
+  simp [Schedule3ElectionProcess.valid, ElectionNomination.valid,
+    section86_schedule3_missing_nomination_call_process,
+    section86_schedule3_presidential_single_candidate_process,
+    Schedule3NominationFormalities.valid,
+    Schedule3NominationFormalities.signatureRouteValid,
+    Schedule3SingleCandidateElection.valid]
+
 /-- Section 86: the National Assembly elects the President from among its
 members; a vacancy election is held within 30 days. -/
 structure PresidentialElection where
@@ -883,6 +901,15 @@ theorem section86_presiding_judge_is_authorised
       (e.anotherJudgePresides ∧ e.anotherJudgeDesignatedByChiefJustice) :=
   h.2.2.2.2.1
 
+/-- Section 86's Schedule 3 cross-reference is bound to the
+National Assembly presidential election, with both the process and the
+Chief Justice's prescribed rules required to be valid. -/
+theorem section86_schedule3_process_is_bound_and_valid
+    (e : PresidentialElection) (h : e.valid) :
+    e.schedule3Process.coveredElection = .nationalAssemblyPresident ∧
+    e.schedule3Process.valid ∧ e.schedule3Rules.valid :=
+  ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
+
 /-- A vacancy election within the 30-day period is valid independently of
 whether it is the Assembly's first sitting. -/
 def section86_vacancy_election_within_deadline : PresidentialElection where
@@ -900,7 +927,9 @@ def section86_vacancy_election_within_deadline : PresidentialElection where
 theorem section86_vacancy_election_within_deadline_is_valid :
     section86_vacancy_election_within_deadline.valid := by
   simp [PresidentialElection.valid,
-    section86_vacancy_election_within_deadline]
+    section86_vacancy_election_within_deadline,
+    section86_schedule3_presidential_process_is_valid,
+    section86_schedule3_presidential_rules_are_valid]
 
 /-- An election that is neither at the first sitting nor to fill a vacancy
 has no section 86(1) occasion. -/
@@ -919,7 +948,9 @@ def section86_election_without_authorised_occasion : PresidentialElection where
 theorem section86_election_without_authorised_occasion_is_invalid :
     ¬ section86_election_without_authorised_occasion.valid := by
   simp [PresidentialElection.valid,
-    section86_election_without_authorised_occasion]
+    section86_election_without_authorised_occasion,
+    section86_schedule3_presidential_process_is_valid,
+    section86_schedule3_presidential_rules_are_valid]
 
 /-- Another judge's participation without designation by the Chief Justice
 does not satisfy section 86(2). -/
@@ -938,7 +969,9 @@ def section86_undesignated_judge_presides : PresidentialElection where
 theorem section86_undesignated_judge_presides_is_invalid :
     ¬ section86_undesignated_judge_presides.valid := by
   simp [PresidentialElection.valid,
-    section86_undesignated_judge_presides]
+    section86_undesignated_judge_presides,
+    section86_schedule3_presidential_process_is_valid,
+    section86_schedule3_presidential_rules_are_valid]
 
 /-- Schedule 3 Part A remains a separate mandatory procedural condition;
 meeting the actor and timing requirements does not waive it. -/
@@ -951,13 +984,14 @@ def section86_election_without_schedule3_procedure : PresidentialElection where
   chiefJusticePresides := True
   anotherJudgePresides := False
   anotherJudgeDesignatedByChiefJustice := False
-  schedule3Process := section86_schedule3_presidential_single_candidate_process
+  schedule3Process := section86_schedule3_missing_nomination_call_process
   schedule3Rules := section86_schedule3_presidential_rules
 
 theorem section86_election_without_schedule3_procedure_is_invalid :
     ¬ section86_election_without_schedule3_procedure.valid := by
-  simp [PresidentialElection.valid,
-    section86_election_without_schedule3_procedure]
+  intro h
+  exact section86_schedule3_missing_nomination_call_process_is_invalid
+    (h.2.2.2.2.2.2.1)
 
 /-- A vacancy election after the 30-day maximum is invalid even when
 all other election conditions are satisfied. -/
@@ -976,7 +1010,9 @@ def section86_vacancy_election_after_deadline : PresidentialElection where
 theorem section86_vacancy_election_after_deadline_is_invalid :
     ¬ section86_vacancy_election_after_deadline.valid := by
   simp [PresidentialElection.valid,
-    section86_vacancy_election_after_deadline]
+    section86_vacancy_election_after_deadline,
+    section86_schedule3_presidential_process_is_valid,
+    section86_schedule3_presidential_rules_are_valid]
 
 /-- A person who is not a member of the National Assembly cannot be
 elected President under section 86(1). -/
@@ -994,7 +1030,9 @@ def section86_non_member_elected : PresidentialElection where
 
 theorem section86_non_member_elected_is_invalid :
     ¬ section86_non_member_elected.valid := by
-  simp [PresidentialElection.valid, section86_non_member_elected]
+  simp [PresidentialElection.valid, section86_non_member_elected,
+    section86_schedule3_presidential_process_is_valid,
+    section86_schedule3_presidential_rules_are_valid]
 
 /-- Section 87: assumption of office is required within five days and
 requires the prescribed President oath/affirmation. -/
