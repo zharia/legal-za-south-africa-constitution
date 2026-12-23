@@ -1,3 +1,9 @@
+## 23 December 2026 — Case-law register validator correction
+
+- The first CI run after adding five Section 22 Constitutional Court authorities failed for a stale hard-coded register cardinality: `check-case-law-register.py` expected 28 records and the expanded register correctly contained 33. The Lean build itself completed successfully (37 jobs); the guard then stopped at the record-count assertion.
+- Updated the validator to expect 33 records, the resulting bounded integration counts (25 targeted, one interpretive-lineage, seven initial references), and explicit presence/model-link checks for the five Section 22 authorities. No authority rows were removed and no validation was disabled.
+- Re-running integrated CI on validator commit `cc3fb4e092ed99f3a0c6ecc14aaa375a418dbeae`; result pending.
+
 ## 23 December 2026 — Section 22 statutory-regime audit: Health Professions Act
 
 - Began the statutory reconciliation identified in the previous checkpoint, using the Health Professions Act 56 of 1974 as the first bounded occupational regime. Added `lean/SECTION22_OCCUPATIONAL_REGIME_AUDIT.md` and `lean/SECTION22_OCCUPATIONAL_REGIME_REGISTER.tsv`.
