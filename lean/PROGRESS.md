@@ -1,3 +1,12 @@
+## 23 December 2026 — HPA qualification and scope clauses refined
+
+- Read GN7893/2026 in full: it substitutes optometry qualification regulation 2, requires the listed qualification plus the national Professional Board examination, and names the recognised institutions/qualifications. Updated its ledger row to CLAUSE-MAPPED / PARTIAL and linked it to GN7442 as a separate additional-qualification instrument.
+- Read GN8010/2026 in full: it creates a discretionary transitional route for persons who worked as dental assistants before publication to apply for registration and potentially receive exemption from regulation 2(1). Updated the register with the exact rule and kept the key distinction: application plus Board discretion, not automatic registration.
+- Read GN7925/2026's proposal schedule: it would expand/define physiotherapy acts across assessment, clinical reasoning, rehabilitation, manual therapy, devices, airway clearance, electrotherapy, pain management and multiple systems, and repeal the 1976 scope regulations. It remains a proposal after the 18 December comment deadline; no final notice identified. Updated the register to preserve that non-operative status.
+- Located the official gov.za GN7781/2026 notice page, but the page currently exposes no attachment. Its exact text is marked pending rather than inferred from its title or confused with the 2023 draft and 2024 Arts Therapy scope instrument.
+- Remaining HPA clause-map priorities: GN7878 biokineticist qualification amendment, GN7447 fine schedule, GN7448 protected names, GN8165 podiatry scope, GN7445 acupuncture scope against GN6538/2025, GN8101 biokinetics scope against GN7878, and GN7949/GN7950/GN8166 proposal tracking. No Lean declaration added.
+- Validation: documentation only; latest integrated Lean workflows remain queued/in progress and no full-gate success is claimed.
+
 ## 23 December 2026 — Section 22 HPA/Dental/Allied Health Gazette inventory correction and expansion
 
 - Expanded the source register with the complete identified 8 May 2026 health tranche: HPA GN7441/7442/7447/7448; Allied Health GN7445; Dental Technicians Act GN7443/7444. The source register distinguishes draft consultation notices from made regulations and separates individual qualifications, scope, protected titles, disciplinary fines, laboratory business registration and trader/supplier permits.
