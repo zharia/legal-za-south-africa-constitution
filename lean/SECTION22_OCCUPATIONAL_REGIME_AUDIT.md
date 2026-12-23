@@ -114,3 +114,12 @@ The Constitutional Court dismissed both public-participation challenges to the N
 The judgment records that the NHI Act had not been put into operation. Section 59 still requires a presidential commencement proclamation. The official gov.za Act record continues to state “To be proclaimed”. Accordingly, as at this audit date, the NHI Act Schedule amendments to HPA s 53 and Allied Health Professions Act s 38A remain enacted but not shown as operative. Recheck for a commencement proclamation before relying on this status in any later-date application.
 
 Primary sources: [Constitutional Court judgment [2026] ZACC 44](https://www3.saflii.org/za/cases/ZACC/2026/44.html); [official NHI Act page and commencement status](https://www.gov.za/documents/acts/national-health-insurance-act-20-2023-english-afrikaans-16-may-2024); [Presidency statement on the temporary delay pending the Court's judgment](https://www.gov.za/news/media-statements/presidency-national-health-insurance-act-litigation-24-feb-2026).
+
+
+### Nursing Act section 31 — bounded Lean transcription
+
+The official 2006 Act PDF has now been reviewed at section 31. Added `NursingActSection31RegistrationGate` and `NursingActSection31ChoiceImpactAssessment` in `Rights/Detailed.lean`. The registration gate represents section 31(1)–(2): practice requires registration in a listed or Gazette-created category, subject to section 37. The choice-impact bridge is deliberately conditional on (i) a person seeking to practise, (ii) absence of registration in any recognised category, (iii) absence of the section 37 exception, and (iv) an explicit objective assessment supporting negative impact. It does not infer a section 22 limitation from the mere existence of a registration regime, and it does not determine whether the statutory criteria are justified.
+
+The transcription is bounded to the registration/practice gate. It does not yet model employer restrictions in section 31(3), protected titles in subsection (4), registration criteria and refusal procedure in subsections (5)–(8), or removal/restoration, CPD, community service, discipline and appeals elsewhere in the Act.
+
+Primary source: [Nursing Act 33 of 2005, official Government Gazette PDF](https://www.gov.za/sites/default/files/gcis_document/201409/a33-050.pdf), section 31 (PDF pages 17–18).
