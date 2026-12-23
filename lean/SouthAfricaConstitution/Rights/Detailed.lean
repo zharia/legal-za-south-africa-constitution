@@ -220,8 +220,7 @@ theorem section12_1b_pretrial_custody_is_not_automatically_detention_without_tri
     criminalProceedingsPending := True
     judicialOversightAvailable := True
     section35SafeguardsAssessed := True
-  }, trivial, trivial, trivial⟩
-
+  }, trivial, trivial, by simp⟩
 theorem section12_1_everyone_is_protected_from_public_or_private_violence
     {Person : Type} (r : Section12UniversalGuarantees Person)
     (person : Person) : r.freedomFromPublicOrPrivateViolence person :=
