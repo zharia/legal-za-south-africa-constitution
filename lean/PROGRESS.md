@@ -5381,3 +5381,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Section 135 no longer treats the oath as an unconditional Council-wide property. The per-MEC record now requires the Schedule 2 oath/affirmation before that member begins performing functions. Added a valid not-yet-started/no-oath case and an invalid case where a MEC begins functions without the oath.
 - Updated the section 134 and 135 audit rows and synchronized both remediation-queue records. Section 135 remains PARTIAL: the oath is represented as an event-status predicate but is not yet bound per MEC to a fully instantiated Schedule 2 event and administering-authority/wording proof.
 - Code commits: d19ab36695bbbdc0c83de745a3af536607ffb277, a7a1432aeab3bedd04c7957f759eb9d050ee3823, 164b279e72cdaf762a84b3d9d82a99aaf1d2e36f and e04c5f370b455bd916a55958b1b508854f4f4a89. Audit commit: 6317948d86dd87e3ab06ae4453cacc509337f00f. Queue commit: b34f99a32c016a8994d552a6826920a922235113. Lean workflow 51433668907 succeeded on exact code commit e04c5f370b455bd916a55958b1b508854f4f4a89.
+
+
+## 23 December 2026 — Section 136: separate ethics-code and conduct prohibitions
+
+- Added the missing institutional predicate that the national ethics code must be prescribed by national legislation, distinct from MEC compliance with that code.
+- Split section 136(2)(b) into two independently represented prohibitions: conduct inconsistent with office, and exposure to any situation involving a risk of conflict between official responsibilities and private interests.
+- Split section 136(2)(c) into misuse of position and misuse of entrusted information, each prohibited where used for self-enrichment or improper benefit to another person. The ban on other paid work remains separately represented.
+- Added six countermodels: no legislated ethics code, other paid work, inconsistent conduct, conflict-risk exposure, misuse of position, and misuse of entrusted information. Updated all five section 136 audit rows and synchronized all five remediation-queue records.
+- Section 136 remains PARTIAL because application to particular conduct requires legal interpretation and evidence; the code's current statutory text and implementation are not yet independently reconciled.
+- Code commits: a003b866ff3b1e25bdd73adcc8ab2ea965d73467, 14eb4cfc0ec305ed4bcd692a17d7f3b6e3d6b6b5, eb096dcc7e875660c6fbccb5fc0013dfaae6ef95 and 99be28848b7c9b83d13b513732571a6c0e27cbdd. Audit commits: 01514e33caeaac5f2a0af4990b18a64b70760f93 and f7cfaaebad9b2c1b4762cbd6620d1ee62af9ca9d. Queue commits: d87c654c1ca2eab20d9d2cfbc5eb36faabcefe11 and a6c88c0e2b90999c163c8f7dc62bf8e827c7779e. Lean workflow 51435083720 succeeded on exact latest code commit 99be28848b7c9b83d13b513732571a6c0e27cbdd.
