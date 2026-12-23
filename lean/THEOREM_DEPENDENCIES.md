@@ -1301,3 +1301,6 @@ The dependency guard additionally checks that each evidence-bearing clause wrapp
 ## Section 9 internal declaration retirement
 
 The duplicate `Section9ActorBoundGroundedClaim` type has been removed. Its two remaining section 8(2) theorem consumers now use `Section9EvidenceActorBoundClaim`. The dependency guard checks both signatures and rejects reintroduction of the retired type. The older `Section9IntegratedGroundAssessment` and `Section9IntegratedClaim` remain solely as historical coarse-grained compatibility abstractions; they are not the canonical evidence-bearing path.
+
+
+The cleanup and guard changes passed full Lean CI on commit `b4b312fc9bb0277f38eb11765895035878ac66a6` ([workflow 51261062863](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51261062863)). The superseded actor-bound type is absent; the two retained section 8(2) theorem anchors consume the evidence-bearing claim. The older integrated claim/assessment declarations are documented in source as historical compatibility abstractions. Deployment pre-check succeeded; the deployment job was skipped.
