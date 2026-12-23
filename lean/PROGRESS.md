@@ -3375,3 +3375,12 @@ not establish evidence, causation, substantive fairness, or the outcome of
 any real dispute. The Section 9 clause audit remains open and no clause is
 being marked complete pending compilation, full CI and independent legal
 review.
+
+
+## Section 9(3)–(5) — integrated ground-specific prohibition route (23 December 2026)
+
+Added `Section9IntegratedGroundAssessment` and `Section9IntegratedClaim` to connect the Section 9(5) ground-scoped listed-ground presumption to the Section 9(3)/(4) prohibition architecture. The integrated model evaluates unfairness separately for each ground: listed grounds use the Section 9(5) discrimination-plus-unrebutted-fairness route; unlisted grounds retain the claimant's separate unfairness burden. It also retains independent State-actor and Section 9(4) person-route inputs, including the possibility that both routes apply.
+
+Added theorem anchors for listed/unlisted route separation, preservation of the unlisted claimant burden, actor-route necessity, and ground-specific unfairness in a prohibited claim. This is a new integrated structural abstraction; existing `Section9ThreeStateClaim` and `Section9FourPersonClaim` compatibility structures have not been silently reinterpreted. The next audit must decide whether to migrate those wrappers or retain them as clause-specific views over the integrated claim.
+
+No clause status is promoted. The five Section 9 clause rows remain PARTIAL / HISTORICAL_SOURCE_ONLY pending full compilation, validators, authority review and independent legal review.
