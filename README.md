@@ -16,6 +16,8 @@
 
 ---
 
+> **Formalisation continuation:** the current state, verified baseline, ordered remaining work and explicit next task for the next work session are maintained in the [workstream handoff](lean/WORKSTREAM_HANDOFF.md). The handoff is the authoritative restart point; begin with its mandatory section 85 task and continue sequentially without waiting for another prompt.
+
 ## Welcome
 
 **The project's primary objective is to formalise the Constitution of the Republic of South Africa, 1996—not to construct a new interpretation of it.** The enacted constitutional text is the canonical object. Our work is to account for its complete structure, represent its express provisions faithfully, preserve provenance and amendment history, and use Lean 4 to check the formal properties and deductions that follow from those explicit premises. Judicial authority is recorded where needed to establish an accepted legal rule, but commentary, contested doctrine and our own inferences must never silently become constitutional text or canonical meaning.
