@@ -4313,3 +4313,13 @@ The final documentation corrections were also verified by [CI 51340942794](https
 - Confirmed its amendment list stops at the Seventeenth Amendment and section 6 retains the pre-Eighteenth-Amendment language.
 - Recorded that it is a 2026 publication but not a consolidated text incorporating the Eighteenth Amendment.
 - Preserved the pinned historical source corpus and the separate amendment replay; no transcription was overwritten.
+
+
+## 23 December 2026 — constitutional amendment source manifest and section 6 concordance
+
+- Added `lean/AMENDMENT_SOURCE_MANIFEST.tsv` with eighteen ordered amendment-source records, Gazette identities/dates, primary URLs, commencement source fields and explicit hash status.
+- Hashes remain `NOT_COMPUTED`; binary source bytes were not available in the working environment. No hash values were fabricated.
+- Added `lean/CURRENT_TEXT_SOURCE_RECONCILIATION.md`, documenting that the DOJ amendment index is a chronology, the DOJ chapter 1 HTML is dated 5 July 2021, the anniversary PDF ends at the Seventeenth Amendment, and the Juta annotated text is dated 28 May 2025 and retains the Eighteenth Amendment as pending.
+- Added `lean/SECTION6_EIGHTEENTH_AMENDMENT_CONCORDANCE.md`, reconstructing section 6(1) and 6(5)(a) from the pinned historical source and the exact replacement wording in Act 3 of 2023.
+- Updated the amendment validator to check the manifest's row count, order, unique IDs, HTTPS URLs, honest hash status and the separate Eighteenth Amendment source-date facts.
+- No constitutional source transcription or Lean declaration changed. Integrated CI is required for this increment.
