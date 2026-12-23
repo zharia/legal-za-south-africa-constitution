@@ -3365,4 +3365,120 @@ theorem section9_listed_ground_catalogue_has_sixteen_entries :
   rfl
 
 
+/-! ## Section 9: actor-bound, clause-specific grounded claims
+
+The generic integrated claim above carries an actor classification alongside
+a discriminator value, but does not itself prove that the classification
+belongs to that discriminator. The following refinement binds the
+classification function to the discriminator identity. Clause-specific
+wrappers then require the relevant statutory route rather than accepting a
+disjunction of routes.
+-/
+
+/-- A ground-sensitive claim whose actor classification is looked up by the
+identity of the discriminator. This prevents a classification for some
+unrelated actor from supplying the prohibition route. -/
+structure Section9ActorBoundGroundedClaim (Person : Type) where
+  discriminator : Person
+  affectedPerson : Person
+  classifyActor : Person → DiscriminationActor
+  mode : DiscriminationMode
+  groundAssessments : List Section9IntegratedGroundAssessment
+  atLeastOneGround : groundAssessments ≠ []
+
+def Section9ActorBoundGroundedClaim.discriminatorActor
+    {Person : Type} (d : Section9ActorBoundGroundedClaim Person) :
+    DiscriminationActor :=
+  d.classifyActor d.discriminator
+
+def Section9ActorBoundGroundedClaim.hasStateRoute
+    {Person : Type} (d : Section9ActorBoundGroundedClaim Person) : Prop :=
+  d.discriminatorActor.isStateActor = true
+
+def Section9ActorBoundGroundedClaim.hasSection9FourPersonRoute
+    {Person : Type} (d : Section9ActorBoundGroundedClaim Person) : Prop :=
+  d.discriminatorActor.isPersonForSection9Four = true
+
+def Section9ActorBoundGroundedClaim.hasGroundSpecificUnfairDiscrimination
+    {Person : Type} (d : Section9ActorBoundGroundedClaim Person) : Prop :=
+  ∃ assessment, assessment ∈ d.groundAssessments ∧
+    assessment.discriminationEstablished ∧ assessment.unfairnessEstablished
+
+def Section9ActorBoundGroundedClaim.prohibitedOnStateRoute
+    {Person : Type} (d : Section9ActorBoundGroundedClaim Person) : Prop :=
+  d.hasStateRoute ∧ d.hasGroundSpecificUnfairDiscrimination
+
+def Section9ActorBoundGroundedClaim.prohibitedOnPersonRoute
+    {Person : Type} (d : Section9ActorBoundGroundedClaim Person) : Prop :=
+  d.hasSection9FourPersonRoute ∧ d.hasGroundSpecificUnfairDiscrimination
+
+/-- Clause-specific Section 9(3) claim. The discriminator's own actor
+classification must establish State capacity. -/
+structure Section9ThreeGroundedClaim (Person : Type) where
+  claim : Section9ActorBoundGroundedClaim Person
+  stateRouteEstablished : claim.hasStateRoute
+
+def Section9ThreeGroundedClaim.prohibited
+    {Person : Type} (d : Section9ThreeGroundedClaim Person) : Prop :=
+  d.claim.prohibitedOnStateRoute
+
+theorem section9_3_grounded_claim_uses_discriminator_actor
+    {Person : Type} (d : Section9ThreeGroundedClaim Person) :
+    (d.claim.classifyActor d.claim.discriminator).isStateActor = true :=
+  d.stateRouteEstablished
+
+theorem section9_3_grounded_prohibition_requires_ground_specific_unfair_discrimination
+    {Person : Type} (d : Section9ThreeGroundedClaim Person)
+    (h : d.prohibited) :
+    d.claim.hasGroundSpecificUnfairDiscrimination :=
+  h.2
+
+/-- Clause-specific Section 9(4) claim. The discriminator's own actor
+classification must establish person status for subsection (4). -/
+structure Section9FourGroundedClaim (Person : Type) where
+  claim : Section9ActorBoundGroundedClaim Person
+  personRouteEstablished : claim.hasSection9FourPersonRoute
+
+def Section9FourGroundedClaim.prohibited
+    {Person : Type} (d : Section9FourGroundedClaim Person) : Prop :=
+  d.claim.prohibitedOnPersonRoute
+
+theorem section9_4_grounded_claim_uses_discriminator_actor
+    {Person : Type} (d : Section9FourGroundedClaim Person) :
+    (d.claim.classifyActor d.claim.discriminator).isPersonForSection9Four = true :=
+  d.personRouteEstablished
+
+theorem section9_4_grounded_prohibition_requires_ground_specific_unfair_discrimination
+    {Person : Type} (d : Section9FourGroundedClaim Person)
+    (h : d.prohibited) :
+    d.claim.hasGroundSpecificUnfairDiscrimination :=
+  h.2
+
+theorem section9_grounded_routes_remain_independent
+    {Person : Type} (d : Section9ActorBoundGroundedClaim Person)
+    (hState : d.hasStateRoute)
+    (hPerson : d.hasSection9FourPersonRoute) :
+    d.prohibitedOnStateRoute ∧ d.prohibitedOnPersonRoute ↔
+      d.hasGroundSpecificUnfairDiscrimination := by
+  constructor
+  · intro h
+    exact h.1.2
+  · intro h
+    exact ⟨⟨hState, h⟩, ⟨hPerson, h⟩⟩
+
+theorem section9_grounded_no_state_route_no_section9_three_prohibition
+    {Person : Type} (d : Section9ActorBoundGroundedClaim Person)
+    (hNoState : d.discriminatorActor.isStateActor = false) :
+    ¬ d.prohibitedOnStateRoute := by
+  intro h
+  exact hNoState h.1
+
+theorem section9_grounded_no_person_route_no_section9_four_prohibition
+    {Person : Type} (d : Section9ActorBoundGroundedClaim Person)
+    (hNoPerson : d.discriminatorActor.isPersonForSection9Four = false) :
+    ¬ d.prohibitedOnPersonRoute := by
+  intro h
+  exact hNoPerson h.1
+
+
 end SouthAfricaConstitution.Rights
