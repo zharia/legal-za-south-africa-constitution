@@ -387,3 +387,8 @@ application remain outstanding.
 ### Correction — section 22 is outside the numbered-clause register
 
 The earlier attempted addition of section 22 to `CHAPTER2_CLAUSE_AUDIT.tsv` and `CLAUSE_REMEDIATION_QUEUE.tsv` was reversed. The CI guard confirms that these are exact registers of the 239 indexed numbered Chapter 2 clauses; section 22 is an unnumbered section-level provision. The additional rows caused the audit-count guard to fail (239 indexed versus 240 audited), despite the Lean model itself building successfully. The proper record is the section-heading and text source-span entries in `CLAUSE_COVERAGE.tsv`, supplemented by the standalone `SECTION22_AUDIT.md`. No CI rule was relaxed.
+
+
+### Corrected-state verification
+
+After removing both extra numbered-register rows, Lean workflow [51334421429](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51334421429) passed. The build completed all 37 targets; the Chapter 2 audit validated exactly 239 records and the remediation queue validated 1,555 PARTIAL clauses with exact audit parity. The wider coverage validator reports 243 section records and 1,700 clause/text records; unnumbered text remains separately classified as 40 MODELLED, 1 PARTIAL and 80 UNASSESSED. Six source-heading defects remain explicit. The standalone section 22 audit is documentary semantic review only; no completeness claim is made.
