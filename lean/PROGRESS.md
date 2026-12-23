@@ -4723,3 +4723,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - All 37 Lean build targets passed. The amendment guard verified all 18 Act PDF SHA-256 entries and all six commencement/erratum PDF SHA-256 entries.
 - The only warning remains the pre-existing unused-variable warning at `Rights/Detailed.lean:2535` (`hFirstTime`).
 - This CI result validates the 72-row reconciliation ledger and source-review metadata as well as the compiled Lean project; it does not turn source review or identifier presence into semantic proof.
+
+
+## 23 December 2026 — Section 20 citizenship protection
+
+- Added a citizen-indexed Lean prohibition separating existing citizenship status from the prohibited deprivation act, with a theorem projecting the prohibition for every citizen.
+- Added the section 20 clause audit and remediation-queue entry, sourced to `en/02.md:109`.
+- Coverage remains PARTIAL/OPEN/HISTORICAL_SOURCE_ONLY. Acquisition, renunciation, statutory loss/deprivation, current Citizenship Act reconciliation, precedent, remedies and application remain outstanding.
+- Exact-head Lean CI is pending; no build-success claim is made.
