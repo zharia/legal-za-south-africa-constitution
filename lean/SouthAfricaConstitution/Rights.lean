@@ -87,6 +87,19 @@ def section7StateDuties : List StateDuty :=
 theorem section7_has_four_distinct_duties :
     section7StateDuties.length = 4 := by rfl
 
+/-- Section 7(2)'s four verbs are an exact, duplicate-free enumeration;
+none is collapsed into another duty. -/
+theorem section7_four_duties_are_exact_and_distinct :
+    section7StateDuties.length = 4 ∧ section7StateDuties.Nodup := by
+  decide
+
+/-- The source-ordered duty catalogue is exactly respect, protect, promote,
+and fulfil; the order is retained for traceability to the enacted sentence. -/
+theorem section7_duty_catalogue_preserves_source_order :
+    section7StateDuties =
+      [.respect, .protect, .promote, .fulfil] := by
+  rfl
+
 /-- The broad doctrinal polarity of a section 7(2) obligation. -/
 inductive DutyPolarity where
   | negative
