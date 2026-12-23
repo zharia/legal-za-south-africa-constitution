@@ -428,7 +428,7 @@ def check_chronological_replay_matrix() -> None:
 def check_amendment_source_manifest() -> None:
     path = ROOT / "AMENDMENT_SOURCE_MANIFEST.tsv"
     with path.open(encoding="utf-8", newline="") as stream:
-        rows = list(csv.DictReader(stream, delimiter="\\t"))
+        rows = list(csv.DictReader(stream, delimiter="\t"))
     ids = [row["instrument_id"] for row in rows]
     if len(rows) != 18 or len(set(ids)) != 18:
         raise SystemExit("AMENDMENT_SOURCE_MANIFEST.tsv must contain 18 unique amendment source rows")
