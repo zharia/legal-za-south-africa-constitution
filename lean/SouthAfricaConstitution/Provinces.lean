@@ -2059,6 +2059,80 @@ theorem section136_members_must_not_misuse_entrusted_information_for_improper_be
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hInformation⟩
   exact hInformation
 
+/-- A council cannot satisfy section 136(1) merely by claiming to
+follow an ethics code: the code must itself be prescribed by national
+legislation. -/
+def section136_ethics_code_not_legislated : ProvincialExecutiveCouncilGovernance :=
+  { section132_five_mec_council with
+    nationalEthicsCodePrescribedByNationalLegislation := False }
+
+theorem section136_ethics_code_not_legislated_is_invalid :
+    ¬ section136_ethics_code_not_legislated.valid := by
+  simp [ProvincialExecutiveCouncilGovernance.valid,
+    section136_ethics_code_not_legislated, section132_five_mec_council]
+
+/-- Section 136(2)(a): any other paid work by a MEC is prohibited. -/
+def section136_mec_undertakes_other_paid_work : ProvincialExecutiveCouncilGovernance :=
+  { section132_five_mec_council with undertakesNoOtherPaidWork := False }
+
+theorem section136_mec_undertakes_other_paid_work_is_invalid :
+    ¬ section136_mec_undertakes_other_paid_work.valid := by
+  simp [ProvincialExecutiveCouncilGovernance.valid,
+    section136_mec_undertakes_other_paid_work, section132_five_mec_council]
+
+/-- Section 136(2)(b): conduct inconsistent with the MEC's office is
+prohibited. -/
+def section136_mec_acts_inconsistently_with_office :
+    ProvincialExecutiveCouncilGovernance :=
+  { section132_five_mec_council with
+    doesNotActInconsistentlyWithOffice := False }
+
+theorem section136_mec_acts_inconsistently_with_office_is_invalid :
+    ¬ section136_mec_acts_inconsistently_with_office.valid := by
+  simp [ProvincialExecutiveCouncilGovernance.valid,
+    section136_mec_acts_inconsistently_with_office,
+    section132_five_mec_council]
+
+/-- Section 136(2)(b): exposing oneself to a situation involving a risk
+of conflict between official responsibilities and private interests is
+separately prohibited. -/
+def section136_mec_exposes_conflict_risk :
+    ProvincialExecutiveCouncilGovernance :=
+  { section132_five_mec_council with
+    doesNotExposeToConflictOfInterestRisk := False }
+
+theorem section136_mec_exposes_conflict_risk_is_invalid :
+    ¬ section136_mec_exposes_conflict_risk.valid := by
+  simp [ProvincialExecutiveCouncilGovernance.valid,
+    section136_mec_exposes_conflict_risk, section132_five_mec_council]
+
+/-- Section 136(2)(c): misuse of the MEC's position for self-enrichment
+or improper benefit to another person is prohibited. -/
+def section136_mec_misuses_position_for_benefit :
+    ProvincialExecutiveCouncilGovernance :=
+  { section132_five_mec_council with
+    doesNotUsePositionForImproperBenefit := False }
+
+theorem section136_mec_misuses_position_for_benefit_is_invalid :
+    ¬ section136_mec_misuses_position_for_benefit.valid := by
+  simp [ProvincialExecutiveCouncilGovernance.valid,
+    section136_mec_misuses_position_for_benefit,
+    section132_five_mec_council]
+
+/-- Section 136(2)(c): misuse of information entrusted to the MEC for
+self-enrichment or improper benefit to another person is independently
+prohibited. -/
+def section136_mec_misuses_entrusted_information :
+    ProvincialExecutiveCouncilGovernance :=
+  { section132_five_mec_council with
+    doesNotUseEntrustedInformationForImproperBenefit := False }
+
+theorem section136_mec_misuses_entrusted_information_is_invalid :
+    ¬ section136_mec_misuses_entrusted_information.valid := by
+  simp [ProvincialExecutiveCouncilGovernance.valid,
+    section136_mec_misuses_entrusted_information,
+    section132_five_mec_council]
+
 /-- Sections 137–138: distinguish proclamation-based transfer from
 temporary assignment triggered by absence or inability. -/
 structure ProvincialExecutiveFunctionTransfer where
