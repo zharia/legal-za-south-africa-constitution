@@ -3,7 +3,7 @@
 **Status:** PARTIAL  
 **Audit date:** 23 December 2026  
 **Constitutional provision:** Constitution of the Republic of South Africa, 1996, section 22  
-**Scope of this increment:** Health Professions Act 56 of 1974 (HPA), selected subordinate instruments and the National Health Insurance Act 20 of 2023 amendments affecting the HPA.
+**Scope of this increment:** Health Professions Act 56 of 1974 (HPA), selected subordinate instruments, National Health Insurance Act 20 of 2023 amendments affecting the HPA, and initial Legal Practice Act 28 of 2014 mapping.
 
 This is a source-and-commencement audit, not a conclusion that every HPA registration requirement is constitutionally valid. It is deliberately narrower than a complete audit of all health-profession legislation.
 
@@ -464,3 +464,49 @@ The explicit inclusion of limited scheduled-medicine prescribing, injection tech
 GN 7878 is now CLAUSE-MAPPED / PARTIAL. GN 8165 is now CLAUSE-MAPPED / PARTIAL. The remaining HPA work includes mapping GN 7446 acupuncture against GN 6538/2025, GN 7447 disciplinary fine scale, GN 7781 intern arts-therapy registration, GN 7893 optometry qualification transition, GN 8010 dental-assistant transition, GN 8101 biokinetics scope, and determining the post-consultation status of GN 7925/7949/7950/8166 proposals.
 
 No Lean declaration added. The legal analysis must keep registration, scope, prescribing authority, professional discipline and training accreditation as separate predicates.
+
+
+## 17. Beyond health — Legal Practice Act 28 of 2014 initial source and commencement map — 23 December 2026
+
+The occupational audit now extends beyond health to the legal profession. The Legal Practice Act expressly acknowledges section 22 in its preamble and identifies the legal profession's historic entry barriers as a legislative concern. That is context, not a constitutional finding about the present scheme.
+
+### Commencement and amendment chronology
+
+The official consolidated Act and commencement table establish a staged commencement:
+- 1 February 2015: Chapter 10, Parts 1 and 2 (National Forum) under Proclamation R2 / GG 38412;
+- 31 October 2018: sections 4–13 and 15–23 (Chapter 2, excluding s14) under Proclamation R31 / GG 42003;
+- 1 November 2018: Chapters 1, 3 (subject to listed exclusions), 4 (subject to listed exclusions), 6, 7, specified portions of Chapters 8 and 9, and Parts 3 and 4 of Chapter 10 under Proclamation R31;
+- 1 March 2022: section 14, section 42, Chapter 5, section 93(5) and section 95(2) under Proclamation 53 / GG 45988; and
+- 26 May 2023: specified portions of sections 37, 40 and section 41 under Proclamation 120 / GG 48659.
+
+The consolidated Act still marks the remainder as “to be proclaimed”. The commencement model must therefore remain section-specific; the Act's general heading date is not sufficient to infer that every provision is operative.
+
+The Legal Practice Amendment Act 16 of 2017 is recorded as effective from 18 January 2018 (s14 of that Act), including amendments that precede commencement of the corresponding LPA provisions. The detailed amendment-to-provision and transitional-savings map remains open.
+
+### Direct occupational entry and practice gates
+
+- **Section 24(1):** a person may practise as a legal practitioner only if admitted and enrolled under the Act.
+- **Section 24(2):** the High Court admission application requires prescribed qualification under s26, South African citizenship or permanent residence, fitness and propriety, and service of the application on the Council in accordance with the rules.
+- **Section 25:** admission/enrolment entitles practice throughout the Republic subject to suspension/striking off; rights of appearance are subject to the statutory distinctions. Attorneys seeking appearance in the superior courts must satisfy the experience/advocacy-training and other conditions in s25(3).
+- **Section 26:** the qualification pathway includes an accredited South African LLB (normally at least four years, or five years in the specified prior-degree route), or an equivalent foreign law degree recognised by SAQA, prescribed practical vocational training, community service and a competency-based examination/assessment. Separate competency examinations apply for conveyancers and notaries.
+- **Sections 27–28:** Council rules govern registration/administration of practical vocational training, remuneration/allowances/stipends, assessment procedure and competence standards.
+- **Section 29:** community service may form part of candidate training or, if prescribed, recurring service by practising legal practitioners; the Council may exempt an individual on good cause.
+- **Section 30:** admission by the High Court is not alone the end of the process; enrolment with the Council and entry on the Roll are required.
+- **Section 31:** enrolment may be cancelled or suspended under the statutory regime, affecting continuation in practice.
+
+These provisions create distinct gates: citizenship/permanent-residence eligibility, academic qualification, vocational training, assessment, admission by court, enrolment by Council, and continuing entitlement to practise. They must not be compressed into one generic admission requirement. The citizen/permanent-resident condition is a direct statutory eligibility criterion; its constitutional implications require a separate legal analysis and cannot be resolved by the source inventory alone.
+
+### Section 22 assessment boundary
+
+The LPA is a strong candidate for detailed section 22 analysis because it expressly references the constitutional right in its preamble and contains a direct prohibition on practice without admission/enrolment. The statutory objective of transformation and broadening access, the public-interest rationale, and the specific eligibility criteria must be analysed alongside evidence of actual barriers and the treatment of foreign practitioners. No assumption is made that the preamble's objectives automatically justify every admission criterion.
+
+### Remaining Legal Practice Act work
+
+1. Reconcile the complete LPA 16/2017 amendment and savings effects against the current Act text.
+2. Retrieve and map the operative LPC Rules, including current admission, vocational training, pupillage/candidate attorney requirements, exams, community service, enrolment and annual fees.
+3. Reconcile the LLB qualification routes, foreign qualification recognition, exemptions, practical vocational training and candidate remuneration rules.
+4. Map the separate admission/enrolment categories for attorney, advocate, conveyancer and notary, including direct-briefing practice and superior-court appearance rights.
+5. Check the “remainder to be proclaimed” entries against all subsequent proclamations before making a current-law claim.
+6. Model only bounded provisions after the rules and source chronology are reconciled; no Lean declaration is added in this source-mapping increment.
+
+**Classification:** Legal Practice Act SOURCE-MAPPED / PARTIAL. This is the first non-health occupational regime in the current audit tranche, not a complete legal-profession current-law or constitutional assessment.
