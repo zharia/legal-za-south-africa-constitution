@@ -3871,3 +3871,21 @@ remain open; Section 14 remains `TARGETED_MODEL_REVIEWED` /
 `HISTORICAL_SOURCE_ONLY`. Section 13's separate section 37(5)(c) mapping
 and the section 14 limitation integration are now in the sequential
 Chapter 2 audit trail.
+
+
+Verification: integrated Lean workflow
+[51312628973](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51312628973)
+passed on commit `4103d148f8903532667773ed9cd2970e9496ad5a`, building all
+37 targets and passing the configured repository guards. The logs confirm
+239 Chapter 2 source records, 243 section records, 1,700 clause/text records
+and exact parity of the 1,555-entry PARTIAL remediation queue. The six
+source-heading defects remain explicit. Intermediate failures were corrected:
+the Section 13 review-log narrative was moved out of the legal-currency status
+column, and the Section 14 shared section 36 type/predicate references were
+qualified to their defining namespace. No validator or proof obligation was
+weakened.
+
+The paired deployment workflow
+[51312630336](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51312630336)
+passed pre-check but skipped deployment because `master` is not an allowed
+deployment branch. No publication is claimed.
