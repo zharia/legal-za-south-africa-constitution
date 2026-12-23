@@ -5391,3 +5391,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added six countermodels: no legislated ethics code, other paid work, inconsistent conduct, conflict-risk exposure, misuse of position, and misuse of entrusted information. Updated all five section 136 audit rows and synchronized all five remediation-queue records.
 - Section 136 remains PARTIAL because application to particular conduct requires legal interpretation and evidence; the code's current statutory text and implementation are not yet independently reconciled.
 - Code commits: a003b866ff3b1e25bdd73adcc8ab2ea965d73467, 14eb4cfc0ec305ed4bcd692a17d7f3b6e3d6b6b5, eb096dcc7e875660c6fbccb5fc0013dfaae6ef95 and 99be28848b7c9b83d13b513732571a6c0e27cbdd. Audit commits: 01514e33caeaac5f2a0af4990b18a64b70760f93 and f7cfaaebad9b2c1b4762cbd6620d1ee62af9ca9d. Queue commits: d87c654c1ca2eab20d9d2cfbc5eb36faabcefe11 and a6c88c0e2b90999c163c8f7dc62bf8e827c7779e. Lean workflow 51435083720 succeeded on exact latest code commit 99be28848b7c9b83d13b513732571a6c0e27cbdd.
+
+
+## 23 December 2026 — Sections 137–138: bind transfers to distinct MEC identities
+
+- Replaced the free-standing `transferredToAnotherMEC` Boolean in section 137 with explicit source and recipient MEC identifiers; validity now requires them to differ, alongside the Premier proclamation and one of the two constitutionally specified transfer subjects.
+- Section 138 now also records the function-holder and recipient MEC identities and requires them to differ, in addition to absence or inability, ownership of the function by the unavailable MEC, and assignment to an MEC.
+- Added valid section 137 models for both administration-of-legislation and legislative-power/function transfers, plus invalid same-MEC and no-proclamation cases. Added valid section 138 absence and inability cases, plus invalid same-MEC and unrelated-function cases.
+- Updated all three section 137 audit rows and the section 138 row; synchronized all four remediation-queue records. Both sections remain PARTIAL pending evidence of the actual MEC identities, function/legislation, proclamation or assignment, and factual absence/inability.
+- Code commits: d0d762816b4e60b0af968543dcdf74dc7b8a8bb7 and ef6ce44c1c21ca0be04865a630196b3d2f55a824. Audit commit: 822334cb350ec0ad68518965ade231576fe24921. Queue commit: 9f5bf2be9ad394a2f4fb814a035b36eef262d339. Lean workflow 51435467576 succeeded on exact code commit ef6ce44c1c21ca0be04865a630196b3d2f55a824.
