@@ -40,7 +40,16 @@ def main() -> None:
 
     index_by_key = {(r["section"], r["line_start"]): r for r in indexed}
     source_lines = SOURCE.read_text(encoding="utf-8").splitlines()
-    lean_text = LEAN.read_text(encoding="utf-8")
+    # Chapter 6 models are intentionally distributed across domain modules:
+    # sections 139 and parts of the local-government interface are formalised
+    # in LocalGovernment.lean, while the provincial legislature/conflict rules
+    # are in Provinces.lean. Validate references against the full Lean source
+    # tree rather than silently assuming every Chapter 6 declaration lives in
+    # a single module.
+    lean_text = "\n".join(
+        path.read_text(encoding="utf-8")
+        for path in sorted((ROOT / "SouthAfricaConstitution").rglob("*.lean"))
+    )
     seen: set[tuple[str, str]] = set()
 
     for line, row in enumerate(audit, start=2):
