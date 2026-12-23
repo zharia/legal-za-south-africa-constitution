@@ -5212,3 +5212,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added direct theorem anchors for each limb and a fully compliant example. Updated all five section 92 audit rows and synchronized all five remediation-queue rows.
 - Section 92 remains PARTIAL because the model does not determine the validity of a real assignment, assess whether particular conduct is constitutional, or adjudicate the adequacy of a concrete report.
 - Code commits: b37a0813e0d968395b355104b258e4e5ba5101bd, 722498c8a31a15a9f9a45e698659a91520033aeb and 1b371baed58e30509f3ea07df9257f8a39b8f7fb. Audit commit: 14b866ce03bc5e0c1ad7b22aa842e49086ee9235. Queue commit: 472e185d4df5712a001d7d219e5851f5637fb110. Exact-head Lean workflow 51422858585 was in progress at time of entry.
+
+
+## 23 December 2026 — Sections 94–95: executive continuity and Schedule 2 oath binding
+
+- Section 94 now has explicit endpoint semantics: after an Assembly election, the Cabinet, Deputy President, Ministers and Deputy Ministers remain competent until the newly elected President assumes office. Added a valid endpoint model, a no-election non-trigger model, and a countermodel showing that even Deputy Ministers cannot be omitted from the continuation rule.
+- Section 95 was strengthened from a generic oath-taken Boolean to a binding against `Schedule2OathEvent`. The office category must match the event; the event must satisfy Schedule 2's office-specific commitment, invocation and administering-authority constraints; and the oath/affirmation must precede the start of functions.
+- Added a concrete valid Minister Schedule 2 oath event and a countermodel for beginning functions without first taking the oath. The Schedule 2 event remains separate from evidence that the event actually occurred.
+- Updated the section 94 and 95 audit rows and synchronized both remediation-queue entries. Both sections remain PARTIAL pending event-level factual evidence and current-law review.
+- Code commit: 7734e4f1e8101267c0e8733ee0cae1778d16c392. Audit commit: 3b6ada2cfef5ad4b45a2dc59d09458f0cb42cbca. Queue commit: be49f6398a346b15bbf7f8061809fd2aacf00f03. Exact-head Lean CI pending.
