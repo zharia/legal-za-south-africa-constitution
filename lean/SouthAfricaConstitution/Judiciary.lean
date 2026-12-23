@@ -1364,16 +1364,21 @@ theorem section179_review_requires_consultation_and_representations
       p.representationsTakenWithinSpecifiedPeriod := by
   exact h.2.2.2.2.2 hReview
 
+def OtherAdministrationOfJusticeMatters.valid
+    (m : OtherAdministrationOfJusticeMatters) : Prop :=
+  m.matterConcerningAdministrationOfJustice ∧
+  m.mayProvideForJudicialTraining ∧
+  m.mayProvideForJudicialComplaintsProcedures ∧
+  m.mayProvideForNonJudicialParticipationInCourtDecisions
+
 /-- Section 180's listed subjects are permissive legislative
 competences; their availability is not itself an enactment event. -/
 theorem section180_lists_permissive_legislative_subjects
-    (m : OtherAdministrationOfJusticeMatters) :
+    (m : OtherAdministrationOfJusticeMatters) (h : m.valid) :
     m.mayProvideForJudicialTraining ∧
       m.mayProvideForJudicialComplaintsProcedures ∧
       m.mayProvideForNonJudicialParticipationInCourtDecisions :=
-  ⟨m.mayProvideForJudicialTraining,
-    m.mayProvideForJudicialComplaintsProcedures,
-    m.mayProvideForNonJudicialParticipationInCourtDecisions⟩
+  ⟨h.2.1, h.2.2.1, h.2.2.2⟩
 
 /-- Section 174(5): at least four Constitutional Court members must have
 been judges when appointed to that Court. -/
@@ -1392,14 +1397,14 @@ theorem section174_four_constitutional_court_members_were_judges
 dealt with in the Constitution; the listed subjects remain permissive. -/
 def OtherAdministrationOfJusticeMatters.permitted
     (m : OtherAdministrationOfJusticeMatters) : Prop :=
-  m.matterConcerningAdministrationOfJustice ∧
+  m.valid ∧
     (m.matterNotDealtWithInConstitution →
       m.nationalLegislationMayProvideForMatter)
 
 theorem section180_residual_legislation_requires_unaddressed_matter
     (m : OtherAdministrationOfJusticeMatters) (h : m.permitted)
     (hUnaddressed : m.matterNotDealtWithInConstitution) :
-    m.nationalLegislationMayProvideForMatter := h.2 hUnaddressed
+    m.nationalLegislationMayProvideForMatter := h.2.2 hUnaddressed
 
 /-- A residual administration-of-justice matter may remain unlegislated:
 section 180 grants legislative competence but does not impose a duty to
