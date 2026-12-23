@@ -2315,5 +2315,3 @@ theorem section139_5_no_crisis_does_not_trigger_recovery_plan :
 
 
 end SouthAfricaConstitution.LocalGovernment
-
-end SouthAfricaConstitution.LocalGovernment
