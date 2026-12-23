@@ -1321,3 +1321,6 @@ Proof anchors:
 - `section12_non_derogable_extents_are_section37_protected`
 
 The dependency guard requires all five anchors. This formalises the cross-reference between section 12 and the section 37(5) table only; it does not elevate the section 12 clause audit from PARTIAL / HISTORICAL_SOURCE_ONLY or settle interpretation and limitations doctrine.
+
+
+Verification note: the audit/queue trace mismatch discovered on the first Section 12 integration run was corrected by synchronising the three affected remediation-queue rows. The clause-remediation guard remains exact. Full Lean CI passed on commit `357563d483d1e2e7f388090cd455e4666ae1d2cd` ([workflow 51262231743](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51262231743)).
