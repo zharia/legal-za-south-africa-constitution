@@ -942,3 +942,10 @@ Audited `Section9ThreeStateClaim` and `Section9FourPersonClaim` against `Section
 ## Section 9 — actor-bound clause-specific grounded claims (23 December 2026)
 
 Added an actor-bound ground-sensitive base claim and distinct Section 9(3) State-route and Section 9(4) person-route wrappers. The discriminator's actor classification is now resolved by identity through a classification function, preventing an unrelated actor record from supplying the route. Both wrappers retain same-assessment discrimination/unfairness correspondence and require their own statutory route. Legacy wrappers and the generic integrated model remain unchanged. The actor classification itself remains an explicit legal input. Fresh CI verification is pending; Section 9 clause statuses remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+
+## Section 9(4) — section 8(2) horizontal-application separation (23 December 2026)
+
+Refined the actor-bound grounded claim to store one case-specific discriminatorActor record rather than a classifier function. Kept the section 9(4) prohibition route distinct from section 8(2) horizontal applicability: enforceability on the person route requires both the same-ground section 9(4) prohibition conditions and an explicit case-specific section 8(2) applicable-extent finding. Added proof anchors for the non-entailment of horizontal applicability from person status and for the exact conjunction defining enforceability.
+
+This avoids both errors: treating private-person status as sufficient to establish horizontal applicability, and silently folding section 8(2) into the definition of the section 9(4) prohibition route. The section 8(2) assessment remains contextual and right-specific. Lean verification is pending; Section 9 statuses remain PARTIAL / HISTORICAL_SOURCE_ONLY.
