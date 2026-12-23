@@ -3449,3 +3449,34 @@ The previous Lean run (51257713093) failed in Rights.lean because the section 9 
 Added HarksenUnspecifiedGroundIntegratedAssessment. It composes the Harksen objective ground qualification with the separate unfairness assessment, and an equality invariant ties the latter's discrimination proposition to the Harksen assessment. The support predicate retains the impact inquiry and the claimant's burden. Added three theorem anchors and extended the theorem-dependency guard.
 
 Important limitation: the new assessment type is not yet wired into Section9IntegratedGroundAssessment or Section9ActorBoundGroundedClaim. The old free-standing unlistedGroundUnfairnessEstablished proposition therefore remains in the current integrated claim path. The next migration must replace that escape hatch with the evidence-bearing type and update constructors/proofs without weakening listed-ground Section 9(5) treatment. CI for the latest commits is pending.
+
+## 23 December 2026 — Section 9 evidence-bearing unlisted-ground path
+
+Added `Section9EvidenceGroundAssessment` and
+`Section9EvidenceActorBoundClaim` in `Rights.lean`.
+
+The evidence-bearing ground record now:
+- preserves the listed-ground section 9(5) presumption route;
+- requires an actual integrated Harksen unlisted-ground assessment for an
+  unlisted-ground unfairness finding;
+- requires that assessment to refer to the exact same
+  `HarksenGroundAssessment` as the parent ground record; and
+- derives claimant-borne unfairness from the impact-consideration and
+  complainant-established-unfairness fields, rather than accepting an
+  unrelated free-standing proposition.
+
+The new actor-bound claim consumes these evidence-bearing assessments and
+continues to distinguish the section 9(4) person route from section 8(2)
+horizontal applicability.
+
+**Compatibility limitation:** the earlier
+`Section9IntegratedGroundAssessment` and
+`Section9ActorBoundGroundedClaim` remain in place for compatibility and
+still expose the older coarse-grained proposition. They are not the new
+canonical evidence-bearing path. Migration of downstream callers and eventual
+retirement of the compatibility path remain outstanding.
+
+The theorem-dependency guard is being extended for the new proof anchors.
+CI verification for the implementation commit is pending at the time of this
+entry; no deployment is claimed.
+
