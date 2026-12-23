@@ -1,3 +1,13 @@
+## 23 December 2026 — Section 27(1)(a) independent access-right projections
+
+- Continued from the verified Section 21 checkpoint without replaying earlier work. Inspected the current master history and confirmed that Sections 22–28 had already received subsequent source-bounded audit/model work; the next concrete gap was explicitly recorded in the Section 27 audit and remediation rows.
+- Compared the four Section 27(1)(a) access categories in pinned `en/02.md` with `Section27UniversalSocialRightsEntitlement`. The existing theorem proved the four entitlements only as one conjunction, leaving the audit's stated direct-projection gap.
+- Added four independent Lean theorems for access to health-care services (including reproductive health care), sufficient food, sufficient water, and social security. Each theorem projects only its own limb from the universal person-indexed entitlement.
+- Kept appropriate social assistance conditional on inability to support oneself and dependants; it is not promoted to an unconditional fifth universal access right. Kept the State's subsection (2) measures/resource/progressive-realisation duty and subsection (3) emergency-treatment prohibition separate.
+- Anchored the four new declarations in all six Section 27 Chapter 2 audit rows, the exact remediation-queue mirrors and the Section 27 review-log entry. Updated the gap description: the four universal projections are now proved; substantive standards, legislation, precedent, current-law reconciliation, evidence and factual application remain open.
+- No constitutional source text, amendment replay entry, legal test, or coverage status was changed. All six Section 27 rows remain PARTIAL / HISTORICAL_SOURCE_ONLY pending the outstanding legal and evidential work.
+- Lean CI verification is pending for this increment; no successful build is claimed until the workflow completes.
+
 ## 23 December 2026 — Section 9(3) ground-to-discrimination audit
 
 - Compared the pinned clause in `en/02.md` with the State-claim representation. The claim already carried a non-empty open-ended ground list and a direct/indirect mode, but its `discriminationOccurred` proposition was unconstrained and could be asserted without a qualifying ground assessment.
