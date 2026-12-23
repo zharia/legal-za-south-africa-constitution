@@ -406,36 +406,41 @@ theorem section90_deputy_president_has_first_priority
     (s : ActingPresidentSuccession) (h : s.valid)
     (hDeputySource : s.source = .deputyPresident) :
     ¬ s.deputyPresidentUnavailable := by
-  exact h.2.2.1 hDeputySource
+  rcases h with ⟨_, _, hDeputy, _, _, _⟩
+  exact hDeputy hDeputySource
 
 theorem section90_presidentially_designated_minister_requires_deputy_unavailable
     (s : ActingPresidentSuccession) (h : s.valid)
     (hMinisterSource : s.source = .ministerDesignatedByPresident) :
     s.deputyPresidentUnavailable ∧
-      ¬ s.presidentDesignatedMinisterUnavailable :=
-  h.2.2.2.1 hMinisterSource
+      ¬ s.presidentDesignatedMinisterUnavailable := by
+  rcases h with ⟨_, _, _, hPresidentMinister, _, _⟩
+  exact hPresidentMinister hMinisterSource
 
 theorem section90_cabinet_designated_minister_requires_higher_sources_unavailable
     (s : ActingPresidentSuccession) (h : s.valid)
     (hMinisterSource : s.source = .ministerDesignatedByCabinet) :
     s.deputyPresidentUnavailable ∧
       s.presidentDesignatedMinisterUnavailable ∧
-      ¬ s.cabinetDesignatedMinisterUnavailable :=
-  h.2.2.2.2.1 hMinisterSource
+      ¬ s.cabinetDesignatedMinisterUnavailable := by
+  rcases h with ⟨_, _, _, _, hCabinetMinister, _⟩
+  exact hCabinetMinister hMinisterSource
 
 theorem section90_speaker_authority_ends_on_assembly_designation
     (s : ActingPresidentSuccession) (h : s.valid)
     (hSpeakerSource : s.source = .speakerPendingAssemblyDesignation)
     (hDesignated : s.assemblyHasDesignatedAnotherMember) :
-    ¬ s.speakerContinuesActing :=
-  (h.2.2.2.2.2 hSpeakerSource).2.1 hDesignated
+    ¬ s.speakerContinuesActing := by
+  rcases h with ⟨_, _, _, _, _, hSpeaker⟩
+  exact (hSpeaker hSpeakerSource).2.1 hDesignated
 
 theorem section90_speaker_continues_until_assembly_designation
     (s : ActingPresidentSuccession) (h : s.valid)
     (hSpeakerSource : s.source = .speakerPendingAssemblyDesignation)
     (hNotDesignated : ¬ s.assemblyHasDesignatedAnotherMember) :
-    s.speakerContinuesActing :=
-  (h.2.2.2.2.2 hSpeakerSource).2.2 hNotDesignated
+    s.speakerContinuesActing := by
+  rcases h with ⟨_, _, _, _, _, hSpeaker⟩
+  exact (hSpeaker hSpeakerSource).2.2 hNotDesignated
 
 /-- Sections 90(2)–(4): an Acting President exercises presidential powers,
 takes the Schedule 2 oath before acting, and need not repeat it during the
@@ -476,7 +481,7 @@ theorem section90_prior_oath_waiver_expires_after_next_president_assumes
     a.schedule2Oath.takenBeforeAssumption := by
   rcases h.2.2.2.1 hAssumes with hNewOath | ⟨_hPriorOath, hNotNext⟩
   · exact hNewOath
-  · exact False.elim (hNextPresident hNotNext)
+  · exact False.elim (hNotNext hNextPresident)
 
 /-- A previously sworn Acting President may rely on the same-period
 non-repetition rule before the next elected President assumes office. -/
@@ -1324,6 +1329,7 @@ def section87_valid_presidential_oath : Schedule2PresidentOath where
 theorem section87_valid_presidential_oath_is_valid :
     section87_valid_presidential_oath.valid := by
   simp [Schedule2PresidentOath.valid,
+    Schedule2PresidentOath.commitmentsValid,
     section87_valid_presidential_oath]
 
 def section87_valid_assumption : PresidentialAssumptionOfOffice where
@@ -1336,6 +1342,7 @@ theorem section87_valid_assumption_is_valid :
   simp [PresidentialAssumptionOfOffice.valid,
     section87_valid_assumption,
     Schedule2PresidentOath.valid,
+    Schedule2PresidentOath.commitmentsValid,
     section87_valid_presidential_oath]
 
 /-- Assumption on day six exceeds the constitutional five-day limit. -/
@@ -1349,6 +1356,7 @@ theorem section87_late_assumption_is_invalid :
   simp [PresidentialAssumptionOfOffice.valid,
     section87_late_assumption,
     Schedule2PresidentOath.valid,
+    Schedule2PresidentOath.commitmentsValid,
     section87_valid_presidential_oath]
 
 /-- The elected President must cease to be a member of the Assembly. -/
@@ -1363,6 +1371,7 @@ theorem section87_assumption_without_ceasing_assembly_membership_is_invalid :
   simp [PresidentialAssumptionOfOffice.valid,
     section87_assumption_without_ceasing_assembly_membership,
     Schedule2PresidentOath.valid,
+    Schedule2PresidentOath.commitmentsValid,
     section87_valid_presidential_oath]
 
 /-- An oath administered after assumption of office does not satisfy
@@ -1378,6 +1387,7 @@ theorem section87_assumption_before_oath_is_invalid :
   simp [PresidentialAssumptionOfOffice.valid,
     section87_assumption_before_oath,
     Schedule2PresidentOath.valid,
+    Schedule2PresidentOath.commitmentsValid,
     section87_valid_presidential_oath]
 
 /-- The oath must be administered before the Chief Justice or a judge
@@ -1395,6 +1405,7 @@ theorem section87_assumption_with_unauthorised_oath_administrator_is_invalid :
   simp [PresidentialAssumptionOfOffice.valid,
     section87_assumption_with_unauthorised_oath_administrator,
     Schedule2PresidentOath.valid,
+    Schedule2PresidentOath.commitmentsValid,
     section87_valid_presidential_oath]
 
 /-- Section 87 concerns the elected President; the Acting President's
@@ -1410,6 +1421,7 @@ theorem section87_wrong_officeholder_oath_is_invalid :
   simp [PresidentialAssumptionOfOffice.valid,
     section87_wrong_officeholder_oath,
     Schedule2PresidentOath.valid,
+    Schedule2PresidentOath.commitmentsValid,
     section87_valid_presidential_oath]
 
 /-- Every substantive Schedule 2 commitment remains required; this
@@ -1425,6 +1437,7 @@ theorem section87_incomplete_oath_commitment_is_invalid :
   simp [PresidentialAssumptionOfOffice.valid,
     section87_incomplete_oath_commitment,
     Schedule2PresidentOath.valid,
+    Schedule2PresidentOath.commitmentsValid,
     section87_valid_presidential_oath]
 
 /-- Section 88: the counted-term cap is two; the partial vacancy-filling
