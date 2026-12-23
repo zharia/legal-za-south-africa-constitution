@@ -4155,3 +4155,6 @@ semantic completion. CI for the register commits is pending.
 ### Section 22 register classification correction — 23 December 2026
 
 Section 22 is an unnumbered provision and does not belong in the 239-row numbered Chapter 2 clause audit or remediation queue. The attempted extra rows were removed after the exact-count CI guard correctly rejected 240 audit records against 239 indexed clauses. Its semantic review is maintained in [`lean/SECTION22_AUDIT.md`](lean/SECTION22_AUDIT.md), with the existing source-span coverage row retained. The clause remains partial; CI for the corrected register state is pending.
+
+
+**Verification of corrected section 22 register treatment:** [Lean workflow 51334421429](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51334421429) passed all 37 build targets and repository guards. Chapter 2 validated exactly 239 numbered records; the remediation queue passed exact parity with 1,555 PARTIAL clauses. Section 22 remains in the separate unnumbered-text audit domain and remains semantically partial.
