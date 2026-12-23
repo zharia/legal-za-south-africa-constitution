@@ -5641,3 +5641,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated the section 162(1) and (3) audit rows and synchronized all three section 162 remediation-queue records. The model does not decide what remedial consequences follow from a breach of subsection (3), nor does it exclude other statutory grounds affecting enforceability.
 - Source: Department of Justice and Constitutional Development, Constitution, section 162(1)–(3), https://www.justice.gov.za/legislation/constitution/chp07.html (accessed 23 December 2026).
 - Code commit: 80be04e009eae65cd94c4bc172e81b56a84de9ec. Audit commit: 8d15a97d09e3fe9b18baa5f01a47541129f6d69e. Queue commit: f11baf0d9653c5a2501a84fd9644af6b5368fdc3. Exact-head CI pending.
+
+
+## 23 December 2026 — Section 162 proof correction; restore omitted Chapter 7 coverage rows
+
+- The first section 162 build after separating publication and accessibility exposed two stale theorem projections: the enforcement theorem still projected the former publication/accessibility conjunction, and the accessibility theorem still derived subsection (3) accessibility from enforceability. Corrected the former to return the publication predicate directly and changed the latter to require the separate accessibility-duty predicate. The exact code commit `c9ec674222c0893c49f2232ec3dfb73487ed7e62` passed the Lean formalisation workflow (run 51449565099).
+- A coverage check of `CHAPTER7_CLAUSE_AUDIT.tsv` found that sections 161 and 164 had no clause audit records despite having Lean models. Added the missing audit rows, then added matching remediation-queue records for both sections. The Chapter 7 audit now explicitly covers these two previously omitted provisions.
+- Section 161 records the permissive constitutional authority and the statutory minimums/interim default under section 28 of the Municipal Structures Act; province-specific implementation and current-law review remain open. Section 164 records both national and framework-constrained provincial prescription routes for residual local-government matters.
+- Audit commit: `284410d7001c20baf740f7df705588d667adfbd3`. Queue commits: `2477d8fc13e29beea4b5ee55ad7229e0acf628b1` and `e75a1a7b11d0b9383b74d09c19dfe1499660a4ab`. Latest exact-head CI pending.
