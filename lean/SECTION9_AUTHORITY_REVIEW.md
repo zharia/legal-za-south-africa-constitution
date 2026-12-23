@@ -240,3 +240,16 @@ The Van Heerden internal three-limb assessment remains separate from the bare te
 The Section 9(1) and 9(2) clause-audit rows, review-log anchors, remediation queue and theorem-dependency guard were updated. The new negative and distinction witnesses are guarded by CI. Both rows remain PARTIAL / HISTORICAL_SOURCE_ONLY and OPEN. Outstanding work includes the substantive meaning and application of each equality guarantee; validation of the person and rights/freedoms domains; evidence that real beneficiaries meet the disadvantage and design criteria; the contextual Van Heerden effects assessment; and remedies, section 36 and current-law application. No authority corpus was expanded.
 
 **Verification:** full Lean CI passed on commit `00912c2b64858d9e551a6a24ad31ee1d50a5045f` (run [51250835852](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51250835852)). All 37 Lean targets compiled and all configured source, coverage, ontology, review-log, Chapter 2 audit, remediation-queue and repository guards passed. The paired deployment pre-check passed, but the actual deployment job was skipped; no deployment is claimed. The audit remains semantically partial and is not a legal-completeness certification.
+
+
+## 11. Section 9(3) formalisation audit — 23 December 2026
+
+The pinned clause says that the State may not unfairly discriminate directly or indirectly against anyone on one or more grounds, including the listed grounds. The existing model had a direct/indirect mode, a non-empty ground list and an open-ended ground constructor. The audit found that `discriminationOccurred` was nevertheless an unconstrained proposition, not linked to the pleaded grounds. A claim could therefore assert discrimination without a qualifying ground assessment.
+
+The revised `Section9ThreeStateClaim` carries a `HarksenGroundAssessment` for each pleaded ground. `assessmentsMatchGrounds` requires exact correspondence between the assessment-ground list and the pleaded grounds. `discriminationOccurred` is derived from at least one assessment that satisfies the listed-ground or analogous-ground test. The analogous-ground test retains the dignity/comparable-serious-impact threshold. The new proofs establish matching assessment coverage, the requirement for a qualifying assessment, representability of both direct and indirect modes, and a negative example where an unlisted attribute fails the objective threshold.
+
+Unfairness remains a separate evaluative proposition. Section 9(5)'s listed-ground presumption remains separately modelled and is not yet integrated into this State-claim type. The dedicated State rule supplies a claim for every person, but does not classify real institutions or prove real-world conduct. Evidence of differentiation, analogous-ground qualification and unfairness remains external.
+
+The Section 9(3) audit row, review-log anchors, remediation-queue mirror, theorem-dependency documentation and CI guard were updated. No authority corpus or subject matter was expanded. All five Section 9 rows remain PARTIAL / HISTORICAL_SOURCE_ONLY and OPEN.
+
+**Verification:** pending for this source correction; no Lean build or repository-guard success is claimed until CI completes.
