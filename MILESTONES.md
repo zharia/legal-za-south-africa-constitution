@@ -916,3 +916,12 @@ acceptance is claimed. Next: compile the Lean module, run all 37 targets and
 repository guards, correct any failures, then inspect whether the new
 ground-scoped presumption should be composed directly into the Section 9(3)
 and Section 9(4) claim wrappers without collapsing their separate routes.
+
+
+## Section 9(3)–(5) — integrated ground-specific prohibition route (23 December 2026)
+
+Implemented `Section9IntegratedGroundAssessment` and `Section9IntegratedClaim` in `lean/SouthAfricaConstitution/Rights.lean`. The new claim abstraction composes the per-ground Harksen discrimination assessment with the relevant unfairness route and actor prohibition capacity. Listed grounds use the Section 9(5) presumption; unlisted grounds retain a separate claimant-established unfairness premise. State status and Section 9(4) person status remain independent and may overlap.
+
+Added theorem anchors covering listed-ground presumption composition, unlisted-ground burden preservation, actor-route necessity and the requirement that a prohibited claim contain a specific ground assessment establishing both discrimination and unfairness. The older Section 9(3) and Section 9(4) structures remain unchanged pending a deliberate compatibility/migration audit; this milestone does not claim that all existing wrappers have been migrated.
+
+Verification is pending. Section 9 clause audit statuses remain PARTIAL / HISTORICAL_SOURCE_ONLY. No conclusion is made about evidential sufficiency, case-specific horizontal applicability, substantive fairness or legal completeness.
