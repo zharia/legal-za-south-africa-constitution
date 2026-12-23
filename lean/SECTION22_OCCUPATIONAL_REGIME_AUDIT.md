@@ -288,3 +288,44 @@ The complete text of Notice 7842 / GG 55226 (21 August 2026) has now been read a
 This closes the prior uncertainty about the content of regulation 14, but not the full pharmacy current-law audit. The replacement regulation is a staffing/supervision constraint, not a qualification or registration gate in itself. Its occupational effect must be assessed through evidence of training capacity, service availability, employment opportunities and the practical availability of supervision. The underlying scope of each personnel category remains in the Practice Regulations, not the deleted GPP Annexure A. The 2024 consolidated SAPC text is the base text for regulations 1–29 but must be read with the 2026 substitution of regulation 14 and any later Gazette instruments.
 
 **Current-law reconstruction status:** regulation 14 — RECONSTRUCTED FROM 2024 CONSOLIDATION + 2026 AMENDMENT; remainder of Practice Regulations and wider Pharmacy Act instrument chain — PARTIAL.
+
+
+## 11. Gazette 54627 and 2026 HPA sweep — correction and expanded inventory — 23 December 2026
+
+### Correction: acupuncture scope is Notice 7445, not 7446
+
+The Gazette's own contents page and page 32 confirm that **Notice 7445 / GG 54627 (8 May 2026)** is the Allied Health Professions Act instrument: Regulations relating to the Scope of Practice of Acupuncture, made under section 38(1)(i) on the AHPCSA Council's recommendation. It is therefore included as an Allied Health operative scope instrument. The immediately following **Notice 7446** is the Medicines and Related Substances Act schedule notice. The gov.za index/landing-page association that attached the acupuncture title to 7446 is a numbering/index defect. The earlier false-positive correction is refined accordingly: 7446 remains excluded from the Allied Health ledger, but 7445 must be included.
+
+Notice 7445 defines acupuncture and related modalities and includes the acts of acupuncture, acupressure, Ahshi acupuncture, auricular therapy and related techniques. The exact scope clauses and interaction with the 2025 Traditional Chinese Medicine and Acupuncture profession regulations (GN 6538/2025) require clause-by-clause reconciliation; the two instruments address different but overlapping regulatory objects and must not be collapsed.
+
+### Dental Technicians Act — two 2026 fee amendments
+
+- **GN 7443 / GG 54627 (8 May 2026)** amends regulations 11 and 12 of the Dental Laboratory Registration Regulations (GN R308/1982). It sets the dental-laboratory registration fee at R18,395; ownership-change/transfer and ordinary relocation fees at R2,312; reduced relocation fee where the move is beyond the owner's control at R1,968; an unnotified-move penalty fee of R13,846; and annual fees of R9,657. These are business registration and continuity costs, not individual dental-technician qualification rules.
+- **GN 7444 / GG 54627 (8 May 2026)** amends regulation 4(3) of the Unmounted Artificial Teeth Regulations (GN R306/1982). Annual permit fees are R27,715 for a dental trader supplying/selling unmounted artificial teeth and R12,601 for a dental supplier, with a pro-rata fee for the unexpired part of the year. This regulates a separate commercial supply activity.
+
+### Health Professions Act — 2026 notice inventory expanded
+
+The following notices have been added to the source chronology with their legal status distinguished:
+
+- **GN 7441 / GG 54627 (8 May 2026):** proposed qualifications for registration of registered dietitian nutritionists under s24; invitation for comment. Not operative registration law.
+- **GN 7442 / GG 54627 (8 May 2026):** made regulations under s35(2) registering listed additional qualifications for optometrists and repealing the 1984 GN R1103 additional-qualification regulations.
+- **GN 7447 / GG 54627 (8 May 2026):** made regulations under s42(1)(d) governing fines imposed by a Committee of Enquiry against practitioners found guilty of improper or disgraceful conduct. Disciplinary consequence, not an entry qualification.
+- **GN 7448 / GG 54627 (8 May 2026):** made regulations under ss61(1) and 40(c) restricting names used in relation to physiotherapy. A protected-title/representation control, not a new qualification gate.
+- **GN 7878 / GG 55299 (4 September 2026):** amendment to qualifications for registration of biokineticists under s24. Exact substituted qualification clauses remain to be mapped.
+- **GN 7893 / GG 55353 (11 September 2026):** amendment to qualifications for registration of optometrists. Exact changes and transition provisions remain to be mapped.
+- **GN 7925 / GG 55409 (18 September 2026):** proposed physiotherapy scope regulations; comment deadline 18 December 2026. The deadline has passed, but no final replacement instrument has been identified in this sweep; it remains a proposal until a final notice is found.
+- **GN 7949 / GG 55438 (25 September 2026):** proposed scope regulations for medical technology under s33(1); three-month comment period, still open on 23 December 2026. Not operative scope law.
+- **GN 7950 / GG 55438 (25 September 2026):** proposed constitution of the Professional Board for Radiography and Clinical Technology under s15; three-month comment period, still open on 23 December 2026. Not operative governance law.
+- **GN 8010 / GG 55542 (16 October 2026):** amendment to qualifications for registration of dental assistants. Exact substituted qualification clauses and transition provisions remain to be mapped.
+- **GN 8101 / GG 55638 (30 October 2026):** made biokinetics scope regulations under s33(1), repealing the 1994 scope regulations.
+- **GN 8165 / GG 55718 (13 November 2026):** made podiatry scope regulations under s33, on the recommendation of HPCSA and the relevant Professional Board.
+- **GN 8166 / GG 55718 (13 November 2026):** proposed qualifications for registration of medical laboratory scientists under s24; three-month comment period. Not operative qualification law.
+- **GN 7781 / GG 55152 (7 August 2026):** regulations relating to registration of intern arts therapists in drama. The detailed registration, supervision and transition clauses remain to be mapped.
+
+This tranche confirms that the HPA occupational regime is not adequately represented by a small set of generic practitioner registration records. Qualification rules, scope definitions, additional-qualification recognition, protected names, disciplinary sanctions and professional-board governance are separate instrument classes. The source register now records that separation. Exact current-law effects are not yet closed for the qualification amendments and several scope/governance proposals.
+
+### Current audit status
+
+The instrument register is broader, but the HPA remains SOURCE-MAPPED / PARTIAL. The next HPA work is to reconstruct the qualification amendments (7878, 7893, 8010), map final scope instruments (7445, 8101, 8165) against profession-specific registration and existing scopes, and determine whether the expired 7925 consultation has produced a final physiotherapy scope instrument. The proposed 7949/7950/8166 instruments must remain pending until made. The Dental Technicians Act's 2026 fee rules must be integrated with the full consolidated registration/licensing regime.
+
+No Lean declaration is added. No inference is made that a scope instrument by itself establishes the constitutionality or unconstitutionality of a limitation under section 22.
