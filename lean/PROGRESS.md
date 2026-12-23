@@ -5409,3 +5409,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added `municipalityCannotOrDoesNotOtherwiseImplementRecoveryPlan` as the distinct subsection (5)(c) trigger and a theorem proving that subsection (5)(c) cannot substitute for mandatory dissolution under subsection (5)(b).
 - Updated the section 139(1), 5.2.1, 5.2.2 and 5.3 audit explanations and synchronized all 36 section 139 remediation-queue records. Section 139 remains PARTIAL pending statutory/current-law review and evidence-sensitive application of the separate intervention pathways.
 - Code commits: 5784c2a46fb67b3311703463c1919a57859b8587 and 1b29b58ccacce6a729b326c965d5bf7f33626b95. Audit commits: e6c192a695a914e4ee9ac0a7bfca6dd621882aa7 and 6fc6854d9e4f9762c7057367ca36b15032c9d0df. Queue commits: 706682c0a5ae97b79ba37a7161477d376e081693 and a1d88051d9ea0f4ef48007967048c9942d1dd5a9. Lean workflow 51436250996 succeeded on exact code commit 1b29b58ccacce6a729b326c965d5bf7f33626b95.
+
+
+## 23 December 2026 — Section 96(1): statutory prescription of the executive ethics code
+
+- Identified an omission in ExecutiveEthics: the model required an officeholder to comply with a national ethics code but did not encode the separate constitutional requirement that the code itself be prescribed by national legislation.
+- Added `ethicsCodePrescribedByNationalLegislation` as an independent predicate in the compliance model. The section 96(1) theorem now establishes both statutory prescription and officeholder compliance.
+- Added a countermodel in which a member purports to comply with a code, but the code has not been prescribed by national legislation; the configuration is constitutionally non-compliant.
+- Updated all five section 96 audit rows and synchronized the corresponding remediation-queue rows. The detailed content of the national ethics code and fact-specific compliance remain explicitly outside this constitutional-level model.
+- Code commits: 60384e9ee34b9fa322b0bb2b411dfb87f1f4390d and 62b2cbfb5a37249690d4324548a20957794edbd0. Audit commit: 3bcde4435b5c8d063b7ca1dd8e8a69f30b3f9dc1. Queue commit: cd6f175c83e64fe24f54675a91edeb8c7aac1533. Exact-head CI pending.
