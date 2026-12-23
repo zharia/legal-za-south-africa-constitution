@@ -3643,17 +3643,6 @@ theorem section9_evidence_claim_ground_specificity
   · rintro ⟨ground, assessment, hMem, _hGround, hDisc, hUnfair⟩
     exact ⟨assessment, hMem, hDisc, hUnfair⟩
 
-theorem section9_3_evidence_wrapper_requires_state_route
-    {Person : Type} (d : Section9ThreeGroundedClaim Person)
-    (h : d.prohibited) : d.claim.hasStateRoute :=
-  h.1
-
-theorem section9_4_evidence_wrapper_requires_person_route
-    {Person : Type} (d : Section9FourGroundedClaim Person)
-    (h : d.prohibited) : d.claim.hasSection9FourPersonRoute :=
-  h.1
-
-/-- Person status alone does not establish section 8(2) applicability. -/
 /-- Evidence-bearing clause-specific Section 9(3) claim. The discriminator's own actor
 classification must establish State capacity. -/
 structure Section9ThreeGroundedClaim (Person : Type) where
@@ -3696,6 +3685,16 @@ theorem section9_4_grounded_prohibition_requires_ground_specific_unfair_discrimi
     d.claim.hasGroundSpecificUnfairDiscrimination :=
   h.2
 
+theorem section9_3_evidence_wrapper_requires_state_route
+    {Person : Type} (d : Section9ThreeGroundedClaim Person)
+    (h : d.prohibited) : d.claim.hasStateRoute :=
+  h.1
+
+theorem section9_4_evidence_wrapper_requires_person_route
+    {Person : Type} (d : Section9FourGroundedClaim Person)
+    (h : d.prohibited) : d.claim.hasSection9FourPersonRoute :=
+  h.1
+
 theorem section9_grounded_routes_remain_independent
     {Person : Type} (d : Section9EvidenceActorBoundClaim Person)
     (hState : d.hasStateRoute)
@@ -3725,6 +3724,7 @@ theorem section9_grounded_no_person_route_no_section9_four_prohibition
   cases hFalseTrue
 
 
+/-- Person status alone does not establish section 8(2) applicability. -/
 theorem section9_four_person_status_does_not_entail_section8_two_applicability
     {Person : Type} (d : Section9ActorBoundGroundedClaim Person)
     (_hPerson : d.hasSection9FourPersonRoute)
