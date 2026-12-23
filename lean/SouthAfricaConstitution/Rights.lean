@@ -3413,52 +3413,6 @@ wrappers then require the relevant statutory route rather than accepting a
 disjunction of routes.
 -/
 
-/-- A ground-sensitive claim carries one explicit actor classification
-for its identified discriminator. Unlike the generic integrated claim, it
-cannot pair the discriminator with an unrelated, independently supplied actor
-field; unlike a classifier function, it does not prescribe classifications for
-persons outside this case. -/
-structure Section9ActorBoundGroundedClaim (Person : Type) where
-  discriminator : Person
-  affectedPerson : Person
-  discriminatorActor : DiscriminationActor
-  mode : DiscriminationMode
-  groundAssessments : List Section9IntegratedGroundAssessment
-  atLeastOneGround : groundAssessments ≠ []
-
-def Section9ActorBoundGroundedClaim.hasStateRoute
-    {Person : Type} (d : Section9ActorBoundGroundedClaim Person) : Prop :=
-  d.discriminatorActor.isStateActor = true
-
-def Section9ActorBoundGroundedClaim.hasSection9FourPersonRoute
-    {Person : Type} (d : Section9ActorBoundGroundedClaim Person) : Prop :=
-  d.discriminatorActor.isPersonForSection9Four = true
-
-/-- Section 8(2) applicability is not silently equated with person status.
-It is a separate, case-specific horizontal-application finding. -/
-def Section9ActorBoundGroundedClaim.hasSection8TwoApplicableExtent
-    {Person : Type} (d : Section9ActorBoundGroundedClaim Person) : Prop :=
-  d.discriminatorActor.section8TwoHorizontalApplicability
-
-def Section9ActorBoundGroundedClaim.hasGroundSpecificUnfairDiscrimination
-    {Person : Type} (d : Section9ActorBoundGroundedClaim Person) : Prop :=
-  ∃ assessment, assessment ∈ d.groundAssessments ∧
-    assessment.discriminationEstablished ∧ assessment.unfairnessEstablished
-
-def Section9ActorBoundGroundedClaim.prohibitedOnStateRoute
-    {Person : Type} (d : Section9ActorBoundGroundedClaim Person) : Prop :=
-  d.hasStateRoute ∧ d.hasGroundSpecificUnfairDiscrimination
-
-def Section9ActorBoundGroundedClaim.prohibitedOnPersonRoute
-    {Person : Type} (d : Section9ActorBoundGroundedClaim Person) : Prop :=
-  d.hasSection9FourPersonRoute ∧ d.hasGroundSpecificUnfairDiscrimination
-
-/-- A section 9(4) prohibition route and the section 8(2) question whether
-the relevant right binds this private actor are distinct inquiries. -/
-def Section9ActorBoundGroundedClaim.enforceableOnPersonRoute
-    {Person : Type} (d : Section9ActorBoundGroundedClaim Person) : Prop :=
-  d.prohibitedOnPersonRoute ∧ d.hasSection8TwoApplicableExtent
-
 /--
 Canonical evidence-bearing ground assessment for the actor-bound Section 9
 claim path. Listed grounds retain the section 9(5) presumption route.
@@ -3586,12 +3540,16 @@ def Section9EvidenceActorBoundClaim.hasSection8TwoApplicableExtent
     {Person : Type} (d : Section9EvidenceActorBoundClaim Person) : Prop :=
   d.discriminatorActor.section8TwoHorizontalApplicability
 
-theorem section9_evidence_fairness_on_another_ground_does_not_rebut
+/-- Fairness established on a distinct ground is compatible with an
+unfairness finding on this ground. The per-ground assessment records remain
+independent; this theorem does not transfer either finding between grounds. -/
+theorem section9_evidence_other_ground_fairness_is_independent
     (a b : Section9EvidenceGroundAssessment)
-    (_hDistinct : a.ground ≠ b.ground)
+    (hDistinct : a.ground ≠ b.ground)
     (hUnfairA : a.unfairnessEstablished)
-    (_hFairB : b.fairnessEstablished) :
-    a.unfairnessEstablished := hUnfairA
+    (hFairB : b.fairnessEstablished) :
+    a.unfairnessEstablished ∧ b.fairnessEstablished := by
+  exact ⟨hUnfairA, hFairB⟩
 
 def Section9EvidenceActorBoundClaim.hasGroundSpecificUnfairDiscrimination
     {Person : Type} (d : Section9EvidenceActorBoundClaim Person) : Prop :=
@@ -3727,7 +3685,7 @@ theorem section9_grounded_no_person_route_no_section9_four_prohibition
 
 /-- Person status alone does not establish section 8(2) applicability. -/
 theorem section9_four_person_status_does_not_entail_section8_two_applicability
-    {Person : Type} (d : Section9ActorBoundGroundedClaim Person)
+    {Person : Type} (d : Section9EvidenceActorBoundClaim Person)
     (_hPerson : d.hasSection9FourPersonRoute)
     (hNotApplicable : ¬ d.hasSection8TwoApplicableExtent) :
     ¬ d.enforceableOnPersonRoute := by
@@ -3737,7 +3695,7 @@ theorem section9_four_person_status_does_not_entail_section8_two_applicability
 /-- The model keeps the section 9(4) prohibition route available as a
 separate proposition even where section 8(2) applicability is unresolved. -/
 theorem section9_four_prohibition_route_is_distinct_from_section8_two_extent
-    {Person : Type} (d : Section9ActorBoundGroundedClaim Person) :
+    {Person : Type} (d : Section9EvidenceActorBoundClaim Person) :
     d.prohibitedOnPersonRoute →
       (d.enforceableOnPersonRoute ↔ d.hasSection8TwoApplicableExtent) := by
   intro hProhibited
