@@ -5,7 +5,7 @@
 - Traditional Health Practitioners Act: reconciled phased commencement dates in 2008, 2014 and 2018. Section 49 creates offences for specified unregistered practice and holding out; section 51's one-year transition commenced on 1 May 2014 and is not a permanent exemption.
 - Recorded Parliament's 26 May 2026 implementation finding: no final regulations, no functional national register, registration had not begun and enforcement remained impossible in practice. This is an implementation gap, not a judicial suspension or invalidity ruling. Draft 2024 regulations are not treated as final.
 - Cross-checked NHI Act 20 of 2023: section 55(4)(h) identifies these Acts as future legislative-reform objectives, but neither is amended in the enacted section 58 Schedule. Policy objectives are not treated as operative amendments.
-- Both regimes remain SOURCE-MAPPED / PARTIAL. No Lean declarations added in this increment because the amendment/current-law text and implementation prerequisites require further verification.
+- Both regimes remain SOURCE-MAPPED / PARTIAL. No Lean declarations added in this increment because the amendment/current-law text and implementation prerequisites require further verification. The documentation/register increment passed integrated Lean workflow [51339784735](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51339784735): all 37 Lean jobs and repository guards passed; the 33-authority register, 239 Chapter 2 records, 243 section records, 1,700 clause/text records, exact 1,555-item remediation parity and 101-effect amendment replay validated. Six source-heading defects remain explicit.
 
 ## 23 December 2026 — Allied Health Professions Act registration and practice gates formalised
 
