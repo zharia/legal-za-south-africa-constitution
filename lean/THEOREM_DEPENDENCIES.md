@@ -1253,3 +1253,29 @@ been established. The older compatibility structures have not yet been
 removed or migrated; downstream callers should migrate to the evidence-bearing
 claim type before the old path is retired.
 
+## Section 9 wrapper migration (23 December 2026)
+
+The clause-specific `Section9ThreeGroundedClaim` and
+`Section9FourGroundedClaim` wrappers now consume
+`Section9EvidenceActorBoundClaim`, rather than the earlier
+`Section9ActorBoundGroundedClaim`. This migrates the clause-specific
+prohibition paths to evidence-bearing per-ground assessments.
+
+Additional invariants:
+- `section9_evidence_claim_ground_specificity` makes the ground-specific
+  decomposition explicit: a claim-level unfair-discrimination finding exists
+  exactly when some individual ground assessment supplies discrimination and
+  unfairness for that same ground.
+- `section9_3_evidence_wrapper_requires_state_route` and
+  `section9_4_evidence_wrapper_requires_person_route` preserve the distinct
+  actor routes at the clause wrappers.
+- The section 8(2) horizontal-applicability predicate remains independent of
+  section 9(4) person status.
+
+The older `Section9ActorBoundGroundedClaim` and coarse-grained
+`Section9IntegratedGroundAssessment` remain in the module as compatibility
+representations and for their existing theorem anchors. The clause-specific
+wrappers no longer consume that older path. Remaining references and
+downstream consumers must be audited before the compatibility types can be
+retired.
+
