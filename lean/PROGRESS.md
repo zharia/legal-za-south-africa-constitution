@@ -4471,3 +4471,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added `seventeenth_amendment_sections166_168_169_175_conditions`, which exposes every proposition in the change-set.
 - Source mapping is recorded in `lean/SEVENTEENTH_AMENDMENT_EXACT_TEXT_RECONCILIATION.md`, with official Gazette line spans 35–40, 59–65, 66–88 and 106–113 respectively.
 - This refinement increases structural granularity but does not claim verbatim text or complete semantic formalisation. Exact source-string checks and review of modal terms/exceptions remain outstanding.
+
+
+## 23 December 2026 — Eighteenth Amendment guard compatibility correction
+
+- Exact-head Lean compilation for commit `f7192ec747b8de378167ad776d567ea57db97221` succeeded across all 37 targets, including the new Eighteenth Amendment exact-list/duty theorems and the Seventeenth Amendment section 167 refinement. The overall workflow failed only in the amendment-register guard because the commencement status field was expanded beyond its stable canonical value.
+- Restored the guard's required canonical commencement-status field while retaining the additional signature/publication/erratum/immediate-effect detail in the separate provenance field. Preserved the replay's canonical unresolved date token and added the no-external-interpretation boundary to the remaining-work field.
+- This is a metadata compatibility correction, not a change to the legal evidence or Lean model. A fresh exact-head run is required.

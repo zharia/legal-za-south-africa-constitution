@@ -184,3 +184,8 @@ For the Eighteenth Amendment, added exact ordered-list equality for all twelve o
 ## Seventeenth Amendment clauses 166, 168, 169 and 175 — detailed predicates
 
 Added `SeventeenthAmendmentSections166168169175` with 23 separate propositions and theorem `seventeenth_amendment_sections166_168_169_175_conditions`. The conditions are mapped to official Act source spans: s166 lines 35–40; s168(3) lines 59–65; s169 lines 66–88; s175 lines 106–113. The predicates provide finer traceability than the former summary fields, but are not a verbatim encoding. Exact source equality and semantic checks of modal language, exceptions and cross-references remain outstanding.
+
+
+## Eighteenth Amendment ledger guard compatibility note (23 December 2026)
+
+The first exact-head run after expanding the commencement chronology built all 37 Lean targets successfully but failed the amendment-register guard because its canonical status field is deliberately fixed to `SOURCE_DATE_DISCREPANCY: proclamation signature 2026-03-26; Gazette publication 2026-06-26; DOJ Acts index records 2026-03-26`. Restored that canonical value and kept the fuller Erratum/signature/“immediate effect” chronology in the explanatory provenance field. The replay's canonical unresolved effective-date token was also restored. This correction preserves, rather than resolves, the source discrepancy.

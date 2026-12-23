@@ -4450,3 +4450,10 @@ The amendment-register guard had been enforcing judicial-history and Bill-memora
 - Added a theorem exposing all 23 propositions from the detailed change-set.
 - The existing broad eleven-effect change-set is retained as a high-level index; detailed conditions now coexist with it.
 - Remaining: literal source equality, semantic review of modal/exception wording, and full CI verification of the refinement.
+
+
+## 23 December 2026 — Eighteenth Amendment ledger guard correction
+
+- The `f7192ec` Lean build itself succeeded; the amendment-register guard rejected a changed canonical commencement-status field.
+- Restored the expected status token while retaining expanded chronology in the explanatory provenance field. No commencement date is selected and no substantive model was changed.
+- Exact-head CI rerun required.
