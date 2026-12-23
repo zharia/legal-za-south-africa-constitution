@@ -270,16 +270,30 @@ def PresidentialAssumptionOfOffice.valid
   a.ceasesToBeAssemblyMember ∧ a.daysAfterElection ≤ 5 ∧
   a.schedule2Oath.officeholder = .president ∧ a.schedule2Oath.valid
 
-/-- Section 88: a person may hold the presidency for no more than two terms;
-a partial vacancy-filling period is not counted as a term. -/
+/-- Section 88(1): the President's term begins on assumption of office
+and ends when a vacancy occurs or the next elected President assumes office. -/
+structure PresidentialTermLifecycle where
+  termBeginsOnAssumptionOfOffice : Prop
+  vacancyOccurs : Prop
+  nextElectedPresidentAssumesOffice : Prop
+  termEndsOnSpecifiedEvent : Prop
+
+def PresidentialTermLifecycle.valid
+    (t : PresidentialTermLifecycle) : Prop :=
+  t.termBeginsOnAssumptionOfOffice ∧
+  (t.termEndsOnSpecifiedEvent ↔
+    (t.vacancyOccurs ∨ t.nextElectedPresidentAssumesOffice))
+
+/-- Section 88(2): no person may hold office for more than two counted
+terms. The partial period after election to fill a vacancy is not a term. -/
 structure PresidentialTermLimit where
-  completedOrCountedTerms : Nat
+  totalCountedTerms : Nat
   electedToFillVacancy : Prop
-  partialVacancyPeriodExcluded : Prop
+  partialVacancyPeriodCountsAsTerm : Prop
 
 def PresidentialTermLimit.valid (t : PresidentialTermLimit) : Prop :=
-  t.completedOrCountedTerms ≤ 2 ∧
-  (t.electedToFillVacancy → t.partialVacancyPeriodExcluded)
+  t.totalCountedTerms ≤ 2 ∧
+  (t.electedToFillVacancy → ¬ t.partialVacancyPeriodCountsAsTerm)
 
 /-- Section 89: removal requires a two-thirds supporting vote and one of
 three exhaustive constitutional grounds. -/
@@ -1194,14 +1208,100 @@ theorem section87_incomplete_oath_commitment_is_invalid :
 
 /-- Section 88: the counted-term cap is two; the partial vacancy-filling
 period is excluded when the election fills a vacancy. -/
+theorem section88_term_begins_on_assumption_of_office
+    (t : PresidentialTermLifecycle) (h : t.valid) :
+    t.termBeginsOnAssumptionOfOffice := h.1
+
+theorem section88_term_ends_on_vacancy_or_successor_assumption
+    (t : PresidentialTermLifecycle) (h : t.valid) :
+    t.termEndsOnSpecifiedEvent ↔
+      (t.vacancyOccurs ∨ t.nextElectedPresidentAssumesOffice) :=
+  h.2
+
+/-- A valid term lifecycle ending on a vacancy. -/
+def section88_term_ends_on_vacancy : PresidentialTermLifecycle where
+  termBeginsOnAssumptionOfOffice := True
+  vacancyOccurs := True
+  nextElectedPresidentAssumesOffice := False
+  termEndsOnSpecifiedEvent := True
+
+theorem section88_term_ends_on_vacancy_is_valid :
+    section88_term_ends_on_vacancy.valid := by
+  simp [PresidentialTermLifecycle.valid, section88_term_ends_on_vacancy]
+
+/-- A valid term lifecycle ending when the successor assumes office. -/
+def section88_term_ends_on_successor_assumption : PresidentialTermLifecycle where
+  termBeginsOnAssumptionOfOffice := True
+  vacancyOccurs := False
+  nextElectedPresidentAssumesOffice := True
+  termEndsOnSpecifiedEvent := True
+
+theorem section88_term_ends_on_successor_assumption_is_valid :
+    section88_term_ends_on_successor_assumption.valid := by
+  simp [PresidentialTermLifecycle.valid,
+    section88_term_ends_on_successor_assumption]
+
+/-- A presidential term cannot be represented as ending before either
+constitutional termination event occurs. -/
+def section88_term_ends_without_termination_event : PresidentialTermLifecycle where
+  termBeginsOnAssumptionOfOffice := True
+  vacancyOccurs := False
+  nextElectedPresidentAssumesOffice := False
+  termEndsOnSpecifiedEvent := True
+
+theorem section88_term_ends_without_termination_event_is_invalid :
+    ¬ section88_term_ends_without_termination_event.valid := by
+  simp [PresidentialTermLifecycle.valid,
+    section88_term_ends_without_termination_event]
+
 theorem section88_counted_presidential_terms_at_most_two
     (t : PresidentialTermLimit) (h : t.valid) :
-    t.completedOrCountedTerms ≤ 2 := h.1
+    t.totalCountedTerms ≤ 2 := h.1
 
 theorem section88_vacancy_period_excluded_from_term
     (t : PresidentialTermLimit) (h : t.valid)
     (hVacancy : t.electedToFillVacancy) :
-    t.partialVacancyPeriodExcluded := h.2 hVacancy
+    ¬ t.partialVacancyPeriodCountsAsTerm := h.2 hVacancy
+
+/-- Two counted terms satisfy the absolute constitutional maximum. -/
+def section88_two_counted_terms : PresidentialTermLimit where
+  totalCountedTerms := 2
+  electedToFillVacancy := False
+  partialVacancyPeriodCountsAsTerm := False
+
+theorem section88_two_counted_terms_is_valid :
+    section88_two_counted_terms.valid := by
+  simp [PresidentialTermLimit.valid, section88_two_counted_terms]
+
+/-- Three counted terms exceed the constitutional maximum. -/
+def section88_three_counted_terms : PresidentialTermLimit where
+  totalCountedTerms := 3
+  electedToFillVacancy := False
+  partialVacancyPeriodCountsAsTerm := False
+
+theorem section88_three_counted_terms_is_invalid :
+    ¬ section88_three_counted_terms.valid := by
+  simp [PresidentialTermLimit.valid, section88_three_counted_terms]
+
+/-- The vacancy-filling interval is excluded from the term count. -/
+def section88_vacancy_period_not_counted : PresidentialTermLimit where
+  totalCountedTerms := 2
+  electedToFillVacancy := True
+  partialVacancyPeriodCountsAsTerm := False
+
+theorem section88_vacancy_period_not_counted_is_valid :
+    section88_vacancy_period_not_counted.valid := by
+  simp [PresidentialTermLimit.valid, section88_vacancy_period_not_counted]
+
+/-- Counting the vacancy-filling interval as a term violates section 88(2). -/
+def section88_vacancy_period_counted : PresidentialTermLimit where
+  totalCountedTerms := 2
+  electedToFillVacancy := True
+  partialVacancyPeriodCountsAsTerm := True
+
+theorem section88_vacancy_period_counted_is_invalid :
+    ¬ section88_vacancy_period_counted.valid := by
+  simp [PresidentialTermLimit.valid, section88_vacancy_period_counted]
 
 /-- Section 89(1): removal is confined to the three enumerated grounds. -/
 theorem section89_removal_ground_is_one_of_three
