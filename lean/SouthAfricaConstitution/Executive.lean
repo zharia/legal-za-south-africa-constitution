@@ -646,6 +646,59 @@ retained as a finite enumeration. -/
 theorem section84_enumerated_functions_are_eleven :
     section84EnumeratedFunctions.length = 11 := by rfl
 
+/-- Section 84(1): every represented presidential function must be
+entrusted by the Constitution or legislation; the enumeration does not
+create a free-standing source of presidential power. -/
+theorem section84_function_requires_constitutional_or_legislative_source
+    (p : PresidentialPowers) (h : p.valid) :
+    p.powersEntrustedByConstitutionOrLegislation := h.1
+
+/-- Section 84(2)(g): the referendum power is available only under an Act
+of Parliament. -/
+theorem section84_referendum_requires_act
+    (p : PresidentialPowers) (h : p.valid)
+    (hReferendum : p.function = .callReferendumUnderAct) :
+    p.statutoryReferendumAuthorisedByAct := by
+  rw [hReferendum] at h
+  exact h.2
+
+/-- Section 84(2)(e): appointments under this listed responsibility must
+be distinct from appointments made as head of the national executive. -/
+theorem section84_other_appointments_are_outside_executive_head_role
+    (p : PresidentialPowers) (h : p.valid)
+    (hAppointment : p.function =
+      .makeConstitutionalOrStatutoryAppointmentsOutsideExecutiveHeadRole) :
+    p.appointmentIsOutsideHeadOfNationalExecutiveRole := by
+  rw [hAppointment] at h
+  exact h.2
+
+/-- A referendum without authorisation by an Act does not satisfy the
+section 84 presidential-power model. -/
+def section84_referendum_without_act : PresidentialPowers where
+  powersEntrustedByConstitutionOrLegislation := True
+  function := .callReferendumUnderAct
+  statutoryReferendumAuthorisedByAct := False
+  appointmentIsOutsideHeadOfNationalExecutiveRole := True
+
+theorem section84_referendum_without_act_is_invalid :
+    ¬ section84_referendum_without_act.valid := by
+  simp [PresidentialPowers.valid, section84_referendum_without_act]
+
+/-- An appointment assigned to the President in the capacity of head of
+the national executive is not the separate appointment class in
+section 84(2)(e). -/
+def section84_other_appointment_in_executive_head_capacity :
+    PresidentialPowers where
+  powersEntrustedByConstitutionOrLegislation := True
+  function := .makeConstitutionalOrStatutoryAppointmentsOutsideExecutiveHeadRole
+  statutoryReferendumAuthorisedByAct := True
+  appointmentIsOutsideHeadOfNationalExecutiveRole := False
+
+theorem section84_other_appointment_in_executive_head_capacity_is_invalid :
+    ¬ section84_other_appointment_in_executive_head_capacity.valid := by
+  simp [PresidentialPowers.valid,
+    section84_other_appointment_in_executive_head_capacity]
+
 /-- Section 85: executive authority is vested in the President and exercised
 together with the other Cabinet members. -/
 theorem section85_authority_is_vested_in_president
