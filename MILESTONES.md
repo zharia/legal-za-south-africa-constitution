@@ -4141,3 +4141,12 @@ enacted Constitutional Amendment Acts passed. Six source-heading defects
 remain explicit. Deployment pre-check passed but publication was skipped
 because `master` is not an allowed deployment branch.
 undefined
+
+### Section 22 — register parity repair (23 December 2026)
+
+The missing section 22 entry has been added to the Chapter 2 clause audit
+and the corresponding open item added to the remediation queue. Both point
+to `en/02.md:120` and distinguish citizen freedom of occupational choice
+from the permissive regulation of practice by law. The item remains
+`PARTIAL / HISTORICAL_SOURCE_ONLY` and `OPEN`; the register repair is not
+semantic completion. CI for the register commits is pending.
