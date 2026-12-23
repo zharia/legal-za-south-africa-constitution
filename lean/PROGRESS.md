@@ -5474,3 +5474,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added theorem anchors for the conditional duties, a valid no-instrument configuration, and an invalid existing-but-inaccessible instrument countermodel. Updated all eight section 140 audit rows and synchronized all eight corresponding remediation-queue records.
 - Source: Department of Justice and Constitutional Development, Constitution, section 140(3)–(4), https://www.justice.gov.za/legislation/constitution/chp06.html (accessed 23 December 2026).
 - Code commit: 83a9becc22f15612206221b78e57adb47f9bf03a. Audit commit: 944223bc5ea8ee90d4a0676be3438ef7a1635c86. Queue commit: 63470e8734b3a0db7bc37cd8488ecd8ccfd27ec2. Exact-head CI pending.
+
+
+## 23 December 2026 — Sections 141–142: non-vacuous provincial voting thresholds
+
+- Tightened the section 141 no-confidence vote model. A majority-of-members inequality alone did not independently encode a non-empty membership denominator or prevent a supplied vote count from exceeding the membership total. The model now requires a positive total membership, bounds votes in favour by that total, and retains the strict majority threshold.
+- Tightened section 142's two-thirds adoption model in the same way: a positive full-membership denominator, a vote count no greater than membership, and the constitutional two-thirds threshold are all required.
+- Added explicit theorem projections for the numerical constraints and countermodels rejecting a zero-member legislature under both sections. This closes a genuine mathematical vacuity in the prior numeric abstractions; it does not purport to validate actual membership rolls or vote records.
+- Updated the two section 141 audit rows and the section 142 audit row; synchronized all three corresponding remediation-queue records.
+- Source: Department of Justice and Constitutional Development, Constitution, sections 141(1)–(2) and 142, https://www.justice.gov.za/legislation/constitution/chp06.html (accessed 23 December 2026).
+- Code commit: 7e98bd17d227ce73c09e6d50863766b92d3f13cd. Audit commit: f9771ea3320dcdf900f2a6c0cd1665c44164bbaf. Queue commit: 343554c4b1cc0d1dde350bd41acaed4caeee4002. Exact-head CI pending.
