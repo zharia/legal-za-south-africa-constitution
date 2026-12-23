@@ -389,6 +389,38 @@ theorem municipal_bylaw_requires_notice_and_publication
       v.proposedBylawPublishedForPublicComment :=
   (h hBylaw).2.2
 
+
+/-- A concrete ordinary Council vote can pass by a majority of votes cast
+while failing the stricter all-members majority required for a by-law. -/
+def section160_4_ordinary_majority_not_sufficient_for_bylaw :
+    MunicipalCouncilVote :=
+  { membersPresent := 6
+    totalMembers := 10
+    votesFor := 4
+    votesAgainst := 2
+    concernsNonDelegableFunction := False
+    passingBylaw := True
+    allMembersGivenReasonableBylawNotice := True
+    proposedBylawPublishedForPublicComment := True }
+
+theorem section160_4_countermodel_is_valid_ordinary_decision :
+    section160_4_ordinary_majority_not_sufficient_for_bylaw.validDecision := by
+  unfold MunicipalCouncilVote.validDecision
+    MunicipalCouncilVote.quorumSatisfied
+    MunicipalCouncilVote.ballotWithinAttendance
+    MunicipalCouncilVote.passed
+    section160_4_ordinary_majority_not_sufficient_for_bylaw
+  norm_num
+
+theorem section160_4_countermodel_is_not_valid_bylaw_decision :
+    ¬ section160_4_ordinary_majority_not_sufficient_for_bylaw.validBylawDecision := by
+  unfold MunicipalCouncilVote.validBylawDecision
+    section160_4_ordinary_majority_not_sufficient_for_bylaw
+  norm_num [MunicipalCouncilVote.validDecision,
+    MunicipalCouncilVote.quorumSatisfied,
+    MunicipalCouncilVote.ballotWithinAttendance,
+    MunicipalCouncilVote.passed]
+
 /-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:Procedure` and
 `ZA-CONST:LegalNorm`. Section 160(7): Council business must be open; both
 Council and committee sittings may be closed only on a reasonable basis having
