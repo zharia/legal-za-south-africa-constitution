@@ -5334,3 +5334,16 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - Lean workflow `51425962158` completed successfully on code commit `7cfeb7b088b36cdebc2f1096fedc341cb5777572`; deployment workflow `51425963579` also succeeded. The model compiled with the section 125 capacity-dispute and out-of-schedule administration models and the section 126 actor/recipient/assignment safeguards.
 - The workflow's clause-coverage report still classifies Chapter 6 as PARTIAL/HISTORICAL_SOURCE_ONLY. This is a successful build and structural audit, not a declaration of complete legal formalisation.
+
+
+## 23 December 2026 — Section 128: bind Premier election to Schedule 3 Part A
+
+- Replaced the generic `schedule3PartAProcedureApplied` Boolean with a concrete `Schedule3ElectionProcess` and `Schedule3Rulemaking` record. The process must identify `.provincialLegislaturePremier`, use the provincial Legislature nomination-signature route, validate nominations and written acceptance, and satisfy the Schedule 3 single-candidate or contested-election branch; the Chief Justice's rules must be prescribed and made known.
+- Added a complete valid single-candidate Premier-election process and a countermodel showing that a valid National Assembly President Schedule 3 process cannot be substituted for the provincial Premier procedure.
+- Updated all three section 128 audit rows, removed the superseded Boolean reference and synchronized all three remediation-queue entries. Section 128 remains PARTIAL pending factual election records and verification of the rules/meeting in a concrete case.
+- Code commit: 281c78901de7bf32720217500b76293648af9b8d. Audit commit: 8860e845501325d8ca9924a95757750f5202c79a. Queue commit: 9c67dd29db4f7814158e4dce5104b1fc89b313a5. Exact-head CI pending.
+
+## Verification repair — Provinces/Schedules module boundary
+
+- The build's Lean compilation completed but the module-boundary guard rejected the new direct dependency from `Provinces.lean` to `Schedules.lean` required to bind sections 128–129 to the Schedule 3 and Schedule 2 event types. Updated the explicit import-boundary allow-list in `check-theorem-dependencies.py`; no root aggregation order was changed.
+- Guard update commit: 5518ba989b30fce4e692f20bc6f176884d5df319.
