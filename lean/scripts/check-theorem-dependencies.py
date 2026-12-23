@@ -114,6 +114,7 @@ CHAIN_ANCHORS = {
         "section8_four_no_entitlement_without_entity_compatibility",
         "section9_three_state_prohibition_source",
         "section9_four_person_prohibition_source",
+        "Section9ThreeStateRule",
         "groundAssessments",
         "assessmentsMatchGrounds",
         "Section9ThreeStateClaim.discriminationOccurred",
