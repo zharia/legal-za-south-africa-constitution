@@ -1063,6 +1063,23 @@ theorem section159_ordinary_continuity_is_triggered_only_after_end_and_before_su
     e.councilContinuesUntilNewCouncilDeclared :=
   h.2.2 ⟨hEnd, hNotIntervention, hNoSuccessor⟩
 
+/-- Before dissolution or expiry, the caretaker-continuity rule is not
+triggered; an ordinary sitting Council need not satisfy a post-dissolution
+continuity condition. -/
+def section159_no_end_no_caretaker_trigger : MunicipalCouncilElectionCycle where
+  termYears := 2
+  dissolutionOrTermExpiry := False
+  electionWithinDays := 0
+  dissolvedFollowingSection139Intervention := False
+  successorCouncilDeclaredElected := False
+  councilContinuesUntilNewCouncilDeclared := False
+
+theorem section159_no_end_no_caretaker_trigger_is_valid :
+    section159_no_end_no_caretaker_trigger.valid := by
+  simp [MunicipalCouncilElectionCycle.valid,
+    section159_no_end_no_caretaker_trigger]
+
+
 /-- Countermodel: a Council dissolved following a section 139 intervention
 is not required by the ordinary continuation clause to remain in office
 until the new Council is declared. -/
