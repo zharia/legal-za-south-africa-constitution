@@ -3621,6 +3621,20 @@ for existing wrappers. The discriminator classification is explicit, and
 each ground's unfairness route is derived from its own evidence-bearing
 assessment. Section 8(2) remains a separate horizontal-applicability question.
 The existing clause-specific wrappers have not yet been migrated to this type. -/
+theorem harksen_unlisted_missing_impact_consideration_blocks_unfairness
+    (a : HarksenUnspecifiedGroundIntegratedAssessment)
+    (hNoImpact :
+      ¬ a.unfairnessAssessment.impactOnComplainantAndOthersConsidered) :
+    ¬ a.supportsUnfairDiscrimination := by
+  exact fun h => hNoImpact h.2.1
+
+theorem harksen_unlisted_missing_claimant_finding_blocks_unfairness
+    (a : HarksenUnspecifiedGroundIntegratedAssessment)
+    (hNoClaimantFinding :
+      ¬ a.unfairnessAssessment.complainantEstablishesUnfairness) :
+    ¬ a.supportsUnfairDiscrimination := by
+  exact fun h => hNoClaimantFinding h.2.2
+
 structure Section9EvidenceActorBoundClaim (Person : Type) where
   discriminator : Person
   affectedPerson : Person
@@ -3640,6 +3654,13 @@ def Section9EvidenceActorBoundClaim.hasSection9FourPersonRoute
 def Section9EvidenceActorBoundClaim.hasSection8TwoApplicableExtent
     {Person : Type} (d : Section9EvidenceActorBoundClaim Person) : Prop :=
   d.discriminatorActor.section8TwoHorizontalApplicability
+
+theorem section9_evidence_fairness_on_another_ground_does_not_rebut
+    (a b : Section9EvidenceGroundAssessment)
+    (_hDistinct : a.ground ≠ b.ground)
+    (hUnfairA : a.unfairnessEstablished)
+    (_hFairB : b.fairnessEstablished) :
+    a.unfairnessEstablished := hUnfairA
 
 def Section9EvidenceActorBoundClaim.hasGroundSpecificUnfairDiscrimination
     {Person : Type} (d : Section9EvidenceActorBoundClaim Person) : Prop :=
