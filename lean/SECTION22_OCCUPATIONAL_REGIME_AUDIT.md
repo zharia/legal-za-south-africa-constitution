@@ -273,3 +273,18 @@ For section 22 analysis, do not infer that the absence of regulations or a funct
 The new instruments affect distinct legal objects: foreign-qualification assessment, tutor eligibility, pharmacy premises' continued registration, responsible-pharmacist supervision, professional registration transition and the practical operation of a statutory council. They must remain separately typed in the source ledger. No new Lean declaration is added in this increment: the relevant operative clauses and the evidence needed for a defensible objective-impact assessment have not yet been reconciled sufficiently to support a new formal gate.
 
 **Updated status:** Pharmacy Act SOURCE-MAPPED / PARTIAL; Allied Health Professions Act SOURCE-MAPPED / PARTIAL with BN 1014 added to the registration chronology; Traditional Health Practitioners Act SOURCE-MAPPED / IMPLEMENTATION GAP. Section 22 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+
+## 10. Pharmacy Practice Regulations — regulation 14 reconstructed — 23 December 2026
+
+The complete text of Notice 7842 / GG 55226 (21 August 2026) has now been read against the SAPC-hosted 2024 consolidated Practice Regulations. It expressly substitutes regulation 14 of GN R1158 of 2000. The operative supervision limits introduced by the replacement are:
+
+- **Community and institutional pharmacies:** a pharmacist may have at most three pharmacy support personnel under direct supervision. Where the pharmacist is tutoring a pharmacist intern or pharmacy-technician trainee, the maximum is two support personnel.
+- **Wholesale and manufacturing pharmacies:** a pharmacist may have at most five support personnel under direct supervision. No more than three may be drawn from the specified learner/trainee categories (learner-basic and learner-post-basic pharmacist assistants, pharmacy-technician learners and pharmacy-technician trainees). A pharmacist tutoring an intern may have at most four support personnel, of whom no more than two may be from those learner/trainee categories.
+- **Internship at an approved education provider:** a pharmacist tutoring interns undertaking internship at a Council-approved provider may tutor at most five such interns and may not simultaneously supervise pharmacy support personnel under this subregulation.
+- **Primary health-care and other Council-approved facilities:** a pharmacist supervising post-basic pharmacist assistants or pharmacy technicians may have at most five support personnel under indirect supervision.
+- **Mixed teams and work-based learning:** mixed supervision is permitted under the stated ratios or Council guidelines; Council may determine work-based-learning/training ratios from time to time.
+
+This closes the prior uncertainty about the content of regulation 14, but not the full pharmacy current-law audit. The replacement regulation is a staffing/supervision constraint, not a qualification or registration gate in itself. Its occupational effect must be assessed through evidence of training capacity, service availability, employment opportunities and the practical availability of supervision. The underlying scope of each personnel category remains in the Practice Regulations, not the deleted GPP Annexure A. The 2024 consolidated SAPC text is the base text for regulations 1–29 but must be read with the 2026 substitution of regulation 14 and any later Gazette instruments.
+
+**Current-law reconstruction status:** regulation 14 — RECONSTRUCTED FROM 2024 CONSOLIDATION + 2026 AMENDMENT; remainder of Practice Regulations and wider Pharmacy Act instrument chain — PARTIAL.
