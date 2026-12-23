@@ -1682,7 +1682,7 @@ theorem section132_unappointed_mec_council_is_invalid :
 to that MEC individually; an aggregate council assertion cannot excuse one
 member's failure to be responsible for the assigned functions. -/
 def section133_member_not_responsible_council : ProvincialExecutiveCouncilGovernance where
-  members := List.replicate 4 ⟨True, True, True, True, True, True⟩ ++ [⟨True, True, False, True⟩]
+  members := List.replicate 4 ⟨True, True, True, True, True, True⟩ ++ [⟨True, True, False, True, True, True⟩]
   powersAndFunctionsAssignedByPremier := True
   premierMayDismissMembers := True
   collectivelyAccountableToLegislature := True
@@ -1707,7 +1707,7 @@ theorem section133_member_not_responsible_council_is_invalid :
 separately from the Executive Council's collective accountability. -/
 def section133_member_not_individually_accountable_council :
     ProvincialExecutiveCouncilGovernance where
-  members := List.replicate 4 ⟨True, True, True, True, True, True⟩ ++ [⟨True, True, True, False⟩]
+  members := List.replicate 4 ⟨True, True, True, True, True, True⟩ ++ [⟨True, True, True, False, True, True⟩]
   powersAndFunctionsAssignedByPremier := True
   premierMayDismissMembers := True
   collectivelyAccountableToLegislature := True
