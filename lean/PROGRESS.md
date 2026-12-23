@@ -5616,3 +5616,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated the section 157(1) audit row and synchronized all 14 section 157 remediation-queue records.
 - Source: Department of Justice and Constitutional Development, Constitution, section 157(1)–(3) and (6), https://www.justice.gov.za/legislation/constitution/chp07.html (accessed 23 December 2026).
 - Code commit: d1592b643d2dcd10a9a7bf1874f467521fe5193e. Audit commit: 2a4167b597cc519df2be4519511e602fe0907237. Queue commit: 804eb1cf19d91344ec7c9b74bc0d3f964bc421a6. Exact-head CI pending.
+
+
+## 23 December 2026 — Section 157(1)(b)(i): encode the appointing-council representation relationship
+
+- Further clause-level review refined the appointed-only correction: it is not enough that a member is simply appointed under national legislation. Section 157(1)(b)(i) specifies members appointed **by other Municipal Councils to represent those other Councils**.
+- Added a separate predicate for that appointing-council representative relationship. The appointment route now requires statutory authority, appointment by another Municipal Council to represent it, and the fair-representation condition. The valid appointed-only example and the invalid no-statutory-authority countermodel were updated accordingly.
+- Updated the section 157(1)(b)(i) audit row and synchronized all 14 section 157 remediation-queue records.
+- Source: Department of Justice and Constitutional Development, Constitution, section 157(1)(b)(i) and (6), https://www.justice.gov.za/legislation/constitution/chp07.html (accessed 23 December 2026).
+- Code commit: e4702157e997d8fc5b237884644830b6bdea348d. Audit commit: 1a6165991fd08edf2d6607cdeb6a7ef4663d1701. Queue commit: 94ccff5e5dc28dbc3bf9eb502da662357f0cd0f2. Exact-head CI pending.
