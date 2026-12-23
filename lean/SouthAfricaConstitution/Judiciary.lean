@@ -1198,49 +1198,6 @@ theorem section179_review_requires_consultation_and_representations
       p.representationsTakenWithinSpecifiedPeriod := by
   exact h.2.2.2.2.2 hReview
 
-/-- A prosecution-directive breach permits intervention but does not
-compel the NDPP to intervene in every instance. -/
-def section179_directive_breach_without_intervention :
-    NationalDirectorProsecutionPowers where
-  policyDeterminedWithJusticeMinisterConcurrence := True
-  directorsConsultedOnPolicy := True
-  policyDirectivesIssued := True
-  policyObservedInProsecutionProcess := True
-  policyDirectivesObservedInProsecutionProcess := False
-  mayInterveneWhenDirectivesNotCompliedWith := True
-  directivesNotCompliedWith := True
-  intervenesInProsecutionProcess := False
-  mayReviewDecisionToProsecuteOrNot := True
-  reviewOccurs := False
-  relevantDirectorConsultedForReview := False
-  accusedRepresentationsTaken := False
-  complainantRepresentationsTaken := False
-  otherPartyConsideredRelevant := False
-  otherRelevantPartyRepresentationsTaken := False
-  representationsTakenWithinSpecifiedPeriod := False
-
-theorem section179_intervention_is_discretionary :
-    section179_directive_breach_without_intervention.valid ∧
-      section179_directive_breach_without_intervention.directivesNotCompliedWith ∧
-      ¬ section179_directive_breach_without_intervention.intervenesInProsecutionProcess := by
-  simp [NationalDirectorProsecutionPowers.valid,
-    section179_directive_breach_without_intervention]
-
-/-- Where the NDPP does review a prosecution decision, the relevant DPP
-must be consulted and representations must be taken within the period
-specified by the NDPP from the accused, complainant and any other party
-the NDPP considers relevant. -/
-theorem section179_review_requires_consultation_and_representations
-    (p : NationalDirectorProsecutionPowers) (h : p.valid)
-    (hReview : p.reviewOccurs) :
-    p.relevantDirectorConsultedForReview ∧
-      p.accusedRepresentationsTaken ∧
-      p.complainantRepresentationsTaken ∧
-      (p.otherPartyConsideredRelevant →
-        p.otherRelevantPartyRepresentationsTaken) ∧
-      p.representationsTakenWithinSpecifiedPeriod :=
-  (h.2.2.2.2.2.2 hReview).2
-
 /-- Section 180: the listed subjects are permissive legislative options,
 not constitutional commands that Parliament enact each measure. -/
 theorem section180_lists_permissive_legislative_subjects
