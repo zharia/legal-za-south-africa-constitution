@@ -2476,8 +2476,10 @@ def section95_minister_begins_without_prior_oath : ExecutiveMemberOath where
 theorem section95_minister_begins_without_prior_oath_is_invalid :
     ¬ section95_minister_begins_without_prior_oath.valid := by
   intro h
-  have hOathTaken :=
-    h.2.2.2 section95_minister_begins_without_prior_oath.beginsFunctions
+  have hBegins :
+      section95_minister_begins_without_prior_oath.beginsFunctions := by
+    trivial
+  have hOathTaken := h.2.2.2 hBegins
   exact hOathTaken
 
 
