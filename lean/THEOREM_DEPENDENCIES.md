@@ -2898,3 +2898,14 @@ Proof anchors:
 All Section 12(2)(c) audit and remediation records remain PARTIAL /
 HISTORICAL_SOURCE_ONLY pending full source reconciliation and independent
 legal review.
+
+The separate health-consent authority register (`HEALTH_CONSENT_AUTHORITY_REGISTER.tsv`)
+also identifies National Health Act section 11. For a health service provided
+by a health establishment for experimental or research purposes, section 11
+requires prior written authorisation by the user, responsible treating
+provider, head of the establishment and relevant health research ethics
+committee (or authorised delegate). This is a distinct statutory route from
+section 71's written consent for research or experimentation on a living
+person. The model now records the section 11 authorisations independently
+and proves that the section 11 authorisation record does not itself establish
+the section 71 written-consent gate.
