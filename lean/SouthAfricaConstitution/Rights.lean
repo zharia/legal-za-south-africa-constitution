@@ -2313,7 +2313,12 @@ theorem section9_three_and_four_routes_can_overlap
     d.prohibitionSources = [.section9Three, .section9Four] := by
   simp [DiscriminationClaim.prohibitionSources, hState, hPerson]
 
-/-- Section 9(3) models the State's prohibition as applying to each person,
+/-- LEGACY COARSE-GRAINED VIEW: this subsection-specific wrapper retains a
+claim-level `unfair` proposition. It does not scope unfairness to the same
+assessment that establishes discrimination in a multi-ground claim. Use
+`Section9IntegratedClaim` for ground-sensitive prohibition reasoning.
+
+Section 9(3) models the State's prohibition as applying to each person,
 to direct and indirect discrimination, and to one or more grounds. The
 ground list is deliberately open-ended: the constitutional list is
 illustrative, not exhaustive. -/
@@ -2409,7 +2414,12 @@ theorem section9_3_unlisted_ground_without_qualifying_impact_not_discrimination 
   · exact fun h => h
   · simp [HarksenGroundAssessment.discriminationEstablished]
 
-/-- Section 9(4) applies to every person as discriminator and anyone as
+/-- LEGACY COARSE-GRAINED VIEW: this wrapper retains free-standing
+claim-level discrimination and unfairness propositions. It does not
+represent the Harksen assessment or the per-ground Section 9(5) presumption.
+Use `Section9IntegratedClaim` for ground-sensitive prohibition reasoning.
+
+Section 9(4) applies to every person as discriminator and anyone as
 the affected target. Its grounds are one or more grounds within the
 section 9(3) framework; direct and indirect modes are both represented. -/
 structure Section9FourPersonClaim (Person : Type) where
@@ -2734,6 +2744,23 @@ theorem section9_integrated_unlisted_ground_not_rebutted_by_listed_fairness
   rw [section9_integrated_unlisted_ground_keeps_claimant_burden
     a description hGround]
   exact ⟨hDiscrimination, hClaimantBurden⟩
+
+theorem section9_integrated_listed_ground_fairness_defeats_presumption
+    (a : Section9IntegratedGroundAssessment)
+    (ground : EqualityGround)
+    (hGround : a.ground = .listed ground)
+    (hFair : a.fairnessEstablished) :
+    ¬ a.unfairnessEstablished := by
+  rw [section9_integrated_listed_ground_uses_section9_five_presumption
+    a ground hGround]
+  exact fun h => h.2 hFair
+
+theorem section9_integrated_state_and_person_routes_can_overlap
+    {Person : Type} (d : Section9IntegratedClaim Person)
+    (hState : d.actor.isStateActor = true)
+    (hPerson : d.actor.isPersonForSection9Four = true) :
+    d.hasApplicableProhibitionRoute := by
+  exact Or.inl hState
 
 theorem section9_integrated_claim_requires_actor_route
     {Person : Type} (d : Section9IntegratedClaim Person)
