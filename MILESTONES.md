@@ -4340,3 +4340,12 @@ The final documentation corrections were also verified by [CI 51340942794](https
 - Re-opened the official Gazette PDFs for Act 3 of 1999 (GG 19862) and Act 2 of 1999 (GG 19861); updated their manifest source-verification status.
 - Recorded that Acts 65/1998, 87/1998, 3/1999 and 2/1999 contain no express commencement clause; their Gazette dates and DOJ chronology dates are recorded as source facts without deriving a date from an external statute.
 - Updated the audit plan, source manifest and README links. No Lean declaration or pinned constitutional transcription changed.
+
+
+## 23 December 2026 — amendment manifest CI verification
+
+- Integrated Lean workflow [51360528533](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51360528533) passed on commit `3360377f2f400dd9a498d078de9deaa19d0d4212`.
+- All 37 build targets passed; the new 18-row amendment source manifest validated; the 101-effect chronological amendment replay validated.
+- An initial TSV delimiter defect was detected by CI, corrected, and verified by the successful run.
+- The validator's final status message was aligned with the text-only audit scope. Follow-on CI is pending.
+- Source hashes remain explicitly uncomputed; no source bytes or hashes were fabricated.
