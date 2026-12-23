@@ -5191,3 +5191,14 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added positive/negative countermodels for skipping an available Deputy President, Speaker continuing after designation, Speaker stopping before designation, valid prior-oath reliance within the period, expired waiver after the next President assumes, a new oath in the subsequent period, and unnecessary repetition within the same period.
 - Updated all eight section 90 audit rows and synchronized all eight remediation-queue entries. Section 90 remains PARTIAL pending factual availability/designation/oath evidence and current-law review.
 - Code commits: 62c6e505de957cf1fdbefed12a901b1e369b8587, f8e3b24f5cd4d2a479cefe1aeeedc37fd11b85b0, and 3997af58f0a5f8981908363f3ce185240a8ab80. Audit commit: dd21c3e34f05aabc3ab10dfe722e5f03f09c064c. Queue commit: 615274a0ff0982a79e9aba901cdcc7da1f8eadeb. Exact-head Lean workflow 51421664452 was in progress; deployment workflow 51421665911 succeeded. Verify Lean CI before claiming success.
+
+
+## 23 December 2026 — Section 92: assigned executive responsibility, dual accountability and reporting
+
+- Replaced the section's undifferentiated accountability sketch with separate predicates for presidential assignment of the Deputy President's functions and Ministers' functions, their respective responsibility for those assignments, collective accountability to Parliament, individual accountability to Parliament, constitutional conduct, and reporting.
+- Responsibility is now conditional on the relevant presidential assignment, rather than being represented as a free-standing Boolean. The Deputy President and Ministers have separate implication rules and proof anchors.
+- Reporting is decomposed into delivery to Parliament, fullness, regularity and coverage of matters under the reporting members' control. This distinguishes the constitutional requirements and supports separate failure countermodels.
+- Added valid and invalid models covering missing individual or collective accountability, Ministers or the Deputy President disclaiming assigned functions, incomplete or irregular reports, reports not made to Parliament/on controlled matters, and unconstitutional conduct.
+- Linked all five section 92 clause audit rows to the detailed model and proofs; synchronized all five remediation-queue rows. Section 92 remains PARTIAL because concrete assignment validity, factual discharge, report adequacy and constitutional application require external evidence and legal review.
+- Source: repository's pinned English Constitution corpus, `en/05.md`, section 92 (subsections 1–3); current-law reconciliation remains separately tracked.
+- Code commit: b37a0813e0d968395b355104b258e4e5ba5101bd. Audit commit: 944465c22d8ddfb3686d74280db88dfd6b58ab91. Queue commit: 5f1166521f66f1ab3706dad1a323e9c69f70e322. Exact-head Lean CI pending.
