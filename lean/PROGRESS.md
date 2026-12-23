@@ -5356,3 +5356,20 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a valid five-MEC boundary model and countermodels for four MECs, eleven MECs, a non-legislator MEC, and a MEC not appointed by the Premier. Repaired the downstream section 132–136 theorem projections for the narrower roster-based predicate.
 - Updated the section 132(1) audit row and synchronized both section 132 remediation-queue records. The section remains PARTIAL pending documentary verification of actual appointments and current-law review.
 - Code commits: 29bdd1e7a1e3f89c057a3decbe7548a1503b60ed and 6084e98e8439b7abdf1806fd973c1427b460e70c. Audit commit: aaa1ce0a3afd715e1c2edb6fa9175b11e356c7d1. Queue commit: 01be8b0e6f78da3895d64c900299a35deccac042. Exact-head CI pending.
+
+
+## 23 December 2026 — Section 131: enforce the ordered Acting Premier availability hierarchy
+
+- Replaced the generic `sourceDulyDesignated` assertion with explicit Premier-designation, Executive Council-designation and provincial-law-compliance predicates. The source-specific validity rule requires a Premier designation for the first tier; a Council designation plus unavailability of the first-tier office-bearer for the second tier; and unavailability of both preceding office-bearer tiers for the Speaker's residual role.
+- Corrected an initially over-restrictive interpretation: the second and third tiers do not require the earlier designation never to have been made. They require the earlier designated office-bearer to be unavailable, consistent with the source's ordered succession wording.
+- Preserved the rule that the Speaker acts only until the legislature designates another member, and retained the full-Premier-powers and pre-assumption oath conditions.
+- Updated all six section 131 audit rows and synchronized all six remediation-queue records. Section 131 remains PARTIAL pending verification of the provincial constitutional/statutory designation instruments and event-specific facts.
+- Code commits: 406ba28f32965efdc1f4e6c06e1b40cc58f7ff00, 11e8a8985610d0d26f29d257ee8b427389cac19e and 7ea3360dbdf1e02a44d13b137c889f5a4b53107c. Audit commit: 3c5898a39ac55377d5df025e913d6a93875c0049. Queue commit: c8b92b6c910ebca6399e38f68156b8f4b795f5a1. Lean workflow 51432218167 succeeded on exact code commit 7ea3360dbdf1e02a44d13b137c889f5a4b53107c.
+
+## 23 December 2026 — Section 133: per-MEC responsibility/accountability and conditional provincial-constitution duty
+
+- Extended each MEC record to require individual responsibility for assigned executive functions and individual accountability to the provincial legislature. These are checked for every member in the explicit roster, independently of the Executive Council's collective accountability.
+- Split constitutional compliance into an unconditional national-Constitution duty and a provincial-Constitution duty that applies only where a provincial constitution has been passed. This corrects the prior unconditional treatment of the provincial-constitution limb.
+- Added countermodels rejecting a council with one MEC who is not responsible for assigned functions and one with an MEC who is not individually accountable. Added a valid model where no provincial constitution has been passed, and an invalid model where one has been passed but the MECs do not act in accordance with it.
+- Updated all five section 133 audit rows and synchronized all five remediation-queue records. Section 133 remains PARTIAL pending verification of the enacted provincial constitution status/content, actual member conduct and reporting evidence.
+- Code commits: 366590e131abdd64f860b019b918c9c6d0ecfab6, 8e9465e01bacb8b8d08014dbd642d3756c8b0281 and 4a3d6b596101b4976f5b30aa86b42d9283431eac. Audit commit: aa843980e8964a13870a6d1c94819b8db5ec8e89. Queue commit: 6684e1bf00519ea3c799722f41b3dcc89a68bcce. Lean workflow 51432793725 succeeded on exact code commit 4a3d6b596101b4976f5b30aa86b42d9283431eac.
