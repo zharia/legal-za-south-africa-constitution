@@ -1,3 +1,12 @@
+## 23 December 2026 — Separate health-profession statutes mapped
+
+- Extended the Section 22 statutory screen beyond the HPA, without conflating the regimes. Added initial mappings for the Nursing Act 33 of 2005, Pharmacy Act 53 of 1974 and Allied Health Professions Act 63 of 1982 to the audit and instrument register.
+- Nursing Act: recorded phased commencement (15 December 2006 and 17 March 2008) and section 31's express registration prerequisite, including the employer and title restrictions. Proclamation R6 / Gazette 30866 verifies the March 2008 tranche.
+- Pharmacy Act: recorded commencement on 21 February 1975 and the section 13 registration gate introduced by the 1997 Amendment Act. The SAFLII consolidated text is updated only to 1 July 2005 and is not treated as current.
+- Allied Health Professions Act: recorded commencement on 1 August 1982; sections 15–16 govern practitioner registration and the profession/scope perimeter. 2026 Gazette notices show that profession-specific scope instruments remain active and need individual source review.
+- The NHI Act Schedule also contains a future amendment to Allied Health Professions Act s 38A. As with the HPA s 53 amendment, it is not incorporated into operative text while NHI Act s 59's commencement proclamation remains unlocated and the official Act record says “To be proclaimed”.
+- All three regimes remain SOURCE-MAPPED / PARTIAL. No constitutional validity conclusion or complete current-law reconciliation is claimed.
+
 ## 23 December 2026 — HPA original commencement reconciled
 
 - Located Proclamation R52 of 1975 in Government Gazette 4594, dated 21 February 1975. It expressly brings the Health Professions Act 56 of 1974 into operation on the date of publication. The gov.za Act landing page's 16 October 1974 field is the original Act's Gazette publication date, not its commencement date.
