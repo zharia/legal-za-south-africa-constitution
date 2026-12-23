@@ -193,6 +193,60 @@ theorem section12_preserves_distinct_subsection_groups :
     section12IntegrityGuarantees.length = 3 := by
   exact ⟨rfl, rfl⟩
 
+/-- The section 37(5) table protects three specific section 12 extents:
+section 12(1)(d), 12(1)(e), and 12(2)(c). This mapping deliberately does
+not mark all of section 12, or every listed section 12 guarantee, as
+non-derogable. -/
+def FreedomSecurityProtection.nonDerogableExtent :
+    FreedomSecurityProtection → Option NonDerogableExtent
+  | .noTorture => some .section12Subsection1ParagraphD
+  | .noCruelInhumanOrDegradingTreatmentOrPunishment =>
+      some .section12Subsection1ParagraphE
+  | _ => none
+
+def BodilyIntegrityGuarantee.nonDerogableExtent :
+    BodilyIntegrityGuarantee → Option NonDerogableExtent
+  | .noExperimentWithoutInformedConsent =>
+      some .section12Subsection2ParagraphC
+  | _ => none
+
+def section12NonDerogableExtents : List NonDerogableExtent :=
+  [ .section12Subsection1ParagraphD
+  , .section12Subsection1ParagraphE
+  , .section12Subsection2ParagraphC
+  ]
+
+theorem section12_non_derogable_extent_catalogue_has_three_entries :
+    section12NonDerogableExtents.length = 3 := by rfl
+
+theorem section12_non_derogable_extent_catalogue_is_duplicate_free :
+    section12NonDerogableExtents.Nodup := by decide
+
+/-- Every section 12(1) component marked non-derogable maps to exactly the
+section 37(5) table extent; the other three components map to none. -/
+theorem section12_freedom_security_non_derogable_mapping_is_exact :
+    section12FreedomSecurityProtections.filterMap
+      FreedomSecurityProtection.nonDerogableExtent =
+        [ .section12Subsection1ParagraphD
+        , .section12Subsection1ParagraphE ] := by
+  decide
+
+/-- Only section 12(2)(c), not the reproductive-decision or bodily-control
+guarantees, is listed as a non-derogable section 12 extent. -/
+theorem section12_integrity_non_derogable_mapping_is_exact :
+    section12IntegrityGuarantees.filterMap
+      BodilyIntegrityGuarantee.nonDerogableExtent =
+        [ .section12Subsection2ParagraphC ] := by
+  decide
+
+/-- Each mapped section 12 extent is present in the section 37(5) protected
+extent register. -/
+theorem section12_non_derogable_extents_are_section37_protected :
+    ∀ extent ∈ section12NonDerogableExtents,
+      extent ∈ section37ProtectedExtents := by
+  decide
+
+
 /-- Ontology: `ZA-CONST:Prohibition` and `ZA-CONST:LegalNorm`. Section 13 keeps slavery, servitude and forced labour distinct. -/
 inductive Section13Prohibition where
   | slavery
