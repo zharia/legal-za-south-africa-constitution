@@ -4959,3 +4959,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated the section 146(6)–(7) audit links. The affected rows remain PARTIAL.
 - Source: Department of Justice and Constitutional Development, Constitution, section 146(6)–(8).
 - Code commits: 9fdd319a9f0b26bd8ef8602146146307b7d77d6c and 75db78b47d119b3abfb47b39ac565598c0352392; audit commit: 38c8c20f6ec9a397a3069b8ecb152c63160f673b. Exact-head CI pending.
+
+
+## 23 December 2026 — Chapter 7 vote-model correction and Lean repair
+
+- Re-examined section 160(2)–(4) against the current Department of Justice text. Passing a by-law is expressly non-delegable under section 160(2)(a), so a by-law vote must be treated as a subsection (3)(b) matter requiring a supporting vote of a majority of all Council members; it cannot be represented as an ordinary subsection (3)(c) question.
+- Corrected the earlier section 160 countermodel, which had incorrectly marked a vote as both passing a by-law and not concerning a non-delegable function. The ordinary-vote example is now explicitly an ordinary question, not a by-law. A separate attempted by-law passage uses the identical 6-present/10-member, 4-for/2-against ballot, correctly classifies it as non-delegable, and proves that it fails the all-members threshold. The notice and public-comment predicates are satisfied in the example, isolating the voting defect.
+- Updated the Chapter 7 clause audit to link the separate by-law-attempt record. No completion status was promoted.
+- Repaired the prior Chapter 7 Lean build failures: the concrete ordinary-vote proof now unfolds the relevant predicates before arithmetic reasoning; the candidate-eligibility proof supplies an actual proof of the candidacy premise; and the section 158(2) predicate is declared before its use.
+- Source: Department of Justice and Constitutional Development, Constitution, sections 158–160, https://www.justice.gov.za/legislation/constitution/chp07.html (accessed 23 December 2026).
+- Code repair commit: 18a4eb5650b5e7f5a08f07316519bf4fd70dfac2. Section 160 semantic correction commit: 30c22e0619caa61f05579825c912c1b7f30e8b11. Audit commit: 43cd224b5556e18fcac4525daf9e61e1a1b5c853. Exact-head Lean CI has not yet been returned; the earlier run 51408000195 failed before these repairs and is not evidence of the current build.
