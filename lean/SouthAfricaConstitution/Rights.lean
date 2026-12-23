@@ -3112,6 +3112,8 @@ theorem section8_two_no_private_duty_outside_applicable_extent
   exact hNotApplicable (h.2.2 hDuty)
 
 
+-- Ground-scoped Section 9(5) presumption is specified below the Harksen model.
+
 /-! ## Section 9: subsection architecture and cross-subsection boundaries -/
 
 /-- The five subsections of section 9 are distinct textual components. Their
