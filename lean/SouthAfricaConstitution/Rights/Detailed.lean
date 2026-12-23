@@ -1071,7 +1071,13 @@ theorem section71_regulation_eligibility_does_not_itself_grant_ministerial_conse
 -- recorded separately from statutory s 71 consent. A waiver of written
 -- parental permission does not itself prove substantive consent or authority.
 structure Section71MinorGuidelineDeparture where
+  ageAtLeast16 : Prop
+  specialCircumstancesJustifyIndependentChoice : Prop
+  researchIsMinimalRisk : Prop
+  communityStakeholdersEngaged : Prop
+  communityAcceptanceEvidenceSubmittedToREC : Prop
   RECApprovalRecorded : Prop
+  RECDecisionAndProcessDocumented : Prop
   writtenParentalPermissionWaiverRecommendedOrApproved : Prop
   independentMinorChoiceRecorded : Prop
   statutoryParentOrGuardianConsentSatisfied : Prop
@@ -1087,16 +1093,32 @@ theorem section71_written_permission_waiver_does_not_entail_absence_of_parental_
       a.writtenParentalPermissionWaiverRecommendedOrApproved ∧
       a.statutoryParentOrGuardianConsentSatisfied := by
   exact ⟨{
+    ageAtLeast16 := True
+    specialCircumstancesJustifyIndependentChoice := True
+    researchIsMinimalRisk := True
+    communityStakeholdersEngaged := True
+    communityAcceptanceEvidenceSubmittedToREC := True
     RECApprovalRecorded := True
+    RECDecisionAndProcessDocumented := True
     writtenParentalPermissionWaiverRecommendedOrApproved := True
     independentMinorChoiceRecorded := False
     statutoryParentOrGuardianConsentSatisfied := True
     statutoryMinorConsentIfCapableSatisfied := True
   }, trivial, trivial⟩
 
+def Section71MinorGuidelineDeparture.guidelineIndependentChoiceRequestJustified
+    (a : Section71MinorGuidelineDeparture) : Prop :=
+  a.ageAtLeast16 ∧
+    a.specialCircumstancesJustifyIndependentChoice ∧
+    a.researchIsMinimalRisk ∧
+    a.communityStakeholdersEngaged ∧
+    a.communityAcceptanceEvidenceSubmittedToREC
+
 def Section71MinorGuidelineDeparture.guidelineIndependentChoiceRouteRecorded
     (a : Section71MinorGuidelineDeparture) : Prop :=
-  a.RECApprovalRecorded ∧
+  a.guidelineIndependentChoiceRequestJustified ∧
+    a.RECApprovalRecorded ∧
+    a.RECDecisionAndProcessDocumented ∧
     a.writtenParentalPermissionWaiverRecommendedOrApproved ∧
     a.independentMinorChoiceRecorded
 
@@ -1110,13 +1132,39 @@ theorem section71_guideline_independent_choice_does_not_itself_establish_statuto
       ¬ a.statutoryParentOrGuardianConsentSatisfied ∧
       a.statutoryMinorConsentIfCapableSatisfied := by
   refine ⟨{
+    ageAtLeast16 := True
+    specialCircumstancesJustifyIndependentChoice := True
+    researchIsMinimalRisk := True
+    communityStakeholdersEngaged := True
+    communityAcceptanceEvidenceSubmittedToREC := True
     RECApprovalRecorded := True
+    RECDecisionAndProcessDocumented := True
     writtenParentalPermissionWaiverRecommendedOrApproved := True
     independentMinorChoiceRecorded := True
     statutoryParentOrGuardianConsentSatisfied := False
     statutoryMinorConsentIfCapableSatisfied := True
   }, ?_⟩
-  exact ⟨⟨trivial, trivial, trivial⟩, id, trivial⟩
+  exact ⟨⟨⟨trivial, trivial, trivial, trivial, trivial⟩, trivial, trivial, trivial, trivial⟩, id, trivial⟩
+
+-- A justified request does not oblige an REC to grant a waiver.
+theorem section71_guideline_justified_independent_choice_request_does_not_guarantee_REC_approval :
+    ∃ a : Section71MinorGuidelineDeparture,
+      a.guidelineIndependentChoiceRequestJustified ∧
+      ¬ a.RECApprovalRecorded := by
+  refine ⟨{
+    ageAtLeast16 := True
+    specialCircumstancesJustifyIndependentChoice := True
+    researchIsMinimalRisk := True
+    communityStakeholdersEngaged := True
+    communityAcceptanceEvidenceSubmittedToREC := True
+    RECApprovalRecorded := False
+    RECDecisionAndProcessDocumented := False
+    writtenParentalPermissionWaiverRecommendedOrApproved := False
+    independentMinorChoiceRecorded := False
+    statutoryParentOrGuardianConsentSatisfied := True
+    statutoryMinorConsentIfCapableSatisfied := True
+  }, ?_⟩
+  exact ⟨⟨trivial, trivial, trivial, trivial, trivial⟩, id⟩
 
 -- Withdrawal from participation and withdrawal of permission to retain
 -- stored human biological material/data are distinct consent decisions.
