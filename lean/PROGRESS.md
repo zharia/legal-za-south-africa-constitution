@@ -5285,3 +5285,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added direct theorem anchors for the actor and recipient boundaries, a valid municipal assignment, and countermodels for an assignment by a non-MEC, to a non-municipal recipient, without agreement, and without Premier's proclamation.
 - Updated all four section 126 clause-audit rows and synchronized all four remediation-queue entries. Section 126 remains PARTIAL pending enabling-Act identification and validation of actual agreements/proclamations and authority evidence.
 - Code commit: be74719c92db0108190b838a2f50d5a516a10678. Audit commit: a71eb3a33181e1db2889c22f1584c708c2165d6d. Queue commit: 721f0e7b7124bf84f5f551d13fe5719bcb90a432. Exact-head CI pending.
+
+
+## 23 December 2026 — Section 125(2)(c) and section 125(3): assigned national administration and capacity disputes
+
+- Added a distinct model for section 125(2)(c), separating it from the Schedule 4/5 implementation route in subsection (2)(b). The route now requires national legislation outside Schedules 4 and 5, assignment of its administration to the provincial executive by an Act of Parliament, and administration within the province.
+- Added a valid out-of-schedule assigned-administration model and countermodels for assignment without an Act of Parliament and misclassification of a Schedule 4/5 matter as an out-of-schedule function.
+- Deepened section 125(3) with positive and negative capacity-dispute models: resolution on day 30 is valid; resolution on day 31 or failure to refer the dispute to the NCOP is invalid. The existing model continues to require national assistance with capacity development and capacity before exercise of section 125(2)(b) authority.
+- Updated the relevant section 125(2)(c) and 125(3) audit rows, all section 126 rows, and synchronized nineteen Chapter 6 remediation-queue rows.
+- Code commits: 7615e34631a40fd1fd2ddff83ec62c7509ec7913 and 7cfeb7b088b36cdebc2f1096fedc341cb5777572. Audit commits: a71eb3a33181e1db2889c22f1584c708c2165d6d and 8e21cbe5ad22e75a8378ee03b1abf6a5bf3c8b2d. Queue commits: 721f0e7b7124bf84f5f551d13fe5719bcb90a432 and fcd9c0755601b2cc27051fd66fc11dcc56c7f39b. Exact-head CI pending.
