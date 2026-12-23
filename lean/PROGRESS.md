@@ -1,3 +1,10 @@
+## 23 December 2026 — HPA biokinetics qualification and podiatry scope clauses mapped
+
+- Read GN7878/2026: it adds five named university qualifications (UCT, UFS, Stellenbosch, University of Johannesburg and TUT) to the existing biokineticist registration qualification list. Updated its row to CLAUSE-MAPPED / PARTIAL and distinguished it from GN8101's scope rules.
+- Read GN8165/2026 in full: the final podiatry scope replaces/repeals the 1982 scope and includes lower-limb diagnosis/treatment, investigations, wound care, debridement, limited scheduled-medicine prescribing/administration, injection techniques, foot surgery, electrotherapy, gait/manual therapies and orthoses, plus consultancy and medico-legal assessments. Updated the register to CLAUSE-MAPPED / PARTIAL.
+- Flagged the medicine-prescribing clauses for separate reconciliation with the Medicines Act schedules, ethical rules, competence requirements and any additional prescribing authorisation. The HPA scope notice alone does not establish all medicine-specific permissions.
+- Register integrity retained: 53 unique instrument IDs and 11 fields per row. No Lean declaration added.
+
 ## 23 December 2026 — Allied Health acupuncture notice number corrected
 
 - Rechecked the official Gazette PDFs for adjacent notices 7445 and 7446. The official GN7445 PDF is the Medicines and Related Substances Act schedules notice; the official GN7446 PDF is the Allied Health Professions Act acupuncture scope instrument. Several landing-page/index records had transposed the titles.
