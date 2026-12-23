@@ -4,7 +4,7 @@
 - Act 24 of 2004 is only partially commenced on the official record: ss 3 and 4 commenced 28 February 2007. Its insertion of s 23A for informally trained persons (s 2) and related provisions are not treated as operative without commencement evidence.
 - Added `DentalTechniciansActSection27RegistrationGate`, `DentalTechniciansActSection27IndependentPracticeGate` and `DentalTechniciansIndependentPracticeImpactAssessment` to `Rights/Detailed.lean`. The model preserves s 27(9) exceptions and the independent-practice diploma/grandfathering condition. The section 22 evidence bridge requires an explicit objective impact premise and actual intention to practise independently.
 - This is a bounded transcription; the current rules, remaining amendments, full registration criteria and constitutionality of the independent-practice condition remain open.
-- Integrated CI for code commit `7155c851f246b5b10c546243aac3606afebd861a` has been triggered; verification pending.
+- Integrated Lean workflow [51340299195](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51340299195) passed on code commit `7155c851f246b5b10c546243aac3606afebd861a`. All 37 Lean jobs completed; 33 Constitutional Court authority records, all 239 Chapter 2 records, 243 section records, 1,700 clause/text records, exact 1,555-item remediation parity and the 101-effect amendment replay validated. Six source-heading defects remain explicit.
 
 ## 23 December 2026 — Dental technology and traditional health practitioner regimes mapped
 
