@@ -125,3 +125,17 @@ Added `Section22ChoiceImpactEvidence`, with an explicit objective-assessment pre
 
 
 **Choice-impact model verification:** integrated Lean workflow [51335666403](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51335666403) passed on commit `e2737a850109bc227bba333179bf11f8d73e0ed2`. All 37 Lean jobs completed; all 239 Chapter 2 numbered records, 243 section records, 1,700 clause/text records, exact 1,555-item remediation-queue parity and the 101-effect amendment replay validated. Six source-heading defects remain explicit. The legal-barrier/effective-limit evidence type and its theorems compile within the full integrated gate.
+
+
+## Occupational-regime statutory reconciliation — Health Professions Act (23 December 2026)
+
+The first bounded statutory-regime review is recorded in `lean/SECTION22_OCCUPATIONAL_REGIME_AUDIT.md`, with instrument-level entries in `lean/SECTION22_OCCUPATIONAL_REGIME_REGISTER.tsv`. It covers HPA 56 of 1974, the 2007 Amendment Act, the NHI Act 20 of 2023's future HPA s 53 amendments, and selected 2026 subordinate instruments.
+
+Key findings and qualifications:
+- HPA ss 16–17, 24–25, 19/19A and 42–44 are identified as relevant entry, training, continuation and removal mechanisms; ss 33 and 61A supply important scope/rule-making powers. This is a target list for clause-level statutory review, not a conclusion that every mechanism is a limitation.
+- The HPA's commencement metadata is inconsistent: the gov.za Act landing page says 16 October 1974, while a reproduced consolidated text identifies Proclamation R52 / Gazette 4594 / 21 February 1975. The primary proclamation remains to be retrieved; the audit records the discrepancy rather than silently choosing a date.
+- The Health Professions Amendment Act 29 of 2007 commencement proclamation, P30 / Gazette 31252, fixes 1 August 2008 for specified provisions. The gov.za landing page currently says 1 August 2018, a ten-year discrepancy. The proclamation is the stronger primary evidence; the landing-page metadata defect is retained.
+- NHI Act 20 of 2023, s 59, requires commencement by presidential proclamation. The official gov.za Act record says “To be proclaimed”. Its Schedule's HPA s 53 amendments are therefore not folded into the operative HPA text on the evidence located.
+- The official notice index identifies several 2026 instruments, including scope-of-practice, registration-qualification, professional-board and disciplinary instruments. The inventory is a discovery baseline, not yet a complete Gazette-level current-law register.
+
+Section 22 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The statutory audit is SOURCE-MAPPED / PARTIAL; no HPA-wide current-law reconciliation or constitutionality conclusion is claimed.
