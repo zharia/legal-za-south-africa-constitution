@@ -76,3 +76,32 @@ For each regime, the audit must identify the exact rule and decision-maker, then
 6. Extend the audit to the separate Nursing Act 33 of 2005, Allied Health Professions Act 63 of 1982, Pharmacy Act 53 of 1974, Dental Technicians Act 19 of 1979 and Traditional Health Practitioners Act 22 of 2007. Their regimes must not be presumed to fall under the HPA.
 
 **Classification:** SOURCE-MAPPED / PARTIAL. The principal Act's original commencement is reconciled; the full amendment and subordinate-instrument current-law audit is not closed. No conclusion is made that HPA registration or any particular professional regulation is constitutionally valid or invalid.
+
+
+## 6. Separate statutory regimes — initial source mapping
+
+The HPA is not a universal health-professions statute. The following Acts are separate legal regimes and must be audited on their own terms.
+
+### Nursing Act 33 of 2005
+
+- The official gov.za Act record gives staged commencement dates: 15 December 2006 for the first group of provisions (Gazettes 30159 and 30296), and 17 March 2008 for sections 32–36, 38–39 and 41–57 (Proclamation R6 / Gazette 30866).
+- Section 31 is the express registration-as-prerequisite-to-practise provision. It prohibits practice in the listed nursing categories without registration, subject to section 37; it also restricts employers from employing or retaining unqualified/unregistered persons to perform nursing functions and protects the listed titles.
+- The staged commencement means a section-specific temporal model is necessary. The Act's own section 62 requires presidential proclamation; the official commencement record now identifies the relevant dates. Full amendments, transitional savings and current regulations remain to be reconciled.
+- Sources: [official Act and commencement summary](https://www.gov.za/documents/nursing-act); [Proclamation R6 / Gazette 30866](https://www.gov.za/sites/default/files/gcis_document/201409/308666.pdf); [section 31 text](https://api.acts.co.za/nursing-act-2005/31__registration_as_prerequisite_to_practise.php). The section 31 text link is a secondary reproduction; the official Act PDF remains the primary source to parse.
+
+### Pharmacy Act 53 of 1974
+
+- The official gov.za record gives commencement as 21 February 1975 under Gazette 4594 and identifies a substantial amendment history through the Pharmacy Amendment Acts, including 88 of 1997, 1 of 2000 and other earlier Acts.
+- The 1997 Pharmacy Amendment Act substituted section 13 with an express registration gate: a person may not provide services specially pertaining to the scope of pharmacy practice unless registered in a prescribed category; specialist pharmacy practice likewise requires registration of the speciality. It also connects suspension/removal to disqualification from practice.
+- The official current consolidated text is not yet reconciled. SAFLII's linked consolidation is expressly updated only to 1 July 2005, so it is a historical reference, not a current-law certification.
+- Sources: [official Act and commencement summary](https://www.gov.za/documents/pharmacy-act-16-oct-1974-0000); [Pharmacy Amendment Act 88 of 1997](https://www.gov.za/sites/default/files/gcis_document/201409/a88-97.pdf); [SAFLII consolidation with its 2005 cut-off](https://www.saflii.org/za/legis/consol_act/pa197498/).
+
+### Allied Health Professions Act 63 of 1982
+
+- The official gov.za record gives commencement as 1 August 1982 (Gazette 8305 of 16 July 1982) and lists amendment history including Acts 50 of 2000 and 6 of 2000.
+- Section 15 governs registration of practitioners; section 16 allows the Minister, on request of the Council, to bring further professions within the Act and permits profession-specific scope definitions by regulation. The statutory exclusions and re-establishment of registers in section 16(1A) mean that profession coverage must be established from the Act and notices, not inferred from the label “allied health”.
+- The official notice index shows recent 2026 scope notices, including acupuncture and chiropractic/osteopathy instruments, demonstrating that the operative perimeter is Gazette-dependent.
+- NHI Act 20 of 2023 would amend Allied Health Professions Act section 38A, but the amendment remains contingent on NHI Act commencement under section 59; it is not incorporated into current operative text on the evidence located.
+- Sources: [official Act and commencement summary](https://www.gov.za/documents/associated-health-service-professions-act-20-mar-2015-1128); [official notices index](https://www.gov.za/documents/notices?order=title&page=81&sort=asc); [section 15/16 text, secondary reproductions](https://source.acts.co.za/allied-health-professions-act-1982/16_allied_health_professions.php); [NHI Act, ss 58–59 and Schedule](https://www.gov.za/documents/acts/national-health-insurance-act-20-2023-english-afrikaans-16-may-2024).
+
+**Boundary:** this initial mapping identifies registration and scope provisions and commencement anchors. It does not establish the present validity of individual registration requirements, professional scopes or restrictions, and it does not complete the subordinate-instrument or amendment ledger for any of the three Acts.
