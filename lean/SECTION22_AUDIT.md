@@ -109,3 +109,6 @@ The *Solidarity Trade Union* order declares NHA sections 36–40 inconsistent wi
 5. Keep section 22 `PARTIAL / HISTORICAL_SOURCE_ONLY` until current consolidated source coverage and the broader statutory/case-law audit are complete.
 
 No general conclusion is made that all professional regulation is valid or invalid.
+
+
+**Integrated verification of doctrinal model:** Lean workflow [51335328560](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51335328560) passed on code commit `d702de9689d451122e5085b21760eb8ce18727c3`. All 37 Lean build jobs completed successfully; all 239 Chapter 2 numbered records, 243 section records, 1,700 clause/text records, exact 1,555-entry remediation-queue parity and the 101-effect amendment replay validated. The six source-heading defects remain explicit. The new section 22 assessment declarations therefore compile under the integrated repository gate. This verification establishes formal consistency of the encoded schema, not the truth of any real-world regulatory assessment.
