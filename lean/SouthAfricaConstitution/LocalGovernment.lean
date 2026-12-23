@@ -2190,7 +2190,7 @@ theorem section161_privileges_are_conditionally_authorised
 provincial official gazette. -/
 theorem section162_enforcement_requires_gazette_publication
     (p : MunicipalBylawPublication) (h : p.enforceable) :
-    p.publishedInRelevantProvincialGazette := h.1
+    p.publishedInRelevantProvincialGazette := h
 
 /-- Section 162(2): the provincial official gazette must publish a by-law
 when the municipality requests publication. -/
@@ -2203,8 +2203,9 @@ theorem section162_gazette_must_publish_on_municipal_request
 
 /-- Section 162(3): municipal by-laws must be publicly accessible. -/
 theorem section162_by_laws_must_be_publicly_accessible
-    (p : MunicipalBylawPublication) (h : p.enforceable) :
-    p.publiclyAccessible := h.2
+    (p : MunicipalBylawPublication)
+    (h : p.accessibilityDutySatisfied) :
+    p.publiclyAccessible := h
 
 /-- Section 163(1): the section 76 Act must recognise national and
 provincial organisations representing municipalities. -/
