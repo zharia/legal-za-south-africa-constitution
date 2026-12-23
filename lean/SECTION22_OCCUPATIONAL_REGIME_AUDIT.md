@@ -11,7 +11,7 @@ This is a source-and-commencement audit, not a conclusion that every HPA registr
 
 | Source | What it establishes | Status / limitation |
 |---|---|---|
-| HPA 56 of 1974, official government publication | Enacted base text; sections 16–17 contain training-approval and registration/practice restrictions in the original text. | The official landing page's commencement metadata says 16 October 1974, while the reproduced consolidated text identifies Proclamation R52 / Gazette 4594 / 21 February 1975. The original commencement proclamation must be retrieved and checked before assigning a definitive date. |
+| HPA 56 of 1974, official government publication | Enacted base text; sections 16–17 contain training-approval and registration/practice restrictions in the original text. | The official landing page labels 16 October 1974, which is the original Gazette publication date. Proclamation R52 of 1975, published in Gazette 4594 on 21 February 1975, expressly brings the HPA into operation on its publication date. The commencement date is therefore 21 February 1975; the gov.za landing-page field conflates publication with commencement. |
 | Health Professions Amendment Act 29 of 2007 | Major amendments to registration, qualifications, professional categories, professional boards and discipline. | Proclamation 30 of 2008, Gazette 31252, fixes 1 August 2008 for sections 1–13, 15, 17–29 and 31–58. The gov.za landing page currently says 1 August 2018, which conflicts with the cited proclamation and appears to be a metadata error. Use the proclamation, not the landing-page date, as the commencement evidence. |
 | National Health Insurance Act 20 of 2023, ss 58–59 and Schedule | Contains future amendments to HPA s 53 (fees and accounts for services not covered by the Fund). | Section 59 requires commencement by presidential proclamation. The official gov.za Act record states “To be proclaimed”. Until a relevant commencement proclamation is found, do not apply the Schedule's HPA s 53 substitutions as operative law. |
 | HPCSA registration guidance | Explains HPCSA's current administrative understanding of registration as a prerequisite to practice and the categories administered under the Act. | Useful official regulator guidance, but it is not a substitute for the Act, regulations or a Gazette commencement instrument. |
@@ -68,11 +68,11 @@ For each regime, the audit must identify the exact rule and decision-maker, then
 
 ## 5. Next work
 
-1. Retrieve and reconcile the primary commencement proclamation for HPA 56 of 1974 (the R52 / Gazette 4594 reference).
+1. Complete the HPA amendment commencement ledger, beginning with Act 89 of 1997 and Act 1 of 1998, including all staged commencement dates and savings.
 2. Build the complete HPA amendment ledger and verify the commencement of each amendment, including Act 1 of 1998 and all relevant provisions of Act 29 of 2007.
 3. Retrieve the official Gazette proclamation(s), if any, commencing NHI Act 20 of 2023; until then preserve its HPA s 53 changes as pending.
 4. Expand the subordinate-instrument inventory from official Gazette records and reconcile each instrument's enabling provision, amendment/repeal history and effective date.
 5. Model representative entry, continuation and scope-of-practice rules only after the relevant source text is verified.
 6. Extend the audit to the separate Nursing Act 33 of 2005, Allied Health Professions Act 63 of 1982, Pharmacy Act 53 of 1974, Dental Technicians Act 19 of 1979 and Traditional Health Practitioners Act 22 of 2007. Their regimes must not be presumed to fall under the HPA.
 
-**Classification:** SOURCE-MAPPED / PARTIAL. Current-law reconciliation is not closed. No conclusion is made that HPA registration or any particular professional regulation is constitutionally valid or invalid.
+**Classification:** SOURCE-MAPPED / PARTIAL. The principal Act's original commencement is reconciled; the full amendment and subordinate-instrument current-law audit is not closed. No conclusion is made that HPA registration or any particular professional regulation is constitutionally valid or invalid.
