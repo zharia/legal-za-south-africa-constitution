@@ -409,14 +409,14 @@ theorem section160_4_countermodel_is_valid_ordinary_decision :
     (6 ≤ 10 ∧ 4 + 2 ≤ 6) ∧
     ((False : Prop) → 4 * 2 > 10) ∧
     (¬ (False : Prop) → 4 > 2)
-  norm_num
+  omega
 
 theorem section160_4_countermodel_is_not_valid_bylaw_decision :
     ¬ section160_4_ordinary_majority_not_sufficient_for_bylaw.validBylawDecision := by
   intro h
   have hDecision := h True
   have hThreshold : 4 * 2 > 10 := hDecision.2.1
-  norm_num at hThreshold
+  omega
 
 
 /-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:Procedure` and
