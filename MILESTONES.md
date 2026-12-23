@@ -4635,3 +4635,8 @@ Section 18 now has a minimal Lean representation of its universal freedom-of-ass
 ## 23 December 2026 — Section 19 political-rights formalisation
 
 Section 19 now has a clause-specific Lean model that distinguishes citizen political-choice freedoms, citizen election entitlements and adult-citizen voting/candidacy rights. The three political choices are enumerated and proved distinct/source-ordered; theorem projections preserve the holder qualifications and the secret-ballot and office-holding-if-elected elements. The audit and remediation queue record remaining legal-status, electoral-system, doctrinal, current-law and application work. The row remains PARTIAL/OPEN and HISTORICAL_SOURCE_ONLY. Exact-head Lean CI is pending; no compilation claim is made.
+
+
+## 23 December 2026 — Section 20 citizenship protection
+
+Section 20 now has a citizen-indexed Lean prohibition on deprivation of citizenship, with a theorem projecting the rule to every citizen. The Chapter 2 clause audit and remediation queue record the provision and its remaining gaps. This is source-level formalisation only; the current Citizenship Act, acquisition/renunciation distinctions, legal meaning of deprivation, precedent, remedies and fact-specific application remain open. The row remains PARTIAL/OPEN and HISTORICAL_SOURCE_ONLY. Exact-head Lean CI is pending.
