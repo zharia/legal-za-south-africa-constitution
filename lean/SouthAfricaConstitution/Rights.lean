@@ -2455,7 +2455,7 @@ theorem section9_3_unlisted_ground_without_qualifying_impact_not_discrimination 
 /-- LEGACY COARSE-GRAINED VIEW: this wrapper retains free-standing
 claim-level discrimination and unfairness propositions. It does not
 represent the Harksen assessment or the per-ground Section 9(5) presumption.
-Use `Section9IntegratedClaim` for ground-sensitive prohibition reasoning.
+Use the evidence-bearing `Section9ThreeGroundedClaim` / `Section9FourGroundedClaim` wrappers for clause-specific ground-sensitive prohibition reasoning.
 
 Section 9(4) applies to every person as discriminator and anyone as
 the affected target. Its grounds are one or more grounds within the
@@ -2708,10 +2708,11 @@ theorem section9_5_fairness_on_one_ground_does_not_transfer_to_another
     hSecondNotFair⟩
 
 /--
-An integrated per-ground assessment for the operative Section 9(3)/(4)
-prohibition routes. Listed grounds use the Section 9(5) fairness
-presumption; an unlisted ground retains the claimant's separate burden to
-establish unfairness. The two routes are deliberately disjoint.
+LEGACY COARSE-GRAINED COMPATIBILITY ASSESSMENT. This intermediate model
+predates the evidence-bearing Harksen integration below. Listed grounds use
+the Section 9(5) fairness presumption; an unlisted ground retains a free-
+standing claimant-borne unfairness proposition. It is retained for its
+historical theorem anchors, not as the canonical clause-wrapper path.
 -/
 structure Section9IntegratedGroundAssessment where
   harksenAssessment : HarksenGroundAssessment
@@ -2734,8 +2735,10 @@ def Section9IntegratedGroundAssessment.unfairnessEstablished
   | .otherGround _ =>
       a.discriminationEstablished ∧ a.unlistedGroundUnfairnessEstablished
 
-/-- A single constitutional claim can carry multiple independent grounds.
-Each assessment retains its own discrimination and unfairness route. -/
+/-- LEGACY COARSE-GRAINED COMPATIBILITY CLAIM. A single constitutional claim
+can carry multiple independent grounds, but this representation does not
+carry the evidence-bearing unlisted-ground Harksen assessment. The canonical
+clause-specific wrappers use Section9EvidenceActorBoundClaim. -/
 structure Section9IntegratedClaim (Person : Type) where
   discriminator : Person
   affectedPerson : Person
