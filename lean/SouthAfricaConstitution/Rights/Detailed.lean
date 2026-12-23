@@ -4159,7 +4159,7 @@ both candidates under section 8(2), but classification alone does not decide
 whether a particular Bill of Rights provision binds that actor. The listed
 review dimensions are an evidence record, not an exhaustive judicial test. -/
 structure Section12PrivateHorizontalApplication where
-  dutyBearer : HorizontalEqualityDutyBearer
+  dutyBearer : SouthAfricaConstitution.Rights.HorizontalEqualityDutyBearer
   dutyNature : Section12PrivateDutyNature
   natureOfSection12RightAssessed : Prop
   natureOfDutyAssessed : Prop
