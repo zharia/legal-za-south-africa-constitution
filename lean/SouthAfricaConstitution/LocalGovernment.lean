@@ -318,29 +318,44 @@ structure MunicipalCouncilComposition where
 
 def MunicipalCouncilComposition.valid
     (c : MunicipalCouncilComposition) : Prop :=
-  c.electedMembers > 0 ∧
+  (c.electedMembers > 0 ∨ c.appointedMembers > 0) ∧
   (c.appointedMembers > 0 →
     c.appointmentAuthorisedByNationalLegislation ∧
     c.fairRepresentationOfAppointingCouncilPartiesAndInterests)
 
-theorem section157_municipal_council_must_include_elected_members
+theorem section157_municipal_council_has_a_constitutionally_permitted_composition
     (c : MunicipalCouncilComposition) (h : c.valid) :
-    c.electedMembers > 0 := h.1
+    c.electedMembers > 0 ∨ c.appointedMembers > 0 := h.1
 
-/-- Appointed members cannot constitute a Municipal Council on their own:
-section 157(1) requires elected members, with appointed members only where
-national legislation provides for them. -/
-def section157_appointed_members_only_countermodel :
+/-- Section 157(1)(b)(i): national legislation may provide for a Council
+composed of members appointed by other Municipal Councils, without elected
+members. Such a composition remains subject to the statutory-authority and
+fair-representation conditions. -/
+def section157_appointed_members_only_example :
     MunicipalCouncilComposition where
   electedMembers := 0
   appointedMembers := 3
   appointmentAuthorisedByNationalLegislation := True
   fairRepresentationOfAppointingCouncilPartiesAndInterests := True
 
-theorem section157_appointed_members_only_is_invalid :
-    ¬ section157_appointed_members_only_countermodel.valid := by
+theorem section157_appointed_members_only_is_valid :
+    section157_appointed_members_only_example.valid := by
   simp [MunicipalCouncilComposition.valid,
-    section157_appointed_members_only_countermodel]
+    section157_appointed_members_only_example]
+
+/-- Appointments cannot be used as a composition route where national
+legislation has not provided for them. -/
+def section157_appointed_members_without_national_authority :
+    MunicipalCouncilComposition where
+  electedMembers := 0
+  appointedMembers := 3
+  appointmentAuthorisedByNationalLegislation := False
+  fairRepresentationOfAppointingCouncilPartiesAndInterests := True
+
+theorem section157_appointed_members_without_national_authority_is_invalid :
+    ¬ section157_appointed_members_without_national_authority.valid := by
+  simp [MunicipalCouncilComposition.valid,
+    section157_appointed_members_without_national_authority]
 
 /-- Section 159(3): a Municipal Council normally remains competent after
 dissolution or expiry until its successor is declared elected. The express
@@ -865,11 +880,8 @@ and fair representation. The mixed-composition case applies both conditions
 to the route actually used. -/
 def MunicipalCouncilComposition.validWithElectoralSystem
     (c : MunicipalCouncilComposition) (e : MunicipalCouncilElectoralSystem) : Prop :=
-  c.electedMembers > 0 ∧
-  e.valid ∧
-  (c.appointedMembers > 0 →
-    c.appointmentAuthorisedByNationalLegislation ∧
-    c.fairRepresentationOfAppointingCouncilPartiesAndInterests)
+  c.valid ∧
+  (c.electedMembers > 0 → e.valid)
 
 /-- Section 158(3): the filling of an existing Municipal Council
 vacancy is governed by national legislation. The model separates the
@@ -1771,22 +1783,24 @@ uses only the elected route, the nationally authorised appointed route, or
 both; each route is subject to its own constitutional conditions. -/
 theorem section157_elected_members_follow_subsections_two_and_three
     (c : MunicipalCouncilComposition) (e : MunicipalCouncilElectoralSystem)
-    (h : c.validWithElectoralSystem e) :
-    e.valid := h.2.1
+    (h : c.validWithElectoralSystem e)
+    (hElected : c.electedMembers > 0) :
+    e.valid := h.2 hElected
 
 theorem section157_appointed_members_require_national_law_and_fair_representation
     (c : MunicipalCouncilComposition) (e : MunicipalCouncilElectoralSystem)
     (h : c.validWithElectoralSystem e) (hAppointed : c.appointedMembers > 0) :
     c.appointmentAuthorisedByNationalLegislation ∧
       c.fairRepresentationOfAppointingCouncilPartiesAndInterests :=
-  h.2.2 hAppointed
+  h.1.2 hAppointed
 
 theorem section157_council_composition_is_nonempty
     (c : MunicipalCouncilComposition) (e : MunicipalCouncilElectoralSystem)
     (h : c.validWithElectoralSystem e) :
     c.electedMembers + c.appointedMembers > 0 := by
-  have hElected := h.1
-  omega
+  rcases h.1.1 with hElected | hAppointed
+  · omega
+  · omega
 
 /-- Section 157(2)–(3): the national electoral framework must provide
 proportional representation based on the municipal segment of the national
