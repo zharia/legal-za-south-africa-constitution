@@ -382,3 +382,8 @@ and keeps the remediation item open. The repaired audit classifies section
 omission only; the clause's doctrinal scope, permissive modality,
 regulatory validity, current-law concordance, precedent and factual
 application remain outstanding.
+
+
+### Correction — section 22 is outside the numbered-clause register
+
+The earlier attempted addition of section 22 to `CHAPTER2_CLAUSE_AUDIT.tsv` and `CLAUSE_REMEDIATION_QUEUE.tsv` was reversed. The CI guard confirms that these are exact registers of the 239 indexed numbered Chapter 2 clauses; section 22 is an unnumbered section-level provision. The additional rows caused the audit-count guard to fail (239 indexed versus 240 audited), despite the Lean model itself building successfully. The proper record is the section-heading and text source-span entries in `CLAUSE_COVERAGE.tsv`, supplemented by the standalone `SECTION22_AUDIT.md`. No CI rule was relaxed.
