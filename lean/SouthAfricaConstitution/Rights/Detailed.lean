@@ -433,6 +433,105 @@ theorem section12_2_everyone_has_bodily_security_and_control
     (person : Person) : r.bodilySecurityAndControl person :=
   r.everyoneHasBodilySecurityAndControl person
 
+
+/-- Section 12(2)(b) separates bodily security from bodily control. Consent,
+capacity/voluntariness, a lawful basis and section 36 justification are
+recorded independently: absence of consent is not silently treated as the
+whole legal analysis, and statutory authority is not itself a complete
+section 36 conclusion. -/
+structure Section12BodilySecurityControlAssessment where
+  claimantBodyIsSubject : Prop
+  bodilySecurityIntrusion : Prop
+  bodilyControlInterference : Prop
+  consentGiven : Prop
+  capacityAndVoluntarinessAssessed : Prop
+  lawfulBasisEstablished : Prop
+  section36JustificationEstablished : Prop
+
+def Section12BodilySecurityControlAssessment.primaFacieInterference
+    (a : Section12BodilySecurityControlAssessment) : Prop :=
+  a.claimantBodyIsSubject ∧
+    (a.bodilySecurityIntrusion ∨ a.bodilyControlInterference)
+
+def Section12BodilySecurityControlAssessment.justifiedLimitation
+    (a : Section12BodilySecurityControlAssessment) : Prop :=
+  a.primaFacieInterference ∧ a.lawfulBasisEstablished ∧
+    a.section36JustificationEstablished
+
+def Section12BodilySecurityControlAssessment.unjustifiedInterference
+    (a : Section12BodilySecurityControlAssessment) : Prop :=
+  a.primaFacieInterference ∧ ¬ a.justifiedLimitation
+
+theorem section12_2b_interference_requires_claimant_body_and_security_or_control
+    (a : Section12BodilySecurityControlAssessment)
+    (h : a.primaFacieInterference) :
+    a.claimantBodyIsSubject ∧
+      (a.bodilySecurityIntrusion ∨ a.bodilyControlInterference) :=
+  h
+
+theorem section12_2b_security_and_control_can_be_independently_engaged :
+    (∃ a : Section12BodilySecurityControlAssessment,
+      a.primaFacieInterference ∧ a.bodilySecurityIntrusion ∧
+      ¬ a.bodilyControlInterference) ∧
+    (∃ a : Section12BodilySecurityControlAssessment,
+      a.primaFacieInterference ∧ a.bodilyControlInterference ∧
+      ¬ a.bodilySecurityIntrusion) := by
+  constructor
+  · exact ⟨{
+      claimantBodyIsSubject := True
+      bodilySecurityIntrusion := True
+      bodilyControlInterference := False
+      consentGiven := False
+      capacityAndVoluntarinessAssessed := True
+      lawfulBasisEstablished := False
+      section36JustificationEstablished := False
+    }, by simp [Section12BodilySecurityControlAssessment.primaFacieInterference],
+      trivial, by simp⟩
+  · exact ⟨{
+      claimantBodyIsSubject := True
+      bodilySecurityIntrusion := False
+      bodilyControlInterference := True
+      consentGiven := False
+      capacityAndVoluntarinessAssessed := True
+      lawfulBasisEstablished := False
+      section36JustificationEstablished := False
+    }, by simp [Section12BodilySecurityControlAssessment.primaFacieInterference],
+      trivial, trivial⟩
+
+theorem section12_2b_absence_of_consent_is_not_the_entire_justification_analysis :
+    ∃ a : Section12BodilySecurityControlAssessment,
+      a.primaFacieInterference ∧ ¬ a.consentGiven ∧
+      a.lawfulBasisEstablished ∧ a.section36JustificationEstablished ∧
+      a.justifiedLimitation := by
+  refine ⟨{
+    claimantBodyIsSubject := True
+    bodilySecurityIntrusion := True
+    bodilyControlInterference := False
+    consentGiven := False
+    capacityAndVoluntarinessAssessed := True
+    lawfulBasisEstablished := True
+    section36JustificationEstablished := True
+  }, ?_⟩
+  simp [Section12BodilySecurityControlAssessment.primaFacieInterference,
+    Section12BodilySecurityControlAssessment.justifiedLimitation]
+
+theorem section12_2b_lawful_basis_alone_does_not_establish_justification :
+    ∃ a : Section12BodilySecurityControlAssessment,
+      a.primaFacieInterference ∧ a.lawfulBasisEstablished ∧
+      ¬ a.section36JustificationEstablished ∧
+      ¬ a.justifiedLimitation := by
+  refine ⟨{
+    claimantBodyIsSubject := True
+    bodilySecurityIntrusion := True
+    bodilyControlInterference := False
+    consentGiven := False
+    capacityAndVoluntarinessAssessed := True
+    lawfulBasisEstablished := True
+    section36JustificationEstablished := False
+  }, ?_⟩
+  simp [Section12BodilySecurityControlAssessment.primaFacieInterference,
+    Section12BodilySecurityControlAssessment.justifiedLimitation]
+
 theorem section12_2_experiment_requires_informed_consent_protection
     {Person : Type} (r : Section12UniversalGuarantees Person)
     (person : Person) : r.noExperimentWithoutInformedConsent person :=
