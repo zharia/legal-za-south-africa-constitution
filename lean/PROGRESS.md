@@ -5270,3 +5270,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - The first build of the reconciled section 88 term equation exposed that an `if` over a `Prop` required a decidability instance and caused downstream proof elaboration failures. Replaced the partial-period count flag with an explicit `Bool`, retaining the same constitutional rule and term-count equation while making the model computationally decidable.
 - Corrected the exclusion theorem to prove the flag is `false` whenever the President was elected to fill a vacancy.
 - Code correction: 67cad8d84f05c836b1154580e9e38a95f984b4b5. Lean workflow 51425169127 is running on that exact code commit.
+
+
+## Verification — section 88 decidability correction and Chapter 5 build
+
+- Lean workflow `51425169127` completed successfully on code commit `67cad8d84f05c836b1154580e9e38a95f984b4b5`. The full default constitutional-model build and verification summary passed, including Chapter 5 audit validation and remediation-queue parity.
+- The deploy workflow for that code commit also succeeded (`51425170457`). The workflow summary continues to classify Chapter 5's clause records as PARTIAL/HISTORICAL_SOURCE_ONLY; successful compilation is not being treated as substantive legal completion.
