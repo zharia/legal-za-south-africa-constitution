@@ -377,8 +377,8 @@ operative rather than decorative:
   are distinct propositions connected by an explicit permission rule.
   Actual adoption (actuallyTaken) is separate again.
 - Counterexample witnesses demonstrate that a category can contain multiple
-  persons and that a permitted qualifying measure need not actually be
-  adopted.
+  persons, that an individual beneficiary contains only its named person,
+  and that a permitted qualifying measure need not actually be adopted.
 
 The Van Heerden three-limb internal test remains a separate doctrinal
 assessment. It is not substituted for the bare text model, and the model
