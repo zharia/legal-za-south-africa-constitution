@@ -26,11 +26,11 @@ def main() -> None:
             raise SystemExit("Invalid health-consent authority register header")
         rows = list(reader)
     expected_ids = {
-        "HC-001", "HC-002", "HC-003", "HC-004", "HC-005",
+        "HC-001", "HC-002", "HC-003", "HC-004", "HC-005", "GUIDE-MINOR-001",
         "REG-001", "GUIDE-001", "CASE-001", "CASE-002", "CASE-003",
     }
-    if len(rows) != 10:
-        raise SystemExit(f"Expected ten health-consent sources, found {len(rows)}")
+    if len(rows) != 11:
+        raise SystemExit(f"Expected eleven health-consent sources, found {len(rows)}")
     ids = [row["authority_id"] for row in rows]
     if len(set(ids)) != len(ids):
         raise SystemExit("Duplicate health-consent authority ID")
@@ -53,6 +53,9 @@ def main() -> None:
         raise SystemExit("Experimental-purpose health services must remain distinct from s 71 research")
     if "s 71(1)–(3)" not in by_id["HC-003"]["provisions_or_pinpoints"] or "s 73(1)–(2)" not in by_id["HC-003"]["provisions_or_pinpoints"]:
         raise SystemExit("Human-subject research consent and ethics-committee provisions must remain linked")
+    minor_guidance = by_id["GUIDE-MINOR-001"]
+    if "s 92(a)" not in minor_guidance["provisions_or_pinpoints"] or "fully registered" not in minor_guidance["proposition_recorded"] or "does not amend the Act" not in minor_guidance["limitations"]:
+        raise SystemExit("Minor ministerial-consent guidance must preserve delegation and legal-status limits")
     if "does not amend NHA ss 11 or 71" not in by_id["HC-004"]["proposition_recorded"] or "2 September 2013" not in by_id["HC-004"]["proposition_recorded"] or "1 September 2014" not in by_id["HC-004"]["proposition_recorded"]:
         raise SystemExit("The 2013 amendment's scope and staged commencement must remain explicit")
     if "does not amend NHA ss 11 or 71" not in by_id["HC-005"]["proposition_recorded"] or "enacted but not yet operative" not in by_id["HC-005"]["proposition_recorded"] or "To be proclaimed" not in by_id["HC-005"]["proposition_recorded"]:
@@ -63,7 +66,7 @@ def main() -> None:
         raise SystemExit("Broude must preserve its express non-decision on Castell")
     if "no allegation" not in by_id["CASE-003"]["proposition_recorded"] or "did not decide a s 12(2)(c)" not in by_id["CASE-003"]["limitations"]:
         raise SystemExit("Oliver must remain a negative boundary example, not a s 12(2)(c) merits holding")
-    print("Validated ten health-consent and human-research sources, including amendment scope and commencement; no source is represented as a completed s 12(2)(c) constitutional test.")
+    print("Validated eleven health-consent and human-research sources, including amendment scope, commencement and minor ministerial-consent guidance; no source is represented as a completed s 12(2)(c) constitutional test.")
 
 
 if __name__ == "__main__":
