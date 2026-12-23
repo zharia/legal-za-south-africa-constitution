@@ -957,7 +957,7 @@ Added HarksenUnspecifiedGroundIntegratedAssessment to compose the qualifying obj
 
 This is an intermediate milestone, not a completed migration: Section9IntegratedGroundAssessment still contains the older free-standing unlistedGroundUnfairnessEstablished proposition, and the new evidence-bearing assessment is not yet consumed by Section9ActorBoundGroundedClaim. Next work is to integrate the new assessment into the ground-specific claim path and prove that listed-ground Section 9(5) treatment remains unaffected. Latest CI verification is pending.
 
-- [ ] **Section 9 evidence-bearing ground assessment migration:** introduced
+- [x] **Section 9 evidence-bearing ground assessment migration:** introduced
   `Section9EvidenceGroundAssessment` and
   `Section9EvidenceActorBoundClaim`. Unlisted-ground unfairness now has an
   evidence-bearing route requiring the same Harksen assessment, impact
@@ -967,14 +967,14 @@ This is an intermediate milestone, not a completed migration: Section9Integrated
   remain outstanding. Earlier integrated claim structures are retained as
   compatibility views and must not be mistaken for the new canonical path.
 
-- [ ] **Section 9 clause-wrapper migration:** the Section 9(3) and 9(4)
+- [x] **Section 9 clause-wrapper migration:** the Section 9(3) and 9(4)
   grounded clause wrappers now consume `Section9EvidenceActorBoundClaim`.
   Added ground-specificity and clause actor-route theorem anchors and added
   them to the dependency guard. The earlier actor-bound and integrated
   assessment structures remain as compatibility types pending a complete
   downstream consumer audit. CI verification is pending.
 
-- [ ] **Section 9 evidence-boundary coverage:** added proof anchors ensuring
+- [x] **Section 9 evidence-boundary coverage:** added proof anchors ensuring
   unlisted-ground unfairness cannot be established without impact
   consideration and claimant-established unfairness, and that fairness on a
   distinct ground does not rebut an existing ground-specific unfairness
@@ -995,3 +995,12 @@ This is a verified formalisation/build milestone only. All five Section 9 clause
 ## Section 9 — wrapper declaration-order regression guard (23 December 2026)
 
 Extended the theorem-dependency validator to check declaration order for both evidence-bearing clause wrappers and to assert that their stored claim uses `Section9EvidenceActorBoundClaim`. This converts the declaration-order failure encountered during migration into a repeatable CI guard. It passed the full Lean workflow in [run 51260421760](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51260421760), including all 37 build jobs and configured repository checks.
+
+
+## Section 9 — internal compatibility declaration retirement (23 December 2026)
+
+Completed the remaining internal API audit of the actor-bound compatibility structure. Its only remaining consumers were two section 8(2) theorem signatures; both now consume `Section9EvidenceActorBoundClaim`, and the superseded `Section9ActorBoundGroundedClaim` structure plus its duplicate route/accessor definitions have been removed. The theorem-dependency guard now rejects reintroduction of the retired type and verifies the migrated theorem signatures.
+
+Renamed and strengthened the cross-ground boundary theorem so its conclusion explicitly preserves both propositions: unfairness on one ground and fairness on a distinct ground can coexist. This establishes independence of per-ground records, not an evidential or legal conclusion.
+
+The coarse `Section9IntegratedGroundAssessment` / `Section9IntegratedClaim` model remains as a historical compatibility abstraction with existing theorem anchors. The older `Section9ThreeStateClaim` / `Section9FourPersonClaim` wrappers also remain; their current fields do not permit semantics-preserving total migration. All five Section 9 clause audit rows remain PARTIAL / HISTORICAL_SOURCE_ONLY. Full Lean and repository-guard verification is pending for this cleanup.
