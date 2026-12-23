@@ -4289,3 +4289,21 @@ Section 22 stays PARTIAL / HISTORICAL_SOURCE_ONLY until verification and
 further doctrinal/current-law work are complete.
 
 **Verification result:** workflow [51334781191](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51334781191) completed successfully. All 37 Lean targets built; all 239 Chapter 2 numbered records validated; the 1,555-item remediation queue passed exact audit parity; and the wider source index validated 243 sections and 1,700 clause/text records. The six source-heading defects remain explicitly reported. The two section 22 countermodel theorems are now CI-verified.
+
+
+## 23 December 2026 — constitutional-text-only audit resumed
+
+The active workstream is now expressly restricted to the Constitution of the Republic of South Africa, 1996, and enacted constitutional amendment instruments. Judicial decisions, precedent, external interpretation, ordinary implementing statutes, subordinate legislation and occupational regimes are excluded. The repository's older material on those subjects remains historical and is not counted toward this audit's acceptance criteria.
+
+Created `lean/CONSTITUTION_TEXT_AMENDMENT_AUDIT.md` as the active scope and ordered work plan. Updated `AGENTS.md` so future work follows the same boundary.
+
+The source-only reconnaissance establishes:
+- the pinned English Markdown corpus comprises 33 files at baseline commit `e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49` and reflects a historical text through the Seventeenth Amendment;
+- the amendment replay records 101 effects across eighteen enacted Amendment Acts;
+- the source indexes separately record 243 section headings, 1,700 clause/text spans, 124 unnumbered spans and an 11-entry Preamble audit;
+- six source-heading defects remain explicitly tracked (sections 36, 52, 95, 146, 192 and 226); and
+- the existence of 101 replay effects does not itself establish complete reconstruction of every final constitutional provision.
+
+The Eighteenth Amendment commencement record was narrowed to primary-source facts only. Act 3 of 2023 was assented to on 19 July 2023 and published on 27 July 2023; Proclamation 321 was published on 26 June 2026 and says "with immediate effect"; Erratum 324 records signature on 26 March 2026; and the Department of Justice Acts index records 26 March 2026. The active audit will not resolve this date discrepancy through case law or external interpretation. Both dates and their documentary basis remain visible pending an unambiguous source-level resolution.
+
+No constitutional source transcription was changed. No new Lean declaration was added. The next execution tranche is a source-hash inventory and provision-by-provision reconstruction of the 101 amendment effects, including all commencement and express transitional/savings text. CI for this documentation-only scope reset is pending.
