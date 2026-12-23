@@ -4403,3 +4403,6 @@ Inspected the Eleventh Amendment Gazette page images. The s 100 amendment is exp
 
 
 The s 139(5)(b) and (c) predicates now have dedicated theorem anchors, and replay row A11-04 has been tightened to state the exact statutory trigger and extent limitation. The first corrective commit also contained a duplicate field declaration, detected during diff review and removed in the immediate follow-up commit before relying on CI. Final verification is against the latest `master` head only.
+
+
+**CI correction note:** the first proof-bearing build identified an incorrectly applied negation hypothesis in the new section 139(5)(b) theorem. The contradiction branch has been corrected to apply the branch's negation to the supplied dissolution proof. The replay-row operation/status columns were also checked and restored to their canonical TSV positions before this final verification run.

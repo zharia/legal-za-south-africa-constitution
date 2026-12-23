@@ -4387,3 +4387,6 @@ The final documentation corrections were also verified by [CI 51340942794](https
 
 
 The Eleventh Amendment correction now includes theorem anchors for the dissolution follow-on measures and the bounded non-dissolution implementation route; replay row A11-04 is aligned with the corrected predicates. Final acceptance remains conditional on Lean CI.
+
+
+A first proof-bearing CI run caught an incorrectly applied negation hypothesis in the new section 139(5)(b) theorem. Corrected the proof and verified the replay row's TSV column alignment; the next exact-head CI run is the acceptance gate.

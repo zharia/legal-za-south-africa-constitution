@@ -1089,7 +1089,7 @@ theorem section139_recovery_plan_dissolution_requires_follow_on_measures
   rcases h with ⟨_, _, _, _, _, _, _, _, hRecoveryBranch, _, _⟩
   rcases hRecoveryBranch hTrigger with hDissolvedBranch | hImplementationBranch
   · exact ⟨hDissolvedBranch.2.1, hDissolvedBranch.2.2⟩
-  · exact False.elim (hDissolved hImplementationBranch.1)
+  · exact False.elim (hImplementationBranch.1 hDissolved)
 
 /-- Section 139(5)(c): the non-dissolution implementation route requires
 provincial assumption of implementation and preserves the constitutional
