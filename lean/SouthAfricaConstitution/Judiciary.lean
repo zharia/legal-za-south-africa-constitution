@@ -674,6 +674,38 @@ theorem section178_eight_alternate_requires_same_manner_and_temporary_inability
       a.originalMemberTemporarilyUnable :=
   ⟨h.2.1, h.2.2⟩
 
+/-- Section 178(3): NCOP-designated members serve until they are
+replaced together or a vacancy occurs in their number; other members serve
+until replaced by the authority that designated or nominated them. -/
+structure JudicialServiceCommissionMemberTenure where
+  NCOPMembersStillServing : Prop
+  NCOPMembersReplacedTogether : Prop
+  VacancyOccurredInNCOPMemberNumber : Prop
+  OtherMembersStillServing : Prop
+  OtherMembersReplacedByDesignatingOrNominatingAuthority : Prop
+
+def JudicialServiceCommissionMemberTenure.valid
+    (t : JudicialServiceCommissionMemberTenure) : Prop :=
+  (t.NCOPMembersStillServing ↔
+    ¬ t.NCOPMembersReplacedTogether ∧
+      ¬ t.VacancyOccurredInNCOPMemberNumber) ∧
+  (t.OtherMembersStillServing ↔
+    ¬ t.OtherMembersReplacedByDesignatingOrNominatingAuthority)
+
+theorem section178_three_NCOP_member_tenure_ends_on_joint_replacement_or_vacancy
+    (t : JudicialServiceCommissionMemberTenure) (h : t.valid) :
+    (t.NCOPMembersStillServing ↔
+      ¬ t.NCOPMembersReplacedTogether ∧
+        ¬ t.VacancyOccurredInNCOPMemberNumber) :=
+  h.1
+
+theorem section178_three_other_member_tenure_ends_on_replacement
+    (t : JudicialServiceCommissionMemberTenure) (h : t.valid) :
+    (t.OtherMembersStillServing ↔
+      ¬ t.OtherMembersReplacedByDesignatingOrNominatingAuthority) :=
+  h.2
+
+
 /-- Section 178(5)–(8): professional nominations, membership tenure,
 optional alternate appointments and Commission advisory work. -/
 structure JudicialServiceCommissionAdditionalRules where
@@ -1247,37 +1279,6 @@ theorem section178_underfilled_professional_vacancies_are_invalid :
   simp [JudicialServiceCommissionAdditionalRules.valid,
     section178_advocate_vacancies_underfilled,
     JudicialServiceCommissionDeputyAlternates.compliant]
-
-/-- Section 178(3): NCOP-designated members serve until they are
-replaced together or a vacancy occurs in their number; other members serve
-until replaced by the authority that designated or nominated them. -/
-structure JudicialServiceCommissionMemberTenure where
-  NCOPMembersStillServing : Prop
-  NCOPMembersReplacedTogether : Prop
-  VacancyOccurredInNCOPMemberNumber : Prop
-  OtherMembersStillServing : Prop
-  OtherMembersReplacedByDesignatingOrNominatingAuthority : Prop
-
-def JudicialServiceCommissionMemberTenure.valid
-    (t : JudicialServiceCommissionMemberTenure) : Prop :=
-  (t.NCOPMembersStillServing ↔
-    ¬ t.NCOPMembersReplacedTogether ∧
-      ¬ t.VacancyOccurredInNCOPMemberNumber) ∧
-  (t.OtherMembersStillServing ↔
-    ¬ t.OtherMembersReplacedByDesignatingOrNominatingAuthority)
-
-theorem section178_three_NCOP_member_tenure_ends_on_joint_replacement_or_vacancy
-    (t : JudicialServiceCommissionMemberTenure) (h : t.valid) :
-    (t.NCOPMembersStillServing ↔
-      ¬ t.NCOPMembersReplacedTogether ∧
-        ¬ t.VacancyOccurredInNCOPMemberNumber) :=
-  h.1
-
-theorem section178_three_other_member_tenure_ends_on_replacement
-    (t : JudicialServiceCommissionMemberTenure) (h : t.valid) :
-    (t.OtherMembersStillServing ↔
-      ¬ t.OtherMembersReplacedByDesignatingOrNominatingAuthority) :=
-  h.2
 
 /-- Section 178(5)–(8): membership continuity, profession-sensitive
 appointments and valid optional alternates are governed by the model. -/
