@@ -942,7 +942,6 @@ structure ProvincialLocalGovernmentIntervention where
   recoveryPlanTemporaryBudgetOrRevenueOrOtherMeasuresApproved : Prop
   provincialExecutiveAssumesRecoveryImplementation : Prop
   recoveryImplementationLimitedToMunicipalInabilityOrNonImplementation : Prop
-  recoveryImplementationLimitedToMunicipalInabilityOrNonImplementation : Prop
   subsection4Or5NoticeWithinSevenDays : Prop
   provincialExecutiveCannotOrDoesNotOrInadequatelyExercisesPowers : Prop
   nationalExecutiveMustInterveneIfProvinceFails : Prop
