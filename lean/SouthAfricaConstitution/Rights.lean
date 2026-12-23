@@ -681,20 +681,26 @@ structure Section8CommonLawRemedy (Extent : Type) where
 def Section8CommonLawRemedy.satisfiesSection8ThreeA
     {Extent : Type} (r : Section8CommonLawRemedy Extent) : Prop :=
   ∀ extent, ¬ r.legislationGivesEffect extent →
-    (r.commonLawResponse extent).isSome
+    r.commonLawResponse extent ≠ none
 
 theorem section8_three_a_requires_a_common_law_route_where_legislation_is_insufficient
     {Extent : Type} (r : Section8CommonLawRemedy Extent)
     (h : r.satisfiesSection8ThreeA) (extent : Extent)
     (hInsufficient : ¬ r.legislationGivesEffect extent) :
-    (r.commonLawResponse extent).isSome :=
+    r.commonLawResponse extent ≠ none :=
   h extent hInsufficient
 
-theorem section8_three_a_does_not_require_common_law_substitution_where_legislation_is_sufficient
-    {Extent : Type} (r : Section8CommonLawRemedy Extent)
-    (extent : Extent) (hSufficient : r.legislationGivesEffect extent) :
-    ¬ ¬ r.legislationGivesEffect extent := by
-  exact not_not.mpr hSufficient
+theorem section8_three_a_sufficient_legislation_can_leave_common_law_untouched :
+    ∃ r : Section8CommonLawRemedy Unit,
+      r.legislationGivesEffect () ∧ r.commonLawResponse () = none := by
+  refine ⟨{
+    legislationGivesEffect := fun _ => True
+    commonLawResponse := fun _ => none
+    responseWhereLegislationInsufficient := by
+      intro _ hInsufficient
+      exact False.elim (hInsufficient trivial)
+  }, ?_, rfl⟩
+  trivial
 
 /--
 Section 8(3)(b) permits (rather than compels) development of common-law
