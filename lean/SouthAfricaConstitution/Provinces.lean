@@ -3519,6 +3519,7 @@ theorem section146_legislative_conflict_requires_schedule4_scope
 conflict-avoiding interpretation are conditional judicial rules. Section 149
 is deliberately neutral as to which level's legislation prevails. -/
 structure ConflictResolutionPrinciples where
+  disputeConcerningConflict : Prop
   disputeCannotBeResolvedByCourt : Prop
   nationalLawPrevailsWhenUnresolved : Prop
   courtHasDeterminedWhichLawPrevails : Prop
@@ -3530,7 +3531,8 @@ structure ConflictResolutionPrinciples where
 
 def ConflictResolutionPrinciples.compliant
     (p : ConflictResolutionPrinciples) : Prop :=
-  (p.disputeCannotBeResolvedByCourt →
+  (p.disputeConcerningConflict ∧
+    p.disputeCannotBeResolvedByCourt →
     p.nationalLawPrevailsWhenUnresolved) ∧
   (p.courtHasDeterminedWhichLawPrevails →
     ¬ p.otherLegislationInvalidated ∧
@@ -3542,8 +3544,30 @@ def ConflictResolutionPrinciples.compliant
 
 theorem section148_unresolved_conflict_gives_precedence_to_national_law
     (p : ConflictResolutionPrinciples) (h : p.compliant)
+    (hConflictDispute : p.disputeConcerningConflict)
     (hUnresolved : p.disputeCannotBeResolvedByCourt) :
-    p.nationalLawPrevailsWhenUnresolved := h.1 hUnresolved
+    p.nationalLawPrevailsWhenUnresolved :=
+  h.1 ⟨hConflictDispute, hUnresolved⟩
+
+/-- Section 148 does not create national precedence merely because some
+unrelated dispute cannot be resolved by a court; the dispute must concern
+a conflict between the relevant national and provincial laws or constitution. -/
+def section148_unrelated_unresolvable_dispute :
+    ConflictResolutionPrinciples where
+  disputeConcerningConflict := False
+  disputeCannotBeResolvedByCourt := True
+  nationalLawPrevailsWhenUnresolved := False
+  courtHasDeterminedWhichLawPrevails := False
+  otherLegislationInvalidated := False
+  conflictRemains := False
+  otherLegislationInoperative := False
+  reasonableConflictAvoidingInterpretationAvailable := False
+  courtChoosesConflictAvoidingInterpretation := False
+
+theorem section148_unrelated_unresolvable_dispute_is_compliant :
+    section148_unrelated_unresolvable_dispute.compliant := by
+  simp [ConflictResolutionPrinciples.compliant,
+    section148_unrelated_unresolvable_dispute]
 
 theorem section149_precedence_does_not_invalidate_other_legislation
     (p : ConflictResolutionPrinciples) (h : p.compliant)
