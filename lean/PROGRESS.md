@@ -5436,3 +5436,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated the section 98 clause audit and its remediation-queue record. Factual absence/inability, function identity and proof of recipient membership remain evidential matters for concrete cases.
 - Source: Department of Justice and Constitutional Development, Constitution, section 98, https://www.justice.gov.za/legislation/constitution/chp05.html (accessed 23 December 2026).
 - Code commits: d911436a2301fad61deecdfad4cf76db89aae615 and 51b30ea13750041b87a93ef8689d5c1d23e54319. Audit commit: 2b583b58c8de36c5c1b9c7db43321204008a58f5. Queue commit: 28d5fc10157aa8d70408e3e61a42f05afacf071e. Exact-head CI pending.
+
+
+## 23 December 2026 — Section 100(1): identify the constitutional or legislative source of the provincial obligation
+
+- Strengthened the intervention trigger model. Previously, `provinceFailsToFulfilExecutiveObligation` did not separately encode the constitutional text's qualification that the executive obligation must arise under the Constitution or legislation.
+- Added independent constitutional-source and legislative-source predicates. A valid section 100 trigger now requires both provincial failure and at least one of those two legal sources. Added a theorem exposing the source condition and a countermodel rejecting a claimed failure with neither source.
+- Updated the section 100(1) audit row and synchronized all twelve section 100 remediation-queue rows. Concrete identification of the duty, proof of non-fulfilment and whether intervention is appropriate remain fact- and law-dependent.
+- Source: Department of Justice and Constitutional Development, Constitution, section 100(1), https://www.justice.gov.za/legislation/constitution/chp05.html (accessed 23 December 2026).
+- Code commit: 3c75931fb8265dca6668f37549f9a2dd81572d26. Audit commit: a9bd47bb14d942f13c29a25c0ce5f0ba87354191. Queue commit: 9c9e42742f714184d65d2d41bbd7fedc2db87df9. Exact-head CI pending.
