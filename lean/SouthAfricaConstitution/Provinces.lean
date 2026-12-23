@@ -3313,6 +3313,7 @@ inductive NationalLegislationPrecedenceGround where
   deriving DecidableEq, Repr
 
 structure LegislativeConflict where
+  schedule4FunctionalArea : Prop
   nationalLegislationAppliesUniformly : Prop
   ground : NationalLegislationPrecedenceGround
   provincialIndividualRegulationIneffective : Prop
@@ -3363,6 +3364,7 @@ def LegislativeConflict.ncopApprovalCondition
 
 def LegislativeConflict.subsection2GroundApplies
     (c : LegislativeConflict) : Prop :=
+  c.schedule4FunctionalArea ∧
   c.nationalLegislationAppliesUniformly ∧
   c.groundApplies ∧
   (match c.ground with
@@ -3379,6 +3381,7 @@ def LegislativeConflict.subsection2GroundApplies
 
 def LegislativeConflict.subsection3GroundApplies
     (c : LegislativeConflict) : Prop :=
+  c.schedule4FunctionalArea ∧
   c.aimedAtPreventingUnreasonableProvincialAction ∧
   ((c.ground = .unreasonableProvincialPrejudiceToOtherProvinceOrCountry ∧
       c.provincialActionPrejudicesEconomicHealthOrSecurityInterests) ∨
@@ -3387,13 +3390,13 @@ def LegislativeConflict.subsection3GroundApplies
 
 theorem section146_3_legislative_conflict_requires_unreasonable_action_purpose
     (c : LegislativeConflict) (h : c.subsection3GroundApplies) :
-    c.aimedAtPreventingUnreasonableProvincialAction := h.1
+    c.aimedAtPreventingUnreasonableProvincialAction := h.2.1
 
 theorem section146_3_legislative_conflict_requires_listed_provincial_harm
     (c : LegislativeConflict) (h : c.subsection3GroundApplies) :
     c.provincialActionPrejudicesEconomicHealthOrSecurityInterests ∨
       c.provincialActionImpairsNationalEconomicPolicy := by
-  rcases h.2 with hPrejudice | hPolicy
+  rcases h.2.2 with hPrejudice | hPolicy
   · exact Or.inl hPrejudice.2
   · exact Or.inr hPolicy.2
 
@@ -3402,6 +3405,17 @@ def LegislativeConflict.nationalLawPrevails
   (c.subsection2GroundApplies ∨ c.subsection3GroundApplies) ∧
   (¬ c.lawMadeUnderActOfParliamentOrProvincialAct ∨
     c.ncopApprovalCondition)
+
+theorem section146_legislative_conflict_requires_schedule4_scope
+    (c : LegislativeConflict)
+    (h : c.nationalLawPrevails ∨ c.provincialLawPrevails) :
+    c.schedule4FunctionalArea := by
+  rcases h with hNational | hProvincial
+  · rcases hNational with ⟨hGround, _⟩
+    rcases hGround with hSubsection2 | hSubsection3
+    · exact hSubsection2.1
+    · exact hSubsection3.1
+  · exact hProvincial.1
 
 def LegislativeConflict.rejectionReasonsTimely
     (c : LegislativeConflict) : Prop :=
@@ -3420,7 +3434,9 @@ prevalence of a law made under an Act of Parliament or provincial Act to one
 approved by the NCOP; the model applies that condition to either level's law. -/
 def LegislativeConflict.provincialLawPrevails
     (c : LegislativeConflict) : Prop :=
-  ¬ c.subsection2GroundApplies ∧ ¬ c.subsection3GroundApplies ∧
+  c.schedule4FunctionalArea ∧
+    ¬ c.subsection2GroundApplies ∧
+    ¬ c.subsection3GroundApplies ∧
     (¬ c.lawMadeUnderActOfParliamentOrProvincialAct ∨
       c.ncopApprovalCondition)
 
@@ -3429,7 +3445,7 @@ theorem section146_6_act_based_law_precedence_requires_ncop_approval
     (h : c.provincialLawPrevails)
     (hActBased : c.lawMadeUnderActOfParliamentOrProvincialAct) :
     c.ncopApprovalCondition := by
-  rcases h.2.2 with hNotActBased | hApproved
+  rcases h.2.2.2.2 with hNotActBased | hApproved
   · exact False.elim (hNotActBased hActBased)
   · exact hApproved
 
