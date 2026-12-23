@@ -156,3 +156,28 @@ Added `AlliedHealthSection19PractitionerRegistrationGate` and `AlliedHealthSecti
 The model does not yet encode the section 15/16 decision process, the section 16A education-provider gate, the detailed qualification/temporary-registration routes, the complete profession declaration and scope notices, or the later statutory amendments. The instrument register now records Act 50 of 2000 and its 12 February 2001 commencement separately.
 
 Primary sources: [Act 50 of 2000, official Gazette PDF](https://www.gov.za/sites/default/files/gcis_document/201409/a50-000.pdf); [official commencement record](https://www.gov.za/ve/documents/chiropractors-homeopaths-and-allied-health-service-professions-second-amendment-act); [Proclamation R16 / Gazette 22052](https://www.gov.za/sites/default/files/gcis_document/201409/22052b0.pdf).
+
+
+## 7. Dental technology and traditional health practitioner regimes
+
+### Dental Technicians Act 19 of 1979
+
+- Commenced 1 June 1979 (Gazette 6467). The official government record lists amendments by Acts 43 of 1997 and 24 of 2004, among others; their full effects on the provisions below still need reconciliation.
+- Section 16 requires approval of education and training intended to qualify a person as a dental technician. Section 17 prohibits practising or being educated/trained as a dental technician unless registered as a dental technician or student dental technician.
+- Section 27(3) separately prohibits for-gain practice or performance of acts specially pertaining to dental technology unless registered under section 18, subject to the exceptions in section 27(9). Section 27(6) adds a distinct post-registration experience condition: three years' employment in a dental laboratory before practising for one's own account, joining a partnership or acting as a director of a company carrying on the relevant business.
+- The Act therefore regulates not only entry but also the transition from employee practice to independent business. That distinction is directly relevant to section 22's legal-barrier and effective-limit analysis. The precise current wording must be checked against Acts 43 of 1997 and 24 of 2004 before formalising the operative model.
+- Source: [official Act and amendment history](https://www.gov.za/documents/dental-technicians-act-19-mar-2015-1224); [official Gazette PDF](https://www.gov.za/sites/default/files/gcis_document/201503/act-19-1979.pdf).
+
+### Traditional Health Practitioners Act 22 of 2007
+
+- The Act commenced in three stages: 30 April 2008 (ss 7, 10, 11(3), 12–15, 47, 48 and 50); 1 May 2014 (ss 4–6, 8–9, 16–46, 49 and 51); and 1 October 2018 (ss 1–3 and 11(1)–(2)). The staged dates are established by Proclamations 17 of 2008, R29 of 2014 and 29 of 2018.
+- Section 49 creates offences for specified for-gain practice, treatment/diagnosis acts, holding out and protected-title use by unregistered persons, with exceptions including acts authorised under another law and an express exclusion for medical practitioners and dentists under the HPA. Section 51's one-year transitional protection commenced with that provision on 1 May 2014 and is time-limited; it is not a continuing exemption.
+- Operational reality remains materially different from the statute's design. Parliament's Portfolio Committee on Health reported on 26 May 2026 that regulations had not been promulgated, no functional national register existed, practitioner registration had not begun and enforcement remained impossible in practice. This is an implementation finding, not a judicial declaration that the Act or all its provisions are invalid or suspended.
+- The Act's section 47 regulation-making power covers categories, qualifications, training, scope of practice, registration and disciplinary procedure. The absence of final regulations is therefore a major dependency for the registration and enforcement system. A 2024 draft-regulation consultation must not be treated as promulgated regulations.
+- Sources: [official Act and commencement summary](https://www.gov.za/documents/traditional-health-practitioners-act); [Proclamation 17 of 2008](https://www.gov.za/sites/default/files/gcis_document/201409/3102017.pdf); [Proclamation R29 of 2014](https://www.gov.za/sites/default/files/gcis_document/201409/37600proc29.pdf); [Proclamation 29 of 2018](https://www.gov.za/sites/default/files/gcis_document/201809/41945proc29.pdf); [Parliament Portfolio Committee statement, 26 May 2026](https://parliament.gov.za/press-releases/media-statement-committee-health-seriously-concerned-about-failure-operationalise-traditional-health-practitioners-council-sa).
+
+### NHI Act cross-check
+
+The NHI Act's Phase 1 objectives refer to future legislative reforms including the Dental Technicians Act and Traditional Health Practitioners Act. However, those references in section 55(4)(h) are not themselves amendments. Neither Act appears as an amended instrument in the NHI Act's enacted Schedule under section 58. The NHI Act therefore does not presently amend the registration or scope provisions identified above. This distinction is retained to avoid treating a policy objective as enacted text.
+
+**Status:** Dental Technicians Act and Traditional Health Practitioners Act are SOURCE-MAPPED / PARTIAL. Their amendment histories, current regulations and commencement-dependent provisions remain to be fully reconciled. No conclusion is made on constitutional validity.
