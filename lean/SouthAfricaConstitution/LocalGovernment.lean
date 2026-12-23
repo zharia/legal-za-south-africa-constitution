@@ -719,7 +719,7 @@ theorem section155_7_national_regulation_is_subject_to_section44
     (hNational : r.sphere = .nationalGovernment) :
     r.nationalRegulationWithinSection44 := by
   cases r.sphere with
-  | nationalGovernment => exact h.2.2.2.2
+  | nationalGovernment => exact h.2.2.2.2.2
   | provincialGovernment => cases hNational
 
 /-- Historical section 155(6A), deleted by the Twelfth Amendment: an
