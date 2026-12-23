@@ -122,3 +122,6 @@ Following *South African Diamond Producers Organisation* [2017] ZACC 26, paras 6
 - an **effective limit** that makes practice so undesirable, difficult or unprofitable that the choice to enter is in fact constrained.
 
 Added `Section22ChoiceImpactEvidence`, with an explicit objective-assessment premise and separate predicates for the two routes. Theorems `section22_legal_barrier_establishes_choice_impact` and `section22_effective_limit_establishes_choice_impact` show how each evidence route feeds the section 36 dependency in `Section22PracticeRegulationAssessment`. The model does not infer either route from regulation alone, and it does not decide whether the evidence in a real case establishes an impact.
+
+
+**Choice-impact model verification:** integrated Lean workflow [51335666403](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51335666403) passed on commit `e2737a850109bc227bba333179bf11f8d73e0ed2`. All 37 Lean jobs completed; all 239 Chapter 2 numbered records, 243 section records, 1,700 clause/text records, exact 1,555-item remediation-queue parity and the 101-effect amendment replay validated. Six source-heading defects remain explicit. The legal-barrier/effective-limit evidence type and its theorems compile within the full integrated gate.
