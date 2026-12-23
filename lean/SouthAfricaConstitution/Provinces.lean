@@ -1603,6 +1603,15 @@ def LegislativeConflict.provincialLawPrevails
     (¬ c.lawMadeUnderActOfParliamentOrProvincialAct ∨
       c.ncopApprovalCondition)
 
+theorem section146_6_act_based_law_precedence_requires_ncop_approval
+    (c : LegislativeConflict)
+    (h : c.provincialLawPrevails)
+    (hActBased : c.lawMadeUnderActOfParliamentOrProvincialAct) :
+    c.ncopApprovalCondition := by
+  rcases h.2.2 with hNotActBased | hApproved
+  · exact False.elim (hNotActBased hActBased)
+  · exact hApproved
+
 /-- Sections 148–150: unresolved conflict, temporary inoperability and
 conflict-avoiding interpretation are conditional judicial rules. Section 149
 is deliberately neutral as to which level's legislation prevails. -/
