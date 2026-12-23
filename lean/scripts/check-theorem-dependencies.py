@@ -15,7 +15,10 @@ EXPECTED = {
     "SouthAfricaConstitution/Government.lean": ["import Lean"],
     "SouthAfricaConstitution/Executive.lean": ["import Lean", "import SouthAfricaConstitution.Schedules"],
     "SouthAfricaConstitution/Parliament.lean": ["import Lean"],
-    "SouthAfricaConstitution/Provinces.lean": ["import Lean"],
+    "SouthAfricaConstitution/Provinces.lean": [
+        "import Lean",
+        "import SouthAfricaConstitution.Schedules",
+    ],
     "SouthAfricaConstitution/LocalGovernment.lean": ["import Lean"],
     "SouthAfricaConstitution/Judiciary.lean": ["import Lean"],
     "SouthAfricaConstitution/Chapter9.lean": ["import Lean"],
