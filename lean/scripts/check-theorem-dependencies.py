@@ -356,10 +356,12 @@ def main() -> None:
         "theorem section9_four_prohibition_route_is_distinct_from_section8_two_extent",
     ):
         start = rights_source.find(theorem)
-        end = rights_source.find("\\n\\ntheorem ", start + 1)
         if start < 0:
             raise SystemExit(f"Missing migrated Section 9 theorem: {theorem}")
-        block = rights_source[start:end if end >= 0 else len(rights_source)]
+        signature_end = rights_source.find(" := by", start)
+        if signature_end < 0:
+            raise SystemExit(f"Could not isolate migrated theorem signature: {theorem}")
+        block = rights_source[start:signature_end]
         if "Section9EvidenceActorBoundClaim Person" not in block:
             raise SystemExit(f"{theorem} must consume Section9EvidenceActorBoundClaim")
 
