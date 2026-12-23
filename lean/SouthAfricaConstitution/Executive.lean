@@ -380,17 +380,56 @@ def ActingPresidentSuccession.triggered
 def ActingPresidentSuccession.valid
     (s : ActingPresidentSuccession) : Prop :=
   s.triggered ∧ s.sourceIsDulyDesignated ∧
+  (s.source = .deputyPresident → ¬ s.deputyPresidentUnavailable) ∧
   (s.source = .ministerDesignatedByPresident →
-    s.deputyPresidentUnavailable) ∧
+    s.deputyPresidentUnavailable ∧
+    ¬ s.presidentDesignatedMinisterUnavailable) ∧
   (s.source = .ministerDesignatedByCabinet →
     s.deputyPresidentUnavailable ∧
-    s.presidentDesignatedMinisterUnavailable) ∧
+    s.presidentDesignatedMinisterUnavailable ∧
+    ¬ s.cabinetDesignatedMinisterUnavailable) ∧
   (s.source = .speakerPendingAssemblyDesignation →
     s.deputyPresidentUnavailable ∧
     s.presidentDesignatedMinisterUnavailable ∧
     s.cabinetDesignatedMinisterUnavailable ∧
     s.speakerActsPendingAssemblyDesignation ∧
-    (s.assemblyHasDesignatedAnotherMember → ¬ s.speakerContinuesActing))
+    (s.assemblyHasDesignatedAnotherMember → ¬ s.speakerContinuesActing) ∧
+    (¬ s.assemblyHasDesignatedAnotherMember → s.speakerContinuesActing))
+
+theorem section90_deputy_president_has_first_priority
+    (s : ActingPresidentSuccession) (h : s.valid)
+    (hDeputySource : s.source = .deputyPresident) :
+    ¬ s.deputyPresidentUnavailable := by
+  exact h.2.2.1 hDeputySource
+
+theorem section90_presidentially_designated_minister_requires_deputy_unavailable
+    (s : ActingPresidentSuccession) (h : s.valid)
+    (hMinisterSource : s.source = .ministerDesignatedByPresident) :
+    s.deputyPresidentUnavailable ∧
+      ¬ s.presidentDesignatedMinisterUnavailable :=
+  h.2.2.2.1 hMinisterSource
+
+theorem section90_cabinet_designated_minister_requires_higher_sources_unavailable
+    (s : ActingPresidentSuccession) (h : s.valid)
+    (hMinisterSource : s.source = .ministerDesignatedByCabinet) :
+    s.deputyPresidentUnavailable ∧
+      s.presidentDesignatedMinisterUnavailable ∧
+      ¬ s.cabinetDesignatedMinisterUnavailable :=
+  h.2.2.2.2.1 hMinisterSource
+
+theorem section90_speaker_authority_ends_on_assembly_designation
+    (s : ActingPresidentSuccession) (h : s.valid)
+    (hSpeakerSource : s.source = .speakerPendingAssemblyDesignation)
+    (hDesignated : s.assemblyHasDesignatedAnotherMember) :
+    ¬ s.speakerContinuesActing :=
+  (h.2.2.2.2.2 hSpeakerSource).2.1 hDesignated
+
+theorem section90_speaker_continues_until_assembly_designation
+    (s : ActingPresidentSuccession) (h : s.valid)
+    (hSpeakerSource : s.source = .speakerPendingAssemblyDesignation)
+    (hNotDesignated : ¬ s.assemblyHasDesignatedAnotherMember) :
+    s.speakerContinuesActing :=
+  (h.2.2.2.2.2 hSpeakerSource).2.2 hNotDesignated
 
 /-- Sections 90(2)–(4): an Acting President exercises presidential powers,
 takes the Schedule 2 oath before acting, and need not repeat it during the
