@@ -496,8 +496,10 @@ structure JudicialRemoval where
 def JudicialRemoval.valid (r : JudicialRemoval) : Prop :=
   (r.removalResolutionAdopted →
     r.JSCFindsIncapacityGrossIncompetenceOrGrossMisconduct ∧
-    r.nationalAssemblyVotesForRemoval * 3 ≥
-      r.totalNationalAssemblyMembers * 2 ∧
+    (0 < r.totalNationalAssemblyMembers ∧
+      r.nationalAssemblyVotesForRemoval ≤ r.totalNationalAssemblyMembers ∧
+      r.nationalAssemblyVotesForRemoval * 3 ≥
+        r.totalNationalAssemblyMembers * 2) ∧
     r.presidentRemovesJudge) ∧
   (r.presidentSuspendsJudge →
     r.JSCProcedurePending ∧ r.JSCAdvisesSuspension)
@@ -995,10 +997,29 @@ theorem section177_removal_requires_jsc_finding_and_two_thirds
     (r : JudicialRemoval) (h : r.valid)
     (hResolution : r.removalResolutionAdopted) :
     r.JSCFindsIncapacityGrossIncompetenceOrGrossMisconduct ∧
-      r.nationalAssemblyVotesForRemoval * 3 ≥
-        r.totalNationalAssemblyMembers * 2 ∧
+      (0 < r.totalNationalAssemblyMembers ∧
+        r.nationalAssemblyVotesForRemoval ≤ r.totalNationalAssemblyMembers ∧
+        r.nationalAssemblyVotesForRemoval * 3 ≥
+          r.totalNationalAssemblyMembers * 2) ∧
       r.presidentRemovesJudge := by
   exact h.1 hResolution
+
+/-- A zero-member National Assembly cannot satisfy the section 177(1)(b)
+two-thirds removal threshold. -/
+def section177_zero_member_assembly_removal : JudicialRemoval where
+  JSCFindsIncapacityGrossIncompetenceOrGrossMisconduct := True
+  nationalAssemblyVotesForRemoval := 0
+  totalNationalAssemblyMembers := 0
+  removalResolutionAdopted := True
+  presidentRemovesJudge := True
+  JSCProcedurePending := False
+  JSCAdvisesSuspension := False
+  presidentSuspendsJudge := False
+
+theorem section177_zero_member_assembly_removal_is_invalid :
+    ¬ section177_zero_member_assembly_removal.valid := by
+  simp [JudicialRemoval.valid,
+    section177_zero_member_assembly_removal]
 
 /-- Section 177(3): suspension is distinct from removal and requires a
 pending JSC procedure and JSC advice. -/
