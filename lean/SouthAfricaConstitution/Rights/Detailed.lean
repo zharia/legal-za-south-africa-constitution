@@ -1094,6 +1094,30 @@ theorem section71_written_permission_waiver_does_not_entail_absence_of_parental_
     statutoryMinorConsentIfCapableSatisfied := True
   }, trivial, trivial⟩
 
+def Section71MinorGuidelineDeparture.guidelineIndependentChoiceRouteRecorded
+    (a : Section71MinorGuidelineDeparture) : Prop :=
+  a.RECApprovalRecorded ∧
+    a.writtenParentalPermissionWaiverRecommendedOrApproved ∧
+    a.independentMinorChoiceRecorded
+
+-- This is a countermodel to the inference from a recorded guideline route
+-- to satisfaction of the separate statutory parent/guardian-consent field.
+-- It does not decide whether the guideline route is legally available under
+-- NHA s 71 or another statutory power.
+theorem section71_guideline_independent_choice_does_not_itself_establish_statutory_parental_consent :
+    ∃ a : Section71MinorGuidelineDeparture,
+      a.guidelineIndependentChoiceRouteRecorded ∧
+      ¬ a.statutoryParentOrGuardianConsentSatisfied ∧
+      a.statutoryMinorConsentIfCapableSatisfied := by
+  refine ⟨{
+    RECApprovalRecorded := True
+    writtenParentalPermissionWaiverRecommendedOrApproved := True
+    independentMinorChoiceRecorded := True
+    statutoryParentOrGuardianConsentSatisfied := False
+    statutoryMinorConsentIfCapableSatisfied := True
+  }, ?_⟩
+  exact ⟨⟨trivial, trivial, trivial⟩, id, trivial⟩
+
 /-- POPIA s 35(1)(d) provides a conditional legal basis for processing
 children's personal information for historical, statistical or research
 purposes. It is a data-processing authorisation, not permission for the
