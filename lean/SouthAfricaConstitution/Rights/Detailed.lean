@@ -5240,3 +5240,23 @@ theorem section12_private_duty_nature_is_not_an_applicability_shortcut :
     }, rfl, ?_⟩
     simp [Section12PrivateHorizontalApplication.bindsWithinExtent,
       Section12PrivateHorizontalApplication.contextualRecordComplete]
+
+
+/-- Section 29(4): subsection (3) does not preclude State subsidies for
+independent educational institutions. Non-preclusion is modelled separately
+from a positive duty to subsidise; the clause itself supplies no such duty. -/
+structure Section29FourSubsidyNonPreclusion (Institution : Type) where
+  subsectionThreeDoesNotPrecludeStateSubsidy : Institution → Prop
+  stateHasPositiveDutyToSubsidise : Institution → Prop
+
+/-- Non-preclusion alone does not entail a positive subsidy duty. This
+countermodel keeps the permission true while the duty predicate is false. -/
+theorem section29_four_non_preclusion_does_not_entail_subsidy_duty :
+    ∃ rule : Section29FourSubsidyNonPreclusion Unit,
+      rule.subsectionThreeDoesNotPrecludeStateSubsidy () ∧
+      ¬ rule.stateHasPositiveDutyToSubsidise () := by
+  refine ⟨{
+    subsectionThreeDoesNotPrecludeStateSubsidy := fun _ => True
+    stateHasPositiveDutyToSubsidise := fun _ => False
+  }, trivial, ?_⟩
+  simp
