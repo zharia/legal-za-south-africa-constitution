@@ -3902,3 +3902,13 @@ citizenship or passport legislation, case law or external doctrine was
 introduced. Section 21 remains `TARGETED_MODEL_REVIEWED /
 HISTORICAL_SOURCE_ONLY`; substantive interference thresholds and
 fact-specific section 36 assessment remain open. CI pending.
+
+Verification — integrated Lean workflow
+[51319310626](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51319310626)
+passed on commit `ca0b7eef4a234d31212e4a80f113e31c894c267f`.
+All 37 Lean targets built; all 239 Chapter 2 source records, 243 section
+records, 1,700 clause/text records and 1,555-entry PARTIAL remediation queue
+validated; and the 101-effect chronological replay across all eighteen
+enacted Constitutional Amendment Acts passed. Six source-heading defects
+remain explicit. Deployment pre-check passed but publication was skipped
+because `master` is not an allowed deployment branch.
