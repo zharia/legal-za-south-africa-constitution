@@ -112,3 +112,13 @@ No general conclusion is made that all professional regulation is valid or inval
 
 
 **Integrated verification of doctrinal model:** Lean workflow [51335328560](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51335328560) passed on code commit `d702de9689d451122e5085b21760eb8ce18727c3`. All 37 Lean build jobs completed successfully; all 239 Chapter 2 numbered records, 243 section records, 1,700 clause/text records, exact 1,555-entry remediation-queue parity and the 101-effect amendment replay validated. The six source-heading defects remain explicit. The new section 22 assessment declarations therefore compile under the integrated repository gate. This verification establishes formal consistency of the encoded schema, not the truth of any real-world regulatory assessment.
+
+
+### Choice-impact evidence refinement
+
+Following *South African Diamond Producers Organisation* [2017] ZACC 26, paras 66–71, and *One Movement South Africa* [2023] ZACC 42, para 244, the model now distinguishes two routes by which occupational choice may be negatively affected:
+
+- a **legal barrier** prohibiting entry into a trade or preventing a person from continuing to practise it; and
+- an **effective limit** that makes practice so undesirable, difficult or unprofitable that the choice to enter is in fact constrained.
+
+Added `Section22ChoiceImpactEvidence`, with an explicit objective-assessment premise and separate predicates for the two routes. Theorems `section22_legal_barrier_establishes_choice_impact` and `section22_effective_limit_establishes_choice_impact` show how each evidence route feeds the section 36 dependency in `Section22PracticeRegulationAssessment`. The model does not infer either route from regulation alone, and it does not decide whether the evidence in a real case establishes an impact.
