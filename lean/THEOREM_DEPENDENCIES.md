@@ -1355,3 +1355,35 @@ Authority review is recorded in `lean/SECTION12_VIOLENCE_AUTHORITY_REVIEW.md`.
 The model does not decide a case-specific duty, breach, negligence,
 causation, remedy, horizontal extent or statutory route. Section 12(1)(c)
 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+
+## Section 12(1)(a)–(b) — deprivation of freedom and detention without trial
+
+The clause-specific assessment for section 12(1)(a) separates substantive
+and procedural facets. The substantive record retains objectively
+determinable purpose, rational connection and just cause; procedural fairness
+is a distinct conjunctive facet. The model proves that substantive
+justification alone is insufficient. It does not decide the evidential or
+doctrinal threshold on particular facts.
+
+Section 12(1)(b) is modelled separately. The presence of pre-trial custody
+and pending criminal proceedings does not, by itself, classify detention as
+detention without trial. The model retains the legal characterisation,
+judicial oversight and section 35 safeguards as separate assessment inputs.
+This is not a conclusion that any particular remand detention is lawful.
+
+Authority anchors: *Smit v Minister of Justice and Correctional Services*
+[2020] ZACC 29 paras 99–102; *Lawyers for Human Rights v Minister of Home
+Affairs* [2017] ZACC 22 paras 32–34; *De Klerk v Minister of Police* [2019]
+ZACC 32 paras 62 and 130–160; *Zealand v Minister for Justice and
+Constitutional Development* [2008] ZACC 3 paras 34–46.
+
+Proof anchors:
+- `section12_1a_justification_requires_substantive_and_procedural_facets`
+- `section12_1a_substantive_justification_alone_is_insufficient`
+- `section12_1b_pretrial_custody_is_not_automatically_detention_without_trial`
+
+These records do not replace section 35(1), Criminal Procedure Act safeguards,
+legality review, section 36 analysis, delictual remedies or fact-specific
+evidential assessment. Both clause rows remain PARTIAL /
+HISTORICAL_SOURCE_ONLY.
