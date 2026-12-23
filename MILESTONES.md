@@ -3935,3 +3935,20 @@ No external doctrine, ordinary statute or policy source was introduced.
 Section 16 remains `TARGETED_MODEL_REVIEWED / HISTORICAL_SOURCE_ONLY`.
 The substantive tests for the three exclusions, prima facie interference
 threshold and fact-specific section 36 assessment remain open. CI pending.
+
+Section 16 verification and correction: initial CI attempts
+[51315912134](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51315912134),
+[51315923647](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51315923647)
+and
+[51315957368](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51315957368)
+correctly failed the theorem-dependency guard: the new Section 16 anchors had
+been placed under `Rights/Detailed.lean` although their declarations reside
+in `Rights.lean`. The anchor mapping was corrected; no validator or proof
+obligation was weakened. The corrected integrated workflow
+[51316150676](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51316150676)
+passed on commit `d378a94da8cfed888f5e12117b6c6ddd7e18c110`. All 37 Lean
+targets built; all 239 Chapter 2 records, 243 section records, 1,700
+clause/text records and the 1,555-entry PARTIAL remediation queue validated;
+the 101-effect replay across all eighteen enacted Constitutional Amendment
+Acts passed. The six source-heading defects remain explicit. The deployment
+workflow passed pre-check but skipped actual deployment on `master`.
