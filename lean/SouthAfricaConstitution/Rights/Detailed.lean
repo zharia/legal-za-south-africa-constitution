@@ -2121,6 +2121,64 @@ theorem section19_universal_electoral_model_instantiates_compact_record
       e.mayVoteInElection person body ∧ e.voteInSecret person body ∧
       e.mayStandForPublicOffice person ∧ e.mayHoldOfficeIfElected person)
   refine ⟨hCitizen,
+
+
+/-! ## Section 19 and section 36: political-rights limitation route
+
+The four numbered limbs of section 19 are retained as distinct constitutional
+subjects: political choice, free/fair/regular elections, voting and secret
+ballot, and standing for/holding public office. The limitation assessment
+does not erase their different citizen and adult-citizen conditions. It is
+engaged only once prima facie interference with an entitlement within one
+of these limbs is established. -/
+
+inductive Section19PoliticalRightClause where
+  | politicalChoice
+  | freeFairAndRegularElections
+  | voteAndSecretBallot
+  | standForAndHoldPublicOffice
+  deriving DecidableEq, Repr
+
+def section19PoliticalRightClauses : List Section19PoliticalRightClause :=
+  [ .politicalChoice, .freeFairAndRegularElections
+  , .voteAndSecretBallot, .standForAndHoldPublicOffice ]
+
+theorem section19_has_four_distinct_numbered_rights_clauses :
+    section19PoliticalRightClauses.length = 4 := by rfl
+
+theorem section19_numbered_rights_clauses_are_duplicate_free :
+    section19PoliticalRightClauses.Nodup := by
+  decide
+
+theorem section19_every_numbered_rights_clause_is_listed
+    (clause : Section19PoliticalRightClause) :
+    clause ∈ section19PoliticalRightClauses := by
+  cases clause <;> simp [section19PoliticalRightClauses]
+
+structure Section19PoliticalRightsLimitationAssessment where
+  protectedClause : Section19PoliticalRightClause
+  primaFaciePoliticalRightsInterference : Prop
+  section36Assessment : SouthAfricaConstitution.Rights.LimitationAssessment
+
+def Section19PoliticalRightsLimitationAssessment.constitutionallyPermitted
+    (a : Section19PoliticalRightsLimitationAssessment) : Prop :=
+  ¬ a.primaFaciePoliticalRightsInterference ∨
+    SouthAfricaConstitution.Rights.LimitationAssessment.permitted a.section36Assessment
+
+theorem section19_political_rights_interference_requires_section36_justification
+    (a : Section19PoliticalRightsLimitationAssessment)
+    (hPermitted : a.constitutionallyPermitted)
+    (hInterference : a.primaFaciePoliticalRightsInterference) :
+    SouthAfricaConstitution.Rights.LimitationAssessment.permitted a.section36Assessment := by
+  rcases hPermitted with hNoInterference | hJustified
+  · exact False.elim (hNoInterference hInterference)
+  · exact hJustified
+
+theorem section19_no_political_rights_interference_needs_no_section36_justification
+    (a : Section19PoliticalRightsLimitationAssessment)
+    (hNoInterference : ¬ a.primaFaciePoliticalRightsInterference) :
+    a.constitutionallyPermitted :=
+  Or.inl hNoInterference
     e.everyCitizenHasFreeFairAndRegularElections person body hCitizen hBody,
     ?_⟩
   intro hAdultCitizen
