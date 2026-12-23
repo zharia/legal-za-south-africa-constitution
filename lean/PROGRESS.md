@@ -1,3 +1,12 @@
+## 23 December 2026 — A01/A02 Gazette wording and JSC lineage correction
+
+- Checked the official Gazette text for Amendment Acts 35 of 1997 and 65 of 1998, and the Sixth Amendment Act 34 of 2001 where it changes the A02 s 178(7) office titles.
+- Corrected A02-03: the 1998 text names the Deputy President of the Constitutional Court; the Sixth Amendment later substitutes the President and Deputy President of the Supreme Court of Appeal in the relevant route. Added `SecondAmendmentSection178Seven` and two projection theorems to preserve the historical 1998 state separately from the current rule.
+- Corrected the s 178(8) category model: replaced the erroneous Judge President category with the President's appointees under s 178(1)(c), retaining practising advocates, practising attorneys and law teachers under (e), (f) and (g).
+- Tightened A01-01 to preserve the enacted endpoint: until the person next elected President assumes office.
+- Rebuilt the A01–A12 lineage TSV against the updated module text: all 207 declaration/field-leaf references across 72 effects are present. This remains a reference-presence check, not a semantic completeness certificate.
+- A08-06 remains open because its current model anchor relies on a court-order proposition outside this audit's declared source scope.
+
 ## 23 December 2026 — A01–A12 amendment-to-declaration lineage pass
 
 - Reconciled the 72 non-empty replay effects across A01–A12 against their named Lean modules. The review covers Executive, Schedules, LocalGovernment, Judiciary, Parliament, Provinces, Finance, PublicAdministration and Chapter9.
