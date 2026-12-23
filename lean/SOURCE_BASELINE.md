@@ -33,18 +33,7 @@ and says that the proclamation was signed at Pretoria on **26 March 2026**.
 The Department of Justice Acts index separately records commencement as
 26 March 2026.
 
-Those sources do not establish the same date. The Gazette publication date
-and the proclamation's "with immediate effect" language support 26 June 2026
-as the date on which the proclamation became operative. The signature date
-alone does not expressly state retrospective operation. The Justice Acts
-index's 26 March entry may reflect the signature date, but the index does not
-resolve the legal effect of publication. The commencement date is therefore
-recorded as **disputed: 26 March (signature/index) versus 26 June 2026
-(publication/immediate effect)**. The model uses the amended twelve-language
-text for the present legal baseline because the Act was in force by 26 June
-2026 at the latest; it does not claim to resolve the precise historical
-commencement date. Independent legal review is required before date-sensitive
-analysis relies on either date.
+The signature date, Gazette publication date, proclamation wording and DOJ index entry are recorded as separate documentary facts. This source-only audit does not select an effective date and does not apply any external interpretive rule. The post-amendment section 6 wording is maintained as a distinct textual state; its date-indexed activation remains qualified by the source record.
 
 ### Eighteenth Amendment commencement — source facts only
 
@@ -60,7 +49,7 @@ The signature date, publication date, proclamation wording and index entry are r
 ### Formalisation treatment
 
 - Preserve en/01.md unchanged as the supplied source corpus.
-- Model the amended twelve-language list in Lean as the current legal rule.
+- Model the amended twelve-language list in Lean as the post-Eighteenth-Amendment textual state; keep its date-indexed activation separate from the text itself.
 - Keep the historical source wording and current amended rule distinguishable.
 - Do not silently rewrite the corpus or attribute the amended wording to the
   old source file.
@@ -89,8 +78,7 @@ The signature date, publication date, proclamation wording and index entry are r
   amendments that have been enacted but not commenced.
 - [ ] Record each discrepancy with source section, amending instrument,
   commencement date and formalisation treatment.
-- [ ] Obtain legal review of the consolidated baseline before describing the
-  model as a formalisation of current South African constitutional law.
+- [ ] Complete a provision-by-provision concordance between the pinned source corpus, all enacted Amendment Acts, and the resulting constitutional text.
 
 ## Confirmed discrepancy: Chapter 2 limitation heading
 
@@ -146,7 +134,7 @@ enactment/commencement instrument for either B13-2026 or B37-2026 was
 identified. Each remains a Bill and it is not an enacted amendment; neither proposal is treated as operative law. The enacted
 amendment inventory and pending proposals are tracked in
 `AMENDMENT_REGISTER.md`; individual textual effects and commencement dates
-still require chronological model replay and legal review.
+still require chronological model replay and textual reconciliation.
 
 
 ## Additional section-heading defects in the supplied Markdown
