@@ -1398,27 +1398,38 @@ structure ActingPremierSuccession where
   premierUnableToFulfilDuties : Prop
   premierOfficeVacant : Prop
   source : ActingPremierSource
+  premierDesignationMade : Prop
+  councilDesignationMade : Prop
   premierDesignatedMemberUnavailable : Prop
   councilDesignatedMemberUnavailable : Prop
-  sourceDulyDesignated : Prop
+  designationCompliesWithProvincialLaw : Prop
   legislatureDesignatedAnotherMember : Prop
   speakerContinuesActing : Prop
   hasPremierResponsibilitiesPowersAndFunctions : Prop
   assumesFunctions : Prop
   oathTakenBeforeAssumption : Prop
 
+def ActingPremierSuccession.sourceValid
+    (a : ActingPremierSuccession) : Prop :=
+  match a.source with
+  | .premierDesignatedExecutiveCouncilMember =>
+      a.premierDesignationMade
+  | .executiveCouncilDesignatedMember =>
+      ¬ a.premierDesignationMade ∧ a.councilDesignationMade ∧
+        a.premierDesignatedMemberUnavailable
+  | .speakerPendingLegislatureDesignation =>
+      ¬ a.premierDesignationMade ∧ ¬ a.councilDesignationMade ∧
+        a.premierDesignatedMemberUnavailable ∧
+        a.councilDesignatedMemberUnavailable ∧
+        (a.legislatureDesignatedAnotherMember → ¬ a.speakerContinuesActing) ∧
+        (¬ a.legislatureDesignatedAnotherMember → a.speakerContinuesActing)
+
 def ActingPremierSuccession.valid
     (a : ActingPremierSuccession) : Prop :=
   (a.premierAbsent ∨ a.premierUnableToFulfilDuties ∨
     a.premierOfficeVacant) ∧
-  a.sourceDulyDesignated ∧
-  (a.source = .executiveCouncilDesignatedMember →
-    a.premierDesignatedMemberUnavailable) ∧
-  (a.source = .speakerPendingLegislatureDesignation →
-    a.premierDesignatedMemberUnavailable ∧
-    a.councilDesignatedMemberUnavailable ∧
-    (a.legislatureDesignatedAnotherMember → ¬ a.speakerContinuesActing) ∧
-    (¬ a.legislatureDesignatedAnotherMember → a.speakerContinuesActing)) ∧
+  a.designationCompliesWithProvincialLaw ∧
+  a.sourceValid ∧
   a.hasPremierResponsibilitiesPowersAndFunctions ∧
   (a.assumesFunctions → a.oathTakenBeforeAssumption)
 
@@ -1468,25 +1479,40 @@ theorem section131_acting_premier_requires_absence_inability_or_vacancy
     a.premierAbsent ∨ a.premierUnableToFulfilDuties ∨ a.premierOfficeVacant :=
   h.1
 
+theorem section131_premier_designation_is_required_for_first_tier
+    (a : ActingPremierSuccession) (h : a.valid)
+    (hSource : a.source = .premierDesignatedExecutiveCouncilMember) :
+    a.premierDesignationMade := by
+  rw [ActingPremierSuccession.sourceValid, hSource] at h
+  exact h.2.2.1
+
 theorem section131_second_tier_requires_first_tier_unavailable
     (a : ActingPremierSuccession) (h : a.valid)
     (hSource : a.source = .executiveCouncilDesignatedMember) :
-    a.premierDesignatedMemberUnavailable :=
-  h.2.2.1 hSource
+    ¬ a.premierDesignationMade ∧ a.councilDesignationMade ∧
+      a.premierDesignatedMemberUnavailable := by
+  have hValid := h.2.2.1
+  rw [ActingPremierSuccession.sourceValid, hSource] at hValid
+  exact hValid
 
-theorem section131_speaker_tier_requires_both_council_tiers_unavailable
+theorem section131_speaker_tier_requires_both_designation_tiers_unavailable
     (a : ActingPremierSuccession) (h : a.valid)
     (hSource : a.source = .speakerPendingLegislatureDesignation) :
-    a.premierDesignatedMemberUnavailable ∧
+    ¬ a.premierDesignationMade ∧ ¬ a.councilDesignationMade ∧
+      a.premierDesignatedMemberUnavailable ∧
       a.councilDesignatedMemberUnavailable := by
-  exact ⟨(h.2.2.2.1 hSource).1, (h.2.2.2.1 hSource).2.1⟩
+  have hValid := h.2.2.1
+  rw [ActingPremierSuccession.sourceValid, hSource] at hValid
+  exact ⟨hValid.1, hValid.2.1, hValid.2.2.1, hValid.2.2.2.1⟩
 
 theorem section131_speaker_acts_until_legislature_designates_successor
     (a : ActingPremierSuccession) (h : a.valid)
     (hSource : a.source = .speakerPendingLegislatureDesignation)
     (hNoDesignation : ¬ a.legislatureDesignatedAnotherMember) :
     a.speakerContinuesActing := by
-  exact (h.2.2.2.1 hSource).2.2.2 hNoDesignation
+  have hValid := h.2.2.1
+  rw [ActingPremierSuccession.sourceValid, hSource] at hValid
+  exact hValid.2.2.2.2.2 hNoDesignation
 
 theorem section131_acting_premier_has_full_premier_powers
     (a : ActingPremierSuccession) (h : a.valid) :
