@@ -373,3 +373,53 @@ These proposals may affect professional scope, training pathways, business owner
 ### Pharmacy source status
 
 The pharmacy register now includes the 2026 ownership proposal, the made BN 978 training-premises amendment, and the identified GPP/discipline/fees proposals and later fee instrument. The Pharmacy Act remains SOURCE-MAPPED / PARTIAL. Remaining work includes reconciling BN 978 with tutor criteria BN 956, the 2024 education/training regulations and the approved-premises regime; determining the final status of GN 7854 and the GPP proposals; applying BN 1017 to the fee chain; and integrating all these instruments with the complete registration, scope, ownership, licensing and discipline regulations.
+
+
+## 14. Correction of Traditional Health Practitioners instrument status; Dental Technicians draft GN 8247; Pharmacy 2027 fees — 23 December 2026
+
+### 14.1 Traditional Health Practitioners Regulations 2024 are a draft, not promulgated regulations
+
+The earlier audit incorrectly described the 21 June 2024 GN 4986 / GG 50840 as published regulations. The Gazette text expressly says that the Minister **intends** to make the regulations and invites comments within three months. It is a draft consultation notice, not a final promulgated instrument. The register now records GN 4986 as PENDING_PROPOSAL / NOT_OPERATIVE and the parent Act's current position is corrected accordingly.
+
+The draft is nevertheless legally informative as a proposed design, not as operative law. It proposed:
+- practitioner registration applications on Form THPA1 and issue of a practice certificate after the Registrar is satisfied under s21;
+- compulsory education/training for diviners, herbalists, traditional birth attendants and traditional surgeons;
+- student/amathwasa registration, AET Level 1 or equivalent, accredited institution/traditional tutor linkage and category-specific training periods (including twelve months for divination, herbalism and traditional birth-attendant practice, and at least two years for traditional surgery);
+- registration of training providers, logbooks and completion certificates; and
+- a transitional route for existing practitioners based on documentary proof or community recognition.
+
+Those clauses cannot be used as current registration conditions because GN 4986 was only proposed. Parliament's May 2026 finding that final regulations remained outstanding, practitioner registration had not begun, and the register/enforcement system was not functional is consistent with this classification. The distinction is now explicit: the Act's substantive commencement is complete in stages (2018 final commencement), but operational machinery remains incomplete. A legal duty in the Act, a draft implementation instrument, and actual administrative capacity are three separate facts.
+
+### 14.2 Dental Technicians Act GN 8247 / GG 55841 is also a proposal
+
+GN 8247, published 4 December 2026, is headed as regulations regarding registration and training of student dental technicians and dental technologists. The operative text, however, says the Minister **intends** to make the regulations and invites comments within three months. It is therefore a proposed replacement/updated training framework, not an enacted regulation as at 23 December 2026. It must not be applied to students, institutions or employers as current law.
+
+The proposal is material and has been source-mapped. It would require institutions to apply at least six months before commencing training, submit budgets/equipment maintenance/contingency and self-evaluation information, undergo Council evaluation, and obtain approval (including approved enrolment numbers). Approval could be conditional, limited to three years for technician training or four years for technologist training, and withdrawn after notice and consideration of representations. It proposes distinct study periods/curricula, approved laboratory work-integrated learning and joint institutional/Council assessment. It also expressly differentiates professional roles: dental technicians would practise as employees only, while dental technologists could be employees, supervisors of laboratories or employers. It preserves registration for specified legacy qualifications.
+
+These are proposed changes to training capacity, entry and occupational role differentiation. They are not yet current-law constraints. The existing 2020/2022 registration and training regulations, and the statutory distinction in the Act, remain the baseline until a final notice is promulgated. The register row has been classified PENDING_PROPOSAL / NOT_OPERATIVE.
+
+### 14.3 Pharmacy BN 1017 / GG 55828 — fee schedule now clause-mapped
+
+BN 1017 (2 December 2026) sets the Pharmacy Council's fees for the 2027 cycle. The schedule now recorded in the audit includes:
+- initial registration: pharmacist R5,452 incl. VAT; pharmacist intern R3,202; pharmacy technician R3,005; basic/post-basic assistant learner (including registration on qualification) R2,871; tutor R1,817;
+- annual person fees: pharmacist R2,794; pharmacist intern R766; pharmacy technician R766; registered basic/post-basic assistant R766; tutor R412; responsible pharmacist R412;
+- annual premises fees: community and institutional pharmacy R4,780; wholesale/manufacturing pharmacy R18,666; consultant pharmacy R4,475; satellite pharmacy R2,304; PHC dispensary with post-basic assistant R1,151; and
+- annual fees fall due on different dates by category, including pharmacists on 1 February, providers/assessors/assistants/students/interns on 1 June, and pharmacies/responsible pharmacists/owners on dates specified for public/private sectors.
+
+This is a real and recurring cost of entry/continuation, but should not be conflated with the qualification or scope restrictions. It is recorded as an operative 2027 fee instrument; the earlier BN 972 proposal remains non-operative and is superseded for the fee cycle.
+
+### 14.4 Pharmacy training rules — current chain distinguished
+
+The audit now distinguishes three connected but non-identical layers:
+1. Pharmacy Education and Training Amendment GN 4937 / GG 50766 (7 June 2024), including substituted regulation 35: tutor registration application; a pharmacist tutor for interns ordinarily needs at least three years' registration (including community service), CPD compliance, Council conditions and fee.
+2. Pharmacy practice regulation 14 as substituted by GN 7842 / GG 55226 (21 August 2026): numerical supervision limits by setting and category, including the maximum five interns for an approved provider tutor with no support personnel.
+3. GPP BN 978 / GG 55256 (27 August 2026): approval of training premises based on sufficient exposure, Grade A/B inspection, Responsible Pharmacist application and tutor/premises linkage; approval lapses on relocation or ownership change.
+
+These conditions operate at tutor, supervisor-ratio and premises levels respectively. They constrain the supply and continuity of training places and should be modelled separately rather than merged into one generic “training approval” predicate.
+
+### 14.5 Current status and next work
+
+- THP: Act commenced in stages through 1 October 2018; GN 4986/2024 is a draft only; no final operative registration/training regulations or functional national register identified in the May 2026 parliamentary evidence. Treat implementation gap as established, while keeping the precise current administrative position open to later evidence.
+- Dental Technicians: GN 8247/2026 is a draft only; current student registration/training rules must be reconstructed from the operative 2020/2022 chain and related amendments before comparison with the proposal.
+- Pharmacy: BN 1017 is clause-mapped for the 2027 fee cycle; the 2024 tutor, 2026 supervision and 2026 GPP-premises requirements are now separately mapped.
+- No Lean declaration added. No final constitutional conclusion is drawn from the presence of a fee, qualification, training or registration condition alone.
