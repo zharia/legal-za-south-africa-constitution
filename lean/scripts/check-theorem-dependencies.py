@@ -147,6 +147,8 @@ CHAIN_ANCHORS = {
         "section9_integrated_unlisted_ground_keeps_claimant_burden",
         "section9_integrated_unlisted_ground_not_rebutted_by_listed_fairness",
         "section9_integrated_claim_requires_actor_route",
+        "section9_integrated_listed_ground_fairness_defeats_presumption",
+        "section9_integrated_state_and_person_routes_can_overlap",
         "section9_integrated_prohibition_preserves_ground_specific_unfairness",
         "section14_privacy_catalogue_is_duplicate_free",
         "section14_every_privacy_constructor_is_listed",
