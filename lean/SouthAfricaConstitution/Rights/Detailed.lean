@@ -1875,6 +1875,39 @@ theorem section17_activity_is_individually_selectable
     right.entitlement person conditions :=
   right.universalWhenPeacefulAndUnarmed person conditions within
 
+
+/-! ## Section 17 and section 36: peaceful and unarmed assembly
+
+The peaceful-and-unarmed conditions define the constitutional exercise
+represented by section 17. They are not themselves replaced by a section 36
+assessment. Where a prima facie interference with an exercise within those
+conditions is established, the general limitation assessment is separately
+required. -/
+
+structure Section17AssemblyLimitationAssessment where
+  primaFacieProtectedAssemblyInterference : Prop
+  section36Assessment : SouthAfricaConstitution.Rights.LimitationAssessment
+
+def Section17AssemblyLimitationAssessment.constitutionallyPermitted
+    (a : Section17AssemblyLimitationAssessment) : Prop :=
+  ¬ a.primaFacieProtectedAssemblyInterference ∨
+    SouthAfricaConstitution.Rights.LimitationAssessment.permitted a.section36Assessment
+
+theorem section17_protected_assembly_interference_requires_section36_justification
+    (a : Section17AssemblyLimitationAssessment)
+    (hPermitted : a.constitutionallyPermitted)
+    (hInterference : a.primaFacieProtectedAssemblyInterference) :
+    SouthAfricaConstitution.Rights.LimitationAssessment.permitted a.section36Assessment := by
+  rcases hPermitted with hNoInterference | hJustified
+  · exact False.elim (hNoInterference hInterference)
+  · exact hJustified
+
+theorem section17_no_protected_assembly_interference_needs_no_section36_justification
+    (a : Section17AssemblyLimitationAssessment)
+    (hNoInterference : ¬ a.primaFacieProtectedAssemblyInterference) :
+    a.constitutionallyPermitted :=
+  Or.inl hNoInterference
+
 /-- Section 19(1): the citizen's political-choice right and its
 independently protected examples. The examples are alternatives, not
 cumulative preconditions for exercising the right. -/
@@ -4122,6 +4155,38 @@ theorem section18_every_person_has_freedom_of_association
     (person : Person) :
     right.hasFreedomOfAssociation person :=
   right.universal person
+
+
+/-! ## Section 18 and section 36: freedom of association
+
+The universal association entitlement is retained independently of any
+fact-specific limitation. A prima facie interference with that entitlement
+engages the shared section 36 assessment; absence of an interference does
+not require a section 36 justification. -/
+
+structure Section18AssociationLimitationAssessment where
+  primaFacieAssociationInterference : Prop
+  section36Assessment : SouthAfricaConstitution.Rights.LimitationAssessment
+
+def Section18AssociationLimitationAssessment.constitutionallyPermitted
+    (a : Section18AssociationLimitationAssessment) : Prop :=
+  ¬ a.primaFacieAssociationInterference ∨
+    SouthAfricaConstitution.Rights.LimitationAssessment.permitted a.section36Assessment
+
+theorem section18_association_interference_requires_section36_justification
+    (a : Section18AssociationLimitationAssessment)
+    (hPermitted : a.constitutionallyPermitted)
+    (hInterference : a.primaFacieAssociationInterference) :
+    SouthAfricaConstitution.Rights.LimitationAssessment.permitted a.section36Assessment := by
+  rcases hPermitted with hNoInterference | hJustified
+  · exact False.elim (hNoInterference hInterference)
+  · exact hJustified
+
+theorem section18_no_association_interference_needs_no_section36_justification
+    (a : Section18AssociationLimitationAssessment)
+    (hNoInterference : ¬ a.primaFacieAssociationInterference) :
+    a.constitutionallyPermitted :=
+  Or.inl hNoInterference
 
 /-- Section 29(1): basic education (including adult basic education) is
 distinct from further education, which must be made progressively available
