@@ -885,6 +885,7 @@ structure Section71MinorResearchSafeguards where
   minorCapableOfUnderstanding : Prop
   minorConsentIfCapable : Prop
   ministerialConsentGranted : Prop
+  ministerialConsentAuthorityValid : Prop
   researchObjectivesCannotBeAchievedWithAdults : Prop
   likelySignificantImprovementAndSignificantBenefitForMinorOrOtherMinors : Prop
   consentReasonsConsistentWithPublicPolicy : Prop
@@ -926,6 +927,7 @@ def Section71MinorResearchSafeguards.nonTherapeuticPathwaySatisfied
   a.purpose = .nonTherapeutic ∧
     a.prescribedMannerSatisfied ∧
     a.ministerialConsentGranted ∧
+    a.ministerialConsentAuthorityValid ∧
     a.parentOrGuardianConsent ∧
     (a.minorCapableOfUnderstanding → a.minorConsentIfCapable) ∧
     a.ministerialConsentConditionsSatisfied
@@ -951,13 +953,15 @@ theorem section71_therapeutic_minor_pathway_requires_best_interests_parental_and
 theorem section71_nontherapeutic_minor_pathway_requires_ministerial_and_parental_consent
     (a : Section71MinorResearchSafeguards)
     (h : a.nonTherapeuticPathwaySatisfied) :
-    a.ministerialConsentGranted ∧ a.parentOrGuardianConsent ∧
+    a.ministerialConsentGranted ∧ a.ministerialConsentAuthorityValid ∧
+      a.parentOrGuardianConsent ∧
       (a.minorCapableOfUnderstanding → a.minorConsentIfCapable) := by
   change a.purpose = .nonTherapeutic ∧ a.prescribedMannerSatisfied ∧
-    a.ministerialConsentGranted ∧ a.parentOrGuardianConsent ∧
+    a.ministerialConsentGranted ∧ a.ministerialConsentAuthorityValid ∧
+    a.parentOrGuardianConsent ∧
     (a.minorCapableOfUnderstanding → a.minorConsentIfCapable) ∧
     a.ministerialConsentConditionsSatisfied at h
-  exact ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2.1⟩
+  exact ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1⟩
 
 theorem section71_ministerial_consent_barred_where_adult_alternative_exists
     (a : Section71MinorResearchSafeguards)
@@ -965,10 +969,11 @@ theorem section71_ministerial_consent_barred_where_adult_alternative_exists
     (hAdultAlternative : ¬ a.researchObjectivesCannotBeAchievedWithAdults) :
     False := by
   change a.purpose = .nonTherapeutic ∧ a.prescribedMannerSatisfied ∧
-    a.ministerialConsentGranted ∧ a.parentOrGuardianConsent ∧
+    a.ministerialConsentGranted ∧ a.ministerialConsentAuthorityValid ∧
+    a.parentOrGuardianConsent ∧
     (a.minorCapableOfUnderstanding → a.minorConsentIfCapable) ∧
     a.ministerialConsentConditionsSatisfied at h
-  rcases h with ⟨_, _, _, _, _, hConditions⟩
+  rcases h with ⟨_, _, _, _, _, _, hConditions⟩
   exact hAdultAlternative hConditions.1
 
 theorem section71_ministerial_consent_barred_by_significant_risk
@@ -977,10 +982,11 @@ theorem section71_ministerial_consent_barred_by_significant_risk
     (hSignificantRisk : a.significantRiskToMinor) :
     False := by
   change a.purpose = .nonTherapeutic ∧ a.prescribedMannerSatisfied ∧
-    a.ministerialConsentGranted ∧ a.parentOrGuardianConsent ∧
+    a.ministerialConsentGranted ∧ a.ministerialConsentAuthorityValid ∧
+    a.parentOrGuardianConsent ∧
     (a.minorCapableOfUnderstanding → a.minorConsentIfCapable) ∧
     a.ministerialConsentConditionsSatisfied at h
-  rcases h with ⟨_, _, _, _, _, hConditions⟩
+  rcases h with ⟨_, _, _, _, _, _, hConditions⟩
   exact hConditions.2.2.2.1 hSignificantRisk
 
 theorem section71_therapeutic_and_nontherapeutic_pathways_are_distinct
@@ -992,7 +998,8 @@ theorem section71_therapeutic_and_nontherapeutic_pathways_are_distinct
     a.prescribedMannerSatisfied ∧ a.parentOrGuardianConsent ∧
     (a.minorCapableOfUnderstanding → a.minorConsentIfCapable)) ∧
     (a.purpose = .nonTherapeutic ∧ a.prescribedMannerSatisfied ∧
-    a.ministerialConsentGranted ∧ a.parentOrGuardianConsent ∧
+    a.ministerialConsentGranted ∧ a.ministerialConsentAuthorityValid ∧
+    a.parentOrGuardianConsent ∧
     (a.minorCapableOfUnderstanding → a.minorConsentIfCapable) ∧
     a.ministerialConsentConditionsSatisfied) at h
   exact Section71MinorResearchPurpose.noConfusion (h.1.1.symm.trans h.2.1)
