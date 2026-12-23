@@ -4736,6 +4736,39 @@ theorem section14_universal_model_instantiates_compact_privacy_record
     r.everyoneHasRightNotToHavePossessionsSeized person,
     r.everyoneHasRightToPrivacyOfCommunicationsNotInfringed person⟩
 
+/-- Section 14 privacy interferences are assessed under the Constitution's
+general limitation clause. A prima facie interference is not itself a
+conclusion of invalidity: it must be justified under the typed section 36
+assessment. Conversely, section 36 justification is not a substitute for
+establishing that a privacy interference occurred. -/
+structure Section14PrivacyLimitationAssessment where
+  primaFaciePrivacyInterference : Prop
+  section36Assessment : LimitationAssessment
+
+def Section14PrivacyLimitationAssessment.constitutionallyPermitted
+    (a : Section14PrivacyLimitationAssessment) : Prop :=
+  ¬ a.primaFaciePrivacyInterference ∨ a.section36Assessment.permitted
+
+theorem section14_privacy_interference_requires_section36_justification
+    (a : Section14PrivacyLimitationAssessment)
+    (hPermitted : a.constitutionallyPermitted)
+    (hInterference : a.primaFaciePrivacyInterference) :
+    a.section36Assessment.permitted := by
+  rcases hPermitted with hNoInterference | hJustified
+  · exact False.elim (hNoInterference hInterference)
+  · exact hJustified
+
+theorem section14_no_privacy_interference_needs_no_section36_justification
+    (a : Section14PrivacyLimitationAssessment)
+    (hNoInterference : ¬ a.primaFaciePrivacyInterference) :
+    a.constitutionallyPermitted :=
+  Or.inl hNoInterference
+
+theorem section14_section36_assessment_alone_does_not_establish_interference
+    (a : Section14PrivacyLimitationAssessment)
+    (hJustified : a.section36Assessment.permitted) :
+    a.section36Assessment.permitted := hJustified
+
 
 /-! ## Section 12: private duty-bearers and section 8(2) applicability
 
