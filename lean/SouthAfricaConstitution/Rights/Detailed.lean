@@ -864,6 +864,136 @@ def Section12ExperimentConsentAssessment.ethicsConsentModificationRecorded
   a.researchEthicsWaiverOfConsentApproved ∨
     a.alternativeConsentFormatApprovedByResearchEthicsCommittee
 
+
+/-- Section 71(2) and (3) distinguish therapeutic from non-therapeutic
+research involving a minor. The two statutory pathways must not be collapsed
+into one generic parental-consent rule. -/
+inductive Section71MinorResearchPurpose where
+  | therapeutic
+  | nonTherapeutic
+  deriving DecidableEq, Repr
+
+/-- Evidence record for the minor-specific statutory safeguards in NHA s 71.
+The record separates the therapeutic best-interests condition from the
+non-therapeutic ministerial-consent restrictions in s 71(3)(b). It is not a
+factual finding or a claim that these are the only applicable legal rules. -/
+structure Section71MinorResearchSafeguards where
+  purpose : Section71MinorResearchPurpose
+  prescribedMannerSatisfied : Prop
+  bestInterestsOfMinorEstablished : Prop
+  parentOrGuardianConsent : Prop
+  minorCapableOfUnderstanding : Prop
+  minorConsentIfCapable : Prop
+  ministerialConsentGranted : Prop
+  researchObjectivesCannotBeAchievedWithAdults : Prop
+  likelySignificantImprovementInScientificUnderstanding : Prop
+  consentReasonsConsistentWithPublicPolicy : Prop
+  significantRiskToMinor : Prop
+  someRiskToHealthOrWellbeing : Prop
+  potentialBenefitSignificantlyOutweighsRisk : Prop
+
+/-- Section 71(3)(b) restricts when ministerial consent may be given.
+The conditions are cumulative: an adult alternative, insufficient scientific
+prospect, public-policy incompatibility, significant risk, or an inadequately
+outweighed risk each bars ministerial consent on the statutory wording. -/
+def Section71MinorResearchSafeguards.ministerialConsentConditionsSatisfied
+    (a : Section71MinorResearchSafeguards) : Prop :=
+  a.researchObjectivesCannotBeAchievedWithAdults ∧
+    a.likelySignificantImprovementInScientificUnderstanding ∧
+    a.consentReasonsConsistentWithPublicPolicy ∧
+    ¬ a.significantRiskToMinor ∧
+    (¬ a.someRiskToHealthOrWellbeing ∨
+      a.potentialBenefitSignificantlyOutweighsRisk)
+
+/-- Statutory requirements recorded for the therapeutic minor pathway:
+best interests, prescribed manner, parent/guardian consent and (where the
+minor is capable of understanding) the minor's own consent. Ministerial
+consent is not a requirement of s 71(2). -/
+def Section71MinorResearchSafeguards.therapeuticPathwaySatisfied
+    (a : Section71MinorResearchSafeguards) : Prop :=
+  a.purpose = .therapeutic ∧
+    a.bestInterestsOfMinorEstablished ∧
+    a.prescribedMannerSatisfied ∧
+    a.parentOrGuardianConsent ∧
+    (a.minorCapableOfUnderstanding → a.minorConsentIfCapable)
+
+/-- Statutory requirements recorded for the non-therapeutic minor pathway:
+prescribed manner, ministerial consent (or validly delegated consent),
+parent/guardian consent, and the minor's consent if capable, subject to the
+ministerial non-consent restrictions in s 71(3)(b). -/
+def Section71MinorResearchSafeguards.nonTherapeuticPathwaySatisfied
+    (a : Section71MinorResearchSafeguards) : Prop :=
+  a.purpose = .nonTherapeutic ∧
+    a.prescribedMannerSatisfied ∧
+    a.ministerialConsentGranted ∧
+    a.parentOrGuardianConsent ∧
+    (a.minorCapableOfUnderstanding → a.minorConsentIfCapable) ∧
+    a.ministerialConsentConditionsSatisfied
+
+/-- The disjunctive statutory pathway record. It does not make a ministerial
+decision itself; it records the conditions against which that decision is
+reviewed. -/
+def Section71MinorResearchSafeguards.pathwayRequirementsSatisfied
+    (a : Section71MinorResearchSafeguards) : Prop :=
+  a.therapeuticPathwaySatisfied ∨ a.nonTherapeuticPathwaySatisfied
+
+theorem section71_therapeutic_minor_pathway_requires_best_interests_parental_and_capable_minor_consent
+    (a : Section71MinorResearchSafeguards)
+    (h : a.therapeuticPathwaySatisfied) :
+    a.bestInterestsOfMinorEstablished ∧ a.prescribedMannerSatisfied ∧
+      a.parentOrGuardianConsent ∧
+      (a.minorCapableOfUnderstanding → a.minorConsentIfCapable) :=
+  ⟨h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩
+
+theorem section71_nontherapeutic_minor_pathway_requires_ministerial_and_parental_consent
+    (a : Section71MinorResearchSafeguards)
+    (h : a.nonTherapeuticPathwaySatisfied) :
+    a.ministerialConsentGranted ∧ a.parentOrGuardianConsent ∧
+      (a.minorCapableOfUnderstanding → a.minorConsentIfCapable) :=
+  ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2.1⟩
+
+theorem section71_ministerial_consent_barred_where_adult_alternative_exists
+    (a : Section71MinorResearchSafeguards)
+    (h : a.nonTherapeuticPathwaySatisfied)
+    (hAdultAlternative : ¬ a.researchObjectivesCannotBeAchievedWithAdults) :
+    False := by
+  exact hAdultAlternative h.2.2.2.2.2.1
+
+theorem section71_ministerial_consent_barred_by_significant_risk
+    (a : Section71MinorResearchSafeguards)
+    (h : a.nonTherapeuticPathwaySatisfied)
+    (hSignificantRisk : a.significantRiskToMinor) :
+    False := by
+  exact hSignificantRisk h.2.2.2.2.2.2.2.2
+
+theorem section71_therapeutic_and_nontherapeutic_pathways_are_distinct
+    (a : Section71MinorResearchSafeguards) :
+    ¬ (a.therapeuticPathwaySatisfied ∧
+      a.nonTherapeuticPathwaySatisfied) := by
+  intro h
+  exact (by cases a.purpose <;> simp [Section71MinorResearchSafeguards.therapeuticPathwaySatisfied,
+    Section71MinorResearchSafeguards.nonTherapeuticPathwaySatisfied] at h)
+
+/-- A Guidelines-based waiver or independent-consent recommendation is
+recorded separately from the statutory s 71 minor pathway. It cannot, by
+definition alone, discharge the express parent/guardian and, where capable,
+minor-consent requirements in s 71(2) or (3). Whether a particular guideline
+route is legally available under another statutory power remains a separate
+question. -/
+structure Section71MinorGuidelineDeparture where
+  RECApprovalRecorded : Prop
+  parentalPermissionWaiverRecommendedOrApproved : Prop
+  independentMinorChoiceRecorded : Prop
+  statutoryParentOrGuardianConsentSatisfied : Prop
+  statutoryMinorConsentIfCapableSatisfied : Prop
+
+def Section71MinorGuidelineDeparture.statutoryConsentGapsRecorded
+    (a : Section71MinorGuidelineDeparture) : Prop :=
+  (a.parentalPermissionWaiverRecommendedOrApproved →
+    ¬ a.statutoryParentOrGuardianConsentSatisfied) ∨
+  (a.independentMinorChoiceRecorded →
+    ¬ a.statutoryParentOrGuardianConsentSatisfied)
+
 theorem section12_2c_prohibition_requires_experiment_and_absence_of_informed_consent
     (a : Section12ExperimentConsentAssessment)
     (h : a.constitutionalProhibitionEngaged) :
