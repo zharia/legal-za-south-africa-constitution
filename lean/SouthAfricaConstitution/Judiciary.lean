@@ -444,6 +444,7 @@ structure JudicialTenureAndRemuneration where
   constitutionalCourtAgeAtEnd : Nat
   constitutionalCourtTermNonRenewable : Prop
   termExtendedByAct : Prop
+  otherJudgeStillInOffice : Prop
   otherJudgeDischargedUnderNationalAct : Prop
   judicialSalariesAllowancesBenefitsNotReduced : Prop
 
@@ -452,8 +453,33 @@ def JudicialTenureAndRemuneration.valid
   ((t.constitutionalCourtYearsInOffice ≤ 12 ∧
     t.constitutionalCourtAgeAtEnd ≤ 70) ∨ t.termExtendedByAct) ∧
   t.constitutionalCourtTermNonRenewable ∧
-  t.otherJudgeDischargedUnderNationalAct ∧
+  (t.otherJudgeStillInOffice ↔
+    ¬ t.otherJudgeDischargedUnderNationalAct) ∧
   t.judicialSalariesAllowancesBenefitsNotReduced
+
+theorem section176_other_judges_hold_office_until_statutory_discharge
+    (t : JudicialTenureAndRemuneration) (h : t.valid) :
+    t.otherJudgeStillInOffice ↔
+      ¬ t.otherJudgeDischargedUnderNationalAct :=
+  h.2.2.1
+
+/-- A non-Constitutional Court judge who has not been discharged under an
+Act of Parliament remains in office. Section 176(2) does not require every
+other judge to undergo a discharge event. -/
+def section176_other_judge_not_yet_discharged :
+    JudicialTenureAndRemuneration where
+  constitutionalCourtYearsInOffice := 12
+  constitutionalCourtAgeAtEnd := 70
+  constitutionalCourtTermNonRenewable := True
+  termExtendedByAct := False
+  otherJudgeStillInOffice := True
+  otherJudgeDischargedUnderNationalAct := False
+  judicialSalariesAllowancesBenefitsNotReduced := True
+
+theorem section176_other_judge_not_yet_discharged_is_valid :
+    section176_other_judge_not_yet_discharged.valid := by
+  simp [JudicialTenureAndRemuneration.valid,
+    section176_other_judge_not_yet_discharged]
 
 /-- Section 177: removal requires both a JSC finding on a specified ground
 and a two-thirds National Assembly resolution; suspension is separate. -/
