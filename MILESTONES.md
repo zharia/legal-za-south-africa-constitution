@@ -4191,3 +4191,6 @@ The Nursing Act section 31 registration-gate model is verified by integrated Lea
 
 
 The Pharmacy Act section 13 registration gate and section 14A first-time pharmacist community-service rules are now represented in Lean and passed integrated CI [51338907646](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51338907646). The full 37-job build and repository guards passed; the 33-authority register, 239 Chapter 2 records, 243 section records, 1,700 clause/text records, exact remediation parity and 101 amendment-replay effects validated. The Pharmacy Act remains only partially reconciled as current law.
+
+
+The Allied Health Professions Act section 19 internship prerequisite and section 31 unregistered-practice offence (including the statutory savings) are now represented in Lean. The conditional section 22 bridge retains the objective-impact premise. Integrated CI [51339403021](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51339403021) passed on code commit `61d3408ba0578968adaf1090324a06ecb79a3573`: 37 Lean jobs, 33 authority records, 239 Chapter 2 records, 243 section records, 1,700 clause/text records, exact 1,555-item remediation parity and the 101-effect amendment replay. Six source-heading defects remain open.
