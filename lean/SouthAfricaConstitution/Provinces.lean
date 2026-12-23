@@ -1159,6 +1159,8 @@ structure ProvincialNoConfidenceMotion where
 def ProvincialNoConfidenceMotion.valid
     (m : ProvincialNoConfidenceMotion) : Prop :=
   m.votesFor * 2 > m.totalMembers ∧
+  (m.excludesPremier ∨ m.targetsPremier) ∧
+  (¬ m.excludesPremier ∨ ¬ m.targetsPremier) ∧
   (m.excludesPremier → m.premierReconstitutesExecutiveCouncil) ∧
   (m.targetsPremier → m.premierAndCouncilResign)
 
@@ -1193,15 +1195,51 @@ theorem section141_no_confidence_requires_majority_of_all_members
     (m : ProvincialNoConfidenceMotion) (h : m.valid) :
     m.votesFor * 2 > m.totalMembers := h.1
 
+theorem section141_no_confidence_motion_has_exactly_one_constitutional_target
+    (m : ProvincialNoConfidenceMotion) (h : m.valid) :
+    (m.excludesPremier ∨ m.targetsPremier) ∧
+      (¬ m.excludesPremier ∨ ¬ m.targetsPremier) :=
+  ⟨h.2.1, h.2.2.1⟩
+
 theorem section141_council_only_no_confidence_requires_reconstitution
     (m : ProvincialNoConfidenceMotion) (h : m.valid)
     (hCouncilOnly : m.excludesPremier) :
-    m.premierReconstitutesExecutiveCouncil := h.2.1 hCouncilOnly
+    m.premierReconstitutesExecutiveCouncil := h.2.2.2.1 hCouncilOnly
 
 theorem section141_premier_no_confidence_requires_premier_and_council_resignation
     (m : ProvincialNoConfidenceMotion) (h : m.valid)
     (hPremier : m.targetsPremier) :
-    m.premierAndCouncilResign := h.2.2 hPremier
+    m.premierAndCouncilResign := h.2.2.2.2 hPremier
+
+/-- A motion with no constitutional target is not a section 141 motion. -/
+def section141_no_confidence_without_target : ProvincialNoConfidenceMotion where
+  votesFor := 6
+  totalMembers := 10
+  excludesPremier := False
+  targetsPremier := False
+  premierReconstitutesExecutiveCouncil := False
+  premierAndCouncilResign := False
+
+theorem section141_no_confidence_without_target_is_invalid :
+    ¬ section141_no_confidence_without_target.valid := by
+  simp [ProvincialNoConfidenceMotion.valid,
+    section141_no_confidence_without_target]
+
+/-- The two distinct section 141 consequences cannot be collapsed into one
+motion targeting both the Premier and the Executive Council excluding the
+Premier. -/
+def section141_no_confidence_with_both_targets : ProvincialNoConfidenceMotion where
+  votesFor := 6
+  totalMembers := 10
+  excludesPremier := True
+  targetsPremier := True
+  premierReconstitutesExecutiveCouncil := True
+  premierAndCouncilResign := True
+
+theorem section141_no_confidence_with_both_targets_is_invalid :
+    ¬ section141_no_confidence_with_both_targets.valid := by
+  simp [ProvincialNoConfidenceMotion.valid,
+    section141_no_confidence_with_both_targets]
 
 /-- Sections 142–145: adoption, permissible content, certification,
 assent, publication and custody of a provincial constitution. -/
