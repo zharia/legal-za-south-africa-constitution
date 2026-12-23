@@ -5571,3 +5571,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated the section 155(4) and 155(7) audit rows and synchronized both remediation records. The model does not decide whether a real regulatory measure is constitutionally justified or complies with section 44 on the facts.
 - Source: Department of Justice and Constitutional Development, Constitution, section 155(4)–(7), https://www.justice.gov.za/legislation/constitution/chp07.html (accessed 23 December 2026).
 - Code commits: `fa06f189a61677a166287c011b18ca93de50f93e` and `d8bb59d2e147fc1623ac4bd59fb22a407e2ed0bf`. Audit commit: `797576b5d6d606bdf0a491258ad771c35f2a4eb7`. Queue commit: `92fb88c8b744ab7b9115f3196d2946998b00fdbf`. Exact-head Lean workflow 51445015542 was still running at the time of this record update.
+
+
+## 23 December 2026 — Section 155(7) purpose refinement and build verification
+
+- The first corrected section 155 build passed on code commit `850c8d692b6edf3360efd7d85f04a1ffe8ac4e93` (Lean workflow 51445321168; deployment workflow 51445322643). The preceding failed build was caused by an incorrect projection in the national-government section 44 proof and was corrected before this successful run.
+- Further semantic review refined section 155(7): the separate regulatory-competence model now expressly records that regulation must be directed to ensuring effective municipal performance, in addition to being confined to Schedule 4/5 functions and the exercise of municipal executive authority under section 156(1). National regulation remains subject to section 44.
+- Corrected the section 155(4) declaration comment to reflect that equitable/sustainable service considerations apply to all subsection (3) legislation, not only the B/C power-division limb. Updated the section 155(7) audit and queue wording to record the effective-performance purpose.
+- Latest code commit: `a81e124af2665b1fd5bb60de7d113f01c833ae19`; comment commit: `f2fc070a2244a330a21561c1434f61c14b8c6c6c`; audit commit: `0d01a41ce8e3910333670a6e1e21047c5c2c9dfa`; queue commit: `b300b16f4817f3c6381a8a912e9c4cc8a913c87f`. Exact-head Lean workflow for the final code/documentation state was still running at the time of this update.
