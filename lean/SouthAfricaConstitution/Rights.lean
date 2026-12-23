@@ -3131,6 +3131,99 @@ def PrivacyGuarantees.complete (p : PrivacyGuarantees) : Prop :=
   p.personOrHomeNotSearched ∧ p.propertyNotSearched ∧
   p.possessionsNotSeized ∧ p.communicationsPrivacyNotInfringed
 
+
+/-- Section 14's four express protections are separate universal
+entitlements. Their person-indexed predicates preserve the source's
+"everyone" scope without assuming that an interference with one privacy
+interest necessarily interferes with the others. -/
+structure Section14UniversalPrivacyRight (Person : Type) where
+  personOrHomeNotSearched : Person → Prop
+  propertyNotSearched : Person → Prop
+  possessionsNotSeized : Person → Prop
+  communicationsPrivacyNotInfringed : Person → Prop
+  everyoneHasPersonOrHomeProtection :
+    ∀ person, personOrHomeNotSearched person
+  everyoneHasPropertySearchProtection :
+    ∀ person, propertyNotSearched person
+  everyoneHasPossessionsProtection :
+    ∀ person, possessionsNotSeized person
+  everyoneHasCommunicationsProtection :
+    ∀ person, communicationsPrivacyNotInfringed person
+
+def Section14UniversalPrivacyRight.atPerson
+    {Person : Type} (r : Section14UniversalPrivacyRight Person)
+    (person : Person) : PrivacyGuarantees :=
+  { personOrHomeNotSearched := r.personOrHomeNotSearched person
+    propertyNotSearched := r.propertyNotSearched person
+    possessionsNotSeized := r.possessionsNotSeized person
+    communicationsPrivacyNotInfringed :=
+      r.communicationsPrivacyNotInfringed person }
+
+theorem section14_every_person_has_all_four_listed_protections
+    {Person : Type} (r : Section14UniversalPrivacyRight Person)
+    (person : Person) :
+    (r.atPerson person).complete := by
+  exact ⟨r.everyoneHasPersonOrHomeProtection person,
+    r.everyoneHasPropertySearchProtection person,
+    r.everyoneHasPossessionsProtection person,
+    r.everyoneHasCommunicationsProtection person⟩
+
+theorem section14_person_or_home_protection_is_universal
+    {Person : Type} (r : Section14UniversalPrivacyRight Person) :
+    ∀ person, r.personOrHomeNotSearched person :=
+  r.everyoneHasPersonOrHomeProtection
+
+theorem section14_property_protection_is_universal
+    {Person : Type} (r : Section14UniversalPrivacyRight Person) :
+    ∀ person, r.propertyNotSearched person :=
+  r.everyoneHasPropertySearchProtection
+
+theorem section14_possessions_protection_is_universal
+    {Person : Type} (r : Section14UniversalPrivacyRight Person) :
+    ∀ person, r.possessionsNotSeized person :=
+  r.everyoneHasPossessionsProtection
+
+theorem section14_communications_protection_is_universal
+    {Person : Type} (r : Section14UniversalPrivacyRight Person) :
+    ∀ person, r.communicationsPrivacyNotInfringed person :=
+  r.everyoneHasCommunicationsProtection
+
+/-- The four listed protections are not logical substitutes for one
+another. This witness shows that the person/home protection can hold while
+the other three remain false; corresponding predicates are independent
+assessment limbs, not interchangeable descriptions. -/
+theorem section14_person_or_home_protection_does_not_entail_other_limbs :
+    ∃ p : PrivacyGuarantees,
+      p.personOrHomeNotSearched ∧
+      ¬ p.propertyNotSearched ∧
+      ¬ p.possessionsNotSeized ∧
+      ¬ p.communicationsPrivacyNotInfringed := by
+  exact ⟨⟨True, False, False, False⟩, trivial, id, id, id⟩
+
+theorem section14_property_protection_does_not_entail_other_limbs :
+    ∃ p : PrivacyGuarantees,
+      p.propertyNotSearched ∧
+      ¬ p.personOrHomeNotSearched ∧
+      ¬ p.possessionsNotSeized ∧
+      ¬ p.communicationsPrivacyNotInfringed := by
+  exact ⟨⟨False, True, False, False⟩, trivial, id, id, id⟩
+
+theorem section14_possessions_protection_does_not_entail_other_limbs :
+    ∃ p : PrivacyGuarantees,
+      p.possessionsNotSeized ∧
+      ¬ p.personOrHomeNotSearched ∧
+      ¬ p.propertyNotSearched ∧
+      ¬ p.communicationsPrivacyNotInfringed := by
+  exact ⟨⟨False, False, True, False⟩, trivial, id, id, id⟩
+
+theorem section14_communications_protection_does_not_entail_other_limbs :
+    ∃ p : PrivacyGuarantees,
+      p.communicationsPrivacyNotInfringed ∧
+      ¬ p.personOrHomeNotSearched ∧
+      ¬ p.propertyNotSearched ∧
+      ¬ p.possessionsNotSeized := by
+  exact ⟨⟨False, False, False, True⟩, trivial, id, id, id⟩
+
 /-- Section 15(2): state or state-aided institutional religious observances
 are conditional on rules, equitable conduct and free, voluntary attendance. -/
 structure InstitutionalReligiousObservance where
