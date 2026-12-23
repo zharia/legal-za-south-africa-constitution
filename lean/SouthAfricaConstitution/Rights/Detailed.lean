@@ -270,14 +270,42 @@ structure does not manufacture a legal conclusion from private violence
 alone. -/
 structure Section12PositiveStateProtectionAssessment where
   thirdPartyViolence : Prop
+  specificPersonOrClassRiskAssessed : Prop
+  natureSeverityAndLikelihoodOfRiskAssessed : Prop
+  riskTimeframeAndImmediacyAssessed : Prop
   stateKnowledgeOrReasonableForeseeability : Prop
+  constitutionalOrStatutoryMandateIdentified : Prop
+  institutionalControlAndFunctionAssessed : Prop
   reasonableProtectiveMeasuresAvailable : Prop
+  operationalResourcesAndPrioritiesAssessed : Prop
   protectiveMeasuresTaken : Prop
+  reasonablenessOfMeasuresAssessed : Prop
+  alternativeAccountabilityOrRemedyAssessed : Prop
   positiveConstitutionalDutyEstablished : Prop
   failureToDischargeDutyEstablished : Prop
   delictualWrongfulnessEstablished : Prop
   negligenceEstablished : Prop
+  damageEstablished : Prop
   causationEstablished : Prop
+
+/-- A contextual evidence record is complete only when the risk, State
+knowledge, institutional mandate/control, available measures, operational
+constraints, actual response and its reasonableness have each been assessed.
+This is a record-completeness predicate, not a substantive threshold for
+establishing a positive duty. -/
+def Section12PositiveStateProtectionAssessment.contextualReviewComplete
+    (a : Section12PositiveStateProtectionAssessment) : Prop :=
+  a.specificPersonOrClassRiskAssessed ∧
+  a.natureSeverityAndLikelihoodOfRiskAssessed ∧
+  a.riskTimeframeAndImmediacyAssessed ∧
+  a.stateKnowledgeOrReasonableForeseeability ∧
+  a.constitutionalOrStatutoryMandateIdentified ∧
+  a.institutionalControlAndFunctionAssessed ∧
+  a.reasonableProtectiveMeasuresAvailable ∧
+  a.operationalResourcesAndPrioritiesAssessed ∧
+  a.protectiveMeasuresTaken ∧
+  a.reasonablenessOfMeasuresAssessed ∧
+  a.alternativeAccountabilityOrRemedyAssessed
 
 def Section12PositiveStateProtectionAssessment.constitutionalBreach
     (a : Section12PositiveStateProtectionAssessment) : Prop :=
@@ -285,12 +313,12 @@ def Section12PositiveStateProtectionAssessment.constitutionalBreach
   a.failureToDischargeDutyEstablished
 
 /-- A damages route is not collapsed into the existence of a constitutional
-protective duty: wrongfulness, negligence and causation remain separate
-findings. -/
+protective duty: wrongfulness, negligence/fault, damage and causation remain
+separate delictual elements. -/
 def Section12PositiveStateProtectionAssessment.delictualDamagesRoute
     (a : Section12PositiveStateProtectionAssessment) : Prop :=
   a.constitutionalBreach ∧ a.delictualWrongfulnessEstablished ∧
-  a.negligenceEstablished ∧ a.causationEstablished
+  a.negligenceEstablished ∧ a.damageEstablished ∧ a.causationEstablished
 
 theorem section12_positive_state_duty_is_separate_from_private_violence :
     ∃ a : Section12PositiveStateProtectionAssessment,
@@ -298,13 +326,22 @@ theorem section12_positive_state_duty_is_separate_from_private_violence :
       ¬ a.constitutionalBreach := by
   refine ⟨{
     thirdPartyViolence := True
+    specificPersonOrClassRiskAssessed := False
+    natureSeverityAndLikelihoodOfRiskAssessed := False
+    riskTimeframeAndImmediacyAssessed := False
     stateKnowledgeOrReasonableForeseeability := False
+    constitutionalOrStatutoryMandateIdentified := False
+    institutionalControlAndFunctionAssessed := False
     reasonableProtectiveMeasuresAvailable := False
+    operationalResourcesAndPrioritiesAssessed := False
     protectiveMeasuresTaken := False
+    reasonablenessOfMeasuresAssessed := False
+    alternativeAccountabilityOrRemedyAssessed := False
     positiveConstitutionalDutyEstablished := False
     failureToDischargeDutyEstablished := False
     delictualWrongfulnessEstablished := False
     negligenceEstablished := False
+    damageEstablished := False
     causationEstablished := False
   }, ?_⟩
   simp [Section12PositiveStateProtectionAssessment.constitutionalBreach]
@@ -314,21 +351,100 @@ theorem section12_positive_state_duty_can_address_private_violence :
       a.thirdPartyViolence ∧ a.positiveConstitutionalDutyEstablished := by
   exact ⟨{
     thirdPartyViolence := True
+    specificPersonOrClassRiskAssessed := True
+    natureSeverityAndLikelihoodOfRiskAssessed := True
+    riskTimeframeAndImmediacyAssessed := True
     stateKnowledgeOrReasonableForeseeability := True
+    constitutionalOrStatutoryMandateIdentified := True
+    institutionalControlAndFunctionAssessed := True
     reasonableProtectiveMeasuresAvailable := True
+    operationalResourcesAndPrioritiesAssessed := True
     protectiveMeasuresTaken := False
+    reasonablenessOfMeasuresAssessed := True
+    alternativeAccountabilityOrRemedyAssessed := True
     positiveConstitutionalDutyEstablished := True
     failureToDischargeDutyEstablished := False
     delictualWrongfulnessEstablished := False
     negligenceEstablished := False
+    damageEstablished := False
     causationEstablished := False
   }, trivial, trivial⟩
+
+theorem section12_positive_state_duty_assessment_records_contextual_factors
+    (a : Section12PositiveStateProtectionAssessment)
+    (h : a.contextualReviewComplete) :
+    a.specificPersonOrClassRiskAssessed ∧
+    a.natureSeverityAndLikelihoodOfRiskAssessed ∧
+    a.riskTimeframeAndImmediacyAssessed ∧
+    a.stateKnowledgeOrReasonableForeseeability ∧
+    a.constitutionalOrStatutoryMandateIdentified ∧
+    a.institutionalControlAndFunctionAssessed ∧
+    a.reasonableProtectiveMeasuresAvailable ∧
+    a.operationalResourcesAndPrioritiesAssessed ∧
+    a.protectiveMeasuresTaken ∧
+    a.reasonablenessOfMeasuresAssessed ∧
+    a.alternativeAccountabilityOrRemedyAssessed :=
+  h
+
+theorem section12_positive_state_contextual_factors_do_not_automatically_establish_duty :
+    ∃ a : Section12PositiveStateProtectionAssessment,
+      a.contextualReviewComplete ∧
+      ¬ a.positiveConstitutionalDutyEstablished := by
+  refine ⟨{
+    thirdPartyViolence := True
+    specificPersonOrClassRiskAssessed := True
+    natureSeverityAndLikelihoodOfRiskAssessed := True
+    riskTimeframeAndImmediacyAssessed := True
+    stateKnowledgeOrReasonableForeseeability := True
+    constitutionalOrStatutoryMandateIdentified := True
+    institutionalControlAndFunctionAssessed := True
+    reasonableProtectiveMeasuresAvailable := True
+    operationalResourcesAndPrioritiesAssessed := True
+    protectiveMeasuresTaken := True
+    reasonablenessOfMeasuresAssessed := True
+    alternativeAccountabilityOrRemedyAssessed := True
+    positiveConstitutionalDutyEstablished := False
+    failureToDischargeDutyEstablished := False
+    delictualWrongfulnessEstablished := False
+    negligenceEstablished := False
+    damageEstablished := False
+    causationEstablished := False
+  }, ?_⟩
+  simp [Section12PositiveStateProtectionAssessment.contextualReviewComplete]
+
+theorem section12_positive_state_duty_breach_does_not_alone_establish_damages :
+    ∃ a : Section12PositiveStateProtectionAssessment,
+      a.constitutionalBreach ∧
+      ¬ a.delictualDamagesRoute := by
+  refine ⟨{
+    thirdPartyViolence := True
+    specificPersonOrClassRiskAssessed := True
+    natureSeverityAndLikelihoodOfRiskAssessed := True
+    riskTimeframeAndImmediacyAssessed := True
+    stateKnowledgeOrReasonableForeseeability := True
+    constitutionalOrStatutoryMandateIdentified := True
+    institutionalControlAndFunctionAssessed := True
+    reasonableProtectiveMeasuresAvailable := True
+    operationalResourcesAndPrioritiesAssessed := True
+    protectiveMeasuresTaken := False
+    reasonablenessOfMeasuresAssessed := True
+    alternativeAccountabilityOrRemedyAssessed := True
+    positiveConstitutionalDutyEstablished := True
+    failureToDischargeDutyEstablished := True
+    delictualWrongfulnessEstablished := False
+    negligenceEstablished := False
+    damageEstablished := False
+    causationEstablished := False
+  }, ?_⟩
+  simp [Section12PositiveStateProtectionAssessment.contextualReviewComplete,
+    Section12PositiveStateProtectionAssessment.constitutionalBreach,
+    Section12PositiveStateProtectionAssessment.delictualDamagesRoute]
 
 theorem section12_delictual_route_keeps_liability_elements_distinct
     (a : Section12PositiveStateProtectionAssessment)
     (h : a.delictualDamagesRoute) :
     a.constitutionalBreach ∧ a.delictualWrongfulnessEstablished ∧
-    a.negligenceEstablished ∧ a.causationEstablished :=
+    a.negligenceEstablished ∧ a.damageEstablished ∧ a.causationEstablished :=
   h
 
 theorem section12_1_everyone_is_protected_from_torture
