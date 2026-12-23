@@ -152,6 +152,76 @@ theorem section12_1_everyone_is_protected_from_detention_without_trial
     (person : Person) : r.noDetentionWithoutTrial person :=
   r.everyoneHasNoDetentionWithoutTrial person
 
+
+/-- Section 12(1)(a): the substantive and procedural facets of a
+deprivation-of-freedom assessment are conjunctive. This structure records
+the elements to be assessed; it does not itself determine whether the
+underlying facts establish them. -/
+structure Section12ArbitraryDeprivationAssessment where
+  deprivationOfFreedom : Prop
+  objectivelyDeterminatePurpose : Prop
+  rationalConnectionToPurpose : Prop
+  justCauseEstablished : Prop
+  procedurallyFair : Prop
+
+def Section12ArbitraryDeprivationAssessment.substantivelyJustified
+    (a : Section12ArbitraryDeprivationAssessment) : Prop :=
+  a.objectivelyDeterminatePurpose ∧ a.rationalConnectionToPurpose ∧
+  a.justCauseEstablished
+
+def Section12ArbitraryDeprivationAssessment.constitutionallyJustified
+    (a : Section12ArbitraryDeprivationAssessment) : Prop :=
+  a.substantivelyJustified ∧ a.procedurallyFair
+
+theorem section12_1a_justification_requires_substantive_and_procedural_facets
+    (a : Section12ArbitraryDeprivationAssessment)
+    (h : a.constitutionallyJustified) :
+    a.objectivelyDeterminatePurpose ∧ a.rationalConnectionToPurpose ∧
+    a.justCauseEstablished ∧ a.procedurallyFair := by
+  exact ⟨h.1.1, h.1.2.1, h.1.2.2, h.2⟩
+
+theorem section12_1a_substantive_justification_alone_is_insufficient :
+    ∃ a : Section12ArbitraryDeprivationAssessment,
+      a.substantivelyJustified ∧ ¬ a.constitutionallyJustified := by
+  refine ⟨{
+    deprivationOfFreedom := True
+    objectivelyDeterminatePurpose := True
+    rationalConnectionToPurpose := True
+    justCauseEstablished := True
+    procedurallyFair := False
+  }, ?_⟩
+  simp [Section12ArbitraryDeprivationAssessment.substantivelyJustified,
+    Section12ArbitraryDeprivationAssessment.constitutionallyJustified]
+
+/-- Section 12(1)(b) is kept distinct from section 12(1)(a). Pre-trial
+custody is not, merely by its temporal character, classified as detention
+without trial. The legal characterisation and applicable safeguards remain
+matters for case-specific legal assessment. -/
+structure Section12DetentionWithoutTrialAssessment where
+  detentionOccurred : Prop
+  detentionWithoutTrialCharacterEstablished : Prop
+  preTrialCustody : Prop
+  criminalProceedingsPending : Prop
+  judicialOversightAvailable : Prop
+  section35SafeguardsAssessed : Prop
+
+def Section12DetentionWithoutTrialAssessment.section12OneBreach
+    (a : Section12DetentionWithoutTrialAssessment) : Prop :=
+  a.detentionOccurred ∧ a.detentionWithoutTrialCharacterEstablished
+
+theorem section12_1b_pretrial_custody_is_not_automatically_detention_without_trial :
+    ∃ a : Section12DetentionWithoutTrialAssessment,
+      a.preTrialCustody ∧ a.criminalProceedingsPending ∧
+      ¬ a.detentionWithoutTrialCharacterEstablished := by
+  exact ⟨{
+    detentionOccurred := True
+    detentionWithoutTrialCharacterEstablished := False
+    preTrialCustody := True
+    criminalProceedingsPending := True
+    judicialOversightAvailable := True
+    section35SafeguardsAssessed := True
+  }, trivial, trivial, trivial⟩
+
 theorem section12_1_everyone_is_protected_from_public_or_private_violence
     {Person : Type} (r : Section12UniversalGuarantees Person)
     (person : Person) : r.freedomFromPublicOrPrivateViolence person :=
