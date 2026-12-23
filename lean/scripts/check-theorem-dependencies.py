@@ -230,6 +230,7 @@ CHAIN_ANCHORS = {
         "section12_2c_written_form_alone_does_not_establish_disclosure",
         "section12_2c_section71_requirements_are_separately_recorded",
         "section12_2c_section11_authorisation_does_not_replace_section71_consent",
+        "section12_2c_ethics_waiver_is_not_itself_constitutional_consent",
         "section14_every_included_protection_is_universally_held",
         "section16_every_included_form_is_universally_held",
         "section19_every_included_activity_is_guaranteed_to_each_citizen",
