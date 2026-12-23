@@ -5561,3 +5561,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated both section 154 audit rows and synchronized both remediation-queue records. The legal classification of whether a particular draft affects local government remains a case-specific input.
 - Source: Department of Justice and Constitutional Development, Constitution, section 154(1)–(2), https://www.justice.gov.za/legislation/constitution/chp07.html (accessed 23 December 2026).
 - Code commits: `bbb2e1f4db3a198e758aa71653140c302abf2ba3` and `151b486529e8be74d5fe42e9573db04ecafb9853`. The first Lean build failed because older theorem anchors still referenced the replaced fields; those anchors were updated to the new predicates. Exact-head Lean workflow 51444524788 and deployment workflow 51444526300 were queued at the time of this record update.
+
+
+## 23 December 2026 — Section 155(4) and (7): correct scope of service-delivery consideration and regulatory competence
+
+- Corrected section 155(4): the equitable-and-sustainable-service consideration applies to the whole body of national legislation required by subsection (3), not merely to the B/C division-of-powers component. Renamed the predicate to `subsection3LegislationTakesIntoAccountEquitableAndSustainableServices` and updated its theorem anchor.
+- Removed section 155(7)'s regulatory authority from the mandatory municipality-establishment validity conjunction. Subsection (7) confers legislative and executive authority to regulate the exercise of municipal executive authority for Schedule 4/5 functions; it does not require that every establishment framework actually exercise that authority.
+- Added a separate `MunicipalExecutiveAuthorityRegulation` model with national/provincial regulator variants, Schedule 4/5 scope, the section 156(1) executive-authority boundary, both legislative/executive authority dimensions, and the section 44 constraint on national-government exercise. Added direct theorem anchors for the subject-matter and national section 44 limits.
+- Updated the section 155(4) and 155(7) audit rows and synchronized both remediation records. The model does not decide whether a real regulatory measure is constitutionally justified or complies with section 44 on the facts.
+- Source: Department of Justice and Constitutional Development, Constitution, section 155(4)–(7), https://www.justice.gov.za/legislation/constitution/chp07.html (accessed 23 December 2026).
+- Code commits: `fa06f189a61677a166287c011b18ca93de50f93e` and `d8bb59d2e147fc1623ac4bd59fb22a407e2ed0bf`. Audit commit: `797576b5d6d606bdf0a491258ad771c35f2a4eb7`. Queue commit: `92fb88c8b744ab7b9115f3196d2946998b00fdbf`. Exact-head Lean workflow 51445015542 was still running at the time of this record update.
