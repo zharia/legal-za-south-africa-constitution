@@ -965,6 +965,33 @@ theorem section100_disapproved_intervention_that_has_ended_is_valid :
   simp [NationalProvincialIntervention.procedurallyValid,
     section100_disapproved_intervention_that_has_ended]
 
+/-- A prior NCOP disapproval within 180 days still bars continuation
+after the elapsed-day count has advanced beyond 180. -/
+def section100_intervention_continuing_after_prior_disapproval :
+    NationalProvincialIntervention where
+  provinceFailsToFulfilExecutiveObligation := True
+  directiveIssued := False
+  directiveDescribesFailureAndRequiredSteps := False
+  responsibilityAssumed := False
+  responsibilityAssumedOnlyToNecessaryExtent := False
+  ground := .essentialNationalOrMinimumServiceStandards
+  maintainsEssentialOrMinimumServiceStandards := False
+  maintainsEconomicUnity := False
+  maintainsNationalSecurity := False
+  preventsUnreasonablePrejudiceToProvinceOrCountry := False
+  writtenNoticeSubmittedToNCOP := False
+  noticeToNCOPWithinDays := 0
+  daysSinceInterventionStarted := 181
+  interventionContinues := True
+  councilDisapprovesWithin180Days := True
+  councilApprovedWithin180Days := False
+  councilReviewsInterventionRegularly := True
+
+theorem section100_intervention_continuing_after_prior_disapproval_is_invalid :
+    ¬ section100_intervention_continuing_after_prior_disapproval.procedurallyValid := by
+  simp [NationalProvincialIntervention.procedurallyValid,
+    section100_intervention_continuing_after_prior_disapproval]
+
 /-- Section 100(2)(b): a continuing intervention at day 181 without NCOP
 approval is invalid, even if the Council did not earlier disapprove it. -/
 def section100_unapproved_intervention_continuing_after_180_days :
