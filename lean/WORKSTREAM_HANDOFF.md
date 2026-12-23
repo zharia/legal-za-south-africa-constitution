@@ -12,10 +12,10 @@ Do not claim the Constitution is fully formalised until every operative provisio
 
 - Repository: zharia/legal-za-south-africa-constitution
 - Branch: master
-- Latest substantive code commit: 3997af58f0a5f8981908363f3ce185240a8ab80 (section 90).
-- Latest audit commit: dd21c3e34f05aabc3ab10dfe722e5f03f09c064c.
-- Latest remediation-queue commit: 615274a0ff0982a79e9aba901cdcc7da1f8eadeb.
-- Latest progress-documentation commit: 2b168bfbfef1e53baf18ba28a7e847dbe0bdad56.
+- Latest substantive code commit: 1b371baed58e30509f3ea07df9257f8a39b8f7fb (section 92).
+- Latest audit commit: 14b866ce03bc5e0c1ad7b22aa842e49086ee9235.
+- Latest remediation-queue commit: 472e185d4df5712a001d7d219e5851f5637fb110.
+- Latest progress-documentation commit: 630fbafda5ce2c3ed990b96326c974ddf88448dc.
 - Latest handoff commit: 811ca7d5ebda0404049edfa0aa543fdc883d1d9e.
 - Handoff and README links: handoff created at 713c41f47d6f2a93c7996899db04594cead67c3e; README linked at e3a31049caf9f177d3bbc7241e652e4a443e2088; handoff advanced at 033d84f661998ef5779f962796cd949df25dfed2.
 - Section 85 exact-head Lean CI passed: workflow 51416188470 on code commit 5b1c5ccd1c0ac1fad2eafb06c1bdbe0657db9a0b; deploy workflow 51416189790 also passed.
@@ -45,6 +45,18 @@ File: lean/SouthAfricaConstitution/Executive.lean
 - Added a malformed-process countermodel that omits the required call for nominations. Added theorem anchors and positive/negative examples for election occasion, Assembly-member eligibility, presiding authority, the 30-day deadline and Schedule 3 binding.
 - Updated all three section 86 audit rows and synchronized all three remediation-queue entries.
 - Section 86 remains PARTIAL because the Chief Justice's actual prescribed rules and their factual application require current-source and legal review. Exact-head CI for the typed Schedule 3 integration is pending.
+
+### Chapter 5 — section 92
+
+File: lean/SouthAfricaConstitution/Executive.lean
+
+- Replaced the coarse CabinetAccountability record with distinct assignment, accountability, constitutional-conduct and reporting predicates.
+- Made responsibility for assigned executive functions conditional on presidential assignment, separately for the Deputy President and Ministers.
+- Proved individual and collective accountability are distinct obligations; added countermodels showing neither entails the other.
+- Split reporting into reports to Parliament, full reports, regular reports and reports concerning matters under the member's control.
+- Added countermodels for failure to assume assigned functions, unconstitutional conduct, incomplete/irregular/misdirected reports, and a valid no-assignment case.
+- Updated all five section 92 audit rows and synchronized all five remediation-queue entries.
+- Section 92 remains PARTIAL pending assessment of real assignments, conduct and report adequacy. Exact-head CI pending.
 
 ### Chapter 5 — section 90
 
@@ -121,27 +133,27 @@ File: lean/SouthAfricaConstitution/Executive.lean
 
 ## Mandatory next task — start here
 
-### Task 1: Complete section 92 — Cabinet accountability and responsibilities
+### Task 1: Complete section 94 — Cabinet appointment and composition
 
 Relevant files:
-- Source: en/05.md, section 92.
-- Model: lean/SouthAfricaConstitution/Executive.lean, CabinetAccountability and CabinetAccountability.compliant.
-- Audit: lean/CHAPTER5_CLAUSE_AUDIT.tsv, section 92 rows.
-- Queue: lean/CLAUSE_REMEDIATION_QUEUE.tsv, chapter 5 / section 92.
-- Cross-references: sections 91, 93, 95, 96, 101 and the relevant parliamentary reporting mechanisms.
+- Source: en/05.md, section 94.
+- Model: lean/SouthAfricaConstitution/Executive.lean, CabinetComposition, CabinetComposition.valid, and section94_* declarations (inspect the existing model before changing it).
+- Audit: lean/CHAPTER5_CLAUSE_AUDIT.tsv, section 94 rows.
+- Queue: lean/CLAUSE_REMEDIATION_QUEUE.tsv, chapter 5 / section 94.
+- Cross-references: sections 91 and 93 (Minister/Deputy Minister appointment caps and composition).
 
 Required work:
-1. Read the complete authoritative section 92 text and inspect the current CabinetAccountability model, declarations, audit and queue entries.
-2. Separate subsection (1)'s responsibility for powers/functions assigned by the President (Deputy President and Ministers) from subsection (2)'s collective and individual accountability of Cabinet members to Parliament.
-3. Formalise subsection (3)(a)'s mandatory requirement that Cabinet members act in accordance with the Constitution.
-4. Formalise subsection (3)(b)'s full and regular reporting duty to Parliament concerning matters under each member's control. Preserve the “full” and “regular” dimensions separately; do not reduce them to an unqualified reporting Boolean.
-5. Distinguish individual from collective accountability and identify which actors are covered by each limb. Do not silently extend Cabinet-member duties to every public official or omit the Deputy President/Ministers.
-6. Add positive and negative countermodels for omission of an assignment, lack of individual accountability, lack of collective accountability, unconstitutional conduct, incomplete reporting and irregular reporting. Prove that individual accountability does not entail collective accountability and vice versa.
-7. Check related sections and current parliamentary reporting legislation/case law without importing contested propositions as constitutional text.
-8. Update every section 92 audit row, synchronize matching queue rows, add a dated progress entry and update this handoff.
-9. Run whole-project Lean CI and repository guards on exact resulting head; fix failures before proceeding to section 94 (sections 91 and 93 have existing models but still need any residual review).
+1. Read all of section 94 and inspect the current CabinetComposition model, section 91/93 structures, declarations, proofs and audit records.
+2. Formalise the President's appointment of the Deputy President and Ministers, including the constitutional timing and Assembly-membership conditions.
+3. Model the maximum number of Ministers appointed from outside the National Assembly and distinguish that cap from the total number of Ministers. Preserve the section 91 two-outside-Minister limit.
+4. Ensure the Deputy President is selected from the Assembly and distinguish that from appointment as Deputy President.
+5. Model the appointment of Ministers from within or outside the Assembly, and the relevant requirement that a Minister appointed from outside the Assembly must become a member of the Assembly within the constitutionally prescribed period, with the correct consequence if they fail. Verify the current text and any amendment history before encoding.
+6. Add positive and negative countermodels for the outside-Minister cap, the Deputy President's Assembly membership, appointment timing, and failure to satisfy the required Assembly-membership transition.
+7. Do not duplicate or contradict the existing section 91/93 count models; connect them through explicit invariants or shared types where justified.
+8. Update every section 94 audit row, synchronize queue rows, add a dated progress entry and update this handoff.
+9. Run whole-project Lean CI and repository guards on the exact resulting head; fix failures before proceeding to section 95.
 
-## Ordered continuation after section 92
+## Ordered continuation after section 94
 
 Proceed sequentially through the remaining Chapter 5 provisions:
 
