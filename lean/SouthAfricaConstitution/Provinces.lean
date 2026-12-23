@@ -466,16 +466,23 @@ def ProvincialExecutiveAuthority.valid
 /-- Section 126: MEC-to-municipality assignments require an agreement,
 consistency with the enabling Act and proclamation by the Premier. -/
 structure ProvincialFunctionAssignment where
+  assignmentMadeByExecutiveCouncilMember : Prop
+  recipientIsMunicipalCouncil : Prop
   functionConferredByParliamentaryOrProvincialAct : Prop
   agreementWithMunicipalCouncil : Prop
   consistentWithEnablingAct : Prop
   proclaimedByPremier : Prop
 
+/-- Section 126 requires the assigning actor and recipient to be the
+specified provincial Executive Council member and Municipal Council, in
+addition to the Act-based, agreement, consistency and proclamation rules. -/
 def ProvincialFunctionAssignment.valid
     (a : ProvincialFunctionAssignment) : Prop :=
+  a.assignmentMadeByExecutiveCouncilMember ∧
+  a.recipientIsMunicipalCouncil ∧
   a.functionConferredByParliamentaryOrProvincialAct ∧
-  a.agreementWithMunicipalCouncil ∧ a.consistentWithEnablingAct ∧
-  a.proclaimedByPremier
+  a.agreementWithMunicipalCouncil ∧
+  a.consistentWithEnablingAct ∧ a.proclaimedByPremier
 
 /-- Section 125: direct theorem anchors for vesting, joint exercise,
 administrative capacity, the NCOP dispute deadline and exclusive
@@ -554,21 +561,105 @@ theorem section125_executive_must_follow_provincial_constitution_if_present
 
 /-- Section 126: all express assignment safeguards are separately
 recoverable from the validity predicate. -/
+theorem section126_assignment_must_be_made_by_executive_council_member
+    (a : ProvincialFunctionAssignment) (h : a.valid) :
+    a.assignmentMadeByExecutiveCouncilMember := h.1
+
+theorem section126_assignment_recipient_must_be_municipal_council
+    (a : ProvincialFunctionAssignment) (h : a.valid) :
+    a.recipientIsMunicipalCouncil := h.2.1
+
 theorem section126_assignment_requires_enabling_act
     (a : ProvincialFunctionAssignment) (h : a.valid) :
-    a.functionConferredByParliamentaryOrProvincialAct := h.1
+    a.functionConferredByParliamentaryOrProvincialAct := h.2.2.1
 
 theorem section126_assignment_requires_municipal_agreement
     (a : ProvincialFunctionAssignment) (h : a.valid) :
-    a.agreementWithMunicipalCouncil := h.2.1
+    a.agreementWithMunicipalCouncil := h.2.2.2.1
 
 theorem section126_assignment_must_be_consistent_with_enabling_act
     (a : ProvincialFunctionAssignment) (h : a.valid) :
-    a.consistentWithEnablingAct := h.2.2.1
+    a.consistentWithEnablingAct := h.2.2.2.2.1
 
 theorem section126_assignment_takes_effect_on_premier_proclamation
     (a : ProvincialFunctionAssignment) (h : a.valid) :
-    a.proclaimedByPremier := h.2.2.2
+    a.proclaimedByPremier := h.2.2.2.2.2
+
+/-- A valid section 126 assignment: an Executive Council member assigns
+an Act-based function to a Municipal Council by agreement, consistently
+with the enabling Act, taking effect on the Premier's proclamation. -/
+def section126_valid_municipal_assignment : ProvincialFunctionAssignment where
+  assignmentMadeByExecutiveCouncilMember := True
+  recipientIsMunicipalCouncil := True
+  functionConferredByParliamentaryOrProvincialAct := True
+  agreementWithMunicipalCouncil := True
+  consistentWithEnablingAct := True
+  proclaimedByPremier := True
+
+theorem section126_valid_municipal_assignment_is_valid :
+    section126_valid_municipal_assignment.valid := by
+  simp [ProvincialFunctionAssignment.valid,
+    section126_valid_municipal_assignment]
+
+/-- Section 126 does not empower a Premier or another actor acting alone
+to make the MEC's assignment decision. -/
+def section126_assignment_by_non_mec : ProvincialFunctionAssignment where
+  assignmentMadeByExecutiveCouncilMember := False
+  recipientIsMunicipalCouncil := True
+  functionConferredByParliamentaryOrProvincialAct := True
+  agreementWithMunicipalCouncil := True
+  consistentWithEnablingAct := True
+  proclaimedByPremier := True
+
+theorem section126_assignment_by_non_mec_is_invalid :
+    ¬ section126_assignment_by_non_mec.valid := by
+  simp [ProvincialFunctionAssignment.valid,
+    section126_assignment_by_non_mec]
+
+/-- Section 126's recipient is a Municipal Council, not a provincial
+department or another sphere's executive office. -/
+def section126_assignment_to_non_municipal_recipient : ProvincialFunctionAssignment where
+  assignmentMadeByExecutiveCouncilMember := True
+  recipientIsMunicipalCouncil := False
+  functionConferredByParliamentaryOrProvincialAct := True
+  agreementWithMunicipalCouncil := True
+  consistentWithEnablingAct := True
+  proclaimedByPremier := True
+
+theorem section126_assignment_to_non_municipal_recipient_is_invalid :
+    ¬ section126_assignment_to_non_municipal_recipient.valid := by
+  simp [ProvincialFunctionAssignment.valid,
+    section126_assignment_to_non_municipal_recipient]
+
+/-- The assignment must be supported by an agreement with the Municipal
+Council; a proclamation cannot substitute for that agreement. -/
+def section126_assignment_without_agreement : ProvincialFunctionAssignment where
+  assignmentMadeByExecutiveCouncilMember := True
+  recipientIsMunicipalCouncil := True
+  functionConferredByParliamentaryOrProvincialAct := True
+  agreementWithMunicipalCouncil := False
+  consistentWithEnablingAct := True
+  proclaimedByPremier := True
+
+theorem section126_assignment_without_agreement_is_invalid :
+    ¬ section126_assignment_without_agreement.valid := by
+  simp [ProvincialFunctionAssignment.valid,
+    section126_assignment_without_agreement]
+
+/-- An otherwise agreed assignment does not take effect without
+proclamation by the Premier. -/
+def section126_assignment_without_premier_proclamation : ProvincialFunctionAssignment where
+  assignmentMadeByExecutiveCouncilMember := True
+  recipientIsMunicipalCouncil := True
+  functionConferredByParliamentaryOrProvincialAct := True
+  agreementWithMunicipalCouncil := True
+  consistentWithEnablingAct := True
+  proclaimedByPremier := False
+
+theorem section126_assignment_without_premier_proclamation_is_invalid :
+    ¬ section126_assignment_without_premier_proclamation.valid := by
+  simp [ProvincialFunctionAssignment.valid,
+    section126_assignment_without_premier_proclamation]
 
 /-- Section 127: Premier's Head-of-Province functions. -/
 inductive PremierFunction where
