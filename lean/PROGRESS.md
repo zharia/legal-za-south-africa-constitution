@@ -1,3 +1,14 @@
+## 23 December 2026 — Section 22 statutory-regime audit: Health Professions Act
+
+- Began the statutory reconciliation identified in the previous checkpoint, using the Health Professions Act 56 of 1974 as the first bounded occupational regime. Added `lean/SECTION22_OCCUPATIONAL_REGIME_AUDIT.md` and `lean/SECTION22_OCCUPATIONAL_REGIME_REGISTER.tsv`.
+- Identified HPA provisions requiring separate entry, continuation and scope analysis: ss 16–17, 19/19A, 24–25, 33, 42–44, 53 and 61A. This is a scope inventory, not a finding that every registration or training condition limits section 22.
+- Recorded two source/commencement discrepancies instead of papering them over: (a) the HPA commencement date appears as 16 October 1974 on the gov.za landing page but as 21 February 1975 under Proc R52 / GG4594 in a reproduced consolidated text; the original proclamation still needs retrieval; (b) the gov.za landing page for Act 29 of 2007 says 1 August 2018, but Proclamation 30 of 2008 / GG31252 fixes 1 August 2008 for the specified provisions. The proclamation is the stronger commencement source.
+- Reconciled the NHI Act 20 of 2023 amendment dependency: s 59 requires commencement by presidential proclamation and the official gov.za record says “To be proclaimed”. Its Schedule amendment to HPA s 53 is therefore not incorporated into the operative HPA text on the evidence currently located.
+- Identified a 2026 subordinate-instrument discovery list: biokinetics scope (Notice 8101 / GG55638), medical laboratory scientist registration qualifications (Notice 8166 / GG55178), radiography/clinical technology board constitution (Notice 7950 / GG55438), and May 2026 notices concerning optometrists' additional qualifications and disciplinary fines. Full Gazette text, effective dates and amendment/repeal histories remain open.
+- Added five section 22 Constitutional Court authorities to `lean/CASE_LAW_REGISTER.tsv`: *Affordable Medicines Trust*, *South African Diamond Producers Organisation*, *Rafoneke*, *One Movement South Africa* and *Solidarity Trade Union*. Each row is explicitly bounded and states what is not modelled.
+- Updated `lean/SECTION22_AUDIT.md` and `lean/CURRENT_LAW_SOURCE_AUDIT.md`. Section 22 remains PARTIAL / HISTORICAL_SOURCE_ONLY; HPA current-law reconciliation remains PARTIAL. No general conclusion is made about validity of professional registration schemes.
+- Integrated CI has been triggered by the register/documentation updates; verify the case-register validator, coverage guards and Lean build before treating this increment as repository-verified.
+
 ## 23 December 2026 — Section 22 choice-impact evidence routes
 
 - Continued the Section 22 doctrinal refinement using *South African Diamond Producers Organisation* [2017] ZACC 26, paras 66–71, and *One Movement South Africa* [2023] ZACC 42, para 244.
