@@ -1132,6 +1132,72 @@ theorem section35_child_research_data_processing_basis_does_not_supply_nha_paren
   exact ⟨⟨trivial, Or.inl ⟨trivial, trivial⟩⟩, id⟩
 
 
+/-- POPIA s 27(1)(d) separately authorises qualifying research processing
+of special personal information. Health information is a special category
+under s 26(a). -/
+structure Section27SpecialPersonalInformationResearchProcessing where
+  researchPurpose : Prop
+  purposeServesPublicInterest : Prop
+  processingNecessaryForPurpose : Prop
+  obtainingConsentImpossibleOrDisproportionate : Prop
+  sufficientGuaranteesAgainstDisproportionatePrivacyImpact : Prop
+
+def Section27SpecialPersonalInformationResearchProcessing.authorisedBySection27_1_d
+    (a : Section27SpecialPersonalInformationResearchProcessing) : Prop :=
+  a.researchPurpose ∧
+    ((a.purposeServesPublicInterest ∧ a.processingNecessaryForPurpose) ∨
+      (a.obtainingConsentImpossibleOrDisproportionate ∧
+        a.sufficientGuaranteesAgainstDisproportionatePrivacyImpact))
+
+/-- POPIA s 4(5) requires both the section 27 and section 35 regimes when the
+child's data is also special personal information. The Chapter 3 processing
+conditions remain applicable, subject to the Act's other provisions. -/
+structure Section4_5ChildSpecialPersonalInformationProcessing where
+  section27 : Section27SpecialPersonalInformationResearchProcessing
+  section35 : Section35ChildResearchDataProcessing
+
+def Section4_5ChildSpecialPersonalInformationProcessing.authorisedBySection4_5
+    (a : Section4_5ChildSpecialPersonalInformationProcessing) : Prop :=
+  a.section27.authorisedBySection27_1_d ∧ a.section35.authorisedBySection35_1_d
+
+theorem section4_5_child_special_personal_information_requires_both_section27_and_section35
+    (a : Section4_5ChildSpecialPersonalInformationProcessing)
+    (h : a.authorisedBySection4_5) :
+    a.section27.authorisedBySection27_1_d ∧ a.section35.authorisedBySection35_1_d :=
+  h
+
+/-- A section 35 child-data research basis alone does not satisfy s 4(5) for
+a child's special personal information: the separate s 27 route is absent. -/
+theorem section35_alone_does_not_authorise_child_special_personal_information :
+    ∃ a : Section4_5ChildSpecialPersonalInformationProcessing,
+      a.section35.authorisedBySection35_1_d ∧
+      ¬ a.section27.authorisedBySection27_1_d ∧
+      ¬ a.authorisedBySection4_5 := by
+  refine ⟨{
+    section27 := {
+      researchPurpose := True
+      purposeServesPublicInterest := False
+      processingNecessaryForPurpose := False
+      obtainingConsentImpossibleOrDisproportionate := False
+      sufficientGuaranteesAgainstDisproportionatePrivacyImpact := False
+    }
+    section35 := {
+      researchPurpose := True
+      purposeServesPublicInterest := True
+      processingNecessaryForPurpose := True
+      obtainingConsentImpossibleOrDisproportionate := False
+      sufficientGuaranteesAgainstDisproportionatePrivacyImpact := False
+      nhaSection71ParentOrGuardianConsentSatisfied := False
+    }
+  }, ?_⟩
+  constructor
+  · exact ⟨trivial, Or.inl ⟨trivial, trivial⟩⟩
+  · constructor
+    · intro h
+      exact h.2.1
+    · intro h
+      exact h.1
+
 theorem section12_2c_prohibition_requires_experiment_and_absence_of_informed_consent
     (a : Section12ExperimentConsentAssessment)
     (h : a.constitutionalProhibitionEngaged) :
