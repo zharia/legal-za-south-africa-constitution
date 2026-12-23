@@ -1,3 +1,13 @@
+## 23 December 2026 — Section 9(1)–(2) semantic formalisation audit
+
+- Rechecked the clause text in en/02.md against the Section 9 declarations. Found that the Section 9(1) distinct-limbs theorem was only a definitional expansion; Section 9(2)'s beneficiary-kind enum was not used by the measure qualification; and qualification, permission and actual adoption were not independently represented.
+- Added three Section 9(1) non-entailment witnesses: equality before law does not entail equal protection or equal benefit; equal protection does not entail the other limbs; and equal benefit does not entail the other limbs. The universal person-scope projection theorems remain separate.
+- Recast Section 9(2)'s full-and-equal-enjoyment limb as normative inclusion in equality's content, separate from factual achievement. Added a witness where the normative inclusion holds but actual full/equal enjoyment does not.
+- Made the remedial-measure alternatives operative: beneficiary is either one person or a non-empty category; measure form is legislative or other; each target beneficiary must be disadvantaged by unfair discrimination and within the measure's design to protect or advance. Qualification, the constitutional permission to take the measure, and actual adoption are now distinct propositions, with an explicit permission rule and a non-adoption witness.
+- Kept the Van Heerden three-limb internal test as a separate authority-derived assessment. No new case-law records, statutory corpus or wider subject matter were added.
+- Updated the Section 9(1) and 9(2) clause-audit declaration anchors and limitations, the consolidated Section 9 review log, exact remediation-queue mirrors and theorem-dependency documentation. Added CI guards for each new counterexample witness. Both clause rows remain PARTIAL / HISTORICAL_SOURCE_ONLY and OPEN in the remediation queue.
+- CI verification is pending for this tranche; do not infer compilation from the source edits. The next report will record the final build and repository-guard result.
+
 ## 23 December 2026 — Section 9 prohibition-route semantic audit
 
 - Audited the five Section 9 source clauses against the pinned English text and the existing Rights.lean declarations. The audit found that the shared DiscriminationClaim.prohibited predicate required only that discrimination occurred and was unfair; it did not require the actor to fall within either constitutional prohibition route.
