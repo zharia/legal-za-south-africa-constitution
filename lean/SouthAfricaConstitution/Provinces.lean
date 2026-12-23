@@ -1483,17 +1483,16 @@ theorem section131_premier_designation_is_required_for_first_tier
     (a : ActingPremierSuccession) (h : a.valid)
     (hSource : a.source = .premierDesignatedExecutiveCouncilMember) :
     a.premierDesignationMade := by
-  rw [ActingPremierSuccession.sourceValid, hSource] at h
-  exact h.2.2.1
+  have hValid : a.sourceValid := h.2.2.1
+  simpa [ActingPremierSuccession.sourceValid, hSource] using hValid
 
 theorem section131_second_tier_requires_first_tier_unavailable
     (a : ActingPremierSuccession) (h : a.valid)
     (hSource : a.source = .executiveCouncilDesignatedMember) :
     ¬ a.premierDesignationMade ∧ a.councilDesignationMade ∧
       a.premierDesignatedMemberUnavailable := by
-  have hValid := h.2.2.1
-  rw [ActingPremierSuccession.sourceValid, hSource] at hValid
-  exact hValid
+  have hValid : a.sourceValid := h.2.2.1
+  simpa [ActingPremierSuccession.sourceValid, hSource] using hValid
 
 theorem section131_speaker_tier_requires_both_designation_tiers_unavailable
     (a : ActingPremierSuccession) (h : a.valid)
@@ -1501,8 +1500,14 @@ theorem section131_speaker_tier_requires_both_designation_tiers_unavailable
     ¬ a.premierDesignationMade ∧ ¬ a.councilDesignationMade ∧
       a.premierDesignatedMemberUnavailable ∧
       a.councilDesignatedMemberUnavailable := by
-  have hValid := h.2.2.1
-  rw [ActingPremierSuccession.sourceValid, hSource] at hValid
+  have hValid : ¬ a.premierDesignationMade ∧
+      ¬ a.councilDesignationMade ∧
+      a.premierDesignatedMemberUnavailable ∧
+      a.councilDesignatedMemberUnavailable ∧
+      (a.legislatureDesignatedAnotherMember → ¬ a.speakerContinuesActing) ∧
+      (¬ a.legislatureDesignatedAnotherMember → a.speakerContinuesActing) := by
+    simpa [ActingPremierSuccession.sourceValid, hSource] using
+      (show a.sourceValid from h.2.2.1)
   exact ⟨hValid.1, hValid.2.1, hValid.2.2.1, hValid.2.2.2.1⟩
 
 theorem section131_speaker_acts_until_legislature_designates_successor
@@ -1510,20 +1515,26 @@ theorem section131_speaker_acts_until_legislature_designates_successor
     (hSource : a.source = .speakerPendingLegislatureDesignation)
     (hNoDesignation : ¬ a.legislatureDesignatedAnotherMember) :
     a.speakerContinuesActing := by
-  have hValid := h.2.2.1
-  rw [ActingPremierSuccession.sourceValid, hSource] at hValid
+  have hValid : ¬ a.premierDesignationMade ∧
+      ¬ a.councilDesignationMade ∧
+      a.premierDesignatedMemberUnavailable ∧
+      a.councilDesignatedMemberUnavailable ∧
+      (a.legislatureDesignatedAnotherMember → ¬ a.speakerContinuesActing) ∧
+      (¬ a.legislatureDesignatedAnotherMember → a.speakerContinuesActing) := by
+    simpa [ActingPremierSuccession.sourceValid, hSource] using
+      (show a.sourceValid from h.2.2.1)
   exact hValid.2.2.2.2.2 hNoDesignation
 
 theorem section131_acting_premier_has_full_premier_powers
     (a : ActingPremierSuccession) (h : a.valid) :
     a.hasPremierResponsibilitiesPowersAndFunctions :=
-  h.2.2.2.2.1
+  h.2.2.2.1
 
 theorem section131_oath_precedes_assumption_of_functions
     (a : ActingPremierSuccession) (h : a.valid)
     (hAssumes : a.assumesFunctions) :
     a.oathTakenBeforeAssumption :=
-  h.2.2.2.2.2 hAssumes
+  h.2.2.2.2 hAssumes
 
 /-- Sections 132–136: clause-specific theorem anchors for Executive Council
 composition, delegated responsibility, accountability, continuity, oath
