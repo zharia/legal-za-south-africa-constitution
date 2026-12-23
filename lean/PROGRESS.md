@@ -4773,3 +4773,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Strengthened section 25(2) with a direct theorem projecting every cumulative expropriation condition; strengthened section 25(3) with a direct theorem for just-and-equitable compensation, equitable balance and consideration of each relevant listed circumstance. Linked the proofs to the section 25 clause audit.
 - Added section 23(5) and 23(6) countermodels distinguishing permissive legislative authority from actual enactment/recognition. The exact-head Lean workflow for the latest inventory and proof changes is pending; previous failures include stale audit-path references and a 1,316-entry remediation-queue deficit, now corrected in the current master head.
 - The 1,555-row queue is a complete work inventory, not completed formalisation. Every entry remains subject to substantive legal analysis, current-source and amendment/commencement reconciliation, proof review, evidence/application boundaries and independent review. The entire Constitution remains incomplete.
+
+
+## 23 December 2026 — Section 25(2)–(3) proof refinement and exact-head verification
+
+- Added a direct section 25(2) theorem exposing all cumulative expropriation conditions and a section 25(3) theorem for the just-and-equitable standard, equitable balance and consideration of every relevant listed circumstance.
+- Added a non-vacuous countermodel in which current use and market value are relevant and considered, while the remaining listed factors are not automatically treated as relevant in that particular case. This preserves the constitutional requirement to consider all relevant circumstances without converting the illustrative list into a mandatory checklist in every case.
+- Linked the new theorem and countermodel to the section 25(2) and 25(3) clause audit and synchronised the remediation queue.
+- Exact-head Lean workflow [51403429472](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51403429472) passed on `b497ac1d1e9c050e9ba111b0e083ee8ad4a2e828`: all 37 Lean build targets and the repository's source, coverage, audit, remediation-queue and placeholder guards passed. This verifies that increment only; it does not close the outstanding legal-currency, doctrinal, schedule or factual-application gaps.
