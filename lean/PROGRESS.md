@@ -4354,3 +4354,10 @@ Added `lean/SECTION49_108_221_FOURTH_FIFTH_CONCORDANCE.md`. It maps the Fourth A
 Re-opened the official Gazette PDFs for Act 3 of 1999 (GG 19862) and Act 2 of 1999 (GG 19861). The source manifest now marks both URLs and document identities verified. Both Acts contain short-title sections but no express commencement clause; the manifest records Gazette publication and the DOJ historical chronology separately without deriving a commencement date from external legislation. The same no-express-commencement treatment is recorded for the Second and Third Amendment Acts.
 
 Updated the audit plan and README links. No Lean declarations or pinned source transcriptions changed. The next tranche remains exact text-to-Lean alignment and the remaining amendment-effect concordances.
+
+
+## 23 December 2026 — validator verification
+
+The amendment source-manifest validator initially failed because its CSV delimiter was emitted as a two-character escaped string rather than a tab. The failure was caught in integrated CI, corrected, and rerun. Integrated Lean workflow [51360528533](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51360528533) passed on commit `3360377f2f400dd9a498d078de9deaa19d0d4212`: all 37 build targets passed; the new 18-row source manifest validated; and the existing 101-effect amendment replay validated.
+
+A final validator status message was then aligned with the text-only scope. Its follow-on CI is pending on commit `17d9fa8c84d15f26e8b64eb5b696deb8417e6270`. The manifest's source hashes remain explicitly uncomputed.
