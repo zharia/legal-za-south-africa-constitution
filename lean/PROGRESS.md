@@ -5504,3 +5504,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated the section 146(8) audit row and synchronized its corresponding remediation-queue record. The model still does not prove the decision date, destination authority or actual transmission/receipt in a real case.
 - Source: Department of Justice and Constitutional Development, Constitution, section 146(8), https://www.justice.gov.za/legislation/constitution/chp06.html (accessed 23 December 2026).
 - Code commits: 95754b5c92a8a8f29035b85dbef9d43426ea2339 and 77d050fc1348b1df2ffd4884b51f9524ae7e5fec. Audit commit: a3e6f218fb835bf2241bedaae2059ef600b8af70. Queue commit: 051aff475a7ac35517c431780824f4b87872d4d9. Exact-head CI pending.
+
+
+## 23 December 2026 — Section 146(8) CI correction and verification
+
+- The first build after adding the forwarding-event requirement failed because two new proof blocks were placed before the later declaration of the rejected-law countermodel and before the `LegislativeConflict` structure. The failure was a declaration-order error, not a defect in the revised 30-day predicate.
+- Moved those proofs to follow the relevant model and countermodel declarations. The corrected exact-head commit `9748dc4f9885215b893e8d0fde7f45bebe29f418` passed the Lean formalisation workflow 51441947044 and deployment workflow 51441948492. The immediately preceding failed build is retained in the history; it is not represented as a successful run.
