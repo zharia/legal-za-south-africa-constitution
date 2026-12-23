@@ -1,3 +1,8 @@
+## 23 December 2026 — Final audit documentation verification
+
+- The corrected progress record, milestone and README updates are now committed. The updated progress record explicitly marks the earlier three-year employment reading for dental independent practice as superseded by the operative National Higher Diploma rule in the 1997 amendment.
+- Integrated CI [51340942794](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51340942794) passed on commit `b785b596901f62fdf2085ea9c9cbaf14cd51597d`; milestone documentation CI [51340965826](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51340965826) also passed. Both confirm 37 Lean jobs, 33 case-law authority records, 239 Chapter 2 numbered records, 243 section records, 1,700 clause/text records, exact 1,555-item remediation parity and the 101-effect amendment replay. Six source-heading defects remain explicit.
+
 ## 23 December 2026 — Dental Technicians Act amendment reconciliation and formalisation
 
 - Reconciled Dental Technicians Amendment Act 43 of 1997 (commenced 3 October 1997) and Act 24 of 2004. The 1997 Act substituted ss 16, 17, 18 and 27. Crucially, the operative s 27(6) independent-practice condition is a National Higher Diploma in Dental Technology, not the original 1979 Act's three-year employment condition; the 1997 amendment includes grandfathering.
