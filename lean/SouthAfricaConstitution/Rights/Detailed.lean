@@ -1773,6 +1773,42 @@ theorem section13_no_one_is_subject_to_forced_labour
     (person : Person) : r.notSubjectedToForcedLabour person :=
   r.noOneIsSubjectedToForcedLabour person
 
+/-- Section 37(5)(c) protects the slavery and servitude extents of section 13
+from emergency derogation. Forced labour is deliberately not included in this
+specific protected-extent mapping. This is a precise transcription of the
+constitutional table, not a conclusion that forced labour is otherwise
+unregulated or automatically derogable in every legal setting. -/
+def Section13Prohibition.nonDerogableExtent :
+    Section13Prohibition → Option NonDerogableExtent
+  | .slavery => some .section13Slavery
+  | .servitude => some .section13Servitude
+  | .forcedLabour => none
+
+def section13NonDerogableExtents : List NonDerogableExtent :=
+  [ .section13Slavery, .section13Servitude ]
+
+theorem section13_non_derogable_mapping_is_exact :
+    Section13Prohibition.slavery.nonDerogableExtent =
+        some .section13Slavery ∧
+    Section13Prohibition.servitude.nonDerogableExtent =
+        some .section13Servitude ∧
+    Section13Prohibition.forcedLabour.nonDerogableExtent = none := by
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem section13_non_derogable_extents_have_two_distinct_entries :
+    section13NonDerogableExtents.length = 2 ∧
+    section13NonDerogableExtents.Nodup := by
+  exact ⟨by rfl, by decide⟩
+
+theorem section13_non_derogable_extents_are_section37_protected :
+    ∀ extent ∈ section13NonDerogableExtents,
+      extent ∈ section37ProtectedExtents := by
+  decide
+
+theorem section13_forced_labour_has_no_section37_5_non_derogable_mapping :
+    Section13Prohibition.forcedLabour.nonDerogableExtent = none := by
+  rfl
+
 /-- Ontology: `ZA-CONST:Assessment` and `ZA-CONST:Evidence`. -/
 structure Section13ProhibitionClaim where
   prohibition : Section13Prohibition
