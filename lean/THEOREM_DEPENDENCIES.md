@@ -1279,3 +1279,17 @@ wrappers no longer consume that older path. Remaining references and
 downstream consumers must be audited before the compatibility types can be
 retired.
 
+### Missing-evidence and cross-ground boundaries
+
+Added explicit negative-boundary anchors:
+- `harksen_unlisted_missing_impact_consideration_blocks_unfairness`
+- `harksen_unlisted_missing_claimant_finding_blocks_unfairness`
+- `section9_evidence_fairness_on_another_ground_does_not_rebut`
+
+The first two prevent an unlisted-ground unfairness conclusion when either
+impact consideration or the complainant's affirmative unfairness finding is
+absent. The third records that fairness established for a distinct ground
+does not negate an already-established unfairness proposition on another
+ground. This is a logical separation property of the model, not a finding
+that either ground is established on real-world facts.
+
