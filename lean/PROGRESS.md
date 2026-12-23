@@ -5625,3 +5625,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated the section 157(1)(b)(i) audit row and synchronized all 14 section 157 remediation-queue records.
 - Source: Department of Justice and Constitutional Development, Constitution, section 157(1)(b)(i) and (6), https://www.justice.gov.za/legislation/constitution/chp07.html (accessed 23 December 2026).
 - Code commit: e4702157e997d8fc5b237884644830b6bdea348d. Audit commit: 1a6165991fd08edf2d6607cdeb6a7ef4663d1701. Queue commit: 94ccff5e5dc28dbc3bf9eb502da662357f0cd0f2. Exact-head CI pending.
+
+
+## 23 December 2026 — Section 157(1)(b)(i) and (6): finalise appointment-route proof obligations
+
+- Completed the section 157 appointment-route correction by carrying the appointed-by-other-Municipal-Councils-to-represent-them condition through both the composition predicate and the section 157(6) proof anchor. The appointed-only route is permitted only with national statutory authority, representation by other Municipal Councils of those Councils, and fair representation of the appointing Council's parties and interests.
+- The first CI pass exposed a stale section 157(6) theorem conclusion that still returned only statutory authority and fair representation. Corrected the theorem to return the full three-part condition. This was a genuine proof/API mismatch; it is not being reported as verified until the exact-head build completes.
+- Latest code commit: ab94a0c3e9bc35b3d17d46f70188518840776230. Lean workflow 51448879656 is running; exact-head CI pending.
