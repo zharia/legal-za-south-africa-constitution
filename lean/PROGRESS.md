@@ -5230,3 +5230,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Retained the national ethics-code obligation as a separate statutory dependency and the prohibition on other paid work as its own rule. Added direct proof anchors for the separated duties.
 - Updated all five section 96 audit rows and synchronized all five remediation-queue rows. Section 96 remains PARTIAL because the detailed national ethics code and fact-specific conflict/enrichment determinations remain external legal/evidential dependencies.
 - Code commits: 2e16fc5468da24860bde9844e3b14a5cdc38c48c and 7a7bd12db8e96f1345255762c273e422e4a7ffbf. Audit commit: 29179fb93c2fdca4b3fcdf6df5b4c1a2c3ea5ee8. Queue commit: 674498cd623c0ea4564e3b11c393b351a1379b7f. Lean workflow 51423390826 was running on the proof-fix code commit; exact-head verification remains pending.
+
+
+## 23 December 2026 — Sections 97–99: transfer routes and inter-sphere assignments
+
+- Section 97's `kind` field was previously unused. The validity predicate now enforces the two legally distinct routes: (a) transfer of administration of legislation entrusted to another Cabinet member; or (b) transfer of a power/function entrusted by legislation to another member. Each route has its own source-entrustment and target-transfer predicates, and both require presidential proclamation.
+- Added valid examples for both section 97 routes and countermodels where the relevant source entrustment is absent.
+- Corrected section 98 terminology and semantics: absence/inability belongs to the source Cabinet member whose power/function is assigned, not the recipient. The assigned function must belong to that same absent or unable member. Added a valid inability-only case and an invalid convenience-only case where neither condition exists.
+- Section 99 now has positive examples for both permitted recipient classes (provincial Executive Council member and Municipal Council) and countermodels for missing agreement or missing presidential proclamation. Existing Act-based scope and consistency requirements remain explicit.
+- Updated all eight section 97–99 audit rows and synchronized all eight remediation-queue entries. These provisions remain PARTIAL pending identification of the enabling legislation and validation of concrete proclamations, agreements and factual predicates.
+- Code commits: 2e6e013ef0c3d8d0d9e3c7da4ef1f8ae91e6fa58 and 579fe8df74555b1c25a02278f3990f5c5813b468. Audit commit: 154c9aba46d4f143197c0e1b48cf0335fabdb536. Queue commit: 374ca2c45642568c48a84d7796d9217fb1013bf9. Exact-head Lean CI pending.
