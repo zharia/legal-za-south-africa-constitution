@@ -1470,7 +1470,7 @@ theorem section146_ncop_deemed_approval_after_thirty_days_without_decision
     (_hNoDecision : ¬ c.ncopDecisionReached)
     (hNoApproval : ¬ c.ncopApprovalObtained) :
     c.daysAfterFirstSittingFollowingReferral ≥ 30 := by
-  rcases h with hApproved | hDeemed
+  rcases h.2 with hApproved | hDeemed
   · exact False.elim (hNoApproval hApproved)
   · exact hDeemed.2
 
