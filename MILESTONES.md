@@ -1,3 +1,13 @@
+## 23 December 2026 — Section 29(4) subsidy non-preclusion
+
+- Continued from the Section 29(3) checkpoint. The prior Lean CI runs compiled all 37 targets, including `Rights.Detailed`, but the Chapter 2 guard repeatedly failed at line 130 because the Section 29(2.2) row did not contain the required disclosure wording in the operative-assessment field. The disclosure had been duplicated into the declarations field; it has now been removed from that field and placed in the operative assessment using the guard's explicit “section-level (not clause-specific) mapping” wording. The queue mirror was synchronised.
+- Compared Section 29(4)'s source text with the prior comment-level treatment. The clause says subsection (3) does not preclude State subsidies; it does not itself impose a duty to subsidise or create an entitlement to funding.
+- Added `Section29FourSubsidyNonPreclusion` and `section29_four_non_preclusion_does_not_entail_subsidy_duty` in `Rights/Detailed.lean`. The theorem supplies a countermodel in which subsidy non-preclusion is true while a positive subsidy duty is false. This demonstrates that permission/non-preclusion cannot be mistaken for a funding obligation.
+- Updated the Section 29(4) clause audit, remediation queue and targeted review log with the new declarations and the outstanding subsidy-framework issues. The row remains PARTIAL / HISTORICAL_SOURCE_ONLY; no funding entitlement, actual eligibility or institutional compliance is inferred.
+- The remaining subsidy questions include eligibility and allocation criteria, conditions, equality and public-finance constraints, statutory authority, budgetary rules and actual decisions. These require source and legal analysis beyond the bare constitutional non-preclusion rule.
+- Section 29(2.2)'s audit guard correction and this Section 29(4) increment require a fresh integrated CI run. Compilation has succeeded in the immediately preceding runs, but the latest full gate is not yet verified green.
+- Work remains on `master`; no branches or pull requests were created.
+
 ## 23 December 2026 — Section 29(3) independent educational institutions
 
 - Continued from the Section 29(2) checkpoint. Verified the prior integrated run on commit `d43c7165a2ba14c70eb9e10673dc6b1c5e43b083`: all 37 Lean build targets compiled, but the Chapter 2 audit guard failed at line 130 because the Section 29(2.2) operative assessment did not explicitly disclose that its declaration list included section-level rather than exclusively clause-specific mappings.
