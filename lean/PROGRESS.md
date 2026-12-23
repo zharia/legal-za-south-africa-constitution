@@ -1,3 +1,10 @@
+## 23 December 2026 — Nursing Act section 31 formalised
+
+- Reviewed the official Nursing Act 33 of 2005 Gazette PDF, including section 31. Added `NursingActSection31RegistrationGate` and `NursingActSection31ChoiceImpactAssessment` to `Rights/Detailed.lean`.
+- The Lean model records the section 31(1)–(2) registration prerequisite, including Gazette-created registration categories and the section 37 exception. A second theorem bridges the statutory gate to the section 22 legal-barrier evidence route only where the person seeks to practise, lacks recognised registration, has no section 37 exception, and an objective assessment supports negative impact.
+- This is a bounded statutory transcription, not a finding that the registration gate is unconstitutional. The employer, protected-title, registration-criteria, removal/restoration, CPD, community-service, discipline and appeal provisions remain outside this increment.
+- Integrated CI for code commit `dba81ddddad90ea53762a8d250dda7b84a2d7d5f` has been triggered; verification pending.
+
 ## 23 December 2026 — Separate health-profession statutes and NHI commencement update
 
 - Mapped the Nursing Act 33 of 2005, Pharmacy Act 53 of 1974 and Allied Health Professions Act 63 of 1982 as distinct regimes in `SECTION22_OCCUPATIONAL_REGIME_AUDIT.md` and its instrument register. Identified nursing s 31, pharmacy s 13 and allied-health ss 15–16 as key registration/scope provisions.
