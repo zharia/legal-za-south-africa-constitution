@@ -4601,3 +4601,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Reconciled A10's distinct municipal Schedule 6A → 6B and national/provincial Schedule 6A lineages; verified 10% threshold distinctions, September windows and consequential repeal/amendment work.
 - Inspected the A11 Gazette page image where the OCR text layer rendered “180 days” as “3 days”. The image confirms 180 days for the NCOP route and separately 28 days for the responsible Cabinet member under section 139. The replay's 180-day value is correct; the extraction defect is documented.
 - Added `AMENDMENT_A07_A09_A10_A11_RECONCILIATION.md` and indexed it in `lean/README.md`.
+
+
+## 23 December 2026 — Exact-head verification of A03/A06/A08/A12 replay update
+
+- Lean CI [51384956231](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51384956231) passed on commit `c0c6e49b22490aff8606126391a23fc5ae3d0965`: all 37 build targets completed; amendment source guards verified all 18 Act SHA-256 entries and all six commencement/erratum SHA-256 entries.
+- The only build warning remains the existing unused-variable warning at `Rights/Detailed.lean:2535` (`hFirstTime`).
+- The exact-head run covers the replay correction and documentation state at that commit. Subsequent A07/A09/A10/A11 documentation additions are not included in that run and require their own exact-head verification.
