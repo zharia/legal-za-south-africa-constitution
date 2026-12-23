@@ -994,4 +994,4 @@ This is a verified formalisation/build milestone only. All five Section 9 clause
 
 ## Section 9 — wrapper declaration-order regression guard (23 December 2026)
 
-Extended the theorem-dependency validator to check declaration order for both evidence-bearing clause wrappers and to assert that their stored claim uses `Section9EvidenceActorBoundClaim`. This converts the declaration-order failure encountered during migration into a repeatable CI guard. The guard itself requires a fresh full workflow run before this incremental milestone is marked verified.
+Extended the theorem-dependency validator to check declaration order for both evidence-bearing clause wrappers and to assert that their stored claim uses `Section9EvidenceActorBoundClaim`. This converts the declaration-order failure encountered during migration into a repeatable CI guard. It passed the full Lean workflow in [run 51260421760](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51260421760), including all 37 build jobs and configured repository checks.
