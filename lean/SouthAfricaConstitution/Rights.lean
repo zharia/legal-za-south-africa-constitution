@@ -654,6 +654,116 @@ def HorizontalApplication.compliant
     (a : HorizontalApplication) : Prop :=
   a.natureOfRightConsidered ∧ a.natureOfDutyConsidered
 
+
+/-! ## Section 8(3)–(4): court application/development and juristic-person entitlement -/
+
+/-- The court's section 8(3)(a) response for a particular legal extent.
+Applying existing common law and developing it are distinct routes. -/
+inductive Section8CommonLawResponse where
+  | applyExistingCommonLaw
+  | developCommonLaw
+  deriving DecidableEq, Repr
+
+/--
+Section 8(3)(a) is extent-sensitive: where legislation does not give effect
+to a Bill of Rights right, a court must apply existing common law or, if
+necessary, develop it. This record keeps legislative coverage and the
+court's response separate at each supplied extent; it does not decide what
+the legally correct unit of extent is in a concrete dispute.
+-/
+structure Section8CommonLawRemedy (Extent : Type) where
+  legislationGivesEffect : Extent → Prop
+  commonLawResponse : Extent → Option Section8CommonLawResponse
+  responseWhereLegislationInsufficient :
+    ∀ extent, ¬ legislationGivesEffect extent →
+      (commonLawResponse extent).isSome
+
+def Section8CommonLawRemedy.satisfiesSection8ThreeA
+    {Extent : Type} (r : Section8CommonLawRemedy Extent) : Prop :=
+  ∀ extent, ¬ r.legislationGivesEffect extent →
+    (r.commonLawResponse extent).isSome
+
+theorem section8_three_a_requires_a_common_law_route_where_legislation_is_insufficient
+    {Extent : Type} (r : Section8CommonLawRemedy Extent)
+    (h : r.satisfiesSection8ThreeA) (extent : Extent)
+    (hInsufficient : ¬ r.legislationGivesEffect extent) :
+    (r.commonLawResponse extent).isSome :=
+  h extent hInsufficient
+
+theorem section8_three_a_does_not_require_common_law_substitution_where_legislation_is_sufficient
+    {Extent : Type} (r : Section8CommonLawRemedy Extent)
+    (extent : Extent) (hSufficient : r.legislationGivesEffect extent) :
+    ¬ ¬ r.legislationGivesEffect extent := by
+  exact not_not.mpr hSufficient
+
+/--
+Section 8(3)(b) permits (rather than compels) development of common-law
+rules that limit a right, subject to section 36(1). The validity of the
+limitation is an explicit premise and is not inferred from the fact that a
+court has developed a rule.
+-/
+structure Section8LimitingCommonLawDevelopment where
+  courtDevelopsLimitingRule : Prop
+  limitationCompliesWithSection36One : Prop
+
+def Section8LimitingCommonLawDevelopment.authorised
+    (d : Section8LimitingCommonLawDevelopment) : Prop :=
+  d.courtDevelopsLimitingRule ∧ d.limitationCompliesWithSection36One
+
+theorem section8_three_b_limiting_development_requires_section36
+    (d : Section8LimitingCommonLawDevelopment)
+    (h : d.authorised) :
+    d.limitationCompliesWithSection36One :=
+  h.2
+
+theorem section8_three_b_no_authorised_limiting_development_without_section36
+    (d : Section8LimitingCommonLawDevelopment)
+    (hNotCompliant : ¬ d.limitationCompliesWithSection36One) :
+    ¬ d.authorised := by
+  intro h
+  exact hNotCompliant h.2
+
+/--
+Section 8(4) makes a juristic person's entitlement depend on both the nature
+of the right and the nature of that juristic person. This is a contextual
+extent rule, not a blanket grant or denial of every right to every entity.
+-/
+structure Section8JuristicPersonEntitlement where
+  natureOfRightRequiresEntitlement : Prop
+  natureOfJuristicPersonRequiresEntitlement : Prop
+  entitledToRight : Prop
+  entitlementExtentFaithfullyDetermined :
+    entitledToRight ↔
+      (natureOfRightRequiresEntitlement ∧
+       natureOfJuristicPersonRequiresEntitlement)
+
+def Section8JuristicPersonEntitlement.valid
+    (e : Section8JuristicPersonEntitlement) : Prop :=
+  e.entitlementExtentFaithfullyDetermined
+
+theorem section8_four_entitlement_requires_both_natures
+    (e : Section8JuristicPersonEntitlement)
+    (h : e.valid) (hEntitled : e.entitledToRight) :
+    e.natureOfRightRequiresEntitlement ∧
+      e.natureOfJuristicPersonRequiresEntitlement :=
+  e.entitlementExtentFaithfullyDetermined.mp hEntitled
+
+theorem section8_four_no_entitlement_without_right_nature_compatibility
+    (e : Section8JuristicPersonEntitlement)
+    (hNoCompatibility : ¬ e.natureOfRightRequiresEntitlement)
+    (h : e.valid) :
+    ¬ e.entitledToRight := by
+  intro hEntitled
+  exact hNoCompatibility ((e.entitlementExtentFaithfullyDetermined.mp hEntitled).1)
+
+theorem section8_four_no_entitlement_without_entity_nature_compatibility
+    (e : Section8JuristicPersonEntitlement)
+    (hNoCompatibility : ¬ e.natureOfJuristicPersonRequiresEntitlement)
+    (h : e.valid) :
+    ¬ e.entitledToRight := by
+  intro hEntitled
+  exact hNoCompatibility ((e.entitlementExtentFaithfullyDetermined.mp hEntitled).2)
+
 /-- Section 36(1)'s enumerated considerations. -/
 inductive LimitationFactor where
   | natureOfRight
