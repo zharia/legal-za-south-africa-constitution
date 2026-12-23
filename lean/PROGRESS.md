@@ -5121,3 +5121,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Both sections remain PARTIAL. The formalisation does not determine the legality of real-world discretionary exercises or resolve evaluative/interpretive questions without authoritative legal analysis.
 - Code commits: 031410e71bd68cacfab8bd47a6690f1aa3393611 and 8c64eb63f4223be368d85d90d3fa77f1a8cac26d. Audit commit: 30a0acf97cefe50a99f76bcef435ca694eb4d644. Queue commit: 51161db427058e7d384395c3640be68d30bee24c. Exact-head CI pending at time of entry.
 - Continuation instructions and the explicit next task (section 85) are recorded in lean/WORKSTREAM_HANDOFF.md.
+
+
+## 23 December 2026 — Section 85: separate constitutional and statutory implementation exceptions
+
+- Replaced the single combined exception flag with two distinct predicates: a constitutional provision may provide otherwise, or an Act of Parliament may provide otherwise. The default national-legislation implementation duty now applies only when neither exception exists.
+- Added a theorem deriving the default implementation duty when both exceptions are absent; a theorem proving that the exception is narrow and leaves the other four executive functions, the vesting of authority and exercise with Cabinet intact; separate valid countermodels for the constitutional and statutory exception routes; and an invalid countermodel when neither exception exists and implementation is omitted.
+- Updated all seven section 85 audit rows and synchronized the seven corresponding remediation-queue rows. The section remains PARTIAL because the model does not decide whether an exception applies in a real case, exhaustively model the substantive content of each function, or resolve all statutory allocations and case-law questions.
+- Code commit: 5b1c5ccd1c0ac1fad2eafb06c1bdbe0657db9a0b. Audit commit: 72fa109200081874abec2f9f24ae40a63fdeda10. Queue commit: 0cd3c18845376f657c8390292f5417c31ec4f895. Exact-head CI pending.
+- The explicit next task is section 86 (presidential election), recorded in lean/WORKSTREAM_HANDOFF.md.
