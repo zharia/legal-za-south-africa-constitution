@@ -3150,6 +3150,37 @@ theorem section27_every_person_has_core_access_rights
     right.accessToSufficientWater person ∧ right.accessToSocialSecurity person :=
   right.universalCoreAccess person
 
+
+/-- Section 27(1)(a)(i): the universal health-care access limb, including
+reproductive health care, can be projected independently. -/
+theorem section27_every_person_has_access_to_healthcare_including_reproductive_care
+    {Person : Type} (right : Section27UniversalSocialRightsEntitlement Person)
+    (person : Person) :
+    right.accessToHealthcareIncludingReproductiveCare person := by
+  exact (right.universalCoreAccess person).1
+
+/-- Section 27(1)(a)(ii): the sufficient-food access limb is independent. -/
+theorem section27_every_person_has_access_to_sufficient_food
+    {Person : Type} (right : Section27UniversalSocialRightsEntitlement Person)
+    (person : Person) :
+    right.accessToSufficientFood person := by
+  exact (right.universalCoreAccess person).2.1
+
+/-- Section 27(1)(a)(ii): the sufficient-water access limb is independent. -/
+theorem section27_every_person_has_access_to_sufficient_water
+    {Person : Type} (right : Section27UniversalSocialRightsEntitlement Person)
+    (person : Person) :
+    right.accessToSufficientWater person := by
+  exact (right.universalCoreAccess person).2.2.1
+
+/-- Section 27(1)(a)(iii): the social-security access limb is independent
+of the separately conditional appropriate-social-assistance entitlement. -/
+theorem section27_every_person_has_access_to_social_security
+    {Person : Type} (right : Section27UniversalSocialRightsEntitlement Person)
+    (person : Person) :
+    right.accessToSocialSecurity person := by
+  exact (right.universalCoreAccess person).2.2.2
+
 theorem section27_everyone_universally_protected_from_refusal_of_emergency_treatment
     {Person : Type} (right : Section27UniversalSocialRightsEntitlement Person)
     (person : Person) :
