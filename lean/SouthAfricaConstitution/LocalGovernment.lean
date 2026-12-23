@@ -342,15 +342,6 @@ theorem section157_appointed_members_only_is_invalid :
   simp [MunicipalCouncilComposition.valid,
     section157_appointed_members_only_countermodel]
 
-/-- Section 159: a Municipal Council's term may not exceed five years;
-elections follow dissolution or expiry within 90 days. -/
-structure MunicipalCouncilTerm where
-  termYears : Nat
-  electionWithinDaysAfterDissolutionOrExpiry : Nat
-
-def MunicipalCouncilTerm.valid (t : MunicipalCouncilTerm) : Prop :=
-  t.termYears ≤ 5 ∧ t.electionWithinDaysAfterDissolutionOrExpiry ≤ 90
-
 /-- Section 159(3): a Municipal Council normally remains competent after
 dissolution or expiry until its successor is declared elected. The express
 exception is a Council dissolved following an intervention under section 139;
@@ -1035,14 +1026,17 @@ structure MunicipalCouncilElectionCycle where
   dissolutionOrTermExpiry : Prop
   electionWithinDays : Nat
   dissolvedFollowingSection139Intervention : Prop
+  successorCouncilDeclaredElected : Prop
   councilContinuesUntilNewCouncilDeclared : Prop
 
 def MunicipalCouncilElectionCycle.valid
     (e : MunicipalCouncilElectionCycle) : Prop :=
   e.termYears ≤ 5 ∧
   (e.dissolutionOrTermExpiry → e.electionWithinDays ≤ 90) ∧
-  (¬ e.dissolvedFollowingSection139Intervention →
-    e.councilContinuesUntilNewCouncilDeclared)
+  (e.dissolutionOrTermExpiry ∧
+    ¬ e.dissolvedFollowingSection139Intervention ∧
+    ¬ e.successorCouncilDeclaredElected →
+      e.councilContinuesUntilNewCouncilDeclared)
 
 /-- Section 159(1): no ordinary municipal Council term may exceed five
 years. This is a hard upper bound, not a statement that every Council must
@@ -1061,6 +1055,14 @@ theorem section159_dissolution_or_expiry_requires_election_within_90_days
     e.electionWithinDays ≤ 90 :=
   h.2.1 hEnd
 
+theorem section159_ordinary_continuity_is_triggered_only_after_end_and_before_successor
+    (e : MunicipalCouncilElectionCycle) (h : e.valid)
+    (hEnd : e.dissolutionOrTermExpiry)
+    (hNotIntervention : ¬ e.dissolvedFollowingSection139Intervention)
+    (hNoSuccessor : ¬ e.successorCouncilDeclaredElected) :
+    e.councilContinuesUntilNewCouncilDeclared :=
+  h.2.2 ⟨hEnd, hNotIntervention, hNoSuccessor⟩
+
 /-- Countermodel: a Council dissolved following a section 139 intervention
 is not required by the ordinary continuation clause to remain in office
 until the new Council is declared. -/
@@ -1070,6 +1072,7 @@ def section159_section139_dissolution_countermodel :
     dissolutionOrTermExpiry := True
     electionWithinDays := 90
     dissolvedFollowingSection139Intervention := True
+    successorCouncilDeclaredElected := False
     councilContinuesUntilNewCouncilDeclared := False }
 
 theorem section159_section139_dissolution_countermodel_is_valid :
