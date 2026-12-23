@@ -390,8 +390,6 @@ theorem municipal_bylaw_requires_notice_and_publication
   (h hBylaw).2.2
 
 
-/-- A concrete ordinary Council vote can pass by a majority of votes cast
-while failing the stricter all-members majority required for a by-law. -/
 /-- Ordinary-question countermodel: six of ten members are present and
 four vote in favour against two. The quorum and ordinary majority-of-votes-cast
 rules are met. This is deliberately not a by-law decision and not a
