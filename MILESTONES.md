@@ -4349,3 +4349,13 @@ The final documentation corrections were also verified by [CI 51340942794](https
 - An initial TSV delimiter defect was detected by CI, corrected, and verified by the successful run.
 - The validator's final status message was aligned with the text-only audit scope. Follow-on CI is pending.
 - Source hashes remain explicitly uncomputed; no source bytes or hashes were fabricated.
+
+
+## 23 December 2026 — Sixth-to-Eleventh Amendment concordance
+
+- Added lean/SECTION51_230A_SCHEDULE6A_SIXTH_TO_ELEVENTH_CONCORDANCE.md, recording the principal textual targets in the Sixth through Eleventh Amendment Acts.
+- Identified the Sixth Amendment's Schedule 6 item 16(7) transition/savings text and the Eighth/Tenth Amendment Schedule 6A-to-6B lineage.
+- Recorded the Seventh Amendment's staggered commencement and proclamation commencement for the Tenth and Eleventh Acts as outstanding instrument-verification work.
+- Flagged the Sixth Act's commencement wording and the Eleventh Act's OCR/section-numbering ambiguity for page-image verification.
+- Exact replacement-text concordances, Lean declaration links, mechanical equality tests and PDF hashes remain open. No source transcription or Lean declaration changed.
+- The prior commit's Lean and deployment workflows passed; CI for this documentation tranche remains to be run.
