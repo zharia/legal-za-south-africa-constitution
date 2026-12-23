@@ -4070,3 +4070,18 @@ historical-source-only.
 
 
 **Corrected-state verification:** Lean workflow [51334421429](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51334421429) passed after both extra numbered-register rows were removed. The build completed all 37 targets; the validator confirmed all 239 Chapter 2 records and exact remediation-queue parity (1,555 PARTIAL clauses). The source coverage index reports 243 section records and 1,700 clause/text records; unnumbered text remains separately classified (40 MODELLED, 1 PARTIAL, 80 UNASSESSED). Six source-heading defects remain explicit. No current-law or semantic completeness is inferred.
+
+
+## 23 December 2026 — Section 22 permissive-regulation proof increment
+
+Added `TradeOccupationProfessionRegulation.noRegulation` and two theorems:
+`section22_regulation_is_not_mandatory` and
+`section22_no_regulation_satisfies_regulatory_legality_condition`. These
+provide a countermodel demonstrating that the existing legality predicate
+does not impose a universal duty to regulate practice. This is a narrow
+formal boundary, not a ruling on any particular regulatory scheme or the
+full scope of occupational freedom. Lean workflow
+[51334781191](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51334781191)
+is running against the code commit; the build job remains in progress.
+Section 22 stays PARTIAL / HISTORICAL_SOURCE_ONLY until verification and
+further doctrinal/current-law work are complete.
