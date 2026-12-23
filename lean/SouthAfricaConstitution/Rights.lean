@@ -1778,9 +1778,7 @@ structure EqualityAdvancementMeasure (Person : Type) where
 
 def EqualityAdvancementMeasure.authorised
     {Person : Type} (m : EqualityAdvancementMeasure Person) : Prop :=
-  ∀ person, m.beneficiary.contains person →
-    m.disadvantagedByUnfairDiscrimination person ∧
-      m.designedToProtectOrAdvance person
+  m.targetsEligibleBeneficiaries
 
 /-- The permission is conditional on qualification. It is not a duty to
 adopt every qualifying measure. Actual adoption is modelled separately. -/
