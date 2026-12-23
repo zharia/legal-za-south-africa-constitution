@@ -3224,6 +3224,67 @@ theorem section14_communications_protection_does_not_entail_other_limbs :
       ¬ p.possessionsNotSeized := by
   exact ⟨⟨False, False, False, True⟩, trivial, id, id, id⟩
 
+
+/-! ## Section 14: privacy interference and constitutional limitation
+
+The existence of a privacy interference is kept distinct from its
+constitutional justification. The model requires a legal basis and a
+separate section 36 assessment; it does not presume that every search,
+seizure or communications interference is unlawful, nor that statutory
+authority alone makes it constitutional. -/
+
+/-- A structured assessment of an alleged section 14 privacy interference.
+The existence and scope of the interference, its legal authority, and
+section 36 justification are independent inputs. -/
+structure Section14PrivacyInterferenceAssessment where
+  interferenceWithProtectedPrivacyInterest : Prop
+  authorisedByLaw : Prop
+  section36Assessment : LimitationAssessment
+
+def Section14PrivacyInterferenceAssessment.constitutionallyJustified
+    (a : Section14PrivacyInterferenceAssessment) : Prop :=
+  ¬ a.interferenceWithProtectedPrivacyInterest ∨
+    (a.authorisedByLaw ∧
+      LimitationAssessment.permitted a.section36Assessment)
+
+theorem section14_interference_requires_legal_authority_and_section36
+    (a : Section14PrivacyInterferenceAssessment)
+    (hInterference : a.interferenceWithProtectedPrivacyInterest)
+    (hJustified : a.constitutionallyJustified) :
+    a.authorisedByLaw ∧
+      LimitationAssessment.permitted a.section36Assessment := by
+  exact hJustified.resolve_left hInterference
+
+/-- A legal authorisation, standing alone, is insufficient to establish
+that a privacy interference is constitutionally justified. -/
+theorem section14_legal_authority_alone_does_not_justify_interference :
+    ∃ a : Section14PrivacyInterferenceAssessment,
+      a.interferenceWithProtectedPrivacyInterest ∧
+      a.authorisedByLaw ∧
+      ¬ a.constitutionallyJustified := by
+  let a : Section14PrivacyInterferenceAssessment :=
+    { interferenceWithProtectedPrivacyInterest := True
+      authorisedByLaw := True
+      section36Assessment :=
+        { lawOfGeneralApplication := False
+          openAndDemocraticSociety := False
+          basedOnHumanDignityEqualityAndFreedom := False
+          reasonableAndJustifiable := False
+          relevantFactors := []
+          factorsTakenIntoAccount := []
+          relevanceAssessmentComplete := False } }
+  refine ⟨a, trivial, trivial, ?_⟩
+  simp [Section14PrivacyInterferenceAssessment.constitutionallyJustified,
+    LimitationAssessment.permitted, a]
+
+/-- No privacy interference is inferred merely from the existence of a
+search, seizure or processing event: the protected-interest interference
+predicate remains an explicit legal and factual assessment input. -/
+theorem section14_no_interference_means_no_limitation_justification_required
+    (a : Section14PrivacyInterferenceAssessment)
+    (hNoInterference : ¬ a.interferenceWithProtectedPrivacyInterest) :
+    a.constitutionallyJustified := Or.inl hNoInterference
+
 /-- Section 15(2): state or state-aided institutional religious observances
 are conditional on rules, equitable conduct and free, voluntary attendance. -/
 structure InstitutionalReligiousObservance where
