@@ -268,7 +268,7 @@ The repository-wide operating procedures, legal-method rules and completion crit
 
 The active audit is limited to the Constitution and enacted constitutional amendments. Its source-only scope, amendment replay priorities and completion gates are documented in [the Constitution text and amendment audit](lean/CONSTITUTION_TEXT_AMENDMENT_AUDIT.md). Judicial decisions, external interpretations and ordinary implementing legislation are outside this workstream.
 
-The amendment instrument URLs and commencement references are indexed in [the amendment source manifest](lean/AMENDMENT_SOURCE_MANIFEST.tsv). The available consolidated-text sources are compared in [the current-text source reconciliation](lean/CURRENT_TEXT_SOURCE_RECONCILIATION.md), and the Eighteenth Amendment's section 6 substitutions are transcribed in [the section 6 concordance](lean/SECTION6_EIGHTEENTH_AMENDMENT_CONCORDANCE.md).
+The amendment instrument URLs and commencement references are indexed in [the amendment source manifest](lean/AMENDMENT_SOURCE_MANIFEST.tsv). The available consolidated-text sources are compared in [the current-text source reconciliation](lean/CURRENT_TEXT_SOURCE_RECONCILIATION.md), and the Eighteenth Amendment's section 6 substitutions are transcribed in [the section 6 concordance](lean/SECTION6_EIGHTEENTH_AMENDMENT_CONCORDANCE.md). The Third-to-Twelfth Amendment chain for sections 155 and 157 is documented in [the sections 155/157 concordance](lean/SECTION155_157_THIRD_TO_TWELFTH_CONCORDANCE.md).
 
 
 
