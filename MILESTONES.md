@@ -4194,3 +4194,6 @@ The Pharmacy Act section 13 registration gate and section 14A first-time pharmac
 
 
 The Allied Health Professions Act section 19 internship prerequisite and section 31 unregistered-practice offence (including the statutory savings) are now represented in Lean. The conditional section 22 bridge retains the objective-impact premise. Integrated CI [51339403021](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51339403021) passed on code commit `61d3408ba0578968adaf1090324a06ecb79a3573`: 37 Lean jobs, 33 authority records, 239 Chapter 2 records, 243 section records, 1,700 clause/text records, exact 1,555-item remediation parity and the 101-effect amendment replay. Six source-heading defects remain open.
+
+
+The Dental Technicians Act and Traditional Health Practitioners Act source mappings, including the staged commencement and implementation-gap findings, passed the integrated repository gate in [CI run 51339784735](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51339784735). All 37 Lean jobs and guards passed; the 33-authority register, 239 Chapter 2 records, 243 section records, 1,700 clause/text records, 1,555-item remediation queue and 101-effect amendment replay validated. The six source-heading defects remain open.
