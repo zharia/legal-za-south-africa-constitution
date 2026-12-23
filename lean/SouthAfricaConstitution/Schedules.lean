@@ -1237,6 +1237,20 @@ def sixteenthAmendmentSchedule1AReferenceSubstitutions :
 theorem sixteenth_amendment_substitutes_two_schedule1a_map_references :
     sixteenthAmendmentSchedule1AReferenceSubstitutions.length = 2 := by rfl
 
+/-- Exact source payload for section 1(a)–(b) of the Sixteenth Amendment:
+Gauteng's Schedule 1 Map 4 and North West's Schedule 1 Map 5 retain their
+map numbers while their source reference changes from Notice 1998 of 2005
+to Notice 1490 of 2008. -/
+theorem sixteenth_amendment_exact_map_reference_payload :
+    sixteenthGautengSchedule1AReference.province = .gauteng ∧
+    sixteenthGautengSchedule1AReference.originalNotice1998Schedule1MapNumber = 4 ∧
+    sixteenthGautengSchedule1AReference.substitutedNotice1490MapNumber = 4 ∧
+    sixteenthNorthWestSchedule1AReference.province = .northWest ∧
+    sixteenthNorthWestSchedule1AReference.originalNotice1998Schedule1MapNumber = 5 ∧
+    sixteenthNorthWestSchedule1AReference.substitutedNotice1490MapNumber = 5 := by
+  simp [sixteenthGautengSchedule1AReference,
+    sixteenthNorthWestSchedule1AReference]
+
 theorem sixteenth_amendment_preserves_map_numbers_but_changes_notice_reference :
     sixteenthGautengSchedule1AReference.valid ∧
     sixteenthNorthWestSchedule1AReference.valid ∧

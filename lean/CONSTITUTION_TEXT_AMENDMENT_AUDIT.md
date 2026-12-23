@@ -162,3 +162,8 @@ The amendment formalisation audit is restricted to the Constitution, amendment A
 ## Fourteenth and Fifteenth Amendment exact-text reconciliation — 23 December 2026
 
 Added `lean/FOURTEENTH_FIFTEENTH_AMENDMENT_EXACT_TEXT_RECONCILIATION.md`. Every operative Act section in the Fourteenth Amendment (sections 1–6) and Fifteenth Amendment (sections 1–5) is mapped to official Gazette source spans, replay rows and existing Lean declarations. Commencement evidence is separately recorded: Proclamation R21/2009 and R22/2009, both in GG 32130 of 16 April 2009, independently fix 17 April 2009 as the date each entire Act comes into operation. The distinct national/provincial Schedule 6A and municipal Schedule 6B repeals remain separate. The literal section 157(1) “Schedule 6A” amendment wording is preserved. This is source-to-model mapping, not verbatim equality; full-text checks and source hashes remain open.
+
+
+## Sixteenth Amendment — Schedule 1A reference reconciliation (23 December 2026)
+
+Act 1(a)–(b) of the Sixteenth Amendment substitutes the Schedule 1 map references for Gauteng and North West: Map 4 and Map 5 respectively now refer to Notice 1490 of 2008 instead of Schedule 1 to Notice 1998 of 2005. The map numbers remain unchanged; only the external source reference changes. Replay rows A16-01/A16-02 map to sixteenthGautengSchedule1AReference and sixteenthNorthWestSchedule1AReference. The theorem sixteenth_amendment_exact_map_reference_payload proves the exact province/map-number payload. Official Proclamation R20/2009, GG 32091, fixes 3 April 2009 as commencement for the entire Act. See lean/SIXTEENTH_AMENDMENT_EXACT_TEXT_RECONCILIATION.md. Full clause equality and source hashes remain outstanding.

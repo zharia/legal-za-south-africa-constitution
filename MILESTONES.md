@@ -4417,3 +4417,12 @@ The amendment-register guard had been enforcing judicial-history and Bill-memora
 - Added official commencement proclamation PDFs R21/2009 and R22/2009 to the source manifest and replay entries; both independently fix 17 April 2009.
 - Confirmed separate Schedule 6A and Schedule 6B repeal lineages, and preserved the Fifteenth Amendment's enacted “Schedule 6A” wording in section 157(1).
 - Remaining acceptance work: full-text equality automation, source PDF hashes, and deeper review of the Fourteenth/Fifteenth Lean predicates against the complete clause wording.
+
+
+## 23 December 2026 — Sixteenth Amendment exact-text reconciliation
+
+- Mapped Act section 1(a)–(b) to the Gauteng and North West Schedule 1A map-reference substitutions and replay rows A16-01/A16-02.
+- Confirmed the map numbers remain 4 and 5 while the source notice changes to Notice 1490 of 2008.
+- Verified commencement under official Proclamation R20/2009, GG 32091, effective 3 April 2009; updated source manifest.
+- Added a Lean theorem proving the exact two map-number payloads and a source-span reconciliation document.
+- Remaining: exact clause-string equality, source hashes, and external Notice 1490/map-sheet acquisition.

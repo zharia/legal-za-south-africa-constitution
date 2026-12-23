@@ -4435,3 +4435,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Preserved the Fifteenth Amendment's literal removal of the “Subject to Schedule 6A” qualification in section 157(1); did not silently correct it to Schedule 6B.
 - Added `lean/FOURTEENTH_FIFTEENTH_AMENDMENT_EXACT_TEXT_RECONCILIATION.md` with complete Act-section/source-span/replay/Lean mapping.
 - Existing Lean predicates remain structural abstractions; exact clause equality and source-binary SHA-256 checks remain outstanding.
+
+
+## 23 December 2026 — Sixteenth Amendment exact-text tranche
+
+- Reconciled section 1(a)–(b) of the Sixteenth Amendment Act against official Gazette 32065, PDF page 1, lines 19–30. It substitutes only two Schedule 1A map references: Gauteng Map 4 and North West Map 5, both from Notice 1998 of 2005 to Notice 1490 of 2008.
+- Confirmed the map numbers remain unchanged; the constitutional amendment changes the external notice reference and does not itself contain map geometry.
+- Verified commencement from official Proclamation R20/2009, Gazette 32091 of 2 April 2009: 3 April 2009 for the entire Act. Added the official proclamation PDF to the source manifest.
+- Added sixteenth_amendment_exact_map_reference_payload and lean/SIXTEENTH_AMENDMENT_EXACT_TEXT_RECONCILIATION.md.
+- The preceding A13 scope-correction/A14–A15 tranche passed exact-head CI: [run 51370405783](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51370405783) on commit a4e40705988ca200a4e0729dea0b94b476890927. The Lean build and amendment-register/source checks passed. This run does not verify the present A16 increment.
+- Full Schedule 1A clause equality and source hashes remain outstanding.
