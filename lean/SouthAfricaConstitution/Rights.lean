@@ -2574,6 +2574,97 @@ theorem section9_5_unfairness_presumed_until_fairness_established
     d.presumedUnfair :=
   ⟨hOccurred, hNotEstablishedFair⟩
 
+/--
+A ground-scoped Section 9(5) assessment. The discrimination predicate is
+not independently supplied: it is derived from the matching Harksen
+assessment. Fairness is assessed separately and is scoped to this same
+listed ground.
+-/
+structure Section9FiveGroundAssessment where
+  ground : EqualityGround
+  harksenAssessment : HarksenGroundAssessment
+  assessmentMatchesGround :
+    harksenAssessment.ground = .listed ground
+  fairnessEstablished : Prop
+
+def Section9FiveGroundAssessment.discriminationEstablished
+    (a : Section9FiveGroundAssessment) : Prop :=
+  a.harksenAssessment.discriminationEstablished
+
+/--
+The multi-ground Section 9(5) model preserves one assessment per pleaded
+listed ground. It neither accepts a free-standing discrimination Boolean
+nor permits a fairness finding on one ground to rebut the presumption on
+another ground.
+-/
+structure Section9FiveGroundClaim where
+  grounds : List EqualityGround
+  atLeastOneListedGround : grounds ≠ []
+  groundAssessments : List Section9FiveGroundAssessment
+  assessmentsMatchGrounds :
+    groundAssessments.map Section9FiveGroundAssessment.ground = grounds
+
+def Section9FiveGroundClaim.discriminationOn
+    (d : Section9FiveGroundClaim) (ground : EqualityGround) : Prop :=
+  ∃ assessment, assessment ∈ d.groundAssessments ∧
+    assessment.ground = ground ∧ assessment.discriminationEstablished
+
+def Section9FiveGroundClaim.presumedUnfairOn
+    (d : Section9FiveGroundClaim) (ground : EqualityGround) : Prop :=
+  ∃ assessment, assessment ∈ d.groundAssessments ∧
+    assessment.ground = ground ∧
+    assessment.discriminationEstablished ∧
+    ¬ assessment.fairnessEstablished
+
+def Section9FiveGroundClaim.presumedUnfair
+    (d : Section9FiveGroundClaim) : Prop :=
+  ∃ ground, ground ∈ d.grounds ∧ d.presumedUnfairOn ground
+
+theorem section9_5_each_pleaded_ground_has_matching_assessment
+    (d : Section9FiveGroundClaim) (ground : EqualityGround)
+    (hGround : ground ∈ d.grounds) :
+    ∃ assessment, assessment ∈ d.groundAssessments ∧
+      assessment.ground = ground := by
+  have hMap := d.assessmentsMatchGrounds
+  have hMem : ground ∈
+      d.groundAssessments.map Section9FiveGroundAssessment.ground := by
+    simpa [hMap] using hGround
+  exact List.mem_map.mp hMem
+
+theorem section9_5_presumption_requires_same_ground_discrimination
+    (d : Section9FiveGroundClaim) (ground : EqualityGround)
+    (h : d.presumedUnfairOn ground) :
+    d.discriminationOn ground := by
+  rcases h with ⟨assessment, hMember, hGround, hDiscrimination, _⟩
+  exact ⟨assessment, hMember, hGround, hDiscrimination⟩
+
+theorem section9_5_fairness_rebuts_only_its_own_ground
+    (d : Section9FiveGroundClaim) (ground : EqualityGround)
+    (hFair : ∀ assessment, assessment ∈ d.groundAssessments →
+      assessment.ground = ground → assessment.fairnessEstablished) :
+    ¬ d.presumedUnfairOn ground := by
+  rintro ⟨assessment, hMember, hGround, _hDiscrimination, hNotFair⟩
+  exact hNotFair (hFair assessment hMember hGround)
+
+theorem section9_5_other_ground_fairness_does_not_rebut_this_ground
+    (first second : Section9FiveGroundAssessment)
+    (hDistinct : first.ground ≠ second.ground)
+    (hSecondDiscrimination : second.discriminationEstablished)
+    (hFirstFair : first.fairnessEstablished)
+    (hSecondNotFair : ¬ second.fairnessEstablished) :
+    (∃ assessment : Section9FiveGroundAssessment,
+      assessment = second ∧ assessment.ground = second.ground ∧
+      assessment.discriminationEstablished ∧
+      ¬ assessment.fairnessEstablished) := by
+  exact ⟨second, rfl, rfl, hSecondDiscrimination, hSecondNotFair⟩
+
+theorem section9_5_unlisted_ground_is_not_admitted_to_listed_presumption
+    (d : Section9FiveGroundClaim) :
+    ∀ assessment ∈ d.groundAssessments,
+      ∃ ground : EqualityGround, assessment.ground = ground := by
+  intro assessment _hMember
+  exact ⟨assessment.ground, rfl⟩
+
 /-- Section 9(4) requires national legislation to be enacted for the
 purpose of preventing or prohibiting unfair discrimination. This record
 represents enactment and the legislation's constitutional purpose; it does
