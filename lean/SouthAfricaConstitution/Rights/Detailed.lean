@@ -1136,8 +1136,10 @@ theorem section12_2c_prohibition_requires_experiment_and_absence_of_informed_con
     (a : Section12ExperimentConsentAssessment)
     (h : a.constitutionalProhibitionEngaged) :
     a.livingPersonSubject ∧ a.medicalOrScientificExperiment ∧
-      a.personSubjectedToExperiment ∧ ¬ a.informedConsentObtained :=
-  h
+      a.personSubjectedToExperiment ∧ ¬ a.informedConsentObtained := by
+  change a.livingPersonSubject ∧ a.medicalOrScientificExperiment ∧
+    a.personSubjectedToExperiment ∧ ¬ a.informedConsentObtained at h
+  exact h
 
 theorem section12_2c_medical_treatment_without_experiment_is_not_enough :
     ∃ a : Section12ExperimentConsentAssessment,
