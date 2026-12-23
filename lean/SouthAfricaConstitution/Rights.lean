@@ -745,14 +745,16 @@ structure Section8JuristicPersonEntitlement where
 
 def Section8JuristicPersonEntitlement.valid
     (e : Section8JuristicPersonEntitlement) : Prop :=
-  e.entitlementExtentFaithfullyDetermined
+  e.entitledToRight ↔
+    (e.natureOfRightRequiresEntitlement ∧
+     e.natureOfJuristicPersonRequiresEntitlement)
 
 theorem section8_four_entitlement_requires_both_natures
     (e : Section8JuristicPersonEntitlement)
     (h : e.valid) (hEntitled : e.entitledToRight) :
     e.natureOfRightRequiresEntitlement ∧
       e.natureOfJuristicPersonRequiresEntitlement :=
-  e.entitlementExtentFaithfullyDetermined.mp hEntitled
+  h.mp hEntitled
 
 theorem section8_four_no_entitlement_without_right_nature_compatibility
     (e : Section8JuristicPersonEntitlement)
@@ -760,7 +762,7 @@ theorem section8_four_no_entitlement_without_right_nature_compatibility
     (h : e.valid) :
     ¬ e.entitledToRight := by
   intro hEntitled
-  exact hNoCompatibility ((e.entitlementExtentFaithfullyDetermined.mp hEntitled).1)
+  exact hNoCompatibility ((h.mp hEntitled).1)
 
 theorem section8_four_no_entitlement_without_entity_nature_compatibility
     (e : Section8JuristicPersonEntitlement)
@@ -768,7 +770,7 @@ theorem section8_four_no_entitlement_without_entity_nature_compatibility
     (h : e.valid) :
     ¬ e.entitledToRight := by
   intro hEntitled
-  exact hNoCompatibility ((e.entitlementExtentFaithfullyDetermined.mp hEntitled).2)
+  exact hNoCompatibility ((h.mp hEntitled).2)
 
 /-- Section 36(1)'s enumerated considerations. -/
 inductive LimitationFactor where
@@ -3253,7 +3255,7 @@ theorem section14_interference_requires_legal_authority_and_section36
     (hJustified : a.constitutionallyJustified) :
     a.authorisedByLaw ∧
       LimitationAssessment.permitted a.section36Assessment := by
-  exact hJustified.resolve_left hInterference
+  exact hJustified.resolve_left (fun hNoInterference => hNoInterference hInterference)
 
 /-- A legal authorisation, standing alone, is insufficient to establish
 that a privacy interference is constitutionally justified. -/
@@ -3538,7 +3540,7 @@ def CommonLawLimitingDevelopment.permitted
 
 /-- A common-law development that limits a right is not permitted
 without a section 36(1)-compliant limitation assessment. -/
-theorem section8_three_b_limiting_development_requires_section36
+theorem section8_three_b_generic_limiting_development_requires_section36
     (d : CommonLawLimitingDevelopment)
     (hLimits : d.commonLawRuleLimitsRight)
     (hNotPermitted : ¬ d.section36AssessmentPermitsLimitation) :
@@ -4115,10 +4117,10 @@ theorem section17_unarmed_condition_is_not_redundant :
     peaceful := fun _ _ => True
     unarmed := fun _ _ => False
     everyoneHasConditionalEntitlement := ?_
-  }, trivial, trivial, ?_⟩
+  }, trivial, (by intro h; exact h), (by intro h; exact h), ?_⟩
   · intro person activity hPeaceful hUnarmed
     exact False.elim (hUnarmed)
-  · exact id
+
 
 /-- The peaceful condition is independently operative; the right is not
 modelled as an unconditional entitlement merely because an activity is
@@ -4136,7 +4138,7 @@ theorem section17_peaceful_condition_is_not_redundant :
   }, trivial, trivial, ?_⟩
   · intro person activity hPeaceful hUnarmed
     exact False.elim hPeaceful
-  · exact id
+
 
 end SouthAfricaConstitution.Rights
 
