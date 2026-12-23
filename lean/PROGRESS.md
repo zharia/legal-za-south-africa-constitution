@@ -4316,3 +4316,10 @@ Reworked the two Eighteenth Amendment replay entries (A18-01 and A18-02). Their 
 Updated `check-amendment-register.py` to enforce that source-only treatment and to reject judicial or external interpretive reasoning in the two Eighteenth Amendment replay rows. Revised `AMENDMENT_COMMENCEMENT_AUDIT.md` and `SOURCE_BASELINE.md` to remove the earlier external interpretive analysis from the active commencement record. Added the audit scope link to README.
 
 The replay remains 101 ordered effects across eighteen enacted Acts; the 101st count is confirmed by the validator's explicit ordered ID list. The 33-file historical English corpus remains pinned and unchanged. No Lean declaration or constitutional transcription was changed. The new documentation and validator changes require integrated CI; no CI pass is claimed yet.
+
+
+## 23 December 2026 — 2026 consolidated-text source check
+
+Inspected the Department of Justice's 2026 anniversary Constitution PDF. Its amendment list ends at the Seventeenth Amendment, and its section 6 still contains the former eleven-language list and separate sign-language limb. It is therefore a 2026 publication of a pre-Eighteenth-Amendment text, not the final consolidated constitutional text after Act 3 of 2023 commenced. Recorded this finding and the primary PDF source in `lean/CONSTITUTION_TEXT_AMENDMENT_AUDIT.md`.
+
+This confirms the correct source-control treatment: preserve the pinned historical corpus, then derive the amended text through the enacted amendment chain. Do not overwrite the source corpus with the stale commemorative PDF or label it current. No judicial or external interpretive material was consulted for this comparison.
