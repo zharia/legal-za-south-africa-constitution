@@ -3289,6 +3289,26 @@ theorem section146_rejection_reasons_due_within_thirty_days
     c.daysToForwardReasonsAfterRejection ≤ 30 :=
   (h ⟨hReferred, hRejected⟩).2
 
+theorem section146_rejection_reasons_forwarding_is_not_satisfied_by_a_timely_number_alone :
+    ¬ section146_act_law_ground_without_ncop_approval.rejectionReasonsTimely := by
+  simp [NationalProvincialConflictTest.rejectionReasonsTimely,
+    section146_act_law_ground_without_ncop_approval]
+
+theorem section146_legislative_conflict_rejection_reasons_must_be_forwarded
+    (c : LegislativeConflict) (h : c.rejectionReasonsTimely)
+    (hReferred : c.lawReferredToNCOP)
+    (hRejected : c.ncopDecisionRejected) :
+    c.ncopReasonsForwarded :=
+  (h ⟨hReferred, hRejected⟩).1
+
+theorem section146_legislative_conflict_rejection_reasons_must_be_forwarded_within_thirty_days
+    (c : LegislativeConflict) (h : c.rejectionReasonsTimely)
+    (hReferred : c.lawReferredToNCOP)
+    (hRejected : c.ncopDecisionRejected) :
+    c.ncopReasonsIfRejectedForwardedWithinDays ≤ 30 :=
+  (h ⟨hReferred, hRejected⟩).2
+
+
 theorem section146_court_gives_due_regard_to_ncop_on_subsection2c_dispute
     (c : NationalProvincialConflictTest)
     (h : c.necessityDisputeProperlyConsidered)
