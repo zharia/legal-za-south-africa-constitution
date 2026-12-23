@@ -1,3 +1,9 @@
+## 23 December 2026 — Allied Health acupuncture notice number corrected
+
+- Rechecked the official Gazette PDFs for adjacent notices 7445 and 7446. The official GN7445 PDF is the Medicines and Related Substances Act schedules notice; the official GN7446 PDF is the Allied Health Professions Act acupuncture scope instrument. Several landing-page/index records had transposed the titles.
+- Corrected the audit's earlier contrary classifications and changed the occupational register key/source from ALLIED-GN-7445-2026 to ALLIED-GN-7446-2026. GN7445 is excluded from the occupational register.
+- The GN7446 scope text still requires detailed clause reconciliation against GN6538/2025; no scope conclusion inferred from the heading.
+
 ## 23 December 2026 — THP, Dental Technicians and Pharmacy fee-source corrections
 
 - Corrected a material legal-status error: GN4986 / GG50840 (21 June 2024), titled Traditional Health Practitioners Regulations 2024, is explicitly a proposal. The Gazette says the Minister intends to make the regulations and invites comments; it is not a promulgated final regulation. The draft's proposed THPA1 practitioner registration, student/amathwasa requirements, education categories, training durations, tutor/provider registration, logbooks, transitional registration and fee dispute procedure are recorded as draft content only. This reconciles the instrument with Parliament's May 2026 statement that final regulations remained outstanding and registration/enforcement had not begun.
