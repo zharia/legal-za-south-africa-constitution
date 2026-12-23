@@ -4140,3 +4140,121 @@ theorem section14_universal_model_instantiates_compact_privacy_record
     r.everyoneHasRightNotToHavePropertySearched person,
     r.everyoneHasRightNotToHavePossessionsSeized person,
     r.everyoneHasRightToPrivacyOfCommunicationsNotInfringed person⟩
+
+
+/-! ## Section 12: private duty-bearers and section 8(2) applicability
+
+This model deliberately does not reuse the section 9 *Daniels* equality
+analysis as a universal section 8(2) test. It records the two private-actor
+classes named in section 8(2), the nature of the section 12 right and duty,
+and the contextual applicability assessment as distinct inputs. -/
+
+inductive Section12PrivateDutyNature where
+  | nonInfliction
+  | positiveProtectionOrOtherAffirmativeDuty
+  deriving DecidableEq, Repr
+
+/-- A section 12 private-actor assessment. Natural and juristic persons are
+both candidates under section 8(2), but classification alone does not decide
+whether a particular Bill of Rights provision binds that actor. The listed
+review dimensions are an evidence record, not an exhaustive judicial test. -/
+structure Section12PrivateHorizontalApplication where
+  dutyBearer : HorizontalEqualityDutyBearer
+  dutyNature : Section12PrivateDutyNature
+  natureOfSection12RightAssessed : Prop
+  natureOfDutyAssessed : Prop
+  practicalPositionAndCapacityOfActorAssessed : Prop
+  applicableExtentEstablished : Prop
+
+def Section12PrivateHorizontalApplication.contextualRecordComplete
+    (a : Section12PrivateHorizontalApplication) : Prop :=
+  a.natureOfSection12RightAssessed ∧
+  a.natureOfDutyAssessed ∧
+  a.practicalPositionAndCapacityOfActorAssessed
+
+def Section12PrivateHorizontalApplication.bindsWithinExtent
+    (a : Section12PrivateHorizontalApplication) : Prop :=
+  a.contextualRecordComplete ∧ a.applicableExtentEstablished
+
+/-- A natural-person classification is not, by itself, a finding that
+section 12 binds that person under section 8(2). -/
+theorem section12_natural_person_status_alone_does_not_establish_section8_two :
+    ∃ a : Section12PrivateHorizontalApplication,
+      a.dutyBearer = .naturalPerson ∧
+      ¬ a.bindsWithinExtent := by
+  refine ⟨{
+    dutyBearer := .naturalPerson
+    dutyNature := .nonInfliction
+    natureOfSection12RightAssessed := False
+    natureOfDutyAssessed := False
+    practicalPositionAndCapacityOfActorAssessed := False
+    applicableExtentEstablished := False
+  }, rfl, ?_⟩
+  simp [Section12PrivateHorizontalApplication.bindsWithinExtent,
+    Section12PrivateHorizontalApplication.contextualRecordComplete]
+
+/-- A juristic-person classification is not, by itself, a finding that
+section 12 binds that person under section 8(2). -/
+theorem section12_juristic_person_status_alone_does_not_establish_section8_two :
+    ∃ a : Section12PrivateHorizontalApplication,
+      a.dutyBearer = .juristicPerson ∧
+      ¬ a.bindsWithinExtent := by
+  refine ⟨{
+    dutyBearer := .juristicPerson
+    dutyNature := .nonInfliction
+    natureOfSection12RightAssessed := False
+    natureOfDutyAssessed := False
+    practicalPositionAndCapacityOfActorAssessed := False
+    applicableExtentEstablished := False
+  }, rfl, ?_⟩
+  simp [Section12PrivateHorizontalApplication.bindsWithinExtent,
+    Section12PrivateHorizontalApplication.contextualRecordComplete]
+
+/-- The model does not exclude an affirmative private duty merely because
+it is positive: a contextual assessment may establish applicability, but
+the result remains a separate input and must not be inferred from duty type. -/
+theorem section12_positive_private_duty_is_not_categorically_excluded :
+    ∃ a : Section12PrivateHorizontalApplication,
+      a.dutyNature = .positiveProtectionOrOtherAffirmativeDuty ∧
+      a.contextualRecordComplete ∧ a.bindsWithinExtent := by
+  refine ⟨{
+    dutyBearer := .naturalPerson
+    dutyNature := .positiveProtectionOrOtherAffirmativeDuty
+    natureOfSection12RightAssessed := True
+    natureOfDutyAssessed := True
+    practicalPositionAndCapacityOfActorAssessed := True
+    applicableExtentEstablished := True
+  }, rfl, ?_, ?_⟩
+  · exact ⟨trivial, trivial, trivial⟩
+  · exact ⟨⟨trivial, trivial, trivial⟩, trivial⟩
+
+/-- Negative and affirmative private-duty assessments remain distinct
+possible records; neither duty character alone supplies the section 8(2)
+applicability conclusion. -/
+theorem section12_private_duty_nature_is_not_an_applicability_shortcut :
+    (∃ a : Section12PrivateHorizontalApplication,
+      a.dutyNature = .nonInfliction ∧ ¬ a.bindsWithinExtent) ∧
+    (∃ a : Section12PrivateHorizontalApplication,
+      a.dutyNature = .positiveProtectionOrOtherAffirmativeDuty ∧
+      ¬ a.bindsWithinExtent) := by
+  constructor
+  · refine ⟨{
+      dutyBearer := .juristicPerson
+      dutyNature := .nonInfliction
+      natureOfSection12RightAssessed := False
+      natureOfDutyAssessed := False
+      practicalPositionAndCapacityOfActorAssessed := False
+      applicableExtentEstablished := False
+    }, rfl, ?_⟩
+    simp [Section12PrivateHorizontalApplication.bindsWithinExtent,
+      Section12PrivateHorizontalApplication.contextualRecordComplete]
+  · refine ⟨{
+      dutyBearer := .juristicPerson
+      dutyNature := .positiveProtectionOrOtherAffirmativeDuty
+      natureOfSection12RightAssessed := False
+      natureOfDutyAssessed := False
+      practicalPositionAndCapacityOfActorAssessed := False
+      applicableExtentEstablished := False
+    }, rfl, ?_⟩
+    simp [Section12PrivateHorizontalApplication.bindsWithinExtent,
+      Section12PrivateHorizontalApplication.contextualRecordComplete]
