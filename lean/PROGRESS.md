@@ -5687,3 +5687,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - The first section 173 build exposed one remaining legacy theorem whose conclusion still required both inherent powers to be exercised and the interests of justice to be considered in every represented situation. Updated it to prove the vesting of the power in the three listed superior courts; the separate conditional exercise theorem carries the interests-of-justice constraint.
 - Added the retained theorem to unnumbered-text record U077. The prior failed run was a stale theorem conclusion, not a problem with the new holder/exercise distinction.
 - Code correction commit: `d2e3ffc625d6fd56f0562696c6532d13accf59d6`. Register commit: `35623dbd47f81da3b0dde17cae6025b2b83075e5`. Exact-head CI pending.
+
+
+## 23 December 2026 — Section 176(2): preserve judicial tenure until statutory discharge
+
+- Review found that `JudicialTenureAndRemuneration.valid` incorrectly required every non-Constitutional Court judge to have already been discharged from active service under an Act of Parliament. Section 176(2) instead states that other judges hold office **until** such statutory discharge; discharge is a terminating event, not a condition that must already have occurred.
+- Added an explicit `otherJudgeStillInOffice` state and modelled the tenure relation as continued office exactly while the statutory discharge event has not occurred. Added a valid countermodel for a judge who has not yet been discharged and remains in office. The section 176 theorem now exposes that relation and continues to protect judicial salaries, allowances and benefits against reduction.
+- Updated the section 176(1)–(2) audit rows and synchronized all three section 176 remediation-queue records. Grounds, procedures and retirement rules for statutory discharge remain outside this abstract model and require current-law review.
+- Code commits: `9bb7ec4ad150f74af6c69a280e5a93b16829e5fc` and `9e20a921c19d9232f7a2ccd0b525cdb6a086772a`. Audit commit: `54bbdf1e3387401261791f3f93eed7704fd2bd91`. Queue commit: `65c0be57fb070775fade04430d6b0850ca72a487`. Exact-head CI pending.
