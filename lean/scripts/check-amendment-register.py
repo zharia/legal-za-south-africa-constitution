@@ -424,7 +424,34 @@ def check_chronological_replay_matrix() -> None:
     )
 
 
+
+def check_amendment_source_manifest() -> None:
+    path = ROOT / "AMENDMENT_SOURCE_MANIFEST.tsv"
+    with path.open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream, delimiter="\\t"))
+    ids = [row["instrument_id"] for row in rows]
+    if len(rows) != 18 or len(set(ids)) != 18:
+        raise SystemExit("AMENDMENT_SOURCE_MANIFEST.tsv must contain 18 unique amendment source rows")
+    expected = [f"A{i:02d}" for i in range(1, 19)]
+    if ids != expected:
+        raise SystemExit("AMENDMENT_SOURCE_MANIFEST.tsv IDs must be ordered A01 through A18")
+    for row in rows:
+        if not row["official_primary_source_url"].startswith("https://"):
+            raise SystemExit(f"{row['instrument_id']} must have an HTTPS primary source URL")
+        if row["sha_status"] != "NOT_COMPUTED" and not row["sha256"]:
+            raise SystemExit(f"{row['instrument_id']} has a hash status without a SHA-256 value")
+        if row["sha_status"] == "NOT_COMPUTED" and row["sha256"]:
+            raise SystemExit(f"{row['instrument_id']} has an unverified SHA-256 value")
+    if rows[-1]["commencement_status"] != (
+        "SOURCE_DATE_DISCREPANCY: proclamation signature 2026-03-26; "
+        "Gazette publication 2026-06-26; DOJ Acts index records 2026-03-26"
+    ):
+        raise SystemExit("A18 must preserve the three distinct Eighteenth Amendment commencement source facts")
+    print("Validated 18 constitutional amendment source-manifest rows; source hashes remain explicitly uncomputed.")
+
+
 def main() -> None:
+    check_amendment_source_manifest()
     check_instrument_audit_coverage()
     check_chronological_replay_matrix()
     require("SOURCE_BASELINE.md", [
