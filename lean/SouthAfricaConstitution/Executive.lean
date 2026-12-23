@@ -654,7 +654,6 @@ structure CabinetComposition where
 
 def CabinetComposition.valid (c : CabinetComposition) : Prop :=
   c.presidentHeadsCabinet ∧ c.deputyPresidentAppointed ∧
-  0 < c.numberOfMinistersAppointed ∧
   c.numberOfMinistersAppointed =
     c.ministersSelectedFromAssembly + c.ministersFromOutsideAssembly ∧
   c.deputyPresidentSelectedFromAssembly ∧
@@ -2271,23 +2270,19 @@ theorem section90_acting_authority_requires_prior_oath_or_same_period_oath
 
 /-- Section 91: the Deputy President must be selected from the Assembly,
 and no more than two Ministers may be selected from outside it. -/
-theorem section91_minister_count_is_positive
-    (c : CabinetComposition) (h : c.valid) :
-    0 < c.numberOfMinistersAppointed := h.2.2.1
-
 theorem section91_minister_count_is_partitioned_by_assembly_status
     (c : CabinetComposition) (h : c.valid) :
     c.numberOfMinistersAppointed =
       c.ministersSelectedFromAssembly + c.ministersFromOutsideAssembly :=
-  h.2.2.2.1
+  h.2.2.1
 
 theorem section91_deputy_president_selected_from_assembly
     (c : CabinetComposition) (h : c.valid) :
-    c.deputyPresidentSelectedFromAssembly := h.2.2.2.2.1
+    c.deputyPresidentSelectedFromAssembly := h.2.2.2.1
 
 theorem section91_at_most_two_ministers_from_outside_assembly
     (c : CabinetComposition) (h : c.valid) :
-    c.ministersFromOutsideAssembly ≤ 2 := h.2.2.2.2.2.1
+    c.ministersFromOutsideAssembly ≤ 2 := h.2.2.2.2.1
 
 /-- A Cabinet with three Ministers, two selected from the Assembly and one
 appointed from outside it, satisfies the composition count. -/
@@ -2306,6 +2301,25 @@ theorem section91_three_ministers_two_inside_one_outside_is_valid :
     section91_three_ministers_two_inside_one_outside.valid := by
   simp [CabinetComposition.valid,
     section91_three_ministers_two_inside_one_outside]
+
+/-- The section 91(3)(b) phrase "any number" does not impose a
+positive numerical minimum on Ministers selected from the Assembly. With
+no Ministers appointed, the Cabinet still includes the President and
+Deputy President, who may satisfy the separate Cabinet-membership role. -/
+def section91_zero_ministers : CabinetComposition where
+  presidentHeadsCabinet := True
+  deputyPresidentAppointed := True
+  numberOfMinistersAppointed := 0
+  deputyPresidentSelectedFromAssembly := True
+  ministersSelectedFromAssembly := 0
+  ministersFromOutsideAssembly := 0
+  leaderOfGovernmentBusinessAppointed := True
+  presidentMayDismissDeputyPresidentOrMinister := True
+  deputyPresidentAssistsPresidentInGovernmentFunctions := True
+
+theorem section91_zero_ministers_is_valid :
+    section91_zero_ministers.valid := by
+  simp [CabinetComposition.valid, section91_zero_ministers]
 
 /-- A claimed Cabinet size must equal the sum of Ministers selected from
 the Assembly and Ministers appointed from outside it. -/
