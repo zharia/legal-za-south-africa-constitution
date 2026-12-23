@@ -15,10 +15,11 @@ Do not claim the Constitution is fully formalised until every operative provisio
 - Latest substantive code commit in this continuation: f7894e0fd01a719f81e7d324e0903822f8f44e99 (section 86).
 - Latest audit commit: da867d84836043abd4981489c6e828f93706c009.
 - Latest remediation-queue commit: 87b6019cb5f19bbfa5cef07b79c0118f8ecb8b9e.
-- Latest progress-documentation commit: 2265a1e1335f309db8118cabef53f851cce56b0e.
+- Latest progress-documentation commit: b9b2aeb24f4c6861e21f988197d861c7baea19f8.
+- Latest handoff commit: 811ca7d5ebda0404049edfa0aa543fdc883d1d9e.
 - Handoff and README links: handoff created at 713c41f47d6f2a93c7996899db04594cead67c3e; README linked at e3a31049caf9f177d3bbc7241e652e4a443e2088; handoff advanced at 033d84f661998ef5779f962796cd949df25dfed2.
 - Section 85 exact-head Lean CI passed: workflow 51416188470 on code commit 5b1c5ccd1c0ac1fad2eafb06c1bdbe0657db9a0b; deploy workflow 51416189790 also passed.
-- Section 86 exact-head Lean workflow 51416574626 was still in progress at the time this handoff was updated; deployment workflow 51416576328 succeeded. Check the final workflow conclusion before claiming section 86 verified.
+- Section 86 exact-head Lean workflow 51416574626 completed successfully on code commit f7894e0fd01a719f81e7d324e0903822f8f44e99; all build and verification-summary steps passed. Deployment workflow 51416576328 also succeeded.
 - A preceding section 84 build failed before proof-script correction (51415564144); the corrected code was included in the later successful section 85 run.
 - No claim of full constitutional formalisation is warranted.
 
