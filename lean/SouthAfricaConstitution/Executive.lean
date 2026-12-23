@@ -943,13 +943,25 @@ statutory ethics code and the express conflict/enrichment prohibitions. -/
 structure ExecutiveEthics where
   compliesWithNationalEthicsCode : Prop
   undertakesNoOtherPaidWork : Prop
-  avoidsInconsistentConductAndConflicts : Prop
-  doesNotUseOfficeOrInformationForImproperEnrichment : Prop
+  doesNotActInconsistentlyWithOffice : Prop
+  doesNotExposeToConflictRisk : Prop
+  doesNotUsePositionToEnrichSelf : Prop
+  doesNotUseEntrustedInformationToEnrichSelf : Prop
+  doesNotUsePositionToImproperlyBenefitAnotherPerson : Prop
+  doesNotUseEntrustedInformationToImproperlyBenefitAnotherPerson : Prop
 
+/-- Section 96(1)–(2): ethics-code compliance, the prohibition on other
+paid work, inconsistent conduct and conflict risk, and the four distinct
+position/information × self-enrichment/third-party-benefit prohibitions. -/
 def ExecutiveEthics.compliant (e : ExecutiveEthics) : Prop :=
-  e.compliesWithNationalEthicsCode ∧ e.undertakesNoOtherPaidWork ∧
-  e.avoidsInconsistentConductAndConflicts ∧
-  e.doesNotUseOfficeOrInformationForImproperEnrichment
+  e.compliesWithNationalEthicsCode ∧
+  e.undertakesNoOtherPaidWork ∧
+  e.doesNotActInconsistentlyWithOffice ∧
+  e.doesNotExposeToConflictRisk ∧
+  e.doesNotUsePositionToEnrichSelf ∧
+  e.doesNotUseEntrustedInformationToEnrichSelf ∧
+  e.doesNotUsePositionToImproperlyBenefitAnotherPerson ∧
+  e.doesNotUseEntrustedInformationToImproperlyBenefitAnotherPerson
 
 /-- Sections 97–99 distinguish transfer, temporary assignment and
 inter-sphere assignment of executive functions. -/
@@ -2327,15 +2339,63 @@ theorem section96_paid_work_prohibited
     (e : ExecutiveEthics) (h : e.compliant) :
     e.undertakesNoOtherPaidWork := h.2.1
 
-/-- Section 96(2)(b): inconsistent conduct and exposure to conflict risk are prohibited. -/
-theorem section96_conflict_and_inconsistent_conduct_prohibited
+/-- Section 96(2)(b): inconsistent conduct and conflict-risk exposure
+are independent prohibitions. -/
+theorem section96_inconsistent_conduct_prohibited
     (e : ExecutiveEthics) (h : e.compliant) :
-    e.avoidsInconsistentConductAndConflicts := h.2.2.1
+    e.doesNotActInconsistentlyWithOffice := h.2.2.1.1
 
-/-- Section 96(2)(c): office or entrusted information may not be used for improper enrichment or benefit. -/
-theorem section96_improper_enrichment_prohibited
+theorem section96_conflict_risk_exposure_prohibited
     (e : ExecutiveEthics) (h : e.compliant) :
-    e.doesNotUseOfficeOrInformationForImproperEnrichment := h.2.2.2
+    e.doesNotExposeToConflictRisk := h.2.2.1.2
+
+/-- Section 96(2)(c): neither office nor entrusted information may be used
+to enrich the member or improperly benefit another person. -/
+theorem section96_position_and_information_may_not_enrich_member
+    (e : ExecutiveEthics) (h : e.compliant) :
+    e.doesNotUsePositionToEnrichSelf ∧
+      e.doesNotUseEntrustedInformationToEnrichSelf :=
+  ⟨h.2.2.2.2.1, h.2.2.2.2.2.1⟩
+
+theorem section96_position_and_information_may_not_improperly_benefit_another
+    (e : ExecutiveEthics) (h : e.compliant) :
+    e.doesNotUsePositionToImproperlyBenefitAnotherPerson ∧
+      e.doesNotUseEntrustedInformationToImproperlyBenefitAnotherPerson :=
+  ⟨h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
+
+/-- A conflict-risk exposure is prohibited even where inconsistent conduct
+has not yet occurred. -/
+def section96_conflict_risk_without_actual_inconsistency : ExecutiveEthics where
+  compliesWithNationalEthicsCode := True
+  undertakesNoOtherPaidWork := True
+  doesNotActInconsistentlyWithOffice := True
+  doesNotExposeToConflictRisk := False
+  doesNotUsePositionToEnrichSelf := True
+  doesNotUseEntrustedInformationToEnrichSelf := True
+  doesNotUsePositionToImproperlyBenefitAnotherPerson := True
+  doesNotUseEntrustedInformationToImproperlyBenefitAnotherPerson := True
+
+theorem section96_conflict_risk_without_actual_inconsistency_is_invalid :
+    ¬ section96_conflict_risk_without_actual_inconsistency.compliant := by
+  simp [ExecutiveEthics.compliant,
+    section96_conflict_risk_without_actual_inconsistency]
+
+/-- Improperly benefiting another person through entrusted information is
+prohibited independently of whether the member enriches themself. -/
+def section96_information_used_to_benefit_another : ExecutiveEthics where
+  compliesWithNationalEthicsCode := True
+  undertakesNoOtherPaidWork := True
+  doesNotActInconsistentlyWithOffice := True
+  doesNotExposeToConflictRisk := True
+  doesNotUsePositionToEnrichSelf := True
+  doesNotUseEntrustedInformationToEnrichSelf := True
+  doesNotUsePositionToImproperlyBenefitAnotherPerson := True
+  doesNotUseEntrustedInformationToImproperlyBenefitAnotherPerson := False
+
+theorem section96_information_used_to_benefit_another_is_invalid :
+    ¬ section96_information_used_to_benefit_another.compliant := by
+  simp [ExecutiveEthics.compliant,
+    section96_information_used_to_benefit_another]
 
 /-- Section 97: a transfer is effected by presidential proclamation and concerns an entrustment to another Cabinet member. -/
 theorem section97_transfer_requires_presidential_proclamation
