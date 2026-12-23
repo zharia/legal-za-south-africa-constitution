@@ -266,6 +266,8 @@ CHAIN_ANCHORS = {
         "section19_every_numbered_rights_clause_is_listed",
         "section19_political_rights_interference_requires_section36_justification",
         "section19_no_political_rights_interference_needs_no_section36_justification",
+        "section20_citizenship_deprivation_requires_section36_justification",
+        "section20_no_citizenship_deprivation_needs_no_section36_justification",
         "section21_universal_model_instantiates_compact_person_record",
         "section22_universal_model_instantiates_compact_person_record",
         "section23_every_trade_union_has_collective_bargaining_right",
