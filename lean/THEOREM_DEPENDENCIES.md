@@ -1218,3 +1218,38 @@ Proof anchors:
 - harksen_unlisted_integrated_assessment_preserves_claimant_burden
 
 Boundary: this is a new compositional assessment type. The older Section9IntegratedGroundAssessment still has a free-standing unlistedGroundUnfairnessEstablished proposition; the new type has not yet been threaded through the actor-bound claim's assessment list. That migration is deliberately outstanding rather than silently claimed complete.
+
+## Section 9 evidence-bearing Harksen path (23 December 2026)
+
+The newer `Section9EvidenceGroundAssessment` and
+`Section9EvidenceActorBoundClaim` provide the evidence-bearing path for
+ground-specific unfair-discrimination claims. They are deliberately distinct
+from the earlier `Section9IntegratedGroundAssessment` and
+`Section9ActorBoundGroundedClaim`, which remain compatibility views.
+
+- Listed grounds retain the section 9(5) route: discrimination plus absence
+  of established fairness. The new representation does not require an
+  unlisted-ground assessment for listed grounds.
+- An unlisted ground can establish unfairness only where an
+  `HarksenUnspecifiedGroundIntegratedAssessment` is present, its
+  `groundAssessment` is exactly the same Harksen assessment as the parent
+  ground record, and its impact-consideration and claimant-borne unfairness
+  propositions both hold.
+- The evidence-bearing actor-bound claim derives its prohibition routes from
+  those assessments and keeps section 8(2) horizontal applicability separate
+  from section 9(4) person status.
+
+Proof anchors:
+`section9_evidence_unlisted_requires_same_harksen_assessment`,
+`section9_evidence_unlisted_requires_claimant_borne_unfairness`,
+`section9_evidence_listed_fairness_rebuts_presumption`,
+`section9_evidence_unlisted_without_assessment_not_unfair`,
+`section9_evidence_claim_no_state_route_no_state_prohibition`, and
+`section9_evidence_claim_person_route_requires_section8_two_extent`.
+
+This is a formal structure and proof-boundary improvement, not a finding
+that any real-world ground, impact, unfairness, actor status or remedy has
+been established. The older compatibility structures have not yet been
+removed or migrated; downstream callers should migrate to the evidence-bearing
+claim type before the old path is retired.
+
