@@ -1094,6 +1094,24 @@ theorem section97_unentrusted_statutory_power_transfer_is_invalid :
   simp [InterMemberFunctionTransfer.valid,
     section97_unentrusted_statutory_power_transfer]
 
+/-- Section 98: an absent source member's function may be temporarily
+assigned to another Cabinet member. -/
+def section98_valid_assignment_due_to_absence : TemporaryExecutiveAssignment where
+  sourceMemberAbsentFromOffice := True
+  sourceMemberUnableToExerciseRelevantPowerOrFunction := False
+  powerOrFunctionBelongsToThatMember := True
+  assignedToCabinetMember := True
+  temporaryAssignmentMade := True
+
+theorem section98_valid_assignment_due_to_absence_is_valid :
+    section98_valid_assignment_due_to_absence.valid := by
+  simp [TemporaryExecutiveAssignment.valid,
+    section98_valid_assignment_due_to_absence]
+
+theorem section98_temporary_assignment_recipient_must_be_cabinet_member
+    (a : TemporaryExecutiveAssignment) (h : a.valid) :
+    a.assignedToCabinetMember := h.2.2.1
+
 /-- Section 98 may be used when the source member is unable to exercise
 the relevant function even if the member is not absent from office. -/
 def section98_valid_assignment_due_to_inability : TemporaryExecutiveAssignment where
