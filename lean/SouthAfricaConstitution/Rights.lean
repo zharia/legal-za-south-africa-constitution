@@ -3460,12 +3460,13 @@ def Section9ActorBoundGroundedClaim.enforceableOnPersonRoute
   d.prohibitedOnPersonRoute ∧ d.hasSection8TwoApplicableExtent
 
 /--
-Evidence-bearing alternative and intended migration target for the earlier
-coarse-grained integrated ground record. Listed grounds retain the section
-9(5) presumption route. Unlisted grounds require a Harksen assessment and a
-claimant-borne impact / unfairness record tied to that exact assessment.
-The earlier Section9IntegratedGroundAssessment remains in use by existing
-claim wrappers; migration to this evidence-bearing path is outstanding.
+Canonical evidence-bearing ground assessment for the actor-bound Section 9
+claim path. Listed grounds retain the section 9(5) presumption route.
+Unlisted grounds require a Harksen assessment and a claimant-borne impact /
+unfairness record tied to that exact assessment. The earlier
+Section9IntegratedGroundAssessment remains as a coarse-grained compatibility
+representation; the clause-specific wrappers below use this evidence-bearing
+type.
 -/
 structure Section9EvidenceGroundAssessment where
   harksenAssessment : HarksenGroundAssessment
@@ -3546,11 +3547,11 @@ theorem section9_evidence_unlisted_without_assessment_not_unfair
   rw [hGround]
   simp [hNoEvidence]
 
-/-- Evidence-bearing actor-bound Section 9 claim intended as the migration target
-for existing wrappers. The discriminator classification is explicit, and
-each ground's unfairness route is derived from its own evidence-bearing
+/-- Evidence-bearing actor-bound Section 9 claim used by the clause-specific
+Section 9(3) and 9(4) wrappers. The discriminator classification is explicit,
+and each ground's unfairness route is derived from its own evidence-bearing
 assessment. Section 8(2) remains a separate horizontal-applicability question.
-The existing clause-specific wrappers have not yet been migrated to this type. -/
+-/
 theorem harksen_unlisted_missing_impact_consideration_blocks_unfairness
     (a : HarksenUnspecifiedGroundIntegratedAssessment)
     (hNoImpact :
