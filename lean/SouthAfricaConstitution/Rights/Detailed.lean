@@ -661,7 +661,7 @@ theorem section12_2b_security_and_control_can_be_independently_engaged :
       consentGiven := False
       capacityAndVoluntarinessAssessed := True
       lawfulBasisEstablished := False
-      section36JustificationEstablished := False
+      section36Assessment := section12IllustrativeUnjustifiedLimitationAssessment
     }, by simp [Section12BodilySecurityControlAssessment.primaFacieInterference],
       trivial, by simp⟩
   · exact ⟨{
@@ -671,7 +671,7 @@ theorem section12_2b_security_and_control_can_be_independently_engaged :
       consentGiven := False
       capacityAndVoluntarinessAssessed := True
       lawfulBasisEstablished := False
-      section36JustificationEstablished := False
+      section36Assessment := section12IllustrativeUnjustifiedLimitationAssessment
     }, by simp [Section12BodilySecurityControlAssessment.primaFacieInterference],
       trivial, by simp⟩
 
@@ -704,7 +704,7 @@ theorem section12_2b_lawful_basis_alone_does_not_establish_justification :
     consentGiven := False
     capacityAndVoluntarinessAssessed := True
     lawfulBasisEstablished := True
-    section36JustificationEstablished := False
+    section36Assessment := section12IllustrativeUnjustifiedLimitationAssessment
   }, ?_⟩
   simp [Section12BodilySecurityControlAssessment.primaFacieInterference,
     Section12BodilySecurityControlAssessment.justifiedLimitation]
