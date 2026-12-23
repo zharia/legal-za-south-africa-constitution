@@ -133,17 +133,102 @@ def MunicipalityCategoryDefinition.valid
 /-- Ontology: `ZA-CONST:Duty` and `ZA-CONST:Procedure`. Section 154: support/capacity-building and prior public comment on draft
 legislation affecting local government. -/
 structure IntergovernmentalMunicipalSupport where
-  nationalAndProvincialCapacitySupport : Prop
-  draftLegislationPublishedBeforeIntroduction : Prop
-  organisedLocalGovernmentCanMakeRepresentations : Prop
-  municipalitiesAndInterestedPersonsCanMakeRepresentations : Prop
+  nationalGovernmentUsesLegislativeMeasures : Prop
+  nationalGovernmentUsesOtherMeasures : Prop
+  provincialGovernmentUsesLegislativeMeasures : Prop
+  provincialGovernmentUsesOtherMeasures : Prop
+  capacityToManageOwnAffairsSupportedAndStrengthened : Prop
+  capacityToExercisePowersSupportedAndStrengthened : Prop
+  capacityToPerformFunctionsSupportedAndStrengthened : Prop
+  draftAffectsLocalGovernmentStatusInstitutionsPowersOrFunctions : Prop
+  draftPublishedForPublicComment : Prop
+  draftPublishedBeforeIntroduction : Prop
+  organisedLocalGovernmentHasOpportunityToMakeRepresentations : Prop
+  municipalitiesHaveOpportunityToMakeRepresentations : Prop
+  otherInterestedPersonsHaveOpportunityToMakeRepresentations : Prop
 
 def IntergovernmentalMunicipalSupport.compliant
     (s : IntergovernmentalMunicipalSupport) : Prop :=
-  s.nationalAndProvincialCapacitySupport ∧
-  s.draftLegislationPublishedBeforeIntroduction ∧
-  s.organisedLocalGovernmentCanMakeRepresentations ∧
-  s.municipalitiesAndInterestedPersonsCanMakeRepresentations
+  s.nationalGovernmentUsesLegislativeMeasures ∧
+  s.nationalGovernmentUsesOtherMeasures ∧
+  s.provincialGovernmentUsesLegislativeMeasures ∧
+  s.provincialGovernmentUsesOtherMeasures ∧
+  s.capacityToManageOwnAffairsSupportedAndStrengthened ∧
+  s.capacityToExercisePowersSupportedAndStrengthened ∧
+  s.capacityToPerformFunctionsSupportedAndStrengthened ∧
+  (s.draftAffectsLocalGovernmentStatusInstitutionsPowersOrFunctions →
+    s.draftPublishedForPublicComment ∧
+    s.draftPublishedBeforeIntroduction ∧
+    s.organisedLocalGovernmentHasOpportunityToMakeRepresentations ∧
+    s.municipalitiesHaveOpportunityToMakeRepresentations ∧
+    s.otherInterestedPersonsHaveOpportunityToMakeRepresentations)
+
+theorem section154_1_support_duty_covers_each_sphere_and_capacity_dimension
+    (s : IntergovernmentalMunicipalSupport) (h : s.compliant) :
+    s.nationalGovernmentUsesLegislativeMeasures ∧
+    s.nationalGovernmentUsesOtherMeasures ∧
+    s.provincialGovernmentUsesLegislativeMeasures ∧
+    s.provincialGovernmentUsesOtherMeasures ∧
+    s.capacityToManageOwnAffairsSupportedAndStrengthened ∧
+    s.capacityToExercisePowersSupportedAndStrengthened ∧
+    s.capacityToPerformFunctionsSupportedAndStrengthened :=
+  ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1,
+    h.2.2.2.2.2.1, h.2.2.2.2.2.2.1⟩
+
+theorem section154_2_publication_and_participation_triggered_only_by_affected_draft
+    (s : IntergovernmentalMunicipalSupport) (h : s.compliant)
+    (hAffected : s.draftAffectsLocalGovernmentStatusInstitutionsPowersOrFunctions) :
+    s.draftPublishedForPublicComment ∧
+    s.draftPublishedBeforeIntroduction ∧
+    s.organisedLocalGovernmentHasOpportunityToMakeRepresentations ∧
+    s.municipalitiesHaveOpportunityToMakeRepresentations ∧
+    s.otherInterestedPersonsHaveOpportunityToMakeRepresentations :=
+  h.2.2.2.2.2.2.2 hAffected
+
+/-- Section 154(2): a draft that does not affect local-government status,
+institutions, powers or functions does not trigger this publication duty. -/
+def section154_unaffected_draft_needs_no_section154_publication :
+    IntergovernmentalMunicipalSupport where
+  nationalGovernmentUsesLegislativeMeasures := True
+  nationalGovernmentUsesOtherMeasures := True
+  provincialGovernmentUsesLegislativeMeasures := True
+  provincialGovernmentUsesOtherMeasures := True
+  capacityToManageOwnAffairsSupportedAndStrengthened := True
+  capacityToExercisePowersSupportedAndStrengthened := True
+  capacityToPerformFunctionsSupportedAndStrengthened := True
+  draftAffectsLocalGovernmentStatusInstitutionsPowersOrFunctions := False
+  draftPublishedForPublicComment := False
+  draftPublishedBeforeIntroduction := False
+  organisedLocalGovernmentHasOpportunityToMakeRepresentations := False
+  municipalitiesHaveOpportunityToMakeRepresentations := False
+  otherInterestedPersonsHaveOpportunityToMakeRepresentations := False
+
+theorem section154_unaffected_draft_without_publication_is_compliant :
+    section154_unaffected_draft_needs_no_section154_publication.compliant := by
+  simp [IntergovernmentalMunicipalSupport.compliant,
+    section154_unaffected_draft_needs_no_section154_publication]
+
+/-- An affected draft published only after introduction fails section 154(2). -/
+def section154_affected_draft_published_too_late :
+    IntergovernmentalMunicipalSupport where
+  nationalGovernmentUsesLegislativeMeasures := True
+  nationalGovernmentUsesOtherMeasures := True
+  provincialGovernmentUsesLegislativeMeasures := True
+  provincialGovernmentUsesOtherMeasures := True
+  capacityToManageOwnAffairsSupportedAndStrengthened := True
+  capacityToExercisePowersSupportedAndStrengthened := True
+  capacityToPerformFunctionsSupportedAndStrengthened := True
+  draftAffectsLocalGovernmentStatusInstitutionsPowersOrFunctions := True
+  draftPublishedForPublicComment := True
+  draftPublishedBeforeIntroduction := False
+  organisedLocalGovernmentHasOpportunityToMakeRepresentations := True
+  municipalitiesHaveOpportunityToMakeRepresentations := True
+  otherInterestedPersonsHaveOpportunityToMakeRepresentations := True
+
+theorem section154_affected_draft_published_after_introduction_is_invalid :
+    ¬ section154_affected_draft_published_too_late.compliant := by
+  simp [IntergovernmentalMunicipalSupport.compliant,
+    section154_affected_draft_published_too_late]
 
 /-- Section 156: municipal administration of Part B Schedule 4/5 matters
 and matters assigned by national or provincial legislation. -/
