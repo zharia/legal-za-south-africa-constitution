@@ -90,3 +90,12 @@ These are not interchangeable. In particular, MODELLED, PROVED and REVIEWED do n
 The project is not complete until all constitutional sections, subsections, paragraphs, schedules, annexures, unnumbered operative text and relevant transitional provisions are accounted for; current-law wording is reconciled; material authorities and interpretive dependencies are recorded; semantic models and proof obligations are reviewed; and all known gaps, assumptions and limitations are visible.
 
 The final audit must be reproducible from the repository records and build scripts. No claim of exhaustive completion may exceed the evidence in those records.
+
+
+## Active audit scope — constitutional text and amendments only
+
+The active formalisation audit is limited to the Constitution of the Republic of South Africa, 1996, and enacted instruments that amend its text. Its inputs are the Constitution, Amendment Acts, commencement proclamations and errata, and express transitional, savings, repeal and consequential provisions in those constitutional instruments.
+
+Do not expand this audit into judicial decisions, precedent, case-law interpretation, legal commentary, ordinary implementing legislation, subordinate legislation, occupational regimes, policy, administrative practice or factual compliance. Do not introduce interpretive tests that are not stated in the constitutional text. Record unresolved textual or commencement-source conflicts as conflicts; do not resolve them through judicial research or unsupported inference.
+
+A proposed amendment Bill is not part of the operative Constitution or amendment replay. Preserve the pinned historical source corpus; reconcile it against enacted amendments through a separately traceable amendment history rather than silently rewriting source text. The active scope and ordered acceptance criteria are recorded in `lean/CONSTITUTION_TEXT_AMENDMENT_AUDIT.md`.
