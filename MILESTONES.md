@@ -4549,4 +4549,4 @@ The amendment-register guard had been enforcing judicial-history and Bill-memora
 - Added `AMENDMENT_A03_A06_A08_A12_RECONCILIATION.md` and `AMENDMENT_JUDICIAL_OVERLAYS.tsv`; indexed both in `lean/README.md`.
 - Exact-head Lean CI for this documentation/replay update is pending; no claim of build success is made until the run completes. The 1,555 PARTIAL clause records and the wider semantic audit remain open.
 
-- Follow-up precision correction: A08-06 now records 20 June 2002 as the Act's publication date and marks a separate Schedule commencement date as not specified in the Act text; its operation is classified as insertion only. The judicial overlay register retains the court-determined operational chronology separately.
+- Follow-up precision correction: A08-06 retains the canonical 20 June 2002 replay date, classifies the amendment operation as insertion only, and expressly notes that the Act has no separate commencement section; court-determined initial-window timing remains in the judicial overlay register.
