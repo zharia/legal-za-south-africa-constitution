@@ -2151,12 +2151,17 @@ accountable to Parliament and owe constitutional/reporting duties. -/
 theorem section92_collective_and_individual_accountability
     (a : CabinetAccountability) (h : a.compliant) :
     a.collectivelyAccountableToParliament ∧
-      a.individuallyAccountableToParliament := ⟨h.1, h.2.1⟩
+      a.individuallyAccountableToParliament :=
+  ⟨h.2.2.1, h.2.2.2.1⟩
 
 theorem section92_constitutional_conduct_and_regular_reporting
     (a : CabinetAccountability) (h : a.compliant) :
     a.actsInAccordanceWithConstitution ∧
-      a.fullAndRegularReportsToParliament := ⟨h.2.2.2.1, h.2.2.2.2⟩
+      a.reportsToParliament ∧ a.reportsAreFull ∧
+      a.reportsAreRegular ∧ a.reportsConcernMattersUnderControl :=
+  ⟨h.2.2.2.2.1, h.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.2.2⟩
 
 /-- Section 93: no more than two Deputy Ministers may be appointed from
 outside the Assembly. -/
@@ -2292,6 +2297,7 @@ theorem section95_minister_oath_taken_before_functions_is_valid :
     section95_minister_oath_taken_before_functions.valid := by
   simp [ExecutiveMemberOath.valid,
     section95_minister_oath_taken_before_functions,
+    section95_valid_minister_schedule2_oath_event,
     section95_valid_minister_schedule2_oath_event_is_valid]
 
 /-- Beginning ministerial functions without first taking the oath is
