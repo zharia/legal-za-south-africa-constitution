@@ -502,9 +502,39 @@ theorem section178_one_k_allows_each_officeholder_to_designate_alternate
     hAuthority, _, _, _, _⟩
   exact ⟨hJudge, hPremier, hAuthority⟩
 
-/-- Section 178(7): deputies act as automatic alternates for the
-Chief Justice and the President of the Supreme Court of Appeal when either
-is temporarily unable to serve on the Commission. -/
+/-- Section 178(7) as inserted by the Second Amendment (1998), before
+the Sixth Amendment's office-title substitutions. The two original routes
+must remain distinct from the later Chief Justice / SCA President wording. -/
+structure SecondAmendmentSection178Seven where
+  chiefJusticeTemporarilyUnable : Prop
+  deputyChiefJusticeActsAsAlternate : Prop
+  constitutionalCourtPresidentTemporarilyUnable : Prop
+  deputyPresidentOfConstitutionalCourtActsAsAlternate : Prop
+
+def SecondAmendmentSection178Seven.valid
+    (a : SecondAmendmentSection178Seven) : Prop :=
+  (a.chiefJusticeTemporarilyUnable →
+    a.deputyChiefJusticeActsAsAlternate) ∧
+  (a.constitutionalCourtPresidentTemporarilyUnable →
+    a.deputyPresidentOfConstitutionalCourtActsAsAlternate)
+
+theorem second_amendment_section178_seven_deputy_chief_justice_acts_when_required
+    (a : SecondAmendmentSection178Seven)
+    (h : a.valid)
+    (hUnable : a.chiefJusticeTemporarilyUnable) :
+    a.deputyChiefJusticeActsAsAlternate :=
+  h.1 hUnable
+
+theorem second_amendment_section178_seven_deputy_constitutional_court_president_acts_when_required
+    (a : SecondAmendmentSection178Seven)
+    (h : a.valid)
+    (hUnable : a.constitutionalCourtPresidentTemporarilyUnable) :
+    a.deputyPresidentOfConstitutionalCourtActsAsAlternate :=
+  h.2 hUnable
+
+/-- Section 178(7) after the Sixth Amendment's office-title substitutions:
+deputies act as automatic alternates for the Chief Justice and the President
+of the Supreme Court of Appeal when either is temporarily unable to serve. -/
 structure JudicialServiceCommissionDeputyAlternates where
   chiefJusticeTemporarilyUnable : Prop
   deputyChiefJusticeActsAsAlternate : Prop
@@ -532,12 +562,13 @@ theorem section178_seven_deputy_sca_president_acts_when_required
     a.deputyPresidentOfSupremeCourtOfAppealActsAsAlternate :=
   h.2 hUnable
 
-/-- The original-member categories for which section 178(8) permits an
-alternate designation. The President is the appointing authority for
-presidentially appointed members; the other categories follow their
-constitutionally specified designating/nominating authority. -/
+/-- The four member categories expressly covered by section 178(8):
+the President's appointees under subsection (1)(c), practising advocates
+under (e), practising attorneys under (f), and law teachers under (g).
+The Judge President category in (d) and the conditional members under (k)
+are not included in this subsection's enumerated appointment route. -/
 inductive JudicialServiceCommissionAlternateCategory where
-  | judgePresidentDesignee
+  | presidentiallyAppointedMember
   | practisingAdvocate
   | practisingAttorney
   | lawTeacher
