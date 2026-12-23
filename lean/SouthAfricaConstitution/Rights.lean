@@ -1999,7 +1999,7 @@ theorem harksen_unlisted_integrated_assessment_requires_qualifying_ground
 
 theorem harksen_unlisted_integrated_assessment_uses_same_discrimination_finding
     (a : HarksenUnspecifiedGroundIntegratedAssessment)
-    (h : a.supportsUnfairDiscrimination) :
+    (_h : a.supportsUnfairDiscrimination) :
     a.unfairnessAssessment.discriminationEstablished =
       a.groundAssessment.discriminationEstablished :=
   a.discriminationAssessmentMatches
