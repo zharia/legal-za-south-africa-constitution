@@ -950,8 +950,9 @@ theorem section127_referendum_must_follow_national_legislation
     (hReferendum :
       e.function = .callReferendumUnderNationalLegislation) :
     e.referendumInAccordanceWithNationalLegislation := by
-  cases hReferendum
-  exact h.2
+  have hRoute := h.2
+  rw [hReferendum] at hRoute
+  exact hRoute
 
 /-- A referendum exercise with a constitutional/legislative source and
 compliance with national legislation is valid. -/
