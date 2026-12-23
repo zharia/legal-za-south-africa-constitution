@@ -349,6 +349,48 @@ collapse the distinct section 8(3) common-law development or section 8(4)
 juristic-person entitlement inquiries into the same test.
 
 
+## Section 9(1)–(2): equality guarantees and remedial measures
+
+Section 9(1) is represented as three independent guarantees, each with
+universal personal scope. The three projection theorems establish the
+guarantee for an arbitrary member of the model's person type. Separate
+counterexample witnesses establish that none of the three propositions
+logically entails either of the other two; the aggregate conjunction is not
+used as a substitute for the individual limbs.
+
+Section 9(2)'s first sentence is represented as a normative inclusion of
+full and equal enjoyment of every right and freedom within equality's
+content. It is deliberately distinct from a factual proposition that a
+person already enjoys a particular right fully and equally. A negative
+witness records that distinction.
+
+The remedial-measure representation now makes the text's alternatives
+operative rather than decorative:
+
+- EqualityAdvancementBeneficiary Person distinguishes one named person
+  from a non-empty category of persons.
+- EqualityAdvancementMeasureForm distinguishes legislative measures from
+  other measures.
+- The measure's target beneficiaries must be disadvantaged by unfair
+  discrimination and fall within the measure's design to protect or advance.
+- Qualification (authorised) and constitutional permission (mayBeTaken)
+  are distinct propositions connected by an explicit permission rule.
+  Actual adoption (actuallyTaken) is separate again.
+- Counterexample witnesses demonstrate that a category can contain multiple
+  persons and that a permitted qualifying measure need not actually be
+  adopted.
+
+The Van Heerden three-limb internal test remains a separate doctrinal
+assessment. It is not substituted for the bare text model, and the model
+continues to record that strict necessity is not an additional limb. None of
+these declarations decides whether a real measure satisfies the criteria;
+that requires the relevant evidence and legal assessment.
+
+CI guards the three Section 9(1) non-entailment witnesses and the Section
+9(2) non-achievement, non-adoption and category-cardinality witnesses.
+These guards preserve the audited distinctions; they do not establish
+factual application or legal completeness.
+
 ## Section 9(3)–(5): discrimination
 
 The equality model distinguishes actor classification, the source of a
