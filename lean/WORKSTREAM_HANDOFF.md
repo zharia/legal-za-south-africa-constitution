@@ -12,10 +12,10 @@ Do not claim the Constitution is fully formalised until every operative provisio
 
 - Repository: zharia/legal-za-south-africa-constitution
 - Branch: master
-- Latest substantive code commit: 023bc6f5eddac32fd863dee754478ab93f8bdc33 (section 89; also includes corrected section 86/87/88 code).
-- Latest audit commit: dadcd9da84a018087da535e26c787c5ed1b39ef3.
-- Latest remediation-queue commit: 2278e1e0d63978d2e595d909bcfc3369322fb8a2.
-- Latest progress-documentation commit: 61ea31a9debf76ec4805d70cd226e24a3ce8e171.
+- Latest substantive code commit: 3997af58f0a5f8981908363f3ce185240a8ab80 (section 90).
+- Latest audit commit: dd21c3e34f05aabc3ab10dfe722e5f03f09c064c.
+- Latest remediation-queue commit: 615274a0ff0982a79e9aba901cdcc7da1f8eadeb.
+- Latest progress-documentation commit: 2b168bfbfef1e53baf18ba28a7e847dbe0bdad56.
 - Latest handoff commit: 811ca7d5ebda0404049edfa0aa543fdc883d1d9e.
 - Handoff and README links: handoff created at 713c41f47d6f2a93c7996899db04594cead67c3e; README linked at e3a31049caf9f177d3bbc7241e652e4a443e2088; handoff advanced at 033d84f661998ef5779f962796cd949df25dfed2.
 - Section 85 exact-head Lean CI passed: workflow 51416188470 on code commit 5b1c5ccd1c0ac1fad2eafb06c1bdbe0657db9a0b; deploy workflow 51416189790 also passed.
@@ -45,6 +45,18 @@ File: lean/SouthAfricaConstitution/Executive.lean
 - Added a malformed-process countermodel that omits the required call for nominations. Added theorem anchors and positive/negative examples for election occasion, Assembly-member eligibility, presiding authority, the 30-day deadline and Schedule 3 binding.
 - Updated all three section 86 audit rows and synchronized all three remediation-queue entries.
 - Section 86 remains PARTIAL because the Chief Justice's actual prescribed rules and their factual application require current-source and legal review. Exact-head CI for the typed Schedule 3 integration is pending.
+
+### Chapter 5 — section 90
+
+File: lean/SouthAfricaConstitution/Executive.lean
+
+- Tightened the succession order so a lower source cannot act while a higher source is available; the selected source must itself be available and duly designated.
+- Made the Speaker's provisional role exact: continues while the Assembly has not designated another member, and must stop once it has.
+- Split Schedule 2 oath commitments from the timing condition. This makes section 90(4)'s prior-oath dispensation effective rather than requiring a new oath in every Acting President term.
+- Bound the waiver to the same inter-election period and made it expire when the next elected President assumes office.
+- Added countermodels for skipping an available Deputy President, the Speaker continuing/stopping at the wrong time, valid prior-oath reliance, expired waiver, a new oath after the next President assumes, and unnecessary repetition within the same period.
+- Updated all eight section 90 audit rows and synchronized all eight remediation-queue entries.
+- Section 90 remains PARTIAL pending factual availability/designation/oath evidence and current-law review. Exact-head CI pending.
 
 ### Chapter 5 — section 89
 
@@ -109,27 +121,27 @@ File: lean/SouthAfricaConstitution/Executive.lean
 
 ## Mandatory next task — start here
 
-### Task 1: Complete section 90 — Acting President
+### Task 1: Complete section 92 — Cabinet accountability and responsibilities
 
 Relevant files:
-- Source: en/05.md, section 90.
-- Model: lean/SouthAfricaConstitution/Executive.lean, ActingPresidentSource, actingPresidentOrder, ActingPresidentSuccession, ActingPresidentAuthority, and section90_* theorem anchors.
-- Schedule 2: Schedule2PresidentOath and its officeholder binding for President/Acting President.
-- Audit: lean/CHAPTER5_CLAUSE_AUDIT.tsv, section 90 rows.
-- Queue: lean/CLAUSE_REMEDIATION_QUEUE.tsv, chapter 5 / section 90.
+- Source: en/05.md, section 92.
+- Model: lean/SouthAfricaConstitution/Executive.lean, CabinetAccountability and CabinetAccountability.compliant.
+- Audit: lean/CHAPTER5_CLAUSE_AUDIT.tsv, section 92 rows.
+- Queue: lean/CLAUSE_REMEDIATION_QUEUE.tsv, chapter 5 / section 92.
+- Cross-references: sections 91, 93, 95, 96, 101 and the relevant parliamentary reporting mechanisms.
 
 Required work:
-1. Read all of section 90 and inspect the complete existing succession, authority, oath and repeat-oath models and their dependent proofs.
-2. Verify the three triggers independently: President absent from the Republic; otherwise unable to fulfil presidential duties; vacancy in the office.
-3. Verify the exact succession order: Deputy President; Minister designated by President; Minister designated by other Cabinet members; Speaker provisionally until the National Assembly designates another of its members. Ensure lower-priority sources cannot displace an available higher-priority source, and ensure the Speaker's authority ends on designation.
-4. Verify subsection (2): an Acting President has the responsibilities, powers and functions of the President. Check whether the model distinguishes authority from eligibility/selection to act.
-5. Verify subsection (3): the Schedule 2 oath/affirmation must be taken before assuming presidential responsibilities, powers and functions, and the officeholder must be Acting President.
-6. Verify subsection (4): a person who has already sworn/affirmed as Acting President need not repeat the procedure for subsequent acting terms during the period ending when the next elected President assumes office. Do not extend this dispensation beyond that period or to a different person.
-7. Add positive and negative countermodels for each trigger, each succession transition, premature/late oath, wrong oath officeholder, and repeated oath inside/outside the permitted period.
-8. Update every section 90 audit row, synchronize matching queue rows, add a dated progress entry and update this handoff.
-9. Run whole-project Lean CI and repository guards on the exact resulting head; fix failures before proceeding to section 92 (section 91 and 93 already have prior substantive models but still require any outstanding review).
+1. Read the complete authoritative section 92 text and inspect the current CabinetAccountability model, declarations, audit and queue entries.
+2. Separate subsection (1)'s responsibility for powers/functions assigned by the President (Deputy President and Ministers) from subsection (2)'s collective and individual accountability of Cabinet members to Parliament.
+3. Formalise subsection (3)(a)'s mandatory requirement that Cabinet members act in accordance with the Constitution.
+4. Formalise subsection (3)(b)'s full and regular reporting duty to Parliament concerning matters under each member's control. Preserve the “full” and “regular” dimensions separately; do not reduce them to an unqualified reporting Boolean.
+5. Distinguish individual from collective accountability and identify which actors are covered by each limb. Do not silently extend Cabinet-member duties to every public official or omit the Deputy President/Ministers.
+6. Add positive and negative countermodels for omission of an assignment, lack of individual accountability, lack of collective accountability, unconstitutional conduct, incomplete reporting and irregular reporting. Prove that individual accountability does not entail collective accountability and vice versa.
+7. Check related sections and current parliamentary reporting legislation/case law without importing contested propositions as constitutional text.
+8. Update every section 92 audit row, synchronize matching queue rows, add a dated progress entry and update this handoff.
+9. Run whole-project Lean CI and repository guards on exact resulting head; fix failures before proceeding to section 94 (sections 91 and 93 have existing models but still need any residual review).
 
-## Ordered continuation after section 89
+## Ordered continuation after section 92
 
 Proceed sequentially through the remaining Chapter 5 provisions:
 
@@ -138,7 +150,7 @@ Proceed sequentially through the remaining Chapter 5 provisions:
 3. Section 89 — removal: grounds, supporting vote threshold, procedural distinction between removal and no-confidence, and consequences.
 4. Section 90 — Acting President: succession order, eligibility, time limits and oath/non-repetition rules.
 2. Sections 92–99 — accountability, Deputy Ministers, Cabinet appointment/removal and functions, Cabinet meetings/decisions, assignment/delegation and transfer of functions. Audit each subsection; do not conflate appointment, assignment, delegation and transfer.
-3. Section 102 — no confidence: distinguish Cabinet-excluding-President and President motions, absolute majority, distinct legal consequences, and procedural scope.
+2. Section 102 — no confidence: distinguish Cabinet-excluding-President and President motions, absolute majority, distinct legal consequences, and procedural scope.
 
 For each section: read source → inspect current Lean model → identify missing/incorrect semantics → implement definitions/theorems/countermodels → update clause audit → synchronize queue → update lean/PROGRESS.md and this handoff → exact-head CI → continue.
 
