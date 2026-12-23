@@ -1304,3 +1304,6 @@ The duplicate `Section9ActorBoundGroundedClaim` type has been removed. Its two r
 
 
 The cleanup and guard changes passed full Lean CI on commit `b4b312fc9bb0277f38eb11765895035878ac66a6` ([workflow 51261062863](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51261062863)). The superseded actor-bound type is absent; the two retained section 8(2) theorem anchors consume the evidence-bearing claim. The older integrated claim/assessment declarations are documented in source as historical compatibility abstractions. Deployment pre-check succeeded; the deployment job was skipped.
+
+
+The source comments were corrected and compiled on `de878a2a7a55551e4e7a34e22071242e6c45d9b0`; full Lean CI passed in [workflow 51261225108](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51261225108). The evidence-bearing claim is the canonical clause-wrapper path; the integrated model is historical compatibility only.
