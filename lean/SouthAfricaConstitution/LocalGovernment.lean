@@ -1519,7 +1519,7 @@ theorem section158_other_council_membership_requires_different_category
     (m : MunicipalCouncilMembership) (h : m.eligible) :
     ¬ m.memberOfAnotherMunicipalCouncil ∨
       m.representsCouncilInDifferentCategoryMunicipality :=
-  h.2.2.2.2.2.2
+  h.2.2.2.2.2.2.2.2
 
 /-- Section 158(2): the candidacy exception is confined to the four
 specified incompatibility classes and cannot override subsection (1)(c). -/
