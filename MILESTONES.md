@@ -4630,3 +4630,8 @@ The amendment-register guard had been enforcing judicial-history and Bill-memora
 ## 23 December 2026 — Section 18 source-level formalisation
 
 Section 18 now has a minimal Lean representation of its universal freedom-of-association entitlement, indexed by person and association, with a theorem projecting the universal guarantee. The Chapter 2 audit and remediation queue now include section 18. This is textual formalisation only: positive/negative dimensions, scope, permissible regulation, case-law interpretation, remedies, current-law concordance and fact-specific application remain open. The audit row remains PARTIAL/OPEN and HISTORICAL_SOURCE_ONLY. Exact-head Lean CI has not been verified; no compilation claim is made.
+
+
+## 23 December 2026 — Section 19 political-rights formalisation
+
+Section 19 now has a clause-specific Lean model that distinguishes citizen political-choice freedoms, citizen election entitlements and adult-citizen voting/candidacy rights. The three political choices are enumerated and proved distinct/source-ordered; theorem projections preserve the holder qualifications and the secret-ballot and office-holding-if-elected elements. The audit and remediation queue record remaining legal-status, electoral-system, doctrinal, current-law and application work. The row remains PARTIAL/OPEN and HISTORICAL_SOURCE_ONLY. Exact-head Lean CI is pending; no compilation claim is made.
