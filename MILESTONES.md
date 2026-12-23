@@ -4170,3 +4170,10 @@ Section 22 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The numbered Chapter 2 audi
 
 
 The follow-on choice-impact evidence refinement is also verified: Lean workflow [51335666403](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51335666403) passed on commit `e2737a850109bc227bba333179bf11f8d73e0ed2`. The model now distinguishes formal legal barriers from effective limits on occupational choice and requires an explicit objective-assessment premise. All 37 Lean targets and repository guards passed; six source-heading defects remain open.
+
+
+## 23 December 2026 — Section 22 statutory audit: Health Professions Act
+
+The first bounded occupational-regime audit is now documented in `lean/SECTION22_OCCUPATIONAL_REGIME_AUDIT.md` with an instrument register at `lean/SECTION22_OCCUPATIONAL_REGIME_REGISTER.tsv`. It identifies HPA training, registration, qualification, suspension/removal, scope and rule-making provisions for further review; logs the conflicting commencement metadata for the principal Act and its 2007 Amendment Act; and records that the NHI Act 20 of 2023 Schedule amendment to HPA s 53 is not treated as operative until the commencement proclamation required by s 59 is located. Five section 22 Constitutional Court authorities have been added to the case-law register with bounded propositions and explicit limitations.
+
+The 2026 HPA subordinate-instrument inventory is a discovery list only. Full Gazette-level instrument verification and the remaining health-profession statutes are outstanding. Section 22 and the HPA statutory review remain PARTIAL. CI verification is pending for this documentation/register increment.
