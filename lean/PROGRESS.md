@@ -4389,3 +4389,14 @@ Inspected the Eleventh Amendment Gazette page images. The s 100 amendment is exp
 - No Lean declarations or pinned constitutional transcriptions changed. No judicial decisions, legal commentary or ordinary implementing legislation were consulted.
 - Integrated Lean and deployment workflows for the preceding source-image tranche passed on commit `249eb9b872f20263d257a5198143b0b801e1f318`: runs [51364278849](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51364278849) and [51364280064](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51364280064). These runs predate this documentation update and do not verify the present commit.
 - Next: expand the concordance to exact amendment instruction wording and source spans, then reconcile each target against the 101-effect replay and Lean declarations. Preserve the distinction between source transcription, amendment provenance, model coverage and proof status.
+
+
+## 23 December 2026 — Eleventh Amendment exact-text and section 139 model correction
+
+- Reconciled Act 3 of 2003 sections 1–4 against official Gazette 24744, printed pages 3–8, and replay effects A11-01 through A11-04.
+- Added `lean/ELEVENTH_AMENDMENT_EXACT_TEXT_RECONCILIATION.md` with Act-section, source-page/source-line, replay-row and Lean-declaration mapping.
+- Found and corrected a semantic overbreadth in the section 139(5) model: dissolution now uses the exact trigger of inability/failure to approve necessary legislative measures; the non-dissolution implementation fallback now carries the constitutional extent limitation.
+- Preserved the existing separate section 139 routes for ordinary intervention, exceptional dissolution, budget failure, financial crisis/admitted inability, seven-day notice and national fallback.
+- No historical source transcription or replay row was rewritten. The correction changes the Lean model only; exact text-equality automation remains outstanding.
+- Official Gazette source: https://www.justice.gov.za/legislation/acts/const11th-2003gg.pdf. Source hashes remain uncomputed.
+- CI verification is required before this correction is marked verified.

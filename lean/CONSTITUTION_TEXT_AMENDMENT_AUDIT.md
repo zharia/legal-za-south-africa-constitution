@@ -137,3 +137,8 @@ The commencement-instrument gap for this tranche has been closed at the instrume
 The exact Gazette issue identifiers, proclamation numbers, operative dates and section lists were cross-checked against the Gazette-text transcriptions linked in `SECTION51_230A_SCHEDULE6A_SIXTH_TO_ELEVENTH_CONCORDANCE.md`. Those transcriptions are hosted by Wikisource and are not official-domain downloads. The official-domain copy requirement and exact source-byte hashes therefore remain outstanding. This is a source-provenance limitation, not an unresolved commencement date.
 
 No constitutional transcription or Lean declaration was changed. No judicial decision, external interpretation or ordinary implementing statute was used.
+
+
+## Eleventh Amendment exact-text tranche — 23 December 2026
+
+The Gazette text of Act 3 of 2003 was reconciled at printed pages 3–8 against replay effects A11-01 through A11-04 and their existing Lean targets. The four instructions are now mapped by Act section, Gazette page/source span, replay ID and Lean declaration in `lean/ELEVENTH_AMENDMENT_EXACT_TEXT_RECONCILIATION.md`. The source text confirms the Eleventh Amendment's four targets: s 76(4)(b), s 100, s 103(1)(g) and replacement s 139(1)–(8). A material precision defect was found in the s 139(5) model: its recovery-plan dissolution trigger was broader than the enacted requirement for failure to approve necessary legislative measures, and the provincial implementation fallback lacked the express extent limitation. Both conditions have been made explicit in the Lean structure. This tranche does not claim verbatim equality or complete semantic coverage.

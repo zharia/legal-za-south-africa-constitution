@@ -4375,3 +4375,12 @@ The final documentation corrections were also verified by [CI 51340942794](https
 **Evidence qualification:** exact operative proclamation text and Gazette identity have been cross-checked against Gazette transcriptions linked from the Sixth-to-Eleventh concordance. Those copies are hosted by Wikisource rather than a government domain. Official-domain copies and source-byte hashes remain outstanding; no cryptographic source verification is claimed.
 
 **Next gate:** exact replacement/insertion wording and Gazette page spans for each target, followed by target-to-effect-row-to-Lean-declaration reconciliation and mechanical text-equality tests. Continue the chronological amendment audit with the Thirteenth through Seventeenth Amendments after this tranche's exact-text work is established.
+
+
+## 23 December 2026 — Eleventh Amendment exact-text reconciliation
+
+- Added the exact Act-section → Gazette page/source span → replay row → Lean declaration mapping for Act 3 of 2003 sections 1–4.
+- Corrected the section 139(5)(b) dissolution trigger to require failure to approve necessary legislative measures giving effect to the recovery plan.
+- Added the section 139(5)(c) limit that provincial assumption of implementation extends only as far as the municipality cannot or does not otherwise implement the recovery plan.
+- Remaining acceptance work: verify the updated Lean build; add positive/negative proofs for the two narrowed predicates; perform exact-text checks for the complete Sixth–Eleventh target set; acquire and hash original commencement Gazette binaries; then continue the Thirteenth–Seventeenth Amendment concordances.
+- No branches or pull requests created; work remains on `master`.

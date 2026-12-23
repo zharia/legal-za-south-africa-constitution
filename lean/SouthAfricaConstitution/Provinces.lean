@@ -936,11 +936,13 @@ structure ProvincialLocalGovernmentIntervention where
   recoveryPlanImposed : Prop
   recoveryPlanPreparedUnderNationalLaw : Prop
   recoveryPlanBindsOnlyToExtentNecessary : Prop
-  municipalityFailsToAdoptRecoveryMeasures : Prop
+  councilCannotOrDoesNotApproveNecessaryRecoveryLegislativeMeasures : Prop
   councilDissolvedForRecoveryPlan : Prop
   recoveryPlanAdministratorUntilNewCouncil : Prop
   recoveryPlanTemporaryBudgetOrRevenueOrOtherMeasuresApproved : Prop
   provincialExecutiveAssumesRecoveryImplementation : Prop
+  recoveryImplementationLimitedToMunicipalInabilityOrNonImplementation : Prop
+  recoveryImplementationLimitedToMunicipalInabilityOrNonImplementation : Prop
   subsection4Or5NoticeWithinSevenDays : Prop
   provincialExecutiveCannotOrDoesNotOrInadequatelyExercisesPowers : Prop
   nationalExecutiveMustInterveneIfProvinceFails : Prop
@@ -975,12 +977,13 @@ def ProvincialLocalGovernmentIntervention.valid
     i.municipalityAdmitsInabilityToMeetObligations) →
     i.recoveryPlanImposed ∧ i.recoveryPlanPreparedUnderNationalLaw ∧
     i.recoveryPlanBindsOnlyToExtentNecessary) ∧
-  (i.municipalityFailsToAdoptRecoveryMeasures →
+  (i.councilCannotOrDoesNotApproveNecessaryRecoveryLegislativeMeasures →
     (i.councilDissolvedForRecoveryPlan ∧
       i.recoveryPlanAdministratorUntilNewCouncil ∧
       i.recoveryPlanTemporaryBudgetOrRevenueOrOtherMeasuresApproved) ∨
     (¬ i.councilDissolvedForRecoveryPlan ∧
-      i.provincialExecutiveAssumesRecoveryImplementation)) ∧
+      i.provincialExecutiveAssumesRecoveryImplementation ∧
+      i.recoveryImplementationLimitedToMunicipalInabilityOrNonImplementation)) ∧
   ((i.budgetOrRevenueApprovalFailure ∨
     i.financialCrisisOrSeriousPersistentMaterialBreach ∨
     i.municipalityAdmitsInabilityToMeetObligations) →
