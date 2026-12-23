@@ -274,11 +274,15 @@ structure Section12PositiveStateProtectionAssessment where
   natureSeverityAndLikelihoodOfRiskAssessed : Prop
   riskTimeframeAndImmediacyAssessed : Prop
   stateKnowledgeOrReasonableForeseeability : Prop
+  stateKnowledgeAssessmentCompleted : Prop
   constitutionalOrStatutoryMandateIdentified : Prop
+  mandateAssessmentCompleted : Prop
   institutionalControlAndFunctionAssessed : Prop
   reasonableProtectiveMeasuresAvailable : Prop
+  availableMeasuresAssessmentCompleted : Prop
   operationalResourcesAndPrioritiesAssessed : Prop
   protectiveMeasuresTaken : Prop
+  protectiveMeasuresTakenAssessed : Prop
   reasonablenessOfMeasuresAssessed : Prop
   alternativeAccountabilityOrRemedyAssessed : Prop
   positiveConstitutionalDutyEstablished : Prop
@@ -298,12 +302,12 @@ def Section12PositiveStateProtectionAssessment.contextualReviewComplete
   a.specificPersonOrClassRiskAssessed ∧
   a.natureSeverityAndLikelihoodOfRiskAssessed ∧
   a.riskTimeframeAndImmediacyAssessed ∧
-  a.stateKnowledgeOrReasonableForeseeability ∧
-  a.constitutionalOrStatutoryMandateIdentified ∧
+  a.stateKnowledgeAssessmentCompleted ∧
+  a.mandateAssessmentCompleted ∧
   a.institutionalControlAndFunctionAssessed ∧
-  a.reasonableProtectiveMeasuresAvailable ∧
+  a.availableMeasuresAssessmentCompleted ∧
   a.operationalResourcesAndPrioritiesAssessed ∧
-  a.protectiveMeasuresTaken ∧
+  a.protectiveMeasuresTakenAssessed ∧
   a.reasonablenessOfMeasuresAssessed ∧
   a.alternativeAccountabilityOrRemedyAssessed
 
@@ -330,11 +334,15 @@ theorem section12_positive_state_duty_is_separate_from_private_violence :
     natureSeverityAndLikelihoodOfRiskAssessed := False
     riskTimeframeAndImmediacyAssessed := False
     stateKnowledgeOrReasonableForeseeability := False
+    stateKnowledgeAssessmentCompleted := False
     constitutionalOrStatutoryMandateIdentified := False
+    mandateAssessmentCompleted := False
     institutionalControlAndFunctionAssessed := False
     reasonableProtectiveMeasuresAvailable := False
+    availableMeasuresAssessmentCompleted := False
     operationalResourcesAndPrioritiesAssessed := False
     protectiveMeasuresTaken := False
+    protectiveMeasuresTakenAssessed := False
     reasonablenessOfMeasuresAssessed := False
     alternativeAccountabilityOrRemedyAssessed := False
     positiveConstitutionalDutyEstablished := False
@@ -355,11 +363,15 @@ theorem section12_positive_state_duty_can_address_private_violence :
     natureSeverityAndLikelihoodOfRiskAssessed := True
     riskTimeframeAndImmediacyAssessed := True
     stateKnowledgeOrReasonableForeseeability := True
+    stateKnowledgeAssessmentCompleted := True
     constitutionalOrStatutoryMandateIdentified := True
+    mandateAssessmentCompleted := True
     institutionalControlAndFunctionAssessed := True
     reasonableProtectiveMeasuresAvailable := True
+    availableMeasuresAssessmentCompleted := True
     operationalResourcesAndPrioritiesAssessed := True
     protectiveMeasuresTaken := False
+    protectiveMeasuresTakenAssessed := False
     reasonablenessOfMeasuresAssessed := True
     alternativeAccountabilityOrRemedyAssessed := True
     positiveConstitutionalDutyEstablished := True
@@ -396,11 +408,15 @@ theorem section12_positive_state_contextual_factors_do_not_automatically_establi
     natureSeverityAndLikelihoodOfRiskAssessed := True
     riskTimeframeAndImmediacyAssessed := True
     stateKnowledgeOrReasonableForeseeability := True
+    stateKnowledgeAssessmentCompleted := True
     constitutionalOrStatutoryMandateIdentified := True
+    mandateAssessmentCompleted := True
     institutionalControlAndFunctionAssessed := True
     reasonableProtectiveMeasuresAvailable := True
+    availableMeasuresAssessmentCompleted := True
     operationalResourcesAndPrioritiesAssessed := True
-    protectiveMeasuresTaken := True
+    protectiveMeasuresTaken := False
+    protectiveMeasuresTakenAssessed := True
     reasonablenessOfMeasuresAssessed := True
     alternativeAccountabilityOrRemedyAssessed := True
     positiveConstitutionalDutyEstablished := False
@@ -422,11 +438,15 @@ theorem section12_positive_state_duty_breach_does_not_alone_establish_damages :
     natureSeverityAndLikelihoodOfRiskAssessed := True
     riskTimeframeAndImmediacyAssessed := True
     stateKnowledgeOrReasonableForeseeability := True
+    stateKnowledgeAssessmentCompleted := True
     constitutionalOrStatutoryMandateIdentified := True
+    mandateAssessmentCompleted := True
     institutionalControlAndFunctionAssessed := True
     reasonableProtectiveMeasuresAvailable := True
+    availableMeasuresAssessmentCompleted := True
     operationalResourcesAndPrioritiesAssessed := True
     protectiveMeasuresTaken := False
+    protectiveMeasuresTakenAssessed := False
     reasonablenessOfMeasuresAssessed := True
     alternativeAccountabilityOrRemedyAssessed := True
     positiveConstitutionalDutyEstablished := True
