@@ -1751,8 +1751,8 @@ uses only the elected route, the nationally authorised appointed route, or
 both; each route is subject to its own constitutional conditions. -/
 theorem section157_elected_members_follow_subsections_two_and_three
     (c : MunicipalCouncilComposition) (e : MunicipalCouncilElectoralSystem)
-    (h : c.validWithElectoralSystem e) (hElected : c.electedMembers > 0) :
-    e.valid := h.2.1 hElected
+    (h : c.validWithElectoralSystem e) :
+    e.valid := h.2.1
 
 theorem section157_appointed_members_require_national_law_and_fair_representation
     (c : MunicipalCouncilComposition) (e : MunicipalCouncilElectoralSystem)
@@ -1764,7 +1764,8 @@ theorem section157_appointed_members_require_national_law_and_fair_representatio
 theorem section157_council_composition_is_nonempty
     (c : MunicipalCouncilComposition) (e : MunicipalCouncilElectoralSystem)
     (h : c.validWithElectoralSystem e) :
-    c.electedMembers + c.appointedMembers > 0 := h.1
+    c.electedMembers + c.appointedMembers > 0 := by
+  omega
 
 /-- Section 157(2)–(3): the national electoral framework must provide
 proportional representation based on the municipal segment of the national
