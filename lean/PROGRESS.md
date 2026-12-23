@@ -1,3 +1,11 @@
+## 23 December 2026 — Dental Technicians Act amendment reconciliation and formalisation
+
+- Reconciled Dental Technicians Amendment Act 43 of 1997 (commenced 3 October 1997) and Act 24 of 2004. The 1997 Act substituted ss 16, 17, 18 and 27. Crucially, the operative s 27(6) independent-practice condition is a National Higher Diploma in Dental Technology, not the original 1979 Act's three-year employment condition; the 1997 amendment includes grandfathering.
+- Act 24 of 2004 is only partially commenced on the official record: ss 3 and 4 commenced 28 February 2007. Its insertion of s 23A for informally trained persons (s 2) and related provisions are not treated as operative without commencement evidence.
+- Added `DentalTechniciansActSection27RegistrationGate`, `DentalTechniciansActSection27IndependentPracticeGate` and `DentalTechniciansIndependentPracticeImpactAssessment` to `Rights/Detailed.lean`. The model preserves s 27(9) exceptions and the independent-practice diploma/grandfathering condition. The section 22 evidence bridge requires an explicit objective impact premise and actual intention to practise independently.
+- This is a bounded transcription; the current rules, remaining amendments, full registration criteria and constitutionality of the independent-practice condition remain open.
+- Integrated CI for code commit `7155c851f246b5b10c546243aac3606afebd861a` has been triggered; verification pending.
+
 ## 23 December 2026 — Dental technology and traditional health practitioner regimes mapped
 
 - Added the Dental Technicians Act 19 of 1979 and Traditional Health Practitioners Act 22 of 2007 to the Section 22 occupational-regime audit and instrument register.
