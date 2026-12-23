@@ -1,3 +1,10 @@
+## 23 December 2026 — HPA qualification clause mapping
+
+- GN7893/2026 now clause-mapped: optometrist registration requires listed qualification plus the Professional Board's national examination; GN7442 remains a separate additional-qualification registration instrument.
+- GN8010/2026 now clause-mapped: pre-publication dental assistants may apply for registration and the Board may exempt them from GN R338/2005 regulation 2(1). This is discretionary transitional relief, not automatic registration.
+- GN7925/2026 physiotherapy scope proposal captured at substantive level, including its proposed repeal of the 1976 scope regulations. It remains non-operative despite the comment deadline passing; no final notice located.
+- GN7781/2026 official notice page located, but no attachment exposed; source text and clauses remain pending. No Lean declaration added; integrated validation not yet complete.
+
 ## 23 December 2026 — HPA, Allied Health and Dental Technicians Gazette inventory expanded
 
 - Added the May 2026 health notices to the instrument register and corrected the Notice 7445/7446 numbering error: 7445 is the Allied Health acupuncture scope regulation; 7446 is a Medicines Act schedule notice. The source register now includes 7445.
