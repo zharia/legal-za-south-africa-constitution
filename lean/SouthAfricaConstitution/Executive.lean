@@ -653,19 +653,207 @@ def CabinetComposition.valid (c : CabinetComposition) : Prop :=
   c.presidentMayDismissDeputyPresidentOrMinister ∧
   c.deputyPresidentAssistsPresidentInGovernmentFunctions
 
-/-- Section 92: collective and individual accountability and reporting. -/
+/-- Section 92: assignments, Cabinet accountability, constitutional
+conduct and full/regular reporting are represented as distinct obligations. -/
 structure CabinetAccountability where
+  deputyPresidentAssignmentMadeByPresident : Prop
+  ministersAssignmentMadeByPresident : Prop
+  deputyPresidentResponsibleForAssignedFunctions : Prop
+  ministersResponsibleForAssignedFunctions : Prop
   collectivelyAccountableToParliament : Prop
   individuallyAccountableToParliament : Prop
-  powersAndFunctionsAssignedByPresident : Prop
   actsInAccordanceWithConstitution : Prop
-  fullAndRegularReportsToParliament : Prop
+  reportsToParliament : Prop
+  reportsAreFull : Prop
+  reportsAreRegular : Prop
+  reportsConcernMattersUnderControl : Prop
 
 def CabinetAccountability.compliant (a : CabinetAccountability) : Prop :=
+  (a.deputyPresidentAssignmentMadeByPresident →
+    a.deputyPresidentResponsibleForAssignedFunctions) ∧
+  (a.ministersAssignmentMadeByPresident →
+    a.ministersResponsibleForAssignedFunctions) ∧
   a.collectivelyAccountableToParliament ∧
   a.individuallyAccountableToParliament ∧
-  a.powersAndFunctionsAssignedByPresident ∧
-  a.actsInAccordanceWithConstitution ∧ a.fullAndRegularReportsToParliament
+  a.actsInAccordanceWithConstitution ∧
+  a.reportsToParliament ∧ a.reportsAreFull ∧
+  a.reportsAreRegular ∧ a.reportsConcernMattersUnderControl
+
+theorem section92_deputy_president_responsible_for_presidential_assignments
+    (a : CabinetAccountability) (h : a.compliant)
+    (hAssigned : a.deputyPresidentAssignmentMadeByPresident) :
+    a.deputyPresidentResponsibleForAssignedFunctions :=
+  h.1 hAssigned
+
+theorem section92_ministers_responsible_for_presidential_assignments
+    (a : CabinetAccountability) (h : a.compliant)
+    (hAssigned : a.ministersAssignmentMadeByPresident) :
+    a.ministersResponsibleForAssignedFunctions :=
+  h.2.1 hAssigned
+
+theorem section92_cabinet_collectively_accountable_to_parliament
+    (a : CabinetAccountability) (h : a.compliant) :
+    a.collectivelyAccountableToParliament := h.2.2.1
+
+theorem section92_cabinet_individually_accountable_to_parliament
+    (a : CabinetAccountability) (h : a.compliant) :
+    a.individuallyAccountableToParliament := h.2.2.2.1
+
+theorem section92_cabinet_must_act_in_accordance_with_constitution
+    (a : CabinetAccountability) (h : a.compliant) :
+    a.actsInAccordanceWithConstitution := h.2.2.2.2.1
+
+theorem section92_cabinet_must_report_to_parliament
+    (a : CabinetAccountability) (h : a.compliant) :
+    a.reportsToParliament := h.2.2.2.2.2.1
+
+theorem section92_cabinet_reports_must_be_full
+    (a : CabinetAccountability) (h : a.compliant) :
+    a.reportsAreFull := h.2.2.2.2.2.2.1
+
+theorem section92_cabinet_reports_must_be_regular
+    (a : CabinetAccountability) (h : a.compliant) :
+    a.reportsAreRegular := h.2.2.2.2.2.2.2.1
+
+theorem section92_cabinet_reports_must_cover_matters_under_control
+    (a : CabinetAccountability) (h : a.compliant) :
+    a.reportsConcernMattersUnderControl := h.2.2.2.2.2.2.2.2
+
+/-- A Cabinet member's individual accountability does not entail the
+Cabinet's separate collective accountability. -/
+def section92_individual_without_collective_accountability : CabinetAccountability where
+  deputyPresidentAssignmentMadeByPresident := False
+  ministersAssignmentMadeByPresident := False
+  deputyPresidentResponsibleForAssignedFunctions := False
+  ministersResponsibleForAssignedFunctions := False
+  collectivelyAccountableToParliament := False
+  individuallyAccountableToParliament := True
+  actsInAccordanceWithConstitution := True
+  reportsToParliament := True
+  reportsAreFull := True
+  reportsAreRegular := True
+  reportsConcernMattersUnderControl := True
+
+theorem section92_individual_without_collective_accountability_is_invalid :
+    ¬ section92_individual_without_collective_accountability.compliant := by
+  simp [CabinetAccountability.compliant,
+    section92_individual_without_collective_accountability]
+
+/-- Collective accountability does not substitute for individual
+accountability of Cabinet members. -/
+def section92_collective_without_individual_accountability : CabinetAccountability where
+  deputyPresidentAssignmentMadeByPresident := False
+  ministersAssignmentMadeByPresident := False
+  deputyPresidentResponsibleForAssignedFunctions := False
+  ministersResponsibleForAssignedFunctions := False
+  collectivelyAccountableToParliament := True
+  individuallyAccountableToParliament := False
+  actsInAccordanceWithConstitution := True
+  reportsToParliament := True
+  reportsAreFull := True
+  reportsAreRegular := True
+  reportsConcernMattersUnderControl := True
+
+theorem section92_collective_without_individual_accountability_is_invalid :
+    ¬ section92_collective_without_individual_accountability.compliant := by
+  simp [CabinetAccountability.compliant,
+    section92_collective_without_individual_accountability]
+
+/-- A valid record with distinct assignments, both forms of accountability,
+constitutional conduct and full, regular reports. -/
+def section92_fully_compliant_cabinet : CabinetAccountability where
+  deputyPresidentAssignmentMadeByPresident := True
+  ministersAssignmentMadeByPresident := True
+  deputyPresidentResponsibleForAssignedFunctions := True
+  ministersResponsibleForAssignedFunctions := True
+  collectivelyAccountableToParliament := True
+  individuallyAccountableToParliament := True
+  actsInAccordanceWithConstitution := True
+  reportsToParliament := True
+  reportsAreFull := True
+  reportsAreRegular := True
+  reportsConcernMattersUnderControl := True
+
+theorem section92_fully_compliant_cabinet_is_compliant :
+    section92_fully_compliant_cabinet.compliant := by
+  simp [CabinetAccountability.compliant,
+    section92_fully_compliant_cabinet]
+
+/-- An assigned Minister's failure to take responsibility violates
+subsection (1), even if the other accountability duties are met. -/
+def section92_ministers_ignore_assigned_functions : CabinetAccountability where
+  deputyPresidentAssignmentMadeByPresident := False
+  ministersAssignmentMadeByPresident := True
+  deputyPresidentResponsibleForAssignedFunctions := False
+  ministersResponsibleForAssignedFunctions := False
+  collectivelyAccountableToParliament := True
+  individuallyAccountableToParliament := True
+  actsInAccordanceWithConstitution := True
+  reportsToParliament := True
+  reportsAreFull := True
+  reportsAreRegular := True
+  reportsConcernMattersUnderControl := True
+
+theorem section92_ministers_ignore_assigned_functions_is_invalid :
+    ¬ section92_ministers_ignore_assigned_functions.compliant := by
+  simp [CabinetAccountability.compliant,
+    section92_ministers_ignore_assigned_functions]
+
+/-- Reporting that is not full does not satisfy subsection (3)(b). -/
+def section92_incomplete_reports : CabinetAccountability where
+  deputyPresidentAssignmentMadeByPresident := False
+  ministersAssignmentMadeByPresident := False
+  deputyPresidentResponsibleForAssignedFunctions := False
+  ministersResponsibleForAssignedFunctions := False
+  collectivelyAccountableToParliament := True
+  individuallyAccountableToParliament := True
+  actsInAccordanceWithConstitution := True
+  reportsToParliament := True
+  reportsAreFull := False
+  reportsAreRegular := True
+  reportsConcernMattersUnderControl := True
+
+theorem section92_incomplete_reports_is_invalid :
+    ¬ section92_incomplete_reports.compliant := by
+  simp [CabinetAccountability.compliant, section92_incomplete_reports]
+
+/-- Reporting that is not regular does not satisfy subsection (3)(b). -/
+def section92_irregular_reports : CabinetAccountability where
+  deputyPresidentAssignmentMadeByPresident := False
+  ministersAssignmentMadeByPresident := False
+  deputyPresidentResponsibleForAssignedFunctions := False
+  ministersResponsibleForAssignedFunctions := False
+  collectivelyAccountableToParliament := True
+  individuallyAccountableToParliament := True
+  actsInAccordanceWithConstitution := True
+  reportsToParliament := True
+  reportsAreFull := True
+  reportsAreRegular := False
+  reportsConcernMattersUnderControl := True
+
+theorem section92_irregular_reports_is_invalid :
+    ¬ section92_irregular_reports.compliant := by
+  simp [CabinetAccountability.compliant, section92_irregular_reports]
+
+/-- Cabinet reporting must be to Parliament and concern matters under the
+reporting member's control. -/
+def section92_reports_outside_parliamentary_control : CabinetAccountability where
+  deputyPresidentAssignmentMadeByPresident := False
+  ministersAssignmentMadeByPresident := False
+  deputyPresidentResponsibleForAssignedFunctions := False
+  ministersResponsibleForAssignedFunctions := False
+  collectivelyAccountableToParliament := True
+  individuallyAccountableToParliament := True
+  actsInAccordanceWithConstitution := True
+  reportsToParliament := False
+  reportsAreFull := True
+  reportsAreRegular := True
+  reportsConcernMattersUnderControl := False
+
+theorem section92_reports_outside_parliamentary_control_is_invalid :
+    ¬ section92_reports_outside_parliamentary_control.compliant := by
+  simp [CabinetAccountability.compliant,
+    section92_reports_outside_parliamentary_control]
 
 /-- Section 93: no more than two Deputy Ministers may be appointed from
 outside the National Assembly. -/
