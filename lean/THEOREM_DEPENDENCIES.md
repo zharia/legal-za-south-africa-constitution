@@ -1206,3 +1206,15 @@ New proof anchors:
 - section9_four_prohibition_route_is_distinct_from_section8_two_extent
 
 This is a structural separation, not a determination of horizontal applicability in any particular dispute. The section 8(2) conclusion remains a case-specific legal assessment informed by the nature of the right and the nature of the duty it imposes. No Section 9 clause audit status is promoted.
+
+
+### Harksen: integrated unspecified-ground assessment (23 December 2026)
+
+Added HarksenUnspecifiedGroundIntegratedAssessment as a ground-specific composition of the objective threshold for an unspecified ground and the separate claimant-borne unfairness assessment. Its discriminationAssessmentMatches invariant ties the unfairness record's discrimination proposition to the actual HarksenGroundAssessment result. The support predicate requires the qualifying discrimination finding, consideration of impact on the complainant and similarly situated persons, and claimant-established unfairness.
+
+Proof anchors:
+- harksen_unlisted_integrated_assessment_requires_qualifying_ground
+- harksen_unlisted_integrated_assessment_uses_same_discrimination_finding
+- harksen_unlisted_integrated_assessment_preserves_claimant_burden
+
+Boundary: this is a new compositional assessment type. The older Section9IntegratedGroundAssessment still has a free-standing unlistedGroundUnfairnessEstablished proposition; the new type has not yet been threaded through the actor-bound claim's assessment list. That migration is deliberately outstanding rather than silently claimed complete.
