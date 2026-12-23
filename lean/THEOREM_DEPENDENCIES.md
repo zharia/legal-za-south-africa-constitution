@@ -2909,3 +2909,19 @@ section 71's written consent for research or experimentation on a living
 person. The model now records the section 11 authorisations independently
 and proves that the section 11 authorisation record does not itself establish
 the section 71 written-consent gate.
+
+The NDoH 2024 Guidelines v3.2 (document history updated May 2026) describe
+informed consent as a voluntary, information-based process, potentially
+ongoing and renegotiated as research develops. They address comprehension,
+undue influence, refusal, withdrawal, minors and adults with factual
+decision-making incapacity. They also contemplate REC-approved waivers and
+alternative consent formats in specified circumstances.
+
+A statutory tension is deliberately left unresolved: NHA s 71 states that
+research or experimentation on a living person may only be conducted in the
+prescribed manner and with written consent. The Guidelines discuss waiver
+and alternative-format pathways while acknowledging the Act's written-
+consent requirement. The model records an REC waiver or alternative format
+as a separate ethics decision; it does not treat either as constitutional
+informed consent or as an automatic exception to s 71. Further legal
+interpretation is required before encoding a legal exception.
