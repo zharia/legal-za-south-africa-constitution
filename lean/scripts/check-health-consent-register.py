@@ -27,10 +27,10 @@ def main() -> None:
         rows = list(reader)
     expected_ids = {
         "HC-001", "HC-002", "HC-003", "HC-004", "HC-005", "GUIDE-MINOR-001",
-        "REG-001", "GUIDE-001", "CASE-001", "CASE-002", "CASE-003",
+        "REG-001", "GUIDE-001", "CASE-001", "CASE-002", "CASE-003", "CASE-004",
     }
-    if len(rows) != 11:
-        raise SystemExit(f"Expected eleven health-consent sources, found {len(rows)}")
+    if len(rows) != 12:
+        raise SystemExit(f"Expected twelve health-consent sources, found {len(rows)}")
     ids = [row["authority_id"] for row in rows]
     if len(set(ids)) != len(ids):
         raise SystemExit("Duplicate health-consent authority ID")
@@ -68,7 +68,10 @@ def main() -> None:
         raise SystemExit("Broude must preserve its express non-decision on Castell")
     if "no allegation" not in by_id["CASE-003"]["proposition_recorded"] or "did not decide a s 12(2)(c)" not in by_id["CASE-003"]["limitations"]:
         raise SystemExit("Oliver must remain a negative boundary example, not a s 12(2)(c) merits holding")
-    print("Validated eleven health-consent and human-research sources, including amendment scope, commencement and minor ministerial-consent guidance; no source is represented as a completed s 12(2)(c) constitutional test.")
+    ab = by_id["CASE-004"]
+    if "Khampepe J's minority reasons" not in ab["proposition_recorded"] or "para 66" not in ab["proposition_recorded"] or "majority does not determine" not in ab["proposition_recorded"] or "not binding ratio" not in ab["limitations"]:
+        raise SystemExit("AB must preserve the minority-only s 12(2)(c) observation and the majority's non-decision")
+    print("Validated twelve health-consent and human-research sources, including amendment scope, commencement, minor ministerial-consent guidance and bounded constitutional authority; no source is represented as a completed s 12(2)(c) constitutional test.")
 
 
 if __name__ == "__main__":
