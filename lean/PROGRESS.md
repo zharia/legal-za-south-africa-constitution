@@ -3791,3 +3791,23 @@ clause/text records and the 1,555-entry PARTIAL remediation queue validated;
 the 101-effect replay across all eighteen enacted Constitutional Amendment
 Acts passed. The six source-heading defects remain explicit. The deployment
 workflow passed pre-check but skipped actual deployment on `master`.
+
+## 23 December 2026 — Sections 17 and 18 / section 36 integration
+
+Continued from the existing targeted models for the right to assemble and
+the freedom of association. Section 17's four activities and its cumulative
+peaceful-and-unarmed conditions were retained; section 18's universal
+person-indexed association entitlement was also retained.
+
+Added `Section17AssemblyLimitationAssessment` and
+`Section18AssociationLimitationAssessment`. Each separates a prima facie
+interference from the shared typed section 36 assessment. For section 17,
+the peaceful-and-unarmed conditions remain part of the definition of the
+protected exercise and are not conflated with the section 36 test.
+
+Added four theorem anchors and synchronised the dependency guard, theorem
+map and existing targeted review-log rows. No case law, ordinary statute,
+public-order regime, policy or external doctrine was introduced. Sections
+17 and 18 remain `TARGETED_MODEL_REVIEWED / HISTORICAL_SOURCE_ONLY`;
+the prima facie interference thresholds and fact-specific section 36
+assessments remain open. CI pending.
