@@ -2272,6 +2272,8 @@ end SouthAfricaConstitution.LocalGovernment
 
 /-! ## Section 139 countermodels: intervention does not imply dissolution -/
 
+namespace SouthAfricaConstitution.LocalGovernment
+
 /-- A budget-approval failure can be met by provincial intervention without
 dissolving the Municipal Council. This countermodel prevents the permissive
 dissolution route in subsection (4) from being misread as mandatory in every
@@ -2320,3 +2322,6 @@ theorem section139_5_no_crisis_does_not_trigger_recovery_plan :
   simp [section139_5_no_crisis_no_recovery_plan,
     Section139FinancialRecovery.crisisTrigger,
     Section139FinancialRecovery.compliant]
+
+
+end SouthAfricaConstitution.LocalGovernment
