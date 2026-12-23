@@ -2290,13 +2290,15 @@ structure Section139NationalSubstitution where
   provincialExecutiveDoesNotExercisePowers : Prop
   provincialExecutiveInadequatelyExercisesPowers : Prop
   nationalExecutiveIntervenesInProvincialExecutivesStead : Prop
+  nationalExecutiveIntervenesInTermsOfSubsection4Or5 : Prop
 
 def Section139NationalSubstitution.compliant
     (s : Section139NationalSubstitution) : Prop :=
   (s.provincialExecutiveCannotExercisePowers ∨
     s.provincialExecutiveDoesNotExercisePowers ∨
     s.provincialExecutiveInadequatelyExercisesPowers) →
-      s.nationalExecutiveIntervenesInProvincialExecutivesStead
+      s.nationalExecutiveIntervenesInProvincialExecutivesStead ∧
+      s.nationalExecutiveIntervenesInTermsOfSubsection4Or5
 
 theorem section139_7_provincial_failure_requires_national_substitution
     (s : Section139NationalSubstitution)
@@ -2306,7 +2308,17 @@ theorem section139_7_provincial_failure_requires_national_substitution
       s.provincialExecutiveDoesNotExercisePowers ∨
       s.provincialExecutiveInadequatelyExercisesPowers) :
     s.nationalExecutiveIntervenesInProvincialExecutivesStead :=
-  h hProvincialFailure
+  (h hProvincialFailure).1
+
+theorem section139_7_national_substitution_uses_subsection4_or5
+    (s : Section139NationalSubstitution)
+    (h : s.compliant)
+    (hProvincialFailure :
+      s.provincialExecutiveCannotExercisePowers ∨
+      s.provincialExecutiveDoesNotExercisePowers ∨
+      s.provincialExecutiveInadequatelyExercisesPowers) :
+    s.nationalExecutiveIntervenesInTermsOfSubsection4Or5 :=
+  (h hProvincialFailure).2
 
 /-- Section 139(8): national legislation may regulate both the
 implementation of section 139 generally and the processes established by it.
