@@ -3434,7 +3434,7 @@ theorem section146_6_act_based_law_precedence_requires_ncop_approval
     (h : c.provincialLawPrevails)
     (hActBased : c.lawMadeUnderActOfParliamentOrProvincialAct) :
     c.ncopApprovalCondition := by
-  rcases h.2.2.2.2 with hNotActBased | hApproved
+  rcases h.2.2.2 with hNotActBased | hApproved
   · exact False.elim (hNotActBased hActBased)
   · exact hApproved
 
