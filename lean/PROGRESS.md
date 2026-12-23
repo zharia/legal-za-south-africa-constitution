@@ -3406,3 +3406,23 @@ This is a structural type audit, not a conclusion about the legal meaning of "St
 ### Lean build failure and correction (23 December 2026)
 
 Workflow 3653 reached the Rights module and failed at the two branches of `section9_integrated_claim_requires_actor_route`: `simp` made no progress when asked to contradict the actor's false and true Boolean equalities. Replaced those ineffective simplifier calls with explicit equality elimination. The earlier 3653 failure remains recorded; the corrective commit requires a fresh full workflow.
+
+
+### Actor-bound Section 9 claim layer (23 December 2026)
+
+Added `Section9ActorBoundGroundedClaim`. Its actor-classification function is keyed by person identity; the discriminator's classification is obtained by applying that function to the actual discriminator. This closes a gap in the earlier integrated abstraction, which carried an actor classification alongside a discriminator but did not bind the two.
+
+Added distinct `Section9ThreeGroundedClaim` and `Section9FourGroundedClaim` wrappers. Each requires its own route proof. Both reuse per-ground Harksen/fairness assessments, while their prohibited predicates remain route-specific. The shared unfair-discrimination condition requires the same assessment to establish discrimination and unfairness.
+
+Proof anchors:
+- `section9_3_grounded_claim_uses_discriminator_actor`
+- `section9_3_grounded_prohibition_requires_ground_specific_unfair_discrimination`
+- `section9_4_grounded_claim_uses_discriminator_actor`
+- `section9_4_grounded_prohibition_requires_ground_specific_unfair_discrimination`
+- `section9_grounded_routes_remain_independent`
+- `section9_grounded_no_state_route_no_section9_three_prohibition`
+- `section9_grounded_no_person_route_no_section9_four_prohibition`
+
+This is an additional grounded layer, not a silent rewrite of the legacy wrappers or earlier integrated abstraction. Actor classification remains an explicit legal input; the model does not decide whether a real actor is the State or a person for subsection (4). This layer does not decide evidential sufficiency, horizontal applicability, or substantive unfairness. The clause-specific wrappers are the preferred representation for new Section 9(3)/(4) claims; the generic integrated type remains useful for comparative route reasoning but does not itself bind actor classification to discriminator identity.
+
+Fresh full CI verification is pending.
