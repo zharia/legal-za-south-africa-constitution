@@ -1014,3 +1014,10 @@ Full Lean CI passed on commit `b4b312fc9bb0277f38eb11765895035878ac66a6` in [wor
 
 
 The source-comment correction distinguishing the evidence-bearing canonical wrappers from the older integrated compatibility model passed full Lean CI on commit `de878a2a7a55551e4e7a34e22071242e6c45d9b0`, [workflow 51261225108](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51261225108). The theorem-dependency guard and configured repository validators passed. Deployment pre-check succeeded; the deploy job was skipped. All five Section 9 clause rows remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+
+## Section 12 — section 37(5) protected-extent integration (23 December 2026)
+
+Added an exact mapping between the three section 12 component guarantees named in section 37(5) and the existing non-derogable extent register: 12(1)(d), 12(1)(e), and 12(2)(c). Proved exactness, three-entry cardinality, duplicate-freedom and membership in the section 37(5) register. The other five section 12 guarantees are deliberately not marked non-derogable by this mapping.
+
+Updated the three corresponding Chapter 2 clause-audit rows and theorem-dependency guard. The section 12 semantic audit remains PARTIAL / HISTORICAL_SOURCE_ONLY; no legal-completeness or absolute-right conclusion is inferred. Lean and repository validation pending.
