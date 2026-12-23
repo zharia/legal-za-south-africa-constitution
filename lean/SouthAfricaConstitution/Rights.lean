@@ -3022,6 +3022,22 @@ inductive ExpressionExclusion where
   | advocacyOfSpecifiedHatredConstitutingIncitementToHarm
   deriving DecidableEq, Repr
 
+def section16ExpressionExclusions : List ExpressionExclusion :=
+  [ .propagandaForWar, .incitementOfImminentViolence
+  , .advocacyOfSpecifiedHatredConstitutingIncitementToHarm ]
+
+theorem section16_has_three_expression_exclusions :
+    section16ExpressionExclusions.length = 3 := by rfl
+
+theorem section16_expression_exclusions_are_duplicate_free :
+    section16ExpressionExclusions.Nodup := by
+  decide
+
+theorem section16_every_expression_exclusion_is_listed
+    (exclusion : ExpressionExclusion) :
+    exclusion ∈ section16ExpressionExclusions := by
+  cases exclusion <;> simp [section16ExpressionExclusions]
+
 /-- The third exclusion requires both a listed ground and incitement to harm. -/
 inductive HatredGround where
   | race
@@ -3030,28 +3046,40 @@ inductive HatredGround where
   | religion
   deriving DecidableEq, Repr
 
+def section16HatredGrounds : List HatredGround :=
+  [ .race, .ethnicity, .gender, .religion ]
+
+theorem section16_has_four_hatred_grounds :
+    section16HatredGrounds.length = 4 := by rfl
+
+theorem section16_hatred_grounds_are_duplicate_free :
+    section16HatredGrounds.Nodup := by
+  decide
+
+theorem section16_every_hatred_ground_is_listed
+    (ground : HatredGround) :
+    ground ∈ section16HatredGrounds := by
+  cases ground <;> simp [section16HatredGrounds]
+
 structure HatredAdvocacy where
   ground : HatredGround
   constitutesIncitementToCauseHarm : Prop
 
 def HatredAdvocacy.withinSection16Exclusion
     (h : HatredAdvocacy) : Prop :=
-  h.ground ∈ [HatredGround.race, HatredGround.ethnicity,
-    HatredGround.gender, HatredGround.religion] ∧
+  h.ground ∈ section16HatredGrounds ∧
   h.constitutesIncitementToCauseHarm
 
 theorem section16_hate_exclusion_requires_listed_ground_and_harm_incitation
     (h : HatredAdvocacy) (excluded : h.withinSection16Exclusion) :
-    h.ground ∈ [HatredGround.race, HatredGround.ethnicity,
-      HatredGround.gender, HatredGround.religion] ∧
+    h.ground ∈ section16HatredGrounds ∧
     h.constitutesIncitementToCauseHarm :=
   excluded
 
 theorem section16_each_hatred_ground_is_one_of_the_four_listed
     (ground : HatredGround) :
-    ground ∈ [HatredGround.race, HatredGround.ethnicity,
-      HatredGround.gender, HatredGround.religion] := by
-  cases ground <;> simp
+    ground ∈ section16HatredGrounds :=
+  section16_every_hatred_ground_is_listed ground
 
 
 /-! ## Sections 7(3) and 8(1): scope and institutional binding -/
