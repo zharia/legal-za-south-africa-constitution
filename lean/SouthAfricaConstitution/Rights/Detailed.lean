@@ -487,6 +487,60 @@ theorem section12_delictual_route_keeps_liability_elements_distinct
     a.negligenceEstablished ∧ a.damageEstablished ∧ a.causationEstablished :=
   h
 
+
+/-- Section 12 positive-protection breach and section 38 public-law relief
+are separate assessment stages. The selected relief must satisfy the generic
+section 38 necessity and tailoring assessment. Delictual damages remain a
+separate route and are not inferred from the availability of public-law relief. -/
+structure Section12PositiveProtectionRemedyAssessment where
+  positiveConstitutionalBreach : Prop
+  section38Remedy : Section38RemedyAssessment
+  delictualWrongfulnessEstablished : Prop
+  negligenceEstablished : Prop
+  damageEstablished : Prop
+  causationEstablished : Prop
+
+def Section12PositiveProtectionRemedyAssessment.publicLawReliefAppropriate
+    (a : Section12PositiveProtectionRemedyAssessment) : Prop :=
+  a.positiveConstitutionalBreach ∧
+    a.section38Remedy.allegedInfringementOrThreat ∧
+    a.section38Remedy.appropriate
+
+def Section12PositiveProtectionRemedyAssessment.delictualDamagesAvailable
+    (a : Section12PositiveProtectionRemedyAssessment) : Prop :=
+  a.positiveConstitutionalBreach ∧
+    a.delictualWrongfulnessEstablished ∧ a.negligenceEstablished ∧
+    a.damageEstablished ∧ a.causationEstablished
+
+theorem section12_positive_protection_public_law_relief_requires_section38_necessity_and_tailoring
+    (a : Section12PositiveProtectionRemedyAssessment)
+    (h : a.publicLawReliefAppropriate) :
+    a.section38Remedy.necessaryToProtectAndEnforceConstitution ∧
+      a.section38Remedy.tailoredToCircumstancesOfCase :=
+  h.2.2 h.2.1
+
+theorem section12_positive_protection_public_law_relief_does_not_imply_damages :
+    ∃ a : Section12PositiveProtectionRemedyAssessment,
+      a.publicLawReliefAppropriate ∧
+      ¬ a.delictualDamagesAvailable := by
+  refine ⟨{
+    positiveConstitutionalBreach := True
+    section38Remedy := {
+      allegedInfringementOrThreat := True
+      form := .mandamus
+      necessaryToProtectAndEnforceConstitution := True
+      tailoredToCircumstancesOfCase := True
+    }
+    delictualWrongfulnessEstablished := False
+    negligenceEstablished := False
+    damageEstablished := False
+    causationEstablished := False
+  }, ?_⟩
+  simp [Section12PositiveProtectionRemedyAssessment.publicLawReliefAppropriate,
+    Section12PositiveProtectionRemedyAssessment.delictualDamagesAvailable,
+    Section38RemedyAssessment.appropriate]
+
+
 theorem section12_1_everyone_is_protected_from_torture
     {Person : Type} (r : Section12UniversalGuarantees Person)
     (person : Person) : r.freedomFromTorture person :=
