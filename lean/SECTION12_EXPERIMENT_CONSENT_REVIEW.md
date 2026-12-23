@@ -28,7 +28,7 @@ Section 71 applies to research or experimentation on a living person and provide
 
 ### Section 11 experimental-purpose health services
 
-The separate eight-entry `HEALTH_CONSENT_AUTHORITY_REGISTER.tsv` also records
+The separate fourteen-entry `HEALTH_CONSENT_AUTHORITY_REGISTER.tsv` also records
 section 11. Before a health establishment provides a health service for
 experimental or research purposes, section 11 requires prior written
 authorisation by the user, the responsible treating provider, the head of the
