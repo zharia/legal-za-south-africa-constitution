@@ -305,12 +305,28 @@ inductive PresidentialRemovalGround where
   deriving DecidableEq, Repr
 
 structure PresidentialRemoval where
+  resolutionAdopted : Prop
   votesFor : Nat
   totalAssemblyMembers : Nat
   ground : PresidentialRemovalGround
+  groundEstablished : Prop
+  removalOccurs : Prop
+  receivesBenefitsOfOfficeAfterRemoval : Prop
+  servesInAnyPublicOfficeAfterRemoval : Prop
 
+/-- Section 89(1) permits removal only where a National Assembly resolution
+is adopted with at least two thirds of all Assembly members supporting it
+and one of the three enumerated grounds is established. The word “may” is
+preserved: satisfaction of the conditions does not compel removal. -/
 def PresidentialRemoval.valid (r : PresidentialRemoval) : Prop :=
-  r.votesFor * 3 ≥ r.totalAssemblyMembers * 2
+  (r.removalOccurs →
+    r.resolutionAdopted ∧ r.groundEstablished ∧
+      r.votesFor * 3 ≥ r.totalAssemblyMembers * 2) ∧
+  (r.removalOccurs ∧
+      (r.ground = .seriousViolationOfConstitutionOrLaw ∨
+        r.ground = .seriousMisconduct) →
+    ¬ r.receivesBenefitsOfOfficeAfterRemoval ∧
+      ¬ r.servesInAnyPublicOfficeAfterRemoval)
 
 /-- Section 90: acting presidential succession order. -/
 inductive ActingPresidentSource where
@@ -1314,9 +1330,158 @@ theorem section89_removal_ground_is_one_of_three
 
 /-- Section 89(1): the supporting vote is at least two thirds of all
 National Assembly members. -/
-theorem section89_removal_requires_two_thirds
-    (r : PresidentialRemoval) (h : r.valid) :
-    r.votesFor * 3 ≥ r.totalAssemblyMembers * 2 := h
+theorem section89_removal_requires_resolution_ground_and_two_thirds
+    (r : PresidentialRemoval) (h : r.valid)
+    (hRemoval : r.removalOccurs) :
+    r.resolutionAdopted ∧ r.groundEstablished ∧
+      r.votesFor * 3 ≥ r.totalAssemblyMembers * 2 :=
+  h.1 hRemoval
+
+theorem section89_removal_consequences_apply_only_to_grounds_a_and_b
+    (r : PresidentialRemoval) (h : r.valid)
+    (hRemoval : r.removalOccurs)
+    (hGroundAB :
+      r.ground = .seriousViolationOfConstitutionOrLaw ∨
+        r.ground = .seriousMisconduct) :
+    ¬ r.receivesBenefitsOfOfficeAfterRemoval ∧
+      ¬ r.servesInAnyPublicOfficeAfterRemoval :=
+  h.2 ⟨hRemoval, hGroundAB⟩
+
+/-- A valid removal for inability to perform the functions of office does
+not activate subsection (2), which expressly applies only to grounds (a)
+and (b). -/
+def section89_inability_removal_without_subsection_two_disqualification :
+    PresidentialRemoval where
+  resolutionAdopted := True
+  votesFor := 2
+  totalAssemblyMembers := 3
+  ground := .inabilityToPerformFunctions
+  groundEstablished := True
+  removalOccurs := True
+  receivesBenefitsOfOfficeAfterRemoval := True
+  servesInAnyPublicOfficeAfterRemoval := True
+
+theorem section89_inability_removal_without_subsection_two_disqualification_is_valid :
+    section89_inability_removal_without_subsection_two_disqualification.valid := by
+  simp [PresidentialRemoval.valid,
+    section89_inability_removal_without_subsection_two_disqualification]
+
+/-- A serious-misconduct removal must carry both subsection (2)
+consequences: no benefits of the office and no public office. -/
+def section89_serious_misconduct_removal_with_consequences :
+    PresidentialRemoval where
+  resolutionAdopted := True
+  votesFor := 2
+  totalAssemblyMembers := 3
+  ground := .seriousMisconduct
+  groundEstablished := True
+  removalOccurs := True
+  receivesBenefitsOfOfficeAfterRemoval := False
+  servesInAnyPublicOfficeAfterRemoval := False
+
+theorem section89_serious_misconduct_removal_with_consequences_is_valid :
+    section89_serious_misconduct_removal_with_consequences.valid := by
+  simp [PresidentialRemoval.valid,
+    section89_serious_misconduct_removal_with_consequences]
+
+/-- A two-thirds threshold is calculated against all Assembly members;
+two votes out of four do not suffice. -/
+def section89_removal_below_two_thirds : PresidentialRemoval where
+  resolutionAdopted := True
+  votesFor := 2
+  totalAssemblyMembers := 4
+  ground := .seriousViolationOfConstitutionOrLaw
+  groundEstablished := True
+  removalOccurs := True
+  receivesBenefitsOfOfficeAfterRemoval := False
+  servesInAnyPublicOfficeAfterRemoval := False
+
+theorem section89_removal_below_two_thirds_is_invalid :
+    ¬ section89_removal_below_two_thirds.valid := by
+  simp [PresidentialRemoval.valid, section89_removal_below_two_thirds]
+
+/-- A removal cannot occur without an adopted National Assembly resolution. -/
+def section89_removal_without_resolution : PresidentialRemoval where
+  resolutionAdopted := False
+  votesFor := 3
+  totalAssemblyMembers := 3
+  ground := .seriousViolationOfConstitutionOrLaw
+  groundEstablished := True
+  removalOccurs := True
+  receivesBenefitsOfOfficeAfterRemoval := False
+  servesInAnyPublicOfficeAfterRemoval := False
+
+theorem section89_removal_without_resolution_is_invalid :
+    ¬ section89_removal_without_resolution.valid := by
+  simp [PresidentialRemoval.valid, section89_removal_without_resolution]
+
+/-- A listed ground must actually be established before removal occurs. -/
+def section89_removal_without_established_ground : PresidentialRemoval where
+  resolutionAdopted := True
+  votesFor := 3
+  totalAssemblyMembers := 3
+  ground := .seriousMisconduct
+  groundEstablished := False
+  removalOccurs := True
+  receivesBenefitsOfOfficeAfterRemoval := False
+  servesInAnyPublicOfficeAfterRemoval := False
+
+theorem section89_removal_without_established_ground_is_invalid :
+    ¬ section89_removal_without_established_ground.valid := by
+  simp [PresidentialRemoval.valid,
+    section89_removal_without_established_ground]
+
+/-- The constitutional power is permissive: even with a ground, resolution
+and threshold present, removal need not occur. -/
+def section89_conditions_met_but_removal_not_exercised : PresidentialRemoval where
+  resolutionAdopted := True
+  votesFor := 3
+  totalAssemblyMembers := 3
+  ground := .seriousViolationOfConstitutionOrLaw
+  groundEstablished := True
+  removalOccurs := False
+  receivesBenefitsOfOfficeAfterRemoval := True
+  servesInAnyPublicOfficeAfterRemoval := True
+
+theorem section89_conditions_met_but_removal_not_exercised_is_valid :
+    section89_conditions_met_but_removal_not_exercised.valid := by
+  simp [PresidentialRemoval.valid,
+    section89_conditions_met_but_removal_not_exercised]
+
+/-- Subsection (2) applies to a serious constitutional/law violation:
+retaining office benefits after such removal is invalid. -/
+def section89_serious_violation_removal_retains_benefits : PresidentialRemoval where
+  resolutionAdopted := True
+  votesFor := 3
+  totalAssemblyMembers := 3
+  ground := .seriousViolationOfConstitutionOrLaw
+  groundEstablished := True
+  removalOccurs := True
+  receivesBenefitsOfOfficeAfterRemoval := True
+  servesInAnyPublicOfficeAfterRemoval := False
+
+theorem section89_serious_violation_removal_retains_benefits_is_invalid :
+    ¬ section89_serious_violation_removal_retains_benefits.valid := by
+  simp [PresidentialRemoval.valid,
+    section89_serious_violation_removal_retains_benefits]
+
+/-- Subsection (2) also bars a person removed for serious misconduct from
+serving in any public office. -/
+def section89_serious_misconduct_removal_serves_publicly :
+    PresidentialRemoval where
+  resolutionAdopted := True
+  votesFor := 3
+  totalAssemblyMembers := 3
+  ground := .seriousMisconduct
+  groundEstablished := True
+  removalOccurs := True
+  receivesBenefitsOfOfficeAfterRemoval := False
+  servesInAnyPublicOfficeAfterRemoval := True
+
+theorem section89_serious_misconduct_removal_serves_publicly_is_invalid :
+    ¬ section89_serious_misconduct_removal_serves_publicly.valid := by
+  simp [PresidentialRemoval.valid,
+    section89_serious_misconduct_removal_serves_publicly]
 
 
 /-! ## Direct proof anchors: acting President and Cabinet (Sections 90–95) -/
