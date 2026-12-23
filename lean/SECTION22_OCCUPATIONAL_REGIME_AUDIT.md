@@ -260,7 +260,7 @@ These instruments extend the pharmacy review beyond the principal pharmacist reg
 
 This is a direct qualification/registration pathway change and should be included in the Allied Health Professions Act registration chronology. It is not a new profession declaration or a general amendment to the Act.
 
-**Source-index false positive corrected:** the gov.za document page titled “Allied Health Professions Act: Regulations: Scope of Practice of Acupuncture”, Notice 7446 / GG 54627 (8 May 2026), links to a Gazette instrument whose actual first page identifies the **Medicines and Related Substances Act 101 of 1965**, made under sections 22A(2) and 37A, updating medicine schedules on SAHPRA's recommendation. It is not an Allied Health Professions Act scope regulation. The title/index association is therefore rejected as a false positive and must not be added to the Allied Health operative-instrument list. This correction is based on the face of the Gazette PDF, not its gov.za landing-page title.
+**Source-index false positive corrected (second correction):** the official government index has transposed/mis-associated the titles for the adjacent notices in GG 54627. The official PDF numbered **GN 7445** is the Medicines and Related Substances Act schedules notice (SAHPRA recommendation); the official PDF numbered **GN 7446** is the Allied Health Professions Act acupuncture scope instrument. The official GN 7446 PDF begins at Gazette page 58 and is corroborated by the Gazette index and independent legal update records. Accordingly, GN 7446—not GN 7445—is the Allied Health scope instrument. GN 7445 is excluded from this occupational register.
 
 ### Traditional Health Practitioners Act — statutory implementation gap
 
@@ -292,11 +292,11 @@ This closes the prior uncertainty about the content of regulation 14, but not th
 
 ## 11. Gazette 54627 and 2026 HPA sweep — correction and expanded inventory — 23 December 2026
 
-### Correction: acupuncture scope is Notice 7445, not 7446
+### Correction: acupuncture scope is Notice 7446, not 7445
 
-The Gazette's own contents page and page 32 confirm that **Notice 7445 / GG 54627 (8 May 2026)** is the Allied Health Professions Act instrument: Regulations relating to the Scope of Practice of Acupuncture, made under section 38(1)(i) on the AHPCSA Council's recommendation. It is therefore included as an Allied Health operative scope instrument. The immediately following **Notice 7446** is the Medicines and Related Substances Act schedule notice. The gov.za index/landing-page association that attached the acupuncture title to 7446 is a numbering/index defect. The earlier false-positive correction is refined accordingly: 7446 remains excluded from the Allied Health ledger, but 7445 must be included.
+The Gazette's own contents page and page 32 confirm that **Notice 7446 / GG 54627 (8 May 2026)** is the Allied Health Professions Act instrument: Regulations relating to the Scope of Practice of Acupuncture, made under section 38(1)(i) on the AHPCSA Council's recommendation. It is therefore included as an Allied Health operative scope instrument. The preceding **Notice 7445** is the Medicines and Related Substances Act schedule notice. The gov.za index/landing-page association that attached the acupuncture title to 7446 is a numbering/index defect. The earlier false-positive correction is refined accordingly: 7445 remains excluded from the Allied Health ledger, but 7446 must be included.
 
-Notice 7445 defines acupuncture and related modalities and includes the acts of acupuncture, acupressure, Ahshi acupuncture, auricular therapy and related techniques. The exact scope clauses and interaction with the 2025 Traditional Chinese Medicine and Acupuncture profession regulations (GN 6538/2025) require clause-by-clause reconciliation; the two instruments address different but overlapping regulatory objects and must not be collapsed.
+Notice 7446 defines acupuncture and related modalities and includes the acts of acupuncture, acupressure, Ahshi acupuncture, auricular therapy and related techniques. The exact scope clauses and interaction with the 2025 Traditional Chinese Medicine and Acupuncture profession regulations (GN 6538/2025) require clause-by-clause reconciliation; the two instruments address different but overlapping regulatory objects and must not be collapsed.
 
 ### Dental Technicians Act — two 2026 fee amendments
 
@@ -326,7 +326,7 @@ This tranche confirms that the HPA occupational regime is not adequately represe
 
 ### Current audit status
 
-The instrument register is broader, but the HPA remains SOURCE-MAPPED / PARTIAL. The next HPA work is to reconstruct the qualification amendments (7878, 7893, 8010), map final scope instruments (7445, 8101, 8165) against profession-specific registration and existing scopes, and determine whether the expired 7925 consultation has produced a final physiotherapy scope instrument. The proposed 7949/7950/8166 instruments must remain pending until made. The Dental Technicians Act's 2026 fee rules must be integrated with the full consolidated registration/licensing regime.
+The instrument register is broader, but the HPA remains SOURCE-MAPPED / PARTIAL. The next HPA work is to reconstruct the qualification amendments (7878, 7893, 8010), map final scope instruments (7446, 8101, 8165) against profession-specific registration and existing scopes, and determine whether the expired 7925 consultation has produced a final physiotherapy scope instrument. The proposed 7949/7950/8166 instruments must remain pending until made. The Dental Technicians Act's 2026 fee rules must be integrated with the full consolidated registration/licensing regime.
 
 No Lean declaration is added. No inference is made that a scope instrument by itself establishes the constitutionality or unconstitutionality of a limitation under section 22.
 
@@ -423,3 +423,10 @@ These conditions operate at tutor, supervisor-ratio and premises levels respecti
 - Dental Technicians: GN 8247/2026 is a draft only; current student registration/training rules must be reconstructed from the operative 2020/2022 chain and related amendments before comparison with the proposal.
 - Pharmacy: BN 1017 is clause-mapped for the 2027 fee cycle; the 2024 tutor, 2026 supervision and 2026 GPP-premises requirements are now separately mapped.
 - No Lean declaration added. No final constitutional conclusion is drawn from the presence of a fee, qualification, training or registration condition alone.
+
+
+## 15. Final Gazette-number correction — Allied Health acupuncture GN 7446 — 23 December 2026
+
+A second, decisive check of the official Gazette PDFs resolves the adjacent-notice numbering ambiguity. The official GN 7445 PDF is the Medicines and Related Substances Act schedules notice; the official GN 7446 PDF is the Allied Health Professions Act scope of acupuncture instrument. The government index page and several legal update indexes do not consistently associate the titles and notice numbers, so the instrument number is taken from the face of each official PDF, corroborated by the independent Gazette index. The earlier audit text and register row that labelled acupuncture as GN 7445 are corrected to GN 7446. GN 7445 is excluded from the Section 22 occupational register. GN 7446 is the instrument to reconcile against GN 6538/2025 (Traditional Chinese Medicine and Acupuncture profession regulations).
+
+This is a source-identity correction, not a change to the substantive distinction between acupuncture scope and registration/qualification rules. No inference about current professional scope is drawn from the title alone; detailed scope clauses still require text extraction and comparison.
