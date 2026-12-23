@@ -5007,3 +5007,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Corrected the validator to search all Lean source modules under SouthAfricaConstitution, preserving exact declaration-name checks while recognising the repository's cross-module formalisation layout. This avoids falsely treating a valid declaration in another domain module as absent.
 - The same validator-scope defect caused the later runs 51409389224 and 51409451190 to fail after successful Lean compilation; those failures are not being reported as green.
 - Validator fix commit: 1d0c9e11b0b59da866e278b73fa2e993fc068677. Exact-head Lean run 51409658270 and deployment run 51409659189 were queued when this entry was written.
+
+
+## 23 December 2026 — Section 146 audit declaration correction
+
+- After widening the Chapter 6 validator to the full Lean source tree, the next check correctly exposed a separate audit error: the section 146(8) row named a structure field as though it were a source-level declaration (`NationalProvincialConflictTest.lawReferredToNCOP`). The field is present in the structure, but Lean source declares it without that qualified string.
+- Replaced the non-declaration field reference with the actual referral-prerequisite theorem `section146_ncop_approval_condition_requires_referral`. The subsection (8) reasons-timing theorem remains linked and now has the referral premise in its type.
+- The latest run 51409658270 compiled all 37 Lean targets and passed source-baseline, index, ontology and Chapters 1–5 validators before reaching this Chapter 6 audit-reference defect. The corrected audit is committed in 3196a99b8f478388bd06faebfe22a019064ab9af; fresh exact-head CI is pending.
