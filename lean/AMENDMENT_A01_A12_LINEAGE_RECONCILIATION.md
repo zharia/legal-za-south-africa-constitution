@@ -30,7 +30,7 @@ The machine-readable review is `AMENDMENT_A01_A12_LINEAGE_RECONCILIATION.tsv`. I
 
 - Read all 72 A01–A12 effect rows from the current replay.
 - Retrieved the nine referenced Lean modules: Executive, Schedules, LocalGovernment, Judiciary, Parliament, Provinces, Finance, PublicAdministration and Chapter9.
-- Checked 74 identifier/field-leaf references extracted from the replay anchors against the corresponding module text.
+- Checked 207 identifier/field-leaf references extracted from the replay anchors against the corresponding module text.
 - Found and corrected one stale type-name anchor: A06-08 previously named `Section110FirstSitting`, which is not a declaration in the module. The actual structure is `ProvincialLegislatureSittings`; the linked theorem `section110_first_sitting_within_14_days_under_designated_judge` is present and projects the 14-day deadline and designated-judge determination.
 - All 207 extracted declaration/field-leaf references are present in the named module text. Dotted field references are validated by their leaf identifiers rather than treated as standalone declarations.
 - A03-01 and A03-03 intentionally have no current operative declaration: their replay dispositions identify the former provisions as superseded by A12. Their historical status must remain visible rather than be repaired by reintroducing current-law predicates.
@@ -80,3 +80,19 @@ The source check confirms the four replay summaries. The Fifth Amendment's chang
 - [Sixth Amendment Act 34 of 2001, Gazette 22853](https://justice.gov.za/legislation/acts/const6th-2001gg.pdf): section 16(c), which changes the s 178(7) institutional references, and section 18, which substitutes Schedule 2.
 
 The official Gazette text has now been checked for the A01/A02 effects described above. This is a source comparison for those identified clauses, not a declaration that every effect in A01–A12 has received independent PDF text extraction or semantic closure.
+
+
+## A01–A12 Gazette source review coverage — 23 December 2026
+
+The primary Gazette text has now been reviewed against the operative-effect summaries for all 72 replay effects across A01–A12. This closes the first-pass Gazette-summary review tranche for these twelve Acts; it does not close semantic lineage or literal transcription verification.
+
+- A01, A02, A04 and A05 were reviewed in the earlier source tranche.
+- A03, A06, A07, A08, A09, A10, A11 and A12 were reviewed in the additional source tranches linked from `lean/README.md`.
+- A06 contains OCR defects in the DOJ text layer; affected passages still require image-level checking before exact payload equality can be asserted.
+- A11's section 100/139 periods were checked against the Gazette page image after OCR dropped the leading digits from “180 days”.
+- A08's enacted Schedule 6A item 7 text is kept separate from its later judicial operational overlay.
+- A12's Schedule 1A map references were checked as printed, but the external map sheets and boundary geometry remain unverified.
+
+The TSV ledger now has a dedicated `gazette_source_review` column. Its statuses describe the level of source review, not semantic certification. All replay anchors remain marked `REFERENCE_PRESENT_NOT_SEMANTICALLY_VALIDATED`; that status is deliberately not promoted by source-text review.
+
+The next gate is independent PDF extraction and literal comparison against the replay and authored Lean source payloads, followed by provision-level semantic review. The 1,555 PARTIAL constitutional clause records remain open.
