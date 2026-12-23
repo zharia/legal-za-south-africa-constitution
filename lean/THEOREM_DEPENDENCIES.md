@@ -5,11 +5,17 @@
 
 ## 1. Module import graph
 
-All substantive chapter modules import only Lean's standard library (Lean). The sole module-to-module import among the substantive modules is:
+Most substantive chapter modules import only Lean's standard library (Lean). Two explicit module-to-module dependencies are now recorded:
 
 SouthAfricaConstitution.Rights
     ↑
 SouthAfricaConstitution.Rights.Detailed
+
+SouthAfricaConstitution.Schedules
+    ↑
+SouthAfricaConstitution.Executive
+
+The Executive-to-Schedules dependency binds section 86's presidential election to the typed Schedule 3 Part A process and Schedule 3 item 9 rulemaking model. The root aggregator imports Schedules before Executive.
 
 The root SouthAfricaConstitution.lean aggregator imports the modules below and makes them part of the default library target. The aggregator is not a logical premise for declarations inside those modules; it is the project-level compilation entry point.
 
@@ -18,7 +24,7 @@ The root SouthAfricaConstitution.lean aggregator imports the modules below and m
 | Rights | Lean | Bill of Rights architecture, state duties, horizontal application, limitations, emergency framework |
 | Rights.Detailed | Rights | Right-specific structures and detailed guarantees |
 | Government | Lean | Co-operative government |
-| Executive | Lean | President and national executive |
+| Executive | Lean, Schedules | President and national executive; section 86 binds to Schedule 3 Part A |
 | Parliament | Lean | Legislative institutions, procedure, public participation and Acts |
 | Provinces | Lean | Provincial government and legislatures |
 | LocalGovernment | Lean | Municipal powers, duties and institutional rules |
@@ -32,7 +38,7 @@ The root SouthAfricaConstitution.lean aggregator imports the modules below and m
 | Schedules | Lean | Constitutional schedules and transitional provisions |
 | Interpretation | Lean | Interpretation principles and source-linked authority framework |
 
-There are no cross-chapter imports between the listed domain modules. This limits accidental logical coupling: a theorem in one chapter cannot silently acquire a premise from another chapter merely because the root aggregator imports both.
+The explicit Executive-to-Schedules dependency is narrowly scoped to a constitutional cross-reference. Other substantive domain modules remain independent. This keeps the dependency visible rather than relying on root-aggregator co-imports to imply a legal relationship.
 
 ## 2. Selected theorem dependency chains
 
@@ -3098,6 +3104,15 @@ and 19(3)(b). The existing model's distinction between citizen and
 adult-citizen entitlements remains intact. The typed section 36 route applies
 only after prima facie interference with an entitlement within one of these
 clauses is established.
+
+## Section 86 — presidential election and Schedule 3 Part A
+
+- `section86_schedule3_presidential_process_is_valid`
+- `section86_schedule3_process_is_bound_and_valid`
+- `section86_presiding_judge_is_authorised`
+- `section86_election_occurs_on_authorised_occasion`
+
+The Executive module imports the Schedule model explicitly. A PresidentialElection now carries a typed Schedule3ElectionProcess bound to the National Assembly presidential election, plus a valid Schedule3Rulemaking record. This connects the constitutional office-specific election rule to Schedule 3 Part A's forum, nomination, ballot, elimination, tie and further-meeting requirements rather than treating the cross-reference as an unstructured Boolean.
 
 ## Section 20 — non-deprivation of citizenship and section 36
 
