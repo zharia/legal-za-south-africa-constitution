@@ -3272,6 +3272,42 @@ theorem expropriationConsidersEveryRelevantListedCompensationCircumstance
     ⟨_, _, _, _, _, _, hCircumstances, _⟩
   exact hCircumstances
 
+/-- Section 25(2): when an expropriation occurs, each constitutional
+condition is cumulative: general law, public purpose or public interest,
+payable compensation, an authorised determination of its amount/time/manner,
+and just-and-equitable compensation reflecting an equitable balance. All
+relevant circumstances must be considered. -/
+theorem section25_2_expropriation_requires_full_constitutional_conditions
+    (p : PropertyExpropriation)
+    (h : p.permitted)
+    (hExpropriation : p.expropriationOccurs) :
+    p.lawOfGeneralApplication ∧
+      p.publicPurposeOrPublicInterest ∧
+      p.compensationPayable ∧
+      p.compensationAmountTimeAndMannerAgreedOrDecidedOrApprovedByCourt ∧
+      p.compensationJustAndEquitable ∧
+      p.equitableBalanceOfPublicAndAffectedInterests ∧
+      p.relevantCircumstancesConsidered := by
+  rcases h hExpropriation with
+    ⟨hLaw, hPurpose, hPayable, hDetermination, hJust, hBalance, _hFactors, hRelevant⟩
+  exact ⟨hLaw, hPurpose, hPayable, hDetermination, hJust, hBalance, hRelevant⟩
+
+/-- Section 25(3): compensation is not merely a market-value calculation.
+The model requires just-and-equitable compensation and an equitable balance
+between public and affected interests, with every relevant listed factor
+taken into account. -/
+theorem section25_3_compensation_requires_just_and_equitable_balance
+    (p : PropertyExpropriation)
+    (h : p.permitted)
+    (hExpropriation : p.expropriationOccurs) :
+    p.compensationJustAndEquitable ∧
+      p.equitableBalanceOfPublicAndAffectedInterests ∧
+      (∀ circumstance, circumstance ∈ p.relevantListedCircumstances →
+        circumstance ∈ p.circumstancesTakenIntoAccount) := by
+  rcases h hExpropriation with
+    ⟨_, _, _, _, hJust, hBalance, hFactors, _⟩
+  exact ⟨hJust, hBalance, hFactors⟩
+
 /-- Section 25(3) does not make every illustrative listed factor relevant
 in every expropriation. Relevance is assessed in the particular case. -/
 theorem section25DoesNotRequireEveryListedFactorInEveryCase :
