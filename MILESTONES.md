@@ -4650,3 +4650,8 @@ Section 21 now has a six-component Lean catalogue with proofs of source order an
 ## 23 December 2026 — Section 22 vocational freedom
 
 Section 22 now has a citizen-indexed free-choice model that distinguishes trade, occupation and profession and separates freedom of choice from the permissive regulation of practice by law. The Chapter 2 audit and remediation queue record the provision. Coverage remains PARTIAL/OPEN and HISTORICAL_SOURCE_ONLY pending current licensing, labour and professional-regulation law, constitutional limitation analysis, precedent and fact-specific application. Exact-head CI is pending.
+
+
+## 23 December 2026 — Exact-head CI diagnosis and audit correction
+
+Workflow [51396477259](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51396477259) checked commit `78b01dbeaf5694035f32ace1a311c7f4d40be0c2`. The Lean build passed all 37 targets; the workflow failed in the Chapter 2 audit guard because section 8(3)(a), 8(3)(b) and 8(4) omitted the required disclosure of wider section-level dependencies. The audit and remediation queue have been synchronised to state that limitation. All three rows remain PARTIAL / OPEN / HISTORICAL_SOURCE_ONLY. Exact-head CI on the corrected master head is required; the Constitution remains far from complete.
