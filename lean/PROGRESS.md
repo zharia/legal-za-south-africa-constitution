@@ -5418,3 +5418,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a countermodel in which a member purports to comply with a code, but the code has not been prescribed by national legislation; the configuration is constitutionally non-compliant.
 - Updated all five section 96 audit rows and synchronized the corresponding remediation-queue rows. The detailed content of the national ethics code and fact-specific compliance remain explicitly outside this constitutional-level model.
 - Code commits: 60384e9ee34b9fa322b0bb2b411dfb87f1f4390d and 62b2cbfb5a37249690d4324548a20957794edbd0. Audit commit: 3bcde4435b5c8d063b7ca1dd8e8a69f30b3f9dc1. Queue commit: cd6f175c83e64fe24f54675a91edeb8c7aac1533. Exact-head CI pending.
+
+
+## 23 December 2026 — Section 91(3)(b): remove an unsupported positive Minister minimum
+
+- Rechecked the section 91 model against the current Department of Justice and Constitutional Development text. The Constitution permits the President to select "any number" of Ministers from among Assembly members and sets a separate maximum of two Ministers from outside the Assembly; it does not state a positive numerical minimum or a total cap.
+- The prior model had added `0 < numberOfMinistersAppointed`, which was not grounded in an express numerical condition. Removed that requirement and added a zero-Minister configuration showing that the model does not invent a statutory minimum. The count-partition equation and two-outside-Minister cap remain.
+- Updated the section 91 audit and all eight corresponding remediation-queue records. This is a correction to the earlier section 91 milestone: the positive-Minister theorem has been removed, not retained as a constitutional rule.
+- Source: Department of Justice and Constitutional Development, Constitution, section 91(1)–(5), https://www.justice.gov.za/legislation/constitution/chp05.html (accessed 23 December 2026).
+- Code commit: dd55aa27bd62d4f047fb77080b9d30f171c7610a. Audit commit: bb0813d55e5e30788f31a99fbe5d321ed3dc27b6. Queue commit: e92b219a3556a6e83a9df917de9e90df0de62f3d. Exact-head CI pending.
