@@ -302,3 +302,6 @@ remains partial and historical-source-only pending semantic review and CI.
 
 
 The corrected register treatment passed Lean workflow [51334421429](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51334421429): all 37 Lean targets built, all 239 Chapter 2 numbered records validated, and the 1,555-item remediation queue passed exact audit parity. Section 22 remains a separately audited unnumbered provision and is not marked semantically complete.
+
+
+**Section 22 occupational-regime audit:** The current source audit distinguishes operative instruments from consultation drafts. In particular, the 2024 Traditional Health Practitioners Regulations (GN 4986) and the December 2026 Dental Technicians student-training regulations (GN 8247) are proposals, not operative law. The Pharmacy 2027 fee schedule (BN 1017) and the distinct tutor, supervision and training-premises conditions are recorded in the [occupational-regime audit](lean/SECTION22_OCCUPATIONAL_REGIME_AUDIT.md) and [instrument register](lean/SECTION22_OCCUPATIONAL_REGIME_REGISTER.tsv).
