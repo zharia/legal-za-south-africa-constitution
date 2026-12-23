@@ -3904,6 +3904,41 @@ def PersonalFamilyLawSystemRecognition.valid
     r.recognisedByLegislation) →
     r.recognitionConsistentWithSection15AndConstitution
 
+
+/-! ## Section 15(1): freedom limitation and section 36
+
+The section 15(1) freedoms remain distinct entitlements. A prima facie
+interference with one of those freedoms is kept separate from the
+Constitution's general limitation assessment. This route does not presume
+that every regulation of religious observance under section 15(2), or every
+recognition provision under section 15(3), is itself a limitation of
+section 15(1). -/
+
+/-- Section 15(1) limitation assessment, using the shared section 36 test. -/
+structure Section15FreedomLimitationAssessment where
+  primaFacieFreedomInterference : Prop
+  section36Assessment : SouthAfricaConstitution.Rights.LimitationAssessment
+
+def Section15FreedomLimitationAssessment.constitutionallyPermitted
+    (a : Section15FreedomLimitationAssessment) : Prop :=
+  ¬ a.primaFacieFreedomInterference ∨
+    SouthAfricaConstitution.Rights.LimitationAssessment.permitted a.section36Assessment
+
+theorem section15_freedom_interference_requires_section36_justification
+    (a : Section15FreedomLimitationAssessment)
+    (hPermitted : a.constitutionallyPermitted)
+    (hInterference : a.primaFacieFreedomInterference) :
+    SouthAfricaConstitution.Rights.LimitationAssessment.permitted a.section36Assessment := by
+  rcases hPermitted with hNoInterference | hJustified
+  · exact False.elim (hNoInterference hInterference)
+  · exact hJustified
+
+theorem section15_no_freedom_interference_needs_no_section36_justification
+    (a : Section15FreedomLimitationAssessment)
+    (hNoInterference : ¬ a.primaFacieFreedomInterference) :
+    a.constitutionallyPermitted :=
+  Or.inl hNoInterference
+
 /-- Section 15(2): observances at state or state-aided institutions are
 permitted only under appropriate public-authority rules, on an equitable
 basis, and with free and voluntary attendance. -/
