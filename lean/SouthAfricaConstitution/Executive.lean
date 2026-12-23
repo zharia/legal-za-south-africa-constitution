@@ -2544,13 +2544,13 @@ theorem section96_position_and_information_may_not_enrich_member
     (e : ExecutiveEthics) (h : e.compliant) :
     e.doesNotUsePositionToEnrichSelf ∧
       e.doesNotUseEntrustedInformationToEnrichSelf :=
-  ⟨h.2.2.2.2.1, h.2.2.2.2.2.1⟩
+  ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2.1⟩
 
 theorem section96_position_and_information_may_not_improperly_benefit_another
     (e : ExecutiveEthics) (h : e.compliant) :
     e.doesNotUsePositionToImproperlyBenefitAnotherPerson ∧
       e.doesNotUseEntrustedInformationToImproperlyBenefitAnotherPerson :=
-  ⟨h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
+  ⟨h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2⟩
 
 /-- A member's voluntary compliance with an ethics code does not
 substitute for the constitutional requirement that national legislation
