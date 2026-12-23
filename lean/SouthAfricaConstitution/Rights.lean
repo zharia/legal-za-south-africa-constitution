@@ -3673,6 +3673,35 @@ theorem section9_evidence_claim_person_route_requires_section8_two_extent
   intro h
   exact hNoExtent h.2
 
+/-- Ground-scoped view: a claim can establish unfair discrimination on
+a named ground only through an assessment for that same ground. -/
+def Section9EvidenceActorBoundClaim.hasUnfairDiscriminationOnGround
+    {Person : Type} (d : Section9EvidenceActorBoundClaim Person)
+    (ground : DiscriminationGround) : Prop :=
+  ∃ assessment, assessment ∈ d.groundAssessments ∧
+    assessment.ground = ground ∧
+    assessment.discriminationEstablished ∧ assessment.unfairnessEstablished
+
+theorem section9_evidence_claim_ground_specificity
+    {Person : Type} (d : Section9EvidenceActorBoundClaim Person) :
+    d.hasGroundSpecificUnfairDiscrimination ↔
+      ∃ ground, d.hasUnfairDiscriminationOnGround ground := by
+  constructor
+  · rintro ⟨assessment, hMem, hDisc, hUnfair⟩
+    exact ⟨assessment.ground, assessment, hMem, rfl, hDisc, hUnfair⟩
+  · rintro ⟨ground, assessment, hMem, _hGround, hDisc, hUnfair⟩
+    exact ⟨assessment, hMem, hDisc, hUnfair⟩
+
+theorem section9_3_evidence_wrapper_requires_state_route
+    {Person : Type} (d : Section9ThreeGroundedClaim Person)
+    (h : d.prohibited) : d.claim.hasStateRoute :=
+  h.1
+
+theorem section9_4_evidence_wrapper_requires_person_route
+    {Person : Type} (d : Section9FourGroundedClaim Person)
+    (h : d.prohibited) : d.claim.hasSection9FourPersonRoute :=
+  h.1
+
 /-- Person status alone does not establish section 8(2) applicability. -/
 theorem section9_four_person_status_does_not_entail_section8_two_applicability
     {Person : Type} (d : Section9ActorBoundGroundedClaim Person)
