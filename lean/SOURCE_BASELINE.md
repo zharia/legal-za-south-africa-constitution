@@ -46,28 +46,16 @@ text for the present legal baseline because the Act was in force by 26 June
 commencement date. Independent legal review is required before date-sensitive
 analysis relies on either date.
 
-### Commencement-date legal framework (22 December 2026)
+### Eighteenth Amendment commencement — source facts only
 
-The commencement question has also been checked against section 13(1) of the
-Interpretation Act 33 of 1957 and *Block v Upington Correctional Supervision
-and Parole Board and Others* [2023] ZANCHC 72, paragraphs 38–39. Section
-13(1) makes first Gazette publication the default commencement date unless
-another day is fixed by or under the law. *Block* treats the date of a
-proclamation, absent an expressly fixed earlier date, as its publication
-date rather than its signature date.
+The active constitutional-text audit records the documentary dates without applying external interpretive material:
+- Act 3 of 2023 was assented to on 19 July 2023 and published on 27 July 2023.
+- Section 2 defers commencement to a date fixed by presidential proclamation in the Gazette.
+- Proclamation 321 was published in Gazette 54901 on 26 June 2026 and states commencement "with immediate effect".
+- Erratum 324 states that Proclamation 321 was signed at Pretoria on 26 March 2026.
+- The Department of Justice Acts index records commencement as 26 March 2026.
 
-Proclamation 321 states that the Eighteenth Amendment commences "with
-immediate effect", but does not itself state 26 March 2026 as the operative
-date. The corrected signature particulars establish that it was signed on
-26 March; they do not expressly say that it operates retrospectively.
-Accordingly, the replay provisionally records 26 June 2026, the date of
-Gazette publication, as the operative date, while retaining the Department
-of Justice Acts index's contrary 26 March 2026 entry as an official
-administrative discrepancy. This is a source-supported provisional reading,
-not a final judicial determination; independent legal review remains open.
-
-Sources: [Interpretation Act 33 of 1957, s 13](https://www.justice.gov.za/legislation/acts/1957-033.pdf);
-[*Block v Upington Correctional Supervision and Parole Board* [2023] ZANCHC 72, paras 38–39](https://www3.saflii.org/za/cases/ZANCHC/2023/72.html).
+The signature date, publication date, proclamation wording and index entry are retained as separate facts. The effective-date field remains unresolved; this audit does not select 26 March or 26 June and does not use judicial decisions or external interpretation to decide the question.
 
 ### Formalisation treatment
 
