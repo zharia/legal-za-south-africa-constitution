@@ -1135,16 +1135,69 @@ def ExecutiveContinuityAfterElection.valid
       c.cabinetRemainsCompetent ∧ c.deputyPresidentRemainsCompetent ∧
       c.ministersRemainCompetent ∧ c.deputyMinistersRemainCompetent)
 
-/-- Section 95: Deputy President, Ministers and Deputy Ministers must take
-the prescribed oath or affirmation before beginning their functions. -/
+/-- Section 94: a newly elected President's assumption of office is the
+endpoint of the outgoing executive's post-election continuation. -/
+def section94_new_president_assumes_and_continuation_ends :
+    ExecutiveContinuityAfterElection where
+  nationalAssemblyElectionHeld := True
+  cabinetRemainsCompetent := False
+  deputyPresidentRemainsCompetent := False
+  ministersRemainCompetent := False
+  deputyMinistersRemainCompetent := False
+  newlyElectedPresidentHasAssumedOffice := True
+
+theorem section94_continuation_duty_ends_on_new_president_assumption :
+    section94_new_president_assumes_and_continuation_ends.valid := by
+  simp [ExecutiveContinuityAfterElection.valid,
+    section94_new_president_assumes_and_continuation_ends]
+
+/-- Section 94: without a National Assembly election, this particular
+post-election continuation rule is not triggered. -/
+def section94_no_assembly_election :
+    ExecutiveContinuityAfterElection where
+  nationalAssemblyElectionHeld := False
+  cabinetRemainsCompetent := False
+  deputyPresidentRemainsCompetent := False
+  ministersRemainCompetent := False
+  deputyMinistersRemainCompetent := False
+  newlyElectedPresidentHasAssumedOffice := False
+
+theorem section94_no_assembly_election_does_not_trigger_continuation :
+    section94_no_assembly_election.valid := by
+  simp [ExecutiveContinuityAfterElection.valid,
+    section94_no_assembly_election]
+
+/-- Section 94: all listed officeholders remain competent until the new
+President assumes office; omission of even one category is invalid. -/
+def section94_outgoing_deputy_ministers_cease_early :
+    ExecutiveContinuityAfterElection where
+  nationalAssemblyElectionHeld := True
+  cabinetRemainsCompetent := True
+  deputyPresidentRemainsCompetent := True
+  ministersRemainCompetent := True
+  deputyMinistersRemainCompetent := False
+  newlyElectedPresidentHasAssumedOffice := False
+
+theorem section94_outgoing_deputy_ministers_cease_early_is_invalid :
+    ¬ section94_outgoing_deputy_ministers_cease_early.valid := by
+  simp [ExecutiveContinuityAfterElection.valid,
+    section94_outgoing_deputy_ministers_cease_early]
+
+/-- Section 95: bind the officeholder to the correct Schedule 2 oath event
+and office-specific commitments; beginning functions requires the oath or
+affirmation to have been taken beforehand. -/
 structure ExecutiveMemberOath where
-  officeIsDeputyPresidentMinisterOrDeputyMinister : Prop
+  office : Schedule2Office
   beginsFunctions : Prop
-  prescribedOathTaken : Prop
+  schedule2OathEvent : Schedule2OathEvent
+  oathTakenBeforeBeginningFunctions : Prop
 
 def ExecutiveMemberOath.valid (o : ExecutiveMemberOath) : Prop :=
-  o.officeIsDeputyPresidentMinisterOrDeputyMinister ∧
-  (o.beginsFunctions → o.prescribedOathTaken)
+  (o.office = .deputyPresident ∨
+    o.office = .ministerOrDeputyMinister) ∧
+  o.schedule2OathEvent.office = o.office ∧
+  o.schedule2OathEvent.valid ∧
+  (o.beginsFunctions → o.oathTakenBeforeBeginningFunctions)
 
 
 /-- Section 102: a no-confidence motion requires a majority of all
@@ -2190,7 +2243,70 @@ beginning the functions of the listed executive offices. -/
 theorem section95_oath_required_before_executive_functions
     (o : ExecutiveMemberOath) (h : o.valid)
     (hBegins : o.beginsFunctions) :
-    o.prescribedOathTaken := h.2 hBegins
+    o.oathTakenBeforeBeginningFunctions := h.2.2.2 hBegins
+
+theorem section95_oath_must_match_office_specific_schedule2_event
+    (o : ExecutiveMemberOath) (h : o.valid) :
+    o.schedule2OathEvent.office = o.office ∧
+      o.schedule2OathEvent.valid := ⟨h.2.1, h.2.2.1⟩
+
+/-- A valid Schedule 2 oath event for a Minister: the executive-office
+commitments, invocation and administering authority are all bound to the
+correct office category. -/
+def section95_valid_minister_schedule2_oath_event : Schedule2OathEvent where
+  office := .ministerOrDeputyMinister
+  judicialCourt := none
+  commitment := .executiveOffice {
+    faithfulToRepublic := True
+    obeyRespectAndUpholdConstitutionAndLaw := True
+    holdOfficeWithHonourAndDignity := True
+    beTrueAndFaithfulCounsellor := True
+    notDivulgeDirectlyOrIndirectlyAnyEntrustedSecretMatter := True
+    performFunctionsConscientiouslyAndToBestAbility := True
+  }
+  invocation := { form := .oath, saysSoHelpMeGod := true }
+  administeringAuthority := .chiefJusticeOrDesignatedJudge
+  legislativeVacancy := False
+  newChiefJusticeNotAlreadyJudge := False
+  deputyChiefJusticeAvailable := False
+  oathTakenInPresenceOfAssembly := False
+
+theorem section95_valid_minister_schedule2_oath_event_is_valid :
+    section95_valid_minister_schedule2_oath_event.valid := by
+  simp [Schedule2OathEvent.valid,
+    Schedule2OathCommitment.matchesOffice,
+    Schedule2OathCommitment.compliant,
+    ExecutiveOfficeOathCommitment.compliant,
+    Schedule2Invocation.valid,
+    section95_valid_minister_schedule2_oath_event]
+
+/-- A Minister who has taken the correct Schedule 2 oath before beginning
+functions satisfies section 95. -/
+def section95_minister_oath_taken_before_functions : ExecutiveMemberOath where
+  office := .ministerOrDeputyMinister
+  beginsFunctions := True
+  schedule2OathEvent := section95_valid_minister_schedule2_oath_event
+  oathTakenBeforeBeginningFunctions := True
+
+theorem section95_minister_oath_taken_before_functions_is_valid :
+    section95_minister_oath_taken_before_functions.valid := by
+  simp [ExecutiveMemberOath.valid,
+    section95_minister_oath_taken_before_functions,
+    section95_valid_minister_schedule2_oath_event_is_valid]
+
+/-- Beginning ministerial functions without first taking the oath is
+invalid even when the prescribed Schedule 2 event form is otherwise valid. -/
+def section95_minister_begins_without_prior_oath : ExecutiveMemberOath where
+  office := .ministerOrDeputyMinister
+  beginsFunctions := True
+  schedule2OathEvent := section95_valid_minister_schedule2_oath_event
+  oathTakenBeforeBeginningFunctions := False
+
+theorem section95_minister_begins_without_prior_oath_is_invalid :
+    ¬ section95_minister_begins_without_prior_oath.valid := by
+  simp [ExecutiveMemberOath.valid,
+    section95_minister_begins_without_prior_oath,
+    section95_valid_minister_schedule2_oath_event_is_valid]
 
 
 /-! ## Direct proof anchors: executive ethics, transfers and national intervention (Sections 96–100) -/
