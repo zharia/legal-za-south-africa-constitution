@@ -4609,3 +4609,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - The only build warning remains the existing unused-variable warning at `Rights/Detailed.lean:2535` (`hFirstTime`).
 - The exact-head run covers the replay correction and documentation state at that commit. Subsequent A07/A09/A10/A11 documentation additions are not included in that run and require their own exact-head verification.
 - Replay annotation added to A11-02 and A11-04: the DOJ OCR text layer is defective, while the Gazette page image confirms the 180-day NCOP and 28-day Cabinet-member periods.
+
+
+## 23 December 2026 — Exact-head CI passed for A07/A09/A10/A11 reconciliation
+
+- Lean CI [51385463014](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51385463014) passed on commit `983f5f516b381fd0b333378bbb4dfcd2ab2a66d6` after the A11 Gazette-image correction was annotated in the replay.
+- All 37 Lean build targets succeeded. Repository amendment guards validated all 18 Amendment Act source hashes and all six commencement/erratum source hashes.
+- The only warning remains the pre-existing unused-variable warning at `Rights/Detailed.lean:2535` (`hFirstTime`). No Lean source changed in this tranche.
+- This entry itself is a documentation-only append after the tested commit; the tested code/replay/report state is `983f5f516b381fd0b333378bbb4dfcd2ab2a66d6`.
