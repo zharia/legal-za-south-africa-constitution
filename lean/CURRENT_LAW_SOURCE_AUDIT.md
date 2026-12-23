@@ -212,3 +212,6 @@ The HPA's original commencement date is not yet reconciled: the official gov.za 
 The NHI Act 20 of 2023 Schedule would amend HPA s 53. Section 59 makes commencement proclamation-dependent, and the official gov.za record currently says “To be proclaimed”. The HPA s 53 Schedule substitutions are therefore pending commencement on the evidence presently located, not part of the operative HPA text in this audit.
 
 The 2026 official notice index identifies new HPA subordinate instruments affecting biokinetics scope, medical laboratory scientist qualifications, professional-board constitution and disciplinary fines. Their complete Gazette texts and amendment/repeal histories remain to be individually reconciled. This screening does not establish the constitutionality or current validity of every HPA registration or scope restriction.
+
+
+**HPA commencement correction:** Proclamation R52 of 1975, Government Gazette 4594 (21 February 1975), has now been located. It brings the Health Professions Act 56 of 1974 into operation on publication. The 16 October 1974 date on the gov.za Act landing page is the original Act publication date in Gazette 4445, not commencement. The commencement is therefore reconciled; the full amendment and subordinate-instrument audit remains open. Primary Gazette reproduction: https://www.lac.org.na/laws/GGsa/rsagg4594.pdf.
