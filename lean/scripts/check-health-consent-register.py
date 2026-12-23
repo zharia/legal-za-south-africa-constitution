@@ -81,8 +81,8 @@ def main() -> None:
     if "updated to 28 may 2025" not in current_children["citation_or_instrument"].lower() or "s 129 is limited to medical treatment" not in current_children["proposition_recorded"] or "no provision in ss 129–134" not in current_children["limitations"]:
         raise SystemExit("Current consolidated Children's Act source must preserve the treatment/research boundary")
     popia = by_id["HC-008"]
-    if "s 35(1)(d)" not in popia["provisions_or_pinpoints"] or "not consent to participation" not in popia["proposition_recorded"] or "does not itself waive NHA s 71 consent" not in popia["limitations"]:
-        raise SystemExit("POPIA research-processing authorisation must remain distinct from NHA participant consent")
+    if "s 35(1)(d)" not in popia["provisions_or_pinpoints"] or "not consent to participation" not in popia["proposition_recorded"] or "s 4(5)" not in popia["proposition_recorded"] or "both the s 27 and s 35 regimes" not in popia["proposition_recorded"] or "does not itself waive NHA s 71 consent" not in popia["limitations"] or "does not model" not in popia["limitations"]:
+        raise SystemExit("POPIA child special-data processing must preserve the combined s 27/s 35 requirements and remain distinct from NHA participant consent")
     commencement = by_id["HC-009"]
     if "1 March 2012" not in commencement["proposition_recorded"] or "s 71" not in commencement["provisions_or_pinpoints"]:
         raise SystemExit("NHA s 71 commencement proclamation must remain explicit")
