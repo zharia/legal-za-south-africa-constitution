@@ -64,6 +64,15 @@ The 24 registered official source PDFs remain SHA-256 verified under the existin
 - Continue the provision-by-provision semantic audit; compilation and identifier presence are not completion criteria.
 
 
+## Additional Gazette text checked — A04/A05
+
+The official Gazette copies for the Fourth and Fifth Amendment Acts were checked against all four replay effects:
+
+- [Fourth Amendment Act 3 of 1999, Gazette 19862](https://www.gov.za/sites/default/files/a3-99.pdf): section 1's provincial-election proclamation and 90-day rule; section 2's equal-surplus residual NCOP delegate allocation. The latter is correctly classified as a historical rule later replaced by the Ninth Amendment.
+- [Fifth Amendment Act 2 of 1999, Gazette 19861](https://www.gov.za/sites/default/files/a2-99.pdf): section 1's National Assembly election proclamation and 90-day rule; section 2's removal of the full-time membership requirement for the Financial and Fiscal Commission chairperson and deputy chairperson.
+
+The source check confirms the four replay summaries. The Fifth Amendment's change is a removal of a constitutional qualification; it must not be misread as a general prohibition on full-time service or as an appointment criterion. The Fourth Amendment's Schedule 3 rule is historical after the Ninth Amendment substitution.
+
 ## Primary Gazette text checked
 
 - [First Amendment Act 35 of 1997, Gazette 18240](https://www.gov.za/sites/default/files/a35-97-1.pdf): sections 1–4, including the exact s 90(4) endpoint, Schedule 2 item 1 introductory wording, Schedule 6 item 22(2), and deemed commencement on 4 February 1997.
