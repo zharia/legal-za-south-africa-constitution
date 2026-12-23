@@ -5533,3 +5533,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The first corrected structure build then isolated a remaining proof issue: Lean's case split did not rewrite the dependent `ground` match in the attempted harm projection. Replaced that fragile proof path with an explicit two-branch definition of subsection (3): the unreasonable-prejudice ground carries its prejudice predicate, and the national-economic-policy ground carries its impairment predicate. The theorem now projects the harm directly from those two branches.
 - Corrective code commit: `d7ab25aa15099e7b6c41cd9dd1ad8952cc8d5fd9`. Exact-head Lean workflow 51442958254 and deployment workflow 51442959494 were queued at the time of this update. Earlier failures remain recorded and are not counted as successful verification.
+
+
+## 23 December 2026 — Section 146: explicit Schedule 4 scope in the parallel conflict model
+
+- Review found that the parallel `LegislativeConflict` abstraction did not carry the section 146(1) Schedule 4 functional-area threshold. Its national- and provincial-precedence predicates could therefore be evaluated without establishing that the subject matter fell within Schedule 4, unlike the earlier `NationalProvincialConflictTest` model.
+- Added `schedule4FunctionalArea` and made it a precondition for subsection (2), subsection (3), and subsection (5) outcomes. Subsection (2) retains its separate national-uniformity requirement; subsection (3) retains its unreasonable-action purpose and specified-harm requirements without incorrectly importing subsection (2)'s uniformity requirement. Added a theorem showing that either national or provincial precedence under this model entails Schedule 4 scope.
+- Updated audit rows 146(1), (2), (3), (3)(a), (3)(b) and (5), and synchronized all six remediation records.
+- CI exposed a declaration-order issue in the new scope theorem because it referred to the later `provincialLawPrevails` definition. The theorem was moved after the precedence predicates. The corrected code commit is `c33a4e373de368328943df28688589ff6219a1ab`; exact-head Lean workflow 51443413367 and deployment workflow 51443414595 were queued at the time of this update.
+- Source: Department of Justice and Constitutional Development, Constitution, sections 146(1)–(5), https://www.justice.gov.za/legislation/constitution/chp06.html (accessed 23 December 2026).
