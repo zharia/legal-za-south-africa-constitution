@@ -4584,3 +4584,11 @@ The amendment-register guard had been enforcing judicial-history and Bill-memora
 - Added a `gazette_source_review` column to `AMENDMENT_A01_A12_LINEAGE_RECONCILIATION.tsv`, preserving separate caveats for A06 OCR/image review, A08 judicial overlay, A11 page-image verification and A12 map geometry.
 - Corrected the reconciliation report's reference count to 207 and recorded the full A01–A12 source-review coverage.
 - All 72 Lean anchor checks remain `REFERENCE_PRESENT_NOT_SEMANTICALLY_VALIDATED`; source review does not promote them to semantic closure.
+
+
+## 23 December 2026 — Exact-head CI passed for A01–A12 source-review ledger
+
+- Lean CI [51385872785](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51385872785) passed on commit `54dc5f588fd9a01bd6dfca0b62ce2df8f3657b6b` after the A01–A12 source-review status column and report correction were committed.
+- All 37 Lean build targets passed. The amendment guard verified all 18 Act PDF SHA-256 entries and all six commencement/erratum PDF SHA-256 entries.
+- The only warning remains the pre-existing unused-variable warning at `Rights/Detailed.lean:2535` (`hFirstTime`).
+- This CI result validates the 72-row reconciliation ledger and source-review metadata as well as the compiled Lean project; it does not turn source review or identifier presence into semantic proof.
