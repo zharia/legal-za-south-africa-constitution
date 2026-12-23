@@ -1437,6 +1437,8 @@ member, rather than being represented only by aggregate Boolean claims. -/
 structure ProvincialMECAppointment where
   isMemberOfProvincialLegislature : Prop
   appointedByPremier : Prop
+  responsibleForAssignedFunctions : Prop
+  individuallyAccountableToLegislature : Prop
 
 /-- Sections 132–136: Executive Council membership, assignment,
 accountability, continuity, oath and ethics. The member roster excludes the
@@ -1445,9 +1447,10 @@ structure ProvincialExecutiveCouncilGovernance where
   members : List ProvincialMECAppointment
   powersAndFunctionsAssignedByPremier : Prop
   premierMayDismissMembers : Prop
-  membersResponsibleForAssignedFunctions : Prop
-  collectivelyAndIndividuallyAccountable : Prop
-  actsUnderNationalAndProvincialConstitutions : Prop
+  collectivelyAccountableToLegislature : Prop
+  actsInAccordanceWithConstitution : Prop
+  provincialConstitutionHasBeenPassed : Prop
+  actsInAccordanceWithProvincialConstitution : Prop
   fullAndRegularReports : Prop
   councilContinuesAfterElectionUntilNewPremierAssumes : Prop
   oathBeforeFunctions : Prop
@@ -1460,11 +1463,15 @@ def ProvincialExecutiveCouncilGovernance.valid
     (c : ProvincialExecutiveCouncilGovernance) : Prop :=
   5 ≤ c.members.length ∧ c.members.length ≤ 10 ∧
   (∀ member ∈ c.members,
-    member.isMemberOfProvincialLegislature ∧ member.appointedByPremier) ∧
+    member.isMemberOfProvincialLegislature ∧ member.appointedByPremier ∧
+    member.responsibleForAssignedFunctions ∧
+    member.individuallyAccountableToLegislature) ∧
   c.powersAndFunctionsAssignedByPremier ∧ c.premierMayDismissMembers ∧
-  c.membersResponsibleForAssignedFunctions ∧
-  c.collectivelyAndIndividuallyAccountable ∧
-  c.actsUnderNationalAndProvincialConstitutions ∧ c.fullAndRegularReports ∧
+  c.collectivelyAccountableToLegislature ∧
+  c.actsInAccordanceWithConstitution ∧
+  (c.provincialConstitutionHasBeenPassed →
+    c.actsInAccordanceWithProvincialConstitution) ∧
+  c.fullAndRegularReports ∧
   c.councilContinuesAfterElectionUntilNewPremierAssumes ∧
   c.oathBeforeFunctions ∧ c.compliesWithNationalEthicsCode ∧
   c.undertakesNoOtherPaidWork ∧ c.avoidsConflictAndInconsistentConduct ∧
@@ -1547,12 +1554,13 @@ theorem section132_each_mec_is_a_legislature_member_and_premier_appointed
 
 /-- Five MECs is the inclusive lower boundary under section 132(1). -/
 def section132_five_mec_council : ProvincialExecutiveCouncilGovernance where
-  members := List.replicate 5 ⟨True, True⟩
+  members := List.replicate 5 ⟨True, True, True, True⟩
   powersAndFunctionsAssignedByPremier := True
   premierMayDismissMembers := True
-  membersResponsibleForAssignedFunctions := True
-  collectivelyAndIndividuallyAccountable := True
-  actsUnderNationalAndProvincialConstitutions := True
+  collectivelyAccountableToLegislature := True
+  actsInAccordanceWithConstitution := True
+  provincialConstitutionHasBeenPassed := True
+  actsInAccordanceWithProvincialConstitution := True
   fullAndRegularReports := True
   councilContinuesAfterElectionUntilNewPremierAssumes := True
   oathBeforeFunctions := True
@@ -1569,12 +1577,13 @@ theorem section132_five_mec_council_is_valid :
 /-- Four MECs are insufficient, even if every listed member otherwise
 satisfies the appointment and legislature-membership requirements. -/
 def section132_four_mec_council : ProvincialExecutiveCouncilGovernance where
-  members := List.replicate 4 ⟨True, True⟩
+  members := List.replicate 4 ⟨True, True, True, True⟩
   powersAndFunctionsAssignedByPremier := True
   premierMayDismissMembers := True
-  membersResponsibleForAssignedFunctions := True
-  collectivelyAndIndividuallyAccountable := True
-  actsUnderNationalAndProvincialConstitutions := True
+  collectivelyAccountableToLegislature := True
+  actsInAccordanceWithConstitution := True
+  provincialConstitutionHasBeenPassed := True
+  actsInAccordanceWithProvincialConstitution := True
   fullAndRegularReports := True
   councilContinuesAfterElectionUntilNewPremierAssumes := True
   oathBeforeFunctions := True
@@ -1590,12 +1599,13 @@ theorem section132_four_mec_council_is_invalid :
 
 /-- Eleven MECs exceed the upper boundary under section 132(1). -/
 def section132_eleven_mec_council : ProvincialExecutiveCouncilGovernance where
-  members := List.replicate 11 ⟨True, True⟩
+  members := List.replicate 11 ⟨True, True, True, True⟩
   powersAndFunctionsAssignedByPremier := True
   premierMayDismissMembers := True
-  membersResponsibleForAssignedFunctions := True
-  collectivelyAndIndividuallyAccountable := True
-  actsUnderNationalAndProvincialConstitutions := True
+  collectivelyAccountableToLegislature := True
+  actsInAccordanceWithConstitution := True
+  provincialConstitutionHasBeenPassed := True
+  actsInAccordanceWithProvincialConstitution := True
   fullAndRegularReports := True
   councilContinuesAfterElectionUntilNewPremierAssumes := True
   oathBeforeFunctions := True
@@ -1612,12 +1622,13 @@ theorem section132_eleven_mec_council_is_invalid :
 /-- A council of the correct size is still invalid if one appointed MEC
 is not a member of the provincial legislature. -/
 def section132_non_legislator_mec_council : ProvincialExecutiveCouncilGovernance where
-  members := List.replicate 4 ⟨True, True⟩ ++ [⟨False, True⟩]
+  members := List.replicate 4 ⟨True, True, True, True⟩ ++ [⟨False, True, True, True⟩]
   powersAndFunctionsAssignedByPremier := True
   premierMayDismissMembers := True
-  membersResponsibleForAssignedFunctions := True
-  collectivelyAndIndividuallyAccountable := True
-  actsUnderNationalAndProvincialConstitutions := True
+  collectivelyAccountableToLegislature := True
+  actsInAccordanceWithConstitution := True
+  provincialConstitutionHasBeenPassed := True
+  actsInAccordanceWithProvincialConstitution := True
   fullAndRegularReports := True
   councilContinuesAfterElectionUntilNewPremierAssumes := True
   oathBeforeFunctions := True
@@ -1634,12 +1645,13 @@ theorem section132_non_legislator_mec_council_is_invalid :
 /-- A council of the correct size is invalid if a listed MEC was not
 appointed by the Premier. -/
 def section132_unappointed_mec_council : ProvincialExecutiveCouncilGovernance where
-  members := List.replicate 4 ⟨True, True⟩ ++ [⟨True, False⟩]
+  members := List.replicate 4 ⟨True, True, True, True⟩ ++ [⟨True, False, True, True⟩]
   powersAndFunctionsAssignedByPremier := True
   premierMayDismissMembers := True
-  membersResponsibleForAssignedFunctions := True
-  collectivelyAndIndividuallyAccountable := True
-  actsUnderNationalAndProvincialConstitutions := True
+  collectivelyAccountableToLegislature := True
+  actsInAccordanceWithConstitution := True
+  provincialConstitutionHasBeenPassed := True
+  actsInAccordanceWithProvincialConstitution := True
   fullAndRegularReports := True
   councilContinuesAfterElectionUntilNewPremierAssumes := True
   oathBeforeFunctions := True
@@ -1660,26 +1672,36 @@ theorem section132_premier_assigns_functions_and_may_dismiss
   rcases h with ⟨_, _, _, hAssigned, hDismiss, _, _, _, _, _, _, _, _, _, _⟩
   exact ⟨hAssigned, hDismiss⟩
 
-theorem section133_members_responsible_for_assigned_functions
+theorem section133_each_member_responsible_for_assigned_functions
     (c : ProvincialExecutiveCouncilGovernance)
-    (h : c.valid) :
-    c.membersResponsibleForAssignedFunctions := by
-  rcases h with ⟨_, _, _, _, _, hResponsible, _, _, _, _, _, _, _, _, _⟩
-  exact hResponsible
+    (h : c.valid) (member : ProvincialMECAppointment)
+    (hMember : member ∈ c.members) :
+    member.responsibleForAssignedFunctions :=
+  (h.2.2.1 member hMember).2.2.1
 
-theorem section133_collective_and_individual_accountability
+theorem section133_each_member_individually_accountable
+    (c : ProvincialExecutiveCouncilGovernance)
+    (h : c.valid) (member : ProvincialMECAppointment)
+    (hMember : member ∈ c.members) :
+    member.individuallyAccountableToLegislature :=
+  (h.2.2.1 member hMember).2.2.2
+
+theorem section133_collective_accountability
     (c : ProvincialExecutiveCouncilGovernance)
     (h : c.valid) :
-    c.collectivelyAndIndividuallyAccountable := by
-  rcases h with ⟨_, _, _, _, _, _, hAccountable, _, _, _, _, _, _, _, _⟩
+    c.collectivelyAccountableToLegislature := by
+  rcases h with ⟨_, _, _, _, _, hAccountable, _, _, _, _, _, _, _, _, _⟩
   exact hAccountable
 
 theorem section133_constitutional_compliance_and_regular_reports
     (c : ProvincialExecutiveCouncilGovernance)
     (h : c.valid) :
-    c.actsUnderNationalAndProvincialConstitutions ∧ c.fullAndRegularReports := by
-  rcases h with ⟨_, _, _, _, _, _, _, hConstitutions, hReports, _, _, _, _, _, _⟩
-  exact ⟨hConstitutions, hReports⟩
+    c.actsInAccordanceWithConstitution ∧
+      (c.provincialConstitutionHasBeenPassed →
+        c.actsInAccordanceWithProvincialConstitution) ∧
+      c.fullAndRegularReports := by
+  rcases h with ⟨_, _, _, _, _, _, hConstitution, hProvincial, hReports, _, _, _, _, _, _⟩
+  exact ⟨hConstitution, hProvincial, hReports⟩
 
 theorem section134_executive_council_continues_until_new_premier_assumes
     (c : ProvincialExecutiveCouncilGovernance)
