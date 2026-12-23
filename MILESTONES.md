@@ -974,3 +974,9 @@ This is an intermediate milestone, not a completed migration: Section9Integrated
   assessment structures remain as compatibility types pending a complete
   downstream consumer audit. CI verification is pending.
 
+- [ ] **Section 9 evidence-boundary coverage:** added proof anchors ensuring
+  unlisted-ground unfairness cannot be established without impact
+  consideration and claimant-established unfairness, and that fairness on a
+  distinct ground does not rebut an existing ground-specific unfairness
+  finding. Dependency guard updated; CI pending.
+
