@@ -155,7 +155,7 @@ CHAIN_ANCHORS = {
         "section9_4_evidence_wrapper_requires_person_route",
         "harksen_unlisted_missing_impact_consideration_blocks_unfairness",
         "harksen_unlisted_missing_claimant_finding_blocks_unfairness",
-        "section9_evidence_fairness_on_another_ground_does_not_rebut",
+        "section9_evidence_other_ground_fairness_is_independent",
         "section9_5_each_pleaded_ground_has_matching_assessment",
         "section9_5_presumption_requires_same_ground_discrimination",
         "section9_5_fairness_rebuts_only_its_own_ground",
@@ -349,6 +349,20 @@ def main() -> None:
         theorem_pos = rights_source.find(dependent_theorem)
         if declaration_pos < 0 or theorem_pos < 0 or declaration_pos >= theorem_pos:
             raise SystemExit(f"Section 9 wrapper declaration must precede {dependent_theorem}")
+    if "Section9ActorBoundGroundedClaim" in rights_source:
+        raise SystemExit("Retired Section9ActorBoundGroundedClaim compatibility type remains")
+    for theorem in (
+        "theorem section9_four_person_status_does_not_entail_section8_two_applicability",
+        "theorem section9_four_prohibition_route_is_distinct_from_section8_two_extent",
+    ):
+        start = rights_source.find(theorem)
+        end = rights_source.find("\\n\\ntheorem ", start + 1)
+        if start < 0:
+            raise SystemExit(f"Missing migrated Section 9 theorem: {theorem}")
+        block = rights_source[start:end if end >= 0 else len(rights_source)]
+        if "Section9EvidenceActorBoundClaim Person" not in block:
+            raise SystemExit(f"{theorem} must consume Section9EvidenceActorBoundClaim")
+
     for declaration, next_declaration in (
         ("structure Section9ThreeGroundedClaim", "def Section9ThreeGroundedClaim.prohibited"),
         ("structure Section9FourGroundedClaim", "def Section9FourGroundedClaim.prohibited"),
