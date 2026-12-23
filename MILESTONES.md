@@ -1,3 +1,9 @@
+## 23 December 2026 — A04/A05 source text review
+
+- Checked all four Fourth/Fifth Amendment replay effects against their official Gazette texts.
+- Confirmed the provincial and National Assembly election-call rules, the equal-surplus NCOP allocation rule (later replaced by A09), and the FFC chair/deputy-chair full-time qualification deletion.
+- Updated the A01–A12 lineage report and machine-readable register; no additional Lean declaration was required.
+
 ## 23 December 2026 — A01/A02 JSC historical lineage correction
 
 - Corrected A02-03 to the 1998 Deputy President of the Constitutional Court wording and added a separate historical Lean structure; retained the Sixth Amendment's later SCA office-title substitution.
