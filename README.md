@@ -296,3 +296,6 @@ remains partial and historical-source-only pending semantic review and CI.
 
 
 **Section 22 register clarification:** section 22 is an unnumbered section-level provision, not an additional numbered Chapter 2 clause. Its semantic review is maintained in [`lean/SECTION22_AUDIT.md`](lean/SECTION22_AUDIT.md); the numbered audit and remediation queue retain their exact 239-record scope. An earlier extra-row attempt was reverted after the CI guard rejected the count mismatch. Section 22 remains partial.
+
+
+The corrected register treatment passed Lean workflow [51334421429](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51334421429): all 37 Lean targets built, all 239 Chapter 2 numbered records validated, and the 1,555-item remediation queue passed exact audit parity. Section 22 remains a separately audited unnumbered provision and is not marked semantically complete.
