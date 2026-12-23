@@ -4425,6 +4425,51 @@ def PublicEducationLanguageRight.guaranteed
       r.equitableAccessConsidered ∧ r.practicabilityConsidered ∧
       r.needToRedressPastRacialDiscriminationConsidered)
 
+/-- Section 29(2): the State's reasonable-alternatives inquiry expressly
+includes single-medium institutions and must take account of each of the
+three considerations named in paragraphs (a)–(c). This records the required
+scope of the inquiry; it does not decide whether a real process was reasonable
+or whether its evidence supports the conclusions reached. -/
+structure Section29ReasonableAlternativesAssessment where
+  allReasonableEducationalAlternativesConsidered : Prop
+  singleMediumInstitutionsIncluded : Prop
+  equitableAccessConsidered : Prop
+  practicabilityConsidered : Prop
+  needToRedressPastRacialDiscriminationConsidered : Prop
+
+def Section29ReasonableAlternativesAssessment.constitutionallyComplete
+    (a : Section29ReasonableAlternativesAssessment) : Prop :=
+  a.allReasonableEducationalAlternativesConsidered ∧
+  a.singleMediumInstitutionsIncluded ∧
+  a.equitableAccessConsidered ∧
+  a.practicabilityConsidered ∧
+  a.needToRedressPastRacialDiscriminationConsidered
+
+theorem section29_two_inquiry_includes_all_reasonable_educational_alternatives
+    (a : Section29ReasonableAlternativesAssessment)
+    (h : a.constitutionallyComplete) :
+    a.allReasonableEducationalAlternativesConsidered := h.1
+
+theorem section29_two_inquiry_includes_single_medium_institutions
+    (a : Section29ReasonableAlternativesAssessment)
+    (h : a.constitutionallyComplete) :
+    a.singleMediumInstitutionsIncluded := h.2.1
+
+theorem section29_two_inquiry_considers_equitable_access
+    (a : Section29ReasonableAlternativesAssessment)
+    (h : a.constitutionallyComplete) :
+    a.equitableAccessConsidered := h.2.2.1
+
+theorem section29_two_inquiry_considers_practicability
+    (a : Section29ReasonableAlternativesAssessment)
+    (h : a.constitutionallyComplete) :
+    a.practicabilityConsidered := h.2.2.2.1
+
+theorem section29_two_inquiry_considers_need_to_redress_past_racial_discrimination
+    (a : Section29ReasonableAlternativesAssessment)
+    (h : a.constitutionallyComplete) :
+    a.needToRedressPastRacialDiscriminationConsidered := h.2.2.2.2
+
 theorem section29_2_does_not_impose_public_institution_language_duties_outside_scope
     (r : PublicEducationLanguageRight)
     (hNotPublicInstitution : ¬ r.publicEducationalInstitution) :
