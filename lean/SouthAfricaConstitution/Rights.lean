@@ -2321,9 +2321,20 @@ structure Section9ThreeStateClaim (Person : Type) where
   affectedPerson : Person
   grounds : List DiscriminationGround
   atLeastOneGround : grounds ≠ []
+  groundAssessments : List HarksenGroundAssessment
+  assessmentsMatchGrounds :
+    groundAssessments.map HarksenGroundAssessment.ground = grounds
   mode : DiscriminationMode
-  discriminationOccurred : Prop
   unfair : Prop
+
+/-- Discrimination is not an unconnected Boolean input: it must be
+established through at least one assessment of a pleaded ground. The exact
+assessment/ground list correspondence prevents an omitted or silently
+substituted ground. -/
+def Section9ThreeStateClaim.discriminationOccurred
+    {Person : Type} (d : Section9ThreeStateClaim Person) : Prop :=
+  ∃ assessment, assessment ∈ d.groundAssessments ∧
+    assessment.discriminationEstablished
 
 def Section9ThreeStateClaim.prohibited
     {Person : Type} (d : Section9ThreeStateClaim Person) : Prop :=
@@ -2350,11 +2361,53 @@ theorem section9_3_claim_has_at_least_one_ground
     d.grounds ≠ [] :=
   d.atLeastOneGround
 
+theorem section9_3_every_pleaded_ground_has_matching_assessment
+    {Person : Type} (d : Section9ThreeStateClaim Person)
+    (ground : DiscriminationGround) (hGround : ground ∈ d.grounds) :
+    ∃ assessment, assessment ∈ d.groundAssessments ∧
+      assessment.ground = ground := by
+  have hMap := d.assessmentsMatchGrounds
+  have hMem : ground ∈ d.groundAssessments.map HarksenGroundAssessment.ground := by
+    simpa [hMap] using hGround
+  exact List.mem_map.mp hMem
+
+theorem section9_3_discrimination_requires_assessed_ground
+    {Person : Type} (d : Section9ThreeStateClaim Person)
+    (hDiscrimination : d.discriminationOccurred) :
+    ∃ assessment, assessment ∈ d.groundAssessments ∧
+      assessment.discriminationEstablished :=
+  hDiscrimination
+
 theorem section9_3_direct_and_indirect_modes_are_exhaustive :
     ∀ mode : DiscriminationMode,
       mode = .direct ∨ mode = .indirect := by
   intro mode
   cases mode <;> simp
+
+theorem section9_3_direct_mode_is_representable :
+    ∃ mode : DiscriminationMode, mode = .direct := by
+  exact ⟨.direct, rfl⟩
+
+theorem section9_3_indirect_mode_is_representable :
+    ∃ mode : DiscriminationMode, mode = .indirect := by
+  exact ⟨.indirect, rfl⟩
+
+/-- An unlisted ground does not establish discrimination merely because
+the claimant labels it a ground: the Harksen dignity/comparable-seriousness
+threshold must be satisfied. -/
+theorem section9_3_unlisted_ground_without_qualifying_impact_not_discrimination :
+    ∃ assessment : HarksenGroundAssessment,
+      assessment.ground = .otherGround "unlisted attribute" ∧
+      assessment.differentiation ∧
+      ¬ assessment.unspecifiedGroundHasDignityOrComparableSeriousImpact ∧
+      ¬ assessment.discriminationEstablished := by
+  refine ⟨{
+    ground := .otherGround "unlisted attribute"
+    differentiation := True
+    unspecifiedGroundHasDignityOrComparableSeriousImpact := False
+  }, rfl, True.intro, ?_, ?_⟩
+  · exact fun h => h
+  · simp [HarksenGroundAssessment.discriminationEstablished]
 
 /-- Section 9(4) applies to every person as discriminator and anyone as
 the affected target. Its grounds are one or more grounds within the
