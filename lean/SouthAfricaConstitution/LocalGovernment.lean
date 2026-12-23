@@ -1650,8 +1650,9 @@ theorem section155_requires_national_establishment_framework
       f.nationalLawProvidesBAndCPowerDivision :=
   ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1⟩
 
-/-- Section 155(3)(c): the division of powers between category B and C
-municipalities must account for equitable and sustainable service delivery. -/
+/-- Section 155(4): all national legislation required by subsection (3)
+must take account of the need for equitable and sustainable municipal
+service provision. -/
 theorem section155_subsection3_legislation_accounts_for_equitable_sustainable_services
     (f : MunicipalEstablishmentFramework) (h : f.valid) :
     f.subsection3LegislationTakesIntoAccountEquitableAndSustainableServices := by
