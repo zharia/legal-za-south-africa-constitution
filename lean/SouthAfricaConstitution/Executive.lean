@@ -239,8 +239,11 @@ structure Schedule2PresidentOath where
   devoteToWellbeingOfRepublicAndAllItsPeople : Prop
   soHelpMeGodWhenOath : Prop
 
-def Schedule2PresidentOath.valid (o : Schedule2PresidentOath) : Prop :=
-  o.takenBeforeAssumption ∧
+/-- The substantive Schedule 2 commitments, separated from the
+timing condition so a previously sworn Acting President can rely on the
+same-period non-repetition rule without pretending to take a new oath. -/
+def Schedule2PresidentOath.commitmentsValid
+    (o : Schedule2PresidentOath) : Prop :=
   o.administeredByChiefJusticeOrDesignatedJudge ∧
   o.faithfulToRepublic ∧
   o.obeyObserveUpholdMaintainConstitutionAndOtherLaw ∧
@@ -250,6 +253,9 @@ def Schedule2PresidentOath.valid (o : Schedule2PresidentOath) : Prop :=
   o.doJusticeToAll ∧
   o.devoteToWellbeingOfRepublicAndAllItsPeople ∧
   (o.mode = .oath → o.soHelpMeGodWhenOath)
+
+def Schedule2PresidentOath.valid (o : Schedule2PresidentOath) : Prop :=
+  o.takenBeforeAssumption ∧ o.commitmentsValid
 
 theorem first_amendment_schedule2_item1_covers_acting_president
     (o : Schedule2PresidentOath)
@@ -439,24 +445,38 @@ structure ActingPresidentAuthority where
   assumesFunctions : Prop
   schedule2Oath : Schedule2PresidentOath
   previouslySwornInSameInterElectionPeriod : Prop
+  nextElectedPresidentHasAssumedOffice : Prop
   repeatsOath : Prop
 
 def ActingPresidentAuthority.valid
     (a : ActingPresidentAuthority) : Prop :=
   a.hasPresidentialResponsibilitiesPowersAndFunctions ∧
   a.schedule2Oath.officeholder = .actingPresident ∧
-  a.schedule2Oath.valid ∧
+  a.schedule2Oath.commitmentsValid ∧
   (a.assumesFunctions →
     (a.schedule2Oath.takenBeforeAssumption ∨
-      a.previouslySwornInSameInterElectionPeriod)) ∧
-  (a.previouslySwornInSameInterElectionPeriod → ¬ a.repeatsOath)
+      (a.previouslySwornInSameInterElectionPeriod ∧
+        ¬ a.nextElectedPresidentHasAssumedOffice))) ∧
+  (a.previouslySwornInSameInterElectionPeriod ∧
+      ¬ a.nextElectedPresidentHasAssumedOffice →
+    ¬ a.repeatsOath)
 
 theorem section90_four_previously_sworn_acting_president_does_not_repeat_oath
     (a : ActingPresidentAuthority)
     (h : a.valid)
-    (hPreviouslySworn : a.previouslySwornInSameInterElectionPeriod) :
+    (hPreviouslySworn : a.previouslySwornInSameInterElectionPeriod)
+    (hBeforeNextPresident : ¬ a.nextElectedPresidentHasAssumedOffice) :
     ¬ a.repeatsOath :=
-  h.2.2.2.2 hPreviouslySworn
+  h.2.2.2.2 ⟨hPreviouslySworn, hBeforeNextPresident⟩
+
+theorem section90_prior_oath_waiver_expires_after_next_president_assumes
+    (a : ActingPresidentAuthority) (h : a.valid)
+    (hAssumes : a.assumesFunctions)
+    (hNextPresident : a.nextElectedPresidentHasAssumedOffice) :
+    a.schedule2Oath.takenBeforeAssumption := by
+  rcases h.2.2.2.1 hAssumes with hNewOath | ⟨_hPriorOath, hNotNext⟩
+  · exact hNewOath
+  · exact False.elim (hNextPresident hNotNext)
 
 /-- Section 91: Cabinet membership and appointment constraints. -/
 structure CabinetComposition where
@@ -1136,7 +1156,7 @@ theorem schedule2_oath_mode_requires_so_help_me_god
     (o : Schedule2PresidentOath) (h : o.valid)
     (hOath : o.mode = .oath) :
     o.soHelpMeGodWhenOath := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, hOathClause⟩
+  rcases h.2 with ⟨_, _, _, _, _, _, _, _, hOathClause⟩
   exact hOathClause hOath
 
 /-- A fully specified example of a section 87 presidential oath. -/
