@@ -5221,3 +5221,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a concrete valid Minister Schedule 2 oath event and a countermodel for beginning functions without first taking the oath. The Schedule 2 event remains separate from evidence that the event actually occurred.
 - Updated the section 94 and 95 audit rows and synchronized both remediation-queue entries. Both sections remain PARTIAL pending event-level factual evidence and current-law review.
 - Code commit: 7734e4f1e8101267c0e8733ee0cae1778d16c392. Audit commit: 3b6ada2cfef5ad4b45a2dc59d09458f0cb42cbca. Queue commit: be49f6398a346b15bbf7f8061809fd2aacf00f03. Exact-head Lean CI pending.
+
+
+## 23 December 2026 — Section 96: separate conflict-risk and improper-benefit prohibitions
+
+- Replaced the former combined conflict predicate with separate obligations: do not act inconsistently with office, and do not expose oneself to any situation involving a risk of conflict between official responsibilities and private interests. Added a countermodel in which no inconsistent conduct has yet occurred but the exposure to conflict risk is itself present and invalid.
+- Decomposed section 96(2)(c)'s position/information × self-enrichment/third-party-benefit combinations into four separate predicates. Added a countermodel showing that improper benefit to another person through entrusted information is independently prohibited even where self-enrichment is absent.
+- Retained the national ethics-code obligation as a separate statutory dependency and the prohibition on other paid work as its own rule. Added direct proof anchors for the separated duties.
+- Updated all five section 96 audit rows and synchronized all five remediation-queue rows. Section 96 remains PARTIAL because the detailed national ethics code and fact-specific conflict/enrichment determinations remain external legal/evidential dependencies.
+- Code commits: 2e16fc5468da24860bde9844e3b14a5cdc38c48c and 7a7bd12db8e96f1345255762c273e422e4a7ffbf. Audit commit: 29179fb93c2fdca4b3fcdf6df5b4c1a2c3ea5ee8. Queue commit: 674498cd623c0ea4564e3b11c393b351a1379b7f. Lean workflow 51423390826 was running on the proof-fix code commit; exact-head verification remains pending.
