@@ -3431,3 +3431,12 @@ Fresh full CI verification is pending.
 ### Actor-bound proof correction (23 December 2026)
 
 The first build of the new actor-bound layer exposed the same Lean proof-shape issue previously encountered in the integrated route guard: a Boolean equality hypothesis is a proposition, not a function that can be applied to the opposite route hypothesis. Replaced both ineffective applications with explicit construction and elimination of the contradiction false = true. The failed run is retained in CI history; the corrected source requires a fresh full build.
+
+
+### Section 9 actor classification and section 8(2) boundary (23 December 2026)
+
+Refined Section9ActorBoundGroundedClaim to store one explicit discriminatorActor record alongside the discriminator, rather than a classifier function over all persons. The generic Section9IntegratedClaim remains unchanged; the actor-bound type is the case-specific representation.
+
+Separated the section 9(4) prohibition route from the section 8(2) horizontal-application inquiry. prohibitedOnPersonRoute requires person status and same-ground unfair discrimination. enforceableOnPersonRoute adds the distinct, case-specific section8TwoHorizontalApplicability proposition. This preserves the distinction between being a person for section 9(4) and whether the relevant right binds that private actor to the relevant extent under section 8(2).
+
+Added proofs that person status alone does not entail section 8(2) applicability and that the enforceability predicate is exactly the conjunction of the prohibition route and the applicable-extent finding. The Lean build and theorem guard must be rerun against this refinement. No case-specific horizontal conclusion or clause-status promotion is claimed.
