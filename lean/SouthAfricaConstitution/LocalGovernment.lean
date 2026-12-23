@@ -824,9 +824,9 @@ def MunicipalCouncilMembership.mayStandAsCandidate
         ¬ m.exemptedFromMunicipalEmploymentDisqualificationByNationalLaw) ∨
       (m.stateEmployeeInAnotherSphereForRemuneration ∧
         m.disqualifiedByNationalLawForOtherSphereEmployment) ∨
-      ((m.memberOfNationalAssembly ∨ m.ncopDelegate ∨
-          m.provincialLegislatureMember) ∧
-        ¬ (m.ncopDelegate ∧ m.localGovernmentNCOPRepresentative)) ∨
+      (m.memberOfNationalAssembly ∨
+        (m.ncopDelegate ∧ ¬ m.localGovernmentNCOPRepresentative) ∨
+        m.provincialLegislatureMember) ∨
       (m.memberOfAnotherMunicipalCouncil ∧
         ¬ m.representsCouncilInDifferentCategoryMunicipality)))
 
@@ -1508,10 +1508,10 @@ Municipal Council membership except for the express local-government NCOP
 representative exception. -/
 theorem section158_legislative_membership_requires_exception
     (m : MunicipalCouncilMembership) (h : m.eligible) :
-    ¬ (m.memberOfNationalAssembly ∨ m.ncopDelegate ∨
-        m.provincialLegislatureMember) ∨
-      (m.ncopDelegate ∧ m.localGovernmentNCOPRepresentative) :=
-  h.2.2.2.2.2.1
+    ¬ m.memberOfNationalAssembly ∧
+      (¬ m.ncopDelegate ∨ m.localGovernmentNCOPRepresentative) ∧
+      ¬ m.provincialLegislatureMember :=
+  ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.1⟩
 
 /-- Section 158(1)(e): membership of another Municipal Council is
 incompatible except when representing that Council in a different category. -/
@@ -1535,9 +1535,9 @@ theorem section158_candidate_exception_is_bounded
           ¬ m.exemptedFromMunicipalEmploymentDisqualificationByNationalLaw) ∨
         (m.stateEmployeeInAnotherSphereForRemuneration ∧
           m.disqualifiedByNationalLawForOtherSphereEmployment) ∨
-        ((m.memberOfNationalAssembly ∨ m.ncopDelegate ∨
-            m.provincialLegislatureMember) ∧
-          ¬ (m.ncopDelegate ∧ m.localGovernmentNCOPRepresentative)) ∨
+        (m.memberOfNationalAssembly ∨
+          (m.ncopDelegate ∧ ¬ m.localGovernmentNCOPRepresentative) ∨
+          m.provincialLegislatureMember) ∨
         (m.memberOfAnotherMunicipalCouncil ∧
           ¬ m.representsCouncilInDifferentCategoryMunicipality)) := by
   rcases h with hEligible | hException
