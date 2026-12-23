@@ -1,3 +1,10 @@
+## 23 December 2026 — Section 31 exercise consistency
+
+- Section 31(1)'s existing model already distinguishes the five community rights and activities, person/community membership and availability with other community members. The remaining abstraction in subsection (2) was that exercise consistency was represented by a single generic proposition rather than a universal condition over the Bill of Rights provisions.
+- Added `Section31ExerciseConsistency` and `section31_exercise_consistency_covers_every_bill_of_rights_provision`, making the exercise condition universal over the supplied provision type. Added `section31_nonexercise_does_not_trigger_consistency_condition` to preserve the distinction between the underlying community entitlement and the condition on its exercise.
+- Updated the Section 31 targeted review log. The complete authoritative provision inventory, doctrinal meaning of inconsistency, conflicts among rights, limitation doctrine, remedies and factual application remain open. No actual community practice or association is assessed.
+- Section 29(4), Section 30 and the Section 31 increment are now represented in Lean. The last fully green integrated run is still the Section 29/30 source checkpoint; a fresh full gate for the Section 31 addition is pending.
+
 ## 23 December 2026 — Section 29 audit-guard reconciliation
 
 - The next CI failure pinpointed the remaining metadata inconsistency: Section 29(3) and (4) unresolved-gap fields did not explicitly label their remaining issues as clause-specific semantic gaps. Added that disclosure to the five affected audit rows and synchronised all 12 Section 29 remediation-queue records.
