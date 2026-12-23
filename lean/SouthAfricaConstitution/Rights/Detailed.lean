@@ -496,7 +496,7 @@ theorem section12_2b_security_and_control_can_be_independently_engaged :
       lawfulBasisEstablished := False
       section36JustificationEstablished := False
     }, by simp [Section12BodilySecurityControlAssessment.primaFacieInterference],
-      trivial, trivial⟩
+      trivial, by simp⟩
 
 theorem section12_2b_absence_of_consent_is_not_the_entire_justification_analysis :
     ∃ a : Section12BodilySecurityControlAssessment,
