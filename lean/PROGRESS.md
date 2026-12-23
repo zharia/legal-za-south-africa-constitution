@@ -4867,3 +4867,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a second countermodel with no section 139(5) financial-crisis trigger and no recovery plan, preserving the threshold conditions rather than treating any financial difficulty as sufficient.
 - Both countermodels are machine-checked propositions over the route-specific structures; neither asserts facts about a real municipality.
 - Code commit: 4b3f1999c7981a43fb009d17843165dee4a56e28. Exact-head CI pending.
+
+
+## 23 December 2026 — Chapter 7 section 160(3)–(4): voting thresholds
+
+- Added a concrete countermodel with ten Council members, six present, four votes in favour and two against.
+- Proved that this vote satisfies quorum, attendance bounds and the ordinary majority-of-votes-cast rule.
+- Proved that the same vote cannot validly pass a by-law because four affirmative votes do not constitute a majority of all ten Council members, even where the by-law notice and public-comment predicates are satisfied.
+- Linked the countermodel and both proofs to the section 160(3) clause-audit entry. This makes the distinction between ordinary decisions and by-law decisions executable rather than merely descriptive.
+- This is a model-level counterexample, not a finding about any actual municipal vote. The clause remains PARTIAL pending full source and legal review.
+- Lean verification for the new code commit is pending; no success is claimed until the exact build result is available.
