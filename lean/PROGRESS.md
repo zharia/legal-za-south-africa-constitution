@@ -1,3 +1,12 @@
+## 23 December 2026 — Dental technology and traditional health practitioner regimes mapped
+
+- Added the Dental Technicians Act 19 of 1979 and Traditional Health Practitioners Act 22 of 2007 to the Section 22 occupational-regime audit and instrument register.
+- Dental Technicians Act: confirmed commencement on 1 June 1979 and mapped ss 16–18, 27 and 29–30. The statute contains an entry/practice gate, a training approval gate, protected-act/title restrictions, and a distinct three-year employment condition before independent practice. The 1997 and 2004 amendment effects remain to be reconciled before Lean formalisation.
+- Traditional Health Practitioners Act: reconciled phased commencement dates in 2008, 2014 and 2018. Section 49 creates offences for specified unregistered practice and holding out; section 51's one-year transition commenced on 1 May 2014 and is not a permanent exemption.
+- Recorded Parliament's 26 May 2026 implementation finding: no final regulations, no functional national register, registration had not begun and enforcement remained impossible in practice. This is an implementation gap, not a judicial suspension or invalidity ruling. Draft 2024 regulations are not treated as final.
+- Cross-checked NHI Act 20 of 2023: section 55(4)(h) identifies these Acts as future legislative-reform objectives, but neither is amended in the enacted section 58 Schedule. Policy objectives are not treated as operative amendments.
+- Both regimes remain SOURCE-MAPPED / PARTIAL. No Lean declarations added in this increment because the amendment/current-law text and implementation prerequisites require further verification.
+
 ## 23 December 2026 — Allied Health Professions Act registration and practice gates formalised
 
 - Reviewed the official Act 50 of 2000 amendment and Proclamation R16 / Gazette 22052. Act 50 of 2000 commenced on 12 February 2001 and materially recast the Allied Health Professions Act.
