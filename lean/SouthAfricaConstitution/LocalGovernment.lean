@@ -1843,6 +1843,7 @@ theorem section157_appointments_require_fair_representation
     (c : MunicipalCouncilComposition) (h : c.valid)
     (hAppointed : c.appointedMembers > 0) :
     c.appointmentAuthorisedByNationalLegislation ∧
+      c.appointedByOtherMunicipalCouncilsToRepresentThem ∧
       c.fairRepresentationOfAppointingCouncilPartiesAndInterests :=
   h.2 hAppointed
 
