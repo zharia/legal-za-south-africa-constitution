@@ -1272,26 +1272,18 @@ Additional invariants:
 - The section 8(2) horizontal-applicability predicate remains independent of
   section 9(4) person status.
 
-The older `Section9ActorBoundGroundedClaim` and coarse-grained
-`Section9IntegratedGroundAssessment` remain in the module as compatibility
-representations and for their existing theorem anchors. The clause-specific
-wrappers no longer consume that older path. Remaining references and
-downstream consumers must be audited before the compatibility types can be
-retired.
+The superseded `Section9ActorBoundGroundedClaim` has been retired after its two remaining theorem consumers were migrated to `Section9EvidenceActorBoundClaim`. The coarser `Section9IntegratedGroundAssessment` / `Section9IntegratedClaim` model remains as a historical compatibility abstraction with its own proof anchors; the evidence-bearing clause wrappers and section 8(2) route theorems do not consume it. The legacy `Section9ThreeStateClaim` and `Section9FourPersonClaim` remain separate compatibility views because no semantics-preserving total adapter exists from their current fields.
 
 ### Missing-evidence and cross-ground boundaries
 
 Added explicit negative-boundary anchors:
 - `harksen_unlisted_missing_impact_consideration_blocks_unfairness`
 - `harksen_unlisted_missing_claimant_finding_blocks_unfairness`
-- `section9_evidence_fairness_on_another_ground_does_not_rebut`
+- `section9_evidence_other_ground_fairness_is_independent`
 
 The first two prevent an unlisted-ground unfairness conclusion when either
 impact consideration or the complainant's affirmative unfairness finding is
-absent. The third records that fairness established for a distinct ground
-does not negate an already-established unfairness proposition on another
-ground. This is a logical separation property of the model, not a finding
-that either ground is established on real-world facts.
+absent. The third demonstrates that an unfairness proposition for one assessment and a fairness proposition for a distinct assessment can coexist. It is a logical independence property of the model, not a finding that either ground is established on real-world facts.
 
 
 ## Section 9 migration verification and external consumer audit (23 December 2026)
@@ -1304,3 +1296,8 @@ The declaration-order correction and comment repair are verified by full Lean CI
 
 
 The dependency guard additionally checks that each evidence-bearing clause wrapper is declared before theorem signatures that consume it, and that both wrappers' `claim` field uses `Section9EvidenceActorBoundClaim`. This is a source-order/type-boundary regression check, not a substitute for Lean compilation.
+
+
+## Section 9 internal declaration retirement
+
+The duplicate `Section9ActorBoundGroundedClaim` type has been removed. Its two remaining section 8(2) theorem consumers now use `Section9EvidenceActorBoundClaim`. The dependency guard checks both signatures and rejects reintroduction of the retired type. The older `Section9IntegratedGroundAssessment` and `Section9IntegratedClaim` remain solely as historical coarse-grained compatibility abstractions; they are not the canonical evidence-bearing path.
