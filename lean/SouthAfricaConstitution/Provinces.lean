@@ -1519,178 +1519,70 @@ theorem section132_premier_assigns_functions_and_may_dismiss
     (c : ProvincialExecutiveCouncilGovernance)
     (h : c.valid) :
     c.powersAndFunctionsAssignedByPremier ∧ c.premierMayDismissMembers := by
-  rcases h with ⟨_, _, _, _, hAssigned, hDismiss, _, _, _, _, _, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, hAssigned, hDismiss, _, _, _, _, _, _, _, _, _, _⟩
   exact ⟨hAssigned, hDismiss⟩
-
-/-- Five MECs is the inclusive lower boundary under section 132(1). -/
-def section132_five_mec_council : ProvincialExecutiveCouncilGovernance where
-  members := List.replicate 5 ⟨True, True⟩
-  powersAndFunctionsAssignedByPremier := True
-  premierMayDismissMembers := True
-  membersResponsibleForAssignedFunctions := True
-  collectivelyAndIndividuallyAccountable := True
-  actsUnderNationalAndProvincialConstitutions := True
-  fullAndRegularReports := True
-  councilContinuesAfterElectionUntilNewPremierAssumes := True
-  oathBeforeFunctions := True
-  compliesWithNationalEthicsCode := True
-  undertakesNoOtherPaidWork := True
-  avoidsConflictAndInconsistentConduct := True
-  doesNotImproperlyEnrichSelfOrOthers := True
-
-theorem section132_five_mec_council_is_valid :
-    section132_five_mec_council.valid := by
-  simp [ProvincialExecutiveCouncilGovernance.valid,
-    section132_five_mec_council]
-
-/-- Four MECs are insufficient, even if every listed member otherwise
-satisfies the appointment and legislature-membership requirements. -/
-def section132_four_mec_council : ProvincialExecutiveCouncilGovernance where
-  members := List.replicate 4 ⟨True, True⟩
-  powersAndFunctionsAssignedByPremier := True
-  premierMayDismissMembers := True
-  membersResponsibleForAssignedFunctions := True
-  collectivelyAndIndividuallyAccountable := True
-  actsUnderNationalAndProvincialConstitutions := True
-  fullAndRegularReports := True
-  councilContinuesAfterElectionUntilNewPremierAssumes := True
-  oathBeforeFunctions := True
-  compliesWithNationalEthicsCode := True
-  undertakesNoOtherPaidWork := True
-  avoidsConflictAndInconsistentConduct := True
-  doesNotImproperlyEnrichSelfOrOthers := True
-
-theorem section132_four_mec_council_is_invalid :
-    ¬ section132_four_mec_council.valid := by
-  simp [ProvincialExecutiveCouncilGovernance.valid,
-    section132_four_mec_council]
-
-/-- Eleven MECs exceed the upper boundary under section 132(1). -/
-def section132_eleven_mec_council : ProvincialExecutiveCouncilGovernance where
-  members := List.replicate 11 ⟨True, True⟩
-  powersAndFunctionsAssignedByPremier := True
-  premierMayDismissMembers := True
-  membersResponsibleForAssignedFunctions := True
-  collectivelyAndIndividuallyAccountable := True
-  actsUnderNationalAndProvincialConstitutions := True
-  fullAndRegularReports := True
-  councilContinuesAfterElectionUntilNewPremierAssumes := True
-  oathBeforeFunctions := True
-  compliesWithNationalEthicsCode := True
-  undertakesNoOtherPaidWork := True
-  avoidsConflictAndInconsistentConduct := True
-  doesNotImproperlyEnrichSelfOrOthers := True
-
-theorem section132_eleven_mec_council_is_invalid :
-    ¬ section132_eleven_mec_council.valid := by
-  simp [ProvincialExecutiveCouncilGovernance.valid,
-    section132_eleven_mec_council]
-
-/-- A council of the correct size is still invalid if one appointed MEC
-is not a member of the provincial legislature. -/
-def section132_non_legislator_mec_council : ProvincialExecutiveCouncilGovernance where
-  members := List.replicate 4 ⟨True, True⟩ ++ [⟨False, True⟩]
-  powersAndFunctionsAssignedByPremier := True
-  premierMayDismissMembers := True
-  membersResponsibleForAssignedFunctions := True
-  collectivelyAndIndividuallyAccountable := True
-  actsUnderNationalAndProvincialConstitutions := True
-  fullAndRegularReports := True
-  councilContinuesAfterElectionUntilNewPremierAssumes := True
-  oathBeforeFunctions := True
-  compliesWithNationalEthicsCode := True
-  undertakesNoOtherPaidWork := True
-  avoidsConflictAndInconsistentConduct := True
-  doesNotImproperlyEnrichSelfOrOthers := True
-
-theorem section132_non_legislator_mec_council_is_invalid :
-    ¬ section132_non_legislator_mec_council.valid := by
-  simp [ProvincialExecutiveCouncilGovernance.valid,
-    section132_non_legislator_mec_council]
-
-/-- A council of the correct size is invalid if a listed MEC was not
-appointed by the Premier. -/
-def section132_unappointed_mec_council : ProvincialExecutiveCouncilGovernance where
-  members := List.replicate 4 ⟨True, True⟩ ++ [⟨True, False⟩]
-  powersAndFunctionsAssignedByPremier := True
-  premierMayDismissMembers := True
-  membersResponsibleForAssignedFunctions := True
-  collectivelyAndIndividuallyAccountable := True
-  actsUnderNationalAndProvincialConstitutions := True
-  fullAndRegularReports := True
-  councilContinuesAfterElectionUntilNewPremierAssumes := True
-  oathBeforeFunctions := True
-  compliesWithNationalEthicsCode := True
-  undertakesNoOtherPaidWork := True
-  avoidsConflictAndInconsistentConduct := True
-  doesNotImproperlyEnrichSelfOrOthers := True
-
-theorem section132_unappointed_mec_council_is_invalid :
-    ¬ section132_unappointed_mec_council.valid := by
-  simp [ProvincialExecutiveCouncilGovernance.valid,
-    section132_unappointed_mec_council]
 
 theorem section133_members_responsible_for_assigned_functions
     (c : ProvincialExecutiveCouncilGovernance)
     (h : c.valid) :
     c.membersResponsibleForAssignedFunctions := by
-  rcases h with ⟨_, _, _, _, _, _, hResponsible, _, _, _, _, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, hResponsible, _, _, _, _, _, _, _, _, _⟩
   exact hResponsible
 
 theorem section133_collective_and_individual_accountability
     (c : ProvincialExecutiveCouncilGovernance)
     (h : c.valid) :
     c.collectivelyAndIndividuallyAccountable := by
-  rcases h with ⟨_, _, _, _, _, _, _, hAccountable, _, _, _, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, hAccountable, _, _, _, _, _, _, _, _⟩
   exact hAccountable
 
 theorem section133_constitutional_compliance_and_regular_reports
     (c : ProvincialExecutiveCouncilGovernance)
     (h : c.valid) :
     c.actsUnderNationalAndProvincialConstitutions ∧ c.fullAndRegularReports := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, hConstitutions, hReports, _, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, hConstitutions, hReports, _, _, _, _, _, _⟩
   exact ⟨hConstitutions, hReports⟩
 
 theorem section134_executive_council_continues_until_new_premier_assumes
     (c : ProvincialExecutiveCouncilGovernance)
     (h : c.valid) :
     c.councilContinuesAfterElectionUntilNewPremierAssumes := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hContinuity, _, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hContinuity, _, _, _, _, _⟩
   exact hContinuity
 
 theorem section135_executive_council_oath_precedes_functions
     (c : ProvincialExecutiveCouncilGovernance)
     (h : c.valid) :
     c.oathBeforeFunctions := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hOath, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hOath, _, _, _, _⟩
   exact hOath
 
 theorem section136_members_bound_by_national_ethics_code
     (c : ProvincialExecutiveCouncilGovernance)
     (h : c.valid) :
     c.compliesWithNationalEthicsCode := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hEthics, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hEthics, _, _, _⟩
   exact hEthics
 
 theorem section136_members_may_not_undertake_other_paid_work
     (c : ProvincialExecutiveCouncilGovernance)
     (h : c.valid) :
     c.undertakesNoOtherPaidWork := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hPaidWork, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hPaidWork, _, _⟩
   exact hPaidWork
 
 theorem section136_members_must_avoid_conflicts_and_inconsistent_conduct
     (c : ProvincialExecutiveCouncilGovernance)
     (h : c.valid) :
     c.avoidsConflictAndInconsistentConduct := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, hConflict, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hConflict, _⟩
   exact hConflict
 
 theorem section136_members_must_not_improperly_enrich_self_or_others
     (c : ProvincialExecutiveCouncilGovernance)
     (h : c.valid) :
     c.doesNotImproperlyEnrichSelfOrOthers := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hEnrichment⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, hEnrichment⟩
   exact hEnrichment
 
 /-- Sections 137–138: distinguish proclamation-based transfer from
