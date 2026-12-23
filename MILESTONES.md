@@ -1048,3 +1048,5 @@ The authority record explicitly distinguishes Khampepe J's minority three-part i
 ## Section 12(2)(b) — bodily security and control (23 December 2026)
 
 Added separate bodily-security and bodily-control predicates, with distinct claimant-body nexus, consent, capacity/voluntariness, lawful basis and section 36 justification inputs. Proof anchors establish the separate facets and prevent either non-consent or statutory authority from being treated as a complete legal conclusion. Added authority notes and synchronised audit/remediation records. The clause remains PARTIAL / HISTORICAL_SOURCE_ONLY; CI pending.
+
+Section 12(2)(a)–(b) follow-up validation: Lean compilation passed all 37 targets on the latest model commit. The Chapter 2 audit validator exposed a case-sensitive phrase check for the required clause-specific semantic-gap disclosure. The validator now normalises case before checking that same required phrase; no substantive validation requirement was relaxed. The first witness proof errors were corrected before this successful compilation. Full CI rerun pending.
