@@ -1155,9 +1155,9 @@ def Section71GuidelineStorageWithdrawal.storageWithdrawalRespectSatisfied
   a.storageWithdrawalRequested →
     a.furtherUseCeased ∧
       a.remainingHumanBiologicalMaterialReturnedOrDestroyed ∧
-      (if a.withdrawalEffectFeasible then
-        a.samplesReturnedOrDestroyed ∧ a.dataReturnedOrDestroyed
-      else
+      (a.withdrawalEffectFeasible →
+        a.samplesReturnedOrDestroyed ∧ a.dataReturnedOrDestroyed) ∧
+      (¬ a.withdrawalEffectFeasible →
         a.withdrawalLimitationsExplainedDuringConsent ∧
           a.continuedDataRetentionHasIndependentLawfulBasis)
 
@@ -1176,8 +1176,7 @@ theorem section71_guideline_feasible_storage_withdrawal_returns_or_destroys_samp
     (hFeasible : a.withdrawalEffectFeasible) :
     a.samplesReturnedOrDestroyed ∧ a.dataReturnedOrDestroyed := by
   have hResult := h hRequested
-  simp [hFeasible] at hResult
-  exact hResult.2.2
+  exact hResult.2.2.1 hFeasible
 
 theorem section71_guideline_infeasible_data_withdrawal_requires_disclosed_limits_and_lawful_retention
     (a : Section71GuidelineStorageWithdrawal)
@@ -1187,8 +1186,7 @@ theorem section71_guideline_infeasible_data_withdrawal_requires_disclosed_limits
     a.withdrawalLimitationsExplainedDuringConsent ∧
       a.continuedDataRetentionHasIndependentLawfulBasis := by
   have hResult := h hRequested
-  simp [hInfeasible] at hResult
-  exact hResult.2.2
+  exact hResult.2.2.2 hInfeasible
 
 /-- POPIA s 35(1)(d) provides a conditional legal basis for processing
 children's personal information for historical, statistical or research
