@@ -3698,3 +3698,29 @@ Section 14 review-log row and theorem dependency map. No source outside the
 Constitution was used for this cross-clause refinement. The substantive
 privacy-interference threshold and fact-specific section 36 assessment remain
 open. Section 14 remains `TARGETED_MODEL_REVIEWED / HISTORICAL_SOURCE_ONLY`.
+
+
+Verification — the integrated Lean formalisation workflow
+[51312628973](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51312628973)
+passed on commit `4103d148f8903532667773ed9cd2970e9496ad5a`. All 37 Lean
+targets built. The configured repository guards validated all 239 Chapter 2
+source records (still PARTIAL / HISTORICAL_SOURCE_ONLY), all 243 section
+records and 1,700 clause/text records, and exact parity for the 1,555-row
+PARTIAL remediation queue. The six source-heading defects remain explicit.
+The Section 13 and Section 14 theorem-dependency anchors were included in
+this successful run.
+
+The initial Section 13 integrated run compiled all 37 Lean targets but failed
+the review-log validator because the new narrative had accidentally been
+appended to the legal-currency status column. The status was restored to
+`HISTORICAL_SOURCE_ONLY` and the narrative moved to the review-scope field.
+The first Section 14 runs also exposed an unqualified reference to the shared
+`LimitationAssessment` type outside its local namespace scope. The type and
+predicate were explicitly qualified to
+`SouthAfricaConstitution.Rights.LimitationAssessment`; no proof obligation
+or validator was weakened. The subsequent full run above passed.
+
+The paired deployment workflow
+[51312630336](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51312630336)
+passed its pre-check but skipped the actual deploy job because the reusable
+workflow rejects branch `master`. No live deployment is claimed.
