@@ -859,6 +859,46 @@ theorem section92_reports_outside_parliamentary_control_is_invalid :
   simp [CabinetAccountability.compliant,
     section92_reports_outside_parliamentary_control]
 
+/-- The Deputy President, like Ministers, must be responsible for
+executive functions assigned by the President. -/
+def section92_deputy_president_ignores_assigned_functions : CabinetAccountability where
+  deputyPresidentAssignmentMadeByPresident := True
+  ministersAssignmentMadeByPresident := False
+  deputyPresidentResponsibleForAssignedFunctions := False
+  ministersResponsibleForAssignedFunctions := False
+  collectivelyAccountableToParliament := True
+  individuallyAccountableToParliament := True
+  actsInAccordanceWithConstitution := True
+  reportsToParliament := True
+  reportsAreFull := True
+  reportsAreRegular := True
+  reportsConcernMattersUnderControl := True
+
+theorem section92_deputy_president_ignores_assigned_functions_is_invalid :
+    ¬ section92_deputy_president_ignores_assigned_functions.compliant := by
+  simp [CabinetAccountability.compliant,
+    section92_deputy_president_ignores_assigned_functions]
+
+/-- Cabinet members must act in accordance with the Constitution,
+independently of their accountability and reporting duties. -/
+def section92_unconstitutional_cabinet_conduct : CabinetAccountability where
+  deputyPresidentAssignmentMadeByPresident := False
+  ministersAssignmentMadeByPresident := False
+  deputyPresidentResponsibleForAssignedFunctions := False
+  ministersResponsibleForAssignedFunctions := False
+  collectivelyAccountableToParliament := True
+  individuallyAccountableToParliament := True
+  actsInAccordanceWithConstitution := False
+  reportsToParliament := True
+  reportsAreFull := True
+  reportsAreRegular := True
+  reportsConcernMattersUnderControl := True
+
+theorem section92_unconstitutional_cabinet_conduct_is_invalid :
+    ¬ section92_unconstitutional_cabinet_conduct.compliant := by
+  simp [CabinetAccountability.compliant,
+    section92_unconstitutional_cabinet_conduct]
+
 /-- Section 93: no more than two Deputy Ministers may be appointed from
 outside the National Assembly. -/
 structure DeputyMinisterAppointments where
