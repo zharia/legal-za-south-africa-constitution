@@ -3612,3 +3612,11 @@ The next Lean CI attempt successfully compiled all 37 targets, including the Sec
 The Section 12(2)(a)–(b) tranche now passes the full Lean formalisation workflow on master. Workflow 51269194820 completed successfully: all 37 Lean targets built; the Chapter 2 validator accepted all 239 source records; theorem-dependency checks passed; and the remediation queue validator confirmed 1,555 PARTIAL clauses with exact audit parity. The deployment pre-check in workflow 51269196005 passed, while the deploy-to-web-server job was skipped. No deployment is claimed.
 
 Added a dedicated Section 12(2)(b) authority review, explicitly limiting the use of *S v Orrie* to a High Court statutory bodily-sampling illustration rather than treating it as a definitive section 12(2)(b) holding. Section 12(2)(a) and (b) remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+## 23 December 2026 — Section 12(2)(c) informed consent and experimentation
+
+Added `Section12ExperimentConsentAssessment`. The constitutional predicate now keeps the living-person subject, medical/scientific experiment, subjection and absence of informed consent distinct. Separate assessment dimensions record consent specificity, voluntariness, understanding, capacity/representation route and disclosure of objects and possible positive/negative health consequences.
+
+The National Health Act s71 statutory core is separately represented (written consent, disclosure of objects and possible health consequences, prescribed manner). Research ethics approval where required and minor safeguards are separate governance inputs. Five theorem anchors prove that treatment without experimentation is not enough to engage this clause, ethics approval does not substitute for consent, a signed form alone does not establish disclosure, and the statutory/governance records remain distinct.
+
+Source review covered the official NHA text and commencement record, the 2014 Regulations R.719, and the Department of Health's 2024 Ethics in Health Research Guidelines. A dedicated source register and authority review record the provenance and limitations. The current consolidated statutory/amendment position, case-law construction of "medical or scientific experiments", capacity/representation, withdrawal, and minor-specific applications remain open. The clause remains PARTIAL / HISTORICAL_SOURCE_ONLY. CI pending.
