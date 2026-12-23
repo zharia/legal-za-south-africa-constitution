@@ -4050,4 +4050,92 @@ theorem section9_four_prohibition_route_is_distinct_from_section8_two_extent
   · exact fun hApplicable => ⟨hProhibited, hApplicable⟩
 
 
+
+/-! ## Section 17: assembly, demonstration, picket and petition
+
+The constitutional sentence gives everyone the right to four separately
+identified activities, subject to the shared textual conditions that the
+activity be peaceful and unarmed. The model does not infer that an activity
+which fails either condition is automatically prohibited under every other
+law; it only withholds this particular section 17 entitlement predicate.
+-/
+
+/-- The four activities expressly named in section 17. -/
+inductive Section17Activity where
+  | assemble
+  | demonstrate
+  | picket
+  | presentPetitions
+  deriving DecidableEq, Repr
+
+def section17Activities : List Section17Activity :=
+  [.assemble, .demonstrate, .picket, .presentPetitions]
+
+theorem section17_four_activities_are_distinct_and_source_ordered :
+    section17Activities =
+      [.assemble, .demonstrate, .picket, .presentPetitions] ∧
+    section17Activities.length = 4 ∧ section17Activities.Nodup := by
+  exact ⟨rfl, by rfl, by decide⟩
+
+/-- A section 17 claim records the common conditions separately from the
+activity and the universal holder. -/
+structure Section17AssemblyRight (Person : Type) where
+  entitlement : Person → Section17Activity → Prop
+  peaceful : Person → Section17Activity → Prop
+  unarmed : Person → Section17Activity → Prop
+  everyoneHasConditionalEntitlement :
+    ∀ person activity,
+      peaceful person activity →
+      unarmed person activity →
+      entitlement person activity
+
+theorem section17_entitlement_requires_peaceful_and_unarmed_conditions
+    {Person : Type} (r : Section17AssemblyRight Person)
+    (person : Person) (activity : Section17Activity)
+    (hPeaceful : r.peaceful person activity)
+    (hUnarmed : r.unarmed person activity) :
+    r.entitlement person activity :=
+  r.everyoneHasConditionalEntitlement person activity hPeaceful hUnarmed
+
+theorem section17_every_activity_is_in_the_constitutional_catalogue
+    (activity : Section17Activity) :
+    activity ∈ section17Activities := by
+  cases activity <;> simp [section17Activities]
+
+/-- The entitlement is not unconditional: the model admits a peaceful
+activity for which the unarmed condition is not established, without
+deriving the section 17 entitlement. -/
+theorem section17_unarmed_condition_is_not_redundant :
+    ∃ r : Section17AssemblyRight Unit,
+      r.peaceful () .assemble ∧
+      ¬ r.unarmed () .assemble ∧
+      ¬ r.entitlement () .assemble := by
+  refine ⟨{
+    entitlement := fun _ _ => False
+    peaceful := fun _ _ => True
+    unarmed := fun _ _ => False
+    everyoneHasConditionalEntitlement := ?_
+  }, trivial, trivial, ?_⟩
+  · intro person activity hPeaceful hUnarmed
+    exact False.elim (hUnarmed)
+  · exact id
+
+/-- The peaceful condition is independently operative; the right is not
+modelled as an unconditional entitlement merely because an activity is
+unarmed. -/
+theorem section17_peaceful_condition_is_not_redundant :
+    ∃ r : Section17AssemblyRight Unit,
+      r.unarmed () .demonstrate ∧
+      ¬ r.peaceful () .demonstrate ∧
+      ¬ r.entitlement () .demonstrate := by
+  refine ⟨{
+    entitlement := fun _ _ => False
+    peaceful := fun _ _ => False
+    unarmed := fun _ _ => True
+    everyoneHasConditionalEntitlement := ?_
+  }, trivial, trivial, ?_⟩
+  · intro person activity hPeaceful hUnarmed
+    exact False.elim hPeaceful
+  · exact id
+
 end SouthAfricaConstitution.Rights
