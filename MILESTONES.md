@@ -1,3 +1,8 @@
+## 23 December 2026 — Allied Health acupuncture Gazette number corrected
+
+- Corrected the adjacent-notice misidentification: GN7445 is the Medicines Act schedules notice; GN7446 is the Allied Health acupuncture scope regulation. Updated audit and instrument register to GN7446 and removed the false GN7445 occupational record.
+- Full acupuncture scope reconciliation with GN6538/2025 remains open.
+
 ## 23 December 2026 — THP/Dental draft-status correction and Pharmacy fee schedule
 
 - Corrected GN4986/2024: it is a consultation draft, not promulgated Traditional Health Practitioners Regulations. The Act itself is fully commenced in stages through 1 October 2018; implementation is impaired by the absence of final regulations and a functional register, as Parliament reported in May 2026.
