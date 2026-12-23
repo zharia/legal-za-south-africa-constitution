@@ -314,6 +314,7 @@ structure MunicipalCouncilComposition where
   electedMembers : Nat
   appointedMembers : Nat
   appointmentAuthorisedByNationalLegislation : Prop
+  appointedByOtherMunicipalCouncilsToRepresentThem : Prop
   fairRepresentationOfAppointingCouncilPartiesAndInterests : Prop
 
 def MunicipalCouncilComposition.valid
@@ -321,6 +322,7 @@ def MunicipalCouncilComposition.valid
   (c.electedMembers > 0 ∨ c.appointedMembers > 0) ∧
   (c.appointedMembers > 0 →
     c.appointmentAuthorisedByNationalLegislation ∧
+    c.appointedByOtherMunicipalCouncilsToRepresentThem ∧
     c.fairRepresentationOfAppointingCouncilPartiesAndInterests)
 
 theorem section157_municipal_council_has_a_constitutionally_permitted_composition
@@ -336,6 +338,7 @@ def section157_appointed_members_only_example :
   electedMembers := 0
   appointedMembers := 3
   appointmentAuthorisedByNationalLegislation := True
+  appointedByOtherMunicipalCouncilsToRepresentThem := True
   fairRepresentationOfAppointingCouncilPartiesAndInterests := True
 
 theorem section157_appointed_members_only_is_valid :
@@ -350,6 +353,7 @@ def section157_appointed_members_without_national_authority :
   electedMembers := 0
   appointedMembers := 3
   appointmentAuthorisedByNationalLegislation := False
+  appointedByOtherMunicipalCouncilsToRepresentThem := True
   fairRepresentationOfAppointingCouncilPartiesAndInterests := True
 
 theorem section157_appointed_members_without_national_authority_is_invalid :
@@ -1787,10 +1791,11 @@ theorem section157_elected_members_follow_subsections_two_and_three
     (hElected : c.electedMembers > 0) :
     e.valid := h.2 hElected
 
-theorem section157_appointed_members_require_national_law_and_fair_representation
+theorem section157_appointed_members_require_national_law_other_council_representation_and_fair_representation
     (c : MunicipalCouncilComposition) (e : MunicipalCouncilElectoralSystem)
     (h : c.validWithElectoralSystem e) (hAppointed : c.appointedMembers > 0) :
     c.appointmentAuthorisedByNationalLegislation ∧
+      c.appointedByOtherMunicipalCouncilsToRepresentThem ∧
       c.fairRepresentationOfAppointingCouncilPartiesAndInterests :=
   h.1.2 hAppointed
 
