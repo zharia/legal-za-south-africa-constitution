@@ -432,7 +432,9 @@ theorem section90_speaker_authority_ends_on_assembly_designation
     (hDesignated : s.assemblyHasDesignatedAnotherMember) :
     ¬ s.speakerContinuesActing := by
   rcases h with ⟨_, _, _, _, _, hSpeaker⟩
-  exact (hSpeaker hSpeakerSource).2.1 hDesignated
+  rcases hSpeaker hSpeakerSource with
+    ⟨_, _, _, _, hMustStop, _⟩
+  exact hMustStop hDesignated
 
 theorem section90_speaker_continues_until_assembly_designation
     (s : ActingPresidentSuccession) (h : s.valid)
@@ -440,7 +442,9 @@ theorem section90_speaker_continues_until_assembly_designation
     (hNotDesignated : ¬ s.assemblyHasDesignatedAnotherMember) :
     s.speakerContinuesActing := by
   rcases h with ⟨_, _, _, _, _, hSpeaker⟩
-  exact (hSpeaker hSpeakerSource).2.2 hNotDesignated
+  rcases hSpeaker hSpeakerSource with
+    ⟨_, _, _, _, _, hMustContinue⟩
+  exact hMustContinue hNotDesignated
 
 /-- Sections 90(2)–(4): an Acting President exercises presidential powers,
 takes the Schedule 2 oath before acting, and need not repeat it during the
