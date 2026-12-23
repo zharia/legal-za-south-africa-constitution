@@ -1295,6 +1295,85 @@ def Section27SpecialPersonalInformationResearchProcessing.authorisedBySection27_
       (a.obtainingConsentImpossibleOrDisproportionate ∧
         a.sufficientGuaranteesAgainstDisproportionatePrivacyImpact))
 
+/-- POPIA s 27(2) is a separate Regulator-authorisation route. The model
+requires an application by the responsible party, public interest, appropriate
+safeguards, authorisation by Gazette notice, and compliance with any reasonable
+conditions the Regulator actually imposes. -/
+structure Section27SpecialPersonalInformationRegulatorAuthorisation where
+  applicationMadeByResponsibleParty : Prop
+  processingInPublicInterest : Prop
+  appropriateSafeguardsInPlace : Prop
+  authorisationNoticePublishedInGazette : Prop
+  regulatorAuthorisationGranted : Prop
+  reasonableConditionsImposed : Prop
+  imposedConditionsSatisfied : Prop
+
+def Section27SpecialPersonalInformationRegulatorAuthorisation.satisfied
+    (a : Section27SpecialPersonalInformationRegulatorAuthorisation) : Prop :=
+  a.applicationMadeByResponsibleParty ∧
+    a.processingInPublicInterest ∧
+    a.appropriateSafeguardsInPlace ∧
+    a.authorisationNoticePublishedInGazette ∧
+    a.regulatorAuthorisationGranted ∧
+    (a.reasonableConditionsImposed → a.imposedConditionsSatisfied)
+
+/-- POPIA s 35(2) supplies a distinct Regulator-authorisation route for child
+personal information. Section 35(3) conditions are represented conditionally:
+they bind where the Regulator imposes them, rather than being treated as
+automatic requirements in every authorisation. -/
+structure Section35ChildDataRegulatorAuthorisation where
+  applicationMadeByResponsibleParty : Prop
+  processingInPublicInterest : Prop
+  appropriateSafeguardsInPlace : Prop
+  authorisationNoticePublishedInGazette : Prop
+  regulatorAuthorisationGranted : Prop
+  reasonableConditionsImposed : Prop
+  imposedConditionsSatisfied : Prop
+
+def Section35ChildDataRegulatorAuthorisation.satisfied
+    (a : Section35ChildDataRegulatorAuthorisation) : Prop :=
+  a.applicationMadeByResponsibleParty ∧
+    a.processingInPublicInterest ∧
+    a.appropriateSafeguardsInPlace ∧
+    a.authorisationNoticePublishedInGazette ∧
+    a.regulatorAuthorisationGranted ∧
+    (a.reasonableConditionsImposed → a.imposedConditionsSatisfied)
+
+/-- For a child's special personal information, s 4(5) requires both regimes.
+For the research routes modelled here, each regime may be met through its
+general research authorisation or its separate s 27(2)/s 35(2) Regulator
+authorisation. The ordinary Chapter 3 conditions remain independently
+applicable under s 4(5). -/
+structure Section4_5ChildSpecialPersonalInformationResearchRoutes where
+  section27GeneralResearchBasis : Prop
+  section27RegulatorAuthorisation : Section27SpecialPersonalInformationRegulatorAuthorisation
+  section35GeneralResearchBasis : Prop
+  section35RegulatorAuthorisation : Section35ChildDataRegulatorAuthorisation
+
+def Section4_5ChildSpecialPersonalInformationResearchRoutes.satisfied
+    (a : Section4_5ChildSpecialPersonalInformationResearchRoutes) : Prop :=
+  (a.section27GeneralResearchBasis ∨ a.section27RegulatorAuthorisation.satisfied) ∧
+    (a.section35GeneralResearchBasis ∨ a.section35RegulatorAuthorisation.satisfied)
+
+theorem section4_5_child_special_personal_information_regulator_routes_require_both_regimes
+    (a : Section4_5ChildSpecialPersonalInformationResearchRoutes)
+    (h : a.satisfied) :
+    (a.section27GeneralResearchBasis ∨ a.section27RegulatorAuthorisation.satisfied) ∧
+      (a.section35GeneralResearchBasis ∨ a.section35RegulatorAuthorisation.satisfied) :=
+  h
+
+theorem section27_regulator_authorisation_requires_gazette_notice_and_safeguards
+    (a : Section27SpecialPersonalInformationRegulatorAuthorisation)
+    (h : a.satisfied) :
+    a.authorisationNoticePublishedInGazette ∧ a.appropriateSafeguardsInPlace :=
+  ⟨h.2.2.2.1, h.2.2.1⟩
+
+theorem section35_regulator_authorisation_requires_gazette_notice_and_safeguards
+    (a : Section35ChildDataRegulatorAuthorisation)
+    (h : a.satisfied) :
+    a.authorisationNoticePublishedInGazette ∧ a.appropriateSafeguardsInPlace :=
+  ⟨h.2.2.2.1, h.2.2.1⟩
+
 /-- POPIA s 4(5) requires both the section 27 and section 35 regimes when the
 child's data is also special personal information. The Chapter 3 processing
 conditions remain applicable, subject to the Act's other provisions. -/
