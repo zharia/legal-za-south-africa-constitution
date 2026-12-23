@@ -13,7 +13,7 @@
 - The source audit now maps sections 15–16, 16A–16C, 19 and 31: practitioner applications/registration, profession coverage and scope, training approval, qualification routes, internship and offences by unregistered persons.
 - Added `AlliedHealthSection19PractitionerRegistrationGate` and `AlliedHealthSection31UnregisteredPracticeGate` to `Rights/Detailed.lean`. Added a section 22 evidence bridge that requires the person to seek practice for gain, lack registration in the particular profession, have no section 31(2) exception or section 41 saving, and have an explicit objective impact assessment.
 - The model does not yet encode the detailed section 15/16 registration and scope process, the section 16A education-provider gate, or every qualification/temporary-registration route. It also does not decide the validity of any profession-specific scope notice.
-- Added Act 50 of 2000 as a separate instrument entry. Integrated CI for latest code commit `61d3408ba0578968adaf1090324a06ecb79a3573` has been triggered; verification pending.
+- Added Act 50 of 2000 as a separate instrument entry. Integrated Lean workflow [51339403021](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51339403021) passed on code commit `61d3408ba0578968adaf1090324a06ecb79a3573`. All 37 Lean jobs completed; 33 Constitutional Court authority records, all 239 Chapter 2 records, 243 section records, 1,700 clause/text records, exact 1,555-item remediation parity and the 101-effect amendment replay validated. Six source-heading defects remain explicit.
 
 ## 23 December 2026 — Pharmacy Act registration and community-service rules formalised
 
