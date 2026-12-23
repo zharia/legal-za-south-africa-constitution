@@ -420,7 +420,7 @@ def check_chronological_replay_matrix() -> None:
     ])
     print(
         "Validated chronological amendment replay for 101 effects across all "
-        "Eighteen enacted constitutional amendment Acts; broader legal review remains open."
+        "Eighteen enacted constitutional amendment Acts; full provision-by-provision text concordance remains open."
     )
 
 
