@@ -4513,3 +4513,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - The A17 Proclamation R35 URL previously recorded in the manifest returned HTTP 404. The DOJ notice index exposed the correct official PDF URL; the manifest and A17 concordance now use that corrected URL. Its hash remains pending the next hash workflow run.
 - Hash workflow run [51375827484](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51375827484) reported 23 verified PDFs and one failed retrieval (the obsolete A17 URL). No hash is recorded for the failed URL.
 - Exact-head Lean CI for `3fd6e6396d1c62990ba07f71efcc7e937bf7756e` passed all 37 build targets and all repository guards: [run 51375827696](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51375827696).
+
+
+## 23 December 2026 — Hash-register validation guard
+
+- Extended `check-amendment-register.py` to require all 18 Act PDF SHA-256 entries to be present and well-formed.
+- Added validation of the six-row commencement/erratum hash register, including source-kind identity, PDF URLs, 64-character hexadecimal hashes and explicit pending status where a hash has not yet been retrieved.
+- The A17 R35 official PDF URL is corrected; its hash is awaiting the follow-up retrieval workflow.

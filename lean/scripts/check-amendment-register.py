@@ -434,7 +434,38 @@ def check_amendment_source_manifest() -> None:
         "Gazette publication 2026-06-26; DOJ Acts index records 2026-03-26"
     ):
         raise SystemExit("A18 must preserve the three distinct Eighteenth Amendment commencement source facts")
-    print("Validated 18 constitutional amendment source-manifest rows; source hashes remain explicitly uncomputed.")
+    if any(row["sha_status"] != "SHA256_VERIFIED_2026-12-23" or len(row["sha256"]) != 64 for row in rows):
+        raise SystemExit("All 18 Amendment Act PDFs must have recorded SHA-256 values")
+    print("Validated 18 constitutional amendment source-manifest rows and 18 recorded Act PDF SHA-256 hashes.")
+
+    commencement_path = ROOT / "AMENDMENT_COMMENCEMENT_SOURCE_HASHES.tsv"
+    with commencement_path.open(encoding="utf-8", newline="") as stream:
+        commencement_rows = list(csv.DictReader(stream, delimiter="\\t"))
+    if len(commencement_rows) != 6:
+        raise SystemExit("AMENDMENT_COMMENCEMENT_SOURCE_HASHES.tsv must contain six instrument source rows")
+    expected_commencement = {
+        ("A14", "COMMENCEMENT"),
+        ("A15", "COMMENCEMENT"),
+        ("A16", "COMMENCEMENT"),
+        ("A17", "COMMENCEMENT"),
+        ("A18", "COMMENCEMENT"),
+        ("A18", "ERRATUM"),
+    }
+    actual_commencement = {(row["instrument_id"], row["source_kind"]) for row in commencement_rows}
+    if actual_commencement != expected_commencement:
+        raise SystemExit("Commencement source hash register has missing, duplicate or unexpected instrument/source kinds")
+    for row in commencement_rows:
+        if not row["source_url"].startswith("https://") or not row["source_url"].lower().split("?", 1)[0].endswith(".pdf"):
+            raise SystemExit(f"{row['instrument_id']} {row['source_kind']} must identify an official PDF URL")
+        if row["status"].startswith("SHA256_VERIFIED"):
+            if len(row["sha256"]) != 64 or any(ch not in "0123456789abcdef" for ch in row["sha256"]):
+                raise SystemExit(f"{row['instrument_id']} {row['source_kind']} has an invalid SHA-256")
+        elif row["status"] == "PENDING_HASH_RETRIEVAL":
+            if row["sha256"]:
+                raise SystemExit(f"{row['instrument_id']} {row['source_kind']} has an unverified hash value")
+        else:
+            raise SystemExit(f"{row['instrument_id']} {row['source_kind']} has an unrecognised hash status")
+    print("Validated six commencement/erratum PDF source records; unresolved hashes remain explicit.")
 
 
 def main() -> None:
