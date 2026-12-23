@@ -215,3 +215,28 @@ This is a formalisation correction, not a new legal proposition. It makes the ge
 The five Section 9 clause audit rows, targeted review-log declaration anchors, remediation queue, selected theorem-dependency guard and existing ontology mapping were updated. All five rows remain PARTIAL / HISTORICAL_SOURCE_ONLY and all five remediation items remain OPEN.
 
 **Verification status:** full Lean CI passed on the final code and documentation commit `209b81ccaa059ef90a6755ffeb5a8460c24097b1` (run [51191042169](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51191042169)). All 37 Lean targets and configured repository guards passed, including the Section 9 review log, Chapter 2 clause audit, theorem-dependency guard, ontology validator and remediation-queue parity. The preceding CI failures exposed and led to correction of a proof projection mismatch, a missing documentation anchor and a missing concrete negative-test guard. CI acceptance verifies the encoded artefacts; it does not establish legal correctness or close the five Section 9 clause audits.
+
+
+## 10. Section 9(1)–(2) semantic formalisation audit (23 December 2026)
+
+### 10.1 Section 9(1): three independent guarantees
+
+The source says everyone is equal before the law and has the right to equal protection and benefit of the law. The existing model already carried three distinct predicates and universal projection theorems, but its so-called distinct-limb theorem merely unfolded a conjunction. That was insufficient to test non-substitutability. Three concrete counterexample theorems now show that each limb can hold while the other two fail. The universal projection theorems remain, and the clause audit expressly distinguishes formal scope from the unresolved substantive meaning of each guarantee.
+
+### 10.2 Section 9(2): normative inclusion versus achieved enjoyment
+
+The first sentence is now represented as a normative inclusion: full and equal enjoyment of every right and freedom forms part of equality's content. It is no longer modelled as an implication that requires factual full and equal enjoyment as a precondition for inclusion. A negative witness proves that the normative inclusion can hold while actual enjoyment is not established. This avoids turning the content of the right into a factual-compliance assertion.
+
+### 10.3 Section 9(2): measure beneficiaries, form, qualification and permission
+
+The earlier beneficiary-kind enum was unused by the qualification predicate. It is replaced with an operative parameterised beneficiary type: either one person or a non-empty category of persons. Measure form is explicitly either legislative or another measure. For each target beneficiary, the model requires both disadvantage arising from unfair discrimination and that the person falls within the measure's design to protect or advance.
+
+Qualification, constitutional permission and actual adoption are now distinct. The measure's qualification predicate is its beneficiary-specific design/disadvantage proof; a separate permission proposition follows through an explicit permission rule; actual adoption is represented independently. A witness demonstrates that a qualifying, permitted measure need not actually be adopted. This preserves the permissive 'may be taken' modality and does not turn it into an obligation to adopt every qualifying measure.
+
+The Van Heerden internal three-limb assessment remains separate from the bare textual model. It continues to require the disadvantaged target, protective/advancement design and reasonable likelihood of promoting equality; strict necessity remains outside that test. Neither the text model nor the doctrinal model establishes that a real measure satisfies those conditions without evidence.
+
+### 10.4 Traceability and remaining limits
+
+The Section 9(1) and 9(2) clause-audit rows, review-log anchors, remediation queue and theorem-dependency guard were updated. The new negative and distinction witnesses are guarded by CI. Both rows remain PARTIAL / HISTORICAL_SOURCE_ONLY and OPEN. Outstanding work includes the substantive meaning and application of each equality guarantee; validation of the person and rights/freedoms domains; evidence that real beneficiaries meet the disadvantage and design criteria; the contextual Van Heerden effects assessment; and remedies, section 36 and current-law application. No authority corpus was expanded.
+
+**Verification:** pending for the commit containing this audit entry; no Lean build or repository-guard pass is claimed until the workflow completes.
