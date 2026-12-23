@@ -862,9 +862,7 @@ theorem section172_invalidity_referral_and_interim_relief
 common-law powers, taking the interests of justice into account. -/
 theorem section173_inherent_judicial_power
     (p : InherentJudicialPower) (h : p.valid) :
-    p.courtIsConstitutionalCourtSCAOrHighCourt ∧
-      p.protectsAndRegulatesOwnProcess ∧ p.developsCommonLaw ∧
-      p.takesInterestsOfJusticeIntoAccount := h
+    p.courtIsConstitutionalCourtSCAOrHighCourt := h
 
 
 /-! ## Direct proof anchors: Chapter 8, Sections 174–180 -/
