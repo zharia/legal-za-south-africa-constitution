@@ -5,7 +5,7 @@
 - Added proofs that every pleaded ground has a matching assessment, that discrimination requires a qualifying assessment, and that direct and indirect modes are each representable. Added a negative witness showing that an unlisted attribute without the dignity/comparable-serious-impact threshold does not establish discrimination.
 - Kept unfairness separate from discrimination. The Section 9(5) presumption remains in its own model and is not yet integrated into the Section 9(3) State-claim type. The dedicated State rule quantifies over every person, but real institutional classification and evidence remain outside the model.
 - Updated the Section 9(3) clause-audit row, Section 9 review-log anchors, exact remediation-queue mirror, theorem-dependency explanation, authority review and CI dependency guard. No new case-law corpus or scope was added. All five Section 9 rows remain PARTIAL / HISTORICAL_SOURCE_ONLY and OPEN.
-- CI verification is pending for this tranche; no compilation or repository-guard success is claimed until the workflow completes.
+- Full Lean CI passed on commit `9f9978c0c8dcd0c0dece058a22270ae98f6e6aec` (run [51253043791](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51253043791)): all 37 Lean targets compiled; the 33-entry review log, all 239 Chapter 2 source records, theorem-dependency checks, exact remediation queue and remaining repository guards passed. The deployment pre-check passed, but the actual deployment job was skipped; no deployment is claimed.
 
 ## 23 December 2026 — Section 9(1)–(2) semantic formalisation audit
 
