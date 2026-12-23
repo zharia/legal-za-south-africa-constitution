@@ -1202,7 +1202,13 @@ theorem section178_two_professional_appointments_fill_vacancies
       j.attorneysAppointed = j.attorneyVacancies) := by
   rcases h with ⟨_, _, hAdvEqual, hAdvExcess, hAttEqual,
     hAttExcess, _, _, _, _⟩
-  exact ⟨hAdvEqual.2, hAdvExcess, hAttEqual.2, hAttExcess⟩
+  constructor
+  · intro hEqual
+    exact (hAdvEqual hEqual).2
+  · exact hAdvExcess
+  · intro hEqual
+    exact (hAttEqual hEqual).2
+  · exact hAttExcess
 
 /-- Section 178(5)–(8): membership continuity, profession-sensitive
 appointments and valid optional alternates are governed by the model. -/
