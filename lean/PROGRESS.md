@@ -1,3 +1,9 @@
+## 23 December 2026 — HPA original commencement reconciled
+
+- Located Proclamation R52 of 1975 in Government Gazette 4594, dated 21 February 1975. It expressly brings the Health Professions Act 56 of 1974 into operation on the date of publication. The gov.za Act landing page's 16 October 1974 field is the original Act's Gazette publication date, not its commencement date.
+- Updated the occupational-regime audit and instrument register. The original commencement uncertainty is closed; the amendment ledger and subordinate-instrument audit remain open.
+- Primary Gazette reproduction: https://www.lac.org.na/laws/GGsa/rsagg4594.pdf.
+
 ## 23 December 2026 — Case-law register validator correction
 
 - The first CI run after adding five Section 22 Constitutional Court authorities failed for a stale hard-coded register cardinality: `check-case-law-register.py` expected 28 records and the expanded register correctly contained 33. The Lean build itself completed successfully (37 jobs); the guard then stopped at the record-count assertion.
