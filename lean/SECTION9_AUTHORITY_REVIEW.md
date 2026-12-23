@@ -252,4 +252,4 @@ Unfairness remains a separate evaluative proposition. Section 9(5)'s listed-grou
 
 The Section 9(3) audit row, review-log anchors, remediation-queue mirror, theorem-dependency documentation and CI guard were updated. No authority corpus or subject matter was expanded. All five Section 9 rows remain PARTIAL / HISTORICAL_SOURCE_ONLY and OPEN.
 
-**Verification:** pending for this source correction; no Lean build or repository-guard success is claimed until CI completes.
+**Verification:** full Lean CI passed on commit `9f9978c0c8dcd0c0dece058a22270ae98f6e6aec` (run [51253043791](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51253043791)). All 37 Lean targets compiled; the review-log, Chapter 2 audit, theorem-dependency and remediation-queue guards passed. The deployment pre-check passed, but the actual deployment job was skipped. This verifies the checked artefacts, not the completeness of the substantive discrimination or unfairness law.
