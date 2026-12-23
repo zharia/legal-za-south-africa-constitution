@@ -747,11 +747,37 @@ def MunicipalCouncilMembership.eligible
     ¬ m.disqualifiedByNationalLawForOtherSphereEmployment) ∧
   ¬ m.disqualifiedFromNationalAssemblyVoting ∧
   ¬ m.disqualifiedUnderSection47_1_c_d_or_e ∧
-  (¬ (m.memberOfNationalAssembly ∨ m.ncopDelegate ∨
-      m.provincialLegislatureMember) ∨
-    (m.ncopDelegate ∧ m.localGovernmentNCOPRepresentative)) ∧
+  ¬ m.memberOfNationalAssembly ∧
+  (¬ m.ncopDelegate ∨ m.localGovernmentNCOPRepresentative) ∧
+  ¬ m.provincialLegislatureMember ∧
   (¬ m.memberOfAnotherMunicipalCouncil ∨
     m.representsCouncilInDifferentCategoryMunicipality)
+
+
+/-- The section 158(1)(d) exception is confined to the NCOP delegate
+representing local government. It does not exempt a National Assembly member
+or a provincial legislator who also happens to hold that representative role. -/
+def section158_national_assembly_member_with_ncopp_role_countermodel :
+    MunicipalCouncilMembership where
+  citizenAndQualifiedToVoteForCouncil := True
+  employedByOrAppointedToMunicipalityForRemuneration := False
+  exemptedFromMunicipalEmploymentDisqualificationByNationalLaw := False
+  stateEmployeeInAnotherSphereForRemuneration := False
+  disqualifiedByNationalLawForOtherSphereEmployment := False
+  disqualifiedFromNationalAssemblyVoting := False
+  disqualifiedUnderSection47_1_c_d_or_e := False
+  memberOfNationalAssembly := True
+  ncopDelegate := True
+  provincialLegislatureMember := False
+  localGovernmentNCOPRepresentative := True
+  memberOfAnotherMunicipalCouncil := False
+  representsCouncilInDifferentCategoryMunicipality := False
+  nationalLawPermitsCandidacyDespiteSpecifiedIncompatibility := False
+
+theorem section158_national_assembly_membership_not_saved_by_ncop_exception :
+    ¬ section158_national_assembly_member_with_ncopp_role_countermodel.eligible := by
+  simp [MunicipalCouncilMembership.eligible,
+    section158_national_assembly_member_with_ncopp_role_countermodel]
 
 def MunicipalCouncilMembership.mayStandAsCandidate
     (m : MunicipalCouncilMembership) : Prop :=
