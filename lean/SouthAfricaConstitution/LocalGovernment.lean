@@ -2132,17 +2132,34 @@ theorem section139_7_provincial_failure_requires_national_substitution
     s.nationalExecutiveIntervenesInProvincialExecutivesStead :=
   h hProvincialFailure
 
-/-- Section 139(8): Parliament has permission to regulate implementation
-of section 139, including its processes. The constitutional permission does
-not itself establish that any particular implementing Act exists. -/
-def NationalSection139ImplementationPower.mayRegulate
-    (nationalLegislationEnacted : Prop) : Prop :=
-  nationalLegislationEnacted
+/-- Section 139(8): national legislation may regulate both the
+implementation of section 139 generally and the processes established by it.
+The permission to legislate is distinct from the enactment of such legislation. -/
+inductive Section139RegulationSubject where
+  | implementationOfSection
+  | processesEstablishedBySection
+  deriving DecidableEq, Repr
 
-theorem section139_8_regulation_is_permissive_not_self_executing
-    (nationalLegislationEnacted : Prop)
-    (h : NationalSection139ImplementationPower.mayRegulate
-      nationalLegislationEnacted) :
-    nationalLegislationEnacted := h
+def section139_8_regulationSubjects : List Section139RegulationSubject :=
+  [ .implementationOfSection, .processesEstablishedBySection ]
+
+def NationalSection139ImplementationPower.mayRegulate
+    (subject : Section139RegulationSubject) : Prop :=
+  subject ∈ section139_8_regulationSubjects
+
+theorem section139_8_has_two_regulation_subjects :
+    section139_8_regulationSubjects.length = 2 := by rfl
+
+theorem section139_8_permits_regulating_implementation :
+    NationalSection139ImplementationPower.mayRegulate
+      .implementationOfSection := by
+  simp [NationalSection139ImplementationPower.mayRegulate,
+    section139_8_regulationSubjects]
+
+theorem section139_8_permits_regulating_established_processes :
+    NationalSection139ImplementationPower.mayRegulate
+      .processesEstablishedBySection := by
+  simp [NationalSection139ImplementationPower.mayRegulate,
+    section139_8_regulationSubjects]
 
 end SouthAfricaConstitution.LocalGovernment
