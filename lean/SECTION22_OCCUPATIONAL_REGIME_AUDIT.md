@@ -181,3 +181,12 @@ Primary sources: [Act 50 of 2000, official Gazette PDF](https://www.gov.za/sites
 The NHI Act's Phase 1 objectives refer to future legislative reforms including the Dental Technicians Act and Traditional Health Practitioners Act. However, those references in section 55(4)(h) are not themselves amendments. Neither Act appears as an amended instrument in the NHI Act's enacted Schedule under section 58. The NHI Act therefore does not presently amend the registration or scope provisions identified above. This distinction is retained to avoid treating a policy objective as enacted text.
 
 **Status:** Dental Technicians Act and Traditional Health Practitioners Act are SOURCE-MAPPED / PARTIAL. Their amendment histories, current regulations and commencement-dependent provisions remain to be fully reconciled. No conclusion is made on constitutional validity.
+
+
+### Dental technology — amended registration and independent-practice model
+
+The amendment review corrected the initial 1979-only reading. Act 43 of 1997 commenced on 3 October 1997 and substituted sections 16, 17, 18 and 27. The operative independent-practice condition in section 27(6)(a) is acquisition of a National Higher Diploma in Dental Technology, not the original Act's three-year employment condition; section 27(6)(b) preserves a grandfathering exception.
+
+Act 24 of 2004 is only partially commenced on the official record: sections 3 and 4 commenced on 28 February 2007. Its section 2 insertion of section 23A (restricted registration for informally trained persons), and the associated amendments to sections 1 and 50, are not treated as operative absent commencement evidence. This is a significant source-control point: an enacted but uncommenced route must not be represented as available to applicants.
+
+Added `DentalTechniciansActSection27RegistrationGate`, `DentalTechniciansActSection27IndependentPracticeGate` and `DentalTechniciansIndependentPracticeImpactAssessment` to `Rights/Detailed.lean`. The model preserves the section 27(9) exception as an explicit premise and treats the National Higher Diploma restriction as a separate gate on independent business practice, subject to grandfathering. The section 22 bridge requires objective evidence and the individual's actual intention to practise independently. It does not decide whether the restriction is justified under section 36.
