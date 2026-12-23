@@ -62,7 +62,12 @@ The Act changes office titles and appointment/election provisions, makes related
 | 9 | s 228(1)(b) | Substitute paragraph |
 | 10 | s 230 | Substitute whole section; provincial loans |
 
-**Commencement:** section 11 delegates commencement to presidential proclamation in the Gazette. The source manifest records the DOJ chronology's general date of 26 April 2002 and later commencement for sections 4 and 7 on 1 December 2003. The proclamation instruments and provision-specific mapping remain to be attached and verified; the Act must not be modelled as a single-date event without that mapping.
+**Commencement — verified provision by provision:** section 11 requires presidential proclamation in the Gazette. Two proclamations establish the split commencement:
+
+- Proclamation R32 of 2002, Government Gazette 23364, published 26 April 2002, fixes that date for sections 1, 2, 3, 5, 6, 8, 9 and 10. The proclamation text is transcribed from the Gazette scan at [Proclamation R32 of 2002](https://en.wikisource.org/wiki/Commencement_of_the_Constitution_of_the_Republic_of_South_Africa_Second_Amendment_Act%2C_2001).
+- Proclamation 77 of 2003, Government Gazette 25792, published 1 December 2003, fixes that date for sections 4 and 7. The proclamation text is transcribed from the Gazette scan at [Proclamation 77 of 2003](https://en.wikisource.org/wiki/Commencement_of_sections_4_and_7_of_the_Constitution_of_the_Republic_of_South_Africa_Second_Amendment_Act%2C_2001).
+
+The dates and section lists are expressly stated in the respective proclamation texts. The transcriptions are hosted by Wikisource, not on a government domain; Gazette number, date, proclamation number, enacting section and operative text have been cross-checked. The commencement model must retain two events, not collapse the Act to one date.
 
 ## 3. Eighth Amendment — Act 18 of 2002
 
@@ -89,7 +94,7 @@ The Act changes office titles and appointment/election provisions, makes related
 - Section 6 inserts a new Schedule 6A for retention of National Assembly and provincial-legislature membership after party changes, mergers and subdivisions. It expressly renames the existing municipal Schedule 6A as Schedule 6B.
 - Section 7 amends Schedule 2 to the 1993 Constitution, replacing items 23 and 23A. These are transitional constitutional text in the predecessor Constitution and must be retained in the historical instrument corpus, not mistaken for a new schedule in the 1996 Constitution.
 - Section 8 repeals the Loss or Retention of Membership of National and Provincial Legislatures Act 22 of 2002. This is an express repeal of an ordinary Act, not a constitutional text target; it is recorded here only as an express clause in the amending instrument and is outside the constitutional text replay.
-- Section 10 delegates commencement to a date set by presidential proclamation. The manifest currently records 20 March 2003; the proclamation itself and its exact commencement wording still require attachment and verification.
+- Section 10 delegates commencement to a date set by presidential proclamation. Proclamation R22 of 2003, Government Gazette 24698, published 20 March 2003, fixes 20 March 2003 as the commencement date for the entire Act. The proclamation's operative sentence is transcribed at [Proclamation R22 of 2003](https://en.wikisource.org/wiki/Commencement_of_the_Constitution_of_the_Republic_of_South_Africa_Amendment_Act%2C_2003). The linked transcription is not hosted on a government domain; its Gazette identity and text have been cross-checked.
 
 **Schedule lineage:** after section 6, the new National Assembly/provincial legislature text is Schedule 6A; the municipal schedule originating in the Eighth Amendment is Schedule 6B. This renumbering is an express operation and must be modelled as such.
 
@@ -99,7 +104,7 @@ The Act changes office titles and appointment/election provisions, makes related
 - Section 2 amends s 100: heading, opening words of subsection (1), and subsection (2), including the written notice and NCOP time requirements. The Gazette page image was inspected and confirms section number 2; the OCR extraction had dropped that numeral.
 - Section 3 substitutes s 103(1)(g), replacing “Northern Province” with “Limpopo”.
 - Section 4 substitutes s 139, including provincial intervention provisions and subsections dealing with notice, review, dissolution, budget/recovery-plan intervention and national intervention in the stead of a provincial executive.
-- Section 5 provides short title and commencement by presidential proclamation in the Gazette.
+- Section 5 provides short title and commencement by presidential proclamation in the Gazette. Proclamation R53 of 2003, Government Gazette 25206, published 11 July 2003, fixes 11 July 2003 for the entire Act. Its operative sentence is transcribed at [Proclamation R53 of 2003](https://en.wikisource.org/wiki/Commencement_of_the_Constitution_of_the_Republic_of_South_Africa_Second_Amendment_Act%2C_2003). The linked transcription is not hosted on a government domain; its Gazette identity and text have been cross-checked.
 
 The amendment text includes multiple paragraph/subsection substitutions within s 139. A full verbatim concordance and exact source-to-Lean span mapping remain open; this table is an instrument-target inventory, not a certification of complete reconstruction.
 
@@ -110,7 +115,7 @@ The amendment text includes multiple paragraph/subsection substitutions within s
 - [x] Identify the Sixth Amendment's express Schedule 6 transition/savings text.
 - [x] Identify the Eighth/Tenth Amendment Schedule 6A → Schedule 6B lineage and the Tenth Amendment's new Schedule 6A.
 - [x] Identify the Seventh, Tenth and Eleventh Acts' proclamation-based commencement clauses; identify the Ninth Act's absence of a separate commencement clause.
-- [ ] Attach and verify the exact commencement proclamations for the Seventh, Tenth and Eleventh Amendments, including the Seventh Amendment's staggered dates.
+- [x] Identify and cross-check the exact Gazette proclamation texts for the Seventh, Tenth and Eleventh Amendments, including both Seventh Amendment commencement events and their provision lists. Transcriptions link to Gazette scans; official-domain hosted copies and binary hashes remain open.
 - [x] Inspect the Sixth Amendment's final Gazette page image: section 21 contains only the short title, notwithstanding the compound heading; no express commencement clause appears.
 - [ ] Extract exact full replacement/insertion text and source page/line spans for every listed target.
 - [x] Resolve the Eleventh Amendment OCR/section-numbering ambiguity against the Gazette page image: the s 100 amendments are section 2.
@@ -126,3 +131,15 @@ The target inventory above was checked against the official PDF texts:
 - Ninth: https://justice.gov.za/legislation/acts/const9th-2002gg.pdf
 - Tenth: https://justice.gov.za/legislation/acts/const10th-2003gg.pdf
 - Eleventh: https://justice.gov.za/legislation/acts/const11th-2003gg.pdf
+
+
+## Commencement evidence register — 23 December 2026
+
+| Amendment | Proclamation | Gazette | Operative commencement wording/result | Source |
+|---|---|---|---|---|
+| Seventh | R32 of 2002 | 23364, 26 April 2002 | Sections 1–3, 5–6 and 8–10 commence 26 April 2002 | [Gazette transcription](https://en.wikisource.org/wiki/Commencement_of_the_Constitution_of_the_Republic_of_South_Africa_Second_Amendment_Act%2C_2001) |
+| Seventh | 77 of 2003 | 25792, 1 December 2003 | Sections 4 and 7 commence 1 December 2003 | [Gazette transcription](https://en.wikisource.org/wiki/Commencement_of_sections_4_and_7_of_the_Constitution_of_the_Republic_of_South_Africa_Second_Amendment_Act%2C_2001) |
+| Tenth | R22 of 2003 | 24698, 20 March 2003 | Entire Act commences 20 March 2003 | [Gazette transcription](https://en.wikisource.org/wiki/Commencement_of_the_Constitution_of_the_Republic_of_South_Africa_Amendment_Act%2C_2003) |
+| Eleventh | R53 of 2003 | 25206, 11 July 2003 | Entire Act commences 11 July 2003 | [Gazette transcription](https://en.wikisource.org/wiki/Commencement_of_the_Constitution_of_the_Republic_of_South_Africa_Second_Amendment_Act%2C_2003) |
+
+**Evidence limitation:** the records above identify the original Government Gazette issue and reproduce its operative proclamation text. The currently linked copies are transcriptions hosted by Wikisource, rather than copies hosted on a government domain. They are adequate to identify the exact instrument and operative wording for this tranche, but they do not satisfy the separate binary-acquisition/hash gate. No SHA-256 is asserted.

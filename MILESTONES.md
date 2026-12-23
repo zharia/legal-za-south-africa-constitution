@@ -4366,3 +4366,12 @@ The final documentation corrections were also verified by [CI 51340942794](https
 - Inspected the Sixth Amendment's final Gazette page image: section 21 contains only the short title; the Act has no express commencement clause despite the compound section heading. Corrected the A06 commencement record accordingly.
 - Inspected the Eleventh Amendment page images: confirmed the s 100 amendment is section 2, the s 103 amendment section 3, the s 139 substitution section 4 and proclamation commencement section 5. Removed the OCR-based numbering uncertainty.
 - Updated the concordance, source manifest, progress log and audit report. The current documentation increment has not yet been verified by CI.
+
+
+## 23 December 2026 — Constitutional amendment commencement tranche
+
+**Completed:** commencement evidence was reconciled for the Seventh, Tenth and Eleventh Amendments. The Seventh Amendment is explicitly split: R32/2002 (GG 23364) commenced sections 1–3, 5–6 and 8–10 on 26 April 2002; Proclamation 77/2003 (GG 25792) commenced sections 4 and 7 on 1 December 2003. Proclamation R22/2003 (GG 24698) commenced the entire Tenth Amendment on 20 March 2003. Proclamation R53/2003 (GG 25206) commenced the entire Eleventh Amendment on 11 July 2003.
+
+**Evidence qualification:** exact operative proclamation text and Gazette identity have been cross-checked against Gazette transcriptions linked from the Sixth-to-Eleventh concordance. Those copies are hosted by Wikisource rather than a government domain. Official-domain copies and source-byte hashes remain outstanding; no cryptographic source verification is claimed.
+
+**Next gate:** exact replacement/insertion wording and Gazette page spans for each target, followed by target-to-effect-row-to-Lean-declaration reconciliation and mechanical text-equality tests. Continue the chronological amendment audit with the Thirteenth through Seventeenth Amendments after this tranche's exact-text work is established.

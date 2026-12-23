@@ -124,3 +124,16 @@ The source manifest already contains the six official primary URLs; no PDF hashe
 **Sixth Amendment commencement correction (23 December 2026):** the Gazette page image confirms that section 21 is only a short-title provision, notwithstanding the printed compound heading “Short title and commencement”. No express commencement sentence appears in the Act. The manifest has been corrected to separate Gazette publication (21 November 2001) from the DOJ chronology entry; no external commencement rule is used.
 
 **Eleventh Amendment source-image check (23 December 2026):** the Gazette page images confirm section 2 amends s 100, section 3 amends s 103, section 4 substitutes s 139, and section 5 contains proclamation-based commencement. The section-number omission in OCR is not a source ambiguity after image inspection.
+
+
+## 23 December 2026 — Seventh, Tenth and Eleventh Amendment commencement evidence
+
+The commencement-instrument gap for this tranche has been closed at the instrument-identification and operative-text level.
+
+- **Seventh Amendment (Act 61 of 2001):** Proclamation R32 of 2002, GG 23364 (26 April 2002), commences sections 1–3, 5–6 and 8–10 on 26 April 2002. Proclamation 77 of 2003, GG 25792 (1 December 2003), commences sections 4 and 7 on 1 December 2003. The two events are separately represented; no single commencement date is assigned to the entire Act.
+- **Tenth Amendment (Act 2 of 2003):** Proclamation R22 of 2003, GG 24698 (20 March 2003), commences the entire Act on 20 March 2003.
+- **Eleventh Amendment (Act 3 of 2003):** Proclamation R53 of 2003, GG 25206 (11 July 2003), commences the entire Act on 11 July 2003.
+
+The exact Gazette issue identifiers, proclamation numbers, operative dates and section lists were cross-checked against the Gazette-text transcriptions linked in `SECTION51_230A_SCHEDULE6A_SIXTH_TO_ELEVENTH_CONCORDANCE.md`. Those transcriptions are hosted by Wikisource and are not official-domain downloads. The official-domain copy requirement and exact source-byte hashes therefore remain outstanding. This is a source-provenance limitation, not an unresolved commencement date.
+
+No constitutional transcription or Lean declaration was changed. No judicial decision, external interpretation or ordinary implementing statute was used.

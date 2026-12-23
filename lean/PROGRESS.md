@@ -4377,3 +4377,15 @@ No exact-text equality tests or Lean declarations were added; no pinned source t
 Inspected the final page image of the Sixth Amendment Gazette. Section 21 contains only the short title; despite the compound heading “Short title and commencement”, no commencement sentence appears. Corrected A06 in AMENDMENT_SOURCE_MANIFEST.tsv to record no express commencement clause and to keep the Gazette publication date and DOJ chronology entry separate. This supersedes the earlier provisional note that a commencement sentence still needed checking.
 
 Inspected the Eleventh Amendment Gazette page images. The s 100 amendment is expressly section 2; the OCR omission of the numeral is corrected in the concordance. The section 139 substitution is section 4 and the Act's proclamation clause is section 5. These page-image checks remove the earlier numbering uncertainty. No external commencement inference has been introduced.
+
+
+## 23 December 2026 — Seventh, Tenth and Eleventh Amendment commencement instruments reconciled
+
+- Located the two Seventh Amendment commencement instruments and recorded their distinct section coverage: Proclamation R32 of 2002, GG 23364 (26 April 2002), for sections 1–3, 5–6 and 8–10; Proclamation 77 of 2003, GG 25792 (1 December 2003), for sections 4 and 7.
+- Located Proclamation R22 of 2003, GG 24698 (20 March 2003), fixing commencement of the entire Tenth Amendment on 20 March 2003.
+- Located Proclamation R53 of 2003, GG 25206 (11 July 2003), fixing commencement of the entire Eleventh Amendment on 11 July 2003.
+- Updated the amendment source manifest with proclamation references, exact commencement scope and Gazette identities. Updated the Sixth-to-Eleventh concordance and the governing Constitution text/amendment audit.
+- Source limitation: the exact proclamation texts were cross-checked in Gazette transcriptions hosted by Wikisource. These are not official-domain hosted copies; original Gazette identifiers and operative words are recorded. Official-domain copies and binary source hashes remain open.
+- No Lean declarations or pinned constitutional transcriptions changed. No judicial decisions, legal commentary or ordinary implementing legislation were consulted.
+- Integrated Lean and deployment workflows for the preceding source-image tranche passed on commit `249eb9b872f20263d257a5198143b0b801e1f318`: runs [51364278849](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51364278849) and [51364280064](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51364280064). These runs predate this documentation update and do not verify the present commit.
+- Next: expand the concordance to exact amendment instruction wording and source spans, then reconcile each target against the 101-effect replay and Lean declarations. Preserve the distinction between source transcription, amendment provenance, model coverage and proof status.
