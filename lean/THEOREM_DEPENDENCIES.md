@@ -2859,6 +2859,27 @@ decide the full scope of bodily autonomy, medical decision-making capacity,
 emergency treatment, refusal of treatment, statutory authorisation, section
 36 proportionality, or fact-specific application.
 
+## Section 14 — privacy and the general limitation clause
+
+The existing universal privacy model and four-item source catalogue remain
+unchanged. The additional `Section14PrivacyLimitationAssessment` separates
+whether a prima facie privacy interference is established from whether that
+interference is constitutionally permitted under section 36. Where an
+interference is established, the typed `LimitationAssessment.permitted`
+predicate is required. Where no interference is established, section 36
+justification is not a prerequisite. The model does not assume that every
+search, seizure or communications interference automatically violates
+section 14.
+
+Proof anchors:
+- `section14_privacy_interference_requires_section36_justification`
+- `section14_no_privacy_interference_needs_no_section36_justification`
+
+This is a Constitution-only cross-clause integration. The substantive
+thresholds for privacy interference and fact-specific section 36 balancing
+remain open; the section 14 row remains `TARGETED_MODEL_REVIEWED` /
+`HISTORICAL_SOURCE_ONLY`.
+
 ## Section 13 — slavery, servitude and forced labour
 
 The section 13 source catalogue contains three distinct prohibitions, each
