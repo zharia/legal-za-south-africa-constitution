@@ -1,3 +1,11 @@
+## 23 December 2026 — Legal Practice Act initial occupational source map
+
+- Extended the Section 22 occupational-regime audit beyond health to the Legal Practice Act 28 of 2014. The official Act preamble expressly refers to section 22 and recognises historic entry barriers as a concern; this is contextual legislative purpose, not a finding that the current admission scheme is valid or invalid.
+- Reconciled the Act's staged commencement dates: 1 Feb 2015, 31 Oct 2018, 1 Nov 2018, 1 Mar 2022 and 26 May 2023, with the remaining provisions still marked to be proclaimed. Added the 2017 Amendment Act as a separate amendment record, with its s14 commencement on 18 Jan 2018.
+- Mapped the principal statutory occupational gates: s24 admission/enrolment and citizenship/permanent-residence/fit-and-proper conditions; s26 academic qualification, foreign-degree recognition, vocational training, community service and competency assessment; ss27–28 training administration and assessment; s29 community service/exemptions; s30 Council enrolment; s31 suspension/cancellation; and s25 superior-court appearance conditions.
+- Added LPA-2014 and LPA-AMEND-2017 to the occupational register. Register integrity remains 55 unique IDs, 11 columns per row and no duplicates.
+- Outstanding: section-by-section Act 16/2017 effects and savings, current LPC Rules, candidate attorney/pupillage and vocational-training requirements, foreign qualifications, fees, categories and commencement carve-outs. No Lean declaration added; the LPA source map is PARTIAL.
+
 ## 23 December 2026 — HPA biokinetics qualification and podiatry scope clauses mapped
 
 - Read GN7878/2026: it adds five named university qualifications (UCT, UFS, Stellenbosch, University of Johannesburg and TUT) to the existing biokineticist registration qualification list. Updated its row to CLAUSE-MAPPED / PARTIAL and distinguished it from GN8101's scope rules.
