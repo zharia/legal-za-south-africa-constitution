@@ -4465,3 +4465,10 @@ The amendment-register guard had been enforcing judicial-history and Bill-memora
 - Section 6(5)(a) literal includes the source em dash, line breaks, indentation, punctuation, subparagraphs and bracketed deleted limb.
 - Repaired the A18 replay guard wording while retaining the unresolved commencement chronology.
 - Hashing of the original Gazette PDFs and independent PDF-text-to-Lean string comparison remain open; no unverified hash is represented as complete.
+
+
+## 23 December 2026 — Seventeenth Amendment source-payload register
+
+- Added exact authored source-payload strings for eleven distinct replacement/insertion clauses from Act sections 1–10, preserving Gazette deletion markers and line breaks.
+- Added a Lean equality theorem and CI guard requirement.
+- Independent PDF extraction comparison and original-file hashes remain outstanding.

@@ -4488,3 +4488,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Extended the amendment-register guard to require both exact-source theorem names.
 - Updated the Eighteenth Amendment concordance and replay rows. Exact-head CI rerun is pending.
 - Remaining provenance work: original Gazette binary SHA-256 values, plus independent automated comparison of the authored Lean payloads against text extracted from the official PDF. The execution environment could not retrieve binary PDFs directly, so no hash has been invented or marked verified.
+
+
+## 23 December 2026 — Seventeenth Amendment exact replacement-payload register
+
+- Added an ordered Lean `List String` covering eleven replacement/insertion payloads across Act sections 1–10: s165(6); s166(c),(e); s167(3),(5); s168(3); s169; s170; s172(2)(a); s173; s175; and s178(1)(k).
+- Added theorem `seventeenth_amendment_exact_replacement_payloads` proving exact equality with the authored ordered literal list.
+- Retained square-bracketed deletion text and internal line breaks from the Gazette. Outer quotation delimiters and layout indentation are excluded and documented.
+- Added the theorem to the amendment-register CI guard.
+- Independent extraction comparison against the official PDF and SHA-256 acquisition remain outstanding; no claim of binary verification is made.

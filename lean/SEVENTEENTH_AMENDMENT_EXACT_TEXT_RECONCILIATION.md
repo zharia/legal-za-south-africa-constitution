@@ -45,7 +45,8 @@ It is not a verbatim transcription of sections 165–178. In particular, the cur
 - [x] Record the R35/GG36774 commencement reference and 23 August 2013 date.
 - [ ] Independently retrieve the official proclamation binary and compute its SHA-256 hash. The DOJ official PDF URL is recorded in the manifest; binary retrieval/hash remains unverified in this execution environment.
 - [ ] Expand the compressed Lean predicates for sections 166, 167, 168, 169 and 175 where the source text contains distinct conditions.
-- [ ] Add mechanical exact-text equality checks for the full replacement/insertion clauses.
+- [x] Added `seventeenthAmendmentSourcePayloads` and theorem `seventeenth_amendment_exact_replacement_payloads` for the eleven distinct replacement/insertion payloads across Act sections 1–10 (section 3 contributes two payloads). The list retains the Gazette's square-bracketed deletion markers and internal line breaks; outer quotation delimiters and layout indentation are excluded.
+- [ ] Independently compare the Lean payload register against extracted official PDF text and compute the Act/proclamation SHA-256 hashes.
 - [ ] Compute and record the Act Gazette PDF SHA-256 hash.
 
 
@@ -61,3 +62,10 @@ Added `SeventeenthAmendmentSections166168169175`, with 23 separately exposed pro
 | 175 | lines 106–113 | Acting Deputy Chief Justice/Constitutional Court judge appointment for vacancy or absence; recommendation and concurrence; source pool for acting Deputy Chief Justice; other acting judges appointed after consultation with senior judge. |
 
 These predicates increase clause-level traceability. They do not encode the complete legal meaning of each phrase or provide a verbatim string representation. In particular, “may” and “must”, exceptions, and cross-references still need literal source equality and further semantic checks. The source-span map is grounded in the official Act PDF: https://www.justice.gov.za/legislation/acts/const17th_2013gg36128no72.pdf.
+
+
+## Literal source-payload register
+
+The Lean source now carries an ordered list of eleven source payloads covering: section 165(6); section 166(c) and (e); section 167(3) and (5); section 168(3); section 169; section 170; section 172(2)(a); section 173; section 175; and section 178(1)(k). The list retains the amendment Gazette's square-bracketed deletion text and internal line breaks. The theorem `seventeenth_amendment_exact_replacement_payloads` proves that the ordered payload list equals its authored literal.
+
+This is stronger than the earlier proposition-only representation, but it is not yet independent source verification: the literal list was authored from the official Gazette transcription, and a separate extraction comparison against the original PDF plus SHA-256 provenance remains required. Official Gazette source: https://www.justice.gov.za/legislation/acts/const17th_2013gg36128no72.pdf.

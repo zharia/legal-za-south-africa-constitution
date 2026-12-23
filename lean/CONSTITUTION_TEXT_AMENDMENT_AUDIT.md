@@ -194,3 +194,8 @@ The first exact-head run after expanding the commencement chronology built all 3
 ## Eighteenth Amendment literal source payloads — 23 December 2026
 
 Added `eighteenthAmendmentSection6_1SourceText` and `eighteenthAmendmentSection6_5_aSourceText` with the Gazette's replacement payloads, and reflexivity theorems `eighteenth_amendment_section6_1_exact_source_text` and `eighteenth_amendment_section6_5_a_exact_source_text`. The section 6(5)(a) literal retains its em dash, line breaks, indentation, punctuation and bracketed omission. These theorems prove equality with the authored Lean literals; independent PDF extraction comparison and source-file hashing remain separate outstanding provenance checks.
+
+
+## Seventeenth Amendment literal replacement payloads — 23 December 2026
+
+Added `seventeenthAmendmentSourcePayloads`, an ordered list of eleven replacement/insertion payloads, and theorem `seventeenth_amendment_exact_replacement_payloads`. Coverage: s165(6), s166(c),(e), s167(3),(5), s168(3), s169, s170, s172(2)(a), s173, s175 and s178(1)(k). The list preserves bracketed deletions and internal line breaks; it omits outer quotation marks and layout indentation. The theorem proves the list equals the authored literal, not independent equality with the PDF. PDF text extraction comparison and SHA-256 provenance remain open.

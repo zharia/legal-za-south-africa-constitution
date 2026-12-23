@@ -459,6 +459,7 @@ def main() -> None:
         "eighteenth_amendment_section6_change_set",
         "eighteenth_amendment_section6_1_exact_source_text",
         "eighteenth_amendment_section6_5_a_exact_source_text",
+        "seventeenth_amendment_exact_replacement_payloads",
         "EighteenthAmendmentCommencementEvidence.valid",
         "eighteenth_amendment_commencement_evidence_preserves_date_issue",
     ])
