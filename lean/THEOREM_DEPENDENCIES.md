@@ -1159,3 +1159,7 @@ Proof anchors:
 - `section9_integrated_prohibition_preserves_ground_specific_unfairness`
 
 This is a formal structural model. It does not establish facts, causation, substantive fairness, horizontal applicability in a particular dispute, or the correctness of an actor classification.
+
+### Compatibility boundary: legacy subsection wrappers
+
+`Section9ThreeStateClaim` and `Section9FourPersonClaim` remain coarse-grained compatibility views. Their claim-level unfairness/discrimination propositions do not encode same-ground correspondence and must not be used to infer ground-sensitive multi-ground outcomes. `Section9IntegratedClaim` is the canonical ground-sensitive abstraction for that reasoning. Its route predicates are explicit and independent: `hasStateProhibitionRoute` and `hasSection9FourProhibitionRoute`. The overlap theorem establishes that both can hold for the same actor classification. The additional listed-ground fairness theorem confirms that established fairness defeats that ground's Section 9(5) unfairness presumption.
