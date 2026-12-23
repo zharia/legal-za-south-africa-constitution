@@ -4922,3 +4922,14 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a countermodel in which a person is an NCOP delegate representing local government and is also a National Assembly member; the model now correctly proves that the person remains ineligible for municipal Council membership.
 - Linked the countermodel to the section 158(1)(d) audit record. The provision remains PARTIAL because statutory candidate conditions and case-specific eligibility are not exhaustively modelled.
 - Authoritative text consulted: Department of Justice, Constitution, Chapter 7, section 158.
+
+
+## 23 December 2026 — Section 158 membership and candidacy semantics corrected
+
+- Source checked against the Department of Justice's current Chapter 7 text. The section 158(1)(d) proviso exempts only the NCOP-delegate disqualification for a Municipal Council member representing local government; it does not erase simultaneous National Assembly or provincial-legislature membership.
+- Corrected the eligibility predicate to represent the three cases separately: National Assembly membership is disqualifying; NCOP delegate status is excused only for the specified local-government representative; provincial-legislature membership remains disqualifying.
+- Corrected the section 158(2) candidate exception in parallel. A person still disqualified as a National Assembly member may fall within the permitted candidacy route even if they also represent local government in the NCOP; the previous combined predicate obscured that case.
+- Added positive and negative countermodels for the NCOP exception and updated the clause-audit links.
+- Updated the dependent section 158 proof projections to match the refined conjunction.
+- The section remains PARTIAL: statutory limits/conditions on candidacy and concrete eligibility facts still require further modelling and legal review.
+- Exact-head Lean verification for the latest code changes is pending.
