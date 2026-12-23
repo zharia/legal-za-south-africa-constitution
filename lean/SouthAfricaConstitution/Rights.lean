@@ -3471,14 +3471,16 @@ theorem section9_grounded_no_state_route_no_section9_three_prohibition
     (hNoState : d.discriminatorActor.isStateActor = false) :
     ¬ d.prohibitedOnStateRoute := by
   intro h
-  exact hNoState h.1
+  have hFalseTrue : false = true := hNoState.symm.trans h.1
+  cases hFalseTrue
 
 theorem section9_grounded_no_person_route_no_section9_four_prohibition
     {Person : Type} (d : Section9ActorBoundGroundedClaim Person)
     (hNoPerson : d.discriminatorActor.isPersonForSection9Four = false) :
     ¬ d.prohibitedOnPersonRoute := by
   intro h
-  exact hNoPerson h.1
+  have hFalseTrue : false = true := hNoPerson.symm.trans h.1
+  cases hFalseTrue
 
 
 end SouthAfricaConstitution.Rights
