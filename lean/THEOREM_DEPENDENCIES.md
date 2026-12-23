@@ -2858,3 +2858,43 @@ Section 12(2)(b) remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not
 decide the full scope of bodily autonomy, medical decision-making capacity,
 emergency treatment, refusal of treatment, statutory authorisation, section
 36 proportionality, or fact-specific application.
+
+## Section 12(2)(c) — experimentation without informed consent
+
+The model `Section12ExperimentConsentAssessment` separates the constitutional
+predicate (living person, medical or scientific experiment, subjection, and
+absence of informed consent) from the evidential quality of consent and from
+statutory/research-governance gates.
+
+The declared consent evidence dimensions are specificity to the experiment,
+voluntariness, participant understanding, assessment of capacity or any
+representation route, and disclosure of the research/experiment's objects and
+possible positive and negative health consequences. These are not declared an
+exhaustive judicial definition of informed consent.
+
+The National Health Act 61 of 2003, section 71, is modelled as a separate
+statutory gate: written consent, disclosure of objects and possible positive
+and negative health consequences, and compliance with the prescribed manner.
+Minor-specific safeguards are recorded separately. The 2014 Regulations
+separately require registered research ethics committee review for health
+research involving human participants, appropriate consent processes and
+specific participant information. Ethics approval is not a substitute for
+participant consent; neither is a signed form alone proof of disclosure or
+comprehension.
+
+The model does not equate medical treatment with experimentation, nor does it
+decide the full constitutional boundary of "medical or scientific
+experiments". It does not settle capacity, substitute consent, withdrawal,
+therapeutic/non-therapeutic minor research, or the complete current statutory
+position.
+
+Proof anchors:
+- `section12_2c_prohibition_requires_experiment_and_absence_of_informed_consent`
+- `section12_2c_medical_treatment_without_experiment_is_not_enough`
+- `section12_2c_ethics_approval_does_not_substitute_for_informed_consent`
+- `section12_2c_written_form_alone_does_not_establish_disclosure`
+- `section12_2c_section71_requirements_are_separately_recorded`
+
+All Section 12(2)(c) audit and remediation records remain PARTIAL /
+HISTORICAL_SOURCE_ONLY pending full source reconciliation and independent
+legal review.
