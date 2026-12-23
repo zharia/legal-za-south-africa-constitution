@@ -3674,3 +3674,15 @@ natural or juristic person, does not establish that section 12 binds every
 private actor, and does not promote any Chapter 2 audit status. All Section
 12 rows remain PARTIAL / HISTORICAL_SOURCE_ONLY. Lean CI is required before
 this milestone is treated as verified.
+
+
+The initial build exposed an ambiguous unqualified private-duty-bearer type
+name in the new Lean record. The type was explicitly qualified to
+`SouthAfricaConstitution.Rights.HorizontalEqualityDutyBearer`; no
+proof obligation or validator was weakened. Full Lean formalisation workflow
+[51283132866](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51283132866)
+then passed on commit
+`16ddc613c3ce7be6a9e32605794869f75cc3d55d`. The Lake build and the full
+configured repository verification summary completed successfully. The
+paired deployment workflow [51283134135](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51283134135)
+passed its pre-check; the actual deploy-to-web-server job was skipped.
