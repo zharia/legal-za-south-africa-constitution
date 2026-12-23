@@ -4411,3 +4411,14 @@ The s 139(5)(b) and (c) predicates now have dedicated theorem anchors, and repla
 ## Verification — 23 December 2026
 
 The corrected model, proof anchors and aligned A11-04 replay row passed the integrated Lean workflow [51368108271](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51368108271) on commit `d4e45f6ca40c5d372973189aefb4f6fa129a534a`. All 37 build jobs completed successfully; the repository guards, including the amendment-register and exact remediation-queue checks, passed. The existing unrelated unused-variable warning in `Rights/Detailed.lean` remains non-fatal. Deployment workflow [51368109503](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51368109503) passed its pre-check; the deploy job was skipped because `master` is not an authorised deployment branch. No publication is claimed.
+
+
+## 23 December 2026 — Thirteenth Amendment exact-text tranche
+
+- Audited Act 23 of 2007, section 1(a)–(b), against official Gazette 30597, printed page 2, and the original Schedule 1A inserted by section 4 of the Twelfth Amendment Act.
+- Confirmed the two formal substitutions and compared their exact map-reference payloads: Eastern Cape = Schedule 1 Map 3 plus Schedule 2 Maps 6–11; KwaZulu-Natal = Schedule 2 Maps 22–32, with no Schedule 1 map reference. Both lists are identical to the Twelfth Amendment originals.
+- Added `lean/ELEVENTH_AMENDMENT_EXACT_TEXT_RECONCILIATION.md` in the previous tranche; this increment adds `lean/THIRTEENTH_AMENDMENT_EXACT_TEXT_RECONCILIATION.md` with Gazette page/source spans and replay/Lean mapping.
+- Added `thirteenth_amendment_exact_schedule1a_replacement_payload` to prove the exact map-reference payload.
+- Tightened A13-01/A13-02 replay descriptions and source references to the two official Gazette instruments. This amendment-text audit does not use judicial decisions or explanatory memoranda as sources.
+- The official PDF's text extraction contains an OCR artefact (“Ma” for “Map”) at the Eastern Cape Map 11 entry; the official page image confirms “Map No. 11”.
+- Full clause-level text equality and source-binary hashes remain outstanding. Exact-head Lean CI is required before this increment is marked verified.

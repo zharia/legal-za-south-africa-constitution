@@ -1182,6 +1182,21 @@ def thirteenthAmendmentSchedule1ASubstitutions :
 theorem thirteenth_amendment_substitutes_two_schedule1a_determinations :
     thirteenthAmendmentSchedule1ASubstitutions.length = 2 := by rfl
 
+/-- Exact source payload check for section 1 of the Thirteenth Amendment:
+Eastern Cape retains Schedule 1 Map 3 and Schedule 2 Maps 6–11; KwaZulu-Natal
+retains Schedule 2 Maps 22–32 and has no Schedule 1 map entry. -/
+theorem thirteenth_amendment_exact_schedule1a_replacement_payload :
+    thirteenthEasternCapeSchedule1ASubstitution.province = .easternCape ∧
+    thirteenthEasternCapeSchedule1ASubstitution.substitutedSchedule1MapNumber = some 3 ∧
+    thirteenthEasternCapeSchedule1ASubstitution.substitutedSchedule2MapNumbers =
+      [6, 7, 8, 9, 10, 11] ∧
+    thirteenthKwaZuluNatalSchedule1ASubstitution.province = .kwaZuluNatal ∧
+    thirteenthKwaZuluNatalSchedule1ASubstitution.substitutedSchedule1MapNumber = none ∧
+    thirteenthKwaZuluNatalSchedule1ASubstitution.substitutedSchedule2MapNumbers =
+      [22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32] := by
+  simp [thirteenthEasternCapeSchedule1ASubstitution,
+    thirteenthKwaZuluNatalSchedule1ASubstitution]
+
 theorem thirteenth_amendment_reenacts_same_map_allocations :
     thirteenthEasternCapeSchedule1ASubstitution.valid ∧
     thirteenthKwaZuluNatalSchedule1ASubstitution.valid := by

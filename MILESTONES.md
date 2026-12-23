@@ -4395,3 +4395,12 @@ A first proof-bearing CI run caught an incorrectly applied negation hypothesis i
 ## Verification — 23 December 2026
 
 The corrected model, proof anchors and aligned A11-04 replay row passed the integrated Lean workflow [51368108271](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51368108271) on commit `d4e45f6ca40c5d372973189aefb4f6fa129a534a`. All 37 build jobs completed successfully; the repository guards, including the amendment-register and exact remediation-queue checks, passed. The existing unrelated unused-variable warning in `Rights/Detailed.lean` remains non-fatal. Deployment workflow [51368109503](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51368109503) passed its pre-check; the deploy job was skipped because `master` is not an authorised deployment branch. No publication is claimed.
+
+
+## 23 December 2026 — Thirteenth Amendment exact-text tranche
+
+- Reconciled section 1(a)–(b) of Act 23 of 2007 against the official Gazette and the original Schedule 1A enacted by the Twelfth Amendment.
+- Confirmed the formal substitution operation and identical map-reference payloads for Eastern Cape and KwaZulu-Natal; no new map allocation or changed map geometry is inferred.
+- Added a Lean theorem proving the exact map-reference payloads and a source-to-replay-to-Lean concordance with Gazette page/source spans.
+- Removed court-case and explanatory-memorandum references from the A13 replay rows so this constitutional amendment audit remains confined to constitutional and amendment texts.
+- Remaining: full source-text equality automation, exact PDF hashes, then Fourteenth and Fifteenth Amendment exact-text audit.
