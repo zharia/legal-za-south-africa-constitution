@@ -3848,3 +3848,26 @@ guard and documentation commits require a fresh integrated run.
 The next sequential provision is section 14. Its existing universal privacy
 model and targeted catalogue review remain intact; the next work will
 continue from those records rather than reconstructing them.
+
+
+## 23 December 2026 — Section 14 privacy / section 36 integration
+
+Continued from the existing Section 14 universal privacy model and targeted
+review. The four constitutional privacy protections and their person-level
+entitlements were preserved. Added `Section14PrivacyLimitationAssessment`
+to connect a prima facie privacy interference to the Constitution's general
+limitation clause in section 36.
+
+The model requires the typed `LimitationAssessment.permitted` predicate
+where a prima facie interference is established, while a case with no
+interference does not require section 36 justification. This deliberately
+does not classify every search, seizure or communications interference as
+automatically unlawful. Added two theorem anchors, a dependency guard, and
+updates to the Section 14 review log and theorem dependency map. No external
+statutory or policy material was introduced.
+
+The privacy-interference threshold and fact-specific section 36 evaluation
+remain open; Section 14 remains `TARGETED_MODEL_REVIEWED` /
+`HISTORICAL_SOURCE_ONLY`. Section 13's separate section 37(5)(c) mapping
+and the section 14 limitation integration are now in the sequential
+Chapter 2 audit trail.
