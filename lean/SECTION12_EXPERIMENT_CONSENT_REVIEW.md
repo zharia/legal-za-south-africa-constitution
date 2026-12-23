@@ -122,6 +122,18 @@ The 2024 Guidelines distinguish parental permission from the minor's own choice.
 
 The same discipline applies to the 2024 Guidelines' general waiver and alternative-format provisions: they expressly acknowledge that the NHA requires written consent. A REC decision to approve oral consent or a waiver is not, without further legal analysis, proof that the statutory s 71 written-consent condition has been displaced.
 
+### 7.4 Children's Act interface — bounded result
+
+The Children's Act 38 of 2005 must be considered, but its health-consent provisions must not be imported wholesale into research law:
+
+- Section 129 regulates consent to medical treatment and surgical operations. Its child-self-consent route uses an age-over-12 threshold plus sufficient maturity and mental capacity to understand the treatment implications; other subsections provide parent/guardian, emergency, Minister and court routes.
+- Sections 130 and 134 provide separate rules for HIV testing and access to contraceptives. They are specific statutory pathways, not a general rule authorising independent minor consent to research.
+- Section 71(1) of the National Health Act expressly begins with a notwithstanding-any-other-law clause and specifically governs research or experimentation on a living person. On the sources reviewed, the Children's Act treatment-consent provisions do not themselves supply an exception to the NHA's research-specific consent requirements.
+- The age-over-12 rule in Children's Act s 129 is therefore not silently imported into the NHA s 71 research model. The latter's own capable-of-understanding condition remains a separate statutory input.
+- Section 9's best-interests principle and section 31's participation in major decisions may remain relevant contextual requirements; neither is treated here as a substitute for the express s 71 consent gates.
+
+The official Justice PDF used for the provision-level reading is the Act as amended by Act 41 of 2007, not a fully current consolidation. The South African Government's Act portal lists later amendments, including Children's Amendment Act 17 of 2022. The current amendment history of s 129 and related provisions must therefore be reconciled before asserting current consolidated wording. The new HC-006 register entry is deliberately INITIAL_SOURCE_REVIEW, not a current-law closure.
+
 ### 7.4 Bounded modelling result
 
 The Lean module now contains a separate Section71MinorResearchSafeguards record for the two statutory pathways and the five ministerial non-consent restrictions, plus Section71RegulationMinorResearchEligibility for the distinct R.719 reg 4.1 risk routes. The non-therapeutic pathway separately requires a recorded valid-authority condition, so the existence of a consent decision cannot itself prove that the decision-maker held delegated power. It includes theorem boundary checks for the parent/minor consent gates, adult-alternative/significant-risk bars, the regulatory adult-participant and condition-knowledge gates, and the non-substitution of reg 4.1 eligibility for ministerial consent. A separate Section71MinorGuidelineDeparture record prevents independent minor choice or a parental-permission waiver from being silently conflated with statutory consent. These are structural tests of the recorded requirements, not factual determinations or a complete interpretation of the Children’s Act, POPIA, s 92 delegation law, or all research regulations.
@@ -132,13 +144,13 @@ The three R.719 reg 4.1 risk routes are now represented separately from s 71's m
 
 ## 8. Authorities and legal currency
 
-The current authority review is primarily statutory and regulatory. The thirteen-entry `HEALTH_CONSENT_AUTHORITY_REGISTER.tsv` records the NHA provisions, the 2013 amending Act, the enacted-but-uncommenced NHI Act and its targeted NHA Schedule effect, R.719 Regulations, 2024 Guidelines and four bounded case-law references. The register deliberately distinguishes authority types and limits the case-law entries: *Castell* concerns treatment disclosure; *Broude* expressly did not decide its correctness; *Oliver* did not decide a section 12(2)(c) merits claim.
+The current authority review is primarily statutory and regulatory. The fourteen-entry `HEALTH_CONSENT_AUTHORITY_REGISTER.tsv` records the NHA provisions, the 2013 amending Act, the enacted-but-uncommenced NHI Act and its targeted NHA Schedule effect, R.719 Regulations, 2024 Guidelines and four bounded case-law references. The register deliberately distinguishes authority types and limits the case-law entries: *Castell* concerns treatment disclosure; *Broude* expressly did not decide its correctness; *Oliver* did not decide a section 12(2)(c) merits claim.
 
 No binding Constitutional Court test for the full scope of "medical or scientific experiments" or "informed consent" has been established by this initial review. That is an outstanding research task, not a premise silently filled by the model.
 
 ## 9. Source-reconciliation result (23 December 2026)
 
-The targeted amendment/commencement trace is now recorded in the canonical thirteen-entry authority register. Sections 11 and 71 both commenced on 1 March 2012 under Proclamation 11 of 2012. The 2013 National Health Amendment Act did not amend either provision. The NHI Act 20 of 2023 contains future amendments to the NHA but its Schedule does not amend either section 11 or section 71; section 59 makes the Act commencement-proclamation dependent, and the official Government portal currently records it as 'To be proclaimed'.
+The targeted amendment/commencement trace is now recorded in the canonical fourteen-entry authority register. Sections 11 and 71 both commenced on 1 March 2012 under Proclamation 11 of 2012. The 2013 National Health Amendment Act did not amend either provision. The NHI Act 20 of 2023 contains future amendments to the NHA but its Schedule does not amend either section 11 or section 71; section 59 makes the Act commencement-proclamation dependent, and the official Government portal currently records it as 'To be proclaimed'.
 
 **Bounded result:** the source record supports continuing to model the original NHA text of ss 11 and 71 as operative for this review, subject to their regulations and later delegated instruments. It does not support calling the entire NHA fully consolidated or treating the NHI Act's future amendments as currently operative. The source gap is narrowed, not closed.
 
@@ -146,7 +158,7 @@ The targeted amendment/commencement trace is now recorded in the canonical thirt
 
 1. Obtain or reconstruct a fully consolidated NHA text with provision-level provenance. The targeted check found no amendment to ss 11 or 71 in Act 12 of 2013 or the uncommenced NHI Act Schedule, but this is not a complete Act-wide consolidation or proof that every relevant delegated instrument has been found.
 2. Verify current NHREC registration and compliance, continuing delegation and any variation/revocation for the MRC Ethics Committee; identify and obtain equivalent instruments for any other REC claiming delegated authority. The MRC instrument itself is now located and recorded, but its current operative status is not established.
-3. Complete legal analysis of the tension between s 71's parental/minor consent wording and the 2024 Guidelines' independent minor-choice and parental-permission waiver route; check the Children’s Act and POPIA interfaces.
+3. Complete legal analysis of the tension between s 71's parental/minor consent wording and the 2024 Guidelines' independent minor-choice and parental-permission waiver route; reconcile the current amended text of the Children's Act ss 9, 31 and 129–134 and the POPIA interfaces. The initial statutory review indicates that s 129 concerns treatment/surgery, not research, and does not itself create a general research-consent exception.
 4. Extract and formalise the remaining 2024 Guidelines provisions on consent, capacity, vulnerable participants, withdrawal, waiver and research with adults lacking decision-making incapacity.
 5. Review binding and persuasive case law on experimentation, consent, bodily integrity, capacity, waiver and withdrawal.
 6. Determine the legal boundary between clinical treatment, innovation, clinical trials, research, and medical/scientific experimentation without assuming they are coextensive.
