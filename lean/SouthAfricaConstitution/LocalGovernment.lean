@@ -1950,3 +1950,199 @@ theorem section139_3_council_set_aside_prevents_dissolution_taking_effect
   exact ((h hDissolved).2.2.2.2.2.2.mp hEffective).2.2 hCouncilSetAside
 
 end SouthAfricaConstitution.LocalGovernment
+
+
+/-! ## Section 139(4)–(8): budget intervention, financial recovery and national substitution -/
+
+namespace SouthAfricaConstitution.LocalGovernment
+
+/-- Section 139(4): failure or inability to approve a budget or revenue
+measures necessary to give effect to it triggers a mandatory provincial
+intervention. Dissolution is one permitted intervention route; when that
+route is used, an administrator and temporary budget/revenue measures are
+required. -/
+structure Section139BudgetIntervention where
+  cannotOrDoesNotApproveBudgetOrNecessaryRevenueMeasures : Prop
+  provincialExecutiveIntervenes : Prop
+  municipalCouncilDissolved : Prop
+  administratorAppointedUntilSuccessorDeclaredElected : Prop
+  temporaryBudgetOrRevenueMeasuresApproved : Prop
+
+def Section139BudgetIntervention.compliant
+    (b : Section139BudgetIntervention) : Prop :=
+  (b.cannotOrDoesNotApproveBudgetOrNecessaryRevenueMeasures →
+    b.provincialExecutiveIntervenes) ∧
+  (b.municipalCouncilDissolved →
+    b.cannotOrDoesNotApproveBudgetOrNecessaryRevenueMeasures ∧
+    b.administratorAppointedUntilSuccessorDeclaredElected ∧
+    b.temporaryBudgetOrRevenueMeasuresApproved)
+
+theorem section139_4_budget_failure_requires_provincial_intervention
+    (b : Section139BudgetIntervention)
+    (h : b.compliant)
+    (hFailure : b.cannotOrDoesNotApproveBudgetOrNecessaryRevenueMeasures) :
+    b.provincialExecutiveIntervenes :=
+  h.1 hFailure
+
+theorem section139_4_dissolution_requires_administrator_and_temporary_measures
+    (b : Section139BudgetIntervention)
+    (h : b.compliant)
+    (hDissolved : b.municipalCouncilDissolved) :
+    b.administratorAppointedUntilSuccessorDeclaredElected ∧
+    b.temporaryBudgetOrRevenueMeasuresApproved := by
+  rcases h.2 hDissolved with ⟨_, hAdministrator, hTemporary⟩
+  exact ⟨hAdministrator, hTemporary⟩
+
+/-- Section 139(5): the financial-crisis trigger is disjunctive. A crisis
+must be accompanied by a serious or persistent material breach concerning
+basic services or financial commitments, or by an admission of inability to
+meet those obligations or commitments. -/
+structure Section139FinancialRecovery where
+  crisisInMunicipalFinancialAffairs : Prop
+  seriousOrPersistentMaterialBreachOfBasicServices : Prop
+  seriousOrPersistentMaterialBreachOfFinancialCommitments : Prop
+  municipalityAdmitsUnableToMeetBasicServiceObligations : Prop
+  municipalityAdmitsUnableToMeetFinancialCommitments : Prop
+  recoveryPlanImposed : Prop
+  recoveryPlanPreparedUnderNationalLegislation : Prop
+  recoveryPlanBindsLegislativeAndExecutiveAuthority : Prop
+  recoveryPlanBindingLimitedToExtentNecessaryToSolveCrisis : Prop
+  municipalityCannotOrDoesNotApproveNecessaryRecoveryMeasures : Prop
+  councilDissolvedForRecoveryPlan : Prop
+  administratorAppointedUntilSuccessorDeclaredElected : Prop
+  temporaryBudgetRevenueOrOtherMeasuresApproved : Prop
+  municipalityCannotOrDoesNotOtherwiseImplementRecoveryPlan : Prop
+  provincialExecutiveAssumesRecoveryImplementationToNecessaryExtent : Prop
+
+def Section139FinancialRecovery.crisisTrigger
+    (r : Section139FinancialRecovery) : Prop :=
+  r.crisisInMunicipalFinancialAffairs ∧
+    (r.seriousOrPersistentMaterialBreachOfBasicServices ∨
+      r.seriousOrPersistentMaterialBreachOfFinancialCommitments ∨
+      r.municipalityAdmitsUnableToMeetBasicServiceObligations ∨
+      r.municipalityAdmitsUnableToMeetFinancialCommitments)
+
+def Section139FinancialRecovery.compliant
+    (r : Section139FinancialRecovery) : Prop :=
+  (r.crisisTrigger →
+    r.recoveryPlanImposed ∧
+    r.recoveryPlanPreparedUnderNationalLegislation ∧
+    r.recoveryPlanBindsLegislativeAndExecutiveAuthority ∧
+    r.recoveryPlanBindingLimitedToExtentNecessaryToSolveCrisis) ∧
+  ((r.recoveryPlanImposed ∧
+      r.municipalityCannotOrDoesNotApproveNecessaryRecoveryMeasures) →
+    r.councilDissolvedForRecoveryPlan ∧
+    r.administratorAppointedUntilSuccessorDeclaredElected ∧
+    r.temporaryBudgetRevenueOrOtherMeasuresApproved) ∧
+  ((r.recoveryPlanImposed ∧
+      ¬ r.councilDissolvedForRecoveryPlan ∧
+      r.municipalityCannotOrDoesNotOtherwiseImplementRecoveryPlan) →
+    r.provincialExecutiveAssumesRecoveryImplementationToNecessaryExtent)
+
+theorem section139_5_financial_crisis_requires_nationally_prepared_recovery_plan
+    (r : Section139FinancialRecovery)
+    (h : r.compliant)
+    (hTrigger : r.crisisTrigger) :
+    r.recoveryPlanImposed ∧
+    r.recoveryPlanPreparedUnderNationalLegislation ∧
+    r.recoveryPlanBindsLegislativeAndExecutiveAuthority ∧
+    r.recoveryPlanBindingLimitedToExtentNecessaryToSolveCrisis :=
+  h.1 hTrigger
+
+theorem section139_5_failure_to_adopt_recovery_measures_requires_dissolution_package
+    (r : Section139FinancialRecovery)
+    (h : r.compliant)
+    (hPlan : r.recoveryPlanImposed)
+    (hFailure : r.municipalityCannotOrDoesNotApproveNecessaryRecoveryMeasures) :
+    r.councilDissolvedForRecoveryPlan ∧
+    r.administratorAppointedUntilSuccessorDeclaredElected ∧
+    r.temporaryBudgetRevenueOrOtherMeasuresApproved :=
+  h.2.1 ⟨hPlan, hFailure⟩
+
+theorem section139_5_undissolved_council_requires_provincial_implementation_if_municipality_fails
+    (r : Section139FinancialRecovery)
+    (h : r.compliant)
+    (hPlan : r.recoveryPlanImposed)
+    (hNotDissolved : ¬ r.councilDissolvedForRecoveryPlan)
+    (hMunicipalFailure :
+      r.municipalityCannotOrDoesNotOtherwiseImplementRecoveryPlan) :
+    r.provincialExecutiveAssumesRecoveryImplementationToNecessaryExtent :=
+  h.2.2 ⟨hPlan, hNotDissolved, hMunicipalFailure⟩
+
+/-- Section 139(6): notices for interventions under subsections (4) and
+(5) are due within seven days and must go to the Cabinet member, the relevant
+provincial legislature and the NCOP. -/
+structure Section139FinancialInterventionNotice where
+  interventionUnderSubsection4Or5 : Prop
+  writtenNoticeSubmitted : Prop
+  noticeDayAfterInterventionBegan : Nat
+  notifiedCabinetMemberResponsibleForLocalGovernment : Prop
+  notifiedRelevantProvincialLegislature : Prop
+  notifiedNationalCouncilOfProvinces : Prop
+
+def Section139FinancialInterventionNotice.compliant
+    (n : Section139FinancialInterventionNotice) : Prop :=
+  n.interventionUnderSubsection4Or5 →
+    n.writtenNoticeSubmitted ∧
+    n.noticeDayAfterInterventionBegan ≤ 7 ∧
+    n.notifiedCabinetMemberResponsibleForLocalGovernment ∧
+    n.notifiedRelevantProvincialLegislature ∧
+    n.notifiedNationalCouncilOfProvinces
+
+theorem section139_6_financial_intervention_notice_has_seven_day_limit
+    (n : Section139FinancialInterventionNotice)
+    (h : n.compliant)
+    (hIntervention : n.interventionUnderSubsection4Or5) :
+    n.noticeDayAfterInterventionBegan ≤ 7 :=
+  (h hIntervention).2.1
+
+theorem section139_6_financial_intervention_notice_requires_all_recipients
+    (n : Section139FinancialInterventionNotice)
+    (h : n.compliant)
+    (hIntervention : n.interventionUnderSubsection4Or5) :
+    n.notifiedCabinetMemberResponsibleForLocalGovernment ∧
+    n.notifiedRelevantProvincialLegislature ∧
+    n.notifiedNationalCouncilOfProvinces := by
+  rcases h hIntervention with ⟨_, _, hCabinet, hLegislature, hCouncil⟩
+  exact ⟨hCabinet, hLegislature, hCouncil⟩
+
+/-- Section 139(7): inability, non-exercise or inadequate exercise by the
+provincial executive triggers a mandatory national intervention in its stead.
+-/
+structure Section139NationalSubstitution where
+  provincialExecutiveCannotExercisePowers : Prop
+  provincialExecutiveDoesNotExercisePowers : Prop
+  provincialExecutiveInadequatelyExercisesPowers : Prop
+  nationalExecutiveIntervenesInProvincialExecutivesStead : Prop
+
+def Section139NationalSubstitution.compliant
+    (s : Section139NationalSubstitution) : Prop :=
+  (s.provincialExecutiveCannotExercisePowers ∨
+    s.provincialExecutiveDoesNotExercisePowers ∨
+    s.provincialExecutiveInadequatelyExercisesPowers) →
+      s.nationalExecutiveIntervenesInProvincialExecutivesStead
+
+theorem section139_7_provincial_failure_requires_national_substitution
+    (s : Section139NationalSubstitution)
+    (h : s.compliant)
+    (hProvincialFailure :
+      s.provincialExecutiveCannotExercisePowers ∨
+      s.provincialExecutiveDoesNotExercisePowers ∨
+      s.provincialExecutiveInadequatelyExercisesPowers) :
+    s.nationalExecutiveIntervenesInProvincialExecutivesStead :=
+  h hProvincialFailure
+
+/-- Section 139(8): Parliament has permission to regulate implementation
+of section 139, including its processes. The constitutional permission does
+not itself establish that any particular implementing Act exists. -/
+def NationalSection139ImplementationPower.mayRegulate
+    (nationalLegislationEnacted : Prop) : Prop :=
+  nationalLegislationEnacted
+
+theorem section139_8_regulation_is_permissive_not_self_executing
+    (nationalLegislationEnacted : Prop)
+    (h : NationalSection139ImplementationPower.mayRegulate
+      nationalLegislationEnacted) :
+    nationalLegislationEnacted := h
+
+end SouthAfricaConstitution.LocalGovernment
