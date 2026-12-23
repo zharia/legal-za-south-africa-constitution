@@ -91,3 +91,13 @@ The current register records eighteen enacted constitutional amendment instrumen
 ## Explicit exclusions
 
 The following are outside this audit: judicial decisions and precedent; legal interpretations or tests not stated in the constitutional text; ordinary statutes and subordinate legislation; professional or occupational licensing regimes; policy and institutional-performance analysis; and fact-specific application. Legacy repository records on those topics are not evidence of completion of this constitutional-text workstream.
+
+
+## 2026 consolidated-text source check
+
+The Department of Justice 2026 thirtieth-anniversary English Constitution PDF was inspected as a candidate consolidated source. Its title page lists amendments only through the Seventeenth Amendment, and its section 6 still contains the pre-Eighteenth-Amendment eleven-language list and a separate "sign language" limb in section 6(5)(a). It is therefore not a consolidated text incorporating the Eighteenth Amendment, notwithstanding its 2026 publication.
+
+This confirms that the repository must not replace its pinned historical corpus with that PDF and label it current. The correct text chain for section 6 is the historical Constitution source plus the Eighteenth Amendment Act and its commencement record. The PDF remains useful as a consolidated snapshot through the Seventeenth Amendment, subject to its own source status.
+
+Source inspected: Department of Justice, *The Constitution of the Republic of South Africa, 1996* (2026 anniversary PDF), pages 2 and 8:
+https://justice.gov.za/constitution/docs/30y-2026/SAConstitution-30yearsAnniversary-Eng-2026.pdf
