@@ -1210,6 +1210,34 @@ theorem section178_two_professional_appointments_fill_vacancies
     exact (hAttEqual hEqual).2
   · exact hAttExcess
 
+/-- A profession with five nominees and three vacancies cannot be
+treated as compliant if only two nominees are appointed. -/
+def section178_advocate_vacancies_underfilled :
+    JudicialServiceCommissionAdditionalRules where
+  advocateNominees := 5
+  advocateVacancies := 3
+  advocatesAppointed := 2
+  attorneyNominees := 0
+  attorneyVacancies := 0
+  attorneysAppointed := 0
+  presidentAppointsAllWhenNomineesEqualVacancies := True
+  consultsProfessionWhenNomineesExceedVacancies := True
+  appointmentsRepresentProfessionAsWhole := True
+  NCOPMembersServeUntilJointReplacementOrVacancy := True
+  otherMembersServeUntilReplacedByDesignatingAuthority := True
+  deputyAlternates := {
+    chiefJusticeTemporarilyUnable := False
+    deputyChiefJusticeActsAsAlternate := False
+    supremeCourtOfAppealPresidentTemporarilyUnable := False
+    deputyPresidentOfSupremeCourtOfAppealActsAsAlternate := False }
+  optionalAlternateAppointments := []
+
+theorem section178_underfilled_professional_vacancies_are_invalid :
+    ¬ section178_advocate_vacancies_underfilled.valid := by
+  simp [JudicialServiceCommissionAdditionalRules.valid,
+    section178_advocate_vacancies_underfilled,
+    JudicialServiceCommissionDeputyAlternates.compliant]
+
 /-- Section 178(5)–(8): membership continuity, profession-sensitive
 appointments and valid optional alternates are governed by the model. -/
 theorem section178_additional_membership_and_alternate_rules
