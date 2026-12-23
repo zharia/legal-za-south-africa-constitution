@@ -4617,3 +4617,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - All 37 Lean build targets succeeded. Repository amendment guards validated all 18 Amendment Act source hashes and all six commencement/erratum source hashes.
 - The only warning remains the pre-existing unused-variable warning at `Rights/Detailed.lean:2535` (`hFirstTime`). No Lean source changed in this tranche.
 - This entry itself is a documentation-only append after the tested commit; the tested code/replay/report state is `983f5f516b381fd0b333378bbb4dfcd2ab2a66d6`.
+
+
+## 23 December 2026 — A01–A12 first-pass Gazette source review completed
+
+- The official Gazette text has now been reviewed against the operative-effect summaries for all 72 replay effects across A01–A12. This is a first-pass source-summary review, not semantic certification or literal extraction equality.
+- Added a `gazette_source_review` column to `AMENDMENT_A01_A12_LINEAGE_RECONCILIATION.tsv`, preserving separate caveats for A06 OCR/image review, A08 judicial overlay, A11 page-image verification and A12 map geometry.
+- Corrected the reconciliation report's reference count to 207 and recorded the full A01–A12 source-review coverage.
+- All 72 Lean anchor checks remain `REFERENCE_PRESENT_NOT_SEMANTICALLY_VALIDATED`; source review does not promote them to semantic closure.
