@@ -1,334 +1,2003 @@
-# Constitution formalisation and rechecking — milestone plan
-
-**Status date:** 23 December 2026 — formalisation audit backlog active; Chapter 2 source-to-model audit underway  
-**Canonical plan:** this file  
-**Execution branch:** `master`  
-**Overall status:** IN PROGRESS — amendment replay closed (101 effects / 18 Acts); primary work target is the outstanding formalisation audit backlog below. The second-pass semantic review has reached sections 7–39; individual clause-to-model closure, unnumbered-span reconciliation and current-law review remain outstanding.
-
-## Objective and scope boundary
-
-Complete a faithful, traceable, machine-checkable formalisation of the Constitution of the Republic of South Africa, 1996: every section, subsection, paragraph, schedule, annexure, unnumbered operative span and relevant transitional provision. The Constitution's enacted text is the canonical object. The deliverable is a verified source-to-model representation of its structure and express content, together with proofs of properties that follow from the represented text and explicitly accepted premises.
-
-**Formalise before interpreting.** This repository is not tasked with creating a novel constitutional jurisprudence, independently resolving contested legal questions, assessing government compliance, or deriving additional rights and duties beyond what the constitutional text and accepted, binding legal propositions establish. Judicial decisions may be recorded as bounded supporting authority where required to represent an accepted rule; they remain a distinct layer and must not overwrite or be conflated with the constitutional text. Secondary commentary, policy arguments and model-author inferences are not canonical sources. Ambiguity and unresolved doctrine must be marked, not filled by conjecture.
-
-The golden path is, in order: (1) complete and provenance-pin the constitutional source inventory; (2) map every source span to the correct provision and clause; (3) formalise the express textual structure, actors, modalities, conditions, exceptions, cross-references and temporal scope; (4) reconcile enacted amendments and commencement to establish the operative text; (5) prove textual and logical properties within explicit assumptions; (6) perform a bounded source-to-model integrity recheck. Case-law expansion, statutory research, compliance analysis and broad doctrinal modelling are subordinate and must not displace these tasks.
-
-## Progress rules
-
-- GitHub Issues are the preferred actionable queue when enabled; repository Issues are currently disabled (GitHub API HTTP 410). Until enabled, this milestone plan and the canonical registers are the actionable queue; do not claim issue tickets exist.
-- Update this plan and `lean/PROGRESS.md` as work advances.
-- At each milestone task, check ontology impact. Where reusable concepts, relationships or implementation mappings change, update `ontology/CORE_ONTOLOGY.md`, `TERMS.tsv` and `MAPPING_REGISTER.tsv` together; run the ontology validator. Do not manufacture ontology changes where none are warranted.
-- Existing registers and chapter audits remain canonical detailed evidence; this plan does not duplicate their row-level content.
-- Existing status counts are snapshots, not completion claims. Reconcile them against the live repository before reporting totals.
-- Do not mark a milestone complete until its acceptance criteria are evidenced in committed records and relevant CI.
-- No new branch or PR unless expressly requested. Use `master`.
-
-## Primary outstanding work target — formalisation audit backlog
-
-This backlog is the active execution target, subordinate only to the objective and golden path above. It supersedes any implication that completing the chronological amendment replay or obtaining a green Lean build constitutes completion of the Constitution's formalisation. Work proceeds in constitutional order, with each finding closed only by source-backed model changes, clause-level traceability, appropriate proofs, updated records and passing CI.
-
-1. **Chapter 2 semantic audit (current workstream).** A second-pass semantic review has now examined sections 7–39, with targeted refinements to holder scope, included-right relationships, conditional qualifications, measure granularity and catalogue integrity. Finite catalogue integrity proofs now cover Sections 12–19 (except 18, which has no finite rights catalogue), plus Sections 23, 25, 28 and 35, with constructor completeness and duplicate checks enforced where applicable; Section 23's collective-bargaining proofs are enforced for all three named holder classes. This is not clause-level closure: all 239 numbered Chapter 2 source-span rows remain `PARTIAL` / `HISTORICAL_SOURCE_ONLY`. The 1,555-row remediation queue is now in exact source-span/declaration/gap/currency parity with all thirteen chapter audits (no missing, extra or drifted rows); this is inventory integrity, not clause completion. The unnumbered register now has 124 contiguous records, and its validator checks every explicit source marker across the English corpus. Next, reconcile each numbered and unnumbered source span against its exact Lean anchors and the legal actor, holder, modality, condition, exception, cross-reference and temporal scope; then integrate relevant binding authority. The 108 Section 7 right/duty contextual measure/engagement and discharge assessments remain unassessed. The matrix now requires a bounded factual/legal context for any reviewed outcome and prohibits categorical right/duty exclusions. The Section 9 shared claim adapter has also been audited: a generic discrimination claim now requires an applicable section 9(3) and/or section 9(4) prohibition source as well as established discrimination and unfairness; a concrete source-free negative witness proves that discrimination and unfairness alone cannot satisfy the predicate. The next source-to-model pass corrected the Section 9(1) non-substitutability tests and Section 9(2) beneficiary, normative-inclusion and permissive-modality representations. Full Lean CI passed on commit `00912c2b64858d9e551a6a24ad31ee1d50a5045f` (run [51250835852](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51250835852)); all 37 targets and configured guards passed. Deployment pre-check passed, but the actual deployment job was skipped. All five Section 9 rows remain PARTIAL / HISTORICAL_SOURCE_ONLY. Full Lean CI passed on commit `209b81ccaa059ef90a6755ffeb5a8460c24097b1` (run [51191042169](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51191042169)); all five Section 9 rows nevertheless remain PARTIAL / HISTORICAL_SOURCE_ONLY pending the wider source-to-model audit.
-2. **Section 7(2) applicability and evidence.** The Lean record has been renamed/refined as `Section7DutyEvidenceAssessment` to make its conditional evidence-inference role explicit; it is not a discharge finding. Keep the 108 right/duty combinations unassessed until supported by the constitutional text and relevant binding authority. Separate (a) duty applicability, (b) the legally relevant standard/criterion, (c) evidence offered, and (d) a reasoned finding of discharge or breach. The existing conditional record is not a factual or legal conclusion. Do not infer that every possible measure or operational response under each of the four general duties is required in every factual setting.
-3. **Section 8 horizontal-application and common-law route.** IMPLEMENTED IN MODEL; Lean CI passed on commit `5677eba7` (run [51181409873](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51181409873)). Section 8(1)'s four institutional references are treated as distinct textual labels, not mutually exclusive real-world classes; the four-entry catalogue is duplicate-free and exhaustive relative to its type. The section 8(2) private duty-bearer type is restricted to natural and juristic persons, with a duplicate-free exhaustive two-entry catalogue. Section 8(3)(a) requires common-law development when the model's necessity input is true and application of existing common law when it is false; the necessity determination remains external. Section 8 remains PARTIAL / HISTORICAL_SOURCE_ONLY pending context-specific application, classification of particular laws/bodies, binding authority, juristic-person compatibility and current-law concordance.
-4. **Section 12 inclusion structure.** IMPLEMENTED IN MODEL; full Lean CI passed on commit `4d8a48c` (run [51176653090](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51176653090)). `Section12UmbrellaRight`, the component-to-parent mappings, exact five/three constructor catalogues, duplicate-free and exhaustive-relative-to-type proofs, and theorems `section12_1_all_listed_protections_belong_to_freedom_and_security`, `section12_2_all_listed_guarantees_belong_to_bodily_and_psychological_integrity` and `section12_umbrella_rights_are_distinct` encode the textual grouping without treating component predicates as mutually entailing.
-5. **Temporal/current-law semantics.** Develop a provision-version and temporal-state model that relates source versions, amendment effects, commencement, savings/transitional rules and the operative wording at a specified date. Preserve unresolved commencement questions as qualified alternatives; in particular, retain the Eighteenth Amendment discrepancy rather than hard-coding a legally unqualified date.
-6. **Primary-source provenance.** Extend provenance beyond the 33-file historical English Markdown corpus to the signed Constitution, all 18 Amendment Acts, relevant Gazettes, proclamations, errata/corrigenda and authoritative judgments. Record stable identifiers, issuing authority, publication/assent/signature/commencement dates as applicable, exact source URL, retrieval metadata and cryptographic content hash. Keep translations as separate sources with their own provenance and alignment status.
-7. **Clause-to-model semantic completeness.** Reconcile every numbered and unnumbered source span against the relevant Lean declaration(s), checking legal actor, holder, duty-bearer, modality, conditions, exceptions, cross-references, definitions and temporal scope. A validator's declaration-resolution check is not a semantic relevance or completeness proof.
-8. **Ontology and proof-strength audit.** Extend ontology mappings to material clause-level structures, predicates and theorems. Classify model inputs and proof strength; distinguish definitional/projection theorems from non-trivial derivations and conditional evidence schemas. Inspect assumptions and dependencies rather than equating compilation with legal correctness.
-9. **Source corpus, schedules and translations.** Finish per-language provenance and clause alignment; itemise schedules, annexures, tables, illustrations and notes; resolve missing, duplicated, misnumbered, superseded or malformed source spans and preserve historical snapshots.
-10. **Final bounded recheck.** Once the preceding work is materially complete, run an end-to-end source-to-model reconciliation, amendment/temporal audit, ontology validation, proof-dependency review and independent legal review. Do not mark the project complete on the basis of CI alone.
-
-**Execution rule:** update this backlog and `lean/PROGRESS.md` as findings are resolved; retain unresolved items as open. The README must link to this section as the primary work target. Do not create a parallel tracker.
-
-## Milestones
-
-### M0 — Governance, inventory and baseline control
-**Status: IN PROGRESS**
-
-- [x] Add repository operating instructions in `AGENTS.md`.
-- [x] Establish this ordered milestone plan.
-- [x] Establish the canonical core ontology and machine-readable term index in `ontology/`.
-- [x] Establish ontology mappings for all foundational Lean modules/declarations and canonical source, amendment, authority, clause-audit, proof and progress registers; record material gaps without duplicating existing types.
-- [ ] Extend ontology mapping from foundational declarations to all material clause-level structures, predicates, propositions and theorem declarations.
-- [x] Add lightweight validation for ontology TSV identifiers, uniqueness, relationship references, mapping paths and consistency with the canonical ontology; CI now runs the validator whenever ontology, governance or Lean files change.
-- [x] Establish the initial source, model, audit, authority, ontology, build and publication artefact inventory in `REPOSITORY_INVENTORY.md`.
-- [ ] Complete per-language provenance/completeness review and file-level inventory of generated/publication assets; identify stale, duplicate or conflicting trackers.
-- [x] Reconcile current provision/clause counts against the canonical registers: 243 section headings remain UNASSESSED; of 1,700 clause/text records, 1,556 are PARTIAL, 64 MODELLED and 80 UNASSESSED; the 124 unnumbered spans comprise 44 model-scope-reconciled operative records (three overlap numbered clause audits), 78 metadata notes, one structural caption and one superseded placeholder; 40 standalone records are MODELLED, one PARTIAL and 80 UNASSESSED.
-- [ ] Reconcile all remaining tracker and artefact counts against the actual tree; GitHub Issues queue is unavailable because Issues are disabled.
-- [x] Establish `lean/STATUS_VOCABULARY.md` as the canonical cross-register status reference; generated semantic coverage reports use the canonical clause register and its validator. Keep register-specific axes distinct.
-
-**Acceptance:** a verified repository inventory, coherent tracker hierarchy, reproducible baseline and no ambiguous source of truth for project status; the core ontology is referenced consistently and its implementation gaps are visible.
-
-### M1 — Constitutional source corpus and complete provision inventory
-**Status: IN PROGRESS**
-
-- [x] Compare directory-entry sets across the eleven textual-language corpora: chapter, schedule, annexure and index filenames align; the English corpus alone has an additional `audio/` directory.
-- [ ] Verify translation text completeness, provenance, authority, date and clause-level alignment for all official-language versions available to the project; structural filename parity is not semantic verification.
-- [x] Inventory the ten schedule source files and four annexures in `lean/SCHEDULE_COVERAGE.tsv`, with source line counts and CI validation; all fourteen remain semantically UNASSESSED at schedule level.
-- [ ] Complete item-level mapping of every schedule, annexure, table and note to its source, legal status and Lean model; resolve historical/transitional survival and repeal effects. Schedule 1 has six clause-level models and audit rows. The supplied monochrome illustration has been qualitatively checked for labels and orientation; exact pixel geometry and current-law certification remain open.
-- [ ] Complete the remaining numbered provision, subsection, paragraph, table, note and unnumbered operative-span audit.
-- [ ] Maintain source-span and provision mappings to `ZA-CONST:SourceArtifact` and `ZA-CONST:Provision` in the ontology mapping register.
-- [ ] Resolve or explicitly register every missing, duplicated, misnumbered, superseded or malformed source span.
-- [ ] Confirm each inventory row has stable source coordinates and a disposition.
-- [ ] Preserve historical source snapshots and hashes.
-
-**Acceptance:** every source span is accounted for, traceable to a pinned source, and either mapped or explicitly classified as a gap/non-operative/editorial span.
-
-### M2 — Current-law baseline and amendment reconciliation
-**Status: IN PROGRESS**
-
-- [x] Complete the provision-level Gazette text audit for all 18 enacted constitutional amendment Acts; the separate chronological replay against current Lean declarations remains in progress.
-- [x] Record assent, publication, commencement, delayed commencement, savings and transitional effects for all 18 instruments; the Eighteenth Amendment's signature-versus-publication legal effect remains unresolved.
-- [ ] Recheck all proclamations, errata, corrigenda and official notices affecting constitutional text.
-- [x] Distinguish enacted constitutional amendments from pending Bills/draft Bills in the source baseline. Rechecked official Justice and Parliament records on 22 December 2026: the Justice index still lists 18 enacted Acts; B13-2026 and B37-2026 remain Bills, with a conflicting B13 stage display explicitly recorded. Neither is applied as operative law. The wider chronological replay of amendment effects, Gazette hashes and independent commencement/savings analysis remains open.
-- [ ] Produce a section-by-section current-law text baseline and amendment impact map, mapped to `ZA-CONST:LegalInstrument`, `ZA-CONST:TemporalState` and `ZA-CONST:LegalNorm` where applicable.
-- [x] Start the chronological amendment replay matrix: 37 effects from the First to Sixth Amendment Acts are mapped to current Lean anchors, subsequent amendment treatment and remaining gaps. The Sixth Amendment tranche records 20 effects; sections 52(2), 54 and 58(1) remain explicit model gaps. Amendments Seven to Eighteen remain to be replayed.
-- [ ] Resolve or formally bound all source conflicts, including the Eighteenth Amendment commencement-date discrepancy and stale official consolidations.
-- [ ] Identify any subsequent legal changes before each final baseline freeze.
-
-**Acceptance:** every operative constitutional provision has a defensible current wording and temporal status, supported by primary instruments; unresolved disputes are explicit and do not silently contaminate the model.
-
-### M3 — Complete clause-level textual formalisation
-**Status: IN PROGRESS — principal delivery milestone**
-
-- [x] Section 42(2): represent National Assembly and NCOP participation separately, retain the express cross-reference to the Constitution's legislative procedures, and prove both components of the conjunction. The clause remains PARTIAL pending broader review/current-law reconciliation.
-- [x] Section 42(3): represent the Assembly's two express purposes and four listed means separately, with a projection proof for each. Lean CI run 1952 and deployment run 2154 passed; the clause remains PARTIAL pending broader review/current-law reconciliation.
-- [x] Section 42(4): represent the NCOP's two stated purposes and two listed means separately, preserving the express qualifier 'mainly' so the listed means are not treated as exhaustive. Lean CI run 1959 and deployment run 2161 passed; the clause remains PARTIAL pending broader review/current-law reconciliation.
-
-- [x] Refine section 41(1)(g) to preserve the three express integrity dimensions (geographical, functional and institutional) as separate Lean fields with direct projection proofs.
-- [x] Refine section 41(1)(h)(iii) to preserve its two express actions (informing and consulting) as distinct Lean fields and inventory entries; retain the six parent-level cooperation mechanisms rather than incorrectly counting the two verbs as separate subparagraphs.
-- [ ] Continue clause-by-clause formalisation from the canonical chapter audits and remediation queue. Do not treat unresolved judicial tests or factual applications as missing constitutional text.
-
-- [x] Model all six textual items of Schedule 1 (National Flag) with clause-specific Lean structures/theorems and a source-line audit. The supplied illustration has been qualitatively checked for labels and orientation; retain PARTIAL schedule status pending exact geometric/pixel validation and current-law reconciliation.
-- [x] Establish source-to-model audit rows for all six Schedule 2 oath items and add office/administering-authority/judicial-commitment models. Schedule2OathEvent now binds each office to its specific commitment, oath/affirmation form, administering authority, judicial-court context and presence requirement, with direct theorem anchors for the vacancy and new-Chief-Justice routes. All six audit rows trace to the event-level model. Full 37-target Lean build and repository validation passed in [50564714315](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50564714315); deployment passed in [50564715017](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50564715017). Current-law reconciliation and doctrinal review remain unassessed; its 2001 substituted source is not labelled historical-only.
-- [x] Establish clause-level source-to-model audit rows for all nine Part A and four Part B items of Schedule 3; all thirteen remain PARTIAL, with current-law reconciliation explicitly unassessed. Added an integrated Schedule3ElectionProcess binding office/forum, meeting and presiding authority, eligibility gates, forum-specific signatory identity/authorisation, written acceptance, candidate announcement, and mutually exclusive single/contested branches. Added aggregate Part B allocation proving base plus residual delegates total ten, with per-party quota bounds. Full 37-target Lean build, schedule-coverage audit and repository guards passed in [50565016712](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50565016712); deployment passed in [50565017363](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50565017363).
-- [x] Strengthen Schedule 3 contested-election semantics: majority threshold, vote bounds, lowest-candidate elimination, repeated tie-break vote, and final two-candidate further-meeting rules now have explicit predicates and direct proof anchors. The integrated process now selects the correct single-candidate or contested branch; iterative termination, full candidate tally and operational evidence remain PARTIAL. Validated in Lean run [50565016712](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50565016712).
-- [x] Refine section 160(3)–(4) municipal voting: strict majority quorum, attendance-bounded vote counts, distinct majority thresholds for non-delegable and ordinary matters, and separate by-law notice/publication conditions; by-law votes independently require a majority of all Council members because by-law passage is non-delegable; the legacy aggregate `MunicipalCouncilVote.valid` predicate now composes the complete quorum, ballot, threshold and by-law conditions rather than retaining a weaker parallel rule; add direct theorems for the quorum and voting thresholds. The wider section 160 model remains PARTIAL. The section 160 audit and ontology mapping now expose the boundary proofs as well.
-- [x] Model the permissive powers in section 160(5)–(6) as separate finite subject-matter catalogues: national criteria for Council size, committee-election eligibility and committee size; and municipal by-law subjects covering internal arrangements, business/proceedings and committees. The model expressly does not convert either permission into a duty to legislate or enact by-laws.
-- [x] Separate section 160(7) open-business and Council/committee closure standards from section 160(8) member participation rights; represent fair representation, democratic consistency and the national legislative power to regulate participation in both Council and committee proceedings. Add theorem anchors and ontology mappings; actual standards, enacted regulation and factual application remain open.
-- [x] Establish source-to-model audit rows for all 83 Schedule 4 and 5 functional areas (48 Schedule 4; 35 Schedule 5), preserving Part A/Part B distinctions and PARTIAL status. Full scope, qualifications, institutional allocation and interpretation remain open.
-- [x] Establish item-level source-to-model audit for all 28 Schedule 6 items and Annexures A–D. Item 16 has now been refined with separate theorem anchors for court/judicial-officer continuity, successor-court identity, High Court conversion, legacy-reference translation, rationalisation/JSC consultation and the Sixth Amendment's 2001 judicial-leadership transition; the audit row is synchronised. The item remains MODELLED / NOT_A_CURRENT_LAW_AUDIT, with historical identities, commencement and subsequent legal effects outstanding. A subsequent Lean run exposed stale item 15 conjunction projections after the competence predicate was simplified; the two affected proofs have been corrected to project the current h.2 equivalence directly. This is a proof-only repair and does not alter the source rule. The next partial Schedule 6 item, item 20, has now been refined: its incumbent classes and section 75 repeal routes are explicit, and a mistaken NCOP-delegate trigger for former JSC membership cessation has been corrected to the source's section 178(1)(i) appointment trigger. Six theorem anchors and the audit row are synchronised; item 20 remains MODELLED / NOT_A_CURRENT_LAW_AUDIT. All 28 items have bounded models (seventeen MODELLED, eleven PARTIAL); all four annexures have targeted PARTIAL models. Fully modelled items are 1–6, 8–13, 17–19, 27 and 28. The models cover definitions/contextual qualifiers, law continuity and reference translation, national/provincial institutional transitions, pending proceedings, prosecuting-authority continuity, oath non-repetition, Act safekeeping and state-property registration. Item 7's nine-province table proves six permanent plus four special delegates per province, unique coverage, no duplicate party rows and 54+36=90 totals, but remains PARTIAL pending historical party-seat/appointment evidence. Item 14 explicitly limits assignment powers to what is necessary, fixes the 10-day tabling period and preserves pre-lapse acts/rights after both-House disapproval; actual proclamations and resolutions remain open. Annexure survival, temporal effect, property certificates and current-law reconciliation remain open. Full 37-target Lean build and Schedule 6 coverage validation passed in [50565859644](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50565859644); website deployment passed in [50565860690](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50565860690). Full 37-target Lean build and Schedule 6 audit validation passed in [50566085468](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50566085468); deployment passed in [50566085935](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50566085935).
-- [x] Establish nine-province source-to-model map-reference audit for Schedule 1A; geospatial boundary geometry remains unvalidated.
-- [x] Record the insertion/renumbering/repeal lifecycle of Schedules 6A and 6B; the substantive text of those repealed schedules is not present in this corpus and is not fabricated.
-- [x] Map all eleven Schedule 7 repealed-law entries to the Lean catalogue; subsequent savings and legal effects remain open.
-
-- [x] Reconcile all 41 substantive unnumbered operative-text/table records to model declarations: 40 MODELLED and one PARTIAL. The remaining 80 unnumbered register records are separately classified as amendment/commencement metadata, a structural caption and a superseded placeholder; they are not treated as operative rules.
-- [x] Formalise section 7(3)'s two limitation-source routes: section 36 and limitations contained elsewhere in Chapter 2 (sections 7–39 other than section 36). Add bounded source validation, theorem anchors, chapter-audit and remediation-queue links, and ontology mapping. This is source-route formalisation only; right-specific limitation inventory, justification, current law and factual application remain open.
-- [x] Distinguish section 7(2)'s four general duties from ten express right-specific implementation duties in sections 9(4), 24(b), 25(5), 25(9), 26(2), 27(2), 29(1)(b)–(2), 32(2) and 33(3). Preserve each clause's modality and qualifications, prove the inventory is duplicate-free, and model the permissive legislative powers in sections 23(5)–(6) separately. Chapter 2 review/audit/remediation records and ontology mapping are aligned. This is a bounded source-text model, not enactment or compliance verification.
-- [x] Distinguish the immediately realisable basic-education right in section 29(1)(a) from the progressively available and accessible further-education right in section 29(1)(b), following *Juma Musjid* [2011] ZACC 13 para 37. Add separate realisation modes and theorem anchors, update the case-law register/validator and section 29 audit chain. Section 36 limitations and factual compliance remain separate; subsequent horizontal-duty treatment is still open. Verified by Lean CI [50518410349](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50518410349) and deployment [50518411205](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50518411205).
-- [x] Integrate the bounded *AB v Pridwin* [2020] ZACC 12 paras 85–89 distinction for private independent schools: no duty to establish/maintain a school; a negative duty not to diminish basic education once voluntarily provided; no positive duty to continue provision. Preserve the section 8(2) contextual inquiry and update sections 8/29 audit chains and case-law CI guard. Other horizontal contexts remain open.
-- [ ] Complete semantic modelling for Chapters 1–14, including all numbered clauses and unnumbered operative text, mapping reusable actors, institutions, norms, rights, duties, powers, competences, procedures and remedies to the core ontology.
-- [ ] Ensure each clause represents actors, powers/duties/rights, conditions, thresholds, exceptions, qualifications, dependencies and temporal operation where applicable, using the canonical ontology vocabulary.
-- [ ] Complete schedules, annexures, transitional provisions and incorporated/historic rules that remain legally relevant.
-- [ ] Replace placeholder, catalogue-only, generic or merely structural declarations where they do not capture operative meaning.
-- [x] Integrate the ten express mandatory implementation clauses and the separate permissive powers in sections 23(5)–(6) into the corresponding four-duty rows of the 108-cell section 7(2) matrix; enforce source-reference retention in CI. This is source mapping, not a finding of applicability or discharge.
-- [ ] Complete the 108 contextual section 7(2) right/duty assessments or explicitly define a principled, legally justified scope boundary for each unresolved context.
-- [ ] Maintain separate modelling of legal rule, evidential premise and factual application.
-- [ ] Update clause audits, coverage, review logs and model links as each unit is completed.
+## 23 December 2026 — Section 9(3) ground-to-discrimination audit
+
+- Compared the pinned clause in `en/02.md` with the State-claim representation. The claim already carried a non-empty open-ended ground list and a direct/indirect mode, but its `discriminationOccurred` proposition was unconstrained and could be asserted without a qualifying ground assessment.
+- Replaced that free-standing proposition with a derived predicate. Each pleaded ground must have a matching `HarksenGroundAssessment`; discrimination is established only if at least one matching assessment satisfies the listed-ground or analogous-ground test.
+- Added proofs that every pleaded ground has a matching assessment, that discrimination requires a qualifying assessment, and that direct and indirect modes are each representable. Added a negative witness showing that an unlisted attribute without the dignity/comparable-serious-impact threshold does not establish discrimination.
+- Kept unfairness separate from discrimination. The Section 9(5) presumption remains in its own model and is not yet integrated into the Section 9(3) State-claim type. The dedicated State rule quantifies over every person, but real institutional classification and evidence remain outside the model.
+- Updated the Section 9(3) clause-audit row, Section 9 review-log anchors, exact remediation-queue mirror, theorem-dependency explanation, authority review and CI dependency guard. No new case-law corpus or scope was added. All five Section 9 rows remain PARTIAL / HISTORICAL_SOURCE_ONLY and OPEN.
+- Full Lean CI passed on commit `503f8f9ffd0b65e48f8a2a4ed902cf462187963b` (run [51253342663](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51253342663)): all 37 Lean targets compiled; the 33-entry review log, all 239 Chapter 2 source records, theorem-dependency checks, exact remediation queue and remaining repository guards passed. The deployment pre-check passed, but the actual deployment job was skipped; no deployment is claimed.
+
+## 23 December 2026 — Section 9(1)–(2) semantic formalisation audit
+
+- Rechecked the clause text in en/02.md against the Section 9 declarations. Found that the Section 9(1) distinct-limbs theorem was only a definitional expansion; Section 9(2)'s beneficiary-kind enum was not used by the measure qualification; and qualification, permission and actual adoption were not independently represented.
+- Added three Section 9(1) non-entailment witnesses: equality before law does not entail equal protection or equal benefit; equal protection does not entail the other limbs; and equal benefit does not entail the other limbs. The universal person-scope projection theorems remain separate.
+- Recast Section 9(2)'s full-and-equal-enjoyment limb as normative inclusion in equality's content, separate from factual achievement. Added a witness where the normative inclusion holds but actual full/equal enjoyment does not.
+- Made the remedial-measure alternatives operative: beneficiary is either one person or a non-empty category; measure form is legislative or other; each target beneficiary must be disadvantaged by unfair discrimination and within the measure's design to protect or advance. Qualification, the constitutional permission to take the measure, and actual adoption are now distinct propositions, with an explicit permission rule and a non-adoption witness.
+- Kept the Van Heerden three-limb internal test as a separate authority-derived assessment. No new case-law records, statutory corpus or wider subject matter were added.
+- Updated the Section 9(1) and 9(2) clause-audit declaration anchors and limitations, the consolidated Section 9 review log, exact remediation-queue mirrors and theorem-dependency documentation. Added CI guards for each new counterexample witness. Both clause rows remain PARTIAL / HISTORICAL_SOURCE_ONLY and OPEN in the remediation queue.
+- Verification sequence: the first CI run exposed Lean pattern/proposition mistakes in the new beneficiary and permission definitions; these were corrected. The next run compiled all 37 Lean targets successfully but exposed two trace-integrity issues: the review-log guard rejected a generated structure-field projection incorrectly written as a namespaced declaration, and the clause-audit guard required explicit disclosure that section-level links remain distinct from clause-specific semantic closure. Both were corrected; the review-log and audit anchors now resolve, and the remediation queue was resynchronised. Final full Lean CI passed on commit `00912c2b64858d9e551a6a24ad31ee1d50a5045f` (run [51250835852](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51250835852)): all 37 Lean targets compiled, and the source manifest, coverage index, Section 7 checks, case-law register, ontology, review log, Chapter 2 audit, remediation queue and remaining repository guards passed. The paired deployment pre-check passed (run [51250837038](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51250837038)), but the actual deployment job was skipped; no deployment is claimed.
+
+## 23 December 2026 — Section 9 prohibition-route semantic audit
 
-**Acceptance:** no operative constitutional text remains UNASSESSED; every clause is either semantically formalised and reviewed or has a specifically documented legal/source blocker with a bounded reason. No PARTIAL status is concealed by section-level declarations.
+- Audited the five Section 9 source clauses against the pinned English text and the existing Rights.lean declarations. The audit found that the shared DiscriminationClaim.prohibited predicate required only that discrimination occurred and was unfair; it did not require the actor to fall within either constitutional prohibition route.
+- Corrected the generic claim adapter. DiscriminationClaim.prohibitionSources now determines whether section 9(3), section 9(4), or both routes apply; hasProhibitionSource is a required conjunct of prohibited. A generic claim with no applicable route can no longer be classified as prohibited merely because discrimination and unfairness inputs are true.
+- Added section9_no_prohibition_without_prohibition_source and the concrete witness section9_claim_without_actor_route_is_not_prohibited. The witness supplies true discrimination and unfairness inputs for an actor with neither route and proves the generic prohibition predicate remains false. Updated the listed-ground conversion theorem so its equivalence is conditional on an applicable route; this prevents the section 9(5) presumption from manufacturing a prohibition route by itself.
+- Preserved the legal boundary: State capacity and section 9(4) person status remain independent classification inputs. The model does not decide whether a particular State entity is a "person" for section 9(4), nor whether discrimination, unfairness or the relevant facts are established.
+- Updated all five Section 9 clause-audit declaration lists, the Section 9 review-log anchors, the canonical remediation queue entries, the selected theorem-dependency guard and the existing ontology mapping. No new concepts or authority records were added.
+- All five Section 9 rows remain PARTIAL / HISTORICAL_SOURCE_ONLY; the remediation queue remains OPEN. This correction closes one formal logic defect in the shared claim adapter, not the wider Section 9 semantic or legal review.
+- Verification: the first CI attempts exposed and led to correction of (1) a proof projection mismatch in the revised section 9(5) adapter, (2) a missing theorem-dependency documentation anchor, and (3) the need to include a concrete source-free counterexample in the selected dependency guard. Full Lean CI passed on the final code and documentation commit `209b81ccaa059ef90a6755ffeb5a8460c24097b1` (run [51191042169](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51191042169)); all 37 Lean targets and configured repository guards passed, including the Section 9 review log, Chapter 2 audit, theorem-dependency guard, ontology validator and exact remediation-queue parity. The final witness uses internally consistent actor inputs. This verifies the checked artefacts, not the wider legal correctness or semantic closure of Section 9.
 
-### M4 — Constitutional interpretation and authority integration
-**Status: IN PROGRESS**
+## 22 December 2026 — Latest integrated verification
 
-- [x] Add the initial right-specific Constitutional Court authority pointer for section 11 / protect from *Carmichele* [2001] ZACC 22 paras 44–45; enforce the exact matrix citation and retain INITIAL_REFERENCE_ONLY status. Further doctrinal integration, later treatment and contextual assessment remain open.
-- [x] Add the initial right-specific Constitutional Court authority pointer for section 10 dignity / respect from *Dawood* [2000] ZACC 8 paras 35–37; enforce the exact matrix citation and retain INITIAL_REFERENCE_ONLY status. Further doctrinal integration, later treatment and contextual assessment remain open.
-- [x] Add the initial right-specific Constitutional Court authority pointer for section 12 / protect from *S v Baloyi* [1999] ZACC 19 para 11; enforce the exact matrix citation and retain INITIAL_REFERENCE_ONLY status. Later Domestic Violence Act interpretation, full doctrinal integration, later treatment and contextual assessment remain open.
-- [x] Add the bounded section 12(2) right-content pointer from *AB and Another v Minister of Social Development* [2016] ZACC 43; preserve Khampepe J's minority analysis separately from Nkabinde J's majority reasoning, enforce both pinpoints in CI, and do not assign a section 7(2) duty cell where the judgment does not decide that question. Full doctrinal integration and later-treatment review remain open.
-- [x] Extend the section 12(2)(b)–(c) review with *H v Fetal Assessment Centre* [2014] ZACC 34 as bounded contextual authority; record the absence of an identified direct Constitutional Court subsection (c) merits application and the limits of the targeted subsequent-treatment search. Subsection-specific tests, exhaustive citator review and formalisation remain open.
-- [x] Complete a bounded primary-source review of ordinary health-service consent (NHA ss 6–8), experimental/research-purpose health services (s 11), research/experimentation on living persons (s 71), NHREC/ethics-committee controls (ss 72–73), GN R.719 (2014), the 2024 NHREC Guidelines, and the *Castell* / *Broude* / *Oliver* authorities. Keep mixed authority types outside the Constitutional Court register and preserve the appellate non-decision in *Broude*.
-- [ ] Audit the operative consolidated National Health Act and all amendments/commencement instruments, including any commencement of the National Health Insurance Act 20 of 2023; complete a citator review for later appellate treatment of *Castell* and direct section 12(2)(c) merits decisions.
+- Full Lean CI passed on `5677eba7e4cf6fc43e525d8016eed843971c81e7` (run [51181409873](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51181409873)); all 37 build targets and configured repository guards passed.
+- Verified 108 unique Section 7(2) right/duty cells (0 assessed / 108 unassessed), all 108 doctrinal starting points, all 239 Chapter 2 source records still PARTIAL / HISTORICAL_SOURCE_ONLY, and exact parity for all 1,555 remediation-queue rows.
+- Ontology validation passed: 30 concepts, 22 relationships, 70 artifact mappings and 23 Lean ontology references.
+- The workflow summary now reports the current 124-record unnumbered source register (44 model-scope reconciled, 78 amendment/commencement notes, one structural table caption and one superseded placeholder); the stale 121-record diagnostic is corrected.
+- Deployment pre-check passed (run [51181412413](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51181412413)); actual deployment was skipped.
 
-- [ ] Complete the authority inventory for each materially modelled provision, using `ZA-CONST:Authority`, `ZA-CONST:LegalProposition` and `ZA-CONST:Interpretation` consistently.
-- [ ] Record binding ratio, relevant obiter, concurrence and minority reasoning distinctly, with paragraph pinpoints.
-- [ ] Reconcile leading and subsequent Constitutional Court authority, including overruling, qualification and doctrinal development.
-- [ ] Add targeted Lean representations for propositions that materially constrain or clarify the model.
-- [ ] Record unresolved doctrinal disagreement and avoid presenting a contested interpretation as settled law.
-- [ ] Audit cross-chapter dependencies and legal concepts reused across provisions against the canonical ontology; resolve competing definitions and map reusable concepts.
+## 22 December 2026 — Section 8(1) institutional-reference catalogue completeness
 
-**Acceptance:** every material interpretive premise has traceable authority and status; no model silently elevates minority reasoning or secondary commentary into binding law.
+- Added `section8_every_named_institutional_reference_is_listed` to prove that every constructor in the four-label Section 8(1) institutional-reference type appears in its catalogue.
+- The existing duplicate-free theorem and four-entry list-length theorem remain separate. The model asserts distinct textual references, not mutually exclusive real-world institutional membership.
+- Updated the Section 8 audit anchors, remediation queue, review log and ontology mapping. This closes catalogue completeness only; classification of particular institutions and bodies remains open.
+
+## 22 December 2026 — Section 7/8 tranche verification
 
-### M5 — Proof completion, consistency and dependency audit
-**Status: IN PROGRESS**
+- Lean CI passed on commit `e0263302cd5ca6dfea08213d923465316e221d9` (run [51180677355](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51180677355)): all 37 build targets and configured repository guards passed.
+- Confirmed 108 Section 7(2) right/duty cells, all still unassessed; 108 right-specific doctrinal starting points validated; the 239 Chapter 2 source records remain PARTIAL / HISTORICAL_SOURCE_ONLY; the 1,555-row remediation queue has exact audit parity; and ontology validation passed (30 concepts, 22 relationships, 70 artifact mappings).
+- The paired deployment pre-check passed (run [51180679366](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51180679366)); actual deployment was skipped.
+- The CI verification summary was corrected to report the current 124-record unnumbered register rather than its stale 121-record count. This summary-only correction is included in the subsequent verification run.
+
+## 22 December 2026 — Section 8(3)(a) apply/develop branch correction
+
+- Tightened `CommonLawRightsDevelopment.discharge`: where legislation does not give effect to a right, the model now requires common-law development if development is necessary; otherwise it requires application of existing common law.
+- The earlier disjunction allowed a court to satisfy the model by applying existing common law even when the model's own `developmentNecessary` input was true. That logical branch was too permissive and has been removed.
+- Added separate Lean theorems for the necessary-development and existing-law-application branches. The necessity determination remains an external legal input; the model does not decide it.
+- Updated the Section 8(3)(a) clause audit, review log and remediation queue. Section 8 remains PARTIAL / HISTORICAL_SOURCE_ONLY pending authority, extent and case-specific analysis.
 
-- [ ] Identify substantive proof obligations for each semantic model, mapping formal declarations, propositions and proofs to their ontology concepts.
-- [ ] Add positive, negative and boundary proofs for operative conditions and exceptions where suitable.
-- [x] Add positive projection and negative boundary proofs for section 160 quorum and non-delegable voting thresholds; broader proof obligations remain open.
-- [ ] Audit axioms, assumptions, admissions, opaque premises and theorem dependencies.
-- [ ] Generate an exhaustive declaration-level dependency graph and distinguish substantive derivations from definitional restatements.
-- [ ] Map ontology concepts to all material Lean declarations and identify unmapped or duplicated foundational concepts.
-- [ ] Check cross-module consistency, unreachable branches, contradictory states and accidental over-constraint.
-- [ ] Verify reproducible builds and all repository guards.
+## 22 December 2026 — Section 8(2) catalogue proof precision
+
+- Refined the private duty-bearer proof names so the two-entry length/duplicate theorem does not overclaim completeness by itself.
+- Added `section8_every_private_duty_bearer_is_listed`, which proves membership for both constructors of the dedicated natural-person/juristic-person type.
+- Updated Chapter 2 audit anchors, section review log, remediation queue and ontology mapping. Section 8 remains PARTIAL / HISTORICAL_SOURCE_ONLY; the new proofs establish the type domain only, not the applicability of section 8(2) to any particular person or dispute.
+
+## 22 December 2026 — Section 8(2) private duty-bearer domain
 
-**Acceptance:** the Lean build is reproducible; proof trust boundaries and all non-kernel assumptions are explicit; critical rule constraints have meaningful proof coverage; dependency and consistency audits are recorded.
+- Added a dedicated `Section8PrivateDutyBearer` type with exactly two constructors: `naturalPerson` and `juristicPerson`, matching the express section 8(2) text.
+- Changed both section 8(2) horizontal-application records to use this restricted type rather than the general `DutyBearer` ontology, which also contains the State, legislature, executive, judiciary, organs of state and courts.
+- Added a duplicate-free two-entry catalogue theorem and linked its anchors through all five Section 8 clause audit rows, the section review log and the Section 8(2) remediation queue entry.
+- This closes a type-level category leak: the section 8(2) private-person route can no longer be instantiated with a State/public institution actor. It does not decide whether a particular natural or juristic person is bound in a particular matter, or the extent of that duty.
+- Section 8 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Further work remains on the legal classification of particular bodies/instruments, horizontal application, common-law development, juristic-person compatibility, binding authority and current-law/factual application.
+
+## 22 December 2026 — Section 7(2) contextual assessment boundary
+
+- Reconciled the constitutional duty domain with the case-specific engagement inquiry. Section 7(2) attaches the four general duties to the rights in the Bill of Rights; the particular measure, positive response, intensity and factual trigger remain right- and context-specific.
+- Corrected the method text so that a context-specific finding that a particular measure is not required cannot be mistaken for a categorical exclusion of one of the four duties from a right.
+- Added an explicit `assessment_context` field to all 108 rows in `SECTION7_DUTY_MATRIX.tsv`. It remains blank for all unassessed rows and is now mandatory for any row advanced to review. A `NOT_APPLICABLE` outcome must be tied to that bounded context.
+- Strengthened `check-section7-matrix.py` to reject reviewed rows without a defined context and to reject unassessed rows containing contextual findings. The 108 rows remain unassessed; no factual compliance, breach or blanket inapplicability finding has been manufactured.
+- Renamed the Lean evidence-schema field `dutyApplicable` to `contextualDutyEngaged`, clarifying that it is a case-specific input and not a categorical right/duty classification.
+- Updated the 108 doctrinal starting-point notes, source method, README target summary and reconnaissance/progress records. The Section 7(2) clause remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Next: verify the Lean build and all register guards; then continue the ordered Chapter 2 source-to-model review, beginning with the exact duty-bearer/holder and internal qualification semantics in sections 8–11.
+
+## 22 December 2026 — Full verification after source-register and coverage-report corrections
+
+- Full Lean build and all repository guards passed on commit `4d8a48c2627f1eb3207cc5963ecb63a59c1f6c17` (run [51176653090](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51176653090)).
+- This run includes the 124-row unnumbered source register, explicit-marker coverage check across all 14 English source files, overlap handling for the three unnumbered markers already represented in numbered clause audits, 1,700-row generated clause register, 124-record coverage report and exact remediation-queue parity.
+- The paired deployment pre-check passed (run [51176654049](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51176654049)); the actual deployment job was skipped. No deployment is claimed.
+- The validation failures encountered while changing the register were guard/report defects, not Lean proof failures: stale 121-row assumptions, failure to count audit-overlapping unnumbered markers as reconciled, and a report-generator reference to an unloaded register variable. Each was corrected and the final complete run passed.
+- Current status remains intentionally conservative: 239 numbered Chapter 2 audit rows are still PARTIAL / HISTORICAL_SOURCE_ONLY; the unnumbered register's 44 model-scope reconciliations are bounded source-to-model links, not a certification of current law or exhaustive legal semantics.
+
+## 22 December 2026 — Unnumbered source-marker completeness and Section 24
+
+- Scanned all 14 pinned English Markdown source files for explicit `unnumbered` markers. Three operative spans were absent from the register: Section 1's opening state-character statement, Section 24(1)'s introductory rights span, and Section 38(1)'s opening standing/remedy span.
+- Added records U122–U124 with exact file/line spans and links to the existing formal models. The register now has 124 contiguous records; `MODEL_SCOPE_RECONCILED` rises from 41 to 44.
+- Strengthened the unnumbered-register validator to scan the source corpus and require every explicit unnumbered marker to be covered by a record. This catches omissions that contiguous record IDs and expected counts cannot detect.
+- Section 24: added duplicate-free and exhaustive-relative-to-type proofs for the three environmental-measure constructors, plus a theorem explicitly connecting the justifiable economic/social development qualification to the sustainable-development/resource-use measure. Updated clause/review mappings, theorem guard and remediation queue.
+- The 239 numbered Chapter 2 rows remain PARTIAL/HISTORICAL_SOURCE_ONLY; these source inventory and structural proof improvements do not close the underlying legal review.
+
+## 22 December 2026 — Sections 23, 25, 28 and 35 catalogue completeness
+
+- Section 23: added duplicate-free and constructor-exhaustive proofs for all ten LabourRight categories.
+- Section 25(3): added duplicate-free and constructor-exhaustive proofs for all five compensation circumstances. Case-specific relevance remains independently modelled; no rule that every factor applies in every case has been introduced.
+- Section 28: added an exhaustive-constructor proof for all thirteen child-right categories; the existing length and duplicate-free proof remains.
+- Section 35: added duplicate-free and exhaustive-constructor proofs for the twelve arrested/detained categories and seventeen fair-trial categories. The arrest/detention stage partition and separate arrested, detained and accused holder triggers remain unchanged.
+- Updated Chapter 2 audit rows, review log and theorem-dependency guard. Reconciled 88 affected remediation-queue rows; a fresh comparison against all thirteen chapter audits again shows 1,555 expected/actual PARTIAL rows and zero missing, extra or trace drift.
+- Full Lean CI passed on commit `5ec9dcc` (run 51173522410). The paired deployment pre-check passed (run 51173524223); actual deployment was skipped.
+- Next: continue clause-level semantic review beyond finite catalogue integrity, then complete current-law temporal and primary-source provenance work.
+
+## 22 December 2026 — Section 23 collective-bargaining proof guard
+
+- Confirmed that the formal model already separates the three section 23(5) holder classes: trade unions, employers' organisations and employers.
+- The Chapter 2 clause audit and targeted review log already listed all three proofs, but the theorem-dependency CI guard checked only the trade-union theorem. Added the employers' organisation and employer theorems to the guard.
+- Updated the dependency documentation to name all three proofs explicitly. No change to the substantive model was required; this closes a proof-governance gap, not the outstanding labour-law doctrine or current-law review.
+
+## 22 December 2026 — Verification and reconciliation checkpoint
+
+- The finite catalogue additions for Sections 12–17 and 19 are present in the model, audit registers and theorem-dependency guard. A static source check found all 89 configured anchors (49 in `Rights.lean`, 40 in `Rights/Detailed.lean`) in their declared modules after the Section 14 anchors were relocated correctly.
+- The remediation queue was rechecked against all thirteen chapter audits after the latest Chapter 2 catalogue changes: 1,555 expected PARTIAL spans, 1,555 queue entries, zero missing, zero extra and zero declaration/gap/currency drift.
+- Full Lean CI passed on commit `afa20b1` (run 51172446250). The paired deployment workflow's configuration/branch pre-check passed (run 51172447919); the actual deployment job was skipped. A later theorem-dependency script normalisation commit `d666441` is still undergoing its own Lean verification, so the passing run is not represented as verification of that later commit.
+- No clause was reclassified as legally complete or current-law verified. The Chapter 2 rows remain PARTIAL / HISTORICAL_SOURCE_ONLY; the remediation queue is an open execution inventory.
+
+## 22 December 2026 — Sections 12 and 14 catalogue completeness
+
+- Section 12(1): added duplicate-free and exhaustive-relative-to-type proofs for all five freedom/security catalogue constructors.
+- Section 12(2): added the corresponding proofs for all three bodily/psychological integrity catalogue constructors. The separate umbrella-right mappings remain unchanged.
+- Section 14: added duplicate-free and exhaustive-relative-to-type proofs for all four privacy catalogue constructors in `Rights.lean`.
+- Updated Chapter 2 audit and review-log anchors; added the new proof anchors to the theorem-dependency CI guard.
+- The latest workflow for the guard changes is still running; no green result is claimed for these additions yet.
+
+## 22 December 2026 — Section 38 remedy relationship refinement
+
+- Added `Section38RemedialPower.declarationOfRightsIsIncludedInAppropriateRelief` and `section38_declaration_of_rights_is_a_form_of_appropriate_relief`, connecting the expressly named declaration-of-rights option to the general appropriate-relief power.
+- Preserved the separate witness that appropriate relief may be available without a declaration, so the inclusion relationship is not misread as making declarations mandatory.
+- Updated the Section 38 clause audit, review log, theorem-dependency guard/documentation, reconnaissance report and remediation queue. The queue now mirrors the clause audit's declaration traces and unresolved gaps.
+- This is a structural source-faithfulness refinement; it does not settle which remedy is appropriate in a particular case.
+
+## 22 December 2026 — Full remediation queue reconciliation
+
+- Compared `CLAUSE_REMEDIATION_QUEUE.tsv` against all thirteen `CHAPTER*_CLAUSE_AUDIT.tsv` files using the canonical five-field source-span key.
+- Result: 1,555 PARTIAL audit rows and 1,555 queue rows; zero missing, zero extra and zero declaration/gap/legal-currency drift. Refreshed 226 Chapter 2 queue rows from the canonical audit register.
+- This repairs tracker integrity only. It does not close any clause or convert historical-source-only status into current-law verification.
+- The Lean workflow on commit `ed7f35d` passed (run 51171138413); its paired deployment pre-check passed (run 51171140213), while the actual deploy job was skipped. A later guard-only commit `2cf3e3b` is currently undergoing its own Lean run.
+- The latest unnumbered-register guard now requires the Section 13 universal and duplicate-free catalogue anchors; U006 retains the three original individual prohibition theorem references as well.
+- Next: continue semantic audit of Chapter 2 and then provision-version/current-law and primary-source provenance work. The README continues to point to the milestone backlog as the controlling target.
+
+## 22 December 2026 — Section 37 emergency model refinement
+
+- Added `emergencyThreatCategories`, a six-entry catalogue for the statutory qualifying threat categories, with cardinality, duplicate-freedom and completeness proofs.
+- Corrected `ReviewableEmergencyMatter` so section 37(3) covers legislation or any other action consequent on an emergency declaration, not only executive action.
+- Confirmed the extension model carries an underlying declaration and requires its validity before extension. The first/subsequent vote thresholds, public debate and three-calendar-month limit remain distinct conditions.
+- Updated the Chapter 2 clause audit, targeted review log and theorem-dependency guard. This does not determine the factual national-life threshold, necessity, strict necessity, international-law compliance or exact calendar computations.
+- CI is running against the current changes; no deployment is claimed.
+
+## 22 December 2026 — Sections 13, 15–17 and 19 catalogue proof coverage
+
+- Extended Section 13 and Section 15 beyond duplicate-free lists: each finite catalogue is now proved to include every constructor of its corresponding inductive type.
+- Added the same exhaustive-and-duplicate-free checks for Section 16's five expression forms and Section 19's three political-choice activities.
+- Section 17's four activities already had exhaustive and duplicate-free proofs; both remain in the theorem-dependency guard.
+- Corrected theorem-dependency module assignments: 29 anchors had been listed under `Rights.lean` despite their declarations residing in `Rights/Detailed.lean`. The guard now checks the declarations in their actual source module; a static cross-check found zero missing anchors in either module.
+- CI exposed two further register issues and they were corrected: U006 again contains all three original Section 13 individual theorem anchors (plus the new catalogue proofs), and parent rows in Sections 16/19 disclose the wider section-level mapping as required. Section 39 parent rows were normalised to the same disclosure rule.
+- The current Lean run on commit `217f4e6` is still in progress. Earlier failures are not counted as successful verification; deployment status is not inferred from a pre-check.
+- Next: continue the chapter-level semantic audit, with priority on Sections 12–20 catalogue/holder/condition fidelity, then recheck the remainder of Chapter 2 and move to current-law temporal semantics and primary-source provenance.
+
+## 22 December 2026 — Repository-wide source-span reconciliation
+
+- Reconciled the coverage index, remediation queue and unnumbered register rather than treating their row counts as interchangeable.
+- Current `CLAUSE_COVERAGE.tsv`: 1,943 records (243 section headings + 1,700 clause/text spans); clause/text semantic statuses are 64 MODELLED, 1,556 PARTIAL and 80 UNASSESSED.
+- The remediation queue has 1,555 OPEN rows because it covers numbered PARTIAL clauses. The additional PARTIAL text span is section 82's unnumbered operative text, separately tracked as U033 with MODEL_LINKED_REVIEW_REMAINS. This is intentional scope separation, not a missing numbered-clause queue entry.
+- The 121-row unnumbered register comprises 40 operative-text spans, 78 amendment/commencement provenance notes, two constitutional reference tables and one superseded-provision placeholder. Corrected U004's record_kind from the erroneous MODEL_SCOPE_RECONCILED value to UNNUMBERED_OPERATIVE_TEXT.
+- Verified six source-heading anomalies against official Justice chapter pages: s36 headed "26"; s52 headed "53"; s95 missing its heading period; s146 heading omits its number; s192 headed "193"; s226 heading omits its number. The coverage index records canonical provision mapping. Source text remains unchanged pending an explicitly reviewed source-baseline refresh.
+- Of 243 section headings, 237 remain HEADING_LOCATED_UNASSESSED. This is structural discovery, not semantic or current-law review.
+- These findings have been added to `FORMALISATION_RECON_AUDIT.md`; next step is primary-source verification of the six heading anomalies and then clause-level reconciliation of the 1,556 PARTIAL spans.
+
+## 22 December 2026 — Sections 38–39 refinement and guard repair
+
+- Section 38: added `Section38StandingFacts` so each of the five constitutional standing bases maps to its corresponding actor capacity. Added `Section38GroundedEnforcementClaim`, requiring the actor to satisfy the selected basis in addition to an alleged infringement/threat and competent-court availability. The generic claim now also requires an explicit standing-established premise.
+- Section 39(1): added `Section39UniversalInterpretationDuties`, indexing the mandatory duties over courts, tribunals and forums and triggering them only when interpreting the Bill of Rights. Foreign-law consideration remains permissive.
+- Section 39(2): added `Section39UniversalDevelopmentDuties`, binding spirit, purport and objects promotion to the decision-maker and the listed task.
+- Corrected the theorem-dependency guard's module map: 24 Chapter 2 anchors previously checked in `Rights.lean` actually reside in `Rights/Detailed.lean`. Corrected U006 and its guard to use the current Section 13 universal-catalogue and duplicate-free proof names.
+- CI exposed three actual guard/build defects during this tranche: stale module paths, obsolete U006 theorem names, and an initial Section 39 theorem projection arity mismatch. These are corrected in committed source and validation files. Latest verification is pending; deployment has not been requested or claimed.
+- Updated Chapter 2 clause audit, targeted review log, theorem dependency guard/documentation and reconnaissance report. README continues to identify the formalisation audit backlog as the primary work target.
+- Next: confirm the corrected Lean workflow, then continue the full Chapter 2 source-to-model audit and the outstanding provenance/current-law work. Do not mark Chapter 2 semantically complete: all 239 numbered Chapter 2 rows remain PARTIAL/HISTORICAL_SOURCE_ONLY.
+
+## 22 December 2026 — Section 17 activity catalogue verification
+
+- Added `section17_activity_catalogue_is_duplicate_free` and `section17_every_activity_constructor_is_listed`. Together these prove that the four source-listed assembly activities are represented exactly once in the finite activity type.
+- The universal right remains per-person and per-selected-activity, subject to both peacefulness and being unarmed. This does not require a person to exercise all four activities, and it does not assess any particular gathering.
+- Updated U007, the Section 17 review log and theorem-dependency CI guard. The three current catalogue-integrity additions (Sections 13, 15 and 17) are now in the enforced proof-anchor list.
+- Verification of the newest CI run remains pending.
+
+## 22 December 2026 — Sections 36–39 refinement
+
+- Section 36: reviewed the limitation assessment. The model correctly requires law of general application and a case-specific relevance assessment; only factors found relevant must be considered. The relevance decision remains an external legal input.
+- Section 37: each extension now contains an actual `EmergencyDeclaration` and requires its `valid` proof. Added uniqueness checks for the seven non-derogable provisions and twenty protected extents. Extension duration remains expressed in calendar months, not a fixed 90-day conversion.
+- Section 38: added uniqueness proof for the five standing bases. The remedy assessment remains conditional on an alleged infringement/threat, necessity and tailoring; Fose is kept as interpretive lineage rather than direct authority on the 1996 text.
+- Section 39: added no-duplicate proofs for the three interpretive instructions, three founding values, three development tasks and three additional-right sources. Mandatory international-law consideration remains distinct from permissive foreign-law consideration.
+- Updated Chapter 2 audit/review records and theorem-dependency documentation. No case-specific limitation, emergency, standing, remedy or interpretive outcome is inferred.
+- Second-pass review has now reached sections 7–39. The 239 numbered Chapter 2 source-span records remain PARTIAL / HISTORICAL_SOURCE_ONLY; the remaining work is individual clause-level semantic closure, full unnumbered-span reconciliation and doctrinal integration.
+
+## 22 December 2026 — Sections 13 and 15 catalogue reconciliation
+
+- Section 13: added `Section13UniversalProhibitions.includedProhibition`, mapping slavery, servitude and forced labour to their separate universal person-level protections. Added a theorem covering every constructor and a duplicate-free catalogue proof. Updated U006 and the section review log.
+- Section 15(1): added `Section15UniversalFreedoms.includedFreedom`, a theorem covering every listed freedom and a duplicate-free catalogue proof. Updated the Chapter 2 clause audit and review log.
+- Updated the theorem-dependency guard so the Section 12 anchors are checked in their actual module (`Rights/Detailed.lean`) and Sections 13 and 15 catalogue proofs are now enforced in CI.
+- A prior CI failure was a stale module-location guard, not a Lean theorem failure. The corrected guard is under fresh CI verification; deployment pre-checks from the affected commits passed, but no deployment is claimed.
+- Next: continue the source-to-model audit of the remaining Chapter 2 rights, checking constructor/catalogue mappings, holder scopes, conditional triggers and cross-references; then reconcile temporal/current-law and primary-source provenance gaps.
+
+## 22 December 2026 — Section 15 source-catalogue mapping
+
+- Added `Section15UniversalFreedoms.includedFreedom`, connecting each of the five source catalogue constructors (conscience, religion, thought, belief and opinion) to its own person-indexed entitlement.
+- Added `section15_every_included_freedom_is_universally_held` and `section15_freedom_catalogue_is_duplicate_free`. This closes a traceability gap; it does not expand the substantive right or treat the five listed freedoms as exhaustive.
+- Updated the Section 15 clause audit, review log and theorem-dependency CI guard.
+- The previous Lean run failed at the theorem-dependency guard because Section 12 anchors had been moved from `Rights.lean` to `Rights/Detailed.lean`; the check now points to the actual module. The new Section 15 anchor is also enforced. Verification of the latest commit is pending.
+- Next: complete the active Chapter 2 source-to-model pass, prioritising any catalogue/field mismatches and the unnumbered operative-text records; then audit current-law temporal semantics and provenance.
+
+## 22 December 2026 — Sections 32–35 refinement
+
+- Section 32: added `Section32UniversalAccessToInformationEntitlement Person Information` with separate theorems for State-held information (no rights-purpose condition) and qualifying third-party information. Updated clause/review mappings.
+- Section 33: added `Section33UniversalAdministrativeActionEntitlement Person Action` and a per-person/per-action projection to the compact action record. The adverse-effect trigger for written reasons remains separate from the general administrative-action guarantees.
+- Section 34: added `Section34UniversalAccessToCourtsEntitlement Person Dispute` for fair public hearings in disputes resolvable by application of law; updated unnumbered source record U012 and review log.
+- Section 35: introduced an explicit procedural-stage classifier and partitioned the twelve arrest/detention rights into six arrested-person and six detained-person rights. Added `Section35UniversalProceduralRights` with separate arrested, detained and accused holder predicates; the seventeen fair-trial rights remain a distinct catalogue. Updated clause/review records and theorem dependency documentation.
+- These are holder-scope and structural proofs, not findings about actual access, administrative action, tribunal appropriateness, detention, trial fairness or compliance.
+- CI verification is pending for the latest changes.
+
+## 22 December 2026 — Sections 28–31 refinement
+
+- Section 28: added `Section28UniversalChildRightsEntitlement` to bind every child to each of the thirteen listed rights; added cardinality/distinctness proof. Refined `ChildBestInterests` so the paramountcy rule is conditional on a matter concerning a child. Updated review and clause anchors.
+- Section 29(1): added `Section29UniversalEducationEntitlement` with person-indexed rights to basic education, adult basic education and further education. The progressive State duty for further education remains distinct.
+- Section 30: corrected `LanguageAndCultureRight.guaranteed` so consistency with the Bill of Rights is a condition on exercise, not on holding the right. Added a universal person-indexed model and a projection for each separate activity; updated U011 and section review log.
+- Section 31: replaced duplicate unlinked `rightNotDenied` and `rightAvailableWithOtherMembers` propositions with one operative availability entitlement. Added `Section31UniversalCommunityEntitlement Person Community` indexed by member, community and activity, with a projection theorem. The exercise qualification remains separate.
+- Updated Chapter 2 audit rows, review log and unnumbered-text register. These models do not decide case-specific standards, factual application or limitations.
+- Next: verify the latest build/guards, then continue sections 32–35 and complete the unnumbered-text reconciliation.
+
+## 22 December 2026 — Sections 25–27 refinement
+
+- Section 25(1): separated the independent no-arbitrary-deprivation rule from the conditional law-of-general-application/non-arbitrariness test for an actual deprivation. Added `Section25UniversalPropertyProtection`, person-indexed holder/deprivation predicates and a bridge to the compact `PropertyDeprivation` record.
+- Section 25(5): split the land-access duty into reasonable legislative measures and reasonable other measures, both within available resources. Updated the non-conflation theorem so both measure forms are required while section 25(9)'s separate enactment duty remains independent.
+- Section 26: added `Section26UniversalHousingEntitlement` for everyone's access-to-adequate-housing right. Refined the case model to distinguish reasonable legislative and other measures within available resources; updated the eviction safeguard theorem.
+- Section 27: added `Section27UniversalSocialRightsEntitlement` for core access rights, conditional appropriate social assistance and emergency medical treatment. Reworked `SocialRightsGuarantee.complete` so legislative measures, other measures, resource availability and progressive realisation are indexed by each access right, instead of a single global assertion.
+- Updated the Chapter 2 clause audit and section review log. These are normative models and conditional structures, not findings of actual State compliance or adequacy.
+- CI verification remains pending after the latest corrections.
+
+## 22 December 2026 — Sections 21–23 refinement
+
+- Section 21: linked the universal person-indexed movement/exit and citizen-only entry/residence/passport model to the compact `MovementAndResidenceRight` record through `atPerson` and a theorem proving the compact guarantee.
+- Section 22: linked the universal citizen-indexed free-choice entitlement to the compact `TradeOccupationProfessionRight` record with a per-person projection theorem. The permissive power to regulate practice remains separate.
+- Section 23(5): added `Section23CollectiveBargainingEntitlement` with distinct trade-union, employers' organisation and employer domains, and separate theorems establishing the express collective-bargaining right for each class. The permissive national-legislation power and section 36 limitation condition remain separate.
+- Updated Chapter 2 clause audit and section review log. No labour statutes, collective agreements or factual compliance are inferred.
+- Next: continue the source-to-model review with sections 24–28, then sections 29–35 and the remaining unnumbered text.
+
+## 22 December 2026 — Sections 19 and 20 refinement
+
+- Section 19(1): added `Section19PoliticalChoiceRight`, parent mapping for all three `PoliticalChoiceActivity` constructors, a mapping to the universal person-indexed entitlements and a theorem proving every listed activity for every citizen.
+- Removed the unused `CitizenPoliticalChoice` record. Its `activity` field was not used by its `guaranteed` predicate and the record duplicated the stronger `Section19PoliticalChoiceEntitlement` model.
+- Section 19(2)–(3): added `Section19UniversalElectoralEntitlement Person LegislativeBody`. It quantifies elections over every constitutional legislative body, constrains every adult citizen to be a citizen, and distinguishes voting/secret ballot from standing for and holding public office. Added projection theorems and a bridge to the compact `ElectoralRight` record; the compact guarantee now requires the adult-citizen-to-citizen implication.
+- Section 20: added a per-person projection from `Section20UniversalCitizenshipProtection` to the compact `CitizenshipNonDeprivation` record, with a proof of the citizen-only non-deprivation guarantee. Updated U009.
+- Updated Chapter 2 audit rows, section review log and ontology MAP-051. Electoral legislation, election administration, body classification and factual/legal application remain open.
+- CI verification of the latest Chapter 2 code and register changes is pending.
+
+## 22 December 2026 — Sections 14 and 16 inclusion structures
+
+- Extended the umbrella/component audit beyond section 12. Sections 14 and 16 both use express "includes" language; their component catalogues and universal right models had not been structurally linked.
+- Section 14: added `Section14UmbrellaRight`, component-to-parent mapping and theorem; connected each `PrivacyProtection` constructor to its universal person-level predicate; added a per-person projection from `Section14UniversalPrivacyGuarantees` to the compact `PrivacyGuarantees` record with a completeness theorem.
+- Section 16: added `Section16UmbrellaRight`, component-to-parent mapping and theorem; connected all five `ExpressionGuarantee` constructors to the corresponding universal predicates and proved every listed form is universally held.
+- Updated Chapter 2 clause rows, section review entries and ontology MAP-051. These structures preserve non-exhaustiveness and do not settle doctrinal scope.
+- Next: verify all Section 7–16 model and audit changes, then continue with sections 17–20 and the remaining Chapter 2 rights.
+
+## 22 December 2026 — Sections 10 and 11 representation consistency
+
+- Found duplicate compact and universal representations for sections 10 and 11: `DignityGuarantee` / `Section10DignityGuarantee`, and `LifeGuarantee` / `Section11UniversalLifeRight`. The compact records previously had no formal relationship to the universal person-indexed models.
+- Added `Section10DignityGuarantee.atPerson` and `section10_universal_model_instantiates_compact_person_record`; added the corresponding Section 11 per-person projection and theorem. The compact records are now derived views from the universal models.
+- Updated unnumbered source records U004/U005 and the section review log with the new declaration anchors. The records remain bounded textual reconciliations, not claims of doctrinal completeness or current-law certification.
+- CI has caught stale audit wording after the Section 8 extent-indexed refinement; the required section-level mapping and clause-specific gap disclosures have been restored. Verification of the latest commit remains pending.
+
+## 22 December 2026 — Chapter 2 sections 7–9 refinement
+
+- Section 7: renamed the conditional evidence model to `Section7DutyEvidenceAssessment`; its theorem now explicitly has applicability and evidence as premises. Updated clause and section review anchors, method documentation and ontology MAP-018. All 108 matrix cells remain UNASSESSED.
+- Section 8(3)(a): replaced the global legislation-gives-effect proposition with an extent-indexed `CommonLawRightsDevelopment Extent`. For each extent, the model distinguishes legislative coverage from the common-law application/development route. Updated the Chapter 2 clause and review records. The legal granularity of an extent and contextual common-law questions remain open.
+- Section 9(4): corrected the legislative-duty model to record enactment for the purpose of preventing/prohibiting unfair discrimination, rather than suggesting that actual prevention is guaranteed. Added separate theorem anchors for enactment and statutory purpose. Updated the Chapter 2 clause and review records.
+- Reviewed sections 8 and 9 against the pinned English source spans. Section 8(2)/(4) remain contextual/evaluative; the Pridwin model is bounded. Section 9(3)–(5) preserves the open-ended grounds, direct/indirect modes and rebuttable listed-ground presumption; substantive unfairness and evidential standards remain open.
+- Added these findings to `FORMALISATION_RECON_AUDIT.md`. All 239 Chapter 2 numbered rows remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- CI previously caught stale section 7 review-log anchors after the model rename; those references are now updated. Verification for the latest source and register changes is pending.
+
+## 22 December 2026 — Milestone backlog activation and Chapter 2 refinements
+
+- Updated `MILESTONES.md` with a consolidated, ordered outstanding-work backlog. It is now the primary execution target: Chapter 2 semantic audit; Section 7 duty applicability/evidence; Section 12 inclusion structure; temporal/current-law semantics; primary-source provenance and hashes; clause-to-model semantic completeness; ontology/proof-strength audit; corpus/translations/schedules; and final bounded recheck with independent legal review.
+- Updated the README with a prominent **Primary work target** section linking directly to that backlog. The README now makes clear that the amendment replay and a green build do not constitute completion.
+- Section 12: added `Section12UmbrellaRight`, component-to-parent mappings for all five section 12(1) protections and all three section 12(2) guarantees, and theorems proving that each listed component belongs to its corresponding umbrella right. The model explicitly does not make the lists exhaustive or claim that component predicates entail one another. Updated the Chapter 2 clause audit, section review log and ontology mapping MAP-051.
+- Section 7: replaced the misleading `Section7DutyDischargeRecord` / `criterionEstablished` naming with `Section7DutyEvidenceAssessment` / `evidenceSupportsCriterion`. Its proof field states only that an accepted evidential premise supports the duty-specific criterion. Applicability, the truth/admissibility/sufficiency of evidence, and actual discharge or breach remain external and unassessed. Updated the Section 7 method and ontology mapping MAP-018.
+- The 108-cell Section 7 matrix remains entirely UNASSESSED; no applicability or factual outcome was fabricated. The 239 Chapter 2 numbered clause rows remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Next: verify the latest Lean build and validators; then continue clause-level review with section 8 (horizontal application) and section 9 (equality), keeping the Chapter 2 audit in constitutional order.
+
+## 22 December 2026 — Verification update
+
+- The combined Lean build and repository guards passed on commit `c05afe8c2479f59fcbac71c5960d6ad1f1832eee`, workflow run `51160164571`. This run includes the Preamble/Chapter 1 model refinements, corrected Section 13 theorem names and review-log references, U006 guard, and Chapter 2 audit-validator changes.
+- Deployment pre-check passed on run `51160166961`; the actual deploy-to-web-server job was skipped. No deployment is claimed.
+- The latest commit `3f4960e70552e21c43ed2406c796057c9ff95693` changes only audit/progress documentation after the passing code verification; its CI run `51160232642` was queued at this update.
+
+## 22 December 2026 — Chapter 2 initial reconnaissance
+
+- Began the next constitutional tranche after the Preamble and Chapter 1. Inspected the 239 numbered Chapter 2 audit records, Chapter 2 source spans, Rights and Detailed Rights Lean modules, section 7 duty framework/matrix, unnumbered-text register and corresponding validators.
+- Confirmed that all 239 numbered Chapter 2 records remain PARTIAL / HISTORICAL_SOURCE_ONLY. Most are deliberately linked to section-level models rather than clause-specific formal semantics; sections 24 and 28 are separately treated. The audit text discloses the remaining clause-specific semantic gaps.
+- Strengthened `check-chapter2-clause-audit.py` to reject duplicate declaration anchors. The targeted review log and clause audit have different scopes, so their declarations are resolved independently; the validator does not claim that a declaration is semantically relevant or complete for its clause.
+- Confirmed the section 7(2) framework contains 108 right/duty cells (27 rights × four duties). All 108 applicability and factual-discharge cells remain UNASSESSED; the separate framework records doctrinal starting points only. No duty is presumed applicable to every right.
+- Corrected three inverted Section 13 theorem names: the old names said people were not protected from slavery, servitude or forced labour, while their conclusions correctly said no person may be subjected to them. The corrected names now state the prohibition accurately, and the unnumbered-text validator rejects reintroduction of the inverted names.
+- Recorded that Section 13 is in the unnumbered-text register (U006), not the 239-row numbered Chapter 2 audit. The audit must reconcile both registers; the absence of a numbered row is not evidence of omitted source text.
+- The Section 7 duty-discharge record remains a conditional evidence-soundness schema, not proof of real-world applicability or discharge. The 108-cell matrix remains explicitly unassessed. Detailed-rights structures and projection theorems continue to require clause-by-clause semantic-strength review.
+- Updated `FORMALISATION_RECON_AUDIT.md` with the Chapter 2 findings. Latest Lean run for commit `d8970fe8014231647c54daeec9042a239c43bde2` (run `51159226233`) was still in progress at this update. The earlier corrected Chapter 1 audit commit `a9cee91f0fb5c985c5e7c92d885ed2470fbdb107` passed Lean CI (run `51158526619`).
+- Next: finish the Chapter 2 pass on section 7's evidence/discharge contract and the detailed models for sections 8, 9, 12 and 13, then proceed through the remaining rights.
+
+## 22 December 2026 — Chapter 2 follow-up findings
+
+- Added two open semantic findings to the audit: section 12's detailed model lists the subsection guarantees but does not yet encode their "includes" relationship to the umbrella rights; and the section 7 duty-discharge record is a conditional evidence implication, not a finding of applicability or discharge. The 108-cell matrix remains unassessed.
+- The Section 13 theorem-name correction exposed a stale reference in the section review log. That reference was updated, and the unnumbered-text validator now requires the corrected theorem names in U006. The Chapter 2 validator resolves review-log and clause-row anchors independently and rejects duplicate anchors; it does not yet prove semantic relevance or completeness of each clause mapping.
+- CI for the earlier Chapter 2 commit failed because the section review log still referenced the old Section 13 theorem names; the reference was corrected. Verification for the latest commit is pending.
+
+## 22 December 2026 — Preamble and Chapter 1 formalisation audit
+
+- Completed the first clause-level pass over all eleven Preamble audit records, all 24 numbered Chapter 1 clauses, and the three Chapter 1 unnumbered operative-text records for sections 2, 4 and 5.
+- Unified the Preamble acknowledgement representation: `PreamblePeopleDeclaration` now carries the canonical ordered `preambleAcknowledgements` list rather than four parallel proposition fields. Its completeness predicate binds the record to that list. P001 now maps specifically to the speaker field; P002–P005 map to the exact acknowledgement constructors. The Preamble validator now checks exact source-order catalogues for acknowledgements, purposes and closing invocations.
+- Removed the duplicate section 1 founding-value type/list. `section1FoundingElements` is now derived from the grouped catalogue. `RepublicFoundingStatus.valid` now binds the Republic's founding status to the canonical fourteen-value list, with an explicit theorem and audit anchor.
+- Replaced broad section 3 audit mappings with the exact citizenship fields for common citizenship, equal entitlement, equal duties, and the acquisition/loss/restoration legislative duty. The Chapter 1 validator now requires those clause-specific anchors.
+- Refined section 6(2): the duty model explicitly identifies indigenous languages as its target and preserves both statutory ends, without requiring proof that the ends have already been achieved. Removed the unused outcome-based legacy model.
+- Corrected section 6(3)(a): a two-entry list containing the same language twice no longer satisfies the constitutional minimum. Compliance requires at least two distinct official languages; Lean now exposes both the positive condition and a negative duplicate-entry theorem.
+- Refined section 6(4): the model expressly preserves the subsection (2) non-derogation clause and scopes parity of esteem/equitable treatment to all official languages. Removed the older, broader abstraction in favour of the clause-specific model.
+- Recorded a further source conflict in `CURRENT_LAW_SOURCE_AUDIT.md`: the Department of Justice Chapter 1 HTML page retrieved on 22 December 2026 still displays the pre-Eighteenth-Amendment eleven-language list and the former separate sign-language limb. It is not treated as the operative post-commencement wording.
+- The Preamble remains textual `MODELLED` / `HISTORICAL_SOURCE_ONLY`; all 24 Chapter 1 clauses remain `PARTIAL` / `HISTORICAL_SOURCE_ONLY`. No semantic or legal-currency promotion was made.
+- Intermediate CI attempts caught two audit-ledger column-alignment errors during these edits; both were traced to the TSV schema and corrected. The latest correction is commit `a9cee91f0fb5c985c5e7c92d885ed2470fbdb107`; its Lean workflow run `51158526619` was queued at the time of this update. The prior successful run `51154837157` verifies only the pre-audit baseline, not these latest changes.
+- Next: complete the Preamble/Chapter 1 review against the final passing CI result, then proceed to Chapter 2 with the same source-rule-model-proof method.
+
+## 22 December 2026 — Consolidated documentation and status audit
+
+- Audited the repository's public summary, inventory, milestone plan, Lean README, formalisation checklist, amendment register, commencement audit and reconnaissance report against the current replay matrix and Lean/validator anchors.
+- Confirmed 101 chronological effects across eighteen enacted amendment Acts. A18-01 and A18-02 capture the Eighteenth Amendment's section 6 substitutions and preserve the commencement discrepancy.
+- Confirmed A06-02/A06-03/A06-04 are `CURRENT_RULE_REPRESENTED` and guarded by explicit checks for the section 52(2), section 54 and section 58(1) models/proofs. A06-04 is classified narrowly as substitution of introductory words.
+- Corrected the stale closing statement in `AMENDMENT_REGISTER.md` that still described the replay as a first tranche covering only amendments one to five.
+- Updated repository-level and Lean-level status summaries, milestone records and inventory. Kept generated coverage reports untouched because they must be regenerated from their source ledgers using the repository scripts.
+- Reconfirmed the distinction between the 33 hash-pinned historical English source files and the still-incomplete provenance/hash register for external legal instruments and authorities.
+- CI status is not carried forward from an earlier commit: the latest documentation commit's Lean workflow must complete before this audit is called verified. No deployment is claimed.
+
+## 22 December 2026 — Formalisation reconnaissance and first-pass audit
+
+- Began a repository-wide audit from the formalisation foundations rather than adding another constitutional amendment tranche. Added `FORMALISATION_RECON_AUDIT.md` with the audited commit, measured baseline, assurance boundaries, findings and ordered audit method.
+- Inspected the historical source manifest, Preamble audit, all seventeen Lean source files, clause and schedule registers, ontology and mapping register, proof-dependency record, validation scripts and Lean CI workflow.
+- Recorded the current baseline: 1,700 clause/text records (64 MODELLED, 1,556 PARTIAL, 80 UNASSESSED), 243 separately UNASSESSED section-heading records, 1,579 numbered chapter-audit spans, 121 unnumbered spans and a separate 11-record Preamble audit. The English source snapshot is 33 pinned Markdown files at baseline commit `e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49`; it is historical, not a consolidated current-law text.
+- Confirmed that the latest Lean workflow for audited commit `e3961608af0114ce863e04ced78d61a53434ce60` passed (run `51154837157`). This confirms compilation and the configured guards, not semantic or legal completeness.
+- Identified the principal assurance risk: many Lean records carry `Prop`-valued fields and their validity predicates conjoin those fields; a number of theorems project assumptions rather than derive the legal condition from typed inputs. This can be appropriate for evidence and open-textured assessments, but must not be mistaken for a complete encoding of determinate rules.
+- Identified that current validators establish register integrity and source/declaration traceability, not the legal-semantic correctness of each declaration. The clause-path generator also relies on inferred Markdown indentation paths that still require editorial validation. The ontology and theorem-dependency maps are useful but not exhaustive at declaration level.
+- Corrected two documentation defects found during reconnaissance: `BUILD_AND_TRUST.md` now lists the full Lean CI guard sequence, and `AMENDMENT_COMMENCEMENT_AUDIT.md` now includes the Eighteenth Amendment and preserves the disputed 26 March/26 June 2026 commencement evidence.
+- No constitutional rule or model was rewritten during this reconnaissance tranche. The next audit begins with the Preamble and then proceeds through Chapter 1, sections 1–6, checking source text, rule components, Lean representation, proof substance and status promotion clause by clause.
+
+## Fourteenth Amendment chronological replay — implementation tranche (22 December 2026)
+
+- Added seven ordered effects (A14-01–A14-07) for sections 61, 62, 105 and 106, Schedule 3 Part B items 3–4, and repeal of the national/provincial Schedule 6A. The replay matrix now contains 81 effects across the First to Fourteenth Amendments.
+- Verified the Act's assent on 6 January 2009 and publication in Government Gazette 31791 on 9 January 2009. The Act delegated commencement to presidential proclamation; Proclamation R21, published in Gazette 32130 on 16 April 2009, fixed commencement for 17 April 2009. The Gazette date is not treated as the operative date.
+- Added a source-bounded Parliament model for the restored post-election-only NCOP delegation allocation, removal of party-composition-change recalculation and restoration of the ordinary delegate-term endpoint.
+- Added explicit repeal-state predicates for the Tenth Amendment's national/provincial floor-crossing Schedule 6A and removal of the related sections 105 and 106 qualifications. Preserved the distinction from the Eighth Amendment's municipal Schedule 6A, renumbered Schedule 6B and repealed separately by the Fifteenth Amendment.
+- Added a separate Schedule 3 Part B items 3–4 model: descending last-election vote totals, the qualifying-new-party democratic exception, and the distinct equal-surplus/equal-vote democratic tie-break.
+- Extended the chronological replay validator to require all seven Fourteenth Amendment effects, the 9 January 2009 Gazette date, 17 April 2009 commencement, source links and Lean proof anchors.
+- Full Lean CI passed on commit `36b7506ad0411ee4d1ee6feb95d4569167b65418` ([run 51150833537](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51150833537)): the Lean build and all repository guards, including the 18 instrument source-audit checks and 81-effect chronological replay validator, passed. Deployment pre-check passed and deployment was skipped ([run 51150834382](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51150834382)); no deployment is claimed. The remaining chronological replay is Amendments Fifteen to Eighteen. The three Sixth Amendment partial model gaps, broader current-law/precedent reconciliation, source-hash verification and independent legal review remain open.
+
+## Sixth Amendment chronological replay — bounded tranche (22 December 2026)
+
+- Replayed the Sixth Amendment Act 34 of 2001 as twenty ordered provision-level effects, covering sections 51, 52, 54, 58, 64, 86, 93, 110, 111, 128, 167, 168, 174–176, 178 and 230A, plus Schedule 2, Schedule 3 Part A item 9 and Schedule 6 item 16.
+- Used the official Government Gazette Act (Government Gazette 22853, published 21 November 2001) as the primary source. The Act's 20 numbered clauses are individually represented in the replay matrix; commencement is recorded as 21 November 2001.
+- Mapped current Lean anchors where identifiable, including first sittings, NCOP presiding authority, presidential and provincial election procedures, Deputy Minister appointment limits, judicial composition/appointments/tenure/JSC composition, municipal loans, Schedule 2 oath events, Schedule 3 rulemaking and the historical Schedule 6 judicial-office transition.
+- Explicitly left sections 52(2), 54 and 58(1) as PARTIAL_MODEL_GAP because no dedicated provision-specific declarations were identified in the current Lean modules. These are actionable formalisation gaps, not silently treated as covered by adjacent models.
+- Preserved the distinction between the 2001 historical rule and later Seventeenth Amendment changes to judicial offices, appointment routes, tenure and JSC composition. Schedule 6 item 16(7) is recorded as a completed historical transition, not a current appointment power.
+- Extended the amendment replay validator from 17 to 37 ordered effects and added guards for the Sixth Amendment's model anchors and explicit partial-gap classifications. Full Lean CI passed all 37 build jobs and the amendment validators on commit `af3a0a2ecb70046750f042f980f41ffb67fc0f52` ([run 51041054576](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51041054576)); deployment pre-check passed, while the deployment job was skipped ([run 51041055922](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51041055922)).
+- No ontology change was required: this tranche adds temporal/legal-instrument replay links to existing provision, institutional, model and proof concepts without introducing a new reusable concept.
+
+## Preamble — complete source-to-model formalisation (20 December 2026)
+
+- Replaced the prior catalogue-only treatment with a source-bounded model of the entire Preamble: the people of South Africa as the speaking/adopting subject; the four acknowledgements; adoption through freely elected representatives; adoption of the Constitution as the Republic's supreme law; the four purposes linked by "so as to"; and the seven closing invocation lines.
+- Added direct theorem anchors for the representative route, supreme-law adoption and preservation of all four purposes; added distinctness/cardinality proofs for the four acknowledgements, four purposes and seven closing invocations.
+- Kept the closing invocation as textual material and did not infer an enforceable religious duty or a condition of constitutional validity. The model does not turn historical acknowledgements into factual findings.
+- Added PREAMBLE_AUDIT.tsv with eleven source records covering all operative Preamble lines, plus scripts/check-preamble-audit.py to validate exact source boundaries, declaration links and status.
+- Wired the Preamble audit into the Lean CI workflow and documented its reproducible command in BUILD_AND_TRUST.md. Updated FORMALIZATION_STATUS.md.
+- Validation pending. Preamble source coverage is now separately audited; it is not included in the 1,700 section-clause/text aggregate.
+
+## Formalisation execution reset — Golden Path established (20 December 2026)
+
+- Reasserted the sole project objective: complete the source-traceable Lean formalisation of the Constitution of the Republic of South Africa, including operative amendments, schedules and annexures.
+- Added lean/GOLDEN_PATH.md as the controlling ordered execution plan, with explicit gates for canonical source coverage, semantic clause formalisation, schedules/annexures, chronological amendment replay, interpretive dependencies, proof integrity and final review.
+- Linked the Golden Path from the repository README and placed it at the top of FORMALIZATION_STATUS.md. The existing status checklist remains the detailed task ledger; it is subordinate to the ordered Golden Path and must not be treated as a collection of parallel workstreams.
+- Baseline remains 1,700 clause/text records: 1,556 PARTIAL, 64 MODELLED and 80 UNASSESSED. Structural indexing, module imports and CI success are not semantic completion.
+- Execution rule: work on the earliest open Golden Path gate; within semantic formalisation, proceed in canonical constitutional order and close each source unit before moving on. Section 161 remains a bounded Chapter 7 dependency, not a separate research programme or blocker to unrelated provisions.
+- No legal completion, current-law certification or milestone closure is claimed by this documentation change. Next substantive work is Gate 2, beginning with the earliest incomplete constitutional source unit.
+
+## Schedule 6 item 15 — exact transitional competence boundary (20 December 2026)
+
+- Tightened the competence predicate to an exact equivalence: the commencement-time national administering authority remains competent if and only if the legislation has not been assigned to a provincial executive and fewer than two years have elapsed.
+- Added direct proofs for pre-expiry continuation, immediate termination upon provincial assignment and the absolute two-year lapse.
+- Upgraded item 15 from PARTIAL to MODELLED. Whether a particular instrument fell outside Parliament's legislative power, the responsible authority at commencement and the occurrence of assignment remain historical evidence questions.
+
+## Validation — Schedule 6 item 14 assignment refinement (20 December 2026)
+
+- The refined item 14 model compiles and the Schedule 6 audit validator passes. The source's 10-day tabling deadline and both-Houses disapproval condition were retained after checking the exact source text; the model now also captures the necessity limits and exact pre-lapse savings.
+- Full 37-target Lean build and Schedule 6 audit validation passed: [50566085468](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50566085468); website deployment passed: [50566085935](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50566085935).
+
+## Schedule 6 item 14 — assignment necessity and disapproval savings (20 December 2026)
+
+- Refined the assignment model to express the necessity limits on amendment/adaptation, partial repeal/re-enactment and ancillary transfer regulation.
+- Preserved the source's 10-day tabling deadline and the requirement that both Houses disapprove before the proclamation or affected provision lapses.
+- Replaced broad savings shorthand with explicit preservation of anything done before lapse and of rights, privileges, obligations and liabilities acquired or incurred before lapse.
+- Added direct proof anchors for the complete assignment scope/necessity rule and each disapproval/savings branch. Item 14 remains PARTIAL pending actual proclamations, tabling dates, resolutions and temporal-effect evidence.
+
+## Validation — Schedule 6 expanded formalisation (20 December 2026)
+
+- The expanded item-level audit and model passed the full 37-target Lean build and schedule-coverage validator. Schedule 6 now has 17 MODELLED and 11 PARTIAL items; all 28 items and Annexures A–D remain source-indexed.
+- CI run [50565859644](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50565859644) passed; deployment [50565860690](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50565860690) passed.
+- All MODELLED statuses are source-bounded only. Historical events, instrument-specific application, and survival/repeal/current-law effects remain separate open gates.
+
+## Schedule 6 items 9–13 — national and provincial institutional transitions (20 December 2026)
+
+- Added a direct proof for item 9's national executive continuity, Annexure B temporary reading/deadline and former-senator Minister route.
+- Refined item 10 to distinguish former provincial membership, the former-constitution membership count plus former senators, and existing rules subject to amendment/repeal.
+- Refined item 11 into the three distinct former Schedule 2 application routes and the section 106(4) suspension until the second election.
+- Added direct proofs for item 12's Premier/Executive Council continuity and Annexure C expiry trigger, and item 13's section 143 compliance requirement.
+- Upgraded items 9–13 to MODELLED at the source-bounded clause level. Actual historical office-holders, election/vacancy records, provincial-constitution enactment and temporal endpoints remain external.
+- Schedule 6 now has seventeen MODELLED and eleven PARTIAL items.
+
+## Schedule 6 items 3 and 17–19 — contextual interpretation and transitional rules (20 December 2026)
+
+- Completed the item 3 reference-translation model: it now distinguishes legislation existing at commencement from remaining old-order legislation, preserves the territorial-area exclusion, item 9 and item 12 qualifications, and the national/provincial administration-dependent mappings.
+- Added direct proof anchors for item 17's pending-proceedings/justice exception, item 18's prosecuting-authority transition and item 19's oath non-repetition rule.
+- Upgraded items 3, 17, 18 and 19 to MODELLED at the source-bounded clause level. Application to particular instruments, proceedings, office-holders and historical oath evidence remains external.
+- Schedule 6 now has twelve MODELLED and sixteen PARTIAL items; all four annexures remain targeted PARTIAL models.
+
+## Schedule 6 item 2 — existing-law continuity and application scope (20 December 2026)
+
+- Refined ExistingLawContinuity so old-order legislation may have wider territorial or other application only where subsequently amended to do so; the previous model incorrectly treated non-expansion as unconditional.
+- Added a direct theorem for the full item 2 rule: continuation versus amendment/repeal, constitutional consistency, the conditional application limit and continuity of the previously responsible administering authority.
+- Upgraded item 2 to MODELLED at the source-bounded clause level. Instrument-specific survival, amendment history, administration and current legal effect remain open.
+- Schedule 6 now has eight MODELLED and twenty PARTIAL items.
+
+## Schedule 6 items 27–28 — safekeeping and state-property registration (20 December 2026)
+
+- Added direct theorem anchors for the protection of pre-commencement Acts' safekeeping arrangements and the mandatory registration/no-charge consequences following a competent vesting certificate.
+- Upgraded items 27 and 28 to MODELLED at the source-bounded clause level; actual property certificates, title-register entries and current custody arrangements remain fact/current-law verification tasks.
+- Schedule 6 now has seven MODELLED and twenty-one PARTIAL items; all four annexures remain targeted PARTIAL models.
 
-### M6 — Integrated legal and source-to-model recheck
-**Status: NOT STARTED**
+## Schedule 6 item 1 — definitions and contextual qualifier (20 December 2026)
+
+- Refined Schedule6Definitions to include the global "unless inconsistent with context" qualification, the Republic-territory element of "homeland", its pre-previous-Constitution legislative status, and the four defined terms.
+- Added a direct theorem anchor proving all definition components are present in a valid model.
+- Upgraded item 1 from PARTIAL to MODELLED at the source-bounded clause level. Context-specific interpretation in individual historical instruments and current legal effect remain outside this model.
+- Together with the strengthened item 7 table, Schedule 6 now has five MODELLED and twenty-three PARTIAL items; Annexures A–D remain targeted PARTIAL models.
 
-- [ ] Recheck every provision against the frozen current-law baseline.
-- [ ] Recheck every amendment effect, commencement date and temporal transition.
-- [ ] Recheck every material authority proposition and citation pinpoint.
-- [ ] Reconcile source-to-model coverage and ensure no orphaned source or model declarations.
-- [ ] Review all known discrepancies, disputed points, gaps and external blockers.
-- [ ] Perform an independent second-pass review of high-impact rights, institutional powers, amendment rules and constitutional procedures.
-- [ ] Confirm that every conclusion is limited to its premises and the model's stated scope.
+## Schedule 6 item 7 — initial NCOP delegation table verification (20 December 2026)
+
+- Expanded the item 7 audit mapping to include the explicit nine-province numeric table, its validity predicate and all existing kernel-checked theorems.
+- Verified table cardinality, unique province coverage, no duplicate party rows, six permanent plus four special delegates per province, 54 permanent delegates, 36 special delegates and 90 total.
+- Narrowed the unresolved gap to actual historical party-seat basis, nomination/appointment evidence, first-term operation and temporal endpoint application. The item remains PARTIAL / NOT_A_CURRENT_LAW_AUDIT.
 
-**Acceptance:** signed-off, reproducible integrated audit with a disposition for every inventory item and no unreported critical mismatch between current law, source corpus and formal model.
+## Validation — Schedule 3 integrated election and delegation models (20 December 2026)
 
-### M7 — Documentation, public presentation and release
-**Status: NOT STARTED**
+- The integrated Schedule3ElectionProcess and NCOPProvincialDelegationAllocation compile in the full 37-target build.
+- The Schedule 3 coverage guard validates all thirteen item-level audit rows against their exact source spans and Lean declarations; all retain PARTIAL / NOT_A_CURRENT_LAW_AUDIT.
+- Full Lean build and repository guards passed: [50565016712](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50565016712); website deployment passed: [50565017363](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50565017363).
+- Remaining work is substantive rather than merely enumerative: iterative election termination, candidate/meeting evidence, global residual-seat ordering, actual rule instruments and current-law analysis.
 
-- [ ] Bring README, formalisation status, progress, coverage reports and source/authority documentation into alignment.
-- [ ] Ensure public website explanations distinguish text, current law, interpretation, model and proof.
-- [ ] Publish clear coverage and limitation summaries without overstating completeness.
-- [ ] Verify navigation links, generated reports, downloadable source material and build instructions.
-- [ ] Run final CI and reproduce the release build from a clean checkout.
-- [ ] Tag or otherwise record the completed baseline and audit evidence.
+## Schedule 3 — integrated election process and delegation allocation (20 December 2026)
 
-**Acceptance:** public and technical documentation agree with the verified repository state; release claims are evidence-backed; the final source/model/audit baseline is reproducible.
+- Added a Schedule3CoveredElection-to-forum mapping for all eight constitutional office election types.
+- Added forum-specific signatory identity/authorisation predicates and tied them to the nomination record, prescribed form and written candidate acceptance.
+- Added an integrated Schedule3ElectionProcess binding the meeting, presiding authority, applicable constitutional candidate-eligibility gate, nomination call/announcement/no-debate duties and exclusive single-candidate/contested-election branches.
+- Retained explicit contested-election majority, secret-ballot, elimination, tie-break and seven-day further-meeting semantics; iterative termination and complete candidate-by-candidate tallies remain open.
+- Added per-party quota bounds and a complete Part B aggregate allocation model requiring base and residual allocations to sum to ten delegates; evidence that the input party set is complete and global residual ranking remains open.
+- Updated all thirteen Schedule 3 audit rows to the integrated models and precise remaining limitations. All remain PARTIAL / NOT_A_CURRENT_LAW_AUDIT pending validation and legal review.
 
-## Existing work to carry forward
+## Validation — Schedule 2 complete oath-event binding (20 December 2026)
 
-The repository already contains substantial work: a pinned historical English corpus; chapter-level clause audits; amendment, source, interpretation and case-law registers; coverage and review logs; Lean models and theorem anchors; CI guards; and a current-law source audit. These are inputs to the milestones, not proof that the corresponding milestone is complete.
+- All six Schedule 2 items now trace through Schedule2OathEvent, binding the office-specific commitment, oath/affirmation invocation, administering authority, judicial-court context and required Assembly presence.
+- Direct theorem anchors cover the executive-office authority route, legislative vacancy alternative, new-Chief-Justice fallback order, other judicial officers under national law and oath-only closing words.
+- Full 37-target Lean build and repository validation passed: [50564714315](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50564714315); website deployment passed: [50564715017](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50564715017).
+- Actual performance by individual office-holders and current-law/doctrinal reconciliation remain outside the formal text model.
 
-Known open work includes (at minimum): complete current-law comparison; full semantic treatment of clause inventories still marked PARTIAL or UNASSESSED; review of all unnumbered source spans; remaining contextual section 7(2) assessments; exhaustive declaration-level dependency analysis; and the integrated second-pass audit. The detailed records in `lean/` govern exact work-item status.
+## Schedule 2 — complete oath-event binding (20 December 2026)
 
-## Session close-out checklist
+- Added event-level theorem anchors that bind each Schedule 2 office to the correct commitment record, distinguish oath from solemn affirmation, and prove the prescribed administering-authority routes.
+- Explicitly anchored the President/Deputy President presence requirement, legislative-member vacancy alternative, new-Chief-Justice swearing route and national-law route for other judicial officers.
+- Updated all six Schedule 2 audit rows and the schedule coverage register. The formal model now binds the complete event structure; current-law certification and proof that a particular office-holder actually took the oath remain open.
+- Validation pending.
 
-- [ ] Update the relevant chapter audit and canonical registers.
-- [ ] Update `lean/PROGRESS.md` and this plan.
-- [ ] Update or close the associated GitHub Issue(s).
-- [ ] Record commit and CI evidence.
-- [ ] State the next unblocked golden-path task.
+## Schedule 1 — National Flag illustration review (20 December 2026)
 
-- [x] Section 42(5): preserve the President's permissive 'may', extraordinary sitting, 'at any time', and special-business purpose as distinct formal elements. Lean CI run 1966 and deployment run 2168 passed; clause remains PARTIAL pending broader review/current-law reconciliation.
+- Retrieved and visually inspected the exact repository illustration referenced by en/schedule-1.md. The monochrome diagram labels all six prescribed colours and qualitatively matches the flag's Y-band orientation, hoist-side triangle, edging and upper/lower band arrangement.
+- Updated all six Schedule 1 audit limitations to distinguish visual correspondence from exact geometric proof. Ratios remain text-derived; the raster is not treated as a scale-certified source, and monochrome labels do not certify pigment or colour-space values.
+- Schedule 1 remains MODELLED at clause level, but its current-law certification and technical geometric tolerances remain open.
 
-- [x] Section 42(6): represent the Cape Town default and the alternative Act route separately, preserving both section 76(1) and 76(5) cross-references. Lean CI run 1973 and deployment run 2175 passed; clause remains PARTIAL pending broader review/current-law reconciliation.
+## Validation — heading boundary guards and ontology mapping (20 December 2026)
 
-- [x] Section 43(1): represent national, provincial and local legislative authority vesting separately, retaining the section 44, 104 and 156 cross-references. Lean CI run 1980 and deployment run 2182 passed; clause remains PARTIAL pending broader review/current-law reconciliation.
+- The corrected source-index guard now confirms all 243 constitutional section headings are located or explicitly title-mapped; zero section records remain SOURCE_HEADING_MISSING_OR_DEFECTIVE. Six known malformed/misnumbered headings remain explicitly classified and guarded: Sections 36, 52, 95, 146, 192 and 226.
+- Added regression checks for the exact Section 95, 146 and 226 source boundaries and numbered-clause counts, excluding separately classified metadata spans.
+- Expanded ontology mapping descriptions for the Executive, Provinces, Local Government, Judiciary and Chapters 9–14 modules to cover their material institutions, powers, duties, procedures and proof anchors. The mapping validator rejected tags not annotated in the source modules; those tags were removed rather than weakening the validator. The final mapping uses only source-declared ontology concepts.
+- Full 37-target Lean build, source-index, ontology, audit, remediation and repository validation passed: [50564347997](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50564347997). Website deployment passed: [50564348845](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50564348845).
 
-- [x] Section 44(1): distinguish the National Assembly and NCOP's enumerated legislative powers, preserving Schedule 5 and sections 74–76 qualifications. Lean CI run 1987 and deployment run 2189 passed; clause remains PARTIAL pending broader review/current-law reconciliation.
+## Validation guard correction — source-heading boundary checks (20 December 2026)
 
-- [x] Section 44(2): formalise the permissive Schedule 5 intervention power, section 76(1) route, necessity condition and five enumerated grounds, including both elements of the fifth ground. Lean CI run 1996 and deployment run 2198 passed; clause remains PARTIAL pending broader review/current-law reconciliation.
+- The first run after adding regression guards for all three title-mapped headings passed Lean and all chapter audit checks but failed the new Section 226 clause-count assertion because it included two source-metadata text spans alongside the eight numbered clauses.
+- Corrected the guard to count only numbered clause paths, excluding metadata rows where clause_path equals text. The Section 226 source register remains unchanged: eight numbered clauses plus two separately classified metadata spans.
+- The Section 95 source-index/audit changes are implemented and Chapter 5 audit/remediation parity is 97/97; final full CI and deployment after the guard correction are pending.
 
-- [x] Section 44(3): formalise the Schedule 4 incidental-legislation classification, preserving the alternative reasonable-necessity/incidence bases and the effective-exercise relationship. Lean CI run 2004 and deployment run 2206 passed; clause remains PARTIAL pending interpretive and current-law review.
+## Validation — Section 95 source-heading correction (20 December 2026)
 
+- Resolved the malformed "95 Oath or affirmation" heading by exact title, preserving the omitted period as a source defect rather than changing the source text.
+- Reassigned the oath clause from Section 94(2) to Section 95(1); Section 94 now has one clause and Section 95 one clause. The Chapter 5 audit/remediation ledger has 97 rows with exact declaration parity.
+- Full 37-target Lean build, source-index and repository validators passed: [50563998197](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50563998197); deployment passed: [50563998845](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50563998845).
 
-- [x] Section 44(4): formalise Parliament's constitutional constraints in the context of exercising legislative authority, keeping “bound only by”, “in accordance with” and “within the limits of” distinct. Lean CI run 2007 passed for implementation; after correcting remediation-queue column alignment, run 2012 passed and deployment 2214 succeeded. Clause remains PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law and independent legal review.
+## Source-index correction — Section 95 oath heading (20 December 2026)
 
-- [x] Section 45: clause-specific formalisation of 45(1), paragraphs (a)–(d), their enumerated subparagraphs, and 45(2). Lean CI run 2022 and deployment 2224 passed. Remains PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
+- The English source heading is "95 Oath or affirmation": the section number is present but the required period is omitted. The source-index generator now resolves the unique heading by title and retains the punctuation defect as an explicit source-mapping status.
+- Reassigned the sole oath clause from Section 94(2) to Section 95(1), reset its clause path, and mapped it to the existing ExecutiveMemberOath model and direct pre-function oath theorem. Section 94 now contains only its actual continuation clause.
+- Updated the generated source-coverage record and synchronised Chapter 5 audit/remediation rows. Validation pending.
+
+## Validation — Sections 146–150 source-index and clause-path repair (20 December 2026)
+
+- The English source heading for Section 146 omits its number. The source-index generator now resolves the unique title "Conflicts between national and provincial legislation" while preserving the defect as a heading-number omission; the enacted/source text was not altered.
+- Reassigned 22 clauses previously attributed to Section 145 to Section 146, resetting their paths to the actual subsection/paragraph hierarchy. Section 145 now has its three actual clauses; Section 146 has 22.
+- Mapped all 22 Section 146 audit rows to the existing NationalProvincialConflictTest model and the targeted Section 146 theorem anchors. Updated the matching remediation rows; all 288 Chapter 6 audit/queue records have exact parity.
+- Full 37-target Lean build, generated source-index checks and repository guards passed: [50563793542](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50563793542). Website deployment passed: [50563794122](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50563794122).
+- All clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law, authority and independent legal review.
+
+## Source-index correction — Section 146 heading and clause boundary (20 December 2026)
+
+- Reconciled the unnumbered English heading "Conflicts between national and provincial legislation" to Section 146 by its unique title, while preserving the heading-number omission as a source-provenance defect.
+- Reassigned the 22 operative clause spans previously attributed to Section 145 to Section 146, resetting clause paths to the correct subsection/paragraph hierarchy (146(1)–(8), including nested grounds and six Section 146(2)(c) purposes).
+- Mapped the clauses to the existing detailed NationalProvincialConflictTest model and its Section 146 theorem anchors; synchronised the Chapter 6 audit and remediation queue.
+- Updated the generated coverage records and heading validator to retain the missing-number status without fabricating source text. All records remain PARTIAL / HISTORICAL_SOURCE_ONLY; validation pending.
+
+## Validation — Chapter 13 and Section 226 source-index correction (20 December 2026)
+
+- The Finance model corrections passed the full 37-target Lean build and repository guards.
+- Section 226's unnumbered English heading is now resolved by its unique title in the source-index generator. The defect remains explicitly classified as a heading-number omission; the source text itself was not altered.
+- Reassigned all eight Provincial Revenue Fund clauses and the two related amendment/commencement metadata spans from the erroneous Section 225 boundary to Section 226. Section 225 now correctly maps only the Reserve Bank powers paragraph; Section 226 has eight numbered audit rows.
+- Corrected Chapter 13 provision-specific declaration mappings; all 112 audit rows have matching remediation traces and remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Lean validation [50563534917](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50563534917); deployment [50563535581](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50563535581).
+
+## Source-index correction — Section 226 heading (20 December 2026)
+
+- Reconciled the unnumbered English Markdown heading "Provincial Revenue Funds" to constitutional Section 226 by its unique title, without altering the source text. The generated index now preserves the defect as a heading-number omission while assigning the correct section boundary.
+- Reassigned the eight Section 226 operative clause rows previously misattributed to Section 225, and reassigned the two associated amendment/commencement metadata spans in the unnumbered register.
+- Updated Chapter 13 audit/remediation rows and generated coverage records so Section 225 contains its actual Reserve Bank powers paragraph and Section 226 contains the Provincial Revenue Funds provisions.
+- The total numbered-clause and unnumbered-source span counts remain unchanged; full generator, source coverage, Chapter 13 audit and remediation validators are pending.
+
+## Validation — Chapter 12 Sections 211–212 (20 December 2026)
+
+- The Section 211(2) temporal-scope field was added to the structure after CI caught the missing declaration field; the existing validity predicate and theorem anchors now compile against the actual structure.
+- Full 37-target Lean build, Chapter 12 audit checks and repository guards passed; website deployment passed. Lean run [50563020597](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50563020597); deployment [50563021275](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50563021275).
+- Chapter 12's formalisation increment is closed. Determining customary-law applicability, conflicts and current-law currency remain open legal-review tasks.
+
+## Latest increment — Chapter 13 finance-model corrections (20 December 2026)
+
+- Corrected National and Provincial Revenue Fund withdrawal rules: appropriation and authorised direct charge are alternatives, not cumulative conditions imposed on each withdrawal.
+- Corrected Section 229 modelling: the five-criterion division duty is conditional on overlapping municipal fiscal powers/functions in the same area; consultation and consideration of FFC recommendations are conditional on enactment of national legislation under the section. Revenue sharing remains a permissive possibility, not a mandatory compliance condition.
+- Added direct proof anchors for the Section 213 and 226 withdrawal alternatives, Section 229 overlap/consultation conditions and Section 217's five procurement principles.
+- Replaced the generic/incorrect Chapter 13 clause declaration mappings with provision-specific Finance model declarations across all existing audit and remediation rows. Section 226 is present in the generated audit: its unnumbered title is uniquely mapped to the canonical provision, with eight operative clause rows and two metadata spans. This is a heading-number omission, not a missing-source gap.
+- All existing clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN. Validation pending; no Lean or repository pass is claimed.
+
+## Validation — Chapter 11 Sections 198–210 (20 December 2026)
+
+- The corrected Section 201/203 notification requirements compiled successfully in the full 37-target Lean build.
+- Chapter 11 clause-audit checks and repository guards passed; the Chapter 11 audit/remediation declaration mappings have exact parity across all 72 rows.
+- Website deployment passed: Lean run [50562852703](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50562852703); deployment [50562853289](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50562853289).
+- Chapter 11's formalisation increment is closed. Current-law, factual application and independent legal review remain separate open gates.
+
+## Latest increment — Chapter 12, Sections 211–212 formalisation (20 December 2026)
+
+- Extended the Section 211(2) traditional-authority model to retain the express reference to amendments and repeal of applicable legislation or customs.
+- Added direct theorem anchors for constitutional recognition of traditional leadership; the temporal scope of applicable customary law/legislation; judicial application of customary law subject to the Constitution and specific legislation; and the permissive local role and differentiated national/provincial legislative authority for houses and councils.
+- Updated all existing Chapter 12 clause-audit and remediation declaration mappings. Existing records remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN; the model does not decide when customary law is applicable or resolve factual conflicts between customary law, legislation and the Constitution.
+- No ontology expansion was required. Validation pending; no build pass is claimed.
+
+## Latest increment — Chapter 11, Sections 198–210 formalisation and defect correction (20 December 2026)
+
+- Corrected Section 201(3) modelling: prompt and appropriately detailed notice to Parliament is now mandatory for every covered deployment; the first-seven-days non-sitting condition adds the oversight-committee notification rather than displacing Parliament's notification.
+- Corrected Section 203(1) modelling by adding prompt and appropriately detailed Parliamentary notification as an express validity requirement for a state-of-national-defence declaration.
+- Added direct Lean theorem anchors for the Section 198 national-security principles; Section 199 service classes and conduct rules; defence mandate, political responsibility, deployment, command and national-defence declaration; police objects/framework, national policy, provincial oversight and commissioner control; civilian police secretariat; intelligence establishment and civilian oversight.
+- Updated existing Chapter 11 clause-audit and remediation declaration mappings by section. All clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN; no current-law or factual-compliance claim is made.
+- Validation pending; no Lean or repository pass is claimed.
+
+## Validation repair — Chapter 9 ontology mapping (20 December 2026)
+
+- Corrected ontology mapping MAP-026 after CI identified four undeclared concept identifiers. The mapping now uses only the four canonical ontology concepts already registered for the Chapter 9 module; the ontology validator was not weakened and no concepts were fabricated.
+- The corrected Chapter 9 increment passed the full 37-target Lean build, Chapter 9 clause audit, repository validation suite and website deployment: Lean run [50562580746](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50562580746); deployment [50562581345](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50562581345).
+- Chapter 9 Sections 188–194 milestone is therefore closed for this formalisation increment. Its legal-currency and independent-review gates remain open; this is not a claim that the clauses are legally complete.
+
+## Latest increment — Chapter 10, Sections 195–197 proof coverage (20 December 2026)
+
+- Added direct Lean theorem anchors for the nine enumerated Section 195 values, all twelve represented service-standard limbs, the scope and legislative framework, and conditional regulation of policy appointments.
+- Added Section 196 anchors for the single independent Commission, protection and non-interference, accountability and annual reporting; its listed oversight and grievance functions; the 14-member national/provincial composition; proportional committee recommendation and majority approval routes; and commissioner eligibility, tenure and removal conditions.
+- Added Section 197 anchors for public-service structure, lawful-policy execution, employment conditions and pension, political neutrality, and provincial personnel administration within uniform norms.
+- Updated the Chapter 10 clause audit and corresponding remediation queue declaration traces for all 63 existing clause records. Every affected row remains PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN; these proofs do not establish factual administrative compliance or current-law currency.
+- Existing model fields that overlap with Section 195 standards are not reclassified as independent Section 197 constitutional text; the Section 197 political-neutrality/provincial-control model remains separately anchored.
+- Ontology expansion was not needed. The prior Chapter 9 mapping regression was repaired by restricting MAP-026 to concepts actually registered in the canonical ontology; validation is running separately.
+- Lean and repository validation for this Chapter 10 increment is pending; no pass is claimed.
+
+## Latest increment — Chapter 9, Sections 188–194 formalisation (20 December 2026)
+
+- Extended the Auditor-General model to include the additional national-legislation powers limb in Section 188(4); added direct proofs for the mandatory audit remit, the two alternative discretionary-audit gateways, report recipients/publication and the statutory-powers limb.
+- Added the Section 189 proof anchor for the inclusive five-to-ten-year term bounds and non-renewability.
+- Extended the Electoral Commission function model to include additional national-legislation powers; added proof anchors for election management, free/fair elections, the reasonably-short statutory result deadline and Section 191's minimum composition/statutory term requirements.
+- Added Section 193 proof anchors for baseline qualifications, commission representivity as a consideration (not a quota), the Auditor-General's specialised-knowledge due-regard requirement, category-specific Assembly thresholds, proportional committee nomination and presidential appointment.
+- Added Section 194 proof anchors for specified removal grounds and committee findings, the distinct two-thirds/majority Assembly thresholds, permissive suspension after proceedings commence, and mandatory presidential removal after the resolution.
+- Updated every existing Chapter 9 audit row and matching remediation-queue row for Sections 188, 190, 193 and 194 with the new declaration anchors. No audit rows were fabricated for Sections 189 or 191 because the current source-derived audit does not contain them; Section 192 remains blocked by the known duplicated/misnumbered source heading and requires provenance correction.
+- No ontology expansion was required: existing institution, legal-standard, procedure, competence and duty concepts cover the refined structures.
+- All affected rows remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN. Full Lean and repository validation is pending; no pass is claimed.
+
+## Latest increment — Chapter 7, Sections 154–157 proof coverage (20 December 2026)
+
+- Section 154 now has direct theorem anchors for intergovernmental capacity support and the prior-publication/representation requirements for affected draft legislation.
+- Section 155 now has proof anchors for the national municipality-establishment framework, the equitable and sustainable service-delivery constraint on category B/C power division, and provincial establishment, monitoring and capacity-support duties.
+- Section 156 now exposes the selected competence basis and the conditional agreement/conditions requirement for assignment of Schedule 4 Part A or Schedule 5 Part A administration.
+- Section 157 now has proof anchors for the proportional electoral framework, independent ward delimitation where ward representation is used, and the national-law/fair-representation conditions for appointed Council members.
+- Updated the Chapter 7 clause audit and matching remediation-queue declaration mappings for all 40 clause records in Sections 154–157. Records remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN; the new theorem anchors do not establish factual compliance or current-law currency.
+- No ontology change was required: the existing institution, competence, duty, procedure and formal-model concepts remain sufficient for this increment.
+- Lean CI validation is pending; no build pass is claimed until the workflow completes.
+
+## Latest increment — Chapter 7, Sections 151–153 direct proof anchors (20 December 2026)
+
+- Added direct theorem anchors for Section 151's whole-Republic municipal establishment, authority vested in Municipal Councils, self-government subject to higher law, and protection against higher-sphere compromise or impediment.
+- Added a structural proof that Section 152 enumerates five constitutional objects.
+- Added a conjunctive proof anchor for Section 153's three developmental duties, retaining the financial and administrative capacity qualification in the underlying model.
+- No new ontology terms were needed: the existing institution, competence, duty and legal-norm concepts cover this increment.
+- The Chapter 7 clause audit already maps the relevant source spans to the existing section-level declarations; the new theorems strengthen proof coverage without changing audit scope or overstating clause completeness.
+- All affected Chapter 7 records remain PARTIAL / HISTORICAL_SOURCE_ONLY. Current-law reconciliation and independent legal review remain outstanding.
+- Validation is pending the CI run triggered by this increment; no technical pass is claimed until that run completes.
+
+## Latest increment — Chapter 6, Sections 116–118 internal rules, privilege and public access (20 December 2026)
+
+- Section 116 is now split into a dedicated internal-arrangements model. It preserves the legislature's permissive control of internal arrangements and rule-making; the four due-regard considerations; all six mandatory committee-rule attributes; minority-party participation in both legislature and committee proceedings with democratic consistency; financial and administrative assistance to each represented party in proportion to representation; the effectiveness purpose for each party and its leader; and recognition of the largest opposition party's leader.
+- Section 117 is now a separate privilege model. It expressly identifies members and permanent NCOP delegates as protected persons; retains freedom of speech subject to rules and orders; separates civil/criminal proceedings, arrest, imprisonment and damages protections; covers things said, produced or submitted and anything revealed as a result; preserves the national-legislation route for additional privileges; and records the direct Provincial Revenue Fund charge for members' salaries, allowances and benefits.
+- Section 118 is now a separate public-access model. It distinguishes public involvement, meaningful opportunity and enabling measures; open business and public legislative/committee sittings; reasonable measures for public/media access, searching, refusal of entry and removal; and the narrow reasonable-and-justifiable exception for excluding the public from committee sittings.
+- Retained the bounded Doctors for Life theorem for the meaningful-opportunity and enabling-measures floor; it does not purport to decide the full fact-sensitive reasonableness of a particular process.
+- Added direct theorem anchors for the operative Section 116 rule categories, Section 117 holders/liabilities/material/financial provisions, and Section 118 participation/open-access/security/exclusion rules.
+- Updated all 21 clause-audit and matching remediation-queue rows for Sections 116–118. Across Sections 106–118, all 75 affected audit and queue declaration mappings were checked and match exactly.
+- Ontology review: the existing internal arrangement, privilege, immunity, public participation, procedure and legal-source concepts remain sufficient; no ontology expansion was warranted.
+- Validation: intermediate Lean builds exposed proof-pattern arity errors and a missing explicit immunity-holder result; both were corrected. Final CI [50547103558](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50547103558) passed all 37 default Lean targets and repository guards. All Sections 116–118 rows remain PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
+
+## Latest increment — Chapter 6, Sections 112–115 provincial voting, delegate participation, oversight and evidence (20 December 2026)
+
+- Section 112: corrected the Bill/amendment quorum to a strict majority of the full membership present (more than half), retained the one-third threshold for other questions, and made all subsection (1) rules conditional on the Constitution not providing otherwise.
+- Section 112: represented the majority-of-votes-cast outcome using the ordinary vote counts and the presiding member's separately represented deciding vote. Equal votes require the presiding member to decide; the deciding vote must select one side and is confined to a tie. The presiding member has no ordinary deliberative vote; the exceptional deliberative-vote permission is tied to a question requiring at least two-thirds support.
+- Section 113: completed the omitted power allowing the provincial legislature to require permanent NCOP delegates to attend its meetings or committees, while preserving delegates' attendance/speaking rights and prohibition on voting.
+- Sections 114–115: expanded the model to distinguish all provincial legislative powers, the mandatory accountability and oversight mechanism categories, legislature/committee scope, summons to appear, evidence on oath/affirmation, document production, reports from persons or provincial institutions, the source and subject-matter limits on compulsion, and receipt of interested persons' petitions, representations and submissions.
+- Added direct theorem anchors for the quorum thresholds, majority outcome, deciding-vote conditions, two-thirds deliberative-vote permission, delegate attendance, legislative oversight categories and each evidence/information power.
+- Updated all 21 audit and remediation-queue rows for Sections 112–115. Across Sections 106–115, all 54 affected audit and queue declaration mappings now match exactly.
+- Ontology review: existing voting, legislative authority, participation, oversight, evidence, procedure and legal-source concepts suffice; no ontology expansion was warranted.
+- Validation: the final synchronized run [50546680547](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50546680547) passed all 37 default Lean targets and repository guards. The paired audit/queue state is synchronized. Coverage remains PARTIAL / HISTORICAL_SOURCE_ONLY; current-law reconciliation and independent legal review remain outstanding.
+
+## Latest increment — Chapter 6, Sections 107–111 oath, election cycle, dissolution and presiding officers (20 December 2026)
+
+- Section 107: separated the two required commitments (faithfulness to the Republic and obedience to the Constitution) from the Schedule 2 form requirement; all must precede the beginning of legislative functions.
+- Section 108: formalised the five-year term; the Premier's proclamation duty and 90-day election deadline; the express permission to issue the proclamation before or after term expiry; the President's repeat-election duty with distinct 90-day anchors for the two alternative triggers; and caretaker competence from dissolution/expiry through the day before polling.
+- Section 109: retained the mandatory character of both dissolution duties. The Premier's route requires a resolution supported by more than half of the legislature's full membership and at least three years since election. The Acting Premier's route separately requires a Premier-office vacancy and failure to elect a successor within 30 days after that vacancy.
+- Section 110: represented the first-sitting 14-day limit and judge designated by the Chief Justice; the legislature's authority over other sittings and recess periods; the Premier's permissive extraordinary-sitting power, including “at any time” and special-business limits; and the legislature's ordinary sitting-place power.
+- Section 111: represented the Speaker/Deputy Speaker election trigger and membership restriction; distinct presiding authority for the two elections; Schedule 3 Part A incorporation; removal by resolution with a majority of the legislature's total membership present; and the permissive election of additional presiding officers under rules and orders.
+- Added direct theorem anchors for each operative clause group. Replaced the former Section 111 removal-presence boolean with a numeric strict-majority-of-total-membership predicate, avoiding confusion with a majority vote.
+- Updated all 19 clause-audit rows and matching remediation-queue rows for Sections 107–111. The audit and queue declaration mappings were checked for exact agreement. All rows remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Ontology review: existing oath, procedure, legislative office, competence, timing and legal-source concepts suffice; no ontology expansion was warranted.
+- Validation: the corrected Section 109–111 model compiled in CI [50546077746](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50546077746). The first audit-only commit correctly failed the queue trace guard; after the paired queue update, CI [50546117582](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50546117582) passed all 37 Lean build targets and repository guards. The earlier Section 107–108 model build also passed in [50545905172](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50545905172).
+
+## Latest increment — Chapter 6, Section 106 provincial legislature membership (20 December 2026)
+
+- Reworked the Section 106 membership model against the pinned source text. Eligibility now distinguishes citizenship and qualification to vote for the National Assembly from qualification to be an Assembly member.
+- Split the paid-state-service trigger into appointment by the state or service of the state, together with remuneration; retained the Premier/Executive Council exception and the separate compatible-office plus national-legislation declaration requirements.
+- Kept the three incompatible memberships distinct; represented unrehabilitated insolvency and a court declaration by a court of the Republic as separate exclusions.
+- Preserved every criminal-disqualification element: the post-commencement conviction trigger, sentence exceeding 12 months, absence of a fine option, domestic or equivalent foreign conduct, appeal-finality condition, and five years from completion of sentence.
+- Restricted the subsection (2) candidacy exception to the exclusions in subsection (1)(a) and (b); the (1)(c)–(e) exclusions remain, and national-legislation limits/conditions are explicit.
+- Modelled all three subsection (3) membership-loss grounds. Unauthorised absence is not sufficient by itself: the legislature's rules and orders must prescribe loss for the relevant circumstances. Subsection (4) separately requires a vacancy to be filled under national legislation without inventing that statute's mechanism.
+- Added direct theorem anchors for voter qualification, paid-service exceptions, incompatible memberships, insolvency, court declaration, criminal-disqualification timing, candidate conditions, membership-loss grounds, the rules-dependent absence condition and statutory vacancy filling.
+- Updated all 14 Section 106 clause-audit rows and all 14 matching remediation-queue rows to the clause-specific declarations and proof anchors. Rows remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Ontology review: existing eligibility, disqualification, membership, legislative procedure and legal-source concepts suffice; no ontology expansion was warranted.
+- Validation: early CI runs exposed two Lean proof-projection errors in the new paid-service and candidate-condition theorems. Both were corrected; final Lean CI [50545710032](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50545710032) passed all 37 default Lean build targets and the workflow's repository guards. No current-law or independent legal review is implied.
+
+## Validation reconciliation — Chapter 6 Sections 103–105 (19 December 2026)
+
+- Section 103 and Section 104 Lean models and repository validators passed in CI run [50544439161](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50544439161), commit `a4ad0c3`. This run also validated the corrected Section 102 resignation proof in the Executive module.
+- Section 105 Lean model passed in CI run [50544495680](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50544495680), commit `a41bdc9`.
+- The intermediate audit-only commit failed the remediation-queue trace check because the audit had been updated before its paired queue update. The queue was synchronised in `d7c2c27`; CI run [50544518707](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50544518707) then passed the Lean build and all repository validators.
+- The complete documentation state at commit `45df737` also passed CI run [50544531450](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50544531450).
+- These results establish technical compilation and repository-ledger validation only. Sections 103–105 remain PARTIAL / HISTORICAL_SOURCE_ONLY pending authoritative current-law reconciliation and independent legal review.
+
+## Latest increment — Chapter 6, Section 105 provincial legislature composition and election (19 December 2026)
+
+- Added direct proof anchors for each Section 105(1) electoral-system condition: national prescription, use of the province's segment of the common voters roll, minimum voting age of 18, and general proportional representation.
+- Added separate proof anchors for the 30–80 membership range and the national-legislation membership formula requirement in subsection (2).
+- Updated all six Section 105 clause-audit rows and all six matching remediation-queue declaration mappings.
+- The model preserves the Constitution's qualification “in general” for proportional representation and does not invent the content of the national electoral system or membership formula.
+- Ontology review: existing election, representation, competence and legal-source concepts suffice.
+- Validation: Section 104's module compiled in an earlier full build, but the full build was blocked by the separate Section 102 proof projection, now corrected in `6f2ea69`. The current Section 103–105 full build and repository validators are pending. Do not mark these increments technically verified until the latest run passes.
+
+## Validation correction — Section 102 proof projection (19 December 2026)
+
+- The Section 104 module compiled successfully in the Lean build, but the full build exposed an unrelated outstanding projection error in the Section 102 presidential no-confidence resignation theorem.
+- Corrected the theorem to project the three required resignation consequences explicitly from the four-part implication result, without discarding the separate motion-target exclusion.
+- Correction committed as `6f2ea69`. A fresh full Lean build and all repository validators remain required; no success is claimed yet.
+
+## Latest increment — Chapter 6, Section 104 provincial legislative authority (19 December 2026)
+
+- Replaced the coarse Section 104 competence representation with four distinct legislative bases: Schedule 4, Schedule 5, express assignment by national legislation, and matters for which the Constitution envisages provincial legislation.
+- Made the vesting of provincial legislative authority in the provincial legislature explicit.
+- Expanded Section 104(1)(a), (c) and subsection (3): provincial-constitution power is tied to sections 142 and 143; the provincial constitution's binding force is conditional on one having been passed; the national-constitution constraints remain distinct; and assignment of provincial legislative powers to a municipal council remains an express power.
+- Formalised subsection (2)'s two-thirds threshold for a province-name-change request, with a structural upper bound on votes cast.
+- Formalised subsection (4)'s two alternative grounds (reasonable necessity OR incidence) and its Schedule 4 classification consequence.
+- Kept subsection (5)'s two recommendation grounds distinct: matters outside provincial competence, and matters where an Act of Parliament prevails.
+- Added direct theorem anchors for legislative-authority vesting, the two-thirds threshold, the vote bound, conditional provincial-constitution constraints and Schedule 4 classification.
+- Updated all 12 Section 104 audit rows and all 12 matching remediation-queue declaration mappings. Rows remain PARTIAL / HISTORICAL_SOURCE_ONLY; no factual compliance or current-law conclusion is asserted.
+- Ontology review: existing competence, power, procedure and legal-source concepts are adequate; no ontology expansion was necessary.
+- Validation: the Section 104 module compiled in CI run 50544319734, but the full build failed in the pre-existing Section 102 resignation theorem in the Executive module. The theorem projection has now been corrected in commit `6f2ea69`; fresh full validation is pending. Section 103 remains included in the same outstanding full validation.
+
+## Latest increment — Chapter 6, Section 103 provincial boundaries and transition rules (19 December 2026)
+
+- Expanded the Section 103 model beyond the province-name list and a coarse transfer predicate. Section 103(2) now has an explicit source-linked predicate for the Schedule 1A Notice maps; map geometry is deliberately not reconstructed from prose.
+- Formalised Section 103(3)(a)'s trigger (geographical redetermination by constitutional amendment), the permissive nature of Parliament's power to enact consequence-regulating legislation, the three express consequence categories (legal, practical and other), and the reasonable-time qualification.
+- Formalised Section 103(3)(b)'s temporal distinction: the contemplated Act may be enacted and implemented before the constitutional amendment takes effect, while transfers under that Act of provincial functions, assets, rights, obligations, duties or liabilities are barred until the amendment has taken effect.
+- Added theorem anchors for the nine-province enumeration, Schedule 1A map dependency, all consequence-measure categories and the transfer timing restriction.
+- Updated all 14 Section 103 clause rows in the Chapter 6 audit and the corresponding 14 remediation-queue rows. Both ledgers retain PARTIAL / HISTORICAL_SOURCE_ONLY; no current-law reconciliation or independent legal review is claimed.
+- Ontology review: existing concepts for legal source, temporal operation, competence and formal model are sufficient; no new core concept was necessary.
+- Verification: implementation and ledger changes are committed, but a fresh Lean build and repository-validator run has not yet been obtained. Do not treat this increment as technically verified until CI passes.
+
+## Latest increment — Chapter 5 executive ethics, function transfers, intervention, decisions and no-confidence (19 December 2026)
+
+- Added direct Lean proof anchors for sections 96–102, covering the ethics-code requirement and each express prohibition; presidential proclamation for section 97 transfers; the absence/inability trigger for temporary assignment; all four section 99 assignment conditions; the provincial executive-failure trigger and necessity/ground bound for section 100; both independent section 101 writing triggers and assigned-function countersignature; and section 102 absolute-majority, bounded-vote and differentiated consequences.
+- Corrected section 101's representation so that a decision taken under legislation and a decision with legal consequences are distinct triggers. Either independently entails writing; they are no longer collapsed into a single opaque input.
+- Tightened both section 102 representations with the ballot bound that votes in favour cannot exceed total National Assembly membership. Added a direct proof anchor for the bounded absolute-majority threshold and separate consequence proofs for the two motion targets.
+- Updated every Chapter 5 audit row and matching remediation-queue row for sections 96–102 with the new proof anchors. Existing statuses remain PARTIAL / HISTORICAL_SOURCE_ONLY; no current-law or factual-compliance conclusion is made.
+- Ontology review: no new concept or relationship is required; existing Institution, Actor, Duty, Power, Competence and Procedure concepts cover these refinements.
+- Verification: Lean CI run [2120](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50543133018) compiled 36/37 targets but failed in the new section 102 resignation proof because its conjunction projection selected the wrong component. Corrected the projection in commit `9b55c46ded741beda47e53f51218b7b6068e55c0`; the run predates that correction. A fresh full validator result is not yet available, so this increment remains technically unverified.
+
+# Formalisation progress and outstanding work
+
+> **Governing objective (reaffirmed 19 December 2026):** faithfully formalise the Constitution's complete enacted text and its express structure in Lean 4. The constitutional text is canonical. Formalisation precedes interpretation; no new doctrine, policy theory, factual compliance assessment or inferred constitutional obligation is to be introduced as though it were part of the text. External authority is supplementary, bounded and separately sourced. Uncertainty is recorded rather than resolved by conjecture.
+
+**Project:** South African Constitution, Lean 4 formalisation  
+**Working branch:** `master`  
+**Tracker owner:** implementation workstream  
+**Last verified source baseline:** commit `e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49`  
+**Latest code changes:** the current section 7 work distinguishes general duties, ten express mandatory implementation clauses and two permissive legislative powers; section 24 is cited as paragraph (b), not a nonexistent subsection (1); section 29(1)(a) basic education is immediately realisable while section 29(1)(b) further education is progressively available and accessible. The latest model is linked to Juma Musjid [2011] ZACC 13 para 37. Earlier section 3/6, section 36, equality, section 231, socio-economic, public-participation and institutional models remain documented below.
+**Latest substantive model/validator commit:** `db023fdeac673f109ef62eea93d7e18eba6347e9` on `master` (section 7(2) matrix preserves the ten express mandatory implementation-clause references and separately flags the permissive powers in sections 23(5)–(6); CI enforces their retention). The integrated head `27ae46ea822e7a17d302df7d3c5d976ea606a2b6` passed [Lean CI run 50519427821](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50519427821): all 37 build targets, all 108 matrix cells and 108 doctrinal starting points validated, ontology (30 concepts, 22 relationships, 69 mappings), clause coverage/report reproducibility and exact remediation-queue parity. The matrix deliberately remains 0 assessed / 108 unassessed because abstract right/duty pairs cannot establish context-specific applicability or factual discharge. [Deployment run 50519428514](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50519428514) also passed.
+**Current status:** active; substantial formal model; not yet a complete semantic formalisation of current constitutional law. Latest authority increment: Carmichele [2001] ZACC 22 is recorded as an initial, right-specific authority pointer for section 11 / protect; the 108 contextual assessments remain unassessed pending facts and full doctrinal review.
+
+## Latest increment — section 11 life/protect authority pointer (19 December 2026)
+
+- Added *Carmichele v Minister of Safety and Security* [2001] ZACC 22, paras 44–45, as an INITIAL_REFERENCE_ONLY Constitutional Court authority record. It supports the proposition that the State's positive protective obligation may, in appropriate circumstances, require laws and structures to protect life, dignity and freedom/security; it also identifies the narrow operational-protection proposition discussed by the Court.
+- Added the authority to the section 11 life / protect cell only. The other three life-duty cells do not receive a generic spill-over citation. The matrix validator now enforces retention of this right/duty-specific pinpoint.
+- Extended the case-law register validator to require the fifteenth authority record and preserve its initial-reference-only status. No Lean theorem or completed doctrinal integration is claimed.
+- The four section 11 cells remain UNASSESSED. Carmichele does not establish strict liability or a universal duty to prevent private harm; later treatment, precise risk/knowledge/reasonableness standards and factual application remain open.
+- No ontology concept was required. Existing MAP-009 and MAP-054 descriptions were refined to expose the right-specific authority link and its non-conclusive status.
+
+## Latest increment — section 7(2) right-specific source integration (19 December 2026)
+
+- Cross-referenced the ten express mandatory implementation clauses in sections 9(4), 24(b), 25(5), 25(9), 26(2), 27(2), 29(1)(b), 29(2), 32(2) and 33(3) in each of the four duty rows for the corresponding right in `SECTION7_DUTY_MATRIX.tsv` and the matching doctrinal framework rows.
+- Added section 23(5)–(6) to the labour-relations rows as permissive legislative powers, expressly distinguished from mandatory duties.
+- Strengthened `check-section7-matrix.py` so CI fails if any of these source references disappear. The matrix still contains 108 unique right/duty cells and all remain UNASSESSED for contextual applicability and factual discharge; no hypothetical or nationwide compliance finding has been manufactured.
+- No ontology concepts were needed. Existing mappings MAP-009, MAP-010 and MAP-054 were refined to describe the richer source links.
+
+## Latest increment — section 7(3) limitation routes (19 December 2026)
+
+- Added `Section7LimitationRoute` and `BillOfRightsLimitationReference` in `Rights.lean`. The model distinguishes limitations contained in or referred to in section 36 from limitations contained elsewhere in Chapter 2 (sections 7–39 other than section 36), and checks that the latter route is genuinely a different provision. It does not infer that every right is limited, that a source provision actually limits a particular right, or that a limitation is justified or factually engaged.
+- Added direct proof anchors for recognised source routes, the bounded 'elsewhere' section range and the distinction between section 36 and the other-provision route.
+- Updated the section 7(3) Chapter 2 audit row, its remediation-queue counterpart and ontology mapping `MAP-018`. Section 7(3) remains PARTIAL pending exhaustive right-specific limitation inventory, current-law reconciliation, binding authority review and factual application. The 108 section 7(2) applicability/discharge cells remain UNASSESSED.
+
+This file is the working progress ledger. It supersedes informal status summaries. Every item is classified as complete, in progress, or externally blocked. A checkbox is not marked complete merely because a heading or data type exists: semantic coverage requires the operative rule, qualifications, exceptions and temporal scope to be represented.
+
+
+## Latest increment — municipal council voting (19 December 2026)
+
+- **Section 160(3)–(4), Chapter 7:** refined `MunicipalCouncilVote` to separate the majority-of-all-members quorum, ballot bounds (`membersPresent ≤ totalMembers` and votes for/against no greater than members present), the majority-of-all-members threshold for non-delegable matters, and the majority-of-votes-cast threshold for other questions. By-law passage independently requires a majority of all Council members (as a non-delegable function), reasonable notice to all Council members and publication for public comment. Added direct theorems deriving quorum and each applicable voting threshold from `validDecision`, plus boundary proofs that exactly half the Council is not a quorum and exactly half of all members' votes is not a majority. A further theorem exposes the ballot-attendance bound. The canonical aggregate `MunicipalCouncilVote.valid` now composes the complete decision and by-law validity predicates, preventing callers from bypassing ballot bounds or the mandatory by-law majority. Abstentions are not counted as votes cast; the model does not determine whether any actual Council vote complied.
+- **Audit and ontology:** all 29 section 160 source-audit rows and matching remediation-queue rows now link the strengthened predicates and theorem anchors. `MAP-068` maps the declarations to Institution, Procedure, LegalNorm, Power, Right, Competence, FormalModel and Proof. The model now includes subsection 160(5) national criteria subjects and subsection 160(6) municipal by-law subjects as permissive powers, not duties. Subsection 160(7) separately models open business and reasonable closure of Council/committee sittings; subsection 160(8) models member participation in both proceedings, fair representation, democratic consistency and national regulatory competence. Section 160 remains PARTIAL: specific institutional standards under subsection (1), enacted criteria legislation and regulations, actual by-law content, current-law reconciliation and factual compliance remain open.
+- **Verification:** Lean CI run [50513857726](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50513857726) passed all 37 build targets; ontology, clause coverage, report reproducibility and remediation-queue validators passed. Documentation CI [50513882614](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50513882614) and deployment [50513883352](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50513883352) also passed. This remains historical-source modelling, not current-law reconciliation.
+
+## Latest increment — AB v Pridwin horizontal education duties (19 December 2026)
+
+- Added a bounded model for the Constitutional Court majority in *AB v Pridwin Preparatory School* [2020] ZACC 12, paras 85–89. It distinguishes the absence of a constitutional duty to establish or maintain an independent school from the negative duty not to diminish basic education once a private provider voluntarily provides it; it does not impose a positive duty to continue providing education.
+- The model retains the section 8(2) nature-of-right/duty inquiry and has direct theorem anchors for the three propositions. Added the fourteenth case-law register entry and CI guard; the register now contains thirteen targeted proposition models and one interpretive-lineage model.
+- Updated sections 8 and 29 review/audit/remediation records and the Rights ontology mapping. The model is limited to the independent-school context and does not resolve every horizontal application or any school's factual compliance.
+
+## Latest increment — section 29 education realisation distinction (19 December 2026)
+
+- Added an explicit realisation-mode classifier for the four section 29 education guarantees. Basic education under s 29(1)(a) is represented as immediately realisable; further education under s 29(1)(b) is separately represented as progressively available and accessible; the language-of-choice and independent-institution guarantees retain their own qualifications.
+- Added direct Lean theorem anchors for the basic/further education distinction and integrated *Juma Musjid* [2011] ZACC 13 para 37 as a targeted Constitutional Court proposition. The case-law register now has thirteen entries: twelve targeted proposition models and one interpretive-lineage model.
+- Updated section 29 review/audit/remediation records, the case-law register validator and the Section 7 method. The section 29 clauses remain PARTIAL and HISTORICAL_SOURCE_ONLY; actual school-place provision, statutory implementation, section 36 application and subsequent horizontal-duty treatment (including *AB v Pridwin*) remain open.
+- The distinction does not make basic education absolute: the judgment recognises section 36 limitation. Nor does the model declare factual compliance.
+
+## Latest increment — express right-specific implementation duties (19 December 2026)
+
+- Added a typed inventory of ten express mandatory implementation provisions: sections 9(4), 24(b), 25(5), 25(9), 26(2), 27(2), 29(1)(b)–(2), 32(2) and 33(3). The model preserves the different textual forms: mandatory national legislation, parliamentary legislation, reasonable legislative and other measures, available-resource qualifications, and progressive availability/accessibility.
+- Added source-specific theorem anchors and proofs that the ten-entry inventory is duplicate-free. Sections 23(5) and 23(6), which say national legislation may be enacted, are represented separately as permissive powers and are not misclassified as mandatory duties.
+- Updated the section-level review log, all affected Chapter 2 audit rows and their remediation-queue counterparts, plus ontology mapping MAP-069. The exact target clauses now disclose their specific source-to-model links; all affected clauses remain PARTIAL and HISTORICAL_SOURCE_ONLY.
+- Corrected stale wording in SECTION7_METHOD.md: the case-law register now has fourteen entries (thirteen targeted proposition models and one interpretive-lineage model); none is represented as fully integrated.
+- This is a source-text inventory, not a conclusion that required legislation has been enacted, measures are adequate/reasonable, resources are sufficient or the State has complied. The 108 contextual section 7(2) applicability/discharge cells remain UNASSESSED.
+
+## Latest repository state (19 December 2026)
+
+- **Core ontology and milestone integration (19 December 2026):** `ontology/CORE_ONTOLOGY.md` defines 30 canonical concepts and 22 relationships; `TERMS.tsv` is checked for exact entity parity, unique identifiers and valid relationship references. `MAPPING_REGISTER.tsv` now contains 69 mappings: 50 canonical register/document mappings and 19 declaration-linked mappings, covering the root model, every domain module and the section 160 municipal voting declarations. `SCHEDULE_COVERAGE.tsv` inventories all ten schedules and four annexures; `SCHEDULE1_CLAUSE_AUDIT.tsv` links the six textual Schedule 1 items to source lines and formal declarations; `SCHEDULE2_CLAUSE_AUDIT.tsv` records all six Schedule 2 items as MODELLED at item-level source-to-model scope. `REPOSITORY_INVENTORY.md` records the initial source-language, formalisation, audit, ontology, workflow and publication artefact map; language-by-language provenance and publication-asset completeness remain open. `STATUS_VOCABULARY.md` separates semantic coverage, source mapping, legal currency, authority integration, contextual assessment and operational CI status. `lean/scripts/check-ontology.py` validates ontology structure, TSV integrity, relationship references, mapping paths, complete coverage of all Lean modules and canonical registers, and Lean ontology references. CI runs when ontology, governance or Lean files change. The corrected module mapping passed Lean CI run [50507985365](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50507985365); the expanded 60-entry mapping, schedule inventory and six-item Schedule 1 clause audit passed Lean CI run [50509118402](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50509118402), including the full model build and repository guards.
+- **Canonical inventory snapshot (19 December 2026):** the generated clause register contains 243 section records (all UNASSESSED) and 1,700 clause/text records: 1,556 PARTIAL, 64 MODELLED and 80 UNASSESSED. The 1,579 numbered chapter-audit rows comprise 1,555 PARTIAL and 24 MODELLED. Of the 121 unnumbered source spans, 40 are MODELLED and one PARTIAL through explicit source-to-model reconciliation; the remaining 80 are 78 amendment/commencement metadata notes, one structural caption and one superseded placeholder. These figures describe recorded status, not completion. GitHub Issues are disabled (HTTP 410), so the milestone plan and canonical registers remain the actionable work queue.
+
+- **Schedule 3 election procedure refinement (19 December 2026):** the contested-election model now separates single-candidate and multi-candidate routes, requires secret ballot and one vote per member/represented province, bounds winner votes by votes cast, makes majority equivalent to more than half the votes, requires lowest-vote elimination without a majority, and requires repeated separate voting for a lowest-vote tie. A final two-candidate tie requires a further meeting within seven days at a time set by the presiding person, with the first-meeting procedure reapplied. Direct theorems expose the no-majority elimination and final-tie meeting consequences. Schedule 3 remains PARTIAL because the complete candidate-level iterative election state machine and operational meeting process are not yet modelled.
+- **Schedule 1 formalisation (19 December 2026):** all six numbered textual items now have clause-level audit rows tied to source lines 7–12 and Lean models/proof anchors. Added a distinct Schedule 1 colour vocabulary to preserve its wording `chilli red` separately from section 5's `red`, plus exact geometric ratios and item-specific theorems for the rectangular proportion, Y-band, edging, hoist triangle and horizontal bands. Schedule 1 remains PARTIAL because the supplied diagram is not independently validated and legal currency is not certified. Schedule 2 now has six MODELLED source-to-model audit rows. President, Deputy President, executive-office, legislative-member and judicial oath commitments are represented as separate predicates, bound to oath/affirmation form, closing words, administering authority, vacancy route, new-Chief-Justice priority/fallback and judicial court designation. Current-law reconciliation and doctrinal review remain outstanding. Its source is the Sixth Amendment's 2001 substituted text; the audit deliberately uses NOT_A_CURRENT_LAW_AUDIT rather than incorrectly labelling the text historical-only. Schedule 3 now has source-to-model audit rows for all nine Part A and four Part B items, all PARTIAL. Schedules 4 and 5 now have all 83 functional areas item-mapped but remain PARTIAL pending scope/qualification modelling. Schedule 6 now has bounded models for all 28 items (four MODELLED, twenty-four PARTIAL); Annexures A–D have targeted PARTIAL models with temporal-effect review outstanding. Schedule 1A and Schedule 7 have PARTIAL source audits; Schedules 6A/6B have PARTIAL lifecycle-only records because their substantive text is absent from the corpus. All fourteen schedule/annexure source files now have bounded audit records, but semantic completion remains outstanding. Lean CI [run 50509118402](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50509118402) passed the new audit, validator and Lean model.
+- **Multilingual source structure (19 December 2026):** compared the directory-entry sets in `en/`, `af/`, `nr/`, `nso/`, `ss/`, `st/`, `tn/`, `ts/`, `ve/`, `xh/` and `zu/`. All eleven contain matching chapter, schedule, annexure and index filenames; the English directory alone has an additional `audio/` subdirectory. This establishes structural filename parity only. Translation completeness, provenance, authority, currency and clause-level alignment remain open M1 work.
+
+## Latest repository state (18 December 2026)
+
+- **Chapter 1 clause refinements (18 December 2026):** the section 3(3) model now separates acquisition, loss and restoration as three required legislative subjects; section 6(2) models the duty as practical and positive measures directed to elevating status and advancing use, without incorrectly treating immediate outcomes as strict guarantees; section 6(4) separately requires legislative and other measures and distinguishes these from parity/equitable treatment; section 6(5)(a) now expressly models both promotion and creation of conditions for language development/use. The Chapter 1 audit was updated at the corresponding clause rows. Lean CI [run 1507](https://github.com/zharia/south-africa-constitution/actions/runs/50392094020) passed all build targets and repository guards. These refinements close specific modelling omissions only; the affected clauses remain PARTIAL pending current-law, doctrinal and factual work.
+
+- **Branch:** `master`; no feature branch or pull request has been introduced.
+- **Section 8(2) horizontal application refinement:** commit `2e51125d` adds a separate `HorizontalDutyAssessment` that makes the extent of applicability an explicit constraint on any private duty, rather than treating consideration of the right and duty as sufficient. Two kernel-checked theorems establish that a private duty cannot be imposed beyond the identified applicable extent. The same pass adds negative proofs for section 8(3)(b)'s section 36 safeguard and both compatibility limbs of section 8(4) juristic-person entitlement. This refines the earlier contextual `HorizontalApplication` record; it does not decide applicability in a real dispute or replace the separate section 8(3) common-law and section 8(4) juristic-person models. Lean CI run [50381181260](https://github.com/zharia/south-africa-constitution/actions/runs/50381181260) (run 1358, commit `90cb2f2e4e40dc4ec72cac0c3570caa897e365dd`) passed the build and repository guards, verifying the section 8(2), 8(3)(b) and 8(4) declarations and proofs. The section 7/8 review-log and clause-audit alignment passed Lean CI [run 1504](https://github.com/zharia/south-africa-constitution/actions/runs/50386852823).
+- **Section 9(3)–(5) discrimination refinement:** commit `47bbdaac` now requires an actual discrimination event and unfairness before the model treats conduct as prohibited; distinguishes the State prohibition in s 9(3) from the prohibition binding any person in s 9(4); and proves negative consistency results for absence of either element. The listed-ground s 9(5) presumption remains a separate type, avoiding extension of that presumption to unlisted grounds. CI verification is pending.
+- **Section 7(2) duty-specific discharge model:** commits `538ff455` and `4b839a28` introduce four distinct duty criteria (respect/non-interference, protect/protective measures, promote/rights-awareness, fulfil/positive realisation measures) and require evidence for an applicable duty to entail the criterion selected for that duty. `SECTION7_METHOD.md` documents the scope and limitations; CI now guards the theorem anchors. The initial build exposed a declaration-order error (the record referred to `Right` before its declaration); commit `8c488218` moved the record below the type declaration, and [Lean CI run 1377](https://github.com/zharia/south-africa-constitution/actions/runs/50382300040) passed. This improves the formal structure but does not complete the 108 contextual applicability assessments or determine factual compliance.
+- **Sections 1 and 6 catalogue proofs:** commit `5fd68f9e` proves the section 1 founding-value groups have sizes 3/2/2/7, fourteen distinct entries, and proves the amended section 6(1) twelve-language catalogue is duplicate-free and includes South African Sign Language. Chapter 1 audit rows and theorem-dependency guards were updated. These exact enumeration proofs do not resolve the doctrinal meaning of founding values or implementation of language duties. Lean CI [run 1383](https://github.com/zharia/south-africa-constitution/actions/runs/50382525666) passed.
+- **Glenister majority integration:** commits `af4a2a4a` and `34637765` formalise the majority's corruption-specific section 7(2) holding at paras 189–196: an effective anti-corruption mechanism with adequate structural/operational autonomy and protection from undue political interference, while preserving the State's choice among reasonable institutional forms. The case-law register now records a targeted proposition model rather than an initial reference; the section 7 method and theorem dependency map are updated. Lean CI [run 1383](https://github.com/zharia/south-africa-constitution/actions/runs/50382525666) passed for commit `4f5f8aa0`, verifying the section 1/6 catalogue proofs and the updated Chapter 1 audit. The later Glenister separation/refinement passed CI [run 1425](https://github.com/zharia/south-africa-constitution/actions/runs/50383954780).
+- **Helen Suzman Foundation (2014) follow-up:** commits `8a992260` and `75d94a14` model the main judgment's adequate-not-absolute independence standard and preserve that SAPS location or ministerial oversight is not, without more, disqualifying. The case-law register now records 12 Constitutional Court authorities, with the main judgment separated from Cameron J's concurrence on appointment. CI guards both the formal proof anchors and the distinction. This is an abstract non-disqualification model, not a factual finding about the DPCI. Lean CI [run 1425](https://github.com/zharia/south-africa-constitution/actions/runs/50383954780) passed the build and repository guards for the HSF model, updated twelve-case register and dependency checks.
+- **Section 36(1) relevance correction:** commit `3b8f883f` removes an overbroad requirement that all five listed factors be considered in every limitation case. The model now records the factors relevant in the particular case, requires each identified relevant factor to be considered, and allows additional relevant factors because the constitutional list is introduced by 'including'. A constructive theorem proves that an irrelevant listed factor need not be treated as a mandatory hurdle. Chapter 2 audit rows, theorem dependencies and CI guards were updated. This corrects a substantive modelling defect; full proportionality doctrine and case-specific application remain outstanding. Lean CI [run 1422](https://github.com/zharia/south-africa-constitution/actions/runs/50383841636) passed the build and repository guards for the corrected model.
+- **Section 9(5) presumption integration:** commit `a745d2ed` connects the listed-ground unfairness presumption to the section 9(3)/(4) discrimination-claim model. The actor and mode remain explicit, while the listed-ground presumption supplies the unfairness premise; the type prevents automatic extension to unlisted grounds. CI proof guard, theorem dependency documentation and Chapter 2 clause-review traceability were added. Lean CI [run 1424](https://github.com/zharia/south-africa-constitution/actions/runs/50383902746) passed the build and repository guards.
+- **Law Society (2018) section 231(1) integration:** commits `4978bef3` and `e652eeac` formalise the majority's holding that executive signature power cannot be used to undermine a pre-existing access-to-justice right secured by the Constitution and a binding treaty while those protections remain in force. The model separates this constraint from section 231(2) parliamentary approval and preserves Cameron and Froneman JJ's concurring reasons as distinct. The case-law register, dependency map and CI guards now link the targeted proposition. Lean CI [run 1434](https://github.com/zharia/south-africa-constitution/actions/runs/50384227652) passed the build and repository guards for the section 231 signature model and Chapter 14 review trace.
+- **Mazibuko section 27 integration:** commit `3bd55a11` separates the State's water-policy reasonableness assessment (resources, progressive realisation, reasonable measures and context) from the Court's judicial-role holdings (no policy substitution and no universal fixed water quantity). This removes the category error that treated judicial restraint as a condition of government-policy compliance. The case-law register, Chapter 2 review/audit trace, theorem dependency map and CI guards now link the bounded proposition. Lean CI [run 1447](https://github.com/zharia/south-africa-constitution/actions/runs/50384610757) passed the build and repository guards for the Mazibuko model and its Chapter 2 trace.
+- **2026 NHI public-participation split judgment:** commits `0dbd67b4` and `79b9ff07` add separate models for Kollapen J's binding CCT 269/25 majority and Majiedt J's minority reasoning. The majority model requires holistic reasonableness and meaningful consideration of provincial concerns while allowing formal defects where substance reached the NCOP; the minority model records the high-impact procedural-care threshold and the three cumulative defects. The case-law register and CI now enforce the separation. This models the competing judgments without treating the minority as law or re-adjudicating the evidence. Lean CI [run 1477](https://github.com/zharia/south-africa-constitution/actions/runs/50385664055) passed the split models and Chapter 4/6 clause-audit trace. The BHF no-duty-to-adopt refinement passed Lean CI [run 1487](https://github.com/zharia/south-africa-constitution/actions/runs/50386024426). A subsequent correction keeps submission-consideration/non-adoption as a separate response rule rather than making it a condition of information sufficiency; this separation passed Lean CI [run 1495](https://github.com/zharia/south-africa-constitution/actions/runs/50386417760), including the 37-target build, Chapter 4 audit and case-law register guards.
+- **Canonical inventory:** 243 constitutional section headings and 1,700 clause/text records. Fourteen chapter audit ledgers cover all 1,579 numbered records: 1,555 PARTIAL and 24 MODELLED. The canonical clause register still marks 121 unnumbered spans UNASSESSED; the supplementary `UNNUMBERED_TEXT_REGISTER.tsv` now classifies them as 78 amendment/commencement provenance notes, zero unnumbered substantive records remain without a bounded source-to-model classification, with all 41 substantive rules reconciled within their stated scope, one table caption structurally linked, and one superseded section 155(6A) placeholder. The chapter audits are historical-source-only.
+- **Latest completed Lean verification:** run [50386852823](https://github.com/zharia/south-africa-constitution/actions/runs/50386852823) (run 1504, commit `37272960c7c59e6efe375cb923e78f9ae6324040`) passed all 37 Lean build targets and repository guards, including the section 7/8 review-log and clause-audit alignment. The 108-cell section 7(2) matrix remains 0 assessed / 108 unassessed. All fourteen chapter audits, eighteen amendment source audits and 52 Schedule 1A map references remain structurally guarded; this is not a claim of complete semantic or current-law coverage. Deployment remains subject to the workflow's `live`/`staging` branch restriction; no production deployment is claimed.
+- **Report repair:** commits `9a2137c7`, `d1b4475d` and `19083c00` corrected Chapter 13 provenance, removed a stale zero-count row and reconciled the generated report with its generator. Run 50354625164 passed the reproducibility check.
+- **Workflow maintenance:** commit `32febd9c` pins `actions/checkout` v7.0.1 by immutable SHA. `BUILD_AND_TRUST.md` now lists all fourteen chapter audit validators and the canonical register/report checks.
+- **Source-baseline guard hardening:** commits `c816d38a`, `6ab5d689` and `3cf83136` make the source manifest fail on duplicate/malformed entries and on any tracked `en/*.md` file omitted from the pinned manifest. The first CI execution exposed a repository-root path assumption; the check now resolves the Git root explicitly. Runs [50379186580](https://github.com/zharia/south-africa-constitution/actions/runs/50379186580) and [50379484401](https://github.com/zharia/south-africa-constitution/actions/runs/50379484401) passed the corrected guard; the latter also syntax-checks the controlled updater.
+- **Controlled baseline refresh:** added `scripts/update-source-baseline.sh` (`52f0c6c7`). It requires explicit review acknowledgement, committed source changes, and `master`, then regenerates the 33-file manifest from the exact current Git tree. The process is documented in `SOURCE_BASELINE.md`; it is intentionally manual and is not run by CI.
+- **Register integrity repair:** the enacted-amendments summary table now has a consistent five-column schema; all 18 rows carry a provision-level audit status and findings. CI run 1076 validates the repaired table.
+- **Unnumbered-source audit:** all 121 supplementary records are classified and assigned stable IDs. Forty-one substantive source rules have candidate Lean links: all forty-one are reconciled within their stated rule scope, including the ratio-based Schedule 1 flag geometry specification. One table caption is separately linked. The 78 provenance notes and one superseded placeholder are classified separately. The 78 amendment/commencement notes are separated from operative clauses, and the section 155(6A) ellipsis is correctly treated as a deleted historical provision rather than a missing current rule. New CI guard validates the classification and required model links.
+- **Case-law register:** twelve source-linked Constitutional Court authorities: eleven `TARGETED_PROPOSITION_MODELLED` and one `INTERPRETIVE_LINEAGE_MODELLED` (*Fose*). There are no remaining `INITIAL_REFERENCE_ONLY` entries. Targeted models now include *Doctors for Life*, *Sonke*, *Grootboom*, *Treatment Action Campaign*, *Du Toit*, *Mazibuko*, *Glenister*, *Helen Suzman Foundation*, *Law Society*, *Hyundai* and the 2026 BHF/Premier public-participation judgments. None is represented as fully integrated; exhaustive doctrinal coverage and subsequent-treatment review remain open.
+- **Proof dependency map:** added a source-level module import map and selected theorem chains for the rights matrix, section 36 limitations, local-government legislative authority, parliamentary Act custody, defence secretariat, FFC appointment process and borrowing provisions. CI guards the 16 module import boundaries and named theorem anchors. Exhaustive declaration-level DAG extraction and premise analysis remain open.
+- **Case-law register status:** twelve authorities are now classified as eleven `TARGETED_PROPOSITION_MODELLED` and one `INTERPRETIVE_LINEAGE_MODELLED`; no entry is represented as fully integrated or left as an initial reference. The CCT 269/25 majority and minority reasoning is now separately represented; broader doctrinal integration and subsequent-treatment reviews across the register remain open.
+- **Hyundai case-law status:** the section 39(2) conforming-interpretation rule is now a targeted model; the case-law register and CI guard its textual-meaning, no-undue-strain and post-invalidity remedy distinctions.
+- **Constitution-conforming interpretation:** formalised *Hyundai* [2000] ZACC 12: prefer a reasonably available Bill-of-Rights-consistent meaning, remain within the text and avoid undue strain; reading in/severance remain distinct post-invalidity remedies. Three theorem anchors are CI-guarded. This is a bounded s 39(2) proposition, not exhaustive interpretive doctrine.
+- **Property expropriation precedent:** linked *Du Toit v Minister of Transport* [2005] ZACC 9 to the section 25(3) model. CI now guards the rule that all relevant listed factors must be considered without treating every listed factor as peremptory in every case. The judgment remains a bounded proposition model, not complete expropriation doctrine.
+- **2026 public-participation authority:** the unanimous CCT 251/25 BHF information-sufficiency threshold and separate submission-response rule are modelled; the CCT 269/25 Kollapen majority and Majiedt minority analyses are separately represented and CI-guarded. Information sufficiency, consideration of submissions, adoption of submissions, and substantive rationality remain distinct inquiries.
+- **Public participation precedent:** added the *Doctors for Life* two-part minimum to the Assembly (s 59), NCOP (s 72) and provincial legislature (s 118) predicates: a meaningful opportunity and measures enabling the public to use it. Three theorems are guarded in CI and linked from the case-law register. The two-part proposition is `TARGETED_PROPOSITION_MODELLED`; full judgment integration, contextual reasonableness and later treatment remain open.
+- **Socio-economic precedent:** added bounded *Grootboom* housing-programme and *Treatment Action Campaign* mother-to-child transmission programme propositions. These capture the cases' specific reasonableness, crisis-relief, counselling, testing and medically indicated treatment requirements; they do not replace full sections 26/27 doctrine or factual assessment.
+- **Expropriation and participation-information precedent:** the *Du Toit* section 25(3) open-ended-factor rule and both CCT 251/25 BHF participation rules are linked to bounded Lean propositions. The divided CCT 269/25 NCOP judgment is separately represented, with binding majority and minority reasoning kept distinct.
+- **Judicial Service Commission:** formalised the distinction between s178(7) automatic deputy substitution and s178(8) optional alternates. The model now captures eligible categories, same-manner designation and temporary inability/qualifying reasons; all 19 s178 Chapter 8 audit rows link to the relevant declarations. This closes a specific gap identified in the earlier amendment audit, subject to full legal review.
+- **Amendment model cross-check:** completed the bounded checks for the Second/Third/Seventh/Ninth/Fourteenth amendment impacts identified in the register: s 159 continuity, s 178 alternate categories, deleted s 155(6A)/s 157(4) non-carry-forward, Schedule 3 NCOP quota/surplus allocation and s 221 FFC composition. The First Amendment's s 90(4), Schedule 2 item 1 and Schedule 6 item 22(2) effects are separately formalised; its express deemed-effective date of 4 February 1997 (distinct from Gazette publication on 29 August 1997) now has a dedicated Lean predicate, theorem and CI guard. Full chronological replay across all affected declarations remains open.
+- **First Amendment formalisation:** `Schedule2PresidentOath` now captures both President and Acting President, the administering judicial officer and the substantive oath commitments; `ActingPresidentAuthority` is linked to it and proves s 90(4)'s same-inter-election-period non-repetition rule. `Schedule6AmnestyDateCorrection` formalises item 22(2)'s 6 December 1993 → 11 May 1994 reading. Chapter 5 audit rows 87 and 90 now trace the oath and non-repetition declarations.
+- **Section 159 amendment reconciliation:** added the missing Council-continuity rule after dissolution or term expiry, with the express section 139 intervention exception, a theorem, and an updated Chapter 7 clause audit. The existing 90-day election and five-year term model remains separate.
+- **Section 7(2) doctrinal framework:** added 108 right-specific starting points and inquiries, with Sonke as the general duty authority and additional Grootboom/TAC/Mazibuko, property and remedial references where relevant. CI cross-checks every right/duty pair against the canonical matrix. This improves the analytical work queue; all 108 contextual applicability and factual discharge determinations remain unassessed.
+- **Section 7(2) negative consistency:** proved that an assessment cannot be compliant where a duty is applicable but undischarged. The theorem is included in the documented proof chain and CI anchor checks; it does not itself decide applicability or factual discharge.
+- **Section 230A index split:** `PROVISION_VARIANTS.tsv` and the canonical `CLAUSE_COVERAGE.tsv` now carry s 230A as a first-class `provision_ref`, with clause paths 1, 1.1, 1.2 and 2 linked to `MunicipalLoan`/`MunicipalLoanFramework`. Provincial s 230 remains separately indexed with paths 1 and 2. The Chapter 13 audit, generator, validators and coverage report all preserve the suffix.
+- **Amendment audit:** all eighteen enacted amendment instruments have provision-level Gazette source audits. The Eighteenth Amendment chronology was refined after checking Erratum 324: signature on 26 March 2026 is confirmed; Gazette publication was 26 June 2026. The remaining issue is legal construction of the statutory “by proclamation in the Gazette” requirement, not uncertainty about the two documentary dates. The next task remains chronological replay of all amendments against the historical source baseline and reconciliation of every affected Lean declaration with the current consolidated text. This is not current-law certification.
+- **Website deployment:** runs [50355736947](https://github.com/zharia/south-africa-constitution/actions/runs/50355736947) and [50355793271](https://github.com/zharia/south-africa-constitution/actions/runs/50355793271) both passed pre-check and skipped the deploy job because the reusable deployment workflow permits only branch names `live` or `staging`; the repository's active branch is `master`. This is a workflow policy mismatch, not a build failure. I have not bypassed the production-branch restriction or claimed a new live publication. The last confirmed successful deployment remains run `50352489987`.
+- **Current limitations:** source-span traceability is not complete clause semantics or current-law verification. All 108 section 7(2) cells remain unassessed: without a defined factual record, neither applicability in a particular dispute nor discharge/breach can responsibly be concluded. Binding-precedent integration, Schedule 1A vector geometry, full semantic legal assessment of 121 unnumbered spans remains separate from their completed source classification (41 bounded model-scope reconciliations, one table caption linked, 78 provenance notes and one superseded placeholder), negative consistency tests, exhaustive theorem-DAG extraction and premise analysis, full amendment replay and independent legal review remain open. No external legal review or current-law certification is claimed.
+
+
+### Amendment instrument audit milestone (18 December 2026)
+
+- [x] Audited First Amendment Act 35 of 1997 against GG 18240: Constitution s 90(4), Schedule 2 item 1 and Schedule 6 item 22(2); captured the express deemed-effective date of 4 February 1997.
+- [x] Audited Second Amendment Act 65 of 1998 against GG 19321: s 159, s 178 JSC alternates, s 196(4)(g), SAHRC naming and Schedule 6 item 26 transition.
+- [x] Audited Third Amendment Act 87 of 1998 against GG 19411: ss 155(6A) and 157(4), including provincial concurrence, national legislative framework and cross-boundary ward restriction.
+- [x] Audited Fourth Amendment Act 3 of 1999 against GG 19862: s 108(2) election proclamation timing and Schedule 3 Part B item 3 equal-surplus allocation.
+- [x] Audited Fifth Amendment Act 2 of 1999 against GG 19861: s 49(2) election proclamation timing and s 221(1)(a) Financial and Fiscal Commission chair/deputy-chair status.
+- [x] Recorded operative amendments, commencement findings, transitional clauses, Gazette links and required Lean cross-checks in `AMENDMENT_REGISTER.md`. These are text audits, not proof that the resulting model already reflects every amendment.
+- [ ] Reconcile every affected Lean declaration against the amended consolidated text and later amendments before upgrading any affected model to current-law status.
+- [x] All six subsequent instrument audits (Sixth–Eleventh) are recorded in the next milestone; independent legal review remains external.
+
+### Amendment instrument audit milestone: Sixth–Eleventh Amendments (18 December 2026)
+
+- [x] Audited Sixth Amendment Act 34 of 2001 against GG 22853: leadership, parliamentary/provincial sitting, Deputy Minister, judicial appointment/tenure, municipal borrowing and oath/schedule amendments; recorded Schedule 6 item 16 continuity and office-transition provisions.
+- [x] Audited Seventh Amendment Act 61 of 2001 against GG 22932: money-Bill routes, Treasury controls, procurement framework, Financial and Fiscal Commission composition, provincial revenue and borrowing; preserved staggered commencement for sections 4 and 7.
+- [x] Audited Eighth Amendment Act 18 of 2002 against GG 23542: municipal electoral-system changes and Schedule 6A floor-crossing/party-restructuring rules, including limited windows and transitional provisions.
+- [x] Audited Ninth Amendment Act 21 of 2002 against GG 23544: NCOP permanent/special delegate allocation, tenure and equal-surplus rule.
+- [x] Audited Tenth Amendment Act 2 of 2003 against GG 24597: National Assembly/provincial legislature eligibility and membership, insertion/renumbering of Schedule 6A/6B, 1993 Schedule 2 changes and repeal of Act 22 of 2002.
+- [x] Audited Eleventh Amendment Act 3 of 2003 against GG 24744: financial-interest bills, national/provincial intervention, Limpopo renaming and municipal intervention/recovery provisions.
+- [x] Recorded Gazette source links, amended provision lists, commencement and transition findings in `AMENDMENT_REGISTER.md`.
+- [ ] Reconcile affected Lean declarations against subsequent amendments and current consolidated text; the floor-crossing provisions are historical and must not be treated as current operative law.
+- [ ] All eighteen instruments now have provision-level source audits; chronological model reconciliation and independent legal review remain outstanding.
+
+### Amendment instrument audit milestone: Twelfth–Seventeenth Amendments (18 December 2026)
+
+- [x] Audited Twelfth Amendment Act of 2005 against GG 28364: substituted s 103, deleted s 155(6A) and s 157(4)(b), inserted Schedule 1A, and recorded the split commencement (s 103(3) on publication; remainder by proclamation) and delayed-transfer rule.
+- [x] Audited Thirteenth Amendment Act 23 of 2007 against GG 30597: corrected the Schedule 1A Eastern Cape and KwaZulu-Natal map-sheet determinations.
+- [x] Audited Fourteenth Amendment Act of 2008 against GG 31791: amended ss 61, 62, 105 and 106, revised Schedule 3 equal-surplus allocation and repealed Schedule 6A, abolishing national/provincial floor-crossing.
+- [x] Audited Fifteenth Amendment Act of 2008 against GG 31792: amended ss 46, 47, 157 and 158, repealed Schedule 6B and completed municipal floor-crossing abolition.
+- [x] Audited Sixteenth Amendment Act of 2009 against GG 32065: updated the Schedule 1A Gauteng and North West map references to Notice 1490 of 2008.
+- [x] Audited Seventeenth Amendment Act of 2012 against GG 36128: amended ss 165–170, 172, 173, 175 and 178, including court hierarchy, jurisdiction, High Court structure and acting judicial appointments.
+- [x] Added Gazette links, exact provision lists and commencement/transition findings to `AMENDMENT_REGISTER.md`. All eighteen enacted amendment instruments now have provision-level source audit entries.
+- [ ] Replay all eighteen amendments chronologically against the baseline and reconcile every affected Lean declaration with the current consolidated text, including later repeals and substitutions.
+- [ ] Complete authoritative Schedule 1A geometry acquisition and validation; the constitutional map references are not themselves geographic data.
+- [ ] Resolve the Eighteenth Amendment commencement-date discrepancy and obtain independent legal review.
+
+### Schedule 1A map-source inventory and amendment-model correction (18 December 2026)
+
+- [x] Indexed all 52 operative Schedule 1A map references across the nine provinces in `SCHEDULE_1A_MAP_REGISTER.tsv`, preserving the amended references to Notice 1490 of 2008 for Gauteng map 4 and North West map 5.
+- [x] Added `SCHEDULE_1A_MAP_REGISTER.md` documenting the legal source hierarchy, the Twelfth/Thirteenth/Sixteenth Amendment chain, and the distinction between Gazette map sheets and later secondary GIS datasets.
+- [x] Added `check-schedule1a-map-register.py` and integrated it into Lean CI. It validates all nine province groupings, 52 map references, source metadata and the two amended map references. It deliberately does not certify vector geometry.
+- [ ] Obtain the official raster sheets at adequate resolution, georeference/digitise their boundary linework, validate topology and compare polygons against the authoritative Gazette maps. Do not substitute modern municipal boundaries for the constitutional source.
+- [x] Corrected the section 169(2) model: each High Court Division has one or more seats, not one or two.
+- [x] Split the Finance model's former combined provincial/municipal borrowing abstraction into separate `ProvincialLoan` (s 230) and `MunicipalLoan` (s 230A) structures. Added proofs for current-expenditure bridging restrictions and the limited future-Council loan/investment commitment.
+- [x] Updated the Chapter 13 clause audit to map provincial borrowing clauses to `ProvincialLoan` and municipal borrowing clauses to `MunicipalLoan`, with a CI guard for the distinction.
+- [x] The pinned source index and canonical clause register now preserve section 230A as a suffix-bearing provision_ref, without changing the 243-section numeric baseline.
+- [ ] Re-run the complete Lean workflow after these changes; the earlier run 1053 failed because the old Chapter 13 audit still named the removed combined declaration. That audit mapping has now been corrected.
+
+## 1. Completed in this workstream
+
+### Latest Chapter 13 audit milestone (18 December 2026)
+
+- [x] Added a 112-record numbered-clause audit for Chapter 13 sections 213–230, linking exact source spans to Finance model declarations for revenue funds, equitable allocations, budgets, treasury control, procurement, guarantees, remuneration, the Financial and Fiscal Commission, Reserve Bank, provincial and municipal taxes and loans.
+- [x] Added a validator and integrated the audit into register generation, source-span integrity, report generation and Lean CI. All 112 records remain PARTIAL/HISTORICAL_SOURCE_ONLY.
+- [x] Recorded the source defect at section 226: the pinned English chapter omits the section number from the 'Provincial Revenue Funds' heading, but the operative body is present and mapped to section 226. No text is reconstructed from the model.
+- [x] All 1,579 numbered clause records in the pinned source index now have a PARTIAL or MODELLED audit classification. The 121 remaining UNASSESSED records are unnumbered source text, not silently promoted to numbered clauses.
+- [ ] Clause traceability does not establish exhaustive meaning, current law, factual compliance or full contextual and binding-precedent integration for the seven bounded cases and four remaining initial authorities.
+
+
+### Latest Chapter 11 audit milestone (18 December 2026)
+
+- [x] Added a 72-record numbered-clause audit for Chapter 11 sections 198–210, linking every indexed source span to the SecurityServices model's national-security principles, defence force, police service, civilian secretariats, provincial policing and intelligence oversight declarations. All 72 records remain PARTIAL/HISTORICAL_SOURCE_ONLY.
+- [x] Added a validator for exact source-index correspondence, source-line bounds, declaration references and explicit semantic/current-law limitations; integrated it into the register generator, coverage checker, report and CI.
+- [x] Current register totals: 1,700 clause/text records; 1,579 numbered records audited (1,555 PARTIAL, 24 MODELLED); 121 unnumbered text records remain UNASSESSED.
+- [ ] Complete security-law statutory, operational, precedent and current-law reconciliation; the audit is traceability, not semantic completeness.
+
+
+### Latest Chapter 10 audit milestone (18 December 2026)
+
+- [x] Added a 63-record numbered-clause audit for sections 195–197, mapping the exact pinned source spans to PublicAdministration model declarations for public-administration values, Public Service Commission independence/functions/composition/appointments/tenure and public-service employment.
+- [x] Added a source/index/declaration validator and integrated the audit into canonical register generation, coverage integrity checks, report generation and CI. All 63 records remain PARTIAL/HISTORICAL_SOURCE_ONLY.
+- [x] Updated the canonical inventory: 1,700 clause/text records; 1,579 numbered records audited (1,555 PARTIAL, 24 MODELLED); 121 unnumbered text records remain UNASSESSED.
+- [ ] Complete administrative-law doctrine, statutory, precedent and current-law reconciliation; source traceability is not semantic completeness.
+
+
+### Latest Chapter 9 audit and source-index correction (18 December 2026)
+
+- [x] Added an 84-record numbered-clause audit for the indexed Chapter 9 provisions, linking the exact source spans to Chapter9.lean declarations for the six Chapter 9 institutions, their powers, independence, appointments and removal. All 84 remain PARTIAL/HISTORICAL_SOURCE_ONLY.
+- [x] Corrected the source's duplicated `193` heading: `Broadcasting Authority` is constitutional section 192, while `Appointments` is section 193. The source index now maps the broadcasting text to section 192 and preserves it as unnumbered text rather than inventing a numbered subsection. The correction is explicit and validated.
+- [x] Integrated Chapter 9 into the register generator, coverage validator, report generator and CI. The register now has 1,700 clause/text records, 1,579 audited numbered records (1,555 PARTIAL, 24 MODELLED), and 121 UNASSESSED records, including 121 unnumbered text records.
+- [ ] Complete the legal amendment, statutory, precedent and current-law review of the Chapter 9 institutions; the audit is traceability, not semantic completeness.
+
+
+### Latest Chapter 8 audit milestone (18 December 2026)
+
+- [x] Added a 124-record numbered-clause audit for Chapter 8 sections 165–180, linking every indexed source span to the Judiciary model's relevant declarations. The audit covers judicial authority and independence, court classes and jurisdiction, constitutional remedies, appointments, tenure, removal, the Judicial Service Commission, prosecuting authority and residual justice matters.
+- [x] Added a dedicated validator checking exact correspondence with the canonical source index, source-line bounds, declaration references, required operative-rule summaries and explicit legal-currency limitations. All 124 records remain PARTIAL/HISTORICAL_SOURCE_ONLY.
+- [x] Integrated Chapter 8 into the register generator, coverage integrity checker, generated coverage report and Lean CI workflow. At that milestone the register contained 1,248 audited numbered clauses: 1,224 PARTIAL and 24 MODELLED; 451 clause/text records remained UNASSESSED (including 120 unnumbered text records). Subsequent Chapter 9–11 audits bring the current totals to 1,467 audited numbered clauses: 1,443 PARTIAL and 24 MODELLED; 233 UNASSESSED.
+- [ ] Complete doctrinal, statutory, precedent and current-law reconciliation; clause traceability is not semantic completeness.
+
+
+### Latest Chapter 7 audit milestone (18 December 2026)
+
+- [x] Added a 103-record numbered-clause audit for Chapter 7 sections 151–164, linked to the LocalGovernment model. Every record remains PARTIAL/HISTORICAL_SOURCE_ONLY.
+- [x] Added an explicit section 163 model for the national section 76 Act, recognition of national/provincial municipal organisations and the three statutory participation procedures; proved the statutory route and all three procedure requirements. The model distinguishes provision of procedures from an assertion that municipalities exercise them in every case.
+- [x] Distinguished unnumbered text in sections 161 and 164 from numbered clauses; those text records remain UNASSESSED rather than being treated as operative clause coverage.
+- [x] Added the Chapter 7 validator to CI and joined all 103 numbered outcomes into the canonical register and generated coverage report.
+
+### Latest Chapter 6 audit milestone (18 December 2026)
+
+- [x] Added a 288-record numbered-clause source-to-model audit for the Chapter 6 provisions indexed in sections 103–150. Each record is linked to the corresponding Provinces-model declarations and remains PARTIAL/HISTORICAL_SOURCE_ONLY.
+- [x] Preserved the missing section 146 heading in the pinned English corpus as an explicit gap. The model's section 146 rules are not used to invent absent source text.
+- [x] Added the Chapter 6 validator to CI and integrated its audit outcomes into canonical register generation, coverage integrity checks and the generated coverage report.
+
+### Latest Chapter 5 audit milestone (18 December 2026)
+
+- [x] Added a 97-record numbered-clause source-to-model audit for the Chapter 5 clauses indexed in sections 83–102. The ledger links each source span to the Executive model and records both the rule stated by the pinned text and the limits of the current model. All rows remain PARTIAL/HISTORICAL_SOURCE_ONLY.
+- [x] Preserved section 95 as a missing heading in the historical source corpus. The Lean module contains an oath model, but the missing text is not fabricated or inferred into the source index.
+- [x] Added Chapter 5 validation to the audit pipeline, canonical register generation, coverage report and CI workflow.
+
+### Latest clause-audit milestone (18 December 2026)
+
+- [x] Added a source-ranged Chapter 4 audit for all 320 numbered clauses in sections 42–82. Each record links to Parliament-model declarations and states the clause-level rule visible in the pinned corpus while explicitly preserving interpretive, factual, procedural and current-law gaps. All records remain PARTIAL and HISTORICAL_SOURCE_ONLY.
+- [x] Corrected a source-heading defect: `en/04.md` labels the Speaker and Deputy Speaker provision as section 53, but it is constitutional section 52; the distinct Decisions provision is section 53. The canonical index now records section 52 separately and restores its five previously omitted clauses. The source text itself remains unchanged.
+- [x] Integrated Chapter 4 into the canonical register generator, source-span validator, coverage report generator and Lean CI workflow. The new audit is validated against all 320 numbered Chapter 4 clauses.
+- [ ] Validate inferred clause paths and paragraph boundaries editorially; the new audit uses the generated paths as navigation keys, not as independent legal identifiers.
+
+
+### Latest implementation delta (18 December 2026)
+
+- [x] Corrected section 231(3): specified agreements bind without House approval when entered by the national executive; the reasonable-time tabling requirement is modelled as a separate duty, not a condition of binding. Added Lean theorems proving both propositions independently.
+- [x] Corrected section 234: consistency with the Constitution and parliamentary enactment define the Charter validity conditions; deepening democratic culture remains the stated purpose, not an additional factual validity test. Added a Lean theorem for the operative conditions.
+- [x] Added a Chapter 14 (sections 231–243) source-to-model review ledger with exact pinned-corpus line ranges, declaration references, scope and explicit limitations. Added a CI validator that checks all 13 sections, source boundaries, module/declaration references and historical-only legal-currency status.
+- [x] Expanded and integrated the Constitutional Court authority register to twelve primary-source records. Eleven now have bounded proposition models (including `Hyundai`, `Mazibuko`, `Glenister`, `Helen Suzman Foundation` and `Law Society`); one is recorded as remedial lineage (`Fose`). No authority is described as fully integrated; the 2026 CCT 269/25 split reasoning and broader subsequent-treatment review remain open.
+- [x] Added a clause-by-clause Chapter 1 audit for all 24 numbered source records across sections 1–6. Each row records exact source line, Lean declarations, operative-rule summary and limitations. The records are deliberately classified PARTIAL: the abstract predicates do not exhaust open-textured legal meanings, implementing legislation or all current-law questions. Section 6(1) and the Board's section 6(5) duties are cross-checked against the Eighteenth Amendment's current twelve-language rule; the pinned source line remains historical. A dedicated CI validator checks all 24 numbered spans and declaration references. The canonical register now joins Chapter 1 through Chapter 11, Chapter 12, Chapter 13 and Chapter 14 audits: 1,555 PARTIAL, 24 MODELLED (historical-source-only), 121 UNASSESSED.
+- [x] Added an official-source commencement and subject chronology for all First–Seventeenth Amendment Acts. It records whole-Act and staggered commencement dates, including the Seventh Amendment's sections 4/7 split and the Twelfth Amendment's section 103(3) publication-date exception. It also flags the 2005 short-title normalisation and avoids treating Government Notice 72 of 2013 as an Act number. This is an instrument inventory, not a substitute for provision-by-provision redline, savings, transition and current-text reconciliation.
+- [x] Added a 250-record Chapter 2 source-to-model audit for every indexed clause/text record in sections 7–39. Each record carries its exact pinned source line and the existing section-level Lean declaration mapping. All 250 remain PARTIAL: the audit expressly does not claim dedicated subclause predicates, current-law currency or complete doctrinal coverage. CI checks exact register spans, source bounds, declaration resolution and the disclosure of section-level mapping limitations.
+- [x] Added a clause-by-clause Chapter 3 audit for all 22 records in sections 40–41. The ledger maps each clause to the co-operative-government structures, eight principal duties, six mechanisms and dispute-settlement gates in `Government.lean`, and records operative rule plus unresolved legal/factual gaps. All 22 remain PARTIAL and HISTORICAL_SOURCE_ONLY. A dedicated CI validator checks source spans and Lean declaration references. The canonical register now joins 24 Chapter 1, 239 Chapter 2, 22 Chapter 3, 320 Chapter 4, 97 Chapter 5, 288 Chapter 6, 103 Chapter 7 and seven Chapter 12 PARTIAL records plus 24 Chapter 14 MODELLED records; 616 remain UNASSESSED.
+- [x] Added a clause-by-clause Chapter 12 audit for all seven records in sections 211–212. The ledger maps customary-law recognition/application, local institutional roles, houses and councils to `TraditionalLeadership.lean`, with operative-rule summaries and explicit statutory/doctrinal/factual gaps. All seven remain PARTIAL and HISTORICAL_SOURCE_ONLY. A dedicated CI validator checks exact source spans and Lean declaration references. The canonical register now joins 24 Chapter 1, 239 Chapter 2, 22 Chapter 3, 320 Chapter 4, 97 Chapter 5, 288 Chapter 6, 103 Chapter 7, 124 Chapter 8, 84 Chapter 9, 63 Chapter 10, 72 Chapter 11 and seven Chapter 12 PARTIAL records plus 24 Chapter 14 MODELLED records; 121 remain UNASSESSED.
+- [x] Audited all 24 numbered Chapter 14 clauses individually against the pinned source and `GeneralProvisions.lean`: All 24 numbered clauses are now classified MODELLED; none is left partial or unmodelled at the level of explicit rule/predicate mapping.
+- [x] Integrated numbered-clause audit pipeline for Chapters 1–13 and 14: all thirteen validators, canonical register generation, source-span checks, generated report and CI workflow are integrated. The current inventory is 1,700 clause/text records: 1,555 PARTIAL, 24 MODELLED (historical-source-only), 121 UNASSESSED. Integrated CI verification passed in run 50356554735 after all fourteen chapter validators, the all-eighteen amendment audit guard and the Schedule 1A 52-map register guard were integrated.
+- [x] Joined those 24 numbered outcomes into the canonical `CLAUSE_COVERAGE.tsv` source register by exact section/source-line span. The generator and validator enforce the join; 678 other clause/text records remain UNASSESSED. The coverage report now distinguishes the audited Chapter 14 subset from the outstanding remainder. Each row records the operative rule, exact source span, declaration mapping and remaining gap. A separate validator checks the ledger against the generated source index and Lean declarations. Section 231(1) was initially identified as unmodelled and now has a dedicated responsibility predicate and theorem. Further corrections gate section 233's preference rule on statutory interpretation, give section 239's contextual exception explicit effect across all definitions, preserve section 243's 'as soon as possible' and contextual commencement qualifications, and complete the full textual elements of sections 235 and 238. This is a bounded historical-source audit, not a current-law certification.
+- [x] Completed targeted section-level source/model review entries for every Bill of Rights section 7–39 (33 entries). Each entry records exact source lines, mapped Lean declarations, scope and unresolved limitations. CI checks the section domain, source heading/boundary, declaration references, schema and historical-only legal-currency status. These entries do not certify exhaustive clause review or current law.
+- [x] Corrected section 7(2)'s broad duty polarity: respect is negative; protect, promote and fulfil are positive. Added Lean theorem checks. The 108 right/duty matrix cells have constitutional source pointers, but applicability and discharge remain UNASSESSED.
+- [x] Refined section 8 horizontal application, conditional common-law application/development, section 36 constraint and juristic-person compatibility predicates.
+- [x] Corrected sections 9 and 12–19 to preserve open-ended discrimination grounds and independent protected interests/activities. Section 12's five freedom/security protections and three integrity guarantees are separate; section 17's four activities and section 19's three political-choice examples are alternatives. Section 19 explicitly models the adult citizen's right to vote in legislative elections, to vote in secret, to stand for public office and, if elected, to hold office.
+- [x] Corrected section 20 citizenship non-deprivation scope; section 21's universal movement/exit rights versus citizen-only entry/residence/passport rights; and section 22's citizen-specific choice right and law-based regulation of practice.
+- [x] Separated section 23(5) collective-bargaining regulation from section 23(6) union-security recognition. Section 24's environmental measure inventory remains distinct from factual compliance.
+- [x] Refined section 25 property, public-interest and expropriation compensation rules. Section 25(3)'s five examples are not treated as universally relevant in every case: the model records which listed factors are relevant in the particular case and requires those to be considered, alongside all other relevant circumstances. A Lean existence theorem guards against reintroducing an all-five mandatory condition. Corrected the subsection 9 legislative-duty field name; the 19 June 1913 threshold and section 36 qualification remain explicit.
+- [x] Corrected section 26 eviction/demolition safeguards so court-order and relevant-circumstances conditions are triggered by an eviction or demolition.
+- [x] Corrected section 27 social-security assistance to express access to appropriate assistance when a person cannot support themselves and their dependants, rather than an unconditional direct-provision guarantee. Food, water and health-care rights remain access rights; emergency medical treatment is separately protected.
+- [x] Corrected section 28's conditional labour, detention, legal-practitioner and armed-conflict protections.
+- [x] Corrected section 29(2): language-of-choice and state decision duties are scoped to public educational institutions; actual provision is conditional on reasonable practicability. Section 29(3) independent-institution conditions remain separate; section 29(4) preserves subsidy possibility without creating an entitlement.
+- [x] Corrected sections 30–31 so language use, cultural participation and each community activity are represented independently, subject to the Bill of Rights consistency qualification, rather than as cumulative conditions.
+- [x] Corrected sections 32–35: access to state-held information does not depend on a rights-purpose test or enactment of section 32(2) legislation; third-party access retains the rights-purpose condition; administrative-action standards are action-specific; section 34's dispute trigger and appropriate independent forum are conditional; section 35's arrest, detention, legal-assistance, visitor and fair-trial guarantees are separately represented. Section 35's prompt notice of the general choice/consultation or representation right is distinct from notice of the conditional state-assignment right: assignment and prompt notice of that right are both required only when substantial injustice would otherwise result. Negative Lean existence theorems demonstrate that neither state assignment nor notice of the conditional entitlement is required when the substantial-injustice trigger is absent, for both detainees and accused persons.
+- [x] Reviewed sections 36–39: limitation factors are considerations rather than independent merits hurdles; section 37's emergency duration, extension, derogation, non-derogable and detention safeguards are distinguished; section 38's five standing bases and remedial powers are modelled; section 39's mandatory international-law consideration is distinct from permissive foreign-law consideration.
+- [x] Corrected the canonical source index for the duplicate source heading: section 26 now maps to Housing at lines 169–174; the later source heading “26. Limitation of rights” maps to constitutional section 36 at lines 292–301. Three previously omitted section 26 Housing clauses are restored, and seven limitation clauses are assigned to section 36.
+- [x] Regenerated CLAUSE_COVERAGE.tsv: 243 section records and 1,700 clause/text records (1,579 numbered and 121 unnumbered). Five headings remain missing and one is misnumbered; all source defects are explicit. The canonical register now marks 24 Chapter 1, 239 Chapter 2, 22 Chapter 3, 320 Chapter 4, 97 Chapter 5, 288 Chapter 6, 103 Chapter 7 and seven Chapter 12 numbered clauses PARTIAL, 24 Chapter 14 numbered clauses MODELLED at historical-source level, and the 121 unnumbered text records UNASSESSED; inferred clause paths still require editorial validation.
+- [x] Added regression checks for the section 26/36 source mapping, duplicate source spans, source bounds, the 33-entry review log, mapped Lean declarations, amendment consistency and proof placeholders. COVERAGE_REPORT.md is generated and reproducibly checked in CI.
+- [x] Pinned Lean 4.37.1, removed unnecessary dependency resolution (no external Lake dependencies are declared), documented the proof trust boundary and reproducibility limits in BUILD_AND_TRUST.md, and added a verification summary to successful CI runs.
+- [x] Completed provision-level source audits for all eighteen enacted amendment instruments. The Eighteenth Amendment Act 3 of 2023 audit records both section 6 substitutions, commencement clause, Gazette proclamation, erratum, absence of savings/transition text, affected Lean declarations and the twelve-language regression theorem. Its 26 March/26 June commencement discrepancy remains unresolved; the amended text is operative by 26 June 2026 at the latest. Chronological model reconciliation remains open.
+- [x] Audited the Eighteenth Amendment Act 3 of 2023 against its Gazette text: section 6(1) adds South African Sign Language; section 6(5)(a) is replaced, removing the separate sign-language limb because SASL is now included among all official languages. The current amended text is operative by 26 June 2026 at the latest. The exact commencement date is disputed (26 March signature/DOJ index versus 26 June Gazette publication and 'immediate effect'); the model uses the current text without claiming a resolved historical date. The source corpus remains unchanged. Bills 19–25 remain proposals in the recorded official status snapshot; B13-2026 and B37-2026 are not applied as operative law.
+- [x] Latest consolidated Lean CI passed on 84a0c4d0 (run 50313565935); the deployment workflow also succeeded (run 50313567155). The canonical source-index regression checks passed on 26828c98 (run 50313367900).
+
+- [x] Rechecked section 9(5): the existing model records discrimination and the rebuttal of fairness as separate predicates; no redundant wrapper was retained.
+- [x] Formalised section 8(3)(a) as a conditional court duty where legislation does not give effect to a right; separated application of common law from necessary development and proved the relevant implication.
+- [x] Kept section 8(3)(b)'s section 36 constraint and corrected section 8(4) so a claimed juristic-person entitlement must satisfy both nature-of-right and nature-of-entity compatibility predicates.
+- [x] Expanded section 39(1)–(3): mandatory values and international-law consideration, permissive foreign-law consideration, development of legislation/common law/customary law, and preservation of additional consistent rights.
+- [x] Tightened section 37(1)–(2): emergency declarations must operate prospectively and remain within the initial 21-day period; extensions require public debate and a positive duration not exceeding three months.
+- [x] Corrected the Eighteenth Amendment commencement record: the Act's substantive changes are audited, but the precise effective date remains disputed between 26 March (signature date and DOJ Acts index) and 26 June (Gazette publication with immediate effect). The amended text is treated as operative by 26 June 2026 at the latest. The separate Justice Chapter 1 webpage and 2026 commemorative PDF remain stale and are not used as current section 6 text. The amendment register now records Bills 19–25 as proposals only; the Twenty-Fifth Amendment Bill B37-2026 proposes repeal of section 235 but is not enacted as of the Justice amendments page's 3 December 2026 status. The Twenty-Fourth Amendment Bill B13-2026 proposes disqualification of former judges removed for gross misconduct and Chapter 9 appointees removed for misconduct in sections 47, 106 and 158; Parliament's tracker shows “Sent for Assent”, but the Justice index still lists it as a Bill. The current eligibility models deliberately do not apply the proposed paragraphs pending enactment and commencement.
+- [x] Lean CI passed on `e6bb690` (build, source-baseline check, section-index check and placeholder guard).
+- [x] Formalised section 78 Mediation Committee composition (nine Assembly members and nine provincial delegates) and its five-from-each-group agreement threshold.
+- [x] Expanded section 79 to encode mandatory NCOP participation triggers, mandatory assent where reservations are accommodated, and the residual Constitutional Court route.
+- [x] Corrected section 77 money-Bill classification to exclude the section 214 direct-charge exception.
+- [x] Lean CI passed for the section 41 refinement (`40787a2`).
+- [x] Lean CI passed for section 77–79 refinements at documentation head `03311eb` (run `50264620479`): all 37 Lean build jobs, source-baseline verification, sequential section-index verification and placeholder guard completed successfully.
+- [x] Section 100 now ties each intervention ground to its corresponding factual predicate, limits assumed responsibility to the necessary extent, treats the directive as an available rather than universally mandatory step, requires written NCOP notice within 14 days when responsibility is assumed, and models the 180-day approval/disapproval termination rules and regular review.
+- [x] Section 80 now distinguishes the Court's discretionary interim suspension and costs powers, with the statutory preconditions represented and proved as implications.
+- [x] Section 101 now models conditional tabling and parliamentary approval requirements for subordinate instruments where national legislation specifies them.
+- [x] Verified the consolidated section 80/100/101 changes: Lean CI run `50265318299` passed on commit `9ec9361` (all Lean build jobs and repository guards).
+- [x] Added section 89(2): removal for serious constitutional/legal violation or serious misconduct triggers loss of office benefits and disqualification from public office; inability alone does not trigger those consequences.
+- [x] Inspected failed Lean CI run `50265831365` (commit `8a4ba40`): `Executive.lean` section 89 theorem failed because Lean did not reduce a match on the structure projection in the attempted case split.
+- [x] Corrected the theorem by rewriting the explicit ground equality into the validity hypothesis (`2bba10a`).
+- [x] Added section 94 post-election executive continuity and section 95 oath-before-function prerequisites (`5d91300`, domain corrected in `b48c70c`).
+- [x] Verified corrected section 89 and sections 94–95: Lean CI runs `50266150800`, `50266169725`, `50266184351` and `50266207863` all passed; deployment run `50266209153` passed.
+- [x] Formalised section 84's eleven enumerated presidential function classes, including conditional authority for statutory referenda and non-executive appointments.
+- [x] Corrected section 86 so the 30-day election deadline applies only to a vacancy election; included the Schedule 3 Part A procedure.
+- [x] Expanded section 90 to represent the triggering circumstances, provisional Speaker role, presidential powers, oath-before-assumption and repeat-oath exception.
+- [x] Verified section 84/86/90 changes in Lean CI run `50266676585` and progress-ledger run `50266711056`.
+- [x] Formalised section 97 transfers by presidential proclamation, with the source function/administration entrusted to another Cabinet member and transfer to a Cabinet member.
+- [x] Formalised section 98 temporary assignments, requiring the relevant member to be absent or unable to act.
+- [x] Formalised section 99 assignments to a provincial Executive Council member or Municipal Council, requiring an Act-based function, agreement, consistency with the enabling Act and presidential proclamation.
+- [x] Verified section 84, 86 and 90 changes: Lean CI run `50266676585` passed.
+- [x] Verified section 97–99 changes: Lean CI run `50266759710` passed.
+- [x] Formalised section 85 executive authority vested in the President and exercised with Cabinet; the national-legislation implementation exception is represented as an exception to the default implementation duty.
+- [x] Expanded section 91 Cabinet constraints to include presidential dismissal authority, the Deputy President's assistance role and the distinction between Assembly and non-Assembly minister selection.
+- [x] Expanded sections 92–93 to include assigned executive responsibilities, Deputy Minister dismissal and the two-person outside-Assembly cap.
+- [x] Verified section 85 and sections 91–93 changes: Lean CI run `50266842923` passed.
+- [x] Verified the section 85 exception correction in Lean CI run `50266860445` and progress documentation run `50266895868`.
+- [x] Tightened section 90's succession model to enforce the constitutional precedence: the Deputy President first, then a presidentially designated Minister, then a Cabinet-designated Minister, and only then the Speaker pending Assembly designation.
+- [x] Verified the section 90 succession-precedence refinement: Lean CI run `50266950268` passed; both subsequent progress/status documentation runs `50266977914` and `50266984029` passed.
+- [x] Added section 106 eligibility/disqualification and loss-of-membership predicates, including the public-service compatibility and party-membership conditions.
+- [x] Added sections 107–111 oath, election-cycle, dissolution, sitting and presiding-officer conditions.
+- [x] Added sections 112–118 quorum/voting, NCOP delegate participation, legislative oversight/evidence, internal arrangements, privilege and public-access safeguards.
+- [x] Added sections 119–124 money-Bill subject limits and introduction, Premier assent/reconsideration, Constitutional Court challenge thresholds/interim relief/costs, publication and custody.
+- [x] Verified provincial legislature additions in Lean CI run `50267455947` and follow-on documentation runs.
+- [x] Corrected section 128 so the 30-day Premier-election deadline applies only when filling a vacancy; added the Schedule 3 Part A election procedure.
+- [x] Formalised sections 126–127: MEC-to-municipality assignment safeguards and the Premier's enumerated function classes.
+- [x] Formalised sections 130–138: differentiated removal consequences, Acting Premier precedence/oath, Executive Council composition/dismissal/accountability/continuity/ethics, and function transfer/temporary assignment.
+- [x] Added section 139's distinct local-government intervention routes, including directives, assumption of responsibility, dissolution, notice/approval periods, budget intervention, financial recovery plans and national substitution.
+- [x] Added sections 140–141 executive-decision safeguards and no-confidence consequences.
+- [x] Verified provincial legislative additions in Lean CI run `50267455947` (source commit `3519531`) and follow-on documentation runs.
+- [x] Formalised sections 142–145: two-thirds adoption, content constraints for optional provincial structural/monarch provisions, Constitutional Court certification, Premier assent, Gazette publication, commencement and safekeeping.
+- [x] Extended section 146 conflict precedence to distinguish delegated legislation requiring NCOP approval and judicial due regard to NCOP approval/rejection in necessity disputes; recorded the national-economic-policy ground in the ground enumeration.
+- [x] Verified sections 106–124 and documentation: Lean CI runs `50267455947`, `50267484867` and `50267491529` passed.
+- [x] Verified sections 126–141 and the provincial executive documentation: Lean CI runs `50267578779`, `50267604778` and `50267611886` passed.
+- [x] Verified section 142–145 conditional provincial-constitution content constraints: Lean CI run `50267695207` passed; section 142–150 baseline changes also passed in run `50267674336`.
+- [x] Refined section 146 so subsection (2) uniform national legislation grounds are distinguished from subsection (3)'s independent grounds for preventing unreasonable provincial action.
+- [x] Replaced the generic section 146 ground premise with explicit predicates for each statutory ground, including national uniformity, security, economic unity, common-market mobility, cross-boundary activity, equal access, environmental protection and the two subsection (3) grounds.
+- [x] Verified explicit section 146 ground refinements and the subsection (2)/(3) distinction in the subsequent green provincial module builds.
+- [x] Refined section 106 conviction disqualification to require the constitutional elements: post-commencement conviction, sentence exceeding 12 months, no option of a fine, and domestic offence/equivalent foreign conduct; preserved the appeal and five-year rehabilitation conditions.
+- [x] Separated eligibility for membership from permission to stand as a candidate under section 106(2).
+- [x] Corrected section 118 so committee exclusion is constrained only when the public is in fact excluded.
+- [x] Corrected section 121's assent route: the Premier may assent despite reservations or refer the Bill back; where reservations are fully accommodated after reconsideration, assent is mandatory.
+- [x] Corrected section 128 so the first-sitting election route and vacancy-election route are distinct, with the 30-day deadline applying only to a vacancy.
+- [x] Tightened section 139's national-substitution duty so it is triggered by provincial inability, failure or inadequate exercise of the section 139(4) or (5) powers.
+- [x] Diagnosed the `c6544ff` CI failure: section 118's validity predicate referenced a public-exclusion field not yet present in the structure.
+- [x] Added the missing conditional public-exclusion field in `d7984ae`; Lean CI run `50267917106` passed, confirming the correction.
+- [x] Verified final sections 147–150 consolidation and documentation in Lean CI runs `50267993756` and `50268028094`.
+- [x] Added section 147's separate precedence rules for conflicts with provincial constitutions, including section 44(2) intervention and Schedule 4/5 distinctions.
+- [x] Reworked sections 148–150 as conditional rules: national priority only where a court cannot resolve the conflict, non-prevailing legislation is not invalidated and is inoperative only while conflict remains, and courts prefer reasonable conflict-avoiding interpretations.
+- [x] Consolidated the section 148–150 definition to avoid duplicate declarations.
+- [x] Diagnosed the `f406057` Lean failure: the section 148–150 conflict-resolution structure had been inserted twice.
+- [x] Consolidated the duplicate into one conditional definition in `bed3408`.
+- [x] Verified the consolidated section 147–150 model and documentation: Lean CI run `50268028094` and documentation run `50268056918` passed.
+
+
+- [x] Created and pinned the Lean 4 / Lake project and CI build.
+- [x] Imported the Preamble and all fourteen constitutional chapter modules into the root project.
+- [x] Modelled the principal Bill of Rights structure, selected rights and qualifications, limitation framework, emergency powers, non-derogable rights, standing, remedies and interpretation.
+- [x] Added formal models for the principal institutions, legislative competences, procedures and thresholds across Chapters 3–14.
+- [x] Enumerated Schedules 1–5 to varying levels of detail, including functional-area lists and structural count theorems.
+- [x] Added Schedule 6's complete 28-item subject index and its four annexure identifiers.
+- [x] Extended Schedule 6 operative modelling: the initial NCOP table is transcribed and proved exhaustive over all nine provinces, duplicate-free, and six-permanent/four-special per province (54 permanent, 36 special, 90 total). Annexure A includes national/regional quotas, base-seat/surplus allocation and forfeiture recalculation, with the amended national quota retaining the post-division `+1` in old Schedule 2 item 7(3)(c); the regional formula is grounded in the official 1993 Constitution, Schedule 2, item 5(a)–(g), DOJ PDF pp. 124–125. Annexures B/C now use the prescribed two-decimal portfolio quota (scaled integer hundredths), party quotient and surplus; a regression theorem distinguishes 14.28 from integer truncation to 14, and the surplus bound is proved. Item 14 now distinguishes disapproval of the proclamation from disapproval of an individual provision by both Houses and preserves acts already done and accrued rights/obligations; item 15 has proofs for competence before and after its two-year expiry. The 2001 court-transition succession, rules continuity and reference conversion are modelled. This remains partial: exact clause/temporal review of every item and complete Annexures A–D semantics remain outstanding. Latest code CI `50323338969` passed all default Lean targets and repository integrity guards after the highest-surplus award rule; associated server deployment `50323340822` succeeded. The preceding item 14/15 proof run `50322861292` also passed.
+- [x] Distinguished repealed historical Schedules 6A and 6B from active schedules.
+- [x] Enumerated all eleven Acts in the supplied Schedule 7 repeal table, retaining Act number, year and title.
+- [x] Added count theorems for the Schedule 6 items, annexures and Schedule 7 entries.
+- [x] Improved Annexures B/C portfolio-allocation model: the party surplus is defined as the remainder after quotient allocation, and a Lean theorem now proves that every valid party surplus is strictly less than the quota.
+- [x] Improved the public constitutional-network graph's initial framing so the full network is visible on load; GitHub Pages build/deploy `50319750578` and server deployment `50319751857` succeeded.
+- [x] Pinned the Git blob IDs of all 33 English Markdown source files in `SOURCE_MANIFEST.tsv`.
+- [x] Added a 243-section source-to-module index in `PROVISION_COVERAGE.md`, with known source numbering defects called out.
+- [x] Added a machine-readable 243-row index and CI validator (`PROVISION_COVERAGE.tsv`, `scripts/check-provision-index.sh`).
+- [x] Added an interpretation/evidence assessment schema in `SouthAfricaConstitution/Interpretation.lean`.
+- [x] Added a register of open-textured constitutional standards and formalisation rules in `INTERPRETATION_REGISTER.md`.
+- [x] Added an 18-instrument constitutional amendment inventory in `AMENDMENT_REGISTER.md`.
+- [x] Added `scripts/check-source-baseline.sh` and made CI verify every pinned source file has remained unchanged.
+- [x] Preserved the historical source corpus rather than silently editing it to resemble amended law.
+- [x] Recorded the known section 6 amendment and section 36 numbering defect in `SOURCE_BASELINE.md`.
+
+## 2. Work still required inside the repository
+
+### 2.1 Clause-level constitutional semantics
+
+**Current implementation notes:** Chapter 3 models section 41(3)'s court-access gate and section 41(4)'s discretionary remittal permission. Chapter 4 has targeted refinements to sections 77–79 and section 80. Chapter 6 now has additional clause-level models for sections 106–150 covering membership, election cycle, dissolution, sittings, voting, privilege, public participation, money Bills, assent, constitutional challenges and Act custody. Chapter 5 now models section 85's allocation of executive authority, section 91's Cabinet appointment/dismissal constraints and section 92–93 accountability/Deputy Minister conditions, alongside section 84's enumerated presidential functions, section 86's vacancy-only 30-day deadline, section 90's acting-presidential succession/oath rules, section 89(2)'s removal consequences, sections 94–95 continuity/oath rules, sections 97–99 transfer, temporary assignment and inter-sphere assignment conditions, section 100 intervention grounds to their respective predicates and captures its NCOP notice/approval safeguards; section 101 includes conditional tabling and approval rules. These targeted refinements do not constitute exhaustive clause audits of those chapters. Chapter 2 review additionally corrected section 32(1)/(2) separation (the access right is not conditional on implementing legislation), removed an unsupported unconditional section 25(6) enactment requirement, and represented section 9(3)'s listed discrimination grounds as non-exhaustive. The subsequent targeted review refined sections 15(2)–(3), 16(2), 21, 22, 25–27, 30–33 and 35: holder-specific rights, conditional procedural safeguards, separate legislative duties, land-reform thresholds, expropriation compensation factors, open-ended rights and legal-assistance/visitor guarantees. See [CLAUSE_REVIEW_LOG.tsv](CLAUSE_REVIEW_LOG.tsv) for source-line traceability and limitations.
+
+- [x] Create a section-level source-to-module index for sections 1–243.
+- [x] Define the 108-cell section 7(2) assessment work queue (27 rights × four statutory duty verbs), while expressly avoiding a presumption that every duty is independently applicable to every right in every context. Every cell has source pointers to section 7(2) and the corresponding right section; all applicability and discharge outcomes remain UNASSESSED. See SECTION7_METHOD.md for the right-specific doctrinal method and initial Constitutional Court authorities.
+- [x] Add `scripts/check-section7-matrix.py` to CI; it checks unique complete coverage, valid domains and source pointers, and requires factual evidence, reasoning and reviewer metadata before any row can be marked reviewed.
+- [x] Add `CLAUSE_REVIEW_LOG.tsv` for targeted semantic review of all 33 Bill of Rights sections (7–39). The log records pinned-source line ranges, Lean declarations and unresolved limitations; every entry remains `HISTORICAL_SOURCE_ONLY`, not an authoritative current-law audit.
+- [x] Generate `CLAUSE_COVERAGE.tsv`: 243 section records and 1,700 source-line clause/text records (1,579 numbered list items and 120 unnumbered text records), with source file, line range and navigational Lean-module mapping. Six heading anomalies (three misnumbered headings and three omitted-number/punctuation headings: 36, 52, 95, 146, 192 and 226) are explicitly recorded; section 36 is mapped to its actual source lines while preserving the source's erroneous `26` label.
+- [x] Final verification: Lean CI run `50313424688` passed all 37 build targets and the deterministic 1,693-record register, 33-section review-log/source/declaration checks, section 7 matrix, case-law schema, amendment consistency, and proof-placeholder guards. Documentation deployment `50313426252` succeeded.
+- [x] Add `scripts/generate-clause-coverage.py` and run it in `--check` mode in CI; the 1,693-record register is now reproducible from the pinned source corpus.
+- [x] Added a generated coverage report and CI reproducibility check: 243 section headings, 1,700 clause/text records and 33 targeted section-level model-review entries; 24 Chapter 1, 239 Chapter 2, 22 Chapter 3, 320 Chapter 4, 97 Chapter 5, 288 Chapter 6 and seven Chapter 12 numbered clauses are PARTIAL, 24 Chapter 14 numbered clauses are MODELLED at historical-source level, and 121 unnumbered text records remain UNASSESSED.
+- [x] Add `COVERAGE_REPORT.md`, generated by `scripts/generate-coverage-report.py` and checked reproducibly in CI. It reports 243 sections, 1,700 clause/text records, 46 targeted section-level review entries, 1,555 numbered clauses classified PARTIAL, 24 Chapter 14 numbered clauses MODELLED at historical-source level, and 121 unnumbered text records remaining UNASSESSED. `scripts/check-clause-coverage.py` checks all 243 section references against `PROVISION_COVERAGE.tsv`, verifies source line bounds and mappings, and permits semantic status only where the source-ranged Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 12 or Chapter 14 audits authorise it; no row can claim current-law verification.
+- [x] Initial line-bound validation passed in Lean CI run `50273882424` on the 1,613-clause precursor register; the 1,690-clause intermediate was verified by run `50274777247`; the corrected 1,693-clause canonical register restores the three omitted section 26 Housing clauses and assigns the seven limitation clauses to canonical section 36.
+- [x] Verified the section 74 vote-input constraints and the complete repository guards in Lean CI run `50274076908` (all 37 Lean build jobs passed).
+- [x] Verified deterministic regeneration and integrity validation of the 1,690-clause intermediate register in Lean CI run `50274777247`; this historical run predates the canonical section 26/36 mapping correction. The corrected 1,693-clause register now has explicit CI regression guards for both mappings.
+- [x] Targeted Bill of Rights refinements through commit `5ed0736` passed Lean CI run `50277622355`; this includes sections 15, 16, 21, 22, 25–27, 30–33 and 35 and the section 25 compensation-factor proof.
+- [ ] Validate inferred clause paths and each paragraph boundary against the source; the current paths are generated from Markdown list indentation and are a navigation aid, not a legally reviewed clause identifier.
+- [ ] Complete the semantic clause-by-clause audit across the remaining chapters and schedules: every subsection and paragraph still needs a reviewed amendment state, model location, operative-rule assessment and coverage classification. A module mapping is not evidence that the clause is modelled. Chapter 1's 24, Chapter 2's 239, Chapter 3's 22, Chapter 4's 320, Chapter 5's 97, Chapter 6's 288, Chapter 7's 103, Chapter 8's 124, Chapter 9's 84, Chapter 10's 63, Chapter 11's 72 and Chapter 12's seven records are separately classified PARTIAL; Chapter 14's 24 numbered records are separately classified MODELLED. The other 121 unnumbered text records remain UNASSESSED, and all fourteen numbered-clause audits remain historical-source-only.
+- [ ] Replace remaining chapter-level structural placeholders with operative rules, including all qualifications, exceptions, cross-references, deadlines, voting thresholds and review procedures.
+- [ ] Complete the Bill of Rights clause audit, especially the detailed scope of each guarantee and every qualification or internal cross-reference.
+- [ ] Formalise the full content and implementation of section 7(2)'s duties to respect, protect, promote and fulfil rights, including the fact that the duties differ by right and context.
+- [x] Formalise section 8(3) common-law development and section 8(4) juristic-person rights with explicit contextual compatibility inputs.
+- [x] Correct section 32 so state-held information is within section 32(1) without a separate rights-purpose test, third-party information requires a rights-protection purpose, and the section 32(2) legislative implementation duty is modelled separately. Proved that the individual right remains within scope even when implementing legislation is absent.
+- [x] Keep section 9(3)'s listed grounds non-exhaustive by allowing additional grounds, rather than treating the sixteen examples as a closed set.
+- [x] Verified all three Chapter 2 semantic corrections and the source/register guards in Lean CI run `50275742937`: all 37 build targets succeeded; the 33-file source baseline, 243-section index and then-current 1,690-clause register checks passed; that intermediate count has since been corrected to 1,693.
+- [x] Remove an unsupported unconditional section 25(6) legislation-enactment requirement; the tenure/redress consequence remains conditional on the qualifying insecure-tenure circumstance.
+- [x] Model section 74's 75%/two-thirds Assembly thresholds, NCOP approval trigger, affected-province consent, advance publication, provincial views, public debate/comments and 30-day voting delay. Added input validity constraints requiring a positive Assembly membership and preventing affirmative votes from exceeding total membership. The wider amendment/provenance audit remains open.
+- [ ] Complete the Schedule 6 operative-clause and temporal audit. Items 1–28 have models at varying levels; item 14's paired-House disapproval and savings effects, item 15's two-year expiry, initial NCOP delegation, selected item 7/9 rules and some 2001 court transitions have explicit structure/proof coverage. Remaining item subclauses, exact temporal conditions and savings effects still require source-by-source review.
+- [ ] Complete clause-level semantics and legal-effect cross-links for Schedule 6 Annexures A–D. Annexure A's principal list/quota/recalculation rules, Annexures B–C's portfolio quota arithmetic and Annexure D's seven amended prior-Constitution sections are represented, but appointment/consensus edge cases, complete legacy amendment effects and historical temporal conditions remain incomplete.
+- [ ] Complete Schedule 1A's underlying geospatial boundary representation from authoritative map data; the current model identifies map references only.
+- [x] Inventory all eighteen enacted amendment Acts identified by the Department of Justice.
+- [x] Complete the provision-level source audit of all eighteen enacted amendment instruments, recording insertions, deletions, substitutions and known commencement/savings/transitional effects in `AMENDMENT_REGISTER.md`.
+- [ ] Replay those instruments chronologically against every affected Lean declaration and the current consolidated constitutional text; resolve the Eighteenth Amendment commencement discrepancy and obtain independent legal review.
+- [ ] Add subsection-level source-to-provision traceability for all schedules and annexures.
+
+### 2.2 Legal interpretation and proof quality
+
+- [x] Add a traceable interpretation/evidence data model for open-textured standards, authorities, evidence, assumptions and review state.
+- [ ] Populate it with case-specific assessments and binding precedent for each relevant provision; independent legal review remains external.
+- [ ] Separate constitutional text, binding judicial interpretation, legislation, factual predicates and modelling assumptions.
+- [ ] Add negative consistency tests demonstrating that a conclusion cannot be derived when a required premise is absent.
+- [x] Audit current Lean source: no axiom, unsafe declaration, sorry or admit was found; external imports are limited to Lean's standard library.
+- [x] Enforce the axiom/unsafe/placeholder prohibition in CI.
+- [ ] Document the full theorem dependency graph. The trusted computing base, pinned Lean toolchain and reproducibility limits are documented in `BUILD_AND_TRUST.md`.
+- [ ] Strengthen proofs beyond definitional restatements and list-count theorems. Prioritise supremacy, institutional competence, limitation, emergency powers, amendment procedures and intergovernmental allocation.
+- [ ] Validate the section 37 non-derogable-right extents and emergency safeguards against binding Constitutional Court authority.
+- [ ] Record relevant binding judgments with neutral citations, pinpoint paragraphs and the proposition formalised.
+- [ ] Obtain independent South African constitutional-law review before treating the model as authoritative legal analysis.
+
+### 2.3 Engineering and reproducibility
+
+- [x] Pin the English Markdown source snapshot by Git object IDs.
+- [x] Fail CI if any pinned source Markdown file changes without an intentional baseline update.
+- [x] Fail CI if the section index is not a sequential 1–243 inventory.
+- [x] Fail CI on unreviewed axiom, unsafe declaration or proof placeholder.
+- [x] Add automated sequential section-index coverage validation for sections 1–243.
+- [x] Add `scripts/check-clause-review-log.py` to CI; it enforces exactly one correctly shaped, source-ranged, explicitly historical-source-only review record for each Bill of Rights section 7–39. It caught and corrected three malformed rows whose missing currency field had shifted the remaining columns.
+- [ ] Add subsection/paragraph reference resolution and ensure every modelled declaration maps to a source clause.
+- [x] Extend the generated coverage report and canonical clause register to classify the completed Chapter 14 audit as 24 MODELLED/HISTORICAL_SOURCE_ONLY records, with 24 Chapter 1, 239 Chapter 2, 22 Chapter 3, 320 Chapter 4, 97 Chapter 5, 288 Chapter 6 and seven Chapter 12 records PARTIAL and the 121 unnumbered text records UNASSESSED. The generator and validators enforce exact source-span joins; this is not current-law certification.
+- [x] Add CI checks for unreviewed axioms/unsafe placeholders, sequential unique section identifiers, duplicate clause source spans, review-log coverage/source boundaries, case-law register schema and internal amendment-baseline consistency. These checks validate repository coherence; they do not independently establish that external legal sources remain current.
+- [x] Pin Lean 4.37.1, declare no external Lake dependencies, document the kernel/toolchain trust boundary in `BUILD_AND_TRUST.md`, and publish the toolchain/build/guard summary in each successful Lean CI run. The hosted runner remains non-hermetic (`ubuntu-latest`); bit-for-bit reproducibility remains open. The workflow now runs `lake build` directly without `lake update`, avoiding implicit dependency-manifest refresh.
+- [ ] Add a controlled process for updating the source baseline when the English corpus is intentionally revised.
+
+## 3. External dependencies and limits
+
+These items cannot honestly be closed by writing more Lean code alone:
+
+1. **Authoritative legal baseline.** The supplied `en/` corpus is a historical transcription, not a verified consolidated current Constitution. The source manifest pins that corpus, not the current law. A complete current-law audit requires authoritative consolidated text and every relevant amendment and commencement instrument.
+2. **Geospatial boundaries.** Schedule 1A references demarcation maps. The Markdown corpus does not contain the underlying complete map geometry. Those official map datasets must be obtained and checked before a geospatial formalisation can be claimed.
+3. **Judicial interpretation.** Open-textured constitutional standards cannot be converted into objective machine predicates without stated interpretive premises and authoritative case law. The model must expose those premises rather than inventing them.
+4. **Independent legal review.** No automated build can certify that the interpretation is accepted South African law. A qualified independent review remains necessary.
+
+An external dependency is not silently treated as complete. If the required authoritative source or review is unavailable, the corresponding item remains explicitly blocked.
+
+## 4. Source baseline
+
+The exact English Markdown source snapshot is pinned in [`SOURCE_MANIFEST.tsv`](SOURCE_MANIFEST.tsv). Its baseline Git commit is:
+
+```
+e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49
+```
+
+CI checks the Git blob ID of every listed source file. A changed source file fails the check until the baseline is deliberately reviewed and updated.
+
+See [`SOURCE_BASELINE.md`](SOURCE_BASELINE.md) and [`AMENDMENT_REGISTER.md`](AMENDMENT_REGISTER.md) for the section 6 amended-text conflict and verified commencement, section 36 source-numbering defect, and the status and scope of pending constitutional amendment Bills.
+
+## 5. Verification
+
+- Lean project build: enforced by `.github/workflows/lean.yml`.
+- Placeholder guard: CI rejects `sorry` and `admit`.
+- Source integrity: CI runs `scripts/check-source-baseline.sh`.
+- A successful build establishes that the Lean sources compile; it does not establish that the formal model is a complete or legally authoritative representation.
+
+## 6. Definition of completion
+
+The formalisation is complete only when:
+
+1. every operative constitutional clause and schedule provision is accounted for;
+2. each clause is classified as current, amended, repealed, spent, transitional or not yet commenced;
+3. the operative legal effect, qualifications, exceptions, temporal scope and cross-references are represented;
+4. each formal rule is traceable to authoritative text and, where relevant, binding interpretation;
+5. proofs establish the stated consequences from explicit premises without smuggling legal conclusions into assumptions;
+6. automated source, reference, axiom and build checks pass; and
+7. the legal interpretation has been independently reviewed.
+
+Until then, the project must be described as a substantial, compiling formal model with identified gaps—not as a completed formalisation of the Constitution.
+
+## Exhaustive PARTIAL-clause remediation inventory (18 December 2026)
+
+- Added `CLAUSE_REMEDIATION_QUEUE.tsv` with one row for each of the **1,555 PARTIAL numbered clauses** in Chapters 1–13. Every row carries the source span, existing Lean declaration trace, operative-rule assessment, recorded gap, legal-currency flag, a clause-specific remediation direction and a completion gate. The queue is deliberately marked OPEN throughout: creating an inventory is not legal analysis and does not convert historical source coverage into current-law verification.
+- Added `scripts/check-clause-remediation-queue.py` and wired it into Lean CI. It checks exact parity with all 13 chapter audits, unique clause keys, chapter/declaration/gap/currency trace integrity, required remediation fields and permitted status values. This prevents a partial clause silently disappearing from the work inventory or being marked current-law verified without completion.
+- **Important limitation:** this commit does not claim the 1,555 clauses are legally resolved. The queue makes the outstanding work enumerable and CI-enforced. Current-law amendment/commencement review, binding authority analysis, clause-specific Lean proofs, factual application inputs and independent legal review remain open for each applicable row. The pinned source snapshot is not itself a current consolidated constitutional text.
+
+## Section 7(2) authority integration — 19 December 2026
+
+- Added `Dawood and Others v Minister of Home Affairs and Others; Shalabi and Others v Minister of Home Affairs and Others; Thomas and Another v Minister of Home Affairs and Others` [2000] ZACC 8, paras 35–37, as an initial Constitutional Court authority pointer for section 10 dignity / the respect duty. The pinpoint supports dignity's status as an enforceable right as well as a foundational value, and records the case-specific focus on state interference with intimate relationships.
+- Added the authority to the case-law register and the section 10 / respect matrix cell only. The matrix validator now enforces retention of the citation and pinpoint.
+- Corrected the Carmichele case-law validator: the previous literal `s 11` check did not match the register's valid plural citation `ss 7(2), 10, 11, 12`. The provision check now accepts the register's recorded form; the authority-count guard now expects sixteen records.
+- Carmichele [2001] ZACC 22 paras 44–45 remains an initial reference for section 11 / protect. Dawood is likewise `INITIAL_REFERENCE_ONLY`; neither pointer is represented as a completed Lean encoding, exhaustive doctrinal test or factual assessment.
+- The section 7(2) matrix remains 108/108 contextual cells unassessed. The two new authority pointers do not alter applicability or discharge statuses.
+- Verification pending for this commit series: rerun the Lean workflow and all repository guards. The preceding run built all 37 Lean targets but failed at the Carmichele validator assertion; deployment workflow reported success while its deploy job was skipped.
+
+- Follow-up validator hardening: the Carmichele provision check now recognises the section number in the register's multi-provision field, and the Dawood register guard checks the exact `humanDignity / respect` model link. The matrix guard uses the concise `Dawood [2000] ZACC 8 paras 35–37` citation recorded in the cell.
+- No workflow run or combined status was returned for the final commit series during this review; successful verification is therefore not claimed. A fresh Lean CI run is still required to close the technical verification gate.
+
+## Section 12 freedom and security authority integration — 19 December 2026
+
+- Added `S v Baloyi and Others` [1999] ZACC 19, para 11 (with paras 12–13 as context), as an initial Constitutional Court authority pointer for section 12(1)(c) and the section 7(2) duty to protect. The Court states that section 12(1)(c), read with section 7(2), directly obliges the State to protect everyone against private or domestic violence.
+- Added the authority to the case-law register and the section 12 / freedomAndSecurityOfPerson / protect matrix cell only. The matrix validator now enforces the exact citation and pinpoint; the case-law validator enforces the authority's provision, pinpoint, model link and INITIAL_REFERENCE_ONLY status.
+- The judgment also recognises overlapping protections (including bodily and psychological integrity and dignity) and the need to reconcile protective measures with fair-trial rights. Those propositions are recorded as context, not collapsed into one undifferentiated legal test.
+- Scope limitation: `Baloyi` adjudicated a reverse-onus issue under the Prevention of Family Violence Act 133 of 1993. It is not treated as an interpretation of the later Domestic Violence Act 116 of 1998 or Domestic Violence Act 14 of 2021, nor as prescribing a universal protective measure.
+- The authority remains `INITIAL_REFERENCE_ONLY`; no Lean theorem, complete doctrinal test, later-treatment audit or factual application is claimed. Section 7(2) matrix applicability and discharge statuses remain unassessed.
+- Verification of the updated validators and Lean build remains pending; no CI pass is claimed until a workflow reports success.
+
+- Final register reconciliation for this increment: 17 Constitutional Court records (13 targeted proposition models, 1 interpretive-lineage model and 3 initial references). The method inventory and validator expectations now agree.
+- The final head is `affca49194d754e6aed3dd9d5de871d01a0a3dce`. GitHub returned no push workflow run and no combined status for this head during this review. The new Python guards and Lean build therefore remain CI-unverified; do not treat the source-level checks above as an executed test pass.
+
+
+## Section 12(2) bodily and psychological integrity authority — 19 December 2026
+
+- Added *AB and Another v Minister of Social Development* [2016] ZACC 43 to the Constitutional Court case-law register as an INITIAL_REFERENCE_ONLY authority for the content of section 12(2).
+- Preserved the judgment's divided structure: Khampepe J's minority reasons are paragraphs 1–236, with the broad section 12(2) analysis at paragraphs 65–72; Nkabinde J's majority reasons are paragraphs 237–330, with the distinct analysis of the surrogacy challenge at paragraphs 307–318.
+- Recorded the minority's account of section 12(2) as a freestanding right to bodily and psychological integrity, including the proposition that non-consensual interference with decisional autonomy may injure psychological integrity. Recorded separately the majority's rejection of the specific section 12(2)(a) challenge to the genetic-link requirement in the statutory surrogacy scheme.
+- Explicitly avoided elevating Khampepe J's broader minority reasoning into binding ratio. Equally, the majority's fact-specific conclusion is not characterised as a general denial of psychological-integrity protection.
+- Deliberately did not assign the case to a section 7(2) duty cell: the recorded propositions clarify the content and limits of section 12(2), but the cited analysis does not itself determine a section 7(2) duty of respect, protection, promotion or fulfilment.
+- Extended the case-law validator to enforce the two-opinion pinpoint distinction, the non-binding status of the broader minority analysis, the absence of a section 7(2) duty-cell mapping, and the reconciled inventory totals.
+- Register total: 18 Constitutional Court authorities (13 targeted proposition models, 1 interpretive-lineage model and 4 initial references). No Lean encoding, complete section 12(2) doctrinal test, later-treatment audit or factual assessment is claimed for this authority.
+- CI and local execution of the updated guards remain unverified at this point; no test pass is claimed.
+
+
+## Section 12(2)(b)–(c) authority and subsequent-treatment review — 19 December 2026
+
+- Added *H v Fetal Assessment Centre* [2014] ZACC 34 as an `INITIAL_REFERENCE_ONLY` Constitutional Court authority pointer for the contextual relationship between reproductive decision-making and security in/control over the body under section 12(2)(a)–(b). The unanimous judgment's paragraph 59 recognises both interests in discussing free and informed choice in prenatal diagnosis; paragraphs 80–81 make clear that the Court was deciding the procedural/common-law-development question, not finally determining the child's claim or an independent section 12(2) infringement.
+- This does not convert *H* into a standalone section 12(2)(b) test. Nor does it establish that every medical-negligence or reproductive-choice dispute is a bodily-integrity violation. The distinction between the rights' textual content and a proved limitation remains essential.
+- Section 12(2)(c): *AB* [2016] ZACC 43, Khampepe J (minority) para 66 expressly identifies the subsection's protection against medical or scientific experiments without informed consent; Nkabinde J's majority reproduces the text at para 307. Neither opinion adjudicates an actual section 12(2)(c) experiment/informed-consent claim or formulates its elements. No Constitutional Court merits decision directly applying subsection (c) was identified in this targeted search. This is recorded as an authority gap, not as proof that no such decision exists.
+- Section 12(2)(b): *AB* minority paras 70–71 distinguishes bodily security/control from reproductive decision-making and notes that the rights may reinforce one another while remaining independently enforceable. Nkabinde J's majority paras 308–313 discusses bodily integrity in the surrogacy context but decides the section 12(2)(a) challenge; it should not be presented as a dispositive interpretation of subsection (b). *H* para 59 is contextual recognition, not a direct infringement holding.
+- Subsequent-treatment check: targeted searches for later Constitutional Court citations to *AB* and for merits decisions applying section 12(2)(c) did not identify a later Constitutional Court judgment expressly adopting, rejecting or materially developing Khampepe J's section 12(2)(a) analysis, nor a direct subsection (c) application. Search results did surface later judgments that reproduce section 12's text, including *Saidi and Others v Minister of Home Affairs* [2018] ZACC 9 para 30 and *Moyo and Another v Minister of Police* [2019] ZACC 40 para 30; reproduction of the text alone is not substantive subsequent treatment. This is a targeted search outcome, not an exhaustive LawCite/SAFLII note-up audit.
+- The case-law register now contains 19 Constitutional Court records: 13 targeted proposition models, 1 interpretive-lineage model and 5 initial references. The validator enforces the *H* provision/pinpoint and limitations, and the inventory totals.
+- No section 7(2) duty cell was added or marked assessed. No Lean theorem, complete section 12(2)(b) or (c) test, or factual assessment is claimed. The next doctrinal work is to identify and verify primary authorities on medical consent, experimentation and bodily intervention, then determine whether any subsection-specific proposition is sufficiently settled for formalisation.
+- CI status remains to be checked for the final commit; no pass is claimed in advance.
+
+
+## Section 12(2)(b)–(c) medical consent and human-research source review — 19 December 2026
+
+- Created a separate `lean/HEALTH_CONSENT_AUTHORITY_REGISTER.tsv` for eight mixed primary sources. It is intentionally separate from `CASE_LAW_REGISTER.tsv`, which remains a Constitutional Court-only inventory.
+- National Health Act 61 of 2003 ss 6–8: documented ordinary-treatment information, informed-consent, statutory exceptions and participation rights. Section 7(3)'s statutory definition is limited to its own scheme and is not assumed to exhaust the constitutional meaning of informed consent.
+- National Health Act s 11: documented the additional disclosure and multi-party prior written authorisation required before a health establishment provides a health service for experimental or research purposes.
+- National Health Act ss 71–73: documented written participant consent for research/experimentation on living persons, additional safeguards for minors, NHREC functions and the requirement for registered health research ethics committee access and review. Sections 11 and 71 commenced on 1 March 2012.
+- Added GN R.719, Government Gazette 38000 (2014), including registered-ethics-committee review and compliance requirements, and the 2024 South African Ethics in Health Research Guidelines as distinct regulatory and normative-guideline sources.
+- Added *Castell v De Greef* 1994 (4) SA 408 (C) as a pre-constitutional full-bench treatment-disclosure authority: materiality is patient-oriented, including both the reasonable-patient and particular-patient limbs. It is not an experimentation case or a Constitutional Court construction of s 12(2)(c).
+- Added *Broude v McIntosh* [1998] ZASCA 28 as an appellate qualification. The SCA questioned the conceptual soundness of the assault pleading but expressly declined to decide it, and expressly did not decide whether *Castell* was correct. It must not be represented as approval or overruling.
+- Added *Oliver N.O. v MEC for Health* [2022] ZAWCHC 208 para 30 as a negative boundary example only: the court noted no pleaded allegation of bodily-integrity threat or non-consensual experimentation. It did not decide a s 12(2)(c) merits claim.
+- No Constitutional Court merits decision defining s 12(2)(c), and no higher-court decision applying it to an actual non-consensual experiment, was identified in this bounded search. This is not an exhaustive citator result and must not be restated as proof that no such authority exists.
+- No Lean theorem was added, no s 12(2)(c) test was claimed, and no section 7(2) duty cell was assigned or assessed. All 108 section 7(2) matrix cells remain unassessed.
+- Temporal caution recorded: the official government page lists the National Health Insurance Act 20 of 2023 as an amendment to the NHA but states that it is "to be proclaimed". This review did not identify its commencement; a complete current consolidated NHA amendment audit remains open.
+- Added `lean/scripts/check-health-consent-register.py` to enforce the eight-source inventory and key distinctions. CI and execution of the new guard remain unverified until an Actions run or local test result is available.
+- Superseded workstream note: the NHA/case-law follow-up proposed in this historical entry is not the next project task. It remains supplementary reference research only and must not displace the Constitution's source-to-model formalisation queue.
+
+- Verification close-out: the first Lean CI attempts exposed two existing/new guard mismatches, not Lean compilation defects. The Constitutional Court guard required explicit separate s 12(2)(a) and s 12(2)(b) tokens rather than a compressed range; the H register entry was made explicit. The new health-consent guard was aligned with the actual register wording for the s 7(1)–(3) range, the *Broude* non-decision, and the *Castell* scope field. These corrections are committed.
+- Final verification on `dd1db9d8ee9541cf553230d75da98f31c3314e0b`: Lean CI run 1921 completed successfully. All 37 Lean build jobs compiled; the full repository guard sequence passed, including the new eight-source health-consent register guard, the 19-record Constitutional Court register, ontology validation (70 artifact mappings), chapter and schedule audits, coverage generation checks and theorem-dependency checks. The workflow summary confirms 108 section 7(2) cells remain unassessed.
+- Deployment workflow run 2122 also completed successfully for the same commit. This establishes deployment workflow success, not an independent live-site content audit.
+
+
+## Scope correction and return to the golden path — 19 December 2026
+
+The recent medical-consent/National Health Act research is supplementary reference material only. It does not advance the primary constitutional formalisation milestone and must not become the project's organising workstream. No new constitutional test, section 7(2) duty, s 12(2)(c) interpretation or compliance conclusion is to be inferred from that research. Retain the material as a clearly separated external-authority record; do not expand it absent a concrete need arising from a constitutional text-to-model gap.
+
+The next work is to resume the ordered M1/M3 source-to-model queue: take the next open constitutional clause from the canonical chapter audit and remediation queue, compare its exact source span with the existing Lean representation, formalise only its express text and necessary structural dependencies, synchronise the chapter audit/remediation queue/review record, and run the relevant validators and Lean CI. Current-law reconciliation is a separate M2 task and must be based on enacted amendment and commencement instruments, not speculative interpretation.
+
+
+## Golden-path formalisation increment — Chapter 3 (19 December 2026)
+
+- Returned implementation to the constitutional text-to-model queue; the immediate target was the exact wording of sections 41(1)(g) and 41(1)(h)(iii) in the pinned `en/03.md` corpus.
+- Section 41(1)(g) expressly names geographical, functional and institutional integrity. `Government.lean` now represents those three dimensions independently, provides a three-item textual inventory and direct projection theorems for each component of the non-encroachment conjunction.
+- Section 41(1)(h)(iii) expressly contains both informing and consulting. The model now records these as two distinct actions and separate conduct fields, while correctly retaining six parent-level cooperation mechanisms because the Constitution presents them as six subparagraphs.
+- Updated the Chapter 3 audit, remediation queue and ontology mapping to match the new declarations. No new doctrine, case-law proposition, factual compliance assessment or inferred duty was introduced.
+- Verification completed on commit `5672bb9905bb71d9132e29fb708a62928757a0aa`: Lean CI run [1936](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50526490683) passed, including the Lean build and the full repository guard sequence. Deployment workflow run [2138](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50526491414) also succeeded. The two audit rows remain PARTIAL/HISTORICAL_SOURCE_ONLY because broader clause review and current-law reconciliation are not complete; the specific textual refinements are verified.
+
+
+## Golden-path formalisation increment — section 42(2) (19 December 2026)
+
+- Continued from the Chapter 4 source audit, using the pinned `en/04.md` section 42(2) source span (line 12).
+- Added `ParliamentLegislativeParticipation` to `Parliament.lean`, with separate propositions for National Assembly participation and National Council of Provinces participation in the legislative process in the manner set out in the Constitution.
+- Added a conjunction predicate and two direct projection theorems proving that both Houses are represented. The cross-reference is preserved as written; this clause model does not attempt to restate or interpret the detailed procedures in other constitutional provisions.
+- Updated the section 42(2) Chapter 4 audit row and remediation queue to reference the exact declarations and bounded scope. The row remains PARTIAL and HISTORICAL_SOURCE_ONLY; this increment does not claim current-law reconciliation or full semantic completion.
+- Verification pending: Lean build and repository guards must pass before this increment is recorded as verified.
+
+
+## Golden-path formalisation increment — section 42(3) (19 December 2026)
+
+- Confirmed that the section 42(2) increment is verified: Lean CI run 1943 and deployment run 2145 both completed successfully for commit `af7321dfaa4edf2fdc613a3abd74a943bc68c90c`.
+- Continued with the next Chapter 4 source item, section 42(3), using the pinned `en/04.md` source span at line 13.
+- Refined `NationalAssemblyMandate` to represent the two express purposes separately: representing the people and ensuring government by the people under the Constitution.
+- Added the four means expressly listed in the clause to a conjunction predicate and added six projection theorems, one for each purpose/function. This preserves the distinction between the Assembly's stated purposes and the four means by which the text says it acts.
+- Updated the Chapter 4 clause audit, remediation queue and existing parliamentary ontology mapping. No additional constitutional function, substantive judicial test, factual compliance conclusion or current-law claim was introduced.
+- The clause remains PARTIAL and HISTORICAL_SOURCE_ONLY. The source-to-model refinement is not a substitute for amendment/commencement reconciliation, complete semantic review or independent legal review.
+- Initial verification exposed two defects: the final Lean projection proof used one excess `.1` projection, and the remediation queue's unresolved-gap text differed from the authoritative Chapter 4 audit row. The projection was corrected and the queue gap is now copied exactly from the audit record, as required by `lean/scripts/check-clause-remediation-queue.py`.
+- Lean CI runs 1947–1950 exposed these issues; run 1950 also confirmed that the queue guard compares the unresolved-gap field byte-for-byte with the audit. The corrected source and queue now await a fresh complete CI run. Deployment of the preceding commit succeeded, but deployment success is not Lean verification.
+
+
+## Golden-path formalisation increment — section 42(4) (19 December 2026)
+
+- Verified the preceding section 42(3) increment: Lean CI run 1952 and deployment run 2154 both completed successfully for commit `23833ad3cb05d31f17caba8b85d26e652e3bfc09`.
+- Continued with section 42(4), checked against the pinned `en/04.md` source span at line 14.
+- Refined `NCOPMandate` with an explicit conjunction predicate and direct theorems for the two stated purposes and two listed means.
+- Preserved the operative qualifier **"mainly"** in a separate `NCOPMandateMeansQualifier` type and constrained the mandate predicate to that value. This avoids incorrectly representing the two listed means as exhaustive.
+- Updated the Chapter 4 clause audit and remediation queue to identify the five represented components and to record the express limitation: the model does not define the full content of provincial representation/interests, infer other means, or assess factual performance.
+- Section 42(4) remains PARTIAL and HISTORICAL_SOURCE_ONLY. Amendment/commencement reconciliation and independent legal review remain outstanding.
+- Verification for this increment is pending until the Lean build and repository guard sequence complete successfully.
+
+
+### Section 42(4) verification correction
+
+- Lean CI runs 1953–1957 exposed a source-level Lean syntax defect in the new documentation comment: two consecutive doc comments preceded the `NCOPMandateMeansQualifier` declaration, so Lean rejected the second comment at parse time. This was not a failure of the clause predicate or its projection proofs; compilation stopped before those could be checked.
+- Consolidated the ontology and section-specific documentation into one declaration comment and committed the correction as `1df3218eddf43fcb06f4b309251432e8591166c5`.
+- Lean CI run 1958 is queued against the corrected commit. Deployment run 2160 is in progress. Section 42(4) remains unverified and its milestone remains unchecked until the complete Lean build and repository guards pass.
+
+
+### Section 42(4) verification completed
+
+- Lean formalisation CI run **1959** passed for commit `074dfa69309c2eb0ed0be840b99d153c3a0f8ec0`; deployment run **2161** also succeeded.
+- The corrected source, clause audit and remediation queue passed the repository's Lean build and guard workflow. Section 42(4)'s formalisation milestone is therefore marked verified.
+- This verification is technical, not a declaration that the clause has been fully legally audited. Its status remains PARTIAL / HISTORICAL_SOURCE_ONLY pending amendment and commencement reconciliation, wider legal review, and resolution of the expressly documented semantic boundaries.
+
+
+## Section 42(5) formalisation increment — 19 December 2026
+
+- Verified section 42(4): Lean CI run **1959** and deployment run **2161** both passed for commit `074dfa69309c2eb0ed0be840b99d153c3a0f8ec0`. Its milestone is marked verified; its legal-review status remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Checked the canonical section 42(5) wording in `en/04.md`, line 15.
+- Added `PresidentialExtraordinarySummoning` and `PresidentialSummoningModality`. The model keeps the permissive **"may"**, extraordinary sitting, **"at any time"**, and special-business purpose distinct.
+- Added four direct theorems exposing those four components.
+- Updated the Chapter 4 clause audit and remediation queue. Explicitly recorded that this is permission, not a duty; the model does not define "special business", infer procedure from other sections, or decide factual legality of a particular summons.
+- Section 42(5) remains PARTIAL / HISTORICAL_SOURCE_ONLY pending current-text reconciliation and wider legal review. CI verification for this increment is pending.
+
+
+### Section 42(5) verification completed
+
+- Lean formalisation CI run **1966** passed for commit `bbd2b706b3aeb3d9839b86ad175d86c8204bfaab`; deployment run **2168** succeeded.
+- The clause-specific model, audit entry, remediation queue and repository guards passed. The technical milestone is marked verified.
+- The legal review status remains PARTIAL / HISTORICAL_SOURCE_ONLY. The successful build does not determine the meaning of "special business", establish the lawfulness of any particular summons, or substitute for current-text and amendment/commencement reconciliation.
+
+
+## Section 42(6) formalisation increment — 19 December 2026
+
+- Closed section 42(5): Lean CI run **1966** and deployment run **2168** passed for commit `bbd2b706b3aeb3d9839b86ad175d86c8204bfaab`; its technical milestone is verified.
+- Checked the canonical section 42(6) wording in `en/04.md`, line 16.
+- Added `ParliamentSeatDetermination` with the Cape Town constitutional default and a distinct alternative-seat route requiring an Act of Parliament.
+- Preserved the section 76(1) and section 76(5) cross-references as separate conjunctive conditions on the alternative route. The model deliberately does not reproduce or interpret those sections' detailed procedures.
+- Added a theorem exposing the Cape Town default and a theorem exposing both cross-reference conditions on the alternative route.
+- Retained the older `ParliamentSeatAndExtraordinarySitting` aggregate as a documented legacy compatibility surface; the new clause-specific declarations are the mapping for section 42(6).
+- Updated the Chapter 4 audit and remediation queue. The clause remains PARTIAL / HISTORICAL_SOURCE_ONLY pending detailed section 76 analysis, current-text reconciliation, evidence for the operative seat and wider legal review.
+- Lean verification for section 42(6) is pending.
+
+
+### Section 42(6) verification completed
+
+- Lean formalisation CI run **1973** passed for commit `f2ab888d2baced6188c8c1a1d6ec36577b186f02`; deployment run **2175** succeeded.
+- The clause-specific model, audit record, remediation queue and milestone documentation are now checked and green.
+- Section 42(6) remains PARTIAL / HISTORICAL_SOURCE_ONLY: the model does not determine whether any particular Act complies with sections 76(1) and 76(5), and current-law reconciliation and independent legal review remain outstanding.
+
+
+## Section 43(1) formalisation increment — 19 December 2026
+
+- Closed the preceding section 42(6) verification checkpoint: Lean CI run **1973** and deployment run **2175** passed for commit `f2ab888d2baced6188c8c1a1d6ec36577b186f02`.
+- Checked section 43(1) against `en/04.md`, lines 20–23.
+- Added `LegislativeAuthorityAllocation`, preserving the three separate vesting relationships: national authority in Parliament; provincial authority in provincial legislatures; local authority in Municipal Councils.
+- Preserved the respective references to sections 44, 104 and 156 as distinct propositions. Added six projection theorems exposing each vesting relationship and its corresponding cross-reference.
+- Updated all four section 43(1) audit/queue records (parent and three subparagraphs) to point to the clause-specific model.
+- The model does not expand the referenced sections or infer the scope of any institution's powers. Section 43(1) remains PARTIAL / HISTORICAL_SOURCE_ONLY pending analysis of those provisions, current-law reconciliation and independent legal review. Lean CI run 2007 passed for the implementation commit. A remediation-queue column-alignment defect caused runs 2008–2011 to fail the repository inventory check; the queue row was corrected and Lean CI run 2012 passed. Deployment run 2214 succeeded. The milestone is now eligible to be marked checked.
+
+
+### Section 43(1) verification completed
+
+- Lean CI run **1980** passed for commit `24f995d297cebd0eec0d341707f38f2ffce24adf`; deployment run **2182** succeeded.
+- The clause-specific allocation model, six projection theorems, audit mappings and remediation queue passed the repository's verification workflow.
+- The milestone is now checked as technically verified. Its legal assessment remains PARTIAL / HISTORICAL_SOURCE_ONLY pending detailed treatment of sections 44, 104 and 156, current-law reconciliation and independent legal review.
+
+
+## Section 44(1) formalisation increment — 19 December 2026
+
+- Confirmed section 43(1) documentation verification: Lean CI **1980** and deployment **2182** passed for commit `24f995d297cebd0eec0d341707f38f2ffce24adf`.
+- Checked the canonical section 44(1) wording in `en/04.md`, lines 27–35.
+- Added `NationalAssemblySection44Powers` for the National Assembly's three powers: constitutional amendment; legislation subject to the Schedule 5/subsection (2) qualification; and assignment of legislative powers to a legislative body in another sphere, excluding the constitutional amendment power.
+- Added `NCOPSection44Powers` for the three distinct NCOP powers: participation in constitutional amendment under section 74; passage of Schedule 4 and other constitutionally required section 76 legislation under section 76; and consideration under section 75 of other legislation passed by the National Assembly.
+- Added six projection theorems and updated all nine section 44(1) parent/subclause audit and remediation rows.
+- Kept the earlier aggregate `NationalLegislativeCompetence` declaration intact as a legacy section-level model; it is not treated as a substitute for the new clause-specific mappings.
+- Section 44(1) remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not interpret the Schedules or procedures in sections 74–76, adjudicate concrete competence, or claim current-law reconciliation. Lean verification is pending.
+
+
+### Section 44(1) verification completed
+
+- Lean CI run **1987** passed for commit `de6d818e64cd2ad0c268336a551b5f9a758b2346`; deployment run **2189** succeeded.
+- The intervening Lean CI run 1984 exposed a declaration-trace mismatch between the clause audit and remediation queue. The queue was corrected in the subsequent updates; runs 1985, 1986 and 1987 passed, including the final documentation commit.
+- Section 44(1)'s two House-specific structures, six theorems, audit mappings and remediation records are technically verified.
+- Legal status remains PARTIAL / HISTORICAL_SOURCE_ONLY; no current-law or substantive interpretation claim is made.
+
+
+## Section 44(2) formalisation increment — 19 December 2026
+
+- Closed section 44(1): Lean CI run **1987** and deployment run **2189** passed for commit `de6d818e64cd2ad0c268336a551b5f9a758b2346`. An earlier run 1984 failed the queue declaration-trace parity check; the subsequent queue correction was validated by runs 1985–1987.
+- Checked section 44(2) and its five listed grounds against `en/04.md`, lines 36–41.
+- Added `ParliamentSchedule5Intervention` and an explicit permissive `may` modality. Its validity predicate preserves: a matter within Schedule 5; legislation passed in accordance with section 76(1); necessity; and one of the five enumerated grounds.
+- Retained the five existing `Schedule5InterventionGround` alternatives. The fifth ground additionally requires both unreasonable provincial action and prejudice to another province or the country, represented as separate propositions.
+- Added theorems exposing permissive modality, Schedule 5 scope, section 76(1), necessity and the two-part fifth-ground condition.
+- Updated all six section 44(2) parent/subclause audit and remediation records to reference the clause-specific model.
+- Section 44(2) remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not define the substantive content of the five grounds, establish factual necessity or determine whether a concrete intervention is justified. Section 76(1) and Schedule 5 require their own detailed treatment. Lean verification is pending.
+
+
+### Section 44(2) verification completed
+
+- Lean CI run **1996** passed for commit `252bffb5f00ff70fe872f415ae9aa4df06228446`; deployment run **2198** succeeded.
+- The initial audit-only update correctly failed the repository's audit/queue declaration-trace parity check because the corresponding queue row had not yet been updated. The queue was brought into parity; Lean CI runs **1992**, **1993**, **1995** and **1996** passed, with run 1996 covering the final audit/queue wording correction.
+- The clause-specific intervention model, five grounds, fifth-ground predicates, audit records and remediation queue are technically verified. The milestone is checked.
+- Legal status remains PARTIAL / HISTORICAL_SOURCE_ONLY. This is a formal representation of the enacted text, not a judicial determination of any intervention or an interpretation of the substantive grounds.
+
+
+## Section 44(3) formalisation increment — 19 December 2026
+
+- Confirmed section 44(3)'s enacted wording in `en/04.md`, line 42.
+- Added `Schedule4IncidentalLegislationBasis` with distinct alternatives: reasonably necessary for effective exercise, OR incidental to effective exercise.
+- Added `Section44Schedule4IncidentalLegislation`. Its validity predicate requires the underlying power to concern a Schedule 4 matter, then requires the predicate corresponding to the selected alternative, and records the statutory consequence that the legislation is treated as Schedule 4 legislation for all purposes.
+- Added projection theorems for the underlying Schedule 4 power, each alternative basis, and the classification consequence. A separate theorem establishes that the basis is one of the two alternatives.
+- This refinement deliberately avoids making both alternatives cumulative. It also avoids claiming that every item of legislation merely touching Schedule 4 is automatically classified as Schedule 4 legislation: the relationship must be to the effective exercise of a power concerning a Schedule 4 matter.
+- Updated the section 44(3) audit and remediation records to point to the clause-specific model.
+- The older `NationalLegislativeCompetence.schedule4IncidentalLegislationTreatedAsSchedule4` aggregate field remains as a legacy section-level representation; the new clause-specific structure is the operative mapping for this clause.
+- Legal status remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not settle the scope of 'reasonably necessary', 'incidental', 'effective exercise', Schedule 4, or 'for all purposes', and does not displace other constitutional limits. Lean verification is pending.
+
+
+### Section 44(3) verification completed
+
+- Lean CI run **2004** passed for commit `6841f8ffeff55309c44399e32d7e2908228819a5`; deployment run **2206** succeeded.
+- The first audit-only update triggered a declaration-trace parity failure in CI run 2001. The remediation queue was then updated to match the clause-specific declarations; CI run **2002** passed. CI run **2004** passed for the combined progress/milestone documentation commit.
+- Section 44(3)'s clause-specific formalisation and its audit/queue records are technically verified. The milestone is checked.
+- Legal status remains PARTIAL / HISTORICAL_SOURCE_ONLY; formal verification does not resolve the interpretive standards or the factual application of the clause.
+
+
+## Section 44(4) formalisation increment — 19 December 2026
+
+- Confirmed the enacted wording in `en/04.md`, line 43.
+- Added `ParliamentSection44ConstitutionalConstraint` as a clause-specific model. Its explicit context is Parliament exercising its legislative authority; under that context it preserves the three separate requirements that Parliament is bound only by the Constitution, must act in accordance with it, and must act within its limits.
+- Added separate projection theorems for each requirement. The legacy `NationalLegislativeCompetence.parliamentBoundByConstitution` field remains for compatibility and is not treated as the operative clause-specific mapping.
+- Updated the section 44(4) chapter audit and remediation queue to reference the new structure and theorems.
+- The model does not construe the phrase “bound only” as displacing interpretation, adjudication or every other source of law; nor does it establish factual compliance. Legal status remains PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review. Lean verification is pending.
+
+
+## Section 45(1) formalisation increment — 19 December 2026
+
+- Confirmed the enacted wording in `en/04.md`, line 47. Section 45 has no subsection (5); the next provision after section 44(4) is section 45(1). The earlier suggested “section 44(5)” was an incorrect continuation label.
+- Added `Section45JointRulesCommitteeMandate` as a clause-specific model. It preserves the duty on both Houses to establish the joint rules committee, the committee's duty to make rules and orders, the joint-business subject-matter boundary, and the inclusive scope of paragraphs (a)–(d).
+- Added separate projection theorems for each of those four propositions.
+- Updated the section 45(1) chapter audit and remediation queue. The four subordinate paragraphs remain separately identified for further formalisation; their detailed procedural content is not asserted to be complete by the parent model.
+- The pre-existing `JointRulesAndCommittees` aggregate remains as a legacy section-level representation. This clause-specific model does not import unsupported assumptions about committee composition or infer legal effects beyond the enacted wording.
+- Legal status remains PARTIAL / HISTORICAL_SOURCE_ONLY pending subordinate-clause modelling, current-law reconciliation and independent legal review. Lean CI and deployment verification for this increment are pending.
+
+
+## Section 45 completion increment — 19 December 2026
+
+- Lean CI run **2017** passed for the section 45(1) parent-clause commit `fe4614e39b9f2a3c6ef85c90b9296ecf8a4936c1`; deployment run **2219** succeeded.
+- Extended the clause-specific formalisation across section 45(1)(a)–(d), including the four separately enumerated subjects in paragraph (d), and section 45(2).
+- Paragraph (a) preserves the legislative-process facilitation purpose and the included time-limit mechanism. The model does not require a time limit for every step.
+- Paragraph (b) models joint committees with representatives from both Houses, the sections 74/75 Bill scope, referral to the committee, and the duties to consider and report on the referred Bill.
+- Paragraph (c) models establishment of a joint constitutional-review committee and the minimum annual review frequency.
+- Paragraph (d) separately maps regulation of the business of the joint rules committee, Mediation Committee, constitutional review committee and paragraph (b) joint committees.
+- Subsection (2) separately maps the parity of privileges and immunities for Cabinet members, Assembly members and NCOP delegates before a joint committee.
+- Updated the Chapter 4 clause audit and remediation queue for clauses 45(1)(a)–(d), 45(1)(d)(i)–(iv), and 45(2). All remain PARTIAL / HISTORICAL_SOURCE_ONLY: the formalisation does not determine the content of House privileges, detailed committee procedures, current legal force or factual compliance.
+- The earlier broad `JointRulesAndCommittees` aggregate remains a legacy representation; the new clause-specific structures are the operative mappings for the clauses above.
+- Verification of this consolidated increment is pending Lean CI and deployment.
+
+
+## Section 46 formalisation increment — 19 December 2026
+
+- Added `Section46NationalAssemblyComposition` for subsection (1), with separate predicates and projection theorems for the 350–400 membership range, women and men elected as members, and all four electoral-system conditions.
+- Preserved the qualifier “in general” for proportional representation. The minimum age of 18 is explicitly the minimum voting age provided by the electoral system, not an age qualification for Assembly membership.
+- Added `Section46MembershipDeterminationFormula` for subsection (2), separating the requirement for an Act of Parliament from the formula's function of determining Assembly membership numbers.
+- Updated all six section 46 audit and remediation rows (46(1), (1)(a)–(d), and (2)) to point to the clause-specific models.
+- The pre-existing `NationalAssemblyElection` aggregate remains as a legacy representation; the new structures are the clause-specific mappings.
+- Legal status remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not settle the content or current legal status of electoral legislation, the design of proportional representation, or factual compliance. Verification is pending.
+
+
+## Section 47 formalisation increment — 19 December 2026
+
+- Replaced the section-level-only mapping with clause-specific models for subsections (1)–(4), including the nested disqualification, exception and membership-loss grounds.
+- Section 47(1) now preserves citizenship and voting qualification as the eligibility basis; the remunerated state-service exclusion and its two express exceptions; the institutional membership exclusion; unrehabilitated insolvency; court declaration; and the detailed criminal-sentence disqualification.
+- The criminal model retains the post-commencement requirement, more-than-12-month threshold, absence of a fine option, domestic/qualifying foreign offence routes, appeal finalisation rule and five-year period after sentence completion.
+- Section 47(2) is a separate permissive candidacy model confined to ineligibility under subsection (1)(a) or (b), subject to applicable national legislative limits or conditions. It does not assert an automatic or unconditional candidacy right.
+- Section 47(3) separates its three membership-loss grounds. Unauthorised absence is conditional on Assembly rules prescribing loss for the relevant circumstances. Section 47(4)'s statutory vacancy-filling duty is modelled separately.
+- The older `NationalAssemblyMemberEligibility` and `AssemblyMembershipLoss` aggregates remain for compatibility only and are explicitly labelled legacy; broad approximations in them are not additional constitutional disqualifications.
+- Updated all 15 section 47 audit and remediation rows. All remain PARTIAL / HISTORICAL_SOURCE_ONLY; current-law reconciliation, amendment commencement, factual eligibility and statutory implementation remain outside this source-text formalisation. Verification is pending.
+
+
+### Section 47 CI correction
+
+- Lean CI run **2024** identified a namespace-resolution error in the proof exposing the two state-service exception routes. The underlying model declarations and the rest of the module built; the failing proof referenced the namespaced predicate without its namespace.
+- Corrected the proof to unfold `Section47MembershipEligibility.remuneratedStateServiceDisqualifies` explicitly and discharge the resulting propositional alternatives.
+- This correction is not considered verified until the subsequent full Lean CI run passes.
+
+
+### Sections 45–46 verification completed
+
+- Section 45: Lean CI run **2022** passed for commit `26adc08d5dd371ad99a93910069e3723dd52076d`; deployment run **2224** succeeded. The consolidated section 45 clause model, audit and remediation mappings are technically verified.
+- Section 46: Lean CI run **2023** passed for commit `b247bafb1ce5b467be008c14d30c6b60605ac38b`; deployment run **2225** succeeded. The section 46 clause model, audit and remediation mappings are technically verified.
+- Both sections remain PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review. Technical verification does not upgrade legal status.
+
+
+- A subsequent Lean CI run **2025** showed that the environment does not provide the `tauto` tactic used in the first correction. Replaced it with an explicit case split over remunerated state service, the senior executive exception, and the conjunctive compatibility/legislative-declaration exception. The proof now uses only core tactics. Verification remains pending.
+
+
+## Sections 48–50 formalisation increment — 19 December 2026
+
+- Section 48 separately models the timing condition (before performing Assembly functions), oath/affirmation alternative, faithfulness to the Republic, obedience to the Constitution and incorporation of Schedule 2.
+- Section 49 has four clause-specific models: the five-year term; the mandatory post-dissolution/expiry election and 90-day period with proclamation timing preserved; repeat-election triggers under the section 190 period or court setting aside; and continuing Assembly competence through the day before polling.
+- Section 50 models the President's mandatory dissolution duty only when both the majority-of-all-members resolution and three-year condition are met. Majority is strictly more than half of total membership, not a majority of those present.
+- The Acting President's duty is separately conditional on both a vacancy in the Presidency and failure to elect a new President within 30 days after the vacancy.
+- Older section-level aggregates remain as legacy compatibility representations; the new clause-specific structures are the source mappings for these provisions.
+- Updated the Chapter 4 clause audit and remediation queue for section 48 and every existing subsection/paragraph row in sections 49 and 50.
+- Legal status remains PARTIAL / HISTORICAL_SOURCE_ONLY. Schedule 2 wording, section 190 period, current-law reconciliation, concrete date calculations and factual application remain external. Verification pending.
+
+### Section 47 verification status correction
+
+- Lean CI runs 2024–2027 exposed a failing auxiliary theorem intended to derive the state-service exception alternatives from a negated disqualification predicate. Removed that auxiliary theorem rather than retain a defective proof. The substantive eligibility predicate continues to encode both constitutional exceptions directly.
+- Section 47 remains unverified until the next full Lean CI run passes. Its milestone remains unchecked.
+
+
+### Section 48 audit inventory treatment
+
+- Section 48 is an unnumbered standalone provision rather than a numbered subsection/paragraph in the clause inventory. The audit validator correctly rejected a synthetic `48(1)` row because it is not an indexed clause.
+- Removed the invented audit/queue row while retaining the clause-specific Lean structure and the progress/milestone documentation. The standalone provision remains covered in the formalisation; it is not misrepresented as a numbered subsection.
+
+
+- Corrected the section 47 declaration trace in both the Chapter 4 audit and remediation queue to remove the auxiliary theorem deleted after its repeated Lean proof failures. The eligibility and exception predicates remain; the audit no longer references a non-existent declaration.
+
+
+## Verification completed: sections 47–50 — 19 December 2026
+
+- Section 47: after removing the failed auxiliary exception theorem and reconciling its audit/queue declaration trace, Lean CI run **2030** passed for commit `f69410298b84c0e354ae6e62adf35a40b422da1a`; deployment run **2232** succeeded.
+- Section 48: the clause-specific oath/affirmation model compiled in the same Lean CI run. It is a standalone unnumbered constitutional provision, so no synthetic subsection row was added to the indexed clause audit.
+- Section 49: clause-specific models for subsections (1)–(4) compiled in Lean CI run **2030**; deployment run **2232** succeeded.
+- Section 50: separate mandatory dissolution models for the President and Acting President compiled in Lean CI run **2030**; deployment run **2232** succeeded.
+- The audit and remediation queue now point to the clause-specific models for all indexed section 49 and 50 clauses. Section 48 is documented as an unnumbered provision.
+- All four sections remain PARTIAL / HISTORICAL_SOURCE_ONLY. Technical verification does not validate current law, resolve the meaning or application of the provisions, or establish factual compliance.
+
+
+## Sections 51–53 formalisation increment — 19 December 2026
+
+- Section 51 is now represented clause by clause: first-sitting timing and Chief Justice authority; later sittings and recess allocation; the President's permissive extraordinary-sitting power; and the three alternative grounds plus Assembly-rules condition for sittings away from Parliament's seat.
+- Section 52 is now represented clause by clause: mandatory election triggers and membership qualification; the separate presiding authorities for the two elections; Schedule 3 Part A; removal by resolution with a majority-of-all-members presence threshold; and permissive election of additional presiding officers under Assembly rules.
+- Section 53 is now represented clause by clause: Bill-vote quorum, other-question quorum, majority of votes cast, the presiding member's mandatory tie-breaking vote, and the limited deliberative-vote exception requiring at least two-thirds support of all Assembly members.
+- Identified the duplicated section-heading number in the supplied English source corpus: the Speaker and Deputy Speaker provision is constitutionally section 52, while the following Decisions provision is section 53. Preserved the pinned source corpus unchanged and retained the correct constitutional numbering in the audit and Lean models; the discrepancy is documented in `lean/SOURCE_BASELINE.md`.
+- The older AssemblySittings, AssemblyPresidingOfficers, AssemblyVote and AssemblyPresidingVote structures remain as legacy aggregate models; clause-specific structures now supply the operative mapping for these provisions.
+- Legal status remains PARTIAL / HISTORICAL_SOURCE_ONLY. Schedule 3 detail, current-law reconciliation, factual date calculations and application remain external. Verification pending.
+
+
+### Pinned-source heading treatment for section 52
+
+- The supplied English corpus labels the Speaker and Deputy Speaker heading as section 53, duplicating the following Decisions heading. The constitutional clause inventory correctly assigns the Speaker provision to section 52 and Decisions to section 53.
+- Preserved `en/04.md` unchanged. The source-baseline guard pins the supplied corpus and its blob IDs; an editorial heading correction must not silently rewrite that canonical historical input.
+- The discrepancy is recorded in `lean/SOURCE_BASELINE.md`; clause audit and Lean models use the constitutional numbering. The source-baseline validation failure from the attempted heading edit is thereby resolved without refreshing or weakening the pinned baseline.
+
+
+## Sections 51–53 verification completed — 19 December 2026
+
+- Lean CI **2037** passed for final audit/queue commit `2a4bbb9f5a1dea3f9989f797ced9a2ecb8f7de90`.
+- Deployment **2239** succeeded for the same commit.
+- All 37 Lean build jobs succeeded. The source baseline check verified all 33 pinned English Markdown files and exact manifest coverage.
+- Chapter 4 audit and remediation-queue validators passed, including the declaration-trace checks for sections 51–53.
+- Earlier validation runs exposed two integration issues: an attempted edit to the pinned English source corpus (reverted, preserving its blob baseline), and a non-declaration phrase in the section 53(1) audit trace (replaced with the exact Lean declarations). No source-manifest refresh was performed.
+- The section 52 heading discrepancy remains documented rather than silently edited in the source corpus.
+- Sections 51–53 remain PARTIAL / HISTORICAL_SOURCE_ONLY. Technical compilation and repository validation do not establish current-law status or factual compliance.
+
+
+## Sections 54–59 formalisation increment — 19 December 2026
+
+- Section 54: standalone unnumbered participation provision for the President and non-member Cabinet members/Deputy Ministers; attendance and speech subject to Assembly rules, with no vote.
+- Section 55: permissive legislative dispositions and money-Bill exclusion separated from mandatory accountability mechanisms and oversight. National executive authority (including implementation of legislation) remains distinct from oversight of any organ of state.
+- Section 56: summons, reporting requirements, bounded compulsion and petitions/submissions formalised separately. Compulsion is tied to national legislation or Assembly rules and only to compliance with paragraphs (a) and (b).
+- Section 57: internal control, permissive rule-making with four due-regard considerations, committee framework, minority participation, proportional party assistance and Leader of the Opposition recognition separated.
+- Section 58: speech freedom, proceedings immunity, causal extension to matters revealed as a result, additional statutory privileges and direct-charge remuneration represented separately.
+- Section 59: public involvement, open business/public sittings, reasonable access/security measures and the committee-exclusion exception represented separately.
+- Legacy aggregate models retained for compatibility. Section 54 is unnumbered and is not assigned a synthetic audit row.
+- Legal status remains PARTIAL / HISTORICAL_SOURCE_ONLY. Verification pending; technical proof does not establish current-law status or factual compliance.
+
+
+## Sections 54–59 verification completed — 19 December 2026
+
+- Lean CI **2039** passed for implementation commit `c1acb1836381663d6c83d71545d2dcb17ea714f8`.
+- Deployment **2241** succeeded for the same commit.
+- Clause audit and remediation queue now map all 34 indexed clauses in sections 55–59 to the clause-specific models and proofs.
+- Section 54 is a standalone unnumbered provision and is not assigned a synthetic subsection row.
+- The legacy aggregate models remain for compatibility. The new clause-specific declarations distinguish permissive powers from mandatory duties and retain the scope and conditions of the relevant provisions.
+- Sections 54–59 remain PARTIAL / HISTORICAL_SOURCE_ONLY. Technical validation does not establish current-law status, legal interpretation or factual compliance.
+
+
+## Section 60 NCOP composition formalisation — 19 December 2026
+
+- Replaced the section-level-only audit mapping with a clause-specific model for the nine provincial delegations and their ten-member composition.
+- Modelled four special delegates and six permanent delegates separately; the three other special delegates are distinct from the Premier/designated-member place.
+- Preserved the Premier's special-delegate fallback (a provincial-legislature member designated generally or for specific NCOP business) separately from the fallback for heading the delegation (a member of that province's delegation designated by the Premier).
+- Retained the express section 61(2) appointment dependency for permanent delegates.
+- Added direct Lean theorem anchors for the delegation counts and appointment dependency; synchronised all seven section 60 clause rows in the Chapter 4 audit and remediation queue.
+- Section 60 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not establish actual appointments, current-law wording or factual compliance. CI verification is pending.
+
+
+### Section 60 verification completed — 19 December 2026
+
+- Lean CI **2043** passed for implementation commit `13c5b9e3d2f7a100aa581503ff65c80acb54cbcd` ([run 50538168230](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50538168230)). The Lean build, pinned-source checks, ontology validator, Chapter 4 audit validator, generated coverage checks and remediation-queue parity validator all passed.
+- Deployment **2245** succeeded for the same implementation commit ([run 50538168886](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50538168886)).
+- The seven section 60 audit and remediation rows now point to the new clause-specific declarations and theorem anchors.
+- Section 60 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Technical verification does not establish current-law wording, valid real-world appointments, interpretation or factual compliance.
+
+
+## Section 61 NCOP delegate allocation formalisation — 19 December 2026
+
+- Added clause-specific predicates for party entitlement under Schedule 3 Part B, the 30-day post-election allocation process, the permanent/special split under national legislation, permanent appointments in accordance with party nominations, minority-party participation in both components consistently with democracy, and special-delegate designation with concurrence of the Premier and entitled-party leaders.
+- Added theorem anchors for the 30-day trigger, the statutory split dependency, nomination-conforming permanent appointments, minority participation in both components, democratic consistency and special-delegate concurrence.
+- Explicitly retained Schedule 3 Part B and national implementing legislation as external dependencies; the model does not calculate allocation numbers or assert actual appointments.
+- Preserved section 61(2)(b) as omitted in the pinned English source. No omitted constitutional text was reconstructed from inference.
+- Updated all eight section 61 clause-audit and remediation rows. The omitted paragraph row records the source omission rather than inventing a Lean declaration.
+- Section 61 remains PARTIAL / HISTORICAL_SOURCE_ONLY pending CI, amendment/commencement reconciliation, current national legislation review and independent legal analysis.
+
+
+## Section 61 audit correction and Section 62 NCOP permanent-delegate formalisation — 19 December 2026
+
+- The first Section 61 CI run (Lean workflow **2052**, run **50538457293**) compiled the Lean module successfully, then failed the Chapter 4 audit validator because the paragraph 61(2)(b) row had no declaration trace. The source-omission treatment was correct in substance but did not satisfy the repository's declaration-parity invariant.
+- Added `Section61ParagraphBSourceRecord` and `section61_2b_pinned_source_records_omission`. This formalises only the pinned corpus's explicit omission marker; it does not create or infer operative constitutional text.
+- Added Section 62 clause-specific models for: nomination eligibility; termination of provincial-legislature membership upon appointment; the ordinary term-expiry event before the first sitting of the newly elected provincial legislature; the source omission at paragraph 62(3)(b); all five cessation grounds; vacancy filling under national legislation; and the pre-function oath/affirmation under Schedule 2.
+- The five cessation grounds preserve the two recall requirements as conjunctive conditions and preserve the rule-dependent condition for unauthorised absence. No automatic cessation is inferred from absence alone.
+- Added theorem anchors for each operative Section 62 requirement and source-omission evidence for paragraph 62(3)(b).
+- Updated the Chapter 4 clause audit and remediation queue for the Section 61(2)(b) source record and all 13 indexed Section 62 clause rows. The clause mappings now reference concrete Lean declarations rather than the legacy aggregate alone.
+- Section 62(3)(b), like 61(2)(b), remains an omission in the pinned historical source; no substitute expiry event is modelled.
+- Technical verification of this increment is pending. Current-law wording, amendment commencement, implementing legislation, Council rules and independent legal review remain outstanding. Sections 61–62 remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+
+## Section 63–65 NCOP sittings, presiding officers and decisions — 19 December 2026 (verified)
+
+- Added clause-specific Section 63 models for Council control of its sitting calendar, presidential summoning of extraordinary sittings for special business, and the conjunctive conditions governing sittings away from Parliament's seat.
+- Added clause-specific Section 64 models for election of the Chairperson and two Deputies; the five-year permanent-delegate terms subject to earlier delegate-term expiry; the one-year rotating Deputy; election presiding authority; Schedule 3 Part A procedure; removal; and additional rule-bound presiding officers.
+- Added a Section 65(1) provincial decision model that makes the nine-province denominator, one vote per province, delegation-head casting, constitutional-exception qualification and five-province threshold explicit.
+- Added a Section 65(2) uniform delegation-authority procedure model preserving the section 76(1)/(2) enactment dependency.
+- Added clause-level theorem anchors for Sections 63–65 and replaced the corresponding coarse Chapter 4 audit mappings with concrete declaration references.
+- Repaired the remediation queue schema: `work_status` is a workflow state (`OPEN`), while `PARTIAL` remains the separate audit coverage classification. Removed surplus columns introduced by the earlier Section 62 update. The queue validator had rejected the conflation; no Lean type error caused that failure.
+- Updated all 14 indexed Section 63–65 audit and remediation rows. All remain PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law and amendment/commencement reconciliation, review of Council rules and Schedule 3, and independent legal analysis.
+- Section 64(4) in the pinned corpus carries a note that it was substituted by the Sixth Amendment Act of 2001. The model follows the displayed amended wording but does not independently certify its current legal status.
+- Verification: Lean CI workflow run **2062** ([run 50539533888](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50539533888)) completed successfully, including Lake build and verification-summary publication. This verifies compilation and repository checks for the then-current Section 63–65 increment; it does not resolve legal currency.
+
+
+## Section 66–72 NCOP participation, powers, procedure, privilege and public access — 19 December 2026
+
+- Added clause-specific Section 66 representation distinguishing the permissive attendance/speaking rights of Cabinet members and Deputy Ministers (without a vote) from the Council's power to require attendance by specified national or provincial executive actors.
+- Added a standalone Section 67 model for up to ten part-time local-government representatives designated by organised local government under section 163, representing different municipal categories, participating when necessary and without a vote. The pinned provision does not mention traditional leaders; the legacy aggregate model comment was corrected to avoid implying that it does.
+- Added Section 68 legislative-power predicates preserving the Council's Chapter-bound legislative consideration powers, Schedule 4 and section 76(3) initiation/preparation routes, and the express money-Bill exclusion.
+- Added Section 69 evidence/information predicates for sworn/affirmed evidence, document production, reports, interested submissions and compulsion under national legislation OR Council rules and orders. The alternative legal basis is preserved rather than incorrectly requiring both.
+- Added Section 70 predicates for internal control, rule-making values, committee architecture, participation of all provinces and minority-party participation when section 75 applies.
+- Added Section 71 actor scope, freedom of speech subject to Council rules, proceeding-related immunities, permissive additional statutory privileges and the direct-charge treatment of permanent-member remuneration.
+- Added Section 72 duties of public involvement, open business and public sittings, reasonable access/search measures, and the conjunctive reasonableness/justifiability condition on committee exclusion.
+- Added direct theorem anchors and mapped all 30 indexed Section 66 and 68–72 audit rows and their remediation-queue counterparts to the clause-specific structures. Section 67 is a standalone unnumbered provision in the pinned corpus and was modelled separately; it was not assigned an artificial subsection number in the clause inventory.
+- Existing Section 72 public-participation authority models (including *Doctors for Life* and the BHF information-sufficiency analysis) remain distinct from the new constitutional source predicates; they do not turn factual compliance into a theorem.
+- All these clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY pending current consolidated text, amendment/commencement reconciliation, applicable legislation and Council rules, contextual authority review, factual application and independent legal review.
+- CI diagnostics: the first build exposed an incorrect nested-conjunction projection in the Section 70 theorem; the next exposed the remuneration projection shifting after two additional Section 71 predicates were appended. Both proof projections were corrected in subsequent direct commits. Lean workflow **2074** ([run 50540163548](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50540163548)) compiled past Lean and failed the remediation-queue validator because the queue's unresolved-gap text differed from the Chapter 4 audit's corresponding gap text. Reconciled all 30 Section 66 and 68–72 queue rows to the audit wording. The follow-up Lean workflow **2077** ([run 50540287780](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50540287780)) is queued. No successful Section 66–72 CI result is claimed yet.
+
+
+## Sections 77–82 money Bills, mediation, presidential assent and Acts — 19 December 2026
+
+- Expanded the existing Section 77 model: four money-Bill classification grounds; the section 214 direct-charge exception; four permitted ancillary subject-matter categories; mandatory section 75 procedure; and the statutory duty to provide a procedure for amending money Bills before Parliament.
+- Strengthened Section 78 with explicit committee composition proof (nine National Assembly members and nine NCOP provincial delegates) alongside the existing proportionality/designation predicates and five-from-each-House agreement threshold.
+- Clarified Section 79's two alternative NCOP reconsideration triggers and preserved the President's conditional reconsideration/assent/Constitutional Court paths.
+- Strengthened Section 80 with direct proofs of the one-third applicant threshold, 30-day deadline, and conjunctive conditions for discretionary interim suspension; the separate costs condition remains explicit.
+- Added explicit Section 81 commencement-trigger representation (publication or a date determined under the Act) and proofs that assent/signature and publication precede effectiveness. No calendar date is inferred.
+- Added Section 82 proofs for both the signed copy's conclusive evidentiary status and post-publication custody by the Constitutional Court.
+- Updated the Chapter 4 clause audit and remediation mappings for Sections 77–80. Sections 81 and 82 are standalone numbered sections with no numbered subsections; they remain represented in the Lean model but are not inserted as synthetic clause rows into the indexed clause audit or remediation queue. The first attempt to add such rows caused CI's exact-count validator to report 322 audited entries against 320 indexed clauses; the two synthetic rows have been removed, restoring the canonical 320-row audit. All six sections remain PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
+- Sections 73–76 verification is confirmed by Lean CI **2089** ([run 50541841288](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50541841288)). Sections 77–82 compile in Lean; CI **2098** ([run 50542256531](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50542256531)) failed only at the Chapter 4 audit-count validator after the two synthetic standalone-section rows were added. Those rows have now been removed; the full validator rerun is pending.
+
+
+## Chapter 5 — Sections 90–95 acting President and Cabinet — 19 December 2026
+
+- Added direct proofs for the four-source acting-presidency succession list, constitutional triggers, the Acting President's authority and pre-assumption oath rule; Cabinet appointment limits; collective and individual accountability/reporting; the Deputy Minister outside-Assembly cap; executive continuity after an Assembly election; and the oath required before executive members begin their functions.
+- Corrected two proof-expression defects before validation: the succession theorem now preserves the model's actual absence/inability/vacancy ordering, and the Minister outside-Assembly proof now projects the numerical bound rather than the remaining conjunction.
+- Lean CI **2113** ([run 50542788615](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50542788615)) passed the Lean build and repository validators for Sections 90–95. All 27 corresponding Chapter 5 audit and remediation rows are now mapped to the new declarations and proofs. Follow-up CI **2117** ([run 50542878071](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50542878071)) is queued to validate the updated ledgers.
+
+## Chapter 5 — Sections 83–89 presidential office, powers, election, tenure and removal — 19 December 2026
+
+- Added direct theorem anchors for Section 83's Head of State/head of national executive status and affirmative constitutional/unity duties; Section 84's eleven enumerated function classes; Section 85's vesting of executive authority; Section 86's 30-day vacancy-election limit; Section 87's five-day assumption and Schedule 2 oath; Section 88's two-term cap and vacancy-period exclusion; and Section 89's exhaustive three grounds, two-thirds threshold and misconduct consequences.
+- Re-mapped all 35 Chapter 5 audit rows and matching remediation-queue rows for Sections 83–89 to the more specific declarations and proofs. Coverage remains PARTIAL / HISTORICAL_SOURCE_ONLY; this is a source-faithful formalisation, not a finding that a particular presidential act or removal is lawful.
+- The Sections 77–82 Lean code compiled in CI **2098**, but the run failed the clause remediation queue validator because the Sections 77–80 audit declarations had not been propagated to the queue. The queue trace was synchronised in [80c7c50](https://github.com/zharia/legal-za-south-africa-constitution/commit/80c7c508deef9a0ece75e604634239eb4518a2dc). CI **2101** ([run 50542490897](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50542490897)) confirmed the 320-row Chapter 4 audit and then exposed that queue trace drift; the correction is now in place.
+- Lean CI **2105** ([run 50542627764](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50542627764)) passed the Lean build and repository validators with the new Section 83–89 proofs. CI **2107** ([run 50542660080](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50542660080)) passed the synchronised remediation queue and full repository validators. Deployment workflow **2308** completed successfully.
+
+## Sections 73–76 legislative introduction, constitutional amendment and ordinary Bill procedures — 19 December 2026
+
+- Strengthened Section 73 models with theorem anchors for Assembly introduction eligibility and the special national-finance Cabinet-member reservation for money Bills and section 214 Bills; NCOP introduction is restricted to qualifying section 76(3) Bills and the pinned exclusions; inter-House referral is separately anchored.
+- Added Section 74 theorem anchors for category-specific Assembly thresholds, six-province approval, affected-province approval, advance publication and provincial legislative views, Council public debate where NCOP approval is not required, and content/cooling-off/comment-tabling constraints.
+- Added Section 75 theorem anchors for the separate delegate-voting regime, one-third quorum, majority vote and presiding delegate's casting vote, as well as Assembly reconsideration with NCOP amendments taken into account.
+- Added a Section 76(5) route enum distinguishing the majority threshold for paragraphs (g)/(h) from the two-thirds threshold for paragraphs (e)/(i)/(j), rather than representing the threshold as an unqualified boolean. Added theorem anchors for money-Bill exclusion and the 30-day mediation/fallback rule.
+- Re-mapped 96 audit and remediation-queue rows across Sections 73–76 to the more specific structures and theorem anchors. The queue's unresolved-gap column is now aligned to the audit's unresolved-gap field, not its operative-rule assessment.
+- The previous Sections 66–72 CI failure was caused by this exact queue/audit field mismatch. After correcting all 30 affected rows, Lean workflow **2080** ([run 50541548034](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50541548034)) completed successfully, including the Lake build and all repository validators.
+- Lean workflow **2083** ([run 50541637925](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50541637925)) compiled the previous Parliament module with three errors: a module-doc comment was placed mid-file, the Section 75 reconsideration projection selected the wrong conjunction, and the Section 76 route proof did not eliminate the route-dependent structure. These were partially corrected in commit [afdc440](https://github.com/zharia/legal-za-south-africa-constitution/commit/afdc440a8af70d98a80ff707b949f1dcf45ae3fd). Follow-up workflow **2086** ([run 50541753249](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50541753249)) then exposed a dangling documentation comment, a second Section 75 conjunction projection error, and an incomplete Section 76 threshold proof. These have been corrected in [1fd8273](https://github.com/zharia/legal-za-south-africa-constitution/commit/1fd82731116077a417e39bf580937a34a43bf38b). Verification of this correction is pending the next CI run; no successful Sections 73–76 result is claimed yet.
+- All provisions remain PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not independently reconcile current consolidated law, amendment commencement, transitional provisions, the Rules of the National Assembly/NCOP, or factual application. Section 74's special thresholds and procedural requirements remain subject to contextual legal review; formal predicates are not a substitute for that review.
+
+
+## Next execution block — Sections 119–124 provincial legislative process (20 December 2026)
+
+The Sections 116–118 increment is complete and its full CI/ledger validation passed. The next contiguous Chapter 6 work is Sections 119–124. Initial source review identifies this bounded sequence:
+
+- **Section 119 — introduction of Bills:** replace the coarse ProvincialMoneyBill section-level mapping with explicit introducer classes (Executive Council members, a legislature committee or a legislature member) and the narrower money-Bill rule (only the Executive Council member responsible for provincial financial matters).
+- **Section 120 — money Bills:** model the four independent classification grounds; the closed list of permitted ancillary matters; the prohibition on other subject matter; and the provincial-Act duty to provide a money-Bill amendment procedure. Preserve the amendment note: section 120 was substituted by section 3 of the Constitution Seventh Amendment Act, 2001. Do not infer the contents of provincial implementing Acts.
+- **Sections 121–124:** next, preserve the Premier's conditional assent/reconsideration routes, the 20 per cent and 30-day Constitutional Court application conditions, discretionary interim relief and costs conditions, publication/effectiveness alternatives, and signed-copy evidentiary/custody rules.
+
+Source cross-check: the South African Government's Chapter 6 page and the Department of Justice's Chapter 6 text reproduce the section 119 introducer restriction and substituted section 120 categories/ancillary-matter list. This is discovery evidence only; it does not reconcile the pinned historical corpus with all amendment instruments, commencement, provincial implementing legislation or current law. No clause status is promoted by this note.
+
+**Execution state:** Sections 119–120 now have clause-specific models, theorem anchors and synchronised audit/remediation mappings; Sections 121–124 and full CI remain outstanding.
+
+
+## Sections 119–120 — provincial Bill introduction and money Bills (20 December 2026)
+
+Implemented the first substantive part of the queued Chapter 6 block.
+
+- **Section 119:** added an explicit introducer enumeration (Executive Council member, provincial legislature committee, or provincial legislator) and a separate money-Bill restriction requiring the finance-responsible Executive Council member. Added theorem anchors for exhaustive introducer classes and the money-Bill restriction.
+- **Section 120(1):** added four distinct classification predicates: appropriation, imposition of provincial taxes/levies/duties/surcharges, abolition/reduction/exemption, and direct charges against the Provincial Revenue Fund.
+- **Section 120(2):** introduced a closed four-entry ancillary-matter enumeration and proved its cardinality and absence of duplicates. The scope model separately requires exclusion of other subject matter.
+- **Section 120(3):** represented and proved the provincial-Act duty to provide a procedure for legislative amendment of money Bills.
+- **Ledger synchronisation:** updated all 12 indexed Section 119–120 clause rows in CHAPTER6_CLAUSE_AUDIT.tsv and the matching remediation-queue rows. No synthetic section-only audit rows were added. All rows remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN; no legal-currency status was promoted.
+- **Ontology review:** the existing concepts (Bill, Introducer, Money Bill, Provincial Revenue Fund, Procedure) suffice. The ancillary-matter enum is a controlled classification, not a new top-level ontology concept.
+- **Source limitation:** section 120's Seventh Amendment substitution is retained as an explicit reconciliation gate. The model does not infer provincial implementing legislation, decide whether a real provision is incidental, or establish current-law status.
 
-- [x] Section 46: clause-specific formalisation of the Assembly's membership range, electoral-system conditions in subsection (1), and statutory membership-formula duty in subsection (2). Lean CI run 2023 and deployment 2225 passed. Remains PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
+**Remaining in this block:** Sections 121–124 still need clause-specific strengthening and theorem anchors. Full Lean build, repository validators and CI for this increment have not yet been confirmed. The previous coarse models remain for compatibility; the new clause-specific models supplement them rather than silently changing their semantics.
 
-- [x] Section 47: clause-specific formalisation of eligibility, each disqualification and exception, the limited candidacy permission, the three membership-loss grounds, and statutory vacancy filling. Lean CI run 2030 and deployment 2232 passed after removal of a defective auxiliary theorem and reconciliation of its declaration trace. Remains PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
 
-- [x] Section 48: formalise the oath/affirmation timing, substance and Schedule 2 incorporation. Lean CI run 2030 and deployment 2232 passed. This is a standalone unnumbered provision and is not assigned an invented subsection in the clause inventory. Remains PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
-- [x] Sections 49–50: formalise the Assembly term, election triggers and deadlines, caretaker competence, and the two distinct mandatory dissolution routes. Preserve all timing and majority thresholds. Lean CI run 2030 and deployment 2232 passed. Remain PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
+## Sections 121–124 — assent, constitutional challenge and provincial Acts (20 December 2026)
 
-- [x] Section 51: first sitting, extraordinary sittings and alternative venues; verified in Lean CI 2037 and deployment 2239.
-- [x] Section 52: Speaker and Deputy Speaker election, presiding authority, Schedule 3 Part A, removal quorum and additional presiding officers; verified in Lean CI 2037 and deployment 2239.
-- [x] Section 53: voting quorums, majority of votes cast, tie-breaking vote and two-thirds deliberative-vote exception; verified in Lean CI 2037 and deployment 2239.
+Implemented the remaining clause-specific models in this Chapter 6 execution block.
 
-- [x] Sections 51–53: clause-specific treatment of National Assembly sittings, presiding officers and voting decisions. Lean CI 2037 and deployment 2239 passed for final commit `2a4bbb9f5a1dea3f9989f797ced9a2ecb8f7de90`. Preserved the pinned English corpus unchanged and recorded its duplicated section-heading number as a source discrepancy in `lean/SOURCE_BASELINE.md`. Remains PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
+- **Section 121:** added an explicit Premier decision enumeration and conditional model for initial assent or reconsideration, mandatory assent where reservations are fully accommodated, the alternative of assent or Constitutional Court referral where they are not, and mandatory assent following a Constitutional Court finding of constitutionality. Added theorem anchors for the principal transitions.
+- **Section 122:** separated eligibility from judicial discretion. Eligibility now explicitly requires applicants to be provincial legislature members, a non-zero legislature denominator, at least 20 per cent support (`applicants * 5 ≥ total members`) and filing within 30 days of assent. Interim suspension and costs have separate, proved precondition pairs.
+- **Section 123:** represented commencement as the Act's specified effective day when present, otherwise the publication day. Prompt publication and assent/signature remain explicit predicates.
+- **Section 124:** separated the signed copy's conclusive evidentiary status from the obligation to entrust it to the Constitutional Court after publication.
+- **Ledger synchronisation:** updated all 15 indexed clause rows across Sections 121–124 in the Chapter 6 audit and remediation queue. All remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN.
+- **Ontology review:** no new top-level concepts were needed. The decision, eligibility, commencement and custody structures refine existing provincial legislative-process concepts.
 
+**Validation status:** Lean CI and repository guards have not yet been confirmed for this increment. The models formalise the stated conditions; they do not prove actual constitutional compliance, factual inputs, the exercise of judicial discretion, or the current legal effect of amendment and commencement instruments. Section 120's Seventh Amendment reconciliation gate remains in force. Independent legal review remains outstanding.
 
-- [x] Sections 54–59: clause-specific formalisation of National Assembly participation, legislative and oversight powers, evidence and compulsion, internal rules and committees, privilege, and public access/involvement. Lean CI 2039 and deployment 2241 passed for implementation commit `c1acb1836381663d6c83d71545d2dcb17ea714f8`. Remains PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
 
-- [x] Section 60: replace the aggregate delegation placeholder with clause-specific representation of the nine provincial delegations, ten-member composition, four special/six permanent split, the three additional special delegates, the Premier/designated-member special-delegate fallback, the section 61(2) appointment dependency, and the distinct delegation-head fallback. Lean CI **2043** passed (run [50538168230](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50538168230)); deployment **2245** succeeded (run [50538168886](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50538168886)) for implementation commit `13c5b9e3d2f7a100aa581503ff65c80acb54cbcd`. Remains PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
+## Sections 125–127 — provincial executive authority and Premier functions (20 December 2026)
 
+- **Section 125:** added theorem anchors for vesting in the Premier, joint exercise with the Executive Council, the administrative-capacity condition, national assistance in capacity development, the 30-day NCOP dispute deadline, exclusive implementation of provincial legislation, and conditional compliance with a provincial constitution.
+- **Section 126:** added separate theorem anchors for the enabling-Act source, municipal agreement, consistency with the enabling Act and effectiveness upon Premier's proclamation.
+- **Section 127:** proved membership of each of the six enumerated Premier-function classes in the closed catalogue. The catalogue is expressly not treated as exhaustive of powers conferred elsewhere by the Constitution or legislation.
+- **Ledger synchronisation:** refreshed the Lean declaration mapping for all 27 indexed audit and remediation records across Sections 125–127. No synthetic clause rows were introduced.
+- **Validation repair:** CI for the previous Section 119–124 increment had compiled all 37 Lean targets but failed at the remediation queue because the Section 119 currency-status cell contained explanatory prose rather than the required HISTORICAL_SOURCE_ONLY value. Corrected that cell, aligned the Section 119 audit assessment with the clause-specific model, and retained the outstanding current-law and independent-review work in the remediation field.
+- **Legal status:** all affected records remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN. No assertion is made about current-law currency, factual compliance, the operation of provincial implementing legislation or judicial interpretation.
 
-- [x] Sections 61–62: clause-specific NCOP delegate entitlement, allocation, permanent-delegate eligibility, tenure, cessation, vacancies and oath models are implemented. The Section 61(2)(b) omission is explicitly recorded in the pinned source and by `Section61ParagraphBSourceRecord`; no operative text is reconstructed. All 8 Section 61 and 13 Section 62 audit/queue rows reconcile. Full Lean build and all repository validators passed on commit `7d114466dca25b9dd9f02598136fa00a2f405495` ([CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51026752207)); deployment pre-check passed and deployment was skipped ([deployment](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51026753993)). Both sections remain PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
+**Validation status:** Lean formalisation and all repository guards passed in CI run [50548984019](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50548984019) after the Section 119–124 currency-cell repair and the Section 127 declaration-order correction. All 37 Lean build targets completed successfully. Deployment also succeeded in run [50548984614](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50548984614). The successful run validates the committed Sections 125–127 models and the synchronised ledger state. Current-law reconciliation and independent legal review remain outstanding.
 
-- [x] Sections 63–65: clause-specific NCOP sitting, presiding-officer and provincial voting models implemented; audit/queue mappings updated. Lean CI **2062** passed (run [50539533888](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50539533888)), including the Lake build and verification summary. Remains PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law and independent legal review.
 
+## Sections 128–130 — Premier election, assumption, term and removal (20 December 2026)
 
-- [x] Sections 66–72: clause-specific NCOP executive participation, local-government participation, legislative powers, evidence and information, internal rules, privilege, and public access/involvement are mapped. The prior queue gap-trace drift is reconciled; the full Chapter 4 audit now validates all 320 clauses. Full Lean build and all repository validators passed on commit `7d114466dca25b9dd9f02598136fa00a2f405495` ([CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51026752207)); deployment pre-check passed and deployment was skipped ([deployment](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51026753993)). All remain PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation, amendment/commencement review and independent legal analysis.
+- **Section 128:** strengthened the election model to require a judge designated by the Chief Justice to preside, Schedule 3 Part A procedure, and (for a vacancy election) a date determined by the Chief Justice with a 30-day maximum. Added theorem anchors for legislature election, member eligibility, first-sitting/vacancy triggers, presiding judge and vacancy timing.
+- **Section 129:** strengthened the assumption-of-office model to distinguish the five-day deadline, the faithfulness/obedience oath or affirmation and conformity with Schedule 2. Added direct theorem anchors for each requirement.
+- **Section 130(1)–(2):** added explicit term-boundary and term-limit models. The term begins on assumption and ends on vacancy or the next Premier's assumption; no more than two terms may be counted, and the partial vacancy interval is excluded where the Premier was elected to fill a vacancy.
+- **Section 130(3):** added a resolution-based removal model with a non-zero legislature denominator, bounded vote count, two-thirds threshold and closed enumeration of the three constitutional grounds.
+- **Section 130(4):** added a theorem anchor for the loss of office benefits and public-office disqualification following removal for serious constitutional/legal violation or serious misconduct; the inability ground does not trigger those subsection (4) consequences.
+- **Ledger synchronisation:** updated all 11 indexed audit and remediation records for Sections 128–130 with clause-specific declaration mappings and operative-rule assessments. No synthetic rows were added.
+- **Ontology review:** no new top-level concepts were required; the work refines existing PremierElection, PremierAssumptionOfOffice, PremierTermAndRemoval and PremierRemovalConsequences concepts.
+- **Legal qualification:** models are conditional on supplied facts and do not establish the validity of an actual election, oath, term count, legislative vote or removal. All affected records remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN pending current-law amendment/commencement reconciliation and independent legal review.
 
+**Validation status:** Lean CI and repository guards are pending for this increment. No successful build is claimed until the workflow completes.
 
-- [x] Sections 73–76: clause-level legislative introduction, constitutional amendment thresholds/public process, section 75 delegate voting and section 76 mediation/special-majority models are reconciled (96 rows). Full Lean build and all repository validators passed on commit `7d114466dca25b9dd9f02598136fa00a2f405495` ([CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51026752207)); deployment pre-check passed and deployment was skipped ([deployment](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51026753993)). Current-law and independent legal review remain outstanding; coverage remains PARTIAL / HISTORICAL_SOURCE_ONLY.
 
-- [x] Sections 96–102: direct proof anchors added for executive ethics, function transfer/assignment, national intervention trigger and safeguards, independent written-decision triggers/countersignature, and bounded absolute-majority no-confidence motions with differentiated consequences. Section 101 now separates its two writing triggers; section 102 bounds votes by Assembly membership. Audit and remediation mappings are updated. Lean CI full build and repository validators passed in run [50544439161](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50544439161), including the corrected Section 102 presidential resignation proof in commit `6f2ea69`. All clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
-- [x] Sections 90–95: added direct proofs for acting-presidential succession/trigger/oath rules, Cabinet appointment limits, accountability/reporting, Deputy Minister appointment cap, executive continuity and pre-function oath. Corrected the source index's malformed Section 95 heading and reassigned its oath clause from Section 94(2) to Section 95(1), preserving the punctuation defect as provenance. All 97 Chapter 5 audit/remediation rows are synchronised. The full 37-target Lean build, source-index heading-boundary guards and repository validation passed in [50564347997](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50564347997); website deployment passed in [50564348845](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50564348845).
-- [x] Sections 83–89: presidential constitutional status and duties, enumerated functions, executive-authority vesting, vacancy-election and assumption/oath deadlines, term cap, removal grounds/threshold/consequences are represented; all 35 Chapter 5 audit/queue rows are mapped. Full Lean build and all repository validators passed on commit `7d114466dca25b9dd9f02598136fa00a2f405495` ([CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51026752207)); deployment pre-check passed and deployment was skipped ([deployment](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51026753993)). Remains PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
-- [x] Sections 77–82: money-Bill classification/scope and procedure, mediation committee composition and bounded voting thresholds, presidential reconsideration and joint-rule procedure, constitutional challenges to Acts, prompt publication, commencement and Constitutional Court custody are formalised. Sections 81–82 remain in the unnumbered-text register, without synthetic clause rows. Full Lean build and all repository validators passed on commit `7d114466dca25b9dd9f02598136fa00a2f405495` ([CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51026752207)); deployment pre-check passed and deployment was skipped ([deployment](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51026753993)). All remain PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
+## Sections 131–136 — Acting Premier and Executive Council (20 December 2026)
 
+- **Section 131:** strengthened the Acting Premier succession model with explicit triggering conditions (absence, inability or vacancy), ordered designation safeguards (the Premier-designated member before the Council-designated member, then the Speaker pending legislative designation), full Premier powers and the pre-assumption oath requirement. The Speaker's interim authority is now expressly required to continue until the legislature designates another member, and to cease thereafter. Added direct theorem anchors for the trigger, fallback hierarchy, powers and oath.
+- **Sections 132–133:** added theorem anchors for the five-to-ten MEC range, legislative membership, Premier appointment/assignment/dismissal, responsibility for assigned functions, collective and individual accountability, constitutional compliance and full/regular reporting.
+- **Sections 134–136:** added theorem anchors for continuity of the Executive Council until the successor Premier assumes office, the oath before members begin functions, compliance with the national ethics code, the prohibition on other paid work, conflict/inconsistent conduct restrictions and the prohibition on improper enrichment.
+- **Formal build repair:** the previous Section 128–130 CI run exposed two Lean 4 proof-script errors in Section 130's inductive-ground proofs (attempted elimination of structure projections as variables). Replaced these with equality-case analysis and simplification. The repair is committed with this increment; successful CI is not yet claimed.
+- **Ledger synchronisation:** refreshed all 20 indexed clause records across Sections 131–136 in the Chapter 6 audit and remediation queue with the new declaration mappings. No synthetic rows were added. All remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN.
+- **Legal qualification:** the models prove conditional consequences from supplied predicates; they do not determine who is lawfully designated, whether a person is conflicted, whether conduct breaches an ethics code, or whether any factual event occurred. Current consolidated-law reconciliation, relevant national/provincial implementing-law review and independent legal review remain outstanding.
+
+**Validation status:** the earlier Section 128–130 run failed on the two Section 130 proof scripts described above. The repair and Sections 131–136 additions are committed; the updated full Lean build and repository guards must pass before these clauses are marked validated. Deployment/legal currency are separate gates.
 
-- [x] Section 103: formalise the nine-province enumeration, Schedule 1A map-defined geographical areas, the permissive consequence-measures power, its legal/practical/other categories and reasonable-time qualification, and the post-commencement transfer restriction. Model and 14 audit/queue mappings updated in commits `2258bf7`, `0a9b2d0` and `601378d`. Lean build and full validators passed in CI [50544439161](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50544439161); coverage remains PARTIAL / HISTORICAL_SOURCE_ONLY.
 
-- [x] Section 104: distinguish all four legislative-competence bases; formalise authority vesting, provincial-constitution power and conditional binding constraints, municipal assignment, two-thirds province-name-change request, both Schedule 4 incidental-power grounds and both recommendation grounds. Added direct Lean proofs and synchronised all 12 audit/queue rows in commits `c67fbd5`, `a579a74`, `3e80352`, `5d9a95b` and `e857ba9`. Lean build and repository validators passed in CI [50544439161](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50544439161); coverage remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+## Sections 137–141 — Provincial executive transfers, municipal intervention and accountability (20 December 2026)
 
-- Section 102 validation follow-up: the full build exposed a remaining projection mismatch in the presidential no-confidence resignation theorem; the proof now explicitly extracts the three resignation consequences from the four-part result in commit `6f2ea69`. Fresh full CI verification is pending.
+- **Section 137:** separated the two statutory transfer subjects—administration of legislation and a power/function conferred by legislation—and retained the Premier's proclamation and transfer-to-another-MEC requirements. Added independent theorem anchors.
+- **Section 138:** added direct theorem anchors for the distinct temporary-assignment route, including the other MEC's absence or inability and the assignment of that MEC's function.
+- **Section 139:** strengthened the intervention model across ordinary municipal executive failure, directives, assumed responsibility and its permitted purposes, written notice and 14-day period, dissolution notice and 14-day effectiveness period, mandatory budget intervention, financial-crisis recovery plans, seven-day notice and national substitution where the province fails. Corrected the dissolution model so that a dissolution can be set aside within the statutory period rather than incorrectly requiring that it never be set aside. Added theorem anchors for principal triggers and safeguards.
+- **Sections 140–141:** added theorem anchors for decisions that must be written, countersignature for another MEC's assigned function, public accessibility of subordinate instruments, conditional tabling/approval and the distinct consequences of Council-only versus Premier no-confidence motions. The majority threshold is modelled as strictly more than half of all members.
+- **Ledger synchronisation:** mapped 50 existing Chapter 6 audit rows and 50 remediation rows across Sections 137–141 to the formal declarations. No synthetic clause records were added. All remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN.
+- **Legal qualification:** the Lean predicates express conditional requirements; they do not establish whether a municipality has failed, whether an intervention is justified, whether a recovery plan is legally adequate, whether a decision has legal consequences, or whether a motion was validly passed. Current consolidated-law and amendment reconciliation, implementing-legislation analysis and independent legal review remain open.
 
-- [x] Section 105: added direct proofs for national prescription, provincial common-roll segment, minimum voting age, general proportional representation, 30–80 membership range and statutory membership formula. All six audit and queue rows now map to the corresponding theorem anchors in commits `a41bdc9`, `e6fe6ba` and `d7c2c27`. Lean build passed in CI [50544495680](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50544495680); the synchronised audit/queue and full validators passed in [50544518707](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50544518707). Coverage remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+**Validation status:** the first full Lean run exposed proof-projection errors in the new Section 139 theorem anchors; the Provinces module itself was the failing target. Replaced brittle nested projections with explicit conjunction destructuring and direct hypothesis application in commit `0457e9f`. A fresh full Lean run and repository guards are pending. No successful validation is claimed until that run completes.
 
-- [x] Sections 103–105 validation reconciliation: Section 103/104 build and validators passed in CI 50544439161; Section 105 build passed in 50544495680; synchronised Section 105 audit/queue and all repository validators passed in 50544518707; final documentation state passed in 50544531450. Historical-source-only status and legal review gates remain open.
 
+## Sections 142–145 — Provincial constitution adoption, certification and custody (20 December 2026)
+
+- **Section 142:** retained the two-thirds threshold against the full provincial legislature membership and added a direct theorem anchor.
+- **Section 143:** separated the unconditional consistency requirement from the conditional constraints applying to provisions that establish alternative provincial structures/procedures or provide for a traditional monarch. The latter must respect section 1 values and Chapter 3 and remain within both the Schedules 4/5 competence boundary and other powers/functions conferred by the Constitution.
+- **Section 144:** represented the Speaker's submission duty and split Constitutional Court certification into two independently testable requirements: compliance with section 142 procedure and whole-text compliance with section 143.
+- **Section 145:** added theorem anchors for Premier assent/signature, publication in the national Government Gazette, commencement on publication or a later constitutionally specified date, conclusive evidentiary status and post-publication custody. Corrected custody from an unconditional obligation to a duty triggered by publication.
+- **Section 139 validation repair:** the previous full build exposed a projection mismatch in the subsection 1(b) written-notice theorem. The notice predicate returns the written-notice and 14-day requirements together with the remaining statutory safeguards; the proof now destructures the complete result and returns the two requested components without discarding the other model conditions.
+- **Ledger synchronisation:** updated all 16 existing clause records for Sections 142–145 in both the Chapter 6 audit and remediation queue. No synthetic clause rows were introduced. All remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN.
+- **Ontology review:** no new top-level concepts were required; the existing ProvincialConstitutionProcedure concept was refined to distinguish competence boundaries and the two certification tests.
+- **Legal qualification:** these are conditional formal models. They do not decide whether a particular provincial constitutional provision is valid, determine the scope of provincial competence, or establish actual certification, assent, publication or custody. Current consolidated-law/amendment reconciliation and independent legal review remain outstanding.
 
-- [x] Section 106: formalised voter-qualification eligibility; both limbs and exceptions of the paid-state-service exclusion; incompatible legislative memberships; insolvency, court-declaration and criminal exclusions with all temporal/appeal qualifications; the limited candidacy exception and national-law conditions; all three membership-loss grounds including rules-dependent absence; and mandatory vacancy filling under national legislation. Added direct theorem anchors and synchronised all 14 clause-audit and remediation-queue rows. Lean CI [50545710032](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50545710032) passed all 37 build targets and repository guards. Remains PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
+**Validation status:** the earlier run [50550431899](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50550431899) failed in Provinces.lean on the Section 139 notice projection. The proof has been repaired and Sections 142–145 added/refined in subsequent commits. A fresh full Lean build and repository-guard result have not yet been confirmed; no successful validation is claimed.
+
 
+## Sections 146–150 — National/provincial legislative conflicts (20 December 2026)
 
-- [x] Sections 107–111: formalised both oath commitments and Schedule 2 timing; the five-year provincial legislature term, distinct Premier and President election duties and 90-day anchors, proclamation timing permission and caretaker competence; both mandatory dissolution routes with the majority/three-year and vacancy/30-day conditions; first-sitting timing, sitting/recess powers, extraordinary sittings and ordinary place; and Speaker/Deputy Speaker election, presiding authority, Schedule 3 procedure, removal quorum and additional presiding officers. Added direct theorem anchors and synchronised all 19 audit/queue rows. Lean CI [50546117582](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50546117582) passed all 37 build targets and repository guards. Remains PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
+- **Section 146:** added a detailed Schedule 4 conflict model that keeps the subsection (2)(a) individual-provincial-ineffectiveness ground, subsection (2)(b) uniformity plus national norms/standards/frameworks/policies, and the six subsection (2)(c) national purposes distinct. Subsection (3)'s unreasonable-provincial-action ground is separately modelled, including both listed forms of harm. The model retains the countrywide-uniformity condition for subsection (2), the NCOP approval/deemed-approval route for laws made under an Act, the 30-day period measured from the first sitting after referral, the 30-day reasons duty after rejection, and the narrowly scoped judicial due-regard duty for disputes about subsection (2)(c) necessity.
+- **Section 147:** added separate theorem anchors for constitutionally required/envisaged national legislation, section 44(2) intervention, Schedule 4 application of section 146 to provincial-constitution conflicts, and section 44(2) precedence in Schedule 5 matters.
+- **Section 148:** added a direct proof anchor for national precedence where a court cannot resolve the conflict.
+- **Section 149:** corrected the prior model's over-narrow assumption that national law must be the prevailing law. The non-invalidation/inoperability rule now applies to whichever legislation a court determines prevails, and inoperability is expressly conditional on the conflict continuing.
+- **Section 150:** added a direct theorem anchor for the court's preference for a reasonable conflict-avoiding interpretation.
+- **Audit/remediation:** updated eight existing clause audit mappings for Sections 147–150 and synchronised all 288 remediation records to their corresponding audit declarations, operative-rule assessments, unresolved gaps and legal-currency states. This repairs the queue trace drift first exposed by run [50551053392](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50551053392). No synthetic clause rows were added.
+- **Section 146 source-index defect:** the generated coverage index still records the Section 146 heading as SOURCE_HEADING_MISSING_OR_DEFECTIVE ("number omitted in heading"). The detailed model is now present, but no fictitious clause-level audit rows were manufactured. Correcting the English source heading requires a reviewed source-corpus change and a corresponding pinned source-manifest update.
+- **Legal qualification:** these models do not determine whether legislation satisfies a constitutional precedence ground, whether the NCOP process was validly followed, whether a real conflict is irreconcilable, or how courts should decide disputed facts and constitutional meaning. Current consolidated-law/amendment/commencement reconciliation, case-law analysis and independent legal review remain open.
 
+**Validation status:** run [50551053392](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50551053392) successfully built all 37 Lean targets, including Provinces.lean, and passed the source, amendment, ontology, Chapter 6 and coverage checks. It failed only at the remediation-queue exact-parity guard because the Section 137 audit gap text and queue trace had drifted. The queue has now been regenerated from the audit values; a fresh complete CI run is required to verify the repair and the new conflict-law declarations.
 
-- [x] Sections 112–115: formalised the strict-majority Bill quorum, one-third other-question quorum and constitutional exception; derived majority voting outcomes with the deciding vote on equality and the two-thirds deliberative-vote exception; completed the permanent NCOP delegate attendance requirement; and expanded legislative oversight, summons, oath/affirmation evidence, documents, reporting, bounded compulsion and public submissions. Added direct theorem anchors and synchronised all 21 clause-audit/remediation rows. Lean CI [50546680547](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50546680547) passed all 37 build targets and repository guards. Remains PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
 
+**Follow-up validation repair:** the next run compiled the updated Lean modules but the queue guard rejected a header accidentally changed while synchronising audit values. Restored the required queue column name, `existing_lean_declarations`, in commit `9ac5e5e`. The full workflow after this schema repair is pending; do not treat the milestone as validated until it passes.
 
-- [x] Sections 116–118: separated internal-arrangements/rule-making, legislative privilege and public-access models; formalised democratic/accountability constraints, committee provisions, minority-party participation, proportional party assistance, opposition-leader recognition, speech/immunity holders and scope, national-legislation privilege power, direct remuneration charge, meaningful public involvement, open sittings, reasonable access/security measures and the committee-exclusion exception. Added direct theorem anchors and synchronised all 21 clause-audit/remediation rows. Lean CI [50547103558](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50547103558) passed all 37 build targets and repository guards. Remains PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
 
+## Chapter 7 — Sections 154–160 (20 December 2026)
 
-- [ ] **Chapter 6 Sections 119–124 (formalisation implemented; validation/review outstanding):** Sections 119–124 now have clause-specific models and theorem anchors. Audit and remediation mappings have been synchronised for all 27 indexed rows (12 for Sections 119–120; 15 for Sections 121–124). Full CI, amendment/commencement reconciliation and independent legal review remain outstanding. The original sequencing and legal-review gates remain: replace the coarse ProvincialMoneyBill mapping with clause-specific models and proofs. Sequence: Section 119 introducer eligibility and the narrower money-Bill introducer; Section 120's four classification grounds, closed ancillary-matter list, subject-matter exclusion and provincial-Act amendment-procedure duty; Sections 121–124 assent/reconsideration, Constitutional Court applications and thresholds, interim relief/costs, publication/effectiveness and signed-copy custody. Preserve Section 120's Seventh Amendment substitution note. Update Chapter 6 audit and remediation rows together, review ontology impact, and run all validators and Lean CI. Keep all clauses PARTIAL / HISTORICAL_SOURCE_ONLY until current-law reconciliation and independent legal review.
+- **Sections 154–157:** direct proof anchors cover intergovernmental support and prior-publication/representation duties; the national and provincial municipality-establishment framework; the equitable/sustainable service division; municipal competence and assignment conditions; and proportional electoral, ward-delimitation and appointment safeguards. The Section 155(5) provincial-law duty now has its own proof rather than being conflated with service-delivery division.
+- **Sections 158–160:** added clause-level proof anchors for voter-qualified citizenship, the municipal-employment exemption, national-law-dependent disqualification of other-sphere employees, section 47 disqualifications, the limited legislative-membership exceptions, other-Council membership across categories, and the bounded candidacy exception. The NCOP representative exception is restricted to a Municipal Council member who is an NCOP delegate representing local government. Section 159 proofs cover the five-year term cap, 90-day election deadline and section 139 continuity exception. Section 160 proofs distinguish mandatory Council decisions/chairperson election from permissive committee/personnel powers; existing vote, non-delegable-function, by-law, openness and participation models are mapped clause by clause.
+- **Audit/remediation:** updated 43 Chapter 7 clause-audit mappings for Sections 154–160 and synchronised the corresponding 40 Chapter 7 remediation declaration traces. Existing source-lineage and coverage counts are preserved; no synthetic clause rows were introduced.
+- **Ontology:** no new top-level ontology concepts were required; the existing membership, election-cycle, governance and vote structures were refined and anchored with proofs.
+- **Legal qualification:** Section 158(1)(c) continues to use the source's section 47(1)(c), (d) and (e) cross-reference. B13-2026 is not treated as operative without verified enactment and commencement. All clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN; the formal models do not determine factual eligibility, actual Council compliance or current-law status.
 
+**Validation status:** full Lean build and repository validators passed on the corrected source, Chapter 7 audit and remediation queue in run [50558728028](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50558728028). The Section 155(5) proof and the refined Section 158 NCOP candidacy exception compile. The source-only build also passed in [50558728896](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50558728896). Documentation deployment passed in [50558761734](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50558761734).
 
-- [x] Sections 121–124: formalised Premier assent/reconsideration and Constitutional Court referral; challenge standing and 20%/30-day thresholds; interim suspension and costs preconditions; publication-based or Act-specified commencement; and signed-copy evidentiary status and post-publication custody. Added theorem anchors and synchronised all 15 indexed audit/remediation rows. Lean CI pending; clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
 
+## Chapter 7 — Sections 161–164 (20 December 2026)
 
-- [x] **Sections 125–127 — provincial executive authority and Premier functions:** added theorem anchors for Premier vesting/joint exercise, administrative capacity and national assistance, the NCOP 30-day dispute route, exclusive provincial-legislation implementation, provincial-constitution compliance, all four municipal assignment safeguards, and all six enumerated Premier function classes. Synchronised all 27 indexed audit/remediation rows. Lean CI and repository guards passed all 37 build targets in [50548984019](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50548984019); deployment passed in [50548984614](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50548984614). Clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation, provincial implementing-legislation review and independent legal review.
-- [x] **Sections 119–124 validation repair:** corrected the malformed Section 119 currency-status cell and eleven misaligned Section 120 currency-status cells; retained explanatory model limitations in the remediation text. Lean compilation and all repository guards passed in [50548984019](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50548984019). Legal currency remains HISTORICAL_SOURCE_ONLY; current-law reconciliation and independent review are still open.
+- **Section 161:** retained the permissive character of the provision. Provincial legislation may confer privileges and immunities, but only within the framework of national legislation; no false positive duty to legislate was introduced.
+- **Section 162:** refined `MunicipalBylawPublication` to distinguish three legal requirements: publication in the relevant provincial official gazette as a precondition to enforcement; the provincial gazette's duty to publish when the municipality requests publication; and public accessibility. Added separate proof anchors for each requirement.
+- **Section 163:** retained the section 76 national-Act framework and added direct proof anchors for recognition of municipal organisations and each of the three statutory participation procedures: intergovernmental consultation, NCOP representation and the section 221(1)(c) process.
+- **Section 164:** added a direct proof anchor for the two permitted legislative routes for residual local-government matters, preserving the condition that the matter is not dealt with in the Constitution and that provincial legislation remains within the national framework.
+- **Audit/remediation:** refined all nine numbered-clause records in Sections 162–163 to point to clause-specific proofs. Sections 161 and 164 are unnumbered source paragraphs in the pinned text and are therefore represented by semantic proof anchors and progress documentation, not fabricated numbered-clause audit/queue rows. The Chapter 7 audit remains aligned to the generated source index; the corrected audit and remediation queue validators pass with exact parity.
+- **Legal qualification:** all clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN. These models do not establish current legal currency, enactment of any implementing legislation, or factual compliance.
 
+**Validation status:** the Section 161–164 Lean source build passed in [50559209272](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50559209272). The corrected 103-clause Chapter 7 audit and full remediation queue passed in [50559336652](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50559336652); the final documentation commit also passed Lean CI in [50559363738](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50559363738), and deployment succeeded in [50559364429](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50559364429).
 
-- [x] **Sections 128–130 — Premier election, assumption, term and removal:** Chief Justice designation/timing, Schedule 3 Part A, the 30-day vacancy-election limit, five-day assumption and Schedule 2 oath requirements are represented. Section 130 includes term boundaries, the two-term cap, vacancy-period exclusion, removal resolution/two-thirds/closed grounds, and the subsection (4) consequence threshold. All 11 indexed audit/remediation rows are synchronized. Full Lean build and all repository validators passed on commit `7d114466dca25b9dd9f02598136fa00a2f405495` ([CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51026752207)); deployment pre-check passed and deployment was skipped ([deployment](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51026753993)). Keep PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
+## Chapter 8 — Sections 165–168 (20 December 2026)
 
-- [x] **Sections 131–136 — Acting Premier and Executive Council:** succession order, trigger, powers and oath for Section 131, and Executive Council composition, MEC appointment/assignment/dismissal, accountability, reporting, continuity, oath and ethics restrictions are represented. All 20 audit/remediation rows are synchronized. Full Lean build and all repository validators passed on commit `7d114466dca25b9dd9f02598136fa00a2f405495` ([CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51026752207)); deployment pre-check passed and deployment was skipped ([deployment](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51026753993)). Keep PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
+- **Section 165:** added six direct proof anchors separating vesting of judicial authority, judicial independence and impartiality, non-interference, state support, binding court orders and the Chief Justice's judicial leadership/norms function.
+- **Section 166:** made the five constitutionally enumerated court classes explicit in a reproducible enumeration theorem, preserving the statutory character of the residual court category.
+- **Section 167:** added proof anchors for Constitutional Court composition and minimum panel size, ordinary jurisdiction and leave threshold, enumerated exclusive jurisdiction, direct access/appeal leave, and the constitutional-matter definition.
+- **Section 168:** added separate proof anchors for statutory composition/bench size and the bounded appellate jurisdiction of the Supreme Court of Appeal.
+- **Audit/remediation:** mapped the new anchors into the existing Chapter 8 audit and remediation records for Sections 165–168. No source text or legal-currency status was changed.
+- **Legal qualification:** all clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN. The formalisation does not resolve current-law amendments, statutory jurisdictional allocations, judicial interpretation or factual application.
 
-- [x] **Sections 137–141 — provincial executive transfers, municipal intervention and accountability:** distinct proclamation transfer and temporary assignment routes, Section 139 intervention/notice/dissolution/budget/recovery-plan safeguards, Section 140 decision/publication and Section 141 no-confidence anchors are represented. All 50 audit and 50 remediation rows are synchronized. Full Lean build and all repository validators passed on commit `7d114466dca25b9dd9f02598136fa00a2f405495` ([CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51026752207)); deployment pre-check passed and deployment was skipped ([deployment](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51026753993)). Keep PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
+**Validation status:** the corrected full Lean build passed all 37 targets and all repository guards in [50560036421](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50560036421). Chapter 8's 124-row audit and the 1,555-row remediation queue passed exact parity; the source manifest, 243-section index, amendment audits and schedule coverage guards also passed. Website deployment succeeded in [50560037041](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50560037041).
+## Chapter 8 — Sections 169–173 (20 December 2026)
 
+- **Section 169:** added proof anchors for High Court jurisdiction boundaries and the statutory Division/seat/jurisdiction framework.
+- **Section 170:** added a direct anchor for the constitutional jurisdiction limit on courts below High Court status.
+- **Section 171:** anchored the requirement that court operation, rules and procedures are provided for in national legislation.
+- **Section 172:** separated the mandatory invalidity consequence from discretionary just-and-equitable remedial tailoring; anchored Constitutional Court confirmation, referral, interim relief and sufficient-interest direct application conditions.
+- **Section 173:** anchored the inherent process-regulation and common-law development powers of the Constitutional Court, Supreme Court of Appeal and High Court, including the interests-of-justice constraint.
+- **Audit/remediation:** updated the existing Chapter 8 clause records for Sections 169–173 with direct theorem references. Source text and legal-currency statuses remain unchanged.
+- **Legal qualification:** all clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN. The proofs do not decide actual jurisdiction, constitutional validity, remedy appropriateness or current-law status.
 
-- [x] **Sections 142–145 — provincial constitution adoption, content, certification and custody:** two-thirds full-membership threshold, national-constitution consistency, permitted alternative structures and traditional-monarch provisions, Speaker submission, separate certification tests, Premier assent/signature, Gazette publication, commencement, evidentiary status and post-publication safekeeping are represented. All 16 audit/remediation rows are synchronized. Full Lean build and all repository validators passed on commit `7d114466dca25b9dd9f02598136fa00a2f405495` ([CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51026752207)); deployment pre-check passed and deployment was skipped ([deployment](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51026753993)). Keep PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law reconciliation and independent legal review.
+**Validation status:** the Sections 169–173 additions were included in the successful full build and repository-guard run [50560036421](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50560036421), which compiled all 37 targets and passed exact audit/queue parity. Website deployment succeeded in [50560037041](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50560037041).
+## Chapter 8 — Sections 174–180 (20 December 2026)
 
+- **Section 174:** extended the appointment model with direct anchors for qualification, fitness, Constitutional Court citizenship, representivity considerations, distinct senior-judicial consultation routes, the Constitutional Court JSC nominee-list/supplementation sequence, appointment of other judges on JSC advice, and the pre-function oath.
+- **Section 175:** added distinct proof anchors for acting Constitutional Court/senior appointments, the section 174(4) eligibility restriction for an acting Deputy Chief Justice, and acting appointments to other courts after consultation with the senior judge.
+- **Section 176:** exposed the existing tenure and remuneration model as a direct proof anchor, retaining the non-renewable Constitutional Court term, statutory extension/discharge qualifications and non-reduction protection.
+- **Section 177:** separated the removal threshold (JSC finding plus two-thirds National Assembly support and presidential removal) from the distinct JSC-advised suspension route.
+- **Section 178:** added anchors for JSC membership numbers, opposition and provincial thresholds, non-appointment sitting restrictions, advisory competence, membership continuity and alternate rules. Existing deputy-alternate and same-manner proofs were retained and mapped.
+- **Section 179:** added direct anchors for the single national prosecuting authority, its prosecutorial mandate and independence, ministerial final responsibility, and the National Director's mandatory policy/direction duties versus conditional intervention and review powers.
+- **Section 180:** recorded the listed administration-of-justice subjects as permissive legislative options, not mandatory enactments.
+- **Audit/remediation:** mapped the new anchors to the existing numbered clause records for Sections 174–180. No new source-corpus or clause-index entries were fabricated.
+- **Legal qualification:** clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN. The model does not establish current-law currency, actual appointment/removal compliance, prosecutorial independence in practice, or the validity of any particular prosecution.
 
+**Validation status:** the final Lean run [50560451915](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50560451915) passed all 37 build jobs. All 124 Chapter 8 clauses validated as PARTIAL / HISTORICAL_SOURCE_ONLY; the 1,555-clause remediation queue passed exact audit parity. The pinned source manifest (33 files), 243-section index, 18 amendment audits, schedule/annexure coverage, 52 Schedule 1A map references and reproducible coverage report all passed. Website deployment succeeded in [50560452292](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50560452292).
+- **Scope corrections:** a final source-to-model pass identified two gaps. Section 174(5)'s minimum of four Constitutional Court members who were judges at appointment is now an explicit cardinality model and theorem. Section 180 now explicitly conditions its residual legislative authority on the matter not already being dealt with in the Constitution; its examples remain permissive rather than mandatory.
 
-- [x] **Sections 146–150 — national/provincial legislative conflicts:** formalised the Section 146 Schedule 4 conflict grounds, subsection (2)(c) purposes, Section 146(3) unreasonable-action ground, NCOP approval/deemed approval and reasons deadlines; added Section 147 precedence, Section 148 unresolved-conflict, Section 149 temporary-inoperability and Section 150 conflict-avoiding-interpretation proofs. Corrected the unnumbered Section 146 source heading by unique title and reassigned 22 clauses previously attributed to Section 145; all 288 Chapter 6 audit/remediation rows now have exact parity. Full 37-target Lean build, source-index generation and repository guards passed in [50563793542](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50563793542); deployment passed in [50563794122](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50563794122). Clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY pending current-law and independent legal review.
+These two refinements are included in the Chapter 8 audit and remediation traces. CI validation remains pending.
 
-- [x] **Chapter 7 — Sections 151–153 textual formalisation:** refined section 151(4) into sixteen separate actor/action/interest propositions covering national and provincial government, compromise and impediment, ability and right, and powers and functions. Separated section 152(2)'s capacity-qualified striving duty from section 153(1)'s independent developmental duties; the latter preserves the administration/budgeting/planning process, both stated purposes, and separate national/provincial programme participation. Added direct theorem anchors and provision-specific mappings for all 14 existing audit rows. Audit status remains PARTIAL / HISTORICAL_SOURCE_ONLY pending doctrinal and current-law review; no factual compliance claim is made.
+## Latest increment — Chapter 9, Sections 181–187 (20 December 2026)
 
-- [x] **Chapter 7 — Sections 154–157:** added direct proof anchors for intergovernmental support, municipality-establishment framework, municipal competence and assignment conditions, and Municipal Council electoral/composition rules. Updated all 40 clause-audit and remediation-queue declaration mappings. Full Lean build and Chapter 7 validators passed with the consolidated Sections 154–160 audit/queue in [50558728028](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50558728028). PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN retained pending current-law reconciliation and independent legal review.
+- Expanded the Section 181 model with a duplicate-free proof for the six enumerated institutions and explicit projection of all seven common independence, protection, non-interference and accountability guarantees.
+- Strengthened Section 182 by making the additional national-legislation powers an explicit part of the Public Protector function model; added proof anchors for the three core functions, the court-decision exclusion, accessibility/public-report requirements and the statutory-powers limb.
+- Added a direct Section 183 proof for the seven-year, non-renewable Public Protector term.
+- Strengthened Section 184 so the Human Rights Commission's additional statutory powers are represented alongside its mandatory functions; retained the seven-item annual information-request catalogue and added clause-level proof anchors.
+- Corrected the Section 185 model's omission of the third primary object: recommending establishment or recognition of community councils in accordance with national legislation. The model now also represents the Commission's additional statutory powers; added proof anchors for all three primary objects and the legislation-bounded recommendation route.
+- Added a proof projection for Section 186's statutory membership/appointment/term prescription and representative-composition requirements.
+- Strengthened Section 187 to represent the Commission for Gender Equality's additional statutory powers and added direct mandate/power proof anchors.
+- Updated all 44 existing Chapter 9 audit rows and the corresponding 44 remediation-queue traces for Sections 181–187. No source records were invented; all clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN.
+- The previous Chapter 8 documentation-only Lean and website deployment runs both passed: [Lean 50560556033](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50560556033), [deployment 50560556807](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50560556807). The synchronised final state passed the full 37-target Lean build, all 84 Chapter 9 audit checks, exact 1,555-row remediation parity, source/amendment/schedule/coverage guards and reproducible coverage reports in [Lean CI 50561309904](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50561309904); the final documentation state also passed [Lean CI 50561337902](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50561337902) and website deployment [50561338483](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50561338483).
+- Outstanding: full Chapter 9 semantic audit and current-law reconciliation; statutory framework and precedent review; Section 192 source-heading/numbering anomaly in the pinned English source must be resolved through provenance review, not silent source editing; independent legal review remains open.
 
-- [x] **Chapter 7 — Sections 154–160:** formalised the remaining municipal provisions through direct proof anchors for Sections 154–159 and clause-level Council governance, non-delegable functions, voting, by-law procedure, openness and participation in Section 160. Tightened Section 158's candidacy exception so only the specified incompatibilities may be overcome by national legislation and the NCOP exception applies only to a Council member who is an NCOP delegate representing local government. Updated 43 audit mappings and synchronised 40 Chapter 7 remediation traces. Full Lean build and repository validators passed in [50558728028](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50558728028); the corrected source build passed in [50558728896](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50558728896), and documentation deployment passed in [50558761734](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50558761734). Clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN pending current-law reconciliation and independent legal review.
 
-- [x] **Chapter 7 — Sections 161–164:** formalised the permissive national-framework limit on provincial privileges; separated the three Section 162 publication/accessibility requirements; added clause-specific Section 163 recognition and participation proofs; and formalised the permitted legislative routes for Section 164 residual matters. Refined the nine numbered-clause audit/queue mappings for Sections 162–163. Sections 161 and 164 are unnumbered source paragraphs, so they receive semantic proof anchors but no fabricated numbered-clause ledger rows. Lean source build, corrected 103-clause audit, full remediation-queue parity and documentation deployment passed in [50559209272](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50559209272), [50559336652](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50559336652), [50559363738](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50559363738) and [50559364429](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50559364429). Clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN pending current-law reconciliation and independent legal review.
+## Schedule 6 item 16 — courts and judicial officers (20 December 2026)
 
-- [x] **Chapter 8 — Sections 165–168:** added clause-specific theorem anchors for judicial authority and independence, court classes, Constitutional Court composition/jurisdiction and SCA composition/appellate jurisdiction. Updated corresponding Chapter 8 audit and remediation declaration traces. Full Lean build (37 targets), Chapter 8 audit and 1,555-clause remediation exact parity, source/coverage/amendment/schedule guards and website deployment passed in [50560036421](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50560036421) and [50560037041](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50560037041). Clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN.
-- [x] **Chapter 8 — Sections 169–173:** formalised High Court and lower-court jurisdiction boundaries, statutory court procedure, constitutional invalidity/remedy/confirmation routes and inherent judicial powers. Updated Chapter 8 audit and remediation declaration traces. Full Lean build, exact audit/queue parity, repository guards and website deployment passed in [50560036421](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50560036421) and [50560037041](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50560037041). Clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN.
-- [x] **Chapter 8 — Sections 174–180:** added proof anchors for judicial appointment routes, acting appointments, tenure/remuneration, judicial removal/suspension, JSC composition and alternates, prosecuting authority structure/powers, and permissive administration-of-justice legislation. Added explicit Section 174(5) prior-judicial-service threshold and Section 180 residual-scope condition. Updated the existing audit and remediation traces. Full 37-job Lean build, all 124 Chapter 8 clause checks, 1,555-clause exact remediation parity, source/section/amendment/schedule/coverage guards and website deployment passed in [50560451915](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50560451915) and [50560452292](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50560452292). Clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN.
-- [x] **Chapter 9 — Sections 181–187:** expanded the common institutional guarantees; formalised Public Protector functions and tenure; Human Rights Commission duties and annual rights-information categories; CRL Commission's three primary objects, statutory-bounded council recommendation and composition requirements; and Gender Equality Commission mandate/additional statutory powers. Added direct proof anchors and synchronised 44 existing Chapter 9 audit/remediation mappings. Full 37-target Lean build, all 84 Chapter 9 audit checks, exact 1,555-row remediation parity and repository guards passed in [50561309904](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50561309904); final documentation validation passed in [50561337902](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50561337902) and website deployment in [50561338483](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50561338483). Keep all clauses PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN pending current-law, statutory, precedent and independent legal review. The pinned English source's duplicated Section 193 heading at the broadcasting provision (expected Section 192) is recorded for provenance correction; do not silently rewrite the source corpus.
-- [x] **Chapter 9 — Sections 188–194:** formalised the Auditor-General's mandatory/discretionary audit scope, reporting and statutory-powers limbs; Auditor-General tenure bounds; Electoral Commission functions, result deadline and composition; appointment qualifications and Assembly thresholds; and removal grounds, differentiated vote thresholds, suspension and mandatory removal. Added direct Lean theorem anchors and synchronised all existing audit/remediation declaration mappings for Sections 188, 190, 193 and 194. No numbered audit rows were fabricated for Sections 189 or 191 because they are absent from the current source-derived audit; the Section 192 heading is verified as a source typo (canonical section 192), and the supplied Markdown remains unchanged pending an explicitly reviewed source-baseline refresh. All clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN pending current-law reconciliation, statutory/precedent review and independent legal review. Full 37-target Lean build, all Chapter 9 audit checks, repository guards and website deployment passed in [50562580746](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50562580746) and [50562581345](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50562581345).
-- [x] **Chapter 10 — Sections 195–197:** added direct proof anchors for the nine public-administration values, the service-standard and legislative frameworks, Public Service Commission safeguards/functions/composition/appointment/removal, and public-service employment, political neutrality and provincial personnel control. Updated all 63 existing Chapter 10 clause-audit and remediation declaration mappings. All clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN; Full 37-target Lean build, all 63 Chapter 10 audit/remediation mappings, repository guards and website deployment passed in [50562743409](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50562743409) and [50562743993](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50562743993).
-- [x] **Chapter 11 — Sections 198–210:** corrected the unconditional Parliamentary-notification requirements in Sections 201 and 203; added direct proof anchors across national-security principles, security services, defence, policing and intelligence; synchronised existing clause-audit/remediation declaration traces. PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN; Full 37-target Lean build, Chapter 11 audit checks, repository guards and website deployment passed in [50562852703](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50562852703) and [50562853289](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50562853289).
-- [x] **Chapter 12 — Sections 211–212:** formalised the customary-law temporal qualification, judicial application rule, local traditional-leadership role and distinct legislative authority for houses and councils; added direct theorem anchors and synchronised existing clause-audit/remediation traces. PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN. Full 37-target Lean build, Chapter 12 audit checks, repository guards and website deployment passed in [50563020597](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50563020597) and [50563021275](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50563021275).
-- [x] **Chapter 13 — Sections 213–230A:** corrected alternative Revenue Fund withdrawal routes and the conditional municipal fiscal-power division/consultation rules; added direct proof anchors; repaired provision-specific audit/remediation mappings. Section 226's source heading omits its number but is now resolved by unique title; eight operative clauses and two metadata spans are correctly assigned to Section 226, with the defect retained in provenance. PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN. Full 37-target Lean build, all 112 Chapter 13 audit checks, source-index generation, audit/queue parity and repository guards passed in [50563534917](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50563534917); deployment passed in [50563535581](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50563535581).
+- Expanded the existing bounded court-transition model into direct theorem anchors for each operative rule group in item 16: continuity of all existing courts (including traditional-leader courts) and judicial officers subject to amendment/repeal and constitutional consistency; successor identity for the former Constitutional Court and Appellate Division; High Court conversion and continuity of jurisdiction areas subject to rationalisation; qualified translation of legacy court references; and the rationalisation duty/management route after Judicial Service Commission consultation.
+- Added a separate theorem for item 16(7), preserving its conditional operation on the Constitution of the Republic of South Africa Amendment Act, 2001 taking effect: the four judicial leadership office translations, continuation of existing rules/regulations/directions until amended or repealed, and Chief Justice reference translation.
+- Updated the Schedule 6 item 16 audit row with the theorem anchors and explicit limits. The deleted subitems (2)(b) and (3)(b), and the insertion of subitem (7) by section 20 of the Sixth Amendment, remain amendment-provenance facts rather than invented operative rules.
+- Status remains MODELLED at item level, not COMPLETE or current-law certified. Historical office-holder identities, actual commencement, context-dependent reference translation, rationalisation history and subsequent amendments remain external evidence/review tasks.
+- Validation: implementation committed to master; full Lean CI and repository guards are the next acceptance gate. No new ontology concept was required; existing court, judicial-office, legal-instrument and temporal-state concepts remain applicable.
 
-- [x] **Schedule 6 item 21 — required legislation and interim arrangements:** modelled all six source subitems separately, including the reasonable-period duty, sections 198(b) and 199(3)(a) enforcement gates, section 217(3) deadline and section 217(2) policy safeguard, interim NCOP delegation-voting procedure and municipal taxing-authority continuity. Added seven theorem anchors and promoted item 21 from PARTIAL to MODELLED, while retaining historical/current-law qualifications. Repaired MAP-032's overbroad declaration-link claim after CI confirmed the Lean build succeeded but ontology validation failed on six absent literal identifiers. New full CI run remains the acceptance gate.
 
-- [x] **Schedule 6 item 22 — national unity and reconciliation:** refined the amnesty transition model to include the notwithstanding/repeal overrides, statutory-purpose limitation and express validity limb; separately theorem-anchored the 1997 date substitution from 6 December 1993 to 11 May 1994. Promoted item 22 from PARTIAL to MODELLED. Substantive amnesty doctrine, individual decisions and later legal effects remain outside this bounded transition model.
+## Schedule 6 item 20 — other constitutional institutions (20 December 2026)
 
-- [x] **Schedule 6 coverage-validator reconciliation:** aligned the hard-coded item-level status allowlist and aggregate count with the canonical Schedule 6 clause audit (22 MODELLED, six PARTIAL). Items 15, 16 and 20 had already been promoted in the audit but were omitted from the validator's allowlist; items 21 and 22 are now included as well. Schedule 6 as a whole remains PARTIAL / NOT_A_CURRENT_LAW_AUDIT.
+- Replaced the coarse incumbent-continuity field with the three categories stated in the source: commission members; members of the Reserve Bank and Pan South African Language Board boards; and the Public Protector/Auditor-General. Retained the shared amendment/repeal and constitutional-consistency qualifications.
+- Made the section 75 repeal condition explicit for both the enumerated former-Constitution security provisions and the specified Volkstaat provisions.
+- Split continuity of the former Volkstaat Council from continuity of its incumbent members and retained the shared qualifications.
+- Corrected a substantive model defect: the former field said that former Judicial Service Commission members ceased when new NCOP delegates were appointed. Item 20(4) actually ties cessation to appointment of the new section 178(1)(i) JSC members. The model, audit and proof now use that precise trigger.
+- Added six theorem anchors covering the exact eight-institution catalogue, institution/office-holder continuity, both section 75 repeal routes, the JSC membership endpoint and Volkstaat Council/member continuity.
+- The source's 1998 amendment note to the Human Rights Commission entry remains a provenance fact. Item 20 remains MODELLED / NOT_A_CURRENT_LAW_AUDIT; actual appointments, repeal dates, later amendments and legal effects remain outstanding.
+- Validation: committed directly to master; full Lean CI and repository guards are the acceptance gate.
 
-- [x] **Schedule 6 items 23–26:** formalised the interim Bill of Rights text and separate lapse rules; former public-administration/security provisions, Chapter 13 commissions and proclamation savings; transitional legislative disqualification including appeal and five-year endpoints; and local-government transition including traditional-leader qualifications, replacement-council endpoint and 30 April 2000 cutoff. Added sixteen theorem anchors across items 23, 24 and 26 plus two disqualification proofs for item 25. Promoted all four clause audit entries to MODELLED and reconciled coverage validator and inventory (26 MODELLED / two PARTIAL). Historical and current-law qualifications retained.
 
-- [x] **Schedule 6 items 7 and 14 — complete numbered-item audit:** added a theorem for the full temporary NCOP delegation rule, including its first-sitting endpoint and former-senator/party nomination provisions; reconciled item 14's full assignment, 10-day tabling, necessity, disapproval and savings predicate with its existing three proofs. Promoted both audits to MODELLED and synchronized the coverage validator and source inventory. All 28 numbered Schedule 6 items are now MODELLED; Annexures A–D remain PARTIAL and the schedule remains outside current-law certification.
+## Schedule 6 item 15 — proof projection repair (20 December 2026)
 
+- The first full Lean build after the item 16 increment exposed stale conjunction projections in three item 15 theorems. The model's compliance predicate now has only one outer conjunction, with the competence equivalence at h.2; two theorems still attempted to project h.2.2.
+- Corrected the assignment-termination and two-year-lapse proofs to use the exact current predicate shape. The pre-expiry proof already used the correct h.2 projection.
+- This was a proof implementation defect, not a change to the constitutional rule or its assumptions. The exact source-derived rule remains: national administrative competence requires commencement-time national administration, no provincial assignment, and a period strictly before two years.
+- Full Lean CI is the acceptance gate for the repair and the item 16/item 20 additions.
 
-- [x] **Schedule 6 item 7 validation-reference repair:** corrected the stale theorem identifier in the clause audit. The declared Lean theorem `schedule6_initial_ncop_table_has_fiftyFour_permanent_delegates` was already present and the Lean build passed; only the audit register had the incorrect `...delegation_table...` spelling. No scope expansion or annexure work was undertaken. Full Lean validation after this repair remains the acceptance gate.
+
+## Schedule 6 item 21 — required legislation and interim rules (20 December 2026)
+
+- Replaced the item-level partial placeholder with a dedicated `Schedule6Item21` predicate that separately represents every subitem of the source.
+- Added theorem anchors for the reasonable-period enactment duty; the section 198(b) non-enforcement gate; the three-month section 199(3)(a) delay; the section 217(3) three-year deadline; the distinct rule that absence of section 217(3) legislation does not prevent implementation of section 217(2) policy; the interim provincial-legislature procedure for authorising NCOP delegation votes; and the interim continuation of municipal taxes, levies and duties previously authorised at commencement.
+- The model preserves the distinction between a deadline, a restriction on enforceability and an interim allocation/continuity rule. It does not collapse them into a generic “legislation enacted” condition.
+- Updated the Schedule 6 audit row from PARTIAL to MODELLED. Historical dates, the open-textured reasonable-period assessment, particular provincial procedures, municipal authorisations and later legislation remain external evidence/reconciliation tasks. This is not a current-law audit.
+- CI investigation: the Lean build itself completed successfully on the preceding run. The job failed in `check-ontology.py` because MAP-032 asserted six ontology concepts not literally referenced in `Schedules.lean`. The mapping is narrowed to the six concepts actually referenced; no ontology concept was added merely to satisfy a brittle register claim.
+
+
+## Schedule 6 item 22 — national unity and reconciliation (20 December 2026)
+
+- Expanded the amnesty transition predicate to preserve every express qualifier: notwithstanding the other provisions of the new Constitution, despite repeal of the previous Constitution, deemed inclusion of the previous-Constitution amnesty provisions, the specific Promotion of National Unity and Reconciliation Act 34 of 1995 purpose as amended, and the express inclusion of that Act's validity.
+- Preserved the amendment provenance of subitem (2), added by the Constitution First Amendment Act of 1997, and modelled its substitution of 11 May 1994 for 6 December 1993 independently.
+- Added theorem anchors for the continuity/statutory-purpose limb and the date substitution; promoted the clause audit from PARTIAL to MODELLED.
+- The model does not purport to formalise the substantive content or resolve the validity/application of individual amnesty decisions. Statutory and case-law review, subsequent legal effects and temporal reconciliation remain separate tasks; no current-law certification is made.
+
+
+## Schedule coverage validator reconciliation (20 December 2026)
+
+- The expanded item-level audit exposed a stale hard-coded allowlist in `check-schedule-coverage.py`: it still treated Schedule 6 items 15, 16 and 20 as PARTIAL even though their clause audit rows and direct theorem anchors had already promoted them to MODELLED.
+- Updated the validator's expected set to include all currently MODELLED Schedule 6 items, including the newly completed items 21 and 22, and corrected its aggregate count to 22 MODELLED / six PARTIAL.
+- Updated the Schedule 6 source-inventory note to reflect the expanded clause-level work. This is a validator/register consistency correction; it does not promote Schedule 6 as a whole beyond PARTIAL.
+
+
+## Schedule 6 items 23–26 — Bill of Rights, public administration, disqualification and local government (20 December 2026)
+
+- Item 23: expanded the predicate from four coarse conditions to nine source-specific conditions. The model now distinguishes the three-year enactment duty; interim section 32 access to qualifying state-held information; interim section 33 lawful/procedurally fair administrative action, written reasons (unless made public) and justifiability; and the separate lapse of sections 32(2) and 33(3). Added five theorem anchors.
+- Item 24: refined the former public-administration/security transition to preserve Annexure D amendments, section 75 amendment/repeal authority, consistency with the new Constitution, Chapter 13 national and provincial service commissions until abolition by a section 75 Act, and the separate savings of former section 237(3) proclamations. Added three theorem anchors.
+- Item 25: retained the exact commencement-time threshold (more than 12 months' imprisonment without the option of a fine) and made the appeal and five-year expiry paths explicit in a theorem. The proof establishes that any one of the specified endpoints defeats the transitional disqualification.
+- Item 26: expanded the local-government predicate to include the notwithstanding relationship with sections 151, 155, 156 and 157; Act 209 of 1993; constitutionally consistent national amendments; all express traditional-leader identification/community/residence qualifications; the replacement municipal council endpoint; section 245(4) lapse; and the 30 April 2000 non-repeal cutoff. Added three theorem anchors.
+- Promoted items 23–26 from PARTIAL to MODELLED in the clause audit and synchronized the source inventory and coverage validator. Schedule 6 now has 26 MODELLED and two PARTIAL items; the two remaining partial items are deliberately bounded, and the schedule as a whole remains PARTIAL.
+- CI defect repair: the latest Lean run failed at the item 22 date-substitution proof because it projected one conjunction too far. Corrected the proof projection (five right projections reach the sixth conjunct); subsequent build is the acceptance gate.
+- These are historical transition models. Enactment dates, actual election declarations, officeholder/service-commission abolition instruments, prosecution/sentence records and repeal histories remain matters for documentary reconciliation. No current-law certification is made.
+
+
+## Schedule 6 items 7 and 14 — close-out of all item-level clause audits (20 December 2026)
+
+- Item 7: added a direct theorem over the complete temporary NCOP delegation predicate. This links the verified nine-province table and 90-seat arithmetic to the first-post-election-sitting endpoint, former-senator proportional basis and nomination priority, provincial appointment, first-appointment scope, section 62(1) exception and continued application of former Senate rules where applicable.
+- Item 14: reviewed the existing assignment predicate and its three theorem anchors against all six subitems. The model covers the commencement-time and functional-area gateway, proclamation/designated authority, 10-day tabling in both Houses, necessity-limited adaptations and transfers, reference conversion, prior section 235(8) assignments, both-House disapproval and savings. Promoted its audit from PARTIAL to MODELLED.
+- Promoted item 7 to MODELLED and synchronized the Schedule 6 inventory and validator. All 28 Schedule 6 numbered items now have MODELLED item-level audits; Annexures A–D remain PARTIAL historical models. This does not make Schedule 6 or its annexures a current-law audit.
+- Documentary reconciliation remains for historical party representation and appointments, actual assignment proclamations, tabling, resolutions, and pre-lapse legal effects.
+
+
+## Schedule 6 item 7 audit-reference repair (20 December 2026)
+
+- The first full validation after closing all 28 numbered-item audits found a stale theorem identifier in the item 7 audit register. The Lean declaration itself exists and the Lean build completed; the register incorrectly inserted `delegation` into the theorem name for the 54-permanent-delegate arithmetic proof.
+- Corrected the audit mapping to the exact declaration name in `Schedules.lean`. No model, theorem, source classification or legal-status claim was changed.
+- The failed validator run is [50569689881](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50569689881). The correction is committed as a single master change; the next full Lean workflow is the acceptance gate. Deployment of the preceding commit succeeded.
+
+
+## Chapter 7 — Sections 151–153 source-to-model refinement (20 December 2026)
+
+- Section 151(4): replaced the single coarse higher-sphere non-interference field with sixteen separate propositions: national/provincial actor × compromise/impediment × ability/right × exercise of powers/performance of functions.
+- Section 152(2): introduced a dedicated `MunicipalObjectsDuty` for the duty to strive to achieve the five subsection (1) objects, with financial and administrative capacity as separate qualifications.
+- Section 153(1): removed the section 152 capacity qualification from the developmental-duty model. The revised predicate separately represents structuring/managing administration, budgeting and planning; prioritising basic community needs; promoting social/economic development; and participation in national and provincial development programmes as distinct cumulative elements.
+- Added direct theorem anchors for section 151(4), section 152(2) and the complete section 153(1) conjunction. Updated all 14 existing clause-audit rows for sections 151–153 with provision-specific model declarations and source-specific assessments.
+- The chapter audit remains PARTIAL / HISTORICAL_SOURCE_ONLY; this completes the bounded textual model, not doctrinal review, current-law reconciliation or factual municipal-compliance assessment. No new ontology concepts were needed; MAP-024 now records the refined declarations.
+- Validation and deployment evidence are recorded after the corresponding CI runs.
 
 
 ## Chapter 7 clause-remediation trace repair (20 December 2026)
@@ -347,62 +2016,137 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - A fresh full validation is the acceptance gate. Section 151(1) remains PARTIAL / HISTORICAL_SOURCE_ONLY; no legal-completion claim is made.
 
 
-- [x] **Chapter 7 — Section 151(2) remediation trace:** corrected the actual failing queue key (Section 151(2), not Section 151(1)) by synchronizing its Lean declaration, unresolved gap and legal-currency status to the chapter audit. This changes no constitutional model or legal status. Runs [50570789909](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50570789909), [50570795258](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50570795258) and [50570798304](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50570798304) exposed the same trace drift; a fresh full workflow remains the acceptance gate.
+## Chapter 7 Section 151(2) remediation-trace correction (20 December 2026)
+
+- Inspection of the three consecutive full Lean failures showed that the earlier repairs had targeted Section 151(1), while the validator's actual failing key was Section 151(2) (source line 10).
+- The Section 151(2) chapter audit had already been refined to identify `section151_vests_municipal_authority_in_council`; the remediation queue still named only `MunicipalityStatus` and retained generic gap text.
+- Synchronized the queue declaration, unresolved-gap and legal-currency fields to the canonical Chapter 7 audit row. This is a traceability repair only; Section 151(2) remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Failed validation runs: [50570789909](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50570789909), [50570795258](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50570795258), [50570798304](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50570798304). Each reached the final queue checker after Lean compilation and preceding validators.
+- A new full validation is required; no green status is claimed.
 
 
-- [x] **Chapter 7 — Section 151 remediation parity:** synchronized declaration, unresolved-gap and legal-currency traces for all four Section 151 clauses against the canonical chapter audit after the full validator exposed successive row-level drift. The Section 151 clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY. Full Lean validation is still required; this is not a substantive legal-completion claim.
+## Chapter 7 Section 151 remediation parity repair (20 December 2026)
+
+- The full Lean run [50571096661](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50571096661) built all 37 Lean targets and passed the preceding source, chapter, ontology, amendment, schedule and coverage validators, then failed at the clause-remediation checker on Section 151(3).
+- The preceding targeted repairs had corrected only individual Section 151 rows. The checker exposed a broader register-drift pattern across Section 151: the queue's declaration, unresolved-gap and legal-currency fields must mirror the Chapter 7 audit exactly.
+- Reconciled all four Section 151 queue entries (clauses 1–4) against their canonical audit rows in one operation. This is traceability parity, not a change to constitutional semantics or legal status; all four remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- The previous revision's deployment succeeded ([50571097295](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50571097295)). A new full Lean run is required to establish whether other chapter rows contain similar drift.
 
 
-- [x] **Schedule 6 Annexure A — items 1–3:** added explicit party-list and equal seat-split models, including preference ordering, candidate-count cap, national-list/regional-list fallback and regional reservation evidence; added theorem anchors and updated the audit register. Annexure A remains PARTIAL / HISTORICAL_TRANSITIONAL_SOURCE pending remaining item-level work and temporal legal review.
+## Schedule 6 Annexure A — party lists and seat split (20 December 2026)
+
+- Added an item-level party-list model for Annexure A items 1–3. It represents party registration and contestation, national-legislation-compliant list preparation, the candidates' fixed party-preference order as an ordered Lean list, and the cap of one candidate per Assembly seat.
+- Added a distinct seat-split model for item 2. It requires equal regional and other-half seat allocations, makes the second-half source track whether a national list was submitted (otherwise regional-list fallback), and records the evidential basis for regional reservations.
+- Added kernel-checked theorem anchors for the candidate cap, equal split and regional-list fallback. Updated the Schedule 6 Annexure A audit row to identify the new declarations and sharpen the remaining gaps.
+- Existing quota, regional allocation, designation, supplementation, vacancy and membership models remain targeted coverage; Annexure A therefore remains PARTIAL / HISTORICAL_TRANSITIONAL_SOURCE. This work does not certify historical election conduct or present-day legal effect.
+- Validation is pending on the new Lean workflow; compilation and the repository's full audit/queue checks remain the acceptance gate.
 
 
-- [x] **Chapter 7 remediation queue full-chapter reconciliation:** synchronized all Chapter 7 queue declaration, unresolved-gap and legal-currency traces against the canonical clause audit after sequential failures exposed drift beyond Section 151. No constitutional semantics or legal status were altered; full Lean validation remains pending.
+## Chapter 7 remediation queue full-chapter reconciliation (20 December 2026)
+
+- Run [50571459862](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50571459862) confirmed that the earlier Section 151-only parity repair advanced the checker to a further mismatch at Section 152(1). This demonstrates the drift is not confined to Section 151.
+- Reconciled declaration, unresolved-gap and legal-currency fields for every Chapter 7 remediation-queue row against its matching canonical Chapter 7 clause-audit record, rather than continuing one-clause-at-a-time repairs. 85 rows were changed.
+- This is a mechanical audit/queue parity repair; it does not change Lean propositions, source interpretations or legal-currency classifications. The full Lean workflow on the current source revision remains the acceptance gate.
 
 
-- [x] **Schedule 6 Annexure A — items 4–13:** extended the formalisation to provincial lists, section 105 seat counts, Commission designation, duplicate candidacy, supplementation limits, vacancy succession and party-membership continuity. Corrected two Lean proof errors exposed by the preceding CI run. Items 14–16 and complete temporal/doctrinal reconciliation remain outstanding; Annexure A remains PARTIAL.
+## Schedule 6 Annexure A — items 4–13 and Lean proof repair (20 December 2026)
+
+- Inspected failed Lean run [50571514514](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50571514514). The new party-list theorem had an invalid conjunction projection and the fallback theorem rewrote the wrong conjunct; both proof errors are corrected directly.
+- Added item-level provincial-list and section 105 seat-determination model (items 7–8); Commission designation, duplicate-candidacy resolution and publication timing (item 9); and continuity model for permanent NCOP appointment, one-off supplementation within 12 months at list end, original-list vacancy succession, written Speaker nomination, party-membership cessation, party-name changes and enabling-legislation accommodations (items 10–13).
+- Existing quota/allocation structures cover items 4–6. Updated Annexure A audit declarations, coverage and residual-gap text. Items 14–16 (deletions and definitions) still require explicit item-level treatment or clear source-level audit mapping.
+- Annexure A remains PARTIAL / HISTORICAL_TRANSITIONAL_SOURCE. A fresh Lean run is required to verify proof repair and all validators.
 
 
-- [x] **Schedule 6 Annexure A — items 14–16:** modelled the deletion of former items 24 and 26 and the two definition operations in former item 25. The model records historical editorial changes only. Also repaired the two compile defects identified in the preceding CI run; fresh full Lean validation remains the acceptance gate. Annexure A remains PARTIAL / HISTORICAL_TRANSITIONAL_SOURCE.
+## Schedule 6 Annexure A — items 14–16 and validation repair (20 December 2026)
+
+- Completed explicit item-level treatment of the remaining Annexure A amendments: item 14 deletes former item 24; item 15 replaces the “Commission” definition with the section 190 Electoral Commission reference and inserts “new Constitution”; item 16 deletes former item 26.
+- Added a dedicated editorial-amendment structure and theorem anchors, keeping these as historical source-edit operations rather than asserting current legal effect.
+- The prior CI failure exposed two defects in the preceding Annexure A work: an unrelated Schedule 2 theorem body had been overwritten, and the candidate-count field was encoded with an invalid dependent field shape. Restored the Schedule 2 theorem from its own validity conjunction and represented the candidate-count condition explicitly as a proposition in the party-list validity predicate.
+- Annexure A remains PARTIAL / HISTORICAL_TRANSITIONAL_SOURCE. Historical legal effect and later electoral-law interaction remain outside this formal source model.
+- Fresh Lean validation is required; no passing status is claimed until CI completes.
 
 
+## Schedule 6 Annexure B — item-level national GNU formalisation and Lean repair (20 December 2026)
+
+- Inspected failed Lean run [50572148507](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50572148507). The build reached the Schedules target and isolated one invalid projection in the Annexure A item 16 theorem. Corrected the right-associated conjunction projection; the previous deployment had succeeded ([50572149102](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50572149102)).
+- Decomposed Annexure B's broad model into separate structures for the seven presidential consultation subjects; Executive Deputy President designation, fallback, membership choice, powers, vacancies and transitional tenure; Cabinet composition limits and participating-party threshold; portfolio governance, consensus and decision precedence; and Deputy Minister delegation plus ministerial accountability and Cabinet-policy compliance.
+- Added theorem anchors for the consultation scope, 80-seat designation threshold and Cabinet composition limits. Existing quota/surplus arithmetic remains separately modelled.
+- Updated the Annexure B audit row and retained PARTIAL / HISTORICAL_TRANSITIONAL_SOURCE. No claim is made about historical political events or current executive-government law.
+- Fresh full Lean and deployment workflows are the acceptance gate for this commit.
 
 
-- [x] **Schedule 6 Annexure B — national Government of National Unity:** decomposed the broad transitional model into item-level structures for consultation, Executive Deputy Presidents, Cabinet composition, portfolio governance/consensus, deputy ministers and accountability. Added theorem anchors and updated the Schedule 6 audit. Annexure B remains PARTIAL / HISTORICAL_TRANSITIONAL_SOURCE pending temporal reconciliation and factual historical evidence.
-- [x] **Schedule 6 Annexure A — Lean projection correction:** corrected the invalid right-associated conjunction projection reported by run 50572148507; fresh CI is required.
+## Schedule 6 Annexure C — provincial GNU formalisation and CI queue repair (20 December 2026)
+
+- Inspected failed Lean run [50572582145](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50572582145). The Lean build itself completed all 37 targets; the workflow failed at the clause-remediation queue validator because the Section 151(1) queue declaration trace had drifted from the canonical Chapter 7 audit. Reconciled that queue field to the audit's current clause-specific declarations; no legal semantics or work status were changed.
+- Extended Annexure C beyond the earlier summary predicates. Added separate source-bounded structures for section 132(1)–(4) Executive Council composition, the 10% opt-in threshold, section 91(9) quota application, party-qualified appointments, variation, termination and vacancies; section 132(5)–(8) consensus, decision precedence, portfolio consequences, presiding and effective-government balance; and section 136(3)–(6) individual/collective accountability, Council policy, Premier directions and consultation before removal.
+- Added theorem anchors for the detailed governance and accountability predicates. Reused the existing quota/surplus arithmetic rather than duplicating it.
+- Updated the Annexure C audit row. It remains PARTIAL / HISTORICAL_TRANSITIONAL_SOURCE: actual provincial appointments and events, the historical expiry trigger, and later legal survival/current effect are not established by this model.
+- Ontology impact reviewed: no new reusable ontology concept or relation is introduced; the work refines existing institution, party, portfolio, appointment, accountability and policy concepts.
+- The prior website deployment passed ([50572582672](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50572582672)); the fresh Lean run for this commit is the acceptance gate.
 
 
-- [x] **Schedule 6 Annexure C — provincial Government of National Unity:** decomposed section 132(1)–(8) and section 136(3)–(6) into dedicated governance, consensus/decision-precedence and accountability models with theorem anchors. Reused the shared section 91(9) quota/surplus model. Annexure C remains PARTIAL / HISTORICAL_TRANSITIONAL_SOURCE pending historical event evidence and temporal reconciliation.
-- [x] **Clause-remediation queue trace repair:** corrected the Section 151(1) declaration trace to match the canonical Chapter 7 audit after CI exposed drift; no clause status or substantive model was changed. Fresh CI remains the acceptance gate.
+## Schedule 6 Annexure D — provision-level former-Constitution amendment model (20 December 2026)
+
+- Diagnosed the failed Lean workflow for commit 5986284. The Lean compiler completed all 37 targets; the failure was the Section 151(1) remediation queue's unresolved-gap trace, not a Lean proof failure. The earlier repair had updated the declaration trace but not the unresolved-gap trace. Both queue fields are now synchronized to the canonical Chapter 7 audit; the validator remains unchanged.
+- Decomposed Annexure D's seven amendments into bounded models: national commissioner directions/functions and provincial public-order deployment; provincial commissioner subordination to section 218; former armed-force personnel-list and political-organisation transitional conditions; Defence Force mandate and public-service/security-service continuity; the President's historical review commission and its date/scope/remedy conditions; national/provincial administration rationalisation and cooperation; and devolution of former-force assets, rights, duties and liabilities subject to law and ministerial directions.
+- Added theorem anchors for national policing, historical review, rationalisation and former-force devolution. Retained the existing seven-section amendment inventory.
+- Updated the Annexure D audit and this progress record. Annexure D remains PARTIAL / HISTORICAL_TRANSITIONAL_SOURCE: source text describes amendments to the former 1993 Constitution; actual eligibility, appointments, commission decisions, institutional rationalisation and transfers are historical/factual questions, and no present-day effect is inferred.
+- Ontology impact reviewed: no new ontology primitive required; models refine existing policing, public service, defence, appointment, commission, asset and liability concepts.
+- Fresh Lean and deployment workflows are the acceptance gate for this commit.
 
 
-- [x] **Schedule 6 Annexure D — former-Constitution amendments:** decomposed the seven amended provisions into targeted models covering policing command, former-force integration, Defence Force mandate, public-service continuity/review, rationalisation and asset/liability devolution. Added theorem anchors and expanded the Schedule 6 audit. Annexure D remains PARTIAL / HISTORICAL_TRANSITIONAL_SOURCE; historical facts and current legal effect are not inferred.
-- [x] **Section 151(1) remediation queue trace:** synchronized both the declaration and unresolved-gap fields to the canonical Chapter 7 audit after CI exposed the remaining drift; validator and legal status remain unchanged.
+## Section 151(1) queue-gap trace correction (20 December 2026)
+
+- The full Lean workflow for Annexure D commit 9c36e25 completed all 37 Lean targets and every preceding source, chapter, ontology, schedule and coverage check, then failed because the Section 151(1) remediation queue's unresolved-gap field contained the audit summary rather than the canonical unresolved-gap text.
+- Corrected the queue's unresolved-gap field to the exact Chapter 7 audit value. The declaration trace, legal-currency status, constitutional model and PARTIAL classification are unchanged.
+- The Annexure D commit therefore remains unaccepted by full CI until a fresh workflow passes. The Annexure E source file is not present in the repository's English source corpus; no Annexure E model is inferred or fabricated.
 
 
-- [x] **Section 151(1) queue-gap trace correction:** replaced the queue's copied audit summary with the canonical unresolved-gap text. This repairs metadata parity only; no constitutional semantics or legal status changed. The prior Annexure D Lean run [50573310365](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50573310365) built all 37 Lean targets but failed this queue check; a fresh full workflow is required.
+## Section 151 full-clause remediation trace reconciliation (20 December 2026)
+
+- Inspected the failed Lean run [50574077350](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50574077350). The Lean build completed all 37 targets and all preceding validators passed; the queue validator then identified a declaration-trace mismatch at section 151(2).
+- Compared all four Section 151 queue records against the canonical Chapter 7 clause audit. Corrected clauses 1–4, including declaration lists, unresolved-gap statements and legal-currency fields, to match their exact clause-level audit records. This supersedes the narrower earlier note that only clause 1 required correction.
+- This is a complete four-clause metadata reconciliation, not a change to Lean semantics or legal conclusions. All four remain PARTIAL / HISTORICAL_SOURCE_ONLY. The full Lean workflow is the acceptance gate.
+- Annexure E remains out of scope: no English source file exists for it in this repository. Continue with evidence-backed audit and formalisation of the actual source corpus rather than creating a speculative annexure.
 
 
-- [x] **Section 151(1)–(4) remediation trace reconciliation:** aligned all four queue rows' declaration, unresolved-gap and legal-currency fields with the canonical Chapter 7 clause audit. The failed workflow exposed the clause 2 mismatch; full reconciliation also corrected stale fields in clauses 1, 3 and 4. No model semantics or status changed. All four clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY; full Lean validation is required.
+## Section 151 queue field-mapping correction (20 December 2026)
+
+- The full Lean workflow for commit `69c6110` built all 37 Lean targets and passed every preceding source, chapter, ontology, schedule and coverage guard, but the remediation-queue validator still failed at Section 151(1) `unresolved_gap` parity.
+- Root cause: the four Section 151 queue rows had copied the Chapter 7 audit's `operative_rule_assessment` into the queue's `unresolved_gap` column, and the audit's `unresolved_gap` into `legal_currency_status`. Earlier reconciliation had matched the wrong values rather than the queue schema's actual fields.
+- Corrected all four rows: queue `unresolved_gap` now carries the exact audit `unresolved_gap`; queue `legal_currency_status` is `HISTORICAL_SOURCE_ONLY`. Retained the queue's separate operative-rule assessment and all work statuses. No Lean semantics or legal conclusions changed.
+- The next full workflow is the acceptance gate. All four Section 151 clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY.
 
 
-- [x] **Section 151 queue field mapping:** corrected the four Section 151 queue rows after CI exposed that the audit's operative-rule text and unresolved-gap text had been placed in the wrong queue columns. The queue's unresolved-gap and legal-currency fields now match the canonical audit schema; all four remain PARTIAL / HISTORICAL_SOURCE_ONLY. Fresh Lean validation is required.
+## Full remediation-queue audit-trace reconciliation (20 December 2026)
+
+- The full Lean workflow for commit `2090b80` built all 37 Lean targets and passed source, chapter, ontology, schedule and coverage guards, then failed the remediation queue validator at Chapter 7, section 152(1), declaration-trace parity.
+- Compared all 1,555 PARTIAL queue entries against the canonical audits for Chapters 1–13. The repository-wide comparison found 86 stale metadata fields across 80 rows: 78 declaration traces, 8 unresolved-gap traces and 0 legal-currency traces. All discrepancies were in Chapter 7; other chapters were already in parity.
+- Reconciled those fields directly from the matching canonical Chapter 7 audit records. Preserved operative-rule assessments, required remediation, completion gates and work statuses. No Lean model semantics or substantive legal classifications changed.
+- The queue retains one-to-one cardinality with the 1,555 PARTIAL audit entries. A fresh full Lean workflow is required to establish validator acceptance; no pass is claimed yet.
 
 
-- [x] **Full Chapter 7 remediation-queue trace reconciliation:** after CI exposed further drift at section 152(1), compared all 1,555 PARTIAL queue records against the canonical audits for Chapters 1–13. Corrected 86 stale declaration/unresolved-gap fields across 80 Chapter 7 rows; other chapters were already in parity. Preserved operative assessments, remediation plans, gates and work statuses. No Lean semantics or legal classifications changed. Fresh full CI remains the acceptance gate.
+## Chapter 7 — Section 156 permissions separated from duties (20 December 2026)
+
+- Corrected the municipal-competence model so Section 156(2)'s by-law authority and Section 156(5)'s incidental-power entitlement are represented as permissions, not mandatory acts required for a municipality to satisfy the competence predicate.
+- Separated the competence basis and matter-scope condition from the distinct condition that a particular power is reasonably necessary or incidental to effective performance. Added direct theorem anchors for the by-law authority and conditional incidental-power right.
+- Updated the Section 156(2) and 156(5) clause audit and their remediation-queue traces to state the permission/duty distinction and the remaining interpretive/factual limits. All clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY; no claim is made about any particular municipality or by-law.
+- Full Lean build and repository validators are the acceptance gate.
 
 
-- [x] **Chapter 7 — Section 156(2) and (5) permission semantics:** corrected the competence model so permissive by-law and incidental-power entitlements are not treated as compulsory exercises. Added clause-specific proof anchors and synchronized the audit and remediation traces. The clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY pending statutory, doctrinal and factual review; full CI validation is the acceptance gate.
+## Section 156 validation follow-up (20 December 2026)
+
+- The Lean build itself completed successfully (37/37 targets), and all source, chapter, ontology, amendment, schedule and coverage checks passed for commit `63e8f7b`.
+- The workflow failed at the final remediation-queue validator because the Chapter 1, section 3(2) queue row (`en/01.md:33`) had been overwritten with Section 156(2) wording. This is an unrelated trace-corruption defect, not a Lean compilation or Section 156 proof failure.
+- Restored that queue row's operative-rule and unresolved-gap fields verbatim from the canonical Chapter 1 clause audit. Preserved its declaration, historical-source status, remediation plan, completion gate and OPEN work status. The Section 156 clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY; a fresh full workflow is required.
 
 
-- [x] **Remediation queue trace integrity — Chapter 1, section 3(2):** restored the operative-rule and unresolved-gap fields accidentally overwritten during the Section 156 update, using the canonical Chapter 1 clause audit. The Section 156 Lean build completed 37/37 and preceding validators passed, but run [50576316040](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50576316040) failed at queue validation on this unrelated row. Fresh full validation remains required; no legal status changed.
+## Remediation trace integrity repair after Section 156 refinement (20 December 2026)
 
-
-## Section 156 semantic refinement — trace-integrity follow-up (20 December 2026)
-
-- Section 156(2) by-law authority and section 156(5) incidental-power entitlement remain modelled as permissive/conditional rights, not compulsory exercises.
-- The first post-change CI run built all 37 Lean targets but failed the remediation-queue validator. Investigation found that Section 156 wording had been copied into unrelated queue assessments/gaps and twelve unrelated Chapter 7 audit rows.
-- Rebuilt the queue's four mirrored fields from chapter audits across all 1,555 PARTIAL records, correcting 585 field mismatches with zero unmatched records. Restored the twelve unrelated Chapter 7 audit rows from the prior verified audit snapshot; retained the intended current Section 156(2)/(5) audit entries.
-- All affected clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY. No current-law or factual compliance conclusion is made. Full CI revalidation is pending.
+- The Section 156(2)/(5) Lean changes compiled successfully (37/37 targets), but run [50576316040](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50576316040) exposed remediation-trace corruption at Chapter 1, section 3(2). Further reconciliation showed the same Section 156 wording had propagated into unrelated queue records and twelve unrelated Chapter 7 audit rows.
+- Reconstructed the four mirrored queue fields (declarations, operative-rule assessment, unresolved gap and legal-currency status) against the corresponding chapter audit for all 1,555 PARTIAL records. Corrected 585 field mismatches; all 1,555 records matched a canonical source row, with no unmatched keys.
+- Restored the twelve unrelated Chapter 7 audit rows from the preceding verified audit snapshot. Retained the two intended Section 156(2)/(5) audit refinements from the current model and kept both clauses PARTIAL / HISTORICAL_SOURCE_ONLY.
+- No legal classifications, remediation plans, completion gates or work statuses were upgraded. The next full CI run is the acceptance gate for this repair.
 
 
 ## Chapter 7 — Section 157 composition and municipal voting (20 December 2026)
@@ -429,11 +2173,11 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 - The clause remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not resolve detailed national committee legislation, staffing facts or the validity of particular institutional acts. Full validation pending.
 
 
-## Section 160(1) Lean integration correction (20 December 2026)
+## Section 160(1) CI correction (20 December 2026)
 
-- Corrected the duplicate theorem declarations and obsolete committee-permission field reference detected by CI for `912a445`.
-- Kept the original Section 160(1) model and its four direct proof anchors as the single canonical implementation.
-- Full repository validation is pending on the correction commit.
+- The first validation of commit `912a445` exposed a source-integration defect: the new Section 160(1) proof anchors duplicated declarations already present beside the governance structure, and a second aggregate theorem referred to a field name removed by the revised structure.
+- Removed the redundant late declarations. Retained the canonical proof anchors adjacent to the structure, including the mandatory Council decision and chairperson duties and the conditional committee/personnel constraints.
+- This is a Lean declaration/field-reference correction; it does not alter the intended legal model. The corrected commit requires a fresh full CI run.
 
 
 ## Section 160 audit-to-model reconciliation (20 December 2026)
@@ -470,10 +2214,11 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 
 ## Section 161 statutory framework and authority reconciliation (20 December 2026)
 
-- Reconciled Constitution section 161 with section 28 of the Local Government: Municipal Structures Act 117 of 1998. Provincial legislation must provide the statutory minimum protections; until enacted, section 28(2) applies the privileges to all Municipal Councils in the province.
-- Added Lean representation of the national minimums and interim fallback, with separate proof anchors.
-- Registered Swartbooi [2003] ZACC 25 and Dikoko [2006] ZACC 10 as bounded initial authority references. The recorded scope preserves Dikoko's express reservation of questions about protection outside Council/committee proceedings and executive functions.
-- Provincial enactment/commencement inventory, amendments and later-treatment review remain open. Section 161 remains historical-source-only for currency purposes.
+- Reconciled the constitutional permission in section 161 with section 28 of the Local Government: Municipal Structures Act 117 of 1998. The national framework requires provincial legislation to provide minimum freedom-of-speech and immunity protections, subject to Council rules, and supplies an interim default for all Municipal Councils in a province until provincial legislation is enacted.
+- Expanded the Lean model with MunicipalCouncilPrivilegeMinimums and separate proof anchors for the enacted-provincial-law minimums and the interim statutory protection. The earlier generic framework model remains as the high-level constitutional constraint.
+- Added bounded Constitutional Court authority records for Swartbooi [2003] ZACC 25 and Dikoko [2006] ZACC 10. The record distinguishes the protection for full-Council deliberations on legitimate Council business from the questions Dikoko left open concerning activity outside Council/committee proceedings and executive functions.
+- Updated the case-law register validator to expect 21 authority records: 13 targeted propositions, one interpretive-lineage model and seven initial references. No authority is represented as fully integrated.
+- Remaining work: inventory provincial privilege legislation and verify enactment, commencement and amendments province by province; complete subsequent-treatment review; and assess any particular privilege claim against the statutory and judicial limits. No current-law or factual-compliance conclusion is claimed.
 
 
 ## Section 163 procedural-duty interpretation (20 December 2026)
@@ -492,10 +2237,12 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 
 ## Section 161 provincial enactment inventory — first source pass (20 December 2026)
 
-- Nine-province inventory established as a controlled source register.
-- Positively identified North West Municipal Structures Act 3 of 2000, s 3 (historical evidence; current consolidated status and Act 4 of 2000 amendment effect open), and Western Cape Privileges and Immunities of Councillors Act 7 of 2011, ss 2–4 (commencement verified; amendment chain still open).
-- Seven provinces remain NOT IDENTIFIED IN THIS REVIEW, not declared to have no legislation. Free State's non-commencement statement in Swartbooi is historical only.
-- Added automated nine-province inventory validation to the Lean workflow. Section 161 legal-currency status remains HISTORICAL_SOURCE_ONLY pending primary Gazette and amendment reconciliation.
+- Created a nine-province register. The first source pass positively identifies North West Municipal Structures Act 3 of 2000, section 3, and Western Cape Privileges and Immunities of Councillors Act 7 of 2011, sections 2–4.
+- Dikoko [2006] ZACC 10 confirms the North West Act's existence and the substance of section 3. The provincial index also identifies North-West Municipality Structures Amendment Act 4 of 2000; whether it amended section 3, and the original Act's commencement instrument, remain unverified.
+- The Western Cape Act is recorded as assented 12 December 2011, published and commenced 13 December 2011. The available consolidated-version metadata states coverage through 10 October 2025. The official Gazette and complete amendment chain still require reconciliation.
+- No province-specific enactment was identified in the reviewed sources for Eastern Cape, Free State, Gauteng, KwaZulu-Natal, Limpopo, Mpumalanga or Northern Cape. This is explicitly a search result, not proof that no enactment exists. Swartbooi records only the historical Free State position at the time of the 2000 resolutions.
+- Added a dedicated register validator and wired it into the Lean CI workflow. The guard requires exactly one row for each province and rejects treating an unverified absence as an established fact.
+- Section 161 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Outstanding: authoritative provincial Gazette texts, commencement notices, amendments/repeals, and subsequent judicial treatment. No province-by-province current-law conclusion is claimed.
 
 
 ## Section 161 inventory validation correction (20 December 2026)
@@ -507,281 +2254,961 @@ Known open work includes (at minimum): complete current-law comparison; full sem
 
 ## Section 161 provincial Gazette discovery audit (20 December 2026)
 
-- Added the public SAFLII provincial-Gazette index and official Western Cape Gazette archive to the source-discovery record.
-- Recorded that Sabinet advertises comprehensive provincial Gazette and point-in-time provincial legislation collections, but those subscription corpora were not searched in this pass.
-- Confirmed that the exact Western Cape Gazette 6937 issue PDF, North West Act 3/2000 and Act 4/2000 commencement/amendment instruments, and the seven remaining provinces' complete Gazette histories are still outstanding.
-- Kept all seven unlocated provinces as NOT_IDENTIFIED_IN_REVIEW rather than treating search silence as proof of non-enactment. No province-specific section 28(2) fallback conclusion is made.
-- Section 161 remains PARTIAL / HISTORICAL_SOURCE_ONLY. This is a source-access and search-methodology refinement, not a legal-completion claim.
+- Ran a second source-discovery pass against the national statutory framework, the public SAFLII provincial-Gazette index, official Western Cape Gazette archive information, and legal-library descriptions of the Sabinet provincial Gazette and legislation collections.
+- Confirmed the practical distinction between public discovery and exhaustive source verification: SAFLII provides province-specific Gazette collections, while Sabinet describes comprehensive provincial Gazette and point-in-time legislation coverage; the latter is subscription access and was not available for a full corpus search in this pass.
+- Located the Western Cape Government's official Gazette archive page, including year/month groupings for 2011, but did not retrieve the exact Gazette 6937 issue PDF. The Western Cape Act's commencement remains supported by the available Act/version metadata, not by a newly verified official issue scan.
+- No new province-specific municipal councillor privileges enactment was positively identified. The seven provinces therefore remain NOT_IDENTIFIED_IN_REVIEW, not confirmed non-enactment. North West's original/amending Act and commencement chain also remain open.
+- Expanded the provincial register's source trail and unresolved-work descriptions to identify the Gazette discovery routes and the precise source-access limitations. Expanded the current-law audit and milestone record accordingly.
+- No province-by-province section 28(2) fallback conclusion is drawn. Section 161 remains PARTIAL / HISTORICAL_SOURCE_ONLY; the next decisive step is a systematic province-specific Gazette/legislation database search followed by primary Gazette retrieval.
 
 
-## Section 161 — five provincial enactments identified (20 December 2026)
+## Section 161 provincial enactments — third source pass (20 December 2026)
 
-- Identified Gauteng Privileges and Immunities of Councillors Act 1 of 2002 from Gauteng Provincial Gazette Extraordinary No. 90, 8 April 2002; recorded s 2's speech, immunity, unlawful-act, dissent, arrest/service and confidentiality provisions.
-- Identified Free State Privileges and Immunities of Municipal Councillors Act 2 of 2002 from official Provincial Gazette No. 50, 2 August 2002. Swartbooi [2003] ZACC 25, para 9 fn 7, confirms publication and commencement on that date. Recorded its public-interest qualification as a live compatibility issue, not a resolved invalidity finding.
-- Identified Northern Cape Act 7 of 2000 from the provincial original-legislation index and corroborating Constitutional Court litigation material. Exact official title, operative sections, primary Act text, commencement and current status remain open.
-- Together with North West Act 3 of 2000 and Western Cape Act 7 of 2011, five provinces now have positively identified enactments. Eastern Cape, KwaZulu-Natal, Limpopo and Mpumalanga remain NOT_IDENTIFIED_IN_REVIEW, not confirmed non-enactment.
-- Revised the provincial register and source audit to supersede the earlier seven-province search result. No current province-specific section 28(2) fallback conclusion is made.
-- Section 161 remains PARTIAL / HISTORICAL_SOURCE_ONLY pending primary text and current legal-currency verification.
-
-
-## Section 161 municipal subordinate-legislation screening (20 December 2026)
-
-- Reviewed apparent Eastern Cape and KwaZulu-Natal Gazette hits for municipal councillor privilege language.
-- Classified the Port St Johns rules and procedures by-law (Eastern Cape, 2015) and Greater Kokstad powers/privileges/immunities by-law (KwaZulu-Natal, 2013) as municipal subordinate legislation, not province-wide Acts enacted under section 161.
-- Kept Eastern Cape and KwaZulu-Natal, together with Limpopo and Mpumalanga, as NOT_IDENTIFIED_IN_REVIEW rather than asserting non-enactment.
-- The inventory remains five identified provincial enactments, four not identified in the review. Section 161 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Reopened the province-by-province Gazette search and identified three additional provincial enactments, materially correcting the earlier seven-province search result.
+- Gauteng: retrieved Gauteng Provincial Gazette Extraordinary Vol. 8 No. 90 (8 April 2002), Premier's Notice 7, publishing Privileges and Immunities of Councillors Act 1 of 2002. Recorded assent, publication and the substance of s 2(1)–(7), including the unlawful-act exclusion and arrest/service protections. Amendment/repeal/current consolidation remain open.
+- Free State: retrieved the official Provincial Gazette No. 50 (2 August 2002), Act 2 of 2002. Section 2's protections are qualified by a public-interest requirement. Swartbooi [2003] ZACC 25, para 9 fn 7, expressly confirms publication and commencement on 2 August 2002, and that the Act was not yet in force for the 2001 events in that litigation. Recorded the compatibility question without reaching a validity conclusion.
+- Northern Cape: identified Act 7 of 2000 through the provincial original-legislation index and independent reference in 2016 Constitutional Court heads of argument. A UFS-hosted provincial Gazette reproduction provides corroborating title context but not the Act text. Title variants, exact privilege provisions, commencement and current status remain unresolved.
+- Revised the inventory: five provinces now have identified enactments (Free State, Gauteng, Northern Cape, North West and Western Cape); four remain NOT_IDENTIFIED_IN_REVIEW (Eastern Cape, KwaZulu-Natal, Limpopo and Mpumalanga). The four are not treated as proven non-enactment.
+- Updated the nine-province register, current-law source audit and milestone record. The register continues to distinguish enactment identification from current legal status.
+- Section 28(2) is confirmed historically as operative in Free State for the 2001 events litigated in Swartbooi and as ceasing to be the applicable interim rule once the Free State Act commenced on 2 August 2002. No present-day province-by-province fallback conclusion is made because current repeal/amendment status remains open for the identified Acts and absence is unproven in the other four provinces.
+- Section 161 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Next work: retrieve the Northern Cape Act itself; obtain the current provincial consolidations and repeal/amendment histories for the five identified enactments; investigate the four remaining provincial Gazette collections.
 
 
-## 22 December 2026 — Section 17 audit correction and Section 18 formalisation
+## Section 161 municipal-by-law false-positive screening (20 December 2026)
 
-- Section 17's single operative sentence is an unnumbered text span, already reconciled in U007. Removed its erroneous duplicate entry from the numbered Chapter 2 audit and the PARTIAL remediation queue; retain the existing section-level review record and unnumbered-text classification.
-- Section 18's universal holder is now explicit in Lean: `Section18UniversalAssociationEntitlement (Person)` quantifies the freedom-of-association guarantee over an arbitrary person, with a kernel-checked projection theorem. Updated U008 and the Section 18 review record.
-- No ontology concept change was required: the work refines the existing right-bearing person and right concepts. Final verification is pending on the combined commit.
-
-
-## 22 December 2026 — Section 19(1) political-choice formalisation
-
-- Added a person-indexed citizen entitlement for the general freedom of political choice and each of the three included rights in section 19(1), with four direct proof projections.
-- Reconciled the four section 19(1) Chapter 2 audit and remediation records with the full section-level declaration inventory. Preserved the distinction between subsections (2) and (3) and the adult-citizen scope in subsection (3).
-- The work remains source-text formalisation, not a determination of electoral-law compliance, party-registration eligibility, campaign restrictions or any particular person's legal status.
+- Screened apparent Eastern Cape and KwaZulu-Natal Gazette hits to distinguish provincial Acts from municipal subordinate legislation.
+- Eastern Cape Provincial Gazette Extraordinary No. 3328 (22 January 2015) contains Port St Johns municipal rules and procedures by-laws, including s 85 on privileges and immunities; this is a municipal by-law, not a province-wide provincial Act.
+- KwaZulu-Natal Provincial Gazette Extraordinary No. 894 (12 February 2013) contains a Greater Kokstad Municipality by-law on powers, privileges and immunities; the Gazette classifies it as a municipal notice. It is not a province-wide provincial Act.
+- Updated the register source trails and unresolved-work descriptions. Eastern Cape and KwaZulu-Natal remain NOT_IDENTIFIED_IN_REVIEW; Limpopo and Mpumalanga likewise remain unlocated. None is represented as confirmed non-enactment.
+- This screening prevents a Gazette search false positive from being mistaken for province-wide section 161 implementation. The current count remains five identified provincial enactments and four provinces not identified in the review.
 
 
-## 22 December 2026 — Section 20 citizenship protection
+## Section 161 — Northern Cape Act 7 of 2000 primary-text access attempt (20 December 2026)
 
-- Added a universally quantified, citizen-specific prohibition on deprivation of citizenship, with a direct theorem for an arbitrary citizen.
-- Updated U009 and the existing section 20 review log; retained the boundary that the section does not create a corresponding non-citizen entitlement.
-- Current-law, statutory and fact-specific citizenship questions remain unassessed.
-
-
-## 22 December 2026 — Section 21 movement and residence formalisation
-
-- Added a person-indexed model for the two universal rights and four citizen-specific rights in section 21, with six direct proof projections.
-- Updated all four Chapter 2 audit and remediation records and the existing section-level review entry. Preserved the exact difference between “everyone” and “every citizen”.
-- Legal restrictions, border-control and immigration legislation, current-law reconciliation and factual application remain open.
+- Followed the Northern Cape Act 7 of 2000 entry in LegalB's original-legislation index to its dedicated version page. The page identifies an unamended version dated 18 May 2001 and provides an official-Gazette-PDF access point.
+- Following that access point redirects to a LegalB subscriber-login page. The complete Act was therefore not retrieved or inspected; no privilege section, commencement clause or commencement date is inferred from the index or version metadata.
+- Confirmed that the UFS-hosted Northern Cape Provincial Gazette Extraordinary No. 555 (22 September 2000) is not the Act: its relevant text is municipal-establishment material containing only a definition that refers to the Act. The 2016 Constitutional Court heads of argument independently corroborates the Act's existence and subject matter, but is not a substitute for the primary text.
+- Updated the Northern Cape register row to distinguish positive enactment identification from failed primary-text access and to record the exact source-access limitation. The five-act inventory is frozen; the four unresolved provinces remain unchanged.
+- **Gate remains open:** obtain the complete signed Act/original Gazette from an accessible authoritative repository, then verify title, operative privilege provisions, commencement and subsequent amendment/repeal status. Section 161 remains PARTIAL / HISTORICAL_SOURCE_ONLY. No CI or legal-currency closure is claimed by this source-access pass.
 
 
-## 22 December 2026 — Section 22 trade and profession choice
+## Schedule 7 repeal qualifications and savings model (20 December 2026)
 
-- Added a person-indexed citizen entitlement and projection theorem for the free choice of trade, occupation or profession.
-- Preserved the distinct permissive rule that practice may be regulated by law; no validity of a particular regulatory scheme is inferred.
-- Updated U010 and the existing section 22 review log. Current-law, statutory and factual review remains open.
-
-
-## 22 December 2026 — Section 23(1) fair labour practices
-
-- Added the universal person-indexed fair-labour-practices entitlement and its direct projection theorem.
-- Reconciled the section 23 declaration inventory and the subsection (1) audit/remediation record; preserved the distinct holder classes and permissive statutory powers in subsections (2)–(6).
-- No substantive fairness test, statutory compliance finding or fact-specific application is claimed.
+- Advanced the existing eleven-Act Schedule 7 inventory; no entries were recreated or renumbered.
+- Added a source-bounded section 242 repeal assessment that makes the Schedule 7 listing and commencement of the relevant constitutional provision explicit inputs, while modelling Schedule 6 preservation independently. Repeal of a listed law does not imply that every provision or effect is extinguished.
+- Added section 243(4)'s corresponding-1993-provision/same-date rule, keeping the proclamation's identification as documentary evidence rather than guessing it.
+- Enumerated the ten provisions whose commencement section 243(5) fixed at 1 January 1998 and modelled the continued force of corresponding/incidental 1993 provisions before that date.
+- Added a separate conditional model of Interpretation Act 33 of 1957 section 12(2): previous operation and things done, accrued rights and liabilities, penalties, and pending investigations/proceedings/remedies are preserved only where the Act applies and no contrary intention appears. The model deliberately does not decide those threshold questions for any Schedule 7 Act.
+- Updated all eleven Schedule 7 audit rows to link the framework and state the remaining instrument-specific work. All rows remain PARTIAL / NOT_A_CURRENT_LAW_AUDIT; no legal-currency or historical-fact conclusion is claimed.
+- Primary source basis: Constitution sections 242–243 and Schedule 7; Interpretation Act 33 of 1957 section 12(2). Full CI validation is the acceptance gate.
 
 
-## 22 December 2026 — Section 23(2) worker rights
+## Section 7(1) universal rights-bearing scope and Schedule 7 build correction (20 December 2026)
 
-- Added a person-indexed worker entitlement for the three distinct rights in subsection (2), with direct proof projections.
-- Updated all four subsection (2) audit/remediation rows and the section-level declaration inventory; preserved employer and organisation rights as separate later clauses.
-- No worker-status test, statutory compliance or lawful-strike determination is claimed.
-
-
-## 22 December 2026 — Section 23(3) employer rights
-
-- Added a person-indexed employer entitlement for forming/joining an employers' organisation and participating in its activities/programmes, with separate proof projections.
-- Updated all three subsection (3) audit/remediation rows and the section-level declaration inventory. Preserved the distinction between workers, employers and organisations.
-- No employer-status determination, statutory compliance or fact-specific application is claimed.
+- Diagnosed the failed Schedule 7 CI run from its job log. The error was a proof projection mismatch: the repeal premise yielded a conjunction, but the theorem attempted to use that conjunction as the first conjunct of its result.
+- Corrected the proof to project separately the Schedule 7 listing and commencement premises while retaining the independent Schedule 6 preservation implication. The corrected Lean build passed on commit `6fe2085a8e8c58f4fb64eacd32cb9c5f6d2ea982` (workflow run `50645041000`). A duplicate workflow run for the same commit was still in progress at the time of this record; the successful run compiled the model.
+- Continued Gate 2 in canonical order after reconciling the earlier Chapter 1 models. Section 7(1) was the next clause whose audit expressly recorded only section-level mapping and no clause-specific rule.
+- Added a distinct, source-ordered catalogue of the three values section 7(1) names: human dignity, equality and freedom; proved its exact size and distinctness.
+- Added a parameterised universal-scope model: every person within the Republic is within the rights-bearing scope of the Bill of Rights. The model deliberately does not claim that each person holds every right regardless of the holder qualifications in individual rights provisions.
+- Added the universal-scope theorem, updated the section 7(1) clause audit and formalisation checklist. The row remains PARTIAL because doctrinal meaning, right-specific eligibility, current-law concordance and factual application are not settled by this textual model.
+- Validation for the section 7(1) addition is pending its own CI run. No coverage totals are promoted and no claim is made that section 7 or Gate 2 is complete.
 
 
-## 22 December 2026 — Section 23(4) labour-organisation rights
+## Section 8(1) universal application and institutional scope (20 December 2026)
 
-- Added a distinct organisation-domain model for trade unions and employers' organisations and their three constitutional rights, with separate proof projections.
-- Updated all four subsection (4) audit/remediation rows and the full section 23 declaration inventory. Kept organisation rights distinct from worker and employer personal rights.
-- No registration, organisational-autonomy or statutory-compliance conclusion is claimed.
-
-
-## 22 December 2026 — Section 23(5)–(6) legislative powers
-
-- Added direct theorem anchors for the national-legislation route and conditional section 36(1) rule in subsection (5), and for the collective-agreement/legislation route and conditional section 36(1) rule in subsection (6).
-- Updated the two audit/remediation records and the section-level declaration inventory. Preserved the permissive character of both powers.
-- No actual enactment, arrangement validity, adequacy or factual compliance is claimed.
+- Continued Gate 2 in canonical order after section 7(1). The section 8(1) audit row still recorded only section-level mapping, although the source clause supplies two determinate universal rules.
+- Added a parameterised model over an abstract domain of laws: every member of that domain is subject to the Bill of Rights. This preserves the universal quantifier without deciding whether a particular instrument qualifies as law.
+- Retained the four expressly named institutional classes (legislature, executive, judiciary and organs of state), added a duplicate-free proof for the catalogue, and added separate theorems for universal application and binding effect.
+- Updated the section 8(1) audit row and formalisation checklist. The row remains PARTIAL because the classification of particular laws and bodies, detailed legal effect, interpretive qualifications, amendment concordance and factual application remain open.
+- The section 7(1) and section 8(1) model changes have individual successful preliminary builds on their Lean source commits; the full CI runs for the final audit/documentation commits are pending. No coverage totals are promoted.
 
 
-## 22 December 2026 — Section 24 environmental-rights formalisation
+## Section 9(1) universal equality guarantees (20 December 2026)
 
-- Added the unrestricted person-indexed entitlement for both rights in section 24(a) and (b), with separate proof projections.
-- Refined the existing environmental-right model to distinguish reasonable legislative and other measures, cover all three enumerated aims and preserve the justifiable economic/social development qualification.
-- Updated all six clause audit/remediation records, the section-level review log, the Chapter 2 audit validator, the declaration mapping and the ontology mapping. Corrected the review description to refer to paragraphs (a) and (b), not fictitious numbered subsections.
-- No finding is made about actual environmental conditions, adequacy or implementation. The six records remain PARTIAL / HISTORICAL_SOURCE_ONLY; CI and further legal review remain required.
-
-
-## 22 December 2026 — Sections 25–31 audit reconciliation and formalisation
-
-- Section 25's 18 source records and Section 26's three records were reconciled to their existing detailed models; their audit/queue parity and full CI were verified on commit `35830f7419f21c9e5872047ded19e67bf4ba6197`.
-- Section 27's six source records were reconciled to the existing `SocialRightsGuarantee` model. Exact audit/queue parity, full Lean build and repository validators passed on commit `a0111734d1d4943a4e5f288d518e9663390070e5`; subsequent validation was recorded on `624421d492cd3cc3f225d173535666c4461bfcec`.
-- Section 28's 16 records were reconciled to the existing child-rights model. The Chapter 2 validator was corrected to accept independently traceable clause-level declarations and qualified Lean constructors; all 16 audit/queue records match. Full Lean build and repository validators passed on `e5f22da03459312c014d20d0d66fc32836686273` ([CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50996120563)). Section 28 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
-- Section 29's 12 records were reconciled to the existing education model, preserving the distinct basic/further education realisation regimes, the public-institution language-right conditions, all three alternatives-assessment factors, the independent-institution conditions and the permissive subsidy rule. Audit/queue parity is exact; combined CI is pending. Section 29 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
-- Section 30's existing unnumbered source span U011 was reviewed and confirmed complete at the source-to-model traceability level: the two activities remain independent, and the Bill of Rights consistency qualification applies to their exercise. No duplicate clause-audit row or Lean abstraction was added.
-- Section 31's existing activity inventory was strengthened with an explicit community-member non-denial entitlement and a separate conditional exercise-compatibility rule. All four audit/remediation rows and the section review log now trace to the revised model; exact audit/queue parity is verified. Full CI for the combined Section 28–31 changes is pending. Section 31 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
-- Section 32 (access to information) is reconciled and validated. The access-claim/implementation-duty separation, optional burden-relief condition, four audit/remediation rows and review log passed full Lean build and repository validators on commit `143f47fb8fb5c25d5411b45942ad71a2b47b05a8` ([CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50997010507)). Section 32 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
-- Section 33 (just administrative action) is reconciled and validated. Individual action guarantees and the State's legislative implementation duty are separate Lean structures; all six audit/remediation rows and the review log passed full Lean build and repository validators on commit `674c1004472e4953ea518d92bafd9fc9ee4057c0` ([CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50997312711)). Section 33 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
-- Section 34 (access to courts) was reviewed and confirmed against unnumbered-text register U012 and the existing `AccessToCourtsRight` model; no duplicate formalisation or numbered audit row was warranted. Section 34 remains HISTORICAL_SOURCE_ONLY.
-- Section 35 (arrested, detained and accused persons) has been formalised and reconciled. The arrested-person first-appearance outcomes and conditional release, detainee lawfulness challenge and dignity conditions, separate fair-trial guarantees, trial-language alternative and both evidence-exclusion grounds are explicit. All 40 audit and remediation records retain required section-level provenance while adding clause-specific model references and assessments. Full Lean build and repository validators passed on commit `b9b02c238c05163b644868fbe96956e8d3eb4195` ([CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51000686900)); deployment pre-check passed and deployment was skipped by workflow conditions. Section 35 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
-- Section 36 (limitation of rights) is reconciled. The existing proportionality model was retained, an explicit Section 36(2) no-authorised-route theorem was added, all seven audit/queue rows have clause-specific references, and the original duplicated `26. Limitation of rights` source heading is intentionally preserved; the source-mapping register maps that span to constitutional Section 36. Exact ledger parity and source-manifest hash parity are verified. The combined Section 35–36 full Lean build and repository validators passed on commit `b9b02c238c05163b644868fbe96956e8d3eb4195` ([CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51000686900)). Section 36 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
-- Section 37 (states of emergency) is reconciled and validated. Emergency extensions explicitly require a National Assembly resolution; competent-court review is represented; initial and repeated emergency-detention reviews include timing, application, hearing, representation and written-reasons safeguards. All 31 audit/remediation rows and the review log are reconciled. Full Lean build and repository validators passed on commit `6a8e79d35a036e8f1841491ddf4121819ed94d20` ([CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51001285533)); deployment pre-check passed and deployment was skipped. Section 37 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
-- Section 38 (enforcement of rights) is reconciled and validated. The five standing categories are proved complete. A declaration of rights is now explicitly modelled as one form of appropriate relief, with a separate witness proving that appropriate relief need not include a declaration; the case-specific remedy predicate still requires necessity and tailoring. All six audit/remediation rows and the review log are reconciled. Full Lean build and repository validators passed on commit `f6c06fd61c39d714cf6ba81857fb82f66565bfaf` ([CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51002046554)); deployment pre-check passed and deployment was skipped. Section 38 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
-- Section 39 (interpretation of the Bill of Rights) is reconciled and validated. The mandatory consideration of international law is distinguished from the permissive consideration of foreign law; completeness proofs cover interpretive instructions, founding values, development tasks and additional-right source classes. All six audit/remediation rows and the review log are reconciled. Full Lean build and repository validators passed on commit `405b598468fb53154e29789441765607c68e73d0` ([CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51002487020)); deployment pre-check passed and deployment was skipped. Section 39 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
-- Section 40 (Government of the Republic) is reconciled and validated. The existing three-sphere and Chapter 3 compliance models were retained; a completeness proof confirms that all three constitutional spheres appear in the canonical list. Both audit/remediation records are reconciled. Full Lean build and repository validators passed on commit `2449ed2070773fb59817a1fdccd4827c112412bc` ([CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51002971147)); deployment pre-check passed and deployment was skipped. Section 40 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
-- Section 41 (principles of co-operative government and intergovernmental relations) is reconciled and validated. Completeness proofs cover all eight principal duties, six co-operation mechanisms, both information/consultation actions and three integrity dimensions. All 20 audit/remediation rows are reconciled. Full Lean build and repository validators passed on commit `f09bfbc2b0da76faa54d6c2aa23af0ba4e43f790` ([CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51003444261)); deployment pre-check passed and deployment was skipped. Section 41 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
-- Section 42 (composition of Parliament) is reconciled and validated. Corrected the Section 42(1) audit mapping to the actual two-House inventory and added a completeness proof that both House constructors appear in the canonical list. The remaining models capture House participation, distinct mandates, the NCOP's non-exhaustive `mainly` qualifier, extraordinary summoning and the parliamentary seat route. All eight audit/remediation records have exact parity and all declarations resolve. Full Lean build and repository validators passed on commit `476fb2738d75a86d176dc90c8f052af0c67a0509` ([CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51003930884)); deployment pre-check passed and deployment was skipped. Section 42 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
-- Section 43 (legislative authority of the Republic) is reconciled and validated. The national/Parliament, provincial/provincial-legislatures and local/municipal-councils allocation has completeness proofs in both directions: every sphere is assigned and every institution is allocated. All four audit/remediation rows have exact parity. Full Lean build and repository validators passed on commit `9f127c68b1e602685831d5b35990c4a7bceb2e70` ([CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51004303947)); deployment pre-check passed and deployment was skipped. Section 43 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
-- Section 44 (national legislative authority) is reconciled and validated. The National Assembly's broad legislative power, Schedule 4 inclusion and qualified Schedule 5 exclusion are separate propositions; all five Schedule 5 intervention grounds are enumerated and completeness-proved. The fifth ground preserves both unreasonableness and prejudice. Existing NCOP powers, assignment exception, Schedule 4 incidental legislation and constitutional constraints remain distinct. All 17 audit/remediation rows have exact parity. Full Lean build and repository validators passed on commit `67abaa6dd015b1fa0e7ebb9aab859287de43e0e5` ([CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51005022772)); deployment pre-check passed and deployment was skipped. Section 44 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
-- Section 45 (joint rules and orders and joint committees) has been reviewed and confirmed against its existing detailed model. The ten records and their model references already distinguish each committee function, annual constitutional review, the permissive time-limit power and equal committee privileges/immunities. No duplicate formalisation was warranted. Section 45 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
-- Section 46 (composition of the National Assembly) is reconciled and validated. The operative composition model preserves the 350–400 range, women-and-men wording, electoral-system requirements, national common voters roll, minimum voting age of 18 and “in general” proportionality; the subsection (2) statutory formula is modelled separately. The older conflated `NationalAssemblyElection` aggregate is marked legacy compatibility-only and excluded from source mapping. All six audit/remediation rows have exact parity. Full Lean build and repository validators passed on commit `61e4a4df55fd390ae2146c9f11e5f8044756262b` ([CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51005759908)); deployment completed successfully. Section 46 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
-- Section 47 (membership of the National Assembly) is reconciled and validated. Both express exceptions to the remunerated-State-service disqualification have direct proof anchors; all 14 audit/remediation records map to eligibility, candidacy, membership-loss and vacancy-filling models. Full Lean build and repository validators passed on commit `3055fe11d52438a38e8cbca1fa32b7aae7ff62f1` ([CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51006411001)); deployment pre-check passed and deployment was skipped. Section 47 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
-- Section 48 (oaths and affirmations) is reconciled and validated. Unnumbered-text register entry U016 points to the detailed `Section48AssemblyMemberOath` model and its proof, rather than the legacy aggregate; the older aggregate is marked compatibility-only. Full Lean build and repository validators passed on commit `95c597303aa19438ca6409793f12825e6ea78061` ([CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51006844653)); deployment pre-check passed and deployment was skipped. Section 48 remains MODEL_SCOPE_RECONCILED / HISTORICAL_SOURCE_ONLY.
-- Section 49 (duration of the National Assembly) has been reviewed and confirmed against the existing five-year term, 90-day election deadlines, section 190 trigger and caretaker-period models. All four audit/remediation rows have exact parity and declarations resolve; no duplicate formalisation was warranted. Section 49 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
-- Section 50 (pre-term dissolution of the National Assembly) is reconciled and validated. The President's subsection (1) duty requires both a majority resolution of all Assembly members and three years since election; the Acting President's subsection (2) duty requires both a presidential vacancy and failure to elect a new President within 30 days. All six audit/remediation rows trace these distinct triggers and consequences. Full Lean build and repository validators passed on commit `227c5aed3ef6233e05f0d770cb63551b3ce688c6` ([CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51007421298)); deployment pre-check passed and deployment was skipped. Section 50 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
-- Sections 51–53 (sittings, presiding officers and Assembly decisions) are reconciled. The mandatory first sitting, 14-day/Chief Justice timing, three alternative-venue grounds, Speaker/Deputy Speaker election and removal rules, quorum thresholds, majority-of-votes-cast rule and presiding-member vote exceptions are represented in the operative Parliament models. The latest pre-follow-up full Lean build and deployment workflow passed on commit `4eee68d5908235bde44fba3c04f0ab169bfbd737` ([Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51008145432); [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51008146608)).
-- Section 54 is an unnumbered operative provision and remains in U020, not a synthetic clause row. U020 points to the detailed model and theorem distinguishing the President, non-member Cabinet members and non-member Deputy Ministers; the superseded generic aggregate is compatibility-only.
-- Section 55's eight audit/queue rows have exact parity. The detailed model preserves permissive legislative options, the money-Bill exclusion, mandatory national executive accountability and oversight of both national executive authority and any organ of state. The older Sections 55–56 aggregate is compatibility-only because it conflates provisions and narrows oversight scope.
-- Section 56's five audit/queue rows have exact parity. The compulsion model now explicitly identifies any person or institution as the target class, alongside the statutory/rules authority and paragraph (a)/(b) scope. Sections 54–56 remain PARTIAL / HISTORICAL_SOURCE_ONLY. Full Lean build and all repository validators passed on commit `6ebb7bceddfe1b1df9a8fdd895390dc901970486` ([CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51024434206)); deployment pre-check passed and deployment was skipped ([deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51024435653)). Section 57's eight audit records were reviewed against its internal-control, rules-making, committee, minority-participation, party-assistance and opposition-leader models; no duplicate formalisation was warranted. Section 58's seven audit/queue rows now distinguish the Assembly/committee proceedings location from the protected acts and resulting revelations; the older aggregate privilege model is compatibility-only. Exact Section 57–58 audit/queue parity and declaration resolution are verified. Section 58 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Full Lean build and all repository validators passed for the Section 58 refinement on commit `020971b2d5e2868afd1a7fc1d67abea2ec6cb3cb` ([CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51025004270)); deployment pre-check passed and deployment was skipped ([deployment](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51025005921)). Section 59's six audit/queue rows were reviewed and confirmed against its public-involvement, open-proceedings, access/security-measures and committee-exclusion models; no duplicate formalisation was warranted. Section 59 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Section 60 is next for a targeted composition and quota-allocation review.
+- Repaired the prior Chapter 2 remediation-queue failure: the CI log showed the Lean build and other audit checks passed, but the queue's declaration trace had drifted from the Chapter 2 audit. Reconciled all 239 Chapter 2 queue rows against their exact audit keys and synchronised declaration, unresolved-gap and legal-currency fields.
+- Continued Gate 2 in canonical order. Section 9(1) was the next clause whose audit still described only section-level mapping despite an existing coarse equality record.
+- Added `Section9UniversalEquality`, parameterised over persons, with separate predicates and universal rules for equality before the law, equal protection and equal benefit of the law.
+- Added projection theorems for each universal guarantee and an equivalence theorem preserving the three distinct limbs of the existing equality record.
+- Updated the section 9(1) clause audit, section-level review log and formalisation checklist. The clause remains PARTIAL: the model does not resolve substantive equality doctrine, comparator/differentiation analysis, remedies, section 36 interaction, binding authority, statutory implementation, current-law concordance or factual application.
+- The full CI run for the latest commit is pending. No aggregate coverage figures have been promoted.
 
 
-## 22 December 2026 — constitutional amendment status recheck
+## Section 9(2) equality content and remedial-measure permission (20 December 2026)
 
-- The official Justice index continues to identify eighteen enacted constitutional amendment Acts; it separately lists B13-2026 and B37-2026 as Bills. Parliament's 10–11 December records provide additional stage information, including B37's referral to the Joint Tagging Mechanism and conflicting B13 stage records.
-- No Gazette enactment/commencement instrument for B13-2026 or B37-2026 was identified. Neither is treated as operative law. The Eighteenth Amendment commencement-date discrepancy remains expressly unresolved.
-- This completes the dated status snapshot only. Chronological replay of all amendment effects against every affected declaration, cryptographic Gazette/Act hashes and independent legal analysis remain open.
+- Added `Section9FullEqualEnjoyment` and a projection theorem: full and equal enjoyment of a right or freedom forms part of the conception of equality. This is a normative content rule, not a factual assertion that every person enjoys every right or freedom, and it preserves right-specific scope.
+- Refined `EqualityAdvancementMeasure` to distinguish person and category-of-person beneficiaries, legislative and other measures, the design to protect or advance, and disadvantage arising from unfair discrimination.
+- Added the `mayBeTaken` permission and proof that a qualifying measure falls within it. The model does not turn section 9(2)'s permissive wording into a general obligation to adopt every possible remedial measure.
+- Reconciled the Chapter 2 audit, section review log and remediation queue. All section 9 clause records remain PARTIAL and HISTORICAL_SOURCE_ONLY; actual enjoyment, the qualification of real measures, substantive equality doctrine, binding authority, current-law concordance and factual application remain open.
+- CI follow-up: the prior run failed at the Chapter 2 audit because the section 9(1) clause-specific assessment did not also disclose that wider section-level links remain. The audit record has now been corrected to state both levels of mapping.
 
+## Section 9(3) State prohibition and non-exhaustive grounds (20 December 2026)
 
-## 22 December 2026 — full repository verification baseline
+- Reviewed the existing shared discrimination model before adding declarations. It already distinguished State and non-State actors, direct and indirect modes, listed and other grounds, and selected the section 9(3) or 9(4) prohibition source. Those shared declarations were retained.
+- Added a clause-specific State claim with a non-empty list of grounds, direct/indirect mode, and separate occurrence and unfairness predicates. The ground domain remains open-ended, consistent with the source's use of "including".
+- Added a person-indexed section 9(3) rule and a theorem deriving the prohibition for any person where discrimination occurred and is unfair. Added proofs that every claim has at least one ground and that the two modelled modes exhaust the mode type. Each claim now carries its affected person, and the person-indexed rule proves that its claim is bound to that person.
+- Reconciled the Chapter 2 clause audit, section review log and remediation queue. All five section 9 clause records remain PARTIAL and HISTORICAL_SOURCE_ONLY. The model does not decide the real-world discrimination or unfairness tests, evidential burdens, analogous grounds, section 36 interaction, remedies, statutory operation, current-law concordance or factual application.
+- CI diagnosis: the preceding full Lean build succeeded, but the repository guard stopped at the Chapter 2 audit's section 9(3) row because its unresolved-gap wording did not satisfy the validator's clause-specific-gap check. The section 9 rows now consistently disclose both section-level links and clause-specific residual gaps.
 
-- Latest full Lean workflow passed on commit `2711700dd7879ef19760fcf0d40093427a868d8f` ([CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51028815832)); deployment pre-check passed and deployment was skipped ([deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51028818452)).
-- All 37 Lean build jobs passed. All 14 chapter audit validators passed (24, 239, 22, 320, 97, 288, 103, 124, 84, 63, 72, 7, 112 and 24 records respectively); the 33-entry Bill of Rights review log, 13-entry Chapter 14 review log, 243-section index, 121 classified unnumbered spans, all 14 schedule/annexure audits and all-eighteen amendment source-audit register passed.
-- The latest run supersedes earlier technical-CI-pending notices for the audited repository state, including the parliamentary, provincial, local-government and Schedule 6 workstreams. It does not supersede open substantive legal work.
-- Remaining principal tasks: chronological replay of the eighteen enacted amendments against every affected Lean declaration; hash verification of each Act/Gazette/proclamation; resolution or formal legal treatment of the Eighteenth Amendment commencement-date discrepancy; continued official-source monitoring of B13-2026/B37-2026; current-law and precedent reconciliation; and independent legal review. The 22 December amendment status snapshot records both B13-2026 and B37-2026 as Bills, not operative amendments.
-
-
-## 22 December 2026 — chronological amendment replay, tranche 1
-
-- Added `lean/AMENDMENT_REPLAY.tsv` with 17 ordered amendment-effect rows for the First to Fifth Amendment Acts, linked to their official Gazette PDFs and current Lean anchors.
-- Corrected the Section 196(4)(g) validity predicate so the additional-powers-by-Act route is not merely a declared but unused field; added a dedicated proof.
-- Made Section 178(1)(k)'s two alternate-designation routes explicit and separately tied each alternate to the corresponding officeholder; added a dedicated proof.
-- Aligned Chapter 9's Human Rights Commission model identifiers with the statutory South African Human Rights Commission name.
-- The replay matrix explicitly records supersession of the Third Amendment's cross-boundary provisions by the Twelfth Amendment and the Fourth Amendment's Schedule 3 tie-break by the Fourteenth Amendment. It does not revive expired transitional provisions.
-- Updated the amendment-register validator to enforce row ordering, coverage, required metadata, primary-source links and key Lean anchors.
-- The initial Lean run exposed a shifted Section 178 tuple projection; corrected it and reran successfully. Full Lean CI passed all 37 build jobs and the replay/instrument validators on commit `b56eb0dab9bb504175be86eec730db6766d463cf` ([CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51039583949)); deployment pre-check passed and deployment was skipped ([deployment](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51039585562)).
-- Amendments Six to Eighteen remain outstanding for chronological model replay. Hash verification of every amendment instrument and commencement notice, current-law/precedent reconciliation and independent legal review remain open.
+- Follow-up CI diagnosis: the Lean build and all chapter audits passed, but the exact-parity queue guard detected stale unresolved-gap text on the section 9(1) record. Synced declaration, gap and legal-currency fields for all five section 9 queue rows directly from their audit counterparts.
 
 
-## 22 December 2026 — chronological amendment replay, tranche 3 (Seventh Amendment)
+## Section 9(4) prohibition applying to persons generally (20 December 2026)
 
-- Added ten provision/effect rows for all operative amending sections of the Seventh Amendment Act 61 of 2001, extending the ordered replay matrix to 47 effects across the First to Seventh Amendment Acts.
-- Verified Gazette publication on 14 December 2001 and both commencement proclamations. Sections 1, 2, 3, 5, 6, 8, 9 and 10 commenced 26 April 2002; sections 4 and 7 commenced 1 December 2003. The replay and validator preserve the split dates.
-- Traced s 73 and national s 77 to Parliament's Bill-introduction and Money-Bill models; s 120 to provincial Money-Bill models; s 163 to organised-local-government participation; ss 216–217 to treasury and procurement models; s 221 to FFC composition; s 226 and s 228 to provincial revenue and tax models; and s 230 to the provincial-loan model, keeping municipal s 230A separate.
-- The s 230 row records the repeal of the former 12-month repayment limit; no such limit is reintroduced into the current model. The staggered commencement of ss 163 and 221 is explicitly guarded by the amendment validator.
-- Updated the amendment replay validator for 47 ordered effects, exact commencement dates and relevant Lean anchors. Full CI verification for this tranche is pending its workflow run; no deployment is claimed.
-- Amendments Eight to Eighteen remain for chronological replay. The three Sixth Amendment partial model gaps and broader legal/current-text review remain open.
+- Added `Section9FourPersonClaim` with distinct discriminator and target, a non-empty ground set, direct/indirect mode, and separate occurrence and unfairness predicates.
+- Added `Section9FourPersonRule`, indexed over every discriminator/target pair, with a party-consistency invariant so claims cannot be silently reassigned to different parties. Added a theorem deriving the prohibition for any such pair where discrimination occurred and is unfair.
+- Preserved the separate mandatory national-legislation duty and its existing express implementation-duty inventory proof; the new person-to-person model does not collapse that positive legislative duty into the conduct prohibition.
+- Updated the Chapter 2 clause audit, section review log, remediation queue, formalisation status and progress record. All section 9 clauses remain PARTIAL/HISTORICAL_SOURCE_ONLY. The meaning and scope of person (including juristic persons), real-world discrimination/unfairness, evidential burdens, statutory adequacy and operation, analogous grounds, section 36 interaction, binding authority, current-law concordance and factual application remain open.
 
-## 22 December 2026 — chronological amendment replay, tranche 4 (Eighth Amendment)
+## Section 9(5) — multi-ground rebuttable presumption (22 December 2026)
 
-- Added seven provision/effect rows for s 157(1), s 157(3), and all nine items of the municipal Schedule 6A inserted by Act 18 of 2002. The ordered replay now contains 54 effects across Amendments One to Eight.
-- Added historical Lean structures for the membership-loss default, party-change and party-reorganisation retention routes, the conditional 10% threshold, ordinary floor-crossing windows, post-window Council reconstitution, the Constitutional Court's initial-window order, vacancy filling, the section 76(1) schedule-amendment route, and the Schedule 6A/Schedule 6B/repeal lineage.
-- Recorded the Court's 4 October 2002 order: Act 18/2002 survived; Act 22/2002 alone was invalidated; the one-off 15-day Schedule 6A window was deemed to commence 8 October 2002. The legal commencement/publication date remains 20 June 2002, distinct from the period of suspended operation and the Court-ordered window.
-- Preserved the legal distinctions that the 10% threshold applied to party-list and party-nominated ward councillor changes, not the independent ward-candidate route; and applied to subdivision departures, not a merger simpliciter. The special initial window did not carry the 10% threshold.
-- Tracked the Eighth Amendment's municipal Schedule 6A as renumbered Schedule 6B by the Tenth Amendment and repealed by the Fifteenth Amendment. The separate national/provincial Schedule 6A created by the Tenth Amendment is not conflated with this schedule.
-- Updated the amendment validator to enforce the 54-effect sequence, commencement metadata, judicially adjusted window date, repeal lineage and historical Lean anchors. Lean CI is pending; no deployment is claimed.
-- Remaining chronological replay: Amendments Nine to Eighteen. Existing Sixth Amendment partial model gaps, current-law/case-law reconciliation, source hash verification and independent legal review remain open.
+- Reconciled the subsection's express 'one or more grounds' wording with the prior single-ground assessment. Added a set-level record whose non-empty list is typed to the subsection (3) ground catalogue.
+- Added direct theorems proving the minimum-one-listed-ground condition, that no presumption arises without actual discrimination, that established fairness rebuts the presumption, and that occurrence plus failure to establish fairness yields the presumption.
+- Retained the existing single-ground conversion into the section 9(3)/(4) claim model as a per-ground adapter; it is no longer presented as the complete cardinality representation.
+- Updated the clause audit, review log and remediation queue; synchronised section 9 queue records with audit rows. Section 9(5) remains PARTIAL / HISTORICAL_SOURCE_ONLY pending substantive fairness doctrine, evidential burden, multi-ground causal analysis, precedent, current-law concordance and factual application.
+- Validation: final combined Lean formalisation workflow [50919243101](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50919243101) passed on commit `446bafe`; all 37 Lean targets and repository guards passed, including 239 Chapter 2 audit records and exact parity for 1,555 PARTIAL remediation-queue clauses.
 
-## 22 December 2026 — Eighth Amendment verification closure
+## Latest increment — Chapter 2, Section 10 human dignity (22 December 2026)
 
-- Initial CI identified two Lean proof-projection errors in conditional 10% threshold theorems. Corrected both by introducing the statutory-route antecedent and extracting the threshold from the resulting conjunction.
-- Full Lean CI passed on `2920a79d6dc1f70affc43795bfe2c50ac5ba6f1f` ([run 51043909914](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51043909914)). Amendment-validator pre-check passed; deployment was skipped ([run 51043911553](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51043911553)).
-- The 54-effect replay and historical Eighth Amendment model are build-verified. This is technical verification, not independent legal sign-off.
+- Scope correction: section 9 ends at subsection (5). There is no section 9(6) in the repository's current constitutional text; the next provision after section 9(5) is section 10. Work therefore proceeds on section 10 rather than inventing a subsection.
+- Added `Section10DignityGuarantee`, universally quantified over the person domain. Inherent dignity, the right to have dignity respected and the right to have dignity protected are represented as distinct predicates, not a single undifferentiated dignity flag.
+- Added projection theorems for each universal guarantee and a theorem preserving respect and protection as separate entitlements. Retained the earlier compact `DignityGuarantee` record for compatibility.
+- Reconciled the targeted section 10 review entry and the existing unnumbered-text record `U004` in `UNNUMBERED_TEXT_REGISTER.tsv`. The generated Chapter 2 clause index correctly excludes this unnumbered sentence from the 239 numbered clause-audit rows; the audit and remediation queue were therefore left at their canonical indexed counts.
+- The case-law register already contains *Dawood and Others v Minister of Home Affairs* [2000] ZACC 8, paragraphs 35–37. The review now makes its limited status explicit: an initial authority pointer arising from immigration interference with intimate relationships, not an exhaustive dignity test or universal factual rule.
+- Section 10 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Substantive thresholds, positive protective duties, horizontal application, section 7(3)/36 limitations, conflicts, remedies, later treatment and current-law concordance remain open. The combined model and repository validation passed in CI run [50919243101](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50919243101), commit `446bafe`.
+
+- Validation correction: section 10's operative sentence is an unnumbered text record (`U004`), not a numbered clause-audit entry. The generated clause index correctly excludes it from the 239 numbered Chapter 2 audit rows. Removed the provisional extra audit/queue rows and recorded the refined model in `UNNUMBERED_TEXT_REGISTER.tsv` instead; this preserves the generated-index parity rather than altering the index artificially.
+- The preceding Lean run exposed a pre-existing section 9(5) proof-direction error in the rebuttal theorem (`hFair h.2`). Corrected it to apply the negated-fairness premise to the established-fairness proof (`h.2 hFair`); fresh full validation pending.
+
+- Follow-up validation found that the section 9(5) proof correction had been lost when the subsequent source-index reconciliation tree was based on the earlier commit. Reapplied the correction on top of the reconciled tree; the final validation run must include both the Section 10 unnumbered-text registration and the corrected Section 9(5) proof.
+
+- Final audit reconciliation: the Chapter 2 validator requires one section-level declaration inventory to be repeated consistently across all subsection rows. Unified the five section 9 audit rows, section 9 review-log entry and corresponding remediation-queue declaration mappings to the union of the existing section 9 declarations. Clause-specific operative assessments remain distinct; this is a traceability correction, not a claim that every declaration proves every subsection.
+
+- Chapter 2 audit guard follow-up: preserved the required disclosure that section-level model dependencies remain on every section 9 audit row, including subsection (5), while retaining each subsection's separate operative assessment. The section 9 audit and remediation queue now carry matching operative-rule text. Validation pending.
+
+- Chapter 2 audit guard follow-up: added an explicit clause-specific semantic-gap disclosure to the section 9(5) audit record (and synchronised all five section 9 queue rows to the audit). This retains the distinction between the formal presumption and the unresolved substantive fairness doctrine. Final combined validation subsequently passed in run [50919243101](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50919243101).
+
+
+## Latest increment — section 11 right-to-life scope (22 December 2026)
+
+- Corrected the next-provision sequence: section 9 ends at subsection (5); section 10 is followed by section 11, whose operative sentence is an unnumbered source span (register record U005), not a numbered subsection.
+- Added `Section11UniversalLifeRight (Person)`, making the right-holder domain and universal entitlement explicit, with `section11_every_person_has_right_to_life` as its projection theorem. The existing compact `LifeGuarantee` remains for compatibility.
+- Added `section11_entire_right_is_listed_as_non_derogable`, proving that section 37(5) lists the whole of section 11 as non-derogable. This is a source-table link, not a claim that every operational question or State obligation is absolute.
+- Updated the section 11 review-log entry and U005 source register record. No numbered Chapter 2 audit or remediation-queue row was fabricated for this unnumbered sentence.
+- Section 11 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The scope and thresholds of positive protection, private-actor duties, risk and knowledge standards, reasonableness, remedies, later case-law treatment, current-law reconciliation and factual application remain open. *Carmichele* [2001] ZACC 22 paras 44–45 remains a contextual authority pointer, not a complete test; no strict liability or universal prevention duty is inferred.
+- Validation of the final documentation/source commit is pending; no CI success is claimed until the final master commit has passed the full workflow.
+
+
+## Latest increment — section 12 freedom and security of the person (22 December 2026)
+
+- Inspected the pinned constitutional source at `en/02.md` lines 40–49 and the existing models before extending them. The prior core and detailed modules already enumerated the five section 12(1) protections and three section 12(2) integrity guarantees; this increment adds the missing universal-person semantic layer rather than duplicating those catalogues.
+- Added `Section12UniversalGuarantees (Person)` in `Rights/Detailed.lean`. It distinguishes the overarching freedom-and-security right from its five included protections, and bodily/psychological integrity from its three included guarantees. Each predicate is universally quantified over persons.
+- Added projection theorems for the universal freedom/security entitlement, each of the five section 12(1) protections, bodily/psychological integrity and each of the three section 12(2) guarantees. Added a combined theorem preserving the separate five-plus-three subsection grouping.
+- Preserved the express public/private-source scope of the violence protection and the express informed-consent condition for medical or scientific experimentation. No factual compliance, validity of consent, or operational State duty is inferred by the type declarations.
+- Updated all ten section 12 numbered audit records with the clause-specific declaration inventory and distinct semantic-gap assessments; updated the section 12 review-log entry and synchronised the ten corresponding remediation-queue records with the audit.
+- Section 12 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Open issues include the meaning of arbitrariness and just cause; the scope of trial and lawful detention; positive duties concerning public/private violence; definitions and thresholds for torture and degrading treatment; reproductive autonomy and bodily control; informed-consent doctrine; section 36; remedies; legislation; binding precedent; current-law concordance and factual application.
+- Validation of the final documentation commit is pending. No CI success is claimed until the complete Lean build and repository guards pass on the final `master` commit.
+
+## Latest increment — section 13 slavery, servitude and forced labour (22 December 2026)
+
+- Inspected the pinned source at `en/02.md` line 53 and the existing Section 13 model before editing. The repository already had three distinct prohibition constructors and a claim-level violation predicate; these were retained rather than duplicated.
+- Added `Section13UniversalProhibitions (Person)` with separate person-level predicates and universal guarantees for not being subjected to slavery, servitude or forced labour. Added projection theorems for each guarantee and an explicit three-category catalogue cardinality theorem.
+- The model follows the source's “No one” scope without collapsing the three legal categories. It does not invent substantive definitions, exceptions or a test for classifying facts as slavery, servitude or forced labour.
+- Updated U006 in `UNNUMBERED_TEXT_REGISTER.tsv` and added a targeted Section 13 entry to `CLAUSE_REVIEW_LOG.tsv`. As Section 13 is an unnumbered operative sentence, no numbered clause-audit or remediation-queue row was fabricated.
+- Section 13 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Doctrinal boundaries, statutory implementation, section 36 interaction, evidential and factual classification, remedies, binding precedent, amendment/current-law concordance and factual application remain open.
+- Final source/model/documentation commit validation is pending; no CI success is claimed until the full Lean build and repository guards complete on the final commit.
+
+## Latest increment — section 14 privacy (22 December 2026)
+
+- Inspected the pinned source at `en/02.md` lines 55–61, the existing privacy catalogue and all five Chapter 2 audit/queue records before editing.
+- The existing core model already enumerated the four express inclusions and represented their conjunction as a completeness catalogue. Retained that work.
+- Added `Section14UniversalPrivacyGuarantees (Person)` in `Rights/Detailed.lean`: the general right to privacy and four separate person-level entitlements concerning searches of the person/home, searches of property, seizure of possessions and communications privacy. Added projection theorems for each and retained the four-item catalogue invariant.
+- Explicitly documented the interpretive boundary: the right is not encoded as an absolute rule that every search, seizure or communications interference is unlawful. Search/seizure authority, reasonableness, communications interception regimes, section 36, statutory implementation, binding precedent, remedies, current-law concordance and factual application remain open.
+- Updated the five section 14 audit records with clause-specific declarations and gaps, synchronised their remediation-queue mappings, and refreshed the section 14 targeted review-log entry. All five remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Final Lean build and repository guard validation is pending on the resulting documentation commit; no CI success is claimed before completion.
+
+## Validation correction — review-log integrity
+
+- The Section 13 CI run exposed a pre-existing Section 12 review-log schema defect: its legal-currency status field was absent, shifting the scope and limitations columns. Restored the explicit `HISTORICAL_SOURCE_ONLY` field.
+- The review log also contained an earlier Section 13 entry and the latest incremental entry had been appended rather than reconciled. Consolidated these into one complete Section 13 record containing the new universal-prohibition declarations. The log remains one entry per section, 7–39.
+- This correction is included in the final Section 14 validation cycle; prior failing CI runs are not represented as successful.
+- Follow-up normalisation: the repaired Section 12 record now conforms to the exact ten-column review-log schema; the review log has 33 unique section entries covering sections 7–39.
+
+## Section 14 Lean build correction
+
+- CI isolated one new compile defect: the detailed module could not resolve the core-module catalogue name `section14Protections` from its namespace. The catalogue and its four-item theorem already exist in the core rights module, so duplicating that cardinality theorem in the detailed module was unnecessary.
+- Removed the redundant detailed-module theorem and its declaration-map references. The four universal person-level entitlements and their projection theorems remain unchanged; the existing core catalogue continues to provide the four-category invariant.
+- The next complete build will validate this correction and the review-log schema repairs.
+
+## Section 13 review-span correction
+
+- The Lean build completed all 37 targets on the corrected Section 14 model. The next repository guard identified that the consolidated Section 13 review record began at line 53 instead of the section heading at line 51. Corrected the review span to lines 51–53; no model declarations changed.
+
+
+## Section 15 — freedom of conscience, religion, thought, belief and opinion (22 December 2026)
+
+- Inspected the pinned constitutional source at `en/02.md` lines 63–74 and the existing core/detailed declarations, audit rows, queue entries and review log before extending the model. The five freedom categories and conditional observance/recognition structures already existed; this increment refines their universal and clause-specific semantics rather than duplicating the catalogues.
+- Added `Section15UniversalFreedoms (Person)` in `Rights/Detailed.lean`, with five distinct person-indexed predicates and universal guarantees, plus five projection theorems. The model does not collapse conscience, religion, thought, belief and opinion into one undifferentiated entitlement.
+- Retained the section 15(2) distinction between permission to conduct observances at state or state-aided institutions and the three cumulative conditions: appropriate public-authority rules, equitable conduct, and free and voluntary attendance. No duty to conduct observances is inferred.
+- Refined the section 15(3) recognition records to refer to legislation without narrowing the source to national legislation. Marriage recognition now carries the same express consistency qualification as personal/family-law system recognition: consistency with section 15 and the other provisions of the Constitution. The two paragraph (a) subject matters remain distinct.
+- The section 15(3) model preserves the provision's permissive character: it does not compel enactment or make a marriage/system automatically recognised. It records the constitutional boundary on recognition legislation.
+- Updated all ten section 15 Chapter 2 audit rows with clause-specific mappings and distinct operative assessments; synchronised the ten remediation-queue rows; updated the existing section 15 targeted review-log record and the formalisation status. No duplicate review record was added. All ten remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Corrected the separate CI guard defect on Chapter 2 audit line 18 (section 9(5)): the section 9(5) assessment now also discloses that wider section-level model links remain, as required by the audit validator. The corresponding queue record was synchronised.
+- Remaining work includes doctrinal scope of the five freedoms; institutional equity and voluntariness tests; the legal effects and constitutional validity of specific recognition statutes; conflicts with other rights; section 36; statutory implementation; binding precedent; current-law/amendment concordance and fact-specific application.
+- Validation of the final combined model, audit, queue and documentation commit is pending. No CI success is claimed until all 37 Lean targets and repository guards pass on the final commit.
+
+
+## Section 15 validation corrections
+
+- The first Section 15 build exposed stale references to the prior `recognisedByNationalLegislation` field name after the recognition records were deliberately broadened to the source's unqualified “legislation”. Both recognition structures and their validity predicates now use the consistent `recognisedByLegislation` field; the corrected detailed module compiled successfully in the subsequent 37-target build.
+- The review-log validator then showed that Section 15's review entry referenced declarations from both the core rights module and the detailed module while listing only the latter as its source file. The review entry now names both Lean files, so its declaration inventory is checked against the actual modules containing those declarations.
+- The preceding full build passed 37/37 targets, but the review-log guard failed on this path declaration issue. The corrected review entry is now on `master`; the final combined workflow remains the acceptance gate.
+
+
+## Section 16 — freedom of expression and audit-trace repair (22 December 2026)
+
+- Inspected the pinned source at `en/02.md` lines 76–87 and the existing core/detailed expression declarations before extending them. The five included forms and three exclusion categories already existed; the increment adds the missing universal holder model and makes the hatred exclusion's two cumulative elements explicit.
+- Added `Section16UniversalExpressionRights (Person)` in `Rights/Detailed.lean`: the general freedom of expression and five separate universal person-indexed included forms (press/media; receiving or imparting information/ideas; artistic creativity; academic freedom; scientific research), each with a projection theorem. The five inclusions are not represented as an exhaustive definition of expression.
+- Refined `HatredAdvocacy.withinSection16Exclusion` in `Rights.lean` so the predicate explicitly requires both membership in the four-ground list (race, ethnicity, gender or religion) and incitement to cause harm. Added proof anchors for the conjunction and for the finite ground catalogue. Existing section 16(2) treatment of propaganda for war and incitement of imminent violence remains distinct; the existing theorem continues to establish that hatred advocacy without the harm-incitement element does not satisfy that limb.
+- Updated all nine section 16 Chapter 2 audit rows with a common declaration inventory and clause-specific operative assessments; updated the existing Section 16 review entry to cover both Lean modules. The nine queue records now mirror the audit's declarations, assessments, gaps and historical-source status. All remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Systematic audit-validator repair: the preceding run built all 37 Lean targets but failed at the Section 12(1) parent audit record because the required section-level disclosure was absent. Inspection of all 239 Chapter 2 audit records found 14 rows in Sections 12 and 14 without that disclosure; added it to all affected rows and synchronised the corresponding 25 queue records (including Section 16). A second full audit found 24 rows in Sections 14–16 whose unresolved-gap field lacked the validator's required clause-specific disclosure; corrected all 24 and synchronised the queue. The full audit now has no missing section-level disclosures and no missing clause-specific gap disclosures.
+- The Section 12(1) correction is the parent clause, not Section 12(1.2); the earlier progress note's identification of the child clause was inaccurate. The Section 9(5) row was not the cause of the reported validator failure; that earlier diagnosis is superseded by this correction. No constitutional semantics in Sections 9 or 12 were changed by this trace repair.
+- Outstanding Section 16 work: substantive scope of expression/media/academic/scientific freedom; doctrinal tests for propaganda for war, imminence, hatred, incitement and harm; section 36 analysis; applicable legislation; binding precedent; remedies; current-law/amendment concordance and fact-specific application.
+- All nine Section 16 clauses remain PARTIAL / HISTORICAL_SOURCE_ONLY. The final combined workflow is the acceptance gate; no CI success is claimed until the updated 37-target build and all repository guards pass on the final documentation commit.
+
+
+## Section 16 audit-guard final schema alignment
+
+- The validator's clause-gap token check is case-sensitive. The first repair used a capitalised initial in “Clause-specific”, so the semantic disclosure was present but did not satisfy the literal guard. Replaced it with the exact lower-case token `clause-specific` in all 24 affected Section 14–16 audit rows and synchronised the corresponding 24 remediation records.
+- This is a validator/schema wording correction only; no legal rule or model status changed. The final acceptance run must include the subsequent audit, queue and progress commits.
+
+
+## Section 14 audit declaration inventory reconciliation
+
+- The next validator pass exposed a pre-existing trace mismatch in all five Section 14 audit rows: the audit had clause-specific declaration fragments while the section review log held the canonical full declaration inventory. The validator requires exact section-level declaration parity.
+- Reconciled all five Section 14 audit rows to the existing review-log inventory and synchronised the five corresponding queue rows. No Section 14 Lean semantics or legal status changed.
+- Rechecked all 239 Chapter 2 audit records against the 33 section review entries: zero declaration-inventory mismatches, zero missing section-level disclosures, zero missing lower-case `clause-specific` gap disclosures, and zero queue/audit parity failures across the 1,555 queue records.
+
+
+## Section 17 — assembly, demonstration, picket and petition (22 December 2026)
+
+- Inspected the pinned source at `en/02.md` lines 88–90 and the existing detailed declarations before changing the model. The four activities were already separately enumerated, and the existing `AssemblyRight` retained peacefulness and unarmed status as cumulative conditions.
+- Added `Section17UniversalAssemblyEntitlement (Person)`, indexing the entitlement by both person and one selected `AssemblyActivity`. Added universal and individual-selection projection theorems. This closes the missing person-level holder link without turning the four listed activities into a cumulative participation requirement.
+- Preserved the source's exact conjunction: the selected activity must be peaceful and unarmed. The model does not infer that any particular gathering is lawful or unlawful.
+- Added the missing Section 17 Chapter 2 audit and remediation-queue records for source lines 88–90, aligned the declaration inventory with the existing review-log entry, and recorded the outstanding doctrinal and legal-currency work. The source-to-model record is MODEL_SCOPE_RECONCILED / HISTORICAL_SOURCE_ONLY; doctrinal, statutory, section 36, precedent, current-law and fact-specific work remains open.
+- Outstanding: authoritative tests for peacefulness and unarmed status; boundaries between assembly and the listed forms; public-order legislation and practice; section 36; binding precedent; remedies; amendment/current-law concordance; and fact-specific application.
+- Final CI must validate the Lean build, audit/review/queue parity and documentation on the final commit; no acceptance claim is made before that run completes.
+
+
+## Section 17 audit reconciliation and Section 18 universal holder model (22 December 2026)
+
+- Rechecked the Section 17 source coordinates against the generated clause register and the controlling unnumbered-text register. Section 17 is a standalone unnumbered operative sentence (`clause_path=text`), already classified `MODEL_SCOPE_RECONCILED` in unnumbered record U007. It is not one of the 239 numbered Chapter 2 clause-audit records and must not be duplicated in that audit or in the PARTIAL-clause remediation queue.
+- Removed the erroneous Section 17 row from `CHAPTER2_CLAUSE_AUDIT.tsv` and its corresponding queue row. The section-level review record and U007 source-to-model reconciliation remain authoritative. This corrects the earlier progress entry that described adding Section 17 to the clause audit and queue.
+- Extended Section 18's existing `FreedomOfAssociation` proposition with `Section18UniversalAssociationEntitlement (Person)` and a direct theorem establishing the entitlement for an arbitrary person. This makes the source's universal holder explicit without adding citizenship, association purpose or other unstated restrictions.
+- Updated U008 and the Section 18 review log to reference the person-indexed model. Section 18 remains source-modelled and historical-source-only; doctrinal scope, statutory interactions, precedent, current-law reconciliation and fact-specific application remain outside this source-text proof.
+- The relevant acceptance gate is the complete Lean build and repository validators, including exact Chapter 2 audit cardinality (239) and remediation queue parity (1,555 PARTIAL numbered clauses). No CI success is claimed until the combined run passes.
+
+
+## Section 19(1) — universal political-choice entitlements (22 December 2026)
+
+- Rechecked `en/02.md` lines 98–101 and the existing section 19 model. The prior activity catalogue distinguished the three examples, but the model did not explicitly guarantee each included entitlement to every citizen.
+- Added `Section19PoliticalChoiceEntitlement (Person)` with a citizen predicate, the general freedom of political choice, and three separate person-indexed entitlements: forming a political party; participating in party activities or recruiting members; and campaigning for a party or cause.
+- Added four direct projection theorems, one for the general freedom and each included entitlement. The model does not turn the three activities into cumulative duties or conditions for exercising political choice.
+- Updated all four section 19(1) audit and remediation records and the existing section 19 review entry. All eight section 19 source records remain PARTIAL / HISTORICAL_SOURCE_ONLY; subsections (2) and (3), including adult-citizen electoral rights, remain distinct and are not upgraded by this increment.
+- Remaining work includes statutory/electoral administration, party registration, campaign regulation, eligibility rules, binding precedent, section 36, current-law/amendment reconciliation and fact-specific application. Final Lean and repository verification is pending.
+
+
+## Section 20 — universal citizenship non-deprivation prohibition (22 December 2026)
+
+- Rechecked the pinned source at `en/02.md` line 109 and the existing conditional `CitizenshipNonDeprivation` model.
+- Added `Section20UniversalCitizenshipProtection (Person)` with a person-indexed citizen predicate and an explicit prohibition on deprivation for every person satisfying that predicate. Added a direct theorem for an arbitrary citizen.
+- Preserved the source's precise holder boundary: section 20 protects citizens; no parallel protection is inferred for non-citizens.
+- Updated unnumbered-text record U009 and the existing section 20 review entry. The record remains MODEL_SCOPE_RECONCILED / HISTORICAL_SOURCE_ONLY; citizenship legislation, acquisition/loss/restoration rules, precedent, current-law reconciliation and factual application remain open.
+- Final Lean and repository verification is pending.
+
+
+## Section 21 — universal movement and citizen-specific residence rights (22 December 2026)
+
+- Rechecked `en/02.md` lines 113–116 and the existing section-level `MovementAndResidenceRight` model.
+- Added `Section21UniversalMovementAndResidenceEntitlement (Person)`, explicitly quantifying freedom of movement and the right to leave the Republic over every person, while retaining the citizen condition for entry, remaining, residence anywhere in the Republic and the right to a passport.
+- Added six direct projection theorems covering each distinct entitlement. No citizenship condition is imposed on subsections (1) and (2), and no section 21 entry/residence/passport entitlement is inferred for non-citizens.
+- Updated all four Chapter 2 audit and remediation rows and the existing section 21 review entry. All four remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Remaining work includes statutory and doctrinal treatment of border control, immigration, residence and passports; lawful restrictions, section 36, binding precedent, current-law/amendment reconciliation and fact-specific application. Final verification is pending.
+
+
+## Section 22 — universal citizen choice of trade, occupation or profession (22 December 2026)
+
+- Rechecked the pinned source at `en/02.md` line 120 and the existing `TradeOccupationProfessionRight` and `TradeOccupationProfessionRegulation` structures.
+- Added `Section22UniversalTradeOccupationProfessionRight (Person)` and a direct theorem establishing the free-choice entitlement for an arbitrary citizen.
+- Preserved the distinction between the citizen's free-choice right and the separate permissive constitutional authority to regulate professional practice by law. The model does not infer that every regulation is valid or that a particular person may practise without satisfying applicable law.
+- Updated unnumbered-text record U010 and the existing section 22 review entry. The record remains MODEL_SCOPE_RECONCILED / HISTORICAL_SOURCE_ONLY; detailed statutory/professional regulation, precedent, current-law reconciliation and factual application remain open.
+- Final Lean and repository verification is pending.
+
+
+## Section 23(1) — universal fair-labour-practices entitlement (22 December 2026)
+
+- Rechecked the pinned source at `en/02.md` line 124 and the existing section 23 right catalogue.
+- Added `Section23UniversalFairLabourPracticesEntitlement (Person)` and a direct theorem establishing the section 23(1) entitlement for an arbitrary person.
+- The model captures the word “everyone” without inventing a substantive test for fair labour practices. Worker, employer and organisation-specific rights in subsections (2)–(4), and the permissive legislative powers in subsections (5)–(6), remain separate.
+- Updated the section 23 declaration inventory and its section 23(1) audit/queue record. All fourteen section 23 source records remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Remaining work includes the substantive legal content of fair labour practices, labour legislation, collective-agreement facts, labour-court precedent, section 36, current-law/amendment reconciliation and factual application. Verification is pending.
+
+
+## Section 23(2) — worker and trade-union rights (22 December 2026)
+
+- Rechecked `en/02.md` lines 125–128 and the existing section 23 right catalogue.
+- Added `Section23WorkerRightsEntitlement (Person)` with a worker predicate and three separately represented entitlements: forming/joining a trade union, participating in its activities and programmes, and striking.
+- Added three direct projection theorems. The model does not treat the rights as cumulative conditions, define worker status, or invent a test for lawful industrial action.
+- Updated all four subsection (2) audit/remediation records and the full section 23 declaration inventory. All fourteen section 23 source records remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Remaining work includes worker-status doctrine, union registration, strike regulation, labour legislation, collective-agreement facts, labour-court precedent, section 36, current-law reconciliation and factual application. Verification is pending.
+
+
+## Section 23(3) — employer and employers' organisation rights (22 December 2026)
+
+- Rechecked `en/02.md` lines 129–131 and the existing section 23 right catalogue.
+- Added `Section23EmployerRightsEntitlement (Person)` with an employer predicate and two separate entitlements: forming/joining an employers' organisation and participating in its activities and programmes.
+- Added two direct projection theorems. The model does not infer employer status, registration eligibility or a substantive test for participation.
+- Updated all three subsection (3) audit/remediation records and the full section 23 declaration inventory. All fourteen section 23 source records remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Remaining work includes employer-status doctrine, registration rules, labour legislation, collective-agreement facts, labour-court precedent, section 36, current-law reconciliation and factual application. Verification is pending.
+
+
+## Section 23(4) — trade union and employers' organisation rights (22 December 2026)
+
+- Rechecked `en/02.md` lines 132–135 and the existing section 23 right catalogue.
+- Added `Section23OrganisationRightsEntitlement (Organisation)` with separate predicates for trade unions and employers' organisations, and three distinct entitlements: determining administration/programmes/activities, organising, and forming/joining a federation.
+- Added three direct projection theorems. The model uses an organisation domain distinct from the natural-person worker and employer models and does not invent legal definitions or registration criteria.
+- Updated all four subsection (4) audit/remediation records and the full section 23 declaration inventory. All fourteen section 23 source records remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Remaining work includes organisational-status and autonomy doctrine, labour legislation, collective-agreement facts, labour-court precedent, section 36, current-law reconciliation and factual application. Verification is pending.
+
+
+## Section 23(5)–(6) — permissive legislative powers and limitation conditions (22 December 2026)
+
+- Rechecked `en/02.md` lines 136–137 and the existing collective-bargaining and union-security structures.
+- Added direct proof anchors for the permissive national-legislation route and the conditional section 36(1) requirement in subsection (5), and for the collective-agreement/legislation conditions and conditional section 36(1) requirement in subsection (6).
+- Preserved the constitutional text's permissive character: neither subsection compels Parliament to enact legislation or recognises a particular arrangement automatically. No enactment, validity, adequacy or factual compliance is inferred.
+- Updated the two audit/remediation records and the full section 23 declaration inventory. All fourteen Chapter 2 records for section 23 remain PARTIAL / HISTORICAL_SOURCE_ONLY; the model and proof anchors are source-bounded only.
+- Remaining work includes primary labour legislation, collective-agreement evidence, labour-court precedent, current-law reconciliation and case-specific section 36 application. Verification is pending.
+
+
+## Section 24 — universal environmental rights and clause-specific measure model (22 December 2026)
+
+- Rechecked the pinned English source at `en/02.md` lines 139–146 and the existing `EnvironmentalMeasure`, `EnvironmentalRight` and express implementation-duty inventory.
+- Added `Section24UniversalEnvironmentalEntitlement (Person)`: both the right to an environment not harmful to health or well-being and the right to have the environment protected for present and future generations are explicitly held by everyone, with separate projection theorems and no citizenship predicate.
+- Refined the existing `EnvironmentalRight` rather than creating a duplicate environmental framework. Reasonable legislative measures and other measures are now distinct; both forms are represented, all three enumerated aims must be addressed across them, and the justifiable economic/social development qualification remains explicit.
+- Added direct proof projections for the two measure forms, coverage of all three constitutional aims and the development qualification. Preserved the separate mandatory section 24(b) entry in the express implementation-duty inventory; did not import an 'within available resources' limitation absent from section 24(b).
+- Reconciled all six section 24 clause-audit and remediation records to clause-specific declarations and operative assessments. Corrected the review-log description: section 24 has paragraphs (a) and (b), not numbered subsections (1) and (2). The six clause records remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Outstanding: authoritative tests for harmfulness and reasonableness; relevant environmental legislation and binding environmental/climate precedent; amendment/commencement and current-law reconciliation; evidential application to actual measures and environmental facts. The model does not establish actual implementation, adequacy or compliance. Final CI is required before this increment is considered verified.
+
+
+## Section 25 — clause audit reconciled to existing property model (22 December 2026)
+
+- Reconciled all 18 Section 25 source records (subsections 1–9 and the operative nested paragraphs) against the existing detailed Lean model rather than creating duplicate property abstractions.
+- Replaced misleading section-level-only audit descriptions with clause-specific mappings for deprivation/non-arbitrariness; expropriation authority, purpose/public interest and compensation route; just-and-equitable compensation and its five listed circumstances; the section-wide property/public-interest meanings; land access; tenure security; restitution/redress; land/water reform and section 36(1); and Parliament's distinct subsection (9) enactment duty.
+- Preserved the legal distinctions in the model: deprivation is not equated with expropriation; compensation payable is not represented as payment already made; listed subsection (3) circumstances are considered when relevant rather than presumed universally relevant; the subsection (5) resource qualifier remains local to that clause; and subsection (9) is not a precondition to subsections (5)–(8).
+- Kept all 19 audit and remediation records PARTIAL / HISTORICAL_SOURCE_ONLY. This is deliberate: model traceability does not settle case-specific facts, the evaluative reasonableness/compensation standards, binding authority, implementing legislation, amendment currency or current-law effect.
+- The existing property model includes `PropertyDeprivation`, `PropertyExpropriation`, `CompensationCircumstance`, `Section25PropertyAndPublicInterestScope` and `LandReformObligation`; existing theorem anchors include the relevant-circumstance rule, the five-factor inventory, the subsection (5) measure duty and the separate subsection (9) legislative duty. No unsupported new proof claim is made in this audit-only reconciliation.
+- Validation pending: run the Chapter 2 audit/queue validators and full Lean CI before treating this ledger reconciliation as verified.
+
+
+## Section 26 — housing clause audit reconciled to detailed model (22 December 2026)
+
+- Reconciled all three Section 26 clause records against the existing `HousingRight` model and its direct theorem anchors.
+- Section 26(1) now maps to the universal right of access to adequate housing; subsection (2) maps to reasonable legislative and other measures, the available-resources qualifier and progressive realisation; subsection (3) separately maps the court-order requirement, prior consideration of all relevant circumstances, and prohibition on legislation permitting arbitrary evictions.
+- Preserved the trigger distinction: the court-order and circumstances safeguards apply when eviction or demolition occurs; the ban on legislation permitting arbitrary evictions is a separate rule. The model does not assert actual housing adequacy, programme reasonableness, resource sufficiency or the facts/legal character of an eviction.
+- All three records remain PARTIAL / HISTORICAL_SOURCE_ONLY pending doctrinal and authority review, implementation evidence, amendment/current-law concordance and fact-specific application. The existing Grootboom programme model is a separate bounded authority proposition, not a substitute for the text model.
+- Section 26 ledger reconciliation is documented; see the subsequent validation entry for the verified CI result.
+
+## Validation — Section 25/26 audit reconciliation (22 December 2026)
+
+- The first validator attempts correctly exposed two ledger-contract defects: the Chapter 2 audit requires the section-wide declaration inventory and an explicit disclosure that clause links remain section-level; the remediation queue additionally requires exact source-span and audit-field parity. The queue source-line-end column was restored, and both ledgers now preserve the existing review-log declaration inventory while giving clause-specific operative assessments and unresolved gaps.
+- Rechecked exact source-key parity for all 18 Section 25 records and all 3 Section 26 records; all 21 audit rows have matching queue entries and all queue rows retain the 14-column schema.
+- Full Lean build and repository validators passed on commit `35830f7419f21c9e5872047ded19e67bf4ba6197`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50993080070). Deployment passed: [deployment](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50993081346).
+- These are audit/traceability corrections only. Section 25 and Section 26 remain PARTIAL / HISTORICAL_SOURCE_ONLY; neither the successful build nor the reconciled ledger resolves legal doctrine, current-law currency or factual application.
+
+
+## Section 27 — social-rights clause audit reconciled to detailed model (22 December 2026)
+
+- Reconciled all six Section 27 source records (subsection (1), its three listed access categories, subsection (2) and subsection (3)) against the existing `SocialRightsGuarantee` model.
+- The audit now distinguishes the four general access-right categories, including reproductive health care, sufficient food, sufficient water and social security; the conditional appropriate-social-assistance limb for persons unable to support themselves and their dependants; the State's reasonable-measures/available-resources/progressive-realisation duty; and the separate prohibition on refusing emergency medical treatment.
+- The distinction between social-security access and conditional social assistance is retained. Emergency medical treatment is not reduced to a progressive-realisation limb. The model does not assert actual access, resource sufficiency, programme reasonableness or factual compliance.
+- All six records remain PARTIAL / HISTORICAL_SOURCE_ONLY. Binding authority, implementing legislation, amendment/current-law concordance and evidence-based application remain open.
+- Exact source-key and declaration/gap/currency parity passed between the six audit records and six remediation rows. Full Lean build and repository validators passed on commit `a0111734d1d4943a4e5f288d518e9663390070e5`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50993427029). Deployment passed: [deployment](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50993428091).
+- Validation confirms the ledger and build only; it does not upgrade any Section 27 record from PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+
+## Section 28 — children clause audit reconciled to detailed model (22 December 2026)
+
+- Reconciled all 16 Section 28 source records (the subsection (1) introduction, its enumerated rights and nested work/detention clauses, subsection (2) and subsection (3)) against the existing child-rights model in `Rights/Detailed.lean`.
+- Replaced section-level-only descriptions with clause-specific mappings. Preserved the 13 distinct right categories; the two independent work/service prohibition grounds; the detention trigger, last-resort and shortest-period conditions, retained sections 12 and 35 rights, and separate age/separation safeguards; the conditional State-funded legal-practitioner requirement; both armed-conflict limbs; the general best-interests rule; and the under-18 definition.
+- Kept paragraph (e)'s protection from exploitative labour distinct from paragraph (f)'s work/service prohibition. Kept the paragraph (f)(i) age-inappropriateness and (ii) specified-risk grounds independent. Kept the paragraph (g) detention safeguards conditional on detention and the paragraph (j) assignment/expense duties conditional on civil proceedings affecting the child and substantial injustice otherwise resulting.
+- No duplicate Lean abstraction or unsupported legal test was introduced. The existing model's age predicate continues to carry its explicit completed-years limitation; date-of-birth arithmetic is required for production applications.
+- All 16 records remain PARTIAL / HISTORICAL_SOURCE_ONLY. Implementing legislation, authoritative interpretation, amendment/current-law reconciliation, evidentiary standards and fact-specific application remain open. The model and audit do not establish actual child-protection compliance.
+- Exact source-key, declaration, operative-assessment and unresolved-gap parity has been aligned between the Chapter 2 audit and remediation queue. Full Lean build and repository validators are required before validation is claimed.
+
+
+## Section 28 — validator correction and successful repository verification (22 December 2026)
+
+- The first post-reconciliation Lean build compiled all 37 Lean jobs, but the Chapter 2 audit validator rejected Section 28 because it required every clause row's declaration list to equal the section-level declaration inventory. That requirement incorrectly prohibited clause-level constructor references.
+- Updated the validator to check clause-level references and section-level review declarations independently against their Lean source files. Qualified constructor references are resolved by checking the owning inductive type and constructor name. Section 28 is permitted to carry clause-specific operative assessments while retaining the mandatory disclosure of its unresolved clause-specific semantic gap.
+- Made the clause-specific semantic gap explicit in all 16 Section 28 audit rows and mirrored the same gap text in all 16 remediation rows. Rechecked source-key, declaration, operative-assessment, gap and currency parity: 16/16 exact matches.
+- Full Lean build and repository validators passed on commit `e5f22da03459312c014d20d0d66fc32836686273`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50996120563). Deployment pre-check passed; the deploy stage was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50996123109).
+- Section 28 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Successful formal compilation and ledger validation do not establish statutory compliance, legal currency or factual application.
+
+## Section 29 — education clause audit reconciled to existing model (22 December 2026)
+
+- Reconciled all 12 Section 29 source records against the existing education model in `Rights.lean` and `Rights/Detailed.lean`; no duplicate Lean abstraction was introduced.
+- Distinguished the immediate basic-education guarantee, including adult basic education, from the progressively available and accessible further-education guarantee and the State's reasonable-measures duty.
+- Preserved the public-educational-institution trigger and reasonable-practicability qualification for language-of-choice provision. Separately recorded the mandatory duty to consider all reasonable educational alternatives, including single-medium institutions, and each of the three distinct factors: equity, practicability, and redress of past racially discriminatory laws and practices. The practicability factor is not conflated with the separate reasonable-practicability threshold.
+- Preserved the independent-institution conditions as separate requirements: non-discrimination on grounds of race, State registration, and standards not inferior to comparable public institutions. Section 29(4) is treated as permissive non-preclusion of State subsidies, not a duty to subsidise or an entitlement to funding.
+- Recorded the model's limits: no determination of the adequacy or reasonableness of education measures, actual provision, a particular language-policy decision, registration or standards compliance, or any subsidy decision. The precise scope of the establishment/maintenance entitlement and the detailed statutory and evidentiary tests remain open.
+- All 12 audit and remediation records remain PARTIAL / HISTORICAL_SOURCE_ONLY. Exact source-key, declaration, operative-assessment, unresolved-gap and legal-currency parity was verified across the 12 rows. Full CI for the combined Section 28/29 ledger and validator changes is pending.
+
+
+## Section 30 — language and cultural-life rights review confirmed (22 December 2026)
+
+- Confirmed the existing Section 30 source-to-model reconciliation in unnumbered-text register entry U011 and the section review log.
+- The existing model represents use of a language of choice and participation in cultural life of choice as two independent activities. Separate proof theorems establish that neither entitlement depends on exercising the other.
+- The Bill of Rights consistency qualification remains attached to the exercise of each right. No numbered clause-audit record is added because Section 30 is an unnumbered operative source span already classified in the unnumbered-text register.
+- No new Lean changes were required. Case-specific conflicts, authoritative interpretation, current-law concordance and factual application remain open; the record remains historical-source-only.
+
+## Section 31 — community non-denial entitlement formalised (22 December 2026)
+
+- Reviewed the existing five-activity model and identified a material omission: it enumerated protected activities and represented the subsection (2) consistency qualification, but did not model subsection (1)'s operative non-denial guarantee for persons belonging to a cultural, religious or linguistic community.
+- Added `CommunityCulturalEntitlement`, which separately represents community membership, non-denial and availability of the right with other members, together with a direct theorem proving the entitlement for a member of the relevant community.
+- Kept the five activities distinct: enjoying culture, practising religion, using language, forming/joining/maintaining community associations, and forming/joining/maintaining other organs of civil society.
+- Refined the subsection (2) model so the Bill of Rights consistency qualification is conditional on exercise; it does not extinguish or condition the underlying non-denial entitlement.
+- Updated the Section 31 review log and all four Chapter 2 audit/remediation records. Audit/queue source-key, declaration, operative-assessment, gap and currency parity is exact (4/4).
+- The new model does not determine whether a particular person belongs to a protected community, the scope of collective exercise, the identity of duty-bearers, or the outcome of a conflict with another Bill of Rights provision. All four records remain PARTIAL / HISTORICAL_SOURCE_ONLY. Full CI and independent legal review remain pending.
+
+
+## Section 31 — non-denial and exercise-qualification verification (22 December 2026)
+
+- The revised Section 31 Lean model and four-row audit/remediation reconciliation compiled and passed the full repository validator workflow on commit `2ceabcfdc026a096f1468fec6d17567fa31a6f5c`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50996578976). Deployment pre-check passed; the deploy stage was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50996581074).
+- The section review log was subsequently updated to include the new declaration inventory and to state the outstanding legal questions. The current documentation-only commit is undergoing a further full workflow run.
+- Section 31 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Formal proof of the abstract rule is not a finding about an actual person's community membership or a particular exercise of the right.
+
+## Section 32 — access-to-information claim and implementation duty separated (22 December 2026)
+
+- Reviewed the existing Section 32 model and corrected a structural inconsistency: the individual section 32(1) access-claim structure contained a subsection (2) national-legislation field even though its comment and operative predicate said the implementation duty was separate.
+- Removed the implementation field from `AccessToInformationClaim` and introduced `AccessToInformationImplementation` as a separate model. The individual access claim therefore no longer depends structurally on enactment of implementing legislation.
+- The implementation model requires national legislation and treats burden-alleviation measures as optional; if provided, they must be reasonable. Added direct proof anchors for the mandatory legislation duty and the conditional reasonableness requirement.
+- Preserved the two section 32(1) access limbs: State-held information does not require a rights-purpose nexus; information held by another person must be required for the exercise or protection of rights. The existing theorems continue to prove these distinct conditions.
+- Updated the Section 32 review log and all four Chapter 2 audit/remediation rows. Audit/queue source-key, declaration, operative-assessment, gap and currency parity is exact (4/4); all new declaration references were independently checked against the Lean source.
+- All four records remain PARTIAL / HISTORICAL_SOURCE_ONLY. The content and adequacy of implementing legislation, scope of information held, third-party rights-purpose threshold, exclusions, privacy/confidentiality interaction, statutory remedies, current-law concordance and factual application remain open. Full CI for the Section 32 model and combined repository state is pending.
+
+
+## Section 32 — successful build and repository validation (22 December 2026)
+
+- Full Lean build and repository validators passed for the Section 32 model and audit/queue changes on commit `278fc1a6af9f25ee591547cf2198e731e3826651`.
+- The subsequent combined Section 28–32 documentation state also passed full Lean build and repository validators on commit `143f47fb8fb5c25d5411b45942ad71a2b47b05a8`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50997010507). Deployment workflow completed successfully; the deploy stage was skipped by its conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50997011738).
+- The Section 32 model remains a source-text abstraction. Successful validation does not establish the adequacy of implementing legislation, the validity of a particular refusal, or factual compliance. All four records remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+## Section 33 — administrative-action rights and implementation framework separated (22 December 2026)
+
+- Reviewed the existing model and identified the same structural conflation previously corrected in Section 32: individual administrative-action conditions and the State's legislative implementation duty were fields in one structure, despite being distinct constitutional obligations.
+- Refactored `AdministrativeActionRight` to contain only the conditional standards for a particular action: lawfulness, reasonableness and procedural fairness, with written reasons additionally conditional on adverse effect on rights.
+- Introduced a separate `AdministrativeJusticeImplementation` structure for the mandatory national legislative framework. It separately records review by a court or, where appropriate, an independent and impartial tribunal; a State duty to give effect to subsections (1) and (2); and promotion of efficient administration.
+- Added direct proof anchors for each of the four implementation requirements. The no-action theorem now establishes that action-specific conditions are not engaged when no administrative action occurs; it no longer derives legislative duties from the action-right structure.
+- Updated the Section 33 review log and all six Chapter 2 audit/remediation rows. Exact source-key, declaration, operative-assessment, gap and currency parity is verified (6/6); all new declaration references were checked against the Lean source files.
+- All six records remain PARTIAL / HISTORICAL_SOURCE_ONLY. The definition and scope of administrative action, PAJA and other implementing law, substantive review standards, adverse-effect threshold, tribunal appropriateness/independence, remedies, current-law concordance and factual application remain open. Full CI for the Section 33 changes is pending.
+
+
+## Section 33 — successful full verification (22 December 2026)
+
+- Full Lean build and all repository validators passed for the separated Section 33 action-right and implementation models, the six reconciled audit/queue records and the updated review log on commit `674c1004472e4953ea518d92bafd9fc9ee4057c0`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50997312711).
+- Deployment workflow completed successfully; its deployment stage was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/50997314064).
+- Section 33 remains PARTIAL / HISTORICAL_SOURCE_ONLY. This verifies the formal model and traceability controls, not the legal adequacy of PAJA or any particular administrative act.
+
+## Section 34 — access-to-courts source/model reconciliation confirmed (22 December 2026)
+
+- Confirmed the existing unnumbered-text register entry U012 and section review record against the source text and `AccessToCourtsRight` model.
+- The model preserves the trigger (a dispute capable of resolution by application of law), the fair-public-hearing requirement, and the court or, where appropriate, independent and impartial tribunal/forum alternative.
+- Section 34 is a single unnumbered operative source span; no numbered clause-audit row or duplicate Lean declaration is required. No further model change was justified in this review.
+- Court-access doctrine, tribunal/forum appropriateness, independence and impartiality, fair-hearing standards, remedies, current-law concordance and case-specific application remain open. The record remains historical-source-only.
+
+## Section 35 — next Chapter 2 review task
+
+- Review the existing arrest, detention and accused-person models against the detailed source clauses before changing them. Preserve the separate procedural stages and do not duplicate existing declarations.
+
+
+## Section 35 — clause-level procedural guarantees formalised and reconciled (22 December 2026)
+
+- Reviewed the full Section 35 source span and the existing arrest, detention, legal-assistance, fair-trial, procedural-language and evidence-exclusion models before changing declarations.
+- Preserved the separate arrested-person, detained-person and accused-person stages. Existing arrest-time computation and conditional legal-assistance models were retained rather than duplicated.
+- Added `ArrestFirstAppearanceOutcome`: at the first court appearance, charge, reasons for continued detention, or release are represented as alternative outcomes.
+- Added `PretrialReleaseEntitlement`: release is required when the interests of justice permit; any conditions imposed must be reasonable.
+- Added `DetentionLawfulnessChallenge`: a detained person must be able personally to challenge lawfulness before a court, and unlawful detention entails release.
+- Added `DignifiedDetentionConditions`: the overarching human-dignity requirement is cumulative with the five specified minimum conditions (exercise, adequate accommodation, nutrition, reading material and medical treatment at State expense).
+- Split paragraph 35(3)(h) into three distinct fair-trial categories: presumption of innocence, right to remain silent, and protection against being required to testify. The inventory now contains 17 categories rather than 16.
+- Added `AccusedTrialLanguage` to preserve the primary understood-language guarantee and the interpretation alternative where trial in that language is not practicable.
+- Refined `EvidenceExclusionRule`: violation of a Bill of Rights right plus either an unfair trial OR detriment to the administration of justice triggers exclusion. Added a separate proof anchor for each alternative ground.
+- Reconciled all 40 Section 35 clause records in both the Chapter 2 audit and remediation queue. Each record now has clause-specific model references, operative assessment and explicit unresolved questions. The Section 35 review log records the same model inventory and limitations.
+- Outstanding matters include interpretation of constitutional standards, time computation and court calendars, statutory implementation, current-law concordance, binding precedent, remedies and factual application. No conclusion is made about any actual arrest, detention, prosecution or trial.
+- All 40 records remain PARTIAL / HISTORICAL_SOURCE_ONLY. Full Lean build and repository validators are pending; Section 35 is not marked verified until those checks pass.
+
+
+## Section 35 — validator correction and re-run (22 December 2026)
+
+- The first full Lean workflow compiled all 37 Lean build jobs successfully, including `Rights.Detailed`. It then failed in the Chapter 2 audit validator because the newly clause-specific records did not also retain the validator-required explicit section-level provenance phrase. This was an audit metadata contract failure, not a Lean compilation failure.
+- Restored the explicit section-level provenance marker on all 40 Section 35 audit and queue rows while retaining the clause-specific constructor/predicate references and semantic gaps. Updated every gap to disclose that clause-specific semantic questions remain open.
+- Removed an unused theorem hypothesis identified by Lean's linter. The fair-trial count theorem was renamed to match the 17-category inventory.
+- The corrected audit/queue ledgers have exact parity (40/40), and the review-log declarations all resolve to Lean source. Full Lean build and all repository validators passed for the combined Section 35–36 state on commit `b9b02c238c05163b644868fbe96956e8d3eb4195`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51000686900). Deployment pre-check passed; deployment was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51000688093).
+
+## Section 36 — limitation-of-rights model and source reconciliation (22 December 2026)
+
+- Reviewed the existing `LimitationAssessment` and `LimitationRule` models before making changes. The model already preserves the law-of-general-application threshold, the open-and-democratic-society and human-dignity/equality/freedom standard, reasonable-and-justifiable assessment, relevance filtering, all five listed factors and the possibility of additional relevant factors.
+- Confirmed that the five listed factors are not five automatic hurdles in every case: only factors found relevant must be considered. The existing negative proof for omission of a relevant factor and witness showing an irrelevant listed factor need not be considered were retained.
+- Added `section36_2_no_limitation_without_authorised_route`, an explicit proof that a law cannot limit a Bill of Rights right where neither a subsection (1) justification nor other constitutional authority is available.
+- Reconciled all seven Section 36 clause records in the audit and remediation queue. Each listed factor has its own model reference and operative assessment; subsection (2) is recorded as a distinct residual prohibition. Audit/queue parity is exact (7/7), and all review-log declaration references resolve to the Lean source.
+- Preserved the original source transcription's duplicated `26. Limitation of rights` heading. The source-mapping register and coverage validator intentionally map that source span (lines 292–301) to constitutional Section 36, while Section 26 remains Housing. An attempted heading relabel triggered the regression guard and was reverted; the original pinned blob identifier was restored and verified.
+- The model does not decide the weight of factors, proportionality methodology, evidential burden, right-specific limitation rules, current precedent or factual application. All seven records remain PARTIAL / HISTORICAL_SOURCE_ONLY. The combined Section 35–36 Lean build and repository validators passed on commit `b9b02c238c05163b644868fbe96956e8d3eb4195` (links recorded under Section 35 above).
+
+
+## Section 37 — emergency powers and emergency-detention safeguards strengthened (22 December 2026)
+
+- Reviewed the existing emergency declaration, extension, derogation, non-derogable-rights and detention-safeguard models. Preserved the existing 21-day initial cap, three-month extension cap, first-extension majority threshold, later 60 per cent threshold, public-debate requirement, strict-necessity rule, international-law condition, Gazette publication condition, seven non-derogable table entries and 20 protected extents.
+- Added an explicit requirement that each extension be adopted by National Assembly resolution; the extension validity predicate and a direct theorem now expose that condition.
+- Added `EmergencyJudicialReview` to represent the competent-court route for determining the validity of a declaration, extension, or consequential legislation/action.
+- Strengthened initial emergency-detention review to require review as soon as reasonably possible as well as within ten days. Clarified that the two-day reasons period concerns delivery of a copy to the detainee.
+- Strengthened repeated-review modelling: it now includes the detainee's express right to apply for further review after ten days, personal appearance, legal representation, representations against continued detention, State written reasons, and delivery of a copy at least two days before review. Added a proof anchor for the further-review application right.
+- Reconciled all 31 Section 37 clause records in the audit and remediation queue. Each row now identifies the specific operative model element or condition and its unresolved legal questions. Exact audit/queue parity is verified (31/31); every declaration in the review log resolves to Lean source.
+- Section 37 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not determine emergency-law validity in an actual event, complete international humanitarian-law obligations, proportionality or strict-necessity evidence, statutory implementation, judicial-review doctrine or case-specific remedies. Full Lean build and repository validators are pending.
+
+
+## Section 37 — successful full verification (22 December 2026)
+
+- Full Lean build and all repository validators passed for the strengthened extension and emergency-detention safeguards, 31 reconciled audit/queue rows and updated section review log on commit `6a8e79d35a036e8f1841491ddf4121819ed94d20`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51001285533).
+- Deployment pre-check passed; deployment was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51001286567).
+- Section 37 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Formal validation does not establish the lawfulness of any actual emergency, detention or derogation.
+
+## Section 38 — standing inventory and permissive remedial power clarified (22 December 2026)
+
+- Reviewed the five standing categories and existing approach-to-court and remedial models.
+- Identified a logical overstatement in `Section38RemedialPower.withinSection38`: it required both appropriate relief and a declaration of rights, despite the source making a declaration merely one possible form of relief.
+- Corrected the predicate so the availability of appropriate relief is independent of whether a declaration is granted. Added a witness theorem proving that appropriate relief may be available without a declaration of rights.
+- Added a completeness theorem proving that every constructor in the five-way `StandingBasis` type appears in the enumerated standing list.
+- Reconciled all six Section 38 audit/remediation rows with clause-specific standing references and remedial semantics; updated the review log. Audit/queue parity is exact (6/6), and all review-log declarations resolve to Lean source.
+- Section 38 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Standing thresholds, competent-court doctrine, costs, procedure, current remedial jurisprudence and case-specific application remain open. Full CI for the Section 38 changes is pending.
+
+
+## Section 38 — successful full verification (22 December 2026)
+
+- The first Lean run exposed a misplaced proof tactic in an unrelated human-rights commission witness, while the intended Section 38 witness still lacked its simplification proof. The unrelated proof was restored, and the Section 38 theorem was corrected at its own declaration.
+- Full Lean build and repository validators then passed for the corrected Section 38 remedial predicate, five standing-basis completeness proof, six reconciled audit/queue rows and updated review log on commit `f6c06fd61c39d714cf6ba81857fb82f66565bfaf`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51002046554).
+- Deployment pre-check passed; deployment was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51002046678).
+- Section 38 remains PARTIAL / HISTORICAL_SOURCE_ONLY. This verifies the model's logical structure and traceability, not standing in an actual proceeding or the appropriateness of a particular remedy.
+
+## Section 39 — interpretive duties and preserved additional rights formalised (22 December 2026)
+
+- Reviewed the existing interpretation model. Preserved the distinction between mandatory promotion of the underlying values and consideration of international law, and the permissive option to consider foreign law.
+- Added completeness proofs for the three interpretive instructions and the three founding values. Added a witness proving the mandatory Section 39(1)(a)–(b) duties can be discharged without considering foreign law.
+- Added an explicit inventory and completeness proof for the three Section 39(2) tasks: interpreting legislation, developing common law and developing customary law. Added a proof anchor that each task requires promotion of the spirit, purport and objects of the Bill of Rights.
+- Added an explicit inventory and completeness proof for the three Section 39(3) sources of additional rights: common law, customary law and legislation. Retained the condition that an additional right is preserved only to the extent it is consistent with the Bill of Rights.
+- Reconciled all six Section 39 audit/remediation records with clause-specific references and updated the review log. Audit/queue parity is exact (6/6), and all review-log declaration references resolve to Lean source.
+- Section 39 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The meaning and weight of interpretive values, international-law hierarchy, foreign-law methodology, doctrinal development, additional-right recognition/consistency, binding precedent and fact-specific application remain open. Full CI for the Section 39 changes is pending.
+
+
+## Section 39 — successful full verification (22 December 2026)
+
+- Full Lean build and all repository validators passed for the Section 39 interpretive-duty distinctions, completeness proofs, six reconciled audit/queue rows and updated review log on commit `405b598468fb53154e29789441765607c68e73d0`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51002487020).
+- Deployment pre-check passed; deployment was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51002488393).
+- Section 39 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Compilation and category proofs do not settle interpretive doctrine or the weight of particular authorities.
+
+## Section 40 — three-sphere constitutional structure reviewed (22 December 2026)
+
+- Reviewed the existing Section 40 model before changing it. The three sphere constructors, the distinctiveness/interdependence/interrelationship predicate, and per-sphere Chapter 3 compliance model were already present; no duplicate structures were added.
+- Added `government_every_constitutional_sphere_is_listed`, proving that every member of the three-way `Sphere` type appears in the canonical `spheres` list.
+- Reconciled both Section 40 audit and remediation records to the completeness proof and existing operative predicates. The subsection (2) record retains the distinction between observing Chapter 3 principles and conducting activities within Chapter 3 parameters.
+- Audit/queue parity is exact (2/2). The Chapter 3 audit file is updated; no separate Chapter 3 section-review-log artifact exists in the repository, so the review is recorded here and in the project milestone.
+- Section 40 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The legal content of distinctiveness, interdependence and interrelationship, competence allocation, institutional attribution, remedies and factual compliance remain open. Full CI for Section 40 is pending.
+
+
+## Section 40 — successful full verification (22 December 2026)
+
+- Full Lean build and all repository validators passed for the three-sphere completeness theorem and reconciled Section 40 audit/queue records on commit `2449ed2070773fb59817a1fdccd4827c112412bc`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51002971147).
+- Deployment pre-check passed; deployment was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51002972477).
+- Section 40 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Formal completeness of the sphere inventory does not settle the substantive meaning of the relational principles or disputed competence.
+
+## Section 41 — co-operative-government inventories completeness-proved (22 December 2026)
+
+- Reviewed the existing eight principal duties, six co-operation mechanisms, two distinct information actions in paragraph (h)(iii), three integrity dimensions, national-legislation requirements, dispute-settlement gate and permissive remittal model. No duplicate substantive structures were added.
+- Added completeness proofs for all eight principal duties, all six co-operation mechanisms, both information/consultation actions and all three integrity dimensions.
+- Preserved the separate duty to inform and the duty to consult; preserved the three geographical, functional and institutional integrity dimensions; and retained the requirement that both reasonable settlement efforts and exhaustion of all other remedies precede court proceedings.
+- Reconciled all 20 Section 41 clause records in the Chapter 3 audit and remediation queue. Each record now maps to its specific model constructor, field or proof anchor. Exact audit/queue parity is verified (20/20), and every Lean declaration reference resolves to the Government module.
+- Section 41 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The content and weight of co-operative duties, what counts as reasonable settlement effort, remedy exhaustion, urgent exceptions, statutory implementation, judicial remittal discretion and factual application remain open. Full CI for the Section 41 changes is pending.
+
+
+## Section 41 — successful full verification (22 December 2026)
+
+- Full Lean build and all repository validators passed for the Section 41 completeness proofs and 20 reconciled Chapter 3 audit/queue records on commit `f09bfbc2b0da76faa54d6c2aa23af0ba4e43f790`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51003444261).
+- Deployment pre-check passed; deployment was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51003445603).
+- Section 41 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The formal inventories and proofs do not determine the substantive content of co-operative duties or compliance in a real intergovernmental dispute.
+
+
+## Section 41 — successful full verification (22 December 2026)
+
+- Full Lean build and all repository validators passed for the four Section 41 inventory-completeness proofs and 20 reconciled Chapter 3 audit/queue records on commit `f09bfbc2b0da76faa54d6c2aa23af0ba4e43f790`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51003444261).
+- Deployment pre-check passed; deployment was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51003445603).
+- Section 41 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+## Section 42 — House-composition mapping corrected and completeness-proved (22 December 2026)
+
+- Reviewed the existing Parliament model and identified a traceability defect in the Section 42(1) audit: the three composition records pointed to mandate/seat models rather than to the actual two-House inventory.
+- Added `parliament_every_house_is_listed`, proving both constructors in the `House` type occur in the canonical `houses` list; retained the existing two-House count theorem.
+- Corrected the Section 42(1), (1)(a) and (1)(b) audit mappings to the House type, canonical list and completeness proof. The other Section 42 models already separately capture both-House legislative participation, National Assembly purposes and means, NCOP representation and its non-exhaustive “mainly” qualifier, permissive extraordinary summoning, and the Cape Town seat/default alternative statutory route.
+- Updated the corresponding remediation records. Exact audit/queue parity is verified (8/8), and all Section 42 declaration references resolve to the Parliament module.
+- Section 42 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Detailed House powers, electoral/representation procedures, legislative-process cross-references, statutory seat changes and current-law application remain open. Full CI for the Section 42 change is pending.
+
+
+## Section 42 — successful full verification (22 December 2026)
+
+- Full Lean build and all repository validators passed for the corrected two-House source mapping, House-inventory completeness theorem and reconciled Section 42 audit/queue records on commit `476fb2738d75a86d176dc90c8f052af0c67a0509`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51003930884).
+- Deployment pre-check passed; deployment was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51003932020).
+- Section 42 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+## Section 43 — three-sphere legislative-authority allocation completeness-proved (22 December 2026)
+
+- Reviewed the existing Section 43 allocation model. It already records the national/Parliament, provincial/provincial-legislatures and local/municipal-councils pairs, with separate projection theorems for each vesting statement and its cross-reference.
+- Added two completeness proofs: every legislative sphere has a corresponding institution in the allocation, and every listed legislative institution is assigned to a sphere.
+- Reconciled all four Section 43 audit/remediation records to the parent allocation and the three individual sphere/institution pairs. Exact audit/queue parity is verified (4/4), and all Lean declaration references resolve to the Parliament module.
+- Section 43 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The scope of powers under sections 44, 104 and 156, cross-sphere competence, amendments/current law and factual application remain open. Full CI for the Section 43 changes is pending.
+
+
+## Section 43 — successful full verification (22 December 2026)
+
+- Full Lean build and all repository validators passed for the Section 43 legislative-authority allocation completeness proofs and four reconciled audit/queue records on commit `9f127c68b1e602685831d5b35990c4a7bceb2e70`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51004303947).
+- Deployment pre-check passed; deployment was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51004305118).
+- Section 43 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+
+## Section 44 — National Assembly Schedule 4/5 scope and intervention grounds separated (22 December 2026)
+
+- Reviewed the existing National Assembly and NCOP powers, Schedule 5 intervention, Schedule 4 incidental-legislation and constitutional-constraint models.
+- Refined the National Assembly's Section 44(1)(a)(ii) power so three propositions are explicit rather than compressed into one field: power to legislate on any matter, inclusion of Schedule 4 functional areas, and exclusion of Schedule 5 matters subject to the subsection (2) intervention route. Added direct proof anchors for Schedule 4 inclusion and the qualified Schedule 5 exclusion.
+- Added an explicit five-ground Schedule 5 intervention inventory, a count theorem and a completeness proof. Preserved the fifth ground's two cumulative conditions: provincial action must be unreasonable AND prejudicial to another province or the country as a whole.
+- Retained the existing distinctions between National Assembly and NCOP powers, constitutional-amendment non-assignment, permissive intervention modality, section 76(1) route, necessity, Schedule 4 incidental-legislation alternatives, and Parliament's constitutional constraints.
+- Reconciled all 17 Section 44 audit/remediation records with clause-specific model declarations. Exact audit/queue parity is verified (17/17), and every declaration reference resolves to the Parliament module.
+- Section 44 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not expand Schedules 4/5, sections 74–76, or resolve functional-area boundaries, necessity in a real intervention, assignment scope, or current-law competence. Full CI for the Section 44 changes is pending.
+
+
+## Section 44 — successful full verification (22 December 2026)
+
+- Full Lean build and all repository validators passed for the refined National Assembly Schedule 4/5 scope, five-ground intervention inventory, 17 reconciled audit/queue records and Parliament module on commit `67abaa6dd015b1fa0e7ebb9aab859287de43e0e5`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51005022772).
+- Deployment pre-check passed; deployment was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51005024052).
+- Section 44 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+## Section 45 — joint rules, committees and privileges model review confirmed (22 December 2026)
+
+- Reviewed the existing ten clause records against the source and the Section 45 structures in the Parliament module.
+- Confirmed the model already separates the mandatory joint rules committee, legislative-process/time-limit procedures, joint committees for referred sections 74/75 Bills, annual constitutional review, regulation of the four specified committee bodies, and equal privileges/immunities for Cabinet members, Assembly members and NCOP delegates before a joint committee.
+- The operative predicates and direct proof anchors already cover the source's mandatory and permissive modalities. No duplicate Lean structures or redundant proof declarations were added.
+- Audit/queue parity is exact (10/10), and all declaration references resolve to the Parliament module.
+- Section 45 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not establish adequacy of actual parliamentary rules, the scope of privileges/immunities in a particular proceeding, current procedural law or factual compliance. This review did not require a code change.
+
+
+## Section 44 — successful full verification (22 December 2026)
+
+- Full Lean build and all repository validators passed for the refined National Assembly Schedule 4/5 scope, five-ground intervention inventory and 17 reconciled audit/queue records on commit `67abaa6dd015b1fa0e7ebb9aab859287de43e0e5`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51005022772).
+- Deployment pre-check passed; deployment was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51005024052).
+- Section 44 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+## Section 45 — existing joint-committee model confirmed
+
+- The ten clause records and model references were checked against the source. The existing model already distinguishes the mandatory joint rules committee, legislative-process procedures and time limits, joint committees for referred sections 74/75 Bills, annual constitutional review, regulation of the four committee bodies, and the three classes of participants entitled to the same privileges and immunities.
+- Exact audit/queue parity is verified (10/10), and every declaration reference resolves to the Parliament module. No duplicate model or proof was added.
+- Section 45 remains PARTIAL / HISTORICAL_SOURCE_ONLY; actual rule adequacy, privilege scope and factual compliance remain open.
+
+## Section 46 — National Assembly composition and electoral-system model confirmed (22 December 2026)
+
+- Reviewed the six source records and existing models. `Section46NationalAssemblyComposition` preserves the 350–400 membership range, women-and-men wording, national legislation, national common voters roll, minimum voting age of 18 and the qualifier that proportional representation is required “in general”. `Section46MembershipDeterminationFormula` separately models the subsection (2) Act/formula duty.
+- Marked the older `NationalAssemblyElection` aggregate as legacy compatibility-only because it conflated subsection (1) composition requirements with the subsection (2) statutory-formula duty and omitted the express women-and-men wording. The clause audit continues to use the two operative structures.
+- Audit/queue parity is exact (6/6), and all Section 46 declarations resolve to the Parliament module. No duplicate formalisation was warranted.
+- Section 46 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Electoral-system design, current legislation, voter-roll administration, formula contents and factual application remain open. Full Lean build and repository validators passed on commit `61e4a4df55fd390ae2146c9f11e5f8044756262b`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51005759908). Deployment workflow completed successfully: [deployment](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51005760609).
+
+
+## Section 47 — National Assembly eligibility exceptions and membership-loss triggers refined (22 December 2026)
+
+- Reviewed the existing clause-specific models for membership eligibility, candidacy permission, membership loss and vacancy filling.
+- Added direct proofs for both express exceptions to the remunerated-State-service disqualification: the President, Deputy President, Ministers and Deputy Ministers; and other office bearers whose functions are compatible with Assembly membership and who are declared compatible by national legislation.
+- Reconciled all 14 Section 47 audit/remediation records with the specific eligibility fields, exception proofs, criminal-disqualification conditions, candidacy exception, three membership-loss triggers and statutory vacancy-filling requirement.
+- Exact audit/queue parity is verified (14/14), and every declaration reference resolves to the Parliament module.
+- Section 47 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Qualification/voting rules, State-service classification, office compatibility, criminal-sentence computation, candidacy conditions, absence rules, party membership status, vacancy formula and current-law application remain open. Full Lean build and repository validators passed on commit `3055fe11d52438a38e8cbca1fa32b7aae7ff62f1`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51006411001). Deployment pre-check passed; deployment was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51006412267).
+
+
+## Section 48 — oath/affirmation source mapping corrected (22 December 2026)
+
+- Reviewed the unnumbered operative Section 48 source span and its existing oath models.
+- Identified that register entry U016 pointed to the older `AssemblyMemberOath` aggregate, which did not separately represent the oath/affirmation modality, faithfulness to the Republic, obedience to the Constitution, Schedule 2 conformity and timing before functions begin.
+- Marked that older aggregate legacy compatibility-only. Corrected U016 to point to the operative `Section48AssemblyMemberOath` structure and its direct proof theorem; updated the register's assessment accordingly.
+- Section 48 is an unnumbered operative source span and therefore remains in the unnumbered-text register rather than receiving an invented numbered clause-audit row. The entry remains MODEL_SCOPE_RECONCILED, not a claim of current-law or factual compliance.
+- Full CI for the Section 48 source-mapping correction is pending. The scope of Schedule 2, oath administration and consequences of non-compliance remain open.
+
+
+## Section 47 — successful full verification (22 December 2026)
+
+- Full Lean build and all repository validators passed for the two Section 47 remunerated-State-service exception proofs and 14 reconciled audit/queue records on commit `3055fe11d52438a38e8cbca1fa32b7aae7ff62f1`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51006411001).
+- Deployment pre-check passed; deployment was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51006412267).
+- Section 47 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+## Section 48 — successful full verification (22 December 2026)
+
+- Full Lean build and all repository validators passed for the corrected U016 unnumbered-text mapping and legacy-oath-model clarification on commit `95c597303aa19438ca6409793f12825e6ea78061`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51006844653).
+- Deployment pre-check passed; deployment was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51006845851).
+- Section 48 remains MODEL_SCOPE_RECONCILED / HISTORICAL_SOURCE_ONLY. The source-to-model link is corrected; Schedule 2 content and administration, consequences of non-compliance and current-law application remain open.
+
+## Section 49 — Assembly term, election deadlines and caretaker competence model review confirmed (22 December 2026)
+
+- Reviewed the four Section 49 clause records and existing models for the five-year Assembly term, election after dissolution/expiry, repeat election after delayed declaration or court-set-aside, and continuity of Assembly competence until the day before polling.
+- Confirmed the models preserve the two alternative proclamation timing possibilities under subsection (2), the 90-day deadline from the applicable trigger, the separate section 190 trigger for subsection (3), and the caretaker-period end boundary.
+- No duplicate model or proof was warranted. Exact audit/queue parity is verified (4/4), and all declaration references resolve to the Parliament module.
+- Section 49 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Calendar computation, section 190 period, legal effect of dissolution/court orders, interaction with section 50 and factual election dates remain open.
+
+
+## Section 50 — pre-term dissolution triggers reconciled (22 December 2026)
+
+- Reviewed the existing `Section50PresidentialDissolution` and `Section50ActingPresidentDissolution` models against the source.
+- Confirmed that subsection (1) requires both a resolution supported by a majority of the Assembly's total membership AND at least three years since election; neither condition is an alternative to the other.
+- Confirmed that subsection (2) imposes a distinct mandatory duty on the Acting President where a presidential vacancy exists AND the Assembly fails to elect a new President within 30 days after that vacancy.
+- No new Lean structure was required. Rewrote all six Section 50 audit/remediation records to identify the separate triggers, vote denominator, office-holder and mandatory consequences, with explicit unresolved questions.
+- Exact audit/queue parity is verified (6/6), and all declaration references resolve to the Parliament module. Section 50 remains PARTIAL / HISTORICAL_SOURCE_ONLY; date computation, vote denominator, vacancy timing, election procedure and factual application remain open.
+
+
+## Section 50 — successful full verification (22 December 2026)
+
+- Full Lean build and all repository validators passed for the six clause-specific Section 50 dissolution records on commit `227c5aed3ef6233e05f0d770cb63551b3ce688c6`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51007421298).
+- Deployment pre-check passed; deployment was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51007422739).
+- Section 50 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+## Section 51 — mandatory first sitting and alternative-venue grounds formalised (22 December 2026)
+
+- Reviewed the existing Section 51 models and found a material logical omission: `Section51FirstSitting.valid` only constrained the first sitting if one occurred; it did not require a first sitting after an election.
+- Refined the model to include the election trigger and an explicit mandatory first-sitting duty. Where an election occurs, the first sitting must take place, within 14 days after the result is declared, at a time/date determined by the Chief Justice. The Assembly's separate authority over later sittings, their duration and recess periods remains distinct.
+- Added an explicit inventory and completeness proof for the three permitted alternative-venue grounds: public interest, security and convenience. The requirement that the venue also be provided for in Assembly rules and orders remains cumulative.
+- Marked the older `AssemblySittings` aggregate legacy compatibility-only; the operative source mapping uses the three clause-specific Section 51 structures.
+- Reconciled all three Section 51 audit/remediation records. Exact parity is verified (3/3), and every declaration reference resolves to the Parliament module.
+- Section 51 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Calendar computation, election-result disputes, meaning/evidence of alternative-venue grounds, parliamentary scheduling and current procedural law remain open. Full CI for the Section 51 changes is pending.
+
+
+## Section 51 — successful full verification (22 December 2026)
+
+- Full Lean build and all repository validators passed for the mandatory first-sitting trigger, three-ground alternative-venue inventory and three reconciled audit/queue rows on commit `448d219bfc11c3f597022edd633653dd4e62b585`: [Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51007911081).
+- Deployment pre-check passed; deployment was skipped by workflow conditions: [deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51007912820).
+- Section 51 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+## Section 52 — Speaker and Deputy Speaker model review confirmed (22 December 2026)
+
+- Reviewed all five Section 52 clause records against the source and the operative Parliament models.
+- Confirmed separate treatment of the mandatory election at the first sitting or when a vacancy requires filling; the Chief Justice/designated-judge and Speaker presiding roles; Schedule 3 Part A procedure; permissive removal by resolution subject to majority presence; and permissive election of additional presiding officers under Assembly rules.
+- Confirmed that the removal model does not invent a majority-vote threshold: the source requires a majority of members to be present when the resolution is adopted.
+- Exact audit/queue parity is verified (5/5), and all declaration references resolve to the Parliament module. No duplicate model or proof was warranted.
+- The source transcription labels the Speaker/Deputy Speaker heading “53”; the audit correctly maps that span to constitutional Section 52. The original source heading is preserved rather than silently rewritten.
+- Section 52 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Schedule 3 procedure, actual parliamentary rules, vacancy circumstances, privileges and factual application remain open.
+
+
+## Sections 54–55 — source-to-model reconciliation tightened (22 December 2026)
+
+- Section 54 is an unnumbered operative provision, so it remains in `UNNUMBERED_TEXT_REGISTER.tsv` and receives no synthetic subsection audit row. Corrected U020 to point to the detailed `Section54NonMemberExecutiveParticipation.valid` structure and `section54_non_member_executive_participation` theorem. This model separately represents the President, non-member Cabinet members and non-member Deputy Ministers, the Assembly-rules qualification, and the prohibition on voting.
+- Marked the older `NonMemberExecutiveAssemblyParticipation` aggregate compatibility-only; it omitted the President as a distinct beneficiary class.
+- Reviewed the eight Section 55 clause records against the operative Parliament models. Confirmed the four permissive legislative dispositions, the money-Bill exclusion on legislative initiation/preparation, the mandatory national-sphere executive-accountability mechanism, and the distinct oversight objects (national executive authority, including implementation of legislation, and any organ of state).
+- Marked the older `NationalAssemblyOversightAndEvidence` aggregate compatibility-only because it combines Sections 55–56 and narrows the unqualified Section 55 phrase "any organ of state" to a national organ. The source mapping continues to use the separate Section 55 and Section 56 structures.
+- Section 55 audit/queue parity is exact (8/8); all clause-level declaration references resolve to the Parliament module. Section 54 U020 now resolves to the detailed operative declaration and theorem.
+- Sections 54–55 remain PARTIAL / HISTORICAL_SOURCE_ONLY (Section 54's source-to-model scope is reconciled). This work does not determine what qualifies as a money Bill, the adequacy of accountability/oversight mechanisms, or the application of these powers in a real parliamentary matter. Full Lean build and all repository validators passed on commit `6ebb7bceddfe1b1df9a8fdd895390dc901970486` ([Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51024434206)); deployment pre-check passed and deployment was skipped ([deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51024435653)).
+
+
+## Section 56 — compulsion target class made explicit (22 December 2026)
+
+- Reviewed the four distinct powers in Section 56(1): summons for evidence/documents, reporting requirements, bounded compulsion and receipt of petitions/representations/submissions.
+- Identified one missing source element in the existing compulsion model: the text authorises compulsion of "any person or institution", but the predicate previously represented only the authority source and the subject matter of compulsion.
+- Added `Section56Compulsion.anyPersonOrInstitution` and made it a cumulative condition whenever the compulsion power is exercised. The proof theorem now exposes the target class alongside the national-legislation/Assembly-rules authority and the required link to a paragraph (a) or (b) summons/report.
+- Updated the aggregate and subsection (1)(c) audit/queue references and description. Exact Section 56 audit/queue parity is verified (5/5); declaration references resolve to the Parliament module.
+- Section 56 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not specify the content of national legislation or Assembly rules, privileges/immunities, proportionality, procedural safeguards or remedies. Full Lean build and all repository validators passed on commit `6ebb7bceddfe1b1df9a8fdd895390dc901970486` ([Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51024434206)); deployment pre-check passed and deployment was skipped ([deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51024435653)).
+
+
+## Sections 57–58 — targeted parliamentary procedure and privilege review (22 December 2026)
+
+- Reviewed Section 57's eight audit records and existing models. Confirmed the distinction between permissive internal control and rules-making; the four due-regard values; all six committee-framework attributes; minority participation; proportional financial/administrative party assistance; and recognition of the largest opposition party's leader. No duplicate model or proof was warranted.
+- Reviewed Section 58's seven audit records and identified a scope omission in `Section58ProceedingsImmunity`: the model listed protected acts and resulting revelations but did not separately constrain the acts to material said in, produced before or submitted to the Assembly or its committees.
+- Added `withinOrBeforeAssemblyOrCommitteeProceedings` as a cumulative condition in the immunity model and its theorem. Marked the older `NationalAssemblyPrivilege` aggregate compatibility-only because it conflated distinct Section 58 subjects.
+- Updated the aggregate and clause-level Section 58 audit/queue descriptions to expose the parliamentary/committee location condition and preserve the separate causal extension for material revealed as a result.
+- Section 57's eight and Section 58's seven audit/queue records retain exact parity; all declaration references resolve to the Parliament module. Section 58 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The exact boundary of parliamentary proceedings, other privileges under national law, and case-specific immunity application remain open. Full CI for the Section 58 refinement is pending.
+
+
+## Sections 58–59 — validation and public-access review (22 December 2026)
+
+- Full Lean build and all repository validators passed for the Section 58 parliamentary-proceedings scope refinement, compatibility-only aggregate marking and reconciled audit/queue records on commit `020971b2d5e2868afd1a7fc1d67abea2ec6cb3cb` ([Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51025004270)). Deployment pre-check passed and deployment was skipped ([deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51025005921)).
+- Reviewed all six Section 59 audit records against the source and the operative models. Confirmed the distinct duty to facilitate public involvement in Assembly and committee processes; the duty to conduct business openly and hold public sittings; the conditional reasonable-measures regime for regulating access, searching persons and refusing entry/removing persons; and the separate reasonable-and-justifiable threshold for excluding the public or media from committee sittings.
+- No additional Section 59 model was required. Exact Section 59 audit/queue parity is verified (6/6), and all declaration references resolve to the Parliament module.
+- Section 59 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The adequacy of public-involvement mechanisms, the reasonableness of access/security measures, the constitutional test for committee exclusion and case-specific remedies remain open.
+
+
+## Sections 60–62 — NCOP composition, party allocation and permanent-delegate rules verified (22 December 2026)
+
+- Rechecked the seven Section 60, eight Section 61 and thirteen Section 62 audit/queue records against the operative Parliament models. All three sections have exact audit/queue parity (7/7, 8/8 and 13/13 respectively), and every referenced Lean declaration resolves.
+- Confirmed that Section 61(2)(b) is explicitly marked omitted in the pinned English source. `Section61ParagraphBSourceRecord` and `section61_2b_pinned_source_records_omission` record that source state only; no missing operative text has been reconstructed or treated as law.
+- Confirmed that the Section 60 special-delegate fallback (Premier, then a provincial-legislature member designated by the Premier) remains distinct from the separate delegation-head fallback. The six permanent delegates retain their express Section 61(2) appointment dependency.
+- Confirmed Section 61's Schedule 3 Part B entitlement dependency, 30-day post-election allocation, national-legislation split, party-nominated permanent appointments, minority participation in both components and special-delegate concurrence requirements. Section 62's eligibility, cessation of provincial membership on appointment, term, cessation grounds, vacancy and oath models remain separately represented.
+- Full Lean build and all repository validators passed on commit `fe055e5cfb8a0b10b8bf2914cdbedc8331dc5d6a` ([Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51025384219)); deployment pre-check passed and deployment was skipped ([deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51025385907)).
+- Sections 60–62 remain PARTIAL / HISTORICAL_SOURCE_ONLY. Schedule 3 Part B calculations, current national implementing legislation, amendment commencement, actual delegate appointments, eligibility evidence and independent legal review remain open.
+
+
+## Sections 77–82 — money Bills, mediation, assent, constitutional challenges and Acts (22 December 2026)
+
+- Reviewed the existing Section 77–82 models and their source mappings. Section 77 retains four money-Bill classification subjects, four permitted ancillary-matter categories, the section 214 direct-charge exception and the section 75/pre-Parliament amendment-procedure requirements.
+- Strengthened Section 78: Assembly representatives must be selected under a procedure prescribed by Assembly rules and orders, with parties represented in substantially the same proportion as in the Assembly. Mediation support thresholds now require at least five, while also bounding each group's supporting count to its nine members.
+- Added the missing Section 79(2) model requiring joint rules and orders to provide both the National Assembly reconsideration procedure and NCOP participation in that process. Existing Section 79(3)–(5) presidential/NCOP/Constitutional Court routes remain separate.
+- Strengthened Section 80: applicants must be National Assembly members; the total-membership denominator must be positive; supporting members cannot exceed total membership; the one-third threshold and 30-day deadline remain explicit. Interim suspension now separately preserves the interests-of-justice and reasonable-prospect conditions, limits the order to all or part of the challenged Act, and confines its duration to the period until the Court decides the application.
+- Strengthened unnumbered Section 81 by making prompt publication an express condition in `ActCommencement.effective`; updated U032 to the prompt-publication proof. U033 continues to record Section 82's conclusive signed-copy evidence and Constitutional Court custody rule. Neither standalone section receives synthetic numbered audit rows.
+- Sections 77–80 have exact audit/queue parity (11/11, 6/6, 9/9 and 8/8), and all declarations resolve. The source-to-model register now points U032 to the new prompt-publication theorem.
+- Full Lean build and all repository validators passed on commit `7d114466dca25b9dd9f02598136fa00a2f405495` ([Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51026752207)); deployment pre-check passed and deployment was skipped ([deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51026753993)).
+- Sections 77–82 remain PARTIAL / HISTORICAL_SOURCE_ONLY. Money-Bill classification doctrine, parliamentary rules, the meaning of substantial proportionality, presidential constitutional-reservation practice, standing and interim-relief applications, prompt-publication timing and current-law reconciliation remain open.
+
+
+## Amendment-status baseline — official-source recheck (22 December 2026)
+
+- Rechecked the Department of Justice constitutional-amendments page. It continues to list eighteen enacted constitutional amendment Acts and separately lists B13-2026 and B37-2026 as Bills; no nineteenth or later enacted Amendment Act appears in that official index.
+- B13-2026 remains listed by Justice as a Bill. Parliament's bill page displays a “Sent for Assent” stage label, but the 11 December 2026 Bills Before Parliament list places B13-2026 among bills before National Assembly committees. The discrepancy is recorded as unresolved; no final passage, assent or enactment is inferred from the stage graphic.
+- B37-2026 remains listed by Justice as a Bill introduced on 2 December 2026. Parliament's 10 December 2026 Order Paper lists it among Bills referred to the Joint Tagging Mechanism. No Gazette enactment or commencement instrument was identified for either Bill. Neither proposal is applied as operative law.
+- Updated `AMENDMENT_REGISTER.md` and `SOURCE_BASELINE.md` with the 22 December status snapshot and primary links to the official Justice page, Parliament's 10–11 December records and the B37-2026 text.
+- The Eighteenth Amendment commencement discrepancy remains open: the Justice Acts index records 26 March 2026, while the proclamation's Gazette publication is 26 June 2026. The register preserves both dates and the interpretive issue.
+- This closes the dated enacted-versus-proposed status recheck, not the wider amendment audit. Chronological replay of all eighteen amendments against every affected Lean declaration, amendment/Gazette hash verification, and independent interpretation of commencement/savings effects remain open.
+
+
+## Full repository verification baseline (22 December 2026)
+
+- The latest full Lean workflow passed on commit `2711700dd7879ef19760fcf0d40093427a868d8f` ([Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51028815832)); the deployment workflow's pre-check passed and the deployment stage was skipped ([deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51028818452)).
+- All 37 Lean build jobs completed successfully. The review-log validator accepted 33 section entries, all explicitly historical-source-only.
+- All fourteen chapter audit validators passed: Chapter 1 (24), Chapter 2 (239), Chapter 3 (22), Chapter 4 (320), Chapter 5 (97), Chapter 6 (288), Chapter 7 (103), Chapter 8 (124), Chapter 9 (84), Chapter 10 (63), Chapter 11 (72), Chapter 12 (7), Chapter 13 (112) and Chapter 14 (24).
+- All fourteen schedule/annexure source files passed bounded audit validation. Schedule 6 has 28 modelled items; Schedules 6A/6B remain lifecycle-only because their substantive text is absent. The all-eighteen amendment source-audit register passed its consistency guard.
+- Repository guards also passed for the 243-section index, the 121 classified unnumbered source spans, the 33-entry Bill of Rights review log, 13-entry Chapter 14 review log, the 21-record Constitutional Court case-law register, the nine-province section 161 enactment inventory, and the separate health-consent/research source register.
+- This is a technical build and traceability baseline, not a finding of complete law, current legal accuracy, factual compliance or independent legal review. All clause records retain PARTIAL / HISTORICAL_SOURCE_ONLY unless separately documented otherwise.
+
+
+## Chronological amendment replay — First to Fifth Amendment Acts (22 December 2026)
+
+- Created `lean/AMENDMENT_REPLAY.tsv` as a provision/effect-level chronological replay matrix, separate from the existing instrument inventory. The first tranche contains 17 ordered effects across Acts 35 of 1997, 65 of 1998, 87 of 1998, 3 of 1999 and 2 of 1999. Each row records Gazette/effective dates, target, amendment operation, subsequent history, current Lean anchor, replay disposition, remaining work and the official primary Act PDF.
+- Verified the First to Fifth Act texts against the published Gazette PDFs. The First Amendment's 4 February 1997 deemed commencement is explicitly distinguished from its 29 August 1997 Gazette publication. The Second to Fifth Acts have no separate commencement clause identified in their texts; the Gazette publication date is recorded as the effective-date baseline, subject to the usual legal qualification.
+- Fixed a Section 196(4)(g) modelling omission: `PublicServiceCommissionFunctions.valid` now includes the additional-powers-by-Act route, and `section196_additional_statutory_powers_require_act_route` proves that it is part of the represented function set. The model does not invent the contents of any empowering Act.
+- Strengthened Section 178(1)(k): the JSC composition model now separately represents participation by the Division Judge President or that officeholder's designated alternate, participation by the provincial Premier or that officeholder's designated alternate, and designation by each corresponding officeholder. Added `section178_one_k_allows_each_officeholder_to_designate_alternate`. The 2001 and 2012 textual substitutions remain in the later replay queue.
+- Aligned Chapter 9 model identifiers with the statutory name “South African Human Rights Commission”, including the institution-specific function structure and cross-reference property. A scan of the Lean module set found no remaining legacy expression as a model identifier.
+- The replay matrix distinguishes historical effects from present rules: the First Amendment's amnesty date and Second Amendment's Schedule 6 item 26 are historical; the Third Amendment's cross-boundary framework and ward restriction are superseded by the Twelfth Amendment; the independent ward-delimitation limb remains; the Fourth Amendment's Schedule 3 tie-break is superseded by the later Fourteenth Amendment rule; and the Fifth Amendment's removal of the FFC full-time requirement is not reintroduced into the current model.
+- Updated `check-amendment-register.py` to validate the exact ordered 17-row first-tranche matrix, required fields, HTTPS primary-source references and explicit treatment of partial model gaps. It also guards the new Section 178, Section 196 and institutional-naming proof anchors.
+- The first five Acts are not marked legally complete. The remaining replay work includes full lineage through later amendments, historical effective-date reconstruction, statutory implementation, subsequent case law, and independent legal review. Amendments Six through Eighteen remain queued for chronological model replay; the Eighteenth Amendment commencement interpretation remains separately unresolved.
+
+- Verification: the first build exposed a shifted tuple projection in an existing Section 178 composition theorem after the new alternate fields were added. The projection was corrected, then the full Lean workflow passed on commit `b56eb0dab9bb504175be86eec730db6766d463cf` ([Lean CI](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51039583949)). All 37 Lean build jobs passed; the amendment-register guard validated all 18 instrument rows and the 17-row replay tranche. The deployment pre-check passed and deployment was skipped ([deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51039585562)).
+22 December 2026 — Seventh Amendment chronological replay
+
+- Continued the effect-level replay from the verified First–Sixth Amendment tranche; no amendment inventory was recreated. Added ten ordered rows (A07-01–A07-10) for all ten operative amending sections of the Seventh Amendment Act 61 of 2001, covering Constitution ss 73, 77, 120, 163, 216, 217, 221, 226, 228 and 230.
+- Verified the signed Act against Government Gazette 22932, published 14 December 2001. The Act’s s 11 delegates commencement to presidential proclamation. Proclamation R32 of 2002 commenced ss 1, 2, 3, 5, 6, 8, 9 and 10 on 26 April 2002; Proclamation 77 of 2003 commenced ss 4 and 7 on 1 December 2003. The replay records those separate effective dates, not the Gazette publication date.
+- Mapped the amendments to existing Lean structures: National and provincial Money-Bill classification/scope/procedure; organised-local-government participation; Treasury transfer-stop safeguards; mandatory preferential-procurement framework; FFC composition and list-participation routes; provincial Revenue Fund framework; provincial surcharge restrictions; and provincial borrowing separately from municipal borrowing under s 230A.
+- The s 230 replay explicitly records removal of the former 12-month repayment requirement and the removal of municipal borrowing from s 230, which remains separately governed by s 230A. The s 163 and s 221 replay rows preserve their later 1 December 2003 commencement.
+- Extended `check-amendment-register.py` to require the ordered 47-effect replay through Amendment Seven, assert the eight 26 April 2002 commencement dates and two 1 December 2003 dates, and check the corresponding Lean anchors.
+- Primary sources: [Seventh Amendment Act 61 of 2001, Government Gazette 22932](https://www.ocj.gov.za/legislation/acts/const7th-2001gg.pdf); [Proclamation R32 of 2002](https://www.polity.org.za/polity/govdocs/proclamations/2002/proc32.html); [Proclamation 77 of 2003, Government Gazette 25792](https://en.wikisource.org/wiki/Page:Government_Gazette_25792.djvu/2).
+- This is a source-linked replay against existing model anchors, not a certification that every predicate exhausts the law or that all later statutory and case-law effects have been reconciled. Amendments Eight to Eighteen remain for chronological replay; the three Sixth Amendment partial model gaps remain explicitly open.
+
+22 December 2026 — Eighth Amendment chronological replay
+
+- Continued the chronological effect replay from Amendments One through Seven. Added seven ordered effects (A08-01–A08-07) for the two operative amending sections and the complete nine-item municipal Schedule 6A, bringing the matrix to 54 effects across the First to Eighth Amendment Acts.
+- Verified Act 18 of 2002 in Government Gazette 23542, published 20 June 2002 and assented to 19 June 2002. The Act contains no separate commencement provision; the effective date is publication day under the Interpretation Act default. The Cape High Court suspended operation on publication day, followed by the Constitutional Court interim order of 4 July 2002.
+- Recorded the Constitutional Court's final order in United Democratic Movement v President (No 2), CCT 23/02, [2002] ZACC 21 (4 October 2002): the Eighth Amendment survived the challenge; Act 22 of 2002 alone was invalidated; the Schedule 6A initial 15-day window was deemed to commence on 8 October 2002, with interim protections continuing through that window. The judicial overlay is kept distinct from the Act's 20 June commencement date.
+- Modelled the historical regime in LocalGovernment.lean: default loss of Council membership; route-specific party-change retention; the conditional 10% threshold (not imposed on the independent ward-candidate route); party merger/subdivision with the 10% threshold only for subdivision; second/fourth-year September windows; one-change and party-discipline constraints; post-window Council continuity and 15-/30-day reconstitution; the judicially adjusted initial window without the 10% threshold; vacancy filling; the section 76(1) schedule-amendment route; and the Schedule 6A → Schedule 6B → repeal lineage.
+- Mapped s 157(1)'s temporary Schedule 6A qualification as historical and later removed by the Fifteenth Amendment. Mapped the s 157(3) in-general proportional-representation standard as a continuing current rule. The Constitutional Court's harmonising interpretation is recorded: s 157(3) concerns the electoral system, not post-election conduct of councillors.
+- Preserved the distinction between the Eighth Amendment's municipal Schedule 6A (renumbered Schedule 6B by the Tenth Amendment and repealed by the Fifteenth) and the separate Schedule 6A inserted by the Tenth Amendment for national/provincial floor-crossing and repealed by the Fourteenth.
+- Extended check-amendment-register.py to require 54 ordered effects, validate the 20 June 2002 Gazette/effective date, preserve the Court-ordered 8 October 2002 initial-window date and the Schedule 6B repeal lineage, and require the new Lean historical-rule anchors.
+- Primary sources: [Eighth Amendment Act 18 of 2002, Government Gazette 23542](https://justice.gov.za/legislation/acts/const8th-2002gg.pdf); [UDM v President (No 2), [2002] ZACC 21](https://www3.saflii.org/za/cases/ZACC/2002/21.html); [Constitutional Court order, Government Notice R.138, Gazette 24301](https://www.gov.za/sites/default/files/gcis_document/201409/24301a0.pdf); [current official Constitution, Schedule 6B annotation](https://www.justice.gov.za/legislation/constitution/SAConstitution-web-eng.pdf).
+- This is an explicit historical replay, not a claim that floor crossing remains lawful today. The temporary Schedule 6B was repealed by the Fifteenth Amendment; the current s 157 model does not revive it. Full Lean CI for this tranche is pending its workflow run; no deployment is claimed.
+- Amendments Nine to Eighteen remain for chronological replay. The three Sixth Amendment partial model gaps, broader current-law and precedent reconciliation, instrument hash verification and independent legal review remain open.
+
+22 December 2026 — Eighth Amendment verification closure
+
+- The first Lean build exposed two proof scripts that projected the second conjunct from conditional propositions without supplying their antecedents. Corrected both the party-change and party-subdivision theorems to introduce the route condition before extracting the 10% result. This preserves the conditional nature of the statutory thresholds rather than weakening the model.
+- Full Lean formalization workflow passed on commit `2920a79d6dc1f70affc43795bfe2c50ac5ba6f1f`: [run 51043909914](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51043909914). The build job completed successfully.
+- The amendment validator passed in the deployment pre-check on the same commit. Deployment itself was skipped; no deployment is claimed. [Deployment workflow](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51043911553).
+- Commencement reasoning is grounded in Interpretation Act 33 of 1957, s 13(1): absent a different date fixed by or under the Act, commencement is the date first published in the Gazette. The Eighth Amendment contains no separate commencement clause and was published on 20 June 2002. [Official Interpretation Act](https://www.gov.za/sites/default/files/gcis_document/201505/act-33-1957.pdf).
 
 Refinement after initial CI review: the 10% calculation now expressly requires the counted councillors to have left the original party during the same qualifying window; the party-reorganisation threshold likewise ties the departing subdivision count to departures during that window. The validator checks both fields. The A08 rows now cite the official Interpretation Act 33 of 1957, s 13(1), as the commencement default supporting 20 June 2002. The final build after this refinement is tracked separately from the earlier successful build.
 
  
-## 22 December 2026 — chronological amendment replay, tranche 5 (Ninth Amendment)
+22 December 2026 — Ninth Amendment chronological replay
 
-- Added three ordered replay effects (A09-01–A09-03) for Constitution s 61(2)(b), s 62(3)(b), and Schedule 3 Part B item 3. The matrix now contains 57 effects across the First to Ninth Amendment Acts.
-- Confirmed Gazette 23544 publication on 20 June 2002 and assent on 19 June 2002. No separate commencement clause appears in the Act; commencement is publication day under Interpretation Act 33 of 1957, s 13(1). The 2005 Citation of Constitutional Laws Act standardised the instrument's short title as the Ninth Amendment Act, although its original Gazette title is Second Amendment Act.
-- Added Lean historical predicates for the four provincial composition-change causes, 30-day NCOP delegation recalculation, the precise day-before replacement-appointment expiry rule, and the Schedule 3 equal-surplus rule (merged-party combined votes and the democratic allocation exception for qualifying new parties that did not contest the last election).
-- Added explicit Fourteenth Amendment lineage: effective 17 April 2009, it deleted s 61(2)(b), removed s 62(3)(b), replaced Schedule 3 Part B item 3 and added item 4. Proclamation R21 of 2009 fixed commencement for 17 April 2009. Current s 61 and s 62 display the relevant paragraphs as omitted. The historical Ninth Amendment mechanism is not treated as present floor-crossing law.
-- Recorded UDM v President (No 2), [2002] ZACC 21: the Constitutional Court dismissed the challenge to the constitutional amendments and invalidated Act 22 of 2002 alone.
-- Updated the commencement audit, amendment register, chronological matrix and validator. CI first exposed an exact-phrase mismatch in the A09-03 validator; after correcting it, a strengthened lineage check required the 17 April 2009 date and Proclamation R21 source on all three rows. A09-03 was corrected to record the effective date expressly. Final Lean CI passed on commit `43fa287d4f362538bc10394a79212d1fb9e387f2` ([run 51046522937](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51046522937)); all 37 build jobs, the 18-instrument source-audit coverage check and the 57-effect replay validator passed. Deployment pre-check passed and deployment was skipped ([run 51046524555](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51046524555)). No deployment is claimed.
-- Remaining chronological replay: Amendments Ten to Eighteen. The three Sixth Amendment partial model gaps, broader current-law and precedent reconciliation, instrument hash verification and independent legal review remain open.
+- Continued the existing effect-level replay; no new amendment inventory was created. Added three ordered rows (A09-01–A09-03) for the Ninth Amendment Act 21 of 2002, extending the matrix to 57 effects across Amendments One to Nine.
+- Verified the official Government Gazette 23544 text: the Act was assented to on 19 June 2002 and published on 20 June 2002. It contains no separate commencement clause; Interpretation Act 33 of 1957, s 13(1), therefore supplies 20 June 2002 as the commencement date. The 2005 Citation of Constitutional Laws Act standardised the Act's short title as the Ninth Amendment Act; the original Gazette heading calls it the Second Amendment Act.
+- Modelled the historical s 61(2)(b) route: party-membership changes, mergers, subdivisions, and subdivision-and-merger events triggered a 30-day recalculation of permanent/special NCOP delegate allocations under national legislation and appointment of permanent delegates on party nominations.
+- Modelled the linked s 62(3)(b) endpoint exactly: the incumbent permanent delegate's term expired on the day before the replacement appointments under s 61(2)(b)(ii) took effect.
+- Modelled Schedule 3 Part B item 3's Ninth Amendment form: equal competing surpluses were ordinarily resolved by descending last-election vote totals, using combined votes for a merged party; where a tied party arose from party-membership changes or subdivision and had not contested the last provincial election, the legislature had to allocate the residual delegates in a manner consistent with democracy.
+- Recorded the Constitutional Court outcome in UDM v President (No 2), [2002] ZACC 21: the challenge to the constitutional amendments was dismissed; Act 22 of 2002 alone was declared invalid. The Ninth Amendment's validity is not conflated with the invalidated Membership Act.
+- Preserved the subsequent Fourteenth Amendment lineage. With effect from 17 April 2009, it removed s 61(2)(b), removed the linked s 62(3)(b) term endpoint, replaced Schedule 3 Part B item 3, and added item 4 for equal vote totals. The current consolidated Constitution marks both paragraphs as omitted and contains the later Schedule 3 rule. The Ninth Amendment predicates are explicitly historical.
+- Added historical Lean structures and proof anchors in `Parliament.lean`; extended the replay matrix, commencement audit, amendment register and validator. The validator now requires all 57 ordered effects, Ninth Amendment date/lineage metadata, and the historical NCOP model anchors.
+- Primary sources: [Ninth Amendment Act 21 of 2002, Gazette 23544](https://www.justice.gov.za/legislation/acts/const9th-2002gg.pdf); [Interpretation Act 33 of 1957, s 13(1)](https://www.gov.za/sites/default/files/gcis_document/201505/act-33-1957.pdf); [UDM v President (No 2), [2002] ZACC 21](https://www3.saflii.org/za/cases/ZACC/2002/21.html); [Fourteenth Amendment Act, Gazette 31791](https://justice.gov.za/legislation/acts/const14th_2008gg.pdf); [Proclamation R21 of 2009, Gazette 32130](https://www.gov.za/sites/default/files/gcis_document/201409/3213021rg9071.pdf); [current official Constitution, ss 61–62 and Schedule 3](https://www.justice.gov.za/legislation/constitution/SAConstitution-web-eng.pdf).
+- Final verification: CI exposed validator-only mismatches while all 37 Lean build jobs compiled: first, the A09-03 expected phrase did not match the Act's wording; then the strengthened lineage guard exposed that A09-03 lacked the Fourteenth Amendment's effective date. Corrected the wording, added the 17 April 2009 commencement date to A09-03, and required all three Ninth Amendment rows to cite Proclamation R21 of 2009. Full Lean CI then passed on commit `43fa287d4f362538bc10394a79212d1fb9e387f2` ([run 51046522937](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51046522937)). All 37 build jobs, the 18-instrument source-audit coverage check and the 57-effect replay validator passed. Deployment pre-check passed; deployment was skipped ([run 51046524555](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51046524555)); no deployment is claimed. Amendments Ten to Eighteen remain for chronological replay; the three Sixth Amendment partial model gaps, wider current-law/precedent reconciliation, source hash verification and independent legal review remain open.
 
  
-## 22 December 2026 — chronological amendment replay, tranche 6 (Tenth Amendment)
+22 December 2026 — Tenth Amendment chronological replay
 
-- Added six ordered replay effects (A10-01–A10-06), extending the matrix to 63 effects across the First to Tenth Amendment Acts.
-- Confirmed Gazette 24597 publication and assent on 19 March 2003. Section 10 required presidential proclamation; Proclamation R22 of 2003, Gazette 24698, fixed commencement at 20 March 2003, consistent with the official Department of Justice chronology.
-- Added historical Lean models for the Tenth Amendment's section 46/105 composition qualification and section 47/106 conditional membership-loss exception; Schedule 6A's 10% member threshold, separate merger/subdivision thresholds, ordinary windows, procedural and party-discipline safeguards, unregistered-party registration consequence, post-window publication and reconstitution, and the initial no-threshold transition.
-- The initial 15-day transitional period following 20 March 2003 is recorded as 21 March–4 April 2003. It is not conflated with the ordinary September windows in the second and fourth 365-day years after a legislature election.
-- Preserved the judicial chronology: UDM v President (No 2), [2002] ZACC 21, declared predecessor ordinary Act 22 of 2002 invalid on 4 October 2002. The Tenth Amendment was enacted later as a constitutional amendment and repealed Act 22; the earlier judgment did not decide the validity of the Tenth Amendment.
-- Recorded the previous Constitution's Schedule 2 changes precisely: vacancy allocation to the party represented by the vacating member using the original or, where applicable, new Schedule 6A item 5(2) list; dissolved-party seats treated as forfeited and reallocated under item 7 or 14; and replacement of item 23A with the rule allowing party-name changes at any time despite ss 47(3)(c) and 106(3)(c). Extended the Schedule 6 Annexure A Lean model and validator to require these details. Also recorded repeal of Act 22 of 2002, deletion of item 9 from the municipal Schedule 6A, and consequential statutory references changing to Schedule 6B.
-- Preserved the separate schedule histories: the Tenth Amendment's national/provincial Schedule 6A was repealed by the Fourteenth Amendment; the Eighth Amendment's municipal Schedule 6A was renumbered Schedule 6B by the Tenth and repealed by the Fifteenth Amendment. Both later repeals took effect on 17 April 2009.
-- Updated the amendment register, commencement audit, replay matrix and validator. CI first exposed a Lean projection error in the reorganisation-threshold theorem and a validator mismatch because the A10-05 operative-effect row did not itself state the calculated 21 March–4 April 2003 dates; both were corrected. The final validator also requires the official Justice commencement chronology, UDM v President (No 2) context, and the extended Schedule 6 Annexure A transition model. Final Lean CI passed on commit `5bef527970ffcaa5b1df0950771ab728df430e41`: all 37 build jobs, all 18 instrument source-audit checks and the 63-effect chronological replay passed ([run 51141842651](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51141842651)). Deployment pre-check passed and deployment was skipped ([run 51141845765](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51141845765)). No deployment is claimed.
-- Remaining chronological replay: Amendments Eleven to Eighteen. The three Sixth Amendment partial model gaps, broader current-law and precedent reconciliation, source hash verification and independent legal review remain open.
-
-
-## 22 December 2026 — chronological amendment replay, tranche 7 (Eleventh Amendment)
-
-- Added four ordered replay effects (A11-01–A11-04), extending the matrix to 67 effects across the First to Eleventh Amendment Acts.
-- Verified Gazette 24744 publication on 11 April 2003 and assent on 9 April 2003. Proclamation R53 of 2003, Gazette 25206, fixed commencement at 11 July 2003; the official Department of Justice amendment chronology confirms that date. The Citation of Constitutional Laws Act 5 of 2005 standardised the short title as the Eleventh Amendment Act.
-- Replayed section 76(4)(b)'s Chapter 13 financial-interest category, expressly capturing the phrase “includes any provision affecting the financial interests of the provincial sphere”. The existing applicability model already represented the category; a clause-level theorem now anchors the amendment's breadth and preserves the Money Bill exclusion.
-- Replayed section 100's clarified constitutional-or-statutory executive-obligation trigger and NCOP process: written notice within 14 days for subsection (1)(b) assumed-responsibility interventions, and termination if the NCOP disapproves within 180 days or has not approved by the end of that period. Added direct proof anchors without broadening the NCOP process to directive-only subsection (1)(a) interventions.
-- Replayed section 103(1)(g)'s substitution of Limpopo for Northern Province. The current province enumeration already used Limpopo; added a historical name-lineage model without creating a spurious additional province.
-- Reconciled the full section 139 replacement against the existing intervention model. Wired the 14-day dissolution set-aside condition into validity and corrected the subsection (7) national fallback antecedent to include the municipality's admitted inability to meet obligations under subsection (5). The corresponding theorem now exposes that route.
-- Updated the amendment replay matrix, validator, Lean models and progress record. The first Lean run exposed an unavailable proof-script tactic; replacing it with an explicit `by_cases` proof resolved the failure. Final Lean CI passed on commit `76de0d71222556b2d3861585057d63b34288bf73` ([run 51143788978](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51143788978)): all 37 build jobs, all 18 instrument source-audit checks and the 67-effect chronological replay validator passed. Deployment pre-check passed and deployment was skipped ([run 51143789980](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51143789980)); no deployment is claimed.
-- Remaining chronological replay: Amendments Twelve to Eighteen. The three Sixth Amendment partial model gaps, wider current-law/precedent reconciliation, source hash verification and independent legal review remain open.
+- Continued the existing effect-level replay; no amendment inventory was recreated. Added six ordered rows (A10-01–A10-06), extending the chronological matrix to 63 effects across Amendments One to Ten.
+- Verified the official Gazette text, Government Gazette 24597, dated 19 March 2003; the Act was assented to on 19 March 2003. Section 10 delegates commencement to presidential proclamation. Proclamation R22 of 2003, Gazette 24698, fixed commencement at 20 March 2003; the Department of Justice's official amendment chronology records that date. The Citation of Constitutional Laws Act 5 of 2005 standardised the instrument's short title as the Tenth Amendment Act.
+- Modelled the Tenth Amendment's distinct national/provincial framework: sections 46(1) and 105(1) made composition subject to Schedule 6A; sections 47(3) and 106(3) created the conditional retention exception for qualifying party changes.
+- Modelled Schedule 6A item 2's 10% threshold for members changing party, counting members who left the nominating party during the same window. Modelled item 3 separately: ordinary merger had no 10% threshold, whereas subdivision and subdivision-and-merger did.
+- Modelled item 4's ordinary windows (1–15 September in the second and fourth 365-day years after election), once-per-window restrictions, written Speaker/party confirmations, prohibition on involuntary party discipline without written consent, and four-month registration consequence for an unregistered new party.
+- Modelled item 5's continuing composition, seven-day party candidate-list submission and seven-day Speaker Gazette notice. Modelled item 6's once-off first 15 days after Schedule commencement without the 10% threshold; calculated the initial window as 21 March–4 April 2003, distinct from the ordinary September windows.
+- Preserved the judicial chronology: UDM v President (No 2), [2002] ZACC 21, declared the predecessor ordinary Membership Act 22 of 2002 invalid on 4 October 2002. The Tenth Amendment was enacted later as a constitutional amendment and repealed Act 22; the UDM judgment did not decide the validity of the later Tenth Amendment.
+- Recorded the consequential transition in the previous Constitution's Schedule 2: the party represented by the vacating member fills the vacancy from the original list or, where applicable, the new Schedule 6A item 5(2) list; seats vacated after party dissolution are treated as forfeited and reallocated under item 7 or 14; and item 23A is replaced with the rule permitting a party to change its name at any time despite ss 47(3)(c) and 106(3)(c). Also recorded repeal of Act 22 of 2002, municipal-law reference changes from Schedule 6A to Schedule 6B, and deletion of item 9 from the former municipal Schedule 6A. Extended the existing Schedule 6 Annexure A model and validator to require these precise vacancy, forfeiture and party-name effects.
+- Preserved the two schedule lineages. The Tenth Amendment's new national/provincial Schedule 6A was repealed by the Fourteenth Amendment, effective 17 April 2009. The Eighth Amendment's municipal Schedule 6A was amended and renumbered Schedule 6B by the Tenth Amendment, then separately repealed by the Fifteenth Amendment, also effective 17 April 2009. Current official Constitution annotations confirm both lineages.
+- Added historical Lean structures and proof anchors in Parliament.lean; updated the chronological replay, amendment register, commencement audit and validator. The validator now requires 63 ordered effects, Tenth Amendment commencement and supersession metadata, the 10%/merger distinction, the initial transition dates and the historical model anchors.
+- Primary sources: [Tenth Amendment Act 2 of 2003, Gazette 24597](https://justice.gov.za/legislation/acts/const10th-2003gg.pdf); [official Department of Justice amendment chronology](https://www.justice.gov.za/legislation/constitution/amendments.html); [Citation of Constitutional Laws Act 5 of 2005](https://www.gov.za/documents/citation-constitutional-laws-act); [Fourteenth Amendment Act](https://justice.gov.za/legislation/acts/const14th_2008gg.pdf); [Fifteenth Amendment Act](https://justice.gov.za/legislation/acts/const15th_2008gg.pdf); [Proclamation R21 of 2009, Gazette 32130](https://www.gov.za/sites/default/files/gcis_document/201409/3213021rg9071.pdf); [current official Constitution](https://www.justice.gov.za/legislation/constitution/SAConstitution-web-eng.pdf).
+- Final verification on commit `5bef527970ffcaa5b1df0950771ab728df430e41`: all 37 Lean build jobs passed; the validator passed source-audit coverage for all 18 enacted amendment instruments and the 63-effect replay through Amendment Ten ([CI run 51141842651](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51141842651)). CI initially exposed a Lean projection error in the reorganisation-threshold theorem and a validator requirement for explicit initial-window dates in A10-05; both were corrected. The final validator also requires the official Justice commencement chronology, UDM v President (No 2) context, and the extended Schedule 6 Annexure A transition model. Deployment pre-check passed; deployment was skipped ([run 51141845765](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51141845765)); no deployment is claimed. Amendments Eleven to Eighteen remain for chronological replay; the three Sixth Amendment partial model gaps, broader current-law/precedent reconciliation, source hash verification and independent legal review remain open.
 
 
-## 22 December 2026 — chronological amendment replay, tranche 8 (Twelfth Amendment)
+22 December 2026 — Eleventh Amendment chronological replay
 
-- Added five ordered replay effects (A12-01–A12-05), extending the chronological matrix to 72 effects across the First to Twelfth Amendment Acts.
-- Verified Gazette 28364 publication on 23 December 2005 and assent on 22 December 2005. Preserved the split commencement: section 103(3) commenced on publication under section 5(2); the remainder commenced on 1 March 2006 under Proclamation R8 of 2006.
-- Replayed the substitution of section 103(1)–(2): nine provinces, with geographical areas now defined as the aggregate municipal-area maps listed in Schedule 1A. Kept the actual map corpus as a source dependency rather than manufacturing geometric boundaries.
-- Corrected the Schedule 1A source model. The prior boolean could encode only the Eastern Cape's Map 3 reference and omitted Gauteng's Map 4 and North West's Map 5 references. Replaced it with an optional Schedule 1 map number and recorded all three references; added a proof that all three occur.
-- Replayed section 103(3)(a)–(b)'s consequence-measures power and the temporal separation between advance enactment/implementation of an implementing Act and later transfer of provincial functions, assets, rights, obligations, duties or liabilities. Added an explicit split-commencement model and proof anchor.
-- Replayed deletion of section 155(6A)'s former interprovincial municipal-boundary route and section 157(4)(b)'s related ward restriction. Added historical-only models. Distinguished these constitutional deletions from the separate statutory repeal and municipal realignment under Act 23 of 2005.
-- Recorded the precise Matatiele litigation. Matatiele I, [2006] ZACC 2, rejected the Municipal Demarcation Board usurpation argument but left procedural validity open. Matatiele II, [2006] ZACC 12, invalidated only the part transferring the former Matatiele Local Municipality from KwaZulu-Natal to the Eastern Cape for failure to facilitate public involvement, and suspended the invalidity order for 18 months. The Thirteenth Amendment later corrected the relevant Schedule 1A boundary determination after a renewed process. The Twelfth Amendment as a whole was not invalidated.
-- Updated the validator for all 72 effects, exact commencement split, historical municipal route deletion, all three Schedule 1 map references and the limited judicial invalidity history. Lean CI passed on commit `1b8755cfe47105082afc651af82937fe17d6989d` ([run 51145832938](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51145832938)): all 37 build jobs, all 18 instrument source-audit checks and the 72-effect chronological replay validator passed. Deployment pre-check passed and deployment was skipped ([run 51145838417](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51145838417)); no deployment is claimed.
-- Remaining chronological replay: Amendments Thirteen to Eighteen. The three Sixth Amendment partial model gaps, broader current-law/precedent reconciliation, source hash verification and independent legal review remain open.
-
-
-## 22 December 2026 — chronological amendment replay, tranche 9 (Thirteenth Amendment)
-
-- Added A13-01 and A13-02 for the separate Schedule 1A substitutions of the Eastern Cape and KwaZulu-Natal determinations. The replay now contains 74 ordered effects across Amendments One to Thirteen.
-- Verified Act 23 of 2007, Gazette 30597, published 14 December 2007 and assented to 13 December 2007. The Act has no separate delayed commencement provision; the official Justice chronology records commencement on publication, 14 December 2007.
-- Formalised the two province-specific Schedule 1A substitutions. The map lists in the 2007 Act reproduce the original Twelfth Amendment map references exactly: Eastern Cape Map 3 of Schedule 1 plus Maps 6–11 of Schedule 2; KwaZulu-Natal Maps 22–32 of Schedule 2. The legal operation is fresh substitution and re-enactment after Matatiele II, not a new cartographic allocation.
-- The B24-2007 memorandum explains why both provinces' entries were re-enacted: the KZN legislature's original public-involvement defect could have wider knock-on effects for constitutional provisions referring directly to KZN, and the connected Eastern Cape provisions were also re-enacted. It records that the new Bill had to be processed afresh; that publication for public comment and submission to provincial legislatures were required under section 74(5); that both affected legislatures' approval was required under section 74(8); and that both had to facilitate public involvement under section 118(1)(a). Added an explicit Lean model of these procedural requirements. The model does not purport to replace an independent audit of the underlying hearings and voting records.
-- Formalised the narrow Matatiele II order: former Matatiele Local Municipality KZ5a3 transfer only; KZN failure to facilitate public involvement under sections 118(1)(a) and 74(8); 18-month suspension to 18 February 2008; and the Thirteenth Amendment's commencement on 14 December 2007 before expiry. The model expressly excludes a claim that the whole Twelfth Amendment was invalidated.
-- Updated A12-05's subsequent history to make the distinction between the narrow judicial invalidity and fresh 2007 re-enactment explicit, including that the map lists themselves were textually identical.
-- Updated the validator for the 74-effect chronology, dates, map lists, identical-text re-enactment, Bill process requirements and Matatiele remedy. CI first exposed an unavailable `Decidable` instance in a quantified proposition proof; replaced it with concrete proofs for the two province records and explicit simplification. The first successful Lean run passed on commit `eb3013e5d9e78fee6fed91ff7310138d770c9502` ([run 51148825426](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51148825426)): all 37 build jobs, all 18 instrument source-audit checks and the 74-effect replay validator passed. CI also identified an unrelated unused section 146 proof binder; renamed it with an underscore to remove the warning. Final current-master Lean CI passed on commit `029113f2776f87a8253b3cea5e436509f316f18d` ([run 51149335643]): all 37 build jobs, all 18 instrument source-audit checks and the 74-effect replay validator passed without Lean warnings. Deployment pre-check passed and deployment was skipped ([run 51149337565](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51149337565)); no deployment is claimed.
-- Remaining chronological replay: Amendments Fourteen to Eighteen. The three Sixth Amendment partial model gaps, broader current-law/precedent reconciliation, source hash verification and independent legal review remain open.
+- Continued the existing effect-level replay; no new instrument inventory was created. Added four ordered effects (A11-01–A11-04), extending the matrix to 67 effects across Amendments One to Eleven.
+- Verified the official Gazette text: Constitution of the Republic of South Africa Second Amendment Act, 2003 (Act 3 of 2003), Government Gazette 24744, published 11 April 2003 and assented to 9 April 2003. Section 5 required presidential proclamation. Proclamation R53 of 2003, Gazette 25206, fixed commencement at 11 July 2003; the Department of Justice amendment chronology records the same date. The Citation of Constitutional Laws Act 5 of 2005 standardised the short title as the Eleventh Amendment Act.
+- Replayed section 76(4)(b): a Chapter 13 Bill falls within section 76(1) where it includes any provision affecting the financial interests of the provincial sphere. The existing Section76Applicability model already contained the relevant financial-interest category; added a clause-level theorem making the Eleventh Amendment's breadth explicit while preserving the Money Bill exclusion.
+- Replayed section 100: the amendment's heading and trigger, written notice to the NCOP within 14 days for subsection (1)(b) interventions, and termination if the NCOP disapproves within 180 days or has not approved by the end of that period. The existing NationalProvincialIntervention model already represented the operative procedure; added direct proof anchors for the 14-day notice and the 180-day approval condition. The notice/approval process remains limited to assumed-responsibility interventions under subsection (1)(b), not directive-only intervention under subsection (1)(a).
+- Replayed section 103(1)(g): “Northern Province” became “Limpopo”. The current nine-province enumeration already used Limpopo; added a compact historical name-lineage type and proofs, without treating the former name as a current or additional province.
+- Reconciled the substituted section 139(1)–(8) model against its separate ordinary, exceptional-dissolution, budget-failure and financial-recovery pathways. Wired the existing 14-day dissolution set-aside field into the validity predicate. Corrected the national fallback trigger so that it also covers the subsection (5) route where a municipality admits inability to meet its obligations and the provincial executive cannot, does not, or inadequately exercises the relevant powers. Added the amended trigger to the proof anchor.
+- Updated the replay matrix and validator for all four effects, Gazette and commencement dates, the section 76 “includes any provision” scope, section 100 notice/approval periods, Limpopo lineage and section 139 admitted-inability fallback.
+- Primary sources: [Eleventh Amendment Act 3 of 2003, Gazette 24744](https://justice.gov.za/legislation/acts/const11th-2003gg.pdf); [Department of Justice amendment chronology](https://www.justice.gov.za/legislation/constitution/amendments.html); [Proclamation R53 of 2003, Gazette 25206](https://en.wikisource.org/wiki/Commencement_of_the_Constitution_of_the_Republic_of_South_Africa_Second_Amendment_Act%2C_2003); [Citation of Constitutional Laws Act 5 of 2005](https://www.gov.za/documents/citation-constitutional-laws-act).
+- The first Lean run exposed one proof-script tactic unavailable in the repository's Lean environment; replaced it with an explicit `by_cases` proof. The final Lean workflow passed on commit `76de0d71222556b2d3861585057d63b34288bf73` ([run 51143788978](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51143788978)): all 37 build jobs passed, all 18 instrument source-audit checks passed, and the 67-effect replay validator passed. The deployment pre-check passed and deployment was skipped ([run 51143789980](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51143789980)); no deployment is claimed. Amendments Twelve to Eighteen remain for chronological replay; the three Sixth Amendment partial model gaps, broader current-law and precedent reconciliation, instrument hash verification and independent legal review remain open.
 
 
-## 22 December 2026 — chronological amendment replay, tranche 10 (Fourteenth Amendment)
+22 December 2026 — Twelfth Amendment chronological replay
 
-- Added seven ordered replay effects (A14-01–A14-07), extending the chronological matrix to 81 effects across the First to Fourteenth Amendment Acts.
-- Verified the Act was assented to on 6 January 2009 and published in Government Gazette 31791 on 9 January 2009. Proclamation R21, published in Gazette 32130 on 16 April 2009, fixed commencement for 17 April 2009.
-- Replayed sections 61(2) and 62(3): removed the Ninth Amendment's party-composition-change reallocation and replacement-appointment term endpoint, preserving the post-election 30-day allocation, national-legislation split and party-nomination requirements.
-- Replayed sections 105(1) and 106(3)(c): removed the national/provincial Schedule 6A qualification and party-membership exception. Explicitly distinguished this Schedule 6A from the municipal Schedule 6A renumbered Schedule 6B by the Tenth Amendment and repealed separately by the Fifteenth Amendment.
-- Replayed Schedule 3 Part B items 3–4: descending last-election votes for equal-surplus allocation; the democratic allocation exception for qualifying new parties that did not contest the last election; and the separate democratic tie-break where equal-surplus parties also recorded equal votes.
-- Added source-bounded Lean models and theorem anchors in Parliament.lean and Schedules.lean, and extended the amendment replay validator to require all seven effects, exact dates, source references and proof anchors.
-- Final Lean CI passed on commit `36b7506ad0411ee4d1ee6feb95d4569167b65418` ([run 51150833537](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51150833537)): the Lean build and all repository guards, including the 18 instrument source-audit checks and 81-effect chronological replay validator, passed. Deployment pre-check passed and deployment was skipped ([run 51150834382](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51150834382)); no deployment is claimed.
-- Remaining chronological replay: Amendments Fifteen to Eighteen. The three Sixth Amendment partial model gaps, broader current-law/precedent reconciliation, source-hash verification and independent legal review remain open.
+- Added five ordered effects (A12-01–A12-05), extending the replay matrix to 72 effects across the First to Twelfth Amendment Acts. The provision-level source audit inventory was already complete for all 18 enacted instruments; this work continues the effect-level replay and does not recreate that inventory.
+- Verified the official Act: Constitution Twelfth Amendment Act of 2005, Act 5 of 2005, Government Gazette 28364, published 23 December 2005 and assented to 22 December 2005. Section 5(2) made section 103(3) effective on publication. Proclamation R8 of 2006 fixed 1 March 2006 for the rest of the Act, expressly excluding section 1 insofar as it inserted section 103(3). The replay matrix and validator preserve this split.
+- Replayed section 103(1)–(2): the nine-province list and the new geographical-area rule based on the aggregate municipal-area maps referenced in Schedule 1A. The model continues to treat the map corpus as a source dependency rather than inventing geographic polygons.
+- Corrected the Schedule 1A map-reference model. The previous notice1998Schedule1Map3Referenced flag could represent only Map 3 and therefore failed to record the Act's Map 4 reference for Gauteng and Map 5 reference for North West. Replaced it with an optional Schedule 1 map number and explicitly recorded Map 3 (Eastern Cape), Map 4 (Gauteng) and Map 5 (North West); added a proof that all three references are present. The Schedule 2 map-number lists remain separately recorded.
+- Replayed section 103(3)(a)–(b), effective 23 December 2005: Parliament may legislate for legal, practical and other consequences of constitutional provincial-area redetermination within a reasonable time; the implementing Act may be enacted and implemented before the constitutional amendment takes effect, but transfers of provincial functions, assets, rights, obligations, duties or liabilities under it may occur only after the amendment takes effect. Added an explicit split-commencement model and proof anchor while retaining the existing transfer-timing theorem.
+- Replayed deletion of section 155(6A), which removed the constitutional route for a municipal boundary to extend across provincial boundaries subject to provincial concurrence and national legislative authorisation. Replayed deletion of section 157(4)(b), the related rule prohibiting a ward within such a municipality from crossing the provincial boundary. Added historical-only models for both former rules. The companion Cross-boundary Municipalities Laws Repeal and Related Matters Act 23 of 2005 separately repealed statutory mechanisms and dealt with consequential municipal realignment; its effects are not misattributed to the constitutional Act.
+- Judicial treatment is recorded precisely. Matatiele Municipality v President (No 1), [2006] ZACC 2, rejected the claim that Parliament had usurped the Municipal Demarcation Board's boundary function, but left the procedural validity question open. Matatiele Municipality v President (No 2), [2006] ZACC 12, later invalidated only the part of the Twelfth Amendment transferring the former Matatiele Local Municipality from KwaZulu-Natal to the Eastern Cape, because KwaZulu-Natal had failed to facilitate public involvement under sections 118(1)(a) and 74(8). The order was suspended for 18 months. The Thirteenth Amendment subsequently corrected the Eastern Cape/KwaZulu-Natal Schedule 1A determination after a renewed process. The Twelfth Amendment as a whole and its general map-based framework were not invalidated.
+- Updated the replay matrix and validator for the five effects, exact commencement split, deleted former interprovincial municipal routes, Schedule 1A map references, and narrow Matatiele judicial history.
+- Primary sources: [Twelfth Amendment Act 5 of 2005, Gazette 28364](https://justice.gov.za/legislation/acts/const12th-2005gg.pdf); [Proclamation R8 of 2006](https://en.wikisource.org/wiki/Commencement_of_the_Constitution_Twelfth_Amendment_Act_of_2005); [Matatiele (No 1), [2006] ZACC 2](https://www3.saflii.org/za/cases/ZACC/2006/2.html); [Matatiele (No 2), [2006] ZACC 12](https://www3.saflii.org/za/cases/ZACC/2006/12.html); [Thirteenth Amendment Act 23 of 2007](https://justice.gov.za/legislation/acts/const13th-2007gg.pdf); [Cross-boundary Municipalities Laws Repeal and Related Matters Act 23 of 2005](https://www.cogta.gov.za/cgta_2016/wp-content/uploads/2022/08/Cross-boundary-Municipalities-Laws-Repeal-and-Related-Matters-Act-No-23-of-2005.pdf).
+- Final Lean CI passed on commit `1b8755cfe47105082afc651af82937fe17d6989d` ([run 51145832938](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51145832938)): all 37 build jobs passed, all 18 instrument source-audit checks passed, and the 72-effect chronological replay validator passed. Deployment pre-check passed and deployment was skipped ([run 51145838417](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51145838417)); no deployment is claimed. Amendments Thirteen to Eighteen remain for chronological replay; the three Sixth Amendment partial model gaps, broader current-law and precedent reconciliation, source hash verification and independent legal review remain open.
 
 
-## 22 December 2026 — chronological amendment replay, tranche 11 (Fifteenth Amendment)
+22 December 2026 — Thirteenth Amendment chronological replay
 
-- Added A15-01–A15-05, extending the ordered replay to 86 effects across Amendments One to Fifteen.
-- Recorded assent (6 January 2009), Gazette publication (9 January 2009, GG 31792) and proclamation commencement (17 April 2009 under Proclamation R22, GG 32130) as distinct events.
-- Replayed sections 46(1) and 47(3)(c), removing the residual National Assembly Schedule 6A qualification and party-departure exception after the Fourteenth Amendment's national/provincial Schedule 6A repeal.
-- Replayed section 157(1) using the Act's exact "Subject to Schedule 6A" wording. The record expressly notes that the municipal schedule had been renumbered Schedule 6B by the Tenth Amendment; the source wording is not silently corrected.
-- Replayed section 158(3), requiring municipal-council vacancies to be filled under national legislation. The model does not speculate about the contents of the implementing legislation.
-- Replayed the repeal of municipal Schedule 6B, keeping it distinct from national/provincial Schedule 6A repealed by the Fourteenth Amendment. Both commenced 17 April 2009.
-- Added Lean models/proof anchors in Parliament.lean, LocalGovernment.lean and Schedules.lean, plus validator checks for all five effects, source references, dates, statutory wording and schedule lineage. An initial validator run exposed an imprecise A15-03 lineage phrase; the register wording was corrected to state explicitly that the municipal schedule was renumbered Schedule 6B.
-- Primary sources: [Fifteenth Amendment Act, Gazette 31792](https://www.justice.gov.za/legislation/acts/const15th_2008gg.pdf); [Proclamation R22, Gazette 32130](https://www.gov.za/documents/notices/constitution-fifteenth-amendment-act-commencement-16-apr-2009); [Justice schedule annotations](https://www.justice.gov.za/legislation/constitution/sch.html).
-- Remaining chronological replay: Amendments Sixteen to Eighteen. The three Sixth Amendment partial model gaps, broader current-law/precedent reconciliation, source-hash verification and independent legal review remain open.
+- Added two ordered effects (A13-01 and A13-02), extending the chronological replay to 74 effects across the First to Thirteenth Amendment Acts. The existing provision-level source audit coverage for all 18 enacted instruments remains unchanged; this is the next effect-level replay tranche.
+- Verified the official Constitution Thirteenth Amendment Act 23 of 2007, Government Gazette 30597, published 14 December 2007 and assented to 13 December 2007. The Act contains no separate delayed commencement clause; the official Department of Justice amendment chronology records commencement on publication, 14 December 2007.
+- Replayed section 1's two Schedule 1A substitutions separately: the Eastern Cape determination (Map 3 of Schedule 1 and Maps 6–11 of Schedule 2 to Notice 1998 of 2005) and the KwaZulu-Natal determination (Maps 22–32 of Schedule 2). The replacement map lists are textually identical to the Twelfth Amendment's original Schedule 1A entries. The Thirteenth Amendment's legal effect is therefore fresh constitutional substitution and re-enactment following the Matatiele procedural defect, not a new cartographic allocation or newly drawn boundary.
+- The Bill memorandum (B24-2007, published in Gazette 29910 on 25 May 2007) expressly explains why both provinces' Schedule 1A entries were substituted: although the Matatiele II order was framed around the former Matatiele municipality, the KZN legislature's failure to facilitate public involvement could have knock-on effects for other constitutional boundary changes referring directly to KwaZulu-Natal; those changes also affected the Eastern Cape. The memorandum says the amendment had to be processed afresh, that both provincial legislatures' approval was required under section 74(8), and that both legislatures had to facilitate public involvement under section 118(1)(a) when considering the re-enacted provisions. It also records that the Bill was published for public comment and submitted to provincial legislatures under section 74(5). The model records these as stated process requirements, not as an independently audited transcript of every hearing or vote.
+- Formalised the two substitutions and proved that both province entries are replaced while their Schedule 1 / Schedule 2 map references remain unchanged. This avoids a misleading inference that the Thirteenth Amendment changed the cartographic boundary allocation.
+- Formalised the Matatiele II judicial chronology: judgment 18 August 2006; the invalidated transfer was the former Matatiele Local Municipality designated KZ5a3; the defect was KwaZulu-Natal's failure to facilitate public involvement under sections 118(1)(a) and 74(8); the invalidity order was suspended for 18 months (to 18 February 2008); the Thirteenth Amendment commenced 14 December 2007, before that suspension expired. The judgment did not invalidate the whole Twelfth Amendment.
+- Updated A12-05's subsequent-history statement to distinguish the narrow KZ5a3 invalidity from the later fresh substitutions, and to state that the 2007 map lists reproduce the original Twelfth Amendment map allocations.
+- Updated the replay validator for 74 ordered effects, the two 14 December 2007 commencement dates, the exact map lists, the identical-text/re-enactment distinction, and the limited Matatiele remedy.
+- Primary sources: [Constitution Thirteenth Amendment Act 23 of 2007, Gazette 30597](https://justice.gov.za/legislation/acts/const13th-2007gg.pdf); [Constitution Thirteenth Amendment Bill B24-2007 and memorandum](https://www.gov.za/sites/default/files/gcis_document/201409/b24-07.pdf); [Matatiele Municipality v President (No 2), [2006] ZACC 12](https://www3.saflii.org/za/cases/ZACC/2006/12.html); [Department of Justice amendment chronology](https://www.justice.gov.za/legislation/constitution/amendments.html); [current Schedule 1A annotations](https://www.justice.gov.za/legislation/constitution/SAConstitution-web-eng.pdf).
+- CI initially exposed an unavailable `Decidable` instance in a quantified proof over propositions; replaced it with concrete proofs for the two substituted province records, with explicit simplification. The first successful Lean workflow passed on commit `eb3013e5d9e78fee6fed91ff7310138d770c9502` ([run 51148825426](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51148825426)): all 37 build jobs passed, all 18 instrument source-audit checks passed, and the 74-effect chronological replay validator passed. CI also identified an unrelated unused section 146 proof binder; renamed it with an underscore to remove the warning. The final current-master Lean workflow passed on commit `029113f2776f87a8253b3cea5e436509f316f18d` ([run 51149335643](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51149335643)): all 37 build jobs, all 18 instrument source-audit checks and the 74-effect replay validator passed without Lean warnings. Deployment pre-check passed and deployment was skipped ([run 51149337565](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51149337565)); no deployment is claimed. Amendments Fourteen to Eighteen remain for chronological replay; the three Sixth Amendment partial model gaps, broader current-law and precedent reconciliation, source hash verification and independent legal review remain open.
+
+
+22 December 2026 — Fifteenth Amendment chronological replay
+
+- Added five ordered replay effects (A15-01–A15-05), extending the chronological matrix to 86 effects across the First to Fifteenth Amendment Acts.
+- Verified the Constitution Fifteenth Amendment Act of 2008: assented to 6 January 2009, published in Government Gazette 31792 on 9 January 2009. Section 6 delegates commencement to presidential proclamation; Proclamation R22, published in Gazette 32130 on 16 April 2009, fixed commencement for 17 April 2009.
+- Replayed sections 46(1) and 47(3)(c): removed the residual Schedule 6A qualification from National Assembly composition and the remaining party-departure exception from National Assembly membership-loss rules. These are consequential and residual-text changes following the Fourteenth Amendment's repeal of the national/provincial Schedule 6A, not a revival of floor-crossing.
+- Replayed section 157(1) exactly as enacted: removed the words "Subject to Schedule 6A" from the Municipal Council composition provision. The Act's wording is preserved even though the municipal schedule had been renumbered Schedule 6B by the Tenth Amendment; the source text is not silently corrected.
+- Replayed the insertion of section 158(3): vacancies in a Municipal Council must be filled in terms of national legislation. The model records the constitutional allocation to national legislation and does not invent the contents of the implementing procedure.
+- Replayed repeal of Schedule 6B, preserving its lineage as the municipal schedule inserted by the Eighth Amendment and renumbered by the Tenth Amendment. It remains distinct from national/provincial Schedule 6A, repealed by the Fourteenth Amendment; both repeals commenced on 17 April 2009.
+- Added source-bounded Lean models and theorem anchors in Parliament.lean, LocalGovernment.lean and Schedules.lean. Extended the replay validator to require all five effects, exact publication/commencement dates, the official Act and Proclamation R22 sources, the statutory Schedule 6A wording in section 157, the national-legislation vacancy rule and distinct schedule lineage. The first validator run caught a wording mismatch in the A15-03 explanatory lineage field; the source-led wording was made explicit as 'renumbered Schedule 6B' rather than weakening the validator.
+- Primary sources: [Constitution Fifteenth Amendment Act of 2008, Gazette 31792](https://www.justice.gov.za/legislation/acts/const15th_2008gg.pdf); [Proclamation R22 of 2009, Gazette 32130](https://www.gov.za/documents/notices/constitution-fifteenth-amendment-act-commencement-16-apr-2009); [Department of Justice schedule annotations](https://www.justice.gov.za/legislation/constitution/sch.html).
+- Remaining chronological replay: Amendments Sixteen to Eighteen. The three Sixth Amendment partial model gaps, broader current-law/precedent reconciliation, source-hash verification and independent legal review remain open. No claim of current-law completeness or independent legal validation is made.
 
 22 December 2026 — Sixteenth Amendment chronological replay
 
@@ -836,229 +3263,370 @@ Refinement after initial CI review: the 10% calculation now expressly requires t
 
 
 
-## 22 December 2026 — consolidated progress and documentation audit
+## 23 December 2026 — Section 9 subsection architecture and obligation separation
 
-- Closed the chronological amendment replay at 101 effects across all eighteen enacted constitutional amendment Acts. A18-01/A18-02 represent the two section 6 substitutions in the Eighteenth Amendment; the 26 March/26 June 2026 commencement discrepancy remains explicitly qualified.
-- Closed A06-02, A06-03 and A06-04 at clause-model level. Section 52(2), section 54 and section 58(1) now have explicit model/proof anchors checked by the replay validator. A06-04's change kind is recorded as substitution of introductory words, rather than a whole-provision substitution.
-- Audited and corrected the amendment register's obsolete statement that only the first five amendments had been replayed. The register now distinguishes the instrument inventory and replay matrix from a complete provision-by-provision historical redline.
-- Reconciled top-level project summaries and the formalisation status documentation with the actual current coverage counts and the amendment milestone. Updated repository inventory and the reconnaissance audit to identify remaining assurance work.
-- The 33-file historical English source corpus remains pinned by Git blob ID. That does not yet constitute a complete cryptographic provenance register for all Gazette instruments, proclamations, consolidated texts, translations and case-law sources.
-- Verification boundary: the latest documentation commit must pass the Lean workflow before this tranche is marked CI-verified. A successful build validates compilation and configured guards, not legal correctness or completeness. No deployment is claimed.
-
-## Remaining priority order
-
-1. Continue the Chapter 2 clause-by-clause semantic audit from sections 7–39, then proceed to the Preamble and Chapter 1 in constitutional order.
-2. Reconcile each amendment effect to every affected current declaration and transitional provision; the 101-row instrument replay is not itself an exhaustive declaration-lineage proof.
-3. Expand source provenance/hash coverage beyond the 33 pinned English Markdown files.
-4. Integrate binding precedent as bounded, separately typed propositions and validate the case-law register.
-5. Complete schedule/annexure semantic audits, translation provenance and independent legal review.
+- Began the ordered Section 9 tranche against the pinned English source span in `en/02.md` (lines 24–28) and the official Department of Justice constitutional text.
+- Added a five-constructor `Section9Subsection` catalogue, with separate proofs of its five-entry length, duplicate freedom and constructor completeness. The catalogue records the five textual components without collapsing their legal functions.
+- Added `Section9ProhibitionRoute` to keep the State prohibition in subsection (3) distinct from the person prohibition in subsection (4). This is a textual route classification, not a final determination of the legal classification of every public or private actor.
+- Added `Section9FourCompositeObligation` to make the subsection (4) person-prohibition record and national-legislation duty independently addressable. A concrete logical separation witness proves that the person-level prohibition can hold in the formal inputs while the separate enactment component is false; this demonstrates non-entailment only and is expressly not a factual finding about South African legislation. Enactment and the stated preventive/prohibitory purpose remain separate inputs.
+- Added duplicate-free and constructor-completeness proofs for all sixteen expressly listed subsection (3) grounds. The catalogue is expressly non-exhaustive because the constitutional text uses "including".
+- Updated all five Section 9 rows in `CHAPTER2_CLAUSE_AUDIT.tsv` and the corresponding five remediation-queue rows with the new Lean anchors and the bounded semantic explanation. All five rows remain PARTIAL / HISTORICAL_SOURCE_ONLY; no doctrinal, current-law or factual closure is claimed.
+- The existing models for subsection (1)'s three guarantees, subsection (2)'s permissive advancement measures, subsections (3)–(4)'s separate prohibitions, and subsection (5)'s rebuttable listed-ground presumption were retained.
+- Verification limitation: the GitHub Actions run lookup returned no push-triggered workflow for the API-created audit commits. No Lean build or CI pass is claimed for this tranche. A full integrated Lean build and repository guards remain required before treating the code changes as verified.
+- Next: execute the full Lean build and audit validators; then review Section 9 authority and model assumptions, especially the meaning of "person", the relationship between listed and analogous grounds, substantive unfairness, multi-ground analysis, section 36 interaction and the legal effect/adequacy of the national legislation.
 
 
-## Section 9 — Equality: initial structural tranche (23 December 2026)
+23 December 2026 — Section 9 foundational equality authority integration
 
-The five subsection structures are now explicitly catalogued and machine-checked for distinctness and constructor completeness. The model preserves the different textual routes: subsection (3)'s State prohibition; subsection (4)'s person prohibition; and subsection (4)'s separate mandatory national-legislation obligation. The sixteen expressly named subsection (3) grounds have duplicate-free and constructor-completeness proofs, but remain a non-exhaustive catalogue.
-
-The five clause-audit rows and their remediation-queue counterparts now point to the new declarations. This is a structural formalisation milestone only. All five rows remain PARTIAL / HISTORICAL_SOURCE_ONLY. The next acceptance gate is a successful full Lean build and all repository validators, followed by bounded authority review of the meaning of "person", substantive unfairness, analogous grounds, multi-ground analysis, section 36 interaction, and the implementation/adequacy of the required national legislation. No factual compliance or current-law conclusion is implied.
-
-
-## Section 9 — foundational equality authorities (23 December 2026)
-
-The first authority-integration tranche adds bounded models for the Harksen discrimination sequence, the Van Heerden section 9(2) remedial-measure test, and National Coalition's substantive-equality propositions. The case-law register and validator now include all three decisions, and all five Section 9 clause audit/remediation records point to the relevant declarations. Detailed analysis and limitations are in [Section 9 authority review](lean/SECTION9_AUTHORITY_REVIEW.md).
-
-Acceptance remains blocked. All five Section 9 rows remain PARTIAL / HISTORICAL_SOURCE_ONLY, and the new Lean code has not yet been compiled or run through repository guards. The next work must resolve the potential overlap between State actors under section 9(3) and "person" under section 9(4), the meaning of person, intersectional discrimination, section 36 interaction, and the implementation and adequacy of the legislation contemplated by section 9(4). No semantic closure or current-law certification is implied.
-
-
-## Section 9 — later equality authority and route-specific analysis (23 December 2026)
-
-Added bounded models for *Mahlangu*'s distinction between combined section 9(1)/(3) claims and section 9(3)-only claims, its intersectional impact analysis, *Daniels*' vertical/horizontal equality and section 8(2) limits, *Pillay*'s Equality Act statutory route and section 14 factors, and *King*'s non-final section 36 caution. The case-law register now contains 28 authorities (20 targeted proposition models, one interpretive-lineage model, seven initial references). See [Section 9 authority review](lean/SECTION9_AUTHORITY_REVIEW.md).
-
-Acceptance remains open: all five Section 9 rows remain PARTIAL / HISTORICAL_SOURCE_ONLY. A new full Lean build and repository guard run is required. PEPUDA post-April-2024 currency, opinion-level attribution in *Mahlangu*, section 8(2) treatment of public/juristic persons, and later treatment of *King* remain unresolved.
+- Reviewed the foundational equality authorities *Harksen v Lane* [1997] ZACC 12, *Minister of Finance v Van Heerden* [2004] ZACC 3 and *National Coalition for Gay and Lesbian Equality v Minister of Justice* [1998] ZACC 15 against their reported judgments and pinpoint paragraphs.
+- Added a bounded Harksen sequence: differentiation/rational connection; specified-ground discrimination versus the objective dignity/comparable-serious-impact threshold for an unspecified ground; and the distinct unfairness inquiry, including complainant proof and impact for an unspecified ground. The interim-Constitution origin is explicitly preserved; later section 9 application is separately noted.
+- Added the Van Heerden majority's three cumulative section 9(2) requirements: disadvantaged target class; design to protect or advance; and promotion of equality. A diagnostic witness records the majority's rejection of strict necessity as an additional condition. The separate concurrence is not merged into the main judgment.
+- Added National Coalition's bounded substantive-equality propositions: equal concern and respect, non-uniformity, and no use of difference as a basis for exclusion, marginalisation, stigma or punishment.
+- Added all three authorities to the case-law register with pinpoints, primary-source links, integration status and limitations. Expanded the case-law register validator from 21 to 24 records and added mandatory checks for the three new authority/model links.
+- Updated all five Section 9 clause-audit and remediation-queue entries with the relevant authority anchors. The five rows remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Created `lean/SECTION9_AUTHORITY_REVIEW.md` as the detailed authority and limitation record.
+- Audit finding retained as OPEN: the current actor model routes State discrimination to subsection (3) and non-State conduct to subsection (4). The constitutional text's different addressees do not, without further authority, justify assuming those categories are mutually exclusive. The meaning of "person", including juristic persons and organs of state, requires a separate legal review before changing the model.
+- Verification limitation: local Lean tooling is absent and a repository clone failed because GitHub network access was unavailable. No `lake build`, repository guard pass or CI pass is claimed. The new code and validator changes remain uncompiled/unexecuted until a workflow run is observed.
+- Next: resolve actor overlap and the meaning of "person"; integrate intersectionality and section 36 authority; assess the PEPUDA implementation duty and the legal effect of the Equality Act; then strengthen the model before attempting semantic closure.
 
 
+23 December 2026 — Section 9 authority verification follow-through
 
-## Section 9 — opinion-level correction and actor-capacity model (23 December 2026)
-
-Corrected the attribution of *Mahlangu* para 157 to Jafta J's dissent, while retaining Victor AJ's majority intersectionality analysis at paras 73–93. Corrected *Daniels*: Madlanga J's majority paras 38–41 supply the contextual section 8(2) horizontal-application analysis; Jafta J's paras 156–162 are dissenting reasoning. Added separate Lean models and validator assertions for both opinions. Replaced the exclusive State/non-State actor enum with independent actor capacities and a multi-source section 9(3)/(4) route representation. All five Section 9 rows remain PARTIAL / HISTORICAL_SOURCE_ONLY. PEPUDA's official consolidation linked by Government remains dated 3 April 2024; no current-law completeness claim is made. Full Lean and guard workflow must rerun after these changes.
-
-
-
-## Section 9 — opinion attribution, actor overlap and King route distinction (23 December 2026)
-
-Corrected *Mahlangu* and *Daniels* majority/dissent attribution; represented the contextual section 8(2) majority analysis separately from Jafta J's dissent in *Daniels*; replaced exclusive State/non-State actor categories with independent capacities and multi-route applicability; and separated *King* Jafta J majority reasoning from Victor AJ's concurrence on statutory subsidiarity. The 28-record case-law register and all five Section 9 audit/queue rows were updated. Full Lean and repository guards passed in [workflow run 3542](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51186758027), including all 37 Lean targets. The deployment pre-check passed, but the actual deploy job was skipped; no deployment is claimed. All five Section 9 rows remain PARTIAL / HISTORICAL_SOURCE_ONLY. PEPUDA/EEA boundary, statutory currency, later treatment, actor meaning and fact-sensitive application remain open.
+- GitHub Actions run 51183944501 compiled all 37 Lean build targets successfully, including `SouthAfricaConstitution.Rights`; the new Section 9 definitions and proofs are therefore Lean-kernel accepted.
+- The first full workflow then stopped at `check-case-law-register.py`, not at Lean compilation or a Section 9 clause-audit check. The validator's record count had been updated to 24, but its aggregate status tuple still expected the prior 13 targeted / 1 lineage / 7 initial distribution. The actual, intentional distribution is 16 / 1 / 7 after adding the three targeted equality authorities.
+- Corrected the stale aggregate expectation to 16 / 1 / 7. The complete workflow must rerun from the new commit; no repository-guard pass is yet claimed.
 
 
-## Section 9(3) — ground-to-discrimination formalisation audit (23 December 2026)
+23 December 2026 — Section 9 later-authority integration and rationality-route correction
 
-The Section 9(3) State-claim model no longer accepts an unconstrained `discriminationOccurred` proposition. Each pleaded ground must correspond exactly to a `HarksenGroundAssessment`; discrimination is derived from at least one assessment satisfying the listed-ground or analogous-ground test. The model now has explicit proofs for matching ground coverage, qualifying assessment, direct and indirect mode representability, and a negative unlisted-ground example where the dignity/comparable-serious-impact threshold is absent. Unfairness remains separate, and the Section 9(5) presumption has not yet been integrated into the State-claim type. All five Section 9 rows remain PARTIAL / HISTORICAL_SOURCE_ONLY. Full Lean CI passed on commit `503f8f9ffd0b65e48f8a2a4ed902cf462187963b` (run [51253342663](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51253342663)): all 37 targets and configured repository guards passed. The deployment pre-check passed, but the actual deployment job was skipped; no deployment is claimed.
+- Reviewed *Mahlangu v Minister of Labour* [2020] ZACC 24, *Daniels v Scribante* [2017] ZACC 13, *Pillay* [2007] ZACC 21 and *King NO v De Jager* [2021] ZACC 4 against the reported judgments, including the relevant pinpoint passages.
+- Corrected a material Harksen-model ambiguity: `HarksenClaimBasis` now distinguishes a combined section 9(1)/(3) claim, for which the preliminary rationality inquiry applies, from a claim confined to section 9(3), for which *Mahlangu* para 157 says that preliminary stage is inapposite.
+- Added `MahlanguIntersectionalImpactAssessment` to preserve multiple grounds, their interaction, structural/historical disadvantage and group/person impact. The register separates the para 157 route proposition from the intersectionality discussion at paras 73–93 and explicitly flags opinion-level attribution for further audit.
+- Added `DanielsHorizontalEqualityPrinciple` for vertical and horizontal equality, the negative nature of the section 9(4) private-person duty and section 8(2)'s context-dependent natural/juristic-person application.
+- Added `PillayEqualityActRoute` and `EqualityActSection14Assessment` to distinguish an Equality Act cause of action from direct constitutional claims and to keep the statutory fairness factors separate from the constitutional Harksen analysis.
+- Added `KingSection36Observation` to record the section 9(4)/section 36 caution at paras 140–141 without converting the Court's expressed doubt into a definitive universal holding. *King*'s statement that section 9(4) prohibits every person, including a testator, is recorded separately.
+- Added four authorities to `CASE_LAW_REGISTER.tsv`; expanded the register validator to require 28 records and the 20 targeted / 1 interpretive-lineage / 7 initial-reference distribution, with checks for the four new model links.
+- Updated all five Section 9 clause audit rows and all five remediation rows with the new authority anchors and revised semantic gaps. The records remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Expanded `SECTION9_AUTHORITY_REVIEW.md` with detailed authority summaries, opinion/holding limitations, statutory currency caveats and the revised actor-scope analysis.
+- Statutory currency caveat: the South African Government Act page points to a PEPUDA consolidation updated to 3 April 2024. That does not establish the absence of later amendments or commencement instruments by the present review date. No complete post-April-2024 currency certification is claimed.
+- Verification: fresh integrated Lean build and repository guards are required after these commits. No CI pass is claimed until the new workflow run completes successfully.
+- Next: complete opinion-level audit of *Mahlangu*; refine actor capacity and section 8(2) applicability for public/juristic persons; verify PEPUDA's current consolidated text and commencement/amendment history; review later treatment of *King* and the boundaries of section 36; then apply the resulting model to clause-specific test cases.
 
 
-## Section 9(5) — ground-scoped listed-ground presumption (23 December 2026)
+23 December 2026 — CI guard correction
 
-Added `Section9FiveGroundClaim` and `Section9FiveGroundAssessment`
-to connect the Section 9(5) listed-ground presumption to the Section 9(3)
-Harksen ground assessment without an independent discrimination Boolean.
-Each pleaded listed ground must have a matching assessment. Discrimination
-is derived from that assessment; the unfairness presumption is scoped to
-the same ground and is rebutted only by a fairness finding for that ground.
-The new proofs cover matching assessment coverage, same-ground
-discrimination, same-ground rebuttal, and a counterexample showing that
-fairness on one ground does not transfer to a distinct ground.
+- The integrated Lean build completed successfully across all 37 jobs, including `Rights.lean`.
+- The first full guard run then failed only in the newly added Daniels case-law assertion: the validator expected the literal phrase "s 8(2)", while the register correctly used "Section 8(2)". Corrected the validator to match the register's explicit wording; no legal or model condition was relaxed.
+- Lean also emitted one unused-parameter warning in the new Pillay theorem. Removed the redundant parameter. The theorem still proves that an unchallenged Equality Act claim is determined within the statutory framework; the implication is represented directly.
+- All other guards reached before the Daniels assertion passed, including source baseline, section 7 matrices, case-law register structure, and the Section 9 chapter audit. A fresh workflow run is required to establish the complete guard result after these corrections.
 
-Updated `lean/THEOREM_DEPENDENCIES.md` and the dependency guard. The
-legacy single-event Section 9(5) abstraction remains for compatibility; the
-new ground-scoped structure is the multi-ground representation. The
-unlisted-ground Harksen threshold and claimant's separate unfairness burden
-remain distinct and are not imported into the listed-ground presumption.
 
-This work is not yet CI-verified. All five Section 9 clause records remain
-PARTIAL / HISTORICAL_SOURCE_ONLY; no current-law completeness or legal
-acceptance is claimed. Next: compile the Lean module, run all 37 targets and
-repository guards, correct any failures, then inspect whether the new
-ground-scoped presumption should be composed directly into the Section 9(3)
-and Section 9(4) claim wrappers without collapsing their separate routes.
+23 December 2026 — Section 9 opinion-attribution and actor-capacity correction
+
+- Audited the complete reported opinions in *Mahlangu* [2020] ZACC 24. Victor AJ's majority is paras 1–131; Jafta J's dissent is paras 132–182; Mhlantla J concurs separately. The intersectionality analysis at paras 73–93 is in the majority. The route-specific rationality formulation at para 157 is Jafta J's dissent, not a majority holding. Renamed the model to `MahlanguJaftaDissentClaimBasis`, rewrote the case-law register pinpoints/proposition/limitations, and updated the validator to enforce opinion attribution.
+- Audited *Daniels* [2017] ZACC 13. Madlanga J's majority at paras 38–41 describes a contextual section 8(2) inquiry and does not categorically exclude positive private duties; the nature of the duty is relevant but not dispositive. Jafta J's paras 156–162 are dissenting; paras 158–159's negative-duty-only account must not be attributed to the majority. Split the Lean representation into `DanielsMadlangaMajorityHorizontalApplication` and `DanielsJaftaDissentHorizontalEqualityPrinciple`, and updated the register and guard.
+- Corrected the prior mutually exclusive actor enum. `DiscriminationActor` now records State capacity, natural-person status, juristic-person status, section 9(4) person classification and section 8(2) applicability independently. `DiscriminationClaim.prohibitionSources` can represent both section 9(3) and section 9(4) routes where the legal classification supports both. The model does not presume every State entity is necessarily a section 9(4) person.
+- Updated all five Section 9 clause-audit rows and corresponding remediation-queue entries to remove the former single-source actor assumption and cite the corrected majority/dissent models. All five remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Checked the official South African Government PEPUDA page. It lists amendments through the Judicial Matters Amendment Act 15 of 2023 and links to a consolidated text updated to 3 April 2024. No later amendment was identified in the official listing checked, but the consolidation is not current through 23 December 2026; no post-April-2024 completeness certification is claimed.
+- The preceding Lean workflow (run 51185096334) built all 37 targets successfully, including Rights.lean, but failed at the case-law validator. The failure was the validator's case-sensitive search for lower-case "section 8(2)" while the register uses "Section 8(2)". Corrected the guard to compare the limitations field case-insensitively. A fresh workflow is required; this correction has not yet been CI-verified.
+- Next: run the complete Lean build and all guards; continue the opinion-level review of equality authorities; resolve the section 9(4) meaning of "person" and section 8(2) applicability for State/juristic actors; complete PEPUDA amendment/commencement provenance; and formalise representative fact/evidence-sensitive claims. Independent South African legal review remains required.
+
+
+23 December 2026 — Lean compiler feedback and correction
+
+- The first build after the opinion/actor refactor failed in `Rights.lean`, not in a repository guard. The compiler identified a duplicated consecutive doc-comment before `DiscriminationActor`, and an invalid theorem attempting to use a proposition-valued field as though the proposition itself were a proof.
+- Removed the obsolete comment and removed the invalid tautological theorem. The section 8(2) applicability remains an independent proposition-valued field on the actor record; it is not converted into a proved fact by the model.
+- Removed the corresponding obsolete theorem anchor from the five Section 9 audit rows and synchronised all five remediation rows.
+- A fresh Lean workflow is required for the corrected source. No compile or guard pass is claimed until that run completes.
+
+
+23 December 2026 — second Lean compiler correction
+
+- The next build isolated one remaining syntax defect: an obsolete comment describing the *Mahlangu* paragraph 157 proposition as a general Court clarification remained immediately before the replacement dissent-specific docstring. Lean rejected the consecutive doc comments.
+- Removed the obsolete comment. The dissent-specific declaration and its explicit attribution remain intact. The prior type error is also resolved; no other compiler error was reported in that run.
+- A fresh build is now required against the corrected file. The opinion attribution and actor-capacity changes remain unverified until the new workflow passes.
+
+
+23 December 2026 — Section 9 authority and actor-capacity tranche: verification closure
+
+- Corrected the two opinion-attribution defects identified in *Mahlangu* and *Daniels*. The rationality-route statement at *Mahlangu* para 157 is Jafta J's dissent; its intersectionality analysis at paras 73–93 is Victor AJ's majority. In *Daniels*, Madlanga J's majority at paras 38–41 provides the contextual section 8(2) inquiry; Jafta J's paras 156–162 contain the narrower negative-duty-only dissent.
+- Replaced the exclusive State/non-State actor enum with independent State, natural-person, juristic-person, section 9(4) person-status and section 8(2) applicability inputs. The route list can represent section 9(3) and section 9(4) simultaneously where the legal classification supports both; no blanket conclusion is made about every State entity.
+- Added separate *King* models: Jafta J's majority common-law public-policy route (para 41), the majority's section 9(4)/section 36 caution (paras 132–141), and Victor AJ's separate concurrence on Equality Act subsidiarity (paras 191–200). The case-law register, validator, Section 9 audit and remediation queue now preserve these distinct opinions.
+- PEPUDA source review: the official Justice/Government consolidated record lists the Judicial Matters Amendment Act 15 of 2023 as the latest listed amendment and records commencement on 3 April 2024. No later amendment appears in the official consolidated record checked; that record does not independently certify the absence of every later Gazette or commencement instrument through the present date.
+- Verification: Lean formalisation workflow run 51186758027 completed successfully. All 37 Lean targets compiled; the case-law register validated at 28 records (20 targeted proposition models, one interpretive-lineage model, seven initial references); all Chapter 2 audit and remediation guards passed; the broader repository guard suite passed. Deployment pre-check succeeded, but the actual deploy job was skipped; no deployment is claimed. No legal completeness or independent counsel review is implied by CI.
+- All five Section 9 clause rows remain PARTIAL / HISTORICAL_SOURCE_ONLY. Next work: formalise the PEPUDA/Employment Equity Act boundary under PEPUDA section 5(3), verify current amendments and commencement for both statutes, resolve the precise meaning of "person" for State/juristic actors, review later treatment of *Mahlangu*, *Daniels* and *King*, and construct fact/evidence-sensitive test cases. Independent South African legal review remains necessary.
+
+
+## Section 9(5) — ground-scoped presumption (23 December 2026)
+
+Implemented a multi-ground Section 9(5) model in `Rights.lean`.
+`Section9FiveGroundClaim` requires exact correspondence between pleaded
+listed grounds and per-ground assessments. Each assessment derives
+discrimination from its matching `HarksenGroundAssessment`; no
+independent discrimination Boolean is accepted. The presumption is
+calculated per ground from that ground's discrimination finding and its own
+unrebutted fairness assessment. A fairness finding on one ground cannot
+rebut another ground's presumption. The existing single-event abstraction
+is retained for compatibility but is not the multi-ground model.
+
+Added theorem-dependency documentation and CI source guards for the new
+proof anchors. This is a structural formalisation milestone only: it does
+not establish evidence, causation, substantive fairness, or the outcome of
+any real dispute. The Section 9 clause audit remains open and no clause is
+being marked complete pending compilation, full CI and independent legal
+review.
 
 
 ## Section 9(3)–(5) — integrated ground-specific prohibition route (23 December 2026)
 
-Implemented `Section9IntegratedGroundAssessment` and `Section9IntegratedClaim` in `lean/SouthAfricaConstitution/Rights.lean`. The new claim abstraction composes the per-ground Harksen discrimination assessment with the relevant unfairness route and actor prohibition capacity. Listed grounds use the Section 9(5) presumption; unlisted grounds retain a separate claimant-established unfairness premise. State status and Section 9(4) person status remain independent and may overlap.
+Added `Section9IntegratedGroundAssessment` and `Section9IntegratedClaim` to connect the Section 9(5) ground-scoped listed-ground presumption to the Section 9(3)/(4) prohibition architecture. The integrated model evaluates unfairness separately for each ground: listed grounds use the Section 9(5) discrimination-plus-unrebutted-fairness route; unlisted grounds retain the claimant's separate unfairness burden. It also retains independent State-actor and Section 9(4) person-route inputs, including the possibility that both routes apply.
 
-Added theorem anchors covering listed-ground presumption composition, unlisted-ground burden preservation, actor-route necessity and the requirement that a prohibited claim contain a specific ground assessment establishing both discrimination and unfairness. The older Section 9(3) and Section 9(4) structures remain unchanged pending a deliberate compatibility/migration audit; this milestone does not claim that all existing wrappers have been migrated.
+Added theorem anchors for listed/unlisted route separation, preservation of the unlisted claimant burden, actor-route necessity, and ground-specific unfairness in a prohibited claim. This is a new integrated structural abstraction; existing `Section9ThreeStateClaim` and `Section9FourPersonClaim` compatibility structures have not been silently reinterpreted. The next audit must decide whether to migrate those wrappers or retain them as clause-specific views over the integrated claim.
 
-Verification is pending. Section 9 clause audit statuses remain PARTIAL / HISTORICAL_SOURCE_ONLY. No conclusion is made about evidential sufficiency, case-specific horizontal applicability, substantive fairness or legal completeness.
+No clause status is promoted. The five Section 9 clause rows remain PARTIAL / HISTORICAL_SOURCE_ONLY pending full compilation, validators, authority review and independent legal review.
 
 
-## Section 9 integration — compatibility boundary and route overlap (23 December 2026)
+### Compatibility boundary clarified (23 December 2026)
 
-Clarified in source and theorem documentation that `Section9ThreeStateClaim` and `Section9FourPersonClaim` are coarse-grained compatibility views; they do not encode same-ground unfairness and must not be treated as the ground-sensitive multi-ground model. The integrated claim is the ground-sensitive abstraction. Its State and Section 9(4) route predicates are now separately named, and a theorem confirms that both can apply concurrently. Added a theorem that established fairness defeats the listed-ground unfairness presumption. Extended the theorem-dependency source guard.
+The older `Section9ThreeStateClaim` and `Section9FourPersonClaim` wrappers are now explicitly documented in source as coarse-grained compatibility views, not ground-sensitive multi-ground models. The integrated claim exposes independent State and Section 9(4) route predicates, with a proof that both can apply concurrently. Added a proof that established fairness defeats the Section 9(5) presumption for the corresponding listed ground. CI theorem-source guards were extended accordingly. These changes do not migrate or delete the compatibility wrappers.
 
-The compatibility wrappers remain in place pending a deliberate migration audit. No Section 9 clause status is promoted.
 
+### Migration audit — legacy subsection wrappers (23 December 2026)
 
-## Section 9 — legacy wrapper migration audit (23 December 2026)
+The legacy wrappers were inspected against the integrated claim's required data and invariants. Neither admits a semantics-preserving total conversion as currently defined:
 
-Audited `Section9ThreeStateClaim` and `Section9FourPersonClaim` against `Section9IntegratedClaim`. A semantics-preserving total adapter is not available from the legacy fields: the State wrapper lacks discriminator/actor data and only has claim-level unfairness; the person wrapper lacks actor-capacity data and ground-linked Harksen assessments, while its discrimination and unfairness propositions are independent. No fabricated defaults or silent reinterpretation were introduced. Future migration requires clause-specific grounded records or explicit caller-supplied assessment/evidence links and preservation theorems. The two constitutional routes remain distinct. The failed 3653 Lean build was traced to two ineffective `simp` contradiction steps and corrected; a fresh full CI run is required. All Section 9 clause rows remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- `Section9ThreeStateClaim` has an affected person, ground list, exact Harksen assessment correspondence and a claim-level unfairness proposition. It has no discriminator value or `DiscriminationActor` record. The integrated type requires both. More importantly, its free-standing `unfair` proposition cannot be assigned to any particular ground assessment without adding a new ground-indexed premise. Supplying an arbitrary actor/discriminator or copying `unfair` to every ground would invent facts or strengthen/weaken the claim.
+- `Section9FourPersonClaim` has discriminator and target values and a ground list, but no actor-capacity classification, no Harksen assessment list, and independent claim-level `discriminationOccurred`/`unfair` propositions. Exact ground mapping alone cannot prove that the old discrimination proposition is equivalent to any assessment-derived discrimination conclusion, nor can the old unfairness proposition be assigned to the same ground.
 
+Accordingly, no implicit or total adapter is sound. The wrappers remain source-compatible legacy views and are not canonical for multi-ground outcomes. A future migration should introduce clause-specific grounded records (or require explicit caller-supplied evidence/assessment correspondence) and prove one-way preservation theorems before replacing existing constructors. The Section 9(3) and Section 9(4) statutory routes must remain separately visible; the generic integrated claim's route disjunction must not erase their clause-specific scope.
 
-## Section 9 — actor-bound clause-specific grounded claims (23 December 2026)
+This is a structural type audit, not a conclusion about the legal meaning of "State", "person", or the evidential burdens in a particular case.
 
-Added an actor-bound ground-sensitive base claim and distinct Section 9(3) State-route and Section 9(4) person-route wrappers. The discriminator's actor classification is now resolved by identity through a classification function, preventing an unrelated actor record from supplying the route. Both wrappers retain same-assessment discrimination/unfairness correspondence and require their own statutory route. Legacy wrappers and the generic integrated model remain unchanged. The actor classification itself remains an explicit legal input. Fresh CI verification is pending; Section 9 clause statuses remain PARTIAL / HISTORICAL_SOURCE_ONLY.
 
+### Lean build failure and correction (23 December 2026)
 
-## Section 9(4) — section 8(2) horizontal-application separation (23 December 2026)
+Workflow 3653 reached the Rights module and failed at the two branches of `section9_integrated_claim_requires_actor_route`: `simp` made no progress when asked to contradict the actor's false and true Boolean equalities. Replaced those ineffective simplifier calls with explicit equality elimination. The earlier 3653 failure remains recorded; the corrective commit requires a fresh full workflow.
 
-Refined the actor-bound grounded claim to store one case-specific discriminatorActor record rather than a classifier function. Kept the section 9(4) prohibition route distinct from section 8(2) horizontal applicability: enforceability on the person route requires both the same-ground section 9(4) prohibition conditions and an explicit case-specific section 8(2) applicable-extent finding. Added proof anchors for the non-entailment of horizontal applicability from person status and for the exact conjunction defining enforceability.
 
-This avoids both errors: treating private-person status as sufficient to establish horizontal applicability, and silently folding section 8(2) into the definition of the section 9(4) prohibition route. The section 8(2) assessment remains contextual and right-specific. Lean verification is pending; Section 9 statuses remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+### Actor-bound Section 9 claim layer (23 December 2026)
 
+Added `Section9ActorBoundGroundedClaim`. Its actor-classification function is keyed by person identity; the discriminator's classification is obtained by applying that function to the actual discriminator. This closes a gap in the earlier integrated abstraction, which carried an actor classification alongside a discriminator but did not bind the two.
 
-## Harksen — evidence-linked unspecified-ground unfairness assessment (23 December 2026)
+Added distinct `Section9ThreeGroundedClaim` and `Section9FourGroundedClaim` wrappers. Each requires its own route proof. Both reuse per-ground Harksen/fairness assessments, while their prohibited predicates remain route-specific. The shared unfair-discrimination condition requires the same assessment to establish discrimination and unfairness.
 
-Added HarksenUnspecifiedGroundIntegratedAssessment to compose the qualifying objective threshold for an unspecified ground with the distinct claimant-borne unfairness inquiry. The model explicitly records impact consideration and the claimant's establishment of unfairness, and ties the discrimination proposition to the same Harksen ground assessment. Added proof anchors and theorem-dependency guards.
+Proof anchors:
+- `section9_3_grounded_claim_uses_discriminator_actor`
+- `section9_3_grounded_prohibition_requires_ground_specific_unfair_discrimination`
+- `section9_4_grounded_claim_uses_discriminator_actor`
+- `section9_4_grounded_prohibition_requires_ground_specific_unfair_discrimination`
+- `section9_grounded_routes_remain_independent`
+- `section9_grounded_no_state_route_no_section9_three_prohibition`
+- `section9_grounded_no_person_route_no_section9_four_prohibition`
 
-This is an intermediate milestone, not a completed migration: Section9IntegratedGroundAssessment still contains the older free-standing unlistedGroundUnfairnessEstablished proposition, and the new evidence-bearing assessment is not yet consumed by Section9ActorBoundGroundedClaim. Next work is to integrate the new assessment into the ground-specific claim path and prove that listed-ground Section 9(5) treatment remains unaffected. Latest CI verification is pending.
+This is an additional grounded layer, not a silent rewrite of the legacy wrappers or earlier integrated abstraction. Actor classification remains an explicit legal input; the model does not decide whether a real actor is the State or a person for subsection (4). This layer does not decide evidential sufficiency, horizontal applicability, or substantive unfairness. The clause-specific wrappers are the preferred representation for new Section 9(3)/(4) claims; the generic integrated type remains useful for comparative route reasoning but does not itself bind actor classification to discriminator identity.
 
-- [x] **Section 9 evidence-bearing ground assessment migration:** introduced
-  `Section9EvidenceGroundAssessment` and
-  `Section9EvidenceActorBoundClaim`. Unlisted-ground unfairness now has an
-  evidence-bearing route requiring the same Harksen assessment, impact
-  consideration and claimant-established unfairness; listed-ground
-  section 9(5) treatment is preserved. Initial implementation is committed
-  directly to `master`; CI verification and migration of downstream callers
-  remain outstanding. Earlier integrated claim structures are retained as
-  compatibility views and must not be mistaken for the new canonical path.
+Fresh full CI verification is pending.
 
-- [x] **Section 9 clause-wrapper migration:** the Section 9(3) and 9(4)
-  grounded clause wrappers now consume `Section9EvidenceActorBoundClaim`.
-  Added ground-specificity and clause actor-route theorem anchors and added
-  them to the dependency guard. The earlier actor-bound and integrated
-  assessment structures remain as compatibility types pending a complete
-  downstream consumer audit. CI verification is pending.
 
-- [x] **Section 9 evidence-boundary coverage:** added proof anchors ensuring
-  unlisted-ground unfairness cannot be established without impact
-  consideration and claimant-established unfairness, and that fairness on a
-  distinct ground does not rebut an existing ground-specific unfairness
-  finding. Dependency guard updated; CI pending.
+### Actor-bound proof correction (23 December 2026)
 
+The first build of the new actor-bound layer exposed the same Lean proof-shape issue previously encountered in the integrated route guard: a Boolean equality hypothesis is a proposition, not a function that can be applied to the opposite route hypothesis. Replaced both ineffective applications with explicit construction and elimination of the contradiction false = true. The failed run is retained in CI history; the corrected source requires a fresh full build.
 
-## Section 9 — evidence-bearing clause-wrapper migration verified (23 December 2026)
 
-Completed the migration of the clause-specific Section 9(3) and 9(4) grounded wrappers to `Section9EvidenceActorBoundClaim`. Listed-ground treatment continues to use the same-ground section 9(5) presumption; unlisted-ground unfairness requires an integrated Harksen assessment tied to the exact parent ground assessment, including impact consideration and claimant-established unfairness. The State and person actor routes remain separate, and section 8(2) horizontal applicability remains an additional, independent condition for enforceability on the person route.
+### Section 9 actor classification and section 8(2) boundary (23 December 2026)
 
-The first migration build exposed a declaration-order and documentation-comment defect. Both were corrected in commit `8b713c263e16c44b0ad71736b4f0de1783cd5ecc`. Full Lean CI passed in [workflow 51260098765](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51260098765): all 37 build jobs and all configured repository guards succeeded. The theorem-dependency guard, source-baseline checks, chapter/clause validators, amendment replay checks, generated-report checks and placeholder scan all passed.
+Refined Section9ActorBoundGroundedClaim to store one explicit discriminatorActor record alongside the discriminator, rather than a classifier function over all persons. The generic Section9IntegratedClaim remains unchanged; the actor-bound type is the case-specific representation.
 
-A repository-wide audit covered all 17 Lean files. No consumers of the superseded actor-bound/integrated types or the migrated wrappers were found outside `Rights.lean`. The older structures remain as internal compatibility representations and for existing theorem anchors; retirement is deferred pending a separate internal API/declaration audit.
+Separated the section 9(4) prohibition route from the section 8(2) horizontal-application inquiry. prohibitedOnPersonRoute requires person status and same-ground unfair discrimination. enforceableOnPersonRoute adds the distinct, case-specific section8TwoHorizontalApplicability proposition. This preserves the distinction between being a person for section 9(4) and whether the relevant right binds that private actor to the relevant extent under section 8(2).
 
-This is a verified formalisation/build milestone only. All five Section 9 clause audit rows remain PARTIAL / HISTORICAL_SOURCE_ONLY. The milestone does not certify legal correctness, source currency, PEPUDA's current status, evidential sufficiency, factual application, section 36 justification or constitutional compliance. No deployment is claimed.
+Added proofs that person status alone does not entail section 8(2) applicability and that the enforceability predicate is exactly the conjunction of the prohibition route and the applicable-extent finding. The Lean build and theorem guard must be rerun against this refinement. No case-specific horizontal conclusion or clause-status promotion is claimed.
 
 
-## Section 9 — wrapper declaration-order regression guard (23 December 2026)
+### Harksen unlisted-ground composition and corrective build (23 December 2026)
 
-Extended the theorem-dependency validator to check declaration order for both evidence-bearing clause wrappers and to assert that their stored claim uses `Section9EvidenceActorBoundClaim`. This converts the declaration-order failure encountered during migration into a repeatable CI guard. It passed the full Lean workflow in [run 51260421760](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51260421760), including all 37 build jobs and configured repository checks.
+The previous Lean run (51257713093) failed in Rights.lean because the section 9 actor-bound route predicates had been duplicated during the section 8(2) refinement. Removed the duplicate declarations and silenced the unused proof parameter. Corrective commit: 7dfae43.
 
+Added HarksenUnspecifiedGroundIntegratedAssessment. It composes the Harksen objective ground qualification with the separate unfairness assessment, and an equality invariant ties the latter's discrimination proposition to the Harksen assessment. The support predicate retains the impact inquiry and the claimant's burden. Added three theorem anchors and extended the theorem-dependency guard.
 
-## Section 9 — internal compatibility declaration retirement (23 December 2026)
+Important limitation: the new assessment type is not yet wired into Section9IntegratedGroundAssessment or Section9ActorBoundGroundedClaim. The old free-standing unlistedGroundUnfairnessEstablished proposition therefore remains in the current integrated claim path. The next migration must replace that escape hatch with the evidence-bearing type and update constructors/proofs without weakening listed-ground Section 9(5) treatment. CI for the latest commits is pending.
 
-Completed the remaining internal API audit of the actor-bound compatibility structure. Its only remaining consumers were two section 8(2) theorem signatures; both now consume `Section9EvidenceActorBoundClaim`, and the superseded `Section9ActorBoundGroundedClaim` structure plus its duplicate route/accessor definitions have been removed. The theorem-dependency guard now rejects reintroduction of the retired type and verifies the migrated theorem signatures.
+## 23 December 2026 — Section 9 evidence-bearing unlisted-ground path
 
-Renamed and strengthened the cross-ground boundary theorem so its conclusion explicitly preserves both propositions: unfairness on one ground and fairness on a distinct ground can coexist. This establishes independence of per-ground records, not an evidential or legal conclusion.
+Added `Section9EvidenceGroundAssessment` and
+`Section9EvidenceActorBoundClaim` in `Rights.lean`.
 
-The coarse `Section9IntegratedGroundAssessment` / `Section9IntegratedClaim` model remains as a historical compatibility abstraction with existing theorem anchors. The older `Section9ThreeStateClaim` / `Section9FourPersonClaim` wrappers also remain; their current fields do not permit semantics-preserving total migration. All five Section 9 clause audit rows remain PARTIAL / HISTORICAL_SOURCE_ONLY. Full Lean and repository-guard verification is pending for this cleanup.
+The evidence-bearing ground record now:
+- preserves the listed-ground section 9(5) presumption route;
+- requires an actual integrated Harksen unlisted-ground assessment for an
+  unlisted-ground unfairness finding;
+- requires that assessment to refer to the exact same
+  `HarksenGroundAssessment` as the parent ground record; and
+- derives claimant-borne unfairness from the impact-consideration and
+  complainant-established-unfairness fields, rather than accepting an
+  unrelated free-standing proposition.
 
+The new actor-bound claim consumes these evidence-bearing assessments and
+continues to distinguish the section 9(4) person route from section 8(2)
+horizontal applicability.
 
-## Section 9 — compatibility declaration retirement verified (23 December 2026)
+**Compatibility limitation:** the earlier
+`Section9IntegratedGroundAssessment` and
+`Section9ActorBoundGroundedClaim` remain in place for compatibility and
+still expose the older coarse-grained proposition. They are not the new
+canonical evidence-bearing path. Migration of downstream callers and eventual
+retirement of the compatibility path remain outstanding.
 
-Retired the superseded `Section9ActorBoundGroundedClaim` after migrating its two remaining theorem consumers to `Section9EvidenceActorBoundClaim`. The cross-ground independence theorem now explicitly retains both the unfairness proposition on one ground and fairness on another. Updated the dependency guard to reject reintroduction of the retired type and to check the migrated section 8(2) theorem signatures. Corrected source comments so the older integrated model and legacy wrappers are not described as the canonical evidence-bearing path.
+The theorem-dependency guard is being extended for the new proof anchors.
+CI verification for the implementation commit is pending at the time of this
+entry; no deployment is claimed.
 
-Full Lean CI passed on commit `b4b312fc9bb0277f38eb11765895035878ac66a6` in [workflow 51261062863](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51261062863). The deployment pre-check succeeded, but the actual deployment job was skipped. All five Section 9 clause audit rows remain PARTIAL / HISTORICAL_SOURCE_ONLY; this is a formalisation and build milestone, not legal acceptance.
+## 23 December 2026 — Section 9 clause-wrapper migration
 
+Migrated the clause-specific `Section9ThreeGroundedClaim` and
+`Section9FourGroundedClaim` wrappers to consume
+`Section9EvidenceActorBoundClaim`. The operative clause-specific wrapper
+path now uses evidence-bearing per-ground Harksen assessments; it no longer
+uses the older coarse-grained actor-bound claim.
 
-The source-comment correction distinguishing the evidence-bearing canonical wrappers from the older integrated compatibility model passed full Lean CI on commit `de878a2a7a55551e4e7a34e22071242e6c45d9b0`, [workflow 51261225108](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51261225108). The theorem-dependency guard and configured repository validators passed. Deployment pre-check succeeded; the deploy job was skipped. All five Section 9 clause rows remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+Added a ground-scoped claim predicate and theorem showing that a claim-level
+unfair-discrimination finding is equivalent to the existence of a particular
+ground assessment carrying both discrimination and unfairness for that same
+ground. Added explicit wrapper proofs preserving the State route for
+section 9(3) and person route for section 9(4). The theorem-dependency guard
+now checks these proof anchors.
 
+The older `Section9ActorBoundGroundedClaim` and
+`Section9IntegratedGroundAssessment` remain as compatibility structures.
+Their eventual retirement requires a repository-wide consumer audit and
+migration of any remaining users; they are not used by the migrated
+clause-specific wrappers.
 
-## Section 12 — section 37(5) protected-extent integration (23 December 2026)
+The first wrapper-migration build exposed a declaration-order/parser defect;
+that defect was corrected in the follow-up source commit. The corrected
+implementation passed the full Lean build and configured repository guards
+on 23 December 2026 (workflow run
+[51260098765](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51260098765)).
+The deployment workflow is tracked separately; this build result does not
+establish deployment.
 
-Added an exact mapping between the three section 12 component guarantees named in section 37(5) and the existing non-derogable extent register: 12(1)(d), 12(1)(e), and 12(2)(c). Proved exactness, three-entry cardinality, duplicate-freedom and membership in the section 37(5) register. The other five section 12 guarantees are deliberately not marked non-derogable by this mapping.
+## 23 December 2026 — Section 9 evidence-boundary cases
 
-Updated the three corresponding Chapter 2 clause-audit rows and theorem-dependency guard. The section 12 semantic audit remains PARTIAL / HISTORICAL_SOURCE_ONLY; no legal-completeness or absolute-right conclusion is inferred. Lean and repository validation pending.
+Added theorem guards for two unlisted-ground failure conditions: missing
+impact consideration and missing complainant-established unfairness each
+block the integrated unfair-discrimination proposition. Added a cross-ground
+non-transfer theorem recording that fairness on a distinct ground does not
+rebut an unfairness finding already established on another ground.
 
+The clause-specific Section 9(3) and 9(4) wrappers have also been migrated
+to the evidence-bearing actor-bound claim. The corrected wrapper migration and boundary tranche passed the full Lean
+build and configured repository guards in workflow run
+[51260098765](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51260098765).
 
-The initial Section 12 audit update exposed an exact-trace mismatch in the remediation queue. The three affected queue rows were synchronised with their Chapter 2 audit records; no validator was relaxed. Full Lean CI passed on commit `357563d483d1e2e7f388090cd455e4666ae1d2cd` in [workflow 51262231743](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51262231743), including Lake build, theorem-dependency guard, all chapter/source validators, generated coverage checks and exact remediation-queue parity. Deployment pre-check succeeded; the deploy job was skipped. Section 12 clause review remains PARTIAL / HISTORICAL_SOURCE_ONLY.
 
-## Section 12(1)(c) — public/private violence and positive State protection (23 December 2026)
+## 23 December 2026 — Section 9 migration repair, full verification and consumer audit
 
-Added a clause-specific separation between the source of violence, the alleged constitutional duty-bearer, and the State's positive protective duty against third-party violence. Direct State non-infliction is routed through section 8(1); a private person's non-infliction duty requires an express, right-specific section 8(2) applicability determination. Actor capacities are represented independently rather than as mutually exclusive labels.
+The first build of commit `82609b895685e53c731a0afb5363dfe4c697b0ab` failed because two evidence-wrapper theorem declarations preceded the wrapper structures they referenced; an orphaned documentation comment also caused a parser error. Moved the theorem declarations below both structures and attached the section 8(2) comment to its intended theorem. The repair is committed as `8b713c263e16c44b0ad71736b4f0de1783cd5ecc`.
 
-The positive-protection assessment preserves knowledge/foreseeability, available protective measures, response, constitutional duty and breach, and the separate delictual elements of wrongfulness, negligence and causation. Proof anchors show that private violence can be the subject of a State-protection assessment, while private violence alone does not establish State duty or breach. This is a logical boundary, not a substantive legal threshold.
+The full Lean workflow passed on the repaired commit: [workflow 51260098765](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51260098765). All 37 Lake build jobs completed; the Section 9 `Rights` module compiled. The workflow also ran the theorem-dependency guard, pinned-source checks, chapter/clause audit validators, amendment replay and schedule coverage checks, generated-report reproducibility checks, and the Lean placeholder scan. All configured checks passed.
 
-Recorded targeted authority review of *Van Eeden*, *Carmichele*, *F*, *Booysen* and *Zuma* in `lean/SECTION12_VIOLENCE_AUTHORITY_REVIEW.md`. Updated the Section 12(1)(c) clause audit and remediation queue in exact parity. The clause remains PARTIAL / HISTORICAL_SOURCE_ONLY; no legal acceptance or deployment is claimed. Lean and repository validation pending.
+A repository-wide audit enumerated all 17 Lean source files and searched the 16 modules outside `Rights.lean` for the old actor-bound and integrated claim types and the migrated clause wrappers. No external Lean-module consumers were found. The old `Section9ActorBoundGroundedClaim` and `Section9IntegratedGroundAssessment` remain inside `Rights.lean` as compatibility representations and to preserve their historical theorem anchors; the clause-specific wrappers no longer consume them. Their removal is not required for the canonical wrapper path and is deferred until a separate internal API/declaration audit is complete.
 
-## Section 12(1)(a)–(b) — deprivation of freedom and detention without trial (23 December 2026)
+The theorem-dependency map and source comments now describe the migrated path accurately. The three Section 9 clause-wrapper, evidence-boundary and ground-assessment migration items are verified at the Lean/CI level. All five Section 9 clause audit records remain PARTIAL / HISTORICAL_SOURCE_ONLY: formal compilation does not complete authority review, PEPUDA currency, evidential assessment, factual application, section 36 analysis or legal acceptance. No deployment or legal certification is claimed.
 
-Added separate clause-level models. Section 12(1)(a) separates the substantive requirements of objectively determinable purpose, rational connection and just cause from procedural fairness, and makes the two facets conjunctive. Section 12(1)(b) does not equate pre-trial custody with detention without trial merely because trial has not yet concluded; judicial oversight and section 35 safeguards remain distinct assessment inputs.
 
-Added theorem anchors, theorem-dependency checks, targeted authority notes for *Smit*, *Lawyers for Human Rights*, *De Klerk* and *Zealand*, and matching Chapter 2 audit/remediation entries. Also corrected the pre-existing 12(1)(e) unresolved-gap row to include the validator-required clause-specific semantic-gap disclosure. No clause status is promoted; both new clause models remain PARTIAL / HISTORICAL_SOURCE_ONLY. CI pending.
+## 23 December 2026 — Section 9 wrapper regression guard
 
-## Section 12(2)(a) — reproductive decision-making (23 December 2026)
+Extended `lean/scripts/check-theorem-dependencies.py` to enforce two structural invariants: each clause-specific wrapper declaration must precede theorem signatures that reference it, and both wrappers must consume `Section9EvidenceActorBoundClaim`. This directly guards against the declaration-order failure encountered during migration and prevents accidental reversion to the coarse-grained actor-bound type. The guard passed in full Lean workflow [51260421760](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51260421760) on commit `1a54dd8c0521d8a4da7e9a9d8ca499943925e86b`; all 37 build jobs and configured repository checks succeeded.
 
-Added an authority-sensitive model for the protected decision, impugned interference, reproductive subject matter and detrimental psychological effect. The model distinguishes a protected decision from a guaranteed reproductive outcome and keeps section 36 justification separate.
 
-The authority record explicitly distinguishes Khampepe J's minority three-part inquiry in *AB v Minister of Social Development* [2016] ZACC 43 from Nkabinde J's majority judgment. The minority approach is not represented as binding majority law. Added proof anchors, dependency guards, a dedicated authority review, and audit/remediation parity. The clause remains PARTIAL / HISTORICAL_SOURCE_ONLY; CI pending.
+## 23 December 2026 — Section 9 compatibility declaration retirement
 
-## Section 12(2)(b) — bodily security and control (23 December 2026)
+A further internal API audit found that the earlier `Section9ActorBoundGroundedClaim` had only two remaining in-module consumers: the section 8(2) non-entailment and route-separation theorem signatures. Both theorem signatures have now been migrated to `Section9EvidenceActorBoundClaim`. The superseded actor-bound structure and its duplicate route/accessor definitions have been removed from `Rights.lean`; the theorem names and proof obligations are retained.
 
-Added separate bodily-security and bodily-control predicates, with distinct claimant-body nexus, consent, capacity/voluntariness, lawful basis and section 36 justification inputs. Proof anchors establish the separate facets and prevent either non-consent or statutory authority from being treated as a complete legal conclusion. Added authority notes and synchronised audit/remediation records. The clause remains PARTIAL / HISTORICAL_SOURCE_ONLY; CI pending.
+The coarser `Section9IntegratedGroundAssessment` / `Section9IntegratedClaim` model remains deliberately as a historical compatibility abstraction with its own proof anchors. It is not used by the evidence-bearing clause-specific wrappers. The genuinely legacy `Section9ThreeStateClaim` and `Section9FourPersonClaim` remain because they preserve older public claim shapes; their adapters are not semantics-preserving without additional premises, as recorded in the prior migration audit.
 
-Section 12(2)(a)–(b) follow-up validation: Lean compilation passed all 37 targets on the latest model commit. The Chapter 2 audit validator exposed a case-sensitive phrase check for the required clause-specific semantic-gap disclosure. The validator now normalises case before checking that same required phrase; no substantive validation requirement was relaxed. The first witness proof errors were corrected before this successful compilation. Full CI rerun pending.
+The cross-ground theorem was also renamed and strengthened from a tautological restatement of the first unfairness premise to an explicit compatibility result: unfairness on assessment A and fairness on a distinct assessment B coexist in the model. This is still a logical independence result, not a substantive evidential or legal finding.
 
-Section 12(2)(a)–(b) verification: full Lean formalisation workflow 51269194820 passed on master. All 37 Lean targets built, all 239 Chapter 2 source records validated, theorem-dependency checks passed, and the 1,555-entry remediation queue passed exact audit parity. Deployment pre-check passed in workflow 51269196005; deployment itself was skipped. Dedicated authority reviews now record the AB majority/minority distinction for 12(2)(a) and the limited High Court status of S v Orrie for 12(2)(b). Neither clause status has been promoted beyond PARTIAL / HISTORICAL_SOURCE_ONLY.
+The theorem-dependency guard now rejects reintroduction of the retired actor-bound type and checks that both section 8(2) theorems consume the evidence-bearing claim. The Lean build and full repository validators are pending for this change. No Section 9 clause audit status is promoted; all five remain PARTIAL / HISTORICAL_SOURCE_ONLY.
 
-## Section 12(2)(c) — informed consent and experimentation (23 December 2026)
 
-Added a clause-specific assessment separating the constitutional experimentation predicate, consent-quality evidence, National Health Act s71 statutory requirements, and research-ethics/minor-safeguard governance. Added five theorem anchors and updated dependency guards, Chapter 2 audit and remediation queue in parity. Recorded official source provenance for the National Health Act, R.719 Regulations and 2024 NHREC Guidelines. The clause remains PARTIAL / HISTORICAL_SOURCE_ONLY pending consolidated-law reconciliation, doctrinal review and independent legal review. CI pending.
+## 23 December 2026 — Section 9 compatibility retirement verified
 
-Section 12(2)(c) statutory reconciliation correction: the existing eight-source health-consent authority register records National Health Act s11 in addition to ss 6–8 and 71–73. The model now separately represents s11's experimental-purpose health-service authorisation by the user, responsible treating provider, establishment head and ethics committee/delegate, and proves this is not a substitute for s71 written consent. Audit, remediation and dependency documentation updated. CI rerun pending.
+The final internal cleanup removed `Section9ActorBoundGroundedClaim`. Its two remaining section 8(2) theorem consumers now take `Section9EvidenceActorBoundClaim`; the theorem names and obligations remain intact. The cross-ground theorem now explicitly proves coexistence of unfairness on one assessment and fairness on a distinct assessment. The dependency guard rejects the retired type and checks both migrated theorem signatures.
 
-Section 12(2)(c) Guidelines reconciliation: reviewed NDoH 2024 Ethics in Health Research Guidelines, third edition v3.2, including the May 2026 version history and operative provisions on ongoing consent, withdrawal, waivers, alternative consent formats, minors and adults with factual incapacity. The interaction between REC-approved waiver/alternative formats and NHA s71's written-consent requirement remains legally unresolved. Added separate model fields and theorem to prevent REC approval from being treated as constitutional consent or a statutory override. Canonical eight-source authority register updated; no clause status promoted.
+Full Lean CI passed on cleanup/guard commit `b4b312fc9bb0277f38eb11765895035878ac66a6` in [workflow 51261062863](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51261062863). The build job and configured guards completed successfully. The deployment workflow's pre-check succeeded, but its deploy-to-web-server job was skipped. The source and theorem documentation now identify `Section9IntegratedGroundAssessment` / `Section9IntegratedClaim` as historical coarse-grained compatibility abstractions, not the canonical route.
 
-Section 12(2)(c) verification: full Lean workflow 51274270506 passed on master after correcting the missing REC-waiver default fields in the section 11 witness. All 37 Lean targets compiled; the eight-source health-consent register, 239 Chapter 2 source records, theorem dependency checks and 1,555-entry exact-parity remediation queue all passed. Prior CI failures exposed missing structure fields and required audit disclosures; these were corrected without weakening validators. Deployment pre-check 51274271389 passed; actual deployment was skipped. No deployment claimed.
+All five Section 9 clause audit rows remain PARTIAL / HISTORICAL_SOURCE_ONLY. This verification establishes compilation and configured structural checks only; it does not establish legal correctness, source currency, factual proof, section 36 justification or constitutional compliance.
+
+
+The final source-comment correction was committed as `de878a2a7a55551e4e7a34e22071242e6c45d9b0`: the legacy Section 9(3)/(4) wrappers now direct readers to the evidence-bearing clause wrappers, and the intermediate integrated model is explicitly labelled historical compatibility. Full Lean CI passed on that source commit in [workflow 51261225108](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51261225108), including the configured theorem-dependency guard and all repository validators. Deployment pre-check passed; deploy job skipped. Subsequent commits update documentation only.
+
+
+## 23 December 2026 — Section 12 / section 37(5) protected-extent integration
+
+The existing section 12 model already represented the two distinct umbrella rights, five section 12(1) protections, three section 12(2) guarantees and universal person-level entitlements. The next gap was the relationship between those guarantees and the narrower non-derogable extents enumerated in section 37(5).
+
+Added explicit mappings from the section 12(1)(d) torture protection, section 12(1)(e) cruel/inhuman/degrading treatment or punishment protection, and section 12(2)(c) informed-consent experiment protection to their exact `NonDerogableExtent` constructors. Added proofs that the mapping contains exactly those three extents, has no duplicates, and every mapped extent appears in the section 37(5) protected-extent register. The remaining five section 12 guarantees map to no non-derogable extent in this model.
+
+Updated the three corresponding Chapter 2 clause-audit rows and the theorem-dependency guard. No semantic audit status was promoted: all section 12 clause rows remain PARTIAL / HISTORICAL_SOURCE_ONLY. This is a structural cross-reference to the section 37(5) table, not a conclusion that every aspect of section 12 is non-derogable or that the protected guarantees are absolute against every limitation.
+
+Lean and repository validation pending.
+
+
+The first full run on the new audit rows correctly failed the clause-remediation parity guard because the queue still held the previous declaration/gap traces for clauses 12(1)(d), 12(1)(e) and 12(2)(c). The three queue entries were synchronised with the audit; the guard was not weakened. Full Lean CI then passed on commit `357563d483d1e2e7f388090cd455e4666ae1d2cd` in [workflow 51262231743](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51262231743). This includes the Lake build, source/index checks, all Chapter audits, theorem-dependency guard, clause coverage and exact remediation-queue parity. Deployment pre-check passed, but deploy-to-web-server was skipped.
+
+## 23 December 2026 — Section 12(1)(c) violence-route separation
+
+Added a clause-specific Section 12(1)(c) model. It distinguishes the source of violence from the constitutional duty-bearer; separates State-institution non-infliction under section 8(1) from private-person non-infliction subject to an express section 8(2) applicability determination; and models the State's positive protective duty against third-party violence independently of the perpetrator's duty.
+
+The positive-protection assessment keeps knowledge/foreseeability, available measures, measures taken, the constitutional duty, breach, and delictual wrongfulness, negligence and causation distinct. Proof anchors establish that private violence can be the subject of a State-protection assessment, but that the bare occurrence of private violence does not itself prove a State duty or breach. This is a modelling boundary, not a substitute legal test.
+
+Recorded targeted authority notes for *Van Eeden*, *Carmichele*, *F*, *Booysen* and *Zuma* in `lean/SECTION12_VIOLENCE_AUTHORITY_REVIEW.md`. Updated the Section 12(1)(c) Chapter 2 audit and remediation-queue row in parity. Legal status remains PARTIAL / HISTORICAL_SOURCE_ONLY. Build and repository validation pending.
+
+The first Section 12(1)(c) CI run compiled all 37 Lean targets, including the new Detailed module, but the Chapter 2 audit validator rejected the row because the repository schema requires the operative assessment to disclose that section-level model links remain and the unresolved-gap field to state that clause-specific semantic gaps remain. This was a documentation-schema mismatch, not a Lean error. The audit row and remediation queue have been corrected in exact parity; no validator was weakened. A fresh full run is required.
+
+## 23 December 2026 — Section 12(1)(a)–(b) liberty assessment
+
+Added separate clause-level models for arbitrary/unjustified deprivation of freedom and detention without trial. Section 12(1)(a) records the substantive facet (objectively determinable purpose, rational connection and just cause) separately from procedural fairness, and proves that substantive justification alone is insufficient. Section 12(1)(b) distinguishes detention without trial from the mere temporal fact of pre-trial custody and keeps criminal proceedings, judicial oversight and section 35 safeguards as separate inputs.
+
+Added three proof anchors and theorem-dependency guards. Recorded targeted authority review of *Smit*, *Lawyers for Human Rights*, *De Klerk* and *Zealand* in the Section 12 authority review. Updated Chapter 2 audit and remediation queue for clauses 12(1.1), 12(1.2), and corrected the existing 12(1.5) unresolved-gap field to satisfy the mandatory clause-specific-gap schema. All legal statuses remain PARTIAL / HISTORICAL_SOURCE_ONLY. Full CI pending.
+
+The subsequent CI run compiled all Lean targets successfully but again stopped at the Chapter 2 audit validator on clause 12(1)(e): the unresolved-gap field contained the phrase "clause-specific protected interest" but did not explicitly identify a "clause-specific semantic gap", which is what the validator requires. Corrected that exact field and its remediation-queue mirror. No validator was weakened.
+
+## 23 December 2026 — Section 12(2)(a) reproductive decision-making
+
+Added an authority-sensitive assessment for reproductive decision-making. The model separates the impugned law/conduct, prevention or inhibition of a decision, reproductive subject matter, detrimental psychological effect, the claimant's own reproductive body, a third-party body, any particular outcome, and section 36 justification.
+
+A material doctrinal correction is recorded: in *AB v Minister of Social Development* [2016] ZACC 43, Khampepe J's three-part inquiry is the minority approach; Nkabinde J delivered the majority judgment. The model attributes the three-part test to the minority and separately records the majority's own-body focus and the case-specific surrogacy holding. It does not present the minority formulation as binding majority law.
+
+Added three theorem anchors and dependency guards, a dedicated authority review, and corresponding Chapter 2 audit/remediation entries. Also corrected the 12(1)(c) unresolved-gap disclosure to use the validator's exact lowercase clause-specific phrase. The Section 12(2)(a) clause remains PARTIAL / HISTORICAL_SOURCE_ONLY. Full CI pending.
+
+## 23 December 2026 — Section 12(2)(b) bodily security and control
+
+Added separate bodily-security and bodily-control dimensions. The assessment records whether the claimant's body is the subject, whether there is a bodily intrusion or autonomy interference, consent, capacity/voluntariness, lawful basis and section 36 justification. It expressly avoids treating absence of consent as the entire legal analysis or statutory authority as conclusive constitutional justification.
+
+Added four proof anchors, dependency guards, and matching Chapter 2 audit/remediation entries. The authority notes distinguish *AB*'s majority/minority reasoning and treat *S v Orrie* as a High Court illustration, not Constitutional Court authority. The National Health Act and medical-treatment context remain for further source reconciliation. Clause status remains PARTIAL / HISTORICAL_SOURCE_ONLY. CI pending.
+
+The next Lean CI attempt successfully compiled all 37 targets, including the Section 12(2)(a) and (b) models. The Chapter 2 audit validator then stopped on 12(2)(a) because its required phrase check was case-sensitive and the row began "Clause-specific" with an uppercase C. Normalised that phrase-presence check to lowercase before matching; the requirement itself is unchanged. The earlier proof-constructor errors in the Section 12(2)(a) and (b) witness theorems were corrected, and the current source compiled successfully. A new full CI run is required to verify the validator and remaining repository checks.
+
+The Section 12(2)(a)–(b) tranche now passes the full Lean formalisation workflow on master. Workflow 51269194820 completed successfully: all 37 Lean targets built; the Chapter 2 validator accepted all 239 source records; theorem-dependency checks passed; and the remediation queue validator confirmed 1,555 PARTIAL clauses with exact audit parity. The deployment pre-check in workflow 51269196005 passed, while the deploy-to-web-server job was skipped. No deployment is claimed.
+
+Added a dedicated Section 12(2)(b) authority review, explicitly limiting the use of *S v Orrie* to a High Court statutory bodily-sampling illustration rather than treating it as a definitive section 12(2)(b) holding. Section 12(2)(a) and (b) remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+## 23 December 2026 — Section 12(2)(c) informed consent and experimentation
+
+Added `Section12ExperimentConsentAssessment`. The constitutional predicate now keeps the living-person subject, medical/scientific experiment, subjection and absence of informed consent distinct. Separate assessment dimensions record consent specificity, voluntariness, understanding, capacity/representation route and disclosure of objects and possible positive/negative health consequences.
+
+The National Health Act s71 statutory core is separately represented (written consent, disclosure of objects and possible health consequences, prescribed manner). Research ethics approval where required and minor safeguards are separate governance inputs. Five theorem anchors prove that treatment without experimentation is not enough to engage this clause, ethics approval does not substitute for consent, a signed form alone does not establish disclosure, and the statutory/governance records remain distinct.
+
+Source review covered the official NHA text and commencement record, the 2014 Regulations R.719, and the Department of Health's 2024 Ethics in Health Research Guidelines. A dedicated source register and authority review record the provenance and limitations. The current consolidated statutory/amendment position, case-law construction of "medical or scientific experiments", capacity/representation, withdrawal, and minor-specific applications remain open. The clause remains PARTIAL / HISTORICAL_SOURCE_ONLY. CI pending.
+
+A further reconciliation against the repository's existing eight-entry `HEALTH_CONSENT_AUTHORITY_REGISTER.tsv` identified an additional statutory distinction omitted from the first model pass: National Health Act s11 governs health services provided by a health establishment for experimental or research purposes and requires prior written authorisation by four specified actors. This is distinct from s71's personal written consent for research or experimentation on a living person. Added the four separate s11 authorisation inputs and a theorem showing that s11 authorisation does not substitute for s71 consent. Updated the authority review, dependency map, audit and remediation queue. The existing eight-source register is the canonical register; a duplicate seven-row draft register has been identified for removal. CI rerun pending.
+
+The 2024 NHREC Guidelines PDF was inspected beyond its landing page. The operative source is third edition v3.2, whose document history records a May 2026 update. Sections 3.1.10 and 3.2 describe informed consent as an ongoing, voluntary and information-based process; sections 3.1.10.1–.2 contemplate REC-approved waivers and alternative formats in specified contexts; sections 3.2.2 and 3.2.5 address minors and adults with factual decision-making incapacity. This reveals a material unresolved tension with NHA s71's express written-consent requirement. The model now records REC waiver/alternative-format decisions separately and includes a theorem that such approval is not itself constitutional informed consent. No statutory override or constitutional exception is assumed. Updated the canonical eight-source register, review, audit, remediation queue and dependency map. CI pending.
+
+Section 12(2)(c) verification result: full Lean workflow 51274270506 passed on master after correcting one omitted pair of default fields in the section 11 witness record. All 37 Lean targets compiled. The existing eight-entry health-consent register validated; all 239 Chapter 2 source records validated; theorem dependency checks passed; and the 1,555-entry remediation queue passed exact audit parity. The earlier failures were actual Lean record-construction and audit-schema errors, not validator changes; both were corrected. Deployment pre-check workflow 51274271389 passed, but the deploy-to-web-server job was skipped. No deployment is claimed.
+
+## Section 12(1)(c) — positive State protection (23 December 2026)
+
+Expanded the positive-duty evidence model to record risk specificity, severity/likelihood, immediacy, knowledge, mandate, institutional function, available measures, resources/priorities, actual measures, reasonableness and alternative remedies. The record-completeness predicate is not a substantive duty threshold. Delictual damages now separately require wrongfulness, negligence/fault, damage and causation in addition to the constitutional duty/breach. Added theorem guards, authority review and exact audit/remediation parity. The clause remains PARTIAL / HISTORICAL_SOURCE_ONLY; CI pending.
