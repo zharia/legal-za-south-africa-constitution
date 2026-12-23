@@ -1,3 +1,11 @@
+## 23 December 2026 — Separate health-profession statutes and NHI commencement update
+
+- Mapped the Nursing Act 33 of 2005, Pharmacy Act 53 of 1974 and Allied Health Professions Act 63 of 1982 as distinct regimes in `SECTION22_OCCUPATIONAL_REGIME_AUDIT.md` and its instrument register. Identified nursing s 31, pharmacy s 13 and allied-health ss 15–16 as key registration/scope provisions.
+- Reconciled nursing's staged commencement dates from the official Act record and Proclamation R6 / Gazette 30866; recorded pharmacy commencement on 21 February 1975 and allied-health commencement on 1 August 1982. The amendment and subordinate-instrument chains remain open.
+- Updated the NHI commencement analysis after *Board of Healthcare Funders* [2026] ZACC 44 (27 November 2026). The public-participation challenges were dismissed, but the judgment did not commence the Act or decide its substantive constitutional validity. The official gov.za Act record still says “To be proclaimed”; NHI Schedule changes to HPA s 53 and Allied Health Professions Act s 38A remain pending commencement on the evidence located.
+- Integrated Lean workflow [51338074704](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51338074704) passed on commit `242060831385b567b0a6857e3230cfb50cf18974`: all 37 Lean jobs; 33 Constitutional Court records (25 targeted, one lineage, seven initial references); 239 Chapter 2 records; 243 section records; 1,700 clause/text records; exact 1,555-item remediation parity; and the 101-effect amendment replay. Six source-heading defects remain explicit.
+- Statutory status remains SOURCE-MAPPED / PARTIAL. No conclusion is made that any of the identified registration or scope rules is valid or invalid under section 22.
+
 ## 23 December 2026 — Separate health-profession statutes mapped
 
 - Extended the Section 22 statutory screen beyond the HPA, without conflating the regimes. Added initial mappings for the Nursing Act 33 of 2005, Pharmacy Act 53 of 1974 and Allied Health Professions Act 63 of 1982 to the audit and instrument register.
