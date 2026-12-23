@@ -4332,3 +4332,11 @@ The final documentation corrections were also verified by [CI 51340942794](https
 - Added `lean/SECTION155_157_THIRD_TO_TWELFTH_CONCORDANCE.md`: Third Amendment insertion/substitution followed by the Twelfth Amendment's express deletions, preserving the distinction between deleted section 157(4)(b) and retained section 157(4)(a).
 - Updated README links and progress records. No source transcription or Lean declaration changed.
 - Integrated CI is pending for the latest documentation and validator increment.
+
+
+## 23 December 2026 — Fourth and Fifth Amendment text concordance
+
+- Added `lean/SECTION49_108_221_FOURTH_FIFTH_CONCORDANCE.md` for the Fourth Amendment's s 108(2)/Schedule 3 Part B item 3 changes and the Fifth Amendment's s 49(2)/s 221(1)(a) changes.
+- Re-opened the official Gazette PDFs for Act 3 of 1999 (GG 19862) and Act 2 of 1999 (GG 19861); updated their manifest source-verification status.
+- Recorded that Acts 65/1998, 87/1998, 3/1999 and 2/1999 contain no express commencement clause; their Gazette dates and DOJ chronology dates are recorded as source facts without deriving a date from an external statute.
+- Updated the audit plan, source manifest and README links. No Lean declaration or pinned constitutional transcription changed.
