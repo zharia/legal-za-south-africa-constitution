@@ -126,3 +126,12 @@ Primary source: [Nursing Act 33 of 2005, official Government Gazette PDF](https:
 
 
 **Integrated verification:** Lean workflow [51338487330](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51338487330) passed on code commit `dba81ddddad90ea53762a8d250dda7b84a2d7d5f`. All 37 Lean jobs completed; the repository also validated 33 Constitutional Court authority records, all 239 Chapter 2 records, 243 section records, 1,700 clause/text records, exact 1,555-item remediation parity and the 101-effect amendment replay. Six source-heading defects remain explicit. The Nursing Act section 31 registration gate and its conditional section 22 evidence bridge compile under the full gate.
+
+
+### Pharmacy Act — registration and first-time community-service gates
+
+The statutory mapping is now more precise. Pharmacy Amendment Act 88 of 1997 substituted Pharmacy Act section 13 with a registration prerequisite for providing services specially pertaining to pharmacy practice; specialist practice additionally requires registration of the speciality. The official commencement record gives 20 November 2000 for section 13 and the relevant provisions in sections 12–20. Pharmacy Amendment Act 1 of 2000 inserted section 14A, requiring first-time pharmacist registrants to perform one year of remunerated pharmaceutical community service and providing for entitlement to registration on completion. Act 1 of 2000 commenced on the same date as section 13 of Act 88 of 1997: 20 November 2000.
+
+Added `PharmacyActSection13RegistrationGate` and `PharmacyActSection14ACommunityService` in `Rights/Detailed.lean`, with theorems for the registration gate, specialist-category registration, the first-time service duty and the completion condition. This is a bounded transcription of the identified enacted provisions; it does not certify the complete current Pharmacy Act text or the validity of the registration/community-service requirements under section 22. The linked SAFLII consolidated Act remains updated only to 1 July 2005; later rules and amendments still require reconciliation.
+
+Primary sources: [Pharmacy Amendment Act 88 of 1997](https://www.gov.za/sites/default/files/gcis_document/201409/a88-97.pdf); [official commencement record for Act 88 of 1997](https://www.gov.za/tn/documents/pharmacy-amendment-act-1); [Pharmacy Amendment Act 1 of 2000](https://www.gov.za/sites/default/files/gcis_document/201409/a1-2000c.pdf).
