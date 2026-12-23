@@ -369,3 +369,16 @@ and the legality, reasonableness or validity of a specific regulatory
 scheme. Add only source-grounded proofs that test real boundaries. Keep the
 clause partial and historical-source-only until its audit and verification
 records are reconciled.
+
+
+### Register repair — section 22 (23 December 2026)
+
+The missing section 22 entries have now been added to
+`CHAPTER2_CLAUSE_AUDIT.tsv` and `CLAUSE_REMEDIATION_QUEUE.tsv`. The row
+references the operative source at `en/02.md:120`, records the existing
+citizen-indexed choice entitlement and distinct practice-regulation model,
+and keeps the remediation item open. The repaired audit classifies section
+22 as `PARTIAL / HISTORICAL_SOURCE_ONLY`. This resolves the register
+omission only; the clause's doctrinal scope, permissive modality,
+regulatory validity, current-law concordance, precedent and factual
+application remain outstanding.
