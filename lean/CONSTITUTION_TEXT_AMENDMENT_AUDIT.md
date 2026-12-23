@@ -61,13 +61,13 @@ The current register records eighteen enacted constitutional amendment instrumen
 
 ### A. Establish the authoritative textual inputs
 - [x] Inventory official primary-source URLs and Gazette identities for all eighteen enacted Amendment Acts in `AMENDMENT_SOURCE_MANIFEST.tsv`; the Fourth and Fifth Act source bytes still require re-fetch.
-- [ ] Record a cryptographic hash and repository blob identity for each Act, commencement proclamation, erratum and relevant schedule/map attachment; the manifest now records exact source URLs but hashes remain uncomputed.
+- [x] Compute and retain SHA-256 hashes for all 18 Amendment Act PDFs and all six registered commencement/erratum PDFs (24/24; zero retrieval failures). Repository Git-blob identity for external binaries and hashes for any separately registered map/schedule attachments remain distinct provenance tasks.
 - [x] Compare available official/annotated constitutional text sources against the pinned corpus and record why none is a demonstrated post-Eighteenth-Amendment consolidated text (`CURRENT_TEXT_SOURCE_RECONCILIATION.md`).
 - [x] Record the identified stale constitutional text sources and preserve the pinned corpus unchanged.
 - [ ] Determine the precise source status of every official-language version used by the project; do not assume that an English text file is a verified translation of every other version.
 
 ### B. Complete the chronological textual replay
-- [ ] For each of the 101 replay effects, verify the exact amending section and exact constitutional target (section, subsection, paragraph, schedule item or annexure); separate concordances now cover A03/A12, A04/A05, A06–A11 and A18 textual chains.
+- [ ] For each of the 101 replay effects, verify the exact amending section and exact constitutional target (section, subsection, paragraph, schedule item or annexure); separate concordances cover A03/A12, A04/A05, A06–A11 and A18, and the A01–A12 declaration-reference pass is recorded in `AMENDMENT_A01_A12_LINEAGE_RECONCILIATION.md`.
 - [ ] Reconstruct each target's text in chronological order, including interactions where a later Act amends, deletes, renumbers or repeals an earlier amendment's target; the Third-to-Twelfth chain for ss 155 and 157 is documented.
 - [ ] Verify all commencement clauses and proclamations, including staggered dates and any provisions commencing on publication.
 - [ ] Extract and model express transitional, savings, validation, repeal and consequential provisions from each Amendment Act; the Sixth Amendment's Schedule 6 item 16(7) and Eighth Amendment Schedule 6A item 7 are now identified as separate transition records.
@@ -93,7 +93,7 @@ The current register records eighteen enacted constitutional amendment instrumen
 The following are outside this audit: judicial decisions and precedent; legal interpretations or tests not stated in the constitutional text; ordinary statutes and subordinate legislation; professional or occupational licensing regimes; policy and institutional-performance analysis; and fact-specific application. Legacy repository records on those topics are not evidence of completion of this constitutional-text workstream.
 
 
-## 2026 consolidated-text source check
+## A01–A12 declaration-reference reconciliation — 23 December 2026\n\nThe 72 non-empty replay effects for A01–A12 were checked against their referenced Lean modules. A stale type anchor in A06-08 was corrected from `Section110FirstSitting` to `ProvincialLegislatureSittings`; the linked 14-day/designated-judge theorem is present. Dotted field references in A02-05, A02-06 and A12-05 were checked by their leaf identifiers. A03-01 and A03-03 correctly remain without current operative declarations because A12 superseded the former provisions. A08-06 remains a scope exception because its anchor names a court-order-dependent model although the amendment-text audit excludes judicial decisions. This pass checks reference integrity only, not semantic completeness or independent Gazette text equality. See `AMENDMENT_A01_A12_LINEAGE_RECONCILIATION.md` and its TSV register.\n\n## 2026 consolidated-text source check
 
 The Department of Justice 2026 thirtieth-anniversary English Constitution PDF was inspected as a candidate consolidated source. Its title page lists amendments only through the Seventeenth Amendment, and its section 6 still contains the pre-Eighteenth-Amendment eleven-language list and a separate "sign language" limb in section 6(5)(a). It is therefore not a consolidated text incorporating the Eighteenth Amendment, notwithstanding its 2026 publication.
 
