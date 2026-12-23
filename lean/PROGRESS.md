@@ -3355,3 +3355,23 @@ Refinement after initial CI review: the 10% calculation now expressly requires t
 - PEPUDA source review: the official Justice/Government consolidated record lists the Judicial Matters Amendment Act 15 of 2023 as the latest listed amendment and records commencement on 3 April 2024. No later amendment appears in the official consolidated record checked; that record does not independently certify the absence of every later Gazette or commencement instrument through the present date.
 - Verification: Lean formalisation workflow run 51186758027 completed successfully. All 37 Lean targets compiled; the case-law register validated at 28 records (20 targeted proposition models, one interpretive-lineage model, seven initial references); all Chapter 2 audit and remediation guards passed; the broader repository guard suite passed. Deployment pre-check succeeded, but the actual deploy job was skipped; no deployment is claimed. No legal completeness or independent counsel review is implied by CI.
 - All five Section 9 clause rows remain PARTIAL / HISTORICAL_SOURCE_ONLY. Next work: formalise the PEPUDA/Employment Equity Act boundary under PEPUDA section 5(3), verify current amendments and commencement for both statutes, resolve the precise meaning of "person" for State/juristic actors, review later treatment of *Mahlangu*, *Daniels* and *King*, and construct fact/evidence-sensitive test cases. Independent South African legal review remains necessary.
+
+
+## Section 9(5) — ground-scoped presumption (23 December 2026)
+
+Implemented a multi-ground Section 9(5) model in `Rights.lean`.
+`Section9FiveGroundClaim` requires exact correspondence between pleaded
+listed grounds and per-ground assessments. Each assessment derives
+discrimination from its matching `HarksenGroundAssessment`; no
+independent discrimination Boolean is accepted. The presumption is
+calculated per ground from that ground's discrimination finding and its own
+unrebutted fairness assessment. A fairness finding on one ground cannot
+rebut another ground's presumption. The existing single-event abstraction
+is retained for compatibility but is not the multi-ground model.
+
+Added theorem-dependency documentation and CI source guards for the new
+proof anchors. This is a structural formalisation milestone only: it does
+not establish evidence, causation, substantive fairness, or the outcome of
+any real dispute. The Section 9 clause audit remains open and no clause is
+being marked complete pending compilation, full CI and independent legal
+review.
