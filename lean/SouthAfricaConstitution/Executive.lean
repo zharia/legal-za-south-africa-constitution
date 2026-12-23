@@ -462,6 +462,7 @@ structure PresidentialDecisionForm where
   decisionInWriting : Prop
   concernsFunctionAssignedToOtherCabinetMember : Prop
   countersignedByAssignedCabinetMember : Prop
+  subordinateInstrumentsExist : Prop
   subordinateInstrumentsPubliclyAccessible : Prop
   legislationSpecifiesTablingRequirements : Prop
   subordinateInstrumentsTabledAsRequired : Prop
@@ -473,10 +474,11 @@ def PresidentialDecisionForm.compliant
   ((d.takenUnderLegislation ∨ d.hasLegalConsequences) → d.decisionInWriting) ∧
   (d.concernsFunctionAssignedToOtherCabinetMember →
     d.countersignedByAssignedCabinetMember) ∧
-  d.subordinateInstrumentsPubliclyAccessible ∧
-  (d.legislationSpecifiesTablingRequirements →
+  (d.subordinateInstrumentsExist →
+    d.subordinateInstrumentsPubliclyAccessible) ∧
+  (d.subordinateInstrumentsExist ∧ d.legislationSpecifiesTablingRequirements →
     d.subordinateInstrumentsTabledAsRequired) ∧
-  (d.legislationSpecifiesApprovalRequirements →
+  (d.subordinateInstrumentsExist ∧ d.legislationSpecifiesApprovalRequirements →
     d.subordinateInstrumentsApprovedAsRequired)
 
 /-- Section 102: motions of no confidence require a majority of all Assembly
@@ -1037,6 +1039,75 @@ theorem section101_assigned_function_decision_requires_countersignature
     (d : PresidentialDecisionForm) (h : d.compliant)
     (hAssigned : d.concernsFunctionAssignedToOtherCabinetMember) :
     d.countersignedByAssignedCabinetMember := h.2.1 hAssigned
+
+/-- Section 101(3): an existing subordinate instrument must be
+accessible to the public. The duty is not imposed where no such instrument
+exists. -/
+theorem section101_existing_subordinate_instrument_must_be_accessible
+    (d : PresidentialDecisionForm) (h : d.compliant)
+    (hExists : d.subordinateInstrumentsExist) :
+    d.subordinateInstrumentsPubliclyAccessible :=
+  h.2.2.1 hExists
+
+/-- Section 101(4)(a): tabling requirements apply to an existing instrument
+where national legislation specifies them. -/
+theorem section101_existing_instrument_must_be_tabled_when_legislation_requires
+    (d : PresidentialDecisionForm) (h : d.compliant)
+    (hExists : d.subordinateInstrumentsExist)
+    (hSpecified : d.legislationSpecifiesTablingRequirements) :
+    d.subordinateInstrumentsTabledAsRequired :=
+  h.2.2.2.1 ⟨hExists, hSpecified⟩
+
+/-- Section 101(4)(b): approval requirements apply to an existing instrument
+where national legislation specifies them. -/
+theorem section101_existing_instrument_must_be_approved_when_legislation_requires
+    (d : PresidentialDecisionForm) (h : d.compliant)
+    (hExists : d.subordinateInstrumentsExist)
+    (hSpecified : d.legislationSpecifiesApprovalRequirements) :
+    d.subordinateInstrumentsApprovedAsRequired :=
+  h.2.2.2.2 ⟨hExists, hSpecified⟩
+
+/-- If no subordinate instrument exists, the accessibility, tabling and
+approval duties in section 101(3)–(4) do not manufacture an instrument or
+impose duties on a nonexistent one. -/
+def section101_no_subordinate_instrument : PresidentialDecisionForm where
+  takenUnderLegislation := False
+  hasLegalConsequences := False
+  decisionInWriting := False
+  concernsFunctionAssignedToOtherCabinetMember := False
+  countersignedByAssignedCabinetMember := False
+  subordinateInstrumentsExist := False
+  subordinateInstrumentsPubliclyAccessible := False
+  legislationSpecifiesTablingRequirements := True
+  subordinateInstrumentsTabledAsRequired := False
+  legislationSpecifiesApprovalRequirements := True
+  subordinateInstrumentsApprovedAsRequired := False
+
+theorem section101_no_subordinate_instrument_is_compliant :
+    section101_no_subordinate_instrument.compliant := by
+  simp [PresidentialDecisionForm.compliant,
+    section101_no_subordinate_instrument]
+
+/-- An existing subordinate instrument that is not publicly accessible is
+not compliant with section 101(3). -/
+def section101_inaccessible_existing_subordinate_instrument :
+    PresidentialDecisionForm where
+  takenUnderLegislation := False
+  hasLegalConsequences := False
+  decisionInWriting := False
+  concernsFunctionAssignedToOtherCabinetMember := False
+  countersignedByAssignedCabinetMember := False
+  subordinateInstrumentsExist := True
+  subordinateInstrumentsPubliclyAccessible := False
+  legislationSpecifiesTablingRequirements := False
+  subordinateInstrumentsTabledAsRequired := False
+  legislationSpecifiesApprovalRequirements := False
+  subordinateInstrumentsApprovedAsRequired := False
+
+theorem section101_inaccessible_existing_subordinate_instrument_is_invalid :
+    ¬ section101_inaccessible_existing_subordinate_instrument.compliant := by
+  simp [PresidentialDecisionForm.compliant,
+    section101_inaccessible_existing_subordinate_instrument]
 
 /-- Section 102: the supporting vote cannot exceed the Assembly membership and must exceed one half of all members. -/
 theorem section102_no_confidence_requires_bounded_absolute_majority
