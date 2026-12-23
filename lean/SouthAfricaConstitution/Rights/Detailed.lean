@@ -537,6 +537,194 @@ theorem section12_2_experiment_requires_informed_consent_protection
     (person : Person) : r.noExperimentWithoutInformedConsent person :=
   r.everyoneHasNoExperimentWithoutInformedConsent person
 
+
+/-- Section 12(2)(c) assessment. This is an evidence and rule-structure
+record, not a complete judicial definition of "informed consent". The
+National Health Act and research regulations are represented as separate
+statutory/governance gates rather than being collapsed into the constitutional
+predicate. -/
+structure Section12ExperimentConsentAssessment where
+  livingPersonSubject : Prop
+  medicalOrScientificExperiment : Prop
+  personSubjectedToExperiment : Prop
+  informedConsentObtained : Prop
+  consentSpecificToExperiment : Prop
+  consentVoluntarinessAssessed : Prop
+  participantUnderstandingAssessed : Prop
+  capacityOrRepresentationRouteAssessed : Prop
+  objectsOfResearchOrExperimentDisclosed : Prop
+  possiblePositiveHealthConsequencesDisclosed : Prop
+  possibleNegativeHealthConsequencesDisclosed : Prop
+  writtenConsentRecorded : Prop
+  prescribedResearchMannerSatisfied : Prop
+  researchEthicsApprovalWhereRequired : Prop
+  minorSafeguardsSatisfiedWhereApplicable : Prop
+  participantIsMinor : Prop
+  researchIsTherapeuticForMinor : Prop
+  parentOrGuardianConsent : Prop
+  minorConsentIfCapable : Prop
+  ministerialConsentForNonTherapeuticMinorResearch : Prop
+
+/-- The constitutional prohibition is engaged only where a living person is
+subjected to a medical or scientific experiment without informed consent.
+Whether the facts satisfy these inputs remains an evidential/legal question. -/
+def Section12ExperimentConsentAssessment.constitutionalProhibitionEngaged
+    (a : Section12ExperimentConsentAssessment) : Prop :=
+  a.livingPersonSubject ∧ a.medicalOrScientificExperiment ∧
+    a.personSubjectedToExperiment ∧ ¬ a.informedConsentObtained
+
+/-- Evidence relevant to the quality of consent is deliberately decomposed.
+This record is not declared to be an exhaustive or conclusive legal test. -/
+def Section12ExperimentConsentAssessment.consentQualityEvidenceRecorded
+    (a : Section12ExperimentConsentAssessment) : Prop :=
+  a.consentSpecificToExperiment ∧ a.consentVoluntarinessAssessed ∧
+    a.participantUnderstandingAssessed ∧
+    a.capacityOrRepresentationRouteAssessed ∧
+    a.objectsOfResearchOrExperimentDisclosed ∧
+    a.possiblePositiveHealthConsequencesDisclosed ∧
+    a.possibleNegativeHealthConsequencesDisclosed
+
+/-- The section 71 statutory core is kept distinct from the constitutional
+question: written consent, disclosure of objects and possible health
+consequences, and compliance with the prescribed manner are separate inputs. -/
+def Section12ExperimentConsentAssessment.section71CoreRequirementsRecorded
+    (a : Section12ExperimentConsentAssessment) : Prop :=
+  a.writtenConsentRecorded ∧ a.objectsOfResearchOrExperimentDisclosed ∧
+    a.possiblePositiveHealthConsequencesDisclosed ∧
+    a.possibleNegativeHealthConsequencesDisclosed ∧
+    a.prescribedResearchMannerSatisfied
+
+/-- Research ethics approval and minor-specific safeguards are additional
+governance questions; neither is substituted for the participant-consent
+question. The approval field is conditional ("where required"). -/
+def Section12ExperimentConsentAssessment.researchGovernanceRecorded
+    (a : Section12ExperimentConsentAssessment) : Prop :=
+  a.researchEthicsApprovalWhereRequired ∧
+    a.minorSafeguardsSatisfiedWhereApplicable
+
+theorem section12_2c_prohibition_requires_experiment_and_absence_of_informed_consent
+    (a : Section12ExperimentConsentAssessment)
+    (h : a.constitutionalProhibitionEngaged) :
+    a.livingPersonSubject ∧ a.medicalOrScientificExperiment ∧
+      a.personSubjectedToExperiment ∧ ¬ a.informedConsentObtained :=
+  h
+
+theorem section12_2c_medical_treatment_without_experiment_is_not_enough :
+    ∃ a : Section12ExperimentConsentAssessment,
+      a.livingPersonSubject ∧ ¬ a.medicalOrScientificExperiment ∧
+      a.personSubjectedToExperiment ∧ ¬ a.informedConsentObtained ∧
+      ¬ a.constitutionalProhibitionEngaged := by
+  refine ⟨{
+    livingPersonSubject := True
+    medicalOrScientificExperiment := False
+    personSubjectedToExperiment := True
+    informedConsentObtained := False
+    consentSpecificToExperiment := False
+    consentVoluntarinessAssessed := True
+    participantUnderstandingAssessed := True
+    capacityOrRepresentationRouteAssessed := True
+    objectsOfResearchOrExperimentDisclosed := False
+    possiblePositiveHealthConsequencesDisclosed := False
+    possibleNegativeHealthConsequencesDisclosed := False
+    writtenConsentRecorded := False
+    prescribedResearchMannerSatisfied := False
+    researchEthicsApprovalWhereRequired := False
+    minorSafeguardsSatisfiedWhereApplicable := True
+    participantIsMinor := False
+    researchIsTherapeuticForMinor := False
+    parentOrGuardianConsent := False
+    minorConsentIfCapable := False
+    ministerialConsentForNonTherapeuticMinorResearch := False
+  }, ?_⟩
+  simp [Section12ExperimentConsentAssessment.constitutionalProhibitionEngaged]
+
+theorem section12_2c_ethics_approval_does_not_substitute_for_informed_consent :
+    ∃ a : Section12ExperimentConsentAssessment,
+      a.researchEthicsApprovalWhereRequired ∧
+      a.constitutionalProhibitionEngaged := by
+  refine ⟨{
+    livingPersonSubject := True
+    medicalOrScientificExperiment := True
+    personSubjectedToExperiment := True
+    informedConsentObtained := False
+    consentSpecificToExperiment := False
+    consentVoluntarinessAssessed := True
+    participantUnderstandingAssessed := False
+    capacityOrRepresentationRouteAssessed := True
+    objectsOfResearchOrExperimentDisclosed := False
+    possiblePositiveHealthConsequencesDisclosed := False
+    possibleNegativeHealthConsequencesDisclosed := False
+    writtenConsentRecorded := False
+    prescribedResearchMannerSatisfied := True
+    researchEthicsApprovalWhereRequired := True
+    minorSafeguardsSatisfiedWhereApplicable := True
+    participantIsMinor := False
+    researchIsTherapeuticForMinor := False
+    parentOrGuardianConsent := False
+    minorConsentIfCapable := False
+    ministerialConsentForNonTherapeuticMinorResearch := False
+  }, ?_⟩
+  simp [Section12ExperimentConsentAssessment.constitutionalProhibitionEngaged]
+
+theorem section12_2c_written_form_alone_does_not_establish_disclosure :
+    ∃ a : Section12ExperimentConsentAssessment,
+      a.writtenConsentRecorded ∧
+      ¬ a.objectsOfResearchOrExperimentDisclosed ∧
+      ¬ a.consentQualityEvidenceRecorded := by
+  refine ⟨{
+    livingPersonSubject := True
+    medicalOrScientificExperiment := True
+    personSubjectedToExperiment := True
+    informedConsentObtained := True
+    consentSpecificToExperiment := True
+    consentVoluntarinessAssessed := True
+    participantUnderstandingAssessed := True
+    capacityOrRepresentationRouteAssessed := True
+    objectsOfResearchOrExperimentDisclosed := False
+    possiblePositiveHealthConsequencesDisclosed := True
+    possibleNegativeHealthConsequencesDisclosed := True
+    writtenConsentRecorded := True
+    prescribedResearchMannerSatisfied := True
+    researchEthicsApprovalWhereRequired := True
+    minorSafeguardsSatisfiedWhereApplicable := True
+    participantIsMinor := False
+    researchIsTherapeuticForMinor := False
+    parentOrGuardianConsent := False
+    minorConsentIfCapable := False
+    ministerialConsentForNonTherapeuticMinorResearch := False
+  }, ?_⟩
+  simp [Section12ExperimentConsentAssessment.consentQualityEvidenceRecorded]
+
+theorem section12_2c_section71_requirements_are_separately_recorded :
+    ∃ a : Section12ExperimentConsentAssessment,
+      a.section71CoreRequirementsRecorded ∧
+      a.researchGovernanceRecorded ∧
+      a.informedConsentObtained := by
+  refine ⟨{
+    livingPersonSubject := True
+    medicalOrScientificExperiment := True
+    personSubjectedToExperiment := True
+    informedConsentObtained := True
+    consentSpecificToExperiment := True
+    consentVoluntarinessAssessed := True
+    participantUnderstandingAssessed := True
+    capacityOrRepresentationRouteAssessed := True
+    objectsOfResearchOrExperimentDisclosed := True
+    possiblePositiveHealthConsequencesDisclosed := True
+    possibleNegativeHealthConsequencesDisclosed := True
+    writtenConsentRecorded := True
+    prescribedResearchMannerSatisfied := True
+    researchEthicsApprovalWhereRequired := True
+    minorSafeguardsSatisfiedWhereApplicable := True
+    participantIsMinor := False
+    researchIsTherapeuticForMinor := False
+    parentOrGuardianConsent := False
+    minorConsentIfCapable := False
+    ministerialConsentForNonTherapeuticMinorResearch := False
+  }, ?_⟩
+  simp [Section12ExperimentConsentAssessment.section71CoreRequirementsRecorded,
+    Section12ExperimentConsentAssessment.researchGovernanceRecorded]
+
 theorem section12_preserves_distinct_subsection_groups :
     section12FreedomSecurityProtections.length = 5 ∧
     section12IntegrityGuarantees.length = 3 := by
