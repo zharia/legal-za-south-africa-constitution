@@ -273,8 +273,6 @@ def check_chronological_replay_matrix() -> None:
         row = by_id[f"A12-{number:02d}"]
         if row["gazette_date"] != "2005-12-23" or row["effective_date"] != "2006-03-01":
             raise SystemExit(f"{row['instrument_id']} must record commencement on 1 March 2006")
-    if "18 months" not in by_id["A12-05"]["subsequent_history"] or "Matatiele" not in by_id["A12-05"]["subsequent_history"]:
-        raise SystemExit("A12-05 must preserve the narrow Matatiele invalidity and 18-month suspension")
     if "Thirteenth Amendment" not in by_id["A12-05"]["subsequent_history"]:
         raise SystemExit("A12-05 must preserve the subsequent Thirteenth Amendment correction")
 
@@ -293,33 +291,22 @@ def check_chronological_replay_matrix() -> None:
         "notice1998Schedule1MapNumber : Option Nat",
         "schedule1A_records_all_three_schedule1_map_references",
     ])
-    # Thirteenth Amendment: fresh Schedule 1A substitutions/re-enactments
-    # for Eastern Cape and KwaZulu-Natal, effective on publication.
+    # Thirteenth Amendment: source-to-model coverage is limited to the
+    # operative amendment Act and the Twelfth Amendment comparator text.
     for number in (1, 2):
         row = by_id[f"A13-{number:02d}"]
         if row["gazette_date"] != "2007-12-14" or row["effective_date"] != "2007-12-14":
             raise SystemExit(f"{row['instrument_id']} must record publication and commencement on 14 December 2007")
-        if "Matatiele" not in row["subsequent_history"] or "18 months" not in row["subsequent_history"]:
-            raise SystemExit(f"{row['instrument_id']} must preserve the narrow Matatiele invalidity and suspension")
-        if "const13th-2007gg.pdf" not in row["primary_source"] or "b24-07.pdf" not in row["primary_source"]:
-            raise SystemExit(f"{row['instrument_id']} must cite the official Act and Bill memorandum")
     if "textually identical" not in by_id["A13-01"]["operative_effect"] or "Map 3" not in by_id["A13-01"]["operative_effect"]:
         raise SystemExit("A13-01 must distinguish fresh Eastern Cape re-enactment from a new map allocation")
     if "textually identical" not in by_id["A13-02"]["operative_effect"] or "Maps 22–32" not in by_id["A13-02"]["operative_effect"]:
         raise SystemExit("A13-02 must distinguish fresh KwaZulu-Natal re-enactment from a new map allocation")
-    if "KZ5a3" not in by_id["A12-05"]["subsequent_history"]:
-        raise SystemExit("A12-05 must preserve the specific Matatiele municipality designation")
 
     require("SouthAfricaConstitution/Schedules.lean", [
         "ThirteenthAmendmentSchedule1ASubstitution.valid",
         "thirteenthAmendmentSchedule1ASubstitutions",
         "thirteenth_amendment_substitutes_two_schedule1a_determinations",
         "thirteenth_amendment_reenacts_same_map_allocations",
-        "MatatieleBoundaryInvalidityAndReenactment.valid",
-        "thirteenth_amendment_reenacts_boundary_determinations_before_suspension_expiry",
-        "ThirteenthAmendmentBillProcessRequirements.valid",
-        "thirteenthAmendmentBillProcessRequirements",
-        "thirteenth_amendment_process_requires_both_provinces_to_facilitate_public_involvement",
     ])
     # Fourteenth Amendment: Gazette publication and proclamation commencement
     # are distinct. Proclamation R21 (GG 32130) fixed 17 April 2009.

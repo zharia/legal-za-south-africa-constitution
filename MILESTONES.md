@@ -4404,3 +4404,8 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a Lean theorem proving the exact map-reference payloads and a source-to-replay-to-Lean concordance with Gazette page/source spans.
 - Removed court-case and explanatory-memorandum references from the A13 replay rows so this constitutional amendment audit remains confined to constitutional and amendment texts.
 - Remaining: full source-text equality automation, exact PDF hashes, then Fourteenth and Fifteenth Amendment exact-text audit.
+
+
+## 23 December 2026 — A13 audit scope correction
+
+The amendment-register guard had been enforcing judicial-history and Bill-memorandum content for the Twelfth/Thirteenth Amendment replay. That conflicted with the defined audit scope of enacted constitutional and amendment texts only. Removed those assertions and the corresponding non-textual auxiliary Lean structures; removed judicial and memorandum references from the A12-05/A13 replay source/history fields. Retained the exact statutory substitution model, map-list comparison, Gazette source spans and Lean theorem. The previous run's Lean build itself succeeded, but the overall run failed at the scope-inconsistent amendment-register guard. Exact-head CI is pending.

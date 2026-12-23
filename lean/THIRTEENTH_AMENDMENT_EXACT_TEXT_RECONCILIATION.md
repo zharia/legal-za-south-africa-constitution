@@ -9,7 +9,7 @@
 
 Section 1 of Act 23 of 2007 amends Schedule 1A, which had been inserted by section 4 of the Twelfth Amendment Act. It does so by substituting two provincial geographical-area determinations. Section 2 is the short-title provision. The Gazette identifies the instrument as Act 23 of 2007 and is dated 14 December 2007; the DOJ amendment chronology records that date as the commencement date.
 
-The Act's operative amendment is confined to those two substitutions. This audit does not rely on judicial decisions, explanatory memoranda, or external commentary.
+The Act's operative amendment is confined to those two substitutions. This audit is confined to the operative Thirteenth Amendment Act and the Twelfth Amendment Act text used as the comparator. Judicial decisions, explanatory memoranda, and external commentary are not part of the source-to-model acceptance criteria.
 
 ## Source-to-replay-to-Lean mapping
 
@@ -51,7 +51,8 @@ The PDF text extraction renders the word “Map” at the end of the Eastern Cap
 - [x] Record Gazette printed page and source-line spans.
 - [x] Compare each replacement map-reference list with the Twelfth Amendment's original Schedule 1A list.
 - [x] Link each target to its replay row and Lean declaration.
-- [x] Prove the exact replacement payload in Lean.
+- [x] Prove the exact replacement payload in Lean
+- [x] Keep the formalisation scope limited to the enacted amendment text and the constitutional text it changes.
 - [ ] Add automated source-text extraction/equality checks for the full Schedule 1A clause text, including punctuation and map labels.
 - [ ] Acquire exact source binaries and compute SHA-256 hashes.
 - [ ] Continue the same source-to-replay-to-Lean procedure for the Fourteenth and Fifteenth Amendments.

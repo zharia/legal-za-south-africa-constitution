@@ -1146,7 +1146,7 @@ theorem schedule1A_records_all_three_schedule1_map_references :
       (fun entry => entry.notice1998Schedule1MapNumber.isSome)).length = 3 := by rfl
 
 /-- The Thirteenth Amendment formally substituted the Eastern Cape and
-KwaZulu-Natal Schedule 1A determinations after the Matatiele judgment.
+KwaZulu-Natal Schedule 1A determinations in section 1(a)–(b).
 The map allocations themselves are textually identical to the Twelfth
 Amendment's original entries: the legal operation is fresh substitution
 and re-enactment, not a new cartographic allocation. -/
@@ -1204,72 +1204,6 @@ theorem thirteenth_amendment_reenacts_same_map_allocations :
     simp [ThirteenthAmendmentSchedule1ASubstitution.valid,
       thirteenthEasternCapeSchedule1ASubstitution,
       thirteenthKwaZuluNatalSchedule1ASubstitution]
-
-/-- The B24-2007 memorandum states the required fresh section 74 process:
-publication for public comment and submission to provincial legislatures
-under section 74(5), approval by both affected provincial legislatures under
-section 74(8), and public involvement by both when considering their parts
-under section 118(1)(a). These are recorded as procedural requirements, not
-as a substitute for auditing the underlying hearing and voting records. -/
-structure ThirteenthAmendmentBillProcessRequirements where
-  processedAfreshAfterMatatiele : Prop
-  publishedForPublicCommentUnderSection74_5 : Prop
-  submittedToProvincialLegislaturesUnderSection74_5 : Prop
-  bothProvincialLegislaturesApprovalRequiredUnderSection74_8 : Prop
-  bothProvincialLegislaturesMustFacilitatePublicInvolvementUnderSection118_1_a : Prop
-
-def ThirteenthAmendmentBillProcessRequirements.valid
-    (p : ThirteenthAmendmentBillProcessRequirements) : Prop :=
-  p.processedAfreshAfterMatatiele ∧
-  p.publishedForPublicCommentUnderSection74_5 ∧
-  p.submittedToProvincialLegislaturesUnderSection74_5 ∧
-  p.bothProvincialLegislaturesApprovalRequiredUnderSection74_8 ∧
-  p.bothProvincialLegislaturesMustFacilitatePublicInvolvementUnderSection118_1_a
-
-def thirteenthAmendmentBillProcessRequirements :
-    ThirteenthAmendmentBillProcessRequirements :=
-  ⟨True, True, True, True, True⟩
-
-theorem thirteenth_amendment_process_requires_both_provinces_to_facilitate_public_involvement
-    (p : ThirteenthAmendmentBillProcessRequirements)
-    (h : p.valid) :
-    p.bothProvincialLegislaturesApprovalRequiredUnderSection74_8 ∧
-    p.bothProvincialLegislaturesMustFacilitatePublicInvolvementUnderSection118_1_a :=
-  ⟨h.2.2.2.1, h.2.2.2.2⟩
-
-/-- The Constitutional Court's Matatiele II order was narrow: it invalidated
-the transfer of the former Matatiele Local Municipality (KZ5a3), not the
-whole Twelfth Amendment. The invalidity order was suspended for 18 months.
-The Thirteenth Amendment was published and commenced before the suspension
-period expired. Dates use YYYYMMDD. -/
-structure MatatieleBoundaryInvalidityAndReenactment where
-  judgmentDate : Nat
-  invalidatedTransferWasKZ5a3 : Prop
-  KwaZuluNatalFailedPublicInvolvement : Prop
-  section118_1_aAnd74_8Violated : Prop
-  invalidityOrderSuspensionMonths : Nat
-  suspensionExpiryDate : Nat
-  thirteenthAmendmentPublicationAndCommencementDate : Nat
-  wholeTwelfthAmendmentInvalidated : Prop
-
-def MatatieleBoundaryInvalidityAndReenactment.valid
-    (m : MatatieleBoundaryInvalidityAndReenactment) : Prop :=
-  m.judgmentDate = 20060818 ∧
-  m.invalidatedTransferWasKZ5a3 ∧
-  m.KwaZuluNatalFailedPublicInvolvement ∧
-  m.section118_1_aAnd74_8Violated ∧
-  m.invalidityOrderSuspensionMonths = 18 ∧
-  m.suspensionExpiryDate = 20080218 ∧
-  m.thirteenthAmendmentPublicationAndCommencementDate = 20071214 ∧
-  m.thirteenthAmendmentPublicationAndCommencementDate < m.suspensionExpiryDate ∧
-  ¬ m.wholeTwelfthAmendmentInvalidated
-
-theorem thirteenth_amendment_reenacts_boundary_determinations_before_suspension_expiry
-    (m : MatatieleBoundaryInvalidityAndReenactment) (h : m.valid) :
-    m.thirteenthAmendmentPublicationAndCommencementDate < m.suspensionExpiryDate ∧
-    ¬ m.wholeTwelfthAmendmentInvalidated := by
-  rcases h with ⟨_, _, _, _, _, _, _, hBefore, hWhole⟩
-  exact ⟨hBefore, hWhole⟩
 
 /-- The Sixteenth Amendment substitutes only the external map references
 for Gauteng and North West in Schedule 1A: Schedule 1 maps 4 and 5 of Notice
