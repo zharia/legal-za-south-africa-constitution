@@ -1118,6 +1118,39 @@ theorem section177_advice_does_not_compel_suspension :
       ¬ section177_advice_without_suspension.presidentSuspendsJudge := by
   simp [JudicialRemoval.valid, section177_advice_without_suspension]
 
+/-- Section 178(6): a Commission decision requires support from a
+majority of the Commission's members, not merely a majority of votes cast. -/
+structure JudicialServiceCommissionDecision where
+  totalCommissionMembers : Nat
+  votesSupportingDecision : Nat
+  decisionAdopted : Prop
+
+def JudicialServiceCommissionDecision.valid
+    (d : JudicialServiceCommissionDecision) : Prop :=
+  d.decisionAdopted →
+    0 < d.totalCommissionMembers ∧
+    d.votesSupportingDecision ≤ d.totalCommissionMembers ∧
+    d.votesSupportingDecision * 2 > d.totalCommissionMembers
+
+theorem section178_six_decision_requires_majority_of_all_members
+    (d : JudicialServiceCommissionDecision) (h : d.valid)
+    (hAdopted : d.decisionAdopted) :
+    0 < d.totalCommissionMembers ∧
+      d.votesSupportingDecision ≤ d.totalCommissionMembers ∧
+      d.votesSupportingDecision * 2 > d.totalCommissionMembers :=
+  h hAdopted
+
+def section178_half_of_members_is_not_a_majority :
+    JudicialServiceCommissionDecision where
+  totalCommissionMembers := 10
+  votesSupportingDecision := 5
+  decisionAdopted := True
+
+theorem section178_half_of_members_does_not_satisfy_majority :
+    ¬ section178_half_of_members_is_not_a_majority.valid := by
+  norm_num [JudicialServiceCommissionDecision.valid,
+    section178_half_of_members_is_not_a_majority]
+
 /-- Section 178(1): the JSC's constitutionally specified membership
 numbers and provincial/opposition thresholds are preserved. -/
 theorem section178_membership_numbers_and_thresholds
