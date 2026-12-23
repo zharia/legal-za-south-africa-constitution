@@ -1202,13 +1202,10 @@ theorem section178_two_professional_appointments_fill_vacancies
       j.attorneysAppointed = j.attorneyVacancies) := by
   rcases h with ⟨_, _, hAdvEqual, hAdvExcess, hAttEqual,
     hAttExcess, _, _, _, _⟩
-  constructor
-  · intro hEqual
-    exact (hAdvEqual hEqual).2
-  · exact hAdvExcess
-  · intro hEqual
-    exact (hAttEqual hEqual).2
-  · exact hAttExcess
+  exact ⟨(fun hEqual => (hAdvEqual hEqual).2),
+    hAdvExcess,
+    (fun hEqual => (hAttEqual hEqual).2),
+    hAttExcess⟩
 
 /-- A profession with five nominees and three vacancies cannot be
 treated as compliant if only two nominees are appointed. -/
@@ -1247,7 +1244,7 @@ theorem section178_additional_membership_and_alternate_rules
       j.deputyAlternates.compliant ∧
       (∀ alternate, alternate ∈ j.optionalAlternateAppointments →
         alternate.permitted) := by
-  rcases h with ⟨_, _, _, _, hNCOP, hOther, hDeputies, hAlternates⟩
+  rcases h with ⟨_, _, _, _, _, _, hNCOP, hOther, hDeputies, hAlternates⟩
   exact ⟨hNCOP, hOther, hDeputies, hAlternates⟩
 
 /-- Section 179(1)–(4),(6): the national authority's single structure,
