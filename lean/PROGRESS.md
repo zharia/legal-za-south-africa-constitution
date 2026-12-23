@@ -5588,3 +5588,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a theorem exposing the elected-member minimum and a countermodel rejecting an appointed-only Council even where national-law authority and fair representation are asserted. Updated the section 157(1) audit row and synchronized its remediation-queue record.
 - CI on the first code commit `67aec11cd5513397d8fc0eb763d55086b215e355` caught stale theorem projections after the validity predicate changed. Those theorem anchors were corrected in `575eae32ef139f4e8cb172f6b8987b8a72991bc7`; exact-head Lean workflow 51446257566 and deployment workflow 51446258716 were queued at the time of this record update.
 - Source: Department of Justice and Constitutional Development, Constitution, section 157(1), https://www.justice.gov.za/legislation/constitution/chp07.html (accessed 23 December 2026).
+
+
+## 23 December 2026 — Section 146(6): distinguish delegated legislation from primary Acts
+
+- Reviewed the section 146(6) model against the current official constitutional text and the constitutional distinction between primary Acts and laws made under enabling Acts. The previous field name, `lawMadeUnderActOfParliamentOrProvincialAct`, was too ambiguous and could be read as sweeping primary Acts into the NCOP-approval condition.
+- Renamed the predicate in both parallel conflict models to `isDelegatedLegislationMadeUnderActOfParliamentOrProvincialAct`, documenting that subsection (6) concerns delegated legislation made under an Act, not primary Acts themselves.
+- Added two proved equivalences: where the law is not delegated legislation, national precedence depends on the substantive subsection (2)/(3) grounds without an added NCOP approval gate; provincial precedence under subsection (5) likewise does not acquire a subsection (6) approval condition merely because the instrument is a primary provincial Act.
+- Updated the section 146(6) audit row and synchronized all 22 section 146 remediation-queue records. The model still takes legal classification of an actual instrument, enabling authority and NCOP process facts as explicit inputs; it does not infer them from an instrument's label.
+- Sources: Department of Justice and Constitutional Development, Constitution, section 146(6)–(8), https://www.justice.gov.za/legislation/constitution/chp06.html; National Council of Provinces, *The Role of the NCOP in the Approval of Legislation Made in Terms of Acts of Parliament and Provincial Acts* (supporting distinction between delegated instruments and principal Acts).
+- Code commit: 681499c0d57f6948749fa5775102c57cf2f74343. Audit commit: d214c91fbe9201167978fc3566a81e9d277f8440. Queue commit: 280ab1e9b382a08b92837f9be00d0f709df62876. Exact-head CI pending.
