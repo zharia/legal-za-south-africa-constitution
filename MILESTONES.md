@@ -932,3 +932,8 @@ Verification is pending. Section 9 clause audit statuses remain PARTIAL / HISTOR
 Clarified in source and theorem documentation that `Section9ThreeStateClaim` and `Section9FourPersonClaim` are coarse-grained compatibility views; they do not encode same-ground unfairness and must not be treated as the ground-sensitive multi-ground model. The integrated claim is the ground-sensitive abstraction. Its State and Section 9(4) route predicates are now separately named, and a theorem confirms that both can apply concurrently. Added a theorem that established fairness defeats the listed-ground unfairness presumption. Extended the theorem-dependency source guard.
 
 The compatibility wrappers remain in place pending a deliberate migration audit. No Section 9 clause status is promoted.
+
+
+## Section 9 — legacy wrapper migration audit (23 December 2026)
+
+Audited `Section9ThreeStateClaim` and `Section9FourPersonClaim` against `Section9IntegratedClaim`. A semantics-preserving total adapter is not available from the legacy fields: the State wrapper lacks discriminator/actor data and only has claim-level unfairness; the person wrapper lacks actor-capacity data and ground-linked Harksen assessments, while its discrimination and unfairness propositions are independent. No fabricated defaults or silent reinterpretation were introduced. Future migration requires clause-specific grounded records or explicit caller-supplied assessment/evidence links and preservation theorems. The two constitutional routes remain distinct. The failed 3653 Lean build was traced to two ineffective `simp` contradiction steps and corrected; a fresh full CI run is required. All Section 9 clause rows remain PARTIAL / HISTORICAL_SOURCE_ONLY.
