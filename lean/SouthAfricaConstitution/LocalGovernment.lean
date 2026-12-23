@@ -814,6 +814,23 @@ theorem section158_local_government_ncop_delegate_falls_within_exception :
     section158_permitted_local_government_ncop_delegate]
 
 
+def MunicipalCouncilMembership.mayStandAsCandidate
+    (m : MunicipalCouncilMembership) : Prop :=
+  m.eligible ∨
+  (m.nationalLawPermitsCandidacyDespiteSpecifiedIncompatibility ∧
+    m.citizenAndQualifiedToVoteForCouncil ∧
+    ¬ m.disqualifiedFromNationalAssemblyVoting ∧
+    ¬ m.disqualifiedUnderSection47_1_c_d_or_e ∧
+    ((m.employedByOrAppointedToMunicipalityForRemuneration ∧
+        ¬ m.exemptedFromMunicipalEmploymentDisqualificationByNationalLaw) ∨
+      (m.stateEmployeeInAnotherSphereForRemuneration ∧
+        m.disqualifiedByNationalLawForOtherSphereEmployment) ∨
+      (m.memberOfNationalAssembly ∨
+        (m.ncopDelegate ∧ ¬ m.localGovernmentNCOPRepresentative) ∨
+        m.provincialLegislatureMember) ∨
+      (m.memberOfAnotherMunicipalCouncil ∧
+        ¬ m.representsCouncilInDifferentCategoryMunicipality)))
+
 /-- Section 158(2) permits candidacy despite specified exclusions in
 subsection (1)(a), (b), (d) and (e), but not the categorical exclusion in
 subsection (1)(c). A national-law permission cannot cure a section 47
@@ -840,23 +857,6 @@ theorem section158_section47_disqualification_not_candidate :
   simp [MunicipalCouncilMembership.eligible,
     MunicipalCouncilMembership.mayStandAsCandidate,
     section158_section47_disqualification_countermodel]
-
-def MunicipalCouncilMembership.mayStandAsCandidate
-    (m : MunicipalCouncilMembership) : Prop :=
-  m.eligible ∨
-  (m.nationalLawPermitsCandidacyDespiteSpecifiedIncompatibility ∧
-    m.citizenAndQualifiedToVoteForCouncil ∧
-    ¬ m.disqualifiedFromNationalAssemblyVoting ∧
-    ¬ m.disqualifiedUnderSection47_1_c_d_or_e ∧
-    ((m.employedByOrAppointedToMunicipalityForRemuneration ∧
-        ¬ m.exemptedFromMunicipalEmploymentDisqualificationByNationalLaw) ∨
-      (m.stateEmployeeInAnotherSphereForRemuneration ∧
-        m.disqualifiedByNationalLawForOtherSphereEmployment) ∨
-      (m.memberOfNationalAssembly ∨
-        (m.ncopDelegate ∧ ¬ m.localGovernmentNCOPRepresentative) ∨
-        m.provincialLegislatureMember) ∨
-      (m.memberOfAnotherMunicipalCouncil ∧
-        ¬ m.representsCouncilInDifferentCategoryMunicipality)))
 
 /-- Section 159: councils dissolved through section 139 do not enjoy the
 ordinary caretaker continuation after dissolution. -/
