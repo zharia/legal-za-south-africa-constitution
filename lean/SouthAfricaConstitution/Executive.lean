@@ -603,6 +603,44 @@ theorem section83_president_must_respect_constitution_and_promote_unity
     p.upholdsDefendsAndRespectsConstitution ∧ p.promotesNationalUnityAndRepublic :=
   ⟨h.2.2.1, h.2.2.2⟩
 
+/-- The President's constitutional titles do not, by themselves, prove
+compliance with the distinct substantive duties in section 83. -/
+def section83_titles_without_constitutional_duty : PresidentialOffice where
+  headOfState := True
+  headOfNationalExecutive := True
+  upholdsDefendsAndRespectsConstitution := False
+  promotesNationalUnityAndRepublic := True
+
+theorem section83_titles_do_not_entail_constitutional_respect :
+    ¬ section83_titles_without_constitutional_duty.compliant := by
+  simp [PresidentialOffice.compliant,
+    section83_titles_without_constitutional_duty]
+
+/-- A President may hold both constitutional titles while failing the
+separate national-unity/Republic-advancement duty. -/
+def section83_titles_without_unity_duty : PresidentialOffice where
+  headOfState := True
+  headOfNationalExecutive := True
+  upholdsDefendsAndRespectsConstitution := True
+  promotesNationalUnityAndRepublic := False
+
+theorem section83_titles_do_not_entail_unity_or_advancement :
+    ¬ section83_titles_without_unity_duty.compliant := by
+  simp [PresidentialOffice.compliant,
+    section83_titles_without_unity_duty]
+
+/-- Section 83's two affirmative duties are independently represented:
+satisfying one does not entail satisfying the other. -/
+theorem section83_constitutional_respect_does_not_entail_unity_duty :
+    section83_titles_without_unity_duty.upholdsDefendsAndRespectsConstitution ∧
+      ¬ section83_titles_without_unity_duty.promotesNationalUnityAndRepublic := by
+  simp [section83_titles_without_unity_duty]
+
+theorem section83_unity_duty_does_not_entail_constitutional_respect :
+    section83_titles_without_constitutional_duty.promotesNationalUnityAndRepublic ∧
+      ¬ section83_titles_without_constitutional_duty.upholdsDefendsAndRespectsConstitution := by
+  simp [section83_titles_without_constitutional_duty]
+
 /-- Section 84(2): all eleven listed presidential responsibility classes are
 retained as a finite enumeration. -/
 theorem section84_enumerated_functions_are_eleven :
