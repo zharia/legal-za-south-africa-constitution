@@ -956,3 +956,14 @@ This avoids both errors: treating private-person status as sufficient to establi
 Added HarksenUnspecifiedGroundIntegratedAssessment to compose the qualifying objective threshold for an unspecified ground with the distinct claimant-borne unfairness inquiry. The model explicitly records impact consideration and the claimant's establishment of unfairness, and ties the discrimination proposition to the same Harksen ground assessment. Added proof anchors and theorem-dependency guards.
 
 This is an intermediate milestone, not a completed migration: Section9IntegratedGroundAssessment still contains the older free-standing unlistedGroundUnfairnessEstablished proposition, and the new evidence-bearing assessment is not yet consumed by Section9ActorBoundGroundedClaim. Next work is to integrate the new assessment into the ground-specific claim path and prove that listed-ground Section 9(5) treatment remains unaffected. Latest CI verification is pending.
+
+- [ ] **Section 9 evidence-bearing ground assessment migration:** introduced
+  `Section9EvidenceGroundAssessment` and
+  `Section9EvidenceActorBoundClaim`. Unlisted-ground unfairness now has an
+  evidence-bearing route requiring the same Harksen assessment, impact
+  consideration and claimant-established unfairness; listed-ground
+  section 9(5) treatment is preserved. Initial implementation is committed
+  directly to `master`; CI verification and migration of downstream callers
+  remain outstanding. Earlier integrated claim structures are retained as
+  compatibility views and must not be mistaken for the new canonical path.
+
