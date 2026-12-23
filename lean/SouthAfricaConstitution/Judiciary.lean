@@ -630,13 +630,15 @@ theorem section178_seven_deputy_sca_president_acts_when_required
     a.deputyPresidentOfSupremeCourtOfAppealActsAsAlternate :=
   h.2 hUnable
 
-/-- The four member categories expressly covered by section 178(8):
-the President's appointees under subsection (1)(c), practising advocates
-under (e), practising attorneys under (f), and law teachers under (g).
-The Judge President category in (d) and the conditional members under (k)
-are not included in this subsection's enumerated appointment route. -/
+/-- The five member categories covered by section 178(8): the
+President's designees under subsection (1)(j), the Judge President designated
+by the Judges Presidents under (c), practising advocates under (e),
+practising attorneys under (f), and the law teacher under (g). The Minister's
+alternate under (d) and conditional Division members under (k) are governed
+by their own subsection (1) wording, not this subsection (8) list. -/
 inductive JudicialServiceCommissionAlternateCategory where
-  | presidentiallyAppointedMember
+  | presidentiallyDesignatedMember
+  | judgePresidentDesignatedByJudgesPresidents
   | practisingAdvocate
   | practisingAttorney
   | lawTeacher
