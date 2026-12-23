@@ -1268,7 +1268,7 @@ theorem section178_two_professional_appointments_fill_vacancies
       j.appointmentsRepresentProfessionAsWhole ∧
       j.attorneysAppointed = j.attorneyVacancies) := by
   rcases h with ⟨_, _, hAdvEqual, hAdvExcess, hAttEqual,
-    hAttExcess, _, _, _, _⟩
+    hAttExcess, _, _, _⟩
   exact ⟨(fun hEqual => (hAdvEqual hEqual).2),
     hAdvExcess,
     (fun hEqual => (hAttEqual hEqual).2),
