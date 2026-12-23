@@ -1,3 +1,11 @@
+## 23 December 2026 — Section 14 four-limb universal privacy formalisation
+
+- Added `Section14UniversalPrivacyRight` with four separate person-indexed predicates matching section 14(1)(a)–(d), each universally quantified over the declared person domain.
+- Added a per-person projection to the compact privacy guarantee record and direct theorems for all four protections.
+- Added four countermodel witnesses showing that none of the four privacy interests logically entails the other three. This preserves their separate textual character without asserting that every search, seizure or communications interference is automatically unlawful.
+- Updated all 5 section 14 remediation rows with the new declaration trace. The rows remain OPEN: lawful authority, reasonable expectation/scope, section 36, statutory regimes, remedies, current-law concordance and factual application remain unresolved.
+- Code commit: `38c578585bf0279aaf655c26ef93cc851c9a1c60`. Exact-head Lean CI is pending; compilation is not claimed until verified.
+
 ## 23 December 2026 — Section 8(3)–(4) clause-specific formalisation
 
 - Added a typed section 8(3)(a) common-law response model. It treats each supplied extent independently, requires a court response where legislation does not give effect to the right, and keeps applying existing common law distinct from developing it.
