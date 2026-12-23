@@ -1,3 +1,15 @@
+## 23 December 2026 — Section 29(3) independent educational institutions
+
+- Continued from the Section 29(2) checkpoint. Verified the prior integrated run on commit `d43c7165a2ba14c70eb9e10673dc6b1c5e43b083`: all 37 Lean build targets compiled, but the Chapter 2 audit guard failed at line 130 because the Section 29(2.2) operative assessment did not explicitly disclose that its declaration list included section-level rather than exclusively clause-specific mappings.
+- Corrected that narrow audit disclosure and synchronised the corresponding Section 29(2.2) remediation-queue record. This is a documentation/traceability correction; it does not alter the constitutional source or the legal status of the provision.
+- Compared the exact Section 29(3) source text with the existing institution model. The previous `IndependentEducationalInstitution` structure represented four institutional predicates, but did not separately express the universal rights-holder scope of “Everyone has the right”.
+- Added `Section29UniversalIndependentEducationEntitlement`, indexed by person, and a theorem projecting the establishment-and-maintenance entitlement to every person in its domain. Kept this universal holder model distinct from the institution-specific exercise conditions.
+- Retained the four cumulative conditions in `IndependentEducationalInstitution.permitted` and added separate proof projections for own expense, racial non-discrimination, State registration, and standards not inferior to those at comparable public educational institutions. This makes it impossible to mistake one condition for a substitute for another.
+- Updated the four Section 29(3), 29(3)(a), (b), and (c) Chapter 2 audit rows, their remediation-queue mirrors, and the Section 29 targeted review-log entry. All remain PARTIAL / HISTORICAL_SOURCE_ONLY: the legal content, discrimination standard, registration regime, comparator and standards evidence, implementation, current-law concordance, binding authority and institution-specific application remain unresolved.
+- No actual institution is assessed; no claim of statutory compliance or current-law completeness is made. Section 29(4)'s permissive subsidy rule remains distinct and is not converted into an entitlement or State funding duty.
+- The Lean build and integrated guards for the new increment are pending. The prior run's failure was specifically the Section 29(2.2) audit-disclosure guard; it was not a Lean compilation failure.
+- Work remains on `master`; no branches or pull requests were created.
+
 ## 23 December 2026 — Section 29(2) reasonable educational alternatives inquiry
 
 - Continued from the Section 27 increment and its integrated-check repair; no earlier constitutional replay or audit phase was restarted.
