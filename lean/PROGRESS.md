@@ -5680,3 +5680,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Changed the validity predicate to identify the three constitutional holders (Constitutional Court, Supreme Court of Appeal and High Court of South Africa). Added a separate exercise-compliance predicate: when either aspect is exercised, the interests of justice must be taken into account. Added a countermodel showing that a listed court retains the inherent power even when neither aspect is currently exercised.
 - Updated unnumbered-text record U077 with the corrected semantics and new proof anchors. Section 173 remains partial pending deeper case-law analysis of the scope and limits of inherent jurisdiction.
 - Code commit: `5c723515c57089cd399b38ed9f366c47c94b2a4c`. Unnumbered-text register commit: `991bb8d2bc5f976eca775c00ae3bd88e644ee24b`. Exact-head CI pending.
+
+
+## 23 December 2026 — Section 173 theorem alignment
+
+- The first section 173 build exposed one remaining legacy theorem whose conclusion still required both inherent powers to be exercised and the interests of justice to be considered in every represented situation. Updated it to prove the vesting of the power in the three listed superior courts; the separate conditional exercise theorem carries the interests-of-justice constraint.
+- Added the retained theorem to unnumbered-text record U077. The prior failed run was a stale theorem conclusion, not a problem with the new holder/exercise distinction.
+- Code correction commit: `d2e3ffc625d6fd56f0562696c6532d13accf59d6`. Register commit: `35623dbd47f81da3b0dde17cae6025b2b83075e5`. Exact-head CI pending.
