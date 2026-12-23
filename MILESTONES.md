@@ -4200,3 +4200,6 @@ The Dental Technicians Act and Traditional Health Practitioners Act source mappi
 
 
 The Dental Technicians Act registration/practice gate and National Higher Diploma condition for independent practice (subject to the 1997 grandfathering) are now formalised in Lean. Integrated CI [51340299195](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51340299195) passed on commit `7155c851f246b5b10c546243aac3606afebd861a`: all 37 Lean jobs, 33 case-law records, 239 Chapter 2 records, 243 section records, 1,700 clause/text records, exact remediation parity and 101 amendment-replay effects validated. Six source-heading defects remain open.
+
+
+The Dental Technicians Act amendment reconciliation corrects the preliminary 1979-text reading: section 27(6), as substituted by Act 43 of 1997, requires a National Higher Diploma in Dental Technology for independent practice, subject to grandfathering, rather than the original three-year employment condition. The 2004 Act's restricted-registration s 23A is not treated as operative because only ss 3 and 4 are recorded as commenced. The corrected audit/register documentation passed [CI 51340593099](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51340593099) with the complete 37-job build and repository guards green.
