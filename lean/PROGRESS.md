@@ -4781,3 +4781,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a non-vacuous countermodel in which current use and market value are relevant and considered, while the remaining listed factors are not automatically treated as relevant in that particular case. This preserves the constitutional requirement to consider all relevant circumstances without converting the illustrative list into a mandatory checklist in every case.
 - Linked the new theorem and countermodel to the section 25(2) and 25(3) clause audit and synchronised the remediation queue.
 - Exact-head Lean workflow [51403429472](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51403429472) passed on `b497ac1d1e9c050e9ba111b0e083ee8ad4a2e828`: all 37 Lean build targets and the repository's source, coverage, audit, remediation-queue and placeholder guards passed. This verifies that increment only; it does not close the outstanding legal-currency, doctrinal, schedule or factual-application gaps.
+
+
+## 23 December 2026 — Schedules 4–5 constitutional-character formalisation
+
+- Added a four-way typed classification distinguishing Schedule 4 Part A concurrent national/provincial competence, Schedule 4 Part B local-government matters under section 155, Schedule 5 Part A exclusive provincial competence subject to section 44(2), and Schedule 5 Part B local-government matters within the provincial framework.
+- Added machine-checked classification theorems and a pairwise-distinctness proof; the four Schedule parts can no longer be treated as interchangeable catalogues in the formal model.
+- Added the five enumerated section 44(2) Schedule 5 national-intervention grounds, a duplicate-free five-element list, and a gateway structure requiring a Schedule 5 matter, enacted national legislation and an established constitutional ground before the model accepts the intervention.
+- Linked all 83 Schedule 4/5 Part A/B audit entries to the relevant classification theorem; Schedule 5 Part A entries additionally reference the section 44(2) intervention model.
+- **No completion inflation:** these 83 audit entries remain PARTIAL because item-specific scope, exclusions, institutional allocation, statutory interfaces and interpretation are not yet fully modelled. The 1,555 OPEN numbered-clause remediation entries across Chapters 1–13 have not been reduced by this increment; the schedule audit is a separate register. This is substantive formalisation, but not completion of those 83 schedule items or of the Constitution.
+- Verification: Lean workflow 51404381703 passed on code commit `10ff166e307d8c9cb6a42d0df8ad6a3d5f631b35`; exact-head Lean workflow 51404443291 passed on audit-linkage commit `a1eb6c45a4c876afba0e615a6d2c62d189e95ca8`.
