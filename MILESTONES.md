@@ -4426,3 +4426,11 @@ The amendment-register guard had been enforcing judicial-history and Bill-memora
 - Verified commencement under official Proclamation R20/2009, GG 32091, effective 3 April 2009; updated source manifest.
 - Added a Lean theorem proving the exact two map-number payloads and a source-span reconciliation document.
 - Remaining: exact clause-string equality, source hashes, and external Notice 1490/map-sheet acquisition.
+
+
+## 23 December 2026 — Seventeenth Amendment exact-text reconciliation
+
+- Mapped all eleven constitutional effects in Act sections 1–10 to official Gazette source spans, replay rows A17-01–A17-11 and the eleven corresponding Lean effect fields.
+- Kept section 11 commencement separate; recorded R35/GG36774 and 23 August 2013, while leaving retrieval/hash of the official proclamation binary open.
+- Identified that the existing Lean structure is a summary predicate set; sections 166, 167, 168, 169 and 175 need finer-grained modelling before claiming detailed semantic coverage.
+- Remaining: exact clause equality, proclamation and Act source hashes, and finer-grained predicates for multi-part replacement clauses.

@@ -167,3 +167,8 @@ Added `lean/FOURTEENTH_FIFTEENTH_AMENDMENT_EXACT_TEXT_RECONCILIATION.md`. Every 
 ## Sixteenth Amendment — Schedule 1A reference reconciliation (23 December 2026)
 
 Act 1(a)–(b) of the Sixteenth Amendment substitutes the Schedule 1 map references for Gauteng and North West: Map 4 and Map 5 respectively now refer to Notice 1490 of 2008 instead of Schedule 1 to Notice 1998 of 2005. The map numbers remain unchanged; only the external source reference changes. Replay rows A16-01/A16-02 map to sixteenthGautengSchedule1AReference and sixteenthNorthWestSchedule1AReference. The theorem sixteenth_amendment_exact_map_reference_payload proves the exact province/map-number payload. Official Proclamation R20/2009, GG 32091, fixes 3 April 2009 as commencement for the entire Act. See lean/SIXTEENTH_AMENDMENT_EXACT_TEXT_RECONCILIATION.md. Full clause equality and source hashes remain outstanding.
+
+
+## Seventeenth Amendment — exact source-to-model reconciliation (23 December 2026)
+
+Added `lean/SEVENTEENTH_AMENDMENT_EXACT_TEXT_RECONCILIATION.md`. All eleven effects from sections 1–10 are mapped to official Gazette source spans, replay rows and the corresponding Lean fields. Section 11 is separately recorded as a proclamation-based commencement clause. The DOJ consolidated amendment table identifies R35/GG36774 and 23 August 2013; the official proclamation binary remains unverified in this tranche. The Lean structure is a high-level predicate set, not verbatim text; sections 166, 167, 168, 169 and 175 require finer-grained modelling and exact-text checks. The preceding Sixteenth Amendment model/source increment passed exact-head CI [51370984406] on commit `45fa3c120681fa2c73220d773bad8ed73e0c99e6`.

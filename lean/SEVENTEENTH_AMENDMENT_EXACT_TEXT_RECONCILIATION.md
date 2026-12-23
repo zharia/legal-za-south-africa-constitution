@@ -1,0 +1,49 @@
+# Seventeenth Amendment — exact-text source-to-model reconciliation
+
+**Audit date:** 23 December 2026  
+**Instrument:** Constitution Seventeenth Amendment Act, 2012, Act 72 of 2013, Government Gazette 36128, 1 February 2013.  
+**Official Act source:** https://www.justice.gov.za/legislation/acts/const17th_2013gg36128no72.pdf  
+**Commencement instrument recorded in source manifest:** Proclamation R35 of 2013, Government Gazette 36774, 22 August 2013. The Department of Justice consolidated amendment table records commencement on 23 August 2013 under section 11 and Proclamation R35. The official proclamation PDF URL is retained in the manifest/replay; its binary was not independently opened in this tranche.
+
+## Operative instruction map
+
+The Act's sections 1–10 make eleven separately registered constitutional effects. Section 11 is the short-title and proclamation-based commencement provision.
+
+| Act section | Official Gazette PDF page index / source lines | Constitutional target | Replay | Lean effect field |
+|---|---|---|---|---|
+| 1 | P1, lines 26–32 | Insert s 165(6): Chief Justice heads judiciary and exercises responsibility for norms and standards for judicial functions of all courts. | A17-01 | chiefJusticeHeadsJudiciaryAndSetsCourtNormsAndStandards |
+| 2(a)–(b) | P1, lines 33–44 | Substitute s 166(c) and (e): High Court of South Africa, high court of appeal for similar-status courts, and other courts established/recognised by Act. | A17-02 | singleHighCourtOfSouthAfricaAndSimilarStatusAppealCourtsRecognised |
+| 3(a) | P2, lines 52–68 | Substitute s 167(3): Constitutional Court is highest court of Republic; jurisdiction includes constitutional matters and other matters on leave meeting the stated arguable-point/general-public-importance threshold; final jurisdictional decision. | A17-03 | constitutionalCourtHighestCourtInAllMattersWithLeaveForOtherMatters |
+| 3(b) | P2, lines 69–74 | Substitute s 167(5): final decision on constitutional validity of Acts, provincial Acts and presidential conduct; confirmation required for specified invalidity orders. | A17-04 | constitutionalCourtConfirmsSpecifiedInvalidityOrders |
+| 4 | P2, lines 75–87 | Substitute s 168(3): Supreme Court of Appeal appeals, labour/competition qualification set by Act, connected appeal issues and statutory referrals. | A17-05 | supremeCourtOfAppealJurisdictionReframedAsAppealsAndStatutoryReferrals |
+| 5 | P2–P3, lines 88–117 | Substitute s 169: High Court of South Africa jurisdiction; Divisions, seats and jurisdictional assignment determined by Act. | A17-06 | highCourtOfSouthAfricaDivisionsAndSeatsStatutorilyDetermined |
+| 6 | P3, lines 118–125 | Substitute s 170: other courts decide matters assigned by Act; lower-status courts may not rule on constitutionality of legislation or presidential conduct. | A17-07 | lowerStatusCourtsCannotRuleOnLegislationOrPresidentialConductValidity |
+| 7 | P3, lines 126–133 | Amend s 172(2)(a): specified invalidity orders by the Supreme Court of Appeal, High Court of South Africa or similar-status court require Constitutional Court confirmation. | A17-08 | specifiedInvalidityOrdersRequireConstitutionalCourtConfirmation |
+| 8 | P3, lines 134–140 | Substitute s 173: inherent process-protection/regulation and common-law development power for the Constitutional Court, Supreme Court of Appeal and High Court of South Africa, taking interests of justice into account. | A17-09 | superiorCourtsRetainInherentProcessAndCommonLawPower |
+| 9 | P3, lines 141–155 | Substitute s 175: acting Deputy Chief Justice and Constitutional Court judge appointments; separate appointment rule for acting judges of other courts. | A17-10 | actingDeputyChiefJusticeAndActingJudicialAppointmentsRegulated |
+| 10 | P4, lines 167–174 | Substitute s 178(1)(k): Judge President of the relevant High Court Division and the Premier of the province concerned, or their designated alternates, for JSC matters relating to that Division. | A17-11 | judicialServiceCommissionProvincialMembershipTiedToHighCourtDivision |
+| 11 | P4, lines 175–177 | Short title and commencement by presidential proclamation. | Instrument metadata | No separate constitutional text effect |
+
+## Commencement
+
+Section 11 provides for commencement on a date determined by presidential proclamation. The DOJ consolidated amendment table identifies Proclamation R35 in GG 36774 of 22 August 2013 and records 23 August 2013 as the commencement date. The date is also recorded in the source manifest and all A17 replay rows.
+
+**Provenance qualification:** the Act Gazette PDF was opened and source spans checked. The commencement proclamation is identified by number, Gazette and operative date; the official proclamation URL is recorded, but its binary was not independently retrieved in this tranche. Do not treat the proclamation binary/hash requirement as closed.
+
+## Lean coverage assessment
+
+The existing Lean structure SeventeenthAmendmentJudicialRestructuring contains eleven separate propositions, one for each replay effect, and theorem seventeenth_amendment_judicial_restructuring_effects projects all eleven from its validity condition. This provides a complete structural index of the Act's eleven constitutional effects.
+
+It is not a verbatim transcription of sections 165–178. In particular, the current structure compresses multi-part provisions (notably sections 166, 167, 168, 169 and 175) into summary predicates. The source-span table is therefore a traceability map, not proof of exact clause equality or of every qualification being represented.
+
+## Verification checklist
+
+- [x] Map all eleven replay effects A17-01–A17-11 to the Act's sections 1–10.
+- [x] Record official Gazette page/source spans for every operative section.
+- [x] Link every effect to the corresponding field in the existing Lean change-set structure.
+- [x] Preserve section 11 as a separate commencement provision.
+- [x] Record the R35/GG36774 commencement reference and 23 August 2013 date.
+- [ ] Independently retrieve the official proclamation binary and compute its SHA-256 hash.
+- [ ] Expand the compressed Lean predicates for sections 166, 167, 168, 169 and 175 where the source text contains distinct conditions.
+- [ ] Add mechanical exact-text equality checks for the full replacement/insertion clauses.
+- [ ] Compute and record the Act Gazette PDF SHA-256 hash.

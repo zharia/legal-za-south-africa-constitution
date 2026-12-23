@@ -4445,3 +4445,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added sixteenth_amendment_exact_map_reference_payload and lean/SIXTEENTH_AMENDMENT_EXACT_TEXT_RECONCILIATION.md.
 - The preceding A13 scope-correction/A14–A15 tranche passed exact-head CI: [run 51370405783](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51370405783) on commit a4e40705988ca200a4e0729dea0b94b476890927. The Lean build and amendment-register/source checks passed. This run does not verify the present A16 increment.
 - Full Schedule 1A clause equality and source hashes remain outstanding.
+
+
+## 23 December 2026 — Seventeenth Amendment exact-text tranche
+
+- Reconciled Act sections 1–10 against official Gazette 36128 and mapped all eleven replay effects A17-01–A17-11 to printed Gazette PDF source spans and the corresponding field in SeventeenthAmendmentJudicialRestructuring.
+- Section 11 is recorded separately as short-title and proclamation-based commencement. The DOJ consolidated amendment table identifies Proclamation R35 in GG 36774 (22 August 2013) and records 23 August 2013 commencement; the official proclamation binary remains to be retrieved and hashed.
+- Added `lean/SEVENTEENTH_AMENDMENT_EXACT_TEXT_RECONCILIATION.md`. The existing Lean structure is a summary predicate set, not a verbatim transcription; multi-part sections 166, 167, 168, 169 and 175 require finer-grained predicates and exact text tests.
+- The Sixteenth Amendment increment passed exact-head Lean CI: [run 51370984406](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51370984406) on commit `45fa3c120681fa2c73220d773bad8ed73e0c99e6`. All 37 build targets and repository amendment/source guards passed. Deployment workflow [51370986249](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51370986249) is subject to its own pre-check and deployment gating; no deployment claim is made here.
