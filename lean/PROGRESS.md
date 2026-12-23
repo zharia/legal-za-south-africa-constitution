@@ -4791,3 +4791,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Linked all 83 Schedule 4/5 Part A/B audit entries to the relevant classification theorem; Schedule 5 Part A entries additionally reference the section 44(2) intervention model.
 - **No completion inflation:** these 83 audit entries remain PARTIAL because item-specific scope, exclusions, institutional allocation, statutory interfaces and interpretation are not yet fully modelled. The 1,555 OPEN numbered-clause remediation entries across Chapters 1–13 have not been reduced by this increment; the schedule audit is a separate register. This is substantive formalisation, but not completion of those 83 schedule items or of the Constitution.
 - Verification: Lean workflow 51404381703 passed on code commit `10ff166e307d8c9cb6a42d0df8ad6a3d5f631b35`; exact-head Lean workflow 51404443291 passed on audit-linkage commit `a1eb6c45a4c876afba0e615a6d2c62d189e95ca8`.
+
+
+## 23 December 2026 — Express scope limits in Schedules 4 and 5
+
+- Added a typed catalogue of eleven express scope boundaries appearing in the Schedule 4/5 functional-area descriptions or their incorporated constitutional qualifications: international/national airports; lotteries and sports pools; tertiary education; national archives, libraries and museums; professional veterinary regulation; national shipping; and the Chapter 11, section 192 and Chapter 12 qualifications.
+- Added a scope-assessment model separating positive description, express exclusion and the conclusion that a concrete matter falls within a listed competence. The model proves that a matter within an express exclusion cannot simultaneously be treated as within the listed competence.
+- Added explicit membership proofs for the airport, gambling, education, cultural-institution, veterinary, harbour, police, provincial-media and traditional-leadership boundaries.
+- Linked the relevant Schedule 4/5 audit rows to these declarations. These entries remain subject to further legal interpretation and statutory-interface analysis; the proofs formalise the express textual boundaries, not every possible competence dispute.
+- Exact-head Lean verification passed on commit `5c898c0f4adb876f13c2a340e2e1a2fc2de4e3b2`: [workflow 51405319119](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51405319119).
