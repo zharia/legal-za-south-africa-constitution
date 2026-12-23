@@ -1570,21 +1570,32 @@ theorem section153_requires_all_developmental_duties
 
 /-! ## Direct proof anchors for Sections 154–157 -/
 
-/-- Section 154(1): both national and provincial governments bear the
-capacity-support duty represented by the common support predicate. -/
+/-- Section 154(1): both national and provincial governments bear
+separate legislative/other-measures duties across all three capacity
+dimensions. -/
 theorem section154_requires_intergovernmental_capacity_support
     (s : IntergovernmentalMunicipalSupport) (h : s.compliant) :
-    s.nationalAndProvincialCapacitySupport := h.1
+    s.nationalGovernmentUsesLegislativeMeasures ∧
+    s.nationalGovernmentUsesOtherMeasures ∧
+    s.provincialGovernmentUsesLegislativeMeasures ∧
+    s.provincialGovernmentUsesOtherMeasures ∧
+    s.capacityToManageOwnAffairsSupportedAndStrengthened ∧
+    s.capacityToExercisePowersSupportedAndStrengthened ∧
+    s.capacityToPerformFunctionsSupportedAndStrengthened :=
+  section154_1_support_duty_covers_each_sphere_and_capacity_dimension s h
 
-/-- Section 154(2): affected draft legislation must be published before
-introduction, with representation opportunities for organised local
-government, municipalities and other interested persons. -/
+/-- Section 154(2): only an affected draft triggers prior publication and
+the three representation opportunities. -/
 theorem section154_requires_prior_publication_and_representations
-    (s : IntergovernmentalMunicipalSupport) (h : s.compliant) :
-    s.draftLegislationPublishedBeforeIntroduction ∧
-      s.organisedLocalGovernmentCanMakeRepresentations ∧
-      s.municipalitiesAndInterestedPersonsCanMakeRepresentations :=
-  ⟨h.2.1, h.2.2.1, h.2.2.2⟩
+    (s : IntergovernmentalMunicipalSupport) (h : s.compliant)
+    (hAffected : s.draftAffectsLocalGovernmentStatusInstitutionsPowersOrFunctions) :
+    s.draftPublishedForPublicComment ∧
+      s.draftPublishedBeforeIntroduction ∧
+      s.organisedLocalGovernmentHasOpportunityToMakeRepresentations ∧
+      s.municipalitiesHaveOpportunityToMakeRepresentations ∧
+      s.otherInterestedPersonsHaveOpportunityToMakeRepresentations :=
+  section154_2_publication_and_participation_triggered_only_by_affected_draft
+    s h hAffected
 
 /-- Section 155(1)–(3): national legislation defines municipality types,
 category thresholds and the independent boundary authority; the category
