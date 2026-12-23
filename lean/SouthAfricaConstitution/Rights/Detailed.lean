@@ -4764,11 +4764,6 @@ theorem section14_no_privacy_interference_needs_no_section36_justification
     a.constitutionallyPermitted :=
   Or.inl hNoInterference
 
-theorem section14_section36_assessment_alone_does_not_establish_interference
-    (a : Section14PrivacyLimitationAssessment)
-    (hJustified : a.section36Assessment.permitted) :
-    a.section36Assessment.permitted := hJustified
-
 
 /-! ## Section 12: private duty-bearers and section 8(2) applicability
 
