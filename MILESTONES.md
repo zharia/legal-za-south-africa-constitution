@@ -4457,3 +4457,11 @@ The amendment-register guard had been enforcing judicial-history and Bill-memora
 - The `f7192ec` Lean build itself succeeded; the amendment-register guard rejected a changed canonical commencement-status field.
 - Restored the expected status token while retaining expanded chronology in the explanatory provenance field. No commencement date is selected and no substantive model was changed.
 - Exact-head CI rerun required.
+
+
+## 23 December 2026 — Eighteenth Amendment literal source equality
+
+- Added exact Lean source-payload strings and reflexivity theorems for both section 6(1) and section 6(5)(a) replacements.
+- Section 6(5)(a) literal includes the source em dash, line breaks, indentation, punctuation, subparagraphs and bracketed deleted limb.
+- Repaired the A18 replay guard wording while retaining the unresolved commencement chronology.
+- Hashing of the original Gazette PDFs and independent PDF-text-to-Lean string comparison remain open; no unverified hash is represented as complete.

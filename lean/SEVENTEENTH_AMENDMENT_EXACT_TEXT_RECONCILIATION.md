@@ -43,7 +43,7 @@ It is not a verbatim transcription of sections 165–178. In particular, the cur
 - [x] Link every effect to the corresponding field in the existing Lean change-set structure.
 - [x] Preserve section 11 as a separate commencement provision.
 - [x] Record the R35/GG36774 commencement reference and 23 August 2013 date.
-- [ ] Independently retrieve the official proclamation binary and compute its SHA-256 hash.
+- [ ] Independently retrieve the official proclamation binary and compute its SHA-256 hash. The DOJ official PDF URL is recorded in the manifest; binary retrieval/hash remains unverified in this execution environment.
 - [ ] Expand the compressed Lean predicates for sections 166, 167, 168, 169 and 175 where the source text contains distinct conditions.
 - [ ] Add mechanical exact-text equality checks for the full replacement/insertion clauses.
 - [ ] Compute and record the Act Gazette PDF SHA-256 hash.

@@ -27,8 +27,10 @@ The previous separate sign-language subparagraph (iii) is deleted. The statutory
 - [x] `LanguageBoardDevelopmentDuty` separates promotion and condition-creation duties for both statutory language groups.
 - [x] `eighteenth_amendment_section6_5_a_exact_duty_groups` exposes all four duty components.
 - [x] The former separate sign-language limb is separately recorded as removed in `EighteenthAmendmentSection6ChangeSet`.
-- [ ] Add exact source-string equality for the section 6(5)(a) replacement text, including punctuation and subparagraph markers.
-- [ ] Acquire and hash the original Gazette PDF.
+- [x] `eighteenth_amendment_section6_1_exact_source_text` proves literal source-payload equality for the full section 6(1) replacement, including order, capitalisation and punctuation.
+- [x] `eighteenth_amendment_section6_5_a_exact_source_text` proves literal source-payload equality for section 6(5)(a), including the em dash, subparagraph markers, punctuation, source indentation and the square-bracketed deleted limb.
+- [ ] Compare the Lean string payloads mechanically against extracted official PDF text as a separate source-ingestion check; the Lean reflexivity proofs establish the authored literal, not independent extraction from the PDF.
+- [ ] Acquire and hash the original Gazette PDF. Direct binary retrieval is not available in this execution environment; the official PDF URL and a reproducible hash procedure remain to be supplied.
 
 ## Commencement evidence — distinct dates, no inferred conclusion
 

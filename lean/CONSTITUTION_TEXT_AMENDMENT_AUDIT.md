@@ -189,3 +189,8 @@ Added `SeventeenthAmendmentSections166168169175` with 23 separate propositions a
 ## Eighteenth Amendment ledger guard compatibility note (23 December 2026)
 
 The first exact-head run after expanding the commencement chronology built all 37 Lean targets successfully but failed the amendment-register guard because its canonical status field is deliberately fixed to `SOURCE_DATE_DISCREPANCY: proclamation signature 2026-03-26; Gazette publication 2026-06-26; DOJ Acts index records 2026-03-26`. Restored that canonical value and kept the fuller Erratum/signature/“immediate effect” chronology in the explanatory provenance field. The replay's canonical unresolved effective-date token was also restored. This correction preserves, rather than resolves, the source discrepancy.
+
+
+## Eighteenth Amendment literal source payloads — 23 December 2026
+
+Added `eighteenthAmendmentSection6_1SourceText` and `eighteenthAmendmentSection6_5_aSourceText` with the Gazette's replacement payloads, and reflexivity theorems `eighteenth_amendment_section6_1_exact_source_text` and `eighteenth_amendment_section6_5_a_exact_source_text`. The section 6(5)(a) literal retains its em dash, line breaks, indentation, punctuation and bracketed omission. These theorems prove equality with the authored Lean literals; independent PDF extraction comparison and source-file hashing remain separate outstanding provenance checks.

@@ -173,6 +173,33 @@ theorem official_languages_exact_eighteenth_amendment_order :
       , .afrikaans, .southAfricanSignLanguage, .english, .isiNdebele
       , .isiXhosa, .isiZulu ] := rfl
 
+/-- Eighteenth Amendment Act 3 of 2023, section 1(a), English
+replacement payload. The Gazette's quotation delimiters are excluded; the
+clause wording and punctuation are retained. -/
+def eighteenthAmendmentSection6_1SourceText : String :=
+  "(1) The official languages of the Republic are Sepedi, Sesotho, Setswana, siSwati, Tshivenda, Xitsonga, Afrikaans, South African Sign Language, English, isiNdebele, isiXhosa and isiZulu."
+
+/-- Literal source-payload equality for section 6(1), including the enacted
+ordering, capitalisation and final punctuation. -/
+theorem eighteenth_amendment_section6_1_exact_source_text :
+    eighteenthAmendmentSection6_1SourceText =
+      "(1) The official languages of the Republic are Sepedi, Sesotho, Setswana, siSwati, Tshivenda, Xitsonga, Afrikaans, South African Sign Language, English, isiNdebele, isiXhosa and isiZulu." := rfl
+
+/-- Eighteenth Amendment Act 3 of 2023, section 1(b), English replacement
+payload as printed in the Gazette. The Gazette's outer quotation delimiters
+are excluded; square brackets around former subparagraph (iii) are retained
+because the amendment prints that material as an omission. Line breaks and
+the source indentation are preserved. -/
+def eighteenthAmendmentSection6_5_aSourceText : String :=
+  "(a) promote, and create conditions for, the development and use of—\n           (i) all official languages; and\n           (ii) the Khoi, Nama and San languages; and\n           [(iii) sign language; and]"
+
+/-- Literal source-payload equality for the amended section 6(5)(a), including
+the em dash, subparagraph markers, punctuation and printed omission marker. -/
+theorem eighteenth_amendment_section6_5_a_exact_source_text :
+    eighteenthAmendmentSection6_5_aSourceText =
+      "(a) promote, and create conditions for, the development and use of—\n           (i) all official languages; and\n           (ii) the Khoi, Nama and San languages; and\n           [(iii) sign language; and]" := rfl
+
+
 /-- South African Sign Language is expressly included in the amended list. -/
 theorem south_african_sign_language_is_official :
     OfficialLanguage.southAfricanSignLanguage ∈ officialLanguages := by

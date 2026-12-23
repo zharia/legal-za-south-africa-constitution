@@ -4478,3 +4478,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Exact-head Lean compilation for commit `f7192ec747b8de378167ad776d567ea57db97221` succeeded across all 37 targets, including the new Eighteenth Amendment exact-list/duty theorems and the Seventeenth Amendment section 167 refinement. The overall workflow failed only in the amendment-register guard because the commencement status field was expanded beyond its stable canonical value.
 - Restored the guard's required canonical commencement-status field while retaining the additional signature/publication/erratum/immediate-effect detail in the separate provenance field. Preserved the replay's canonical unresolved date token and added the no-external-interpretation boundary to the remaining-work field.
 - This is a metadata compatibility correction, not a change to the legal evidence or Lean model. A fresh exact-head run is required.
+
+
+## 23 December 2026 — Eighteenth Amendment literal payload equality and replay guard repair
+
+- Fixed the exact-head failure in the amendment replay guard: A18 `remaining_work` now explicitly records that commencement remains unresolved, while preserving the required prohibition on judicial/external interpretation. The previous wording had the word `judicial` but omitted the guard's required word `commencement`.
+- Added literal Lean `String` payloads and reflexivity theorems for both Eighteenth Amendment replacement clauses: `eighteenth_amendment_section6_1_exact_source_text` and `eighteenth_amendment_section6_5_a_exact_source_text`.
+- The section 6(5)(a) payload preserves the em dash, line breaks, source indentation, punctuation, subparagraph markers and square-bracketed deletion marker as printed in GG 49041. The source's outer quotation marks are excluded by definition.
+- Extended the amendment-register guard to require both exact-source theorem names.
+- Updated the Eighteenth Amendment concordance and replay rows. Exact-head CI rerun is pending.
+- Remaining provenance work: original Gazette binary SHA-256 values, plus independent automated comparison of the authored Lean payloads against text extracted from the official PDF. The execution environment could not retrieve binary PDFs directly, so no hash has been invented or marked verified.
