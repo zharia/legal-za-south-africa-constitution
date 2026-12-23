@@ -4053,3 +4053,17 @@ documentation-only commits have successful Lean builds in runs
 and
 [51333795964](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51333795964).
 The later audit-register commits are awaiting their own CI verification.
+
+
+### Correction to section 22 register treatment — 23 December 2026
+
+The first attempt to insert section 22 into the Chapter 2 numbered-clause
+audit/queue was incorrect. The validator establishes that those registers
+cover exactly 239 indexed numbered records; section 22 is an unnumbered
+section-level provision and must not be added as a 240th numbered record.
+The added rows have been removed. No validator was weakened. The standalone
+[`SECTION22_AUDIT.md`](SECTION22_AUDIT.md) now records its semantic
+assessment and remaining work. The existing section-heading row and
+separate section-22 text row in `CLAUSE_COVERAGE.tsv` are the appropriate
+source-coverage representation. Section 22 remains PARTIAL and
+historical-source-only.
