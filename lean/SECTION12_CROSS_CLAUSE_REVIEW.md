@@ -55,10 +55,10 @@ The five listed factors are not five automatic hurdles in every case. The model 
 
 **Section 12 interaction**
 - The Section 12(2)(b) assessment keeps a lawful basis separate from section 36 justification.
-- Its `section36JustificationEstablished` field is currently an abstract legal input, not a typed link to a complete `LimitationAssessment` instance.
+- The Section 12(2)(a) and (b) structures now carry a typed `LimitationAssessment` instance and derive the justification predicate from `LimitationAssessment.permitted`. This prevents a free-standing boolean from bypassing the general section 36 structure. The typed link does not itself determine which factors are relevant or whether the facts satisfy the assessment.
 - Section 12(2)(a)'s minority three-part formulation keeps its interference inquiry distinct from the subsequent limitation/justification question.
 
-**Outstanding integration:** connect any asserted section 12 limitation to the full section 36 model where section 36 applies, without assuming that every factual interference is necessarily a limitation by a law of general application or that all five listed factors are invariably relevant.
+**Remaining work:** identify the applicable limitation route and evidence in each case; do not assume that every factual interference is a limitation by a law of general application or that all five listed factors are invariably relevant. The typed model link is structural, not a completed legal assessment.
 
 ## 5. Section 37: emergency derogation and non-derogable extents
 
