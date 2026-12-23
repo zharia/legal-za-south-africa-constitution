@@ -3084,3 +3084,17 @@ conditions defining the protected exercise; the typed section 36 route is
 separate and applies only after prima facie interference with such an
 exercise is established. Section 18's universal association entitlement is
 likewise kept separate from the fact-specific section 36 assessment.
+
+## Section 19 — political-rights clauses and section 36
+
+- `section19_has_four_distinct_numbered_rights_clauses`
+- `section19_numbered_rights_clauses_are_duplicate_free`
+- `section19_every_numbered_rights_clause_is_listed`
+- `section19_political_rights_interference_requires_section36_justification`
+- `section19_no_political_rights_interference_needs_no_section36_justification`
+
+The four catalogue entries correspond to section 19(1), 19(2), 19(3)(a)
+and 19(3)(b). The existing model's distinction between citizen and
+adult-citizen entitlements remains intact. The typed section 36 route applies
+only after prima facie interference with an entitlement within one of these
+clauses is established.
