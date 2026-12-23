@@ -350,6 +350,7 @@ theorem section128_valid_premier_schedule3_process_is_valid :
     Schedule3NominationFormalities.signatureRouteValid,
     ElectionNomination.valid,
     Schedule3SingleCandidateElection.valid,
+    Schedule3CoveredElection.forum,
     section128_valid_premier_schedule3_process]
 
 theorem section128_valid_premier_schedule3_rules_are_valid :
@@ -419,6 +420,7 @@ theorem section128_wrong_national_assembly_schedule3_process_is_valid :
     Schedule3NominationFormalities.signatureRouteValid,
     ElectionNomination.valid,
     Schedule3SingleCandidateElection.valid,
+    Schedule3CoveredElection.forum,
     section128_wrong_national_assembly_schedule3_process]
 
 def section128_premier_election_uses_wrong_schedule3_forum : PremierElection where
@@ -438,8 +440,7 @@ theorem section128_premier_election_uses_wrong_schedule3_forum_is_invalid :
     section128_premier_election_uses_wrong_schedule3_forum,
     section128_wrong_national_assembly_schedule3_process,
     section128_valid_premier_schedule3_rules,
-    Schedule3Rulemaking.valid,
-    section128_wrong_national_assembly_schedule3_process_is_valid]
+    Schedule3Rulemaking.valid]
 
 /-- Section 129: five-day assumption, oath/affirmation and Schedule 2 form. -/
 theorem section129_assumption_within_five_days
