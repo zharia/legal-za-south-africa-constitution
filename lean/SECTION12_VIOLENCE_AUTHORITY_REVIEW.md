@@ -83,3 +83,33 @@ The delictual route now expressly records wrongfulness, negligence/fault, damage
 - Separate positive public-law remedies (including interdict/mandamus and structural relief) from delictual damages and vicarious liability.
 - Keep the assessment contextual; do not hard-code one universal "real and immediate risk" threshold from foreign right-to-life jurisprudence as the South African section 12(1)(c) test.
 - Keep the clause PARTIAL / HISTORICAL_SOURCE_ONLY pending source reconciliation, full cross-clause review and independent legal review.
+
+
+### Section 8(2) private duty-bearer refinement
+
+The Section 12 model now distinguishes the two private-actor classes expressly
+named in section 8(2): natural persons and juristic persons. It also records
+the nature of the asserted private duty (non-infliction or an affirmative
+protective/other duty), the nature of the section 12 right, the nature of the
+duty, the practical position and capacity of the actor, and the separate
+finding whether the relevant right binds that actor to the applicable extent.
+
+This is intentionally not a transplant of *Daniels v Scribante*'s section 9
+equality reasoning. The *Daniels* majority's contextual observations may
+inform analysis, but the section 9 equality dispute and the split between
+Madlanga J's majority and Jafta J's dissent are not encoded as a universal
+section 8(2) rule for section 12. Nor does the model treat positive character
+as either an automatic bar or an automatic source of a private duty.
+
+Four theorem tests preserve the boundaries: natural-person status alone does
+not establish applicability; juristic-person status alone does not establish
+applicability; affirmative private duties are not categorically excluded by
+duty type; and neither non-infliction nor affirmative duty character is an
+applicability shortcut. These are logical boundary tests, not findings that
+any particular person or entity owes a duty in a real violence case.
+
+The model does not resolve whether a particular duty-bearer is properly
+classified as a natural or juristic person, whether a particular right binds
+that actor, or the content and enforceability of any positive private duty.
+Those remain fact-sensitive legal questions requiring the relevant
+constitutional text, legislation, precedent and independent review.
