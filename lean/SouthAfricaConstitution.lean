@@ -426,7 +426,7 @@ theorem section2_inconsistent_conduct_invalid_in_complete_rule
 theorem section2_obligation_fulfilment_is_independent_limb
     (r : Section2SupremacyRule) (h : r.valid) :
     r.constitutionalObligationsFulfilled :=
-  h.2.2.2.2
+  h.2.2.2
 
 
 /-! ## Chapter 1: founding provisions beyond the founding-value catalogue -/
