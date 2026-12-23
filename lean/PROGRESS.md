@@ -3600,3 +3600,9 @@ Added an authority-sensitive assessment for reproductive decision-making. The mo
 A material doctrinal correction is recorded: in *AB v Minister of Social Development* [2016] ZACC 43, Khampepe J's three-part inquiry is the minority approach; Nkabinde J delivered the majority judgment. The model attributes the three-part test to the minority and separately records the majority's own-body focus and the case-specific surrogacy holding. It does not present the minority formulation as binding majority law.
 
 Added three theorem anchors and dependency guards, a dedicated authority review, and corresponding Chapter 2 audit/remediation entries. Also corrected the 12(1)(c) unresolved-gap disclosure to use the validator's exact lowercase clause-specific phrase. The Section 12(2)(a) clause remains PARTIAL / HISTORICAL_SOURCE_ONLY. Full CI pending.
+
+## 23 December 2026 — Section 12(2)(b) bodily security and control
+
+Added separate bodily-security and bodily-control dimensions. The assessment records whether the claimant's body is the subject, whether there is a bodily intrusion or autonomy interference, consent, capacity/voluntariness, lawful basis and section 36 justification. It expressly avoids treating absence of consent as the entire legal analysis or statutory authority as conclusive constitutional justification.
+
+Added four proof anchors, dependency guards, and matching Chapter 2 audit/remediation entries. The authority notes distinguish *AB*'s majority/minority reasoning and treat *S v Orrie* as a High Court illustration, not Constitutional Court authority. The National Health Act and medical-treatment context remain for further source reconciliation. Clause status remains PARTIAL / HISTORICAL_SOURCE_ONLY. CI pending.
