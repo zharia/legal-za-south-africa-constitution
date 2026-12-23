@@ -2636,6 +2636,95 @@ theorem allied_health_section31_gate_can_supply_section22_choice_impact
     a.section22Evidence hObjective
     ⟨hSeeks, hNotRegistered, hNoS31Exception, hNoS41Saving⟩
 
+
+/-- Dental Technicians Act 19 of 1979, section 27(3) as substituted by
+Dental Technicians Amendment Act 43 of 1997: for-gain practice or performance
+of acts specially pertaining to dental technology requires registration,
+subject to the section 27(9) exceptions. -/
+structure DentalTechniciansActSection27RegistrationGate where
+  registeredInRelevantCategory : Prop
+  practisesOrPerformsActForGain : Prop
+  section27NineExceptionApplies : Prop
+
+def DentalTechniciansActSection27RegistrationGate.commitsOffence
+    (a : DentalTechniciansActSection27RegistrationGate) : Prop :=
+  ¬ a.registeredInRelevantCategory ∧
+    a.practisesOrPerformsActForGain ∧
+    ¬ a.section27NineExceptionApplies
+
+/-- The section 27(3) offence requires for-gain practice/acts by a person
+unregistered in the relevant category, with no section 27(9) exception. -/
+theorem dental_technicians_section27_offence_requires_unregistered_status_and_no_exception
+    (a : DentalTechniciansActSection27RegistrationGate)
+    (hOffence : a.commitsOffence) :
+    ¬ a.registeredInRelevantCategory ∧
+      a.practisesOrPerformsActForGain ∧
+      ¬ a.section27NineExceptionApplies :=
+  hOffence
+
+/-- Section 27(6), as substituted by Act 43 of 1997, makes the National
+Higher Diploma in Dental Technology a condition for a registered dental
+technician to practise on their own account or participate in a relevant
+partnership/juristic person, subject to the express grandfathering in
+paragraph (b). This is distinct from the ordinary registration gate. -/
+structure DentalTechniciansActSection27IndependentPracticeGate where
+  registeredAsDentalTechnician : Prop
+  hasNationalHigherDiploma : Prop
+  grandfatheredUnderParagraphB : Prop
+
+def DentalTechniciansActSection27IndependentPracticeGate.mayPractiseIndependently
+    (a : DentalTechniciansActSection27IndependentPracticeGate) : Prop :=
+  a.registeredAsDentalTechnician ∧
+    (a.hasNationalHigherDiploma ∨ a.grandfatheredUnderParagraphB)
+
+/-- A registered technician who has neither the National Higher Diploma nor
+the section 27(6)(b) grandfathering cannot practise independently under
+the represented statutory gate. -/
+theorem dental_technicians_section27_independent_practice_requires_diploma_or_grandfathering
+    (a : DentalTechniciansActSection27IndependentPracticeGate)
+    (hNoDiploma : ¬ a.hasNationalHigherDiploma)
+    (hNoGrandfathering : ¬ a.grandfatheredUnderParagraphB) :
+    ¬ a.mayPractiseIndependently := by
+  simp [DentalTechniciansActSection27IndependentPracticeGate.mayPractiseIndependently,
+    hNoDiploma, hNoGrandfathering]
+
+/-- A National Higher Diploma restriction can supply section 22 legal-barrier
+evidence for a registered technician seeking independent practice, but only
+where the person is not grandfathered and an objective impact assessment
+supports the conclusion. -/
+structure DentalTechniciansIndependentPracticeImpactAssessment where
+  personSeeksIndependentPractice : Prop
+  registeredAsDentalTechnician : Prop
+  hasNationalHigherDiploma : Prop
+  grandfatheredUnderParagraphB : Prop
+  objectiveAssessmentSupportsImpact : Prop
+
+def DentalTechniciansIndependentPracticeImpactAssessment.section22Evidence
+    (a : DentalTechniciansIndependentPracticeImpactAssessment) :
+    Section22ChoiceImpactEvidence :=
+  { objectiveAssessmentSupportsImpact := a.objectiveAssessmentSupportsImpact
+    legalBarrierToEntryOrContinuation :=
+      a.personSeeksIndependentPractice ∧
+      a.registeredAsDentalTechnician ∧
+      ¬ a.hasNationalHigherDiploma ∧
+      ¬ a.grandfatheredUnderParagraphB
+    effectiveLimitMakesPracticeUndesirableDifficultOrUnprofitable := False }
+
+/-- The independent-practice diploma rule feeds the section 22 legal-barrier
+route only on the stated individual facts and with an explicit objective
+impact premise. -/
+theorem dental_technicians_independent_practice_gate_can_supply_section22_choice_impact
+    (a : DentalTechniciansIndependentPracticeImpactAssessment)
+    (hObjective : a.objectiveAssessmentSupportsImpact)
+    (hSeeks : a.personSeeksIndependentPractice)
+    (hRegistered : a.registeredAsDentalTechnician)
+    (hNoDiploma : ¬ a.hasNationalHigherDiploma)
+    (hNoGrandfathering : ¬ a.grandfatheredUnderParagraphB) :
+    a.section22Evidence.indicatesNegativeImpact := by
+  exact section22_legal_barrier_establishes_choice_impact
+    a.section22Evidence hObjective
+    ⟨hSeeks, hRegistered, hNoDiploma, hNoGrandfathering⟩
+
 /-- Section 22 doctrine, following *Affordable Medicines* paras 62–80 and
 *South African Diamond Producers Organisation* paras 65–71: regulation of
 practice that objectively affects occupational choice, or limits another
