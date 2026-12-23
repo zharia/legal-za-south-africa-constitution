@@ -1148,7 +1148,7 @@ def section178_half_of_members_is_not_a_majority :
 
 theorem section178_half_of_members_does_not_satisfy_majority :
     ¬ section178_half_of_members_is_not_a_majority.valid := by
-  norm_num [JudicialServiceCommissionDecision.valid,
+  simp [JudicialServiceCommissionDecision.valid,
     section178_half_of_members_is_not_a_majority]
 
 /-- Section 178(1): the JSC's constitutionally specified membership
