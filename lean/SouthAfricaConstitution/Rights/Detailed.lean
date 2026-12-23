@@ -615,7 +615,7 @@ def Section12ReproductiveDecisionAssessment.minorityThreePartApproach
 from the identification of an interference under the minority approach. -/
 def Section12ReproductiveDecisionAssessment.minorityApproachJustified
     (a : Section12ReproductiveDecisionAssessment) : Prop :=
-  a.minorityThreePartApproach ∧ a.section36Assessment.permitted
+  a.minorityThreePartApproach ∧ SouthAfricaConstitution.Rights.LimitationAssessment.permitted a.section36Assessment
 
 theorem section12_2a_minority_test_requires_interference_reproductive_subject_and_psychological_effect
     (a : Section12ReproductiveDecisionAssessment)
@@ -687,7 +687,7 @@ def Section12BodilySecurityControlAssessment.primaFacieInterference
 def Section12BodilySecurityControlAssessment.justifiedLimitation
     (a : Section12BodilySecurityControlAssessment) : Prop :=
   a.primaFacieInterference ∧ a.lawfulBasisEstablished ∧
-    a.section36Assessment.permitted
+    SouthAfricaConstitution.Rights.LimitationAssessment.permitted a.section36Assessment
 
 def Section12BodilySecurityControlAssessment.unjustifiedInterference
     (a : Section12BodilySecurityControlAssessment) : Prop :=
@@ -732,7 +732,7 @@ theorem section12_2b_security_and_control_can_be_independently_engaged :
 theorem section12_2b_absence_of_consent_is_not_the_entire_justification_analysis :
     ∃ a : Section12BodilySecurityControlAssessment,
       a.primaFacieInterference ∧ ¬ a.consentGiven ∧
-      a.lawfulBasisEstablished ∧ a.section36Assessment.permitted ∧
+      a.lawfulBasisEstablished ∧ SouthAfricaConstitution.Rights.LimitationAssessment.permitted a.section36Assessment ∧
       a.justifiedLimitation := by
   refine ⟨{
     claimantBodyIsSubject := True
@@ -751,7 +751,7 @@ theorem section12_2b_absence_of_consent_is_not_the_entire_justification_analysis
 theorem section12_2b_lawful_basis_alone_does_not_establish_justification :
     ∃ a : Section12BodilySecurityControlAssessment,
       a.primaFacieInterference ∧ a.lawfulBasisEstablished ∧
-      ¬ a.section36Assessment.permitted ∧
+      ¬ SouthAfricaConstitution.Rights.LimitationAssessment.permitted a.section36Assessment ∧
       ¬ a.justifiedLimitation := by
   refine ⟨{
     claimantBodyIsSubject := True
@@ -4754,7 +4754,7 @@ theorem section14_privacy_interference_requires_section36_justification
     (a : Section14PrivacyLimitationAssessment)
     (hPermitted : a.constitutionallyPermitted)
     (hInterference : a.primaFaciePrivacyInterference) :
-    a.section36Assessment.permitted := by
+    SouthAfricaConstitution.Rights.LimitationAssessment.permitted a.section36Assessment := by
   rcases hPermitted with hNoInterference | hJustified
   · exact False.elim (hNoInterference hInterference)
   · exact hJustified
