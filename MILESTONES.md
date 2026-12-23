@@ -1044,3 +1044,7 @@ Added theorem anchors, theorem-dependency checks, targeted authority notes for *
 Added an authority-sensitive model for the protected decision, impugned interference, reproductive subject matter and detrimental psychological effect. The model distinguishes a protected decision from a guaranteed reproductive outcome and keeps section 36 justification separate.
 
 The authority record explicitly distinguishes Khampepe J's minority three-part inquiry in *AB v Minister of Social Development* [2016] ZACC 43 from Nkabinde J's majority judgment. The minority approach is not represented as binding majority law. Added proof anchors, dependency guards, a dedicated authority review, and audit/remediation parity. The clause remains PARTIAL / HISTORICAL_SOURCE_ONLY; CI pending.
+
+## Section 12(2)(b) — bodily security and control (23 December 2026)
+
+Added separate bodily-security and bodily-control predicates, with distinct claimant-body nexus, consent, capacity/voluntariness, lawful basis and section 36 justification inputs. Proof anchors establish the separate facets and prevent either non-consent or statutory authority from being treated as a complete legal conclusion. Added authority notes and synchronised audit/remediation records. The clause remains PARTIAL / HISTORICAL_SOURCE_ONLY; CI pending.
