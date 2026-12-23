@@ -3814,3 +3814,37 @@ The new model and source-register changes were first built successfully in [run 
 The paired deployment workflow [51309594994](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51309594994) passed its pre-check but explicitly reported that branch `master` is not allowed; the deploy-to-web-server job was skipped. Inspection of the pinned reusable workflow at `electricbookworks/electric-book-deploy-workflow-ftp-ssh@v1.2.2` confirms that only branches named `live` or `staging` are accepted. The repository's current working branch is `master`; no `live` or `staging` branch was created and no deployment-policy change was made. This is not a successful publication; no live deployment is claimed.
 
 Primary sources: [POPIA 4 of 2013, official Department of Justice text](https://www.justice.gov.za/legislation/acts/2013-004.pdf), ss 4(3)–(5), 27(2)–(3), 35(2)–(3); [Information Regulator guidance notes](https://inforegulator.org.za/guidance-notes/), including the guidance on special personal information and children's personal information.
+
+
+## 23 December 2026 — Section 13 / section 37(5)(c) constitutional cross-reference
+
+Continued from the existing Section 13 model and targeted review. No source
+or model reconstruction was repeated. The remaining text-level gap was the
+precise extent of section 13 protected from emergency derogation by the
+Constitution's section 37(5)(c) table.
+
+Added `Section13Prohibition.nonDerogableExtent` and
+`section13NonDerogableExtents`. The mapping is exact: slavery maps to
+`NonDerogableExtent.section13Slavery`; servitude maps to
+`NonDerogableExtent.section13Servitude`; forced labour maps to `none`.
+Added theorem anchors proving the exact mapping, the two distinct protected
+extents, their membership in the section 37(5) register, and the absence of
+a section 37(5)(c) mapping for forced labour. The distinction follows the
+Constitution's own table, which protects section 13 "with respect to slavery
+and servitude". It does not imply that forced labour is otherwise unregulated
+or automatically derogable in every setting.
+
+Updated the Section 13 review-log entry, unnumbered text record U006,
+dependency documentation and CI dependency guard. No legal status was
+promoted. The 101-effect replay across all eighteen enacted constitutional
+amendment Acts contains no direct amendment effect targeting section 13;
+indirect/transitional questions remain outside that bounded finding.
+
+The preceding full Lean workflow [51310791727](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51310791727)
+passed all 37 targets and repository guards on commit
+`b73087f9642590a6175d829b74e989709f2b897d`. The current Section 13 source,
+guard and documentation commits require a fresh integrated run.
+
+The next sequential provision is section 14. Its existing universal privacy
+model and targeted catalogue review remain intact; the next work will
+continue from those records rather than reconstructing them.
