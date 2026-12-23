@@ -677,8 +677,10 @@ optional alternate appointments and Commission advisory work. -/
 structure JudicialServiceCommissionAdditionalRules where
   advocateNominees : Nat
   advocateVacancies : Nat
+  advocatesAppointed : Nat
   attorneyNominees : Nat
   attorneyVacancies : Nat
+  attorneysAppointed : Nat
   presidentAppointsAllWhenNomineesEqualVacancies : Prop
   consultsProfessionWhenNomineesExceedVacancies : Prop
   appointmentsRepresentProfessionAsWhole : Prop
@@ -689,16 +691,22 @@ structure JudicialServiceCommissionAdditionalRules where
 
 def JudicialServiceCommissionAdditionalRules.valid
     (j : JudicialServiceCommissionAdditionalRules) : Prop :=
+  j.advocatesAppointed ≤ j.advocateNominees ∧
+  j.attorneysAppointed ≤ j.attorneyNominees ∧
   (j.advocateNominees = j.advocateVacancies →
-    j.presidentAppointsAllWhenNomineesEqualVacancies) ∧
+    j.presidentAppointsAllWhenNomineesEqualVacancies ∧
+    j.advocatesAppointed = j.advocateVacancies) ∧
   (j.advocateNominees > j.advocateVacancies →
     j.consultsProfessionWhenNomineesExceedVacancies ∧
-    j.appointmentsRepresentProfessionAsWhole) ∧
+    j.appointmentsRepresentProfessionAsWhole ∧
+    j.advocatesAppointed = j.advocateVacancies) ∧
   (j.attorneyNominees = j.attorneyVacancies →
-    j.presidentAppointsAllWhenNomineesEqualVacancies) ∧
+    j.presidentAppointsAllWhenNomineesEqualVacancies ∧
+    j.attorneysAppointed = j.attorneyVacancies) ∧
   (j.attorneyNominees > j.attorneyVacancies →
     j.consultsProfessionWhenNomineesExceedVacancies ∧
-    j.appointmentsRepresentProfessionAsWhole) ∧
+    j.appointmentsRepresentProfessionAsWhole ∧
+    j.attorneysAppointed = j.attorneyVacancies) ∧
   j.NCOPMembersServeUntilJointReplacementOrVacancy ∧
   j.otherMembersServeUntilReplacedByDesignatingAuthority ∧
   j.deputyAlternates.compliant ∧
@@ -1173,6 +1181,26 @@ theorem section178_non_appointment_business_and_advisory_power
       j.mayAdviseNationalGovernmentOnJudiciaryAndJustice := by
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hBusiness, _, hAdvice⟩
   exact ⟨hBusiness, hAdvice⟩
+
+/-- Section 178(2): when nominees equal vacancies, all are appointed;
+when nominees exceed vacancies, sufficient nominees are appointed to fill
+the vacancies after consultation and with profession-wide representation. -/
+theorem section178_two_professional_appointments_fill_vacancies
+    (j : JudicialServiceCommissionAdditionalRules)
+    (h : j.valid) :
+    (j.advocateNominees = j.advocateVacancies →
+      j.advocatesAppointed = j.advocateVacancies) ∧
+    (j.advocateNominees > j.advocateVacancies →
+      j.consultsProfessionWhenNomineesExceedVacancies ∧
+      j.appointmentsRepresentProfessionAsWhole ∧
+      j.advocatesAppointed = j.advocateVacancies) ∧
+    (j.attorneyNominees = j.attorneyVacancies →
+      j.attorneysAppointed = j.attorneyVacancies) ∧
+    (j.attorneyNominees > j.attorneyVacancies →
+      j.consultsProfessionWhenNomineesExceedVacancies ∧
+      j.appointmentsRepresentProfessionAsWhole ∧
+      j.attorneysAppointed = j.attorneyVacancies) := by
+  exact ⟨h.2.1.2.2, h.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2⟩
 
 /-- Section 178(5)–(8): membership continuity, profession-sensitive
 appointments and valid optional alternates are governed by the model. -/
