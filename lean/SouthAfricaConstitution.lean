@@ -134,6 +134,72 @@ theorem section1_founding_values_are_distinct :
 theorem section1_founding_value_count :
     foundingValueGroups.flatten.length = 14 := by decide
 
+/--
+The constitutional identity stated in section 1 is represented independently
+of the finite founding-value catalogue. The three predicates retain the
+three distinct characterisations of the Republic; the nested list preserves
+the four textual groups rather than flattening away their structure.
+-/
+structure Section1RepublicText where
+  oneRepublic : Prop
+  sovereignRepublic : Prop
+  democraticRepublic : Prop
+  enumeratedFoundingValueGroups : List (List FoundingValue)
+
+/-- Faithfulness to the express structure of section 1's opening sentence. -/
+def Section1RepublicText.faithful (r : Section1RepublicText) : Prop :=
+  r.oneRepublic ∧
+  r.sovereignRepublic ∧
+  r.democraticRepublic ∧
+  r.enumeratedFoundingValueGroups = foundingValueGroups
+
+/-- A faithful section 1 model retains all three state-character predicates
+and the complete, ordered, four-part founding-value structure. -/
+theorem section1_text_faithfulness_components
+    (r : Section1RepublicText) (h : r.faithful) :
+    r.oneRepublic ∧
+    r.sovereignRepublic ∧
+    r.democraticRepublic ∧
+    r.enumeratedFoundingValueGroups = foundingValueGroups := h
+
+/-- The founding-value groups in a faithful section 1 model are not merely
+four arbitrary lists: each group is exactly the corresponding source group. -/
+theorem section1_faithful_model_preserves_each_group
+    (r : Section1RepublicText) (h : r.faithful) :
+    r.enumeratedFoundingValueGroups = foundingValueGroups := h.2.2.2
+
+/-- Section 1's four groups are retained in their enacted textual order. -/
+theorem section1_faithful_model_preserves_group_order
+    (r : Section1RepublicText) (h : r.faithful) :
+    r.enumeratedFoundingValueGroups.map List.length = [3, 2, 2, 7] := by
+  rw [section1_faithful_model_preserves_each_group r h]
+  exact section1_founding_value_group_sizes
+
+/-- Every founding value in the faithful section 1 model is one of the
+fourteen expressly enumerated values. -/
+theorem section1_faithful_model_has_no_unenumerated_value
+    (r : Section1RepublicText) (h : r.faithful) :
+    ∀ value, value ∈ r.enumeratedFoundingValueGroups.flatten →
+      value ∈ foundingValueGroups.flatten := by
+  intro value hv
+  rw [section1_faithful_model_preserves_each_group r h] at hv
+  exact hv
+
+/-- The faithful model contains exactly fourteen founding-value entries. -/
+theorem section1_faithful_model_value_count
+    (r : Section1RepublicText) (h : r.faithful) :
+    r.enumeratedFoundingValueGroups.flatten.length = 14 := by
+  rw [section1_faithful_model_preserves_each_group r h]
+  exact section1_founding_value_count
+
+/-
+Interpretive boundary: this structure formalises the constitutional text's
+three state-character predicates and its exact founding-value enumeration.
+It does not purport to define judicial tests for dignity, equality,
+non-racialism, non-sexism, the rule of law, democracy or the other open-textured
+values. Those tests are interpretive inputs, not missing words in the text.
+-/
+
 
 
 /-- The twelve official languages after commencement of the Eighteenth Amendment. -/
