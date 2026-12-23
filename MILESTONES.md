@@ -3644,3 +3644,33 @@ Section 12 / section 36 typed integration verified: workflow 51277350922 passed 
 Section 12 / section 38 remedy integration: added a typed route from positive State-protection breach to the section 38 necessity-and-tailoring assessment. The delictual damages route remains separate; public-law relief does not imply damages. Added two theorem guards and synchronised audit/remediation records. CI pending.
 
 Section 12 / section 38 remedy integration verified: workflow 51277680242 passed (37 Lean targets, 239 Chapter 2 source records, theorem dependencies, 1,555-entry exact-parity remediation queue). Section 12 public-law relief is now linked to section 38 necessity and tailoring; damages remain separate. Deployment pre-check passed; deployment skipped.
+
+
+## 23 December 2026 — Section 12 section 8(2) private-duty-bearer boundary
+
+Added a Section 12-specific horizontal-application record in
+lean/SouthAfricaConstitution/Rights/Detailed.lean. It distinguishes the
+natural-person and juristic-person classes named in section 8(2), the nature
+of the private duty (non-infliction or affirmative/protective), contextual
+assessment of the right and duty, the actor's practical position/capacity,
+and the separate finding that the right binds the actor to the applicable
+extent.
+
+Added four theorem boundary tests: neither natural-person nor
+juristic-person classification alone establishes horizontal applicability;
+positive private duties are not categorically excluded merely because they
+are affirmative; and neither negative nor positive duty character is an
+applicability shortcut. The tests are logical non-entailment/possibility
+checks, not substantive findings about any identified actor.
+
+The Section 12 violence authority review now records why the section 9
+*Daniels* majority/dissent split is not imported as a universal section 8(2)
+rule for section 12. The review also retains the distinction between
+perpetrator non-infliction, any applicable private duty, and the State's
+independent positive protective duty.
+
+This tranche does not resolve the classification or duty of any real
+natural or juristic person, does not establish that section 12 binds every
+private actor, and does not promote any Chapter 2 audit status. All Section
+12 rows remain PARTIAL / HISTORICAL_SOURCE_ONLY. Lean CI is required before
+this milestone is treated as verified.
