@@ -3071,8 +3071,10 @@ theorem section146_6_act_based_provincial_law_precedence_requires_ncop_approval
     (c : NationalProvincialConflictTest)
     (h : c.provincialLawPrevails)
     (hActBased : c.lawMadeUnderActOfParliamentOrProvincialAct) :
-    c.ncopApprovalCondition :=
-  (h.2.2.2.resolve_left (by assumption))
+    c.ncopApprovalCondition := by
+  rcases h.2.2.2 with hNotActBased | hApproved
+  · exact False.elim (hNotActBased hActBased)
+  · exact hApproved
 
 /-- An Act-based national law with an established section 146(2) ground
 but no NCOP approval and no deemed approval does not automatically confer
