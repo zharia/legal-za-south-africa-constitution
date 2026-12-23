@@ -3284,6 +3284,32 @@ theorem section146_primary_act_not_subject_to_subsection6_gate
   simp [NationalProvincialConflictTest.nationalLawPrevails,
     hNotDelegated]
 
+/-- For primary national legislation (as opposed to delegated legislation
+made under an Act), section 146(6)'s NCOP approval gate is inapplicable.
+The ordinary subsection (2)/(3) precedence grounds therefore determine
+whether the national law prevails. -/
+theorem section146_primary_national_act_not_subject_to_subsection6_gate
+    (c : NationalProvincialConflictTest)
+    (hNotDelegated :
+      ¬ c.isDelegatedLegislationMadeUnderActOfParliamentOrProvincialAct) :
+    c.nationalLawPrevails ↔ c.precedenceGroundApplies := by
+  simp [NationalProvincialConflictTest.nationalLawPrevails,
+    hNotDelegated]
+
+/-- The same subsection (6) limitation applies to primary provincial Acts:
+their precedence under subsection (5) is not conditional on NCOP approval
+merely because they are Acts. -/
+theorem section146_primary_provincial_act_not_subject_to_subsection6_gate
+    (c : NationalProvincialConflictTest)
+    (hNotDelegated :
+      ¬ c.isDelegatedLegislationMadeUnderActOfParliamentOrProvincialAct) :
+    c.provincialLawPrevails ↔
+      (c.schedule4FunctionalArea ∧
+        ¬ c.subsection2GroundApplies ∧
+        ¬ c.subsection3GroundApplies) := by
+  simp [NationalProvincialConflictTest.provincialLawPrevails,
+    hNotDelegated]
+
 theorem section146_ncop_approval_condition_requires_referral
     (c : NationalProvincialConflictTest)
     (h : c.ncopApprovalCondition) :
