@@ -3504,3 +3504,15 @@ clause-specific wrappers.
 The Lean build and deployment pre-check for this tranche are pending. No
 deployment is claimed.
 
+## 23 December 2026 — Section 9 evidence-boundary cases
+
+Added theorem guards for two unlisted-ground failure conditions: missing
+impact consideration and missing complainant-established unfairness each
+block the integrated unfair-discrimination proposition. Added a cross-ground
+non-transfer theorem recording that fairness on a distinct ground does not
+rebut an unfairness finding already established on another ground.
+
+The clause-specific Section 9(3) and 9(4) wrappers have also been migrated
+to the evidence-bearing actor-bound claim. CI for the wrapper migration and
+this boundary tranche remains pending.
+
