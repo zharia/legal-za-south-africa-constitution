@@ -53,6 +53,8 @@ def main() -> None:
         raise SystemExit("Experimental-purpose health services must remain distinct from s 71 research")
     if "s 71(1)–(3)" not in by_id["HC-003"]["provisions_or_pinpoints"] or "s 73(1)–(2)" not in by_id["HC-003"]["provisions_or_pinpoints"]:
         raise SystemExit("Human-subject research consent and ethics-committee provisions must remain linked")
+    if "reg 4.1" not in by_id["REG-001"]["provisions_or_pinpoints"] or "three risk routes" not in by_id["REG-001"]["proposition_recorded"] or "does not replace s 71" not in by_id["REG-001"]["limitations"]:
+        raise SystemExit("R.719 minor eligibility routes must remain distinct from s 71 consent gates")
     minor_guidance = by_id["GUIDE-MINOR-001"]
     if "s 92(a)" not in minor_guidance["provisions_or_pinpoints"] or "fully registered" not in minor_guidance["proposition_recorded"] or "does not amend the Act" not in minor_guidance["limitations"]:
         raise SystemExit("Minor ministerial-consent guidance must preserve delegation and legal-status limits")
