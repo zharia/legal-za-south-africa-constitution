@@ -892,6 +892,41 @@ theorem section86_election_without_schedule3_procedure_is_invalid :
   simp [PresidentialElection.valid,
     section86_election_without_schedule3_procedure]
 
+/-- A vacancy election after the 30-day maximum is invalid even when
+all other election conditions are satisfied. -/
+def section86_vacancy_election_after_deadline : PresidentialElection where
+  electedByNationalAssembly := True
+  electedFromAmongAssemblyMembers := True
+  electionAtFirstSittingAfterAssemblyElection := False
+  fillsPresidentialVacancy := True
+  vacancyElectionWithinDays := 31
+  chiefJusticePresides := True
+  anotherJudgePresides := False
+  anotherJudgeDesignatedByChiefJustice := False
+  schedule3PartAElectionProcedureApplied := True
+
+theorem section86_vacancy_election_after_deadline_is_invalid :
+    ¬ section86_vacancy_election_after_deadline.valid := by
+  simp [PresidentialElection.valid,
+    section86_vacancy_election_after_deadline]
+
+/-- A person who is not a member of the National Assembly cannot be
+elected President under section 86(1). -/
+def section86_non_member_elected : PresidentialElection where
+  electedByNationalAssembly := True
+  electedFromAmongAssemblyMembers := False
+  electionAtFirstSittingAfterAssemblyElection := True
+  fillsPresidentialVacancy := False
+  vacancyElectionWithinDays := 0
+  chiefJusticePresides := True
+  anotherJudgePresides := False
+  anotherJudgeDesignatedByChiefJustice := False
+  schedule3PartAElectionProcedureApplied := True
+
+theorem section86_non_member_elected_is_invalid :
+    ¬ section86_non_member_elected.valid := by
+  simp [PresidentialElection.valid, section86_non_member_elected]
+
 /-- Section 87: assumption of office is required within five days and
 requires the prescribed President oath/affirmation. -/
 theorem section87_assumption_within_five_days
