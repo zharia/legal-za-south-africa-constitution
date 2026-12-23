@@ -5427,3 +5427,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated the section 91 audit and all eight corresponding remediation-queue records. This is a correction to the earlier section 91 milestone: the positive-Minister theorem has been removed, not retained as a constitutional rule.
 - Source: Department of Justice and Constitutional Development, Constitution, section 91(1)–(5), https://www.justice.gov.za/legislation/constitution/chp05.html (accessed 23 December 2026).
 - Code commit: dd55aa27bd62d4f047fb77080b9d30f171c7610a. Audit commit: bb0813d55e5e30788f31a99fbe5d321ed3dc27b6. Queue commit: e92b219a3556a6e83a9df917de9e90df0de62f3d. Exact-head CI pending.
+
+
+## 23 December 2026 — Section 98: recipient must be another Cabinet member
+
+- Compared the section 98 model with the current official constitutional text. The model already required the source member to be absent or unable to exercise the relevant function and tied the function to that source member, but it did not constrain the recipient to a Cabinet member.
+- Added `assignedToCabinetMember` to the validity predicate and a theorem deriving the recipient restriction. Added a valid example for the absence branch (the earlier positive example covered inability), plus a countermodel showing that an otherwise qualifying temporary assignment to a non-Cabinet recipient is invalid.
+- Updated the section 98 clause audit and its remediation-queue record. Factual absence/inability, function identity and proof of recipient membership remain evidential matters for concrete cases.
+- Source: Department of Justice and Constitutional Development, Constitution, section 98, https://www.justice.gov.za/legislation/constitution/chp05.html (accessed 23 December 2026).
+- Code commits: d911436a2301fad61deecdfad4cf76db89aae615 and 51b30ea13750041b87a93ef8689d5c1d23e54319. Audit commit: 2b583b58c8de36c5c1b9c7db43321204008a58f5. Queue commit: 28d5fc10157aa8d70408e3e61a42f05afacf071e. Exact-head CI pending.
