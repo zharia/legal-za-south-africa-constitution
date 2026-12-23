@@ -78,7 +78,7 @@ def main() -> None:
     if "s 92(a)(ii)" not in delegation["provisions_or_pinpoints"] or "Medical Research Council Ethics Committee" not in delegation["proposition_recorded"] or "not evidence of an unrestricted delegation" not in delegation["limitations"]:
         raise SystemExit("The MRC delegation instrument must remain bounded to its named REC and conditions")
     current_children = by_id["HC-007"]
-    if "updated to 28 may 2025" not in current_children["citation_or_instrument"].lower() or "s 129 is limited to medical treatment" not in current_children["proposition_recorded"] or "no provision in ss 129–134" not in current_children["limitations"]:
+    if "updated to 28 may 2025" not in current_children["citation_or_instrument"].lower() or "s 129 is limited to medical treatment" not in current_children["proposition_recorded"].lower() or "no provision in ss 129–134" not in current_children["limitations"].lower():
         raise SystemExit("Current consolidated Children's Act source must preserve the treatment/research boundary")
     popia = by_id["HC-008"]
     if "s 35(1)(d)" not in popia["provisions_or_pinpoints"] or "not consent to participation" not in popia["proposition_recorded"] or "s 4(5)" not in popia["proposition_recorded"] or "both the s 27 and s 35 regimes" not in popia["proposition_recorded"] or "does not itself waive NHA s 71 consent" not in popia["limitations"] or "does not model" not in popia["limitations"]:
