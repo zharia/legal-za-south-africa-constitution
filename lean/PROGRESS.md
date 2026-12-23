@@ -1,3 +1,14 @@
+## 23 December 2026 — Section 29(2) reasonable educational alternatives inquiry
+
+- Continued from the Section 27 increment and its integrated-check repair; no earlier constitutional replay or audit phase was restarted.
+- Added `Section29ReasonableAlternativesAssessment` in `Rights/Detailed.lean`. Its five separate conjuncts record consideration of all reasonable educational alternatives, explicit inclusion of single-medium institutions, equity, practicability, and the need to redress past racially discriminatory laws and practices.
+- Added five Lean theorem projections, one for each required consideration. This prevents the three paragraph (a)–(c) factors from being collapsed into a generic alternatives inquiry and makes the express single-medium-institution example visible in the model.
+- Kept this alternatives inquiry distinct from the separate reasonable-practicability qualification governing provision of education in the official language of choice at public educational institutions.
+- Anchored the new model and proofs in the Section 29(2), 29(2)(a), 29(2)(b) and 29(2)(c) Chapter 2 audit rows, their remediation-queue mirrors, and the section 29 review-log entry. The records remain PARTIAL / HISTORICAL_SOURCE_ONLY / OPEN because the substantive legal and factual questions remain.
+- Remaining gaps include the meaning and weight of equity, practicability and redress; the actual reasonable-alternatives process; the reasonable-practicability threshold; relevant school-language and admission legislation; binding authority; amendment/current-law concordance; and evidence-based application. The formal model makes no finding that any actual State decision is adequate or compliant.
+- Section 27 CI repair: the first integrated run after the new projections failed at the Chapter 2 audit guard because the stale gap description still said the projections were outstanding. The Lean build itself had compiled all 37 targets. Corrected the stale audit and remediation wording while preserving the substantive semantic gaps. A fresh integrated run is required to verify the repaired records.
+- No source text, amendment replay, legal coverage class or historical-source status was changed. Work remains on `master`; no branches or pull requests were created.
+
 ## 23 December 2026 — Section 27(1)(a) independent access-right projections
 
 - Continued from the verified Section 21 checkpoint without replaying earlier work. Inspected the current master history and confirmed that Sections 22–28 had already received subsequent source-bounded audit/model work; the next concrete gap was explicitly recorded in the Section 27 audit and remediation rows.
