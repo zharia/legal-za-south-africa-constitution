@@ -4809,3 +4809,14 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a section 156(4) countermodel showing that the mandatory assignment duty is not triggered when municipal administrative capacity is absent. The existing implication is retained: section 156(4) says government **must assign** when all three constitutional conditions are met. No permissive-power interpretation has been introduced.
 - The new countermodels preserve the distinction between a conditional constitutional duty and facts that do not satisfy its trigger. No Chapter 7 clause is promoted to complete by this increment.
 - Lean verification for the first code commit is in progress; exact-head verification of the subsequent section 156(3) refinement remains pending.
+
+
+## 23 December 2026 — Section 139(2)–(3): intervention oversight and dissolution safeguards
+
+- Added a separate subsection 139(2) model for the subsection (1)(b) assumption-of-responsibility route. It requires written notice to the responsible Cabinet member, the relevant provincial legislature and the NCOP within 14 days after intervention begins.
+- Formalised the two independent termination controls: Cabinet-member disapproval or non-approval by day 28, and NCOP disapproval or non-approval by day 180. Continuing interventions require regular NCOP review; recommendations remain permissive.
+- Added a distinct subsection 139(3) dissolution model: immediate written notice to all three recipients; effectiveness only 14 days after the Municipal Council receives notice; and prevention of effectiveness where the Cabinet member or NCOP sets the dissolution aside before expiry.
+- Added projection theorems for the notice recipients, deadlines, termination triggers, continuing review and dissolution standstill.
+- Corrected the earlier broad section 139 structure only by adding a more exact, independently testable model; its older aggregate predicate remains under review and is not treated as proof of full section 139 coverage.
+- Authoritative source: Department of Justice and Constitutional Development, Constitution, section 139(2)–(3), https://www.justice.gov.za/legislation/constitution/chp06.html (accessed 23 December 2026).
+- Code commit: `3ecf0019753b4da53b68682fcdc7cbf875a7cbbe`. Exact-head CI result is pending; no successful build is claimed in this entry.
