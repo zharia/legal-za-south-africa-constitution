@@ -4820,3 +4820,15 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Corrected the earlier broad section 139 structure only by adding a more exact, independently testable model; its older aggregate predicate remains under review and is not treated as proof of full section 139 coverage.
 - Authoritative source: Department of Justice and Constitutional Development, Constitution, section 139(2)–(3), https://www.justice.gov.za/legislation/constitution/chp06.html (accessed 23 December 2026).
 - Code commit: `3ecf0019753b4da53b68682fcdc7cbf875a7cbbe`. Exact-head CI result is pending; no successful build is claimed in this entry.
+
+
+## 23 December 2026 — Section 139(4)–(8): budget and financial intervention safeguards
+
+- Added a mandatory-intervention rule for municipal failure or inability to approve a budget or revenue measures necessary to give effect to it. Dissolution remains a route rather than an unconditional requirement; if used, an administrator and temporary budget/revenue measures are required.
+- Added the distinct financial-crisis trigger in section 139(5): a municipal financial crisis plus a serious or persistent material breach concerning basic services or financial commitments, or an admission of inability to meet the relevant obligations/commitments.
+- Formalised the mandatory recovery plan, its national-legislation preparation requirement, and the limitation that it binds municipal legislative and executive authority only to the extent necessary to solve the financial crisis.
+- Modelled the two alternative implementation paths: failure to approve necessary recovery measures entails dissolution, an administrator and temporary measures; where the Council is not dissolved and the municipality cannot or does not implement the plan, the provincial executive assumes implementation to the necessary extent.
+- Added section 139(6)'s seven-day written-notice deadline and all three recipients; section 139(7)'s mandatory national substitution when provincial intervention powers are not or inadequately exercised; and section 139(8)'s permissive national legislative competence.
+- These additions are separate clause-level structures; the older aggregate ProvincialMunicipalIntervention predicate is not treated as a substitute for the refined route-specific models.
+- Source: Department of Justice and Constitutional Development, Constitution, section 139(4)–(8), https://www.justice.gov.za/legislation/constitution/chp06.html (accessed 23 December 2026).
+- Code commit: 538d4863fc1c49082fc55643b13f45ee6ac09c9f. Exact-head CI result pending.
