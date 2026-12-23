@@ -2343,11 +2343,11 @@ theorem section96_paid_work_prohibited
 are independent prohibitions. -/
 theorem section96_inconsistent_conduct_prohibited
     (e : ExecutiveEthics) (h : e.compliant) :
-    e.doesNotActInconsistentlyWithOffice := h.2.2.1.1
+    e.doesNotActInconsistentlyWithOffice := h.2.2.1
 
 theorem section96_conflict_risk_exposure_prohibited
     (e : ExecutiveEthics) (h : e.compliant) :
-    e.doesNotExposeToConflictRisk := h.2.2.1.2
+    e.doesNotExposeToConflictRisk := h.2.2.2.1
 
 /-- Section 96(2)(c): neither office nor entrusted information may be used
 to enrich the member or improperly benefit another person. -/
