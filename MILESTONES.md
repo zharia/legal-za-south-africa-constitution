@@ -4434,3 +4434,11 @@ The amendment-register guard had been enforcing judicial-history and Bill-memora
 - Kept section 11 commencement separate; recorded R35/GG36774 and 23 August 2013, while leaving retrieval/hash of the official proclamation binary open.
 - Identified that the existing Lean structure is a summary predicate set; sections 166, 167, 168, 169 and 175 need finer-grained modelling before claiming detailed semantic coverage.
 - Remaining: exact clause equality, proclamation and Act source hashes, and finer-grained predicates for multi-part replacement clauses.
+
+
+## 23 December 2026 — Section 167 and Eighteenth Amendment precision tranche
+
+- Added a thirteen-part Seventeenth Amendment section 167 change-set and a theorem exposing each jurisdictional and invalidity-confirmation condition separately.
+- Added an exact ordered-list equality theorem for the twelve official languages inserted by the Eighteenth Amendment and a theorem exposing all four section 6(5)(a) Board-duty components.
+- Reconciled the Eighteenth Amendment commencement chronology against Proclamation 321/GG54901 and Erratum 324/GG54933. The signature, Gazette publication, Erratum publication, “immediate effect” wording and DOJ index entry are preserved separately; the audit does not infer a calendar commencement date.
+- Next: refine sections 166, 168, 169 and 175; exact section 6(5)(a) string equality; source hashes.

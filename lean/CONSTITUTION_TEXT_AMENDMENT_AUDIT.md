@@ -172,3 +172,10 @@ Act 1(a)–(b) of the Sixteenth Amendment substitutes the Schedule 1 map referen
 ## Seventeenth Amendment — exact source-to-model reconciliation (23 December 2026)
 
 Added `lean/SEVENTEENTH_AMENDMENT_EXACT_TEXT_RECONCILIATION.md`. All eleven effects from sections 1–10 are mapped to official Gazette source spans, replay rows and the corresponding Lean fields. Section 11 is separately recorded as a proclamation-based commencement clause. The DOJ consolidated amendment table identifies R35/GG36774 and 23 August 2013; the official proclamation binary remains unverified in this tranche. The Lean structure is a high-level predicate set, not verbatim text; sections 166, 167, 168, 169 and 175 require finer-grained modelling and exact-text checks. The preceding Sixteenth Amendment model/source increment passed exact-head CI [51370984406] on commit `45fa3c120681fa2c73220d773bad8ed73e0c99e6`.
+
+
+## 23 December 2026 — Seventeenth section 167 / Eighteenth Amendment precision increment
+
+Added a fine-grained Seventeenth Amendment section 167 structure with thirteen separate propositions and theorem `seventeenth_amendment_section167_exact_conditions`. This expands the prior summary field into the highest-court status, constitutional-matter jurisdiction, leave requirement and its three stated grounds, final jurisdiction determination, three constitutional-validity categories and three originating-court confirmation categories.
+
+For the Eighteenth Amendment, added exact ordered-list equality for all twelve official languages and an exposed theorem for all four components of the section 6(5)(a) Board duty. The commencement chronology now distinguishes the R321 signature date (26 March 2026), its Gazette publication (26 June 2026), Erratum 324 publication (2 July 2026), the words “with immediate effect”, and the DOJ index entry. The proclamation's printed execution date is blank; this audit records the facts separately and does not infer a calendar commencement date. See `lean/SECTION6_EIGHTEENTH_AMENDMENT_CONCORDANCE.md`.

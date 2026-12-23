@@ -1076,4 +1076,57 @@ theorem seventeenth_amendment_judicial_restructuring_effects
     a.actingDeputyChiefJusticeAndActingJudicialAppointmentsRegulated ∧
     a.judicialServiceCommissionProvincialMembershipTiedToHighCourtDivision := h
 
+/-- Fine-grained section 167 change-set for Act 72 of 2013, section 3.
+The fields separate each jurisdictional condition and each category of
+invalidity order that requires confirmation. -/
+structure SeventeenthAmendmentSection167 where
+  constitutionalCourtIsHighestCourtOfRepublic : Prop
+  mayDecideConstitutionalMatters : Prop
+  otherMattersRequireLeaveToAppeal : Prop
+  otherMatterRaisesArguablePointOfLaw : Prop
+  otherMatterIsOfGeneralPublicImportance : Prop
+  otherMatterOughtToBeConsideredByConstitutionalCourt : Prop
+  constitutionalCourtMakesFinalDecisionWithinItsJurisdiction : Prop
+  constitutionalCourtMakesFinalDecisionOnActOfParliamentValidity : Prop
+  constitutionalCourtMakesFinalDecisionOnProvincialActValidity : Prop
+  constitutionalCourtMakesFinalDecisionOnPresidentialConductValidity : Prop
+  mustConfirmSupremeCourtOfAppealInvalidityOrder : Prop
+  mustConfirmHighCourtOfSouthAfricaInvalidityOrder : Prop
+  mustConfirmSimilarStatusCourtInvalidityOrder : Prop
+
+def SeventeenthAmendmentSection167.valid
+    (s : SeventeenthAmendmentSection167) : Prop :=
+  s.constitutionalCourtIsHighestCourtOfRepublic ∧
+  s.mayDecideConstitutionalMatters ∧
+  s.otherMattersRequireLeaveToAppeal ∧
+  s.otherMatterRaisesArguablePointOfLaw ∧
+  s.otherMatterIsOfGeneralPublicImportance ∧
+  s.otherMatterOughtToBeConsideredByConstitutionalCourt ∧
+  s.constitutionalCourtMakesFinalDecisionWithinItsJurisdiction ∧
+  s.constitutionalCourtMakesFinalDecisionOnActOfParliamentValidity ∧
+  s.constitutionalCourtMakesFinalDecisionOnProvincialActValidity ∧
+  s.constitutionalCourtMakesFinalDecisionOnPresidentialConductValidity ∧
+  s.mustConfirmSupremeCourtOfAppealInvalidityOrder ∧
+  s.mustConfirmHighCourtOfSouthAfricaInvalidityOrder ∧
+  s.mustConfirmSimilarStatusCourtInvalidityOrder
+
+/-- Every distinct jurisdictional and confirmation condition in the
+section 167 change-set is exposed by the validity proposition. -/
+theorem seventeenth_amendment_section167_exact_conditions
+    (s : SeventeenthAmendmentSection167)
+    (h : s.valid) :
+    s.constitutionalCourtIsHighestCourtOfRepublic ∧
+    s.mayDecideConstitutionalMatters ∧
+    s.otherMattersRequireLeaveToAppeal ∧
+    s.otherMatterRaisesArguablePointOfLaw ∧
+    s.otherMatterIsOfGeneralPublicImportance ∧
+    s.otherMatterOughtToBeConsideredByConstitutionalCourt ∧
+    s.constitutionalCourtMakesFinalDecisionWithinItsJurisdiction ∧
+    s.constitutionalCourtMakesFinalDecisionOnActOfParliamentValidity ∧
+    s.constitutionalCourtMakesFinalDecisionOnProvincialActValidity ∧
+    s.constitutionalCourtMakesFinalDecisionOnPresidentialConductValidity ∧
+    s.mustConfirmSupremeCourtOfAppealInvalidityOrder ∧
+    s.mustConfirmHighCourtOfSouthAfricaInvalidityOrder ∧
+    s.mustConfirmSimilarStatusCourtInvalidityOrder := h
+
 end SouthAfricaConstitution.Judiciary

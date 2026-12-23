@@ -166,6 +166,13 @@ theorem official_languages_count : officialLanguages.length = 12 := by
 theorem official_languages_are_distinct : officialLanguages.Nodup := by
   decide
 
+/-- Exact ordered list enacted by section 1(a) of Act 3 of 2023. -/
+theorem official_languages_exact_eighteenth_amendment_order :
+    officialLanguages =
+      [ .sepedi, .sesotho, .setswana, .siSwati, .tshivenda, .xitsonga
+      , .afrikaans, .southAfricanSignLanguage, .english, .isiNdebele
+      , .isiXhosa, .isiZulu ] := rfl
+
 /-- South African Sign Language is expressly included in the amended list. -/
 theorem south_african_sign_language_is_official :
     OfficialLanguage.southAfricanSignLanguage ∈ officialLanguages := by
@@ -640,5 +647,15 @@ theorem section6_5_a_requires_promotion_and_condition_creation
     d.promotesDevelopmentAndUseOfOfficialLanguages ∧
       d.createsConditionsForOfficialLanguageDevelopmentAndUse :=
   ⟨h.1, h.2.1⟩
+
+/-- The amended section 6(5)(a) retains both statutory language groups and
+both aspects of the Board's duty: promotion and condition creation. -/
+theorem eighteenth_amendment_section6_5_a_exact_duty_groups
+    (d : LanguageBoardDevelopmentDuty)
+    (h : d.compliant) :
+    d.promotesDevelopmentAndUseOfOfficialLanguages ∧
+    d.createsConditionsForOfficialLanguageDevelopmentAndUse ∧
+    d.promotesDevelopmentAndUseOfKhoiNamaAndSanLanguages ∧
+    d.createsConditionsForKhoiNamaAndSanLanguageDevelopmentAndUse := h
 
 end SouthAfricaConstitution
