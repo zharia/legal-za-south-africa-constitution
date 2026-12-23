@@ -3274,13 +3274,6 @@ theorem section146_subsection3_prejudice_must_affect_another_province_or_country
   · exact hPrejudice.2
   · exact False.elim (hNoPolicyImpairment hPolicy)
 
-theorem section146_ncop_approval_condition_applies_to_delegated_legislation_only
-    (c : NationalProvincialConflictTest)
-    (h : c.nationalLawPrevails)
-    (hNotDelegated : ¬ c.isDelegatedLegislationMadeUnderActOfParliamentOrProvincialAct) :
-    True := by
-  trivial
-
 /-- Primary legislation is not made subject to the subsection (6) NCOP
 approval gate merely because it is an Act of Parliament or a provincial Act.
 The gate is for delegated legislation made under such an Act. -/
