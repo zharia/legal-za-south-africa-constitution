@@ -4323,3 +4323,12 @@ The final documentation corrections were also verified by [CI 51340942794](https
 - Added `lean/SECTION6_EIGHTEENTH_AMENDMENT_CONCORDANCE.md`, reconstructing section 6(1) and 6(5)(a) from the pinned historical source and the exact replacement wording in Act 3 of 2023.
 - Updated the amendment validator to check the manifest's row count, order, unique IDs, HTTPS URLs, honest hash status and the separate Eighteenth Amendment source-date facts.
 - No constitutional source transcription or Lean declaration changed. Integrated CI is required for this increment.
+
+
+## 23 December 2026 — source-only commencement and sections 155/157 concordance
+
+- Removed the Ninth Amendment's commencement inference under the Interpretation Act from the active source audit; only the Act's lack of an express commencement clause and Gazette date are recorded.
+- Rewrote the Eighteenth Amendment register and source baseline so the signature, Gazette publication and DOJ index dates remain separate source facts.
+- Added `lean/SECTION155_157_THIRD_TO_TWELFTH_CONCORDANCE.md`: Third Amendment insertion/substitution followed by the Twelfth Amendment's express deletions, preserving the distinction between deleted section 157(4)(b) and retained section 157(4)(a).
+- Updated README links and progress records. No source transcription or Lean declaration changed.
+- Integrated CI is pending for the latest documentation and validator increment.
