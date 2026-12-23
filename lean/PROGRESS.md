@@ -5542,3 +5542,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated audit rows 146(1), (2), (3), (3)(a), (3)(b) and (5), and synchronized all six remediation records.
 - CI exposed a declaration-order issue in the new scope theorem because it referred to the later `provincialLawPrevails` definition. The theorem was moved after the precedence predicates. The corrected code commit is `c33a4e373de368328943df28688589ff6219a1ab`; exact-head Lean workflow 51443413367 and deployment workflow 51443414595 were queued at the time of this update.
 - Source: Department of Justice and Constitutional Development, Constitution, sections 146(1)–(5), https://www.justice.gov.za/legislation/constitution/chp06.html (accessed 23 December 2026).
+
+
+## 23 December 2026 — Section 146(3)(a): identify whose interests must be prejudiced
+
+- Further source review found that the two conflict models represented prejudice to economic, health or security interests but did not specify the express territorial beneficiary in section 146(3)(a): another province or the country as a whole.
+- Added `prejudiceAffectsAnotherProvinceOrCountry` to both `NationalProvincialConflictTest` and `LegislativeConflict`. The paragraph (a) branch now requires both the prejudice and the affected-interest boundary; the paragraph (b) national-economic-policy impairment remains an independent alternative and does not inherit paragraph (a)'s additional condition.
+- Added theorem projections for the affected-interest requirement and updated the section 146(3), (3)(a) and (3)(b) audit records; synchronized all three remediation-queue records. The identity and impact of the affected interest remain factual/legal inputs in an actual dispute.
+- Source: Department of Justice and Constitutional Development, Constitution, section 146(3)(a)–(b), https://www.justice.gov.za/legislation/constitution/chp06.html (accessed 23 December 2026).
+- Code commit: `5f6df0cf6b3f7a88813cd391103dbb7b59c73d1b`. Audit commit: `5cde4dfa586f03f4f74e7cebc4a82a88d761bdc0`. Queue commit: `4f97b03811e3235d4358559d034fdb2680430542`. Exact-head Lean CI pending.
