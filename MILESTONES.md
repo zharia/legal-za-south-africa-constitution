@@ -1,3 +1,14 @@
+## 23 December 2026 — Section 22 HPA and Pharmacy Gazette audit increment
+
+- HPA Notice 8101 / GG55638 (30 October 2026) is recorded as an operative s 33(1) biokinetics scope regulation. It defines acts specially pertaining to biokinetics and expressly repeals the 1994 scope regulations. The professional-overlap and application audit remains open.
+- HPA Notice 8166 / GG55718 (13 November 2026) is correctly classified as a proposal under s 24, not a final regulation. Its qualification schedule is not treated as operative law pending final promulgation.
+- Pharmacy current-law provenance is corrected: the SAFLII consolidated Act is updated to 22 August 2025, not 1 July 2005. It is still not a December 2026 consolidation.
+- Added Pharmacy Notice 7842 / GG55226 (2026) on pharmacy support-personnel and intern supervision ratios; BN976 / GG55252 (2026) is identified for later full-text reconciliation.
+- Added Pharmacy BN1026, BN1027 and BN1028 / GG55920 (14 December 2026). BN1026 deletes GPP Annexure A and requires reconciliation with BN976; BN1027 replaces the 2025 fee rules and adds competence/authorisation and patient-disclosure controls; BN1028 makes CPD recording prospective from 1 July 2027 for the named assistant/technician categories.
+- The instrument audit and register are updated. No new Lean declaration is warranted until the source chain and operative clauses are reconciled; no section 22 impact is inferred merely from a rule's existence.
+- Section 22 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The full HPA and Pharmacy amendment/subordinate-instrument ledgers, profession-specific scope and CPD/discipline rules, the remaining health-profession regimes, and extension beyond health occupations remain outstanding. This documentation increment's integrated CI is pending.
+- Work remains on `master`; no branches or pull requests were created.
+
 ## 23 December 2026 — Section 31 exercise consistency
 
 - Section 31(1)'s existing model already distinguishes the five community rights and activities, person/community membership and availability with other community members. The remaining abstraction in subsection (2) was that exercise consistency was represented by a single generic proposition rather than a universal condition over the Bill of Rights provisions.
