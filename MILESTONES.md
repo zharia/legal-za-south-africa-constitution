@@ -4158,3 +4158,12 @@ Section 22 is an unnumbered provision and does not belong in the 239-row numbere
 
 
 **Verification of corrected section 22 register treatment:** [Lean workflow 51334421429](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51334421429) passed all 37 build targets and repository guards. Chapter 2 validated exactly 239 numbered records; the remediation queue passed exact parity with 1,555 PARTIAL clauses. Section 22 remains in the separate unnumbered-text audit domain and remains semantically partial.
+
+
+## 23 December 2026 — Section 22 doctrinal model and current-law reconciliation
+
+The Section 22 review now incorporates the controlling Constitutional Court framework in *Affordable Medicines Trust* [2005] ZACC 3, *South African Diamond Producers Organisation* [2017] ZACC 26, *Rafoneke* [2022] ZACC 29, *One Movement South Africa* [2023] ZACC 42 and *Solidarity Trade Union* [2026] ZACC 19. The model distinguishes occupational choice from practice regulation, requires legal authority, legitimate purpose and rational connection, and routes objectively choice-impairing regulation or interference with another Bill of Rights right through section 36.
+
+Added Section22PracticeRegulationAssessment and three dependent Lean theorems. Updated lean/SECTION22_AUDIT.md with case-law provenance and a current-law note. In particular, the Constitutional Court confirmed the invalidity and severance of National Health Act 61 of 2003 sections 36–40 in *Solidarity Trade Union* [2026] ZACC 19. This is not a finding that the whole NHA or every professional licensing regime is invalid.
+
+Section 22 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The numbered Chapter 2 audit and remediation queue remain untouched because section 22 is an unnumbered section-level provision. Integrated Lean verification was triggered as run [51335328560](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51335328560) on code commit d702de9689d451122e5085b21760eb8ce18727c3; the run was still in progress when this milestone was recorded. No verification pass is claimed pending completion.
