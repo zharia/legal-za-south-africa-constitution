@@ -4406,3 +4406,8 @@ The s 139(5)(b) and (c) predicates now have dedicated theorem anchors, and repla
 
 
 **CI correction note:** the first proof-bearing build identified an incorrectly applied negation hypothesis in the new section 139(5)(b) theorem. The contradiction branch has been corrected to apply the branch's negation to the supplied dissolution proof. The replay-row operation/status columns were also checked and restored to their canonical TSV positions before this final verification run.
+
+
+## Verification — 23 December 2026
+
+The corrected model, proof anchors and aligned A11-04 replay row passed the integrated Lean workflow [51368108271](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51368108271) on commit `d4e45f6ca40c5d372973189aefb4f6fa129a534a`. All 37 build jobs completed successfully; the repository guards, including the amendment-register and exact remediation-queue checks, passed. The existing unrelated unused-variable warning in `Rights/Detailed.lean` remains non-fatal. Deployment workflow [51368109503](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51368109503) passed its pre-check; the deploy job was skipped because `master` is not an authorised deployment branch. No publication is claimed.

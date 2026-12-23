@@ -4390,3 +4390,8 @@ The Eleventh Amendment correction now includes theorem anchors for the dissoluti
 
 
 A first proof-bearing CI run caught an incorrectly applied negation hypothesis in the new section 139(5)(b) theorem. Corrected the proof and verified the replay row's TSV column alignment; the next exact-head CI run is the acceptance gate.
+
+
+## Verification — 23 December 2026
+
+The corrected model, proof anchors and aligned A11-04 replay row passed the integrated Lean workflow [51368108271](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51368108271) on commit `d4e45f6ca40c5d372973189aefb4f6fa129a534a`. All 37 build jobs completed successfully; the repository guards, including the amendment-register and exact remediation-queue checks, passed. The existing unrelated unused-variable warning in `Rights/Detailed.lean` remains non-fatal. Deployment workflow [51368109503](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51368109503) passed its pre-check; the deploy job was skipped because `master` is not an authorised deployment branch. No publication is claimed.

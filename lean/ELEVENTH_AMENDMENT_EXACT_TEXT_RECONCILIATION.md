@@ -31,3 +31,8 @@ This is a semantic correction, not merely a naming change. It prevents a general
 - This does not establish verbatim equality between every consolidated constitutional clause and the Lean model. The model remains a structured representation of selected conditions, not a source-text encoding.
 - Exact clause-by-clause equality checks, source PDF hashes and official-domain commencement-proclamation copies remain outstanding.
 - No judicial decisions, commentary, ordinary implementing legislation or subordinate instruments were used.
+
+
+## Verification — 23 December 2026
+
+The corrected model, proof anchors and aligned A11-04 replay row passed the integrated Lean workflow [51368108271](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51368108271) on commit `d4e45f6ca40c5d372973189aefb4f6fa129a534a`. All 37 build jobs completed successfully; the repository guards, including the amendment-register and exact remediation-queue checks, passed. The existing unrelated unused-variable warning in `Rights/Detailed.lean` remains non-fatal. Deployment workflow [51368109503](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51368109503) passed its pre-check; the deploy job was skipped because `master` is not an authorised deployment branch. No publication is claimed.
