@@ -3016,6 +3016,44 @@ theorem section23_6_any_union_security_limitation_requires_section36
     r.compliesWithSection36 :=
   h.2.2 hLimits
 
+/-- Section 23(5): the words "may be enacted" confer a legislative
+permission, not a constitutional command to enact regulating legislation.
+The permission is represented separately from the factual question whether
+Parliament has enacted such legislation. -/
+structure Section23CollectiveBargainingLegislativeOption where
+  mayEnactRegulation : Prop
+  legislationActuallyEnacted : Prop
+
+/-- A permissive legislative power does not itself entail that legislation
+has in fact been enacted. -/
+def section23_5_permission_without_enactment :
+    Section23CollectiveBargainingLegislativeOption :=
+  { mayEnactRegulation := True
+    legislationActuallyEnacted := False }
+
+theorem section23_5_may_enact_does_not_entail_actual_enactment :
+    section23_5_permission_without_enactment.mayEnactRegulation ∧
+      ¬ section23_5_permission_without_enactment.legislationActuallyEnacted :=
+  ⟨True.intro, fun h => h⟩
+
+/-- Section 23(6): recognition of union-security arrangements is likewise a
+legislative option. A permission to recognise qualifying arrangements must
+not be mistaken for automatic recognition or a duty to recognise every
+collective-agreement term. -/
+structure Section23UnionSecurityLegislativeOption where
+  mayRecogniseQualifyingArrangements : Prop
+  qualifyingArrangementActuallyRecognised : Prop
+
+def section23_6_permission_without_recognition :
+    Section23UnionSecurityLegislativeOption :=
+  { mayRecogniseQualifyingArrangements := True
+    qualifyingArrangementActuallyRecognised := False }
+
+theorem section23_6_may_recognise_does_not_entail_actual_recognition :
+    section23_6_permission_without_recognition.mayRecogniseQualifyingArrangements ∧
+      ¬ section23_6_permission_without_recognition.qualifyingArrangementActuallyRecognised :=
+  ⟨True.intro, fun h => h⟩
+
 /-- Section 24: the environmental right has a personal limb and a
 present-and-future-generations protection limb. -/
 inductive EnvironmentalMeasure where
