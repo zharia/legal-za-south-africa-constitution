@@ -1772,10 +1772,6 @@ structure EqualityAdvancementMeasure (Person : Type) where
   form : EqualityAdvancementMeasureForm
   disadvantagedByUnfairDiscrimination : Person → Prop
   designedToProtectOrAdvance : Person → Prop
-  targetsEligibleBeneficiaries :
-    ∀ person, beneficiary.contains person →
-      disadvantagedByUnfairDiscrimination person ∧
-        designedToProtectOrAdvance person
   mayBeTaken : Prop
   qualifyingMeasureIsPermitted :
     (∀ person, beneficiary.contains person →
@@ -1824,9 +1820,6 @@ theorem section9_2_permission_does_not_require_adoption :
     form := .legislative
     disadvantagedByUnfairDiscrimination := fun _ => True
     designedToProtectOrAdvance := fun _ => True
-    targetsEligibleBeneficiaries := by
-      intro person h
-      exact ⟨True.intro, True.intro⟩
     mayBeTaken := True
     qualifyingMeasureIsPermitted := fun _ => True.intro
     actuallyTaken := False
@@ -1844,6 +1837,12 @@ theorem section9_2_category_beneficiary_can_contain_multiple_persons :
     trivial
   · change True
     trivial
+
+theorem section9_2_individual_beneficiary_contains_only_named_person
+    {Person : Type} (beneficiary candidate : Person) :
+    (EqualityAdvancementBeneficiary.person beneficiary).contains candidate
+      ↔ candidate = beneficiary := by
+  rfl
 
 /-! ## Section 9(2): Van Heerden remedial-measure test -/
 
