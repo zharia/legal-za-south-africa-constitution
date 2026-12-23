@@ -3822,3 +3822,24 @@ replay across all eighteen enacted Constitutional Amendment Acts passed.
 The six source-heading defects remain explicit. The deployment workflow
 passed pre-check but skipped publication because `master` is not an
 allowed deployment branch. No live deployment is claimed.
+
+## 23 December 2026 — Section 19 political-rights audit refinement
+
+Continued from the existing Section 19 model and its citizen/adult-citizen
+distinctions. The political-choice activity catalogue and electoral
+entitlements were retained.
+
+Added a four-entry catalogue matching the four numbered limbs of section 19:
+political choice (19(1)), free, fair and regular elections (19(2)), voting
+and secret ballot (19(3)(a)), and standing for/holding public office
+(19(3)(b)). Proved exact cardinality, duplicate freedom and constructor
+coverage. Added `Section19PoliticalRightsLimitationAssessment`, connecting
+prima facie interference with an entitlement in a listed limb to the shared
+typed section 36 assessment.
+
+Updated the existing Section 19 review-log row, theorem-dependency map and
+guard, and this progress/milestone record. No ordinary electoral legislation,
+administrative rules, case law or policy sources were introduced. Section 19
+remains `TARGETED_MODEL_REVIEWED / HISTORICAL_SOURCE_ONLY`; substantive
+interference thresholds and fact-specific section 36 assessment remain open.
+CI pending.
