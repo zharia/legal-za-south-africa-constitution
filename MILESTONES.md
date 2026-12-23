@@ -4497,7 +4497,15 @@ The amendment-register guard had been enforcing judicial-history and Bill-memora
 
 ## 23 December 2026 — A14/A15/A16 exact-payload tranche
 
-- Added 15 authored source strings spanning the key A14/A15 substitutions/repeals and A16 map-reference substitutions.
+- Added 16 authored source strings spanning the key A14/A15 substitutions/repeals and A16 map-reference substitutions.
 - Added a Lean equality theorem and CI guard requirement.
 - Preserved the literal Schedule 6A reference in A15 section 157(1), separate from the Schedule 6B repeal lineage.
 - A14 Schedule 3 item 3 payload checked against the Gazette page image because the text layer contains OCR defects.
+
+
+## 23 December 2026 — Source hash provenance closed for registered instruments
+
+- Hash workflow [51377314203](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51377314203) retrieved and verified 24/24 official PDFs: all 18 Amendment Acts and six commencement/erratum sources.
+- A17 Proclamation R35 hash recorded: `a9f8214849e0bf5662615cfdb89f338d0eafb23b1b45f3e09a511a76dce0a6cf`.
+- The CI guard now rejects any pending commencement/erratum hash.
+- The A14/A15/A16 literal payload theorem covers 16 source entries; exact-head CI is running.

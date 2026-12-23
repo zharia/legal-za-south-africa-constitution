@@ -2,6 +2,6 @@ instrument_id	source_kind	source_url	sha256	status
 A14	COMMENCEMENT	https://www.gov.za/sites/default/files/gcis_document/201409/3213021rg9071.pdf	13239be02da3ba567acd4fd6201f68f13b6edab77a912c2b84d9def4845d8328	SHA256_VERIFIED_2026-12-23
 A15	COMMENCEMENT	https://www.gov.za/sites/default/files/gcis_document/201409/3213022rg9071.pdf	df4f5a93ae9b40484f8c25ea72940bc53e847d6c3e14f1af7c6da200272f720f	SHA256_VERIFIED_2026-12-23
 A16	COMMENCEMENT	https://www.gov.za/sites/default/files/gcis_document/201409/3209120rg9065.pdf	0fef2cf71ae4101825843ca3e728f489b2956bd08ab03da0fe02704e2658fcca	SHA256_VERIFIED_2026-12-23
-A17	COMMENCEMENT	https://www.justice.gov.za/legislation/notices/2013/20130822-gg36774-nor35-const17th-commence.pdf		PENDING_HASH_RETRIEVAL
+A17	COMMENCEMENT	https://www.justice.gov.za/legislation/notices/2013/20130822-gg36774-nor35-const17th-commence.pdf	a9f8214849e0bf5662615cfdb89f338d0eafb23b1b45f3e09a511a76dce0a6cf	SHA256_VERIFIED_2026-12-23
 A18	COMMENCEMENT	https://www.gov.za/sites/default/files/gcis_document/202607/54901gon321.pdf	b9281d2a5042b3a28b487cf7743f39000bc5a19f27d0b0c220fce1dd9f77f4ae	SHA256_VERIFIED_2026-12-23
 A18	ERRATUM	https://justice.gov.za/legislation/notices/2026/20260702-g54933-gon324-Constitution-18th-Amendment-Act-commencement.pdf	54666ead6951bc7f7232d79763036d1d8c2bc3c95bdd6bd5f483d93afcde2dde	SHA256_VERIFIED_2026-12-23

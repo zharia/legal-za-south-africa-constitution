@@ -4531,9 +4531,17 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 ## 23 December 2026 — Fourteenth to Sixteenth Amendment literal payload tranche
 
-- Added a 15-entry Lean source-payload register for selected A14, A15 and A16 replacement/insertion/repeal text.
+- Added a 16-entry Lean source-payload register for selected A14, A15 and A16 replacement/insertion/repeal text.
 - A14 coverage: sections 61(2), 62(3), 105(1), 106(3), Schedule 3 Part B items 3 and 4, and Schedule 6A repeal.
 - A15 coverage: sections 46(1), 47(3), 157(1), 158(3), and Schedule 6B repeal. The A15 section 157 text deliberately preserves its printed Schedule 6A reference.
 - A16 coverage: old/new map reference strings for Gauteng Map 4 and North West Map 5.
 - Added theorem `fourteenth_fifteenth_sixteenth_exact_source_payloads` and made the amendment-register CI guard require it.
 - The A14 Schedule 3 item 3 text was checked against the official Gazette page image to resolve OCR punctuation. The theorem proves equality to the authored literal register; independent PDF extraction automation remains outstanding.
+
+
+## 23 December 2026 — Complete official amendment PDF hash tranche
+
+- The follow-up hash workflow [51377314203](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51377314203) retrieved and verified **24 of 24 official PDFs**, with zero retrieval failures: all 18 Amendment Acts plus six commencement/erratum instruments (A14 R21, A15 R22, A16 R20, A17 R35, A18 R321 and A18 Erratum 324).
+- A17 Proclamation R35 SHA-256: `a9f8214849e0bf5662615cfdb89f338d0eafb23b1b45f3e09a511a76dce0a6cf`. Its hash is now recorded in `AMENDMENT_COMMENCEMENT_SOURCE_HASHES.tsv`.
+- Upgraded the CI guard so no pending commencement/erratum hash is accepted.
+- The A14/A15/A16 exact-payload register contains 16 entries; the Lean equality theorem is included in the current build tranche.

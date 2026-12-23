@@ -461,8 +461,7 @@ def check_amendment_source_manifest() -> None:
             if len(row["sha256"]) != 64 or any(ch not in "0123456789abcdef" for ch in row["sha256"]):
                 raise SystemExit(f"{row['instrument_id']} {row['source_kind']} has an invalid SHA-256")
         elif row["status"] == "PENDING_HASH_RETRIEVAL":
-            if row["sha256"]:
-                raise SystemExit(f"{row['instrument_id']} {row['source_kind']} has an unverified hash value")
+            raise SystemExit(f"{row['instrument_id']} {row['source_kind']} is still missing a source hash")
         else:
             raise SystemExit(f"{row['instrument_id']} {row['source_kind']} has an unrecognised hash status")
     print("Validated six commencement/erratum PDF source records; unresolved hashes remain explicit.")
