@@ -5328,3 +5328,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The first proof correction still attempted dependent elimination on a structure projection. Replaced that with rewriting the explicit equality in the validity hypothesis, then extracting the route-specific referendum predicate. The replacement Lean run is pending.
 - Code correction: 1769bcee09f8ff2ee7101bf6e79cfa47a8f41bf3.
+
+
+## Verification — sections 125–126 provincial executive assignments
+
+- Lean workflow `51425962158` completed successfully on code commit `7cfeb7b088b36cdebc2f1096fedc341cb5777572`; deployment workflow `51425963579` also succeeded. The model compiled with the section 125 capacity-dispute and out-of-schedule administration models and the section 126 actor/recipient/assignment safeguards.
+- The workflow's clause-coverage report still classifies Chapter 6 as PARTIAL/HISTORICAL_SOURCE_ONLY. This is a successful build and structural audit, not a declaration of complete legal formalisation.
