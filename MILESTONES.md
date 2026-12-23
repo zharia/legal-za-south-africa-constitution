@@ -17,7 +17,7 @@
 - Reconciled the Section 12(2)(c) review's stale source counts and outdated description of the minor-research model. The review now distinguishes the located MRC instrument from unresolved current registration/compliance, continued delegation, later variation/revocation and other RECs' instruments.
 - No constitutional clause status was promoted. Section 12(2)(c) remains PARTIAL / HISTORICAL_SOURCE_ONLY.
 - Sources: [SAMRC-hosted Minister of Health delegation letter](https://www.mrc.ac.za/sites/default/files/attachments/2022-12/MOHletter.pdf); SAMRC's [HREC guideline page](https://www.mrc.ac.za/research/rio-hrec-guideline-documents) identifies the letter and describes the conditions.
-- CI verification is pending for this commit; no deployment is claimed.
+- Full Lean CI passed on commit `7105d1ea4406d06af2fbe60799adf9e58d5a8503` (run [51289382780](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51289382780)): all 37 Lean targets built; all fourteen health-consent sources validated; all 239 Chapter 2 records remained PARTIAL / HISTORICAL_SOURCE_ONLY; and the 1,555-row PARTIAL remediation queue retained exact parity. The CI validator initially exposed that s 92(a)(ii) appeared in the citation field but not the provisions/pinpoints field; the register was corrected, not the validator weakened. The paired deployment workflow passed its workflow/pre-check, but the actual deploy-to-web-server job was skipped because `master` is not an allowed deployment branch. A subsequent documentation-only correction to the Section 12 review's source-count text is commit `5bfa187cc0c1670e3955b1ed1cb87ad85a090f55`; its Lean CI run is pending. No deployment is claimed.
 
 ## 23 December 2026 — Section 9(3) ground-to-discrimination audit
 
