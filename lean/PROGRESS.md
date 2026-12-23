@@ -5455,3 +5455,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated the section 139(1) audit row and synchronized all 36 section 139 remediation-queue rows.
 - Sources: Department of Justice and Constitutional Development, Constitution, section 139(1), https://www.justice.gov.za/legislation/constitution/chp06.html; *Premier v Democratic Alliance* [2021] ZACC 34, para 161, https://www3.saflii.org/za/cases/ZACC/2021/34.html (accessed 23 December 2026).
 - Code commit: 7652c56090f34670246f1e4025fb4da9469f1220. Audit commit: e211a4766795387c638784aac32d8bce6c381438. Queue commit: 3610e3a431b09c450088479efcb91e2cc076cf57. Exact-head CI pending.
+
+
+## 23 December 2026 — Section 139(1): preserve the permissive character of provincial intervention
+
+- Further review exposed a second semantic defect in the section 139 model: it treated municipal inability/failure as automatically activating a duty to take appropriate steps. The Constitution says the provincial executive *may* intervene under subsection (1); the existence of a municipal failure does not, by itself, compel intervention under that subsection.
+- Added an explicit `interventionTaken` condition. Only when intervention is actually taken must the model establish the municipal executive failure, the Constitution/legislation source of the obligation, and appropriate steps to secure fulfilment. The financial-crisis and budget routes under subsections (4) and (5) remain separately modelled.
+- Added a valid countermodel in which a municipality has failed to fulfil an obligation but the provincial executive does not invoke subsection (1), so no intervention-step duty is artificially manufactured. Retained the invalid model in which an intervention is taken without a qualifying legal source.
+- Updated the section 139(1) audit entry and synchronized all 36 section 139 remediation-queue rows.
+- Source: Department of Justice and Constitutional Development, Constitution, section 139(1), https://www.justice.gov.za/legislation/constitution/chp06.html; *Premier, Gauteng and Others v Democratic Alliance and Others* [2021] ZACC 34, paras 161–162, https://www3.saflii.org/za/cases/ZACC/2021/34.html (accessed 23 December 2026).
+- Code commit: d513079b1ff6c5ee6c195e17c0a54841cb240660. Audit commit: a9a4143bdd46bc90cb980becb871be01534d3927. Queue commit: d5139d6a3ef8c3f78d6ce367e76b55578ee44616. Exact-head CI pending.
