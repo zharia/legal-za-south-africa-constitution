@@ -179,3 +179,8 @@ Added `lean/SEVENTEENTH_AMENDMENT_EXACT_TEXT_RECONCILIATION.md`. All eleven effe
 Added a fine-grained Seventeenth Amendment section 167 structure with thirteen separate propositions and theorem `seventeenth_amendment_section167_exact_conditions`. This expands the prior summary field into the highest-court status, constitutional-matter jurisdiction, leave requirement and its three stated grounds, final jurisdiction determination, three constitutional-validity categories and three originating-court confirmation categories.
 
 For the Eighteenth Amendment, added exact ordered-list equality for all twelve official languages and an exposed theorem for all four components of the section 6(5)(a) Board duty. The commencement chronology now distinguishes the R321 signature date (26 March 2026), its Gazette publication (26 June 2026), Erratum 324 publication (2 July 2026), the words “with immediate effect”, and the DOJ index entry. The proclamation's printed execution date is blank; this audit records the facts separately and does not infer a calendar commencement date. See `lean/SECTION6_EIGHTEENTH_AMENDMENT_CONCORDANCE.md`.
+
+
+## Seventeenth Amendment clauses 166, 168, 169 and 175 — detailed predicates
+
+Added `SeventeenthAmendmentSections166168169175` with 23 separate propositions and theorem `seventeenth_amendment_sections166_168_169_175_conditions`. The conditions are mapped to official Act source spans: s166 lines 35–40; s168(3) lines 59–65; s169 lines 66–88; s175 lines 106–113. The predicates provide finer traceability than the former summary fields, but are not a verbatim encoding. Exact source equality and semantic checks of modal language, exceptions and cross-references remain outstanding.

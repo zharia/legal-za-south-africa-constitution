@@ -47,3 +47,17 @@ It is not a verbatim transcription of sections 165–178. In particular, the cur
 - [ ] Expand the compressed Lean predicates for sections 166, 167, 168, 169 and 175 where the source text contains distinct conditions.
 - [ ] Add mechanical exact-text equality checks for the full replacement/insertion clauses.
 - [ ] Compute and record the Act Gazette PDF SHA-256 hash.
+
+
+## Fine-grained predicates for sections 166, 168, 169 and 175
+
+Added `SeventeenthAmendmentSections166168169175`, with 23 separately exposed propositions, and theorem `seventeenth_amendment_sections166_168_169_175_conditions`.
+
+| Act section | Official source spans | Separate conditions represented |
+|---|---|---|
+| 166 | Gazette PDF lines 35–40 | High Court of South Africa; statutory creation of a high court of appeal; appeal jurisdiction from similar-status courts; other courts established/recognised by Act; possible inclusion of similar-status and Magistrates' Courts. |
+| 168(3) | lines 59–65 | Appeals from High Court/similar-status court; labour/competition exception to extent determined by Act; appeals only; connected issues; statutory referrals in defined circumstances. |
+| 169 | lines 66–88 | Constitutional-matter jurisdiction and direct Constitutional Court exception; assignment to similar-status court; residual other matters; statutory Divisions; seats; jurisdiction allocation; Judge President; possible Deputy Judges President; other judges determined by national legislation. |
+| 175 | lines 106–113 | Acting Deputy Chief Justice/Constitutional Court judge appointment for vacancy or absence; recommendation and concurrence; source pool for acting Deputy Chief Justice; other acting judges appointed after consultation with senior judge. |
+
+These predicates increase clause-level traceability. They do not encode the complete legal meaning of each phrase or provide a verbatim string representation. In particular, “may” and “must”, exceptions, and cross-references still need literal source equality and further semantic checks. The source-span map is grounded in the official Act PDF: https://www.justice.gov.za/legislation/acts/const17th_2013gg36128no72.pdf.

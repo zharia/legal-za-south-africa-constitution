@@ -1129,4 +1129,88 @@ theorem seventeenth_amendment_section167_exact_conditions
     s.mustConfirmHighCourtOfSouthAfricaInvalidityOrder ∧
     s.mustConfirmSimilarStatusCourtInvalidityOrder := h
 
+/-- Fine-grained change-set for the multi-part Seventeenth Amendment
+replacements in sections 166, 168, 169 and 175. Each field corresponds to a
+separate clause-level condition in the enacted replacement text. -/
+structure SeventeenthAmendmentSections166168169175 where
+  section166HighCourtOfSouthAfricaRecognised : Prop
+  section166HighCourtOfAppealMayBeEstablishedByAct : Prop
+  section166AppealCourtHearsAppealsFromSimilarStatusCourts : Prop
+  section166OtherCourtsEstablishedOrRecognisedByAct : Prop
+  section166OtherCourtsMayIncludeSimilarStatusOrMagistratesCourts : Prop
+  section168AppealsFromHighCourtOrSimilarStatusCourt : Prop
+  section168LabourCompetitionExceptionAsDeterminedByAct : Prop
+  section168OnlyAppeals : Prop
+  section168IssuesConnectedWithAppeals : Prop
+  section168OtherMattersReferredUnderActDefinedCircumstances : Prop
+  section169ConstitutionalMattersSubjectToDirectConstitutionalCourtException : Prop
+  section169SimilarStatusCourtAssignmentException : Prop
+  section169OtherMattersNotAssignedToAnotherCourt : Prop
+  section169DivisionsDeterminedByAct : Prop
+  section169ActProvidesForEstablishmentOfDivisionsAndSeats : Prop
+  section169ActProvidesForJurisdictionAssignmentToDivisionOrSeat : Prop
+  section169EachDivisionHasJudgePresident : Prop
+  section169DivisionMayHaveDeputyJudgesPresident : Prop
+  section169OtherJudgesNumbersDeterminedByNationalLegislation : Prop
+  section175ActingDeputyChiefJusticeOrConstitutionalCourtJudgeForVacancyOrAbsence : Prop
+  section175AppointmentOnJusticeMinisterRecommendationAndChiefJusticeConcurrence : Prop
+  section175ActingDeputyChiefJusticeChosenFromSection1744ConstitutionalCourtJudges : Prop
+  section175OtherActingJudgesAppointedAfterConsultingSeniorJudge : Prop
+
+def SeventeenthAmendmentSections166168169175.valid
+    (s : SeventeenthAmendmentSections166168169175) : Prop :=
+  s.section166HighCourtOfSouthAfricaRecognised ∧
+  s.section166HighCourtOfAppealMayBeEstablishedByAct ∧
+  s.section166AppealCourtHearsAppealsFromSimilarStatusCourts ∧
+  s.section166OtherCourtsEstablishedOrRecognisedByAct ∧
+  s.section166OtherCourtsMayIncludeSimilarStatusOrMagistratesCourts ∧
+  s.section168AppealsFromHighCourtOrSimilarStatusCourt ∧
+  s.section168LabourCompetitionExceptionAsDeterminedByAct ∧
+  s.section168OnlyAppeals ∧
+  s.section168IssuesConnectedWithAppeals ∧
+  s.section168OtherMattersReferredUnderActDefinedCircumstances ∧
+  s.section169ConstitutionalMattersSubjectToDirectConstitutionalCourtException ∧
+  s.section169SimilarStatusCourtAssignmentException ∧
+  s.section169OtherMattersNotAssignedToAnotherCourt ∧
+  s.section169DivisionsDeterminedByAct ∧
+  s.section169ActProvidesForEstablishmentOfDivisionsAndSeats ∧
+  s.section169ActProvidesForJurisdictionAssignmentToDivisionOrSeat ∧
+  s.section169EachDivisionHasJudgePresident ∧
+  s.section169DivisionMayHaveDeputyJudgesPresident ∧
+  s.section169OtherJudgesNumbersDeterminedByNationalLegislation ∧
+  s.section175ActingDeputyChiefJusticeOrConstitutionalCourtJudgeForVacancyOrAbsence ∧
+  s.section175AppointmentOnJusticeMinisterRecommendationAndChiefJusticeConcurrence ∧
+  s.section175ActingDeputyChiefJusticeChosenFromSection1744ConstitutionalCourtJudges ∧
+  s.section175OtherActingJudgesAppointedAfterConsultingSeniorJudge
+
+/-- The detailed change-set exposes the separate conditions in each
+multi-part replacement. This is a structural completeness theorem, not a
+claim that the propositions are themselves verbatim text. -/
+theorem seventeenth_amendment_sections166_168_169_175_conditions
+    (s : SeventeenthAmendmentSections166168169175)
+    (h : s.valid) :
+    s.section166HighCourtOfSouthAfricaRecognised ∧
+    s.section166HighCourtOfAppealMayBeEstablishedByAct ∧
+    s.section166AppealCourtHearsAppealsFromSimilarStatusCourts ∧
+    s.section166OtherCourtsEstablishedOrRecognisedByAct ∧
+    s.section166OtherCourtsMayIncludeSimilarStatusOrMagistratesCourts ∧
+    s.section168AppealsFromHighCourtOrSimilarStatusCourt ∧
+    s.section168LabourCompetitionExceptionAsDeterminedByAct ∧
+    s.section168OnlyAppeals ∧
+    s.section168IssuesConnectedWithAppeals ∧
+    s.section168OtherMattersReferredUnderActDefinedCircumstances ∧
+    s.section169ConstitutionalMattersSubjectToDirectConstitutionalCourtException ∧
+    s.section169SimilarStatusCourtAssignmentException ∧
+    s.section169OtherMattersNotAssignedToAnotherCourt ∧
+    s.section169DivisionsDeterminedByAct ∧
+    s.section169ActProvidesForEstablishmentOfDivisionsAndSeats ∧
+    s.section169ActProvidesForJurisdictionAssignmentToDivisionOrSeat ∧
+    s.section169EachDivisionHasJudgePresident ∧
+    s.section169DivisionMayHaveDeputyJudgesPresident ∧
+    s.section169OtherJudgesNumbersDeterminedByNationalLegislation ∧
+    s.section175ActingDeputyChiefJusticeOrConstitutionalCourtJudgeForVacancyOrAbsence ∧
+    s.section175AppointmentOnJusticeMinisterRecommendationAndChiefJusticeConcurrence ∧
+    s.section175ActingDeputyChiefJusticeChosenFromSection1744ConstitutionalCourtJudges ∧
+    s.section175OtherActingJudgesAppointedAfterConsultingSeniorJudge := h
+
 end SouthAfricaConstitution.Judiciary

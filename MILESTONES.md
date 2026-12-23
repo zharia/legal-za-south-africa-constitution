@@ -4442,3 +4442,11 @@ The amendment-register guard had been enforcing judicial-history and Bill-memora
 - Added an exact ordered-list equality theorem for the twelve official languages inserted by the Eighteenth Amendment and a theorem exposing all four section 6(5)(a) Board-duty components.
 - Reconciled the Eighteenth Amendment commencement chronology against Proclamation 321/GG54901 and Erratum 324/GG54933. The signature, Gazette publication, Erratum publication, “immediate effect” wording and DOJ index entry are preserved separately; the audit does not infer a calendar commencement date.
 - Next: refine sections 166, 168, 169 and 175; exact section 6(5)(a) string equality; source hashes.
+
+
+## 23 December 2026 — Seventeenth Amendment clause-level refinement
+
+- Added 23 individual propositions for the multi-part sections 166, 168, 169 and 175 replacements, mapped to official Gazette source spans.
+- Added a theorem exposing all 23 propositions from the detailed change-set.
+- The existing broad eleven-effect change-set is retained as a high-level index; detailed conditions now coexist with it.
+- Remaining: literal source equality, semantic review of modal/exception wording, and full CI verification of the refinement.

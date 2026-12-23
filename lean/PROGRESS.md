@@ -4463,3 +4463,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Reworked the Eighteenth Amendment commencement ledger to distinguish signature (26 March 2026), Gazette publication (26 June 2026), Erratum publication (2 July 2026), the proclamation's words “with immediate effect”, and the DOJ index's 26 March entry. No effective date is inferred where the proclamation does not print a calendar date.
 - Added source-specific details to `lean/SECTION6_EIGHTEENTH_AMENDMENT_CONCORDANCE.md`.
 - Remaining: exact string/punctuation equality for section 6(5)(a), source PDF hashes, and finer-grained models for Seventeenth Amendment sections 166, 168, 169 and 175.
+
+
+## 23 December 2026 — Seventeenth Amendment clauses 166, 168, 169 and 175 refined
+
+- Added `SeventeenthAmendmentSections166168169175`, separating 23 conditions across the four remaining multi-part replacements.
+- Added `seventeenth_amendment_sections166_168_169_175_conditions`, which exposes every proposition in the change-set.
+- Source mapping is recorded in `lean/SEVENTEENTH_AMENDMENT_EXACT_TEXT_RECONCILIATION.md`, with official Gazette line spans 35–40, 59–65, 66–88 and 106–113 respectively.
+- This refinement increases structural granularity but does not claim verbatim text or complete semantic formalisation. Exact source-string checks and review of modal terms/exceptions remain outstanding.
