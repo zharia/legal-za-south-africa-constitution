@@ -1510,15 +1510,13 @@ theorem section131_speaker_acts_until_legislature_designates_successor
     (hSource : a.source = .speakerPendingLegislatureDesignation)
     (hNoDesignation : ¬ a.legislatureDesignatedAnotherMember) :
     a.speakerContinuesActing := by
-  have hValid : ¬ a.premierDesignationMade ∧
-      ¬ a.councilDesignationMade ∧
-      a.premierDesignatedMemberUnavailable ∧
+  have hValid : a.premierDesignatedMemberUnavailable ∧
       a.councilDesignatedMemberUnavailable ∧
       (a.legislatureDesignatedAnotherMember → ¬ a.speakerContinuesActing) ∧
       (¬ a.legislatureDesignatedAnotherMember → a.speakerContinuesActing) := by
     simpa [ActingPremierSuccession.sourceValid, hSource] using
       (show a.sourceValid from h.2.2.1)
-  exact hValid.2.2.2.2 hNoDesignation
+  exact hValid.2.2.2 hNoDesignation
 
 theorem section131_acting_premier_has_full_premier_powers
     (a : ActingPremierSuccession) (h : a.valid) :
