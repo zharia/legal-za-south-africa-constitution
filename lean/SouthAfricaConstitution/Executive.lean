@@ -304,6 +304,24 @@ inductive PresidentialRemovalGround where
   | inabilityToPerformFunctions
   deriving DecidableEq, Repr
 
+/-- Section 89(2): a President removed for a serious constitutional/legal
+violation or serious misconduct loses the benefits of that office and is
+disqualified from serving in any public office. Removal for inability alone
+does not trigger these additional consequences. -/
+structure PresidentialRemovalConsequences where
+  ground : PresidentialRemovalGround
+  removedFromOffice : Prop
+  receivesBenefitsOfOffice : Prop
+  servesInPublicOffice : Prop
+
+def PresidentialRemovalConsequences.valid
+    (c : PresidentialRemovalConsequences) : Prop :=
+  c.removedFromOffice →
+    (match c.ground with
+    | .seriousViolationOfConstitutionOrLaw | .seriousMisconduct =>
+        ¬ c.receivesBenefitsOfOffice ∧ ¬ c.servesInPublicOffice
+    | .inabilityToPerformFunctions => True)
+
 structure PresidentialRemoval where
   resolutionAdopted : Prop
   votesFor : Nat
@@ -311,22 +329,20 @@ structure PresidentialRemoval where
   ground : PresidentialRemovalGround
   groundEstablished : Prop
   removalOccurs : Prop
-  receivesBenefitsOfOfficeAfterRemoval : Prop
-  servesInAnyPublicOfficeAfterRemoval : Prop
+  consequences : PresidentialRemovalConsequences
 
 /-- Section 89(1) permits removal only where a National Assembly resolution
 is adopted with at least two thirds of all Assembly members supporting it
 and one of the three enumerated grounds is established. The word “may” is
-preserved: satisfaction of the conditions does not compel removal. -/
+preserved: satisfaction of the conditions does not compel removal. Section
+89(2) consequences are linked to the same removal event and ground. -/
 def PresidentialRemoval.valid (r : PresidentialRemoval) : Prop :=
   (r.removalOccurs →
     r.resolutionAdopted ∧ r.groundEstablished ∧
       r.votesFor * 3 ≥ r.totalAssemblyMembers * 2) ∧
-  (r.removalOccurs ∧
-      (r.ground = .seriousViolationOfConstitutionOrLaw ∨
-        r.ground = .seriousMisconduct) →
-    ¬ r.receivesBenefitsOfOfficeAfterRemoval ∧
-      ¬ r.servesInAnyPublicOfficeAfterRemoval)
+  r.consequences.valid ∧
+  r.consequences.removedFromOffice = r.removalOccurs ∧
+  r.consequences.ground = r.ground
 
 /-- Section 90: acting presidential succession order. -/
 inductive ActingPresidentSource where
@@ -619,24 +635,6 @@ def MotionOfNoConfidence.valid (m : MotionOfNoConfidence) : Prop :=
   (¬ m.concernsPresident →
     m.cabinetReconstitutedWhenMotionExcludesPresident)
 
-
-/-- Section 89(2): a President removed for a serious constitutional/legal
-violation or serious misconduct loses the benefits of that office and is
-disqualified from serving in any public office. Removal for inability alone
-does not trigger these additional consequences. -/
-structure PresidentialRemovalConsequences where
-  ground : PresidentialRemovalGround
-  removedFromOffice : Prop
-  receivesBenefitsOfOffice : Prop
-  servesInPublicOffice : Prop
-
-def PresidentialRemovalConsequences.valid
-    (c : PresidentialRemovalConsequences) : Prop :=
-  c.removedFromOffice →
-    (match c.ground with
-    | .seriousViolationOfConstitutionOrLaw | .seriousMisconduct =>
-        ¬ c.receivesBenefitsOfOffice ∧ ¬ c.servesInPublicOffice
-    | .inabilityToPerformFunctions => True)
 
 /-- The subsection (2) disqualification follows from removal on either
 specified misconduct ground; it is not extended to inability. -/
@@ -1343,23 +1341,34 @@ theorem section89_removal_consequences_apply_only_to_grounds_a_and_b
     (hGroundAB :
       r.ground = .seriousViolationOfConstitutionOrLaw ∨
         r.ground = .seriousMisconduct) :
-    ¬ r.receivesBenefitsOfOfficeAfterRemoval ∧
-      ¬ r.servesInAnyPublicOfficeAfterRemoval :=
-  h.2 ⟨hRemoval, hGroundAB⟩
+    ¬ r.consequences.receivesBenefitsOfOffice ∧
+      ¬ r.consequences.servesInPublicOffice := by
+  have hRemoved : r.consequences.removedFromOffice :=
+    h.2.2.1.symm ▸ hRemoval
+  have hGround : r.consequences.ground =
+      .seriousViolationOfConstitutionOrLaw ∨
+      r.consequences.ground = .seriousMisconduct := by
+    rw [h.2.2.2]
+    exact hGroundAB
+  exact section89_2_disqualification_for_misconduct
+    r.consequences h.2.1 hRemoved hGround
 
 /-- A valid removal for inability to perform the functions of office does
 not activate subsection (2), which expressly applies only to grounds (a)
 and (b). -/
-def section89_inability_removal_without_subsection_two_disqualification :
-    PresidentialRemoval where
+def section89_inability_removal_without_subsection_two_disqualification : PresidentialRemoval where
   resolutionAdopted := True
   votesFor := 2
   totalAssemblyMembers := 3
   ground := .inabilityToPerformFunctions
   groundEstablished := True
   removalOccurs := True
-  receivesBenefitsOfOfficeAfterRemoval := True
-  servesInAnyPublicOfficeAfterRemoval := True
+  consequences := {
+    ground := .inabilityToPerformFunctions
+    removedFromOffice := True
+    receivesBenefitsOfOffice := True
+    servesInPublicOffice := True
+  }
 
 theorem section89_inability_removal_without_subsection_two_disqualification_is_valid :
     section89_inability_removal_without_subsection_two_disqualification.valid := by
@@ -1368,16 +1377,19 @@ theorem section89_inability_removal_without_subsection_two_disqualification_is_v
 
 /-- A serious-misconduct removal must carry both subsection (2)
 consequences: no benefits of the office and no public office. -/
-def section89_serious_misconduct_removal_with_consequences :
-    PresidentialRemoval where
+def section89_serious_misconduct_removal_with_consequences : PresidentialRemoval where
   resolutionAdopted := True
   votesFor := 2
   totalAssemblyMembers := 3
   ground := .seriousMisconduct
   groundEstablished := True
   removalOccurs := True
-  receivesBenefitsOfOfficeAfterRemoval := False
-  servesInAnyPublicOfficeAfterRemoval := False
+  consequences := {
+    ground := .seriousMisconduct
+    removedFromOffice := True
+    receivesBenefitsOfOffice := False
+    servesInPublicOffice := False
+  }
 
 theorem section89_serious_misconduct_removal_with_consequences_is_valid :
     section89_serious_misconduct_removal_with_consequences.valid := by
@@ -1393,8 +1405,12 @@ def section89_removal_below_two_thirds : PresidentialRemoval where
   ground := .seriousViolationOfConstitutionOrLaw
   groundEstablished := True
   removalOccurs := True
-  receivesBenefitsOfOfficeAfterRemoval := False
-  servesInAnyPublicOfficeAfterRemoval := False
+  consequences := {
+    ground := .seriousViolationOfConstitutionOrLaw
+    removedFromOffice := True
+    receivesBenefitsOfOffice := False
+    servesInPublicOffice := False
+  }
 
 theorem section89_removal_below_two_thirds_is_invalid :
     ¬ section89_removal_below_two_thirds.valid := by
@@ -1408,8 +1424,12 @@ def section89_removal_without_resolution : PresidentialRemoval where
   ground := .seriousViolationOfConstitutionOrLaw
   groundEstablished := True
   removalOccurs := True
-  receivesBenefitsOfOfficeAfterRemoval := False
-  servesInAnyPublicOfficeAfterRemoval := False
+  consequences := {
+    ground := .seriousViolationOfConstitutionOrLaw
+    removedFromOffice := True
+    receivesBenefitsOfOffice := False
+    servesInPublicOffice := False
+  }
 
 theorem section89_removal_without_resolution_is_invalid :
     ¬ section89_removal_without_resolution.valid := by
@@ -1423,8 +1443,12 @@ def section89_removal_without_established_ground : PresidentialRemoval where
   ground := .seriousMisconduct
   groundEstablished := False
   removalOccurs := True
-  receivesBenefitsOfOfficeAfterRemoval := False
-  servesInAnyPublicOfficeAfterRemoval := False
+  consequences := {
+    ground := .seriousMisconduct
+    removedFromOffice := True
+    receivesBenefitsOfOffice := False
+    servesInPublicOffice := False
+  }
 
 theorem section89_removal_without_established_ground_is_invalid :
     ¬ section89_removal_without_established_ground.valid := by
@@ -1440,8 +1464,12 @@ def section89_conditions_met_but_removal_not_exercised : PresidentialRemoval whe
   ground := .seriousViolationOfConstitutionOrLaw
   groundEstablished := True
   removalOccurs := False
-  receivesBenefitsOfOfficeAfterRemoval := True
-  servesInAnyPublicOfficeAfterRemoval := True
+  consequences := {
+    ground := .seriousViolationOfConstitutionOrLaw
+    removedFromOffice := False
+    receivesBenefitsOfOffice := True
+    servesInPublicOffice := True
+  }
 
 theorem section89_conditions_met_but_removal_not_exercised_is_valid :
     section89_conditions_met_but_removal_not_exercised.valid := by
@@ -1457,8 +1485,12 @@ def section89_serious_violation_removal_retains_benefits : PresidentialRemoval w
   ground := .seriousViolationOfConstitutionOrLaw
   groundEstablished := True
   removalOccurs := True
-  receivesBenefitsOfOfficeAfterRemoval := True
-  servesInAnyPublicOfficeAfterRemoval := False
+  consequences := {
+    ground := .seriousViolationOfConstitutionOrLaw
+    removedFromOffice := True
+    receivesBenefitsOfOffice := True
+    servesInPublicOffice := False
+  }
 
 theorem section89_serious_violation_removal_retains_benefits_is_invalid :
     ¬ section89_serious_violation_removal_retains_benefits.valid := by
@@ -1467,16 +1499,19 @@ theorem section89_serious_violation_removal_retains_benefits_is_invalid :
 
 /-- Subsection (2) also bars a person removed for serious misconduct from
 serving in any public office. -/
-def section89_serious_misconduct_removal_serves_publicly :
-    PresidentialRemoval where
+def section89_serious_misconduct_removal_serves_publicly : PresidentialRemoval where
   resolutionAdopted := True
   votesFor := 3
   totalAssemblyMembers := 3
   ground := .seriousMisconduct
   groundEstablished := True
   removalOccurs := True
-  receivesBenefitsOfOfficeAfterRemoval := False
-  servesInAnyPublicOfficeAfterRemoval := True
+  consequences := {
+    ground := .seriousMisconduct
+    removedFromOffice := True
+    receivesBenefitsOfOffice := False
+    servesInPublicOffice := True
+  }
 
 theorem section89_serious_misconduct_removal_serves_publicly_is_invalid :
     ¬ section89_serious_misconduct_removal_serves_publicly.valid := by
