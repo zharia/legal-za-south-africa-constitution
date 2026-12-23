@@ -4832,3 +4832,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - These additions are separate clause-level structures; the older aggregate ProvincialMunicipalIntervention predicate is not treated as a substitute for the refined route-specific models.
 - Source: Department of Justice and Constitutional Development, Constitution, section 139(4)–(8), https://www.justice.gov.za/legislation/constitution/chp06.html (accessed 23 December 2026).
 - Code commit: 538d4863fc1c49082fc55643b13f45ee6ac09c9f. Exact-head CI result pending.
+
+
+## 23 December 2026 — Section 139(8) legislative competence refinement
+
+- Replaced the initial proposition-shaped placeholder with a typed two-subject catalogue: regulation of section 139 implementation generally, and regulation of the processes established by the section.
+- Proved both subjects are within the constitutional permission. This models the scope of the power without asserting that Parliament has enacted any particular implementing legislation.
+- Code commit: aa9e927434214bce75edab149d149c4662aba38d. Exact-head Lean CI pending.
