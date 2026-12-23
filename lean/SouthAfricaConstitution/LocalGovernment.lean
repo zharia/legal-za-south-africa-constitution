@@ -405,16 +405,17 @@ def section160_4_ordinary_majority_not_sufficient_for_bylaw :
 
 theorem section160_4_countermodel_is_valid_ordinary_decision :
     section160_4_ordinary_majority_not_sufficient_for_bylaw.validDecision := by
-  change 6 * 2 > 10 ∧
-    (6 ≤ 10 ∧ 4 + 2 ≤ 6) ∧
-    ((False : Prop) → 4 * 2 > 10) ∧
-    (¬ (False : Prop) → 4 > 2)
+  simp [MunicipalCouncilVote.validDecision,
+    MunicipalCouncilVote.quorumSatisfied,
+    MunicipalCouncilVote.ballotWithinAttendance,
+    MunicipalCouncilVote.passed,
+    section160_4_ordinary_majority_not_sufficient_for_bylaw]
   omega
 
 theorem section160_4_countermodel_is_not_valid_bylaw_decision :
     ¬ section160_4_ordinary_majority_not_sufficient_for_bylaw.validBylawDecision := by
   intro h
-  have hDecision := h True
+  have hDecision := h (by trivial)
   have hThreshold : 4 * 2 > 10 := hDecision.2.1
   omega
 
@@ -814,6 +815,12 @@ theorem section158_local_government_ncop_delegate_falls_within_exception :
     section158_permitted_local_government_ncop_delegate]
 
 
+
+
+/-- Section 158(2) permits candidacy despite specified exclusions in
+subsection (1)(a), (b), (d) and (e), but not the categorical exclusion in
+subsection (1)(c). A national-law permission cannot cure a section 47
+disqualification in this model. -/
 def MunicipalCouncilMembership.mayStandAsCandidate
     (m : MunicipalCouncilMembership) : Prop :=
   m.eligible ∨
@@ -831,10 +838,6 @@ def MunicipalCouncilMembership.mayStandAsCandidate
       (m.memberOfAnotherMunicipalCouncil ∧
         ¬ m.representsCouncilInDifferentCategoryMunicipality)))
 
-/-- Section 158(2) permits candidacy despite specified exclusions in
-subsection (1)(a), (b), (d) and (e), but not the categorical exclusion in
-subsection (1)(c). A national-law permission cannot cure a section 47
-disqualification in this model. -/
 def section158_section47_disqualification_countermodel :
     MunicipalCouncilMembership where
   citizenAndQualifiedToVoteForCouncil := True
