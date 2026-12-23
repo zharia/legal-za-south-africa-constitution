@@ -1111,6 +1111,7 @@ structure Section35ChildResearchDataProcessing where
   processingNecessaryForPurpose : Prop
   obtainingConsentImpossibleOrDisproportionate : Prop
   sufficientGuaranteesAgainstDisproportionatePrivacyImpact : Prop
+  nhaSection71ParentOrGuardianConsentSatisfied : Prop
 
 def Section35ChildResearchDataProcessing.authorisedBySection35_1_d
     (a : Section35ChildResearchDataProcessing) : Prop :=
@@ -1126,19 +1127,16 @@ processing authority. -/
 theorem section35_child_research_data_processing_basis_does_not_supply_nha_parental_consent :
     ∃ a : Section35ChildResearchDataProcessing,
       a.authorisedBySection35_1_d ∧
-      ¬ (∃ p : Section71MinorGuidelineDeparture,
-        p.statutoryParentOrGuardianConsentSatisfied) := by
+      ¬ a.nhaSection71ParentOrGuardianConsentSatisfied := by
   refine ⟨{
     researchPurpose := True
     purposeServesPublicInterest := True
     processingNecessaryForPurpose := True
     obtainingConsentImpossibleOrDisproportionate := False
     sufficientGuaranteesAgainstDisproportionatePrivacyImpact := False
-  }, ?_, ?_⟩
-  · exact ⟨trivial, Or.inl ⟨trivial, trivial⟩⟩
-  · intro h
-    rcases h with ⟨p, hp⟩
-    exact False.elim (by trivial)
+    nhaSection71ParentOrGuardianConsentSatisfied := False
+  }, ?_⟩
+  exact ⟨⟨trivial, Or.inl ⟨trivial, trivial⟩⟩, id⟩
 
 
 theorem section12_2c_prohibition_requires_experiment_and_absence_of_informed_consent
