@@ -85,7 +85,8 @@ exercised together with Cabinet through the enumerated functions. -/
 structure NationalExecutiveAuthority where
   authorityVestedInPresident : Prop
   exercisedWithOtherCabinetMembers : Prop
-  constitutionOrActProvidesOtherwiseForLegislationImplementation : Prop
+  constitutionProvidesOtherwiseForLegislationImplementation : Prop
+  actProvidesOtherwiseForLegislationImplementation : Prop
   nationalLegislationImplementation : Prop
   policyDevelopmentAndImplementation : Prop
   departmentalCoordination : Prop
@@ -95,7 +96,8 @@ structure NationalExecutiveAuthority where
 def NationalExecutiveAuthority.valid
     (a : NationalExecutiveAuthority) : Prop :=
   a.authorityVestedInPresident ∧ a.exercisedWithOtherCabinetMembers ∧
-  (¬ a.constitutionOrActProvidesOtherwiseForLegislationImplementation →
+  (¬ (a.constitutionProvidesOtherwiseForLegislationImplementation ∨
+      a.actProvidesOtherwiseForLegislationImplementation) →
     a.nationalLegislationImplementation) ∧
   a.policyDevelopmentAndImplementation ∧ a.departmentalCoordination ∧
   a.preparationAndInitiationOfLegislation ∧
@@ -705,6 +707,93 @@ theorem section85_authority_is_vested_in_president
     (a : NationalExecutiveAuthority) (h : a.valid) :
     a.authorityVestedInPresident ∧ a.exercisedWithOtherCabinetMembers :=
   ⟨h.1, h.2.1⟩
+
+/-- Section 85(2)(a): absent a constitutional or statutory exception,
+national legislation must be implemented by the President together with
+the other Cabinet members. -/
+theorem section85_default_implementation_duty
+    (a : NationalExecutiveAuthority) (h : a.valid)
+    (hNoConstitutionalException :
+      ¬ a.constitutionProvidesOtherwiseForLegislationImplementation)
+    (hNoStatutoryException :
+      ¬ a.actProvidesOtherwiseForLegislationImplementation) :
+    a.nationalLegislationImplementation :=
+  h.2.2.1 (by
+    intro hException
+    rcases hException with hConstitution | hAct
+    · exact hNoConstitutionalException hConstitution
+    · exact hNoStatutoryException hAct)
+
+/-- The section 85(2)(a) exception is local to implementation of national
+legislation. It does not disapply the other four executive functions or
+the vesting/exercise-with-Cabinet requirements. -/
+theorem section85_exception_preserves_other_executive_functions
+    (a : NationalExecutiveAuthority) (h : a.valid) :
+    a.authorityVestedInPresident ∧
+    a.exercisedWithOtherCabinetMembers ∧
+    a.policyDevelopmentAndImplementation ∧
+    a.departmentalCoordination ∧
+    a.preparationAndInitiationOfLegislation ∧
+    a.otherConstitutionalOrStatutoryExecutiveFunction := by
+  rcases h with ⟨hVested, hTogether, _hImplementation, hPolicy,
+    hCoordination, hPreparation, hOther⟩
+  exact ⟨hVested, hTogether, hPolicy, hCoordination, hPreparation, hOther⟩
+
+/-- A constitutional exception may displace the default implementation
+duty without displacing the President's other section 85 functions. -/
+def section85_constitutional_implementation_exception :
+    NationalExecutiveAuthority where
+  authorityVestedInPresident := True
+  exercisedWithOtherCabinetMembers := True
+  constitutionProvidesOtherwiseForLegislationImplementation := True
+  actProvidesOtherwiseForLegislationImplementation := False
+  nationalLegislationImplementation := False
+  policyDevelopmentAndImplementation := True
+  departmentalCoordination := True
+  preparationAndInitiationOfLegislation := True
+  otherConstitutionalOrStatutoryExecutiveFunction := True
+
+theorem section85_constitutional_exception_is_valid :
+    section85_constitutional_implementation_exception.valid := by
+  simp [NationalExecutiveAuthority.valid,
+    section85_constitutional_implementation_exception]
+
+/-- An Act may independently provide otherwise for implementation; this
+is distinct from a constitutional exception. -/
+def section85_statutory_implementation_exception :
+    NationalExecutiveAuthority where
+  authorityVestedInPresident := True
+  exercisedWithOtherCabinetMembers := True
+  constitutionProvidesOtherwiseForLegislationImplementation := False
+  actProvidesOtherwiseForLegislationImplementation := True
+  nationalLegislationImplementation := False
+  policyDevelopmentAndImplementation := True
+  departmentalCoordination := True
+  preparationAndInitiationOfLegislation := True
+  otherConstitutionalOrStatutoryExecutiveFunction := True
+
+theorem section85_statutory_exception_is_valid :
+    section85_statutory_implementation_exception.valid := by
+  simp [NationalExecutiveAuthority.valid,
+    section85_statutory_implementation_exception]
+
+/-- Without either constitutional or statutory exception, omission of the
+default implementation function makes the authority record invalid. -/
+def section85_no_exception_no_implementation : NationalExecutiveAuthority where
+  authorityVestedInPresident := True
+  exercisedWithOtherCabinetMembers := True
+  constitutionProvidesOtherwiseForLegislationImplementation := False
+  actProvidesOtherwiseForLegislationImplementation := False
+  nationalLegislationImplementation := False
+  policyDevelopmentAndImplementation := True
+  departmentalCoordination := True
+  preparationAndInitiationOfLegislation := True
+  otherConstitutionalOrStatutoryExecutiveFunction := True
+
+theorem section85_no_exception_no_implementation_is_invalid :
+    ¬ section85_no_exception_no_implementation.valid := by
+  simp [NationalExecutiveAuthority.valid,
+    section85_no_exception_no_implementation]
 
 /-- Section 86(3): a vacancy election must occur within thirty days. -/
 theorem section86_vacancy_election_within_thirty_days
