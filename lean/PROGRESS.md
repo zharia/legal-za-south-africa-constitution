@@ -5263,3 +5263,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The CI audit validator exposed stale section 96 references to the former combined conflict/enrichment predicates, and a stale section 98 proof identifier after the source-member terminology correction. Removed those superseded identifiers from the clause audit and synchronized the affected Chapter 5 queue rows.
 - Audit commit: f8814085af09546aec7ef16a0988e30161b1de59. Queue commit: f3553fa49e6f21bac926a149fa526736467df948. The prior exact-head Lean run 51424396305 therefore remains failed; a new exact-head run is required.
+
+
+## Verification correction — section 88 term-count Boolean
+
+- The first build of the reconciled section 88 term equation exposed that an `if` over a `Prop` required a decidability instance and caused downstream proof elaboration failures. Replaced the partial-period count flag with an explicit `Bool`, retaining the same constitutional rule and term-count equation while making the model computationally decidable.
+- Corrected the exclusion theorem to prove the flag is `false` whenever the President was elected to fill a vacancy.
+- Code correction: 67cad8d84f05c836b1154580e9e38a95f984b4b5. Lean workflow 51425169127 is running on that exact code commit.
