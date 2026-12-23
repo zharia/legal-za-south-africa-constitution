@@ -123,3 +123,6 @@ The official 2006 Act PDF has now been reviewed at section 31. Added `NursingAct
 The transcription is bounded to the registration/practice gate. It does not yet model employer restrictions in section 31(3), protected titles in subsection (4), registration criteria and refusal procedure in subsections (5)–(8), or removal/restoration, CPD, community service, discipline and appeals elsewhere in the Act.
 
 Primary source: [Nursing Act 33 of 2005, official Government Gazette PDF](https://www.gov.za/sites/default/files/gcis_document/201409/a33-050.pdf), section 31 (PDF pages 17–18).
+
+
+**Integrated verification:** Lean workflow [51338487330](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51338487330) passed on code commit `dba81ddddad90ea53762a8d250dda7b84a2d7d5f`. All 37 Lean jobs completed; the repository also validated 33 Constitutional Court authority records, all 239 Chapter 2 records, 243 section records, 1,700 clause/text records, exact 1,555-item remediation parity and the 101-effect amendment replay. Six source-heading defects remain explicit. The Nursing Act section 31 registration gate and its conditional section 22 evidence bridge compile under the full gate.
