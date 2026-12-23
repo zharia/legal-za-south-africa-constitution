@@ -266,6 +266,9 @@ The ontology is the canonical conceptual reference, not a source of law. It expr
 
 The repository-wide operating procedures, legal-method rules and completion criteria are defined in [AGENTS.md](AGENTS.md). The dated [repository inventory](REPOSITORY_INVENTORY.md) maps the source corpora, formal model, audits, ontology, workflows and publication artefacts. The [status vocabulary](lean/STATUS_VOCABULARY.md) explains how semantic coverage, legal currency, authority integration, assessment and CI status differ. The ordered plan for completing and rechecking the entire constitutional formalisation is tracked in [MILESTONES.md](MILESTONES.md). These are the canonical governance and milestone records; update them alongside the detailed `lean/` registers as work progresses.
 
+The active audit is limited to the Constitution and enacted constitutional amendments. Its source-only scope, amendment replay priorities and completion gates are documented in [the Constitution text and amendment audit](lean/CONSTITUTION_TEXT_AMENDMENT_AUDIT.md). Judicial decisions, external interpretations and ordinary implementing legislation are outside this workstream.
+
+
 
 The Section 9 authority review has been corrected to preserve separate majority and dissenting reasoning in *Mahlangu* and *Daniels*, and to model State/person capacities independently. See [Section 9 authority review](lean/SECTION9_AUTHORITY_REVIEW.md).
 
