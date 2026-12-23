@@ -406,7 +406,7 @@ theorem section12_2a_decision_protection_does_not_guarantee_specific_outcome :
     thirdPartyBodyImplicated := False
     particularReproductiveOutcomeGuaranteed := False
     section36JustificationEstablished := False
-  }, trivial, trivial, trivial, trivial, by simp⟩
+  }, by simp [Section12ReproductiveDecisionAssessment.minorityThreePartApproach], by simp⟩
 
 /-- The AB majority/minority disagreement is preserved: the minority's
 three-part approach can be satisfied in a model where the claimant's own
@@ -426,7 +426,7 @@ theorem section12_2a_minor_approach_can_diverge_from_own_body_focus :
     thirdPartyBodyImplicated := True
     particularReproductiveOutcomeGuaranteed := False
     section36JustificationEstablished := False
-  }, trivial, trivial, trivial, trivial, by simp, trivial⟩
+  }, by simp [Section12ReproductiveDecisionAssessment.minorityThreePartApproach], by simp, trivial⟩
 
 theorem section12_2_everyone_has_bodily_security_and_control
     {Person : Type} (r : Section12UniversalGuarantees Person)
