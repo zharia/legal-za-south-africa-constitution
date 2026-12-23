@@ -1324,3 +1324,34 @@ The dependency guard requires all five anchors. This formalises the cross-refere
 
 
 Verification note: the audit/queue trace mismatch discovered on the first Section 12 integration run was corrected by synchronising the three affected remediation-queue rows. The clause-remediation guard remains exact. Full Lean CI passed on commit `357563d483d1e2e7f388090cd455e4666ae1d2cd` ([workflow 51262231743](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51262231743)).
+
+
+## Section 12(1)(c) — violence source, actor route and positive State protection
+
+The clause-specific model separates (1) the source of violence, (2) the
+constitutional route binding the actor alleged to have inflicted it, and
+(3) a State protective-duty assessment where violence is committed by a
+third party. Public institutional binding is represented through section
+8(1); private natural/juristic-person binding requires an express,
+right-specific section 8(2) applicability determination. Actor capacities
+are independent rather than mutually exclusive.
+
+The positive State-protection assessment keeps knowledge or reasonable
+foreseeability, available protective measures, measures taken, the
+constitutional duty, breach, and delictual wrongfulness, negligence and
+causation as distinct inputs/findings. It proves both that private violence
+can be the subject of a positive State-protection assessment and that the
+mere occurrence of private violence does not, by itself, establish a State
+duty or breach. The latter is a modelling boundary, not a legal test for
+when the duty arises.
+
+Proof anchors:
+- `section12_violence_actor_route_requires_relevant_binding_route`
+- `section12_positive_state_duty_is_separate_from_private_violence`
+- `section12_positive_state_duty_can_address_private_violence`
+- `section12_delictual_route_keeps_liability_elements_distinct`
+
+Authority review is recorded in `lean/SECTION12_VIOLENCE_AUTHORITY_REVIEW.md`.
+The model does not decide a case-specific duty, breach, negligence,
+causation, remedy, horizontal extent or statutory route. Section 12(1)(c)
+remains PARTIAL / HISTORICAL_SOURCE_ONLY.
