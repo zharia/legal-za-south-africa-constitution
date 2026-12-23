@@ -1774,23 +1774,25 @@ structure EqualityAdvancementMeasure (Person : Type) where
     ∀ person, beneficiary.contains person →
       disadvantagedByUnfairDiscrimination person ∧
         designedToProtectOrAdvance person
+  mayBeTaken : Prop
+  qualifyingMeasureIsPermitted :
+    (∀ person, beneficiary.contains person →
+      disadvantagedByUnfairDiscrimination person ∧
+        designedToProtectOrAdvance person) → mayBeTaken
   actuallyTaken : Prop
 
 def EqualityAdvancementMeasure.authorised
     {Person : Type} (m : EqualityAdvancementMeasure Person) : Prop :=
   m.targetsEligibleBeneficiaries
 
-/-- The permission is conditional on qualification. It is not a duty to
-adopt every qualifying measure. Actual adoption is modelled separately. -/
-def EqualityAdvancementMeasure.mayBeTaken
-    {Person : Type} (m : EqualityAdvancementMeasure Person) : Prop :=
-  m.authorised
-
+/-- Section 9(2)'s permissive modal conclusion is distinct from the
+qualification criteria. A qualifying measure is constitutionally permitted;
+actual adoption remains a separate proposition. -/
 theorem section9_2_qualifying_measure_may_be_taken
     {Person : Type} (m : EqualityAdvancementMeasure Person)
     (hQualifies : m.authorised) :
     m.mayBeTaken :=
-  hQualifies
+  m.qualifyingMeasureIsPermitted hQualifies
 
 theorem section9_2_measure_requires_disadvantage_from_unfair_discrimination
     {Person : Type} (m : EqualityAdvancementMeasure Person)
@@ -1821,10 +1823,12 @@ theorem section9_2_permission_does_not_require_adoption :
     targetsEligibleBeneficiaries := by
       intro person h
       exact ⟨True.intro, True.intro⟩
+    mayBeTaken := True
+    qualifyingMeasureIsPermitted := fun _ => True.intro
     actuallyTaken := False
   }, ?_⟩
   exact ⟨by intro person h; exact ⟨True.intro, True.intro⟩,
-    by intro person h; exact ⟨True.intro, True.intro⟩, id⟩
+    True.intro, id⟩
 
 /-- The beneficiary-kind distinction is operative: a person beneficiary
 contains only that person, whereas a category may contain multiple members. -/
