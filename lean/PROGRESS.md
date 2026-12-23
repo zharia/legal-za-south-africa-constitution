@@ -5240,3 +5240,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Section 99 now has positive examples for both permitted recipient classes (provincial Executive Council member and Municipal Council) and countermodels for missing agreement or missing presidential proclamation. Existing Act-based scope and consistency requirements remain explicit.
 - Updated all eight section 97–99 audit rows and synchronized all eight remediation-queue entries. These provisions remain PARTIAL pending identification of the enabling legislation and validation of concrete proclamations, agreements and factual predicates.
 - Code commits: 2e6e013ef0c3d8d0d9e3c7da4ef1f8ae91e6fa58 and 579fe8df74555b1c25a02278f3990f5c5813b468. Audit commit: 154c9aba46d4f143197c0e1b48cf0335fabdb536. Queue commit: 374ca2c45642568c48a84d7796d9217fb1013bf9. Exact-head Lean CI pending.
+
+
+## 23 December 2026 — Section 102: distinct no-confidence branches and absolute-majority countermodels
+
+- Added concrete valid models for both constitutional branches: a Cabinet-only motion (excluding the President) followed by reconstitution, and a President-targeted motion followed by resignation of the President, other Cabinet members and Deputy Ministers.
+- Added negative countermodels for exactly half the Assembly (not a majority), failure to reconstitute after a Cabinet-only motion, failure of Deputy Ministers to resign after a President-targeted motion, and an attempt to classify one motion as both mutually distinct categories.
+- The existing natural-number threshold continues to require votes not exceeding Assembly membership and strictly greater than half of all members; abstentions and absences therefore do not reduce the denominator.
+- Updated both section 102 audit rows and synchronized both remediation-queue entries. Section 102 remains PARTIAL pending vote-record evidence, sitting-specific membership and confirmation of implementation of the required consequences.
+- Code commit: b51e53675fe00508fbf3d1295c036a374a9c79d9. Audit commit: 3c8a024cd4dd744691d7549e8e337cff806416b3. Queue commit: cd9d16e43f75ea0f5aeafbade7a3b3f8f376c476. A subsequent section 95 proof correction was committed as 3aa3fb93a9c20a22f88951f7315537073d190273; exact-head Lean CI pending.
