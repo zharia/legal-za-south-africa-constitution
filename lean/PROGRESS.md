@@ -5322,3 +5322,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The initial section 127 referendum proof attempted dependent elimination over the function enum and failed. Replaced it with elimination on the explicit equality identifying the referendum constructor, so the route-specific national-legislation condition is derived directly from the validity predicate.
 - Code correction: 00e6b8839a418f30f59371ba22ecde4c9f928fa8. Lean workflow 51427170728 is queued on that code commit.
+
+
+## Verification repair — section 127 referendum route proof, second correction
+
+- The first proof correction still attempted dependent elimination on a structure projection. Replaced that with rewriting the explicit equality in the validity hypothesis, then extracting the route-specific referendum predicate. The replacement Lean run is pending.
+- Code correction: 1769bcee09f8ff2ee7101bf6e79cfa47a8f41bf3.
