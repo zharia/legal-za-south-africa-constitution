@@ -813,6 +813,34 @@ theorem section158_local_government_ncop_delegate_falls_within_exception :
   simp [MunicipalCouncilMembership.eligible,
     section158_permitted_local_government_ncop_delegate]
 
+
+/-- Section 158(2) permits candidacy despite specified exclusions in
+subsection (1)(a), (b), (d) and (e), but not the categorical exclusion in
+subsection (1)(c). A national-law permission cannot cure a section 47
+disqualification in this model. -/
+def section158_section47_disqualification_countermodel :
+    MunicipalCouncilMembership where
+  citizenAndQualifiedToVoteForCouncil := True
+  employedByOrAppointedToMunicipalityForRemuneration := False
+  exemptedFromMunicipalEmploymentDisqualificationByNationalLaw := False
+  stateEmployeeInAnotherSphereForRemuneration := False
+  disqualifiedByNationalLawForOtherSphereEmployment := False
+  disqualifiedFromNationalAssemblyVoting := False
+  disqualifiedUnderSection47_1_c_d_or_e := True
+  memberOfNationalAssembly := False
+  ncopDelegate := False
+  provincialLegislatureMember := False
+  localGovernmentNCOPRepresentative := False
+  memberOfAnotherMunicipalCouncil := False
+  representsCouncilInDifferentCategoryMunicipality := False
+  nationalLawPermitsCandidacyDespiteSpecifiedIncompatibility := True
+
+theorem section158_section47_disqualification_not_candidate :
+    ¬ section158_section47_disqualification_countermodel.mayStandAsCandidate := by
+  simp [MunicipalCouncilMembership.eligible,
+    MunicipalCouncilMembership.mayStandAsCandidate,
+    section158_section47_disqualification_countermodel]
+
 def MunicipalCouncilMembership.mayStandAsCandidate
     (m : MunicipalCouncilMembership) : Prop :=
   m.eligible ∨
