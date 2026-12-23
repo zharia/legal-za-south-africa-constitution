@@ -1,3 +1,13 @@
+## 23 December 2026 — Children's Act interface for minor research consent
+
+- Reviewed the official Children's Act 38 of 2005 source, including s 129(1)–(10), s 130 and s 134. Section 129 concerns medical treatment and surgical operations; ss 130 and 134 are specific HIV-testing and contraceptive routes. None is treated as a general independent-consent route for research participation.
+- Kept the Children's Act s 129 age-over-12 and maturity test confined to medical treatment. It is not imported into NHA s 71's separate capable-of-understanding research-consent test. NHA s 71(1)'s notwithstanding-any-other-law wording is recorded as a key statutory boundary, subject to full interpretive review.
+- Added HC-006 to the health-consent register and expanded its validator to guard against conflating treatment consent with research consent. The register now contains fourteen records.
+- The linked Justice Act PDF reflects amendments only through Act 41 of 2007; the Government portal identifies later amendments, including Act 17 of 2022. Current amended wording and the amendment history of ss 9, 31 and 129–134 remain to be reconciled. HC-006 therefore remains INITIAL_SOURCE_REVIEW.
+- Updated the Section 12(2)(c) review and Lean README. No clause status was promoted; s 12(2)(c) remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+- Sources: [Children's Act — Justice Department PDF](https://www.justice.gov.za/legislation/acts/2005-038%20childrensact.pdf); [South African Government Act portal and amendment history](https://www.gov.za/documents/childrens-act).
+- CI verification is pending; no deployment is claimed.
+
 ## 23 December 2026 — Section 92(a)(ii) minor-research delegation evidence and model gate
 
 - Located the primary one-page Minister of Health delegation letter hosted by the South African Medical Research Council. It is addressed to the MRC Ethics Committee chairperson (REC reference REC-050809-22-RA Level 02) and delegates the s 71(3)(a)(ii) power under NHA s 92(a)(ii), subject to NHREC registration under s 73 and adherence to NHREC research-ethics norms and standards.
