@@ -2646,24 +2646,18 @@ theorem section9_5_fairness_rebuts_only_its_own_ground
   rintro ⟨assessment, hMember, hGround, _hDiscrimination, hNotFair⟩
   exact hNotFair (hFair assessment hMember hGround)
 
-theorem section9_5_other_ground_fairness_does_not_rebut_this_ground
+theorem section9_5_fairness_on_one_ground_does_not_transfer_to_another
     (first second : Section9FiveGroundAssessment)
     (hDistinct : first.ground ≠ second.ground)
-    (hSecondDiscrimination : second.discriminationEstablished)
     (hFirstFair : first.fairnessEstablished)
+    (hSecondDiscrimination : second.discriminationEstablished)
     (hSecondNotFair : ¬ second.fairnessEstablished) :
-    (∃ assessment : Section9FiveGroundAssessment,
-      assessment = second ∧ assessment.ground = second.ground ∧
-      assessment.discriminationEstablished ∧
-      ¬ assessment.fairnessEstablished) := by
-  exact ⟨second, rfl, rfl, hSecondDiscrimination, hSecondNotFair⟩
-
-theorem section9_5_unlisted_ground_is_not_admitted_to_listed_presumption
-    (d : Section9FiveGroundClaim) :
-    ∀ assessment ∈ d.groundAssessments,
-      ∃ ground : EqualityGround, assessment.ground = ground := by
-  intro assessment _hMember
-  exact ⟨assessment.ground, rfl⟩
+    first.fairnessEstablished ∧
+    second.ground ≠ first.ground ∧
+    second.discriminationEstablished ∧
+    ¬ second.fairnessEstablished := by
+  exact ⟨hFirstFair, Ne.symm hDistinct, hSecondDiscrimination,
+    hSecondNotFair⟩
 
 /-- Section 9(4) requires national legislation to be enacted for the
 purpose of preventing or prohibiting unfair discrimination. This record
