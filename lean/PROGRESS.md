@@ -5154,3 +5154,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a malformed process countermodel omitting the required call for nominations, and bound the section 86 theorem to the presidential election process and Chief Justice rulemaking validity. Updated the section 86 audit to point to the Schedule 3 declarations and synchronized its three queue rows.
 - The first integration build failed on two proof reductions (forum mapping and constructor equality); those proof scripts were corrected in code commit 8c2766580a207610502c350d6cc5b3c6d2a49c69. Exact-head Lean workflow 51417663960 and deployment workflow 51417670923 were queued at the time of this entry; do not claim success until checked.
 - Section 86 remains PARTIAL because the Chief Justice's actual prescribed rules and their factual application require source/current-law and legal review. The immediate next provision is section 87.
+
+
+## 23 December 2026 — Section 87: assumption of office and Schedule 2 oath
+
+- Added direct proofs that the elected President must cease Assembly membership, assume office within five days, take the prescribed oath/affirmation before assumption, and have it administered by the Chief Justice or a designated judge.
+- Added a Schedule 2 proof for the oath-only “So help me God” clause, preserving the distinction from solemn affirmation.
+- Added a valid five-day assumption example and invalid countermodels for day-six assumption, continued Assembly membership, oath after assumption, unauthorised administrator, Acting President oath substituted for the elected President's oath, and an incomplete Schedule 2 commitment.
+- Updated the section 87 audit row and synchronized its remediation-queue entry. Section 87 remains PARTIAL pending factual timestamp evidence, any disputed day-counting convention and independent current Schedule 2 legal review.
+- Code commit: c6bd9f84eb6d280ec860fb14e487e03a505a26ba. Audit commit: 875e2a7f4351644661b54083ce68714ed94634a7. Queue commit: d25354e04389a52b1007f9b36740b89fdcee4a2d. Exact-head Lean workflow 51418092462 was in progress; deployment workflow 51418093513 succeeded. Verify the Lean conclusion before claiming success.
