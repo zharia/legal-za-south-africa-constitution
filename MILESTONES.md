@@ -1,3 +1,8 @@
+## 23 December 2026 — Occupational register deduplication
+
+- Structural validation found five duplicated HPA instrument IDs in the occupational-regime TSV, including stale and misclassified entries. Removed the obsolete rows and retained the detailed records with corrected Gazette/status information.
+- Revalidated the register: 11 columns consistently, no malformed rows, no duplicate instrument IDs. Current Lean workflow remains in progress; no full-gate success claimed.
+
 ## 23 December 2026 — Pharmacy ownership and GPP training instrument tranche
 
 - Added GN7854/2026 as a pending consultant-pharmacy ownership proposal; not operative without a final instrument.
