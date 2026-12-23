@@ -451,8 +451,7 @@ def NationalProvincialIntervention.procedurallyValid
       i.councilApprovedWithin180Days) ∧
     ¬ (i.daysSinceInterventionStarted ≥ 180 ∧
       ¬ i.councilApprovedWithin180Days) ∧
-    ¬ (i.daysSinceInterventionStarted ≤ 180 ∧
-      i.councilDisapprovesWithin180Days) ∧
+    ¬ i.councilDisapprovesWithin180Days ∧
     i.councilReviewsInterventionRegularly)
 
 /-- Section 101: decisions with legal consequences or taken under
@@ -927,6 +926,71 @@ theorem section100_intervention_continuing_after_180_days_requires_ncop_approval
   by_cases hApproved : i.councilApprovedWithin180Days
   · exact hApproved
   · exact False.elim (hNoNonapproval ⟨h180DaysElapsed, hApproved⟩)
+
+/-- Section 100(2)(b): once the NCOP disapproves an intervention within
+the 180-day period, that intervention must end; the prohibition persists
+even if the model's elapsed-day count later exceeds 180. -/
+theorem section100_intervention_must_end_after_ncop_disapproval
+    (i : NationalProvincialIntervention) (h : i.procedurallyValid)
+    (hDisapproved : i.councilDisapprovesWithin180Days) :
+    ¬ i.interventionContinues := by
+  intro hContinues
+  exact (h.2.2.2.2 hContinues).2.2.1 hDisapproved
+
+/-- A disapproved intervention may remain a valid historical record once
+it has ended; disapproval does not invalidate the fact of the earlier
+intervention. -/
+def section100_disapproved_intervention_that_has_ended :
+    NationalProvincialIntervention where
+  provinceFailsToFulfilExecutiveObligation := True
+  directiveIssued := False
+  directiveDescribesFailureAndRequiredSteps := False
+  responsibilityAssumed := False
+  responsibilityAssumedOnlyToNecessaryExtent := False
+  ground := .essentialNationalOrMinimumServiceStandards
+  maintainsEssentialOrMinimumServiceStandards := False
+  maintainsEconomicUnity := False
+  maintainsNationalSecurity := False
+  preventsUnreasonablePrejudiceToProvinceOrCountry := False
+  writtenNoticeSubmittedToNCOP := False
+  noticeToNCOPWithinDays := 0
+  daysSinceInterventionStarted := 181
+  interventionContinues := False
+  councilDisapprovesWithin180Days := True
+  councilApprovedWithin180Days := False
+  councilReviewsInterventionRegularly := False
+
+theorem section100_disapproved_intervention_that_has_ended_is_valid :
+    section100_disapproved_intervention_that_has_ended.procedurallyValid := by
+  simp [NationalProvincialIntervention.procedurallyValid,
+    section100_disapproved_intervention_that_has_ended]
+
+/-- Section 100(2)(b): a continuing intervention at day 181 without NCOP
+approval is invalid, even if the Council did not earlier disapprove it. -/
+def section100_unapproved_intervention_continuing_after_180_days :
+    NationalProvincialIntervention where
+  provinceFailsToFulfilExecutiveObligation := True
+  directiveIssued := False
+  directiveDescribesFailureAndRequiredSteps := False
+  responsibilityAssumed := False
+  responsibilityAssumedOnlyToNecessaryExtent := False
+  ground := .essentialNationalOrMinimumServiceStandards
+  maintainsEssentialOrMinimumServiceStandards := False
+  maintainsEconomicUnity := False
+  maintainsNationalSecurity := False
+  preventsUnreasonablePrejudiceToProvinceOrCountry := False
+  writtenNoticeSubmittedToNCOP := False
+  noticeToNCOPWithinDays := 0
+  daysSinceInterventionStarted := 181
+  interventionContinues := True
+  councilDisapprovesWithin180Days := False
+  councilApprovedWithin180Days := False
+  councilReviewsInterventionRegularly := True
+
+theorem section100_unapproved_intervention_continuing_after_180_days_is_invalid :
+    ¬ section100_unapproved_intervention_continuing_after_180_days.procedurallyValid := by
+  simp [NationalProvincialIntervention.procedurallyValid,
+    section100_unapproved_intervention_continuing_after_180_days]
 
 /-! ## Direct proof anchors: presidential decisions and no-confidence motions (Sections 101–102) -/
 
