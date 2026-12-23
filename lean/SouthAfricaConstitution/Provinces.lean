@@ -2819,6 +2819,24 @@ theorem section141_no_confidence_requires_nonempty_legislature_and_bounded_votes
     0 < m.totalMembers ∧ m.votesFor ≤ m.totalMembers :=
   ⟨h.1.1, h.1.2.1⟩
 
+/-- Empty membership cannot produce a valid no-confidence vote, even
+though a bare strict-majority inequality would admit 0 > 0 as false and
+could otherwise leave the denominator unconstrained. -/
+def section141_empty_legislature_no_confidence :
+    ProvincialNoConfidenceMotion where
+  votesFor := 0
+  totalMembers := 0
+  excludesPremier := True
+  targetsPremier := False
+  premierReconstitutesExecutiveCouncil := True
+  premierAndCouncilResign := False
+
+theorem section141_empty_legislature_no_confidence_is_invalid :
+    ¬ section141_empty_legislature_no_confidence.valid := by
+  simp [ProvincialNoConfidenceMotion.valid,
+    section141_empty_legislature_no_confidence]
+
+
 theorem section141_no_confidence_motion_has_exactly_one_constitutional_target
     (m : ProvincialNoConfidenceMotion) (h : m.valid) :
     (m.excludesPremier ∨ m.targetsPremier) ∧
@@ -2918,6 +2936,33 @@ theorem section142_provincial_constitution_requires_nonempty_legislature_and_bou
     0 < p.totalLegislatureMembers ∧
       p.votesFor ≤ p.totalLegislatureMembers :=
   ⟨h.1.1, h.1.2.1⟩
+
+/-- A two-thirds inequality alone is vacuously satisfied by a zero-member
+legislature. The constitutional adoption model excludes that artefact. -/
+def section142_empty_legislature_procedure :
+    ProvincialConstitutionProcedure where
+  votesFor := 0
+  totalLegislatureMembers := 0
+  textSubmittedBySpeakerToConstitutionalCourt := False
+  consistentWithNationalConstitution := False
+  mayVaryProvincialStructuresAndProcedures := False
+  mayProvideForTraditionalMonarch := False
+  section1ValuesAndChapter3Respected := False
+  withinSchedules4And5Competence := False
+  withinOtherConstitutionalPowers := False
+  courtCertifiesPassedInAccordanceWithSection142 := False
+  courtCertifiesWholeTextCompliesWithSection143 := False
+  premierAssentsAndSigns := False
+  publishedInNationalGovernmentGazette := False
+  commencementOnPublicationOrLaterConstitutionalDate := False
+  signedTextConclusiveEvidence := False
+  signedTextEntrustedToConstitutionalCourt := False
+
+theorem section142_empty_legislature_procedure_is_invalid :
+    ¬ section142_empty_legislature_procedure.valid := by
+  simp [ProvincialConstitutionProcedure.valid,
+    section142_empty_legislature_procedure]
+
 
 theorem section143_provincial_constitution_must_be_consistent_with_national_constitution
     (p : ProvincialConstitutionProcedure) (h : p.valid) :
