@@ -650,11 +650,18 @@ def MunicipalBylawPublication.publicationRequestHonoured
 
 def MunicipalBylawPublication.enforceable
     (p : MunicipalBylawPublication) : Prop :=
-  p.publishedInRelevantProvincialGazette ∧ p.publiclyAccessible
+  p.publishedInRelevantProvincialGazette
 
+/-- Section 162(3) imposes a distinct public-accessibility duty. It is not
+written as an additional condition in subsection (1)'s publication-based
+enforcement rule. -/
+def MunicipalBylawPublication.accessibilityDutySatisfied
+    (p : MunicipalBylawPublication) : Prop :=
+  p.publiclyAccessible
 
-/-- Gazette publication alone does not satisfy the independent public
-accessibility condition in section 162(3). -/
+/-- Gazette publication satisfies the section 162(1) enforcement
+precondition even where the separate section 162(3) accessibility duty is
+breached. The two requirements must not be conflated. -/
 def section162_published_but_inaccessible_countermodel :
     MunicipalBylawPublication :=
   { publishedInRelevantProvincialGazette := True
@@ -662,9 +669,11 @@ def section162_published_but_inaccessible_countermodel :
     provincialOfficialGazettePublishesUponRequest := False
     publiclyAccessible := False }
 
-theorem section162_publication_without_accessibility_is_not_enforceable :
-    ¬ section162_published_but_inaccessible_countermodel.enforceable := by
+theorem section162_publication_without_accessibility_remains_enforceable :
+    section162_published_but_inaccessible_countermodel.enforceable ∧
+      ¬ section162_published_but_inaccessible_countermodel.accessibilityDutySatisfied := by
   simp [MunicipalBylawPublication.enforceable,
+    MunicipalBylawPublication.accessibilityDutySatisfied,
     section162_published_but_inaccessible_countermodel]
 
 /-- Public accessibility alone does not replace the gazette-publication
