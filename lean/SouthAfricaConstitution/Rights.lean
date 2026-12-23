@@ -3459,10 +3459,10 @@ def Section9ActorBoundGroundedClaim.enforceableOnPersonRoute
     {Person : Type} (d : Section9ActorBoundGroundedClaim Person) : Prop :=
   d.prohibitedOnPersonRoute ∧ d.hasSection8TwoApplicableExtent
 
-/-- Clause-specific Section 9(3) claim. The discriminator's own actor
+/-- Evidence-bearing clause-specific Section 9(3) claim. The discriminator's own actor
 classification must establish State capacity. -/
 structure Section9ThreeGroundedClaim (Person : Type) where
-  claim : Section9ActorBoundGroundedClaim Person
+  claim : Section9EvidenceActorBoundClaim Person
   stateRouteEstablished : claim.hasStateRoute
 
 def Section9ThreeGroundedClaim.prohibited
@@ -3480,10 +3480,10 @@ theorem section9_3_grounded_prohibition_requires_ground_specific_unfair_discrimi
     d.claim.hasGroundSpecificUnfairDiscrimination :=
   h.2
 
-/-- Clause-specific Section 9(4) claim. The discriminator's own actor
+/-- Evidence-bearing clause-specific Section 9(4) claim. The discriminator's own actor
 classification must establish person status for subsection (4). -/
 structure Section9FourGroundedClaim (Person : Type) where
-  claim : Section9ActorBoundGroundedClaim Person
+  claim : Section9EvidenceActorBoundClaim Person
   personRouteEstablished : claim.hasSection9FourPersonRoute
 
 def Section9FourGroundedClaim.prohibited
@@ -3502,7 +3502,7 @@ theorem section9_4_grounded_prohibition_requires_ground_specific_unfair_discrimi
   h.2
 
 theorem section9_grounded_routes_remain_independent
-    {Person : Type} (d : Section9ActorBoundGroundedClaim Person)
+    {Person : Type} (d : Section9EvidenceActorBoundClaim Person)
     (hState : d.hasStateRoute)
     (hPerson : d.hasSection9FourPersonRoute) :
     d.prohibitedOnStateRoute ∧ d.prohibitedOnPersonRoute ↔
@@ -3514,7 +3514,7 @@ theorem section9_grounded_routes_remain_independent
     exact ⟨⟨hState, h⟩, ⟨hPerson, h⟩⟩
 
 theorem section9_grounded_no_state_route_no_section9_three_prohibition
-    {Person : Type} (d : Section9ActorBoundGroundedClaim Person)
+    {Person : Type} (d : Section9EvidenceActorBoundClaim Person)
     (hNoState : d.discriminatorActor.isStateActor = false) :
     ¬ d.prohibitedOnStateRoute := by
   intro h
@@ -3522,7 +3522,7 @@ theorem section9_grounded_no_state_route_no_section9_three_prohibition
   cases hFalseTrue
 
 theorem section9_grounded_no_person_route_no_section9_four_prohibition
-    {Person : Type} (d : Section9ActorBoundGroundedClaim Person)
+    {Person : Type} (d : Section9EvidenceActorBoundClaim Person)
     (hNoPerson : d.discriminatorActor.isPersonForSection9Four = false) :
     ¬ d.prohibitedOnPersonRoute := by
   intro h
