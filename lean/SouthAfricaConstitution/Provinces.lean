@@ -546,6 +546,134 @@ theorem section125_authority_without_capacity_is_invalid :
   simp [ProvincialExecutiveCapacity.valid,
     section125_authority_without_capacity_countermodel]
 
+/-- A capacity dispute is validly resolved at the outer 30-day
+constitutional limit when it is referred to the NCOP. -/
+def section125_capacity_dispute_resolved_on_day_30 : ProvincialExecutiveCapacity where
+  exercisesSection125_2bExecutiveAuthority := False
+  administrativeCapacityForFunction := False
+  nationalGovernmentAssistsCapacityDevelopment := True
+  capacityDisputeExists := True
+  capacityDisputeReferredToNCOP := True
+  daysToResolveDisputeAfterReferral := 30
+
+theorem section125_capacity_dispute_resolved_on_day_30_is_valid :
+    section125_capacity_dispute_resolved_on_day_30.valid := by
+  simp [ProvincialExecutiveCapacity.valid,
+    section125_capacity_dispute_resolved_on_day_30]
+
+/-- A capacity dispute resolved after the constitutional 30-day period is
+invalid under section 125(3). -/
+def section125_capacity_dispute_resolved_on_day_31 : ProvincialExecutiveCapacity where
+  exercisesSection125_2bExecutiveAuthority := False
+  administrativeCapacityForFunction := False
+  nationalGovernmentAssistsCapacityDevelopment := True
+  capacityDisputeExists := True
+  capacityDisputeReferredToNCOP := True
+  daysToResolveDisputeAfterReferral := 31
+
+theorem section125_capacity_dispute_resolved_on_day_31_is_invalid :
+    ¬ section125_capacity_dispute_resolved_on_day_31.valid := by
+  simp [ProvincialExecutiveCapacity.valid,
+    section125_capacity_dispute_resolved_on_day_31]
+
+/-- A dispute concerning administrative capacity cannot be resolved
+outside the NCOP referral route specified in section 125(3). -/
+def section125_capacity_dispute_not_referred_to_ncop : ProvincialExecutiveCapacity where
+  exercisesSection125_2bExecutiveAuthority := False
+  administrativeCapacityForFunction := False
+  nationalGovernmentAssistsCapacityDevelopment := True
+  capacityDisputeExists := True
+  capacityDisputeReferredToNCOP := False
+  daysToResolveDisputeAfterReferral := 10
+
+theorem section125_capacity_dispute_not_referred_to_ncop_is_invalid :
+    ¬ section125_capacity_dispute_not_referred_to_ncop.valid := by
+  simp [ProvincialExecutiveCapacity.valid,
+    section125_capacity_dispute_not_referred_to_ncop]
+
+/-- Section 125(2)(c) is a separate provincial executive route for
+administering national legislation outside Schedules 4 and 5 where an Act
+of Parliament assigns that administration to the provincial executive. -/
+structure ProvincialAdministrationOfAssignedNationalLegislation where
+  legislationIsNational : Prop
+  matterOutsideSchedules4And5 : Prop
+  administrationAssignedToProvincialExecutive : Prop
+  assignmentMadeByActOfParliament : Prop
+  administrationPerformedWithinProvince : Prop
+
+def ProvincialAdministrationOfAssignedNationalLegislation.valid
+    (a : ProvincialAdministrationOfAssignedNationalLegislation) : Prop :=
+  a.legislationIsNational ∧
+  a.matterOutsideSchedules4And5 ∧
+  a.administrationAssignedToProvincialExecutive ∧
+  a.assignmentMadeByActOfParliament ∧
+  a.administrationPerformedWithinProvince
+
+theorem section125_2c_requires_national_legislation_outside_schedules
+    (a : ProvincialAdministrationOfAssignedNationalLegislation)
+    (h : a.valid) :
+    a.legislationIsNational ∧ a.matterOutsideSchedules4And5 :=
+  ⟨h.1, h.2.1⟩
+
+theorem section125_2c_requires_assignment_by_act_of_parliament
+    (a : ProvincialAdministrationOfAssignedNationalLegislation)
+    (h : a.valid) :
+    a.administrationAssignedToProvincialExecutive ∧
+      a.assignmentMadeByActOfParliament :=
+  ⟨h.2.2.1, h.2.2.2.1⟩
+
+theorem section125_2c_administration_occurs_within_province
+    (a : ProvincialAdministrationOfAssignedNationalLegislation)
+    (h : a.valid) :
+    a.administrationPerformedWithinProvince := h.2.2.2.2.2
+
+/-- A valid section 125(2)(c) case: out-of-schedule national legislation
+is assigned to the provincial executive by an Act and administered in the
+province. -/
+def section125_valid_assigned_national_administration :
+    ProvincialAdministrationOfAssignedNationalLegislation where
+  legislationIsNational := True
+  matterOutsideSchedules4And5 := True
+  administrationAssignedToProvincialExecutive := True
+  assignmentMadeByActOfParliament := True
+  administrationPerformedWithinProvince := True
+
+theorem section125_valid_assigned_national_administration_is_valid :
+    section125_valid_assigned_national_administration.valid := by
+  simp [ProvincialAdministrationOfAssignedNationalLegislation.valid,
+    section125_valid_assigned_national_administration]
+
+/-- An agreement or proclamation alone cannot replace the Act of
+Parliament required to assign out-of-schedule national administration. -/
+def section125_assigned_national_administration_without_act :
+    ProvincialAdministrationOfAssignedNationalLegislation where
+  legislationIsNational := True
+  matterOutsideSchedules4And5 := True
+  administrationAssignedToProvincialExecutive := True
+  assignmentMadeByActOfParliament := False
+  administrationPerformedWithinProvince := True
+
+theorem section125_assigned_national_administration_without_act_is_invalid :
+    ¬ section125_assigned_national_administration_without_act.valid := by
+  simp [ProvincialAdministrationOfAssignedNationalLegislation.valid,
+    section125_assigned_national_administration_without_act]
+
+/-- A matter within Schedules 4 or 5 cannot be classified as the distinct
+out-of-schedule assignment route in section 125(2)(c); subsection (2)(b)
+governs the Schedule 4/5 implementation route. -/
+def section125_schedule_area_misclassified_as_outside_schedules :
+    ProvincialAdministrationOfAssignedNationalLegislation where
+  legislationIsNational := True
+  matterOutsideSchedules4And5 := False
+  administrationAssignedToProvincialExecutive := True
+  assignmentMadeByActOfParliament := True
+  administrationPerformedWithinProvince := True
+
+theorem section125_schedule_area_misclassified_as_outside_schedules_is_invalid :
+    ¬ section125_schedule_area_misclassified_as_outside_schedules.valid := by
+  simp [ProvincialAdministrationOfAssignedNationalLegislation.valid,
+    section125_schedule_area_misclassified_as_outside_schedules]
+
 theorem section125_provincial_legislation_implementation_is_exclusive
     (a : ProvincialExecutiveAuthority) (h : a.valid) :
     a.implementationOfProvincialLegislationExclusive := by
