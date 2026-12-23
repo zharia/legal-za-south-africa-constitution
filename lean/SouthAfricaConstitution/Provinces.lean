@@ -3125,7 +3125,6 @@ structure NationalProvincialConflictTest where
   necessaryToPromoteEqualOpportunityOrServiceAccess : Prop
   necessaryToProtectEnvironment : Prop
   aimedAtPreventingUnreasonableProvincialAction : Prop
-  aimedAtPreventingUnreasonableProvincialAction : Prop
   provincialActionPrejudicesEconomicHealthOrSecurityInterests : Prop
   provincialActionImpairsNationalEconomicPolicy : Prop
   lawMadeUnderActOfParliamentOrProvincialAct : Prop
@@ -3324,6 +3323,7 @@ structure LegislativeConflict where
   necessaryToPromoteCrossBoundaryEconomicActivity : Prop
   necessaryToPromoteEqualOpportunityOrServiceAccess : Prop
   necessaryToProtectEnvironment : Prop
+  aimedAtPreventingUnreasonableProvincialAction : Prop
   provincialActionPrejudicesEconomicHealthOrSecurityInterests : Prop
   provincialActionImpairsNationalEconomicPolicy : Prop
   ncopDecisionReached : Prop
