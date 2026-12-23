@@ -26,11 +26,11 @@ def main() -> None:
             raise SystemExit("Invalid health-consent authority register header")
         rows = list(reader)
     expected_ids = {
-        "HC-001", "HC-002", "HC-003", "HC-004", "HC-005", "GUIDE-MINOR-001", "DELEGATION-001",
+        "HC-001", "HC-002", "HC-003", "HC-004", "HC-005", "HC-006", "GUIDE-MINOR-001", "DELEGATION-001",
         "REG-001", "GUIDE-001", "CASE-001", "CASE-002", "CASE-003", "CASE-004",
     }
-    if len(rows) != 13:
-        raise SystemExit(f"Expected thirteen health-consent sources, found {len(rows)}")
+    if len(rows) != 14:
+        raise SystemExit(f"Expected fourteen health-consent sources, found {len(rows)}")
     ids = [row["authority_id"] for row in rows]
     if len(set(ids)) != len(ids):
         raise SystemExit("Duplicate health-consent authority ID")
@@ -71,10 +71,13 @@ def main() -> None:
     ab = by_id["CASE-004"]
     if "Khampepe J's minority reasons" not in ab["proposition_recorded"] or "para 66" not in ab["proposition_recorded"] or "majority does not determine" not in ab["proposition_recorded"] or "not binding ratio" not in ab["limitations"]:
         raise SystemExit("AB must preserve the minority-only s 12(2)(c) observation and the majority's non-decision")
+    children = by_id["HC-006"]
+    if "s 129(1)–(10)" not in children["provisions_or_pinpoints"] or "not a general research-participation pathway" not in children["proposition_recorded"] or "must not be treated as a general consent exception" not in children["limitations"]:
+        raise SystemExit("Children Act treatment-consent provisions must not be conflated with research consent")
     delegation = by_id["DELEGATION-001"]
     if "s 92(a)(ii)" not in delegation["provisions_or_pinpoints"] or "MRC Ethics Committee" not in delegation["proposition_recorded"] or "not evidence of an unrestricted delegation" not in delegation["limitations"]:
         raise SystemExit("The MRC delegation instrument must remain bounded to its named REC and conditions")
-    print("Validated thirteen health-consent and human-research sources, including the bounded MRC delegation instrument, amendment scope, commencement, minor ministerial-consent guidance and constitutional authority; no source is represented as a completed s 12(2)(c) constitutional test.")
+    print("Validated fourteen health-consent and human-research sources, including the bounded MRC delegation instrument, amendment scope, commencement, minor ministerial-consent guidance and constitutional authority; no source is represented as a completed s 12(2)(c) constitutional test.")
 
 
 if __name__ == "__main__":
