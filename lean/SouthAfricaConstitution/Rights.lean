@@ -3402,14 +3402,6 @@ def Section9ActorBoundGroundedClaim.hasSection8TwoApplicableExtent
     {Person : Type} (d : Section9ActorBoundGroundedClaim Person) : Prop :=
   d.discriminatorActor.section8TwoHorizontalApplicability
 
-def Section9ActorBoundGroundedClaim.hasStateRoute
-    {Person : Type} (d : Section9ActorBoundGroundedClaim Person) : Prop :=
-  d.discriminatorActor.isStateActor = true
-
-def Section9ActorBoundGroundedClaim.hasSection9FourPersonRoute
-    {Person : Type} (d : Section9ActorBoundGroundedClaim Person) : Prop :=
-  d.discriminatorActor.isPersonForSection9Four = true
-
 def Section9ActorBoundGroundedClaim.hasGroundSpecificUnfairDiscrimination
     {Person : Type} (d : Section9ActorBoundGroundedClaim Person) : Prop :=
   ∃ assessment, assessment ∈ d.groundAssessments ∧
@@ -3502,7 +3494,7 @@ theorem section9_grounded_no_person_route_no_section9_four_prohibition
 /-- Person status alone does not establish section 8(2) applicability. -/
 theorem section9_four_person_status_does_not_entail_section8_two_applicability
     {Person : Type} (d : Section9ActorBoundGroundedClaim Person)
-    (hPerson : d.hasSection9FourPersonRoute)
+    (_hPerson : d.hasSection9FourPersonRoute)
     (hNotApplicable : ¬ d.hasSection8TwoApplicableExtent) :
     ¬ d.enforceableOnPersonRoute := by
   intro h
