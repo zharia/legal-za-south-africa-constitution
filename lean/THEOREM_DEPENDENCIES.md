@@ -2925,3 +2925,55 @@ consent requirement. The model records an REC waiver or alternative format
 as a separate ethics decision; it does not treat either as constitutional
 informed consent or as an automatic exception to s 71. Further legal
 interpretation is required before encoding a legal exception.
+
+## Section 12(1)(c) — positive State protection against third-party violence
+
+The `Section12PositiveStateProtectionAssessment` records more than the
+existence of private violence. Its `contextualReviewComplete` predicate
+requires separate assessment of:
+- whether the risk concerned a specific person or class;
+- the nature, severity and likelihood of the risk;
+- its timeframe and immediacy;
+- State knowledge or reasonable foreseeability;
+- the constitutional/statutory mandate and institutional control/function;
+- reasonable measures available;
+- operational resources and priorities;
+- measures actually taken and the reasonableness of those measures; and
+- alternative accountability or remedial routes.
+
+The review-completeness predicate is not a substantive threshold for a duty
+and does not require that each underlying factual proposition be true. The
+model keeps assessment-completed flags distinct from the truth values being
+assessed. A contextual record can therefore be complete while the evidence
+does not establish a positive duty.
+
+The delictual route now records wrongfulness, negligence/fault, damage and
+causation separately from the public-law duty/breach. A constitutional
+protective-duty breach alone does not prove a damages claim.
+
+Authority anchors:
+- *Carmichele v Minister of Safety and Security* [2001] ZACC 22, paras 25,
+  43–45 and 62.
+- *Van Eeden v Minister of Safety and Security* [2002] ZASCA 132, paras
+  13–18.
+- *Minister of Safety and Security v Van Duivenboden* [2002] ZASCA 79,
+  paras 20–23 (accountability, alternative remedies, operational choices,
+  resources and priorities).
+- *Rail Commuters Action Group v Transnet Ltd t/a Metrorail* [2004] ZACC 20,
+  paras 84–88 (context-driven public duty to ensure reasonable security
+  measures; nature of duty, institutional function, social/economic context,
+  threat and harm intensity).
+- *Mashongwa v Passenger Rail Agency of South Africa* [2015] ZACC 36,
+  paras 13, 18, 29–42, 52 and 66–70 (unanimous judgment; reasonable organ of
+  State standard, evidence of resources and available measures, distinct
+  wrongfulness, negligence and causation).
+- *AK v Minister of Police* [2022] ZACC 14: Tlaletsi AJ's majority judgment
+  at paras 1–129 and Theron J's concurring judgment at paras 130–148. The
+  case addresses police search/investigation obligations and harm from
+  omissions. The separate Pillay AJ dissent at paras 149–287 is not treated
+  as the majority holding.
+
+These authorities do not establish one universal operational-risk formula.
+The positive duty and reasonable measures inquiry remains context-sensitive.
+The model deliberately avoids hard-coding a single foreseeability or
+immediacy threshold as a universal rule.
