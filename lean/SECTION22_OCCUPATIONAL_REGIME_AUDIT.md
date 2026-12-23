@@ -228,3 +228,48 @@ The new source work identifies potential occupational effects at different level
 No new Lean declaration is added in this documentation increment. The existing formal models remain bounded transcriptions of selected statutory gates. A scope notice, proposed regulation or professional compliance rule must not be represented as a constitutional limitation without the separate objective-impact analysis already required by the section 22 evidence bridge.
 
 **Updated classification:** HPA and Pharmacy Act remain SOURCE-MAPPED / PARTIAL. The HPA 8166 proposal is PENDING / NOT OPERATIVE. Pharmacy BN 1028 is PROSPECTIVE for the named categories from 1 July 2027. The complete statutory and subordinate-instrument audit remains open.
+
+
+## 9. Gazette-level update — pharmacy source reconciliation and allied-health implementation — 23 December 2026
+
+### Pharmacy Act — Good Pharmacy Practice source hierarchy clarified
+
+The full text of **Board Notice 1026, GG 55920 (14 December 2026)** has now been examined. Its deletion of GPP Annexure A must not be misread as repeal of the substantive scope rules for pharmacy personnel.
+
+The notice does three connected things:
+
+1. It amends GPP rule 3.1 so that the scope of practice for pharmacy personnel is stated to be prescribed in the **Regulations relating to the Practice of Pharmacy** under the Pharmacy Act. The former sentence saying that the relevant regulations were reproduced in Annexure A is removed.
+2. It expressly deletes Annexure A.
+3. It adds GPP rule 3.9 on approval of tutors and premises for training, moves tutor/premises approval from former rule 2.28 to rule 3.9, and adds rules 4.4 and 4.5 on responsible-pharmacist duties and GPP information for pharmacy-premises licence applications.
+
+The legal-source interpretation is therefore a **documentary relocation / de-duplication**, not a demonstrated removal of pharmacy-personnel scope. The substantive scope remains to be read from the Practice of Pharmacy Regulations, GN R1158 of 2000 as amended. The SAPC's 2024 consolidated copy confirms that those regulations separately enumerate the scope of pharmacists, interns, students, pharmacist assistants and pharmacy technicians, and contain the supervision provisions in regulations 14–15. Notice 7842 of 2026 amends regulation 14. The precise current text must be reconstructed by applying that 2026 amendment to the 2024 consolidated version; the 2024 PDF alone is not current for regulation 14.
+
+**Board Notice 976, GG 55252 (26 August 2026)** is now identified more precisely as an amendment to GPP Annexure A's responsible-pharmacist provisions. The located text describes direct personal supervision, responsible-pharmacist responsibilities, staff registration and employment-register updates, and circumstances/conditions for absence. It was subsequently affected by BN 1026's deletion of Annexure A. The exact official Gazette copy and full amendment chain remain to be retained alongside the SAPC/secondary full-text copy before the BN 976 clause map is marked closed. Do not treat BN 976's former Annexure A text as an independent current source after the BN 1026 restructuring.
+
+Three additional SAPC 2026 instruments have been located and reviewed:
+
+- **BN 880, GG 54105 (10 February 2026):** amends the guideline for removal of a pharmacy's registration/recording for non-compliance. It changes the annual-fee arrears threshold in the relevant removal criterion from more than 12 months to more than six months. This is a pharmacy-premises registration/continuity consequence, not an individual pharmacist's initial registration qualification.
+- **BN 926, GG 54772 (3 June 2026):** criteria for an accredited course to be completed by foreign-qualified pharmacy technicians. The course is a contextual and competence pathway for foreign-qualified applicants; candidates must first satisfy the Council's application process and receive a decision letter before applying to an accredited course. The notice describes a 330-notional-hour programme and an external integrated summative assessment after course completion. This is a distinct foreign-qualification route and must not be conflated with the general pharmacy-technician entry pathway.
+- **BN 956, GG 54952 (3 July 2026):** criteria for tutor registration. It establishes experience thresholds linked to the category of learner/intern supervised (one year for pharmacist-assistant learners, two years for pharmacy-technician learners, three years for pharmacist interns), requires practising status and compliance with tutor-registration conditions, and requires training at Council-approved facilities. This affects access to approved training capacity and progression routes, rather than creating a general pharmacist registration gate.
+
+These instruments extend the pharmacy review beyond the principal pharmacist register into pharmacy technicians, foreign-qualified applicants, tutors, pharmacy-premises registration and supervision. The pharmacy regime remains SOURCE-MAPPED / PARTIAL. A complete post-2005 amending-Act chain and consolidated current-law text are still outstanding.
+
+### Allied Health Professions Act — 2026 registration instruments
+
+**Board Notice 1014, GG 55756 (20 November 2026)** expressly revokes Board Notice 10 of 2018, which had governed Professional Board examinations for graduates in Chinese medicine and acupuncture, naturopathy, phytotherapy and Unani Tibb. The replacement transitional route applies to persons who were eligible to sit the former examination between 2018 and September 2026 but did not sit or failed it. Such applicants must apply under the Act and applicable registration requirements and complete a Council-approved competency assessment at their own cost. The notice permits two attempts; a third and final attempt requires a recommendation by the relevant Professional Board and Council approval, and no further attempt is allowed after failure of that third assessment. Prior eligibility under BN 10/2018 does not itself confer registration. The notice states that it commenced on promulgation in the Gazette.
+
+This is a direct qualification/registration pathway change and should be included in the Allied Health Professions Act registration chronology. It is not a new profession declaration or a general amendment to the Act.
+
+**Source-index false positive corrected:** the gov.za document page titled “Allied Health Professions Act: Regulations: Scope of Practice of Acupuncture”, Notice 7446 / GG 54627 (8 May 2026), links to a Gazette instrument whose actual first page identifies the **Medicines and Related Substances Act 101 of 1965**, made under sections 22A(2) and 37A, updating medicine schedules on SAHPRA's recommendation. It is not an Allied Health Professions Act scope regulation. The title/index association is therefore rejected as a false positive and must not be added to the Allied Health operative-instrument list. This correction is based on the face of the Gazette PDF, not its gov.za landing-page title.
+
+### Traditional Health Practitioners Act — statutory implementation gap
+
+The phased commencement dates already recorded in the instrument register remain distinct from operational readiness. Parliament's Portfolio Committee on Health reported on 26 May 2026 that the Council remained interim, no functional national practitioner register existed, practitioner registration had not begun, regulations remained unpromulgated, and enforcement systems were unavailable. The Department reported that an amendment Bill was being processed to transition the Council to a permanent structure. This is recorded as **official implementation evidence**, not as an amendment, repeal or suspension of the Act.
+
+For section 22 analysis, do not infer that the absence of regulations or a functional register extinguishes the enacted statutory registration and practice provisions. Equally, do not assume that the formal statutory prohibition is being effectively enforced. The practical occupational effect, transitional protection under section 51, section 49 exceptions, and the exact regulatory preconditions to registration remain to be reconciled.
+
+### Section 22 modelling boundary and next work
+
+The new instruments affect distinct legal objects: foreign-qualification assessment, tutor eligibility, pharmacy premises' continued registration, responsible-pharmacist supervision, professional registration transition and the practical operation of a statutory council. They must remain separately typed in the source ledger. No new Lean declaration is added in this increment: the relevant operative clauses and the evidence needed for a defensible objective-impact assessment have not yet been reconciled sufficiently to support a new formal gate.
+
+**Updated status:** Pharmacy Act SOURCE-MAPPED / PARTIAL; Allied Health Professions Act SOURCE-MAPPED / PARTIAL with BN 1014 added to the registration chronology; Traditional Health Practitioners Act SOURCE-MAPPED / IMPLEMENTATION GAP. Section 22 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
