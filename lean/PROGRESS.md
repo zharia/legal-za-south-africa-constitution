@@ -4969,3 +4969,14 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Repaired the prior Chapter 7 Lean build failures: the concrete ordinary-vote proof now unfolds the relevant predicates before arithmetic reasoning; the candidate-eligibility proof supplies an actual proof of the candidacy premise; and the section 158(2) predicate is declared before its use.
 - Source: Department of Justice and Constitutional Development, Constitution, sections 158–160, https://www.justice.gov.za/legislation/constitution/chp07.html (accessed 23 December 2026).
 - Code repair commit: 18a4eb5650b5e7f5a08f07316519bf4fd70dfac2. Section 160 semantic correction commit: 30c22e0619caa61f05579825c912c1b7f30e8b11. Audit commit: 43cd224b5556e18fcac4525daf9e61e1a1b5c853. Exact-head Lean CI has not yet been returned; the earlier run 51408000195 failed before these repairs and is not evidence of the current build.
+
+
+## 23 December 2026 — Section 146(5)–(8): NCOP approval scope and referral discipline
+
+- Re-read the full current Department of Justice text of section 146(1)–(8), rather than relying on the earlier abbreviated model comments.
+- Corrected both national/provincial conflict models so the subsection (6) NCOP-approval condition applies to either level's law when that law is made under an Act of Parliament or a provincial Act and seeks to prevail. The previous subsection (5) model had treated provincial precedence as independent of subsection (6); that was too broad for the text's phrase “a law”.
+- Added proof anchors extracting the NCOP approval prerequisite for Act-based provincial-law precedence in both models. Subsection (5)'s substantive trigger remains the absence of both subsection (2) and subsection (3) grounds; subsection (6)'s separate approval gate is now also represented.
+- Tightened the subsection (8) reasons-timing rule: the 30-day duty is now triggered by a rejected law that was referred to the NCOP, rather than by a free-standing rejection flag with no referral predicate.
+- Updated the Chapter 6 audit entries for subsections (5), (6) and (8). These remain PARTIAL; this refinement does not purport to settle every interpretive question about which delegated instruments fall within “a law made in terms of” an Act or the relevant referral authority.
+- Source: Department of Justice and Constitutional Development, Constitution, section 146(1)–(8), https://www.justice.gov.za/legislation/constitution/chp06.html (accessed 23 December 2026).
+- Code commits: 46a1bbd4622feb927db2284518b8cb39ebfdc450, 3b93fb5d6dc2521d342a4f172a76530a771093f8 and 47511e840763812f45be52dd00f684cfbfa7d33e. Audit commit: 4710cc4588ebf63f6c29f550445c0723f8416968. Exact-head Lean CI is not yet available; no successful build is claimed.
