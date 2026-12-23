@@ -2703,6 +2703,7 @@ structure ProvincialExecutiveDecision where
   decisionInWriting : Prop
   concernsFunctionAssignedToOtherMEC : Prop
   countersignedByAssignedMEC : Prop
+  subordinateInstrumentsExist : Prop
   subordinateInstrumentsPubliclyAccessible : Prop
   legislationSpecifiesTabling : Prop
   instrumentsTabledAsRequired : Prop
@@ -2713,9 +2714,12 @@ def ProvincialExecutiveDecision.valid
     (d : ProvincialExecutiveDecision) : Prop :=
   (d.takenUnderLegislationOrHasLegalConsequences → d.decisionInWriting) ∧
   (d.concernsFunctionAssignedToOtherMEC → d.countersignedByAssignedMEC) ∧
-  d.subordinateInstrumentsPubliclyAccessible ∧
-  (d.legislationSpecifiesTabling → d.instrumentsTabledAsRequired) ∧
-  (d.legislationSpecifiesApproval → d.instrumentsApprovedAsRequired)
+  (d.subordinateInstrumentsExist →
+    d.subordinateInstrumentsPubliclyAccessible) ∧
+  (d.subordinateInstrumentsExist ∧ d.legislationSpecifiesTabling →
+    d.instrumentsTabledAsRequired) ∧
+  (d.subordinateInstrumentsExist ∧ d.legislationSpecifiesApproval →
+    d.instrumentsApprovedAsRequired)
 
 /-- Section 141: no-confidence motions use a majority of all provincial
 legislature members, with distinct consequences for the Council and Premier. -/
@@ -2749,18 +2753,60 @@ theorem section140_assigned_function_decisions_require_countersignature
     d.countersignedByAssignedMEC := h.2.1 hAssigned
 
 theorem section140_subordinate_instruments_must_be_publicly_accessible
-    (d : ProvincialExecutiveDecision) (h : d.valid) :
-    d.subordinateInstrumentsPubliclyAccessible := h.2.2.1
+    (d : ProvincialExecutiveDecision) (h : d.valid)
+    (hExists : d.subordinateInstrumentsExist) :
+    d.subordinateInstrumentsPubliclyAccessible := h.2.2.1 hExists
 
 theorem section140_tabling_is_required_when_legislation_specifies
     (d : ProvincialExecutiveDecision) (h : d.valid)
+    (hExists : d.subordinateInstrumentsExist)
     (hSpecified : d.legislationSpecifiesTabling) :
-    d.instrumentsTabledAsRequired := h.2.2.2.1 hSpecified
+    d.instrumentsTabledAsRequired := h.2.2.2.1 ⟨hExists, hSpecified⟩
 
 theorem section140_approval_is_required_when_legislation_specifies
     (d : ProvincialExecutiveDecision) (h : d.valid)
+    (hExists : d.subordinateInstrumentsExist)
     (hSpecified : d.legislationSpecifiesApproval) :
-    d.instrumentsApprovedAsRequired := h.2.2.2.2 hSpecified
+    d.instrumentsApprovedAsRequired := h.2.2.2.2 ⟨hExists, hSpecified⟩
+
+/-- Section 140(3)–(4): where no subordinate instrument exists, the
+accessibility, tabling and approval duties do not apply to a nonexistent
+instrument. -/
+def section140_no_subordinate_instrument : ProvincialExecutiveDecision where
+  takenUnderLegislationOrHasLegalConsequences := False
+  decisionInWriting := False
+  concernsFunctionAssignedToOtherMEC := False
+  countersignedByAssignedMEC := False
+  subordinateInstrumentsExist := False
+  subordinateInstrumentsPubliclyAccessible := False
+  legislationSpecifiesTabling := True
+  instrumentsTabledAsRequired := False
+  legislationSpecifiesApproval := True
+  instrumentsApprovedAsRequired := False
+
+theorem section140_no_subordinate_instrument_is_valid :
+    section140_no_subordinate_instrument.valid := by
+  simp [ProvincialExecutiveDecision.valid,
+    section140_no_subordinate_instrument]
+
+/-- An existing subordinate instrument that is not publicly accessible
+violates section 140(3). -/
+def section140_existing_instrument_not_accessible : ProvincialExecutiveDecision where
+  takenUnderLegislationOrHasLegalConsequences := False
+  decisionInWriting := False
+  concernsFunctionAssignedToOtherMEC := False
+  countersignedByAssignedMEC := False
+  subordinateInstrumentsExist := True
+  subordinateInstrumentsPubliclyAccessible := False
+  legislationSpecifiesTabling := False
+  instrumentsTabledAsRequired := False
+  legislationSpecifiesApproval := False
+  instrumentsApprovedAsRequired := False
+
+theorem section140_existing_instrument_not_accessible_is_invalid :
+    ¬ section140_existing_instrument_not_accessible.valid := by
+  simp [ProvincialExecutiveDecision.valid,
+    section140_existing_instrument_not_accessible]
 
 theorem section141_no_confidence_requires_majority_of_all_members
     (m : ProvincialNoConfidenceMotion) (h : m.valid) :
