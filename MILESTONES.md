@@ -4550,3 +4550,13 @@ The amendment-register guard had been enforcing judicial-history and Bill-memora
 - Exact-head Lean CI for this documentation/replay update is pending; no claim of build success is made until the run completes. The 1,555 PARTIAL clause records and the wider semantic audit remain open.
 
 - Follow-up precision correction: A08-06 retains the canonical 20 June 2002 replay date, classifies the amendment operation as insertion only, and expressly notes that the Act has no separate commencement section; court-determined initial-window timing remains in the judicial overlay register.
+
+
+## 23 December 2026 — A07/A09/A10/A11 source reconciliation tranche
+
+- Reviewed the primary Gazette text for A07, A09, A10 and A11 against their replay summaries and recorded original Gazette titles separately from the ordinal short titles introduced by the Citation of Constitutional Laws Act 5 of 2005.
+- Reconfirmed A07's split commencement: sections 1, 2, 3, 5, 6, 8, 9 and 10 from 26 April 2002; sections 4 and 7 from 1 December 2003.
+- Reconciled A09's 30-day NCOP delegate reallocation, day-before replacement-delegate term endpoint and exceptional democratic tie allocation for newly formed parties.
+- Reconciled A10's distinct municipal Schedule 6A → 6B and national/provincial Schedule 6A lineages; verified 10% threshold distinctions, September windows and consequential repeal/amendment work.
+- Inspected the A11 Gazette page image where the OCR text layer rendered “180 days” as “3 days”. The image confirms 180 days for the NCOP route and separately 28 days for the responsible Cabinet member under section 139. The replay's 180-day value is correct; the extraction defect is documented.
+- Added `AMENDMENT_A07_A09_A10_A11_RECONCILIATION.md` and indexed it in `lean/README.md`.
