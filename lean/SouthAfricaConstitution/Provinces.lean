@@ -1665,6 +1665,102 @@ theorem section132_unappointed_mec_council_is_invalid :
   simp [ProvincialExecutiveCouncilGovernance.valid,
     section132_unappointed_mec_council]
 
+/-- Section 133(1): a MEC's assigned executive responsibilities attach
+to that MEC individually; an aggregate council assertion cannot excuse one
+member's failure to be responsible for the assigned functions. -/
+def section133_member_not_responsible_council : ProvincialExecutiveCouncilGovernance where
+  members := List.replicate 4 ⟨True, True, True, True⟩ ++ [⟨True, True, False, True⟩]
+  powersAndFunctionsAssignedByPremier := True
+  premierMayDismissMembers := True
+  collectivelyAccountableToLegislature := True
+  actsInAccordanceWithConstitution := True
+  provincialConstitutionHasBeenPassed := True
+  actsInAccordanceWithProvincialConstitution := True
+  fullAndRegularReports := True
+  councilContinuesAfterElectionUntilNewPremierAssumes := True
+  oathBeforeFunctions := True
+  compliesWithNationalEthicsCode := True
+  undertakesNoOtherPaidWork := True
+  avoidsConflictAndInconsistentConduct := True
+  doesNotImproperlyEnrichSelfOrOthers := True
+
+theorem section133_member_not_responsible_council_is_invalid :
+    ¬ section133_member_not_responsible_council.valid := by
+  simp [ProvincialExecutiveCouncilGovernance.valid,
+    section133_member_not_responsible_council]
+
+/-- Section 133(2): individual accountability is checked for each MEC,
+separately from the Executive Council's collective accountability. -/
+def section133_member_not_individually_accountable_council :
+    ProvincialExecutiveCouncilGovernance where
+  members := List.replicate 4 ⟨True, True, True, True⟩ ++ [⟨True, True, True, False⟩]
+  powersAndFunctionsAssignedByPremier := True
+  premierMayDismissMembers := True
+  collectivelyAccountableToLegislature := True
+  actsInAccordanceWithConstitution := True
+  provincialConstitutionHasBeenPassed := True
+  actsInAccordanceWithProvincialConstitution := True
+  fullAndRegularReports := True
+  councilContinuesAfterElectionUntilNewPremierAssumes := True
+  oathBeforeFunctions := True
+  compliesWithNationalEthicsCode := True
+  undertakesNoOtherPaidWork := True
+  avoidsConflictAndInconsistentConduct := True
+  doesNotImproperlyEnrichSelfOrOthers := True
+
+theorem section133_member_not_individually_accountable_council_is_invalid :
+    ¬ section133_member_not_individually_accountable_council.valid := by
+  simp [ProvincialExecutiveCouncilGovernance.valid,
+    section133_member_not_individually_accountable_council]
+
+/-- Section 133(3)(a): the provincial-constitution limb is conditional on
+a provincial constitution having been passed. -/
+def section133_no_provincial_constitution_council :
+    ProvincialExecutiveCouncilGovernance where
+  members := List.replicate 5 ⟨True, True, True, True⟩
+  powersAndFunctionsAssignedByPremier := True
+  premierMayDismissMembers := True
+  collectivelyAccountableToLegislature := True
+  actsInAccordanceWithConstitution := True
+  provincialConstitutionHasBeenPassed := False
+  actsInAccordanceWithProvincialConstitution := False
+  fullAndRegularReports := True
+  councilContinuesAfterElectionUntilNewPremierAssumes := True
+  oathBeforeFunctions := True
+  compliesWithNationalEthicsCode := True
+  undertakesNoOtherPaidWork := True
+  avoidsConflictAndInconsistentConduct := True
+  doesNotImproperlyEnrichSelfOrOthers := True
+
+theorem section133_no_provincial_constitution_council_is_valid :
+    section133_no_provincial_constitution_council.valid := by
+  simp [ProvincialExecutiveCouncilGovernance.valid,
+    section133_no_provincial_constitution_council]
+
+/-- Where a provincial constitution has been passed, failure to act in
+accordance with it invalidates the section 133 governance model. -/
+def section133_passed_provincial_constitution_but_noncompliant_council :
+    ProvincialExecutiveCouncilGovernance where
+  members := List.replicate 5 ⟨True, True, True, True⟩
+  powersAndFunctionsAssignedByPremier := True
+  premierMayDismissMembers := True
+  collectivelyAccountableToLegislature := True
+  actsInAccordanceWithConstitution := True
+  provincialConstitutionHasBeenPassed := True
+  actsInAccordanceWithProvincialConstitution := False
+  fullAndRegularReports := True
+  councilContinuesAfterElectionUntilNewPremierAssumes := True
+  oathBeforeFunctions := True
+  compliesWithNationalEthicsCode := True
+  undertakesNoOtherPaidWork := True
+  avoidsConflictAndInconsistentConduct := True
+  doesNotImproperlyEnrichSelfOrOthers := True
+
+theorem section133_passed_provincial_constitution_but_noncompliant_council_is_invalid :
+    ¬ section133_passed_provincial_constitution_but_noncompliant_council.valid := by
+  simp [ProvincialExecutiveCouncilGovernance.valid,
+    section133_passed_provincial_constitution_but_noncompliant_council]
+
 theorem section132_premier_assigns_functions_and_may_dismiss
     (c : ProvincialExecutiveCouncilGovernance)
     (h : c.valid) :
