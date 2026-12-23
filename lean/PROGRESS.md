@@ -3548,3 +3548,12 @@ The coarser `Section9IntegratedGroundAssessment` / `Section9IntegratedClaim` mod
 The cross-ground theorem was also renamed and strengthened from a tautological restatement of the first unfairness premise to an explicit compatibility result: unfairness on assessment A and fairness on a distinct assessment B coexist in the model. This is still a logical independence result, not a substantive evidential or legal finding.
 
 The theorem-dependency guard now rejects reintroduction of the retired actor-bound type and checks that both section 8(2) theorems consume the evidence-bearing claim. The Lean build and full repository validators are pending for this change. No Section 9 clause audit status is promoted; all five remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+
+## 23 December 2026 — Section 9 compatibility retirement verified
+
+The final internal cleanup removed `Section9ActorBoundGroundedClaim`. Its two remaining section 8(2) theorem consumers now take `Section9EvidenceActorBoundClaim`; the theorem names and obligations remain intact. The cross-ground theorem now explicitly proves coexistence of unfairness on one assessment and fairness on a distinct assessment. The dependency guard rejects the retired type and checks both migrated theorem signatures.
+
+Full Lean CI passed on cleanup/guard commit `b4b312fc9bb0277f38eb11765895035878ac66a6` in [workflow 51261062863](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51261062863). The build job and configured guards completed successfully. The deployment workflow's pre-check succeeded, but its deploy-to-web-server job was skipped. The source and theorem documentation now identify `Section9IntegratedGroundAssessment` / `Section9IntegratedClaim` as historical coarse-grained compatibility abstractions, not the canonical route.
+
+All five Section 9 clause audit rows remain PARTIAL / HISTORICAL_SOURCE_ONLY. This verification establishes compilation and configured structural checks only; it does not establish legal correctness, source currency, factual proof, section 36 justification or constitutional compliance.
