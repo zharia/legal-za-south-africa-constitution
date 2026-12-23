@@ -75,7 +75,7 @@ def main() -> None:
     if "s 129(1)–(10)" not in children["provisions_or_pinpoints"] or "not a general research-participation pathway" not in children["proposition_recorded"] or "must not be treated as a general consent exception" not in children["limitations"]:
         raise SystemExit("Children Act treatment-consent provisions must not be conflated with research consent")
     delegation = by_id["DELEGATION-001"]
-    if "s 92(a)(ii)" not in delegation["provisions_or_pinpoints"] or "MRC Ethics Committee" not in delegation["proposition_recorded"] or "not evidence of an unrestricted delegation" not in delegation["limitations"]:
+    if "s 92(a)(ii)" not in delegation["provisions_or_pinpoints"] or "Medical Research Council Ethics Committee" not in delegation["proposition_recorded"] or "not evidence of an unrestricted delegation" not in delegation["limitations"]:
         raise SystemExit("The MRC delegation instrument must remain bounded to its named REC and conditions")
     print("Validated fourteen health-consent and human-research sources, including the bounded MRC delegation instrument, amendment scope, commencement, minor ministerial-consent guidance and constitutional authority; no source is represented as a completed s 12(2)(c) constitutional test.")
 
