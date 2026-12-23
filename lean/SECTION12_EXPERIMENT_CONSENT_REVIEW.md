@@ -70,7 +70,9 @@ These are research-governance and consent-process requirements. Ethics committee
 
 The NHREC/NDoH 2024 third-edition v3.2 Guidelines are issued under section 72 of the NHA. The Department of Health describes them as establishing binding minimum norms and standards for health and health-related research involving human participants in South Africa.
 
-The source register records the official landing page and version. Detailed extraction of the PDF's operative consent, capacity, vulnerability, withdrawal and waiver provisions remains outstanding. The Guidelines are not treated as a substitute for the Act or Regulations.
+The source register records the official landing page and version. The PDF's operative provisions have now been reviewed at sections 3.1.10, 3.1.10.1, 3.1.10.2, 3.2.2 and 3.2.5. Informed consent is described as a voluntary, information-based process rather than merely a signature; it may be ongoing and renegotiated as research develops. Participants should be told that they may decline without penalty and may withdraw without explanation or prejudice, subject to clear explanation where data/samples cannot later be withdrawn. REC-approved waivers and alternative formats are contemplated for specified circumstances. The Guidelines also require context-sensitive assessment of comprehension, communication, undue influence, minors and adults with factual decision-making incapacity.
+
+**Statutory tension requiring resolution:** section 71 of the NHA says research or experimentation on a living person may only be conducted in the prescribed manner and with written consent. The 2024 Guidelines discuss REC-approved waivers of consent and alternative formats, including oral consent in justified cases, while acknowledging that the NHA requires written consent. The Guidelines cannot simply be assumed to amend or displace the Act. The legal scope of the waiver/format provisions in relation to s71-covered experimentation, and their effect under the constitutional guarantee, remains unresolved. The Lean model therefore records an REC waiver or alternative format separately; neither is treated as constitutional informed consent or as an automatic exception to s71.
 
 ## 6. Consent quality — modelling boundary
 
@@ -85,7 +87,7 @@ The Lean assessment records, independently:
 
 These are evidence dimensions for review, not a declaration of an exhaustive constitutional test. A signature alone does not prove comprehension, voluntariness or disclosure. Conversely, the model does not decide every legally permissible route where a participant cannot personally consent.
 
-Withdrawal, continuing consent, therapeutic/non-therapeutic distinctions, data/specimen reuse, incidental findings, emergency exceptions, and capacity/representation remain open.
+Further formalisation remains required for ongoing consent, withdrawal, therapeutic/non-therapeutic distinctions, data/specimen reuse, incidental findings, emergency/deferred consent, and capacity/representation. The Guidelines' version history must be tracked: v3.2 includes May 2026 changes, including removal of section 4.3.2 on heritable human genome editing pending further stakeholder engagement.
 
 ## 7. Authorities and legal currency
 
