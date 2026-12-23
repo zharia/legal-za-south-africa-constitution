@@ -3375,21 +3375,38 @@ wrappers then require the relevant statutory route rather than accepting a
 disjunction of routes.
 -/
 
-/-- A ground-sensitive claim whose actor classification is looked up by the
-identity of the discriminator. This prevents a classification for some
-unrelated actor from supplying the prohibition route. -/
+/-- A ground-sensitive claim carries one explicit actor classification
+for its identified discriminator. Unlike the generic integrated claim, it
+cannot pair the discriminator with an unrelated, independently supplied actor
+field; unlike a classifier function, it does not prescribe classifications for
+persons outside this case. -/
 structure Section9ActorBoundGroundedClaim (Person : Type) where
   discriminator : Person
   affectedPerson : Person
-  classifyActor : Person → DiscriminationActor
+  discriminatorActor : DiscriminationActor
   mode : DiscriminationMode
   groundAssessments : List Section9IntegratedGroundAssessment
   atLeastOneGround : groundAssessments ≠ []
 
-def Section9ActorBoundGroundedClaim.discriminatorActor
-    {Person : Type} (d : Section9ActorBoundGroundedClaim Person) :
-    DiscriminationActor :=
-  d.classifyActor d.discriminator
+def Section9ActorBoundGroundedClaim.hasStateRoute
+    {Person : Type} (d : Section9ActorBoundGroundedClaim Person) : Prop :=
+  d.discriminatorActor.isStateActor = true
+
+def Section9ActorBoundGroundedClaim.hasSection9FourPersonRoute
+    {Person : Type} (d : Section9ActorBoundGroundedClaim Person) : Prop :=
+  d.discriminatorActor.isPersonForSection9Four = true
+
+/-- Section 8(2) applicability is not silently equated with person status.
+It is a separate, case-specific horizontal-application finding. -/
+def Section9ActorBoundGroundedClaim.hasSection8TwoApplicableExtent
+    {Person : Type} (d : Section9ActorBoundGroundedClaim Person) : Prop :=
+  d.discriminatorActor.section8TwoHorizontalApplicability
+
+/-- A section 9(4) prohibition route and the section 8(2) question whether
+the relevant right binds this private actor are distinct inquiries. -/
+def Section9ActorBoundGroundedClaim.enforceableOnPersonRoute
+    {Person : Type} (d : Section9ActorBoundGroundedClaim Person) : Prop :=
+  d.prohibitedOnPersonRoute ∧ d.hasSection8TwoApplicableExtent
 
 def Section9ActorBoundGroundedClaim.hasStateRoute
     {Person : Type} (d : Section9ActorBoundGroundedClaim Person) : Prop :=
@@ -3424,7 +3441,7 @@ def Section9ThreeGroundedClaim.prohibited
 
 theorem section9_3_grounded_claim_uses_discriminator_actor
     {Person : Type} (d : Section9ThreeGroundedClaim Person) :
-    (d.claim.classifyActor d.claim.discriminator).isStateActor = true :=
+    d.claim.discriminatorActor.isStateActor = true :=
   d.stateRouteEstablished
 
 theorem section9_3_grounded_prohibition_requires_ground_specific_unfair_discrimination
@@ -3445,7 +3462,7 @@ def Section9FourGroundedClaim.prohibited
 
 theorem section9_4_grounded_claim_uses_discriminator_actor
     {Person : Type} (d : Section9FourGroundedClaim Person) :
-    (d.claim.classifyActor d.claim.discriminator).isPersonForSection9Four = true :=
+    d.claim.discriminatorActor.isPersonForSection9Four = true :=
   d.personRouteEstablished
 
 theorem section9_4_grounded_prohibition_requires_ground_specific_unfair_discrimination
@@ -3481,6 +3498,26 @@ theorem section9_grounded_no_person_route_no_section9_four_prohibition
   intro h
   have hFalseTrue : false = true := hNoPerson.symm.trans h.1
   cases hFalseTrue
+
+/-- Person status alone does not establish section 8(2) applicability. -/
+theorem section9_four_person_status_does_not_entail_section8_two_applicability
+    {Person : Type} (d : Section9ActorBoundGroundedClaim Person)
+    (hPerson : d.hasSection9FourPersonRoute)
+    (hNotApplicable : ¬ d.hasSection8TwoApplicableExtent) :
+    ¬ d.enforceableOnPersonRoute := by
+  intro h
+  exact hNotApplicable h.2
+
+/-- The model keeps the section 9(4) prohibition route available as a
+separate proposition even where section 8(2) applicability is unresolved. -/
+theorem section9_four_prohibition_route_is_distinct_from_section8_two_extent
+    {Person : Type} (d : Section9ActorBoundGroundedClaim Person) :
+    d.prohibitedOnPersonRoute →
+      (d.enforceableOnPersonRoute ↔ d.hasSection8TwoApplicableExtent) := by
+  intro hProhibited
+  constructor
+  · exact fun h => h.2
+  · exact fun hApplicable => ⟨hProhibited, hApplicable⟩
 
 
 end SouthAfricaConstitution.Rights
