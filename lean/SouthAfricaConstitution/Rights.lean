@@ -2777,8 +2777,10 @@ theorem section9_integrated_claim_requires_actor_route
     ¬ d.prohibited := by
   intro h
   rcases h.1 with hState | hPerson
-  · simp [hNoState] at hState
-  · simp [hNoPerson] at hPerson
+  · have hFalseTrue : false = true := hNoState.symm.trans hState
+    cases hFalseTrue
+  · have hFalseTrue : false = true := hNoPerson.symm.trans hPerson
+    cases hFalseTrue
 
 theorem section9_integrated_prohibition_preserves_ground_specific_unfairness
     {Person : Type} (d : Section9IntegratedClaim Person)
