@@ -2733,7 +2733,9 @@ structure ProvincialNoConfidenceMotion where
 
 def ProvincialNoConfidenceMotion.valid
     (m : ProvincialNoConfidenceMotion) : Prop :=
-  m.votesFor * 2 > m.totalMembers ∧
+  (0 < m.totalMembers ∧
+    m.votesFor ≤ m.totalMembers ∧
+    m.votesFor * 2 > m.totalMembers) ∧
   (m.excludesPremier ∨ m.targetsPremier) ∧
   (¬ m.excludesPremier ∨ ¬ m.targetsPremier) ∧
   (m.excludesPremier → m.premierReconstitutesExecutiveCouncil) ∧
@@ -2810,7 +2812,12 @@ theorem section140_existing_instrument_not_accessible_is_invalid :
 
 theorem section141_no_confidence_requires_majority_of_all_members
     (m : ProvincialNoConfidenceMotion) (h : m.valid) :
-    m.votesFor * 2 > m.totalMembers := h.1
+    m.votesFor * 2 > m.totalMembers := h.1.2.2
+
+theorem section141_no_confidence_requires_nonempty_legislature_and_bounded_votes
+    (m : ProvincialNoConfidenceMotion) (h : m.valid) :
+    0 < m.totalMembers ∧ m.votesFor ≤ m.totalMembers :=
+  ⟨h.1.1, h.1.2.1⟩
 
 theorem section141_no_confidence_motion_has_exactly_one_constitutional_target
     (m : ProvincialNoConfidenceMotion) (h : m.valid) :
@@ -2880,7 +2887,9 @@ structure ProvincialConstitutionProcedure where
 
 def ProvincialConstitutionProcedure.valid
     (p : ProvincialConstitutionProcedure) : Prop :=
-  p.votesFor * 3 ≥ p.totalLegislatureMembers * 2 ∧
+  (0 < p.totalLegislatureMembers ∧
+    p.votesFor ≤ p.totalLegislatureMembers ∧
+    p.votesFor * 3 ≥ p.totalLegislatureMembers * 2) ∧
   p.textSubmittedBySpeakerToConstitutionalCourt ∧
   p.consistentWithNationalConstitution ∧
   ((p.mayVaryProvincialStructuresAndProcedures ∨
@@ -2901,8 +2910,14 @@ constitution adoption, content, certification, assent and publication path. -/
 theorem section142_provincial_constitution_requires_two_thirds
     (p : ProvincialConstitutionProcedure) (h : p.valid) :
     p.votesFor * 3 ≥ p.totalLegislatureMembers * 2 := by
-  rcases h with ⟨hVote, _, _, _, _, _, _, _, _, _⟩
-  exact hVote
+  rcases h with ⟨hNumbers, _, _, _, _, _, _, _, _, _⟩
+  exact hNumbers.2.2
+
+theorem section142_provincial_constitution_requires_nonempty_legislature_and_bounded_votes
+    (p : ProvincialConstitutionProcedure) (h : p.valid) :
+    0 < p.totalLegislatureMembers ∧
+      p.votesFor ≤ p.totalLegislatureMembers :=
+  ⟨h.1.1, h.1.2.1⟩
 
 theorem section143_provincial_constitution_must_be_consistent_with_national_constitution
     (p : ProvincialConstitutionProcedure) (h : p.valid) :
