@@ -3044,3 +3044,13 @@ Public-law relief requires the section 38 necessity-and-tailoring assessment.
 The separate delictual damages route continues to require wrongfulness,
 negligence/fault, damage and causation; a theorem witness shows that
 appropriate public-law relief does not itself establish damages liability.
+
+## Section 15 — subsection 15(1) freedoms and the general limitation clause
+
+- `section15_freedom_interference_requires_section36_justification`
+- `section15_no_freedom_interference_needs_no_section36_justification`
+
+These anchors apply the shared typed section 36 assessment only after a
+prima facie interference with a section 15(1) freedom is identified. They do
+not classify every section 15(2) observance or section 15(3) recognition
+arrangement as such an interference.
