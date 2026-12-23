@@ -4307,3 +4307,12 @@ The source-only reconnaissance establishes:
 The Eighteenth Amendment commencement record was narrowed to primary-source facts only. Act 3 of 2023 was assented to on 19 July 2023 and published on 27 July 2023; Proclamation 321 was published on 26 June 2026 and says "with immediate effect"; Erratum 324 records signature on 26 March 2026; and the Department of Justice Acts index records 26 March 2026. The active audit will not resolve this date discrepancy through case law or external interpretation. Both dates and their documentary basis remain visible pending an unambiguous source-level resolution.
 
 No constitutional source transcription was changed. No new Lean declaration was added. The next execution tranche is a source-hash inventory and provision-by-provision reconstruction of the 101 amendment effects, including all commencement and express transitional/savings text. CI for this documentation-only scope reset is pending.
+
+
+## 23 December 2026 — Eighteenth Amendment commencement record made source-only
+
+Reworked the two Eighteenth Amendment replay entries (A18-01 and A18-02). Their effective-date field now preserves both documentary dates as unresolved: signature on 26 March 2026 and Gazette publication on 26 June 2026. The rows record the proclamation's "with immediate effect" wording and the Department of Justice index date without selecting a legal commencement date.
+
+Updated `check-amendment-register.py` to enforce that source-only treatment and to reject judicial or external interpretive reasoning in the two Eighteenth Amendment replay rows. Revised `AMENDMENT_COMMENCEMENT_AUDIT.md` and `SOURCE_BASELINE.md` to remove the earlier external interpretive analysis from the active commencement record. Added the audit scope link to README.
+
+The replay remains 101 ordered effects across eighteen enacted Acts; the 101st count is confirmed by the validator's explicit ordered ID list. The 33-file historical English corpus remains pinned and unchanged. No Lean declaration or constitutional transcription was changed. The new documentation and validator changes require integrated CI; no CI pass is claimed yet.
