@@ -5063,3 +5063,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated section 130 audit links and synchronized all seven affected section 130 rows in the remediation queue.
 - Source: Department of Justice and Constitutional Development, Constitution, section 130(3)–(4), https://www.justice.gov.za/legislation/constitution/chp06.html (accessed 23 December 2026).
 - Code commit: b22da9238d717b79949f999bf3dfb992980406d0. Audit commit: b6c9120ecd91b4845b9ec72ff1883517e61d76d5. Queue commit: 3be897b814f08cd2e23ef8a77652ac40e89ee26e. Exact-head CI pending.
+
+
+## 23 December 2026 — Section 147(1)(c): bind the provincial-constitution route to section 146
+
+- Found that OtherNationalProvincialConflict carried a section146ConditionsSatisfied field but never used it. The Schedule 4 provincial-constitution conflict rule only required a Boolean assertion that section 146 was applied, allowing the model to accept an application despite the section 146 conditions being unsatisfied.
+- Corrected the validity predicate so a Schedule 4 conflict with a provincial constitution requires both satisfaction of the section 146 conditions and application of section 146 as though the affected constitutional provision were provincial legislation.
+- Added separate theorem anchors for the conditions and application, plus a countermodel showing that a Schedule 4 conflict cannot validly claim section 146 application while its conditions are false.
+- Updated the section 147(1)(c) audit row and synchronized all five section 147 rows in the remediation queue.
+- Code commit: 0057dada2dc888745976af0fe70359873f849326. Audit commit: 309e94cd459d90b69b4d356dd1f528163da253ff. Queue commit: e114cbd1f81a293cc5430b6b06b33bd4d5c0144c. Exact-head CI pending.
