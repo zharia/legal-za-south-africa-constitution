@@ -1,3 +1,11 @@
+## 23 December 2026 — Pharmacy regulation 14 consolidated-text reconstruction
+
+- Completed the previously outstanding reconstruction of regulation 14 of the Practice of Pharmacy Regulations. Read the full GN7842/2026 substitution against the SAPC-hosted 2024 consolidated regulations and recorded the exact supervision ratios for community/institutional, wholesale/manufacturing, approved-provider internship and PHC settings.
+- Updated the instrument register to mark GN7842's regulation 14 text RECONSTRUCTED / PARTIAL, with its operative ratios and the remaining work on Council guidelines, mixed teams, work-based-learning ratios and actual training/service-capacity effects.
+- This resolves the immediate question raised by BN1026: pharmacy-personnel scope remains in the Practice Regulations; BN1026's Annexure A deletion is a GPP document-structure change, not a demonstrated repeal of those scope rules. Supervision ratios are a distinct workforce-capacity rule, not a general qualification gate.
+- The complete Pharmacy Act audit remains partial: all regulations, registration categories, education rules, foreign-qualification routes, ownership/licensing, discipline/removal and post-2005 amending Acts still require a joined-up current-law ledger. No Lean declaration added.
+- Validation: the documentation commits have triggered Lean workflows; the latest runs are still in progress at the time of this note. No full-gate success is claimed.
+
 ## 23 December 2026 — Section 22 occupational-regime audit: pharmacy, allied health and THP implementation
 
 - Completed a second source tranche after the HPA/Pharmacy Gazette review. The detailed occupational-regime audit now distinguishes operative practice regulations from GPP guidance, records the 2026 Pharmacy Council notices, adds Allied Health BN1014, and records the THP Council's implementation gap. Updated the instrument register with four additional pharmacy/allied-health instruments.
