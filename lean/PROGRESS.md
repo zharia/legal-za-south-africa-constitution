@@ -4345,3 +4345,12 @@ Removed the remaining external commencement inference from the active amendment 
 Added `lean/SECTION155_157_THIRD_TO_TWELFTH_CONCORDANCE.md`. It traces the Third Amendment's insertion of section 155(6A) and substitution of section 157(4), then the Twelfth Amendment's express deletion of section 155(6A) and section 157(4)(b), while keeping section 157(4)(a) distinct. This is a provision-level historical text chain, not an interpretive analysis.
 
 README now links all three concordance/source-reconciliation documents. No source transcription or Lean declaration changed. Integrated CI remains pending.
+
+
+## 23 December 2026 — Fourth and Fifth Amendment concordance
+
+Added `lean/SECTION49_108_221_FOURTH_FIFTH_CONCORDANCE.md`. It maps the Fourth Amendment's substitution of s 108(2) and insertion of Schedule 3 Part B item 3, and the Fifth Amendment's substitution of s 49(2) and s 221(1)(a). The concordance records the 90-day election timing, express before/after-expiry proclamation wording, the equal-surplus NCOP delegate allocation rule, and deletion of the full-time membership requirement for the FFC chair and deputy chair.
+
+Re-opened the official Gazette PDFs for Act 3 of 1999 (GG 19862) and Act 2 of 1999 (GG 19861). The source manifest now marks both URLs and document identities verified. Both Acts contain short-title sections but no express commencement clause; the manifest records Gazette publication and the DOJ historical chronology separately without deriving a commencement date from external legislation. The same no-express-commencement treatment is recorded for the Second and Third Amendment Acts.
+
+Updated the audit plan and README links. No Lean declarations or pinned source transcriptions changed. The next tranche remains exact text-to-Lean alignment and the remaining amendment-effect concordances.
