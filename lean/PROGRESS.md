@@ -4933,3 +4933,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated the dependent section 158 proof projections to match the refined conjunction.
 - The section remains PARTIAL: statutory limits/conditions on candidacy and concrete eligibility facts still require further modelling and legal review.
 - Exact-head Lean verification for the latest code changes is pending.
+
+
+## 23 December 2026 — Section 158(2): candidate eligibility boundary
+
+- Added a concrete countermodel in which national legislation purports to permit candidacy, but the person is disqualified under section 47(1)(c), (d) or (e).
+- Proved that the section 158(2) candidacy route does not override the section 158(1)(c) exclusion.
+- Linked the proof to the section 158(2) audit entry. This distinguishes the four listed candidacy exceptions in subsection (2) from the separate categorical exclusion in subsection (1)(c).
+- The model remains PARTIAL pending detailed statutory candidacy limits and conditions.
