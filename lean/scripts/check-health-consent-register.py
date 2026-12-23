@@ -26,7 +26,7 @@ def main() -> None:
             raise SystemExit("Invalid health-consent authority register header")
         rows = list(reader)
     expected_ids = {
-        "HC-001", "HC-002", "HC-003", "HC-004", "HC-005", "HC-006", "HC-007", "HC-008", "HC-009", "GUIDE-MINOR-001", "DELEGATION-001",
+        "HC-001", "HC-002", "HC-003", "HC-004", "HC-005", "HC-006", "HC-007", "HC-008", "HC-009", "HC-010", "GUIDE-MINOR-001", "DELEGATION-001",
         "REG-001", "GUIDE-001", "CASE-001", "CASE-002", "CASE-003", "CASE-004",
     }
     if len(rows) != 18:
