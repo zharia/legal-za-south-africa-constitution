@@ -564,6 +564,11 @@ structure Section12ExperimentConsentAssessment where
   parentOrGuardianConsent : Prop
   minorConsentIfCapable : Prop
   ministerialConsentForNonTherapeuticMinorResearch : Prop
+  experimentalPurposeHealthServiceAtHealthEstablishment : Prop
+  userPriorWrittenAuthorisationForSection11 : Prop
+  treatingProviderPriorWrittenAuthorisationForSection11 : Prop
+  establishmentHeadPriorWrittenAuthorisationForSection11 : Prop
+  ethicsCommitteeOrDelegatePriorWrittenAuthorisationForSection11 : Prop
 
 /-- The constitutional prohibition is engaged only where a living person is
 subjected to a medical or scientific experiment without informed consent.
@@ -602,6 +607,18 @@ def Section12ExperimentConsentAssessment.researchGovernanceRecorded
   a.researchEthicsApprovalWhereRequired ∧
     a.minorSafeguardsSatisfiedWhereApplicable
 
+/-- National Health Act s 11 prior written authorisation for a health service
+provided by a health establishment for experimental or research purposes.
+This is not the same statutory gate as s 71's consent for research or
+experimentation on a living person. -/
+def Section12ExperimentConsentAssessment.section11AuthorisationRecorded
+    (a : Section12ExperimentConsentAssessment) : Prop :=
+  a.experimentalPurposeHealthServiceAtHealthEstablishment ∧
+    a.userPriorWrittenAuthorisationForSection11 ∧
+    a.treatingProviderPriorWrittenAuthorisationForSection11 ∧
+    a.establishmentHeadPriorWrittenAuthorisationForSection11 ∧
+    a.ethicsCommitteeOrDelegatePriorWrittenAuthorisationForSection11
+
 theorem section12_2c_prohibition_requires_experiment_and_absence_of_informed_consent
     (a : Section12ExperimentConsentAssessment)
     (h : a.constitutionalProhibitionEngaged) :
@@ -635,6 +652,11 @@ theorem section12_2c_medical_treatment_without_experiment_is_not_enough :
     parentOrGuardianConsent := False
     minorConsentIfCapable := False
     ministerialConsentForNonTherapeuticMinorResearch := False
+    experimentalPurposeHealthServiceAtHealthEstablishment := False
+    userPriorWrittenAuthorisationForSection11 := False
+    treatingProviderPriorWrittenAuthorisationForSection11 := False
+    establishmentHeadPriorWrittenAuthorisationForSection11 := False
+    ethicsCommitteeOrDelegatePriorWrittenAuthorisationForSection11 := False
   }, ?_⟩
   simp [Section12ExperimentConsentAssessment.constitutionalProhibitionEngaged]
 
@@ -663,6 +685,11 @@ theorem section12_2c_ethics_approval_does_not_substitute_for_informed_consent :
     parentOrGuardianConsent := False
     minorConsentIfCapable := False
     ministerialConsentForNonTherapeuticMinorResearch := False
+    experimentalPurposeHealthServiceAtHealthEstablishment := False
+    userPriorWrittenAuthorisationForSection11 := False
+    treatingProviderPriorWrittenAuthorisationForSection11 := False
+    establishmentHeadPriorWrittenAuthorisationForSection11 := False
+    ethicsCommitteeOrDelegatePriorWrittenAuthorisationForSection11 := False
   }, ?_⟩
   simp [Section12ExperimentConsentAssessment.constitutionalProhibitionEngaged]
 
@@ -692,8 +719,48 @@ theorem section12_2c_written_form_alone_does_not_establish_disclosure :
     parentOrGuardianConsent := False
     minorConsentIfCapable := False
     ministerialConsentForNonTherapeuticMinorResearch := False
+    experimentalPurposeHealthServiceAtHealthEstablishment := False
+    userPriorWrittenAuthorisationForSection11 := False
+    treatingProviderPriorWrittenAuthorisationForSection11 := False
+    establishmentHeadPriorWrittenAuthorisationForSection11 := False
+    ethicsCommitteeOrDelegatePriorWrittenAuthorisationForSection11 := False
   }, ?_⟩
   simp [Section12ExperimentConsentAssessment.consentQualityEvidenceRecorded]
+
+theorem section12_2c_section11_authorisation_does_not_replace_section71_consent :
+    ∃ a : Section12ExperimentConsentAssessment,
+      a.section11AuthorisationRecorded ∧
+      ¬ a.writtenConsentRecorded ∧
+      ¬ a.section71CoreRequirementsRecorded := by
+  refine ⟨{
+    livingPersonSubject := True
+    medicalOrScientificExperiment := True
+    personSubjectedToExperiment := True
+    informedConsentObtained := False
+    consentSpecificToExperiment := False
+    consentVoluntarinessAssessed := True
+    participantUnderstandingAssessed := False
+    capacityOrRepresentationRouteAssessed := True
+    objectsOfResearchOrExperimentDisclosed := False
+    possiblePositiveHealthConsequencesDisclosed := False
+    possibleNegativeHealthConsequencesDisclosed := False
+    writtenConsentRecorded := False
+    prescribedResearchMannerSatisfied := True
+    researchEthicsApprovalWhereRequired := True
+    minorSafeguardsSatisfiedWhereApplicable := True
+    participantIsMinor := False
+    researchIsTherapeuticForMinor := False
+    parentOrGuardianConsent := False
+    minorConsentIfCapable := False
+    ministerialConsentForNonTherapeuticMinorResearch := False
+    experimentalPurposeHealthServiceAtHealthEstablishment := True
+    userPriorWrittenAuthorisationForSection11 := True
+    treatingProviderPriorWrittenAuthorisationForSection11 := True
+    establishmentHeadPriorWrittenAuthorisationForSection11 := True
+    ethicsCommitteeOrDelegatePriorWrittenAuthorisationForSection11 := True
+  }, ?_⟩
+  simp [Section12ExperimentConsentAssessment.section11AuthorisationRecorded,
+    Section12ExperimentConsentAssessment.section71CoreRequirementsRecorded]
 
 theorem section12_2c_section71_requirements_are_separately_recorded :
     ∃ a : Section12ExperimentConsentAssessment,
@@ -721,6 +788,11 @@ theorem section12_2c_section71_requirements_are_separately_recorded :
     parentOrGuardianConsent := False
     minorConsentIfCapable := False
     ministerialConsentForNonTherapeuticMinorResearch := False
+    experimentalPurposeHealthServiceAtHealthEstablishment := False
+    userPriorWrittenAuthorisationForSection11 := False
+    treatingProviderPriorWrittenAuthorisationForSection11 := False
+    establishmentHeadPriorWrittenAuthorisationForSection11 := False
+    ethicsCommitteeOrDelegatePriorWrittenAuthorisationForSection11 := False
   }, ?_⟩
   simp [Section12ExperimentConsentAssessment.section71CoreRequirementsRecorded,
     Section12ExperimentConsentAssessment.researchGovernanceRecorded]
