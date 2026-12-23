@@ -1146,3 +1146,16 @@ a single-event compatibility abstraction; the ground-scoped claim is the
 multi-ground model. These declarations formalise logical structure, not
 evidence, factual causation, the substantive fairness merits, or a judicial
 finding in an actual dispute.
+## Section 9(3)–(5): integrated per-ground prohibition route
+
+`Section9IntegratedClaim` joins the ground-specific Harksen assessment to the operative prohibition routes without collapsing their distinct legal burdens. Each ground is assessed independently. For a listed ground, unfairness follows the Section 9(5) route only after discrimination is established and fairness has not been established. For an unlisted ground, the claimant must separately establish unfairness; listed-ground fairness presumptions do not substitute for that burden. The actor's State status and Section 9(4) person status remain independent route inputs, so both routes may apply concurrently.
+
+Proof anchors:
+
+- `section9_integrated_listed_ground_uses_section9_five_presumption`
+- `section9_integrated_unlisted_ground_keeps_claimant_burden`
+- `section9_integrated_unlisted_ground_not_rebutted_by_listed_fairness`
+- `section9_integrated_claim_requires_actor_route`
+- `section9_integrated_prohibition_preserves_ground_specific_unfairness`
+
+This is a formal structural model. It does not establish facts, causation, substantive fairness, horizontal applicability in a particular dispute, or the correctness of an actor classification.
