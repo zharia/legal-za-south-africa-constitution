@@ -972,27 +972,41 @@ inductive PresidentialFunctionTransferKind where
 
 structure InterMemberFunctionTransfer where
   transferByPresidentialProclamation : Prop
-  sourceEntrustedToAnotherCabinetMember : Prop
-  transferredToCabinetMember : Prop
   kind : PresidentialFunctionTransferKind
+  administrationOfLegislationEntrustedToAnotherMember : Prop
+  administrationTransferredToCabinetMember : Prop
+  statutoryPowerOrFunctionEntrustedByLegislationToAnotherMember : Prop
+  statutoryPowerOrFunctionTransferredToCabinetMember : Prop
 
+/-- Section 97 has two distinct transfer routes. The proclamation must
+transfer either administration of legislation entrusted to another
+Cabinet member, or a power/function entrusted by legislation to another
+Cabinet member; the route-specific source and transfer are paired. -/
 def InterMemberFunctionTransfer.valid
     (t : InterMemberFunctionTransfer) : Prop :=
   t.transferByPresidentialProclamation ∧
-  t.sourceEntrustedToAnotherCabinetMember ∧ t.transferredToCabinetMember
+  (match t.kind with
+   | .administrationOfLegislation =>
+      t.administrationOfLegislationEntrustedToAnotherMember ∧
+      t.administrationTransferredToCabinetMember
+   | .statutoryPowerOrFunction =>
+      t.statutoryPowerOrFunctionEntrustedByLegislationToAnotherMember ∧
+      t.statutoryPowerOrFunctionTransferredToCabinetMember)
 
-/-- Section 98 permits temporary assignment only where the other member is
-absent from office or unable to exercise the relevant power or function. -/
+/-- Section 98 permits temporary assignment only where the source member
+is absent from office or unable to exercise the relevant power/function.
+The assigned function must belong to that same absent or unable member. -/
 structure TemporaryExecutiveAssignment where
-  recipientMemberAbsent : Prop
-  recipientMemberUnableToAct : Prop
-  assignedPowerOrFunctionBelongsToAnotherMember : Prop
+  sourceMemberAbsentFromOffice : Prop
+  sourceMemberUnableToExerciseRelevantPowerOrFunction : Prop
+  powerOrFunctionBelongsToThatMember : Prop
   temporaryAssignmentMade : Prop
 
 def TemporaryExecutiveAssignment.valid
     (a : TemporaryExecutiveAssignment) : Prop :=
-  (a.recipientMemberAbsent ∨ a.recipientMemberUnableToAct) ∧
-  a.assignedPowerOrFunctionBelongsToAnotherMember ∧
+  (a.sourceMemberAbsentFromOffice ∨
+    a.sourceMemberUnableToExerciseRelevantPowerOrFunction) ∧
+  a.powerOrFunctionBelongsToThatMember ∧
   a.temporaryAssignmentMade
 
 inductive InterSphereAssignmentRecipient where
@@ -1012,6 +1026,145 @@ def InterSphereFunctionAssignment.valid
   a.powerOrFunctionExercisedUnderActOfParliament ∧
   a.agreementBetweenCabinetMemberAndRecipient ∧
   a.consistentWithEnablingAct ∧ a.takesEffectByPresidentialProclamation
+
+/-- Valid section 97(a) transfer of administration of legislation. -/
+def section97_valid_administration_transfer : InterMemberFunctionTransfer where
+  transferByPresidentialProclamation := True
+  kind := .administrationOfLegislation
+  administrationOfLegislationEntrustedToAnotherMember := True
+  administrationTransferredToCabinetMember := True
+  statutoryPowerOrFunctionEntrustedByLegislationToAnotherMember := False
+  statutoryPowerOrFunctionTransferredToCabinetMember := False
+
+theorem section97_valid_administration_transfer_is_valid :
+    section97_valid_administration_transfer.valid := by
+  simp [InterMemberFunctionTransfer.valid,
+    section97_valid_administration_transfer]
+
+/-- Valid section 97(b) transfer of a statutory power or function. -/
+def section97_valid_statutory_power_transfer : InterMemberFunctionTransfer where
+  transferByPresidentialProclamation := True
+  kind := .statutoryPowerOrFunction
+  administrationOfLegislationEntrustedToAnotherMember := False
+  administrationTransferredToCabinetMember := False
+  statutoryPowerOrFunctionEntrustedByLegislationToAnotherMember := True
+  statutoryPowerOrFunctionTransferredToCabinetMember := True
+
+theorem section97_valid_statutory_power_transfer_is_valid :
+    section97_valid_statutory_power_transfer.valid := by
+  simp [InterMemberFunctionTransfer.valid,
+    section97_valid_statutory_power_transfer]
+
+/-- A proclamation cannot use the administration-of-legislation route
+without an actual legislative administration entrustment and transfer. -/
+def section97_unentrusted_administration_transfer : InterMemberFunctionTransfer where
+  transferByPresidentialProclamation := True
+  kind := .administrationOfLegislation
+  administrationOfLegislationEntrustedToAnotherMember := False
+  administrationTransferredToCabinetMember := True
+  statutoryPowerOrFunctionEntrustedByLegislationToAnotherMember := True
+  statutoryPowerOrFunctionTransferredToCabinetMember := True
+
+theorem section97_unentrusted_administration_transfer_is_invalid :
+    ¬ section97_unentrusted_administration_transfer.valid := by
+  simp [InterMemberFunctionTransfer.valid,
+    section97_unentrusted_administration_transfer]
+
+/-- A statutory power/function cannot be transferred under section 97(b)
+unless legislation entrusted it to another Cabinet member. -/
+def section97_unentrusted_statutory_power_transfer : InterMemberFunctionTransfer where
+  transferByPresidentialProclamation := True
+  kind := .statutoryPowerOrFunction
+  administrationOfLegislationEntrustedToAnotherMember := True
+  administrationTransferredToCabinetMember := True
+  statutoryPowerOrFunctionEntrustedByLegislationToAnotherMember := False
+  statutoryPowerOrFunctionTransferredToCabinetMember := True
+
+theorem section97_unentrusted_statutory_power_transfer_is_invalid :
+    ¬ section97_unentrusted_statutory_power_transfer.valid := by
+  simp [InterMemberFunctionTransfer.valid,
+    section97_unentrusted_statutory_power_transfer]
+
+/-- Section 98 may be used when the source member is unable to exercise
+the relevant function even if the member is not absent from office. -/
+def section98_valid_assignment_due_to_inability : TemporaryExecutiveAssignment where
+  sourceMemberAbsentFromOffice := False
+  sourceMemberUnableToExerciseRelevantPowerOrFunction := True
+  powerOrFunctionBelongsToThatMember := True
+  temporaryAssignmentMade := True
+
+theorem section98_valid_assignment_due_to_inability_is_valid :
+    section98_valid_assignment_due_to_inability.valid := by
+  simp [TemporaryExecutiveAssignment.valid,
+    section98_valid_assignment_due_to_inability]
+
+/-- Section 98 does not authorise temporary assignment merely for
+convenience where the source member is neither absent nor unable. -/
+def section98_assignment_without_absence_or_inability : TemporaryExecutiveAssignment where
+  sourceMemberAbsentFromOffice := False
+  sourceMemberUnableToExerciseRelevantPowerOrFunction := False
+  powerOrFunctionBelongsToThatMember := True
+  temporaryAssignmentMade := True
+
+theorem section98_assignment_without_absence_or_inability_is_invalid :
+    ¬ section98_assignment_without_absence_or_inability.valid := by
+  simp [TemporaryExecutiveAssignment.valid,
+    section98_assignment_without_absence_or_inability]
+
+/-- Section 99 assignment to a provincial Executive Council member, with
+agreement, consistency with the enabling Act and proclamation. -/
+def section99_valid_provincial_assignment : InterSphereFunctionAssignment where
+  recipient := .provincialExecutiveCouncilMember
+  powerOrFunctionExercisedUnderActOfParliament := True
+  agreementBetweenCabinetMemberAndRecipient := True
+  consistentWithEnablingAct := True
+  takesEffectByPresidentialProclamation := True
+
+theorem section99_valid_provincial_assignment_is_valid :
+    section99_valid_provincial_assignment.valid := by
+  simp [InterSphereFunctionAssignment.valid,
+    section99_valid_provincial_assignment]
+
+/-- Section 99 assignment to a municipality is also within the specified
+recipient classes, subject to the same statutory and procedural conditions. -/
+def section99_valid_municipal_assignment : InterSphereFunctionAssignment where
+  recipient := .municipalCouncil
+  powerOrFunctionExercisedUnderActOfParliament := True
+  agreementBetweenCabinetMemberAndRecipient := True
+  consistentWithEnablingAct := True
+  takesEffectByPresidentialProclamation := True
+
+theorem section99_valid_municipal_assignment_is_valid :
+    section99_valid_municipal_assignment.valid := by
+  simp [InterSphereFunctionAssignment.valid,
+    section99_valid_municipal_assignment]
+
+/-- An inter-sphere assignment without the required agreement is invalid. -/
+def section99_assignment_without_agreement : InterSphereFunctionAssignment where
+  recipient := .municipalCouncil
+  powerOrFunctionExercisedUnderActOfParliament := True
+  agreementBetweenCabinetMemberAndRecipient := False
+  consistentWithEnablingAct := True
+  takesEffectByPresidentialProclamation := True
+
+theorem section99_assignment_without_agreement_is_invalid :
+    ¬ section99_assignment_without_agreement.valid := by
+  simp [InterSphereFunctionAssignment.valid,
+    section99_assignment_without_agreement]
+
+/-- An inter-sphere assignment does not take effect without the required
+presidential proclamation. -/
+def section99_assignment_without_proclamation : InterSphereFunctionAssignment where
+  recipient := .provincialExecutiveCouncilMember
+  powerOrFunctionExercisedUnderActOfParliament := True
+  agreementBetweenCabinetMemberAndRecipient := True
+  consistentWithEnablingAct := True
+  takesEffectByPresidentialProclamation := False
+
+theorem section99_assignment_without_proclamation_is_invalid :
+    ¬ section99_assignment_without_proclamation.valid := by
+  simp [InterSphereFunctionAssignment.valid,
+    section99_assignment_without_proclamation]
 
 /-- Section 100: intervention is triggered by provincial failure to fulfil
 an executive obligation and is limited to the necessary constitutional
@@ -2404,9 +2557,10 @@ theorem section97_transfer_requires_presidential_proclamation
     t.transferByPresidentialProclamation := h.1
 
 /-- Section 98: temporary assignment is conditional on the other member's absence or inability. -/
-theorem section98_temporary_assignment_requires_absence_or_inability
+theorem section98_temporary_assignment_requires_source_absence_or_inability
     (a : TemporaryExecutiveAssignment) (h : a.valid) :
-    a.recipientMemberAbsent ∨ a.recipientMemberUnableToAct := h.1
+    a.sourceMemberAbsentFromOffice ∨
+      a.sourceMemberUnableToExerciseRelevantPowerOrFunction := h.1
 
 /-- Section 99: inter-sphere assignment requires an Act-based function, agreement, statutory consistency and presidential proclamation. -/
 theorem section99_assignment_requires_all_constitutional_conditions
