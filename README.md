@@ -287,3 +287,9 @@ reconciliation item, not treated as completed formalisation. See
 and [`MILESTONES.md`](MILESTONES.md). Section 9's separate authority
 questions remain open; they do not supersede the sequential Chapter 2
 execution record.
+
+
+The section 22 register omission identified during the 23 December 2026
+continuation has since been repaired: its clause-level audit row and open
+remediation-queue entry now both point to `en/02.md:120`. Section 22
+remains partial and historical-source-only pending semantic review and CI.
