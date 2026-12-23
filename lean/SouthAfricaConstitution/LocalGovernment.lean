@@ -721,7 +721,7 @@ theorem section155_7_national_regulation_is_subject_to_section44
     (r : MunicipalExecutiveAuthorityRegulation) (h : r.permitted)
     (hNational : r.sphere = .nationalGovernment) :
     r.nationalRegulationWithinSection44 := by
-  simpa [hNational] using h.2.2.2.2
+  simpa [hNational] using h.2.2.2.2.2
 
 /-- Historical section 155(6A), deleted by the Twelfth Amendment: an
 interprovincial municipal boundary was permissible only where the section
