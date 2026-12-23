@@ -4477,10 +4477,24 @@ theorem section29_2_does_not_impose_public_institution_language_duties_outside_s
   intro hPublicInstitution
   exact False.elim (hNotPublicInstitution hPublicInstitution)
 
-/-- Section 29(3): independent educational institutions may be established
-at private expense, subject to the express non-discrimination, registration
-and standards requirements. Section 29(4) preserves the possibility of state
-subsidies; it does not create an entitlement to receive a subsidy. -/
+/-- Section 29(3): the right-holder is universal. The entitlement to
+establish and maintain an independent educational institution is kept
+separate from the institution-specific conditions that qualify its exercise. -/
+structure Section29UniversalIndependentEducationEntitlement (Person : Type) where
+  hasRightToEstablishAndMaintainAtOwnExpense : Person → Prop
+
+theorem section29_everyone_has_independent_education_establishment_right
+    {Person : Type}
+    (right : Section29UniversalIndependentEducationEntitlement Person) :
+    ∀ person : Person,
+      right.hasRightToEstablishAndMaintainAtOwnExpense person := by
+  intro person
+  exact right.hasRightToEstablishAndMaintainAtOwnExpense person
+
+/-- Section 29(3): an institution's exercise of the right is subject to
+four cumulative predicates: establishment at own expense, racial
+non-discrimination, State registration, and standards not inferior to those
+at comparable public educational institutions. -/
 structure IndependentEducationalInstitution where
   establishedAtOwnExpense : Prop
   doesNotDiscriminateOnRace : Prop
@@ -4492,6 +4506,23 @@ def IndependentEducationalInstitution.permitted
   i.establishedAtOwnExpense ∧ i.doesNotDiscriminateOnRace ∧
   i.registeredWithState ∧
   i.standardsNotInferiorToComparablePublicInstitutions
+
+theorem section29_three_permitted_requires_own_expense
+    (i : IndependentEducationalInstitution)
+    (h : i.permitted) : i.establishedAtOwnExpense := h.1
+
+theorem section29_three_a_permitted_requires_racial_non_discrimination
+    (i : IndependentEducationalInstitution)
+    (h : i.permitted) : i.doesNotDiscriminateOnRace := h.2.1
+
+theorem section29_three_b_permitted_requires_state_registration
+    (i : IndependentEducationalInstitution)
+    (h : i.permitted) : i.registeredWithState := h.2.2.1
+
+theorem section29_three_c_permitted_requires_comparable_standards
+    (i : IndependentEducationalInstitution)
+    (h : i.permitted) :
+    i.standardsNotInferiorToComparablePublicInstitutions := h.2.2.2
 
 /-- Section 35(1)(d): an arrested person must be brought before court as
 soon as reasonably possible, within 48 hours, or by the end of the first
