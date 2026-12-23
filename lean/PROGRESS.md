@@ -1,3 +1,11 @@
+## 23 December 2026 — Section 14 limitation route
+
+- Added `Section14PrivacyInterferenceAssessment`, separating an established interference with a protected privacy interest, legal authority, and the section 36 justification assessment.
+- Proved that an established interference cannot satisfy the model's constitutional-justification predicate without both legal authority and a permitted section 36 assessment.
+- Added a counterexample showing that legal authority alone does not establish constitutional justification, and a no-interference theorem preventing a limitation assessment from being triggered by an event label alone.
+- Updated 5 section 14 clause records with the new model trace. They remain OPEN pending authoritative doctrinal analysis, source/current-law reconciliation and evidence-based application.
+- Code commit: `9d6b77c82ef7cd34ccda6c82937fef597f34d0f6`. Exact-head Lean CI not yet confirmed; no compilation claim is made.
+
 ## 23 December 2026 — Section 14 four-limb universal privacy formalisation
 
 - Added `Section14UniversalPrivacyRight` with four separate person-indexed predicates matching section 14(1)(a)–(d), each universally quantified over the declared person domain.
