@@ -5101,3 +5101,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated section 100(2)(b) audit links and synchronized all twelve section 100 remediation-queue rows.
 - Source: Department of Justice and Constitutional Development, Constitution, section 100(2)(b), https://www.justice.gov.za/constitution/chp05.html (accessed 23 December 2026).
 - Code commits: fd10d8f77e61f5b97ba07feb2f5ee4a50a743a9a and fca6c596c53ae47ca240e08788f1e37ca6464741. Audit commit: 007bb9ddf0466a84ea16f46435668b592898f365. Queue commit: fc46521e80402807558bfa819b5f4467aca3f6cb. Exact-head CI pending.
+
+
+## 23 December 2026 — Section 101(3)–(4): instrument duties conditional on existence
+
+- Found that PresidentialDecisionForm.compliant required subordinate instruments to be publicly accessible even when no subordinate instrument existed. It also applied statutory tabling and approval requirements without representing whether there was an instrument to which they could attach.
+- Added an explicit subordinateInstrumentsExist predicate. Public accessibility is now required only for an existing instrument; tabling and approval are required only where an instrument exists and national legislation specifies the relevant requirement.
+- Added theorem anchors for each conditional duty, a valid no-instrument countermodel with no artificial accessibility/tabling/approval obligation, and an invalid existing-but-inaccessible instrument countermodel.
+- Updated all eight section 101 audit rows and synchronized the corresponding remediation-queue rows.
+- Source: Department of Justice and Constitutional Development, Constitution, section 101(3)–(4), https://www.justice.gov.za/constitution/chp05.html (accessed 23 December 2026).
+- Code commit: 65e327577f0585ad7204fe10079891139b97b6cf. Audit commit: 9d01ea668ab650d87744b08e49393d87ba2d36da. Queue commit: 1f326de20a30ad594526bfb3d44977fc56d61378. Exact-head CI pending.
