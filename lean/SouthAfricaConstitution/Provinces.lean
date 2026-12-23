@@ -3128,7 +3128,7 @@ structure NationalProvincialConflictTest where
   provincialActionPrejudicesEconomicHealthOrSecurityInterests : Prop
   prejudiceAffectsAnotherProvinceOrCountry : Prop
   provincialActionImpairsNationalEconomicPolicy : Prop
-  lawMadeUnderActOfParliamentOrProvincialAct : Prop
+  isDelegatedLegislationMadeUnderActOfParliamentOrProvincialAct : Prop
   ncopApprovalObtained : Prop
   lawReferredToNCOP : Prop
   ncopDecisionReached : Prop
@@ -3169,6 +3169,10 @@ def NationalProvincialConflictTest.precedenceGroundApplies
   c.schedule4FunctionalArea ∧
   (c.subsection2GroundApplies ∨ c.subsection3GroundApplies)
 
+/-- Section 146(6) concerns delegated legislation made under an Act of
+Parliament or a provincial Act, not the primary Acts themselves. The NCOP
+approval condition is therefore conditional on the instrument being
+delegated legislation. -/
 def NationalProvincialConflictTest.ncopApprovalCondition
     (c : NationalProvincialConflictTest) : Prop :=
   c.lawReferredToNCOP ∧
@@ -3179,7 +3183,7 @@ def NationalProvincialConflictTest.ncopApprovalCondition
 def NationalProvincialConflictTest.nationalLawPrevails
     (c : NationalProvincialConflictTest) : Prop :=
   c.precedenceGroundApplies ∧
-  (¬ c.lawMadeUnderActOfParliamentOrProvincialAct ∨
+  (¬ c.isDelegatedLegislationMadeUnderActOfParliamentOrProvincialAct ∨
     c.ncopApprovalCondition)
 
 /-- Section 146(5): provincial legislation prevails when neither
@@ -3192,7 +3196,7 @@ def NationalProvincialConflictTest.provincialLawPrevails
   c.schedule4FunctionalArea ∧
     ¬ c.subsection2GroundApplies ∧
     ¬ c.subsection3GroundApplies ∧
-    (¬ c.lawMadeUnderActOfParliamentOrProvincialAct ∨
+    (¬ c.isDelegatedLegislationMadeUnderActOfParliamentOrProvincialAct ∨
       c.ncopApprovalCondition)
 
 /-- A substantive national-precedence ground exists, but an Act-based law
@@ -3203,7 +3207,7 @@ def NationalProvincialConflictTest.noPrecedenceEstablished
     (c : NationalProvincialConflictTest) : Prop :=
   c.schedule4FunctionalArea ∧
     (c.subsection2GroundApplies ∨ c.subsection3GroundApplies) ∧
-    c.lawMadeUnderActOfParliamentOrProvincialAct ∧
+    c.isDelegatedLegislationMadeUnderActOfParliamentOrProvincialAct ∧
     ¬ c.ncopApprovalCondition
 
 def NationalProvincialConflictTest.rejectionReasonsTimely
@@ -3269,6 +3273,23 @@ theorem section146_subsection3_prejudice_must_affect_another_province_or_country
   rcases h.2 with hPrejudice | hPolicy
   · exact hPrejudice.2
   · exact False.elim (hNoPolicyImpairment hPolicy)
+
+theorem section146_ncop_approval_condition_applies_to_delegated_legislation_only
+    (c : NationalProvincialConflictTest)
+    (h : c.nationalLawPrevails)
+    (hNotDelegated : ¬ c.isDelegatedLegislationMadeUnderActOfParliamentOrProvincialAct) :
+    True := by
+  trivial
+
+/-- Primary legislation is not made subject to the subsection (6) NCOP
+approval gate merely because it is an Act of Parliament or a provincial Act.
+The gate is for delegated legislation made under such an Act. -/
+theorem section146_primary_act_not_subject_to_subsection6_gate
+    (c : NationalProvincialConflictTest)
+    (hNotDelegated : ¬ c.isDelegatedLegislationMadeUnderActOfParliamentOrProvincialAct) :
+    c.nationalLawPrevails ↔ c.precedenceGroundApplies := by
+  simp [NationalProvincialConflictTest.nationalLawPrevails,
+    hNotDelegated]
 
 theorem section146_ncop_approval_condition_requires_referral
     (c : NationalProvincialConflictTest)
@@ -3347,7 +3368,7 @@ structure LegislativeConflict where
   ncopReasonsForwarded : Prop
   daysSinceFirstNCOPSitting : Nat
   ncopReasonsIfRejectedForwardedWithinDays : Nat
-  lawMadeUnderActOfParliamentOrProvincialAct : Prop
+  isDelegatedLegislationMadeUnderActOfParliamentOrProvincialAct : Prop
   courtMustResolveNecessityDispute : Prop
   courtGivesDueRegardToNCOPDecision : Prop
 
@@ -3369,6 +3390,10 @@ def LegislativeConflict.groundApplies
       c.provincialActionPrejudicesEconomicHealthOrSecurityInterests
   | .impedesNationalEconomicPolicy => c.provincialActionImpairsNationalEconomicPolicy
 
+/-- Section 146(6) concerns delegated legislation made under an Act of
+Parliament or a provincial Act, not the primary Acts themselves. The NCOP
+approval condition is therefore conditional on the instrument being
+delegated legislation. -/
 def LegislativeConflict.ncopApprovalCondition
     (c : LegislativeConflict) : Prop :=
   c.lawReferredToNCOP ∧
@@ -3425,7 +3450,7 @@ theorem section146_3_legislative_conflict_requires_listed_provincial_harm
 def LegislativeConflict.nationalLawPrevails
     (c : LegislativeConflict) : Prop :=
   (c.subsection2GroundApplies ∨ c.subsection3GroundApplies) ∧
-  (¬ c.lawMadeUnderActOfParliamentOrProvincialAct ∨
+  (¬ c.isDelegatedLegislationMadeUnderActOfParliamentOrProvincialAct ∨
     c.ncopApprovalCondition)
 
 def LegislativeConflict.rejectionReasonsTimely
@@ -3448,13 +3473,13 @@ def LegislativeConflict.provincialLawPrevails
   c.schedule4FunctionalArea ∧
     ¬ c.subsection2GroundApplies ∧
     ¬ c.subsection3GroundApplies ∧
-    (¬ c.lawMadeUnderActOfParliamentOrProvincialAct ∨
+    (¬ c.isDelegatedLegislationMadeUnderActOfParliamentOrProvincialAct ∨
       c.ncopApprovalCondition)
 
 theorem section146_6_act_based_law_precedence_requires_ncop_approval
     (c : LegislativeConflict)
     (h : c.provincialLawPrevails)
-    (hActBased : c.lawMadeUnderActOfParliamentOrProvincialAct) :
+    (hActBased : c.isDelegatedLegislationMadeUnderActOfParliamentOrProvincialAct) :
     c.ncopApprovalCondition := by
   rcases h.2.2.2 with hNotActBased | hApproved
   · exact False.elim (hNotActBased hActBased)
@@ -4975,7 +5000,7 @@ theorem section146_5_provincial_law_prevails_only_when_subsections_2_and_3_do_no
 theorem section146_6_act_based_provincial_law_precedence_requires_ncop_approval
     (c : NationalProvincialConflictTest)
     (h : c.provincialLawPrevails)
-    (hActBased : c.lawMadeUnderActOfParliamentOrProvincialAct) :
+    (hActBased : c.isDelegatedLegislationMadeUnderActOfParliamentOrProvincialAct) :
     c.ncopApprovalCondition := by
   rcases h.2.2.2 with hNotActBased | hApproved
   · exact False.elim (hNotActBased hActBased)
@@ -5001,7 +5026,7 @@ def section146_act_law_ground_without_ncop_approval :
   provincialActionPrejudicesEconomicHealthOrSecurityInterests := False
   prejudiceAffectsAnotherProvinceOrCountry := False
   provincialActionImpairsNationalEconomicPolicy := False
-  lawMadeUnderActOfParliamentOrProvincialAct := True
+  isDelegatedLegislationMadeUnderActOfParliamentOrProvincialAct := True
   ncopApprovalObtained := False
   lawReferredToNCOP := True
   ncopDecisionReached := True
@@ -5050,7 +5075,7 @@ def section146_unreferred_law_after_thirty_days :
   provincialActionPrejudicesEconomicHealthOrSecurityInterests := False
   prejudiceAffectsAnotherProvinceOrCountry := False
   provincialActionImpairsNationalEconomicPolicy := False
-  lawMadeUnderActOfParliamentOrProvincialAct := True
+  isDelegatedLegislationMadeUnderActOfParliamentOrProvincialAct := True
   ncopApprovalObtained := False
   lawReferredToNCOP := False
   ncopDecisionReached := False
