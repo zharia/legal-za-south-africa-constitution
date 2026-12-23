@@ -155,6 +155,18 @@ The POPIA interface requires a further distinction between permission to partici
 
 This is a bounded reading of the statutory research routes, not a conclusion that all processing in a particular study is lawful. The data categories, purpose, necessity, public-interest basis, safeguards, responsible-party role, other Chapter 3 conditions and any applicable Regulator authorisation must be assessed on the facts.
 
+### 7.8 Ongoing participation consent and withdrawal of stored material/data
+
+The 2024 Guidelines distinguish two withdrawal decisions that must not be collapsed:
+
+- Participation withdrawal: the consent information must explain that a participant may reverse the decision to participate and withdraw at any time without explanation or prejudice. The Guidelines describe consent as ongoing and require researchers to keep respecting the participant's willingness to remain involved.
+- Storage/retention withdrawal: section 4.1.6 separately addresses withdrawal of consent to storage and retention. Where the effect of withdrawal is feasible, samples and/or data must be returned or destroyed, and further use is not permitted after withdrawal. Practical limitations may prevent withdrawal of some associated data, including in genomic research or where genomic/health information has already been processed or shared.
+- Remaining human biological material: the Guidelines say that remaining HBM should always be capable of being destroyed or returned, even where associated data cannot be withdrawn. Consent documents should explain limitations and consequences and provide relevant withdrawal contact details.
+
+The Lean model now separates Section71GuidelineParticipationWithdrawal from Section71GuidelineStorageWithdrawal. The former formalises cessation of future participation, withdrawal without explanation and absence of penalty/prejudice. The latter formalises cessation of further use and return/destruction of remaining HBM; where withdrawal is feasible it also requires return/destruction of samples and data, while an infeasible data withdrawal requires disclosed limitations and an independently lawful basis for continued retention. That last condition is a separate legal constraint, not a claim that the Guidelines themselves create a retention permission.
+
+The model deliberately does not infer that withdrawing from participation automatically requires deletion of all previously collected data, or that practical inability to delete data authorises further use. Those questions require the protocol, consent terms, POPIA retention basis and facts about whether data/material remain identifiable or have been shared.
+
 ## 8. Authorities and legal currency
 
 The current authority review is primarily statutory and regulatory. The eighteen-entry `HEALTH_CONSENT_AUTHORITY_REGISTER.tsv` records the NHA provisions, the 2013 amending Act, the enacted-but-uncommenced NHI Act and its targeted NHA Schedule effect, R.719 Regulations, 2024 Guidelines and four bounded case-law references. The register deliberately distinguishes authority types and limits the case-law entries: *Castell* concerns treatment disclosure; *Broude* expressly did not decide its correctness; *Oliver* did not decide a section 12(2)(c) merits claim.
