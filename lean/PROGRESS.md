@@ -1,3 +1,10 @@
+## 23 December 2026 — A04/A05 Gazette source reconciliation
+
+- Compared all four A04/A05 replay effects with the official Gazette PDFs for Acts 3 and 2 of 1999.
+- Confirmed A04 section 1's provincial-election proclamation/90-day rule and section 2's equal-surplus NCOP delegate allocation. The latter remains historical after the Ninth Amendment substitution.
+- Confirmed A05 section 1's National Assembly election proclamation/90-day rule and section 2's removal of the full-time membership requirement for the Financial and Fiscal Commission chairperson and deputy chairperson.
+- Updated the A01–A12 reconciliation report and TSV. No new Lean declaration was necessary; all 207 A01–A12 module-reference tokens remain present.
+
 ## 23 December 2026 — A01/A02 Gazette wording and JSC lineage correction
 
 - Checked the official Gazette text for Amendment Acts 35 of 1997 and 65 of 1998, and the Sixth Amendment Act 34 of 2001 where it changes the A02 s 178(7) office titles.
