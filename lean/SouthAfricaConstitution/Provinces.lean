@@ -2283,6 +2283,123 @@ theorem section138_temporary_assignment_is_to_a_different_mec
     (a : ProvincialTemporaryFunctionAssignment) (h : a.valid) :
     a.sourceMEC ≠ a.recipientMEC := h.2.2.2
 
+/-- Section 137: a Premier proclamation may transfer the administration
+of legislation entrusted to one MEC to a different MEC. -/
+def section137_valid_administration_transfer : ProvincialExecutiveFunctionTransfer where
+  sourceMEC := 1
+  recipientMEC := 2
+  transferredByPremierProclamation := True
+  administrationOfLegislationEntrustedToAnotherMEC := True
+  powerOrFunctionConferredByLegislationEntrustedToAnotherMEC := False
+
+theorem section137_valid_administration_transfer_is_valid :
+    section137_valid_administration_transfer.valid := by
+  simp [ProvincialExecutiveFunctionTransfer.valid,
+    section137_valid_administration_transfer]
+
+/-- Section 137 also permits transfer of a legislative power or function
+entrusted to a different MEC. -/
+def section137_valid_power_transfer : ProvincialExecutiveFunctionTransfer where
+  sourceMEC := 3
+  recipientMEC := 4
+  transferredByPremierProclamation := True
+  administrationOfLegislationEntrustedToAnotherMEC := False
+  powerOrFunctionConferredByLegislationEntrustedToAnotherMEC := True
+
+theorem section137_valid_power_transfer_is_valid :
+    section137_valid_power_transfer.valid := by
+  simp [ProvincialExecutiveFunctionTransfer.valid,
+    section137_valid_power_transfer]
+
+/-- A proclamation cannot transfer a function to the same MEC to whom
+the function was already entrusted. -/
+def section137_transfer_to_same_mec : ProvincialExecutiveFunctionTransfer where
+  sourceMEC := 5
+  recipientMEC := 5
+  transferredByPremierProclamation := True
+  administrationOfLegislationEntrustedToAnotherMEC := True
+  powerOrFunctionConferredByLegislationEntrustedToAnotherMEC := False
+
+theorem section137_transfer_to_same_mec_is_invalid :
+    ¬ section137_transfer_to_same_mec.valid := by
+  simp [ProvincialExecutiveFunctionTransfer.valid,
+    section137_transfer_to_same_mec]
+
+/-- Section 137 does not permit the transfer route without the Premier's
+proclamation. -/
+def section137_transfer_without_proclamation : ProvincialExecutiveFunctionTransfer where
+  sourceMEC := 1
+  recipientMEC := 2
+  transferredByPremierProclamation := False
+  administrationOfLegislationEntrustedToAnotherMEC := True
+  powerOrFunctionConferredByLegislationEntrustedToAnotherMEC := False
+
+theorem section137_transfer_without_proclamation_is_invalid :
+    ¬ section137_transfer_without_proclamation.valid := by
+  simp [ProvincialExecutiveFunctionTransfer.valid,
+    section137_transfer_without_proclamation]
+
+/-- Section 138: a different MEC may temporarily exercise a function
+where its holder is absent. -/
+def section138_valid_absence_assignment : ProvincialTemporaryFunctionAssignment where
+  sourceMEC := 1
+  recipientMEC := 2
+  otherMECAbsent := True
+  otherMECUnableToAct := False
+  functionBelongsToOtherMEC := True
+  assignedToMEC := True
+
+theorem section138_valid_absence_assignment_is_valid :
+    section138_valid_absence_assignment.valid := by
+  simp [ProvincialTemporaryFunctionAssignment.valid,
+    section138_valid_absence_assignment]
+
+/-- Section 138 also permits temporary assignment where the function's
+holder is unable to act. -/
+def section138_valid_inability_assignment : ProvincialTemporaryFunctionAssignment where
+  sourceMEC := 3
+  recipientMEC := 4
+  otherMECAbsent := False
+  otherMECUnableToAct := True
+  functionBelongsToOtherMEC := True
+  assignedToMEC := True
+
+theorem section138_valid_inability_assignment_is_valid :
+    section138_valid_inability_assignment.valid := by
+  simp [ProvincialTemporaryFunctionAssignment.valid,
+    section138_valid_inability_assignment]
+
+/-- Section 138 cannot be used to assign a member's function back to that
+same member as a supposed temporary substitute. -/
+def section138_assignment_to_same_mec : ProvincialTemporaryFunctionAssignment where
+  sourceMEC := 7
+  recipientMEC := 7
+  otherMECAbsent := True
+  otherMECUnableToAct := False
+  functionBelongsToOtherMEC := True
+  assignedToMEC := True
+
+theorem section138_assignment_to_same_mec_is_invalid :
+    ¬ section138_assignment_to_same_mec.valid := by
+  simp [ProvincialTemporaryFunctionAssignment.valid,
+    section138_assignment_to_same_mec]
+
+/-- Section 138 cannot be invoked where the function does not belong to
+the allegedly absent or unable MEC. -/
+def section138_assignment_of_unrelated_function :
+    ProvincialTemporaryFunctionAssignment where
+  sourceMEC := 1
+  recipientMEC := 2
+  otherMECAbsent := True
+  otherMECUnableToAct := False
+  functionBelongsToOtherMEC := False
+  assignedToMEC := True
+
+theorem section138_assignment_of_unrelated_function_is_invalid :
+    ¬ section138_assignment_of_unrelated_function.valid := by
+  simp [ProvincialTemporaryFunctionAssignment.valid,
+    section138_assignment_of_unrelated_function]
+
 /-- Section 139: explicit proof anchors for distinct intervention pathways
 and their notice, review, termination and recovery-plan safeguards. -/
 theorem section139_intervention_requires_municipal_executive_failure
