@@ -950,13 +950,8 @@ theorem section127_referendum_must_follow_national_legislation
     (hReferendum :
       e.function = .callReferendumUnderNationalLegislation) :
     e.referendumInAccordanceWithNationalLegislation := by
-  cases e.function with
-  | assentAndSignProvincialBills => cases hReferendum
-  | referBillToLegislatureForReconsideration => cases hReferendum
-  | referBillToConstitutionalCourt => cases hReferendum
-  | summonExtraordinaryLegislatureSitting => cases hReferendum
-  | appointCommissionOfInquiry => cases hReferendum
-  | callReferendumUnderNationalLegislation => exact h.2
+  cases hReferendum
+  exact h.2
 
 /-- A referendum exercise with a constitutional/legislative source and
 compliance with national legislation is valid. -/
