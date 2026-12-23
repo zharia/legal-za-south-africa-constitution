@@ -456,8 +456,7 @@ theorem section12_positive_state_duty_breach_does_not_alone_establish_damages :
     damageEstablished := False
     causationEstablished := False
   }, ?_⟩
-  simp [Section12PositiveStateProtectionAssessment.contextualReviewComplete,
-    Section12PositiveStateProtectionAssessment.constitutionalBreach,
+  simp [Section12PositiveStateProtectionAssessment.constitutionalBreach,
     Section12PositiveStateProtectionAssessment.delictualDamagesRoute]
 
 theorem section12_delictual_route_keeps_liability_elements_distinct
