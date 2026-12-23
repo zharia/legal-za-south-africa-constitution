@@ -373,21 +373,28 @@ def MunicipalCouncilVote.validBylawDecision
     (v : MunicipalCouncilVote) : Prop :=
   v.passingBylaw →
     v.validDecision ∧
+    v.concernsNonDelegableFunction ∧
     v.votesFor * 2 > v.totalMembers ∧
     v.bylawProcedureSatisfied
+
+theorem municipal_bylaw_is_a_non_delegable_function
+    (v : MunicipalCouncilVote) (h : v.validBylawDecision)
+    (hBylaw : v.passingBylaw) :
+    v.concernsNonDelegableFunction :=
+  (h hBylaw).2.1
 
 theorem municipal_bylaw_vote_requires_majority_of_all_members
     (v : MunicipalCouncilVote) (h : v.validBylawDecision)
     (hBylaw : v.passingBylaw) :
     v.votesFor * 2 > v.totalMembers :=
-  (h hBylaw).2.1
+  (h hBylaw).2.2.1
 
 theorem municipal_bylaw_requires_notice_and_publication
     (v : MunicipalCouncilVote) (h : v.validBylawDecision)
     (hBylaw : v.passingBylaw) :
     v.allMembersGivenReasonableBylawNotice ∧
       v.proposedBylawPublishedForPublicComment :=
-  (h hBylaw).2.2
+  (h hBylaw).2.2.2
 
 
 /-- Ordinary-question countermodel: six of ten members are present and
