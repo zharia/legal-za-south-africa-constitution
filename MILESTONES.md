@@ -4004,3 +4004,13 @@ administrative rules, case law or policy sources were introduced. Section 19
 remains `TARGETED_MODEL_REVIEWED / HISTORICAL_SOURCE_ONLY`; substantive
 interference thresholds and fact-specific section 36 assessment remain open.
 CI pending.
+
+Verification — integrated Lean workflow
+[51318541836](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51318541836)
+passed on commit `c64cc56fb2c03e675a92c72c4fc6e6c67acaf930`.
+All 37 Lean targets built; the 239 Chapter 2 source records, 243 section
+records, 1,700 clause/text records and 1,555-entry PARTIAL remediation queue
+validated; the 101-effect chronological replay across all eighteen enacted
+Constitutional Amendment Acts passed. The six source-heading defects remain
+explicit. The deployment workflow passed pre-check but skipped actual
+publication because `master` is not an allowed deployment branch.
