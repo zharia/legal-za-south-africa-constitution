@@ -1,3 +1,13 @@
+## 23 December 2026 — Section 27(1)(a) independent access-right projections
+
+- Continued from the verified Section 21 checkpoint without replaying earlier work. Inspected the current master history and confirmed that Sections 22–28 had already received subsequent source-bounded audit/model work; the next concrete gap was explicitly recorded in the Section 27 audit and remediation rows.
+- Compared the four Section 27(1)(a) access categories in pinned `en/02.md` with `Section27UniversalSocialRightsEntitlement`. The existing theorem proved the four entitlements only as one conjunction, leaving the audit's stated direct-projection gap.
+- Added four independent Lean theorems for access to health-care services (including reproductive health care), sufficient food, sufficient water, and social security. Each theorem projects only its own limb from the universal person-indexed entitlement.
+- Kept appropriate social assistance conditional on inability to support oneself and dependants; it is not promoted to an unconditional fifth universal access right. Kept the State's subsection (2) measures/resource/progressive-realisation duty and subsection (3) emergency-treatment prohibition separate.
+- Anchored the four new declarations in all six Section 27 Chapter 2 audit rows, the exact remediation-queue mirrors and the Section 27 review-log entry. Updated the gap description: the four universal projections are now proved; substantive standards, legislation, precedent, current-law reconciliation, evidence and factual application remain open.
+- No constitutional source text, amendment replay entry, legal test, or coverage status was changed. All six Section 27 rows remain PARTIAL / HISTORICAL_SOURCE_ONLY pending the outstanding legal and evidential work.
+- Lean CI verification is pending for this increment; no successful build is claimed until the workflow completes.
+
 ## 23 December 2026 — Children’s Act sections 9 and 31 reconciled
 
 - Reviewed the Department of Justice-hosted consolidated Children’s Act text (downloaded 29 May 2025; amendment/commencement table current through 28 May 2025) against the relevant principal-Act provisions. Sections 9 and 31 both commenced on 1 July 2007 and carry no section-specific amendment annotation in that consolidated text. The amendment table identifies the amending Acts and commencement dates, while amendments to other provisions are expressly annotated (for example ss 24 and 45). This supports a bounded finding that no amendment to principal-Act ss 9 or 31 is identified in the listed commenced instruments.
