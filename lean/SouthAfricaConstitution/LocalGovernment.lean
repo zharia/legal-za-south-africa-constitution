@@ -392,6 +392,10 @@ theorem municipal_bylaw_requires_notice_and_publication
 
 /-- A concrete ordinary Council vote can pass by a majority of votes cast
 while failing the stricter all-members majority required for a by-law. -/
+/-- Ordinary-question countermodel: six of ten members are present and
+four vote in favour against two. The quorum and ordinary majority-of-votes-cast
+rules are met. This is deliberately not a by-law decision and not a
+subsection (2) non-delegable matter. -/
 def section160_4_ordinary_majority_not_sufficient_for_bylaw :
     MunicipalCouncilVote :=
   { membersPresent := 6
@@ -399,6 +403,20 @@ def section160_4_ordinary_majority_not_sufficient_for_bylaw :
     votesFor := 4
     votesAgainst := 2
     concernsNonDelegableFunction := False
+    passingBylaw := False
+    allMembersGivenReasonableBylawNotice := True
+    proposedBylawPublishedForPublicComment := True }
+
+/-- The same ballot is separately tested as an attempted by-law passage.
+Because passing by-laws is non-delegable, the all-members majority in
+section 160(3)(b) applies; four votes out of ten are insufficient. -/
+def section160_4_bylaw_attempt_with_same_ballot :
+    MunicipalCouncilVote :=
+  { membersPresent := 6
+    totalMembers := 10
+    votesFor := 4
+    votesAgainst := 2
+    concernsNonDelegableFunction := True
     passingBylaw := True
     allMembersGivenReasonableBylawNotice := True
     proposedBylawPublishedForPublicComment := True }
@@ -413,7 +431,7 @@ theorem section160_4_countermodel_is_valid_ordinary_decision :
   omega
 
 theorem section160_4_countermodel_is_not_valid_bylaw_decision :
-    ¬ section160_4_ordinary_majority_not_sufficient_for_bylaw.validBylawDecision := by
+    ¬ section160_4_bylaw_attempt_with_same_ballot.validBylawDecision := by
   intro h
   have hDecision := h (by trivial)
   have hThreshold : 4 * 2 > 10 := hDecision.2.1
