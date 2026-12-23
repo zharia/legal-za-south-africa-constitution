@@ -711,8 +711,10 @@ structure PremierRemovalConsequences where
 
 def PremierRemovalConsequences.valid
     (r : PremierRemovalConsequences) : Prop :=
-  r.votesFor * 3 ≥ r.totalLegislatureMembers * 2 ∧
+  0 < r.totalLegislatureMembers ∧
+  r.votesFor ≤ r.totalLegislatureMembers ∧
   (r.removed →
+    r.votesFor * 3 ≥ r.totalLegislatureMembers * 2 ∧
     (match r.ground with
     | .seriousViolationOfConstitutionOrLaw | .seriousMisconduct =>
         ¬ r.receivesBenefitsOfOffice ∧ ¬ r.servesInPublicOffice
@@ -726,7 +728,47 @@ theorem section130_serious_violation_or_misconduct_removal_bars_benefits_and_pub
     (hGround : r.ground = .seriousViolationOfConstitutionOrLaw ∨
       r.ground = .seriousMisconduct) :
     ¬ r.receivesBenefitsOfOffice ∧ ¬ r.servesInPublicOffice := by
+  have hConsequences := (h.2.2 hRemoved).2
   cases hGroundValue : r.ground <;> simp_all [PremierRemovalConsequences.valid]
+
+theorem section130_consequence_model_requires_two_thirds_only_when_removed
+    (r : PremierRemovalConsequences) (h : r.valid)
+    (hRemoved : r.removed) :
+    r.votesFor * 3 ≥ r.totalLegislatureMembers * 2 :=
+  (h.2.2 hRemoved).1
+
+/-- A failed or abandoned removal vote does not itself trigger the
+section 130(4) benefit and public-office bars. -/
+def section130_no_removal_below_two_thirds_is_valid :
+    PremierRemovalConsequences where
+  votesFor := 1
+  totalLegislatureMembers := 10
+  ground := .inabilityToPerformFunctions
+  removed := False
+  receivesBenefitsOfOffice := True
+  servesInPublicOffice := True
+
+theorem section130_no_removal_below_two_thirds_is_valid_proof :
+    section130_no_removal_below_two_thirds_is_valid.valid := by
+  simp [PremierRemovalConsequences.valid,
+    section130_no_removal_below_two_thirds_is_valid]
+
+/-- An actual removal cannot occur on a vote below the constitutional
+two-thirds threshold, even if the section 130(4) consequences are otherwise
+satisfied. -/
+def section130_removal_below_two_thirds_is_invalid :
+    PremierRemovalConsequences where
+  votesFor := 1
+  totalLegislatureMembers := 10
+  ground := .seriousMisconduct
+  removed := True
+  receivesBenefitsOfOffice := False
+  servesInPublicOffice := False
+
+theorem section130_removal_below_two_thirds_is_invalid_proof :
+    ¬ section130_removal_below_two_thirds_is_invalid.valid := by
+  simp [PremierRemovalConsequences.valid,
+    section130_removal_below_two_thirds_is_invalid]
 
 /-- Section 131: Acting Premier succession and oath conditions. -/
 inductive ActingPremierSource where
