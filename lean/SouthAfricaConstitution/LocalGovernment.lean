@@ -693,6 +693,7 @@ inductive MunicipalRegulatingSphere where
 structure MunicipalExecutiveAuthorityRegulation where
   sphere : MunicipalRegulatingSphere
   matterListedInSchedules4And5 : Prop
+  aimsToEnsureEffectiveMunicipalFunctionPerformance : Prop
   regulatesExerciseOfMunicipalExecutiveAuthorityUnderSection156_1 : Prop
   legislativeRegulatoryAuthorityExists : Prop
   executiveRegulatoryAuthorityExists : Prop
@@ -701,6 +702,7 @@ structure MunicipalExecutiveAuthorityRegulation where
 def MunicipalExecutiveAuthorityRegulation.permitted
     (r : MunicipalExecutiveAuthorityRegulation) : Prop :=
   r.matterListedInSchedules4And5 ∧
+  r.aimsToEnsureEffectiveMunicipalFunctionPerformance ∧
   r.regulatesExerciseOfMunicipalExecutiveAuthorityUnderSection156_1 ∧
   r.legislativeRegulatoryAuthorityExists ∧
   r.executiveRegulatoryAuthorityExists ∧
@@ -711,8 +713,9 @@ def MunicipalExecutiveAuthorityRegulation.permitted
 theorem section155_7_regulatory_authority_is_limited_to_schedules4_and5_and_municipal_executive_authority
     (r : MunicipalExecutiveAuthorityRegulation) (h : r.permitted) :
     r.matterListedInSchedules4And5 ∧
+      r.aimsToEnsureEffectiveMunicipalFunctionPerformance ∧
       r.regulatesExerciseOfMunicipalExecutiveAuthorityUnderSection156_1 :=
-  ⟨h.1, h.2.1⟩
+  ⟨h.1, h.2.1, h.2.2.1⟩
 
 theorem section155_7_national_regulation_is_subject_to_section44
     (r : MunicipalExecutiveAuthorityRegulation) (h : r.permitted)
