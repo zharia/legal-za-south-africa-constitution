@@ -625,7 +625,7 @@ theorem section125_2c_requires_assignment_by_act_of_parliament
 theorem section125_2c_administration_occurs_within_province
     (a : ProvincialAdministrationOfAssignedNationalLegislation)
     (h : a.valid) :
-    a.administrationPerformedWithinProvince := h.2.2.2.2.2
+    a.administrationPerformedWithinProvince := h.2.2.2.2
 
 /-- A valid section 125(2)(c) case: out-of-schedule national legislation
 is assigned to the provincial executive by an Act and administered in the
