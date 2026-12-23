@@ -2820,3 +2820,41 @@ not determine the legal scope of every reproductive decision, the effect of
 consent/capacity, statutory eligibility, reproductive healthcare duties,
 third-party interests, section 36 proportionality, remedies or the
 fact-specific application of any statutory scheme.
+
+
+## Section 12(2)(b) — security in and control over the body
+
+The model gives separate predicates to bodily security (protection against
+intrusion into the claimant's body) and bodily control (interference with the
+claimant's ability to exercise autonomy over their own body). The distinction
+is consistent with the text and the separate treatment of sections 12(2)(a)
+and (b) in *AB*; the *AB* judgments must still be read with their majority /
+minority attribution recorded above.
+
+Consent, capacity and voluntariness, a lawful basis, and section 36
+justification are separate fields. The model does not treat every
+non-consensual bodily intervention as automatically unlawful, nor does it
+treat the existence of a statutory basis as sufficient proof of constitutional
+justification. Section 12(2)(c)'s express informed-consent protection for
+medical or scientific experiments remains a distinct clause and is not
+imported wholesale into every section 12(2)(b) bodily intervention.
+
+Proof anchors:
+- `section12_2b_interference_requires_claimant_body_and_security_or_control`
+- `section12_2b_security_and_control_can_be_independently_engaged`
+- `section12_2b_absence_of_consent_is_not_the_entire_justification_analysis`
+- `section12_2b_lawful_basis_alone_does_not_establish_justification`
+
+Authority anchors: *AB and Another v Minister of Social Development* [2016]
+ZACC 43 (majority, Nkabinde J, paras 307–316; minority, Khampepe J, paras
+70–72); *S v Orrie and Another* [2003] ZAWCHC 63, particularly paras 13–17
+(on statutory authority and the constitutional treatment of non-consensual
+blood sampling; the judgment's reasoning is not elevated to Constitutional
+Court authority). The National Health Act 61 of 2003 and its consent,
+health-user-rights and treatment provisions require separate current-text
+reconciliation before the model is applied to clinical treatment.
+
+Section 12(2)(b) remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not
+decide the full scope of bodily autonomy, medical decision-making capacity,
+emergency treatment, refusal of treatment, statutory authorisation, section
+36 proportionality, or fact-specific application.
