@@ -2277,6 +2277,112 @@ def ProvincialLocalGovernmentIntervention.valid
 
 /-- A timely Ministerial disapproval terminates a continuing
 subsection (1)(b) intervention. -/
+/-- At day 27, the subsection (1)(b) intervention may continue while
+the Minister's 28-day approval period has not expired, even if approval
+has not yet been obtained. -/
+def section139_continues_before_28_day_deadline : ProvincialInterventionContinuation where
+  daysSinceInterventionStarted := 27
+  interventionContinues := True
+  ministerDisapprovedWithin28Days := False
+  ministerApprovalObtained := False
+  ncopDisapprovedWithin180Days := False
+  ncopApprovalObtained := False
+  councilReviewsInterventionRegularly := True
+  councilHasPowerToRecommendMeasures := True
+
+theorem section139_continues_before_28_day_deadline_is_valid :
+    section139_continues_before_28_day_deadline.valid := by
+  simp [ProvincialInterventionContinuation.valid,
+    section139_continues_before_28_day_deadline]
+
+/-- A disapproved intervention may remain as a historical record after
+it has ended; termination does not erase its history. -/
+def section139_ended_after_minister_disapproval : ProvincialInterventionContinuation where
+  daysSinceInterventionStarted := 20
+  interventionContinues := False
+  ministerDisapprovedWithin28Days := True
+  ministerApprovalObtained := False
+  ncopDisapprovedWithin180Days := False
+  ncopApprovalObtained := False
+  councilReviewsInterventionRegularly := False
+  councilHasPowerToRecommendMeasures := True
+
+theorem section139_ended_after_minister_disapproval_is_valid :
+    section139_ended_after_minister_disapproval.valid := by
+  simp [ProvincialInterventionContinuation.valid,
+    section139_ended_after_minister_disapproval]
+
+/-- A continuing intervention cannot pass the end of the 28-day period
+without Ministerial approval. -/
+def section139_continues_after_28_days_without_approval :
+    ProvincialInterventionContinuation where
+  daysSinceInterventionStarted := 28
+  interventionContinues := True
+  ministerDisapprovedWithin28Days := False
+  ministerApprovalObtained := False
+  ncopDisapprovedWithin180Days := False
+  ncopApprovalObtained := False
+  councilReviewsInterventionRegularly := True
+  councilHasPowerToRecommendMeasures := True
+
+theorem section139_continues_after_28_days_without_approval_is_invalid :
+    ¬ section139_continues_after_28_days_without_approval.valid := by
+  simp [ProvincialInterventionContinuation.valid,
+    section139_continues_after_28_days_without_approval]
+
+/-- A continuing intervention must end upon timely NCOP disapproval,
+even before the 180-day approval deadline. -/
+def section139_continues_after_ncop_disapproval :
+    ProvincialInterventionContinuation where
+  daysSinceInterventionStarted := 150
+  interventionContinues := True
+  ministerDisapprovedWithin28Days := False
+  ministerApprovalObtained := True
+  ncopDisapprovedWithin180Days := True
+  ncopApprovalObtained := False
+  councilReviewsInterventionRegularly := True
+  councilHasPowerToRecommendMeasures := True
+
+theorem section139_continues_after_ncop_disapproval_is_invalid :
+    ¬ section139_continues_after_ncop_disapproval.valid := by
+  simp [ProvincialInterventionContinuation.valid,
+    section139_continues_after_ncop_disapproval]
+
+/-- A continuing intervention cannot pass day 180 without NCOP approval. -/
+def section139_continues_after_180_days_without_ncop_approval :
+    ProvincialInterventionContinuation where
+  daysSinceInterventionStarted := 180
+  interventionContinues := True
+  ministerDisapprovedWithin28Days := False
+  ministerApprovalObtained := True
+  ncopDisapprovedWithin180Days := False
+  ncopApprovalObtained := False
+  councilReviewsInterventionRegularly := True
+  councilHasPowerToRecommendMeasures := True
+
+theorem section139_continues_after_180_days_without_ncop_approval_is_invalid :
+    ¬ section139_continues_after_180_days_without_ncop_approval.valid := by
+  simp [ProvincialInterventionContinuation.valid,
+    section139_continues_after_180_days_without_ncop_approval]
+
+/-- At day 28, Ministerial approval permits continuation while the
+separate 180-day NCOP period is still running. -/
+def section139_minister_approved_before_ncop_deadline :
+    ProvincialInterventionContinuation where
+  daysSinceInterventionStarted := 28
+  interventionContinues := True
+  ministerDisapprovedWithin28Days := False
+  ministerApprovalObtained := True
+  ncopDisapprovedWithin180Days := False
+  ncopApprovalObtained := False
+  councilReviewsInterventionRegularly := True
+  councilHasPowerToRecommendMeasures := True
+
+theorem section139_minister_approved_before_ncop_deadline_is_valid :
+    section139_minister_approved_before_ncop_deadline.valid := by
+  simp [ProvincialInterventionContinuation.valid,
+    section139_minister_approved_before_ncop_deadline]
+
 theorem section139_intervention_must_end_after_minister_disapproval
     (c : ProvincialInterventionContinuation) (h : c.valid)
     (hDisapproval : c.ministerDisapprovedWithin28Days) :
