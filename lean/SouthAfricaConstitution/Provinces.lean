@@ -1778,6 +1778,134 @@ theorem section133_passed_provincial_constitution_but_noncompliant_council_is_in
   simp [ProvincialExecutiveCouncilGovernance.valid,
     section133_passed_provincial_constitution_but_noncompliant_council]
 
+/-- Section 134: the outgoing Executive Council remains competent
+through the transition after an election until the newly elected Premier
+assumes office. -/
+def section134_transition_council_remains_competent :
+    ProvincialExecutiveCouncilGovernance where
+  members := List.replicate 5 ⟨True, True, True, True, True, True⟩
+  powersAndFunctionsAssignedByPremier := True
+  premierMayDismissMembers := True
+  collectivelyAccountableToLegislature := True
+  actsInAccordanceWithConstitution := True
+  provincialConstitutionHasBeenPassed := True
+  actsInAccordanceWithProvincialConstitution := True
+  fullAndRegularReports := True
+  provincialLegislatureElectionHeld := True
+  newlyElectedPremierHasAssumedOffice := False
+  executiveCouncilContinues := True
+  compliesWithNationalEthicsCode := True
+  undertakesNoOtherPaidWork := True
+  avoidsConflictAndInconsistentConduct := True
+  doesNotImproperlyEnrichSelfOrOthers := True
+
+theorem section134_transition_council_remains_competent_is_valid :
+    section134_transition_council_remains_competent.valid := by
+  simp [ProvincialExecutiveCouncilGovernance.valid,
+    section134_transition_council_remains_competent]
+
+/-- Once the newly elected Premier has assumed office, section 134 no
+longer requires the outgoing Executive Council to continue. -/
+def section134_new_premier_assumed_outgoing_council_ended :
+    ProvincialExecutiveCouncilGovernance where
+  members := List.replicate 5 ⟨True, True, True, True, True, True⟩
+  powersAndFunctionsAssignedByPremier := True
+  premierMayDismissMembers := True
+  collectivelyAccountableToLegislature := True
+  actsInAccordanceWithConstitution := True
+  provincialConstitutionHasBeenPassed := True
+  actsInAccordanceWithProvincialConstitution := True
+  fullAndRegularReports := True
+  provincialLegislatureElectionHeld := True
+  newlyElectedPremierHasAssumedOffice := True
+  executiveCouncilContinues := False
+  compliesWithNationalEthicsCode := True
+  undertakesNoOtherPaidWork := True
+  avoidsConflictAndInconsistentConduct := True
+  doesNotImproperlyEnrichSelfOrOthers := True
+
+theorem section134_new_premier_assumed_outgoing_council_ended_is_valid :
+    section134_new_premier_assumed_outgoing_council_ended.valid := by
+  simp [ProvincialExecutiveCouncilGovernance.valid,
+    section134_new_premier_assumed_outgoing_council_ended]
+
+/-- An outgoing Executive Council cannot cease functioning in the
+post-election interval before the newly elected Premier assumes office. -/
+def section134_transition_council_wrongly_ceases :
+    ProvincialExecutiveCouncilGovernance where
+  members := List.replicate 5 ⟨True, True, True, True, True, True⟩
+  powersAndFunctionsAssignedByPremier := True
+  premierMayDismissMembers := True
+  collectivelyAccountableToLegislature := True
+  actsInAccordanceWithConstitution := True
+  provincialConstitutionHasBeenPassed := True
+  actsInAccordanceWithProvincialConstitution := True
+  fullAndRegularReports := True
+  provincialLegislatureElectionHeld := True
+  newlyElectedPremierHasAssumedOffice := False
+  executiveCouncilContinues := False
+  compliesWithNationalEthicsCode := True
+  undertakesNoOtherPaidWork := True
+  avoidsConflictAndInconsistentConduct := True
+  doesNotImproperlyEnrichSelfOrOthers := True
+
+theorem section134_transition_council_wrongly_ceases_is_invalid :
+    ¬ section134_transition_council_wrongly_ceases.valid := by
+  simp [ProvincialExecutiveCouncilGovernance.valid,
+    section134_transition_council_wrongly_ceases]
+
+/-- A MEC who has not yet begun performing functions need not already
+have taken the section 135 oath. -/
+def section135_mec_not_yet_started_functions :
+    ProvincialExecutiveCouncilGovernance where
+  members := List.replicate 4 ⟨True, True, True, True, False, False⟩ ++
+    [⟨True, True, True, True, False, False⟩]
+  powersAndFunctionsAssignedByPremier := True
+  premierMayDismissMembers := True
+  collectivelyAccountableToLegislature := True
+  actsInAccordanceWithConstitution := True
+  provincialConstitutionHasBeenPassed := True
+  actsInAccordanceWithProvincialConstitution := True
+  fullAndRegularReports := True
+  provincialLegislatureElectionHeld := False
+  newlyElectedPremierHasAssumedOffice := False
+  executiveCouncilContinues := False
+  compliesWithNationalEthicsCode := True
+  undertakesNoOtherPaidWork := True
+  avoidsConflictAndInconsistentConduct := True
+  doesNotImproperlyEnrichSelfOrOthers := True
+
+theorem section135_mec_not_yet_started_functions_is_valid :
+    section135_mec_not_yet_started_functions.valid := by
+  simp [ProvincialExecutiveCouncilGovernance.valid,
+    section135_mec_not_yet_started_functions]
+
+/-- A MEC who begins performing functions without first taking the
+Schedule 2 oath or affirmation violates section 135. -/
+def section135_mec_begins_without_oath :
+    ProvincialExecutiveCouncilGovernance where
+  members := List.replicate 4 ⟨True, True, True, True, True, True⟩ ++
+    [⟨True, True, True, True, True, False⟩]
+  powersAndFunctionsAssignedByPremier := True
+  premierMayDismissMembers := True
+  collectivelyAccountableToLegislature := True
+  actsInAccordanceWithConstitution := True
+  provincialConstitutionHasBeenPassed := True
+  actsInAccordanceWithProvincialConstitution := True
+  fullAndRegularReports := True
+  provincialLegislatureElectionHeld := False
+  newlyElectedPremierHasAssumedOffice := False
+  executiveCouncilContinues := False
+  compliesWithNationalEthicsCode := True
+  undertakesNoOtherPaidWork := True
+  avoidsConflictAndInconsistentConduct := True
+  doesNotImproperlyEnrichSelfOrOthers := True
+
+theorem section135_mec_begins_without_oath_is_invalid :
+    ¬ section135_mec_begins_without_oath.valid := by
+  simp [ProvincialExecutiveCouncilGovernance.valid,
+    section135_mec_begins_without_oath]
+
 theorem section132_premier_assigns_functions_and_may_dismiss
     (c : ProvincialExecutiveCouncilGovernance)
     (h : c.valid) :
