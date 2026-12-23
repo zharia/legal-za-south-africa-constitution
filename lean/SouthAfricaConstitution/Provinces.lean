@@ -1573,7 +1573,6 @@ def section132_five_mec_council : ProvincialExecutiveCouncilGovernance where
   provincialLegislatureElectionHeld := False
   newlyElectedPremierHasAssumedOffice := False
   executiveCouncilContinues := False
-  councilContinuesAfterElectionUntilNewPremierAssumes := True
   compliesWithNationalEthicsCode := True
   undertakesNoOtherPaidWork := True
   avoidsConflictAndInconsistentConduct := True
@@ -1598,7 +1597,6 @@ def section132_four_mec_council : ProvincialExecutiveCouncilGovernance where
   provincialLegislatureElectionHeld := False
   newlyElectedPremierHasAssumedOffice := False
   executiveCouncilContinues := False
-  councilContinuesAfterElectionUntilNewPremierAssumes := True
   compliesWithNationalEthicsCode := True
   undertakesNoOtherPaidWork := True
   avoidsConflictAndInconsistentConduct := True
@@ -1622,7 +1620,6 @@ def section132_eleven_mec_council : ProvincialExecutiveCouncilGovernance where
   provincialLegislatureElectionHeld := False
   newlyElectedPremierHasAssumedOffice := False
   executiveCouncilContinues := False
-  councilContinuesAfterElectionUntilNewPremierAssumes := True
   compliesWithNationalEthicsCode := True
   undertakesNoOtherPaidWork := True
   avoidsConflictAndInconsistentConduct := True
@@ -1647,7 +1644,6 @@ def section132_non_legislator_mec_council : ProvincialExecutiveCouncilGovernance
   provincialLegislatureElectionHeld := False
   newlyElectedPremierHasAssumedOffice := False
   executiveCouncilContinues := False
-  councilContinuesAfterElectionUntilNewPremierAssumes := True
   compliesWithNationalEthicsCode := True
   undertakesNoOtherPaidWork := True
   avoidsConflictAndInconsistentConduct := True
@@ -1672,7 +1668,6 @@ def section132_unappointed_mec_council : ProvincialExecutiveCouncilGovernance wh
   provincialLegislatureElectionHeld := False
   newlyElectedPremierHasAssumedOffice := False
   executiveCouncilContinues := False
-  councilContinuesAfterElectionUntilNewPremierAssumes := True
   compliesWithNationalEthicsCode := True
   undertakesNoOtherPaidWork := True
   avoidsConflictAndInconsistentConduct := True
@@ -1698,7 +1693,6 @@ def section133_member_not_responsible_council : ProvincialExecutiveCouncilGovern
   provincialLegislatureElectionHeld := False
   newlyElectedPremierHasAssumedOffice := False
   executiveCouncilContinues := False
-  councilContinuesAfterElectionUntilNewPremierAssumes := True
   compliesWithNationalEthicsCode := True
   undertakesNoOtherPaidWork := True
   avoidsConflictAndInconsistentConduct := True
@@ -1724,7 +1718,6 @@ def section133_member_not_individually_accountable_council :
   provincialLegislatureElectionHeld := False
   newlyElectedPremierHasAssumedOffice := False
   executiveCouncilContinues := False
-  councilContinuesAfterElectionUntilNewPremierAssumes := True
   compliesWithNationalEthicsCode := True
   undertakesNoOtherPaidWork := True
   avoidsConflictAndInconsistentConduct := True
@@ -1750,7 +1743,6 @@ def section133_no_provincial_constitution_council :
   provincialLegislatureElectionHeld := False
   newlyElectedPremierHasAssumedOffice := False
   executiveCouncilContinues := False
-  councilContinuesAfterElectionUntilNewPremierAssumes := True
   compliesWithNationalEthicsCode := True
   undertakesNoOtherPaidWork := True
   avoidsConflictAndInconsistentConduct := True
@@ -1776,7 +1768,6 @@ def section133_passed_provincial_constitution_but_noncompliant_council :
   provincialLegislatureElectionHeld := False
   newlyElectedPremierHasAssumedOffice := False
   executiveCouncilContinues := False
-  councilContinuesAfterElectionUntilNewPremierAssumes := True
   compliesWithNationalEthicsCode := True
   undertakesNoOtherPaidWork := True
   avoidsConflictAndInconsistentConduct := True
