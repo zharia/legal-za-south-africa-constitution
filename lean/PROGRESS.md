@@ -3881,3 +3881,24 @@ validated; and the 101-effect chronological replay across all eighteen
 enacted Constitutional Amendment Acts passed. Six source-heading defects
 remain explicit. Deployment pre-check passed but publication was skipped
 because `master` is not an allowed deployment branch.
+
+## 23 December 2026 — Section 21 movement-rights audit refinement
+
+Continued from the existing universal model and compact person-record
+projection. Preserved the constitutional distinction between rights held
+by everyone (freedom of movement and leaving the Republic) and rights held
+by citizens (entry, remaining, residence anywhere in the Republic and a
+passport).
+
+Added a four-entry catalogue corresponding to the four numbered limbs of
+section 21, with cardinality, duplicate-free and constructor-coverage
+proofs. Added `Section21MovementLimitationAssessment` to connect prima
+facie interference with a listed section 21 entitlement to the shared
+typed section 36 assessment, without changing the holder conditions.
+
+Updated the existing Section 21 review-log row, theorem-dependency map and
+guard, and the progress/milestone records. No immigration, border-control,
+citizenship or passport legislation, case law or external doctrine was
+introduced. Section 21 remains `TARGETED_MODEL_REVIEWED /
+HISTORICAL_SOURCE_ONLY`; substantive interference thresholds and
+fact-specific section 36 assessment remain open. CI pending.
