@@ -5484,3 +5484,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated the two section 141 audit rows and the section 142 audit row; synchronized all three corresponding remediation-queue records.
 - Source: Department of Justice and Constitutional Development, Constitution, sections 141(1)–(2) and 142, https://www.justice.gov.za/legislation/constitution/chp06.html (accessed 23 December 2026).
 - Code commit: 7e98bd17d227ce73c09e6d50863766b92d3f13cd. Audit commit: f9771ea3320dcdf900f2a6c0cd1665c44164bbaf. Queue commit: 343554c4b1cc0d1dde350bd41acaed4caeee4002. Exact-head CI pending.
+
+
+## 23 December 2026 — Sections 144–145: certification, assent and commencement gates
+
+- Added an explicit `ProvincialConstitutionProcedure.lawHasTakenEffect` predicate. The prior procedure model recorded Constitutional Court certifications, Premier assent/signature, Gazette publication and commencement as separate required fields, but did not expose their cumulative legal-effect gate as a single derived rule.
+- The new predicate requires both section 144(2) certifications, Premier assent and signature under section 145(1), Gazette publication under section 145(2), and the applicable commencement condition. Added projection theorems for both certification requirements and for the subsequent assent/publication/commencement sequence.
+- Added two countermodels: certification under section 144(2)(a) without certification under 144(2)(b) cannot pass the gate; and a fully certified and signed text that has not been published has not yet taken effect. The model does not treat certification alone as enactment or commencement.
+- Updated all four section 144 and all three section 145 audit rows, and synchronized all seven corresponding remediation-queue records.
+- Source: Department of Justice and Constitutional Development, Constitution, sections 144–145, https://www.justice.gov.za/legislation/constitution/chp06.html (accessed 23 December 2026).
+- Code commit: 5f1025663f100c1c3038043909e615789771f12d. Audit commit: f208a80ac426147e537c08856c7e82f5c1eb8248. Queue commit: a022e379cd44de770755809d254ce3e977ca9497. Exact-head CI pending.
