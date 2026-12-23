@@ -1541,12 +1541,31 @@ def LegislativeConflict.ncopApprovalCondition
   c.ncopApprovalObtained ∨
   (¬ c.ncopDecisionReached ∧ c.daysSinceFirstNCOPSitting ≥ 30)
 
-def LegislativeConflict.nationalLawPrevails
+def LegislativeConflict.subsection2GroundApplies
+    (c : LegislativeConflict) : Prop :=
+  c.nationalLegislationAppliesUniformly ∧
+  c.groundApplies ∧
+  (match c.ground with
+   | .provincialIndividualRegulationIneffective
+   | .nationalUniformityAndNormsFrameworksOrPoliciesRequired
+   | .nationalSecurity
+   | .economicUnity
+   | .commonMarketMobility
+   | .crossBoundaryEconomicActivity
+   | .equalOpportunityOrAccessToGovernmentServices
+   | .environmentalProtection => True
+   | .unreasonableProvincialPrejudiceToOtherProvinceOrCountry
+   | .impedesNationalEconomicPolicy => False)
+
+def LegislativeConflict.subsection3GroundApplies
     (c : LegislativeConflict) : Prop :=
   c.groundApplies ∧
-  (c.nationalLegislationAppliesUniformly ∨
-    c.ground = .unreasonableProvincialPrejudiceToOtherProvinceOrCountry ∨
-    c.ground = .impedesNationalEconomicPolicy) ∧
+  (c.ground = .unreasonableProvincialPrejudiceToOtherProvinceOrCountry ∨
+    c.ground = .impedesNationalEconomicPolicy)
+
+def LegislativeConflict.nationalLawPrevails
+    (c : LegislativeConflict) : Prop :=
+  (c.subsection2GroundApplies ∨ c.subsection3GroundApplies) ∧
   (¬ c.lawMadeUnderActOfParliamentOrProvincialAct ∨
     c.ncopApprovalCondition)
 
@@ -1560,8 +1579,12 @@ def LegislativeConflict.necessityDisputeProperlyConsidered
   c.courtMustResolveNecessityDispute →
     c.courtGivesDueRegardToNCOPDecision
 
+/-- Section 146(5): the provincial rule is keyed to the absence of both
+subsection (2) and subsection (3) substantive grounds, not to the failure
+of the national law's separate NCOP approval condition. -/
 def LegislativeConflict.provincialLawPrevails
-    (c : LegislativeConflict) : Prop := ¬ c.nationalLawPrevails
+    (c : LegislativeConflict) : Prop :=
+  ¬ c.subsection2GroundApplies ∧ ¬ c.subsection3GroundApplies
 
 /-- Sections 148–150: unresolved conflict, temporary inoperability and
 conflict-avoiding interpretation are conditional judicial rules. Section 149
