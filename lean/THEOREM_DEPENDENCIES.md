@@ -1179,7 +1179,7 @@ This is a structural type audit, not a conclusion about the legal meaning of "St
 
 ## Section 9: actor-bound clause-specific claim layer (23 December 2026)
 
-Added `Section9ActorBoundGroundedClaim`. Unlike the earlier generic integrated claim, this record stores an actor-classification function keyed by the person identity and obtains the discriminator's classification by applying that function to the actual discriminator. The State and subsection (4) routes can therefore no longer be supplied by an unrelated actor classification.
+Added `Section9ActorBoundGroundedClaim`. Unlike the earlier generic integrated claim, this record stores one explicit discriminatorActor classification as part of the case-specific claim. It does not carry a free-standing classification function over every person; only the classification relevant to the identified discriminator is represented.
 
 Added distinct `Section9ThreeGroundedClaim` and `Section9FourGroundedClaim` wrappers. Each requires its own route proof. Both reuse the same per-ground Harksen/fairness assessments, while their prohibited predicates remain route-specific. The shared unfair-discrimination condition still requires one and the same assessment to establish discrimination and unfairness.
 
@@ -1193,3 +1193,16 @@ Proof anchors:
 - `section9_grounded_no_person_route_no_section9_four_prohibition`
 
 This is an additional grounded claim layer, not a silent rewrite of the legacy wrappers or the earlier integrated abstraction. The actor-classification function is an explicit legal input; the model does not determine whether a real actor is the State or a person for subsection (4). Nor does this layer decide evidential sufficiency, horizontal applicability, or substantive unfairness. The section-specific wrappers are the preferred representation for new Section 9(3) and 9(4) claims; the generic integrated type remains useful for comparative route reasoning but does not itself bind actor classification to discriminator identity.
+
+
+### Section 9(4) and section 8(2): actor classification and horizontal extent (23 December 2026)
+
+Refined the actor-bound record: Section9ActorBoundGroundedClaim now stores a single discriminatorActor : DiscriminationActor alongside the discriminator identity. This avoids representing a whole-person classification function when the claim needs only the classification of the named discriminator. The generic Section9IntegratedClaim remains unchanged and is still explicitly non-canonical for actor identity binding.
+
+The section 9(4) person route and section 8(2) horizontal applicability are now separate predicates. prohibitedOnPersonRoute expresses the section 9(4) route and same-ground unfair-discrimination condition. enforceableOnPersonRoute additionally requires the actor's case-specific section8TwoHorizontalApplicability finding. This avoids treating natural/juristic person status as sufficient to prove that a particular right binds that actor to a particular extent, while also avoiding silently making section 8(2) a universal extra element of the section 9(4) prohibition definition.
+
+New proof anchors:
+- section9_four_person_status_does_not_entail_section8_two_applicability
+- section9_four_prohibition_route_is_distinct_from_section8_two_extent
+
+This is a structural separation, not a determination of horizontal applicability in any particular dispute. The section 8(2) conclusion remains a case-specific legal assessment informed by the nature of the right and the nature of the duty it imposes. No Section 9 clause audit status is promoted.
