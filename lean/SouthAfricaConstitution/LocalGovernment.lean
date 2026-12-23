@@ -1785,6 +1785,7 @@ theorem section157_council_composition_is_nonempty
     (c : MunicipalCouncilComposition) (e : MunicipalCouncilElectoralSystem)
     (h : c.validWithElectoralSystem e) :
     c.electedMembers + c.appointedMembers > 0 := by
+  have hElected := h.1
   omega
 
 /-- Section 157(2)–(3): the national electoral framework must provide
@@ -2138,9 +2139,11 @@ theorem section159_election_due_within_ninety_days
 followed a section 139 intervention. -/
 theorem section159_continuity_excludes_section139_dissolution
     (e : MunicipalCouncilElectionCycle) (h : e.valid)
-    (hNotIntervention : ¬ e.dissolvedFollowingSection139Intervention) :
+    (hEnd : e.dissolutionOrTermExpiry)
+    (hNotIntervention : ¬ e.dissolvedFollowingSection139Intervention)
+    (hNoSuccessor : ¬ e.successorCouncilDeclaredElected) :
     e.councilContinuesUntilNewCouncilDeclared :=
-  h.2.2 hNotIntervention
+  h.2.2 ⟨hEnd, hNotIntervention, hNoSuccessor⟩
 
 /-! ## Direct proof anchors for Sections 161–164 -/
 
