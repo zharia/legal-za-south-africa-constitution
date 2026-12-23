@@ -94,7 +94,7 @@ with all later amendments and precedent.
 
 **Primary Gazette texts:** [Twelfth Amendment Act of 2005](https://www.justice.gov.za/legislation/acts/const12th-2005gg.pdf); [Thirteenth Amendment Act 23 of 2007](https://www.justice.gov.za/legislation/acts/const13th-2007gg.pdf); [Fourteenth Amendment Act of 2008](https://www.justice.gov.za/legislation/acts/const14th_2008gg.pdf); [Fifteenth Amendment Act of 2008](https://www.justice.gov.za/legislation/acts/const15th_2008gg.pdf); [Sixteenth Amendment Act of 2009](https://www.justice.gov.za/legislation/acts/const16th_2009gg.pdf); [Seventeenth Amendment Act of 2012](https://www.justice.gov.za/legislation/acts/const17th_2013gg36128no72.pdf). Commencement findings are cross-checked against the Department of Justice amendment chronology and the cited proclamation where required.
 
-**Model impact:** All eighteen enacted amendment instruments now have a provision-level source audit in this register. That does not mean the formal model is current-law complete. The amendment chain must be replayed in order, especially where later instruments delete or replace earlier amendments. The floor-crossing framework is historical and was abolished by the Fourteenth and Fifteenth Amendments. Schedule 1A depends on external map notices and boundary instruments; the Act-level map references alone do not supply machine-usable geospatial geometry. The Seventeenth Amendment changes the judicial structure and jurisdiction and must be reconciled with later implementing legislation and case law.
+**Model impact:** All eighteen enacted amendment instruments now have a provision-level source audit in this register. That does not mean the formal model is current-law complete. The amendment chain must be replayed in order, especially where later instruments delete or replace earlier amendments. The floor-crossing framework is historical and was abolished by the Fourteenth and Fifteenth Amendments. Schedule 1A depends on external map notices and boundary instruments; the Act-level map references alone do not supply machine-usable geospatial geometry. The Seventeenth Amendment changes the constitutional text in sections 165–170, 172, 173, 175 and 178; its complete amendment lineage must be reconciled against the enacted amendment chain.
 
 ## Completed instrument audit: Eighteenth Amendment Act 3 of 2023
 
@@ -108,7 +108,7 @@ with all later amendments and precedent.
 | Commencement clause, s 2 | Commencement on a date fixed by presidential proclamation in the Gazette |
 | Proclamation | Notice 321 of 2026, GG 54901, published 26 June 2026; operative words: commencement with immediate effect |
 | Erratum | Notice 324 of 2026, GG 54933, 2 July 2026; supplies signature details and says signed at Pretoria on 26 March 2026 |
-| Date conclusion | The Gazette erratum (Notice 324, GG 54933) corrects the omitted signature details and expressly records that the President signed Proclamation 321 at Pretoria on 26 March 2026. The proclamation itself was published in GG 54901 on 26 June 2026 and states commencement "with immediate effect". The DOJ Acts index records 26 March 2026; the Government notice catalogue dates the published proclamation 26 June 2026. The corrected signature date is now established as 26 March; whether the statutory phrase "by proclamation in the Gazette" makes the commencement legally effective on signature or publication remains a question of legal construction. The amended text was operative no later than 26 June 2026. |
+| Source-date record | Erratum 324 records signature on 26 March 2026; Proclamation 321 was published in GG 54901 on 26 June 2026 and states "with immediate effect"; the DOJ Acts index records commencement as 26 March 2026. These source facts are preserved separately. No date is selected by this text-only audit. |
 | Savings / transition | No separate saving or transitional provision appears in Act 3 of 2023 |
 | Lean treatment | `OfficialLanguage`, `officialLanguages`, `official_languages_count`, `LanguageBoardMandate` and `section6BoardResponsibilities`; the historical corpus is preserved unchanged |
 | Regression | `official_languages_count : officialLanguages.length = 12` |
@@ -116,7 +116,7 @@ with all later amendments and precedent.
 
 **Primary sources:** [Act 3 of 2023, GG 49041](https://www.justice.gov.za/constitution/docs/2023-003-Constitution18thAmendment-gg49041-GoN3730-27Jul2023.pdf); [Proclamation 321, GG 54901](https://www.gov.za/sites/default/files/gcis_document/202607/54901gon321.pdf); [Erratum 324, GG 54933](https://www.justice.gov.za/legislation/notices/2026/20260702-g54933-gon324-Constitution-18th-Amendment-Act-commencement.pdf); [DOJ Acts index](https://www.justice.gov.za/legislation/acts/acts_full.html).
 
-This completes provision-level text audits for all eighteen enacted instruments (First–Seventeenth and Eighteenth). All eighteen instrument texts have provision-level audit entries; the remaining work is chronological model reconciliation, current-law validation and independent legal review. and the Eighteenth Amendment commencement-date issue remain open.
+All eighteen enacted instruments have provision-level source-audit entries. Remaining work is exact source-byte/hash acquisition, provision-by-provision reconstruction of the full amendment chain, date-indexed historical text states, and reconciliation of express transitional and savings text.
 
 ## Instrument audit completion versus model reconciliation
 
@@ -143,41 +143,27 @@ complete semantic model or that the full amendment chain has been replayed.
 
 ## Special case: Eighteenth Amendment
 
-The Eighteenth Amendment Act was assented to on 19 July 2023 and published
-in Government Gazette 49041 on 27 July 2023. Section 2 defers commencement to
-a date fixed by presidential proclamation in the Gazette. Proclamation Notice
-321 of 2026 was published in Gazette 54901 on 26 June 2026 and states that the
-Act commences "with immediate effect". Erratum Notice 324, Gazette 54933 of
-2 July 2026, corrects the omitted signature particulars and confirms that
-the President signed the proclamation at Pretoria on 26 March 2026. The
-Department of Justice Acts index records commencement as 26 March 2026,
-while the Government notice catalogue dates the publication 26 June 2026.
+The Eighteenth Amendment Act was assented to on 19 July 2023 and
+published in Government Gazette 49041 on 27 July 2023. Section 1 makes two
+textual substitutions: section 6(1) is replaced with the twelve-language
+list that includes South African Sign Language; section 6(5)(a) is replaced
+with the development/use duties for all official languages and the Khoi,
+Nama and San languages, deleting the former separate sign-language limb.
+Section 2 provides for commencement on a date fixed by presidential
+proclamation in the Gazette. The Act contains no separate saving or
+transitional clause.
 
-The primary-source record now establishes both relevant dates: signature on
-26 March and Gazette publication on 26 June. The remaining issue is legal,
-not documentary: whether section 2's requirement of a date fixed "by
-proclamation in the Gazette" makes the operative date the date of signature
-(as the corrected proclamation and DOJ index indicate) or the date of
-publication (the date on which the proclamation appeared in the Gazette).
-The erratum supplies signature particulars but does not expressly state
-that the proclamation operates retrospectively. The register therefore
-records the interpretive issue without pretending that the source dates
-themselves are still unknown. The amended section 6 text was operative no
-later than 26 June 2026. The Lean model represents the current twelve-language
-text but does not encode a contested historical commencement date. The
-separate Justice Chapter 1 webpage and 2026 commemorative PDF still reproduce
-superseded section 6 wording and must not be used as current section 6 text.
+The commencement-source record is:
+- Proclamation 321 was published in GG 54901 on 26 June 2026 and states
+  commencement "with immediate effect".
+- Erratum 324, published in GG 54933 on 2 July 2026, records that the
+  President signed Proclamation 321 at Pretoria on 26 March 2026.
+- The DOJ Acts index records commencement as 26 March 2026.
 
-The Eighteenth Amendment instrument's substantive effects have now been
-audited: section 6(1) substitutes the official-language list by inserting
-South African Sign Language; section 6(5)(a) is substituted to retain the
-Board's development/use duties for all official languages and Khoi, Nama and
-San languages while deleting the former separate sign-language limb. No
-additional section or schedule amendment is made by section 1. Section 2
-supplies the proclamation-based commencement mechanism; no separate saving
-or transitional clause appears in the Act. The precise effective date remains
-the discrepancy recorded above.
-
+These are separate source facts. This register does not decide between the
+signature date and Gazette publication date. The exact replacement wording
+is set out in `SECTION6_EIGHTEENTH_AMENDMENT_CONCORDANCE.md`. The historical
+source file remains unchanged.
 ## Authoritative index sources
 
 - Department of Justice, [Amendments to the Constitution](https://www.justice.gov.za/constitution/amendments.html)
