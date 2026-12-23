@@ -4027,3 +4027,29 @@ The preceding Section 21 verification remains
 on `ca0b7eef4a234d31212e4a80f113e31c894c267f`; the paired deployment
 pre-check passed but the deployment job was skipped. No publication is
 claimed for that run.
+
+
+## 23 December 2026 — Section 22 register reconciliation completed
+
+The earlier discrepancy is now corrected in the canonical working registers.
+Added a section 22 clause row to `CHAPTER2_CLAUSE_AUDIT.tsv` and a matching
+open remediation item to `CLAUSE_REMEDIATION_QUEUE.tsv`. Both entries use
+the pinned English source `en/02.md`, line 120, and identify the existing
+citizen-indexed choice and separate practice-regulation declarations.
+
+The audit records the constitutional distinction: the right is the
+citizen's freedom to choose a trade, occupation or profession; the separate
+regulatory limb permits regulation of practice by law. It explicitly avoids
+treating the existence of a law as proof that a particular regulation is
+valid. Unresolved matters include the exact scope of freedom, occupational
+qualification regimes, applicable limitation analysis, current-law and
+commencement concordance, precedent, and factual application.
+
+**Status:** the missing register/queue entries are repaired, but section 22
+remains `PARTIAL / HISTORICAL_SOURCE_ONLY` and its remediation item remains
+`OPEN`. This is not a declaration of semantic closure. The earlier
+documentation-only commits have successful Lean builds in runs
+[51333763829](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51333763829)
+and
+[51333795964](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51333795964).
+The later audit-register commits are awaiting their own CI verification.
