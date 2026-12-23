@@ -659,7 +659,7 @@ theorem section84_referendum_requires_act
     (p : PresidentialPowers) (h : p.valid)
     (hReferendum : p.function = .callReferendumUnderAct) :
     p.statutoryReferendumAuthorisedByAct := by
-  rw [hReferendum] at h
+  simp only [PresidentialPowers.valid, hReferendum] at h
   exact h.2
 
 /-- Section 84(2)(e): appointments under this listed responsibility must
@@ -669,7 +669,7 @@ theorem section84_other_appointments_are_outside_executive_head_role
     (hAppointment : p.function =
       .makeConstitutionalOrStatutoryAppointmentsOutsideExecutiveHeadRole) :
     p.appointmentIsOutsideHeadOfNationalExecutiveRole := by
-  rw [hAppointment] at h
+  simp only [PresidentialPowers.valid, hAppointment] at h
   exact h.2
 
 /-- A referendum without authorisation by an Act does not satisfy the
