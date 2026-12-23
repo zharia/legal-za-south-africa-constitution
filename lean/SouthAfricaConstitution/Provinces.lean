@@ -1383,9 +1383,27 @@ def NationalProvincialConflictTest.nationalLawPrevails
   (¬ c.lawMadeUnderActOfParliamentOrProvincialAct ∨
     c.ncopApprovalCondition)
 
+/-- Section 146(5): provincial legislation prevails when neither
+subsection (2) nor subsection (3) applies. This is deliberately not defined
+as the negation of national precedence: subsection (6)'s NCOP-approval
+condition can prevent a national law from prevailing even where a substantive
+subsection (2) or (3) ground applies. -/
 def NationalProvincialConflictTest.provincialLawPrevails
     (c : NationalProvincialConflictTest) : Prop :=
-  ¬ c.nationalLawPrevails
+  c.schedule4FunctionalArea ∧
+    ¬ c.subsection2GroundApplies ∧
+    ¬ c.subsection3GroundApplies
+
+/-- A substantive national-precedence ground exists, but an Act-based law
+has not obtained NCOP approval and the deemed-approval period has not run.
+The text does not permit us to infer either national precedence or the
+subsection (5) provincial-precedence rule from that combination alone. -/
+def NationalProvincialConflictTest.noPrecedenceEstablished
+    (c : NationalProvincialConflictTest) : Prop :=
+  c.schedule4FunctionalArea ∧
+    (c.subsection2GroundApplies ∨ c.subsection3GroundApplies) ∧
+    c.lawMadeUnderActOfParliamentOrProvincialAct ∧
+    ¬ c.ncopApprovalCondition
 
 def NationalProvincialConflictTest.rejectionReasonsTimely
     (c : NationalProvincialConflictTest) : Prop :=
@@ -2995,5 +3013,62 @@ theorem section124_published_signed_copy_must_be_entrusted
     (hPublished : a.publicationHasOccurred) :
     a.entrustedToConstitutionalCourt := h.2.2 hPublished
 
+
+end SouthAfricaConstitution.Provinces
+
+
+namespace SouthAfricaConstitution.Provinces
+
+theorem section146_5_provincial_law_prevails_only_when_subsections_2_and_3_do_not_apply
+    (c : NationalProvincialConflictTest)
+    (h : c.provincialLawPrevails) :
+    c.schedule4FunctionalArea ∧
+      ¬ c.subsection2GroundApplies ∧
+      ¬ c.subsection3GroundApplies := h
+
+/-- An Act-based national law with an established section 146(2) ground
+but no NCOP approval and no deemed approval does not automatically confer
+provincial precedence under subsection (5). -/
+def section146_act_law_ground_without_ncop_approval :
+    NationalProvincialConflictTest where
+  schedule4FunctionalArea := True
+  nationalLawAppliesUniformlyCountrywide := True
+  provincialIndividualRegulationIneffective := True
+  nationalUniformityRequired := False
+  uniformityProvidedByNormsStandardsFrameworksOrPolicies := False
+  necessaryForNationalSecurity := False
+  necessaryForEconomicUnity := False
+  necessaryToProtectCommonMarketMobility := False
+  necessaryToPromoteCrossBoundaryEconomicActivity := False
+  necessaryToPromoteEqualOpportunityOrServiceAccess := False
+  necessaryToProtectEnvironment := False
+  aimedAtPreventingUnreasonableProvincialAction := False
+  provincialActionPrejudicesEconomicHealthOrSecurityInterests := False
+  provincialActionImpairsNationalEconomicPolicy := False
+  lawMadeUnderActOfParliamentOrProvincialAct := True
+  ncopApprovalObtained := False
+  ncopDecisionReached := True
+  daysAfterFirstSittingFollowingReferral := 0
+  ncopDecisionRejected := True
+  daysToForwardReasonsAfterRejection := 0
+  necessityDisputeConcernsSubsection2cPurpose := False
+  necessityDisputeComesBeforeCourt := False
+  courtGivesDueRegardToNCOPApprovalOrRejection := False
+
+theorem section146_missing_ncop_approval_is_not_itself_provincial_precedence :
+    section146_act_law_ground_without_ncop_approval.precedenceGroundApplies ∧
+    ¬ section146_act_law_ground_without_ncop_approval.ncopApprovalCondition ∧
+    ¬ section146_act_law_ground_without_ncop_approval.nationalLawPrevails ∧
+    ¬ section146_act_law_ground_without_ncop_approval.provincialLawPrevails ∧
+    section146_act_law_ground_without_ncop_approval.noPrecedenceEstablished := by
+  simp [section146_act_law_ground_without_ncop_approval,
+    NationalProvincialConflictTest.subsection2cPurposeApplies,
+    NationalProvincialConflictTest.subsection2GroundApplies,
+    NationalProvincialConflictTest.subsection3GroundApplies,
+    NationalProvincialConflictTest.precedenceGroundApplies,
+    NationalProvincialConflictTest.ncopApprovalCondition,
+    NationalProvincialConflictTest.nationalLawPrevails,
+    NationalProvincialConflictTest.provincialLawPrevails,
+    NationalProvincialConflictTest.noPrecedenceEstablished]
 
 end SouthAfricaConstitution.Provinces
