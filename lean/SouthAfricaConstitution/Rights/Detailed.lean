@@ -2464,6 +2464,78 @@ theorem nursing_section31_gate_can_supply_section22_choice_impact
     a.section22Evidence hObjective
     ⟨hSeeks, hNotRegistered, hNoException⟩
 
+
+/-- Bounded transcription of Pharmacy Act 53 of 1974, section 13 as
+substituted by section 12 of Pharmacy Amendment Act 88 of 1997: providing
+services specially pertaining to pharmacy practice requires registration
+in a prescribed category. -/
+structure PharmacyActSection13RegistrationGate where
+  registeredInPrescribedCategory : Prop
+  seeksSpecialistPharmacyPractice : Prop
+  specialityRegisteredForPerson : Prop
+
+def PharmacyActSection13RegistrationGate.mayProvidePharmacyServices
+    (gate : PharmacyActSection13RegistrationGate) : Prop :=
+  gate.registeredInPrescribedCategory
+
+def PharmacyActSection13RegistrationGate.mayPractiseAsSpecialist
+    (gate : PharmacyActSection13RegistrationGate) : Prop :=
+  gate.registeredInPrescribedCategory ∧
+    (¬ gate.seeksSpecialistPharmacyPractice ∨
+      gate.specialityRegisteredForPerson)
+
+/-- The section 13 registration gate excludes a person from providing
+services specially pertaining to pharmacy practice when the person is not
+registered in a prescribed category. -/
+theorem pharmacy_section13_unregistered_practice_is_prohibited
+    (gate : PharmacyActSection13RegistrationGate)
+    (hNotRegistered : ¬ gate.registeredInPrescribedCategory) :
+    ¬ gate.mayProvidePharmacyServices := by
+  exact hNotRegistered
+
+/-- Specialist pharmacy practice additionally requires registration of the
+speciality in respect of the practitioner. -/
+theorem pharmacy_section13_specialist_practice_requires_speciality_registration
+    (gate : PharmacyActSection13RegistrationGate)
+    (hMayPractise : gate.mayPractiseAsSpecialist) :
+    gate.specialityRegisteredForPerson :=
+  (hMayPractise.2.resolve_left
+    (fun hNotSpecialist => hNotSpecialist gate.seeksSpecialistPharmacyPractice))
+
+/-- Pharmacy Amendment Act 1 of 2000, section 1, inserted section 14A:
+a person registering for the first time as a pharmacist must perform
+remunerated pharmaceutical community service for one year and is entitled
+to registration to practise as a pharmacist on completion. -/
+structure PharmacyActSection14ACommunityService where
+  registeringForFirstTimeAsPharmacist : Prop
+  completedOneYearRemuneratedCommunityService : Prop
+
+def PharmacyActSection14ACommunityService.mustPerformCommunityService
+    (a : PharmacyActSection14ACommunityService) : Prop :=
+  a.registeringForFirstTimeAsPharmacist
+
+def PharmacyActSection14ACommunityService.entitledToRegistrationOnCompletion
+    (a : PharmacyActSection14ACommunityService) : Prop :=
+  a.registeringForFirstTimeAsPharmacist →
+    a.completedOneYearRemuneratedCommunityService
+
+/-- A first-time pharmacist registration applicant falls within the
+statutory community-service duty. -/
+theorem pharmacy_section14A_first_registration_requires_community_service
+    (a : PharmacyActSection14ACommunityService)
+    (hFirstTime : a.registeringForFirstTimeAsPharmacist) :
+    a.mustPerformCommunityService :=
+  hFirstTime
+
+/-- Completion of the one-year service satisfies the completion condition
+for the statutory entitlement to registration. -/
+theorem pharmacy_section14A_completion_satisfies_registration_condition
+    (a : PharmacyActSection14ACommunityService)
+    (hFirstTime : a.registeringForFirstTimeAsPharmacist)
+    (hCompleted : a.completedOneYearRemuneratedCommunityService) :
+    a.entitledToRegistrationOnCompletion :=
+  fun _ => hCompleted
+
 /-- Section 22 doctrine, following *Affordable Medicines* paras 62–80 and
 *South African Diamond Producers Organisation* paras 65–71: regulation of
 practice that objectively affects occupational choice, or limits another
