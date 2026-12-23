@@ -3,6 +3,7 @@ import SouthAfricaConstitution.Rights
 import SouthAfricaConstitution.Rights.Detailed
 import SouthAfricaConstitution.Government
 import SouthAfricaConstitution.Parliament
+import SouthAfricaConstitution.Schedules
 import SouthAfricaConstitution.Executive
 import SouthAfricaConstitution.Provinces
 import SouthAfricaConstitution.LocalGovernment
