@@ -12,14 +12,14 @@ Do not claim the Constitution is fully formalised until every operative provisio
 
 - Repository: zharia/legal-za-south-africa-constitution
 - Branch: master
-- Latest substantive code commit in this continuation: f7894e0fd01a719f81e7d324e0903822f8f44e99 (section 86).
-- Latest audit commit: da867d84836043abd4981489c6e828f93706c009.
-- Latest remediation-queue commit: 87b6019cb5f19bbfa5cef07b79c0118f8ecb8b9e.
-- Latest progress-documentation commit: b9b2aeb24f4c6861e21f988197d861c7baea19f8.
+- Latest substantive code commit: 8c2766580a207610502c350d6cc5b3c6d2a49c69 (section 86 Schedule 3 integration).
+- Latest section 86 audit commit: d651a22da0e93caefbc65d7e842346f9b30d1612.
+- Latest section 86 remediation-queue commit: 1968f5a819d958323c5b94ea310eeaf1447f84b9.
+- Latest progress-documentation commit: 67e9a1154d56de76030d066e7a949bb2148cdf48.
 - Latest handoff commit: 811ca7d5ebda0404049edfa0aa543fdc883d1d9e.
 - Handoff and README links: handoff created at 713c41f47d6f2a93c7996899db04594cead67c3e; README linked at e3a31049caf9f177d3bbc7241e652e4a443e2088; handoff advanced at 033d84f661998ef5779f962796cd949df25dfed2.
 - Section 85 exact-head Lean CI passed: workflow 51416188470 on code commit 5b1c5ccd1c0ac1fad2eafb06c1bdbe0657db9a0b; deploy workflow 51416189790 also passed.
-- Section 86 exact-head Lean workflow 51416574626 completed successfully on code commit f7894e0fd01a719f81e7d324e0903822f8f44e99; all build and verification-summary steps passed. Deployment workflow 51416576328 also succeeded.
+- Section 86 core-model Lean workflow 51416574626 passed on code commit f7894e0fd01a719f81e7d324e0903822f8f44e99. The later typed Schedule 3 integration is newer: exact-head Lean workflow 51417663960 and deployment workflow 51417670923 were queued at the time this handoff was updated. Check both; fix any failure.
 - A preceding section 84 build failed before proof-script correction (51415564144); the corrected code was included in the later successful section 85 run.
 - No claim of full constitutional formalisation is warranted.
 
@@ -39,12 +39,12 @@ File: lean/SouthAfricaConstitution/Executive.lean
 
 File: lean/SouthAfricaConstitution/Executive.lean
 
-- Corrected the election occasion: the ordinary election occurs at the first sitting after an Assembly election, while a vacancy election is a separate authorised occasion.
-- The 30-day deadline is conditional on a vacancy election; it is not imposed on the ordinary election.
-- Replaced an opaque presiding-authority Boolean with distinct predicates for the Chief Justice presiding and another judge presiding under the Chief Justice's designation.
-- Added theorem anchors and positive/negative examples for authorised occasion, Assembly-member eligibility, presiding authority, the 30-day vacancy deadline and the separate Schedule 3 Part A requirement.
-- Linked declarations to all three section 86 audit rows and synchronized all three remediation-queue entries.
-- Section 86 remains PARTIAL: Schedule 3 Part A's detailed nomination, voting, ballot and result mechanics are not yet itemised in the model. Exact-head CI pending at the time of this update.
+- Corrected the election occasion: the ordinary election occurs at the first sitting after an Assembly election, while a vacancy election is a separate authorised occasion; the 30-day deadline applies only to vacancy elections.
+- Replaced an opaque presiding-authority Boolean with separate predicates for the Chief Justice and a judge designated by the Chief Justice.
+- Replaced the opaque Schedule 3 Boolean with a typed Schedule3ElectionProcess tied to the National Assembly presidential election and a valid Schedule3Rulemaking record. The imported process models nominations, signatures, written acceptance, announcement without debate, single-candidate declaration, contested secret ballot, one vote per member, majority, elimination, ties and further meetings.
+- Added a malformed-process countermodel that omits the required call for nominations. Added theorem anchors and positive/negative examples for election occasion, Assembly-member eligibility, presiding authority, the 30-day deadline and Schedule 3 binding.
+- Updated all three section 86 audit rows and synchronized all three remediation-queue entries.
+- Section 86 remains PARTIAL because the Chief Justice's actual prescribed rules and their factual application require current-source and legal review. Exact-head CI for the typed Schedule 3 integration is pending.
 
 ### Chapter 5 — section 85
 
@@ -78,25 +78,24 @@ File: lean/SouthAfricaConstitution/Executive.lean
 
 ## Mandatory next task — start here
 
-### Task 1: Finish the section 86 cross-reference by formalising Schedule 3 Part A election mechanics
-
-This is the immediate next task. Do not skip directly to section 87 while section 86's mandatory incorporated election procedure remains a single opaque Boolean.
+### Task 1: Complete section 87 — assumption of office
 
 Relevant files:
-- Constitutional source: locate the authoritative Schedule 3 Part A text using the repository's schedule/source manifest and schedule audit. Do not guess a path; follow the manifest's exact source-file reference.
-- Section 86 model: lean/SouthAfricaConstitution/Executive.lean, PresidentialElection and section86_* declarations.
-- Schedule 3 model: locate the existing Schedule 3 declarations and their import/dependency structure.
-- Audit: lean/CHAPTER5_CLAUSE_AUDIT.tsv, section 86 rows; the relevant schedule audit/register rows for Schedule 3 Part A.
-- Queue: lean/CLAUSE_REMEDIATION_QUEUE.tsv, chapter 5 / section 86.
+- Source: en/05.md, section 87.
+- Model: lean/SouthAfricaConstitution/Executive.lean, PresidentialAssumptionOfOffice, Schedule2PresidentOath, and section87_* theorem anchors.
+- Audit: lean/CHAPTER5_CLAUSE_AUDIT.tsv, section 87 rows.
+- Queue: lean/CLAUSE_REMEDIATION_QUEUE.tsv, chapter 5 / section 87.
+- Cross-reference: Schedule 2 item 1, including its amendment history and current wording.
 
 Required work:
-1. Read the complete authoritative Schedule 3 Part A text and all amendments, and inspect the existing schedule source audit and Lean model.
-2. Replace the section 86 opaque schedule3PartAElectionProcedureApplied Boolean with a structured procedure record or a well-defined predicate over the actual Schedule 3 Part A stages.
-3. Formalise each operative stage: nomination, candidate acceptance/withdrawal if provided in the source, voting method, ballot requirements, counting, majority threshold, repeat ballot/elimination procedure, tie or deadlock rule, declaration of result, and presiding officer responsibilities. Include only stages actually required by the current constitutional text; do not invent procedural rules.
-4. Prove that a section 86 election satisfying the model follows Schedule 3 Part A and add countermodels violating each material stage. Keep election occasion, Assembly-member eligibility, vacancy deadline and presiding authority independent of the schedule mechanics.
-5. Reconcile amendments/commencement and ensure the schedule model is imported and built in the default project.
-6. Update Schedule 3 item-level audit and all section 86 clause audit rows; synchronize remediation queue; update lean/PROGRESS.md and this handoff.
-7. Run whole-project Lean CI and repository guards on the exact resulting head. Fix failures before proceeding to section 87.
+1. Read the full authoritative section 87 text, Schedule 2 item 1, and all amendments/commencement notes. Inspect the current model and every dependent theorem.
+2. Verify the five-day assumption deadline is represented correctly, including its start event and whether the model's day-count semantics match the source. Do not assume an arbitrary inclusive/exclusive counting convention.
+3. Verify that the oath or solemn affirmation is the prescribed Schedule 2 text, administered before the Chief Justice or a judge designated by the Chief Justice, and taken before assumption of office.
+4. Check that the President/Acting President distinction is handled correctly across sections 87 and 90 and the First Amendment's Schedule 2 wording.
+5. Add positive and negative countermodels for late assumption, assumption before oath/affirmation, unauthorised administrator, wrong officeholder, and incomplete prescribed commitments. Distinguish the oath branch's “So help me God” wording from solemn affirmation if the source requires it.
+6. Add direct theorem anchors for each operative condition; preserve any legal ambiguity about day calculation rather than hard-coding an unsupported interpretation.
+7. Update every section 87 audit row, synchronize matching queue rows, add a dated progress entry and update this handoff.
+8. Run whole-project Lean CI and repository guards on exact resulting head; fix failures before proceeding to section 88.
 
 ## Ordered continuation after section 86
 
