@@ -4180,3 +4180,8 @@ The 2026 HPA subordinate-instrument inventory is a discovery list only. Full Gaz
 
 
 The expanded case-law register and its validator passed integrated Lean workflow [51337674669](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51337674669): 37 Lean jobs; 33 Constitutional Court records (25 targeted propositions, one interpretive-lineage record, seven initial references); 239 Chapter 2 numbered records; 243 section records; 1,700 clause/text records; exact 1,555-item remediation parity; and the 101-effect amendment replay. Six source-heading defects remain explicit. The HPA original commencement has since been reconciled to 21 February 1975 under Proclamation R52 / GG4594; the wider HPA amendment and subordinate-instrument review remains partial.
+
+
+The Section 22 occupational-regime audit now includes separate initial mappings for the Nursing Act 33 of 2005, Pharmacy Act 53 of 1974 and Allied Health Professions Act 63 of 1982, with their commencement anchors and key registration/scope provisions. The NHI Act 20 of 2023 status was rechecked after *Board of Healthcare Funders* [2026] ZACC 44: the public-participation challenges were dismissed, but the Act remains unproclaimed according to the official government record, and its Schedule amendments to HPA s 53 and Allied Health Professions Act s 38A are not treated as operative.
+
+Integrated CI [51338074704](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51338074704) passed: 37 Lean jobs; 33 authority records; all 239 Chapter 2 records; 243 section records; 1,700 clause/text records; exact remediation-queue parity; and 101 amendment-replay effects. Six source-heading defects remain explicit. The statutory reviews remain partial.
