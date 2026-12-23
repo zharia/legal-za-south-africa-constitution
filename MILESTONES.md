@@ -3889,3 +3889,22 @@ The paired deployment workflow
 [51312630336](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51312630336)
 passed pre-check but skipped deployment because `master` is not an allowed
 deployment branch. No publication is claimed.
+
+## 23 December 2026 — Section 15(1) / section 36 limitation integration
+
+Continued from the existing Section 15 targeted model and audit row. The
+five universal freedoms, section 15(2) institutional-observance conditions,
+and section 15(3) legislative-recognition routes remain intact.
+
+Added a typed `Section15FreedomLimitationAssessment` that connects a
+prima facie interference with a section 15(1) freedom to the shared
+section 36 `LimitationAssessment`. The route requires section 36
+justification only once such an interference is established. It does not
+treat every section 15(2) observance or section 15(3) recognition measure
+as automatically interfering with section 15(1).
+
+Added the two theorem anchors, dependency guard entries, theorem-dependency
+documentation and a targeted review-log update. No external source or
+ordinary legislation was introduced. Section 15 remains
+`TARGETED_MODEL_REVIEWED / HISTORICAL_SOURCE_ONLY`; the interference
+threshold and fact-specific section 36 assessment remain open. CI pending.
