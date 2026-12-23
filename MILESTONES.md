@@ -4296,3 +4296,12 @@ The final documentation corrections were also verified by [CI 51340942794](https
 - Retained the six source-heading defects and the 124 unnumbered-span inventory as explicit source-reconciliation tasks.
 - Re-recorded the Eighteenth Amendment commencement facts without deciding between the 26 March 2026 signature/index date and the 26 June 2026 Gazette publication date. No case-law or interpretive research is to be used to settle it.
 - No constitutional transcription or Lean declaration changed. Full constitutional text concordance, amendment hashes, replay verification and express transitional/savings reconciliation remain open.
+
+
+## 23 December 2026 — Eighteenth Amendment commencement source-only correction
+
+- Changed replay entries A18-01 and A18-02 to preserve the 26 March 2026 signature date and 26 June 2026 Gazette publication date as separate, unresolved source facts.
+- Removed external interpretive material from the active commencement record; the replay validator now enforces source-only treatment.
+- Updated the commencement audit, source-baseline note, README, progress log and active audit scope.
+- The 101-effect chronological amendment ledger remains intact. No constitutional transcription or Lean declaration changed.
+- Integrated CI is required before this increment can be marked verified.
