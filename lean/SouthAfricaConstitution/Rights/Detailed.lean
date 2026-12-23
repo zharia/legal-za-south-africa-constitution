@@ -3523,6 +3523,34 @@ def CommunityCulturalRight.exercisePermitted
     (r : CommunityCulturalRight) : Prop :=
   r.exerciseOccurs → r.exerciseConsistentWithBillOfRights
 
+/-- Section 31(2): an exercise of a community right must be consistent with
+every provision in the Bill of Rights, not merely a selected subset. -/
+structure Section31ExerciseConsistency (BillOfRightsProvision : Type) where
+  activity : CommunityCulturalActivity
+  exerciseOccurs : Prop
+  consistentWithProvision : BillOfRightsProvision → Prop
+  exerciseRespectsEveryProvision :
+    exerciseOccurs → ∀ provision : BillOfRightsProvision,
+      consistentWithProvision provision
+
+theorem section31_exercise_consistency_covers_every_bill_of_rights_provision
+    {BillOfRightsProvision : Type}
+    (assessment : Section31ExerciseConsistency BillOfRightsProvision)
+    (hExercise : assessment.exerciseOccurs)
+    (provision : BillOfRightsProvision) :
+    assessment.consistentWithProvision provision :=
+  assessment.exerciseRespectsEveryProvision hExercise provision
+
+/-- The consistency condition governs exercise and does not deny the
+underlying community entitlement when the activity is not exercised. -/
+theorem section31_nonexercise_does_not_trigger_consistency_condition
+    (right : CommunityCulturalRight)
+    (hNotExercising : ¬ right.exerciseOccurs) :
+    right.exercisePermitted := by
+  intro hExercise
+  exact False.elim (hNotExercising hExercise)
+
+
 /-- Section 32 distinguishes information held by the state from information
 held by another person and required to exercise or protect a right. -/
 inductive InformationHolder where
