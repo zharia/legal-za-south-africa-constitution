@@ -4578,3 +4578,14 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - The amendment-register guard verified all 18 Act PDF hashes and all six commencement/erratum PDF hashes. The dedicated source-hash workflow [51378343706](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51378343706) independently reported 24 verified, zero failed.
 - The new A14/A15/A16 16-entry payload theorem compiled and is required by the amendment-register guard.
 - Corrected the checker success message so it reports all six commencement/erratum hashes verified rather than suggesting unresolved hashes remain.
+
+
+## 23 December 2026 — A03/A06/A08/A12 source reconciliation tranche
+
+- Reviewed the official Gazette text for Act 87 of 1998 and recorded the discrepancy between its own short title (“Second Amendment Act, 1998”) and the later official chronology/cross-reference label “Third Amendment Act of 1998”. The replay retains the chronology label while the source note preserves the Gazette title.
+- Reconciled A03's three effects against the Gazette: former section 155(6A), continuing section 157(4)(a), and repealed section 157(4)(b). Kept the separate statutory repeal of the cross-boundary municipal regime distinct from the constitutional deletions in the Twelfth Amendment.
+- Reviewed Act 34 of 2001 sections 1–21, including the complete Schedule 2 replacement, Schedule 3 Part A item 9, and Schedule 6 item 16(7). Recorded OCR defects in the DOJ PDF text layer; image-level checking is required before asserting exact source-payload equality for affected passages.
+- Reviewed Act 18 of 2002 Schedule 6A items 1–9. Corrected replay A08-06 to represent only enacted item 7 and its once-off 15-day transition. The High Court/Constitutional Court chronology is now quarantined in `AMENDMENT_JUDICIAL_OVERLAYS.tsv`, not treated as amendment text.
+- Rechecked the Twelfth Amendment's split commencement and Schedule 1A map-reference list. Section 103(3) commenced on publication; the main amendment had separate proclamation commencement. Map references are verified as printed, but the external map sheets and geometry remain unverified.
+- Added `AMENDMENT_A03_A06_A08_A12_RECONCILIATION.md` and `AMENDMENT_JUDICIAL_OVERLAYS.tsv`; indexed both in `lean/README.md`.
+- Exact-head Lean CI for this documentation/replay update is pending; no claim of build success is made until the run completes. The 1,555 PARTIAL clause records and the wider semantic audit remain open.
