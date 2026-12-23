@@ -240,6 +240,8 @@ CHAIN_ANCHORS = {
         "section12_2c_section11_authorisation_does_not_replace_section71_consent",
         "section12_2c_ethics_waiver_is_not_itself_constitutional_consent",
         "section14_every_included_protection_is_universally_held",
+        "section14_privacy_interference_requires_section36_justification",
+        "section14_no_privacy_interference_needs_no_section36_justification",
         "section16_every_included_form_is_universally_held",
         "section19_every_included_activity_is_guaranteed_to_each_citizen",
         "section19_political_choice_catalogue_is_duplicate_free",
