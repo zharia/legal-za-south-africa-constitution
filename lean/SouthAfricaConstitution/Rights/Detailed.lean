@@ -2365,6 +2365,62 @@ theorem section22_no_regulation_satisfies_regulatory_legality_condition :
   simp [TradeOccupationProfessionRegulation.permitted,
     TradeOccupationProfessionRegulation.noRegulation]
 
+
+/-- Section 22 doctrine, following *Affordable Medicines* paras 62–80 and
+*South African Diamond Producers Organisation* para 65: regulation of
+practice that objectively affects occupational choice, or limits another
+Bill of Rights right, must satisfy section 36. -/
+structure Section22PracticeRegulationAssessment where
+  regulationAuthorisedByLaw : Prop
+  legitimateGovernmentPurpose : Prop
+  rationallyRelatedToPurpose : Prop
+  objectivelyNegativelyAffectsChoice : Prop
+  limitsAnotherBillOfRightsRight : Prop
+  section36Assessment : LimitationAssessment
+
+/-- The baseline constitutional constraints on a legislative regulation of
+practice. Rationality is required; where the measure negatively affects
+occupational choice or limits another Bill of Rights right, section 36
+justification is additionally required. -/
+def Section22PracticeRegulationAssessment.constitutionallyPermissible
+    (a : Section22PracticeRegulationAssessment) : Prop :=
+  a.regulationAuthorisedByLaw ∧
+  a.legitimateGovernmentPurpose ∧
+  a.rationallyRelatedToPurpose ∧
+  ((a.objectivelyNegativelyAffectsChoice ∨
+    a.limitsAnotherBillOfRightsRight) →
+      a.section36Assessment.permitted)
+
+/-- If practice regulation objectively impairs occupational choice, the
+section 36 route is required; the law cannot shelter the impairment merely
+by labelling it regulation of practice. -/
+theorem section22_choice_impairing_regulation_requires_section36
+    (a : Section22PracticeRegulationAssessment)
+    (hPermitted : a.constitutionallyPermissible)
+    (hChoiceImpact : a.objectivelyNegativelyAffectsChoice) :
+    a.section36Assessment.permitted :=
+  hPermitted.2.2.2 (Or.inl hChoiceImpact)
+
+/-- A practice regulation that also limits another Bill of Rights right
+must satisfy section 36, even where no negative effect on occupational
+choice is established. -/
+theorem section22_other_right_limitation_requires_section36
+    (a : Section22PracticeRegulationAssessment)
+    (hPermitted : a.constitutionallyPermissible)
+    (hOtherRight : a.limitsAnotherBillOfRightsRight) :
+    a.section36Assessment.permitted :=
+  hPermitted.2.2.2 (Or.inr hOtherRight)
+
+/-- Where neither occupational choice nor another Bill of Rights right is
+negatively affected, the section 22 practice-regulation route still requires
+legal authority, a legitimate purpose and objective rationality. -/
+theorem section22_unobjectionable_practice_regulation_requires_rationality
+    (a : Section22PracticeRegulationAssessment)
+    (hPermitted : a.constitutionallyPermissible) :
+    a.regulationAuthorisedByLaw ∧ a.legitimateGovernmentPurpose ∧
+      a.rationallyRelatedToPurpose :=
+  ⟨hPermitted.1, hPermitted.2.1, hPermitted.2.2.1⟩
+
 /-- Section 23: rights are separated by worker, employer and organisation. -/
 inductive LabourRight where
   | everyoneFairLabourPractices
