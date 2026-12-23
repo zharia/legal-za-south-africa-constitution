@@ -3560,3 +3560,14 @@ All five Section 9 clause audit rows remain PARTIAL / HISTORICAL_SOURCE_ONLY. Th
 
 
 The final source-comment correction was committed as `de878a2a7a55551e4e7a34e22071242e6c45d9b0`: the legacy Section 9(3)/(4) wrappers now direct readers to the evidence-bearing clause wrappers, and the intermediate integrated model is explicitly labelled historical compatibility. Full Lean CI passed on that source commit in [workflow 51261225108](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51261225108), including the configured theorem-dependency guard and all repository validators. Deployment pre-check passed; deploy job skipped. Subsequent commits update documentation only.
+
+
+## 23 December 2026 — Section 12 / section 37(5) protected-extent integration
+
+The existing section 12 model already represented the two distinct umbrella rights, five section 12(1) protections, three section 12(2) guarantees and universal person-level entitlements. The next gap was the relationship between those guarantees and the narrower non-derogable extents enumerated in section 37(5).
+
+Added explicit mappings from the section 12(1)(d) torture protection, section 12(1)(e) cruel/inhuman/degrading treatment or punishment protection, and section 12(2)(c) informed-consent experiment protection to their exact `NonDerogableExtent` constructors. Added proofs that the mapping contains exactly those three extents, has no duplicates, and every mapped extent appears in the section 37(5) protected-extent register. The remaining five section 12 guarantees map to no non-derogable extent in this model.
+
+Updated the three corresponding Chapter 2 clause-audit rows and the theorem-dependency guard. No semantic audit status was promoted: all section 12 clause rows remain PARTIAL / HISTORICAL_SOURCE_ONLY. This is a structural cross-reference to the section 37(5) table, not a conclusion that every aspect of section 12 is non-derogable or that the protected guarantees are absolute against every limitation.
+
+Lean and repository validation pending.
