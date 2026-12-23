@@ -4747,3 +4747,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Kept the permissive legal-regulation limb for practice separate from the constitutional freedom to choose.
 - Added Chapter 2 audit and remediation-queue entries against `en/02.md:120`.
 - Coverage remains PARTIAL/OPEN/HISTORICAL_SOURCE_ONLY pending current licensing, labour and professional-regulation law, constitutional limitation analysis, precedent and application. Exact-head CI is pending.
+
+
+## 23 December 2026 — Exact-head CI failure diagnosis and correction
+
+- Retrieved workflow 51396477259 and its complete job log for commit `78b01dbeaf5694035f32ace1a311c7f4d40be0c2`.
+- The Lean build itself **succeeded across all 37 targets**, including `SouthAfricaConstitution.Rights`; the Section 17 proof errors described in the preceding hand-off were not present in this run.
+- The workflow failed afterwards in `check-chapter2-clause-audit.py`: three clause rows (section 8(3)(a), 8(3)(b) and 8(4)) described their clause-specific models but omitted the mandatory disclosure that wider section-level dependencies remain. The first reported failure was the section 8(3)(a) row.
+- Corrected those three operative-assessment entries in both `CHAPTER2_CLAUSE_AUDIT.tsv` and `CLAUSE_REMEDIATION_QUEUE.tsv`. No coverage status was promoted; all remain PARTIAL / OPEN / HISTORICAL_SOURCE_ONLY.
+- Exact-head CI must be rerun against the resulting master head. This documentation/guard correction does not complete the substantive Section 8 analysis or the Constitution.
