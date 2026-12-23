@@ -438,7 +438,7 @@ theorem section160_4_countermodel_is_not_valid_bylaw_decision :
     ¬ section160_4_bylaw_attempt_with_same_ballot.validBylawDecision := by
   intro h
   have hDecision := h (by trivial)
-  have hThreshold : 4 * 2 > 10 := hDecision.2.1
+  have hThreshold : 4 * 2 > 10 := hDecision.2.2.1
   omega
 
 
