@@ -4323,3 +4323,16 @@ The replay remains 101 ordered effects across eighteen enacted Acts; the 101st c
 Inspected the Department of Justice's 2026 anniversary Constitution PDF. Its amendment list ends at the Seventeenth Amendment, and its section 6 still contains the former eleven-language list and separate sign-language limb. It is therefore a 2026 publication of a pre-Eighteenth-Amendment text, not the final consolidated constitutional text after Act 3 of 2023 commenced. Recorded this finding and the primary PDF source in `lean/CONSTITUTION_TEXT_AMENDMENT_AUDIT.md`.
 
 This confirms the correct source-control treatment: preserve the pinned historical corpus, then derive the amended text through the enacted amendment chain. Do not overwrite the source corpus with the stale commemorative PDF or label it current. No judicial or external interpretive material was consulted for this comparison.
+
+
+## 23 December 2026 — amendment source manifest and section 6 concordance
+
+Created `lean/AMENDMENT_SOURCE_MANIFEST.tsv` with 18 ordered instrument records. It records Gazette identifiers/dates, official source URLs, source-verification status, commencement-source references and explicit hash status. The source manifest does not invent Act numbers where the Gazette title block does not print one. Hashes are all marked `NOT_COMPUTED`; the PDF binaries could not be acquired in the current working environment.
+
+Created `lean/CURRENT_TEXT_SOURCE_RECONCILIATION.md`. The official DOJ amendment index lists eighteen enacted Amendment Acts and is dated 3 December 2026, but it is an index rather than a consolidated text. The DOJ chapter 1 HTML expressly says text as at 5 July 2021 and retains the old section 6 wording. The 2026 anniversary PDF ends at the Seventeenth Amendment. The Juta annotated Constitution PDF bears a 28 May 2025 download stamp and still marks the Eighteenth Amendment as pending proclamation. None of these is a demonstrated consolidated text incorporating the 2026 commencement record.
+
+Created `lean/SECTION6_EIGHTEENTH_AMENDMENT_CONCORDANCE.md`. It records the pinned historical wording, the two exact substitution instructions in Act 3 of 2023, and the resulting section 6(1) and 6(5)(a) text. The historical source remains unchanged.
+
+Updated `check-amendment-register.py` to validate the 18-row source manifest, ordered unique IDs, HTTPS source URLs, honest hash status, and the distinct Eighteenth Amendment date facts. README now links to the manifest and concordances.
+
+No Lean declaration or constitutional source transcription changed. The next audit tranche is exact binary source acquisition/hash recording, completion of commencement-instrument references, and provision-level concordance for the remaining 99 replay effects.
