@@ -46,7 +46,7 @@ The second-pass semantic review of Chapter 2 has reached sections 7–39. Recent
 
 ## Primary work target — outstanding formalisation audit
 
-The chronological amendment replay is an important prerequisite, not the completion criterion. The current Section 9 equality authority tranche—including *Mahlangu*, *Daniels*, *Pillay* and *King*—and its unresolved legal questions are documented in [Section 9 authority review](lean/SECTION9_AUTHORITY_REVIEW.md). The **primary work target is now the outstanding formalisation audit backlog**, with the current Section 9 priority being foundational equality-authority integration and resolution of the State/person actor boundary in the canonical [milestone plan](MILESTONES.md#primary-outstanding-work-target--formalisation-audit-backlog). It governs the next work in constitutional order and records the unresolved requirements for:
+The chronological amendment replay is an important prerequisite, not the completion criterion. The current Section 9 equality authority tranche—including *Mahlangu*, *Daniels*, *Pillay* and *King*—and its unresolved legal questions are documented in [Section 9 authority review](lean/SECTION9_AUTHORITY_REVIEW.md). The **primary work target is now the outstanding formalisation audit backlog**, with Section 9's foundational equality-authority integration and State/person actor-boundary questions retained as a separate unresolved authority tranche in the canonical [milestone plan](MILESTONES.md#primary-outstanding-work-target--formalisation-audit-backlog). It governs the next work in constitutional order and records the unresolved requirements for:
 
 - individual clause-to-model semantic closure across Chapter 2 sections 7–39 (the second-pass review is complete, but all 239 numbered rows remain partial), including the 108 unassessed Section 7(2) contextual measure/engagement assessments (each now requires a bounded factual/legal context before review), Section 8(2)'s natural/juristic-person-only duty-bearer type and Section 8(3)(a)'s necessity-conditioned apply/develop branch, finite catalogue/holder alignment in Sections 12–19 (where catalogues exist), 23, 25, 28 and 35, and all three Section 23 collective-bargaining holder classes; Section 9's five-subsection index and separate subsection 9(4) prohibition/legislation components are now represented, but all five clause rows remain partial and await full Lean/guard verification and doctrinal review;
 - provision-version and date-indexed current-law semantics, including commencement, savings and transitional effects;
@@ -271,3 +271,19 @@ Section 9 authority records now distinguish the *Mahlangu* and *Daniels* majorit
 
 
 The latest Section 9 authority tranche now preserves separate majority and dissenting reasoning in *Mahlangu* and *Daniels*, distinct majority/concurrence routes in *King*, and non-exclusive State/person actor capacities. The 28-record case-law register and repository guards passed in [Lean workflow run 3542](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51186758027). Section 9 remains partial; see the [authority review](lean/SECTION9_AUTHORITY_REVIEW.md) and [progress log](lean/PROGRESS.md).
+
+
+### Sequential audit continuation — 23 December 2026
+
+The latest verified sequential Chapter 2 milestone is section 21
+([Lean CI 51319310626](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51319310626)).
+The next source unit is section 22. Reconnaissance located its existing
+citizen-indexed Lean model and a register discrepancy: the generated
+coverage register marks its clause `MODELLED`, but the Chapter 2 clause
+audit and remediation queue omit it. This is now recorded as an open audit
+reconciliation item, not treated as completed formalisation. See
+[`lean/PROGRESS.md`](lean/PROGRESS.md),
+[`lean/FORMALISATION_RECON_AUDIT.md`](lean/FORMALISATION_RECON_AUDIT.md)
+and [`MILESTONES.md`](MILESTONES.md). Section 9's separate authority
+questions remain open; they do not supersede the sequential Chapter 2
+execution record.
