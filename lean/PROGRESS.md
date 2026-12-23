@@ -1,3 +1,12 @@
+## 23 December 2026 — Section 9(3) ground-to-discrimination audit
+
+- Compared the pinned clause in `en/02.md` with the State-claim representation. The claim already carried a non-empty open-ended ground list and a direct/indirect mode, but its `discriminationOccurred` proposition was unconstrained and could be asserted without a qualifying ground assessment.
+- Replaced that free-standing proposition with a derived predicate. Each pleaded ground must have a matching `HarksenGroundAssessment`; discrimination is established only if at least one matching assessment satisfies the listed-ground or analogous-ground test.
+- Added proofs that every pleaded ground has a matching assessment, that discrimination requires a qualifying assessment, and that direct and indirect modes are each representable. Added a negative witness showing that an unlisted attribute without the dignity/comparable-serious-impact threshold does not establish discrimination.
+- Kept unfairness separate from discrimination. The Section 9(5) presumption remains in its own model and is not yet integrated into the Section 9(3) State-claim type. The dedicated State rule quantifies over every person, but real institutional classification and evidence remain outside the model.
+- Updated the Section 9(3) clause-audit row, Section 9 review-log anchors, exact remediation-queue mirror, theorem-dependency explanation, authority review and CI dependency guard. No new case-law corpus or scope was added. All five Section 9 rows remain PARTIAL / HISTORICAL_SOURCE_ONLY and OPEN.
+- CI verification is pending for this tranche; no compilation or repository-guard success is claimed until the workflow completes.
+
 ## 23 December 2026 — Section 9(1)–(2) semantic formalisation audit
 
 - Rechecked the clause text in en/02.md against the Section 9 declarations. Found that the Section 9(1) distinct-limbs theorem was only a definitional expansion; Section 9(2)'s beneficiary-kind enum was not used by the measure qualification; and qualification, permission and actual adoption were not independently represented.
