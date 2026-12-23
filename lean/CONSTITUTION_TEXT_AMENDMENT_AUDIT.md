@@ -67,10 +67,10 @@ The current register records eighteen enacted constitutional amendment instrumen
 - [ ] Determine the precise source status of every official-language version used by the project; do not assume that an English text file is a verified translation of every other version.
 
 ### B. Complete the chronological textual replay
-- [ ] For each of the 101 replay effects, verify the exact amending section and exact constitutional target (section, subsection, paragraph, schedule item or annexure); separate concordances now cover A04/A05, A03/A12 and A18 textual chains.
+- [ ] For each of the 101 replay effects, verify the exact amending section and exact constitutional target (section, subsection, paragraph, schedule item or annexure); separate concordances now cover A03/A12, A04/A05, A06–A11 and A18 textual chains.
 - [ ] Reconstruct each target's text in chronological order, including interactions where a later Act amends, deletes, renumbers or repeals an earlier amendment's target; the Third-to-Twelfth chain for ss 155 and 157 is documented.
 - [ ] Verify all commencement clauses and proclamations, including staggered dates and any provisions commencing on publication.
-- [ ] Extract and model express transitional, savings, validation, repeal and consequential provisions from each Amendment Act.
+- [ ] Extract and model express transitional, savings, validation, repeal and consequential provisions from each Amendment Act; the Sixth Amendment's Schedule 6 item 16(7) and Eighth Amendment Schedule 6A item 7 are now identified as separate transition records.
 - [ ] Preserve superseded wording and schedule lineage as historical states; do not conflate identically numbered schedules from different periods.
 - [ ] Resolve the Eighteenth Amendment date only from the constitutional amendment instrument and its official commencement records; until the source record itself is unambiguous, retain the discrepancy.
 
@@ -112,3 +112,10 @@ https://justice.gov.za/constitution/docs/30y-2026/SAConstitution-30yearsAnnivers
 - The official DOJ Acts index records Eighteenth Amendment commencement as 26 March 2026. The proclamation/erratum record separately gives signature 26 March and Gazette publication 26 June 2026. These remain separately recorded source facts; this audit makes no interpretive determination.
 - No source PDF hash could be computed in this tranche because binary downloads were unavailable in the working environment. The manifest records `NOT_COMPUTED` explicitly.
 - No constitutional source transcription or Lean declaration changed. The next tranche is exact source-byte/hash acquisition, commencement-instrument completion, and provision-by-provision concordance for the remaining amendment targets.
+
+
+## 23 December 2026 — Sixth-to-Eleventh Amendment concordance tranche
+
+Added [Sixth-to-Eleventh Amendment concordance](SECTION51_230A_SCHEDULE6A_SIXTH_TO_ELEVENTH_CONCORDANCE.md). The official Gazette PDFs for Acts 34/2001, 61/2001, 18/2002, 21/2002, 2/2003 and 3/2003 were opened and their principal constitutional section/schedule targets inventoried. The concordance identifies the Sixth Amendment's express Schedule 6 transition/savings text, the Eighth-to-Tenth Amendment Schedule 6A/Schedule 6B renumbering, the Seventh Amendment's staggered commencement record, and proclamation-based commencement clauses in the Tenth and Eleventh Acts. It records the remaining exact-text, source-span, commencement-instrument, OCR and Lean-traceability tasks rather than treating this target inventory as complete formalisation.
+
+The source manifest already contains the six official primary URLs; no PDF hashes were added because exact source bytes have not been acquired. No pinned constitutional transcription or Lean declaration changed in this tranche.
