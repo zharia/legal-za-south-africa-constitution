@@ -3013,6 +3013,62 @@ theorem section21_universal_model_instantiates_compact_person_record
   refine ⟨right.universalMovement person, right.universalExit person, ?_⟩
   intro hCitizen
   exact right.citizenEntryResidencePassport person hCitizen
+
+
+/-! ## Section 21 and section 36: movement and residence limitations
+
+The four numbered limbs remain distinct: everyone's freedom of movement,
+everyone's right to leave the Republic, citizens' rights to enter/remain/
+reside in the Republic, and citizens' right to a passport. The section 36
+assessment is separate from the constitutional holder conditions. -/
+
+inductive Section21MovementRightClause where
+  | freedomOfMovement
+  | leaveRepublic
+  | citizenEntryResidenceAndRemaining
+  | citizenPassport
+  deriving DecidableEq, Repr
+
+def section21MovementRightClauses : List Section21MovementRightClause :=
+  [ .freedomOfMovement, .leaveRepublic
+  , .citizenEntryResidenceAndRemaining, .citizenPassport ]
+
+theorem section21_has_four_numbered_movement_clauses :
+    section21MovementRightClauses.length = 4 := by rfl
+
+theorem section21_movement_clauses_are_duplicate_free :
+    section21MovementRightClauses.Nodup := by
+  decide
+
+theorem section21_every_movement_clause_is_listed
+    (clause : Section21MovementRightClause) :
+    clause ∈ section21MovementRightClauses := by
+  cases clause <;> simp [section21MovementRightClauses]
+
+structure Section21MovementLimitationAssessment where
+  protectedClause : Section21MovementRightClause
+  primaFacieMovementRightsInterference : Prop
+  section36Assessment : SouthAfricaConstitution.Rights.LimitationAssessment
+
+def Section21MovementLimitationAssessment.constitutionallyPermitted
+    (a : Section21MovementLimitationAssessment) : Prop :=
+  ¬ a.primaFacieMovementRightsInterference ∨
+    SouthAfricaConstitution.Rights.LimitationAssessment.permitted a.section36Assessment
+
+theorem section21_movement_rights_interference_requires_section36_justification
+    (a : Section21MovementLimitationAssessment)
+    (hPermitted : a.constitutionallyPermitted)
+    (hInterference : a.primaFacieMovementRightsInterference) :
+    SouthAfricaConstitution.Rights.LimitationAssessment.permitted a.section36Assessment := by
+  rcases hPermitted with hNoInterference | hJustified
+  · exact False.elim (hNoInterference hInterference)
+  · exact hJustified
+
+theorem section21_no_movement_rights_interference_needs_no_section36_justification
+    (a : Section21MovementLimitationAssessment)
+    (hNoInterference : ¬ a.primaFacieMovementRightsInterference) :
+    a.constitutionallyPermitted :=
+  Or.inl hNoInterference
 theorem housingProtectionWithoutEvictionDoesNotDemandCourtOrder
     (r : HousingRight)
     (hAccess : r.accessToAdequateHousing)
