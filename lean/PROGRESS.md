@@ -5665,3 +5665,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Replaced that definition with `publicationRuleSatisfied := enforcementOccurs → publishedInRelevantProvincialGazette`. The enforcement event is explicit. A published but inaccessible by-law can satisfy the subsection (1) publication rule while separately breaching subsection (3); this is not a theorem that it is enforceable overall. An attempted enforcement of an accessible but unpublished by-law violates subsection (1).
 - Updated the section 162(1) and (3) audit rows and synchronized all three remediation-queue records. This corrects both the earlier overstatement and the earlier mistaken accessibility-as-enforcement-precondition model.
 - Code commits: `898d2d1e99a555613a50c03f8d244168fa25aedb` and `22576a399530dc444c2234b9da3cbd93298c0745`. Audit commit: `4a6e45851b82adc6592c0183d8acf2dae5c06953`. Queue commit: `46e834e87e92bed324fb91706e944f9f66b54c40`. Exact-head CI pending.
+
+
+## 23 December 2026 — Verification closure for current Chapter 6–7 tranche
+
+- Exact-head Lean formalisation workflow passed on commit `524ea536c0b2f57f3f1a7c066dfb6393819717ee` (run 51451059507). This includes the section 146/148 corrections, section 157 alternative composition and appointing-council conditions, section 162 necessary-publication model, and corrected section 157/159/162 proof obligations.
+- The earlier Chapter 7 audit-count failure was resolved by restoring the proper division: the 103 numbered clauses belong in `CHAPTER7_CLAUSE_AUDIT.tsv` and the numbered remediation queue; sections 161 and 164 are unnumbered operative text, already reconciled in `UNNUMBERED_TEXT_REGISTER.tsv` and generated `CLAUSE_COVERAGE.tsv`. They are not extra numbered audit rows.
+- Chapter 7 numbered audit and queue are again aligned at 103 records. The source register retains the separate unnumbered records for sections 161 and 164. The current Chapter 7 models remain partial pending full doctrinal, current-law and case-law review; a passing Lean build verifies proofs, not exhaustive legal correctness.
