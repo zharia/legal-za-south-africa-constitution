@@ -4645,3 +4645,8 @@ Section 20 now has a citizen-indexed Lean prohibition on deprivation of citizens
 ## 23 December 2026 — Section 21 movement and residence rights
 
 Section 21 now has a six-component Lean catalogue with proofs of source order and distinctness. The model distinguishes rights held by everyone from those expressly held by citizens, including the right to a passport. The Chapter 2 audit and remediation queue record the provision. The model remains PARTIAL/OPEN and HISTORICAL_SOURCE_ONLY pending current citizenship, immigration, passport and travel-law reconciliation, doctrinal analysis, limitation rules, remedies and fact-specific application. Exact-head CI is pending.
+
+
+## 23 December 2026 — Section 22 vocational freedom
+
+Section 22 now has a citizen-indexed free-choice model that distinguishes trade, occupation and profession and separates freedom of choice from the permissive regulation of practice by law. The Chapter 2 audit and remediation queue record the provision. Coverage remains PARTIAL/OPEN and HISTORICAL_SOURCE_ONLY pending current licensing, labour and professional-regulation law, constitutional limitation analysis, precedent and fact-specific application. Exact-head CI is pending.
