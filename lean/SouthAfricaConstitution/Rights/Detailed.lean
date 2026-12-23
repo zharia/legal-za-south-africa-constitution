@@ -4482,14 +4482,16 @@ establish and maintain an independent educational institution is kept
 separate from the institution-specific conditions that qualify its exercise. -/
 structure Section29UniversalIndependentEducationEntitlement (Person : Type) where
   hasRightToEstablishAndMaintainAtOwnExpense : Person → Prop
+  universal :
+    ∀ person : Person,
+      hasRightToEstablishAndMaintainAtOwnExpense person
 
 theorem section29_everyone_has_independent_education_establishment_right
     {Person : Type}
     (right : Section29UniversalIndependentEducationEntitlement Person) :
     ∀ person : Person,
-      right.hasRightToEstablishAndMaintainAtOwnExpense person := by
-  intro person
-  exact right.hasRightToEstablishAndMaintainAtOwnExpense person
+      right.hasRightToEstablishAndMaintainAtOwnExpense person :=
+  right.universal
 
 /-- Section 29(3): an institution's exercise of the right is subject to
 four cumulative predicates: establishment at own expense, racial
