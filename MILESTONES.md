@@ -4567,3 +4567,4 @@ The amendment-register guard had been enforcing judicial-history and Bill-memora
 - Lean CI [51384956231](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51384956231) passed on commit `c0c6e49b22490aff8606126391a23fc5ae3d0965`: all 37 build targets completed; amendment source guards verified all 18 Act SHA-256 entries and all six commencement/erratum SHA-256 entries.
 - The only build warning remains the existing unused-variable warning at `Rights/Detailed.lean:2535` (`hFirstTime`).
 - The exact-head run covers the replay correction and documentation state at that commit. Subsequent A07/A09/A10/A11 documentation additions are not included in that run and require their own exact-head verification.
+- Replay annotation added to A11-02 and A11-04: the DOJ OCR text layer is defective, while the Gazette page image confirms the 180-day NCOP and 28-day Cabinet-member periods.
