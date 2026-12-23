@@ -4897,3 +4897,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Linked the correction and countermodel to the section 146(5)–(6) audit rows. All rows remain PARTIAL pending full doctrinal and application review.
 - Source: Department of Justice and Constitutional Development, Constitution, section 146(2)–(7), https://www.justice.gov.za/legislation/constitution/chp06.html.
 - Code commit: da6d21edfb13a02a36a152891a79abc22761de33. The later section 139 countermodel namespace correction is in commit f886caed07c9583fb04e190b25f8ccb1e08d3c27; exact-head CI is pending.
+
+
+## 23 December 2026 — Chapter 7 verification repair
+
+- The section 160 concrete vote countermodel initially used a tactic not imported by this module; replaced it with kernel reduction using decide over the fully concrete structure.
+- CI also exposed an earlier misplaced namespace terminator that left the section 139 countermodels outside the namespace containing their types. Moved the namespace terminator to the end of the module and removed a duplicate terminator.
+- Reworked the section 159 countermodel proof to reduce the concrete record directly rather than relying on arithmetic automation over unreduced structure projections.
+- Earlier failed CI results remain failures; they are not being relabelled as successful. A fresh exact-head build is required for the repaired source.
