@@ -2275,7 +2275,7 @@ def ProvincialLocalGovernmentIntervention.valid
     i.provincialExecutiveCannotOrDoesNotOrInadequatelyExercisesPowers →
     i.nationalExecutiveMustInterveneIfProvinceFails)
 
-/-- A timely Ministerial disapproval terminates a continuing
+/- A timely Ministerial disapproval terminates a continuing
 subsection (1)(b) intervention. -/
 /-- At day 27, the subsection (1)(b) intervention may continue while
 the Minister's 28-day approval period has not expired, even if approval
