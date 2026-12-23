@@ -4032,3 +4032,13 @@ guard, and the progress/milestone records. No citizenship statute, case law
 or external doctrine was introduced. Section 20 remains
 `TARGETED_MODEL_REVIEWED / HISTORICAL_SOURCE_ONLY`; the deprivation
 threshold and fact-specific section 36 assessment remain open. CI pending.
+
+Verification — integrated Lean workflow
+[51318930235](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51318930235)
+passed on commit `5d3c1683634190c3947e253ff400a8b3c966d236`.
+All 37 Lean targets built; all 239 Chapter 2 source records, 243 section
+records, 1,700 clause/text records and 1,555-entry PARTIAL remediation queue
+validated; and the 101-effect chronological replay across all eighteen
+enacted Constitutional Amendment Acts passed. Six source-heading defects
+remain explicit. Deployment pre-check passed but publication was skipped
+because `master` is not an allowed deployment branch.
