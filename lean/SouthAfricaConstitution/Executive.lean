@@ -294,11 +294,17 @@ def PresidentialTermLifecycle.valid
 /-- Section 88(2): no person may hold office for more than two counted
 terms. The partial period after election to fill a vacancy is not a term. -/
 structure PresidentialTermLimit where
+  fullTermsHeld : Nat
   totalCountedTerms : Nat
   electedToFillVacancy : Prop
   partialVacancyPeriodCountsAsTerm : Prop
 
+/-- The counted-term total is reconciled to completed full terms plus the
+partial vacancy-filling period only if that period is (impermissibly)
+treated as a term. The constitutional rule excludes that partial period. -/
 def PresidentialTermLimit.valid (t : PresidentialTermLimit) : Prop :=
+  t.totalCountedTerms =
+    t.fullTermsHeld + (if t.partialVacancyPeriodCountsAsTerm then 1 else 0) ∧
   t.totalCountedTerms ≤ 2 ∧
   (t.electedToFillVacancy → ¬ t.partialVacancyPeriodCountsAsTerm)
 
@@ -1960,17 +1966,24 @@ theorem section88_term_ends_without_termination_event_is_invalid :
   simp [PresidentialTermLifecycle.valid,
     section88_term_ends_without_termination_event]
 
+theorem section88_count_is_reconciled_to_full_and_partial_periods
+    (t : PresidentialTermLimit) (h : t.valid) :
+    t.totalCountedTerms =
+      t.fullTermsHeld + (if t.partialVacancyPeriodCountsAsTerm then 1 else 0) :=
+  h.1
+
 theorem section88_counted_presidential_terms_at_most_two
     (t : PresidentialTermLimit) (h : t.valid) :
-    t.totalCountedTerms ≤ 2 := h.1
+    t.totalCountedTerms ≤ 2 := h.2.1
 
 theorem section88_vacancy_period_excluded_from_term
     (t : PresidentialTermLimit) (h : t.valid)
     (hVacancy : t.electedToFillVacancy) :
-    ¬ t.partialVacancyPeriodCountsAsTerm := h.2 hVacancy
+    ¬ t.partialVacancyPeriodCountsAsTerm := h.2.2 hVacancy
 
 /-- Two counted terms satisfy the absolute constitutional maximum. -/
 def section88_two_counted_terms : PresidentialTermLimit where
+  fullTermsHeld := 2
   totalCountedTerms := 2
   electedToFillVacancy := False
   partialVacancyPeriodCountsAsTerm := False
@@ -1981,6 +1994,7 @@ theorem section88_two_counted_terms_is_valid :
 
 /-- Three counted terms exceed the constitutional maximum. -/
 def section88_three_counted_terms : PresidentialTermLimit where
+  fullTermsHeld := 3
   totalCountedTerms := 3
   electedToFillVacancy := False
   partialVacancyPeriodCountsAsTerm := False
@@ -1991,6 +2005,7 @@ theorem section88_three_counted_terms_is_invalid :
 
 /-- The vacancy-filling interval is excluded from the term count. -/
 def section88_vacancy_period_not_counted : PresidentialTermLimit where
+  fullTermsHeld := 2
   totalCountedTerms := 2
   electedToFillVacancy := True
   partialVacancyPeriodCountsAsTerm := False
@@ -1999,8 +2014,22 @@ theorem section88_vacancy_period_not_counted_is_valid :
     section88_vacancy_period_not_counted.valid := by
   simp [PresidentialTermLimit.valid, section88_vacancy_period_not_counted]
 
+/-- A total that does not equal the full terms plus any period actually
+counted as a term is not a coherent term-count record. -/
+def section88_unreconciled_term_total : PresidentialTermLimit where
+  fullTermsHeld := 2
+  totalCountedTerms := 1
+  electedToFillVacancy := False
+  partialVacancyPeriodCountsAsTerm := False
+
+theorem section88_unreconciled_term_total_is_invalid :
+    ¬ section88_unreconciled_term_total.valid := by
+  simp [PresidentialTermLimit.valid,
+    section88_unreconciled_term_total]
+
 /-- Counting the vacancy-filling interval as a term violates section 88(2). -/
 def section88_vacancy_period_counted : PresidentialTermLimit where
+  fullTermsHeld := 1
   totalCountedTerms := 2
   electedToFillVacancy := True
   partialVacancyPeriodCountsAsTerm := True
