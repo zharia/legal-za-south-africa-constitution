@@ -440,7 +440,7 @@ def check_amendment_source_manifest() -> None:
 
     commencement_path = ROOT / "AMENDMENT_COMMENCEMENT_SOURCE_HASHES.tsv"
     with commencement_path.open(encoding="utf-8", newline="") as stream:
-        commencement_rows = list(csv.DictReader(stream, delimiter="\\t"))
+        commencement_rows = list(csv.DictReader(stream, delimiter="\t"))
     if len(commencement_rows) != 6:
         raise SystemExit("AMENDMENT_COMMENCEMENT_SOURCE_HASHES.tsv must contain six instrument source rows")
     expected_commencement = {
