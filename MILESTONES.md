@@ -4014,3 +4014,21 @@ validated; the 101-effect chronological replay across all eighteen enacted
 Constitutional Amendment Acts passed. The six source-heading defects remain
 explicit. The deployment workflow passed pre-check but skipped actual
 publication because `master` is not an allowed deployment branch.
+
+## 23 December 2026 — Section 20 / section 36 integration
+
+Continued from the existing universal citizen-specific non-deprivation
+model and its compact per-person projection. The section 20 prohibition
+itself was not weakened or rewritten.
+
+Added `Section20CitizenshipLimitationAssessment`, separating prima facie
+deprivation engaging section 20 from the shared typed section 36 assessment.
+The assessment requires the section 36 predicate when such deprivation is
+established; it makes no assumption that a particular deprivation can pass
+the limitation test.
+
+Updated the existing Section 20 review-log row, theorem-dependency map and
+guard, and the progress/milestone records. No citizenship statute, case law
+or external doctrine was introduced. Section 20 remains
+`TARGETED_MODEL_REVIEWED / HISTORICAL_SOURCE_ONLY`; the deprivation
+threshold and fact-specific section 36 assessment remain open. CI pending.
