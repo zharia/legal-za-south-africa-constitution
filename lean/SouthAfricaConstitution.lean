@@ -444,6 +444,18 @@ def CitizenshipFramework.complete (c : CitizenshipFramework) : Prop :=
   c.citizensEquallySubjectToDutiesAndResponsibilities ∧
   c.nationalLegislationProvidesForAcquisitionLossAndRestoration
 
+theorem section3_complete_framework_preserves_all_four_rules
+    (c : CitizenshipFramework) (h : c.complete) :
+    c.commonSouthAfricanCitizenship ∧
+    c.citizensEquallyEntitledToRightsPrivilegesAndBenefits ∧
+    c.citizensEquallySubjectToDutiesAndResponsibilities ∧
+    c.nationalLegislationProvidesForAcquisitionLossAndRestoration := h
+
+theorem section3_legislation_must_cover_acquisition_loss_restoration
+    (c : CitizenshipFramework) (h : c.complete) :
+    c.nationalLegislationProvidesForAcquisitionLossAndRestoration :=
+  h.2.2.2
+
 /-- Section 4 assigns determination of the national anthem to the President
 by proclamation; the anthem itself is not hard-coded as a constitutional
 string in this model. -/
@@ -454,6 +466,11 @@ structure NationalAnthemDetermination where
 def NationalAnthemDetermination.constitutionallySpecified
     (a : NationalAnthemDetermination) : Prop :=
   a.determinedByPresident ∧ a.determinedByProclamation
+
+theorem section4_anthem_determination_requires_president_and_proclamation
+    (a : NationalAnthemDetermination)
+    (h : a.constitutionallySpecified) :
+    a.determinedByPresident ∧ a.determinedByProclamation := h
 
 /-- The six colours named in section 5; their arrangement and geometry are
 defined by Schedule 1, not inferred from this colour set. -/
@@ -471,6 +488,27 @@ def section5FlagColours : List NationalFlagColour :=
 
 theorem section5_flag_has_six_named_colours :
     section5FlagColours.length = 6 := by rfl
+
+/-- Section 5 couples the six named colours to the description and sketch
+in Schedule 1; colour membership alone is not treated as the full flag. -/
+structure Section5NationalFlagRule where
+  namedColours : List NationalFlagColour
+  conformsToSchedule1DescriptionAndSketch : Prop
+
+def Section5NationalFlagRule.valid (f : Section5NationalFlagRule) : Prop :=
+  f.namedColours = section5FlagColours ∧
+  f.conformsToSchedule1DescriptionAndSketch
+
+theorem section5_flag_rule_retains_colours_and_schedule_reference
+    (f : Section5NationalFlagRule) (h : f.valid) :
+    f.namedColours = section5FlagColours ∧
+    f.conformsToSchedule1DescriptionAndSketch := h
+
+theorem section5_flag_rule_has_exactly_six_named_colours
+    (f : Section5NationalFlagRule) (h : f.valid) :
+    f.namedColours.length = 6 := by
+  rw [h.1]
+  exact section5_flag_has_six_named_colours
 
 /-- The considerations governing national/provincial selection of official
 languages under section 6(3)(a). -/
