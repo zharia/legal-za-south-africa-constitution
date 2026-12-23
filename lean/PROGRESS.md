@@ -1,3 +1,14 @@
+## 23 December 2026 — Founding provisions and audit integrity correction
+
+- Added section 1's explicit typed constitutional identity model and proofs for its four ordered value groups, 3/2/2/7 group sizes and fourteen-value catalogue.
+- Added section 2's three distinct supremacy limbs; section 3's common citizenship, equal entitlements, equal duties and acquisition/loss/restoration legislative subject-matter; section 4's presidential proclamation requirement; and section 5's six-colour rule with its separate Schedule 1 specification.
+- Corrected Chapter 1's audit classification: sections 2, 4 and 5 are unnumbered operative spans and remain in `UNNUMBERED_TEXT_REGISTER.tsv`, not as extra numbered clause rows. Their Lean links now point to the new declarations and the existing Schedule 1 geometry model.
+- CI initially caught a section 2 conjunction-projection error, then a Chapter 1 audit row-count error, then a citizenship clause-mapping error, and finally drift between the clause audit and remediation queue. Each was corrected rather than suppressed.
+- Reconciled all 1,555 queue rows against their corresponding Chapter 1–13 audit records for the four trace fields (operative rule, Lean declaration references, unresolved gap and legal-currency status). Exact key match: 1,555/1,555; unmatched: 0. This is inventory integrity, not semantic completion.
+- Exact-head CI passed on `70a375dd7aa36e1cec606c356999f4fc473a3b79`, workflow [51389878545](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51389878545). Lean modules and repository validation scripts completed successfully.
+- The constitutional formalisation remains incomplete. The numbered-clause remediation queue still contains 1,555 PARTIAL records. No records were bulk-promoted. The next substantive target remains clause-by-clause formalisation, not source-provenance housekeeping.
+- Whole-instrument scope: Preamble; sections 1–243 and every subsection, paragraph and subparagraph; all unnumbered operative spans; all seven Schedules; amendment, commencement, transitional and savings effects; and historical/current textual states. Interpretive and factual application questions must be separately recorded, not used as a pretext to leave express textual rules unmodelled.
+
 ## 23 December 2026 — Founding chapter formalisation increment
 
 - Section 1: introduced a typed text model for the Republic's three constitutional characterisations and the exact ordered four-group/fourteen-value catalogue. Kernel-checked results preserve the grouping, ordering, distinctness and count.
