@@ -1007,6 +1007,7 @@ structure TemporaryExecutiveAssignment where
   sourceMemberAbsentFromOffice : Prop
   sourceMemberUnableToExerciseRelevantPowerOrFunction : Prop
   powerOrFunctionBelongsToThatMember : Prop
+  assignedToCabinetMember : Prop
   temporaryAssignmentMade : Prop
 
 def TemporaryExecutiveAssignment.valid
@@ -1014,6 +1015,7 @@ def TemporaryExecutiveAssignment.valid
   (a.sourceMemberAbsentFromOffice ∨
     a.sourceMemberUnableToExerciseRelevantPowerOrFunction) ∧
   a.powerOrFunctionBelongsToThatMember ∧
+  a.assignedToCabinetMember ∧
   a.temporaryAssignmentMade
 
 inductive InterSphereAssignmentRecipient where
@@ -1098,6 +1100,7 @@ def section98_valid_assignment_due_to_inability : TemporaryExecutiveAssignment w
   sourceMemberAbsentFromOffice := False
   sourceMemberUnableToExerciseRelevantPowerOrFunction := True
   powerOrFunctionBelongsToThatMember := True
+  assignedToCabinetMember := True
   temporaryAssignmentMade := True
 
 theorem section98_valid_assignment_due_to_inability_is_valid :
@@ -1105,12 +1108,27 @@ theorem section98_valid_assignment_due_to_inability_is_valid :
   simp [TemporaryExecutiveAssignment.valid,
     section98_valid_assignment_due_to_inability]
 
+/-- Section 98 does not permit assignment to a person who is not
+a Cabinet member, even where the source member is absent. -/
+def section98_assignment_to_non_cabinet_member : TemporaryExecutiveAssignment where
+  sourceMemberAbsentFromOffice := True
+  sourceMemberUnableToExerciseRelevantPowerOrFunction := False
+  powerOrFunctionBelongsToThatMember := True
+  assignedToCabinetMember := False
+  temporaryAssignmentMade := True
+
+theorem section98_assignment_to_non_cabinet_member_is_invalid :
+    ¬ section98_assignment_to_non_cabinet_member.valid := by
+  simp [TemporaryExecutiveAssignment.valid,
+    section98_assignment_to_non_cabinet_member]
+
 /-- Section 98 does not authorise temporary assignment merely for
 convenience where the source member is neither absent nor unable. -/
 def section98_assignment_without_absence_or_inability : TemporaryExecutiveAssignment where
   sourceMemberAbsentFromOffice := False
   sourceMemberUnableToExerciseRelevantPowerOrFunction := False
   powerOrFunctionBelongsToThatMember := True
+  assignedToCabinetMember := True
   temporaryAssignmentMade := True
 
 theorem section98_assignment_without_absence_or_inability_is_invalid :
