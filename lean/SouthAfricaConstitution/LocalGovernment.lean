@@ -1724,3 +1724,197 @@ theorem fifteenth_amendment_requires_national_legislation_for_municipal_vacancie
 theorem fifteenth_amendment_repeals_municipal_schedule6b
     (r : FifteenthAmendmentMunicipalCouncilRules) (h : r.valid) :
     r.municipalSchedule6BRepealed := h.2.2.1
+
+
+/-! ## Section 139(2)–(3): intervention oversight and dissolution control
+
+This model separates the subsection (1)(b) assumption-of-responsibility route
+from the subsection (1)(c) dissolution route. The time limits are measured from
+the event identified by the constitutional text; notice to the provincial
+legislature is not incorrectly treated as a separate approval requirement.
+-/
+
+namespace SouthAfricaConstitution.LocalGovernment
+
+/-- Section 139(2): the subsection (1)(b) intervention notice must be
+written and delivered to all three constitutionally identified recipients
+within 14 days after the intervention began. -/
+structure Section139AssumptionNotice where
+  interventionUnderSubsection1b : Prop
+  writtenNotice : Prop
+  noticeDayAfterInterventionBegan : Nat
+  notifiedCabinetMemberResponsibleForLocalGovernment : Prop
+  notifiedRelevantProvincialLegislature : Prop
+  notifiedNationalCouncilOfProvinces : Prop
+
+def Section139AssumptionNotice.compliant
+    (n : Section139AssumptionNotice) : Prop :=
+  n.interventionUnderSubsection1b →
+    n.writtenNotice ∧
+    n.noticeDayAfterInterventionBegan ≤ 14 ∧
+    n.notifiedCabinetMemberResponsibleForLocalGovernment ∧
+    n.notifiedRelevantProvincialLegislature ∧
+    n.notifiedNationalCouncilOfProvinces
+
+theorem section139_2_notice_requires_all_three_recipients
+    (n : Section139AssumptionNotice)
+    (h : n.compliant)
+    (hIntervention : n.interventionUnderSubsection1b) :
+    n.notifiedCabinetMemberResponsibleForLocalGovernment ∧
+    n.notifiedRelevantProvincialLegislature ∧
+    n.notifiedNationalCouncilOfProvinces := by
+  rcases h hIntervention with ⟨_, _, hCabinet, hLegislature, hCouncil⟩
+  exact ⟨hCabinet, hLegislature, hCouncil⟩
+
+theorem section139_2_notice_deadline_is_fourteen_days
+    (n : Section139AssumptionNotice)
+    (h : n.compliant)
+    (hIntervention : n.interventionUnderSubsection1b) :
+    n.noticeDayAfterInterventionBegan ≤ 14 := by
+  exact (h hIntervention).2.1
+
+/-- Section 139(2)(b): disapproval by the responsible Cabinet member within
+28 days, or failure to approve by the end of that period, terminates the
+subsection (1)(b) intervention. The NCOP has a separate 180-day approval
+window. -/
+structure Section139AssumptionContinuation where
+  interventionUnderSubsection1b : Prop
+  daysSinceInterventionBegan : Nat
+  cabinetMemberDisapprovedWithin28Days : Prop
+  cabinetMemberApprovedWithin28Days : Prop
+  ncopDisapprovedWithin180Days : Prop
+  ncopApprovedWithin180Days : Prop
+  interventionHasEnded : Prop
+  ncopReviewsInterventionRegularlyWhileContinuing : Prop
+  ncopMakesRecommendation : Prop
+
+def Section139AssumptionContinuation.compliant
+    (c : Section139AssumptionContinuation) : Prop :=
+  c.interventionUnderSubsection1b →
+    ((c.cabinetMemberDisapprovedWithin28Days →
+        c.interventionHasEnded) ∧
+      (c.daysSinceInterventionBegan ≥ 28 ∧
+        ¬ c.cabinetMemberApprovedWithin28Days →
+          c.interventionHasEnded) ∧
+      (c.ncopDisapprovedWithin180Days →
+        c.interventionHasEnded) ∧
+      (c.daysSinceInterventionBegan ≥ 180 ∧
+        ¬ c.ncopApprovedWithin180Days →
+          c.interventionHasEnded) ∧
+      (¬ c.interventionHasEnded →
+        c.ncopReviewsInterventionRegularlyWhileContinuing))
+
+theorem section139_2_cabinet_disapproval_terminates_intervention
+    (c : Section139AssumptionContinuation)
+    (h : c.compliant)
+    (hIntervention : c.interventionUnderSubsection1b)
+    (hDisapproved : c.cabinetMemberDisapprovedWithin28Days) :
+    c.interventionHasEnded :=
+  (h hIntervention).1 hDisapproved
+
+theorem section139_2_late_nonapproval_terminates_intervention
+    (c : Section139AssumptionContinuation)
+    (h : c.compliant)
+    (hIntervention : c.interventionUnderSubsection1b)
+    (hDeadline : c.daysSinceInterventionBegan ≥ 28)
+    (hNotApproved : ¬ c.cabinetMemberApprovedWithin28Days) :
+    c.interventionHasEnded :=
+  (h hIntervention).2.1 ⟨hDeadline, hNotApproved⟩
+
+theorem section139_2_ncop_disapproval_terminates_intervention
+    (c : Section139AssumptionContinuation)
+    (h : c.compliant)
+    (hIntervention : c.interventionUnderSubsection1b)
+    (hDisapproved : c.ncopDisapprovedWithin180Days) :
+    c.interventionHasEnded :=
+  (h hIntervention).2.2.1 hDisapproved
+
+theorem section139_2_late_ncop_nonapproval_terminates_intervention
+    (c : Section139AssumptionContinuation)
+    (h : c.compliant)
+    (hIntervention : c.interventionUnderSubsection1b)
+    (hDeadline : c.daysSinceInterventionBegan ≥ 180)
+    (hNotApproved : ¬ c.ncopApprovedWithin180Days) :
+    c.interventionHasEnded :=
+  (h hIntervention).2.2.2.1 ⟨hDeadline, hNotApproved⟩
+
+theorem section139_2_continuing_intervention_requires_regular_ncop_review
+    (c : Section139AssumptionContinuation)
+    (h : c.compliant)
+    (hIntervention : c.interventionUnderSubsection1b)
+    (hContinuing : ¬ c.interventionHasEnded) :
+    c.ncopReviewsInterventionRegularlyWhileContinuing :=
+  (h hIntervention).2.2.2.2 hContinuing
+
+/-- Section 139(3): following dissolution under subsection (1)(c), written
+notice must immediately be submitted to the Cabinet member, the relevant
+provincial legislature and the NCOP. The 14-day period for effectiveness is
+measured from receipt of the notice by the Municipal Council. -/
+structure Section139DissolutionNotice where
+  dissolvedUnderSubsection1c : Prop
+  exceptionalCircumstancesWarrantDissolution : Prop
+  administratorAppointedUntilSuccessorDeclaredElected : Prop
+  writtenNoticeSubmittedImmediately : Prop
+  notifiedCabinetMemberResponsibleForLocalGovernment : Prop
+  notifiedRelevantProvincialLegislature : Prop
+  notifiedNationalCouncilOfProvinces : Prop
+  daysSinceCouncilReceivedNotice : Nat
+  setAsideByCabinetMemberBeforeExpiry : Prop
+  setAsideByNationalCouncilBeforeExpiry : Prop
+  dissolutionHasTakenEffect : Prop
+
+def Section139DissolutionNotice.compliant
+    (d : Section139DissolutionNotice) : Prop :=
+  d.dissolvedUnderSubsection1c →
+    d.exceptionalCircumstancesWarrantDissolution ∧
+    d.administratorAppointedUntilSuccessorDeclaredElected ∧
+    d.writtenNoticeSubmittedImmediately ∧
+    d.notifiedCabinetMemberResponsibleForLocalGovernment ∧
+    d.notifiedRelevantProvincialLegislature ∧
+    d.notifiedNationalCouncilOfProvinces ∧
+    (d.dissolutionHasTakenEffect ↔
+      d.daysSinceCouncilReceivedNotice ≥ 14 ∧
+      ¬ d.setAsideByCabinetMemberBeforeExpiry ∧
+      ¬ d.setAsideByNationalCouncilBeforeExpiry)
+
+theorem section139_3_dissolution_requires_immediate_written_notice_to_all_recipients
+    (d : Section139DissolutionNotice)
+    (h : d.compliant)
+    (hDissolved : d.dissolvedUnderSubsection1c) :
+    d.writtenNoticeSubmittedImmediately ∧
+    d.notifiedCabinetMemberResponsibleForLocalGovernment ∧
+    d.notifiedRelevantProvincialLegislature ∧
+    d.notifiedNationalCouncilOfProvinces := by
+  rcases h hDissolved with
+    ⟨_, _, hWritten, hCabinet, hLegislature, hCouncil, _⟩
+  exact ⟨hWritten, hCabinet, hLegislature, hCouncil⟩
+
+theorem section139_3_dissolution_effective_only_after_fourteen_days_and_no_set_aside
+    (d : Section139DissolutionNotice)
+    (h : d.compliant)
+    (hDissolved : d.dissolvedUnderSubsection1c)
+    (hEffective : d.dissolutionHasTakenEffect) :
+    d.daysSinceCouncilReceivedNotice ≥ 14 ∧
+    ¬ d.setAsideByCabinetMemberBeforeExpiry ∧
+    ¬ d.setAsideByNationalCouncilBeforeExpiry :=
+  (h hDissolved).2.2.2.2.2.2.2.mp hEffective
+
+theorem section139_3_set_aside_prevents_dissolution_taking_effect
+    (d : Section139DissolutionNotice)
+    (h : d.compliant)
+    (hDissolved : d.dissolvedUnderSubsection1c)
+    (hCabinetSetAside : d.setAsideByCabinetMemberBeforeExpiry) :
+    ¬ d.dissolutionHasTakenEffect := by
+  intro hEffective
+  exact (h hDissolved).2.2.2.2.2.2.2.mp hEffective |>.2.1 hCabinetSetAside
+
+theorem section139_3_council_set_aside_prevents_dissolution_taking_effect
+    (d : Section139DissolutionNotice)
+    (h : d.compliant)
+    (hDissolved : d.dissolvedUnderSubsection1c)
+    (hCouncilSetAside : d.setAsideByNationalCouncilBeforeExpiry) :
+    ¬ d.dissolutionHasTakenEffect := by
+  intro hEffective
+  exact (h hDissolved).2.2.2.2.2.2.2.mp hEffective |>.2.2 hCouncilSetAside
+
+end SouthAfricaConstitution.LocalGovernment
