@@ -5632,3 +5632,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Completed the section 157 appointment-route correction by carrying the appointed-by-other-Municipal-Councils-to-represent-them condition through both the composition predicate and the section 157(6) proof anchor. The appointed-only route is permitted only with national statutory authority, representation by other Municipal Councils of those Councils, and fair representation of the appointing Council's parties and interests.
 - The first CI pass exposed a stale section 157(6) theorem conclusion that still returned only statutory authority and fair representation. Corrected the theorem to return the full three-part condition. This was a genuine proof/API mismatch; it is not being reported as verified until the exact-head build completes.
 - Latest code commit: ab94a0c3e9bc35b3d17d46f70188518840776230. Lean workflow 51448879656 is running; exact-head CI pending.
+
+
+## 23 December 2026 — Section 162: separate publication from public accessibility
+
+- Corrected a substantive overstatement in the by-law model. Section 162(1) says a by-law may be enforced only after publication in the relevant provincial official gazette. Section 162(3) separately requires public accessibility; the text does not make accessibility an additional subsection (1) enforcement precondition.
+- Changed `MunicipalBylawPublication.enforceable` to depend on gazette publication alone and represented accessibility as a separate duty. The former countermodel—published but inaccessible—now proves both that the subsection (1) publication precondition is met and that the subsection (3) accessibility duty is breached. The accessible-but-unpublished countermodel remains unenforceable.
+- Updated the section 162(1) and (3) audit rows and synchronized all three section 162 remediation-queue records. The model does not decide what remedial consequences follow from a breach of subsection (3), nor does it exclude other statutory grounds affecting enforceability.
+- Source: Department of Justice and Constitutional Development, Constitution, section 162(1)–(3), https://www.justice.gov.za/legislation/constitution/chp07.html (accessed 23 December 2026).
+- Code commit: 80be04e009eae65cd94c4bc172e81b56a84de9ec. Audit commit: 8d15a97d09e3fe9b18baa5f01a47541129f6d69e. Queue commit: f11baf0d9653c5a2501a84fd9644af6b5368fdc3. Exact-head CI pending.
