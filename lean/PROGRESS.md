@@ -3979,3 +3979,51 @@ validated; and the 101-effect chronological replay across all eighteen
 enacted Constitutional Amendment Acts passed. Six source-heading defects
 remain explicit. Deployment pre-check passed but publication was skipped
 because `master` is not an allowed deployment branch.
+
+
+## 23 December 2026 — Section 22 audit reconnaissance and queue discrepancy
+
+Continued from the verified Section 21 checkpoint; no audit restart was
+performed. The pinned English source has section 22 at `en/02.md` lines
+118–121, with its operative sentence at line 120: every citizen may choose
+a trade, occupation or profession freely, while practice may be regulated
+by law.
+
+The existing Lean representation is in
+`SouthAfricaConstitution/Rights/Detailed.lean`:
+`TradeOccupationProfessionRight`,
+`Section22UniversalTradeOccupationProfessionRight`,
+`section22_every_citizen_may_choose_trade_occupation_or_profession_freely`,
+`section22_universal_model_instantiates_compact_person_record`, and
+`TradeOccupationProfessionRegulation.permitted`. The model preserves the
+citizen-only holder class and separates free choice from regulation of
+practice. The regulation predicate currently expresses that any represented
+regulation must be authorised by law; the audit must still test whether the
+constitutional permission, modality and scope are represented without
+turning the permissive power into a duty or treating every professional
+qualification as automatically valid.
+
+A register reconciliation found a concrete documentation gap: the generated
+`CLAUSE_COVERAGE.tsv` contains section 22's source row as
+`MODEL_SCOPE_RECONCILED / MODELLED`, but
+`CHAPTER2_CLAUSE_AUDIT.tsv` has no section 22 row and
+`CLAUSE_REMEDIATION_QUEUE.tsv` has no section 22 item. This is not evidence
+that the Lean model is absent; it is an audit/queue parity and status
+classification question that must be resolved before section 22 can be
+reported as reviewed. No row was fabricated and no queue validator was
+weakened.
+
+**Next work:** reconcile the section 22 coverage row with the Chapter 2
+audit and remediation-queue generation rules; then audit the exact source
+modality, citizen holder condition, free-choice entitlement, practice-only
+regulation, law-authorisation requirement, and the boundary between
+constitutional permission and case-specific validity. Add source-linked
+negative and positive proofs only where they expose a genuine rule or
+boundary. Keep section 22 `PARTIAL / HISTORICAL_SOURCE_ONLY` until the
+audit row, queue parity, Lean proofs and CI all agree.
+
+The preceding Section 21 verification remains
+[51319310626](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51319310626)
+on `ca0b7eef4a234d31212e4a80f113e31c894c267f`; the paired deployment
+pre-check passed but the deployment job was skipped. No publication is
+claimed for that run.
