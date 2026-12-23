@@ -4150,3 +4150,8 @@ to `en/02.md:120` and distinguish citizen freedom of occupational choice
 from the permissive regulation of practice by law. The item remains
 `PARTIAL / HISTORICAL_SOURCE_ONLY` and `OPEN`; the register repair is not
 semantic completion. CI for the register commits is pending.
+
+
+### Section 22 register classification correction — 23 December 2026
+
+Section 22 is an unnumbered provision and does not belong in the 239-row numbered Chapter 2 clause audit or remediation queue. The attempted extra rows were removed after the exact-count CI guard correctly rejected 240 audit records against 239 indexed clauses. Its semantic review is maintained in [`lean/SECTION22_AUDIT.md`](lean/SECTION22_AUDIT.md), with the existing source-span coverage row retained. The clause remains partial; CI for the corrected register state is pending.
