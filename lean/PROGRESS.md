@@ -5039,3 +5039,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - The first build after strengthening the by-law predicate exposed one dependent proof projection in the concrete countermodel: after adding the explicit non-delegable classification conjunct, the proof still projected the old second conjunct as the numeric vote threshold.
 - Corrected the projection to the threshold's new position. The underlying model and all other Lean targets compiled in the preceding run; this was a dependent proof repair, not a change to the constitutional rule.
 - Code commit: ea75bce41845808a76ea54b84ee4a77f7de87250. Exact-head CI pending.
+
+
+## 23 December 2026 — Section 146(6) audit field-reference cleanup
+
+- The Chapter 6 validator now correctly scans the full Lean module tree, and the section 146(8) row no longer contains the invalid qualified-field reference. The next exact-head run exposed the same kind of invalid reference in the section 146(6) row for both conflict-model structures: structure fields are not standalone source declarations with qualified names.
+- Removed those two field-name entries and linked the actual `section146_ncop_approval_condition_requires_referral` theorem instead. The model definitions for both NCOP approval conditions remain linked in the row.
+- The preceding run compiled all 37 Lean targets and reached the Chapter 6 validator; it failed only on this remaining audit-reference issue. Audit fix commit: ab4f8cc055ebebfd02947aaf580539e142ab03a3. Fresh exact-head CI pending.
