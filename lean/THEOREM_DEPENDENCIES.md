@@ -2984,3 +2984,11 @@ mandate, and whether section 39(2) common-law development is implicated.
 These are assessment flags, not presumptions that section 205(3) applies to
 every State institution or that every case requires common-law development.
 The source and scope of any case-specific duty remain legal inputs.
+
+Section 12(2)(a) and (b) now carry a typed `LimitationAssessment` record.
+Their justification predicates derive from `LimitationAssessment.permitted`
+rather than a free-standing Boolean. Illustrative true/false witness values
+exercise the shared section 36 model only; they are not findings about any
+real law or interference. The section 36 factors remain case-sensitive and
+only factors relevant to the particular limitation must be taken into
+account.
