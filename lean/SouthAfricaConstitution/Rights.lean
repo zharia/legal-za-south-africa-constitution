@@ -1972,6 +1972,44 @@ def HarksenUnspecifiedGroundUnfairnessAssessment.supportsUnfairnessFinding
   a.impactOnComplainantAndOthersConsidered ∧
   a.complainantEstablishesUnfairness
 
+/-- Ground-specific composition of Harksen's objective threshold and
+the separate claimant-borne unfairness inquiry for an unspecified ground.
+The equality field prevents the unfairness record from referring to a
+different discrimination proposition. -/
+structure HarksenUnspecifiedGroundIntegratedAssessment where
+  groundAssessment : HarksenGroundAssessment
+  unfairnessAssessment : HarksenUnspecifiedGroundUnfairnessAssessment
+  isUnspecifiedGround : ∃ description,
+    groundAssessment.ground = .otherGround description
+  discriminationAssessmentMatches :
+    unfairnessAssessment.discriminationEstablished =
+      groundAssessment.discriminationEstablished
+
+def HarksenUnspecifiedGroundIntegratedAssessment.supportsUnfairDiscrimination
+    (a : HarksenUnspecifiedGroundIntegratedAssessment) : Prop :=
+  a.groundAssessment.discriminationEstablished ∧
+    a.unfairnessAssessment.impactOnComplainantAndOthersConsidered ∧
+    a.unfairnessAssessment.complainantEstablishesUnfairness
+
+theorem harksen_unlisted_integrated_assessment_requires_qualifying_ground
+    (a : HarksenUnspecifiedGroundIntegratedAssessment) :
+    ∃ description,
+      a.groundAssessment.ground = .otherGround description :=
+  a.isUnspecifiedGround
+
+theorem harksen_unlisted_integrated_assessment_uses_same_discrimination_finding
+    (a : HarksenUnspecifiedGroundIntegratedAssessment)
+    (h : a.supportsUnfairDiscrimination) :
+    a.unfairnessAssessment.discriminationEstablished =
+      a.groundAssessment.discriminationEstablished :=
+  a.discriminationAssessmentMatches
+
+theorem harksen_unlisted_integrated_assessment_preserves_claimant_burden
+    (a : HarksenUnspecifiedGroundIntegratedAssessment)
+    (h : a.supportsUnfairDiscrimination) :
+    a.unfairnessAssessment.complainantEstablishesUnfairness :=
+  h.2.2
+
 theorem harksen_unspecified_ground_requires_complainant_unfairness_proof
     (a : HarksenUnspecifiedGroundUnfairnessAssessment)
     (h : a.supportsUnfairnessFinding) :
