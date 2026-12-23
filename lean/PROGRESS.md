@@ -5527,3 +5527,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - The first section 146(3) refinement build exposed a field-placement mistake: the new unreasonable-action-purpose field had been duplicated in `NationalProvincialConflictTest` rather than added to the parallel `LegislativeConflict` structure. The resulting Lean errors were genuine and the failed run is not counted as verified.
 - Corrected the structure: `NationalProvincialConflictTest` now has one purpose field, and `LegislativeConflict` has its own independent `aimedAtPreventingUnreasonableProvincialAction` field. The latter's subsection (3) predicate now explicitly depends on it.
 - Corrected code commit: `198b1e4aff4fb347db6437c0d05b00cddc71d48e`. Lean workflow 51442653978 and deployment workflow 51442655799 were still running at the time of this record update. Do not treat this tranche as verified until the exact-head Lean run completes successfully.
+
+
+## 23 December 2026 — Section 146(3) proof repair and exact-head verification pending
+
+- The first corrected structure build then isolated a remaining proof issue: Lean's case split did not rewrite the dependent `ground` match in the attempted harm projection. Replaced that fragile proof path with an explicit two-branch definition of subsection (3): the unreasonable-prejudice ground carries its prejudice predicate, and the national-economic-policy ground carries its impairment predicate. The theorem now projects the harm directly from those two branches.
+- Corrective code commit: `d7ab25aa15099e7b6c41cd9dd1ad8952cc8d5fd9`. Exact-head Lean workflow 51442958254 and deployment workflow 51442959494 were queued at the time of this update. Earlier failures remain recorded and are not counted as successful verification.
