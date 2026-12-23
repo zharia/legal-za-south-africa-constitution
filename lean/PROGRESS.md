@@ -3440,3 +3440,12 @@ Refined Section9ActorBoundGroundedClaim to store one explicit discriminatorActor
 Separated the section 9(4) prohibition route from the section 8(2) horizontal-application inquiry. prohibitedOnPersonRoute requires person status and same-ground unfair discrimination. enforceableOnPersonRoute adds the distinct, case-specific section8TwoHorizontalApplicability proposition. This preserves the distinction between being a person for section 9(4) and whether the relevant right binds that private actor to the relevant extent under section 8(2).
 
 Added proofs that person status alone does not entail section 8(2) applicability and that the enforceability predicate is exactly the conjunction of the prohibition route and the applicable-extent finding. The Lean build and theorem guard must be rerun against this refinement. No case-specific horizontal conclusion or clause-status promotion is claimed.
+
+
+### Harksen unlisted-ground composition and corrective build (23 December 2026)
+
+The previous Lean run (51257713093) failed in Rights.lean because the section 9 actor-bound route predicates had been duplicated during the section 8(2) refinement. Removed the duplicate declarations and silenced the unused proof parameter. Corrective commit: 7dfae43.
+
+Added HarksenUnspecifiedGroundIntegratedAssessment. It composes the Harksen objective ground qualification with the separate unfairness assessment, and an equality invariant ties the latter's discrimination proposition to the Harksen assessment. The support predicate retains the impact inquiry and the claimant's burden. Added three theorem anchors and extended the theorem-dependency guard.
+
+Important limitation: the new assessment type is not yet wired into Section9IntegratedGroundAssessment or Section9ActorBoundGroundedClaim. The old free-standing unlistedGroundUnfairnessEstablished proposition therefore remains in the current integrated claim path. The next migration must replace that escape hatch with the evidence-bearing type and update constructors/proofs without weakening listed-ground Section 9(5) treatment. CI for the latest commits is pending.
