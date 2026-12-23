@@ -1648,7 +1648,9 @@ theorem section37EightExceptionDoesNotDependOnCompliance
 
 /-! ## Detailed equality, dignity, life, privacy, religion and expression rules -/
 
-/-- Section 9(1): equality before the law and equal protection and benefit. -/
+/-- Section 9(1): the three express equality guarantees are separately
+represented. Each remains a distinct proposition; no limb is inferred from
+either of the others. -/
 structure EqualityBeforeLaw where
   equalBeforeLaw : Prop
   equalProtectionOfLaw : Prop
@@ -1657,11 +1659,8 @@ structure EqualityBeforeLaw where
 def EqualityBeforeLaw.guaranteed (e : EqualityBeforeLaw) : Prop :=
   e.equalBeforeLaw ∧ e.equalProtectionOfLaw ∧ e.equalBenefitOfLaw
 
-
-/-- Section 9(1) universal scope: each person is equal before the law and
-has the rights to equal protection and equal benefit of the law. Keeping
-these as three predicates prevents one limb from silently standing in for
-another. The meaning and application of each guarantee remain legal inputs. -/
+/-- Section 9(1) universal scope: each person is the holder of all three
+distinct guarantees. Their substantive interpretation remains a legal input. -/
 structure Section9UniversalEquality (Person : Type) where
   equalBeforeLaw : Person → Prop
   equalProtectionOfLaw : Person → Prop
@@ -1694,70 +1693,148 @@ theorem section9_1_guarantees_three_distinct_limb_types
       (e.equalBeforeLaw ∧ e.equalProtectionOfLaw ∧ e.equalBenefitOfLaw) :=
   Iff.rfl
 
-/-- The beneficiary class named in section 9(2) may be an individual
-person or a category of persons. -/
-inductive EqualityAdvancementBeneficiary where
-  | person
-  | categoryOfPersons
-  deriving DecidableEq, Repr
+/-- Each Section 9(1) limb can hold while either of the other two does not.
+This guards against accidental substitution of one guarantee for another. -/
+theorem section9_1_equal_before_law_does_not_entail_other_limbs :
+    ∃ e : EqualityBeforeLaw,
+      e.equalBeforeLaw ∧ ¬ e.equalProtectionOfLaw ∧
+        ¬ e.equalBenefitOfLaw := by
+  exact ⟨⟨True, False, False⟩, True.intro, id, id⟩
 
-/-- Section 9(2)'s equality-content limb. Full and equal enjoyment is part
-of the conception of equality. The predicates describe the content of that
-conception; they do not assert that every person in fact enjoys every right
-or freedom, or erase right-specific scope and eligibility rules. -/
+theorem section9_1_equal_protection_does_not_entail_other_limbs :
+    ∃ e : EqualityBeforeLaw,
+      e.equalProtectionOfLaw ∧ ¬ e.equalBeforeLaw ∧
+        ¬ e.equalBenefitOfLaw := by
+  exact ⟨⟨False, True, False⟩, True.intro, id, id⟩
+
+theorem section9_1_equal_benefit_does_not_entail_other_limbs :
+    ∃ e : EqualityBeforeLaw,
+      e.equalBenefitOfLaw ∧ ¬ e.equalBeforeLaw ∧
+        ¬ e.equalProtectionOfLaw := by
+  exact ⟨⟨False, False, True⟩, True.intro, id, id⟩
+
+/-- Section 9(2) states that full and equal enjoyment of all rights and
+freedoms is included in equality's content. This is a normative inclusion,
+not a finding that any person in fact enjoys a right fully or equally. -/
 structure Section9FullEqualEnjoyment (Person RightOrFreedom : Type) where
-  fullEnjoyment : Person → RightOrFreedom → Prop
-  equalEnjoyment : Person → RightOrFreedom → Prop
-  equalityIncludesEnjoyment : Person → RightOrFreedom → Prop
-  fullAndEqualEnjoymentFormsPartOfEquality :
+  equalityIncludesFullAndEqualEnjoyment : Person → RightOrFreedom → Prop
+  everyPersonAndRightIncluded :
     ∀ person rightOrFreedom,
-      fullEnjoyment person rightOrFreedom →
-      equalEnjoyment person rightOrFreedom →
-      equalityIncludesEnjoyment person rightOrFreedom
+      equalityIncludesFullAndEqualEnjoyment person rightOrFreedom
+  actuallyEnjoyedFullyAndEqually : Person → RightOrFreedom → Prop
 
 theorem section9_2_full_and_equal_enjoyment_is_part_of_equality
     {Person RightOrFreedom : Type}
     (e : Section9FullEqualEnjoyment Person RightOrFreedom)
-    (person : Person) (rightOrFreedom : RightOrFreedom)
-    (hFull : e.fullEnjoyment person rightOrFreedom)
-    (hEqual : e.equalEnjoyment person rightOrFreedom) :
-    e.equalityIncludesEnjoyment person rightOrFreedom :=
-  e.fullAndEqualEnjoymentFormsPartOfEquality person rightOrFreedom hFull hEqual
+    (person : Person) (rightOrFreedom : RightOrFreedom) :
+    e.equalityIncludesFullAndEqualEnjoyment person rightOrFreedom :=
+  e.everyPersonAndRightIncluded person rightOrFreedom
 
-/-- Section 9(2)'s remedial-measure limb. The measure must be legislative
-or another kind of measure, be designed to protect or advance a beneficiary
-who is a person or category of persons, and address disadvantage arising
-from unfair discrimination. The propositions are legal qualification inputs,
-not findings that a real measure meets them. -/
-structure EqualityAdvancementMeasure where
-  beneficiaryKind : EqualityAdvancementBeneficiary
-  legislativeOrOtherMeasure : Prop
-  designedToProtectOrAdvanceDisadvantagedPersons : Prop
-  disadvantageArisesFromUnfairDiscrimination : Prop
+/-- The normative inclusion in equality does not assert that the enjoyment
+is already achieved in fact. -/
+theorem section9_2_inclusion_does_not_assert_actual_enjoyment :
+    ∃ e : Section9FullEqualEnjoyment Unit Unit,
+      e.equalityIncludesFullAndEqualEnjoyment () () ∧
+        ¬ e.actuallyEnjoyedFullyAndEqually () () := by
+  refine ⟨{
+    equalityIncludesFullAndEqualEnjoyment := fun _ _ => True
+    everyPersonAndRightIncluded := by intro _ _; trivial
+    actuallyEnjoyedFullyAndEqually := fun _ _ => False
+  }, ?_⟩
+  exact ⟨True.intro, id⟩
+
+/-- Section 9(2) distinguishes an individual beneficiary from a category
+of persons. A category is represented by a non-empty set of persons. -/
+inductive EqualityAdvancementBeneficiary (Person : Type) where
+  | person (beneficiary : Person)
+  | categoryOfPersons (members : Person → Prop)
+      (nonempty : ∃ person, members person)
+
+def EqualityAdvancementBeneficiary.contains
+    {Person : Type} :
+    EqualityAdvancementBeneficiary Person → Person → Prop
+  | .person beneficiary, person => person = beneficiary
+  | .categoryOfPersons members _, person => members person
+
+inductive EqualityAdvancementMeasureForm where
+  | legislative
+  | otherMeasure
+  deriving DecidableEq, Repr
+
+/-- Section 9(2)'s remedial-measure limb. The selected beneficiary is an
+individual or a non-empty category; every member of the target must be
+disadvantaged by unfair discrimination and be within the measure's design
+to protect or advance. The form is explicitly legislative or other. -/
+structure EqualityAdvancementMeasure (Person : Type) where
+  beneficiary : EqualityAdvancementBeneficiary Person
+  form : EqualityAdvancementMeasureForm
+  disadvantagedByUnfairDiscrimination : Person → Prop
+  designedToProtectOrAdvance : Person → Prop
+  targetsEligibleBeneficiaries :
+    ∀ person, beneficiary.contains person →
+      disadvantagedByUnfairDiscrimination person ∧
+        designedToProtectOrAdvance person
+  actuallyTaken : Prop
 
 def EqualityAdvancementMeasure.authorised
-    (m : EqualityAdvancementMeasure) : Prop :=
-  m.legislativeOrOtherMeasure ∧
-  m.designedToProtectOrAdvanceDisadvantagedPersons ∧
-  m.disadvantageArisesFromUnfairDiscrimination
+    {Person : Type} (m : EqualityAdvancementMeasure Person) : Prop :=
+  ∀ person, m.beneficiary.contains person →
+    m.disadvantagedByUnfairDiscrimination person ∧
+      m.designedToProtectOrAdvance person
 
-/-- Section 9(2) says a qualifying measure may be taken. This is a
-permission, not a free-standing command to adopt every possible measure. -/
+/-- The permission is conditional on qualification. It is not a duty to
+adopt every qualifying measure. Actual adoption is modelled separately. -/
 def EqualityAdvancementMeasure.mayBeTaken
-    (m : EqualityAdvancementMeasure) : Prop :=
+    {Person : Type} (m : EqualityAdvancementMeasure Person) : Prop :=
   m.authorised
 
 theorem section9_2_qualifying_measure_may_be_taken
-    (m : EqualityAdvancementMeasure)
+    {Person : Type} (m : EqualityAdvancementMeasure Person)
     (hQualifies : m.authorised) :
     m.mayBeTaken :=
   hQualifies
 
 theorem section9_2_measure_requires_disadvantage_from_unfair_discrimination
-    (m : EqualityAdvancementMeasure)
+    {Person : Type} (m : EqualityAdvancementMeasure Person)
+    (person : Person)
+    (hBeneficiary : m.beneficiary.contains person)
     (hAuthorised : m.authorised) :
-    m.disadvantageArisesFromUnfairDiscrimination :=
-  hAuthorised.2.2
+    m.disadvantagedByUnfairDiscrimination person :=
+  (hAuthorised person hBeneficiary).1
+
+theorem section9_2_measure_design_must_cover_beneficiary
+    {Person : Type} (m : EqualityAdvancementMeasure Person)
+    (person : Person)
+    (hBeneficiary : m.beneficiary.contains person)
+    (hAuthorised : m.authorised) :
+    m.designedToProtectOrAdvance person :=
+  (hAuthorised person hBeneficiary).2
+
+/-- A qualifying measure may be taken without being compulsory: this
+witness is authorised but has not in fact been adopted. -/
+theorem section9_2_permission_does_not_require_adoption :
+    ∃ m : EqualityAdvancementMeasure Unit,
+      m.authorised ∧ m.mayBeTaken ∧ ¬ m.actuallyTaken := by
+  refine ⟨{
+    beneficiary := .person ()
+    form := .legislative
+    disadvantagedByUnfairDiscrimination := fun _ => True
+    designedToProtectOrAdvance := fun _ => True
+    targetsEligibleBeneficiaries := by
+      intro person h
+      exact ⟨True.intro, True.intro⟩
+    actuallyTaken := False
+  }, ?_⟩
+  exact ⟨by intro person h; exact ⟨True.intro, True.intro⟩,
+    by intro person h; exact ⟨True.intro, True.intro⟩, id⟩
+
+/-- The beneficiary-kind distinction is operative: a person beneficiary
+contains only that person, whereas a category may contain multiple members. -/
+theorem section9_2_category_beneficiary_can_contain_multiple_persons :
+    ∃ b : EqualityAdvancementBeneficiary Bool,
+      b.contains true ∧ b.contains false := by
+  exact ⟨.categoryOfPersons (fun _ => True) ⟨true, True.intro⟩,
+    True.intro, True.intro⟩
 
 /-! ## Section 9(2): Van Heerden remedial-measure test -/
 
