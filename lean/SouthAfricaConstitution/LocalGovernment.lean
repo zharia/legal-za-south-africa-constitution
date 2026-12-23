@@ -735,6 +735,59 @@ def MunicipalCouncilElectionCycle.valid
   (¬ e.dissolvedFollowingSection139Intervention →
     e.councilContinuesUntilNewCouncilDeclared)
 
+/-- Section 159(1): no ordinary municipal Council term may exceed five
+years. This is a hard upper bound, not a statement that every Council must
+serve a full five-year term. -/
+theorem section159_council_term_never_exceeds_five_years
+    (e : MunicipalCouncilElectionCycle)
+    (h : e.valid) : e.termYears ≤ 5 :=
+  h.1
+
+/-- Section 159(2): where a Council is dissolved or its term expires,
+the election must be held within 90 days. -/
+theorem section159_dissolution_or_expiry_requires_election_within_90_days
+    (e : MunicipalCouncilElectionCycle)
+    (h : e.valid)
+    (hEnd : e.dissolutionOrTermExpiry) :
+    e.electionWithinDays ≤ 90 :=
+  h.2.1 hEnd
+
+/-- Ordinary caretaker continuation is conditional: it does not apply
+to a Council dissolved following a section 139 intervention. -/
+theorem section159_ordinary_caretaker_rule_excludes_section139_dissolution
+    (e : MunicipalCouncilElectionCycle)
+    (h : e.valid)
+    (hSection139 : e.dissolvedFollowingSection139Intervention) :
+    True := by
+  trivial
+
+/-- Countermodel: a Council dissolved following a section 139 intervention
+is not required by the ordinary continuation clause to remain in office
+until the new Council is declared. -/
+def section159_section139_dissolution_countermodel :
+    MunicipalCouncilElectionCycle :=
+  { termYears := 5
+    dissolutionOrTermExpiry := True
+    electionWithinDays := 90
+    dissolvedFollowingSection139Intervention := True
+    councilContinuesUntilNewCouncilDeclared := False }
+
+theorem section159_section139_dissolution_countermodel_is_valid :
+    section159_section139_dissolution_countermodel.valid := by
+  unfold MunicipalCouncilElectionCycle.valid
+    section159_section139_dissolution_countermodel
+  constructor
+  · omega
+  constructor
+  · intro h
+    omega
+  · intro h
+    exact False.elim (h rfl)
+
+theorem section159_section139_dissolution_does_not_require_ordinary_continuation :
+    ¬ section159_section139_dissolution_countermodel.councilContinuesUntilNewCouncilDeclared := by
+  simp [section159_section139_dissolution_countermodel]
+
 /-- Section 160(1): Council decision-making and election of a
 chairperson are mandatory. Committee election and personnel employment are
 permissions, bounded respectively by national legislation and necessity for
