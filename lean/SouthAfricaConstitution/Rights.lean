@@ -1753,8 +1753,10 @@ inductive EqualityAdvancementBeneficiary (Person : Type) where
 def EqualityAdvancementBeneficiary.contains
     {Person : Type} :
     EqualityAdvancementBeneficiary Person → Person → Prop
-  | .person beneficiary, person => person = beneficiary
-  | .categoryOfPersons members _, person => members person
+  | EqualityAdvancementBeneficiary.person beneficiary, candidate =>
+      candidate = beneficiary
+  | EqualityAdvancementBeneficiary.categoryOfPersons members _, candidate =>
+      members candidate
 
 inductive EqualityAdvancementMeasureForm where
   | legislative
@@ -1783,7 +1785,9 @@ structure EqualityAdvancementMeasure (Person : Type) where
 
 def EqualityAdvancementMeasure.authorised
     {Person : Type} (m : EqualityAdvancementMeasure Person) : Prop :=
-  m.targetsEligibleBeneficiaries
+  ∀ person, m.beneficiary.contains person →
+    m.disadvantagedByUnfairDiscrimination person ∧
+      m.designedToProtectOrAdvance person
 
 /-- Section 9(2)'s permissive modal conclusion is distinct from the
 qualification criteria. A qualifying measure is constitutionally permitted;
@@ -1835,8 +1839,11 @@ contains only that person, whereas a category may contain multiple members. -/
 theorem section9_2_category_beneficiary_can_contain_multiple_persons :
     ∃ b : EqualityAdvancementBeneficiary Bool,
       b.contains true ∧ b.contains false := by
-  exact ⟨.categoryOfPersons (fun _ => True) ⟨true, True.intro⟩,
-    True.intro, True.intro⟩
+  refine ⟨.categoryOfPersons (fun _ => True) ⟨true, True.intro⟩, ?_, ?_⟩
+  · change True
+    trivial
+  · change True
+    trivial
 
 /-! ## Section 9(2): Van Heerden remedial-measure test -/
 
