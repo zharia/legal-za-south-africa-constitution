@@ -23,8 +23,8 @@ def main() -> None:
             raise SystemExit("Invalid case-law register header")
         rows = list(reader)
 
-    if len(rows) != 28:
-        raise SystemExit(f"Expected twenty-eight authority records, found {len(rows)}")
+    if len(rows) != 33:
+        raise SystemExit(f"Expected thirty-three authority records, found {len(rows)}")
     citations = set()
     for line, row in enumerate(rows, start=2):
         if any(not row[field].strip() for field in EXPECTED):
@@ -149,7 +149,18 @@ def main() -> None:
         raise SystemExit("H v Fetal Assessment Centre must remain a bounded section 12(2)(a)-(b) contextual authority pointer")
     if "no section 7(2) duty cell assigned" not in h_fetal["model_link"] or "not a holding" not in h_fetal["limitations"]:
         raise SystemExit("H v Fetal Assessment Centre must not be represented as a section 7(2) duty or direct section 12 infringement holding")
-    if (targeted, lineage, initial) != (20, 1, 7):
+    section22_authorities = {
+        "[2005] ZACC 3": "section22_choice_impairing_regulation_requires_section36",
+        "[2017] ZACC 26": "section22_effective_limit_establishes_choice_impact",
+        "[2022] ZACC 29": "TradeOccupationProfessionRight",
+        "[2023] ZACC 42": "Section22ChoiceImpactEvidence",
+        "[2026] ZACC 19": "lean/CURRENT_LAW_SOURCE_AUDIT.md",
+    }
+    for citation, required_link in section22_authorities.items():
+        authority = by_citation.get(citation)
+        if authority is None or authority["integration_status"] != "TARGETED_PROPOSITION_MODELLED" or required_link not in authority["model_link"]:
+            raise SystemExit(f"Section 22 authority {citation} must retain its bounded model/current-law link")
+    if (targeted, lineage, initial) != (25, 1, 7):
         raise SystemExit(f"Unexpected bounded case-law integration counts: {(targeted, lineage, initial)}")
     print(f"Validated {len(rows)} Constitutional Court authority records: {targeted} targeted propositions modelled, {lineage} interpretive-lineage model, {initial} initial references; none is represented as fully integrated.")
 
