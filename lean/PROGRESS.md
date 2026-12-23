@@ -5309,3 +5309,16 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a positive model of two full terms plus the excluded vacancy period, and countermodels for three full terms, counting the vacancy period, and an internally inconsistent total.
 - Updated all seven section 130 audit rows and synchronized all seven remediation-queue entries. Section 130 remains PARTIAL pending the Premier's complete term chronology and factual classification of vacancy elections.
 - Code commit: 75ca6181f011f873e04f9a50747223abe5ad96bc. Audit commit: f72c87f41ba70b130dca0c061a033f6cbc5b6f2f. Queue commit: b5ece833c92f42969ef9fe0ccc5907fe2050eebf. Lean workflow 51426583807 was in progress on the term-count code commit; exact-head verification pending.
+
+
+## 23 December 2026 — Section 129: bind Premier assumption to the Schedule 2 oath event
+
+- Replaced the generic faithfulness/obedience and Schedule 2 Boolean fields with an actual `Schedule2OathEvent` binding. The event must use the Premier/Acting Premier/provincial Executive Council office category and satisfy Schedule 2's executive-office commitments, invocation and administering-authority rules.
+- The model separately requires the oath/affirmation to precede assumption and preserves the five-day outer limit. Added a valid Premier oath event and countermodels for late assumption, use of a Minister's otherwise-valid oath event, and assumption before the oath.
+- Updated the section 129 audit row, removed superseded field/proof references, and synchronized the remediation-queue entry.
+- Code commit: 0a64ae46bf28e7e251f7e6de5c2dfd864e19f970. Audit commits: c2791156e9b351854f0cff9456aff15c3e4beb8c and 0e931b068124ad1de45f55806e5f6e49ab491492. Queue commits: 5d3202506e03d615dbff31dc81fd34330d904991 and 54b43832536515407e081997bb88de01b84e341e. Exact-head CI pending.
+
+## Verification repair — section 127 referendum proof
+
+- The initial section 127 referendum proof attempted dependent elimination over the function enum and failed. Replaced it with elimination on the explicit equality identifying the referendum constructor, so the route-specific national-legislation condition is derived directly from the validity predicate.
+- Code correction: 00e6b8839a418f30f59371ba22ecde4c9f928fa8. Lean workflow 51427170728 is queued on that code commit.
