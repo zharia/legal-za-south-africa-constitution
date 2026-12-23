@@ -318,10 +318,29 @@ structure MunicipalCouncilComposition where
 
 def MunicipalCouncilComposition.valid
     (c : MunicipalCouncilComposition) : Prop :=
-  c.electedMembers + c.appointedMembers > 0 ∧
+  c.electedMembers > 0 ∧
   (c.appointedMembers > 0 →
     c.appointmentAuthorisedByNationalLegislation ∧
     c.fairRepresentationOfAppointingCouncilPartiesAndInterests)
+
+theorem section157_municipal_council_must_include_elected_members
+    (c : MunicipalCouncilComposition) (h : c.valid) :
+    c.electedMembers > 0 := h.1
+
+/-- Appointed members cannot constitute a Municipal Council on their own:
+section 157(1) requires elected members, with appointed members only where
+national legislation provides for them. -/
+def section157_appointed_members_only_countermodel :
+    MunicipalCouncilComposition where
+  electedMembers := 0
+  appointedMembers := 3
+  appointmentAuthorisedByNationalLegislation := True
+  fairRepresentationOfAppointingCouncilPartiesAndInterests := True
+
+theorem section157_appointed_members_only_is_invalid :
+    ¬ section157_appointed_members_only_countermodel.valid := by
+  simp [MunicipalCouncilComposition.valid,
+    section157_appointed_members_only_countermodel]
 
 /-- Section 159: a Municipal Council's term may not exceed five years;
 elections follow dissolution or expiry within 90 days. -/
@@ -855,8 +874,8 @@ and fair representation. The mixed-composition case applies both conditions
 to the route actually used. -/
 def MunicipalCouncilComposition.validWithElectoralSystem
     (c : MunicipalCouncilComposition) (e : MunicipalCouncilElectoralSystem) : Prop :=
-  c.electedMembers + c.appointedMembers > 0 ∧
-  (c.electedMembers > 0 → e.valid) ∧
+  c.electedMembers > 0 ∧
+  e.valid ∧
   (c.appointedMembers > 0 →
     c.appointmentAuthorisedByNationalLegislation ∧
     c.fairRepresentationOfAppointingCouncilPartiesAndInterests)
