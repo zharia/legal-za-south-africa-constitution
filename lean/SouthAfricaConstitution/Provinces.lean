@@ -1811,6 +1811,7 @@ def OtherNationalProvincialConflict.valid
     c.nationalInterventionUnderSection44_2 →
     c.nationalLegislationPrevailsOverConstitution) ∧
   (c.conflictWithProvincialConstitution ∧ c.matterWithinSchedule4 →
+    c.section146ConditionsSatisfied ∧
     c.section146AppliedToProvincialConstitutionConflict) ∧
   (c.matterWithinSchedule5 ∧ c.nationalInterventionUnderSection44_2 →
     c.section44_2NationalLawPrevailsOverSchedule5ProvincialLaw)
@@ -1827,11 +1828,39 @@ theorem section147_section44_2_intervention_yields_to_national_law
     (hIntervention : c.nationalInterventionUnderSection44_2) :
     c.nationalLegislationPrevailsOverConstitution := h.2.1 ⟨hConflict, hIntervention⟩
 
+theorem section147_schedule4_constitutional_conflict_requires_section146_conditions
+    (c : OtherNationalProvincialConflict) (h : c.valid)
+    (hConflict : c.conflictWithProvincialConstitution)
+    (hSchedule4 : c.matterWithinSchedule4) :
+    c.section146ConditionsSatisfied :=
+  (h.2.2.1 ⟨hConflict, hSchedule4⟩).1
+
 theorem section147_schedule4_constitutional_conflict_applies_section146
     (c : OtherNationalProvincialConflict) (h : c.valid)
     (hConflict : c.conflictWithProvincialConstitution)
     (hSchedule4 : c.matterWithinSchedule4) :
-    c.section146AppliedToProvincialConstitutionConflict := h.2.2.1 ⟨hConflict, hSchedule4⟩
+    c.section146AppliedToProvincialConstitutionConflict :=
+  (h.2.2.1 ⟨hConflict, hSchedule4⟩).2
+
+/-- A Schedule 4 conflict with a provincial constitution cannot be marked
+as an application of section 146 while its conditions are declared
+unsatisfied. -/
+def section147_schedule4_conflict_without_section146_conditions :
+    OtherNationalProvincialConflict where
+  conflictWithProvincialConstitution := True
+  constitutionSpecificallyRequiresOrEnvisagesNationalLegislation := False
+  nationalInterventionUnderSection44_2 := False
+  matterWithinSchedule4 := True
+  matterWithinSchedule5 := False
+  section146ConditionsSatisfied := False
+  nationalLegislationPrevailsOverConstitution := False
+  section146AppliedToProvincialConstitutionConflict := False
+  section44_2NationalLawPrevailsOverSchedule5ProvincialLaw := False
+
+theorem section147_schedule4_conflict_without_section146_conditions_is_invalid :
+    ¬ section147_schedule4_conflict_without_section146_conditions.valid := by
+  simp [OtherNationalProvincialConflict.valid,
+    section147_schedule4_conflict_without_section146_conditions]
 
 theorem section147_section44_2_schedule5_conflict_yields_to_national_law
     (c : OtherNationalProvincialConflict) (h : c.valid)
