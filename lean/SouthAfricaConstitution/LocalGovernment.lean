@@ -405,10 +405,22 @@ def section160_4_ordinary_majority_not_sufficient_for_bylaw :
 
 theorem section160_4_countermodel_is_valid_ordinary_decision :
     section160_4_ordinary_majority_not_sufficient_for_bylaw.validDecision := by
+  unfold MunicipalCouncilVote.validDecision
+    MunicipalCouncilVote.quorumSatisfied
+    MunicipalCouncilVote.ballotWithinAttendance
+    MunicipalCouncilVote.passed
+    section160_4_ordinary_majority_not_sufficient_for_bylaw
   decide
 
 theorem section160_4_countermodel_is_not_valid_bylaw_decision :
     ¬ section160_4_ordinary_majority_not_sufficient_for_bylaw.validBylawDecision := by
+  unfold MunicipalCouncilVote.validBylawDecision
+    MunicipalCouncilVote.validDecision
+    MunicipalCouncilVote.quorumSatisfied
+    MunicipalCouncilVote.ballotWithinAttendance
+    MunicipalCouncilVote.passed
+    MunicipalCouncilVote.bylawProcedureSatisfied
+    section160_4_ordinary_majority_not_sufficient_for_bylaw
   decide
 
 /-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:Procedure` and
