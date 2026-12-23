@@ -1630,7 +1630,8 @@ def ConflictResolutionPrinciples.compliant
   (p.disputeCannotBeResolvedByCourt →
     p.nationalLawPrevailsWhenUnresolved) ∧
   (p.courtHasDeterminedWhichLawPrevails →
-    ¬ p.otherLegislationInvalidated) ∧
+    ¬ p.otherLegislationInvalidated ∧
+    (p.conflictRemains → p.otherLegislationInoperative)) ∧
   (p.otherLegislationInoperative →
     p.conflictRemains ∧ p.courtHasDeterminedWhichLawPrevails) ∧
   (p.reasonableConflictAvoidingInterpretationAvailable →
@@ -1644,7 +1645,14 @@ theorem section148_unresolved_conflict_gives_precedence_to_national_law
 theorem section149_precedence_does_not_invalidate_other_legislation
     (p : ConflictResolutionPrinciples) (h : p.compliant)
     (hDecision : p.courtHasDeterminedWhichLawPrevails) :
-    ¬ p.otherLegislationInvalidated := h.2.1 hDecision
+    ¬ p.otherLegislationInvalidated := (h.2.1 hDecision).1
+
+theorem section149_precedence_makes_other_legislation_inoperative_while_conflict_remains
+    (p : ConflictResolutionPrinciples) (h : p.compliant)
+    (hDecision : p.courtHasDeterminedWhichLawPrevails)
+    (hConflict : p.conflictRemains) :
+    p.otherLegislationInoperative :=
+  (h.2.1 hDecision).2 hConflict
 
 theorem section149_other_legislation_inoperative_only_while_conflict_remains
     (p : ConflictResolutionPrinciples) (h : p.compliant)
