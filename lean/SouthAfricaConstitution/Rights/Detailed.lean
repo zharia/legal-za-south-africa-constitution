@@ -2402,6 +2402,68 @@ theorem section22_effective_limit_establishes_choice_impact
     e.indicatesNegativeImpact :=
   ⟨hObjective, Or.inr hEffectiveLimit⟩
 
+
+/-- Bounded transcription of Nursing Act 33 of 2005, section 31(1)–(2):
+practice as a nursing practitioner requires registration in a category
+listed in subsection (1), or in a further category created by Gazette notice
+under subsection (2), subject to the section 37 exception. -/
+structure NursingActSection31RegistrationGate where
+  registeredUnderSubsectionOneOrTwo : Prop
+  section37ExceptionApplies : Prop
+
+def NursingActSection31RegistrationGate.mayPractise
+    (gate : NursingActSection31RegistrationGate) : Prop :=
+  gate.registeredUnderSubsectionOneOrTwo ∨ gate.section37ExceptionApplies
+
+/-- The section 31 gate prohibits practice where neither a recognised
+registration nor the section 37 exception applies. -/
+theorem nursing_section31_unregistered_practice_is_prohibited
+    (gate : NursingActSection31RegistrationGate)
+    (hNotRegistered : ¬ gate.registeredUnderSubsectionOneOrTwo)
+    (hNoException : ¬ gate.section37ExceptionApplies) :
+    ¬ gate.mayPractise := by
+  simp [NursingActSection31RegistrationGate.mayPractise,
+    hNotRegistered, hNoException]
+
+/-- The registration gate can constitute a formal legal barrier relevant to
+section 22 where a person seeks to practise, lacks any section 31(1)–(2)
+registration, and has no section 37 exception. An objective assessment of
+the impact remains an explicit premise; the theorem does not decide whether
+the statutory criteria are justified. -/
+structure NursingActSection31ChoiceImpactAssessment where
+  personSeeksToPractise : Prop
+  registrationUnderSubsectionOneOrTwo : Prop
+  section37ExceptionApplies : Prop
+  objectiveAssessmentSupportsImpact : Prop
+
+def NursingActSection31ChoiceImpactAssessment.practiceIsProhibited
+    (a : NursingActSection31ChoiceImpactAssessment) : Prop :=
+  a.personSeeksToPractise ∧
+    ¬ a.registrationUnderSubsectionOneOrTwo ∧
+    ¬ a.section37ExceptionApplies
+
+def NursingActSection31ChoiceImpactAssessment.section22Evidence
+    (a : NursingActSection31ChoiceImpactAssessment) :
+    Section22ChoiceImpactEvidence :=
+  { objectiveAssessmentSupportsImpact := a.objectiveAssessmentSupportsImpact
+    legalBarrierToEntryOrContinuation := a.practiceIsProhibited
+    effectiveLimitMakesPracticeUndesirableDifficultOrUnprofitable := False }
+
+/-- When the individual facts establish that section 31 prohibits the
+person's intended practice, and an objective impact assessment supports
+negative impact, the statutory gate supplies the legal-barrier route in the
+section 22 evidence schema. -/
+theorem nursing_section31_gate_can_supply_section22_choice_impact
+    (a : NursingActSection31ChoiceImpactAssessment)
+    (hObjective : a.objectiveAssessmentSupportsImpact)
+    (hSeeks : a.personSeeksToPractise)
+    (hNotRegistered : ¬ a.registrationUnderSubsectionOneOrTwo)
+    (hNoException : ¬ a.section37ExceptionApplies) :
+    a.section22Evidence.indicatesNegativeImpact := by
+  exact section22_legal_barrier_establishes_choice_impact
+    a.section22Evidence hObjective
+    ⟨hSeeks, hNotRegistered, hNoException⟩
+
 /-- Section 22 doctrine, following *Affordable Medicines* paras 62–80 and
 *South African Diamond Producers Organisation* paras 65–71: regulation of
 practice that objectively affects occupational choice, or limits another
