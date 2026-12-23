@@ -1335,6 +1335,7 @@ structure NationalProvincialConflictTest where
   provincialActionImpairsNationalEconomicPolicy : Prop
   lawMadeUnderActOfParliamentOrProvincialAct : Prop
   ncopApprovalObtained : Prop
+  lawReferredToNCOP : Prop
   ncopDecisionReached : Prop
   daysAfterFirstSittingFollowingReferral : Nat
   ncopDecisionRejected : Prop
@@ -1373,9 +1374,10 @@ def NationalProvincialConflictTest.precedenceGroundApplies
 
 def NationalProvincialConflictTest.ncopApprovalCondition
     (c : NationalProvincialConflictTest) : Prop :=
-  c.ncopApprovalObtained ∨
-  (¬ c.ncopDecisionReached ∧
-    c.daysAfterFirstSittingFollowingReferral ≥ 30)
+  c.lawReferredToNCOP ∧
+    (c.ncopApprovalObtained ∨
+      (¬ c.ncopDecisionReached ∧
+        c.daysAfterFirstSittingFollowingReferral ≥ 30))
 
 def NationalProvincialConflictTest.nationalLawPrevails
     (c : NationalProvincialConflictTest) : Prop :=
@@ -1457,6 +1459,11 @@ theorem section146_subsection3_requires_unreasonable_action_and_listed_harm
       (c.provincialActionPrejudicesEconomicHealthOrSecurityInterests ∨
        c.provincialActionImpairsNationalEconomicPolicy) := h
 
+theorem section146_ncop_approval_condition_requires_referral
+    (c : NationalProvincialConflictTest)
+    (h : c.ncopApprovalCondition) :
+    c.lawReferredToNCOP := h.1
+
 theorem section146_ncop_deemed_approval_after_thirty_days_without_decision
     (c : NationalProvincialConflictTest)
     (h : c.ncopApprovalCondition)
@@ -1511,6 +1518,7 @@ structure LegislativeConflict where
   preventsImpedimentToNationalEconomicPolicy : Prop
   ncopDecisionReached : Prop
   ncopApprovalObtained : Prop
+  lawReferredToNCOP : Prop
   ncopDecisionRejected : Prop
   daysSinceFirstNCOPSitting : Nat
   ncopReasonsIfRejectedForwardedWithinDays : Nat
@@ -1538,8 +1546,9 @@ def LegislativeConflict.groundApplies
 
 def LegislativeConflict.ncopApprovalCondition
     (c : LegislativeConflict) : Prop :=
-  c.ncopApprovalObtained ∨
-  (¬ c.ncopDecisionReached ∧ c.daysSinceFirstNCOPSitting ≥ 30)
+  c.lawReferredToNCOP ∧
+    (c.ncopApprovalObtained ∨
+      (¬ c.ncopDecisionReached ∧ c.daysSinceFirstNCOPSitting ≥ 30))
 
 def LegislativeConflict.subsection2GroundApplies
     (c : LegislativeConflict) : Prop :=
@@ -3070,6 +3079,7 @@ def section146_act_law_ground_without_ncop_approval :
   provincialActionImpairsNationalEconomicPolicy := False
   lawMadeUnderActOfParliamentOrProvincialAct := True
   ncopApprovalObtained := False
+  lawReferredToNCOP := True
   ncopDecisionReached := True
   daysAfterFirstSittingFollowingReferral := 0
   ncopDecisionRejected := True
@@ -3093,5 +3103,41 @@ theorem section146_missing_ncop_approval_is_not_itself_provincial_precedence :
     NationalProvincialConflictTest.nationalLawPrevails,
     NationalProvincialConflictTest.provincialLawPrevails,
     NationalProvincialConflictTest.noPrecedenceEstablished]
+
+
+
+/-- A 30-day period cannot create deemed NCOP approval for a law that was
+never referred to the Council. -/
+def section146_unreferred_law_after_thirty_days :
+    NationalProvincialConflictTest where
+  schedule4FunctionalArea := True
+  nationalLawAppliesUniformlyCountrywide := True
+  provincialIndividualRegulationIneffective := True
+  nationalUniformityRequired := False
+  uniformityProvidedByNormsStandardsFrameworksOrPolicies := False
+  necessaryForNationalSecurity := False
+  necessaryForEconomicUnity := False
+  necessaryToProtectCommonMarketMobility := False
+  necessaryToPromoteCrossBoundaryEconomicActivity := False
+  necessaryToPromoteEqualOpportunityOrServiceAccess := False
+  necessaryToProtectEnvironment := False
+  aimedAtPreventingUnreasonableProvincialAction := False
+  provincialActionPrejudicesEconomicHealthOrSecurityInterests := False
+  provincialActionImpairsNationalEconomicPolicy := False
+  lawMadeUnderActOfParliamentOrProvincialAct := True
+  ncopApprovalObtained := False
+  lawReferredToNCOP := False
+  ncopDecisionReached := False
+  daysAfterFirstSittingFollowingReferral := 30
+  ncopDecisionRejected := False
+  daysToForwardReasonsAfterRejection := 0
+  necessityDisputeConcernsSubsection2cPurpose := False
+  necessityDisputeComesBeforeCourt := False
+  courtGivesDueRegardToNCOPApprovalOrRejection := False
+
+theorem section146_no_referral_no_deemed_approval :
+    ¬ section146_unreferred_law_after_thirty_days.ncopApprovalCondition := by
+  simp [section146_unreferred_law_after_thirty_days,
+    NationalProvincialConflictTest.ncopApprovalCondition]
 
 end SouthAfricaConstitution.Provinces
