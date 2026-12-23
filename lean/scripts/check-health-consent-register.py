@@ -25,15 +25,24 @@ def main() -> None:
         if reader.fieldnames is None or set(reader.fieldnames) != FIELDS:
             raise SystemExit("Invalid health-consent authority register header")
         rows = list(reader)
-    if len(rows) != 8:
-        raise SystemExit(f"Expected eight health-consent sources, found {len(rows)}")
+    expected_ids = {
+        "HC-001", "HC-002", "HC-003", "HC-004", "HC-005",
+        "REG-001", "GUIDE-001", "CASE-001", "CASE-002", "CASE-003",
+    }
+    if len(rows) != 10:
+        raise SystemExit(f"Expected ten health-consent sources, found {len(rows)}")
     ids = [row["authority_id"] for row in rows]
     if len(set(ids)) != len(ids):
         raise SystemExit("Duplicate health-consent authority ID")
+    if set(ids) != expected_ids:
+        missing = sorted(expected_ids - set(ids))
+        unexpected = sorted(set(ids) - expected_ids)
+        raise SystemExit(f"Health-consent authority IDs mismatch; missing={missing}, unexpected={unexpected}")
     for line, row in enumerate(rows, start=2):
         if any(not row[field].strip() for field in FIELDS):
             raise SystemExit(f"Health-consent register line {line} has an empty required field")
-        if row["integration_status"] != "INITIAL_SOURCE_REVIEW":
+        expected_status = "TARGETED_SCOPE_REVIEW" if row["authority_id"] in {"HC-004", "HC-005"} else "INITIAL_SOURCE_REVIEW"
+        if row["integration_status"] != expected_status:
             raise SystemExit(f"Unexpected integration status on line {line}")
         if not row["primary_source_url"].startswith("https://"):
             raise SystemExit(f"Invalid primary source URL on line {line}")
@@ -44,13 +53,17 @@ def main() -> None:
         raise SystemExit("Experimental-purpose health services must remain distinct from s 71 research")
     if "s 71(1)–(3)" not in by_id["HC-003"]["provisions_or_pinpoints"] or "s 73(1)–(2)" not in by_id["HC-003"]["provisions_or_pinpoints"]:
         raise SystemExit("Human-subject research consent and ethics-committee provisions must remain linked")
+    if "does not amend NHA ss 11 or 71" not in by_id["HC-004"]["proposition_recorded"] or "2 September 2013" not in by_id["HC-004"]["proposition_recorded"] or "1 September 2014" not in by_id["HC-004"]["proposition_recorded"]:
+        raise SystemExit("The 2013 amendment's scope and staged commencement must remain explicit")
+    if "does not amend NHA ss 11 or 71" not in by_id["HC-005"]["proposition_recorded"] or "enacted but not yet operative" not in by_id["HC-005"]["proposition_recorded"] or "To be proclaimed" not in by_id["HC-005"]["proposition_recorded"]:
+        raise SystemExit("The NHI Act's future NHA amendments and proclamation-dependent commencement must remain distinct")
     if "reasonable person" not in by_id["CASE-001"]["proposition_recorded"] or "not a s 12(2)(c)" not in by_id["CASE-001"]["model_link"]:
         raise SystemExit("Castell must remain a treatment-disclosure authority, not an experimentation holding")
     if "unnecessary to decide the correctness" not in by_id["CASE-002"]["proposition_recorded"] or "Not authority approving or overruling" not in by_id["CASE-002"]["limitations"]:
         raise SystemExit("Broude must preserve its express non-decision on Castell")
     if "no allegation" not in by_id["CASE-003"]["proposition_recorded"] or "did not decide a s 12(2)(c)" not in by_id["CASE-003"]["limitations"]:
         raise SystemExit("Oliver must remain a negative boundary example, not a s 12(2)(c) merits holding")
-    print("Validated eight distinct health-consent and human-research sources; no source is represented as a completed s 12(2)(c) constitutional test.")
+    print("Validated ten health-consent and human-research sources, including amendment scope and commencement; no source is represented as a completed s 12(2)(c) constitutional test.")
 
 
 if __name__ == "__main__":
