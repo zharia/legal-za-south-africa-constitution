@@ -12,11 +12,13 @@ Do not claim the Constitution is fully formalised until every operative provisio
 
 - Repository: zharia/legal-za-south-africa-constitution
 - Branch: master
-- Latest substantive code commit in this continuation: 8c64eb63f4223be368d85d90d3fa77f1a8cac26d (section 84).
-- Latest audit commit in this continuation: 30a0acf97cefe50a99f76bcef435ca694eb4d644.
-- Latest remediation-queue commit in this continuation: 51161db427058e7d384395c3640be68d30bee24c.
-- Prior known verified baseline: 1ed3b266e0cbc3a3d709841ba795314b21e23ff8; Lean workflow 51413110160 and deploy workflow 51413111527 both completed successfully.
-- The new section 83/84 commits are newer than that verified baseline. Their exact-head Lean CI is not yet verified. First inspect current master, then check the workflow run for the latest commit. Fix all build/guard failures before treating the new work as verified.
+- Latest substantive code commit in this continuation: 5b1c5ccd1c0ac1fad2eafb06c1bdbe0657db9a0b (section 85).
+- Latest audit commit in this continuation: 72fa109200081874abec2f9f24ae40a63fdeda10.
+- Latest remediation-queue commit in this continuation: 0cd3c18845376f657c8390292f5417c31ec4f895.
+- Latest progress-documentation commit: 35e8d817182d8a1925eb73fc4ba4df65f42a7752.
+- README/handoff commits: e3a31049caf9f177d3bbc7241e652e4a443e2088 and 713c41f47d6f2a93c7996899db04594cead67c3e.
+- Prior verified baseline: 1ed3b266e0cbc3a3d709841ba795314b21e23ff8; Lean workflow 51413110160 and deploy workflow 51413111527 passed.
+- A Lean run on the section 84 code before its proof-script correction failed (51415564144). The proof scripts were corrected in eec0587410284a8eabedf59a7aacf6afd1733082, then section 85 was added. **The exact-head CI for current section 85 code is pending and must be checked before claiming success.**
 - No claim of full constitutional formalisation is warranted.
 
 ## Work just completed
@@ -30,6 +32,17 @@ File: lean/SouthAfricaConstitution/Executive.lean
 - Added independence results showing that satisfying the Constitution-respect duty does not entail the unity/advancement duty, and vice versa.
 - Linked the declarations to all four clause rows in lean/CHAPTER5_CLAUSE_AUDIT.tsv and synchronized the matching Chapter 5 records in lean/CLAUSE_REMEDIATION_QUEUE.tsv.
 - The provision remains PARTIAL. Do not invent a closed test for evaluative concepts such as “national unity” or “that which will advance the Republic”. Identify relevant binding Constitutional Court interpretation and distinguish legal standard from evidence-dependent application.
+
+### Chapter 5 — section 85
+
+File: lean/SouthAfricaConstitution/Executive.lean
+
+- Split the single combined implementation exception into separate constitutional and statutory exception predicates.
+- Proved the default national-legislation implementation duty when neither exception applies.
+- Proved that either exception affects only that implementation duty and preserves the other four executive functions, the vesting of executive authority and the requirement that it be exercised with Cabinet.
+- Added valid constitutional-exception and statutory-exception examples, plus an invalid case where implementation is omitted without either exception.
+- Linked declarations to all seven section 85 audit rows and synchronized all seven remediation-queue entries.
+- Section 85 remains PARTIAL: concrete applicability, full substantive content of each executive function, statutory allocations and case-law review remain open.
 
 ### Chapter 5 — section 84
 
@@ -52,35 +65,34 @@ File: lean/SouthAfricaConstitution/Executive.lean
 
 ## Mandatory next task — start here
 
-### Task 1: Complete a substantive section 85 audit and strengthen its Lean model
+### Task 1: Complete the substantive section 86 audit and strengthen its Lean model
 
 Relevant files:
-- Source: en/05.md, section 85.
-- Model: lean/SouthAfricaConstitution/Executive.lean, declarations ExecutiveFunction, section85ExecutiveFunctions, NationalExecutiveAuthority, NationalExecutiveAuthority.valid, and theorem section85_authority_is_vested_in_president.
-- Audit: lean/CHAPTER5_CLAUSE_AUDIT.tsv, section 85 rows.
-- Queue: lean/CLAUSE_REMEDIATION_QUEUE.tsv, chapter 5 / section 85.
+- Source: en/05.md, section 86.
+- Model: lean/SouthAfricaConstitution/Executive.lean, declarations PresidentialElection and section86_vacancy_election_within_thirty_days.
+- Audit: lean/CHAPTER5_CLAUSE_AUDIT.tsv, section 86 rows.
+- Queue: lean/CLAUSE_REMEDIATION_QUEUE.tsv, chapter 5 / section 86.
+- Related procedure: Schedule 3 Part A; inspect its source and existing model rather than assuming the procedure is fully captured.
 
 Required work:
-1. Read the complete current source text for section 85 and all existing model declarations and theorem dependencies.
-2. Check every subsection and each of the five section 85(2) function classes against the model. Do not assume that a list of five constructors alone fully formalises the allocation of executive authority.
-3. Explicitly model and prove: executive authority is vested in the President; it is exercised together with Cabinet; national legislation is implemented by the President unless the Constitution or an Act provides otherwise; policy development/implementation, departmental coordination, preparation/initiation of legislation and other constitutional/statutory executive functions are represented distinctly.
-4. Add positive and negative countermodels for the “unless the Constitution or an Act provides otherwise” exception. Prove that the exception disapplies only the default implementation duty and does not silently erase the other listed functions or the vesting/exercise-with-Cabinet requirements.
-5. Add direct theorem anchors for every operative subsection/clause, including the five listed executive functions. Avoid tautological proofs that merely restate a definition without exposing the constitutional consequence.
-6. Check cross-references and relevant statutory/constitutional allocation before making claims about actual executive competence. Preserve unresolved questions rather than fabricating legal answers.
-7. Update every section 85 audit row, synchronize matching remediation-queue rows, add a dated progress entry and update this handoff with actual commits and exact-head CI result.
-8. Run and inspect exact-head Lean CI. Fix failures before moving on.
+1. Read the complete current text of section 86 and Schedule 3 Part A, and inspect all existing election-related Lean declarations and dependent theorems.
+2. Model separately: election by the National Assembly; election from among Assembly members; presiding officer (Chief Justice or designated judge); application of Schedule 3 Part A; and the special 30-day deadline when filling a presidential vacancy.
+3. Determine from the text whether first-sitting and vacancy election conditions are currently over-constrained or under-constrained. Do not impose the vacancy deadline on an ordinary first election, and do not treat the 30-day rule as a substitute for the prescribed election procedure.
+4. Add positive and negative countermodels for candidate eligibility, presiding authority, procedural compliance and vacancy timing. Ensure each countermodel changes only the relevant condition.
+5. Add direct theorem anchors for each operative clause and identify cross-references into Schedule 3 Part A.
+6. Update every section 86 audit row, synchronize the matching queue rows, add a dated entry to lean/PROGRESS.md and update this handoff with exact commits.
+7. Run whole-project Lean CI and repository guards on the exact resulting head; fix any failure before proceeding.
 
-## Ordered continuation after section 85
+## Ordered continuation after section 86
 
 Proceed sequentially through the remaining Chapter 5 provisions:
 
-1. Section 86 — election of President: candidate must be a National Assembly member; election by Assembly; presiding officer; Schedule 3 Part A procedure; vacancy election deadline. Check timing, vacancy and election procedure as separate predicates.
-2. Section 87 — assumption of office: five-day requirement, prescribed oath/affirmation, timing and relation to election.
-3. Section 88 — term of office: two-term cap, partial term on filling a vacancy, correct counting of terms.
-4. Section 89 — removal: grounds, supporting vote threshold, procedural distinction between removal and no-confidence, and consequences.
-5. Section 90 — Acting President: succession order, eligibility, time limits and oath/non-repetition rules.
-6. Sections 92–99 — accountability, Deputy Ministers, Cabinet appointment/removal and functions, Cabinet meetings/decisions, assignment/delegation and transfer of functions. Audit each subsection; do not conflate appointment, assignment, delegation and transfer.
-7. Section 102 — no confidence: distinguish Cabinet-excluding-President and President motions, absolute majority, distinct legal consequences, and procedural scope.
+1. Section 87 — assumption of office: five-day requirement, prescribed oath/affirmation, timing and relation to election.
+2. Section 88 — term of office: two-term cap, partial term on filling a vacancy, correct counting of terms.
+3. Section 89 — removal: grounds, supporting vote threshold, procedural distinction between removal and no-confidence, and consequences.
+4. Section 90 — Acting President: succession order, eligibility, time limits and oath/non-repetition rules.
+5. Sections 92–99 — accountability, Deputy Ministers, Cabinet appointment/removal and functions, Cabinet meetings/decisions, assignment/delegation and transfer of functions. Audit each subsection; do not conflate appointment, assignment, delegation and transfer.
+6. Section 102 — no confidence: distinguish Cabinet-excluding-President and President motions, absolute majority, distinct legal consequences, and procedural scope.
 
 For each section: read source → inspect current Lean model → identify missing/incorrect semantics → implement definitions/theorems/countermodels → update clause audit → synchronize queue → update lean/PROGRESS.md and this handoff → exact-head CI → continue.
 
