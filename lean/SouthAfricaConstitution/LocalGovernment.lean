@@ -1204,6 +1204,33 @@ theorem section156_assignment_requires_agreement_and_conditions
     a.agreementAndConditionsProvided ∧ a.assignmentMade :=
   h ⟨hNecessary, hEffective, hCapacity⟩
 
+/-- A missing section 156(4)(a)–(c) condition does not trigger the
+mandatory-assignment implication. This countermodel is deliberately narrow:
+it does not assert that government may disregard an assignment duty once all
+three constitutional conditions are satisfied. -/
+def section156_assignment_without_capacity_countermodel :
+    MunicipalFunctionAssignment :=
+  { relatesNecessarilyToLocalGovernment := True
+    mostEffectivelyAdministeredLocally := True
+    municipalityHasAdministrativeCapacity := False
+    agreementAndConditionsProvided := False
+    assignmentMade := False }
+
+theorem section156_assignment_without_capacity_is_valid_countermodel :
+    section156_assignment_without_capacity_countermodel.valid := by
+  unfold MunicipalFunctionAssignment.valid
+    section156_assignment_without_capacity_countermodel
+  intro h
+  exact False.elim h.2.2
+
+theorem section156_absent_capacity_does_not_entail_assignment :
+    ¬ section156_assignment_without_capacity_countermodel.assignmentMade := by
+  rfl
+
+theorem section156_absent_capacity_does_not_entail_agreement :
+    ¬ section156_assignment_without_capacity_countermodel.agreementAndConditionsProvided := by
+  rfl
+
 /-- Section 157(1): a Municipal Council has at least one member and
 uses only the elected route, the nationally authorised appointed route, or
 both; each route is subject to its own constitutional conditions. -/
