@@ -132,3 +132,15 @@ the source is not silently rewritten.
 See `FORMALIZATION_STATUS.md` for outstanding work. This is a textual and structural formalisation, not an independent source of
 law or legal advice. It does not supersede the Constitution, legislation or
 binding judicial interpretation.
+
+
+### Current Section 12 horizontal-application refinement
+
+The module SouthAfricaConstitution/Rights/Detailed.lean now includes a
+Section 12-specific section 8(2) assessment for natural and juristic private
+duty-bearers. It separates actor classification, duty character, contextual
+review dimensions and the finding of applicable extent. The model does not
+reuse the section 9 *Daniels* majority/dissent split as a general section
+8(2) rule. The theorem tests expressly prevent actor classification or
+positive/negative duty character from deciding applicability by itself.
+Section 12 legal status remains PARTIAL / HISTORICAL_SOURCE_ONLY.
