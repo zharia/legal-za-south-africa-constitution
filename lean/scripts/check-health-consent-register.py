@@ -41,7 +41,7 @@ def main() -> None:
     for line, row in enumerate(rows, start=2):
         if any(not row[field].strip() for field in FIELDS):
             raise SystemExit(f"Health-consent register line {line} has an empty required field")
-        expected_status = "TARGETED_SCOPE_REVIEW" if row["authority_id"] in {"HC-004", "HC-005", "HC-007", "HC-008", "HC-009", "DELEGATION-001"} else "INITIAL_SOURCE_REVIEW"
+        expected_status = "TARGETED_SCOPE_REVIEW" if row["authority_id"] in {"HC-004", "HC-005", "HC-007", "HC-008", "HC-009", "HC-010", "DELEGATION-001"} else "INITIAL_SOURCE_REVIEW"
         if row["integration_status"] != expected_status:
             raise SystemExit(f"Unexpected integration status on line {line}")
         if not row["primary_source_url"].startswith("https://"):
