@@ -225,7 +225,6 @@ an express textual exclusion. The proposition fields are supplied by the
 legal analysis of a concrete matter; the validity rule prevents an excluded
 matter from being treated as within the corresponding listed competence. -/
 structure Schedule45ScopeAssessment where
-  scheduleItem : Schedule45Part
   matterWithinPositiveDescription : Prop
   matterFallsWithinExpressExclusion : Prop
   matterWithinListedCompetence : Prop
