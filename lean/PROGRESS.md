@@ -1,3 +1,11 @@
+## 23 December 2026 — Allied Health Professions Act registration and practice gates formalised
+
+- Reviewed the official Act 50 of 2000 amendment and Proclamation R16 / Gazette 22052. Act 50 of 2000 commenced on 12 February 2001 and materially recast the Allied Health Professions Act.
+- The source audit now maps sections 15–16, 16A–16C, 19 and 31: practitioner applications/registration, profession coverage and scope, training approval, qualification routes, internship and offences by unregistered persons.
+- Added `AlliedHealthSection19PractitionerRegistrationGate` and `AlliedHealthSection31UnregisteredPracticeGate` to `Rights/Detailed.lean`. Added a section 22 evidence bridge that requires the person to seek practice for gain, lack registration in the particular profession, have no section 31(2) exception or section 41 saving, and have an explicit objective impact assessment.
+- The model does not yet encode the detailed section 15/16 registration and scope process, the section 16A education-provider gate, or every qualification/temporary-registration route. It also does not decide the validity of any profession-specific scope notice.
+- Added Act 50 of 2000 as a separate instrument entry. Integrated CI for latest code commit `61d3408ba0578968adaf1090324a06ecb79a3573` has been triggered; verification pending.
+
 ## 23 December 2026 — Pharmacy Act registration and community-service rules formalised
 
 - Reviewed the official Pharmacy Amendment Act 88 of 1997 and Pharmacy Amendment Act 1 of 2000. Section 13 of the 1997 Act substituted the registration gate for pharmacy services and required registration of the speciality for specialist practice; the official commencement record gives 20 November 2000 for the relevant provisions. Act 1 of 2000 inserted section 14A, requiring first-time pharmacist registrants to perform one year of remunerated pharmaceutical community service, with registration entitlement on completion; it commenced on the same date.
