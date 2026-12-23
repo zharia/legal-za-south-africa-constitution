@@ -214,6 +214,8 @@ CHAIN_ANCHORS = {
         "section12_positive_state_duty_is_separate_from_private_violence",
         "section12_positive_state_duty_can_address_private_violence",
         "section12_delictual_route_keeps_liability_elements_distinct",
+        "section12_positive_protection_public_law_relief_requires_section38_necessity_and_tailoring",
+        "section12_positive_protection_public_law_relief_does_not_imply_damages",
         "section12_positive_state_duty_assessment_records_contextual_factors",
         "section12_positive_state_contextual_factors_do_not_automatically_establish_duty",
         "section12_positive_state_duty_breach_does_not_alone_establish_damages",
