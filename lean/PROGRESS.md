@@ -4949,3 +4949,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a separate theorem for the statutory route and linked it to the subsection (7) audit row.
 - Source: Department of Justice and Constitutional Development, Constitution, section 139(7).
 - Code commit: 0fe49ed8ae88d02549813020d43d33c9d74034f5; audit commit: 8eee318f76d85d9f00b5f0d45550b9ac0b855e96. Exact-head CI pending.
+
+
+## 23 December 2026 — Section 146(6)–(7): referral prerequisite for NCOP approval
+
+- Tightened both section 146 conflict models so approval and deemed approval are available only for a law actually referred to the NCOP.
+- The 30-day deemed-approval period now requires referral, no NCOP decision, and expiry of the 30-day period after the Council's first sitting following referral.
+- Added a theorem extracting the referral prerequisite and a countermodel showing that the passage of 30 days cannot create deemed approval for an un-referred law.
+- Updated the section 146(6)–(7) audit links. The affected rows remain PARTIAL.
+- Source: Department of Justice and Constitutional Development, Constitution, section 146(6)–(8).
+- Code commits: 9fdd319a9f0b26bd8ef8602146146307b7d77d6c and 75db78b47d119b3abfb47b39ac565598c0352392; audit commit: 38c8c20f6ec9a397a3069b8ecb152c63160f673b. Exact-head CI pending.
