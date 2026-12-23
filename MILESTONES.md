@@ -1038,3 +1038,9 @@ Recorded targeted authority review of *Van Eeden*, *Carmichele*, *F*, *Booysen* 
 Added separate clause-level models. Section 12(1)(a) separates the substantive requirements of objectively determinable purpose, rational connection and just cause from procedural fairness, and makes the two facets conjunctive. Section 12(1)(b) does not equate pre-trial custody with detention without trial merely because trial has not yet concluded; judicial oversight and section 35 safeguards remain distinct assessment inputs.
 
 Added theorem anchors, theorem-dependency checks, targeted authority notes for *Smit*, *Lawyers for Human Rights*, *De Klerk* and *Zealand*, and matching Chapter 2 audit/remediation entries. Also corrected the pre-existing 12(1)(e) unresolved-gap row to include the validator-required clause-specific semantic-gap disclosure. No clause status is promoted; both new clause models remain PARTIAL / HISTORICAL_SOURCE_ONLY. CI pending.
+
+## Section 12(2)(a) — reproductive decision-making (23 December 2026)
+
+Added an authority-sensitive model for the protected decision, impugned interference, reproductive subject matter and detrimental psychological effect. The model distinguishes a protected decision from a guaranteed reproductive outcome and keeps section 36 justification separate.
+
+The authority record explicitly distinguishes Khampepe J's minority three-part inquiry in *AB v Minister of Social Development* [2016] ZACC 43 from Nkabinde J's majority judgment. The minority approach is not represented as binding majority law. Added proof anchors, dependency guards, a dedicated authority review, and audit/remediation parity. The clause remains PARTIAL / HISTORICAL_SOURCE_ONLY; CI pending.
