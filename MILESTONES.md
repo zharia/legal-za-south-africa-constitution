@@ -990,3 +990,8 @@ The first migration build exposed a declaration-order and documentation-comment 
 A repository-wide audit covered all 17 Lean files. No consumers of the superseded actor-bound/integrated types or the migrated wrappers were found outside `Rights.lean`. The older structures remain as internal compatibility representations and for existing theorem anchors; retirement is deferred pending a separate internal API/declaration audit.
 
 This is a verified formalisation/build milestone only. All five Section 9 clause audit rows remain PARTIAL / HISTORICAL_SOURCE_ONLY. The milestone does not certify legal correctness, source currency, PEPUDA's current status, evidential sufficiency, factual application, section 36 justification or constitutional compliance. No deployment is claimed.
+
+
+## Section 9 — wrapper declaration-order regression guard (23 December 2026)
+
+Extended the theorem-dependency validator to check declaration order for both evidence-bearing clause wrappers and to assert that their stored claim uses `Section9EvidenceActorBoundClaim`. This converts the declaration-order failure encountered during migration into a repeatable CI guard. The guard itself requires a fresh full workflow run before this incremental milestone is marked verified.
