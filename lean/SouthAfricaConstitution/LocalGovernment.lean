@@ -2194,8 +2194,11 @@ theorem section161_privileges_are_conditionally_authorised
 /-- Section 162(1): enforcement presupposes publication in the relevant
 provincial official gazette. -/
 theorem section162_enforcement_requires_gazette_publication
-    (p : MunicipalBylawPublication) (h : p.enforceable) :
-    p.publishedInRelevantProvincialGazette := h
+    (p : MunicipalBylawPublication)
+    (h : p.publicationRuleSatisfied)
+    (hEnforcement : p.enforcementOccurs) :
+    p.publishedInRelevantProvincialGazette :=
+  h hEnforcement
 
 /-- Section 162(2): the provincial official gazette must publish a by-law
 when the municipality requests publication. -/
