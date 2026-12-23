@@ -1221,6 +1221,8 @@ inductive NationalInterventionGround where
 
 structure NationalProvincialIntervention where
   provinceFailsToFulfilExecutiveObligation : Prop
+  obligationArisesUnderConstitution : Prop
+  obligationArisesUnderLegislation : Prop
   directiveIssued : Prop
   directiveDescribesFailureAndRequiredSteps : Prop
   responsibilityAssumed : Prop
@@ -1250,7 +1252,9 @@ def NationalProvincialIntervention.groundSatisfied
 
 def NationalProvincialIntervention.procedurallyValid
     (i : NationalProvincialIntervention) : Prop :=
-  i.provinceFailsToFulfilExecutiveObligation ∧
+  (i.provinceFailsToFulfilExecutiveObligation ∧
+    (i.obligationArisesUnderConstitution ∨
+      i.obligationArisesUnderLegislation)) ∧
   (i.directiveIssued → i.directiveDescribesFailureAndRequiredSteps) ∧
   (i.responsibilityAssumed →
     i.groundSatisfied ∧ i.responsibilityAssumedOnlyToNecessaryExtent) ∧
@@ -2690,7 +2694,41 @@ theorem section99_assignment_requires_all_constitutional_conditions
 /-- Section 100(1): intervention presupposes provincial failure to fulfil an executive obligation. -/
 theorem section100_intervention_requires_provincial_executive_failure
     (i : NationalProvincialIntervention) (h : i.procedurallyValid) :
-    i.provinceFailsToFulfilExecutiveObligation := h.1
+    i.provinceFailsToFulfilExecutiveObligation := h.1.1
+
+theorem section100_failed_obligation_must_arise_under_constitution_or_legislation
+    (i : NationalProvincialIntervention) (h : i.procedurallyValid) :
+    i.obligationArisesUnderConstitution ∨
+      i.obligationArisesUnderLegislation := h.1.2
+
+/-- A provincial failure in relation to an obligation with no constitutional
+or legislative source is not a section 100 intervention trigger. -/
+def section100_failure_without_constitutional_or_legislative_source :
+    NationalProvincialIntervention where
+  provinceFailsToFulfilExecutiveObligation := True
+  obligationArisesUnderConstitution := False
+  obligationArisesUnderLegislation := False
+  directiveIssued := False
+  directiveDescribesFailureAndRequiredSteps := False
+  responsibilityAssumed := False
+  responsibilityAssumedOnlyToNecessaryExtent := False
+  ground := .essentialNationalOrMinimumServiceStandards
+  maintainsEssentialOrMinimumServiceStandards := False
+  maintainsEconomicUnity := False
+  maintainsNationalSecurity := False
+  preventsUnreasonablePrejudiceToProvinceOrCountry := False
+  writtenNoticeSubmittedToNCOP := False
+  noticeToNCOPWithinDays := 0
+  daysSinceInterventionStarted := 0
+  interventionContinues := False
+  councilDisapprovesWithin180Days := False
+  councilApprovedWithin180Days := False
+  councilReviewsInterventionRegularly := False
+
+theorem section100_failure_without_constitutional_or_legislative_source_is_invalid :
+    ¬ section100_failure_without_constitutional_or_legislative_source.procedurallyValid := by
+  simp [NationalProvincialIntervention.procedurallyValid,
+    section100_failure_without_constitutional_or_legislative_source]
 
 /-- Section 100(1)(b): assumed responsibility is bounded by a listed ground and necessity. -/
 theorem section100_assumption_requires_ground_and_necessity
@@ -2736,6 +2774,8 @@ intervention. -/
 def section100_disapproved_intervention_that_has_ended :
     NationalProvincialIntervention where
   provinceFailsToFulfilExecutiveObligation := True
+  obligationArisesUnderConstitution := True
+  obligationArisesUnderLegislation := False
   directiveIssued := False
   directiveDescribesFailureAndRequiredSteps := False
   responsibilityAssumed := False
@@ -2763,6 +2803,8 @@ after the elapsed-day count has advanced beyond 180. -/
 def section100_intervention_continuing_after_prior_disapproval :
     NationalProvincialIntervention where
   provinceFailsToFulfilExecutiveObligation := True
+  obligationArisesUnderConstitution := True
+  obligationArisesUnderLegislation := False
   directiveIssued := False
   directiveDescribesFailureAndRequiredSteps := False
   responsibilityAssumed := False
@@ -2790,6 +2832,8 @@ approval is invalid, even if the Council did not earlier disapprove it. -/
 def section100_unapproved_intervention_continuing_after_180_days :
     NationalProvincialIntervention where
   provinceFailsToFulfilExecutiveObligation := True
+  obligationArisesUnderConstitution := True
+  obligationArisesUnderLegislation := False
   directiveIssued := False
   directiveDescribesFailureAndRequiredSteps := False
   responsibilityAssumed := False
