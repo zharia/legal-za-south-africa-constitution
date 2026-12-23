@@ -509,6 +509,27 @@ theorem section12_2_everyone_has_reproductive_decision_right
   r.everyoneHasReproductiveDecisionMaking person
 
 
+/-- Illustrative witnesses only: these values exercise the general
+section 36 assessment structure. They are not legal conclusions about any
+real interference or any particular law. -/
+def section12IllustrativeUnjustifiedLimitationAssessment : LimitationAssessment :=
+  { lawOfGeneralApplication := False
+    openAndDemocraticSociety := False
+    basedOnHumanDignityEqualityAndFreedom := False
+    reasonableAndJustifiable := False
+    relevantFactors := []
+    factorsTakenIntoAccount := []
+    relevanceAssessmentComplete := False }
+
+def section12IllustrativeJustifiedLimitationAssessment : LimitationAssessment :=
+  { lawOfGeneralApplication := True
+    openAndDemocraticSociety := True
+    basedOnHumanDignityEqualityAndFreedom := True
+    reasonableAndJustifiable := True
+    relevantFactors := [.natureOfRight]
+    factorsTakenIntoAccount := [.natureOfRight]
+    relevanceAssessmentComplete := True }
+
 /-- Section 12(2)(a) authority-sensitive assessment. The record separates
 the existence of an impugned law/conduct, interference with the ability to
 decide, the reproductive subject-matter, psychological effect, the claimant's
@@ -522,7 +543,7 @@ structure Section12ReproductiveDecisionAssessment where
   claimantOwnReproductiveBodyImplicated : Prop
   thirdPartyBodyImplicated : Prop
   particularReproductiveOutcomeGuaranteed : Prop
-  section36JustificationEstablished : Prop
+  section36Assessment : LimitationAssessment
 
 /-- Khampepe J's minority formulation in AB, paras 70–75: an impugned
 law/conduct prevents or inhibits a decision; the decision concerns
@@ -540,7 +561,7 @@ def Section12ReproductiveDecisionAssessment.minorityThreePartApproach
 from the identification of an interference under the minority approach. -/
 def Section12ReproductiveDecisionAssessment.minorityApproachJustified
     (a : Section12ReproductiveDecisionAssessment) : Prop :=
-  a.minorityThreePartApproach ∧ a.section36JustificationEstablished
+  a.minorityThreePartApproach ∧ a.section36Assessment.permitted
 
 theorem section12_2a_minority_test_requires_interference_reproductive_subject_and_psychological_effect
     (a : Section12ReproductiveDecisionAssessment)
@@ -561,7 +582,7 @@ theorem section12_2a_decision_protection_does_not_guarantee_specific_outcome :
     claimantOwnReproductiveBodyImplicated := True
     thirdPartyBodyImplicated := False
     particularReproductiveOutcomeGuaranteed := False
-    section36JustificationEstablished := False
+    section36Assessment := section12IllustrativeUnjustifiedLimitationAssessment
   }, by simp [Section12ReproductiveDecisionAssessment.minorityThreePartApproach], by simp⟩
 
 /-- The AB majority/minority disagreement is preserved: the minority's
@@ -581,7 +602,7 @@ theorem section12_2a_minor_approach_can_diverge_from_own_body_focus :
     claimantOwnReproductiveBodyImplicated := False
     thirdPartyBodyImplicated := True
     particularReproductiveOutcomeGuaranteed := False
-    section36JustificationEstablished := False
+    section36Assessment := section12IllustrativeUnjustifiedLimitationAssessment
   }, by simp [Section12ReproductiveDecisionAssessment.minorityThreePartApproach], by simp, trivial⟩
 
 theorem section12_2_everyone_has_bodily_security_and_control
@@ -602,7 +623,7 @@ structure Section12BodilySecurityControlAssessment where
   consentGiven : Prop
   capacityAndVoluntarinessAssessed : Prop
   lawfulBasisEstablished : Prop
-  section36JustificationEstablished : Prop
+  section36Assessment : LimitationAssessment
 
 def Section12BodilySecurityControlAssessment.primaFacieInterference
     (a : Section12BodilySecurityControlAssessment) : Prop :=
@@ -612,7 +633,7 @@ def Section12BodilySecurityControlAssessment.primaFacieInterference
 def Section12BodilySecurityControlAssessment.justifiedLimitation
     (a : Section12BodilySecurityControlAssessment) : Prop :=
   a.primaFacieInterference ∧ a.lawfulBasisEstablished ∧
-    a.section36JustificationEstablished
+    a.section36Assessment.permitted
 
 def Section12BodilySecurityControlAssessment.unjustifiedInterference
     (a : Section12BodilySecurityControlAssessment) : Prop :=
@@ -657,7 +678,7 @@ theorem section12_2b_security_and_control_can_be_independently_engaged :
 theorem section12_2b_absence_of_consent_is_not_the_entire_justification_analysis :
     ∃ a : Section12BodilySecurityControlAssessment,
       a.primaFacieInterference ∧ ¬ a.consentGiven ∧
-      a.lawfulBasisEstablished ∧ a.section36JustificationEstablished ∧
+      a.lawfulBasisEstablished ∧ a.section36Assessment.permitted ∧
       a.justifiedLimitation := by
   refine ⟨{
     claimantBodyIsSubject := True
@@ -666,7 +687,7 @@ theorem section12_2b_absence_of_consent_is_not_the_entire_justification_analysis
     consentGiven := False
     capacityAndVoluntarinessAssessed := True
     lawfulBasisEstablished := True
-    section36JustificationEstablished := True
+    section36Assessment := section12IllustrativeJustifiedLimitationAssessment
   }, ?_⟩
   simp [Section12BodilySecurityControlAssessment.primaFacieInterference,
     Section12BodilySecurityControlAssessment.justifiedLimitation]
@@ -674,7 +695,7 @@ theorem section12_2b_absence_of_consent_is_not_the_entire_justification_analysis
 theorem section12_2b_lawful_basis_alone_does_not_establish_justification :
     ∃ a : Section12BodilySecurityControlAssessment,
       a.primaFacieInterference ∧ a.lawfulBasisEstablished ∧
-      ¬ a.section36JustificationEstablished ∧
+      ¬ a.section36Assessment.permitted ∧
       ¬ a.justifiedLimitation := by
   refine ⟨{
     claimantBodyIsSubject := True
