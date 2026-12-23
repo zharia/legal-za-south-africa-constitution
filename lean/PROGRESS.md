@@ -5294,3 +5294,18 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Deepened section 125(3) with positive and negative capacity-dispute models: resolution on day 30 is valid; resolution on day 31 or failure to refer the dispute to the NCOP is invalid. The existing model continues to require national assistance with capacity development and capacity before exercise of section 125(2)(b) authority.
 - Updated the relevant section 125(2)(c) and 125(3) audit rows, all section 126 rows, and synchronized nineteen Chapter 6 remediation-queue rows.
 - Code commits: 7615e34631a40fd1fd2ddff83ec62c7509ec7913 and 7cfeb7b088b36cdebc2f1096fedc341cb5777572. Audit commits: a71eb3a33181e1db2889c22f1584c708c2165d6d and 8e21cbe5ad22e75a8378ee03b1abf6a5bf3c8b2d. Queue commits: 721f0e7b7124bf84f5f551d13fe5719bcb90a432 and fcd9c0755601b2cc27051fd66fc11dcc56c7f39b. Exact-head CI pending.
+
+
+## 23 December 2026 — Section 127: Premier function source and referendum constraint
+
+- Added an exercise-level model for Premier functions. A function must have a source in the Constitution or legislation; the referendum function additionally requires compliance with national legislation governing provincial referendums.
+- Added a valid referendum exercise, an invalid referendum contrary to national legislation, a valid commission-of-inquiry exercise showing that the referendum-specific rule is not imposed on unrelated functions, and an invalid exercise without a constitutional/legislative source.
+- Updated all eight section 127 audit rows and synchronized all eight corresponding remediation-queue entries. Section 127 remains PARTIAL pending source-instrument and case-specific verification.
+- Code commit: 26fb4221e2b0ffd32131415f460a082ef421b15a. Audit commit: f9f91fd92ad161b9cc330547b3484cad65e56ceb. Queue commit: 1f7067e5d86ef36508aef232ee61f5d1f626e67d.
+
+## 23 December 2026 — Section 130(2): reconcile Premier term counts
+
+- Replaced the unconnected `termsCounted` field with a reconciled count: full terms held plus one only if the partial vacancy-filling interval is counted. The latter is explicitly forbidden when the Premier was elected to fill a vacancy; the total remains capped at two.
+- Added a positive model of two full terms plus the excluded vacancy period, and countermodels for three full terms, counting the vacancy period, and an internally inconsistent total.
+- Updated all seven section 130 audit rows and synchronized all seven remediation-queue entries. Section 130 remains PARTIAL pending the Premier's complete term chronology and factual classification of vacancy elections.
+- Code commit: 75ca6181f011f873e04f9a50747223abe5ad96bc. Audit commit: f72c87f41ba70b130dca0c061a033f6cbc5b6f2f. Queue commit: b5ece833c92f42969ef9fe0ccc5907fe2050eebf. Lean workflow 51426583807 was in progress on the term-count code commit; exact-head verification pending.
