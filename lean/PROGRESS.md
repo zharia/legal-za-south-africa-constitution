@@ -4756,3 +4756,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - The workflow failed afterwards in `check-chapter2-clause-audit.py`: three clause rows (section 8(3)(a), 8(3)(b) and 8(4)) described their clause-specific models but omitted the mandatory disclosure that wider section-level dependencies remain. The first reported failure was the section 8(3)(a) row.
 - Corrected those three operative-assessment entries in both `CHAPTER2_CLAUSE_AUDIT.tsv` and `CLAUSE_REMEDIATION_QUEUE.tsv`. No coverage status was promoted; all remain PARTIAL / OPEN / HISTORICAL_SOURCE_ONLY.
 - Exact-head CI must be rerun against the resulting master head. This documentation/guard correction does not complete the substantive Section 8 analysis or the Constitution.
+
+
+## 23 December 2026 — Section 8 audit repair and Section 23 legislative-option countermodels
+
+- Rechecked exact-head workflow 51402131939 on `36ab065d6212ccb63a9b4277aaeffefb2d16df15`. The Lean build passed all 37 targets; the Chapter 2 audit still failed because the unresolved-gap fields for section 8(3)(a) and 8(3)(b) lacked the required explicit `clause-specific` disclosure. Corrected those two remaining audit rows and synchronised the remediation queue; section 8(4)'s unresolved-gap disclosure is also explicit. No row was promoted to complete.
+- Added `Section23CollectiveBargainingLegislativeOption` and `Section23UnionSecurityLegislativeOption` with explicit countermodels and theorems showing that a permissive legislative power does not entail actual enactment or recognition. Linked the structures and theorems to the section 23(5) and 23(6) audit anchors.
+- The new Lean declarations and the latest audit/queue corrections still require exact-head CI. Section 23 remains PARTIAL / OPEN / HISTORICAL_SOURCE_ONLY: substantive labour-law definitions, current legislation, precedent, section 36 merits and factual application are not settled by these structural countermodels.
+- The Constitution is not complete. This increment closes no whole-section or whole-instrument completion gate.
