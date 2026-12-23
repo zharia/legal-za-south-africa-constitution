@@ -1033,7 +1033,7 @@ pending JSC procedure and JSC advice. -/
 theorem section177_suspension_requires_jsc_procedure_and_advice
     (r : JudicialRemoval) (h : r.valid)
     (hSuspend : r.presidentSuspendsJudge) :
-    r.JSCProcedurePending ∧ r.JSCAdvisesSuspension := h.2 hSuspend
+    r.JSCProcedurePending ∧ r.JSCAdvisesSuspension := h.2.2 hSuspend
 
 
 
