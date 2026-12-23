@@ -1,3 +1,9 @@
+## 23 December 2026 — A01/A02 JSC historical lineage correction
+
+- Corrected A02-03 to the 1998 Deputy President of the Constitutional Court wording and added a separate historical Lean structure; retained the Sixth Amendment's later SCA office-title substitution.
+- Corrected the section 178(8) alternate-category enum to the four enacted categories, including presidential appointees and excluding the Judge President category.
+- Sharpened A01-01's enacted temporal endpoint and updated the machine-readable lineage register. All 207 A01–A12 module-reference tokens are present; semantic review remains open.
+
 ## 23 December 2026 — A01–A12 amendment declaration-lineage audit
 
 - Audited all 72 non-empty replay effects across A01–A12 against the referenced Lean modules; checked 74 declaration/field-leaf references.
