@@ -4085,3 +4085,5 @@ full scope of occupational freedom. Lean workflow
 is running against the code commit; the build job remains in progress.
 Section 22 stays PARTIAL / HISTORICAL_SOURCE_ONLY until verification and
 further doctrinal/current-law work are complete.
+
+**Verification result:** workflow [51334781191](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51334781191) completed successfully. All 37 Lean targets built; all 239 Chapter 2 numbered records validated; the 1,555-item remediation queue passed exact audit parity; and the wider source index validated 243 sections and 1,700 clause/text records. The six source-heading defects remain explicitly reported. The two section 22 countermodel theorems are now CI-verified.
