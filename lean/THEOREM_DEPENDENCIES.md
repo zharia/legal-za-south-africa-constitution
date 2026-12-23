@@ -1293,3 +1293,11 @@ does not negate an already-established unfairness proposition on another
 ground. This is a logical separation property of the model, not a finding
 that either ground is established on real-world facts.
 
+
+## Section 9 migration verification and external consumer audit (23 December 2026)
+
+The clause-specific Section 9(3) and 9(4) wrappers now consume `Section9EvidenceActorBoundClaim`; they no longer depend on `Section9ActorBoundGroundedClaim` or the coarse-grained `Section9IntegratedGroundAssessment` path. The latter structures remain inside `Rights.lean` as compatibility representations and retain their existing theorem anchors.
+
+A repository-wide scan enumerated all 17 Lean source files and searched the 16 other Lean modules for references to the old actor-bound/integrated claim types and the migrated wrappers. No external Lean-module consumers were found. This does not establish that the old declarations are unused within `Rights.lean`; internal retirement remains a separate API/declaration audit.
+
+The declaration-order correction and comment repair are verified by full Lean CI on commit `8b713c263e16c44b0ad71736b4f0de1783cd5ecc`, workflow [51260098765](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51260098765). All 37 build jobs and configured repository guards passed, including this dependency guard. Section 9 clause statuses remain PARTIAL / HISTORICAL_SOURCE_ONLY; compilation is not legal acceptance.
