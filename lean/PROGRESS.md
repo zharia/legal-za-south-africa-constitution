@@ -4905,3 +4905,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - CI also exposed an earlier misplaced namespace terminator that left the section 139 countermodels outside the namespace containing their types. Moved the namespace terminator to the end of the module and removed a duplicate terminator.
 - Reworked the section 159 countermodel proof to reduce the concrete record directly rather than relying on arithmetic automation over unreduced structure projections.
 - Earlier failed CI results remain failures; they are not being relabelled as successful. A fresh exact-head build is required for the repaired source.
+
+
+## 23 December 2026 — Reconcile both section 146 conflict models
+
+- Applied the corrected subsection (5) distinction to the second, typed-ground conflict model as well: provincial precedence is determined by the absence of both subsection (2) and subsection (3) substantive grounds, not by merely negating national precedence after the NCOP approval test.
+- Split that model's substantive grounds into explicit subsection (2) and subsection (3) predicates, preserving the countrywide-uniformity condition for subsection (2) and not imposing it on subsection (3).
+- Linked both conflict models to the section 146(5)–(6) audit rows. The clause classifications remain PARTIAL.
+- Code commit: 1d48878985099bd88cafcd6030491043b0a1adba; audit commit: 80d5309ca568faa48cd379d6bc74fe75eaea1c2f. Exact-head CI pending.
