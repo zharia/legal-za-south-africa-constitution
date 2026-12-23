@@ -277,6 +277,9 @@ structure Section12PositiveStateProtectionAssessment where
   stateKnowledgeAssessmentCompleted : Prop
   constitutionalOrStatutoryMandateIdentified : Prop
   mandateAssessmentCompleted : Prop
+  section7TwoProtectDutyAssessed : Prop
+  section205ThreeApplicabilityAssessed : Prop
+  section39TwoCommonLawDevelopmentAssessed : Prop
   institutionalControlAndFunctionAssessed : Prop
   reasonableProtectiveMeasuresAvailable : Prop
   availableMeasuresAssessmentCompleted : Prop
@@ -304,6 +307,9 @@ def Section12PositiveStateProtectionAssessment.contextualReviewComplete
   a.riskTimeframeAndImmediacyAssessed ∧
   a.stateKnowledgeAssessmentCompleted ∧
   a.mandateAssessmentCompleted ∧
+  a.section7TwoProtectDutyAssessed ∧
+  a.section205ThreeApplicabilityAssessed ∧
+  a.section39TwoCommonLawDevelopmentAssessed ∧
   a.institutionalControlAndFunctionAssessed ∧
   a.availableMeasuresAssessmentCompleted ∧
   a.operationalResourcesAndPrioritiesAssessed ∧
@@ -337,6 +343,9 @@ theorem section12_positive_state_duty_is_separate_from_private_violence :
     stateKnowledgeAssessmentCompleted := False
     constitutionalOrStatutoryMandateIdentified := False
     mandateAssessmentCompleted := False
+    section7TwoProtectDutyAssessed := False
+    section205ThreeApplicabilityAssessed := False
+    section39TwoCommonLawDevelopmentAssessed := False
     institutionalControlAndFunctionAssessed := False
     reasonableProtectiveMeasuresAvailable := False
     availableMeasuresAssessmentCompleted := False
@@ -366,6 +375,9 @@ theorem section12_positive_state_duty_can_address_private_violence :
     stateKnowledgeAssessmentCompleted := True
     constitutionalOrStatutoryMandateIdentified := True
     mandateAssessmentCompleted := True
+    section7TwoProtectDutyAssessed := True
+    section205ThreeApplicabilityAssessed := True
+    section39TwoCommonLawDevelopmentAssessed := True
     institutionalControlAndFunctionAssessed := True
     reasonableProtectiveMeasuresAvailable := False
     availableMeasuresAssessmentCompleted := True
@@ -390,6 +402,9 @@ theorem section12_positive_state_duty_assessment_records_contextual_factors
     a.riskTimeframeAndImmediacyAssessed ∧
     a.stateKnowledgeAssessmentCompleted ∧
     a.mandateAssessmentCompleted ∧
+    a.section7TwoProtectDutyAssessed ∧
+    a.section205ThreeApplicabilityAssessed ∧
+    a.section39TwoCommonLawDevelopmentAssessed ∧
     a.institutionalControlAndFunctionAssessed ∧
     a.availableMeasuresAssessmentCompleted ∧
     a.operationalResourcesAndPrioritiesAssessed ∧
@@ -411,6 +426,9 @@ theorem section12_positive_state_contextual_factors_do_not_automatically_establi
     stateKnowledgeAssessmentCompleted := True
     constitutionalOrStatutoryMandateIdentified := True
     mandateAssessmentCompleted := True
+    section7TwoProtectDutyAssessed := True
+    section205ThreeApplicabilityAssessed := True
+    section39TwoCommonLawDevelopmentAssessed := True
     institutionalControlAndFunctionAssessed := True
     reasonableProtectiveMeasuresAvailable := True
     availableMeasuresAssessmentCompleted := True
@@ -441,6 +459,9 @@ theorem section12_positive_state_duty_breach_does_not_alone_establish_damages :
     stateKnowledgeAssessmentCompleted := True
     constitutionalOrStatutoryMandateIdentified := True
     mandateAssessmentCompleted := True
+    section7TwoProtectDutyAssessed := True
+    section205ThreeApplicabilityAssessed := True
+    section39TwoCommonLawDevelopmentAssessed := True
     institutionalControlAndFunctionAssessed := True
     reasonableProtectiveMeasuresAvailable := True
     availableMeasuresAssessmentCompleted := True
