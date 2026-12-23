@@ -810,6 +810,87 @@ def premierEnumeratedFunctions : List PremierFunction :=
 theorem premier_has_six_enumerated_function_classes :
     premierEnumeratedFunctions.length = 6 := by rfl
 
+/-- Section 127(1)–(2): an exercised Premier function must have a
+constitutional or legislative source. The referendum function additionally
+must be exercised in accordance with national legislation. -/
+structure PremierFunctionExercise where
+  function : PremierFunction
+  entrustedByConstitutionOrLegislation : Prop
+  referendumInAccordanceWithNationalLegislation : Prop
+
+def PremierFunctionExercise.valid (e : PremierFunctionExercise) : Prop :=
+  e.entrustedByConstitutionOrLegislation ∧
+  (match e.function with
+   | .callReferendumUnderNationalLegislation =>
+      e.referendumInAccordanceWithNationalLegislation
+   | _ => True)
+
+theorem section127_premier_function_requires_constitutional_or_legislative_source
+    (e : PremierFunctionExercise) (h : e.valid) :
+    e.entrustedByConstitutionOrLegislation := h.1
+
+theorem section127_referendum_must_follow_national_legislation
+    (e : PremierFunctionExercise) (h : e.valid)
+    (hReferendum :
+      e.function = .callReferendumUnderNationalLegislation) :
+    e.referendumInAccordanceWithNationalLegislation := by
+  cases e.function with
+  | assentAndSignProvincialBills => cases hReferendum
+  | referBillToLegislatureForReconsideration => cases hReferendum
+  | referBillToConstitutionalCourt => cases hReferendum
+  | summonExtraordinaryLegislatureSitting => cases hReferendum
+  | appointCommissionOfInquiry => cases hReferendum
+  | callReferendumUnderNationalLegislation => exact h.2
+
+/-- A referendum exercise with a constitutional/legislative source and
+compliance with national legislation is valid. -/
+def section127_valid_referendum_exercise : PremierFunctionExercise where
+  function := .callReferendumUnderNationalLegislation
+  entrustedByConstitutionOrLegislation := True
+  referendumInAccordanceWithNationalLegislation := True
+
+theorem section127_valid_referendum_exercise_is_valid :
+    section127_valid_referendum_exercise.valid := by
+  simp [PremierFunctionExercise.valid,
+    section127_valid_referendum_exercise]
+
+/-- A Premier cannot exercise a referendum power contrary to the
+national legislation governing the referendum. -/
+def section127_referendum_contrary_to_national_legislation :
+    PremierFunctionExercise where
+  function := .callReferendumUnderNationalLegislation
+  entrustedByConstitutionOrLegislation := True
+  referendumInAccordanceWithNationalLegislation := False
+
+theorem section127_referendum_contrary_to_national_legislation_is_invalid :
+    ¬ section127_referendum_contrary_to_national_legislation.valid := by
+  simp [PremierFunctionExercise.valid,
+    section127_referendum_contrary_to_national_legislation]
+
+/-- A non-referendum Premier function is not subject to the distinct
+referendum-compliance predicate. -/
+def section127_valid_commission_of_inquiry_exercise : PremierFunctionExercise where
+  function := .appointCommissionOfInquiry
+  entrustedByConstitutionOrLegislation := True
+  referendumInAccordanceWithNationalLegislation := False
+
+theorem section127_valid_commission_of_inquiry_exercise_is_valid :
+    section127_valid_commission_of_inquiry_exercise.valid := by
+  simp [PremierFunctionExercise.valid,
+    section127_valid_commission_of_inquiry_exercise]
+
+/-- A Premier function cannot be exercised without a constitutional or
+legislative source merely because it appears in the subsection (2) list. -/
+def section127_premier_function_without_source : PremierFunctionExercise where
+  function := .appointCommissionOfInquiry
+  entrustedByConstitutionOrLegislation := False
+  referendumInAccordanceWithNationalLegislation := True
+
+theorem section127_premier_function_without_source_is_invalid :
+    ¬ section127_premier_function_without_source.valid := by
+  simp [PremierFunctionExercise.valid,
+    section127_premier_function_without_source]
+
 /-- Section 127: each enumerated Premier function is represented in the
 closed list; this is a textual catalogue, not an exhaustive account of
 all powers conferred elsewhere by the Constitution or legislation. -/
