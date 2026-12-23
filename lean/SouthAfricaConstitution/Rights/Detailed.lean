@@ -157,6 +157,111 @@ theorem section12_1_everyone_is_protected_from_public_or_private_violence
     (person : Person) : r.freedomFromPublicOrPrivateViolence person :=
   r.everyoneHasFreedomFromPublicOrPrivateViolence person
 
+
+/-- Section 12(1)(c) recognises violence from both public and private
+sources. The source of violence and the actor against whom a constitutional
+duty is assessed are kept distinct: the State may owe a protective duty
+against violence committed by a third party. -/
+inductive Section12ViolenceSource where
+  | publicSource
+  | privateSource
+  deriving DecidableEq, Repr
+
+/-- A non-infliction route identifies the duty-bearer's own constitutional
+route. Public institutional actors are assessed under section 8(1); private
+natural or juristic persons require an express section 8(2) applicability
+determination. The two capacity flags are independent, not mutually
+exclusive. -/
+structure Section12ViolenceNonInflictionRoute where
+  sourceOfViolence : Section12ViolenceSource
+  dutyBearerIsStateInstitution : Prop
+  dutyBearerIsPrivatePerson : Prop
+  section8OneBindingEstablished : Prop
+  section8TwoApplicableExtentEstablished : Prop
+  dutyNotToInflictViolenceEstablished : Prop
+
+def Section12ViolenceNonInflictionRoute.valid
+    (r : Section12ViolenceNonInflictionRoute) : Prop :=
+  r.dutyNotToInflictViolenceEstablished ∧
+  (r.dutyBearerIsStateInstitution → r.section8OneBindingEstablished) ∧
+  (r.dutyBearerIsPrivatePerson → r.section8TwoApplicableExtentEstablished)
+
+theorem section12_violence_actor_route_requires_relevant_binding_route
+    (r : Section12ViolenceNonInflictionRoute) (h : r.valid) :
+    r.dutyNotToInflictViolenceEstablished ∧
+    (r.dutyBearerIsStateInstitution → r.section8OneBindingEstablished) ∧
+    (r.dutyBearerIsPrivatePerson → r.section8TwoApplicableExtentEstablished) :=
+  h
+
+/-- Positive State protection against violence by a third party is a
+separate assessment from the perpetrator's non-infliction duty. The
+knowledge/foreseeability, available measures, response, constitutional
+duty/breach, and delictual elements are explicit inputs/findings; this
+structure does not manufacture a legal conclusion from private violence
+alone. -/
+structure Section12PositiveStateProtectionAssessment where
+  thirdPartyViolence : Prop
+  stateKnowledgeOrReasonableForeseeability : Prop
+  reasonableProtectiveMeasuresAvailable : Prop
+  protectiveMeasuresTaken : Prop
+  positiveConstitutionalDutyEstablished : Prop
+  failureToDischargeDutyEstablished : Prop
+  delictualWrongfulnessEstablished : Prop
+  negligenceEstablished : Prop
+  causationEstablished : Prop
+
+def Section12PositiveStateProtectionAssessment.constitutionalBreach
+    (a : Section12PositiveStateProtectionAssessment) : Prop :=
+  a.positiveConstitutionalDutyEstablished ∧
+  a.failureToDischargeDutyEstablished
+
+/-- A damages route is not collapsed into the existence of a constitutional
+protective duty: wrongfulness, negligence and causation remain separate
+findings. -/
+def Section12PositiveStateProtectionAssessment.delictualDamagesRoute
+    (a : Section12PositiveStateProtectionAssessment) : Prop :=
+  a.constitutionalBreach ∧ a.delictualWrongfulnessEstablished ∧
+  a.negligenceEstablished ∧ a.causationEstablished
+
+theorem section12_positive_state_duty_is_separate_from_private_violence :
+    ∃ a : Section12PositiveStateProtectionAssessment,
+      a.thirdPartyViolence ∧ ¬ a.positiveConstitutionalDutyEstablished ∧
+      ¬ a.constitutionalBreach := by
+  refine ⟨{
+    thirdPartyViolence := True
+    stateKnowledgeOrReasonableForeseeability := False
+    reasonableProtectiveMeasuresAvailable := False
+    protectiveMeasuresTaken := False
+    positiveConstitutionalDutyEstablished := False
+    failureToDischargeDutyEstablished := False
+    delictualWrongfulnessEstablished := False
+    negligenceEstablished := False
+    causationEstablished := False
+  }, ?_⟩
+  simp [Section12PositiveStateProtectionAssessment.constitutionalBreach]
+
+theorem section12_positive_state_duty_can_address_private_violence :
+    ∃ a : Section12PositiveStateProtectionAssessment,
+      a.thirdPartyViolence ∧ a.positiveConstitutionalDutyEstablished := by
+  exact ⟨{
+    thirdPartyViolence := True
+    stateKnowledgeOrReasonableForeseeability := True
+    reasonableProtectiveMeasuresAvailable := True
+    protectiveMeasuresTaken := False
+    positiveConstitutionalDutyEstablished := True
+    failureToDischargeDutyEstablished := False
+    delictualWrongfulnessEstablished := False
+    negligenceEstablished := False
+    causationEstablished := False
+  }, trivial, trivial⟩
+
+theorem section12_delictual_route_keeps_liability_elements_distinct
+    (a : Section12PositiveStateProtectionAssessment)
+    (h : a.delictualDamagesRoute) :
+    a.constitutionalBreach ∧ a.delictualWrongfulnessEstablished ∧
+    a.negligenceEstablished ∧ a.causationEstablished :=
+  h
+
 theorem section12_1_everyone_is_protected_from_torture
     {Person : Type} (r : Section12UniversalGuarantees Person)
     (person : Person) : r.freedomFromTorture person :=
