@@ -662,12 +662,11 @@ structure MunicipalEstablishmentFramework where
   nationalLawSetsCategoryAOrBAndCThresholds : Prop
   independentBoundaryAuthorityEstablishedByNationalLaw : Prop
   nationalLawProvidesBAndCPowerDivision : Prop
-  powerDivisionAccountsForEquitableAndSustainableServices : Prop
+  subsection3LegislationTakesIntoAccountEquitableAndSustainableServices : Prop
   provincialLawDeterminesMunicipalityTypes : Prop
   provinceEstablishesMunicipalitiesUnderNationalFramework : Prop
   provincialMonitoringAndSupportProvided : Prop
   provincialCapacityDevelopmentPromoted : Prop
-  nationalAndProvincialGovernmentsMayRegulateMunicipalExecutiveAuthority : Prop
 
 def MunicipalEstablishmentFramework.valid
     (f : MunicipalEstablishmentFramework) : Prop :=
@@ -675,12 +674,53 @@ def MunicipalEstablishmentFramework.valid
   f.nationalLawSetsCategoryAOrBAndCThresholds ∧
   f.independentBoundaryAuthorityEstablishedByNationalLaw ∧
   f.nationalLawProvidesBAndCPowerDivision ∧
-  f.powerDivisionAccountsForEquitableAndSustainableServices ∧
+  f.subsection3LegislationTakesIntoAccountEquitableAndSustainableServices ∧
   f.provincialLawDeterminesMunicipalityTypes ∧
   f.provinceEstablishesMunicipalitiesUnderNationalFramework ∧
   f.provincialMonitoringAndSupportProvided ∧
-  f.provincialCapacityDevelopmentPromoted ∧
-  f.nationalAndProvincialGovernmentsMayRegulateMunicipalExecutiveAuthority
+  f.provincialCapacityDevelopmentPromoted
+
+/-- Section 155(7): the national and provincial spheres possess
+legislative and executive authority to regulate the exercise of municipal
+executive authority for Schedule 4/5 functions. National regulation is
+subject to section 44. This is a permissive competence, not a duty to
+regulate every municipal function. -/
+inductive MunicipalRegulatingSphere where
+  | nationalGovernment
+  | provincialGovernment
+  deriving DecidableEq, Repr
+
+structure MunicipalExecutiveAuthorityRegulation where
+  sphere : MunicipalRegulatingSphere
+  matterListedInSchedules4And5 : Prop
+  regulatesExerciseOfMunicipalExecutiveAuthorityUnderSection156_1 : Prop
+  legislativeRegulatoryAuthorityExists : Prop
+  executiveRegulatoryAuthorityExists : Prop
+  nationalRegulationWithinSection44 : Prop
+
+def MunicipalExecutiveAuthorityRegulation.permitted
+    (r : MunicipalExecutiveAuthorityRegulation) : Prop :=
+  r.matterListedInSchedules4And5 ∧
+  r.regulatesExerciseOfMunicipalExecutiveAuthorityUnderSection156_1 ∧
+  r.legislativeRegulatoryAuthorityExists ∧
+  r.executiveRegulatoryAuthorityExists ∧
+  (match r.sphere with
+   | .nationalGovernment => r.nationalRegulationWithinSection44
+   | .provincialGovernment => True)
+
+theorem section155_7_regulatory_authority_is_limited_to_schedules4_and5_and_municipal_executive_authority
+    (r : MunicipalExecutiveAuthorityRegulation) (h : r.permitted) :
+    r.matterListedInSchedules4And5 ∧
+      r.regulatesExerciseOfMunicipalExecutiveAuthorityUnderSection156_1 :=
+  ⟨h.1, h.2.1⟩
+
+theorem section155_7_national_regulation_is_subject_to_section44
+    (r : MunicipalExecutiveAuthorityRegulation) (h : r.permitted)
+    (hNational : r.sphere = .nationalGovernment) :
+    r.nationalRegulationWithinSection44 := by
+  cases r.sphere with
+  | nationalGovernment => exact h.2.2.2.2
+  | provincialGovernment => cases hNational
 
 /-- Historical section 155(6A), deleted by the Twelfth Amendment: an
 interprovincial municipal boundary was permissible only where the section
@@ -1611,10 +1651,10 @@ theorem section155_requires_national_establishment_framework
 
 /-- Section 155(3)(c): the division of powers between category B and C
 municipalities must account for equitable and sustainable service delivery. -/
-theorem section155_power_division_accounts_for_service_delivery
+theorem section155_subsection3_legislation_accounts_for_equitable_sustainable_services
     (f : MunicipalEstablishmentFramework) (h : f.valid) :
-    f.powerDivisionAccountsForEquitableAndSustainableServices := by
-  rcases h with ⟨_, _, _, _, hServices, _, _, _, _, _⟩
+    f.subsection3LegislationTakesIntoAccountEquitableAndSustainableServices := by
+  rcases h with ⟨_, _, _, _, hServices, _, _, _, _⟩
   exact hServices
 
 /-- Section 155(6)–(7): provincial establishment and support functions
@@ -1625,7 +1665,7 @@ theorem section155_requires_provincial_establishment_and_support
       f.provincialMonitoringAndSupportProvided ∧
       f.provincialCapacityDevelopmentPromoted :=
   by
-    rcases h with ⟨_, _, _, _, _, _, hEstablish, hMonitor, hCapacity, _⟩
+    rcases h with ⟨_, _, _, _, _, hProvincialLaw, hEstablish, hMonitor, hCapacity⟩
     exact ⟨hEstablish, hMonitor, hCapacity⟩
 
 /-- Section 155(5): provincial legislation determines the types of
@@ -1633,7 +1673,7 @@ municipality to be established in the province. -/
 theorem section155_provincial_law_determines_municipality_types
     (f : MunicipalEstablishmentFramework) (h : f.valid) :
     f.provincialLawDeterminesMunicipalityTypes := by
-  rcases h with ⟨_, _, _, _, _, hProvincialLaw, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, hProvincialLaw, _, _, _⟩
   exact hProvincialLaw
 
 /-- Section 156: a municipality must satisfy the competence condition
