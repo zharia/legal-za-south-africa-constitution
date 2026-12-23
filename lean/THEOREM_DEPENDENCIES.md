@@ -3098,3 +3098,13 @@ and 19(3)(b). The existing model's distinction between citizen and
 adult-citizen entitlements remains intact. The typed section 36 route applies
 only after prima facie interference with an entitlement within one of these
 clauses is established.
+
+## Section 20 — non-deprivation of citizenship and section 36
+
+- `section20_citizenship_deprivation_requires_section36_justification`
+- `section20_no_citizenship_deprivation_needs_no_section36_justification`
+
+The universal citizen-specific prohibition remains unchanged. The typed
+section 36 assessment is a separate constitutional layer and is required
+only where prima facie deprivation engaging section 20 is established.
+The model does not conclude that any particular deprivation is justifiable.
