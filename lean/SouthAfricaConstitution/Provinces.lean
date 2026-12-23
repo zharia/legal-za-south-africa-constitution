@@ -1515,6 +1515,114 @@ theorem section132_each_mec_is_a_legislature_member_and_premier_appointed
     member.isMemberOfProvincialLegislature ∧ member.appointedByPremier :=
   h.2.2.1 member hMember
 
+/-- Five MECs is the inclusive lower boundary under section 132(1). -/
+def section132_five_mec_council : ProvincialExecutiveCouncilGovernance where
+  members := List.replicate 5 ⟨True, True⟩
+  powersAndFunctionsAssignedByPremier := True
+  premierMayDismissMembers := True
+  membersResponsibleForAssignedFunctions := True
+  collectivelyAndIndividuallyAccountable := True
+  actsUnderNationalAndProvincialConstitutions := True
+  fullAndRegularReports := True
+  councilContinuesAfterElectionUntilNewPremierAssumes := True
+  oathBeforeFunctions := True
+  compliesWithNationalEthicsCode := True
+  undertakesNoOtherPaidWork := True
+  avoidsConflictAndInconsistentConduct := True
+  doesNotImproperlyEnrichSelfOrOthers := True
+
+theorem section132_five_mec_council_is_valid :
+    section132_five_mec_council.valid := by
+  simp [ProvincialExecutiveCouncilGovernance.valid,
+    section132_five_mec_council]
+
+/-- Four MECs are insufficient, even if every listed member otherwise
+satisfies the appointment and legislature-membership requirements. -/
+def section132_four_mec_council : ProvincialExecutiveCouncilGovernance where
+  members := List.replicate 4 ⟨True, True⟩
+  powersAndFunctionsAssignedByPremier := True
+  premierMayDismissMembers := True
+  membersResponsibleForAssignedFunctions := True
+  collectivelyAndIndividuallyAccountable := True
+  actsUnderNationalAndProvincialConstitutions := True
+  fullAndRegularReports := True
+  councilContinuesAfterElectionUntilNewPremierAssumes := True
+  oathBeforeFunctions := True
+  compliesWithNationalEthicsCode := True
+  undertakesNoOtherPaidWork := True
+  avoidsConflictAndInconsistentConduct := True
+  doesNotImproperlyEnrichSelfOrOthers := True
+
+theorem section132_four_mec_council_is_invalid :
+    ¬ section132_four_mec_council.valid := by
+  simp [ProvincialExecutiveCouncilGovernance.valid,
+    section132_four_mec_council]
+
+/-- Eleven MECs exceed the upper boundary under section 132(1). -/
+def section132_eleven_mec_council : ProvincialExecutiveCouncilGovernance where
+  members := List.replicate 11 ⟨True, True⟩
+  powersAndFunctionsAssignedByPremier := True
+  premierMayDismissMembers := True
+  membersResponsibleForAssignedFunctions := True
+  collectivelyAndIndividuallyAccountable := True
+  actsUnderNationalAndProvincialConstitutions := True
+  fullAndRegularReports := True
+  councilContinuesAfterElectionUntilNewPremierAssumes := True
+  oathBeforeFunctions := True
+  compliesWithNationalEthicsCode := True
+  undertakesNoOtherPaidWork := True
+  avoidsConflictAndInconsistentConduct := True
+  doesNotImproperlyEnrichSelfOrOthers := True
+
+theorem section132_eleven_mec_council_is_invalid :
+    ¬ section132_eleven_mec_council.valid := by
+  simp [ProvincialExecutiveCouncilGovernance.valid,
+    section132_eleven_mec_council]
+
+/-- A council of the correct size is still invalid if one appointed MEC
+is not a member of the provincial legislature. -/
+def section132_non_legislator_mec_council : ProvincialExecutiveCouncilGovernance where
+  members := List.replicate 4 ⟨True, True⟩ ++ [⟨False, True⟩]
+  powersAndFunctionsAssignedByPremier := True
+  premierMayDismissMembers := True
+  membersResponsibleForAssignedFunctions := True
+  collectivelyAndIndividuallyAccountable := True
+  actsUnderNationalAndProvincialConstitutions := True
+  fullAndRegularReports := True
+  councilContinuesAfterElectionUntilNewPremierAssumes := True
+  oathBeforeFunctions := True
+  compliesWithNationalEthicsCode := True
+  undertakesNoOtherPaidWork := True
+  avoidsConflictAndInconsistentConduct := True
+  doesNotImproperlyEnrichSelfOrOthers := True
+
+theorem section132_non_legislator_mec_council_is_invalid :
+    ¬ section132_non_legislator_mec_council.valid := by
+  simp [ProvincialExecutiveCouncilGovernance.valid,
+    section132_non_legislator_mec_council]
+
+/-- A council of the correct size is invalid if a listed MEC was not
+appointed by the Premier. -/
+def section132_unappointed_mec_council : ProvincialExecutiveCouncilGovernance where
+  members := List.replicate 4 ⟨True, True⟩ ++ [⟨True, False⟩]
+  powersAndFunctionsAssignedByPremier := True
+  premierMayDismissMembers := True
+  membersResponsibleForAssignedFunctions := True
+  collectivelyAndIndividuallyAccountable := True
+  actsUnderNationalAndProvincialConstitutions := True
+  fullAndRegularReports := True
+  councilContinuesAfterElectionUntilNewPremierAssumes := True
+  oathBeforeFunctions := True
+  compliesWithNationalEthicsCode := True
+  undertakesNoOtherPaidWork := True
+  avoidsConflictAndInconsistentConduct := True
+  doesNotImproperlyEnrichSelfOrOthers := True
+
+theorem section132_unappointed_mec_council_is_invalid :
+    ¬ section132_unappointed_mec_council.valid := by
+  simp [ProvincialExecutiveCouncilGovernance.valid,
+    section132_unappointed_mec_council]
+
 theorem section132_premier_assigns_functions_and_may_dismiss
     (c : ProvincialExecutiveCouncilGovernance)
     (h : c.valid) :
