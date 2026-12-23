@@ -5649,3 +5649,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - A coverage check of `CHAPTER7_CLAUSE_AUDIT.tsv` found that sections 161 and 164 had no clause audit records despite having Lean models. Added the missing audit rows, then added matching remediation-queue records for both sections. The Chapter 7 audit now explicitly covers these two previously omitted provisions.
 - Section 161 records the permissive constitutional authority and the statutory minimums/interim default under section 28 of the Municipal Structures Act; province-specific implementation and current-law review remain open. Section 164 records both national and framework-constrained provincial prescription routes for residual local-government matters.
 - Audit commit: `284410d7001c20baf740f7df705588d667adfbd3`. Queue commits: `2477d8fc13e29beea4b5ee55ad7229e0acf628b1` and `e75a1a7b11d0b9383b74d09c19dfe1499660a4ab`. Latest exact-head CI pending.
+
+
+## 23 December 2026 — Correct Chapter 7 audit scope for unnumbered sections 161 and 164
+
+- The Chapter 7 source register revealed that sections 161 and 164 are unnumbered operative-text provisions, already reconciled in `UNNUMBERED_TEXT_REGISTER.tsv` and generated into `CLAUSE_COVERAGE.tsv` as `clause_path=text`. They are not part of the 103 numbered clause records governed by `CHAPTER7_CLAUSE_AUDIT.tsv` or the numbered-clause remediation queue.
+- An initial attempt to add them as numbered audit/queue rows correctly failed the Chapter 7 validator's exact indexed-clause count. Removed those two misclassified rows. Their substantive Lean models and unnumbered-text reconciliations remain intact: section 161 is `MODEL_SCOPE_RECONCILED` and section 164 is `MODEL_SCOPE_RECONCILED`.
+- The dedicated unnumbered-text register is the correct audit surface for these provisions; do not re-add them as numbered clauses. Chapter 7 numbered-clause audit and remediation queue remain aligned at 103 records, while the full Chapter 7 source register also accounts for the two unnumbered operative provisions.
+- Cleanup commits: audit `d6fee881ea1ce1936a1b616969322e257f7fbb24`; queue `ef379da1cf18ae63d6511aa79a2f6b7982935584`. Exact-head CI pending.
