@@ -215,3 +215,12 @@ The 2026 official notice index identifies new HPA subordinate instruments affect
 
 
 **HPA commencement correction:** Proclamation R52 of 1975, Government Gazette 4594 (21 February 1975), has now been located. It brings the Health Professions Act 56 of 1974 into operation on publication. The 16 October 1974 date on the gov.za Act landing page is the original Act publication date in Gazette 4445, not commencement. The commencement is therefore reconciled; the full amendment and subordinate-instrument audit remains open. Primary Gazette reproduction: https://www.lac.org.na/laws/GGsa/rsagg4594.pdf.
+
+
+## NHI Act 20 of 2023 — post-judgment commencement status (23 December 2026)
+
+The Constitutional Court dismissed the public-participation challenges in *Board of Healthcare Funders NPC v Speaker of the National Assembly; Premier of the Western Cape Government v Chairperson of the NCOP* [2026] ZACC 44 on 27 November 2026. The decision concerns the legislative participation process under Constitution ss 59(1)(a), 72(1)(a) and 118(1)(a); it does not itself commence the NHI Act and does not decide the substantive constitutionality of the NHI scheme or its occupational-regulation amendments. The judgment records that the Act had not been put into operation.
+
+Section 59 of the NHI Act continues to require a presidential proclamation. The official gov.za Act page continues to state “To be proclaimed”. No commencement proclamation was located in this review. The Schedule amendments to HPA s 53 and Allied Health Professions Act s 38A are therefore not treated as operative as at 23 December 2026. This status must be rechecked against the Gazette before any later-date legal application.
+
+Sources: [2026] ZACC 44 (https://www3.saflii.org/za/cases/ZACC/2026/44.html); [official NHI Act page](https://www.gov.za/documents/acts/national-health-insurance-act-20-2023-english-afrikaans-16-may-2024); [Presidency statement, 24 February 2026](https://www.gov.za/news/media-statements/presidency-national-health-insurance-act-litigation-24-feb-2026).
