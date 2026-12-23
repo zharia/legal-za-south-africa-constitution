@@ -3749,3 +3749,28 @@ sections 15 and 36; no ordinary statute, policy or external doctrine has
 been introduced. CI verification pending.
 
 Verification — workflow [51315010369](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51315010369) passed on the integrated Section 15 milestone commit `1d2aba23359a6a7e30d5227805621244f3b1287b`. The Lean build and all configured repository guards passed. The log confirms all 37 Lean targets built, all 239 Chapter 2 source records remain PARTIAL / HISTORICAL_SOURCE_ONLY, all 243 section records and 1,700 clause/text records validated, the 1,555-row PARTIAL remediation queue retained exact audit parity, and the chronological replay of 101 effects across all eighteen enacted Constitutional Amendment Acts validated. The six source-heading defects remain explicit. The new Section 15 anchors were included in the successful dependency-guard run. This is formal build and repository validation, not a determination of legal correctness or current-law concordance. The deployment workflow [51314910127](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51314910127) passed pre-check but skipped the actual deploy job because `master` is not an allowed deployment branch; no publication is claimed.
+
+## 23 December 2026 — Section 16(2) exclusion catalogues and section 36 integration
+
+Continued from the existing Section 16 model. The five universal expression
+guarantees and the existing distinction between the general right and its
+included forms were preserved.
+
+Added an explicit three-entry catalogue for the categories excluded from
+section 16(1) protection by subsection 16(2), with proofs of exact cardinality,
+duplicate freedom and coverage of every constructor. The hatred limb's four
+listed grounds now have a named catalogue, with cardinality, duplicate-free
+and completeness proofs; the exclusion predicate uses that shared catalogue
+rather than repeating a literal list.
+
+Added `Section16ExpressionLimitationAssessment`, linking an established
+prima facie interference with expression protected by section 16(1) to the
+shared section 36 assessment. The model expressly keeps subsection 16(2)'s
+scope exclusions distinct from section 36 limitations. Added theorem
+dependency anchors and synchronised the dependency guard, theorem map and
+existing Section 16 review-log row.
+
+No external doctrine, ordinary statute or policy source was introduced.
+Section 16 remains `TARGETED_MODEL_REVIEWED / HISTORICAL_SOURCE_ONLY`.
+The substantive tests for the three exclusions, prima facie interference
+threshold and fact-specific section 36 assessment remain open. CI pending.
