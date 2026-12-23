@@ -783,6 +783,28 @@ theorem section92_fully_compliant_cabinet_is_compliant :
   simp [CabinetAccountability.compliant,
     section92_fully_compliant_cabinet]
 
+/-- Section 92(1) does not itself require the President to assign
+functions; responsibility for the relevant functions attaches when they
+are assigned. -/
+def section92_no_assignments_no_assignment_responsibility_duty :
+    CabinetAccountability where
+  deputyPresidentAssignmentMadeByPresident := False
+  ministersAssignmentMadeByPresident := False
+  deputyPresidentResponsibleForAssignedFunctions := False
+  ministersResponsibleForAssignedFunctions := False
+  collectivelyAccountableToParliament := True
+  individuallyAccountableToParliament := True
+  actsInAccordanceWithConstitution := True
+  reportsToParliament := True
+  reportsAreFull := True
+  reportsAreRegular := True
+  reportsConcernMattersUnderControl := True
+
+theorem section92_no_assignments_no_assignment_responsibility_duty_is_compliant :
+    section92_no_assignments_no_assignment_responsibility_duty.compliant := by
+  simp [CabinetAccountability.compliant,
+    section92_no_assignments_no_assignment_responsibility_duty]
+
 /-- An assigned Minister's failure to take responsibility violates
 subsection (1), even if the other accountability duties are met. -/
 def section92_ministers_ignore_assigned_functions : CabinetAccountability where
