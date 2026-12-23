@@ -3108,3 +3108,16 @@ The universal citizen-specific prohibition remains unchanged. The typed
 section 36 assessment is a separate constitutional layer and is required
 only where prima facie deprivation engaging section 20 is established.
 The model does not conclude that any particular deprivation is justifiable.
+
+## Section 21 — movement, exit, residence and section 36
+
+- `section21_has_four_numbered_movement_clauses`
+- `section21_movement_clauses_are_duplicate_free`
+- `section21_every_movement_clause_is_listed`
+- `section21_movement_rights_interference_requires_section36_justification`
+- `section21_no_movement_rights_interference_needs_no_section36_justification`
+
+The four catalogue entries preserve the distinction between rights held by
+everyone (movement and exit) and those held by citizens (entry, remaining,
+residence and passport). The typed section 36 route does not alter those
+holder conditions.
