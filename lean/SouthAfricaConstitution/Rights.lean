@@ -3573,21 +3573,23 @@ theorem section9_evidence_unlisted_requires_same_harksen_assessment
       a.unlistedGroundAssessment = some evidence ∧
       evidence.groundAssessment = a.harksenAssessment ∧
       evidence.supportsUnfairDiscrimination := by
-  simpa [Section9EvidenceGroundAssessment.unfairnessEstablished,
-    Section9EvidenceGroundAssessment.ground, hGround] using hUnfair
+  change a.harksenAssessment.ground = .otherGround description at hGround
+  unfold Section9EvidenceGroundAssessment.unfairnessEstablished at hUnfair
+  rw [hGround] at hUnfair
+  exact hUnfair
 
 theorem section9_evidence_unlisted_requires_claimant_borne_unfairness
     (a : Section9EvidenceGroundAssessment)
     (description : String)
     (hGround : a.ground = .otherGround description)
     (hUnfair : a.unfairnessEstablished) :
-    ∃ evidence,
+    ∃ evidence : HarksenUnspecifiedGroundIntegratedAssessment,
       evidence.unfairnessAssessment.impactOnComplainantAndOthersConsidered ∧
       evidence.unfairnessAssessment.complainantEstablishesUnfairness := by
   obtain ⟨evidence, _hPresent, _hSame, hSupports⟩ :=
     section9_evidence_unlisted_requires_same_harksen_assessment
       a description hGround hUnfair
-  exact ⟨hSupports.2.1, hSupports.2.2⟩
+  exact ⟨evidence, hSupports.2.1, hSupports.2.2⟩
 
 theorem section9_evidence_listed_fairness_rebuts_presumption
     (a : Section9EvidenceGroundAssessment)
@@ -3595,8 +3597,10 @@ theorem section9_evidence_listed_fairness_rebuts_presumption
     (hGround : a.ground = .listed ground)
     (hFair : a.fairnessEstablished) :
     ¬ a.unfairnessEstablished := by
-  simp [Section9EvidenceGroundAssessment.unfairnessEstablished,
-    Section9EvidenceGroundAssessment.ground, hGround, hFair]
+  change a.harksenAssessment.ground = .listed ground at hGround
+  unfold Section9EvidenceGroundAssessment.unfairnessEstablished
+  rw [hGround]
+  exact fun h => h.2 hFair
 
 theorem section9_evidence_unlisted_without_assessment_not_unfair
     (a : Section9EvidenceGroundAssessment)
@@ -3604,8 +3608,10 @@ theorem section9_evidence_unlisted_without_assessment_not_unfair
     (hGround : a.ground = .otherGround description)
     (hNoEvidence : a.unlistedGroundAssessment = none) :
     ¬ a.unfairnessEstablished := by
-  simp [Section9EvidenceGroundAssessment.unfairnessEstablished,
-    Section9EvidenceGroundAssessment.ground, hGround, hNoEvidence]
+  change a.harksenAssessment.ground = .otherGround description at hGround
+  unfold Section9EvidenceGroundAssessment.unfairnessEstablished
+  rw [hGround]
+  simp [hNoEvidence]
 
 /-- Canonical evidence-bearing actor-bound Section 9 claim. The discriminator
 classification is explicit, and each ground's unfairness route is derived
