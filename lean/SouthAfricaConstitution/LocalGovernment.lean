@@ -2207,3 +2207,55 @@ theorem section139_8_permits_regulating_established_processes :
     section139_8_regulationSubjects]
 
 end SouthAfricaConstitution.LocalGovernment
+
+
+/-! ## Section 139 countermodels: intervention does not imply dissolution -/
+
+/-- A budget-approval failure can be met by provincial intervention without
+dissolving the Municipal Council. This countermodel prevents the permissive
+dissolution route in subsection (4) from being misread as mandatory in every
+budget intervention. -/
+def section139_4_budget_intervention_without_dissolution :
+    Section139BudgetIntervention where
+  cannotOrDoesNotApproveBudgetOrNecessaryRevenueMeasures := True
+  provincialExecutiveIntervenes := True
+  municipalCouncilDissolved := False
+  administratorAppointedUntilSuccessorDeclaredElected := False
+  temporaryBudgetOrRevenueMeasuresApproved := False
+
+theorem section139_4_budget_failure_does_not_itself_require_dissolution :
+    section139_4_budget_intervention_without_dissolution.compliant ∧
+    section139_4_budget_intervention_without_dissolution.provincialExecutiveIntervenes ∧
+    ¬ section139_4_budget_intervention_without_dissolution.municipalCouncilDissolved := by
+  simp [section139_4_budget_intervention_without_dissolution,
+    Section139BudgetIntervention.compliant]
+
+/-- In the absence of the constitutional financial-crisis trigger, the
+model permits no recovery plan. This is a countermodel to any reading that
+section 139(5) imposes a recovery plan merely because a municipality has
+financial difficulty in some unspecified sense. -/
+def section139_5_no_crisis_no_recovery_plan :
+    Section139FinancialRecovery where
+  crisisInMunicipalFinancialAffairs := False
+  seriousOrPersistentMaterialBreachOfBasicServices := False
+  seriousOrPersistentMaterialBreachOfFinancialCommitments := False
+  municipalityAdmitsUnableToMeetBasicServiceObligations := False
+  municipalityAdmitsUnableToMeetFinancialCommitments := False
+  recoveryPlanImposed := False
+  recoveryPlanPreparedUnderNationalLegislation := False
+  recoveryPlanBindsLegislativeAndExecutiveAuthority := False
+  recoveryPlanBindingLimitedToExtentNecessaryToSolveCrisis := False
+  municipalityCannotOrDoesNotApproveNecessaryRecoveryMeasures := False
+  councilDissolvedForRecoveryPlan := False
+  administratorAppointedUntilSuccessorDeclaredElected := False
+  temporaryBudgetRevenueOrOtherMeasuresApproved := False
+  municipalityCannotOrDoesNotOtherwiseImplementRecoveryPlan := False
+  provincialExecutiveAssumesRecoveryImplementationToNecessaryExtent := False
+
+theorem section139_5_no_crisis_does_not_trigger_recovery_plan :
+    ¬ section139_5_no_crisis_no_recovery_plan.crisisTrigger ∧
+    ¬ section139_5_no_crisis_no_recovery_plan.recoveryPlanImposed ∧
+    section139_5_no_crisis_no_recovery_plan.compliant := by
+  simp [section139_5_no_crisis_no_recovery_plan,
+    Section139FinancialRecovery.crisisTrigger,
+    Section139FinancialRecovery.compliant]
