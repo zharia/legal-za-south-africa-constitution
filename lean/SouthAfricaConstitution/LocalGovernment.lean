@@ -826,15 +826,8 @@ def section159_section139_dissolution_countermodel :
 
 theorem section159_section139_dissolution_countermodel_is_valid :
     section159_section139_dissolution_countermodel.valid := by
-  unfold MunicipalCouncilElectionCycle.valid
-    section159_section139_dissolution_countermodel
-  constructor
-  · omega
-  constructor
-  · intro h
-    omega
-  · intro h
-    exact False.elim (h rfl)
+  simp [MunicipalCouncilElectionCycle.valid,
+    section159_section139_dissolution_countermodel]
 
 theorem section159_section139_dissolution_does_not_require_ordinary_continuation :
     ¬ section159_section139_dissolution_countermodel.councilContinuesUntilNewCouncilDeclared := by
@@ -2267,9 +2260,6 @@ theorem section139_8_permits_regulating_established_processes :
   simp [NationalSection139ImplementationPower.mayRegulate,
     section139_8_regulationSubjects]
 
-end SouthAfricaConstitution.LocalGovernment
-
-
 /-! ## Section 139 countermodels: intervention does not imply dissolution -/
 
 namespace SouthAfricaConstitution.LocalGovernment
@@ -2323,5 +2313,7 @@ theorem section139_5_no_crisis_does_not_trigger_recovery_plan :
     Section139FinancialRecovery.crisisTrigger,
     Section139FinancialRecovery.compliant]
 
+
+end SouthAfricaConstitution.LocalGovernment
 
 end SouthAfricaConstitution.LocalGovernment
