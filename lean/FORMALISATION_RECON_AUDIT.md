@@ -330,3 +330,42 @@ The first audit tranche's Lean build and configured repository guards passed on 
 ## Section 7(2) assessment-boundary refinement — 22 December 2026
 
 The four general duties in section 7(2) are attached to the rights in the Bill of Rights. The concrete measures and positive responses required under those duties remain dependent on the implicated right and factual setting. The earlier wording risked conflating the general duty domain with whether a particular positive measure was triggered. The method and all 108 doctrinal starting-point notes now make that distinction explicit. The 108-cell matrix has an `assessment_context` field; it is blank for every unassessed row and required for any reviewed outcome. The validator now prevents a `NOT_APPLICABLE` result from being treated as an unbounded categorical exclusion. The Lean evidence schema now names its input `contextualDutyEngaged`. All 108 contextual assessment and discharge outcomes remain unassessed.
+
+
+## Sequential continuation — section 22 reconnaissance (23 December 2026)
+
+The Section 21 checkpoint is verified; the next source unit in Chapter 2
+order is section 22. The pinned English source is `en/02.md` lines 118–121,
+with the operative rule at line 120: every citizen has the right to choose
+their trade, occupation or profession freely, and practice may be regulated
+by law.
+
+Existing model declarations were located in
+`SouthAfricaConstitution/Rights/Detailed.lean`:
+`TradeOccupationProfessionRight`,
+`Section22UniversalTradeOccupationProfessionRight`,
+`section22_every_citizen_may_choose_trade_occupation_or_profession_freely`,
+`section22_universal_model_instantiates_compact_person_record`, and
+`TradeOccupationProfessionRegulation.permitted`. The model distinguishes
+the citizen holder class and free choice from regulation of practice. The
+current regulation predicate requires legal authority for a represented
+regulation. The audit still needs to determine whether the permissive
+constitutional modality and scope are sufficiently explicit, and must not
+infer the validity of a particular regulation from the existence of a law.
+
+**Register discrepancy:** `CLAUSE_COVERAGE.tsv` has a section 22 clause
+entry marked `MODEL_SCOPE_RECONCILED / MODELLED`, but the Chapter 2
+clause-audit register and remediation queue have no section 22 row. This
+must be reconciled against the generators and validators. It is not safe to
+treat the generated `MODELLED` label as semantic closure, nor to invent a
+remediation row without preserving exact audit/queue parity.
+
+Required audit questions: (1) citizen-only right-holder scope; (2) the
+meaning and independence of the free-choice entitlement; (3) the distinction
+between choosing a trade/occupation/profession and practising it; (4) the
+permissive modality of regulation; (5) the requirement that regulation be
+by law; and (6) the separation between constitutional authority to regulate
+and the legality, reasonableness or validity of a specific regulatory
+scheme. Add only source-grounded proofs that test real boundaries. Keep the
+clause partial and historical-source-only until its audit and verification
+records are reconciled.
