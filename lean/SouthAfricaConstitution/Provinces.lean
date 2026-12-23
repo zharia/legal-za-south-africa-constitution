@@ -2136,19 +2136,22 @@ theorem section136_mec_misuses_entrusted_information_is_invalid :
 /-- Sections 137–138: distinguish proclamation-based transfer from
 temporary assignment triggered by absence or inability. -/
 structure ProvincialExecutiveFunctionTransfer where
+  sourceMEC : Nat
+  recipientMEC : Nat
   transferredByPremierProclamation : Prop
   administrationOfLegislationEntrustedToAnotherMEC : Prop
   powerOrFunctionConferredByLegislationEntrustedToAnotherMEC : Prop
-  transferredToAnotherMEC : Prop
 
 def ProvincialExecutiveFunctionTransfer.valid
     (t : ProvincialExecutiveFunctionTransfer) : Prop :=
   t.transferredByPremierProclamation ∧
   (t.administrationOfLegislationEntrustedToAnotherMEC ∨
     t.powerOrFunctionConferredByLegislationEntrustedToAnotherMEC) ∧
-  t.transferredToAnotherMEC
+  t.sourceMEC ≠ t.recipientMEC
 
 structure ProvincialTemporaryFunctionAssignment where
+  sourceMEC : Nat
+  recipientMEC : Nat
   otherMECAbsent : Prop
   otherMECUnableToAct : Prop
   functionBelongsToOtherMEC : Prop
@@ -2157,7 +2160,8 @@ structure ProvincialTemporaryFunctionAssignment where
 def ProvincialTemporaryFunctionAssignment.valid
     (a : ProvincialTemporaryFunctionAssignment) : Prop :=
   (a.otherMECAbsent ∨ a.otherMECUnableToAct) ∧
-  a.functionBelongsToOtherMEC ∧ a.assignedToMEC
+  a.functionBelongsToOtherMEC ∧ a.assignedToMEC ∧
+  a.sourceMEC ≠ a.recipientMEC
 
 /-- Section 139: the intervention routes have different triggers, mandatory
 steps, notice periods and termination safeguards. -/
@@ -2261,7 +2265,7 @@ theorem section137_transfer_covers_administration_or_legislative_function
 
 theorem section137_transfer_must_be_to_another_mec
     (t : ProvincialExecutiveFunctionTransfer) (h : t.valid) :
-    t.transferredToAnotherMEC := h.2.2
+    t.sourceMEC ≠ t.recipientMEC := h.2.2
 
 theorem section138_temporary_assignment_requires_absence_or_inability
     (a : ProvincialTemporaryFunctionAssignment) (h : a.valid) :
@@ -2273,7 +2277,11 @@ theorem section138_temporary_assignment_is_of_another_mecs_function
 
 theorem section138_temporary_assignment_is_to_an_mec
     (a : ProvincialTemporaryFunctionAssignment) (h : a.valid) :
-    a.assignedToMEC := h.2.2
+    a.assignedToMEC := h.2.2.1
+
+theorem section138_temporary_assignment_is_to_a_different_mec
+    (a : ProvincialTemporaryFunctionAssignment) (h : a.valid) :
+    a.sourceMEC ≠ a.recipientMEC := h.2.2.2
 
 /-- Section 139: explicit proof anchors for distinct intervention pathways
 and their notice, review, termination and recovery-plan safeguards. -/
