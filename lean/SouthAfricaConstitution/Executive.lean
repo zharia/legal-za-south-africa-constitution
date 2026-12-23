@@ -947,6 +947,7 @@ def DeputyMinisterAppointments.valid (d : DeputyMinisterAppointments) : Prop :=
 /-- Section 96: Cabinet members and Deputy Ministers are subject to the
 statutory ethics code and the express conflict/enrichment prohibitions. -/
 structure ExecutiveEthics where
+  ethicsCodePrescribedByNationalLegislation : Prop
   compliesWithNationalEthicsCode : Prop
   undertakesNoOtherPaidWork : Prop
   doesNotActInconsistentlyWithOffice : Prop
@@ -960,6 +961,7 @@ structure ExecutiveEthics where
 paid work, inconsistent conduct and conflict risk, and the four distinct
 position/information × self-enrichment/third-party-benefit prohibitions. -/
 def ExecutiveEthics.compliant (e : ExecutiveEthics) : Prop :=
+  e.ethicsCodePrescribedByNationalLegislation ∧
   e.compliesWithNationalEthicsCode ∧
   e.undertakesNoOtherPaidWork ∧
   e.doesNotActInconsistentlyWithOffice ∧
@@ -2514,25 +2516,27 @@ theorem section95_minister_begins_without_prior_oath_is_invalid :
 
 /-! ## Direct proof anchors: executive ethics, transfers and national intervention (Sections 96–100) -/
 
-/-- Section 96(1): the prescribed national ethics code applies to Cabinet members and Deputy Ministers. -/
+/-- Section 96(1): national legislation must prescribe the ethics code,
+and Cabinet members and Deputy Ministers must comply with that code. -/
 theorem section96_ethics_code_required
     (e : ExecutiveEthics) (h : e.compliant) :
-    e.compliesWithNationalEthicsCode := h.1
+    e.ethicsCodePrescribedByNationalLegislation ∧
+      e.compliesWithNationalEthicsCode := ⟨h.1, h.2.1⟩
 
 /-- Section 96(2)(a): other paid work is prohibited. -/
 theorem section96_paid_work_prohibited
     (e : ExecutiveEthics) (h : e.compliant) :
-    e.undertakesNoOtherPaidWork := h.2.1
+    e.undertakesNoOtherPaidWork := h.2.2.1
 
 /-- Section 96(2)(b): inconsistent conduct and conflict-risk exposure
 are independent prohibitions. -/
 theorem section96_inconsistent_conduct_prohibited
     (e : ExecutiveEthics) (h : e.compliant) :
-    e.doesNotActInconsistentlyWithOffice := h.2.2.1
+    e.doesNotActInconsistentlyWithOffice := h.2.2.2.1
 
 theorem section96_conflict_risk_exposure_prohibited
     (e : ExecutiveEthics) (h : e.compliant) :
-    e.doesNotExposeToConflictRisk := h.2.2.2.1
+    e.doesNotExposeToConflictRisk := h.2.2.2.2
 
 /-- Section 96(2)(c): neither office nor entrusted information may be used
 to enrich the member or improperly benefit another person. -/
@@ -2548,9 +2552,28 @@ theorem section96_position_and_information_may_not_improperly_benefit_another
       e.doesNotUseEntrustedInformationToImproperlyBenefitAnotherPerson :=
   ⟨h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
 
+/-- A member's voluntary compliance with an ethics code does not
+substitute for the constitutional requirement that national legislation
+prescribe the code. -/
+def section96_unprescribed_ethics_code : ExecutiveEthics where
+  ethicsCodePrescribedByNationalLegislation := False
+  compliesWithNationalEthicsCode := True
+  undertakesNoOtherPaidWork := True
+  doesNotActInconsistentlyWithOffice := True
+  doesNotExposeToConflictRisk := True
+  doesNotUsePositionToEnrichSelf := True
+  doesNotUseEntrustedInformationToEnrichSelf := True
+  doesNotUsePositionToImproperlyBenefitAnotherPerson := True
+  doesNotUseEntrustedInformationToImproperlyBenefitAnotherPerson := True
+
+theorem section96_unprescribed_ethics_code_is_invalid :
+    ¬ section96_unprescribed_ethics_code.compliant := by
+  simp [ExecutiveEthics.compliant, section96_unprescribed_ethics_code]
+
 /-- A conflict-risk exposure is prohibited even where inconsistent conduct
 has not yet occurred. -/
 def section96_conflict_risk_without_actual_inconsistency : ExecutiveEthics where
+  ethicsCodePrescribedByNationalLegislation := True
   compliesWithNationalEthicsCode := True
   undertakesNoOtherPaidWork := True
   doesNotActInconsistentlyWithOffice := True
@@ -2568,6 +2591,7 @@ theorem section96_conflict_risk_without_actual_inconsistency_is_invalid :
 /-- Improperly benefiting another person through entrusted information is
 prohibited independently of whether the member enriches themself. -/
 def section96_information_used_to_benefit_another : ExecutiveEthics where
+  ethicsCodePrescribedByNationalLegislation := True
   compliesWithNationalEthicsCode := True
   undertakesNoOtherPaidWork := True
   doesNotActInconsistentlyWithOffice := True
