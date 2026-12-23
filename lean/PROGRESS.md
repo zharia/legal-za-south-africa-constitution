@@ -5145,3 +5145,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - Lean workflow 51416574626 completed successfully on section 86 code commit f7894e0fd01a719f81e7d324e0903822f8f44e99. All job steps, including the full constitutional-model build and verification summary, passed. Deployment workflow 51416576328 also completed successfully.
 - The section 86 handoff now identifies Schedule 3 Part A mechanics as the immediate next task; section 87 follows only after the incorporated election procedure has been substantively formalised.
+
+
+## 23 December 2026 — Section 86 Schedule 3 Part A integration
+
+- Replaced the former opaque Schedule 3 compliance Boolean in PresidentialElection with a typed Schedule3ElectionProcess tied specifically to the national Assembly presidential-election constructor, plus a valid Schedule3Rulemaking record for item 9.
+- Reused the existing Schedule 3 Part A formalisation for the actual process: authorised forum/meeting/presiding person, constitutional candidate eligibility, nomination call, prescribed nomination form, two Assembly-member signatures, written candidate acceptance, announcement without debate, and the single-candidate or contested-election branch. The contested-election model carries secret ballot, one vote per member, majority, elimination, lowest-vote tie resolution, and a further meeting within seven days for a final two-candidate tie.
+- Added a malformed process countermodel omitting the required call for nominations, and bound the section 86 theorem to the presidential election process and Chief Justice rulemaking validity. Updated the section 86 audit to point to the Schedule 3 declarations and synchronized its three queue rows.
+- The first integration build failed on two proof reductions (forum mapping and constructor equality); those proof scripts were corrected in code commit 8c2766580a207610502c350d6cc5b3c6d2a49c69. Exact-head Lean workflow 51417663960 and deployment workflow 51417670923 were queued at the time of this entry; do not claim success until checked.
+- Section 86 remains PARTIAL because the Chief Justice's actual prescribed rules and their factual application require source/current-law and legal review. The immediate next provision is section 87.
