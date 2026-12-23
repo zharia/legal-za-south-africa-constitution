@@ -3054,3 +3054,20 @@ These anchors apply the shared typed section 36 assessment only after a
 prima facie interference with a section 15(1) freedom is identified. They do
 not classify every section 15(2) observance or section 15(3) recognition
 arrangement as such an interference.
+
+## Section 16 — exact subsection 16(2) exclusions and section 36
+
+- `section16_has_three_expression_exclusions`
+- `section16_expression_exclusions_are_duplicate_free`
+- `section16_every_expression_exclusion_is_listed`
+- `section16_has_four_hatred_grounds`
+- `section16_hatred_grounds_are_duplicate_free`
+- `section16_every_hatred_ground_is_listed`
+- `section16_expression_interference_requires_section36_justification`
+- `section16_no_expression_interference_needs_no_section36_justification`
+
+The three subsection 16(2) categories and four grounds for the hatred limb
+are separately enumerated, with exact catalogue checks. The section 36 route
+applies only after a prima facie interference with expression protected by
+section 16(1) is identified; subsection 16(2)'s scope exclusions are not
+relabelled as section 36 limitations.
