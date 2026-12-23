@@ -322,14 +322,19 @@ def CabinetAccountability.compliant (a : CabinetAccountability) : Prop :=
 /-- Section 93: no more than two Deputy Ministers may be appointed from
 outside the National Assembly. -/
 structure DeputyMinisterAppointments where
+  totalDeputyMinistersAppointed : Nat
   appointedFromAssembly : Nat
   appointedFromOutsideAssembly : Nat
   mayBeDismissedByPresident : Prop
   accountableToParliamentWhenAppointedFromOutside : Prop
 
 def DeputyMinisterAppointments.valid (d : DeputyMinisterAppointments) : Prop :=
-  d.appointedFromOutsideAssembly ≤ 2 ∧ d.mayBeDismissedByPresident ∧
-  d.accountableToParliamentWhenAppointedFromOutside
+  d.totalDeputyMinistersAppointed =
+    d.appointedFromAssembly + d.appointedFromOutsideAssembly ∧
+  d.appointedFromOutsideAssembly ≤ 2 ∧
+  d.mayBeDismissedByPresident ∧
+  (0 < d.appointedFromOutsideAssembly →
+    d.accountableToParliamentWhenAppointedFromOutside)
 
 /-- Section 96: Cabinet members and Deputy Ministers are subject to the
 statutory ethics code and the express conflict/enrichment prohibitions. -/
@@ -765,9 +770,73 @@ theorem section92_constitutional_conduct_and_regular_reporting
 
 /-- Section 93: no more than two Deputy Ministers may be appointed from
 outside the Assembly. -/
+theorem section93_deputy_minister_count_is_partitioned_by_assembly_status
+    (d : DeputyMinisterAppointments) (h : d.valid) :
+    d.totalDeputyMinistersAppointed =
+      d.appointedFromAssembly + d.appointedFromOutsideAssembly := h.1
+
 theorem section93_at_most_two_deputy_ministers_from_outside
     (d : DeputyMinisterAppointments) (h : d.valid) :
-    d.appointedFromOutsideAssembly ≤ 2 := h.1
+    d.appointedFromOutsideAssembly ≤ 2 := h.2.1
+
+theorem section93_outside_deputy_ministers_are_accountable
+    (d : DeputyMinisterAppointments) (h : d.valid)
+    (hOutside : 0 < d.appointedFromOutsideAssembly) :
+    d.accountableToParliamentWhenAppointedFromOutside :=
+  h.2.2.2 hOutside
+
+/-- A zero-Deputy-Minister configuration is valid; subsection (2)
+accountability is conditional on appointments from outside the Assembly. -/
+def section93_no_deputy_ministers : DeputyMinisterAppointments where
+  totalDeputyMinistersAppointed := 0
+  appointedFromAssembly := 0
+  appointedFromOutsideAssembly := 0
+  mayBeDismissedByPresident := True
+  accountableToParliamentWhenAppointedFromOutside := False
+
+theorem section93_no_deputy_ministers_is_valid :
+    section93_no_deputy_ministers.valid := by
+  simp [DeputyMinisterAppointments.valid, section93_no_deputy_ministers]
+
+/-- A valid mixed appointment count with one Deputy Minister from outside
+the Assembly. -/
+def section93_mixed_deputy_minister_appointments : DeputyMinisterAppointments where
+  totalDeputyMinistersAppointed := 3
+  appointedFromAssembly := 2
+  appointedFromOutsideAssembly := 1
+  mayBeDismissedByPresident := True
+  accountableToParliamentWhenAppointedFromOutside := True
+
+theorem section93_mixed_deputy_minister_appointments_is_valid :
+    section93_mixed_deputy_minister_appointments.valid := by
+  simp [DeputyMinisterAppointments.valid,
+    section93_mixed_deputy_minister_appointments]
+
+/-- A mismatched total cannot be reconciled with the two appointment classes. -/
+def section93_unreconciled_deputy_minister_count : DeputyMinisterAppointments where
+  totalDeputyMinistersAppointed := 3
+  appointedFromAssembly := 1
+  appointedFromOutsideAssembly := 1
+  mayBeDismissedByPresident := True
+  accountableToParliamentWhenAppointedFromOutside := True
+
+theorem section93_unreconciled_deputy_minister_count_is_invalid :
+    ¬ section93_unreconciled_deputy_minister_count.valid := by
+  simp [DeputyMinisterAppointments.valid,
+    section93_unreconciled_deputy_minister_count]
+
+/-- Three Deputy Ministers from outside the Assembly exceed the cap. -/
+def section93_three_outside_deputy_ministers : DeputyMinisterAppointments where
+  totalDeputyMinistersAppointed := 3
+  appointedFromAssembly := 0
+  appointedFromOutsideAssembly := 3
+  mayBeDismissedByPresident := True
+  accountableToParliamentWhenAppointedFromOutside := True
+
+theorem section93_three_outside_deputy_ministers_is_invalid :
+    ¬ section93_three_outside_deputy_ministers.valid := by
+  simp [DeputyMinisterAppointments.valid,
+    section93_three_outside_deputy_ministers]
 
 /-- Section 94: following an Assembly election, the outgoing executive
 remains competent until the newly elected President assumes office. -/
