@@ -205,7 +205,7 @@ theorem section156_3_inoperability_without_conflict_satisfies_rule :
 
 theorem section156_3_inoperability_without_conflict_does_not_validate_bylaw :
     ¬ section156_3_inoperative_without_conflict_countermodel.bylawTreatedAsValidWhileHigherLawInoperative := by
-  rfl
+  simp [section156_3_inoperative_without_conflict_countermodel]
 
 /-- Section 156(4): assignment of Part A functional-area administration
 requires local necessity, effectiveness, capacity and agreement. -/
@@ -1257,11 +1257,11 @@ theorem section156_assignment_without_capacity_is_valid_countermodel :
 
 theorem section156_absent_capacity_does_not_entail_assignment :
     ¬ section156_assignment_without_capacity_countermodel.assignmentMade := by
-  rfl
+  simp [section156_assignment_without_capacity_countermodel]
 
 theorem section156_absent_capacity_does_not_entail_agreement :
     ¬ section156_assignment_without_capacity_countermodel.agreementAndConditionsProvided := by
-  rfl
+  simp [section156_assignment_without_capacity_countermodel]
 
 /-- Section 157(1): a Municipal Council has at least one member and
 uses only the elected route, the nationally authorised appointed route, or
