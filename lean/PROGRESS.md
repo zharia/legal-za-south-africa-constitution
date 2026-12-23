@@ -1,3 +1,10 @@
+## 23 December 2026 — Pharmacy ownership and GPP training rules expanded
+
+- Located and read GN7854/2026: it proposes that only Council-registered pharmacists may own or hold a beneficial interest in a consultant pharmacy. The proposal is not operative; the comment period has elapsed, but no final instrument has been located.
+- Read BN978/2026: GPP training-premises approval now requires sufficient professional exposure, Grade A/B inspection, application by the Responsible Pharmacist and linkage of a registered tutor to approved premises. Approval lapses on a move or ownership change. Recorded as a training-capacity condition, not an individual registration qualification.
+- Identified BN977 and BN982 GPP proposals, BN975 disciplinary rules proposal, BN952 anti-fronting standards proposal, BN955 good-standing certificate proposal, BN965/966 cross-professional course proposals, BN972 proposed 2027 fees and BN1017 subsequent published fee instrument. Proposal status is kept separate from operative law; a passed comment deadline does not enact a proposal.
+- Updated the audit and register with these Pharmacy instruments. Next Pharmacy task is to retrieve BN1017's exact fee schedule and reconcile BN978/BN956/education regulations, the final status of GN7854 and the proposed GPP/disciplinary rules. No Lean declaration added.
+
 ## 23 December 2026 — HPA qualification and scope clauses refined
 
 - Read GN7893/2026 in full: it substitutes optometry qualification regulation 2, requires the listed qualification plus the national Professional Board examination, and names the recognised institutions/qualifications. Updated its ledger row to CLAUSE-MAPPED / PARTIAL and linked it to GN7442 as a separate additional-qualification instrument.
