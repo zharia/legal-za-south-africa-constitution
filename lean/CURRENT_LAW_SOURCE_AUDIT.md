@@ -187,3 +187,17 @@ Sources:
 - [KwaZulu-Natal Provincial Gazette Extraordinary No. 894 — Greater Kokstad municipal notices and by-law](https://archive.opengazettes.org.za/archive/ZA-NL/2013/provincial-gazette-ZA-NL-vol-7-no-894-dated-2013-02-12.pdf).
 
 **Register consequence:** five provincial enactments identified; four remain unlocated in the present review. No section 28(2) fallback conclusion is made for the four unlocated provinces because the search is not exhaustive.
+
+
+## Section 22 — National Health Act certificate-of-need provisions (23 December 2026)
+
+The Constitutional Court's final judgment in *Solidarity Trade Union and Others v Minister of Health and Others* [2026] ZACC 19 (CCT 240/24), delivered 18 May 2026, confirms the order declaring sections 36–40 of the National Health Act 61 of 2003 inconsistent with the Constitution and invalid, and severs those provisions from the Act. The order is operative; the former certificate-of-need scheme in those sections must not be modelled as a current statutory power or obligation.
+
+The judgment records that the impugned provisions had not been brought into operation when the Court decided the confirmation application, and that the earlier attempted proclamation had been set aside in *South African Dental Association*. The invalidity order is nevertheless final and removes sections 36–40 from the Act. The remaining provisions of the NHA are not invalidated by this order. Nor does the order resolve the constitutionality or current status of unrelated health-profession registration, facility licensing, accreditation or other occupational regulation under separate statutory provisions.
+
+**Primary sources:**
+- [Constitutional Court case record and final judgment — CCT 240/24, [2026] ZACC 19](https://collections.concourt.org.za/items/b6bf4a37-d645-4515-ae57-8e787fc02667)
+- [Judgment text, SAFLII](https://www.saflii.org/za/cases/ZACC/2026/19.html)
+- [Parliament's contemporaneous confirmation of the order](https://www.parliament.gov.za/press-releases/media-statement-committee-health-notes-constitutional-court-judgment-national-health-act-provisions)
+
+**Audit limit:** this is a bounded status correction for NHA sections 36–40, not a full consolidated-text audit of the National Health Act or all legislation regulating health occupations. Each other occupational regime requires separate examination of its enabling text, amendments, commencement, regulations, decision-making powers, rationality, rights impact and section 36 implications.
