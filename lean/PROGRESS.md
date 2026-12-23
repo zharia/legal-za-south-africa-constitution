@@ -3384,3 +3384,8 @@ Added `Section9IntegratedGroundAssessment` and `Section9IntegratedClaim` to conn
 Added theorem anchors for listed/unlisted route separation, preservation of the unlisted claimant burden, actor-route necessity, and ground-specific unfairness in a prohibited claim. This is a new integrated structural abstraction; existing `Section9ThreeStateClaim` and `Section9FourPersonClaim` compatibility structures have not been silently reinterpreted. The next audit must decide whether to migrate those wrappers or retain them as clause-specific views over the integrated claim.
 
 No clause status is promoted. The five Section 9 clause rows remain PARTIAL / HISTORICAL_SOURCE_ONLY pending full compilation, validators, authority review and independent legal review.
+
+
+### Compatibility boundary clarified (23 December 2026)
+
+The older `Section9ThreeStateClaim` and `Section9FourPersonClaim` wrappers are now explicitly documented in source as coarse-grained compatibility views, not ground-sensitive multi-ground models. The integrated claim exposes independent State and Section 9(4) route predicates, with a proof that both can apply concurrently. Added a proof that established fairness defeats the Section 9(5) presumption for the corresponding listed ground. CI theorem-source guards were extended accordingly. These changes do not migrate or delete the compatibility wrappers.
