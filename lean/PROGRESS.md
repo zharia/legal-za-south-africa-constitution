@@ -4941,3 +4941,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Proved that the section 158(2) candidacy route does not override the section 158(1)(c) exclusion.
 - Linked the proof to the section 158(2) audit entry. This distinguishes the four listed candidacy exceptions in subsection (2) from the separate categorical exclusion in subsection (1)(c).
 - The model remains PARTIAL pending detailed statutory candidacy limits and conditions.
+
+
+## 23 December 2026 — Section 139(7) national-substitution scope
+
+- Tightened the national-substitution model: when provincial failure triggers national intervention, the model now requires the national executive to act in the stead of the province specifically under subsection (4) or (5), as the constitutional text directs.
+- Added a separate theorem for the statutory route and linked it to the subsection (7) audit row.
+- Source: Department of Justice and Constitutional Development, Constitution, section 139(7).
+- Code commit: 0fe49ed8ae88d02549813020d43d33c9d74034f5; audit commit: 8eee318f76d85d9f00b5f0d45550b9ac0b855e96. Exact-head CI pending.
