@@ -3574,3 +3574,11 @@ Lean and repository validation pending.
 
 
 The first full run on the new audit rows correctly failed the clause-remediation parity guard because the queue still held the previous declaration/gap traces for clauses 12(1)(d), 12(1)(e) and 12(2)(c). The three queue entries were synchronised with the audit; the guard was not weakened. Full Lean CI then passed on commit `357563d483d1e2e7f388090cd455e4666ae1d2cd` in [workflow 51262231743](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51262231743). This includes the Lake build, source/index checks, all Chapter audits, theorem-dependency guard, clause coverage and exact remediation-queue parity. Deployment pre-check passed, but deploy-to-web-server was skipped.
+
+## 23 December 2026 — Section 12(1)(c) violence-route separation
+
+Added a clause-specific Section 12(1)(c) model. It distinguishes the source of violence from the constitutional duty-bearer; separates State-institution non-infliction under section 8(1) from private-person non-infliction subject to an express section 8(2) applicability determination; and models the State's positive protective duty against third-party violence independently of the perpetrator's duty.
+
+The positive-protection assessment keeps knowledge/foreseeability, available measures, measures taken, the constitutional duty, breach, and delictual wrongfulness, negligence and causation distinct. Proof anchors establish that private violence can be the subject of a State-protection assessment, but that the bare occurrence of private violence does not itself prove a State duty or breach. This is a modelling boundary, not a substitute legal test.
+
+Recorded targeted authority notes for *Van Eeden*, *Carmichele*, *F*, *Booysen* and *Zuma* in `lean/SECTION12_VIOLENCE_AUTHORITY_REVIEW.md`. Updated the Section 12(1)(c) Chapter 2 audit and remediation-queue row in parity. Legal status remains PARTIAL / HISTORICAL_SOURCE_ONLY. Build and repository validation pending.
