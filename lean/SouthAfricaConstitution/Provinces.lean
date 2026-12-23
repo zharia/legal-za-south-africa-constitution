@@ -1797,7 +1797,7 @@ theorem section133_each_member_individually_accountable
     (h : c.valid) (member : ProvincialMECAppointment)
     (hMember : member ∈ c.members) :
     member.individuallyAccountableToLegislature :=
-  (h.2.2.1 member hMember).2.2.2
+  (h.2.2.1 member hMember).2.2.2.1
 
 theorem section133_collective_accountability
     (c : ProvincialExecutiveCouncilGovernance)
