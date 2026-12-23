@@ -4067,3 +4067,6 @@ assessment and remaining work. The existing section-heading row and
 separate section-22 text row in `CLAUSE_COVERAGE.tsv` are the appropriate
 source-coverage representation. Section 22 remains PARTIAL and
 historical-source-only.
+
+
+**Corrected-state verification:** Lean workflow [51334421429](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51334421429) passed after both extra numbered-register rows were removed. The build completed all 37 targets; the validator confirmed all 239 Chapter 2 records and exact remediation-queue parity (1,555 PARTIAL clauses). The source coverage index reports 243 section records and 1,700 clause/text records; unnumbered text remains separately classified (40 MODELLED, 1 PARTIAL, 80 UNASSESSED). Six source-heading defects remain explicit. No current-law or semantic completeness is inferred.
