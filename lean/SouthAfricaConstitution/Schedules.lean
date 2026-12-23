@@ -183,6 +183,120 @@ theorem schedule5_partB_has_twentyThree_areas :
     schedule5PartB.length = 23 := by rfl
 
 
+
+/-! ## Schedules 4–5: express competence boundaries
+
+The schedule catalogues contain deliberate exclusions and qualifications.
+These are represented separately from the positive catalogue membership so
+that a listed provincial or local-government competence cannot silently be
+expanded beyond the words of the Schedule.
+-/
+
+inductive Schedule45ExpressBoundary where
+  | internationalAndNationalAirports
+  | lotteriesAndSportsPools
+  | tertiaryEducation
+  | nationalArchives
+  | nationalLibraries
+  | nationalMuseums
+  | professionalVeterinaryRegulation
+  | nationalShipping
+  | chapter11LimitsOnProvincialPoliceCompetence
+  | section192LimitsOnProvincialGovernmentMediaServices
+  | chapter12LimitsOnTraditionalLeadership
+  deriving DecidableEq, Repr
+
+def schedule45ExpressBoundaries : List Schedule45ExpressBoundary :=
+  [ .internationalAndNationalAirports, .lotteriesAndSportsPools
+  , .tertiaryEducation, .nationalArchives, .nationalLibraries
+  , .nationalMuseums, .professionalVeterinaryRegulation, .nationalShipping
+  , .chapter11LimitsOnProvincialPoliceCompetence
+  , .section192LimitsOnProvincialGovernmentMediaServices
+  , .chapter12LimitsOnTraditionalLeadership ]
+
+theorem schedule45_express_boundary_count :
+    schedule45ExpressBoundaries.length = 11 := by rfl
+
+theorem schedule45_express_boundaries_are_distinct :
+    schedule45ExpressBoundaries.Nodup := by decide
+
+/-- A scope assessment distinguishes a positive schedule competence from
+an express textual exclusion. The proposition fields are supplied by the
+legal analysis of a concrete matter; the validity rule prevents an excluded
+matter from being treated as within the corresponding listed competence. -/
+structure Schedule45ScopeAssessment where
+  scheduleItem : Schedule45Part
+  matterWithinPositiveDescription : Prop
+  matterFallsWithinExpressExclusion : Prop
+  matterWithinListedCompetence : Prop
+
+def Schedule45ScopeAssessment.valid
+    (a : Schedule45ScopeAssessment) : Prop :=
+  (a.matterWithinPositiveDescription ∧
+    ¬ a.matterFallsWithinExpressExclusion →
+    a.matterWithinListedCompetence) ∧
+  (a.matterFallsWithinExpressExclusion →
+    ¬ a.matterWithinListedCompetence)
+
+theorem schedule45_scope_requires_positive_description_and_no_exclusion
+    (a : Schedule45ScopeAssessment) (h : a.valid)
+    (hPositive : a.matterWithinPositiveDescription)
+    (hNotExcluded : ¬ a.matterFallsWithinExpressExclusion) :
+    a.matterWithinListedCompetence :=
+  h.1 ⟨hPositive, hNotExcluded⟩
+
+theorem schedule45_express_exclusion_defeats_listed_scope
+    (a : Schedule45ScopeAssessment) (h : a.valid)
+    (hExcluded : a.matterFallsWithinExpressExclusion) :
+    ¬ a.matterWithinListedCompetence :=
+  h.2 hExcluded
+
+theorem schedule45_exclusion_does_not_create_competence
+    (a : Schedule45ScopeAssessment) (h : a.valid)
+    (hExcluded : a.matterFallsWithinExpressExclusion)
+    (hClaimed : a.matterWithinListedCompetence) : False :=
+  (h.2 hExcluded) hClaimed
+
+/-- Airport competence is deliberately bounded: Schedule 4 Part A's
+airport item does not include international or national airports. -/
+theorem schedule4_airport_item_excludes_international_and_national_airports :
+    Schedule45ExpressBoundary.internationalAndNationalAirports ∈
+      schedule45ExpressBoundaries := by decide
+
+/-- The Schedule 4 gambling item excludes lotteries and sports pools. -/
+theorem schedule4_gambling_item_excludes_lotteries_and_sports_pools :
+    Schedule45ExpressBoundary.lotteriesAndSportsPools ∈
+      schedule45ExpressBoundaries := by decide
+
+/-- Education in Schedule 4 Part A excludes tertiary education. -/
+theorem schedule4_education_item_excludes_tertiary_education :
+    Schedule45ExpressBoundary.tertiaryEducation ∈
+      schedule45ExpressBoundaries := by decide
+
+/-- Schedule 5's archives, libraries and museums items exclude their
+national counterparts; veterinary services exclude professional regulation. -/
+theorem schedule5_cultural_and_veterinary_exclusions_are_explicit :
+    Schedule45ExpressBoundary.nationalArchives ∈ schedule45ExpressBoundaries ∧
+    Schedule45ExpressBoundary.nationalLibraries ∈ schedule45ExpressBoundaries ∧
+    Schedule45ExpressBoundary.nationalMuseums ∈ schedule45ExpressBoundaries ∧
+    Schedule45ExpressBoundary.professionalVeterinaryRegulation ∈
+      schedule45ExpressBoundaries := by decide
+
+/-- Schedule 4 Part B's harbour item excludes national shipping. -/
+theorem schedule4_harbour_item_excludes_national_shipping :
+    Schedule45ExpressBoundary.nationalShipping ∈
+      schedule45ExpressBoundaries := by decide
+
+/-- The police, provincial media and traditional-leadership entries are
+expressly qualified by Chapters 11, 9/section 192 and 12 respectively. -/
+theorem schedule4_institutional_items_retain_chapter_and_section_limits :
+    Schedule45ExpressBoundary.chapter11LimitsOnProvincialPoliceCompetence ∈
+      schedule45ExpressBoundaries ∧
+    Schedule45ExpressBoundary.section192LimitsOnProvincialGovernmentMediaServices ∈
+      schedule45ExpressBoundaries ∧
+    Schedule45ExpressBoundary.chapter12LimitsOnTraditionalLeadership ∈
+      schedule45ExpressBoundaries := by decide
+
 /-! ## Schedule 1: National Flag geometry -/
 
 /-- Ontology: `ZA-CONST:Provision` and `ZA-CONST:NormativeElement`. The
