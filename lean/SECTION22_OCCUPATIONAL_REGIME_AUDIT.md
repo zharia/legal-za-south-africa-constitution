@@ -430,3 +430,37 @@ These conditions operate at tutor, supervisor-ratio and premises levels respecti
 A second, decisive check of the official Gazette PDFs resolves the adjacent-notice numbering ambiguity. The official GN 7445 PDF is the Medicines and Related Substances Act schedules notice; the official GN 7446 PDF is the Allied Health Professions Act scope of acupuncture instrument. The government index page and several legal update indexes do not consistently associate the titles and notice numbers, so the instrument number is taken from the face of each official PDF, corroborated by the independent Gazette index. The earlier audit text and register row that labelled acupuncture as GN 7445 are corrected to GN 7446. GN 7445 is excluded from the Section 22 occupational register. GN 7446 is the instrument to reconcile against GN 6538/2025 (Traditional Chinese Medicine and Acupuncture profession regulations).
 
 This is a source-identity correction, not a change to the substantive distinction between acupuncture scope and registration/qualification rules. No inference about current professional scope is drawn from the title alone; detailed scope clauses still require text extraction and comparison.
+
+
+## 16. HPA biokinetics qualification and podiatry scope — clause mapping — 23 December 2026
+
+### GN 7878 / GG 55299 — biokineticist qualification amendment
+
+GN 7878 is a made regulation under HPA s24. It inserts five qualifications into regulation 2 of the 2012 biokineticist qualification regulations:
+- University of Cape Town — Bachelor of Medical Science Honours in Biokinetics;
+- University of the Free State — Bachelor of Biokinetics;
+- Stellenbosch University — Bachelor of Science (Biokinetics);
+- University of Johannesburg — Bachelor of Science (Biokinetics); and
+- Tshwane University of Technology — Bachelor of Health Sciences in Biokinetics.
+
+This is an expansion of the recognised qualification list for registration, not a change to the profession's scope. It must be read alongside GN 8101/2026, which defines the operative biokinetics scope and repeals the 1994 scope regulations. The two notices answer distinct questions: who may qualify for registration, and what acts fall within the profession.
+
+### GN 8165 / GG 55718 — podiatry scope regulations
+
+GN 8165 is a final regulation under HPA s33 and repeals the 1982 podiatry scope. The operative schedule reserves to podiatry, among other things:
+- diagnosis and treatment of foot, ankle and lower-limb conditions;
+- further investigations including biopsy, blood tests and ultrasound/Doppler, as appropriate;
+- collaborative patient-centred care plans;
+- skin/nail debridement, wound assessment and management, foot-health education, mechanical therapies;
+- administration and prescription of limited scheduled medication;
+- injection techniques and surgical interventions for foot pathologies;
+- electrotherapy, gait assessment/retraining, manual techniques, and prescription/manufacture of foot and ankle orthoses;
+- monitoring, self-management recommendations, consultancy and disability/medico-legal assessments.
+
+The explicit inclusion of limited scheduled-medicine prescribing, injection techniques and surgery makes this more than a descriptive scope update. It creates a materially broader statutory description of permitted/reserved professional acts. It must be reconciled with the Medicines and Related Substances Act schedules, the HPA registration categories, ethical rules, competence requirements and any separate prescribing authorisation. The scope text alone does not establish the full medicines authority or conditions for each scheduled substance.
+
+### HPA source status refined
+
+GN 7878 is now CLAUSE-MAPPED / PARTIAL. GN 8165 is now CLAUSE-MAPPED / PARTIAL. The remaining HPA work includes mapping GN 7446 acupuncture against GN 6538/2025, GN 7447 disciplinary fine scale, GN 7781 intern arts-therapy registration, GN 7893 optometry qualification transition, GN 8010 dental-assistant transition, GN 8101 biokinetics scope, and determining the post-consultation status of GN 7925/7949/7950/8166 proposals.
+
+No Lean declaration added. The legal analysis must keep registration, scope, prescribing authority, professional discipline and training accreditation as separate predicates.
