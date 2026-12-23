@@ -342,3 +342,34 @@ Three of the newly located HPA instruments have now been read beyond their Gazet
 The official government notice page for GN 7781 / GG 55152 (7 August 2026) has been located, but it does not expose an attachment in its current listing. The instrument remains in the register as source-identified pending retrieval of its official Gazette text and clause map. It should not be confused with the 2023 draft GN 3001 or with the 2024 Arts Therapy scope regulation GN 5627.
 
 These refinements matter for section 22 because qualification gates and transitional exemptions directly determine who may enter a regulated occupation; proposed scope changes and protected-title rules affect a different question, namely which acts or descriptions are reserved. The legal effect cannot be inferred from headings alone.
+
+
+## 13. Pharmacy Act — ownership, GPP training, and further 2026 Council proposals — 23 December 2026
+
+### GN 7854 / GG 55257 — consultant-pharmacy ownership proposal
+
+GN 7854 (28 August 2026) proposes substituting regulation 5 of the Ownership and Licensing of Pharmacies Regulations (GN R553/2003) so that only a pharmacist registered with the Council may own or hold a beneficial interest in a consultant pharmacy. The Minister expressly invited comments; this is **not an operative ownership restriction**. The comment period has elapsed, but no final replacement instrument has been identified in this audit. It is a material potential restriction on ownership and market entry, and must remain pending until a final Gazette instrument is found.
+
+### BN 978 / GG 55256 — approved training premises
+
+BN 978 (27 August 2026) is a made amendment to the Good Pharmacy Practice rules. It replaces rule 2.28.2 with criteria for approval of pharmacy premises for training pharmacist interns and pharmacist assistants. The premises must perform sufficient activities within the pharmacist scope to expose interns to the profession; obtain a Grade A or Grade B inspection score; and be approved on application by the Responsible Pharmacist. If the pharmacy moves premises or changes ownership, the training approval lapses. Training under a registered tutor is recognised only where the tutor registration is linked to a pharmacy approved for training.
+
+This is a direct training-capacity condition. Its occupational effect is not the same as an individual's qualification requirement: it determines which premises can provide recognised training and whether a move/ownership change interrupts that approval.
+
+### BN 977, BN 982 and related Council proposals — pending, not operative
+
+The SAPC's proposed-legislation register identifies several further 2026 proposals:
+
+- **BN 977 / GG 55252:** proposed amended minimum standards under the Good Pharmacy Practice rules; comments invited to 26 October 2026.
+- **BN 982 / GG 55271:** proposed amendments to GPP rules on pharmacist-initiated therapy and Schedule 0–2 supply; emergency postcoital contraception; pharmacy premises floor plans and trading titles; pharmacy closures; and continuous medicine supply in institutional pharmacies. The proposal includes a prohibition on pharmacy signage implying self-medication/OTC supply, extends trading-title criteria to manufacturing, wholesale and consultant pharmacies, and proposes 24-hour pharmacist availability or an on-call emergency service for institutional pharmacies. It remains a proposal after the 28 September 2026 comment deadline.
+- **BN 975 / GG 55252:** proposed rules identifying acts or omissions for which the Council may take disciplinary steps.
+- **BN 952:** proposed minimum standards specifically addressing prevention of fronting in pharmacy practice.
+- **BN 955:** proposed criteria for a Certificate of Good Standing.
+- **BN 965 and BN 966:** proposed accreditation criteria respectively for a Good Pharmacy Practice short course for nurses and a compounding/dispensing course for practitioners.
+- **BN 972:** proposed 2027 fees payable to the Council; the subsequent BN 1017 / GG 55828 (2 December 2026) is now the later published fee instrument and must be read as the operative fee schedule subject to exact text reconciliation.
+
+These proposals may affect professional scope, training pathways, business ownership/control, disciplinary exposure and continuing registration costs. Their proposal status is retained even though consultation deadlines have elapsed; a closed comment period does not itself make a proposal law.
+
+### Pharmacy source status
+
+The pharmacy register now includes the 2026 ownership proposal, the made BN 978 training-premises amendment, and the identified GPP/discipline/fees proposals and later fee instrument. The Pharmacy Act remains SOURCE-MAPPED / PARTIAL. Remaining work includes reconciling BN 978 with tutor criteria BN 956, the 2024 education/training regulations and the approved-premises regime; determining the final status of GN 7854 and the GPP proposals; applying BN 1017 to the fee chain; and integrating all these instruments with the complete registration, scope, ownership, licensing and discipline regulations.
