@@ -334,6 +334,33 @@ def main() -> None:
             if anchor not in source:
                 raise SystemExit(f"{relative} missing documented theorem-chain anchor {anchor}")
 
+    # The evidence-bearing Section 9 wrappers must be declared before
+    # theorem signatures that use them, and must consume the canonical
+    # evidence-bearing actor-bound claim rather than the legacy compatibility
+    # structure. This guards against the declaration-order regression found
+    # during the December 2026 wrapper migration.
+    rights_source = (ROOT / "SouthAfricaConstitution" / "Rights.lean").read_text(encoding="utf-8")
+    wrapper_order = (
+        ("structure Section9ThreeGroundedClaim", "theorem section9_3_evidence_wrapper_requires_state_route"),
+        ("structure Section9FourGroundedClaim", "theorem section9_4_evidence_wrapper_requires_person_route"),
+    )
+    for declaration, dependent_theorem in wrapper_order:
+        declaration_pos = rights_source.find(declaration)
+        theorem_pos = rights_source.find(dependent_theorem)
+        if declaration_pos < 0 or theorem_pos < 0 or declaration_pos >= theorem_pos:
+            raise SystemExit(f"Section 9 wrapper declaration must precede {dependent_theorem}")
+    for declaration, next_declaration in (
+        ("structure Section9ThreeGroundedClaim", "def Section9ThreeGroundedClaim.prohibited"),
+        ("structure Section9FourGroundedClaim", "def Section9FourGroundedClaim.prohibited"),
+    ):
+        start = rights_source.find(declaration)
+        end = rights_source.find(next_declaration, start)
+        if start < 0 or end < 0:
+            raise SystemExit(f"Could not isolate Section 9 wrapper {declaration}")
+        wrapper = rights_source[start:end]
+        if "claim : Section9EvidenceActorBoundClaim Person" not in wrapper:
+            raise SystemExit(f"{declaration} must consume Section9EvidenceActorBoundClaim")
+
     documentation = DOC.read_text(encoding="utf-8")
     for anchor in (
         "exhaustive declaration-level dependency DAG has not yet been generated",
