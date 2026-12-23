@@ -640,6 +640,7 @@ structure MunicipalBylawPublication where
   municipalityRequestsPublication : Prop
   provincialOfficialGazettePublishesUponRequest : Prop
   publiclyAccessible : Prop
+  enforcementOccurs : Prop
 
 /-- Publication on request is a separate duty from the publication
 precondition for enforcement and the public-accessibility requirement. -/
@@ -648,13 +649,15 @@ def MunicipalBylawPublication.publicationRequestHonoured
   p.municipalityRequestsPublication →
     p.provincialOfficialGazettePublishesUponRequest
 
-def MunicipalBylawPublication.enforceable
+def MunicipalBylawPublication.publicationRuleSatisfied
     (p : MunicipalBylawPublication) : Prop :=
-  p.publishedInRelevantProvincialGazette
+  p.enforcementOccurs → p.publishedInRelevantProvincialGazette
 
 /-- Section 162(3) imposes a distinct public-accessibility duty. It is not
-written as an additional condition in subsection (1)'s publication-based
-enforcement rule. -/
+written as an additional condition in subsection (1)'s publication rule.
+The model records the enforcement event separately so that the rule states
+a necessary precondition, not a claim that publication alone guarantees
+enforceability under every other applicable law. -/
 def MunicipalBylawPublication.accessibilityDutySatisfied
     (p : MunicipalBylawPublication) : Prop :=
   p.publiclyAccessible
@@ -667,12 +670,13 @@ def section162_published_but_inaccessible_countermodel :
   { publishedInRelevantProvincialGazette := True
     municipalityRequestsPublication := False
     provincialOfficialGazettePublishesUponRequest := False
-    publiclyAccessible := False }
+    publiclyAccessible := False
+    enforcementOccurs := True }
 
-theorem section162_publication_without_accessibility_remains_enforceable :
-    section162_published_but_inaccessible_countermodel.enforceable ∧
+theorem section162_publication_without_accessibility_satisfies_publication_rule :
+    section162_published_but_inaccessible_countermodel.publicationRuleSatisfied ∧
       ¬ section162_published_but_inaccessible_countermodel.accessibilityDutySatisfied := by
-  simp [MunicipalBylawPublication.enforceable,
+  simp [MunicipalBylawPublication.publicationRuleSatisfied,
     MunicipalBylawPublication.accessibilityDutySatisfied,
     section162_published_but_inaccessible_countermodel]
 
@@ -683,11 +687,12 @@ def section162_accessible_but_unpublished_countermodel :
   { publishedInRelevantProvincialGazette := False
     municipalityRequestsPublication := False
     provincialOfficialGazettePublishesUponRequest := False
-    publiclyAccessible := True }
+    publiclyAccessible := True
+    enforcementOccurs := True }
 
-theorem section162_accessibility_without_publication_is_not_enforceable :
-    ¬ section162_accessible_but_unpublished_countermodel.enforceable := by
-  simp [MunicipalBylawPublication.enforceable,
+theorem section162_enforcement_without_publication_violates_subsection_one :
+    ¬ section162_accessible_but_unpublished_countermodel.publicationRuleSatisfied := by
+  simp [MunicipalBylawPublication.publicationRuleSatisfied,
     section162_accessible_but_unpublished_countermodel]
 
 
