@@ -4980,3 +4980,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated the Chapter 6 audit entries for subsections (5), (6) and (8). These remain PARTIAL; this refinement does not purport to settle every interpretive question about which delegated instruments fall within “a law made in terms of” an Act or the relevant referral authority.
 - Source: Department of Justice and Constitutional Development, Constitution, section 146(1)–(8), https://www.justice.gov.za/legislation/constitution/chp06.html (accessed 23 December 2026).
 - Code commits: 46a1bbd4622feb927db2284518b8cb39ebfdc450, 3b93fb5d6dc2521d342a4f172a76530a771093f8 and 47511e840763812f45be52dd00f684cfbfa7d33e. Audit commit: 4710cc4588ebf63f6c29f550445c0723f8416968. Exact-head Lean CI is not yet available; no successful build is claimed.
+
+
+## 23 December 2026 — Section 149: encode the legal effect of precedence
+
+- Found a one-sided section 149 model: it stated that inoperability could exist only while a conflict remained and after a court precedence decision, but did not encode the converse legal effect required by the text.
+- Strengthened the rule so a court determination that one law prevails both prevents invalidation of the displaced law and, while the conflict remains, entails that the displaced law is inoperative.
+- Added a theorem extracting that positive inoperability consequence, while retaining the converse guard that inoperability cannot persist after the conflict ends and cannot be asserted without a precedence decision.
+- Updated the section 149 clause-audit link and operative-rule assessment. The clause remains PARTIAL pending case-specific conflict determination and broader legal review.
+- Source: Department of Justice and Constitutional Development, Constitution, section 149, https://www.justice.gov.za/legislation/constitution/chp06.html (accessed 23 December 2026).
+- Code commit: 39400da17d2460525bcac8cc58da0b6e512ff45f. Audit commit: 90562f2126268ece7298f5f4048c3689eefadc9d. Exact-head Lean CI is not yet available; no successful build is claimed.
