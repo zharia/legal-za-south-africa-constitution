@@ -3676,3 +3676,25 @@ its substantive category boundaries and fact-specific classification remain
 open. The next sequential Chapter 2 provision is section 14 (privacy); its
 existing model and targeted review are retained as completed work, and only
 the remaining source-text, amendment and cross-clause gaps are to be advanced.
+
+
+## Section 14 — privacy and section 36 limitation integration
+
+Continued from the existing Section 14 targeted model and review; the
+universal privacy entitlement and its four express included protections were
+not reconstructed. The remaining Constitution-only structural gap was the
+connection between a prima facie privacy interference and section 36's
+general limitation test.
+
+Added `Section14PrivacyLimitationAssessment`, which keeps the existence of a
+prima facie privacy interference separate from the typed shared
+`LimitationAssessment`. The permitted route requires section 36 justification
+when an interference is established; where no interference is established,
+section 36 justification is not a prerequisite. This avoids treating every
+search, seizure or communications interference as automatically unlawful.
+
+Added two theorem anchors and the dependency guard, and updated the existing
+Section 14 review-log row and theorem dependency map. No source outside the
+Constitution was used for this cross-clause refinement. The substantive
+privacy-interference threshold and fact-specific section 36 assessment remain
+open. Section 14 remains `TARGETED_MODEL_REVIEWED / HISTORICAL_SOURCE_ONLY`.
