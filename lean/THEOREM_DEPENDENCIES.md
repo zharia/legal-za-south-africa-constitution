@@ -2859,6 +2859,30 @@ decide the full scope of bodily autonomy, medical decision-making capacity,
 emergency treatment, refusal of treatment, statutory authorisation, section
 36 proportionality, or fact-specific application.
 
+## Section 13 — slavery, servitude and forced labour
+
+The section 13 source catalogue contains three distinct prohibitions, each
+mapped to a universal person-level protection. The Constitution's own
+section 37(5)(c) table protects only the slavery and servitude extents from
+emergency derogation. The model maps those two categories to
+`NonDerogableExtent.section13Slavery` and
+`NonDerogableExtent.section13Servitude`; it deliberately gives forced labour
+no section 37(5)(c) protected-extent mapping.
+
+Proof anchors:
+- `section13_non_derogable_mapping_is_exact`
+- `section13_non_derogable_extents_have_two_distinct_entries`
+- `section13_non_derogable_extents_are_section37_protected`
+- `section13_forced_labour_has_no_section37_5_non_derogable_mapping`
+
+This is a transcription of the constitutional cross-reference, not a
+conclusion that forced labour is otherwise unregulated or automatically
+derogable in every setting. The section 13 categories' substantive boundaries
+and factual classification remain unresolved. The 101-effect replay of the
+eighteen enacted Constitutional Amendment Acts records no direct amendment
+effect targeting section 13; that bounded finding does not certify every
+indirect or transitional consequence.
+
 ## Section 12(2)(c) — experimentation without informed consent
 
 The model `Section12ExperimentConsentAssessment` separates the constitutional
