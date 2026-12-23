@@ -518,6 +518,35 @@ def MunicipalBylawPublication.enforceable
   p.publishedInRelevantProvincialGazette ∧ p.publiclyAccessible
 
 
+/-- Gazette publication alone does not satisfy the independent public
+accessibility condition in section 162(3). -/
+def section162_published_but_inaccessible_countermodel :
+    MunicipalBylawPublication :=
+  { publishedInRelevantProvincialGazette := True
+    municipalityRequestsPublication := False
+    provincialOfficialGazettePublishesUponRequest := False
+    publiclyAccessible := False }
+
+theorem section162_publication_without_accessibility_is_not_enforceable :
+    ¬ section162_published_but_inaccessible_countermodel.enforceable := by
+  simp [MunicipalBylawPublication.enforceable,
+    section162_published_but_inaccessible_countermodel]
+
+/-- Public accessibility alone does not replace the gazette-publication
+precondition for enforcement under section 162(1). -/
+def section162_accessible_but_unpublished_countermodel :
+    MunicipalBylawPublication :=
+  { publishedInRelevantProvincialGazette := False
+    municipalityRequestsPublication := False
+    provincialOfficialGazettePublishesUponRequest := False
+    publiclyAccessible := True }
+
+theorem section162_accessibility_without_publication_is_not_enforceable :
+    ¬ section162_accessible_but_unpublished_countermodel.enforceable := by
+  simp [MunicipalBylawPublication.enforceable,
+    section162_accessible_but_unpublished_countermodel]
+
+
 /-! ## Clause-level municipal powers, composition and democratic safeguards -/
 
 /-- Section 155: establishment criteria, independent boundary determination,
