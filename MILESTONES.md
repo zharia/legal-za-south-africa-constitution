@@ -1,3 +1,13 @@
+## 23 December 2026 — Section 22 pharmacy, allied-health and THP source tranche
+
+- Clarified BN1026 / GG55920: GPP Annexure A is deleted, but GPP rule 3.1 now points directly to the Pharmacy Act Practice Regulations for personnel scope. This is not evidence that the scope rules themselves were repealed. Reconstruct current reg 14 from the 2024 SAPC consolidated regulations plus GN7842/2026.
+- Added Pharmacy BN880/2026 (pharmacy-premises removal threshold), BN926/2026 (foreign-qualified pharmacy-technician course pathway) and BN956/2026 (tutor-registration criteria). BN976 remains a partial historical responsible-pharmacist amendment requiring full official-source reconciliation against BN1026.
+- Added Allied Health BN1014/2026, revoking BN10/2018 and creating a transitional competency-assessment route for specified professions, with a two-attempt limit and a narrowly controlled third/final attempt.
+- Rejected gov.za index Notice 7446 / GG54627 as an Allied Health instrument: the Gazette itself identifies it as a Medicines and Related Substances Act schedule update. No Allied Health scope conclusion is drawn from that mislabelled landing page.
+- Recorded Parliament's May 2026 report of the THP Act's unresolved implementation gap (no promulgated regulations or functional national register; registration not begun; enforcement systems unavailable). This does not repeal or suspend the Act.
+- No Lean model added; the current-law chain and objective occupational-impact evidence remain incomplete. Section 22 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Documentation increment has no integrated Lean-validation result yet.
+- Work remains on master; no branches or pull requests created.
+
 ## 23 December 2026 — Section 22 HPA and Pharmacy Gazette audit increment
 
 - HPA Notice 8101 / GG55638 (30 October 2026) is recorded as an operative s 33(1) biokinetics scope regulation. It defines acts specially pertaining to biokinetics and expressly repeals the 1994 scope regulations. The professional-overlap and application audit remains open.
