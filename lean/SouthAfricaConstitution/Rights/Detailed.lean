@@ -2546,6 +2546,9 @@ structure AlliedHealthSection19PractitionerRegistrationGate where
   registeredAsPractitioner : Prop
   hasGraduated : Prop
   completedPrescribedInternship : Prop
+  registrationOnlyIfPrerequisites :
+    registeredAsPractitioner →
+      hasGraduated ∧ completedPrescribedInternship
 
 def AlliedHealthSection19PractitionerRegistrationGate.registrationPrerequisites
     (a : AlliedHealthSection19PractitionerRegistrationGate) : Prop :=
@@ -2555,11 +2558,9 @@ def AlliedHealthSection19PractitionerRegistrationGate.registrationPrerequisites
 completion of the prescribed internship under section 19(4). -/
 theorem allied_health_section19_registration_requires_graduation_and_internship
     (a : AlliedHealthSection19PractitionerRegistrationGate)
-    (hRegistered : a.registeredAsPractitioner)
-    (hStatutoryGate :
-      a.registeredAsPractitioner → a.registrationPrerequisites) :
+    (hRegistered : a.registeredAsPractitioner) :
     a.registrationPrerequisites :=
-  hStatutoryGate hRegistered
+  a.registrationOnlyIfPrerequisites hRegistered
 
 /-- Bounded transcription of Allied Health Professions Act section 31(1)–(2)
 as substituted by Act 50 of 2000, with the separate section 41 saving. The
