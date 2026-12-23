@@ -2923,6 +2923,85 @@ def ProvincialConstitutionProcedure.valid
   (p.publishedInNationalGovernmentGazette →
     p.signedTextEntrustedToConstitutionalCourt)
 
+/-- Sections 144(2) and 145: certification is a necessary gate, but
+not by itself the point at which the provincial constitution takes effect.
+Assent/signature, Gazette publication and the applicable commencement date
+remain distinct subsequent conditions. -/
+def ProvincialConstitutionProcedure.lawHasTakenEffect
+    (p : ProvincialConstitutionProcedure) : Prop :=
+  p.courtCertifiesPassedInAccordanceWithSection142 ∧
+  p.courtCertifiesWholeTextCompliesWithSection143 ∧
+  p.premierAssentsAndSigns ∧
+  p.publishedInNationalGovernmentGazette ∧
+  p.commencementOnPublicationOrLaterConstitutionalDate
+
+theorem section144_145_effect_requires_both_constitutional_court_certifications
+    (p : ProvincialConstitutionProcedure)
+    (h : p.lawHasTakenEffect) :
+    p.courtCertifiesPassedInAccordanceWithSection142 ∧
+      p.courtCertifiesWholeTextCompliesWithSection143 :=
+  ⟨h.1, h.2.1⟩
+
+theorem section145_effect_requires_premier_assent_publication_and_commencement
+    (p : ProvincialConstitutionProcedure)
+    (h : p.lawHasTakenEffect) :
+    p.premierAssentsAndSigns ∧
+      p.publishedInNationalGovernmentGazette ∧
+      p.commencementOnPublicationOrLaterConstitutionalDate :=
+  ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩
+
+/-- A text certified under section 144(2)(a) but not under 144(2)(b)
+cannot pass the certification gate or take effect. -/
+def section144_only_section142_certified :
+    ProvincialConstitutionProcedure where
+  votesFor := 2
+  totalLegislatureMembers := 3
+  textSubmittedBySpeakerToConstitutionalCourt := True
+  consistentWithNationalConstitution := True
+  mayVaryProvincialStructuresAndProcedures := False
+  mayProvideForTraditionalMonarch := False
+  section1ValuesAndChapter3Respected := True
+  withinSchedules4And5Competence := True
+  withinOtherConstitutionalPowers := True
+  courtCertifiesPassedInAccordanceWithSection142 := True
+  courtCertifiesWholeTextCompliesWithSection143 := False
+  premierAssentsAndSigns := True
+  publishedInNationalGovernmentGazette := True
+  commencementOnPublicationOrLaterConstitutionalDate := True
+  signedTextConclusiveEvidence := True
+  signedTextEntrustedToConstitutionalCourt := True
+
+theorem section144_missing_second_certification_prevents_effect :
+    ¬ section144_only_section142_certified.lawHasTakenEffect := by
+  simp [ProvincialConstitutionProcedure.lawHasTakenEffect,
+    section144_only_section142_certified]
+
+/-- Even a fully certified and signed provincial constitution has not
+taken effect before Gazette publication. -/
+def section145_certified_but_unpublished :
+    ProvincialConstitutionProcedure where
+  votesFor := 2
+  totalLegislatureMembers := 3
+  textSubmittedBySpeakerToConstitutionalCourt := True
+  consistentWithNationalConstitution := True
+  mayVaryProvincialStructuresAndProcedures := False
+  mayProvideForTraditionalMonarch := False
+  section1ValuesAndChapter3Respected := True
+  withinSchedules4And5Competence := True
+  withinOtherConstitutionalPowers := True
+  courtCertifiesPassedInAccordanceWithSection142 := True
+  courtCertifiesWholeTextCompliesWithSection143 := True
+  premierAssentsAndSigns := True
+  publishedInNationalGovernmentGazette := False
+  commencementOnPublicationOrLaterConstitutionalDate := False
+  signedTextConclusiveEvidence := True
+  signedTextEntrustedToConstitutionalCourt := False
+
+theorem section145_nonpublication_prevents_effect :
+    ¬ section145_certified_but_unpublished.lawHasTakenEffect := by
+  simp [ProvincialConstitutionProcedure.lawHasTakenEffect,
+    section145_certified_but_unpublished]
+
 /-- Sections 142–145: direct clause-level proof anchors for the provincial
 constitution adoption, content, certification, assent and publication path. -/
 theorem section142_provincial_constitution_requires_two_thirds
