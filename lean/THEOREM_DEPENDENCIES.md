@@ -1301,3 +1301,6 @@ The clause-specific Section 9(3) and 9(4) wrappers now consume `Section9Evidence
 A repository-wide scan enumerated all 17 Lean source files and searched the 16 other Lean modules for references to the old actor-bound/integrated claim types and the migrated wrappers. No external Lean-module consumers were found. This does not establish that the old declarations are unused within `Rights.lean`; internal retirement remains a separate API/declaration audit.
 
 The declaration-order correction and comment repair are verified by full Lean CI on commit `8b713c263e16c44b0ad71736b4f0de1783cd5ecc`, workflow [51260098765](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51260098765). All 37 build jobs and configured repository guards passed, including this dependency guard. Section 9 clause statuses remain PARTIAL / HISTORICAL_SOURCE_ONLY; compilation is not legal acceptance.
+
+
+The dependency guard additionally checks that each evidence-bearing clause wrapper is declared before theorem signatures that consume it, and that both wrappers' `claim` field uses `Section9EvidenceActorBoundClaim`. This is a source-order/type-boundary regression check, not a substitute for Lean compilation.
