@@ -5520,3 +5520,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated the section 146(3), (3)(a) and (3)(b) audit rows and synchronized all three corresponding remediation-queue records. Legal unreasonableness, actual harm and legislative purpose remain case-specific legal/evidential inputs.
 - Source: Department of Justice and Constitutional Development, Constitution, section 146(2)–(3), https://www.justice.gov.za/legislation/constitution/chp06.html (accessed 23 December 2026).
 - Code commit: 30232371c845d250715db8fb399ca9a972fe013b. Audit commit: 69bc5437554fd1812ca2f6ea5e4e13d32ee518b0. Queue commit: 0854618eb164dbe44ff75da9910cf3f7bfa582b6. Exact-head Lean CI pending.
+
+
+## 23 December 2026 — Section 146(3) model correction after CI review
+
+- The first section 146(3) refinement build exposed a field-placement mistake: the new unreasonable-action-purpose field had been duplicated in `NationalProvincialConflictTest` rather than added to the parallel `LegislativeConflict` structure. The resulting Lean errors were genuine and the failed run is not counted as verified.
+- Corrected the structure: `NationalProvincialConflictTest` now has one purpose field, and `LegislativeConflict` has its own independent `aimedAtPreventingUnreasonableProvincialAction` field. The latter's subsection (3) predicate now explicitly depends on it.
+- Corrected code commit: `198b1e4aff4fb347db6437c0d05b00cddc71d48e`. Lean workflow 51442653978 and deployment workflow 51442655799 were still running at the time of this record update. Do not treat this tranche as verified until the exact-head Lean run completes successfully.
