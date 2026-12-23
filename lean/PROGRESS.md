@@ -3426,3 +3426,8 @@ Proof anchors:
 This is an additional grounded layer, not a silent rewrite of the legacy wrappers or earlier integrated abstraction. Actor classification remains an explicit legal input; the model does not decide whether a real actor is the State or a person for subsection (4). This layer does not decide evidential sufficiency, horizontal applicability, or substantive unfairness. The clause-specific wrappers are the preferred representation for new Section 9(3)/(4) claims; the generic integrated type remains useful for comparative route reasoning but does not itself bind actor classification to discriminator identity.
 
 Fresh full CI verification is pending.
+
+
+### Actor-bound proof correction (23 December 2026)
+
+The first build of the new actor-bound layer exposed the same Lean proof-shape issue previously encountered in the integrated route guard: a Boolean equality hypothesis is a proposition, not a function that can be applied to the opposite route hypothesis. Replaced both ineffective applications with explicit construction and elimination of the contradiction false = true. The failed run is retained in CI history; the corrected source requires a fresh full build.
