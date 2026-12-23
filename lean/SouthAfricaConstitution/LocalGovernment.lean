@@ -765,7 +765,7 @@ def MunicipalCouncilMembership.eligible
 /-- The section 158(1)(d) exception is confined to the NCOP delegate
 representing local government. It does not exempt a National Assembly member
 or a provincial legislator who also happens to hold that representative role. -/
-def section158_national_assembly_member_with_ncopp_role_countermodel :
+def section158_national_assembly_member_with_ncop_role_countermodel :
     MunicipalCouncilMembership where
   citizenAndQualifiedToVoteForCouncil := True
   employedByOrAppointedToMunicipalityForRemuneration := False
@@ -783,9 +783,9 @@ def section158_national_assembly_member_with_ncopp_role_countermodel :
   nationalLawPermitsCandidacyDespiteSpecifiedIncompatibility := False
 
 theorem section158_national_assembly_membership_not_saved_by_ncop_exception :
-    ¬ section158_national_assembly_member_with_ncopp_role_countermodel.eligible := by
+    ¬ section158_national_assembly_member_with_ncop_role_countermodel.eligible := by
   simp [MunicipalCouncilMembership.eligible,
-    section158_national_assembly_member_with_ncopp_role_countermodel]
+    section158_national_assembly_member_with_ncop_role_countermodel]
 
 
 /-- The exception remains available to the municipal representative who is
