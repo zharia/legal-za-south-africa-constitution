@@ -2366,15 +2366,51 @@ theorem section22_no_regulation_satisfies_regulatory_legality_condition :
     TradeOccupationProfessionRegulation.noRegulation]
 
 
+/-- The two recognised forms of a negative impact on occupational choice:
+a legal barrier to entry/continuation, or an effective barrier that makes
+practice so undesirable, difficult or unprofitable that choice is limited.
+The objective assessment remains an explicit premise; the model does not
+infer it merely from the existence of regulation. -/
+structure Section22ChoiceImpactEvidence where
+  objectiveAssessmentSupportsImpact : Prop
+  legalBarrierToEntryOrContinuation : Prop
+  effectiveLimitMakesPracticeUndesirableDifficultOrUnprofitable : Prop
+
+def Section22ChoiceImpactEvidence.indicatesNegativeImpact
+    (e : Section22ChoiceImpactEvidence) : Prop :=
+  e.objectiveAssessmentSupportsImpact ∧
+    (e.legalBarrierToEntryOrContinuation ∨
+      e.effectiveLimitMakesPracticeUndesirableDifficultOrUnprofitable)
+
+/-- A legal barrier is one recognised route to an objectively established
+negative impact on occupational choice. -/
+theorem section22_legal_barrier_establishes_choice_impact
+    (e : Section22ChoiceImpactEvidence)
+    (hObjective : e.objectiveAssessmentSupportsImpact)
+    (hBarrier : e.legalBarrierToEntryOrContinuation) :
+    e.indicatesNegativeImpact :=
+  ⟨hObjective, Or.inl hBarrier⟩
+
+/-- An effective barrier is a distinct route to an objectively established
+negative impact even where the law does not expressly prohibit entry or
+continuation. -/
+theorem section22_effective_limit_establishes_choice_impact
+    (e : Section22ChoiceImpactEvidence)
+    (hObjective : e.objectiveAssessmentSupportsImpact)
+    (hEffectiveLimit :
+      e.effectiveLimitMakesPracticeUndesirableDifficultOrUnprofitable) :
+    e.indicatesNegativeImpact :=
+  ⟨hObjective, Or.inr hEffectiveLimit⟩
+
 /-- Section 22 doctrine, following *Affordable Medicines* paras 62–80 and
-*South African Diamond Producers Organisation* para 65: regulation of
+*South African Diamond Producers Organisation* paras 65–71: regulation of
 practice that objectively affects occupational choice, or limits another
 Bill of Rights right, must satisfy section 36. -/
 structure Section22PracticeRegulationAssessment where
   regulationAuthorisedByLaw : Prop
   legitimateGovernmentPurpose : Prop
   rationallyRelatedToPurpose : Prop
-  objectivelyNegativelyAffectsChoice : Prop
+  choiceImpactEvidence : Section22ChoiceImpactEvidence
   limitsAnotherBillOfRightsRight : Prop
   section36Assessment : LimitationAssessment
 
@@ -2387,7 +2423,7 @@ def Section22PracticeRegulationAssessment.constitutionallyPermissible
   a.regulationAuthorisedByLaw ∧
   a.legitimateGovernmentPurpose ∧
   a.rationallyRelatedToPurpose ∧
-  ((a.objectivelyNegativelyAffectsChoice ∨
+  ((a.choiceImpactEvidence.indicatesNegativeImpact ∨
     a.limitsAnotherBillOfRightsRight) →
       a.section36Assessment.permitted)
 
@@ -2397,7 +2433,7 @@ by labelling it regulation of practice. -/
 theorem section22_choice_impairing_regulation_requires_section36
     (a : Section22PracticeRegulationAssessment)
     (hPermitted : a.constitutionallyPermissible)
-    (hChoiceImpact : a.objectivelyNegativelyAffectsChoice) :
+    (hChoiceImpact : a.choiceImpactEvidence.indicatesNegativeImpact) :
     a.section36Assessment.permitted :=
   hPermitted.2.2.2 (Or.inl hChoiceImpact)
 
