@@ -980,3 +980,13 @@ This is an intermediate milestone, not a completed migration: Section9Integrated
   distinct ground does not rebut an existing ground-specific unfairness
   finding. Dependency guard updated; CI pending.
 
+
+## Section 9 — evidence-bearing clause-wrapper migration verified (23 December 2026)
+
+Completed the migration of the clause-specific Section 9(3) and 9(4) grounded wrappers to `Section9EvidenceActorBoundClaim`. Listed-ground treatment continues to use the same-ground section 9(5) presumption; unlisted-ground unfairness requires an integrated Harksen assessment tied to the exact parent ground assessment, including impact consideration and claimant-established unfairness. The State and person actor routes remain separate, and section 8(2) horizontal applicability remains an additional, independent condition for enforceability on the person route.
+
+The first migration build exposed a declaration-order and documentation-comment defect. Both were corrected in commit `8b713c263e16c44b0ad71736b4f0de1783cd5ecc`. Full Lean CI passed in [workflow 51260098765](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51260098765): all 37 build jobs and all configured repository guards succeeded. The theorem-dependency guard, source-baseline checks, chapter/clause validators, amendment replay checks, generated-report checks and placeholder scan all passed.
+
+A repository-wide audit covered all 17 Lean files. No consumers of the superseded actor-bound/integrated types or the migrated wrappers were found outside `Rights.lean`. The older structures remain as internal compatibility representations and for existing theorem anchors; retirement is deferred pending a separate internal API/declaration audit.
+
+This is a verified formalisation/build milestone only. All five Section 9 clause audit rows remain PARTIAL / HISTORICAL_SOURCE_ONLY. The milestone does not certify legal correctness, source currency, PEPUDA's current status, evidential sufficiency, factual application, section 36 justification or constitutional compliance. No deployment is claimed.
