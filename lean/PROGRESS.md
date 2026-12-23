@@ -5111,3 +5111,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated all eight section 101 audit rows and synchronized the corresponding remediation-queue rows.
 - Source: Department of Justice and Constitutional Development, Constitution, section 101(3)–(4), https://www.justice.gov.za/constitution/chp05.html (accessed 23 December 2026).
 - Code commit: 65e327577f0585ad7204fe10079891139b97b6cf. Audit commit: 9d01ea668ab650d87744b08e49393d87ba2d36da. Queue commit: 1f326de20a30ad594526bfb3d44977fc56d61378. Exact-head CI pending.
+
+
+## 23 December 2026 — Sections 83–84: independent presidential duties and conditional powers
+
+- Section 83: retained the separate predicates for the President's two constitutional titles and two affirmative duties. Added countermodels showing that the titles do not entail either duty, plus proofs that the two affirmative duties do not entail one another. The audit now expressly preserves the interpretive boundary around “national unity” and “that which will advance the Republic” rather than inventing a closed test.
+- Section 84: added direct proof anchors for the constitutional/legislative source of presidential power, the Act-of-Parliament condition for a national referendum, and the distinction between appointments made under section 84(2)(e) and appointments made as head of the national executive. Added invalid countermodels for a referendum without an Act and an appointment incorrectly placed in the section 84(2)(e) class.
+- Updated all four section 83 audit rows and thirteen section 84 audit rows; synchronized all seventeen corresponding Chapter 5 remediation-queue records.
+- Both sections remain PARTIAL. The formalisation does not determine the legality of real-world discretionary exercises or resolve evaluative/interpretive questions without authoritative legal analysis.
+- Code commits: 031410e71bd68cacfab8bd47a6690f1aa3393611 and 8c64eb63f4223be368d85d90d3fa77f1a8cac26d. Audit commit: 30a0acf97cefe50a99f76bcef435ca694eb4d644. Queue commit: 51161db427058e7d384395c3640be68d30bee24c. Exact-head CI pending at time of entry.
+- Continuation instructions and the explicit next task (section 85) are recorded in lean/WORKSTREAM_HANDOFF.md.
