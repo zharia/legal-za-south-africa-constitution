@@ -1,0 +1,78 @@
+# Section 22 — Occupational-regime statutory audit
+
+**Status:** PARTIAL  
+**Audit date:** 23 December 2026  
+**Constitutional provision:** Constitution of the Republic of South Africa, 1996, section 22  
+**Scope of this increment:** Health Professions Act 56 of 1974 (HPA), selected subordinate instruments and the National Health Insurance Act 20 of 2023 amendments affecting the HPA.
+
+This is a source-and-commencement audit, not a conclusion that every HPA registration requirement is constitutionally valid. It is deliberately narrower than a complete audit of all health-profession legislation.
+
+## 1. Source hierarchy and present limits
+
+| Source | What it establishes | Status / limitation |
+|---|---|---|
+| HPA 56 of 1974, official government publication | Enacted base text; sections 16–17 contain training-approval and registration/practice restrictions in the original text. | The official landing page's commencement metadata says 16 October 1974, while the reproduced consolidated text identifies Proclamation R52 / Gazette 4594 / 21 February 1975. The original commencement proclamation must be retrieved and checked before assigning a definitive date. |
+| Health Professions Amendment Act 29 of 2007 | Major amendments to registration, qualifications, professional categories, professional boards and discipline. | Proclamation 30 of 2008, Gazette 31252, fixes 1 August 2008 for sections 1–13, 15, 17–29 and 31–58. The gov.za landing page currently says 1 August 2018, which conflicts with the cited proclamation and appears to be a metadata error. Use the proclamation, not the landing-page date, as the commencement evidence. |
+| National Health Insurance Act 20 of 2023, ss 58–59 and Schedule | Contains future amendments to HPA s 53 (fees and accounts for services not covered by the Fund). | Section 59 requires commencement by presidential proclamation. The official gov.za Act record states “To be proclaimed”. Until a relevant commencement proclamation is found, do not apply the Schedule's HPA s 53 substitutions as operative law. |
+| HPCSA registration guidance | Explains HPCSA's current administrative understanding of registration as a prerequisite to practice and the categories administered under the Act. | Useful official regulator guidance, but it is not a substitute for the Act, regulations or a Gazette commencement instrument. |
+| Gazette notices under the HPA | Current subordinate rules define scope, qualifications, registration categories, professional-board constitution and discipline. | A Gazette-by-Gazette instrument inventory is necessary; the HPA is not adequately described by its principal Act alone. |
+
+## 2. HPA provisions engaging occupational choice
+
+The statutory structure to be audited against section 22 includes, at minimum:
+
+- **Section 16:** approval of training for professions and activities within its scope. This can affect entry into the educational pathway, but the impact on occupational choice must be assessed in the particular training regime; approval is not automatically unconstitutional.
+- **Section 17:** restriction on entitlement to practise specified registrable professions without registration. This is a direct legal entry/practice condition and therefore requires analysis of the statutory scope, exceptions, registration criteria and any effective barriers.
+- **Sections 24–25:** prescribed qualifications and registration of persons holding qualifications not prescribed, including foreign qualifications. The operative version, regulations, discretion and evaluation requirements require separate review.
+- **Sections 19 and 19A, 42–44:** suspension, removal, restoration and effects of removal from the register. These can affect continuation in practice and must be assessed distinctly from initial entry.
+- **Sections 33 and 61A:** profession-specific scope and rules-making powers. These are enabling provisions; the substantive restrictions are often in the regulations made under them.
+- **Section 53:** fee disclosure and accounts. The HPA's existing text and the future NHI-linked amendments must not be conflated.
+
+The original 1974 PDF is not a sufficient current text for these provisions. The 2007 amendment and each later amending Act, commencement notice and relevant subordinate instrument must be reconciled.
+
+## 3. Amendment and commencement findings
+
+### Health Professions Amendment Act 29 of 2007
+
+Proclamation 30 of 2008, published in Gazette 31252 on 18 July 2008, determines 1 August 2008 as the commencement date for sections 1–13, 15, 17–29 and 31–58. The official gov.za landing page for the Amendment Act incorrectly displays 1 August 2018 while linking the same Gazette. The primary proclamation is controlling for this audit; the metadata discrepancy is retained as an explicit source defect.
+
+### National Health Insurance Act 20 of 2023
+
+The NHI Act was assented to on 15 May 2024 and published in Gazette 50664 on 16 May 2024. Section 59 provides that the Act takes effect on a date fixed by presidential proclamation, with different dates possible for different provisions. Its Schedule would amend HPA section 53, among other statutes. The official gov.za Act page presently records commencement as “To be proclaimed”. Consequently:
+- the HPA s 53 substitutions in the NHI Act Schedule are recorded as enacted-but-not-yet-operative on the evidence presently located;
+- they are not merged into the operative HPA text;
+- the commencement position must be rechecked against the Gazette immediately before any later legal-currency claim.
+
+### Current subordinate legislation: discovery inventory
+
+The official government notice index and Gazette records identify recent HPA instruments including:
+- Notice 8101, Gazette 55638, 30 October 2026 — scope of the profession of biokinetics;
+- Notice 8166, Gazette 55178, 13 November 2026 — qualifications entitling medical laboratory scientists to registration;
+- Notice 7950, Gazette 55438, 25 September 2026 — constitution of the Professional Board for Radiography and Clinical Technology;
+- Notices 7442 and 7447, Gazette 54627, 8 May 2026 — optometrists' additional qualifications and fines for improper or disgraceful conduct;
+- Notices 7429, 7443 and related Gazette 54627 instruments — registered dietitian nutritionists' qualifications and physiotherapy professional naming rules.
+
+This is a discovery list, not a complete or individually verified subordinate-legislation register. Each instrument still needs its full Gazette text, enabling section, commencement/effective date, amendments/repeals and operative clauses captured.
+
+## 4. Section 22 assessment mapping
+
+The HPA creates multiple distinct potential effects; they must not be collapsed into a single “registration is required” proposition:
+
+1. **Entry:** training approval, prescribed qualifications, accreditation, registration and evaluation of foreign qualifications.
+2. **Continuation:** annual fees, CPD, suspension, removal and restoration.
+3. **Scope and competition:** protected professional titles, scope-of-practice definitions, reserved acts and inter-professional boundaries.
+4. **Discipline:** findings and penalties for improper or disgraceful conduct.
+5. **Administrative discretion:** decisions by the Council, registrar and professional boards, including criteria, reasons, review and appeal safeguards.
+
+For each regime, the audit must identify the exact rule and decision-maker, then assess whether it creates a legal barrier or an objectively evidenced effective limit of the kind described in *South African Diamond Producers Organisation* and *Solidarity Trade Union*. A restriction that affects practice but does not negatively affect occupational choice is not automatically a section 36 limitation; the *Affordable Medicines* rationality route remains relevant. Where choice is negatively affected or another Bill of Rights right is limited, section 36 must be engaged.
+
+## 5. Next work
+
+1. Retrieve and reconcile the primary commencement proclamation for HPA 56 of 1974 (the R52 / Gazette 4594 reference).
+2. Build the complete HPA amendment ledger and verify the commencement of each amendment, including Act 1 of 1998 and all relevant provisions of Act 29 of 2007.
+3. Retrieve the official Gazette proclamation(s), if any, commencing NHI Act 20 of 2023; until then preserve its HPA s 53 changes as pending.
+4. Expand the subordinate-instrument inventory from official Gazette records and reconcile each instrument's enabling provision, amendment/repeal history and effective date.
+5. Model representative entry, continuation and scope-of-practice rules only after the relevant source text is verified.
+6. Extend the audit to the separate Nursing Act 33 of 2005, Allied Health Professions Act 63 of 1982, Pharmacy Act 53 of 1974, Dental Technicians Act 19 of 1979 and Traditional Health Practitioners Act 22 of 2007. Their regimes must not be presumed to fall under the HPA.
+
+**Classification:** SOURCE-MAPPED / PARTIAL. Current-law reconciliation is not closed. No conclusion is made that HPA registration or any particular professional regulation is constitutionally valid or invalid.
