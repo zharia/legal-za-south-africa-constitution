@@ -201,3 +201,14 @@ The judgment records that the impugned provisions had not been brought into oper
 - [Parliament's contemporaneous confirmation of the order](https://www.parliament.gov.za/press-releases/media-statement-committee-health-notes-constitutional-court-judgment-national-health-act-provisions)
 
 **Audit limit:** this is a bounded status correction for NHA sections 36–40, not a full consolidated-text audit of the National Health Act or all legislation regulating health occupations. Each other occupational regime requires separate examination of its enabling text, amendments, commencement, regulations, decision-making powers, rationality, rights impact and section 36 implications.
+
+
+## Section 22 — Health Professions Act statutory-regime screening (23 December 2026)
+
+A bounded HPA screening is now documented in `SECTION22_OCCUPATIONAL_REGIME_AUDIT.md` and `SECTION22_OCCUPATIONAL_REGIME_REGISTER.tsv`.
+
+The HPA's original commencement date is not yet reconciled: the official gov.za landing page labels 16 October 1974, while the reproduced consolidated Act identifies Proc R52 / GG4594 / 21 February 1975. Retrieve the original proclamation before assigning a definitive date. A separate metadata discrepancy exists for the Health Professions Amendment Act 29 of 2007: Proclamation 30 of 2008 / GG31252 determines 1 August 2008 for sections 1–13, 15, 17–29 and 31–58, while the gov.za landing page says 1 August 2018. The proclamation is treated as primary commencement evidence; the landing-page error remains logged.
+
+The NHI Act 20 of 2023 Schedule would amend HPA s 53. Section 59 makes commencement proclamation-dependent, and the official gov.za record currently says “To be proclaimed”. The HPA s 53 Schedule substitutions are therefore pending commencement on the evidence presently located, not part of the operative HPA text in this audit.
+
+The 2026 official notice index identifies new HPA subordinate instruments affecting biokinetics scope, medical laboratory scientist qualifications, professional-board constitution and disciplinary fines. Their complete Gazette texts and amendment/repeal histories remain to be individually reconciled. This screening does not establish the constitutionality or current validity of every HPA registration or scope restriction.
