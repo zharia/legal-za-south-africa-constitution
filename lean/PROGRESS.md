@@ -1,3 +1,9 @@
+## 23 December 2026 — Section 29 audit-guard reconciliation
+
+- The next CI failure pinpointed the remaining metadata inconsistency: Section 29(3) and (4) unresolved-gap fields did not explicitly label their remaining issues as clause-specific semantic gaps. Added that disclosure to the five affected audit rows and synchronised all 12 Section 29 remediation-queue records.
+- The failure was not a Lean compilation defect. The preceding run compiled all 37 targets; the Chapter 2 guard then correctly rejected the incomplete gap wording. The Section 29(2) section-level mapping disclosure has also been propagated across the affected rows.
+- The Section 29(4) non-preclusion theorem and Section 30 exercise-consistency strengthening are included in the current source head. Integrated verification after the latest audit-ledger correction remains pending.
+
 ## 23 December 2026 — Section 29(4) and Section 30 exercise consistency
 
 - Section 29(4) is now formally represented by `Section29FourSubsidyNonPreclusion`; `section29_four_non_preclusion_does_not_entail_subsidy_duty` proves a countermodel in which subsection (3) does not preclude subsidies while no positive subsidy duty exists. The Chapter 2 clause audit, remediation queue and targeted Section 29 review record were updated. The subsidy framework, eligibility, allocation, conditions, public-finance/equality constraints, statutory authority and actual decisions remain open.
