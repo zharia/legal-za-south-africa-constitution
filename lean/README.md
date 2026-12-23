@@ -82,6 +82,8 @@ converted into additional independent hurdles.
 ## Progress and source integrity
 
 - [Formalisation progress and outstanding-work tracker](PROGRESS.md)
+
+- [A03/A06/A08/A12 source reconciliation tranche](AMENDMENT_A03_A06_A08_A12_RECONCILIATION.md) and [separate judicial overlay register](AMENDMENT_JUDICIAL_OVERLAYS.tsv)
 - [A01–A12 amendment-to-declaration lineage reconciliation](AMENDMENT_A01_A12_LINEAGE_RECONCILIATION.md) and [machine-readable effect register](AMENDMENT_A01_A12_LINEAGE_RECONCILIATION.tsv)\n- [Section-level source and model coverage index](PROVISION_COVERAGE.md)\n- [Machine-readable section index](PROVISION_COVERAGE.tsv)\n- [Constitutional amendment register](AMENDMENT_REGISTER.md)\n- [Interpretation register](INTERPRETATION_REGISTER.md)
 - [Build, proof trust and reproducibility](BUILD_AND_TRUST.md)
 - [Clause coverage and review status](COVERAGE_REPORT.md)
