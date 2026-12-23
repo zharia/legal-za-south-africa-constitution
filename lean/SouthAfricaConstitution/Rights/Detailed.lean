@@ -1067,13 +1067,15 @@ theorem section71_regulation_eligibility_does_not_itself_grant_ministerial_conse
   }, ?_⟩
   simp [Section71RegulationMinorResearchEligibility.satisfiesRegulation4_1]
 
--- Guidelines-based waivers and independent-consent recommendations are
--- recorded separately from statutory s 71 consent. A waiver of written
--- parental permission does not itself prove substantive consent or authority.
+-- Guidelines-based waivers and independent-choice recommendations are
+-- recorded separately from statutory s 71 consent. The Guidelines describe
+-- older adolescence (especially 16+) and minimal risk as contextual factors
+-- ("especially" / "generally"), not categorical preconditions. A waiver of
+-- written parental permission does not itself prove statutory consent.
 structure Section71MinorGuidelineDeparture where
-  ageAtLeast16 : Prop
+  olderAdolescent : Prop
   specialCircumstancesJustifyIndependentChoice : Prop
-  researchIsMinimalRisk : Prop
+  minimalRiskResearch : Prop
   communityStakeholdersEngaged : Prop
   communityAcceptanceEvidenceSubmittedToREC : Prop
   RECApprovalRecorded : Prop
@@ -1093,9 +1095,9 @@ theorem section71_written_permission_waiver_does_not_entail_absence_of_parental_
       a.writtenParentalPermissionWaiverRecommendedOrApproved ∧
       a.statutoryParentOrGuardianConsentSatisfied := by
   exact ⟨{
-    ageAtLeast16 := True
+    olderAdolescent := True
     specialCircumstancesJustifyIndependentChoice := True
-    researchIsMinimalRisk := True
+    minimalRiskResearch := True
     communityStakeholdersEngaged := True
     communityAcceptanceEvidenceSubmittedToREC := True
     RECApprovalRecorded := True
@@ -1106,11 +1108,13 @@ theorem section71_written_permission_waiver_does_not_entail_absence_of_parental_
     statutoryMinorConsentIfCapableSatisfied := True
   }, trivial, trivial⟩
 
+/-- A request is supported by special circumstances and evidenced
+community engagement/support. Older age and minimal risk remain important
+REC considerations, but the Guidelines phrase them as "especially" and
+"generally", not as absolute categorical gates. -/
 def Section71MinorGuidelineDeparture.guidelineIndependentChoiceRequestJustified
     (a : Section71MinorGuidelineDeparture) : Prop :=
-  a.ageAtLeast16 ∧
-    a.specialCircumstancesJustifyIndependentChoice ∧
-    a.researchIsMinimalRisk ∧
+  a.specialCircumstancesJustifyIndependentChoice ∧
     a.communityStakeholdersEngaged ∧
     a.communityAcceptanceEvidenceSubmittedToREC
 
@@ -1132,9 +1136,9 @@ theorem section71_guideline_independent_choice_does_not_itself_establish_statuto
       ¬ a.statutoryParentOrGuardianConsentSatisfied ∧
       a.statutoryMinorConsentIfCapableSatisfied := by
   refine ⟨{
-    ageAtLeast16 := True
+    olderAdolescent := True
     specialCircumstancesJustifyIndependentChoice := True
-    researchIsMinimalRisk := True
+    minimalRiskResearch := True
     communityStakeholdersEngaged := True
     communityAcceptanceEvidenceSubmittedToREC := True
     RECApprovalRecorded := True
@@ -1144,7 +1148,7 @@ theorem section71_guideline_independent_choice_does_not_itself_establish_statuto
     statutoryParentOrGuardianConsentSatisfied := False
     statutoryMinorConsentIfCapableSatisfied := True
   }, ?_⟩
-  exact ⟨⟨⟨trivial, trivial, trivial, trivial, trivial⟩, trivial, trivial, trivial, trivial⟩, id, trivial⟩
+  exact ⟨⟨⟨trivial, trivial, trivial⟩, trivial, trivial, trivial, trivial⟩, id, trivial⟩
 
 -- A justified request does not oblige an REC to grant a waiver.
 theorem section71_guideline_justified_independent_choice_request_does_not_guarantee_REC_approval :
@@ -1152,9 +1156,9 @@ theorem section71_guideline_justified_independent_choice_request_does_not_guaran
       a.guidelineIndependentChoiceRequestJustified ∧
       ¬ a.RECApprovalRecorded := by
   refine ⟨{
-    ageAtLeast16 := True
+    olderAdolescent := True
     specialCircumstancesJustifyIndependentChoice := True
-    researchIsMinimalRisk := True
+    minimalRiskResearch := True
     communityStakeholdersEngaged := True
     communityAcceptanceEvidenceSubmittedToREC := True
     RECApprovalRecorded := False
@@ -1164,7 +1168,7 @@ theorem section71_guideline_justified_independent_choice_request_does_not_guaran
     statutoryParentOrGuardianConsentSatisfied := True
     statutoryMinorConsentIfCapableSatisfied := True
   }, ?_⟩
-  exact ⟨⟨trivial, trivial, trivial, trivial, trivial⟩, id⟩
+  exact ⟨⟨trivial, trivial, trivial⟩, id⟩
 
 -- Withdrawal from participation and withdrawal of permission to retain
 -- stored human biological material/data are distinct consent decisions.
