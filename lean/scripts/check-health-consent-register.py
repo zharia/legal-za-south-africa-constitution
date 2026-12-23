@@ -26,11 +26,11 @@ def main() -> None:
             raise SystemExit("Invalid health-consent authority register header")
         rows = list(reader)
     expected_ids = {
-        "HC-001", "HC-002", "HC-003", "HC-004", "HC-005", "GUIDE-MINOR-001",
+        "HC-001", "HC-002", "HC-003", "HC-004", "HC-005", "GUIDE-MINOR-001", "DELEGATION-001",
         "REG-001", "GUIDE-001", "CASE-001", "CASE-002", "CASE-003", "CASE-004",
     }
-    if len(rows) != 12:
-        raise SystemExit(f"Expected twelve health-consent sources, found {len(rows)}")
+    if len(rows) != 13:
+        raise SystemExit(f"Expected thirteen health-consent sources, found {len(rows)}")
     ids = [row["authority_id"] for row in rows]
     if len(set(ids)) != len(ids):
         raise SystemExit("Duplicate health-consent authority ID")
@@ -41,7 +41,7 @@ def main() -> None:
     for line, row in enumerate(rows, start=2):
         if any(not row[field].strip() for field in FIELDS):
             raise SystemExit(f"Health-consent register line {line} has an empty required field")
-        expected_status = "TARGETED_SCOPE_REVIEW" if row["authority_id"] in {"HC-004", "HC-005"} else "INITIAL_SOURCE_REVIEW"
+        expected_status = "TARGETED_SCOPE_REVIEW" if row["authority_id"] in {"HC-004", "HC-005", "DELEGATION-001"} else "INITIAL_SOURCE_REVIEW"
         if row["integration_status"] != expected_status:
             raise SystemExit(f"Unexpected integration status on line {line}")
         if not row["primary_source_url"].startswith("https://"):
@@ -71,7 +71,10 @@ def main() -> None:
     ab = by_id["CASE-004"]
     if "Khampepe J's minority reasons" not in ab["proposition_recorded"] or "para 66" not in ab["proposition_recorded"] or "majority does not determine" not in ab["proposition_recorded"] or "not binding ratio" not in ab["limitations"]:
         raise SystemExit("AB must preserve the minority-only s 12(2)(c) observation and the majority's non-decision")
-    print("Validated twelve health-consent and human-research sources, including amendment scope, commencement, minor ministerial-consent guidance and bounded constitutional authority; no source is represented as a completed s 12(2)(c) constitutional test.")
+    delegation = by_id["DELEGATION-001"]
+    if "s 92(a)(ii)" not in delegation["provisions_or_pinpoints"] or "MRC Ethics Committee" not in delegation["proposition_recorded"] or "not evidence of an unrestricted delegation" not in delegation["limitations"]:
+        raise SystemExit("The MRC delegation instrument must remain bounded to its named REC and conditions")
+    print("Validated thirteen health-consent and human-research sources, including the bounded MRC delegation instrument, amendment scope, commencement, minor ministerial-consent guidance and constitutional authority; no source is represented as a completed s 12(2)(c) constitutional test.")
 
 
 if __name__ == "__main__":
