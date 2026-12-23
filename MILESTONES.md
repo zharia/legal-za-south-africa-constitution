@@ -1004,3 +1004,10 @@ Completed the remaining internal API audit of the actor-bound compatibility stru
 Renamed and strengthened the cross-ground boundary theorem so its conclusion explicitly preserves both propositions: unfairness on one ground and fairness on a distinct ground can coexist. This establishes independence of per-ground records, not an evidential or legal conclusion.
 
 The coarse `Section9IntegratedGroundAssessment` / `Section9IntegratedClaim` model remains as a historical compatibility abstraction with existing theorem anchors. The older `Section9ThreeStateClaim` / `Section9FourPersonClaim` wrappers also remain; their current fields do not permit semantics-preserving total migration. All five Section 9 clause audit rows remain PARTIAL / HISTORICAL_SOURCE_ONLY. Full Lean and repository-guard verification is pending for this cleanup.
+
+
+## Section 9 — compatibility declaration retirement verified (23 December 2026)
+
+Retired the superseded `Section9ActorBoundGroundedClaim` after migrating its two remaining theorem consumers to `Section9EvidenceActorBoundClaim`. The cross-ground independence theorem now explicitly retains both the unfairness proposition on one ground and fairness on another. Updated the dependency guard to reject reintroduction of the retired type and to check the migrated section 8(2) theorem signatures. Corrected source comments so the older integrated model and legacy wrappers are not described as the canonical evidence-bearing path.
+
+Full Lean CI passed on commit `b4b312fc9bb0277f38eb11765895035878ac66a6` in [workflow 51261062863](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51261062863). The deployment pre-check succeeded, but the actual deployment job was skipped. All five Section 9 clause audit rows remain PARTIAL / HISTORICAL_SOURCE_ONLY; this is a formalisation and build milestone, not legal acceptance.
