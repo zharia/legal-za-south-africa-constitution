@@ -1,3 +1,11 @@
+## 23 December 2026 — A01–A12 amendment declaration-lineage audit
+
+- Audited all 72 non-empty replay effects across A01–A12 against the referenced Lean modules; checked 74 declaration/field-leaf references.
+- Corrected the stale A06-08 type anchor to `ProvincialLegislatureSittings`; retained the present theorem reference.
+- Confirmed A03's two superseded effects correctly have no current operative declaration.
+- Flagged A08-06's court-order-dependent model reference for text-only scope reconciliation.
+- Added the detailed Markdown and TSV lineage reports. No claim of semantic completion or independent PDF text equality is made.
+
 ## 23 December 2026 — Legal Practice Act occupational source mapping
 
 - Added the Legal Practice Act 28 of 2014 as the first non-health occupational regime in this audit tranche, together with its 2017 Amendment Act.
