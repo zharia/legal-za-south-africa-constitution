@@ -1,0 +1,93 @@
+# Constitution text and amendment audit
+
+**Audit date:** 23 December 2026  
+**Working branch:** `master`  
+**Scope:** the Constitution of the Republic of South Africa, 1996, and instruments that amend its text. This audit is confined to enacted constitutional text, amending Acts, commencement proclamations/errata, and express transitional or savings provisions in those instruments.
+
+## Scope control
+
+The active workstream does **not** research judicial decisions, precedent, legal commentary, statutory implementation, administrative practice, policy, or factual compliance. It does not develop independent constitutional interpretations. The object is the Constitution's text and its enacted amendment history.
+
+For each constitutional provision or schedule, the audit must record:
+1. the exact pinned source span and source version;
+2. every amending Act that inserts, deletes, substitutes, renumbers or otherwise changes that span;
+3. the enacted wording of each amendment instruction;
+4. the commencement rule and verified commencement instrument/date, including staggered commencement;
+5. express transitional, savings, repeal and consequential provisions in the Constitution or amending Act;
+6. the resulting textual state and its trace to the Lean representation; and
+7. unresolved source conflicts or missing primary instruments.
+
+A Bill or draft Bill is not an enacted amendment and must not enter the operative replay. No judicial decision or external interpretive proposition is an input to this audit.
+
+## Current repository baseline
+
+The repository has a substantial historical source and model foundation, but the present source baseline is not yet a fully reconciled current constitutional text:
+
+- The English source corpus contains 33 pinned Markdown files, anchored to baseline commit `e728526be40f3daec1f36ac4c5e1cc3d1fc5ea49`. Its own source history reaches only the Seventeenth Amendment.
+- The corpus is deliberately immutable under its current manifest. It must not be silently rewritten to resemble a later consolidated text.
+- The source inventory records 243 section-heading records, 1,700 clause/text records, 124 unnumbered spans, and a separate 11-record Preamble audit. The Chapter 2 numbered-clause audit contains 239 records; the remediation queue is maintained at exact parity with its numbered audit.
+- Six source-heading defects remain explicitly recorded: section 36 is mislabelled as section 26; section 52 is labelled 53; and the headings for sections 95, 146 and 226 omit their numbers; section 192 is labelled 193. These are transcription/indexing defects, not amendment effects. The pinned source files remain unchanged.
+- The amendment replay contains 101 discrete effects across eighteen enacted Constitutional Amendment Acts. The replay is an event history; it is not, by itself, proof that every provision's final text has been reconstructed from the complete sequence of amendments.
+
+## Eighteenth Amendment — source facts and open commencement record
+
+The Eighteenth Amendment Act 3 of 2023:
+- was assented to on 19 July 2023 and published in Gazette 49041 on 27 July 2023;
+- section 1 substitutes section 6(1) to include South African Sign Language in the list of official languages;
+- section 1 also substitutes section 6(5)(a), revising the Pan South African Language Board's stated language-development mandate; and
+- section 2 provides for commencement on a date fixed by presidential proclamation in the Gazette.
+
+The commencement records contain distinct dates:
+- Proclamation Notice 321 of 2026 appears in Gazette 54901 published on 26 June 2026 and says that the Act commences "with immediate effect".
+- Erratum Notice 324 of 2026, Gazette 54933, published 2 July 2026, supplies the omitted particulars and states that the President signed Proclamation 321 at Pretoria on 26 March 2026.
+- The Department of Justice Acts index records commencement as 26 March 2026.
+- The Gazette publication date for Proclamation 321 is 26 June 2026.
+
+**Text-only treatment:** the signature date, Gazette publication date, operative words and official index entry are recorded as separate source facts. This audit does not decide whether the commencement date is 26 March or 26 June 2026, and does not invoke external interpretive material to resolve that question. The amended section 6 wording is recorded as an enacted amendment with commencement evidence attached; any date-sensitive historical replay must retain the unresolved date field rather than silently choosing one.
+
+The historical `en/01.md` transcription remains unchanged. The current model's twelve-language representation is linked to the Eighteenth Amendment change record, not falsely attributed to the old transcription.
+
+## Amendment inventory status
+
+The current register records eighteen enacted constitutional amendment instruments, First through Eighteenth. The 101 replay rows record individual textual effects. This is a strong inventory baseline, but the following distinctions remain mandatory:
+
+- an amendment instrument can be source-audited while one or more affected provisions remain unreconciled against later amendments;
+- an amendment effect can be represented in Lean without proving that the entire resulting provision is complete;
+- an express transitional or savings clause must be tracked independently from the permanent text change;
+- repealed or superseded constitutional schedules remain part of the historical replay but must not be treated as current operative text; and
+- proposed amendment Bills are excluded from the operative text and replay unless and until enactment and commencement are evidenced by the constitutional amendment instrument and its commencement record.
+
+## Remaining work — ordered
+
+### A. Establish the authoritative textual inputs
+- [ ] Inventory the exact Gazette PDF and official source URL for each of the eighteen enacted Amendment Acts.
+- [ ] Record a cryptographic hash and repository blob identity for each Act, commencement proclamation, erratum and relevant schedule/map attachment.
+- [ ] Reconcile the official consolidated constitutional text with the pinned historical corpus, using the signed original Constitution and amendment Acts as the textual source chain.
+- [ ] Record any official consolidated-text omission, stale transcription, numbering defect or language-version discrepancy without silently changing the pinned corpus.
+- [ ] Determine the precise source status of every official-language version used by the project; do not assume that an English text file is a verified translation of every other version.
+
+### B. Complete the chronological textual replay
+- [ ] For each replay effect, verify the exact amending section and exact constitutional target (section, subsection, paragraph, schedule item or annexure).
+- [ ] Reconstruct each target's text in chronological order, including interactions where a later Act amends, deletes, renumbers or repeals an earlier amendment's target.
+- [ ] Verify all commencement clauses and proclamations, including staggered dates and any provisions commencing on publication.
+- [ ] Extract and model express transitional, savings, validation, repeal and consequential provisions from each Amendment Act.
+- [ ] Preserve superseded wording and schedule lineage as historical states; do not conflate identically numbered schedules from different periods.
+- [ ] Resolve the Eighteenth Amendment date only from the constitutional amendment instrument and its official commencement records; until the source record itself is unambiguous, retain the discrepancy.
+
+### C. Reconcile the final constitutional text with the model
+- [ ] Produce a provision-by-provision and schedule-by-schedule final-text concordance against the complete amendment replay.
+- [ ] Confirm that every Lean declaration representing amended text points to the correct source and amendment chain.
+- [ ] Identify missing, duplicated, stale or over-broad model declarations; add textual structure before adding substantive proofs.
+- [ ] Verify that all express actors, modal verbs, conditions, exceptions, cross-references, dates and numerical thresholds in the constitutional text are represented.
+- [ ] Reconcile all source headings, unnumbered operative spans, schedules, annexures and transitional text with the coverage registers.
+- [ ] Keep source coverage, amendment provenance, model coverage and proof status as separate dimensions.
+
+### D. Verification and reporting
+- [ ] Run all source, amendment replay, clause, schedule, unnumbered-text, ontology and theorem-dependency validators.
+- [ ] Run the integrated Lean workflow and record the exact commit and run.
+- [ ] Do not promote any provision to complete solely because its amendment rows exist or Lean compiles.
+- [ ] Publish a dated report of covered text, unresolved textual conflicts and remaining proof obligations.
+
+## Explicit exclusions
+
+The following are outside this audit: judicial decisions and precedent; legal interpretations or tests not stated in the constitutional text; ordinary statutes and subordinate legislation; professional or occupational licensing regimes; policy and institutional-performance analysis; and fact-specific application. Legacy repository records on those topics are not evidence of completion of this constitutional-text workstream.
