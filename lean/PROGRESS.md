@@ -5445,3 +5445,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated the section 100(1) audit row and synchronized all twelve section 100 remediation-queue rows. Concrete identification of the duty, proof of non-fulfilment and whether intervention is appropriate remain fact- and law-dependent.
 - Source: Department of Justice and Constitutional Development, Constitution, section 100(1), https://www.justice.gov.za/legislation/constitution/chp05.html (accessed 23 December 2026).
 - Code commit: 3c75931fb8265dca6668f37549f9a2dd81572d26. Audit commit: a9bd47bb14d942f13c29a25c0ce5f0ba87354191. Queue commit: 9c9e42742f714184d65d2d41bbd7fedc2db87df9. Exact-head CI pending.
+
+
+## 23 December 2026 — Section 139(1): constitutional or legislative source is a jurisdictional precondition
+
+- Strengthened the provincial-municipal intervention model. It previously represented municipal inability/failure and the response, but did not separately encode the requirement that the executive obligation arise under the Constitution or legislation.
+- Added distinct constitutional-source and legislative-source predicates. Where municipal inability/failure is asserted, validity now requires at least one source as well as appropriate steps to secure fulfilment. Added a theorem exposing the source requirement and a countermodel in which appropriate steps alone cannot cure the absence of a qualifying legal obligation.
+- This distinction is supported by *Premier, Gauteng and Others v Democratic Alliance and Others* [2021] ZACC 34, para 161, which treats the existence of an executive obligation sourced in the Constitution or legislation as a jurisdictional fact. The model does not pretend to identify or prove the underlying obligation in a real intervention.
+- Updated the section 139(1) audit row and synchronized all 36 section 139 remediation-queue rows.
+- Sources: Department of Justice and Constitutional Development, Constitution, section 139(1), https://www.justice.gov.za/legislation/constitution/chp06.html; *Premier v Democratic Alliance* [2021] ZACC 34, para 161, https://www3.saflii.org/za/cases/ZACC/2021/34.html (accessed 23 December 2026).
+- Code commit: 7652c56090f34670246f1e4025fb4da9469f1220. Audit commit: e211a4766795387c638784aac32d8bce6c381438. Queue commit: 3610e3a431b09c450088479efcb91e2cc076cf57. Exact-head CI pending.
