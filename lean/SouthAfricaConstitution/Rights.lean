@@ -3574,7 +3574,8 @@ theorem section9_evidence_unlisted_requires_same_harksen_assessment
       evidence.groundAssessment = a.harksenAssessment ∧
       evidence.supportsUnfairDiscrimination := by
   change a.harksenAssessment.ground = .otherGround description at hGround
-  unfold Section9EvidenceGroundAssessment.unfairnessEstablished at hUnfair
+  unfold Section9EvidenceGroundAssessment.unfairnessEstablished
+    Section9EvidenceGroundAssessment.ground at hUnfair
   rw [hGround] at hUnfair
   exact hUnfair
 
@@ -3599,6 +3600,7 @@ theorem section9_evidence_listed_fairness_rebuts_presumption
     ¬ a.unfairnessEstablished := by
   change a.harksenAssessment.ground = .listed ground at hGround
   unfold Section9EvidenceGroundAssessment.unfairnessEstablished
+    Section9EvidenceGroundAssessment.ground
   rw [hGround]
   exact fun h => h.2 hFair
 
@@ -3610,6 +3612,7 @@ theorem section9_evidence_unlisted_without_assessment_not_unfair
     ¬ a.unfairnessEstablished := by
   change a.harksenAssessment.ground = .otherGround description at hGround
   unfold Section9EvidenceGroundAssessment.unfairnessEstablished
+    Section9EvidenceGroundAssessment.ground
   rw [hGround]
   simp [hNoEvidence]
 
