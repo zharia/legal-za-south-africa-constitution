@@ -4269,3 +4269,26 @@ theorem section19_candidate_may_hold_office_if_elected
     (hCanStand : r.mayStandForPublicOffice person body) :
     r.electedMayHoldOffice person body :=
   r.electionEntailsOfficeHoldingIfElected person body hCanStand
+
+
+/-! ## Section 20: citizenship
+
+Section 20 is a prohibition directed at deprivation of the status of
+citizenship. The model distinguishes existing citizenship from the prohibited
+act of deprivation; it does not define acquisition, loss by other routes,
+renunciation, or the statutory meaning of deprivation.
+-/
+
+/-- The section 20 prohibition, indexed by persons who already hold
+citizenship. -/
+structure Section20CitizenshipProtection (Person : Type) where
+  isCitizen : Person → Prop
+  deprivationOfCitizenship : Person → Prop
+  noCitizenIsDeprived : ∀ person,
+    isCitizen person → ¬ deprivationOfCitizenship person
+
+theorem section20_no_citizen_may_be_deprived
+    {Person : Type} (r : Section20CitizenshipProtection Person)
+    (person : Person) (hCitizen : r.isCitizen person) :
+    ¬ r.deprivationOfCitizenship person :=
+  r.noCitizenIsDeprived person hCitizen
