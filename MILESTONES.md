@@ -4197,3 +4197,6 @@ The Allied Health Professions Act section 19 internship prerequisite and section
 
 
 The Dental Technicians Act and Traditional Health Practitioners Act source mappings, including the staged commencement and implementation-gap findings, passed the integrated repository gate in [CI run 51339784735](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51339784735). All 37 Lean jobs and guards passed; the 33-authority register, 239 Chapter 2 records, 243 section records, 1,700 clause/text records, 1,555-item remediation queue and 101-effect amendment replay validated. The six source-heading defects remain open.
+
+
+The Dental Technicians Act registration/practice gate and National Higher Diploma condition for independent practice (subject to the 1997 grandfathering) are now formalised in Lean. Integrated CI [51340299195](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51340299195) passed on commit `7155c851f246b5b10c546243aac3606afebd861a`: all 37 Lean jobs, 33 case-law records, 239 Chapter 2 records, 243 section records, 1,700 clause/text records, exact remediation parity and 101 amendment-replay effects validated. Six source-heading defects remain open.
