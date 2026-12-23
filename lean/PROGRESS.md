@@ -5139,3 +5139,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added theorem anchors for authorised election occasions and presiding authority, plus valid vacancy-election and invalid countermodels for no authorised occasion, an undesignated judge, missing Schedule 3 procedure, a vacancy election after 30 days, and a candidate who is not an Assembly member.
 - Updated all three section 86 audit rows and synchronized the three corresponding remediation-queue rows. Section 86 remains PARTIAL because Schedule 3 Part A's detailed nomination, voting, ballot and result mechanics are not yet itemised in the model.
 - Section 86 code commits: 92afeb9be9126f6739dbb5556aa94390add0b784 and f7894e0fd01a719f81e7d324e0903822f8f44e99. Audit commit: da867d84836043abd4981489c6e828f93706c009. Queue commit: 87b6019cb5f19bbfa5cef07b79c0118f8ecb8b9e. Exact-head CI for section 86 pending.
+
+
+## 23 December 2026 — Section 86 exact-head CI verification
+
+- Lean workflow 51416574626 completed successfully on section 86 code commit f7894e0fd01a719f81e7d324e0903822f8f44e99. All job steps, including the full constitutional-model build and verification summary, passed. Deployment workflow 51416576328 also completed successfully.
+- The section 86 handoff now identifies Schedule 3 Part A mechanics as the immediate next task; section 87 follows only after the incorporated election procedure has been substantively formalised.
