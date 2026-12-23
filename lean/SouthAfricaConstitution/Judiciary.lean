@@ -706,6 +706,32 @@ theorem section178_three_other_member_tenure_ends_on_replacement
   h.2
 
 
+def section178_members_before_tenure_ending_event :
+    JudicialServiceCommissionMemberTenure where
+  NCOPMembersStillServing := True
+  NCOPMembersReplacedTogether := False
+  VacancyOccurredInNCOPMemberNumber := False
+  OtherMembersStillServing := True
+  OtherMembersReplacedByDesignatingOrNominatingAuthority := False
+
+theorem section178_members_remain_in_office_before_replacement_or_vacancy :
+    section178_members_before_tenure_ending_event.valid := by
+  simp [JudicialServiceCommissionMemberTenure.valid,
+    section178_members_before_tenure_ending_event]
+
+def section178_ncop_members_still_serving_after_vacancy :
+    JudicialServiceCommissionMemberTenure where
+  NCOPMembersStillServing := True
+  NCOPMembersReplacedTogether := False
+  VacancyOccurredInNCOPMemberNumber := True
+  OtherMembersStillServing := True
+  OtherMembersReplacedByDesignatingOrNominatingAuthority := False
+
+theorem section178_ncop_membership_ends_on_vacancy :
+    ¬ section178_ncop_members_still_serving_after_vacancy.valid := by
+  simp [JudicialServiceCommissionMemberTenure.valid,
+    section178_ncop_members_still_serving_after_vacancy]
+
 /-- Section 178(5)–(8): professional nominations, membership tenure,
 optional alternate appointments and Commission advisory work. -/
 structure JudicialServiceCommissionAdditionalRules where
