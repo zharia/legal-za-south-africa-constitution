@@ -4493,3 +4493,11 @@ The amendment-register guard had been enforcing judicial-history and Bill-memora
 
 - Verified the official DOJ R35/2013 proclamation PDF through the `www.justice.gov.za` host; its text fixes commencement at 23 August 2013.
 - Updated the hash register URL after the non-`www` host timed out. The SHA-256 remains pending a successful binary retrieval.
+
+
+## 23 December 2026 — A14/A15/A16 exact-payload tranche
+
+- Added 15 authored source strings spanning the key A14/A15 substitutions/repeals and A16 map-reference substitutions.
+- Added a Lean equality theorem and CI guard requirement.
+- Preserved the literal Schedule 6A reference in A15 section 157(1), separate from the Schedule 6B repeal lineage.
+- A14 Schedule 3 item 3 payload checked against the Gazette page image because the text layer contains OCR defects.

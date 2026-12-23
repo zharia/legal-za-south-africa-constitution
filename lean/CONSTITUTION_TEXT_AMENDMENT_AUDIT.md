@@ -209,3 +209,8 @@ Added `lean/scripts/hash-amendment-sources.py` and `.github/workflows/amendment-
 ## Source-binary provenance — hash tranche 1 (23 December 2026)
 
 The dedicated hash workflow retrieved PDF binaries and verified their `%PDF-` signature before computing SHA-256. All 18 Amendment Act PDFs now have SHA-256 values in `AMENDMENT_SOURCE_MANIFEST.tsv`. Five commencement/erratum PDFs are hashed in `AMENDMENT_COMMENCEMENT_SOURCE_HASHES.tsv`: A14 R21, A15 R22, A16 R20, A18 R321 and A18 Erratum 324. Workflow run 51375827484 reported 23 successful binary verifications and one retrieval failure. The failure was A17 R35 because the previously recorded URL returned 404. The official DOJ notice index supplied the corrected URL, now in the manifest; its hash is pending a fresh run. The recorded hashes are source-byte provenance, not proof that the source text has been transcribed or semantically modelled completely.
+
+
+## A14/A15/A16 literal source payloads — 23 December 2026
+
+Added `fourteenthFifteenthSixteenthAmendmentSourcePayloads` and theorem `fourteenth_fifteenth_sixteenth_exact_source_payloads`. Fifteen entries cover A14 ss 61(2), 62(3), 105(1), 106(3), Schedule 3 Part B items 3 and 4, Schedule 6A repeal; A15 ss 46(1), 47(3), 157(1), 158(3), Schedule 6B repeal; and old/new A16 map references for Gauteng Map 4 and North West Map 5. The A15 s157 literal preserves its Schedule 6A text despite the distinct Schedule 6B repeal. A14 Schedule 3 item 3 was checked against the source page image to avoid the PDF text layer's OCR punctuation errors. Independent machine extraction comparison remains open.

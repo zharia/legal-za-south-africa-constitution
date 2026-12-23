@@ -68,3 +68,8 @@ These are structured predicates and theorem consequences, not verbatim source-te
 - [x] Preserve the literal section 157(1) “Schedule 6A” wording.
 - [ ] Add automated full-text equality checks for the complete replacement/insertion clauses.
 - [ ] Acquire and hash the official amendment and proclamation PDF bytes.
+
+
+## Literal source-payload equality
+
+Added theorem `fourteenth_fifteenth_sixteenth_exact_source_payloads` in the root Lean module. Its ordered list covers the A14 replacements in sections 61(2), 62(3), 105(1), 106(3), Schedule 3 Part B items 3 and 4, and repeal of Schedule 6A; A15 sections 46(1), 47(3), 157(1), 158(3) and repeal of Schedule 6B; and the four old/new map-reference strings for A16. The Schedule 3 item 3 payload was checked against the official Gazette page image because its PDF text layer has OCR punctuation defects. This theorem proves equality with the authored literals; independent automated extraction comparison remains separate.

@@ -728,4 +728,54 @@ theorem seventeenth_amendment_exact_replacement_payloads :
       , "(k) when considering matters relating to a specific Division of the High Court of South Africa, the Judge President of that [Court] Division and the Premier of the province concerned, or an alternate designated by each of them."
       ] := rfl
 
+/-! ## Fourteenth, Fifteenth and Sixteenth Amendment source payloads
+
+The payloads below reproduce the English Gazette text for the selected
+operative replacements and insertions. Outer quotation marks and layout
+indentation are excluded; internal line breaks and square-bracketed omission
+markers are retained. The A14 item 3 replacement is transcribed from the
+official page image where the PDF text layer has OCR punctuation defects.
+-/
+
+def fourteenthFifteenthSixteenthAmendmentSourcePayloads : List String :=
+  [ "(2) (a) A provincial legislature must, within 30 days after the result of an election of that legislature is declared—\n(i) determine, in accordance with national legislation, how many of each party's delegates are to be permanent delegates and how many are to be special delegates; and\n(ii) appoint the permanent delegates in accordance with the nominations of the parties.\n[(b) If the composition of a provincial legislature is changed on account of changes of party membership, mergers between parties, subdivision of parties or subdivision and merger of parties within that legislature, it must within 30 days after such change—\n(i) determine, in accordance with the national legislation referred to in paragraph (a), how many of each party's delegates are to be permanent delegates and how many are to be special delegates; and\n(ii) appoint the permanent delegates in accordance with the nominations of the parties.]"
+  , "(3) Permanent delegates are appointed for a term that expires—\n(a) immediately before the first sitting of the provincial legislature after its next election[; or\n(b) on the day before the appointment of permanent delegates in accordance with section 61(2)(b)(ii) takes effect]."
+  , "[Subject to Schedule 6A, a] A provincial legislature consists of women and men elected as members in terms of an electoral system that—"
+  , "(3) A person loses membership of a provincial legislature if that person—\n(a) ceases to be eligible;\n(b) is absent from the legislature without permission in circumstances for which the rules and orders of the legislature prescribe loss of membership; or\n(c) ceases to be a member of the party that nominated that person as a member of the legislature[, unless that member has become a member of another party in accordance with Schedule 6A]."
+  , "3. If the competing surpluses envisaged in item 2 are equal, the undistributed delegates in the delegation must be allocated to the party or parties[, including any merged party as contemplated in section 61(2)(b),] with the same surplus in the sequence [of votes recorded, starting with the party or merged party which recorded] from the highest to the lowest number of votes[, including combined votes in the case of a merged party,] that have been recorded for those parties during the last election for the provincial legislature concerned[, but if any of the parties with the same surplus—\n(a) came into existence on account of changes of party membership or subdivision of parties within that legislature as contemplated in section 61(2)(b); and\n(b) did not participate in the last election for the provincial legislature concerned, the legislature must allocate the undistributed delegates in the delegation to the party or parties with the same surplus in a manner which is consistent with democracy]."
+  , "4. If more than one party with the same surplus recorded the same number of votes during the last election for the provincial legislature concerned, the legislature concerned must allocate the undistributed delegates in the delegation to the party or parties with the same surplus in a manner which is consistent with democracy."
+  , "Schedule 6A to the Constitution is hereby repealed."
+  , "[Subject to Schedule 6A, the] The National Assembly consists of no fewer than 350 and no more than 400 women and men elected as members in terms of an electoral system that—"
+  , "(3) A person loses membership of the National Assembly if that person—\n(a) ceases to be eligible;\n(b) is absent from the Assembly without permission in circumstances for which the rules and orders of the Assembly prescribe loss of membership; or\n(c) ceases to be a member of the party that nominated that person as a member of the Assembly[, unless that member has become a member of another party in accordance with Schedule 6A]."
+  , "[Subject to Schedule 6A, a] A Municipal Council consists of—"
+  , "(3) Vacancies in a Municipal Council must be filled in terms of national legislation."
+  , "Schedule 6B to the Constitution is hereby repealed."
+  , "Map No. 4 of Schedule 1 to Notice 1998 of 2005"
+  , "Map No. 4 in Notice 1490 of 2008"
+  , "Map No. 5 of Schedule 1 to Notice 1998 of 2005"
+  , "Map No. 5 in Notice 1490 of 2008"
+  ]
+
+/-- Ordered exact source-payload equality for the selected A14/A15
+replacement clauses and both A16 map-reference substitutions. -/
+theorem fourteenth_fifteenth_sixteenth_exact_source_payloads :
+    fourteenthFifteenthSixteenthAmendmentSourcePayloads =
+      [ "(2) (a) A provincial legislature must, within 30 days after the result of an election of that legislature is declared—\n(i) determine, in accordance with national legislation, how many of each party's delegates are to be permanent delegates and how many are to be special delegates; and\n(ii) appoint the permanent delegates in accordance with the nominations of the parties.\n[(b) If the composition of a provincial legislature is changed on account of changes of party membership, mergers between parties, subdivision of parties or subdivision and merger of parties within that legislature, it must within 30 days after such change—\n(i) determine, in accordance with the national legislation referred to in paragraph (a), how many of each party's delegates are to be permanent delegates and how many are to be special delegates; and\n(ii) appoint the permanent delegates in accordance with the nominations of the parties.]"
+      , "(3) Permanent delegates are appointed for a term that expires—\n(a) immediately before the first sitting of the provincial legislature after its next election[; or\n(b) on the day before the appointment of permanent delegates in accordance with section 61(2)(b)(ii) takes effect]."
+      , "[Subject to Schedule 6A, a] A provincial legislature consists of women and men elected as members in terms of an electoral system that—"
+      , "(3) A person loses membership of a provincial legislature if that person—\n(a) ceases to be eligible;\n(b) is absent from the legislature without permission in circumstances for which the rules and orders of the legislature prescribe loss of membership; or\n(c) ceases to be a member of the party that nominated that person as a member of the legislature[, unless that member has become a member of another party in accordance with Schedule 6A]."
+      , "3. If the competing surpluses envisaged in item 2 are equal, the undistributed delegates in the delegation must be allocated to the party or parties[, including any merged party as contemplated in section 61(2)(b),] with the same surplus in the sequence [of votes recorded, starting with the party or merged party which recorded] from the highest to the lowest number of votes[, including combined votes in the case of a merged party,] that have been recorded for those parties during the last election for the provincial legislature concerned[, but if any of the parties with the same surplus—\n(a) came into existence on account of changes of party membership or subdivision of parties within that legislature as contemplated in section 61(2)(b); and\n(b) did not participate in the last election for the provincial legislature concerned, the legislature must allocate the undistributed delegates in the delegation to the party or parties with the same surplus in a manner which is consistent with democracy]."
+      , "4. If more than one party with the same surplus recorded the same number of votes during the last election for the provincial legislature concerned, the legislature concerned must allocate the undistributed delegates in the delegation to the party or parties with the same surplus in a manner which is consistent with democracy."
+      , "Schedule 6A to the Constitution is hereby repealed."
+      , "[Subject to Schedule 6A, the] The National Assembly consists of no fewer than 350 and no more than 400 women and men elected as members in terms of an electoral system that—"
+      , "(3) A person loses membership of the National Assembly if that person—\n(a) ceases to be eligible;\n(b) is absent from the Assembly without permission in circumstances for which the rules and orders of the Assembly prescribe loss of membership; or\n(c) ceases to be a member of the party that nominated that person as a member of the Assembly[, unless that member has become a member of another party in accordance with Schedule 6A]."
+      , "[Subject to Schedule 6A, a] A Municipal Council consists of—"
+      , "(3) Vacancies in a Municipal Council must be filled in terms of national legislation."
+      , "Schedule 6B to the Constitution is hereby repealed."
+      , "Map No. 4 of Schedule 1 to Notice 1998 of 2005"
+      , "Map No. 4 in Notice 1490 of 2008"
+      , "Map No. 5 of Schedule 1 to Notice 1998 of 2005"
+      , "Map No. 5 in Notice 1490 of 2008"
+      ] := rfl
+
 end SouthAfricaConstitution

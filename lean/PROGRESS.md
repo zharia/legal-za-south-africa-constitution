@@ -4527,3 +4527,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - The corrected DOJ R35 PDF is readable through the `www.justice.gov.za` host variant and confirms the operative commencement date of 23 August 2013 in GG 36774.
 - The non-`www` host timed out in the hash runner; updated the source manifest and commencement hash register to the `www` URL for the next retrieval attempt.
 - No commencement-date change; only the source URL host variant changed.
+
+
+## 23 December 2026 — Fourteenth to Sixteenth Amendment literal payload tranche
+
+- Added a 15-entry Lean source-payload register for selected A14, A15 and A16 replacement/insertion/repeal text.
+- A14 coverage: sections 61(2), 62(3), 105(1), 106(3), Schedule 3 Part B items 3 and 4, and Schedule 6A repeal.
+- A15 coverage: sections 46(1), 47(3), 157(1), 158(3), and Schedule 6B repeal. The A15 section 157 text deliberately preserves its printed Schedule 6A reference.
+- A16 coverage: old/new map reference strings for Gauteng Map 4 and North West Map 5.
+- Added theorem `fourteenth_fifteenth_sixteenth_exact_source_payloads` and made the amendment-register CI guard require it.
+- The A14 Schedule 3 item 3 text was checked against the official Gazette page image to resolve OCR punctuation. The theorem proves equality to the authored literal register; independent PDF extraction automation remains outstanding.
