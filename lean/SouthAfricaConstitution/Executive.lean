@@ -151,7 +151,8 @@ def section86_schedule3_presidential_single_candidate_process :
     Schedule3NominationFormalities.signatureRouteValid,
     Schedule3CoveredElection.forum,
     ElectionNomination.valid,
-    Schedule3SingleCandidateElection.valid]
+    Schedule3SingleCandidateElection.valid,
+    section86_schedule3_presidential_single_candidate_process]
 
 /-- Schedule 3 Part A item 9: the Chief Justice's rules cover meeting
 procedure, presiding/assistance duties, nomination forms and voting, and
