@@ -4359,3 +4359,10 @@ The final documentation corrections were also verified by [CI 51340942794](https
 - Flagged the Sixth Act's commencement wording and the Eleventh Act's OCR/section-numbering ambiguity for page-image verification.
 - Exact replacement-text concordances, Lean declaration links, mechanical equality tests and PDF hashes remain open. No source transcription or Lean declaration changed.
 - The prior commit's Lean and deployment workflows passed; CI for this documentation tranche remains to be run.
+
+
+### Source-image verification correction — 23 December 2026
+
+- Inspected the Sixth Amendment's final Gazette page image: section 21 contains only the short title; the Act has no express commencement clause despite the compound section heading. Corrected the A06 commencement record accordingly.
+- Inspected the Eleventh Amendment page images: confirmed the s 100 amendment is section 2, the s 103 amendment section 3, the s 139 substitution section 4 and proclamation commencement section 5. Removed the OCR-based numbering uncertainty.
+- Updated the concordance, source manifest, progress log and audit report. The current documentation increment has not yet been verified by CI.
