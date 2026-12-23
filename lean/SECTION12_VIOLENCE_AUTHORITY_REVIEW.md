@@ -32,3 +32,19 @@ Section 12(1)(c) protects everyone against all forms of violence from public or 
 - Identify the source/currency and fact-specific evidence required before any clause-level legal acceptance.
 
 No clause status is promoted by this authority review or by Lean compilation.
+
+
+## Section 12(1)(a)–(b): liberty deprivation and detention without trial
+
+- *Smit v Minister of Justice and Correctional Services* [2020] ZACC 29, paras 99–102: section 12(1)(a) and (b) are distinct, individually capable rights. Section 12(1)(a) has substantive and procedural facets, both of which must be satisfied.
+- *Lawyers for Human Rights v Minister of Home Affairs* [2017] ZACC 22, paras 32–34: substantive protection requires a rational connection to an objectively determinable legitimate purpose and a just cause; the detention-without-trial guarantee must be read against the history of administrative detention and exclusion of meaningful judicial control.
+- *De Klerk v Minister of Police* [2019] ZACC 32, paras 62 and 130–160: deprivation by arrest and detention must be substantively justified; section 35(1)(d)–(f) impose distinct duties concerning prompt court appearance, charging/reasons/release and release where the interests of justice permit. A remand order is not automatically conclusive of just cause.
+- *Zealand v Minister for Justice and Constitutional Development* [2008] ZACC 3, paras 34–46: the existence of remand orders does not itself establish that the particular deprivation of freedom is substantively justified.
+
+### Modelling boundaries
+
+The Section 12(1)(a) model records substantive and procedural facets as conjunctive, with purpose, rational connection and just cause separate. It does not reduce procedural fairness to the mere existence of a court order.
+
+The Section 12(1)(b) model does not equate every pre-trial detention with detention without trial. It keeps the legal characterisation, pending criminal process, judicial oversight and section 35 safeguards separate. The current model does not decide whether a particular detention regime meets those requirements.
+
+Section 12(1)(a) and (b) remain distinct clause rows and both remain PARTIAL / HISTORICAL_SOURCE_ONLY.
