@@ -4640,3 +4640,8 @@ Section 19 now has a clause-specific Lean model that distinguishes citizen polit
 ## 23 December 2026 — Section 20 citizenship protection
 
 Section 20 now has a citizen-indexed Lean prohibition on deprivation of citizenship, with a theorem projecting the rule to every citizen. The Chapter 2 clause audit and remediation queue record the provision and its remaining gaps. This is source-level formalisation only; the current Citizenship Act, acquisition/renunciation distinctions, legal meaning of deprivation, precedent, remedies and fact-specific application remain open. The row remains PARTIAL/OPEN and HISTORICAL_SOURCE_ONLY. Exact-head Lean CI is pending.
+
+
+## 23 December 2026 — Section 21 movement and residence rights
+
+Section 21 now has a six-component Lean catalogue with proofs of source order and distinctness. The model distinguishes rights held by everyone from those expressly held by citizens, including the right to a passport. The Chapter 2 audit and remediation queue record the provision. The model remains PARTIAL/OPEN and HISTORICAL_SOURCE_ONLY pending current citizenship, immigration, passport and travel-law reconciliation, doctrinal analysis, limitation rules, remedies and fact-specific application. Exact-head CI is pending.
