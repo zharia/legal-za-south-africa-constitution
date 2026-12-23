@@ -809,6 +809,8 @@ theorem section12_2c_section11_authorisation_does_not_replace_section71_consent 
     treatingProviderPriorWrittenAuthorisationForSection11 := True
     establishmentHeadPriorWrittenAuthorisationForSection11 := True
     ethicsCommitteeOrDelegatePriorWrittenAuthorisationForSection11 := True
+    researchEthicsWaiverOfConsentApproved := False
+    alternativeConsentFormatApprovedByResearchEthicsCommittee := False
   }, ?_⟩
   simp [Section12ExperimentConsentAssessment.section11AuthorisationRecorded,
     Section12ExperimentConsentAssessment.section71CoreRequirementsRecorded]
