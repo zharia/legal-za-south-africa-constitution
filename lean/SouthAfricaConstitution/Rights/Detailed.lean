@@ -690,7 +690,10 @@ theorem section12_2b_absence_of_consent_is_not_the_entire_justification_analysis
     section36Assessment := section12IllustrativeJustifiedLimitationAssessment
   }, ?_⟩
   simp [Section12BodilySecurityControlAssessment.primaFacieInterference,
-    Section12BodilySecurityControlAssessment.justifiedLimitation]
+    Section12BodilySecurityControlAssessment.justifiedLimitation,
+    LimitationAssessment.permitted,
+    section12IllustrativeJustifiedLimitationAssessment,
+    section12IllustrativeUnjustifiedLimitationAssessment]
 
 theorem section12_2b_lawful_basis_alone_does_not_establish_justification :
     ∃ a : Section12BodilySecurityControlAssessment,
@@ -707,7 +710,10 @@ theorem section12_2b_lawful_basis_alone_does_not_establish_justification :
     section36Assessment := section12IllustrativeUnjustifiedLimitationAssessment
   }, ?_⟩
   simp [Section12BodilySecurityControlAssessment.primaFacieInterference,
-    Section12BodilySecurityControlAssessment.justifiedLimitation]
+    Section12BodilySecurityControlAssessment.justifiedLimitation,
+    LimitationAssessment.permitted,
+    section12IllustrativeJustifiedLimitationAssessment,
+    section12IllustrativeUnjustifiedLimitationAssessment]
 
 theorem section12_2_experiment_requires_informed_consent_protection
     {Person : Type} (r : Section12UniversalGuarantees Person)
