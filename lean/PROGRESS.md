@@ -1,3 +1,11 @@
+## 23 December 2026 — Section 17 assembly and petition rights
+
+- Added a four-constructor activity type for assembling, demonstrating, picketing and presenting petitions, preserving source order and proving distinctness.
+- Added a person-indexed conditional entitlement: the activity must be peaceful and unarmed. Both conditions remain separate inputs.
+- Added proofs that every activity is covered and that neither condition is redundant. The model does not turn failure of a section 17 condition into a blanket conclusion of illegality under other law.
+- Reconciled the missing section 17 entry in the Chapter 2 clause audit and remediation queue (source: `en/02.md:90`). The row remains OPEN pending doctrine, current-law reconciliation, evidential application and CI.
+- Code commit: `0fa73b1f545a0180086ebd33c0d37f4765429852`. Exact-head Lean CI not yet confirmed.
+
 ## 23 December 2026 — Section 14 limitation route
 
 - Added `Section14PrivacyInterferenceAssessment`, separating an established interference with a protected privacy interest, legal authority, and the section 36 justification assessment.
