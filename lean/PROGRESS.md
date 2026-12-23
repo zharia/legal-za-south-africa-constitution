@@ -1,3 +1,12 @@
+## 23 December 2026 — Section 1 constitutional-text formalisation
+
+- Added `Section1RepublicText`, a typed representation of the opening constitutional identity rule. It preserves the three distinct predicates (one Republic, sovereign Republic, democratic Republic) and the four founding-value groups as an ordered nested structure.
+- Added machine-checked results that a faithful model preserves the four-group ordering, the 3/2/2/7 group sizes, the complete fourteen-value enumeration and the absence of unenumerated values in that catalogue.
+- Updated the Chapter 1 audit and remediation queue to point to the new declarations and to distinguish textual formalisation from the remaining interpretive work on open-textured founding values.
+- Deliberately did not relabel the five section 1 source rows as complete merely because declarations exist. The wider audit/status system still conflates textual encoding, semantic validation and legal-currency review; that distinction must be corrected before the 1,555-row backlog can be reported honestly.
+- This is the first substantive tranche of the required whole-Constitution formalisation, not completion of Chapter 1 and not a claim that the Constitution is fully formalised. The work target remains every operative provision, unnumbered operative span, Preamble element and Schedule, with amendment/commencement state tracked separately.
+- Validation: Lean CI is triggered by the code commit; exact-head results will be recorded after the workflow completes.
+
 ## 23 December 2026 — A04/A05 Gazette source reconciliation
 
 - Compared all four A04/A05 replay effects with the official Gazette PDFs for Acts 3 and 2 of 1999.
