@@ -3125,6 +3125,7 @@ structure NationalProvincialConflictTest where
   necessaryToPromoteEqualOpportunityOrServiceAccess : Prop
   necessaryToProtectEnvironment : Prop
   aimedAtPreventingUnreasonableProvincialAction : Prop
+  aimedAtPreventingUnreasonableProvincialAction : Prop
   provincialActionPrejudicesEconomicHealthOrSecurityInterests : Prop
   provincialActionImpairsNationalEconomicPolicy : Prop
   lawMadeUnderActOfParliamentOrProvincialAct : Prop
@@ -3317,14 +3318,14 @@ structure LegislativeConflict where
   ground : NationalLegislationPrecedenceGround
   provincialIndividualRegulationIneffective : Prop
   nationalUniformityRequiresNormsFrameworksOrPolicies : Prop
-  nationalSecurityMaintained : Prop
-  economicUnityMaintained : Prop
-  commonMarketMobilityProtected : Prop
-  crossBoundaryEconomicActivityPromoted : Prop
-  equalOpportunityOrGovernmentServiceAccessPromoted : Prop
-  environmentalProtectionRequired : Prop
-  preventsUnreasonablePrejudiceToEconomicHealthOrSecurityInterests : Prop
-  preventsImpedimentToNationalEconomicPolicy : Prop
+  necessaryForNationalSecurity : Prop
+  necessaryForEconomicUnity : Prop
+  necessaryToProtectCommonMarketMobility : Prop
+  necessaryToPromoteCrossBoundaryEconomicActivity : Prop
+  necessaryToPromoteEqualOpportunityOrServiceAccess : Prop
+  necessaryToProtectEnvironment : Prop
+  provincialActionPrejudicesEconomicHealthOrSecurityInterests : Prop
+  provincialActionImpairsNationalEconomicPolicy : Prop
   ncopDecisionReached : Prop
   ncopApprovalObtained : Prop
   lawReferredToNCOP : Prop
@@ -3343,16 +3344,16 @@ def LegislativeConflict.groundApplies
       c.provincialIndividualRegulationIneffective
   | .nationalUniformityAndNormsFrameworksOrPoliciesRequired =>
       c.nationalUniformityRequiresNormsFrameworksOrPolicies
-  | .nationalSecurity => c.nationalSecurityMaintained
-  | .economicUnity => c.economicUnityMaintained
-  | .commonMarketMobility => c.commonMarketMobilityProtected
-  | .crossBoundaryEconomicActivity => c.crossBoundaryEconomicActivityPromoted
+  | .nationalSecurity => c.necessaryForNationalSecurity
+  | .economicUnity => c.necessaryForEconomicUnity
+  | .commonMarketMobility => c.necessaryToProtectCommonMarketMobility
+  | .crossBoundaryEconomicActivity => c.necessaryToPromoteCrossBoundaryEconomicActivity
   | .equalOpportunityOrAccessToGovernmentServices =>
-      c.equalOpportunityOrGovernmentServiceAccessPromoted
-  | .environmentalProtection => c.environmentalProtectionRequired
+      c.necessaryToPromoteEqualOpportunityOrServiceAccess
+  | .environmentalProtection => c.necessaryToProtectEnvironment
   | .unreasonableProvincialPrejudiceToOtherProvinceOrCountry =>
-      c.preventsUnreasonablePrejudiceToEconomicHealthOrSecurityInterests
-  | .impedesNationalEconomicPolicy => c.preventsImpedimentToNationalEconomicPolicy
+      c.provincialActionPrejudicesEconomicHealthOrSecurityInterests
+  | .impedesNationalEconomicPolicy => c.provincialActionImpairsNationalEconomicPolicy
 
 def LegislativeConflict.ncopApprovalCondition
     (c : LegislativeConflict) : Prop :=
@@ -3378,9 +3379,21 @@ def LegislativeConflict.subsection2GroundApplies
 
 def LegislativeConflict.subsection3GroundApplies
     (c : LegislativeConflict) : Prop :=
+  c.aimedAtPreventingUnreasonableProvincialAction ∧
   c.groundApplies ∧
   (c.ground = .unreasonableProvincialPrejudiceToOtherProvinceOrCountry ∨
     c.ground = .impedesNationalEconomicPolicy)
+
+theorem section146_3_legislative_conflict_requires_unreasonable_action_purpose
+    (c : LegislativeConflict) (h : c.subsection3GroundApplies) :
+    c.aimedAtPreventingUnreasonableProvincialAction := h.1
+
+theorem section146_3_legislative_conflict_requires_listed_provincial_harm
+    (c : LegislativeConflict) (h : c.subsection3GroundApplies) :
+    c.provincialActionPrejudicesEconomicHealthOrSecurityInterests ∨
+      c.provincialActionImpairsNationalEconomicPolicy := by
+  rcases h with ⟨_, hGround, hKind⟩
+  cases c.ground <;> simp_all [LegislativeConflict.groundApplies]
 
 def LegislativeConflict.nationalLawPrevails
     (c : LegislativeConflict) : Prop :=
