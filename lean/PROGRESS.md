@@ -3501,8 +3501,13 @@ Their eventual retirement requires a repository-wide consumer audit and
 migration of any remaining users; they are not used by the migrated
 clause-specific wrappers.
 
-The Lean build and deployment pre-check for this tranche are pending. No
-deployment is claimed.
+The first wrapper-migration build exposed a declaration-order/parser defect;
+that defect was corrected in the follow-up source commit. The corrected
+implementation passed the full Lean build and configured repository guards
+on 23 December 2026 (workflow run
+[51260098765](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51260098765)).
+The deployment workflow is tracked separately; this build result does not
+establish deployment.
 
 ## 23 December 2026 — Section 9 evidence-boundary cases
 
@@ -3513,6 +3518,17 @@ non-transfer theorem recording that fairness on a distinct ground does not
 rebut an unfairness finding already established on another ground.
 
 The clause-specific Section 9(3) and 9(4) wrappers have also been migrated
-to the evidence-bearing actor-bound claim. CI for the wrapper migration and
-this boundary tranche remains pending.
+to the evidence-bearing actor-bound claim. The corrected wrapper migration and boundary tranche passed the full Lean
+build and configured repository guards in workflow run
+[51260098765](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51260098765).
 
+
+## 23 December 2026 — Section 9 migration repair, full verification and consumer audit
+
+The first build of commit `82609b895685e53c731a0afb5363dfe4c697b0ab` failed because two evidence-wrapper theorem declarations preceded the wrapper structures they referenced; an orphaned documentation comment also caused a parser error. Moved the theorem declarations below both structures and attached the section 8(2) comment to its intended theorem. The repair is committed as `8b713c263e16c44b0ad71736b4f0de1783cd5ecc`.
+
+The full Lean workflow passed on the repaired commit: [workflow 51260098765](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51260098765). All 37 Lake build jobs completed; the Section 9 `Rights` module compiled. The workflow also ran the theorem-dependency guard, pinned-source checks, chapter/clause audit validators, amendment replay and schedule coverage checks, generated-report reproducibility checks, and the Lean placeholder scan. All configured checks passed.
+
+A repository-wide audit enumerated all 17 Lean source files and searched the 16 modules outside `Rights.lean` for the old actor-bound and integrated claim types and the migrated clause wrappers. No external Lean-module consumers were found. The old `Section9ActorBoundGroundedClaim` and `Section9IntegratedGroundAssessment` remain inside `Rights.lean` as compatibility representations and to preserve their historical theorem anchors; the clause-specific wrappers no longer consume them. Their removal is not required for the canonical wrapper path and is deferred until a separate internal API/declaration audit is complete.
+
+The theorem-dependency map and source comments now describe the migrated path accurately. The three Section 9 clause-wrapper, evidence-boundary and ground-assessment migration items are verified at the Lean/CI level. All five Section 9 clause audit records remain PARTIAL / HISTORICAL_SOURCE_ONLY: formal compilation does not complete authority review, PEPUDA currency, evidential assessment, factual application, section 36 analysis or legal acceptance. No deployment or legal certification is claimed.
