@@ -105,3 +105,12 @@ The HPA is not a universal health-professions statute. The following Acts are se
 - Sources: [official Act and commencement summary](https://www.gov.za/documents/associated-health-service-professions-act-20-mar-2015-1128); [official notices index](https://www.gov.za/documents/notices?order=title&page=81&sort=asc); [section 15/16 text, secondary reproductions](https://source.acts.co.za/allied-health-professions-act-1982/16_allied_health_professions.php); [NHI Act, ss 58–59 and Schedule](https://www.gov.za/documents/acts/national-health-insurance-act-20-2023-english-afrikaans-16-may-2024).
 
 **Boundary:** this initial mapping identifies registration and scope provisions and commencement anchors. It does not establish the present validity of individual registration requirements, professional scopes or restrictions, and it does not complete the subordinate-instrument or amendment ledger for any of the three Acts.
+
+
+### NHI Act commencement status after the November 2026 Constitutional Court judgment
+
+The Constitutional Court dismissed both public-participation challenges to the NHI Act in *Board of Healthcare Funders NPC v Speaker of the National Assembly; Premier of the Western Cape Government v Chairperson of the NCOP* [2026] ZACC 44 (27 November 2026). The judgment addresses the legislative public-participation process under sections 59(1)(a), 72(1)(a) and 118(1)(a) of the Constitution. It does not itself bring the NHI Act into operation and does not determine the substantive constitutionality of the NHI scheme or the section 22 validity of the HPA/NHI-related professional regulation.
+
+The judgment records that the NHI Act had not been put into operation. Section 59 still requires a presidential commencement proclamation. The official gov.za Act record continues to state “To be proclaimed”. Accordingly, as at this audit date, the NHI Act Schedule amendments to HPA s 53 and Allied Health Professions Act s 38A remain enacted but not shown as operative. Recheck for a commencement proclamation before relying on this status in any later-date application.
+
+Primary sources: [Constitutional Court judgment [2026] ZACC 44](https://www3.saflii.org/za/cases/ZACC/2026/44.html); [official NHI Act page and commencement status](https://www.gov.za/documents/acts/national-health-insurance-act-20-2023-english-afrikaans-16-may-2024); [Presidency statement on the temporary delay pending the Court's judgment](https://www.gov.za/news/media-statements/presidency-national-health-insurance-act-litigation-24-feb-2026).
