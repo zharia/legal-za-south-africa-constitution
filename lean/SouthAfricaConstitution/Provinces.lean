@@ -1394,7 +1394,9 @@ def NationalProvincialConflictTest.provincialLawPrevails
     (c : NationalProvincialConflictTest) : Prop :=
   c.schedule4FunctionalArea ∧
     ¬ c.subsection2GroundApplies ∧
-    ¬ c.subsection3GroundApplies
+    ¬ c.subsection3GroundApplies ∧
+    (¬ c.lawMadeUnderActOfParliamentOrProvincialAct ∨
+      c.ncopApprovalCondition)
 
 /-- A substantive national-precedence ground exists, but an Act-based law
 has not obtained NCOP approval and the deemed-approval period has not run.
@@ -1409,7 +1411,8 @@ def NationalProvincialConflictTest.noPrecedenceEstablished
 
 def NationalProvincialConflictTest.rejectionReasonsTimely
     (c : NationalProvincialConflictTest) : Prop :=
-  c.ncopDecisionRejected → c.daysToForwardReasonsAfterRejection ≤ 30
+  (c.lawReferredToNCOP ∧ c.ncopDecisionRejected) →
+    c.daysToForwardReasonsAfterRejection ≤ 30
 
 def NationalProvincialConflictTest.necessityDisputeProperlyConsidered
     (c : NationalProvincialConflictTest) : Prop :=
@@ -1476,9 +1479,11 @@ theorem section146_ncop_deemed_approval_after_thirty_days_without_decision
 
 theorem section146_rejection_reasons_due_within_thirty_days
     (c : NationalProvincialConflictTest)
+    (hReferred : c.lawReferredToNCOP)
     (hRejected : c.ncopDecisionRejected)
     (h : c.rejectionReasonsTimely) :
-    c.daysToForwardReasonsAfterRejection ≤ 30 := h hRejected
+    c.daysToForwardReasonsAfterRejection ≤ 30 :=
+  h ⟨hReferred, hRejected⟩
 
 theorem section146_court_gives_due_regard_to_ncop_on_subsection2c_dispute
     (c : NationalProvincialConflictTest)
@@ -1580,7 +1585,7 @@ def LegislativeConflict.nationalLawPrevails
 
 def LegislativeConflict.rejectionReasonsTimely
     (c : LegislativeConflict) : Prop :=
-  c.ncopDecisionRejected →
+  (c.lawReferredToNCOP ∧ c.ncopDecisionRejected) →
     c.ncopReasonsIfRejectedForwardedWithinDays ≤ 30
 
 def LegislativeConflict.necessityDisputeProperlyConsidered
@@ -1588,12 +1593,15 @@ def LegislativeConflict.necessityDisputeProperlyConsidered
   c.courtMustResolveNecessityDispute →
     c.courtGivesDueRegardToNCOPDecision
 
-/-- Section 146(5): the provincial rule is keyed to the absence of both
-subsection (2) and subsection (3) substantive grounds, not to the failure
-of the national law's separate NCOP approval condition. -/
+/-- Section 146(5) is keyed to the absence of both subsection (2) and
+subsection (3) substantive grounds. Section 146(6) separately limits the
+prevalence of a law made under an Act of Parliament or provincial Act to one
+approved by the NCOP; the model applies that condition to either level's law. -/
 def LegislativeConflict.provincialLawPrevails
     (c : LegislativeConflict) : Prop :=
-  ¬ c.subsection2GroundApplies ∧ ¬ c.subsection3GroundApplies
+  ¬ c.subsection2GroundApplies ∧ ¬ c.subsection3GroundApplies ∧
+    (¬ c.lawMadeUnderActOfParliamentOrProvincialAct ∨
+      c.ncopApprovalCondition)
 
 /-- Sections 148–150: unresolved conflict, temporary inoperability and
 conflict-avoiding interpretation are conditional judicial rules. Section 149
@@ -3056,7 +3064,15 @@ theorem section146_5_provincial_law_prevails_only_when_subsections_2_and_3_do_no
     (h : c.provincialLawPrevails) :
     c.schedule4FunctionalArea ∧
       ¬ c.subsection2GroundApplies ∧
-      ¬ c.subsection3GroundApplies := h
+      ¬ c.subsection3GroundApplies :=
+  ⟨h.1, h.2.1, h.2.2.1⟩
+
+theorem section146_6_act_based_provincial_law_precedence_requires_ncop_approval
+    (c : NationalProvincialConflictTest)
+    (h : c.provincialLawPrevails)
+    (hActBased : c.lawMadeUnderActOfParliamentOrProvincialAct) :
+    c.ncopApprovalCondition :=
+  (h.2.2.2.resolve_left (by assumption))
 
 /-- An Act-based national law with an established section 146(2) ground
 but no NCOP approval and no deemed approval does not automatically confer
