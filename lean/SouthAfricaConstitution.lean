@@ -383,6 +383,51 @@ def Section2ConstitutionalObligation.compliant
     (o : Section2ConstitutionalObligation) : Prop :=
   o.obligationImposedByConstitution → o.obligationFulfilled
 
+/--
+A complete abstract statement of section 2's three distinct limbs:
+constitutional supremacy, invalidity of inconsistent law or conduct, and
+fulfilment of constitutional obligations. Consistency predicates are inputs
+from substantive constitutional models; this structure does not decide them
+by string matching.
+-/
+structure Section2SupremacyRule where
+  constitutionIsSupremeLaw : Prop
+  lawConsistentWithConstitution : Prop
+  inconsistentLawIsInvalid : Prop
+  conductConsistentWithConstitution : Prop
+  inconsistentConductIsInvalid : Prop
+  constitutionalObligationsFulfilled : Prop
+
+def Section2SupremacyRule.valid (r : Section2SupremacyRule) : Prop :=
+  r.constitutionIsSupremeLaw ∧
+  (¬ r.lawConsistentWithConstitution → r.inconsistentLawIsInvalid) ∧
+  (¬ r.conductConsistentWithConstitution → r.inconsistentConductIsInvalid) ∧
+  r.constitutionalObligationsFulfilled
+
+theorem section2_supremacy_rule_retains_all_three_limbs
+    (r : Section2SupremacyRule) (h : r.valid) :
+    r.constitutionIsSupremeLaw ∧
+    (¬ r.lawConsistentWithConstitution → r.inconsistentLawIsInvalid) ∧
+    (¬ r.conductConsistentWithConstitution → r.inconsistentConductIsInvalid) ∧
+    r.constitutionalObligationsFulfilled := h
+
+theorem section2_inconsistent_law_invalid_in_complete_rule
+    (r : Section2SupremacyRule) (h : r.valid)
+    (hinconsistent : ¬ r.lawConsistentWithConstitution) :
+    r.inconsistentLawIsInvalid :=
+  h.2.1 hinconsistent
+
+theorem section2_inconsistent_conduct_invalid_in_complete_rule
+    (r : Section2SupremacyRule) (h : r.valid)
+    (hinconsistent : ¬ r.conductConsistentWithConstitution) :
+    r.inconsistentConductIsInvalid :=
+  h.2.2.1 hinconsistent
+
+theorem section2_obligation_fulfilment_is_independent_limb
+    (r : Section2SupremacyRule) (h : r.valid) :
+    r.constitutionalObligationsFulfilled :=
+  h.2.2.2.2
+
 
 /-! ## Chapter 1: founding provisions beyond the founding-value catalogue -/
 
