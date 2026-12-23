@@ -5657,3 +5657,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - An initial attempt to add them as numbered audit/queue rows correctly failed the Chapter 7 validator's exact indexed-clause count. Removed those two misclassified rows. Their substantive Lean models and unnumbered-text reconciliations remain intact: section 161 is `MODEL_SCOPE_RECONCILED` and section 164 is `MODEL_SCOPE_RECONCILED`.
 - The dedicated unnumbered-text register is the correct audit surface for these provisions; do not re-add them as numbered clauses. Chapter 7 numbered-clause audit and remediation queue remain aligned at 103 records, while the full Chapter 7 source register also accounts for the two unnumbered operative provisions.
 - Cleanup commits: audit `d6fee881ea1ce1936a1b616969322e257f7fbb24`; queue `ef379da1cf18ae63d6511aa79a2f6b7982935584`. Exact-head CI pending.
+
+
+## 23 December 2026 — Section 162: preserve the distinction between a necessary and sufficient condition
+
+- A further semantic review identified that the first correction still overclaimed: defining `enforceable := published` would turn section 162(1)'s necessary publication precondition into a sufficient condition for enforceability under all law. The Constitution says a by-law may be enforced **only after** publication; it does not say publication alone resolves every other legal condition.
+- Replaced that definition with `publicationRuleSatisfied := enforcementOccurs → publishedInRelevantProvincialGazette`. The enforcement event is explicit. A published but inaccessible by-law can satisfy the subsection (1) publication rule while separately breaching subsection (3); this is not a theorem that it is enforceable overall. An attempted enforcement of an accessible but unpublished by-law violates subsection (1).
+- Updated the section 162(1) and (3) audit rows and synchronized all three remediation-queue records. This corrects both the earlier overstatement and the earlier mistaken accessibility-as-enforcement-precondition model.
+- Code commits: `898d2d1e99a555613a50c03f8d244168fa25aedb` and `22576a399530dc444c2234b9da3cbd93298c0745`. Audit commit: `4a6e45851b82adc6592c0183d8acf2dae5c06953`. Queue commit: `46e834e87e92bed324fb91706e944f9f66b54c40`. Exact-head CI pending.
