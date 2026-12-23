@@ -501,6 +501,13 @@ def JudicialRemoval.valid (r : JudicialRemoval) : Prop :=
       r.nationalAssemblyVotesForRemoval * 3 ≥
         r.totalNationalAssemblyMembers * 2) ∧
     r.presidentRemovesJudge) ∧
+  (r.presidentRemovesJudge →
+    r.removalResolutionAdopted ∧
+    r.JSCFindsIncapacityGrossIncompetenceOrGrossMisconduct ∧
+    (0 < r.totalNationalAssemblyMembers ∧
+      r.nationalAssemblyVotesForRemoval ≤ r.totalNationalAssemblyMembers ∧
+      r.nationalAssemblyVotesForRemoval * 3 ≥
+        r.totalNationalAssemblyMembers * 2)) ∧
   (r.presidentSuspendsJudge →
     r.JSCProcedurePending ∧ r.JSCAdvisesSuspension)
 
@@ -1027,6 +1034,39 @@ theorem section177_suspension_requires_jsc_procedure_and_advice
     (r : JudicialRemoval) (h : r.valid)
     (hSuspend : r.presidentSuspendsJudge) :
     r.JSCProcedurePending ∧ r.JSCAdvisesSuspension := h.2 hSuspend
+
+
+
+/-- Section 177(1)'s "only if" also excludes presidential removal without
+the qualifying Assembly resolution and the JSC finding. -/
+theorem section177_president_cannot_remove_without_constitutional_predicates
+    (r : JudicialRemoval) (h : r.valid)
+    (hRemoval : r.presidentRemovesJudge) :
+    r.removalResolutionAdopted ∧
+      r.JSCFindsIncapacityGrossIncompetenceOrGrossMisconduct ∧
+      (0 < r.totalNationalAssemblyMembers ∧
+        r.nationalAssemblyVotesForRemoval ≤ r.totalNationalAssemblyMembers ∧
+        r.nationalAssemblyVotesForRemoval * 3 ≥
+          r.totalNationalAssemblyMembers * 2) :=
+  h.2.1 hRemoval
+
+/-- Section 177(3) is discretionary: JSC advice and a pending procedure
+permit suspension but do not compel the President to suspend. -/
+def section177_advice_without_suspension : JudicialRemoval where
+  JSCFindsIncapacityGrossIncompetenceOrGrossMisconduct := False
+  nationalAssemblyVotesForRemoval := 0
+  totalNationalAssemblyMembers := 400
+  removalResolutionAdopted := False
+  presidentRemovesJudge := False
+  JSCProcedurePending := True
+  JSCAdvisesSuspension := True
+  presidentSuspendsJudge := False
+
+theorem section177_advice_does_not_compel_suspension :
+    section177_advice_without_suspension.valid ∧
+      section177_advice_without_suspension.JSCAdvisesSuspension ∧
+      ¬ section177_advice_without_suspension.presidentSuspendsJudge := by
+  simp [JudicialRemoval.valid, section177_advice_without_suspension]
 
 /-- Section 178(1): the JSC's constitutionally specified membership
 numbers and provincial/opposition thresholds are preserved. -/
