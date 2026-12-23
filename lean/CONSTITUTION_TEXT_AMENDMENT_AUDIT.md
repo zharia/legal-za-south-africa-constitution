@@ -60,14 +60,14 @@ The current register records eighteen enacted constitutional amendment instrumen
 ## Remaining work — ordered
 
 ### A. Establish the authoritative textual inputs
-- [ ] Inventory the exact Gazette PDF and official source URL for each of the eighteen enacted Amendment Acts.
-- [ ] Record a cryptographic hash and repository blob identity for each Act, commencement proclamation, erratum and relevant schedule/map attachment.
-- [ ] Reconcile the official consolidated constitutional text with the pinned historical corpus, using the signed original Constitution and amendment Acts as the textual source chain.
-- [ ] Record any official consolidated-text omission, stale transcription, numbering defect or language-version discrepancy without silently changing the pinned corpus.
+- [x] Inventory official primary-source URLs and Gazette identities for all eighteen enacted Amendment Acts in `AMENDMENT_SOURCE_MANIFEST.tsv`; the Fourth and Fifth Act source bytes still require re-fetch.
+- [ ] Record a cryptographic hash and repository blob identity for each Act, commencement proclamation, erratum and relevant schedule/map attachment; the manifest now records exact source URLs but hashes remain uncomputed.
+- [x] Compare available official/annotated constitutional text sources against the pinned corpus and record why none is a demonstrated post-Eighteenth-Amendment consolidated text (`CURRENT_TEXT_SOURCE_RECONCILIATION.md`).
+- [x] Record the identified stale constitutional text sources and preserve the pinned corpus unchanged.
 - [ ] Determine the precise source status of every official-language version used by the project; do not assume that an English text file is a verified translation of every other version.
 
 ### B. Complete the chronological textual replay
-- [ ] For each replay effect, verify the exact amending section and exact constitutional target (section, subsection, paragraph, schedule item or annexure).
+- [ ] For each of the 101 replay effects, verify the exact amending section and exact constitutional target (section, subsection, paragraph, schedule item or annexure); the Eighteenth Amendment section 6 effects now have a separate concordance.
 - [ ] Reconstruct each target's text in chronological order, including interactions where a later Act amends, deletes, renumbers or repeals an earlier amendment's target.
 - [ ] Verify all commencement clauses and proclamations, including staggered dates and any provisions commencing on publication.
 - [ ] Extract and model express transitional, savings, validation, repeal and consequential provisions from each Amendment Act.
@@ -101,3 +101,14 @@ This confirms that the repository must not replace its pinned historical corpus 
 
 Source inspected: Department of Justice, *The Constitution of the Republic of South Africa, 1996* (2026 anniversary PDF), pages 2 and 8:
 https://justice.gov.za/constitution/docs/30y-2026/SAConstitution-30yearsAnniversary-Eng-2026.pdf
+
+
+## 23 December 2026 — source inventory and section 6 concordance tranche
+
+- Added `lean/AMENDMENT_SOURCE_MANIFEST.tsv` with one row for each of the eighteen enacted Amendment Acts, official primary-source URLs, Gazette identifiers/dates, commencement source/status fields, and explicit hash status. Hashes remain uncomputed; no hash value is fabricated.
+- Added `lean/CURRENT_TEXT_SOURCE_RECONCILIATION.md`. It distinguishes the 2021 DOJ chapter HTML, 2026 anniversary PDF, 2025 Juta annotated text, the 2026 DOJ amendment index, and the DOJ Acts index. The first three are not a demonstrated post-Eighteenth-Amendment consolidated text; the index is an instrument chronology rather than the consolidated text itself.
+- Added `lean/SECTION6_EIGHTEENTH_AMENDMENT_CONCORDANCE.md`, which compares the pinned section 6 wording with both exact replacement instructions in Act 3 of 2023 and records the resulting text for s 6(1) and s 6(5)(a). The historical source remains unchanged.
+- Verified the official DOJ amendments index lists First through Eighteenth Amendment Acts and links to the primary instrument PDFs. The DOJ chapter 1 page itself states text as at 5 July 2021 and retains the pre-amendment section 6 wording.
+- The official DOJ Acts index records Eighteenth Amendment commencement as 26 March 2026. The proclamation/erratum record separately gives signature 26 March and Gazette publication 26 June 2026. These remain separately recorded source facts; this audit makes no interpretive determination.
+- No source PDF hash could be computed in this tranche because binary downloads were unavailable in the working environment. The manifest records `NOT_COMPUTED` explicitly.
+- No constitutional source transcription or Lean declaration changed. The next tranche is exact source-byte/hash acquisition, commencement-instrument completion, and provision-by-provision concordance for the remaining amendment targets.
