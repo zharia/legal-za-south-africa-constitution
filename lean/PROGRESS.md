@@ -1,3 +1,11 @@
+
+
+## 23 December 2026 — Section 18 freedom of association
+
+- Added `Section18AssociationFreedom`, indexing the universal holder and the association parameter explicitly; proved the universal entitlement projection.
+- Kept the model at the level justified by the enacted sentence. It does not silently decide the positive/negative dimensions, statutory regulation, scope of protected associations, remedies or precedent.
+- Added section 18 to the Chapter 2 clause audit and remediation queue. The row remains OPEN and HISTORICAL_SOURCE_ONLY pending doctrinal/current-law analysis, factual application and exact-head CI.
+- Source: `en/02.md:92–94`. Lean compilation and CI are not claimed in this increment.
 ## 23 December 2026 — Section 17 assembly and petition rights
 
 - Added a four-constructor activity type for assembling, demonstrating, picketing and presenting petitions, preserving source order and proving distinctness.
