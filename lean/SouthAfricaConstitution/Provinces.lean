@@ -2196,6 +2196,7 @@ structure ProvincialLocalGovernmentIntervention where
   recoveryPlanPreparedUnderNationalLaw : Prop
   recoveryPlanBindsOnlyToExtentNecessary : Prop
   councilCannotOrDoesNotApproveNecessaryRecoveryLegislativeMeasures : Prop
+  municipalityCannotOrDoesNotOtherwiseImplementRecoveryPlan : Prop
   councilDissolvedForRecoveryPlan : Prop
   recoveryPlanAdministratorUntilNewCouncil : Prop
   recoveryPlanTemporaryBudgetOrRevenueOrOtherMeasuresApproved : Prop
@@ -2207,7 +2208,10 @@ structure ProvincialLocalGovernmentIntervention where
 
 def ProvincialLocalGovernmentIntervention.valid
     (i : ProvincialLocalGovernmentIntervention) : Prop :=
-  i.municipalityFailsExecutiveObligation ∧
+  ((i.directiveIssued ∨ i.responsibilityAssumed ∨
+      i.dissolvesCouncilUnderExceptionalCircumstances ∨
+      i.budgetOrRevenueApprovalFailure) →
+    i.municipalityFailsExecutiveObligation) ∧
   (i.directiveIssued → i.directiveDescribesFailureAndRequiredSteps) ∧
   (i.responsibilityAssumed →
     (i.maintainsNationalOrMinimumServiceStandards ∨
@@ -2235,11 +2239,12 @@ def ProvincialLocalGovernmentIntervention.valid
     i.municipalityAdmitsInabilityToMeetObligations) →
     i.recoveryPlanImposed ∧ i.recoveryPlanPreparedUnderNationalLaw ∧
     i.recoveryPlanBindsOnlyToExtentNecessary) ∧
-  (i.councilCannotOrDoesNotApproveNecessaryRecoveryLegislativeMeasures →
-    (i.councilDissolvedForRecoveryPlan ∧
+  ((i.councilCannotOrDoesNotApproveNecessaryRecoveryLegislativeMeasures →
+      i.councilDissolvedForRecoveryPlan ∧
       i.recoveryPlanAdministratorUntilNewCouncil ∧
-      i.recoveryPlanTemporaryBudgetOrRevenueOrOtherMeasuresApproved) ∨
-    (¬ i.councilDissolvedForRecoveryPlan ∧
+      i.recoveryPlanTemporaryBudgetOrRevenueOrOtherMeasuresApproved) ∧
+    ((¬ i.councilDissolvedForRecoveryPlan ∧
+      i.municipalityCannotOrDoesNotOtherwiseImplementRecoveryPlan) →
       i.provincialExecutiveAssumesRecoveryImplementation ∧
       i.recoveryImplementationLimitedToMunicipalInabilityOrNonImplementation)) ∧
   ((i.budgetOrRevenueApprovalFailure ∨
@@ -2403,8 +2408,12 @@ theorem section138_assignment_of_unrelated_function_is_invalid :
 /-- Section 139: explicit proof anchors for distinct intervention pathways
 and their notice, review, termination and recovery-plan safeguards. -/
 theorem section139_intervention_requires_municipal_executive_failure
-    (i : ProvincialLocalGovernmentIntervention) (h : i.valid) :
-    i.municipalityFailsExecutiveObligation := h.1
+    (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
+    (hInterventionRoute : i.directiveIssued ∨ i.responsibilityAssumed ∨
+      i.dissolvesCouncilUnderExceptionalCircumstances ∨
+      i.budgetOrRevenueApprovalFailure) :
+    i.municipalityFailsExecutiveObligation :=
+  h.1 hInterventionRoute
 
 theorem section139_directive_must_describe_failure_and_required_steps
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
@@ -2462,28 +2471,25 @@ and temporary-budget/revenue/other-measures requirements once the exact
 legislative-measure trigger is present and the Council is dissolved. -/
 theorem section139_recovery_plan_dissolution_requires_follow_on_measures
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
-    (hTrigger : i.councilCannotOrDoesNotApproveNecessaryRecoveryLegislativeMeasures)
-    (hDissolved : i.councilDissolvedForRecoveryPlan) :
-    i.recoveryPlanAdministratorUntilNewCouncil ∧
+    (hTrigger : i.councilCannotOrDoesNotApproveNecessaryRecoveryLegislativeMeasures) :
+    i.councilDissolvedForRecoveryPlan ∧
+      i.recoveryPlanAdministratorUntilNewCouncil ∧
       i.recoveryPlanTemporaryBudgetOrRevenueOrOtherMeasuresApproved := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, hRecoveryBranch, _, _⟩
-  rcases hRecoveryBranch hTrigger with hDissolvedBranch | hImplementationBranch
-  · exact ⟨hDissolvedBranch.2.1, hDissolvedBranch.2.2⟩
-  · exact False.elim (hImplementationBranch.1 hDissolved)
+  rcases h with ⟨_, _, _, _, _, _, _, _, hRecoveryRules, _, _⟩
+  exact hRecoveryRules.1 hTrigger
 
 /-- Section 139(5)(c): the non-dissolution implementation route requires
 provincial assumption of implementation and preserves the constitutional
 limit to the municipality's inability or failure to implement the plan. -/
 theorem section139_recovery_implementation_preserves_extent_limit
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
-    (hTrigger : i.councilCannotOrDoesNotApproveNecessaryRecoveryLegislativeMeasures)
-    (hNotDissolved : ¬ i.councilDissolvedForRecoveryPlan) :
+    (hNotDissolved : ¬ i.councilDissolvedForRecoveryPlan)
+    (hImplementationFailure :
+      i.municipalityCannotOrDoesNotOtherwiseImplementRecoveryPlan) :
     i.provincialExecutiveAssumesRecoveryImplementation ∧
       i.recoveryImplementationLimitedToMunicipalInabilityOrNonImplementation := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, hRecoveryBranch, _, _⟩
-  rcases hRecoveryBranch hTrigger with hDissolvedBranch | hImplementationBranch
-  · exact False.elim (hNotDissolved hDissolvedBranch.1)
-  · exact ⟨hImplementationBranch.2.1, hImplementationBranch.2.2⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, hRecoveryRules, _, _⟩
+  exact hRecoveryRules.2 ⟨hNotDissolved, hImplementationFailure⟩
 
 theorem section139_recovery_plan_requires_notice_within_seven_days
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
