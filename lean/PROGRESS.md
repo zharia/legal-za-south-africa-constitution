@@ -5032,3 +5032,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a theorem extracting that classification requirement and linked it to the section 160(3)–(4) audit records. This closes the remaining route by which a by-law could have been described as an ordinary question even though the separate validity predicate still imposed the stricter vote threshold.
 - The ordinary-question countermodel remains distinct from the attempted by-law vote using the same ballot; no by-law is modelled as an ordinary-majority decision.
 - Code commit: 782faf337ded89819ac72373317aed39df17a60c. Audit commit: d4044d075a6a33cc130952692e5aff6f74874f4e. Exact-head Lean CI pending.
+
+
+## 23 December 2026 — Section 160 by-law classification proof repair
+
+- The first build after strengthening the by-law predicate exposed one dependent proof projection in the concrete countermodel: after adding the explicit non-delegable classification conjunct, the proof still projected the old second conjunct as the numeric vote threshold.
+- Corrected the projection to the threshold's new position. The underlying model and all other Lean targets compiled in the preceding run; this was a dependent proof repair, not a change to the constitutional rule.
+- Code commit: ea75bce41845808a76ea54b84ee4a77f7de87250. Exact-head CI pending.
