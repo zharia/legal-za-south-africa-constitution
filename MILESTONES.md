@@ -4188,3 +4188,6 @@ Integrated CI [51338074704](https://github.com/zharia/legal-za-south-africa-cons
 
 
 The Nursing Act section 31 registration-gate model is verified by integrated Lean workflow [51338487330](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51338487330), on code commit `dba81ddddad90ea53762a8d250dda7b84a2d7d5f`. All 37 Lean jobs passed; the 33-authority register, 239 Chapter 2 records, 243 section records, 1,700 clause/text records, 1,555-entry remediation queue and 101 amendment replay also validated. The statutory model is bounded and does not determine the constitutionality of the nursing registration regime.
+
+
+The Pharmacy Act section 13 registration gate and section 14A first-time pharmacist community-service rules are now represented in Lean and passed integrated CI [51338907646](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51338907646). The full 37-job build and repository guards passed; the 33-authority register, 239 Chapter 2 records, 243 section records, 1,700 clause/text records, exact remediation parity and 101 amendment-replay effects validated. The Pharmacy Act remains only partially reconciled as current law.
