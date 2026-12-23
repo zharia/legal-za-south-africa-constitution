@@ -12,13 +12,14 @@ Do not claim the Constitution is fully formalised until every operative provisio
 
 - Repository: zharia/legal-za-south-africa-constitution
 - Branch: master
-- Latest substantive code commit in this continuation: 5b1c5ccd1c0ac1fad2eafb06c1bdbe0657db9a0b (section 85).
-- Latest audit commit in this continuation: 72fa109200081874abec2f9f24ae40a63fdeda10.
-- Latest remediation-queue commit in this continuation: 0cd3c18845376f657c8390292f5417c31ec4f895.
-- Latest progress-documentation commit: 35e8d817182d8a1925eb73fc4ba4df65f42a7752.
-- README/handoff commits: e3a31049caf9f177d3bbc7241e652e4a443e2088 and 713c41f47d6f2a93c7996899db04594cead67c3e.
-- Prior verified baseline: 1ed3b266e0cbc3a3d709841ba795314b21e23ff8; Lean workflow 51413110160 and deploy workflow 51413111527 passed.
-- A Lean run on the section 84 code before its proof-script correction failed (51415564144). The proof scripts were corrected in eec0587410284a8eabedf59a7aacf6afd1733082, then section 85 was added. **The exact-head CI for current section 85 code is pending and must be checked before claiming success.**
+- Latest substantive code commit in this continuation: f7894e0fd01a719f81e7d324e0903822f8f44e99 (section 86).
+- Latest audit commit: da867d84836043abd4981489c6e828f93706c009.
+- Latest remediation-queue commit: 87b6019cb5f19bbfa5cef07b79c0118f8ecb8b9e.
+- Latest progress-documentation commit: 2265a1e1335f309db8118cabef53f851cce56b0e.
+- Handoff and README links: handoff created at 713c41f47d6f2a93c7996899db04594cead67c3e; README linked at e3a31049caf9f177d3bbc7241e652e4a443e2088; handoff advanced at 033d84f661998ef5779f962796cd949df25dfed2.
+- Section 85 exact-head Lean CI passed: workflow 51416188470 on code commit 5b1c5ccd1c0ac1fad2eafb06c1bdbe0657db9a0b; deploy workflow 51416189790 also passed.
+- Section 86 exact-head Lean workflow 51416574626 was still in progress at the time this handoff was updated; deployment workflow 51416576328 succeeded. Check the final workflow conclusion before claiming section 86 verified.
+- A preceding section 84 build failed before proof-script correction (51415564144); the corrected code was included in the later successful section 85 run.
 - No claim of full constitutional formalisation is warranted.
 
 ## Work just completed
@@ -32,6 +33,17 @@ File: lean/SouthAfricaConstitution/Executive.lean
 - Added independence results showing that satisfying the Constitution-respect duty does not entail the unity/advancement duty, and vice versa.
 - Linked the declarations to all four clause rows in lean/CHAPTER5_CLAUSE_AUDIT.tsv and synchronized the matching Chapter 5 records in lean/CLAUSE_REMEDIATION_QUEUE.tsv.
 - The provision remains PARTIAL. Do not invent a closed test for evaluative concepts such as “national unity” or “that which will advance the Republic”. Identify relevant binding Constitutional Court interpretation and distinguish legal standard from evidence-dependent application.
+
+### Chapter 5 — section 86
+
+File: lean/SouthAfricaConstitution/Executive.lean
+
+- Corrected the election occasion: the ordinary election occurs at the first sitting after an Assembly election, while a vacancy election is a separate authorised occasion.
+- The 30-day deadline is conditional on a vacancy election; it is not imposed on the ordinary election.
+- Replaced an opaque presiding-authority Boolean with distinct predicates for the Chief Justice presiding and another judge presiding under the Chief Justice's designation.
+- Added theorem anchors and positive/negative examples for authorised occasion, Assembly-member eligibility, presiding authority, the 30-day vacancy deadline and the separate Schedule 3 Part A requirement.
+- Linked declarations to all three section 86 audit rows and synchronized all three remediation-queue entries.
+- Section 86 remains PARTIAL: Schedule 3 Part A's detailed nomination, voting, ballot and result mechanics are not yet itemised in the model. Exact-head CI pending at the time of this update.
 
 ### Chapter 5 — section 85
 
@@ -65,23 +77,25 @@ File: lean/SouthAfricaConstitution/Executive.lean
 
 ## Mandatory next task — start here
 
-### Task 1: Complete the substantive section 86 audit and strengthen its Lean model
+### Task 1: Finish the section 86 cross-reference by formalising Schedule 3 Part A election mechanics
+
+This is the immediate next task. Do not skip directly to section 87 while section 86's mandatory incorporated election procedure remains a single opaque Boolean.
 
 Relevant files:
-- Source: en/05.md, section 86.
-- Model: lean/SouthAfricaConstitution/Executive.lean, declarations PresidentialElection and section86_vacancy_election_within_thirty_days.
-- Audit: lean/CHAPTER5_CLAUSE_AUDIT.tsv, section 86 rows.
+- Constitutional source: locate the authoritative Schedule 3 Part A text using the repository's schedule/source manifest and schedule audit. Do not guess a path; follow the manifest's exact source-file reference.
+- Section 86 model: lean/SouthAfricaConstitution/Executive.lean, PresidentialElection and section86_* declarations.
+- Schedule 3 model: locate the existing Schedule 3 declarations and their import/dependency structure.
+- Audit: lean/CHAPTER5_CLAUSE_AUDIT.tsv, section 86 rows; the relevant schedule audit/register rows for Schedule 3 Part A.
 - Queue: lean/CLAUSE_REMEDIATION_QUEUE.tsv, chapter 5 / section 86.
-- Related procedure: Schedule 3 Part A; inspect its source and existing model rather than assuming the procedure is fully captured.
 
 Required work:
-1. Read the complete current text of section 86 and Schedule 3 Part A, and inspect all existing election-related Lean declarations and dependent theorems.
-2. Model separately: election by the National Assembly; election from among Assembly members; presiding officer (Chief Justice or designated judge); application of Schedule 3 Part A; and the special 30-day deadline when filling a presidential vacancy.
-3. Determine from the text whether first-sitting and vacancy election conditions are currently over-constrained or under-constrained. Do not impose the vacancy deadline on an ordinary first election, and do not treat the 30-day rule as a substitute for the prescribed election procedure.
-4. Add positive and negative countermodels for candidate eligibility, presiding authority, procedural compliance and vacancy timing. Ensure each countermodel changes only the relevant condition.
-5. Add direct theorem anchors for each operative clause and identify cross-references into Schedule 3 Part A.
-6. Update every section 86 audit row, synchronize the matching queue rows, add a dated entry to lean/PROGRESS.md and update this handoff with exact commits.
-7. Run whole-project Lean CI and repository guards on the exact resulting head; fix any failure before proceeding.
+1. Read the complete authoritative Schedule 3 Part A text and all amendments, and inspect the existing schedule source audit and Lean model.
+2. Replace the section 86 opaque schedule3PartAElectionProcedureApplied Boolean with a structured procedure record or a well-defined predicate over the actual Schedule 3 Part A stages.
+3. Formalise each operative stage: nomination, candidate acceptance/withdrawal if provided in the source, voting method, ballot requirements, counting, majority threshold, repeat ballot/elimination procedure, tie or deadlock rule, declaration of result, and presiding officer responsibilities. Include only stages actually required by the current constitutional text; do not invent procedural rules.
+4. Prove that a section 86 election satisfying the model follows Schedule 3 Part A and add countermodels violating each material stage. Keep election occasion, Assembly-member eligibility, vacancy deadline and presiding authority independent of the schedule mechanics.
+5. Reconcile amendments/commencement and ensure the schedule model is imported and built in the default project.
+6. Update Schedule 3 item-level audit and all section 86 clause audit rows; synchronize remediation queue; update lean/PROGRESS.md and this handoff.
+7. Run whole-project Lean CI and repository guards on the exact resulting head. Fix failures before proceeding to section 87.
 
 ## Ordered continuation after section 86
 
