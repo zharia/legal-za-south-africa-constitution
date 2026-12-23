@@ -1457,10 +1457,13 @@ structure ProvincialExecutiveCouncilGovernance where
   provincialLegislatureElectionHeld : Prop
   newlyElectedPremierHasAssumedOffice : Prop
   executiveCouncilContinues : Prop
+  nationalEthicsCodePrescribedByNationalLegislation : Prop
   compliesWithNationalEthicsCode : Prop
   undertakesNoOtherPaidWork : Prop
-  avoidsConflictAndInconsistentConduct : Prop
-  doesNotImproperlyEnrichSelfOrOthers : Prop
+  doesNotActInconsistentlyWithOffice : Prop
+  doesNotExposeToConflictOfInterestRisk : Prop
+  doesNotUsePositionForImproperBenefit : Prop
+  doesNotUseEntrustedInformationForImproperBenefit : Prop
 
 def ProvincialExecutiveCouncilGovernance.valid
     (c : ProvincialExecutiveCouncilGovernance) : Prop :=
@@ -1480,9 +1483,13 @@ def ProvincialExecutiveCouncilGovernance.valid
   ((c.provincialLegislatureElectionHeld ∧
       ¬ c.newlyElectedPremierHasAssumedOffice) →
     c.executiveCouncilContinues) ∧
+  c.nationalEthicsCodePrescribedByNationalLegislation ∧
   c.compliesWithNationalEthicsCode ∧
-  c.undertakesNoOtherPaidWork ∧ c.avoidsConflictAndInconsistentConduct ∧
-  c.doesNotImproperlyEnrichSelfOrOthers
+  c.undertakesNoOtherPaidWork ∧
+  c.doesNotActInconsistentlyWithOffice ∧
+  c.doesNotExposeToConflictOfInterestRisk ∧
+  c.doesNotUsePositionForImproperBenefit ∧
+  c.doesNotUseEntrustedInformationForImproperBenefit
 
 /-- Section 131: the Acting Premier hierarchy is conditional on absence,
 inability or vacancy, and preserves the statutory order of designation. -/
@@ -1573,10 +1580,13 @@ def section132_five_mec_council : ProvincialExecutiveCouncilGovernance where
   provincialLegislatureElectionHeld := False
   newlyElectedPremierHasAssumedOffice := False
   executiveCouncilContinues := False
+  nationalEthicsCodePrescribedByNationalLegislation := True
   compliesWithNationalEthicsCode := True
   undertakesNoOtherPaidWork := True
-  avoidsConflictAndInconsistentConduct := True
-  doesNotImproperlyEnrichSelfOrOthers := True
+  doesNotActInconsistentlyWithOffice := True
+  doesNotExposeToConflictOfInterestRisk := True
+  doesNotUsePositionForImproperBenefit := True
+  doesNotUseEntrustedInformationForImproperBenefit := True
 
 theorem section132_five_mec_council_is_valid :
     section132_five_mec_council.valid := by
@@ -1597,10 +1607,13 @@ def section132_four_mec_council : ProvincialExecutiveCouncilGovernance where
   provincialLegislatureElectionHeld := False
   newlyElectedPremierHasAssumedOffice := False
   executiveCouncilContinues := False
+  nationalEthicsCodePrescribedByNationalLegislation := True
   compliesWithNationalEthicsCode := True
   undertakesNoOtherPaidWork := True
-  avoidsConflictAndInconsistentConduct := True
-  doesNotImproperlyEnrichSelfOrOthers := True
+  doesNotActInconsistentlyWithOffice := True
+  doesNotExposeToConflictOfInterestRisk := True
+  doesNotUsePositionForImproperBenefit := True
+  doesNotUseEntrustedInformationForImproperBenefit := True
 
 theorem section132_four_mec_council_is_invalid :
     ¬ section132_four_mec_council.valid := by
@@ -1620,10 +1633,13 @@ def section132_eleven_mec_council : ProvincialExecutiveCouncilGovernance where
   provincialLegislatureElectionHeld := False
   newlyElectedPremierHasAssumedOffice := False
   executiveCouncilContinues := False
+  nationalEthicsCodePrescribedByNationalLegislation := True
   compliesWithNationalEthicsCode := True
   undertakesNoOtherPaidWork := True
-  avoidsConflictAndInconsistentConduct := True
-  doesNotImproperlyEnrichSelfOrOthers := True
+  doesNotActInconsistentlyWithOffice := True
+  doesNotExposeToConflictOfInterestRisk := True
+  doesNotUsePositionForImproperBenefit := True
+  doesNotUseEntrustedInformationForImproperBenefit := True
 
 theorem section132_eleven_mec_council_is_invalid :
     ¬ section132_eleven_mec_council.valid := by
@@ -1644,10 +1660,13 @@ def section132_non_legislator_mec_council : ProvincialExecutiveCouncilGovernance
   provincialLegislatureElectionHeld := False
   newlyElectedPremierHasAssumedOffice := False
   executiveCouncilContinues := False
+  nationalEthicsCodePrescribedByNationalLegislation := True
   compliesWithNationalEthicsCode := True
   undertakesNoOtherPaidWork := True
-  avoidsConflictAndInconsistentConduct := True
-  doesNotImproperlyEnrichSelfOrOthers := True
+  doesNotActInconsistentlyWithOffice := True
+  doesNotExposeToConflictOfInterestRisk := True
+  doesNotUsePositionForImproperBenefit := True
+  doesNotUseEntrustedInformationForImproperBenefit := True
 
 theorem section132_non_legislator_mec_council_is_invalid :
     ¬ section132_non_legislator_mec_council.valid := by
@@ -1668,10 +1687,13 @@ def section132_unappointed_mec_council : ProvincialExecutiveCouncilGovernance wh
   provincialLegislatureElectionHeld := False
   newlyElectedPremierHasAssumedOffice := False
   executiveCouncilContinues := False
+  nationalEthicsCodePrescribedByNationalLegislation := True
   compliesWithNationalEthicsCode := True
   undertakesNoOtherPaidWork := True
-  avoidsConflictAndInconsistentConduct := True
-  doesNotImproperlyEnrichSelfOrOthers := True
+  doesNotActInconsistentlyWithOffice := True
+  doesNotExposeToConflictOfInterestRisk := True
+  doesNotUsePositionForImproperBenefit := True
+  doesNotUseEntrustedInformationForImproperBenefit := True
 
 theorem section132_unappointed_mec_council_is_invalid :
     ¬ section132_unappointed_mec_council.valid := by
@@ -1693,10 +1715,13 @@ def section133_member_not_responsible_council : ProvincialExecutiveCouncilGovern
   provincialLegislatureElectionHeld := False
   newlyElectedPremierHasAssumedOffice := False
   executiveCouncilContinues := False
+  nationalEthicsCodePrescribedByNationalLegislation := True
   compliesWithNationalEthicsCode := True
   undertakesNoOtherPaidWork := True
-  avoidsConflictAndInconsistentConduct := True
-  doesNotImproperlyEnrichSelfOrOthers := True
+  doesNotActInconsistentlyWithOffice := True
+  doesNotExposeToConflictOfInterestRisk := True
+  doesNotUsePositionForImproperBenefit := True
+  doesNotUseEntrustedInformationForImproperBenefit := True
 
 theorem section133_member_not_responsible_council_is_invalid :
     ¬ section133_member_not_responsible_council.valid := by
@@ -1718,10 +1743,13 @@ def section133_member_not_individually_accountable_council :
   provincialLegislatureElectionHeld := False
   newlyElectedPremierHasAssumedOffice := False
   executiveCouncilContinues := False
+  nationalEthicsCodePrescribedByNationalLegislation := True
   compliesWithNationalEthicsCode := True
   undertakesNoOtherPaidWork := True
-  avoidsConflictAndInconsistentConduct := True
-  doesNotImproperlyEnrichSelfOrOthers := True
+  doesNotActInconsistentlyWithOffice := True
+  doesNotExposeToConflictOfInterestRisk := True
+  doesNotUsePositionForImproperBenefit := True
+  doesNotUseEntrustedInformationForImproperBenefit := True
 
 theorem section133_member_not_individually_accountable_council_is_invalid :
     ¬ section133_member_not_individually_accountable_council.valid := by
@@ -1743,10 +1771,13 @@ def section133_no_provincial_constitution_council :
   provincialLegislatureElectionHeld := False
   newlyElectedPremierHasAssumedOffice := False
   executiveCouncilContinues := False
+  nationalEthicsCodePrescribedByNationalLegislation := True
   compliesWithNationalEthicsCode := True
   undertakesNoOtherPaidWork := True
-  avoidsConflictAndInconsistentConduct := True
-  doesNotImproperlyEnrichSelfOrOthers := True
+  doesNotActInconsistentlyWithOffice := True
+  doesNotExposeToConflictOfInterestRisk := True
+  doesNotUsePositionForImproperBenefit := True
+  doesNotUseEntrustedInformationForImproperBenefit := True
 
 theorem section133_no_provincial_constitution_council_is_valid :
     section133_no_provincial_constitution_council.valid := by
@@ -1768,10 +1799,13 @@ def section133_passed_provincial_constitution_but_noncompliant_council :
   provincialLegislatureElectionHeld := False
   newlyElectedPremierHasAssumedOffice := False
   executiveCouncilContinues := False
+  nationalEthicsCodePrescribedByNationalLegislation := True
   compliesWithNationalEthicsCode := True
   undertakesNoOtherPaidWork := True
-  avoidsConflictAndInconsistentConduct := True
-  doesNotImproperlyEnrichSelfOrOthers := True
+  doesNotActInconsistentlyWithOffice := True
+  doesNotExposeToConflictOfInterestRisk := True
+  doesNotUsePositionForImproperBenefit := True
+  doesNotUseEntrustedInformationForImproperBenefit := True
 
 theorem section133_passed_provincial_constitution_but_noncompliant_council_is_invalid :
     ¬ section133_passed_provincial_constitution_but_noncompliant_council.valid := by
@@ -1794,10 +1828,13 @@ def section134_transition_council_remains_competent :
   provincialLegislatureElectionHeld := True
   newlyElectedPremierHasAssumedOffice := False
   executiveCouncilContinues := True
+  nationalEthicsCodePrescribedByNationalLegislation := True
   compliesWithNationalEthicsCode := True
   undertakesNoOtherPaidWork := True
-  avoidsConflictAndInconsistentConduct := True
-  doesNotImproperlyEnrichSelfOrOthers := True
+  doesNotActInconsistentlyWithOffice := True
+  doesNotExposeToConflictOfInterestRisk := True
+  doesNotUsePositionForImproperBenefit := True
+  doesNotUseEntrustedInformationForImproperBenefit := True
 
 theorem section134_transition_council_remains_competent_is_valid :
     section134_transition_council_remains_competent.valid := by
@@ -1819,10 +1856,13 @@ def section134_new_premier_assumed_outgoing_council_ended :
   provincialLegislatureElectionHeld := True
   newlyElectedPremierHasAssumedOffice := True
   executiveCouncilContinues := False
+  nationalEthicsCodePrescribedByNationalLegislation := True
   compliesWithNationalEthicsCode := True
   undertakesNoOtherPaidWork := True
-  avoidsConflictAndInconsistentConduct := True
-  doesNotImproperlyEnrichSelfOrOthers := True
+  doesNotActInconsistentlyWithOffice := True
+  doesNotExposeToConflictOfInterestRisk := True
+  doesNotUsePositionForImproperBenefit := True
+  doesNotUseEntrustedInformationForImproperBenefit := True
 
 theorem section134_new_premier_assumed_outgoing_council_ended_is_valid :
     section134_new_premier_assumed_outgoing_council_ended.valid := by
@@ -1844,10 +1884,13 @@ def section134_transition_council_wrongly_ceases :
   provincialLegislatureElectionHeld := True
   newlyElectedPremierHasAssumedOffice := False
   executiveCouncilContinues := False
+  nationalEthicsCodePrescribedByNationalLegislation := True
   compliesWithNationalEthicsCode := True
   undertakesNoOtherPaidWork := True
-  avoidsConflictAndInconsistentConduct := True
-  doesNotImproperlyEnrichSelfOrOthers := True
+  doesNotActInconsistentlyWithOffice := True
+  doesNotExposeToConflictOfInterestRisk := True
+  doesNotUsePositionForImproperBenefit := True
+  doesNotUseEntrustedInformationForImproperBenefit := True
 
 theorem section134_transition_council_wrongly_ceases_is_invalid :
     ¬ section134_transition_council_wrongly_ceases.valid := by
@@ -1870,10 +1913,13 @@ def section135_mec_not_yet_started_functions :
   provincialLegislatureElectionHeld := False
   newlyElectedPremierHasAssumedOffice := False
   executiveCouncilContinues := False
+  nationalEthicsCodePrescribedByNationalLegislation := True
   compliesWithNationalEthicsCode := True
   undertakesNoOtherPaidWork := True
-  avoidsConflictAndInconsistentConduct := True
-  doesNotImproperlyEnrichSelfOrOthers := True
+  doesNotActInconsistentlyWithOffice := True
+  doesNotExposeToConflictOfInterestRisk := True
+  doesNotUsePositionForImproperBenefit := True
+  doesNotUseEntrustedInformationForImproperBenefit := True
 
 theorem section135_mec_not_yet_started_functions_is_valid :
     section135_mec_not_yet_started_functions.valid := by
@@ -1896,10 +1942,13 @@ def section135_mec_begins_without_oath :
   provincialLegislatureElectionHeld := False
   newlyElectedPremierHasAssumedOffice := False
   executiveCouncilContinues := False
+  nationalEthicsCodePrescribedByNationalLegislation := True
   compliesWithNationalEthicsCode := True
   undertakesNoOtherPaidWork := True
-  avoidsConflictAndInconsistentConduct := True
-  doesNotImproperlyEnrichSelfOrOthers := True
+  doesNotActInconsistentlyWithOffice := True
+  doesNotExposeToConflictOfInterestRisk := True
+  doesNotUsePositionForImproperBenefit := True
+  doesNotUseEntrustedInformationForImproperBenefit := True
 
 theorem section135_mec_begins_without_oath_is_invalid :
     ¬ section135_mec_begins_without_oath.valid := by
@@ -1961,33 +2010,54 @@ theorem section135_each_mec_must_take_oath_before_performing_functions
     member.hasTakenSchedule2OathOrAffirmation :=
   ((h.2.2.1 member hMember).2.2.2.2) hBegun
 
-theorem section136_members_bound_by_national_ethics_code
+theorem section136_national_ethics_code_must_be_prescribed_by_legislation
+    (c : ProvincialExecutiveCouncilGovernance)
+    (h : c.valid) :
+    c.nationalEthicsCodePrescribedByNationalLegislation := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hPrescribed, _, _, _, _, _⟩
+  exact hPrescribed
+
+theorem section136_members_must_comply_with_national_ethics_code
     (c : ProvincialExecutiveCouncilGovernance)
     (h : c.valid) :
     c.compliesWithNationalEthicsCode := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hEthics, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hEthics, _, _, _, _⟩
   exact hEthics
 
 theorem section136_members_may_not_undertake_other_paid_work
     (c : ProvincialExecutiveCouncilGovernance)
     (h : c.valid) :
     c.undertakesNoOtherPaidWork := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hPaidWork, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hPaidWork, _, _, _⟩
   exact hPaidWork
 
-theorem section136_members_must_avoid_conflicts_and_inconsistent_conduct
+theorem section136_members_must_not_act_inconsistently_with_office
     (c : ProvincialExecutiveCouncilGovernance)
     (h : c.valid) :
-    c.avoidsConflictAndInconsistentConduct := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hConflict, _⟩
+    c.doesNotActInconsistentlyWithOffice := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, hInconsistent, _, _⟩
+  exact hInconsistent
+
+theorem section136_members_must_not_expose_themselves_to_conflict_risk
+    (c : ProvincialExecutiveCouncilGovernance)
+    (h : c.valid) :
+    c.doesNotExposeToConflictOfInterestRisk := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hConflict, _⟩
   exact hConflict
 
-theorem section136_members_must_not_improperly_enrich_self_or_others
+theorem section136_members_must_not_misuse_position_for_improper_benefit
     (c : ProvincialExecutiveCouncilGovernance)
     (h : c.valid) :
-    c.doesNotImproperlyEnrichSelfOrOthers := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hEnrichment⟩
-  exact hEnrichment
+    c.doesNotUsePositionForImproperBenefit := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hPosition⟩
+  exact hPosition
+
+theorem section136_members_must_not_misuse_entrusted_information_for_improper_benefit
+    (c : ProvincialExecutiveCouncilGovernance)
+    (h : c.valid) :
+    c.doesNotUseEntrustedInformationForImproperBenefit := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hInformation⟩
+  exact hInformation
 
 /-- Sections 137–138: distinguish proclamation-based transfer from
 temporary assignment triggered by absence or inability. -/
