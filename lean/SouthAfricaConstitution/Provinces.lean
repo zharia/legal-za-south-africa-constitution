@@ -2478,6 +2478,17 @@ theorem section139_recovery_plan_dissolution_requires_follow_on_measures
   rcases h with ⟨_, _, _, _, _, _, _, _, hRecoveryRules, _, _⟩
   exact hRecoveryRules.1 hTrigger
 
+/-- Section 139(5)(c) cannot be used as an alternative to the
+mandatory dissolution route where the Council cannot or does not approve
+legislative measures necessary to give effect to the recovery plan. -/
+theorem section139_subsection5c_cannot_replace_mandatory_dissolution
+    (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
+    (hTrigger : i.councilCannotOrDoesNotApproveNecessaryRecoveryLegislativeMeasures)
+    (hNotDissolved : ¬ i.councilDissolvedForRecoveryPlan) : False := by
+  exact hNotDissolved
+    (section139_recovery_plan_dissolution_requires_follow_on_measures
+      i h hTrigger).1
+
 /-- Section 139(5)(c): the non-dissolution implementation route requires
 provincial assumption of implementation and preserves the constitutional
 limit to the municipality's inability or failure to implement the plan. -/
