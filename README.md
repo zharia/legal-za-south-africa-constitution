@@ -293,3 +293,6 @@ The section 22 register omission identified during the 23 December 2026
 continuation has since been repaired: its clause-level audit row and open
 remediation-queue entry now both point to `en/02.md:120`. Section 22
 remains partial and historical-source-only pending semantic review and CI.
+
+
+**Section 22 register clarification:** section 22 is an unnumbered section-level provision, not an additional numbered Chapter 2 clause. Its semantic review is maintained in [`lean/SECTION22_AUDIT.md`](lean/SECTION22_AUDIT.md); the numbered audit and remediation queue retain their exact 239-record scope. An earlier extra-row attempt was reverted after the CI guard rejected the count mismatch. Section 22 remains partial.
