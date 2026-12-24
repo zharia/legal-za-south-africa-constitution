@@ -473,7 +473,9 @@ theorem section216_renewal_requires_subsection3_process
       s.renewalProcessCompletedWithin30Days ∧
       s.auditorGeneralReportsBeforeApprovalOrRenewal ∧
       s.provinceGivenOpportunityToAnswerBeforeCommittee :=
-  h.2.2.2.2.2 hRenewed
+  by
+    rcases h with ⟨_, _, _, hRenewal, _⟩
+    exact hRenewal hRenewed
 
 /-- Parliament may approve the initial stop only after the section 76-like
 process, completed within 30 days, the Auditor-General's report and the
@@ -485,8 +487,9 @@ theorem section216_approval_requires_process_and_hearing
     s.processCompletedWithin30Days ∧
     s.auditorGeneralReportsBeforeApprovalOrRenewal ∧
     s.provinceGivenOpportunityToAnswerBeforeCommittee := by
-  have hStop := h.2 hDecision
-  exact hStop.2.2.2.2.1 hApproved
+  rcases h with ⟨_, _, _, _, hStop⟩
+  rcases hStop hDecision with ⟨_, _, _, _, hApproval, _⟩
+  exact hApproval hApproved
 
 /-- Section 219: public-office remuneration frameworks cover political and
 traditional offices, upper limits for subnational elected offices, and
