@@ -4295,7 +4295,7 @@ def section28_missing_alternative_care_countermodel :
 theorem section28_alternative_care_is_required_on_removal :
     ¬ section28_missing_alternative_care_countermodel.compliant := by
   intro h
-  exact (h.2.2.2 () rfl) rfl
+  exact (h.2.2.2 () True.intro) True.intro
 
 /-- Section 28(1)(c): basic nutrition, shelter, basic health-care services
 and social services are four separate entitlements of every child. -/
@@ -4333,7 +4333,7 @@ def section28_missing_basic_healthcare_countermodel :
 theorem section28_basic_healthcare_is_a_distinct_required_entitlement :
     ¬ section28_missing_basic_healthcare_countermodel.compliant := by
   intro h
-  exact (h.2.2.1 () rfl).elim
+  exact (h.2.2.1 () True.intro).elim
 
 /-- Section 28(1)(d) and (e): protection from maltreatment, neglect, abuse
 and degradation are distinct, as is protection from exploitative labour. -/
@@ -4375,7 +4375,7 @@ def section28_missing_neglect_protection_countermodel :
 theorem section28_neglect_protection_is_distinct_and_required :
     ¬ section28_missing_neglect_protection_countermodel.compliant := by
   intro h
-  exact (h.2.1 () rfl).elim
+  exact (h.2.1 () True.intro).elim
 
 
 /-- Section 28(1)(f)(ii): the seven named interests are represented
