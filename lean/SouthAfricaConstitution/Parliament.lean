@@ -5561,6 +5561,103 @@ theorem section69_1_evidence_and_information_powers
     e.mayReceiveInterestedPersonsOrInstitutionsSubmissions :=
   h
 
+/-- Section 69(1)(a), (b) and (d): powers are indexed over open
+domains of persons, institutions and interested submitters. The three
+forms of submission remain distinct. -/
+inductive Section69SubmissionKind where
+  | petition
+  | representation
+  | submission
+  deriving DecidableEq
+
+structure Section69UniversalEvidencePowers (Target : Type) where
+  isPerson : Target → Prop
+  isInstitution : Target → Prop
+  isInterested : Target → Prop
+  maySummonForEvidenceOnOathOrAffirmation : Target → Prop
+  maySummonToProduceDocuments : Target → Prop
+  mayRequireReport : Target → Prop
+  mayReceive : Target → Section69SubmissionKind → Prop
+
+def Section69UniversalEvidencePowers.compliant
+    {Target : Type} (e : Section69UniversalEvidencePowers Target) : Prop :=
+  (∀ target, e.isPerson target →
+    e.maySummonForEvidenceOnOathOrAffirmation target ∧
+      e.maySummonToProduceDocuments target) ∧
+  (∀ target, (e.isPerson target ∨ e.isInstitution target) →
+    e.mayRequireReport target) ∧
+  (∀ target kind, e.isInterested target → e.mayReceive target kind)
+
+theorem section69_1_a_every_person_is_within_summons_authority
+    {Target : Type} (e : Section69UniversalEvidencePowers Target)
+    (h : e.compliant) (target : Target) (hPerson : e.isPerson target) :
+    e.maySummonForEvidenceOnOathOrAffirmation target ∧
+      e.maySummonToProduceDocuments target :=
+  h.1 target hPerson
+
+theorem section69_1_b_every_person_or_institution_is_within_report_authority
+    {Target : Type} (e : Section69UniversalEvidencePowers Target)
+    (h : e.compliant) (target : Target)
+    (hTarget : e.isPerson target ∨ e.isInstitution target) :
+    e.mayRequireReport target :=
+  h.2.1 target hTarget
+
+theorem section69_1_d_every_interested_person_or_institution_is_within_receipt_authority
+    {Target : Type} (e : Section69UniversalEvidencePowers Target)
+    (h : e.compliant) (target : Target) (kind : Section69SubmissionKind)
+    (hInterested : e.isInterested target) :
+    e.mayReceive target kind :=
+  h.2.2 target kind hInterested
+
+/-- "May" in section 69(1) confers powers, not a duty to summon, require
+reports or receive a submission on every occasion. -/
+structure Section69PowerExercise (Target : Type) where
+  authority : Section69UniversalEvidencePowers Target
+  summonsForEvidenceIssued : Target → Prop
+  summonsForDocumentsIssued : Target → Prop
+  reportRequired : Target → Prop
+  submissionReceived : Target → Section69SubmissionKind → Prop
+
+def Section69PowerExercise.valid
+    {Target : Type} (e : Section69PowerExercise Target) : Prop :=
+  (∀ target, e.summonsForEvidenceIssued target →
+    e.authority.maySummonForEvidenceOnOathOrAffirmation target) ∧
+  (∀ target, e.summonsForDocumentsIssued target →
+    e.authority.maySummonToProduceDocuments target) ∧
+  (∀ target, e.reportRequired target → e.authority.mayRequireReport target) ∧
+  (∀ target kind, e.submissionReceived target kind →
+    e.authority.mayReceive target kind)
+
+theorem section69_1_permissive_powers_need_not_be_exercised :
+    ∃ e : Section69PowerExercise Unit,
+      (∀ target, ¬ e.summonsForEvidenceIssued target) ∧
+      (∀ target, ¬ e.summonsForDocumentsIssued target) ∧
+      (∀ target, ¬ e.reportRequired target) ∧
+      (∀ target kind, ¬ e.submissionReceived target kind) := by
+  let authority : Section69UniversalEvidencePowers Unit :=
+    { isPerson := fun _ => False
+      isInstitution := fun _ => False
+      isInterested := fun _ => False
+      maySummonForEvidenceOnOathOrAffirmation := fun _ => False
+      maySummonToProduceDocuments := fun _ => False
+      mayRequireReport := fun _ => False
+      mayReceive := fun _ _ => False }
+  refine ⟨
+    { authority := authority
+      summonsForEvidenceIssued := fun _ => False
+      summonsForDocumentsIssued := fun _ => False
+      reportRequired := fun _ => False
+      submissionReceived := fun _ _ => False },
+    ?_, ?_, ?_, ?_⟩
+  · intro target hIssued
+    exact hIssued
+  · intro target hIssued
+    exact hIssued
+  · intro target hRequired
+    exact hRequired
+  · intro target kind hReceived
+    exact hReceived
+
 /-- Section 69(1)(c): every actual exercise of compulsion must target
 a person or institution, enforce a summons or report requirement under
 paragraph (a) or (b), and rest on national legislation or Council rules
