@@ -7445,7 +7445,7 @@ theorem section76_1_e_deadline_requires_lapse_unless_two_thirds
     (hNoAgreement : ¬ m.mediationCommitteeAgreed)
     (hDeadline : 30 ≤ m.daysInMediation) :
     m.billLapses ↔ ¬ m.nationalAssemblyRepassesWithTwoThirds :=
-  h.2.1 hNoAgreement hDeadline
+  simpa [hAssemblyOrigin] using h.2.1 hNoAgreement hDeadline
 
 /-- Under section 76(2)(e), a Council-originated Bill lapses after the
 Mediation Committee fails to agree within 30 days; there is no Assembly
@@ -7456,7 +7456,61 @@ theorem section76_2_e_council_originated_bill_lapses_after_deadline
     (hNoAgreement : ¬ m.mediationCommitteeAgreed)
     (hDeadline : 30 ≤ m.daysInMediation) :
     m.billLapses :=
-  h.2.1 hNoAgreement hDeadline
+  simpa [hCouncilOrigin] using h.2.1 hNoAgreement hDeadline
+
+/-- Section 76(1)(e) countermodel: after 30 days without agreement, an
+Assembly-originated Bill cannot remain alive absent the two-thirds fallback. -/
+def section76_1_e_deadline_without_lapse_or_fallback_countermodel :
+    Section76BillMediation where
+  originatedInNationalAssembly := true
+  mediationCommitteeAgreed := False
+  daysInMediation := 30
+  outcome := .nationalAssemblyVersion
+  nationalAssemblyPassesVersion := False
+  councilPassesVersion := False
+  nationalAssemblyRepassesWithTwoThirds := False
+  billLapses := False
+
+theorem section76_1_e_deadline_without_lapse_or_fallback_is_invalid :
+    ¬ section76_1_e_deadline_without_lapse_or_fallback_countermodel.valid := by
+  simp [Section76BillMediation.valid,
+    section76_1_e_deadline_without_lapse_or_fallback_countermodel]
+
+/-- Section 76(1)(e): the Assembly's two-thirds fallback can prevent
+lapse after the mediation deadline. -/
+def section76_1_e_two_thirds_fallback_countermodel :
+    Section76BillMediation where
+  originatedInNationalAssembly := true
+  mediationCommitteeAgreed := False
+  daysInMediation := 30
+  outcome := .nationalAssemblyVersion
+  nationalAssemblyPassesVersion := False
+  councilPassesVersion := False
+  nationalAssemblyRepassesWithTwoThirds := True
+  billLapses := False
+
+theorem section76_1_e_two_thirds_fallback_prevents_lapse :
+    section76_1_e_two_thirds_fallback_countermodel.valid := by
+  simp [Section76BillMediation.valid,
+    section76_1_e_two_thirds_fallback_countermodel]
+
+/-- Section 76(2)(e): a Council-originated Bill has no two-thirds
+Assembly fallback when mediation fails within the 30-day period. -/
+def section76_2_e_council_originated_lapse_countermodel :
+    Section76BillMediation where
+  originatedInNationalAssembly := false
+  mediationCommitteeAgreed := False
+  daysInMediation := 30
+  outcome := .councilVersion
+  nationalAssemblyPassesVersion := False
+  councilPassesVersion := False
+  nationalAssemblyRepassesWithTwoThirds := True
+  billLapses := True
+
+theorem section76_2_e_council_originated_bill_must_lapse :
+    section76_2_e_council_originated_lapse_countermodel.valid := by
+  simp [Section76BillMediation.valid,
+    section76_2_e_council_originated_lapse_countermodel]
 
 inductive MoneyBillSubject where
   | appropriation
