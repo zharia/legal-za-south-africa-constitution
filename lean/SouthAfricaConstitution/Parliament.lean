@@ -7834,6 +7834,89 @@ theorem section78_agreement_support_counts_do_not_exceed_group_size
     d.assemblyRepresentativesSupporting ≤ 9 ∧
     d.ncopRepresentativesSupporting ≤ 9 := ⟨h.2.1, h.2.2.2⟩
 
+/-- Section 78(1)(a): party proportionality is evaluated over
+every party represented in the National Assembly, while the election
+procedure must be prescribed by Assembly rules and orders. The substantive
+meaning of "substantially the same proportion" remains an external standard. -/
+structure Section78UniversalAssemblyPartyRepresentation (Party : Type) where
+  electionProcedurePrescribedByAssemblyRulesAndOrders : Prop
+  partyRepresentedInAssembly : Party → Prop
+  substantiallySameProportionInMediationCommittee : Party → Prop
+
+def Section78UniversalAssemblyPartyRepresentation.compliant
+    {Party : Type}
+    (r : Section78UniversalAssemblyPartyRepresentation Party) : Prop :=
+  r.electionProcedurePrescribedByAssemblyRulesAndOrders ∧
+  ∀ party, r.partyRepresentedInAssembly party →
+    r.substantiallySameProportionInMediationCommittee party
+
+theorem section78_1_a_every_assembly_party_has_proportional_representation
+    {Party : Type}
+    (r : Section78UniversalAssemblyPartyRepresentation Party)
+    (h : r.compliant) (party : Party)
+    (hp : r.partyRepresentedInAssembly party) :
+    r.substantiallySameProportionInMediationCommittee party :=
+  h.2 party hp
+
+/-- Section 78(1)(b): each provincial delegation designates exactly one
+NCOP representative, and every representative belongs to exactly one
+provincial delegation. -/
+structure Section78UniversalProvincialDelegation (Province Delegate : Type) where
+  isProvincialDelegation : Province → Prop
+  isNCOPRepresentative : Delegate → Prop
+  designatedBy : Delegate → Province → Prop
+
+def Section78UniversalProvincialDelegation.compliant
+    {Province Delegate : Type}
+    (d : Section78UniversalProvincialDelegation Province Delegate) : Prop :=
+  (∀ province, d.isProvincialDelegation province →
+    ∃! delegate, d.isNCOPRepresentative delegate ∧
+      d.designatedBy delegate province) ∧
+  (∀ delegate, d.isNCOPRepresentative delegate →
+    ∃! province, d.isProvincialDelegation province ∧
+      d.designatedBy delegate province)
+
+theorem section78_1_b_every_provincial_delegation_designates_exactly_one
+    {Province Delegate : Type}
+    (d : Section78UniversalProvincialDelegation Province Delegate)
+    (h : d.compliant) (province : Province)
+    (hp : d.isProvincialDelegation province) :
+    ∃! delegate, d.isNCOPRepresentative delegate ∧
+      d.designatedBy delegate province :=
+  h.1 province hp
+
+theorem section78_1_b_every_ncop_representative_has_exactly_one_province
+    {Province Delegate : Type}
+    (d : Section78UniversalProvincialDelegation Province Delegate)
+    (h : d.compliant) (delegate : Delegate)
+    (hd : d.isNCOPRepresentative delegate) :
+    ∃! province, d.isProvincialDelegation province ∧
+      d.designatedBy delegate province :=
+  h.2 delegate hd
+
+/-- Five supporters are required from each nine-member group. Four votes
+from either group cannot produce agreement, even if the other group is
+unanimous. -/
+def section78_four_assembly_supporters_countermodel :
+    MediationCommitteeDecision where
+  assemblyRepresentativesSupporting := 4
+  ncopRepresentativesSupporting := 9
+
+theorem section78_four_assembly_supporters_do_not_agree :
+    ¬ section78_four_assembly_supporters_countermodel.agreed := by
+  decide [MediationCommitteeDecision.agreed,
+    section78_four_assembly_supporters_countermodel]
+
+def section78_four_ncop_supporters_countermodel :
+    MediationCommitteeDecision where
+  assemblyRepresentativesSupporting := 9
+  ncopRepresentativesSupporting := 4
+
+theorem section78_four_ncop_supporters_do_not_agree :
+    ¬ section78_four_ncop_supporters_countermodel.agreed := by
+  decide [MediationCommitteeDecision.agreed,
+    section78_four_ncop_supporters_countermodel]
+
 /-- Section 79(2): the joint rules and orders must provide both the
 National Assembly reconsideration procedure and NCOP participation in it. -/
 structure Section79ReconsiderationProcedure where
