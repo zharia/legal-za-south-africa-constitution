@@ -6821,3 +6821,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - A subsequent Chapter 4 audit run showed the section 58(1)(b)(ii) row had omitted two declaration anchors required by the new checker: the protected-class type and the universal-immunity compliance predicate. Added both to the derivative-immunity audit row and synchronized its queue row. The underlying Lean code had compiled; this was an audit metadata omission.
 - Audit `f8c687824583d065952edb4e0c6919ba495fa795`; queue `b8b2f4d01065978a4313e50688ac93c184e9b712`. Exact-head CI pending.
+
+
+## Chapter 4 — section 59(1)(a): universal public-involvement duty
+
+- Added an open-domain process model requiring public involvement to be facilitated for every National Assembly legislative/other process and every committee process. A countermodel rejects omission from even one committee process.
+- Updated the section 59(1)(a) and parent audit rows, matching queue rows and Chapter 4 checker. The provision remains PARTIAL/HISTORICAL_SOURCE_ONLY pending the legal standard and sufficiency of facilitation, classification of processes, remedies, precedent and facts.
+- Code commit: `1132da5eac40c10f52c996dc13c50630b48be0a2`; audit `2db5124c7881fa2f6733879934858ddb32b7b047`; queue `0adb20f40b702e46ff09233faba745917e1abcfd`; checker `deb3c7eecd84fdbd59f3c33a4f2792d7cf4879eb`. Exact-head CI pending; an earlier checker run was blocked by the separately documented section 58 audit-row omission.
