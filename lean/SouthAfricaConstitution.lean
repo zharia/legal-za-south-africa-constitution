@@ -611,8 +611,8 @@ structure MunicipalLanguagePolicy where
 def MunicipalLanguagePolicy.compliant (p : MunicipalLanguagePolicy) : Prop :=
   p.residentLanguageUsageConsidered ∧ p.residentLanguagePreferencesConsidered
 
-/-- Section 6(5): language classes for which the Pan South African Language
-Board must promote development/use or respect. -/
+/-- Section 6(5): the four distinct language classes within the
+Pan South African Language Board's development/use and respect mandates. -/
 inductive ProtectedLanguageClass where
   | allOfficialLanguages
   | khoiNamaAndSanLanguages
@@ -628,21 +628,199 @@ def section6BoardResponsibilities : List ProtectedLanguageClass :=
 theorem section6_has_four_board_language_classes :
     section6BoardResponsibilities.length = 4 := by rfl
 
-/-- The Pan South African Language Board's establishment and two distinct
-statutory mandates under section 6(5). -/
+/-- The three named language groups within the amended section 6(5)(a)
+scope. Each value represents a language within the stated group. -/
+inductive KhoiNamaSanLanguageGroup where
+  | khoi
+  | nama
+  | san
+  deriving DecidableEq, Repr
+
+structure KhoiNamaSanLanguage where
+  name : String
+  group : KhoiNamaSanLanguageGroup
+  deriving Repr
+
+/-- Examples expressly named in section 6(5)(b)(i), plus an open constructor
+for other languages commonly used by South African communities. The source
+spelling "Telegu" is retained in the constructor name. -/
+inductive CommunityLanguage where
+  | german
+  | greek
+  | gujarati
+  | hindi
+  | portuguese
+  | tamil
+  | teleguAsPrinted
+  | urdu
+  | otherCommonlyUsed (name : String)
+  deriving DecidableEq, Repr
+
+def section6CommunityLanguageExamples : List CommunityLanguage :=
+  [ .german, .greek, .gujarati, .hindi, .portuguese, .tamil
+  , .teleguAsPrinted, .urdu
+  ]
+
+theorem section6_community_language_examples_count :
+    section6CommunityLanguageExamples.length = 8 := by rfl
+
+theorem section6_community_language_examples_are_distinct :
+    section6CommunityLanguageExamples.Nodup := by decide
+
+/-- Examples expressly named in section 6(5)(b)(ii), plus an open constructor
+for other languages used for religious purposes in South Africa. -/
+inductive ReligiousLanguage where
+  | arabic
+  | hebrew
+  | sanskrit
+  | otherUsedForReligiousPurposes (name : String)
+  deriving DecidableEq, Repr
+
+def section6ReligiousLanguageExamples : List ReligiousLanguage :=
+  [ .arabic, .hebrew, .sanskrit ]
+
+theorem section6_religious_language_examples_count :
+    section6ReligiousLanguageExamples.length = 3 := by rfl
+
+theorem section6_religious_language_examples_are_distinct :
+    section6ReligiousLanguageExamples.Nodup := by decide
+
+/-- Section 6(5)(a): for every official language and every Khoi, Nama or San
+language, the Board must both promote development/use and create conditions
+for development/use. -/
+structure LanguageBoardDevelopmentDuty where
+  promotesDevelopmentAndUseOfOfficialLanguages : OfficialLanguage → Prop
+  createsConditionsForOfficialLanguageDevelopmentAndUse : OfficialLanguage → Prop
+  promotesDevelopmentAndUseOfKhoiNamaAndSanLanguages : KhoiNamaSanLanguage → Prop
+  createsConditionsForKhoiNamaAndSanLanguageDevelopmentAndUse : KhoiNamaSanLanguage → Prop
+
+def LanguageBoardDevelopmentDuty.compliant
+    (d : LanguageBoardDevelopmentDuty) : Prop :=
+  (∀ language : OfficialLanguage,
+    d.promotesDevelopmentAndUseOfOfficialLanguages language ∧
+    d.createsConditionsForOfficialLanguageDevelopmentAndUse language) ∧
+  (∀ language : KhoiNamaSanLanguage,
+    d.promotesDevelopmentAndUseOfKhoiNamaAndSanLanguages language ∧
+    d.createsConditionsForKhoiNamaAndSanLanguageDevelopmentAndUse language)
+
+/-- Section 6(5)(b): promotion and ensuring respect are separate duties for
+all commonly used community languages and all languages used for religious
+purposes in South Africa. -/
+structure LanguageBoardRespectDuty where
+  promotesRespectForCommunityLanguages : CommunityLanguage → Prop
+  ensuresRespectForCommunityLanguages : CommunityLanguage → Prop
+  promotesRespectForReligiousLanguages : ReligiousLanguage → Prop
+  ensuresRespectForReligiousLanguages : ReligiousLanguage → Prop
+
+def LanguageBoardRespectDuty.compliant
+    (d : LanguageBoardRespectDuty) : Prop :=
+  (∀ language : CommunityLanguage,
+    d.promotesRespectForCommunityLanguages language ∧
+    d.ensuresRespectForCommunityLanguages language) ∧
+  (∀ language : ReligiousLanguage,
+    d.promotesRespectForReligiousLanguages language ∧
+    d.ensuresRespectForReligiousLanguages language)
+
+/-- The Pan South African Language Board's establishment and both
+subsection 6(5) mandates, with their separate duties and language domains. -/
 structure LanguageBoardMandate where
   establishedByNationalLegislation : Prop
-  promotesDevelopmentAndUseOfOfficialLanguages : Prop
-  promotesDevelopmentAndUseOfKhoiNamaAndSanLanguages : Prop
-  promotesAndEnsuresRespectForCommunityLanguages : Prop
-  promotesAndEnsuresRespectForReligiousLanguages : Prop
+  developmentDuty : LanguageBoardDevelopmentDuty
+  respectDuty : LanguageBoardRespectDuty
 
 def LanguageBoardMandate.dischargeShown (m : LanguageBoardMandate) : Prop :=
   m.establishedByNationalLegislation ∧
-  m.promotesDevelopmentAndUseOfOfficialLanguages ∧
-  m.promotesDevelopmentAndUseOfKhoiNamaAndSanLanguages ∧
-  m.promotesAndEnsuresRespectForCommunityLanguages ∧
-  m.promotesAndEnsuresRespectForReligiousLanguages
+  m.developmentDuty.compliant ∧
+  m.respectDuty.compliant
+
+theorem section6_5_board_mandate_preserves_establishment_and_both_subsections
+    (m : LanguageBoardMandate) (h : m.dischargeShown) :
+    m.establishedByNationalLegislation ∧
+    m.developmentDuty.compliant ∧
+    m.respectDuty.compliant := h
+
+/-- Section 6(5)(a) requires promotion and condition creation for every
+official language, including South African Sign Language. -/
+theorem section6_5_a_requires_promotion_and_condition_creation
+    (d : LanguageBoardDevelopmentDuty) (h : d.compliant) :
+    ∀ language : OfficialLanguage,
+      d.promotesDevelopmentAndUseOfOfficialLanguages language ∧
+      d.createsConditionsForOfficialLanguageDevelopmentAndUse language :=
+  h.1
+
+theorem section6_5_a_covers_all_khoi_nama_and_san_languages
+    (d : LanguageBoardDevelopmentDuty) (h : d.compliant) :
+    ∀ language : KhoiNamaSanLanguage,
+      d.promotesDevelopmentAndUseOfKhoiNamaAndSanLanguages language ∧
+      d.createsConditionsForKhoiNamaAndSanLanguageDevelopmentAndUse language :=
+  h.2
+
+theorem eighteenth_amendment_section6_5_a_exact_duty_groups
+    (d : LanguageBoardDevelopmentDuty) (h : d.compliant) :
+    (∀ language : OfficialLanguage,
+      d.promotesDevelopmentAndUseOfOfficialLanguages language ∧
+      d.createsConditionsForOfficialLanguageDevelopmentAndUse language) ∧
+    (∀ language : KhoiNamaSanLanguage,
+      d.promotesDevelopmentAndUseOfKhoiNamaAndSanLanguages language ∧
+      d.createsConditionsForKhoiNamaAndSanLanguageDevelopmentAndUse language) := h
+
+/-- Section 6(5)(b)(i): the Board must both promote and ensure respect for
+each commonly used community language, not merely for an illustrative list. -/
+theorem section6_5_b_community_languages_require_promotion_and_respect
+    (d : LanguageBoardRespectDuty) (h : d.compliant) :
+    ∀ language : CommunityLanguage,
+      d.promotesRespectForCommunityLanguages language ∧
+      d.ensuresRespectForCommunityLanguages language :=
+  h.1
+
+/-- Section 6(5)(b)(ii): the Board must both promote and ensure respect for
+each language used for religious purposes in South Africa. -/
+theorem section6_5_b_religious_languages_require_promotion_and_respect
+    (d : LanguageBoardRespectDuty) (h : d.compliant) :
+    ∀ language : ReligiousLanguage,
+      d.promotesRespectForReligiousLanguages language ∧
+      d.ensuresRespectForReligiousLanguages language :=
+  h.2
+
+/-- Missing condition creation for even one official language defeats the
+section 6(5)(a) development duty. -/
+def section6_5_a_omits_sign_language_conditions : LanguageBoardDevelopmentDuty where
+  promotesDevelopmentAndUseOfOfficialLanguages := fun _ => True
+  createsConditionsForOfficialLanguageDevelopmentAndUse :=
+    fun language => language ≠ .southAfricanSignLanguage
+  promotesDevelopmentAndUseOfKhoiNamaAndSanLanguages := fun _ => True
+  createsConditionsForKhoiNamaAndSanLanguageDevelopmentAndUse := fun _ => True
+
+theorem section6_5_a_sign_language_conditions_are_required :
+    ¬ section6_5_a_omits_sign_language_conditions.compliant := by
+  intro h
+  exact (h.1 .southAfricanSignLanguage).2 rfl
+
+/-- Promotion without ensuring respect for a named community language is
+insufficient to discharge section 6(5)(b)(i). -/
+def section6_5_b_omits_community_language_respect : LanguageBoardRespectDuty where
+  promotesRespectForCommunityLanguages := fun _ => True
+  ensuresRespectForCommunityLanguages := fun language => language ≠ .german
+  promotesRespectForReligiousLanguages := fun _ => True
+  ensuresRespectForReligiousLanguages := fun _ => True
+
+theorem section6_5_b_community_respect_is_required :
+    ¬ section6_5_b_omits_community_language_respect.compliant := by
+  intro h
+  exact (h.1 .german).2 rfl
+
+/-- Ensuring respect without promotion is also insufficient for the
+section 6(5)(b)(ii) religious-language duty. -/
+def section6_5_b_omits_religious_language_promotion : LanguageBoardRespectDuty where
+  promotesRespectForCommunityLanguages := fun _ => True
+  ensuresRespectForCommunityLanguages := fun _ => True
+  promotesRespectForReligiousLanguages := fun language => language ≠ .arabic
+  ensuresRespectForReligiousLanguages := fun _ => True
+
+theorem section6_5_b_religious_promotion_is_required :
+    ¬ section6_5_b_omits_religious_language_promotion.compliant := by
+  intro h
+  exact (h.2 .arabic).1 rfl
 
 
 /-! ## Preamble — source-bounded declaration, adoption and closing invocation -/
@@ -862,37 +1040,6 @@ theorem section6_4_compliance_preserves_subsection2_and_all_language_treatment
     a.allOfficialLanguagesTreatedEquitably :=
   ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩
 
-/-- Section 6(5)(a): the Board's function includes creating conditions for
-development and use, not merely recording promotional activity. -/
-structure LanguageBoardDevelopmentDuty where
-  promotesDevelopmentAndUseOfOfficialLanguages : Prop
-  createsConditionsForOfficialLanguageDevelopmentAndUse : Prop
-  promotesDevelopmentAndUseOfKhoiNamaAndSanLanguages : Prop
-  createsConditionsForKhoiNamaAndSanLanguageDevelopmentAndUse : Prop
-
-def LanguageBoardDevelopmentDuty.compliant
-    (d : LanguageBoardDevelopmentDuty) : Prop :=
-  d.promotesDevelopmentAndUseOfOfficialLanguages ∧
-  d.createsConditionsForOfficialLanguageDevelopmentAndUse ∧
-  d.promotesDevelopmentAndUseOfKhoiNamaAndSanLanguages ∧
-  d.createsConditionsForKhoiNamaAndSanLanguageDevelopmentAndUse
-
-theorem section6_5_a_requires_promotion_and_condition_creation
-    (d : LanguageBoardDevelopmentDuty)
-    (h : d.compliant) :
-    d.promotesDevelopmentAndUseOfOfficialLanguages ∧
-      d.createsConditionsForOfficialLanguageDevelopmentAndUse :=
-  ⟨h.1, h.2.1⟩
-
-/-- The amended section 6(5)(a) retains both statutory language groups and
-both aspects of the Board's duty: promotion and condition creation. -/
-theorem eighteenth_amendment_section6_5_a_exact_duty_groups
-    (d : LanguageBoardDevelopmentDuty)
-    (h : d.compliant) :
-    d.promotesDevelopmentAndUseOfOfficialLanguages ∧
-    d.createsConditionsForOfficialLanguageDevelopmentAndUse ∧
-    d.promotesDevelopmentAndUseOfKhoiNamaAndSanLanguages ∧
-    d.createsConditionsForKhoiNamaAndSanLanguageDevelopmentAndUse := h
 
 /-! ## Seventeenth Amendment: Gazette replacement payload register
 
