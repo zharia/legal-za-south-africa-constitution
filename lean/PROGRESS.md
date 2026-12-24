@@ -6557,3 +6557,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Proof repair: the first countermodel proof attempted to use `omega` without reducing the concrete structure fields, so Lean could not see the numeral inequality. The first rewrite used `norm_num`, which is not imported in this module. Replaced it with core `simp` reduction of the concrete validity predicate and countermodel. Repair commit: `7062ecadcdf5f5a318d967da51dfe8f46d9b3994`; exact-head CI pending.
 
 - Audit repair after the first compiled-model run: the section 49(2) audit still referenced the superseded combined-trigger theorem name. Removed that stale anchor and synchronized the queue declaration list to the two replacement trigger-specific theorems and countermodels. Audit `ea8701c8cc2768df632aff4ddde37ca21396dd87`; queue `d9d64c6ca20cc2dae93c41e74405e7bc9afeb403`; exact-head CI pending.
+
+
+## 24 December 2026 — Chapter 4, section 51(1): first-sitting deadline countermodel
+
+- Added a concrete late-sitting countermodel: even where an election occurred, a first sitting on day 15 after result declaration violates the mandatory 14-day ceiling. The positive model continues to require the sitting itself, the Chief Justice's determination of time/date, and the separate Assembly authority over later sittings/recesses.
+- Updated section 51(1) audit and queue rows and added a Chapter 4 checker guard for the 14-day theorem and countermodel. The row remains PARTIAL/HISTORICAL_SOURCE_ONLY pending calendar computation, result disputes and practical scheduling.
+- Code commit: `891e24bc0041f5d245e3d9f651d1c853283e9dc0`; audit `5884d65a024639f53cc3cc0f5231f53d68cbe1cf`; queue `2ce3cdd3bc1ae169820d1e9cf9357cd6c40d2319`; checker `d4979ad01e3fce2a4c4674239a3033441a5028c0`. Exact-head CI pending.
