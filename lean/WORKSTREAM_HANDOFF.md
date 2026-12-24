@@ -249,3 +249,9 @@ The Constitution is complete only when all operative constitutional text and sch
 ## Section 6(3) verification result
 
 - The corrected section 6(3) implementation passed exact-head whole-project Lean CI on `27dce60d5e74124f4308fd4c8a1dd7285ec85799` (run `51579960299`). The government-domain declaration-order and countermodel proof defects were corrected; the successful run built the project and passed the Chapter 1 guard at that code head.
+
+
+## Section 6(2) continuation
+
+- Section 6(2) now quantifies practical/positive measures and the two required ends over an abstract indigenous-language domain. A countermodel rejects omission for one language; classification and adequacy remain open legal/evidential matters.
+- Audit, checker and queue are synchronized. Exact-head CI is pending.
