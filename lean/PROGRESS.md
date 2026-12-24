@@ -7182,3 +7182,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The next CI run isolated a tooling portability issue: this project imports Lean core, not Mathlib, so `norm_num` is unavailable. Replaced it with a closed `decide` proof of the impossible inequality (4 \ge 5), then applied that contradiction to the computed four-vote count. No source rule or model predicate changed.
 - Corrective code commit: `2ccd07667940278d816c666a99daae818e4a59bb`. Exact-head CI pending.
+
+
+## Sections 64–65 exact-head verification
+
+- Exact-head whole-project Lean CI passed on `fbc7fff9f687e181301d18003046fd80e4e6cb98` (run `51679675760`). This includes the section 64(1) distinct-office model, section 64(2) earlier-of term expiry, section 64(3) one-year provincial rotation sequence, section 65(1) nine-province voting/count model, all updated Chapter 4 audit/queue rows and checker guards.
+- The earlier failures in this tranche were corrected before this passing head: Lean core tactic portability, explicit injectivity proof, and finite vote-count computation. The failed runs are not being represented as successful verification.
