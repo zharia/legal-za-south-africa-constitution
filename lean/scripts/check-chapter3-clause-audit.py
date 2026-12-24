@@ -92,7 +92,7 @@ def main() -> None:
             fail(f"line {line}: section 40 must preserve universal sphere relationships and both subsection (2) duties")
         if row["section"] == "41" and row["clause_path"] == "4":
             required = {
-                "DisputeRemittal.remittalReturnedToOrgansOfStateInvolved",
+                "remittalReturnedToOrgansOfStateInvolved",
                 "section41_4_remittal_returns_to_organs_involved",
                 "section41_4_wrong_recipient_countermodel",
                 "section41_4_wrong_recipient_is_not_authorised",
