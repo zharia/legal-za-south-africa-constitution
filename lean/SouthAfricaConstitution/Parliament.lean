@@ -1704,7 +1704,7 @@ theorem section64_1_duplicate_presiding_officer_is_noncompliant :
     ¬ section64_1_duplicate_presiding_officer_countermodel.compliant := by
   intro h
   have hInjective := h.2
-  have hEqual := hInjective .chairperson .deputyOne rfl
+  have hEqual := hInjective Section64PresidingOffice.chairperson Section64PresidingOffice.deputyOne rfl
   cases hEqual
 
 /-- Section 64(2): the Chairperson and one Deputy are elected from
@@ -1839,7 +1839,7 @@ structure Section65UniversalProvincialVoting (Province : Type) where
   provinces : List Province
   noConstitutionalExceptionApplies : Prop
   voteCastThroughDelegationHead : Province → Prop
-  votesInFavour : Province → Prop
+  votesInFavour : Province → Bool
 
 def Section65UniversalProvincialVoting.valid
     {Province : Type} (v : Section65UniversalProvincialVoting Province) : Prop :=
@@ -1876,7 +1876,7 @@ def section65_1_four_supporters_countermodel :
   provinces := List.range 9
   noConstitutionalExceptionApplies := True
   voteCastThroughDelegationHead := fun _ => True
-  votesInFavour := fun province => province < 4
+  votesInFavour := fun province => decide (province < 4)
 
 theorem section65_1_four_supporters_do_not_pass :
     ¬ section65_1_four_supporters_countermodel.passed := by
