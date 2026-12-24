@@ -444,3 +444,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 69 now universally covers persons (evidence and document summons), persons/institutions (report requirements), and interested persons/institutions across petitions, representations and submissions. The existing (c) compulsion guard retains the prior requirement and legal-basis alternatives. Added explicit permissive-exercise separation and a compliant no-exercise witness. Code `80a0a30c9381a83205fc619269fd56ae278b06fe`; checker `56201197d5823c5d88ffbd8896fbfcff3f810e8e`; exact-head CI pending.
+
+
+- Section 69 witness proof correction: the report-target class is a disjunction (person OR institution), so the vacuous proof now uses case analysis rather than treating it as False. Code `a47a3e48298b4032655377a9fec3b072cf1c3391`; exact-head CI pending.
