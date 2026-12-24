@@ -33,8 +33,8 @@ def main() -> None:
         row for row in read_tsv(COVERAGE)
         if row["record_type"] == "clause" and (row["clause_path"] != "text" or row["section"] in {"48", "54"}) and int(row["section"]) in tuple(range(42, 83))
     ]
-    if len(indexed) != 321 or len(audit) != 321:
-        fail(f"expected 321 indexed and audited provisions including section 48 text; found {len(indexed)} and {len(audit)}")
+    if len(indexed) != 322 or len(audit) != 322:
+        fail(f"expected 322 indexed and audited provisions including sections 48 and 54 text; found {len(indexed)} and {len(audit)}")
     if set(audit[0]) != FIELDS:
         fail("audit columns do not match the required schema")
 
