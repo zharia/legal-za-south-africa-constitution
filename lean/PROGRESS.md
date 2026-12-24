@@ -7009,3 +7009,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Separated authority from exercise for the permissive powers and added a constructive witness in which none of the five powers is exercised. Added a theorem proving the money-Bill exclusion for both initiation and preparation.
 - Updated section 68 parent and clause audit/queue records and added Chapter 4 checker guards for clauses (a) and (b). Remaining gaps include legal classification of instruments, detailed Chapter procedures, interpretation, temporal/amendment reconciliation and independent legal review.
 - Code commits: `366cd734654755b25bac29b918a9df2171404b25`, `a425f053be04fb2482aa22098c0bde94dbe5eb53`; audit `03c8607c64a1e049d116111df5fdb647512fbf3e`; queue `c535105fa94bbe5e2915cfa6d7318b5ecb94a207`; checker `6e0d2cd4848840777f264116cf31056ded0d7ade`. Exact-head CI pending.
+
+
+## Section 67 queue exclusion correction
+
+- The queue validator explicitly excludes section 67's unnumbered paragraph from the numbered-clause remediation queue. The attempted restoration made it an extra row; removed it again. The provision remains in the Chapter 4 audit and U027 unnumbered register, with its universal-model guard in both the Chapter 4 and source-coverage checks. Current queue parity was independently recomputed against all 13 PARTIAL chapter audits: 1,397 expected keys, 1,397 actual keys, no missing or extra rows.
+- Queue correction commit: `65d5f1fe8b002dd31617d18bece79504cf8dd26d`. Exact-head CI pending.
