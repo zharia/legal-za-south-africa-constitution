@@ -242,15 +242,15 @@ def main() -> None:
                 fail(f"line {number}: section 27 must preserve distinct universal access rights, conditional assistance, measure duties and emergency treatment")
         if row["section"] == "28":
             required_by_clause = {
-                "1": {"Section28UniversalChildRightsEntitlement", "section28_every_child_holds_each_listed_right", "section28_has_thirteen_distinct_listed_rights"},
-                "1.1": {"ChildRight.nameAndNationalityFromBirth", "section28_every_child_holds_each_listed_right"},
-                "1.2": {"ChildRight.familyOrParentalOrAppropriateAlternativeCare", "section28_every_child_holds_each_listed_right"},
-                "1.3": {"ChildRight.basicNutritionShelterBasicHealthAndSocialServices", "section28_every_child_holds_each_listed_right"},
-                "1.4": {"ChildRight.protectionFromMaltreatmentNeglectAbuseOrDegradation", "section28_every_child_holds_each_listed_right"},
-                "1.5": {"ChildRight.protectionFromExploitativeLabour", "section28_every_child_holds_each_listed_right"},
-                "1.6": {"ChildLabourProtection.compliant", "section28_1_f_work_requires_age_appropriateness_and_no_developmental_risk"},
+                "1": {"Section28UniversalChildRightsEntitlement", "section28_every_child_holds_each_listed_right", "section28_has_thirteen_distinct_listed_rights", "ChildIdentityAndCareEntitlements.compliant", "ChildBasicServicesEntitlements.compliant", "ChildProtectionEntitlements.compliant"},
+                "1.1": {"ChildRight.nameAndNationalityFromBirth", "section28_every_child_holds_each_listed_right", "ChildIdentityAndCareEntitlements.compliant", "section28_every_child_has_name_and_nationality_from_birth"},
+                "1.2": {"ChildRight.familyOrParentalOrAppropriateAlternativeCare", "section28_every_child_holds_each_listed_right", "ChildIdentityAndCareEntitlements.compliant", "section28_every_child_has_family_or_parental_care", "section28_removed_child_has_right_to_appropriate_alternative_care", "section28_alternative_care_is_required_on_removal"},
+                "1.3": {"ChildRight.basicNutritionShelterBasicHealthAndSocialServices", "section28_every_child_holds_each_listed_right", "ChildBasicServicesEntitlements.compliant", "section28_every_child_has_each_basic_service_entitlement", "section28_basic_healthcare_is_a_distinct_required_entitlement"},
+                "1.4": {"ChildRight.protectionFromMaltreatmentNeglectAbuseOrDegradation", "section28_every_child_holds_each_listed_right", "ChildProtectionEntitlements.compliant", "section28_every_child_has_each_maltreatment_and_labour_protection", "section28_neglect_protection_is_distinct_and_required"},
+                "1.5": {"ChildRight.protectionFromExploitativeLabour", "section28_every_child_holds_each_listed_right", "ChildProtectionEntitlements.compliant", "section28_every_child_has_each_maltreatment_and_labour_protection"},
+                "1.6": {"ChildLabourProtection.compliant", "section28_1_f_work_requires_age_appropriateness_and_no_developmental_risk", "section28_1_f_no_work_risk_to_each_named_interest", "section28_1_f_age_inappropriate_work_is_prohibited", "section28_1_f_work_risk_is_prohibited"},
                 "1.6.1": {"section28_1_f_age_inappropriate_work_is_prohibited"},
-                "1.6.2": {"section28_1_f_work_risk_is_prohibited"},
+                "1.6.2": {"ChildWorkRiskInterests.anyRisk", "section28_1_f_no_work_risk_to_each_named_interest", "section28_1_f_work_risk_is_prohibited"},
                 "1.7": {"ChildDetentionConditions.compliant", "section28_1_g_detention_is_last_resort_and_shortest_appropriate_period", "section28_1_g_retains_rights_separation_and_age_appropriate_conditions"},
                 "1.7.1": {"section28_1_g_detention_must_be_last_resort"},
                 "1.7.2": {"section28_1_g_retains_rights_separation_and_age_appropriate_conditions"},
