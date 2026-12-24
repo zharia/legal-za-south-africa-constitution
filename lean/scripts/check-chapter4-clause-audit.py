@@ -146,6 +146,15 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 42(6) must preserve mutually exclusive seat alternatives and both section 76 cross-references")
+        if row["section"] == "53" and row["clause_path"] in {"1.1", "1.2", "1.3", "2.2"}:
+            required_by_clause = {
+                "1.1": {"section53_1_1_bill_quorum_below_majority_countermodel", "section53_1_1_bill_quorum_below_majority_is_invalid"},
+                "1.2": {"section53_1_2_other_quorum_below_one_third_countermodel", "section53_1_2_other_quorum_below_one_third_is_invalid"},
+                "1.3": {"section53_1_3_equal_votes_countermodel", "section53_1_3_equal_votes_do_not_form_majority"},
+                "2.2": {"section53_2_deliberative_vote_below_two_thirds_countermodel", "section53_2_deliberative_vote_below_two_thirds_is_invalid"},
+            }
+            if not required_by_clause[row["clause_path"]].issubset(set(declarations)):
+                fail(f"line {line}: section 53 must preserve distinct quorum and vote thresholds")
         if row["section"] == "51" and row["clause_path"] == "1":
             required = {
                 "section51_1_first_sitting_within_fourteen_days",
