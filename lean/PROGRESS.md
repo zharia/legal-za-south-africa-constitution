@@ -6662,3 +6662,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - CI audit validation found that the section 50 audit referenced an explicit total-membership-majority theorem that had not yet been added to the Lean source. Added the missing projection theorem; the model already used the correct `2 * votes > total membership` condition.
 - Code correction: `6c635b338d2eb296de7905a109afeb24c486b59c`; exact-head CI pending.
+
+
+## 24 December 2026 — Chapter 4, section 52: removal quorum and optional additional officers
+
+- Refined section 52(4) to retain the distinction between permissive removal by resolution and the mandatory presence quorum when a resolution is adopted. A numeric countermodel shows that exactly half of the total Assembly membership is insufficient; no separate majority-vote threshold for the resolution has been invented.
+- Refined section 52(5) so the Assembly's power to elect additional presiding officers remains permissive. The qualifications (elected from among members and assisting both principal officers) attach only if the power is exercised. A non-exercise countermodel confirms that additional officers need not exist.
+- Updated the section 52(4) and (5) audit/queue rows and Chapter 4 checker guards. The English heading is still correctly treated by the source index as a misnumbered heading for canonical section 52; the audit uses the canonical provision reference.
+- Code commit: `3ea210112b93c2954fa80ff26f1e515629756705`; audit `ddd3e689c5ac7dbf6ec37f279fd0f20ece646717`; queue `603d55d2398485499a9aad6d8d33bc1029cab8c6`; checker `f8193bfeb1c63c310af5e0ba7b489ee76b52c549`. Exact-head CI pending.
