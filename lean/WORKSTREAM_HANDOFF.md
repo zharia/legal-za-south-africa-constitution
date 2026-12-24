@@ -244,3 +244,8 @@ The Constitution is complete only when all operative constitutional text and sch
 
 - Section 6(3)(a) now quantifies the five considerations and two-distinct-language minimum over the national government and all nine provincial governments. A countermodel demonstrates that a single province's failure defeats the universal requirement.
 - Section 6(3)(b) now quantifies the resident usage and preference considerations over an abstract municipality domain. The audit checker and remediation queue have been synchronized; exact-head CI is pending.
+
+
+## Section 6(3) verification result
+
+- The corrected section 6(3) implementation passed exact-head whole-project Lean CI on `27dce60d5e74124f4308fd4c8a1dd7285ec85799` (run `51579960299`). The government-domain declaration-order and countermodel proof defects were corrected; the successful run built the project and passed the Chapter 1 guard at that code head.
