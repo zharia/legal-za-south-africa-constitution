@@ -855,6 +855,27 @@ theorem section194_suspension_can_precede_assembly_resolution :
     ¬ section194_pre_resolution_suspension.presidentRemovesAfterResolution := by
   simp [Chapter9Removal.valid, section194_pre_resolution_suspension]
 
+/-- Suspension remains discretionary even after committee proceedings have
+started; the President is not required to suspend in every such proceeding. -/
+def section194_proceedings_without_suspension : Chapter9Removal where
+  ground := .misconduct
+  committeeFindingGround := .misconduct
+  committeeFinding := False
+  committeeFindingOnSpecifiedGround := False
+  assemblyResolutionCallingForRemoval := False
+  officeIsPublicProtectorOrAuditorGeneral := True
+  votesFor := 0
+  totalAssemblyMembers := 400
+  presidentRemovesAfterResolution := False
+  removalProceedingsStarted := True
+  presidentSuspendsDuringProceedings := False
+
+theorem section194_suspension_is_not_compulsory :
+    section194_proceedings_without_suspension.valid ∧
+    section194_proceedings_without_suspension.removalProceedingsStarted ∧
+    ¬ section194_proceedings_without_suspension.presidentSuspendsDuringProceedings := by
+  simp [Chapter9Removal.valid, section194_proceedings_without_suspension]
+
 /-- A purported removal vote cannot exceed the actual membership of
 the National Assembly, even where the numerical supermajority threshold
 would otherwise be exceeded. -/
