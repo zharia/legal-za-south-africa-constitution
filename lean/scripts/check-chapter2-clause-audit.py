@@ -92,6 +92,7 @@ def main() -> None:
                 or (row["section"] == "28" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.6.1", "1.6.2", "1.7", "1.7.1", "1.7.2", "1.8", "1.9", "2", "3"})
                 or (row["section"] == "29" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.3", "3", "3.1", "3.2", "3.3", "4"})
                 or (row["section"] == "31" and row["clause_path"] in {"1", "1.1", "1.2", "2"})
+                or (row["section"] == "32" and row["clause_path"] in {"1", "1.1", "1.2", "2"})
             )
             else "PARTIAL"
         )
@@ -230,6 +231,48 @@ def main() -> None:
         for field in ("operative_rule_assessment", "unresolved_gap"):
             if not row[field].strip():
                 fail(f"line {number}: {field} must not be empty")
+        if row["section"] == "32":
+            required_by_clause = {
+                "1": {
+                    "Section32UniversalAccessToInformationEntitlement",
+                    "section32_everyone_may_access_state_held_information",
+                    "section32_everyone_may_access_qualifying_third_party_information",
+                    "section32_access_requires_information_to_be_held",
+                    "stateHeldInformationDoesNotDependOnPurpose",
+                    "section32_state_information_does_not_require_rights_purpose",
+                    "thirdPartyInformationRequiresRightsPurpose",
+                    "section32_third_party_information_requires_rights_purpose",
+                    "AccessToInformationImplementation.compliant",
+                    "section32_implementation_requires_national_legislation",
+                    "section32_optional_burden_relief_must_be_reasonable",
+                    "section32_national_legislation_is_mandatory",
+                    "section32_burden_relief_is_permissive_not_mandatory",
+                    "section32_unreasonable_burden_relief_is_noncompliant",
+                },
+                "1.1": {
+                    "Section32UniversalAccessToInformationEntitlement",
+                    "section32_everyone_may_access_state_held_information",
+                    "section32_access_requires_information_to_be_held",
+                    "section32_state_information_does_not_require_rights_purpose",
+                },
+                "1.2": {
+                    "Section32UniversalAccessToInformationEntitlement",
+                    "section32_everyone_may_access_qualifying_third_party_information",
+                    "thirdPartyInformationRequiresRightsPurpose",
+                    "section32_third_party_information_requires_rights_purpose",
+                },
+                "2": {
+                    "AccessToInformationImplementation.compliant",
+                    "section32_implementation_requires_national_legislation",
+                    "section32_optional_burden_relief_must_be_reasonable",
+                    "section32_national_legislation_is_mandatory",
+                    "section32_burden_relief_is_permissive_not_mandatory",
+                    "section32_unreasonable_burden_relief_is_noncompliant",
+                },
+            }
+            required = required_by_clause[row["clause_path"]]
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 32 must preserve separate State/third-party access routes and mandatory/permissive implementation rules")
         if row["section"] == "31":
             required_by_clause = {
                 "1": {
@@ -434,7 +477,7 @@ def main() -> None:
                 }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 24 must preserve its universal rights, both measure forms and each distinct constitutional aim")
-        elif not (row["section"] in {"7", "19", "21", "23", "25", "26", "27", "28", "29", "31"} or (row["section"] == "8" and row["clause_path"] in {"2", "3"})) and "section-level model links" not in row["operative_rule_assessment"].lower():
+        elif not (row["section"] in {"7", "19", "21", "23", "25", "26", "27", "28", "29", "31", "32"} or (row["section"] == "8" and row["clause_path"] in {"2", "3"})) and "section-level model links" not in row["operative_rule_assessment"].lower():
             fail(f"line {number}: must disclose section-level (not clause-specific) mapping")
         if "clause-specific" not in row["unresolved_gap"].lower():
             fail(f"line {number}: must disclose clause-specific semantic gap")
