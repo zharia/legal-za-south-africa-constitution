@@ -6566,3 +6566,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Code commit: `891e24bc0041f5d245e3d9f651d1c853283e9dc0`; audit `5884d65a024639f53cc3cc0f5231f53d68cbe1cf`; queue `2ce3cdd3bc1ae169820d1e9cf9357cd6c40d2319`; checker `d4979ad01e3fce2a4c4674239a3033441a5028c0`. Exact-head CI pending.
 
 - Verification results: exact-head Lean formalisation CI passed for the section 49(2) refinement plus audit/queue repair at commit `2432b7048ac21c4389ba1a0ed081ab000875be2b` (run `51635634503`), and for the section 51(1) countermodel plus audit guard at commit `e48c0bfd0b0a4990ddc13420a52da6bbed66ab14` (run `51635933351`). These are successful whole-project checks at those exact heads; later changes require their own exact-head CI.
+
+
+## 24 December 2026 — Chapter 4, section 53: quorum and voting countermodels
+
+- Added explicit countermodels for a Bill vote with exactly half the Assembly present (insufficient for a majority), an ordinary question with 33 of 100 members present (below one third), and a 50–50 vote (not a majority of votes cast).
+- Refined section 53(2): the two-thirds condition is now represented as the supporting-vote threshold required by the question, rather than the number of votes already cast. Added a projection theorem for the prohibition on ordinary deliberative votes and a countermodel rejecting a deliberative vote on an ordinary question. The existing tie-breaking duty and two-thirds exception remain separate.
+- Updated the section 53(1.1), (1.2), (1.3), (2) and (2.2) audit/queue rows and Chapter 4 checker. These rows remain PARTIAL/HISTORICAL_SOURCE_ONLY pending interpretation of constitutional exceptions, vote categories, calculation of membership, and procedural/legal application.
+- Code commit: `f95e4e8e23e0f3f83beb73c5c14fa55d5225d364`; refinement commit: `1b3c7d616c367908128c2cf9b4ba08d16da762f2`; audit `653134b176d34a47036eba842c392d9d5101617d`; queue `cecff7a190613ccddbd44a6c2b64f12ab7b47ea7`; checker `ef58f806c70eeef756441fefe5f151e24b30303e`. Exact-head CI pending.
