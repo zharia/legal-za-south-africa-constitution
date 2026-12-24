@@ -289,7 +289,6 @@ structure PublicServiceCommissionerTenure where
   totalRelevantLegislatureMembers : Nat
   premierProvidesWrittenRemovalNotification : Prop
   presidentRemovesAfterResolutionOrPremierNotice : Prop
-  mayExerciseCommissionPowersInProvince : Prop
 
 /-- Section 196(11)–(12): removal is a staged, conditional process.
 A proposal/finding may exist before a legislature resolves to remove; once
@@ -335,7 +334,6 @@ def section196_provincial_commissioner_before_removal_resolution :
   totalRelevantLegislatureMembers := 80
   premierProvidesWrittenRemovalNotification := False
   presidentRemovesAfterResolutionOrPremierNotice := False
-  mayExerciseCommissionPowersInProvince := True
 
 theorem section196_committee_stage_does_not_itself_remove_commissioner :
     section196_provincial_commissioner_before_removal_resolution.valid ∧
