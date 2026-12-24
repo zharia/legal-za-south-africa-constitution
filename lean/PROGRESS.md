@@ -7206,3 +7206,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - Exact-head whole-project Lean CI passed on `65ced5ebf8abfba77fefb4f275fc117b8be5900a` (run `51680091938`). This includes sections 64(1)–(3), section 65(1)–(2), and their synchronized clause audit, remediation queue and checker guards.
 - Refreshed `GOLDEN_PATH.md` against the repository's generated `COVERAGE_REPORT.md`: 1,700 total records; 222 MODELLED, 1,398 PARTIAL and 80 UNASSESSED. Of 1,579 numbered records, 182 are MODELLED and 1,397 PARTIAL; the 121 unnumbered records comprise 40 MODELLED, one PARTIAL and 80 UNASSESSED. This is a baseline correction, not a completion-status promotion. Chapter 4 still has 320 PARTIAL numbered records.
+
+
+## Chapter 1 — section 3(3): independent citizenship legislation obligations
+
+- Refined the existing legislative triad with three independent omission countermodels. Each separately rejects national legislation that fails to provide for acquisition, loss or restoration of citizenship.
+- Updated the section 3(3) audit and remediation queue row and strengthened the Chapter 1 checker to require all three countermodels and proofs. The model deliberately does not invent the substantive grounds or procedures that the national legislation must supply.
+- Code commit: `f02b4912dd3b71204fc174b7bea7109025b82d20`; audit `d02b3fd6665275e2bee292873b5c4724947474b9`; queue `070964ccf04e9dec9a97dae6aa6e388f02212c96`; checker `55001fa9e06941449763a4d5ca6f69bfb87f8759`. Exact-head CI pending.
