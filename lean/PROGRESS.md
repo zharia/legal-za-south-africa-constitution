@@ -6428,3 +6428,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Refined `DisputeRemittal`: where the court exercises its permissive remittal power after finding subsection (3) unsatisfied, the remittal must return the dispute to the organs of state involved. Added a theorem for the required destination and a countermodel rejecting remittal to an unrelated recipient.
 - Updated the section 41(4) audit row, corresponding queue row and Chapter 3 checker. The row remains PARTIAL/HISTORICAL_SOURCE_ONLY pending the dissatisfaction threshold, remittal discretion, institutional identification, procedure, precedent and factual application.
 - Code commit: `e0831f93dc853f4249d6296cb03eedcb53d922f7`; audit `7820038852a4df493fe1f3b3e764d6d6bc811dd0`; queue `0d928bc28f99fb65cd326981a446481897638eb4`; checker `05e1723d9bf7f203cd6085dfbe41ad4b199d476d`. Exact-head CI is pending.
+
+
+## 24 December 2026 — Chapter 2 audit-guard correction
+
+- The full CI run exposed a checker omission rather than a Lean proof failure: the Chapter 2 validator's final disclosure-exception list had not been extended for the newly clause-specific section 38(1) and section 39(3) audit rows. Added those two exact row exceptions; all other section 38/39 rows retain the section-level mapping disclosure.
+- Checker correction: `ca960f16276ba321f0f53e5959b150e5771a4190`; exact-head CI pending.
