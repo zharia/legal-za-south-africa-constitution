@@ -6703,3 +6703,15 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The first section 60 province-index commit placed two consecutive Lean documentation comments before one declaration, which Lean rejects. Converted the general delegation explanation to an ordinary comment and placed a dedicated doc comment directly above the provincial-delegation structure.
 - Documentation-comment correction: `f200d60147e256683d5bc4c4c821127f4df7b67c`; exact-head Lean CI pending.
+
+
+## 24 December 2026 — Unnumbered text audit architecture correction
+
+- Reverted the attempt to insert section 48 and section 54 unnumbered sentences into CHAPTER4_CLAUSE_AUDIT.tsv. That file is intentionally the 320-record numbered-clause audit; the 124-record UNNUMBERED_TEXT_REGISTER.tsv is the canonical home for unnumbered operative text. The global numbered-clause coverage checker has therefore been restored to its original numbered-only count, rather than layering unnumbered spans into a numbered index.
+- Updated register records U016 (section 48) and U020 (section 54) with the refined universal models, temporal-order/no-vote constraints and countermodels. Extended check-unnumbered-text-register.py to require those model anchors. Removed the two non-numbered queue entries and restored the Chapter 4 checker to 320 numbered clauses.
+- Corrections: Chapter 4 audit `9507e4acfb50d6905bbe90bdfeabada6c25153f4`; queue `815ca8be7ce4f43f35bc85001dbb5cf048fa5b34`; Chapter 4 checker `100e2cd668d5afbe2419f3cb063090483568cc9b`; global coverage checker `caa52531f73d6a438c939598430f35de00f82a8f`; queue checker `8e7089338ef6637f77a2f85c6d803c2b36e7e091`; unnumbered register `f67176f325dbb42b375575e28bb0690caadf37f3`; unnumbered checker `91da51d6eda7c841d799afd6d9360c2becbdb96a`. Exact-head CI pending.
+
+## 24 December 2026 — Chapter 4, section 61(3): universal minority-party participation
+
+- Added an open-domain model requiring national legislation to secure both permanent- and special-component participation for every minority party represented in the provincial legislature, consistently with democracy. Added a countermodel rejecting legislation that provides a permanent component place but omits special-component participation.
+- Updated the section 61(3) audit and queue rows and the Chapter 4 checker guard. Code commit: `de76eb3c5cd2ef88094d2407bda147e62ad02579`; audit `074182d6a440fb926abd326d65b0dfa7cd793e57`; queue `3798fee9e027825217c1f048ccd24c1c2d8351f7`; checker `9266864fad0d87a5565dbc680ede2dae3092092b`. Exact-head CI pending.
