@@ -655,6 +655,54 @@ theorem section61_3_minority_participation_is_democratic
     (enacted : m.nationalLegislationEnacted) :
     m.participationConsistentWithDemocracy := (h enacted).2.2
 
+/-- Universal section 61(3) rule: national legislation must secure both
+permanent- and special-component participation for every minority party
+represented in the provincial legislature, consistently with democracy. -/
+structure Section61UniversalMinorityParticipation (Party : Type) where
+  nationalLegislationEnacted : Prop
+  isMinorityParty : Party → Prop
+  representedInProvincialLegislature : Party → Prop
+  participatesInPermanentComponent : Party → Prop
+  participatesInSpecialComponent : Party → Prop
+  participationConsistentWithDemocracy : Party → Prop
+
+def Section61UniversalMinorityParticipation.compliant
+    {Party : Type}
+    (m : Section61UniversalMinorityParticipation Party) : Prop :=
+  m.nationalLegislationEnacted →
+    ∀ party, m.isMinorityParty party →
+      m.representedInProvincialLegislature party →
+        m.participatesInPermanentComponent party ∧
+        m.participatesInSpecialComponent party ∧
+        m.participationConsistentWithDemocracy party
+
+theorem section61_3_every_represented_minority_party_participates_in_both_components
+    {Party : Type}
+    (m : Section61UniversalMinorityParticipation Party)
+    (h : m.compliant) (enacted : m.nationalLegislationEnacted)
+    (party : Party) (minority : m.isMinorityParty party)
+    (represented : m.representedInProvincialLegislature party) :
+    m.participatesInPermanentComponent party ∧
+      m.participatesInSpecialComponent party ∧
+      m.participationConsistentWithDemocracy party :=
+  h enacted party minority represented
+
+/-- Countermodel: legislation that gives a represented minority party a
+permanent place but no special-component participation fails section 61(3). -/
+def section61_3_missing_special_component_countermodel :
+    Section61UniversalMinorityParticipation Unit where
+  nationalLegislationEnacted := True
+  isMinorityParty := fun _ => True
+  representedInProvincialLegislature := fun _ => True
+  participatesInPermanentComponent := fun _ => True
+  participatesInSpecialComponent := fun _ => False
+  participationConsistentWithDemocracy := fun _ => True
+
+theorem section61_3_omitting_special_component_participation_is_invalid :
+    ¬ section61_3_missing_special_component_countermodel.compliant := by
+  simp [Section61UniversalMinorityParticipation.compliant,
+    section61_3_missing_special_component_countermodel]
+
 theorem section61_4_special_delegate_designation_requires_concurrence
     (d : Section61SpecialDelegateDesignation) (h : d.valid)
     (required : d.designationRequiredFromTimeToTime) :
