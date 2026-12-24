@@ -6980,3 +6980,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - After the coverage-report count was corrected, CI reached the new section 67 unnumbered-text guard and exposed a path-resolution error: the script runs with `lean/` as its working directory, while the module path in U027 is already relative to that directory. Changed the guard to read the module using that relative path. No legal model or audit classification changed.
 - Checker commit: `284f3bb50e1c8c3a750b4cb89e8392082868747c`. Exact-head CI pending.
+
+
+## Chapter 4 — section 69(1)(c): universal compulsion safeguards
+
+- Added an open-domain event model for every actual exercise of compulsion by the NCOP or a committee. Each event must target a person or institution, enforce a summons or report requirement under section 69(1)(a) or (b), and rest on national legislation or Council rules/orders.
+- Added independent countermodels for compulsion without legal authority and without an underlying summons/report requirement, plus a no-compulsion witness showing that the discretionary power need not be exercised.
+- Updated the parent section 69(1) and paragraph (c) audit rows, corresponding queue rows and Chapter 4 checker. Code `be8410fc65d13aa6efe502a8b639f7a3496f8e46`; audit `4050092dbdad8db61c7de761f63fd9b185bff504`; queue `a1569d8ec82018d8d74d6964047fcb0516213e6c`; checker `18cfe85cb42e930b1c84b28f437f3b2ef7513e1d`. Exact-head CI pending.
