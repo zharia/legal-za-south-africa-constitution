@@ -1068,6 +1068,93 @@ theorem section36_2_no_limitation_without_authorised_route
   · exact hNoSection36Justification hSection36
   · exact hNoOtherConstitutionalAuthority hOtherAuthority
 
+/-- Section 36 applies to a particular limitation of a particular Bill of
+Rights entitlement. The assessment is conditional on a law actually limiting
+that right; an alternative constitutional authorisation is a distinct route
+and remains an explicit legal input rather than an inferred fact. -/
+structure Section36RightLimitation where
+  right : Right
+  lawLimitsRight : Prop
+  assessment : LimitationAssessment
+  anotherConstitutionalProvisionAuthorisesLimitation : Prop
+
+def Section36RightLimitation.constitutionallyPermitted
+    (c : Section36RightLimitation) : Prop :=
+  c.lawLimitsRight →
+    (c.assessment.permitted ∨
+      c.anotherConstitutionalProvisionAuthorisesLimitation)
+
+/-- A law that does not limit the identified right does not trigger the
+section 36 justification requirement for that case. -/
+theorem section36_no_limitation_no_justification_trigger
+    (c : Section36RightLimitation)
+    (hNoLimitation : ¬ c.lawLimitsRight) :
+    c.constitutionallyPermitted := by
+  intro hLimitation
+  exact False.elim (hNoLimitation hLimitation)
+
+/-- If a law does limit a right, at least one of the two constitutional
+authorisation routes must be established. -/
+theorem section36_limited_right_requires_authorised_route
+    (c : Section36RightLimitation)
+    (h : c.constitutionallyPermitted)
+    (hLimitation : c.lawLimitsRight) :
+    c.assessment.permitted ∨
+      c.anotherConstitutionalProvisionAuthorisesLimitation :=
+  h hLimitation
+
+/-- Countermodel: a law that limits a right but has neither a valid section
+36 justification nor another constitutional authorisation is impermissible. -/
+def section36_unauthorised_right_limitation_countermodel :
+    Section36RightLimitation where
+  right := .dignity
+  lawLimitsRight := True
+  assessment :=
+    { lawOfGeneralApplication := False
+      openAndDemocraticSociety := False
+      basedOnHumanDignityEqualityAndFreedom := False
+      reasonableAndJustifiable := False
+      relevantFactors := []
+      factorsTakenIntoAccount := []
+      relevanceAssessmentComplete := False }
+  anotherConstitutionalProvisionAuthorisesLimitation := False
+
+theorem section36_unauthorised_right_limitation_is_not_permitted :
+    ¬ section36_unauthorised_right_limitation_countermodel.constitutionallyPermitted := by
+  intro h
+  have hRoutes := h True.intro
+  rcases hRoutes with hSection36 | hOther
+  · exact section36_no_justification_without_law_of_general_application
+      section36_unauthorised_right_limitation_countermodel.assessment
+      (by decide) hSection36
+  · exact hOther
+
+theorem section36_factor_inventory_is_duplicate_free :
+    section36Factors.Nodup := by decide
+
+theorem section36_every_named_factor_is_listed :
+    ∀ factor, factor ∈ section36Factors →
+      factor = .natureOfRight ∨ factor = .importanceOfPurpose ∨
+      factor = .natureAndExtentOfLimitation ∨
+      factor = .relationBetweenLimitationAndPurpose ∨
+      factor = .lessRestrictiveMeans := by
+  intro factor hMember
+  simp [section36Factors] at hMember
+  rcases hMember with h | h | h | h | h
+  · exact Or.inl h.symm
+  · exact Or.inr (Or.inl h.symm)
+  · exact Or.inr (Or.inr (Or.inl h.symm))
+  · exact Or.inr (Or.inr (Or.inr (Or.inl h.symm)))
+  · exact Or.inr (Or.inr (Or.inr (Or.inr h.symm)))
+
+/-- The open-ended "including" language is represented by a sixth
+constructor for additional relevant factors, rather than a closed five-item
+universe. -/
+theorem section36_additional_relevant_factor_is_representable
+    (description : String) :
+    LimitationFactor.otherRelevantFactor description ∉ section36Factors := by
+  simp [section36Factors]
+
 /-- The five standing categories in section 38( a )–( e ). -/
 inductive StandingBasis where
   | ownInterest
