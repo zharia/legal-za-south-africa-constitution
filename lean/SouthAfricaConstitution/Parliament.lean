@@ -5650,12 +5650,14 @@ theorem section69_1_permissive_powers_need_not_be_exercised :
       reportRequired := fun _ => False
       submissionReceived := fun _ _ => False },
     ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro target hPerson
-    exact False.elim hPerson
-  · intro target hTarget
-    exact False.elim hTarget
-  · intro target kind hInterested
-    exact False.elim hInterested
+  · constructor
+    · intro target hPerson
+      exact hPerson
+    · constructor
+      · intro target hTarget
+        exact hTarget
+      · intro target kind hInterested
+        exact hInterested
   · constructor
     · intro target hIssued
       exact hIssued
@@ -5669,14 +5671,12 @@ theorem section69_1_permissive_powers_need_not_be_exercised :
           exact hReceived
   · intro target hIssued
     exact hIssued
-  · constructor
-    · intro target hIssued
-      exact hIssued
-    · constructor
-      · intro target hRequired
-        exact hRequired
-      · intro target kind hReceived
-        exact hReceived
+  · intro target hIssued
+    exact hIssued
+  · intro target hRequired
+    exact hRequired
+  · intro target kind hReceived
+    exact hReceived
 
 /-- Section 69(1)(c): every actual exercise of compulsion must target
 a person or institution, enforce a summons or report requirement under
