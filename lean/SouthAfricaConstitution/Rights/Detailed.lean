@@ -4251,6 +4251,33 @@ def ChildLabourProtection.compliant (p : ChildLabourProtection) : Prop :=
     ¬ p.inappropriateForChildAge ∧
     ¬ p.placesChildWellbeingEducationHealthOrDevelopmentAtRisk
 
+theorem section28_1_f_work_requires_age_appropriateness_and_no_developmental_risk
+    (p : ChildLabourProtection) (h : p.compliant)
+    (hWork : p.workOrServiceRequiredOrPermitted) :
+    ¬ p.inappropriateForChildAge ∧
+      ¬ p.placesChildWellbeingEducationHealthOrDevelopmentAtRisk :=
+  h hWork
+
+def section28_1_f_age_inappropriate_work_countermodel : ChildLabourProtection where
+  workOrServiceRequiredOrPermitted := True
+  inappropriateForChildAge := True
+  placesChildWellbeingEducationHealthOrDevelopmentAtRisk := False
+
+theorem section28_1_f_age_inappropriate_work_is_prohibited :
+    ¬ section28_1_f_age_inappropriate_work_countermodel.compliant := by
+  intro h
+  exact (h rfl).1
+
+def section28_1_f_risky_work_countermodel : ChildLabourProtection where
+  workOrServiceRequiredOrPermitted := True
+  inappropriateForChildAge := False
+  placesChildWellbeingEducationHealthOrDevelopmentAtRisk := True
+
+theorem section28_1_f_work_risk_is_prohibited :
+    ¬ section28_1_f_risky_work_countermodel.compliant := by
+  intro h
+  exact (h rfl).2
+
 /-- Section 28(1)(g): detention is permitted only as a last resort and for
 the shortest appropriate period; the child retains sections 12 and 35 rights
 and receives the specified separation and age-appropriate conditions. -/
@@ -4270,6 +4297,34 @@ def ChildDetentionConditions.compliant
     d.keptSeparateFromPersonsOver18 ∧
     d.treatedAndKeptInAgeAppropriateConditions
 
+theorem section28_1_g_detention_is_last_resort_and_shortest_appropriate_period
+    (d : ChildDetentionConditions) (h : d.compliant)
+    (hDetention : d.detentionOccurs) :
+    d.measureOfLastResort ∧ d.shortestAppropriatePeriod :=
+  (h hDetention).imp id (fun h => h.1)
+
+theorem section28_1_g_retains_rights_separation_and_age_appropriate_conditions
+    (d : ChildDetentionConditions) (h : d.compliant)
+    (hDetention : d.detentionOccurs) :
+    d.retainsRightsUnderSections12And35 ∧
+      d.keptSeparateFromPersonsOver18 ∧
+      d.treatedAndKeptInAgeAppropriateConditions := by
+  rcases h hDetention with ⟨_, _, hRights, hSeparate, hConditions⟩
+  exact ⟨hRights, hSeparate, hConditions⟩
+
+def section28_1_g_not_last_resort_countermodel : ChildDetentionConditions where
+  detentionOccurs := True
+  measureOfLastResort := False
+  shortestAppropriatePeriod := True
+  retainsRightsUnderSections12And35 := True
+  keptSeparateFromPersonsOver18 := True
+  treatedAndKeptInAgeAppropriateConditions := True
+
+theorem section28_1_g_detention_must_be_last_resort :
+    ¬ section28_1_g_not_last_resort_countermodel.compliant := by
+  intro h
+  exact (h rfl).1.elim
+
 /-- Section 28(1)(j): the assignment and state-expense conditions attach
 where substantial injustice would otherwise result in civil proceedings
 affecting the child. -/
@@ -4285,6 +4340,24 @@ def ChildCivilLegalPractitionerAssignment.required
     a.substantialInjusticeWouldOtherwiseResult) →
       a.practitionerAssignedByState ∧ a.practitionerAtStateExpense
 
+theorem section28_1_h_state_must_assign_practitioner_at_state_expense
+    (a : ChildCivilLegalPractitionerAssignment) (h : a.required)
+    (hProceedings : a.civilProceedingsAffectChild)
+    (hInjustice : a.substantialInjusticeWouldOtherwiseResult) :
+    a.practitionerAssignedByState ∧ a.practitionerAtStateExpense :=
+  h ⟨hProceedings, hInjustice⟩
+
+def section28_1_h_omits_assignment_countermodel : ChildCivilLegalPractitionerAssignment where
+  civilProceedingsAffectChild := True
+  substantialInjusticeWouldOtherwiseResult := True
+  practitionerAssignedByState := False
+  practitionerAtStateExpense := True
+
+theorem section28_1_h_assignment_is_required_when_substantial_injustice :
+    ¬ section28_1_h_omits_assignment_countermodel.required := by
+  intro h
+  exact (h ⟨rfl, rfl⟩).1.elim
+
 /-- Section 28(1)(k): direct use of children in armed conflict is prohibited;
 the protection duty is engaged in times of armed conflict. -/
 structure ChildArmedConflictProtection where
@@ -4296,6 +4369,27 @@ def ChildArmedConflictProtection.compliant
     (a : ChildArmedConflictProtection) : Prop :=
   ¬ a.childUsedDirectlyInArmedConflict ∧
   (a.armedConflictOccurs → a.childProtectedDuringArmedConflict)
+
+theorem section28_1_i_direct_use_in_armed_conflict_is_prohibited
+    (a : ChildArmedConflictProtection) (h : a.compliant) :
+    ¬ a.childUsedDirectlyInArmedConflict :=
+  h.1
+
+theorem section28_1_i_child_must_be_protected_during_armed_conflict
+    (a : ChildArmedConflictProtection) (h : a.compliant)
+    (hConflict : a.armedConflictOccurs) :
+    a.childProtectedDuringArmedConflict :=
+  h.2 hConflict
+
+def section28_1_i_direct_use_countermodel : ChildArmedConflictProtection where
+  armedConflictOccurs := True
+  childUsedDirectlyInArmedConflict := True
+  childProtectedDuringArmedConflict := True
+
+theorem section28_1_i_direct_use_is_invalid :
+    ¬ section28_1_i_direct_use_countermodel.compliant := by
+  intro h
+  exact h.1 rfl
 
 /-- Section 28(2): the best-interests principle applies in every matter
 concerning a child. Its application is modelled conditionally on that
@@ -4321,6 +4415,16 @@ structure ChildDefinition where
 
 def ChildDefinition.isChild (p : ChildDefinition) : Prop :=
   p.ageInYears < 18
+
+theorem section28_3_child_is_a_person_under_eighteen
+    (p : ChildDefinition) (h : p.isChild) :
+    p.ageInYears < 18 :=
+  h
+
+theorem section28_3_person_aged_eighteen_is_not_a_child
+    (p : ChildDefinition) (h : p.ageInYears = 18) :
+    ¬ p.isChild := by
+  simp [ChildDefinition.isChild, h]
 
 /-- Section 30 protects language use and participation in cultural life
 as distinct activities; neither is a precondition for the other. -/
