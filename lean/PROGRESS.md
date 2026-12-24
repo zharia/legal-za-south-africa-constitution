@@ -7000,3 +7000,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The Chapter 4 and aggregate count distinction is now clear: section 67 remains an unnumbered paragraph, so it is excluded from the 1,579 numbered-clause count, but it is still a PARTIAL operative provision and therefore must appear in the remediation queue. The queue validator caught its removal as one missing item. Restored the section 67 row; the unnumbered source register, Chapter 4 audit, and queue now each retain the appropriate representation.
 - Queue restoration commit: `0dc0e5a63b9407ab9b8fab7e83bc70641c50c525`. Exact-head CI pending.
+
+
+## Chapter 4 — section 68: universal NCOP legislative powers
+
+- Replaced reliance on a single compound power flag with an open-domain, instrument-indexed representation of section 68(1)(a). The five powers—consider, pass, amend, propose amendments to and reject—are separate predicates and apply to each item before the Council under this Chapter.
+- Added an instrument-indexed model for section 68(1)(b), keeping the Schedule 4 and other section 76(3) routes distinct. Both initiation and preparation are separately represented; money Bills are excluded from both. The model does not collapse the two statutory routes or treat a money Bill as eligible merely because another route predicate is true.
+- Separated authority from exercise for the permissive powers and added a constructive witness in which none of the five powers is exercised. Added a theorem proving the money-Bill exclusion for both initiation and preparation.
+- Updated section 68 parent and clause audit/queue records and added Chapter 4 checker guards for clauses (a) and (b). Remaining gaps include legal classification of instruments, detailed Chapter procedures, interpretation, temporal/amendment reconciliation and independent legal review.
+- Code commits: `366cd734654755b25bac29b918a9df2171404b25`, `a425f053be04fb2482aa22098c0bde94dbe5eb53`; audit `03c8607c64a1e049d116111df5fdb647512fbf3e`; queue `c535105fa94bbe5e2915cfa6d7318b5ecb94a207`; checker `6e0d2cd4848840777f264116cf31056ded0d7ade`. Exact-head CI pending.
