@@ -89,6 +89,7 @@ def main() -> None:
                 or (row["section"] == "25" and row["clause_path"] in {"1", "2", "2.1", "2.2", "3", "3.1", "3.2", "3.3", "3.4", "3.5", "4", "4.1", "4.2", "5", "6", "7", "8", "9"})
                 or (row["section"] == "26" and row["clause_path"] in {"1", "2", "3"})
                 or (row["section"] == "27" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "2", "3"})
+                or (row["section"] == "28" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.6.1", "1.6.2", "1.7", "1.7.1", "1.7.2", "1.8", "1.9", "2", "3"})
             )
             else "PARTIAL"
         )
@@ -241,41 +242,26 @@ def main() -> None:
                 fail(f"line {number}: section 27 must preserve distinct universal access rights, conditional assistance, measure duties and emergency treatment")
         if row["section"] == "28":
             required_by_clause = {
-                "1": {
-                    "Section28UniversalChildRightsEntitlement",
-                    "section28_every_child_holds_each_listed_right",
-                    "ChildIdentityAndCareEntitlements.compliant",
-                    "ChildBasicServicesEntitlements.compliant",
-                    "ChildProtectionEntitlements.compliant",
-                },
-                "1.1": {
-                    "ChildIdentityAndCareEntitlements.compliant",
-                    "section28_every_child_has_name_and_nationality_from_birth",
-                },
-                "1.2": {
-                    "ChildIdentityAndCareEntitlements.compliant",
-                    "section28_every_child_has_family_or_parental_care",
-                    "section28_removed_child_has_right_to_appropriate_alternative_care",
-                    "section28_alternative_care_is_required_on_removal",
-                },
-                "1.3": {
-                    "ChildBasicServicesEntitlements.compliant",
-                    "section28_every_child_has_each_basic_service_entitlement",
-                    "section28_basic_healthcare_is_a_distinct_required_entitlement",
-                },
-                "1.4": {
-                    "ChildProtectionEntitlements.compliant",
-                    "section28_every_child_has_each_maltreatment_and_labour_protection",
-                    "section28_neglect_protection_is_distinct_and_required",
-                },
-                "1.5": {
-                    "ChildProtectionEntitlements.compliant",
-                    "section28_every_child_has_each_maltreatment_and_labour_protection",
-                },
+                "1": {"Section28UniversalChildRightsEntitlement", "section28_every_child_holds_each_listed_right", "section28_has_thirteen_distinct_listed_rights"},
+                "1.1": {"ChildRight.nameAndNationalityFromBirth", "section28_every_child_holds_each_listed_right"},
+                "1.2": {"ChildRight.familyOrParentalOrAppropriateAlternativeCare", "section28_every_child_holds_each_listed_right"},
+                "1.3": {"ChildRight.basicNutritionShelterBasicHealthAndSocialServices", "section28_every_child_holds_each_listed_right"},
+                "1.4": {"ChildRight.protectionFromMaltreatmentNeglectAbuseOrDegradation", "section28_every_child_holds_each_listed_right"},
+                "1.5": {"ChildRight.protectionFromExploitativeLabour", "section28_every_child_holds_each_listed_right"},
+                "1.6": {"ChildLabourProtection.compliant", "section28_1_f_work_requires_age_appropriateness_and_no_developmental_risk"},
+                "1.6.1": {"section28_1_f_age_inappropriate_work_is_prohibited"},
+                "1.6.2": {"section28_1_f_work_risk_is_prohibited"},
+                "1.7": {"ChildDetentionConditions.compliant", "section28_1_g_detention_is_last_resort_and_shortest_appropriate_period", "section28_1_g_retains_rights_separation_and_age_appropriate_conditions"},
+                "1.7.1": {"section28_1_g_detention_must_be_last_resort"},
+                "1.7.2": {"section28_1_g_retains_rights_separation_and_age_appropriate_conditions"},
+                "1.8": {"ChildCivilLegalPractitionerAssignment.required", "section28_1_h_state_must_assign_practitioner_at_state_expense", "section28_1_h_assignment_is_required_when_substantial_injustice"},
+                "1.9": {"ChildArmedConflictProtection.compliant", "section28_1_i_direct_use_in_armed_conflict_is_prohibited", "section28_1_i_child_must_be_protected_during_armed_conflict"},
+                "2": {"ChildBestInterests.applies", "section28_best_interests_are_paramount_when_matter_concerns_child"},
+                "3": {"ChildDefinition.isChild", "section28_3_child_is_a_person_under_eighteen", "section28_3_person_aged_eighteen_is_not_a_child"},
             }
-            required = required_by_clause.get(row["clause_path"], set())
+            required = required_by_clause[row["clause_path"]]
             if not required.issubset(set(declarations)):
-                fail(f"line {number}: section 28 must preserve distinct identity, conditional care, basic-service and protection entitlements")
+                fail(f"line {number}: section 28 must preserve each child-right category and its conditional safeguards")
         if row["section"] == "26":
             required_by_clause = {
                 "1": {"Section26UniversalHousingEntitlement", "section26_everyone_has_right_to_access_adequate_housing"},
@@ -352,7 +338,7 @@ def main() -> None:
             fail(f"line {number}: must disclose clause-specific semantic gap")
     if seen != set(index_by_span):
         fail("audit does not cover the exact Chapter 2 source-index set")
-    print("Validated all 239 Chapter 2 source records: 107 MODELLED, 132 PARTIAL; all HISTORICAL_SOURCE_ONLY.")
+    print("Validated all 239 Chapter 2 source records: 123 MODELLED, 116 PARTIAL; all HISTORICAL_SOURCE_ONLY.")
 
 
 if __name__ == "__main__":
