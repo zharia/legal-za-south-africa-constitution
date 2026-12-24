@@ -573,6 +573,18 @@ def main() -> None:
             required = required_by_clause[row["clause_path"]]
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 25 must preserve the clause-specific rule and its proof anchor")
+        if row["section"] == "35" and row["clause_path"] == "1.4":
+            required = {
+                "ArrestFirstAppearanceTiming.compliant",
+                "section35_1_d_brought_before_court_as_soon_as_reasonably_possible",
+                "section35_1_d_ordinary_case_has_48_hour_outer_limit",
+                "section35_1_d_exceptional_case_reaches_first_ordinary_court_day",
+                "section35_1_d_ordinary_49_hour_limit_is_noncompliant",
+                "section35_1_d_exceptional_late_appearance_is_noncompliant",
+                "section35_1_d_promptness_is_independently_required",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(1)(d) must preserve promptness and both timing branches")
         if row["section"] == "24":
             if "clause-specific" not in row["operative_rule_assessment"].lower():
                 fail(f"line {number}: section 24 must have a clause-specific model assessment")
@@ -603,7 +615,7 @@ def main() -> None:
                 }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 24 must preserve its universal rights, both measure forms and each distinct constitutional aim")
-        elif not (row["section"] in {"7", "19", "21", "23", "25", "26", "27", "28", "29", "31", "32", "33", "36"} or (row["section"] == "8" and row["clause_path"] in {"2", "3"}) or (row["section"] == "35" and row["clause_path"] in {"4", "5"}) or (row["section"] == "37" and row["clause_path"] in {"6", "8"}) or (row["section"] == "38" and row["clause_path"] == "1") or (row["section"] == "39" and row["clause_path"] == "3")) and "section-level model links" not in row["operative_rule_assessment"].lower():
+        elif not (row["section"] in {"7", "19", "21", "23", "25", "26", "27", "28", "29", "31", "32", "33", "36"} or (row["section"] == "8" and row["clause_path"] in {"2", "3"}) or (row["section"] == "35" and row["clause_path"] in {"1.4", "1.4.1", "1.4.2", "4", "5"}) or (row["section"] == "37" and row["clause_path"] in {"6", "8"}) or (row["section"] == "38" and row["clause_path"] == "1") or (row["section"] == "39" and row["clause_path"] == "3")) and "section-level model links" not in row["operative_rule_assessment"].lower():
             fail(f"line {number}: must disclose section-level (not clause-specific) mapping")
         if "clause-specific" not in row["unresolved_gap"].lower():
             fail(f"line {number}: must disclose clause-specific semantic gap")
