@@ -7356,3 +7356,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added universal accused-person models requiring notice of the charge with sufficient detail to answer it, and both adequate time and adequate facilities to prepare a defence.
 - Added separate countermodels for absent charge notice, insufficient charge detail, inadequate preparation time and inadequate facilities. Updated the section 35(3), (3)(a) and (3)(b) audit/queue rows and Chapter 2 checker.
 - Code: `4a76ff3e6ce02ab2eddb67dc1e880f6b4a5fe0c4`; audit: `7ed83a506b42834a1d755853f8be843cc5287368`; queue: `02a4a82f0716a44ee93a1e0d3f91c42b2bd06cf1`; checker: `f3930a7f54cf99c63ce6de06d27432921f6a593d`. Exact-head CI pending.
+
+
+## Chapter 2 — section 35(3)(c)–(d): public trial and delay
+
+- Added universal accused-person semantics requiring both a public trial and a trial before an ordinary court; independent countermodels reject either failure.
+- Added independent requirements that every accused person's trial begin and conclude without unreasonable delay. Separate countermodels reject unreasonable delay at commencement and conclusion. The meaning of reasonableness remains an external legal/factual input rather than an invented numeric deadline.
+- Updated the section 35(3)(c)–(d) audit/queue rows and Chapter 2 checker. Code: `bae322e53646cfba896abaf6a2d57aac9eac75f6`; audit: `208aeec5f2ee13257799721b7299615bb345caf9`; queue: `64256282a00d51c06de7e96284555ad1d761be99`; checker: `ecd64be050c2d6832fc92809ddedfb2300e335bc`. Exact-head CI pending.
