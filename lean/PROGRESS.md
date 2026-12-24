@@ -7111,3 +7111,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - For Assembly-originated Bills, assent follows Council passage of the Assembly version, Assembly passage of the Council-amended version, passage by both Houses of another version, or the two-thirds Assembly fallback after failure to agree by the 30-day deadline. For Council-originated Bills, assent follows the route-specific House passage; no subsection (1) fallback is imported into subsection (2).
 - Added a countermodel rejecting presidential submission after a failed deadline with no fallback, and a positive witness for the valid Assembly two-thirds fallback. Updated the section 76 parent, route and assent audit/queue rows and added checker guards.
 - Assent model commit: `ce3c6a924dde6ee888bcc77dbd7bcba2974034eb`; audit `89e92dfe3d7d8baf3cffcb8bb5d315ee97e298e4`; queue `f4345a162b6e5d642b4188400f7a41e5cc5ab1f5`; checker `df22055d621dc56c67882255edcbdbc6303cb2dc`. Exact-head CI pending.
+
+
+## Section 76 assent predicate decidability correction
+
+- The first build of the assent-stage model exposed an implementation issue: Lean cannot branch on the proposition `mediationCommitteeAgreed` with an ordinary `if` without a Decidable instance. Recast the assent condition as a disjunction of the agreed-route case and the no-agreement/deadline-fallback case. This preserves the legal condition while avoiding a decision procedure for a proposition.
+- Corrective code commit: `0feb321da72b7d44619422fc3f33eadac98d91c3`. Exact-head CI pending; the earlier assent-model build failed.
