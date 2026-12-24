@@ -6815,3 +6815,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The first audit run after the typed-material refinement exposed a checker-path mapping error: the primary-immunity theorem was mistakenly required on the derivative-revelation row (1.2.2) rather than the primary-material row (1.2.1). Moved that requirement to the correct source clause. The Lean module compiled in the failing run; this was a source-audit guard failure, not a proof failure.
 - Checker correction: `00527c9191bac99aea299880551e1d0bd389aada`. Exact-head verification pending.
+
+
+## Section 58 audit-row parity correction
+
+- A subsequent Chapter 4 audit run showed the section 58(1)(b)(ii) row had omitted two declaration anchors required by the new checker: the protected-class type and the universal-immunity compliance predicate. Added both to the derivative-immunity audit row and synchronized its queue row. The underlying Lean code had compiled; this was an audit metadata omission.
+- Audit `f8c687824583d065952edb4e0c6919ba495fa795`; queue `b8b2f4d01065978a4313e50688ac93c184e9b712`. Exact-head CI pending.
