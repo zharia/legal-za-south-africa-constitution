@@ -6834,3 +6834,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - Exact-head whole-project Lean CI passed on `b8b2f4d01065978a4313e50688ac93c184e9b712` (run `51659901224`). This verifies the universal section 58 beneficiary/material models, all three primary material categories, the derivative-immunity countermodel, section 59(1)(a)'s universal process model, synchronized audit/queue rows and the Chapter 4 checker.
 - The preceding failures were resolved in sequence: Lean proof unfolding, checker clause-path mapping, and the missing section 58(1)(b)(ii) audit declarations. The successful run includes those corrections.
+
+
+## Chapter 4 — section 62(4): cessation is an iff, not an always-true ground list
+
+- Corrected a semantic defect in the prior model. It previously defined a “valid” cessation record as having at least one ground, which incorrectly treated the absence of any ground as invalid rather than as continued membership. The model now has an explicit cessation event and requires it if and only if one of the five constitutional grounds is present.
+- Made appointment-caused loss of provincial-legislature eligibility explicit but not a cessation ground. The other four grounds preserve their exact conditions: Cabinet membership; loss of confidence plus party recall; loss of party membership plus recall; and unauthorised absence plus a Council rule prescribing loss.
+- Retained negative countermodels for party loss without recall, absence without a rule, and appointment-caused eligibility loss; added a positive no-ground/no-cessation model and theorem that any valid ground causes cessation. Updated all six section 62(4) audit/queue rows and the Chapter 4 checker.
+- Code commits: `73bb3f3676e569bade5e64d6ea1ded2f9ac0c30c`, `bf3ad685631160b91e958b49710010cb684eb151`; audit `8d54dbadb6f6f859aad87a5ff1cdb1273a730d79`; queue `eaab7541fe1f56c0b5d9e1bf23c95340a20d7ef8`; checker `328872c153be8cb3fba90296ad82a91e69dd7dea`. Exact-head CI pending.
