@@ -5788,21 +5788,24 @@ theorem section29_two_inquiry_considers_need_to_redress_past_racial_discriminati
     (h : a.constitutionallyComplete) :
     a.needToRedressPastRacialDiscriminationConsidered := h.2.2.2.2
 
-/-- Section 29(2): the language-of-choice entitlement is person-indexed,
-ranges over the amended official-language type, and is triggered only for
-public educational institutions where the chosen-language education is
-reasonably practicable. The State's alternatives inquiry is a separate
-institution-indexed obligation, not a substitute for the individual's right. -/
+/-- Section 29(2): the language-of-choice entitlement is person-indexed
+and ranges over an explicit official-language domain. A caller may instantiate
+that domain with the amended constitutional official-language type. The
+right is triggered only for public educational institutions where education
+in the chosen official language is reasonably practicable. The State's
+alternatives inquiry is a separate institution-indexed obligation. -/
 structure Section29UniversalPublicEducationLanguageEntitlement
-    (Person Institution : Type) where
+    (Person Institution Language : Type) where
+  isOfficialLanguage : Language → Prop
   isPublicEducationalInstitution : Institution → Prop
-  choosesOfficialLanguage : Person → OfficialLanguage → Prop
-  languageEducationReasonablyPracticable : Institution → OfficialLanguage → Prop
+  choosesOfficialLanguage : Person → Language → Prop
+  languageEducationReasonablyPracticable : Institution → Language → Prop
   hasRightToReceiveEducationInChosenOfficialLanguage :
-    Person → Institution → OfficialLanguage → Prop
+    Person → Institution → Language → Prop
   alternativesAssessment : Institution → Section29ReasonableAlternativesAssessment
   everyoneHasQualifiedLanguageRight :
     ∀ person institution language,
+      isOfficialLanguage language →
       isPublicEducationalInstitution institution →
       choosesOfficialLanguage person language →
       languageEducationReasonablyPracticable institution language →
@@ -5812,18 +5815,19 @@ structure Section29UniversalPublicEducationLanguageEntitlement
       (alternativesAssessment institution).constitutionallyComplete
 
 theorem section29_2_everyone_has_language_choice_right_when_reasonably_practicable
-    {Person Institution : Type}
-    (r : Section29UniversalPublicEducationLanguageEntitlement Person Institution)
-    (person : Person) (institution : Institution) (language : OfficialLanguage)
+    {Person Institution Language : Type}
+    (r : Section29UniversalPublicEducationLanguageEntitlement Person Institution Language)
+    (person : Person) (institution : Institution) (language : Language)
+    (hOfficial : r.isOfficialLanguage language)
     (hPublic : r.isPublicEducationalInstitution institution)
     (hChoice : r.choosesOfficialLanguage person language)
     (hPracticable : r.languageEducationReasonablyPracticable institution language) :
     r.hasRightToReceiveEducationInChosenOfficialLanguage person institution language :=
-  r.everyoneHasQualifiedLanguageRight person institution language hPublic hChoice hPracticable
+  r.everyoneHasQualifiedLanguageRight person institution language hOfficial hPublic hChoice hPracticable
 
 theorem section29_2_state_must_consider_all_alternatives_and_single_medium
-    {Person Institution : Type}
-    (r : Section29UniversalPublicEducationLanguageEntitlement Person Institution)
+    {Person Institution Language : Type}
+    (r : Section29UniversalPublicEducationLanguageEntitlement Person Institution Language)
     (institution : Institution)
     (hPublic : r.isPublicEducationalInstitution institution) :
     (r.alternativesAssessment institution).allReasonableEducationalAlternativesConsidered ∧
@@ -5832,8 +5836,8 @@ theorem section29_2_state_must_consider_all_alternatives_and_single_medium
    (r.stateConsidersAllReasonableAlternatives institution hPublic).2.1⟩
 
 theorem section29_2_state_must_consider_each_named_factor
-    {Person Institution : Type}
-    (r : Section29UniversalPublicEducationLanguageEntitlement Person Institution)
+    {Person Institution Language : Type}
+    (r : Section29UniversalPublicEducationLanguageEntitlement Person Institution Language)
     (institution : Institution)
     (hPublic : r.isPublicEducationalInstitution institution) :
     (r.alternativesAssessment institution).equitableAccessConsidered ∧
@@ -5843,10 +5847,11 @@ theorem section29_2_state_must_consider_each_named_factor
   exact ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩
 
 /-- Countermodel: the section 29(2) language-choice guarantee is not
-triggered by a non-public institution, even when a person chooses a language
-and education in it would otherwise be practicable. -/
+triggered by a non-public institution, even when a person chooses an official
+language and education in it would otherwise be practicable. -/
 def section29_2_nonpublic_institution_countermodel :
-    Section29UniversalPublicEducationLanguageEntitlement Unit Unit where
+    Section29UniversalPublicEducationLanguageEntitlement Unit Unit Unit where
+  isOfficialLanguage := fun _ => True
   isPublicEducationalInstitution := fun _ => False
   choosesOfficialLanguage := fun _ _ => True
   languageEducationReasonablyPracticable := fun _ _ => True
@@ -5858,7 +5863,7 @@ def section29_2_nonpublic_institution_countermodel :
       practicabilityConsidered := False
       needToRedressPastRacialDiscriminationConsidered := False }
   everyoneHasQualifiedLanguageRight := by
-    intro person institution language hPublic
+    intro person institution language hOfficial hPublic
     exact False.elim hPublic
   stateConsidersAllReasonableAlternatives := by
     intro institution hPublic
@@ -5866,13 +5871,14 @@ def section29_2_nonpublic_institution_countermodel :
 
 theorem section29_2_nonpublic_institution_does_not_trigger_language_right :
     ¬ section29_2_nonpublic_institution_countermodel
-      .hasRightToReceiveEducationInChosenOfficialLanguage () () .english := by
+      .hasRightToReceiveEducationInChosenOfficialLanguage () () () := by
   exact fun h => h
 
 /-- Countermodel: reasonable practicability is a genuine condition on the
 language-of-choice entitlement, not a dispensable recital. -/
 def section29_2_not_reasonably_practicable_countermodel :
-    Section29UniversalPublicEducationLanguageEntitlement Unit Unit where
+    Section29UniversalPublicEducationLanguageEntitlement Unit Unit Unit where
+  isOfficialLanguage := fun _ => True
   isPublicEducationalInstitution := fun _ => True
   choosesOfficialLanguage := fun _ _ => True
   languageEducationReasonablyPracticable := fun _ _ => False
@@ -5884,7 +5890,7 @@ def section29_2_not_reasonably_practicable_countermodel :
       practicabilityConsidered := True
       needToRedressPastRacialDiscriminationConsidered := True }
   everyoneHasQualifiedLanguageRight := by
-    intro person institution language _ _ hPracticable
+    intro person institution language hOfficial hPublic hChoice hPracticable
     exact False.elim hPracticable
   stateConsidersAllReasonableAlternatives := by
     intro institution _
@@ -5892,7 +5898,7 @@ def section29_2_not_reasonably_practicable_countermodel :
 
 theorem section29_2_nonpracticable_language_does_not_entail_this_qualified_right :
     ¬ section29_2_not_reasonably_practicable_countermodel
-      .hasRightToReceiveEducationInChosenOfficialLanguage () () .english := by
+      .hasRightToReceiveEducationInChosenOfficialLanguage () () () := by
   exact fun h => h
 
 theorem section29_2_missing_single_medium_inquiry_is_incomplete :
