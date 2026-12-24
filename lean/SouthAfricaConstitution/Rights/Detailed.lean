@@ -4266,7 +4266,7 @@ def section28_1_f_age_inappropriate_work_countermodel : ChildLabourProtection wh
 theorem section28_1_f_age_inappropriate_work_is_prohibited :
     ¬ section28_1_f_age_inappropriate_work_countermodel.compliant := by
   intro h
-  exact (h rfl).1
+  exact (h True.intro).1 True.intro
 
 def section28_1_f_risky_work_countermodel : ChildLabourProtection where
   workOrServiceRequiredOrPermitted := True
@@ -4276,7 +4276,7 @@ def section28_1_f_risky_work_countermodel : ChildLabourProtection where
 theorem section28_1_f_work_risk_is_prohibited :
     ¬ section28_1_f_risky_work_countermodel.compliant := by
   intro h
-  exact (h rfl).2
+  exact (h True.intro).2 True.intro
 
 /-- Section 28(1)(g): detention is permitted only as a last resort and for
 the shortest appropriate period; the child retains sections 12 and 35 rights
@@ -4323,7 +4323,7 @@ def section28_1_g_not_last_resort_countermodel : ChildDetentionConditions where
 theorem section28_1_g_detention_must_be_last_resort :
     ¬ section28_1_g_not_last_resort_countermodel.compliant := by
   intro h
-  exact (h rfl).1.elim
+  exact (h True.intro).1
 
 /-- Section 28(1)(j): the assignment and state-expense conditions attach
 where substantial injustice would otherwise result in civil proceedings
@@ -4356,7 +4356,7 @@ def section28_1_h_omits_assignment_countermodel : ChildCivilLegalPractitionerAss
 theorem section28_1_h_assignment_is_required_when_substantial_injustice :
     ¬ section28_1_h_omits_assignment_countermodel.required := by
   intro h
-  exact (h ⟨rfl, rfl⟩).1.elim
+  exact (h ⟨True.intro, True.intro⟩).1
 
 /-- Section 28(1)(k): direct use of children in armed conflict is prohibited;
 the protection duty is engaged in times of armed conflict. -/
@@ -4389,7 +4389,7 @@ def section28_1_i_direct_use_countermodel : ChildArmedConflictProtection where
 theorem section28_1_i_direct_use_is_invalid :
     ¬ section28_1_i_direct_use_countermodel.compliant := by
   intro h
-  exact h.1 rfl
+  exact h.1 True.intro
 
 /-- Section 28(2): the best-interests principle applies in every matter
 concerning a child. Its application is modelled conditionally on that
