@@ -6905,3 +6905,16 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 ## Section 67 audit source-line correction
 
 - The unnumbered operative paragraph is on source line 295 (line 294 is blank). Corrected the audit/queue source range and the special validator pointer accordingly. The earlier failure was metadata-only; Parliament.lean had built successfully. Correction commits: audit `45dc201262cd3c0c27dd2fc67036a2449b3832a8`, queue `3954ec49ad8be6bad3af4a35839fda54d0544080`, checker `c7121305f17c0bfde09836ce5394f1521cf876fd`.
+
+
+## Section 74(7) timing refinement and proof correction
+
+- Made the two cooling-off clocks explicit: when the Assembly is sitting, the 30 days run from introduction; when it is in recess, they run from tabling. The 29-day countermodel now sets the introduction clock to 29 and the tabling clock to 30, so it isolates the correct branch.
+- The first build after the detailed-process insertion exposed a missing `exact` in the cooling-off theorem proof. Corrected it, then replaced the single ambiguous relevant-event counter with separate introduction/tabling fields. The previous duplicated trigger type was removed; trigger conditions now live directly in `ConstitutionalAmendmentVote`.
+- Code corrections: `f25d652d06dd6be4906cf615eefce76c7eea9ac4`, `01c7467a1c2cd9b06e9995e3f8f52f3347bc1c8b`. Exact-head CI pending.
+
+## Chapter 4 — section 75(2): strengthen delegate quorum and vote bounds
+
+- Tightened the NCOP special voting model: total delegation must be positive; delegates present cannot exceed the total; at least one third must be present; and votes for plus against cannot exceed those present. The one-vote-per-delegate rule and majority/casting-vote decision rule remain distinct.
+- Added countermodels rejecting a two-of-seven quorum and a vote count exceeding the number present, plus a theorem exposing the vote-count bound. Updated section 75(2) audit/queue rows and Chapter 4 checker.
+- Code commits: `b0eede42a653a34bf0679c545f13cb1ee4bcc52f`, `2ef7c27778ba67f54d736241e727dd7849feca6a`; audit `2a086997393a1c67467f217a47d1ab3868749b41`; queue `21e8644f6a7f63b9804cd382fb493b18eb577a12`; checker `90273f1709c2b3ccbe7b3dd9bb2b583665d864e7`. Exact-head CI pending.
