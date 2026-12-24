@@ -2933,24 +2933,72 @@ theorem section49_2_term_expiry_over_90_days_is_invalid :
   simp [Section49PostTermElection.valid,
     section49_2_term_expiry_deadline_countermodel]
 
-/-- Section 49(3): either late declaration under section 190 or a court
-setting aside an election requires another election within 90 days. -/
+/-- Section 49(3): the failure-to-declare and court-set-aside routes
+have distinct triggering events and distinct 90-day polling clocks. -/
 structure Section49RepeatElection where
   resultNotDeclaredWithinSection190Period : Prop
   electionSetAsideByCourt : Prop
   presidentMustCallAndSetAnotherElection : Prop
-  daysFromExpiryOfSection190PeriodOrCourtOrderToPolling : Nat
+  daysFromExpiryOfSection190PeriodToPolling : Nat
+  daysFromCourtSetAsideToPolling : Nat
 
 def Section49RepeatElection.valid (e : Section49RepeatElection) : Prop :=
-  (e.resultNotDeclaredWithinSection190Period ∨ e.electionSetAsideByCourt) →
+  (e.resultNotDeclaredWithinSection190Period →
     e.presidentMustCallAndSetAnotherElection ∧
-    e.daysFromExpiryOfSection190PeriodOrCourtOrderToPolling ≤ 90
+      e.daysFromExpiryOfSection190PeriodToPolling ≤ 90) ∧
+  (e.electionSetAsideByCourt →
+    e.presidentMustCallAndSetAnotherElection ∧
+      e.daysFromCourtSetAsideToPolling ≤ 90)
 
 theorem section49_3_election_failure_or_set_aside_requires_repeat_election
     (e : Section49RepeatElection) (h : e.valid)
     (ht : e.resultNotDeclaredWithinSection190Period ∨ e.electionSetAsideByCourt) :
-    e.presidentMustCallAndSetAnotherElection ∧
-      e.daysFromExpiryOfSection190PeriodOrCourtOrderToPolling ≤ 90 := h ht
+    e.presidentMustCallAndSetAnotherElection := by
+  cases ht with
+  | inl hLate => exact (h.1 hLate).1
+  | inr hSetAside => exact (h.2 hSetAside).1
+
+theorem section49_3_late_result_requires_polling_within_90_days
+    (e : Section49RepeatElection) (h : e.valid)
+    (hLate : e.resultNotDeclaredWithinSection190Period) :
+    e.daysFromExpiryOfSection190PeriodToPolling ≤ 90 :=
+  (h.1 hLate).2
+
+theorem section49_3_court_set_aside_requires_polling_within_90_days
+    (e : Section49RepeatElection) (h : e.valid)
+    (hSetAside : e.electionSetAsideByCourt) :
+    e.daysFromCourtSetAsideToPolling ≤ 90 :=
+  (h.2 hSetAside).2
+
+/-- Countermodel: a timely court-set-aside election cannot cure a late
+polling date measured from expiry of the separate section 190 period. -/
+def section49_3_late_result_deadline_countermodel : Section49RepeatElection where
+  resultNotDeclaredWithinSection190Period := True
+  electionSetAsideByCourt := False
+  presidentMustCallAndSetAnotherElection := True
+  daysFromExpiryOfSection190PeriodToPolling := 91
+  daysFromCourtSetAsideToPolling := 0
+
+theorem section49_3_late_result_over_90_days_is_invalid :
+    ¬ section49_3_late_result_deadline_countermodel.valid := by
+  intro h
+  have hLate := h.1 True.intro
+  omega
+
+/-- Countermodel: a timely section 190 route cannot cure a late polling date
+measured from the date on which a court set the election aside. -/
+def section49_3_court_set_aside_deadline_countermodel : Section49RepeatElection where
+  resultNotDeclaredWithinSection190Period := False
+  electionSetAsideByCourt := True
+  presidentMustCallAndSetAnotherElection := True
+  daysFromExpiryOfSection190PeriodToPolling := 0
+  daysFromCourtSetAsideToPolling := 91
+
+theorem section49_3_court_set_aside_over_90_days_is_invalid :
+    ¬ section49_3_court_set_aside_deadline_countermodel.valid := by
+  intro h
+  have hSetAside := h.2 True.intro
+  omega
 
 /-- Section 49(4): the Assembly remains competent through the day before
 polling for its successor. -/
