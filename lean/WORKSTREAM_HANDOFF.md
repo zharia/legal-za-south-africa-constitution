@@ -423,3 +423,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Also corrected `generate-coverage-report.py`: retain exactly one section 67 unnumbered audit record but exclude it from Chapter 4 numbered totals. Commit `7217e5e70c93474086afe1226ee3c95beb82cb35`; exact-head CI pending.
+
+
+- Section 67 guard path corrected: the workflow runs from `lean/`, so U027's module path is read relative to that directory. Commit `284f3bb50e1c8c3a750b4cb89e8392082868747c`; exact-head CI pending.
