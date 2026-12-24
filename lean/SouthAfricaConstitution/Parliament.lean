@@ -1791,6 +1791,67 @@ def Section64RotatingDeputyTerm.valid
   t.successorFromDifferentProvince ∧
   t.everyProvinceRepresentedInTurn
 
+/-- Section 64(3) over the open sequence of one-year Deputy
+terms: each office-holder is a Council delegate from a province; every
+successor comes from a different province; and every province appears in
+the succession sequence. -/
+structure Section64RotatingDeputyCycle (Province Delegate : Type) where
+  isProvince : Province → Prop
+  isCouncilDelegate : Delegate → Prop
+  provinceOfDelegate : Delegate → Province
+  delegateAtTerm : Nat → Delegate
+  termLengthYears : Nat → Nat
+
+def Section64RotatingDeputyCycle.compliant
+    {Province Delegate : Type}
+    (c : Section64RotatingDeputyCycle Province Delegate) : Prop :=
+  (∀ term, c.isCouncilDelegate (c.delegateAtTerm term) ∧
+    c.isProvince (c.provinceOfDelegate (c.delegateAtTerm term)) ∧
+    c.termLengthYears term = 1) ∧
+  (∀ term,
+    c.provinceOfDelegate (c.delegateAtTerm (term + 1)) ≠
+      c.provinceOfDelegate (c.delegateAtTerm term)) ∧
+  (∀ province, c.isProvince province →
+    ∃ term, c.provinceOfDelegate (c.delegateAtTerm term) = province)
+
+theorem section64_3_each_rotating_deputy_term_is_one_year
+    {Province Delegate : Type}
+    (c : Section64RotatingDeputyCycle Province Delegate)
+    (h : c.compliant) (term : Nat) :
+    c.termLengthYears term = 1 :=
+  (h.1 term).2.2
+
+theorem section64_3_each_successor_is_from_another_province
+    {Province Delegate : Type}
+    (c : Section64RotatingDeputyCycle Province Delegate)
+    (h : c.compliant) (term : Nat) :
+    c.provinceOfDelegate (c.delegateAtTerm (term + 1)) ≠
+      c.provinceOfDelegate (c.delegateAtTerm term) :=
+  h.2.1 term
+
+theorem section64_3_every_province_appears_in_the_rotation
+    {Province Delegate : Type}
+    (c : Section64RotatingDeputyCycle Province Delegate)
+    (h : c.compliant) (province : Province)
+    (hp : c.isProvince province) :
+    ∃ term, c.provinceOfDelegate (c.delegateAtTerm term) = province :=
+  h.2.2 province hp
+
+/-- A succession that returns the same province at every term is not a
+valid rotating-deputy sequence, even if each term lasts one year. -/
+def section64_3_same_province_successor_countermodel :
+    Section64RotatingDeputyCycle Unit Unit where
+  isProvince := fun _ => True
+  isCouncilDelegate := fun _ => True
+  provinceOfDelegate := fun _ => ()
+  delegateAtTerm := fun _ => ()
+  termLengthYears := fun _ => 1
+
+theorem section64_3_same_province_successor_is_noncompliant :
+    ¬ section64_3_same_province_successor_countermodel.compliant := by
+  simp [Section64RotatingDeputyCycle.compliant,
+    section64_3_same_province_successor_countermodel]
+
 /-- Section 64(4): the Chief Justice presides over the Chairperson's
 election or designates another judge; the Chairperson presides over the
 Deputy Chairpersons' elections. -/
