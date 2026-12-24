@@ -7117,3 +7117,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The first build of the assent-stage model exposed an implementation issue: Lean cannot branch on the proposition `mediationCommitteeAgreed` with an ordinary `if` without a Decidable instance. Recast the assent condition as a disjunction of the agreed-route case and the no-agreement/deadline-fallback case. This preserves the legal condition while avoiding a decision procedure for a proposition.
 - Corrective code commit: `0feb321da72b7d44619422fc3f33eadac98d91c3`. Exact-head CI pending; the earlier assent-model build failed.
+
+
+## Section 78 committee representation — Lean syntax correction
+
+- The first CI run for the universal section 78 committee-representation model failed at the new uniqueness constraints: the source used `∃!` notation that this Lean project/toolchain did not parse in that context. Replaced it with the equivalent explicit existence-plus-uniqueness predicate for both directions (one representative per provincial delegation; one province per representative). This preserves the intended bijective designation constraint without weakening it.
+- Corrective code commit: `ff68c759c78206fe5622502eab67ccc255423a2d`. The four-supporter countermodels had also produced parser-cascade diagnostics; their status must be judged from the next complete build, not inferred from this syntax repair. Exact-head CI pending at `ff68c759c78206fe5622502eab67ccc255423a2d`.
