@@ -398,3 +398,7 @@ For every increment, preserve the sequence: source review → model and counterm
 
 - Section 74(7) now has distinct 30-day clocks for introduction (Assembly sitting) and tabling (Assembly recess); the 29-day countermodel targets the applicable clock. Corrected the proof and removed duplicate transitional trigger declarations (`01c7467a1c2cd9b06e9995e3f8f52f3347bc1c8b`).
 - Section 75(2) now enforces positive total delegation, presence not exceeding total, at least one-third quorum, and votes cast not exceeding delegates present; added countermodels for insufficient quorum and excess votes. Code `2ef7c27778ba67f54d736241e727dd7849feca6a`; audit `2a086997393a1c67467f217a47d1ab3868749b41`; queue `21e8644f6a7f63b9804cd382fb493b18eb577a12`; checker `90273f1709c2b3ccbe7b3dd9bb2b583665d864e7`. Exact-head CI pending.
+
+
+- Section 63(1) now models discretionary NCOP scheduling authority, not a duty; section 63(2) records that non-exercise of presidential summoning is compliant; section 63(3) universally enforces both an enumerated ground and provision in Council rules/orders. Code `30c54d999703676bd70e920856da5aad6108ea34`; audit `7cb91901f62faa501ad52df7ce1474b521f081e1`; queue `d0c2c9734223302f1c9009f5b8e4a4ae84dc4051`; checker `7bee4eb06cb03889c05fdfed86100b1cd2b6069d`. Exact-head CI pending.
+- Correction to earlier progress text: section 62(4) is a one-way sufficient-condition model, not an iff. It does not infer the five grounds are exhaustive; the current Lean model and audit preserve this open-world reading.
