@@ -5946,32 +5946,35 @@ non-discrimination, State registration, and standards not inferior to those
 at comparable public educational institutions. -/
 structure IndependentEducationalInstitution where
   establishedAtOwnExpense : Prop
+  maintainedAtOwnExpense : Prop
   doesNotDiscriminateOnRace : Prop
   registeredWithState : Prop
   standardsNotInferiorToComparablePublicInstitutions : Prop
 
 def IndependentEducationalInstitution.permitted
     (i : IndependentEducationalInstitution) : Prop :=
-  i.establishedAtOwnExpense ∧ i.doesNotDiscriminateOnRace ∧
-  i.registeredWithState ∧
+  i.establishedAtOwnExpense ∧ i.maintainedAtOwnExpense ∧
+  i.doesNotDiscriminateOnRace ∧ i.registeredWithState ∧
   i.standardsNotInferiorToComparablePublicInstitutions
 
 theorem section29_three_permitted_requires_own_expense
     (i : IndependentEducationalInstitution)
-    (h : i.permitted) : i.establishedAtOwnExpense := h.1
+    (h : i.permitted) :
+    i.establishedAtOwnExpense ∧ i.maintainedAtOwnExpense :=
+  ⟨h.1, h.2.1⟩
 
 theorem section29_three_a_permitted_requires_racial_non_discrimination
     (i : IndependentEducationalInstitution)
-    (h : i.permitted) : i.doesNotDiscriminateOnRace := h.2.1
+    (h : i.permitted) : i.doesNotDiscriminateOnRace := h.2.2.1
 
 theorem section29_three_b_permitted_requires_state_registration
     (i : IndependentEducationalInstitution)
-    (h : i.permitted) : i.registeredWithState := h.2.2.1
+    (h : i.permitted) : i.registeredWithState := h.2.2.2.1
 
 theorem section29_three_c_permitted_requires_comparable_standards
     (i : IndependentEducationalInstitution)
     (h : i.permitted) :
-    i.standardsNotInferiorToComparablePublicInstitutions := h.2.2.2
+    i.standardsNotInferiorToComparablePublicInstitutions := h.2.2.2.2
 
 /-- Section 35(1)(d): an arrested person must be brought before court as
 soon as reasonably possible, within 48 hours, or by the end of the first
