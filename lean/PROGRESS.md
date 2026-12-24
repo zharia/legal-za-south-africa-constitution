@@ -6503,3 +6503,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - The remaining gaps are legal/factual application: standing doctrine, jurisdiction, remedial discretion, the unit of extent, recognition of additional rights and consistency against every Bill of Rights provision. No current-law or case outcome is inferred.
 - Updated both Chapter 2 audit classifications, generated coverage rows, removed the two completed parent rows from the remediation queue, and updated the coverage report/generator and Chapter 2 checker. Chapter 2 now records 153 MODELLED / 86 PARTIAL; aggregate status is 222 MODELLED / 1,398 PARTIAL / 80 UNASSESSED. All remain HISTORICAL_SOURCE_ONLY.
 - Audit `34ec9a5d6228d49c0e45d50aa4bc5ad03f82c0d4`; coverage register `7b26cdf2117fd9aa7954a5795c75b7e5d8612eb8`; queue `785b5e6f85b81b909de350c54e84b1f7e353ea52`; report `ef460ad6fe48b6e26a5ed7654e8d120291803cdf`; generator `79cdd0d12fc488490577a1d37f9837fbd91a8bb3`; Chapter 2 checker `35fd1349e2c44fd7b8a83e595a19510eacd6d403`. Exact-head CI pending.
+
+
+## 24 December 2026 — Chapter 4, section 46(2): operational membership formula
+
+- Extended the existing section 46(2) formula predicate into an operational, input-abstract function from statutory inputs to a National Assembly member count. The abstract input type deliberately avoids inventing the Electoral Act's formula or its variables.
+- Added an integrated application record linking the Act-provided formula's output to the actual Assembly composition. Proved that a compliant application yields a count within the 350–400 interval required by section 46(1), and added a countermodel rejecting a formula/application mismatch.
+- Updated the section 46(2) audit row, matching remediation-queue row and Chapter 4 checker. The row remains PARTIAL/HISTORICAL_SOURCE_ONLY pending current Electoral Act analysis, formula inputs, allocation/rounding rules, amendments, commencement and actual composition.
+- Code commit: `e44034df96b00ab77dc6b01f2129bd4f041e95fe`; audit `c21d7dd906cbb863c430b8786ac86a04f51cc47b`; queue `57596db76cad0dc778e5fe1e0340b62c747a5f99`; checker `27559dc58a72ae37ed7d30775a19a675708a8387`. Exact-head CI pending.
