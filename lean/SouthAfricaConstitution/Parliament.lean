@@ -4715,6 +4715,40 @@ theorem section59_1_a_public_involvement (p : Section59PublicInvolvement)
     (h : p.valid) : p.mustFacilitatePublicInvolvement ∧
     p.legislativeAndOtherAssemblyProcesses ∧ p.committeeProcesses := h
 
+/-- Universal section 59(1)(a) duty over the open domain of National
+Assembly processes and processes of its committees. -/
+structure Section59UniversalPublicInvolvement (Process : Type) where
+  assemblyProcess : Process → Prop
+  committeeProcess : Process → Prop
+  publicInvolvementFacilitated : Process → Prop
+
+def Section59UniversalPublicInvolvement.compliant
+    {Process : Type} (p : Section59UniversalPublicInvolvement Process) : Prop :=
+  ∀ process,
+    (p.assemblyProcess process ∨ p.committeeProcess process) →
+      p.publicInvolvementFacilitated process
+
+theorem section59_1_a_every_assembly_and_committee_process_facilitates_public_involvement
+    {Process : Type} (p : Section59UniversalPublicInvolvement Process)
+    (h : p.compliant) (process : Process)
+    (hp : p.assemblyProcess process ∨ p.committeeProcess process) :
+    p.publicInvolvementFacilitated process :=
+  h process hp
+
+/-- Countermodel: the universal duty fails if even one committee process
+does not facilitate public involvement. -/
+def section59_1_a_missing_committee_involvement_countermodel :
+    Section59UniversalPublicInvolvement Unit where
+  assemblyProcess := fun _ => False
+  committeeProcess := fun _ => True
+  publicInvolvementFacilitated := fun _ => False
+
+theorem section59_1_a_every_committee_process_must_facilitate_involvement :
+    ¬ section59_1_a_missing_committee_involvement_countermodel.compliant := by
+  intro h
+  have hCommittee := h () (Or.inr True.intro)
+  exact hCommittee
+
 structure Section59OpenProceedings where
   mustConductBusinessOpenly : Prop
   assemblyAndCommitteeSittingsPublic : Prop
