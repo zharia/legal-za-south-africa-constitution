@@ -404,7 +404,31 @@ def Section60SpecialPremierDelegate.valid
 /-- Section 60(2)–(3): clause-specific composition of one provincial
 NCOP delegation. The fallback for the special-delegate place is deliberately
 distinct from the fallback for the person who heads the delegation. -/
+/-- The nine constitutionally recognised provinces, used as an
+exhaustive index rather than relying on a list whose length alone could
+contain duplicate provinces. -/
+inductive Section60Province where
+  | easternCape
+  | freeState
+  | gauteng
+  | kwaZuluNatal
+  | limpopo
+  | mpumalanga
+  | northernCape
+  | northWest
+  | westernCape
+  deriving DecidableEq, Repr
+
+def section60Provinces : List Section60Province :=
+  [ .easternCape, .freeState, .gauteng, .kwaZuluNatal, .limpopo,
+    .mpumalanga, .northernCape, .northWest, .westernCape ]
+
+theorem section60_province_catalogue_has_nine :
+    section60Provinces.length = 9 := by
+  decide
+
 structure Section60ProvincialDelegation where
+  province : Section60Province
   totalDelegates : Nat
   specialDelegates : Nat
   permanentDelegates : Nat
@@ -454,20 +478,54 @@ theorem section60_permanent_delegates_follow_section61_2
     d.sixPermanentDelegatesAppointedUnderSection61_2 :=
   h.2.2.2.2.2.2.1
 
-/-- Section 60(1): the NCOP has one ten-member delegation from each of
-the nine provinces. This list models the composition constraints, not the
-identity or factual appointment of any current delegate. -/
+/-- Section 60(1): the NCOP has exactly one ten-member delegation
+for each province. A total list length of nine alone would not rule out
+duplicate provinces or a missing province, so the model is indexed by the
+closed constitutional province type. -/
 structure Section60NCOPComposition where
-  provincialDelegations : List Section60ProvincialDelegation
+  provincialDelegationFor : Section60Province → Section60ProvincialDelegation
 
 def Section60NCOPComposition.valid
     (c : Section60NCOPComposition) : Prop :=
-  c.provincialDelegations.length = 9 ∧
-  ∀ d ∈ c.provincialDelegations, d.valid
+  ∀ province,
+    (c.provincialDelegationFor province).province = province ∧
+      (c.provincialDelegationFor province).valid
 
 theorem section60_ncop_has_nine_provincial_delegations
     (c : Section60NCOPComposition)
-    (h : c.valid) : c.provincialDelegations.length = 9 := h.1
+    (h : c.valid) :
+    ∀ province, (c.provincialDelegationFor province).province = province :=
+  fun province => (h province).1
+
+/-- Countermodel: assigning the same Eastern Cape delegation to every
+province leaves eight provinces without their own delegation. -/
+def section60_duplicate_province_assignment_countermodel :
+    Section60NCOPComposition where
+  provincialDelegationFor := fun _ =>
+    { province := .easternCape
+      totalDelegates := 10
+      specialDelegates := 4
+      permanentDelegates := 6
+      otherSpecialDelegates := 3
+      premierSpecialDelegate :=
+        { premierAvailable := True
+          premierServesAsSpecialDelegate := True
+          premierUnavailable := False
+          designatedLegislatureMemberServes := False
+          designationMadeByPremier := False
+          designationIsGeneralOrForSpecificNCOPBusiness := False }
+      sixPermanentDelegatesAppointedUnderSection61_2 := True
+      premierHeadsDelegationWhenAvailable := True
+      premierAvailable := True
+      premierUnavailable := False
+      designatedDelegationMemberHeadsDelegation := False
+      headDesignationMadeByPremier := False }
+
+theorem section60_duplicate_province_assignment_is_invalid :
+    ¬ section60_duplicate_province_assignment_countermodel.valid := by
+  intro h
+  have hFreeState := (h .freeState).1
+  cases hFreeState
 
 
 /-- Section 61(1): parties represented in a provincial legislature have an
