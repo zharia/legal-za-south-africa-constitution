@@ -5944,6 +5944,137 @@ def BillIntroductionRoute.valid (b : BillIntroductionRoute) : Prop :=
     b.introducedByNCOPMemberOrCommittee) ∧
   b.referredToOtherHouseAfterPassageWhenRequired
 
+/-- Section 73 universal Bill routes. Permissions are distinguished
+from actual introductions, and each House's referral duty is conditional
+on the source-defined passage/consideration trigger. -/
+structure Section73UniversalBillIntroduction (Bill Person : Type) where
+  mayBeIntroducedInAssembly : Bill → Prop
+  isSection76_3Bill : Bill → Prop
+  isMoneyBill : Bill → Prop
+  providesSection214Legislation : Bill → Prop
+  mayBeIntroducedInNCOP : Bill → Prop
+  introducedInAssembly : Bill → Person → Prop
+  introducedInNCOP : Bill → Person → Prop
+  isCabinetMember : Person → Prop
+  isDeputyMinister : Person → Prop
+  isAssemblyMember : Person → Prop
+  isAssemblyCommittee : Person → Prop
+  isResponsibleNationalFinanceCabinetMember : Person → Prop
+  isNCOPMember : Person → Prop
+  isNCOPCommittee : Person → Prop
+  assemblyPassed : Bill → Prop
+  mustBeConsideredByNCOP : Bill → Prop
+  referredToNCOP : Bill → Prop
+  councilPassed : Bill → Prop
+  referredToAssembly : Bill → Prop
+
+def Section73UniversalBillIntroduction.compliant
+    {Bill Person : Type}
+    (b : Section73UniversalBillIntroduction Bill Person) : Prop :=
+  (∀ bill, b.mayBeIntroducedInAssembly bill) ∧
+  (∀ bill,
+    (b.isSection76_3Bill bill ∧ ¬ b.isMoneyBill bill ∧
+      ¬ b.providesSection214Legislation bill) →
+      b.mayBeIntroducedInNCOP bill) ∧
+  (∀ bill person, b.introducedInAssembly bill person →
+    (b.isCabinetMember person ∨ b.isDeputyMinister person ∨
+      b.isAssemblyMember person ∨ b.isAssemblyCommittee person) ∧
+    ((b.isMoneyBill bill ∨ b.providesSection214Legislation bill) →
+      b.isResponsibleNationalFinanceCabinetMember person)) ∧
+  (∀ bill person, b.introducedInNCOP bill person →
+    b.isSection76_3Bill bill ∧ ¬ b.isMoneyBill bill ∧
+    ¬ b.providesSection214Legislation bill ∧ b.mayBeIntroducedInNCOP bill ∧
+    (b.isNCOPMember person ∨ b.isNCOPCommittee person)) ∧
+  (∀ bill, (b.assemblyPassed bill ∧ b.mustBeConsideredByNCOP bill) →
+    b.referredToNCOP bill) ∧
+  (∀ bill, b.councilPassed bill → b.referredToAssembly bill)
+
+theorem section73_1_every_bill_may_be_introduced_in_assembly
+    {Bill Person : Type}
+    (b : Section73UniversalBillIntroduction Bill Person)
+    (h : b.compliant) (bill : Bill) :
+    b.mayBeIntroducedInAssembly bill :=
+  h.1 bill
+
+theorem section73_2_every_assembly_introduction_has_authorised_introducer
+    {Bill Person : Type}
+    (b : Section73UniversalBillIntroduction Bill Person)
+    (h : b.compliant) (bill : Bill) (person : Person)
+    (hIntroduced : b.introducedInAssembly bill person) :
+    b.isCabinetMember person ∨ b.isDeputyMinister person ∨
+      b.isAssemblyMember person ∨ b.isAssemblyCommittee person :=
+  (h.2.2.1 bill person hIntroduced).1
+
+theorem section73_2_finance_bill_requires_responsible_finance_minister
+    {Bill Person : Type}
+    (b : Section73UniversalBillIntroduction Bill Person)
+    (h : b.compliant) (bill : Bill) (person : Person)
+    (hIntroduced : b.introducedInAssembly bill person)
+    (hRestricted : b.isMoneyBill bill ∨ b.providesSection214Legislation bill) :
+    b.isResponsibleNationalFinanceCabinetMember person :=
+  (h.2.2.1 bill person hIntroduced).2 hRestricted
+
+theorem section73_3_ncop_introduction_permission_is_limited_to_eligible_bills
+    {Bill Person : Type}
+    (b : Section73UniversalBillIntroduction Bill Person)
+    (h : b.compliant) (bill : Bill)
+    (hEligible : b.isSection76_3Bill bill ∧ ¬ b.isMoneyBill bill ∧
+      ¬ b.providesSection214Legislation bill) :
+    b.mayBeIntroducedInNCOP bill :=
+  h.2.1 bill hEligible
+
+theorem section73_4_ncop_bill_requires_member_or_committee_introducer
+    {Bill Person : Type}
+    (b : Section73UniversalBillIntroduction Bill Person)
+    (h : b.compliant) (bill : Bill) (person : Person)
+    (hIntroduced : b.introducedInNCOP bill person) :
+    b.isNCOPMember person ∨ b.isNCOPCommittee person :=
+  (h.2.2.2.1 bill person hIntroduced).2.2.2.2
+
+theorem section73_5_assembly_passage_triggers_ncop_referral_when_required
+    {Bill Person : Type}
+    (b : Section73UniversalBillIntroduction Bill Person)
+    (h : b.compliant) (bill : Bill)
+    (hPassed : b.assemblyPassed bill)
+    (hRequired : b.mustBeConsideredByNCOP bill) :
+    b.referredToNCOP bill :=
+  h.2.2.2.2.1 bill ⟨hPassed, hRequired⟩
+
+theorem section73_5_council_passage_triggers_assembly_referral
+    {Bill Person : Type}
+    (b : Section73UniversalBillIntroduction Bill Person)
+    (h : b.compliant) (bill : Bill)
+    (hPassed : b.councilPassed bill) :
+    b.referredToAssembly bill :=
+  h.2.2.2.2.2 bill hPassed
+
+def section73_2_finance_bill_wrong_introducer_countermodel :
+    Section73UniversalBillIntroduction Unit Unit where
+  mayBeIntroducedInAssembly := fun _ => True
+  isSection76_3Bill := fun _ => False
+  isMoneyBill := fun _ => True
+  providesSection214Legislation := fun _ => False
+  mayBeIntroducedInNCOP := fun _ => False
+  introducedInAssembly := fun _ _ => True
+  introducedInNCOP := fun _ _ => False
+  isCabinetMember := fun _ => True
+  isDeputyMinister := fun _ => False
+  isAssemblyMember := fun _ => False
+  isAssemblyCommittee := fun _ => False
+  isResponsibleNationalFinanceCabinetMember := fun _ => False
+  isNCOPMember := fun _ => False
+  isNCOPCommittee := fun _ => False
+  assemblyPassed := fun _ => False
+  mustBeConsideredByNCOP := fun _ => False
+  referredToNCOP := fun _ => False
+  councilPassed := fun _ => False
+  referredToAssembly := fun _ => False
+
+theorem section73_2_finance_bill_wrong_introducer_is_noncompliant :
+    ¬ section73_2_finance_bill_wrong_introducer_countermodel.compliant := by
+  simp [Section73UniversalBillIntroduction.compliant,
+    section73_2_finance_bill_wrong_introducer_countermodel]
+
 /-! ## Section 74: constitutional amendment entrenchment -/
 
 inductive AmendmentCategory where
