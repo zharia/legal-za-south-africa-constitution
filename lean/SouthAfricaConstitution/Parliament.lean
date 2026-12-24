@@ -6089,8 +6089,13 @@ structure ConstitutionalAmendmentVote where
   assemblyTotalMembers : Nat
   provincesVotingFor : Nat
   totalProvinces : Nat
-  councilRequiredForThisAmendment : Prop
-  affectedProvinceApprovalRequired : Prop
+  amendmentRelatesToMatterAffectingNCOP : Prop
+  altersProvincialBoundaries : Prop
+  altersProvincialPowers : Prop
+  altersProvincialFunctions : Prop
+  altersProvincialInstitutions : Prop
+  amendsProvisionDealingSpecificallyWithProvincialMatter : Prop
+  concernsOnlySpecificProvinceOrProvinces : Prop
   affectedProvinceApprovalObtained : Prop
 
 def ConstitutionalAmendmentVote.assemblyThresholdMet
@@ -6106,11 +6111,24 @@ def ConstitutionalAmendmentVote.provinceThresholdMet
   v.provincesVotingFor ≥ 6 ∧ v.provincesVotingFor ≤ v.totalProvinces ∧
   v.totalProvinces = 9
 
+def ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger
+    (v : ConstitutionalAmendmentVote) : Prop :=
+  v.amendmentRelatesToMatterAffectingNCOP ∨
+  v.altersProvincialBoundaries ∨ v.altersProvincialPowers ∨
+  v.altersProvincialFunctions ∨ v.altersProvincialInstitutions ∨
+  v.amendsProvisionDealingSpecificallyWithProvincialMatter
+
 def ConstitutionalAmendmentVote.provinceApprovalRequired
     (v : ConstitutionalAmendmentVote) : Prop :=
   match v.category with
   | .section1OrSection74Subsection1 | .billOfRightsChapter2 => True
-  | .otherConstitutionalProvision => v.councilRequiredForThisAmendment
+  | .otherConstitutionalProvision => v.otherAmendmentNCOPApprovalTrigger
+
+def ConstitutionalAmendmentVote.affectedProvinceApprovalRequired
+    (v : ConstitutionalAmendmentVote) : Prop :=
+  v.category = .otherConstitutionalProvision ∧
+    v.otherAmendmentNCOPApprovalTrigger ∧
+    v.concernsOnlySpecificProvinceOrProvinces
 
 def ConstitutionalAmendmentVote.valid (v : ConstitutionalAmendmentVote) : Prop :=
   v.assemblyTotalMembers > 0 ∧
@@ -6118,6 +6136,68 @@ def ConstitutionalAmendmentVote.valid (v : ConstitutionalAmendmentVote) : Prop :
   v.assemblyThresholdMet ∧
   (v.provinceApprovalRequired → v.provinceThresholdMet) ∧
   (v.affectedProvinceApprovalRequired → v.affectedProvinceApprovalObtained)
+
+theorem section74_3_b_council_matter_trigger_requires_ncop_approval
+    (v : ConstitutionalAmendmentVote)
+    (hCategory : v.category = .otherConstitutionalProvision)
+    (hTrigger : v.amendmentRelatesToMatterAffectingNCOP) :
+    v.provinceApprovalRequired := by
+  simp [ConstitutionalAmendmentVote.provinceApprovalRequired,
+    ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger,
+    hCategory, hTrigger]
+
+theorem section74_3_b_provincial_boundary_trigger_requires_ncop_approval
+    (v : ConstitutionalAmendmentVote)
+    (hCategory : v.category = .otherConstitutionalProvision)
+    (hTrigger : v.altersProvincialBoundaries) :
+    v.provinceApprovalRequired := by
+  simp [ConstitutionalAmendmentVote.provinceApprovalRequired,
+    ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger,
+    hCategory, hTrigger]
+
+theorem section74_3_b_provincial_powers_trigger_requires_ncop_approval
+    (v : ConstitutionalAmendmentVote)
+    (hCategory : v.category = .otherConstitutionalProvision)
+    (hTrigger : v.altersProvincialPowers) :
+    v.provinceApprovalRequired := by
+  simp [ConstitutionalAmendmentVote.provinceApprovalRequired,
+    ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger,
+    hCategory, hTrigger]
+
+theorem section74_3_b_provincial_functions_trigger_requires_ncop_approval
+    (v : ConstitutionalAmendmentVote)
+    (hCategory : v.category = .otherConstitutionalProvision)
+    (hTrigger : v.altersProvincialFunctions) :
+    v.provinceApprovalRequired := by
+  simp [ConstitutionalAmendmentVote.provinceApprovalRequired,
+    ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger,
+    hCategory, hTrigger]
+
+theorem section74_3_b_provincial_institutions_trigger_requires_ncop_approval
+    (v : ConstitutionalAmendmentVote)
+    (hCategory : v.category = .otherConstitutionalProvision)
+    (hTrigger : v.altersProvincialInstitutions) :
+    v.provinceApprovalRequired := by
+  simp [ConstitutionalAmendmentVote.provinceApprovalRequired,
+    ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger,
+    hCategory, hTrigger]
+
+theorem section74_3_b_specific_provincial_matter_trigger_requires_ncop_approval
+    (v : ConstitutionalAmendmentVote)
+    (hCategory : v.category = .otherConstitutionalProvision)
+    (hTrigger : v.amendsProvisionDealingSpecificallyWithProvincialMatter) :
+    v.provinceApprovalRequired := by
+  simp [ConstitutionalAmendmentVote.provinceApprovalRequired,
+    ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger,
+    hCategory, hTrigger]
+
+theorem section74_8_specific_province_approval_is_obligatory
+    (v : ConstitutionalAmendmentVote) (h : v.valid)
+    (hCategory : v.category = .otherConstitutionalProvision)
+    (hTrigger : v.otherAmendmentNCOPApprovalTrigger)
+    (hSpecific : v.concernsOnlySpecificProvinceOrProvinces) :
+    v.affectedProvinceApprovalObtained :=
+  (h.2.2.2.2) ⟨hCategory, hTrigger, hSpecific⟩
 
 /-- Section 74(3)(b): NCOP approval is required for specified amendments
 affecting the Council or provincial boundaries, powers, functions,
@@ -6307,40 +6387,25 @@ theorem section74_3_b_specific_provincial_matter_trigger_requires_ncop_approval
     t.required :=
   Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h)))))
 
-/-- Section 74(8)–(9): affected-province approval and presidential
-assent referral are conditional consequences of the specified passage
-route. -/
-structure Section74AffectedProvinceApprovalAndAssent where
-  amendmentFallsWithinSection74_3_b : Prop
-  concernsOnlySpecificProvinceOrProvinces : Prop
-  affectedProvincialLegislaturesApprove : Prop
-  ncopPassesBill : Prop
+/-- Section 74(9): a constitutional amendment passed by the Assembly
+and, where applicable, the NCOP must be referred to the President for assent. -/
+structure Section74AssentReferral where
   assemblyPassesBill : Prop
   ncopApprovalRequired : Prop
+  ncopPassesBill : Prop
   billReferredToPresidentForAssent : Prop
 
-def Section74AffectedProvinceApprovalAndAssent.valid
-    (p : Section74AffectedProvinceApprovalAndAssent) : Prop :=
-  ((p.amendmentFallsWithinSection74_3_b ∧
-    p.concernsOnlySpecificProvinceOrProvinces ∧ p.ncopPassesBill) →
-      p.affectedProvincialLegislaturesApprove) ∧
-  ((p.assemblyPassesBill ∧
+def Section74AssentReferral.valid (p : Section74AssentReferral) : Prop :=
+  (p.assemblyPassesBill ∧
     (¬ p.ncopApprovalRequired ∨ p.ncopPassesBill)) →
-      p.billReferredToPresidentForAssent)
-
-theorem section74_8_affected_province_approval_precedes_ncop_passage
-    (p : Section74AffectedProvinceApprovalAndAssent) (h : p.valid)
-    (hScope : p.amendmentFallsWithinSection74_3_b ∧
-      p.concernsOnlySpecificProvinceOrProvinces ∧ p.ncopPassesBill) :
-    p.affectedProvincialLegislaturesApprove :=
-  h.1 hScope
+      p.billReferredToPresidentForAssent
 
 theorem section74_9_qualifying_passed_amendment_is_referred_for_assent
-    (p : Section74AffectedProvinceApprovalAndAssent) (h : p.valid)
+    (p : Section74AssentReferral) (h : p.valid)
     (hAssemblyPassed : p.assemblyPassesBill)
     (hCouncilRoute : ¬ p.ncopApprovalRequired ∨ p.ncopPassesBill) :
     p.billReferredToPresidentForAssent :=
-  h.2 ⟨hAssemblyPassed, hCouncilRoute⟩
+  h ⟨hAssemblyPassed, hCouncilRoute⟩
 
 /-- Section 75: ordinary Bills not affecting provinces follow the
 NCOP-pass/reject/amend route and, where necessary, Assembly reconsideration. -/
