@@ -6441,3 +6441,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Re-examining the Chapter 2 validator's reported row number showed the failing record was section 35(5), not section 36. The new section 35(4) and (5) assessments are clause-specific and therefore require explicit exceptions from the generic section-level disclosure rule.
 - Added only section 35 paths 4 and 5 to the clause-specific exception set; retained section 36's own existing handling and removed the unnecessary temporary section 36 branch.
 - Checker correction: `b2fc8c12607e32c20aac7fc6faa9c16e12df5a57`; cleanup: `23fcf020fd46717642f6846840fb06ff3d03fb25`; exact-head CI pending.
+
+
+## 24 December 2026 — Chapter 4, section 45(2): extensional privilege/immunity parity
+
+- Replaced the section 45(2) three-Boolean-only representation with an open, privilege-indexed parity assessment over each of the three named participant classes: Cabinet members, National Assembly members and NCOP delegates.
+- The rule now requires, for every privilege or immunity and every named class, equivalence between entitlement before a joint committee and entitlement before the Assembly or Council. The privilege catalogue remains parameterised rather than falsely enumerated. A countermodel demonstrates that withholding an NCOP delegate's existing privilege violates parity.
+- Updated the section 45(2) Chapter 4 audit row, corresponding queue row and Chapter 4 audit checker. The row remains PARTIAL/HISTORICAL_SOURCE_ONLY because the underlying privileges/immunities, their House-specific scope, source law, procedure, enforcement, precedent and facts remain external.
+- Code commit: `c7eb3342f721b7023c6152f3732ff7c646400448`; audit `836750503bc16683629ada331da378c340dfb35f`; queue `ec15ef2720daa241de449868633e1867134c0b28`; checker `74d3befec580671c96d2c3da40cff6621d19d67a`. Exact-head CI is pending.
