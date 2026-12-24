@@ -235,8 +235,8 @@ Subsection (9) confers a legislative power to require an appearance. -/
 def ProvincialPoliceOversight.compliant
     (p : ProvincialPoliceOversight) : Prop :=
   p.mustMakeRecommendationsToCabinetMember ∧
+  p.independentComplaintsBodyEstablishedByNationalLegislation ∧
   (p.complaintLodgedByProvincialExecutive →
-    p.independentComplaintsBodyEstablishedByNationalLegislation ∧
     p.independentComplaintsBodyInvestigatesProvincialComplaint) ∧
   p.nationalLawProvidesMunicipalPoliceServiceFramework ∧
   p.intergovernmentalPoliceCoordinationCommitteeEstablished
@@ -410,8 +410,8 @@ framework, coordination and legislative accountability. -/
 theorem section206_provincial_police_oversight
     (p : ProvincialPoliceOversight) (h : p.compliant) :
     p.mustMakeRecommendationsToCabinetMember ∧
+    p.independentComplaintsBodyEstablishedByNationalLegislation ∧
     (p.complaintLodgedByProvincialExecutive →
-      p.independentComplaintsBodyEstablishedByNationalLegislation ∧
       p.independentComplaintsBodyInvestigatesProvincialComplaint) ∧
     p.nationalLawProvidesMunicipalPoliceServiceFramework ∧
     p.intergovernmentalPoliceCoordinationCommitteeEstablished := h
@@ -448,7 +448,7 @@ theorem section206_complaint_triggers_investigation
     (hComplaint : p.complaintLodgedByProvincialExecutive) :
     p.independentComplaintsBodyEstablishedByNationalLegislation ∧
     p.independentComplaintsBodyInvestigatesProvincialComplaint :=
-  h.2.1 hComplaint
+  ⟨h.2.2.1 hComplaint, h.2.2.2⟩
 
 /-- Section 207: national and provincial commissioner appointment, command,
 mediation, reporting and the provincial executive's loss-of-confidence route. -/
