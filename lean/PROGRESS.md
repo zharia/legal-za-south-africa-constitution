@@ -7247,3 +7247,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Exact-head Lean CI on `f2573ce25f9f885fba26b6f9dcdfaea354bb4c95` failed in the Chapter 1 audit validator, not in Lean compilation. The section 3(3) audit row carried the parent conjunction `CitizenshipFramework.complete` alongside the exact clause-specific legislative-duty declarations; the validator correctly prohibits substituting the whole conjunction for the clause's own operative field.
 - Removed only that over-broad parent declaration from the section 3(3) clause row and synchronized the matching remediation-queue row. The separately modelled acquisition/loss/restoration legislative obligations and omission countermodels remain recorded.
 - Audit correction: `d26a7ec2ca0ca44e8c099e27b80a13ece0de469e`; queue correction: `780a978388507245a4aedef5fb1ca26ffd4ae432`. New exact-head CI pending.
+
+
+## Chapter 1 — section 3(1) and (2): common status and citizen-domain precision
+
+- Replaced the opaque Boolean for common South African citizenship with an explicit status model. Each person has a citizenship classification; every person classified as a citizen must carry the common South African status. Added a countermodel and proof rejecting a citizen assigned a different status.
+- Tightened both section 3(2) equality relations so they quantify over pairs of persons only where both are citizens. The previous type-level citizen domain could not express or test that boundary and risked treating non-citizens as members of the quantified domain. Added explicit citizen predicates to the pairwise theorem assumptions and updated the unequal-entitlement and unequal-duty countermodels.
+- Updated section 3(1), 3(2), 3(2)(a) and 3(2)(b) audit rows, matching remediation-queue entries and the Chapter 1 checker. Section 3(3)'s acquisition/loss/restoration legislation model is unchanged.
+- Code commit: `f43bb456c4885cd0217164249a4ab2af88642e10`; audit: `33a3cbb5e662658e4178e964e2fc4c14454fe866`; queue: `68b5e40a2cbd3e8a8a27b10dc6b4bdbcf43a13e7`; checker: `372d42bbe01525cdaedfaa460ec5fc7657240d63`. Exact-head CI pending.
