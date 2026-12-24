@@ -5702,6 +5702,77 @@ theorem section35_every_arrested_person_has_each_arrest_right
     rights.arrestedPersonRight right person :=
   rights.everyArrestedPersonHasEachRight person hArrested right hListed
 
+/-- Section 35(1)(a): the arrested-person right to remain silent is
+projected from the arrested-stage catalogue, not borrowed from the
+accused-person fair-trial catalogue. -/
+theorem section35_1_a_every_arrested_person_has_right_to_remain_silent
+    {Person : Type} (rights : Section35UniversalProceduralRights Person)
+    (person : Person) (hArrested : rights.arrestedForAllegedOffence person) :
+    rights.arrestedPersonRight .arrestedRightToSilence person :=
+  section35_every_arrested_person_has_each_arrest_right rights person hArrested
+    .arrestedRightToSilence (by decide)
+
+/-- Section 35(1)(b): notice has three independent dimensions. An arrested
+person must be informed of the silence right, its consequences, and receive
+that information promptly. -/
+structure Section35ArrestedSilenceNotice (Person : Type) where
+  arrestedForAllegedOffence : Person → Prop
+  informedOfRightToSilence : Person → Prop
+  informedOfConsequencesOfSilence : Person → Prop
+  informedPromptly : Person → Prop
+
+def Section35ArrestedSilenceNotice.compliant
+    {Person : Type} (n : Section35ArrestedSilenceNotice Person) : Prop :=
+  ∀ person, n.arrestedForAllegedOffence person →
+    n.informedOfRightToSilence person ∧
+    n.informedOfConsequencesOfSilence person ∧
+    n.informedPromptly person
+
+theorem section35_1_b_every_arrested_person_receives_prompt_complete_notice
+    {Person : Type} (n : Section35ArrestedSilenceNotice Person)
+    (h : n.compliant) (person : Person)
+    (hArrested : n.arrestedForAllegedOffence person) :
+    n.informedOfRightToSilence person ∧
+      n.informedOfConsequencesOfSilence person ∧
+      n.informedPromptly person :=
+  h person hArrested
+
+def section35_1_b_missing_silence_right_notice_countermodel :
+    Section35ArrestedSilenceNotice Unit where
+  arrestedForAllegedOffence := fun _ => True
+  informedOfRightToSilence := fun _ => False
+  informedOfConsequencesOfSilence := fun _ => True
+  informedPromptly := fun _ => True
+
+theorem section35_1_b_silence_right_notice_is_required :
+    ¬ section35_1_b_missing_silence_right_notice_countermodel.compliant := by
+  intro h
+  exact (h () True.intro).1
+
+def section35_1_b_missing_consequences_notice_countermodel :
+    Section35ArrestedSilenceNotice Unit where
+  arrestedForAllegedOffence := fun _ => True
+  informedOfRightToSilence := fun _ => True
+  informedOfConsequencesOfSilence := fun _ => False
+  informedPromptly := fun _ => True
+
+theorem section35_1_b_consequences_notice_is_required :
+    ¬ section35_1_b_missing_consequences_notice_countermodel.compliant := by
+  intro h
+  exact (h () True.intro).2.1
+
+def section35_1_b_late_notice_countermodel :
+    Section35ArrestedSilenceNotice Unit where
+  arrestedForAllegedOffence := fun _ => True
+  informedOfRightToSilence := fun _ => True
+  informedOfConsequencesOfSilence := fun _ => True
+  informedPromptly := fun _ => False
+
+theorem section35_1_b_notice_must_be_prompt :
+    ¬ section35_1_b_late_notice_countermodel.compliant := by
+  intro h
+  exact (h () True.intro).2.2
+
 theorem section35_every_detained_person_has_each_detention_right
     {Person : Type} (rights : Section35UniversalProceduralRights Person)
     (person : Person) (hDetained : rights.detained person)
