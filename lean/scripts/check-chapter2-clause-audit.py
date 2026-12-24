@@ -86,6 +86,7 @@ def main() -> None:
                 or (row["section"] == "21" and row["clause_path"] in {"1", "2", "3", "4"})
                 or (row["section"] == "37" and row["clause_path"] in {"6", "8"})
                 or (row["section"] == "38" and row["clause_path"] == "1")
+                or (row["section"] == "39" and row["clause_path"] == "3")
                 or (row["section"] == "23" and row["clause_path"] in {"1", "2", "2.1", "2.2", "2.3", "3", "3.1", "3.2", "4", "4.1", "4.2", "4.3", "5", "6"})
                 or (row["section"] == "24" and row["clause_path"] in {"1", "1.1", "1.2", "1.2.1", "1.2.2", "1.2.3"})
                 or (row["section"] == "25" and row["clause_path"] in {"1", "2", "2.1", "2.2", "3", "3.1", "3.2", "3.3", "3.4", "3.5", "4", "4.1", "4.2", "5", "6", "7", "8", "9"})
@@ -234,6 +235,16 @@ def main() -> None:
         for field in ("operative_rule_assessment", "unresolved_gap"):
             if not row[field].strip():
                 fail(f"line {number}: {field} must not be empty")
+        if row["section"] == "39" and row["clause_path"] == "3":
+            required = {
+                "Section39ExtentPreservation",
+                "section39_preservation_is_extent_limited",
+                "section39_mixed_extent_preservation_countermodel",
+                "section39_consistent_portion_can_be_preserved",
+                "section39_inconsistent_portion_is_not_preserved",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 39(3) must preserve additional rights only to the extent of consistency")
         if row["section"] == "38" and row["clause_path"] == "1":
             required = {
                 "Section38GroundedEnforcementCase",
