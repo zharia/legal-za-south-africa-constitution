@@ -1258,9 +1258,12 @@ def Section62PermanentDelegateCessation.hasConstitutionalCessationGround
   (c.absentFromCouncilWithoutPermission ∧
     c.councilRulesPrescribeLossForAbsenceCircumstances)
 
+/-- Section 62(4) states that a delegate ceases if a listed ground occurs.
+It does not state that these are the exclusive possible grounds; do not
+close the model's world by adding the converse. -/
 def Section62PermanentDelegateCessation.valid
     (c : Section62PermanentDelegateCessation) : Prop :=
-  c.ceasesToBePermanentDelegate ↔ c.hasConstitutionalCessationGround
+  c.hasConstitutionalCessationGround → c.ceasesToBePermanentDelegate
 
 /-- Section 62(5): permanent-delegate vacancies are filled under national
 legislation; the implementation mechanism remains an external dependency. -/
@@ -1343,11 +1346,6 @@ theorem section62_3a_term_expires_before_first_new_legislature_sitting
     (sitting : t.firstSittingOfNewLegislatureOccurs) :
     t.termExpiresImmediatelyBeforeFirstSitting := h ⟨election, sitting⟩
 
-theorem section62_4_cessation_has_one_of_five_constitutional_grounds
-    (c : Section62PermanentDelegateCessation) (h : c.valid)
-    (hCeases : c.ceasesToBePermanentDelegate) :
-    c.hasConstitutionalCessationGround := h.mp hCeases
-
 theorem section62_4_any_ground_causes_cessation
     (c : Section62PermanentDelegateCessation) (h : c.valid)
     (hGround : c.hasConstitutionalCessationGround) :
@@ -1362,14 +1360,6 @@ def Section62UniversalPermanentDelegateCessation.compliant
     {Delegate : Type}
     (c : Section62UniversalPermanentDelegateCessation Delegate) : Prop :=
   ∀ delegate, (c.cessationFor delegate).valid
-
-theorem section62_4_every_delegate_ceases_only_on_a_constitutional_ground
-    {Delegate : Type}
-    (c : Section62UniversalPermanentDelegateCessation Delegate)
-    (h : c.compliant) (delegate : Delegate)
-    (hCeases : (c.cessationFor delegate).ceasesToBePermanentDelegate) :
-    (c.cessationFor delegate).hasConstitutionalCessationGround :=
-  ((h delegate).mp hCeases)
 
 theorem section62_4_every_ground_terminates_the_delegate
     {Delegate : Type}
@@ -1393,8 +1383,8 @@ def section62_4_universal_ungrounded_cessation_countermodel :
       absentFromCouncilWithoutPermission := False
       councilRulesPrescribeLossForAbsenceCircumstances := False }
 
-theorem section62_4_ungrounded_cessation_is_not_universally_compliant :
-    ¬ section62_4_universal_ungrounded_cessation_countermodel.compliant := by
+theorem section62_4_the_clause_does_not_exclude_other_cessation_grounds :
+    section62_4_universal_ungrounded_cessation_countermodel.compliant := by
   simp [Section62UniversalPermanentDelegateCessation.compliant,
     Section62PermanentDelegateCessation.valid,
     Section62PermanentDelegateCessation.hasConstitutionalCessationGround,
@@ -1415,10 +1405,9 @@ def section62_4_party_membership_loss_without_recall_countermodel :
   absentFromCouncilWithoutPermission := False
   councilRulesPrescribeLossForAbsenceCircumstances := False
 
-theorem section62_4_party_membership_loss_without_recall_is_insufficient :
-    ¬ section62_4_party_membership_loss_without_recall_countermodel.valid := by
-  simp [Section62PermanentDelegateCessation.valid,
-    Section62PermanentDelegateCessation.hasConstitutionalCessationGround,
+theorem section62_4_party_membership_loss_without_recall_is_not_a_listed_ground :
+    ¬ section62_4_party_membership_loss_without_recall_countermodel.hasConstitutionalCessationGround := by
+  simp [Section62PermanentDelegateCessation.hasConstitutionalCessationGround,
     section62_4_party_membership_loss_without_recall_countermodel]
 
 /-- Unauthorised absence alone does not trigger cessation unless Council
@@ -1436,10 +1425,9 @@ def section62_4_absence_without_rule_countermodel :
   absentFromCouncilWithoutPermission := True
   councilRulesPrescribeLossForAbsenceCircumstances := False
 
-theorem section62_4_absence_without_rule_is_insufficient :
-    ¬ section62_4_absence_without_rule_countermodel.valid := by
-  simp [Section62PermanentDelegateCessation.valid,
-    Section62PermanentDelegateCessation.hasConstitutionalCessationGround,
+theorem section62_4_absence_without_rule_is_not_a_listed_ground :
+    ¬ section62_4_absence_without_rule_countermodel.hasConstitutionalCessationGround := by
+  simp [Section62PermanentDelegateCessation.hasConstitutionalCessationGround,
     section62_4_absence_without_rule_countermodel]
 
 /-- Loss of provincial-legislature eligibility caused by appointment as a
@@ -1458,9 +1446,8 @@ def section62_4_appointment_caused_eligibility_loss_countermodel :
   councilRulesPrescribeLossForAbsenceCircumstances := False
 
 theorem section62_4_appointment_caused_eligibility_loss_is_not_a_ground :
-    ¬ section62_4_appointment_caused_eligibility_loss_countermodel.valid := by
-  simp [Section62PermanentDelegateCessation.valid,
-    Section62PermanentDelegateCessation.hasConstitutionalCessationGround,
+    ¬ section62_4_appointment_caused_eligibility_loss_countermodel.hasConstitutionalCessationGround := by
+  simp [Section62PermanentDelegateCessation.hasConstitutionalCessationGround,
     section62_4_appointment_caused_eligibility_loss_countermodel]
 
 /-- A delegate with none of the five cessation grounds remains a
