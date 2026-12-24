@@ -188,11 +188,21 @@ def main() -> None:
     for audit_path in (CHAPTER1_AUDIT, CHAPTER2_AUDIT, CHAPTER3_AUDIT, CHAPTER4_AUDIT, CHAPTER5_AUDIT, CHAPTER6_AUDIT, CHAPTER7_AUDIT, CHAPTER8_AUDIT, CHAPTER9_AUDIT, CHAPTER10_AUDIT, CHAPTER11_AUDIT, CHAPTER12_AUDIT, CHAPTER13_AUDIT, CHAPTER14_AUDIT):
         with audit_path.open(encoding="utf-8", newline="") as handle:
             audit_rows.extend(csv.DictReader(handle, delimiter="\t"))
+    # Section 67 is a deliberately audited unnumbered paragraph. It remains
+    # in the Chapter 4 audit, but is not one of the 1,579 numbered clause spans.
+    unnumbered_section67 = [
+        row for row in audit_rows
+        if row["section"] == "67" and row["source_file"] == "en/04.md"
+        and row["source_line_start"] == "295" and row["source_line_end"] == "295"
+    ]
+    numbered_audit_rows = [row for row in audit_rows if row not in unnumbered_section67]
     audit_by_span = {
         (row.get("provision_ref", row["section"]), row["source_file"], row["source_line_start"], row["source_line_end"]): row
-        for row in audit_rows
+        for row in numbered_audit_rows
     }
-    if len(audit_rows) != 1579 or len(audit_by_span) != 1579:
+    if len(unnumbered_section67) != 1:
+        fail("section 67's unnumbered paragraph must remain separately audited exactly once")
+    if len(numbered_audit_rows) != 1579 or len(audit_by_span) != 1579:
         fail("Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 7, Chapter 8, Chapter 9, Chapter 10, Chapter 11, Chapter 12, Chapter 13 and Chapter 14 audits must contain 1579 unique numbered-clause source spans")
 
     matched_audit: set[tuple[str, str, str, str]] = set()
