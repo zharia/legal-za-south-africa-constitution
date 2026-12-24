@@ -6449,3 +6449,16 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - The rule now requires, for every privilege or immunity and every named class, equivalence between entitlement before a joint committee and entitlement before the Assembly or Council. The privilege catalogue remains parameterised rather than falsely enumerated. A countermodel demonstrates that withholding an NCOP delegate's existing privilege violates parity.
 - Updated the section 45(2) Chapter 4 audit row, corresponding queue row and Chapter 4 audit checker. The row remains PARTIAL/HISTORICAL_SOURCE_ONLY because the underlying privileges/immunities, their House-specific scope, source law, procedure, enforcement, precedent and facts remain external.
 - Code commit: `c7eb3342f721b7023c6152f3732ff7c646400448`; audit `836750503bc16683629ada331da378c340dfb35f`; queue `ec15ef2720daa241de449868633e1867134c0b28`; checker `74d3befec580671c96d2c3da40cff6621d19d67a`. Exact-head CI is pending.
+
+
+## 24 December 2026 — Chapter 4, section 42(6): exclusive seat states
+
+- Tightened `ParliamentSeatDetermination.valid`. The constitutional default state is Cape Town with no alternative-seat determination; the alternative state requires a different seat determined by Act and compliance with both section 76(1) and section 76(5). The two states are mutually exclusive.
+- Added a theorem that a valid alternative seat excludes Cape Town and a countermodel proving that the contradictory dual-seat state is invalid.
+- Updated the section 42(6) clause audit, corresponding remediation-queue row and Chapter 4 checker to require the exclusive-state proof anchors. The record remains PARTIAL/HISTORICAL_SOURCE_ONLY pending interpretation and verification of sections 76(1)/(5), actual legislation, seat facts and current law.
+- Code commit: `4fdc65aa77c859fcb4733d58212672a71c0a4390`; audit `dd04d85473068f69c3bba825f46faef9d3689f3c`; queue `b670e3e5629f5617f4fa6ab9b1944550e400b5db`; checker `eb8da187d6391f203d05189095bf7bce71dce7ac`.
+
+## 24 December 2026 — Chapter 2 checker correction: section 36 factor rows
+
+- CI found that the section 36 validator incorrectly required the parent limitation-assessment predicate on each of the five factor subclauses. Scoped that requirement to section 36(1), while retaining the separate factor inventory and completeness requirements for subsections (1)(a)–(e). This corrects the validator's scope; it does not weaken the constitutional model.
+- Checker commit: `470478b8dca6acb3a5b10d1317685cf89a955f7c`; exact-head CI pending.
