@@ -233,3 +233,6 @@ The Constitution is complete only when all operative constitutional text and sch
 - Added the section 207(6) conditional power semantics: loss of confidence enables, but does not compel, proceedings; proceedings actually instituted must accord with national legislation.
 - Code: `42e8a69d76d42b0ce02af332acece07baf48fe0e`; audit: `864585676e9627a735b5ff882e52d24d582c5018`; queue: `df9243f3eb0a13ec2908808727a700d18aa8c06b`; progress: `4004353f9d1b19c9a430ea0971c281cd005e6f89`. Check latest exact-head Lean run after these sequential master updates.
 - Section 206's false countermodel witness was corrected in `778dd41f3bc11137ca7d4ce16937b373b77d58b2`. The previous run failed because the witness set the discretionary investigation field to True while asserting its negation. Do not call the correction verified until the corresponding exact-head run passes.
+
+
+- Further section 207 proof: `e4374a8c9525a63f44dc470a8abe0e92fb541bd6` adds `section207_loss_of_confidence_does_not_compel_proceedings`, with a witness in which loss of confidence exists and proceedings are available but not instituted. Audit/queue anchors: `7c3c9c4da89017df875f71d860d0d03a70178028` / `234c9b91e5f3708f2b1c778f1de31ebe50c85475`; progress update: `8472a61dd879f5e46455f18038ca32141e1d6818`. Verify exact-head CI before claiming this proof tranche passes.
