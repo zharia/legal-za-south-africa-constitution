@@ -113,20 +113,27 @@ structure Chapter9Removal where
   removalProceedingsStarted : Prop
   presidentSuspendsDuringProceedings : Prop
 
+/-- Section 194 distinguishes the committee stage, the later Assembly
+resolution, the President's mandatory removal on that resolution, and the
+President's earlier discretionary suspension power. -/
 def Chapter9Removal.valid (r : Chapter9Removal) : Prop :=
-  r.committeeFinding ∧ r.committeeFindingOnSpecifiedGround ∧
-  r.committeeFindingGround = r.ground ∧
-  r.assemblyResolutionCallingForRemoval ∧
-  (r.officeIsPublicProtectorOrAuditorGeneral →
-    0 < r.totalAssemblyMembers ∧
-    r.votesFor ≤ r.totalAssemblyMembers ∧
-    r.votesFor * 3 ≥ r.totalAssemblyMembers * 2) ∧
-  (¬ r.officeIsPublicProtectorOrAuditorGeneral →
-    0 < r.totalAssemblyMembers ∧
-    r.votesFor ≤ r.totalAssemblyMembers ∧
-    r.votesFor * 2 > r.totalAssemblyMembers) ∧
-  r.presidentRemovesAfterResolution ∧
-  (r.presidentSuspendsDuringProceedings → r.removalProceedingsStarted)
+  (r.committeeFinding →
+    r.committeeFindingOnSpecifiedGround ∧
+    r.committeeFindingGround = r.ground) ∧
+  (r.assemblyResolutionCallingForRemoval →
+    r.committeeFinding ∧
+    (r.officeIsPublicProtectorOrAuditorGeneral →
+      0 < r.totalAssemblyMembers ∧
+      r.votesFor ≤ r.totalAssemblyMembers ∧
+      r.votesFor * 3 ≥ r.totalAssemblyMembers * 2) ∧
+    (¬ r.officeIsPublicProtectorOrAuditorGeneral →
+      0 < r.totalAssemblyMembers ∧
+      r.votesFor ≤ r.totalAssemblyMembers ∧
+      r.votesFor * 2 > r.totalAssemblyMembers)) ∧
+  (r.presidentRemovesAfterResolution ↔
+    r.assemblyResolutionCallingForRemoval) ∧
+  (r.presidentSuspendsDuringProceedings →
+    r.removalProceedingsStarted)
 
 /-- Section 183: the Public Protector has a seven-year non-renewable term. -/
 structure PublicProtectorTenure where
@@ -801,16 +808,19 @@ theorem section193_proportional_nomination_and_presidential_appointment
 /-- Section 194(1): removal requires a specified ground, a committee finding
 on that ground, and an Assembly resolution calling for removal. -/
 theorem section194_removal_grounds_and_finding
-    (r : Chapter9Removal) (h : r.valid) :
+    (r : Chapter9Removal) (h : r.valid)
+    (hResolution : r.assemblyResolutionCallingForRemoval) :
     r.committeeFinding ∧ r.committeeFindingOnSpecifiedGround ∧
-    r.committeeFindingGround = r.ground ∧
-    r.assemblyResolutionCallingForRemoval := by
-  exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1⟩
+    r.committeeFindingGround = r.ground := by
+  have hAssembly := h.2.1 hResolution
+  have hFinding := h.1 hAssembly.1
+  exact ⟨hAssembly.1, hFinding.1, hFinding.2⟩
 
 /-- Section 194(2): the Assembly vote threshold differs between the Public
 Protector/Auditor-General and a Commission member. -/
 theorem section194_removal_vote_thresholds
-    (r : Chapter9Removal) (h : r.valid) :
+    (r : Chapter9Removal) (h : r.valid)
+    (hResolution : r.assemblyResolutionCallingForRemoval) :
     (r.officeIsPublicProtectorOrAuditorGeneral →
       0 < r.totalAssemblyMembers ∧
       r.votesFor ≤ r.totalAssemblyMembers ∧
@@ -819,7 +829,31 @@ theorem section194_removal_vote_thresholds
       0 < r.totalAssemblyMembers ∧
       r.votesFor ≤ r.totalAssemblyMembers ∧
       r.votesFor * 2 > r.totalAssemblyMembers) := by
-  exact ⟨h.2.2.2.2.1, h.2.2.2.2.2.1⟩
+  have hAssembly := h.2.1 hResolution
+  exact ⟨hAssembly.2.1, hAssembly.2.2⟩
+
+/-- A President may suspend a judge or office-holder after removal
+committee proceedings have begun, before the Assembly has adopted a removal
+resolution. Suspension does not itself constitute removal. -/
+def section194_pre_resolution_suspension : Chapter9Removal where
+  ground := .misconduct
+  committeeFindingGround := .misconduct
+  committeeFinding := False
+  committeeFindingOnSpecifiedGround := False
+  assemblyResolutionCallingForRemoval := False
+  officeIsPublicProtectorOrAuditorGeneral := True
+  votesFor := 0
+  totalAssemblyMembers := 400
+  presidentRemovesAfterResolution := False
+  removalProceedingsStarted := True
+  presidentSuspendsDuringProceedings := True
+
+theorem section194_suspension_can_precede_assembly_resolution :
+    section194_pre_resolution_suspension.valid ∧
+    section194_pre_resolution_suspension.presidentSuspendsDuringProceedings ∧
+    ¬ section194_pre_resolution_suspension.assemblyResolutionCallingForRemoval ∧
+    ¬ section194_pre_resolution_suspension.presidentRemovesAfterResolution := by
+  simp [Chapter9Removal.valid, section194_pre_resolution_suspension]
 
 /-- A purported removal vote cannot exceed the actual membership of
 the National Assembly, even where the numerical supermajority threshold
@@ -864,9 +898,13 @@ theorem section194_zero_member_removal_is_invalid :
 removal by the President is mandatory upon the Assembly resolution. -/
 theorem section194_presidential_suspension_and_removal
     (r : Chapter9Removal) (h : r.valid) :
-    r.presidentRemovesAfterResolution ∧
-    (r.presidentSuspendsDuringProceedings → r.removalProceedingsStarted) := by
-  exact ⟨h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
+    (r.assemblyResolutionCallingForRemoval →
+      r.presidentRemovesAfterResolution) ∧
+    (r.presidentRemovesAfterResolution →
+      r.assemblyResolutionCallingForRemoval) ∧
+    (r.presidentSuspendsDuringProceedings →
+      r.removalProceedingsStarted) := by
+  exact ⟨h.2.2.1.2, h.2.2.1.1, h.2.2.2⟩
 
 
 end SouthAfricaConstitution.Chapter9
