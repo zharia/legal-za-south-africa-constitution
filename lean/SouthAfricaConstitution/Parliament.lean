@@ -2983,7 +2983,7 @@ theorem section49_3_late_result_over_90_days_is_invalid :
     ¬ section49_3_late_result_deadline_countermodel.valid := by
   intro h
   have hLate := h.1 True.intro
-  omega
+  exact (by decide : ¬ (91 : Nat) ≤ 90) hLate.2
 
 /-- Countermodel: a timely section 190 route cannot cure a late polling date
 measured from the date on which a court set the election aside. -/
@@ -2998,7 +2998,7 @@ theorem section49_3_court_set_aside_over_90_days_is_invalid :
     ¬ section49_3_court_set_aside_deadline_countermodel.valid := by
   intro h
   have hSetAside := h.2 True.intro
-  omega
+  exact (by decide : ¬ (91 : Nat) ≤ 90) hSetAside.2
 
 /-- Section 49(4): the Assembly remains competent through the day before
 polling for its successor. -/
