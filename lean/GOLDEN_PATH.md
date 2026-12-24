@@ -18,10 +18,10 @@ No model may silently turn a contested interpretation, factual assumption, secon
 
 The canonical source inventory and build controls already exist. The latest coverage report records **1,700 clause/text records**:
 
-- 1,579 numbered records: **1,555 PARTIAL and 24 MODELLED**.
+- 1,579 numbered records: **1,550 PARTIAL and 29 MODELLED**.
 - 121 unnumbered records: **40 MODELLED, 1 PARTIAL and 80 UNASSESSED**.
-- Aggregate: **1,556 PARTIAL, 64 MODELLED and 80 UNASSESSED**.
-- All fourteen numbered chapter audits are historical-source-only. Chapters 1–13 remain PARTIAL; Chapter 14 has 24 source-bounded MODELLED records.
+- Aggregate: **1,551 PARTIAL, 69 MODELLED and 80 UNASSESSED**.
+- All fourteen numbered chapter audits are historical-source-only. Chapter 1 has five source-bounded MODELLED records and 19 PARTIAL; Chapters 2–13 remain PARTIAL; Chapter 14 has 24 source-bounded MODELLED records.
 - All 243 section headings are indexed, but source heading defects and unnumbered text are separately classified.
 - Schedule 2 has six item-level MODELLED records. Schedules 1, 1A, 3–7 and Annexures A–D still contain substantive or evidential gaps. Schedule 6 item-level model anchors do not mean the transitional schedule and annexures are fully formalised.
 - The root Lean aggregator imports the Preamble and all fourteen chapter modules. Importing a module is not proof that its provisions are semantically complete.
