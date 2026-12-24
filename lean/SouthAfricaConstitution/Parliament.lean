@@ -3343,6 +3343,68 @@ theorem section55_2_b_oversight_scope (o : Section55OversightScope)
     (h : o.valid) : o.mustMaintainOversight ∧ o.nationalExecutiveAuthority ∧
     o.includesImplementationOfLegislation ∧ o.anyOrganOfState := h
 
+/-- Universal section 55(2) accountability and oversight. The domains of
+national-sphere executive organs and organs of state remain open types: the
+model does not pretend to enumerate every constitutional organ. -/
+structure Section55AccountabilityAndOversight
+    (NationalExecutiveOrgan OrganOfState : Type) where
+  mustProvideAccountabilityMechanisms : Prop
+  nationalExecutiveOrganAccountable : NationalExecutiveOrgan → Prop
+  mustMaintainOversight : Prop
+  nationalExecutiveAuthorityUnderOversight : Prop
+  oversightIncludesImplementationOfLegislation : Prop
+  organOfStateUnderOversight : OrganOfState → Prop
+
+def Section55AccountabilityAndOversight.compliant
+    {NationalExecutiveOrgan OrganOfState : Type}
+    (a : Section55AccountabilityAndOversight NationalExecutiveOrgan OrganOfState) : Prop :=
+  a.mustProvideAccountabilityMechanisms ∧
+  (∀ organ, a.nationalExecutiveOrganAccountable organ) ∧
+  a.mustMaintainOversight ∧
+  a.nationalExecutiveAuthorityUnderOversight ∧
+  a.oversightIncludesImplementationOfLegislation ∧
+  (∀ organ, a.organOfStateUnderOversight organ)
+
+theorem section55_2_a_every_national_executive_organ_accountable
+    {NationalExecutiveOrgan OrganOfState : Type}
+    (a : Section55AccountabilityAndOversight NationalExecutiveOrgan OrganOfState)
+    (h : a.compliant) (organ : NationalExecutiveOrgan) :
+    a.nationalExecutiveOrganAccountable organ := h.2.1 organ
+
+theorem section55_2_b_every_organ_of_state_under_oversight
+    {NationalExecutiveOrgan OrganOfState : Type}
+    (a : Section55AccountabilityAndOversight NationalExecutiveOrgan OrganOfState)
+    (h : a.compliant) (organ : OrganOfState) :
+    a.organOfStateUnderOversight organ := h.2.2.2.2.2 organ
+
+def section55_2_a_missing_accountability_countermodel :
+    Section55AccountabilityAndOversight Unit Unit where
+  mustProvideAccountabilityMechanisms := True
+  nationalExecutiveOrganAccountable := fun _ => False
+  mustMaintainOversight := True
+  nationalExecutiveAuthorityUnderOversight := True
+  oversightIncludesImplementationOfLegislation := True
+  organOfStateUnderOversight := fun _ => True
+
+theorem section55_2_a_every_national_executive_organ_must_be_accountable :
+    ¬ section55_2_a_missing_accountability_countermodel.compliant := by
+  simp [Section55AccountabilityAndOversight.compliant,
+    section55_2_a_missing_accountability_countermodel]
+
+def section55_2_b_missing_organ_oversight_countermodel :
+    Section55AccountabilityAndOversight Unit Unit where
+  mustProvideAccountabilityMechanisms := True
+  nationalExecutiveOrganAccountable := fun _ => True
+  mustMaintainOversight := True
+  nationalExecutiveAuthorityUnderOversight := True
+  oversightIncludesImplementationOfLegislation := True
+  organOfStateUnderOversight := fun _ => False
+
+theorem section55_2_b_every_organ_of_state_must_be_under_oversight :
+    ¬ section55_2_b_missing_organ_oversight_countermodel.compliant := by
+  simp [Section55AccountabilityAndOversight.compliant,
+    section55_2_b_missing_organ_oversight_countermodel]
+
 structure Section56Summons where
   assemblyOrCommittee : Prop
   anyPerson : Prop
