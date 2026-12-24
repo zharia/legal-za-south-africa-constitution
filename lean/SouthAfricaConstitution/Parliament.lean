@@ -3394,6 +3394,34 @@ theorem section52_2_election_presiding_authorities
         a.designatedJudgePresidesOverSpeakerElection)) ∧
       a.speakerPresidesOverDeputySpeakerElection := h
 
+/-- Countermodel: the Speaker election cannot proceed under an
+unallocated presiding authority. -/
+def section52_2_unallocated_speaker_election_countermodel :
+    Section52ElectionPresidingAuthority where
+  chiefJusticePresidesOverSpeakerElection := False
+  chiefJusticeDesignatesAnotherJudge := False
+  designatedJudgePresidesOverSpeakerElection := False
+  speakerPresidesOverDeputySpeakerElection := True
+
+theorem section52_2_unallocated_speaker_election_is_invalid :
+    ¬ section52_2_unallocated_speaker_election_countermodel.valid := by
+  simp [Section52ElectionPresidingAuthority.valid,
+    section52_2_unallocated_speaker_election_countermodel]
+
+/-- Countermodel: the Chief Justice's authority over the Speaker election
+does not displace the Speaker's distinct role in the Deputy Speaker election. -/
+def section52_2_wrong_deputy_election_presiding_officer_countermodel :
+    Section52ElectionPresidingAuthority where
+  chiefJusticePresidesOverSpeakerElection := True
+  chiefJusticeDesignatesAnotherJudge := False
+  designatedJudgePresidesOverSpeakerElection := False
+  speakerPresidesOverDeputySpeakerElection := False
+
+theorem section52_2_wrong_deputy_election_presiding_officer_is_invalid :
+    ¬ section52_2_wrong_deputy_election_presiding_officer_countermodel.valid := by
+  simp [Section52ElectionPresidingAuthority.valid,
+    section52_2_wrong_deputy_election_presiding_officer_countermodel]
+
 /-- Section 52(3): Schedule 3 Part A applies to both elections. -/
 structure Section52Schedule3Procedure where
   speakerElectionFollowsSchedule3PartA : Prop
