@@ -453,3 +453,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 69 target-disjunction witness now explicitly eliminates both person and institution branches after case splitting. Code `ba3880e682f47b0682f3f7fd5c0cf5e752a2455a`; exact-head CI pending.
+
+
+- Section 71(2) now models optional national-legislation prescription of additional privileges, with a national-legislation source condition if exercised and a non-exercise witness. Section 71(3) now universally covers each salary/allowance/benefit payable to every permanent NCOP member as a direct charge on the National Revenue Fund. Code `434123fc26c4546c73dd6e1e46a5e623f0c6a132`; audit `2cca3ff57aaf4dc759e9cb9b4c162257449d86b6`; queue `d0f2ac6e28f0bae8d7d39d552e5201aeed4a6118`; checker `c1e03f128bc5d12e55aa0803a3025d44995d585a`. Exact-head CI pending.
