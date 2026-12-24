@@ -4573,22 +4573,32 @@ each item of parliamentary material, including each causally resulting
 revelation. The three immunity categories remain distinct. -/
 structure Section58UniversalCausalImmunity (Person Material : Type) where
   classes : Section58ProtectedClasses Person
-  parliamentaryMaterial : Material → Prop
+  saidInAssemblyOrCommittee : Material → Prop
+  producedBeforeAssemblyOrCommittee : Material → Prop
+  submittedToAssemblyOrCommittee : Material → Prop
   revealedAsResultOf : Material → Material → Prop
   immuneFromCivilOrCriminalProceedings : Person → Material → Prop
   immuneFromArrestOrImprisonment : Person → Material → Prop
   immuneFromDamages : Person → Material → Prop
 
+def Section58UniversalCausalImmunity.protectedMaterial
+    {Person Material : Type}
+    (i : Section58UniversalCausalImmunity Person Material)
+    (material : Material) : Prop :=
+  i.saidInAssemblyOrCommittee material ∨
+    i.producedBeforeAssemblyOrCommittee material ∨
+    i.submittedToAssemblyOrCommittee material
+
 def Section58UniversalCausalImmunity.compliant
     {Person Material : Type}
     (i : Section58UniversalCausalImmunity Person Material) : Prop :=
   (∀ person material, i.classes.protected person →
-    i.parliamentaryMaterial material →
+    i.protectedMaterial material →
       i.immuneFromCivilOrCriminalProceedings person material ∧
       i.immuneFromArrestOrImprisonment person material ∧
       i.immuneFromDamages person material) ∧
   (∀ person source revelation, i.classes.protected person →
-    i.parliamentaryMaterial source →
+    i.protectedMaterial source →
     i.revealedAsResultOf source revelation →
       i.immuneFromCivilOrCriminalProceedings person revelation ∧
       i.immuneFromArrestOrImprisonment person revelation ∧
@@ -4598,17 +4608,52 @@ theorem section58_1_b_every_protected_person_has_primary_immunity
     {Person Material : Type}
     (i : Section58UniversalCausalImmunity Person Material)
     (h : i.compliant) (person : Person) (material : Material)
-    (hp : i.classes.protected person) (hm : i.parliamentaryMaterial material) :
+    (hp : i.classes.protected person) (hm : i.protectedMaterial material) :
     i.immuneFromCivilOrCriminalProceedings person material ∧
       i.immuneFromArrestOrImprisonment person material ∧
       i.immuneFromDamages person material :=
   h.1 person material hp hm
 
+theorem section58_1_b_said_material_receives_each_immunity
+    {Person Material : Type}
+    (i : Section58UniversalCausalImmunity Person Material)
+    (h : i.compliant) (person : Person) (material : Material)
+    (hp : i.classes.protected person) (hm : i.saidInAssemblyOrCommittee material) :
+    i.immuneFromCivilOrCriminalProceedings person material ∧
+      i.immuneFromArrestOrImprisonment person material ∧
+      i.immuneFromDamages person material :=
+  section58_1_b_every_protected_person_has_primary_immunity i h person material hp
+    (Or.inl hm)
+
+theorem section58_1_b_produced_material_receives_each_immunity
+    {Person Material : Type}
+    (i : Section58UniversalCausalImmunity Person Material)
+    (h : i.compliant) (person : Person) (material : Material)
+    (hp : i.classes.protected person)
+    (hm : i.producedBeforeAssemblyOrCommittee material) :
+    i.immuneFromCivilOrCriminalProceedings person material ∧
+      i.immuneFromArrestOrImprisonment person material ∧
+      i.immuneFromDamages person material :=
+  section58_1_b_every_protected_person_has_primary_immunity i h person material hp
+    (Or.inr (Or.inl hm))
+
+theorem section58_1_b_submitted_material_receives_each_immunity
+    {Person Material : Type}
+    (i : Section58UniversalCausalImmunity Person Material)
+    (h : i.compliant) (person : Person) (material : Material)
+    (hp : i.classes.protected person)
+    (hm : i.submittedToAssemblyOrCommittee material) :
+    i.immuneFromCivilOrCriminalProceedings person material ∧
+      i.immuneFromArrestOrImprisonment person material ∧
+      i.immuneFromDamages person material :=
+  section58_1_b_every_protected_person_has_primary_immunity i h person material hp
+    (Or.inr (Or.inr hm))
+
 theorem section58_1_b_every_protected_person_has_derivative_immunity
     {Person Material : Type}
     (i : Section58UniversalCausalImmunity Person Material)
     (h : i.compliant) (person : Person) (source revelation : Material)
-    (hp : i.classes.protected person) (hm : i.parliamentaryMaterial source)
+    (hp : i.classes.protected person) (hm : i.protectedMaterial source)
     (hr : i.revealedAsResultOf source revelation) :
     i.immuneFromCivilOrCriminalProceedings person revelation ∧
       i.immuneFromArrestOrImprisonment person revelation ∧
@@ -4621,7 +4666,9 @@ def section58_1_b_missing_deputy_minister_derivative_immunity_countermodel :
     { isCabinetMember := fun _ => False
       isDeputyMinister := fun _ => True
       isAssemblyMember := fun _ => False }
-  parliamentaryMaterial := fun material => material = false
+  saidInAssemblyOrCommittee := fun material => material = false
+  producedBeforeAssemblyOrCommittee := fun _ => False
+  submittedToAssemblyOrCommittee := fun _ => False
   revealedAsResultOf := fun source revelation =>
     source = false ∧ revelation = true
   immuneFromCivilOrCriminalProceedings := fun _ material => material = false
