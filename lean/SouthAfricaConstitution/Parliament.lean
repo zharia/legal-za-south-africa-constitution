@@ -4517,6 +4517,123 @@ theorem section58_1_b_derivative_revelation_must_be_immune :
   simp [Section58CausalImmunity.compliant,
     section58_1_b_unprotected_derivative_revelation_countermodel]
 
+/-- The three classes expressly protected by section 58(1). -/
+structure Section58ProtectedClasses (Person : Type) where
+  isCabinetMember : Person → Prop
+  isDeputyMinister : Person → Prop
+  isAssemblyMember : Person → Prop
+
+def Section58ProtectedClasses.protected
+    {Person : Type} (c : Section58ProtectedClasses Person)
+    (person : Person) : Prop :=
+  c.isCabinetMember person ∨ c.isDeputyMinister person ∨
+    c.isAssemblyMember person
+
+/-- Universal section 58(1)(a) speech entitlement. Each individual in
+each named beneficiary class is covered; the rules-and-orders qualification
+is retained as a separate condition. -/
+structure Section58UniversalSpeechEntitlement (Person : Type) where
+  classes : Section58ProtectedClasses Person
+  freedomInAssembly : Person → Prop
+  freedomInCommittees : Person → Prop
+  subjectToRulesAndOrders : Person → Prop
+
+def Section58UniversalSpeechEntitlement.compliant
+    {Person : Type} (s : Section58UniversalSpeechEntitlement Person) : Prop :=
+  ∀ person, s.classes.protected person →
+    s.freedomInAssembly person ∧ s.freedomInCommittees person ∧
+      s.subjectToRulesAndOrders person
+
+theorem section58_1_a_every_protected_person_has_qualified_speech_freedom
+    {Person : Type} (s : Section58UniversalSpeechEntitlement Person)
+    (h : s.compliant) (person : Person)
+    (hp : s.classes.protected person) :
+    s.freedomInAssembly person ∧ s.freedomInCommittees person ∧
+      s.subjectToRulesAndOrders person :=
+  h person hp
+
+def section58_1_a_missing_deputy_minister_speech_countermodel :
+    Section58UniversalSpeechEntitlement Unit where
+  classes :=
+    { isCabinetMember := fun _ => False
+      isDeputyMinister := fun _ => True
+      isAssemblyMember := fun _ => False }
+  freedomInAssembly := fun _ => False
+  freedomInCommittees := fun _ => True
+  subjectToRulesAndOrders := fun _ => True
+
+theorem section58_1_a_every_deputy_minister_has_speech_freedom :
+    ¬ section58_1_a_missing_deputy_minister_speech_countermodel.compliant := by
+  intro h
+  have hp := h () (Or.inr (Or.inl True.intro))
+  exact hp.1
+
+/-- Universal section 58(1)(b) immunity over each protected person and
+each item of parliamentary material, including each causally resulting
+revelation. The three immunity categories remain distinct. -/
+structure Section58UniversalCausalImmunity (Person Material : Type) where
+  classes : Section58ProtectedClasses Person
+  parliamentaryMaterial : Material → Prop
+  revealedAsResultOf : Material → Material → Prop
+  immuneFromCivilOrCriminalProceedings : Person → Material → Prop
+  immuneFromArrestOrImprisonment : Person → Material → Prop
+  immuneFromDamages : Person → Material → Prop
+
+def Section58UniversalCausalImmunity.compliant
+    {Person Material : Type}
+    (i : Section58UniversalCausalImmunity Person Material) : Prop :=
+  (∀ person material, i.classes.protected person →
+    i.parliamentaryMaterial material →
+      i.immuneFromCivilOrCriminalProceedings person material ∧
+      i.immuneFromArrestOrImprisonment person material ∧
+      i.immuneFromDamages person material) ∧
+  (∀ person source revelation, i.classes.protected person →
+    i.parliamentaryMaterial source →
+    i.revealedAsResultOf source revelation →
+      i.immuneFromCivilOrCriminalProceedings person revelation ∧
+      i.immuneFromArrestOrImprisonment person revelation ∧
+      i.immuneFromDamages person revelation)
+
+theorem section58_1_b_every_protected_person_has_primary_immunity
+    {Person Material : Type}
+    (i : Section58UniversalCausalImmunity Person Material)
+    (h : i.compliant) (person : Person) (material : Material)
+    (hp : i.classes.protected person) (hm : i.parliamentaryMaterial material) :
+    i.immuneFromCivilOrCriminalProceedings person material ∧
+      i.immuneFromArrestOrImprisonment person material ∧
+      i.immuneFromDamages person material :=
+  h.1 person material hp hm
+
+theorem section58_1_b_every_protected_person_has_derivative_immunity
+    {Person Material : Type}
+    (i : Section58UniversalCausalImmunity Person Material)
+    (h : i.compliant) (person : Person) (source revelation : Material)
+    (hp : i.classes.protected person) (hm : i.parliamentaryMaterial source)
+    (hr : i.revealedAsResultOf source revelation) :
+    i.immuneFromCivilOrCriminalProceedings person revelation ∧
+      i.immuneFromArrestOrImprisonment person revelation ∧
+      i.immuneFromDamages person revelation :=
+  h.2 person source revelation hp hm hr
+
+def section58_1_b_missing_deputy_minister_derivative_immunity_countermodel :
+    Section58UniversalCausalImmunity Unit Bool where
+  classes :=
+    { isCabinetMember := fun _ => False
+      isDeputyMinister := fun _ => True
+      isAssemblyMember := fun _ => False }
+  parliamentaryMaterial := fun material => material = false
+  revealedAsResultOf := fun source revelation =>
+    source = false ∧ revelation = true
+  immuneFromCivilOrCriminalProceedings := fun _ material => material = false
+  immuneFromArrestOrImprisonment := fun _ material => material = false
+  immuneFromDamages := fun _ material => material = false
+
+theorem section58_1_b_every_deputy_minister_has_derivative_immunity :
+    ¬ section58_1_b_missing_deputy_minister_derivative_immunity_countermodel.compliant := by
+  simp [Section58UniversalCausalImmunity.compliant,
+    section58_1_b_missing_deputy_minister_derivative_immunity_countermodel,
+    Section58ProtectedClasses.protected]
+
 structure Section58AdditionalPrivileges where
   nationalLegislationMayPrescribeOtherPrivilegesAndImmunities : Prop
 
