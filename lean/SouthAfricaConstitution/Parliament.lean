@@ -5652,12 +5652,12 @@ theorem section69_1_permissive_powers_need_not_be_exercised :
     ?_, ?_, ?_, ?_, ?_, ?_⟩
   · constructor
     · intro target hPerson
-      exact hPerson
+      exact False.elim hPerson
     · constructor
       · intro target hTarget
-        exact hTarget
+        exact False.elim hTarget
       · intro target kind hInterested
-        exact hInterested
+        exact False.elim hInterested
   · constructor
     · intro target hIssued
       exact hIssued
