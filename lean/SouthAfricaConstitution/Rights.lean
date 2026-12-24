@@ -3757,7 +3757,8 @@ theorem section8_two_rejects_duty_beyond_applicable_extent :
     ¬ section8_two_duty_outside_applicable_extent.compliant := by
   intro h
   have hOutside := (h true).2.2
-  exact hOutside True.intro
+  have hImpossible : true = false := hOutside True.intro
+  cases hImpossible
 
 /-- Section 8(2) permits a context in which a private person is not bound:
 the right is not applicable to that extent and no duty is imposed there. -/
