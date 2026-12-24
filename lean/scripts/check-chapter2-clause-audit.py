@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -94,6 +95,21 @@ def main() -> None:
             fail(f"line {number}: unresolved clause-level Lean declaration reference")
         if any(not declaration_resolved(declaration, lean_text) for declaration in expected):
             fail(f"line {number}: unresolved section-level Lean declaration reference")
+        if row["section"] == "7" and row["clause_path"] == "2":
+            required = {
+                "Section7DutyEvidenceAssessment",
+                "contextualDutyEngaged",
+                "evidenceSupportsCriterion",
+                "evidenceEntailsDutyCriterion",
+                "section7_applicable_duty_evidence_supports_its_own_criterion",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 7(2) must expose applicability and evidence as separate premises")
+            if not re.search(
+                r"evidenceEntailsDutyCriterion\\s*:\\s*contextualDutyEngaged\\s*→\\s*evidenceSupportsCriterion\\s*→\\s*content\\.dischargeCriterion duty",
+                lean_text,
+            ):
+                fail(f"line {number}: evidence inference must require contextual engagement before the criterion")
         for field in ("operative_rule_assessment", "unresolved_gap"):
             if not row[field].strip():
                 fail(f"line {number}: {field} must not be empty")
