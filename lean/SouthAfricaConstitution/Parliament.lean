@@ -3101,7 +3101,7 @@ structure Section53PresidingMemberVote where
   mustCastDecidingVoteOnTie : Prop
   mayCastDeliberativeVote : Prop
   questionRequiresAtLeastTwoThirdsSupport : Prop
-  supportingVotes : Nat
+  requiredSupportingVotes : Nat
   totalAssemblyMembers : Nat
   deliberativeVoteCast : Prop
   noDeliberativeVoteOutsideTwoThirdsException : Prop
@@ -3112,7 +3112,7 @@ def Section53PresidingMemberVote.valid
     v.isPresidingMember ∧ v.mustCastDecidingVoteOnTie) ∧
   (v.mayCastDeliberativeVote →
     v.isPresidingMember ∧ v.questionRequiresAtLeastTwoThirdsSupport ∧
-      v.supportingVotes * 3 ≥ v.totalAssemblyMembers * 2) ∧
+      v.requiredSupportingVotes * 3 ≥ v.totalAssemblyMembers * 2) ∧
   (v.deliberativeVoteCast → v.mayCastDeliberativeVote) ∧
   v.noDeliberativeVoteOutsideTwoThirdsException
 
@@ -3125,7 +3125,7 @@ theorem section53_2_deliberative_vote_two_thirds_exception
     (v : Section53PresidingMemberVote) (h : v.valid)
     (hm : v.mayCastDeliberativeVote) :
     v.isPresidingMember ∧ v.questionRequiresAtLeastTwoThirdsSupport ∧
-      v.supportingVotes * 3 ≥ v.totalAssemblyMembers * 2 := h.2.1 hm
+      v.requiredSupportingVotes * 3 ≥ v.totalAssemblyMembers * 2 := h.2.1 hm
 
 def section53_2_deliberative_vote_below_two_thirds_countermodel :
     Section53PresidingMemberVote where
@@ -3134,7 +3134,7 @@ def section53_2_deliberative_vote_below_two_thirds_countermodel :
   mustCastDecidingVoteOnTie := False
   mayCastDeliberativeVote := True
   questionRequiresAtLeastTwoThirdsSupport := True
-  supportingVotes := 66
+  requiredSupportingVotes := 66
   totalAssemblyMembers := 100
   deliberativeVoteCast := False
   noDeliberativeVoteOutsideTwoThirdsException := True
@@ -3143,6 +3143,29 @@ theorem section53_2_deliberative_vote_below_two_thirds_is_invalid :
     ¬ section53_2_deliberative_vote_below_two_thirds_countermodel.valid := by
   simp [Section53PresidingMemberVote.valid,
     section53_2_deliberative_vote_below_two_thirds_countermodel]
+
+theorem section53_2_no_deliberative_vote_outside_two_thirds_exception
+    (v : Section53PresidingMemberVote) (h : v.valid) :
+    v.noDeliberativeVoteOutsideTwoThirdsException := h.2.2.2
+
+/-- Countermodel: a presiding member cannot cast a deliberative vote on an
+ordinary question that has no two-thirds requirement. -/
+def section53_2_ordinary_deliberative_vote_countermodel :
+    Section53PresidingMemberVote where
+  isPresidingMember := True
+  equalNumberOfVotesOnEachSide := False
+  mustCastDecidingVoteOnTie := False
+  mayCastDeliberativeVote := False
+  questionRequiresAtLeastTwoThirdsSupport := False
+  requiredSupportingVotes := 0
+  totalAssemblyMembers := 100
+  deliberativeVoteCast := True
+  noDeliberativeVoteOutsideTwoThirdsException := False
+
+theorem section53_2_ordinary_deliberative_vote_is_invalid :
+    ¬ section53_2_ordinary_deliberative_vote_countermodel.valid := by
+  simp [Section53PresidingMemberVote.valid,
+    section53_2_ordinary_deliberative_vote_countermodel]
 
 /-- Legacy compatibility aggregate only. Section 54 source mapping uses
 `Section54NonMemberExecutiveParticipation`, which distinguishes the President,
