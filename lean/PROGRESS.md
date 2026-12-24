@@ -7220,3 +7220,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Removed a disconnected Boolean representation of the national-legislation requirement. `CitizenshipFramework` now contains the actual `CitizenshipLegislationDuty` structure, and framework completeness requires its three-part discharge (acquisition, loss and restoration).
 - Updated the existing section 3 countermodels to use the integrated duty record; synchronized the section 3(3) audit/queue row and strengthened the Chapter 1 checker to require the framework projection and embedded duty field.
 - Code commits: `f2e8bef000e3e6ac8a178be822f8996ae55c68a1`, `85616bd21ad58194164d02873aee6971e45ffb30`; audit `a138f00db17c522a3c1e5d18d307781ee935d2ff`; queue `e59a01eb053ea2e88b1fd01f4dfc7f7b1c2ef049`; checker `982997a5d2e5cb8628adaef9d76da1f77ce984d4`. Exact-head CI pending.
+
+
+## Section 3(3) audit schema correction
+
+- The first audit/queue synchronization after integrating `CitizenshipLegislationDuty` used the wrong zero-based TSV field positions and overwrote the audit coverage-class column. CI caught this before acceptance. Restored the row's `PARTIAL` class, declaration list, operative assessment, unresolved gap and historical-source status, then synchronized the queue's corresponding assessment/declaration/gap fields.
+- Audit correction: `0b6f0f77f1c3a82111b97cf6ee300aa1e39666e2`; queue correction: `a15053eb8829b9ef091b7aa49b969c5c28bf0204`. The prior run is a failure, not a pass; exact-head CI pending.
