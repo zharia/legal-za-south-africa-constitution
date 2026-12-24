@@ -6574,3 +6574,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Refined section 53(2): the two-thirds condition is now represented as the supporting-vote threshold required by the question, rather than the number of votes already cast. Added a projection theorem for the prohibition on ordinary deliberative votes and a countermodel rejecting a deliberative vote on an ordinary question. The existing tie-breaking duty and two-thirds exception remain separate.
 - Updated the section 53(1.1), (1.2), (1.3), (2) and (2.2) audit/queue rows and Chapter 4 checker. These rows remain PARTIAL/HISTORICAL_SOURCE_ONLY pending interpretation of constitutional exceptions, vote categories, calculation of membership, and procedural/legal application.
 - Code commit: `f95e4e8e23e0f3f83beb73c5c14fa55d5225d364`; refinement commit: `1b3c7d616c367908128c2cf9b4ba08d16da762f2`; audit `653134b176d34a47036eba842c392d9d5101617d`; queue `cecff7a190613ccddbd44a6c2b64f12ab7b47ea7`; checker `ef58f806c70eeef756441fefe5f151e24b30303e`. Exact-head CI pending.
+
+
+## 24 December 2026 — Chapter 4, section 54: non-member executive voting prohibition
+
+- Added a countermodel showing that the President, non-member Cabinet members and non-member Deputy Ministers may attend and speak subject to Assembly rules, but do not thereby acquire a vote. The model retains the three participant classes as distinct beneficiaries and requires the no-vote limitation.
+- Updated unnumbered operative-text register entry U020 with the countermodel and proof anchor. The source-to-model classification remains MODEL_SCOPE_RECONCILED; the underlying rules governing participation remain external.
+- Code commit: `1fe50a1b5163ced14fd1b49c04dadac7c86a787e`; register `1960314de988865f99af944772aac924d176b507`. Exact-head CI pending.
