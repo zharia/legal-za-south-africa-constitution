@@ -322,3 +322,10 @@ For every increment, preserve the sequence: source review → model and counterm
 - Section 55(2) now universally quantifies over all national-sphere executive organs for accountability and all organs of state for oversight, with countermodels for omissions. Code `03d4c929ae1e68547edca69f9833288f9fa4a666`; audit `3010bbce2d9e2a16a71de90757b3e3df22ab414d`; queue `fe7235fa99a81fa1f0e78a29d23c36797143fbb6`; checker `9d74b288d318ae0618c460714bcbbd305644c7ed`. Exact-head CI pending.
 - Section 53's latest checker scope correction is `bee1e7a455cafd712305da513aa3dd11a5432c80`; exact-head CI pending.
 - Next canonical source unit: section 56, evidence or information before the National Assembly. Check the scope of Assembly/committee powers, mandatory versus permissive verbs, national-legislation/rules condition on compulsion, and the interested-person/institution petition route.
+
+
+## Latest continuation — section 56
+
+- Section 56 now uses open person/institution domains for its four distinct powers; compulsion requires both a legal basis and a connection to a summons/report under paragraphs (a) or (b). Interested persons and institutions retain the three submission channels. Code `4b439c7d02ab37963d85f526675014f962f9d9e8` and `7fb2336431da7964916e7b04144273e96c7efb47`; audit `a1a7ba84fae7a6e60aaccfce85b7ce412c637a91`; queue `cf6681bd281ce1f8d0087f83e3e514f0b44a01fc`; checker `bb8e0f7112baa4d15dcaa75773acd0bc826ac19c`. Exact-head CI pending.
+- Verified exact-head passes: section 53 checker correction `bee1e7a455cafd712305da513aa3dd11a5432c80` (run `51636864691`); section 55 universal duties `9d74b288d318ae0618c460714bcbbd305644c7ed` (run `51637203315`).
+- Next canonical source unit: section 57, National Assembly internal arrangements, proceedings and procedures. Preserve the permissive self-governance powers separately from mandatory rules concerning committee structure, minority participation, proportional party assistance and recognition of the Leader of the Opposition.
