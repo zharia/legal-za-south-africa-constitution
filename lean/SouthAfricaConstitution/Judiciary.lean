@@ -1408,7 +1408,7 @@ def OtherAdministrationOfJusticeMatters.permitted
 theorem section180_residual_legislation_requires_unaddressed_matter
     (m : OtherAdministrationOfJusticeMatters) (h : m.permitted)
     (hUnaddressed : m.matterNotDealtWithInConstitution) :
-    m.nationalLegislationMayProvideForMatter := h.2.2 hUnaddressed
+    m.nationalLegislationMayProvideForMatter := h.2 hUnaddressed
 
 /-- A residual administration-of-justice matter may remain unlegislated:
 section 180 grants legislative competence but does not impose a duty to
@@ -1428,6 +1428,7 @@ theorem section180_residual_legislative_permission_does_not_compel_enactment :
       section180_residual_matter_left_unlegislated.nationalLegislationMayProvideForMatter ∧
       ¬ section180_residual_matter_left_unlegislated.nationalLegislationEnactedForMatter := by
   simp [OtherAdministrationOfJusticeMatters.permitted,
+    OtherAdministrationOfJusticeMatters.valid,
     section180_residual_matter_left_unlegislated]
 
 
