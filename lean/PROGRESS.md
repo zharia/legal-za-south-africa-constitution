@@ -7279,3 +7279,14 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - After Chapter 1 citizenship checks passed, CI reached the Chapter 2 audit and rejected the section 35(1) parent row because its assessment did not explicitly identify itself as a section-level catalogue mapping. Added the scope disclosure; no clause-level proof or operative rule was changed. Synchronized the queue row.
 - Audit: `6be23355864b8fd0e35f4c241ed30004cb62ca4a`; queue: `18a23174eaff3c1f45ceb934c52f171dc30e2d3e`. The prior run failed at audit validation; exact-head CI pending.
+
+
+## Section 3(1)–(3) exact-head verification
+
+- Exact-head whole-project Lean CI passed on `6be23355864b8fd0e35f4c241ed30004cb62ca4a` (run `51687088479`). This verifies the explicit common-citizenship status model, citizen-only pairwise equality relations, the three-part national-legislation duty, and the synchronized Chapter 1 audit/queue/checker. The earlier failures were audit-scope mismatches; the passing head contains their corrections.
+
+## Chapter 2 — section 35(1)(a)–(b): silence and prompt notice
+
+- Added a clause-specific projection proving that every arrested person has the arrested-stage right to remain silent; it is not conflated with the accused person's separate trial-stage silence right.
+- Added a person-indexed notice model requiring three independent elements for every arrested person: information about the right to remain silent, information about the consequences of not remaining silent, and prompt communication. Added separate countermodels/proofs for missing each content element and for late notice.
+- Updated section 35(1)(a) and (b) audit/queue rows and the Chapter 2 checker. Code: `59aeb99d47b05e976b6a52fdc4db868f098cd0aa`; audit: `a0617da49df8325702d9f6a7761fc8ca9fb16698`; queue: `a91c197287d616c0c59a491f99f9f52aa71dc96a`; checker: `34a507c11c7ed84fc58aa33daf4c42d7996bc0f6`. Exact-head CI pending.
