@@ -148,10 +148,16 @@ def main() -> None:
                 fail(f"line {line}: section 6(2) must preserve indigenous-language scope and both ends")
         if key == ("6", "53"):
             required = {
-                "preservesSection6_2Duty",
-                "allOfficialLanguagesEnjoyParityOfEsteem",
-                "allOfficialLanguagesTreatedEquitably",
-                "section6_4_compliance_preserves_subsection2_and_all_language_treatment",
+                "LanguageGovernment",
+                "languageGovernments",
+                "section6_has_national_and_nine_provincial_governments",
+                "Section6_4LanguageAdministration.compliant",
+                "section6_4_regulation_and_monitoring_apply_to_every_government_language_pair",
+                "section6_4_parity_and_equitable_treatment_apply_to_every_official_language",
+                "section6_4_compliance_preserves_subsection2",
+                "section6_4_other_measures_are_required_for_each_pair",
+                "section6_4_parity_is_required_for_every_official_language",
+                "section6_4_equitable_treatment_is_independent",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 6(4) must preserve subsection (2) and cover all official languages")
