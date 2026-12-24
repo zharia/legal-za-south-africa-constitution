@@ -5471,7 +5471,11 @@ theorem section68_1_b_money_bills_are_never_initiated_or_prepared
       p.otherSection76_3Legislation legislation) :
     ¬ p.mayInitiate legislation ∧ ¬ p.mayPrepare legislation := by
   have hRoutes := h legislation hScope
-  exact ⟨(hRoutes.1.mpr hMoney), (hRoutes.2.mpr hMoney)⟩
+  constructor
+  · intro hMayInitiate
+    exact (hRoutes.1.mp hMayInitiate) hMoney
+  · intro hMayPrepare
+    exact (hRoutes.2.mp hMayPrepare) hMoney
 
 /-- The word "may" grants authority; it does not require the Council to
 exercise every available legislative power on every eligible instrument. -/
@@ -5486,7 +5490,12 @@ structure Section68PowerExercise (Legislation : Type) where
 def Section68PowerExercise.valid
     {Legislation : Type} (e : Section68PowerExercise Legislation) : Prop :=
   ∀ legislation,
-    e.exercisedConsider legislation → e.authority.mayConsider legislation
+    (e.exercisedConsider legislation → e.authority.mayConsider legislation) ∧
+    (e.exercisedPass legislation → e.authority.mayPass legislation) ∧
+    (e.exercisedAmend legislation → e.authority.mayAmend legislation) ∧
+    (e.exercisedProposeAmendments legislation →
+      e.authority.mayProposeAmendments legislation) ∧
+    (e.exercisedReject legislation → e.authority.mayReject legislation)
 
 theorem section68_1_a_nonexercise_is_not_a_breach
     {Legislation : Type}
@@ -5507,18 +5516,23 @@ theorem section68_1_a_nonexercise_is_not_a_breach
       exercisedProposeAmendments := fun _ => False
       exercisedReject := fun _ => False },
     rfl, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro legislation hExercise
-    exact hExercise
   · intro legislation
-    exact False.elim
-  · intro legislation
-    exact False.elim
-  · intro legislation
-    exact False.elim
-  · intro legislation
-    exact False.elim
-  · intro legislation
-    exact False.elim
+    exact ⟨
+      (fun hExercise => False.elim hExercise),
+      (fun hExercise => False.elim hExercise),
+      (fun hExercise => False.elim hExercise),
+      (fun hExercise => False.elim hExercise),
+      (fun hExercise => False.elim hExercise)⟩
+  · intro legislation hNone
+    exact hNone
+  · intro legislation hNone
+    exact hNone
+  · intro legislation hNone
+    exact hNone
+  · intro legislation hNone
+    exact hNone
+  · intro legislation hNone
+    exact hNone
 
 /-- Section 69: summons, reports, compulsion and receipt of submissions are
 distinct powers. Compulsion must rest on national legislation or Council
