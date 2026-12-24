@@ -6285,3 +6285,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Proved that every constructor of the amended official-language type occurs in the exact twelve-entry `officialLanguages` catalogue, and that the wrapper's `isOfficialLanguage` predicate is equivalent to membership in that catalogue.
 - Added a direct theorem deriving the section 29(2) language-choice entitlement for any listed constitutional official language, provided the public-institution, choice and reasonable-practicability premises hold. Updated the section 29(2) audit, review-log source-file set and CI checker to require the bridge.
 - Code commit: `bb58320d8d3b5c49234c85e5c37cf49827b41f33`; bridge theorem: `111bb04b7a0e5a3cf382378174b5545428f3a6ad`; audit/checker/review updates: `4853765faf1a485bdf7a867b9a50523a005ac0a8`, `d0d6cc74a698bff8b75889387de51a6f22b8d9a7`, `55ec81b4a3875296fa9ff81a6377885c115c1ccf`. Exact-head CI is pending.
+
+
+## 24 December 2026 — Section 29 exact-head verification and section 30 source reconciliation
+
+- Exact-head whole-project Lean CI passed on `f3535b350fe469de8a58a3aa98825462d7e83f02` (run `51617029637`) after the official-language bridge was added to the section 29(2) audit and checker. All 37 Lean targets built; all 239 Chapter 2 source records validated (135 MODELLED / 104 PARTIAL); the 1,943-record canonical register reproduced; the coverage report reproduced; and the 1,415-row PARTIAL remediation queue passed exact audit parity. All repository guards completed.
+- Section 29 is closed at source-bounded model scope. The amended twelve-language type is connected to the section 29 language-choice entitlement through an exact catalogue-membership wrapper and direct entitlement theorem.
+- Section 30's unnumbered operative text record U011 is already MODEL_SCOPE_RECONCILED: the model gives each person distinct language-use and cultural-participation rights, while the Bill of Rights consistency qualification constrains exercise rather than the existence of the rights. The canonical next open numbered source unit is section 31.
