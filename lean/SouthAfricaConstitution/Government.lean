@@ -365,15 +365,44 @@ structure DisputeRemittal where
   dispute : IntergovernmentalDispute
   courtNotSatisfiedRequirementsMet : Prop
   remittalLegallyPermitted : Prop
+  remittalReturnedToOrgansOfStateInvolved : Prop
 
 def DisputeRemittal.authorised (r : DisputeRemittal) : Prop :=
-  r.courtNotSatisfiedRequirementsMet → r.remittalLegallyPermitted
+  r.courtNotSatisfiedRequirementsMet →
+    (r.remittalLegallyPermitted ∧
+      r.remittalReturnedToOrgansOfStateInvolved)
 
 theorem section41_4_trigger_permits_remittal
     (r : DisputeRemittal)
     (h : r.authorised)
     (hTrigger : r.courtNotSatisfiedRequirementsMet) :
     r.remittalLegallyPermitted :=
-  h hTrigger
+  (h hTrigger).1
+
+theorem section41_4_remittal_returns_to_organs_involved
+    (r : DisputeRemittal)
+    (h : r.authorised)
+    (hTrigger : r.courtNotSatisfiedRequirementsMet) :
+    r.remittalReturnedToOrgansOfStateInvolved :=
+  (h hTrigger).2
+
+/-- Countermodel: remittal to an unrelated recipient does not satisfy
+section 41(4), even where the court's dissatisfaction and permission to remit
+are established. -/
+def section41_4_wrong_recipient_countermodel : DisputeRemittal where
+  dispute :=
+    { organsOfStateInvolved := True
+      reasonableEffortToSettleThroughProvidedMechanisms := False
+      allOtherRemediesExhausted := False
+      courtApproached := True }
+  courtNotSatisfiedRequirementsMet := True
+  remittalLegallyPermitted := True
+  remittalReturnedToOrgansOfStateInvolved := False
+
+theorem section41_4_wrong_recipient_is_not_authorised :
+    ¬ section41_4_wrong_recipient_countermodel.authorised := by
+  intro h
+  have hRoute := h True.intro
+  exact hRoute.2
 
 end SouthAfricaConstitution.Government
