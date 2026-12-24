@@ -6483,7 +6483,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Strengthened the existing three-sphere allocation model. The national sphere is paired with Parliament, the provincial sphere with provincial legislatures, and the local sphere with Municipal Councils.
 - Added duplicate-freedom for the allocation list, plus proofs that every sphere has exactly one named legislative institution and every named institution is vested in exactly one sphere. This makes the recorded allocation a bijection without expanding the cross-referenced powers in sections 44, 104 and 156.
 - Updated all four section 43 audit rows, corresponding remediation-queue rows and the Chapter 4 checker. They remain PARTIAL/HISTORICAL_SOURCE_ONLY pending the scope of the cross-referenced powers, factual competence and current-law analysis.
-- Code commit: `5372f4b9ac8b06189269efb70299b5637b520995`; audit `99a1ad28a550a519304d1168f593db6e0965eb4b`; queue `94c6f06f53d2d0b7bea0fdc03e628942abd82b00`; checker `cd9a958fa74233a2120c50a9dea031c1c83e3f0e`.
+- Code commit: `5372f4b9ac8b06189269efb70299b5637b520995`;
+- Follow-up audit guards found two traceability omissions. Added the explicit `legislativeAuthorityAllocation` value to all four section 43 audit/queue rows. Simplified the section 41(4) guard to require the return-to-organs theorem and wrong-recipient countermodel; the field name remains independently listed and declaration-resolved. Audit `90eb9586f3640ab55599188c79e7b5db8f964f6b`; queue `0f4fad8c3b82e368837854a1a1dc0cc107c0d027`; Chapter 3 checker `e9af8a55fcf3a96794d2ba027d6a179aea6b1e94`. Exact-head CI pending.
+ audit `99a1ad28a550a519304d1168f593db6e0965eb4b`; queue `94c6f06f53d2d0b7bea0fdc03e628942abd82b00`; checker `cd9a958fa74233a2120c50a9dea031c1c83e3f0e`.
 - First build rejected the unique-existence notation under the pinned Lean parser. Replaced it with explicit existence-plus-universal-uniqueness propositions. Correction commit: `2d4f03f9ae69cf58c5fbd7ab1c9c355ec08fcc90`; exact-head CI pending.
 
 
