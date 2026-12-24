@@ -297,9 +297,9 @@ The Constitution is complete only when all operative constitutional text and sch
 - Following successful verification, proceed in canonical order to section 24. Keep doctrine, current labour legislation, amendment/commencement and factual application as explicit external dependencies rather than claiming those are proved by the historical-text model.
 
 
-## Current source unit — Chapter 2, section 26
+## Current source unit — Chapter 2, section 27
 
-- Section 26 now has a universal person-indexed access-to-adequate-housing entitlement; subsection (2) preserves the distinct reasonable legislative and other measure forms, available-resources constraint and progressive realisation; subsection (3) preserves court-order and prior-consideration safeguards on eviction/demolition and the independent prohibition on legislation permitting arbitrary evictions.
-- All three section 26 audit rows are MODELLED / HISTORICAL_SOURCE_ONLY. The canonical register and remediation queue have been updated; target aggregate is 1,700 records = 170 MODELLED, 1,450 PARTIAL and 80 UNASSESSED; Chapter 2 = 101 MODELLED / 138 PARTIAL.
-- The section 26 Lean code compiled successfully in run `51610392969` on code head `481bae0db9f08d2a406839cf99c0b91eb4acf08a`. Exact-head verification of the full audit, generated register/report, queue parity and repository guards remains pending.
-- Following verification, proceed in canonical order to section 27 (health care, food, water and social security). Keep adequacy, reasonableness, available resources, progressive realisation, relevant circumstances in actual evictions, housing legislation, precedent, current-law concordance and factual compliance as external inputs.
+- Section 27's existing model preserves four distinct universal access rights (health care including reproductive care, sufficient food, sufficient water and social security), conditional appropriate social assistance for inability to support oneself and dependants, and a separate universal prohibition on refusing emergency medical treatment.
+- The new subsection (2) theorem projections require all four implementation elements for each included access right: reasonable legislative measures, reasonable other measures, available resources and progressive realisation. A countermodel rejects omission of legislative measures for a core right.
+- The code tranche is pending exact-head Lean verification. All remain HISTORICAL_SOURCE_ONLY; sufficiency, access, assistance eligibility, emergency-treatment scope, reasonableness, resource adequacy, statutory implementation, precedent, current-law concordance and factual compliance remain external.
+- After verification, proceed in canonical order to section 28 (children).
