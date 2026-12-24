@@ -7061,3 +7061,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a contrasting no-exclusion witness showing that the justification condition is conditional on an exclusion event and is not triggered when no public/media exclusion occurs. Updated section 72 parent and subsection (2) audit/queue records and added a checker guard requiring both witnesses.
 - This supplements the existing universal section 72(1) model for public involvement, open Council business and public sittings, plus the reasonableness/appropriateness conditions for access, search, refusal and removal measures. Contextual standards and factual application remain external.
 - Code `84ce40ac385fc139e38867732908cc984e1ef8e2`; audit `fca4382706222743269b6a6f94e8fa7206276069`; queue `ca3794da4a978a9b86d38d4b1f483143657b4f09`; checker `ee942bafa0cd2529048fbf3ea3f563f1a437feca`. Exact-head CI pending.
+
+
+## Exact-head verification — sections 68–72
+
+- Whole-project Lean formalisation CI passed on `0a57ddc11fb39bf0d1e6a78f387ffcb679186eec` (run `51673742844`). This exact head includes the section 68 universal legislative-power model, section 69 open-domain evidence/report/submission powers and constrained compulsion, section 70 distinct democratic rule requirements, section 71 additional-privilege/remuneration refinements, section 72 conditional committee-exclusion countermodels, synchronized Chapter 4 audit/queue rows and the strengthened Chapter 4 checker.
+- The earlier section 69 witness proof failure and section 72 audit/queue intermediate failure were corrected before this passing head. This is a verified build result, not a declaration that these sections are legally complete: all relevant clause rows remain PARTIAL/HISTORICAL_SOURCE_ONLY pending interpretation, authoritative current-law reconciliation and independent legal review.
