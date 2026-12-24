@@ -114,6 +114,19 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 50 must preserve cumulative dissolution triggers and distinguish absent-trigger cases")
+        if row["section"] == "60" and row["clause_path"] == "1":
+            required = {
+                "Section60Province",
+                "section60Provinces",
+                "section60_province_catalogue_has_nine",
+                "Section60NCOPComposition",
+                "Section60NCOPComposition.valid",
+                "section60_ncop_has_nine_provincial_delegations",
+                "section60_duplicate_province_assignment_countermodel",
+                "section60_duplicate_province_assignment_is_invalid",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 60(1) must require one distinct delegation for every province")
         if row["section"] == "54" and row["clause_path"] == "text":
             required = {
                 "Section54UniversalParticipation",
