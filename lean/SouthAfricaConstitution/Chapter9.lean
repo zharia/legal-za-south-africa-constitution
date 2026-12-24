@@ -502,12 +502,30 @@ def AuditorGeneralDiscretionaryAudit.withinPower
 other prescribed authorities, and are public. -/
 structure AuditorGeneralReporting where
   submittedToLegislatureWithDirectInterest : Prop
+  otherAuthorityPrescribedByNationalLegislation : Prop
   submittedToOtherAuthorityPrescribedByNationalLaw : Prop
   reportMadePublic : Prop
 
+/-- Section 188(3) requires submission to an interested legislature and to
+any additional authority prescribed by national legislation. The latter
+submission is conditional on such an authority being prescribed. -/
 def AuditorGeneralReporting.valid (r : AuditorGeneralReporting) : Prop :=
   r.submittedToLegislatureWithDirectInterest ∧
-  r.submittedToOtherAuthorityPrescribedByNationalLaw ∧ r.reportMadePublic
+  (r.otherAuthorityPrescribedByNationalLegislation →
+    r.submittedToOtherAuthorityPrescribedByNationalLaw) ∧
+  r.reportMadePublic
+
+def section188_no_other_prescribed_authority : AuditorGeneralReporting where
+  submittedToLegislatureWithDirectInterest := True
+  otherAuthorityPrescribedByNationalLegislation := False
+  submittedToOtherAuthorityPrescribedByNationalLaw := False
+  reportMadePublic := True
+
+theorem section188_other_authority_submission_is_conditional :
+    section188_no_other_prescribed_authority.valid ∧
+    ¬ section188_no_other_prescribed_authority.otherAuthorityPrescribedByNationalLegislation ∧
+    ¬ section188_no_other_prescribed_authority.submittedToOtherAuthorityPrescribedByNationalLaw := by
+  simp [AuditorGeneralReporting.valid, section188_no_other_prescribed_authority]
 
 /-- Section 190: election-result declaration is prescribed by national law
 and must be as short as reasonably possible. -/
@@ -689,7 +707,9 @@ other nationally prescribed authorities, and the public. -/
 theorem section188_public_reporting
     (r : AuditorGeneralReporting) (h : r.valid) :
     r.submittedToLegislatureWithDirectInterest ∧
-    r.submittedToOtherAuthorityPrescribedByNationalLaw ∧ r.reportMadePublic := h
+    (r.otherAuthorityPrescribedByNationalLegislation →
+      r.submittedToOtherAuthorityPrescribedByNationalLaw) ∧
+    r.reportMadePublic := h
 
 /-- Section 188(4): additional powers and functions are supplied by national
 legislation; this is not an invented catalogue of those powers. -/
