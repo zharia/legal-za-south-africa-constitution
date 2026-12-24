@@ -255,6 +255,24 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 69(1)(c) must constrain each compulsion to a prior requirement and legal authority")
+        if row["section"] == "65" and row["clause_path"] == "1.1":
+            required = {
+                "Section65UniversalProvincialVoting",
+                "Section65UniversalProvincialVoting.valid",
+                "section65_1_every_province_casts_one_vote_through_its_delegation_head",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 65(1)(a) must universally cover every provincial vote")
+        if row["section"] == "65" and row["clause_path"] == "1.2":
+            required = {
+                "Section65UniversalProvincialVoting.supportingProvinceCount",
+                "Section65UniversalProvincialVoting.passed",
+                "section65_1_question_passes_only_with_five_supporting_provinces",
+                "section65_1_four_supporters_countermodel",
+                "section65_1_four_supporters_do_not_pass",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 65(1)(b) must count supporting provinces and enforce five votes")
         if row["section"] == "66" and row["clause_path"] == "1":
             required = {
                 "Section66UniversalExecutiveParticipation",
