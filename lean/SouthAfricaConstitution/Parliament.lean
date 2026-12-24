@@ -262,6 +262,36 @@ theorem section46_1_electoral_system_generally_proportional
     (c : Section46NationalAssemblyComposition) (h : c.valid) :
     c.generallyProportionalRepresentation := h.2.2.2.2.2.2
 
+/-- Countermodel: 349 members falls below section 46(1)'s minimum. -/
+def section46_below_minimum_countermodel :
+    Section46NationalAssemblyComposition where
+  numberOfMembers := 349
+  womenAndMenElectedAsMembers := True
+  electoralSystemPrescribedByNationalLegislation := True
+  basedOnNationalCommonVotersRoll := True
+  minimumVotingAge := 18
+  generallyProportionalRepresentation := True
+
+theorem section46_below_minimum_is_not_valid :
+    ¬ section46_below_minimum_countermodel.valid := by
+  intro h
+  exact (by decide : ¬ 350 ≤ 349) h.1
+
+/-- Countermodel: 401 members exceeds section 46(1)'s maximum. -/
+def section46_above_maximum_countermodel :
+    Section46NationalAssemblyComposition where
+  numberOfMembers := 401
+  womenAndMenElectedAsMembers := True
+  electoralSystemPrescribedByNationalLegislation := True
+  basedOnNationalCommonVotersRoll := True
+  minimumVotingAge := 18
+  generallyProportionalRepresentation := True
+
+theorem section46_above_maximum_is_not_valid :
+    ¬ section46_above_maximum_countermodel.valid := by
+  intro h
+  exact (by decide : ¬ 401 ≤ 400) h.2.1
+
 /-- Section 46(2): an Act of Parliament is required to provide a formula for
 determining the number of National Assembly members. -/
 structure Section46MembershipDeterminationFormula where
