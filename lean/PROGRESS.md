@@ -7290,3 +7290,14 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a clause-specific projection proving that every arrested person has the arrested-stage right to remain silent; it is not conflated with the accused person's separate trial-stage silence right.
 - Added a person-indexed notice model requiring three independent elements for every arrested person: information about the right to remain silent, information about the consequences of not remaining silent, and prompt communication. Added separate countermodels/proofs for missing each content element and for late notice.
 - Updated section 35(1)(a) and (b) audit/queue rows and the Chapter 2 checker. Code: `59aeb99d47b05e976b6a52fdc4db868f098cd0aa`; audit: `a0617da49df8325702d9f6a7761fc8ca9fb16698`; queue: `a91c197287d616c0c59a491f99f9f52aa71dc96a`; checker: `34a507c11c7ed84fc58aa33daf4c42d7996bc0f6`. Exact-head CI pending.
+
+
+## Section 35(1)(a)–(b) code verification
+
+- Exact code-head whole-project Lean CI passed on `59aeb99d47b05e976b6a52fdc4db868f098cd0aa` (run `51687236808`). This verifies the arrested-person silence projection and the independent prompt-notice requirements/countermodels. The later audit, queue and checker synchronization is pending its own exact-head run.
+
+## Chapter 2 — section 35(1)(c): compelled usable statements
+
+- Added a person-indexed prohibition: an arrested person cannot be compelled to make a confession or admission that could be used in evidence against them. The model keeps compulsion and evidential usability conjunctive, rather than imposing a blanket prohibition on every statement.
+- Added a negative countermodel for a compelled usable statement and a positive boundary witness for a compelled statement that cannot be used in evidence. Updated the section 35(1)(c) audit/queue row and Chapter 2 checker.
+- Code: `c9858b712d7c6ca5517ef8de690aec9ee9103e6e`; audit: `ee91ba26e083ad0199a773e307d6e0df0269c793`; queue: `760279076eb33639fc935978610d224568cc39f4`; checker: `f9dcdaf9323756f582a6ea876fe408eca1eded68`. Exact-head CI pending.
