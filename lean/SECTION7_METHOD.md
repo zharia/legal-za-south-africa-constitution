@@ -315,7 +315,7 @@ right-specific assessment still needs its own verified pinpoint authorities.
 
 ## Formal evidence model: what it does and does not establish
 
-The Lean structure `Section7DutyEvidenceAssessment` is deliberately an evidence-inference schema, not a duty-discharge verdict. Its inputs include a right/duty pair, a contextual applicability proposition and an evidential premise. Its proof field establishes only that, **if** the stated evidential premise is accepted, it supports the criterion assigned to that duty.
+The Lean structure `Section7DutyEvidenceAssessment` is deliberately an evidence-inference schema, not a duty-discharge verdict. Its inputs include a right/duty pair, a contextual applicability proposition and an evidential premise. Its proof field requires both premises: only if the duty is engaged in the identified context and the evidential premise is accepted does it establish support for that duty's own criterion.
 
 It does not establish:
 - that the duty is applicable in the case;
