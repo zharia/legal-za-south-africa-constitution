@@ -273,19 +273,20 @@ structure IntelligenceServiceEstablishment where
   notDefenceOrPoliceIntelligenceDivision : Prop
   establishedByPresident : Prop
   establishedInTermsOfNationalLegislation : Prop
+  headAppointedByPresident : Prop
   politicalResponsibilityAssumedByPresidentOrDesignatedToCabinetMember : Prop
 
-/-- Section 209(1) applies the presidential-establishment and statutory
-establishment conditions only to intelligence services outside the defence
-force and police service intelligence divisions. Subsection (2)'s political
-responsibility rule applies to intelligence services generally. The text
-does not impose a general presidential appointment rule for service heads. -/
+/-- Sections 209(1)–(2): the establishment, presidential appointment of a
+head, and political-responsibility route in subsection (1)–(2) apply to
+intelligence services outside the defence-force and police-service
+intelligence divisions. -/
 def IntelligenceServiceEstablishment.valid
     (i : IntelligenceServiceEstablishment) : Prop :=
-  (i.notDefenceOrPoliceIntelligenceDivision →
+  i.notDefenceOrPoliceIntelligenceDivision →
     i.establishedByPresident ∧
-    i.establishedInTermsOfNationalLegislation) ∧
-  i.politicalResponsibilityAssumedByPresidentOrDesignatedToCabinetMember
+    i.establishedInTermsOfNationalLegislation ∧
+    i.headAppointedByPresident ∧
+    i.politicalResponsibilityAssumedByPresidentOrDesignatedToCabinetMember
 
 structure IntelligenceOversight where
   nationalLegislationRegulatesObjectsPowersAndFunctions : Prop
@@ -475,10 +476,11 @@ theorem section208_police_secretariat
 require presidential establishment and appointment under national law. -/
 theorem section209_intelligence_establishment
     (i : IntelligenceServiceEstablishment) (h : i.valid) :
-    (i.notDefenceOrPoliceIntelligenceDivision →
+    i.notDefenceOrPoliceIntelligenceDivision →
       i.establishedByPresident ∧
-      i.establishedInTermsOfNationalLegislation) ∧
-    i.politicalResponsibilityAssumedByPresidentOrDesignatedToCabinetMember := h
+      i.establishedInTermsOfNationalLegislation ∧
+      i.headAppointedByPresident ∧
+      i.politicalResponsibilityAssumedByPresidentOrDesignatedToCabinetMember := h
 
 /-- Section 210: statutory regulation, coordination and civilian monitoring;
 the inspector's Assembly approval threshold is at least two thirds. -/
