@@ -1124,9 +1124,12 @@ theorem section36_unauthorised_right_limitation_is_not_permitted :
   intro h
   have hRoutes := h True.intro
   rcases hRoutes with hSection36 | hOther
-  · exact section36_no_justification_without_law_of_general_application
+  · have hNoLaw :
+        ¬ section36_unauthorised_right_limitation_countermodel.assessment.lawOfGeneralApplication := by
+      simp [section36_unauthorised_right_limitation_countermodel]
+    exact section36_no_justification_without_law_of_general_application
       section36_unauthorised_right_limitation_countermodel.assessment
-      (by decide) hSection36
+      hNoLaw hSection36
   · exact hOther
 
 theorem section36_factor_inventory_is_duplicate_free :
