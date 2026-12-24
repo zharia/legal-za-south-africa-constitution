@@ -169,6 +169,24 @@ theorem section43_every_legislative_institution_is_allocated :
   intro institution
   cases institution <;> simp [legislativeAuthorityAllocation]
 
+theorem section43_allocation_pairs_are_duplicate_free :
+    legislativeAuthorityAllocation.Nodup := by
+  decide
+
+theorem section43_each_sphere_has_exactly_one_legislative_institution :
+    ∀ sphere : LegislativeSphere,
+      ∃! institution : LegislativeInstitution,
+        (sphere, institution) ∈ legislativeAuthorityAllocation := by
+  intro sphere
+  cases sphere <;> simp [legislativeAuthorityAllocation]
+
+theorem section43_each_institution_is_vested_in_exactly_one_sphere :
+    ∀ institution : LegislativeInstitution,
+      ∃! sphere : LegislativeSphere,
+        (sphere, institution) ∈ legislativeAuthorityAllocation := by
+  intro institution
+  cases institution <;> simp [legislativeAuthorityAllocation]
+
 /-- LEGACY aggregate retained for compatibility only. The operative
 Section 46 mapping is split between Section46NationalAssemblyComposition
 (subsection (1)) and Section46MembershipDeterminationFormula (subsection
