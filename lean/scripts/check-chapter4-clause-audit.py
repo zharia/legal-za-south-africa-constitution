@@ -437,6 +437,15 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 72(1)(a) must cover every Council and committee process")
+        if row["section"] == "72" and row["clause_path"] == "2":
+            required = {
+                "section72_2_unjustified_committee_exclusion_countermodel",
+                "section72_2_unjustified_committee_exclusion_is_noncompliant",
+                "section72_2_no_exclusion_no_justification_trigger_countermodel",
+                "section72_2_no_exclusion_does_not_require_justification",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 72(2) must distinguish unjustified exclusion from no exclusion")
         if row["section"] == "72" and row["clause_path"] == "1.2.2":
             required = {
                 "section72_1_b_refusal_or_removal_requires_appropriateness",
