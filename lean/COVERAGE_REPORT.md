@@ -37,8 +37,8 @@ This report distinguishes source indexing from semantic legal review.
 
 | Status | Clause/text records |
 |---|---:|
-| MODELLED | 105 |
-| PARTIAL | 1,515 |
+| MODELLED | 114 |
+| PARTIAL | 1,506 |
 | UNASSESSED | 80 |
 
 ## Source mapping status
@@ -75,8 +75,8 @@ The five section 1 records are MODELLED at source-bounded textual scope: the Rep
 
 | Coverage class | Clauses |
 |---|---:|
-| Modelled | 36 |
-| Partially modelled | 203 |
+| Modelled | 45 |
+| Partially modelled | 194 |
 
 Forty-five Chapter 2 records are MODELLED at source-bounded textual scope: section 7(1) and 7(3); section 8(1), 8(3)(a), 8(3)(b) and 8(4); all five section 9 subsections; all ten section 12 source records; all five section 14 privacy records; all ten section 15 religious-freedom records; and all nine section 16 source records. Section 7(2) remains PARTIAL because its 108 contextual right/duty cells are deliberately unassessed; section 8(2) remains PARTIAL because private-person application is context-specific, and the section 8(3) lead-in remains PARTIAL as a trigger/structure row. The other 191 Chapter 2 records remain PARTIAL pending clause-specific semantics, current-law amendment provenance and binding-precedent integration.
 
