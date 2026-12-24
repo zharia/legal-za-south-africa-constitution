@@ -278,6 +278,34 @@ def PoliceCommissionerAppointment.compliant
     a.lossOfConfidenceProceedingsMayBeInstituted ∧
     a.institutedProceedingsFollowNationalLegislation)
 
+/-- Loss of confidence makes the statutory proceedings route available,
+but the provincial executive may refrain from instituting proceedings. -/
+def section207_loss_of_confidence_without_proceedings :
+    PoliceCommissionerAppointment where
+  nationalCommissionerAppointedByPresident := True
+  nationalCommissionerControlsAndManagesService := True
+  controlConsistentWithNationalPolicyAndMinisterialDirections := True
+  provincialCommissionerAppointedByNationalCommissionerWithProvincialExecutiveConcurrence := True
+  nationalCommissionerAndProvinceCannotAgreeOnAppointment := False
+  ministerMediatesIfNationalCommissionerAndProvinceCannotAgree := False
+  provincialCommissionerResponsibleForProvincialPolicing := True
+  provincialResponsibilitiesPrescribedByNationalLegislation := True
+  provincialCommissionerSubjectToNationalCommissionerControl := True
+  annualProvincialReportToLegislature := True
+  reportCopySentToNationalCommissioner := True
+  provincialExecutiveHasLostConfidence := True
+  lossOfConfidenceProceedingsMayBeInstituted := True
+  lossOfConfidenceProceedingsActuallyInstituted := False
+  institutedProceedingsFollowNationalLegislation := False
+
+theorem section207_loss_of_confidence_does_not_compel_proceedings :
+    section207_loss_of_confidence_without_proceedings.compliant ∧
+    section207_loss_of_confidence_without_proceedings.provincialExecutiveHasLostConfidence ∧
+    section207_loss_of_confidence_without_proceedings.lossOfConfidenceProceedingsMayBeInstituted ∧
+    ¬ section207_loss_of_confidence_without_proceedings.lossOfConfidenceProceedingsActuallyInstituted := by
+  simp [PoliceCommissionerAppointment.compliant,
+    section207_loss_of_confidence_without_proceedings]
+
 /-- Section 209: intelligence services outside defence/police intelligence
 divisions require presidential establishment under national legislation. -/
 structure IntelligenceServiceEstablishment where
