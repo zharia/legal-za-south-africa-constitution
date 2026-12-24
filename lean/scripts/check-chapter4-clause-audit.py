@@ -90,6 +90,17 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 52(5) must preserve permissive election of additional presiding officers")
+        if row["section"] == "49" and row["clause_path"] == "3":
+            required = {
+                "section49_3_late_result_requires_polling_within_90_days",
+                "section49_3_court_set_aside_requires_polling_within_90_days",
+                "section49_3_late_result_deadline_countermodel",
+                "section49_3_late_result_over_90_days_is_invalid",
+                "section49_3_court_set_aside_deadline_countermodel",
+                "section49_3_court_set_aside_over_90_days_is_invalid",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 49(3) must keep each alternative election trigger on its own 90-day clock")
         if row["section"] == "51" and row["clause_path"] == "2":
             required = {
                 "Section51ExtraordinarySitting",
