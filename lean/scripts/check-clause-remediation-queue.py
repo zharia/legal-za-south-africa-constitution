@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Require the remediation queue to cover every PARTIAL audited provision exactly once.
+"""Require the remediation queue to cover every PARTIAL numbered clause exactly once.
 
 This guard validates completeness of the work inventory, not legal completion.
 """
