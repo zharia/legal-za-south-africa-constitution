@@ -365,3 +365,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 58(1)(b)(ii) audit/queue rows now include the missing protected-class and universal-compliance declaration anchors required by the checker. Audit `f8c687824583d065952edb4e0c6919ba495fa795`; queue `b8b2f4d01065978a4313e50688ac93c184e9b712`; exact-head CI pending.
+
+
+- Section 59(1)(a) now universally covers National Assembly and committee processes; a countermodel rejects omission of public involvement from one committee process. Code `1132da5eac40c10f52c996dc13c50630b48be0a2`; audit `2db5124c7881fa2f6733879934858ddb32b7b047`; queue `0adb20f40b702e46ff09233faba745917e1abcfd`; checker `deb3c7eecd84fdbd59f3c33a4f2792d7cf4879eb`. Exact-head CI pending; prior audit failure was caused by the separate section 58 row omission now corrected in later commits.
