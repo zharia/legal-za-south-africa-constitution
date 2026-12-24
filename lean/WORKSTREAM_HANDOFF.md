@@ -489,3 +489,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 78 voting countermodels now prove failure of the five-vote-per-group threshold with simplification rather than the failing `decide [..]` form. Commit `af102a9a3cf17d347b27bc26c835cb30cbdcc24e`; exact-head CI pending.
+
+
+- Section 65(1) now uses nine distinct provinces, universal per-province vote-through-head obligations, and a computed supporting-province count; a four-vote countermodel fails the five-vote threshold. Code `ffc0bc461a1c4de4e860de93ee9f793ee72e3ecd`; audit `cb3ddbb98a955547f0d983488bf61f8d313d2aad`; queue `2f1509c4a9ec2022202c3f9e129c788d523a50f3`; checker `d143a58ac9db0b2d8676783d92e7cd9fc7b1c5f2`. Exact-head CI pending.
