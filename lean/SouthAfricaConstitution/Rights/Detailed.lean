@@ -5142,18 +5142,28 @@ theorem section33_universal_model_instantiates_action_record
 
 /-- Section 33(3): the national legislative framework is a distinct State
 implementation duty, not a condition of an individual administrative-action
-claim. The review route preserves the court alternative and, where
-appropriate, an independent and impartial tribunal. -/
+claim. The review route is either a court or, where appropriate, an
+independent and impartial tribunal. -/
 structure AdministrativeJusticeImplementation where
   nationalLegislationEnacted : Prop
-  legislationProvidesCourtOrAppropriateIndependentImpartialTribunalReview : Prop
+  legislationProvidesCourtReview : Prop
+  legislationProvidesTribunalReview : Prop
+  tribunalReviewIsAppropriate : Prop
+  tribunalIsIndependent : Prop
+  tribunalIsImpartial : Prop
   legislationImposesStateDutyToGiveEffectToSubsectionsOneAndTwo : Prop
   legislationPromotesEfficientAdministration : Prop
+
+def AdministrativeJusticeImplementation.hasQualifiedReviewRoute
+    (i : AdministrativeJusticeImplementation) : Prop :=
+  i.legislationProvidesCourtReview ∨
+    (i.legislationProvidesTribunalReview ∧ i.tribunalReviewIsAppropriate ∧
+      i.tribunalIsIndependent ∧ i.tribunalIsImpartial)
 
 def AdministrativeJusticeImplementation.compliant
     (i : AdministrativeJusticeImplementation) : Prop :=
   i.nationalLegislationEnacted ∧
-    i.legislationProvidesCourtOrAppropriateIndependentImpartialTribunalReview ∧
+    i.hasQualifiedReviewRoute ∧
     i.legislationImposesStateDutyToGiveEffectToSubsectionsOneAndTwo ∧
     i.legislationPromotesEfficientAdministration
 
@@ -5165,12 +5175,51 @@ theorem administrativeActionMustMeetSection33Standards
       (a.adverseEffectOnRights → a.writtenReasonsProvided) :=
   h hAction
 
+theorem section33_adverse_effect_requires_written_reasons
+    (a : AdministrativeActionRight) (h : a.compliant)
+    (hAction : a.administrativeActionOccurs)
+    (hAdverse : a.adverseEffectOnRights) :
+    a.writtenReasonsProvided :=
+  (h hAction).2.2.2 hAdverse
+
 theorem absenceOfAdministrativeActionDoesNotEngageActionSpecificConditions
     (a : AdministrativeActionRight)
     (hNoAction : ¬ a.administrativeActionOccurs) :
     a.compliant := by
   intro hAction
   exact False.elim (hNoAction hAction)
+
+/-- Countermodel: where administrative action adversely affects rights,
+failure to provide written reasons violates subsection (2). -/
+def section33_adverse_effect_without_written_reasons_countermodel :
+    AdministrativeActionRight where
+  administrativeActionOccurs := True
+  actionLawful := True
+  actionReasonable := True
+  actionProcedurallyFair := True
+  adverseEffectOnRights := True
+  writtenReasonsProvided := False
+
+theorem section33_adverse_effect_without_reasons_is_noncompliant :
+    ¬ section33_adverse_effect_without_written_reasons_countermodel.compliant := by
+  intro h
+  exact (h True.intro).2.2.2 True.intro
+
+/-- Countermodel: in the absence of administrative action, the action-
+specific standards and reasons trigger are not engaged. -/
+def section33_no_administrative_action_countermodel :
+    AdministrativeActionRight where
+  administrativeActionOccurs := False
+  actionLawful := False
+  actionReasonable := False
+  actionProcedurallyFair := False
+  adverseEffectOnRights := True
+  writtenReasonsProvided := False
+
+theorem section33_no_action_does_not_trigger_action_standards :
+    section33_no_administrative_action_countermodel.compliant := by
+  intro hAction
+  exact False.elim hAction
 
 theorem section33_implementationRequiresNationalLegislation
     (i : AdministrativeJusticeImplementation)
@@ -5181,7 +5230,9 @@ theorem section33_implementationRequiresNationalLegislation
 theorem section33_implementationProvidesQualifiedReviewRoute
     (i : AdministrativeJusticeImplementation)
     (h : i.compliant) :
-    i.legislationProvidesCourtOrAppropriateIndependentImpartialTribunalReview :=
+    i.legislationProvidesCourtReview ∨
+      (i.legislationProvidesTribunalReview ∧ i.tribunalReviewIsAppropriate ∧
+        i.tribunalIsIndependent ∧ i.tribunalIsImpartial) :=
   h.2.1
 
 theorem section33_implementationImposesStateDuty
@@ -5195,6 +5246,115 @@ theorem section33_implementationPromotesEfficientAdministration
     (h : i.compliant) :
     i.legislationPromotesEfficientAdministration :=
   h.2.2.2
+
+def section33_no_legislation_countermodel : AdministrativeJusticeImplementation where
+  nationalLegislationEnacted := False
+  legislationProvidesCourtReview := True
+  legislationProvidesTribunalReview := True
+  tribunalReviewIsAppropriate := True
+  tribunalIsIndependent := True
+  tribunalIsImpartial := True
+  legislationImposesStateDutyToGiveEffectToSubsectionsOneAndTwo := True
+  legislationPromotesEfficientAdministration := True
+
+theorem section33_national_legislation_is_mandatory :
+    ¬ section33_no_legislation_countermodel.compliant := by
+  intro h
+  exact h.1
+
+def section33_no_review_route_countermodel : AdministrativeJusticeImplementation where
+  nationalLegislationEnacted := True
+  legislationProvidesCourtReview := False
+  legislationProvidesTribunalReview := False
+  tribunalReviewIsAppropriate := False
+  tribunalIsIndependent := False
+  tribunalIsImpartial := False
+  legislationImposesStateDutyToGiveEffectToSubsectionsOneAndTwo := True
+  legislationPromotesEfficientAdministration := True
+
+theorem section33_review_route_is_mandatory :
+    ¬ section33_no_review_route_countermodel.compliant := by
+  intro h
+  have hRoute := h.2.1
+  simp [AdministrativeJusticeImplementation.hasQualifiedReviewRoute] at hRoute
+
+def section33_unqualified_tribunal_countermodel : AdministrativeJusticeImplementation where
+  nationalLegislationEnacted := True
+  legislationProvidesCourtReview := False
+  legislationProvidesTribunalReview := True
+  tribunalReviewIsAppropriate := False
+  tribunalIsIndependent := True
+  tribunalIsImpartial := True
+  legislationImposesStateDutyToGiveEffectToSubsectionsOneAndTwo := True
+  legislationPromotesEfficientAdministration := True
+
+theorem section33_tribunal_route_requires_appropriateness :
+    ¬ section33_unqualified_tribunal_countermodel.compliant := by
+  intro h
+  have hRoute := h.2.1
+  simp [AdministrativeJusticeImplementation.hasQualifiedReviewRoute] at hRoute
+
+def section33_nonindependent_tribunal_countermodel : AdministrativeJusticeImplementation where
+  nationalLegislationEnacted := True
+  legislationProvidesCourtReview := False
+  legislationProvidesTribunalReview := True
+  tribunalReviewIsAppropriate := True
+  tribunalIsIndependent := False
+  tribunalIsImpartial := True
+  legislationImposesStateDutyToGiveEffectToSubsectionsOneAndTwo := True
+  legislationPromotesEfficientAdministration := True
+
+theorem section33_tribunal_route_requires_independence :
+    ¬ section33_nonindependent_tribunal_countermodel.compliant := by
+  intro h
+  have hRoute := h.2.1
+  simp [AdministrativeJusticeImplementation.hasQualifiedReviewRoute] at hRoute
+
+def section33_nonimpartial_tribunal_countermodel : AdministrativeJusticeImplementation where
+  nationalLegislationEnacted := True
+  legislationProvidesCourtReview := False
+  legislationProvidesTribunalReview := True
+  tribunalReviewIsAppropriate := True
+  tribunalIsIndependent := True
+  tribunalIsImpartial := False
+  legislationImposesStateDutyToGiveEffectToSubsectionsOneAndTwo := True
+  legislationPromotesEfficientAdministration := True
+
+theorem section33_tribunal_route_requires_impartiality :
+    ¬ section33_nonimpartial_tribunal_countermodel.compliant := by
+  intro h
+  have hRoute := h.2.1
+  simp [AdministrativeJusticeImplementation.hasQualifiedReviewRoute] at hRoute
+
+def section33_no_state_duty_countermodel : AdministrativeJusticeImplementation where
+  nationalLegislationEnacted := True
+  legislationProvidesCourtReview := True
+  legislationProvidesTribunalReview := False
+  tribunalReviewIsAppropriate := False
+  tribunalIsIndependent := False
+  tribunalIsImpartial := False
+  legislationImposesStateDutyToGiveEffectToSubsectionsOneAndTwo := False
+  legislationPromotesEfficientAdministration := True
+
+theorem section33_state_duty_is_mandatory :
+    ¬ section33_no_state_duty_countermodel.compliant := by
+  intro h
+  exact h.2.2.1
+
+def section33_no_efficiency_duty_countermodel : AdministrativeJusticeImplementation where
+  nationalLegislationEnacted := True
+  legislationProvidesCourtReview := True
+  legislationProvidesTribunalReview := False
+  tribunalReviewIsAppropriate := False
+  tribunalIsIndependent := False
+  tribunalIsImpartial := False
+  legislationImposesStateDutyToGiveEffectToSubsectionsOneAndTwo := True
+  legislationPromotesEfficientAdministration := False
+
+theorem section33_efficiency_requirement_is_mandatory :
+    ¬ section33_no_efficiency_duty_countermodel.compliant := by
+  intro h
+  exact h.2.2.2
 
 /-- Section 34: access to a fair public hearing before a court or, where
 appropriate, an independent and impartial tribunal or forum. -/
