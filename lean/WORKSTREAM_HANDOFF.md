@@ -432,3 +432,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Queue validation mismatch traced to section 67's unnumbered operative paragraph, which remains in Chapter 4 audit + unnumbered register but is not a numbered clause. Validator now excludes only its exact source key from the numbered queue; all other PARTIAL clauses remain mandatory. Commit `bdc9de74cbe6be8696c66759203ee6d5fdd17061`; exact-head CI pending.
+
+
+- Restored section 67 to the remediation queue: it is unnumbered for the 1,579 clause count but remains a PARTIAL operative provision requiring remediation tracking. Queue `0dc0e5a63b9407ab9b8fab7e83bc70641c50c525`; exact-head CI pending.
