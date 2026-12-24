@@ -448,7 +448,7 @@ theorem section206_complaint_triggers_investigation
     (hComplaint : p.complaintLodgedByProvincialExecutive) :
     p.independentComplaintsBodyEstablishedByNationalLegislation ∧
     p.independentComplaintsBodyInvestigatesProvincialComplaint :=
-  ⟨h.2.2.1 hComplaint, h.2.2.2⟩
+  ⟨h.2.1, h.2.2.1 hComplaint⟩
 
 /-- Section 207: national and provincial commissioner appointment, command,
 mediation, reporting and the provincial executive's loss-of-confidence route. -/
