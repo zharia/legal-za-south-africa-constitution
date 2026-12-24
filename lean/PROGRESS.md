@@ -7255,3 +7255,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Tightened both section 3(2) equality relations so they quantify over pairs of persons only where both are citizens. The previous type-level citizen domain could not express or test that boundary and risked treating non-citizens as members of the quantified domain. Added explicit citizen predicates to the pairwise theorem assumptions and updated the unequal-entitlement and unequal-duty countermodels.
 - Updated section 3(1), 3(2), 3(2)(a) and 3(2)(b) audit rows, matching remediation-queue entries and the Chapter 1 checker. Section 3(3)'s acquisition/loss/restoration legislation model is unchanged.
 - Code commit: `f43bb456c4885cd0217164249a4ab2af88642e10`; audit: `33a3cbb5e662658e4178e964e2fc4c14454fe866`; queue: `68b5e40a2cbd3e8a8a27b10dc6b4bdbcf43a13e7`; checker: `372d42bbe01525cdaedfaa460ec5fc7657240d63`. Exact-head CI pending.
+
+
+## Section 3(2) audit scope correction
+
+- The next exact-head run rejected the section 3(2) parent row because it included `CitizenshipFramework.complete`, the entire four-part conjunction, rather than recording only the two operative equality limbs. Removed that broad declaration from the parent row and synchronized its queue entry. The exact pairwise equality theorems and citizen predicates remain on the parent/subclause records.
+- Audit: `dc676377bd52e7abfbe21e4ea2007a05dfc928fe`; queue: `a9303da2929dc58a5264b1d031a79ac8c535046f`. The preceding run is a failure; exact-head CI on the repaired head is pending.
