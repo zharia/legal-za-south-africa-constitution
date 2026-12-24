@@ -91,6 +91,7 @@ def main() -> None:
                 or (row["section"] == "27" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "2", "3"})
                 or (row["section"] == "28" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.6.1", "1.6.2", "1.7", "1.7.1", "1.7.2", "1.8", "1.9", "2", "3"})
                 or (row["section"] == "29" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.3", "3", "3.1", "3.2", "3.3", "4"})
+                or (row["section"] == "31" and row["clause_path"] in {"1", "1.1", "1.2", "2"})
             )
             else "PARTIAL"
         )
@@ -229,6 +230,43 @@ def main() -> None:
         for field in ("operative_rule_assessment", "unresolved_gap"):
             if not row[field].strip():
                 fail(f"line {number}: {field} must not be empty")
+        if row["section"] == "31":
+            required_by_clause = {
+                "1": {
+                    "Section31UniversalCommunityEntitlement",
+                    "section31_community_member_has_non_denial_entitlement",
+                    "section31_universal_model_instantiates_community_member_record",
+                    "section31_every_member_has_culture_religion_and_language_rights",
+                    "Section31AssociationalActivity",
+                    "section31_has_twelve_distinct_associational_activities",
+                    "Section31DetailedAssociationalEntitlement.compliant",
+                    "section31_every_member_has_each_associational_action",
+                    "section31_join_linguistic_association_is_distinct_and_required",
+                    "Section31ExerciseConsistency",
+                    "section31_exercise_consistency_covers_every_bill_of_rights_provision",
+                    "section31_nonexercise_does_not_trigger_consistency_condition",
+                },
+                "1.1": {
+                    "Section31UniversalCommunityEntitlement",
+                    "section31_every_member_has_culture_religion_and_language_rights",
+                },
+                "1.2": {
+                    "Section31AssociationalActivity",
+                    "section31_has_twelve_distinct_associational_activities",
+                    "Section31DetailedAssociationalEntitlement.compliant",
+                    "section31_every_member_has_each_associational_action",
+                    "section31_join_linguistic_association_is_distinct_and_required",
+                },
+                "2": {
+                    "Section31ExerciseConsistency",
+                    "section31_exercise_consistency_covers_every_bill_of_rights_provision",
+                    "CommunityCulturalRight.exercisePermitted",
+                    "section31_nonexercise_does_not_trigger_consistency_condition",
+                },
+            }
+            required = required_by_clause[row["clause_path"]]
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 31 must preserve collective membership, separate activities and exercise-only consistency")
         if row["section"] == "29":
             required_by_clause = {
                 "1": {
@@ -396,7 +434,7 @@ def main() -> None:
                 }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 24 must preserve its universal rights, both measure forms and each distinct constitutional aim")
-        elif not (row["section"] in {"7", "19", "21", "23", "25", "26", "27", "28", "29"} or (row["section"] == "8" and row["clause_path"] in {"2", "3"})) and "section-level model links" not in row["operative_rule_assessment"].lower():
+        elif not (row["section"] in {"7", "19", "21", "23", "25", "26", "27", "28", "29", "31"} or (row["section"] == "8" and row["clause_path"] in {"2", "3"})) and "section-level model links" not in row["operative_rule_assessment"].lower():
             fail(f"line {number}: must disclose section-level (not clause-specific) mapping")
         if "clause-specific" not in row["unresolved_gap"].lower():
             fail(f"line {number}: must disclose clause-specific semantic gap")
