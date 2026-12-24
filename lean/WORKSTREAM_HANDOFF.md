@@ -371,3 +371,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Sections 58–59 passed exact-head whole-project Lean CI on `b8b2f4d01065978a4313e50688ac93c184e9b712` (run `51659901224`), including the universal section 58 beneficiaries and three material categories, section 59 universal process coverage, synchronized audit/queue and Chapter 4 checker. The prior proof/checker/audit failures are resolved in this verified head.
+
+
+- Section 62(4) corrected to an iff: cessation occurs exactly when one of the five grounds is satisfied. The previous always-true grounds-list semantics was invalid for a delegate with no cessation trigger. Added explicit appointment-caused eligibility loss, a no-ground/no-cessation witness and a theorem for ground→cessation. Code `bf3ad685631160b91e958b49710010cb684eb151`; audit `8d54dbadb6f6f859aad87a5ff1cdb1273a730d79`; queue `eaab7541fe1f56c0b5d9e1bf23c95340a20d7ef8`; checker `328872c153be8cb3fba90296ad82a91e69dd7dea`. Exact-head CI pending.
