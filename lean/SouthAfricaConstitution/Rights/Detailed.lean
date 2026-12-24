@@ -5870,8 +5870,7 @@ def section29_2_nonpublic_institution_countermodel :
     exact False.elim hPublic
 
 theorem section29_2_nonpublic_institution_does_not_trigger_language_right :
-    ¬ section29_2_nonpublic_institution_countermodel
-      .hasRightToReceiveEducationInChosenOfficialLanguage () () () := by
+    ¬ (section29_2_nonpublic_institution_countermodel.hasRightToReceiveEducationInChosenOfficialLanguage () () ()) := by
   exact fun h => h
 
 /-- Countermodel: reasonable practicability is a genuine condition on the
@@ -5897,8 +5896,7 @@ def section29_2_not_reasonably_practicable_countermodel :
     exact ⟨trivial, trivial, trivial, trivial, trivial⟩
 
 theorem section29_2_nonpracticable_language_does_not_entail_this_qualified_right :
-    ¬ section29_2_not_reasonably_practicable_countermodel
-      .hasRightToReceiveEducationInChosenOfficialLanguage () () () := by
+    ¬ (section29_2_not_reasonably_practicable_countermodel.hasRightToReceiveEducationInChosenOfficialLanguage () () ()) := by
   exact fun h => h
 
 theorem section29_2_missing_single_medium_inquiry_is_incomplete :
