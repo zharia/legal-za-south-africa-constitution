@@ -6403,3 +6403,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - The integrated case preserves the five standing categories and their corresponding capacity facts, requires competent-court access, and requires the selected relief to be necessary to protect and enforce the Constitution and tailored to the case. A declaration of rights remains permissive.
 - Updated the parent section 38 audit row, queue row, targeted review log and checker. The row remains PARTIAL/HISTORICAL_SOURCE_ONLY because standing thresholds, jurisdiction, procedural doctrine, remedial discretion, costs, precedent and facts remain external.
 - Code commit: `2a4eb10c470ba0f93a71dc49e855f2ee5da59318`; audit `ac20379f7c3ba89ae041d4fda7b184c2be2f57d8`; queue `8d8d1eb0bd5fe80dd0cc3e4869d5d9e114bc2e76`; review log `34708245d46378cc9eb41fa2755342477c06e7ce`; checker `38f261ee87a659a22b1cb9091aeeb8f5847d4115`. Exact-head CI is pending.
+
+
+## 24 December 2026 — Chapter 3, section 40: universal sphere relationships and duties
+
+- Added `Section40SphereRelationshipFramework`. Each of the national, provincial and local spheres is represented as distinctive and as having at least one other sphere with which it is interdependent and interrelated. These relationships are indexed by sphere pairs, rather than collapsed into three global Boolean flags. Added proofs for each sphere and a duplicate-free/exhaustive sphere catalogue theorem.
+- Added `Section40UniversalSphereCompliance`: every sphere must observe/adhere to Chapter 3 principles AND conduct its activities within Chapter 3 parameters. Added a projection to sphere-specific records and proofs of both duties for every sphere.
+- Updated both section 40 Chapter 3 audit rows, the corresponding remediation-queue rows and the Chapter 3 audit checker. Both remain PARTIAL/HISTORICAL_SOURCE_ONLY pending doctrinal interpretation, competence allocation, institutional attribution and factual compliance.
+- Code commit: `61d5b3fb4420c0c38c6b716441e3f7cef4f80403`; audit `028dbdd7d394bf5e97e3993644a126292c993990`; queue `2c054b2c4d7792b08b9b402e2729346f0e8b4135`; checker `b9c65cf97c674efe4127423f9a974e3ac7eba08e`. Exact-head CI is pending.
+- External work remains: legal content and intensity of interdependence/interrelationship, allocation of powers/functions, Chapter 3 parameters, organs-of-state attribution, intergovernmental disputes, remedies and factual compliance. The model does not allocate real-world competences or decide a dispute.
