@@ -87,6 +87,7 @@ def main() -> None:
                 or (row["section"] == "23" and row["clause_path"] in {"1", "2", "2.1", "2.2", "2.3", "3", "3.1", "3.2", "4", "4.1", "4.2", "4.3", "5", "6"})
                 or (row["section"] == "24" and row["clause_path"] in {"1", "1.1", "1.2", "1.2.1", "1.2.2", "1.2.3"})
                 or (row["section"] == "25" and row["clause_path"] in {"1", "2", "2.1", "2.2", "3", "3.1", "3.2", "3.3", "3.4", "3.5", "4", "4.1", "4.2", "5", "6", "7", "8", "9"})
+                or (row["section"] == "26" and row["clause_path"] in {"1", "2", "3"})
             )
             else "PARTIAL"
         )
@@ -225,6 +226,22 @@ def main() -> None:
         for field in ("operative_rule_assessment", "unresolved_gap"):
             if not row[field].strip():
                 fail(f"line {number}: {field} must not be empty")
+        if row["section"] == "26":
+            required_by_clause = {
+                "1": {"Section26UniversalHousingEntitlement", "section26_everyone_has_right_to_access_adequate_housing"},
+                "2": {"HousingRight.guaranteed", "section26_2_requires_both_measure_forms_and_progressive_realisation"},
+                "3": {
+                    "HousingRight.guaranteed",
+                    "housingEvictionRequiresCourtOrderAndCircumstances",
+                    "section26_3_no_legislation_may_permit_arbitrary_evictions",
+                    "section26_3_court_order_is_required",
+                    "section26_3_all_relevant_circumstances_are_required",
+                    "section26_3_arbitrary_eviction_legislation_is_prohibited",
+                },
+            }
+            required = required_by_clause[row["clause_path"]]
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 26 must preserve universal housing access, progressive-realisation measures and each eviction safeguard")
         if row["section"] == "25":
             required_by_clause = {
                 "1": {"Section25UniversalPropertyProtection", "section25_1_no_law_may_permit_arbitrary_deprivation", "section25_1_deprivation_requires_general_law_and_non_arbitrariness"},
@@ -279,13 +296,13 @@ def main() -> None:
                 }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 24 must preserve its universal rights, both measure forms and each distinct constitutional aim")
-        elif not (row["section"] in {"7", "19", "21", "23", "25", "28"} or (row["section"] == "8" and row["clause_path"] in {"2", "3"})) and "section-level model links" not in row["operative_rule_assessment"].lower():
+        elif not (row["section"] in {"7", "19", "21", "23", "25", "26", "28"} or (row["section"] == "8" and row["clause_path"] in {"2", "3"})) and "section-level model links" not in row["operative_rule_assessment"].lower():
             fail(f"line {number}: must disclose section-level (not clause-specific) mapping")
         if "clause-specific" not in row["unresolved_gap"].lower():
             fail(f"line {number}: must disclose clause-specific semantic gap")
     if seen != set(index_by_span):
         fail("audit does not cover the exact Chapter 2 source-index set")
-    print("Validated all 239 Chapter 2 source records: 98 MODELLED, 141 PARTIAL; all HISTORICAL_SOURCE_ONLY.")
+    print("Validated all 239 Chapter 2 source records: 101 MODELLED, 138 PARTIAL; all HISTORICAL_SOURCE_ONLY.")
 
 
 if __name__ == "__main__":
