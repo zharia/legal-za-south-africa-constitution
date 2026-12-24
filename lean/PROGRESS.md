@@ -6346,3 +6346,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated the section 35(4) and (5) Chapter 2 audit rows, the matching remediation-queue rows, and the Chapter 2 targeted review log. Both remain PARTIAL/HISTORICAL_SOURCE_ONLY because the substantive legal thresholds, evidence, precedent and current-law analysis remain open.
 - Code commit: `e937a11fb13d619aa01e4d2530d8890ff27178a6`; audit `864fc0ec68e20e0f0ce664efe273989786e28738`; queue `f438be35ace4b76fcd62ab4037cc1b32443f24e6`; review log `c308a85a3b7ea3f44004256d8baca78660c6c897`. Exact-head CI is pending.
 - External work: identify which information must be communicated under section 35 and the required comprehension standard; define interpreter arrangements; establish the underlying Bill of Rights violation, fairness and administration-of-justice tests, causation, evidential burdens, remedies and current precedent. Do not infer real-world facts from the abstract model.
+
+
+## 24 December 2026 — Section 33 CI diagnostics
+
+- The first exact-head build caught four proof obligations that did not reduce because the countermodel definitions had not been unfolded in the review-route propositions. The next attempt correctly reduced them to contradictions but reported four redundant `exact` closers after `simp` had already discharged the goals; those closers have been removed.
+- The same whole-project build exposed a malformed receiver in the adjacent section 34 route predicate (`Section34DecisionRoute.qualifying` lacked its explicit route parameter), which made field notation and downstream access-to-courts proofs ill-typed. Corrected the definition to take `r : Section34DecisionRoute` and qualify each route field through `r`.
+- Corrections: section 34 receiver `f7fc8d4e7b0f99e0bf4c15ae1a83492014312338`; explicit section 33 countermodel unfolding `e38b8549e7812627a7e08134540f9f37d4278f1d`; removal of redundant proof closers `dcb13873830607ff4d836af504c81d0461d7d2c7`. Exact-head verification is pending.
