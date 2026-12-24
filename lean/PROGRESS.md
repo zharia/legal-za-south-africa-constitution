@@ -5791,3 +5791,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - Exact-head Lean CI now passes for the Chapter 10 changes, including the amendment-baseline guard correction and removal of the superseded provincial-exercise field from the commissioner-tenure record. Lean run `51560149703` completed successfully on code commit `9138565247e14614aef8f56c5fdeda3702b962a1`; deployment run `51560150877` also succeeded. The repository-level checks, including the Chapter 10 clause audit and remediation-queue validators, completed successfully.
 - This verifies compilation and repository consistency, not completion of Chapter 10 legal analysis. All 63 Chapter 10 clause-audit entries remain marked PARTIAL/HISTORICAL_SOURCE_ONLY pending fuller doctrinal and current-law reconciliation.
+
+
+## 24 December 2026 — Chapter 11: repair section 206 oversight countermodel
+
+- The exact-head Lean run for the preceding section 206 increment (run `51560862458`, commit `dd09423a7d0935109660452874950a00aa981352`) failed in `SecurityServices.lean`, not in Chapter 10. The failed theorem was `section206_oversight_powers_are_not_compulsory_exercises`.
+- The countermodel intended to show that the province need not exercise its discretionary investigation power, but the witness accidentally set `mayInvestigatePoliceInefficiencyOrCommunityRelationsBreakdown := True` while the theorem asserted its negation. The witness is now corrected to `False`; the mandatory recommendation duty, conditional complaint-investigation duty, and statutory framework premises are unchanged.
+- Correction commit: `778dd41f3bc11137ca7d4ce16937b373b77d58b2`. Exact-head Lean CI is pending. Do not call section 206 verified until this commit's run succeeds.
+- The Chapter 10 tranche remains separately verified by run `51560149703` on `9138565247e14614aef8f56c5fdeda3702b962a1`. The current project remains far from completion: the Golden Path baseline still records 1,556 PARTIAL and 80 UNASSESSED clause/text records. Continue semantic work in canonical order; a successful build does not close the legal/source review gaps.
