@@ -163,14 +163,10 @@ def main() -> None:
         else:
             fail(f"unknown section source-mapping status for section {number}")
 
-    all_audit_rows = []
+    audit_rows = []
     for audit_path in (CHAPTER1_AUDIT, CHAPTER2_AUDIT, CHAPTER3_AUDIT, CHAPTER4_AUDIT, CHAPTER5_AUDIT, CHAPTER6_AUDIT, CHAPTER7_AUDIT, CHAPTER8_AUDIT, CHAPTER9_AUDIT, CHAPTER10_AUDIT, CHAPTER11_AUDIT, CHAPTER12_AUDIT, CHAPTER13_AUDIT, CHAPTER14_AUDIT):
         with audit_path.open(encoding="utf-8", newline="") as handle:
-            all_audit_rows.extend(csv.DictReader(handle, delimiter="\t"))
-    # Unnumbered operative text (for example section 48's single oath
-    # sentence) is validated through the unnumbered-text register, not the
-    # 1,579-record numbered-clause source-span total.
-    audit_rows = [row for row in all_audit_rows if row["clause_path"] != "text"]
+            audit_rows.extend(csv.DictReader(handle, delimiter="\t"))
     audit_by_span = {
         (row.get("provision_ref", row["section"]), row["source_file"], row["source_line_start"], row["source_line_end"]): row
         for row in audit_rows
