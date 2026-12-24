@@ -427,7 +427,7 @@ def section206_entitlements_without_exercise : ProvincialPoliceOversight where
   provinceEntitledToPromotePoliceCommunityRelations := True
   provinceEntitledToAssessVisiblePolicing := True
   provinceEntitledToLiaiseOnProvincialCrimeAndPolicing := True
-  mayInvestigatePoliceInefficiencyOrCommunityRelationsBreakdown := True
+  mayInvestigatePoliceInefficiencyOrCommunityRelationsBreakdown := False
   mustMakeRecommendationsToCabinetMember := True
   complaintLodgedByProvincialExecutive := False
   independentComplaintsBodyEstablishedByNationalLegislation := True
