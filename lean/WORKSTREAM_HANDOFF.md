@@ -474,3 +474,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 76 outcome predicate syntax: removed a surplus closing parenthesis in `Section76BillMediation.valid`; the subsequent Lean projection errors were parser fallout. Code `24589b32efcb954760edc0369af45ae3b75b5d7d`; exact-head CI pending.
+
+
+- Section 76 outcome theorem proof correction: route propositions are now explicitly simplified to typed implications/conjunctions before applying passage conditions. Code `3b9088b432a8d40f69707cf7745df8fb6c62e3a5`; exact-head CI pending.
