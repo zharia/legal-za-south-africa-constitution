@@ -146,7 +146,15 @@ The latest completed increment is section 216's Treasury transfer-stop lifecycle
 
 The previous task heading incorrectly described section 94 as Cabinet appointment/composition. Section 94 is the continuation of the outgoing Cabinet after an Assembly election; its existing model is `ExecutiveContinuityAfterElection`. Cabinet composition and appointment limits are section 91 and are already represented in `CabinetComposition`. Sections 87–90 also have existing source-linked models, theorem anchors and countermodels; their audits remain PARTIAL where factual, interpretive or currency questions remain. Do not repeat these tasks merely because the earlier handoff heading was stale. Inspect the current Chapter 5 audit and the Golden Path before selecting further work.
 
-For every next increment, preserve the sequence: source review → model and countermodel → clause audit → queue parity → dated progress entry and handoff update → exact-head whole-project CI and repository guards → next open source unit. Work directly on `master`; do not create branches or pull requests.
+## Next canonical source unit — Chapter 1, section 3
+
+- Section 1 is now MODELLED at source-bounded textual scope; its open-textured values remain bounded interpretive inputs.
+- Section 2 is already MODELLED through `Section2SupremacyRule` and its three independent limbs (supremacy, invalidity of inconsistent law/conduct, and fulfilment of constitutional obligations).
+- Sections 4 and 5 are already MODELLED at source-to-model scope through the presidential proclamation rule for the national anthem and the Schedule 1 flag specification/geometry.
+- Section 3 is therefore the next earliest open operative provision in canonical Chapter 1 order. Its five clause records remain PARTIAL and should be audited against the common-citizenship, equal-entitlement/equal-duty and national-legislation acquisition/loss/restoration models. Section 6 follows, with the Eighteenth Amendment and its commencement/source discrepancy preserved.
+- Do not jump to later chapters while earlier source units remain open. After sections 3 and 6, proceed into Chapter 2 in canonical order under `GOLDEN_PATH.md`.
+
+For every increment, preserve the sequence: source review → model and countermodel → clause audit → queue parity → dated progress entry and handoff update → exact-head whole-project CI and repository guards → next open source unit. Work directly on `master`; do not create branches or pull requests.
 
 ## Whole-Constitution completion programme
 
