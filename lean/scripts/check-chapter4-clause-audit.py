@@ -169,6 +169,37 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 67 must universally enforce the ten-person cap, designation, part-time status and non-voting rule")
+        if row["section"] == "71" and row["clause_path"] == "1":
+            required = {
+                "Section71ProtectedPersons",
+                "Section71ProtectedPersons.protected",
+                "Section71UniversalPrivilege",
+                "Section71UniversalPrivilege.protectedMaterial",
+                "Section71UniversalPrivilege.compliant",
+                "section71_1_every_protected_person_has_speech_freedom",
+                "section71_1_every_protected_person_has_material_immunity",
+                "section71_1_every_protected_person_has_derivative_immunity",
+                "section71_1_missing_local_government_derivative_immunity_countermodel",
+                "section71_1_missing_local_government_derivative_immunity_is_noncompliant",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 71(1) must universally protect every section 66/67 beneficiary and derivative material")
+        if row["section"] == "71" and row["clause_path"] == "1.2.1":
+            required = {
+                "section71_1_said_material_has_each_immunity",
+                "section71_1_produced_material_has_each_immunity",
+                "section71_1_submitted_material_has_each_immunity",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 71(1)(b)(i) must cover all three protected material categories")
+        if row["section"] == "71" and row["clause_path"] == "1.2.2":
+            required = {
+                "section71_1_every_protected_person_has_derivative_immunity",
+                "section71_1_missing_local_government_derivative_immunity_countermodel",
+                "section71_1_missing_local_government_derivative_immunity_is_noncompliant",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 71(1)(b)(ii) must preserve universal causal immunity")
         if row["section"] == "62" and row["clause_path"] == "4":
             required = {
                 "Section62PermanentDelegateCessation.valid",
