@@ -5828,6 +5828,103 @@ theorem section35_every_detained_person_has_each_detention_right
     rights.detainedPersonRight right person :=
   rights.everyDetainedPersonHasEachRight person hDetained right hListed
 
+/-- Section 35(2)(a): the reason-notice duty covers all detained
+persons and expressly includes sentenced prisoners. Notice must be prompt. -/
+structure Section35DetentionReasonNotice (Person : Type) where
+  detained : Person → Prop
+  sentencedPrisoner : Person → Prop
+  informedOfReason : Person → Prop
+  informedPromptly : Person → Prop
+
+def Section35DetentionReasonNotice.compliant
+    {Person : Type} (n : Section35DetentionReasonNotice Person) : Prop :=
+  ∀ person, (n.detained person ∨ n.sentencedPrisoner person) →
+    n.informedOfReason person ∧ n.informedPromptly person
+
+theorem section35_2_a_every_detained_or_sentenced_person_receives_prompt_reason_notice
+    {Person : Type} (n : Section35DetentionReasonNotice Person)
+    (h : n.compliant) (person : Person)
+    (hCovered : n.detained person ∨ n.sentencedPrisoner person) :
+    n.informedOfReason person ∧ n.informedPromptly person :=
+  h person hCovered
+
+def section35_2_a_sentenced_prisoner_without_prompt_notice_countermodel :
+    Section35DetentionReasonNotice Unit where
+  detained := fun _ => False
+  sentencedPrisoner := fun _ => True
+  informedOfReason := fun _ => True
+  informedPromptly := fun _ => False
+
+theorem section35_2_a_sentenced_prisoners_are_included_and_notice_is_prompt :
+    ¬ section35_2_a_sentenced_prisoner_without_prompt_notice_countermodel.compliant := by
+  simp [Section35DetentionReasonNotice.compliant,
+    section35_2_a_sentenced_prisoner_without_prompt_notice_countermodel]
+
+/-- Section 35(2)(b): detained persons, including sentenced prisoners,
+must be able to choose and consult a legal practitioner and must be informed
+promptly of this right. -/
+structure Section35DetentionLegalPractitionerChoice (Person : Type) where
+  detained : Person → Prop
+  sentencedPrisoner : Person → Prop
+  mayChooseLegalPractitioner : Person → Prop
+  mayConsultLegalPractitioner : Person → Prop
+  informedPromptlyOfRight : Person → Prop
+
+def Section35DetentionLegalPractitionerChoice.compliant
+    {Person : Type} (r : Section35DetentionLegalPractitionerChoice Person) : Prop :=
+  ∀ person, (r.detained person ∨ r.sentencedPrisoner person) →
+    r.mayChooseLegalPractitioner person ∧
+    r.mayConsultLegalPractitioner person ∧
+    r.informedPromptlyOfRight person
+
+theorem section35_2_b_every_detained_or_sentenced_person_has_practitioner_choice_and_consultation
+    {Person : Type} (r : Section35DetentionLegalPractitionerChoice Person)
+    (h : r.compliant) (person : Person)
+    (hCovered : r.detained person ∨ r.sentencedPrisoner person) :
+    r.mayChooseLegalPractitioner person ∧
+      r.mayConsultLegalPractitioner person ∧
+      r.informedPromptlyOfRight person :=
+  h person hCovered
+
+def section35_2_b_missing_choice_countermodel :
+    Section35DetentionLegalPractitionerChoice Unit where
+  detained := fun _ => True
+  sentencedPrisoner := fun _ => False
+  mayChooseLegalPractitioner := fun _ => False
+  mayConsultLegalPractitioner := fun _ => True
+  informedPromptlyOfRight := fun _ => True
+
+theorem section35_2_b_choice_is_required :
+    ¬ section35_2_b_missing_choice_countermodel.compliant := by
+  simp [Section35DetentionLegalPractitionerChoice.compliant,
+    section35_2_b_missing_choice_countermodel]
+
+def section35_2_b_missing_consultation_countermodel :
+    Section35DetentionLegalPractitionerChoice Unit where
+  detained := fun _ => False
+  sentencedPrisoner := fun _ => True
+  mayChooseLegalPractitioner := fun _ => True
+  mayConsultLegalPractitioner := fun _ => False
+  informedPromptlyOfRight := fun _ => True
+
+theorem section35_2_b_consultation_is_required :
+    ¬ section35_2_b_missing_consultation_countermodel.compliant := by
+  simp [Section35DetentionLegalPractitionerChoice.compliant,
+    section35_2_b_missing_consultation_countermodel]
+
+def section35_2_b_late_information_countermodel :
+    Section35DetentionLegalPractitionerChoice Unit where
+  detained := fun _ => True
+  sentencedPrisoner := fun _ => False
+  mayChooseLegalPractitioner := fun _ => True
+  mayConsultLegalPractitioner := fun _ => True
+  informedPromptlyOfRight := fun _ => False
+
+theorem section35_2_b_information_must_be_prompt :
+    ¬ section35_2_b_late_information_countermodel.compliant := by
+  simp [Section35DetentionLegalPractitionerChoice.compliant,
+    section35_2_b_late_information_countermodel]
+
 theorem section35_every_accused_person_has_each_fair_trial_right
     {Person : Type} (rights : Section35UniversalProceduralRights Person)
     (person : Person) (hAccused : rights.accused person)
