@@ -432,25 +432,84 @@ theorem section2_obligation_fulfilment_is_independent_limb
 
 /-! ## Chapter 1: founding provisions beyond the founding-value catalogue -/
 
-/-- Section 3: a single common South African citizenship. -/
+/-- Section 3: one common South African citizenship. Equality is
+expressed pairwise over the citizen domain, rather than as an unstructured
+Boolean. The relations concern equal legal entitlement and equal subjection;
+they do not assert identical factual circumstances or identical exercise of
+every right, benefit or duty. -/
 structure CitizenshipFramework where
+  citizen : Type
   commonSouthAfricanCitizenship : Prop
-  citizensEquallyEntitledToRightsPrivilegesAndBenefits : Prop
-  citizensEquallySubjectToDutiesAndResponsibilities : Prop
+  citizensEquallyEntitledToRightsPrivilegesAndBenefits :
+    citizen → citizen → Prop
+  citizensEquallySubjectToDutiesAndResponsibilities :
+    citizen → citizen → Prop
   nationalLegislationProvidesForAcquisitionLossAndRestoration : Prop
 
 def CitizenshipFramework.complete (c : CitizenshipFramework) : Prop :=
   c.commonSouthAfricanCitizenship ∧
-  c.citizensEquallyEntitledToRightsPrivilegesAndBenefits ∧
-  c.citizensEquallySubjectToDutiesAndResponsibilities ∧
+  (∀ first second : c.citizen,
+    c.citizensEquallyEntitledToRightsPrivilegesAndBenefits first second) ∧
+  (∀ first second : c.citizen,
+    c.citizensEquallySubjectToDutiesAndResponsibilities first second) ∧
   c.nationalLegislationProvidesForAcquisitionLossAndRestoration
 
 theorem section3_complete_framework_preserves_all_four_rules
     (c : CitizenshipFramework) (h : c.complete) :
     c.commonSouthAfricanCitizenship ∧
-    c.citizensEquallyEntitledToRightsPrivilegesAndBenefits ∧
-    c.citizensEquallySubjectToDutiesAndResponsibilities ∧
+    (∀ first second : c.citizen,
+      c.citizensEquallyEntitledToRightsPrivilegesAndBenefits first second) ∧
+    (∀ first second : c.citizen,
+      c.citizensEquallySubjectToDutiesAndResponsibilities first second) ∧
     c.nationalLegislationProvidesForAcquisitionLossAndRestoration := h
+
+/-- Every pair of citizens is equally entitled to citizenship rights,
+privileges and benefits under the section 3(2) model. -/
+theorem section3_equal_entitlement_applies_to_every_citizen_pair
+    (c : CitizenshipFramework) (h : c.complete)
+    (first second : c.citizen) :
+    c.citizensEquallyEntitledToRightsPrivilegesAndBenefits first second :=
+  h.2.1 first second
+
+/-- Every pair of citizens is equally subject to citizenship duties and
+responsibilities under the section 3(2) model. -/
+theorem section3_equal_duty_applies_to_every_citizen_pair
+    (c : CitizenshipFramework) (h : c.complete)
+    (first second : c.citizen) :
+    c.citizensEquallySubjectToDutiesAndResponsibilities first second :=
+  h.2.2.1 first second
+
+/-- A framework that treats two citizens as unequal in their entitlement to
+citizenship rights, privileges and benefits violates section 3(2)(a). -/
+def section3_unequal_entitlement_countermodel : CitizenshipFramework where
+  citizen := Bool
+  commonSouthAfricanCitizenship := True
+  citizensEquallyEntitledToRightsPrivilegesAndBenefits :=
+    fun first second => first = second
+  citizensEquallySubjectToDutiesAndResponsibilities := fun _ _ => True
+  nationalLegislationProvidesForAcquisitionLossAndRestoration := True
+
+theorem section3_unequal_entitlement_is_invalid :
+    ¬ section3_unequal_entitlement_countermodel.complete := by
+  intro h
+  have hUnequal : true = false := h.2.1 true false
+  cases hUnequal
+
+/-- A framework that treats two citizens as unequal in their subjection to
+citizenship duties violates section 3(2)(b), independently of entitlement. -/
+def section3_unequal_duty_countermodel : CitizenshipFramework where
+  citizen := Bool
+  commonSouthAfricanCitizenship := True
+  citizensEquallyEntitledToRightsPrivilegesAndBenefits := fun _ _ => True
+  citizensEquallySubjectToDutiesAndResponsibilities :=
+    fun first second => first = second
+  nationalLegislationProvidesForAcquisitionLossAndRestoration := True
+
+theorem section3_unequal_duty_is_invalid :
+    ¬ section3_unequal_duty_countermodel.complete := by
+  intro h
+  have hUnequal : true = false := h.2.2.1 true false
+  cases hUnequal
 
 theorem section3_legislation_must_cover_acquisition_loss_restoration
     (c : CitizenshipFramework) (h : c.complete) :
