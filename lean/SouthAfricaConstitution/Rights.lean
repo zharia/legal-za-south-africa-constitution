@@ -4427,6 +4427,7 @@ for either status under citizenship or electoral legislation. -/
 structure Section19PoliticalRights (Person LegislativeBody : Type) where
   isCitizen : Person → Prop
   isAdultCitizen : Person → Prop
+  everyAdultCitizenIsACitizen : ∀ person, isAdultCitizen person → isCitizen person
   politicalChoice : Person → Section19PoliticalChoice → Prop
   citizenHasEveryPoliticalChoice : ∀ person,
     isCitizen person → ∀ choice, politicalChoice person choice
@@ -4477,6 +4478,42 @@ theorem section19_every_citizen_has_election_entitlement
     (hCitizen : r.isCitizen person) :
     r.electionEntitlement person body :=
   r.everyCitizenHasElectionEntitlement person body hCitizen
+
+theorem section19_every_citizen_has_free_fair_regular_election_entitlement
+    {Person LegislativeBody : Type}
+    (r : Section19PoliticalRights Person LegislativeBody)
+    (person : Person) (body : LegislativeBody)
+    (hCitizen : r.isCitizen person) :
+    r.electionEntitlement person body ∧
+    r.electionIsFree body ∧ r.electionIsFair body ∧ r.electionIsRegular body := by
+  exact ⟨r.everyCitizenHasElectionEntitlement person body hCitizen,
+    (r.everyConstitutionalLegislativeBodyHasFreeFairRegularElections body).1,
+    (r.everyConstitutionalLegislativeBodyHasFreeFairRegularElections body).2.1,
+    (r.everyConstitutionalLegislativeBodyHasFreeFairRegularElections body).2.2⟩
+
+theorem section19_adult_citizen_status_entails_citizenship
+    {Person LegislativeBody : Type}
+    (r : Section19PoliticalRights Person LegislativeBody)
+    (person : Person) (hAdultCitizen : r.isAdultCitizen person) :
+    r.isCitizen person :=
+  r.everyAdultCitizenIsACitizen person hAdultCitizen
+
+theorem section19_adult_citizen_has_vote_and_secret_ballot
+    {Person LegislativeBody : Type}
+    (r : Section19PoliticalRights Person LegislativeBody)
+    (person : Person) (body : LegislativeBody)
+    (hAdultCitizen : r.isAdultCitizen person) :
+    r.mayVote person body ∧ r.voteIsSecret person body :=
+  ⟨(r.everyAdultCitizenHasVotingAndCandidacyRights person body hAdultCitizen).1,
+   (r.everyAdultCitizenHasVotingAndCandidacyRights person body hAdultCitizen).2.1⟩
+
+theorem section19_adult_citizen_may_stand_for_public_office
+    {Person LegislativeBody : Type}
+    (r : Section19PoliticalRights Person LegislativeBody)
+    (person : Person) (body : LegislativeBody)
+    (hAdultCitizen : r.isAdultCitizen person) :
+    r.mayStandForPublicOffice person body :=
+  (r.everyAdultCitizenHasVotingAndCandidacyRights person body hAdultCitizen).2.2
 
 theorem section19_adult_citizen_has_vote_secret_ballot_and_candidacy
     {Person LegislativeBody : Type}
