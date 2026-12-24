@@ -146,6 +146,14 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 42(6) must preserve mutually exclusive seat alternatives and both section 76 cross-references")
+        if row["section"] == "57" and row["clause_path"] in {"2.2", "2.3", "2.4"}:
+            required_by_clause = {
+                "2.2": {"Section57UniversalPartyGovernance", "Section57UniversalPartyGovernance.compliant", "section57_2_b_every_represented_minority_party_participates", "section57_2_b_missing_minority_participation_countermodel", "section57_2_b_omitting_minority_committee_participation_is_invalid"},
+                "2.3": {"Section57UniversalPartyGovernance", "Section57UniversalPartyGovernance.compliant", "section57_2_c_every_represented_party_gets_proportionate_assistance", "section57_2_c_missing_proportionate_assistance_countermodel", "section57_2_c_omitting_proportionate_assistance_is_invalid"},
+                "2.4": {"Section57UniversalPartyGovernance", "Section57UniversalPartyGovernance.compliant", "section57_2_d_largest_opposition_leader_is_recognised", "section57_2_d_missing_opposition_leader_recognition_countermodel", "section57_2_d_largest_opposition_leader_must_be_recognised"},
+            }
+            if not required_by_clause[row["clause_path"]].issubset(set(declarations)):
+                fail(f"line {line}: section 57 must universally protect represented parties and recognise the largest opposition leader")
         if row["section"] == "56":
             required_by_clause = {
                 "1": {"Section56UniversalPowers", "Section56UniversalPowers.compliant", "section56_universal_scope_summons_and_reporting", "section56_unauthorised_compulsion_countermodel", "section56_compulsion_without_authority_is_invalid"},
