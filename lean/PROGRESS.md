@@ -6456,7 +6456,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Tightened `ParliamentSeatDetermination.valid`. The constitutional default state is Cape Town with no alternative-seat determination; the alternative state requires a different seat determined by Act and compliance with both section 76(1) and section 76(5). The two states are mutually exclusive.
 - Added a theorem that a valid alternative seat excludes Cape Town and a countermodel proving that the contradictory dual-seat state is invalid.
 - Updated the section 42(6) clause audit, corresponding remediation-queue row and Chapter 4 checker to require the exclusive-state proof anchors. The record remains PARTIAL/HISTORICAL_SOURCE_ONLY pending interpretation and verification of sections 76(1)/(5), actual legislation, seat facts and current law.
-- Code commit: `4fdc65aa77c859fcb4733d58212672a71c0a4390`; audit `dd04d85473068f69c3bba825f46faef9d3689f3c`; queue `b670e3e5629f5617f4fa6ab9b1944550e400b5db`; checker `eb8da187d6391f203d05189095bf7bce71dce7ac`.
+- Code commit: `4fdc65aa77c859fcb4733d58212672a71c0a4390`;
+- First Lean run identified that the existing Cape Town theorem still constructed the old, non-exclusive disjunction. Corrected its contract to require an explicit proof that no alternative seat has been determined, matching the strengthened state invariant. Code correction: `9023c4ce62fd84dc3ffc991549be62e6cc09546e`; exact-head re-verification pending.
+ audit `dd04d85473068f69c3bba825f46faef9d3689f3c`; queue `b670e3e5629f5617f4fa6ab9b1944550e400b5db`; checker `eb8da187d6391f203d05189095bf7bce71dce7ac`.
 
 ## 24 December 2026 — Chapter 2 checker correction: section 36 factor rows
 
