@@ -87,8 +87,8 @@ The model separates the right to use a language of choice from the right to part
 
 ### Section 25: expropriation compensation — *Du Toit*
 
-- `PropertyExpropriation.relevantListedCircumstances`
-  - `expropriationConsidersEveryRelevantListedCompensationCircumstance`
+- `PropertyExpropriation.relevantCircumstances`
+  - `expropriationConsidersEveryRelevantCompensationCircumstance`
   - `section25DoesNotRequireEveryListedFactorInEveryCase`
 
 This bounded proposition treats the section 25(3) list as open-ended and each listed factor as relevant only where applicable; it does not encode the full equitable-compensation doctrine or fact-specific valuation.
@@ -248,7 +248,7 @@ The model distinguishes section 39(2) interpretation from section 172 remedies: 
 ### Property expropriation factors: *Du Toit*
 
 - `PropertyExpropriation.permitted`
-  - `expropriationConsidersEveryRelevantListedCompensationCircumstance`
+  - `expropriationConsidersEveryRelevantCompensationCircumstance`
   - `section25DoesNotRequireEveryListedFactorInEveryCase`
 
 The model treats section 25(3)'s listed circumstances as open-ended and case-specific: each relevant circumstance must be considered, but the entire list is not mechanically peremptory in every expropriation. This is a bounded proposition model, not a complete compensation or expropriation doctrine.
@@ -768,7 +768,7 @@ The model distinguishes section 39(2) interpretation from section 172 remedies: 
 ### Property expropriation factors: *Du Toit*
 
 - `PropertyExpropriation.permitted`
-  - `expropriationConsidersEveryRelevantListedCompensationCircumstance`
+  - `expropriationConsidersEveryRelevantCompensationCircumstance`
   - `section25DoesNotRequireEveryListedFactorInEveryCase`
 
 The model treats section 25(3)'s listed circumstances as open-ended and case-specific: each relevant circumstance must be considered, but the entire list is not mechanically peremptory in every expropriation. This is a bounded proposition model, not a complete compensation or expropriation doctrine.
@@ -1476,8 +1476,8 @@ The model separates the right to use a language of choice from the right to part
 
 ### Section 25: expropriation compensation — *Du Toit*
 
-- `PropertyExpropriation.relevantListedCircumstances`
-  - `expropriationConsidersEveryRelevantListedCompensationCircumstance`
+- `PropertyExpropriation.relevantCircumstances`
+  - `expropriationConsidersEveryRelevantCompensationCircumstance`
   - `section25DoesNotRequireEveryListedFactorInEveryCase`
 
 This bounded proposition treats the section 25(3) list as open-ended and each listed factor as relevant only where applicable; it does not encode the full equitable-compensation doctrine or fact-specific valuation.
@@ -1637,7 +1637,7 @@ The model distinguishes section 39(2) interpretation from section 172 remedies: 
 ### Property expropriation factors: *Du Toit*
 
 - `PropertyExpropriation.permitted`
-  - `expropriationConsidersEveryRelevantListedCompensationCircumstance`
+  - `expropriationConsidersEveryRelevantCompensationCircumstance`
   - `section25DoesNotRequireEveryListedFactorInEveryCase`
 
 The model treats section 25(3)'s listed circumstances as open-ended and case-specific: each relevant circumstance must be considered, but the entire list is not mechanically peremptory in every expropriation. This is a bounded proposition model, not a complete compensation or expropriation doctrine.
@@ -2157,7 +2157,7 @@ The model distinguishes section 39(2) interpretation from section 172 remedies: 
 ### Property expropriation factors: *Du Toit*
 
 - `PropertyExpropriation.permitted`
-  - `expropriationConsidersEveryRelevantListedCompensationCircumstance`
+  - `expropriationConsidersEveryRelevantCompensationCircumstance`
   - `section25DoesNotRequireEveryListedFactorInEveryCase`
 
 The model treats section 25(3)'s listed circumstances as open-ended and case-specific: each relevant circumstance must be considered, but the entire list is not mechanically peremptory in every expropriation. This is a bounded proposition model, not a complete compensation or expropriation doctrine.
