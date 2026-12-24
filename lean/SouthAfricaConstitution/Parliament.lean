@@ -1704,7 +1704,10 @@ theorem section64_1_duplicate_presiding_officer_is_noncompliant :
     ¬ section64_1_duplicate_presiding_officer_countermodel.compliant := by
   intro h
   have hInjective := h.2
-  have hEqual := hInjective (a := Section64PresidingOffice.chairperson) (b := Section64PresidingOffice.deputyOne) rfl
+  have hEqual : Section64PresidingOffice.chairperson =
+      Section64PresidingOffice.deputyOne := by
+    apply hInjective
+    rfl
   cases hEqual
 
 /-- Section 64(2): the Chairperson and one Deputy are elected from
@@ -1995,11 +1998,13 @@ def section65_1_four_supporters_countermodel :
 
 theorem section65_1_four_supporters_do_not_pass :
     ¬ section65_1_four_supporters_countermodel.passed := by
-  simp [Section65UniversalProvincialVoting.passed,
-    Section65UniversalProvincialVoting.valid,
-    Section65UniversalProvincialVoting.supportingProvinceCount,
-    section65_1_four_supporters_countermodel,
-    List.nodup_range]
+  intro h
+  have hFour : (4 : Nat) ≥ 5 := by
+    simpa [Section65UniversalProvincialVoting.supportingProvinceCount,
+      section65_1_four_supporters_countermodel,
+      show (List.filter (fun province : Nat => decide (province < 4))
+        (List.range 9)).length = 4 by decide] using h.2
+  norm_num at hFour
 
 theorem section63_1_council_has_sitting_calendar_discretion
     (s : Section63SittingSchedule) (h : s.valid) :
