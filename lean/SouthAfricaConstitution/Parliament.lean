@@ -2565,26 +2565,76 @@ def AssemblyMemberOath.valid (o : AssemblyMemberOath) : Prop :=
   o.beginsAssemblyFunctions → o.oathTakenUnderSchedule2
 
 
-/-- Section 48: the oath or affirmation must precede the performance of
-Assembly functions and affirm faithfulness to the Republic and obedience to
-the Constitution in accordance with Schedule 2. -/
+/-- Section 48: each Assembly member must swear or affirm faithfulness
+to the Republic and obedience to the Constitution, in accordance with
+Schedule 2, strictly before first performing Assembly functions. -/
 structure Section48AssemblyMemberOath where
   beginsPerformingAssemblyFunctions : Prop
-  swearsOrAffirms : Prop
-  faithfulnessToRepublic : Prop
-  obedienceToConstitution : Prop
+  oathOrAffirmationTime : Nat
+  firstAssemblyFunctionTime : Nat
+  swearsFaithfulnessToRepublic : Prop
+  swearsObedienceToConstitution : Prop
+  affirmsFaithfulnessToRepublic : Prop
+  affirmsObedienceToConstitution : Prop
   inAccordanceWithSchedule2 : Prop
 
 def Section48AssemblyMemberOath.valid (o : Section48AssemblyMemberOath) : Prop :=
   o.beginsPerformingAssemblyFunctions →
-    o.swearsOrAffirms ∧ o.faithfulnessToRepublic ∧
-    o.obedienceToConstitution ∧ o.inAccordanceWithSchedule2
+    o.oathOrAffirmationTime < o.firstAssemblyFunctionTime ∧
+      ((o.swearsFaithfulnessToRepublic ∧ o.swearsObedienceToConstitution) ∨
+        (o.affirmsFaithfulnessToRepublic ∧ o.affirmsObedienceToConstitution)) ∧
+      o.inAccordanceWithSchedule2
 
 theorem section48_oath_or_affirmation_precedes_functions
     (o : Section48AssemblyMemberOath) (h : o.valid)
     (hb : o.beginsPerformingAssemblyFunctions) :
-    o.swearsOrAffirms ∧ o.faithfulnessToRepublic ∧
-      o.obedienceToConstitution ∧ o.inAccordanceWithSchedule2 := h hb
+    o.oathOrAffirmationTime < o.firstAssemblyFunctionTime :=
+  (h hb).1
+
+theorem section48_member_makes_required_declaration
+    (o : Section48AssemblyMemberOath) (h : o.valid)
+    (hb : o.beginsPerformingAssemblyFunctions) :
+    ((o.swearsFaithfulnessToRepublic ∧ o.swearsObedienceToConstitution) ∨
+      (o.affirmsFaithfulnessToRepublic ∧ o.affirmsObedienceToConstitution)) :=
+  (h hb).2.1
+
+/-- The rule applies to every member, not merely to a selected example. -/
+structure Section48UniversalAssemblyOath (Member : Type) where
+  oathFor : Member → Section48AssemblyMemberOath
+
+def Section48UniversalAssemblyOath.compliant
+    {Member : Type} (a : Section48UniversalAssemblyOath Member) : Prop :=
+  ∀ member, (a.oathFor member).valid
+
+theorem section48_every_member_takes_oath_before_functions
+    {Member : Type} (a : Section48UniversalAssemblyOath Member)
+    (h : a.compliant) (member : Member)
+    (hb : (a.oathFor member).beginsPerformingAssemblyFunctions) :
+    (a.oathFor member).oathOrAffirmationTime <
+      (a.oathFor member).firstAssemblyFunctionTime :=
+  section48_oath_or_affirmation_precedes_functions
+    (a.oathFor member) (h member) hb
+
+/-- Countermodel: an Assembly member begins performing functions before
+completing the constitutionally required oath or affirmation. -/
+def section48_late_oath_countermodel :
+    Section48UniversalAssemblyOath Unit where
+  oathFor := fun _ =>
+    { beginsPerformingAssemblyFunctions := True
+      oathOrAffirmationTime := 2
+      firstAssemblyFunctionTime := 1
+      swearsFaithfulnessToRepublic := True
+      swearsObedienceToConstitution := True
+      affirmsFaithfulnessToRepublic := False
+      affirmsObedienceToConstitution := False
+      inAccordanceWithSchedule2 := True }
+
+theorem section48_late_oath_is_not_compliant :
+    ¬ section48_late_oath_countermodel.compliant := by
+  intro h
+  have hMember := h ()
+  simp [Section48AssemblyMemberOath.valid,
+    section48_late_oath_countermodel] at hMember
 
 /-- Section 49(1): five-year Assembly term. -/
 structure Section49AssemblyTerm where
