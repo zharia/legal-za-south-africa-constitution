@@ -267,3 +267,10 @@ The Constitution is complete only when all operative constitutional text and sch
 
 - Exact-head whole-project CI and all repository guards passed on `8f13ebecdf8d98267f0ebb66dce176d3da233440` (run `51580995184`). The corrected universal indigenous-language duty and countermodel compiled; all 37 Lean targets, fourteen chapter audit guards, amendment replay/source checks, schedule/annexure guards, canonical register and generated report passed.
 - The current aggregate baseline is 1,506 PARTIAL, 114 MODELLED and 80 UNASSESSED across 1,700 clause/text records. The numbered audit split is 1,505 PARTIAL and 74 MODELLED. Chapter 2's section 16 work is now included at 45 MODELLED/194 PARTIAL.
+
+
+## Current canonical unit — Chapter 2, section 8(2)
+
+- Chapter 1's section 6 source-bounded duty model is complete; its remaining caveats are the Eighteenth Amendment commencement/source chronology and external language classification, adequacy and factual application. Chapter 2 section 7(2) is now MODELLED at source-bounded textual scope through a total 108-pair right/duty framework with contextual engagement and evidence kept explicit.
+- Chapter 2 section 7 is now source-modelled across subsections (1)–(3). The next earliest open operative source unit is section 8(2): horizontal application of a Bill of Rights provision to a natural or juristic person only if, and to the extent that, it is applicable, taking account of the nature of the right and the nature of the duty it imposes. Model the conditional applicability and its two mandatory interpretive factors without presuming that every right binds every private person.
+- The section 7(2) audit, coverage register, remediation queue, checker and report have been updated. Exact-head CI for this increment is pending.
