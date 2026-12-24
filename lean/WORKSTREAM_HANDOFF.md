@@ -374,3 +374,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 62(4) corrected to an iff: cessation occurs exactly when one of the five grounds is satisfied. The previous always-true grounds-list semantics was invalid for a delegate with no cessation trigger. Added explicit appointment-caused eligibility loss, a no-ground/no-cessation witness and a theorem for ground→cessation. Code `bf3ad685631160b91e958b49710010cb684eb151`; audit `8d54dbadb6f6f859aad87a5ff1cdb1273a730d79`; queue `eaab7541fe1f56c0b5d9e1bf23c95340a20d7ef8`; checker `328872c153be8cb3fba90296ad82a91e69dd7dea`. Exact-head CI pending.
+
+
+- Section 62(4) now encodes only the textually supported direction: each listed qualified ground entails cessation. Removed the unsupported converse/closed-list assumption from the individual and universal models; the checker, audit and queue reflect the correction. Exact-head Lean CI passed on `0c071c6dd7c1b1ce2cefb815e07bae354a8d167d` (run `51662797860`).
