@@ -3358,19 +3358,75 @@ or when necessary to fill a vacancy. -/
 structure Section52ElectionOfPresidingOfficers where
   firstSittingAfterElection : Prop
   vacancyRequiresFilling : Prop
-  mustElectSpeakerAndDeputySpeaker : Prop
-  electedFromAmongAssemblyMembers : Prop
+  mustElectSpeaker : Prop
+  mustElectDeputySpeaker : Prop
+  speakerElectedFromAmongAssemblyMembers : Prop
+  deputySpeakerElectedFromAmongAssemblyMembers : Prop
 
 def Section52ElectionOfPresidingOfficers.valid
     (e : Section52ElectionOfPresidingOfficers) : Prop :=
   (e.firstSittingAfterElection ∨ e.vacancyRequiresFilling) →
-    e.mustElectSpeakerAndDeputySpeaker ∧ e.electedFromAmongAssemblyMembers
+    (e.mustElectSpeaker ∧ e.mustElectDeputySpeaker ∧
+      e.speakerElectedFromAmongAssemblyMembers ∧
+      e.deputySpeakerElectedFromAmongAssemblyMembers)
 
 theorem section52_1_election_required
     (e : Section52ElectionOfPresidingOfficers) (h : e.valid)
     (ht : e.firstSittingAfterElection ∨ e.vacancyRequiresFilling) :
-    e.mustElectSpeakerAndDeputySpeaker ∧
-      e.electedFromAmongAssemblyMembers := h ht
+    e.mustElectSpeaker ∧ e.mustElectDeputySpeaker ∧
+      e.speakerElectedFromAmongAssemblyMembers ∧
+      e.deputySpeakerElectedFromAmongAssemblyMembers := h ht
+
+theorem section52_1_speaker_election_is_mandatory
+    (e : Section52ElectionOfPresidingOfficers) (h : e.valid)
+    (ht : e.firstSittingAfterElection ∨ e.vacancyRequiresFilling) :
+    e.mustElectSpeaker := (h ht).1
+
+theorem section52_1_deputy_speaker_election_is_mandatory
+    (e : Section52ElectionOfPresidingOfficers) (h : e.valid)
+    (ht : e.firstSittingAfterElection ∨ e.vacancyRequiresFilling) :
+    e.mustElectDeputySpeaker := (h ht).2.1
+
+theorem section52_1_speaker_must_be_assembly_member
+    (e : Section52ElectionOfPresidingOfficers) (h : e.valid)
+    (ht : e.firstSittingAfterElection ∨ e.vacancyRequiresFilling) :
+    e.speakerElectedFromAmongAssemblyMembers := (h ht).2.2.1
+
+theorem section52_1_deputy_speaker_must_be_assembly_member
+    (e : Section52ElectionOfPresidingOfficers) (h : e.valid)
+    (ht : e.firstSittingAfterElection ∨ e.vacancyRequiresFilling) :
+    e.deputySpeakerElectedFromAmongAssemblyMembers := (h ht).2.2.2
+
+/-- Countermodel: electing only the Speaker does not satisfy the paired
+Speaker-and-Deputy election duty. -/
+def section52_1_omitted_deputy_speaker_countermodel :
+    Section52ElectionOfPresidingOfficers where
+  firstSittingAfterElection := True
+  vacancyRequiresFilling := False
+  mustElectSpeaker := True
+  mustElectDeputySpeaker := False
+  speakerElectedFromAmongAssemblyMembers := True
+  deputySpeakerElectedFromAmongAssemblyMembers := False
+
+theorem section52_1_omitting_deputy_speaker_is_invalid :
+    ¬ section52_1_omitted_deputy_speaker_countermodel.valid := by
+  simp [Section52ElectionOfPresidingOfficers.valid,
+    section52_1_omitted_deputy_speaker_countermodel]
+
+/-- Countermodel: both offices must be filled from among Assembly members. -/
+def section52_1_external_deputy_speaker_countermodel :
+    Section52ElectionOfPresidingOfficers where
+  firstSittingAfterElection := False
+  vacancyRequiresFilling := True
+  mustElectSpeaker := True
+  mustElectDeputySpeaker := True
+  speakerElectedFromAmongAssemblyMembers := True
+  deputySpeakerElectedFromAmongAssemblyMembers := False
+
+theorem section52_1_external_deputy_speaker_is_invalid :
+    ¬ section52_1_external_deputy_speaker_countermodel.valid := by
+  simp [Section52ElectionOfPresidingOfficers.valid,
+    section52_1_external_deputy_speaker_countermodel]
 
 /-- Section 52(2): the Chief Justice presides or designates another judge
 for the Speaker election; the Speaker presides over the Deputy election. -/
