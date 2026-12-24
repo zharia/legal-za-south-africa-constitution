@@ -525,3 +525,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Exact-head CI passed for section 64–65 code plus audit/queue/checkers at `65ced5ebf8abfba77fefb4f275fc117b8be5900a` (run `51680091938`). Golden Path baseline refreshed from generated coverage report: 1,700 total; 222 MODELLED, 1,398 PARTIAL, 80 UNASSESSED. Chapter 4 remains 320 PARTIAL; no completion promotion made.
+
+
+- Section 3(3) now has independent countermodels proving acquisition, loss and restoration are each non-omissible subjects of national legislation. Audit/queue/checker synchronized. Code `f02b4912dd3b71204fc174b7bea7109025b82d20`; audit `d02b3fd6665275e2bee292873b5c4724947474b9`; queue `070964ccf04e9dec9a97dae6aa6e388f02212c96`; checker `55001fa9e06941449763a4d5ca6f69bfb87f8759`. Exact-head CI pending.
