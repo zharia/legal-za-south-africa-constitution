@@ -142,6 +142,33 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 50 must preserve cumulative dissolution triggers and distinguish absent-trigger cases")
+        if row["section"] == "66" and row["clause_path"] == "1":
+            required = {
+                "Section66UniversalExecutiveParticipation",
+                "Section66UniversalExecutiveParticipation.compliant",
+                "section66_1_every_covered_executive_actor_may_attend_speak_and_not_vote",
+                "section66_1_executive_vote_countermodel",
+                "section66_1_executive_actors_are_not_permitted_to_vote",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 66(1) must universally protect attendance/speech and prohibit executive voting")
+        if row["section"] == "66" and row["clause_path"] == "2":
+            required = {
+                "Section66AttendanceRequirement",
+                "Section66AttendanceRequirement.valid",
+                "section66_2_every_attendance_requirement_has_a_listed_actor_and_venue",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 66(2) must constrain each exercised attendance requirement to listed actors and venues")
+        if row["section"] == "67":
+            required = {
+                "Section67UniversalLocalGovernmentParticipation",
+                "Section67UniversalLocalGovernmentParticipation.compliant",
+                "section67_every_designated_representative_is_part_time_and_non_voting",
+                "section67_total_representatives_never_exceed_ten",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 67 must universally enforce the ten-person cap, designation, part-time status and non-voting rule")
         if row["section"] == "62" and row["clause_path"] == "4":
             required = {
                 "Section62PermanentDelegateCessation.valid",
