@@ -6783,3 +6783,8 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 ## Chapter 4 — section 52(2) verification result
 
 - The distinct presiding-authority countermodels passed exact-head whole-project Lean CI on `128215515ba64ccd3a64f25077776e8a341e3ea8` (run `51658141901`), including the audit, queue and Chapter 4 checker.
+
+
+## Section 52(1) exact-head verification result
+
+- Exact-head whole-project Lean CI passed on `57ac7f0ec4bcc2f844497d12c88012791d479e7d` (run `51658352706`). The run built all Lean targets and passed the Chapter 4 audit guard with the split Speaker/Deputy Speaker duties, member-eligibility proofs, omission/external-member countermodels, synchronized audit and queue.
