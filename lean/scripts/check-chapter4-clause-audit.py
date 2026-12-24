@@ -101,6 +101,14 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 49(3) must keep each alternative election trigger on its own 90-day clock")
+        if row["section"] == "49" and row["clause_path"] == "4":
+            required = {
+                "section49_4_assembly_competence_starts_on_dissolution_or_expiry",
+                "section49_4_delayed_caretaker_start_countermodel",
+                "section49_4_delayed_caretaker_start_is_invalid",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 49(4) must start caretaker competence on the dissolution/expiry day")
         if row["section"] == "51" and row["clause_path"] == "2":
             required = {
                 "Section51ExtraordinarySitting",
