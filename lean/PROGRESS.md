@@ -5859,3 +5859,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated four section 216(4)–(5) audit rows and synchronized all thirteen section 216 queue rows. The section remains PARTIAL/HISTORICAL_SOURCE_ONLY for the factual, statutory-procedure and current-law gaps already recorded.
 - Code commit: `e43e99ac7516a31f7fda56c20094c8c9f516783b`; audit commit: `b79a974c84fe9626274e832690672a65db0b0593`; queue commit: `76d2690ed7b2fd27c4a67251fc34f63e48308e0d`.
 - Exact-head Lean CI run `51571967906` passed on predecessor commit `0223e2ad05e426c7a2f4fee2dc602e2a63be5239`, after repairing the proof projections in the initial-approval theorem. The present refinement removes the unsupported request premise and is awaiting its own exact-head CI result.
+
+
+## 24 December 2026 — Section 216 exact-head verification
+
+- The corrected section 216 model, clause-audit trace and remediation queue passed the complete Lean workflow and repository guards on exact master head `7813b4535ee9bddf10fa3e4b12ecedda84f37787` (Lean run `51572304348`). The workflow built all 37 Lean targets and completed the source, chapter-audit, clause-coverage, amendment, schedule and remediation-queue validators successfully.
+- This verifies the code and repository records on that head. Section 216 remains PARTIAL/HISTORICAL_SOURCE_ONLY because the model does not decide real-world breach facts, the detailed joint rules/section 76 process, the evidential adequacy of the Auditor-General report or provincial hearing, or current-law application.
+- The current model does not impose an external renewal-request condition absent from the constitutional text. Parliament's choice to renew is represented directly as discretionary; the process and 120-day conditions apply when renewal occurs.
