@@ -7260,7 +7260,7 @@ def Section76BillMediation.valid (m : Section76BillMediation) : Prop :=
       if m.originatedInNationalAssembly then
         (m.billLapses ↔ ¬ m.nationalAssemblyRepassesWithTwoThirds)
       else m.billLapses)) ∧
-  (m.mediationCommitteeAgreed → m.outcomeRule))
+  (m.mediationCommitteeAgreed → m.outcomeRule)
 
 /-- Section 76(1)(f)–(j) and (2)(f)–(i): after mediation agreement,
 the version and originating House determine which House must pass the
