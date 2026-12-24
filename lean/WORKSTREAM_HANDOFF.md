@@ -316,3 +316,10 @@ The Constitution is complete only when all operative constitutional text and sch
 - Next canonical source unit: section 62, permanent delegates. Preserve eligibility for provincial-legislature membership, cessation of provincial membership upon appointment, term expiry immediately before the first sitting after the next provincial election, and the 2008 omission of paragraph (b) as an amendment effect rather than a live rule.
 
 For every increment, preserve the sequence: source review → model and countermodel → clause/source audit → queue/register parity → dated progress entry and handoff update → exact-head whole-project CI and repository guards → next open source unit.
+
+
+## Additional Chapter 4 refinement — section 49(3)
+
+- The section 190 late-result trigger and court-set-aside trigger now have independent 90-day polling clocks, each measured from its own textual event. Separate theorems and countermodels prevent one route's timely date from curing delay under the other route.
+- Code `b25f601ab97cbecd70ba29dfcca17aee7c80522e`; audit `279a293d868e4f83418176a22a83b525b829f005`; queue `22969885afe0fb029d76369be8889eb94a019635`; checker `4b272f4f005ea73ee2cb7dc23622580b8c5639f9`. Exact-head CI pending.
+- This refinement does not supersede the later Chapter 4 source-unit work recorded above. Continue from the current open unit (section 62), while retaining section 49(3) for exact-head verification.
