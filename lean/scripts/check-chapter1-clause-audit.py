@@ -166,15 +166,19 @@ def main() -> None:
                 "LanguageBoardDevelopmentDuty.compliant",
                 "section6_5_a_requires_promotion_and_condition_creation",
                 "section6_5_a_covers_all_khoi_nama_and_san_languages",
+                "eighteenth_amendment_section6_5_a_exact_duty_groups",
             },
             ("6", "56"): {
                 "OfficialLanguage",
                 "officialLanguages",
+                "official_languages_exact_eighteenth_amendment_order",
                 "section6_5_a_requires_promotion_and_condition_creation",
+                "south_african_sign_language_is_official",
             },
             ("6", "57"): {
                 "KhoiNamaSanLanguage",
                 "KhoiNamaSanLanguageGroup",
+                "LanguageBoardDevelopmentDuty.compliant",
                 "section6_5_a_covers_all_khoi_nama_and_san_languages",
             },
             ("6", "58"): {
@@ -191,13 +195,17 @@ def main() -> None:
             ("6", "60"): {
                 "CommunityLanguage",
                 "section6CommunityLanguageExamples",
+                "section6_community_language_examples_count",
                 "section6_community_language_examples_are_distinct",
+                "section6_5_b_community_languages_require_promotion_and_respect",
                 "section6_5_b_community_respect_is_required",
             },
             ("6", "61"): {
                 "ReligiousLanguage",
                 "section6ReligiousLanguageExamples",
+                "section6_religious_language_examples_count",
                 "section6_religious_language_examples_are_distinct",
+                "section6_5_b_religious_languages_require_promotion_and_respect",
                 "section6_5_b_religious_promotion_is_required",
             },
         }
