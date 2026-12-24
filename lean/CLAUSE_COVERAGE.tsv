@@ -71,11 +71,11 @@ clause	12	2.3	en/02.md	49	49	SouthAfricaConstitution/Rights.lean;Rights/Detailed
 section	13		en/02.md	51	54	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; Slavery, servitude and forced labour	13
 clause	13	text	en/02.md	53	53	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	MODEL_SCOPE_RECONCILED	MODELLED	NOT_A_CURRENT_LAW_AUDIT	No one may be subjected to slavery, servitude or forced labour.	13
 section	14		en/02.md	55	62	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; Privacy	14
-clause	14	1	en/02.md	57	57	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	Everyone has the right to privacy, which includes the right not to have–	14
-clause	14	1.1	en/02.md	58	58	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	their person or home searched;	14
-clause	14	1.2	en/02.md	59	59	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	their property searched;	14
-clause	14	1.3	en/02.md	60	60	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	their possessions seized; or	14
-clause	14	1.4	en/02.md	61	61	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	the privacy of their communications infringed.	14
+clause	14	1	en/02.md	57	57	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	Everyone has the right to privacy, which includes the right not to have–	14
+clause	14	1.1	en/02.md	58	58	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	their person or home searched;	14
+clause	14	1.2	en/02.md	59	59	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	their property searched;	14
+clause	14	1.3	en/02.md	60	60	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	their possessions seized; or	14
+clause	14	1.4	en/02.md	61	61	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	the privacy of their communications infringed.	14
 section	15		en/02.md	63	75	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; Freedom of religion, belief and opinion	15
 clause	15	1	en/02.md	65	65	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	Everyone has the right to freedom of conscience, religion, thought, belief and opinion.	15
 clause	15	2	en/02.md	66	66	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	Religious observances may be conducted at state or state-aided institutions, provided that–	15
