@@ -85,6 +85,7 @@ def main() -> None:
                 or (row["section"] == "19" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "2", "3", "3.1", "3.2"})
                 or (row["section"] == "21" and row["clause_path"] in {"1", "2", "3", "4"})
                 or (row["section"] == "37" and row["clause_path"] in {"6", "8"})
+                or (row["section"] == "38" and row["clause_path"] == "1")
                 or (row["section"] == "23" and row["clause_path"] in {"1", "2", "2.1", "2.2", "2.3", "3", "3.1", "3.2", "4", "4.1", "4.2", "4.3", "5", "6"})
                 or (row["section"] == "24" and row["clause_path"] in {"1", "1.1", "1.2", "1.2.1", "1.2.2", "1.2.3"})
                 or (row["section"] == "25" and row["clause_path"] in {"1", "2", "2.1", "2.2", "3", "3.1", "3.2", "3.3", "3.4", "3.5", "4", "4.1", "4.2", "5", "6", "7", "8", "9"})
@@ -233,6 +234,18 @@ def main() -> None:
         for field in ("operative_rule_assessment", "unresolved_gap"):
             if not row[field].strip():
                 fail(f"line {number}: {field} must not be empty")
+        if row["section"] == "38" and row["clause_path"] == "1":
+            required = {
+                "Section38GroundedEnforcementCase",
+                "Section38GroundedEnforcementCase.compliant",
+                "section38_integrated_case_requires_grounded_standing",
+                "section38_integrated_case_requires_competent_court",
+                "section38_integrated_case_aligns_remedy_with_claim",
+                "section38_integrated_case_requires_appropriate_relief",
+                "section38_integrated_remedy_requires_need_and_tailoring",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 38 must connect grounded standing, competent court and appropriate case-specific relief")
         if row["section"] == "37" and row["clause_path"] == "6":
             required = {
                 "EmergencyDetentionCase.compliant",
