@@ -5011,6 +5011,76 @@ theorem stateInformationRightSurvivesAbsentImplementingLegislation
   exact ⟨stateHeldInformationDoesNotDependOnPurpose c hHeld hState,
     hNoLegislation⟩
 
+/-- Both section 32(1) access routes require the information to be held;
+the additional rights-purpose condition belongs only to the third-party
+route. -/
+theorem section32_access_requires_information_to_be_held
+    (c : AccessToInformationClaim) (h : c.withinSection32) :
+    c.informationHeld :=
+  h.1
+
+/-- Countermodel: information held by the State remains within section 32(1)
+even when it is not required for the exercise or protection of a right. -/
+def section32_state_information_without_rights_purpose :
+    AccessToInformationClaim where
+  holder := .state
+  informationHeld := True
+  requiredForExerciseOrProtectionOfRight := False
+
+theorem section32_state_information_does_not_require_rights_purpose :
+    section32_state_information_without_rights_purpose.withinSection32 := by
+  exact ⟨trivial, Or.inl rfl⟩
+
+/-- Countermodel: third-party information that is held but has no rights-
+exercise/protection purpose does not meet the section 32(1)(b) condition. -/
+def section32_third_party_information_without_rights_purpose :
+    AccessToInformationClaim where
+  holder := .anotherPerson
+  informationHeld := True
+  requiredForExerciseOrProtectionOfRight := False
+
+theorem section32_third_party_information_requires_rights_purpose :
+    ¬ section32_third_party_information_without_rights_purpose.withinSection32 := by
+  intro h
+  exact thirdPartyInformationRequiresRightsPurpose
+    section32_third_party_information_without_rights_purpose h rfl
+
+/-- Countermodel: national legislation is mandatory even when no optional
+burden-alleviation measure is provided. -/
+def section32_no_legislation_countermodel : AccessToInformationImplementation where
+  nationalLegislationEnacted := False
+  burdenAlleviationMeasuresProvided := False
+  burdenAlleviationMeasuresReasonable := False
+
+theorem section32_national_legislation_is_mandatory :
+    ¬ section32_no_legislation_countermodel.compliant := by
+  intro h
+  exact h.1
+
+/-- A compliant implementation may omit optional burden-alleviation
+measures; reasonableness constrains measures if provided, not their provision. -/
+def section32_no_burden_relief_countermodel : AccessToInformationImplementation where
+  nationalLegislationEnacted := True
+  burdenAlleviationMeasuresProvided := False
+  burdenAlleviationMeasuresReasonable := False
+
+theorem section32_burden_relief_is_permissive_not_mandatory :
+    section32_no_burden_relief_countermodel.compliant := by
+  exact ⟨trivial, fun h => False.elim h⟩
+
+/-- Countermodel: any burden-alleviation measure actually provided must be
+reasonable; the permission does not authorise unreasonable measures. -/
+def section32_unreasonable_burden_relief_countermodel :
+    AccessToInformationImplementation where
+  nationalLegislationEnacted := True
+  burdenAlleviationMeasuresProvided := True
+  burdenAlleviationMeasuresReasonable := False
+
+theorem section32_unreasonable_burden_relief_is_noncompliant :
+    ¬ section32_unreasonable_burden_relief_countermodel.compliant := by
+  intro h
+  exact h.2 True.intro
+
 /-- Section 33(1)–(2): guarantees governing a particular administrative
 action are conditional on that action occurring. The written-reasons right is
 further conditional on the action adversely affecting rights. -/
