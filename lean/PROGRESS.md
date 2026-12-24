@@ -6891,3 +6891,17 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Section 73(5) now has separate conditional referral rules in each direction: Assembly to NCOP when Council consideration is required; Council to Assembly following Council passage.
 - Updated all seven section 73 clause audit/queue records and strengthened the Chapter 4 checker to require the universal route model and its theorem anchors.
 - Code commit: `143381f3b692b93b0ba751927017314f0a6a6d50`; audit `c6bf82758dd6d81835256b559a7076aac96998b6`; queue `eb3fefd07af1dae40345001ad1ea4e75ba918b4d`; checker `0c1ac6a9c29eb16da2eccd5726f77f84500d3c34`. Exact-head CI pending.
+
+
+## Chapter 4 — section 74: trigger-based provincial approval and detailed amendment procedure
+
+- Replaced the free-standing section 74(3)(b) NCOP-approval Boolean with six explicit subject-matter triggers: a matter affecting the NCOP; provincial boundaries; provincial powers; provincial functions; provincial institutions; and a provision dealing specifically with a provincial matter. For an otherwise ordinary constitutional amendment, NCOP approval is derived from the disjunction of those triggers; no trigger means no section 74(3)(b) approval requirement. Sections 1/74(1) and Chapter 2 retain their mandatory NCOP approval categories.
+- Linked section 74(8) affected-province approval to the other-amendment category, a listed section 74(3)(b) trigger and an amendment concerning only a specific province/provinces. Added a countermodel rejecting NCOP passage without the affected provincial legislature's approval.
+- Added a detailed section 74(5)–(7) public-process model: Gazette publication under Assembly rules at least 30 days before introduction; provincial-legislature consultation; conditional NCOP public debate where Council approval is not required; written-comment tabling before the Speaker and, for specified categories, the NCOP Chairperson; and the 30-day Assembly vote cooling-off period with the relevant event represented explicitly.
+- Added a 29-day countermodel for section 74(7), and a distinct section 74(9) assent-referral rule once the Assembly and, where required, the NCOP have passed the amendment.
+- Updated section 74 clause-level audit/queue rows and Chapter 4 checker requirements. The previous build exposed a duplicated transitional trigger type and a dependent-match proof issue; both were removed/corrected. Exact-head CI for the corrected model is running.
+- Code commits: `39ce001438e85c3c74a061ed70bb32463b61a52d`, `d24871005319f84f1f0c18b27e815ecc511d03e5`, `28e2363176235d52451af01f2075ea8406b5186a`, `72f10a76d3f15d9ccb83c25238c0f7b5068a130f`, `91ce86d00903d36fe5c3e20259ef0277b2ba00ef`, `da94c901f278e20dd2be0b73f2236db41a89b5ae`; audit `1c133a3346c2ce885e724fdb2f596a22e1aef5f1`; queue `da2389b038b134d3373cb561414184c991a3d834`; checker `d594fd1b24ebc6278ee10e1aa5a89ea7638168bb`. Exact-head CI pending.
+
+## Section 67 audit source-line correction
+
+- The unnumbered operative paragraph is on source line 295 (line 294 is blank). Corrected the audit/queue source range and the special validator pointer accordingly. The earlier failure was metadata-only; Parliament.lean had built successfully. Correction commits: audit `45dc201262cd3c0c27dd2fc67036a2449b3832a8`, queue `3954ec49ad8be6bad3af4a35839fda54d0544080`, checker `c7121305f17c0bfde09836ce5394f1521cf876fd`.
