@@ -6678,3 +6678,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a countermodel rejecting a purported vote by a non-member Cabinet member. Preserved the existing simpler section 54 model as a direct source projection.
 - Added the unnumbered section 54 operative sentence as a first-class Chapter 4 audit and remediation item. Chapter 4 now expects 322 audited provisions, including unnumbered text at sections 48 and 54; the global 1,579 numbered-clause count remains separately validated.
 - Updated Chapter 4 audit, queue and checker. Code commit: `b19ccda8f4096db0e748d7f6e2d9e2087ca2379b`; audit `c7b085ae1fed0dc4f671683f29fe9451d5fdb144`; queue `30aabe869d7a36956d07a0f30278c508624eb901`; checker `34778b9a31c7cf3c872faff6019bfab8533ee72c`. Exact-head CI pending.
+
+
+## 24 December 2026 — Section 52 audit-trace correction
+
+- The Chapter 4 checker correctly rejected a field-qualified name (`Section52AdditionalPresidingOfficers.additionalOfficersActuallyElected`) as though it were a top-level Lean declaration. Removed that field path from the audit declaration trace while retaining the containing structure, validity predicate, projection theorem and countermodel. Synchronized the queue row.
+- Audit correction: `de6977f81cb50cba308cb4b5a2caa34bdfa7fff0`; queue correction: `f0be9dfbe131d090ff91e3c7ad3bfb07ea73a782`. Exact-head CI pending.
