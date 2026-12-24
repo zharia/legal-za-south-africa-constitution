@@ -833,7 +833,7 @@ theorem section8_three_trigger_activates_mandatory_common_law_route
     {Extent : Type} (a : Section8ThreeApplication Extent)
     (hCompliant : a.compliant) (hTriggered : a.triggered)
     (extent : Extent) (hInsufficient : ¬ a.commonLawRemedy.legislationGivesEffect extent) :
-    (a.commonLawRemedy.commonLawResponse extent).isSome := by
+    a.commonLawRemedy.commonLawResponse extent ≠ none := by
   exact section8_three_a_requires_a_common_law_route_where_legislation_is_insufficient
     (a.commonLawRemedy) (hCompliant hTriggered).1 extent hInsufficient
 
