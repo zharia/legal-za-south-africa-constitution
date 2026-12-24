@@ -459,3 +459,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 72(2) now has an unjustified-exclusion countermodel and a no-exclusion witness, distinguishing the conditional justification requirement from a universal duty to justify when no exclusion occurs. Code `84ce40ac385fc139e38867732908cc984e1ef8e2`; audit `fca4382706222743269b6a6f94e8fa7206276069`; queue `ca3794da4a978a9b86d38d4b1f483143657b4f09`; checker `ee942bafa0cd2529048fbf3ea3f563f1a437feca`. Exact-head CI pending.
+
+
+- Exact-head whole-project Lean CI passed on `0a57ddc11fb39bf0d1e6a78f387ffcb679186eec` (run `51673742844`), covering the section 68–72 tranche and synchronized audit/queue/checker. All those rows remain PARTIAL/HISTORICAL_SOURCE_ONLY; passing CI verifies the formal build and inventory guards, not complete legal interpretation or currency.
