@@ -261,6 +261,24 @@ theorem section29_language_choice_domain_is_exactly_amended_official_list
       language ∈ officialLanguages :=
   scope.officialLanguagePredicateMatchesAmendedList language
 
+/-- A language listed in amended section 6(1) satisfies the official-language
+premise of the section 29(2) person-indexed entitlement. -/
+theorem section29_constitutional_language_choice_right_for_listed_language
+    {Person Institution : Type}
+    (scope : Section29ConstitutionalLanguageEntitlement Person Institution)
+    (person : Person) (institution : Institution) (language : OfficialLanguage)
+    (hListed : language ∈ officialLanguages)
+    (hPublic : scope.entitlement.isPublicEducationalInstitution institution)
+    (hChoice : scope.entitlement.choosesOfficialLanguage person language)
+    (hPracticable :
+      scope.entitlement.languageEducationReasonablyPracticable institution language) :
+    scope.entitlement.hasRightToReceiveEducationInChosenOfficialLanguage
+      person institution language :=
+  Rights.Detailed.section29_2_everyone_has_language_choice_right_when_reasonably_practicable
+    scope.entitlement person institution language
+    ((scope.officialLanguagePredicateMatchesAmendedList language).2 hListed)
+    hPublic hChoice hPracticable
+
 /-- Exact ordered list enacted by section 1(a) of Act 3 of 2023. -/
 theorem official_languages_exact_eighteenth_amendment_order :
     officialLanguages =
