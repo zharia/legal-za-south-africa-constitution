@@ -387,6 +387,24 @@ def main() -> None:
             }
             if not required_by_clause[row["clause_path"]].issubset(set(declarations)):
                 fail(f"line {line}: section 76 mediation outcome route is missing its clause-specific model/proof anchors")
+        if row["section"] == "76" and row["clause_path"] in {
+            "1", "1.11", "2", "2.1.1", "2.3", "2.6", "2.7", "2.8",
+        }:
+            required = {
+                "Section76BillAssent",
+                "Section76BillAssent.valid",
+                "Section76BillMediation.assentCondition",
+                "section76_presidential_assent_requires_completed_house_route",
+            }
+            if row["clause_path"] in {"1", "1.11", "2"}:
+                required |= {
+                    "section76_no_fallback_no_assent_countermodel",
+                    "section76_no_fallback_no_assent_is_invalid",
+                    "section76_assembly_two_thirds_fallback_assent_witness",
+                    "section76_assembly_two_thirds_fallback_assent_is_valid",
+                }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 76 must condition presidential assent on the completed House route or permitted fallback")
         if row["section"] == "75" and row["clause_path"] in {"2", "2.1", "2.2", "2.3"}:
             required = {
                 "Section75CouncilVote.quorumSatisfied",
