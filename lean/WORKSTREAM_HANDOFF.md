@@ -411,3 +411,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 67 is an unnumbered standalone paragraph, not a numbered clause. Removed its extra row from the Chapter 4 numbered audit/queue (restoring the 1,579 source-span total) while retaining U027 in the unnumbered register and its universal Lean-model guard in `check-clause-coverage.py`. Audit `f3e82fb04b8f54a03116975bce4e7cab87152c35`; queue `d6604725008d4ae81d00c7a0270534a0d902cf3f`; checker `03ca5bc2511d480f42be38918edf21bfc3208b88`. Exact-head CI pending.
+
+
+- Section 67's standalone paragraph is retained in the Chapter 4 audit (as required by its local checker) but excluded from the 1,579 numbered-clause aggregate. The aggregate checker now requires exactly one separate section 67 row; U027 remains in the unnumbered register and no section 67 remediation-queue row is used. Checker `51f80a7244c3b7dd1fc9da3fad67233b97e416bd`; exact-head CI pending.
