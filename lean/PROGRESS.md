@@ -7015,3 +7015,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The queue validator explicitly excludes section 67's unnumbered paragraph from the numbered-clause remediation queue. The attempted restoration made it an extra row; removed it again. The provision remains in the Chapter 4 audit and U027 unnumbered register, with its universal-model guard in both the Chapter 4 and source-coverage checks. Current queue parity was independently recomputed against all 13 PARTIAL chapter audits: 1,397 expected keys, 1,397 actual keys, no missing or extra rows.
 - Queue correction commit: `65d5f1fe8b002dd31617d18bece79504cf8dd26d`. Exact-head CI pending.
+
+
+## Chapter 4 — section 69: universal NCOP evidence and information powers
+
+- Added open-domain target classes for persons, institutions and interested submitters. Section 69(1)(a) now universally indexes both evidence-on-oath/affirmation summonses and document-production summonses over persons; (b) universally covers persons and institutions for report requirements.
+- Section 69(1)(d) now separately represents petitions, representations and submissions from every interested person or institution. The existing section 69(1)(c) model remains distinct and constrains every actual compulsion to a person/institution, an underlying summons or report requirement, and a national-legislation or Council-rules/orders basis.
+- Added a power-exercise model separating permissive authority from actual summonses, report requirements and receipt. A constructive witness proves that all these powers can remain unexercised while the authority model is compliant.
+- Updated section 69 parent and clause audit/queue records and added Chapter 4 checker guards for (a), (b) and (d). Remaining gaps include target/interest classification, the content and validity of enabling legislation/rules, service and procedure, evidence, remedies, precedent, and current-law/temporal reconciliation.
+- Code commits: `3a5ba18e691d1a7337cf2b198b4ed79b1465eb20`, `3e10edbd807ea84a0c0d246e8a9a4683828a98a1`, `cd0f8301fdc98ee31858c9401e92ca87001f7bd9`, `80a0a30c9381a83205fc619269fd56ae278b06fe`; audit/queue update committed before checker correction; checker `56201197d5823c5d88ffbd8896fbfcff3f810e8e`. Exact-head CI pending.
