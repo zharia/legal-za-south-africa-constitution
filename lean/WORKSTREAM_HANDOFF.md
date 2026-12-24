@@ -225,3 +225,10 @@ The Constitution is complete only when all operative constitutional text and sch
 
 
 - Further section 207 proof: `e4374a8c9525a63f44dc470a8abe0e92fb541bd6` adds `section207_loss_of_confidence_does_not_compel_proceedings`, with a witness in which loss of confidence exists and proceedings are available but not instituted. Audit/queue anchors: `7c3c9c4da89017df875f71d860d0d03a70178028` / `234c9b91e5f3708f2b1c778f1de31ebe50c85475`; progress update: `8472a61dd879f5e46455f18038ca32141e1d6818`. Verify exact-head CI before claiming this proof tranche passes.
+
+
+## Current canonical unit — Chapter 1, section 6
+
+- Section 6(5) has been expanded from Boolean duty flags to typed universal duties over the amended official-language list, Khoi/Nama/San languages, commonly used community languages and religious-purpose languages. Separate proofs and countermodels preserve promotion, condition-creation and ensuring-respect as distinct acts.
+- The section 6 audit and all fourteen remediation queue records are synchronized. Code, audit, checker and queue commits are recorded in `PROGRESS.md`. Exact-head CI remains pending.
+- Continue the section 6 source audit across subsections (1)–(5), especially the Eighteenth Amendment's amended list and deleted sign-language limb, commencement/erratum chronology, state measures, national/provincial language-use constraints, municipal resident considerations, parity/equitable treatment and Language Board institutional obligations. Do not promote any PARTIAL row to MODELLED merely because a type or theorem exists: external current-law and evidential gaps must be genuinely bounded or resolved.
