@@ -93,6 +93,7 @@ def main() -> None:
                 or (row["section"] == "29" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.3", "3", "3.1", "3.2", "3.3", "4"})
                 or (row["section"] == "31" and row["clause_path"] in {"1", "1.1", "1.2", "2"})
                 or (row["section"] == "32" and row["clause_path"] in {"1", "1.1", "1.2", "2"})
+                or (row["section"] == "33" and row["clause_path"] in {"1", "2", "3", "3.1", "3.2", "3.3"})
             )
             else "PARTIAL"
         )
@@ -231,6 +232,56 @@ def main() -> None:
         for field in ("operative_rule_assessment", "unresolved_gap"):
             if not row[field].strip():
                 fail(f"line {number}: {field} must not be empty")
+        if row["section"] == "33":
+            required_by_clause = {
+                "1": {
+                    "Section33UniversalAdministrativeActionEntitlement",
+                    "section33_universal_model_instantiates_action_record",
+                    "administrativeActionMustMeetSection33Standards",
+                    "absenceOfAdministrativeActionDoesNotEngageActionSpecificConditions",
+                    "section33_no_action_does_not_trigger_action_standards",
+                },
+                "2": {
+                    "AdministrativeActionRight.compliant",
+                    "section33_adverse_effect_requires_written_reasons",
+                    "section33_adverse_effect_without_reasons_is_noncompliant",
+                },
+                "3": {
+                    "AdministrativeJusticeImplementation.compliant",
+                    "section33_implementationRequiresNationalLegislation",
+                    "section33_implementationProvidesQualifiedReviewRoute",
+                    "section33_implementationImposesStateDuty",
+                    "section33_implementationPromotesEfficientAdministration",
+                    "section33_national_legislation_is_mandatory",
+                    "section33_review_route_is_mandatory",
+                    "section33_tribunal_route_requires_appropriateness",
+                    "section33_tribunal_route_requires_independence",
+                    "section33_tribunal_route_requires_impartiality",
+                    "section33_state_duty_is_mandatory",
+                    "section33_efficiency_requirement_is_mandatory",
+                },
+                "3.1": {
+                    "AdministrativeJusticeImplementation.hasQualifiedReviewRoute",
+                    "section33_implementationProvidesQualifiedReviewRoute",
+                    "section33_review_route_is_mandatory",
+                    "section33_tribunal_route_requires_appropriateness",
+                    "section33_tribunal_route_requires_independence",
+                    "section33_tribunal_route_requires_impartiality",
+                },
+                "3.2": {
+                    "AdministrativeJusticeImplementation.compliant",
+                    "section33_implementationImposesStateDuty",
+                    "section33_state_duty_is_mandatory",
+                },
+                "3.3": {
+                    "AdministrativeJusticeImplementation.compliant",
+                    "section33_implementationPromotesEfficientAdministration",
+                    "section33_efficiency_requirement_is_mandatory",
+                },
+            }
+            required = required_by_clause[row["clause_path"]]
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 33 must preserve action/adverse-effect triggers and all mandatory review, State-duty and efficiency features")
         if row["section"] == "32":
             required_by_clause = {
                 "1": {
@@ -477,7 +528,7 @@ def main() -> None:
                 }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 24 must preserve its universal rights, both measure forms and each distinct constitutional aim")
-        elif not (row["section"] in {"7", "19", "21", "23", "25", "26", "27", "28", "29", "31", "32"} or (row["section"] == "8" and row["clause_path"] in {"2", "3"})) and "section-level model links" not in row["operative_rule_assessment"].lower():
+        elif not (row["section"] in {"7", "19", "21", "23", "25", "26", "27", "28", "29", "31", "32", "33"} or (row["section"] == "8" and row["clause_path"] in {"2", "3"})) and "section-level model links" not in row["operative_rule_assessment"].lower():
             fail(f"line {number}: must disclose section-level (not clause-specific) mapping")
         if "clause-specific" not in row["unresolved_gap"].lower():
             fail(f"line {number}: must disclose clause-specific semantic gap")
