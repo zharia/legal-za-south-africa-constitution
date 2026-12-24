@@ -76,7 +76,7 @@ def main() -> None:
             "MODELLED"
             if (
                 (row["section"] == "7" and row["clause_path"] in {"1", "2", "3"})
-                or (row["section"] == "8" and row["clause_path"] in {"1", "2", "3.1", "3.2", "4"})
+                or (row["section"] == "8" and row["clause_path"] in {"1", "2", "3", "3.1", "3.2", "4"})
                 or (row["section"] == "9" and row["clause_path"] in {"1", "2", "3", "4", "5"})
                 or (row["section"] == "12" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4", "1.5", "2", "2.1", "2.2", "2.3"})
                 or (row["section"] == "14" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"})
@@ -136,13 +136,13 @@ def main() -> None:
                 fail(f"line {number}: section 24 must have a clause-specific model assessment")
             if "section-level model links" in row["operative_rule_assessment"].lower():
                 fail(f"line {number}: section 24 must not be described as section-level only")
-        elif not (row["section"] in {"7", "28"} or (row["section"] == "8" and row["clause_path"] == "2")) and "section-level model links" not in row["operative_rule_assessment"].lower():
+        elif not (row["section"] in {"7", "28"} or (row["section"] == "8" and row["clause_path"] in {"2", "3"})) and "section-level model links" not in row["operative_rule_assessment"].lower():
             fail(f"line {number}: must disclose section-level (not clause-specific) mapping")
         if "clause-specific" not in row["unresolved_gap"].lower():
             fail(f"line {number}: must disclose clause-specific semantic gap")
     if seen != set(index_by_span):
         fail("audit does not cover the exact Chapter 2 source-index set")
-    print("Validated all 239 Chapter 2 source records: 47 MODELLED, 192 PARTIAL; all HISTORICAL_SOURCE_ONLY.")
+    print("Validated all 239 Chapter 2 source records: 48 MODELLED, 191 PARTIAL; all HISTORICAL_SOURCE_ONLY.")
 
 
 if __name__ == "__main__":
