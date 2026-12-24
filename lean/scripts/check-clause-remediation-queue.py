@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Require the remediation queue to cover every PARTIAL numbered clause exactly once.
+"""Require the remediation queue to cover every PARTIAL audited provision exactly once.
 
 This guard validates completeness of the work inventory, not legal completion.
 """
@@ -64,7 +64,7 @@ def main() -> None:
             raise ValueError(f"gap trace drift for {key}")
         if q["legal_currency_status"] != audit.get("legal_currency_status", ""):
             raise ValueError(f"currency trace drift for {key}")
-    print(f"Clause remediation queue valid: {len(rows)} PARTIAL clauses, exact audit parity; semantic completion remains separately reviewed.")
+    print(f"Clause remediation queue valid: {len(rows)} PARTIAL provisions, exact audit parity; semantic completion remains separately reviewed.")
 
 if __name__ == "__main__":
     try:
