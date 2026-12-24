@@ -227,6 +227,40 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 71(1)(b)(ii) must preserve universal causal immunity")
+        if row["section"] == "72" and row["clause_path"] == "1":
+            required = {
+                "Section72UniversalPublicProcess",
+                "Section72UniversalPublicProcess.compliant",
+                "section72_1_every_council_and_committee_process_facilitates_involvement",
+                "section72_1_every_council_business_process_is_open",
+                "section72_1_every_council_and_committee_sitting_is_public",
+                "section72_1_missing_committee_involvement_countermodel",
+                "section72_1_every_committee_process_must_facilitate_involvement",
+                "Section72AccessMeasure",
+                "Section72AccessMeasure.valid",
+                "section72_1_b_every_access_measure_is_reasonable",
+                "section72_1_b_refusal_or_removal_requires_appropriateness",
+                "section72_1_b_unreasonable_access_measure_countermodel",
+                "section72_1_b_removal_without_appropriateness_is_invalid",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 72(1) must universally cover process duties and constrain access measures")
+        if row["section"] == "72" and row["clause_path"] == "1.1":
+            required = {
+                "section72_1_every_council_and_committee_process_facilitates_involvement",
+                "section72_1_missing_committee_involvement_countermodel",
+                "section72_1_every_committee_process_must_facilitate_involvement",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 72(1)(a) must cover every Council and committee process")
+        if row["section"] == "72" and row["clause_path"] == "1.2.2":
+            required = {
+                "section72_1_b_refusal_or_removal_requires_appropriateness",
+                "section72_1_b_unreasonable_access_measure_countermodel",
+                "section72_1_b_removal_without_appropriateness_is_invalid",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 72(1)(b)(ii) must preserve the appropriateness condition")
         if row["section"] == "62" and row["clause_path"] == "4":
             required = {
                 "Section62PermanentDelegateCessation.valid",
