@@ -5237,7 +5237,7 @@ theorem section67_every_designated_representative_is_part_time_and_non_voting
     p.partTime representative ∧ p.designatedUnderSection163 representative ∧
       ¬ p.mayVote representative :=
   let hRep := h.2.2 representative hIncluded
-  ⟨hRep.1, hRep.2.1, hRep.2.2.2.2⟩
+  ⟨hRep.1, hRep.2.1, hRep.2.2.2⟩
 
 theorem section67_total_representatives_never_exceed_ten
     {Representative : Type}
