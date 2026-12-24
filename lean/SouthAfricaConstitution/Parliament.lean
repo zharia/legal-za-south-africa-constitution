@@ -1784,6 +1784,60 @@ def Section65DelegationAuthorityProcedure.valid
   p.procedureIsUniform ∧
   p.provincialLegislaturesConferAuthorityOnDelegations
 
+/-- Universal section 65(1) voting model. The finite provincial
+universe is explicit, duplicate provinces are excluded, every province's
+single vote is cast through its delegation head, and the supporting vote
+count is computed from the provinces voting in favour. -/
+structure Section65UniversalProvincialVoting (Province : Type) where
+  provinces : List Province
+  noConstitutionalExceptionApplies : Prop
+  voteCastThroughDelegationHead : Province → Prop
+  votesInFavour : Province → Prop
+
+def Section65UniversalProvincialVoting.valid
+    {Province : Type} (v : Section65UniversalProvincialVoting Province) : Prop :=
+  v.noConstitutionalExceptionApplies ∧
+  v.provinces.length = 9 ∧
+  v.provinces.Nodup ∧
+  (∀ province, province ∈ v.provinces →
+    v.voteCastThroughDelegationHead province)
+
+def Section65UniversalProvincialVoting.supportingProvinceCount
+    {Province : Type} (v : Section65UniversalProvincialVoting Province) : Nat :=
+  (v.provinces.filter v.votesInFavour).length
+
+def Section65UniversalProvincialVoting.passed
+    {Province : Type} (v : Section65UniversalProvincialVoting Province) : Prop :=
+  v.valid ∧ v.supportingProvinceCount ≥ 5
+
+theorem section65_1_every_province_casts_one_vote_through_its_delegation_head
+    {Province : Type} (v : Section65UniversalProvincialVoting Province)
+    (h : v.valid) (province : Province) (hp : province ∈ v.provinces) :
+    v.voteCastThroughDelegationHead province :=
+  h.2.2.2 province hp
+
+theorem section65_1_question_passes_only_with_five_supporting_provinces
+    {Province : Type} (v : Section65UniversalProvincialVoting Province)
+    (h : v.passed) :
+    v.supportingProvinceCount ≥ 5 :=
+  h.2
+
+/-- Four supporting provinces do not pass a Council question, even when
+all nine provincial votes are validly cast through delegation heads. -/
+def section65_1_four_supporters_countermodel :
+    Section65UniversalProvincialVoting Nat where
+  provinces := List.range 9
+  noConstitutionalExceptionApplies := True
+  voteCastThroughDelegationHead := fun _ => True
+  votesInFavour := fun province => province < 4
+
+theorem section65_1_four_supporters_do_not_pass :
+    ¬ section65_1_four_supporters_countermodel.passed := by
+  simp [Section65UniversalProvincialVoting.passed,
+    Section65UniversalProvincialVoting.valid,
+    Section65UniversalProvincialVoting.supportingProvinceCount,
+    section65_1_four_supporters_countermodel]
+
 theorem section63_1_council_has_sitting_calendar_discretion
     (s : Section63SittingSchedule) (h : s.valid) :
     s.councilMayDetermineSittingTimes ∧
