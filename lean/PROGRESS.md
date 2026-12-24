@@ -6253,3 +6253,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - CI exposed three incorrect rfl witnesses for child-domain predicates, corrected to explicit True.intro witnesses. A later Chapter 2 guard failure was a traceability omission: the aggregate paragraph (f) audit row lacked its two countermodel declarations. The audit row is now corrected; exact-head CI on the new head is queued.
 - Additional commits: risk decomposition `a1292bb2b6c67e0872d67875779d279918147e5e`; proof-witness correction `1c440ebafe6b27f1108b5ff9b7bf843d95711ef3`; audit trace `90cf17474eacbeea826e2accd7046d3deb3d7875`; final paragraph (f) audit trace `03391b9b7ff23f1e97a655498645148089451daa`.
 - All section 28 rows remain MODELLED / HISTORICAL_SOURCE_ONLY. This denotes the present source-bounded model scope only; legal standards, implementation, current-law concordance, precedent and facts remain external.
+
+
+## 24 December 2026 — Section 28 exact-head verification
+
+- Exact-head whole-project Lean CI passed on `49aac0e01764faaddd5fd253dbc8d6bae863ca8f` (run `51613744236`). All 37 Lean targets built, including the refined Rights.Detailed module; all 239 Chapter 2 source records validated (123 MODELLED / 116 PARTIAL); the 1,943-record canonical register reproduced; the coverage report was reproducible; and the 1,427-row PARTIAL remediation queue passed exact audit parity. Repository guards for the source manifest, amendments, schedules, annexures, review logs, theorem dependencies and placeholder scans also completed.
+- The run emitted existing non-fatal linter warnings in Rights.Detailed; no build or guard failed. Section 28 is closed at the bounded historical-source model scope. This does not establish current-law currency, complete doctrinal interpretation, statutory implementation or factual compliance.
