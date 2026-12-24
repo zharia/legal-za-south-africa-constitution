@@ -555,6 +555,34 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 42(6) must preserve mutually exclusive seat alternatives and both section 76 cross-references")
+        if row["section"] == "69" and row["clause_path"] == "1.1":
+            required = {
+                "Section69UniversalEvidencePowers",
+                "Section69UniversalEvidencePowers.compliant",
+                "section69_1_a_every_person_is_within_summons_authority",
+                "Section69PowerExercise",
+                "Section69PowerExercise.valid",
+                "section69_1_permissive_powers_need_not_be_exercised",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 69(1)(a) must cover all persons and preserve permissive modality")
+        if row["section"] == "69" and row["clause_path"] == "1.2":
+            required = {
+                "Section69UniversalEvidencePowers",
+                "Section69UniversalEvidencePowers.compliant",
+                "section69_1_b_every_person_or_institution_is_within_report_authority",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 69(1)(b) must cover persons and institutions")
+        if row["section"] == "69" and row["clause_path"] == "1.4":
+            required = {
+                "Section69SubmissionKind",
+                "Section69UniversalEvidencePowers",
+                "Section69UniversalEvidencePowers.compliant",
+                "section69_1_d_every_interested_person_or_institution_is_within_receipt_authority",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 69(1)(d) must preserve all interested submitter classes and submission kinds")
         if row["section"] == "59" and row["clause_path"] == "1.1":
             required = {
                 "Section59UniversalPublicInvolvement",
