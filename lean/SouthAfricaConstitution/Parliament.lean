@@ -5910,7 +5910,11 @@ structure Section75CouncilVote where
   tieResolvedByPresidingDelegate : Prop
 
 def Section75CouncilVote.quorumSatisfied (v : Section75CouncilVote) : Prop :=
-  v.oneVotePerDelegate ∧ v.delegatesPresent * 3 ≥ v.totalDelegates
+  v.oneVotePerDelegate ∧
+  v.totalDelegates > 0 ∧
+  v.delegatesPresent ≤ v.totalDelegates ∧
+  v.delegatesPresent * 3 ≥ v.totalDelegates ∧
+  v.votesFor + v.votesAgainst ≤ v.delegatesPresent
 
 def Section75CouncilVote.passed (v : Section75CouncilVote) : Prop :=
   v.votesFor > v.votesAgainst ∨
@@ -6588,11 +6592,15 @@ theorem section75_vote_uses_delegate_quorum_and_majority
     (v : Section75CouncilVote)
     (hQuorum : v.quorumSatisfied)
     (hPassed : v.passed) :
-    v.oneVotePerDelegate ∧ v.delegatesPresent * 3 ≥ v.totalDelegates ∧
+    v.oneVotePerDelegate ∧ v.totalDelegates > 0 ∧
+    v.delegatesPresent ≤ v.totalDelegates ∧
+    v.delegatesPresent * 3 ≥ v.totalDelegates ∧
+    v.votesFor + v.votesAgainst ≤ v.delegatesPresent ∧
     (v.votesFor > v.votesAgainst ∨
       (v.votesFor = v.votesAgainst ∧ v.tieResolvedInFavour ∧
-        v.tieResolvedByPresidingDelegate)) :=
-  ⟨hQuorum.1, hQuorum.2, hPassed⟩
+        v.tieResolvedByPresidingDelegate)) := by
+  exact ⟨hQuorum.1, hQuorum.2.1, hQuorum.2.2.1, hQuorum.2.2.2.1,
+    hQuorum.2.2.2.2, hPassed⟩
 
 theorem section75_reconsideration_takes_ncop_amendments_into_account
     (p : Section75OrdinaryBillProcess) (h : p.valid)
