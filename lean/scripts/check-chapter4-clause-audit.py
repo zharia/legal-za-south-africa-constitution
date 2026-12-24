@@ -71,6 +71,21 @@ def main() -> None:
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
             fail(f"line {line}: operative rule and limitations are mandatory")
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
+        if row["section"] == "42" and row["clause_path"] == "5":
+            required = {
+                "PresidentialExtraordinarySummoning",
+                "PresidentialExtraordinarySummoning.valid",
+                "section42_5_preserves_permissive_may",
+                "section42_5_authorises_extraordinary_sitting",
+                "section42_5_summoning_available_at_any_time",
+                "section42_5_special_business_purpose",
+                "PresidentialSummoningExercise",
+                "PresidentialSummoningExercise.constitutionallyPermitted",
+                "section42_5_nonexercise_countermodel",
+                "section42_5_nonexercise_is_constitutionally_permitted",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 42(5) must preserve permissive authority and non-compulsory exercise")
         if row["section"] == "42" and row["clause_path"] == "6":
             required = {
                 "ParliamentSeatDetermination",
