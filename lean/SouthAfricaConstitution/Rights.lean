@@ -1389,7 +1389,7 @@ theorem section38_integrated_case_requires_appropriate_relief
     {Actor : Type} (c : Section38GroundedEnforcementCase Actor)
     (h : c.compliant) :
     c.remedy.appropriate :=
-  h.2.2
+  h.2
 
 theorem section38_integrated_remedy_requires_need_and_tailoring
     {Actor : Type} (c : Section38GroundedEnforcementCase Actor)
