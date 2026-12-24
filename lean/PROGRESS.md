@@ -6736,3 +6736,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Tightened the caretaker competence interval: it begins on the exact day of dissolution or term expiry and continues through the day before polling for the successor. Added a start-day equality theorem and a countermodel rejecting a one-day delayed commencement.
 - Updated the section 49(4) audit and remediation rows and added a Chapter 4 CI guard for the new proof anchors. The provision remains PARTIAL/HISTORICAL_SOURCE_ONLY pending day-count conventions, overlapping triggers, other caretaker-period limits, factual polling dates and legal review.
 - Code commits: `4e27a0050462e4e47c68e731a2e1155031ddb827`, `89f5d2647b49d532ec3af654b3768bfa879fa747`; audit `40525bbb34e1be4007be17bc5d347a0a8c2bd8f5`; queue `8eb32a9844e4d5034e48581a724b813ebb66896c`; checker `e330267214dddad7a490726f2c02e7626f0c2794`. Exact-head CI pending.
+
+
+## Section 49 exact-head verification result
+
+- Exact-head whole-project Lean CI passed on `e330267214dddad7a490726f2c02e7626f0c2794` (run `51657150047`). This run includes the split section 49(3) deadlines, exact section 49(4) caretaker start/end model, synchronized audit/queue and Chapter 4 checker; all required verification steps completed successfully.
+- The later commits `2add211f5f4e8c4e3db3f19db7965571d4dbe555` (progress) and `7e97f28e9d82a5b7141ae4bdac43cfb6481b7d6c` (handoff) are documentation-only. No subsequent code or audit semantics were changed.
