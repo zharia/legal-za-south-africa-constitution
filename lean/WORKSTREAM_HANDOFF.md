@@ -232,3 +232,9 @@ The Constitution is complete only when all operative constitutional text and sch
 - Section 6(5) has been expanded from Boolean duty flags to typed universal duties over the amended official-language list, Khoi/Nama/San languages, commonly used community languages and religious-purpose languages. Separate proofs and countermodels preserve promotion, condition-creation and ensuring-respect as distinct acts.
 - The section 6 audit and all fourteen remediation queue records are synchronized. Code, audit, checker and queue commits are recorded in `PROGRESS.md`. Exact-head CI remains pending.
 - Continue the section 6 source audit across subsections (1)–(5), especially the Eighteenth Amendment's amended list and deleted sign-language limb, commencement/erratum chronology, state measures, national/provincial language-use constraints, municipal resident considerations, parity/equitable treatment and Language Board institutional obligations. Do not promote any PARTIAL row to MODELLED merely because a type or theorem exists: external current-law and evidential gaps must be genuinely bounded or resolved.
+
+
+## Section 6(4) continuation
+
+- Section 6(4) now quantifies legislative and other measures across the national government and all nine provincial governments for each official language. Parity and equitable treatment are separately universal across all official languages, including South African Sign Language.
+- Countermodels show that omission for one government/language pair, or exclusion of one official language from either universal treatment duty, defeats compliance. The section 6 audit and remediation queue have been synchronized; exact-head CI is pending.
