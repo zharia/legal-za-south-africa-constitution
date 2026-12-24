@@ -6395,6 +6395,8 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated the section 39(3) audit row, queue row, targeted review log and Chapter 2 checker. The row remains PARTIAL/HISTORICAL_SOURCE_ONLY because recognition/conferment, the relevant unit of extent, consistency doctrine, conflicts, horizontal application, remedies, precedent and facts remain external.
 - Code commit: `8050e2ead1834ea2e9ff0b05b2fa2775038488e8`;
 - First section 38/39 compile exposed two type-shape errors: a proof-valued equality field was mistakenly used as a proposition in the case predicate, and the section 39 extent theorem treated a proof term as a type. Corrected the case predicate to use its two actual obligations while retaining the structural equality invariant, and made the extent theorem apply the stored proof directly. Correction commit: `d1cf2a351d3035842738e49d17adcb18bb395ab6`; exact-head re-verification pending.
+- Exact-head CI on the section 38/39 increment exposed one remaining projection error: the integrated case's remedy predicate is an implication, not a nested conjunction. Corrected the theorem to apply the implication directly. Correction commit: `15cbca65d80bf3ae907f109243f082f0d6071b32`; re-verification pending.
+
  audit `1b7cc9260ed3f6445e53259395faecea155cddbb`; queue `587bd826065f47a283f7eeef3b997440bc8993a2`; review log `f3c2abe8e48c6c33501452ac73d301d1af55f75d`; checker `5fa4a0228c2b859a1c50bd5e2ca9a349526fe892`. Exact-head CI is pending.
 
 ## 24 December 2026 — Chapter 2, section 38: integrated enforcement and remedy
