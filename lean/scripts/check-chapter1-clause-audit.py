@@ -122,6 +122,9 @@ def main() -> None:
             },
             ("3", "36"): {
                 "CitizenshipLegislationDuty.discharge",
+                "CitizenshipFramework.nationalLegislationDuty",
+                "CitizenshipFramework.complete",
+                "section3_complete_framework_preserves_all_four_rules",
                 "section3_3_requires_all_three_legislative_subjects",
                 "section3_legislation_must_cover_acquisition_loss_restoration",
                 "section3_3_omits_acquisition_countermodel",
