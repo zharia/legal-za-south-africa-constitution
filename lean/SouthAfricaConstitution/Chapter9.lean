@@ -698,7 +698,7 @@ theorem section190_election_management_and_fairness
     (e : ElectoralCommissionFunctions) (h : e.compliant) :
     e.managesNationalProvincialAndMunicipalElections ∧
     e.ensuresFreeAndFairElections ∧ e.declaresResultsWithinStatutoryPeriod := by
-  exact ⟨h.1, h.2.1, h.2.2.1⟩
+  exact ⟨h.1, h.2.1, h.2.2⟩
 
 /-- Section 190(1): the statutory period must be as short as reasonably
 possible, in addition to being prescribed and observed. -/
