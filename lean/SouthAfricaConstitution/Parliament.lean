@@ -7225,11 +7225,12 @@ structure Section76BillMediation where
   billLapses : Prop
 
 def Section76BillMediation.valid (m : Section76BillMediation) : Prop :=
-  m.daysInMediation ≤ 30 ∧
+  (m.mediationCommitteeAgreed → m.daysInMediation ≤ 30) ∧
   (¬ m.mediationCommitteeAgreed →
-    (if m.originatedInNationalAssembly then
-      m.billLapses ∨ m.nationalAssemblyRepassesWithTwoThirds
-     else m.billLapses)) ∧
+    (30 ≤ m.daysInMediation →
+      if m.originatedInNationalAssembly then
+        (m.billLapses ↔ ¬ m.nationalAssemblyRepassesWithTwoThirds)
+      else m.billLapses)) ∧
   (m.mediationCommitteeAgreed →
     match m.outcome with
     | .nationalAssemblyVersion =>
@@ -7427,12 +7428,35 @@ theorem section76_special_route_threshold_depends_on_mediation_stage
 
 theorem section76_mediation_time_limit_and_fallback
     (m : Section76BillMediation) (h : m.valid) :
-    m.daysInMediation ≤ 30 ∧
+    (m.mediationCommitteeAgreed → m.daysInMediation ≤ 30) ∧
     (¬ m.mediationCommitteeAgreed →
-      (if m.originatedInNationalAssembly then
-        m.billLapses ∨ m.nationalAssemblyRepassesWithTwoThirds
-       else m.billLapses)) :=
+      (30 ≤ m.daysInMediation →
+        if m.originatedInNationalAssembly then
+          (m.billLapses ↔ ¬ m.nationalAssemblyRepassesWithTwoThirds)
+        else m.billLapses)) :=
   ⟨h.1, h.2.1⟩
+
+/-- Under section 76(1)(e), the 30-day deadline is triggered by failure
+to agree within the period. An Assembly-originated Bill then lapses unless
+the Assembly again passes it with a two-thirds supporting vote. -/
+theorem section76_1_e_deadline_requires_lapse_unless_two_thirds
+    (m : Section76BillMediation) (h : m.valid)
+    (hAssemblyOrigin : m.originatedInNationalAssembly = true)
+    (hNoAgreement : ¬ m.mediationCommitteeAgreed)
+    (hDeadline : 30 ≤ m.daysInMediation) :
+    m.billLapses ↔ ¬ m.nationalAssemblyRepassesWithTwoThirds :=
+  h.2.1 hNoAgreement hDeadline
+
+/-- Under section 76(2)(e), a Council-originated Bill lapses after the
+Mediation Committee fails to agree within 30 days; there is no Assembly
+two-thirds escape route in this subsection. -/
+theorem section76_2_e_council_originated_bill_lapses_after_deadline
+    (m : Section76BillMediation) (h : m.valid)
+    (hCouncilOrigin : m.originatedInNationalAssembly = false)
+    (hNoAgreement : ¬ m.mediationCommitteeAgreed)
+    (hDeadline : 30 ≤ m.daysInMediation) :
+    m.billLapses :=
+  h.2.1 hNoAgreement hDeadline
 
 inductive MoneyBillSubject where
   | appropriation
