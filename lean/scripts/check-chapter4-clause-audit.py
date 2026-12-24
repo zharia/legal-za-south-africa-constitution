@@ -343,6 +343,50 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 76(2)(e) must preserve unconditional Council-originated lapse")
+        if row["section"] == "76" and row["clause_path"] in {
+            "1", "1.4", "1.4.1", "1.4.2", "1.4.3",
+            "1.6", "1.7", "1.8", "1.9", "1.10",
+            "2", "2.4", "2.4.1", "2.4.2", "2.4.3",
+            "2.6", "2.7", "2.8", "2.9",
+        }:
+            common = {
+                "MediatedBillVersion",
+                "Section76BillMediation.outcomeRule",
+                "section76_mediation_outcome_routes_preserve_lapse_and_assent_conditions",
+            }
+            required_by_clause = {
+                "1": common | {
+                    "section76_1_f_i_assembly_version_requires_council_pass_or_fallback",
+                    "section76_1_g_j_council_version_requires_assembly_pass_or_fallback",
+                    "section76_1_h_j_alternative_version_requires_both_houses_or_fallback",
+                    "section76_1_failed_mediation_outcome_without_lapse_or_fallback_is_invalid",
+                },
+                "1.4": common,
+                "1.4.1": common,
+                "1.4.2": common,
+                "1.4.3": common,
+                "1.6": common | {"section76_1_f_i_assembly_version_requires_council_pass_or_fallback"},
+                "1.7": common | {"section76_1_g_j_council_version_requires_assembly_pass_or_fallback"},
+                "1.8": common | {"section76_1_h_j_alternative_version_requires_both_houses_or_fallback"},
+                "1.9": common | {"section76_1_f_i_assembly_version_requires_council_pass_or_fallback", "section76_1_h_j_alternative_version_requires_both_houses_or_fallback"},
+                "1.10": common | {"section76_1_g_j_council_version_requires_assembly_pass_or_fallback", "section76_1_h_j_alternative_version_requires_both_houses_or_fallback"},
+                "2": common | {
+                    "section76_2_g_assembly_amended_version_requires_council_pass",
+                    "section76_2_f_i_council_version_fails_if_assembly_does_not_pass",
+                    "section76_2_h_i_alternative_version_requires_both_house_passes",
+                    "section76_2_assembly_amended_version_council_passes_is_valid",
+                },
+                "2.4": common,
+                "2.4.1": common,
+                "2.4.2": common,
+                "2.4.3": common,
+                "2.6": common | {"section76_2_f_i_council_version_fails_if_assembly_does_not_pass"},
+                "2.7": common | {"section76_2_g_assembly_amended_version_requires_council_pass"},
+                "2.8": common | {"section76_2_h_i_alternative_version_requires_both_house_passes"},
+                "2.9": common | {"section76_2_f_i_council_version_fails_if_assembly_does_not_pass", "section76_2_h_i_alternative_version_requires_both_house_passes"},
+            }
+            if not required_by_clause[row["clause_path"]].issubset(set(declarations)):
+                fail(f"line {line}: section 76 mediation outcome route is missing its clause-specific model/proof anchors")
         if row["section"] == "75" and row["clause_path"] in {"2", "2.1", "2.2", "2.3"}:
             required = {
                 "Section75CouncilVote.quorumSatisfied",
