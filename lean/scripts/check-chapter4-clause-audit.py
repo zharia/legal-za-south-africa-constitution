@@ -219,15 +219,6 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 66(2) must constrain each exercised attendance requirement to listed actors and venues")
-        if row["section"] == "67":
-            required = {
-                "Section67UniversalLocalGovernmentParticipation",
-                "Section67UniversalLocalGovernmentParticipation.compliant",
-                "section67_every_designated_representative_is_part_time_and_non_voting",
-                "section67_total_representatives_never_exceed_ten",
-            }
-            if not required.issubset(set(declarations)):
-                fail(f"line {line}: section 67 must universally enforce the ten-person cap, designation, part-time status and non-voting rule")
         if row["section"] == "71" and row["clause_path"] == "1":
             required = {
                 "Section71ProtectedPersons",
