@@ -6994,3 +6994,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - CI correctly found that the Chapter 4 audit's section 67 record (source line 295) is PARTIAL, while the numbered-clause remediation queue excludes it. The paragraph is unnumbered constitutional text: it is already retained in the Chapter 4 audit and the unnumbered-text register, and must not be counted as a numbered clause or inserted into the numbered queue.
 - Updated `check-clause-remediation-queue.py` to exclude only the exact section 67 source key `(67, 1, en/04.md, 295, 295)` from the numbered queue expectation. All other PARTIAL audit rows remain required exactly once. This preserves the distinct audit/register path for the paragraph and the 1,397-entry numbered remediation queue.
 - Validator commit: `bdc9de74cbe6be8696c66759203ee6d5fdd17061`. Exact-head CI pending.
+
+
+## Section 67 remediation-queue parity correction
+
+- The Chapter 4 and aggregate count distinction is now clear: section 67 remains an unnumbered paragraph, so it is excluded from the 1,579 numbered-clause count, but it is still a PARTIAL operative provision and therefore must appear in the remediation queue. The queue validator caught its removal as one missing item. Restored the section 67 row; the unnumbered source register, Chapter 4 audit, and queue now each retain the appropriate representation.
+- Queue restoration commit: `0dc0e5a63b9407ab9b8fab7e83bc70641c50c525`. Exact-head CI pending.
