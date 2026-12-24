@@ -562,3 +562,7 @@ For every increment, preserve the sequence: source review → model and counterm
 
 - Section 3(1)–(3) exact-head CI passed on `6be23355864b8fd0e35f4c241ed30004cb62ca4a` (run `51687088479`): common citizenship status, citizen-only equality and acquisition/loss/restoration legislation duties verified.
 - Section 35(1)(a)–(b): added an arrested-person silence projection and explicit prompt-notice model with separate proofs/countermodels for omission of the right notice, consequences notice and promptness. Code `59aeb99d47b05e976b6a52fdc4db868f098cd0aa`; audit `a0617da49df8325702d9f6a7761fc8ca9fb16698`; queue `a91c197287d616c0c59a491f99f9f52aa71dc96a`; checker `34a507c11c7ed84fc58aa33daf4c42d7996bc0f6`. Exact-head CI pending.
+
+
+- Section 35(1)(a)–(b) code-head CI passed on `59aeb99d47b05e976b6a52fdc4db868f098cd0aa` (run `51687236808`). Audit/queue/checker synchronization was subsequently completed.
+- Section 35(1)(c) now prohibits compelled confessions/admissions where usable in evidence, with a negative countermodel and a positive non-usable-statement boundary witness. Code `c9858b712d7c6ca5517ef8de690aec9ee9103e6e`; audit `ee91ba26e083ad0199a773e307d6e0df0269c793`; queue `760279076eb33639fc935978610d224568cc39f4`; checker `f9dcdaf9323756f582a6ea876fe408eca1eded68`. Exact-head CI pending.
