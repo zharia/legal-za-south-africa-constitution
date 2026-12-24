@@ -6099,6 +6099,91 @@ theorem section35_3_d_trial_must_conclude_without_unreasonable_delay :
   simp [Section35AccusedTrialDelay.compliant,
     section35_3_d_unreasonable_conclusion_delay_countermodel]
 
+/-- Section 35(3)(e): every accused person must be able to be
+present when tried. -/
+structure Section35AccusedTrialPresence (Person : Type) where
+  accused : Person → Prop
+  mayBePresentAtTrial : Person → Prop
+
+def Section35AccusedTrialPresence.compliant
+    {Person : Type} (p : Section35AccusedTrialPresence Person) : Prop :=
+  ∀ person, p.accused person → p.mayBePresentAtTrial person
+
+theorem section35_3_e_every_accused_person_may_be_present_at_trial
+    {Person : Type} (p : Section35AccusedTrialPresence Person)
+    (h : p.compliant) (person : Person) (hAccused : p.accused person) :
+    p.mayBePresentAtTrial person :=
+  h person hAccused
+
+def section35_3_e_excluded_accused_countermodel :
+    Section35AccusedTrialPresence Unit where
+  accused := fun _ => True
+  mayBePresentAtTrial := fun _ => False
+
+theorem section35_3_e_presence_is_required :
+    ¬ section35_3_e_excluded_accused_countermodel.compliant := by
+  simp [Section35AccusedTrialPresence.compliant,
+    section35_3_e_excluded_accused_countermodel]
+
+/-- Section 35(3)(f): each accused person may choose and be represented by
+a legal practitioner and must be informed promptly of this right. -/
+structure Section35AccusedPractitionerChoice (Person : Type) where
+  accused : Person → Prop
+  mayChooseLegalPractitioner : Person → Prop
+  mayBeRepresentedByLegalPractitioner : Person → Prop
+  informedPromptlyOfRight : Person → Prop
+
+def Section35AccusedPractitionerChoice.compliant
+    {Person : Type} (r : Section35AccusedPractitionerChoice Person) : Prop :=
+  ∀ person, r.accused person →
+    r.mayChooseLegalPractitioner person ∧
+    r.mayBeRepresentedByLegalPractitioner person ∧
+    r.informedPromptlyOfRight person
+
+theorem section35_3_f_every_accused_person_has_practitioner_choice_representation_and_prompt_notice
+    {Person : Type} (r : Section35AccusedPractitionerChoice Person)
+    (h : r.compliant) (person : Person) (hAccused : r.accused person) :
+    r.mayChooseLegalPractitioner person ∧
+      r.mayBeRepresentedByLegalPractitioner person ∧
+      r.informedPromptlyOfRight person :=
+  h person hAccused
+
+def section35_3_f_missing_practitioner_choice_countermodel :
+    Section35AccusedPractitionerChoice Unit where
+  accused := fun _ => True
+  mayChooseLegalPractitioner := fun _ => False
+  mayBeRepresentedByLegalPractitioner := fun _ => True
+  informedPromptlyOfRight := fun _ => True
+
+theorem section35_3_f_choice_is_required :
+    ¬ section35_3_f_missing_practitioner_choice_countermodel.compliant := by
+  simp [Section35AccusedPractitionerChoice.compliant,
+    section35_3_f_missing_practitioner_choice_countermodel]
+
+def section35_3_f_missing_representation_countermodel :
+    Section35AccusedPractitionerChoice Unit where
+  accused := fun _ => True
+  mayChooseLegalPractitioner := fun _ => True
+  mayBeRepresentedByLegalPractitioner := fun _ => False
+  informedPromptlyOfRight := fun _ => True
+
+theorem section35_3_f_representation_is_required :
+    ¬ section35_3_f_missing_representation_countermodel.compliant := by
+  simp [Section35AccusedPractitionerChoice.compliant,
+    section35_3_f_missing_representation_countermodel]
+
+def section35_3_f_late_notice_countermodel :
+    Section35AccusedPractitionerChoice Unit where
+  accused := fun _ => True
+  mayChooseLegalPractitioner := fun _ => True
+  mayBeRepresentedByLegalPractitioner := fun _ => True
+  informedPromptlyOfRight := fun _ => False
+
+theorem section35_3_f_practitioner_right_notice_must_be_prompt :
+    ¬ section35_3_f_late_notice_countermodel.compliant := by
+  simp [Section35AccusedPractitionerChoice.compliant,
+    section35_3_f_late_notice_countermodel]
+
 
 
 /-- Section 35(4): information required by section 35 must be communicated
