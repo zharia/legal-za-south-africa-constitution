@@ -6232,3 +6232,15 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added projection theorems for the distinct entitlements and countermodels showing that alternative care on removal, basic health-care services, and protection from neglect cannot be inferred from neighbouring rights or silently omitted.
 - Updated the Chapter 2 audit rows for section 28(1), (a)–(e), strengthened the Chapter 2 audit checker to require the new model/proof anchors, and synchronized all 16 section 28 remediation-queue records. The section remains PARTIAL / HISTORICAL_SOURCE_ONLY: the formal model now states the source-level entitlements more precisely but does not settle care placement law, service adequacy, protection thresholds, labour standards, statutory implementation, authority, current-law concordance or factual application.
 - Code commit: `b64780afa14bb58f1b882a4ba647fce4170a40f2`; checker: `abbf8ecd63bd22dade1ed5ef884fd0322d7558d8`; audit: `0c3cc79f49fb8ebf2596d1ecaa958d5943b058a8`; queue: `84cc5d87e31daf12641bd4976d1a4ec85fa2411c`. Exact-head whole-project CI is pending.
+
+
+## 24 December 2026 — Section 27 exact-head verification
+
+- Exact-head whole-project Lean CI and all repository guards passed on `cbcdecb3d07e23ff9a2b523604ea016d8b0b55bc` (run `51611710277`). All 37 Lean targets built; the Chapter 2 checker validated 107 MODELLED / 132 PARTIAL; the 1,943-record canonical register and generated report reproduced; and the 1,443-row PARTIAL remediation queue matched the audit exactly.
+- The verified model keeps the four universal access rights separate, social assistance conditional, the four implementation predicates separate for every included access right, and emergency medical treatment outside the progressive-realisation duty. All six section 27 rows remain HISTORICAL_SOURCE_ONLY.
+
+## 24 December 2026 — Chapter 2, section 28: children's rights and safeguards
+
+- Added direct proofs and countermodels for the work/services age and risk limbs; detention as last resort and shortest appropriate period; retained sections 12/35 rights, separation and age-appropriate conditions; state-funded legal representation where substantial injustice would otherwise result; direct use/protection during armed conflict; and the under-18 definition.
+- The universal catalogue represents thirteen distinct rights for every child; the best-interests principle remains conditional on the matter concerning a child. All sixteen section 28 audit records are now MODELLED / HISTORICAL_SOURCE_ONLY; the review log, clause audit and checker have been updated. The canonical coverage register, queue, aggregate guard and report have been updated to 192 MODELLED / 1,428 PARTIAL / 80 UNASSESSED overall, with Chapter 2 at 123 MODELLED / 116 PARTIAL and 1,427 PARTIAL queue rows.
+- Lean verification of the section 28 code is pending exact-head CI. Child-protection statutes, criminal procedure, armed-conflict law, best-interests weighting, age-specific risk, binding precedent and factual compliance remain external.
