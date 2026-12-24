@@ -540,3 +540,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 35(1)(d) now proves promptness, ordinary 48-hour and exceptional first-court-day branches separately, with three countermodels. Audit/queue/checker synchronized. Code `677f1922b51a74cbbbc0d7e9202a390f3570fe64`; audit `34d9a7eaab8cbc1bbdb76131163a3748c512f948`; queue `6b4d47eb6d9318f38b50fadc1ee7e45a3a349ae6`; checker `4169bd37923fb53c02cabc97fe66120ef7fae23b`. Exact-head CI pending.
+
+
+- Chapter 1 audit repair: removed the parent `CitizenshipFramework.complete` conjunction from the section 3(3) clause-specific audit row; retained all exact legislative-duty declarations and omission countermodels. Audit `d26a7ec2ca0ca44e8c099e27b80a13ece0de469e`; queue `780a978388507245a4aedef5fb1ca26ffd4ae432`; exact-head CI pending.
