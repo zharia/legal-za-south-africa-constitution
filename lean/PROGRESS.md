@@ -6670,3 +6670,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Refined section 52(5) so the Assembly's power to elect additional presiding officers remains permissive. The qualifications (elected from among members and assisting both principal officers) attach only if the power is exercised. A non-exercise countermodel confirms that additional officers need not exist.
 - Updated the section 52(4) and (5) audit/queue rows and Chapter 4 checker guards. The English heading is still correctly treated by the source index as a misnumbered heading for canonical section 52; the audit uses the canonical provision reference.
 - Code commit: `3ea210112b93c2954fa80ff26f1e515629756705`; audit `ddd3e689c5ac7dbf6ec37f279fd0f20ece646717`; queue `603d55d2398485499a9aad6d8d33bc1029cab8c6`; checker `f8193bfeb1c63c310af5e0ba7b489ee76b52c549`. Exact-head CI pending.
+
+
+## 24 December 2026 — Chapter 4, section 54: universal non-member executive participation
+
+- Added a universal model over all non-member Cabinet members and non-member Deputy Ministers, alongside the President's separate participation entitlement. The model distinguishes permission to attend/speak from actual exercise, conditions exercised participation on compliance with Assembly rules and orders, and prohibits voting for each participant class.
+- Added a countermodel rejecting a purported vote by a non-member Cabinet member. Preserved the existing simpler section 54 model as a direct source projection.
+- Added the unnumbered section 54 operative sentence as a first-class Chapter 4 audit and remediation item. Chapter 4 now expects 322 audited provisions, including unnumbered text at sections 48 and 54; the global 1,579 numbered-clause count remains separately validated.
+- Updated Chapter 4 audit, queue and checker. Code commit: `b19ccda8f4096db0e748d7f6e2d9e2087ca2379b`; audit `c7b085ae1fed0dc4f671683f29fe9451d5fdb144`; queue `30aabe869d7a36956d07a0f30278c508624eb901`; checker `34778b9a31c7cf3c872faff6019bfab8533ee72c`. Exact-head CI pending.
