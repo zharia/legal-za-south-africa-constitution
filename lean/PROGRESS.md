@@ -6519,3 +6519,17 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated the section 46(1) audit row, matching queue row and Chapter 4 checker. The record remains PARTIAL/HISTORICAL_SOURCE_ONLY pending electoral-system design, current legislation, election facts and legal review.
 - Code commit: `376cb6b237a636b662d50c0dc288ae2c455ee9c7`; audit `53bf758b7fb7383a95b6dc818b0b7471484740b2`; queue `4c0d285e6d0e455430a7f8d19f2f1293bfa1ffb8`; checker `5de2de0fa2480a1befdc6a9c370348c27b7a4781`. Exact-head CI pending.
 - The generated coverage report also had a stale Chapter 2 aggregate line; corrected the summary to 153 MODELLED / 86 PARTIAL. Report correction: `d8ee838acd2bc3d98e8716a54a112295f9825b4e`.
+
+
+## 24 December 2026 — Chapter 4, section 47(1)(e): cumulative criminal-disqualification conditions
+
+- Expanded the criminal-disqualification predicate into six separately proved conditions: conviction after commencement; imprisonment exceeding 12 months; no option of a fine; conviction in the Republic or foreign conduct that would be an offence in the Republic; appeal determination or expiry of appeal time; and the five-year sunset after sentence completion.
+- Added a countermodel showing that a foreign conviction does not trigger the disqualification where the underlying conduct would not have been an offence in the Republic. This preserves the territorial/equivalence qualification rather than treating every foreign conviction as disqualifying.
+- Updated the section 47(1)(e) audit row, corresponding queue row and Chapter 4 checker. The row remains PARTIAL/HISTORICAL_SOURCE_ONLY pending sentence aggregation, legal meaning of the statutory terms, pardon/transitional issues, precedent and factual classification.
+- Code commit: `180f699749ee29255521159ca9190acb9d886ba3`; audit `0ac8aac781d60aee5bc4d47df535a43bcb8028d0`; queue `064eceec151409ece2d43d75158ea601433eb84d`; checker `431237c24686c28f9a1e51f3f81085bb61ff39bc`. Exact-head CI pending.
+
+## 24 December 2026 — Chapter 4, section 46: integrated membership formula and range countermodels
+
+- Section 46(2) now has an operational abstract formula application linked to actual Assembly membership; a compliant formula output must match the composition and remain within the 350–400 range. A mismatch countermodel rejects divergence. Code `e44034df96b00ab77dc6b01f2129bd4f041e95fe`; audit `c21d7dd906cbb863c430b8786ac86a04f51cc47b`; queue `57596db76cad0dc778e5fe1e0340b62c747a5f99`; checker `27559dc58a72ae37ed7d30775a19a675708a8387`.
+- Section 46(1) now has countermodels rejecting both 349 and 401 member Assemblies, alongside the 350–400 bounds and separate minimum voting-age rule. Code `376cb6b237a636b662d50c0dc288ae2c455ee9c7`; audit `53bf758b7fb7383a95b6dc818b0b7471484740b2`; queue `4c0d285e6d0e455430a7f8d19f2f1293bfa1ffb8`; checker `5de2de0fa2480a1befdc6a9c370348c27b7a4781`.
+- The generated coverage report now records Chapter 2 at 153 MODELLED / 86 PARTIAL and all numbered clause audits at 182 MODELLED / 1,397 PARTIAL. This count update reflects source-bounded models only; every audit remains HISTORICAL_SOURCE_ONLY. Report `f6de15801e66f027cb880d44ae5b6df39652729c`; generator `79cdd0d12fc488490577a1d37f9837fbd91a8bb3` plus aggregate-count correction `[latest generator commit]`.
