@@ -5277,6 +5277,7 @@ theorem section33_review_route_is_mandatory :
   intro h
   have hRoute := h.2.1
   simp [AdministrativeJusticeImplementation.hasQualifiedReviewRoute] at hRoute
+  exact hRoute
 
 def section33_unqualified_tribunal_countermodel : AdministrativeJusticeImplementation where
   nationalLegislationEnacted := True
@@ -5293,6 +5294,7 @@ theorem section33_tribunal_route_requires_appropriateness :
   intro h
   have hRoute := h.2.1
   simp [AdministrativeJusticeImplementation.hasQualifiedReviewRoute] at hRoute
+  exact hRoute
 
 def section33_nonindependent_tribunal_countermodel : AdministrativeJusticeImplementation where
   nationalLegislationEnacted := True
@@ -5309,6 +5311,7 @@ theorem section33_tribunal_route_requires_independence :
   intro h
   have hRoute := h.2.1
   simp [AdministrativeJusticeImplementation.hasQualifiedReviewRoute] at hRoute
+  exact hRoute
 
 def section33_nonimpartial_tribunal_countermodel : AdministrativeJusticeImplementation where
   nationalLegislationEnacted := True
@@ -5325,6 +5328,7 @@ theorem section33_tribunal_route_requires_impartiality :
   intro h
   have hRoute := h.2.1
   simp [AdministrativeJusticeImplementation.hasQualifiedReviewRoute] at hRoute
+  exact hRoute
 
 def section33_no_state_duty_countermodel : AdministrativeJusticeImplementation where
   nationalLegislationEnacted := True
