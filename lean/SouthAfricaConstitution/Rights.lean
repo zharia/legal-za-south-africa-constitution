@@ -574,6 +574,70 @@ theorem completeSection7MatrixHasExactly108UniqueAssessments
     simp [allSection7RightDutyPairs, allBillOfRights, section7StateDuties]),
     h.2.2.1⟩
 
+/-- The constitutional rule itself is total over all 27 principal rights and
+four State duties. Each pair carries its own context/evidence assessment;
+the framework does not assert that every duty is engaged for every right.
+The assessment data are explicit external inputs, while the conditional
+inference rule is part of the source-bounded formalisation. -/
+structure Section7DutyFramework where
+  assessmentFor : Right → StateDuty → Section7DutyEvidenceAssessment
+  assessmentsPreserveTheirRightAndDuty :
+    ∀ right, right ∈ allBillOfRights →
+      ∀ duty, duty ∈ section7StateDuties →
+        (assessmentFor right duty).right = right ∧
+        (assessmentFor right duty).duty = duty
+
+def Section7DutyFramework.complete (f : Section7DutyFramework) : Prop :=
+  f.assessmentsPreserveTheirRightAndDuty
+
+/-- For each of the 108 right/duty pairs, a duty-specific conclusion follows
+only when that duty is contextually engaged and evidence supports its own
+criterion. No duty is inferred merely from the existence of a right. -/
+theorem section7_framework_derives_only_contextually_engaged_supported_duties
+    (f : Section7DutyFramework) (hComplete : f.complete)
+    (right : Right) (hRight : right ∈ allBillOfRights)
+    (duty : StateDuty) (hDuty : duty ∈ section7StateDuties)
+    (hEngaged : (f.assessmentFor right duty).contextualDutyEngaged)
+    (hEvidence : (f.assessmentFor right duty).evidenceSupportsCriterion) :
+    (f.assessmentFor right duty).content.dischargeCriterion duty := by
+  let assessment := f.assessmentFor right duty
+  have hPair := hComplete right hRight duty hDuty
+  have hCriterion :=
+    section7_applicable_duty_evidence_supports_its_own_criterion
+      assessment hEngaged hEvidence
+  change assessment.content.dischargeCriterion assessment.duty at hCriterion
+  rw [hPair.2] at hCriterion
+  exact hCriterion
+
+/-- The 108-pair domain is retained as a total right/duty input space; it
+does not mean all 108 contextual duties are simultaneously engaged. -/
+theorem section7_framework_domain_has_108_pairs :
+    allSection7RightDutyPairs.length = 108 :=
+  section7_right_duty_matrix_has_108_cells
+
+/-- Evidence in support of a criterion, without contextual engagement, is
+insufficient to infer that the duty applies or is discharged. -/
+def section7_evidence_without_contextual_engagement : Section7DutyEvidenceAssessment where
+  right := .equality
+  duty := .respect
+  content :=
+    { noUnjustifiedStateInterference := False
+      reasonableProtectionAgainstPrivateInterference := False
+      rightsAwarenessAndEducationMeasures := False
+      positiveMeasuresToRealiseTheRight := False }
+  contextualDutyEngaged := False
+  evidenceSupportsCriterion := True
+  evidenceEntailsDutyCriterion := by
+    intro hEngaged
+    cases hEngaged
+
+theorem section7_evidence_alone_does_not_entail_duty_criterion :
+    section7_evidence_without_contextual_engagement.evidenceSupportsCriterion ∧
+    ¬ section7_evidence_without_contextual_engagement.contextualDutyEngaged ∧
+    ¬ section7_evidence_without_contextual_engagement.content.dischargeCriterion
+      section7_evidence_without_contextual_engagement.duty := by
+  exact ⟨True.intro, by decide, by decide⟩
+
 
 /-- Link a right to its principal constitutional section. -/
 def sectionOf : Right → Nat
