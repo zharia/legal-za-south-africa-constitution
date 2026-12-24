@@ -489,58 +489,111 @@ def CitizenshipLegislationDuty.discharge
     (d : CitizenshipLegislationDuty) : Prop :=
   d.providesForAcquisition ∧ d.providesForLoss ∧ d.providesForRestoration
 
-/-- Section 3: one common South African citizenship. Equality is
-expressed pairwise over the citizen domain, rather than as an unstructured
-Boolean. The relations concern equal legal entitlement and equal subjection;
-they do not assert identical factual circumstances or identical exercise of
-every right, benefit or duty. -/
+/-- The shared status required by section 3(1). A citizen is a person
+classified as a citizen by the framework; every such person must carry the
+same South African citizenship status. The model does not prescribe the
+statutory grounds by which citizenship is acquired, lost or restored. -/
+inductive CitizenshipStatus where
+  | southAfrican
+  | other
+  deriving DecidableEq, Repr
+
+structure Section3CommonCitizenship (Person : Type) where
+  isCitizen : Person → Prop
+  citizenshipStatus : Person → CitizenshipStatus
+
+def Section3CommonCitizenship.valid
+    {Person : Type} (c : Section3CommonCitizenship Person) : Prop :=
+  ∀ person, c.isCitizen person →
+    c.citizenshipStatus person = CitizenshipStatus.southAfrican
+
+/-- Section 3: one common South African citizenship. The section 3(2)
+equality relations are quantified over pairs of persons who are citizens,
+not over non-citizens. They concern equal legal entitlement and equal
+subjection, not identical circumstances or outcomes. -/
 structure CitizenshipFramework where
-  citizen : Type
-  commonSouthAfricanCitizenship : Prop
+  person : Type
+  commonSouthAfricanCitizenship : Section3CommonCitizenship person
   citizensEquallyEntitledToRightsPrivilegesAndBenefits :
-    citizen → citizen → Prop
+    person → person → Prop
   citizensEquallySubjectToDutiesAndResponsibilities :
-    citizen → citizen → Prop
+    person → person → Prop
   nationalLegislationDuty : CitizenshipLegislationDuty
 
 def CitizenshipFramework.complete (c : CitizenshipFramework) : Prop :=
-  c.commonSouthAfricanCitizenship ∧
-  (∀ first second : c.citizen,
+  c.commonSouthAfricanCitizenship.valid ∧
+  (∀ first second : c.person,
+    c.commonSouthAfricanCitizenship.isCitizen first →
+    c.commonSouthAfricanCitizenship.isCitizen second →
     c.citizensEquallyEntitledToRightsPrivilegesAndBenefits first second) ∧
-  (∀ first second : c.citizen,
+  (∀ first second : c.person,
+    c.commonSouthAfricanCitizenship.isCitizen first →
+    c.commonSouthAfricanCitizenship.isCitizen second →
     c.citizensEquallySubjectToDutiesAndResponsibilities first second) ∧
   c.nationalLegislationDuty.discharge
 
 theorem section3_complete_framework_preserves_all_four_rules
     (c : CitizenshipFramework) (h : c.complete) :
-    c.commonSouthAfricanCitizenship ∧
-    (∀ first second : c.citizen,
+    c.commonSouthAfricanCitizenship.valid ∧
+    (∀ first second : c.person,
+      c.commonSouthAfricanCitizenship.isCitizen first →
+      c.commonSouthAfricanCitizenship.isCitizen second →
       c.citizensEquallyEntitledToRightsPrivilegesAndBenefits first second) ∧
-    (∀ first second : c.citizen,
+    (∀ first second : c.person,
+      c.commonSouthAfricanCitizenship.isCitizen first →
+      c.commonSouthAfricanCitizenship.isCitizen second →
       c.citizensEquallySubjectToDutiesAndResponsibilities first second) ∧
     c.nationalLegislationDuty.discharge := h
 
+/-- Section 3(1): every person classified as a citizen has the one common
+South African citizenship status. -/
+theorem section3_1_every_citizen_has_common_south_african_status
+    (c : CitizenshipFramework) (h : c.complete) (person : c.person)
+    (hc : c.commonSouthAfricanCitizenship.isCitizen person) :
+    c.commonSouthAfricanCitizenship.citizenshipStatus person =
+      CitizenshipStatus.southAfrican :=
+  h.1 person hc
+
+/-- A citizen assigned a different status violates the common-citizenship
+rule, independently of the equality and legislation limbs. -/
+def section3_1_non_common_status_countermodel :
+    Section3CommonCitizenship Bool where
+  isCitizen := fun _ => True
+  citizenshipStatus := fun _ => CitizenshipStatus.other
+
+theorem section3_1_common_status_is_required :
+    ¬ section3_1_non_common_status_countermodel.valid := by
+  intro h
+  have hStatus := h true True.intro
+  cases hStatus
+
 /-- Every pair of citizens is equally entitled to citizenship rights,
-privileges and benefits under the section 3(2) model. -/
+privileges and benefits under section 3(2)(a). -/
 theorem section3_equal_entitlement_applies_to_every_citizen_pair
     (c : CitizenshipFramework) (h : c.complete)
-    (first second : c.citizen) :
+    (first second : c.person)
+    (hFirst : c.commonSouthAfricanCitizenship.isCitizen first)
+    (hSecond : c.commonSouthAfricanCitizenship.isCitizen second) :
     c.citizensEquallyEntitledToRightsPrivilegesAndBenefits first second :=
-  h.2.1 first second
+  h.2.1 first second hFirst hSecond
 
 /-- Every pair of citizens is equally subject to citizenship duties and
-responsibilities under the section 3(2) model. -/
+responsibilities under section 3(2)(b). -/
 theorem section3_equal_duty_applies_to_every_citizen_pair
     (c : CitizenshipFramework) (h : c.complete)
-    (first second : c.citizen) :
+    (first second : c.person)
+    (hFirst : c.commonSouthAfricanCitizenship.isCitizen first)
+    (hSecond : c.commonSouthAfricanCitizenship.isCitizen second) :
     c.citizensEquallySubjectToDutiesAndResponsibilities first second :=
-  h.2.2.1 first second
+  h.2.2.1 first second hFirst hSecond
 
 /-- A framework that treats two citizens as unequal in their entitlement to
 citizenship rights, privileges and benefits violates section 3(2)(a). -/
 def section3_unequal_entitlement_countermodel : CitizenshipFramework where
-  citizen := Bool
-  commonSouthAfricanCitizenship := True
+  person := Bool
+  commonSouthAfricanCitizenship :=
+    { isCitizen := fun _ => True
+      citizenshipStatus := fun _ => CitizenshipStatus.southAfrican }
   citizensEquallyEntitledToRightsPrivilegesAndBenefits :=
     fun first second => first = second
   citizensEquallySubjectToDutiesAndResponsibilities := fun _ _ => True
@@ -552,14 +605,16 @@ def section3_unequal_entitlement_countermodel : CitizenshipFramework where
 theorem section3_unequal_entitlement_is_invalid :
     ¬ section3_unequal_entitlement_countermodel.complete := by
   intro h
-  have hUnequal : true = false := h.2.1 true false
+  have hUnequal := h.2.1 true false True.intro True.intro
   cases hUnequal
 
 /-- A framework that treats two citizens as unequal in their subjection to
 citizenship duties violates section 3(2)(b), independently of entitlement. -/
 def section3_unequal_duty_countermodel : CitizenshipFramework where
-  citizen := Bool
-  commonSouthAfricanCitizenship := True
+  person := Bool
+  commonSouthAfricanCitizenship :=
+    { isCitizen := fun _ => True
+      citizenshipStatus := fun _ => CitizenshipStatus.southAfrican }
   citizensEquallyEntitledToRightsPrivilegesAndBenefits := fun _ _ => True
   citizensEquallySubjectToDutiesAndResponsibilities :=
     fun first second => first = second
@@ -571,7 +626,7 @@ def section3_unequal_duty_countermodel : CitizenshipFramework where
 theorem section3_unequal_duty_is_invalid :
     ¬ section3_unequal_duty_countermodel.complete := by
   intro h
-  have hUnequal : true = false := h.2.2.1 true false
+  have hUnequal := h.2.2.1 true false True.intro True.intro
   cases hUnequal
 
 theorem section3_legislation_must_cover_acquisition_loss_restoration
