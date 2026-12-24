@@ -6042,3 +6042,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Exact-head whole-project Lean CI passed on `27dce60d5e74124f4308fd4c8a1dd7285ec85799` (run `51579960299`). The section 6(3) ten-government domain, universal two-language minimum, municipal usage/preference quantification, countermodel and Chapter 1 audit/queue checks compiled successfully.
 - The first proof attempt exposed two genuine Lean defects: the government-domain type was declared after its first use, and the attempted `decide at` syntax was invalid for the false arithmetic hypothesis. The type declarations were reordered and the countermodel now derives contradiction from the explicit impossible inequality (1 \geq 2). Earlier failed runs are not counted as verification; the successful run is the exact code head above.
 - This verifies the formal model and repository guards, not the contextual justification of particular language policies. The ten-actor domain and abstract municipality domain are explicit; the statutory/evidential questions remain in the audit.
+
+
+## 24 December 2026 — Section 6(2): indigenous-language measures quantified
+
+- Replaced the subsection's five unquantified Boolean flags with an abstract indigenous-language domain and four separate predicates for practical measures, positive measures, elevation of status and advancement of use. Discharge is now universally quantified over that domain.
+- Added a theorem deriving all four required actions for every represented indigenous language and a countermodel showing that omission of advancement measures for even one language defeats the duty. The abstract domain is intentional: the Constitution does not supply an exhaustive indigenous-language register, and the model does not turn action duties into guaranteed outcomes.
+- Updated the section 6(2) audit row and strengthened the Chapter 1 audit checker; synchronized all fourteen section 6 remediation-queue records. Code: `ffadb27df4d618cd12b4e557549ac71548a04f5e`; audit: `291a1bd2a402e4bf4db897e0961eb7bd14ad787d`; checker: `565013dbae5b09327374548c33577a8f9d68dedb`; queue: `916f29f69f01b04352f1dbcc9eb74672c6fe3e63`.
+- Exact-head CI is pending. Whether a particular measure is practical, positive or adequate remains context-sensitive and evidential.
