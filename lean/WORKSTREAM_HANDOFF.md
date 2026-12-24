@@ -575,3 +575,7 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 35(2)(a)–(b) now expressly covers all detained persons, including sentenced prisoners: prompt notice of detention reasons; legal-practitioner choice and consultation; prompt notice of that right. Added countermodels for delayed notice, denied choice and denied consultation. Code `041d2bd643665a54fd292ed9e7299f9f1f61740c`; audit `b044f47e524cd31d892291f8c23d4fb590e2e46c`; queue `df68144c14544692fc229af1217ce46661b8bc1c`; checker `8f62c852085074ff1f08f035c12ab3b1b940c9a5`. Exact-head CI pending.
+
+
+- Section 35(2)(a)–(b) passed exact-head whole-project Lean CI on `8f62c852085074ff1f08f035c12ab3b1b940c9a5` (run `51688151527`).
+- Section 35(2)(c)–(d): universal conditional State-funded counsel model with assignment/expense/prompt-notice countermodels; universal personal court challenge and release-if-unlawful model with negative countermodels. Code `7bef2bc0ab6135374ce1b10e7939b2c47d2e9bb0`; audit `7161bca7dcc00f64d0090825c367e41424664690`; queue `5e9dd992164ccda0b3758be1f29d83f11d4a1311`; checker `82b76a1dfbb417b58d0644ddf624c97fbf12e189`. Exact-head CI pending.
