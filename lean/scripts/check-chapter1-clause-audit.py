@@ -124,6 +124,12 @@ def main() -> None:
                 "CitizenshipLegislationDuty.discharge",
                 "section3_3_requires_all_three_legislative_subjects",
                 "section3_legislation_must_cover_acquisition_loss_restoration",
+                "section3_3_omits_acquisition_countermodel",
+                "section3_3_omits_loss_countermodel",
+                "section3_3_omits_restoration_countermodel",
+                "section3_3_acquisition_cannot_be_omitted",
+                "section3_3_loss_cannot_be_omitted",
+                "section3_3_restoration_cannot_be_omitted",
             },
         }
         if key in citizenship_fields:
