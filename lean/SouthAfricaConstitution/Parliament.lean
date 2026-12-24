@@ -2959,13 +2959,40 @@ structure Section51ExtraordinarySitting where
   specialBusinessPurpose : Prop
 
 def Section51ExtraordinarySitting.valid (s : Section51ExtraordinarySitting) : Prop :=
-  s.presidentMaySummon ∧ s.extraordinarySitting ∧
-    s.maySummonAtAnyTime ∧ s.specialBusinessPurpose
+  s.presidentMaySummon ∧
+    (s.extraordinarySitting →
+      s.maySummonAtAnyTime ∧ s.specialBusinessPurpose)
 
 theorem section51_2_presidential_extraordinary_sitting
     (s : Section51ExtraordinarySitting) (h : s.valid) :
-    s.presidentMaySummon ∧ s.extraordinarySitting ∧
-      s.maySummonAtAnyTime ∧ s.specialBusinessPurpose := h
+    s.presidentMaySummon ∧
+      (s.extraordinarySitting →
+        s.maySummonAtAnyTime ∧ s.specialBusinessPurpose) := h
+
+/-- The President's permissive power does not oblige its exercise. -/
+def section51_2_no_summons_countermodel : Section51ExtraordinarySitting where
+  presidentMaySummon := True
+  extraordinarySitting := False
+  maySummonAtAnyTime := False
+  specialBusinessPurpose := False
+
+theorem section51_2_nonexercise_is_permitted :
+    section51_2_no_summons_countermodel.valid := by
+  simp [Section51ExtraordinarySitting.valid,
+    section51_2_no_summons_countermodel]
+
+/-- If the President exercises the power, the sitting must be available at
+any time and directed to special business. -/
+def section51_2_wrong_purpose_countermodel : Section51ExtraordinarySitting where
+  presidentMaySummon := True
+  extraordinarySitting := True
+  maySummonAtAnyTime := True
+  specialBusinessPurpose := False
+
+theorem section51_2_wrong_purpose_is_not_compliant :
+    ¬ section51_2_wrong_purpose_countermodel.valid := by
+  simp [Section51ExtraordinarySitting.valid,
+    section51_2_wrong_purpose_countermodel]
 
 inductive Section51AlternativePlaceGround where
   | publicInterest
