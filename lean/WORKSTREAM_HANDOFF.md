@@ -341,3 +341,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Verification: section 51(3) passed exact-head whole-project CI on `d7a43917a4ac0ca90efb321cfa679b4391bc043b` (run `51657506465`); section 53(2) passed on `73bfbec5faf510859b4a91422a80a0f2369cfa6f` (run `51657835043`). Both included their audit, queue and Chapter 4 checker changes.
+
+
+- Section 52(2) now has separate invalid countermodels for an unallocated Speaker-election presider and an incorrect presider for the Deputy Speaker election. Code `c4e50b2db64af668b49c8c21e1fbdec6628479fd`; audit `f0ca5708f173ca0d6947a9d4e6f9030ecb83c62b`; queue `71c9c63e898ce6bd5c909865d0a385c0141cbf15`; checker `128215515ba64ccd3a64f25077776e8a341e3ea8`. Exact-head CI pending.
