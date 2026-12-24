@@ -3462,6 +3462,106 @@ theorem section56_d_petitions_and_submissions (p : Section56PetitionsAndSubmissi
     (h : p.valid) : p.mayReceivePetitions ∧ p.mayReceiveRepresentations ∧
     p.mayReceiveSubmissions ∧ p.sourceIsInterestedPersonOrInstitution := h
 
+/-- Open-domain section 56 powers. The type parameters preserve the
+constitutional "any person", "any institution" and "any interested person or
+institution" scope without attempting to enumerate all possible actors.
+These are powers available to the Assembly or any of its committees, not
+duties to exercise each power in every case. -/
+structure Section56UniversalPowers (Person Institution : Type) where
+  powerHolderIsAssemblyOrCommittee : Prop
+  maySummonPerson : Person → Prop
+  mayRequirePersonToReport : Person → Prop
+  mayRequireInstitutionToReport : Institution → Prop
+  mayCompelPerson : Person → Prop
+  mayCompelInstitution : Institution → Prop
+  compulsionHasLegalBasisForPerson : Person → Prop
+  compulsionHasLegalBasisForInstitution : Institution → Prop
+  compulsionEnforcesSummonsOrReportForPerson : Person → Prop
+  compulsionEnforcesSummonsOrReportForInstitution : Institution → Prop
+  interestedPerson : Person → Prop
+  interestedInstitution : Institution → Prop
+  mayReceivePetitionsFromPerson : Person → Prop
+  mayReceiveRepresentationsFromPerson : Person → Prop
+  mayReceiveSubmissionsFromPerson : Person → Prop
+  mayReceivePetitionsFromInstitution : Institution → Prop
+  mayReceiveRepresentationsFromInstitution : Institution → Prop
+  mayReceiveSubmissionsFromInstitution : Institution → Prop
+
+def Section56UniversalPowers.compliant
+    {Person Institution : Type}
+    (p : Section56UniversalPowers Person Institution) : Prop :=
+  p.powerHolderIsAssemblyOrCommittee ∧
+  (∀ person, p.maySummonPerson person) ∧
+  (∀ person, p.mayRequirePersonToReport person) ∧
+  (∀ institution, p.mayRequireInstitutionToReport institution) ∧
+  (∀ person, p.mayCompelPerson person →
+    p.compulsionHasLegalBasisForPerson person ∧
+      p.compulsionEnforcesSummonsOrReportForPerson person) ∧
+  (∀ institution, p.mayCompelInstitution institution →
+    p.compulsionHasLegalBasisForInstitution institution ∧
+      p.compulsionEnforcesSummonsOrReportForInstitution institution) ∧
+  (∀ person, p.interestedPerson person →
+    p.mayReceivePetitionsFromPerson person ∧
+      p.mayReceiveRepresentationsFromPerson person ∧
+      p.mayReceiveSubmissionsFromPerson person) ∧
+  (∀ institution, p.interestedInstitution institution →
+    p.mayReceivePetitionsFromInstitution institution ∧
+      p.mayReceiveRepresentationsFromInstitution institution ∧
+      p.mayReceiveSubmissionsFromInstitution institution)
+
+theorem section56_universal_scope_summons_and_reporting
+    {Person Institution : Type}
+    (p : Section56UniversalPowers Person Institution)
+    (h : p.compliant) (person : Person) (institution : Institution) :
+    p.maySummonPerson person ∧ p.mayRequirePersonToReport person ∧
+      p.mayRequireInstitutionToReport institution :=
+  ⟨h.2.1 person, h.2.2.1 person, h.2.2.2.1 institution⟩
+
+theorem section56_compulsion_requires_lawful_basis_and_a_or_b
+    {Person Institution : Type}
+    (p : Section56UniversalPowers Person Institution)
+    (h : p.compliant) (person : Person)
+    (hc : p.mayCompelPerson person) :
+    p.compulsionHasLegalBasisForPerson person ∧
+      p.compulsionEnforcesSummonsOrReportForPerson person :=
+  h.2.2.2.2.1 person hc
+
+theorem section56_interested_persons_may_make_each_submission_type
+    {Person Institution : Type}
+    (p : Section56UniversalPowers Person Institution)
+    (h : p.compliant) (person : Person)
+    (hi : p.interestedPerson person) :
+    p.mayReceivePetitionsFromPerson person ∧
+      p.mayReceiveRepresentationsFromPerson person ∧
+      p.mayReceiveSubmissionsFromPerson person :=
+  h.2.2.2.2.2.2.1 person hi
+
+def section56_unauthorised_compulsion_countermodel :
+    Section56UniversalPowers Unit Unit where
+  powerHolderIsAssemblyOrCommittee := True
+  maySummonPerson := fun _ => True
+  mayRequirePersonToReport := fun _ => True
+  mayRequireInstitutionToReport := fun _ => True
+  mayCompelPerson := fun _ => True
+  mayCompelInstitution := fun _ => True
+  compulsionHasLegalBasisForPerson := fun _ => False
+  compulsionHasLegalBasisForInstitution := fun _ => True
+  compulsionEnforcesSummonsOrReportForPerson := fun _ => True
+  compulsionEnforcesSummonsOrReportForInstitution := fun _ => True
+  interestedPerson := fun _ => True
+  interestedInstitution := fun _ => True
+  mayReceivePetitionsFromPerson := fun _ => True
+  mayReceiveRepresentationsFromPerson := fun _ => True
+  mayReceiveSubmissionsFromPerson := fun _ => True
+  mayReceivePetitionsFromInstitution := fun _ => True
+  mayReceiveRepresentationsFromInstitution := fun _ => True
+  mayReceiveSubmissionsFromInstitution := fun _ => True
+
+theorem section56_compulsion_without_authority_is_invalid :
+    ¬ section56_unauthorised_compulsion_countermodel.compliant := by
+  simp [Section56UniversalPowers.compliant,
+    section56_unauthorised_compulsion_countermodel]
+
 structure Section57InternalControl where
   mayDetermineAndControlInternalArrangements : Prop
   mayDetermineAndControlProceedings : Prop
