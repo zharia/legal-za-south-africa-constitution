@@ -6414,3 +6414,17 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated both section 40 Chapter 3 audit rows, the corresponding remediation-queue rows and the Chapter 3 audit checker. Both remain PARTIAL/HISTORICAL_SOURCE_ONLY pending doctrinal interpretation, competence allocation, institutional attribution and factual compliance.
 - Code commit: `61d5b3fb4420c0c38c6b716441e3f7cef4f80403`; audit `028dbdd7d394bf5e97e3993644a126292c993990`; queue `2c054b2c4d7792b08b9b402e2729346f0e8b4135`; checker `b9c65cf97c674efe4127423f9a974e3ac7eba08e`. Exact-head CI is pending.
 - External work remains: legal content and intensity of interdependence/interrelationship, allocation of powers/functions, Chapter 3 parameters, organs-of-state attribution, intergovernmental disputes, remedies and factual compliance. The model does not allocate real-world competences or decide a dispute.
+
+
+## 24 December 2026 — Chapter 3, section 41(1): universal addressees and duties
+
+- Added `CooperativeGovernmentActor` with distinct variants for a sphere and an organ of state within a sphere. The organ identifier remains opaque; no incomplete real-world institutional catalogue is asserted.
+- Added `Section41UniversalCooperativeDuties`: every actor in that domain must perform each of the eight principal duties and each of the six enumerated co-operation mechanisms. The separate informing and consulting actions remain separately represented.
+- Updated all 20 section 41(1) parent/subclause audit rows, matching remediation-queue rows and the Chapter 3 checker to require the universal actor-indexed theorem anchors. The records remain PARTIAL/HISTORICAL_SOURCE_ONLY pending institutional attribution, legal interpretation, justiciability and factual compliance.
+- Code commit: `62e887d1288cf7d56ddb80837bd33243782ac2b7`; audit `e4225c3703a03c5715dd27bd831bae02aaea2efe`; queue `2c53a8bd226f41b2c59b8cc7752542f810e607de`; checker `38bb292951d6fedaa958d636c5dd2ca0af459774`.
+
+## 24 December 2026 — Chapter 3, section 41(4): remittal recipient
+
+- Refined `DisputeRemittal`: where the court exercises its permissive remittal power after finding subsection (3) unsatisfied, the remittal must return the dispute to the organs of state involved. Added a theorem for the required destination and a countermodel rejecting remittal to an unrelated recipient.
+- Updated the section 41(4) audit row, corresponding queue row and Chapter 3 checker. The row remains PARTIAL/HISTORICAL_SOURCE_ONLY pending the dissatisfaction threshold, remittal discretion, institutional identification, procedure, precedent and factual application.
+- Code commit: `e0831f93dc853f4249d6296cb03eedcb53d922f7`; audit `7820038852a4df493fe1f3b3e764d6d6bc811dd0`; queue `0d928bc28f99fb65cd326981a446481897638eb4`; checker `05e1723d9bf7f203cd6085dfbe41ad4b199d476d`. Exact-head CI is pending.
