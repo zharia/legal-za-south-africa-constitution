@@ -5949,3 +5949,8 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated the Chapter 2 audit, generated clause coverage, Chapter 2 checker, aggregate coverage guard, report/generator, remediation queue and baseline documents. Chapter 2 now has six MODELLED and 233 PARTIAL records; aggregate baseline: 1,545 PARTIAL, 75 MODELLED, 80 UNASSESSED.
 - Audit: `d7ac1a6fafef4a04836ea822f576a7e492619e83`; coverage register: `8493dcdd298fb0efb585c596bc8e5f7376fe56fd`; queue: `73826afc98fdd41a44e05c639ed74d5df5e89162`; Chapter 2 checker: `63d5cd6d1c635b13edae05276215786a50204fac`; coverage checker: `1aa027df0aa3d36f1fd414f3248bfa074747bf77`; report generator: `127b929a46b46160ae389dc3505c3182cb2dd497`; report: `9ceb0c073d8a38ac9ee3d38a044a25dd831c4f83`; status/Golden Path: `c8cfdbcc2cace41c7bb0b69fbc8f55e3c16dc06b` and `b9ffc4e3b59670a232233f6dcd25adcbc55eea2c`.
 - Exact-head whole-project CI is pending.
+
+
+## 24 December 2026 — Section 8 exact-head verification
+
+- Exact-head whole-project Lean CI and repository guards passed on `7c6e27d9a30fdc4226ba0adfe9a36315063f78ff` (run `51577385303`). The 37-target Lean build, Chapter 2's six MODELLED/233 PARTIAL classification, all fourteen chapter audits, generated coverage report and 1,544-row remediation queue passed.
