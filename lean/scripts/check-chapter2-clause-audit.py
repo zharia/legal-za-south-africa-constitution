@@ -684,6 +684,26 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 35(2)(d) must preserve personal challenge and release if unlawful")
+        if row["section"] == "35" and row["clause_path"] == "3.1":
+            required = {
+                "Section35AccusedChargeInformation",
+                "Section35AccusedChargeInformation.compliant",
+                "section35_3_a_every_accused_person_receives_sufficient_charge_information",
+                "section35_3_a_charge_notice_is_required",
+                "section35_3_a_charge_detail_must_enable_answer",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(3)(a) must require charge notice with sufficient detail")
+        if row["section"] == "35" and row["clause_path"] == "3.2":
+            required = {
+                "Section35AccusedDefencePreparation",
+                "Section35AccusedDefencePreparation.compliant",
+                "section35_3_b_every_accused_person_has_time_and_facilities",
+                "section35_3_b_adequate_time_is_required",
+                "section35_3_b_adequate_facilities_are_required",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(3)(b) must preserve both adequate time and facilities")
         if row["section"] == "35" and row["clause_path"] == "2.5":
             required = {
                 "Section35UniversalDignifiedDetentionConditions",
