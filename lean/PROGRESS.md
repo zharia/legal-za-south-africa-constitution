@@ -7076,3 +7076,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - For a Council-originated Bill under section 76(2)(e), failure to agree by the deadline requires lapse without an Assembly two-thirds escape route. Added a positive witness and a direct theorem for that rule.
 - Updated section 76 parent and subsection (1)(e)/(2)(e) audit and queue records and added checker guards. Date computation, referral evidence, origin and voting facts remain external inputs; other mediation outcomes and the full procedure still require clause-by-clause refinement.
 - Code commits: `f3916ef5ea27c8b4b82fe27989edbd5a518a7c04`, `f83e7ef4efc49cf1ce2d6817f72f130e07d18694`; audit `8520d69deda5bf17646e4c2f59420121a9273232`; queue `9b25b4b24cbe1fd91c407ae1ac7e66d11c286b03`; checker `f72275ff3f350b747b97708c502c0fa1aad3b95c`. Exact-head CI pending.
+
+
+## Section 76 deadline theorem syntax correction
+
+- The first Lean build after the deadline-model change rejected the two theorem proofs because tactic syntax (`simpa`) had been written as a term rather than introduced with `by`. Both proofs now enter tactic mode; their propositions and the underlying mediation semantics are unchanged.
+- Corrective code commit: `15fda291874b666e98ead6bde0f52fd2607b1449`. Exact-head CI pending; the earlier run is a failed build, not verification.
