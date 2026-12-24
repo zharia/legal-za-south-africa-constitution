@@ -6305,7 +6305,7 @@ theorem section74_3_b_specific_provincial_matter_trigger_requires_ncop_approval
     (t : Section74OtherAmendmentApprovalTriggers)
     (h : t.amendsProvisionDealingSpecificallyWithProvincialMatter) :
     t.required :=
-  Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h)))
+  Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h)))))
 
 /-- Section 74(8)–(9): affected-province approval and presidential
 assent referral are conditional consequences of the specified passage
