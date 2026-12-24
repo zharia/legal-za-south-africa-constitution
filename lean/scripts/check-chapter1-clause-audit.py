@@ -157,6 +157,52 @@ def main() -> None:
                 fail(f"line {line}: section 6(4) must preserve subsection (2) and cover all official languages")
             if "OfficialLanguageAdministration.compliant" in declarations:
                 fail(f"line {line}: use the clause-specific section 6(4) model, not the superseded broad record")
+        section6_5_fields = {
+            ("6", "54"): {
+                "LanguageBoardMandate.dischargeShown",
+                "section6_5_board_mandate_preserves_establishment_and_both_subsections",
+            },
+            ("6", "55"): {
+                "LanguageBoardDevelopmentDuty.compliant",
+                "section6_5_a_requires_promotion_and_condition_creation",
+                "section6_5_a_covers_all_khoi_nama_and_san_languages",
+            },
+            ("6", "56"): {
+                "OfficialLanguage",
+                "officialLanguages",
+                "section6_5_a_requires_promotion_and_condition_creation",
+            },
+            ("6", "57"): {
+                "KhoiNamaSanLanguage",
+                "KhoiNamaSanLanguageGroup",
+                "section6_5_a_covers_all_khoi_nama_and_san_languages",
+            },
+            ("6", "58"): {
+                "eighteenthAmendmentSection6_5_aSourceText",
+                "eighteenth_amendment_section6_5_a_exact_source_text",
+                "EighteenthAmendmentSection6ChangeSet.valid",
+                "eighteenth_amendment_section6_change_set",
+            },
+            ("6", "59"): {
+                "LanguageBoardRespectDuty.compliant",
+                "section6_5_b_community_languages_require_promotion_and_respect",
+                "section6_5_b_religious_languages_require_promotion_and_respect",
+            },
+            ("6", "60"): {
+                "CommunityLanguage",
+                "section6CommunityLanguageExamples",
+                "section6_community_language_examples_are_distinct",
+                "section6_5_b_community_respect_is_required",
+            },
+            ("6", "61"): {
+                "ReligiousLanguage",
+                "section6ReligiousLanguageExamples",
+                "section6_religious_language_examples_are_distinct",
+                "section6_5_b_religious_promotion_is_required",
+            },
+        }
+        if key in section6_5_fields and not section6_5_fields[key].issubset(set(declarations)):
+            fail(f"line {line}: section 6(5) must map the exact language domain and distinct operative duties")
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 1 clause set")
