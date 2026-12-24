@@ -146,6 +146,14 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 42(6) must preserve mutually exclusive seat alternatives and both section 76 cross-references")
+        if row["section"] == "51" and row["clause_path"] == "1":
+            required = {
+                "section51_1_first_sitting_within_fourteen_days",
+                "section51_1_late_first_sitting_countermodel",
+                "section51_1_first_sitting_after_fourteen_days_is_invalid",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 51(1) must require the first sitting within 14 days")
         if row["section"] == "49" and row["clause_path"] == "2":
             required = {
                 "section49_2_dissolution_triggers_election_within_90_days",
