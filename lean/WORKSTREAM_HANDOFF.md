@@ -356,3 +356,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 58(1)(b) now types its three primary protected-material categories separately—said in, produced before and submitted to the Assembly/committees—and applies each immunity to each category and resulting revelations. Code `d0e941864485863e3124bcd0c99ee225beaa3201`; audit `d628fb003438d92782117e811cb1aef1e52ae7a2`; queue `b11c3e965ffedda8dab6ec0be4b5ab594a41a3db`; checker `3ecd6f538cb964b9817b759a4695de3695f1da1f`. Exact-head CI pending.
+
+
+- Section 58's first typed-material build failed because the new `protectedMaterial` predicate was not unfolded in the derivative-immunity countermodel proof. Corrected its simp set in `07c9597060cb94fd3f000968bf3d8e6dc7e338ff`; exact-head CI pending.
