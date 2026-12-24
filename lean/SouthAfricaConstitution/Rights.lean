@@ -4436,17 +4436,19 @@ structure Section19PoliticalRights (Person LegislativeBody : Type) where
   electionIsRegular : LegislativeBody → Prop
   everyCitizenHasElectionEntitlement : ∀ person body,
     isCitizen person → electionEntitlement person body
-  electionHasAllThreeQualities : ∀ body,
-    electionIsFree body → electionIsFair body → electionIsRegular body
+  everyConstitutionalLegislativeBodyHasFreeFairRegularElections : ∀ body,
+    electionIsFree body ∧ electionIsFair body ∧ electionIsRegular body
   mayVote : Person → LegislativeBody → Prop
   voteIsSecret : Person → LegislativeBody → Prop
   mayStandForPublicOffice : Person → LegislativeBody → Prop
-  electedMayHoldOffice : Person → LegislativeBody → Prop
+  isElected : Person → LegislativeBody → Prop
+  mayHoldPublicOffice : Person → LegislativeBody → Prop
   everyAdultCitizenHasVotingAndCandidacyRights : ∀ person body,
     isAdultCitizen person → mayVote person body ∧
       voteIsSecret person body ∧ mayStandForPublicOffice person body
-  electionEntailsOfficeHoldingIfElected : ∀ person body,
-    mayStandForPublicOffice person body → electedMayHoldOffice person body
+  everyAdultCitizenElectedToOfficeMayHoldIt : ∀ person body,
+    isAdultCitizen person → isElected person body →
+      mayHoldPublicOffice person body
 
 theorem section19_political_choices_are_three_distinct_source_ordered_rights :
     section19PoliticalChoices =
@@ -4485,13 +4487,21 @@ theorem section19_adult_citizen_has_vote_secret_ballot_and_candidacy
       r.mayStandForPublicOffice person body :=
   r.everyAdultCitizenHasVotingAndCandidacyRights person body hAdultCitizen
 
+theorem section19_every_constitutional_legislative_body_has_free_fair_regular_elections
+    {Person LegislativeBody : Type}
+    (r : Section19PoliticalRights Person LegislativeBody)
+    (body : LegislativeBody) :
+    r.electionIsFree body ∧ r.electionIsFair body ∧ r.electionIsRegular body :=
+  r.everyConstitutionalLegislativeBodyHasFreeFairRegularElections body
+
 theorem section19_candidate_may_hold_office_if_elected
     {Person LegislativeBody : Type}
     (r : Section19PoliticalRights Person LegislativeBody)
     (person : Person) (body : LegislativeBody)
-    (hCanStand : r.mayStandForPublicOffice person body) :
-    r.electedMayHoldOffice person body :=
-  r.electionEntailsOfficeHoldingIfElected person body hCanStand
+    (hAdultCitizen : r.isAdultCitizen person)
+    (hElected : r.isElected person body) :
+    r.mayHoldPublicOffice person body :=
+  r.everyAdultCitizenElectedToOfficeMayHoldIt person body hAdultCitizen hElected
 
 
 /-! ## Section 20: citizenship
