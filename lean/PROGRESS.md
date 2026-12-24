@@ -6605,3 +6605,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Section 53 quorum/voting checker correction passed exact-head Lean CI at `bee1e7a455cafd712305da513aa3dd11a5432c80` (run `51636864691`).
 - Section 55 universal accountability/oversight passed exact-head Lean CI at `9d74b288d318ae0618c460714bcbbd305644c7ed` (run `51637203315`).
 - Section 49(2) and section 51(1) exact-head passes are recorded above. Later commits require their own exact-head CI.
+
+
+## 24 December 2026 — Chapter 4, section 57(2): universal party guarantees
+
+- Added `Section57UniversalPartyGovernance` over an open party domain. For every represented party it requires proportionate financial and administrative assistance that enables both party and leader to perform effectively; for every represented minority party it requires participation in Assembly and committee proceedings consistent with democracy; and it requires recognition of the leader of the largest opposition party.
+- Added projection theorems and countermodels for omitted minority committee participation, missing proportionate assistance and failure to recognise the largest opposition leader. Updated section 57(2)(b)–(d) audit/queue rows and Chapter 4 checker.
+- Rows remain PARTIAL/HISTORICAL_SOURCE_ONLY pending definitions and legal application of representation, minority status, largest opposition status, democratic consistency, assistance allocation, procedure and remedies.
+- Code commit: `ed8758403ae012143b9eb3962d73f56cff84d34e`; audit `e6e536325eb4d845b8c13fafe790109892b11a88`; queue `7e1d0bf620abe4fb861b75639207da8b9605aee2`; checker `c05b1d5556bd06566d6e67ecf76f218aa266e7ca`. Exact-head CI pending.
