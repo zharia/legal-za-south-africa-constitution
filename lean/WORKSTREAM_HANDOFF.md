@@ -504,3 +504,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Follow-up section 64/65 proof correction: explicitly instantiate implicit arguments to `Function.Injective`; supply `List.nodup_range` for the nine-province four-vote countermodel. Code `5916397c252278facbe0d82d11533385835fed8d`; prior exact-head runs failed, verification pending.
+
+
+- Section 64(3) now models one-year succession as an open provincial sequence, with every successor from another province and every province represented in turn; same-province succession countermodel rejected. Code `c9db749d4487e2ee609ad507af1b65640a7cd47b`; audit `c169f949452dd74b0ec85d86a4c22292cba88291`; queue `72bab3c8e39170cad528050d013b578a07502917`; checker `2afcd29127e832fa559c4fc2634bc0899e21f77d`. Exact-head CI pending.
