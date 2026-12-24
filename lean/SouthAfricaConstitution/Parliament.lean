@@ -6281,6 +6281,42 @@ theorem section72_2_committee_exclusion_requires_justification
     p.committeeExclusionReasonableAndJustifiableInOpenDemocraticSociety :=
   h.2.2.2.2.2 hExcluded
 
+/-- Section 72(2): the prohibition is not a general ban on
+exclusion; it makes reasonableness and justifiability in an open and
+democratic society necessary whenever the public or media are excluded. -/
+def section72_2_unjustified_committee_exclusion_countermodel :
+    Section72PublicAccessAndParticipation where
+  councilMustFacilitatePublicInvolvementInItsAndCommitteeProcesses := True
+  councilMustConductBusinessOpenly := True
+  councilAndCommitteeSittingsMustBePublic := True
+  reasonableMeasuresMayRegulatePublicAndMediaAccess := True
+  reasonableMeasuresMayProvideForSearchAndRefusalOrRemoval := True
+  publicOrMediaExcludedFromCommitteeSitting := True
+  committeeExclusionReasonableAndJustifiableInOpenDemocraticSociety := False
+
+theorem section72_2_unjustified_committee_exclusion_is_noncompliant :
+    ¬ section72_2_unjustified_committee_exclusion_countermodel.valid := by
+  simp [Section72PublicAccessAndParticipation.valid,
+    section72_2_unjustified_committee_exclusion_countermodel]
+
+/-- The public-exclusion restriction is conditional: when no committee
+sitting excludes the public or media, the subsection (2) justification
+condition is not triggered. -/
+def section72_2_no_exclusion_no_justification_trigger_countermodel :
+    Section72PublicAccessAndParticipation where
+  councilMustFacilitatePublicInvolvementInItsAndCommitteeProcesses := True
+  councilMustConductBusinessOpenly := True
+  councilAndCommitteeSittingsMustBePublic := True
+  reasonableMeasuresMayRegulatePublicAndMediaAccess := True
+  reasonableMeasuresMayProvideForSearchAndRefusalOrRemoval := True
+  publicOrMediaExcludedFromCommitteeSitting := False
+  committeeExclusionReasonableAndJustifiableInOpenDemocraticSociety := False
+
+theorem section72_2_no_exclusion_does_not_require_justification :
+    section72_2_no_exclusion_no_justification_trigger_countermodel.valid := by
+  simp [Section72PublicAccessAndParticipation.valid,
+    section72_2_no_exclusion_no_justification_trigger_countermodel]
+
 /-- Section 72(1)(a)–(b): public involvement applies to every
 Council and committee process; Council business is conducted openly and
 every Council or committee sitting is public. -/
