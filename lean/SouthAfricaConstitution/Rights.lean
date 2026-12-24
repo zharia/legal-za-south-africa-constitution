@@ -794,6 +794,81 @@ theorem section8_three_b_no_authorised_limiting_development_without_section36
   intro h
   exact hNotCompliant h.2
 
+/-- The section 8(3) lead-in is a court-application trigger: paragraphs
+(a) and (b) govern when a court applies a Bill of Rights provision to a
+natural or juristic person under section 8(2). The right and private actor
+are typed inputs; the trigger does not make every right horizontally
+applicable. -/
+structure Section8ThreeApplication (Extent : Type) where
+  right : Right
+  holder : Holder
+  dutyBearer : Section8PrivateDutyBearer
+  courtAppliesBillOfRightsProvision : Prop
+  applicationIsUnderSection8Two : Prop
+  commonLawRemedy : Section8CommonLawRemedy Extent
+  limitingDevelopment : Section8LimitingCommonLawDevelopment
+
+def Section8ThreeApplication.triggered
+    {Extent : Type} (a : Section8ThreeApplication Extent) : Prop :=
+  a.courtAppliesBillOfRightsProvision ∧ a.applicationIsUnderSection8Two
+
+/-- Once the lead-in trigger is met, paragraph (a)'s mandatory response
+where legislation is insufficient applies. Paragraph (b) remains a
+permission: if the court elects to develop a limiting rule, that limitation
+must comply with section 36(1). -/
+def Section8ThreeApplication.compliant
+    {Extent : Type} (a : Section8ThreeApplication Extent) : Prop :=
+  a.triggered →
+    a.commonLawRemedy.satisfiesSection8ThreeA ∧
+    (a.limitingDevelopment.courtDevelopsLimitingRule →
+      a.limitingDevelopment.limitationCompliesWithSection36One)
+
+theorem section8_three_trigger_requires_court_and_section8_two_application
+    {Extent : Type} (a : Section8ThreeApplication Extent)
+    (h : a.triggered) :
+    a.courtAppliesBillOfRightsProvision ∧
+    a.applicationIsUnderSection8Two := h
+
+theorem section8_three_trigger_activates_mandatory_common_law_route
+    {Extent : Type} (a : Section8ThreeApplication Extent)
+    (hCompliant : a.compliant) (hTriggered : a.triggered)
+    (extent : Extent) (hInsufficient : ¬ a.commonLawRemedy.legislationGivesEffect extent) :
+    (a.commonLawRemedy.commonLawResponse extent).isSome := by
+  exact section8_three_a_requires_a_common_law_route_where_legislation_is_insufficient
+    (a.commonLawRemedy) (hCompliant hTriggered).1 extent hInsufficient
+
+/-- A triggered section 8(3) application may comply without the court
+exercising paragraph (b)'s permissive power to develop a limiting rule. -/
+def section8_three_trigger_without_limiting_development :
+    Section8ThreeApplication Unit where
+  right := .equality
+  holder := .everyone
+  dutyBearer := .naturalPerson
+  courtAppliesBillOfRightsProvision := True
+  applicationIsUnderSection8Two := True
+  commonLawRemedy :=
+    { legislationGivesEffect := fun _ => True
+      commonLawResponse := fun _ => none
+      responseWhereLegislationInsufficient := by
+        intro _ hInsufficient
+        exact False.elim (hInsufficient True.intro) }
+  limitingDevelopment :=
+    { courtDevelopsLimitingRule := False
+      limitationCompliesWithSection36One := False }
+
+theorem section8_three_b_power_is_permissive_not_compulsory :
+    section8_three_trigger_without_limiting_development.triggered ∧
+    section8_three_trigger_without_limiting_development.compliant ∧
+    ¬ section8_three_trigger_without_limiting_development.limitingDevelopment.courtDevelopsLimitingRule := by
+  refine ⟨⟨True.intro, True.intro⟩, ?_, ?_⟩
+  · intro _
+    constructor
+    · intro _ hInsufficient
+      exact False.elim (hInsufficient True.intro)
+    · intro hDevelops
+      exact hDevelops
+  · exact fun hDevelops => hDevelops
+
 /--
 Section 8(4) makes a juristic person's entitlement depend on both the nature
 of the right and the nature of that juristic person. This is a contextual
