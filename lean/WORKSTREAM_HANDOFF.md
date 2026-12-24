@@ -498,3 +498,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Sections 64–65 compile corrections: fully qualify the distinct-office constructors in the injectivity countermodel; use a Boolean provincial-vote predicate for `List.filter`. Code `ea0fca85ad7664b9b8f8b89eb43926eff444a445`; prior run `51678570073` failed, exact-head verification pending.
+
+
+- Section 64(2) now caps both specified presiding terms exactly at the earlier of five years or the permanent delegate's term expiry; an outliving countermodel is rejected. Code `b3a6732e944d5a97ad6e9cb5b8b61a96542255ba`; audit `a3d055644f0976ff93e7f7bb72cd3f2709cabcd6`; queue `6e1060bab79adf731d1b9b8e3cc0a7a9cc9e5069`; checker `2a885a424516bec4f2698dfc7d7c3588dc1d744e`. Exact-head CI pending.
