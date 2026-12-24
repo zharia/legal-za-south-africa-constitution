@@ -233,6 +233,34 @@ theorem official_languages_count : officialLanguages.length = 12 := by
 theorem official_languages_are_distinct : officialLanguages.Nodup := by
   decide
 
+/-- Every constructor of the amended constitutional official-language type
+occurs in the exact twelve-language section 6(1) catalogue. -/
+theorem every_official_language_is_in_amended_list :
+    ∀ language : OfficialLanguage, language ∈ officialLanguages := by
+  intro language
+  cases language <;> simp [officialLanguages]
+
+/-- Section 29(2)'s generic language-choice model, specialised to the
+Constitution's amended OfficialLanguage type. The wrapper requires the
+model's official-language predicate to coincide exactly with section 6(1)'s
+twelve-language catalogue; it cannot silently admit or omit a language. -/
+structure Section29ConstitutionalLanguageEntitlement
+    (Person Institution : Type) where
+  entitlement :
+    Rights.Detailed.Section29UniversalPublicEducationLanguageEntitlement
+      Person Institution OfficialLanguage
+  officialLanguagePredicateMatchesAmendedList :
+    ∀ language : OfficialLanguage,
+      entitlement.isOfficialLanguage language ↔ language ∈ officialLanguages
+
+theorem section29_language_choice_domain_is_exactly_amended_official_list
+    {Person Institution : Type}
+    (scope : Section29ConstitutionalLanguageEntitlement Person Institution)
+    (language : OfficialLanguage) :
+    scope.entitlement.isOfficialLanguage language ↔
+      language ∈ officialLanguages :=
+  scope.officialLanguagePredicateMatchesAmendedList language
+
 /-- Exact ordered list enacted by section 1(a) of Act 3 of 2023. -/
 theorem official_languages_exact_eighteenth_amendment_order :
     officialLanguages =
