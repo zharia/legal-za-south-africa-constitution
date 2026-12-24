@@ -7200,3 +7200,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 ## Section 65(2) code verification
 
 - Exact code-head whole-project Lean CI passed on `1953a56f86259b4fd31ea557a20d5442874c4ed2` (run `51679902396`). The universal legislature/delegation coverage theorem and omitted-delegation countermodel compile. The later audit/queue/checker synchronization is being verified on the current documentation head separately.
+
+
+## Section 64–65 audit/queue/checker verification and baseline refresh
+
+- Exact-head whole-project Lean CI passed on `65ced5ebf8abfba77fefb4f275fc117b8be5900a` (run `51680091938`). This includes sections 64(1)–(3), section 65(1)–(2), and their synchronized clause audit, remediation queue and checker guards.
+- Refreshed `GOLDEN_PATH.md` against the repository's generated `COVERAGE_REPORT.md`: 1,700 total records; 222 MODELLED, 1,398 PARTIAL and 80 UNASSESSED. Of 1,579 numbered records, 182 are MODELLED and 1,397 PARTIAL; the 121 unnumbered records comprise 40 MODELLED, one PARTIAL and 80 UNASSESSED. This is a baseline correction, not a completion-status promotion. Chapter 4 still has 320 PARTIAL numbered records.
