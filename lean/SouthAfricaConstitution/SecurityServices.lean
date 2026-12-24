@@ -299,6 +299,8 @@ def IntelligenceOversight.compliant
     (i : IntelligenceOversight) : Prop :=
   i.nationalLegislationRegulatesObjectsPowersAndFunctions ∧
   i.servicesCoordinated ∧ i.civilianInspectorAppointedByPresident ∧
+  0 < i.totalAssemblyMembers ∧
+  i.inspectorVotesFor ≤ i.totalAssemblyMembers ∧
   i.inspectorVotesFor * 3 ≥ i.totalAssemblyMembers * 2
 
 
@@ -488,6 +490,8 @@ theorem section210_intelligence_oversight
     (i : IntelligenceOversight) (h : i.compliant) :
     i.nationalLegislationRegulatesObjectsPowersAndFunctions ∧
     i.servicesCoordinated ∧ i.civilianInspectorAppointedByPresident ∧
+    0 < i.totalAssemblyMembers ∧
+    i.inspectorVotesFor ≤ i.totalAssemblyMembers ∧
     i.inspectorVotesFor * 3 ≥ i.totalAssemblyMembers * 2 := h
 
 
