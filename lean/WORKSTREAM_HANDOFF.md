@@ -255,3 +255,9 @@ The Constitution is complete only when all operative constitutional text and sch
 
 - Section 6(2) now quantifies practical/positive measures and the two required ends over an abstract indigenous-language domain. A countermodel rejects omission for one language; classification and adequacy remain open legal/evidential matters.
 - Audit, checker and queue are synchronized. Exact-head CI is pending.
+
+
+## Section 6(2) and coverage guard status
+
+- The section 6(2) quantified indigenous-language model and its countermodel now have a corrected contradiction proof. The first whole-project run built all 37 Lean targets, but the overall guard failed because the coverage generator still expected Chapter 2's former 36 MODELLED/203 PARTIAL split after section 16's nine source records were closed.
+- Generator, coverage report, FORMALIZATION_STATUS and GOLDEN_PATH have been reconciled to Chapter 2's 45 MODELLED/194 PARTIAL and aggregate 1,506 PARTIAL/114 MODELLED/80 UNASSESSED. See the dated progress entry for commit IDs. Exact-head CI after this reconciliation remains pending.
