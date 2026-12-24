@@ -377,6 +377,26 @@ theorem section185_powers_need_not_be_exercised_in_every_matter
     (h : c.compliant) :
     c.powerToMonitorInvestigateResearchEducateLobbyAdviseAndReport := h.2.2.2.2
 
+/-- The Commission's section 185(2) powers can exist without every listed
+power being exercised in a particular matter. -/
+def section185_powers_without_current_exercise :
+    CulturalReligiousLinguisticCommissionFunctions where
+  promotesRespectForCommunityRights := True
+  promotesPeaceFriendshipHumanityToleranceAndUnity := True
+  basedOnEqualityNonDiscriminationAndFreeAssociation := True
+  mayRecommendCommunityCouncils := True
+  recommendsCouncilsInAccordanceWithNationalLegislation := True
+  powerToMonitorInvestigateResearchEducateLobbyAdviseAndReport := True
+  thosePowersActuallyExercised := False
+  nationalLegislationPrescribesAdditionalPowers := False
+  hasAdditionalPowersPrescribedByNationalLegislation := False
+
+theorem section185_power_does_not_compel_exercise :
+    section185_powers_without_current_exercise.compliant ∧
+    ¬ section185_powers_without_current_exercise.thosePowersActuallyExercised := by
+  simp [CulturalReligiousLinguisticCommissionFunctions.compliant,
+    section185_powers_without_current_exercise]
+
 structure GenderEqualityCommissionFunctions where
   promotesRespectForGenderEquality : Prop
   promotesProtectionDevelopmentAndAttainmentOfGenderEquality : Prop
@@ -608,6 +628,28 @@ theorem section187_gender_equality_mandate
     g.promotesRespectForGenderEquality ∧
     g.promotesProtectionDevelopmentAndAttainmentOfGenderEquality := by
   exact ⟨h.1, h.2.1⟩
+
+/-- Section 187(2) vests the listed powers in the Commission; compliance
+does not require every power to be exercised in every matter. -/
+theorem section187_powers_are_vested_not_compulsorily_exercised
+    (g : GenderEqualityCommissionFunctions) (h : g.compliant) :
+    g.powerToMonitorInvestigateResearchEducateLobbyAdviseAndReport :=
+  h.2.2
+
+def section187_powers_without_current_exercise :
+    GenderEqualityCommissionFunctions where
+  promotesRespectForGenderEquality := True
+  promotesProtectionDevelopmentAndAttainmentOfGenderEquality := True
+  powerToMonitorInvestigateResearchEducateLobbyAdviseAndReport := True
+  thosePowersActuallyExercised := False
+  nationalLegislationPrescribesAdditionalPowers := False
+  hasAdditionalPowersPrescribedByNationalLegislation := False
+
+theorem section187_power_does_not_compel_exercise :
+    section187_powers_without_current_exercise.compliant ∧
+    ¬ section187_powers_without_current_exercise.thosePowersActuallyExercised := by
+  simp [GenderEqualityCommissionFunctions.compliant,
+    section187_powers_without_current_exercise]
 
 
 
