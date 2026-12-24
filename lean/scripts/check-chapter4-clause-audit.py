@@ -114,6 +114,16 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 50 must preserve cumulative dissolution triggers and distinguish absent-trigger cases")
+        if row["section"] == "61" and row["clause_path"] == "3":
+            required = {
+                "Section61UniversalMinorityParticipation",
+                "Section61UniversalMinorityParticipation.compliant",
+                "section61_3_every_represented_minority_party_participates_in_both_components",
+                "section61_3_missing_special_component_countermodel",
+                "section61_3_omitting_special_component_participation_is_invalid",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 61(3) must secure both delegate components for every represented minority party")
         if row["section"] == "60" and row["clause_path"] == "1":
             required = {
                 "Section60Province",
