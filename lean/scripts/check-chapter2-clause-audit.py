@@ -573,6 +573,26 @@ def main() -> None:
             required = required_by_clause[row["clause_path"]]
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 25 must preserve the clause-specific rule and its proof anchor")
+        if row["section"] == "35" and row["clause_path"] == "1.1":
+            required = {
+                "section35_1_a_every_arrested_person_has_right_to_remain_silent",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(1)(a) must project silence to every arrested person")
+        if row["section"] == "35" and row["clause_path"] == "1.2":
+            required = {
+                "Section35ArrestedSilenceNotice",
+                "Section35ArrestedSilenceNotice.compliant",
+                "section35_1_b_every_arrested_person_receives_prompt_complete_notice",
+                "section35_1_b_missing_silence_right_notice_countermodel",
+                "section35_1_b_silence_right_notice_is_required",
+                "section35_1_b_missing_consequences_notice_countermodel",
+                "section35_1_b_consequences_notice_is_required",
+                "section35_1_b_late_notice_countermodel",
+                "section35_1_b_notice_must_be_prompt",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(1)(b) must preserve both notice contents and promptness")
         if row["section"] == "35" and row["clause_path"] == "1.4":
             required = {
                 "ArrestFirstAppearanceTiming.compliant",
