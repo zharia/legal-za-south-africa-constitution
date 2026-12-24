@@ -232,6 +232,34 @@ def main() -> None:
         for field in ("operative_rule_assessment", "unresolved_gap"):
             if not row[field].strip():
                 fail(f"line {number}: {field} must not be empty")
+        if row["section"] == "36":
+            required = {"LimitationAssessment.permitted"}
+            if row["clause_path"] == "1":
+                required |= {
+                    "Section36RightLimitation",
+                    "Section36RightLimitation.constitutionallyPermitted",
+                    "section36_no_limitation_no_justification_trigger",
+                    "section36_limited_right_requires_authorised_route",
+                    "section36_unauthorised_right_limitation_countermodel",
+                    "section36_unauthorised_right_limitation_is_not_permitted",
+                }
+            if row["clause_path"] in {"1.1", "1.2", "1.3", "1.4", "1.5"}:
+                required |= {
+                    "LimitationFactor",
+                    "section36Factors",
+                    "section36_factor_inventory_is_duplicate_free",
+                    "section36_every_named_factor_is_listed",
+                    "section36_additional_relevant_factor_is_representable",
+                }
+            if row["clause_path"] == "2":
+                required |= {
+                    "LimitationRule",
+                    "LimitationRule.permitted",
+                    "section36_2_no_limitation_without_authorised_route",
+                    "section36_limited_right_requires_authorised_route",
+                }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 36 must preserve the conditional right-specific trigger, both authorisation routes and open-ended relevant-factor inventory")
         if row["section"] == "33":
             required_by_clause = {
                 "1": {
@@ -528,7 +556,7 @@ def main() -> None:
                 }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 24 must preserve its universal rights, both measure forms and each distinct constitutional aim")
-        elif not (row["section"] in {"7", "19", "21", "23", "25", "26", "27", "28", "29", "31", "32", "33"} or (row["section"] == "8" and row["clause_path"] in {"2", "3"})) and "section-level model links" not in row["operative_rule_assessment"].lower():
+        elif not (row["section"] in {"7", "19", "21", "23", "25", "26", "27", "28", "29", "31", "32", "33", "36"} or (row["section"] == "8" and row["clause_path"] in {"2", "3"})) and "section-level model links" not in row["operative_rule_assessment"].lower():
             fail(f"line {number}: must disclose section-level (not clause-specific) mapping")
         if "clause-specific" not in row["unresolved_gap"].lower():
             fail(f"line {number}: must disclose clause-specific semantic gap")
