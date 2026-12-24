@@ -71,6 +71,25 @@ def main() -> None:
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
             fail(f"line {line}: operative rule and limitations are mandatory")
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
+        required = set()
+        if row["section"] == "40" and row["clause_path"] == "1":
+            required = {
+                "Section40SphereRelationshipFramework",
+                "section40_every_sphere_is_distinctive",
+                "section40_every_sphere_has_interdependent_counterpart",
+                "section40_every_sphere_has_interrelated_counterpart",
+                "government_sphere_catalogue_is_duplicate_free",
+            }
+        if row["section"] == "40" and row["clause_path"] == "2":
+            required = {
+                "Section40UniversalSphereCompliance",
+                "Section40UniversalSphereCompliance.atSphere",
+                "section40_every_sphere_observes_chapter_principles",
+                "section40_every_sphere_acts_within_chapter_parameters",
+                "section40_universal_model_instantiates_compliant_sphere",
+            }
+        if not required.issubset(set(declarations)):
+            fail(f"line {line}: section 40 must preserve universal sphere relationships and both subsection (2) duties")
         if not declarations:
             fail(f"line {line}: mapped clause needs at least one Lean declaration")
         for declaration in declarations:
