@@ -5138,6 +5138,114 @@ theorem section67_participation_is_capped_and_non_voting
     p.representativeCount ≤ 10 ∧ p.mayNotVote :=
   ⟨h.1, h.2.2.2.2.2.2⟩
 
+/-- Section 66(1): the permission to attend and speak, and the
+prohibition on voting, apply to every Cabinet member and Deputy Minister. -/
+structure Section66UniversalExecutiveParticipation (Person : Type) where
+  isCabinetMember : Person → Prop
+  isDeputyMinister : Person → Prop
+  mayAttendCouncil : Person → Prop
+  maySpeakInCouncil : Person → Prop
+  mayVoteInCouncil : Person → Prop
+
+def Section66UniversalExecutiveParticipation.compliant
+    {Person : Type}
+    (p : Section66UniversalExecutiveParticipation Person) : Prop :=
+  ∀ person, (p.isCabinetMember person ∨ p.isDeputyMinister person) →
+    p.mayAttendCouncil person ∧ p.maySpeakInCouncil person ∧
+      ¬ p.mayVoteInCouncil person
+
+theorem section66_1_every_covered_executive_actor_may_attend_speak_and_not_vote
+    {Person : Type}
+    (p : Section66UniversalExecutiveParticipation Person)
+    (h : p.compliant) (person : Person)
+    (hActor : p.isCabinetMember person ∨ p.isDeputyMinister person) :
+    p.mayAttendCouncil person ∧ p.maySpeakInCouncil person ∧
+      ¬ p.mayVoteInCouncil person :=
+  h person hActor
+
+def section66_1_executive_vote_countermodel :
+    Section66UniversalExecutiveParticipation Unit where
+  isCabinetMember := fun _ => True
+  isDeputyMinister := fun _ => False
+  mayAttendCouncil := fun _ => True
+  maySpeakInCouncil := fun _ => True
+  mayVoteInCouncil := fun _ => True
+
+theorem section66_1_executive_actors_are_not_permitted_to_vote :
+    ¬ section66_1_executive_vote_countermodel.compliant := by
+  simp [Section66UniversalExecutiveParticipation.compliant,
+    section66_1_executive_vote_countermodel]
+
+/-- Section 66(2): if the Council exercises its power to require
+attendance, the person and meeting must fall within the listed classes. -/
+structure Section66AttendanceRequirement (Person : Type) where
+  isCabinetMember : Person → Prop
+  isDeputyMinister : Person → Prop
+  isNationalExecutiveOfficial : Person → Prop
+  isProvincialExecutiveOfficial : Person → Prop
+  attendanceRequired : Person → Prop
+  councilMeeting : Person → Prop
+  councilCommitteeMeeting : Person → Prop
+
+def Section66AttendanceRequirement.valid
+    {Person : Type} (r : Section66AttendanceRequirement Person) : Prop :=
+  ∀ person, r.attendanceRequired person →
+    (r.isCabinetMember person ∨ r.isDeputyMinister person ∨
+      r.isNationalExecutiveOfficial person ∨
+      r.isProvincialExecutiveOfficial person) ∧
+    (r.councilMeeting person ∨ r.councilCommitteeMeeting person)
+
+theorem section66_2_every_attendance_requirement_has_a_listed_actor_and_venue
+    {Person : Type} (r : Section66AttendanceRequirement Person)
+    (h : r.valid) (person : Person) (hRequired : r.attendanceRequired person) :
+    (r.isCabinetMember person ∨ r.isDeputyMinister person ∨
+      r.isNationalExecutiveOfficial person ∨
+      r.isProvincialExecutiveOfficial person) ∧
+    (r.councilMeeting person ∨ r.councilCommitteeMeeting person) :=
+  h person hRequired
+
+/-- Section 67: the maximum of ten representatives, their part-time
+status and designation, and the non-voting rule apply across the complete
+represented set. The permission is conditioned on necessity; no duty to
+participate is inferred. -/
+structure Section67UniversalLocalGovernmentParticipation (Representative : Type) where
+  representatives : List Representative
+  partTime : Representative → Prop
+  designatedUnderSection163 : Representative → Prop
+  differentMunicipalCategoriesRepresented : List Representative → Prop
+  participationNecessary : Representative → Prop
+  mayParticipateWhenNecessary : Representative → Prop
+  mayVote : Representative → Prop
+
+def Section67UniversalLocalGovernmentParticipation.compliant
+    {Representative : Type}
+    (p : Section67UniversalLocalGovernmentParticipation Representative) : Prop :=
+  p.representatives.length ≤ 10 ∧
+  p.differentMunicipalCategoriesRepresented p.representatives ∧
+  ∀ representative, representative ∈ p.representatives →
+    p.partTime representative ∧
+    p.designatedUnderSection163 representative ∧
+    (p.participationNecessary representative →
+      p.mayParticipateWhenNecessary representative) ∧
+    ¬ p.mayVote representative
+
+theorem section67_every_designated_representative_is_part_time_and_non_voting
+    {Representative : Type}
+    (p : Section67UniversalLocalGovernmentParticipation Representative)
+    (h : p.compliant) (representative : Representative)
+    (hIncluded : representative ∈ p.representatives) :
+    p.partTime representative ∧ p.designatedUnderSection163 representative ∧
+      ¬ p.mayVote representative :=
+  let hRep := h.2.2 representative hIncluded
+  ⟨hRep.1, hRep.2.1, hRep.2.2.2.2⟩
+
+theorem section67_total_representatives_never_exceed_ten
+    {Representative : Type}
+    (p : Section67UniversalLocalGovernmentParticipation Representative)
+    (h : p.compliant) :
+    p.representatives.length ≤ 10 :=
+  h.1
+
 /-- Section 68: the Council's legislative powers remain subject to this
 Chapter; the initiation/preparation power is limited to Schedule 4 and
 section 76(3) legislation and excludes money Bills. -/
