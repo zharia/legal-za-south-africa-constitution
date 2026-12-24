@@ -109,6 +109,15 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 49(4) must start caretaker competence on the dissolution/expiry day")
+        if row["section"] == "51" and row["clause_path"] == "3":
+            required = {
+                "section51_3_missing_rules_countermodel",
+                "section51_3_alternative_venue_without_rules_is_invalid",
+                "section51_3_missing_ground_countermodel",
+                "section51_3_alternative_venue_without_ground_is_invalid",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 51(3) must enforce the ground and rule-provision conditions independently")
         if row["section"] == "51" and row["clause_path"] == "2":
             required = {
                 "Section51ExtraordinarySitting",
