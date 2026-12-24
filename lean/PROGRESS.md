@@ -6796,3 +6796,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Section 58(1)(b) now quantifies each specified immunity—civil/criminal proceedings, arrest/imprisonment and damages—over every protected individual and every item of parliamentary material. The causal extension is also universally participant-indexed: each revelation resulting from protected material is covered for each beneficiary.
 - Added countermodels for omission of a Deputy Minister from speech protection and from derivative immunity. Updated the parent and clause-level section 58 audit rows, matching queue rows, and Chapter 4 checker.
 - Code commit: `77c079ed75add4da9bf7a6462decd40d89e179e8`; audit commits `420c43dfbf742a469ac8eb5bf3c7721a32a338aa`, `e598d10c26d54d0df08d9df56115b869b39fa02f`; queue commits `2ec32e8f347f2c9e50e5ad9c0462795780640b7d`, `e52c28f8c2383e2b16217c632eb90fd82afb1fca`; checker `cbc748caaa49e16478266b3d9cc0404dc265ad76`. Exact-head CI pending.
+
+
+## Section 58(1)(b) source-scope refinement — three material categories
+
+- Tightened the universal immunity model so its primary material domain is not an opaque single predicate. It now separately represents anything said in the Assembly/committees, produced before them, and submitted to them; each category projects to all three immunity categories for every protected individual.
+- The causal extension applies to anything revealed as a result of any of those three source categories. Updated the section 58(1)(b) and (b)(i) audit/queue rows and strengthened the Chapter 4 checker to require all three category-specific theorem anchors.
+- Code commit: `d0e941864485863e3124bcd0c99ee225beaa3201`; audit `d628fb003438d92782117e811cb1aef1e52ae7a2`; queue `b11c3e965ffedda8dab6ec0be4b5ab594a41a3db`; checker `3ecd6f538cb964b9817b759a4695de3695f1da1f`. Exact-head CI pending.
