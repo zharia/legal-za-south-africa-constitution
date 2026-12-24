@@ -6511,3 +6511,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added an integrated application record linking the Act-provided formula's output to the actual Assembly composition. Proved that a compliant application yields a count within the 350–400 interval required by section 46(1), and added a countermodel rejecting a formula/application mismatch.
 - Updated the section 46(2) audit row, matching remediation-queue row and Chapter 4 checker. The row remains PARTIAL/HISTORICAL_SOURCE_ONLY pending current Electoral Act analysis, formula inputs, allocation/rounding rules, amendments, commencement and actual composition.
 - Code commit: `e44034df96b00ab77dc6b01f2129bd4f041e95fe`; audit `c21d7dd906cbb863c430b8786ac86a04f51cc47b`; queue `57596db76cad0dc778e5fe1e0340b62c747a5f99`; checker `27559dc58a72ae37ed7d30775a19a675708a8387`. Exact-head CI pending.
+
+
+## 24 December 2026 — Chapter 4, section 46(1): membership bounds
+
+- Added constructive countermodels for both invalid boundary cases: a 349-member Assembly falls below the constitutional minimum; a 401-member Assembly exceeds the constitutional maximum. Lean proofs reject both compositions while preserving the 350–400 interval and the separate minimum voting-age condition.
+- Updated the section 46(1) audit row, matching queue row and Chapter 4 checker. The record remains PARTIAL/HISTORICAL_SOURCE_ONLY pending electoral-system design, current legislation, election facts and legal review.
+- Code commit: `376cb6b237a636b662d50c0dc288ae2c455ee9c7`; audit `53bf758b7fb7383a95b6dc818b0b7471484740b2`; queue `4c0d285e6d0e455430a7f8d19f2f1293bfa1ffb8`; checker `5de2de0fa2480a1befdc6a9c370348c27b7a4781`. Exact-head CI pending.
+- The generated coverage report also had a stale Chapter 2 aggregate line; corrected the summary to 153 MODELLED / 86 PARTIAL. Report correction: `d8ee838acd2bc3d98e8716a54a112295f9825b4e`.
