@@ -6742,3 +6742,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - Exact-head whole-project Lean CI passed on `e330267214dddad7a490726f2c02e7626f0c2794` (run `51657150047`). This run includes the split section 49(3) deadlines, exact section 49(4) caretaker start/end model, synchronized audit/queue and Chapter 4 checker; all required verification steps completed successfully.
 - The later commits `2add211f5f4e8c4e3db3f19db7965571d4dbe555` (progress) and `7e97f28e9d82a5b7141ae4bdac43cfb6481b7d6c` (handoff) are documentation-only. No subsequent code or audit semantics were changed.
+
+
+## Chapter 4 — section 51(3): independent alternative-venue conditions
+
+- Strengthened the alternative-sitting model with two separate countermodels. A qualifying public-interest/security/convenience ground cannot cure the absence of provision in the Assembly's rules and orders; conversely, a rule provision cannot cure the absence of the selected constitutional ground.
+- The three permitted grounds remain an exhaustive typed enumeration. The two cumulative conditions are now independently enforced by the Chapter 4 checker.
+- Updated the section 51(3) audit row and corresponding remediation-queue row. The provision remains PARTIAL/HISTORICAL_SOURCE_ONLY pending interpretation and evidence of the evaluative grounds, adequacy of rules, venue procedure, review and facts.
+- Code commit: `c7f5d32dcbb2b2a10014a540014830c98eb9eff0`; audit `b6898c3d58e4be3b88784b6d5a547c99f34b057e`; queue `06e5992a82ae8e88fa80587b8f296fca9f15e931`; checker `d7a43917a4ac0ca90efb321cfa679b4391bc043b`. Exact-head CI pending.
