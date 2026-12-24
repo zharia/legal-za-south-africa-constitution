@@ -414,3 +414,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 67's standalone paragraph is retained in the Chapter 4 audit (as required by its local checker) but excluded from the 1,579 numbered-clause aggregate. The aggregate checker now requires exactly one separate section 67 row; U027 remains in the unnumbered register and no section 67 remediation-queue row is used. Checker `51f80a7244c3b7dd1fc9da3fad67233b97e416bd`; exact-head CI pending.
+
+
+- Section 64(6) now models removal as a permission distinct from its exercise; section 64(7) has an explicit no-additional-officer witness. Updated audit/queue and checker. Code `73950bf5ffeb3304ea4d0f927df9454cfd5a004e`; audit `cf3ca5bec6d3308059d7eb30edea2fbafce68258`; queue `ba9450e21e9d463b107b07bfa2152707559076f0`; checker `4b7f8a5e18bb3c35b6d77ff9d522d86ced4768fc`. Exact-head CI pending.
