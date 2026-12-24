@@ -78,7 +78,7 @@ The five section 1 records are MODELLED at source-bounded textual scope: the Rep
 | Modelled | 36 |
 | Partially modelled | 203 |
 
-Thirty-six Chapter 2 records are MODELLED at source-bounded textual scope: section 7(1) and 7(3); section 8(1), 8(3)(a), 8(3)(b) and 8(4); all five section 9 subsections; all ten section 12 source records; all five section 14 privacy records; and all ten section 15 religious-freedom records. Section 7(2) remains PARTIAL because its 108 contextual right/duty cells are deliberately unassessed; section 8(2) remains PARTIAL because private-person application is context-specific, and the section 8(3) lead-in remains PARTIAL as a trigger/structure row. The other 200 Chapter 2 records remain PARTIAL pending clause-specific semantics, current-law amendment provenance and binding-precedent integration.
+Forty-five Chapter 2 records are MODELLED at source-bounded textual scope: section 7(1) and 7(3); section 8(1), 8(3)(a), 8(3)(b) and 8(4); all five section 9 subsections; all ten section 12 source records; all five section 14 privacy records; all ten section 15 religious-freedom records; and all nine section 16 source records. Section 7(2) remains PARTIAL because its 108 contextual right/duty cells are deliberately unassessed; section 8(2) remains PARTIAL because private-person application is context-specific, and the section 8(3) lead-in remains PARTIAL as a trigger/structure row. The other 191 Chapter 2 records remain PARTIAL pending clause-specific semantics, current-law amendment provenance and binding-precedent integration.
 
 ## Chapter 3 clause audit
 
@@ -176,15 +176,15 @@ Chapter 13 sections 213–230 are linked to the Finance model, covering the Nati
 | Partially modelled | 0 |
 | Unmodelled | 0 |
 
-The generated source register incorporates all fourteen clause audits. Chapter 1 has five MODELLED and 19 PARTIAL records; Chapter 2 has 36 MODELLED and 203 PARTIAL records; Chapters 3–13 retain 1,292 PARTIAL records; Chapter 14 has 24 MODELLED records. All remain HISTORICAL_SOURCE_ONLY and do not establish current law.
+The generated source register incorporates all fourteen clause audits. Chapter 1 has five MODELLED and 19 PARTIAL records; Chapter 2 has 45 MODELLED and 194 PARTIAL records; Chapters 3–13 retain 1,292 PARTIAL records; Chapter 14 has 24 MODELLED records. All remain HISTORICAL_SOURCE_ONLY and do not establish current law.
 
 ## Interpretation
 
 - The 1,700 clause/text records are a navigational index into the pinned English Markdown snapshot.
 - Generated clause paths are inferred from Markdown list indentation and have not been editorially validated.
 - A Lean module mapping is not proof that the clause's complete legal meaning is formalised.
-- The Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 7, Chapter 8, Chapter 9, Chapter 10, Chapter 11, Chapter 12, Chapter 13 and Chapter 14 audits classify 1,579 clauses: 1,514 PARTIAL and 65 MODELLED; 121 standalone unnumbered text records are 40 MODELLED, one PARTIAL and 80 UNASSESSED metadata/structural/superseded records; three additional unnumbered source markers overlap numbered clause-audit spans and are counted there.
-- The generated source register records 19 Chapter 1, 203 Chapter 2, 22 Chapter 3, 320 Chapter 4, 97 Chapter 5, 288 Chapter 6, 103 Chapter 7, 124 Chapter 8, 84 Chapter 9, 63 Chapter 10, 72 Chapter 11, seven Chapter 12 and 112 Chapter 13 clauses as PARTIAL, plus five Chapter 1, 36 Chapter 2 and 24 Chapter 14 clauses as MODELLED, all historical-source-only; 121 standalone unnumbered text records are 40 MODELLED, one PARTIAL and 80 UNASSESSED metadata/structural/superseded records; three additional unnumbered source markers overlap numbered clause-audit spans and are counted there.
+- The Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 7, Chapter 8, Chapter 9, Chapter 10, Chapter 11, Chapter 12, Chapter 13 and Chapter 14 audits classify 1,579 clauses: 1,505 PARTIAL and 74 MODELLED; 121 standalone unnumbered text records are 40 MODELLED, one PARTIAL and 80 UNASSESSED metadata/structural/superseded records; three additional unnumbered source markers overlap numbered clause-audit spans and are counted there.
+- The generated source register records 19 Chapter 1, 194 Chapter 2, 22 Chapter 3, 320 Chapter 4, 97 Chapter 5, 288 Chapter 6, 103 Chapter 7, 124 Chapter 8, 84 Chapter 9, 63 Chapter 10, 72 Chapter 11, seven Chapter 12 and 112 Chapter 13 clauses as PARTIAL, plus five Chapter 1, 45 Chapter 2 and 24 Chapter 14 clauses as MODELLED, all historical-source-only; 121 standalone unnumbered text records are 40 MODELLED, one PARTIAL and 80 UNASSESSED metadata/structural/superseded records; three additional unnumbered source markers overlap numbered clause-audit spans and are counted there.
 - The 46 targeted review-log entries record selected section-level model refinements only; they do not certify exhaustive review of every subsection or paragraph within those sections.
 - The 33 Bill of Rights entries, 13 Chapter 14 entries, and all fourteen clause audit files are explicitly HISTORICAL_SOURCE_ONLY; none establishes current-law currency or factual compliance.
 - Current-law verification, amendment/commencement analysis, binding precedent integration and independent legal review remain separate tasks.
