@@ -3122,23 +3122,55 @@ theorem section52_4_removal_requires_majority_presence
     (hr : r.resolutionAdopted) :
     r.membersPresent * 2 > r.totalAssemblyMembers := h.2 hr
 
+/-- Exactly half the Assembly's total membership is not a majority quorum
+for adopting a removal resolution. -/
+def section52_4_half_membership_countermodel :
+    Section52RemovalOfPresidingOfficer where
+  mayRemoveByResolution := True
+  resolutionAdopted := True
+  membersPresent := 200
+  totalAssemblyMembers := 400
+
+theorem section52_4_half_membership_quorum_is_invalid :
+    ¬ section52_4_half_membership_countermodel.valid := by
+  simp [Section52RemovalOfPresidingOfficer.valid,
+    section52_4_half_membership_countermodel]
+
 /-- Section 52(5): additional presiding officers may be elected under the
 Assembly's rules, from among members, to assist both principal officers. -/
 structure Section52AdditionalPresidingOfficers where
   assemblyMayElectUnderRulesAndOrders : Prop
+  additionalOfficersActuallyElected : Prop
   electedFromAmongMembers : Prop
   assistSpeaker : Prop
   assistDeputySpeaker : Prop
 
 def Section52AdditionalPresidingOfficers.valid
     (p : Section52AdditionalPresidingOfficers) : Prop :=
-  p.assemblyMayElectUnderRulesAndOrders ∧ p.electedFromAmongMembers ∧
-    p.assistSpeaker ∧ p.assistDeputySpeaker
+  p.assemblyMayElectUnderRulesAndOrders ∧
+    (p.additionalOfficersActuallyElected →
+      p.electedFromAmongMembers ∧ p.assistSpeaker ∧ p.assistDeputySpeaker)
 
 theorem section52_5_additional_presiding_officers
     (p : Section52AdditionalPresidingOfficers) (h : p.valid) :
-    p.assemblyMayElectUnderRulesAndOrders ∧ p.electedFromAmongMembers ∧
-      p.assistSpeaker ∧ p.assistDeputySpeaker := h
+    p.assemblyMayElectUnderRulesAndOrders ∧
+      (p.additionalOfficersActuallyElected →
+        p.electedFromAmongMembers ∧ p.assistSpeaker ∧ p.assistDeputySpeaker) := h
+
+/-- Section 52(5)'s permissive power does not require additional officers
+to be elected. -/
+def section52_5_no_additional_officers_countermodel :
+    Section52AdditionalPresidingOfficers where
+  assemblyMayElectUnderRulesAndOrders := True
+  additionalOfficersActuallyElected := False
+  electedFromAmongMembers := False
+  assistSpeaker := False
+  assistDeputySpeaker := False
+
+theorem section52_5_nonexercise_is_permitted :
+    section52_5_no_additional_officers_countermodel.valid := by
+  simp [Section52AdditionalPresidingOfficers.valid,
+    section52_5_no_additional_officers_countermodel]
 
 /-! ## Clause-specific formalisation: Assembly decisions -/
 
