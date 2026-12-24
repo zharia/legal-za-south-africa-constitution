@@ -617,6 +617,29 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 35(1)(d) must preserve promptness and both timing branches")
+        if row["section"] == "35" and row["clause_path"] == "1.5":
+            required = {
+                "Section35UniversalFirstAppearanceOutcome",
+                "Section35UniversalFirstAppearanceOutcome.compliant",
+                "section35_1_e_every_first_appearance_has_a_required_outcome",
+                "section35_1_e_no_first_appearance_outcome_countermodel",
+                "section35_1_e_one_of_three_outcomes_is_mandatory",
+                "section35_1_e_no_appearance_no_first_appearance_duty_countermodel",
+                "section35_1_e_outcome_duty_is_triggered_at_first_appearance",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(1)(e) must require one of the three first-appearance outcomes")
+        if row["section"] == "35" and row["clause_path"] == "1.6":
+            required = {
+                "Section35UniversalPretrialRelease",
+                "Section35UniversalPretrialRelease.compliant",
+                "section35_1_f_every_arrested_person_released_when_justice_permits",
+                "section35_1_f_every_imposed_release_condition_is_reasonable",
+                "section35_1_f_release_is_required_when_justice_permits",
+                "section35_1_f_imposed_conditions_must_be_reasonable",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(1)(f) must require release when justice permits and reasonable conditions")
         if row["section"] == "24":
             if "clause-specific" not in row["operative_rule_assessment"].lower():
                 fail(f"line {number}: section 24 must have a clause-specific model assessment")
