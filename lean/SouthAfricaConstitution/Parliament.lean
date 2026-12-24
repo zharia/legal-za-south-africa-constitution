@@ -401,7 +401,7 @@ def Section60SpecialPremierDelegate.valid
     d.designationMadeByPremier ∧
     d.designationIsGeneralOrForSpecificNCOPBusiness)
 
-/-- Section 60(2)–(3): clause-specific composition of one provincial
+/- Section 60(2)–(3): clause-specific composition of one provincial
 NCOP delegation. The fallback for the special-delegate place is deliberately
 distinct from the fallback for the person who heads the delegation. -/
 /-- The nine constitutionally recognised provinces, used as an
@@ -427,6 +427,8 @@ theorem section60_province_catalogue_has_nine :
     section60Provinces.length = 9 := by
   decide
 
+/-- Section 60(2)–(3): one provincial delegation, with distinct rules for
+the special-delegate place and for the delegation head. -/
 structure Section60ProvincialDelegation where
   province : Section60Province
   totalDelegates : Nat
