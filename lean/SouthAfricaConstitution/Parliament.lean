@@ -7912,7 +7912,7 @@ def section78_four_assembly_supporters_countermodel :
 
 theorem section78_four_assembly_supporters_do_not_agree :
     ¬ section78_four_assembly_supporters_countermodel.agreed := by
-  decide [MediationCommitteeDecision.agreed,
+  simp [MediationCommitteeDecision.agreed,
     section78_four_assembly_supporters_countermodel]
 
 def section78_four_ncop_supporters_countermodel :
@@ -7922,7 +7922,7 @@ def section78_four_ncop_supporters_countermodel :
 
 theorem section78_four_ncop_supporters_do_not_agree :
     ¬ section78_four_ncop_supporters_countermodel.agreed := by
-  decide [MediationCommitteeDecision.agreed,
+  simp [MediationCommitteeDecision.agreed,
     section78_four_ncop_supporters_countermodel]
 
 /-- Section 79(2): the joint rules and orders must provide both the
