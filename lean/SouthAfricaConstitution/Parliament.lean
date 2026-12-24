@@ -5404,6 +5404,122 @@ theorem section68_1_ncop_legislative_powers_and_money_bill_exclusion
     p.mayNotInitiateOrPrepareMoneyBills :=
   h
 
+/-- Section 68(1)(a): each item of legislation before the Council
+under this Chapter is within the Council's authority to consider, pass,
+amend, propose amendments to, or reject. The five verbs remain distinct. -/
+structure Section68UniversalConsiderationPowers (Legislation : Type) where
+  beforeCouncilUnderThisChapter : Legislation → Prop
+  mayConsider : Legislation → Prop
+  mayPass : Legislation → Prop
+  mayAmend : Legislation → Prop
+  mayProposeAmendments : Legislation → Prop
+  mayReject : Legislation → Prop
+
+def Section68UniversalConsiderationPowers.compliant
+    {Legislation : Type}
+    (p : Section68UniversalConsiderationPowers Legislation) : Prop :=
+  ∀ legislation, p.beforeCouncilUnderThisChapter legislation →
+    p.mayConsider legislation ∧ p.mayPass legislation ∧
+    p.mayAmend legislation ∧ p.mayProposeAmendments legislation ∧
+    p.mayReject legislation
+
+theorem section68_1_a_every_item_before_council_has_all_five_powers
+    {Legislation : Type}
+    (p : Section68UniversalConsiderationPowers Legislation)
+    (h : p.compliant) (legislation : Legislation)
+    (hBefore : p.beforeCouncilUnderThisChapter legislation) :
+    p.mayConsider legislation ∧ p.mayPass legislation ∧
+      p.mayAmend legislation ∧ p.mayProposeAmendments legislation ∧
+      p.mayReject legislation :=
+  h legislation hBefore
+
+/-- Section 68(1)(b): initiation/preparation authority is indexed by the
+legislative instrument. Schedule 4 and section 76(3) are separate routes;
+money Bills are excluded from both initiation and preparation. -/
+structure Section68UniversalInitiationPreparation (Legislation : Type) where
+  schedule4Legislation : Legislation → Prop
+  otherSection76_3Legislation : Legislation → Prop
+  moneyBill : Legislation → Prop
+  mayInitiate : Legislation → Prop
+  mayPrepare : Legislation → Prop
+
+def Section68UniversalInitiationPreparation.compliant
+    {Legislation : Type}
+    (p : Section68UniversalInitiationPreparation Legislation) : Prop :=
+  ∀ legislation,
+    (p.schedule4Legislation legislation ∨
+      p.otherSection76_3Legislation legislation) →
+      (p.mayInitiate legislation ↔ ¬ p.moneyBill legislation) ∧
+      (p.mayPrepare legislation ↔ ¬ p.moneyBill legislation)
+
+theorem section68_1_b_schedule4_and_section76_3_routes_preserve_money_bill_exclusion
+    {Legislation : Type}
+    (p : Section68UniversalInitiationPreparation Legislation)
+    (h : p.compliant) (legislation : Legislation)
+    (hScope : p.schedule4Legislation legislation ∨
+      p.otherSection76_3Legislation legislation) :
+    (p.mayInitiate legislation ↔ ¬ p.moneyBill legislation) ∧
+      (p.mayPrepare legislation ↔ ¬ p.moneyBill legislation) :=
+  h legislation hScope
+
+theorem section68_1_b_money_bills_are_never_initiated_or_prepared
+    {Legislation : Type}
+    (p : Section68UniversalInitiationPreparation Legislation)
+    (h : p.compliant) (legislation : Legislation)
+    (hMoney : p.moneyBill legislation)
+    (hScope : p.schedule4Legislation legislation ∨
+      p.otherSection76_3Legislation legislation) :
+    ¬ p.mayInitiate legislation ∧ ¬ p.mayPrepare legislation := by
+  have hRoutes := h legislation hScope
+  exact ⟨(hRoutes.1.mpr hMoney), (hRoutes.2.mpr hMoney)⟩
+
+/-- The word "may" grants authority; it does not require the Council to
+exercise every available legislative power on every eligible instrument. -/
+structure Section68PowerExercise (Legislation : Type) where
+  authority : Section68UniversalConsiderationPowers Legislation
+  exercisedConsider : Legislation → Prop
+  exercisedPass : Legislation → Prop
+  exercisedAmend : Legislation → Prop
+  exercisedProposeAmendments : Legislation → Prop
+  exercisedReject : Legislation → Prop
+
+def Section68PowerExercise.valid
+    {Legislation : Type} (e : Section68PowerExercise Legislation) : Prop :=
+  ∀ legislation,
+    e.exercisedConsider legislation → e.authority.mayConsider legislation
+
+theorem section68_1_a_nonexercise_is_not_a_breach
+    {Legislation : Type}
+    (p : Section68UniversalConsiderationPowers Legislation)
+    (h : p.compliant) :
+    ∃ e : Section68PowerExercise Legislation,
+      e.authority = p ∧ e.valid ∧
+      (∀ legislation, ¬ e.exercisedConsider legislation) ∧
+      (∀ legislation, ¬ e.exercisedPass legislation) ∧
+      (∀ legislation, ¬ e.exercisedAmend legislation) ∧
+      (∀ legislation, ¬ e.exercisedProposeAmendments legislation) ∧
+      (∀ legislation, ¬ e.exercisedReject legislation) := by
+  refine ⟨
+    { authority := p
+      exercisedConsider := fun _ => False
+      exercisedPass := fun _ => False
+      exercisedAmend := fun _ => False
+      exercisedProposeAmendments := fun _ => False
+      exercisedReject := fun _ => False },
+    rfl, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro legislation hExercise
+    exact hExercise
+  · intro legislation
+    exact False.elim
+  · intro legislation
+    exact False.elim
+  · intro legislation
+    exact False.elim
+  · intro legislation
+    exact False.elim
+  · intro legislation
+    exact False.elim
+
 /-- Section 69: summons, reports, compulsion and receipt of submissions are
 distinct powers. Compulsion must rest on national legislation or Council
 rules and orders; the model preserves this alternative legal basis. -/
