@@ -330,17 +330,20 @@ structure Section7DutyEvidenceAssessment where
   contextualDutyEngaged : Prop
   evidenceSupportsCriterion : Prop
   evidenceEntailsDutyCriterion :
-    evidenceSupportsCriterion → content.dischargeCriterion duty
+    contextualDutyEngaged →
+    evidenceSupportsCriterion →
+    content.dischargeCriterion duty
 
-/-- If applicability and the stated evidential premise are independently
-established, the evidence supports the criterion assigned to that duty. -/
+/-- A duty-specific evidential inference is sound only after both contextual
+engagement of that duty and evidential support for its own criterion have been
+established. Evidence alone cannot make a duty applicable. -/
 theorem section7_applicable_duty_evidence_supports_its_own_criterion
     (r : Section7DutyEvidenceAssessment) :
     r.contextualDutyEngaged →
       r.evidenceSupportsCriterion →
       r.content.dischargeCriterion r.duty := by
-  intro _hApplicable hEvidence
-  exact r.evidenceEntailsDutyCriterion hEvidence
+  intro hApplicable hEvidence
+  exact r.evidenceEntailsDutyCriterion hApplicable hEvidence
 
 
 /-! ## Glenister: section 7(2) anti-corruption protection duty -/
