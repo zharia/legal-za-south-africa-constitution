@@ -6003,3 +6003,8 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated all eight section 6(5) clause audit records, strengthened the Chapter 1 audit checker to require exact language-domain and operative-duty declarations, and synchronized all fourteen section 6 queue records. This tranche does not determine whether particular real-world measures are adequate or whether a language meets an open-ended factual classification.
 - Code/model commit: `8111c9a966dad0f4e5b0c093319c54b0da744976`; audit: `df0479a1214bdbda3806e43a8220127151f362ad`; checker: `d2774eda85aaf7780e756dae2e8f76e93f4cf0e5`; queue: `8718127f880f801ecb8fa59e70306af6763e4027`.
 - Current master head at documentation update: `8718127f880f801ecb8fa59e70306af6763e4027`. Exact-head whole-project CI is pending; do not report this tranche verified until it passes.
+
+
+## 24 December 2026 — Section 14 exact-head verification
+
+- Exact-head whole-project Lean CI and repository guards passed on `652f48dbc6581074924e3e21cdf015070eb607f1` (run `51579293953`). All 37 Lean targets built; Chapter 2's 26 MODELLED/213 PARTIAL classification, all chapter audits, generated coverage report and 1,524-row remediation queue passed.
