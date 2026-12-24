@@ -71,6 +71,18 @@ def main() -> None:
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
             fail(f"line {line}: operative rule and limitations are mandatory")
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
+        if row["section"] == "42" and row["clause_path"] == "6":
+            required = {
+                "ParliamentSeatDetermination",
+                "ParliamentSeatDetermination.valid",
+                "section42_6_cape_town_is_constitutional_seat",
+                "section42_6_alternative_seat_route_requires_act_and_both_cross_references",
+                "section42_6_alternative_seat_excludes_cape_town",
+                "section42_6_conflicting_seat_countermodel",
+                "section42_6_conflicting_seat_is_not_valid",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 42(6) must preserve mutually exclusive seat alternatives and both section 76 cross-references")
         if row["section"] == "45" and row["clause_path"] == "2":
             required = {
                 "Section45JointCommitteeParticipant",
