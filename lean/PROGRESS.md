@@ -6868,3 +6868,16 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added separate proofs for all three primary material categories, a universal derivative-immunity theorem, and a countermodel showing that omission of a local-government representative from derivative immunity violates the universal rule. Existing section 71(2) permissive additional-privilege and section 71(3) direct-charge models remain intact.
 - Updated section 71(1) and its clause-level audit/queue rows and strengthened the Chapter 4 checker. The model does not decide the legal boundary of parliamentary proceedings/material, the meaning of causal revelation, or factual membership of the protected classes.
 - Code commits: `cee35ff3dea7366d524c632a615f8379437c2d1a`, `48e7d4d572f6f354a2a1bf50a1c0d00387ebfd4c`; audit `2a7a2bd8352e28f5eead478d353b7bf3804e5a5e`; queue `72ed580cbebece8200a747a6f51c05fd82dc188d`; checker `a4b7d9a0dfef10ac566af49f83070db99290c85d`. Exact-head CI run `51663894744` queued.
+
+
+## Chapter 4 — section 72: universal public process and access safeguards
+
+- Added open-domain quantification over every NCOP and committee process for public involvement, every Council business process for openness, and every Council/committee sitting for public access. A countermodel rejects omission of public involvement from even one committee process.
+- Added a typed access-measure model for regulating public/media access, searches, refusal of entry and removal. Every exercised measure must be reasonable; refusal/removal additionally requires appropriateness. Existing section 72(2) committee-exclusion justification remains distinct and intact.
+- Strengthened the audit and remediation rows for section 72(1) and its subclauses, and added checker requirements for universal process coverage and the access-measure conditions.
+- Code commits: `f9b91bcd19010f2041f35bad365c9938cbae9e9e`, `649f4703ba5fdb1d7325e29f0dc09257c9d5451d`; audit `274672a2bf9c9e1dba1cc822e6822b7a7586213e`; queue `d2496f38741c84d3bef6a61070725974d4837704`; checker `d612274efa60d40fba7fced334812fc31adce5d7`. Exact-head CI pending.
+
+## Chapter 4 audit-validator correction — unnumbered section 67
+
+- The new section 67 record exposed a validator assumption that every audit row must correspond to one of the 320 numbered-clause index records. Section 67 is a single unnumbered operative paragraph. The audit retains it as a separately identified clause-path record, and the validator now counts 320 numbered records plus exactly one verified unnumbered section 67 record rather than rejecting legitimate coverage.
+- The failing runs compiled the Parliament Lean module successfully; the failure was the audit row-count/index assumption. Validator correction: `36e02c1619d93c17ece7d2ae05a88d370dac9bf0`. It is included in the current pending exact-head run.
