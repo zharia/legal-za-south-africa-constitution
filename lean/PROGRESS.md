@@ -7091,3 +7091,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added route-specific theorems and countermodels for failed Assembly-originated mediation outcomes and a positive witness for the Council-originated Assembly-amended version. Updated the section 76 parent, mediation outcome and route-specific audit/queue rows and added checker guards.
 - The model deliberately leaves the consequence of Council non-passage after a subsection (2)(g) amended version for further legal/procedural reconciliation rather than inventing a lapse rule not expressed in subsection (2)(i). Actual referral cycles, assent and lapse timing, voting facts and authoritative current-law review remain open.
 - Code commits: `b5192c8020832db48494873a56dc4c52a6c6af4d`, `a9a07bb235242bb93deaf03abec20250e80b4e4d`; audit `34f4023db04a3464c99162e01b42279432815bdc`; queue `becbd3bc742c956d1fad81e58f064a310422d623`; checker `0680a66220d116621f1250fce3ef8d4118663915`. Exact-head CI pending.
+
+
+## Section 76 outcome-rule syntax correction
+
+- The first build of the new origin-sensitive outcome predicate found one surplus closing parenthesis in `Section76BillMediation.valid`. Removed it. The subsequent projection errors were parser fallout from that malformed definition; no legal rule was changed in this correction.
+- Corrective code commit: `24589b32efcb954760edc0369af45ae3b75b5d7d`. Exact-head CI pending; the prior outcome-model runs failed.
