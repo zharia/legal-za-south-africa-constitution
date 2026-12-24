@@ -704,6 +704,26 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 35(3)(b) must preserve both adequate time and facilities")
+        if row["section"] == "35" and row["clause_path"] == "3.3":
+            required = {
+                "Section35AccusedPublicOrdinaryTrial",
+                "Section35AccusedPublicOrdinaryTrial.compliant",
+                "section35_3_c_every_accused_person_has_public_trial_before_ordinary_court",
+                "section35_3_c_trial_must_be_public",
+                "section35_3_c_trial_must_be_before_ordinary_court",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(3)(c) must preserve public trial and ordinary-court requirements")
+        if row["section"] == "35" and row["clause_path"] == "3.4":
+            required = {
+                "Section35AccusedTrialDelay",
+                "Section35AccusedTrialDelay.compliant",
+                "section35_3_d_every_accused_trial_begins_and_concludes_without_unreasonable_delay",
+                "section35_3_d_trial_must_begin_without_unreasonable_delay",
+                "section35_3_d_trial_must_conclude_without_unreasonable_delay",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(3)(d) must preserve both commencement and conclusion timing")
         if row["section"] == "35" and row["clause_path"] == "2.5":
             required = {
                 "Section35UniversalDignifiedDetentionConditions",
