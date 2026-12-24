@@ -239,6 +239,7 @@ def main() -> None:
                     "Section29UniversalPublicEducationLanguageEntitlement",
                     "Section29ConstitutionalLanguageEntitlement",
                     "section29_language_choice_domain_is_exactly_amended_official_list",
+                    "section29_constitutional_language_choice_right_for_listed_language",
                     "every_official_language_is_in_amended_list",
                     "section29_2_everyone_has_language_choice_right_when_reasonably_practicable",
                     "Section29UniversalIndependentEducationEntitlement",
