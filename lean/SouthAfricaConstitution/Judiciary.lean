@@ -259,6 +259,7 @@ structure NationalProsecutingAuthority where
   incidentalFunctionsNecessaryToProceedings : Prop
   actsWithoutFearFavourOrPrejudice : Prop
   justiceMinisterHasFinalResponsibility : Prop
+  otherMattersDeterminedByNationalLegislation : Prop
 
 def NationalProsecutingAuthority.compliant
     (p : NationalProsecutingAuthority) : Prop :=
@@ -269,7 +270,9 @@ def NationalProsecutingAuthority.compliant
   p.directorsResponsibleForSpecificJurisdictionsSubjectToSubsection5 ∧
   p.mayInstituteCriminalProceedingsForState ∧
   p.incidentalFunctionsNecessaryToProceedings ∧
-  p.actsWithoutFearFavourOrPrejudice ∧ p.justiceMinisterHasFinalResponsibility
+  p.actsWithoutFearFavourOrPrejudice ∧
+  p.justiceMinisterHasFinalResponsibility ∧
+  p.otherMattersDeterminedByNationalLegislation
 
 
 /-! ## Judicial process, appointments, discipline and prosecuting authority
@@ -1329,9 +1332,10 @@ theorem section179_national_prosecuting_authority_structure_and_mandate
       p.mayInstituteCriminalProceedingsForState ∧
       p.incidentalFunctionsNecessaryToProceedings ∧
       p.actsWithoutFearFavourOrPrejudice ∧
-      p.justiceMinisterHasFinalResponsibility := by
-  rcases h with ⟨h1, h2, h3, h4, _, _, _, h8, h9, h10, h11⟩
-  exact ⟨h1, h2, h3, h4, h8, h9, h10, h11⟩
+      p.justiceMinisterHasFinalResponsibility ∧
+      p.otherMattersDeterminedByNationalLegislation := by
+  rcases h with ⟨h1, h2, h3, h4, _, _, _, h8, h9, h10, h11, h12⟩
+  exact ⟨h1, h2, h3, h4, h8, h9, h10, h11, h12⟩
 
 /-- Section 179(5): policy and directives are mandatory; intervention
 and review are conditional powers with their stated procedural safeguards. -/
