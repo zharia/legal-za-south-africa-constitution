@@ -33,8 +33,18 @@ def main() -> None:
         row for row in read_tsv(COVERAGE)
         if row["record_type"] == "clause" and row["clause_path"] != "text" and int(row["section"]) in tuple(range(42, 83))
     ]
-    if len(indexed) != 320 or len(audit) != 320:
-        fail(f"expected 320 indexed and audited numbered clauses; found {len(indexed)} and {len(audit)}")
+    unnumbered_audit = [
+        row for row in audit
+        if row["section"] == "67" and row["clause_path"] == "1"
+        and row["source_line_start"] == "294" and row["source_line_end"] == "294"
+    ]
+    numbered_audit_count = len(audit) - len(unnumbered_audit)
+    if len(indexed) != 320 or numbered_audit_count != 320 or len(unnumbered_audit) != 1:
+        fail(
+            "expected 320 indexed and audited numbered clauses plus the single "
+            f"unnumbered section 67 provision; found {len(indexed)} indexed, "
+            f"{numbered_audit_count} numbered audit rows and {len(unnumbered_audit)} section 67 rows"
+        )
     if set(audit[0]) != FIELDS:
         fail("audit columns do not match the required schema")
 
@@ -44,6 +54,23 @@ def main() -> None:
     seen: set[tuple[str, str]] = set()
 
     for line, row in enumerate(audit, start=2):
+        if row in unnumbered_audit:
+            if row["source_file"] != "en/04.md" or "Not more than ten part-time representatives" not in source_lines[293]:
+                fail(f"line {line}: section 67 audit row must point to its unnumbered source provision")
+            if row["coverage_class"] != "PARTIAL" or row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
+                fail(f"line {line}: unnumbered section 67 provision must retain partial/historical status")
+            if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
+                fail(f"line {line}: section 67 operative rule and limitations are mandatory")
+            declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
+            required = {
+                "Section67UniversalLocalGovernmentParticipation",
+                "Section67UniversalLocalGovernmentParticipation.compliant",
+                "section67_every_designated_representative_is_part_time_and_non_voting",
+                "section67_total_representatives_never_exceed_ten",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 67 must universally enforce its cap, designation and non-voting rule")
+            continue
         key = (row["section"], row["source_line_start"])
         if key in seen:
             fail(f"line {line}: duplicate clause key {key}")
