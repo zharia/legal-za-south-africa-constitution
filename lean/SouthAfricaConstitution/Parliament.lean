@@ -3278,6 +3278,21 @@ theorem section54_all_participation_conditions
     p.subjectToAssemblyRulesAndOrders ∧
     p.mayNotVote := h
 
+/-- Countermodel: attendance and speaking rights do not confer a vote on
+non-member executive participants. -/
+def section54_non_member_voting_countermodel :
+    Section54NonMemberExecutiveParticipation where
+  presidentMayAttendAndSpeak := True
+  nonMemberCabinetMemberMayAttendAndSpeak := True
+  nonMemberDeputyMinisterMayAttendAndSpeak := True
+  subjectToAssemblyRulesAndOrders := True
+  mayNotVote := False
+
+theorem section54_non_member_executive_vote_is_prohibited :
+    ¬ section54_non_member_voting_countermodel.valid := by
+  simp [Section54NonMemberExecutiveParticipation.valid,
+    section54_non_member_voting_countermodel]
+
 structure Section55LegislativeDisposition where
   exercisingLegislativePower : Prop
   legislationBeforeAssembly : Prop
