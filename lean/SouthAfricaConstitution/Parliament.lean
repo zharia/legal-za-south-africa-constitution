@@ -3004,6 +3004,7 @@ theorem section49_3_court_set_aside_over_90_days_is_invalid :
 polling for its successor. -/
 structure Section49CaretakerCompetence where
   dissolutionOrExpiryDay : Nat
+  competenceStartDay : Nat
   competenceBeginsOnDissolutionOrExpiry : Prop
   assemblyRemainsCompetentThroughFinalDay : Prop
   finalDayOfAssemblyCompetence : Nat
@@ -3012,15 +3013,37 @@ structure Section49CaretakerCompetence where
 def Section49CaretakerCompetence.valid
     (c : Section49CaretakerCompetence) : Prop :=
   c.competenceBeginsOnDissolutionOrExpiry ∧
+  c.competenceStartDay = c.dissolutionOrExpiryDay ∧
   c.assemblyRemainsCompetentThroughFinalDay ∧
   c.dissolutionOrExpiryDay ≤ c.finalDayOfAssemblyCompetence ∧
   c.finalDayOfAssemblyCompetence + 1 = c.firstPollingDayForNextAssembly
+
+theorem section49_4_assembly_competence_starts_on_dissolution_or_expiry
+    (c : Section49CaretakerCompetence) (h : c.valid) :
+    c.competenceStartDay = c.dissolutionOrExpiryDay := h.2.1
 
 theorem section49_4_assembly_competence_runs_until_day_before_polling
     (c : Section49CaretakerCompetence) (h : c.valid) :
     c.assemblyRemainsCompetentThroughFinalDay ∧
       c.finalDayOfAssemblyCompetence + 1 = c.firstPollingDayForNextAssembly :=
-  ⟨h.2.1, h.2.2.2⟩
+  ⟨h.2.2.1, h.2.2.2.2⟩
+
+/-- Countermodel: a gap after dissolution/expiry before the Assembly's
+caretaker competence begins violates section 49(4). -/
+def section49_4_delayed_caretaker_start_countermodel :
+    Section49CaretakerCompetence where
+  dissolutionOrExpiryDay := 100
+  competenceStartDay := 101
+  competenceBeginsOnDissolutionOrExpiry := True
+  assemblyRemainsCompetentThroughFinalDay := True
+  finalDayOfAssemblyCompetence := 109
+  firstPollingDayForNextAssembly := 110
+
+theorem section49_4_delayed_caretaker_start_is_invalid :
+    ¬ section49_4_delayed_caretaker_start_countermodel.valid := by
+  intro h
+  have hStart := h.2.1
+  decide at hStart
 
 /-- Section 50(1): both a majority resolution of all Assembly members and
 three years since election trigger the President's dissolution duty. -/
