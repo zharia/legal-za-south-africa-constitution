@@ -513,3 +513,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 65 four-vote proof now uses Lean-core `decide` rather than Mathlib-only `norm_num`; the project imports Lean core. Code `2ccd07667940278d816c666a99daae818e4a59bb`; exact-head CI pending.
+
+
+- Sections 64–65 exact-head whole-project Lean CI passed on `fbc7fff9f687e181301d18003046fd80e4e6cb98` (run `51679675760`): distinct offices, earlier-of term expiry, one-year provincial rotation, nine-province vote counting and checker/audit/queue all included.
