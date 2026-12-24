@@ -313,6 +313,15 @@ def main() -> None:
             }
             if not required_by_clause[row["clause_path"]].issubset(set(declarations)):
                 fail(f"line {line}: section 53 must preserve distinct quorum and vote thresholds")
+        if row["section"] == "52" and row["clause_path"] == "2":
+            required = {
+                "section52_2_unallocated_speaker_election_countermodel",
+                "section52_2_unallocated_speaker_election_is_invalid",
+                "section52_2_wrong_deputy_election_presiding_officer_countermodel",
+                "section52_2_wrong_deputy_election_presiding_officer_is_invalid",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 52(2) must preserve the distinct presiding authority for each election")
         if row["section"] == "51" and row["clause_path"] == "1":
             required = {
                 "section51_1_first_sitting_within_fourteen_days",
