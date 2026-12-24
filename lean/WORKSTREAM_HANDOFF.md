@@ -131,40 +131,22 @@ File: lean/SouthAfricaConstitution/Executive.lean
 - Sections 147 and 158–162 were also corrected in the immediately preceding work: section 147's section 146 conditions bind the provincial-constitution conflict route; section 158's NCOP exception no longer erases separate National Assembly/provincial legislature disqualifications; section 160's by-law vote threshold is distinguished from ordinary decisions; section 162 publication/accessibility requirements are represented.
 - Progress entries and clause audit/remediation links exist for these changes. Verify the current exact head and CI rather than relying on historical runs.
 
-## Mandatory next task — start here
+## Current continuation — Chapter 13, section 216
 
-### Task 1: Complete section 94 — Cabinet appointment and composition
+The current incremental work concerns section 216's Treasury transfer-stop lifecycle. The Constitution's source text is in `en/13.md`; the model is `lean/SouthAfricaConstitution/Finance.lean`, structure `TreasuryTransferStopProcedure`.
 
-Relevant files:
-- Source: en/05.md, section 94.
-- Model: lean/SouthAfricaConstitution/Executive.lean, CabinetComposition, CabinetComposition.valid, and section94_* declarations (inspect the existing model before changing it).
-- Audit: lean/CHAPTER5_CLAUSE_AUDIT.tsv, section 94 rows.
-- Queue: lean/CLAUSE_REMEDIATION_QUEUE.tsv, chapter 5 / section 94.
-- Cross-references: sections 91 and 93 (Minister/Deputy Minister appointment caps and composition).
+- The model distinguishes the Treasury's power from an actual stop decision; the serious/persistent material-breach trigger; immediate-enforcement permission from actual immediate enforcement; the 120-day limit; retrospective lapse absent parliamentary approval; and the process and hearing/report prerequisites for approval or renewal.
+- A semantic defect was found: the prior model made a renewal request compel Parliament to approve it. This has been corrected so the conditions constrain a renewal if granted, while a request may remain unapproved.
+- Added the request-without-approval countermodel and theorem, plus a theorem exposing the conditions on a granted renewal.
+- Code: `47c6b72d120eec60e686acd14649e26a5e80d217`; section 216 audit: `c10f84cac3a77c279f54ecc8e405d65bad7c2d6f`; remediation queue: `4ef252042ad35965e0bf9a9580074f2d9edb470d`. Exact-head CI is pending.
+- Run `51564097585` on the preceding head `7c0224e42018c97248f555d98f0345adc4f7cda3` compiled all 37 Lean jobs but failed the remediation-queue declaration-trace guard for Chapter 11 section 206(3). A fresh comparison of all 1,555 PARTIAL audit/queue records now finds zero declaration, gap or currency mismatches. Re-run whole-project CI on the current exact head before treating the section 216 increment as verified.
+- Section 216 remains PARTIAL/HISTORICAL_SOURCE_ONLY. The model does not adjudicate the factual breach threshold, the complete joint rules/section 76 process, the contents and adequacy of an actual Auditor-General report or provincial hearing, or current-law compliance.
 
-Required work:
-1. Read all of section 94 and inspect the current CabinetComposition model, section 91/93 structures, declarations, proofs and audit records.
-2. Formalise the President's appointment of the Deputy President and Ministers, including the constitutional timing and Assembly-membership conditions.
-3. Model the maximum number of Ministers appointed from outside the National Assembly and distinguish that cap from the total number of Ministers. Preserve the section 91 two-outside-Minister limit.
-4. Ensure the Deputy President is selected from the Assembly and distinguish that from appointment as Deputy President.
-5. Model the appointment of Ministers from within or outside the Assembly, and the relevant requirement that a Minister appointed from outside the Assembly must become a member of the Assembly within the constitutionally prescribed period, with the correct consequence if they fail. Verify the current text and any amendment history before encoding.
-6. Add positive and negative countermodels for the outside-Minister cap, the Deputy President's Assembly membership, appointment timing, and failure to satisfy the required Assembly-membership transition.
-7. Do not duplicate or contradict the existing section 91/93 count models; connect them through explicit invariants or shared types where justified.
-8. Update every section 94 audit row, synchronize queue rows, add a dated progress entry and update this handoff.
-9. Run whole-project Lean CI and repository guards on the exact resulting head; fix failures before proceeding to section 95.
+## Chapter 5 handoff correction
 
-## Ordered continuation after section 94
+The previous task heading incorrectly described section 94 as Cabinet appointment/composition. Section 94 is the continuation of the outgoing Cabinet after an Assembly election; its existing model is `ExecutiveContinuityAfterElection`. Cabinet composition and appointment limits are section 91 and are already represented in `CabinetComposition`. Sections 87–90 also have existing source-linked models, theorem anchors and countermodels; their audits remain PARTIAL where factual, interpretive or currency questions remain. Do not repeat these tasks merely because the earlier handoff heading was stale. Inspect the current Chapter 5 audit and the Golden Path before selecting further work.
 
-Proceed sequentially through the remaining Chapter 5 provisions:
-
-1. Section 87 — assumption of office: five-day requirement, prescribed oath/affirmation, timing and relation to election.
-2. Section 88 — term of office: two-term cap, partial term on filling a vacancy, correct counting of terms.
-3. Section 89 — removal: grounds, supporting vote threshold, procedural distinction between removal and no-confidence, and consequences.
-4. Section 90 — Acting President: succession order, eligibility, time limits and oath/non-repetition rules.
-2. Sections 92–99 — accountability, Deputy Ministers, Cabinet appointment/removal and functions, Cabinet meetings/decisions, assignment/delegation and transfer of functions. Audit each subsection; do not conflate appointment, assignment, delegation and transfer.
-2. Section 102 — no confidence: distinguish Cabinet-excluding-President and President motions, absolute majority, distinct legal consequences, and procedural scope.
-
-For each section: read source → inspect current Lean model → identify missing/incorrect semantics → implement definitions/theorems/countermodels → update clause audit → synchronize queue → update lean/PROGRESS.md and this handoff → exact-head CI → continue.
+For every next increment, preserve the sequence: source review → model and countermodel → clause audit → queue parity → dated progress entry and handoff update → exact-head whole-project CI and repository guards → next open source unit. Work directly on `master`; do not create branches or pull requests.
 
 ## Whole-Constitution completion programme
 
