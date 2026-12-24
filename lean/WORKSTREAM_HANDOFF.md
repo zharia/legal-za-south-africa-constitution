@@ -347,3 +347,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 52(2) presiding-authority countermodels passed exact-head CI on `128215515ba64ccd3a64f25077776e8a341e3ea8` (run `51658141901`). Section 52(1) has now been refined to model the two offices and their member eligibility separately; code `4961c609ad8d608737396a9702d4a6d94f3691c7`; audit `fc914043e8aec7e1b9bfa0b6808cf84c67784dc4`; queue `42d0af3c4f536615a8e9d4febea20c0f48882fdf`; checker `57ac7f0ec4bcc2f844497d12c88012791d479e7d`. Exact-head CI pending.
+
+
+- Section 52(1) exact-head whole-project Lean CI passed on `57ac7f0ec4bcc2f844497d12c88012791d479e7d` (run `51658352706`), including the Chapter 4 checker and audit/queue parity.
