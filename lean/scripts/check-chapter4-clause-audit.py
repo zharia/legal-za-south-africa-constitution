@@ -146,6 +146,13 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 42(6) must preserve mutually exclusive seat alternatives and both section 76 cross-references")
+        if row["section"] == "59" and row["clause_path"] in {"1.2", "2"}:
+            required_by_clause = {
+                "1.2": {"section59_1_b_unreasonable_access_measure_countermodel", "section59_1_b_access_measures_must_be_reasonable"},
+                "2": {"section59_2_unjustified_committee_exclusion_countermodel", "section59_2_committee_exclusion_requires_justification"},
+            }
+            if not required_by_clause[row["clause_path"]].issubset(set(declarations)):
+                fail(f"line {line}: section 59 must preserve open-sitting and justified-exclusion safeguards")
         if row["section"] == "58" and row["clause_path"] in {"1.2", "1.2.2"}:
             required = {
                 "Section58CausalImmunity",
