@@ -7157,3 +7157,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Tightened the existing five-year/earlier-expiry model. The Chairperson and one Deputy must be permanent delegates, and each presiding term now ends exactly at the earlier of five years after election or the end of that person's delegate term.
 - Added term-end projections for both offices and a countermodel rejecting a presiding office that outlives an earlier delegate-term expiry. Updated the section 64(2) audit and queue rows and added a checker guard.
 - Code commit: `b3a6732e944d5a97ad6e9cb5b8b61a96542255ba`; audit `a3d055644f0976ff93e7f7bb72cd3f2709cabcd6`; queue `6e1060bab79adf731d1b9b8e3cc0a7a9cc9e5069`; checker `2a885a424516bec4f2698dfc7d7c3588dc1d744e`. Exact-head CI pending.
+
+
+## Sections 64–65 follow-up proof corrections
+
+- CI after the first correction clarified the Lean elaboration details: `Function.Injective` takes its office arguments implicitly, so the duplicate-office proof now names them explicitly; the four-vote proof now supplies the standard `List.range` no-duplicates fact to discharge the finite provincial universe invariant.
+- Corrective code commit: `5916397c252278facbe0d82d11533385835fed8d`. The preceding exact-head runs failed; verification remains pending.
