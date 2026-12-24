@@ -5979,3 +5979,8 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated all ten section 12 coverage rows, Chapter 2 classification guard, aggregate guard, generated coverage report/generator, remediation queue and baseline documents. Chapter 2 now has 21 MODELLED and 218 PARTIAL records; aggregate baseline: 1,530 PARTIAL, 90 MODELLED and 80 UNASSESSED.
 - Audit: `<pending>`; coverage register, queue, guards, report and baseline updates are recorded in the commits immediately preceding this entry.
 - Exact-head whole-project CI is pending.
+
+
+## 24 December 2026 — Section 12 exact-head verification
+
+- Exact-head whole-project Lean CI and repository guards passed on `d3a62063cbba3f9a5e5223ba8dbc18351f9d8697` (run `51578780295`). All 37 Lean targets built; Chapter 2's 21 MODELLED/218 PARTIAL classification, all chapter audit guards, generated coverage report and 1,529-row remediation queue passed.
