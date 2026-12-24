@@ -82,6 +82,7 @@ def main() -> None:
                 or (row["section"] == "14" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"})
                 or (row["section"] == "15" and row["clause_path"] in {"1", "2", "2.1", "2.2", "2.3", "3", "3.1", "3.1.1", "3.1.2", "3.2"})
                 or (row["section"] == "16" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4", "2", "2.1", "2.2", "2.3"})
+                or (row["section"] == "19" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "2", "3", "3.1", "3.2"})
             )
             else "PARTIAL"
         )
@@ -108,6 +109,31 @@ def main() -> None:
             fail(f"line {number}: unresolved clause-level Lean declaration reference")
         if any(not declaration_resolved(declaration, lean_text) for declaration in expected):
             fail(f"line {number}: unresolved section-level Lean declaration reference")
+        if row["section"] == "19":
+            required = {
+                "Section19PoliticalRights",
+                "section19_political_choices_are_four_distinct_source_ordered_rights",
+                "section19_adult_citizen_status_entails_citizenship",
+            }
+            if row["clause_path"] == "1.2":
+                required |= {
+                    "section19_every_citizen_may_participate_in_party_activities",
+                    "section19_every_citizen_may_recruit_party_members",
+                }
+            if row["clause_path"] == "2":
+                required |= {
+                    "section19_every_citizen_has_free_fair_regular_election_entitlement",
+                    "section19_every_constitutional_legislative_body_has_free_fair_regular_elections",
+                }
+            if row["clause_path"] == "3.1":
+                required |= {"section19_adult_citizen_has_vote_and_secret_ballot"}
+            if row["clause_path"] == "3.2":
+                required |= {
+                    "section19_adult_citizen_may_stand_for_public_office",
+                    "section19_candidate_may_hold_office_if_elected",
+                }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 19 requires clause-specific citizen and electoral guarantees")
         if row["section"] == "7" and row["clause_path"] == "2":
             required = {
                 "Section7DutyEvidenceAssessment",
@@ -136,13 +162,13 @@ def main() -> None:
                 fail(f"line {number}: section 24 must have a clause-specific model assessment")
             if "section-level model links" in row["operative_rule_assessment"].lower():
                 fail(f"line {number}: section 24 must not be described as section-level only")
-        elif not (row["section"] in {"7", "28"} or (row["section"] == "8" and row["clause_path"] in {"2", "3"})) and "section-level model links" not in row["operative_rule_assessment"].lower():
+        elif not (row["section"] in {"7", "19", "28"} or (row["section"] == "8" and row["clause_path"] in {"2", "3"})) and "section-level model links" not in row["operative_rule_assessment"].lower():
             fail(f"line {number}: must disclose section-level (not clause-specific) mapping")
         if "clause-specific" not in row["unresolved_gap"].lower():
             fail(f"line {number}: must disclose clause-specific semantic gap")
     if seen != set(index_by_span):
         fail("audit does not cover the exact Chapter 2 source-index set")
-    print("Validated all 239 Chapter 2 source records: 48 MODELLED, 191 PARTIAL; all HISTORICAL_SOURCE_ONLY.")
+    print("Validated all 239 Chapter 2 source records: 56 MODELLED, 183 PARTIAL; all HISTORICAL_SOURCE_ONLY.")
 
 
 if __name__ == "__main__":
