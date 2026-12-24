@@ -225,3 +225,11 @@ The Constitution is complete only when all operative constitutional text and sch
 - The failed predecessor run was `51560862458` (commit `dd09423a7d0935109660452874950a00aa981352`); its sole Lean compilation failure was SecurityServices line 440, with goal `False`. The Chapter 10 PublicAdministration module built successfully in that same run.
 - Progress entry added in commit `87d0b48e4395636864e2d37b6bb774ed58b07885`. Check the exact-head CI run for the latest master head before proceeding. Do not report section 206 as verified until it passes.
 - Golden Path remains controlling. The last measured baseline is 1,556 PARTIAL and 80 UNASSESSED clause/text records; complete the remaining constitutional semantics in canonical order, then schedules/annexures, amendment reconciliation, interpretation and independent review. No full-formalisation claim is warranted.
+
+
+## 24 December 2026 — section 207 continuation update
+
+- Added the explicit section 207(4)(a) national-legislation prescription requirement to `PoliceCommissionerAppointment` and the clause theorem.
+- Added the section 207(6) conditional power semantics: loss of confidence enables, but does not compel, proceedings; proceedings actually instituted must accord with national legislation.
+- Code: `42e8a69d76d42b0ce02af332acece07baf48fe0e`; audit: `864585676e9627a735b5ff882e52d24d582c5018`; queue: `df9243f3eb0a13ec2908808727a700d18aa8c06b`; progress: `4004353f9d1b19c9a430ea0971c281cd005e6f89`. Check latest exact-head Lean run after these sequential master updates.
+- Section 206's false countermodel witness was corrected in `778dd41f3bc11137ca7d4ce16937b373b77d58b2`. The previous run failed because the witness set the discretionary investigation field to True while asserting its negation. Do not call the correction verified until the corresponding exact-head run passes.
