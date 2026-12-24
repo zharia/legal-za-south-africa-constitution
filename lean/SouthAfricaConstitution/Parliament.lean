@@ -6231,7 +6231,7 @@ theorem section74_7_vote_cooling_off_period_is_at_least_30_days
     (p : Section74DetailedPublicProcess) (h : p.valid)
     (hIntroduced : p.billIntroduced) :
     p.daysFromRelevantEventToAssemblyVote ≥ 30 := by
-  have hTiming := h.2.2.2.2.2 hIntroduced
+  have hTiming := h.2.2.2.2 hIntroduced
   cases p.introductionContext <;> exact hTiming
 
 def section74_7_vote_within_29_days_countermodel :
@@ -6276,10 +6276,36 @@ def Section74OtherAmendmentApprovalTriggers.required
   t.altersProvincialFunctions ∨ t.altersProvincialInstitutions ∨
   t.amendsProvisionDealingSpecificallyWithProvincialMatter
 
-theorem section74_3_b_each_listed_trigger_is_sufficient_for_ncop_approval
+theorem section74_3_b_council_matter_trigger_requires_ncop_approval
     (t : Section74OtherAmendmentApprovalTriggers)
-    (h : t.required) : t.required :=
-  h
+    (h : t.relatesToMatterAffectingNCOP) : t.required :=
+  Or.inl h
+
+theorem section74_3_b_provincial_boundary_trigger_requires_ncop_approval
+    (t : Section74OtherAmendmentApprovalTriggers)
+    (h : t.altersProvincialBoundaries) : t.required :=
+  Or.inr (Or.inl h)
+
+theorem section74_3_b_provincial_powers_trigger_requires_ncop_approval
+    (t : Section74OtherAmendmentApprovalTriggers)
+    (h : t.altersProvincialPowers) : t.required :=
+  Or.inr (Or.inr (Or.inl h))
+
+theorem section74_3_b_provincial_functions_trigger_requires_ncop_approval
+    (t : Section74OtherAmendmentApprovalTriggers)
+    (h : t.altersProvincialFunctions) : t.required :=
+  Or.inr (Or.inr (Or.inr (Or.inl h)))
+
+theorem section74_3_b_provincial_institutions_trigger_requires_ncop_approval
+    (t : Section74OtherAmendmentApprovalTriggers)
+    (h : t.altersProvincialInstitutions) : t.required :=
+  Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))
+
+theorem section74_3_b_specific_provincial_matter_trigger_requires_ncop_approval
+    (t : Section74OtherAmendmentApprovalTriggers)
+    (h : t.amendsProvisionDealingSpecificallyWithProvincialMatter) :
+    t.required :=
+  Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h)))
 
 /-- Section 74(8)–(9): affected-province approval and presidential
 assent referral are conditional consequences of the specified passage
