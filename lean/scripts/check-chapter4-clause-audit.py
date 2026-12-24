@@ -71,6 +71,18 @@ def main() -> None:
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
             fail(f"line {line}: operative rule and limitations are mandatory")
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
+        if row["section"] == "46" and row["clause_path"] == "1":
+            required = {
+                "Section46NationalAssemblyComposition",
+                "section46_1_membership_minimum_is_350",
+                "section46_1_membership_maximum_is_400",
+                "section46_below_minimum_countermodel",
+                "section46_below_minimum_is_not_valid",
+                "section46_above_maximum_countermodel",
+                "section46_above_maximum_is_not_valid",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 46(1) must enforce both membership bounds and reject out-of-range compositions")
         if row["section"] == "46" and row["clause_path"] == "2":
             required = {
                 "Section46MembershipDeterminationFormula",
