@@ -6987,3 +6987,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added an open-domain event model for every actual exercise of compulsion by the NCOP or a committee. Each event must target a person or institution, enforce a summons or report requirement under section 69(1)(a) or (b), and rest on national legislation or Council rules/orders.
 - Added independent countermodels for compulsion without legal authority and without an underlying summons/report requirement, plus a no-compulsion witness showing that the discretionary power need not be exercised.
 - Updated the parent section 69(1) and paragraph (c) audit rows, corresponding queue rows and Chapter 4 checker. Code `be8410fc65d13aa6efe502a8b639f7a3496f8e46`; audit `4050092dbdad8db61c7de761f63fd9b185bff504`; queue `a1569d8ec82018d8d74d6964047fcb0516213e6c`; checker `18cfe85cb42e930b1c84b28f437f3b2ef7513e1d`. Exact-head CI pending.
+
+
+## Remediation-queue parity — section 67 unnumbered operative paragraph
+
+- CI correctly found that the Chapter 4 audit's section 67 record (source line 295) is PARTIAL, while the numbered-clause remediation queue excludes it. The paragraph is unnumbered constitutional text: it is already retained in the Chapter 4 audit and the unnumbered-text register, and must not be counted as a numbered clause or inserted into the numbered queue.
+- Updated `check-clause-remediation-queue.py` to exclude only the exact section 67 source key `(67, 1, en/04.md, 295, 295)` from the numbered queue expectation. All other PARTIAL audit rows remain required exactly once. This preserves the distinct audit/register path for the paragraph and the 1,397-entry numbered remediation queue.
+- Validator commit: `bdc9de74cbe6be8696c66759203ee6d5fdd17061`. Exact-head CI pending.
