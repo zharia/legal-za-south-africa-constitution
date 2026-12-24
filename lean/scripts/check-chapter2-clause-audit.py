@@ -231,7 +231,7 @@ def main() -> None:
                 "2": {"PropertyExpropriation.permitted", "section25_2_expropriation_requires_full_constitutional_conditions"},
                 "2.1": {"section25_2_1_expropriation_requires_general_law_and_public_purpose_or_interest"},
                 "2.2": {"section25_2_2_expropriation_requires_payable_compensation_and_authorised_determination"},
-                "3": {"section25_3_compensation_requires_just_and_equitable_balance", "expropriationConsidersEveryRelevantCompensationCircumstance"},
+                "3": {"section25_3_compensation_requires_just_and_equitable_balance", "expropriationConsidersEveryRelevantCompensationCircumstance", "section25_additional_relevant_circumstances_remain_representable"},
                 "3.1": {"section25_3_current_use_is_considered_when_relevant"},
                 "3.2": {"section25_3_history_of_acquisition_and_use_is_considered_when_relevant"},
                 "3.3": {"section25_3_market_value_is_considered_when_relevant"},
