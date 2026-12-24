@@ -5573,6 +5573,109 @@ theorem section72_2_committee_exclusion_requires_justification
     p.committeeExclusionReasonableAndJustifiableInOpenDemocraticSociety :=
   h.2.2.2.2.2 hExcluded
 
+/-- Section 72(1)(a)–(b): public involvement applies to every
+Council and committee process; Council business is conducted openly and
+every Council or committee sitting is public. -/
+structure Section72UniversalPublicProcess (Process : Type) where
+  councilProcess : Process → Prop
+  committeeProcess : Process → Prop
+  publicInvolvementFacilitated : Process → Prop
+  councilBusinessProcess : Process → Prop
+  businessConductedOpenly : Process → Prop
+  councilSitting : Process → Prop
+  committeeSitting : Process → Prop
+  sittingHeldInPublic : Process → Prop
+
+def Section72UniversalPublicProcess.compliant
+    {Process : Type}
+    (p : Section72UniversalPublicProcess Process) : Prop :=
+  (∀ process, (p.councilProcess process ∨ p.committeeProcess process) →
+    p.publicInvolvementFacilitated process) ∧
+  (∀ process, p.councilBusinessProcess process →
+    p.businessConductedOpenly process) ∧
+  (∀ process, (p.councilSitting process ∨ p.committeeSitting process) →
+    p.sittingHeldInPublic process)
+
+theorem section72_1_every_council_and_committee_process_facilitates_involvement
+    {Process : Type}
+    (p : Section72UniversalPublicProcess Process)
+    (h : p.compliant) (process : Process)
+    (hProcess : p.councilProcess process ∨ p.committeeProcess process) :
+    p.publicInvolvementFacilitated process :=
+  h.1 process hProcess
+
+theorem section72_1_every_council_business_process_is_open
+    {Process : Type}
+    (p : Section72UniversalPublicProcess Process)
+    (h : p.compliant) (process : Process)
+    (hBusiness : p.councilBusinessProcess process) :
+    p.businessConductedOpenly process :=
+  h.2.1 process hBusiness
+
+theorem section72_1_every_council_and_committee_sitting_is_public
+    {Process : Type}
+    (p : Section72UniversalPublicProcess Process)
+    (h : p.compliant) (process : Process)
+    (hSitting : p.councilSitting process ∨ p.committeeSitting process) :
+    p.sittingHeldInPublic process :=
+  h.2.2 process hSitting
+
+def section72_1_missing_committee_involvement_countermodel :
+    Section72UniversalPublicProcess Unit where
+  councilProcess := fun _ => False
+  committeeProcess := fun _ => True
+  publicInvolvementFacilitated := fun _ => False
+  councilBusinessProcess := fun _ => False
+  businessConductedOpenly := fun _ => True
+  councilSitting := fun _ => False
+  committeeSitting := fun _ => False
+  sittingHeldInPublic := fun _ => True
+
+theorem section72_1_every_committee_process_must_facilitate_involvement :
+    ¬ section72_1_missing_committee_involvement_countermodel.compliant := by
+  simp [Section72UniversalPublicProcess.compliant,
+    section72_1_missing_committee_involvement_countermodel]
+
+/-- Section 72(1)(b): each exercised access/search/refusal/removal measure
+must be reasonable; refusal of entry or removal is additionally limited
+to cases in which it is appropriate. -/
+inductive Section72AccessMeasureKind where
+  | regulatePublicOrMediaAccess
+  | searchPerson
+  | refuseEntry
+  | removePerson
+  deriving DecidableEq, Repr
+
+structure Section72AccessMeasure where
+  kind : Section72AccessMeasureKind
+  appliesToCouncilOrCommitteeAccess : Prop
+  measureIsReasonable : Prop
+  refusalOrRemovalIsAppropriate : Prop
+
+def Section72AccessMeasure.valid (m : Section72AccessMeasure) : Prop :=
+  m.appliesToCouncilOrCommitteeAccess ∧
+  m.measureIsReasonable ∧
+  ((m.kind = .refuseEntry ∨ m.kind = .removePerson) →
+    m.refusalOrRemovalIsAppropriate)
+
+theorem section72_1_b_refusal_or_removal_requires_appropriateness
+    (m : Section72AccessMeasure) (h : m.valid)
+    (hKind : m.kind = .refuseEntry ∨ m.kind = .removePerson) :
+    m.refusalOrRemovalIsAppropriate :=
+  h.2.2 hKind
+
+def section72_1_b_unreasonable_access_measure_countermodel :
+    Section72AccessMeasure where
+  kind := .removePerson
+  appliesToCouncilOrCommitteeAccess := True
+  measureIsReasonable := True
+  refusalOrRemovalIsAppropriate := False
+
+theorem section72_1_b_removal_without_appropriateness_is_invalid :
+    ¬ section72_1_b_unreasonable_access_measure_countermodel.valid := by
+  simp [Section72AccessMeasure.valid,
+    section72_1_b_unreasonable_access_measure_countermodel]
+
 
 def AssemblyPublicParticipation.compliant
     (p : AssemblyPublicParticipation) : Prop :=
