@@ -3043,7 +3043,7 @@ theorem section49_4_delayed_caretaker_start_is_invalid :
     ¬ section49_4_delayed_caretaker_start_countermodel.valid := by
   intro h
   have hStart := h.2.1
-  decide at hStart
+  exact (by decide : ¬ (101 : Nat) = 100) hStart
 
 /-- Section 50(1): both a majority resolution of all Assembly members and
 three years since election trigger the President's dissolution duty. -/
