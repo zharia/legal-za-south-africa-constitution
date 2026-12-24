@@ -2828,6 +2828,22 @@ theorem section51_1_first_sitting_within_fourteen_days
       s.daysAfterElectionResultDeclared ≤ 14 ∧
       s.chiefJusticeDeterminesTimeAndDate := h.1 he
 
+/-- Countermodel: a first sitting 15 days after declaration of the election
+result violates the mandatory 14-day limit. -/
+def section51_1_late_first_sitting_countermodel : Section51FirstSitting where
+  electionOccurred := True
+  firstSittingMustTakePlace := True
+  daysAfterElectionResultDeclared := 15
+  chiefJusticeDeterminesTimeAndDate := True
+  assemblyDeterminesTimeOfOtherSittings := True
+  assemblyDeterminesDurationOfOtherSittings := True
+  assemblyDeterminesRecessPeriods := True
+
+theorem section51_1_first_sitting_after_fourteen_days_is_invalid :
+    ¬ section51_1_late_first_sitting_countermodel.valid := by
+  simp [Section51FirstSitting.valid,
+    section51_1_late_first_sitting_countermodel]
+
 theorem section51_1_assembly_determines_later_sittings_and_recess
     (s : Section51FirstSitting) (h : s.valid) :
     s.assemblyDeterminesTimeOfOtherSittings ∧
