@@ -405,3 +405,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Removed stale section 63(1) audit/queue reference to superseded `section63_1_council_controls_sitting_calendar`; the discretion-specific anchors are authoritative. Audit `f366d3ec74153ee8de9db776fc18515022e75b11`; queue `c22d457bf4c61862ff89de16c09b6cc43265d6de`. Exact-head CI pending.
+
+
+- Section 74 checker blocker: audit/queue rows 74(8) and 74(9) lacked anchors for already-present affected-province approval and assent-referral models. Restored those references. Audit `621c03a6efe9790ee178a904f19dda5dd8d8a8b1`; queue `e6f0bec05570bbbd3957fb9f7a85165ec21a6e83`; exact-head CI pending.
