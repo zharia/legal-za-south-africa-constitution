@@ -255,6 +255,18 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 69(1)(c) must constrain each compulsion to a prior requirement and legal authority")
+        if row["section"] == "64" and row["clause_path"] == "3":
+            required = {
+                "Section64RotatingDeputyCycle",
+                "Section64RotatingDeputyCycle.compliant",
+                "section64_3_each_rotating_deputy_term_is_one_year",
+                "section64_3_each_successor_is_from_another_province",
+                "section64_3_every_province_appears_in_the_rotation",
+                "section64_3_same_province_successor_countermodel",
+                "section64_3_same_province_successor_is_noncompliant",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 64(3) must universally model one-year provincial rotation")
         if row["section"] == "64" and row["clause_path"] == "2":
             required = {
                 "Section64PresidingTermEnd",
