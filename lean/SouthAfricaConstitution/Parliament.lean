@@ -3536,6 +3536,25 @@ theorem section56_interested_persons_may_make_each_submission_type
       p.mayReceiveSubmissionsFromPerson person :=
   h.2.2.2.2.2.2.1 person hi
 
+theorem section56_institution_compulsion_requires_lawful_basis_and_a_or_b
+    {Person Institution : Type}
+    (p : Section56UniversalPowers Person Institution)
+    (h : p.compliant) (institution : Institution)
+    (hc : p.mayCompelInstitution institution) :
+    p.compulsionHasLegalBasisForInstitution institution ∧
+      p.compulsionEnforcesSummonsOrReportForInstitution institution :=
+  h.2.2.2.2.2.1 institution hc
+
+theorem section56_interested_institutions_may_make_each_submission_type
+    {Person Institution : Type}
+    (p : Section56UniversalPowers Person Institution)
+    (h : p.compliant) (institution : Institution)
+    (hi : p.interestedInstitution institution) :
+    p.mayReceivePetitionsFromInstitution institution ∧
+      p.mayReceiveRepresentationsFromInstitution institution ∧
+      p.mayReceiveSubmissionsFromInstitution institution :=
+  h.2.2.2.2.2.2.2 institution hi
+
 def section56_unauthorised_compulsion_countermodel :
     Section56UniversalPowers Unit Unit where
   powerHolderIsAssemblyOrCommittee := True
