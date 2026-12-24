@@ -4378,29 +4378,57 @@ theorem section28_neglect_protection_is_distinct_and_required :
   exact (h.2.1 () rfl).elim
 
 
+/-- Section 28(1)(f)(ii): the seven named interests are represented
+separately; risk to any one of them is sufficient to engage the prohibition. -/
+structure ChildWorkRiskInterests where
+  wellbeing : Prop
+  education : Prop
+  physicalHealth : Prop
+  mentalHealth : Prop
+  spiritualDevelopment : Prop
+  moralDevelopment : Prop
+  socialDevelopment : Prop
+
+def ChildWorkRiskInterests.anyRisk (r : ChildWorkRiskInterests) : Prop :=
+  r.wellbeing ∨ r.education ∨ r.physicalHealth ∨ r.mentalHealth ∨
+    r.spiritualDevelopment ∨ r.moralDevelopment ∨ r.socialDevelopment
+
 /-- Section 28(1)(f): work or services are prohibited where either the
-age-inappropriateness or the specified risk condition is present. -/
+age-inappropriateness or any one of the seven specified risk conditions is
+present. -/
 structure ChildLabourProtection where
   workOrServiceRequiredOrPermitted : Prop
   inappropriateForChildAge : Prop
-  placesChildWellbeingEducationHealthOrDevelopmentAtRisk : Prop
+  riskInterests : ChildWorkRiskInterests
 
 def ChildLabourProtection.compliant (p : ChildLabourProtection) : Prop :=
   p.workOrServiceRequiredOrPermitted →
-    ¬ p.inappropriateForChildAge ∧
-    ¬ p.placesChildWellbeingEducationHealthOrDevelopmentAtRisk
+    ¬ p.inappropriateForChildAge ∧ ¬ p.riskInterests.anyRisk
 
 theorem section28_1_f_work_requires_age_appropriateness_and_no_developmental_risk
     (p : ChildLabourProtection) (h : p.compliant)
     (hWork : p.workOrServiceRequiredOrPermitted) :
-    ¬ p.inappropriateForChildAge ∧
-      ¬ p.placesChildWellbeingEducationHealthOrDevelopmentAtRisk :=
+    ¬ p.inappropriateForChildAge ∧ ¬ p.riskInterests.anyRisk :=
   h hWork
+
+theorem section28_1_f_no_work_risk_to_each_named_interest
+    (p : ChildLabourProtection) (h : p.compliant)
+    (hWork : p.workOrServiceRequiredOrPermitted) :
+    ¬ p.riskInterests.wellbeing ∧
+    ¬ p.riskInterests.education ∧
+    ¬ p.riskInterests.physicalHealth ∧
+    ¬ p.riskInterests.mentalHealth ∧
+    ¬ p.riskInterests.spiritualDevelopment ∧
+    ¬ p.riskInterests.moralDevelopment ∧
+    ¬ p.riskInterests.socialDevelopment := by
+  have hNoRisk := (h hWork).2
+  simp [ChildWorkRiskInterests.anyRisk] at hNoRisk
+  exact hNoRisk
 
 def section28_1_f_age_inappropriate_work_countermodel : ChildLabourProtection where
   workOrServiceRequiredOrPermitted := True
   inappropriateForChildAge := True
-  placesChildWellbeingEducationHealthOrDevelopmentAtRisk := False
+  riskInterests := ⟨False, False, False, False, False, False, False⟩
 
 theorem section28_1_f_age_inappropriate_work_is_prohibited :
     ¬ section28_1_f_age_inappropriate_work_countermodel.compliant := by
@@ -4410,12 +4438,12 @@ theorem section28_1_f_age_inappropriate_work_is_prohibited :
 def section28_1_f_risky_work_countermodel : ChildLabourProtection where
   workOrServiceRequiredOrPermitted := True
   inappropriateForChildAge := False
-  placesChildWellbeingEducationHealthOrDevelopmentAtRisk := True
+  riskInterests := ⟨False, False, True, False, False, False, False⟩
 
 theorem section28_1_f_work_risk_is_prohibited :
     ¬ section28_1_f_risky_work_countermodel.compliant := by
   intro h
-  exact (h True.intro).2 True.intro
+  exact (h True.intro).2 (Or.inr (Or.inr (Or.inl True.intro)))
 
 /-- Section 28(1)(g): detention is permitted only as a last resort and for
 the shortest appropriate period; the child retains sections 12 and 35 rights
