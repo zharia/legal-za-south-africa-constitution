@@ -7283,8 +7283,10 @@ theorem section76_2_g_assembly_amended_version_requires_council_pass
     (hCouncilPassed : m.councilPassesVersion) :
     ¬ m.billLapses := by
   have hRule := h.2.2 hAgreed
-  simpa [Section76BillMediation.outcomeRule, hCouncilOrigin, hOutcome]
-    using hRule hCouncilPassed
+  have hRule' : m.councilPassesVersion → ¬ m.billLapses := by
+    simpa [Section76BillMediation.outcomeRule, hCouncilOrigin, hOutcome]
+      using hRule
+  exact hRule' hCouncilPassed
 
 /-- Section 76(1)(f)–(i): if the Council does not pass the Assembly
 version, the Bill lapses unless the Assembly's two-thirds fallback succeeds. -/
@@ -7296,8 +7298,13 @@ theorem section76_1_f_i_assembly_version_requires_council_pass_or_fallback
     (hCouncilDidNotPass : ¬ m.councilPassesVersion) :
     m.billLapses ↔ ¬ m.nationalAssemblyRepassesWithTwoThirds := by
   have hRule := h.2.2 hAgreed
-  simpa [Section76BillMediation.outcomeRule, hAssemblyOrigin, hOutcome]
-    using hRule.2 hCouncilDidNotPass
+  have hRule' :
+      (m.councilPassesVersion → ¬ m.billLapses) ∧
+      (¬ m.councilPassesVersion →
+        (m.billLapses ↔ ¬ m.nationalAssemblyRepassesWithTwoThirds)) := by
+    simpa [Section76BillMediation.outcomeRule, hAssemblyOrigin, hOutcome]
+      using hRule
+  exact hRule'.2 hCouncilDidNotPass
 
 /-- Section 76(1)(g) and (j): if the Assembly does not pass the Council
 amended version, the Bill lapses unless the Assembly repasses the original
@@ -7310,8 +7317,13 @@ theorem section76_1_g_j_council_version_requires_assembly_pass_or_fallback
     (hAssemblyDidNotPass : ¬ m.nationalAssemblyPassesVersion) :
     m.billLapses ↔ ¬ m.nationalAssemblyRepassesWithTwoThirds := by
   have hRule := h.2.2 hAgreed
-  simpa [Section76BillMediation.outcomeRule, hAssemblyOrigin, hOutcome]
-    using hRule.2 hAssemblyDidNotPass
+  have hRule' :
+      (m.nationalAssemblyPassesVersion → ¬ m.billLapses) ∧
+      (¬ m.nationalAssemblyPassesVersion →
+        (m.billLapses ↔ ¬ m.nationalAssemblyRepassesWithTwoThirds)) := by
+    simpa [Section76BillMediation.outcomeRule, hAssemblyOrigin, hOutcome]
+      using hRule
+  exact hRule'.2 hAssemblyDidNotPass
 
 /-- Section 76(2)(f) and (i): where the Council-originated version is
 referred to the Assembly, failure by the Assembly causes lapse; subsection
@@ -7324,8 +7336,12 @@ theorem section76_2_f_i_council_version_fails_if_assembly_does_not_pass
     (hAssemblyDidNotPass : ¬ m.nationalAssemblyPassesVersion) :
     m.billLapses := by
   have hRule := h.2.2 hAgreed
-  simpa [Section76BillMediation.outcomeRule, hCouncilOrigin, hOutcome]
-    using hRule.2.2 hAssemblyDidNotPass
+  have hRule' :
+      (m.nationalAssemblyPassesVersion → ¬ m.billLapses) ∧
+      (¬ m.nationalAssemblyPassesVersion → m.billLapses) := by
+    simpa [Section76BillMediation.outcomeRule, hCouncilOrigin, hOutcome]
+      using hRule
+  exact hRule'.2 hAssemblyDidNotPass
 
 /-- Section 76(1)(h)–(j): another version requires both Houses to pass it;
 if either House fails, the Assembly-originated route lapses unless the
@@ -7339,8 +7355,14 @@ theorem section76_1_h_j_alternative_version_requires_both_houses_or_fallback
       ¬ m.nationalAssemblyPassesVersion ∨ ¬ m.councilPassesVersion) :
     m.billLapses ↔ ¬ m.nationalAssemblyRepassesWithTwoThirds := by
   have hRule := h.2.2 hAgreed
-  simpa [Section76BillMediation.outcomeRule, hAssemblyOrigin, hOutcome]
-    using hRule.2 hSomeHouseDidNotPass
+  have hRule' :
+      ((m.nationalAssemblyPassesVersion ∧ m.councilPassesVersion) →
+        ¬ m.billLapses) ∧
+      ((¬ m.nationalAssemblyPassesVersion ∨ ¬ m.councilPassesVersion) →
+        (m.billLapses ↔ ¬ m.nationalAssemblyRepassesWithTwoThirds)) := by
+    simpa [Section76BillMediation.outcomeRule, hAssemblyOrigin, hOutcome]
+      using hRule
+  exact hRule'.2 hSomeHouseDidNotPass
 
 /-- Section 76(2)(h)–(i): an alternative version is submitted for assent
 only after both Houses pass it; failure by the Assembly causes lapse. -/
@@ -7352,8 +7374,13 @@ theorem section76_2_h_i_alternative_version_requires_both_house_passes
     (hAssemblyDidNotPass : ¬ m.nationalAssemblyPassesVersion) :
     m.billLapses := by
   have hRule := h.2.2 hAgreed
-  simpa [Section76BillMediation.outcomeRule, hCouncilOrigin, hOutcome]
-    using hRule.2.2 hAssemblyDidNotPass
+  have hRule' :
+      ((m.nationalAssemblyPassesVersion ∧ m.councilPassesVersion) →
+        ¬ m.billLapses) ∧
+      (¬ m.nationalAssemblyPassesVersion → m.billLapses) := by
+    simpa [Section76BillMediation.outcomeRule, hCouncilOrigin, hOutcome]
+      using hRule
+  exact hRule'.2 hAssemblyDidNotPass
 
 /-- Section 76(1)(f)–(j): a failed required House vote cannot leave an
 Assembly-originated Bill neither passed nor lapsed without the fallback. -/
