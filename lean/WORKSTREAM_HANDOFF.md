@@ -335,3 +335,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 51(3) now has separate countermodels for missing rule provision and missing selected constitutional ground; the three permitted grounds remain a closed typed list. Code `c7f5d32dcbb2b2a10014a540014830c98eb9eff0`; audit `b6898c3d58e4be3b88784b6d5a547c99f34b057e`; queue `06e5992a82ae8e88fa80587b8f296fca9f15e931`; checker `d7a43917a4ac0ca90efb321cfa679b4391bc043b`. Exact-head CI pending.
+
+
+- Section 53(2) now includes a countermodel rejecting a tie left without the presiding member's deciding vote; the two-thirds deliberative-vote exception remains distinct. Code `78dd3f1a6ed02322cac9e01ce9a9b01ea0b45ca4`; audit `705baf38288c7a6ca8c4c84801f80ed518d312e3`; queue `a02244f11407137fe44e01e728284ec66a8fbab6`; checker `73bfbec5faf510859b4a91422a80a0f2369cfa6f`. Exact-head CI pending.
