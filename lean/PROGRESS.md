@@ -6277,3 +6277,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Exact-head whole-project Lean CI passed on `9278455094cb364cae8e03161c4786320f7e12eb` (run `51616269015`). All 37 Lean targets built; all 239 Chapter 2 records validated at 135 MODELLED / 104 PARTIAL; the 1,943-record canonical register reproduced; the coverage report reproduced; and the 1,415-row PARTIAL remediation queue passed exact audit parity. All source, amendment, schedule, annexure, ontology, review-log and theorem-dependency guards completed.
 - The person-indexed language-choice model is parameterised by a language type and an explicit official-language predicate. Before closing section 29, bind that parameter to the Constitution's amended twelve-language `OfficialLanguage` type and exact `officialLanguages` catalogue in the root model. This is a type-domain integration item, not a reason to infer the real-world reasonable-practicability threshold.
 - Section 29's twelve numbered records remain MODELLED / HISTORICAL_SOURCE_ONLY at source-bounded scope; education-law implementation, the legal weight of equity/practicability/redress, registration/standards, subsidies, precedent, current-law concordance and factual compliance remain external.
+
+
+## 24 December 2026 — Section 29 official-language domain bridge
+
+- Bound the generic section 29(2) language-choice model to the root constitutional `OfficialLanguage` type through `Section29ConstitutionalLanguageEntitlement`.
+- Proved that every constructor of the amended official-language type occurs in the exact twelve-entry `officialLanguages` catalogue, and that the wrapper's `isOfficialLanguage` predicate is equivalent to membership in that catalogue.
+- Added a direct theorem deriving the section 29(2) language-choice entitlement for any listed constitutional official language, provided the public-institution, choice and reasonable-practicability premises hold. Updated the section 29(2) audit, review-log source-file set and CI checker to require the bridge.
+- Code commit: `bb58320d8d3b5c49234c85e5c37cf49827b41f33`; bridge theorem: `111bb04b7a0e5a3cf382378174b5545428f3a6ad`; audit/checker/review updates: `4853765faf1a485bdf7a867b9a50523a005ac0a8`, `d0d6cc74a698bff8b75889387de51a6f22b8d9a7`, `55ec81b4a3875296fa9ff81a6377885c115c1ccf`. Exact-head CI is pending.
