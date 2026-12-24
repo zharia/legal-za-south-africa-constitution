@@ -1660,6 +1660,53 @@ def Section64PresidingOfficerElection.valid
   e.chairpersonElected ∧ e.twoDeputyChairpersonsElected ∧
   e.allElectedFromCouncilDelegates
 
+/-- The three constitutionally specified presiding offices. -/
+inductive Section64PresidingOffice where
+  | chairperson
+  | deputyOne
+  | deputyTwo
+  deriving DecidableEq, Repr
+
+/-- Section 64(1) over the actual three-office domain. Each office is
+filled by a Council delegate, and the office-holders are distinct. -/
+structure Section64UniversalPresidingOfficerElection (Delegate : Type) where
+  isCouncilDelegate : Delegate → Prop
+  electedDelegate : Section64PresidingOffice → Delegate
+
+def Section64UniversalPresidingOfficerElection.compliant
+    {Delegate : Type}
+    (e : Section64UniversalPresidingOfficerElection Delegate) : Prop :=
+  (∀ office, e.isCouncilDelegate (e.electedDelegate office)) ∧
+  Function.Injective e.electedDelegate
+
+theorem section64_1_every_presiding_office_is_filled_by_a_delegate
+    {Delegate : Type}
+    (e : Section64UniversalPresidingOfficerElection Delegate)
+    (h : e.compliant) (office : Section64PresidingOffice) :
+    e.isCouncilDelegate (e.electedDelegate office) :=
+  h.1 office
+
+theorem section64_1_three_presiding_officers_are_distinct
+    {Delegate : Type}
+    (e : Section64UniversalPresidingOfficerElection Delegate)
+    (h : e.compliant) :
+    Function.Injective e.electedDelegate :=
+  h.2
+
+/-- Countermodel: assigning one person to two of the three offices
+violates the requirement to elect a Chairperson and two Deputies. -/
+def section64_1_duplicate_presiding_officer_countermodel :
+    Section64UniversalPresidingOfficerElection Unit where
+  isCouncilDelegate := fun _ => True
+  electedDelegate := fun _ => ()
+
+theorem section64_1_duplicate_presiding_officer_is_noncompliant :
+    ¬ section64_1_duplicate_presiding_officer_countermodel.compliant := by
+  intro h
+  have hInjective := h.2
+  have hEqual := hInjective .chairperson .deputyOne rfl
+  cases hEqual
+
 /-- Section 64(2): the Chairperson and one Deputy are elected from
 permanent delegates for five years, unless their delegate terms end sooner. -/
 structure Section64FiveYearPresidingTerms where
