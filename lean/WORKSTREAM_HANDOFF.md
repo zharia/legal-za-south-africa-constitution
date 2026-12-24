@@ -555,3 +555,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 3(3) checker parity: removed the broad `CitizenshipFramework.complete` conjunction from the required declaration set; the exact national-legislation duty and acquisition/loss/restoration proofs remain required. Checker `9d28510beac2a949d28c220d087b3c213e5f3427`; exact-head CI pending.
+
+
+- Chapter 2 audit repair: clarified that section 35(1) parent row is a section-level catalogue summary, not clause-specific proof for every arrested-person right. Audit `6be23355864b8fd0e35f4c241ed30004cb62ca4a`; queue `18a23174eaff3c1f45ceb934c52f171dc30e2d3e`; exact-head CI pending.
