@@ -6464,6 +6464,8 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - CI found that the section 36 validator incorrectly required the parent limitation-assessment predicate on each of the five factor subclauses. Scoped that requirement to section 36(1), while retaining the separate factor inventory and completeness requirements for subsections (1)(a)–(e). This corrects the validator's scope; it does not weaken the constitutional model.
 - Checker commit: `470478b8dca6acb3a5b10d1317685cf89a955f7c`; exact-head CI pending.
+- Follow-up CI showed the checker correction was sound but the five section 36 factor audit rows omitted the exact `LimitationFactor` type declaration required by the validator. Added the type reference to all five factor rows and synchronized the matching queue entries. Audit `2e2172851e72fa3ecdb68d901e91b34668319a76`; queue `4ea82544fdc91a0daeae310206e2f2e4d090e4bb`; exact-head CI pending.
+
 
 
 ## 24 December 2026 — Chapter 4, section 42(5): permissive authority, not compelled exercise
