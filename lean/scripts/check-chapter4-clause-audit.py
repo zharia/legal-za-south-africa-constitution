@@ -150,6 +150,10 @@ def main() -> None:
                 "section62_4_absence_without_rule_is_insufficient",
                 "section62_4_appointment_caused_eligibility_loss_countermodel",
                 "section62_4_appointment_caused_eligibility_loss_is_not_a_ground",
+                "Section62PermanentDelegateCessation.hasConstitutionalCessationGround",
+                "section62_4_any_ground_causes_cessation",
+                "section62_4_no_ground_no_cessation_countermodel",
+                "section62_4_no_ground_does_not_require_cessation",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 62(4) must preserve all five cessation grounds and their conditions")
