@@ -329,14 +329,14 @@ Lean CI run [50519244746](https://github.com/zharia/legal-za-south-africa-consti
 
 - [x] **Section 22:** quantify the free-choice right over every citizen and prove it for an arbitrary citizen, while keeping the separate permission to regulate professional practice by law distinct.
 
-- [x] **Section 23(1):** explicitly quantify the right to fair labour practices over every person and prove it for an arbitrary person, without inventing a substantive fairness test. All fourteen section 23 records remain PARTIAL / HISTORICAL_SOURCE_ONLY.
+- [x] **Section 23(1):** source-bounded model quantifies the fair-labour-practices entitlement over every person and proves it for an arbitrary person, without inventing a substantive fairness test. Clause audit classification: MODELLED / HISTORICAL_SOURCE_ONLY.
 
-- [x] **Section 23(2):** quantify the rights to form/join a trade union, participate in union activities/programmes and strike over every worker, with separate proof projections. Worker status and lawful industrial-action tests remain open.
+- [x] **Section 23(2):** source-bounded model quantifies each worker's rights to form/join a trade union, participate in its activities/programmes and strike, with separate proof projections and an explicit worker predicate. Eligibility, worker status and lawful industrial-action tests remain external. Clause audit classification: MODELLED / HISTORICAL_SOURCE_ONLY.
 
-- [x] **Section 23(3):** quantify the two organisational rights over every employer and prove each separately. Employer status, registration and substantive participation questions remain open.
+- [x] **Section 23(3):** source-bounded model quantifies the two organisational rights over every employer and proves each separately. Employer status, registration and substantive participation questions remain external. Clause audit classification: MODELLED / HISTORICAL_SOURCE_ONLY.
 
-- [x] **Section 23(4):** represent the three organisational rights of every trade union and employers' organisation over a distinct organisation domain, with separate proof projections. Legal definitions, registration and application remain open.
+- [x] **Section 23(4):** source-bounded model represents the three organisational rights of every trade union and employers' organisation over a distinct organisation domain, with separate proof projections. Legal definitions, registration and application remain external. Clause audit classification: MODELLED / HISTORICAL_SOURCE_ONLY.
 
-- [x] **Section 23(5)–(6):** add direct proof anchors for the permissive national-legislation routes, the collective-agreement condition and the conditional section 36(1) requirements. Neither subsection is treated as compelling enactment or proving actual compliance.
+- [x] **Section 23(5)–(6):** source-bounded models preserve the three collective-bargaining holder classes, the permissive national-legislation routes, the collective-agreement condition and conditional section 36(1) requirements. “May” is not converted into a duty or proof of enactment/recognition. Clause audit classification: MODELLED / HISTORICAL_SOURCE_ONLY.
 
 - [x] **Section 24:** explicitly quantify both environmental rights over everyone; distinguish reasonable legislative measures from other measures; require all three constitutional aims to be addressed; preserve the justifiable economic/social development qualification. Six clause audit/queue records are now clause-specific but remain PARTIAL / HISTORICAL_SOURCE_ONLY pending doctrine, legislation, precedent, current-law and factual review.
