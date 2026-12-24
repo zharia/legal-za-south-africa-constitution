@@ -144,19 +144,23 @@ def main() -> None:
                 fail(f"line {line}: section 50 must preserve cumulative dissolution triggers and distinguish absent-trigger cases")
         if row["section"] == "62" and row["clause_path"] == "4":
             required = {
+                "Section62PermanentDelegateCessation.valid",
+                "Section62PermanentDelegateCessation.hasConstitutionalCessationGround",
+                "Section62UniversalPermanentDelegateCessation",
+                "Section62UniversalPermanentDelegateCessation.compliant",
+                "section62_4_every_ground_terminates_the_delegate",
+                "section62_4_the_clause_does_not_exclude_other_cessation_grounds",
                 "section62_4_party_membership_loss_without_recall_countermodel",
-                "section62_4_party_membership_loss_without_recall_is_insufficient",
+                "section62_4_party_membership_loss_without_recall_is_not_a_listed_ground",
                 "section62_4_absence_without_rule_countermodel",
-                "section62_4_absence_without_rule_is_insufficient",
+                "section62_4_absence_without_rule_is_not_a_listed_ground",
                 "section62_4_appointment_caused_eligibility_loss_countermodel",
                 "section62_4_appointment_caused_eligibility_loss_is_not_a_ground",
-                "Section62PermanentDelegateCessation.hasConstitutionalCessationGround",
-                "section62_4_any_ground_causes_cessation",
                 "section62_4_no_ground_no_cessation_countermodel",
                 "section62_4_no_ground_does_not_require_cessation",
             }
             if not required.issubset(set(declarations)):
-                fail(f"line {line}: section 62(4) must preserve all five cessation grounds and their conditions")
+                fail(f"line {line}: section 62(4) must preserve its conditional grounds without asserting exclusivity")
         if row["section"] == "62" and row["clause_path"] == "6":
             required = {
                 "Section62UniversalPermanentDelegateOath",
