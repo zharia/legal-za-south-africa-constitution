@@ -6434,3 +6434,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The full CI run exposed a checker omission rather than a Lean proof failure: the Chapter 2 validator's final disclosure-exception list had not been extended for the newly clause-specific section 38(1) and section 39(3) audit rows. Added those two exact row exceptions; all other section 38/39 rows retain the section-level mapping disclosure.
 - Checker correction: `ca960f16276ba321f0f53e5959b150e5771a4190`; exact-head CI pending.
+
+
+## 24 December 2026 — Chapter 2 section 36 audit-guard compatibility
+
+- The section 36 right-specific row continued to be rejected by the Chapter 2 final disclosure check despite its exception being present in the set expression. Added an explicit `section == "36"` branch before the generic disclosure check, preserving the clause-specific declaration requirements already enforced by the dedicated section 36 checker block.
+- Checker correction: `2384d9e3469d516635964677f711aad0facf5591`; exact-head CI pending.
