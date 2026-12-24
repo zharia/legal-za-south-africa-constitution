@@ -6035,6 +6035,59 @@ theorem section71_3_permanent_member_remuneration_is_direct_charge
     p.permanentMemberRemunerationDirectChargeOnNationalRevenueFund :=
   h.2.2.2.2.2.2.2.1
 
+/-- Section 71(2): additional privileges and immunities are
+permissive; if prescribed, their source must be national legislation. -/
+structure Section71AdditionalPrivileges where
+  mayBePrescribedByNationalLegislation : Prop
+  actuallyPrescribed : Prop
+  prescriptionIsByNationalLegislation : Prop
+
+def Section71AdditionalPrivileges.valid
+    (p : Section71AdditionalPrivileges) : Prop :=
+  p.mayBePrescribedByNationalLegislation ∧
+  (p.actuallyPrescribed → p.prescriptionIsByNationalLegislation)
+
+theorem section71_2_any_additional_privilege_must_be_prescribed_by_national_legislation
+    (p : Section71AdditionalPrivileges) (h : p.valid)
+    (hPrescribed : p.actuallyPrescribed) :
+    p.prescriptionIsByNationalLegislation :=
+  h.2 hPrescribed
+
+theorem section71_2_additional_privileges_need_not_be_prescribed :
+    ∃ p : Section71AdditionalPrivileges,
+      p.valid ∧ ¬ p.actuallyPrescribed := by
+  refine ⟨
+    { mayBePrescribedByNationalLegislation := True
+      actuallyPrescribed := False
+      prescriptionIsByNationalLegislation := False },
+    ?_, ?_⟩
+  · exact ⟨True.intro, fun h => False.elim h⟩
+  · exact fun h => h
+
+/-- Section 71(3): every salary, allowance or benefit payable to a
+permanent NCOP member is a direct charge against the National Revenue Fund. -/
+structure Section71UniversalRemuneration (Member Payment : Type) where
+  isPermanentMember : Member → Prop
+  isSalaryAllowanceOrBenefitPayable : Member → Payment → Prop
+  directChargeAgainstNationalRevenueFund : Member → Payment → Prop
+
+def Section71UniversalRemuneration.compliant
+    {Member Payment : Type}
+    (r : Section71UniversalRemuneration Member Payment) : Prop :=
+  ∀ member payment,
+    r.isPermanentMember member →
+    r.isSalaryAllowanceOrBenefitPayable member payment →
+      r.directChargeAgainstNationalRevenueFund member payment
+
+theorem section71_3_every_payable_permanent_member_remuneration_is_direct_charge
+    {Member Payment : Type}
+    (r : Section71UniversalRemuneration Member Payment)
+    (h : r.compliant) (member : Member) (payment : Payment)
+    (hm : r.isPermanentMember member)
+    (hp : r.isSalaryAllowanceOrBenefitPayable member payment) :
+    r.directChargeAgainstNationalRevenueFund member payment :=
+  h member payment hm hp
+
 theorem section71_1_immunity_scope_includes_submitted_material_and_derivatives
     (p : Section71CouncilPrivilege) (h : p.valid) :
     p.protectedMatterIsSaidProducedOrSubmittedToCouncilOrCommittee ∧
