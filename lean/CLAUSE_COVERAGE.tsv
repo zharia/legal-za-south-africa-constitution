@@ -58,16 +58,16 @@ clause	10	text	en/02.md	32	32	SouthAfricaConstitution/Rights.lean;Rights/Detaile
 section	11		en/02.md	34	37	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; Life	11
 clause	11	text	en/02.md	36	36	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	MODEL_SCOPE_RECONCILED	MODELLED	NOT_A_CURRENT_LAW_AUDIT	Everyone has the right to life.	11
 section	12		en/02.md	38	50	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; Freedom and security of the person.	12
-clause	12	1	en/02.md	40	40	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	Everyone has the right to freedom and security of the person, which includes the right–	12
-clause	12	1.1	en/02.md	41	41	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	not to be deprived of freedom arbitrarily or without just cause;	12
-clause	12	1.2	en/02.md	42	42	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	not to be detained without trial;	12
-clause	12	1.3	en/02.md	43	43	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	to be free from all forms of violence from either public or private sources;	12
-clause	12	1.4	en/02.md	44	44	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	not to be tortured in any way; and	12
-clause	12	1.5	en/02.md	45	45	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	not to be treated or punished in a cruel, inhuman or degrading way.	12
-clause	12	2	en/02.md	46	46	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	Everyone has the right to bodily and psychological integrity, which includes the right–	12
-clause	12	2.1	en/02.md	47	47	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	to make decisions concerning reproduction;	12
-clause	12	2.2	en/02.md	48	48	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	to security in and control over their body; and	12
-clause	12	2.3	en/02.md	49	49	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	not to be subjected to medical or scientific experiments without their informed consent.	12
+clause	12	1	en/02.md	40	40	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	Everyone has the right to freedom and security of the person, which includes the right–	12
+clause	12	1.1	en/02.md	41	41	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	not to be deprived of freedom arbitrarily or without just cause;	12
+clause	12	1.2	en/02.md	42	42	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	not to be detained without trial;	12
+clause	12	1.3	en/02.md	43	43	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	to be free from all forms of violence from either public or private sources;	12
+clause	12	1.4	en/02.md	44	44	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	not to be tortured in any way; and	12
+clause	12	1.5	en/02.md	45	45	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	not to be treated or punished in a cruel, inhuman or degrading way.	12
+clause	12	2	en/02.md	46	46	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	Everyone has the right to bodily and psychological integrity, which includes the right–	12
+clause	12	2.1	en/02.md	47	47	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	to make decisions concerning reproduction;	12
+clause	12	2.2	en/02.md	48	48	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	to security in and control over their body; and	12
+clause	12	2.3	en/02.md	49	49	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	not to be subjected to medical or scientific experiments without their informed consent.	12
 section	13		en/02.md	51	54	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; Slavery, servitude and forced labour	13
 clause	13	text	en/02.md	53	53	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	MODEL_SCOPE_RECONCILED	MODELLED	NOT_A_CURRENT_LAW_AUDIT	No one may be subjected to slavery, servitude or forced labour.	13
 section	14		en/02.md	55	62	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; Privacy	14
