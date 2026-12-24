@@ -591,14 +591,14 @@ structure Section7DutyFramework where
 only when that duty is contextually engaged and evidence supports its own
 criterion. No duty is inferred merely from the existence of a right. -/
 theorem section7_framework_derives_only_contextually_engaged_supported_duties
-    (f : Section7DutyFramework) (hComplete : f.assessmentsPreserveTheirRightAndDuty)
+    (f : Section7DutyFramework)
     (right : Right) (hRight : right ∈ allBillOfRights)
     (duty : StateDuty) (hDuty : duty ∈ section7StateDuties)
     (hEngaged : (f.assessmentFor right duty).contextualDutyEngaged)
     (hEvidence : (f.assessmentFor right duty).evidenceSupportsCriterion) :
     (f.assessmentFor right duty).content.dischargeCriterion duty := by
   let assessment := f.assessmentFor right duty
-  have hPair := hComplete right hRight duty hDuty
+  have hPair := f.assessmentsPreserveTheirRightAndDuty right hRight duty hDuty
   have hCriterion :=
     section7_applicable_duty_evidence_supports_its_own_criterion
       assessment hEngaged hEvidence
