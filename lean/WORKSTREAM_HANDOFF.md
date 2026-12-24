@@ -377,3 +377,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 62(4) now encodes only the textually supported direction: each listed qualified ground entails cessation. Removed the unsupported converse/closed-list assumption from the individual and universal models; the checker, audit and queue reflect the correction. Exact-head Lean CI passed on `0c071c6dd7c1b1ce2cefb815e07bae354a8d167d` (run `51662797860`).
+
+
+- Sections 66–67: added universal quantification for Cabinet members/Deputy Ministers' attend/speak/no-vote rules; constrained each exercised NCOP attendance requirement to the constitutional actor classes and venues; added an open set for up to ten section 163 local-government representatives with part-time, designation, category-representation, necessity and non-voting conditions. Discovered and repaired the missing section 67 audit/queue row. Code `d7eeb6e39e92fefc0241394adc83842fa41ef5ac`; audit `ebcb976b7310baafdd2e1d2fb16f837ffc29aa34`; queue `1dbd88f0c8a56c781f79e641660a0dccc6a4b2b0`; checker `717dbbd0ea7dd681e4023b8757176482f5dc1c66`. Exact-head CI run `51663577184` pending.
