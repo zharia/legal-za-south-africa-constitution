@@ -1628,7 +1628,11 @@ theorem section63_3_offsite_without_ground_is_noncompliant :
     ¬ section63_3_offsite_without_ground_countermodel.compliant := by
   intro h
   have hSitting := h () True.intro
-  exact hSitting.1.elim (fun x => x.elim) (fun x => x.elim)
+  rcases hSitting.1 with hPublic | hOther
+  · exact hPublic
+  · rcases hOther with hSecurity | hConvenience
+    · exact hSecurity
+    · exact hConvenience
 
 def section63_3_offsite_without_rule_countermodel :
     Section63UniversalOffsiteSitting Unit where
@@ -1775,11 +1779,20 @@ def Section65DelegationAuthorityProcedure.valid
   p.procedureIsUniform ∧
   p.provincialLegislaturesConferAuthorityOnDelegations
 
-theorem section63_1_council_controls_sitting_calendar
+theorem section63_1_council_has_sitting_calendar_discretion
     (s : Section63SittingSchedule) (h : s.valid) :
-    s.councilDeterminesSittingTimes ∧
-    s.councilDeterminesSittingDurations ∧
-    s.councilDeterminesRecessPeriods := h
+    s.councilMayDetermineSittingTimes ∧
+    s.councilMayDetermineSittingDurations ∧
+    s.councilMayDetermineRecessPeriods := ⟨h.1, h.2.1, h.2.2.1⟩
+
+theorem section63_1_any_exercised_calendar_power_is_authorised
+    (s : Section63SittingSchedule) (h : s.valid) :
+    (s.councilActuallyDeterminesSittingTimes →
+      s.councilMayDetermineSittingTimes) ∧
+    (s.councilActuallyDeterminesSittingDurations →
+      s.councilMayDetermineSittingDurations) ∧
+    (s.councilActuallyDeterminesRecessPeriods →
+      s.councilMayDetermineRecessPeriods) := ⟨h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2⟩
 
 theorem section63_2_president_may_summon_extraordinary_sitting
     (s : Section63ExtraordinarySitting) (h : s.valid)
