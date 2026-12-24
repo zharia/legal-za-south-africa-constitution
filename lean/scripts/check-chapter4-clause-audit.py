@@ -221,6 +221,20 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 64(7) must preserve conditional, discretionary additional-officer election")
+        if row["section"] == "69" and row["clause_path"] in {"1", "1.3"}:
+            required = {
+                "Section69UniversalCompulsion",
+                "Section69UniversalCompulsion.compliant",
+                "section69_1_c_every_compulsion_has_target_prior_requirement_and_legal_basis",
+                "section69_1_c_compulsion_without_legal_basis_countermodel",
+                "section69_1_c_compulsion_without_legal_basis_is_noncompliant",
+                "section69_1_c_compulsion_without_prior_requirement_countermodel",
+                "section69_1_c_compulsion_without_prior_requirement_is_noncompliant",
+                "section69_1_c_no_compulsion_exercised_countermodel",
+                "section69_1_c_non_exercise_of_compulsion_is_compliant",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 69(1)(c) must constrain each compulsion to a prior requirement and legal authority")
         if row["section"] == "66" and row["clause_path"] == "1":
             required = {
                 "Section66UniversalExecutiveParticipation",
