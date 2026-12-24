@@ -238,3 +238,9 @@ The Constitution is complete only when all operative constitutional text and sch
 
 - Section 6(4) now quantifies legislative and other measures across the national government and all nine provincial governments for each official language. Parity and equitable treatment are separately universal across all official languages, including South African Sign Language.
 - Countermodels show that omission for one government/language pair, or exclusion of one official language from either universal treatment duty, defeats compliance. The section 6 audit and remediation queue have been synchronized; exact-head CI is pending.
+
+
+## Section 6(3) continuation
+
+- Section 6(3)(a) now quantifies the five considerations and two-distinct-language minimum over the national government and all nine provincial governments. A countermodel demonstrates that a single province's failure defeats the universal requirement.
+- Section 6(3)(b) now quantifies the resident usage and preference considerations over an abstract municipality domain. The audit checker and remediation queue have been synchronized; exact-head CI is pending.
