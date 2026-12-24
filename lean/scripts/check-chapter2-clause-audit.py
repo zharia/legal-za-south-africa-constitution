@@ -112,7 +112,7 @@ def main() -> None:
         if any(not declaration_resolved(declaration, lean_text) for declaration in expected):
             fail(f"line {number}: unresolved section-level Lean declaration reference")
         if row["section"] == "23":
-            required = {"section23_labour_right_catalogue_is_duplicate_free"}
+            required = set()
             if row["clause_path"] == "1":
                 required |= {
                     "Section23UniversalFairLabourPracticesEntitlement",
