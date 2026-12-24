@@ -5387,6 +5387,120 @@ theorem section71_1_immunity_scope_includes_submitted_material_and_derivatives
   rcases h with ⟨_, _, _, _, _, _, _, _, hMatter, hDerived⟩
   exact ⟨hMatter, hDerived⟩
 
+/-- Section 71(1): protected persons include NCOP delegates and every
+person class referred to in sections 66 and 67. -/
+structure Section71ProtectedPersons (Person : Type) where
+  isNCOPDelegate : Person → Prop
+  isCabinetMember : Person → Prop
+  isDeputyMinister : Person → Prop
+  isNationalExecutiveOfficial : Person → Prop
+  isProvincialExecutiveOfficial : Person → Prop
+  isLocalGovernmentRepresentative : Person → Prop
+
+def Section71ProtectedPersons.protected
+    {Person : Type} (p : Section71ProtectedPersons Person)
+    (person : Person) : Prop :=
+  p.isNCOPDelegate person ∨ p.isCabinetMember person ∨
+    p.isDeputyMinister person ∨ p.isNationalExecutiveOfficial person ∨
+    p.isProvincialExecutiveOfficial person ∨
+    p.isLocalGovernmentRepresentative person
+
+/-- Section 71(1) universal privilege model. The three kinds of
+parliamentary material are represented separately, and immunity extends
+to anything revealed as a result of any such material. -/
+structure Section71UniversalPrivilege (Person Material : Type) where
+  persons : Section71ProtectedPersons Person
+  saidInCouncilOrCommittee : Material → Prop
+  producedBeforeCouncilOrCommittee : Material → Prop
+  submittedToCouncilOrCommittee : Material → Prop
+  revealedAsResultOf : Material → Material → Prop
+  freedomOfSpeechSubjectToCouncilRules : Person → Prop
+  immuneFromCivilOrCriminalProceedings : Person → Material → Prop
+  immuneFromArrestOrImprisonment : Person → Material → Prop
+  immuneFromDamages : Person → Material → Prop
+
+def Section71UniversalPrivilege.protectedMaterial
+    {Person Material : Type}
+    (p : Section71UniversalPrivilege Person Material)
+    (material : Material) : Prop :=
+  p.saidInCouncilOrCommittee material ∨
+    p.producedBeforeCouncilOrCommittee material ∨
+    p.submittedToCouncilOrCommittee material
+
+def Section71UniversalPrivilege.compliant
+    {Person Material : Type}
+    (p : Section71UniversalPrivilege Person Material) : Prop :=
+  (∀ person, p.persons.protected person →
+    p.freedomOfSpeechSubjectToCouncilRules person) ∧
+  (∀ person material, p.persons.protected person →
+    p.protectedMaterial material →
+      p.immuneFromCivilOrCriminalProceedings person material ∧
+      p.immuneFromArrestOrImprisonment person material ∧
+      p.immuneFromDamages person material) ∧
+  (∀ person source revelation, p.persons.protected person →
+    p.protectedMaterial source →
+    p.revealedAsResultOf source revelation →
+      p.immuneFromCivilOrCriminalProceedings person revelation ∧
+      p.immuneFromArrestOrImprisonment person revelation ∧
+      p.immuneFromDamages person revelation)
+
+theorem section71_1_every_protected_person_has_speech_freedom
+    {Person Material : Type}
+    (p : Section71UniversalPrivilege Person Material)
+    (h : p.compliant) (person : Person)
+    (hProtected : p.persons.protected person) :
+    p.freedomOfSpeechSubjectToCouncilRules person :=
+  h.1 person hProtected
+
+theorem section71_1_every_protected_person_has_material_immunity
+    {Person Material : Type}
+    (p : Section71UniversalPrivilege Person Material)
+    (h : p.compliant) (person : Person) (material : Material)
+    (hProtected : p.persons.protected person)
+    (hMaterial : p.protectedMaterial material) :
+    p.immuneFromCivilOrCriminalProceedings person material ∧
+      p.immuneFromArrestOrImprisonment person material ∧
+      p.immuneFromDamages person material :=
+  h.2.1 person material hProtected hMaterial
+
+theorem section71_1_every_protected_person_has_derivative_immunity
+    {Person Material : Type}
+    (p : Section71UniversalPrivilege Person Material)
+    (h : p.compliant) (person : Person) (source revelation : Material)
+    (hProtected : p.persons.protected person)
+    (hMaterial : p.protectedMaterial source)
+    (hRevealed : p.revealedAsResultOf source revelation) :
+    p.immuneFromCivilOrCriminalProceedings person revelation ∧
+      p.immuneFromArrestOrImprisonment person revelation ∧
+      p.immuneFromDamages person revelation :=
+  h.2.2 person source revelation hProtected hMaterial hRevealed
+
+def section71_1_missing_local_government_derivative_immunity_countermodel :
+    Section71UniversalPrivilege Unit Bool where
+  persons :=
+    { isNCOPDelegate := fun _ => False
+      isCabinetMember := fun _ => False
+      isDeputyMinister := fun _ => False
+      isNationalExecutiveOfficial := fun _ => False
+      isProvincialExecutiveOfficial := fun _ => False
+      isLocalGovernmentRepresentative := fun _ => True }
+  saidInCouncilOrCommittee := fun _ => False
+  producedBeforeCouncilOrCommittee := fun _ => False
+  submittedToCouncilOrCommittee := fun material => material = false
+  revealedAsResultOf := fun source revelation =>
+    source = false ∧ revelation = true
+  freedomOfSpeechSubjectToCouncilRules := fun _ => True
+  immuneFromCivilOrCriminalProceedings := fun _ material => material = false
+  immuneFromArrestOrImprisonment := fun _ material => material = false
+  immuneFromDamages := fun _ material => material = false
+
+theorem section71_1_every_section67_person_has_derivative_immunity :
+    ¬ section71_1_missing_local_government_derivative_immunity_countermodel.compliant := by
+  simp [Section71UniversalPrivilege.compliant,
+    Section71UniversalPrivilege.protectedMaterial,
+    Section71ProtectedPersons.protected,
+    section71_1_missing_local_government_derivative_immunity_countermodel]
+
 /-- Section 72: the Council must facilitate public involvement and conduct
 business openly; sittings and committee sittings are public subject to
 reasonable access/search measures. Committee exclusion is permitted only
