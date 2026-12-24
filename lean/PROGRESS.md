@@ -7082,3 +7082,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The first Lean build after the deadline-model change rejected the two theorem proofs because tactic syntax (`simpa`) had been written as a term rather than introduced with `by`. Both proofs now enter tactic mode; their propositions and the underlying mediation semantics are unchanged.
 - Corrective code commit: `15fda291874b666e98ead6bde0f52fd2607b1449`. Exact-head CI pending; the earlier run is a failed build, not verification.
+
+
+## Section 76 mediation outcome routes — House-origin and lapse refinement
+
+- Extended the mediation model beyond the 30-day deadline to encode the post-agreement routes. For Assembly-originated Bills, the Assembly version requires Council passage or the section 76(1) two-thirds fallback; the Council-amended version requires Assembly passage or the fallback; another version requires both Houses to pass it or the fallback. Failed required votes cannot leave the Bill neither passed nor lapsed.
+- For Council-originated Bills, the model now distinguishes the Council version (referred to the Assembly, with lapse if the Assembly does not pass), the Assembly-amended version (referred back to the Council, with Council passage as the assent condition), and another version (both Houses must pass for assent; failure by the Assembly triggers lapse). The Assembly-amended version is a valid section 76(2)(g) outcome; an earlier assumption that it was excluded was corrected against the source text.
+- Added route-specific theorems and countermodels for failed Assembly-originated mediation outcomes and a positive witness for the Council-originated Assembly-amended version. Updated the section 76 parent, mediation outcome and route-specific audit/queue rows and added checker guards.
+- The model deliberately leaves the consequence of Council non-passage after a subsection (2)(g) amended version for further legal/procedural reconciliation rather than inventing a lapse rule not expressed in subsection (2)(i). Actual referral cycles, assent and lapse timing, voting facts and authoritative current-law review remain open.
+- Code commits: `b5192c8020832db48494873a56dc4c52a6c6af4d`, `a9a07bb235242bb93deaf03abec20250e80b4e4d`; audit `34f4023db04a3464c99162e01b42279432815bdc`; queue `becbd3bc742c956d1fad81e58f064a310422d623`; checker `0680a66220d116621f1250fce3ef8d4118663915`. Exact-head CI pending.
