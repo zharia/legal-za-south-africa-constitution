@@ -6684,3 +6684,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The Chapter 4 checker correctly rejected a field-qualified name (`Section52AdditionalPresidingOfficers.additionalOfficersActuallyElected`) as though it were a top-level Lean declaration. Removed that field path from the audit declaration trace while retaining the containing structure, validity predicate, projection theorem and countermodel. Synchronized the queue row.
 - Audit correction: `de6977f81cb50cba308cb4b5a2caa34bdfa7fff0`; queue correction: `f0be9dfbe131d090ff91e3c7ad3bfb07ea73a782`. Exact-head CI pending.
+
+
+## 24 December 2026 — Chapter 4 checker count for both unnumbered provisions
+
+- The section 54 audit row was present and the source-index filter included both sections 48 and 54, but the Chapter 4 checker still expected 321 rather than 322. Corrected the expected count and success summary to include both unnumbered operative-text provisions.
+- Checker correction: `a3093ead26b635e3ceb4a1e94167541ffb2730fe`; exact-head CI pending.
