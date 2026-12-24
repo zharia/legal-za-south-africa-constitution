@@ -227,6 +227,58 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 71(1)(b)(ii) must preserve universal causal immunity")
+        if row["section"] == "74":
+            required_by_clause = {
+                "3.2": {
+                    "ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger",
+                    "ConstitutionalAmendmentVote.provinceApprovalRequired",
+                    "section74_3_other_amendment_without_listed_trigger_does_not_require_ncop_approval",
+                },
+                "3.2.1": {"section74_3_b_council_matter_trigger_requires_ncop_approval"},
+                "3.2.2": {
+                    "section74_3_b_provincial_boundary_trigger_requires_ncop_approval",
+                    "section74_3_b_provincial_powers_trigger_requires_ncop_approval",
+                    "section74_3_b_provincial_functions_trigger_requires_ncop_approval",
+                    "section74_3_b_provincial_institutions_trigger_requires_ncop_approval",
+                },
+                "3.2.3": {"section74_3_b_specific_provincial_matter_trigger_requires_ncop_approval"},
+                "5": {
+                    "Section74DetailedPublicProcess",
+                    "Section74DetailedPublicProcess.valid",
+                    "section74_5_publication_and_provincial_consultation_precede_introduction",
+                    "section74_5_public_debate_is_required_when_ncop_approval_is_not",
+                },
+                "5.1": {"section74_5_publication_and_provincial_consultation_precede_introduction"},
+                "5.2": {"section74_5_publication_and_provincial_consultation_precede_introduction"},
+                "5.3": {"section74_5_public_debate_is_required_when_ncop_approval_is_not"},
+                "6": {
+                    "section74_6_written_comments_are_tabled",
+                    "section74_6_covered_comments_are_tabled_with_ncop_chairperson",
+                },
+                "6.1": {"section74_6_written_comments_are_tabled"},
+                "6.2": {"section74_6_covered_comments_are_tabled_with_ncop_chairperson"},
+                "7": {
+                    "section74_7_vote_cooling_off_period_is_at_least_30_days",
+                    "section74_7_vote_within_29_days_countermodel",
+                    "section74_7_vote_within_29_days_is_invalid",
+                },
+                "7.1": {"section74_7_vote_cooling_off_period_is_at_least_30_days"},
+                "7.2": {"section74_7_vote_cooling_off_period_is_at_least_30_days"},
+                "8": {
+                    "ConstitutionalAmendmentVote.affectedProvinceApprovalRequired",
+                    "section74_8_specific_province_approval_is_obligatory",
+                    "section74_8_missing_affected_province_approval_countermodel",
+                    "section74_8_ncop_cannot_pass_without_affected_province_approval",
+                },
+                "9": {
+                    "Section74AssentReferral",
+                    "Section74AssentReferral.valid",
+                    "section74_9_qualifying_passed_amendment_is_referred_for_assent",
+                },
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 74 must preserve amendment-category thresholds, trigger-based NCOP consent, public process and assent")
         if row["section"] == "73":
             required_by_clause = {
                 "1": {
