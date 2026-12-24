@@ -4413,63 +4413,26 @@ right-components separate.
 
 inductive Section19PoliticalChoice where
   | formPoliticalParty
-  | participateOrRecruitForPoliticalParty
+  | participateInPoliticalPartyActivities
+  | recruitMembersForPoliticalParty
   | campaignForPoliticalPartyOrCause
   deriving DecidableEq, Repr
 
 def section19PoliticalChoices : List Section19PoliticalChoice :=
-  [.formPoliticalParty, .participateOrRecruitForPoliticalParty,
-   .campaignForPoliticalPartyOrCause]
+  [ .formPoliticalParty, .participateInPoliticalPartyActivities
+  , .recruitMembersForPoliticalParty, .campaignForPoliticalPartyOrCause ]
 
-/-- Clause-specific political-rights structure. Citizen and adult-citizen
-status are explicit predicates; this structure does not decide who qualifies
-for either status under citizenship or electoral legislation. -/
-structure Section19PoliticalRights (Person LegislativeBody : Type) where
-  isCitizen : Person → Prop
-  isAdultCitizen : Person → Prop
-  everyAdultCitizenIsACitizen : ∀ person, isAdultCitizen person → isCitizen person
-  politicalChoice : Person → Section19PoliticalChoice → Prop
-  citizenHasEveryPoliticalChoice : ∀ person,
-    isCitizen person → ∀ choice, politicalChoice person choice
-  electionEntitlement : Person → LegislativeBody → Prop
-  electionIsFree : LegislativeBody → Prop
-  electionIsFair : LegislativeBody → Prop
-  electionIsRegular : LegislativeBody → Prop
-  everyCitizenHasElectionEntitlement : ∀ person body,
-    isCitizen person → electionEntitlement person body
-  everyConstitutionalLegislativeBodyHasFreeFairRegularElections : ∀ body,
-    electionIsFree body ∧ electionIsFair body ∧ electionIsRegular body
-  mayVote : Person → LegislativeBody → Prop
-  voteIsSecret : Person → LegislativeBody → Prop
-  mayStandForPublicOffice : Person → LegislativeBody → Prop
-  isElected : Person → LegislativeBody → Prop
-  mayHoldPublicOffice : Person → LegislativeBody → Prop
-  everyAdultCitizenHasVotingAndCandidacyRights : ∀ person body,
-    isAdultCitizen person → mayVote person body ∧
-      voteIsSecret person body ∧ mayStandForPublicOffice person body
-  everyAdultCitizenElectedToOfficeMayHoldIt : ∀ person body,
-    isAdultCitizen person → isElected person body →
-      mayHoldPublicOffice person body
-
-theorem section19_political_choices_are_three_distinct_source_ordered_rights :
+theorem section19_political_choices_are_four_distinct_source_ordered_rights :
     section19PoliticalChoices =
-      [.formPoliticalParty, .participateOrRecruitForPoliticalParty,
-       .campaignForPoliticalPartyOrCause] ∧
-    section19PoliticalChoices.length = 3 ∧ section19PoliticalChoices.Nodup := by
+      [ .formPoliticalParty, .participateInPoliticalPartyActivities
+      , .recruitMembersForPoliticalParty, .campaignForPoliticalPartyOrCause ] ∧
+    section19PoliticalChoices.length = 4 ∧ section19PoliticalChoices.Nodup := by
   exact ⟨rfl, by rfl, by decide⟩
 
 theorem section19_every_political_choice_is_catalogued
     (choice : Section19PoliticalChoice) :
     choice ∈ section19PoliticalChoices := by
   cases choice <;> simp [section19PoliticalChoices]
-
-theorem section19_citizen_has_each_political_choice
-    {Person LegislativeBody : Type}
-    (r : Section19PoliticalRights Person LegislativeBody)
-    (person : Person) (choice : Section19PoliticalChoice)
-    (hCitizen : r.isCitizen person) :
-    r.politicalChoice person choice :=
-  r.citizenHasEveryPoliticalChoice person hCitizen choice
 
 theorem section19_every_citizen_has_election_entitlement
     {Person LegislativeBody : Type}
