@@ -495,3 +495,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 64(1) now models the three typed offices and requires three distinct Council delegates; duplicate office-holder countermodel included. Code `d557c2ac49676afa8254591149f1088f488e1932`; audit `193851680a228db847f933869b1fb2570a497434`; queue `6bc1918bcc14a4661ccda9a40c8a0861c13a82f1`; checker `a879ed87262de079a046c3dbb80d3e31dc108f27`. Exact-head CI pending.
+
+
+- Sections 64–65 compile corrections: fully qualify the distinct-office constructors in the injectivity countermodel; use a Boolean provincial-vote predicate for `List.filter`. Code `ea0fca85ad7664b9b8f8b89eb43926eff444a445`; prior run `51678570073` failed, exact-head verification pending.
