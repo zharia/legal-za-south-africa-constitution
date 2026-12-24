@@ -2091,11 +2091,10 @@ def Section37DetentionRegime.exceptionApplies
 
 def Section37DetentionRegime.compliant
     (r : Section37DetentionRegime) : Prop :=
-  r.exceptionApplies →
-      r.applicableInternationalHumanitarianLawCompliedWith
-    ∧
+  (r.exceptionApplies →
+    r.applicableInternationalHumanitarianLawCompliedWith) ∧
   (¬ r.exceptionApplies →
-      r.safeguardsUnderSubsectionsSixAndSevenCompliedWith)
+    r.safeguardsUnderSubsectionsSixAndSevenCompliedWith)
 
 theorem section37_8_exception_requires_binding_ihl_compliance
     (r : Section37DetentionRegime) (h : r.compliant)
