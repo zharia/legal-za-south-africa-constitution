@@ -408,3 +408,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 74 checker blocker: audit/queue rows 74(8) and 74(9) lacked anchors for already-present affected-province approval and assent-referral models. Restored those references. Audit `621c03a6efe9790ee178a904f19dda5dd8d8a8b1`; queue `e6f0bec05570bbbd3957fb9f7a85165ec21a6e83`; exact-head CI pending.
+
+
+- Section 67 is an unnumbered standalone paragraph, not a numbered clause. Removed its extra row from the Chapter 4 numbered audit/queue (restoring the 1,579 source-span total) while retaining U027 in the unnumbered register and its universal Lean-model guard in `check-clause-coverage.py`. Audit `f3e82fb04b8f54a03116975bce4e7cab87152c35`; queue `d6604725008d4ae81d00c7a0270534a0d902cf3f`; checker `03ca5bc2511d480f42be38918edf21bfc3208b88`. Exact-head CI pending.
