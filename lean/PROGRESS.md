@@ -7103,3 +7103,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - After the syntax repair, Lean showed that the origin-sensitive `outcomeRule` proposition must be simplified to its route-specific function before applying House-passage hypotheses. Rewrote the six route theorems to first derive an explicitly typed route proposition, then apply its relevant implication/conjunct. The constitutional predicates are unchanged.
 - Corrective code commit: `3b9088b432a8d40f69707cf7745df8fb6c62e3a5`. Exact-head CI pending; the earlier outcome theorem build failed.
+
+
+## Section 76 — presidential assent route
+
+- Added a dedicated assent-stage model linked to the mediated Bill state. It distinguishes Assembly-originated and Council-originated routes and requires the applicable House passage before submission to the President.
+- For Assembly-originated Bills, assent follows Council passage of the Assembly version, Assembly passage of the Council-amended version, passage by both Houses of another version, or the two-thirds Assembly fallback after failure to agree by the 30-day deadline. For Council-originated Bills, assent follows the route-specific House passage; no subsection (1) fallback is imported into subsection (2).
+- Added a countermodel rejecting presidential submission after a failed deadline with no fallback, and a positive witness for the valid Assembly two-thirds fallback. Updated the section 76 parent, route and assent audit/queue rows and added checker guards.
+- Assent model commit: `ce3c6a924dde6ee888bcc77dbd7bcba2974034eb`; audit `89e92dfe3d7d8baf3cffcb8bb5d315ee97e298e4`; queue `f4345a162b6e5d642b4188400f7a41e5cc5ab1f5`; checker `df22055d621dc56c67882255edcbdbc6303cb2dc`. Exact-head CI pending.
