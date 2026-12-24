@@ -3641,6 +3641,10 @@ structure LandReformObligation where
   dispossessionAfter19June1913DueToPastRacialDiscrimination : Prop
   restitutionOfPropertyProvidedAsLegislationProvides : Prop
   equitableRedressProvidedAsLegislationProvides : Prop
+  /-- Section 25(8) protects the state's ability to take qualifying land,
+  water and related reform measures; this is distinct from the condition
+  governing a departure from another section 25 provision. -/
+  stateNotImpededFromTakingQualifyingReformMeasures : Prop
   reformMeasureDepartsFromSection25 : Prop
   reformMeasureForLandWaterOrRelatedReformToRedressPastRacialDiscrimination : Prop
   section36CompliantWhereDepartureOccurs : Prop
@@ -3651,6 +3655,7 @@ structure LandReformObligation where
 def LandReformObligation.compliant (r : LandReformObligation) : Prop :=
   r.reasonableLegislativeMeasuresWithinAvailableResourcesForCitizensToGainEquitableLandAccess ∧
   r.reasonableOtherMeasuresWithinAvailableResourcesForCitizensToGainEquitableLandAccess ∧
+  r.stateNotImpededFromTakingQualifyingReformMeasures ∧
   (r.legallyInsecureTenureDueToPastRacialDiscrimination →
     r.legallySecureTenureProvidedAsLegislationProvides ∨
     r.comparableRedressProvidedAsLegislationProvides) ∧
@@ -3687,6 +3692,13 @@ theorem section25_7_restitution_or_equitable_redress_are_alternatives
       r.equitableRedressProvidedAsLegislationProvides :=
   h.2.2.2.1 hDispossessed
 
+/-- Section 25(8) prevents the rest of section 25 from impeding the
+state's qualifying land, water and related reform measures. -/
+theorem section25_8_state_must_not_be_impeded_from_qualifying_reform
+    (r : LandReformObligation) (h : r.compliant) :
+    r.stateNotImpededFromTakingQualifyingReformMeasures :=
+  h.2.2.1
+
 /-- Section 25(8): a departure is permitted only for land, water or related
 reform directed at redressing past racial discrimination, and only if the
 departure complies with section 36(1). -/
@@ -3695,7 +3707,7 @@ theorem section25_8_reform_departure_requires_purpose_and_section36
     (hDeparture : r.reformMeasureDepartsFromSection25) :
     r.reformMeasureForLandWaterOrRelatedReformToRedressPastRacialDiscrimination ∧
       r.section36CompliantWhereDepartureOccurs :=
-  h.2.2.2.2 hDeparture
+  h.2.2.2.2.2 hDeparture
 
 /-- Section 25(9): Parliament's enactment duty is tracked independently from
 the case-specific tenure, restitution and land-access compliance assessment. -/
@@ -3720,11 +3732,12 @@ theorem landReformAssessmentDoesNotConflateSection25NineDuty
       ¬ r.legallyInsecureTenureDueToPastRacialDiscrimination)
     (hNoQualifyingDispossession :
       ¬ r.dispossessionAfter19June1913DueToPastRacialDiscrimination)
+    (hNoImpediment : r.stateNotImpededFromTakingQualifyingReformMeasures)
     (hNoDeparture : ¬ r.reformMeasureDepartsFromSection25)
     (hLegislationAbsent : ¬ r.legislativeDutyDischarged) :
     r.compliant ∧ ¬ r.legislativeDutyDischarged := by
   refine ⟨?_, hLegislationAbsent⟩
-  refine ⟨hLegislativeMeasures, hOtherMeasures, ?_, ?_, ?_⟩
+  refine ⟨hLegislativeMeasures, hOtherMeasures, hNoImpediment, ?_, ?_, ?_⟩
   · intro h
     exact False.elim (hNoInsecureTenure h)
   · intro h
