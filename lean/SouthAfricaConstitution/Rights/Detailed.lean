@@ -4058,6 +4058,57 @@ def SocialRightsGuarantee.complete (r : SocialRightsGuarantee) : Prop :=
     r.progressiveRealisation right) ∧
   r.emergencyMedicalTreatmentNotRefused
 
+/-- Section 27(2): each right included in the access-right set requires all
+four distinct implementation predicates: reasonable legislative measures,
+reasonable other measures, available resources and progressive realisation. -/
+theorem section27_2_every_included_access_right_has_all_measure_requirements
+    (r : SocialRightsGuarantee) (h : r.complete) :
+    ∀ right, right ∈ r.accessRights →
+      r.reasonableLegislativeMeasures right ∧
+      r.reasonableOtherMeasures right ∧
+      r.measuresWithinAvailableResources right ∧
+      r.progressiveRealisation right :=
+  h.2.2.2.1
+
+/-- Section 27(2): each of the four core access rights listed in subsection
+(1)(a) has its own measure, resources and progressive-realisation route. -/
+theorem section27_2_each_core_access_right_has_progressive_measures
+    (r : SocialRightsGuarantee) (h : r.complete) :
+    ∀ right, right ∈ section27CoreAccessRights →
+      r.reasonableLegislativeMeasures right ∧
+      r.reasonableOtherMeasures right ∧
+      r.measuresWithinAvailableResources right ∧
+      r.progressiveRealisation right := by
+  intro right hCore
+  have hIncluded : right ∈ r.accessRights := h.1 right hCore
+  exact section27_2_every_included_access_right_has_all_measure_requirements r h
+    right hIncluded
+
+/-- A social-rights programme omitting reasonable legislative measures for
+one core access right cannot satisfy section 27(2). -/
+def section27_2_omits_legislative_measures : SocialRightsGuarantee where
+  accessRights := section27CoreAccessRights
+  unableToSupportSelfAndDependants := False
+  accessToAppropriateSocialAssistance := False
+  reasonableLegislativeMeasures := fun _ => False
+  reasonableOtherMeasures := fun _ => True
+  measuresWithinAvailableResources := fun _ => True
+  progressiveRealisation := fun _ => True
+  emergencyMedicalTreatmentNotRefused := True
+
+theorem section27_2_legislative_measures_are_required :
+    ¬ section27_2_omits_legislative_measures.complete := by
+  intro h
+  have hIncluded : SocialRight.accessToHealthCareIncludingReproductiveCare ∈
+      section27_2_omits_legislative_measures.accessRights :=
+    h.1 .accessToHealthCareIncludingReproductiveCare (by
+      simp [section27_2_omits_legislative_measures, section27CoreAccessRights])
+  have hMeasures :=
+    section27_2_every_included_access_right_has_all_measure_requirements
+      section27_2_omits_legislative_measures h
+      .accessToHealthCareIncludingReproductiveCare hIncluded
+  exact hMeasures.1
+
 /-- Section 27(1) and (3): the access rights belong to everyone; appropriate
 social assistance is conditional on inability to support oneself and
 dependants, while emergency medical treatment may not be refused to anyone. -/
