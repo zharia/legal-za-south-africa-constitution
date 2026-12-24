@@ -6918,3 +6918,15 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Tightened the NCOP special voting model: total delegation must be positive; delegates present cannot exceed the total; at least one third must be present; and votes for plus against cannot exceed those present. The one-vote-per-delegate rule and majority/casting-vote decision rule remain distinct.
 - Added countermodels rejecting a two-of-seven quorum and a vote count exceeding the number present, plus a theorem exposing the vote-count bound. Updated section 75(2) audit/queue rows and Chapter 4 checker.
 - Code commits: `b0eede42a653a34bf0679c545f13cb1ee4bcc52f`, `2ef7c27778ba67f54d736241e727dd7849feca6a`; audit `2a086997393a1c67467f217a47d1ab3868749b41`; queue `21e8644f6a7f63b9804cd382fb493b18eb577a12`; checker `90273f1709c2b3ccbe7b3dd9bb2b583665d864e7`. Exact-head CI pending.
+
+
+## Chapter 4 — section 63: discretionary powers and universal off-site controls
+
+- Corrected section 63(1)'s modal force. The Constitution says the NCOP *may* determine sitting times, durations and recess periods; the model now distinguishes authority from actual exercise and proves that non-exercise is compliant. It no longer treats the power as a duty to determine a calendar.
+- Section 63(2)'s discretionary presidential summoning power now has an explicit no-summons witness: if an extraordinary sitting is summoned, it must be by the President, at any time, for special business; the absence of a summons is not itself a breach.
+- Section 63(3) now universally quantifies over every off-seat sitting and requires both (i) at least one of public interest, security or convenience and (ii) provision in Council rules/orders. Separate countermodels reject omission of either condition.
+- Updated Chapter 4 audit and remediation rows for all three subsections and strengthened the Chapter 4 checker. Code commits: `eb88a732fed6352b0b7f59db94189a444ed5d3b3`, `b8fc4e17b89774d7f313705882625f08d133b242`, `2181aece99fa62a1813ca4ef2eec3ae5a3b06be5`, `30c54d999703676bd70e920856da5aad6108ea34`; audit `7cb91901f62faa501ad52df7ce1474b521f081e1`; queue `d0c2c9734223302f1c9009f5b8e4a4ae84dc4051`; checker `7bee4eb06cb03889c05fdfed86100b1cd2b6069d`. Exact-head CI pending.
+
+## Section 62(4) semantic correction
+
+- The earlier progress entry described the cessation model as a biconditional. That was an overstatement: section 62(4) says a delegate ceases if a listed ground occurs, but the model deliberately does not infer that the listed grounds exclude every other lawful cessation basis. The current Lean model correctly retains the one-way sufficient-condition rule and includes a countermodel showing that unlisted grounds are not excluded by this subsection alone. The Chapter 4 audit's section 62(4) rows likewise retain this open-world reading. Do not reintroduce an iff or treat the five grounds as exhaustive without a separate legal basis.
