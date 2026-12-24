@@ -6427,7 +6427,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - Refined `DisputeRemittal`: where the court exercises its permissive remittal power after finding subsection (3) unsatisfied, the remittal must return the dispute to the organs of state involved. Added a theorem for the required destination and a countermodel rejecting remittal to an unrelated recipient.
 - Updated the section 41(4) audit row, corresponding queue row and Chapter 3 checker. The row remains PARTIAL/HISTORICAL_SOURCE_ONLY pending the dissatisfaction threshold, remittal discretion, institutional identification, procedure, precedent and factual application.
-- Code commit: `e0831f93dc853f4249d6296cb03eedcb53d922f7`; audit `7820038852a4df493fe1f3b3e764d6d6bc811dd0`; queue `0d928bc28f99fb65cd326981a446481897638eb4`; checker `05e1723d9bf7f203cd6085dfbe41ad4b199d476d`. Exact-head CI is pending.
+- Code commit: `e0831f93dc853f4249d6296cb03eedcb53d922f7`;
+- Whole-project CI exposed a Chapter 3 audit-anchor mismatch: the section 41(4) row used a dotted structure-projection spelling, while the source-level validator resolves literal declarations/field names. Replaced it with the exact declared field name and synchronized the queue and checker. Audit `e16ba48726072e50a1edb70fb344846b20940bef`; queue `e2d8bd4e6fb87e21c58671a612af8c4dc2739bba`; checker `e1d5968637c27234519c7c8ebe8878891d8bbd79`. Exact-head CI pending.
+ audit `7820038852a4df493fe1f3b3e764d6d6bc811dd0`; queue `0d928bc28f99fb65cd326981a446481897638eb4`; checker `05e1723d9bf7f203cd6085dfbe41ad4b199d476d`. Exact-head CI is pending.
 
 
 ## 24 December 2026 — Chapter 2 audit-guard correction
