@@ -552,8 +552,9 @@ def main() -> None:
         "section221_oneA_requires_both_list_compilation_participation_routes",
     ])
     require("SouthAfricaConstitution/PublicAdministration.lean", [
-        "f.additionalPowersMayBeAssignedByAct",
+        "anActPrescribesAdditionalPowersOrFunctions",
         "section196_additional_statutory_powers_require_act_route",
+        "section196_additional_functions_are_conditional",
     ])
     require("SouthAfricaConstitution/Judiciary.lean", [
         "section178_one_k_allows_each_officeholder_to_designate_alternate",
