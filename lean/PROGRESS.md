@@ -6035,3 +6035,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a countermodel showing that compliance by the national government and eight provinces cannot cure a Gauteng policy using only one official language; added a theorem deriving the two-language minimum for every government. Added a theorem deriving both resident considerations for every municipality.
 - Updated section 6(3)(a)/(b) audit records, strengthened the Chapter 1 audit checker, and synchronized all section 6 queue rows. Code: `dfbf196add4c3a7196d0bd4928c6a517d5695780` and declaration-order correction `34fb9270bda4e2e602f536bc0276d8f177b1e681`; audit: `d875f1f7f7163dcdc387e024ec0fd946b798ab7f`; checker: `54dcf7d7fdaaf52eb6580355e42d350d622a40c1`; queue: `a20a1e74a3b50e90d03684d9afac435bbc2a2cf6`.
 - Exact-head CI remains pending. The model does not resolve the contextual weight of the subsection (3)(a) considerations or the evidence required for any particular government/municipal policy.
+
+
+## 24 December 2026 — Section 6(3) exact-head verification
+
+- Exact-head whole-project Lean CI passed on `27dce60d5e74124f4308fd4c8a1dd7285ec85799` (run `51579960299`). The section 6(3) ten-government domain, universal two-language minimum, municipal usage/preference quantification, countermodel and Chapter 1 audit/queue checks compiled successfully.
+- The first proof attempt exposed two genuine Lean defects: the government-domain type was declared after its first use, and the attempted `decide at` syntax was invalid for the false arithmetic hypothesis. The type declarations were reordered and the countermodel now derives contradiction from the explicit impossible inequality (1 \geq 2). Earlier failed runs are not counted as verification; the successful run is the exact code head above.
+- This verifies the formal model and repository guards, not the contextual justification of particular language policies. The ten-actor domain and abstract municipality domain are explicit; the statutory/evidential questions remain in the audit.
