@@ -328,17 +328,39 @@ structure CulturalReligiousLinguisticCommissionFunctions where
   basedOnEqualityNonDiscriminationAndFreeAssociation : Prop
   mayRecommendCommunityCouncils : Prop
   recommendsCouncilsInAccordanceWithNationalLegislation : Prop
-  monitorsInvestigatesResearchesEducatesLobbiesAdvisesAndReports : Prop
-  additionalNationalLegislationPowersProvided : Prop
+  powerToMonitorInvestigateResearchEducateLobbyAdviseAndReport : Prop
+  thosePowersActuallyExercised : Prop
+  nationalLegislationPrescribesAdditionalPowers : Prop
+  hasAdditionalPowersPrescribedByNationalLegislation : Prop
 
+/-- Section 185(1) states the Commission's primary objects. Subsection (2)
+vests the listed monitoring, investigative, research, education, lobbying,
+advisory and reporting powers; it does not require every power to be
+exercised in every represented matter. -/
 def CulturalReligiousLinguisticCommissionFunctions.compliant
     (c : CulturalReligiousLinguisticCommissionFunctions) : Prop :=
   c.promotesRespectForCommunityRights ∧
   c.promotesPeaceFriendshipHumanityToleranceAndUnity ∧
   c.basedOnEqualityNonDiscriminationAndFreeAssociation ∧
   c.recommendsCouncilsInAccordanceWithNationalLegislation ∧
-  c.monitorsInvestigatesResearchesEducatesLobbiesAdvisesAndReports ∧
-  c.additionalNationalLegislationPowersProvided
+  c.powerToMonitorInvestigateResearchEducateLobbyAdviseAndReport
+
+def CulturalReligiousLinguisticCommissionFunctions.additionalPowersRule
+    (c : CulturalReligiousLinguisticCommissionFunctions) : Prop :=
+  c.nationalLegislationPrescribesAdditionalPowers →
+    c.hasAdditionalPowersPrescribedByNationalLegislation
+
+theorem section185_additional_statutory_powers
+    (c : CulturalReligiousLinguisticCommissionFunctions)
+    (h : c.additionalPowersRule)
+    (hPrescribed : c.nationalLegislationPrescribesAdditionalPowers) :
+    c.hasAdditionalPowersPrescribedByNationalLegislation :=
+  h hPrescribed
+
+theorem section185_powers_need_not_be_exercised_in_every_matter
+    (c : CulturalReligiousLinguisticCommissionFunctions)
+    (h : c.compliant) :
+    c.powerToMonitorInvestigateResearchEducateLobbyAdviseAndReport := h.2.2.2.2
 
 structure GenderEqualityCommissionFunctions where
   promotesRespectForGenderEquality : Prop
@@ -530,11 +552,7 @@ theorem section185_council_recommendation_is_legislation_bounded
     c.recommendsCouncilsInAccordanceWithNationalLegislation := by
   exact h.2.2.2.1
 
-theorem section185_additional_statutory_powers
-    (c : CulturalReligiousLinguisticCommissionFunctions)
-    (h : c.compliant) :
-    c.additionalNationalLegislationPowersProvided := by
-  exact h.2.2.2.2.2
+
 
 theorem section186_composition_requirements
     (c : CulturalCommissionComposition) (h : c.valid) :
