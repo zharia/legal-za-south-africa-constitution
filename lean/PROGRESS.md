@@ -5882,3 +5882,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - Whole-project Lean CI and all repository guards passed on exact master head `523d3d1317df0cb2de8eb6e69015caa11c0cb5ba` (run `51573433944`). All 37 Lean targets built; Chapter 1's five MODELLED/nineteen PARTIAL classification passed; the 1,700-record clause register and coverage report reproduced; all fourteen chapter audits passed; and the remediation queue contained exactly 1,550 PARTIAL records with zero audit/queue trace mismatches.
 - The first run after the reclassification exposed one stale hard-coded aggregate in `check-clause-coverage.py`; the expected totals and its validation summary were corrected before this successful run. The report generator, Chapter 1-specific checker, generated coverage register, queue and baseline documents now agree.
+
+
+## 24 December 2026 — Chapter 1, section 3: universal citizenship equality
+
+- Replaced the two Boolean section 3(2) equality flags with separate pairwise relations quantified over the citizen domain. Equal entitlement to citizenship rights/privileges/benefits and equal subjection to citizenship duties/responsibilities are now independent universal rules.
+- Added theorems establishing each relation for every pair of citizens, plus independent Bool countermodels proving that unequal entitlement or unequal duty subjection violates the respective limb. The model expressly avoids claiming that citizens have identical factual circumstances or identical exercise of every right, benefit or duty.
+- Preserved the common-citizenship rule and the separate national-legislation duty covering acquisition, loss and restoration. The latter remains a distinct constitutional obligation rather than being folded into the equality relations.
+- Updated all five section 3 audit rows, strengthened the Chapter 1 CI checker to require the new pairwise theorems and countermodels, and synchronized the five section 3 remediation-queue rows.
+- Code commit: `a5be6fe845e27e4e2b44cfe40fa82d9febe36216`; audit: `b299d20dfc3b70033fb6f2d6e574437597cf3363`; checker: `5dd23624d6602b4c53bc177bb25694350b84faf9`; queue: `8ca7409f4d66b8c208b8b473fc8d2282b6543c1c`.
+- Section 3 remains PARTIAL/HISTORICAL_SOURCE_ONLY pending current citizenship legislation and amendment review, substantive interpretation of citizenship rights/duties, and factual application. Exact-head whole-project CI is pending.
