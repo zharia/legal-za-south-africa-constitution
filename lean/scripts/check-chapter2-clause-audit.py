@@ -86,6 +86,7 @@ def main() -> None:
                 or (row["section"] == "21" and row["clause_path"] in {"1", "2", "3", "4"})
                 or (row["section"] == "23" and row["clause_path"] in {"1", "2", "2.1", "2.2", "2.3", "3", "3.1", "3.2", "4", "4.1", "4.2", "4.3", "5", "6"})
                 or (row["section"] == "24" and row["clause_path"] in {"1", "1.1", "1.2", "1.2.1", "1.2.2", "1.2.3"})
+                or (row["section"] == "25" and row["clause_path"] in {"1", "2", "2.1", "2.2", "3", "3.1", "3.2", "3.3", "3.4", "3.5", "4", "4.1", "4.2", "5", "6", "7", "8", "9"})
             )
             else "PARTIAL"
         )
@@ -224,6 +225,30 @@ def main() -> None:
         for field in ("operative_rule_assessment", "unresolved_gap"):
             if not row[field].strip():
                 fail(f"line {number}: {field} must not be empty")
+        if row["section"] == "25":
+            required_by_clause = {
+                "1": {"Section25UniversalPropertyProtection", "section25_1_no_law_may_permit_arbitrary_deprivation", "section25_1_deprivation_requires_general_law_and_non_arbitrariness"},
+                "2": {"PropertyExpropriation.permitted", "section25_2_expropriation_requires_full_constitutional_conditions"},
+                "2.1": {"section25_2_1_expropriation_requires_general_law_and_public_purpose_or_interest"},
+                "2.2": {"section25_2_2_expropriation_requires_payable_compensation_and_authorised_determination"},
+                "3": {"section25_3_compensation_requires_just_and_equitable_balance", "expropriationConsidersEveryRelevantCompensationCircumstance"},
+                "3.1": {"section25_3_current_use_is_considered_when_relevant"},
+                "3.2": {"section25_3_history_of_acquisition_and_use_is_considered_when_relevant"},
+                "3.3": {"section25_3_market_value_is_considered_when_relevant"},
+                "3.4": {"section25_3_state_investment_and_subsidy_are_considered_when_relevant"},
+                "3.5": {"section25_3_purpose_of_expropriation_is_considered_when_relevant"},
+                "4": {"Section25PropertyAndPublicInterestScope.complete", "section25_4_property_is_not_limited_to_land", "section25_4_public_interest_includes_land_reform_and_equitable_natural_resource_access"},
+                "4.1": {"section25_4_1_public_interest_includes_land_reform", "section25_4_1_public_interest_includes_equitable_access_to_all_natural_resources"},
+                "4.2": {"section25_4_2_property_is_not_limited_to_land"},
+                "5": {"LandReformObligation.compliant", "section25_5_requires_both_measure_forms_within_available_resources"},
+                "6": {"LandReformObligation.compliant", "section25_6_tenure_or_comparable_redress_are_alternatives"},
+                "7": {"LandReformObligation.compliant", "section25_7_restitution_or_equitable_redress_are_alternatives"},
+                "8": {"LandReformObligation.compliant", "section25_8_state_must_not_be_impeded_from_qualifying_reform", "section25_8_reform_departure_requires_purpose_and_section36"},
+                "9": {"LandReformObligation.legislativeDutyDischarged", "section25_9_parliament_must_enact_subsection6_legislation"},
+            }
+            required = required_by_clause[row["clause_path"]]
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 25 must preserve the clause-specific rule and its proof anchor")
         if row["section"] == "24":
             if "clause-specific" not in row["operative_rule_assessment"].lower():
                 fail(f"line {number}: section 24 must have a clause-specific model assessment")
@@ -254,13 +279,13 @@ def main() -> None:
                 }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 24 must preserve its universal rights, both measure forms and each distinct constitutional aim")
-        elif not (row["section"] in {"7", "19", "21", "23", "28"} or (row["section"] == "8" and row["clause_path"] in {"2", "3"})) and "section-level model links" not in row["operative_rule_assessment"].lower():
+        elif not (row["section"] in {"7", "19", "21", "23", "25", "28"} or (row["section"] == "8" and row["clause_path"] in {"2", "3"})) and "section-level model links" not in row["operative_rule_assessment"].lower():
             fail(f"line {number}: must disclose section-level (not clause-specific) mapping")
         if "clause-specific" not in row["unresolved_gap"].lower():
             fail(f"line {number}: must disclose clause-specific semantic gap")
     if seen != set(index_by_span):
         fail("audit does not cover the exact Chapter 2 source-index set")
-    print("Validated all 239 Chapter 2 source records: 80 MODELLED, 159 PARTIAL; all HISTORICAL_SOURCE_ONLY.")
+    print("Validated all 239 Chapter 2 source records: 98 MODELLED, 141 PARTIAL; all HISTORICAL_SOURCE_ONLY.")
 
 
 if __name__ == "__main__":
