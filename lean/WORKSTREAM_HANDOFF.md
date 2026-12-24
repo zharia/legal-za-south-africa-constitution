@@ -507,3 +507,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 64(3) now models one-year succession as an open provincial sequence, with every successor from another province and every province represented in turn; same-province succession countermodel rejected. Code `c9db749d4487e2ee609ad507af1b65640a7cd47b`; audit `c169f949452dd74b0ec85d86a4c22292cba88291`; queue `72bab3c8e39170cad528050d013b578a07502917`; checker `2afcd29127e832fa559c4fc2634bc0899e21f77d`. Exact-head CI pending.
+
+
+- Section 64 duplicate-office proof now states the constructor equality before applying injectivity; section 65's finite four-vote count is computed directly and contradicted arithmetically. Code `e054f644f18746fa84ae14850a953f3cd61900d9`; exact-head CI pending.
