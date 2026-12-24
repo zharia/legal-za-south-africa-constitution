@@ -90,6 +90,7 @@ def main() -> None:
                 or (row["section"] == "26" and row["clause_path"] in {"1", "2", "3"})
                 or (row["section"] == "27" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "2", "3"})
                 or (row["section"] == "28" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.6.1", "1.6.2", "1.7", "1.7.1", "1.7.2", "1.8", "1.9", "2", "3"})
+                or (row["section"] == "29" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.3", "3", "3.1", "3.2", "3.3", "4"})
             )
             else "PARTIAL"
         )
@@ -228,6 +229,65 @@ def main() -> None:
         for field in ("operative_rule_assessment", "unresolved_gap"):
             if not row[field].strip():
                 fail(f"line {number}: {field} must not be empty")
+        if row["section"] == "29":
+            required_by_clause = {
+                "1": {
+                    "Section29UniversalEducationEntitlement",
+                    "section29_everyone_has_basic_and_adult_basic_education_rights",
+                    "section29_everyone_has_right_to_further_education",
+                    "EducationAccessRight.guaranteed",
+                    "Section29UniversalPublicEducationLanguageEntitlement",
+                    "section29_2_everyone_has_language_choice_right_when_reasonably_practicable",
+                    "Section29UniversalIndependentEducationEntitlement",
+                    "section29_everyone_has_independent_education_establishment_right",
+                    "IndependentEducationalInstitution.permitted",
+                    "Section29FourSubsidyNonPreclusion",
+                    "section29_four_non_preclusion_does_not_entail_subsidy_duty",
+                },
+                "1.1": {
+                    "Section29UniversalEducationEntitlement",
+                    "section29_everyone_has_basic_and_adult_basic_education_rights",
+                    "section29_basic_education_is_immediately_realisable",
+                },
+                "1.2": {
+                    "Section29UniversalEducationEntitlement",
+                    "section29_everyone_has_right_to_further_education",
+                    "section29_further_education_is_progressively_available_and_accessible",
+                    "section29_one_b_requires_progressive_further_education_measures",
+                },
+                "2": {
+                    "Section29UniversalPublicEducationLanguageEntitlement",
+                    "section29_2_everyone_has_language_choice_right_when_reasonably_practicable",
+                    "section29_2_state_must_consider_all_alternatives_and_single_medium",
+                    "section29_2_state_must_consider_each_named_factor",
+                    "section29_2_nonpublic_institution_does_not_trigger_language_right",
+                    "section29_2_nonpracticable_language_does_not_entail_this_qualified_right",
+                    "section29_2_missing_single_medium_inquiry_is_incomplete",
+                    "section29_2_missing_redress_factor_is_incomplete",
+                },
+                "2.1": {"section29_two_inquiry_considers_equitable_access"},
+                "2.2": {"section29_two_inquiry_considers_practicability"},
+                "2.3": {"section29_two_inquiry_considers_need_to_redress_past_racial_discrimination"},
+                "3": {
+                    "Section29UniversalIndependentEducationEntitlement",
+                    "section29_everyone_has_independent_education_establishment_right",
+                    "IndependentEducationalInstitution.permitted",
+                    "section29_three_permitted_requires_own_expense",
+                    "section29_three_a_permitted_requires_racial_non_discrimination",
+                    "section29_three_b_permitted_requires_state_registration",
+                    "section29_three_c_permitted_requires_comparable_standards",
+                },
+                "3.1": {"section29_three_a_permitted_requires_racial_non_discrimination"},
+                "3.2": {"section29_three_b_permitted_requires_state_registration"},
+                "3.3": {"section29_three_c_permitted_requires_comparable_standards"},
+                "4": {
+                    "Section29FourSubsidyNonPreclusion",
+                    "section29_four_non_preclusion_does_not_entail_subsidy_duty",
+                },
+            }
+            required = required_by_clause[row["clause_path"]]
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 29 must preserve universal education rights, conditional language-choice rights, independent-institution conditions and subsidy non-preclusion")
         if row["section"] == "27":
             required_by_clause = {
                 "1": {"Section27UniversalSocialRightsEntitlement", "section27_every_person_has_core_access_rights", "section27_appropriate_social_assistance_is_conditional", "section27_everyone_universally_protected_from_refusal_of_emergency_treatment"},
