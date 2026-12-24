@@ -5876,3 +5876,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated the measured baseline: 1,579 numbered clauses = 1,550 PARTIAL and 29 MODELLED; aggregate 1,700 clause/text records = 1,551 PARTIAL, 69 MODELLED and 80 UNASSESSED. All remain HISTORICAL_SOURCE_ONLY; this is not current-law certification.
 - Audit commit: `ea03893619e98012dda6eb95958a80a5d4461f62`; coverage-register commit: `622bbcd8a34737ffe92f89cb7ff9855a1d75139e`; queue commit: `65b8613c23313df5ee2c4fa8a4517ee18edf4379`; Chapter 1 checker commit: `83eccd449cd2414a4066cf3b06052fc1994b595a`; report-generator commits: `4612c377daffa35c30f12561d65605bb1fc7afdc` and `48b79360c030aef8d483866193406d92ef193223`; report commit: `706e8ba0f02d55922dfe9e19f291913672ab0b5f`; status/Golden Path commits: `b5e13560843deb2f72dcf51e1e6288a7238da58c` and `c0e967aa478f96fa0ca3f7f866b2d510459ba5b2`.
 - Exact-head whole-project CI and generated-report/queue guards are pending for this reclassification. Do not treat it as verified until the exact-head run passes.
+
+
+## 24 December 2026 — Section 1 reclassification exact-head verification
+
+- Whole-project Lean CI and all repository guards passed on exact master head `523d3d1317df0cb2de8eb6e69015caa11c0cb5ba` (run `51573433944`). All 37 Lean targets built; Chapter 1's five MODELLED/nineteen PARTIAL classification passed; the 1,700-record clause register and coverage report reproduced; all fourteen chapter audits passed; and the remediation queue contained exactly 1,550 PARTIAL records with zero audit/queue trace mismatches.
+- The first run after the reclassification exposed one stale hard-coded aggregate in `check-clause-coverage.py`; the expected totals and its validation summary were corrected before this successful run. The report generator, Chapter 1-specific checker, generated coverage register, queue and baseline documents now agree.
