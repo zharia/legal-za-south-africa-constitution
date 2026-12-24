@@ -6342,7 +6342,7 @@ theorem section74_6_covered_comments_are_tabled_with_ncop_chairperson
 theorem section74_7_vote_cooling_off_period_is_at_least_30_days
     (p : Section74DetailedPublicProcess) (h : p.valid)
     (hIntroduced : p.billIntroduced) :
-    p.daysFromRelevantEventToAssemblyVote ≥ 30 := by
+    p.daysFromRelevantEventToAssemblyVote ≥ 30 :=
   h.2.2.2.2 hIntroduced
 
 def section74_7_vote_within_29_days_countermodel :
