@@ -7067,3 +7067,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - Whole-project Lean formalisation CI passed on `0a57ddc11fb39bf0d1e6a78f387ffcb679186eec` (run `51673742844`). This exact head includes the section 68 universal legislative-power model, section 69 open-domain evidence/report/submission powers and constrained compulsion, section 70 distinct democratic rule requirements, section 71 additional-privilege/remuneration refinements, section 72 conditional committee-exclusion countermodels, synchronized Chapter 4 audit/queue rows and the strengthened Chapter 4 checker.
 - The earlier section 69 witness proof failure and section 72 audit/queue intermediate failure were corrected before this passing head. This is a verified build result, not a declaration that these sections are legally complete: all relevant clause rows remain PARTIAL/HISTORICAL_SOURCE_ONLY pending interpretation, authoritative current-law reconciliation and independent legal review.
+
+
+## Chapter 4 — section 76(1)(e) and 76(2)(e): mediation deadline semantics
+
+- Corrected a substantive defect in the previous mediation model. It imposed `daysInMediation ≤ 30` on every mediation state, including the Assembly's expressly permitted two-thirds fallback after the deadline. The 30-day bound is now conditional on the Committee agreeing within the period; failure to agree by day 30 triggers the relevant lapse rule.
+- For an Assembly-originated Bill under section 76(1)(e), lapse is now equivalent to failure to secure the Assembly's two-thirds fallback after the deadline. Added a countermodel rejecting a Bill that neither lapses nor receives the fallback, and a positive witness showing the two-thirds route prevents lapse.
+- For a Council-originated Bill under section 76(2)(e), failure to agree by the deadline requires lapse without an Assembly two-thirds escape route. Added a positive witness and a direct theorem for that rule.
+- Updated section 76 parent and subsection (1)(e)/(2)(e) audit and queue records and added checker guards. Date computation, referral evidence, origin and voting facts remain external inputs; other mediation outcomes and the full procedure still require clause-by-clause refinement.
+- Code commits: `f3916ef5ea27c8b4b82fe27989edbd5a518a7c04`, `f83e7ef4efc49cf1ce2d6817f72f130e07d18694`; audit `8520d69deda5bf17646e4c2f59420121a9273232`; queue `9b25b4b24cbe1fd91c407ae1ac7e66d11c286b03`; checker `f72275ff3f350b747b97708c502c0fa1aad3b95c`. Exact-head CI pending.
