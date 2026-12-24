@@ -5954,3 +5954,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 ## 24 December 2026 — Section 8 exact-head verification
 
 - Exact-head whole-project Lean CI and repository guards passed on `7c6e27d9a30fdc4226ba0adfe9a36315063f78ff` (run `51577385303`). The 37-target Lean build, Chapter 2's six MODELLED/233 PARTIAL classification, all fourteen chapter audits, generated coverage report and 1,544-row remediation queue passed.
+
+
+## 24 December 2026 — Chapter 2, section 9: equality framework source closure
+
+- Re-audited all five section 9 subsections against the canonical Lean models. Section 9(1)'s three equality guarantees are separate and universal; section 9(2) distinguishes normative full/equal enjoyment from actual enjoyment and models the qualifying positive-measure route; section 9(3) models the State prohibition, direct/indirect modes and open-ended grounds; section 9(4) models the person-to-person prohibition and independent national-legislation duty; section 9(5) models the listed-ground presumption and rebuttal.
+- Corrected the audit trace for subsections (3) and (4): the canonical evidence-bearing actor-bound claim path uses per-ground Harksen assessments. Listed grounds engage the section 9(5) presumption unless fairness is established; unlisted grounds require the Harksen dignity/comparable-serious-impact threshold and claimant-borne impact/unfairness evidence. Older coarse-grained claim structures remain compatibility views, not the canonical proof route.
+- All five section 9 audit records are now MODELLED at source-bounded textual scope. Judicial fairness doctrine, intersectional causation, actual evidence, remedies, statutory operation and current-law concordance remain external legal/factual inputs.
+- Updated Chapter 2 audit, source coverage, checker, report/generator, remediation queue and baseline documents. Chapter 2 now has eleven MODELLED and 228 PARTIAL records; aggregate baseline: 1,540 PARTIAL, 80 MODELLED, 80 UNASSESSED.
+- Audit commits: `b34ad9939672c22587fbca0db8651f2ab399341b` and `4f4bec55d05307f8ae24f17c6c96818f61d3badf`; coverage: `dfe52c797dbd6c15a17fbbada0d4f7e5c6ee0ed2`; queue: `d5a007f802067283ff85a15ecba5cd31a5e35e61`; Chapter 2 checker: `f4a3451bf39089339325efff49d1cfd048d22a63`; coverage checker: `fd11080a987f68a95a7621226d83fef6279eb0c0`; report generator: `cae85efbfbcd4a413d0c67d8a8143326092aee0b`; report: `30cf345b470412cc9015c6c4662bf85f4ec76f19`; status/Golden Path: `8c33c5e75d90282cd326f0d9c0959c31f3e96a73` and `6514f9c0f8b274818aae4bec0e9211f5d1f46a5b`.
+- Exact-head whole-project CI is pending.
