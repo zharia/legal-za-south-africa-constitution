@@ -6008,3 +6008,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 ## 24 December 2026 — Section 14 exact-head verification
 
 - Exact-head whole-project Lean CI and repository guards passed on `652f48dbc6581074924e3e21cdf015070eb607f1` (run `51579293953`). All 37 Lean targets built; Chapter 2's 26 MODELLED/213 PARTIAL classification, all chapter audits, generated coverage report and 1,524-row remediation queue passed.
+
+
+## 24 December 2026 — Section 6(4): universal government and language duties
+
+- Replaced section 6(4)'s unquantified measure/treatment flags with a ten-actor government domain (national plus each of the nine provinces). Legislative and other measures for regulating and monitoring official-language use are now separately required for every government/official-language pair.
+- Parity of esteem and equitable treatment are independently quantified over every official language, not just those selected for government use. The subsection (2) indigenous-language duty remains an express preserved obligation.
+- Added proofs for the universal government/language obligation and universal parity/equitable treatment, plus countermodels demonstrating that omitting other measures for one province/language pair, excluding South African Sign Language from parity, or denying equitable treatment to isiZulu defeats compliance.
+- Updated section 6(4) audit and checker and synchronized the full section 6 queue. Code: `ca0e0aabd9db6d4c93fc963030b5b0f8398ecdeb`; audit: `f4e9b95e0a0fdcf8184eca71da453d5a4a46a023`; checker: `44b968914b360a333e0340b592f208dc2e709fc7`; queue: `90c9de3d912d1f381b2f3a8cfa0feadb10f770b8`.
+- Exact-head CI remains pending. The model formalises constitutional scope, not the factual adequacy of particular laws, measures or outcomes.
