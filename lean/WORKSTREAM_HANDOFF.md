@@ -329,3 +329,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 49(4) now proves the exact caretaker-period start day (dissolution or expiry) as well as the day-before-polling endpoint; a delayed-start countermodel is included. Code `89f5d2647b49d532ec3af654b3768bfa879fa747`; audit `40525bbb34e1be4007be17bc5d347a0a8c2bd8f5`; queue `8eb32a9844e4d5034e48581a724b813ebb66896c`; checker `e330267214dddad7a490726f2c02e7626f0c2794`. Exact-head CI pending.
+
+
+- Verification result: exact-head whole-project Lean CI passed on `e330267214dddad7a490726f2c02e7626f0c2794` (run `51657150047`) after the section 49(3) and 49(4) refinements, audit/queue synchronization and Chapter 4 checker changes. Subsequent changes `2add211f5f4e8c4e3db3f19db7965571d4dbe555` and `7e97f28e9d82a5b7141ae4bdac43cfb6481b7d6c` are documentation-only.
