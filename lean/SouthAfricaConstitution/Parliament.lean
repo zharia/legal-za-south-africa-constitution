@@ -2100,36 +2100,36 @@ inductive Section45JointCommitteeParticipant where
 every named participant class, the entitlement before a joint committee is
 exactly the entitlement held before the Assembly or Council. The catalogue
 of privileges is parameterised and deliberately not closed. -/
-structure Section45UniversalPrivilegeParity (Privilege : Type) where
+structure Section45PrivilegeParityAssessment (Privilege : Type) where
   beforeAssemblyOrCouncil : Section45JointCommitteeParticipant → Privilege → Prop
   beforeJointCommittee : Section45JointCommitteeParticipant → Privilege → Prop
-  exactPrivilegeAndImmunityParity :
-    ∀ participant privilege,
-      beforeJointCommittee participant privilege ↔
-        beforeAssemblyOrCouncil participant privilege
+
+def Section45PrivilegeParityAssessment.compliant
+    {Privilege : Type} (p : Section45PrivilegeParityAssessment Privilege) : Prop :=
+  ∀ participant privilege,
+    p.beforeJointCommittee participant privilege ↔
+      p.beforeAssemblyOrCouncil participant privilege
 
 theorem section45_2_joint_committee_preserves_each_privilege_and_immunity
     {Privilege : Type}
-    (parity : Section45UniversalPrivilegeParity Privilege)
+    (parity : Section45PrivilegeParityAssessment Privilege)
+    (h : parity.compliant)
     (participant : Section45JointCommitteeParticipant)
     (privilege : Privilege) :
     parity.beforeJointCommittee participant privilege ↔
       parity.beforeAssemblyOrCouncil participant privilege :=
-  parity.exactPrivilegeAndImmunityParity participant privilege
+  h participant privilege
 
 /-- Countermodel: a privilege/immunity held by an NCOP delegate before the
 Council but withheld before a joint committee violates the required parity. -/
 def section45_2_missing_ncop_privilege_countermodel :
-    Section45UniversalPrivilegeParity Unit where
+    Section45PrivilegeParityAssessment Unit where
   beforeAssemblyOrCouncil := fun participant _ =>
     participant = .ncopDelegate
   beforeJointCommittee := fun _ _ => False
-  exactPrivilegeAndImmunityParity := by
-    intro participant privilege
-    cases participant <;> simp
 
 theorem section45_2_withholding_a_joint_committee_privilege_is_invalid :
-    ¬ section45_2_missing_ncop_privilege_countermodel.exactPrivilegeAndImmunityParity := by
+    ¬ section45_2_missing_ncop_privilege_countermodel.compliant := by
   intro h
   have hParity := h .ncopDelegate ()
   exact hParity.mpr rfl
