@@ -7045,3 +7045,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The next build clarified that case-splitting the report-target disjunction was not sufficient by itself: each branch still carried a distinct false premise. Added explicit elimination for both the person and institution branches. The earlier proof failure is not a successful verification.
 - Corrective code commit: `ba3880e682f47b0682f3f7fd5c0cf5e752a2455a`. Exact-head CI pending.
+
+
+## Chapter 4 — section 71(2)–(3): additional privileges and permanent-member remuneration
+
+- Section 71(2) now distinguishes the permissive authority for national legislation to prescribe additional privileges/immunities from the condition on any actual prescription: it must be by national legislation. A constructive witness proves that additional privileges need not be prescribed.
+- Section 71(3) now universally indexes the direct-charge rule over every permanent NCOP member and each salary, allowance or benefit payable to that member. This supplements the existing section 71(1) universal model for delegates and sections 66/67 persons, speech freedom, three immunity categories, all three protected material routes and derivative revelations.
+- Updated section 71 parent and clause 2/3 audit/queue records; added checker guards for the new structures and theorem anchors. Member/payment classification, fiscal implementation, actual additional-privilege legislation, and current-law/temporal review remain external.
+- Code commit: `434123fc26c4546c73dd6e1e46a5e623f0c6a132`; audit `2cca3ff57aaf4dc759e9cb9b4c162257449d86b6`; queue `d0f2ac6e28f0bae8d7d39d552e5201aeed4a6118`; checker `c1e03f128bc5d12e55aa0803a3025d44995d585a`. Exact-head CI pending.
