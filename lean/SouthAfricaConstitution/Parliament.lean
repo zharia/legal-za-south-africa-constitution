@@ -2653,9 +2653,8 @@ def section49_2_dissolution_deadline_countermodel : Section49PostTermElection wh
 
 theorem section49_2_dissolution_over_90_days_is_invalid :
     ¬ section49_2_dissolution_deadline_countermodel.valid := by
-  intro h
-  have hDeadline := h.1 True.intro
-  omega
+  norm_num [Section49PostTermElection.valid,
+    section49_2_dissolution_deadline_countermodel]
 
 /-- Countermodel: a term-expiry-triggered election cannot borrow the
 dissolution clock to satisfy the 90-day polling limit. -/
@@ -2672,9 +2671,8 @@ def section49_2_term_expiry_deadline_countermodel : Section49PostTermElection wh
 
 theorem section49_2_term_expiry_over_90_days_is_invalid :
     ¬ section49_2_term_expiry_deadline_countermodel.valid := by
-  intro h
-  have hDeadline := h.2.1 True.intro
-  omega
+  norm_num [Section49PostTermElection.valid,
+    section49_2_term_expiry_deadline_countermodel]
 
 /-- Section 49(3): either late declaration under section 190 or a court
 setting aside an election requires another election within 90 days. -/
