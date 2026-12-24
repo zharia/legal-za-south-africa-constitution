@@ -558,3 +558,7 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Chapter 2 audit repair: clarified that section 35(1) parent row is a section-level catalogue summary, not clause-specific proof for every arrested-person right. Audit `6be23355864b8fd0e35f4c241ed30004cb62ca4a`; queue `18a23174eaff3c1f45ceb934c52f171dc30e2d3e`; exact-head CI pending.
+
+
+- Section 3(1)–(3) exact-head CI passed on `6be23355864b8fd0e35f4c241ed30004cb62ca4a` (run `51687088479`): common citizenship status, citizen-only equality and acquisition/loss/restoration legislation duties verified.
+- Section 35(1)(a)–(b): added an arrested-person silence projection and explicit prompt-notice model with separate proofs/countermodels for omission of the right notice, consequences notice and promptness. Code `59aeb99d47b05e976b6a52fdc4db868f098cd0aa`; audit `a0617da49df8325702d9f6a7761fc8ca9fb16698`; queue `a91c197287d616c0c59a491f99f9f52aa71dc96a`; checker `34a507c11c7ed84fc58aa33daf4c42d7996bc0f6`. Exact-head CI pending.
