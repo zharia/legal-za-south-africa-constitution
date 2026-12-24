@@ -6302,9 +6302,7 @@ def Section74DetailedPublicProcess.valid
     (p.coveredByNCOPChairpersonTablingRule ∧ p.writtenCommentsReceived →
       p.writtenCommentsSubmittedToNCOPChairpersonForTabling)) ∧
   (p.billIntroduced →
-    match p.introductionContext with
-    | .assemblySitting => p.daysFromRelevantEventToAssemblyVote ≥ 30
-    | .assemblyInRecess => p.daysFromRelevantEventToAssemblyVote ≥ 30)
+    p.daysFromRelevantEventToAssemblyVote ≥ 30)
 
 /-- Publication and provincial-legislature consultation must precede
 introduction by at least 30 days and follow the Assembly's rules. -/
@@ -6345,8 +6343,7 @@ theorem section74_7_vote_cooling_off_period_is_at_least_30_days
     (p : Section74DetailedPublicProcess) (h : p.valid)
     (hIntroduced : p.billIntroduced) :
     p.daysFromRelevantEventToAssemblyVote ≥ 30 := by
-  have hTiming := h.2.2.2.2 hIntroduced
-  cases p.introductionContext <;> exact hTiming
+  h.2.2.2.2 hIntroduced
 
 def section74_7_vote_within_29_days_countermodel :
     Section74DetailedPublicProcess where
@@ -6371,55 +6368,6 @@ theorem section74_7_vote_within_29_days_is_invalid :
     ¬ section74_7_vote_within_29_days_countermodel.valid := by
   simp [Section74DetailedPublicProcess.valid,
     section74_7_vote_within_29_days_countermodel]
-
-/-- Section 74(3)(b): the NCOP approval trigger for an otherwise
-unentrenched constitutional amendment is the disjunction of the four
-specified Council/provincial subject-matter connections. -/
-structure Section74OtherAmendmentApprovalTriggers where
-  relatesToMatterAffectingNCOP : Prop
-  altersProvincialBoundaries : Prop
-  altersProvincialPowers : Prop
-  altersProvincialFunctions : Prop
-  altersProvincialInstitutions : Prop
-  amendsProvisionDealingSpecificallyWithProvincialMatter : Prop
-
-def Section74OtherAmendmentApprovalTriggers.required
-    (t : Section74OtherAmendmentApprovalTriggers) : Prop :=
-  t.relatesToMatterAffectingNCOP ∨
-  t.altersProvincialBoundaries ∨ t.altersProvincialPowers ∨
-  t.altersProvincialFunctions ∨ t.altersProvincialInstitutions ∨
-  t.amendsProvisionDealingSpecificallyWithProvincialMatter
-
-theorem section74_3_b_council_matter_trigger_requires_ncop_approval
-    (t : Section74OtherAmendmentApprovalTriggers)
-    (h : t.relatesToMatterAffectingNCOP) : t.required :=
-  Or.inl h
-
-theorem section74_3_b_provincial_boundary_trigger_requires_ncop_approval
-    (t : Section74OtherAmendmentApprovalTriggers)
-    (h : t.altersProvincialBoundaries) : t.required :=
-  Or.inr (Or.inl h)
-
-theorem section74_3_b_provincial_powers_trigger_requires_ncop_approval
-    (t : Section74OtherAmendmentApprovalTriggers)
-    (h : t.altersProvincialPowers) : t.required :=
-  Or.inr (Or.inr (Or.inl h))
-
-theorem section74_3_b_provincial_functions_trigger_requires_ncop_approval
-    (t : Section74OtherAmendmentApprovalTriggers)
-    (h : t.altersProvincialFunctions) : t.required :=
-  Or.inr (Or.inr (Or.inr (Or.inl h)))
-
-theorem section74_3_b_provincial_institutions_trigger_requires_ncop_approval
-    (t : Section74OtherAmendmentApprovalTriggers)
-    (h : t.altersProvincialInstitutions) : t.required :=
-  Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))
-
-theorem section74_3_b_specific_provincial_matter_trigger_requires_ncop_approval
-    (t : Section74OtherAmendmentApprovalTriggers)
-    (h : t.amendsProvisionDealingSpecificallyWithProvincialMatter) :
-    t.required :=
-  Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h)))))
 
 /-- Section 74(9): a constitutional amendment passed by the Assembly
 and, where applicable, the NCOP must be referred to the President for assent. -/
