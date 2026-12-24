@@ -221,6 +221,26 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 64(7) must preserve conditional, discretionary additional-officer election")
+        if row["section"] == "68" and row["clause_path"] == "1.1":
+            required = {
+                "Section68UniversalConsiderationPowers",
+                "Section68UniversalConsiderationPowers.compliant",
+                "section68_1_a_every_item_before_council_has_all_five_powers",
+                "Section68PowerExercise",
+                "Section68PowerExercise.valid",
+                "section68_1_a_nonexercise_is_not_a_breach",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 68(1)(a) must preserve five distinct permissive powers")
+        if row["section"] == "68" and row["clause_path"] == "1.2":
+            required = {
+                "Section68UniversalInitiationPreparation",
+                "Section68UniversalInitiationPreparation.compliant",
+                "section68_1_b_schedule4_and_section76_3_routes_preserve_money_bill_exclusion",
+                "section68_1_b_money_bills_are_never_initiated_or_prepared",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 68(1)(b) must preserve both routes and the money-Bill exclusion")
         if row["section"] == "69" and row["clause_path"] in {"1", "1.3"}:
             required = {
                 "Section69UniversalCompulsion",
