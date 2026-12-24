@@ -1525,17 +1525,27 @@ theorem section62_6_late_oath_is_not_compliant :
   simp [Section62PermanentDelegateOath.valid,
     section62_6_late_oath_countermodel] at hDelegate
 
-/-- Section 63(1): the Council determines its sitting times, durations
-and recess periods. -/
+/-- Section 63(1): the NCOP has a discretionary power to determine
+the time and duration of sittings and its recess periods. The word
+"may" grants authority; it does not compel the Council to exercise it. -/
 structure Section63SittingSchedule where
-  councilDeterminesSittingTimes : Prop
-  councilDeterminesSittingDurations : Prop
-  councilDeterminesRecessPeriods : Prop
+  councilMayDetermineSittingTimes : Prop
+  councilMayDetermineSittingDurations : Prop
+  councilMayDetermineRecessPeriods : Prop
+  councilActuallyDeterminesSittingTimes : Prop
+  councilActuallyDeterminesSittingDurations : Prop
+  councilActuallyDeterminesRecessPeriods : Prop
 
 def Section63SittingSchedule.valid (s : Section63SittingSchedule) : Prop :=
-  s.councilDeterminesSittingTimes ∧
-  s.councilDeterminesSittingDurations ∧
-  s.councilDeterminesRecessPeriods
+  s.councilMayDetermineSittingTimes ∧
+  s.councilMayDetermineSittingDurations ∧
+  s.councilMayDetermineRecessPeriods ∧
+  (s.councilActuallyDeterminesSittingTimes →
+    s.councilMayDetermineSittingTimes) ∧
+  (s.councilActuallyDeterminesSittingDurations →
+    s.councilMayDetermineSittingDurations) ∧
+  (s.councilActuallyDeterminesRecessPeriods →
+    s.councilMayDetermineRecessPeriods)
 
 /-- Section 63(2): the President may summon an extraordinary NCOP sitting
 at any time for special business. -/
@@ -1563,6 +1573,76 @@ def Section63OffsiteSitting.valid (s : Section63OffsiteSitting) : Prop :=
   s.sittingOutsideParliamentSeat →
     (s.publicInterestGround ∨ s.securityGround ∨ s.convenienceGround) ∧
     s.providedForInCouncilRulesAndOrders
+
+/-- The Council need not exercise any of the discretionary powers
+conferred by section 63(1). -/
+def section63_1_no_schedule_determination_countermodel :
+    Section63SittingSchedule where
+  councilMayDetermineSittingTimes := True
+  councilMayDetermineSittingDurations := True
+  councilMayDetermineRecessPeriods := True
+  councilActuallyDeterminesSittingTimes := False
+  councilActuallyDeterminesSittingDurations := False
+  councilActuallyDeterminesRecessPeriods := False
+
+theorem section63_1_non_exercise_of_discretion_is_compliant :
+    section63_1_no_schedule_determination_countermodel.valid := by
+  simp [Section63SittingSchedule.valid,
+    section63_1_no_schedule_determination_countermodel]
+
+/-- Section 63(3) applies to every sitting outside the seat of Parliament:
+at least one of public interest, security or convenience must ground it,
+and it must also be provided for in the Council's rules and orders. -/
+structure Section63UniversalOffsiteSitting (Sitting : Type) where
+  outsideParliamentSeat : Sitting → Prop
+  publicInterestGround : Sitting → Prop
+  securityGround : Sitting → Prop
+  convenienceGround : Sitting → Prop
+  providedForInCouncilRulesAndOrders : Sitting → Prop
+
+def Section63UniversalOffsiteSitting.compliant
+    {Sitting : Type} (s : Section63UniversalOffsiteSitting Sitting) : Prop :=
+  ∀ sitting, s.outsideParliamentSeat sitting →
+    (s.publicInterestGround sitting ∨
+      s.securityGround sitting ∨ s.convenienceGround sitting) ∧
+    s.providedForInCouncilRulesAndOrders sitting
+
+theorem section63_3_every_offsite_sitting_has_ground_and_rule
+    {Sitting : Type} (s : Section63UniversalOffsiteSitting Sitting)
+    (h : s.compliant) (sitting : Sitting)
+    (hoffsite : s.outsideParliamentSeat sitting) :
+    (s.publicInterestGround sitting ∨ s.securityGround sitting ∨
+      s.convenienceGround sitting) ∧
+      s.providedForInCouncilRulesAndOrders sitting :=
+  h sitting hoffsite
+
+def section63_3_offsite_without_ground_countermodel :
+    Section63UniversalOffsiteSitting Unit where
+  outsideParliamentSeat := fun _ => True
+  publicInterestGround := fun _ => False
+  securityGround := fun _ => False
+  convenienceGround := fun _ => False
+  providedForInCouncilRulesAndOrders := fun _ => True
+
+theorem section63_3_offsite_without_ground_is_noncompliant :
+    ¬ section63_3_offsite_without_ground_countermodel.compliant := by
+  intro h
+  have hSitting := h () True.intro
+  exact hSitting.1.elim (fun x => x.elim) (fun x => x.elim)
+
+def section63_3_offsite_without_rule_countermodel :
+    Section63UniversalOffsiteSitting Unit where
+  outsideParliamentSeat := fun _ => True
+  publicInterestGround := fun _ => True
+  securityGround := fun _ => False
+  convenienceGround := fun _ => False
+  providedForInCouncilRulesAndOrders := fun _ => False
+
+theorem section63_3_offsite_without_rule_is_noncompliant :
+    ¬ section63_3_offsite_without_rule_countermodel.compliant := by
+  intro h
+  have hSitting := h () True.intro
+  exact hSitting.2
 
 /-- Section 64(1): the Council elects one Chairperson and two Deputy
 Chairpersons from among its delegates. -/
