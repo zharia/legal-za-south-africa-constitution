@@ -6464,3 +6464,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - CI found that the section 36 validator incorrectly required the parent limitation-assessment predicate on each of the five factor subclauses. Scoped that requirement to section 36(1), while retaining the separate factor inventory and completeness requirements for subsections (1)(a)–(e). This corrects the validator's scope; it does not weaken the constitutional model.
 - Checker commit: `470478b8dca6acb3a5b10d1317685cf89a955f7c`; exact-head CI pending.
+
+
+## 24 December 2026 — Chapter 4, section 42(5): permissive authority, not compelled exercise
+
+- Found a semantic defect in the previous section 42(5) model: it required that Parliament actually be summoned, despite the text conferring a permissive power ("may"). Replaced the event-like field with an authority-to-summon proposition.
+- Separated the existence of the authority from its exercise using `PresidentialSummoningExercise`. Added a constructive countermodel in which the power exists but no summons is issued, proving that the constitutional provision does not compel its exercise.
+- Updated the section 42(5) audit row, matching queue row and Chapter 4 checker. The row remains PARTIAL/HISTORICAL_SOURCE_ONLY pending the meaning of special business, procedural cross-references, legal limits and factual application.
+- Code commit: `126d4cc02b3f5c78fef3ab85cbfba564b4ef8d3a`; audit `5a67a0c83b01d6868988c92d6e5a52a7207099f2`; queue `a3eba0b0b5d4fbccf6cf5188eb6736547ef095d0`; checker `fc9b28dd42e1afdf2efcf4607c2d5fd9621e0b4e`. Exact-head CI pending.
