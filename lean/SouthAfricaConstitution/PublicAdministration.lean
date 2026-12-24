@@ -129,6 +129,47 @@ def PublicAdministrationLegislativeFramework.valid
     f.policyAppointmentsInPublicServiceRegulatedByNationalLaw) ∧
   f.natureAndFunctionsTakenIntoAccountWhenRegulating
 
+/-- Section 195(5): legislation regulating public administration may
+differentiate between sectors, administrations or institutions. This is a
+legislative permission, not a requirement that every regime differentiate. -/
+def section195_uniform_regime_without_differentiation :
+    PublicAdministrationLegislativeFramework where
+  appliesToEverySphere := True
+  appliesToOrgansOfState := True
+  appliesToPublicEnterprises := True
+  nationalLegislationEnsuresPromotionOfValues := True
+  policyAppointmentsNotPrecluded := False
+  policyAppointmentsInPublicServiceRegulatedByNationalLaw := False
+  legislationMayDifferentiateBySectorAdministrationOrInstitution := False
+  natureAndFunctionsTakenIntoAccountWhenRegulating := True
+
+theorem section195_differentiation_is_permitted_not_required :
+    section195_uniform_regime_without_differentiation.valid ∧
+    ¬ section195_uniform_regime_without_differentiation.legislationMayDifferentiateBySectorAdministrationOrInstitution := by
+  simp [PublicAdministrationLegislativeFramework.valid,
+    section195_uniform_regime_without_differentiation]
+
+/-- Section 195(4): the Constitution does not require policy appointments
+to be made. If they are made in the public service, national legislation
+must regulate them. -/
+def section195_no_policy_appointments :
+    PublicAdministrationLegislativeFramework where
+  appliesToEverySphere := True
+  appliesToOrgansOfState := True
+  appliesToPublicEnterprises := True
+  nationalLegislationEnsuresPromotionOfValues := True
+  policyAppointmentsNotPrecluded := False
+  policyAppointmentsInPublicServiceRegulatedByNationalLaw := False
+  legislationMayDifferentiateBySectorAdministrationOrInstitution := False
+  natureAndFunctionsTakenIntoAccountWhenRegulating := True
+
+theorem section195_policy_appointment_rule_is_conditional :
+    section195_no_policy_appointments.valid ∧
+    ¬ section195_no_policy_appointments.policyAppointmentsNotPrecluded ∧
+    ¬ section195_no_policy_appointments.policyAppointmentsInPublicServiceRegulatedByNationalLaw := by
+  simp [PublicAdministrationLegislativeFramework.valid,
+    section195_no_policy_appointments]
+
 /-- Section 196(1)–(5): one independent national Public Service Commission,
 with statutory functions, protection from interference and accountability. -/
 structure PublicServiceCommissionSafeguards where
