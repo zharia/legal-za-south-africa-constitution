@@ -307,12 +307,12 @@ The Constitution is complete only when all operative constitutional text and sch
 - Following successful verification, proceed in canonical order to section 24. Keep doctrine, current labour legislation, amendment/commencement and factual application as explicit external dependencies rather than claiming those are proved by the historical-text model.
 
 
-## Current source unit — Chapter 4, section 50
+## Current source unit — Chapter 4, section 51
 
-- Section 46 has explicit bounds, electoral-system constraints and an abstract statutory membership formula tied to the actual Assembly composition. Section 47 has separate eligibility, disqualification, candidacy exception, membership-loss triggers and vacancy-filling models; the criminal disqualification is cumulative and includes appeal finality, foreign-conduct equivalence and a five-year sunset.
-- Section 48 now applies universally to Assembly members, requires a strictly prior oath/affirmation before first performing functions, distinguishes swearing from affirming, requires faithfulness and obedience under Schedule 2, and includes a late-oath countermodel. Its formerly omitted unnumbered operative text is now included in the Chapter 4 audit and queue; checker expects 321 provisions.
-- Section 49 has distinct dissolution/expiry and election-failure triggers, each with its own 90-day election requirement, plus the proclamation timing rule and caretaker competence until the day before polling.
-- Section 48 code `ef437b7099207ac2acc9f680135f67a9da6b4a9f`; audit `917b0819e7bcd5184a7f204ce30c806041380e6c`; queue `b2da5cf94a0e44d47b94daf8ac86f0ce72edb3a0`; checker `e917f817e94a318e46b915d1944912f111a3ac99`. Exact-head CI pending.
-- Next canonical source unit: section 50, dissolution of the National Assembly before expiry. Preserve the mandatory and permissive dissolution paths, the exact triggers, consultation requirements and the distinct timing/relationship with election deadlines under section 49. Then proceed to section 51 and continue in source order.
+- Section 48 is now in the audit as a first-class operative text provision (not silently omitted because it has no numbered subparagraph). Its universal model requires each member's oath or affirmation to be completed strictly before first performing functions, and includes a late-oath countermodel.
+- Section 49 separately models the five-year term, 90-day election duties after dissolution/expiry and after election failure/set-aside, and the Assembly's caretaker competence through the day before polling.
+- Section 50(1) preserves the conjunctive conditions for mandatory presidential dissolution: a resolution, a majority of total membership (not votes cast), and three years since election. Countermodels show an early resolution and an exactly-half vote do not activate that subsection's duty. Section 50(2) has a countermodel for vacancy without 30-day failure to elect.
+- Section 50 code `1ab3bf64c4d964fb20139087f1bdb9bfcee9a0e1`; audit `5b4ffd91418091b190b9d2554b8037b3915cc822`; queue `2e6adef9c5b86c46b70bf198667c45c56a512e41`; checker `6a1591f4242d9b9820251109d9ecb0683370d128`. Exact-head CI pending.
+- Next canonical source unit: section 51, sittings and recess periods. Preserve the mandatory first-sitting deadline and the Chief Justice's role, the Assembly's discretionary authority over other sittings/recess, the President's permissive extraordinary-sitting power, and the conditional limits on alternative venues.
 
 For every increment, preserve the sequence: source review → model and countermodel → clause/source audit → queue/register parity → dated progress entry and handoff update → exact-head whole-project CI and repository guards → next open source unit.
