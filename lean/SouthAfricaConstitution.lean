@@ -1008,37 +1008,124 @@ theorem section6_2_discharge_preserves_both_stated_ends
     d.measuresDirectedToElevatingStatus ∧ d.measuresDirectedToAdvancingUse :=
   ⟨h.2.2.2.1, h.2.2.2.2⟩
 
-/-- Section 6(4): regulation and monitoring must be pursued through both
-legislative and other measures; parity of esteem and equitable treatment are
-separate requirements, not synonyms for regulation. -/
+/-- Government actors named by section 6(3) and section 6(4):
+the national government and each of the nine provincial governments. -/
+inductive LanguageGovernment where
+  | national
+  | easternCape
+  | freeState
+  | gauteng
+  | kwaZuluNatal
+  | limpopo
+  | mpumalanga
+  | northernCape
+  | northWest
+  | westernCape
+  deriving DecidableEq, Repr
+
+def languageGovernments : List LanguageGovernment :=
+  [ .national, .easternCape, .freeState, .gauteng, .kwaZuluNatal
+  , .limpopo, .mpumalanga, .northernCape, .northWest, .westernCape
+  ]
+
+theorem section6_has_national_and_nine_provincial_governments :
+    languageGovernments.length = 10 := by rfl
+
+theorem section6_government_domain_has_no_duplicates :
+    languageGovernments.Nodup := by decide
+
+/-- Section 6(4): each national/provincial government must regulate and
+monitor its official-language use by both legislative and other measures.
+The parity-of-esteem and equitable-treatment duties apply separately to
+every official language, not merely to the languages selected for government
+use. The subsection (2) duty remains undiminished. -/
 structure Section6_4LanguageAdministration where
-  legislativeMeasuresForRegulationAndMonitoring : Prop
-  otherMeasuresForRegulationAndMonitoring : Prop
+  legislativeMeasuresForRegulationAndMonitoring :
+    LanguageGovernment → OfficialLanguage → Prop
+  otherMeasuresForRegulationAndMonitoring :
+    LanguageGovernment → OfficialLanguage → Prop
   preservesSection6_2Duty : Prop
-  allOfficialLanguagesEnjoyParityOfEsteem : Prop
-  allOfficialLanguagesTreatedEquitably : Prop
+  allOfficialLanguagesEnjoyParityOfEsteem : OfficialLanguage → Prop
+  allOfficialLanguagesTreatedEquitably : OfficialLanguage → Prop
 
 def Section6_4LanguageAdministration.compliant
     (a : Section6_4LanguageAdministration) : Prop :=
-  a.legislativeMeasuresForRegulationAndMonitoring ∧
-  a.otherMeasuresForRegulationAndMonitoring ∧
+  (∀ government : LanguageGovernment, ∀ language : OfficialLanguage,
+    a.legislativeMeasuresForRegulationAndMonitoring government language ∧
+    a.otherMeasuresForRegulationAndMonitoring government language) ∧
   a.preservesSection6_2Duty ∧
-  a.allOfficialLanguagesEnjoyParityOfEsteem ∧
-  a.allOfficialLanguagesTreatedEquitably
+  (∀ language : OfficialLanguage,
+    a.allOfficialLanguagesEnjoyParityOfEsteem language) ∧
+  (∀ language : OfficialLanguage,
+    a.allOfficialLanguagesTreatedEquitably language)
 
-theorem section6_4_compliance_requires_both_measure_types
-    (a : Section6_4LanguageAdministration)
-    (h : a.compliant) :
-    a.legislativeMeasuresForRegulationAndMonitoring ∧
-      a.otherMeasuresForRegulationAndMonitoring :=
-  ⟨h.1, h.2.1⟩
+theorem section6_4_regulation_and_monitoring_apply_to_every_government_language_pair
+    (a : Section6_4LanguageAdministration) (h : a.compliant)
+    (government : LanguageGovernment) (language : OfficialLanguage) :
+    a.legislativeMeasuresForRegulationAndMonitoring government language ∧
+    a.otherMeasuresForRegulationAndMonitoring government language :=
+  h.1 government language
 
-theorem section6_4_compliance_preserves_subsection2_and_all_language_treatment
+theorem section6_4_parity_and_equitable_treatment_apply_to_every_official_language
+    (a : Section6_4LanguageAdministration) (h : a.compliant)
+    (language : OfficialLanguage) :
+    a.allOfficialLanguagesEnjoyParityOfEsteem language ∧
+    a.allOfficialLanguagesTreatedEquitably language :=
+  ⟨h.2.2.1 language, h.2.2.2 language⟩
+
+theorem section6_4_compliance_preserves_subsection2
     (a : Section6_4LanguageAdministration) (h : a.compliant) :
-    a.preservesSection6_2Duty ∧
-    a.allOfficialLanguagesEnjoyParityOfEsteem ∧
-    a.allOfficialLanguagesTreatedEquitably :=
-  ⟨h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩
+    a.preservesSection6_2Duty := h.2.1
+
+/-- Regulation without any "other measures" for a single province/language
+pair cannot satisfy section 6(4). -/
+def section6_4_omits_other_measures_for_gauteng_sign_language :
+    Section6_4LanguageAdministration where
+  legislativeMeasuresForRegulationAndMonitoring := fun _ _ => True
+  otherMeasuresForRegulationAndMonitoring :=
+    fun government language =>
+      ¬ (government = .gauteng ∧ language = .southAfricanSignLanguage)
+  preservesSection6_2Duty := True
+  allOfficialLanguagesEnjoyParityOfEsteem := fun _ => True
+  allOfficialLanguagesTreatedEquitably := fun _ => True
+
+theorem section6_4_other_measures_are_required_for_each_pair :
+    ¬ section6_4_omits_other_measures_for_gauteng_sign_language.compliant := by
+  intro h
+  have hMissing := (h.1 .gauteng .southAfricanSignLanguage).2
+  exact hMissing ⟨rfl, rfl⟩
+
+/-- The universal parity obligation cannot be discharged if one official
+language is excluded, even where all other languages receive parity. -/
+def section6_4_omits_sign_language_parity :
+    Section6_4LanguageAdministration where
+  legislativeMeasuresForRegulationAndMonitoring := fun _ _ => True
+  otherMeasuresForRegulationAndMonitoring := fun _ _ => True
+  preservesSection6_2Duty := True
+  allOfficialLanguagesEnjoyParityOfEsteem :=
+    fun language => language ≠ .southAfricanSignLanguage
+  allOfficialLanguagesTreatedEquitably := fun _ => True
+
+theorem section6_4_parity_is_required_for_every_official_language :
+    ¬ section6_4_omits_sign_language_parity.compliant := by
+  intro h
+  exact (h.2.2.1 .southAfricanSignLanguage) rfl
+
+/-- Equitable treatment is independently required for each official
+language; parity alone does not subsume it. -/
+def section6_4_omits_equitable_treatment_for_isiZulu :
+    Section6_4LanguageAdministration where
+  legislativeMeasuresForRegulationAndMonitoring := fun _ _ => True
+  otherMeasuresForRegulationAndMonitoring := fun _ _ => True
+  preservesSection6_2Duty := True
+  allOfficialLanguagesEnjoyParityOfEsteem := fun _ => True
+  allOfficialLanguagesTreatedEquitably :=
+    fun language => language ≠ .isiZulu
+
+theorem section6_4_equitable_treatment_is_independent :
+    ¬ section6_4_omits_equitable_treatment_for_isiZulu.compliant := by
+  intro h
+  exact (h.2.2.2 .isiZulu) rfl
 
 
 /-! ## Seventeenth Amendment: Gazette replacement payload register
