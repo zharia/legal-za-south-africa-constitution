@@ -563,7 +563,10 @@ def section3_unequal_duty_countermodel : CitizenshipFramework where
   citizensEquallyEntitledToRightsPrivilegesAndBenefits := fun _ _ => True
   citizensEquallySubjectToDutiesAndResponsibilities :=
     fun first second => first = second
-  nationalLegislationProvidesForAcquisitionLossAndRestoration := True
+  nationalLegislationDuty :=
+    { providesForAcquisition := True
+      providesForLoss := True
+      providesForRestoration := True }
 
 theorem section3_unequal_duty_is_invalid :
     ¬ section3_unequal_duty_countermodel.complete := by
