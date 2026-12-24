@@ -492,3 +492,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 65(1) now uses nine distinct provinces, universal per-province vote-through-head obligations, and a computed supporting-province count; a four-vote countermodel fails the five-vote threshold. Code `ffc0bc461a1c4de4e860de93ee9f793ee72e3ecd`; audit `cb3ddbb98a955547f0d983488bf61f8d313d2aad`; queue `2f1509c4a9ec2022202c3f9e129c788d523a50f3`; checker `d143a58ac9db0b2d8676783d92e7cd9fc7b1c5f2`. Exact-head CI pending.
+
+
+- Section 64(1) now models the three typed offices and requires three distinct Council delegates; duplicate office-holder countermodel included. Code `d557c2ac49676afa8254591149f1088f488e1932`; audit `193851680a228db847f933869b1fb2570a497434`; queue `6bc1918bcc14a4661ccda9a40c8a0861c13a82f1`; checker `a879ed87262de079a046c3dbb80d3e31dc108f27`. Exact-head CI pending.
