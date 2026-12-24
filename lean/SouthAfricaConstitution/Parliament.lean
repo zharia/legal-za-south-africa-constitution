@@ -1301,6 +1301,36 @@ theorem section62_1_nomination_requires_legislature_eligibility
     (nominated : e.nominatedAsPermanentDelegate) :
     e.eligibleForProvincialLegislatureMembership := h nominated
 
+/-- Section 62(1) applies to every person nominated as a permanent
+delegate, not merely to one illustrative appointment. -/
+structure Section62UniversalPermanentDelegateEligibility (Person : Type) where
+  eligibilityFor : Person → Section62PermanentDelegateEligibility
+
+def Section62UniversalPermanentDelegateEligibility.compliant
+    {Person : Type}
+    (e : Section62UniversalPermanentDelegateEligibility Person) : Prop :=
+  ∀ person, (e.eligibilityFor person).valid
+
+theorem section62_1_every_nominated_person_is_eligible
+    {Person : Type}
+    (e : Section62UniversalPermanentDelegateEligibility Person)
+    (h : e.compliant) (person : Person)
+    (hn : (e.eligibilityFor person).nominatedAsPermanentDelegate) :
+    (e.eligibilityFor person).eligibleForProvincialLegislatureMembership :=
+  h person hn
+
+def section62_1_ineligible_nominee_countermodel :
+    Section62UniversalPermanentDelegateEligibility Unit where
+  eligibilityFor := fun _ =>
+    { nominatedAsPermanentDelegate := True
+      eligibleForProvincialLegislatureMembership := False }
+
+theorem section62_1_ineligible_nominee_is_invalid :
+    ¬ section62_1_ineligible_nominee_countermodel.compliant := by
+  simp [Section62UniversalPermanentDelegateEligibility.compliant,
+    Section62PermanentDelegateEligibility.valid,
+    section62_1_ineligible_nominee_countermodel]
+
 theorem section62_2_appointment_terminates_legislature_membership
     (c : Section62LegislatureMembershipCessation) (h : c.valid)
     (member : c.isProvincialLegislatureMember)
@@ -1322,6 +1352,53 @@ theorem section62_4_any_ground_causes_cessation
     (c : Section62PermanentDelegateCessation) (h : c.valid)
     (hGround : c.hasConstitutionalCessationGround) :
     c.ceasesToBePermanentDelegate := h.mpr hGround
+
+/-- The five section 62(4) cessation grounds apply independently to
+every permanent delegate in the represented delegate domain. -/
+structure Section62UniversalPermanentDelegateCessation (Delegate : Type) where
+  cessationFor : Delegate → Section62PermanentDelegateCessation
+
+def Section62UniversalPermanentDelegateCessation.compliant
+    {Delegate : Type}
+    (c : Section62UniversalPermanentDelegateCessation Delegate) : Prop :=
+  ∀ delegate, (c.cessationFor delegate).valid
+
+theorem section62_4_every_delegate_ceases_only_on_a_constitutional_ground
+    {Delegate : Type}
+    (c : Section62UniversalPermanentDelegateCessation Delegate)
+    (h : c.compliant) (delegate : Delegate)
+    (hCeases : (c.cessationFor delegate).ceasesToBePermanentDelegate) :
+    (c.cessationFor delegate).hasConstitutionalCessationGround :=
+  ((h delegate).mp hCeases)
+
+theorem section62_4_every_ground_terminates_the_delegate
+    {Delegate : Type}
+    (c : Section62UniversalPermanentDelegateCessation Delegate)
+    (h : c.compliant) (delegate : Delegate)
+    (hGround : (c.cessationFor delegate).hasConstitutionalCessationGround) :
+    (c.cessationFor delegate).ceasesToBePermanentDelegate :=
+  ((h delegate).mpr hGround)
+
+def section62_4_universal_ungrounded_cessation_countermodel :
+    Section62UniversalPermanentDelegateCessation Unit where
+  cessationFor := fun _ =>
+    { ceasesToBePermanentDelegate := True
+      provincialLegislatureEligibilityLostOtherThanAppointment := False
+      provincialLegislatureEligibilityLostDueToAppointment := False
+      becomesCabinetMember := False
+      provincialLegislatureConfidenceLost := False
+      recalledByNominatingPartyAfterConfidenceLoss := False
+      ceasesMembershipOfNominatingParty := False
+      recalledByNominatingPartyAfterMembershipLoss := False
+      absentFromCouncilWithoutPermission := False
+      councilRulesPrescribeLossForAbsenceCircumstances := False }
+
+theorem section62_4_ungrounded_cessation_is_not_universally_compliant :
+    ¬ section62_4_universal_ungrounded_cessation_countermodel.compliant := by
+  simp [Section62UniversalPermanentDelegateCessation.compliant,
+    Section62PermanentDelegateCessation.valid,
+    Section62PermanentDelegateCessation.hasConstitutionalCessationGround,
+    section62_4_universal_ungrounded_cessation_countermodel]
 
 /-- Loss of membership in the nominating party alone does not trigger
 cessation unless that party recalls the permanent delegate. -/
