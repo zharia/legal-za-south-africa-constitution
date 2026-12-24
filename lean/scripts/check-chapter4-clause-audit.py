@@ -71,6 +71,17 @@ def main() -> None:
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
             fail(f"line {line}: operative rule and limitations are mandatory")
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
+        if row["section"] == "45" and row["clause_path"] == "2":
+            required = {
+                "Section45JointCommitteeParticipant",
+                "Section45PrivilegeParityAssessment",
+                "Section45PrivilegeParityAssessment.compliant",
+                "section45_2_joint_committee_preserves_each_privilege_and_immunity",
+                "section45_2_missing_ncop_privilege_countermodel",
+                "section45_2_withholding_a_joint_committee_privilege_is_invalid",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 45(2) must preserve privilege/immunity parity for each named participant class")
         if not declarations:
             fail(f"line {line}: mapped clause needs at least one Lean declaration")
         for declaration in declarations:
