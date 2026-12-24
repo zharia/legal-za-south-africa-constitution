@@ -6196,3 +6196,15 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added three independent countermodels showing that omitting a court order, omitting consideration of all relevant circumstances, or permitting arbitrary-eviction legislation defeats the housing-right model. These distinguish the procedural safeguards triggered by an eviction/demolition from the standing prohibition on arbitrary-eviction legislation.
 - Reclassified all three section 26 source records MODELLED / HISTORICAL_SOURCE_ONLY; updated the targeted review log, Chapter 2 audit/checker, canonical coverage register, remediation queue, aggregate coverage guard, report generator and generated report. Target baseline: Chapter 2 = 101 MODELLED / 138 PARTIAL; aggregate = 1,700 records, 170 MODELLED / 1,450 PARTIAL / 80 UNASSESSED; numbered clauses = 130 MODELLED / 1,449 PARTIAL. Exact-head CI is pending.
 - Adequacy, reasonableness, resource sufficiency, progressive-realisation standards, relevant circumstances in actual evictions, housing legislation, precedent, current-law concordance and factual compliance remain external.
+
+
+## 24 December 2026 — Section 26 exact-head verification
+
+- Exact-head whole-project Lean CI and all repository guards passed on `623da53e9cccbb0cf5dab5448571f667a8d98c00` (run `51610943643`). All 37 Lean targets built; the Chapter 2 checker validated 101 MODELLED / 138 PARTIAL; the 1,943-record canonical register and generated report reproduced; and the 1,449-row PARTIAL remediation queue matched the audit exactly.
+- All three section 26 clauses were validated at source-bounded scope. The run also validated the universal housing-access theorem, both reasonable-measure forms and progressive realisation, and the three independent eviction countermodels. All remain HISTORICAL_SOURCE_ONLY; adequacy, reasonableness, resource sufficiency, precedent, statutory implementation and factual compliance remain external.
+
+## 24 December 2026 — Chapter 2, section 27: social rights and emergency treatment
+
+- Added direct subsection (2) projections: each included access right requires reasonable legislative measures, reasonable other measures, measures within available resources and progressive realisation; a separate theorem applies this to each of the four core access rights. Added a countermodel showing that omission of legislative measures for a core right defeats the programme model.
+- Existing person-indexed models preserve universal access to health care (including reproductive care), sufficient food, sufficient water and social security; appropriate social assistance remains conditional on inability to support oneself and dependants; emergency medical treatment remains a separate universal non-refusal protection.
+- The section 27 code change is pending exact-head Lean verification. Current adequacy/sufficiency standards, eligibility interpretation, emergency-treatment scope, statutory operation, precedent, current-law concordance and factual implementation remain external.
