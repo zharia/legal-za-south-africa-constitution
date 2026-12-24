@@ -215,3 +215,13 @@ These are historical baseline figures, not a claim that the new commits have pas
 ## Completion definition
 
 The Constitution is complete only when all operative constitutional text and schedules have been covered; source and amendment history are reconciled; each provision has a legally proportionate formal model and proofs/countermodels where meaningful; unresolved interpretive/evidential issues are explicitly bounded; all audits and queues agree; independent legal review is recorded; and exact-head CI passes. Until then, report the work as partial and keep processing the next concrete task.
+
+
+## 24 December 2026 — latest continuation state
+
+- Current work remains directly on `master`; no branch or pull request was created.
+- Chapter 10's section 195/196 tranche is exact-head verified by Lean run `51560149703` on code commit `9138565247e14614aef8f56c5fdeda3702b962a1`. Its 63 clause-audit records remain PARTIAL; do not confuse that verification with semantic completion.
+- The subsequent section 206 increment exposed a genuine countermodel defect in `section206_oversight_powers_are_not_compulsory_exercises`: the witness claimed non-exercise while setting the discretionary investigation field to True. Corrected that field to False in `SecurityServices.lean`, commit `778dd41f3bc11137ca7d4ce16937b373b77d58b2`.
+- The failed predecessor run was `51560862458` (commit `dd09423a7d0935109660452874950a00aa981352`); its sole Lean compilation failure was SecurityServices line 440, with goal `False`. The Chapter 10 PublicAdministration module built successfully in that same run.
+- Progress entry added in commit `87d0b48e4395636864e2d37b6bb774ed58b07885`. Check the exact-head CI run for the latest master head before proceeding. Do not report section 206 as verified until it passes.
+- Golden Path remains controlling. The last measured baseline is 1,556 PARTIAL and 80 UNASSESSED clause/text records; complete the remaining constitutional semantics in canonical order, then schedules/annexures, amendment reconciliation, interpretation and independent review. No full-formalisation claim is warranted.
