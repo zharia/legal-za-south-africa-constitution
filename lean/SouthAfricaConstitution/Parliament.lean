@@ -3667,6 +3667,119 @@ theorem section57_2_d_opposition_leader_recognition (o : Section57LeaderOfOpposi
     (h : o.valid) (hl : o.leaderOfLargestOppositionParty) :
     o.mustBeRecognisedAsLeaderOfOpposition := h hl
 
+/-- Open-domain party guarantees under section 57(2). Every represented
+party receives proportionate financial and administrative assistance; every
+represented minority party has participatory access to Assembly and committee
+proceedings consistent with democracy; and the leader of the largest
+opposition party is recognised. -/
+structure Section57UniversalPartyGovernance (Party : Type) where
+  represented : Party → Prop
+  minorityParty : Party → Prop
+  minorityParticipationProvidedFor : Party → Prop
+  participatesInAssemblyProceedings : Party → Prop
+  participatesInCommitteeProceedings : Party → Prop
+  participationConsistentWithDemocracy : Party → Prop
+  financialAssistanceProportionalToRepresentation : Party → Prop
+  administrativeAssistanceProportionalToRepresentation : Party → Prop
+  enablesPartyAndLeaderEffectivePerformance : Party → Prop
+  largestOppositionParty : Party → Prop
+  largestOppositionLeaderRecognised : Party → Prop
+
+def Section57UniversalPartyGovernance.compliant
+    {Party : Type} (g : Section57UniversalPartyGovernance Party) : Prop :=
+  (∀ party, g.represented party →
+    (g.financialAssistanceProportionalToRepresentation party ∧
+      g.administrativeAssistanceProportionalToRepresentation party ∧
+      g.enablesPartyAndLeaderEffectivePerformance party) ∧
+    (g.minorityParty party →
+      g.minorityParticipationProvidedFor party ∧
+      g.participatesInAssemblyProceedings party ∧
+      g.participatesInCommitteeProceedings party ∧
+      g.participationConsistentWithDemocracy party)) ∧
+  (∀ party, g.largestOppositionParty party →
+    g.largestOppositionLeaderRecognised party)
+
+theorem section57_2_b_every_represented_minority_party_participates
+    {Party : Type} (g : Section57UniversalPartyGovernance Party)
+    (h : g.compliant) (party : Party)
+    (hr : g.represented party) (hm : g.minorityParty party) :
+    g.minorityParticipationProvidedFor party ∧
+      g.participatesInAssemblyProceedings party ∧
+      g.participatesInCommitteeProceedings party ∧
+      g.participationConsistentWithDemocracy party :=
+  (h.1 party hr).2 hm
+
+theorem section57_2_c_every_represented_party_gets_proportionate_assistance
+    {Party : Type} (g : Section57UniversalPartyGovernance Party)
+    (h : g.compliant) (party : Party) (hr : g.represented party) :
+    g.financialAssistanceProportionalToRepresentation party ∧
+      g.administrativeAssistanceProportionalToRepresentation party ∧
+      g.enablesPartyAndLeaderEffectivePerformance party :=
+  (h.1 party hr).1
+
+theorem section57_2_d_largest_opposition_leader_is_recognised
+    {Party : Type} (g : Section57UniversalPartyGovernance Party)
+    (h : g.compliant) (party : Party) (ho : g.largestOppositionParty party) :
+    g.largestOppositionLeaderRecognised party :=
+  h.2 party ho
+
+def section57_2_b_missing_minority_participation_countermodel :
+    Section57UniversalPartyGovernance Unit where
+  represented := fun _ => True
+  minorityParty := fun _ => True
+  minorityParticipationProvidedFor := fun _ => True
+  participatesInAssemblyProceedings := fun _ => True
+  participatesInCommitteeProceedings := fun _ => False
+  participationConsistentWithDemocracy := fun _ => True
+  financialAssistanceProportionalToRepresentation := fun _ => True
+  administrativeAssistanceProportionalToRepresentation := fun _ => True
+  enablesPartyAndLeaderEffectivePerformance := fun _ => True
+  largestOppositionParty := fun _ => True
+  largestOppositionLeaderRecognised := fun _ => True
+
+theorem section57_2_b_omitting_minority_committee_participation_is_invalid :
+    ¬ section57_2_b_missing_minority_participation_countermodel.compliant := by
+  simp [Section57UniversalPartyGovernance.compliant,
+    section57_2_b_missing_minority_participation_countermodel]
+
+def section57_2_c_missing_proportionate_assistance_countermodel :
+    Section57UniversalPartyGovernance Unit where
+  represented := fun _ => True
+  minorityParty := fun _ => False
+  minorityParticipationProvidedFor := fun _ => True
+  participatesInAssemblyProceedings := fun _ => True
+  participatesInCommitteeProceedings := fun _ => True
+  participationConsistentWithDemocracy := fun _ => True
+  financialAssistanceProportionalToRepresentation := fun _ => False
+  administrativeAssistanceProportionalToRepresentation := fun _ => True
+  enablesPartyAndLeaderEffectivePerformance := fun _ => True
+  largestOppositionParty := fun _ => False
+  largestOppositionLeaderRecognised := fun _ => True
+
+theorem section57_2_c_omitting_proportionate_assistance_is_invalid :
+    ¬ section57_2_c_missing_proportionate_assistance_countermodel.compliant := by
+  simp [Section57UniversalPartyGovernance.compliant,
+    section57_2_c_missing_proportionate_assistance_countermodel]
+
+def section57_2_d_missing_opposition_leader_recognition_countermodel :
+    Section57UniversalPartyGovernance Unit where
+  represented := fun _ => True
+  minorityParty := fun _ => False
+  minorityParticipationProvidedFor := fun _ => True
+  participatesInAssemblyProceedings := fun _ => True
+  participatesInCommitteeProceedings := fun _ => True
+  participationConsistentWithDemocracy := fun _ => True
+  financialAssistanceProportionalToRepresentation := fun _ => True
+  administrativeAssistanceProportionalToRepresentation := fun _ => True
+  enablesPartyAndLeaderEffectivePerformance := fun _ => True
+  largestOppositionParty := fun _ => True
+  largestOppositionLeaderRecognised := fun _ => False
+
+theorem section57_2_d_largest_opposition_leader_must_be_recognised :
+    ¬ section57_2_d_missing_opposition_leader_recognition_countermodel.compliant := by
+  simp [Section57UniversalPartyGovernance.compliant,
+    section57_2_d_missing_opposition_leader_recognition_countermodel]
+
 structure Section58FreedomOfSpeech where
   beneficiariesAreCabinetDeputyMinistersAndAssemblyMembers : Prop
   freedomInAssembly : Prop
