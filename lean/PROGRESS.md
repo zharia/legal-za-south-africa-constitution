@@ -6627,3 +6627,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Section 56 universal powers and bounded-compulsion tranche passed exact-head Lean CI at `c718e78b936bfd02056136f23f82a1e0f5762b33` (run `51637825983`).
 - Section 57 universal party guarantees passed exact-head Lean CI at `c05b1d5556bd06566d6e67ecf76f218aa266e7ca` (run `51638132274`).
 - Section 53 checker scope correction and section 55 universal accountability/oversight passes are recorded above. All subsequent edits still require exact-head verification.
+
+
+## 24 December 2026 — Chapter 4, section 48: universal, temporally prior oath or affirmation
+
+- Replaced the single-record, non-temporal oath representation with an explicit time-ordered model. For each Assembly member who begins performing functions, the oath/affirmation time must be strictly earlier than the first-function time.
+- Separated the oath and affirmation alternatives, each requiring both faithfulness to the Republic and obedience to the Constitution, and retained compliance with Schedule 2. Added a universal member-indexed model, projection theorems and a countermodel in which functions begin before the oath/affirmation.
+- Added section 48's unnumbered operative text to the Chapter 4 clause audit and remediation queue. Expanded the Chapter 4 checker from 320 numbered clauses to 321 audited provisions, including the unnumbered section 48 text, and added a guard requiring the universal timing semantics and countermodel.
+- Code commit: `ef437b7099207ac2acc9f680135f67a9da6b4a9f`; audit `917b0819e7bcd5184a7f204ce30c806041380e6c`; queue `b2da5cf94a0e44d47b94daf8ac86f0ce72edb3a0`; checker `e917f817e94a318e46b915d1944912f111a3ac99`. Exact-head CI pending.
+- Earlier Chapter 2 audit failure at physical line 191 was traced to the section 36(1) parent row's unresolved-gap field lacking the required words `clause-specific`; the audit and queue were corrected (audit `6c61b6ea6ae1697be499199bbbbd98247a6de7c9`, queue `5aba3876abb87c90855df3a119f56cb00704b544`).
