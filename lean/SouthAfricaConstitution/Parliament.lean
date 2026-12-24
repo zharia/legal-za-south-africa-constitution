@@ -2653,7 +2653,7 @@ def section49_2_dissolution_deadline_countermodel : Section49PostTermElection wh
 
 theorem section49_2_dissolution_over_90_days_is_invalid :
     ¬ section49_2_dissolution_deadline_countermodel.valid := by
-  norm_num [Section49PostTermElection.valid,
+  simp [Section49PostTermElection.valid,
     section49_2_dissolution_deadline_countermodel]
 
 /-- Countermodel: a term-expiry-triggered election cannot borrow the
@@ -2671,7 +2671,7 @@ def section49_2_term_expiry_deadline_countermodel : Section49PostTermElection wh
 
 theorem section49_2_term_expiry_over_90_days_is_invalid :
     ¬ section49_2_term_expiry_deadline_countermodel.valid := by
-  norm_num [Section49PostTermElection.valid,
+  simp [Section49PostTermElection.valid,
     section49_2_term_expiry_deadline_countermodel]
 
 /-- Section 49(3): either late declaration under section 190 or a court
