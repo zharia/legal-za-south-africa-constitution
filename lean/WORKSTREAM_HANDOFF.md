@@ -589,3 +589,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 - Section 35(2)(c)–(f) passed exact-head whole-project CI on `43b5cec910a8ccec743ab013fb9267c8033cb702` (run `51688784775`).
 - Section 35(3)(a)–(b): universal accused-person charge-information model with separate notice/detail countermodels; universal adequate-time-and-facilities model with separate countermodels. Code `4a76ff3e6ce02ab2eddb67dc1e880f6b4a5fe0c4`; audit `7ed83a506b42834a1d755853f8be843cc5287368`; queue `02a4a82f0716a44ee93a1e0d3f91c42b2bd06cf1`; checker `f3930a7f54cf99c63ce6de06d27432921f6a593d`. Exact-head CI pending.
+
+
+- Section 35(3)(c)–(d): every accused person receives a public trial before an ordinary court; trial must begin and conclude without unreasonable delay. Added independent countermodels for each element. Code `bae322e53646cfba896abaf6a2d57aac9eac75f6`; audit `208aeec5f2ee13257799721b7299615bb345caf9`; queue `64256282a00d51c06de7e96284555ad1d761be99`; checker `ecd64be050c2d6832fc92809ddedfb2300e335bc`. Exact-head CI pending.
