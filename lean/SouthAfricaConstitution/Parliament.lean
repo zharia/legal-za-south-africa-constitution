@@ -3927,6 +3927,21 @@ theorem section59_1_b_open_public_proceedings (p : Section59OpenProceedings)
       p.mayRefuseEntryOrRemoveWhereAppropriate) →
       p.reasonableMeasuresTaken ∧ p.measuresAreReasonable) := h
 
+def section59_1_b_unreasonable_access_measure_countermodel :
+    Section59OpenProceedings where
+  mustConductBusinessOpenly := True
+  assemblyAndCommitteeSittingsPublic := True
+  reasonableMeasuresTaken := True
+  measuresAreReasonable := False
+  mayRegulatePublicAndMediaAccess := True
+  maySearchPersons := False
+  mayRefuseEntryOrRemoveWhereAppropriate := False
+
+theorem section59_1_b_access_measures_must_be_reasonable :
+    ¬ section59_1_b_unreasonable_access_measure_countermodel.valid := by
+  simp [Section59OpenProceedings.valid,
+    section59_1_b_unreasonable_access_measure_countermodel]
+
 structure Section59CommitteeExclusion where
   publicOrMediaExcluded : Prop
   reasonableAndJustifiableInOpenDemocraticSociety : Prop
@@ -3937,6 +3952,16 @@ def Section59CommitteeExclusion.valid (e : Section59CommitteeExclusion) : Prop :
 theorem section59_2_committee_exclusion (e : Section59CommitteeExclusion)
     (h : e.valid) (he : e.publicOrMediaExcluded) :
     e.reasonableAndJustifiableInOpenDemocraticSociety := h he
+
+def section59_2_unjustified_committee_exclusion_countermodel :
+    Section59CommitteeExclusion where
+  publicOrMediaExcluded := True
+  reasonableAndJustifiableInOpenDemocraticSociety := False
+
+theorem section59_2_committee_exclusion_requires_justification :
+    ¬ section59_2_unjustified_committee_exclusion_countermodel.valid := by
+  simp [Section59CommitteeExclusion.valid,
+    section59_2_unjustified_committee_exclusion_countermodel]
 
 /-- Sections 61–62: each provincial delegation designates permanent and
 special delegates; permanent delegates serve at the legislature's pleasure
