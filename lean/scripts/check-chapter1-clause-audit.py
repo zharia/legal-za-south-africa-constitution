@@ -133,11 +133,24 @@ def main() -> None:
                 fail(f"line {line}: do not use the whole citizenship conjunction as a substitute for the clause-specific field")
         if key == ("6", "51"):
             required = {
+                "LanguageGovernment",
+                "languageGovernments",
+                "GovernmentLanguagePolicy.compliant",
+                "section6_3_a_each_government_must_use_two_distinct_languages",
+                "section6_3_a_minimum_applies_to_each_government",
                 "section6_3_a_requires_two_distinct_official_languages",
                 "section6_3_a_rejects_duplicate_language_entries",
             }
             if not required.issubset(set(declarations)):
-                fail(f"line {line}: section 6(3)(a) must enforce and test distinct official languages")
+                fail(f"line {line}: section 6(3)(a) must enforce the two-language minimum for every national/provincial government")
+        if key == ("6", "52"):
+            required = {
+                "MunicipalLanguagePolicy",
+                "MunicipalLanguageAdministration.compliant",
+                "section6_3_b_every_municipality_must_consider_usage_and_preferences",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 6(3)(b) must quantify the usage/preference duty over all municipalities")
         if key == ("6", "49"):
             required = {
                 "measuresAddressIndigenousLanguages",
