@@ -5915,3 +5915,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - Exact-head whole-project Lean CI and repository guards passed on `583bab4ba120a3d08f34ce4302a90f5955024208` (run `51574727263`). All 37 Lean targets built; the strengthened Chapter 1 checker validated the eight section 6(5) audit rows, amendment-transition trace, language-domain examples and the new distinct-duty proofs/countermodels. The generated coverage register/report and 1,550-row remediation queue also passed.
 - Audit/queue parity was independently checked after the section 3 and section 6 updates: 1,550 PARTIAL audit rows, 1,550 queue rows, zero mismatches and zero extra queue entries. Chapter 1 now has five MODELLED and nineteen PARTIAL rows.
+
+
+## 24 December 2026 — Chapter 2, section 7(2): applicability-gated duty evidence
+
+- Tightened `Section7DutyEvidenceAssessment`: its evidence-soundness function now requires both `contextualDutyEngaged` and `evidenceSupportsCriterion) before it can establish the duty-specific criterion. Previously, the theorem accepted contextual applicability as an argument but the structure's entailment field did not depend on it, leaving applicability logically irrelevant to the inference.
+- The section 7(2) audit now identifies the two premises separately and preserves the boundary: the 108 right/duty contextual cells remain unassessed, and no factual conclusion about State compliance or breach is inferred.
+- Updated the Chapter 2 checker to inspect the required implication shape and synchronized the section 7(2) remediation-queue row.
+- Code commit: `9b0cfbfca231fb66e8e8ccf8148a21047e73497c`; audit commits: `d5fc1ddb382090944a1351a0d74f64bede1d9a08` and `c663532695b42bd86edf3e8f7c5834c5bc68bb0d`; checker commits: `6a1d856515c0cf2202f0a6a150f02e26d88de51c` and `9bb85311208a9f2c83b0ac468d5a97a6db0876f4`; queue: `278ae83fc9585ce10626e91300c7f67b1e887892` and `f0332daaa78f774ca8211023827a2a1725844c22`.
+- Section 7 remains PARTIAL/HISTORICAL_SOURCE_ONLY; the 108 applicability/discharge cells are still UNASSESSED. Exact-head whole-project CI is pending.
