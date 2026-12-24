@@ -6645,3 +6645,20 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a section 50(2) countermodel showing that a presidential vacancy alone, without failure to elect a new President within 30 days, does not activate the Acting President's mandatory dissolution duty.
 - Updated all affected section 50 audit rows, remediation-queue rows and Chapter 4 checker guards. The source-text model still leaves calendar computation, valid membership denominator, vacancy commencement and election procedure external.
 - Code commit: `1ab3bf64c4d964fb20139087f1bdb9bfcee9a0e1`; audit `5b4ffd91418091b190b9d2554b8037b3915cc822`; queue `2e6adef9c5b86c46b70bf198667c45c56a512e41`; checker `6a1591f4242d9b9820251109d9ecb0683370d128`. Exact-head CI pending.
+
+
+## 24 December 2026 — Chapter 4, section 51(2): permissive summoning and conditional exercise
+
+- Corrected the model's modality: presidential authority to summon an extraordinary sitting is permissive, not a requirement that a sitting occur. If exercised, the sitting must be available at any time and be for special business.
+- Added a compliant non-exercise countermodel and an invalid wrong-purpose exercise countermodel. Updated the section 51(2) audit row, queue row and Chapter 4 checker guard.
+- Code commit: `96a7d087f2f211246b1b697dfca2e57449c5225d`; audit `b15457e2768df397f20caac64177c93fbf1f3bea`; queue `3308621bbafc7e7719ab7b4b4bf8e0bca4f0957b`; checker `3da0065151bae5c58f4027bf4739dfeddef6a73b`. Exact-head CI pending.
+
+## 24 December 2026 — Cross-audit guards for section 48's unnumbered text
+
+- Section 48's operative sentence has no numbered subclause, but it is now included as a first-class Chapter 4 audit and remediation item. The Chapter 4 checker expects 321 provisions; the global numbered-clause total remains 1,579 by excluding text paths from that numbered-only count.
+- Updated the global coverage checker and remediation-queue checker to distinguish numbered clauses from unnumbered operative provisions while retaining exact audit/queue parity for both. Coverage checker commit: `286e226aa46f527d7e84afd0958de4a1586eeac8`; queue checker commit: `c4926eae1cf907d212d90fd4d009833cdfece22d`.
+
+## 24 December 2026 — Section 50 explicit majority projection
+
+- CI audit validation found that the section 50 audit referenced an explicit total-membership-majority theorem that had not yet been added to the Lean source. Added the missing projection theorem; the model already used the correct `2 * votes > total membership` condition.
+- Code correction: `6c635b338d2eb296de7905a109afeb24c486b59c`; exact-head CI pending.
