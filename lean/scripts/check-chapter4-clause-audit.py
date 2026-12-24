@@ -71,6 +71,25 @@ def main() -> None:
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
             fail(f"line {line}: operative rule and limitations are mandatory")
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
+        if row["section"] == "52" and row["clause_path"] == "4":
+            required = {
+                "Section52RemovalOfPresidingOfficer",
+                "section52_4_removal_requires_majority_presence",
+                "section52_4_half_membership_countermodel",
+                "section52_4_half_membership_quorum_is_invalid",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 52(4) must enforce a majority of total membership present")
+        if row["section"] == "52" and row["clause_path"] == "5":
+            required = {
+                "Section52AdditionalPresidingOfficers",
+                "Section52AdditionalPresidingOfficers.valid",
+                "section52_5_additional_presiding_officers",
+                "section52_5_no_additional_officers_countermodel",
+                "section52_5_nonexercise_is_permitted",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 52(5) must preserve permissive election of additional presiding officers")
         if row["section"] == "51" and row["clause_path"] == "2":
             required = {
                 "Section51ExtraordinarySitting",
