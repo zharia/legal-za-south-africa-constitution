@@ -36,7 +36,7 @@ def main() -> None:
     unnumbered_audit = [
         row for row in audit
         if row["section"] == "67" and row["clause_path"] == "1"
-        and row["source_line_start"] == "294" and row["source_line_end"] == "294"
+        and row["source_line_start"] == "295" and row["source_line_end"] == "295"
     ]
     numbered_audit_count = len(audit) - len(unnumbered_audit)
     if len(indexed) != 320 or numbered_audit_count != 320 or len(unnumbered_audit) != 1:
@@ -55,7 +55,7 @@ def main() -> None:
 
     for line, row in enumerate(audit, start=2):
         if row in unnumbered_audit:
-            if row["source_file"] != "en/04.md" or "Not more than ten part-time representatives" not in source_lines[293]:
+            if row["source_file"] != "en/04.md" or "Not more than ten part-time representatives" not in source_lines[294]:
                 fail(f"line {line}: section 67 audit row must point to its unnumbered source provision")
             if row["coverage_class"] != "PARTIAL" or row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
                 fail(f"line {line}: unnumbered section 67 provision must retain partial/historical status")
