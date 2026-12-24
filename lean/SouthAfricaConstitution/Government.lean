@@ -127,6 +127,43 @@ theorem section41_every_cooperation_mechanism_is_listed :
   intro mechanism
   cases mechanism <;> simp [section41CooperationMechanisms]
 
+/-- The express addressees in section 41(1): each sphere and each organ of
+state within a sphere. The organ identifier is opaque; the model does not
+presume an exhaustive real-world institutional catalogue. -/
+inductive CooperativeGovernmentActor where
+  | sphere (sphere : Sphere)
+  | organOfStateWithinSphere (sphere : Sphere) (identifier : String)
+  deriving DecidableEq, Repr
+
+/-- Section 41(1) universal duty framework. Every sphere and every organ of
+state within each sphere must observe all eight principal duties and
+co-operate through the six enumerated mechanisms. -/
+structure Section41UniversalCooperativeDuties where
+  principalDuty : CooperativeGovernmentActor → CooperativeGovernmentPrinciple → Prop
+  cooperationMechanism : CooperativeGovernmentActor → CooperationMechanism → Prop
+  everyActorPerformsEachPrincipalDuty :
+    ∀ actor principle, principle ∈ section41Principles →
+      principalDuty actor principle
+  everyActorUsesEachCooperationMechanism :
+    ∀ actor mechanism, mechanism ∈ section41CooperationMechanisms →
+      cooperationMechanism actor mechanism
+
+theorem section41_every_sphere_and_organ_observes_each_principal_duty
+    (framework : Section41UniversalCooperativeDuties)
+    (actor : CooperativeGovernmentActor)
+    (principle : CooperativeGovernmentPrinciple)
+    (hListed : principle ∈ section41Principles) :
+    framework.principalDuty actor principle :=
+  framework.everyActorPerformsEachPrincipalDuty actor principle hListed
+
+theorem section41_every_sphere_and_organ_uses_each_cooperation_mechanism
+    (framework : Section41UniversalCooperativeDuties)
+    (actor : CooperativeGovernmentActor)
+    (mechanism : CooperationMechanism)
+    (hListed : mechanism ∈ section41CooperationMechanisms) :
+    framework.cooperationMechanism actor mechanism :=
+  framework.everyActorUsesEachCooperationMechanism actor mechanism hListed
+
 /-- Section 41(1)(h)(iii) contains two distinct actions: informing and consulting. -/
 inductive CooperationInformationAction where
   | informOtherSpheresOfCommonInterest
