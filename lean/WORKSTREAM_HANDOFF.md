@@ -585,3 +585,7 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 35(2)(c),(d),(f) audit repair: added the required disclosure of continuing section-level model dependencies to each clause assessment and synchronized queue rows. Audit `926588231cd393b54739062466ea8f34b595b530`; queue `43b5cec910a8ccec743ab013fb9267c8033cb702`; exact-head CI pending.
+
+
+- Section 35(2)(c)–(f) passed exact-head whole-project CI on `43b5cec910a8ccec743ab013fb9267c8033cb702` (run `51688784775`).
+- Section 35(3)(a)–(b): universal accused-person charge-information model with separate notice/detail countermodels; universal adequate-time-and-facilities model with separate countermodels. Code `4a76ff3e6ce02ab2eddb67dc1e880f6b4a5fe0c4`; audit `7ed83a506b42834a1d755853f8be843cc5287368`; queue `02a4a82f0716a44ee93a1e0d3f91c42b2bd06cf1`; checker `f3930a7f54cf99c63ce6de06d27432921f6a593d`. Exact-head CI pending.
