@@ -2089,6 +2089,51 @@ theorem section45_2_ncop_delegates_same_privileges_and_immunities
     (p : Section45JointCommitteePrivileges) (h : p.valid) :
     p.ncopDelegatesHaveSamePrivilegesAndImmunities := h.2.2
 
+/-- The three participant classes named in section 45(2). -/
+inductive Section45JointCommitteeParticipant where
+  | cabinetMember
+  | assemblyMember
+  | ncopDelegate
+  deriving DecidableEq, Repr
+
+/-- Extensional section 45(2) parity: for every privilege or immunity and
+every named participant class, the entitlement before a joint committee is
+exactly the entitlement held before the Assembly or Council. The catalogue
+of privileges is parameterised and deliberately not closed. -/
+structure Section45UniversalPrivilegeParity (Privilege : Type) where
+  beforeAssemblyOrCouncil : Section45JointCommitteeParticipant → Privilege → Prop
+  beforeJointCommittee : Section45JointCommitteeParticipant → Privilege → Prop
+  exactPrivilegeAndImmunityParity :
+    ∀ participant privilege,
+      beforeJointCommittee participant privilege ↔
+        beforeAssemblyOrCouncil participant privilege
+
+theorem section45_2_joint_committee_preserves_each_privilege_and_immunity
+    {Privilege : Type}
+    (parity : Section45UniversalPrivilegeParity Privilege)
+    (participant : Section45JointCommitteeParticipant)
+    (privilege : Privilege) :
+    parity.beforeJointCommittee participant privilege ↔
+      parity.beforeAssemblyOrCouncil participant privilege :=
+  parity.exactPrivilegeAndImmunityParity participant privilege
+
+/-- Countermodel: a privilege/immunity held by an NCOP delegate before the
+Council but withheld before a joint committee violates the required parity. -/
+def section45_2_missing_ncop_privilege_countermodel :
+    Section45UniversalPrivilegeParity Unit where
+  beforeAssemblyOrCouncil := fun participant _ =>
+    participant = .ncopDelegate
+  beforeJointCommittee := fun _ _ => False
+  exactPrivilegeAndImmunityParity := by
+    intro participant privilege
+    cases participant <;> simp
+
+theorem section45_2_withholding_a_joint_committee_privilege_is_invalid :
+    ¬ section45_2_missing_ncop_privilege_countermodel.exactPrivilegeAndImmunityParity := by
+  intro h
+  have hParity := h .ncopDelegate ()
+  exact hParity.mpr rfl
+
 /-- Section 45: joint rules and committee arrangements for the joint
 business of both Houses, including constitutional review. -/
 structure JointRulesAndCommittees where
