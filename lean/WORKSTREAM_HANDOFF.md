@@ -566,3 +566,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 - Section 35(1)(a)–(b) code-head CI passed on `59aeb99d47b05e976b6a52fdc4db868f098cd0aa` (run `51687236808`). Audit/queue/checker synchronization was subsequently completed.
 - Section 35(1)(c) now prohibits compelled confessions/admissions where usable in evidence, with a negative countermodel and a positive non-usable-statement boundary witness. Code `c9858b712d7c6ca5517ef8de690aec9ee9103e6e`; audit `ee91ba26e083ad0199a773e307d6e0df0269c793`; queue `760279076eb33639fc935978610d224568cc39f4`; checker `f9dcdaf9323756f582a6ea876fe408eca1eded68`. Exact-head CI pending.
+
+
+- Section 35(1)(a)–(c) audit correction: retained explicit disclosure of wider section-level model dependencies in all three clause assessments and synchronized queue rows. Audit `66e7eaf0cfee5cbd3fd1570783aa7c8520ec3830`; queue `1d6d193b0fd34262a819dfd3927bb34b372ebd53`; exact-head CI pending.
