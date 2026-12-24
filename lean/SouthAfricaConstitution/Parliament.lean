@@ -5431,6 +5431,76 @@ theorem section69_1_evidence_and_information_powers
     e.mayReceiveInterestedPersonsOrInstitutionsSubmissions :=
   h
 
+/-- Section 69(1)(c): every actual exercise of compulsion must target
+a person or institution, enforce a summons or report requirement under
+paragraph (a) or (b), and rest on national legislation or Council rules
+and orders. The Constitution does not itself dispense with that basis. -/
+structure Section69UniversalCompulsion (Event : Type) where
+  compulsionInvoked : Event → Prop
+  targetIsPersonOrInstitution : Event → Prop
+  enforcesSummonsOrReportRequirement : Event → Prop
+  authorisedByNationalLegislation : Event → Prop
+  authorisedByCouncilRulesAndOrders : Event → Prop
+
+def Section69UniversalCompulsion.compliant
+    {Event : Type} (c : Section69UniversalCompulsion Event) : Prop :=
+  ∀ event, c.compulsionInvoked event →
+    c.targetIsPersonOrInstitution event ∧
+    c.enforcesSummonsOrReportRequirement event ∧
+    (c.authorisedByNationalLegislation event ∨
+      c.authorisedByCouncilRulesAndOrders event)
+
+theorem section69_1_c_every_compulsion_has_target_prior_requirement_and_legal_basis
+    {Event : Type} (c : Section69UniversalCompulsion Event)
+    (h : c.compliant) (event : Event)
+    (hinvoked : c.compulsionInvoked event) :
+    c.targetIsPersonOrInstitution event ∧
+      c.enforcesSummonsOrReportRequirement event ∧
+      (c.authorisedByNationalLegislation event ∨
+        c.authorisedByCouncilRulesAndOrders event) :=
+  h event hinvoked
+
+def section69_1_c_compulsion_without_legal_basis_countermodel :
+    Section69UniversalCompulsion Unit where
+  compulsionInvoked := fun _ => True
+  targetIsPersonOrInstitution := fun _ => True
+  enforcesSummonsOrReportRequirement := fun _ => True
+  authorisedByNationalLegislation := fun _ => False
+  authorisedByCouncilRulesAndOrders := fun _ => False
+
+theorem section69_1_c_compulsion_without_legal_basis_is_noncompliant :
+    ¬ section69_1_c_compulsion_without_legal_basis_countermodel.compliant := by
+  intro h
+  have hEvent := h () True.intro
+  exact hEvent.2.2.elim (fun hNational => hNational) (fun hRules => hRules)
+
+def section69_1_c_compulsion_without_prior_requirement_countermodel :
+    Section69UniversalCompulsion Unit where
+  compulsionInvoked := fun _ => True
+  targetIsPersonOrInstitution := fun _ => True
+  enforcesSummonsOrReportRequirement := fun _ => False
+  authorisedByNationalLegislation := fun _ => True
+  authorisedByCouncilRulesAndOrders := fun _ => False
+
+theorem section69_1_c_compulsion_without_prior_requirement_is_noncompliant :
+    ¬ section69_1_c_compulsion_without_prior_requirement_countermodel.compliant := by
+  intro h
+  have hEvent := h () True.intro
+  exact hEvent.2.1
+
+def section69_1_c_no_compulsion_exercised_countermodel :
+    Section69UniversalCompulsion Unit where
+  compulsionInvoked := fun _ => False
+  targetIsPersonOrInstitution := fun _ => False
+  enforcesSummonsOrReportRequirement := fun _ => False
+  authorisedByNationalLegislation := fun _ => False
+  authorisedByCouncilRulesAndOrders := fun _ => False
+
+theorem section69_1_c_non_exercise_of_compulsion_is_compliant :
+    section69_1_c_no_compulsion_exercised_countermodel.compliant := by
+  intro event hInvoked
+  exact False.elim hInvoked
+
 /-- Section 70: the Council controls its internal procedure and makes rules
 with specified democratic values; its rules must provide for committees,
 all-province participation, and minority-party participation on section 75
