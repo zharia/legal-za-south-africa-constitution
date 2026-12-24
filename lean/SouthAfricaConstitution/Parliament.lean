@@ -1341,6 +1341,7 @@ def section62_4_party_membership_loss_without_recall_countermodel :
 theorem section62_4_party_membership_loss_without_recall_is_insufficient :
     ¬ section62_4_party_membership_loss_without_recall_countermodel.valid := by
   simp [Section62PermanentDelegateCessation.valid,
+    Section62PermanentDelegateCessation.hasConstitutionalCessationGround,
     section62_4_party_membership_loss_without_recall_countermodel]
 
 /-- Unauthorised absence alone does not trigger cessation unless Council
@@ -1361,6 +1362,7 @@ def section62_4_absence_without_rule_countermodel :
 theorem section62_4_absence_without_rule_is_insufficient :
     ¬ section62_4_absence_without_rule_countermodel.valid := by
   simp [Section62PermanentDelegateCessation.valid,
+    Section62PermanentDelegateCessation.hasConstitutionalCessationGround,
     section62_4_absence_without_rule_countermodel]
 
 /-- Loss of provincial-legislature eligibility caused by appointment as a
