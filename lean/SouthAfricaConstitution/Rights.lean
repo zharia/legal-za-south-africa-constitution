@@ -1610,6 +1610,49 @@ theorem section39_additional_right_requires_consistency
     (r : AdditionalRight) (h : r.preserved) :
     r.consistentWithBillOfRights := h.2
 
+/-- Section 39(3)'s "to the extent" qualification is represented at the
+level of portions of an additional right. A recognised right may have
+preservable portions and portions inconsistent with the Bill; the model
+does not collapse the whole right into one all-or-nothing consistency flag. -/
+structure Section39ExtentPreservation (Extent : Type) where
+  source : AdditionalRightSource
+  recognisedOrConferred : Prop
+  consistentWithBill : Extent → Prop
+  preservedToExtent : Extent → Prop
+  onlyConsistentExtentsArePreserved :
+    ∀ extent, preservedToExtent extent → consistentWithBill extent
+
+theorem section39_preservation_is_extent_limited
+    {Extent : Type} (r : Section39ExtentPreservation Extent)
+    (h : r.onlyConsistentExtentsArePreserved)
+    (extent : Extent) (hPreserved : r.preservedToExtent extent) :
+    r.consistentWithBill extent :=
+  h extent hPreserved
+
+/-- Mixed case: an additional right recognised by common law has one
+consistent portion that is preserved and another inconsistent portion that
+is not. This demonstrates the source's extent-sensitive rather than
+all-or-nothing qualification. -/
+def section39_mixed_extent_preservation_countermodel :
+    Section39ExtentPreservation Bool where
+  source := .commonLaw
+  recognisedOrConferred := True
+  consistentWithBill := fun extent => extent = true
+  preservedToExtent := fun extent => extent = true
+  onlyConsistentExtentsArePreserved := by
+    intro extent hPreserved
+    exact hPreserved
+
+theorem section39_consistent_portion_can_be_preserved :
+    section39_mixed_extent_preservation_countermodel.preservedToExtent true ∧
+      section39_mixed_extent_preservation_countermodel.consistentWithBill true := by
+  exact ⟨rfl, rfl⟩
+
+theorem section39_inconsistent_portion_is_not_preserved :
+    ¬ section39_mixed_extent_preservation_countermodel.preservedToExtent false ∧
+      ¬ section39_mixed_extent_preservation_countermodel.consistentWithBill false := by
+  simp [section39_mixed_extent_preservation_countermodel]
+
 
 /-- Equality grounds expressly enumerated in section 9(3). -/
 inductive EqualityGround where
