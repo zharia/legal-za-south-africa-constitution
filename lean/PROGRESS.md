@@ -7301,3 +7301,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a person-indexed prohibition: an arrested person cannot be compelled to make a confession or admission that could be used in evidence against them. The model keeps compulsion and evidential usability conjunctive, rather than imposing a blanket prohibition on every statement.
 - Added a negative countermodel for a compelled usable statement and a positive boundary witness for a compelled statement that cannot be used in evidence. Updated the section 35(1)(c) audit/queue row and Chapter 2 checker.
 - Code: `c9858b712d7c6ca5517ef8de690aec9ee9103e6e`; audit: `ee91ba26e083ad0199a773e307d6e0df0269c793`; queue: `760279076eb33639fc935978610d224568cc39f4`; checker: `f9dcdaf9323756f582a6ea876fe408eca1eded68`. Exact-head CI pending.
+
+
+## Section 35(1)(a)–(c) audit-scope disclosure correction
+
+- The first run after adding the section 35(1)(c) model failed the Chapter 2 audit validator because the three newly refined rows did not explicitly retain the phrase identifying wider section-level model dependencies. Added that disclosure to the section 35(1)(a), (b) and (c) assessments and synchronized their queue rows. No Lean semantics changed.
+- Audit: `66e7eaf0cfee5cbd3fd1570783aa7c8520ec3830`; queue: `1d6d193b0fd34262a819dfd3927bb34b372ebd53`. The preceding run is a failure; exact-head CI pending.
