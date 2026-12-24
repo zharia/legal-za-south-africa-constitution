@@ -313,6 +313,19 @@ def main() -> None:
             }
             if not required_by_clause[row["clause_path"]].issubset(set(declarations)):
                 fail(f"line {line}: section 53 must preserve distinct quorum and vote thresholds")
+        if row["section"] == "52" and row["clause_path"] == "1":
+            required = {
+                "section52_1_speaker_election_is_mandatory",
+                "section52_1_deputy_speaker_election_is_mandatory",
+                "section52_1_speaker_must_be_assembly_member",
+                "section52_1_deputy_speaker_must_be_assembly_member",
+                "section52_1_omitted_deputy_speaker_countermodel",
+                "section52_1_omitting_deputy_speaker_is_invalid",
+                "section52_1_external_deputy_speaker_countermodel",
+                "section52_1_external_deputy_speaker_is_invalid",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 52(1) must separately require both offices and Assembly-member eligibility")
         if row["section"] == "52" and row["clause_path"] == "2":
             required = {
                 "section52_2_unallocated_speaker_election_countermodel",
