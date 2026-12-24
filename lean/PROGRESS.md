@@ -6555,3 +6555,5 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Queue correction: `d2a0a78122f02adabf05b5e14aac909f1374864e`; exact-head CI pending.
 
 - Proof repair: the first countermodel proof attempted to use `omega` without reducing the concrete structure fields, so Lean could not see the numeral inequality. The first rewrite used `norm_num`, which is not imported in this module. Replaced it with core `simp` reduction of the concrete validity predicate and countermodel. Repair commit: `7062ecadcdf5f5a318d967da51dfe8f46d9b3994`; exact-head CI pending.
+
+- Audit repair after the first compiled-model run: the section 49(2) audit still referenced the superseded combined-trigger theorem name. Removed that stale anchor and synchronized the queue declaration list to the two replacement trigger-specific theorems and countermodels. Audit `ea8701c8cc2768df632aff4ddde37ca21396dd87`; queue `d9d64c6ca20cc2dae93c41e74405e7bc9afeb403`; exact-head CI pending.
