@@ -227,6 +227,19 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 71(1)(b)(ii) must preserve universal causal immunity")
+        if row["section"] == "75" and row["clause_path"] in {"2", "2.1", "2.2", "2.3"}:
+            required = {
+                "Section75CouncilVote.quorumSatisfied",
+                "Section75CouncilVote.passed",
+                "section75_vote_uses_delegate_quorum_and_majority",
+                "section75_vote_count_is_bounded_by_present_delegates",
+                "section75_insufficient_delegate_quorum_countermodel",
+                "section75_two_of_seven_does_not_satisfy_quorum",
+                "section75_votes_exceeding_present_delegates_countermodel",
+                "section75_votes_cannot_exceed_present_delegates",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 75(2) must enforce delegate quorum, one-vote and vote-count bounds")
         if row["section"] == "74":
             required_by_clause = {
                 "3.2": {
