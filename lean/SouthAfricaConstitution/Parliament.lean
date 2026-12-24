@@ -7262,6 +7262,89 @@ def Section76BillMediation.valid (m : Section76BillMediation) : Prop :=
       else m.billLapses)) ∧
   (m.mediationCommitteeAgreed → m.outcomeRule)
 
+/-- Section 76(1)(k) and (2)(f)–(h): assent follows only after
+the required House passage for the agreed version, or the Assembly's
+two-thirds fallback after an Assembly-originated mediation deadline. -/
+structure Section76BillAssent where
+  mediation : Section76BillMediation
+  submittedToPresidentForAssent : Prop
+
+def Section76BillMediation.assentCondition
+    (m : Section76BillMediation) : Prop :=
+  if m.mediationCommitteeAgreed then
+    if m.originatedInNationalAssembly then
+      match m.outcome with
+      | .nationalAssemblyVersion =>
+          m.councilPassesVersion ∨ m.nationalAssemblyRepassesWithTwoThirds
+      | .councilVersion =>
+          m.nationalAssemblyPassesVersion ∨ m.nationalAssemblyRepassesWithTwoThirds
+      | .alternativeVersion =>
+          (m.nationalAssemblyPassesVersion ∧ m.councilPassesVersion) ∨
+            m.nationalAssemblyRepassesWithTwoThirds
+    else
+      match m.outcome with
+      | .nationalAssemblyVersion => m.councilPassesVersion
+      | .councilVersion => m.nationalAssemblyPassesVersion
+      | .alternativeVersion =>
+          m.nationalAssemblyPassesVersion ∧ m.councilPassesVersion
+  else
+    m.originatedInNationalAssembly = true ∧
+      30 ≤ m.daysInMediation ∧
+      m.nationalAssemblyRepassesWithTwoThirds
+
+def Section76BillAssent.valid (a : Section76BillAssent) : Prop :=
+  a.mediation.valid ∧
+  (a.submittedToPresidentForAssent ↔ a.mediation.assentCondition)
+
+theorem section76_presidential_assent_requires_completed_house_route
+    (a : Section76BillAssent) (h : a.valid) :
+    a.submittedToPresidentForAssent ↔ a.mediation.assentCondition :=
+  h.2
+
+/-- An Assembly-originated Bill that lapses after failed mediation cannot
+be sent for assent without the two-thirds fallback. -/
+def section76_no_fallback_no_assent_countermodel :
+    Section76BillAssent where
+  mediation :=
+    { originatedInNationalAssembly := true
+      mediationCommitteeAgreed := False
+      daysInMediation := 30
+      outcome := .nationalAssemblyVersion
+      nationalAssemblyPassesVersion := False
+      councilPassesVersion := False
+      nationalAssemblyRepassesWithTwoThirds := False
+      billLapses := True }
+  submittedToPresidentForAssent := True
+
+theorem section76_no_fallback_no_assent_is_invalid :
+    ¬ section76_no_fallback_no_assent_countermodel.valid := by
+  simp [Section76BillAssent.valid,
+    Section76BillMediation.valid,
+    Section76BillMediation.assentCondition,
+    section76_no_fallback_no_assent_countermodel]
+
+/-- The Assembly's two-thirds fallback after the 30-day deadline is a
+valid route to presidential submission under section 76(1)(k). -/
+def section76_assembly_two_thirds_fallback_assent_witness :
+    Section76BillAssent where
+  mediation :=
+    { originatedInNationalAssembly := true
+      mediationCommitteeAgreed := False
+      daysInMediation := 30
+      outcome := .nationalAssemblyVersion
+      nationalAssemblyPassesVersion := False
+      councilPassesVersion := False
+      nationalAssemblyRepassesWithTwoThirds := True
+      billLapses := False }
+  submittedToPresidentForAssent := True
+
+theorem section76_assembly_two_thirds_fallback_assent_is_valid :
+    section76_assembly_two_thirds_fallback_assent_witness.valid := by
+  simp [Section76BillAssent.valid,
+    Section76BillMediation.valid,
+    Section76BillMediation.assentCondition,
+    section76_assembly_two_thirds_fallback_assent_witness]
+
 /-- Section 76(1)(f)–(j) and (2)(f)–(i): after mediation agreement,
 the version and originating House determine which House must pass the
 version, when lapse follows a failure, and whether an Assembly two-thirds
