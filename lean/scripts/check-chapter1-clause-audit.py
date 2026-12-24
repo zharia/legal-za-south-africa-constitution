@@ -100,9 +100,20 @@ def main() -> None:
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 1 must link the Republic's founding status to its enumerated values")
         citizenship_fields = {
-            ("3", "32"): {"commonSouthAfricanCitizenship"},
+            ("3", "32"): {
+                "Section3CommonCitizenship",
+                "Section3CommonCitizenship.valid",
+                "isCitizen",
+                "citizenshipStatus",
+                "section3_1_every_citizen_has_common_south_african_status",
+                "section3_1_non_common_status_countermodel",
+                "section3_1_common_status_is_required",
+            },
             ("3", "33"): {
                 "CitizenshipFramework",
+                "CitizenshipFramework.complete",
+                "Section3CommonCitizenship.valid",
+                "isCitizen",
                 "citizensEquallyEntitledToRightsPrivilegesAndBenefits",
                 "citizensEquallySubjectToDutiesAndResponsibilities",
                 "section3_equal_entitlement_applies_to_every_citizen_pair",
@@ -110,12 +121,14 @@ def main() -> None:
             },
             ("3", "34"): {
                 "citizensEquallyEntitledToRightsPrivilegesAndBenefits",
+                "isCitizen",
                 "section3_equal_entitlement_applies_to_every_citizen_pair",
                 "section3_unequal_entitlement_countermodel",
                 "section3_unequal_entitlement_is_invalid",
             },
             ("3", "35"): {
                 "citizensEquallySubjectToDutiesAndResponsibilities",
+                "isCitizen",
                 "section3_equal_duty_applies_to_every_citizen_pair",
                 "section3_unequal_duty_countermodel",
                 "section3_unequal_duty_is_invalid",
