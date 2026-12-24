@@ -531,3 +531,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 3(3) is now integrated into `CitizenshipFramework`: completeness requires the embedded three-part `CitizenshipLegislationDuty`, rather than an unrelated Boolean. Audit/queue/checker synchronized. Code `85616bd21ad58194164d02873aee6971e45ffb30`; audit `a138f00db17c522a3c1e5d18d307781ee935d2ff`; queue `e59a01eb053ea2e88b1fd01f4dfc7f7b1c2ef049`; checker `982997a5d2e5cb8628adaef9d76da1f77ce984d4`. Exact-head CI pending.
+
+
+- Section 3(3) audit/queue schema repair: CI caught an incorrect TSV field offset that overwrote the coverage-class field. Restored `PARTIAL`, declarations, assessment, gap and historical status; queue synchronized. Audit `0b6f0f77f1c3a82111b97cf6ee300aa1e39666e2`; queue `a15053eb8829b9ef091b7aa49b969c5c28bf0204`. Previous run failed; exact-head CI pending.
