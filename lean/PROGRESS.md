@@ -7314,3 +7314,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added person-indexed section 35(1)(e) semantics: at every arrested person's first court appearance, at least one of charge, information about the reason for continued detention, or release must occur. Added a countermodel where none occurs and a boundary witness showing the specific duty is not triggered before first appearance.
 - Added person-indexed section 35(1)(f) semantics: an arrested person must be released when the interests of justice permit; every imposed release condition must be reasonable. Added separate countermodels for non-release despite the trigger and unreasonable conditions.
 - Updated both clause audit/queue rows and the Chapter 2 checker. Code: `ca3266544b4c8daf162e281108e59f33df1694f0`; audit: `49c185c2f06873a36aa3e102d55f995cbf105681`; queue: `2b2eb50c1b7d0d3929d24bdbe755c12bac8fa301`; checker: `e40fbc47d608f726bc8d26729a2a823234f85fee`. Exact-head CI pending.
+
+
+## Chapter 2 — section 35(2)(a)–(b): detained-person notice and legal access
+
+- Added a universal section 35(2)(a) model requiring every detained person, expressly including sentenced prisoners, to receive the reason for detention promptly. A countermodel rejects delayed notice to a sentenced prisoner.
+- Added a universal section 35(2)(b) model requiring every detained person, including sentenced prisoners, to be able to choose and consult a legal practitioner and to be informed promptly of that right. Separate countermodels reject denial of choice, denial of consultation and late information.
+- Updated the parent/subclause audit and queue rows and added Chapter 2 checker guards. Code: `041d2bd643665a54fd292ed9e7299f9f1f61740c`; audit: `b044f47e524cd31d892291f8c23d4fb590e2e46c`; queue: `df68144c14544692fc229af1217ce46661b8bc1c`; checker: `8f62c852085074ff1f08f035c12ab3b1b940c9a5`. Exact-head CI pending.
