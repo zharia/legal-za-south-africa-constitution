@@ -133,7 +133,7 @@ File: lean/SouthAfricaConstitution/Executive.lean
 
 ## Current continuation — Chapter 13, section 216
 
-The current incremental work concerns section 216's Treasury transfer-stop lifecycle. The Constitution's source text is in `en/13.md`; the model is `lean/SouthAfricaConstitution/Finance.lean`, structure `TreasuryTransferStopProcedure`.
+The latest completed increment is section 216's Treasury transfer-stop lifecycle; it has passed exact-head Lean CI and all repository guards on `7813b4535ee9bddf10fa3e4b12ecedda84f37787` (run `51572304348`). The Constitution's source text is in `en/13.md`; the model is `lean/SouthAfricaConstitution/Finance.lean`, structure `TreasuryTransferStopProcedure`.
 
 - The model distinguishes the Treasury's power from an actual stop decision; the serious/persistent material-breach trigger; immediate-enforcement permission from actual immediate enforcement; the 120-day limit; retrospective lapse absent parliamentary approval; and the process and hearing/report prerequisites for approval or renewal.
 - A semantic defect was found: the prior model added an external renewal-request precondition not present in section 216(4). This has been removed. Parliamentary renewal itself is discretionary; if Parliament renews, the subsection (3) process, 120-day limit, report and provincial hearing conditions apply.
