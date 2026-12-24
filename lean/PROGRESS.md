@@ -6723,3 +6723,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - The President's mandatory call-and-set-dates duty remains conditional on either trigger. Added separate theorems for each 90-day limit and countermodels showing that a timely alternative route cannot cure a late polling date under the actual trigger.
 - Updated the section 49(3) audit row, matching remediation-queue row and Chapter 4 CI checker. The provision remains PARTIAL/HISTORICAL_SOURCE_ONLY pending section 190 period and court-order interpretation, calendar computation, overlapping triggers, administration, remedies, precedent and facts.
 - Code commit: `b25f601ab97cbecd70ba29dfcca17aee7c80522e`; audit `279a293d868e4f83418176a22a83b525b829f005`; queue `22969885afe0fb029d76369be8889eb94a019635`; checker `4b272f4f005ea73ee2cb7dc23622580b8c5639f9`. Exact-head CI pending.
+
+
+## Section 49(3) proof correction
+
+- The first exact-head Lean runs for the split deadline countermodels failed because `omega` did not discharge the contradiction from the nested conjunction projections. Replaced each tactic with an explicit decidable proof that 91 is not less than or equal to 90, applied to the corresponding trigger-specific deadline.
+- Corrective code commit: `65cd1a4071f8d3ea37453c4ea134bececc9e4e12`. Exact-head verification pending; the prior failures must not be described as successful.
