@@ -255,6 +255,17 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 69(1)(c) must constrain each compulsion to a prior requirement and legal authority")
+        if row["section"] == "64" and row["clause_path"] == "2":
+            required = {
+                "Section64PresidingTermEnd",
+                "Section64UniversalFiveYearTerms",
+                "Section64UniversalFiveYearTerms.compliant",
+                "section64_2_chairperson_term_is_earlier_of_five_years_or_delegate_expiry",
+                "section64_2_deputy_term_is_earlier_of_five_years_or_delegate_expiry",
+                "section64_2_office_cannot_outlive_delegate_term",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 64(2) must cap both terms at the earlier delegate expiry")
         if row["section"] == "64" and row["clause_path"] == "1":
             required = {
                 "Section64PresidingOffice",
