@@ -2004,7 +2004,8 @@ theorem section65_1_four_supporters_do_not_pass :
       section65_1_four_supporters_countermodel,
       show (List.filter (fun province : Nat => decide (province < 4))
         (List.range 9)).length = 4 by decide] using h.2
-  norm_num at hFour
+  have hImpossible : ¬ (4 : Nat) ≥ 5 := by decide
+  exact hImpossible hFour
 
 theorem section63_1_council_has_sitting_calendar_discretion
     (s : Section63SittingSchedule) (h : s.valid) :
