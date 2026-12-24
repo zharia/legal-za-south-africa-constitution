@@ -477,3 +477,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 76 outcome theorem proof correction: route propositions are now explicitly simplified to typed implications/conjunctions before applying passage conditions. Code `3b9088b432a8d40f69707cf7745df8fb6c62e3a5`; exact-head CI pending.
+
+
+- Section 76 now has an assent-stage model: submission to the President is equivalent to completion of the applicable House passage route or the Assembly-only two-thirds fallback after failed mediation at the deadline. Added invalid premature-assent and valid fallback witnesses. Code `ce3c6a924dde6ee888bcc77dbd7bcba2974034eb`; audit `89e92dfe3d7d8baf3cffcb8bb5d315ee97e298e4`; queue `f4345a162b6e5d642b4188400f7a41e5cc5ab1f5`; checker `df22055d621dc56c67882255edcbdbc6303cb2dc`. Exact-head CI pending.
