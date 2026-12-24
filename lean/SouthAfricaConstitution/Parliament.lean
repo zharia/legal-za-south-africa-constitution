@@ -175,15 +175,19 @@ theorem section43_allocation_pairs_are_duplicate_free :
 
 theorem section43_each_sphere_has_exactly_one_legislative_institution :
     ∀ sphere : LegislativeSphere,
-      ∃! institution : LegislativeInstitution,
-        (sphere, institution) ∈ legislativeAuthorityAllocation := by
+      ∃ institution : LegislativeInstitution,
+        (sphere, institution) ∈ legislativeAuthorityAllocation ∧
+        ∀ other, (sphere, other) ∈ legislativeAuthorityAllocation →
+          other = institution := by
   intro sphere
   cases sphere <;> simp [legislativeAuthorityAllocation]
 
 theorem section43_each_institution_is_vested_in_exactly_one_sphere :
     ∀ institution : LegislativeInstitution,
-      ∃! sphere : LegislativeSphere,
-        (sphere, institution) ∈ legislativeAuthorityAllocation := by
+      ∃ sphere : LegislativeSphere,
+        (sphere, institution) ∈ legislativeAuthorityAllocation ∧
+        ∀ other, (other, institution) ∈ legislativeAuthorityAllocation →
+          other = sphere := by
   intro institution
   cases institution <;> simp [legislativeAuthorityAllocation]
 
