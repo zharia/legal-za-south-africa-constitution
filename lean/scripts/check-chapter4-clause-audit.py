@@ -71,6 +71,19 @@ def main() -> None:
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
             fail(f"line {line}: operative rule and limitations are mandatory")
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
+        if row["section"] == "47" and row["clause_path"] == "1.5":
+            required = {
+                "section47_1_e_requires_conviction_after_commencement",
+                "section47_1_e_requires_imprisonment_exceeding_twelve_months",
+                "section47_1_e_requires_imprisonment_without_fine_option",
+                "section47_1_e_requires_domestic_offence_or_qualifying_foreign_conduct",
+                "section47_1_e_requires_appeal_finality_or_expiry",
+                "section47_1_e_disqualification_ends_after_five_years",
+                "section47_foreign_non_equivalent_offence_countermodel",
+                "section47_foreign_non_equivalent_offence_does_not_disqualify",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 47(1)(e) must preserve every cumulative criminal-disqualification condition and the foreign-conduct equivalence test")
         if row["section"] == "46" and row["clause_path"] == "1":
             required = {
                 "Section46NationalAssemblyComposition",
