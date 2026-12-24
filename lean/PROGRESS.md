@@ -7144,3 +7144,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a typed three-office domain (Chairperson, Deputy One, Deputy Two). The model requires each office to be filled by a Council delegate and requires the elected office-holder mapping to be injective, preventing one delegate from being counted as multiple officers.
 - Added projection theorems and a countermodel rejecting duplicate office-holders. Updated the section 64(1) audit and queue rows and added a Chapter 4 checker guard.
 - Code commit: `d557c2ac49676afa8254591149f1088f488e1932`; audit `193851680a228db847f933869b1fb2570a497434`; queue `6bc1918bcc14a4661ccda9a40c8a0861c13a82f1`; checker `a879ed87262de079a046c3dbb80d3e31dc108f27`. Exact-head CI pending.
+
+
+## Sections 64–65 proof corrections after CI
+
+- The first build after the section 64/65 additions exposed two Lean-level issues, not constitutional-rule changes: the duplicate-office countermodel needed fully qualified constructors in its injectivity proof; and `List.filter` requires a Boolean predicate, so the provincial support predicate is now `Province → Bool` with an explicit decidable comparison in the four-vote witness.
+- Corrective code commit: `ea0fca85ad7664b9b8f8b89eb43926eff444a445`. Earlier failed run `51678570073` is not a verification; exact-head CI pending.
