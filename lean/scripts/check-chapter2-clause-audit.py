@@ -684,6 +684,34 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 35(2)(d) must preserve personal challenge and release if unlawful")
+        if row["section"] == "35" and row["clause_path"] == "2.5":
+            required = {
+                "Section35UniversalDignifiedDetentionConditions",
+                "Section35UniversalDignifiedDetentionConditions.compliant",
+                "section35_2_e_every_detainee_has_dignified_minimum_conditions",
+                "section35_2_e_dignified_conditions_include_exercise",
+                "section35_2_e_dignified_conditions_include_accommodation",
+                "section35_2_e_dignified_conditions_include_nutrition",
+                "section35_2_e_dignified_conditions_include_reading_material",
+                "section35_2_e_dignified_conditions_include_medical_treatment",
+                "section35_2_e_every_listed_minimum_is_required",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(2)(e) must preserve dignity and all listed minimum conditions")
+        if row["section"] == "35" and row["clause_path"] == "2.6":
+            required = {
+                "Section35DetaineeVisitorCategory",
+                "section35DetaineeVisitorCategories",
+                "section35_2_f_four_visitor_categories_are_distinct",
+                "Section35UniversalDetaineeCommunicationAndVisits",
+                "Section35UniversalDetaineeCommunicationAndVisits.compliant",
+                "section35_2_f_every_detainee_may_communicate_and_receive_visits",
+                "section35_2_f_communication_with_protected_visitors_is_required",
+                "section35_2_f_visits_from_protected_visitors_are_required",
+                "section35_2_f_no_protected_visitor_does_not_create_one",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(2)(f) must preserve all four visitor relationships and both access modes")
         if row["section"] == "24":
             if "clause-specific" not in row["operative_rule_assessment"].lower():
                 fail(f"line {number}: section 24 must have a clause-specific model assessment")
