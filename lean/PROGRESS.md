@@ -6949,3 +6949,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Whole-project CI exposed a 1,580-versus-1,579 numbered-clause count mismatch. The extra Chapter 4 audit/queue row was section 67's standalone paragraph, which is not a numbered clause. The source paragraph remains covered in `UNNUMBERED_TEXT_REGISTER.tsv` (U027) and `CLAUSE_COVERAGE.tsv`; it was removed only from the numbered-clause audit and remediation queue.
 - Moved the section 67 universal-model regression guard into `check-clause-coverage.py`, where it verifies U027's source identity, reconciliation status and Lean declarations. This preserves semantic coverage without misclassifying unnumbered text as a numbered clause.
 - Audit `f3e82fb04b8f54a03116975bce4e7cab87152c35`; queue `d6604725008d4ae81d00c7a0270534a0d902cf3f`; Chapter 4 checker `798841121a06922b06dd93c118b876e449d0f31d`; coverage checker `03ca5bc2511d480f42be38918edf21bfc3208b88`. Exact-head CI pending.
+
+
+## Section 67 audit treatment — retained as a distinct unnumbered provision
+
+- The Chapter 4 checker explicitly requires section 67's unnumbered operative paragraph to remain in the Chapter 4 audit. Restored that record after the initial count cleanup. The aggregate clause-coverage checker now excludes only this identified section 67 record from the 1,579 numbered-clause count, while requiring it to appear exactly once; U027 and the unnumbered text register remain authoritative. The numbered remediation queue excludes it.
+- This preserves both requirements: 1,579 numbered clause spans across Chapters 1–14, plus one separately audited unnumbered section 67 paragraph. Audit row restored; aggregate checker commit `51f80a7244c3b7dd1fc9da3fad67233b97e416bd`. Exact-head CI pending.
