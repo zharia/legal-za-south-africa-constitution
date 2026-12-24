@@ -73,6 +73,27 @@ def main() -> None:
     }
     if len(unnumbered_by_span) != 124:
         fail("unnumbered source register must contain 124 unique source spans")
+    # Section 67 is a substantive unnumbered paragraph, not a numbered
+    # clause. Keep its universal model guard in the unnumbered-source audit
+    # rather than inflating the 1,579 numbered-clause audit total.
+    section67 = next(
+        (row for row in unnumbered_rows if row["record_id"] == "U027"), None
+    )
+    if section67 is None or (
+        section67["section"], section67["source_file"],
+        section67["line_start"], section67["line_end"],
+        section67["reconciliation_status"],
+    ) != ("67", "en/04.md", "295", "295", "MODEL_SCOPE_RECONCILED"):
+        fail("section 67 must remain classified as reconciled unnumbered constitutional text")
+    section67_module = (ROOT / section67["lean_module"]).read_text(encoding="utf-8")
+    for declaration in (
+        "Section67UniversalLocalGovernmentParticipation",
+        "Section67UniversalLocalGovernmentParticipation.compliant",
+        "section67_every_designated_representative_is_part_time_and_non_voting",
+        "section67_total_representatives_never_exceed_ten",
+    ):
+        if declaration not in section67_module:
+            fail(f"section 67 unnumbered-text model is missing declaration: {declaration}")
     expected = {int(row["section"]): row for row in index_rows}
     sections = [row for row in rows if row["record_type"] == "section"]
     clauses = [row for row in rows if row["record_type"] == "clause"]
