@@ -1865,8 +1865,9 @@ def ParliamentSeatDetermination.valid
 
 theorem section42_6_cape_town_is_constitutional_seat
     (s : ParliamentSeatDetermination)
-    (hCapeTown : s.seatIsCapeTown) :
-    s.valid := Or.inl hCapeTown
+    (hCapeTown : s.seatIsCapeTown)
+    (hNoAlternative : ¬ s.seatDeterminedElsewhereByAct) :
+    s.valid := Or.inl ⟨hCapeTown, hNoAlternative⟩
 
 theorem section42_6_alternative_seat_route_requires_act_and_both_cross_references
     (s : ParliamentSeatDetermination)
