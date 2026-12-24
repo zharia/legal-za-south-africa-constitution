@@ -2784,6 +2784,12 @@ def Section50PresidentialDissolution.valid
     d.hasMajorityOfTotalMembership ∧
     d.atLeastThreeYearsSinceElection) → d.presidentMustDissolve
 
+theorem section50_1_majority_is_measured_against_total_membership
+    (d : Section50PresidentialDissolution) :
+    d.hasMajorityOfTotalMembership ↔
+      d.votesSupportingResolution * 2 > d.totalAssemblyMembers :=
+  Iff.rfl
+
 theorem section50_1_majority_resolution_after_three_years_requires_dissolution
     (d : Section50PresidentialDissolution) (h : d.valid)
     (hr : d.assemblyResolutionToDissolve)
