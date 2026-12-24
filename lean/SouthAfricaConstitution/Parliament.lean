@@ -1807,14 +1807,14 @@ inductive PresidentialSummoningModality where
 
 structure PresidentialExtraordinarySummoning where
   modality : PresidentialSummoningModality
-  parliamentIsSummonedToExtraordinarySitting : Prop
+  maySummonParliamentToExtraordinarySitting : Prop
   summonMayOccurAtAnyTime : Prop
   specialBusinessIsTheStatedPurpose : Prop
 
 def PresidentialExtraordinarySummoning.valid
     (s : PresidentialExtraordinarySummoning) : Prop :=
   s.modality = .may ∧
-  s.parliamentIsSummonedToExtraordinarySitting ∧
+  s.maySummonParliamentToExtraordinarySitting ∧
   s.summonMayOccurAtAnyTime ∧
   s.specialBusinessIsTheStatedPurpose
 
@@ -1822,9 +1822,9 @@ theorem section42_5_preserves_permissive_may
     (s : PresidentialExtraordinarySummoning) (h : s.valid) :
     s.modality = .may := h.1
 
-theorem section42_5_summons_extraordinary_sitting
+theorem section42_5_authorises_extraordinary_sitting
     (s : PresidentialExtraordinarySummoning) (h : s.valid) :
-    s.parliamentIsSummonedToExtraordinarySitting := h.2.1
+    s.maySummonParliamentToExtraordinarySitting := h.2.1
 
 theorem section42_5_summoning_available_at_any_time
     (s : PresidentialExtraordinarySummoning) (h : s.valid) :
@@ -1833,6 +1833,37 @@ theorem section42_5_summoning_available_at_any_time
 theorem section42_5_special_business_purpose
     (s : PresidentialExtraordinarySummoning) (h : s.valid) :
     s.specialBusinessIsTheStatedPurpose := h.2.2.2
+
+/-- Whether the permissive power is exercised is separate from whether the
+constitutional authority exists. -/
+structure PresidentialSummoningExercise where
+  authority : PresidentialExtraordinarySummoning
+  summonsActuallyIssued : Prop
+
+def PresidentialSummoningExercise.constitutionallyPermitted
+    (e : PresidentialSummoningExercise) : Prop :=
+  e.authority.valid ∧
+    (e.summonsActuallyIssued →
+      e.authority.maySummonParliamentToExtraordinarySitting)
+
+/-- Countermodel: the President has the section 42(5) authority, but does
+not issue an extraordinary summons. The Constitution confers a power; it
+does not compel its exercise. -/
+def section42_5_nonexercise_countermodel :
+    PresidentialSummoningExercise where
+  authority :=
+    { modality := .may
+      maySummonParliamentToExtraordinarySitting := True
+      summonMayOccurAtAnyTime := True
+      specialBusinessIsTheStatedPurpose := True }
+  summonsActuallyIssued := False
+
+theorem section42_5_nonexercise_is_constitutionally_permitted :
+    section42_5_nonexercise_countermodel.constitutionallyPermitted := by
+  constructor
+  · exact ⟨rfl, True.intro, True.intro, True.intro⟩
+  · intro hIssued
+    exact True.intro
 
 /-- Legacy section-level aggregate retained as a compatibility surface.
 Clause-specific declarations below are the authoritative formal mappings for
