@@ -166,8 +166,12 @@ structure PublicServiceCommissionFunctions where
   investigatesEmployeeGrievancesAndRecommendsRemedies : Prop
   monitorsAdherenceToApplicablePublicServiceProcedures : Prop
   advisesNationalAndProvincialOrgansOnPersonnelPractices : Prop
-  additionalPowersMayBeAssignedByAct : Prop
+  anActPrescribesAdditionalPowersOrFunctions : Prop
+  additionalPowersOrFunctionsPrescribedByActAreExercised : Prop
 
+/-- Section 196(4)(a)–(f) lists the Commission's standing functions.
+Paragraph (g) adds only those powers or functions that an Act actually
+prescribes; it does not require Parliament to prescribe extra functions. -/
 def PublicServiceCommissionFunctions.valid
     (f : PublicServiceCommissionFunctions) : Prop :=
   f.promotesSection195ValuesThroughoutPublicService ∧
@@ -179,8 +183,12 @@ def PublicServiceCommissionFunctions.valid
   f.reportsToRelevantExecutiveAuthorityAndLegislature ∧
   f.investigatesEmployeeGrievancesAndRecommendsRemedies ∧
   f.monitorsAdherenceToApplicablePublicServiceProcedures ∧
-  f.advisesNationalAndProvincialOrgansOnPersonnelPractices ∧
-  f.additionalPowersMayBeAssignedByAct
+  f.advisesNationalAndProvincialOrgansOnPersonnelPractices
+
+def PublicServiceCommissionFunctions.additionalPowersRule
+    (f : PublicServiceCommissionFunctions) : Prop :=
+  f.anActPrescribesAdditionalPowersOrFunctions →
+    f.additionalPowersOrFunctionsPrescribedByActAreExercised
 
 /-- Section 196(7): fourteen commissioners comprise five national
 appointees and one nominee from each of the nine provinces. -/
@@ -333,19 +341,40 @@ theorem section196_commission_functions
     f.reportsToRelevantExecutiveAuthorityAndLegislature ∧
     f.investigatesEmployeeGrievancesAndRecommendsRemedies ∧
     f.monitorsAdherenceToApplicablePublicServiceProcedures ∧
-    f.advisesNationalAndProvincialOrgansOnPersonnelPractices ∧
-    f.additionalPowersMayBeAssignedByAct := by
-  rcases h with ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11⟩
-  exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11⟩
+    f.advisesNationalAndProvincialOrgansOnPersonnelPractices := h
 
 /-- Section 196(4)(g): the Commission's additional statutory powers/functions
 are an express part of its constitutional function set, without inventing
 the contents of any particular empowering Act. -/
 theorem section196_additional_statutory_powers_require_act_route
-    (f : PublicServiceCommissionFunctions) (h : f.valid) :
-    f.additionalPowersMayBeAssignedByAct := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hAdditional⟩
-  exact hAdditional
+    (f : PublicServiceCommissionFunctions) (h : f.additionalPowersRule)
+    (hAct : f.anActPrescribesAdditionalPowersOrFunctions) :
+    f.additionalPowersOrFunctionsPrescribedByActAreExercised :=
+  h hAct
+
+/-- The core Commission functions remain valid where no Act has prescribed
+additional functions. This is a countermodel to treating paragraph (g) as a
+duty to enact an additional statutory function set. -/
+def section196_commission_without_additional_act :
+    PublicServiceCommissionFunctions where
+  promotesSection195ValuesThroughoutPublicService := True
+  investigatesMonitorsAndEvaluatesOrganisationAdministrationAndPersonnel := True
+  proposesMeasuresForEffectiveAndEfficientPerformance := True
+  directsPersonnelProceduresToComplyWithSection195 := True
+  reportsFindingsDirectionsAdviceAndComplianceEvaluation := True
+  investigatesAndEvaluatesPersonnelPracticesOnOwnAccordOrComplaint := True
+  reportsToRelevantExecutiveAuthorityAndLegislature := True
+  investigatesEmployeeGrievancesAndRecommendsRemedies := True
+  monitorsAdherenceToApplicablePublicServiceProcedures := True
+  advisesNationalAndProvincialOrgansOnPersonnelPractices := True
+  anActPrescribesAdditionalPowersOrFunctions := False
+  additionalPowersOrFunctionsPrescribedByActAreExercised := False
+
+theorem section196_additional_functions_are_conditional :
+    section196_commission_without_additional_act.valid ∧
+    ¬ section196_commission_without_additional_act.anActPrescribesAdditionalPowersOrFunctions := by
+  simp [PublicServiceCommissionFunctions.valid,
+    section196_commission_without_additional_act]
 
 /-- Section 196(7): five national and nine provincial commissioners make
 the constitutionally specified fourteen-member Commission. -/
