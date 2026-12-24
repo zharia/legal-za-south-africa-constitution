@@ -379,6 +379,9 @@ structure TreasuryTransferStopProcedure where
 def TreasuryTransferStopProcedure.valid
     (s : TreasuryTransferStopProcedure) : Prop :=
   s.treasuryHasPowerToStopTransfer ∧
+  (s.stopActuallyEnforcedImmediately → s.stopDecisionMade) ∧
+  (s.parliamentApprovesStop → s.stopDecisionMade) ∧
+  (s.parliamentApprovesRenewal → s.renewalRequested) ∧
   (s.stopDecisionMade →
     s.seriousOrPersistentMaterialBreach ∧
     s.immediateEnforcementPermitted ∧
