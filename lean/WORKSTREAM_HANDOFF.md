@@ -297,12 +297,12 @@ The Constitution is complete only when all operative constitutional text and sch
 - Following successful verification, proceed in canonical order to section 24. Keep doctrine, current labour legislation, amendment/commencement and factual application as explicit external dependencies rather than claiming those are proved by the historical-text model.
 
 
-## Current source unit — Chapter 3, section 41
+## Current source unit — Chapter 4, section 42
 
-- Section 40(1) now has a sphere-indexed relationship framework: each of the national, provincial and local spheres is distinctive and has at least one interdependent and interrelated counterpart. The sphere catalogue is exhaustive and duplicate-free.
-- Section 40(2) now universally requires every sphere to observe/adhere to Chapter 3 principles AND conduct activities within Chapter 3 parameters, with a projection to a sphere-specific compliance record.
-- Updated both section 40 audit rows, corresponding queue rows and the Chapter 3 audit checker. They remain PARTIAL/HISTORICAL_SOURCE_ONLY pending legal interpretation, competence allocation, institutional attribution and factual compliance. The adjacent section 38/39 build also exposed a final remedy-projection error; corrected in `15cbca65d80bf3ae907f109243f082f0d6071b32`, with exact-head verification pending.
-- Code commit `61d5b3fb4420c0c38c6b716441e3f7cef4f80403`; audit `028dbdd7d394bf5e97e3993644a126292c993990`; queue `2c054b2c4d7792b08b9b402e2729346f0e8b4135`; checker `b9c65cf97c674efe4127423f9a974e3ac7eba08e`. Exact-head CI pending.
-- Next canonical source unit: section 41, principles of co-operative government and intergovernmental relations. Preserve each of the eight principal duties, the six cooperation mechanisms, the three dimensions of non-encroachment, national-legislation structures/dispute mechanisms, the pre-court settlement/exhaustion gate, and the court's permissive remittal power.
+- Section 40 now models each of the three spheres as distinctive and having interdependent/interrelated counterparts; section 40(2) universally binds every sphere to observe Chapter 3 principles and remain within Chapter 3 parameters.
+- Section 41(1) now applies all eight principal duties and all six co-operation mechanisms to both spheres and organs of state within each sphere. The separate inform/consult actions remain distinct. Section 41(4) now requires any exercised remittal to return the dispute to the organs of state involved; a wrong-recipient countermodel is included.
+- Updated section 40 and 41 audits, queue rows and Chapter 3 checker. These remain PARTIAL/HISTORICAL_SOURCE_ONLY pending doctrinal interpretation, competence, institutional attribution, dispute standards, procedures, precedent and facts. Exact-head CI is pending.
+- Section 40 code `61d5b3fb4420c0c38c6b716441e3f7cef4f80403`; section 41(1) code `62e887d1288cf7d56ddb80837bd33243782ac2b7`; section 41(4) code `e0831f93dc853f4249d6296cb03eedcb53d922f7`; audit `7820038852a4df493fe1f3b3e764d6d6bc811dd0`; queue `0d928bc28f99fb65cd326981a446481897638eb4`; checker `05e1723d9bf7f203cd6085dfbe41ad4b199d476d`.
+- Next canonical source unit: Chapter 4, section 42, Parliament. Preserve the two Houses and their distinct constitutional status, composition/representation, law-making functions, oversight and accountability, and the limits on assuming legislative authority.
 
 For every increment, preserve the sequence: source review → model and countermodel → clause/source audit → queue/register parity → dated progress entry and handoff update → exact-head whole-project CI and repository guards → next open source unit.
