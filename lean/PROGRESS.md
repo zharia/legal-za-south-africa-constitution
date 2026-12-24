@@ -6636,3 +6636,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added section 48's unnumbered operative text to the Chapter 4 clause audit and remediation queue. Expanded the Chapter 4 checker from 320 numbered clauses to 321 audited provisions, including the unnumbered section 48 text, and added a guard requiring the universal timing semantics and countermodel.
 - Code commit: `ef437b7099207ac2acc9f680135f67a9da6b4a9f`; audit `917b0819e7bcd5184a7f204ce30c806041380e6c`; queue `b2da5cf94a0e44d47b94daf8ac86f0ce72edb3a0`; checker `e917f817e94a318e46b915d1944912f111a3ac99`. Exact-head CI pending.
 - Earlier Chapter 2 audit failure at physical line 191 was traced to the section 36(1) parent row's unresolved-gap field lacking the required words `clause-specific`; the audit and queue were corrected (audit `6c61b6ea6ae1697be499199bbbbd98247a6de7c9`, queue `5aba3876abb87c90855df3a119f56cb00704b544`).
+
+
+## 24 December 2026 — Chapter 4, section 50: cumulative dissolution triggers and absent-trigger cases
+
+- Refined the section 50(1) model to name the majority threshold explicitly as a majority of the total Assembly membership, not merely votes cast. The mandatory presidential dissolution route remains conjunctive: a qualifying resolution, more than half of total membership supporting it, and at least three years since election.
+- Added two compliant non-trigger countermodels: a majority resolution before three years, and exactly half the total membership even after three years. These demonstrate that neither incomplete condition activates the subsection's mandatory duty, without claiming to exclude other constitutional dissolution routes.
+- Added a section 50(2) countermodel showing that a presidential vacancy alone, without failure to elect a new President within 30 days, does not activate the Acting President's mandatory dissolution duty.
+- Updated all affected section 50 audit rows, remediation-queue rows and Chapter 4 checker guards. The source-text model still leaves calendar computation, valid membership denominator, vacancy commencement and election procedure external.
+- Code commit: `1ab3bf64c4d964fb20139087f1bdb9bfcee9a0e1`; audit `5b4ffd91418091b190b9d2554b8037b3915cc822`; queue `2e6adef9c5b86c46b70bf198667c45c56a512e41`; checker `6a1591f4242d9b9820251109d9ecb0683370d128`. Exact-head CI pending.
