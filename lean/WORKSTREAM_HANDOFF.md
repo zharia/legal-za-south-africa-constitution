@@ -572,3 +572,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 35(1)(e) now requires one of three first-appearance outcomes for every arrested person; (f) requires release when interests of justice permit and reasonableness of every imposed condition. Added countermodels/boundary witnesses and synchronized audit, queue and checker. Code `ca3266544b4c8daf162e281108e59f33df1694f0`; audit `49c185c2f06873a36aa3e102d55f995cbf105681`; queue `2b2eb50c1b7d0d3929d24bdbe755c12bac8fa301`; checker `e40fbc47d608f726bc8d26729a2a823234f85fee`. Exact-head CI pending.
+
+
+- Section 35(2)(a)–(b) now expressly covers all detained persons, including sentenced prisoners: prompt notice of detention reasons; legal-practitioner choice and consultation; prompt notice of that right. Added countermodels for delayed notice, denied choice and denied consultation. Code `041d2bd643665a54fd292ed9e7299f9f1f61740c`; audit `b044f47e524cd31d892291f8c23d4fb590e2e46c`; queue `df68144c14544692fc229af1217ce46661b8bc1c`; checker `8f62c852085074ff1f08f035c12ab3b1b940c9a5`. Exact-head CI pending.
