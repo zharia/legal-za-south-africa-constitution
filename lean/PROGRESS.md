@@ -6962,3 +6962,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Section 64(6) now separates the Council's authority to remove the Chairperson or a Deputy Chairperson from the actual exercise of that authority. A constructive witness establishes that neither removal need occur for the constitutional permission to be correctly represented.
 - Section 64(7) already constrained any additional presiding-officer election to a delegate, Council rules/orders and an assistance function. Added a no-election witness to make clear that the power is permissive and its non-exercise is not a breach.
 - Updated clause audit and remediation queue for 64(6)–(7), and added checker guards requiring the permission/non-exercise proofs. Code `73950bf5ffeb3304ea4d0f927df9454cfd5a004e`; audit `cf3ca5bec6d3308059d7eb30edea2fbafce68258`; queue `ba9450e21e9d463b107b07bfa2152707559076f0`; checker `4b7f8a5e18bb3c35b6d77ff9d522d86ced4768fc`. Exact-head CI pending.
+
+
+## Section 67 generated-index accounting correction
+
+- The first aggregate-checker adjustment was incomplete: the failure came from `generate-clause-coverage.py`, which independently enforces the 1,579 numbered-clause total before generating the index. It also counted the special section 67 paragraph as numbered. Updated the generator to exclude only the exact section 67 source span from the numbered index while requiring that it remain separately audited exactly once. The checker-side equivalent is already in place.
+- Generator commit: `66813d814ac04c2f47a4fbd3894ea4c0e54a42f5`. Exact-head CI pending; previous aggregate failures remain failures, not verification.
