@@ -471,3 +471,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 76 mediation outcomes now distinguish all three agreed versions for both originating Houses, with route-specific passage, lapse and fallback conditions. Corrected the section 76(2)(g) Assembly-amended version to be a valid route; the result of Council non-passage there remains explicitly open rather than invented. Code `a9a07bb235242bb93deaf03abec20250e80b4e4d`; audit `34f4023db04a3464c99162e01b42279432815bdc`; queue `becbd3bc742c956d1fad81e58f064a310422d623`; checker `0680a66220d116621f1250fce3ef8d4118663915`. Exact-head CI pending.
+
+
+- Section 76 outcome predicate syntax: removed a surplus closing parenthesis in `Section76BillMediation.valid`; the subsequent Lean projection errors were parser fallout. Code `24589b32efcb954760edc0369af45ae3b75b5d7d`; exact-head CI pending.
