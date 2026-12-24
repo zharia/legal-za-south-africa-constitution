@@ -5356,29 +5356,66 @@ theorem section33_efficiency_requirement_is_mandatory :
   intro h
   exact h.2.2.2
 
-/-- Section 34: access to a fair public hearing before a court or, where
-appropriate, an independent and impartial tribunal or forum. -/
+/-- Section 34's alternative decision-maker rule. A court is an
+independent route; another tribunal or forum is available only where
+appropriate and where it is both independent and impartial. -/
+structure Section34DecisionRoute where
+  hearingBeforeCourt : Prop
+  hearingBeforeOtherBody : Prop
+  otherBodyIsAppropriate : Prop
+  otherBodyIsIndependent : Prop
+  otherBodyIsImpartial : Prop
+
+def Section34DecisionRoute.qualifying : Prop :=
+  hearingBeforeCourt ∨
+    (hearingBeforeOtherBody ∧ otherBodyIsAppropriate ∧
+      otherBodyIsIndependent ∧ otherBodyIsImpartial)
+
+/-- A source-bounded record for a particular section 34 dispute. The fair
+public hearing and decision-maker route are triggered only for a dispute
+resolvable by application of law. -/
 structure AccessToCourtsRight where
   disputeResolvableByLaw : Prop
   fairPublicHearing : Prop
-  heardByCourtOrAppropriateIndependentImpartialBody : Prop
+  decisionRoute : Section34DecisionRoute
 
 def AccessToCourtsRight.guaranteed (r : AccessToCourtsRight) : Prop :=
-  r.disputeResolvableByLaw → r.fairPublicHearing ∧
-  r.heardByCourtOrAppropriateIndependentImpartialBody
+  r.disputeResolvableByLaw →
+    r.fairPublicHearing ∧ r.decisionRoute.qualifying
 
-/-- Section 34: everyone has access to a fair public hearing for a dispute
-capable of resolution by application of law. The decision-maker alternative
-is represented separately from the universal holder. -/
+/-- Universal holder/dispute model. The legal-resolvability trigger, fair
+public hearing, court route and qualified alternative forum route remain
+separate predicates, rather than being hidden in one opaque Boolean. -/
 structure Section34UniversalAccessToCourtsEntitlement
     (Person Dispute : Type) where
   disputeResolvableByLaw : Dispute → Prop
   fairPublicHearing : Person → Dispute → Prop
-  heardByCourtOrAppropriateIndependentImpartialBody : Person → Dispute → Prop
+  hearingBeforeCourt : Person → Dispute → Prop
+  hearingBeforeOtherBody : Person → Dispute → Prop
+  otherBodyIsAppropriate : Person → Dispute → Prop
+  otherBodyIsIndependent : Person → Dispute → Prop
+  otherBodyIsImpartial : Person → Dispute → Prop
   everyoneHasFairPublicHearing :
     ∀ person dispute, disputeResolvableByLaw dispute →
       fairPublicHearing person dispute ∧
-      heardByCourtOrAppropriateIndependentImpartialBody person dispute
+      (hearingBeforeCourt person dispute ∨
+        (hearingBeforeOtherBody person dispute ∧
+          otherBodyIsAppropriate person dispute ∧
+          otherBodyIsIndependent person dispute ∧
+          otherBodyIsImpartial person dispute))
+
+def Section34UniversalAccessToCourtsEntitlement.atPersonAndDispute
+    {Person Dispute : Type}
+    (right : Section34UniversalAccessToCourtsEntitlement Person Dispute)
+    (person : Person) (dispute : Dispute) : AccessToCourtsRight :=
+  { disputeResolvableByLaw := right.disputeResolvableByLaw dispute
+    fairPublicHearing := right.fairPublicHearing person dispute
+    decisionRoute :=
+      { hearingBeforeCourt := right.hearingBeforeCourt person dispute
+        hearingBeforeOtherBody := right.hearingBeforeOtherBody person dispute
+        otherBodyIsAppropriate := right.otherBodyIsAppropriate person dispute
+        otherBodyIsIndependent := right.otherBodyIsIndependent person dispute
+        otherBodyIsImpartial := right.otherBodyIsImpartial person dispute } }
 
 theorem section34_everyone_has_fair_public_hearing_for_legal_dispute
     {Person Dispute : Type}
@@ -5386,8 +5423,99 @@ theorem section34_everyone_has_fair_public_hearing_for_legal_dispute
     (person : Person) (dispute : Dispute)
     (hResolvable : right.disputeResolvableByLaw dispute) :
     right.fairPublicHearing person dispute ∧
-      right.heardByCourtOrAppropriateIndependentImpartialBody person dispute :=
+      (right.hearingBeforeCourt person dispute ∨
+        (right.hearingBeforeOtherBody person dispute ∧
+          right.otherBodyIsAppropriate person dispute ∧
+          right.otherBodyIsIndependent person dispute ∧
+          right.otherBodyIsImpartial person dispute)) :=
   right.everyoneHasFairPublicHearing person dispute hResolvable
+
+theorem section34_universal_model_instantiates_dispute_record
+    {Person Dispute : Type}
+    (right : Section34UniversalAccessToCourtsEntitlement Person Dispute)
+    (person : Person) (dispute : Dispute) :
+    (right.atPersonAndDispute person dispute).guaranteed := by
+  change right.disputeResolvableByLaw dispute →
+    right.fairPublicHearing person dispute ∧
+      (right.hearingBeforeCourt person dispute ∨
+        (right.hearingBeforeOtherBody person dispute ∧
+          right.otherBodyIsAppropriate person dispute ∧
+          right.otherBodyIsIndependent person dispute ∧
+          right.otherBodyIsImpartial person dispute))
+  exact right.everyoneHasFairPublicHearing person dispute
+
+theorem section34_court_route_does_not_require_alternative_forum
+    (r : Section34DecisionRoute)
+    (hCourt : r.hearingBeforeCourt) :
+    r.qualifying := Or.inl hCourt
+
+theorem section34_other_forum_requires_appropriateness_independence_and_impartiality
+    (r : Section34DecisionRoute) (h : r.qualifying)
+    (hNoCourt : ¬ r.hearingBeforeCourt) :
+    r.hearingBeforeOtherBody ∧ r.otherBodyIsAppropriate ∧
+      r.otherBodyIsIndependent ∧ r.otherBodyIsImpartial := by
+  rcases h with hCourt | hOther
+  · exact False.elim (hNoCourt hCourt)
+  · exact hOther
+
+/-- Countermodel: an alternative forum which is not independent cannot
+satisfy section 34, even if it is appropriate and impartial. -/
+def section34_nonindependent_forum_countermodel : AccessToCourtsRight where
+  disputeResolvableByLaw := True
+  fairPublicHearing := True
+  decisionRoute :=
+    { hearingBeforeCourt := False
+      hearingBeforeOtherBody := True
+      otherBodyIsAppropriate := True
+      otherBodyIsIndependent := False
+      otherBodyIsImpartial := True }
+
+theorem section34_nonindependent_forum_is_not_qualifying :
+    ¬ section34_nonindependent_forum_countermodel.guaranteed := by
+  intro h
+  rcases h True.intro with ⟨_, hRoute⟩
+  rcases hRoute with hCourt | ⟨_, _, hIndependent, _⟩
+  · exact hCourt
+  · exact hIndependent
+
+/-- Countermodel: a tribunal/forum is not a constitutional alternative
+where it is not appropriate, notwithstanding independence and impartiality. -/
+def section34_inappropriate_forum_countermodel : AccessToCourtsRight where
+  disputeResolvableByLaw := True
+  fairPublicHearing := True
+  decisionRoute :=
+    { hearingBeforeCourt := False
+      hearingBeforeOtherBody := True
+      otherBodyIsAppropriate := False
+      otherBodyIsIndependent := True
+      otherBodyIsImpartial := True }
+
+theorem section34_inappropriate_forum_is_not_qualifying :
+    ¬ section34_inappropriate_forum_countermodel.guaranteed := by
+  intro h
+  rcases h True.intro with ⟨_, hRoute⟩
+  rcases hRoute with hCourt | ⟨_, hAppropriate, _, _⟩
+  · exact hCourt
+  · exact hAppropriate
+
+/-- Countermodel: a tribunal/forum must be impartial as well as independent. -/
+def section34_partial_forum_countermodel : AccessToCourtsRight where
+  disputeResolvableByLaw := True
+  fairPublicHearing := True
+  decisionRoute :=
+    { hearingBeforeCourt := False
+      hearingBeforeOtherBody := True
+      otherBodyIsAppropriate := True
+      otherBodyIsIndependent := True
+      otherBodyIsImpartial := False }
+
+theorem section34_partial_forum_is_not_qualifying :
+    ¬ section34_partial_forum_countermodel.guaranteed := by
+  intro h
+  rcases h True.intro with ⟨_, hRoute⟩
+  rcases hRoute with hCourt | ⟨_, _, _, hImpartial⟩
+  · exact hCourt
+  · exact hImpartial
 
 /-- The section 35(1) and (2) arrest/detention guarantees are itemised without
 collapsing the different procedural stages. -/
