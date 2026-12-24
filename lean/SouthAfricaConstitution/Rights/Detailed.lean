@@ -3104,12 +3104,19 @@ structure EnvironmentalRight where
   environmentProtectedForFutureGenerations : Prop
   reasonableLegislativeMeasures : List EnvironmentalMeasure
   reasonableOtherMeasures : List EnvironmentalMeasure
+  /-- These are explicit interpretive/evidential inputs. A measure is not
+  deemed reasonable merely because it appears in a list or is labelled as
+  reasonable by the model. -/
+  legislativeMeasuresAreReasonable : Prop
+  otherMeasuresAreReasonable : Prop
   economicAndSocialDevelopmentJustifiablyPromoted : Prop
 
 def EnvironmentalRight.guaranteed (r : EnvironmentalRight) : Prop :=
   r.environmentNotHarmfulToHealthOrWellbeing ∧
   r.environmentProtectedForPresentGenerations ∧
   r.environmentProtectedForFutureGenerations ∧
+  r.legislativeMeasuresAreReasonable ∧
+  r.otherMeasuresAreReasonable ∧
   r.reasonableLegislativeMeasures ≠ [] ∧
   r.reasonableOtherMeasures ≠ [] ∧
   (∀ m, m ∈ section24EnvironmentalMeasures →
@@ -3139,11 +3146,21 @@ theorem section24_everyone_has_right_to_environment_protected_for_present_and_fu
     right.rightToEnvironmentProtectedForPresentAndFutureGenerations person :=
   (right.universalRights person).2
 
+/-- Section 24(b) requires both forms of measures, and their
+reasonableness remains an explicit premise rather than a label-based
+inference. -/
 theorem section24_environmental_right_uses_both_measure_forms
     (right : EnvironmentalRight) (h : right.guaranteed) :
     right.reasonableLegislativeMeasures ≠ [] ∧
       right.reasonableOtherMeasures ≠ [] := by
-  rcases h with ⟨_, _, _, hLegislative, hOther, _, _⟩
+  rcases h with ⟨_, _, _, _, _, hLegislative, hOther, _, _⟩
+  exact ⟨hLegislative, hOther⟩
+
+theorem section24_b_requires_reasonable_legislative_and_other_measures
+    (right : EnvironmentalRight) (h : right.guaranteed) :
+    right.legislativeMeasuresAreReasonable ∧
+      right.otherMeasuresAreReasonable := by
+  rcases h with ⟨_, _, _, hLegislative, hOther, _, _, _, _⟩
   exact ⟨hLegislative, hOther⟩
 
 theorem section24_environmental_right_covers_all_three_measure_aims
@@ -3151,13 +3168,43 @@ theorem section24_environmental_right_covers_all_three_measure_aims
     ∀ measure, measure ∈ section24EnvironmentalMeasures →
       measure ∈ right.reasonableLegislativeMeasures ∨
         measure ∈ right.reasonableOtherMeasures := by
-  rcases h with ⟨_, _, _, _, _, hMeasures, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, hMeasures, _⟩
   exact hMeasures
+
+theorem section24_b_requires_pollution_prevention
+    (right : EnvironmentalRight) (h : right.guaranteed) :
+    EnvironmentalMeasure.preventPollutionAndEcologicalDegradation ∈
+      right.reasonableLegislativeMeasures ∨
+    EnvironmentalMeasure.preventPollutionAndEcologicalDegradation ∈
+      right.reasonableOtherMeasures :=
+  section24_environmental_right_covers_all_three_measure_aims right h
+    .preventPollutionAndEcologicalDegradation
+    (by simp [section24EnvironmentalMeasures])
+
+theorem section24_b_requires_conservation
+    (right : EnvironmentalRight) (h : right.guaranteed) :
+    EnvironmentalMeasure.promoteConservation ∈
+      right.reasonableLegislativeMeasures ∨
+    EnvironmentalMeasure.promoteConservation ∈
+      right.reasonableOtherMeasures :=
+  section24_environmental_right_covers_all_three_measure_aims right h
+    .promoteConservation
+    (by simp [section24EnvironmentalMeasures])
+
+theorem section24_b_requires_ecologically_sustainable_development_and_resource_use
+    (right : EnvironmentalRight) (h : right.guaranteed) :
+    EnvironmentalMeasure.secureEcologicallySustainableDevelopmentAndResourceUse ∈
+      right.reasonableLegislativeMeasures ∨
+    EnvironmentalMeasure.secureEcologicallySustainableDevelopmentAndResourceUse ∈
+      right.reasonableOtherMeasures :=
+  section24_environmental_right_covers_all_three_measure_aims right h
+    .secureEcologicallySustainableDevelopmentAndResourceUse
+    (by simp [section24EnvironmentalMeasures])
 
 theorem section24_ecologically_sustainable_development_retains_justifiable_development_qualification
     (right : EnvironmentalRight) (h : right.guaranteed) :
     right.economicAndSocialDevelopmentJustifiablyPromoted := by
-  rcases h with ⟨_, _, _, _, _, _, hDevelopment⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, hDevelopment⟩
   exact hDevelopment
 
 theorem section24_sustainable_development_measure_retains_justifiable_development_qualification
@@ -3167,10 +3214,112 @@ theorem section24_sustainable_development_measure_retains_justifiable_developmen
      EnvironmentalMeasure.secureEcologicallySustainableDevelopmentAndResourceUse ∈
       right.reasonableOtherMeasures) ∧
       right.economicAndSocialDevelopmentJustifiablyPromoted := by
-  rcases h with ⟨_, _, _, _, _, hMeasures, hDevelopment⟩
+  rcases h with ⟨_, _, _, _, _, _, _, hMeasures, hDevelopment⟩
   exact ⟨hMeasures
     .secureEcologicallySustainableDevelopmentAndResourceUse
     (by simp [section24EnvironmentalMeasures]), hDevelopment⟩
+
+/-- A section 24(b) model that omits legislative measures cannot satisfy the
+constitutional implementation form, even if it includes other measures. -/
+def section24_omits_legislative_measures : EnvironmentalRight where
+  environmentNotHarmfulToHealthOrWellbeing := True
+  environmentProtectedForPresentGenerations := True
+  environmentProtectedForFutureGenerations := True
+  reasonableLegislativeMeasures := []
+  reasonableOtherMeasures := section24EnvironmentalMeasures
+  legislativeMeasuresAreReasonable := True
+  otherMeasuresAreReasonable := True
+  economicAndSocialDevelopmentJustifiablyPromoted := True
+
+theorem section24_legislative_measures_are_required :
+    ¬ section24_omits_legislative_measures.guaranteed := by
+  intro h
+  rcases h with ⟨_, _, _, _, _, hLegislative, _, _, _⟩
+  simp [section24_omits_legislative_measures] at hLegislative
+
+/-- A section 24(b) model that omits other measures cannot satisfy the
+constitutional implementation form, even if it includes legislative measures. -/
+def section24_omits_other_measures : EnvironmentalRight where
+  environmentNotHarmfulToHealthOrWellbeing := True
+  environmentProtectedForPresentGenerations := True
+  environmentProtectedForFutureGenerations := True
+  reasonableLegislativeMeasures := section24EnvironmentalMeasures
+  reasonableOtherMeasures := []
+  legislativeMeasuresAreReasonable := True
+  otherMeasuresAreReasonable := True
+  economicAndSocialDevelopmentJustifiablyPromoted := True
+
+theorem section24_other_measures_are_required :
+    ¬ section24_omits_other_measures.guaranteed := by
+  intro h
+  rcases h with ⟨_, _, _, _, _, _, hOther, _, _⟩
+  simp [section24_omits_other_measures] at hOther
+
+/-- Omitting pollution prevention from both measure forms violates section
+24(b), even if conservation and sustainable development are addressed. -/
+def section24_omits_pollution_prevention : EnvironmentalRight where
+  environmentNotHarmfulToHealthOrWellbeing := True
+  environmentProtectedForPresentGenerations := True
+  environmentProtectedForFutureGenerations := True
+  reasonableLegislativeMeasures :=
+    [.promoteConservation, .secureEcologicallySustainableDevelopmentAndResourceUse]
+  reasonableOtherMeasures :=
+    [.promoteConservation, .secureEcologicallySustainableDevelopmentAndResourceUse]
+  legislativeMeasuresAreReasonable := True
+  otherMeasuresAreReasonable := True
+  economicAndSocialDevelopmentJustifiablyPromoted := True
+
+theorem section24_pollution_prevention_is_required :
+    ¬ section24_omits_pollution_prevention.guaranteed := by
+  intro h
+  rcases h with ⟨_, _, _, _, _, _, _, hMeasures, _⟩
+  have hMissing := hMeasures .preventPollutionAndEcologicalDegradation
+    (by simp [section24EnvironmentalMeasures])
+  simp [section24_omits_pollution_prevention] at hMissing
+
+/-- Omitting conservation from both measure forms violates section 24(b),
+even if the other two measure aims are addressed. -/
+def section24_omits_conservation : EnvironmentalRight where
+  environmentNotHarmfulToHealthOrWellbeing := True
+  environmentProtectedForPresentGenerations := True
+  environmentProtectedForFutureGenerations := True
+  reasonableLegislativeMeasures :=
+    [.preventPollutionAndEcologicalDegradation, .secureEcologicallySustainableDevelopmentAndResourceUse]
+  reasonableOtherMeasures :=
+    [.preventPollutionAndEcologicalDegradation, .secureEcologicallySustainableDevelopmentAndResourceUse]
+  legislativeMeasuresAreReasonable := True
+  otherMeasuresAreReasonable := True
+  economicAndSocialDevelopmentJustifiablyPromoted := True
+
+theorem section24_conservation_is_required :
+    ¬ section24_omits_conservation.guaranteed := by
+  intro h
+  rcases h with ⟨_, _, _, _, _, _, _, hMeasures, _⟩
+  have hMissing := hMeasures .promoteConservation
+    (by simp [section24EnvironmentalMeasures])
+  simp [section24_omits_conservation] at hMissing
+
+/-- Omitting sustainable development and natural-resource use from both
+measure forms violates section 24(b), even if the other two aims are met. -/
+def section24_omits_sustainable_development : EnvironmentalRight where
+  environmentNotHarmfulToHealthOrWellbeing := True
+  environmentProtectedForPresentGenerations := True
+  environmentProtectedForFutureGenerations := True
+  reasonableLegislativeMeasures :=
+    [.preventPollutionAndEcologicalDegradation, .promoteConservation]
+  reasonableOtherMeasures :=
+    [.preventPollutionAndEcologicalDegradation, .promoteConservation]
+  legislativeMeasuresAreReasonable := True
+  otherMeasuresAreReasonable := True
+  economicAndSocialDevelopmentJustifiablyPromoted := True
+
+theorem section24_sustainable_development_is_required :
+    ¬ section24_omits_sustainable_development.guaranteed := by
+  intro h
+  rcases h with ⟨_, _, _, _, _, _, _, hMeasures, _⟩
+  have hMissing := hMeasures .secureEcologicallySustainableDevelopmentAndResourceUse
+    (by simp [section24EnvironmentalMeasures])
+  simp [section24_omits_sustainable_development] at hMissing
 
 /-- Section 25(1)–(3): deprivation, expropriation and compensation are
 separate legal questions. -/
