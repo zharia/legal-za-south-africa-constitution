@@ -7176,3 +7176,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - CI showed the injectivity countermodel needed the equality goal stated before applying the injectivity hypothesis (its arguments are implicit). The four-vote countermodel's list-filter cardinality was also better proved directly as a closed computation, then contradicted arithmetically; the proof no longer depends on broad simplifier reduction of the whole validity record.
 - Corrective code commit: `e054f644f18746fa84ae14850a953f3cd61900d9`. Exact-head CI pending.
+
+
+## Section 65 proof tactic portability correction
+
+- The next CI run isolated a tooling portability issue: this project imports Lean core, not Mathlib, so `norm_num` is unavailable. Replaced it with a closed `decide` proof of the impossible inequality (4 \ge 5), then applied that contradiction to the computed four-vote count. No source rule or model predicate changed.
+- Corrective code commit: `2ccd07667940278d816c666a99daae818e4a59bb`. Exact-head CI pending.
