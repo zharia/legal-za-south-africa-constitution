@@ -582,3 +582,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 35(2)(e)–(f): universal dignified-conditions model including the full minimum package and State-expense qualifiers; four distinct visitor categories with communication and visit rights for each existing relationship; negative and boundary countermodels. Code `36c8324d31afa9277a9ecc3219bf9efee5e1f192`; audit `1f95fc77e074181be590890c61f48a2716c22aab`; queue `36cd7fbe0f54fde5b622ad226fb72d2f50fd42f8`; checker `ecb688c00e1f64e5ed4ec7de0517fa1e39659a03`. Exact-head CI pending.
+
+
+- Section 35(2)(c),(d),(f) audit repair: added the required disclosure of continuing section-level model dependencies to each clause assessment and synchronized queue rows. Audit `926588231cd393b54739062466ea8f34b595b530`; queue `43b5cec910a8ccec743ab013fb9267c8033cb702`; exact-head CI pending.
