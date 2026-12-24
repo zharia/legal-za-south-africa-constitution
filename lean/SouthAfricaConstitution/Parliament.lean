@@ -1274,16 +1274,21 @@ must swear or affirm faithfulness to the Republic and obedience to the
 Constitution in accordance with Schedule 2. -/
 structure Section62PermanentDelegateOath where
   beginsPerformingCouncilFunctions : Prop
-  oathOrAffirmationMadeBeforeFunctions : Prop
-  faithfulnessToRepublic : Prop
-  obedienceToConstitution : Prop
+  oathOrAffirmationTime : Nat
+  firstCouncilFunctionTime : Nat
+  swearsFaithfulnessToRepublic : Prop
+  swearsObedienceToConstitution : Prop
+  affirmsFaithfulnessToRepublic : Prop
+  affirmsObedienceToConstitution : Prop
   followsSchedule2 : Prop
 
 def Section62PermanentDelegateOath.valid
     (o : Section62PermanentDelegateOath) : Prop :=
   o.beginsPerformingCouncilFunctions →
-    o.oathOrAffirmationMadeBeforeFunctions ∧
-    o.faithfulnessToRepublic ∧ o.obedienceToConstitution ∧ o.followsSchedule2
+    o.oathOrAffirmationTime < o.firstCouncilFunctionTime ∧
+      ((o.swearsFaithfulnessToRepublic ∧ o.swearsObedienceToConstitution) ∨
+        (o.affirmsFaithfulnessToRepublic ∧ o.affirmsObedienceToConstitution)) ∧
+      o.followsSchedule2
 
 theorem section62_1_nomination_requires_legislature_eligibility
     (e : Section62PermanentDelegateEligibility) (h : e.valid)
@@ -1313,6 +1318,60 @@ theorem section62_4_cessation_has_one_of_five_constitutional_grounds
     (c.absentFromCouncilWithoutPermission ∧
       c.councilRulesPrescribeLossForAbsenceCircumstances) := h
 
+/-- Loss of membership in the nominating party alone does not trigger
+cessation unless that party recalls the permanent delegate. -/
+def section62_4_party_membership_loss_without_recall_countermodel :
+    Section62PermanentDelegateCessation where
+  provincialLegislatureEligibilityLostOtherThanAppointment := False
+  becomesCabinetMember := False
+  provincialLegislatureConfidenceLost := False
+  recalledByNominatingPartyAfterConfidenceLoss := False
+  ceasesMembershipOfNominatingParty := True
+  recalledByNominatingPartyAfterMembershipLoss := False
+  absentFromCouncilWithoutPermission := False
+  councilRulesPrescribeLossForAbsenceCircumstances := False
+
+theorem section62_4_party_membership_loss_without_recall_is_insufficient :
+    ¬ section62_4_party_membership_loss_without_recall_countermodel.valid := by
+  simp [Section62PermanentDelegateCessation.valid,
+    section62_4_party_membership_loss_without_recall_countermodel]
+
+/-- Unauthorised absence alone does not trigger cessation unless Council
+rules prescribe loss of office for the relevant circumstances. -/
+def section62_4_absence_without_rule_countermodel :
+    Section62PermanentDelegateCessation where
+  provincialLegislatureEligibilityLostOtherThanAppointment := False
+  becomesCabinetMember := False
+  provincialLegislatureConfidenceLost := False
+  recalledByNominatingPartyAfterConfidenceLoss := False
+  ceasesMembershipOfNominatingParty := False
+  recalledByNominatingPartyAfterMembershipLoss := False
+  absentFromCouncilWithoutPermission := True
+  councilRulesPrescribeLossForAbsenceCircumstances := False
+
+theorem section62_4_absence_without_rule_is_insufficient :
+    ¬ section62_4_absence_without_rule_countermodel.valid := by
+  simp [Section62PermanentDelegateCessation.valid,
+    section62_4_absence_without_rule_countermodel]
+
+/-- Loss of provincial-legislature eligibility caused by appointment as a
+permanent delegate is expressly excluded from the first cessation ground. -/
+def section62_4_appointment_caused_eligibility_loss_countermodel :
+    Section62PermanentDelegateCessation where
+  provincialLegislatureEligibilityLostOtherThanAppointment := False
+  becomesCabinetMember := False
+  provincialLegislatureConfidenceLost := False
+  recalledByNominatingPartyAfterConfidenceLoss := False
+  ceasesMembershipOfNominatingParty := False
+  recalledByNominatingPartyAfterMembershipLoss := False
+  absentFromCouncilWithoutPermission := False
+  councilRulesPrescribeLossForAbsenceCircumstances := False
+
+theorem section62_4_appointment_caused_eligibility_loss_is_not_a_ground :
+    ¬ section62_4_appointment_caused_eligibility_loss_countermodel.valid := by
+  simp [Section62PermanentDelegateCessation.valid,
+    section62_4_appointment_caused_eligibility_loss_countermodel]
+
 theorem section62_5_vacancies_are_filled_under_national_legislation
     (v : Section62PermanentDelegateVacancy) (h : v.valid)
     (vacancy : v.vacancyExists) :
@@ -1321,9 +1380,51 @@ theorem section62_5_vacancies_are_filled_under_national_legislation
 theorem section62_6_oath_precedes_council_functions_and_tracks_schedule2
     (o : Section62PermanentDelegateOath) (h : o.valid)
     (begins : o.beginsPerformingCouncilFunctions) :
-    o.oathOrAffirmationMadeBeforeFunctions ∧
-      o.faithfulnessToRepublic ∧ o.obedienceToConstitution ∧ o.followsSchedule2 :=
+    o.oathOrAffirmationTime < o.firstCouncilFunctionTime ∧
+      ((o.swearsFaithfulnessToRepublic ∧ o.swearsObedienceToConstitution) ∨
+        (o.affirmsFaithfulnessToRepublic ∧ o.affirmsObedienceToConstitution)) ∧
+      o.followsSchedule2 :=
   h begins
+
+/-- The oath rule applies to every permanent delegate, not only one
+illustrative appointment. -/
+structure Section62UniversalPermanentDelegateOath (Delegate : Type) where
+  oathFor : Delegate → Section62PermanentDelegateOath
+
+def Section62UniversalPermanentDelegateOath.compliant
+    {Delegate : Type}
+    (o : Section62UniversalPermanentDelegateOath Delegate) : Prop :=
+  ∀ delegate, (o.oathFor delegate).valid
+
+theorem section62_6_every_permanent_delegate_takes_oath_before_functions
+    {Delegate : Type}
+    (o : Section62UniversalPermanentDelegateOath Delegate)
+    (h : o.compliant) (delegate : Delegate)
+    (begins : (o.oathFor delegate).beginsPerformingCouncilFunctions) :
+    (o.oathFor delegate).oathOrAffirmationTime <
+      (o.oathFor delegate).firstCouncilFunctionTime :=
+  (h delegate begins).1
+
+/-- Countermodel: a permanent delegate begins NCOP functions before the
+required oath or affirmation is completed. -/
+def section62_6_late_oath_countermodel :
+    Section62UniversalPermanentDelegateOath Unit where
+  oathFor := fun _ =>
+    { beginsPerformingCouncilFunctions := True
+      oathOrAffirmationTime := 2
+      firstCouncilFunctionTime := 1
+      swearsFaithfulnessToRepublic := True
+      swearsObedienceToConstitution := True
+      affirmsFaithfulnessToRepublic := False
+      affirmsObedienceToConstitution := False
+      followsSchedule2 := True }
+
+theorem section62_6_late_oath_is_not_compliant :
+    ¬ section62_6_late_oath_countermodel.compliant := by
+  intro h
+  have hDelegate := h ()
+  simp [Section62PermanentDelegateOath.valid,
+    section62_6_late_oath_countermodel] at hDelegate
 
 /-- Section 63(1): the Council determines its sitting times, durations
 and recess periods. -/
