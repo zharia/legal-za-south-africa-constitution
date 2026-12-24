@@ -6378,3 +6378,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
  audit `80c57457084f0b2ff1c2feb57b2ac52bb59965d7`; queue `34561ee36bf12b9fb509d7085791c212d735b149`; review log `f1bedfa429d25b4c907de7771749b794b2c0fa54`; checker `6dfd44e8faf2983700ed7da9c8d09d7f0c44650c`. Exact-head CI is pending.
 - Separately, section 36's first verification attempt exposed a proposition-decidability proof issue; it was corrected in `ba799d2c7ae2916d1105200e9c5dfb0b3986278e`. Its re-verification is also pending.
+
+
+## 24 December 2026 — Chapter 2, section 38: integrated enforcement and remedy
+
+- Added `Section38GroundedEnforcementCase` to connect the actor-specific standing claim, competent-court route and remedy assessment for the same alleged infringement or threat. A compliant case therefore cannot borrow a remedy assessment from a different allegation.
+- The integrated case preserves all five standing categories and their corresponding capacity facts, requires competent-court access, and requires the selected relief to be necessary to protect and enforce the Constitution and tailored to the case. The declaration-of-rights remedy remains permissive rather than compulsory.
+- Added proof anchors for grounded standing, competent-court access, claim/remedy alignment, and the necessity/tailoring conditions. Updated the parent section 38 audit row, corresponding queue row, targeted review log and checker. The row remains PARTIAL/HISTORICAL_SOURCE_ONLY because standing thresholds, jurisdiction, procedural doctrine, remedial discretion, costs, precedent and facts remain external.
+- Code commit: `2a4eb10c470ba0f93a71dc49e855f2ee5da59318`; audit `ac20379f7c3ba89ae041d4fda7b184c2be2f57d8`; queue `8d8d1eb0bd5fe80dd0cc3e4869d5d9e114bc2e76`; review log `34708245d46378cc9eb41fa2755342477c06e7ce`; checker `38f261ee87a659a22b1cb9091aeeb8f5847d4115`. Exact-head CI is pending.
