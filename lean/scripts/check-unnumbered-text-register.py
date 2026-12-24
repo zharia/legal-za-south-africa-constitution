@@ -151,6 +151,14 @@ def main() -> None:
     require("SouthAfricaConstitution/Parliament.lean", [
         "afterPublicationEntrustedToConstitutionalCourt",
         "section82_requires_constitutional_court_custody",
+        "Section48UniversalAssemblyOath",
+        "Section48UniversalAssemblyOath.compliant",
+        "section48_every_member_takes_oath_before_functions",
+        "section48_late_oath_is_not_compliant",
+        "Section54UniversalParticipation",
+        "Section54UniversalParticipation.compliant",
+        "section54_every_eligible_nonmember_executive_may_participate_without_vote",
+        "section54_cabinet_vote_is_not_compliant",
     ])
     require("SouthAfricaConstitution/Rights/Detailed.lean", [
         "section30_language_claim_does_not_require_cultural_participation",
