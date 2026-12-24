@@ -229,7 +229,9 @@ def main() -> None:
                 fail(f"line {number}: section 24 must have a clause-specific model assessment")
             if "section-level model links" in row["operative_rule_assessment"].lower():
                 fail(f"line {number}: section 24 must not be described as section-level only")
-            required = {"Section24UniversalEnvironmentalEntitlement"}
+            required = set()
+            if row["clause_path"] in {"1", "1.1", "1.2"}:
+                required |= {"Section24UniversalEnvironmentalEntitlement"}
             if row["clause_path"] in {"1", "1.1"}:
                 required |= {"section24_everyone_has_right_to_environment_not_harmful_to_health_or_wellbeing"}
             if row["clause_path"] in {"1", "1.2"}:
