@@ -555,6 +555,48 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 42(6) must preserve mutually exclusive seat alternatives and both section 76 cross-references")
+        if row["section"] == "70" and row["clause_path"] == "1.1":
+            required = {
+                "Section70InternalControlAuthority",
+                "Section70InternalControlAuthority.compliant",
+                "Section70InternalControlExercise",
+                "Section70InternalControlExercise.valid",
+                "section70_1_a_internal_control_authority_is_not_compulsory_exercise",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 70(1)(a) must separate internal-control powers from exercise")
+        if row["section"] == "70" and row["clause_path"] == "1.2":
+            required = {
+                "Section70RuleMakingAuthority",
+                "Section70RuleMakingAuthority.compliant",
+                "section70_1_b_any_rules_made_must_have_all_five_due_regards",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 70(1)(b) must preserve permissive rulemaking and all due-regard subjects")
+        if row["section"] == "70" and row["clause_path"] == "2.1":
+            required = {
+                "Section70UniversalCommitteeRules",
+                "Section70UniversalCommitteeRules.compliant",
+                "section70_2_a_every_committee_has_all_six_rule_dimensions",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 70(2)(a) must preserve all six committee-rule dimensions")
+        if row["section"] == "70" and row["clause_path"] == "2.2":
+            required = {
+                "Section70UniversalProvinceParticipation",
+                "Section70UniversalProvinceParticipation.compliant",
+                "section70_2_b_every_province_participates_consistently_with_democracy",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 70(2)(b) must cover every province and democratic consistency")
+        if row["section"] == "70" and row["clause_path"] == "2.3":
+            required = {
+                "Section70UniversalMinorityParticipation",
+                "Section70UniversalMinorityParticipation.compliant",
+                "section70_2_c_every_represented_minority_party_participates_on_section75_matters",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 70(2)(c) must preserve the section 75 minority-participation trigger")
         if row["section"] == "69" and row["clause_path"] == "1.1":
             required = {
                 "Section69UniversalEvidencePowers",
