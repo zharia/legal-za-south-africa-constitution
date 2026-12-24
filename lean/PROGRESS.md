@@ -6936,3 +6936,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The first checker run after the modal correction correctly rejected a stale audit reference to the superseded mandatory-duty theorem `section63_1_council_controls_sitting_calendar`. Removed that stale anchor from the section 63(1) audit and queue rows; the new discretion-specific theorem anchors remain. This was an audit metadata failure, not yet a verified Lean build.
 - Audit `f366d3ec74153ee8de9db776fc18515022e75b11`; queue `c22d457bf4c61862ff89de16c09b6cc43265d6de`. Exact-head CI pending.
+
+
+## Verification blocker cleanup — section 74 audit anchors
+
+- The Chapter 4 checker advanced past the new section 63 checks and then failed on two stale section 74 audit rows. The model already contained the affected-province approval and assent-referral declarations; rows 74(8) and 74(9) had not been synchronized with them. Restored the exact declaration anchors in both the clause audit and remediation queue.
+- Audit `621c03a6efe9790ee178a904f19dda5dd8d8a8b1`; queue `e6f0bec05570bbbd3957fb9f7a85165ec21a6e83`. Exact-head CI pending. This correction adds no new legal inference; it repairs traceability metadata.
