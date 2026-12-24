@@ -552,3 +552,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 3(2) checker parity: removed `CitizenshipFramework.complete` from the required parent-row declarations, retaining the guard that forbids it from appearing as a substitute for clause-specific fields. Checker `18b36572763723393184e41cde2b36e65d50e0c8`; exact-head CI pending.
+
+
+- Section 3(3) checker parity: removed the broad `CitizenshipFramework.complete` conjunction from the required declaration set; the exact national-legislation duty and acquisition/loss/restoration proofs remain required. Checker `9d28510beac2a949d28c220d087b3c213e5f3427`; exact-head CI pending.
