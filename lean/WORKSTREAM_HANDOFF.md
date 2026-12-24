@@ -359,3 +359,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 58's first typed-material build failed because the new `protectedMaterial` predicate was not unfolded in the derivative-immunity countermodel proof. Corrected its simp set in `07c9597060cb94fd3f000968bf3d8e6dc7e338ff`; exact-head CI pending.
+
+
+- Section 58 checker correction: the primary-immunity proof anchor is now required on clause 1.2.1, not derivative-revelation clause 1.2.2. Checker `00527c9191bac99aea299880551e1d0bd389aada`; exact-head CI pending.
