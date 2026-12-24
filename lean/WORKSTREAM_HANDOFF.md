@@ -537,3 +537,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 3(3) audit anchor corrected to the extractor's canonical unqualified field name `nationalLegislationDuty`; audit/queue/checker synchronized. Audit `65c192f3d6985508a0182a82782cbf285315cda2`; queue `80f08feb2ec4563847986d1977bc11b833ec9d57`; checker `38f6e0d901712bbc7ea9970437a80851fd7aa68e`. Exact-head CI pending.
+
+
+- Section 35(1)(d) now proves promptness, ordinary 48-hour and exceptional first-court-day branches separately, with three countermodels. Audit/queue/checker synchronized. Code `677f1922b51a74cbbbc0d7e9202a390f3570fe64`; audit `34d9a7eaab8cbc1bbdb76131163a3748c512f948`; queue `6b4d47eb6d9318f38b50fadc1ee7e45a3a349ae6`; checker `4169bd37923fb53c02cabc97fe66120ef7fae23b`. Exact-head CI pending.
