@@ -7024,3 +7024,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a power-exercise model separating permissive authority from actual summonses, report requirements and receipt. A constructive witness proves that all these powers can remain unexercised while the authority model is compliant.
 - Updated section 69 parent and clause audit/queue records and added Chapter 4 checker guards for (a), (b) and (d). Remaining gaps include target/interest classification, the content and validity of enabling legislation/rules, service and procedure, evidence, remedies, precedent, and current-law/temporal reconciliation.
 - Code commits: `3a5ba18e691d1a7337cf2b198b4ed79b1465eb20`, `3e10edbd807ea84a0c0d246e8a9a4683828a98a1`, `cd0f8301fdc98ee31858c9401e92ca87001f7bd9`, `80a0a30c9381a83205fc619269fd56ae278b06fe`; audit/queue update committed before checker correction; checker `56201197d5823c5d88ffbd8896fbfcff3f810e8e`. Exact-head CI pending.
+
+
+## Section 69 witness proof correction
+
+- The first build of the new section 69 permissive-power witness failed in the vacuous proof for the disjunctive target class (person OR institution): the proof attempted to eliminate the disjunction as though it were a single False proposition. Replaced that step with case analysis over the two alternatives. No constitutional rule or model scope changed.
+- Corrective code commit: `a47a3e48298b4032655377a9fec3b072cf1c3391`. Exact-head CI pending; earlier runs remain failures.
