@@ -6751,6 +6751,119 @@ def PretrialReleaseEntitlement.compliant
   (r.interestsOfJusticePermitRelease → r.released) ∧
   (r.conditionsImposed → r.conditionsAreReasonable)
 
+/-- Section 35(1)(e): at each arrested person's first court
+appearance, at least one of the three stated outcomes must occur. -/
+structure Section35UniversalFirstAppearanceOutcome (Person : Type) where
+  arrestedForAllegedOffence : Person → Prop
+  firstCourtAppearanceOccurs : Person → Prop
+  charged : Person → Prop
+  reasonForContinuedDetentionGiven : Person → Prop
+  released : Person → Prop
+
+def Section35UniversalFirstAppearanceOutcome.compliant
+    {Person : Type}
+    (o : Section35UniversalFirstAppearanceOutcome Person) : Prop :=
+  ∀ person, o.arrestedForAllegedOffence person →
+    o.firstCourtAppearanceOccurs person →
+      o.charged person ∨
+      o.reasonForContinuedDetentionGiven person ∨
+      o.released person
+
+theorem section35_1_e_every_first_appearance_has_a_required_outcome
+    {Person : Type}
+    (o : Section35UniversalFirstAppearanceOutcome Person)
+    (h : o.compliant) (person : Person)
+    (hArrested : o.arrestedForAllegedOffence person)
+    (hAppearance : o.firstCourtAppearanceOccurs person) :
+    o.charged person ∨
+      o.reasonForContinuedDetentionGiven person ∨
+      o.released person :=
+  h person hArrested hAppearance
+
+def section35_1_e_no_first_appearance_outcome_countermodel :
+    Section35UniversalFirstAppearanceOutcome Unit where
+  arrestedForAllegedOffence := fun _ => True
+  firstCourtAppearanceOccurs := fun _ => True
+  charged := fun _ => False
+  reasonForContinuedDetentionGiven := fun _ => False
+  released := fun _ => False
+
+theorem section35_1_e_one_of_three_outcomes_is_mandatory :
+    ¬ section35_1_e_no_first_appearance_outcome_countermodel.compliant := by
+  simp [Section35UniversalFirstAppearanceOutcome.compliant,
+    section35_1_e_no_first_appearance_outcome_countermodel]
+
+def section35_1_e_no_appearance_no_first_appearance_duty_countermodel :
+    Section35UniversalFirstAppearanceOutcome Unit where
+  arrestedForAllegedOffence := fun _ => True
+  firstCourtAppearanceOccurs := fun _ => False
+  charged := fun _ => False
+  reasonForContinuedDetentionGiven := fun _ => False
+  released := fun _ => False
+
+theorem section35_1_e_outcome_duty_is_triggered_at_first_appearance :
+    section35_1_e_no_appearance_no_first_appearance_duty_countermodel.compliant := by
+  simp [Section35UniversalFirstAppearanceOutcome.compliant,
+    section35_1_e_no_appearance_no_first_appearance_duty_countermodel]
+
+/-- Section 35(1)(f): each arrested person must be released where the
+interests of justice permit; any conditions imposed on that release must be
+reasonable. -/
+structure Section35UniversalPretrialRelease (Person : Type) where
+  arrestedForAllegedOffence : Person → Prop
+  interestsOfJusticePermitRelease : Person → Prop
+  released : Person → Prop
+  conditionsImposed : Person → Prop
+  conditionsAreReasonable : Person → Prop
+
+def Section35UniversalPretrialRelease.compliant
+    {Person : Type} (r : Section35UniversalPretrialRelease Person) : Prop :=
+  ∀ person, r.arrestedForAllegedOffence person →
+    (r.interestsOfJusticePermitRelease person → r.released person) ∧
+    (r.conditionsImposed person → r.conditionsAreReasonable person)
+
+theorem section35_1_f_every_arrested_person_released_when_justice_permits
+    {Person : Type} (r : Section35UniversalPretrialRelease Person)
+    (h : r.compliant) (person : Person)
+    (hArrested : r.arrestedForAllegedOffence person)
+    (hJustice : r.interestsOfJusticePermitRelease person) :
+    r.released person :=
+  (h person hArrested).1 hJustice
+
+theorem section35_1_f_every_imposed_release_condition_is_reasonable
+    {Person : Type} (r : Section35UniversalPretrialRelease Person)
+    (h : r.compliant) (person : Person)
+    (hArrested : r.arrestedForAllegedOffence person)
+    (hCondition : r.conditionsImposed person) :
+    r.conditionsAreReasonable person :=
+  (h person hArrested).2 hCondition
+
+def section35_1_f_interests_permit_but_no_release_countermodel :
+    Section35UniversalPretrialRelease Unit where
+  arrestedForAllegedOffence := fun _ => True
+  interestsOfJusticePermitRelease := fun _ => True
+  released := fun _ => False
+  conditionsImposed := fun _ => False
+  conditionsAreReasonable := fun _ => True
+
+theorem section35_1_f_release_is_required_when_justice_permits :
+    ¬ section35_1_f_interests_permit_but_no_release_countermodel.compliant := by
+  simp [Section35UniversalPretrialRelease.compliant,
+    section35_1_f_interests_permit_but_no_release_countermodel]
+
+def section35_1_f_unreasonable_conditions_countermodel :
+    Section35UniversalPretrialRelease Unit where
+  arrestedForAllegedOffence := fun _ => True
+  interestsOfJusticePermitRelease := fun _ => False
+  released := fun _ => False
+  conditionsImposed := fun _ => True
+  conditionsAreReasonable := fun _ => False
+
+theorem section35_1_f_imposed_conditions_must_be_reasonable :
+    ¬ section35_1_f_unreasonable_conditions_countermodel.compliant := by
+  simp [Section35UniversalPretrialRelease.compliant,
+    section35_1_f_unreasonable_conditions_countermodel]
+
 /-- Section 35(2)(d): the detained person must be able personally to
 challenge detention lawfulness before a court; unlawful detention requires
 release. -/
