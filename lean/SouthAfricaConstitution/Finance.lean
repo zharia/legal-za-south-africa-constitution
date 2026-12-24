@@ -368,7 +368,6 @@ structure TreasuryTransferStopProcedure where
   processCompletedWithin30Days : Prop
   parliamentApprovesStop : Prop
   stopLapsesRetrospectivelyUnlessApproved : Prop
-  renewalRequested : Prop
   renewalDays : Nat
   renewalFollowsSubsection3Process : Prop
   renewalProcessCompletedWithin30Days : Prop
@@ -382,7 +381,6 @@ def TreasuryTransferStopProcedure.valid
   (s.stopActuallyEnforcedImmediately → s.stopDecisionMade) ∧
   (s.parliamentApprovesStop → s.stopDecisionMade) ∧
   (s.parliamentApprovesRenewal →
-    s.renewalRequested ∧
     s.stopDecisionMade ∧
     s.renewalDays ≤ 120 ∧
     s.renewalFollowsSubsection3Process ∧
@@ -416,7 +414,6 @@ def section216_stop_not_immediately_enforced_and_lapsed :
   processCompletedWithin30Days := False
   parliamentApprovesStop := False
   stopLapsesRetrospectivelyUnlessApproved := True
-  renewalRequested := False
   renewalDays := 0
   renewalFollowsSubsection3Process := False
   renewalProcessCompletedWithin30Days := False
@@ -431,11 +428,10 @@ theorem section216_nonapproval_requires_retrospective_lapse :
   simp [TreasuryTransferStopProcedure.valid,
     section216_stop_not_immediately_enforced_and_lapsed]
 
-/-- A request to renew a transfer stop does not compel Parliament to
-grant the renewal. The constitutional process and 120-day limit constrain a
-renewal if Parliament approves it; they do not convert a request into an
-entitlement to approval. -/
-def section216_renewal_requested_but_not_approved :
+/-- Parliament is not obliged to renew an approved transfer stop. If it
+chooses to renew, the constitutional process and 120-day limit constrain that
+renewal. -/
+def section216_initial_stop_not_renewed :
     TreasuryTransferStopProcedure where
   seriousOrPersistentMaterialBreach := True
   treasuryHasPowerToStopTransfer := True
@@ -447,7 +443,6 @@ def section216_renewal_requested_but_not_approved :
   processCompletedWithin30Days := True
   parliamentApprovesStop := True
   stopLapsesRetrospectivelyUnlessApproved := False
-  renewalRequested := True
   renewalDays := 0
   renewalFollowsSubsection3Process := False
   renewalProcessCompletedWithin30Days := False
@@ -455,12 +450,11 @@ def section216_renewal_requested_but_not_approved :
   auditorGeneralReportsBeforeApprovalOrRenewal := True
   provinceGivenOpportunityToAnswerBeforeCommittee := True
 
-theorem section216_renewal_request_does_not_compel_approval :
-    section216_renewal_requested_but_not_approved.valid ∧
-    section216_renewal_requested_but_not_approved.renewalRequested ∧
-    ¬ section216_renewal_requested_but_not_approved.parliamentApprovesRenewal := by
+theorem section216_renewal_is_discretionary :
+    section216_initial_stop_not_renewed.valid ∧
+    ¬ section216_initial_stop_not_renewed.parliamentApprovesRenewal := by
   simp [TreasuryTransferStopProcedure.valid,
-    section216_renewal_requested_but_not_approved]
+    section216_initial_stop_not_renewed]
 
 /-- If Parliament does renew a stop, the renewed period is limited to 120
 days and the subsection (3) process, Auditor-General report and provincial
@@ -468,7 +462,7 @@ hearing requirements apply. -/
 theorem section216_renewal_requires_subsection3_process
     (s : TreasuryTransferStopProcedure) (h : s.valid)
     (hRenewed : s.parliamentApprovesRenewal) :
-    s.renewalRequested ∧ s.stopDecisionMade ∧ s.renewalDays ≤ 120 ∧
+    s.stopDecisionMade ∧ s.renewalDays ≤ 120 ∧
       s.renewalFollowsSubsection3Process ∧
       s.renewalProcessCompletedWithin30Days ∧
       s.auditorGeneralReportsBeforeApprovalOrRenewal ∧
