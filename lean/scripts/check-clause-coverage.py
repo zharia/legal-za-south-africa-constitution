@@ -85,7 +85,7 @@ def main() -> None:
         section67["reconciliation_status"],
     ) != ("67", "en/04.md", "295", "295", "MODEL_SCOPE_RECONCILED"):
         fail("section 67 must remain classified as reconciled unnumbered constitutional text")
-    section67_module = (ROOT / section67["lean_module"]).read_text(encoding="utf-8")
+    section67_module = Path(section67["lean_module"]).read_text(encoding="utf-8")
     for declaration in (
         "Section67UniversalLocalGovernmentParticipation",
         "Section67UniversalLocalGovernmentParticipation.compliant",
