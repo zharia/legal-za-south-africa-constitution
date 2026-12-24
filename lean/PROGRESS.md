@@ -7240,3 +7240,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added three countermodels: an ordinary 49-hour appearance, an exceptional-branch failure to reach the first ordinary court day, and an appearance within the numerical limit that nevertheless fails the independent promptness input. Updated section 35(1), (1)(d), (1)(d)(i) and (1)(d)(ii) audit/queue rows and added a checker guard.
 - The model leaves the reasonableness of promptness and the actual court-hours/calendar facts as external legal/evidential inputs; no invented time rule is substituted for the text.
 - Code commit: `677f1922b51a74cbbbc0d7e9202a390f3570fe64`; audit `34d9a7eaab8cbc1bbdb76131163a3748c512f948`; queue `6b4d47eb6d9318f38b50fadc1ee7e45a3a349ae6`; checker `4169bd37923fb53c02cabc97fe66120ef7fae23b`. Exact-head CI pending.
+
+
+## Cross-chapter CI repair — Chapter 1 citizenship audit scope
+
+- Exact-head Lean CI on `f2573ce25f9f885fba26b6f9dcdfaea354bb4c95` failed in the Chapter 1 audit validator, not in Lean compilation. The section 3(3) audit row carried the parent conjunction `CitizenshipFramework.complete` alongside the exact clause-specific legislative-duty declarations; the validator correctly prohibits substituting the whole conjunction for the clause's own operative field.
+- Removed only that over-broad parent declaration from the section 3(3) clause row and synchronized the matching remediation-queue row. The separately modelled acquisition/loss/restoration legislative obligations and omission countermodels remain recorded.
+- Audit correction: `d26a7ec2ca0ca44e8c099e27b80a13ece0de469e`; queue correction: `780a978388507245a4aedef5fb1ca26ffd4ae432`. New exact-head CI pending.
