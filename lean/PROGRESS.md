@@ -6750,3 +6750,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - The three permitted grounds remain an exhaustive typed enumeration. The two cumulative conditions are now independently enforced by the Chapter 4 checker.
 - Updated the section 51(3) audit row and corresponding remediation-queue row. The provision remains PARTIAL/HISTORICAL_SOURCE_ONLY pending interpretation and evidence of the evaluative grounds, adequacy of rules, venue procedure, review and facts.
 - Code commit: `c7f5d32dcbb2b2a10014a540014830c98eb9eff0`; audit `b6898c3d58e4be3b88784b6d5a547c99f34b057e`; queue `06e5992a82ae8e88fa80587b8f296fca9f15e931`; checker `d7a43917a4ac0ca90efb321cfa679b4391bc043b`. Exact-head CI pending.
+
+
+## Chapter 4 — section 53(2): deciding vote on a tie
+
+- Added a countermodel demonstrating that an equal division of votes cannot be left unresolved: the presiding member must cast the constitutionally required deciding vote.
+- Preserved the distinction between the mandatory tie-breaking vote and the narrow permissive deliberative-vote exception for questions requiring at least two-thirds support of all Assembly members. The existing ordinary-question countermodel remains.
+- Updated the section 53(2) audit and remediation rows and extended the Chapter 4 checker to require the new countermodel/proof anchors. The provision remains PARTIAL/HISTORICAL_SOURCE_ONLY pending procedural and factual interpretation.
+- Code commit: `78dd3f1a6ed02322cac9e01ce9a9b01ea0b45ca4`; audit `705baf38288c7a6ca8c4c84801f80ed518d312e3`; queue `a02244f11407137fe44e01e728284ec66a8fbab6`; checker `73bfbec5faf510859b4a91422a80a0f2369cfa6f`. Exact-head CI pending.
