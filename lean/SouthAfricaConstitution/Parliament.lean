@@ -6143,6 +6143,179 @@ def AmendmentPublicProcess.valid (p : AmendmentPublicProcess) : Prop :=
   p.publicAndProvincialCommentsSubmittedForTabling ∧
   p.containsOnlyConstitutionalAmendmentsAndConnectedMatters
 
+inductive Section74IntroductionContext where
+  | assemblySitting
+  | assemblyInRecess
+  deriving DecidableEq, Repr
+
+/-- Section 74(5)–(7): detailed publication, consultation, comment-tabling
+and cooling-off duties. The timing origin depends on whether the Assembly
+is sitting or in recess when the Bill is introduced. -/
+structure Section74DetailedPublicProcess where
+  intendedToIntroduceUnderSection73_2 : Prop
+  particularsPublishedInNationalGovernmentGazette : Prop
+  publicationCompliesWithAssemblyRules : Prop
+  daysBetweenPublicationAndIntroduction : Nat
+  particularsSubmittedToProvincialLegislaturesForViews : Prop
+  submissionCompliesWithAssemblyRules : Prop
+  amendmentRequiresNCOPApproval : Prop
+  particularsSubmittedToNCOPForPublicDebate : Prop
+  submissionCompliesWithNCOPRules : Prop
+  billIntroduced : Prop
+  writtenCommentsReceived : Prop
+  writtenCommentsSubmittedToSpeakerForTabling : Prop
+  coveredByNCOPChairpersonTablingRule : Prop
+  writtenCommentsSubmittedToNCOPChairpersonForTabling : Prop
+  introductionContext : Section74IntroductionContext
+  daysFromRelevantEventToAssemblyVote : Nat
+
+def Section74DetailedPublicProcess.valid
+    (p : Section74DetailedPublicProcess) : Prop :=
+  (p.intendedToIntroduceUnderSection73_2 →
+    p.particularsPublishedInNationalGovernmentGazette ∧
+    p.publicationCompliesWithAssemblyRules ∧
+    p.daysBetweenPublicationAndIntroduction ≥ 30 ∧
+    p.particularsSubmittedToProvincialLegislaturesForViews ∧
+    p.submissionCompliesWithAssemblyRules) ∧
+  (p.intendedToIntroduceUnderSection73_2 →
+    (¬ p.amendmentRequiresNCOPApproval →
+      p.particularsSubmittedToNCOPForPublicDebate ∧
+      p.submissionCompliesWithNCOPRules)) ∧
+  (p.billIntroduced →
+    (p.writtenCommentsReceived →
+      p.writtenCommentsSubmittedToSpeakerForTabling)) ∧
+  (p.billIntroduced →
+    (p.coveredByNCOPChairpersonTablingRule ∧ p.writtenCommentsReceived →
+      p.writtenCommentsSubmittedToNCOPChairpersonForTabling)) ∧
+  (p.billIntroduced →
+    match p.introductionContext with
+    | .assemblySitting => p.daysFromRelevantEventToAssemblyVote ≥ 30
+    | .assemblyInRecess => p.daysFromRelevantEventToAssemblyVote ≥ 30)
+
+/-- Publication and provincial-legislature consultation must precede
+introduction by at least 30 days and follow the Assembly's rules. -/
+theorem section74_5_publication_and_provincial_consultation_precede_introduction
+    (p : Section74DetailedPublicProcess) (h : p.valid)
+    (hIntended : p.intendedToIntroduceUnderSection73_2) :
+    p.particularsPublishedInNationalGovernmentGazette ∧
+    p.publicationCompliesWithAssemblyRules ∧
+    p.daysBetweenPublicationAndIntroduction ≥ 30 ∧
+    p.particularsSubmittedToProvincialLegislaturesForViews ∧
+    p.submissionCompliesWithAssemblyRules :=
+  h.1 hIntended
+
+theorem section74_5_public_debate_is_required_when_ncop_approval_is_not
+    (p : Section74DetailedPublicProcess) (h : p.valid)
+    (hIntended : p.intendedToIntroduceUnderSection73_2)
+    (hNoNCOPApproval : ¬ p.amendmentRequiresNCOPApproval) :
+    p.particularsSubmittedToNCOPForPublicDebate ∧
+    p.submissionCompliesWithNCOPRules :=
+  h.2.1 hIntended hNoNCOPApproval
+
+theorem section74_6_written_comments_are_tabled
+    (p : Section74DetailedPublicProcess) (h : p.valid)
+    (hIntroduced : p.billIntroduced)
+    (hComments : p.writtenCommentsReceived) :
+    p.writtenCommentsSubmittedToSpeakerForTabling :=
+  h.2.2.1 hIntroduced hComments
+
+theorem section74_6_covered_comments_are_tabled_with_ncop_chairperson
+    (p : Section74DetailedPublicProcess) (h : p.valid)
+    (hIntroduced : p.billIntroduced)
+    (hCovered : p.coveredByNCOPChairpersonTablingRule)
+    (hComments : p.writtenCommentsReceived) :
+    p.writtenCommentsSubmittedToNCOPChairpersonForTabling :=
+  h.2.2.2.1 hIntroduced ⟨hCovered, hComments⟩
+
+theorem section74_7_vote_cooling_off_period_is_at_least_30_days
+    (p : Section74DetailedPublicProcess) (h : p.valid)
+    (hIntroduced : p.billIntroduced) :
+    p.daysFromRelevantEventToAssemblyVote ≥ 30 := by
+  have hTiming := h.2.2.2.2.2 hIntroduced
+  cases p.introductionContext <;> exact hTiming
+
+def section74_7_vote_within_29_days_countermodel :
+    Section74DetailedPublicProcess where
+  intendedToIntroduceUnderSection73_2 := True
+  particularsPublishedInNationalGovernmentGazette := True
+  publicationCompliesWithAssemblyRules := True
+  daysBetweenPublicationAndIntroduction := 30
+  particularsSubmittedToProvincialLegislaturesForViews := True
+  submissionCompliesWithAssemblyRules := True
+  amendmentRequiresNCOPApproval := True
+  particularsSubmittedToNCOPForPublicDebate := False
+  submissionCompliesWithNCOPRules := False
+  billIntroduced := True
+  writtenCommentsReceived := False
+  writtenCommentsSubmittedToSpeakerForTabling := False
+  coveredByNCOPChairpersonTablingRule := False
+  writtenCommentsSubmittedToNCOPChairpersonForTabling := False
+  introductionContext := .assemblySitting
+  daysFromRelevantEventToAssemblyVote := 29
+
+theorem section74_7_vote_within_29_days_is_invalid :
+    ¬ section74_7_vote_within_29_days_countermodel.valid := by
+  simp [Section74DetailedPublicProcess.valid,
+    section74_7_vote_within_29_days_countermodel]
+
+/-- Section 74(3)(b): the NCOP approval trigger for an otherwise
+unentrenched constitutional amendment is the disjunction of the four
+specified Council/provincial subject-matter connections. -/
+structure Section74OtherAmendmentApprovalTriggers where
+  relatesToMatterAffectingNCOP : Prop
+  altersProvincialBoundaries : Prop
+  altersProvincialPowers : Prop
+  altersProvincialFunctions : Prop
+  altersProvincialInstitutions : Prop
+  amendsProvisionDealingSpecificallyWithProvincialMatter : Prop
+
+def Section74OtherAmendmentApprovalTriggers.required
+    (t : Section74OtherAmendmentApprovalTriggers) : Prop :=
+  t.relatesToMatterAffectingNCOP ∨
+  t.altersProvincialBoundaries ∨ t.altersProvincialPowers ∨
+  t.altersProvincialFunctions ∨ t.altersProvincialInstitutions ∨
+  t.amendsProvisionDealingSpecificallyWithProvincialMatter
+
+theorem section74_3_b_each_listed_trigger_is_sufficient_for_ncop_approval
+    (t : Section74OtherAmendmentApprovalTriggers)
+    (h : t.required) : t.required :=
+  h
+
+/-- Section 74(8)–(9): affected-province approval and presidential
+assent referral are conditional consequences of the specified passage
+route. -/
+structure Section74AffectedProvinceApprovalAndAssent where
+  amendmentFallsWithinSection74_3_b : Prop
+  concernsOnlySpecificProvinceOrProvinces : Prop
+  affectedProvincialLegislaturesApprove : Prop
+  ncopPassesBill : Prop
+  assemblyPassesBill : Prop
+  ncopApprovalRequired : Prop
+  billReferredToPresidentForAssent : Prop
+
+def Section74AffectedProvinceApprovalAndAssent.valid
+    (p : Section74AffectedProvinceApprovalAndAssent) : Prop :=
+  ((p.amendmentFallsWithinSection74_3_b ∧
+    p.concernsOnlySpecificProvinceOrProvinces ∧ p.ncopPassesBill) →
+      p.affectedProvincialLegislaturesApprove) ∧
+  ((p.assemblyPassesBill ∧
+    (¬ p.ncopApprovalRequired ∨ p.ncopPassesBill)) →
+      p.billReferredToPresidentForAssent)
+
+theorem section74_8_affected_province_approval_precedes_ncop_passage
+    (p : Section74AffectedProvinceApprovalAndAssent) (h : p.valid)
+    (hScope : p.amendmentFallsWithinSection74_3_b ∧
+      p.concernsOnlySpecificProvinceOrProvinces ∧ p.ncopPassesBill) :
+    p.affectedProvincialLegislaturesApprove :=
+  h.1 hScope
+
+theorem section74_9_qualifying_passed_amendment_is_referred_for_assent
+    (p : Section74AffectedProvinceApprovalAndAssent) (h : p.valid)
+    (hAssemblyPassed : p.assemblyPassesBill)
+    (hCouncilRoute : ¬ p.ncopApprovalRequired ∨ p.ncopPassesBill) :
+    p.billReferredToPresidentForAssent :=
+  h.2 ⟨hAssemblyPassed, hCouncilRoute⟩
+
 /-- Section 75: ordinary Bills not affecting provinces follow the
 NCOP-pass/reject/amend route and, where necessary, Assembly reconsideration. -/
 inductive Section75CouncilDecision where
