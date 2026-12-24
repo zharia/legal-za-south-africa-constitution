@@ -3458,6 +3458,73 @@ theorem section54_non_member_executive_vote_is_prohibited :
   simp [Section54NonMemberExecutiveParticipation.valid,
     section54_non_member_voting_countermodel]
 
+/-- Universal section 54 model. The type parameters range over all
+non-member Cabinet members and non-member Deputy Ministers; participation
+remains permissive, is subject to Assembly rules when exercised, and never
+confers a vote. -/
+structure Section54UniversalParticipation
+    (NonMemberCabinetMember NonMemberDeputyMinister : Type) where
+  presidentMayAttendAndSpeak : Prop
+  presidentParticipationExercised : Prop
+  presidentCompliesWithAssemblyRules : Prop
+  presidentMayVote : Prop
+  cabinetMayAttendAndSpeak : NonMemberCabinetMember → Prop
+  cabinetParticipationExercised : NonMemberCabinetMember → Prop
+  cabinetCompliesWithAssemblyRules : NonMemberCabinetMember → Prop
+  cabinetMayVote : NonMemberCabinetMember → Prop
+  deputyMayAttendAndSpeak : NonMemberDeputyMinister → Prop
+  deputyParticipationExercised : NonMemberDeputyMinister → Prop
+  deputyCompliesWithAssemblyRules : NonMemberDeputyMinister → Prop
+  deputyMayVote : NonMemberDeputyMinister → Prop
+
+def Section54UniversalParticipation.compliant
+    {Cabinet Deputy : Type}
+    (p : Section54UniversalParticipation Cabinet Deputy) : Prop :=
+  p.presidentMayAttendAndSpeak ∧
+    (p.presidentParticipationExercised → p.presidentCompliesWithAssemblyRules) ∧
+    ¬ p.presidentMayVote ∧
+    (∀ member, p.cabinetMayAttendAndSpeak member ∧
+      (p.cabinetParticipationExercised member →
+        p.cabinetCompliesWithAssemblyRules member) ∧
+      ¬ p.cabinetMayVote member) ∧
+    (∀ deputy, p.deputyMayAttendAndSpeak deputy ∧
+      (p.deputyParticipationExercised deputy →
+        p.deputyCompliesWithAssemblyRules deputy) ∧
+      ¬ p.deputyMayVote deputy)
+
+theorem section54_every_eligible_nonmember_executive_may_participate_without_vote
+    {Cabinet Deputy : Type}
+    (p : Section54UniversalParticipation Cabinet Deputy)
+    (h : p.compliant) :
+    (∀ member, p.cabinetMayAttendAndSpeak member ∧
+      ¬ p.cabinetMayVote member) ∧
+    (∀ deputy, p.deputyMayAttendAndSpeak deputy ∧
+      ¬ p.deputyMayVote deputy) :=
+  ⟨fun member => ⟨(h.2.2.2.1 member).1, (h.2.2.2.1 member).2.2⟩,
+   fun deputy => ⟨(h.2.2.2.2 deputy).1, (h.2.2.2.2 deputy).2.2⟩⟩
+
+/-- Countermodel: a non-member Cabinet participant's permission to attend
+and speak cannot be converted into a right to vote. -/
+def section54_cabinet_vote_countermodel :
+    Section54UniversalParticipation Unit Unit where
+  presidentMayAttendAndSpeak := True
+  presidentParticipationExercised := False
+  presidentCompliesWithAssemblyRules := True
+  presidentMayVote := False
+  cabinetMayAttendAndSpeak := fun _ => True
+  cabinetParticipationExercised := fun _ => True
+  cabinetCompliesWithAssemblyRules := fun _ => True
+  cabinetMayVote := fun _ => True
+  deputyMayAttendAndSpeak := fun _ => True
+  deputyParticipationExercised := fun _ => False
+  deputyCompliesWithAssemblyRules := fun _ => True
+  deputyMayVote := fun _ => False
+
+theorem section54_cabinet_vote_is_not_compliant :
+    ¬ section54_cabinet_vote_countermodel.compliant := by
+  simp [Section54UniversalParticipation.compliant,
+    section54_cabinet_vote_countermodel]
+
 structure Section55LegislativeDisposition where
   exercisingLegislativePower : Prop
   legislationBeforeAssembly : Prop
