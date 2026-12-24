@@ -5932,6 +5932,90 @@ theorem section35_every_accused_person_has_each_fair_trial_right
     rights.accusedFairTrialRight right person :=
   rights.everyAccusedPersonHasEachFairTrialRight person hAccused right hListed
 
+/-- Section 35(3)(a): each accused person must be informed of the
+charge with enough detail to answer it. -/
+structure Section35AccusedChargeInformation (Person : Type) where
+  accused : Person → Prop
+  informedOfCharge : Person → Prop
+  chargeHasSufficientDetailToAnswer : Person → Prop
+
+def Section35AccusedChargeInformation.compliant
+    {Person : Type} (n : Section35AccusedChargeInformation Person) : Prop :=
+  ∀ person, n.accused person →
+    n.informedOfCharge person ∧
+    n.chargeHasSufficientDetailToAnswer person
+
+theorem section35_3_a_every_accused_person_receives_sufficient_charge_information
+    {Person : Type} (n : Section35AccusedChargeInformation Person)
+    (h : n.compliant) (person : Person) (hAccused : n.accused person) :
+    n.informedOfCharge person ∧
+      n.chargeHasSufficientDetailToAnswer person :=
+  h person hAccused
+
+def section35_3_a_no_charge_notice_countermodel :
+    Section35AccusedChargeInformation Unit where
+  accused := fun _ => True
+  informedOfCharge := fun _ => False
+  chargeHasSufficientDetailToAnswer := fun _ => True
+
+theorem section35_3_a_charge_notice_is_required :
+    ¬ section35_3_a_no_charge_notice_countermodel.compliant := by
+  simp [Section35AccusedChargeInformation.compliant,
+    section35_3_a_no_charge_notice_countermodel]
+
+def section35_3_a_insufficient_detail_countermodel :
+    Section35AccusedChargeInformation Unit where
+  accused := fun _ => True
+  informedOfCharge := fun _ => True
+  chargeHasSufficientDetailToAnswer := fun _ => False
+
+theorem section35_3_a_charge_detail_must_enable_answer :
+    ¬ section35_3_a_insufficient_detail_countermodel.compliant := by
+  simp [Section35AccusedChargeInformation.compliant,
+    section35_3_a_insufficient_detail_countermodel]
+
+/-- Section 35(3)(b): every accused person must have adequate time and
+adequate facilities to prepare a defence; these are independent requirements. -/
+structure Section35AccusedDefencePreparation (Person : Type) where
+  accused : Person → Prop
+  adequateTimeToPrepareDefence : Person → Prop
+  adequateFacilitiesToPrepareDefence : Person → Prop
+
+def Section35AccusedDefencePreparation.compliant
+    {Person : Type} (p : Section35AccusedDefencePreparation Person) : Prop :=
+  ∀ person, p.accused person →
+    p.adequateTimeToPrepareDefence person ∧
+    p.adequateFacilitiesToPrepareDefence person
+
+theorem section35_3_b_every_accused_person_has_time_and_facilities
+    {Person : Type} (p : Section35AccusedDefencePreparation Person)
+    (h : p.compliant) (person : Person) (hAccused : p.accused person) :
+    p.adequateTimeToPrepareDefence person ∧
+      p.adequateFacilitiesToPrepareDefence person :=
+  h person hAccused
+
+def section35_3_b_inadequate_time_countermodel :
+    Section35AccusedDefencePreparation Unit where
+  accused := fun _ => True
+  adequateTimeToPrepareDefence := fun _ => False
+  adequateFacilitiesToPrepareDefence := fun _ => True
+
+theorem section35_3_b_adequate_time_is_required :
+    ¬ section35_3_b_inadequate_time_countermodel.compliant := by
+  simp [Section35AccusedDefencePreparation.compliant,
+    section35_3_b_inadequate_time_countermodel]
+
+def section35_3_b_inadequate_facilities_countermodel :
+    Section35AccusedDefencePreparation Unit where
+  accused := fun _ => True
+  adequateTimeToPrepareDefence := fun _ => True
+  adequateFacilitiesToPrepareDefence := fun _ => False
+
+theorem section35_3_b_adequate_facilities_are_required :
+    ¬ section35_3_b_inadequate_facilities_countermodel.compliant := by
+  simp [Section35AccusedDefencePreparation.compliant,
+    section35_3_b_inadequate_facilities_countermodel]
+
 
 
 /-- Section 35(4): information required by section 35 must be communicated
