@@ -255,6 +255,18 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 69(1)(c) must constrain each compulsion to a prior requirement and legal authority")
+        if row["section"] == "64" and row["clause_path"] == "1":
+            required = {
+                "Section64PresidingOffice",
+                "Section64UniversalPresidingOfficerElection",
+                "Section64UniversalPresidingOfficerElection.compliant",
+                "section64_1_every_presiding_office_is_filled_by_a_delegate",
+                "section64_1_three_presiding_officers_are_distinct",
+                "section64_1_duplicate_presiding_officer_countermodel",
+                "section64_1_duplicate_presiding_officer_is_noncompliant",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 64(1) must elect three distinct delegate presiding officers")
         if row["section"] == "65" and row["clause_path"] == "1.1":
             required = {
                 "Section65UniversalProvincialVoting",
