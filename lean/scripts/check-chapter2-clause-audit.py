@@ -84,6 +84,7 @@ def main() -> None:
                 or (row["section"] == "16" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4", "2", "2.1", "2.2", "2.3"})
                 or (row["section"] == "19" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "2", "3", "3.1", "3.2"})
                 or (row["section"] == "21" and row["clause_path"] in {"1", "2", "3", "4"})
+                or (row["section"] == "37" and row["clause_path"] in {"6", "8"})
                 or (row["section"] == "23" and row["clause_path"] in {"1", "2", "2.1", "2.2", "2.3", "3", "3.1", "3.2", "4", "4.1", "4.2", "4.3", "5", "6"})
                 or (row["section"] == "24" and row["clause_path"] in {"1", "1.1", "1.2", "1.2.1", "1.2.2", "1.2.3"})
                 or (row["section"] == "25" and row["clause_path"] in {"1", "2", "2.1", "2.2", "3", "3.1", "3.2", "3.3", "3.4", "3.5", "4", "4.1", "4.2", "5", "6", "7", "8", "9"})
@@ -232,6 +233,27 @@ def main() -> None:
         for field in ("operative_rule_assessment", "unresolved_gap"):
             if not row[field].strip():
                 fail(f"line {number}: {field} must not be empty")
+        if row["section"] == "37" and row["clause_path"] == "6":
+            required = {
+                "EmergencyDetentionCase.compliant",
+                "Section37UniversalEmergencyDetentionSafeguards",
+                "section37_6_every_qualifying_detainee_receives_all_safeguards",
+                "section37_6_late_notice_countermodel",
+                "section37_6_late_notice_is_noncompliant",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(6) must preserve the qualifying-detention trigger and cumulative safeguards")
+        if row["section"] == "37" and row["clause_path"] == "8":
+            required = {
+                "Section37DetentionRegime",
+                "Section37DetentionRegime.compliant",
+                "section37_8_exception_requires_binding_ihl_compliance",
+                "section37_8_nonqualifying_person_remains_under_six_and_seven",
+                "section37_8_non_citizen_alone_does_not_trigger_exception",
+                "section37_8_conflict_alone_does_not_trigger_exception",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(8) must require both exception conditions and substitute binding IHL compliance")
         if row["section"] == "36":
             required = {"LimitationAssessment.permitted"}
             if row["clause_path"] == "1":
