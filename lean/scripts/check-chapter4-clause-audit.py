@@ -227,6 +227,31 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 71(1)(b)(ii) must preserve universal causal immunity")
+        if row["section"] == "73":
+            required_by_clause = {
+                "1": {
+                    "Section73UniversalBillIntroduction",
+                    "Section73UniversalBillIntroduction.compliant",
+                    "section73_1_every_bill_may_be_introduced_in_assembly",
+                },
+                "2": {
+                    "section73_2_every_assembly_introduction_has_authorised_introducer",
+                    "section73_2_finance_bill_requires_responsible_finance_minister",
+                    "section73_2_finance_bill_wrong_introducer_countermodel",
+                    "section73_2_finance_bill_wrong_introducer_is_noncompliant",
+                },
+                "2.1": {"section73_2_finance_bill_requires_responsible_finance_minister"},
+                "2.2": {"section73_2_finance_bill_requires_responsible_finance_minister"},
+                "3": {"section73_3_ncop_introduction_permission_is_limited_to_eligible_bills"},
+                "4": {"section73_4_ncop_bill_requires_member_or_committee_introducer"},
+                "5": {
+                    "section73_5_assembly_passage_triggers_ncop_referral_when_required",
+                    "section73_5_council_passage_triggers_assembly_referral",
+                },
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 73 must preserve universal Assembly permission, introducer limits and inter-House referral")
         if row["section"] == "72" and row["clause_path"] == "1":
             required = {
                 "Section72UniversalPublicProcess",
