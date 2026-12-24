@@ -3693,6 +3693,88 @@ theorem section8_two_no_private_duty_outside_applicable_extent
   intro hDuty
   exact hNotApplicable (h.2.2 hDuty)
 
+/-- The full section 8(2) rule over an abstract domain of legal extents.
+For each extent the assessment must consider the nature of the right and
+the nature of the duty imposed by it. A private duty may be imposed only
+within the extent in which the provision is applicable. The extent domain
+is abstract: it may represent a legally relevant aspect, relationship or
+factual context without presupposing a universal unit of application. -/
+structure Section8HorizontalApplicationFramework (Extent : Type) where
+  right : Right
+  holder : Holder
+  dutyBearer : Section8PrivateDutyBearer
+  natureOfRightConsidered : Extent → Prop
+  natureOfDutyConsidered : Extent → Prop
+  applicableToExtent : Extent → Prop
+  dutyImposedToExtent : Extent → Prop
+
+def Section8HorizontalApplicationFramework.compliant
+    {Extent : Type} (a : Section8HorizontalApplicationFramework Extent) : Prop :=
+  ∀ extent : Extent,
+    a.natureOfRightConsidered extent ∧
+    a.natureOfDutyConsidered extent ∧
+    (a.dutyImposedToExtent extent → a.applicableToExtent extent)
+
+/-- The two mandatory section 8(2) interpretive factors are preserved for
+every assessed extent. -/
+theorem section8_two_every_extent_considers_both_natures
+    {Extent : Type} (a : Section8HorizontalApplicationFramework Extent)
+    (h : a.compliant) (extent : Extent) :
+    a.natureOfRightConsidered extent ∧
+    a.natureOfDutyConsidered extent :=
+  ⟨(h extent).1, (h extent).2.1⟩
+
+/-- A duty cannot be imposed on a private person beyond the extent to which
+the right provision is applicable. -/
+theorem section8_two_duty_is_confined_to_applicable_extent
+    {Extent : Type} (a : Section8HorizontalApplicationFramework Extent)
+    (h : a.compliant) (extent : Extent) :
+    a.dutyImposedToExtent extent → a.applicableToExtent extent :=
+  (h extent).2.2
+
+/-- Non-applicability at an extent excludes imposing the private duty at
+that extent. -/
+theorem section8_two_nonapplicable_extent_has_no_private_duty
+    {Extent : Type} (a : Section8HorizontalApplicationFramework Extent)
+    (h : a.compliant) (extent : Extent)
+    (hNotApplicable : ¬ a.applicableToExtent extent) :
+    ¬ a.dutyImposedToExtent extent := by
+  intro hDuty
+  exact hNotApplicable ((h extent).2.2 hDuty)
+
+/-- A private duty imposed outside the applicable extent violates section
+8(2), even if the two interpretive factors have been considered. -/
+def section8_two_duty_outside_applicable_extent : Section8HorizontalApplicationFramework Bool where
+  right := .equality
+  holder := .everyone
+  dutyBearer := .naturalPerson
+  natureOfRightConsidered := fun _ => True
+  natureOfDutyConsidered := fun _ => True
+  applicableToExtent := fun extent => extent = false
+  dutyImposedToExtent := fun _ => True
+
+theorem section8_two_rejects_duty_beyond_applicable_extent :
+    ¬ section8_two_duty_outside_applicable_extent.compliant := by
+  intro h
+  have hOutside := (h true).2.2
+  exact hOutside True.intro
+
+/-- Section 8(2) permits a context in which a private person is not bound:
+the right is not applicable to that extent and no duty is imposed there. -/
+def section8_two_nonapplicable_context : Section8HorizontalApplicationFramework Bool where
+  right := .equality
+  holder := .everyone
+  dutyBearer := .naturalPerson
+  natureOfRightConsidered := fun _ => True
+  natureOfDutyConsidered := fun _ => True
+  applicableToExtent := fun extent => extent = false
+  dutyImposedToExtent := fun extent => extent = false
+
+theorem section8_two_nonapplicable_context_is_compliant :
+    section8_two_nonapplicable_context.compliant := by
+  intro extent
+  cases extent <;> simp [section8_two_nonapplicable_context]
+
 
 -- Ground-scoped Section 9(5) presumption is specified below the Harksen model.
 
