@@ -5730,6 +5730,48 @@ def ProceduralInformationLanguage.compliant
   i.informationRequiredBySection35 →
   i.informationGivenInLanguagePersonUnderstands
 
+/-- Section 35(4) universal model: for every person and every item of
+information required to be given under section 35, communication must be in
+a language that person understands. It does not extend the rule to unrelated
+communications. -/
+structure Section35UniversalInformationLanguage
+    (Person Information : Type) where
+  informationRequiredBySection35 : Person → Information → Prop
+  informationGivenInLanguagePersonUnderstands : Person → Information → Prop
+  everyRequiredItemIsUnderstood :
+    ∀ person information,
+      informationRequiredBySection35 person information →
+        informationGivenInLanguagePersonUnderstands person information
+
+def Section35UniversalInformationLanguage.atPersonAndInformation
+    {Person Information : Type}
+    (rule : Section35UniversalInformationLanguage Person Information)
+    (person : Person) (information : Information) :
+    ProceduralInformationLanguage :=
+  { informationRequiredBySection35 :=
+      rule.informationRequiredBySection35 person information
+    informationGivenInLanguagePersonUnderstands :=
+      rule.informationGivenInLanguagePersonUnderstands person information }
+
+theorem section35_4_universal_rule_instantiates_information_record
+    {Person Information : Type}
+    (rule : Section35UniversalInformationLanguage Person Information)
+    (person : Person) (information : Information) :
+    (rule.atPersonAndInformation person information).compliant := by
+  change rule.informationRequiredBySection35 person information →
+    rule.informationGivenInLanguagePersonUnderstands person information
+  exact rule.everyRequiredItemIsUnderstood person information
+
+def section35_4_missing_understood_language_countermodel :
+    ProceduralInformationLanguage where
+  informationRequiredBySection35 := True
+  informationGivenInLanguagePersonUnderstands := False
+
+theorem section35_4_required_information_must_be_understood :
+    ¬ section35_4_missing_understood_language_countermodel.compliant := by
+  intro h
+  exact h True.intro
+
 structure EvidenceExclusionRule where
   evidenceObtainedInViolationOfBillOfRights : Prop
   admissionWouldRenderTrialUnfair : Prop
@@ -5760,6 +5802,34 @@ theorem section35_evidence_exclusion_administration_of_justice_ground
     (hDetrimental : e.admissionWouldBeDetrimentalToAdministrationOfJustice) :
     e.evidenceIsExcluded :=
   h ⟨hViolation, Or.inr hDetrimental⟩
+
+/-- Countermodel: a Bill of Rights violation is necessary but not sufficient
+for mandatory exclusion under section 35(5); neither unfair-trial effect nor
+detriment to the administration of justice is present here. -/
+def section35_5_no_consequence_countermodel : EvidenceExclusionRule where
+  evidenceObtainedInViolationOfBillOfRights := True
+  admissionWouldRenderTrialUnfair := False
+  admissionWouldBeDetrimentalToAdministrationOfJustice := False
+  evidenceIsExcluded := False
+
+theorem section35_5_violation_alone_does_not_trigger_mandatory_exclusion :
+    section35_5_no_consequence_countermodel.mustExclude := by
+  intro hTrigger
+  rcases hTrigger with ⟨_, hConsequence⟩
+  rcases hConsequence with hUnfair | hDetrimental
+  · exact hUnfair
+  · exact hDetrimental
+
+/-- Both statutory consequences remain independent alternatives: exclusion
+is mandatory if either consequence is established alongside a Bill of Rights
+violation. -/
+theorem section35_5_either_consequence_triggers_exclusion
+    (e : EvidenceExclusionRule) (h : e.mustExclude)
+    (hViolation : e.evidenceObtainedInViolationOfBillOfRights)
+    (hUnfair : e.admissionWouldRenderTrialUnfair ∨
+      e.admissionWouldBeDetrimentalToAdministrationOfJustice) :
+    e.evidenceIsExcluded :=
+  h ⟨hViolation, hUnfair⟩
 
 
 
