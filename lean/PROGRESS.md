@@ -6758,3 +6758,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Preserved the distinction between the mandatory tie-breaking vote and the narrow permissive deliberative-vote exception for questions requiring at least two-thirds support of all Assembly members. The existing ordinary-question countermodel remains.
 - Updated the section 53(2) audit and remediation rows and extended the Chapter 4 checker to require the new countermodel/proof anchors. The provision remains PARTIAL/HISTORICAL_SOURCE_ONLY pending procedural and factual interpretation.
 - Code commit: `78dd3f1a6ed02322cac9e01ce9a9b01ea0b45ca4`; audit `705baf38288c7a6ca8c4c84801f80ed518d312e3`; queue `a02244f11407137fe44e01e728284ec66a8fbab6`; checker `73bfbec5faf510859b4a91422a80a0f2369cfa6f`. Exact-head CI pending.
+
+
+## Section 51 and section 53 exact-head verification
+
+- Exact-head whole-project Lean CI passed on `d7a43917a4ac0ca90efb321cfa679b4391bc043b` (run `51657506465`), covering section 51(3)'s independent ground/rule conditions and the synchronized audit, queue and Chapter 4 checker.
+- Exact-head whole-project Lean CI also passed on `73bfbec5faf510859b4a91422a80a0f2369cfa6f` (run `51657835043`), covering section 53(2)'s mandatory deciding vote on a tie, its countermodel, and the audit/queue/checker updates. Later progress/handoff commits are documentation-only.
