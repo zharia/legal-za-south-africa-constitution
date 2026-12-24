@@ -4678,6 +4678,7 @@ def section58_1_b_missing_deputy_minister_derivative_immunity_countermodel :
 theorem section58_1_b_every_deputy_minister_has_derivative_immunity :
     ¬ section58_1_b_missing_deputy_minister_derivative_immunity_countermodel.compliant := by
   simp [Section58UniversalCausalImmunity.compliant,
+    Section58UniversalCausalImmunity.protectedMaterial,
     section58_1_b_missing_deputy_minister_derivative_immunity_countermodel,
     Section58ProtectedClasses.protected]
 
