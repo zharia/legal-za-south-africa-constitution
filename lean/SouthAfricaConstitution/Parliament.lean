@@ -3815,6 +3815,64 @@ theorem section58_1_b_proceedings_immunity (i : Section58ProceedingsImmunity)
     i.noCivilOrCriminalProceedings ∧ i.noArrestOrImprisonment ∧ i.noDamages ∧
     i.coversAnythingSaidProducedOrSubmitted ∧ i.coversAnythingRevealedAsResult := h
 
+/-- Open-domain causal immunity: every statement, production or submission
+within Assembly/committee proceedings, and every item revealed as a result of
+such material, is covered by each specified immunity category. -/
+structure Section58CausalImmunity (Material : Type) where
+  beneficiariesCovered : Prop
+  parliamentaryMaterial : Material → Prop
+  revealedAsResultOf : Material → Material → Prop
+  immuneFromCivilOrCriminalProceedings : Material → Prop
+  immuneFromArrestOrImprisonment : Material → Prop
+  immuneFromDamages : Material → Prop
+
+def Section58CausalImmunity.compliant
+    {Material : Type} (i : Section58CausalImmunity Material) : Prop :=
+  i.beneficiariesCovered ∧
+  (∀ material, i.parliamentaryMaterial material →
+    i.immuneFromCivilOrCriminalProceedings material ∧
+      i.immuneFromArrestOrImprisonment material ∧
+      i.immuneFromDamages material) ∧
+  (∀ source revelation, i.parliamentaryMaterial source →
+    i.revealedAsResultOf source revelation →
+      i.immuneFromCivilOrCriminalProceedings revelation ∧
+        i.immuneFromArrestOrImprisonment revelation ∧
+        i.immuneFromDamages revelation)
+
+theorem section58_1_b_every_parliamentary_material_is_immune
+    {Material : Type} (i : Section58CausalImmunity Material)
+    (h : i.compliant) (material : Material)
+    (hm : i.parliamentaryMaterial material) :
+    i.immuneFromCivilOrCriminalProceedings material ∧
+      i.immuneFromArrestOrImprisonment material ∧
+      i.immuneFromDamages material :=
+  h.2.1 material hm
+
+theorem section58_1_b_every_derivative_revelation_is_immune
+    {Material : Type} (i : Section58CausalImmunity Material)
+    (h : i.compliant) (source revelation : Material)
+    (hm : i.parliamentaryMaterial source)
+    (hr : i.revealedAsResultOf source revelation) :
+    i.immuneFromCivilOrCriminalProceedings revelation ∧
+      i.immuneFromArrestOrImprisonment revelation ∧
+      i.immuneFromDamages revelation :=
+  h.2.2 source revelation hm hr
+
+def section58_1_b_unprotected_derivative_revelation_countermodel :
+    Section58CausalImmunity Bool where
+  beneficiariesCovered := True
+  parliamentaryMaterial := fun material => material = false
+  revealedAsResultOf := fun source revelation =>
+    source = false ∧ revelation = true
+  immuneFromCivilOrCriminalProceedings := fun material => material = false
+  immuneFromArrestOrImprisonment := fun material => material = false
+  immuneFromDamages := fun material => material = false
+
+theorem section58_1_b_derivative_revelation_must_be_immune :
+    ¬ section58_1_b_unprotected_derivative_revelation_countermodel.compliant := by
+  simp [Section58CausalImmunity.compliant,
+    section58_1_b_unprotected_derivative_revelation_countermodel]
+
 structure Section58AdditionalPrivileges where
   nationalLegislationMayPrescribeOtherPrivilegesAndImmunities : Prop
 
