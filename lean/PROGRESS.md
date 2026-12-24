@@ -6788,3 +6788,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 ## Section 52(1) exact-head verification result
 
 - Exact-head whole-project Lean CI passed on `57ac7f0ec4bcc2f844497d12c88012791d479e7d` (run `51658352706`). The run built all Lean targets and passed the Chapter 4 audit guard with the split Speaker/Deputy Speaker duties, member-eligibility proofs, omission/external-member countermodels, synchronized audit and queue.
+
+
+## Chapter 4 — section 58(1): universal speech and immunity beneficiaries
+
+- Added a typed beneficiary-class model for Cabinet members, Deputy Ministers and National Assembly members. Section 58(1)(a) now quantifies qualified speech freedom over every individual in each named class, separately for the Assembly and its committees.
+- Section 58(1)(b) now quantifies each specified immunity—civil/criminal proceedings, arrest/imprisonment and damages—over every protected individual and every item of parliamentary material. The causal extension is also universally participant-indexed: each revelation resulting from protected material is covered for each beneficiary.
+- Added countermodels for omission of a Deputy Minister from speech protection and from derivative immunity. Updated the parent and clause-level section 58 audit rows, matching queue rows, and Chapter 4 checker.
+- Code commit: `77c079ed75add4da9bf7a6462decd40d89e179e8`; audit commits `420c43dfbf742a469ac8eb5bf3c7721a32a338aa`, `e598d10c26d54d0df08d9df56115b869b39fa02f`; queue commits `2ec32e8f347f2c9e50e5ad9c0462795780640b7d`, `e52c28f8c2383e2b16217c632eb90fd82afb1fca`; checker `cbc748caaa49e16478266b3d9cc0404dc265ad76`. Exact-head CI pending.
