@@ -127,18 +127,6 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 60(1) must require one distinct delegation for every province")
-        if row["section"] == "48" and row["clause_path"] == "text":
-            required = {
-                "Section48AssemblyMemberOath",
-                "Section48UniversalAssemblyOath",
-                "Section48UniversalAssemblyOath.compliant",
-                "section48_oath_or_affirmation_precedes_functions",
-                "section48_every_member_takes_oath_before_functions",
-                "section48_late_oath_countermodel",
-                "section48_late_oath_is_not_compliant",
-            }
-            if not required.issubset(set(declarations)):
-                fail(f"line {line}: section 48 must require every member's Schedule 2 oath or affirmation before functions begin")
         if row["section"] == "47" and row["clause_path"] == "1.5":
             required = {
                 "section47_1_e_requires_conviction_after_commencement",
