@@ -5655,7 +5655,9 @@ theorem section69_1_permissive_powers_need_not_be_exercised :
       exact False.elim hPerson
     · constructor
       · intro target hTarget
-        cases hTarget
+        rcases hTarget with hPerson | hInstitution
+        · exact False.elim hPerson
+        · exact False.elim hInstitution
       · intro target kind hInterested
         exact False.elim hInterested
   · constructor
