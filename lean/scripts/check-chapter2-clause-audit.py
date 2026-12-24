@@ -72,8 +72,12 @@ def main() -> None:
             fail(f"line {number}: invalid source range")
         if not any(line.strip() for line in source_lines[start - 1:end]):
             fail(f"line {number}: expected one non-empty source line")
-        if row["coverage_class"] != "PARTIAL":
-            fail(f"line {number}: Chapter 2 records must remain PARTIAL")
+        expected_class = (
+            "MODELLED" if row["section"] == "7" and row["clause_path"] in {"1", "3"}
+            else "PARTIAL"
+        )
+        if row["coverage_class"] != expected_class:
+            fail(f"line {number}: expected {expected_class} for Chapter 2 source clause")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
             fail(f"line {number}: historical source status is mandatory")
         section_review = review.get(row["section"])
@@ -124,7 +128,7 @@ def main() -> None:
             fail(f"line {number}: must disclose clause-specific semantic gap")
     if seen != set(index_by_span):
         fail("audit does not cover the exact Chapter 2 source-index set")
-    print("Validated all 239 Chapter 2 source records; all remain PARTIAL/HISTORICAL_SOURCE_ONLY.")
+    print("Validated all 239 Chapter 2 source records: two MODELLED, 237 PARTIAL; all HISTORICAL_SOURCE_ONLY.")
 
 
 if __name__ == "__main__":
