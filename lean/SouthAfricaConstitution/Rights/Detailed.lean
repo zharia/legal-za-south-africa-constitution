@@ -3610,7 +3610,7 @@ theorem section25_7_restitution_or_equitable_redress_are_alternatives
     (hDispossessed : r.dispossessionAfter19June1913DueToPastRacialDiscrimination) :
     r.restitutionOfPropertyProvidedAsLegislationProvides ∨
       r.equitableRedressProvidedAsLegislationProvides :=
-  h.2.2.2 hDispossessed
+  h.2.2.2.1 hDispossessed
 
 /-- Section 25(8): a departure is permitted only for land, water or related
 reform directed at redressing past racial discrimination, and only if the
@@ -3622,18 +3622,18 @@ theorem section25_8_reform_departure_requires_purpose_and_section36
       r.section36CompliantWhereDepartureOccurs :=
   h.2.2.2.2 hDeparture
 
+/-- Section 25(9): Parliament's enactment duty is tracked independently from
+the case-specific tenure, restitution and land-access compliance assessment. -/
+def LandReformObligation.legislativeDutyDischarged
+    (r : LandReformObligation) : Prop :=
+  r.section25Subsection9LegislationEnacted
+
 /-- Section 25(9) imposes a distinct mandatory duty on Parliament to enact
 the legislation referred to in subsection (6). -/
 theorem section25_9_parliament_must_enact_subsection6_legislation
     (r : LandReformObligation) (h : r.legislativeDutyDischarged) :
     r.section25Subsection9LegislationEnacted :=
   h
-
-/-- Section 25(9): Parliament's enactment duty is tracked independently from
-the case-specific tenure, restitution and land-access compliance assessment. -/
-def LandReformObligation.legislativeDutyDischarged
-    (r : LandReformObligation) : Prop :=
-  r.section25Subsection9LegislationEnacted
 
 theorem landReformAssessmentDoesNotConflateSection25NineDuty
     (r : LandReformObligation)
