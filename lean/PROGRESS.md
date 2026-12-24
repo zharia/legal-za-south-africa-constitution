@@ -7345,3 +7345,14 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The first run after adding the (e)–(f) models failed at the Chapter 2 audit scope guard. The (c), (d) and (f) clause assessments had not explicitly disclosed their continuing section-level model dependencies. Added that disclosure and synchronized all three queue rows. The Lean code was not changed.
 - Audit: `926588231cd393b54739062466ea8f34b595b530`; queue: `43b5cec910a8ccec743ab013fb9267c8033cb702`. The preceding run is a failure; exact-head CI pending.
+
+
+## Section 35(2)(c)–(f) exact-head verification
+
+- Exact-head whole-project Lean CI passed on `43b5cec910a8ccec743ab013fb9267c8033cb702` (run `51688784775`). This verifies conditional State-funded legal assistance, personal court challenge and release if detention is unlawful, dignified detention conditions with the listed minimums, and the four protected visitor relationships with both communication and visit access. Audit/queue/checker synchronization is included in the passing head.
+
+## Chapter 2 — section 35(3)(a)–(b): charge particulars and defence preparation
+
+- Added universal accused-person models requiring notice of the charge with sufficient detail to answer it, and both adequate time and adequate facilities to prepare a defence.
+- Added separate countermodels for absent charge notice, insufficient charge detail, inadequate preparation time and inadequate facilities. Updated the section 35(3), (3)(a) and (3)(b) audit/queue rows and Chapter 2 checker.
+- Code: `4a76ff3e6ce02ab2eddb67dc1e880f6b4a5fe0c4`; audit: `7ed83a506b42834a1d755853f8be843cc5287368`; queue: `02a4a82f0716a44ee93a1e0d3f91c42b2bd06cf1`; checker: `f3930a7f54cf99c63ce6de06d27432921f6a593d`. Exact-head CI pending.
