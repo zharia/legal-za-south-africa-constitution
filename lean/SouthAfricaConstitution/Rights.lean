@@ -4434,6 +4434,45 @@ theorem section19_every_political_choice_is_catalogued
     choice ∈ section19PoliticalChoices := by
   cases choice <;> simp [section19PoliticalChoices]
 
+/-- Clause-specific political-rights structure. Citizen and adult-citizen
+status are explicit predicates; every adult citizen must also be a citizen.
+The model does not decide who qualifies for either status under citizenship
+or electoral legislation. -/
+structure Section19PoliticalRights (Person LegislativeBody : Type) where
+  isCitizen : Person → Prop
+  isAdultCitizen : Person → Prop
+  everyAdultCitizenIsACitizen : ∀ person, isAdultCitizen person → isCitizen person
+  politicalChoice : Person → Section19PoliticalChoice → Prop
+  citizenHasEveryPoliticalChoice : ∀ person,
+    isCitizen person → ∀ choice, politicalChoice person choice
+  electionEntitlement : Person → LegislativeBody → Prop
+  electionIsFree : LegislativeBody → Prop
+  electionIsFair : LegislativeBody → Prop
+  electionIsRegular : LegislativeBody → Prop
+  everyCitizenHasElectionEntitlement : ∀ person body,
+    isCitizen person → electionEntitlement person body
+  everyConstitutionalLegislativeBodyHasFreeFairRegularElections : ∀ body,
+    electionIsFree body ∧ electionIsFair body ∧ electionIsRegular body
+  mayVote : Person → LegislativeBody → Prop
+  voteIsSecret : Person → LegislativeBody → Prop
+  mayStandForPublicOffice : Person → LegislativeBody → Prop
+  isElected : Person → LegislativeBody → Prop
+  mayHoldPublicOffice : Person → LegislativeBody → Prop
+  everyAdultCitizenHasVotingAndCandidacyRights : ∀ person body,
+    isAdultCitizen person → mayVote person body ∧
+      voteIsSecret person body ∧ mayStandForPublicOffice person body
+  everyAdultCitizenElectedToOfficeMayHoldIt : ∀ person body,
+    isAdultCitizen person → isElected person body →
+      mayHoldPublicOffice person body
+
+theorem section19_citizen_has_each_political_choice
+    {Person LegislativeBody : Type}
+    (r : Section19PoliticalRights Person LegislativeBody)
+    (person : Person) (choice : Section19PoliticalChoice)
+    (hCitizen : r.isCitizen person) :
+    r.politicalChoice person choice :=
+  r.citizenHasEveryPoliticalChoice person hCitizen choice
+
 theorem section19_every_citizen_has_election_entitlement
     {Person LegislativeBody : Type}
     (r : Section19PoliticalRights Person LegislativeBody)
