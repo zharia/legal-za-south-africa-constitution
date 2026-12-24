@@ -486,3 +486,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 78(1)(b) unique provincial delegation constraints now use explicit existence plus uniqueness predicates rather than unsupported `∃!` syntax. Code `ff68c759c78206fe5622502eab67ccc255423a2d`; exact-head CI pending.
+
+
+- Section 78 voting countermodels now prove failure of the five-vote-per-group threshold with simplification rather than the failing `decide [..]` form. Commit `af102a9a3cf17d347b27bc26c835cb30cbdcc24e`; exact-head CI pending.
