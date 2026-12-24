@@ -1940,6 +1940,81 @@ def EmergencyDetentionSafeguards.valid
   s.writtenReasonsPresentedByState ∧
   s.writtenReasonsCopyGivenToDetaineeAtLeastDaysBeforeReview ≥ 2
 
+/-- The eight section 37(6) safeguards attach conditionally to a person
+detained without trial in consequence of an emergency derogation. The
+trigger is not inferred merely from detention or from a state of emergency. -/
+structure EmergencyDetentionCase where
+  detainedWithoutTrialInConsequenceOfEmergencyDerogation : Prop
+  safeguards : EmergencyDetentionSafeguards
+
+def EmergencyDetentionCase.compliant (c : EmergencyDetentionCase) : Prop :=
+  c.detainedWithoutTrialInConsequenceOfEmergencyDerogation →
+    c.safeguards.valid
+
+/-- A person outside the section 37(6) trigger does not acquire the
+subsection's special eight-safeguard condition merely by being detained. -/
+theorem section37_6_safeguards_are_triggered_by_qualifying_detention
+    (c : EmergencyDetentionCase)
+    (h : c.compliant)
+    (hQualifying : c.detainedWithoutTrialInConsequenceOfEmergencyDerogation) :
+    c.safeguards.valid :=
+  h hQualifying
+
+theorem section37_6_no_qualifying_detention_no_special_trigger
+    (c : EmergencyDetentionCase)
+    (hNoTrigger : ¬ c.detainedWithoutTrialInConsequenceOfEmergencyDerogation) :
+    c.compliant := by
+  intro hTrigger
+  exact False.elim (hNoTrigger hTrigger)
+
+/-- Universal section 37(6) scope: every person whose detention satisfies
+the subsection's trigger must receive all eight safeguards. -/
+structure Section37UniversalEmergencyDetentionSafeguards (Person : Type) where
+  detainedWithoutTrialInConsequenceOfEmergencyDerogation : Person → Prop
+  safeguards : Person → EmergencyDetentionSafeguards
+  everyQualifyingDetaineeReceivesSafeguards :
+    ∀ person,
+      detainedWithoutTrialInConsequenceOfEmergencyDerogation person →
+        (safeguards person).valid
+
+theorem section37_6_every_qualifying_detainee_receives_all_safeguards
+    {Person : Type}
+    (framework : Section37UniversalEmergencyDetentionSafeguards Person)
+    (person : Person)
+    (hQualifying :
+      framework.detainedWithoutTrialInConsequenceOfEmergencyDerogation person) :
+    (framework.safeguards person).valid :=
+  framework.everyQualifyingDetaineeReceivesSafeguards person hQualifying
+
+/-- Countermodel: a qualifying emergency detainee whose Gazette notice is
+late does not satisfy the cumulative subsection (6) safeguards. -/
+def section37_6_late_notice_countermodel : EmergencyDetentionCase where
+  detainedWithoutTrialInConsequenceOfEmergencyDerogation := True
+  safeguards :=
+    { adultFamilyMemberOrFriendContactedAsSoonAsReasonablyPossible := True
+      gazetteNoticePublishedWithinDays := 6
+      detaineeNameAndPlacePublished := True
+      emergencyMeasureIdentifiedInNotice := True
+      detaineeMayChooseMedicalPractitioner := True
+      medicalVisitsAllowedAtReasonableTimes := True
+      detaineeMayChooseLegalRepresentative := True
+      legalVisitsAllowedAtReasonableTimes := True
+      initialCourtReviewWithinDays := 10
+      initialCourtReviewAsSoonAsReasonablyPossible := True
+      courtReleasesUnlessContinuedDetentionNecessary := True
+      detaineeMayAppearPersonally := True
+      detaineeMayBeRepresentedAtReview := True
+      detaineeMayMakeRepresentations := True
+      writtenReasonsPresentedByState := True
+      writtenReasonsCopyGivenToDetaineeAtLeastDaysBeforeReview := 2 }
+
+theorem section37_6_late_notice_is_noncompliant :
+    ¬ section37_6_late_notice_countermodel.compliant := by
+  intro h
+  have hValid := h True.intro
+  exact (by decide : ¬
+    section37_6_late_notice_countermodel.safeguards.valid) hValid
+
 /-- A further review may be sought once ten days have elapsed since the
 previous review; release remains mandatory unless continued detention is
 still necessary to restore peace and order. -/
@@ -1998,6 +2073,65 @@ def InternationalConflictDetention.exceptionApplies
 def InternationalConflictDetention.compliantWithSection37Eight
     (d : InternationalConflictDetention) : Prop :=
   d.exceptionApplies → d.compliesWithApplicableInternationalHumanitarianLaw
+
+/-- Integrated section 37(6)–(8) regime. The international-armed-conflict
+exception displaces the subsection (6)–(7) safeguards only when both textual
+conditions are met; in that case the Republic must comply with the
+international humanitarian-law standards binding on it. -/
+structure Section37DetentionRegime where
+  isNotSouthAfricanCitizen : Prop
+  detainedInConsequenceOfInternationalArmedConflict : Prop
+  safeguardsUnderSubsectionsSixAndSevenCompliedWith : Prop
+  applicableInternationalHumanitarianLawCompliedWith : Prop
+
+def Section37DetentionRegime.exceptionApplies
+    (r : Section37DetentionRegime) : Prop :=
+  r.isNotSouthAfricanCitizen ∧
+    r.detainedInConsequenceOfInternationalArmedConflict
+
+def Section37DetentionRegime.compliant
+    (r : Section37DetentionRegime) : Prop :=
+  r.exceptionApplies →
+      r.applicableInternationalHumanitarianLawCompliedWith
+    ∧
+  (¬ r.exceptionApplies →
+      r.safeguardsUnderSubsectionsSixAndSevenCompliedWith)
+
+theorem section37_8_exception_requires_binding_ihl_compliance
+    (r : Section37DetentionRegime) (h : r.compliant)
+    (hException : r.exceptionApplies) :
+    r.applicableInternationalHumanitarianLawCompliedWith :=
+  (h.1 hException).1
+
+theorem section37_8_nonqualifying_person_remains_under_six_and_seven
+    (r : Section37DetentionRegime) (h : r.compliant)
+    (hNoException : ¬ r.exceptionApplies) :
+    r.safeguardsUnderSubsectionsSixAndSevenCompliedWith :=
+  h.2 hNoException
+
+theorem section37_8_non_citizen_alone_does_not_trigger_exception :
+    ∃ r : Section37DetentionRegime,
+      r.isNotSouthAfricanCitizen ∧
+      ¬ r.detainedInConsequenceOfInternationalArmedConflict ∧
+      ¬ r.exceptionApplies := by
+  exact ⟨
+    { isNotSouthAfricanCitizen := True
+      detainedInConsequenceOfInternationalArmedConflict := False
+      safeguardsUnderSubsectionsSixAndSevenCompliedWith := True
+      applicableInternationalHumanitarianLawCompliedWith := True },
+    True.intro, id, by simp [Section37DetentionRegime.exceptionApplies]⟩
+
+theorem section37_8_conflict_alone_does_not_trigger_exception :
+    ∃ r : Section37DetentionRegime,
+      r.detainedInConsequenceOfInternationalArmedConflict ∧
+      ¬ r.isNotSouthAfricanCitizen ∧
+      ¬ r.exceptionApplies := by
+  exact ⟨
+    { isNotSouthAfricanCitizen := False
+      detainedInConsequenceOfInternationalArmedConflict := True
+      safeguardsUnderSubsectionsSixAndSevenCompliedWith := True
+      applicableInternationalHumanitarianLawCompliedWith := True },
+    True.intro, id, by simp [Section37DetentionRegime.exceptionApplies]⟩
 
 theorem section37EightExceptionDoesNotDependOnCompliance
     (d : InternationalConflictDetention)
