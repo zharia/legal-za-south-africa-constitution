@@ -329,3 +329,10 @@ For every increment, preserve the sequence: source review → model and counterm
 - Section 56 now uses open person/institution domains for its four distinct powers; compulsion requires both a legal basis and a connection to a summons/report under paragraphs (a) or (b). Interested persons and institutions retain the three submission channels. Code `4b439c7d02ab37963d85f526675014f962f9d9e8` and `7fb2336431da7964916e7b04144273e96c7efb47`; audit `a1a7ba84fae7a6e60aaccfce85b7ce412c637a91`; queue `cf6681bd281ce1f8d0087f83e3e514f0b44a01fc`; checker `bb8e0f7112baa4d15dcaa75773acd0bc826ac19c`. Exact-head CI pending.
 - Verified exact-head passes: section 53 checker correction `bee1e7a455cafd712305da513aa3dd11a5432c80` (run `51636864691`); section 55 universal duties `9d74b288d318ae0618c460714bcbbd305644c7ed` (run `51637203315`).
 - Next canonical source unit: section 57, National Assembly internal arrangements, proceedings and procedures. Preserve the permissive self-governance powers separately from mandatory rules concerning committee structure, minority participation, proportional party assistance and recognition of the Leader of the Opposition.
+
+
+## Latest continuation — section 57
+
+- Section 57(2)(b)–(d) now has open-domain party guarantees and countermodels for omitted minority committee participation, missing proportionate assistance, and failure to recognise the largest opposition leader. Code `ed8758403ae012143b9eb3962d73f56cff84d34e`; audit `e6e536325eb4d845b8c13fafe790109892b11a88`; queue `7e1d0bf620abe4fb861b75639207da8b9605aee2`; checker `c05b1d5556bd06566d6e67ecf76f218aa266e7ca`. Exact-head CI pending.
+- Section 56 universal power/compulsion tranche is awaiting exact-head CI at checker commit `bb8e0f7112baa4d15dcaa75773acd0bc826ac19c`.
+- Next canonical source unit: section 58, privilege. Separate speech freedom subject to rules, immunity for speech/material submitted or produced, derivative disclosure protection, legislative power to prescribe further privileges, and direct-charge remuneration.
