@@ -75,7 +75,7 @@ def main() -> None:
         expected_class = (
             "MODELLED"
             if (
-                (row["section"] == "7" and row["clause_path"] in {"1", "3"})
+                (row["section"] == "7" and row["clause_path"] in {"1", "2", "3"})
                 or (row["section"] == "8" and row["clause_path"] in {"1", "3.1", "3.2", "4"})
                 or (row["section"] == "9" and row["clause_path"] in {"1", "2", "3", "4", "5"})
                 or (row["section"] == "12" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4", "1.5", "2", "2.1", "2.2", "2.3"})
@@ -111,10 +111,15 @@ def main() -> None:
         if row["section"] == "7" and row["clause_path"] == "2":
             required = {
                 "Section7DutyEvidenceAssessment",
+                "Section7DutyFramework",
+                "Section7DutyFramework.complete",
                 "contextualDutyEngaged",
                 "evidenceSupportsCriterion",
                 "evidenceEntailsDutyCriterion",
                 "section7_applicable_duty_evidence_supports_its_own_criterion",
+                "section7_framework_derives_only_contextually_engaged_supported_duties",
+                "section7_framework_domain_has_108_pairs",
+                "section7_evidence_alone_does_not_entail_duty_criterion",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 7(2) must expose applicability and evidence as separate premises")
