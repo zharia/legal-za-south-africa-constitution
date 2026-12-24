@@ -304,6 +304,23 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 71(1)(b)(ii) must preserve universal causal immunity")
+        if row["section"] == "71" and row["clause_path"] == "2":
+            required = {
+                "Section71AdditionalPrivileges",
+                "Section71AdditionalPrivileges.valid",
+                "section71_2_any_additional_privilege_must_be_prescribed_by_national_legislation",
+                "section71_2_additional_privileges_need_not_be_prescribed",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 71(2) must preserve permissive prescription and national-legislation source")
+        if row["section"] == "71" and row["clause_path"] == "3":
+            required = {
+                "Section71UniversalRemuneration",
+                "Section71UniversalRemuneration.compliant",
+                "section71_3_every_payable_permanent_member_remuneration_is_direct_charge",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 71(3) must universally cover permanent-member remuneration")
         if row["section"] == "75" and row["clause_path"] in {"2", "2.1", "2.2", "2.3"}:
             required = {
                 "Section75CouncilVote.quorumSatisfied",
