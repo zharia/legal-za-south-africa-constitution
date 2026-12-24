@@ -5370,10 +5370,10 @@ structure Section34DecisionRoute where
   otherBodyIsIndependent : Prop
   otherBodyIsImpartial : Prop
 
-def Section34DecisionRoute.qualifying : Prop :=
-  hearingBeforeCourt ∨
-    (hearingBeforeOtherBody ∧ otherBodyIsAppropriate ∧
-      otherBodyIsIndependent ∧ otherBodyIsImpartial)
+def Section34DecisionRoute.qualifying (r : Section34DecisionRoute) : Prop :=
+  r.hearingBeforeCourt ∨
+    (r.hearingBeforeOtherBody ∧ r.otherBodyIsAppropriate ∧
+      r.otherBodyIsIndependent ∧ r.otherBodyIsImpartial)
 
 /-- A source-bounded record for a particular section 34 dispute. The fair
 public hearing and decision-maker route are triggered only for a dispute
