@@ -546,3 +546,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 3(1) now models one common South African citizenship status for every classified citizen; section 3(2)(a) and (b) quantify equality only over pairs who are both citizens. Added common-status countermodel and preserved separate entitlement/duty countermodels. Code `f43bb456c4885cd0217164249a4ab2af88642e10`; audit `33a3cbb5e662658e4178e964e2fc4c14454fe866`; queue `68b5e40a2cbd3e8a8a27b10dc6b4bdbcf43a13e7`; checker `372d42bbe01525cdaedfaa460ec5fc7657240d63`. Exact-head CI pending.
+
+
+- Section 3(2) audit correction: removed the whole `CitizenshipFramework.complete` conjunction from the parent row, preserving the two exact equality limbs and citizen-only pairwise theorem anchors. Audit `dc676377bd52e7abfbe21e4ea2007a05dfc928fe`; queue `a9303da2929dc58a5264b1d031a79ac8c535046f`; exact-head CI pending.
