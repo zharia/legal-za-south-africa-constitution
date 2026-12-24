@@ -7271,8 +7271,8 @@ structure Section76BillAssent where
 
 def Section76BillMediation.assentCondition
     (m : Section76BillMediation) : Prop :=
-  if m.mediationCommitteeAgreed then
-    if m.originatedInNationalAssembly then
+  (m.mediationCommitteeAgreed ∧
+    (if m.originatedInNationalAssembly then
       match m.outcome with
       | .nationalAssemblyVersion =>
           m.councilPassesVersion ∨ m.nationalAssemblyRepassesWithTwoThirds
@@ -7286,11 +7286,11 @@ def Section76BillMediation.assentCondition
       | .nationalAssemblyVersion => m.councilPassesVersion
       | .councilVersion => m.nationalAssemblyPassesVersion
       | .alternativeVersion =>
-          m.nationalAssemblyPassesVersion ∧ m.councilPassesVersion
-  else
+          m.nationalAssemblyPassesVersion ∧ m.councilPassesVersion)) ∨
+  (¬ m.mediationCommitteeAgreed ∧
     m.originatedInNationalAssembly = true ∧
-      30 ≤ m.daysInMediation ∧
-      m.nationalAssemblyRepassesWithTwoThirds
+    30 ≤ m.daysInMediation ∧
+    m.nationalAssemblyRepassesWithTwoThirds)
 
 def Section76BillAssent.valid (a : Section76BillAssent) : Prop :=
   a.mediation.valid ∧
