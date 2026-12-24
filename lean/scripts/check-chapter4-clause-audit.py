@@ -71,6 +71,16 @@ def main() -> None:
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
             fail(f"line {line}: operative rule and limitations are mandatory")
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
+        if row["section"] == "43":
+            required = {
+                "LegislativeAuthorityAllocation",
+                "legislativeAuthorityAllocation",
+                "section43_allocation_pairs_are_duplicate_free",
+                "section43_each_sphere_has_exactly_one_legislative_institution",
+                "section43_each_institution_is_vested_in_exactly_one_sphere",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 43 must preserve a duplicate-free one-to-one sphere/institution allocation")
         if row["section"] == "42" and row["clause_path"] == "5":
             required = {
                 "PresidentialExtraordinarySummoning",
