@@ -6968,3 +6968,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The first aggregate-checker adjustment was incomplete: the failure came from `generate-clause-coverage.py`, which independently enforces the 1,579 numbered-clause total before generating the index. It also counted the special section 67 paragraph as numbered. Updated the generator to exclude only the exact section 67 source span from the numbered index while requiring that it remain separately audited exactly once. The checker-side equivalent is already in place.
 - Generator commit: `66813d814ac04c2f47a4fbd3894ea4c0e54a42f5`. Exact-head CI pending; previous aggregate failures remain failures, not verification.
+
+
+## Section 67 coverage-report generator correction
+
+- The generated coverage report had its own Chapter 4 row-count assertion, separate from both the clause-index generator and the aggregate validator. Updated it to retain and require exactly one section 67 unnumbered audit record while excluding that record from numbered-clause totals and Chapter 4 numbered classification counts.
+- Report-generator commit: `7217e5e70c93474086afe1226ee3c95beb82cb35`. Exact-head CI pending. This completes the three-part accounting correction: Chapter 4 local audit, generated clause index, and generated coverage report.
