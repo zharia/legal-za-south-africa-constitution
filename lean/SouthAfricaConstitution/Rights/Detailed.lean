@@ -4238,6 +4238,145 @@ theorem section28_every_child_holds_each_listed_right
     rights.holdsListedRight right person :=
   rights.everyChildHoldsEveryListedRight person hChild right hListed
 
+/-- Sections 28(1)(a) and (b): identity entitlements are distinct, family
+and parental care are alternatives, and appropriate alternative care is
+required when a child is removed from the family environment. -/
+structure ChildIdentityAndCareEntitlements (Person : Type) where
+  isChild : Person → Prop
+  entitledToNameFromBirth : Person → Prop
+  entitledToNationalityFromBirth : Person → Prop
+  entitledToFamilyCare : Person → Prop
+  entitledToParentalCare : Person → Prop
+  removedFromFamilyEnvironment : Person → Prop
+  entitledToAppropriateAlternativeCare : Person → Prop
+
+def ChildIdentityAndCareEntitlements.compliant
+    {Person : Type} (r : ChildIdentityAndCareEntitlements Person) : Prop :=
+  (∀ child, r.isChild child → r.entitledToNameFromBirth child) ∧
+  (∀ child, r.isChild child → r.entitledToNationalityFromBirth child) ∧
+  (∀ child, r.isChild child →
+    r.entitledToFamilyCare child ∨ r.entitledToParentalCare child) ∧
+  (∀ child, r.isChild child →
+    r.removedFromFamilyEnvironment child →
+      r.entitledToAppropriateAlternativeCare child)
+
+theorem section28_every_child_has_name_and_nationality_from_birth
+    {Person : Type} (r : ChildIdentityAndCareEntitlements Person)
+    (h : r.compliant) :
+    (∀ child, r.isChild child → r.entitledToNameFromBirth child) ∧
+    (∀ child, r.isChild child → r.entitledToNationalityFromBirth child) :=
+  ⟨h.1, h.2.1⟩
+
+theorem section28_every_child_has_family_or_parental_care
+    {Person : Type} (r : ChildIdentityAndCareEntitlements Person)
+    (h : r.compliant) :
+    ∀ child, r.isChild child →
+      r.entitledToFamilyCare child ∨ r.entitledToParentalCare child :=
+  h.2.2.1
+
+theorem section28_removed_child_has_right_to_appropriate_alternative_care
+    {Person : Type} (r : ChildIdentityAndCareEntitlements Person)
+    (h : r.compliant) :
+    ∀ child, r.isChild child →
+      r.removedFromFamilyEnvironment child →
+        r.entitledToAppropriateAlternativeCare child :=
+  h.2.2.2
+
+def section28_missing_alternative_care_countermodel :
+    ChildIdentityAndCareEntitlements Unit where
+  isChild := fun _ => True
+  entitledToNameFromBirth := fun _ => True
+  entitledToNationalityFromBirth := fun _ => True
+  entitledToFamilyCare := fun _ => True
+  entitledToParentalCare := fun _ => False
+  removedFromFamilyEnvironment := fun _ => True
+  entitledToAppropriateAlternativeCare := fun _ => False
+
+theorem section28_alternative_care_is_required_on_removal :
+    ¬ section28_missing_alternative_care_countermodel.compliant := by
+  intro h
+  exact (h.2.2.2 () rfl) rfl
+
+/-- Section 28(1)(c): basic nutrition, shelter, basic health-care services
+and social services are four separate entitlements of every child. -/
+structure ChildBasicServicesEntitlements (Person : Type) where
+  isChild : Person → Prop
+  entitledToBasicNutrition : Person → Prop
+  entitledToShelter : Person → Prop
+  entitledToBasicHealthCareServices : Person → Prop
+  entitledToSocialServices : Person → Prop
+
+def ChildBasicServicesEntitlements.compliant
+    {Person : Type} (r : ChildBasicServicesEntitlements Person) : Prop :=
+  (∀ child, r.isChild child → r.entitledToBasicNutrition child) ∧
+  (∀ child, r.isChild child → r.entitledToShelter child) ∧
+  (∀ child, r.isChild child → r.entitledToBasicHealthCareServices child) ∧
+  (∀ child, r.isChild child → r.entitledToSocialServices child)
+
+theorem section28_every_child_has_each_basic_service_entitlement
+    {Person : Type} (r : ChildBasicServicesEntitlements Person)
+    (h : r.compliant) :
+    (∀ child, r.isChild child → r.entitledToBasicNutrition child) ∧
+    (∀ child, r.isChild child → r.entitledToShelter child) ∧
+    (∀ child, r.isChild child → r.entitledToBasicHealthCareServices child) ∧
+    (∀ child, r.isChild child → r.entitledToSocialServices child) :=
+  h
+
+def section28_missing_basic_healthcare_countermodel :
+    ChildBasicServicesEntitlements Unit where
+  isChild := fun _ => True
+  entitledToBasicNutrition := fun _ => True
+  entitledToShelter := fun _ => True
+  entitledToBasicHealthCareServices := fun _ => False
+  entitledToSocialServices := fun _ => True
+
+theorem section28_basic_healthcare_is_a_distinct_required_entitlement :
+    ¬ section28_missing_basic_healthcare_countermodel.compliant := by
+  intro h
+  exact (h.2.2.1 () rfl).elim
+
+/-- Section 28(1)(d) and (e): protection from maltreatment, neglect, abuse
+and degradation are distinct, as is protection from exploitative labour. -/
+structure ChildProtectionEntitlements (Person : Type) where
+  isChild : Person → Prop
+  protectedFromMaltreatment : Person → Prop
+  protectedFromNeglect : Person → Prop
+  protectedFromAbuse : Person → Prop
+  protectedFromDegradation : Person → Prop
+  protectedFromExploitativeLabour : Person → Prop
+
+def ChildProtectionEntitlements.compliant
+    {Person : Type} (r : ChildProtectionEntitlements Person) : Prop :=
+  (∀ child, r.isChild child → r.protectedFromMaltreatment child) ∧
+  (∀ child, r.isChild child → r.protectedFromNeglect child) ∧
+  (∀ child, r.isChild child → r.protectedFromAbuse child) ∧
+  (∀ child, r.isChild child → r.protectedFromDegradation child) ∧
+  (∀ child, r.isChild child → r.protectedFromExploitativeLabour child)
+
+theorem section28_every_child_has_each_maltreatment_and_labour_protection
+    {Person : Type} (r : ChildProtectionEntitlements Person)
+    (h : r.compliant) :
+    (∀ child, r.isChild child → r.protectedFromMaltreatment child) ∧
+    (∀ child, r.isChild child → r.protectedFromNeglect child) ∧
+    (∀ child, r.isChild child → r.protectedFromAbuse child) ∧
+    (∀ child, r.isChild child → r.protectedFromDegradation child) ∧
+    (∀ child, r.isChild child → r.protectedFromExploitativeLabour child) :=
+  h
+
+def section28_missing_neglect_protection_countermodel :
+    ChildProtectionEntitlements Unit where
+  isChild := fun _ => True
+  protectedFromMaltreatment := fun _ => True
+  protectedFromNeglect := fun _ => False
+  protectedFromAbuse := fun _ => True
+  protectedFromDegradation := fun _ => True
+  protectedFromExploitativeLabour := fun _ => True
+
+theorem section28_neglect_protection_is_distinct_and_required :
+    ¬ section28_missing_neglect_protection_countermodel.compliant := by
+  intro h
+  exact (h.2.1 () rfl).elim
+
 
 /-- Section 28(1)(f): work or services are prohibited where either the
 age-inappropriateness or the specified risk condition is present. -/
