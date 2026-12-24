@@ -7129,3 +7129,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - After the delegation uniqueness syntax was corrected, CI isolated the remaining failure to the two negative voting countermodels: `decide [..]` did not synthesise a decidability instance for the proposition wrapper. Replaced those tactic calls with simplification of the concrete natural-number inequalities. The vote thresholds and countermodel values are unchanged (four supporters in one group, nine in the other).
 - Corrective code commit: `af102a9a3cf17d347b27bc26c835cb30cbdcc24e`. Exact-head CI pending at `af102a9a3cf17d347b27bc26c835cb30cbdcc24e`.
+
+
+## Chapter 4 — section 65(1): universal provincial voting and counted threshold
+
+- Added a finite, explicit province universe to the voting model: exactly nine distinct provinces. Each province is individually required to cast its single vote through its delegation head.
+- The affirmative count is now computed from the provincial vote predicate over that finite universe, rather than supplied as a free-standing scalar. Passage requires at least five supporting provinces, subject to the constitutional-exception qualifier.
+- Added universal projection theorems and a concrete nine-province countermodel with four affirmative votes (all votes still cast through delegation heads), which does not pass. Updated section 65 parent and subclause audit/queue rows and added checker guards.
+- Code commit: `ffc0bc461a1c4de4e860de93ee9f793ee72e3ecd`; audit `cb3ddbb98a955547f0d983488bf61f8d313d2aad`; queue `2f1509c4a9ec2022202c3f9e129c788d523a50f3`; checker `d143a58ac9db0b2d8676783d92e7cd9fc7b1c5f2`. Exact-head CI pending.
