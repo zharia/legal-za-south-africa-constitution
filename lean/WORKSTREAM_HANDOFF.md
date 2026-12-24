@@ -510,3 +510,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 64 duplicate-office proof now states the constructor equality before applying injectivity; section 65's finite four-vote count is computed directly and contradicted arithmetically. Code `e054f644f18746fa84ae14850a953f3cd61900d9`; exact-head CI pending.
+
+
+- Section 65 four-vote proof now uses Lean-core `decide` rather than Mathlib-only `norm_num`; the project imports Lean core. Code `2ccd07667940278d816c666a99daae818e4a59bb`; exact-head CI pending.
