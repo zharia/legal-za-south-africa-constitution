@@ -435,3 +435,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Restored section 67 to the remediation queue: it is unnumbered for the 1,579 clause count but remains a PARTIAL operative provision requiring remediation tracking. Queue `0dc0e5a63b9407ab9b8fab7e83bc70641c50c525`; exact-head CI pending.
+
+
+- Section 68 now has open-domain instrument-indexed models: five separate section 68(1)(a) powers; separate Schedule 4 and section 76(3) initiation/preparation routes under (b); categorical money-Bill exclusion from both actions; and permissive authority separated from exercise. A no-exercise witness and money-Bill theorem were added. Code `a425f053be04fb2482aa22098c0bde94dbe5eb53`; audit `03c8607c64a1e049d116111df5fdb647512fbf3e`; queue `c535105fa94bbe5e2915cfa6d7318b5ecb94a207`; checker `6e0d2cd4848840777f264116cf31056ded0d7ade`. Exact-head CI pending.
