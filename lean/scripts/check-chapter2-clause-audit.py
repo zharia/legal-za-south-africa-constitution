@@ -85,6 +85,7 @@ def main() -> None:
                 or (row["section"] == "19" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "2", "3", "3.1", "3.2"})
                 or (row["section"] == "21" and row["clause_path"] in {"1", "2", "3", "4"})
                 or (row["section"] == "23" and row["clause_path"] in {"1", "2", "2.1", "2.2", "2.3", "3", "3.1", "3.2", "4", "4.1", "4.2", "4.3", "5", "6"})
+                or (row["section"] == "24" and row["clause_path"] in {"1", "1.1", "1.2", "1.2.1", "1.2.2", "1.2.3"})
             )
             else "PARTIAL"
         )
@@ -228,13 +229,36 @@ def main() -> None:
                 fail(f"line {number}: section 24 must have a clause-specific model assessment")
             if "section-level model links" in row["operative_rule_assessment"].lower():
                 fail(f"line {number}: section 24 must not be described as section-level only")
+            required = {"Section24UniversalEnvironmentalEntitlement"}
+            if row["clause_path"] in {"1", "1.1"}:
+                required |= {"section24_everyone_has_right_to_environment_not_harmful_to_health_or_wellbeing"}
+            if row["clause_path"] in {"1", "1.2"}:
+                required |= {"section24_everyone_has_right_to_environment_protected_for_present_and_future_generations"}
+            if row["clause_path"] == "1.2":
+                required |= {
+                    "EnvironmentalRight.guaranteed",
+                    "section24_b_requires_reasonable_legislative_and_other_measures",
+                    "section24_environmental_right_covers_all_three_measure_aims",
+                }
+            if row["clause_path"] == "1.2.1":
+                required |= {"section24_b_requires_pollution_prevention", "section24_pollution_prevention_is_required"}
+            if row["clause_path"] == "1.2.2":
+                required |= {"section24_b_requires_conservation", "section24_conservation_is_required"}
+            if row["clause_path"] == "1.2.3":
+                required |= {
+                    "section24_b_requires_ecologically_sustainable_development_and_resource_use",
+                    "section24_sustainable_development_measure_retains_justifiable_development_qualification",
+                    "section24_sustainable_development_is_required",
+                }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 24 must preserve its universal rights, both measure forms and each distinct constitutional aim")
         elif not (row["section"] in {"7", "19", "21", "23", "28"} or (row["section"] == "8" and row["clause_path"] in {"2", "3"})) and "section-level model links" not in row["operative_rule_assessment"].lower():
             fail(f"line {number}: must disclose section-level (not clause-specific) mapping")
         if "clause-specific" not in row["unresolved_gap"].lower():
             fail(f"line {number}: must disclose clause-specific semantic gap")
     if seen != set(index_by_span):
         fail("audit does not cover the exact Chapter 2 source-index set")
-    print("Validated all 239 Chapter 2 source records: 74 MODELLED, 165 PARTIAL; all HISTORICAL_SOURCE_ONLY.")
+    print("Validated all 239 Chapter 2 source records: 80 MODELLED, 159 PARTIAL; all HISTORICAL_SOURCE_ONLY.")
 
 
 if __name__ == "__main__":
