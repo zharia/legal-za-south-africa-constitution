@@ -6540,3 +6540,16 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Exact-head CI for the section 45(2) audit tranche reached the global clause-coverage guard and exposed a stale aggregate baseline, not a Lean proof error: the repository now classifies 222 numbered/text records MODELLED, 1,398 PARTIAL and 80 UNASSESSED (1,700 total), while the guard still expected the previous 218/1,402/80.
 - Updated `check-clause-coverage.py` to the current audited aggregate and removed its stale per-chapter narrative counts in favour of reporting the measured aggregate directly. No coverage status was promoted by this change; all records retain their audit classifications and HISTORICAL_SOURCE_ONLY status.
 - Checker commit: `13fcfca61830833d52774a5d0c215372b00556d6`; exact-head CI pending.
+
+
+## 24 December 2026 — Chapter 4, section 49(2): separate election-deadline clocks
+
+- Refined `Section49PostTermElection` so dissolution under section 50 and expiry of the Assembly's term are separate triggers, each with its own 90-day polling deadline. The President's call, date-setting and proclamation duties attach to either trigger; the source's express permission to issue the proclamation before or after term expiry is retained.
+- Added separate positive projection theorems and two countermodels proving that a dissolution-triggered election cannot borrow the term-expiry clock, and vice versa. This closes an ambiguity in the former combined `daysFromDissolutionOrExpiryToPolling` field.
+- Updated the section 49(2) audit row, queue row and Chapter 4 checker. The row remains PARTIAL/HISTORICAL_SOURCE_ONLY pending exact calendar arithmetic, overlapping triggers, election administration and interaction with other electoral provisions.
+- Code commit: `5887fe12bb5e2a9985a134c4ee8e38e9036b1172`; audit `14d3954063c9a9cabe3b326bb28957192c11491a`; queue `76ac3b647f7412ae28207476e32768920431c09f`; checker `dfd4cbb5d4be64703faa450b16fcc84d4848f6c7`. Exact-head CI pending.
+
+## 24 December 2026 — Chapter 2 queue/audit trace repair
+
+- The full CI run caught three queue rows whose unresolved-gap text had drifted from their authoritative audit rows (sections 35(4), 35(5), and 36(2)). Synchronized the queue to the audit without changing model semantics or coverage classifications.
+- Queue correction: `d2a0a78122f02adabf05b5e14aac909f1374864e`; exact-head CI pending.
