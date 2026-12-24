@@ -1811,8 +1811,8 @@ def section63_2_no_extraordinary_sitting_countermodel :
 
 theorem section63_2_non_exercise_of_summoning_power_is_compliant :
     section63_2_no_extraordinary_sitting_countermodel.valid := by
-  intro hSummoned
-  exact hSummoned
+  simp [Section63ExtraordinarySitting.valid,
+    section63_2_no_extraordinary_sitting_countermodel]
 
 theorem section63_3_offsite_sitting_requires_ground_and_rules
     (s : Section63OffsiteSitting) (h : s.valid)
