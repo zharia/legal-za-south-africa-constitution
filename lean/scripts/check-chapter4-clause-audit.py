@@ -71,6 +71,18 @@ def main() -> None:
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
             fail(f"line {line}: operative rule and limitations are mandatory")
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
+        if row["section"] == "50":
+            required_by_clause = {
+                "1": {"Section50PresidentialDissolution.hasMajorityOfTotalMembership", "section50_1_majority_is_measured_against_total_membership", "section50_1_early_resolution_countermodel", "section50_1_half_membership_countermodel"},
+                "1.1": {"section50_1_majority_is_measured_against_total_membership", "section50_1_half_membership_countermodel", "section50_1_half_membership_is_not_a_majority"},
+                "1.2": {"section50_1_early_resolution_countermodel", "section50_1_early_resolution_does_not_trigger_mandatory_dissolution"},
+                "2": {"section50_2_vacancy_without_30_day_failure_countermodel", "section50_2_vacancy_alone_does_not_trigger_mandatory_dissolution"},
+                "2.1": {"section50_2_vacancy_without_30_day_failure_countermodel"},
+                "2.2": {"section50_2_vacancy_alone_does_not_trigger_mandatory_dissolution"},
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 50 must preserve cumulative dissolution triggers and distinguish absent-trigger cases")
         if row["section"] == "48" and row["clause_path"] == "text":
             required = {
                 "Section48AssemblyMemberOath",
