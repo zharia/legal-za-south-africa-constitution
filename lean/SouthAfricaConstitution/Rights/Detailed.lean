@@ -3696,7 +3696,7 @@ theorem section25_6_tenure_or_comparable_redress_are_alternatives
     (hInsecure : r.legallyInsecureTenureDueToPastRacialDiscrimination) :
     r.legallySecureTenureProvidedAsLegislationProvides ∨
       r.comparableRedressProvidedAsLegislationProvides :=
-  h.2.2.1 hInsecure
+  h.2.2.2.1 hInsecure
 
 /-- Section 25(7): where qualifying post-1913 dispossession exists, legislation
 must provide either restitution of the property or equitable redress. -/
@@ -3705,7 +3705,7 @@ theorem section25_7_restitution_or_equitable_redress_are_alternatives
     (hDispossessed : r.dispossessionAfter19June1913DueToPastRacialDiscrimination) :
     r.restitutionOfPropertyProvidedAsLegislationProvides ∨
       r.equitableRedressProvidedAsLegislationProvides :=
-  h.2.2.2.1 hDispossessed
+  h.2.2.2.2.1 hDispossessed
 
 /-- Section 25(8) prevents the rest of section 25 from impeding the
 state's qualifying land, water and related reform measures. -/
