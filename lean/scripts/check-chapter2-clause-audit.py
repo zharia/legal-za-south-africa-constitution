@@ -661,6 +661,29 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 35(2)(b) must preserve choice, consultation and prompt notice")
+        if row["section"] == "35" and row["clause_path"] == "2.3":
+            required = {
+                "Section35DetentionStateFundedAssistance",
+                "Section35DetentionStateFundedAssistance.compliant",
+                "section35_2_c_every_qualifying_detainee_receives_state_funded_assistance",
+                "section35_2_c_state_assignment_is_required",
+                "section35_2_c_assignment_must_be_at_state_expense",
+                "section35_2_c_assignment_right_notice_must_be_prompt",
+                "section35_2_c_assignment_is_conditional",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(2)(c) must preserve the substantial-injustice trigger and all State duties")
+        if row["section"] == "35" and row["clause_path"] == "2.4":
+            required = {
+                "Section35UniversalDetentionChallenge",
+                "Section35UniversalDetentionChallenge.compliant",
+                "section35_2_d_every_detainee_may_challenge_personally_before_court",
+                "section35_2_d_unlawful_detention_requires_release",
+                "section35_2_d_personal_challenge_is_required",
+                "section35_2_d_unlawful_detention_must_end_in_release",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(2)(d) must preserve personal challenge and release if unlawful")
         if row["section"] == "24":
             if "clause-specific" not in row["operative_rule_assessment"].lower():
                 fail(f"line {number}: section 24 must have a clause-specific model assessment")
