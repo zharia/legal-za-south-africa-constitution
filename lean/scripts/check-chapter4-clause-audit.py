@@ -114,6 +114,27 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 50 must preserve cumulative dissolution triggers and distinguish absent-trigger cases")
+        if row["section"] == "62" and row["clause_path"] == "4":
+            required = {
+                "section62_4_party_membership_loss_without_recall_countermodel",
+                "section62_4_party_membership_loss_without_recall_is_insufficient",
+                "section62_4_absence_without_rule_countermodel",
+                "section62_4_absence_without_rule_is_insufficient",
+                "section62_4_appointment_caused_eligibility_loss_countermodel",
+                "section62_4_appointment_caused_eligibility_loss_is_not_a_ground",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 62(4) must preserve all five cessation grounds and their conditions")
+        if row["section"] == "62" and row["clause_path"] == "6":
+            required = {
+                "Section62UniversalPermanentDelegateOath",
+                "Section62UniversalPermanentDelegateOath.compliant",
+                "section62_6_every_permanent_delegate_takes_oath_before_functions",
+                "section62_6_late_oath_countermodel",
+                "section62_6_late_oath_is_not_compliant",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 62(6) must universally require a prior Schedule 2 oath or affirmation")
         if row["section"] == "61" and row["clause_path"] == "3":
             required = {
                 "Section61UniversalMinorityParticipation",
