@@ -6474,3 +6474,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Separated the existence of the authority from its exercise using `PresidentialSummoningExercise`. Added a constructive countermodel in which the power exists but no summons is issued, proving that the constitutional provision does not compel its exercise.
 - Updated the section 42(5) audit row, matching queue row and Chapter 4 checker. The row remains PARTIAL/HISTORICAL_SOURCE_ONLY pending the meaning of special business, procedural cross-references, legal limits and factual application.
 - Code commit: `126d4cc02b3f5c78fef3ab85cbfba564b4ef8d3a`; audit `5a67a0c83b01d6868988c92d6e5a52a7207099f2`; queue `a3eba0b0b5d4fbccf6cf5188eb6736547ef095d0`; checker `fc9b28dd42e1afdf2efcf4607c2d5fd9621e0b4e`. Exact-head CI pending.
+
+
+## 24 December 2026 — Chapter 4, section 43: bijective legislative-authority allocation
+
+- Strengthened the existing three-sphere allocation model. The national sphere is paired with Parliament, the provincial sphere with provincial legislatures, and the local sphere with Municipal Councils.
+- Added duplicate-freedom for the allocation list, plus proofs that every sphere has exactly one named legislative institution and every named institution is vested in exactly one sphere. This makes the recorded allocation a bijection without expanding the cross-referenced powers in sections 44, 104 and 156.
+- Updated all four section 43 audit rows, corresponding remediation-queue rows and the Chapter 4 checker. They remain PARTIAL/HISTORICAL_SOURCE_ONLY pending the scope of the cross-referenced powers, factual competence and current-law analysis.
+- Code commit: `5372f4b9ac8b06189269efb70299b5637b520995`; audit `99a1ad28a550a519304d1168f593db6e0965eb4b`; queue `94c6f06f53d2d0b7bea0fdc03e628942abd82b00`; checker `cd9a958fa74233a2120c50a9dea031c1c83e3f0e`.
+- First build rejected the unique-existence notation under the pinned Lean parser. Replaced it with explicit existence-plus-universal-uniqueness propositions. Correction commit: `2d4f03f9ae69cf58c5fbd7ab1c9c355ec08fcc90`; exact-head CI pending.
