@@ -99,7 +99,12 @@ structure NationalDefenceDeclaration where
   parliamentNotSittingAtDeclaration : Prop
   parliamentSummonedWithinSevenDaysIfNotSitting : Prop
   parliamentApprovalWithinSevenDays : Prop
+  declarationHasLapsed : Prop
 
+/-- Section 203(1)–(3): declaration and notification duties apply at the
+declaration stage; Parliament must be summoned if it is not sitting, and
+the declaration remains in force only if approved within seven days.
+Non-approval is represented as lapse, not as an impossible "valid" state. -/
 def NationalDefenceDeclaration.valid
     (d : NationalDefenceDeclaration) : Prop :=
   d.declaredByPresident ∧
@@ -107,7 +112,8 @@ def NationalDefenceDeclaration.valid
   d.reasonsForDeclarationReported ∧ d.placesOfEmploymentReported ∧ d.numberOfPeopleInvolvedReported ∧
   (d.parliamentNotSittingAtDeclaration →
     d.parliamentSummonedWithinSevenDaysIfNotSitting) ∧
-  d.parliamentApprovalWithinSevenDays
+  (d.parliamentApprovalWithinSevenDays ∨ d.declarationHasLapsed) ∧
+  (d.declarationHasLapsed ↔ ¬ d.parliamentApprovalWithinSevenDays)
 
 
 structure DefenceForceMandate where
@@ -434,7 +440,28 @@ theorem section203_national_defence_declaration
     d.numberOfPeopleInvolvedReported ∧
     (d.parliamentNotSittingAtDeclaration →
       d.parliamentSummonedWithinSevenDaysIfNotSitting) ∧
-    d.parliamentApprovalWithinSevenDays := h
+    (d.parliamentApprovalWithinSevenDays ∨ d.declarationHasLapsed) ∧
+    (d.declarationHasLapsed ↔ ¬ d.parliamentApprovalWithinSevenDays) := h
+
+/-- A state of national defence that is not approved by Parliament
+within seven days lapses; the model allows that completed lifecycle state. -/
+def section203_unapproved_declaration_lapses : NationalDefenceDeclaration where
+  declaredByPresident := True
+  parliamentInformedPromptlyAndInAppropriateDetail := True
+  reasonsForDeclarationReported := True
+  placesOfEmploymentReported := True
+  numberOfPeopleInvolvedReported := True
+  parliamentNotSittingAtDeclaration := True
+  parliamentSummonedWithinSevenDaysIfNotSitting := True
+  parliamentApprovalWithinSevenDays := False
+  declarationHasLapsed := True
+
+theorem section203_nonapproval_causes_lapse :
+    section203_unapproved_declaration_lapses.valid ∧
+    ¬ section203_unapproved_declaration_lapses.parliamentApprovalWithinSevenDays ∧
+    section203_unapproved_declaration_lapses.declarationHasLapsed := by
+  simp [NationalDefenceDeclaration.valid,
+    section203_unapproved_declaration_lapses]
 
 /-- Section 205: the four police-service objects are separately enumerated. -/
 theorem section205_four_police_objects :
