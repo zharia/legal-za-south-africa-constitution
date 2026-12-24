@@ -5808,3 +5808,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Extended the section 207 proof anchor and synchronised all seven section 207 clause rows in the Chapter 11 audit and remediation queue. The audit continues to classify the rows PARTIAL/HISTORICAL_SOURCE_ONLY because the applicable statutory framework, appointment criteria, mediation procedure and factual predicates remain outside the current model.
 - Code commit: `42e8a69d76d42b0ce02af332acece07baf48fe0e`. Audit/queue synchronisation commits: `864585676e9627a735b5ff882e52d24d582c5018` and `df9243f3eb0a13ec2908808727a700d18aa8c06b`. Exact-head Lean CI is pending.
 - Separately, the section 206 countermodel correction is in `778dd41f3bc11137ca7d4ce16937b373b77d58b2`; its predecessor's failed CI exposed a false witness, now corrected. Verify the latest combined head before treating either tranche as passing.
+
+
+## 24 December 2026 — Chapter 11: section 207 discretionary proceedings proof
+
+- Added a concrete countermodel in which the provincial executive has lost confidence in the provincial commissioner and the statutory proceedings route is available, but the executive does not institute proceedings. This proves the subsection (6) power is not a mandatory removal/transfer/disciplinary process.
+- Added the countermodel and theorem anchors to all seven section 207 clause-audit and remediation-queue rows. Section 207 remains PARTIAL pending statutory and factual reconciliation.
+- Proof commit: `e4374a8c9525a63f44dc470a8abe0e92fb541bd6`; audit commit: `7c3c9c4da89017df875f71d860d0d03a70178028`; queue commit: `234c9b91e5f3708f2b1c778f1de31ebe50c85475`. Exact-head Lean CI pending.
