@@ -6715,3 +6715,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - Added an open-domain model requiring national legislation to secure both permanent- and special-component participation for every minority party represented in the provincial legislature, consistently with democracy. Added a countermodel rejecting legislation that provides a permanent component place but omits special-component participation.
 - Updated the section 61(3) audit and queue rows and the Chapter 4 checker guard. Code commit: `de76eb3c5cd2ef88094d2407bda147e62ad02579`; audit `074182d6a440fb926abd326d65b0dfa7cd793e57`; queue `3798fee9e027825217c1f048ccd24c1c2d8351f7`; checker `9266864fad0d87a5565dbc680ede2dae3092092b`. Exact-head CI pending.
+
+
+## 24 December 2026 — Chapter 4, section 49(3): independent repeat-election clocks
+
+- Replaced the single ambiguous deadline field with separate clocks for the two constitutional triggers: (1) failure to declare the result within the section 190 period, measured from expiry of that period; and (2) a court setting aside an election, measured from the date of the order.
+- The President's mandatory call-and-set-dates duty remains conditional on either trigger. Added separate theorems for each 90-day limit and countermodels showing that a timely alternative route cannot cure a late polling date under the actual trigger.
+- Updated the section 49(3) audit row, matching remediation-queue row and Chapter 4 CI checker. The provision remains PARTIAL/HISTORICAL_SOURCE_ONLY pending section 190 period and court-order interpretation, calendar computation, overlapping triggers, administration, remedies, precedent and facts.
+- Code commit: `b25f601ab97cbecd70ba29dfcca17aee7c80522e`; audit `279a293d868e4f83418176a22a83b525b829f005`; queue `22969885afe0fb029d76369be8889eb94a019635`; checker `4b272f4f005ea73ee2cb7dc23622580b8c5639f9`. Exact-head CI pending.
