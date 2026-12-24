@@ -534,3 +534,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 3(3) audit/queue schema repair: CI caught an incorrect TSV field offset that overwrote the coverage-class field. Restored `PARTIAL`, declarations, assessment, gap and historical status; queue synchronized. Audit `0b6f0f77f1c3a82111b97cf6ee300aa1e39666e2`; queue `a15053eb8829b9ef091b7aa49b969c5c28bf0204`. Previous run failed; exact-head CI pending.
+
+
+- Section 3(3) audit anchor corrected to the extractor's canonical unqualified field name `nationalLegislationDuty`; audit/queue/checker synchronized. Audit `65c192f3d6985508a0182a82782cbf285315cda2`; queue `80f08feb2ec4563847986d1977bc11b833ec9d57`; checker `38f6e0d901712bbc7ea9970437a80851fd7aa68e`. Exact-head CI pending.
