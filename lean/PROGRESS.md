@@ -6764,3 +6764,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - Exact-head whole-project Lean CI passed on `d7a43917a4ac0ca90efb321cfa679b4391bc043b` (run `51657506465`), covering section 51(3)'s independent ground/rule conditions and the synchronized audit, queue and Chapter 4 checker.
 - Exact-head whole-project Lean CI also passed on `73bfbec5faf510859b4a91422a80a0f2369cfa6f` (run `51657835043`), covering section 53(2)'s mandatory deciding vote on a tie, its countermodel, and the audit/queue/checker updates. Later progress/handoff commits are documentation-only.
+
+
+## Chapter 4 — section 52(2): distinct presiding authorities
+
+- Added two negative models for the two separate election procedures: a Speaker election with neither the Chief Justice nor a designated judge presiding, and a Deputy Speaker election presided over by someone other than the Speaker.
+- This preserves the constitutional allocation: the Chief Justice presides over the Speaker election or designates another judge; the Speaker presides over the Deputy Speaker election.
+- Updated the section 52(2) audit row, remediation queue and Chapter 4 checker. The provision remains PARTIAL/HISTORICAL_SOURCE_ONLY pending designation procedure, judge eligibility, acting arrangements, Schedule 3 interaction and factual/legal review.
+- Code commit: `c4e50b2db64af668b49c8c21e1fbdec6628479fd`; audit `f0ca5708f173ca0d6947a9d4e6f9030ecb83c62b`; queue `71c9c63e898ce6bd5c909865d0a385c0141cbf15`; checker `128215515ba64ccd3a64f25077776e8a341e3ea8`. Exact-head CI pending.
