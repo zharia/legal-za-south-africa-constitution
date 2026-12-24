@@ -5940,3 +5940,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - Exact-head whole-project Lean CI and all repository guards passed on `81ad0ef39b527cd0185c2acce0083dedef8e362e` (run `51576873244`). All 37 Lean targets built; the Chapter 2 checker accepted two MODELLED section 7 clauses and 237 PARTIAL clauses; the 108-cell section 7(2) matrix remained explicitly 0 assessed/108 unassessed; the 1,700-record coverage report and 1,548-row remediation queue passed.
 - The first guard run exposed only a missing phrase in the bounded clause-specific interpretive-gap description for section 7(1); the audit text was corrected, not the model or legal status. The subsequent exact-head run passed.
+
+
+## 24 December 2026 — Chapter 2, section 8: source-bounded operative clauses
+
+- Re-audited section 8 against the existing clause-specific Lean models. Four clauses are now MODELLED at textual scope: section 8(1) (all law and the four named state institutions), section 8(3)(a) (apply or, where necessary, develop common law where legislation does not give effect), section 8(3)(b) (common-law development that limits a right only where section 36(1) permits), and section 8(4) (juristic-person entitlement depends on both the nature of the right and the nature of the juristic person).
+- Section 8(2) remains PARTIAL because horizontal application to a natural/juristic person is contextual and extent-limited; section 8(3)'s lead-in remains PARTIAL as a trigger/structure clause. The audit does not decide a particular private person's duties, right compatibility, the sufficiency of legislation or section 36 merits.
+- Updated the Chapter 2 audit, generated clause coverage, Chapter 2 checker, aggregate coverage guard, report/generator, remediation queue and baseline documents. Chapter 2 now has six MODELLED and 233 PARTIAL records; aggregate baseline: 1,545 PARTIAL, 75 MODELLED, 80 UNASSESSED.
+- Audit: `d7ac1a6fafef4a04836ea822f576a7e492619e83`; coverage register: `8493dcdd298fb0efb585c596bc8e5f7376fe56fd`; queue: `73826afc98fdd41a44e05c639ed74d5df5e89162`; Chapter 2 checker: `63d5cd6d1c635b13edae05276215786a50204fac`; coverage checker: `1aa027df0aa3d36f1fd414f3248bfa074747bf77`; report generator: `127b929a46b46160ae389dc3505c3182cb2dd497`; report: `9ceb0c073d8a38ac9ee3d38a044a25dd831c4f83`; status/Golden Path: `c8cfdbcc2cace41c7bb0b69fbc8f55e3c16dc06b` and `b9ffc4e3b59670a232233f6dcd25adcbc55eea2c`.
+- Exact-head whole-project CI is pending.
