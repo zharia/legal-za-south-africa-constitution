@@ -212,35 +212,41 @@ def ProvincialExecutivePolicingFunctions.valid
   p.functionsAllocatedByNationalPolicingPolicy
 
 structure ProvincialPoliceOversight where
-  monitorsPoliceConduct : Prop
-  overseesEffectivenessAndEfficiency : Prop
-  promotesPoliceCommunityRelations : Prop
-  assessesVisiblePolicing : Prop
-  liaisesOnProvincialCrimeAndPolicing : Prop
+  provinceEntitledToMonitorPoliceConduct : Prop
+  provinceEntitledToOverseeEffectivenessAndEfficiency : Prop
+  provinceEntitledToPromotePoliceCommunityRelations : Prop
+  provinceEntitledToAssessVisiblePolicing : Prop
+  provinceEntitledToLiaiseOnProvincialCrimeAndPolicing : Prop
   mayInvestigatePoliceInefficiencyOrCommunityRelationsBreakdown : Prop
-  makesRecommendationsToCabinetMember : Prop
-  independentComplaintsBodyInvestigatesProvincialComplaints : Prop
+  mustMakeRecommendationsToCabinetMember : Prop
+  complaintLodgedByProvincialExecutive : Prop
+  independentComplaintsBodyEstablishedByNationalLegislation : Prop
+  independentComplaintsBodyInvestigatesProvincialComplaint : Prop
   nationalLawProvidesMunicipalPoliceServiceFramework : Prop
   intergovernmentalPoliceCoordinationCommitteeEstablished : Prop
   provincialLegislatureMayRequireCommissionerToAppear : Prop
 
+/-- Section 206(3) confers provincial oversight entitlements; subsection
+(5)(a) makes investigation permissive while (5)(b) requires recommendations.
+Under subsection (6), investigation by the independent complaints body is
+conditional on a complaint lodged by the provincial executive. Subsections
+(7)–(8) impose separate national-framework and coordination duties.
+Subsection (9) confers a legislative power to require an appearance. -/
 def ProvincialPoliceOversight.compliant
     (p : ProvincialPoliceOversight) : Prop :=
-  p.monitorsPoliceConduct ∧ p.overseesEffectivenessAndEfficiency ∧
-  p.promotesPoliceCommunityRelations ∧ p.assessesVisiblePolicing ∧
-  p.liaisesOnProvincialCrimeAndPolicing ∧
-  p.mayInvestigatePoliceInefficiencyOrCommunityRelationsBreakdown ∧
-  p.makesRecommendationsToCabinetMember ∧
-  p.independentComplaintsBodyInvestigatesProvincialComplaints ∧
+  p.mustMakeRecommendationsToCabinetMember ∧
+  (p.complaintLodgedByProvincialExecutive →
+    p.independentComplaintsBodyEstablishedByNationalLegislation ∧
+    p.independentComplaintsBodyInvestigatesProvincialComplaint) ∧
   p.nationalLawProvidesMunicipalPoliceServiceFramework ∧
-  p.intergovernmentalPoliceCoordinationCommitteeEstablished ∧
-  p.provincialLegislatureMayRequireCommissionerToAppear
+  p.intergovernmentalPoliceCoordinationCommitteeEstablished
 
 structure PoliceCommissionerAppointment where
   nationalCommissionerAppointedByPresident : Prop
   nationalCommissionerControlsAndManagesService : Prop
   controlConsistentWithNationalPolicyAndMinisterialDirections : Prop
   provincialCommissionerAppointedByNationalCommissionerWithProvincialExecutiveConcurrence : Prop
+  nationalCommissionerAndProvinceCannotAgreeOnAppointment : Prop
   ministerMediatesIfNationalCommissionerAndProvinceCannotAgree : Prop
   provincialCommissionerResponsibleForProvincialPolicing : Prop
   provincialCommissionerSubjectToNationalCommissionerControl : Prop
@@ -254,7 +260,8 @@ def PoliceCommissionerAppointment.compliant
   a.nationalCommissionerControlsAndManagesService ∧
   a.controlConsistentWithNationalPolicyAndMinisterialDirections ∧
   a.provincialCommissionerAppointedByNationalCommissionerWithProvincialExecutiveConcurrence ∧
-  a.ministerMediatesIfNationalCommissionerAndProvinceCannotAgree ∧
+  (a.nationalCommissionerAndProvinceCannotAgreeOnAppointment →
+    a.ministerMediatesIfNationalCommissionerAndProvinceCannotAgree) ∧
   a.provincialCommissionerResponsibleForProvincialPolicing ∧
   a.provincialCommissionerSubjectToNationalCommissionerControl ∧
   a.annualProvincialReportToLegislature ∧
@@ -266,16 +273,19 @@ structure IntelligenceServiceEstablishment where
   notDefenceOrPoliceIntelligenceDivision : Prop
   establishedByPresident : Prop
   establishedInTermsOfNationalLegislation : Prop
-  headAppointedByPresident : Prop
   politicalResponsibilityAssumedByPresidentOrDesignatedToCabinetMember : Prop
 
+/-- Section 209(1) applies the presidential-establishment and statutory
+establishment conditions only to intelligence services outside the defence
+force and police service intelligence divisions. Subsection (2)'s political
+responsibility rule applies to intelligence services generally. The text
+does not impose a general presidential appointment rule for service heads. -/
 def IntelligenceServiceEstablishment.valid
     (i : IntelligenceServiceEstablishment) : Prop :=
-  i.notDefenceOrPoliceIntelligenceDivision →
+  (i.notDefenceOrPoliceIntelligenceDivision →
     i.establishedByPresident ∧
-    i.establishedInTermsOfNationalLegislation ∧
-    i.headAppointedByPresident ∧
-    i.politicalResponsibilityAssumedByPresidentOrDesignatedToCabinetMember
+    i.establishedInTermsOfNationalLegislation) ∧
+  i.politicalResponsibilityAssumedByPresidentOrDesignatedToCabinetMember
 
 structure IntelligenceOversight where
   nationalLegislationRegulatesObjectsPowersAndFunctions : Prop
@@ -399,15 +409,46 @@ theorem section206_national_policing_policy
 framework, coordination and legislative accountability. -/
 theorem section206_provincial_police_oversight
     (p : ProvincialPoliceOversight) (h : p.compliant) :
-    p.monitorsPoliceConduct ∧ p.overseesEffectivenessAndEfficiency ∧
-    p.promotesPoliceCommunityRelations ∧ p.assessesVisiblePolicing ∧
-    p.liaisesOnProvincialCrimeAndPolicing ∧
-    p.mayInvestigatePoliceInefficiencyOrCommunityRelationsBreakdown ∧
-    p.makesRecommendationsToCabinetMember ∧
-    p.independentComplaintsBodyInvestigatesProvincialComplaints ∧
+    p.mustMakeRecommendationsToCabinetMember ∧
+    (p.complaintLodgedByProvincialExecutive →
+      p.independentComplaintsBodyEstablishedByNationalLegislation ∧
+      p.independentComplaintsBodyInvestigatesProvincialComplaint) ∧
     p.nationalLawProvidesMunicipalPoliceServiceFramework ∧
-    p.intergovernmentalPoliceCoordinationCommitteeEstablished ∧
-    p.provincialLegislatureMayRequireCommissionerToAppear := h
+    p.intergovernmentalPoliceCoordinationCommitteeEstablished := h
+
+/-- Provincial oversight entitlements and discretionary powers do not
+require the province to exercise every available oversight function. -/
+def section206_entitlements_without_exercise : ProvincialPoliceOversight where
+  provinceEntitledToMonitorPoliceConduct := True
+  provinceEntitledToOverseeEffectivenessAndEfficiency := True
+  provinceEntitledToPromotePoliceCommunityRelations := True
+  provinceEntitledToAssessVisiblePolicing := True
+  provinceEntitledToLiaiseOnProvincialCrimeAndPolicing := True
+  mayInvestigatePoliceInefficiencyOrCommunityRelationsBreakdown := True
+  mustMakeRecommendationsToCabinetMember := True
+  complaintLodgedByProvincialExecutive := False
+  independentComplaintsBodyEstablishedByNationalLegislation := True
+  independentComplaintsBodyInvestigatesProvincialComplaint := False
+  nationalLawProvidesMunicipalPoliceServiceFramework := True
+  intergovernmentalPoliceCoordinationCommitteeEstablished := True
+  provincialLegislatureMayRequireCommissionerToAppear := True
+
+theorem section206_oversight_powers_are_not_compulsory_exercises :
+    section206_entitlements_without_exercise.compliant ∧
+    ¬ section206_entitlements_without_exercise.mayInvestigatePoliceInefficiencyOrCommunityRelationsBreakdown ∧
+    ¬ section206_entitlements_without_exercise.complaintLodgedByProvincialExecutive ∧
+    ¬ section206_entitlements_without_exercise.independentComplaintsBodyInvestigatesProvincialComplaint := by
+  simp [ProvincialPoliceOversight.compliant,
+    section206_entitlements_without_exercise]
+
+/-- Once a provincial executive lodges the complaint contemplated by
+section 206(6), the independent body must investigate it. -/
+theorem section206_complaint_triggers_investigation
+    (p : ProvincialPoliceOversight) (h : p.compliant)
+    (hComplaint : p.complaintLodgedByProvincialExecutive) :
+    p.independentComplaintsBodyEstablishedByNationalLegislation ∧
+    p.independentComplaintsBodyInvestigatesProvincialComplaint :=
+  h.2.1 hComplaint
 
 /-- Section 207: national and provincial commissioner appointment, command,
 mediation, reporting and the provincial executive's loss-of-confidence route. -/
@@ -417,7 +458,8 @@ theorem section207_police_commissioner_control
     a.nationalCommissionerControlsAndManagesService ∧
     a.controlConsistentWithNationalPolicyAndMinisterialDirections ∧
     a.provincialCommissionerAppointedByNationalCommissionerWithProvincialExecutiveConcurrence ∧
-    a.ministerMediatesIfNationalCommissionerAndProvinceCannotAgree ∧
+    (a.nationalCommissionerAndProvinceCannotAgreeOnAppointment →
+      a.ministerMediatesIfNationalCommissionerAndProvinceCannotAgree) ∧
     a.provincialCommissionerResponsibleForProvincialPolicing ∧
     a.provincialCommissionerSubjectToNationalCommissionerControl ∧
     a.annualProvincialReportToLegislature ∧ a.reportCopySentToNationalCommissioner := h
@@ -433,11 +475,10 @@ theorem section208_police_secretariat
 require presidential establishment and appointment under national law. -/
 theorem section209_intelligence_establishment
     (i : IntelligenceServiceEstablishment) (h : i.valid) :
-    i.notDefenceOrPoliceIntelligenceDivision →
+    (i.notDefenceOrPoliceIntelligenceDivision →
       i.establishedByPresident ∧
-      i.establishedInTermsOfNationalLegislation ∧
-      i.headAppointedByPresident ∧
-      i.politicalResponsibilityAssumedByPresidentOrDesignatedToCabinetMember := h
+      i.establishedInTermsOfNationalLegislation) ∧
+    i.politicalResponsibilityAssumedByPresidentOrDesignatedToCabinetMember := h
 
 /-- Section 210: statutory regulation, coordination and civilian monitoring;
 the inspector's Assembly approval threshold is at least two thirds. -/
