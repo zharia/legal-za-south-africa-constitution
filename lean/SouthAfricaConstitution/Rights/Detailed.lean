@@ -6016,6 +6016,89 @@ theorem section35_3_b_adequate_facilities_are_required :
   simp [Section35AccusedDefencePreparation.compliant,
     section35_3_b_inadequate_facilities_countermodel]
 
+/-- Section 35(3)(c): every accused person has the right to a
+public trial, and the trial must be before an ordinary court. -/
+structure Section35AccusedPublicOrdinaryTrial (Person : Type) where
+  accused : Person → Prop
+  trialIsPublic : Person → Prop
+  trialBeforeOrdinaryCourt : Person → Prop
+
+def Section35AccusedPublicOrdinaryTrial.compliant
+    {Person : Type} (t : Section35AccusedPublicOrdinaryTrial Person) : Prop :=
+  ∀ person, t.accused person →
+    t.trialIsPublic person ∧ t.trialBeforeOrdinaryCourt person
+
+theorem section35_3_c_every_accused_person_has_public_trial_before_ordinary_court
+    {Person : Type} (t : Section35AccusedPublicOrdinaryTrial Person)
+    (h : t.compliant) (person : Person) (hAccused : t.accused person) :
+    t.trialIsPublic person ∧ t.trialBeforeOrdinaryCourt person :=
+  h person hAccused
+
+def section35_3_c_nonpublic_trial_countermodel :
+    Section35AccusedPublicOrdinaryTrial Unit where
+  accused := fun _ => True
+  trialIsPublic := fun _ => False
+  trialBeforeOrdinaryCourt := fun _ => True
+
+theorem section35_3_c_trial_must_be_public :
+    ¬ section35_3_c_nonpublic_trial_countermodel.compliant := by
+  simp [Section35AccusedPublicOrdinaryTrial.compliant,
+    section35_3_c_nonpublic_trial_countermodel]
+
+def section35_3_c_nonordinary_court_countermodel :
+    Section35AccusedPublicOrdinaryTrial Unit where
+  accused := fun _ => True
+  trialIsPublic := fun _ => True
+  trialBeforeOrdinaryCourt := fun _ => False
+
+theorem section35_3_c_trial_must_be_before_ordinary_court :
+    ¬ section35_3_c_nonordinary_court_countermodel.compliant := by
+  simp [Section35AccusedPublicOrdinaryTrial.compliant,
+    section35_3_c_nonordinary_court_countermodel]
+
+/-- Section 35(3)(d): the trial must begin and conclude without
+unreasonable delay. The two temporal requirements remain independent;
+reasonableness is an external legal/factual input. -/
+structure Section35AccusedTrialDelay (Person : Type) where
+  accused : Person → Prop
+  trialBeginsWithoutUnreasonableDelay : Person → Prop
+  trialConcludesWithoutUnreasonableDelay : Person → Prop
+
+def Section35AccusedTrialDelay.compliant
+    {Person : Type} (t : Section35AccusedTrialDelay Person) : Prop :=
+  ∀ person, t.accused person →
+    t.trialBeginsWithoutUnreasonableDelay person ∧
+    t.trialConcludesWithoutUnreasonableDelay person
+
+theorem section35_3_d_every_accused_trial_begins_and_concludes_without_unreasonable_delay
+    {Person : Type} (t : Section35AccusedTrialDelay Person)
+    (h : t.compliant) (person : Person) (hAccused : t.accused person) :
+    t.trialBeginsWithoutUnreasonableDelay person ∧
+      t.trialConcludesWithoutUnreasonableDelay person :=
+  h person hAccused
+
+def section35_3_d_unreasonable_start_delay_countermodel :
+    Section35AccusedTrialDelay Unit where
+  accused := fun _ => True
+  trialBeginsWithoutUnreasonableDelay := fun _ => False
+  trialConcludesWithoutUnreasonableDelay := fun _ => True
+
+theorem section35_3_d_trial_must_begin_without_unreasonable_delay :
+    ¬ section35_3_d_unreasonable_start_delay_countermodel.compliant := by
+  simp [Section35AccusedTrialDelay.compliant,
+    section35_3_d_unreasonable_start_delay_countermodel]
+
+def section35_3_d_unreasonable_conclusion_delay_countermodel :
+    Section35AccusedTrialDelay Unit where
+  accused := fun _ => True
+  trialBeginsWithoutUnreasonableDelay := fun _ => True
+  trialConcludesWithoutUnreasonableDelay := fun _ => False
+
+theorem section35_3_d_trial_must_conclude_without_unreasonable_delay :
+    ¬ section35_3_d_unreasonable_conclusion_delay_countermodel.compliant := by
+  simp [Section35AccusedTrialDelay.compliant,
+    section35_3_d_unreasonable_conclusion_delay_countermodel]
+
 
 
 /-- Section 35(4): information required by section 35 must be communicated
