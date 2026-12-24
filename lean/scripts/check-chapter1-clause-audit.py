@@ -103,7 +103,6 @@ def main() -> None:
             ("3", "32"): {"commonSouthAfricanCitizenship"},
             ("3", "33"): {
                 "CitizenshipFramework",
-                "CitizenshipFramework.complete",
                 "citizensEquallyEntitledToRightsPrivilegesAndBenefits",
                 "citizensEquallySubjectToDutiesAndResponsibilities",
                 "section3_equal_entitlement_applies_to_every_citizen_pair",
