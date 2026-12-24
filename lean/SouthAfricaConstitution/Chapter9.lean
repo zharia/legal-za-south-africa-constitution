@@ -300,26 +300,41 @@ structure AuditorGeneralFunctions where
   mayAuditPubliclyFundedOrPublicPurposeEntities : Prop
   reportsToInterestedLegislatures : Prop
   reportsMadePublic : Prop
-  additionalNationalLegislationPowersProvided : Prop
+  nationalLegislationPrescribesAdditionalPowers : Prop
+  hasAdditionalPowersPrescribedByNationalLegislation : Prop
 
+/-- Section 188(1) imposes the mandatory audit remit and subsection (3)
+requires reporting. The additional powers in subsection (4) depend on what
+national legislation prescribes and are not a prerequisite to compliance. -/
 def AuditorGeneralFunctions.compliant
     (a : AuditorGeneralFunctions) : Prop :=
   a.auditsNationalAndProvincialDepartments ∧ a.auditsMunicipalities ∧
   a.auditsOtherStatutorilyRequiredEntities ∧
-  a.reportsToInterestedLegislatures ∧ a.reportsMadePublic ∧
-  a.additionalNationalLegislationPowersProvided
+  a.reportsToInterestedLegislatures ∧ a.reportsMadePublic
+
+def AuditorGeneralFunctions.additionalPowersRule
+    (a : AuditorGeneralFunctions) : Prop :=
+  a.nationalLegislationPrescribesAdditionalPowers →
+    a.hasAdditionalPowersPrescribedByNationalLegislation
 
 structure ElectoralCommissionFunctions where
   managesNationalProvincialAndMunicipalElections : Prop
   ensuresFreeAndFairElections : Prop
   declaresResultsWithinStatutoryPeriod : Prop
-  additionalNationalLegislationPowersProvided : Prop
+  nationalLegislationPrescribesAdditionalPowers : Prop
+  hasAdditionalPowersPrescribedByNationalLegislation : Prop
 
+/-- Section 190(1) duties stand independently of subsection (2)'s
+legislatively prescribed additional powers. -/
 def ElectoralCommissionFunctions.compliant
     (e : ElectoralCommissionFunctions) : Prop :=
   e.managesNationalProvincialAndMunicipalElections ∧
-  e.ensuresFreeAndFairElections ∧ e.declaresResultsWithinStatutoryPeriod ∧
-  e.additionalNationalLegislationPowersProvided
+  e.ensuresFreeAndFairElections ∧ e.declaresResultsWithinStatutoryPeriod
+
+def ElectoralCommissionFunctions.additionalPowersRule
+    (e : ElectoralCommissionFunctions) : Prop :=
+  e.nationalLegislationPrescribesAdditionalPowers →
+    e.hasAdditionalPowersPrescribedByNationalLegislation
 
 
 structure CulturalReligiousLinguisticCommissionFunctions where
@@ -624,8 +639,10 @@ theorem section188_public_reporting
 /-- Section 188(4): additional powers and functions are supplied by national
 legislation; this is not an invented catalogue of those powers. -/
 theorem section188_additional_statutory_powers
-    (a : AuditorGeneralFunctions) (h : a.compliant) :
-    a.additionalNationalLegislationPowersProvided := h.2.2.2.2.2
+    (a : AuditorGeneralFunctions) (h : a.additionalPowersRule)
+    (hPrescribed : a.nationalLegislationPrescribesAdditionalPowers) :
+    a.hasAdditionalPowersPrescribedByNationalLegislation :=
+  h hPrescribed
 
 /-- Section 189: the Auditor-General's term is bounded inclusively by five
 and ten years and is non-renewable. -/
@@ -652,8 +669,10 @@ theorem section190_result_deadline
 /-- Section 190(2): additional powers and functions are supplied by national
 legislation. -/
 theorem section190_additional_statutory_powers
-    (e : ElectoralCommissionFunctions) (h : e.compliant) :
-    e.additionalNationalLegislationPowersProvided := h.2.2.2
+    (e : ElectoralCommissionFunctions) (h : e.additionalPowersRule)
+    (hPrescribed : e.nationalLegislationPrescribesAdditionalPowers) :
+    e.hasAdditionalPowersPrescribedByNationalLegislation :=
+  h hPrescribed
 
 /-- Section 191: at least three members are required; number and terms are
 prescribed by national legislation. -/
