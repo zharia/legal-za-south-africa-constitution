@@ -426,3 +426,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 67 guard path corrected: the workflow runs from `lean/`, so U027's module path is read relative to that directory. Commit `284f3bb50e1c8c3a750b4cb89e8392082868747c`; exact-head CI pending.
+
+
+- Section 69(1)(c) now universally constrains every compulsion event to a person/institution, an underlying summons or report requirement under (a)/(b), and a basis in national legislation or Council rules/orders. Countermodels isolate missing legal basis and missing prior requirement; non-exercise remains compliant. Code `be8410fc65d13aa6efe502a8b639f7a3496f8e46`; audit `4050092dbdad8db61c7de761f63fd9b185bff504`; queue `a1569d8ec82018d8d74d6964047fcb0516213e6c`; checker `18cfe85cb42e930b1c84b28f437f3b2ef7513e1d`. Exact-head CI pending.
