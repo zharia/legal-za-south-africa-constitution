@@ -1236,7 +1236,9 @@ theorem tenth_amendment_schedule_lineage_is_historical
 grounds retain recall as a conjunct; absence retains the Council-rules
 condition. -/
 structure Section62PermanentDelegateCessation where
+  ceasesToBePermanentDelegate : Prop
   provincialLegislatureEligibilityLostOtherThanAppointment : Prop
+  provincialLegislatureEligibilityLostDueToAppointment : Prop
   becomesCabinetMember : Prop
   provincialLegislatureConfidenceLost : Prop
   recalledByNominatingPartyAfterConfidenceLoss : Prop
@@ -1245,7 +1247,7 @@ structure Section62PermanentDelegateCessation where
   absentFromCouncilWithoutPermission : Prop
   councilRulesPrescribeLossForAbsenceCircumstances : Prop
 
-def Section62PermanentDelegateCessation.valid
+def Section62PermanentDelegateCessation.hasConstitutionalCessationGround
     (c : Section62PermanentDelegateCessation) : Prop :=
   c.provincialLegislatureEligibilityLostOtherThanAppointment ∨
   c.becomesCabinetMember ∨
@@ -1255,6 +1257,10 @@ def Section62PermanentDelegateCessation.valid
     c.recalledByNominatingPartyAfterMembershipLoss) ∨
   (c.absentFromCouncilWithoutPermission ∧
     c.councilRulesPrescribeLossForAbsenceCircumstances)
+
+def Section62PermanentDelegateCessation.valid
+    (c : Section62PermanentDelegateCessation) : Prop :=
+  c.ceasesToBePermanentDelegate ↔ c.hasConstitutionalCessationGround
 
 /-- Section 62(5): permanent-delegate vacancies are filled under national
 legislation; the implementation mechanism remains an external dependency. -/
@@ -1308,21 +1314,22 @@ theorem section62_3a_term_expires_before_first_new_legislature_sitting
     t.termExpiresImmediatelyBeforeFirstSitting := h ⟨election, sitting⟩
 
 theorem section62_4_cessation_has_one_of_five_constitutional_grounds
-    (c : Section62PermanentDelegateCessation) (h : c.valid) :
-    c.provincialLegislatureEligibilityLostOtherThanAppointment ∨
-    c.becomesCabinetMember ∨
-    (c.provincialLegislatureConfidenceLost ∧
-      c.recalledByNominatingPartyAfterConfidenceLoss) ∨
-    (c.ceasesMembershipOfNominatingParty ∧
-      c.recalledByNominatingPartyAfterMembershipLoss) ∨
-    (c.absentFromCouncilWithoutPermission ∧
-      c.councilRulesPrescribeLossForAbsenceCircumstances) := h
+    (c : Section62PermanentDelegateCessation) (h : c.valid)
+    (hCeases : c.ceasesToBePermanentDelegate) :
+    c.hasConstitutionalCessationGround := h.mp hCeases
+
+theorem section62_4_any_ground_causes_cessation
+    (c : Section62PermanentDelegateCessation) (h : c.valid)
+    (hGround : c.hasConstitutionalCessationGround) :
+    c.ceasesToBePermanentDelegate := h.mpr hGround
 
 /-- Loss of membership in the nominating party alone does not trigger
 cessation unless that party recalls the permanent delegate. -/
 def section62_4_party_membership_loss_without_recall_countermodel :
     Section62PermanentDelegateCessation where
+  ceasesToBePermanentDelegate := True
   provincialLegislatureEligibilityLostOtherThanAppointment := False
+  provincialLegislatureEligibilityLostDueToAppointment := False
   becomesCabinetMember := False
   provincialLegislatureConfidenceLost := False
   recalledByNominatingPartyAfterConfidenceLoss := False
@@ -1340,7 +1347,9 @@ theorem section62_4_party_membership_loss_without_recall_is_insufficient :
 rules prescribe loss of office for the relevant circumstances. -/
 def section62_4_absence_without_rule_countermodel :
     Section62PermanentDelegateCessation where
+  ceasesToBePermanentDelegate := True
   provincialLegislatureEligibilityLostOtherThanAppointment := False
+  provincialLegislatureEligibilityLostDueToAppointment := False
   becomesCabinetMember := False
   provincialLegislatureConfidenceLost := False
   recalledByNominatingPartyAfterConfidenceLoss := False
@@ -1358,7 +1367,9 @@ theorem section62_4_absence_without_rule_is_insufficient :
 permanent delegate is expressly excluded from the first cessation ground. -/
 def section62_4_appointment_caused_eligibility_loss_countermodel :
     Section62PermanentDelegateCessation where
+  ceasesToBePermanentDelegate := True
   provincialLegislatureEligibilityLostOtherThanAppointment := False
+  provincialLegislatureEligibilityLostDueToAppointment := True
   becomesCabinetMember := False
   provincialLegislatureConfidenceLost := False
   recalledByNominatingPartyAfterConfidenceLoss := False
@@ -1370,7 +1381,29 @@ def section62_4_appointment_caused_eligibility_loss_countermodel :
 theorem section62_4_appointment_caused_eligibility_loss_is_not_a_ground :
     ¬ section62_4_appointment_caused_eligibility_loss_countermodel.valid := by
   simp [Section62PermanentDelegateCessation.valid,
+    Section62PermanentDelegateCessation.hasConstitutionalCessationGround,
     section62_4_appointment_caused_eligibility_loss_countermodel]
+
+/-- A delegate with none of the five cessation grounds remains a
+permanent delegate; absence of a trigger is not itself non-compliance. -/
+def section62_4_no_ground_no_cessation_countermodel :
+    Section62PermanentDelegateCessation where
+  ceasesToBePermanentDelegate := False
+  provincialLegislatureEligibilityLostOtherThanAppointment := False
+  provincialLegislatureEligibilityLostDueToAppointment := False
+  becomesCabinetMember := False
+  provincialLegislatureConfidenceLost := False
+  recalledByNominatingPartyAfterConfidenceLoss := False
+  ceasesMembershipOfNominatingParty := False
+  recalledByNominatingPartyAfterMembershipLoss := False
+  absentFromCouncilWithoutPermission := False
+  councilRulesPrescribeLossForAbsenceCircumstances := False
+
+theorem section62_4_no_ground_does_not_require_cessation :
+    section62_4_no_ground_no_cessation_countermodel.valid := by
+  simp [Section62PermanentDelegateCessation.valid,
+    Section62PermanentDelegateCessation.hasConstitutionalCessationGround,
+    section62_4_no_ground_no_cessation_countermodel]
 
 theorem section62_5_vacancies_are_filled_under_national_legislation
     (v : Section62PermanentDelegateVacancy) (h : v.valid)
