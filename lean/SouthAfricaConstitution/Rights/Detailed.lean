@@ -7048,6 +7048,152 @@ theorem detaineeAssignmentAndNoticeAreConditional :
   · simp [a]
   · simp [a]
 
+/-- Section 35(2)(c): where substantial injustice would otherwise
+result, the State must assign a practitioner, bear the expense, and give
+prompt notice of this conditional entitlement. -/
+structure Section35DetentionStateFundedAssistance (Person : Type) where
+  detained : Person → Prop
+  sentencedPrisoner : Person → Prop
+  substantialInjusticeWouldOtherwiseResult : Person → Prop
+  practitionerAssignedByState : Person → Prop
+  assignmentAtStateExpense : Person → Prop
+  informedPromptlyOfAssignmentRight : Person → Prop
+
+def Section35DetentionStateFundedAssistance.compliant
+    {Person : Type} (a : Section35DetentionStateFundedAssistance Person) : Prop :=
+  ∀ person, (a.detained person ∨ a.sentencedPrisoner person) →
+    a.substantialInjusticeWouldOtherwiseResult person →
+      a.practitionerAssignedByState person ∧
+      a.assignmentAtStateExpense person ∧
+      a.informedPromptlyOfAssignmentRight person
+
+theorem section35_2_c_every_qualifying_detainee_receives_state_funded_assistance
+    {Person : Type} (a : Section35DetentionStateFundedAssistance Person)
+    (h : a.compliant) (person : Person)
+    (hCovered : a.detained person ∨ a.sentencedPrisoner person)
+    (hSubstantial : a.substantialInjusticeWouldOtherwiseResult person) :
+    a.practitionerAssignedByState person ∧
+      a.assignmentAtStateExpense person ∧
+      a.informedPromptlyOfAssignmentRight person :=
+  h person hCovered hSubstantial
+
+def section35_2_c_missing_state_assignment_countermodel :
+    Section35DetentionStateFundedAssistance Unit where
+  detained := fun _ => True
+  sentencedPrisoner := fun _ => False
+  substantialInjusticeWouldOtherwiseResult := fun _ => True
+  practitionerAssignedByState := fun _ => False
+  assignmentAtStateExpense := fun _ => True
+  informedPromptlyOfAssignmentRight := fun _ => True
+
+theorem section35_2_c_state_assignment_is_required :
+    ¬ section35_2_c_missing_state_assignment_countermodel.compliant := by
+  simp [Section35DetentionStateFundedAssistance.compliant,
+    section35_2_c_missing_state_assignment_countermodel]
+
+def section35_2_c_missing_state_expense_countermodel :
+    Section35DetentionStateFundedAssistance Unit where
+  detained := fun _ => False
+  sentencedPrisoner := fun _ => True
+  substantialInjusticeWouldOtherwiseResult := fun _ => True
+  practitionerAssignedByState := fun _ => True
+  assignmentAtStateExpense := fun _ => False
+  informedPromptlyOfAssignmentRight := fun _ => True
+
+theorem section35_2_c_assignment_must_be_at_state_expense :
+    ¬ section35_2_c_missing_state_expense_countermodel.compliant := by
+  simp [Section35DetentionStateFundedAssistance.compliant,
+    section35_2_c_missing_state_expense_countermodel]
+
+def section35_2_c_late_notice_countermodel :
+    Section35DetentionStateFundedAssistance Unit where
+  detained := fun _ => True
+  sentencedPrisoner := fun _ => False
+  substantialInjusticeWouldOtherwiseResult := fun _ => True
+  practitionerAssignedByState := fun _ => True
+  assignmentAtStateExpense := fun _ => True
+  informedPromptlyOfAssignmentRight := fun _ => False
+
+theorem section35_2_c_assignment_right_notice_must_be_prompt :
+    ¬ section35_2_c_late_notice_countermodel.compliant := by
+  simp [Section35DetentionStateFundedAssistance.compliant,
+    section35_2_c_late_notice_countermodel]
+
+theorem section35_2_c_assignment_is_conditional :
+    ∃ a : Section35DetentionStateFundedAssistance Unit,
+      a.compliant ∧
+      ¬ a.substantialInjusticeWouldOtherwiseResult () ∧
+      ¬ a.practitionerAssignedByState () ∧
+      ¬ a.assignmentAtStateExpense () ∧
+      ¬ a.informedPromptlyOfAssignmentRight () := by
+  let a : Section35DetentionStateFundedAssistance Unit :=
+    { detained := fun _ => True
+      sentencedPrisoner := fun _ => False
+      substantialInjusticeWouldOtherwiseResult := fun _ => False
+      practitionerAssignedByState := fun _ => False
+      assignmentAtStateExpense := fun _ => False
+      informedPromptlyOfAssignmentRight := fun _ => False }
+  refine ⟨a, ?_, ?_, ?_, ?_, ?_⟩
+  · simp [Section35DetentionStateFundedAssistance.compliant, a]
+  · simp [a]
+  · simp [a]
+  · simp [a]
+  · simp [a]
+
+/-- Section 35(2)(d): every detained person must be able personally to
+challenge the lawfulness of detention before a court; unlawful detention
+requires release. -/
+structure Section35UniversalDetentionChallenge (Person : Type) where
+  detained : Person → Prop
+  mayChallengePersonallyBeforeCourt : Person → Prop
+  detentionIsUnlawful : Person → Prop
+  released : Person → Prop
+
+def Section35UniversalDetentionChallenge.compliant
+    {Person : Type} (c : Section35UniversalDetentionChallenge Person) : Prop :=
+  ∀ person, c.detained person →
+    c.mayChallengePersonallyBeforeCourt person ∧
+    (c.detentionIsUnlawful person → c.released person)
+
+theorem section35_2_d_every_detainee_may_challenge_personally_before_court
+    {Person : Type} (c : Section35UniversalDetentionChallenge Person)
+    (h : c.compliant) (person : Person)
+    (hDetained : c.detained person) :
+    c.mayChallengePersonallyBeforeCourt person :=
+  (h person hDetained).1
+
+theorem section35_2_d_unlawful_detention_requires_release
+    {Person : Type} (c : Section35UniversalDetentionChallenge Person)
+    (h : c.compliant) (person : Person)
+    (hDetained : c.detained person)
+    (hUnlawful : c.detentionIsUnlawful person) :
+    c.released person :=
+  (h person hDetained).2 hUnlawful
+
+def section35_2_d_no_personal_challenge_countermodel :
+    Section35UniversalDetentionChallenge Unit where
+  detained := fun _ => True
+  mayChallengePersonallyBeforeCourt := fun _ => False
+  detentionIsUnlawful := fun _ => False
+  released := fun _ => False
+
+theorem section35_2_d_personal_challenge_is_required :
+    ¬ section35_2_d_no_personal_challenge_countermodel.compliant := by
+  simp [Section35UniversalDetentionChallenge.compliant,
+    section35_2_d_no_personal_challenge_countermodel]
+
+def section35_2_d_unlawful_detention_without_release_countermodel :
+    Section35UniversalDetentionChallenge Unit where
+  detained := fun _ => True
+  mayChallengePersonallyBeforeCourt := fun _ => True
+  detentionIsUnlawful := fun _ => True
+  released := fun _ => False
+
+theorem section35_2_d_unlawful_detention_must_end_in_release :
+    ¬ section35_2_d_unlawful_detention_without_release_countermodel.compliant := by
+  simp [Section35UniversalDetentionChallenge.compliant,
+    section35_2_d_unlawful_detention_without_release_countermodel]
+
 /-- Section 35(3)(g)–(h): equivalent legal representation and prompt-notice
 guarantees for an accused person, with state assignment conditional on
 substantial injustice otherwise resulting. -/
