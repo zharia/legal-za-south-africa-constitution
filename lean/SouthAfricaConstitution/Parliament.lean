@@ -2371,6 +2371,69 @@ def Section47MembershipEligibility.eligible
   ¬ m.declaredOfUnsoundMindByCourtOfRepublic ∧
   ¬ m.criminalDisqualificationApplies
 
+theorem section47_1_e_requires_conviction_after_commencement
+    (m : Section47MembershipEligibility)
+    (h : m.criminalDisqualificationApplies) :
+    m.convictedAfterSectionTookEffect := h.1
+
+theorem section47_1_e_requires_imprisonment_exceeding_twelve_months
+    (m : Section47MembershipEligibility)
+    (h : m.criminalDisqualificationApplies) :
+    m.imprisonmentMonths > 12 := h.2.1
+
+theorem section47_1_e_requires_imprisonment_without_fine_option
+    (m : Section47MembershipEligibility)
+    (h : m.criminalDisqualificationApplies) :
+    m.imprisonmentWithoutOptionOfFine := h.2.2.1
+
+theorem section47_1_e_requires_domestic_offence_or_qualifying_foreign_conduct
+    (m : Section47MembershipEligibility)
+    (h : m.criminalDisqualificationApplies) :
+    m.offenceCommittedInRepublic ∨
+      (m.offenceCommittedOutsideRepublic ∧
+        m.foreignConductWouldBeOffenceInRepublic) := h.2.2.2.1
+
+theorem section47_1_e_requires_appeal_finality_or_expiry
+    (m : Section47MembershipEligibility)
+    (h : m.criminalDisqualificationApplies) :
+    m.appealAgainstConvictionOrSentenceDetermined ∨
+      m.timeForAppealExpired := h.2.2.2.2.1
+
+theorem section47_1_e_disqualification_ends_after_five_years
+    (m : Section47MembershipEligibility)
+    (hElapsed : m.fiveYearsSinceSentenceCompleted) :
+    ¬ m.criminalDisqualificationApplies := by
+  intro h
+  exact h.2.2.2.2.2 hElapsed
+
+/-- Countermodel: a foreign conviction does not trigger this disqualification
+unless the conduct would also have been an offence in the Republic. -/
+def section47_foreign_non_equivalent_offence_countermodel :
+    Section47MembershipEligibility where
+  citizen := True
+  qualifiedToVoteForNationalAssembly := True
+  remuneratedStateAppointmentOrService := False
+  isPresidentDeputyPresidentMinisterOrDeputyMinister := False
+  otherOfficeBearerFunctionsCompatibleWithAssemblyMembership := False
+  otherOfficeBearerDeclaredCompatibleByNationalLegislation := False
+  permanentNCOPDelegateOrProvincialOrMunicipalCouncillor := False
+  unrehabilitatedInsolvent := False
+  declaredOfUnsoundMindByCourtOfRepublic := False
+  convictedAfterSectionTookEffect := True
+  imprisonmentMonths := 13
+  imprisonmentWithoutOptionOfFine := True
+  offenceCommittedInRepublic := False
+  offenceCommittedOutsideRepublic := True
+  foreignConductWouldBeOffenceInRepublic := False
+  appealAgainstConvictionOrSentenceDetermined := True
+  timeForAppealExpired := False
+  fiveYearsSinceSentenceCompleted := False
+
+theorem section47_foreign_non_equivalent_offence_does_not_disqualify :
+    ¬ section47_foreign_non_equivalent_offence_countermodel.criminalDisqualificationApplies := by
+  simp [Section47MembershipEligibility.criminalDisqualificationApplies,
+    section47_foreign_non_equivalent_offence_countermodel]
+
 theorem section47_1_eligibility_requires_citizenship
     (m : Section47MembershipEligibility) (h : m.eligible) : m.citizen := h.1
 
