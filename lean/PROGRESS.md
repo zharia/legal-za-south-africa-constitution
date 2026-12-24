@@ -7030,3 +7030,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The first build of the new section 69 permissive-power witness failed in the vacuous proof for the disjunctive target class (person OR institution): the proof attempted to eliminate the disjunction as though it were a single False proposition. Replaced that step with case analysis over the two alternatives. No constitutional rule or model scope changed.
 - Corrective code commit: `a47a3e48298b4032655377a9fec3b072cf1c3391`. Exact-head CI pending; earlier runs remain failures.
+
+
+## Chapter 4 — section 70: internal powers and democratic rule requirements
+
+- Split section 70(1)(a)'s authority to determine/control internal arrangements, proceedings and procedures into six distinct powers. Added a separate exercise record and a constructive witness showing these permissive powers need not all be exercised.
+- Section 70(1)(b) now separates permissive rule-making from the conditional duty that any rules made have due regard to five distinct subjects: representative democracy, participatory democracy, accountability, transparency and public involvement.
+- Section 70(2)(a) now universally indexes six mandatory committee-rule dimensions over every Council committee. Section 70(2)(b) universally indexes all provinces and preserves democratic consistency. Section 70(2)(c) models both Council and committee participation by every minority party represented in the Council whenever a matter is decided under section 75, with democratic consistency separately recorded for each.
+- Updated all section 70 parent/subclause audit and queue rows; added regression guards for clauses 1.1, 1.2, 2.1, 2.2 and 2.3. Classification of committees, provinces, represented minority parties, section 75 matters and legal sufficiency of democratic consistency remain external review items.
+- Code commits: `f2d92e941f53e12688cfe611a2686b97f4e75344`, `159e3392b71bac3a6e6e4c0a98efedcb75f0321f`; audit `3cc53764cb66fbcde62c3a64eb33f76d9b681758`; queue `9be62c1b9f30fa76b94df51196be2b6a18abb59c`; checker `0e63f16bfd709c0f5cc62349906b338d01909db8`. Exact-head CI pending.
