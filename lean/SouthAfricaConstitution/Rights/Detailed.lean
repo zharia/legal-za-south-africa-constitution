@@ -4724,6 +4724,37 @@ def section31Activities : List CommunityCulturalActivity :=
 theorem section31_has_five_distinct_activities :
     section31Activities.length = 5 := by rfl
 
+/-- Section 31(1)(b): forming, joining and maintaining each of the three
+named association classes are separate activities; the same three actions
+are separately represented for other organs of civil society. -/
+inductive Section31AssociationalActivity where
+  | formCulturalAssociation
+  | joinCulturalAssociation
+  | maintainCulturalAssociation
+  | formReligiousAssociation
+  | joinReligiousAssociation
+  | maintainReligiousAssociation
+  | formLinguisticAssociation
+  | joinLinguisticAssociation
+  | maintainLinguisticAssociation
+  | formOtherOrganOfCivilSociety
+  | joinOtherOrganOfCivilSociety
+  | maintainOtherOrganOfCivilSociety
+  deriving DecidableEq, Repr
+
+def section31AssociationalActivities : List Section31AssociationalActivity :=
+  [ .formCulturalAssociation, .joinCulturalAssociation, .maintainCulturalAssociation
+  , .formReligiousAssociation, .joinReligiousAssociation, .maintainReligiousAssociation
+  , .formLinguisticAssociation, .joinLinguisticAssociation, .maintainLinguisticAssociation
+  , .formOtherOrganOfCivilSociety, .joinOtherOrganOfCivilSociety
+  , .maintainOtherOrganOfCivilSociety
+  ]
+
+theorem section31_has_twelve_distinct_associational_activities :
+    section31AssociationalActivities.length = 12 ∧
+    section31AssociationalActivities.Nodup := by
+  exact ⟨by rfl, by decide⟩
+
 /-- Section 31(1): the entitlement is indexed by both the person and
 the cultural, religious or linguistic community to which that person belongs. -/
 structure Section31UniversalCommunityEntitlement (Person Community : Type) where
@@ -4771,6 +4802,59 @@ theorem section31_universal_model_instantiates_community_member_record
     right.rightAvailableWithOtherMembers activity person community
   exact fun _ => right.everyMemberHasEachCommunityRight
     person community hMember activity
+
+/-- Section 31(1)(a): every member of a protected community has each of
+the three separate culture, religion and language rights with other members. -/
+theorem section31_every_member_has_culture_religion_and_language_rights
+    {Person Community : Type}
+    (right : Section31UniversalCommunityEntitlement Person Community)
+    (person : Person) (community : Community)
+    (hMember : right.belongsToCommunity person community) :
+    right.rightAvailableWithOtherMembers .enjoyCultureWithOtherMembers person community ∧
+    right.rightAvailableWithOtherMembers .practiseReligionWithOtherMembers person community ∧
+    right.rightAvailableWithOtherMembers .useLanguageWithOtherMembers person community := by
+  exact ⟨right.everyMemberHasEachCommunityRight person community hMember
+      .enjoyCultureWithOtherMembers,
+    right.everyMemberHasEachCommunityRight person community hMember
+      .practiseReligionWithOtherMembers,
+    right.everyMemberHasEachCommunityRight person community hMember
+      .useLanguageWithOtherMembers⟩
+
+/-- Section 31(1)(b): each member has each of the twelve separately
+enumerated association/other-civil-society actions with other members. -/
+structure Section31DetailedAssociationalEntitlement (Person Community : Type) where
+  belongsToCommunity : Person → Community → Prop
+  rightAvailableWithOtherMembers :
+    Section31AssociationalActivity → Person → Community → Prop
+
+def Section31DetailedAssociationalEntitlement.compliant
+    {Person Community : Type}
+    (right : Section31DetailedAssociationalEntitlement Person Community) : Prop :=
+  ∀ person community, right.belongsToCommunity person community →
+    ∀ activity : Section31AssociationalActivity,
+      right.rightAvailableWithOtherMembers activity person community
+
+theorem section31_every_member_has_each_associational_action
+    {Person Community : Type}
+    (right : Section31DetailedAssociationalEntitlement Person Community)
+    (h : right.compliant) (person : Person) (community : Community)
+    (hMember : right.belongsToCommunity person community)
+    (activity : Section31AssociationalActivity) :
+    right.rightAvailableWithOtherMembers activity person community :=
+  h person community hMember activity
+
+/-- Countermodel: the right to join a linguistic association is not
+subsumed by the rights to form or maintain it, or by other association rights. -/
+def section31_missing_join_linguistic_association_countermodel :
+    Section31DetailedAssociationalEntitlement Unit Unit where
+  belongsToCommunity := fun _ _ => True
+  rightAvailableWithOtherMembers := fun activity _ _ =>
+    activity ≠ .joinLinguisticAssociation
+
+theorem section31_join_linguistic_association_is_distinct_and_required :
+    ¬ section31_missing_join_linguistic_association_countermodel.compliant := by
+  intro h
+  exact h () () True.intro .joinLinguisticAssociation rfl
 
 /-- Section 31(2): the consistency limitation governs exercise of a
 subsection (1) right, rather than extinguishing the underlying entitlement. -/
