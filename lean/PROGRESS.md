@@ -6017,3 +6017,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added proofs for the universal government/language obligation and universal parity/equitable treatment, plus countermodels demonstrating that omitting other measures for one province/language pair, excluding South African Sign Language from parity, or denying equitable treatment to isiZulu defeats compliance.
 - Updated section 6(4) audit and checker and synchronized the full section 6 queue. Code: `ca0e0aabd9db6d4c93fc963030b5b0f8398ecdeb`; audit: `f4e9b95e0a0fdcf8184eca71da453d5a4a46a023`; checker: `44b968914b360a333e0340b592f208dc2e709fc7`; queue: `90c9de3d912d1f381b2f3a8cfa0feadb10f770b8`.
 - Exact-head CI remains pending. The model formalises constitutional scope, not the factual adequacy of particular laws, measures or outcomes.
+
+
+## 24 December 2026 — Chapter 2, section 15: freedom of religion, belief and opinion
+
+- Re-audited all ten section 15 source records. The model preserves five distinct universal freedoms; the permissive 'may' for observances at state/state-aided institutions; the three cumulative conditions (appropriate public-authority rules, equitable conduct, free and voluntary attendance); the two separate legislative recognition categories; and the requirement that recognition be consistent with section 15 and the other constitutional provisions.
+- The model does not turn the observance permission into a duty, or the recognition safeguard into a command to enact legislation. Substantive freedom boundaries, the equity/voluntariness tests, the legal content and validity of recognition statutes, section 36, conflicts among rights and factual application remain external.
+- All ten section 15 records are now MODELLED at source-bounded textual scope. Chapter 2 now has 36 MODELLED and 203 PARTIAL records; aggregate baseline: 1,515 PARTIAL, 105 MODELLED and 80 UNASSESSED.
+- Audit: `a2a04b905ec62fcd9c70be32b8e95ac52c15b334`; coverage: `8ff07c0d634ca4bf134a9ec4f0a0ebe93a32e244`; queue: `be1f2909d5f45602849a5f8f2c329b0099d46571`; Chapter 2 checker: `51783a42b1f27986958df696c0357ef440a14621`; coverage checker: `6d1678cf903ef17ded5063cc8babcb2143b15a42`; report generator: `74d7a82f47227b2e3fe14c0acae976a9880526aa`; report: `23e3df7aa4372f0be00a562c7254e4295663de26`; status/Golden Path: `cc81e9d867d11932b0c8e6550dbc0259677922c9` and `016d9a6860f12e6a6ecdac540f4eae3fce7876df`.
+- Exact-head whole-project CI is pending.
