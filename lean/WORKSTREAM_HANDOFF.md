@@ -579,3 +579,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 - Section 35(2)(a)–(b) passed exact-head whole-project Lean CI on `8f62c852085074ff1f08f035c12ab3b1b940c9a5` (run `51688151527`).
 - Section 35(2)(c)–(d): universal conditional State-funded counsel model with assignment/expense/prompt-notice countermodels; universal personal court challenge and release-if-unlawful model with negative countermodels. Code `7bef2bc0ab6135374ce1b10e7939b2c47d2e9bb0`; audit `7161bca7dcc00f64d0090825c367e41424664690`; queue `5e9dd992164ccda0b3758be1f29d83f11d4a1311`; checker `82b76a1dfbb417b58d0644ddf624c97fbf12e189`. Exact-head CI pending.
+
+
+- Section 35(2)(e)–(f): universal dignified-conditions model including the full minimum package and State-expense qualifiers; four distinct visitor categories with communication and visit rights for each existing relationship; negative and boundary countermodels. Code `36c8324d31afa9277a9ecc3219bf9efee5e1f192`; audit `1f95fc77e074181be590890c61f48a2716c22aab`; queue `36cd7fbe0f54fde5b622ad226fb72d2f50fd42f8`; checker `ecb688c00e1f64e5ed4ec7de0517fa1e39659a03`. Exact-head CI pending.
