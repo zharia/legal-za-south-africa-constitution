@@ -153,9 +153,11 @@ def main() -> None:
                 fail(f"line {line}: section 6(3)(b) must quantify the usage/preference duty over all municipalities")
         if key == ("6", "49"):
             required = {
-                "measuresAddressIndigenousLanguages",
-                "section6_2_discharge_targets_indigenous_languages",
+                "Section6_2LanguageDuty.discharge",
+                "section6_2_discharge_requires_practical_and_positive_measures",
+                "section6_2_discharge_targets_every_indigenous_language",
                 "section6_2_discharge_preserves_both_stated_ends",
+                "section6_2_advancement_duty_covers_each_indigenous_language",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 6(2) must preserve indigenous-language scope and both ends")
