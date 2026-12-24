@@ -6942,3 +6942,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The Chapter 4 checker advanced past the new section 63 checks and then failed on two stale section 74 audit rows. The model already contained the affected-province approval and assent-referral declarations; rows 74(8) and 74(9) had not been synchronized with them. Restored the exact declaration anchors in both the clause audit and remediation queue.
 - Audit `621c03a6efe9790ee178a904f19dda5dd8d8a8b1`; queue `e6f0bec05570bbbd3957fb9f7a85165ec21a6e83`. Exact-head CI pending. This correction adds no new legal inference; it repairs traceability metadata.
+
+
+## Audit taxonomy correction — section 67 is unnumbered text
+
+- Whole-project CI exposed a 1,580-versus-1,579 numbered-clause count mismatch. The extra Chapter 4 audit/queue row was section 67's standalone paragraph, which is not a numbered clause. The source paragraph remains covered in `UNNUMBERED_TEXT_REGISTER.tsv` (U027) and `CLAUSE_COVERAGE.tsv`; it was removed only from the numbered-clause audit and remediation queue.
+- Moved the section 67 universal-model regression guard into `check-clause-coverage.py`, where it verifies U027's source identity, reconciliation status and Lean declarations. This preserves semantic coverage without misclassifying unnumbered text as a numbered clause.
+- Audit `f3e82fb04b8f54a03116975bce4e7cab87152c35`; queue `d6604725008d4ae81d00c7a0270534a0d902cf3f`; Chapter 4 checker `798841121a06922b06dd93c118b876e449d0f31d`; coverage checker `03ca5bc2511d480f42be38918edf21bfc3208b88`. Exact-head CI pending.
