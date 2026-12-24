@@ -6515,6 +6515,64 @@ def ArrestFirstAppearanceTiming.compliant
    (t.fortyEightHoursExpiredOutsideOrdinaryCourtHoursOrNonCourtDay →
       t.broughtBeforeCourtByEndOfFirstOrdinaryCourtDayAfterExpiry))
 
+theorem section35_1_d_brought_before_court_as_soon_as_reasonably_possible
+    (t : ArrestFirstAppearanceTiming) (h : t.compliant) :
+    t.asSoonAsReasonablyPossible :=
+  h.2.1
+
+theorem section35_1_d_ordinary_case_has_48_hour_outer_limit
+    (t : ArrestFirstAppearanceTiming) (h : t.compliant)
+    (hOrdinary :
+      ¬ t.fortyEightHoursExpiredOutsideOrdinaryCourtHoursOrNonCourtDay) :
+    t.hoursAfterArrest ≤ 48 :=
+  h.2.2.1 hOrdinary
+
+theorem section35_1_d_exceptional_case_reaches_first_ordinary_court_day
+    (t : ArrestFirstAppearanceTiming) (h : t.compliant)
+    (hExceptional :
+      t.fortyEightHoursExpiredOutsideOrdinaryCourtHoursOrNonCourtDay) :
+    t.broughtBeforeCourtByEndOfFirstOrdinaryCourtDayAfterExpiry :=
+  h.2.2.2 hExceptional
+
+def section35_1_d_ordinary_49_hour_countermodel :
+    ArrestFirstAppearanceTiming where
+  broughtBeforeCourt := True
+  asSoonAsReasonablyPossible := True
+  hoursAfterArrest := 49
+  fortyEightHoursExpiredOutsideOrdinaryCourtHoursOrNonCourtDay := False
+  broughtBeforeCourtByEndOfFirstOrdinaryCourtDayAfterExpiry := True
+
+theorem section35_1_d_ordinary_49_hour_limit_is_noncompliant :
+    ¬ section35_1_d_ordinary_49_hour_countermodel.compliant := by
+  simp [ArrestFirstAppearanceTiming.compliant,
+    section35_1_d_ordinary_49_hour_countermodel]
+
+def section35_1_d_exceptional_late_appearance_countermodel :
+    ArrestFirstAppearanceTiming where
+  broughtBeforeCourt := True
+  asSoonAsReasonablyPossible := True
+  hoursAfterArrest := 49
+  fortyEightHoursExpiredOutsideOrdinaryCourtHoursOrNonCourtDay := True
+  broughtBeforeCourtByEndOfFirstOrdinaryCourtDayAfterExpiry := False
+
+theorem section35_1_d_exceptional_late_appearance_is_noncompliant :
+    ¬ section35_1_d_exceptional_late_appearance_countermodel.compliant := by
+  simp [ArrestFirstAppearanceTiming.compliant,
+    section35_1_d_exceptional_late_appearance_countermodel]
+
+def section35_1_d_delayed_without_reason_countermodel :
+    ArrestFirstAppearanceTiming where
+  broughtBeforeCourt := True
+  asSoonAsReasonablyPossible := False
+  hoursAfterArrest := 1
+  fortyEightHoursExpiredOutsideOrdinaryCourtHoursOrNonCourtDay := False
+  broughtBeforeCourtByEndOfFirstOrdinaryCourtDayAfterExpiry := True
+
+theorem section35_1_d_promptness_is_independently_required :
+    ¬ section35_1_d_delayed_without_reason_countermodel.compliant := by
+  simp [ArrestFirstAppearanceTiming.compliant,
+    section35_1_d_delayed_without_reason_countermodel]
+
 /-- Section 35(2)(e): minimum specified conditions of detention. -/
 inductive DignifiedDetentionCondition where
   | opportunityForExercise
