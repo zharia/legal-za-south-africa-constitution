@@ -235,7 +235,7 @@ def main() -> None:
     print(
         f"Validated {len(sections)} section records and {len(clauses)} clause/text records; "
         f"{defective_headings} source-heading defects remain explicit. "
-        "Chapter 1: five modelled, 19 partial; Chapter 2: 179 partial, 60 modelled; Chapter 3: 22 partial; Chapter 4: 320 partial; Chapter 5: 97 partial; Chapter 6: 288 partial; Chapter 7: 103 partial; Chapter 8: 124 partial; Chapter 9: 84 partial; Chapter 10: 63 partial; Chapter 11: 72 partial; Chapter 12: 7 partial; Chapter 13: 112 partial; Chapter 14: 24 modelled; unnumbered text: 40 modelled, 1 partial, 80 unassessed."
+        "Chapter 1: five modelled, 19 partial; Chapter 2: 165 partial, 74 modelled; Chapter 3: 22 partial; Chapter 4: 320 partial; Chapter 5: 97 partial; Chapter 6: 288 partial; Chapter 7: 103 partial; Chapter 8: 124 partial; Chapter 9: 84 partial; Chapter 10: 63 partial; Chapter 11: 72 partial; Chapter 12: 7 partial; Chapter 13: 112 partial; Chapter 14: 24 modelled; unnumbered text: 40 modelled, 1 partial, 80 unassessed."
     )
 
 
