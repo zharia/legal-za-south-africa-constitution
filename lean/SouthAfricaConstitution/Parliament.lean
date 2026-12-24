@@ -6602,6 +6602,41 @@ theorem section75_vote_uses_delegate_quorum_and_majority
   exact ⟨hQuorum.1, hQuorum.2.1, hQuorum.2.2.1, hQuorum.2.2.2.1,
     hQuorum.2.2.2.2, hPassed⟩
 
+theorem section75_vote_count_is_bounded_by_present_delegates
+    (v : Section75CouncilVote) (h : v.quorumSatisfied) :
+    v.votesFor + v.votesAgainst ≤ v.delegatesPresent :=
+  h.2.2.2.2
+
+def section75_insufficient_delegate_quorum_countermodel :
+    Section75CouncilVote where
+  oneVotePerDelegate := True
+  delegatesPresent := 2
+  totalDelegates := 7
+  votesFor := 1
+  votesAgainst := 1
+  tieResolvedInFavour := False
+  tieResolvedByPresidingDelegate := False
+
+theorem section75_two_of_seven_does_not_satisfy_quorum :
+    ¬ section75_insufficient_delegate_quorum_countermodel.quorumSatisfied := by
+  simp [Section75CouncilVote.quorumSatisfied,
+    section75_insufficient_delegate_quorum_countermodel]
+
+def section75_votes_exceeding_present_delegates_countermodel :
+    Section75CouncilVote where
+  oneVotePerDelegate := True
+  delegatesPresent := 3
+  totalDelegates := 6
+  votesFor := 2
+  votesAgainst := 2
+  tieResolvedInFavour := True
+  tieResolvedByPresidingDelegate := True
+
+theorem section75_votes_cannot_exceed_present_delegates :
+    ¬ section75_votes_exceeding_present_delegates_countermodel.quorumSatisfied := by
+  simp [Section75CouncilVote.quorumSatisfied,
+    section75_votes_exceeding_present_delegates_countermodel]
+
 theorem section75_reconsideration_takes_ncop_amendments_into_account
     (p : Section75OrdinaryBillProcess) (h : p.valid)
     (hReconsideration : p.councilDecision = .passedWithAmendments ∨
