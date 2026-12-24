@@ -519,3 +519,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 65(2) now universally covers each provincial legislature/delegation pair under the uniform statutory conferral procedure; the section 76(1)/(2) enactment condition is retained and an omitted-delegation countermodel is rejected. Code `1953a56f86259b4fd31ea557a20d5442874c4ed2`; audit `b98518170097e83f07764522b90b00f0c617e5c1`; queue `74c283e12144d852597b57e81d09b41db72a9d21`; checker `a8f250c3ae65eb728ae4cfa42e55290bd65cd7e1`. Exact-head CI pending.
+
+
+- Section 65(2) universal delegation procedure code passed whole-project Lean CI at code commit `1953a56f86259b4fd31ea557a20d5442874c4ed2` (run `51679902396`). Audit/queue/checker sync is under exact-head verification.
