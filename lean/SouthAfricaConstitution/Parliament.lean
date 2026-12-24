@@ -1724,6 +1724,60 @@ def Section64FiveYearPresidingTerms.valid
   (t.chairpersonTermYears = 5 ∨ t.chairpersonDelegateTermExpiresEarlier) ∧
   (t.deputyTermYears = 5 ∨ t.deputyDelegateTermExpiresEarlier)
 
+/-- A five-year presiding term is bounded by the delegate's own
+term. Times are expressed in years from a common epoch. -/
+structure Section64PresidingTermEnd where
+  electionTime : Nat
+  delegateTermEnd : Nat
+  officeTermEnd : Nat
+
+def Section64PresidingTermEnd.valid (t : Section64PresidingTermEnd) : Prop :=
+  t.electionTime ≤ t.delegateTermEnd ∧
+  t.officeTermEnd = min (t.electionTime + 5) t.delegateTermEnd
+
+/-- Section 64(2) requires both the Chairperson and the designated Deputy
+to be permanent delegates and to leave office at the earlier of five years
+after election or the end of their delegate terms. -/
+structure Section64UniversalFiveYearTerms where
+  chairpersonIsPermanentDelegate : Prop
+  deputyIsPermanentDelegate : Prop
+  chairpersonTerm : Section64PresidingTermEnd
+  deputyTerm : Section64PresidingTermEnd
+
+def Section64UniversalFiveYearTerms.compliant
+    (t : Section64UniversalFiveYearTerms) : Prop :=
+  t.chairpersonIsPermanentDelegate ∧
+  t.deputyIsPermanentDelegate ∧
+  t.chairpersonTerm.valid ∧
+  t.deputyTerm.valid
+
+theorem section64_2_chairperson_term_is_earlier_of_five_years_or_delegate_expiry
+    (t : Section64UniversalFiveYearTerms) (h : t.compliant) :
+    t.chairpersonTerm.officeTermEnd =
+      min (t.chairpersonTerm.electionTime + 5)
+        t.chairpersonTerm.delegateTermEnd :=
+  h.2.2.1.2
+
+theorem section64_2_deputy_term_is_earlier_of_five_years_or_delegate_expiry
+    (t : Section64UniversalFiveYearTerms) (h : t.compliant) :
+    t.deputyTerm.officeTermEnd =
+      min (t.deputyTerm.electionTime + 5)
+        t.deputyTerm.delegateTermEnd :=
+  h.2.2.2.2
+
+/-- Countermodel: the office cannot continue past a delegate's earlier
+term expiry merely because five years have not elapsed. -/
+def section64_2_office_outlives_delegate_countermodel :
+    Section64PresidingTermEnd where
+  electionTime := 0
+  delegateTermEnd := 2
+  officeTermEnd := 5
+
+theorem section64_2_office_cannot_outlive_delegate_term :
+    ¬ section64_2_office_outlives_delegate_countermodel.valid := by
+  simp [Section64PresidingTermEnd.valid,
+    section64_2_office_outlives_delegate_countermodel]
+
 /-- Section 64(3): the other Deputy serves one year and is succeeded by
 a delegate from another province, producing provincial rotation. -/
 structure Section64RotatingDeputyTerm where
