@@ -102,14 +102,29 @@ def main() -> None:
         citizenship_fields = {
             ("3", "32"): {"commonSouthAfricanCitizenship"},
             ("3", "33"): {
+                "CitizenshipFramework",
+                "CitizenshipFramework.complete",
                 "citizensEquallyEntitledToRightsPrivilegesAndBenefits",
                 "citizensEquallySubjectToDutiesAndResponsibilities",
+                "section3_equal_entitlement_applies_to_every_citizen_pair",
+                "section3_equal_duty_applies_to_every_citizen_pair",
             },
-            ("3", "34"): {"citizensEquallyEntitledToRightsPrivilegesAndBenefits"},
-            ("3", "35"): {"citizensEquallySubjectToDutiesAndResponsibilities"},
+            ("3", "34"): {
+                "citizensEquallyEntitledToRightsPrivilegesAndBenefits",
+                "section3_equal_entitlement_applies_to_every_citizen_pair",
+                "section3_unequal_entitlement_countermodel",
+                "section3_unequal_entitlement_is_invalid",
+            },
+            ("3", "35"): {
+                "citizensEquallySubjectToDutiesAndResponsibilities",
+                "section3_equal_duty_applies_to_every_citizen_pair",
+                "section3_unequal_duty_countermodel",
+                "section3_unequal_duty_is_invalid",
+            },
             ("3", "36"): {
                 "CitizenshipLegislationDuty.discharge",
                 "section3_3_requires_all_three_legislative_subjects",
+                "section3_legislation_must_cover_acquisition_loss_restoration",
             },
         }
         if key in citizenship_fields:
