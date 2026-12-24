@@ -450,3 +450,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 70 refined: six internal-control powers are permissive and separately modelled; rules-making remains permissive but any rules made must address five due-regard subjects; each committee has six rule dimensions; all provinces participate democratically; represented minority parties participate in Council and committees on section 75 matters. Code `159e3392b71bac3a6e6e4c0a98efedcb75f0321f`; audit `3cc53764cb66fbcde62c3a64eb33f76d9b681758`; queue `9be62c1b9f30fa76b94df51196be2b6a18abb59c`; checker `0e63f16bfd709c0f5cc62349906b338d01909db8`. Exact-head CI pending.
+
+
+- Section 69 target-disjunction witness now explicitly eliminates both person and institution branches after case splitting. Code `ba3880e682f47b0682f3f7fd5c0cf5e752a2455a`; exact-head CI pending.
