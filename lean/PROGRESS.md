@@ -6974,3 +6974,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The generated coverage report had its own Chapter 4 row-count assertion, separate from both the clause-index generator and the aggregate validator. Updated it to retain and require exactly one section 67 unnumbered audit record while excluding that record from numbered-clause totals and Chapter 4 numbered classification counts.
 - Report-generator commit: `7217e5e70c93474086afe1226ee3c95beb82cb35`. Exact-head CI pending. This completes the three-part accounting correction: Chapter 4 local audit, generated clause index, and generated coverage report.
+
+
+## Section 67 regression-guard path correction
+
+- After the coverage-report count was corrected, CI reached the new section 67 unnumbered-text guard and exposed a path-resolution error: the script runs with `lean/` as its working directory, while the module path in U027 is already relative to that directory. Changed the guard to read the module using that relative path. No legal model or audit classification changed.
+- Checker commit: `284f3bb50e1c8c3a750b4cb89e8392082868747c`. Exact-head CI pending.
