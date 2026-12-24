@@ -543,3 +543,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Chapter 1 audit repair: removed the parent `CitizenshipFramework.complete` conjunction from the section 3(3) clause-specific audit row; retained all exact legislative-duty declarations and omission countermodels. Audit `d26a7ec2ca0ca44e8c099e27b80a13ece0de469e`; queue `780a978388507245a4aedef5fb1ca26ffd4ae432`; exact-head CI pending.
+
+
+- Section 3(1) now models one common South African citizenship status for every classified citizen; section 3(2)(a) and (b) quantify equality only over pairs who are both citizens. Added common-status countermodel and preserved separate entitlement/duty countermodels. Code `f43bb456c4885cd0217164249a4ab2af88642e10`; audit `33a3cbb5e662658e4178e964e2fc4c14454fe866`; queue `68b5e40a2cbd3e8a8a27b10dc6b4bdbcf43a13e7`; checker `372d42bbe01525cdaedfaa460ec5fc7657240d63`. Exact-head CI pending.
