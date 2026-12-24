@@ -501,3 +501,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 64(2) now caps both specified presiding terms exactly at the earlier of five years or the permanent delegate's term expiry; an outliving countermodel is rejected. Code `b3a6732e944d5a97ad6e9cb5b8b61a96542255ba`; audit `a3d055644f0976ff93e7f7bb72cd3f2709cabcd6`; queue `6e1060bab79adf731d1b9b8e3cc0a7a9cc9e5069`; checker `2a885a424516bec4f2698dfc7d7c3588dc1d744e`. Exact-head CI pending.
+
+
+- Follow-up section 64/65 proof correction: explicitly instantiate implicit arguments to `Function.Injective`; supply `List.nodup_range` for the nine-province four-vote countermodel. Code `5916397c252278facbe0d82d11533385835fed8d`; prior exact-head runs failed, verification pending.
