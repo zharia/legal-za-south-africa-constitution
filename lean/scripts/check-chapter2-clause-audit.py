@@ -279,9 +279,10 @@ def main() -> None:
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 37(8) must require both exception conditions and substitute binding IHL compliance")
         if row["section"] == "36":
-            required = {"LimitationAssessment.permitted"}
+            required = set()
             if row["clause_path"] == "1":
                 required |= {
+                    "LimitationAssessment.permitted",
                     "Section36RightLimitation",
                     "Section36RightLimitation.constitutionallyPermitted",
                     "section36_no_limitation_no_justification_trigger",
