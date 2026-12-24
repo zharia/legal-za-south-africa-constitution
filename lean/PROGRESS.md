@@ -6772,3 +6772,14 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - This preserves the constitutional allocation: the Chief Justice presides over the Speaker election or designates another judge; the Speaker presides over the Deputy Speaker election.
 - Updated the section 52(2) audit row, remediation queue and Chapter 4 checker. The provision remains PARTIAL/HISTORICAL_SOURCE_ONLY pending designation procedure, judge eligibility, acting arrangements, Schedule 3 interaction and factual/legal review.
 - Code commit: `c4e50b2db64af668b49c8c21e1fbdec6628479fd`; audit `f0ca5708f173ca0d6947a9d4e6f9030ecb83c62b`; queue `71c9c63e898ce6bd5c909865d0a385c0141cbf15`; checker `128215515ba64ccd3a64f25077776e8a341e3ea8`. Exact-head CI pending.
+
+
+## Chapter 4 — section 52(1): separate Speaker and Deputy Speaker duties
+
+- Refactored the election model so the Speaker and Deputy Speaker are separate mandatory offices, with separate requirements that each be elected from among National Assembly members. Both the first-sitting-after-election and vacancy-required-to-be-filled triggers remain alternatives.
+- Added countermodels rejecting omission of the Deputy Speaker election and selection of a Deputy Speaker from outside the Assembly. Updated the section 52(1) audit/queue rows and Chapter 4 checker.
+- Code commit: `4961c609ad8d608737396a9702d4a6d94f3691c7`; audit `fc914043e8aec7e1b9bfa0b6808cf84c67784dc4`; queue `42d0af3c4f536615a8e9d4febea20c0f48882fdf`; checker `57ac7f0ec4bcc2f844497d12c88012791d479e7d`. Exact-head CI pending.
+
+## Chapter 4 — section 52(2) verification result
+
+- The distinct presiding-authority countermodels passed exact-head whole-project Lean CI on `128215515ba64ccd3a64f25077776e8a341e3ea8` (run `51658141901`), including the audit, queue and Chapter 4 checker.
