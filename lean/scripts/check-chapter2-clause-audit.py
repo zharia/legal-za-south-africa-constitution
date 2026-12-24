@@ -593,6 +593,18 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 35(1)(b) must preserve both notice contents and promptness")
+        if row["section"] == "35" and row["clause_path"] == "1.3":
+            required = {
+                "Section35ArrestedCompulsionRule",
+                "Section35ArrestedCompulsionRule.compliant",
+                "section35_1_c_no_compelled_usable_confession_or_admission",
+                "section35_1_c_compelled_usable_statement_countermodel",
+                "section35_1_c_compulsion_of_usable_statement_is_prohibited",
+                "section35_1_c_nonusable_statement_countermodel",
+                "section35_1_c_nonusable_statement_is_outside_this_prohibition",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(1)(c) must prohibit compelled statements usable in evidence")
         if row["section"] == "35" and row["clause_path"] == "1.4":
             required = {
                 "ArrestFirstAppearanceTiming.compliant",
