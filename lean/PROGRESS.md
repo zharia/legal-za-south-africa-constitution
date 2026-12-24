@@ -7188,3 +7188,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - Exact-head whole-project Lean CI passed on `fbc7fff9f687e181301d18003046fd80e4e6cb98` (run `51679675760`). This includes the section 64(1) distinct-office model, section 64(2) earlier-of term expiry, section 64(3) one-year provincial rotation sequence, section 65(1) nine-province voting/count model, all updated Chapter 4 audit/queue rows and checker guards.
 - The earlier failures in this tranche were corrected before this passing head: Lean core tactic portability, explicit injectivity proof, and finite vote-count computation. The failed runs are not being represented as successful verification.
+
+
+## Chapter 4 — section 65(2): universal provincial delegation procedure
+
+- Added an open-domain model for the qualifying Act and its uniform procedure. For every provincial legislature and every delegation belonging to it, the procedure must provide the route by which authority to cast the province's vote is conferred.
+- The model retains the section 76(1)/(2) enactment condition and distinguishes the statutory procedure from factual performance of individual conferrals. A countermodel rejects a procedure that omits a provincial delegation.
+- Updated the section 65(2) audit and queue row and added a checker guard. Code commit: `1953a56f86259b4fd31ea557a20d5442874c4ed2`; audit `b98518170097e83f07764522b90b00f0c617e5c1`; queue `74c283e12144d852597b57e81d09b41db72a9d21`; checker `a8f250c3ae65eb728ae4cfa42e55290bd65cd7e1`. Exact-head CI pending.
