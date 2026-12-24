@@ -336,3 +336,10 @@ For every increment, preserve the sequence: source review → model and counterm
 - Section 57(2)(b)–(d) now has open-domain party guarantees and countermodels for omitted minority committee participation, missing proportionate assistance, and failure to recognise the largest opposition leader. Code `ed8758403ae012143b9eb3962d73f56cff84d34e`; audit `e6e536325eb4d845b8c13fafe790109892b11a88`; queue `7e1d0bf620abe4fb861b75639207da8b9605aee2`; checker `c05b1d5556bd06566d6e67ecf76f218aa266e7ca`. Exact-head CI pending.
 - Section 56 universal power/compulsion tranche is awaiting exact-head CI at checker commit `bb8e0f7112baa4d15dcaa75773acd0bc826ac19c`.
 - Next canonical source unit: section 58, privilege. Separate speech freedom subject to rules, immunity for speech/material submitted or produced, derivative disclosure protection, legislative power to prescribe further privileges, and direct-charge remuneration.
+
+
+## Latest continuation — section 58
+
+- Section 58(1)(b) now represents the causal extension of parliamentary immunity over an open material domain: not only protected statements/productions/submissions, but every item revealed as a result. The civil/criminal, arrest/imprisonment and damages categories remain distinct. Code `6b71e0c809653e1520df147d85cc2bde34eddc03`; audit `39fa01c686ac04c370ccfaae7fb31f351fd36352`; queue `5653140b49a7c8de99e0618ed93c86258c4c5faf`; checker `65fb6e9dc6bb14ba2b5c8ccdc7c731e46669dae0`. Exact-head CI pending.
+- Verified exact-head passes: section 56 `c718e78b936bfd02056136f23f82a1e0f5762b33` (run `51637825983`); section 57 `c05b1d5556bd06566d6e67ecf76f218aa266e7ca` (run `51638132274`).
+- Next canonical source unit: section 59, public access and involvement in the National Assembly. Preserve mandatory public involvement/open-business duties, the two reasonable-measures powers, and the stricter reasonable-and-justifiable test for excluding the public/media from committee sittings.
