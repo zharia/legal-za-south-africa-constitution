@@ -7307,3 +7307,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The first run after adding the section 35(1)(c) model failed the Chapter 2 audit validator because the three newly refined rows did not explicitly retain the phrase identifying wider section-level model dependencies. Added that disclosure to the section 35(1)(a), (b) and (c) assessments and synchronized their queue rows. No Lean semantics changed.
 - Audit: `66e7eaf0cfee5cbd3fd1570783aa7c8520ec3830`; queue: `1d6d193b0fd34262a819dfd3927bb34b372ebd53`. The preceding run is a failure; exact-head CI pending.
+
+
+## Chapter 2 — section 35(1)(e)–(f): first appearance and pretrial release
+
+- Added person-indexed section 35(1)(e) semantics: at every arrested person's first court appearance, at least one of charge, information about the reason for continued detention, or release must occur. Added a countermodel where none occurs and a boundary witness showing the specific duty is not triggered before first appearance.
+- Added person-indexed section 35(1)(f) semantics: an arrested person must be released when the interests of justice permit; every imposed release condition must be reasonable. Added separate countermodels for non-release despite the trigger and unreasonable conditions.
+- Updated both clause audit/queue rows and the Chapter 2 checker. Code: `ca3266544b4c8daf162e281108e59f33df1694f0`; audit: `49c185c2f06873a36aa3e102d55f995cbf105681`; queue: `2b2eb50c1b7d0d3929d24bdbe755c12bac8fa301`; checker: `e40fbc47d608f726bc8d26729a2a823234f85fee`. Exact-head CI pending.
