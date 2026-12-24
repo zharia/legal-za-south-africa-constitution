@@ -74,8 +74,13 @@ def main() -> None:
             fail(f"line {line}: source range outside en/01.md")
         if row["source_file"] != "en/01.md":
             fail(f"line {line}: unexpected source file")
-        if row["coverage_class"] != "PARTIAL":
-            fail(f"line {line}: Chapter 1 records must remain PARTIAL until doctrinal review")
+        expected_class = (
+            "MODELLED" if key[0] == "1" and 19 <= start <= 23 else "PARTIAL"
+        )
+        if row["coverage_class"] != expected_class:
+            fail(
+                f"line {line}: expected {expected_class} for Chapter 1 source span {key}"
+            )
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
             fail(f"line {line}: audit must not claim current-law currency")
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
@@ -141,7 +146,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 1 clause set")
-    print("Validated all 24 Chapter 1 clauses: 24 partial; historical-source-only.")
+    print("Validated all 24 Chapter 1 clauses: five modelled, 19 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
