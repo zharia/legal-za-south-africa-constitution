@@ -142,7 +142,7 @@ def render() -> str:
         raise SystemExit("Section index contains duplicate or missing section numbers")
     if any(r["semantic_assessment"] != "UNASSESSED" for r in sections):
         raise SystemExit("Section heading records must remain UNASSESSED")
-    if Counter(r["semantic_assessment"] for r in clauses) != Counter({"MODELLED": 143, "PARTIAL": 1477, "UNASSESSED": 80}):
+    if Counter(r["semantic_assessment"] for r in clauses) != Counter({"MODELLED": 149, "PARTIAL": 1471, "UNASSESSED": 80}):
         raise SystemExit("Clause assessment counts differ from the Chapter 14 audit baseline")
 
     by_source = Counter(r["source_file"] for r in clauses)
