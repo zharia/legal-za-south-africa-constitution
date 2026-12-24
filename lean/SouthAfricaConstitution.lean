@@ -995,36 +995,61 @@ theorem section3_3_requires_all_three_legislative_subjects
       d.providesForRestoration := h
 
 /-- Section 6(2): the constitutional duty is to take practical and positive
-measures directed to the two stated ends. The ends are not converted into a
+measures directed to elevating status and advancing use across the indigenous
+language domain. The domain is abstract because the Constitution does not
+supply an exhaustive language register. These are action predicates, not a
 strict guarantee that every measure immediately achieves its intended result. -/
 structure Section6_2LanguageDuty where
-  practicalMeasuresTaken : Prop
-  positiveMeasuresTaken : Prop
-  measuresAddressIndigenousLanguages : Prop
-  measuresDirectedToElevatingStatus : Prop
-  measuresDirectedToAdvancingUse : Prop
+  indigenousLanguage : Type
+  practicalMeasuresTaken : indigenousLanguage → Prop
+  positiveMeasuresTaken : indigenousLanguage → Prop
+  measuresDirectedToElevatingStatus : indigenousLanguage → Prop
+  measuresDirectedToAdvancingUse : indigenousLanguage → Prop
 
 def Section6_2LanguageDuty.discharge
     (d : Section6_2LanguageDuty) : Prop :=
-  d.practicalMeasuresTaken ∧ d.positiveMeasuresTaken ∧
-  d.measuresAddressIndigenousLanguages ∧
-  d.measuresDirectedToElevatingStatus ∧ d.measuresDirectedToAdvancingUse
+  ∀ language : d.indigenousLanguage,
+    d.practicalMeasuresTaken language ∧
+    d.positiveMeasuresTaken language ∧
+    d.measuresDirectedToElevatingStatus language ∧
+    d.measuresDirectedToAdvancingUse language
 
 theorem section6_2_discharge_requires_practical_and_positive_measures
-    (d : Section6_2LanguageDuty)
-    (h : d.discharge) :
-    d.practicalMeasuresTaken ∧ d.positiveMeasuresTaken :=
-  ⟨h.1, h.2.1⟩
+    (d : Section6_2LanguageDuty) (h : d.discharge)
+    (language : d.indigenousLanguage) :
+    d.practicalMeasuresTaken language ∧ d.positiveMeasuresTaken language :=
+  ⟨(h language).1, (h language).2.1⟩
 
-theorem section6_2_discharge_targets_indigenous_languages
-    (d : Section6_2LanguageDuty) (h : d.discharge) :
-    d.measuresAddressIndigenousLanguages :=
-  h.2.2.1
+theorem section6_2_discharge_targets_every_indigenous_language
+    (d : Section6_2LanguageDuty) (h : d.discharge)
+    (language : d.indigenousLanguage) :
+    d.practicalMeasuresTaken language ∧
+    d.positiveMeasuresTaken language ∧
+    d.measuresDirectedToElevatingStatus language ∧
+    d.measuresDirectedToAdvancingUse language :=
+  h language
 
 theorem section6_2_discharge_preserves_both_stated_ends
-    (d : Section6_2LanguageDuty) (h : d.discharge) :
-    d.measuresDirectedToElevatingStatus ∧ d.measuresDirectedToAdvancingUse :=
-  ⟨h.2.2.2.1, h.2.2.2.2⟩
+    (d : Section6_2LanguageDuty) (h : d.discharge)
+    (language : d.indigenousLanguage) :
+    d.measuresDirectedToElevatingStatus language ∧
+    d.measuresDirectedToAdvancingUse language :=
+  ⟨(h language).2.2.1, (h language).2.2.2⟩
+
+/-- Omitting measures directed to advancing the use of even one language in
+the represented indigenous-language domain defeats the universal duty. -/
+def section6_2_omits_advancement_for_one_language : Section6_2LanguageDuty where
+  indigenousLanguage := Bool
+  practicalMeasuresTaken := fun _ => True
+  positiveMeasuresTaken := fun _ => True
+  measuresDirectedToElevatingStatus := fun _ => True
+  measuresDirectedToAdvancingUse := fun language => language = false
+
+theorem section6_2_advancement_duty_covers_each_indigenous_language :
+    ¬ section6_2_omits_advancement_for_one_language.discharge := by
+  intro h
+  have hMissing := (h true).2.2.2
+  exact hMissing (by decide)
 
 /-- Government actors named by section 6(3) and section 6(4):
 the national government and each of the nine provincial governments. -/
