@@ -6591,3 +6591,17 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added projection theorems and countermodels for an unaccountable national executive organ and an organ of state omitted from oversight. This avoids treating the constitutional terms "all" and "any" as mere booleans or as closed institutional catalogues.
 - Updated section 55(2)(a) and (2)(b)(ii) audit and queue rows and Chapter 4 checker. Both remain PARTIAL/HISTORICAL_SOURCE_ONLY pending classification of institutions, mechanism design, oversight intensity, enforcement, authority and factual compliance.
 - Code commit: `03d4c929ae1e68547edca69f9833288f9fa4a666`; audit `3010bbce2d9e2a16a71de90757b3e3df22ab414d`; queue `fe7235fa99a81fa1f0e78a29d23c36797143fbb6`; checker `9d74b288d318ae0618c460714bcbbd305644c7ed`. Exact-head CI pending.
+
+
+## 24 December 2026 — Chapter 4, section 56: universal powers and bounded compulsion
+
+- Added `Section56UniversalPowers` over open person and institution domains. It preserves the Assembly/committee power-holder, universal person-summons scope, person/institution reporting scope, interested-person/institution petition/representation/submission scope, and the requirement that compulsion have both an authorised legal basis and a connection to a paragraph (a) summons or paragraph (b) reporting requirement.
+- Added projections for person/institution compulsion and interested-party submission routes, plus a countermodel rejecting compulsion without legal authority. Updated all five section 56 audit/queue rows and added Chapter 4 checker requirements.
+- Rows remain PARTIAL/HISTORICAL_SOURCE_ONLY pending detailed statutory/rules procedures, privilege/immunity, proportionality, interested-status interpretation, remedies and factual application.
+- Code commits: `4b439c7d02ab37963d85f526675014f962f9d9e8`, `7fb2336431da7964916e7b04144273e96c7efb47`; audit `a1a7ba84fae7a6e60aaccfce85b7ce412c637a91`; queue `cf6681bd281ce1f8d0087f83e3e514f0b44a01fc`; checker `bb8e0f7112baa4d15dcaa75773acd0bc826ac19c`. Exact-head CI pending.
+
+## 24 December 2026 — Chapter 4 verification results
+
+- Section 53 quorum/voting checker correction passed exact-head Lean CI at `bee1e7a455cafd712305da513aa3dd11a5432c80` (run `51636864691`).
+- Section 55 universal accountability/oversight passed exact-head Lean CI at `9d74b288d318ae0618c460714bcbbd305644c7ed` (run `51637203315`).
+- Section 49(2) and section 51(1) exact-head passes are recorded above. Later commits require their own exact-head CI.
