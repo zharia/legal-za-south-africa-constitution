@@ -106,7 +106,7 @@ def main() -> None:
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 7(2) must expose applicability and evidence as separate premises")
             if not re.search(
-                r"evidenceEntailsDutyCriterion\\s*:\\s*contextualDutyEngaged\\s*→\\s*evidenceSupportsCriterion\\s*→\\s*content\\.dischargeCriterion duty",
+                r"evidenceEntailsDutyCriterion\s*:\s*contextualDutyEngaged\s*→\s*evidenceSupportsCriterion\s*→\s*content\.dischargeCriterion duty",
                 lean_text,
             ):
                 fail(f"line {number}: evidence inference must require contextual engagement before the criterion")
