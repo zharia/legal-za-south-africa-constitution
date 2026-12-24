@@ -6050,3 +6050,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a theorem deriving all four required actions for every represented indigenous language and a countermodel showing that omission of advancement measures for even one language defeats the duty. The abstract domain is intentional: the Constitution does not supply an exhaustive indigenous-language register, and the model does not turn action duties into guaranteed outcomes.
 - Updated the section 6(2) audit row and strengthened the Chapter 1 audit checker; synchronized all fourteen section 6 remediation-queue records. Code: `ffadb27df4d618cd12b4e557549ac71548a04f5e`; audit: `291a1bd2a402e4bf4db897e0961eb7bd14ad787d`; checker: `565013dbae5b09327374548c33577a8f9d68dedb`; queue: `916f29f69f01b04352f1dbcc9eb74672c6fe3e63`.
 - Exact-head CI is pending. Whether a particular measure is practical, positive or adequate remains context-sensitive and evidential.
+
+
+## 24 December 2026 — Section 6(2) verification and coverage reconciliation
+
+- The initial section 6(2) countermodel proof was rejected: the hypothesis obtained from the universal duty was already the false equality `true = false`, not a function to apply. Corrected the proof to expose that equality and eliminate it by cases. Corrected code commit: `1f6537f7fcfb199c398b16cecf47205426c4a210`.
+- The resulting whole-project run built all 37 Lean targets, including `SouthAfricaConstitution`; the run failed later in the coverage-report generation guard, not in Lean. The guard exposed a concurrent Chapter 2 update: all nine section 16 source records had become MODELLED (Chapter 2 now 45 MODELLED/194 PARTIAL), while the report generator still expected the preceding 36/203 split.
+- Reconciled the generator, generated coverage report, formalisation status and Golden Path baseline to the actual Chapter 2 audit and 1,700-record aggregate: 1,506 PARTIAL, 114 MODELLED and 80 UNASSESSED. Numbered chapter audits now total 1,505 PARTIAL and 74 MODELLED; the additional standalone unnumbered text records account for the aggregate difference. The records remain historical-source-only.
+- Generator: `f7ccb3b6d4199fae0a589016e224355099e316cd`; report: `7df32b2d55cabbc974d54238a6ec903a9fbcb81d`; formalisation status: `eb29466b7bc285526b8b040dbd7bee7c81ea37f6`; Golden Path: `95d492ff1851790a8520fef1843c41c1f9db4c44`.
+- Exact-head whole-project CI after this reconciliation is pending. The earlier successful section 6(3) code-head run remains `51579960299`; the section 6(2) increment is not yet claimed verified.
