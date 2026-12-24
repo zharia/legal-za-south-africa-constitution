@@ -478,6 +478,17 @@ theorem section2_obligation_fulfilment_is_independent_limb
 
 /-! ## Chapter 1: founding provisions beyond the founding-value catalogue -/
 
+/-- Section 3(3) is a legislative duty with three distinct subject matters.
+It does not itself prescribe the detailed statutory grounds or procedures. -/
+structure CitizenshipLegislationDuty where
+  providesForAcquisition : Prop
+  providesForLoss : Prop
+  providesForRestoration : Prop
+
+def CitizenshipLegislationDuty.discharge
+    (d : CitizenshipLegislationDuty) : Prop :=
+  d.providesForAcquisition ∧ d.providesForLoss ∧ d.providesForRestoration
+
 /-- Section 3: one common South African citizenship. Equality is
 expressed pairwise over the citizen domain, rather than as an unstructured
 Boolean. The relations concern equal legal entitlement and equal subjection;
@@ -490,7 +501,7 @@ structure CitizenshipFramework where
     citizen → citizen → Prop
   citizensEquallySubjectToDutiesAndResponsibilities :
     citizen → citizen → Prop
-  nationalLegislationProvidesForAcquisitionLossAndRestoration : Prop
+  nationalLegislationDuty : CitizenshipLegislationDuty
 
 def CitizenshipFramework.complete (c : CitizenshipFramework) : Prop :=
   c.commonSouthAfricanCitizenship ∧
@@ -498,7 +509,7 @@ def CitizenshipFramework.complete (c : CitizenshipFramework) : Prop :=
     c.citizensEquallyEntitledToRightsPrivilegesAndBenefits first second) ∧
   (∀ first second : c.citizen,
     c.citizensEquallySubjectToDutiesAndResponsibilities first second) ∧
-  c.nationalLegislationProvidesForAcquisitionLossAndRestoration
+  c.nationalLegislationDuty.discharge
 
 theorem section3_complete_framework_preserves_all_four_rules
     (c : CitizenshipFramework) (h : c.complete) :
@@ -507,7 +518,7 @@ theorem section3_complete_framework_preserves_all_four_rules
       c.citizensEquallyEntitledToRightsPrivilegesAndBenefits first second) ∧
     (∀ first second : c.citizen,
       c.citizensEquallySubjectToDutiesAndResponsibilities first second) ∧
-    c.nationalLegislationProvidesForAcquisitionLossAndRestoration := h
+    c.nationalLegislationDuty.discharge := h
 
 /-- Every pair of citizens is equally entitled to citizenship rights,
 privileges and benefits under the section 3(2) model. -/
@@ -533,7 +544,10 @@ def section3_unequal_entitlement_countermodel : CitizenshipFramework where
   citizensEquallyEntitledToRightsPrivilegesAndBenefits :=
     fun first second => first = second
   citizensEquallySubjectToDutiesAndResponsibilities := fun _ _ => True
-  nationalLegislationProvidesForAcquisitionLossAndRestoration := True
+  nationalLegislationDuty :=
+    { providesForAcquisition := True
+      providesForLoss := True
+      providesForRestoration := True }
 
 theorem section3_unequal_entitlement_is_invalid :
     ¬ section3_unequal_entitlement_countermodel.complete := by
@@ -559,7 +573,9 @@ theorem section3_unequal_duty_is_invalid :
 
 theorem section3_legislation_must_cover_acquisition_loss_restoration
     (c : CitizenshipFramework) (h : c.complete) :
-    c.nationalLegislationProvidesForAcquisitionLossAndRestoration :=
+    c.nationalLegislationDuty.providesForAcquisition ∧
+      c.nationalLegislationDuty.providesForLoss ∧
+      c.nationalLegislationDuty.providesForRestoration :=
   h.2.2.2
 
 /-- Section 4 assigns determination of the national anthem to the President
@@ -1022,17 +1038,6 @@ theorem section1_has_fourteen_enumerated_elements :
 
 
 /-! ## Clause-level refinements: citizenship and language duties -/
-
-/-- Section 3(3) is a legislative duty with three distinct subject matters.
-It does not itself prescribe the detailed statutory grounds or procedures. -/
-structure CitizenshipLegislationDuty where
-  providesForAcquisition : Prop
-  providesForLoss : Prop
-  providesForRestoration : Prop
-
-def CitizenshipLegislationDuty.discharge
-    (d : CitizenshipLegislationDuty) : Prop :=
-  d.providesForAcquisition ∧ d.providesForLoss ∧ d.providesForRestoration
 
 theorem section3_3_requires_all_three_legislative_subjects
     (d : CitizenshipLegislationDuty)
