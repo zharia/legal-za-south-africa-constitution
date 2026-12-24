@@ -7039,3 +7039,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Section 70(2)(a) now universally indexes six mandatory committee-rule dimensions over every Council committee. Section 70(2)(b) universally indexes all provinces and preserves democratic consistency. Section 70(2)(c) models both Council and committee participation by every minority party represented in the Council whenever a matter is decided under section 75, with democratic consistency separately recorded for each.
 - Updated all section 70 parent/subclause audit and queue rows; added regression guards for clauses 1.1, 1.2, 2.1, 2.2 and 2.3. Classification of committees, provinces, represented minority parties, section 75 matters and legal sufficiency of democratic consistency remain external review items.
 - Code commits: `f2d92e941f53e12688cfe611a2686b97f4e75344`, `159e3392b71bac3a6e6e4c0a98efedcb75f0321f`; audit `3cc53764cb66fbcde62c3a64eb33f76d9b681758`; queue `9be62c1b9f30fa76b94df51196be2b6a18abb59c`; checker `0e63f16bfd709c0f5cc62349906b338d01909db8`. Exact-head CI pending.
+
+
+## Section 69 disjunctive-target witness completion
+
+- The next build clarified that case-splitting the report-target disjunction was not sufficient by itself: each branch still carried a distinct false premise. Added explicit elimination for both the person and institution branches. The earlier proof failure is not a successful verification.
+- Corrective code commit: `ba3880e682f47b0682f3f7fd5c0cf5e752a2455a`. Exact-head CI pending.
