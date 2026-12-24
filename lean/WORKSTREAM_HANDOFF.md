@@ -420,3 +420,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - The 1,579-count failure was also in `generate-clause-coverage.py`, not only the validator. The generator now excludes the exact unnumbered section 67 paragraph from the numbered index and requires it remain separately audited exactly once. Commit `66813d814ac04c2f47a4fbd3894ea4c0e54a42f5`; exact-head CI pending.
+
+
+- Also corrected `generate-coverage-report.py`: retain exactly one section 67 unnumbered audit record but exclude it from Chapter 4 numbered totals. Commit `7217e5e70c93474086afe1226ee3c95beb82cb35`; exact-head CI pending.
