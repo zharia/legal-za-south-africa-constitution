@@ -239,6 +239,43 @@ def main() -> None:
             required = required_by_clause[row["clause_path"]]
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 27 must preserve distinct universal access rights, conditional assistance, measure duties and emergency treatment")
+        if row["section"] == "28":
+            required_by_clause = {
+                "1": {
+                    "Section28UniversalChildRightsEntitlement",
+                    "section28_every_child_holds_each_listed_right",
+                    "ChildIdentityAndCareEntitlements.compliant",
+                    "ChildBasicServicesEntitlements.compliant",
+                    "ChildProtectionEntitlements.compliant",
+                },
+                "1.1": {
+                    "ChildIdentityAndCareEntitlements.compliant",
+                    "section28_every_child_has_name_and_nationality_from_birth",
+                },
+                "1.2": {
+                    "ChildIdentityAndCareEntitlements.compliant",
+                    "section28_every_child_has_family_or_parental_care",
+                    "section28_removed_child_has_right_to_appropriate_alternative_care",
+                    "section28_alternative_care_is_required_on_removal",
+                },
+                "1.3": {
+                    "ChildBasicServicesEntitlements.compliant",
+                    "section28_every_child_has_each_basic_service_entitlement",
+                    "section28_basic_healthcare_is_a_distinct_required_entitlement",
+                },
+                "1.4": {
+                    "ChildProtectionEntitlements.compliant",
+                    "section28_every_child_has_each_maltreatment_and_labour_protection",
+                    "section28_neglect_protection_is_distinct_and_required",
+                },
+                "1.5": {
+                    "ChildProtectionEntitlements.compliant",
+                    "section28_every_child_has_each_maltreatment_and_labour_protection",
+                },
+            }
+            required = required_by_clause.get(row["clause_path"], set())
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 28 must preserve distinct identity, conditional care, basic-service and protection entitlements")
         if row["section"] == "26":
             required_by_clause = {
                 "1": {"Section26UniversalHousingEntitlement", "section26_everyone_has_right_to_access_adequate_housing"},
