@@ -76,8 +76,12 @@ def NationalAssemblyAppointmentRecommendation.thresholdMet
     (a : NationalAssemblyAppointmentRecommendation) : Prop :=
   match a.category with
   | .publicProtectorOrAuditorGeneral =>
+      0 < a.totalAssemblyMembers ∧
+      a.votesFor ≤ a.totalAssemblyMembers ∧
       a.votesFor * 100 ≥ a.totalAssemblyMembers * 60
   | .humanRightsGenderOrElectoralCommissionMember =>
+      0 < a.totalAssemblyMembers ∧
+      a.votesFor ≤ a.totalAssemblyMembers ∧
       a.votesFor * 2 > a.totalAssemblyMembers
   | .otherCommissionMemberUnderNationalLaw =>
       a.otherCommissionAppointmentProcedureUnderNationalLaw
@@ -549,6 +553,40 @@ theorem section193_ag_specialist_due_regard
 theorem section193_appointment_thresholds
     (a : NationalAssemblyAppointmentRecommendation) (h : a.valid) :
     a.thresholdMet := h.1
+
+/-- Section 193(5) thresholds are calculated against an actual Assembly
+membership and cannot be satisfied by counting more affirmative votes than
+there are members. -/
+def section193_impossible_overcount :
+    NationalAssemblyAppointmentRecommendation where
+  category := .publicProtectorOrAuditorGeneral
+  votesFor := 100
+  totalAssemblyMembers := 10
+  nominatedByProportionallyComposedCommittee := True
+  presidentAppointsOnAssemblyRecommendation := True
+  otherCommissionAppointmentProcedureUnderNationalLaw := False
+  civilSocietyInvolvementMayBeProvided := False
+
+theorem section193_overcount_does_not_meet_threshold :
+    ¬ section193_impossible_overcount.thresholdMet := by
+  simp [NationalAssemblyAppointmentRecommendation.thresholdMet,
+    section193_impossible_overcount]
+
+/-- A zero-member Assembly cannot supply a valid percentage denominator. -/
+def section193_zero_member_assembly :
+    NationalAssemblyAppointmentRecommendation where
+  category := .publicProtectorOrAuditorGeneral
+  votesFor := 0
+  totalAssemblyMembers := 0
+  nominatedByProportionallyComposedCommittee := True
+  presidentAppointsOnAssemblyRecommendation := True
+  otherCommissionAppointmentProcedureUnderNationalLaw := False
+  civilSocietyInvolvementMayBeProvided := False
+
+theorem section193_zero_member_assembly_does_not_meet_threshold :
+    ¬ section193_zero_member_assembly.thresholdMet := by
+  simp [NationalAssemblyAppointmentRecommendation.thresholdMet,
+    section193_zero_member_assembly]
 
 /-- Section 193(5): for the two appointment categories governed by this route,
 the recommendation is committee-nominated and the President appoints on it. -/
