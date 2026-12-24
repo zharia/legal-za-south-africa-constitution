@@ -350,3 +350,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 52(1) exact-head whole-project Lean CI passed on `57ac7f0ec4bcc2f844497d12c88012791d479e7d` (run `51658352706`), including the Chapter 4 checker and audit/queue parity.
+
+
+- Section 58(1) now universally indexes speech freedom and all three immunity categories over Cabinet members, Deputy Ministers and Assembly members; derivative revelations are covered for each protected individual. Deputy-Minister omission countermodels are included. Code `77c079ed75add4da9bf7a6462decd40d89e179e8`; audit `e598d10c26d54d0df08d9df56115b869b39fa02f`; queue `e52c28f8c2383e2b16217c632eb90fd82afb1fca`; checker `cbc748caaa49e16478266b3d9cc0404dc265ad76`. Exact-head CI pending.
