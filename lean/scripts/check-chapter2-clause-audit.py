@@ -83,6 +83,7 @@ def main() -> None:
                 or (row["section"] == "15" and row["clause_path"] in {"1", "2", "2.1", "2.2", "2.3", "3", "3.1", "3.1.1", "3.1.2", "3.2"})
                 or (row["section"] == "16" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4", "2", "2.1", "2.2", "2.3"})
                 or (row["section"] == "19" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "2", "3", "3.1", "3.2"})
+                or (row["section"] == "21" and row["clause_path"] in {"1", "2", "3", "4"})
             )
             else "PARTIAL"
         )
@@ -109,6 +110,25 @@ def main() -> None:
             fail(f"line {number}: unresolved clause-level Lean declaration reference")
         if any(not declaration_resolved(declaration, lean_text) for declaration in expected):
             fail(f"line {number}: unresolved section-level Lean declaration reference")
+        if row["section"] == "21":
+            required = {
+                "Section21MovementRights",
+                "section21_six_right_components_are_distinct_and_source_ordered",
+            }
+            if row["clause_path"] == "1":
+                required |= {"section21_everyone_has_freedom_of_movement"}
+            if row["clause_path"] == "2":
+                required |= {"section21_everyone_may_leave_the_republic"}
+            if row["clause_path"] == "3":
+                required |= {
+                    "section21_every_citizen_may_enter_the_republic",
+                    "section21_every_citizen_may_remain_in_the_republic",
+                    "section21_every_citizen_may_reside_anywhere_in_the_republic",
+                }
+            if row["clause_path"] == "4":
+                required |= {"section21_every_citizen_has_right_to_a_passport"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 21 must preserve each right and its exact holder class")
         if row["section"] == "19":
             required = {
                 "Section19PoliticalRights",
@@ -162,13 +182,13 @@ def main() -> None:
                 fail(f"line {number}: section 24 must have a clause-specific model assessment")
             if "section-level model links" in row["operative_rule_assessment"].lower():
                 fail(f"line {number}: section 24 must not be described as section-level only")
-        elif not (row["section"] in {"7", "19", "28"} or (row["section"] == "8" and row["clause_path"] in {"2", "3"})) and "section-level model links" not in row["operative_rule_assessment"].lower():
+        elif not (row["section"] in {"7", "19", "21", "28"} or (row["section"] == "8" and row["clause_path"] in {"2", "3"})) and "section-level model links" not in row["operative_rule_assessment"].lower():
             fail(f"line {number}: must disclose section-level (not clause-specific) mapping")
         if "clause-specific" not in row["unresolved_gap"].lower():
             fail(f"line {number}: must disclose clause-specific semantic gap")
     if seen != set(index_by_span):
         fail("audit does not cover the exact Chapter 2 source-index set")
-    print("Validated all 239 Chapter 2 source records: 56 MODELLED, 183 PARTIAL; all HISTORICAL_SOURCE_ONLY.")
+    print("Validated all 239 Chapter 2 source records: 60 MODELLED, 179 PARTIAL; all HISTORICAL_SOURCE_ONLY.")
 
 
 if __name__ == "__main__":
