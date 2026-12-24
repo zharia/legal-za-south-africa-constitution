@@ -297,9 +297,9 @@ The Constitution is complete only when all operative constitutional text and sch
 - Following successful verification, proceed in canonical order to section 24. Keep doctrine, current labour legislation, amendment/commencement and factual application as explicit external dependencies rather than claiming those are proved by the historical-text model.
 
 
-## Current source unit — Chapter 2, section 25
+## Current source unit — Chapter 2, section 26
 
-- Section 25 now has a source-bounded model for deprivation; expropriation; the just-and-equitable compensation test; the five expressly listed, non-exhaustive compensation circumstances plus an open domain for additional relevant factors; the section 25(4) property/public-interest scope; both land-access measure forms; alternative tenure and restitution remedies; qualifying land/water reform and section 36 departure conditions; and Parliament's separate subsection (9) enactment duty.
-- All 18 section 25 audit rows are MODELLED / HISTORICAL_SOURCE_ONLY. The canonical register and remediation queue have been updated; target aggregate is 1,700 records = 167 MODELLED, 1,453 PARTIAL and 80 UNASSESSED; Chapter 2 = 98 MODELLED / 141 PARTIAL.
-- Section 25's Lean code compiles through the current source changes, but exact-head verification of the full clause audit, generated register/report, queue parity and repository guards remains pending.
-- After verification, proceed in canonical order to section 26 (housing). Keep current property doctrine, valuation and case-specific relevant circumstances, statutory implementation, land-reform outcomes, amendment/current-law concordance, binding precedent and factual results as external inputs.
+- Section 26 now has a universal person-indexed access-to-adequate-housing entitlement; subsection (2) preserves the distinct reasonable legislative and other measure forms, available-resources constraint and progressive realisation; subsection (3) preserves court-order and prior-consideration safeguards on eviction/demolition and the independent prohibition on legislation permitting arbitrary evictions.
+- All three section 26 audit rows are MODELLED / HISTORICAL_SOURCE_ONLY. The canonical register and remediation queue have been updated; target aggregate is 1,700 records = 170 MODELLED, 1,450 PARTIAL and 80 UNASSESSED; Chapter 2 = 101 MODELLED / 138 PARTIAL.
+- The section 26 Lean code compiled successfully in run `51610392969` on code head `481bae0db9f08d2a406839cf99c0b91eb4acf08a`. Exact-head verification of the full audit, generated register/report, queue parity and repository guards remains pending.
+- Following verification, proceed in canonical order to section 27 (health care, food, water and social security). Keep adequacy, reasonableness, available resources, progressive realisation, relevant circumstances in actual evictions, housing legislation, precedent, current-law concordance and factual compliance as external inputs.
