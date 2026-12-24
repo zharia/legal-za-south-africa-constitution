@@ -6436,7 +6436,8 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Checker correction: `ca960f16276ba321f0f53e5959b150e5771a4190`; exact-head CI pending.
 
 
-## 24 December 2026 — Chapter 2 section 36 audit-guard compatibility
+## 24 December 2026 — Chapter 2 section 35 audit-guard correction
 
-- The section 36 right-specific row continued to be rejected by the Chapter 2 final disclosure check despite its exception being present in the set expression. Added an explicit `section == "36"` branch before the generic disclosure check, preserving the clause-specific declaration requirements already enforced by the dedicated section 36 checker block.
-- Checker correction: `2384d9e3469d516635964677f711aad0facf5591`; exact-head CI pending.
+- Re-examining the Chapter 2 validator's reported row number showed the failing record was section 35(5), not section 36. The new section 35(4) and (5) assessments are clause-specific and therefore require explicit exceptions from the generic section-level disclosure rule.
+- Added only section 35 paths 4 and 5 to the clause-specific exception set; retained section 36's own existing handling and removed the unnecessary temporary section 36 branch.
+- Checker correction: `b2fc8c12607e32c20aac7fc6faa9c16e12df5a57`; cleanup: `23fcf020fd46717642f6846840fb06ff3d03fb25`; exact-head CI pending.
