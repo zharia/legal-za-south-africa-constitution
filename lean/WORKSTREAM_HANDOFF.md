@@ -274,3 +274,10 @@ The Constitution is complete only when all operative constitutional text and sch
 - Chapter 1's section 6 source-bounded duty model is complete; its remaining caveats are the Eighteenth Amendment commencement/source chronology and external language classification, adequacy and factual application. Chapter 2 section 7(2) is now MODELLED at source-bounded textual scope through a total 108-pair right/duty framework with contextual engagement and evidence kept explicit.
 - Chapter 2 section 7 is now source-modelled across subsections (1)–(3). The next earliest open operative source unit is section 8(2): horizontal application of a Bill of Rights provision to a natural or juristic person only if, and to the extent that, it is applicable, taking account of the nature of the right and the nature of the duty it imposes. Model the conditional applicability and its two mandatory interpretive factors without presuming that every right binds every private person.
 - The section 7(2) audit, coverage register, remediation queue, checker and report have been updated. Exact-head CI for this increment is pending.
+
+
+## Section 8(2) completion and next source unit
+
+- Section 8(2) now has an extent-indexed model requiring both nature-of-right and nature-of-duty considerations and confining any imposed private duty to the applicable extent. A countermodel rejects an out-of-extent duty; a compliant non-applicable context demonstrates that horizontal application is not automatic.
+- Section 8(2) is MODELLED at source-bounded textual scope; specific applicability and evidential/legal facts remain external. Audit, checker, coverage register, queue and report are synchronized. Exact-head CI is pending.
+- Next canonical source unit: section 8(3) lead-in. Formalise the court-application trigger that activates paragraphs (a) and (b), preserving the fact that the lead-in itself is conditional and does not collapse the distinct mandatory and permissive responses already modelled in those paragraphs.
