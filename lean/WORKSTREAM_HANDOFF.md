@@ -417,3 +417,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 64(6) now models removal as a permission distinct from its exercise; section 64(7) has an explicit no-additional-officer witness. Updated audit/queue and checker. Code `73950bf5ffeb3304ea4d0f927df9454cfd5a004e`; audit `cf3ca5bec6d3308059d7eb30edea2fbafce68258`; queue `ba9450e21e9d463b107b07bfa2152707559076f0`; checker `4b7f8a5e18bb3c35b6d77ff9d522d86ced4768fc`. Exact-head CI pending.
+
+
+- The 1,579-count failure was also in `generate-clause-coverage.py`, not only the validator. The generator now excludes the exact unnumbered section 67 paragraph from the numbered index and requires it remain separately audited exactly once. Commit `66813d814ac04c2f47a4fbd3894ea4c0e54a42f5`; exact-head CI pending.
