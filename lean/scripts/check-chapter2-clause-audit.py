@@ -640,6 +640,27 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 35(1)(f) must require release when justice permits and reasonable conditions")
+        if row["section"] == "35" and row["clause_path"] == "2.1":
+            required = {
+                "Section35DetentionReasonNotice",
+                "Section35DetentionReasonNotice.compliant",
+                "section35_2_a_every_detained_or_sentenced_person_receives_prompt_reason_notice",
+                "section35_2_a_sentenced_prisoner_without_prompt_notice_countermodel",
+                "section35_2_a_sentenced_prisoners_are_included_and_notice_is_prompt",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(2)(a) must include sentenced prisoners and prompt reason notice")
+        if row["section"] == "35" and row["clause_path"] == "2.2":
+            required = {
+                "Section35DetentionLegalPractitionerChoice",
+                "Section35DetentionLegalPractitionerChoice.compliant",
+                "section35_2_b_every_detained_or_sentenced_person_has_practitioner_choice_and_consultation",
+                "section35_2_b_choice_is_required",
+                "section35_2_b_consultation_is_required",
+                "section35_2_b_information_must_be_prompt",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(2)(b) must preserve choice, consultation and prompt notice")
         if row["section"] == "24":
             if "clause-specific" not in row["operative_rule_assessment"].lower():
                 fail(f"line {number}: section 24 must have a clause-specific model assessment")
