@@ -6809,3 +6809,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The first build after splitting the three material categories failed because the Deputy-Minister derivative-immunity countermodel did not unfold the new `protectedMaterial` predicate. Added that explicit definition to the proof's simplification set; no substantive model rule was changed.
 - Corrective code commit: `07c9597060cb94fd3f000968bf3d8e6dc7e338ff`. Exact-head CI pending; the earlier failing run is not a passing verification.
+
+
+## Section 58 audit-checker correction
+
+- The first audit run after the typed-material refinement exposed a checker-path mapping error: the primary-immunity theorem was mistakenly required on the derivative-revelation row (1.2.2) rather than the primary-material row (1.2.1). Moved that requirement to the correct source clause. The Lean module compiled in the failing run; this was a source-audit guard failure, not a proof failure.
+- Checker correction: `00527c9191bac99aea299880551e1d0bd389aada`. Exact-head verification pending.
