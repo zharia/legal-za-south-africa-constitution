@@ -107,42 +107,7 @@ def TreasuryFramework.valid (t : TreasuryFramework) : Prop :=
   t.uniformTreasuryNormsAndStandards ∧
   t.treasuryEnforcesComplianceWithMeasures
 
-structure ProvincialTransferStopping where
-  seriousOrPersistentMaterialBreach : Prop
-  daysStopped : Nat
-  parliamentaryApprovalWithinDays : Nat
-  stopLapsesRetrospectivelyIfNotApproved : Prop
-  auditorGeneralReported : Prop
-  provinceHeardByCommittee : Prop
-  parliamentApproved : Prop
-
-def ProvincialTransferStopping.valid
-    (s : ProvincialTransferStopping) : Prop :=
-  s.seriousOrPersistentMaterialBreach ∧
-  s.daysStopped ≤ 120 ∧
-  s.parliamentaryApprovalWithinDays ≤ 30 ∧
-  (¬ s.parliamentApproved →
-    s.stopLapsesRetrospectivelyIfNotApproved) ∧
-  s.auditorGeneralReported ∧ s.provinceHeardByCommittee
-
 /-- Section 217(1): all five procurement principles apply together. -/
-
-structure ProvincialTransferRenewal where
-  renewalRequested : Prop
-  daysOfRenewal : Nat
-  parliamentaryProcessSubstantiallyEquivalentToSection76 : Prop
-  completedWithin30Days : Prop
-  auditorGeneralReported : Prop
-  provinceHeardByCommittee : Prop
-  parliamentApprovedRenewal : Prop
-
-def ProvincialTransferRenewal.valid
-    (r : ProvincialTransferRenewal) : Prop :=
-  r.renewalRequested →
-    r.daysOfRenewal ≤ 120 ∧
-    r.parliamentaryProcessSubstantiallyEquivalentToSection76 ∧
-    r.completedWithin30Days ∧ r.auditorGeneralReported ∧
-    r.provinceHeardByCommittee ∧ r.parliamentApprovedRenewal
 
 structure PublicProcurementSystem where
   fair : Prop
@@ -386,12 +351,18 @@ def BudgetLegislativeFramework.valid
   b.revenueSourcesShown ∧
   b.proposedExpenditureComplianceWithNationalLawShown
 
-/-- Section 216(2)–(5): treasury transfer stops are time-limited, subject to
-a substantially section 76-like parliamentary process, reporting and a
-provincial opportunity to answer. -/
+/-- Section 216(2)–(5): a stop decision is discretionary, may be
+enforced immediately, is capped at 120 days, and lapses retrospectively
+unless Parliament approves it through the required process completed within
+30 days. The Auditor-General report and provincial hearing are prerequisites
+to parliamentary approval or renewal, not duties triggered by a stop that
+Parliament never considers. -/
 structure TreasuryTransferStopProcedure where
   seriousOrPersistentMaterialBreach : Prop
-  stopEnforcedImmediately : Prop
+  treasuryHasPowerToStopTransfer : Prop
+  stopDecisionMade : Prop
+  immediateEnforcementPermitted : Prop
+  stopActuallyEnforcedImmediately : Prop
   daysTransferStopped : Nat
   parliamentaryApprovalProcessSubstantiallyLikeSection76 : Prop
   processCompletedWithin30Days : Prop
@@ -400,22 +371,76 @@ structure TreasuryTransferStopProcedure where
   renewalRequested : Prop
   renewalDays : Nat
   renewalFollowsSubsection3Process : Prop
+  renewalProcessCompletedWithin30Days : Prop
+  parliamentApprovesRenewal : Prop
   auditorGeneralReportsBeforeApprovalOrRenewal : Prop
   provinceGivenOpportunityToAnswerBeforeCommittee : Prop
 
 def TreasuryTransferStopProcedure.valid
     (s : TreasuryTransferStopProcedure) : Prop :=
-  s.seriousOrPersistentMaterialBreach ∧
-  s.stopEnforcedImmediately ∧ s.daysTransferStopped ≤ 120 ∧
-  s.parliamentaryApprovalProcessSubstantiallyLikeSection76 ∧
-  s.processCompletedWithin30Days ∧
-  (¬ s.parliamentApprovesStop →
-    s.stopLapsesRetrospectivelyUnlessApproved) ∧
-  s.auditorGeneralReportsBeforeApprovalOrRenewal ∧
-  s.provinceGivenOpportunityToAnswerBeforeCommittee ∧
+  s.treasuryHasPowerToStopTransfer ∧
+  (s.stopDecisionMade →
+    s.seriousOrPersistentMaterialBreach ∧
+    s.immediateEnforcementPermitted ∧
+    s.daysTransferStopped ≤ 120 ∧
+    (s.stopActuallyEnforcedImmediately → s.immediateEnforcementPermitted) ∧
+    (s.parliamentApprovesStop →
+      s.parliamentaryApprovalProcessSubstantiallyLikeSection76 ∧
+      s.processCompletedWithin30Days ∧
+      s.auditorGeneralReportsBeforeApprovalOrRenewal ∧
+      s.provinceGivenOpportunityToAnswerBeforeCommittee) ∧
+    (¬ s.parliamentApprovesStop →
+      s.stopLapsesRetrospectivelyUnlessApproved)) ∧
   (s.renewalRequested →
-    s.parliamentApprovesStop ∧ s.renewalDays ≤ 120 ∧
-    s.renewalFollowsSubsection3Process)
+    s.stopDecisionMade ∧
+    s.renewalDays ≤ 120 ∧
+    s.renewalFollowsSubsection3Process ∧
+    s.renewalProcessCompletedWithin30Days ∧
+    s.parliamentApprovesRenewal ∧
+    s.auditorGeneralReportsBeforeApprovalOrRenewal ∧
+    s.provinceGivenOpportunityToAnswerBeforeCommittee)
+
+/-- A stop decision need not be enforced immediately. If Parliament does
+not approve it through the required process, it lapses retrospectively. -/
+def section216_stop_not_immediately_enforced_and_lapsed :
+    TreasuryTransferStopProcedure where
+  seriousOrPersistentMaterialBreach := True
+  treasuryHasPowerToStopTransfer := True
+  stopDecisionMade := True
+  immediateEnforcementPermitted := True
+  stopActuallyEnforcedImmediately := False
+  daysTransferStopped := 20
+  parliamentaryApprovalProcessSubstantiallyLikeSection76 := False
+  processCompletedWithin30Days := False
+  parliamentApprovesStop := False
+  stopLapsesRetrospectivelyUnlessApproved := True
+  renewalRequested := False
+  renewalDays := 0
+  renewalFollowsSubsection3Process := False
+  renewalProcessCompletedWithin30Days := False
+  parliamentApprovesRenewal := False
+  auditorGeneralReportsBeforeApprovalOrRenewal := False
+  provinceGivenOpportunityToAnswerBeforeCommittee := False
+
+theorem section216_nonapproval_requires_retrospective_lapse :
+    section216_stop_not_immediately_enforced_and_lapsed.valid ∧
+    ¬ section216_stop_not_immediately_enforced_and_lapsed.stopActuallyEnforcedImmediately ∧
+    section216_stop_not_immediately_enforced_and_lapsed.stopLapsesRetrospectivelyUnlessApproved := by
+  simp [TreasuryTransferStopProcedure.valid,
+    section216_stop_not_immediately_enforced_and_lapsed]
+
+/-- Parliament may approve the initial stop only after the section 76-like
+process, completed within 30 days, the Auditor-General's report and the
+province's opportunity to answer. -/
+theorem section216_approval_requires_process_and_hearing
+    (s : TreasuryTransferStopProcedure) (h : s.valid)
+    (hDecision : s.stopDecisionMade) (hApproved : s.parliamentApprovesStop) :
+    s.parliamentaryApprovalProcessSubstantiallyLikeSection76 ∧
+    s.processCompletedWithin30Days ∧
+    s.auditorGeneralReportsBeforeApprovalOrRenewal ∧
+    s.provinceGivenOpportunityToAnswerBeforeCommittee := by
+  have hStop := h.2 hDecision
+  exact hStop.2.2.2.2.1 hApproved
 
 /-- Section 219: public-office remuneration frameworks cover political and
 traditional offices, upper limits for subnational elected offices, and
