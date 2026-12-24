@@ -5463,6 +5463,42 @@ theorem section71_1_every_protected_person_has_material_immunity
       p.immuneFromDamages person material :=
   h.2.1 person material hProtected hMaterial
 
+theorem section71_1_said_material_has_each_immunity
+    {Person Material : Type}
+    (p : Section71UniversalPrivilege Person Material)
+    (h : p.compliant) (person : Person) (material : Material)
+    (hProtected : p.persons.protected person)
+    (hSaid : p.saidInCouncilOrCommittee material) :
+    p.immuneFromCivilOrCriminalProceedings person material ∧
+      p.immuneFromArrestOrImprisonment person material ∧
+      p.immuneFromDamages person material :=
+  section71_1_every_protected_person_has_material_immunity p h person material
+    hProtected (Or.inl hSaid)
+
+theorem section71_1_produced_material_has_each_immunity
+    {Person Material : Type}
+    (p : Section71UniversalPrivilege Person Material)
+    (h : p.compliant) (person : Person) (material : Material)
+    (hProtected : p.persons.protected person)
+    (hProduced : p.producedBeforeCouncilOrCommittee material) :
+    p.immuneFromCivilOrCriminalProceedings person material ∧
+      p.immuneFromArrestOrImprisonment person material ∧
+      p.immuneFromDamages person material :=
+  section71_1_every_protected_person_has_material_immunity p h person material
+    hProtected (Or.inr (Or.inl hProduced))
+
+theorem section71_1_submitted_material_has_each_immunity
+    {Person Material : Type}
+    (p : Section71UniversalPrivilege Person Material)
+    (h : p.compliant) (person : Person) (material : Material)
+    (hProtected : p.persons.protected person)
+    (hSubmitted : p.submittedToCouncilOrCommittee material) :
+    p.immuneFromCivilOrCriminalProceedings person material ∧
+      p.immuneFromArrestOrImprisonment person material ∧
+      p.immuneFromDamages person material :=
+  section71_1_every_protected_person_has_material_immunity p h person material
+    hProtected (Or.inr (Or.inr hSubmitted))
+
 theorem section71_1_every_protected_person_has_derivative_immunity
     {Person Material : Type}
     (p : Section71UniversalPrivilege Person Material)
@@ -5494,7 +5530,7 @@ def section71_1_missing_local_government_derivative_immunity_countermodel :
   immuneFromArrestOrImprisonment := fun _ material => material = false
   immuneFromDamages := fun _ material => material = false
 
-theorem section71_1_every_section67_person_has_derivative_immunity :
+theorem section71_1_missing_local_government_derivative_immunity_is_noncompliant :
     ¬ section71_1_missing_local_government_derivative_immunity_countermodel.compliant := by
   simp [Section71UniversalPrivilege.compliant,
     Section71UniversalPrivilege.protectedMaterial,
