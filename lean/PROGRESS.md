@@ -7261,3 +7261,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The next exact-head run rejected the section 3(2) parent row because it included `CitizenshipFramework.complete`, the entire four-part conjunction, rather than recording only the two operative equality limbs. Removed that broad declaration from the parent row and synchronized its queue entry. The exact pairwise equality theorems and citizen predicates remain on the parent/subclause records.
 - Audit: `dc676377bd52e7abfbe21e4ea2007a05dfc928fe`; queue: `a9303da2929dc58a5264b1d031a79ac8c535046f`. The preceding run is a failure; exact-head CI on the repaired head is pending.
+
+
+## Section 3(2) checker parity correction
+
+- The subsequent run showed that, although the audit row had correctly dropped `CitizenshipFramework.complete`, the checker still required that broad conjunction in the parent section 3(2) field set. Removed it from the required set while retaining the separate explicit prohibition against using that conjunction as a substitute. This aligns the guard with the clause-scoped audit record.
+- Checker correction: `18b36572763723393184e41cde2b36e65d50e0c8`. The preceding exact-head run failed at audit validation; exact-head CI pending.
