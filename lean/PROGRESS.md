@@ -7226,3 +7226,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The first audit/queue synchronization after integrating `CitizenshipLegislationDuty` used the wrong zero-based TSV field positions and overwrote the audit coverage-class column. CI caught this before acceptance. Restored the row's `PARTIAL` class, declaration list, operative assessment, unresolved gap and historical-source status, then synchronized the queue's corresponding assessment/declaration/gap fields.
 - Audit correction: `0b6f0f77f1c3a82111b97cf6ee300aa1e39666e2`; queue correction: `a15053eb8829b9ef091b7aa49b969c5c28bf0204`. The prior run is a failure, not a pass; exact-head CI pending.
+
+
+## Section 3(3) declaration-anchor naming correction
+
+- After restoring the TSV schema, the audit validator reported that `CitizenshipFramework.nationalLegislationDuty` is not emitted as a qualified declaration anchor by the repository's declaration extractor. Changed the audit, queue and checker to use the extractor's canonical unqualified field name `nationalLegislationDuty`. The Lean code itself compiled in the preceding run; the failure was audit-anchor validation.
+- Audit `65c192f3d6985508a0182a82782cbf285315cda2`; queue `80f08feb2ec4563847986d1977bc11b833ec9d57`; checker `38f6e0d901712bbc7ea9970437a80851fd7aa68e`. Exact-head CI pending.
