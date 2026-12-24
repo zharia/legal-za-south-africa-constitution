@@ -304,6 +304,56 @@ theorem section196_committee_stage_does_not_itself_remove_commissioner :
   simp [PublicServiceCommissionerTenure.valid,
     section196_provincial_commissioner_before_removal_resolution]
 
+/-- Section 196(13): provincial commissioners nominated under
+subsection (7)(b) may exercise Commission powers/functions in their
+provinces to the extent prescribed by national legislation. The authority
+is conditional on both provincial nomination and the statutory prescription;
+its existence does not compel exercise in every matter. -/
+structure PublicServiceCommissionProvincialExercise where
+  nominatedByProvincialPremier : Prop
+  nationalLegislationPrescribesProvincialExercise : Prop
+  authorisedToExerciseInProvince : Prop
+  actuallyExercisesInRepresentedMatter : Prop
+
+def PublicServiceCommissionProvincialExercise.valid
+    (p : PublicServiceCommissionProvincialExercise) : Prop :=
+  (p.authorisedToExerciseInProvince ↔
+    (p.nominatedByProvincialPremier ∧
+      p.nationalLegislationPrescribesProvincialExercise)) ∧
+  (p.actuallyExercisesInRepresentedMatter →
+    p.authorisedToExerciseInProvince)
+
+/-- A provincial nominee has no section 196(13) authority in the absence of
+the required national-legislation prescription. -/
+def section196_13_without_statutory_prescription :
+    PublicServiceCommissionProvincialExercise where
+  nominatedByProvincialPremier := True
+  nationalLegislationPrescribesProvincialExercise := False
+  authorisedToExerciseInProvince := False
+  actuallyExercisesInRepresentedMatter := False
+
+theorem section196_13_requires_national_legislation :
+    section196_13_without_statutory_prescription.valid ∧
+    ¬ section196_13_without_statutory_prescription.authorisedToExerciseInProvince := by
+  simp [PublicServiceCommissionProvincialExercise.valid,
+    section196_13_without_statutory_prescription]
+
+/-- Even where section 196(13) authority exists, exercising it in a
+particular matter remains distinct from possessing the authority. -/
+def section196_13_authorised_but_not_exercised :
+    PublicServiceCommissionProvincialExercise where
+  nominatedByProvincialPremier := True
+  nationalLegislationPrescribesProvincialExercise := True
+  authorisedToExerciseInProvince := True
+  actuallyExercisesInRepresentedMatter := False
+
+theorem section196_13_authority_does_not_compel_exercise :
+    section196_13_authorised_but_not_exercised.valid ∧
+    section196_13_authorised_but_not_exercised.authorisedToExerciseInProvince ∧
+    ¬ section196_13_authorised_but_not_exercised.actuallyExercisesInRepresentedMatter := by
+  simp [PublicServiceCommissionProvincialExercise.valid,
+    section196_13_authorised_but_not_exercised]
+
 /-- Section 197(3)–(4): political viewpoint is not a lawful basis for
 favour or prejudice; provinces manage their administrations' personnel
 within uniform public-service norms and standards. -/
