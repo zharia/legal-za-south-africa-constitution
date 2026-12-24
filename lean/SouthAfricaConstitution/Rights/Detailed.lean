@@ -7194,6 +7194,168 @@ theorem section35_2_d_unlawful_detention_must_end_in_release :
   simp [Section35UniversalDetentionChallenge.compliant,
     section35_2_d_unlawful_detention_without_release_countermodel]
 
+/-- Section 35(2)(e): for every detained person, including every
+sentenced prisoner, detention conditions must be consistent with human
+dignity and include the listed minimum provision at State expense. -/
+structure Section35UniversalDignifiedDetentionConditions (Person : Type) where
+  detained : Person → Prop
+  sentencedPrisoner : Person → Prop
+  conditions : Person → DignifiedDetentionConditions
+
+def Section35UniversalDignifiedDetentionConditions.compliant
+    {Person : Type}
+    (c : Section35UniversalDignifiedDetentionConditions Person) : Prop :=
+  ∀ person, (c.detained person ∨ c.sentencedPrisoner person) →
+    (c.conditions person).compliant
+
+theorem section35_2_e_every_detainee_has_dignified_minimum_conditions
+    {Person : Type}
+    (c : Section35UniversalDignifiedDetentionConditions Person)
+    (h : c.compliant) (person : Person)
+    (hCovered : c.detained person ∨ c.sentencedPrisoner person) :
+    (c.conditions person).compliant :=
+  h person hCovered
+
+theorem section35_2_e_dignified_conditions_include_exercise
+    {Person : Type}
+    (c : Section35UniversalDignifiedDetentionConditions Person)
+    (h : c.compliant) (person : Person)
+    (hCovered : c.detained person ∨ c.sentencedPrisoner person) :
+    (c.conditions person).opportunityForExercise :=
+  (h person hCovered).2.1
+
+theorem section35_2_e_dignified_conditions_include_accommodation
+    {Person : Type}
+    (c : Section35UniversalDignifiedDetentionConditions Person)
+    (h : c.compliant) (person : Person)
+    (hCovered : c.detained person ∨ c.sentencedPrisoner person) :
+    (c.conditions person).adequateAccommodationAtStateExpense :=
+  (h person hCovered).2.2.1
+
+theorem section35_2_e_dignified_conditions_include_nutrition
+    {Person : Type}
+    (c : Section35UniversalDignifiedDetentionConditions Person)
+    (h : c.compliant) (person : Person)
+    (hCovered : c.detained person ∨ c.sentencedPrisoner person) :
+    (c.conditions person).adequateNutritionAtStateExpense :=
+  (h person hCovered).2.2.2.1
+
+theorem section35_2_e_dignified_conditions_include_reading_material
+    {Person : Type}
+    (c : Section35UniversalDignifiedDetentionConditions Person)
+    (h : c.compliant) (person : Person)
+    (hCovered : c.detained person ∨ c.sentencedPrisoner person) :
+    (c.conditions person).readingMaterialAtStateExpense :=
+  (h person hCovered).2.2.2.2.1
+
+theorem section35_2_e_dignified_conditions_include_medical_treatment
+    {Person : Type}
+    (c : Section35UniversalDignifiedDetentionConditions Person)
+    (h : c.compliant) (person : Person)
+    (hCovered : c.detained person ∨ c.sentencedPrisoner person) :
+    (c.conditions person).medicalTreatmentAtStateExpense :=
+  (h person hCovered).2.2.2.2.2
+
+def section35_2_e_missing_minimum_conditions_countermodel :
+    Section35UniversalDignifiedDetentionConditions Unit where
+  detained := fun _ => False
+  sentencedPrisoner := fun _ => True
+  conditions := fun _ =>
+    { conditionsConsistentWithHumanDignity := True
+      opportunityForExercise := False
+      adequateAccommodationAtStateExpense := False
+      adequateNutritionAtStateExpense := False
+      readingMaterialAtStateExpense := False
+      medicalTreatmentAtStateExpense := False }
+
+theorem section35_2_e_every_listed_minimum_is_required :
+    ¬ section35_2_e_missing_minimum_conditions_countermodel.compliant := by
+  simp [Section35UniversalDignifiedDetentionConditions.compliant,
+    DignifiedDetentionConditions.compliant,
+    section35_2_e_missing_minimum_conditions_countermodel]
+
+/-- Section 35(2)(f) names four distinct protected visitor relationships.
+For each such relationship that exists for a detained person, the person
+must be able to communicate with and receive visits from that visitor. -/
+inductive Section35DetaineeVisitorCategory where
+  | spouseOrPartner
+  | nextOfKin
+  | chosenReligiousCounsellor
+  | chosenMedicalPractitioner
+  deriving DecidableEq, Repr
+
+def section35DetaineeVisitorCategories : List Section35DetaineeVisitorCategory :=
+  [ .spouseOrPartner, .nextOfKin, .chosenReligiousCounsellor,
+    .chosenMedicalPractitioner ]
+
+theorem section35_2_f_four_visitor_categories_are_distinct :
+    section35DetaineeVisitorCategories.Nodup ∧
+    section35DetaineeVisitorCategories.length = 4 := by
+  decide
+
+structure Section35UniversalDetaineeCommunicationAndVisits (Person : Type) where
+  detained : Person → Prop
+  hasProtectedVisitor : Person → Section35DetaineeVisitorCategory → Prop
+  mayCommunicateWith : Person → Section35DetaineeVisitorCategory → Prop
+  mayReceiveVisitFrom : Person → Section35DetaineeVisitorCategory → Prop
+
+def Section35UniversalDetaineeCommunicationAndVisits.compliant
+    {Person : Type}
+    (v : Section35UniversalDetaineeCommunicationAndVisits Person) : Prop :=
+  ∀ person category, v.detained person →
+    v.hasProtectedVisitor person category →
+      v.mayCommunicateWith person category ∧
+      v.mayReceiveVisitFrom person category
+
+theorem section35_2_f_every_detainee_may_communicate_and_receive_visits
+    {Person : Type}
+    (v : Section35UniversalDetaineeCommunicationAndVisits Person)
+    (h : v.compliant) (person : Person)
+    (category : Section35DetaineeVisitorCategory)
+    (hDetained : v.detained person)
+    (hVisitor : v.hasProtectedVisitor person category) :
+    v.mayCommunicateWith person category ∧
+      v.mayReceiveVisitFrom person category :=
+  h person category hDetained hVisitor
+
+def section35_2_f_missing_communication_countermodel :
+    Section35UniversalDetaineeCommunicationAndVisits Unit where
+  detained := fun _ => True
+  hasProtectedVisitor := fun _ category => category = .spouseOrPartner
+  mayCommunicateWith := fun _ _ => False
+  mayReceiveVisitFrom := fun _ _ => True
+
+theorem section35_2_f_communication_with_protected_visitors_is_required :
+    ¬ section35_2_f_missing_communication_countermodel.compliant := by
+  intro h
+  have hAccess := h () .spouseOrPartner True.intro rfl
+  exact hAccess.1
+
+def section35_2_f_missing_visit_countermodel :
+    Section35UniversalDetaineeCommunicationAndVisits Unit where
+  detained := fun _ => True
+  hasProtectedVisitor := fun _ category => category = .nextOfKin
+  mayCommunicateWith := fun _ _ => True
+  mayReceiveVisitFrom := fun _ _ => False
+
+theorem section35_2_f_visits_from_protected_visitors_are_required :
+    ¬ section35_2_f_missing_visit_countermodel.compliant := by
+  intro h
+  have hAccess := h () .nextOfKin True.intro rfl
+  exact hAccess.2
+
+def section35_2_f_no_visitor_no_visit_duty_countermodel :
+    Section35UniversalDetaineeCommunicationAndVisits Unit where
+  detained := fun _ => True
+  hasProtectedVisitor := fun _ _ => False
+  mayCommunicateWith := fun _ _ => False
+  mayReceiveVisitFrom := fun _ _ => False
+
+theorem section35_2_f_no_protected_visitor_does_not_create_one :
+    section35_2_f_no_visitor_no_visit_duty_countermodel.compliant := by
+  intro person category hDetained hVisitor
+  exact False.elim hVisitor
+
 /-- Section 35(3)(g)–(h): equivalent legal representation and prompt-notice
 guarantees for an accused person, with state assignment conditional on
 substantial injustice otherwise resulting. -/
