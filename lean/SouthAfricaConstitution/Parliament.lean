@@ -7444,7 +7444,7 @@ theorem section76_1_e_deadline_requires_lapse_unless_two_thirds
     (hAssemblyOrigin : m.originatedInNationalAssembly = true)
     (hNoAgreement : ¬ m.mediationCommitteeAgreed)
     (hDeadline : 30 ≤ m.daysInMediation) :
-    m.billLapses ↔ ¬ m.nationalAssemblyRepassesWithTwoThirds :=
+    m.billLapses ↔ ¬ m.nationalAssemblyRepassesWithTwoThirds := by
   simpa [hAssemblyOrigin] using h.2.1 hNoAgreement hDeadline
 
 /-- Under section 76(2)(e), a Council-originated Bill lapses after the
@@ -7455,7 +7455,7 @@ theorem section76_2_e_council_originated_bill_lapses_after_deadline
     (hCouncilOrigin : m.originatedInNationalAssembly = false)
     (hNoAgreement : ¬ m.mediationCommitteeAgreed)
     (hDeadline : 30 ≤ m.daysInMediation) :
-    m.billLapses :=
+    m.billLapses := by
   simpa [hCouncilOrigin] using h.2.1 hNoAgreement hDeadline
 
 /-- Section 76(1)(e) countermodel: after 30 days without agreement, an
