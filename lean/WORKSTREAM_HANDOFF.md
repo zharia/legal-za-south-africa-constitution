@@ -456,3 +456,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 71(2) now models optional national-legislation prescription of additional privileges, with a national-legislation source condition if exercised and a non-exercise witness. Section 71(3) now universally covers each salary/allowance/benefit payable to every permanent NCOP member as a direct charge on the National Revenue Fund. Code `434123fc26c4546c73dd6e1e46a5e623f0c6a132`; audit `2cca3ff57aaf4dc759e9cb9b4c162257449d86b6`; queue `d0f2ac6e28f0bae8d7d39d552e5201aeed4a6118`; checker `c1e03f128bc5d12e55aa0803a3025d44995d585a`. Exact-head CI pending.
+
+
+- Section 72(2) now has an unjustified-exclusion countermodel and a no-exclusion witness, distinguishing the conditional justification requirement from a universal duty to justify when no exclusion occurs. Code `84ce40ac385fc139e38867732908cc984e1ef8e2`; audit `fca4382706222743269b6a6f94e8fa7206276069`; queue `ca3794da4a978a9b86d38d4b1f483143657b4f09`; checker `ee942bafa0cd2529048fbf3ea3f563f1a437feca`. Exact-head CI pending.
