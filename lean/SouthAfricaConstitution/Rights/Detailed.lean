@@ -3543,15 +3543,29 @@ def Section25PropertyAndPublicInterestScope.complete
   s.publicInterestIncludesNationalCommitmentToLandReform ∧
   s.publicInterestIncludesReformForEquitableAccessToAllNaturalResources
 
+theorem section25_4_property_is_not_limited_to_land
+    (s : Section25PropertyAndPublicInterestScope) (h : s.complete) :
+    s.propertyIsNotLimitedToLand :=
+  h.1
+
+theorem section25_4_public_interest_includes_land_reform_and_equitable_natural_resource_access
+    (s : Section25PropertyAndPublicInterestScope) (h : s.complete) :
+    s.publicInterestIncludesNationalCommitmentToLandReform ∧
+    s.publicInterestIncludesReformForEquitableAccessToAllNaturalResources :=
+  ⟨h.2.1, h.2.2⟩
+
 /-- Sections 25(5)–(9): land access, tenure security, restitution/redress and
-land-reform measures are kept distinct. -/
+land-reform measures are kept distinct. The two tenure remedies and the two
+restitution remedies are represented as alternatives, not cumulative duties. -/
 structure LandReformObligation where
   reasonableLegislativeMeasuresWithinAvailableResourcesForCitizensToGainEquitableLandAccess : Prop
   reasonableOtherMeasuresWithinAvailableResourcesForCitizensToGainEquitableLandAccess : Prop
   legallyInsecureTenureDueToPastRacialDiscrimination : Prop
-  tenureOrComparableRedressProvidedAsLegislationProvides : Prop
+  legallySecureTenureProvidedAsLegislationProvides : Prop
+  comparableRedressProvidedAsLegislationProvides : Prop
   dispossessionAfter19June1913DueToPastRacialDiscrimination : Prop
-  restitutionOrEquitableRedressProvidedAsLegislationProvides : Prop
+  restitutionOfPropertyProvidedAsLegislationProvides : Prop
+  equitableRedressProvidedAsLegislationProvides : Prop
   reformMeasureDepartsFromSection25 : Prop
   reformMeasureForLandWaterOrRelatedReformToRedressPastRacialDiscrimination : Prop
   section36CompliantWhereDepartureOccurs : Prop
@@ -3563,12 +3577,57 @@ def LandReformObligation.compliant (r : LandReformObligation) : Prop :=
   r.reasonableLegislativeMeasuresWithinAvailableResourcesForCitizensToGainEquitableLandAccess ∧
   r.reasonableOtherMeasuresWithinAvailableResourcesForCitizensToGainEquitableLandAccess ∧
   (r.legallyInsecureTenureDueToPastRacialDiscrimination →
-    r.tenureOrComparableRedressProvidedAsLegislationProvides) ∧
+    r.legallySecureTenureProvidedAsLegislationProvides ∨
+    r.comparableRedressProvidedAsLegislationProvides) ∧
   (r.dispossessionAfter19June1913DueToPastRacialDiscrimination →
-    r.restitutionOrEquitableRedressProvidedAsLegislationProvides) ∧
+    r.restitutionOfPropertyProvidedAsLegislationProvides ∨
+    r.equitableRedressProvidedAsLegislationProvides) ∧
   (r.reformMeasureDepartsFromSection25 →
     r.reformMeasureForLandWaterOrRelatedReformToRedressPastRacialDiscrimination ∧
     r.section36CompliantWhereDepartureOccurs)
+
+/-- Section 25(5): both reasonable legislative and other measures, within
+available resources, are required to foster equitable citizen access to land. -/
+theorem section25_5_requires_both_measure_forms_within_available_resources
+    (r : LandReformObligation) (h : r.compliant) :
+    r.reasonableLegislativeMeasuresWithinAvailableResourcesForCitizensToGainEquitableLandAccess ∧
+    r.reasonableOtherMeasuresWithinAvailableResourcesForCitizensToGainEquitableLandAccess :=
+  ⟨h.1, h.2.1⟩
+
+/-- Section 25(6): where qualifying tenure insecurity exists, legislation
+must provide either legally secure tenure or comparable redress. -/
+theorem section25_6_tenure_or_comparable_redress_are_alternatives
+    (r : LandReformObligation) (h : r.compliant)
+    (hInsecure : r.legallyInsecureTenureDueToPastRacialDiscrimination) :
+    r.legallySecureTenureProvidedAsLegislationProvides ∨
+      r.comparableRedressProvidedAsLegislationProvides :=
+  h.2.2.1 hInsecure
+
+/-- Section 25(7): where qualifying post-1913 dispossession exists, legislation
+must provide either restitution of the property or equitable redress. -/
+theorem section25_7_restitution_or_equitable_redress_are_alternatives
+    (r : LandReformObligation) (h : r.compliant)
+    (hDispossessed : r.dispossessionAfter19June1913DueToPastRacialDiscrimination) :
+    r.restitutionOfPropertyProvidedAsLegislationProvides ∨
+      r.equitableRedressProvidedAsLegislationProvides :=
+  h.2.2.2 hDispossessed
+
+/-- Section 25(8): a departure is permitted only for land, water or related
+reform directed at redressing past racial discrimination, and only if the
+departure complies with section 36(1). -/
+theorem section25_8_reform_departure_requires_purpose_and_section36
+    (r : LandReformObligation) (h : r.compliant)
+    (hDeparture : r.reformMeasureDepartsFromSection25) :
+    r.reformMeasureForLandWaterOrRelatedReformToRedressPastRacialDiscrimination ∧
+      r.section36CompliantWhereDepartureOccurs :=
+  h.2.2.2.2 hDeparture
+
+/-- Section 25(9) imposes a distinct mandatory duty on Parliament to enact
+the legislation referred to in subsection (6). -/
+theorem section25_9_parliament_must_enact_subsection6_legislation
+    (r : LandReformObligation) (h : r.legislativeDutyDischarged) :
+    r.section25Subsection9LegislationEnacted :=
+  h
 
 /-- Section 25(9): Parliament's enactment duty is tracked independently from
 the case-specific tenure, restitution and land-access compliance assessment. -/
