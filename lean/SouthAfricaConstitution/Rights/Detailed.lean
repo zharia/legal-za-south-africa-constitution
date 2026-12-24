@@ -4301,7 +4301,7 @@ theorem section28_1_g_detention_is_last_resort_and_shortest_appropriate_period
     (d : ChildDetentionConditions) (h : d.compliant)
     (hDetention : d.detentionOccurs) :
     d.measureOfLastResort ∧ d.shortestAppropriatePeriod :=
-  (h hDetention).imp id (fun h => h.1)
+  ⟨(h hDetention).1, (h hDetention).2.1⟩
 
 theorem section28_1_g_retains_rights_separation_and_age_appropriate_conditions
     (d : ChildDetentionConditions) (h : d.compliant)
