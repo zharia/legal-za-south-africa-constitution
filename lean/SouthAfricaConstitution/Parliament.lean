@@ -2774,10 +2774,14 @@ structure Section50PresidentialDissolution where
   atLeastThreeYearsSinceElection : Prop
   presidentMustDissolve : Prop
 
+def Section50PresidentialDissolution.hasMajorityOfTotalMembership
+    (d : Section50PresidentialDissolution) : Prop :=
+  d.votesSupportingResolution * 2 > d.totalAssemblyMembers
+
 def Section50PresidentialDissolution.valid
     (d : Section50PresidentialDissolution) : Prop :=
   (d.assemblyResolutionToDissolve ∧
-    d.votesSupportingResolution * 2 > d.totalAssemblyMembers ∧
+    d.hasMajorityOfTotalMembership ∧
     d.atLeastThreeYearsSinceElection) → d.presidentMustDissolve
 
 theorem section50_1_majority_resolution_after_three_years_requires_dissolution
@@ -2786,6 +2790,39 @@ theorem section50_1_majority_resolution_after_three_years_requires_dissolution
     (hm : d.votesSupportingResolution * 2 > d.totalAssemblyMembers)
     (hy : d.atLeastThreeYearsSinceElection) : d.presidentMustDissolve :=
   h ⟨hr, hm, hy⟩
+
+/-- A majority resolution alone, before the three-year condition is met,
+does not activate the mandatory dissolution rule in section 50(1). This
+does not assert that no other constitutional dissolution route exists. -/
+def section50_1_early_resolution_countermodel :
+    Section50PresidentialDissolution where
+  assemblyResolutionToDissolve := True
+  votesSupportingResolution := 201
+  totalAssemblyMembers := 400
+  atLeastThreeYearsSinceElection := False
+  presidentMustDissolve := False
+
+theorem section50_1_early_resolution_does_not_trigger_mandatory_dissolution :
+    section50_1_early_resolution_countermodel.valid := by
+  simp [Section50PresidentialDissolution.valid,
+    Section50PresidentialDissolution.hasMajorityOfTotalMembership,
+    section50_1_early_resolution_countermodel]
+
+/-- Exactly half the total membership is not a majority, even if every
+other section 50(1) condition is met. -/
+def section50_1_half_membership_countermodel :
+    Section50PresidentialDissolution where
+  assemblyResolutionToDissolve := True
+  votesSupportingResolution := 200
+  totalAssemblyMembers := 400
+  atLeastThreeYearsSinceElection := True
+  presidentMustDissolve := False
+
+theorem section50_1_half_membership_is_not_a_majority :
+    section50_1_half_membership_countermodel.valid := by
+  simp [Section50PresidentialDissolution.valid,
+    Section50PresidentialDissolution.hasMajorityOfTotalMembership,
+    section50_1_half_membership_countermodel]
 
 /-- Section 50(2): a presidential vacancy and failure to elect a new
 President within 30 days trigger the Acting President's dissolution duty. -/
@@ -2804,6 +2841,19 @@ theorem section50_2_vacancy_and_30_day_failure_require_dissolution
     (hv : d.vacancyInOfficeOfPresident)
     (hn : d.noNewPresidentElectedWithin30Days) :
     d.actingPresidentMustDissolve := h ⟨hv, hn⟩
+
+/-- A vacancy without failure to elect within 30 days does not activate
+section 50(2)'s mandatory dissolution trigger. -/
+def section50_2_vacancy_without_30_day_failure_countermodel :
+    Section50ActingPresidentDissolution where
+  vacancyInOfficeOfPresident := True
+  noNewPresidentElectedWithin30Days := False
+  actingPresidentMustDissolve := False
+
+theorem section50_2_vacancy_alone_does_not_trigger_mandatory_dissolution :
+    section50_2_vacancy_without_30_day_failure_countermodel.valid := by
+  simp [Section50ActingPresidentDissolution.valid,
+    section50_2_vacancy_without_30_day_failure_countermodel]
 
 /-- LEGACY aggregate retained for compatibility only. The operative
 Section 51 mapping is split across Section51FirstSitting,
