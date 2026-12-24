@@ -7213,3 +7213,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Refined the existing legislative triad with three independent omission countermodels. Each separately rejects national legislation that fails to provide for acquisition, loss or restoration of citizenship.
 - Updated the section 3(3) audit and remediation queue row and strengthened the Chapter 1 checker to require all three countermodels and proofs. The model deliberately does not invent the substantive grounds or procedures that the national legislation must supply.
 - Code commit: `f02b4912dd3b71204fc174b7bea7109025b82d20`; audit `d02b3fd6665275e2bee292873b5c4724947474b9`; queue `070964ccf04e9dec9a97dae6aa6e388f02212c96`; checker `55001fa9e06941449763a4d5ca6f69bfb87f8759`. Exact-head CI pending.
+
+
+## Chapter 1 — section 3(3): integrate the legislative triad into the citizenship model
+
+- Removed a disconnected Boolean representation of the national-legislation requirement. `CitizenshipFramework` now contains the actual `CitizenshipLegislationDuty` structure, and framework completeness requires its three-part discharge (acquisition, loss and restoration).
+- Updated the existing section 3 countermodels to use the integrated duty record; synchronized the section 3(3) audit/queue row and strengthened the Chapter 1 checker to require the framework projection and embedded duty field.
+- Code commits: `f2e8bef000e3e6ac8a178be822f8996ae55c68a1`, `85616bd21ad58194164d02873aee6971e45ffb30`; audit `a138f00db17c522a3c1e5d18d307781ee935d2ff`; queue `e59a01eb053ea2e88b1fd01f4dfc7f7b1c2ef049`; checker `982997a5d2e5cb8628adaef9d76da1f77ce984d4`. Exact-head CI pending.
