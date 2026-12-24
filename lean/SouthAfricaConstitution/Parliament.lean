@@ -2604,29 +2604,77 @@ structure Section49PostTermElection where
   presidentMustCallElection : Prop
   presidentMustSetElectionDates : Prop
   proclamationByPresident : Prop
-  daysFromDissolutionOrExpiryToPolling : Nat
+  daysFromDissolutionToPolling : Nat
+  daysFromTermExpiryToPolling : Nat
   proclamationMayBeIssuedBeforeTermExpiry : Prop
   proclamationMayBeIssuedAfterTermExpiry : Prop
 
 def Section49PostTermElection.valid (e : Section49PostTermElection) : Prop :=
-  (e.dissolvedUnderSection50 ∨ e.termExpired →
+  (e.dissolvedUnderSection50 →
     e.presidentMustCallElection ∧ e.presidentMustSetElectionDates ∧
-      e.proclamationByPresident ∧
-      e.daysFromDissolutionOrExpiryToPolling ≤ 90) ∧
+      e.proclamationByPresident ∧ e.daysFromDissolutionToPolling ≤ 90) ∧
+  (e.termExpired →
+    e.presidentMustCallElection ∧ e.presidentMustSetElectionDates ∧
+      e.proclamationByPresident ∧ e.daysFromTermExpiryToPolling ≤ 90) ∧
   e.proclamationMayBeIssuedBeforeTermExpiry ∧
   e.proclamationMayBeIssuedAfterTermExpiry
 
-theorem section49_2_dissolution_or_expiry_triggers_election
+theorem section49_2_dissolution_triggers_election_within_90_days
     (e : Section49PostTermElection) (h : e.valid)
-    (ht : e.dissolvedUnderSection50 ∨ e.termExpired) :
+    (ht : e.dissolvedUnderSection50) :
     e.presidentMustCallElection ∧ e.presidentMustSetElectionDates ∧
-      e.proclamationByPresident ∧
-      e.daysFromDissolutionOrExpiryToPolling ≤ 90 := h.1 ht
+      e.proclamationByPresident ∧ e.daysFromDissolutionToPolling ≤ 90 :=
+  h.1 ht
+
+theorem section49_2_term_expiry_triggers_election_within_90_days
+    (e : Section49PostTermElection) (h : e.valid)
+    (ht : e.termExpired) :
+    e.presidentMustCallElection ∧ e.presidentMustSetElectionDates ∧
+      e.proclamationByPresident ∧ e.daysFromTermExpiryToPolling ≤ 90 :=
+  h.2.1 ht
 
 theorem section49_2_proclamation_timing_may_precede_or_follow_expiry
     (e : Section49PostTermElection) (h : e.valid) :
     e.proclamationMayBeIssuedBeforeTermExpiry ∧
-      e.proclamationMayBeIssuedAfterTermExpiry := h.2
+      e.proclamationMayBeIssuedAfterTermExpiry := h.2.2
+
+/-- Countermodel: a dissolution-triggered election cannot borrow the term-
+expiry clock to satisfy the 90-day polling limit. -/
+def section49_2_dissolution_deadline_countermodel : Section49PostTermElection where
+  dissolvedUnderSection50 := True
+  termExpired := False
+  presidentMustCallElection := True
+  presidentMustSetElectionDates := True
+  proclamationByPresident := True
+  daysFromDissolutionToPolling := 91
+  daysFromTermExpiryToPolling := 0
+  proclamationMayBeIssuedBeforeTermExpiry := True
+  proclamationMayBeIssuedAfterTermExpiry := True
+
+theorem section49_2_dissolution_over_90_days_is_invalid :
+    ¬ section49_2_dissolution_deadline_countermodel.valid := by
+  intro h
+  have hDeadline := h.1 True.intro
+  omega
+
+/-- Countermodel: a term-expiry-triggered election cannot borrow the
+dissolution clock to satisfy the 90-day polling limit. -/
+def section49_2_term_expiry_deadline_countermodel : Section49PostTermElection where
+  dissolvedUnderSection50 := False
+  termExpired := True
+  presidentMustCallElection := True
+  presidentMustSetElectionDates := True
+  proclamationByPresident := True
+  daysFromDissolutionToPolling := 0
+  daysFromTermExpiryToPolling := 91
+  proclamationMayBeIssuedBeforeTermExpiry := True
+  proclamationMayBeIssuedAfterTermExpiry := True
+
+theorem section49_2_term_expiry_over_90_days_is_invalid :
+    ¬ section49_2_term_expiry_deadline_countermodel.valid := by
+  intro h
+  have hDeadline := h.2.1 True.intro
+  omega
 
 /-- Section 49(3): either late declaration under section 190 or a court
 setting aside an election requires another election within 90 days. -/
