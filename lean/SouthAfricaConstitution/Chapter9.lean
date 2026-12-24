@@ -118,8 +118,12 @@ def Chapter9Removal.valid (r : Chapter9Removal) : Prop :=
   r.committeeFindingGround = r.ground ∧
   r.assemblyResolutionCallingForRemoval ∧
   (r.officeIsPublicProtectorOrAuditorGeneral →
+    0 < r.totalAssemblyMembers ∧
+    r.votesFor ≤ r.totalAssemblyMembers ∧
     r.votesFor * 3 ≥ r.totalAssemblyMembers * 2) ∧
   (¬ r.officeIsPublicProtectorOrAuditorGeneral →
+    0 < r.totalAssemblyMembers ∧
+    r.votesFor ≤ r.totalAssemblyMembers ∧
     r.votesFor * 2 > r.totalAssemblyMembers) ∧
   r.presidentRemovesAfterResolution ∧
   (r.presidentSuspendsDuringProceedings → r.removalProceedingsStarted)
@@ -611,10 +615,53 @@ Protector/Auditor-General and a Commission member. -/
 theorem section194_removal_vote_thresholds
     (r : Chapter9Removal) (h : r.valid) :
     (r.officeIsPublicProtectorOrAuditorGeneral →
+      0 < r.totalAssemblyMembers ∧
+      r.votesFor ≤ r.totalAssemblyMembers ∧
       r.votesFor * 3 ≥ r.totalAssemblyMembers * 2) ∧
     (¬ r.officeIsPublicProtectorOrAuditorGeneral →
+      0 < r.totalAssemblyMembers ∧
+      r.votesFor ≤ r.totalAssemblyMembers ∧
       r.votesFor * 2 > r.totalAssemblyMembers) := by
   exact ⟨h.2.2.2.2.1, h.2.2.2.2.2.1⟩
+
+/-- A purported removal vote cannot exceed the actual membership of
+the National Assembly, even where the numerical supermajority threshold
+would otherwise be exceeded. -/
+def section194_impossible_overcount : Chapter9Removal where
+  ground := .misconduct
+  committeeFindingGround := .misconduct
+  committeeFinding := True
+  committeeFindingOnSpecifiedGround := True
+  assemblyResolutionCallingForRemoval := True
+  officeIsPublicProtectorOrAuditorGeneral := True
+  votesFor := 100
+  totalAssemblyMembers := 10
+  presidentRemovesAfterResolution := True
+  removalProceedingsStarted := True
+  presidentSuspendsDuringProceedings := False
+
+theorem section194_overcount_removal_is_invalid :
+    ¬ section194_impossible_overcount.valid := by
+  simp [Chapter9Removal.valid, section194_impossible_overcount]
+
+/-- A zero-member Assembly cannot provide a valid denominator for a
+section 194 removal resolution. -/
+def section194_zero_member_assembly : Chapter9Removal where
+  ground := .misconduct
+  committeeFindingGround := .misconduct
+  committeeFinding := True
+  committeeFindingOnSpecifiedGround := True
+  assemblyResolutionCallingForRemoval := True
+  officeIsPublicProtectorOrAuditorGeneral := True
+  votesFor := 0
+  totalAssemblyMembers := 0
+  presidentRemovesAfterResolution := True
+  removalProceedingsStarted := True
+  presidentSuspendsDuringProceedings := False
+
+theorem section194_zero_member_removal_is_invalid :
+    ¬ section194_zero_member_assembly.valid := by
+  simp [Chapter9Removal.valid, section194_zero_member_assembly]
 
 /-- Section 194(3): suspension is permissive after proceedings commence;
 removal by the President is mandatory upon the Assembly resolution. -/
