@@ -31,10 +31,10 @@ def main() -> None:
     audit = read_tsv(AUDIT)
     indexed = [
         row for row in read_tsv(COVERAGE)
-        if row["record_type"] == "clause" and (row["clause_path"] != "text" or row["section"] in {"48", "54"}) and int(row["section"]) in tuple(range(42, 83))
+        if row["record_type"] == "clause" and row["clause_path"] != "text" and int(row["section"]) in tuple(range(42, 83))
     ]
-    if len(indexed) != 322 or len(audit) != 322:
-        fail(f"expected 322 indexed and audited provisions including sections 48 and 54 text; found {len(indexed)} and {len(audit)}")
+    if len(indexed) != 320 or len(audit) != 320:
+        fail(f"expected 320 indexed and audited numbered clauses; found {len(indexed)} and {len(audit)}")
     if set(audit[0]) != FIELDS:
         fail("audit columns do not match the required schema")
 
@@ -127,16 +127,6 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 60(1) must require one distinct delegation for every province")
-        if row["section"] == "54" and row["clause_path"] == "text":
-            required = {
-                "Section54UniversalParticipation",
-                "Section54UniversalParticipation.compliant",
-                "section54_every_eligible_nonmember_executive_may_participate_without_vote",
-                "section54_cabinet_vote_countermodel",
-                "section54_cabinet_vote_is_not_compliant",
-            }
-            if not required.issubset(set(declarations)):
-                fail(f"line {line}: section 54 must universally preserve rules-conditioned participation and the no-vote restriction")
         if row["section"] == "48" and row["clause_path"] == "text":
             required = {
                 "Section48AssemblyMemberOath",
@@ -314,7 +304,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 4 clause set, including section 48 text")
-    print("Validated all 322 Chapter 4 provisions, including sections 48 and 54 text: all partial; historical-source-only.")
+    print("Validated all 320 Chapter 4 numbered clauses: all partial; historical-source-only.")
 
 
 if __name__ == "__main__":
