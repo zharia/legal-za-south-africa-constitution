@@ -203,7 +203,11 @@ def main() -> None:
     if len(unnumbered_section67) != 1:
         fail("section 67's unnumbered paragraph must remain separately audited exactly once")
     if len(numbered_audit_rows) != 1579 or len(audit_by_span) != 1579:
-        fail("Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 7, Chapter 8, Chapter 9, Chapter 10, Chapter 11, Chapter 12, Chapter 13 and Chapter 14 audits must contain 1579 unique numbered-clause source spans")
+        fail(
+            "Chapter 1–14 numbered audit count mismatch: "
+            f"all_rows={len(audit_rows)}, section67_unnumbered={len(unnumbered_section67)}, "
+            f"numbered_rows={len(numbered_audit_rows)}, unique_numbered_spans={len(audit_by_span)}"
+        )
 
     matched_audit: set[tuple[str, str, str, str]] = set()
     matched_unnumbered: set[tuple[str, str, str]] = set()
