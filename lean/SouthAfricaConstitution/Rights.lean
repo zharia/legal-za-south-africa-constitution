@@ -587,14 +587,11 @@ structure Section7DutyFramework where
         (assessmentFor right duty).right = right ∧
         (assessmentFor right duty).duty = duty
 
-def Section7DutyFramework.complete (f : Section7DutyFramework) : Prop :=
-  f.assessmentsPreserveTheirRightAndDuty
-
 /-- For each of the 108 right/duty pairs, a duty-specific conclusion follows
 only when that duty is contextually engaged and evidence supports its own
 criterion. No duty is inferred merely from the existence of a right. -/
 theorem section7_framework_derives_only_contextually_engaged_supported_duties
-    (f : Section7DutyFramework) (hComplete : f.complete)
+    (f : Section7DutyFramework) (hComplete : f.assessmentsPreserveTheirRightAndDuty)
     (right : Right) (hRight : right ∈ allBillOfRights)
     (duty : StateDuty) (hDuty : duty ∈ section7StateDuties)
     (hEngaged : (f.assessmentFor right duty).contextualDutyEngaged)
@@ -636,7 +633,8 @@ theorem section7_evidence_alone_does_not_entail_duty_criterion :
     ¬ section7_evidence_without_contextual_engagement.contextualDutyEngaged ∧
     ¬ section7_evidence_without_contextual_engagement.content.dischargeCriterion
       section7_evidence_without_contextual_engagement.duty := by
-  exact ⟨True.intro, by decide, by decide⟩
+  change True ∧ ¬ False ∧ ¬ False
+  exact ⟨True.intro, by intro h; exact h, by intro h; exact h⟩
 
 
 /-- Link a right to its principal constitutional section. -/
