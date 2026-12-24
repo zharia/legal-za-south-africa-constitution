@@ -7123,3 +7123,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The first CI run for the universal section 78 committee-representation model failed at the new uniqueness constraints: the source used `∃!` notation that this Lean project/toolchain did not parse in that context. Replaced it with the equivalent explicit existence-plus-uniqueness predicate for both directions (one representative per provincial delegation; one province per representative). This preserves the intended bijective designation constraint without weakening it.
 - Corrective code commit: `ff68c759c78206fe5622502eab67ccc255423a2d`. The four-supporter countermodels had also produced parser-cascade diagnostics; their status must be judged from the next complete build, not inferred from this syntax repair. Exact-head CI pending at `ff68c759c78206fe5622502eab67ccc255423a2d`.
+
+
+## Section 78 four-vote countermodel proof correction
+
+- After the delegation uniqueness syntax was corrected, CI isolated the remaining failure to the two negative voting countermodels: `decide [..]` did not synthesise a decidability instance for the proposition wrapper. Replaced those tactic calls with simplification of the concrete natural-number inequalities. The vote thresholds and countermodel values are unchanged (four supporters in one group, nine in the other).
+- Corrective code commit: `af102a9a3cf17d347b27bc26c835cb30cbdcc24e`. Exact-head CI pending at `af102a9a3cf17d347b27bc26c835cb30cbdcc24e`.
