@@ -37,6 +37,41 @@ def SphereRelationship.constitutionalModel
     (r : SphereRelationship) : Prop :=
   r.distinctive ∧ r.interdependent ∧ r.interrelated
 
+/-- Section 40(1) universal sphere model. Each of the three constitutional
+spheres is distinctive and has at least one other sphere with which it is
+interdependent and interrelated. The relations are indexed by sphere pairs,
+rather than being three unqualified global Booleans. -/
+structure Section40SphereRelationshipFramework where
+  distinctive : Sphere → Prop
+  interdependentWith : Sphere → Sphere → Prop
+  interrelatedWith : Sphere → Sphere → Prop
+  everySphereIsDistinctive : ∀ sphere, distinctive sphere
+  everySphereHasInterdependentCounterpart :
+    ∀ sphere, ∃ other, other ≠ sphere ∧ interdependentWith sphere other
+  everySphereHasInterrelatedCounterpart :
+    ∀ sphere, ∃ other, other ≠ sphere ∧ interrelatedWith sphere other
+
+theorem section40_every_sphere_is_distinctive
+    (framework : Section40SphereRelationshipFramework)
+    (sphere : Sphere) :
+    framework.distinctive sphere :=
+  framework.everySphereIsDistinctive sphere
+
+theorem section40_every_sphere_has_interdependent_counterpart
+    (framework : Section40SphereRelationshipFramework)
+    (sphere : Sphere) :
+    ∃ other, other ≠ sphere ∧ framework.interdependentWith sphere other :=
+  framework.everySphereHasInterdependentCounterpart sphere
+
+theorem section40_every_sphere_has_interrelated_counterpart
+    (framework : Section40SphereRelationshipFramework)
+    (sphere : Sphere) :
+    ∃ other, other ≠ sphere ∧ framework.interrelatedWith sphere other :=
+  framework.everySphereHasInterrelatedCounterpart sphere
+
+theorem government_sphere_catalogue_is_duplicate_free :
+    spheres.Nodup := by decide
+
 /-- Ontology: `ZA-CONST:Duty` and `ZA-CONST:LegalNorm`. Section 41(1)(a)–(h): the eight principal duties. -/
 inductive CooperativeGovernmentPrinciple where
   | preservePeaceNationalUnityAndIndivisibility
@@ -198,6 +233,44 @@ structure SphereChapterCompliance where
 def SphereChapterCompliance.compliant
     (s : SphereChapterCompliance) : Prop :=
   s.observesChapter3Principles ∧ s.activitiesWithinChapter3Parameters
+
+/-- Section 40(2) universal model: every constitutional sphere must both
+observe/adhere to Chapter 3's principles and conduct its activities within
+the Chapter's parameters. -/
+structure Section40UniversalSphereCompliance where
+  observesChapter3Principles : Sphere → Prop
+  activitiesWithinChapter3Parameters : Sphere → Prop
+  everySphereObservesChapter3Principles :
+    ∀ sphere, observesChapter3Principles sphere
+  everySphereActsWithinChapter3Parameters :
+    ∀ sphere, activitiesWithinChapter3Parameters sphere
+
+def Section40UniversalSphereCompliance.atSphere
+    (framework : Section40UniversalSphereCompliance)
+    (sphere : Sphere) : SphereChapterCompliance :=
+  { sphere := sphere
+    observesChapter3Principles := framework.observesChapter3Principles sphere
+    activitiesWithinChapter3Parameters :=
+      framework.activitiesWithinChapter3Parameters sphere }
+
+theorem section40_every_sphere_observes_chapter_principles
+    (framework : Section40UniversalSphereCompliance)
+    (sphere : Sphere) :
+    (framework.atSphere sphere).observesChapter3Principles :=
+  framework.everySphereObservesChapter3Principles sphere
+
+theorem section40_every_sphere_acts_within_chapter_parameters
+    (framework : Section40UniversalSphereCompliance)
+    (sphere : Sphere) :
+    (framework.atSphere sphere).activitiesWithinChapter3Parameters :=
+  framework.everySphereActsWithinChapter3Parameters sphere
+
+theorem section40_universal_model_instantiates_compliant_sphere
+    (framework : Section40UniversalSphereCompliance)
+    (sphere : Sphere) :
+    (framework.atSphere sphere).compliant :=
+  ⟨framework.everySphereObservesChapter3Principles sphere,
+    framework.everySphereActsWithinChapter3Parameters sphere⟩
 
 /-- Section 41(2): national legislation must provide both intergovernmental
 relations structures and dispute-settlement mechanisms. -/
