@@ -528,3 +528,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 3(3) now has independent countermodels proving acquisition, loss and restoration are each non-omissible subjects of national legislation. Audit/queue/checker synchronized. Code `f02b4912dd3b71204fc174b7bea7109025b82d20`; audit `d02b3fd6665275e2bee292873b5c4724947474b9`; queue `070964ccf04e9dec9a97dae6aa6e388f02212c96`; checker `55001fa9e06941449763a4d5ca6f69bfb87f8759`. Exact-head CI pending.
+
+
+- Section 3(3) is now integrated into `CitizenshipFramework`: completeness requires the embedded three-part `CitizenshipLegislationDuty`, rather than an unrelated Boolean. Audit/queue/checker synchronized. Code `85616bd21ad58194164d02873aee6971e45ffb30`; audit `a138f00db17c522a3c1e5d18d307781ee935d2ff`; queue `e59a01eb053ea2e88b1fd01f4dfc7f7b1c2ef049`; checker `982997a5d2e5cb8628adaef9d76da1f77ce984d4`. Exact-head CI pending.
