@@ -602,42 +602,6 @@ theorem section6_3_a_rejects_duplicate_language_entries
   intro h
   exact hDuplicate h.2.2.2.2.2.2
 
-/-- Each of the national and provincial governments must have a compliant
-language-selection policy. This prevents a single compliant example from
-standing in for all ten constitutional actors. -/
-structure GovernmentLanguagePolicy where
-  selectionFor : LanguageGovernment → GovernmentLanguageSelection
-
-def GovernmentLanguagePolicy.compliant (p : GovernmentLanguagePolicy) : Prop :=
-  ∀ government : LanguageGovernment, (p.selectionFor government).compliant
-
-theorem section6_3_a_each_government_must_use_two_distinct_languages
-    (p : GovernmentLanguagePolicy) (h : p.compliant)
-    (government : LanguageGovernment) :
-    (p.selectionFor government).officialLanguagesUsed.length ≥ 2 ∧
-    (p.selectionFor government).officialLanguagesUsed.Nodup :=
-  section6_3_a_requires_two_distinct_official_languages
-    (p.selectionFor government) (h government)
-
-/-- A policy that satisfies the minimum for the national government but
-fails it for one province is not compliant with section 6(3)(a). -/
-def section6_3_a_omits_second_language_in_gauteng : GovernmentLanguagePolicy where
-  selectionFor := fun government =>
-    { usageConsidered := True
-      practicalityConsidered := True
-      expenseConsidered := True
-      regionalCircumstancesConsidered := True
-      populationNeedsAndPreferencesBalanced := True
-      officialLanguagesUsed :=
-        if government = .gauteng then [.english] else [.english, .isiZulu] }
-
-theorem section6_3_a_minimum_applies_to_each_government :
-    ¬ section6_3_a_omits_second_language_in_gauteng.compliant := by
-  intro h
-  have hMinimum :=
-    (h .gauteng).2.2.2.2.2.1
-  decide at hMinimum
-
 /-- Section 6(3)(b): each municipality must take resident language usage and
 preferences into account. -/
 structure MunicipalLanguagePolicy where
@@ -1087,6 +1051,43 @@ theorem section6_has_national_and_nine_provincial_governments :
 
 theorem section6_government_domain_has_no_duplicates :
     languageGovernments.Nodup := by decide
+
+/-- Each of the national and provincial governments must have a compliant
+language-selection policy. This prevents a single compliant example from
+standing in for all ten constitutional actors. -/
+structure GovernmentLanguagePolicy where
+  selectionFor : LanguageGovernment → GovernmentLanguageSelection
+
+def GovernmentLanguagePolicy.compliant (p : GovernmentLanguagePolicy) : Prop :=
+  ∀ government : LanguageGovernment, (p.selectionFor government).compliant
+
+theorem section6_3_a_each_government_must_use_two_distinct_languages
+    (p : GovernmentLanguagePolicy) (h : p.compliant)
+    (government : LanguageGovernment) :
+    (p.selectionFor government).officialLanguagesUsed.length ≥ 2 ∧
+    (p.selectionFor government).officialLanguagesUsed.Nodup :=
+  section6_3_a_requires_two_distinct_official_languages
+    (p.selectionFor government) (h government)
+
+/-- A policy that satisfies the minimum for the national government but
+fails it for one province is not compliant with section 6(3)(a). -/
+def section6_3_a_omits_second_language_in_gauteng : GovernmentLanguagePolicy where
+  selectionFor := fun government =>
+    { usageConsidered := True
+      practicalityConsidered := True
+      expenseConsidered := True
+      regionalCircumstancesConsidered := True
+      populationNeedsAndPreferencesBalanced := True
+      officialLanguagesUsed :=
+        if government = .gauteng then [.english] else [.english, .isiZulu] }
+
+theorem section6_3_a_minimum_applies_to_each_government :
+    ¬ section6_3_a_omits_second_language_in_gauteng.compliant := by
+  intro h
+  have hMinimum :=
+    (h .gauteng).2.2.2.2.2.1
+  decide at hMinimum
+
 
 /-- Section 6(4): each national/provincial government must regulate and
 monitor its official-language use by both legislative and other measures.
