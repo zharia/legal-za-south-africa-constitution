@@ -3321,6 +3321,36 @@ theorem section51_3_alternative_place_constraints
      (s.ground = .convenience → s.convenienceGround)) ∧
       s.providedForInAssemblyRulesAndOrders := h ha
 
+/-- Countermodel: a qualifying public-interest ground cannot authorise an
+alternative venue that is not provided for in the Assembly's rules/orders. -/
+def section51_3_missing_rules_countermodel : Section51AlternativePlaceSitting where
+  sittingAwayFromSeat := True
+  ground := .publicInterest
+  publicInterestGround := True
+  securityGround := False
+  convenienceGround := False
+  providedForInAssemblyRulesAndOrders := False
+
+theorem section51_3_alternative_venue_without_rules_is_invalid :
+    ¬ section51_3_missing_rules_countermodel.valid := by
+  simp [Section51AlternativePlaceSitting.valid,
+    section51_3_missing_rules_countermodel]
+
+/-- Countermodel: rules authorising an alternative venue do not cure the
+absence of its selected constitutional ground. -/
+def section51_3_missing_ground_countermodel : Section51AlternativePlaceSitting where
+  sittingAwayFromSeat := True
+  ground := .security
+  publicInterestGround := False
+  securityGround := False
+  convenienceGround := False
+  providedForInAssemblyRulesAndOrders := True
+
+theorem section51_3_alternative_venue_without_ground_is_invalid :
+    ¬ section51_3_missing_ground_countermodel.valid := by
+  simp [Section51AlternativePlaceSitting.valid,
+    section51_3_missing_ground_countermodel]
+
 /-! ## Clause-specific formalisation: Speaker and Deputy Speaker -/
 
 /-- Section 52(1): mandatory election at the first sitting after an election
