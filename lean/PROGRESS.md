@@ -6583,3 +6583,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Code commit: `1fe50a1b5163ced14fd1b49c04dadac7c86a787e`; register `1960314de988865f99af944772aac924d176b507`. Exact-head CI pending.
 
 - Checker alignment repair: the first section 53 checker update mistakenly required the subsection (2) ordinary-vote prohibition anchors on the narrower (2)(b) row. Moved those requirements to the subsection (2) parent row and retained the two-thirds countermodel requirements on (2)(b). Lean compilation had completed; the failure was in audit validation. Checker correction: `bee1e7a455cafd712305da513aa3dd11a5432c80`; exact-head CI pending.
+
+
+## 24 December 2026 — Chapter 4, section 55(2): universal accountability and oversight
+
+- Added `Section55AccountabilityAndOversight` with open type parameters for national-sphere executive organs and organs of state. The compliance predicate universally quantifies over every national executive organ for accountability and every organ of state for oversight, while separately preserving the Assembly's duty to provide mechanisms, maintain oversight of national executive authority and include implementation of legislation.
+- Added projection theorems and countermodels for an unaccountable national executive organ and an organ of state omitted from oversight. This avoids treating the constitutional terms "all" and "any" as mere booleans or as closed institutional catalogues.
+- Updated section 55(2)(a) and (2)(b)(ii) audit and queue rows and Chapter 4 checker. Both remain PARTIAL/HISTORICAL_SOURCE_ONLY pending classification of institutions, mechanism design, oversight intensity, enforcement, authority and factual compliance.
+- Code commit: `03d4c929ae1e68547edca69f9833288f9fa4a666`; audit `3010bbce2d9e2a16a71de90757b3e3df22ab414d`; queue `fe7235fa99a81fa1f0e78a29d23c36797143fbb6`; checker `9d74b288d318ae0618c460714bcbbd305644c7ed`. Exact-head CI pending.
