@@ -6828,3 +6828,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added an open-domain process model requiring public involvement to be facilitated for every National Assembly legislative/other process and every committee process. A countermodel rejects omission from even one committee process.
 - Updated the section 59(1)(a) and parent audit rows, matching queue rows and Chapter 4 checker. The provision remains PARTIAL/HISTORICAL_SOURCE_ONLY pending the legal standard and sufficiency of facilitation, classification of processes, remedies, precedent and facts.
 - Code commit: `1132da5eac40c10f52c996dc13c50630b48be0a2`; audit `2db5124c7881fa2f6733879934858ddb32b7b047`; queue `0adb20f40b702e46ff09233faba745917e1abcfd`; checker `deb3c7eecd84fdbd59f3c33a4f2792d7cf4879eb`. Exact-head CI pending; an earlier checker run was blocked by the separately documented section 58 audit-row omission.
+
+
+## Sections 58–59 exact-head verification result
+
+- Exact-head whole-project Lean CI passed on `b8b2f4d01065978a4313e50688ac93c184e9b712` (run `51659901224`). This verifies the universal section 58 beneficiary/material models, all three primary material categories, the derivative-immunity countermodel, section 59(1)(a)'s universal process model, synchronized audit/queue rows and the Chapter 4 checker.
+- The preceding failures were resolved in sequence: Lean proof unfolding, checker clause-path mapping, and the missing section 58(1)(b)(ii) audit declarations. The successful run includes those corrections.
