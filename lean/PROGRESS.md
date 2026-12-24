@@ -6092,3 +6092,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Reclassified section 8(2) as MODELLED at source-bounded textual scope. Case-specific applicability, right/duty nature, precedent and factual context remain explicit external inputs.
 - Updated the Chapter 2 audit and checker, canonical coverage register, remediation queue, generated report/generator and baseline documents. Code: `411bc7002a22cd7122b52fa45635ee9c9d9fff5a`; audit: `e82a33639ee1342a31b2004373e20b9ee7269869`; checker: `a73f72886986add873de85c618b6908685a0be54`; coverage register: `5de0fbcfe5d5087695ec5908df6466d3e30c2deb`; queue: `ac1f89351b1a998194bc46ba27e14de6b2475f29`; aggregate guard: `53ae9f1df18601d16398052b208b1c27f23de023`; report generator: `e5ca837b400609f520a130adb702b59789d18420`; report: `49b59bd02a8abbec900260dd40038e3bcb4aec46`; status/Golden Path: `cb177609a874aec077dc15c4ddf209ecd926562a` / `ec02058361cf853b2203fafc558a152b17180a17`.
 - New measured baseline: 1,700 clause/text records = 1,504 PARTIAL, 116 MODELLED and 80 UNASSESSED. Numbered records = 1,503 PARTIAL and 76 MODELLED. Chapter 2 = 47 MODELLED and 192 PARTIAL. Exact-head CI is pending.
+
+
+## 24 December 2026 — Section 8(2) exact-head verification
+
+- Exact-head whole-project Lean CI and all repository guards passed on `a36c144d0503d8f9ed029773b2e46c9fd393f1f3` (run `51583348367`). All 37 Lean targets built; Chapter 2 validated at 47 MODELLED/192 PARTIAL; the 1,943-record canonical register and generated report reproduced; and the complete source, amendment, schedule, annexure and chapter audit guards passed.
+- The first countermodel proof incorrectly treated the false equality obtained from the witness as a function returning False. It was corrected by exposing the equality `true = false` and eliminating it by cases. The subsequent exact-head run passed.
+- Section 8(2)'s source-bounded rule is now extent-indexed and preserves both mandatory considerations, the natural/juristic private-actor domain and the "if, and to the extent" limitation. Specific applicability and facts remain external inputs.
+- Measured baseline: 1,700 clause/text records = 1,504 PARTIAL, 116 MODELLED and 80 UNASSESSED; 1,579 numbered records = 1,503 PARTIAL and 76 MODELLED; Chapter 2 = 47 MODELLED and 192 PARTIAL.
