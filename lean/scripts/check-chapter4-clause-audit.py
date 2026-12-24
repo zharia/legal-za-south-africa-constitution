@@ -321,6 +321,28 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 71(3) must universally cover permanent-member remuneration")
+        if row["section"] == "76" and row["clause_path"] == "1.5":
+            required = {
+                "Section76BillMediation.valid",
+                "section76_mediation_time_limit_and_fallback",
+                "section76_1_e_deadline_requires_lapse_unless_two_thirds",
+                "section76_1_e_deadline_without_lapse_or_fallback_countermodel",
+                "section76_1_e_deadline_without_lapse_or_fallback_is_invalid",
+                "section76_1_e_two_thirds_fallback_countermodel",
+                "section76_1_e_two_thirds_fallback_prevents_lapse",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 76(1)(e) must preserve deadline and Assembly two-thirds fallback")
+        if row["section"] == "76" and row["clause_path"] == "2.5":
+            required = {
+                "Section76BillMediation.valid",
+                "section76_mediation_time_limit_and_fallback",
+                "section76_2_e_council_originated_bill_lapses_after_deadline",
+                "section76_2_e_council_originated_lapse_countermodel",
+                "section76_2_e_council_originated_bill_must_lapse",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 76(2)(e) must preserve unconditional Council-originated lapse")
         if row["section"] == "75" and row["clause_path"] in {"2", "2.1", "2.2", "2.3"}:
             required = {
                 "Section75CouncilVote.quorumSatisfied",
