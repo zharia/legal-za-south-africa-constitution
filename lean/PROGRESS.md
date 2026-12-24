@@ -6881,3 +6881,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The new section 67 record exposed a validator assumption that every audit row must correspond to one of the 320 numbered-clause index records. Section 67 is a single unnumbered operative paragraph. The audit retains it as a separately identified clause-path record, and the validator now counts 320 numbered records plus exactly one verified unnumbered section 67 record rather than rejecting legitimate coverage.
 - The failing runs compiled the Parliament Lean module successfully; the failure was the audit row-count/index assumption. Validator correction: `36e02c1619d93c17ece7d2ae05a88d370dac9bf0`. It is included in the current pending exact-head run.
+
+
+## Chapter 4 — section 73: universal Bill introduction and referral routes
+
+- Added an open-domain Bill/person model distinguishing permission from actual introduction. Every Bill is eligible for introduction in the National Assembly; actual Assembly introducers are restricted to Cabinet members, Deputy Ministers, Assembly members or Assembly committees.
+- A money Bill or section 214 Bill introduced in the Assembly must be introduced by the Cabinet member responsible for national financial matters. Added a countermodel rejecting a money Bill introduced by a Cabinet member who does not hold that responsibility.
+- NCOP introduction permission is limited to section 76(3) Bills excluding money Bills and section 214 Bills; actual NCOP introduction is further restricted to an NCOP member or committee.
+- Section 73(5) now has separate conditional referral rules in each direction: Assembly to NCOP when Council consideration is required; Council to Assembly following Council passage.
+- Updated all seven section 73 clause audit/queue records and strengthened the Chapter 4 checker to require the universal route model and its theorem anchors.
+- Code commit: `143381f3b692b93b0ba751927017314f0a6a6d50`; audit `c6bf82758dd6d81835256b559a7076aac96998b6`; queue `eb3fefd07af1dae40345001ad1ea4e75ba918b4d`; checker `0c1ac6a9c29eb16da2eccd5726f77f84500d3c34`. Exact-head CI pending.
