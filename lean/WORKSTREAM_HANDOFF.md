@@ -332,3 +332,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Verification result: exact-head whole-project Lean CI passed on `e330267214dddad7a490726f2c02e7626f0c2794` (run `51657150047`) after the section 49(3) and 49(4) refinements, audit/queue synchronization and Chapter 4 checker changes. Subsequent changes `2add211f5f4e8c4e3db3f19db7965571d4dbe555` and `7e97f28e9d82a5b7141ae4bdac43cfb6481b7d6c` are documentation-only.
+
+
+- Section 51(3) now has separate countermodels for missing rule provision and missing selected constitutional ground; the three permitted grounds remain a closed typed list. Code `c7f5d32dcbb2b2a10014a540014830c98eb9eff0`; audit `b6898c3d58e4be3b88784b6d5a547c99f34b057e`; queue `06e5992a82ae8e88fa80587b8f296fca9f15e931`; checker `d7a43917a4ac0ca90efb321cfa679b4391bc043b`. Exact-head CI pending.
