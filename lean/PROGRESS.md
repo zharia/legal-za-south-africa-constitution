@@ -7267,3 +7267,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The subsequent run showed that, although the audit row had correctly dropped `CitizenshipFramework.complete`, the checker still required that broad conjunction in the parent section 3(2) field set. Removed it from the required set while retaining the separate explicit prohibition against using that conjunction as a substitute. This aligns the guard with the clause-scoped audit record.
 - Checker correction: `18b36572763723393184e41cde2b36e65d50e0c8`. The preceding exact-head run failed at audit validation; exact-head CI pending.
+
+
+## Section 3(3) checker parity correction
+
+- The latest run progressed beyond section 3(2) and identified the same broad-conjunction mismatch on section 3(3): the audit correctly records the specific national-legislation duty and its acquisition/loss/restoration projections, while the checker still required `CitizenshipFramework.complete`. Removed that parent conjunction from the required declaration set; the explicit prohibition against substituting it remains.
+- Checker correction: `9d28510beac2a949d28c220d087b3c213e5f3427`. The preceding exact-head run failed at audit validation; exact-head CI pending.
