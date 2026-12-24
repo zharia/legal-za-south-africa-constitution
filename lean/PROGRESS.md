@@ -6697,3 +6697,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Replaced the weak 'list length equals nine' representation with a closed nine-province index and a total delegation function. Each province now maps to a delegation whose province identity must match that index; this rules out duplicate-province lists that silently omit another province.
 - Added an explicit nine-province catalogue theorem and a countermodel assigning the Eastern Cape delegation to every province, which is rejected. The per-delegation model continues to enforce ten members, four special delegates, six permanent delegates, the Premier/designation fallback and the separate delegation-head fallback.
 - Updated section 60(1) audit/queue rows and the Chapter 4 checker guard. Code commit: `e870536b23729044f3e1516f934559bb7f0292b9`; audit `1e7ca45125a1648e8bdf47ab28904d1958858310`; queue `b0b5a26daf5754f2c13076b691e2bb38671e73bb`; checker `a18a677636d44c01bc71ff7dade8673421cd26b6`. Exact-head CI pending.
+
+
+## 24 December 2026 — Section 60 Lean documentation correction
+
+- The first section 60 province-index commit placed two consecutive Lean documentation comments before one declaration, which Lean rejects. Converted the general delegation explanation to an ordinary comment and placed a dedicated doc comment directly above the provincial-delegation structure.
+- Documentation-comment correction: `f200d60147e256683d5bc4c4c821127f4df7b67c`; exact-head Lean CI pending.
