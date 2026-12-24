@@ -249,10 +249,14 @@ structure PoliceCommissionerAppointment where
   nationalCommissionerAndProvinceCannotAgreeOnAppointment : Prop
   ministerMediatesIfNationalCommissionerAndProvinceCannotAgree : Prop
   provincialCommissionerResponsibleForProvincialPolicing : Prop
+  provincialResponsibilitiesPrescribedByNationalLegislation : Prop
   provincialCommissionerSubjectToNationalCommissionerControl : Prop
   annualProvincialReportToLegislature : Prop
   reportCopySentToNationalCommissioner : Prop
-  provincialExecutiveMayInitiateRemovalTransferOrDisciplineOnLossOfConfidence : Prop
+  provincialExecutiveHasLostConfidence : Prop
+  lossOfConfidenceProceedingsMayBeInstituted : Prop
+  lossOfConfidenceProceedingsActuallyInstituted : Prop
+  institutedProceedingsFollowNationalLegislation : Prop
 
 def PoliceCommissionerAppointment.compliant
     (a : PoliceCommissionerAppointment) : Prop :=
@@ -263,9 +267,16 @@ def PoliceCommissionerAppointment.compliant
   (a.nationalCommissionerAndProvinceCannotAgreeOnAppointment →
     a.ministerMediatesIfNationalCommissionerAndProvinceCannotAgree) ∧
   a.provincialCommissionerResponsibleForProvincialPolicing ∧
+  a.provincialResponsibilitiesPrescribedByNationalLegislation ∧
   a.provincialCommissionerSubjectToNationalCommissionerControl ∧
   a.annualProvincialReportToLegislature ∧
-  a.reportCopySentToNationalCommissioner
+  a.reportCopySentToNationalCommissioner ∧
+  (a.provincialExecutiveHasLostConfidence →
+    a.lossOfConfidenceProceedingsMayBeInstituted) ∧
+  (a.lossOfConfidenceProceedingsActuallyInstituted →
+    a.provincialExecutiveHasLostConfidence ∧
+    a.lossOfConfidenceProceedingsMayBeInstituted ∧
+    a.institutedProceedingsFollowNationalLegislation)
 
 /-- Section 209: intelligence services outside defence/police intelligence
 divisions require presidential establishment under national legislation. -/
@@ -464,8 +475,16 @@ theorem section207_police_commissioner_control
     (a.nationalCommissionerAndProvinceCannotAgreeOnAppointment →
       a.ministerMediatesIfNationalCommissionerAndProvinceCannotAgree) ∧
     a.provincialCommissionerResponsibleForProvincialPolicing ∧
+    a.provincialResponsibilitiesPrescribedByNationalLegislation ∧
     a.provincialCommissionerSubjectToNationalCommissionerControl ∧
-    a.annualProvincialReportToLegislature ∧ a.reportCopySentToNationalCommissioner := h
+    a.annualProvincialReportToLegislature ∧
+    a.reportCopySentToNationalCommissioner ∧
+    (a.provincialExecutiveHasLostConfidence →
+      a.lossOfConfidenceProceedingsMayBeInstituted) ∧
+    (a.lossOfConfidenceProceedingsActuallyInstituted →
+      a.provincialExecutiveHasLostConfidence ∧
+      a.lossOfConfidenceProceedingsMayBeInstituted ∧
+      a.institutedProceedingsFollowNationalLegislation) := h
 
 /-- Section 208: a statutory civilian police secretariat functions under
 the direction of the Cabinet member responsible for policing. -/
