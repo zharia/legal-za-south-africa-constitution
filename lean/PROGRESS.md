@@ -6533,3 +6533,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Section 46(2) now has an operational abstract formula application linked to actual Assembly membership; a compliant formula output must match the composition and remain within the 350–400 range. A mismatch countermodel rejects divergence. Code `e44034df96b00ab77dc6b01f2129bd4f041e95fe`; audit `c21d7dd906cbb863c430b8786ac86a04f51cc47b`; queue `57596db76cad0dc778e5fe1e0340b62c747a5f99`; checker `27559dc58a72ae37ed7d30775a19a675708a8387`.
 - Section 46(1) now has countermodels rejecting both 349 and 401 member Assemblies, alongside the 350–400 bounds and separate minimum voting-age rule. Code `376cb6b237a636b662d50c0dc288ae2c455ee9c7`; audit `53bf758b7fb7383a95b6dc818b0b7471484740b2`; queue `4c0d285e6d0e455430a7f8d19f2f1293bfa1ffb8`; checker `5de2de0fa2480a1befdc6a9c370348c27b7a4781`.
 - The generated coverage report now records Chapter 2 at 153 MODELLED / 86 PARTIAL and all numbered clause audits at 182 MODELLED / 1,397 PARTIAL. This count update reflects source-bounded models only; every audit remains HISTORICAL_SOURCE_ONLY. Report `f6de15801e66f027cb880d44ae5b6df39652729c`; generator `79cdd0d12fc488490577a1d37f9837fbd91a8bb3` plus aggregate-count correction ``7cbee556b01aad27118c929e6648ef51e65e47e3``.
+
+
+## 24 December 2026 — Global semantic coverage baseline correction
+
+- Exact-head CI for the section 45(2) audit tranche reached the global clause-coverage guard and exposed a stale aggregate baseline, not a Lean proof error: the repository now classifies 222 numbered/text records MODELLED, 1,398 PARTIAL and 80 UNASSESSED (1,700 total), while the guard still expected the previous 218/1,402/80.
+- Updated `check-clause-coverage.py` to the current audited aggregate and removed its stale per-chapter narrative counts in favour of reporting the measured aggregate directly. No coverage status was promoted by this change; all records retain their audit classifications and HISTORICAL_SOURCE_ONLY status.
+- Checker commit: `13fcfca61830833d52774a5d0c215372b00556d6`; exact-head CI pending.
