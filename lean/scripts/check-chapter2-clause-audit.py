@@ -84,6 +84,7 @@ def main() -> None:
                 or (row["section"] == "16" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4", "2", "2.1", "2.2", "2.3"})
                 or (row["section"] == "19" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "2", "3", "3.1", "3.2"})
                 or (row["section"] == "21" and row["clause_path"] in {"1", "2", "3", "4"})
+                or (row["section"] == "23" and row["clause_path"] in {"1", "2", "2.1", "2.2", "2.3", "3", "3.1", "3.2", "4", "4.1", "4.2", "4.3", "5", "6"})
             )
             else "PARTIAL"
         )
@@ -110,6 +111,51 @@ def main() -> None:
             fail(f"line {number}: unresolved clause-level Lean declaration reference")
         if any(not declaration_resolved(declaration, lean_text) for declaration in expected):
             fail(f"line {number}: unresolved section-level Lean declaration reference")
+        if row["section"] == "23":
+            required = {"section23_labour_right_catalogue_is_duplicate_free"}
+            if row["clause_path"] == "1":
+                required |= {
+                    "Section23UniversalFairLabourPracticesEntitlement",
+                    "section23_everyone_has_right_to_fair_labour_practices",
+                }
+            if row["clause_path"] in {"2", "2.1", "2.2", "2.3"}:
+                required |= {"Section23WorkerRightsEntitlement"}
+            if row["clause_path"] == "2.1":
+                required |= {"section23_every_worker_may_form_and_join_trade_union"}
+            if row["clause_path"] == "2.2":
+                required |= {"section23_every_worker_may_participate_in_trade_union_activities"}
+            if row["clause_path"] == "2.3":
+                required |= {"section23_every_worker_may_strike"}
+            if row["clause_path"] in {"3", "3.1", "3.2"}:
+                required |= {"Section23EmployerRightsEntitlement"}
+            if row["clause_path"] == "3.1":
+                required |= {"section23_every_employer_may_form_and_join_employers_organisation"}
+            if row["clause_path"] == "3.2":
+                required |= {"section23_every_employer_may_participate_in_employers_organisation_activities"}
+            if row["clause_path"] in {"4", "4.1", "4.2", "4.3"}:
+                required |= {"Section23OrganisationRightsEntitlement"}
+            if row["clause_path"] == "4.1":
+                required |= {"section23_every_labour_organisation_may_determine_own_administration_programmes_and_activities"}
+            if row["clause_path"] == "4.2":
+                required |= {"section23_every_labour_organisation_may_organise"}
+            if row["clause_path"] == "4.3":
+                required |= {"section23_every_labour_organisation_may_form_and_join_federation"}
+            if row["clause_path"] == "5":
+                required |= {
+                    "Section23CollectiveBargainingEntitlement",
+                    "section23_every_trade_union_has_collective_bargaining_right",
+                    "section23_every_employers_organisation_has_collective_bargaining_right",
+                    "section23_every_employer_has_collective_bargaining_right",
+                    "section23_5_may_enact_does_not_entail_actual_enactment",
+                }
+            if row["clause_path"] == "6":
+                required |= {
+                    "Section23UnionSecurityLegislativeOption",
+                    "section23_6_union_security_requires_collective_agreement_and_legislation",
+                    "section23_6_may_recognise_does_not_entail_actual_recognition",
+                }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 23 must preserve the distinct right, holder class and permissive legislative conditions")
         if row["section"] == "21":
             required = {
                 "Section21MovementRights",
