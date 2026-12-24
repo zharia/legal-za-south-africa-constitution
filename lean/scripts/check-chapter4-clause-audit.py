@@ -71,6 +71,19 @@ def main() -> None:
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
             fail(f"line {line}: operative rule and limitations are mandatory")
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
+        if row["section"] == "46" and row["clause_path"] == "2":
+            required = {
+                "Section46MembershipDeterminationFormula",
+                "Section46OperationalMembershipFormula",
+                "Section46FormulaApplication",
+                "Section46FormulaApplication.compliant",
+                "section46_2_applied_formula_determines_actual_membership",
+                "section46_2_applied_formula_preserves_constitutional_membership_range",
+                "section46_formula_mismatch_countermodel",
+                "section46_formula_mismatch_is_not_compliant",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 46(2) must link the Act-provided formula to the resulting Assembly membership")
         if row["section"] == "43":
             required = {
                 "LegislativeAuthorityAllocation",
