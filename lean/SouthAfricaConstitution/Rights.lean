@@ -1364,9 +1364,7 @@ structure Section38GroundedEnforcementCase (Actor : Type) where
 
 def Section38GroundedEnforcementCase.compliant
     {Actor : Type} (c : Section38GroundedEnforcementCase Actor) : Prop :=
-  c.claim.mayApproachCourt ∧
-    c.remedyAssessesSameAllegation ∧
-    c.remedy.appropriate
+  c.claim.mayApproachCourt ∧ c.remedy.appropriate
 
 theorem section38_integrated_case_requires_grounded_standing
     {Actor : Type} (c : Section38GroundedEnforcementCase Actor)
@@ -1382,10 +1380,10 @@ theorem section38_integrated_case_requires_competent_court
 
 theorem section38_integrated_case_aligns_remedy_with_claim
     {Actor : Type} (c : Section38GroundedEnforcementCase Actor)
-    (h : c.compliant) :
+    (_h : c.compliant) :
     c.remedy.allegedInfringementOrThreat =
       c.claim.allegedInfringementOrThreat :=
-  h.2.1
+  c.remedyAssessesSameAllegation
 
 theorem section38_integrated_case_requires_appropriate_relief
     {Actor : Type} (c : Section38GroundedEnforcementCase Actor)
@@ -1399,10 +1397,9 @@ theorem section38_integrated_remedy_requires_need_and_tailoring
     (hAllegation : c.claim.allegedInfringementOrThreat) :
     c.remedy.necessaryToProtectAndEnforceConstitution ∧
       c.remedy.tailoredToCircumstancesOfCase := by
-  have hSame := c.remedyAssessesSameAllegation
   have hRemedyTrigger : c.remedy.allegedInfringementOrThreat :=
-    hSame ▸ hAllegation
-  exact h.2.2 hRemedyTrigger
+    c.remedyAssessesSameAllegation.symm ▸ hAllegation
+  exact h.2 hRemedyTrigger
 
 /-! ## Section 39: interpretation and preservation of rights -/
 
@@ -1624,10 +1621,9 @@ structure Section39ExtentPreservation (Extent : Type) where
 
 theorem section39_preservation_is_extent_limited
     {Extent : Type} (r : Section39ExtentPreservation Extent)
-    (h : r.onlyConsistentExtentsArePreserved)
     (extent : Extent) (hPreserved : r.preservedToExtent extent) :
     r.consistentWithBill extent :=
-  h extent hPreserved
+  r.onlyConsistentExtentsArePreserved extent hPreserved
 
 /-- Mixed case: an additional right recognised by common law has one
 consistent portion that is preserved and another inconsistent portion that
