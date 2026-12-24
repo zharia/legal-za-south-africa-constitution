@@ -254,7 +254,7 @@ The Constitution is complete only when all operative constitutional text and sch
 ## Section 6(2) continuation
 
 - Section 6(2) now quantifies practical/positive measures and the two required ends over an abstract indigenous-language domain. A countermodel rejects omission for one language; classification and adequacy remain open legal/evidential matters.
-- Audit, checker and queue are synchronized. Exact-head CI is pending.
+- Audit, checker and queue are synchronized. Exact-head whole-project CI and all repository guards passed on a36c144d0503d8f9ed029773b2e46c9fd393f1f3 (run 51583348367; all 37 Lean targets built).
 
 
 ## Section 6(2) and coverage guard status
