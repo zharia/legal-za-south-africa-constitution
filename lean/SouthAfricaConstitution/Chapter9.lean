@@ -365,15 +365,31 @@ theorem section185_powers_need_not_be_exercised_in_every_matter
 structure GenderEqualityCommissionFunctions where
   promotesRespectForGenderEquality : Prop
   promotesProtectionDevelopmentAndAttainmentOfGenderEquality : Prop
-  monitorsInvestigatesResearchesEducatesLobbiesAdvisesAndReports : Prop
-  additionalNationalLegislationPowersProvided : Prop
+  powerToMonitorInvestigateResearchEducateLobbyAdviseAndReport : Prop
+  thosePowersActuallyExercised : Prop
+  nationalLegislationPrescribesAdditionalPowers : Prop
+  hasAdditionalPowersPrescribedByNationalLegislation : Prop
 
+/-- Section 187(1) states mandatory equality-promotion functions; subsection
+(2) vests the powers necessary to perform them. The listed powers are not
+required to be exercised in every represented matter. -/
 def GenderEqualityCommissionFunctions.compliant
     (g : GenderEqualityCommissionFunctions) : Prop :=
   g.promotesRespectForGenderEquality ∧
   g.promotesProtectionDevelopmentAndAttainmentOfGenderEquality ∧
-  g.monitorsInvestigatesResearchesEducatesLobbiesAdvisesAndReports ∧
-  g.additionalNationalLegislationPowersProvided
+  g.powerToMonitorInvestigateResearchEducateLobbyAdviseAndReport
+
+def GenderEqualityCommissionFunctions.additionalPowersRule
+    (g : GenderEqualityCommissionFunctions) : Prop :=
+  g.nationalLegislationPrescribesAdditionalPowers →
+    g.hasAdditionalPowersPrescribedByNationalLegislation
+
+theorem section187_additional_statutory_powers
+    (g : GenderEqualityCommissionFunctions)
+    (h : g.additionalPowersRule)
+    (hPrescribed : g.nationalLegislationPrescribesAdditionalPowers) :
+    g.hasAdditionalPowersPrescribedByNationalLegislation :=
+  h hPrescribed
 
 structure BroadcastingAuthority where
   establishedByNationalLegislation : Prop
@@ -394,12 +410,24 @@ def BroadcastingAuthority.compliant (b : BroadcastingAuthority) : Prop :=
 Commission may report matters to the SAHRC and has further statutory powers. -/
 structure CulturalCommunityCommissionAdditionalPowers where
   mayReportMatterToSouthAfricanHumanRightsCommissionForInvestigation : Prop
-  additionalNationalLegislationPowersProvided : Prop
+  matterFallsWithinCommissionPowersAndFunctions : Prop
+  reportActuallyMade : Prop
+  nationalLegislationPrescribesAdditionalPowers : Prop
+  hasAdditionalPowersPrescribedByNationalLegislation : Prop
 
+/-- Section 185(3) confers a reporting power, not a duty to refer every
+matter. If a report is made under this power, the matter must fall within
+the Commission's powers and functions. -/
 def CulturalCommunityCommissionAdditionalPowers.valid
     (p : CulturalCommunityCommissionAdditionalPowers) : Prop :=
   p.mayReportMatterToSouthAfricanHumanRightsCommissionForInvestigation ∧
-  p.additionalNationalLegislationPowersProvided
+  (p.reportActuallyMade →
+    p.matterFallsWithinCommissionPowersAndFunctions)
+
+def CulturalCommunityCommissionAdditionalPowers.additionalPowersRule
+    (p : CulturalCommunityCommissionAdditionalPowers) : Prop :=
+  p.nationalLegislationPrescribesAdditionalPowers →
+    p.hasAdditionalPowersPrescribedByNationalLegislation
 
 /-- Section 186: CRL Commission membership, appointment and tenure are
 prescribed by national legislation; its composition has representative
@@ -566,10 +594,7 @@ theorem section187_gender_equality_mandate
     g.promotesProtectionDevelopmentAndAttainmentOfGenderEquality := by
   exact ⟨h.1, h.2.1⟩
 
-theorem section187_additional_statutory_powers
-    (g : GenderEqualityCommissionFunctions) (h : g.compliant) :
-    g.additionalNationalLegislationPowersProvided := by
-  exact h.2.2.2
+
 
 
 /-! ## Clause-level proof anchors: Sections 188–194 -/
