@@ -197,11 +197,32 @@ structure NationalPolicingPolicy where
   consultsProvincialGovernments : Prop
   considersProvincialNeedsAndPrioritiesDeterminedByExecutives : Prop
   mayProvideDifferentPoliciesForDifferentProvinces : Prop
+  differentPoliciesActuallyProvided : Prop
 
 def NationalPolicingPolicy.valid (p : NationalPolicingPolicy) : Prop :=
   p.cabinetMemberResponsibleForPolicing ∧
   p.determinesNationalPolicingPolicy ∧ p.consultsProvincialGovernments ∧
   p.considersProvincialNeedsAndPrioritiesDeterminedByExecutives
+
+/-- Section 206(2): the national policy may differentiate between
+provinces after considering their needs and priorities. A uniform policy
+remains constitutionally representable; the power does not compel
+differentiation. -/
+def section206_uniform_national_policing_policy :
+    NationalPolicingPolicy where
+  cabinetMemberResponsibleForPolicing := True
+  determinesNationalPolicingPolicy := True
+  consultsProvincialGovernments := True
+  considersProvincialNeedsAndPrioritiesDeterminedByExecutives := True
+  mayProvideDifferentPoliciesForDifferentProvinces := True
+  differentPoliciesActuallyProvided := False
+
+theorem section206_differentiation_is_permitted_not_required :
+    section206_uniform_national_policing_policy.valid ∧
+    section206_uniform_national_policing_policy.mayProvideDifferentPoliciesForDifferentProvinces ∧
+    ¬ section206_uniform_national_policing_policy.differentPoliciesActuallyProvided := by
+  simp [NationalPolicingPolicy.valid,
+    section206_uniform_national_policing_policy]
 
 /-- Section 206(4): provincial executive responsibility is confined to
 functions vested by the Constitution, assigned by national law or allocated
@@ -343,6 +364,23 @@ def IntelligenceServiceEstablishment.valid
     i.establishedInTermsOfNationalLegislation ∧
     i.headAppointedByPresident ∧
     i.politicalResponsibilityAssumedByPresidentOrDesignatedToCabinetMember
+
+/-- The section 209(1) standalone-service establishment restrictions
+do not apply to an intelligence division of the defence force or police
+service; that division is not a separate service established under this
+route. -/
+def section209_existing_intelligence_division :
+    IntelligenceServiceEstablishment where
+  notDefenceOrPoliceIntelligenceDivision := False
+  establishedByPresident := False
+  establishedInTermsOfNationalLegislation := False
+  headAppointedByPresident := False
+  politicalResponsibilityAssumedByPresidentOrDesignatedToCabinetMember := False
+
+theorem section209_division_excluded_from_standalone_service_route :
+    section209_existing_intelligence_division.valid := by
+  simp [IntelligenceServiceEstablishment.valid,
+    section209_existing_intelligence_division]
 
 structure IntelligenceOversight where
   nationalLegislationRegulatesObjectsPowersAndFunctions : Prop
