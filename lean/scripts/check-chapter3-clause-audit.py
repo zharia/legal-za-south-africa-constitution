@@ -90,6 +90,31 @@ def main() -> None:
             }
         if not required.issubset(set(declarations)):
             fail(f"line {line}: section 40 must preserve universal sphere relationships and both subsection (2) duties")
+        if row["section"] == "41":
+            required = set()
+            if row["clause_path"] == "1":
+                required |= {
+                    "CooperativeGovernmentActor",
+                    "Section41UniversalCooperativeDuties",
+                    "section41_every_sphere_and_organ_observes_each_principal_duty",
+                    "section41_every_sphere_and_organ_uses_each_cooperation_mechanism",
+                }
+            if row["clause_path"] in {"1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7"}:
+                required |= {
+                    "CooperativeGovernmentActor",
+                    "Section41UniversalCooperativeDuties",
+                    "section41_every_sphere_and_organ_observes_each_principal_duty",
+                }
+            if row["clause_path"] == "1.8" or row["clause_path"].startswith("1.8."):
+                required |= {
+                    "CooperativeGovernmentActor",
+                    "Section41UniversalCooperativeDuties",
+                    "section41_every_sphere_and_organ_uses_each_cooperation_mechanism",
+                }
+            if row["clause_path"] == "1.8.3" or row["clause_path"].startswith("1.8.3."):
+                required |= {"CooperationInformationAction", "section41_every_information_action_is_listed"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 41(1) must apply each duty/mechanism to every sphere and organ of state")
         if not declarations:
             fail(f"line {line}: mapped clause needs at least one Lean declaration")
         for declaration in declarations:
