@@ -338,3 +338,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 53(2) now includes a countermodel rejecting a tie left without the presiding member's deciding vote; the two-thirds deliberative-vote exception remains distinct. Code `78dd3f1a6ed02322cac9e01ce9a9b01ea0b45ca4`; audit `705baf38288c7a6ca8c4c84801f80ed518d312e3`; queue `a02244f11407137fe44e01e728284ec66a8fbab6`; checker `73bfbec5faf510859b4a91422a80a0f2369cfa6f`. Exact-head CI pending.
+
+
+- Verification: section 51(3) passed exact-head whole-project CI on `d7a43917a4ac0ca90efb321cfa679b4391bc043b` (run `51657506465`); section 53(2) passed on `73bfbec5faf510859b4a91422a80a0f2369cfa6f` (run `51657835043`). Both included their audit, queue and Chapter 4 checker changes.
