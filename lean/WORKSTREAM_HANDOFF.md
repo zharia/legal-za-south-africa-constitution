@@ -483,3 +483,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 76 assent predicate corrected: replaced an undecidable `if` over a proposition with a disjunction separating agreed outcomes from the deadline/fallback case. Code `0feb321da72b7d44619422fc3f33eadac98d91c3`; exact-head CI pending.
+
+
+- Section 78(1)(b) unique provincial delegation constraints now use explicit existence plus uniqueness predicates rather than unsupported `∃!` syntax. Code `ff68c759c78206fe5622502eab67ccc255423a2d`; exact-head CI pending.
