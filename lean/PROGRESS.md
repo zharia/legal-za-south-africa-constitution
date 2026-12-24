@@ -6026,3 +6026,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - All ten section 15 records are now MODELLED at source-bounded textual scope. Chapter 2 now has 36 MODELLED and 203 PARTIAL records; aggregate baseline: 1,515 PARTIAL, 105 MODELLED and 80 UNASSESSED.
 - Audit: `a2a04b905ec62fcd9c70be32b8e95ac52c15b334`; coverage: `8ff07c0d634ca4bf134a9ec4f0a0ebe93a32e244`; queue: `be1f2909d5f45602849a5f8f2c329b0099d46571`; Chapter 2 checker: `51783a42b1f27986958df696c0357ef440a14621`; coverage checker: `6d1678cf903ef17ded5063cc8babcb2143b15a42`; report generator: `74d7a82f47227b2e3fe14c0acae976a9880526aa`; report: `23e3df7aa4372f0be00a562c7254e4295663de26`; status/Golden Path: `cc81e9d867d11932b0c8e6550dbc0259677922c9` and `016d9a6860f12e6a6ecdac540f4eae3fce7876df`.
 - Exact-head whole-project CI is pending.
+
+
+## 24 December 2026 — Section 6(3): government and municipal universality
+
+- Added an explicit ten-actor domain for the national government and all nine provincial governments. Section 6(3)(a)'s five considerations and two-distinct-official-language minimum now apply through a universally quantified policy for every government actor, rather than one isolated policy record.
+- Added an abstract municipality domain and a universal section 6(3)(b) administration model requiring each municipality to consider both resident language usage and resident language preferences. The model deliberately does not freeze a statutory municipal register.
+- Added a countermodel showing that compliance by the national government and eight provinces cannot cure a Gauteng policy using only one official language; added a theorem deriving the two-language minimum for every government. Added a theorem deriving both resident considerations for every municipality.
+- Updated section 6(3)(a)/(b) audit records, strengthened the Chapter 1 audit checker, and synchronized all section 6 queue rows. Code: `dfbf196add4c3a7196d0bd4928c6a517d5695780` and declaration-order correction `34fb9270bda4e2e602f536bc0276d8f177b1e681`; audit: `d875f1f7f7163dcdc387e024ec0fd946b798ab7f`; checker: `54dcf7d7fdaaf52eb6580355e42d350d622a40c1`; queue: `a20a1e74a3b50e90d03684d9afac435bbc2a2cf6`.
+- Exact-head CI remains pending. The model does not resolve the contextual weight of the subsection (3)(a) considerations or the evidence required for any particular government/municipal policy.
