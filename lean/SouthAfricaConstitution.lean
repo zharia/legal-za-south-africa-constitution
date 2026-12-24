@@ -1048,8 +1048,8 @@ def section6_2_omits_advancement_for_one_language : Section6_2LanguageDuty where
 theorem section6_2_advancement_duty_covers_each_indigenous_language :
     ¬ section6_2_omits_advancement_for_one_language.discharge := by
   intro h
-  have hMissing := (h true).2.2.2
-  exact hMissing (by decide)
+  have hMissing : true = false := (h true).2.2.2
+  cases hMissing
 
 /-- Government actors named by section 6(3) and section 6(4):
 the national government and each of the nine provincial governments. -/
