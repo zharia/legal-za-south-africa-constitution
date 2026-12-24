@@ -1949,6 +1949,55 @@ def Section65DelegationAuthorityProcedure.valid
   p.procedureIsUniform ∧
   p.provincialLegislaturesConferAuthorityOnDelegations
 
+/-- Universal section 65(2) procedure: the qualifying Act must
+provide one uniform conferral mechanism, and that mechanism must cover
+every delegation of every provincial legislature. -/
+structure Section65UniversalDelegationAuthority
+    (Legislature Delegation : Type) where
+  ActOfParliamentProvidesProcedure : Prop
+  ActPassedUnderSection76_1Or76_2 : Prop
+  procedureIsUniform : Prop
+  isProvincialLegislature : Legislature → Prop
+  isDelegationOf : Legislature → Delegation → Prop
+  procedureConfersAuthorityToCastProvincialVote :
+    Legislature → Delegation → Prop
+
+def Section65UniversalDelegationAuthority.compliant
+    {Legislature Delegation : Type}
+    (p : Section65UniversalDelegationAuthority Legislature Delegation) : Prop :=
+  p.ActOfParliamentProvidesProcedure ∧
+  p.ActPassedUnderSection76_1Or76_2 ∧
+  p.procedureIsUniform ∧
+  (∀ legislature delegation,
+    p.isProvincialLegislature legislature →
+    p.isDelegationOf legislature delegation →
+    p.procedureConfersAuthorityToCastProvincialVote legislature delegation)
+
+theorem section65_2_every_provincial_delegation_has_uniform_vote_authority_route
+    {Legislature Delegation : Type}
+    (p : Section65UniversalDelegationAuthority Legislature Delegation)
+    (h : p.compliant) (legislature : Legislature) (delegation : Delegation)
+    (hl : p.isProvincialLegislature legislature)
+    (hd : p.isDelegationOf legislature delegation) :
+    p.procedureConfersAuthorityToCastProvincialVote legislature delegation :=
+  h.2.2.2 legislature delegation hl hd
+
+/-- Countermodel: a provincial delegation omitted from the statutory
+conferral procedure violates section 65(2). -/
+def section65_2_omitted_delegation_countermodel :
+    Section65UniversalDelegationAuthority Unit Unit where
+  ActOfParliamentProvidesProcedure := True
+  ActPassedUnderSection76_1Or76_2 := True
+  procedureIsUniform := True
+  isProvincialLegislature := fun _ => True
+  isDelegationOf := fun _ _ => True
+  procedureConfersAuthorityToCastProvincialVote := fun _ _ => False
+
+theorem section65_2_every_delegation_must_have_conferral_procedure :
+    ¬ section65_2_omitted_delegation_countermodel.compliant := by
+  simp [Section65UniversalDelegationAuthority.compliant,
+    section65_2_omitted_delegation_countermodel]
+
 /-- Universal section 65(1) voting model. The finite provincial
 universe is explicit, duplicate provinces are excluded, every province's
 single vote is cast through its delegation head, and the supporting vote
