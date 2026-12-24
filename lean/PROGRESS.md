@@ -6386,3 +6386,18 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - The integrated case preserves all five standing categories and their corresponding capacity facts, requires competent-court access, and requires the selected relief to be necessary to protect and enforce the Constitution and tailored to the case. The declaration-of-rights remedy remains permissive rather than compulsory.
 - Added proof anchors for grounded standing, competent-court access, claim/remedy alignment, and the necessity/tailoring conditions. Updated the parent section 38 audit row, corresponding queue row, targeted review log and checker. The row remains PARTIAL/HISTORICAL_SOURCE_ONLY because standing thresholds, jurisdiction, procedural doctrine, remedial discretion, costs, precedent and facts remain external.
 - Code commit: `2a4eb10c470ba0f93a71dc49e855f2ee5da59318`; audit `ac20379f7c3ba89ae041d4fda7b184c2be2f57d8`; queue `8d8d1eb0bd5fe80dd0cc3e4869d5d9e114bc2e76`; review log `34708245d46378cc9eb41fa2755342477c06e7ce`; checker `38f261ee87a659a22b1cb9091aeeb8f5847d4115`. Exact-head CI is pending.
+
+
+## 24 December 2026 — Chapter 2, section 39(3): extent-sensitive preservation
+
+- Added `Section39ExtentPreservation`, indexing consistency and preservation by portions of an additional right. This models the source's "to the extent" language: a recognised additional right may contain both consistent and inconsistent portions; it is not forced into an all-or-nothing consistency flag.
+- Added a theorem requiring every preserved portion to be consistent with the Bill, plus a mixed-extent countermodel demonstrating a preserved consistent portion and an unpreserved inconsistent portion.
+- Updated the section 39(3) audit row, queue row, targeted review log and Chapter 2 checker. The row remains PARTIAL/HISTORICAL_SOURCE_ONLY because recognition/conferment, the relevant unit of extent, consistency doctrine, conflicts, horizontal application, remedies, precedent and facts remain external.
+- Code commit: `8050e2ead1834ea2e9ff0b05b2fa2775038488e8`; audit `1b7cc9260ed3f6445e53259395faecea155cddbb`; queue `587bd826065f47a283f7eeef3b997440bc8993a2`; review log `f3c2abe8e48c6c33501452ac73d301d1af55f75d`; checker `5fa4a0228c2b859a1c50bd5e2ca9a349526fe892`. Exact-head CI is pending.
+
+## 24 December 2026 — Chapter 2, section 38: integrated enforcement and remedy
+
+- Added `Section38GroundedEnforcementCase` to connect the actor-specific standing claim, competent-court route and remedy assessment for the same alleged infringement or threat. A compliant case cannot borrow a remedy assessment from a different allegation.
+- The integrated case preserves the five standing categories and their corresponding capacity facts, requires competent-court access, and requires the selected relief to be necessary to protect and enforce the Constitution and tailored to the case. A declaration of rights remains permissive.
+- Updated the parent section 38 audit row, queue row, targeted review log and checker. The row remains PARTIAL/HISTORICAL_SOURCE_ONLY because standing thresholds, jurisdiction, procedural doctrine, remedial discretion, costs, precedent and facts remain external.
+- Code commit: `2a4eb10c470ba0f93a71dc49e855f2ee5da59318`; audit `ac20379f7c3ba89ae041d4fda7b184c2be2f57d8`; queue `8d8d1eb0bd5fe80dd0cc3e4869d5d9e114bc2e76`; review log `34708245d46378cc9eb41fa2755342477c06e7ce`; checker `38f261ee87a659a22b1cb9091aeeb8f5847d4115`. Exact-head CI is pending.
