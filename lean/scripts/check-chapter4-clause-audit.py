@@ -261,6 +261,16 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 42(6) must preserve mutually exclusive seat alternatives and both section 76 cross-references")
+        if row["section"] == "59" and row["clause_path"] == "1.1":
+            required = {
+                "Section59UniversalPublicInvolvement",
+                "Section59UniversalPublicInvolvement.compliant",
+                "section59_1_a_every_assembly_and_committee_process_facilitates_public_involvement",
+                "section59_1_a_missing_committee_involvement_countermodel",
+                "section59_1_a_every_committee_process_must_facilitate_involvement",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 59(1)(a) must universally cover Assembly and committee processes")
         if row["section"] == "59" and row["clause_path"] in {"1.2", "2"}:
             required_by_clause = {
                 "1.2": {"section59_1_b_unreasonable_access_measure_countermodel", "section59_1_b_access_measures_must_be_reasonable"},
