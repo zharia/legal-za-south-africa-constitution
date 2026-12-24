@@ -1040,6 +1040,38 @@ theorem section3_3_requires_all_three_legislative_subjects
     d.providesForAcquisition ∧ d.providesForLoss ∧
       d.providesForRestoration := h
 
+/-- Countermodels make each of the three mandatory legislative
+subjects independently non-omissible. -/
+def section3_3_omits_acquisition_countermodel : CitizenshipLegislationDuty where
+  providesForAcquisition := False
+  providesForLoss := True
+  providesForRestoration := True
+
+def section3_3_omits_loss_countermodel : CitizenshipLegislationDuty where
+  providesForAcquisition := True
+  providesForLoss := False
+  providesForRestoration := True
+
+def section3_3_omits_restoration_countermodel : CitizenshipLegislationDuty where
+  providesForAcquisition := True
+  providesForLoss := True
+  providesForRestoration := False
+
+theorem section3_3_acquisition_cannot_be_omitted :
+    ¬ section3_3_omits_acquisition_countermodel.discharge := by
+  simp [CitizenshipLegislationDuty.discharge,
+    section3_3_omits_acquisition_countermodel]
+
+theorem section3_3_loss_cannot_be_omitted :
+    ¬ section3_3_omits_loss_countermodel.discharge := by
+  simp [CitizenshipLegislationDuty.discharge,
+    section3_3_omits_loss_countermodel]
+
+theorem section3_3_restoration_cannot_be_omitted :
+    ¬ section3_3_omits_restoration_countermodel.discharge := by
+  simp [CitizenshipLegislationDuty.discharge,
+    section3_3_omits_restoration_countermodel]
+
 /-- Section 6(2): the constitutional duty is to take practical and positive
 measures directed to elevating status and advancing use across the indigenous
 language domain. The domain is abstract because the Constitution does not
