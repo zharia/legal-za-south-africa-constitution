@@ -1349,7 +1349,7 @@ theorem section62_3a_term_expires_before_first_new_legislature_sitting
 theorem section62_4_any_ground_causes_cessation
     (c : Section62PermanentDelegateCessation) (h : c.valid)
     (hGround : c.hasConstitutionalCessationGround) :
-    c.ceasesToBePermanentDelegate := h.mpr hGround
+    c.ceasesToBePermanentDelegate := h hGround
 
 /-- The five section 62(4) cessation grounds apply independently to
 every permanent delegate in the represented delegate domain. -/
@@ -1367,7 +1367,7 @@ theorem section62_4_every_ground_terminates_the_delegate
     (h : c.compliant) (delegate : Delegate)
     (hGround : (c.cessationFor delegate).hasConstitutionalCessationGround) :
     (c.cessationFor delegate).ceasesToBePermanentDelegate :=
-  ((h delegate).mpr hGround)
+  (h delegate) hGround
 
 def section62_4_universal_ungrounded_cessation_countermodel :
     Section62UniversalPermanentDelegateCessation Unit where
