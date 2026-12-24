@@ -112,7 +112,7 @@ def main() -> None:
             required = {
                 "Section7DutyEvidenceAssessment",
                 "Section7DutyFramework",
-                "Section7DutyFramework.complete",
+                "assessmentsPreserveTheirRightAndDuty",
                 "contextualDutyEngaged",
                 "evidenceSupportsCriterion",
                 "evidenceEntailsDutyCriterion",
