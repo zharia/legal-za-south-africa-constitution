@@ -146,6 +146,16 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 42(6) must preserve mutually exclusive seat alternatives and both section 76 cross-references")
+        if row["section"] == "56":
+            required_by_clause = {
+                "1": {"Section56UniversalPowers", "Section56UniversalPowers.compliant", "section56_universal_scope_summons_and_reporting", "section56_unauthorised_compulsion_countermodel", "section56_compulsion_without_authority_is_invalid"},
+                "1.1": {"section56_universal_scope_summons_and_reporting"},
+                "1.2": {"section56_universal_scope_summons_and_reporting"},
+                "1.3": {"section56_compulsion_requires_lawful_basis_and_a_or_b", "section56_institution_compulsion_requires_lawful_basis_and_a_or_b", "section56_unauthorised_compulsion_countermodel", "section56_compulsion_without_authority_is_invalid"},
+                "1.4": {"section56_interested_persons_may_make_each_submission_type", "section56_interested_institutions_may_make_each_submission_type"},
+            }
+            if row["clause_path"] in required_by_clause and not required_by_clause[row["clause_path"]].issubset(set(declarations)):
+                fail(f"line {line}: section 56 must preserve universal target scope and bounded compulsion")
         if row["section"] == "55" and row["clause_path"] in {"2.1", "2.2.2"}:
             required_by_clause = {
                 "2.1": {"Section55AccountabilityAndOversight", "Section55AccountabilityAndOversight.compliant", "section55_2_a_every_national_executive_organ_accountable", "section55_2_a_missing_accountability_countermodel", "section55_2_a_every_national_executive_organ_must_be_accountable"},
