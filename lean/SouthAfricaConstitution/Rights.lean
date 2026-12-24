@@ -1107,7 +1107,7 @@ theorem section36_limited_right_requires_authorised_route
 36 justification nor another constitutional authorisation is impermissible. -/
 def section36_unauthorised_right_limitation_countermodel :
     Section36RightLimitation where
-  right := .dignity
+  right := .humanDignity
   lawLimitsRight := True
   assessment :=
     { lawOfGeneralApplication := False
@@ -1141,11 +1141,11 @@ theorem section36_every_named_factor_is_listed :
   intro factor hMember
   simp [section36Factors] at hMember
   rcases hMember with h | h | h | h | h
-  · exact Or.inl h.symm
-  · exact Or.inr (Or.inl h.symm)
-  · exact Or.inr (Or.inr (Or.inl h.symm))
-  · exact Or.inr (Or.inr (Or.inr (Or.inl h.symm)))
-  · exact Or.inr (Or.inr (Or.inr (Or.inr h.symm)))
+  · exact Or.inl h
+  · exact Or.inr (Or.inl h)
+  · exact Or.inr (Or.inr (Or.inl h))
+  · exact Or.inr (Or.inr (Or.inr (Or.inl h)))
+  · exact Or.inr (Or.inr (Or.inr (Or.inr h)))
 
 /-- The open-ended "including" language is represented by a sixth
 constructor for additional relevant factors, rather than a closed five-item
