@@ -402,3 +402,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 - Section 63(1) now models discretionary NCOP scheduling authority, not a duty; section 63(2) records that non-exercise of presidential summoning is compliant; section 63(3) universally enforces both an enumerated ground and provision in Council rules/orders. Code `30c54d999703676bd70e920856da5aad6108ea34`; audit `7cb91901f62faa501ad52df7ce1474b521f081e1`; queue `d0c2c9734223302f1c9009f5b8e4a4ae84dc4051`; checker `7bee4eb06cb03889c05fdfed86100b1cd2b6069d`. Exact-head CI pending.
 - Correction to earlier progress text: section 62(4) is a one-way sufficient-condition model, not an iff. It does not infer the five grounds are exhaustive; the current Lean model and audit preserve this open-world reading.
+
+
+- Removed stale section 63(1) audit/queue reference to superseded `section63_1_council_controls_sitting_calendar`; the discretion-specific anchors are authoritative. Audit `f366d3ec74153ee8de9db776fc18515022e75b11`; queue `c22d457bf4c61862ff89de16c09b6cc43265d6de`. Exact-head CI pending.
