@@ -7163,3 +7163,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - CI after the first correction clarified the Lean elaboration details: `Function.Injective` takes its office arguments implicitly, so the duplicate-office proof now names them explicitly; the four-vote proof now supplies the standard `List.range` no-duplicates fact to discharge the finite provincial universe invariant.
 - Corrective code commit: `5916397c252278facbe0d82d11533385835fed8d`. The preceding exact-head runs failed; verification remains pending.
+
+
+## Chapter 4 — section 64(3): universal provincial rotation sequence
+
+- Replaced reliance on a few aggregate booleans with an open sequence of rotating Deputy terms. Every term is exactly one year; every office-holder is a Council delegate from a province; each successor is from a different province; and every province must occur in the sequence.
+- Added theorems for the one-year term, different-province succession and universal provincial representation, plus a same-province succession countermodel. Updated the section 64(3) audit/queue row and added a checker guard.
+- Code commit: `c9db749d4487e2ee609ad507af1b65640a7cd47b`; audit `c169f949452dd74b0ec85d86a4c22292cba88291`; queue `72bab3c8e39170cad528050d013b578a07502917`; checker `2afcd29127e832fa559c4fc2634bc0899e21f77d`. Exact-head CI pending.
