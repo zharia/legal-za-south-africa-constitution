@@ -549,3 +549,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 3(2) audit correction: removed the whole `CitizenshipFramework.complete` conjunction from the parent row, preserving the two exact equality limbs and citizen-only pairwise theorem anchors. Audit `dc676377bd52e7abfbe21e4ea2007a05dfc928fe`; queue `a9303da2929dc58a5264b1d031a79ac8c535046f`; exact-head CI pending.
+
+
+- Section 3(2) checker parity: removed `CitizenshipFramework.complete` from the required parent-row declarations, retaining the guard that forbids it from appearing as a substitute for clause-specific fields. Checker `18b36572763723393184e41cde2b36e65d50e0c8`; exact-head CI pending.
