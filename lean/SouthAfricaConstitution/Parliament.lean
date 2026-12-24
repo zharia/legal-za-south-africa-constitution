@@ -5784,6 +5784,127 @@ theorem section70_2_rules_provide_for_committees_provinces_and_minority_parties
     r.rulesProvideForMinorityPartyParticipationOnSection75Matters :=
   ⟨h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2⟩
 
+/-- Section 70(2)(a): rules must provide for each of the six
+separately enumerated dimensions of every Council committee. -/
+structure Section70UniversalCommitteeRules (Committee : Type) where
+  isCouncilCommittee : Committee → Prop
+  providesEstablishment : Committee → Prop
+  providesComposition : Committee → Prop
+  providesPowers : Committee → Prop
+  providesFunctions : Committee → Prop
+  providesProcedures : Committee → Prop
+  providesDuration : Committee → Prop
+
+def Section70UniversalCommitteeRules.compliant
+    {Committee : Type} (r : Section70UniversalCommitteeRules Committee) : Prop :=
+  ∀ committee, r.isCouncilCommittee committee →
+    r.providesEstablishment committee ∧
+    r.providesComposition committee ∧
+    r.providesPowers committee ∧
+    r.providesFunctions committee ∧
+    r.providesProcedures committee ∧
+    r.providesDuration committee
+
+theorem section70_2_a_every_committee_has_all_six_rule_dimensions
+    {Committee : Type} (r : Section70UniversalCommitteeRules Committee)
+    (h : r.compliant) (committee : Committee)
+    (hc : r.isCouncilCommittee committee) :
+    r.providesEstablishment committee ∧
+    r.providesComposition committee ∧
+    r.providesPowers committee ∧
+    r.providesFunctions committee ∧
+    r.providesProcedures committee ∧
+    r.providesDuration committee :=
+  h committee hc
+
+/-- Section 70(2)(b): each province is represented in Council
+proceedings, with the express democratic-consistency qualification. -/
+structure Section70UniversalProvinceParticipation (Province : Type) where
+  isProvince : Province → Prop
+  participatesInCouncilProceedings : Province → Prop
+  participationConsistentWithDemocracy : Province → Prop
+
+def Section70UniversalProvinceParticipation.compliant
+    {Province : Type}
+    (p : Section70UniversalProvinceParticipation Province) : Prop :=
+  ∀ province, p.isProvince province →
+    p.participatesInCouncilProceedings province ∧
+    p.participationConsistentWithDemocracy province
+
+theorem section70_2_b_every_province_participates_consistently_with_democracy
+    {Province : Type}
+    (p : Section70UniversalProvinceParticipation Province)
+    (h : p.compliant) (province : Province)
+    (hp : p.isProvince province) :
+    p.participatesInCouncilProceedings province ∧
+      p.participationConsistentWithDemocracy province :=
+  h province hp
+
+/-- Section 70(2)(c): a minority party represented in the Council must
+participate in both Council and committee proceedings whenever the matter
+is to be decided under section 75; democratic consistency qualifies both. -/
+structure Section70UniversalMinorityParticipation (Party Matter : Type) where
+  isRepresentedMinorityParty : Party → Prop
+  isSection75Matter : Matter → Prop
+  participatesInCouncilProceedings : Party → Matter → Prop
+  participatesInCommitteeProceedings : Party → Matter → Prop
+  councilParticipationConsistentWithDemocracy : Party → Matter → Prop
+  committeeParticipationConsistentWithDemocracy : Party → Matter → Prop
+
+def Section70UniversalMinorityParticipation.compliant
+    {Party Matter : Type}
+    (p : Section70UniversalMinorityParticipation Party Matter) : Prop :=
+  ∀ party matter,
+    p.isRepresentedMinorityParty party →
+    p.isSection75Matter matter →
+      p.participatesInCouncilProceedings party matter ∧
+      p.participatesInCommitteeProceedings party matter ∧
+      p.councilParticipationConsistentWithDemocracy party matter ∧
+      p.committeeParticipationConsistentWithDemocracy party matter
+
+theorem section70_2_c_every_represented_minority_party_participates_on_section75_matters
+    {Party Matter : Type}
+    (p : Section70UniversalMinorityParticipation Party Matter)
+    (h : p.compliant) (party : Party) (matter : Matter)
+    (hp : p.isRepresentedMinorityParty party)
+    (hm : p.isSection75Matter matter) :
+    p.participatesInCouncilProceedings party matter ∧
+      p.participatesInCommitteeProceedings party matter ∧
+      p.councilParticipationConsistentWithDemocracy party matter ∧
+      p.committeeParticipationConsistentWithDemocracy party matter :=
+  h party matter hp hm
+
+/-- Section 70(1)(b) is permissive as to making rules; the due-regard
+considerations are separate mandatory features of any rules made. -/
+structure Section70RuleMakingAuthority where
+  mayMakeRulesAndOrdersForBusiness : Prop
+  rulesActuallyMade : Prop
+  regardRepresentativeDemocracy : Prop
+  regardParticipatoryDemocracy : Prop
+  regardAccountability : Prop
+  regardTransparency : Prop
+  regardPublicInvolvement : Prop
+
+def Section70RuleMakingAuthority.compliant
+    (r : Section70RuleMakingAuthority) : Prop :=
+  r.mayMakeRulesAndOrdersForBusiness ∧
+  (r.rulesActuallyMade →
+    r.regardRepresentativeDemocracy ∧
+    r.regardParticipatoryDemocracy ∧
+    r.regardAccountability ∧
+    r.regardTransparency ∧
+    r.regardPublicInvolvement)
+
+theorem section70_1_b_any_rules_made_must_have_all_five_due_regards
+    (r : Section70RuleMakingAuthority) (h : r.compliant)
+    (hMade : r.rulesActuallyMade) :
+    r.regardRepresentativeDemocracy ∧
+      r.regardParticipatoryDemocracy ∧
+      r.regardAccountability ∧
+      r.regardTransparency ∧
+      r.regardPublicInvolvement :=
+  h.2 hMade
+
 /-- Section 71: speech and proceeding-related immunity extend to delegates
 and the persons identified in sections 66 and 67. Additional privileges
 may be prescribed by national legislation; permanent-member remuneration
