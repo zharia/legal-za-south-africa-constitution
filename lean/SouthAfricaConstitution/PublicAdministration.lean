@@ -250,6 +250,10 @@ structure PublicServiceCommissionerTenure where
   presidentRemovesAfterResolutionOrPremierNotice : Prop
   mayExerciseCommissionPowersInProvince : Prop
 
+/-- Section 196(11)–(12): removal is a staged, conditional process.
+A proposal/finding may exist before a legislature resolves to remove; once
+the resolution is adopted, the President's removal duty follows the route
+applicable to the commissioner's nominating authority. -/
 def PublicServiceCommissionerTenure.valid
     (c : PublicServiceCommissionerTenure) : Prop :=
   c.southAfricanCitizen ∧ c.fitAndProper ∧
@@ -258,11 +262,47 @@ def PublicServiceCommissionerTenure.valid
   c.additionalTermOnlyOnce ∧ c.appointedByPresident ∧
   (c.removalProposed →
     c.misconductIncapacityOrIncompetenceFoundByCommittee ∧
-    c.committeeBelongsToNationalOrRelevantProvincialLegislature ∧
-    c.removalResolutionAdopted ∧
-    c.removalResolutionVotes * 2 > c.totalRelevantLegislatureMembers ∧
-    (¬ c.nominatedByPremier ∨ c.premierProvidesWrittenRemovalNotification) ∧
-    c.presidentRemovesAfterResolutionOrPremierNotice)
+    c.committeeBelongsToNationalOrRelevantProvincialLegislature) ∧
+  (c.removalResolutionAdopted →
+    c.removalProposed ∧
+    c.removalResolutionVotes * 2 > c.totalRelevantLegislatureMembers) ∧
+  (c.premierProvidesWrittenRemovalNotification →
+    c.nominatedByPremier ∧ c.removalResolutionAdopted) ∧
+  (c.presidentRemovesAfterResolutionOrPremierNotice ↔
+    (c.removalResolutionAdopted ∧
+      (¬ c.nominatedByPremier ∨ c.premierProvidesWrittenRemovalNotification)))
+
+/-- A provincial commissioner may have reached the committee-finding
+stage without the Premier yet having notified the President of a provincial
+legislature's removal resolution. The President's removal duty is not
+triggered merely by the committee stage. -/
+def section196_provincial_commissioner_before_removal_resolution :
+    PublicServiceCommissionerTenure where
+  southAfricanCitizen := True
+  fitAndProper := True
+  knowledgeOrExperienceInAdministrationManagementOrPublicServices := True
+  termYears := 5
+  termsServed := 1
+  additionalTermOnlyOnce := True
+  appointedByPresident := True
+  nominatedByPremier := True
+  removalProposed := True
+  misconductIncapacityOrIncompetenceFoundByCommittee := True
+  committeeBelongsToNationalOrRelevantProvincialLegislature := True
+  removalResolutionAdopted := False
+  removalResolutionVotes := 0
+  totalRelevantLegislatureMembers := 80
+  premierProvidesWrittenRemovalNotification := False
+  presidentRemovesAfterResolutionOrPremierNotice := False
+  mayExerciseCommissionPowersInProvince := True
+
+theorem section196_committee_stage_does_not_itself_remove_commissioner :
+    section196_provincial_commissioner_before_removal_resolution.valid ∧
+    section196_provincial_commissioner_before_removal_resolution.removalProposed ∧
+    ¬ section196_provincial_commissioner_before_removal_resolution.removalResolutionAdopted ∧
+    ¬ section196_provincial_commissioner_before_removal_resolution.presidentRemovesAfterResolutionOrPremierNotice := by
+  simp [PublicServiceCommissionerTenure.valid,
+    section196_provincial_commissioner_before_removal_resolution]
 
 /-- Section 197(3)–(4): political viewpoint is not a lawful basis for
 favour or prejudice; provinces manage their administrations' personnel
@@ -408,11 +448,15 @@ theorem section196_commissioner_eligibility_tenure_and_removal
     c.additionalTermOnlyOnce ∧ c.appointedByPresident ∧
     (c.removalProposed →
       c.misconductIncapacityOrIncompetenceFoundByCommittee ∧
-      c.committeeBelongsToNationalOrRelevantProvincialLegislature ∧
-      c.removalResolutionAdopted ∧
-      c.removalResolutionVotes * 2 > c.totalRelevantLegislatureMembers ∧
-      (¬ c.nominatedByPremier ∨ c.premierProvidesWrittenRemovalNotification) ∧
-      c.presidentRemovesAfterResolutionOrPremierNotice) := h
+      c.committeeBelongsToNationalOrRelevantProvincialLegislature) ∧
+    (c.removalResolutionAdopted →
+      c.removalProposed ∧
+      c.removalResolutionVotes * 2 > c.totalRelevantLegislatureMembers) ∧
+    (c.premierProvidesWrittenRemovalNotification →
+      c.nominatedByPremier ∧ c.removalResolutionAdopted) ∧
+    (c.presidentRemovesAfterResolutionOrPremierNotice ↔
+      (c.removalResolutionAdopted ∧
+        (¬ c.nominatedByPremier ∨ c.premierProvidesWrittenRemovalNotification))) := h
 
 /-- Section 197(1)–(2): the Republic's public service executes lawful policy,
 and statutory regulation governs structure, employment conditions and pension. -/
