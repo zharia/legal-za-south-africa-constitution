@@ -297,10 +297,9 @@ The Constitution is complete only when all operative constitutional text and sch
 - Following successful verification, proceed in canonical order to section 24. Keep doctrine, current labour legislation, amendment/commencement and factual application as explicit external dependencies rather than claiming those are proved by the historical-text model.
 
 
-## Current source unit — Chapter 2, section 24
+## Current source unit — Chapter 2, section 25
 
-- Section 24 now has explicit universal-right projections, a typed three-aim environmental-measure catalogue, separate legislative/other measure forms, explicit reasonableness premises, and the justifiable-development qualification. Countermodels reject omission of either measure form and omission of any one of the three aims.
-- All six section 24 audit rows are MODELLED / HISTORICAL_SOURCE_ONLY. The canonical register and remediation queue have been updated; aggregate target is 1,700 records = 149 MODELLED, 1,471 PARTIAL and 80 UNASSESSED; Chapter 2 = 80 MODELLED / 159 PARTIAL.
-- Exact-head whole-project Lean CI and all repository guards passed on `d3bbb902d08e6330379bfe4f937ab6ae7947aaaf` (run `51607607022`). All 37 Lean targets built; all six section 24 clauses validated MODELLED; the 1,943-record canonical register and generated report reproduced; and the 1,470-row PARTIAL remediation queue matched the audit exactly. Source, amendment, schedule, annexure and theorem-dependency guards passed.
-- Verified aggregate baseline: 1,700 records = 149 MODELLED, 1,471 PARTIAL and 80 UNASSESSED; Chapter 2 = 80 MODELLED / 159 PARTIAL. All remain HISTORICAL_SOURCE_ONLY.
-- Next canonical unit: section 25 (property). Keep the judicial tests for harmfulness/reasonableness, statutory implementation, adequacy, binding environmental/climate precedent, current-law concordance and factual compliance as external inputs.
+- Section 25 now has a source-bounded model for deprivation; expropriation; the just-and-equitable compensation test; the five expressly listed, non-exhaustive compensation circumstances plus an open domain for additional relevant factors; the section 25(4) property/public-interest scope; both land-access measure forms; alternative tenure and restitution remedies; qualifying land/water reform and section 36 departure conditions; and Parliament's separate subsection (9) enactment duty.
+- All 18 section 25 audit rows are MODELLED / HISTORICAL_SOURCE_ONLY. The canonical register and remediation queue have been updated; target aggregate is 1,700 records = 167 MODELLED, 1,453 PARTIAL and 80 UNASSESSED; Chapter 2 = 98 MODELLED / 141 PARTIAL.
+- Section 25's Lean code compiles through the current source changes, but exact-head verification of the full clause audit, generated register/report, queue parity and repository guards remains pending.
+- After verification, proceed in canonical order to section 26 (housing). Keep current property doctrine, valuation and case-specific relevant circumstances, statutory implementation, land-reform outcomes, amendment/current-law concordance, binding precedent and factual results as external inputs.
