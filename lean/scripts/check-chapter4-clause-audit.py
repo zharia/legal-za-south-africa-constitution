@@ -146,6 +146,17 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 42(6) must preserve mutually exclusive seat alternatives and both section 76 cross-references")
+        if row["section"] == "49" and row["clause_path"] == "2":
+            required = {
+                "section49_2_dissolution_triggers_election_within_90_days",
+                "section49_2_term_expiry_triggers_election_within_90_days",
+                "section49_2_dissolution_deadline_countermodel",
+                "section49_2_dissolution_over_90_days_is_invalid",
+                "section49_2_term_expiry_deadline_countermodel",
+                "section49_2_term_expiry_over_90_days_is_invalid",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 49(2) must keep dissolution and term-expiry deadline clocks distinct")
         if row["section"] == "45" and row["clause_path"] == "2":
             required = {
                 "Section45JointCommitteeParticipant",
