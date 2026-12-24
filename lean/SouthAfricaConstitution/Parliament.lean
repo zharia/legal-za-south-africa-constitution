@@ -3596,6 +3596,24 @@ theorem section53_2_presiding_member_deciding_vote_on_tie
     (ht : v.equalNumberOfVotesOnEachSide) :
     v.isPresidingMember ∧ v.mustCastDecidingVoteOnTie := h.1 ht
 
+/-- Countermodel: a tie cannot be left unresolved by the presiding member. -/
+def section53_2_tie_without_deciding_vote_countermodel :
+    Section53PresidingMemberVote where
+  isPresidingMember := True
+  equalNumberOfVotesOnEachSide := True
+  mustCastDecidingVoteOnTie := False
+  mayCastDeliberativeVote := False
+  questionRequiresAtLeastTwoThirdsSupport := False
+  requiredSupportingVotes := 0
+  totalAssemblyMembers := 100
+  deliberativeVoteCast := False
+  noDeliberativeVoteOutsideTwoThirdsException := True
+
+theorem section53_2_tie_without_deciding_vote_is_invalid :
+    ¬ section53_2_tie_without_deciding_vote_countermodel.valid := by
+  simp [Section53PresidingMemberVote.valid,
+    section53_2_tie_without_deciding_vote_countermodel]
+
 theorem section53_2_deliberative_vote_two_thirds_exception
     (v : Section53PresidingMemberVote) (h : v.valid)
     (hm : v.mayCastDeliberativeVote) :
