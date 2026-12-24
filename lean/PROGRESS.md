@@ -5934,3 +5934,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated the Chapter 2 audit, source coverage register, Chapter 2 and aggregate CI guards, coverage report/generator, remediation queue, formalisation status and Golden Path. Chapter 2 now has two MODELLED and 237 PARTIAL records; the aggregate baseline is 1,549 PARTIAL, 71 MODELLED and 80 UNASSESSED.
 - Audit commit: `a32f9e1080bdd6a3f3bacdbab4fd629f80106c33`; coverage register: `88b998531905a434993aa3e4b9ff8bd42ac757c6`; queue: `8e4ffc2435d73edddf72d8ae31d05da4919bae56`; Chapter 2 checker: `f6f6fa939ea17a9b025a525a47f33803322cea94`; coverage checker: `71388be727358e59c168a63ca55ecbe2ebde78de`; report generator: `23db74c278aacf6a83ca2517306b373e8fe16393`; report: `cdc35dbee6dec143f3e0e32a2081f2cf2e394e04`; status/Golden Path: `ccb0398e4f664701fb9b68156d5287ac1e393c11` and `0746b67fc23cafb56ffa1dcd4e4427289d5e2bf7`.
 - Exact-head whole-project CI is pending.
+
+
+## 24 December 2026 — Section 7 source-scope exact-head verification
+
+- Exact-head whole-project Lean CI and all repository guards passed on `81ad0ef39b527cd0185c2acce0083dedef8e362e` (run `51576873244`). All 37 Lean targets built; the Chapter 2 checker accepted two MODELLED section 7 clauses and 237 PARTIAL clauses; the 108-cell section 7(2) matrix remained explicitly 0 assessed/108 unassessed; the 1,700-record coverage report and 1,548-row remediation queue passed.
+- The first guard run exposed only a missing phrase in the bounded clause-specific interpretive-gap description for section 7(1); the audit text was corrected, not the model or legal status. The subsequent exact-head run passed.
