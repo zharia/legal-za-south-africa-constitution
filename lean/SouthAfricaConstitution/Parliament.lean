@@ -6281,7 +6281,8 @@ structure Section74DetailedPublicProcess where
   coveredByNCOPChairpersonTablingRule : Prop
   writtenCommentsSubmittedToNCOPChairpersonForTabling : Prop
   introductionContext : Section74IntroductionContext
-  daysFromRelevantEventToAssemblyVote : Nat
+  daysFromIntroductionToAssemblyVote : Nat
+  daysFromTablingToAssemblyVote : Nat
 
 def Section74DetailedPublicProcess.valid
     (p : Section74DetailedPublicProcess) : Prop :=
@@ -6302,7 +6303,9 @@ def Section74DetailedPublicProcess.valid
     (p.coveredByNCOPChairpersonTablingRule ∧ p.writtenCommentsReceived →
       p.writtenCommentsSubmittedToNCOPChairpersonForTabling)) ∧
   (p.billIntroduced →
-    p.daysFromRelevantEventToAssemblyVote ≥ 30)
+    match p.introductionContext with
+    | .assemblySitting => p.daysFromIntroductionToAssemblyVote ≥ 30
+    | .assemblyInRecess => p.daysFromTablingToAssemblyVote ≥ 30)
 
 /-- Publication and provincial-legislature consultation must precede
 introduction by at least 30 days and follow the Assembly's rules. -/
@@ -6342,7 +6345,9 @@ theorem section74_6_covered_comments_are_tabled_with_ncop_chairperson
 theorem section74_7_vote_cooling_off_period_is_at_least_30_days
     (p : Section74DetailedPublicProcess) (h : p.valid)
     (hIntroduced : p.billIntroduced) :
-    p.daysFromRelevantEventToAssemblyVote ≥ 30 :=
+    (match p.introductionContext with
+    | .assemblySitting => p.daysFromIntroductionToAssemblyVote ≥ 30
+    | .assemblyInRecess => p.daysFromTablingToAssemblyVote ≥ 30) :=
   h.2.2.2.2 hIntroduced
 
 def section74_7_vote_within_29_days_countermodel :
@@ -6362,7 +6367,8 @@ def section74_7_vote_within_29_days_countermodel :
   coveredByNCOPChairpersonTablingRule := False
   writtenCommentsSubmittedToNCOPChairpersonForTabling := False
   introductionContext := .assemblySitting
-  daysFromRelevantEventToAssemblyVote := 29
+  daysFromIntroductionToAssemblyVote := 29
+  daysFromTablingToAssemblyVote := 30
 
 theorem section74_7_vote_within_29_days_is_invalid :
     ¬ section74_7_vote_within_29_days_countermodel.valid := by
