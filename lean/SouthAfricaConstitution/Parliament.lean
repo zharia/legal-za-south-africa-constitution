@@ -1858,8 +1858,8 @@ structure ParliamentSeatDetermination where
 
 def ParliamentSeatDetermination.valid
     (s : ParliamentSeatDetermination) : Prop :=
-  s.seatIsCapeTown ∨
-    (s.seatDeterminedElsewhereByAct ∧
+  (s.seatIsCapeTown ∧ ¬ s.seatDeterminedElsewhereByAct) ∨
+    (s.seatDeterminedElsewhereByAct ∧ ¬ s.seatIsCapeTown ∧
       s.determiningActCompliesWithSection76_1 ∧
       s.determiningActCompliesWithSection76_5)
 
@@ -1870,12 +1870,38 @@ theorem section42_6_cape_town_is_constitutional_seat
 
 theorem section42_6_alternative_seat_route_requires_act_and_both_cross_references
     (s : ParliamentSeatDetermination)
-    (hRoute : s.seatDeterminedElsewhereByAct ∧
-      s.determiningActCompliesWithSection76_1 ∧
-      s.determiningActCompliesWithSection76_5) :
+    (hValid : s.valid)
+    (hAlternative : s.seatDeterminedElsewhereByAct) :
     s.determiningActCompliesWithSection76_1 ∧
-      s.determiningActCompliesWithSection76_5 :=
-  ⟨hRoute.2.1, hRoute.2.2⟩
+      s.determiningActCompliesWithSection76_5 := by
+  rcases hValid with hDefault | hAlternativeRoute
+  · exact False.elim (hDefault.2 hAlternative)
+  · exact ⟨hAlternativeRoute.2.2.1, hAlternativeRoute.2.2.2⟩
+
+theorem section42_6_alternative_seat_excludes_cape_town
+    (s : ParliamentSeatDetermination)
+    (hValid : s.valid)
+    (hAlternative : s.seatDeterminedElsewhereByAct) :
+    ¬ s.seatIsCapeTown := by
+  rcases hValid with hDefault | hAlternativeRoute
+  · exact False.elim (hDefault.2 hAlternative)
+  · exact hAlternativeRoute.2.1
+
+/-- A purported seat determination that simultaneously claims Cape Town
+and a different statutory seat is not a valid constitutional seat state. -/
+def section42_6_conflicting_seat_countermodel :
+    ParliamentSeatDetermination where
+  seatIsCapeTown := True
+  seatDeterminedElsewhereByAct := True
+  determiningActCompliesWithSection76_1 := True
+  determiningActCompliesWithSection76_5 := True
+
+theorem section42_6_conflicting_seat_is_not_valid :
+    ¬ section42_6_conflicting_seat_countermodel.valid := by
+  intro h
+  rcases h with hDefault | hAlternative
+  · exact hDefault.2 True.intro
+  · exact hAlternative.2.1 True.intro
 
 /-- Section 43(1): legislative authority is vested at the three named
 spheres in the institutions identified by the Constitution. The related
