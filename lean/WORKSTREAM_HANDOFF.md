@@ -569,3 +569,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 35(1)(a)–(c) audit correction: retained explicit disclosure of wider section-level model dependencies in all three clause assessments and synchronized queue rows. Audit `66e7eaf0cfee5cbd3fd1570783aa7c8520ec3830`; queue `1d6d193b0fd34262a819dfd3927bb34b372ebd53`; exact-head CI pending.
+
+
+- Section 35(1)(e) now requires one of three first-appearance outcomes for every arrested person; (f) requires release when interests of justice permit and reasonableness of every imposed condition. Added countermodels/boundary witnesses and synchronized audit, queue and checker. Code `ca3266544b4c8daf162e281108e59f33df1694f0`; audit `49c185c2f06873a36aa3e102d55f995cbf105681`; queue `2b2eb50c1b7d0d3929d24bdbe755c12bac8fa301`; checker `e40fbc47d608f726bc8d26729a2a823234f85fee`. Exact-head CI pending.
