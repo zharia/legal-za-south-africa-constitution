@@ -3629,6 +3629,21 @@ theorem section25_4_public_interest_includes_land_reform_and_equitable_natural_r
     s.publicInterestIncludesReformForEquitableAccessToAllNaturalResources :=
   ⟨h.2.1, h.2.2⟩
 
+theorem section25_4_1_public_interest_includes_land_reform
+    (s : Section25PropertyAndPublicInterestScope) (h : s.complete) :
+    s.publicInterestIncludesNationalCommitmentToLandReform :=
+  h.2.1
+
+theorem section25_4_1_public_interest_includes_equitable_access_to_all_natural_resources
+    (s : Section25PropertyAndPublicInterestScope) (h : s.complete) :
+    s.publicInterestIncludesReformForEquitableAccessToAllNaturalResources :=
+  h.2.2
+
+theorem section25_4_2_property_is_not_limited_to_land
+    (s : Section25PropertyAndPublicInterestScope) (h : s.complete) :
+    s.propertyIsNotLimitedToLand :=
+  h.1
+
 /-- Sections 25(5)–(9): land access, tenure security, restitution/redress and
 land-reform measures are kept distinct. The two tenure remedies and the two
 restitution remedies are represented as alternatives, not cumulative duties. -/
