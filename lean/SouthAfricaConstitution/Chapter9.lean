@@ -221,20 +221,68 @@ structure SouthAfricanHumanRightsCommissionFunctions where
   promotesRespectAndCultureOfHumanRights : Prop
   promotesProtectionDevelopmentAndAttainment : Prop
   monitorsAndAssessesObservance : Prop
-  investigatesAndReports : Prop
-  securesAppropriateRedress : Prop
-  researchesAndEducates : Prop
   requestsAnnualStateInformationOnSection184Rights : Prop
-  additionalNationalLegislationPowersProvided : Prop
+  powerToInvestigateAndReportOnHumanRightsObservance : Prop
+  powerToTakeStepsToSecureAppropriateRedress : Prop
+  powerToResearchAndEducate : Prop
+  investigationAndReportingActuallyOccurs : Prop
+  redressStepsActuallyTaken : Prop
+  researchOrEducationActuallyOccurs : Prop
+  nationalLegislationPrescribesAdditionalPowers : Prop
+  hasAdditionalPowersPrescribedByNationalLegislation : Prop
 
+/-- Section 184(1) and (3) impose institutional duties. Subsection (2)
+vests powers to investigate/report, secure redress, research and educate;
+those powers need not all be exercised in every represented case. -/
 def SouthAfricanHumanRightsCommissionFunctions.compliant
     (h : SouthAfricanHumanRightsCommissionFunctions) : Prop :=
   h.promotesRespectAndCultureOfHumanRights ∧
   h.promotesProtectionDevelopmentAndAttainment ∧
-  h.monitorsAndAssessesObservance ∧ h.investigatesAndReports ∧
-  h.securesAppropriateRedress ∧ h.researchesAndEducates ∧
+  h.monitorsAndAssessesObservance ∧
   h.requestsAnnualStateInformationOnSection184Rights ∧
-  h.additionalNationalLegislationPowersProvided
+  h.powerToInvestigateAndReportOnHumanRightsObservance ∧
+  h.powerToTakeStepsToSecureAppropriateRedress ∧
+  h.powerToResearchAndEducate
+
+/-- Section 184(4): statutory additions attach if national legislation
+prescribes them; the Constitution does not require an additional statutory
+power to be created in every case. -/
+def SouthAfricanHumanRightsCommissionFunctions.additionalPowersRule
+    (h : SouthAfricanHumanRightsCommissionFunctions) : Prop :=
+  h.nationalLegislationPrescribesAdditionalPowers →
+    h.hasAdditionalPowersPrescribedByNationalLegislation
+
+theorem section184_additional_statutory_powers
+    (h : SouthAfricanHumanRightsCommissionFunctions)
+    (proof : h.additionalPowersRule)
+    (hPrescribed : h.nationalLegislationPrescribesAdditionalPowers) :
+    h.hasAdditionalPowersPrescribedByNationalLegislation :=
+  proof hPrescribed
+
+/-- The Commission can hold its subsection (2) powers without exercising
+investigation/report, redress or research/education powers in every case. -/
+def section184_powers_without_current_exercise :
+    SouthAfricanHumanRightsCommissionFunctions where
+  promotesRespectAndCultureOfHumanRights := True
+  promotesProtectionDevelopmentAndAttainment := True
+  monitorsAndAssessesObservance := True
+  requestsAnnualStateInformationOnSection184Rights := True
+  powerToInvestigateAndReportOnHumanRightsObservance := True
+  powerToTakeStepsToSecureAppropriateRedress := True
+  powerToResearchAndEducate := True
+  investigationAndReportingActuallyOccurs := False
+  redressStepsActuallyTaken := False
+  researchOrEducationActuallyOccurs := False
+  nationalLegislationPrescribesAdditionalPowers := False
+  hasAdditionalPowersPrescribedByNationalLegislation := False
+
+theorem section184_power_does_not_compel_exercise :
+    section184_powers_without_current_exercise.compliant ∧
+    ¬ section184_powers_without_current_exercise.investigationAndReportingActuallyOccurs ∧
+    ¬ section184_powers_without_current_exercise.redressStepsActuallyTaken ∧
+    ¬ section184_powers_without_current_exercise.researchOrEducationActuallyOccurs := by
+  simp [SouthAfricanHumanRightsCommissionFunctions.compliant,
+    section184_powers_without_current_exercise]
 
 /-- Section 189: the Auditor-General's term is fixed and non-renewable,
 between five and ten years. -/
@@ -466,10 +514,7 @@ theorem section184_mandatory_functions
 theorem section184_seven_rights_information_categories :
     section184AnnualInformation.length = 7 := by rfl
 
-theorem section184_additional_statutory_powers
-    (h : SouthAfricanHumanRightsCommissionFunctions) (proof : h.compliant) :
-    h.additionalNationalLegislationPowersProvided := by
-  exact proof.2.2.2.2.2.2.2
+
 
 theorem section185_three_primary_objects
     (c : CulturalReligiousLinguisticCommissionFunctions)
