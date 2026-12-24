@@ -7243,7 +7243,8 @@ def Section76BillMediation.outcomeRule
           (m.billLapses ↔ ¬ m.nationalAssemblyRepassesWithTwoThirds))
   else
     match m.outcome with
-    | .nationalAssemblyVersion => False
+    | .nationalAssemblyVersion =>
+        m.councilPassesVersion → ¬ m.billLapses
     | .councilVersion =>
         (m.nationalAssemblyPassesVersion → ¬ m.billLapses) ∧
         (¬ m.nationalAssemblyPassesVersion → m.billLapses)
@@ -7271,17 +7272,19 @@ theorem section76_mediation_outcome_routes_preserve_lapse_and_assent_conditions
     m.outcomeRule :=
   h.2.2 hAgreed
 
-/-- A Council-originated mediation cannot produce the Assembly-originated
-version outcome in section 76(2); the subsection's listed outcomes are the
-Council version or another version. -/
-theorem section76_2_mediation_excludes_assembly_origin_version
+/-- Section 76(2)(g): where mediation agrees on the amended Bill as
+passed by the Assembly, the amended version is referred to the Council;
+Council passage is the condition for submission for assent. -/
+theorem section76_2_g_assembly_amended_version_requires_council_pass
     (m : Section76BillMediation) (h : m.valid)
     (hCouncilOrigin : m.originatedInNationalAssembly = false)
-    (hAgreed : m.mediationCommitteeAgreed) :
-    m.outcome ≠ .nationalAssemblyVersion := by
+    (hAgreed : m.mediationCommitteeAgreed)
+    (hOutcome : m.outcome = .nationalAssemblyVersion)
+    (hCouncilPassed : m.councilPassesVersion) :
+    ¬ m.billLapses := by
   have hRule := h.2.2 hAgreed
-  simp [Section76BillMediation.outcomeRule, hCouncilOrigin] at hRule
-  cases m.outcome <;> simp_all
+  simpa [Section76BillMediation.outcomeRule, hCouncilOrigin, hOutcome]
+    using hRule hCouncilPassed
 
 /-- Section 76(1)(f)–(i): if the Council does not pass the Assembly
 version, the Bill lapses unless the Assembly's two-thirds fallback succeeds. -/
@@ -7371,9 +7374,10 @@ theorem section76_1_failed_mediation_outcome_without_lapse_or_fallback_is_invali
     Section76BillMediation.outcomeRule,
     section76_1_failed_mediation_outcome_without_lapse_or_fallback_countermodel]
 
-/-- Section 76(2): a Council-originated route cannot be silently modelled
-as an Assembly-originated outcome. -/
-def section76_2_assembly_version_outcome_countermodel :
+/-- Section 76(2)(g): a Council-originated Bill may be mediated
+into an amended version passed by the Assembly and then passed by the
+Council before submission for assent. -/
+def section76_2_assembly_amended_version_council_passes_witness :
     Section76BillMediation where
   originatedInNationalAssembly := False
   mediationCommitteeAgreed := True
@@ -7384,11 +7388,11 @@ def section76_2_assembly_version_outcome_countermodel :
   nationalAssemblyRepassesWithTwoThirds := False
   billLapses := False
 
-theorem section76_2_assembly_version_outcome_is_invalid :
-    ¬ section76_2_assembly_version_outcome_countermodel.valid := by
+theorem section76_2_assembly_amended_version_council_passes_is_valid :
+    section76_2_assembly_amended_version_council_passes_witness.valid := by
   simp [Section76BillMediation.valid,
     Section76BillMediation.outcomeRule,
-    section76_2_assembly_version_outcome_countermodel]
+    section76_2_assembly_amended_version_council_passes_witness]
 
 /-- Section 76(5): special NCOP-composition Bills use a majority of all
 Assembly members; mediation routes have their specified majority/two-thirds
