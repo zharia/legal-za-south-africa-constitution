@@ -381,7 +381,14 @@ def TreasuryTransferStopProcedure.valid
   s.treasuryHasPowerToStopTransfer ∧
   (s.stopActuallyEnforcedImmediately → s.stopDecisionMade) ∧
   (s.parliamentApprovesStop → s.stopDecisionMade) ∧
-  (s.parliamentApprovesRenewal → s.renewalRequested) ∧
+  (s.parliamentApprovesRenewal →
+    s.renewalRequested ∧
+    s.stopDecisionMade ∧
+    s.renewalDays ≤ 120 ∧
+    s.renewalFollowsSubsection3Process ∧
+    s.renewalProcessCompletedWithin30Days ∧
+    s.auditorGeneralReportsBeforeApprovalOrRenewal ∧
+    s.provinceGivenOpportunityToAnswerBeforeCommittee) ∧
   (s.stopDecisionMade →
     s.seriousOrPersistentMaterialBreach ∧
     s.immediateEnforcementPermitted ∧
@@ -393,15 +400,7 @@ def TreasuryTransferStopProcedure.valid
       s.auditorGeneralReportsBeforeApprovalOrRenewal ∧
       s.provinceGivenOpportunityToAnswerBeforeCommittee) ∧
     (¬ s.parliamentApprovesStop →
-      s.stopLapsesRetrospectivelyUnlessApproved)) ∧
-  (s.renewalRequested →
-    s.stopDecisionMade ∧
-    s.renewalDays ≤ 120 ∧
-    s.renewalFollowsSubsection3Process ∧
-    s.renewalProcessCompletedWithin30Days ∧
-    s.parliamentApprovesRenewal ∧
-    s.auditorGeneralReportsBeforeApprovalOrRenewal ∧
-    s.provinceGivenOpportunityToAnswerBeforeCommittee)
+      s.stopLapsesRetrospectivelyUnlessApproved))
 
 /-- A stop decision need not be enforced immediately. If Parliament does
 not approve it through the required process, it lapses retrospectively. -/
@@ -431,6 +430,50 @@ theorem section216_nonapproval_requires_retrospective_lapse :
     section216_stop_not_immediately_enforced_and_lapsed.stopLapsesRetrospectivelyUnlessApproved := by
   simp [TreasuryTransferStopProcedure.valid,
     section216_stop_not_immediately_enforced_and_lapsed]
+
+/-- A request to renew a transfer stop does not compel Parliament to
+grant the renewal. The constitutional process and 120-day limit constrain a
+renewal if Parliament approves it; they do not convert a request into an
+entitlement to approval. -/
+def section216_renewal_requested_but_not_approved :
+    TreasuryTransferStopProcedure where
+  seriousOrPersistentMaterialBreach := True
+  treasuryHasPowerToStopTransfer := True
+  stopDecisionMade := True
+  immediateEnforcementPermitted := True
+  stopActuallyEnforcedImmediately := True
+  daysTransferStopped := 30
+  parliamentaryApprovalProcessSubstantiallyLikeSection76 := True
+  processCompletedWithin30Days := True
+  parliamentApprovesStop := True
+  stopLapsesRetrospectivelyUnlessApproved := False
+  renewalRequested := True
+  renewalDays := 0
+  renewalFollowsSubsection3Process := False
+  renewalProcessCompletedWithin30Days := False
+  parliamentApprovesRenewal := False
+  auditorGeneralReportsBeforeApprovalOrRenewal := True
+  provinceGivenOpportunityToAnswerBeforeCommittee := True
+
+theorem section216_renewal_request_does_not_compel_approval :
+    section216_renewal_requested_but_not_approved.valid ∧
+    section216_renewal_requested_but_not_approved.renewalRequested ∧
+    ¬ section216_renewal_requested_but_not_approved.parliamentApprovesRenewal := by
+  simp [TreasuryTransferStopProcedure.valid,
+    section216_renewal_requested_but_not_approved]
+
+/-- If Parliament does renew a stop, the renewed period is limited to 120
+days and the subsection (3) process, Auditor-General report and provincial
+hearing requirements apply. -/
+theorem section216_renewal_requires_subsection3_process
+    (s : TreasuryTransferStopProcedure) (h : s.valid)
+    (hRenewed : s.parliamentApprovesRenewal) :
+    s.renewalRequested ∧ s.stopDecisionMade ∧ s.renewalDays ≤ 120 ∧
+      s.renewalFollowsSubsection3Process ∧
+      s.renewalProcessCompletedWithin30Days ∧
+      s.auditorGeneralReportsBeforeApprovalOrRenewal ∧
+      s.provinceGivenOpportunityToAnswerBeforeCommittee :=
+  h.2.2.2.2.2 hRenewed
 
 /-- Parliament may approve the initial stop only after the section 76-like
 process, completed within 30 days, the Auditor-General's report and the
