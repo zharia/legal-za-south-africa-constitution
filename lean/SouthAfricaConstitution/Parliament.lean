@@ -6199,6 +6199,40 @@ theorem section74_8_specific_province_approval_is_obligatory
     v.affectedProvinceApprovalObtained :=
   (h.2.2.2.2) ⟨hCategory, hTrigger, hSpecific⟩
 
+theorem section74_3_other_amendment_without_listed_trigger_does_not_require_ncop_approval
+    (v : ConstitutionalAmendmentVote)
+    (hCategory : v.category = .otherConstitutionalProvision)
+    (hNoTrigger : ¬ v.otherAmendmentNCOPApprovalTrigger) :
+    ¬ v.provinceApprovalRequired := by
+  simp [ConstitutionalAmendmentVote.provinceApprovalRequired,
+    hCategory, hNoTrigger]
+
+def section74_8_missing_affected_province_approval_countermodel :
+    ConstitutionalAmendmentVote where
+  category := .otherConstitutionalProvision
+  assemblyVotesFor := 2
+  assemblyTotalMembers := 3
+  provincesVotingFor := 6
+  totalProvinces := 9
+  amendmentRelatesToMatterAffectingNCOP := False
+  altersProvincialBoundaries := True
+  altersProvincialPowers := False
+  altersProvincialFunctions := False
+  altersProvincialInstitutions := False
+  amendsProvisionDealingSpecificallyWithProvincialMatter := False
+  concernsOnlySpecificProvinceOrProvinces := True
+  affectedProvinceApprovalObtained := False
+
+theorem section74_8_ncop_cannot_pass_without_affected_province_approval :
+    ¬ section74_8_missing_affected_province_approval_countermodel.valid := by
+  simp [ConstitutionalAmendmentVote.valid,
+    ConstitutionalAmendmentVote.assemblyThresholdMet,
+    ConstitutionalAmendmentVote.provinceApprovalRequired,
+    ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger,
+    ConstitutionalAmendmentVote.affectedProvinceApprovalRequired,
+    ConstitutionalAmendmentVote.provinceThresholdMet,
+    section74_8_missing_affected_province_approval_countermodel]
+
 /-- Section 74(3)(b): NCOP approval is required for specified amendments
 affecting the Council or provincial boundaries, powers, functions,
 institutions or provincial matters. -/
