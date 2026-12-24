@@ -5909,3 +5909,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Rebuilt `LanguageBoardMandate` so establishment by national legislation and both subsection (a)/(b) duties are linked without collapsing the distinct actions. Updated all eight section 6(5) audit rows, the Chapter 1 CI guard and all fourteen section 6 queue rows.
 - Code commit: `466818c5b327332fede0d9fb7e38a3a35fdc512d`; audit: `89fd0492cea8490844d74584f02e7fefc4fb56e2`; checker: `d128b82b857211a4a3af9b397d12a0b863d224ad`; queue: `3851104dbdb20b772a93ef62ab1fbdb0769f13c0`.
 - Section 6 remains PARTIAL/HISTORICAL_SOURCE_ONLY pending legal commencement resolution, current language-policy/statutory instruments, the factual classification of open language domains and evidence of actual Board/government performance. Exact-head whole-project CI is pending.
+
+
+## 24 December 2026 — Section 6(5) exact-head verification
+
+- Exact-head whole-project Lean CI and repository guards passed on `583bab4ba120a3d08f34ce4302a90f5955024208` (run `51574727263`). All 37 Lean targets built; the strengthened Chapter 1 checker validated the eight section 6(5) audit rows, amendment-transition trace, language-domain examples and the new distinct-duty proofs/countermodels. The generated coverage register/report and 1,550-row remediation queue also passed.
+- Audit/queue parity was independently checked after the section 3 and section 6 updates: 1,550 PARTIAL audit rows, 1,550 queue rows, zero mismatches and zero extra queue entries. Chapter 1 now has five MODELLED and nineteen PARTIAL rows.
