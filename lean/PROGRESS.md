@@ -5984,3 +5984,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 ## 24 December 2026 — Section 12 exact-head verification
 
 - Exact-head whole-project Lean CI and repository guards passed on `d3a62063cbba3f9a5e5223ba8dbc18351f9d8697` (run `51578780295`). All 37 Lean targets built; Chapter 2's 21 MODELLED/218 PARTIAL classification, all chapter audit guards, generated coverage report and 1,529-row remediation queue passed.
+
+
+## 24 December 2026 — Chapter 2, section 14: privacy source closure
+
+- Re-audited the umbrella privacy guarantee and all four express inclusions: person/home searches, property searches, seizure of possessions, and infringement of communications privacy. The Lean model links each protection to the umbrella right and to universal person-level entitlement, proves the four-item catalogue is duplicate-free and complete as a list of express inclusions, and expressly does not treat that list as exhaustive.
+- All five section 14 audit records are now MODELLED at source-bounded textual scope. The model does not infer that every search, seizure or communications interference is automatically unlawful. Warrant/authority requirements, reasonable expectation, statutory interception regimes, section 36, remedies, current law and factual application remain external.
+- Updated section 14 audit and coverage rows, Chapter 2 checker, aggregate coverage guard, report/generator, remediation queue and baseline documents. Chapter 2 now has 26 MODELLED and 213 PARTIAL records; aggregate baseline: 1,525 PARTIAL, 95 MODELLED and 80 UNASSESSED.
+- Audit: `c99e37421f345add4cc547aa629f1c020816632c`; coverage: `c93ff9b56cb49fe0495f8afe1bf96fed6f4edb95`; queue: `1d5137ec2cbfa675fe1bc7a08e3f5f100d8011e8`; Chapter 2 checker: `326860f6e825bb7cbffab30752a2839fef24f69b`; coverage checker: `488acc2fdcf67e2d38f0a7b4447b47f53304333d`; report generator: `61d2ce82754a31611fab00391a555e9b612169d0`; report: `3d600cecc451f5a440dd42e8469eeed784c62372`; status/Golden Path: `d1e6687d73d434512c4fe9fb56194b86e67c3960` and `8111c9a966dad0f4e5b0c093319c54b0da744976`.
+- Exact-head whole-project CI is pending.
