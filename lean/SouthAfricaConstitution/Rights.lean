@@ -2012,8 +2012,8 @@ theorem section37_6_late_notice_is_noncompliant :
     ¬ section37_6_late_notice_countermodel.compliant := by
   intro h
   have hValid := h True.intro
-  exact (by decide : ¬
-    section37_6_late_notice_countermodel.safeguards.valid) hValid
+  simp [EmergencyDetentionSafeguards.valid,
+    section37_6_late_notice_countermodel] at hValid
 
 /-- A further review may be sought once ten days have elapsed since the
 previous review; release remains mandatory unless continued detention is
@@ -2100,7 +2100,7 @@ theorem section37_8_exception_requires_binding_ihl_compliance
     (r : Section37DetentionRegime) (h : r.compliant)
     (hException : r.exceptionApplies) :
     r.applicableInternationalHumanitarianLawCompliedWith :=
-  (h.1 hException).1
+  h.1 hException
 
 theorem section37_8_nonqualifying_person_remains_under_six_and_seven
     (r : Section37DetentionRegime) (h : r.compliant)
