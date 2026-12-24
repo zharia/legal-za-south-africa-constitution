@@ -6553,3 +6553,5 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The full CI run caught three queue rows whose unresolved-gap text had drifted from their authoritative audit rows (sections 35(4), 35(5), and 36(2)). Synchronized the queue to the audit without changing model semantics or coverage classifications.
 - Queue correction: `d2a0a78122f02adabf05b5e14aac909f1374864e`; exact-head CI pending.
+
+- Proof repair: the first countermodel proof attempted to use `omega` without reducing the concrete structure fields, so Lean could not see the numeral inequality. Rewrote both contradiction proofs with explicit `norm_num` reduction of the validity predicate and countermodel. Repair commit: `84e0cbdc94c40271c323b91fca3bb7fd10b8816e`; exact-head CI pending.
