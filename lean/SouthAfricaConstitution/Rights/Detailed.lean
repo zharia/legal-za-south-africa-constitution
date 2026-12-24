@@ -3379,14 +3379,21 @@ theorem section25_universal_property_model_instantiates_compact_record
   intro hDeprivation
   exact right.protection person hDeprivation.1 hDeprivation.2
 
+/-- The five circumstances expressly enumerated in section 25(3), plus an
+open constructor for any additional circumstance that is relevant in a
+particular case. The word "including" makes the constitutional list
+illustrative rather than exhaustive. -/
 inductive CompensationCircumstance where
   | currentUse
   | historyOfAcquisitionAndUse
   | marketValue
   | directStateInvestmentAndSubsidy
   | purposeOfExpropriation
+  | otherRelevantCircumstance (description : String)
   deriving DecidableEq, Repr
 
+/-- This list contains exactly the five express examples in section 25(3);
+it is not the closed universe of all circumstances that may be relevant. -/
 def section25CompensationCircumstances : List CompensationCircumstance :=
   [ .currentUse, .historyOfAcquisitionAndUse, .marketValue
   , .directStateInvestmentAndSubsidy, .purposeOfExpropriation ]
@@ -3395,11 +3402,17 @@ theorem section25_compensation_catalogue_is_duplicate_free :
     section25CompensationCircumstances.Nodup := by
   decide
 
-theorem section25_every_compensation_constructor_is_listed :
-    ∀ circumstance : CompensationCircumstance,
-      circumstance ∈ section25CompensationCircumstances := by
-  intro circumstance
-  cases circumstance <;> simp [section25CompensationCircumstances]
+theorem section25_express_compensation_factors_are_listed :
+    section25CompensationCircumstances =
+      [ .currentUse, .historyOfAcquisitionAndUse, .marketValue
+      , .directStateInvestmentAndSubsidy, .purposeOfExpropriation ] := by
+  rfl
+
+theorem section25_additional_relevant_circumstances_remain_representable
+    (description : String) :
+    CompensationCircumstance.otherRelevantCircumstance description =
+      .otherRelevantCircumstance description := by
+  rfl
 
 structure PropertyExpropriation where
   expropriationOccurs : Prop
@@ -3409,10 +3422,9 @@ structure PropertyExpropriation where
   compensationAmountTimeAndMannerAgreedOrDecidedOrApprovedByCourt : Prop
   compensationJustAndEquitable : Prop
   equitableBalanceOfPublicAndAffectedInterests : Prop
-  /-- The relevant subset of the listed factors in this particular case.
-  The constitutional text requires all relevant circumstances to be taken
-  into account; it does not make every listed factor relevant in every case. -/
-  relevantListedCircumstances : List CompensationCircumstance
+  /-- Every circumstance found relevant in this particular case, including
+  additional circumstances beyond the five express examples. -/
+  relevantCircumstances : List CompensationCircumstance
   circumstancesTakenIntoAccount : List CompensationCircumstance
   relevantCircumstancesConsidered : Prop
 
@@ -3423,25 +3435,47 @@ def PropertyExpropriation.permitted (p : PropertyExpropriation) : Prop :=
     p.compensationAmountTimeAndMannerAgreedOrDecidedOrApprovedByCourt ∧
     p.compensationJustAndEquitable ∧
     p.equitableBalanceOfPublicAndAffectedInterests ∧
-    (∀ circumstance, circumstance ∈ p.relevantListedCircumstances →
+    (∀ circumstance, circumstance ∈ p.relevantCircumstances →
       circumstance ∈ p.circumstancesTakenIntoAccount) ∧
     p.relevantCircumstancesConsidered
 
-theorem expropriationConsidersEveryRelevantListedCompensationCircumstance
+theorem expropriationConsidersEveryRelevantCompensationCircumstance
     (p : PropertyExpropriation)
     (h : p.permitted)
     (hExpropriation : p.expropriationOccurs) :
-    ∀ circumstance, circumstance ∈ p.relevantListedCircumstances →
+    ∀ circumstance, circumstance ∈ p.relevantCircumstances →
       circumstance ∈ p.circumstancesTakenIntoAccount := by
   rcases h hExpropriation with
     ⟨_, _, _, _, _, _, hCircumstances, _⟩
   exact hCircumstances
 
+/-- Section 25(2)(a): an expropriation must be in terms of a law of general
+application and for a public purpose or in the public interest. -/
+theorem section25_2_1_expropriation_requires_general_law_and_public_purpose_or_interest
+    (p : PropertyExpropriation)
+    (h : p.permitted)
+    (hExpropriation : p.expropriationOccurs) :
+    p.lawOfGeneralApplication ∧ p.publicPurposeOrPublicInterest := by
+  rcases h hExpropriation with ⟨hLaw, hPurpose, _, _, _, _, _, _⟩
+  exact ⟨hLaw, hPurpose⟩
+
+/-- Section 25(2)(b): compensation must be payable, and its amount, time and
+manner of payment must have been agreed or judicially decided/approved. -/
+theorem section25_2_2_expropriation_requires_payable_compensation_and_authorised_determination
+    (p : PropertyExpropriation)
+    (h : p.permitted)
+    (hExpropriation : p.expropriationOccurs) :
+    p.compensationPayable ∧
+      p.compensationAmountTimeAndMannerAgreedOrDecidedOrApprovedByCourt := by
+  rcases h hExpropriation with ⟨_, _, hPayable, hDetermination, _, _, _, _⟩
+  exact ⟨hPayable, hDetermination⟩
+
 /-- Section 25(2): when an expropriation occurs, each constitutional
 condition is cumulative: general law, public purpose or public interest,
 payable compensation, an authorised determination of its amount/time/manner,
 and just-and-equitable compensation reflecting an equitable balance. All
-relevant circumstances must be considered. -/
+relevant circumstances, including any additional relevant factor, must be
+considered. -/
 theorem section25_2_expropriation_requires_full_constitutional_conditions
     (p : PropertyExpropriation)
     (h : p.permitted)
@@ -3459,7 +3493,7 @@ theorem section25_2_expropriation_requires_full_constitutional_conditions
 
 /-- Section 25(3): compensation is not merely a market-value calculation.
 The model requires just-and-equitable compensation and an equitable balance
-between public and affected interests, with every relevant listed factor
+between public and affected interests, with every relevant circumstance
 taken into account. -/
 theorem section25_3_compensation_requires_just_and_equitable_balance
     (p : PropertyExpropriation)
@@ -3467,11 +3501,53 @@ theorem section25_3_compensation_requires_just_and_equitable_balance
     (hExpropriation : p.expropriationOccurs) :
     p.compensationJustAndEquitable ∧
       p.equitableBalanceOfPublicAndAffectedInterests ∧
-      (∀ circumstance, circumstance ∈ p.relevantListedCircumstances →
+      (∀ circumstance, circumstance ∈ p.relevantCircumstances →
         circumstance ∈ p.circumstancesTakenIntoAccount) := by
   rcases h hExpropriation with
     ⟨_, _, _, _, hJust, hBalance, hFactors, _⟩
   exact ⟨hJust, hBalance, hFactors⟩
+
+/-- Each express section 25(3) example must be considered if it is relevant
+in the particular expropriation. -/
+theorem section25_3_current_use_is_considered_when_relevant
+    (p : PropertyExpropriation) (h : p.permitted)
+    (hExpropriation : p.expropriationOccurs)
+    (hRelevant : CompensationCircumstance.currentUse ∈ p.relevantCircumstances) :
+    CompensationCircumstance.currentUse ∈ p.circumstancesTakenIntoAccount :=
+  expropriationConsidersEveryRelevantCompensationCircumstance
+    p h hExpropriation .currentUse hRelevant
+
+theorem section25_3_history_of_acquisition_and_use_is_considered_when_relevant
+    (p : PropertyExpropriation) (h : p.permitted)
+    (hExpropriation : p.expropriationOccurs)
+    (hRelevant : CompensationCircumstance.historyOfAcquisitionAndUse ∈ p.relevantCircumstances) :
+    CompensationCircumstance.historyOfAcquisitionAndUse ∈ p.circumstancesTakenIntoAccount :=
+  expropriationConsidersEveryRelevantCompensationCircumstance
+    p h hExpropriation .historyOfAcquisitionAndUse hRelevant
+
+theorem section25_3_market_value_is_considered_when_relevant
+    (p : PropertyExpropriation) (h : p.permitted)
+    (hExpropriation : p.expropriationOccurs)
+    (hRelevant : CompensationCircumstance.marketValue ∈ p.relevantCircumstances) :
+    CompensationCircumstance.marketValue ∈ p.circumstancesTakenIntoAccount :=
+  expropriationConsidersEveryRelevantCompensationCircumstance
+    p h hExpropriation .marketValue hRelevant
+
+theorem section25_3_state_investment_and_subsidy_are_considered_when_relevant
+    (p : PropertyExpropriation) (h : p.permitted)
+    (hExpropriation : p.expropriationOccurs)
+    (hRelevant : CompensationCircumstance.directStateInvestmentAndSubsidy ∈ p.relevantCircumstances) :
+    CompensationCircumstance.directStateInvestmentAndSubsidy ∈ p.circumstancesTakenIntoAccount :=
+  expropriationConsidersEveryRelevantCompensationCircumstance
+    p h hExpropriation .directStateInvestmentAndSubsidy hRelevant
+
+theorem section25_3_purpose_of_expropriation_is_considered_when_relevant
+    (p : PropertyExpropriation) (h : p.permitted)
+    (hExpropriation : p.expropriationOccurs)
+    (hRelevant : CompensationCircumstance.purposeOfExpropriation ∈ p.relevantCircumstances) :
+    CompensationCircumstance.purposeOfExpropriation ∈ p.circumstancesTakenIntoAccount :=
+  expropriationConsidersEveryRelevantCompensationCircumstance
+    p h hExpropriation .purposeOfExpropriation hRelevant
 
 /-- Section 25(3) does not make every illustrative listed factor relevant
 in every expropriation. Relevance is assessed in the particular case. -/
@@ -3479,7 +3555,7 @@ theorem section25DoesNotRequireEveryListedFactorInEveryCase :
     ∃ p : PropertyExpropriation,
       p.permitted ∧
       (∀ circumstance, circumstance ∈ section25CompensationCircumstances →
-        circumstance ∉ p.relevantListedCircumstances) := by
+        circumstance ∉ p.relevantCircumstances) := by
   let p : PropertyExpropriation :=
     { expropriationOccurs := True
       lawOfGeneralApplication := True
@@ -3488,7 +3564,7 @@ theorem section25DoesNotRequireEveryListedFactorInEveryCase :
       compensationAmountTimeAndMannerAgreedOrDecidedOrApprovedByCourt := True
       compensationJustAndEquitable := True
       equitableBalanceOfPublicAndAffectedInterests := True
-      relevantListedCircumstances := []
+      relevantCircumstances := []
       circumstancesTakenIntoAccount := []
       relevantCircumstancesConsidered := True }
   refine ⟨p, ?_, ?_⟩
@@ -3496,18 +3572,17 @@ theorem section25DoesNotRequireEveryListedFactorInEveryCase :
   · intro circumstance hListed
     simp [p]
 
-/-- A non-vacuous section 25(3) countermodel: in a case where current
-use and market value are relevant, those factors are considered, while the
-remaining listed factors need not be treated as relevant merely because they
-appear in the constitutional list. -/
+/-- A non-vacuous section 25(3) witness: a non-empty proper subset of the
+five express examples is relevant in this case, and every relevant factor is
+considered. Additional non-enumerated circumstances remain representable. -/
 theorem section25_3_nonempty_proper_subset_of_relevant_factors_is_sufficient :
     ∃ p : PropertyExpropriation,
       p.permitted ∧
-      p.relevantListedCircumstances ≠ [] ∧
-      p.relevantListedCircumstances.length <
+      p.relevantCircumstances ≠ [] ∧
+      p.relevantCircumstances.length <
         section25CompensationCircumstances.length ∧
       (∀ circumstance,
-        circumstance ∈ p.relevantListedCircumstances →
+        circumstance ∈ p.relevantCircumstances →
         circumstance ∈ p.circumstancesTakenIntoAccount) := by
   let relevant : List CompensationCircumstance :=
     [.currentUse, .marketValue]
@@ -3519,7 +3594,7 @@ theorem section25_3_nonempty_proper_subset_of_relevant_factors_is_sufficient :
       compensationAmountTimeAndMannerAgreedOrDecidedOrApprovedByCourt := True
       compensationJustAndEquitable := True
       equitableBalanceOfPublicAndAffectedInterests := True
-      relevantListedCircumstances := relevant
+      relevantCircumstances := relevant
       circumstancesTakenIntoAccount := relevant
       relevantCircumstancesConsidered := True }
   refine ⟨p, ?_, ?_, ?_, ?_⟩
