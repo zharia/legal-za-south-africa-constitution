@@ -6930,3 +6930,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 ## Section 62(4) semantic correction
 
 - The earlier progress entry described the cessation model as a biconditional. That was an overstatement: section 62(4) says a delegate ceases if a listed ground occurs, but the model deliberately does not infer that the listed grounds exclude every other lawful cessation basis. The current Lean model correctly retains the one-way sufficient-condition rule and includes a countermodel showing that unlisted grounds are not excluded by this subsection alone. The Chapter 4 audit's section 62(4) rows likewise retain this open-world reading. Do not reintroduce an iff or treat the five grounds as exhaustive without a separate legal basis.
+
+
+## Section 63(1) audit declaration cleanup
+
+- The first checker run after the modal correction correctly rejected a stale audit reference to the superseded mandatory-duty theorem `section63_1_council_controls_sitting_calendar`. Removed that stale anchor from the section 63(1) audit and queue rows; the new discretion-specific theorem anchors remain. This was an audit metadata failure, not yet a verified Lean build.
+- Audit `f366d3ec74153ee8de9db776fc18515022e75b11`; queue `c22d457bf4c61862ff89de16c09b6cc43265d6de`. Exact-head CI pending.
