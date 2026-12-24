@@ -137,22 +137,67 @@ def PublicProtectorTenure.valid (t : PublicProtectorTenure) : Prop :=
   t.yearsInOffice = 7 ∧ t.nonRenewable
 
 structure PublicProtectorFunctions where
-  investigatesImproperStateOrPublicAdministrationConduct : Prop
-  reportsOnInvestigations : Prop
-  takesAppropriateRemedialAction : Prop
+  powerToInvestigateImproperStateOrPublicAdministrationConduct : Prop
+  powerToReportOnThatConduct : Prop
+  powerToTakeAppropriateRemedialAction : Prop
+  investigationActuallyOccurs : Prop
+  reportActuallyIssued : Prop
+  remedialActionActuallyTaken : Prop
   doesNotInvestigateCourtDecisions : Prop
   accessibleToAllPersonsAndCommunities : Prop
   reportsOpenToPublicUnlessExceptionalStatutoryConfidentiality : Prop
-  additionalNationalLegislationPowersProvided : Prop
+  nationalLegislationPrescribesAdditionalPowers : Prop
+  hasAdditionalPowersPrescribedByNationalLegislation : Prop
 
+/-- Section 182(1) vests powers in the Public Protector; it does not require
+every listed power to be exercised in every case. Accessibility and the
+public-report rule are separate continuing constraints. -/
 def PublicProtectorFunctions.compliant
     (p : PublicProtectorFunctions) : Prop :=
-  p.investigatesImproperStateOrPublicAdministrationConduct ∧
-  p.reportsOnInvestigations ∧ p.takesAppropriateRemedialAction ∧
+  p.powerToInvestigateImproperStateOrPublicAdministrationConduct ∧
+  p.powerToReportOnThatConduct ∧ p.powerToTakeAppropriateRemedialAction ∧
   p.doesNotInvestigateCourtDecisions ∧
   p.accessibleToAllPersonsAndCommunities ∧
-  p.reportsOpenToPublicUnlessExceptionalStatutoryConfidentiality ∧
-  p.additionalNationalLegislationPowersProvided
+  p.reportsOpenToPublicUnlessExceptionalStatutoryConfidentiality
+
+/-- Section 182(2): additional powers prescribed by national legislation
+attach when such legislation prescribes them; the Constitution does not
+require Parliament to prescribe additional powers in every instance. -/
+def PublicProtectorFunctions.additionalPowersRule
+    (p : PublicProtectorFunctions) : Prop :=
+  p.nationalLegislationPrescribesAdditionalPowers →
+    p.hasAdditionalPowersPrescribedByNationalLegislation
+
+theorem section182_additional_statutory_powers
+    (p : PublicProtectorFunctions)
+    (h : p.additionalPowersRule)
+    (hPrescribed : p.nationalLegislationPrescribesAdditionalPowers) :
+    p.hasAdditionalPowersPrescribedByNationalLegislation :=
+  h hPrescribed
+
+/-- The Public Protector may possess all three section 182(1) powers
+without investigating, reporting or taking remedial action in a particular
+represented case. -/
+def section182_powers_without_current_exercise : PublicProtectorFunctions where
+  powerToInvestigateImproperStateOrPublicAdministrationConduct := True
+  powerToReportOnThatConduct := True
+  powerToTakeAppropriateRemedialAction := True
+  investigationActuallyOccurs := False
+  reportActuallyIssued := False
+  remedialActionActuallyTaken := False
+  doesNotInvestigateCourtDecisions := True
+  accessibleToAllPersonsAndCommunities := True
+  reportsOpenToPublicUnlessExceptionalStatutoryConfidentiality := True
+  nationalLegislationPrescribesAdditionalPowers := False
+  hasAdditionalPowersPrescribedByNationalLegislation := False
+
+theorem section182_power_does_not_compel_exercise :
+    section182_powers_without_current_exercise.compliant ∧
+    ¬ section182_powers_without_current_exercise.investigationActuallyOccurs ∧
+    ¬ section182_powers_without_current_exercise.reportActuallyIssued ∧
+    ¬ section182_powers_without_current_exercise.remedialActionActuallyTaken := by
+  simp [PublicProtectorFunctions.compliant,
+    section182_powers_without_current_exercise]
 
 /-- Section 184(3): the annual human-rights information request covers seven
 specified socioeconomic and environmental rights. -/
@@ -390,8 +435,8 @@ theorem section181_independence_has_seven_guarantees
 
 theorem section182_three_core_functions
     (p : PublicProtectorFunctions) (h : p.compliant) :
-    p.investigatesImproperStateOrPublicAdministrationConduct ∧
-    p.reportsOnInvestigations ∧ p.takesAppropriateRemedialAction := by
+    p.powerToInvestigateImproperStateOrPublicAdministrationConduct ∧
+    p.powerToReportOnThatConduct ∧ p.powerToTakeAppropriateRemedialAction := by
   exact ⟨h.1, h.2.1, h.2.2.1⟩
 
 theorem section182_judicial_decisions_excluded
@@ -405,10 +450,7 @@ theorem section182_accessibility_and_public_reports
     p.reportsOpenToPublicUnlessExceptionalStatutoryConfidentiality := by
   exact ⟨h.2.2.2.2.1, h.2.2.2.2.2.1⟩
 
-theorem section182_additional_statutory_powers
-    (p : PublicProtectorFunctions) (h : p.compliant) :
-    p.additionalNationalLegislationPowersProvided := by
-  exact h.2.2.2.2.2.2
+
 
 theorem section183_seven_year_nonrenewable
     (t : PublicProtectorTenure) (h : t.valid) :
