@@ -448,7 +448,7 @@ theorem section182_accessibility_and_public_reports
     (p : PublicProtectorFunctions) (h : p.compliant) :
     p.accessibleToAllPersonsAndCommunities ∧
     p.reportsOpenToPublicUnlessExceptionalStatutoryConfidentiality := by
-  exact ⟨h.2.2.2.2.1, h.2.2.2.2.2.1⟩
+  exact ⟨h.2.2.2.2.1, h.2.2.2.2.2⟩
 
 
 
