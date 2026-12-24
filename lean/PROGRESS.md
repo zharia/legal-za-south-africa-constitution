@@ -5964,3 +5964,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated Chapter 2 audit, source coverage, checker, report/generator, remediation queue and baseline documents. Chapter 2 now has eleven MODELLED and 228 PARTIAL records; aggregate baseline: 1,540 PARTIAL, 80 MODELLED, 80 UNASSESSED.
 - Audit commits: `b34ad9939672c22587fbca0db8651f2ab399341b` and `4f4bec55d05307f8ae24f17c6c96818f61d3badf`; coverage: `dfe52c797dbd6c15a17fbbada0d4f7e5c6ee0ed2`; queue: `d5a007f802067283ff85a15ecba5cd31a5e35e61`; Chapter 2 checker: `f4a3451bf39089339325efff49d1cfd048d22a63`; coverage checker: `fd11080a987f68a95a7621226d83fef6279eb0c0`; report generator: `cae85efbfbcd4a413d0c67d8a8143326092aee0b`; report: `30cf345b470412cc9015c6c4662bf85f4ec76f19`; status/Golden Path: `8c33c5e75d90282cd326f0d9c0959c31f3e96a73` and `6514f9c0f8b274818aae4bec0e9211f5d1f46a5b`.
 - Exact-head whole-project CI is pending.
+
+
+## 24 December 2026 — Section 9 exact-head verification
+
+- Exact-head whole-project Lean CI and repository guards passed on `bc9c998a54369a0d368dc0c681f3924f4ca02ad8` (run `51578209642`). All 37 Lean targets built; Chapter 2's eleven MODELLED/228 PARTIAL classification passed; the canonical coverage report and 1,539-row remediation queue reproduced; and all chapter audit guards passed.
+- The first audit-guard run exposed missing section-level mapping notes on the revised subsection (3), (4) and (5) assessment descriptions. Those notes were restored without weakening the clause-specific evidence-bearing links; the subsequent exact-head run passed.
