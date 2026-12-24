@@ -6955,3 +6955,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The Chapter 4 checker explicitly requires section 67's unnumbered operative paragraph to remain in the Chapter 4 audit. Restored that record after the initial count cleanup. The aggregate clause-coverage checker now excludes only this identified section 67 record from the 1,579 numbered-clause count, while requiring it to appear exactly once; U027 and the unnumbered text register remain authoritative. The numbered remediation queue excludes it.
 - This preserves both requirements: 1,579 numbered clause spans across Chapters 1–14, plus one separately audited unnumbered section 67 paragraph. Audit row restored; aggregate checker commit `51f80a7244c3b7dd1fc9da3fad67233b97e416bd`. Exact-head CI pending.
+
+
+## Chapter 4 — section 64(6)–(7): optional presiding-officer powers
+
+- Section 64(6) now separates the Council's authority to remove the Chairperson or a Deputy Chairperson from the actual exercise of that authority. A constructive witness establishes that neither removal need occur for the constitutional permission to be correctly represented.
+- Section 64(7) already constrained any additional presiding-officer election to a delegate, Council rules/orders and an assistance function. Added a no-election witness to make clear that the power is permissive and its non-exercise is not a breach.
+- Updated clause audit and remediation queue for 64(6)–(7), and added checker guards requiring the permission/non-exercise proofs. Code `73950bf5ffeb3304ea4d0f927df9454cfd5a004e`; audit `cf3ca5bec6d3308059d7eb30edea2fbafce68258`; queue `ba9450e21e9d463b107b07bfa2152707559076f0`; checker `4b7f8a5e18bb3c35b6d77ff9d522d86ced4768fc`. Exact-head CI pending.
