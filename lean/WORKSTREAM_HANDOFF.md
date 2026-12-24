@@ -465,3 +465,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 76 mediation deadline corrected: no global ≤30-day cap; agreement must be within 30 days, while failure to agree by day 30 triggers lapse. Assembly-originated Bills under (1)(e) retain the two-thirds fallback; Council-originated Bills under (2)(e) lapse without that fallback. Added positive/negative witnesses and audit/queue/checker guards. Code `f83e7ef4efc49cf1ce2d6817f72f130e07d18694`; audit `8520d69deda5bf17646e4c2f59420121a9273232`; queue `9b25b4b24cbe1fd91c407ae1ac7e66d11c286b03`; checker `f72275ff3f350b747b97708c502c0fa1aad3b95c`. Exact-head CI pending.
+
+
+- Section 76 theorem syntax correction: both deadline theorem proofs now use explicit tactic mode (`by simpa`) rather than treating tactic syntax as a term. Code `15fda291874b666e98ead6bde0f52fd2607b1449`; exact-head CI pending.
