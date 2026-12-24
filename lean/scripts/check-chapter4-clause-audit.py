@@ -146,6 +146,13 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 42(6) must preserve mutually exclusive seat alternatives and both section 76 cross-references")
+        if row["section"] == "55" and row["clause_path"] in {"2.1", "2.2.2"}:
+            required_by_clause = {
+                "2.1": {"Section55AccountabilityAndOversight", "Section55AccountabilityAndOversight.compliant", "section55_2_a_every_national_executive_organ_accountable", "section55_2_a_missing_accountability_countermodel", "section55_2_a_every_national_executive_organ_must_be_accountable"},
+                "2.2.2": {"Section55AccountabilityAndOversight", "Section55AccountabilityAndOversight.compliant", "section55_2_b_every_organ_of_state_under_oversight", "section55_2_b_missing_organ_oversight_countermodel", "section55_2_b_every_organ_of_state_must_be_under_oversight"},
+            }
+            if not required_by_clause[row["clause_path"]].issubset(set(declarations)):
+                fail(f"line {line}: section 55 must universally cover the relevant executive organs and organs of state")
         if row["section"] == "53" and row["clause_path"] in {"1.1", "1.2", "1.3", "2", "2.2"}:
             required_by_clause = {
                 "1.1": {"section53_1_1_bill_quorum_below_majority_countermodel", "section53_1_1_bill_quorum_below_majority_is_invalid"},
