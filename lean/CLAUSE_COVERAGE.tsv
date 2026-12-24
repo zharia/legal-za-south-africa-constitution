@@ -113,10 +113,10 @@ clause	19	3.2	en/02.md	105	105	SouthAfricaConstitution/Rights.lean;Rights/Detail
 section	20		en/02.md	107	110	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; Citizenship	20
 clause	20	text	en/02.md	109	109	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	MODEL_SCOPE_RECONCILED	MODELLED	NOT_A_CURRENT_LAW_AUDIT	No citizen may be deprived of citizenship.	20
 section	21		en/02.md	111	117	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; Freedom of movement and residence	21
-clause	21	1	en/02.md	113	113	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	Everyone has the right to freedom of movement.	21
-clause	21	2	en/02.md	114	114	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	Everyone has the right to leave the Republic.	21
-clause	21	3	en/02.md	115	115	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	Every citizen has the right to enter, to remain in and to reside anywhere in, the Republic.	21
-clause	21	4	en/02.md	116	116	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	Every citizen has the right to a passport.	21
+clause	21	1	en/02.md	113	113	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	Everyone has the right to freedom of movement.	21
+clause	21	2	en/02.md	114	114	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	Everyone has the right to leave the Republic.	21
+clause	21	3	en/02.md	115	115	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	Every citizen has the right to enter, to remain in and to reside anywhere in, the Republic.	21
+clause	21	4	en/02.md	116	116	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	Every citizen has the right to a passport.	21
 section	22		en/02.md	118	121	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; Freedom of trade, occupation and profession	22
 clause	22	text	en/02.md	120	120	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	MODEL_SCOPE_RECONCILED	MODELLED	NOT_A_CURRENT_LAW_AUDIT	Every citizen has the right to choose their trade, occupation or profession freely. The practice of a trade, occupation or profession may be regulated by law.	22
 section	23		en/02.md	122	138	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; Labour relations	23
