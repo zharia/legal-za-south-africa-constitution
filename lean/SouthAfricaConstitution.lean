@@ -1086,7 +1086,9 @@ theorem section6_3_a_minimum_applies_to_each_government :
   intro h
   have hMinimum :=
     (h .gauteng).2.2.2.2.2.1
-  decide at hMinimum
+  change (1 : Nat) ≥ 2 at hMinimum
+  have hImpossible : ¬ (1 : Nat) ≥ 2 := by decide
+  exact hImpossible hMinimum
 
 
 /-- Section 6(4): each national/provincial government must regulate and
