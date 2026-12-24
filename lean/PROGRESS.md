@@ -7339,3 +7339,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added universal conditions semantics for every detained person, including sentenced prisoners. The model preserves dignity plus all listed minimums: opportunity for exercise, adequate accommodation and nutrition, reading material and medical treatment; State-expense qualifiers remain explicit. A countermodel rejects omission of the minimum package, and the theorem projections expose each listed minimum independently.
 - Added four distinct visitor categories—spouse/partner, next of kin, chosen religious counsellor and chosen medical practitioner. For each existing protected relationship, the detained person must be able both to communicate and to receive visits. Countermodels reject each access mode independently; a boundary witness does not invent a visitor relationship where none exists.
 - Updated the section 35(2)(e)–(f) audit/queue rows and Chapter 2 checker. Code: `36c8324d31afa9277a9ecc3219bf9efee5e1f192`; audit: `1f95fc77e074181be590890c61f48a2716c22aab`; queue: `36cd7fbe0f54fde5b622ad226fb72d2f50fd42f8`; checker: `ecb688c00e1f64e5ed4ec7de0517fa1e39659a03`. Exact-head CI pending.
+
+
+## Section 35(2)(c),(d),(f) audit-scope disclosure correction
+
+- The first run after adding the (e)–(f) models failed at the Chapter 2 audit scope guard. The (c), (d) and (f) clause assessments had not explicitly disclosed their continuing section-level model dependencies. Added that disclosure and synchronized all three queue rows. The Lean code was not changed.
+- Audit: `926588231cd393b54739062466ea8f34b595b530`; queue: `43b5cec910a8ccec743ab013fb9267c8033cb702`. The preceding run is a failure; exact-head CI pending.
