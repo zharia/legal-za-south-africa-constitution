@@ -5892,3 +5892,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated all five section 3 audit rows, strengthened the Chapter 1 CI checker to require the new pairwise theorems and countermodels, and synchronized the five section 3 remediation-queue rows.
 - Code commit: `a5be6fe845e27e4e2b44cfe40fa82d9febe36216`; audit: `b299d20dfc3b70033fb6f2d6e574437597cf3363`; checker: `5dd23624d6602b4c53bc177bb25694350b84faf9`; queue: `8ca7409f4d66b8c208b8b473fc8d2282b6543c1c`.
 - Section 3 remains PARTIAL/HISTORICAL_SOURCE_ONLY pending current citizenship legislation and amendment review, substantive interpretation of citizenship rights/duties, and factual application. Exact-head whole-project CI is pending.
+
+
+## 24 December 2026 — Section 3 exact-head verification
+
+- Exact-head whole-project Lean CI and repository guards passed on `70fe15fc994febd91cf2c1225a4e6e2d7e485aeb` (run `51574197285`). All 37 Lean targets built; the strengthened Chapter 1 audit validated the pairwise entitlement/duty theorems and their independent countermodels; source-register/report reproduction and the 1,550-row remediation queue passed.
+- The first guard attempt exposed an audit design issue: the broad `CitizenshipFramework.complete` conjunction must not stand in for clause-specific equality declarations. The audit now links only the exact fields and theorems for each clause, and the checker enforces that separation.
+- Section 3 remains PARTIAL/HISTORICAL_SOURCE_ONLY for the external citizenship-law, doctrinal and factual questions recorded in its audit; the constitutional equal-treatment structure is now represented pairwise rather than as unqualified Boolean flags.
