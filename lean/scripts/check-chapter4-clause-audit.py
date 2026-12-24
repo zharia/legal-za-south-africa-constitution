@@ -308,6 +308,16 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 65(1)(b) must count supporting provinces and enforce five votes")
+        if row["section"] == "65" and row["clause_path"] == "2":
+            required = {
+                "Section65UniversalDelegationAuthority",
+                "Section65UniversalDelegationAuthority.compliant",
+                "section65_2_every_provincial_delegation_has_uniform_vote_authority_route",
+                "section65_2_omitted_delegation_countermodel",
+                "section65_2_every_delegation_must_have_conferral_procedure",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 65(2) must cover every provincial delegation uniformly")
         if row["section"] == "66" and row["clause_path"] == "1":
             required = {
                 "Section66UniversalExecutiveParticipation",
