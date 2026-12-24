@@ -7097,3 +7097,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The first build of the new origin-sensitive outcome predicate found one surplus closing parenthesis in `Section76BillMediation.valid`. Removed it. The subsequent projection errors were parser fallout from that malformed definition; no legal rule was changed in this correction.
 - Corrective code commit: `24589b32efcb954760edc0369af45ae3b75b5d7d`. Exact-head CI pending; the prior outcome-model runs failed.
+
+
+## Section 76 outcome theorem proof correction
+
+- After the syntax repair, Lean showed that the origin-sensitive `outcomeRule` proposition must be simplified to its route-specific function before applying House-passage hypotheses. Rewrote the six route theorems to first derive an explicitly typed route proposition, then apply its relevant implication/conjunct. The constitutional predicates are unchanged.
+- Corrective code commit: `3b9088b432a8d40f69707cf7745df8fb6c62e3a5`. Exact-head CI pending; the earlier outcome theorem build failed.
