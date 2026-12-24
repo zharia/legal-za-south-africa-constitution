@@ -71,6 +71,18 @@ def main() -> None:
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
             fail(f"line {line}: operative rule and limitations are mandatory")
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
+        if row["section"] == "51" and row["clause_path"] == "2":
+            required = {
+                "Section51ExtraordinarySitting",
+                "Section51ExtraordinarySitting.valid",
+                "section51_2_presidential_extraordinary_sitting",
+                "section51_2_no_summons_countermodel",
+                "section51_2_nonexercise_is_permitted",
+                "section51_2_wrong_purpose_countermodel",
+                "section51_2_wrong_purpose_is_not_compliant",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 51(2) must preserve permissive authority and conditional exercise limits")
         if row["section"] == "50":
             required_by_clause = {
                 "1": {"Section50PresidentialDissolution.hasMajorityOfTotalMembership", "section50_1_majority_is_measured_against_total_membership", "section50_1_early_resolution_countermodel", "section50_1_half_membership_countermodel"},
