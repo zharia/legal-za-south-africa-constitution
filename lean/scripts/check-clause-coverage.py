@@ -225,7 +225,7 @@ def main() -> None:
         status: sum(row["semantic_assessment"] == status for row in clauses)
         for status in ("MODELLED", "PARTIAL", "UNASSESSED")
     }
-    expected_semantic_counts = {"MODELLED": 95, "PARTIAL": 1525, "UNASSESSED": 80}
+    expected_semantic_counts = {"MODELLED": 105, "PARTIAL": 1515, "UNASSESSED": 80}
     if semantic_counts != expected_semantic_counts:
         fail(f"clause semantic totals differ from the audited baseline: {semantic_counts}")
 
@@ -235,7 +235,7 @@ def main() -> None:
     print(
         f"Validated {len(sections)} section records and {len(clauses)} clause/text records; "
         f"{defective_headings} source-heading defects remain explicit. "
-        "Chapter 1: five modelled, 19 partial; Chapter 2: 213 partial, 26 modelled; Chapter 3: 22 partial; Chapter 4: 320 partial; Chapter 5: 97 partial; Chapter 6: 288 partial; Chapter 7: 103 partial; Chapter 8: 124 partial; Chapter 9: 84 partial; Chapter 10: 63 partial; Chapter 11: 72 partial; Chapter 12: 7 partial; Chapter 13: 112 partial; Chapter 14: 24 modelled; unnumbered text: 40 modelled, 1 partial, 80 unassessed."
+        "Chapter 1: five modelled, 19 partial; Chapter 2: 203 partial, 36 modelled; Chapter 3: 22 partial; Chapter 4: 320 partial; Chapter 5: 97 partial; Chapter 6: 288 partial; Chapter 7: 103 partial; Chapter 8: 124 partial; Chapter 9: 84 partial; Chapter 10: 63 partial; Chapter 11: 72 partial; Chapter 12: 7 partial; Chapter 13: 112 partial; Chapter 14: 24 modelled; unnumbered text: 40 modelled, 1 partial, 80 unassessed."
     )
 
 
