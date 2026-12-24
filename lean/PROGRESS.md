@@ -6059,3 +6059,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Reconciled the generator, generated coverage report, formalisation status and Golden Path baseline to the actual Chapter 2 audit and 1,700-record aggregate: 1,506 PARTIAL, 114 MODELLED and 80 UNASSESSED. Numbered chapter audits now total 1,505 PARTIAL and 74 MODELLED; the additional standalone unnumbered text records account for the aggregate difference. The records remain historical-source-only.
 - Generator: `f7ccb3b6d4199fae0a589016e224355099e316cd`; report: `7df32b2d55cabbc974d54238a6ec903a9fbcb81d`; formalisation status: `eb29466b7bc285526b8b040dbd7bee7c81ea37f6`; Golden Path: `95d492ff1851790a8520fef1843c41c1f9db4c44`.
 - Exact-head whole-project CI after this reconciliation is pending. The earlier successful section 6(3) code-head run remains `51579960299`; the section 6(2) increment is not yet claimed verified.
+
+
+## 24 December 2026 — Section 6(2) exact-head verification and report closure
+
+- Exact-head whole-project Lean CI and all repository guards passed on `8f13ebecdf8d98267f0ebb66dce176d3da233440` (run `51580995184`). All 37 Lean targets built, including the revised section 6(2) model; the 24-row Chapter 1 audit checker passed; all fourteen chapter audits validated; the 1,943-record canonical register reproduced; the amendment source manifest/replay and schedule/annexure guards passed; and the generated coverage report matched exactly.
+- The first attempt at the section 6(2) countermodel had a proof-term error; it was corrected by eliminating the explicit `true = false` witness. The next whole-project run then compiled all Lean modules but found a stale Chapter 2 table in `COVERAGE_REPORT.md` after the nine section 16 source records were formalised. The generator, report table, aggregate counts and baseline documents were reconciled before the successful exact-head run.
+- Final measured baseline at this verified head: 1,700 clause/text records = 1,506 PARTIAL, 114 MODELLED, 80 UNASSESSED. Numbered records: 1,505 PARTIAL and 74 MODELLED. Chapter 2: 45 MODELLED/194 PARTIAL. All records remain historical-source-only.
