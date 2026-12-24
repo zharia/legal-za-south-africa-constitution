@@ -90,6 +90,15 @@ def main() -> None:
             }
         if not required.issubset(set(declarations)):
             fail(f"line {line}: section 40 must preserve universal sphere relationships and both subsection (2) duties")
+        if row["section"] == "41" and row["clause_path"] == "4":
+            required = {
+                "DisputeRemittal.remittalReturnedToOrgansOfStateInvolved",
+                "section41_4_remittal_returns_to_organs_involved",
+                "section41_4_wrong_recipient_countermodel",
+                "section41_4_wrong_recipient_is_not_authorised",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 41(4) remittal must return the dispute to the organs of state involved")
         if row["section"] == "41":
             required = set()
             if row["clause_path"] == "1":
