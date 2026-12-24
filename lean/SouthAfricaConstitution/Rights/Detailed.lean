@@ -1908,25 +1908,28 @@ theorem section17_no_protected_assembly_interference_needs_no_section36_justific
     a.constitutionallyPermitted :=
   Or.inl hNoInterference
 
-/-- Section 19(1): the citizen's political-choice right and its
-independently protected examples. The examples are alternatives, not
-cumulative preconditions for exercising the right. -/
+/-- Section 19(1): the citizen's political-choice right and its four
+separately represented source alternatives. Participation in a party's
+activities and recruiting its members are independent alternatives within
+paragraph (b), not a single cumulative requirement. -/
 inductive PoliticalChoiceActivity where
   | formPoliticalParty
-  | participateOrRecruitForParty
+  | participateInPoliticalPartyActivities
+  | recruitMembersForPoliticalParty
   | campaignForPartyOrCause
   deriving DecidableEq, Repr
 
 def section19PoliticalChoiceActivities : List PoliticalChoiceActivity :=
-  [ .formPoliticalParty, .participateOrRecruitForParty
-  , .campaignForPartyOrCause ]
+  [ .formPoliticalParty, .participateInPoliticalPartyActivities
+  , .recruitMembersForPoliticalParty, .campaignForPartyOrCause ]
 
-theorem section19_has_three_listed_political_choice_activities :
-    section19PoliticalChoiceActivities.length = 3 := by rfl
+theorem section19_has_four_distinct_political_choice_alternatives :
+    section19PoliticalChoiceActivities.length = 4 ∧
+    section19PoliticalChoiceActivities.Nodup := by decide
 
 theorem section19_political_choice_catalogue_is_duplicate_free :
     section19PoliticalChoiceActivities.Nodup := by
-  decide
+  exact section19_has_four_distinct_political_choice_alternatives.2
 
 theorem section19_every_political_choice_constructor_is_listed :
     ∀ activity : PoliticalChoiceActivity,
@@ -1946,12 +1949,13 @@ def PoliticalChoiceActivity.parentRight
   .politicalChoice
 
 /-- Section 19(1): every citizen has the general freedom of political choice
-and each of the three expressly included political-choice entitlements. -/
+and each of the four separately represented activity entitlements. -/
 structure Section19PoliticalChoiceEntitlement (Person : Type) where
   citizen : Person → Prop
   freeToMakePoliticalChoices : Person → Prop
   mayFormPoliticalParty : Person → Prop
-  mayParticipateOrRecruitForPoliticalParty : Person → Prop
+  mayParticipateInPoliticalPartyActivities : Person → Prop
+  mayRecruitMembersForPoliticalParty : Person → Prop
   mayCampaignForPoliticalPartyOrCause : Person → Prop
 
 /-- Resolve each activity catalogue constructor to its corresponding
@@ -1960,7 +1964,8 @@ def Section19PoliticalChoiceEntitlement.includedActivity
     {Person : Type} (r : Section19PoliticalChoiceEntitlement Person) :
     PoliticalChoiceActivity → Person → Prop
   | .formPoliticalParty => r.mayFormPoliticalParty
-  | .participateOrRecruitForParty => r.mayParticipateOrRecruitForPoliticalParty
+  | .participateInPoliticalPartyActivities => r.mayParticipateInPoliticalPartyActivities
+  | .recruitMembersForPoliticalParty => r.mayRecruitMembersForPoliticalParty
   | .campaignForPartyOrCause => r.mayCampaignForPoliticalPartyOrCause
 
 theorem section19_all_listed_activities_belong_to_political_choice :
@@ -1974,7 +1979,8 @@ def Section19PoliticalChoiceEntitlement.guaranteed
   ∀ person, r.citizen person →
     r.freeToMakePoliticalChoices person ∧
     r.mayFormPoliticalParty person ∧
-    r.mayParticipateOrRecruitForPoliticalParty person ∧
+    r.mayParticipateInPoliticalPartyActivities person ∧
+    r.mayRecruitMembersForPoliticalParty person ∧
     r.mayCampaignForPoliticalPartyOrCause person
 
 theorem section19_every_citizen_is_free_to_make_political_choices
@@ -1991,19 +1997,26 @@ theorem section19_every_citizen_may_form_political_party
     r.mayFormPoliticalParty person :=
   (h person hCitizen).2.1
 
-theorem section19_every_citizen_may_participate_or_recruit_for_political_party
+theorem section19_every_citizen_may_participate_in_party_activities
     {Person : Type} (r : Section19PoliticalChoiceEntitlement Person)
     (person : Person) (hCitizen : r.citizen person)
     (h : r.guaranteed) :
-    r.mayParticipateOrRecruitForPoliticalParty person :=
+    r.mayParticipateInPoliticalPartyActivities person :=
   (h person hCitizen).2.2.1
+
+theorem section19_every_citizen_may_recruit_party_members
+    {Person : Type} (r : Section19PoliticalChoiceEntitlement Person)
+    (person : Person) (hCitizen : r.citizen person)
+    (h : r.guaranteed) :
+    r.mayRecruitMembersForPoliticalParty person :=
+  (h person hCitizen).2.2.2.1
 
 theorem section19_every_citizen_may_campaign_for_political_party_or_cause
     {Person : Type} (r : Section19PoliticalChoiceEntitlement Person)
     (person : Person) (hCitizen : r.citizen person)
     (h : r.guaranteed) :
     r.mayCampaignForPoliticalPartyOrCause person :=
-  (h person hCitizen).2.2.2
+  (h person hCitizen).2.2.2.2
 
 theorem section19_every_included_activity_is_guaranteed_to_each_citizen
     {Person : Type} (r : Section19PoliticalChoiceEntitlement Person)
@@ -2014,8 +2027,11 @@ theorem section19_every_included_activity_is_guaranteed_to_each_citizen
   cases activity with
   | formPoliticalParty =>
       exact section19_every_citizen_may_form_political_party r person hCitizen hGuaranteed
-  | participateOrRecruitForParty =>
-      exact section19_every_citizen_may_participate_or_recruit_for_political_party
+  | participateInPoliticalPartyActivities =>
+      exact section19_every_citizen_may_participate_in_party_activities
+        r person hCitizen hGuaranteed
+  | recruitMembersForPoliticalParty =>
+      exact section19_every_citizen_may_recruit_party_members
         r person hCitizen hGuaranteed
   | campaignForPartyOrCause =>
       exact section19_every_citizen_may_campaign_for_political_party_or_cause
