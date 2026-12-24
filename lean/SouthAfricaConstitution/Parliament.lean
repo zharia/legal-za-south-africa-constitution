@@ -281,6 +281,62 @@ theorem section46_2_formula_determines_assembly_size
     (f : Section46MembershipDeterminationFormula) (h : f.valid) :
     f.formulaDeterminesNumberOfAssemblyMembers := h.2
 
+/-- An operational representation of the statutory formula. Its input type
+is deliberately abstract: section 46(2) requires an Act to provide a formula,
+but this clause does not prescribe the formula's inputs or calculation. -/
+structure Section46OperationalMembershipFormula (Input : Type) where
+  enactedByActOfParliament : Prop
+  determinesMemberCount : Input → Nat
+
+structure Section46FormulaApplication (Input : Type) where
+  formula : Section46OperationalMembershipFormula Input
+  input : Input
+  composition : Section46NationalAssemblyComposition
+
+def Section46FormulaApplication.compliant
+    {Input : Type} (application : Section46FormulaApplication Input) : Prop :=
+  application.formula.enactedByActOfParliament ∧
+  application.formula.determinesMemberCount application.input =
+    application.composition.numberOfMembers ∧
+  application.composition.valid
+
+theorem section46_2_applied_formula_determines_actual_membership
+    {Input : Type} (application : Section46FormulaApplication Input)
+    (h : application.compliant) :
+    application.formula.determinesMemberCount application.input =
+      application.composition.numberOfMembers :=
+  h.2.1
+
+theorem section46_2_applied_formula_preserves_constitutional_membership_range
+    {Input : Type} (application : Section46FormulaApplication Input)
+    (h : application.compliant) :
+    350 ≤ application.formula.determinesMemberCount application.input ∧
+      application.formula.determinesMemberCount application.input ≤ 400 := by
+  rw [h.2.1]
+  exact ⟨h.2.2.1, h.2.2.2.1⟩
+
+/-- Countermodel: an Act-provided formula that returns 401 cannot be treated
+as a compliant application to a composition of 400 members. -/
+def section46_formula_mismatch_countermodel :
+    Section46FormulaApplication Unit where
+  formula :=
+    { enactedByActOfParliament := True
+      determinesMemberCount := fun _ => 401 }
+  input := ()
+  composition :=
+    { numberOfMembers := 400
+      womenAndMenElectedAsMembers := True
+      electoralSystemPrescribedByNationalLegislation := True
+      basedOnNationalCommonVotersRoll := True
+      minimumVotingAge := 18
+      generallyProportionalRepresentation := True }
+
+theorem section46_formula_mismatch_is_not_compliant :
+    ¬ section46_formula_mismatch_countermodel.compliant := by
+  intro h
+  have hMismatch : 401 = 400 := h.2.1
+  exact (by decide : ¬ (401 = 400)) hMismatch
+
 /-- Section 60: each province sends ten NCOP delegates, four special and six
 permanent. -/
 structure ProvincialDelegation where
