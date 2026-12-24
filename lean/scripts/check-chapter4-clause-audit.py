@@ -268,16 +268,35 @@ def main() -> None:
             }
             if not required_by_clause[row["clause_path"]].issubset(set(declarations)):
                 fail(f"line {line}: section 59 must preserve open-sitting and justified-exclusion safeguards")
-        if row["section"] == "58" and row["clause_path"] in {"1.2", "1.2.2"}:
+        if row["section"] == "58" and row["clause_path"] == "1.1":
             required = {
-                "Section58CausalImmunity",
-                "Section58CausalImmunity.compliant",
-                "section58_1_b_every_derivative_revelation_is_immune",
-                "section58_1_b_unprotected_derivative_revelation_countermodel",
-                "section58_1_b_derivative_revelation_must_be_immune",
+                "Section58ProtectedClasses",
+                "Section58UniversalSpeechEntitlement",
+                "Section58UniversalSpeechEntitlement.compliant",
+                "section58_1_a_every_protected_person_has_qualified_speech_freedom",
+                "section58_1_a_missing_deputy_minister_speech_countermodel",
+                "section58_1_a_every_deputy_minister_has_speech_freedom",
             }
             if not required.issubset(set(declarations)):
-                fail(f"line {line}: section 58 must preserve the causal immunity extension")
+                fail(f"line {line}: section 58(1)(a) must universally cover all three beneficiary classes")
+        if row["section"] == "58" and row["clause_path"] in {"1.2.1", "1.2.2"}:
+            required = {
+                "Section58ProtectedClasses",
+                "Section58UniversalCausalImmunity",
+                "Section58UniversalCausalImmunity.compliant",
+            }
+            if row["clause_path"] == "1.2.1":
+                required |= {"section58_1_b_every_protected_person_has_primary_immunity"}
+            if row["clause_path"] == "1.2.2":
+                required |= {
+                    "section58_1_b_every_protected_person_has_derivative_immunity",
+                    "section58_1_b_missing_deputy_minister_derivative_immunity_countermodel",
+                    "section58_1_b_every_deputy_minister_has_derivative_immunity",
+                    "section58_1_b_unprotected_derivative_revelation_countermodel",
+                    "section58_1_b_derivative_revelation_must_be_immune",
+                }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 58(1)(b) must universally cover every beneficiary and causal immunity category")
         if row["section"] == "57" and row["clause_path"] in {"2.2", "2.3", "2.4"}:
             required_by_clause = {
                 "2.2": {"Section57UniversalPartyGovernance", "Section57UniversalPartyGovernance.compliant", "section57_2_b_every_represented_minority_party_participates", "section57_2_b_missing_minority_participation_countermodel", "section57_2_b_omitting_minority_committee_participation_is_invalid"},
