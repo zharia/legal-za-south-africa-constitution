@@ -291,7 +291,7 @@ def main() -> None:
                     "section58_1_b_produced_material_receives_each_immunity",
                     "section58_1_b_submitted_material_receives_each_immunity",
                 }
-            if row["clause_path"] == "1.2.2":
+            if row["clause_path"] == "1.2.1":
                 required |= {"section58_1_b_every_protected_person_has_primary_immunity"}
             if row["clause_path"] == "1.2.2":
                 required |= {
