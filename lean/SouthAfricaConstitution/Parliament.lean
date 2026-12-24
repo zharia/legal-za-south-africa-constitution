@@ -3025,6 +3025,17 @@ theorem section53_1_1_bill_vote_majority_quorum
     (hex : ¬ q.constitutionProvidesOtherwise) :
     q.membersPresent * 2 > q.totalAssemblyMembers := h hex
 
+def section53_1_1_bill_quorum_below_majority_countermodel :
+    Section53BillVoteQuorum where
+  membersPresent := 50
+  totalAssemblyMembers := 100
+  constitutionProvidesOtherwise := False
+
+theorem section53_1_1_bill_quorum_below_majority_is_invalid :
+    ¬ section53_1_1_bill_quorum_below_majority_countermodel.valid := by
+  simp [Section53BillVoteQuorum.valid,
+    section53_1_1_bill_quorum_below_majority_countermodel]
+
 /-- Section 53(1)(b): absent a constitutional exception, at least one third
 of all members must be present before a vote on any other question. -/
 structure Section53OtherQuestionQuorum where
@@ -3042,6 +3053,17 @@ theorem section53_1_2_other_question_one_third_quorum
     (hex : ¬ q.constitutionProvidesOtherwise) :
     q.membersPresent * 3 ≥ q.totalAssemblyMembers := h hex
 
+def section53_1_2_other_quorum_below_one_third_countermodel :
+    Section53OtherQuestionQuorum where
+  membersPresent := 33
+  totalAssemblyMembers := 100
+  constitutionProvidesOtherwise := False
+
+theorem section53_1_2_other_quorum_below_one_third_is_invalid :
+    ¬ section53_1_2_other_quorum_below_one_third_countermodel.valid := by
+  simp [Section53OtherQuestionQuorum.valid,
+    section53_1_2_other_quorum_below_one_third_countermodel]
+
 /-- Section 53(1)(c): absent a constitutional exception, a majority of all
 votes cast decides the question. -/
 structure Section53MajorityOfVotesCast where
@@ -3058,6 +3080,17 @@ theorem section53_1_3_majority_of_votes_cast
     (v : Section53MajorityOfVotesCast) (h : v.valid)
     (hex : ¬ v.constitutionProvidesOtherwise) :
     v.votesFor * 2 > v.totalVotesCast := h hex
+
+def section53_1_3_equal_votes_countermodel :
+    Section53MajorityOfVotesCast where
+  votesFor := 50
+  totalVotesCast := 100
+  constitutionProvidesOtherwise := False
+
+theorem section53_1_3_equal_votes_do_not_form_majority :
+    ¬ section53_1_3_equal_votes_countermodel.valid := by
+  simp [Section53MajorityOfVotesCast.valid,
+    section53_1_3_equal_votes_countermodel]
 
 /-- Section 53(2): the presiding member must cast a deciding vote on a tie;
 a deliberative vote is permitted only on a question requiring at least
@@ -3093,6 +3126,23 @@ theorem section53_2_deliberative_vote_two_thirds_exception
     (hm : v.mayCastDeliberativeVote) :
     v.isPresidingMember ∧ v.questionRequiresAtLeastTwoThirdsSupport ∧
       v.supportingVotes * 3 ≥ v.totalAssemblyMembers * 2 := h.2.1 hm
+
+def section53_2_deliberative_vote_below_two_thirds_countermodel :
+    Section53PresidingMemberVote where
+  isPresidingMember := True
+  equalNumberOfVotesOnEachSide := False
+  mustCastDecidingVoteOnTie := False
+  mayCastDeliberativeVote := True
+  questionRequiresAtLeastTwoThirdsSupport := True
+  supportingVotes := 66
+  totalAssemblyMembers := 100
+  deliberativeVoteCast := False
+  noDeliberativeVoteOutsideTwoThirdsException := True
+
+theorem section53_2_deliberative_vote_below_two_thirds_is_invalid :
+    ¬ section53_2_deliberative_vote_below_two_thirds_countermodel.valid := by
+  simp [Section53PresidingMemberVote.valid,
+    section53_2_deliberative_vote_below_two_thirds_countermodel]
 
 /-- Legacy compatibility aggregate only. Section 54 source mapping uses
 `Section54NonMemberExecutiveParticipation`, which distinguishes the President,
