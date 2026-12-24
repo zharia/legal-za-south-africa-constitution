@@ -4625,6 +4625,40 @@ theorem section21_every_citizen_has_entry_residence_and_passport_rights
     r.everyCitizenMayEnterRemainAndReside person hCitizen
   exact ⟨hEnter, hRemain, hReside, r.everyCitizenHasPassportRight person hCitizen⟩
 
+theorem section21_everyone_has_freedom_of_movement
+    {Person : Type} (r : Section21MovementRights Person) (person : Person) :
+    r.mayMove person :=
+  r.everyoneMayMove person
+
+theorem section21_everyone_may_leave_the_republic
+    {Person : Type} (r : Section21MovementRights Person) (person : Person) :
+    r.mayLeaveRepublic person :=
+  r.everyoneMayLeaveRepublic person
+
+theorem section21_every_citizen_may_enter_the_republic
+    {Person : Type} (r : Section21MovementRights Person) (person : Person)
+    (hCitizen : r.isCitizen person) :
+    r.mayEnterRepublic person :=
+  (r.everyCitizenMayEnterRemainAndReside person hCitizen).1
+
+theorem section21_every_citizen_may_remain_in_the_republic
+    {Person : Type} (r : Section21MovementRights Person) (person : Person)
+    (hCitizen : r.isCitizen person) :
+    r.mayRemainInRepublic person :=
+  (r.everyCitizenMayEnterRemainAndReside person hCitizen).2.1
+
+theorem section21_every_citizen_may_reside_anywhere_in_the_republic
+    {Person : Type} (r : Section21MovementRights Person) (person : Person)
+    (hCitizen : r.isCitizen person) :
+    r.mayResideAnywhereInRepublic person :=
+  (r.everyCitizenMayEnterRemainAndReside person hCitizen).2.2
+
+theorem section21_every_citizen_has_right_to_a_passport
+    {Person : Type} (r : Section21MovementRights Person) (person : Person)
+    (hCitizen : r.isCitizen person) :
+    r.hasRightToPassport person :=
+  r.everyCitizenHasPassportRight person hCitizen
+
 
 /-! ## Section 22: freedom of trade, occupation and profession
 
