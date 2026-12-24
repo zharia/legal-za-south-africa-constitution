@@ -261,3 +261,9 @@ The Constitution is complete only when all operative constitutional text and sch
 
 - The section 6(2) quantified indigenous-language model and its countermodel now have a corrected contradiction proof. The first whole-project run built all 37 Lean targets, but the overall guard failed because the coverage generator still expected Chapter 2's former 36 MODELLED/203 PARTIAL split after section 16's nine source records were closed.
 - Generator, coverage report, FORMALIZATION_STATUS and GOLDEN_PATH have been reconciled to Chapter 2's 45 MODELLED/194 PARTIAL and aggregate 1,506 PARTIAL/114 MODELLED/80 UNASSESSED. See the dated progress entry for commit IDs. Exact-head CI after this reconciliation remains pending.
+
+
+## Section 6(2) exact-head result
+
+- Exact-head whole-project CI and all repository guards passed on `8f13ebecdf8d98267f0ebb66dce176d3da233440` (run `51580995184`). The corrected universal indigenous-language duty and countermodel compiled; all 37 Lean targets, fourteen chapter audit guards, amendment replay/source checks, schedule/annexure guards, canonical register and generated report passed.
+- The current aggregate baseline is 1,506 PARTIAL, 114 MODELLED and 80 UNASSESSED across 1,700 clause/text records. The numbered audit split is 1,505 PARTIAL and 74 MODELLED. Chapter 2's section 16 work is now included at 45 MODELLED/194 PARTIAL.
