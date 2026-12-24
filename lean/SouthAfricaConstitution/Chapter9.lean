@@ -596,6 +596,12 @@ theorem section184_mandatory_functions
     h.monitorsAndAssessesObservance := by
   exact ⟨proof.1, proof.2.1, proof.2.2.1⟩
 
+theorem section184_annual_state_information_request_is_mandatory
+    (h : SouthAfricanHumanRightsCommissionFunctions)
+    (proof : h.compliant) :
+    h.requestsAnnualStateInformationOnSection184Rights :=
+  proof.2.2.2.1
+
 theorem section184_seven_rights_information_categories :
     section184AnnualInformation.length = 7 := by rfl
 
