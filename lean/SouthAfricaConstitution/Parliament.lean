@@ -1800,6 +1800,20 @@ theorem section63_2_president_may_summon_extraordinary_sitting
     s.summonedByPresident ∧ s.mayBeSummonedAtAnyTime ∧ s.specialBusiness :=
   h summoned
 
+/-- The President's power to summon an extraordinary sitting is
+discretionary; the Constitution does not require the President to summon one. -/
+def section63_2_no_extraordinary_sitting_countermodel :
+    Section63ExtraordinarySitting where
+  extraordinarySittingSummoned := False
+  summonedByPresident := False
+  mayBeSummonedAtAnyTime := True
+  specialBusiness := True
+
+theorem section63_2_non_exercise_of_summoning_power_is_compliant :
+    section63_2_no_extraordinary_sitting_countermodel.valid := by
+  intro hSummoned
+  exact hSummoned
+
 theorem section63_3_offsite_sitting_requires_ground_and_rules
     (s : Section63OffsiteSitting) (h : s.valid)
     (offsite : s.sittingOutsideParliamentSeat) :
