@@ -5773,6 +5773,53 @@ theorem section35_1_b_notice_must_be_prompt :
   intro h
   exact (h () True.intro).2.2
 
+/-- Section 35(1)(c): compulsion is prohibited where the resulting
+confession or admission could be used in evidence against the arrested
+person. The model does not extend this clause to unrelated statements. -/
+structure Section35ArrestedCompulsionRule (Person : Type) where
+  arrestedForAllegedOffence : Person → Prop
+  compelledToMakeConfessionOrAdmission : Person → Prop
+  statementCouldBeUsedInEvidenceAgainstPerson : Person → Prop
+
+def Section35ArrestedCompulsionRule.compliant
+    {Person : Type} (r : Section35ArrestedCompulsionRule Person) : Prop :=
+  ∀ person, r.arrestedForAllegedOffence person →
+    ¬ (r.compelledToMakeConfessionOrAdmission person ∧
+      r.statementCouldBeUsedInEvidenceAgainstPerson person)
+
+theorem section35_1_c_no_compelled_usable_confession_or_admission
+    {Person : Type} (r : Section35ArrestedCompulsionRule Person)
+    (h : r.compliant) (person : Person)
+    (hArrested : r.arrestedForAllegedOffence person)
+    (hUsable : r.statementCouldBeUsedInEvidenceAgainstPerson person) :
+    ¬ r.compelledToMakeConfessionOrAdmission person := by
+  intro hCompelled
+  exact h person hArrested ⟨hCompelled, hUsable⟩
+
+def section35_1_c_compelled_usable_statement_countermodel :
+    Section35ArrestedCompulsionRule Unit where
+  arrestedForAllegedOffence := fun _ => True
+  compelledToMakeConfessionOrAdmission := fun _ => True
+  statementCouldBeUsedInEvidenceAgainstPerson := fun _ => True
+
+theorem section35_1_c_compulsion_of_usable_statement_is_prohibited :
+    ¬ section35_1_c_compelled_usable_statement_countermodel.compliant := by
+  intro h
+  exact h () True.intro ⟨True.intro, True.intro⟩
+
+/-- The constitutional prohibition is not modelled as a ban on every
+statement regardless of evidential use. -/
+def section35_1_c_nonusable_statement_countermodel :
+    Section35ArrestedCompulsionRule Unit where
+  arrestedForAllegedOffence := fun _ => True
+  compelledToMakeConfessionOrAdmission := fun _ => True
+  statementCouldBeUsedInEvidenceAgainstPerson := fun _ => False
+
+theorem section35_1_c_nonusable_statement_is_outside_this_prohibition :
+    section35_1_c_nonusable_statement_countermodel.compliant := by
+  intro person hArrested hProhibited
+  exact hProhibited.2
+
 theorem section35_every_detained_person_has_each_detention_right
     {Person : Type} (rights : Section35UniversalProceduralRights Person)
     (person : Person) (hDetained : rights.detained person)
