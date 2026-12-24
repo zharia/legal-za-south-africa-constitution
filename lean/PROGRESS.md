@@ -6613,3 +6613,17 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added projection theorems and countermodels for omitted minority committee participation, missing proportionate assistance and failure to recognise the largest opposition leader. Updated section 57(2)(b)–(d) audit/queue rows and Chapter 4 checker.
 - Rows remain PARTIAL/HISTORICAL_SOURCE_ONLY pending definitions and legal application of representation, minority status, largest opposition status, democratic consistency, assistance allocation, procedure and remedies.
 - Code commit: `ed8758403ae012143b9eb3962d73f56cff84d34e`; audit `e6e536325eb4d845b8c13fafe790109892b11a88`; queue `7e1d0bf620abe4fb861b75639207da8b9605aee2`; checker `c05b1d5556bd06566d6e67ecf76f218aa266e7ca`. Exact-head CI pending.
+
+
+## 24 December 2026 — Chapter 4, section 58(1)(b): causal derivative immunity
+
+- Added `Section58CausalImmunity` over an open material domain. Every statement, production or submission within Assembly/committee proceedings is protected against each specified category, and every item revealed as a result of such material receives the same protection. The three categories remain separate: civil/criminal proceedings, arrest/imprisonment and damages.
+- Added projection theorems and a two-item countermodel that protects the original parliamentary material but withholds protection from the resulting revelation. Updated section 58(1)(b) and (b)(ii) audit/queue rows and Chapter 4 checker.
+- Rows remain PARTIAL/HISTORICAL_SOURCE_ONLY pending the boundary of parliamentary proceedings/material, legal causation, beneficiary status, privilege limits, remedies, precedent and factual application.
+- Code commit: `6b71e0c809653e1520df147d85cc2bde34eddc03`; audit `39fa01c686ac04c370ccfaae7fb31f351fd36352`; queue `5653140b49a7c8de99e0618ed93c86258c4c5faf`; checker `65fb6e9dc6bb14ba2b5c8ccdc7c731e46669dae0`. Exact-head CI pending.
+
+## 24 December 2026 — Chapter 4 exact-head verification
+
+- Section 56 universal powers and bounded-compulsion tranche passed exact-head Lean CI at `c718e78b936bfd02056136f23f82a1e0f5762b33` (run `51637825983`).
+- Section 57 universal party guarantees passed exact-head Lean CI at `c05b1d5556bd06566d6e67ecf76f218aa266e7ca` (run `51638132274`).
+- Section 53 checker scope correction and section 55 universal accountability/oversight passes are recorded above. All subsequent edits still require exact-head verification.
