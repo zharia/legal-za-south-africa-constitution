@@ -362,3 +362,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 58 checker correction: the primary-immunity proof anchor is now required on clause 1.2.1, not derivative-revelation clause 1.2.2. Checker `00527c9191bac99aea299880551e1d0bd389aada`; exact-head CI pending.
+
+
+- Section 58(1)(b)(ii) audit/queue rows now include the missing protected-class and universal-compliance declaration anchors required by the checker. Audit `f8c687824583d065952edb4e0c6919ba495fa795`; queue `b8b2f4d01065978a4313e50688ac93c184e9b712`; exact-head CI pending.
