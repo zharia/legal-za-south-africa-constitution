@@ -1352,6 +1352,58 @@ theorem section38_no_appropriate_relief_without_constitutional_need
   intro hAppropriate
   exact hNotNecessary (hAppropriate hInfringement).1
 
+/-- An integrated section 38 enforcement case connects the grounded
+standing claim to the remedy assessment for that same alleged infringement
+or threat. This prevents a remedy predicate for one alleged violation from
+being attached to a different standing claim. -/
+structure Section38GroundedEnforcementCase (Actor : Type) where
+  claim : Section38GroundedEnforcementClaim Actor
+  remedy : Section38RemedyAssessment
+  remedyAssessesSameAllegation :
+    remedy.allegedInfringementOrThreat = claim.allegedInfringementOrThreat
+
+def Section38GroundedEnforcementCase.compliant
+    {Actor : Type} (c : Section38GroundedEnforcementCase Actor) : Prop :=
+  c.claim.mayApproachCourt ∧
+    c.remedyAssessesSameAllegation ∧
+    c.remedy.appropriate
+
+theorem section38_integrated_case_requires_grounded_standing
+    {Actor : Type} (c : Section38GroundedEnforcementCase Actor)
+    (h : c.compliant) :
+    c.claim.facts.establishes c.claim.standingBasis c.claim.actor :=
+  h.1.2.1
+
+theorem section38_integrated_case_requires_competent_court
+    {Actor : Type} (c : Section38GroundedEnforcementCase Actor)
+    (h : c.compliant) :
+    c.claim.competentCourtAvailable :=
+  h.1.2.2
+
+theorem section38_integrated_case_aligns_remedy_with_claim
+    {Actor : Type} (c : Section38GroundedEnforcementCase Actor)
+    (h : c.compliant) :
+    c.remedy.allegedInfringementOrThreat =
+      c.claim.allegedInfringementOrThreat :=
+  h.2.1
+
+theorem section38_integrated_case_requires_appropriate_relief
+    {Actor : Type} (c : Section38GroundedEnforcementCase Actor)
+    (h : c.compliant) :
+    c.remedy.appropriate :=
+  h.2.2
+
+theorem section38_integrated_remedy_requires_need_and_tailoring
+    {Actor : Type} (c : Section38GroundedEnforcementCase Actor)
+    (h : c.compliant)
+    (hAllegation : c.claim.allegedInfringementOrThreat) :
+    c.remedy.necessaryToProtectAndEnforceConstitution ∧
+      c.remedy.tailoredToCircumstancesOfCase := by
+  have hSame := c.remedyAssessesSameAllegation
+  have hRemedyTrigger : c.remedy.allegedInfringementOrThreat :=
+    hSame ▸ hAllegation
+  exact h.2.2 hRemedyTrigger
+
 /-! ## Section 39: interpretation and preservation of rights -/
 
 /-- Mandatory and permissive interpretive instructions in section 39(1). -/
