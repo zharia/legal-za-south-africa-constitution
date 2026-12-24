@@ -7870,19 +7870,25 @@ def Section78UniversalProvincialDelegation.compliant
     {Province Delegate : Type}
     (d : Section78UniversalProvincialDelegation Province Delegate) : Prop :=
   (∀ province, d.isProvincialDelegation province →
-    ∃! delegate, d.isNCOPRepresentative delegate ∧
-      d.designatedBy delegate province) ∧
+    ∃ delegate, d.isNCOPRepresentative delegate ∧
+      d.designatedBy delegate province ∧
+      ∀ other, d.isNCOPRepresentative other →
+        d.designatedBy other province → other = delegate) ∧
   (∀ delegate, d.isNCOPRepresentative delegate →
-    ∃! province, d.isProvincialDelegation province ∧
-      d.designatedBy delegate province)
+    ∃ province, d.isProvincialDelegation province ∧
+      d.designatedBy delegate province ∧
+      ∀ other, d.isProvincialDelegation other →
+        d.designatedBy delegate other → other = province)
 
 theorem section78_1_b_every_provincial_delegation_designates_exactly_one
     {Province Delegate : Type}
     (d : Section78UniversalProvincialDelegation Province Delegate)
     (h : d.compliant) (province : Province)
     (hp : d.isProvincialDelegation province) :
-    ∃! delegate, d.isNCOPRepresentative delegate ∧
-      d.designatedBy delegate province :=
+    ∃ delegate, d.isNCOPRepresentative delegate ∧
+      d.designatedBy delegate province ∧
+      ∀ other, d.isNCOPRepresentative other →
+        d.designatedBy other province → other = delegate :=
   h.1 province hp
 
 theorem section78_1_b_every_ncop_representative_has_exactly_one_province
@@ -7890,8 +7896,10 @@ theorem section78_1_b_every_ncop_representative_has_exactly_one_province
     (d : Section78UniversalProvincialDelegation Province Delegate)
     (h : d.compliant) (delegate : Delegate)
     (hd : d.isNCOPRepresentative delegate) :
-    ∃! province, d.isProvincialDelegation province ∧
-      d.designatedBy delegate province :=
+    ∃ province, d.isProvincialDelegation province ∧
+      d.designatedBy delegate province ∧
+      ∀ other, d.isProvincialDelegation other →
+        d.designatedBy delegate other → other = province :=
   h.2 delegate hd
 
 /-- Five supporters are required from each nine-member group. Four votes
