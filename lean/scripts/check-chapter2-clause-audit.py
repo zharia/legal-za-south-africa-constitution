@@ -88,6 +88,7 @@ def main() -> None:
                 or (row["section"] == "24" and row["clause_path"] in {"1", "1.1", "1.2", "1.2.1", "1.2.2", "1.2.3"})
                 or (row["section"] == "25" and row["clause_path"] in {"1", "2", "2.1", "2.2", "3", "3.1", "3.2", "3.3", "3.4", "3.5", "4", "4.1", "4.2", "5", "6", "7", "8", "9"})
                 or (row["section"] == "26" and row["clause_path"] in {"1", "2", "3"})
+                or (row["section"] == "27" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "2", "3"})
             )
             else "PARTIAL"
         )
@@ -226,6 +227,18 @@ def main() -> None:
         for field in ("operative_rule_assessment", "unresolved_gap"):
             if not row[field].strip():
                 fail(f"line {number}: {field} must not be empty")
+        if row["section"] == "27":
+            required_by_clause = {
+                "1": {"Section27UniversalSocialRightsEntitlement", "section27_every_person_has_core_access_rights", "section27_appropriate_social_assistance_is_conditional", "section27_everyone_universally_protected_from_refusal_of_emergency_treatment"},
+                "1.1": {"Section27UniversalSocialRightsEntitlement", "section27_every_person_has_access_to_healthcare_including_reproductive_care"},
+                "1.2": {"Section27UniversalSocialRightsEntitlement", "section27_every_person_has_access_to_sufficient_food", "section27_every_person_has_access_to_sufficient_water"},
+                "1.3": {"Section27UniversalSocialRightsEntitlement", "section27_every_person_has_access_to_social_security", "section27_appropriate_social_assistance_is_conditional"},
+                "2": {"SocialRightsGuarantee.complete", "section27_2_every_included_access_right_has_all_measure_requirements", "section27_2_each_core_access_right_has_progressive_measures", "section27_2_legislative_measures_are_required"},
+                "3": {"Section27UniversalSocialRightsEntitlement", "section27_everyone_universally_protected_from_refusal_of_emergency_treatment"},
+            }
+            required = required_by_clause[row["clause_path"]]
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 27 must preserve distinct universal access rights, conditional assistance, measure duties and emergency treatment")
         if row["section"] == "26":
             required_by_clause = {
                 "1": {"Section26UniversalHousingEntitlement", "section26_everyone_has_right_to_access_adequate_housing"},
@@ -296,13 +309,13 @@ def main() -> None:
                 }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 24 must preserve its universal rights, both measure forms and each distinct constitutional aim")
-        elif not (row["section"] in {"7", "19", "21", "23", "25", "26", "28"} or (row["section"] == "8" and row["clause_path"] in {"2", "3"})) and "section-level model links" not in row["operative_rule_assessment"].lower():
+        elif not (row["section"] in {"7", "19", "21", "23", "25", "26", "27", "28"} or (row["section"] == "8" and row["clause_path"] in {"2", "3"})) and "section-level model links" not in row["operative_rule_assessment"].lower():
             fail(f"line {number}: must disclose section-level (not clause-specific) mapping")
         if "clause-specific" not in row["unresolved_gap"].lower():
             fail(f"line {number}: must disclose clause-specific semantic gap")
     if seen != set(index_by_span):
         fail("audit does not cover the exact Chapter 2 source-index set")
-    print("Validated all 239 Chapter 2 source records: 101 MODELLED, 138 PARTIAL; all HISTORICAL_SOURCE_ONLY.")
+    print("Validated all 239 Chapter 2 source records: 107 MODELLED, 132 PARTIAL; all HISTORICAL_SOURCE_ONLY.")
 
 
 if __name__ == "__main__":
