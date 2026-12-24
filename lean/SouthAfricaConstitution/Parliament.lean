@@ -5905,6 +5905,86 @@ theorem section70_1_b_any_rules_made_must_have_all_five_due_regards
       r.regardPublicInvolvement :=
   h.2 hMade
 
+/-- Section 70(1)(a): authority to determine and control each of
+internal arrangements, proceedings and procedures is represented
+separately from its actual exercise. -/
+structure Section70InternalControlAuthority where
+  mayDetermineInternalArrangements : Prop
+  mayControlInternalArrangements : Prop
+  mayDetermineProceedings : Prop
+  mayControlProceedings : Prop
+  mayDetermineProcedures : Prop
+  mayControlProcedures : Prop
+
+def Section70InternalControlAuthority.compliant
+    (a : Section70InternalControlAuthority) : Prop :=
+  a.mayDetermineInternalArrangements ∧
+  a.mayControlInternalArrangements ∧
+  a.mayDetermineProceedings ∧
+  a.mayControlProceedings ∧
+  a.mayDetermineProcedures ∧
+  a.mayControlProcedures
+
+structure Section70InternalControlExercise where
+  authority : Section70InternalControlAuthority
+  determinesInternalArrangements : Prop
+  controlsInternalArrangements : Prop
+  determinesProceedings : Prop
+  controlsProceedings : Prop
+  determinesProcedures : Prop
+  controlsProcedures : Prop
+
+def Section70InternalControlExercise.valid
+    (e : Section70InternalControlExercise) : Prop :=
+  (e.determinesInternalArrangements →
+    e.authority.mayDetermineInternalArrangements) ∧
+  (e.controlsInternalArrangements →
+    e.authority.mayControlInternalArrangements) ∧
+  (e.determinesProceedings → e.authority.mayDetermineProceedings) ∧
+  (e.controlsProceedings → e.authority.mayControlProceedings) ∧
+  (e.determinesProcedures → e.authority.mayDetermineProcedures) ∧
+  (e.controlsProcedures → e.authority.mayControlProcedures)
+
+theorem section70_1_a_internal_control_authority_is_not_compulsory_exercise :
+    ∃ e : Section70InternalControlExercise,
+      e.authority.compliant ∧ e.valid ∧
+      ¬ e.determinesInternalArrangements ∧
+      ¬ e.controlsInternalArrangements ∧
+      ¬ e.determinesProceedings ∧
+      ¬ e.controlsProceedings ∧
+      ¬ e.determinesProcedures ∧
+      ¬ e.controlsProcedures := by
+  let authority : Section70InternalControlAuthority :=
+    { mayDetermineInternalArrangements := True
+      mayControlInternalArrangements := True
+      mayDetermineProceedings := True
+      mayControlProceedings := True
+      mayDetermineProcedures := True
+      mayControlProcedures := True }
+  refine ⟨
+    { authority := authority
+      determinesInternalArrangements := False
+      controlsInternalArrangements := False
+      determinesProceedings := False
+      controlsProceedings := False
+      determinesProcedures := False
+      controlsProcedures := False },
+    ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact ⟨True.intro, True.intro, True.intro, True.intro, True.intro, True.intro⟩
+  · exact ⟨
+      (fun _ => True.intro),
+      (fun _ => True.intro),
+      (fun _ => True.intro),
+      (fun _ => True.intro),
+      (fun _ => True.intro),
+      (fun _ => True.intro)⟩
+  · exact False.elim
+  · exact False.elim
+  · exact False.elim
+  · exact False.elim
+  · exact False.elim
+  · exact False.elim
+
 /-- Section 71: speech and proceeding-related immunity extend to delegates
 and the persons identified in sections 66 and 67. Additional privileges
 may be prescribed by national legislation; permanent-member remuneration
