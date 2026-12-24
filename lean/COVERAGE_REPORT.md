@@ -37,8 +37,8 @@ This report distinguishes source indexing from semantic legal review.
 
 | Status | Clause/text records |
 |---|---:|
-| MODELLED | 117 |
-| PARTIAL | 1,503 |
+| MODELLED | 125 |
+| PARTIAL | 1,495 |
 | UNASSESSED | 80 |
 
 ## Source mapping status
@@ -75,10 +75,10 @@ The five section 1 records are MODELLED at source-bounded textual scope: the Rep
 
 | Coverage class | Clauses |
 |---|---:|
-| Modelled | 48 |
-| Partially modelled | 191 |
+| Modelled | 56 |
+| Partially modelled | 183 |
 
-Forty-eight Chapter 2 records are MODELLED at source-bounded textual scope: sections 7(1)–(3), with section 7(2) represented as a total 108-pair conditional duty framework; section 8(1)–(4), including the section 8(3) court-application trigger, the mandatory paragraph (a) common-law response where legislation is insufficient and the permissive paragraph (b) section 36-constrained power; all five section 9 subsections; all ten section 12 source records; all five section 14 privacy records; all ten section 15 religious-freedom records; and all nine section 16 source records. Sections 7(2) and 8(2) keep actual contextual engagement, evidence sufficiency and case-specific applicability as external inputs rather than unassessed constitutional text. The other 191 Chapter 2 records remain PARTIAL pending clause-specific semantics, current-law amendment provenance and binding-precedent integration.
+Fifty-six Chapter 2 records are MODELLED at source-bounded textual scope: sections 7(1)–(3), with section 7(2) represented as a total 108-pair conditional duty framework; section 8(1)–(4), including the section 8(3) court-application trigger, the mandatory paragraph (a) common-law response where legislation is insufficient and the permissive paragraph (b) section 36-constrained power; all five section 9 subsections; all ten section 12 source records; all five section 14 privacy records; all ten section 15 religious-freedom records; all nine section 16 source records; and all eight section 19 political-rights records. Section 19(1)(b) separately represents participation in party activities and recruitment of party members; subsection (2) preserves the free/fair/regular election qualities; subsection (3) distinguishes adult-citizen voting, secret ballot, candidacy and conditional office-holding. Sections 7(2) and 8(2) keep actual contextual engagement, evidence sufficiency and case-specific applicability as external inputs rather than unassessed constitutional text. The other 183 Chapter 2 records remain PARTIAL pending clause-specific semantics, current-law amendment provenance and binding-precedent integration.
 
 ## Chapter 3 clause audit
 
@@ -176,15 +176,15 @@ Chapter 13 sections 213–230 are linked to the Finance model, covering the Nati
 | Partially modelled | 0 |
 | Unmodelled | 0 |
 
-The generated source register incorporates all fourteen clause audits. Chapter 1 has five MODELLED and 19 PARTIAL records; Chapter 2 has 48 MODELLED and 191 PARTIAL records; Chapters 3–13 retain 1,292 PARTIAL records; Chapter 14 has 24 MODELLED records. All remain HISTORICAL_SOURCE_ONLY and do not establish current law.
+The generated source register incorporates all fourteen clause audits. Chapter 1 has five MODELLED and 19 PARTIAL records; Chapter 2 has 56 MODELLED and 183 PARTIAL records; Chapters 3–13 retain 1,292 PARTIAL records; Chapter 14 has 24 MODELLED records. All remain HISTORICAL_SOURCE_ONLY and do not establish current law.
 
 ## Interpretation
 
 - The 1,700 clause/text records are a navigational index into the pinned English Markdown snapshot.
 - Generated clause paths are inferred from Markdown list indentation and have not been editorially validated.
 - A Lean module mapping is not proof that the clause's complete legal meaning is formalised.
-- The Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 7, Chapter 8, Chapter 9, Chapter 10, Chapter 11, Chapter 12, Chapter 13 and Chapter 14 audits classify 1,579 clauses: 1,502 PARTIAL and 77 MODELLED; 121 standalone unnumbered text records are 40 MODELLED, one PARTIAL and 80 UNASSESSED metadata/structural/superseded records; three additional unnumbered source markers overlap numbered clause-audit spans and are counted there.
-- The generated source register records 19 Chapter 1, 191 Chapter 2, 22 Chapter 3, 320 Chapter 4, 97 Chapter 5, 288 Chapter 6, 103 Chapter 7, 124 Chapter 8, 84 Chapter 9, 63 Chapter 10, 72 Chapter 11, seven Chapter 12 and 112 Chapter 13 clauses as PARTIAL, plus five Chapter 1, 48 Chapter 2 and 24 Chapter 14 clauses as MODELLED, all historical-source-only; 121 standalone unnumbered text records are 40 MODELLED, one PARTIAL and 80 UNASSESSED metadata/structural/superseded records; three additional unnumbered source markers overlap numbered clause-audit spans and are counted there.
+- The Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 7, Chapter 8, Chapter 9, Chapter 10, Chapter 11, Chapter 12, Chapter 13 and Chapter 14 audits classify 1,579 clauses: 1,494 PARTIAL and 85 MODELLED; 121 standalone unnumbered text records are 40 MODELLED, one PARTIAL and 80 UNASSESSED metadata/structural/superseded records; three additional unnumbered source markers overlap numbered clause-audit spans and are counted there.
+- The generated source register records 19 Chapter 1, 183 Chapter 2, 22 Chapter 3, 320 Chapter 4, 97 Chapter 5, 288 Chapter 6, 103 Chapter 7, 124 Chapter 8, 84 Chapter 9, 63 Chapter 10, 72 Chapter 11, seven Chapter 12 and 112 Chapter 13 clauses as PARTIAL, plus five Chapter 1, 56 Chapter 2 and 24 Chapter 14 clauses as MODELLED, all historical-source-only; 121 standalone unnumbered text records are 40 MODELLED, one PARTIAL and 80 UNASSESSED metadata/structural/superseded records; three additional unnumbered source markers overlap numbered clause-audit spans and are counted there.
 - The 46 targeted review-log entries record selected section-level model refinements only; they do not certify exhaustive review of every subsection or paragraph within those sections.
 - The 33 Bill of Rights entries, 13 Chapter 14 entries, and all fourteen clause audit files are explicitly HISTORICAL_SOURCE_ONLY; none establishes current-law currency or factual compliance.
 - Current-law verification, amendment/commencement analysis, binding precedent integration and independent legal review remain separate tasks.
