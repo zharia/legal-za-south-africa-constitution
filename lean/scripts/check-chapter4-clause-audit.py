@@ -169,6 +169,38 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 50 must preserve cumulative dissolution triggers and distinguish absent-trigger cases")
+        if row["section"] == "63" and row["clause_path"] == "1":
+            required = {
+                "Section63SittingSchedule",
+                "Section63SittingSchedule.valid",
+                "section63_1_council_has_sitting_calendar_discretion",
+                "section63_1_no_schedule_determination_countermodel",
+                "section63_1_non_exercise_of_discretion_is_compliant",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 63(1) must preserve discretionary, non-compulsory Council scheduling authority")
+        if row["section"] == "63" and row["clause_path"] == "2":
+            required = {
+                "Section63ExtraordinarySitting",
+                "Section63ExtraordinarySitting.valid",
+                "section63_2_president_may_summon_extraordinary_sitting",
+                "section63_2_no_extraordinary_sitting_countermodel",
+                "section63_2_non_exercise_of_summoning_power_is_compliant",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 63(2) must preserve discretionary presidential summoning authority")
+        if row["section"] == "63" and row["clause_path"] == "3":
+            required = {
+                "Section63UniversalOffsiteSitting",
+                "Section63UniversalOffsiteSitting.compliant",
+                "section63_3_every_offsite_sitting_has_ground_and_rule",
+                "section63_3_offsite_without_ground_countermodel",
+                "section63_3_offsite_without_ground_is_noncompliant",
+                "section63_3_offsite_without_rule_countermodel",
+                "section63_3_offsite_without_rule_is_noncompliant",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 63(3) must universally enforce the ground and Council-rules conditions")
         if row["section"] == "66" and row["clause_path"] == "1":
             required = {
                 "Section66UniversalExecutiveParticipation",
