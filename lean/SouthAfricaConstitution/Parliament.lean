@@ -5664,6 +5664,11 @@ theorem section72_1_b_refusal_or_removal_requires_appropriateness
     m.refusalOrRemovalIsAppropriate :=
   h.2.2 hKind
 
+theorem section72_1_b_every_access_measure_is_reasonable
+    (m : Section72AccessMeasure) (h : m.valid) :
+    m.measureIsReasonable :=
+  h.2.1
+
 def section72_1_b_unreasonable_access_measure_countermodel :
     Section72AccessMeasure where
   kind := .removePerson
