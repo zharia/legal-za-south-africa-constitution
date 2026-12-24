@@ -3782,6 +3782,14 @@ def HousingRight.guaranteed (r : HousingRight) : Prop :=
     r.allRelevantCircumstancesConsideredBeforeOrder) ∧
   r.noLegislationPermittingArbitraryEvictions
 
+theorem section26_2_requires_both_measure_forms_and_progressive_realisation
+    (r : HousingRight) (h : r.guaranteed) :
+    r.reasonableLegislativeMeasuresWithinAvailableResources ∧
+      r.reasonableOtherMeasuresWithinAvailableResources ∧
+      r.progressiveRealisation := by
+  rcases h with ⟨_, hLegislative, hOther, hProgressive, _, _⟩
+  exact ⟨hLegislative, hOther, hProgressive⟩
+
 theorem housingEvictionRequiresCourtOrderAndCircumstances
     (r : HousingRight)
     (h : r.guaranteed)
@@ -3790,6 +3798,70 @@ theorem housingEvictionRequiresCourtOrderAndCircumstances
       r.allRelevantCircumstancesConsideredBeforeOrder := by
   rcases h with ⟨_, _, _, _, hEvictionRules, _⟩
   exact hEvictionRules hEviction
+
+/-- Section 26(3) separately prohibits legislation permitting arbitrary
+evictions; this prohibition does not depend on an eviction occurring. -/
+theorem section26_3_no_legislation_may_permit_arbitrary_evictions
+    (r : HousingRight) (h : r.guaranteed) :
+    r.noLegislationPermittingArbitraryEvictions :=
+  h.2.2.2.2.2
+
+/-- Section 26(3): the court-order and prior-consideration safeguards apply
+when an eviction or demolition occurs. -/
+theorem section26_3_eviction_requires_court_order_and_all_relevant_circumstances
+    (r : HousingRight) (h : r.guaranteed)
+    (hEviction : r.evictionOrDemolitionOccurs) :
+    r.evictionOrDemolitionOnlyByCourtOrder ∧
+      r.allRelevantCircumstancesConsideredBeforeOrder :=
+  housingEvictionRequiresCourtOrderAndCircumstances r h hEviction
+
+/-- A housing model with an eviction or demolition but no court order
+violates section 26(3). -/
+def section26_3_omits_court_order : HousingRight where
+  accessToAdequateHousing := True
+  reasonableLegislativeMeasuresWithinAvailableResources := True
+  reasonableOtherMeasuresWithinAvailableResources := True
+  progressiveRealisation := True
+  evictionOrDemolitionOccurs := True
+  evictionOrDemolitionOnlyByCourtOrder := False
+  allRelevantCircumstancesConsideredBeforeOrder := True
+  noLegislationPermittingArbitraryEvictions := True
+
+theorem section26_3_court_order_is_required :
+    ¬ section26_3_omits_court_order.guaranteed := by
+  simp [HousingRight.guaranteed, section26_3_omits_court_order]
+
+/-- A housing model that omits prior consideration of all relevant
+circumstances violates section 26(3). -/
+def section26_3_omits_relevant_circumstances : HousingRight where
+  accessToAdequateHousing := True
+  reasonableLegislativeMeasuresWithinAvailableResources := True
+  reasonableOtherMeasuresWithinAvailableResources := True
+  progressiveRealisation := True
+  evictionOrDemolitionOccurs := True
+  evictionOrDemolitionOnlyByCourtOrder := True
+  allRelevantCircumstancesConsideredBeforeOrder := False
+  noLegislationPermittingArbitraryEvictions := True
+
+theorem section26_3_all_relevant_circumstances_are_required :
+    ¬ section26_3_omits_relevant_circumstances.guaranteed := by
+  simp [HousingRight.guaranteed, section26_3_omits_relevant_circumstances]
+
+/-- The statutory prohibition on arbitrary-eviction legislation is
+independent of whether an eviction is presently occurring. -/
+def section26_3_arbitrary_eviction_legislation_countermodel : HousingRight where
+  accessToAdequateHousing := True
+  reasonableLegislativeMeasuresWithinAvailableResources := True
+  reasonableOtherMeasuresWithinAvailableResources := True
+  progressiveRealisation := True
+  evictionOrDemolitionOccurs := False
+  evictionOrDemolitionOnlyByCourtOrder := True
+  allRelevantCircumstancesConsideredBeforeOrder := True
+  noLegislationPermittingArbitraryEvictions := False
+
+theorem section26_3_arbitrary_eviction_legislation_is_prohibited :
+    ¬ section26_3_arbitrary_eviction_legislation_countermodel.guaranteed := by
+  simp [HousingRight.guaranteed, section26_3_arbitrary_eviction_legislation_countermodel]
 
 /-- Section 26(1): every person has the right to access adequate housing. -/
 structure Section26UniversalHousingEntitlement (Person : Type) where
