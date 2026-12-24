@@ -7321,3 +7321,14 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a universal section 35(2)(a) model requiring every detained person, expressly including sentenced prisoners, to receive the reason for detention promptly. A countermodel rejects delayed notice to a sentenced prisoner.
 - Added a universal section 35(2)(b) model requiring every detained person, including sentenced prisoners, to be able to choose and consult a legal practitioner and to be informed promptly of that right. Separate countermodels reject denial of choice, denial of consultation and late information.
 - Updated the parent/subclause audit and queue rows and added Chapter 2 checker guards. Code: `041d2bd643665a54fd292ed9e7299f9f1f61740c`; audit: `b044f47e524cd31d892291f8c23d4fb590e2e46c`; queue: `df68144c14544692fc229af1217ce46661b8bc1c`; checker: `8f62c852085074ff1f08f035c12ab3b1b940c9a5`. Exact-head CI pending.
+
+
+## Section 35(2)(a)–(b) exact-head verification
+
+- Exact-head whole-project Lean CI passed on `8f62c852085074ff1f08f035c12ab3b1b940c9a5` (run `51688151527`). This verifies prompt detention-reason notice for detained persons including sentenced prisoners, and choice/consultation/prompt notice of legal-practitioner rights. The audit/queue/checker guard is included in the passing head.
+
+## Chapter 2 — section 35(2)(c)–(d): State-funded representation and detention challenge
+
+- Added universal conditional representation semantics: for every detained person (including sentenced prisoners), where substantial injustice would otherwise result, the State must assign a practitioner, bear the expense and give prompt notice of the conditional right. Independent countermodels reject omission of State assignment, State expense and prompt notice; a positive witness preserves the trigger as conditional.
+- Added universal section 35(2)(d) semantics: every detained person may personally challenge detention lawfulness before a court, and unlawful detention requires release. Separate countermodels reject denial of personal challenge and continued unlawful detention.
+- Updated the two clause audit/queue rows and Chapter 2 checker. Code: `7bef2bc0ab6135374ce1b10e7939b2c47d2e9bb0`; audit: `7161bca7dcc00f64d0090825c367e41424664690`; queue: `5e9dd992164ccda0b3758be1f29d83f11d4a1311`; checker: `82b76a1dfbb417b58d0644ddf624c97fbf12e189`. Exact-head CI pending.
