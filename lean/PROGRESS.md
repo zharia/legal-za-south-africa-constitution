@@ -5970,3 +5970,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - Exact-head whole-project Lean CI and repository guards passed on `bc9c998a54369a0d368dc0c681f3924f4ca02ad8` (run `51578209642`). All 37 Lean targets built; Chapter 2's eleven MODELLED/228 PARTIAL classification passed; the canonical coverage report and 1,539-row remediation queue reproduced; and all chapter audit guards passed.
 - The first audit-guard run exposed missing section-level mapping notes on the revised subsection (3), (4) and (5) assessment descriptions. Those notes were restored without weakening the clause-specific evidence-bearing links; the subsequent exact-head run passed.
+
+
+## 24 December 2026 — Chapter 2, section 12: freedom and security of the person
+
+- Re-audited the complete section 12 source span against the existing Lean models. All ten audit records are now MODELLED at source-bounded textual scope: the five section 12(1) protections (including separate arbitrary-deprivation, detention, public/private violence, torture and cruel/inhuman/degrading-treatment routes) and the three distinct section 12(2) bodily/reproductive/experimentation guarantees, with their subsection lead-ins.
+- The audit preserves the important boundaries: section 12(1)(c)'s positive protection against public/private violence is contextual; the model does not derive a case-specific protective duty merely from the text. Section 12(2)(c)'s informed-consent and research safeguards remain subject to current statutory/ethical instruments and factual proof. Section 37(5) non-derogability is not overgeneralised to all of section 12.
+- Updated all ten section 12 coverage rows, Chapter 2 classification guard, aggregate guard, generated coverage report/generator, remediation queue and baseline documents. Chapter 2 now has 21 MODELLED and 218 PARTIAL records; aggregate baseline: 1,530 PARTIAL, 90 MODELLED and 80 UNASSESSED.
+- Audit: `<pending>`; coverage register, queue, guards, report and baseline updates are recorded in the commits immediately preceding this entry.
+- Exact-head whole-project CI is pending.
