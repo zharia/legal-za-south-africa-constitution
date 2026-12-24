@@ -146,6 +146,16 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 42(6) must preserve mutually exclusive seat alternatives and both section 76 cross-references")
+        if row["section"] == "58" and row["clause_path"] in {"1.2", "1.2.2"}:
+            required = {
+                "Section58CausalImmunity",
+                "Section58CausalImmunity.compliant",
+                "section58_1_b_every_derivative_revelation_is_immune",
+                "section58_1_b_unprotected_derivative_revelation_countermodel",
+                "section58_1_b_derivative_revelation_must_be_immune",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 58 must preserve the causal immunity extension")
         if row["section"] == "57" and row["clause_path"] in {"2.2", "2.3", "2.4"}:
             required_by_clause = {
                 "2.2": {"Section57UniversalPartyGovernance", "Section57UniversalPartyGovernance.compliant", "section57_2_b_every_represented_minority_party_participates", "section57_2_b_missing_minority_participation_countermodel", "section57_2_b_omitting_minority_committee_participation_is_invalid"},
