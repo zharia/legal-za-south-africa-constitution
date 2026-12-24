@@ -7273,3 +7273,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The latest run progressed beyond section 3(2) and identified the same broad-conjunction mismatch on section 3(3): the audit correctly records the specific national-legislation duty and its acquisition/loss/restoration projections, while the checker still required `CitizenshipFramework.complete`. Removed that parent conjunction from the required declaration set; the explicit prohibition against substituting it remains.
 - Checker correction: `9d28510beac2a949d28c220d087b3c213e5f3427`. The preceding exact-head run failed at audit validation; exact-head CI pending.
+
+
+## Cross-chapter audit repair — section 35 parent-row scope
+
+- After Chapter 1 citizenship checks passed, CI reached the Chapter 2 audit and rejected the section 35(1) parent row because its assessment did not explicitly identify itself as a section-level catalogue mapping. Added the scope disclosure; no clause-level proof or operative rule was changed. Synchronized the queue row.
+- Audit: `6be23355864b8fd0e35f4c241ed30004cb62ca4a`; queue: `18a23174eaff3c1f45ceb934c52f171dc30e2d3e`. The prior run failed at audit validation; exact-head CI pending.
