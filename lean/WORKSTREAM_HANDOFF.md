@@ -1444,3 +1444,6 @@ Expected totals: Chapter 4 137 MODELLED / 183 PARTIAL across 320 numbered clause
 
 
 CI follow-up: the five-of-nine witness initially left the finite list's `Nodup` fact and the computed threshold inequality unsolved. Both proof scripts have been strengthened (range nodup simplification and arithmetic normalisation). Section 65(2) now also has a positive universal witness for a uniform Act of Parliament conferral procedure. Exact-head CI remains outstanding.
+
+
+Section 65(2) is now promoted to MODELLED; the class guard has been corrected to include it. The exact five-of-nine section 65(1) proof uses kernel reduction (`decide`) after CI showed `norm_num` was unavailable. Current inventory: Chapter 4 138 MODELLED / 182 PARTIAL; global 466 MODELLED / 1,154 PARTIAL / 80 UNASSESSED; 1153 PARTIAL queue entries. Latest exact-head CI pending; HISTORICAL_SOURCE_ONLY remains unchanged.
