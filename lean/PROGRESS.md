@@ -8805,3 +8805,12 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Promoted section 70(1)(b) to MODELLED; synchronised Chapter 4 source audit, coverage register, remediation queue, declaration/classification guards, semantic baseline, report generator and generated coverage report.
 - Updated expected inventory: Chapter 4 151 MODELLED / 169 PARTIAL; global 479 MODELLED / 1,141 PARTIAL / 80 UNASSESSED; remediation queue 1140 PARTIAL entries. All statuses remain HISTORICAL_SOURCE_ONLY.
 - Lean proof CI is being checked after correcting the public-involvement countermodel's conjunction projection. The previous full build succeeded; the remaining failure at that point was report-generator drift, now addressed in the generator.
+
+
+## 25 December 2026 — Section 70(2)(a), universal committee-rule dimensions
+
+- Strengthened the universal committee model with a positive witness and six independent omission theorems.
+- Every Council committee must have rules addressing establishment, composition, powers, functions, procedures and duration. The universal quantification is retained; the positive witness is illustrative, not a closed-world restriction on committee identity.
+- Promoted section 70(2)(a) to MODELLED and synchronised the source audit, clause coverage, remediation queue, Chapter 4 guard, semantic baseline, generator and coverage report.
+- Expected inventory: Chapter 4 152 MODELLED / 168 PARTIAL; global 480 MODELLED / 1,140 PARTIAL / 80 UNASSESSED; remediation queue 1139. All statuses remain HISTORICAL_SOURCE_ONLY.
+- Exact-head CI is being checked; the preceding section 70(1)(b) proof build completed successfully, with only a report-generator mismatch subsequently corrected.
