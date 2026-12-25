@@ -137,7 +137,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/04.md")
         if row["source_file"] != "en/04.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49"} else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49", "50"} else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: Chapter 4 coverage class differs from the source-bounded model status")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -1059,6 +1059,18 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"])
             if required is None or not required.issubset(set(declarations)):
                 fail(f"line {line}: section 47 clause lacks its distinct eligibility, exception, loss or vacancy rule and countermodel")
+        if row["section"] == "50":
+            required_by_clause = {
+                "1": {"Section50Complete", "Section50Complete.valid", "section50_complete_model_preserves_both_dissolution_routes", "section50_1_majority_after_three_years_requires_dissolution", "section50_1_dissolution_duty_cannot_be_omitted", "section50_2_thirtieth_day_requires_dissolution"},
+                "1.1": {"Section50PresidentialDissolution.hasMajorityOfTotalMembership", "section50_1_majority_is_measured_against_total_membership", "section50_1_half_membership_is_not_a_majority"},
+                "1.2": {"Section50PresidentialDissolutionClock.valid", "section50_1_exactly_three_years_requires_dissolution", "section50_1_two_years_does_not_trigger_dissolution"},
+                "2": {"Section50ActingPresidentDissolution.valid", "Section50ActingPresidentDissolutionClock.valid", "section50_2_vacancy_and_30_day_failure_require_dissolution", "section50_2_vacancy_alone_does_not_trigger_mandatory_dissolution", "section50_2_no_vacancy_does_not_trigger_dissolution", "section50_2_thirtieth_day_requires_dissolution", "section50_2_twenty_ninth_day_does_not_trigger_dissolution", "section50_2_dissolution_duty_cannot_be_omitted"},
+                "2.1": {"section50_2_no_vacancy_countermodel", "section50_2_no_vacancy_does_not_trigger_dissolution"},
+                "2.2": {"section50_2_twenty_ninth_day_countermodel", "section50_2_twenty_ninth_day_does_not_trigger_dissolution", "section50_2_thirtieth_day_witness", "section50_2_thirtieth_day_requires_dissolution"},
+            }
+            required = required_by_clause.get(row["clause_path"])
+            if required is None or not required.issubset(set(declarations)):
+                fail(f"line {line}: section 50 clause lacks its distinct dissolution trigger, majority or temporal-boundary proof")
         if row["section"] == "49":
             required_by_clause = {
                 "1": {"Section49AssemblyTerm.valid", "section49_1_term_is_five_years", "section49_four_year_term_is_invalid", "section49_five_year_term_is_valid", "Section49Complete", "section49_complete_model_preserves_all_four_subsections"},
@@ -1465,7 +1477,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 4 clause set, including section 48 text")
-    print("Validated all 320 Chapter 4 numbered clauses: 63 MODELLED, 257 PARTIAL; historical-source-only.")
+    print("Validated all 320 Chapter 4 numbered clauses: 69 MODELLED, 251 PARTIAL; historical-source-only.")
 
 
 if __name__ == "__main__":
