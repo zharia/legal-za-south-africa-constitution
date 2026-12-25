@@ -1061,3 +1061,8 @@ The parent section 35(1) source record is now MODELLED. The new theorem `section
 ## Next tranche — Section 36 proportionality framework
 
 Section 36(1), its five enumerated factor records, and section 36(2) are now MODELLED at source-bounded scope. The model requires all statutory assessment elements, includes each listed factor when relevant, permits additional relevant factors, and avoids treating irrelevant factors as automatic hurdles. The two alternative authorisation routes and the no-authority prohibition are preserved. The new theorem `section36_1_every_relevant_enumerated_factor_is_considered` is guarded by the Chapter 2 checker. Current baseline: 285 MODELLED / 1,335 PARTIAL / 80 UNASSESSED overall; 245 MODELLED / 1,334 PARTIAL numbered clauses; Chapter 2 216 MODELLED / 23 PARTIAL. Exact-head CI [7037](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51776381133) is pending. Case-specific proportionality, evidence and precedent remain open.
+
+
+## Next tranche — Section 38 standing-basis clauses
+
+All five section 38(1)(a)–(e) subclauses are now MODELLED at source-bounded scope. Each has a category-specific required-capacity projection and negative countermodel, plus a shared positive boundary witness showing that the basis can support an approach when its own facts, an alleged infringement/threat and competent-court access are established. Real standing thresholds, jurisdiction, procedure and remedial discretion remain external. Current baseline: 290 MODELLED / 1,330 PARTIAL / 80 UNASSESSED overall; 250 MODELLED / 1,329 PARTIAL numbered clauses; Chapter 2 221 MODELLED / 18 PARTIAL. Exact-head CI [7046](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51776898427) is pending.
