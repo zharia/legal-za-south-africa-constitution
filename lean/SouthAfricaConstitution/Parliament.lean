@@ -1998,6 +1998,68 @@ theorem section65_2_every_delegation_must_have_conferral_procedure :
   simp [Section65UniversalDelegationAuthority.compliant,
     section65_2_omitted_delegation_countermodel]
 
+/-- Section 65(1) decision framework. The ordinary nine-province,
+one-vote/five-vote rule applies only where no other constitutional
+provision governs. If a constitutional exception applies, the exceptional
+rule—not the ordinary threshold—is the relevant decision rule. -/
+structure Section65DecisionFramework (Province : Type) where
+  provinces : List Province
+  constitutionalExceptionApplies : Prop
+  exceptionalRuleSatisfied : Prop
+  voteCastThroughDelegationHead : Province → Prop
+  votesInFavour : Province → Bool
+
+def Section65DecisionFramework.ordinaryRuleCompliant
+    {Province : Type} (v : Section65DecisionFramework Province) : Prop :=
+  v.provinces.length = 9 ∧
+  v.provinces.Nodup ∧
+  (∀ province, province ∈ v.provinces →
+    v.voteCastThroughDelegationHead province)
+
+def Section65DecisionFramework.compliant
+    {Province : Type} (v : Section65DecisionFramework Province) : Prop :=
+  if v.constitutionalExceptionApplies then
+    v.exceptionalRuleSatisfied
+  else
+    v.ordinaryRuleCompliant
+
+def Section65DecisionFramework.questionAgreed
+    {Province : Type} (v : Section65DecisionFramework Province) : Prop :=
+  if v.constitutionalExceptionApplies then
+    v.exceptionalRuleSatisfied
+  else
+    v.ordinaryRuleCompliant ∧
+      (v.provinces.filter v.votesInFavour).length ≥ 5
+
+theorem section65_1_exception_uses_constitutional_rule
+    {Province : Type} (v : Section65DecisionFramework Province)
+    (hException : v.constitutionalExceptionApplies)
+    (h : v.compliant) :
+    v.exceptionalRuleSatisfied := by
+  simpa [Section65DecisionFramework.compliant, hException] using h
+
+theorem section65_1_ordinary_rule_requires_five_votes
+    {Province : Type} (v : Section65DecisionFramework Province)
+    (hNoException : ¬ v.constitutionalExceptionApplies)
+    (h : v.questionAgreed) :
+    (v.provinces.filter v.votesInFavour).length ≥ 5 := by
+  simpa [Section65DecisionFramework.questionAgreed, hNoException] using h.2
+
+/-- Countermodel: the ordinary five-province threshold is not imposed
+where another constitutional decision rule expressly governs. -/
+def section65_1_constitutional_exception_countermodel :
+    Section65DecisionFramework Nat where
+  provinces := []
+  constitutionalExceptionApplies := True
+  exceptionalRuleSatisfied := True
+  voteCastThroughDelegationHead := fun _ => False
+  votesInFavour := fun _ => false
+
+theorem section65_1_exception_does_not_require_ordinary_five_vote_rule :
+    section65_1_constitutional_exception_countermodel.questionAgreed := by
+  simp [Section65DecisionFramework.questionAgreed,
+    section65_1_constitutional_exception_countermodel]
+
 /-- Universal section 65(1) voting model. The finite provincial
 universe is explicit, duplicate provinces are excluded, every province's
 single vote is cast through its delegation head, and the supporting vote
