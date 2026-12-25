@@ -8614,3 +8614,6 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 
 
 - Second report reproducibility run confirmed the remaining mismatch was confined to the interpretation footer: the generator had been corrected to 1,162 PARTIAL / 458 MODELLED and Chapter 4 190 PARTIAL / 130 MODELLED, while the checked-in report still carried the older 1,211/368 and 269/67 values. Corrected both footer lines. Exact-head CI pending.
+
+
+- The next exact-head run confirmed coverage-report reproducibility and passed the full Chapter 4 audit; it then exposed declaration-trace drift in the remediation queue for section 61(2). Synchronized the queue's existing declaration list with the audit row's three paragraph-(b) source-gap declarations. The section remains PARTIAL. Exact-head CI pending.
