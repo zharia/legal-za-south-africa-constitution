@@ -4426,6 +4426,90 @@ theorem section48_late_oath_is_not_compliant :
   simp [Section48AssemblyMemberOath.valid,
     section48_late_oath_countermodel] at hMember
 
+/-- Countermodel: neither the oath nor the affirmation contains both
+required declarations. -/
+def section48_incomplete_declarations_countermodel :
+    Section48UniversalAssemblyOath Unit where
+  oathFor := fun _ =>
+    { beginsPerformingAssemblyFunctions := True
+      oathOrAffirmationTime := 0
+      firstAssemblyFunctionTime := 1
+      swearsFaithfulnessToRepublic := True
+      swearsObedienceToConstitution := False
+      affirmsFaithfulnessToRepublic := False
+      affirmsObedienceToConstitution := True
+      inAccordanceWithSchedule2 := True }
+
+theorem section48_both_declarations_are_required :
+    ¬ section48_incomplete_declarations_countermodel.compliant := by
+  intro h
+  have hMember := h ()
+  simp [Section48AssemblyMemberOath.valid,
+    section48_incomplete_declarations_countermodel] at hMember
+
+/-- Countermodel: a declaration outside the prescribed Schedule 2 form
+does not satisfy the constitutional oath/affirmation requirement. -/
+def section48_wrong_schedule_form_countermodel :
+    Section48UniversalAssemblyOath Unit where
+  oathFor := fun _ =>
+    { beginsPerformingAssemblyFunctions := True
+      oathOrAffirmationTime := 0
+      firstAssemblyFunctionTime := 1
+      swearsFaithfulnessToRepublic := True
+      swearsObedienceToConstitution := True
+      affirmsFaithfulnessToRepublic := False
+      affirmsObedienceToConstitution := False
+      inAccordanceWithSchedule2 := False }
+
+theorem section48_schedule2_conformity_is_required :
+    ¬ section48_wrong_schedule_form_countermodel.compliant := by
+  intro h
+  have hMember := h ()
+  simp [Section48AssemblyMemberOath.valid,
+    section48_wrong_schedule_form_countermodel] at hMember
+
+/-- Positive witness: a complete oath in accordance with Schedule 2,
+taken before functions begin, satisfies the universal source model. -/
+def section48_compliant_oath_witness :
+    Section48UniversalAssemblyOath Unit where
+  oathFor := fun _ =>
+    { beginsPerformingAssemblyFunctions := True
+      oathOrAffirmationTime := 0
+      firstAssemblyFunctionTime := 1
+      swearsFaithfulnessToRepublic := True
+      swearsObedienceToConstitution := True
+      affirmsFaithfulnessToRepublic := False
+      affirmsObedienceToConstitution := False
+      inAccordanceWithSchedule2 := True }
+
+theorem section48_compliant_oath_witness_is_compliant :
+    section48_compliant_oath_witness.compliant := by
+  intro member
+  simp [Section48UniversalAssemblyOath.compliant,
+    Section48AssemblyMemberOath.valid,
+    section48_compliant_oath_witness]
+
+/-- Positive witness: a complete affirmation is an alternative to the
+oath, provided both declarations and Schedule 2 conformity are present. -/
+def section48_compliant_affirmation_witness :
+    Section48UniversalAssemblyOath Unit where
+  oathFor := fun _ =>
+    { beginsPerformingAssemblyFunctions := True
+      oathOrAffirmationTime := 0
+      firstAssemblyFunctionTime := 1
+      swearsFaithfulnessToRepublic := False
+      swearsObedienceToConstitution := False
+      affirmsFaithfulnessToRepublic := True
+      affirmsObedienceToConstitution := True
+      inAccordanceWithSchedule2 := True }
+
+theorem section48_compliant_affirmation_witness_is_compliant :
+    section48_compliant_affirmation_witness.compliant := by
+  intro member
+  simp [Section48UniversalAssemblyOath.compliant,
+    Section48AssemblyMemberOath.valid,
+    section48_compliant_affirmation_witness]
+
 /-- Section 49(1): five-year Assembly term. -/
 structure Section49AssemblyTerm where
   termYears : Nat
