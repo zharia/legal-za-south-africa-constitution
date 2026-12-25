@@ -1146,3 +1146,12 @@ Exact-head workflow [7129](https://github.com/zharia/legal-za-south-africa-const
 Section 6(4) is MODELLED at source-bounded scope. Both legislative and other measures are required for every national/provincial-government and official-language pair; the subsection (2) duty is preserved; and parity of esteem and equitable treatment apply to every official language. Separate countermodels reject omission of each of the four substantive requirements. Audit, source register, queue, checker and report are synchronised.
 
 Current inventory: 306 MODELLED / 1,314 PARTIAL / 80 UNASSESSED; 266 MODELLED / 1,313 PARTIAL numbered clauses; Chapter 1 16 MODELLED / 8 PARTIAL. Run exact-head CI. Remaining Chapter 1 source work includes section 6(5), especially the Eighteenth Amendment's replacement of the former sign-language limb.
+
+
+## Verified repository state — 25 December 2026
+
+The live head at the time of this audit was `3eba7c6fb42a034554375b5bc8ee49b40d63283b`. Exact-head Lean workflow [7141](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51791347367) passed all 37 targets and all repository guards. The generated coverage report reproduced exactly; the remediation queue matched the audits at 1,313 numbered PARTIAL provisions.
+
+Correct baseline: 1,700 clause/text records = 306 MODELLED, 1,314 PARTIAL, 80 UNASSESSED. Numbered clauses = 266 MODELLED / 1,313 PARTIAL. Standalone unnumbered records = 40 MODELLED / one PARTIAL / 80 UNASSESSED. Chapter 1 = 16/8; Chapter 2 = 226/13; Chapters 3–13 = 1,292 PARTIAL; Chapter 14 = 24 MODELLED. All classifications remain HISTORICAL_SOURCE_ONLY.
+
+**Next task: section 6(5), then continue canonical order.** Its duty model and omission witnesses already exist, but it remains PARTIAL pending the source/amendment/commencement reconciliation. Do not infer the commencement date from the proclamation signature or Gazette publication without resolving the legal effect. The full formalisation remains open: 1,313 numbered PARTIAL clauses, one PARTIAL standalone unnumbered span, amendment-to-declaration concordance, schedules/annexures, current-law reconciliation, precedent integration and independent legal review remain.
