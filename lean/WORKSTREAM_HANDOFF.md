@@ -1200,3 +1200,12 @@ Section 47's four subsection models are now composed without collapsing their di
 Workflow [7219](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51806226305) passed the Lean additions. The audit, source register, remediation queue, Chapter 4 guard, global coverage guard, generator and report have now been synchronized; the new exact-head workflow must pass before calling this milestone verified.
 
 Expected baseline: 387 MODELLED / 1,233 PARTIAL / 80 UNASSESSED overall; 347 MODELLED / 1,232 PARTIAL numbered clauses; Chapter 4 59 MODELLED / 261 PARTIAL; 1,232 numbered PARTIAL remediation entries. All classifications remain HISTORICAL_SOURCE_ONLY. Next: section 48.
+
+
+## Verified milestone — Section 47 and active section 48 proof work
+
+Exact-head workflow [7228](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51806803622) passed on the synchronized section 47 audit head. All 37 Lean targets, fourteen chapter audits, the 320-row Chapter 4 audit, coverage-report reproducibility and exact remediation-queue parity passed. Section 47's 14 numbered records are MODELLED at source-bounded scope; all remain HISTORICAL_SOURCE_ONLY.
+
+Section 48 is an unnumbered operative text record and remains classified MODELLED in the source register. Its Lean model now includes separate positive witnesses for the oath and affirmation alternatives, and countermodels for incomplete declarations, non-Schedule-2 form and late oath. Workflow [7229](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51806966893) must pass before these latest proofs are treated as verified.
+
+Current baseline: 387 MODELLED / 1,233 PARTIAL / 80 UNASSESSED overall; 347 MODELLED / 1,232 PARTIAL numbered clauses; Chapter 4 59 MODELLED / 261 PARTIAL. Next numbered unit: section 49.
