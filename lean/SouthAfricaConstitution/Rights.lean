@@ -2029,6 +2029,38 @@ def EmergencyJudicialReview.withinSection37Three
     (r : EmergencyJudicialReview) : Prop :=
   r.courtIsCompetent ∧ r.courtMayDetermineValidity
 
+/-- Universal section 37(3) jurisdiction: every competent court may
+determine the validity of each of the three enumerated emergency matters. -/
+structure Section37UniversalEmergencyJudicialReview (Court : Type) where
+  isCompetentCourt : Court → Prop
+  mayDetermineValidity : Court → ReviewableEmergencyMatter → Prop
+
+def Section37UniversalEmergencyJudicialReview.compliant
+    {Court : Type}
+    (r : Section37UniversalEmergencyJudicialReview Court) : Prop :=
+  ∀ court matter, r.isCompetentCourt court →
+    r.mayDetermineValidity court matter
+
+theorem section37_3_every_competent_court_may_review_each_emergency_matter
+    {Court : Type}
+    (r : Section37UniversalEmergencyJudicialReview Court)
+    (h : r.compliant) (court : Court) (matter : ReviewableEmergencyMatter)
+    (hc : r.isCompetentCourt court) :
+    r.mayDetermineValidity court matter :=
+  h court matter hc
+
+def section37_3_competent_court_denied_extension_review_countermodel :
+    Section37UniversalEmergencyJudicialReview Unit where
+  isCompetentCourt := fun _ => True
+  mayDetermineValidity := fun _ matter =>
+    matter ≠ .extension
+
+theorem section37_3_competent_court_may_review_extension :
+    ¬ section37_3_competent_court_denied_extension_review_countermodel.compliant := by
+  intro h
+  have hCanReview := h () .extension True.intro
+  exact hCanReview rfl
+
 /-- Conditions for derogation legislation under section 37(4)–(5). -/
 structure EmergencyDerogation where
   strictlyRequiredByEmergency : Prop
@@ -2510,6 +2542,39 @@ structure EmergencyRedetention where
 
 def EmergencyRedetention.permitted (r : EmergencyRedetention) : Prop :=
   r.releasedByCourt ∧ r.sameGrounds → r.priorCourtFindingOfGoodCause
+
+/-- Universal section 37(7) prohibition: for every person released
+by a court, re-detention on the same grounds requires the State first to
+show good cause to a court. -/
+structure Section37UniversalEmergencyRedetention (Event : Type) where
+  releasedByCourt : Event → Prop
+  sameGrounds : Event → Prop
+  priorCourtFindingOfGoodCause : Event → Prop
+
+def Section37UniversalEmergencyRedetention.compliant
+    {Event : Type}
+    (r : Section37UniversalEmergencyRedetention Event) : Prop :=
+  ∀ event, r.releasedByCourt event ∧ r.sameGrounds event →
+    r.priorCourtFindingOfGoodCause event
+
+theorem section37_7_every_same_ground_redetention_requires_prior_good_cause
+    {Event : Type}
+    (r : Section37UniversalEmergencyRedetention Event)
+    (h : r.compliant) (event : Event)
+    (hReleased : r.releasedByCourt event) (hSameGrounds : r.sameGrounds event) :
+    r.priorCourtFindingOfGoodCause event :=
+  h event ⟨hReleased, hSameGrounds⟩
+
+def section37_7_same_ground_redetention_without_good_cause_countermodel :
+    Section37UniversalEmergencyRedetention Unit where
+  releasedByCourt := fun _ => True
+  sameGrounds := fun _ => True
+  priorCourtFindingOfGoodCause := fun _ => False
+
+theorem section37_7_same_ground_redetention_requires_good_cause :
+    ¬ section37_7_same_ground_redetention_without_good_cause_countermodel.compliant := by
+  simp [Section37UniversalEmergencyRedetention.compliant,
+    section37_7_same_ground_redetention_without_good_cause_countermodel]
 
 /-- Section 37(8) substitutes applicable international humanitarian-law
 standards for the section 37(6) and (7) safeguards only for a non-citizen
