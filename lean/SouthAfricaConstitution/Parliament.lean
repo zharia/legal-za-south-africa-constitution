@@ -8235,64 +8235,6 @@ def NCOPPrivilege.valid (p : NCOPPrivilege) : Prop :=
   p.noLiabilityForEvidenceDerivedFromProceedings ∧
   p.permanentDelegateRemunerationDirectChargeOnNationalRevenueFund
 
-/-- Positive model for section 71(1)(a): all six protected-person classes
-are represented, and each has freedom of speech subject to Council rules
-and orders. -/
-def section71_1_a_protected_person_speech_witness :
-    Section71UniversalPrivilege Unit Unit where
-  persons :=
-    { isNCOPDelegate := fun _ => True
-      isCabinetMember := fun _ => True
-      isDeputyMinister := fun _ => True
-      isNationalExecutiveOfficial := fun _ => True
-      isProvincialExecutiveOfficial := fun _ => True
-      isLocalGovernmentRepresentative := fun _ => True }
-  saidInCouncilOrCommittee := fun _ => True
-  producedBeforeCouncilOrCommittee := fun _ => True
-  submittedToCouncilOrCommittee := fun _ => True
-  revealedAsResultOf := fun _ _ => True
-  freedomOfSpeechSubjectToCouncilRules := fun _ => True
-  immuneFromCivilOrCriminalProceedings := fun _ _ => True
-  immuneFromArrestOrImprisonment := fun _ _ => True
-  immuneFromDamages := fun _ _ => True
-
-theorem section71_1_a_protected_person_speech_witness_is_compliant :
-    section71_1_a_protected_person_speech_witness.compliant := by
-  intro person hProtected
-  constructor
-  · trivial
-  constructor
-  · intro person material hProtected' hMaterial
-    exact ⟨trivial, trivial, trivial⟩
-  · intro person source revelation hProtected' hMaterial hRevealed
-    exact ⟨trivial, trivial, trivial⟩
-
-/-- Countermodel: the speech-freedom guarantee cannot be omitted for a
-protected person, even where the immunity requirements are otherwise met. -/
-def section71_1_a_missing_speech_freedom_countermodel :
-    Section71UniversalPrivilege Unit Unit where
-  persons :=
-    { isNCOPDelegate := fun _ => True
-      isCabinetMember := fun _ => False
-      isDeputyMinister := fun _ => False
-      isNationalExecutiveOfficial := fun _ => False
-      isProvincialExecutiveOfficial := fun _ => False
-      isLocalGovernmentRepresentative := fun _ => False }
-  saidInCouncilOrCommittee := fun _ => False
-  producedBeforeCouncilOrCommittee := fun _ => False
-  submittedToCouncilOrCommittee := fun _ => False
-  revealedAsResultOf := fun _ _ => False
-  freedomOfSpeechSubjectToCouncilRules := fun _ => False
-  immuneFromCivilOrCriminalProceedings := fun _ _ => True
-  immuneFromArrestOrImprisonment := fun _ _ => True
-  immuneFromDamages := fun _ _ => True
-
-theorem section71_1_a_missing_speech_freedom_is_noncompliant :
-    ¬ section71_1_a_missing_speech_freedom_countermodel.compliant := by
-  simp [Section71UniversalPrivilege.compliant,
-    Section71ProtectedPersons.protected,
-    section71_1_a_missing_speech_freedom_countermodel]
-
 /-- Section 72: the NCOP's public-participation and open-sittings duties,
 with the qualified committee-exclusion power. -/
 structure NCOPPublicParticipation where
@@ -10227,6 +10169,64 @@ theorem section71_1_missing_local_government_derivative_immunity_is_noncompliant
     Section71UniversalPrivilege.protectedMaterial,
     Section71ProtectedPersons.protected,
     section71_1_missing_local_government_derivative_immunity_countermodel]
+
+/-- Positive model for section 71(1)(a): all six protected-person classes
+are represented, and each has freedom of speech subject to Council rules
+and orders. -/
+def section71_1_a_protected_person_speech_witness :
+    Section71UniversalPrivilege Unit Unit where
+  persons :=
+    { isNCOPDelegate := fun _ => True
+      isCabinetMember := fun _ => True
+      isDeputyMinister := fun _ => True
+      isNationalExecutiveOfficial := fun _ => True
+      isProvincialExecutiveOfficial := fun _ => True
+      isLocalGovernmentRepresentative := fun _ => True }
+  saidInCouncilOrCommittee := fun _ => True
+  producedBeforeCouncilOrCommittee := fun _ => True
+  submittedToCouncilOrCommittee := fun _ => True
+  revealedAsResultOf := fun _ _ => True
+  freedomOfSpeechSubjectToCouncilRules := fun _ => True
+  immuneFromCivilOrCriminalProceedings := fun _ _ => True
+  immuneFromArrestOrImprisonment := fun _ _ => True
+  immuneFromDamages := fun _ _ => True
+
+theorem section71_1_a_protected_person_speech_witness_is_compliant :
+    section71_1_a_protected_person_speech_witness.compliant := by
+  intro person hProtected
+  constructor
+  · trivial
+  constructor
+  · intro person material hProtected' hMaterial
+    exact ⟨trivial, trivial, trivial⟩
+  · intro person source revelation hProtected' hMaterial hRevealed
+    exact ⟨trivial, trivial, trivial⟩
+
+/-- Countermodel: the speech-freedom guarantee cannot be omitted for a
+protected person, even where the immunity requirements are otherwise met. -/
+def section71_1_a_missing_speech_freedom_countermodel :
+    Section71UniversalPrivilege Unit Unit where
+  persons :=
+    { isNCOPDelegate := fun _ => True
+      isCabinetMember := fun _ => False
+      isDeputyMinister := fun _ => False
+      isNationalExecutiveOfficial := fun _ => False
+      isProvincialExecutiveOfficial := fun _ => False
+      isLocalGovernmentRepresentative := fun _ => False }
+  saidInCouncilOrCommittee := fun _ => False
+  producedBeforeCouncilOrCommittee := fun _ => False
+  submittedToCouncilOrCommittee := fun _ => False
+  revealedAsResultOf := fun _ _ => False
+  freedomOfSpeechSubjectToCouncilRules := fun _ => False
+  immuneFromCivilOrCriminalProceedings := fun _ _ => True
+  immuneFromArrestOrImprisonment := fun _ _ => True
+  immuneFromDamages := fun _ _ => True
+
+theorem section71_1_a_missing_speech_freedom_is_noncompliant :
+    ¬ section71_1_a_missing_speech_freedom_countermodel.compliant := by
+  simp [Section71UniversalPrivilege.compliant,
+    Section71ProtectedPersons.protected,
+    section71_1_a_missing_speech_freedom_countermodel]
 
 /-- Section 72: the Council must facilitate public involvement and conduct
 business openly; sittings and committee sittings are public subject to
