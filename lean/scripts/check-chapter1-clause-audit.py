@@ -75,7 +75,10 @@ def main() -> None:
         if row["source_file"] != "en/01.md":
             fail(f"line {line}: unexpected source file")
         expected_class = (
-            "MODELLED" if key[0] == "1" and 19 <= start <= 23 else "PARTIAL"
+            "MODELLED"
+            if (key[0] == "1" and 19 <= start <= 23)
+            or (key[0] == "3" and 32 <= start <= 36)
+            else "PARTIAL"
         )
         if row["coverage_class"] != expected_class:
             fail(
@@ -255,7 +258,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 1 clause set")
-    print("Validated all 24 Chapter 1 clauses: five modelled, 19 partial; historical-source-only.")
+    print("Validated all 24 Chapter 1 clauses: ten modelled, 14 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
