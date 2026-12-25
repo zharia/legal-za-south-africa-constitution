@@ -808,6 +808,10 @@ def main() -> None:
                 "5": {
                     "section73_5_assembly_passage_triggers_ncop_referral_when_required",
                     "section73_5_council_passage_triggers_assembly_referral",
+                    "section73_5_missing_ncop_referral_countermodel",
+                    "section73_5_assembly_passage_requires_ncop_referral",
+                    "section73_5_missing_assembly_referral_countermodel",
+                    "section73_5_council_passage_requires_assembly_referral",
                 },
             }
             required = required_by_clause.get(row["clause_path"], set())
