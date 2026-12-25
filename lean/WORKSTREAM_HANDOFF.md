@@ -1056,3 +1056,8 @@ Section 35(4) and (5) are now MODELLED at source-bounded scope. Subsection (4) q
 ## Next tranche — Section 35(1) parent guarantee
 
 The parent section 35(1) source record is now MODELLED. The new theorem `section35_1_every_arrested_person_has_all_six_arrest_stage_rights` proves the complete six-right arrested-stage catalogue for every person arrested for allegedly committing an offence and relies on the proved six/six stage partition. Child paragraphs retain their own conditions. Section 35(4) and (5) are also promoted to MODELLED with universal rules, projections and explicit boundaries. Current baseline: 278 MODELLED / 1,342 PARTIAL / 80 UNASSESSED overall; 238 MODELLED / 1,341 PARTIAL numbered clauses; Chapter 2 209 MODELLED / 30 PARTIAL. Exact-head CI is pending; current-law and precedent review remain distinct.
+
+
+## Next tranche — Section 36 proportionality framework
+
+Section 36(1), its five enumerated factor records, and section 36(2) are now MODELLED at source-bounded scope. The model requires all statutory assessment elements, includes each listed factor when relevant, permits additional relevant factors, and avoids treating irrelevant factors as automatic hurdles. The two alternative authorisation routes and the no-authority prohibition are preserved. The new theorem `section36_1_every_relevant_enumerated_factor_is_considered` is guarded by the Chapter 2 checker. Current baseline: 285 MODELLED / 1,335 PARTIAL / 80 UNASSESSED overall; 245 MODELLED / 1,334 PARTIAL numbered clauses; Chapter 2 216 MODELLED / 23 PARTIAL. Exact-head CI [7037](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51776381133) is pending. Case-specific proportionality, evidence and precedent remain open.
