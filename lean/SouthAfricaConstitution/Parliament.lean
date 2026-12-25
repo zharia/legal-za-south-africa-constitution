@@ -7259,8 +7259,8 @@ def Section59OpenProceedings.valid (p : Section59OpenProceedings) : Prop :=
 
 theorem section59_1_b_open_public_proceedings (p : Section59OpenProceedings)
     (h : p.valid) : p.mustConductBusinessOpenly ∧ p.assemblyAndCommitteeSittingsPublic ∧
-    ((p.mayRegulatePublicAndMediaAccess ∨ p.maySearchPersons ∨
-      p.mayRefuseEntryOrRemoveWhereAppropriate) →
+    ((p.mayRegulatePublicAndMediaAccess ∨ p.maySearchAnyPerson ∨
+      p.mayRefuseEntryWhereAppropriate ∨ p.mayRemoveWhereAppropriate) →
       p.reasonableMeasuresTaken ∧ p.measuresAreReasonable) := h
 
 def section59_1_b_unreasonable_access_measure_countermodel :
