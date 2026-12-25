@@ -773,3 +773,6 @@ Resume the Golden Path's Gate 2 in canonical source order. The current Chapter 2
 
 
 - Section 76(5) closed arithmetic countermodels now use Lean core `decide` rather than unavailable `norm_num`, preserving the no-Mathlib dependency policy. Code `745916992113866f37ce4c0d05912ff011d58d92`; exact-head CI pending.
+
+
+- Section 76(5) countermodels now prove invalidity by unfolding the concrete validity predicate with `simp`; `decide` could not synthesize decidability for the opaque proposition. Code `298cee7357c511059b48642779fccd4105229f40`; exact-head CI pending.
