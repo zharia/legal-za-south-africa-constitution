@@ -7995,3 +7995,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Exact-head workflow [6799](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51756909324) passed. All 37 Lean targets compiled; Chapter 2 validated 239 source records (172 MODELLED, 67 PARTIAL); the global clause register, amendment/source guards, all chapter audits, schedule checks, coverage report and remediation queue passed.
 - The coverage generator and committed report are reproducible. The queue contains exactly 1,378 numbered PARTIAL provisions, matching the clause audits.
 - The three newly MODELLED rows (35(1)(b), (b)(i), (b)(ii)) remain HISTORICAL_SOURCE_ONLY. Their legal/factual application gaps remain explicit; no current-law certification is implied.
+
+
+## 25 December 2026 — Section 35(1)(a) and (c) source-bounded proofs
+
+- Added `section35_1_a_silence_right_cannot_be_omitted`: any arrested-person model satisfying the universal procedural-rights structure necessarily grants the distinct arrested-stage right to remain silent. This prevents the right from being conflated with the separate accused-stage silence guarantee.
+- Reconciled section 35(1)(a) as MODELLED. Reconciled section 35(1)(c) as MODELLED using its existing person-indexed prohibition on compelled confessions/admissions that may be used in evidence, a negative witness for a compelled usable statement, and a positive boundary witness showing that the clause is not an indiscriminate prohibition on every statement.
+- Updated Chapter 2 audit, source register, remediation queue, both classification guards, report generator and report. Section 35(1)(a)–(c) is now explicitly described in the generated coverage narrative.
+- Current inventory: 243 MODELLED, 1,377 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 203 MODELLED and 1,376 PARTIAL across 1,579 numbered clauses; 1,376 numbered remediation entries. Chapter 2: 174 MODELLED and 65 PARTIAL across 239 records.
+- Exact-head CI is required before treating this tranche as verified.
