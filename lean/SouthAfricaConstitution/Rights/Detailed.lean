@@ -7964,6 +7964,92 @@ theorem section35_3_l_retroactive_conviction_is_prohibited :
   simp [Section35RetroactiveOffenceProtection.compliant,
     section35_3_l_retroactive_conviction_countermodel]
 
+/-- Section 35(3)(m): a person may not be tried again for an offence
+concerning an act or omission for which they were previously acquitted
+or convicted. -/
+structure Section35DoubleJeopardy (Person Conduct : Type) where
+  previouslyAcquittedFor : Person → Conduct → Prop
+  previouslyConvictedFor : Person → Conduct → Prop
+  triedAgainForOffenceConcerning : Person → Conduct → Prop
+
+def Section35DoubleJeopardy.compliant
+    {Person Conduct : Type} (d : Section35DoubleJeopardy Person Conduct) : Prop :=
+  ∀ person conduct,
+    (d.previouslyAcquittedFor person conduct ∨
+      d.previouslyConvictedFor person conduct) →
+        ¬ d.triedAgainForOffenceConcerning person conduct
+
+theorem section35_3_m_no_retrial_after_acquittal_or_conviction
+    {Person Conduct : Type} (d : Section35DoubleJeopardy Person Conduct)
+    (h : d.compliant) (person : Person) (conduct : Conduct)
+    (hp : d.previouslyAcquittedFor person conduct ∨
+      d.previouslyConvictedFor person conduct) :
+    ¬ d.triedAgainForOffenceConcerning person conduct :=
+  h person conduct hp
+
+def section35_3_m_retrial_after_acquittal_countermodel :
+    Section35DoubleJeopardy Unit Unit where
+  previouslyAcquittedFor := fun _ _ => True
+  previouslyConvictedFor := fun _ _ => False
+  triedAgainForOffenceConcerning := fun _ _ => True
+
+theorem section35_3_m_retrial_after_acquittal_is_prohibited :
+    ¬ section35_3_m_retrial_after_acquittal_countermodel.compliant := by
+  simp [Section35DoubleJeopardy.compliant,
+    section35_3_m_retrial_after_acquittal_countermodel]
+
+def section35_3_m_retrial_after_conviction_countermodel :
+    Section35DoubleJeopardy Unit Unit where
+  previouslyAcquittedFor := fun _ _ => False
+  previouslyConvictedFor := fun _ _ => True
+  triedAgainForOffenceConcerning := fun _ _ => True
+
+theorem section35_3_m_retrial_after_conviction_is_prohibited :
+    ¬ section35_3_m_retrial_after_conviction_countermodel.compliant := by
+  simp [Section35DoubleJeopardy.compliant,
+    section35_3_m_retrial_after_conviction_countermodel]
+
+/-- Section 35(3)(n): where the prescribed punishment changes between
+commission and sentencing, the punishment imposed must be the least severe
+of those prescribed at the two times. The severity ordering is an explicit
+legal input, not an assumed numeric scale. -/
+structure Section35LeastSeverePunishment (Punishment : Type) where
+  prescribedAtCommission : Punishment
+  prescribedAtSentencing : Punishment
+  punishmentChanged : Prop
+  noMoreSevereThan : Punishment → Punishment → Prop
+  imposedPunishment : Punishment
+
+def Section35LeastSeverePunishment.compliant
+    {Punishment : Type} (p : Section35LeastSeverePunishment Punishment) : Prop :=
+  p.punishmentChanged →
+    ((p.noMoreSevereThan p.prescribedAtCommission p.prescribedAtSentencing ∧
+        p.imposedPunishment = p.prescribedAtCommission) ∨
+      (p.noMoreSevereThan p.prescribedAtSentencing p.prescribedAtCommission ∧
+        p.imposedPunishment = p.prescribedAtSentencing))
+
+theorem section35_3_n_changed_punishment_uses_least_severe_prescription
+    {Punishment : Type} (p : Section35LeastSeverePunishment Punishment)
+    (h : p.compliant) (hc : p.punishmentChanged) :
+    (p.noMoreSevereThan p.prescribedAtCommission p.prescribedAtSentencing ∧
+        p.imposedPunishment = p.prescribedAtCommission) ∨
+      (p.noMoreSevereThan p.prescribedAtSentencing p.prescribedAtCommission ∧
+        p.imposedPunishment = p.prescribedAtSentencing) :=
+  h hc
+
+def section35_3_n_more_severe_punishment_countermodel :
+    Section35LeastSeverePunishment Nat where
+  prescribedAtCommission := 2
+  prescribedAtSentencing := 5
+  punishmentChanged := True
+  noMoreSevereThan := fun a b => a ≤ b
+  imposedPunishment := 5
+
+theorem section35_3_n_more_severe_changed_punishment_is_noncompliant :
+    ¬ section35_3_n_more_severe_punishment_countermodel.compliant := by
+  simp [Section35LeastSeverePunishment.compliant,
+    section35_3_n_more_severe_punishment_countermodel]
+
 /-- Section 35(2)(f): the four specified classes of visitors. -/
 inductive DetaineeVisitor where
   | spouseOrPartner
