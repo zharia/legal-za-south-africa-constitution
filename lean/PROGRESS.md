@@ -8473,3 +8473,6 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 
 
 - Verification correction: the first combined CI run found that a new section 51 theorem referenced an existing theorem declared later in the Lean file. Replaced the forward reference with its direct proof from the validity conjunction. This is a proof-order correction only; no premise or audit requirement was relaxed. The corrected exact-head build is pending.
+
+
+- Second verification attempt compiled the new Lean proofs but correctly rejected the new MODELLED classification because the Chapter 4 status guard still listed sections 42–47 and 49–50 only. Extended the guard to include section 51. This is a classification-guard synchronization, not a waiver. Exact-head workflow [7275](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51810776478) is the next gate.
