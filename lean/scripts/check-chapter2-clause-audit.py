@@ -841,6 +841,46 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 35(2)(d) must preserve personal challenge and release if unlawful")
+        if row["section"] == "35" and row["clause_path"] == "2.6.1":
+            required = {
+                "Section35UniversalDetaineeCommunicationAndVisits",
+                "Section35UniversalDetaineeCommunicationAndVisits.compliant",
+                "Section35DetaineeVisitorCategory.spouseOrPartner",
+                "section35_2_f_i_spouse_or_partner_access_is_required",
+                "section35_2_f_no_protected_visitor_does_not_create_one",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(2)(f)(1) must preserve spouse or partner communication and visitation access")
+        if row["section"] == "35" and row["clause_path"] == "2.6.2":
+            required = {
+                "Section35UniversalDetaineeCommunicationAndVisits",
+                "Section35UniversalDetaineeCommunicationAndVisits.compliant",
+                "Section35DetaineeVisitorCategory.nextOfKin",
+                "section35_2_f_ii_next_of_kin_access_is_required",
+                "section35_2_f_no_protected_visitor_does_not_create_one",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(2)(f)(2) must preserve next of kin communication and visitation access")
+        if row["section"] == "35" and row["clause_path"] == "2.6.3":
+            required = {
+                "Section35UniversalDetaineeCommunicationAndVisits",
+                "Section35UniversalDetaineeCommunicationAndVisits.compliant",
+                "Section35DetaineeVisitorCategory.chosenReligiousCounsellor",
+                "section35_2_f_iii_chosen_religious_counsellor_access_is_required",
+                "section35_2_f_no_protected_visitor_does_not_create_one",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(2)(f)(3) must preserve chosen religious counsellor communication and visitation access")
+        if row["section"] == "35" and row["clause_path"] == "2.6.4":
+            required = {
+                "Section35UniversalDetaineeCommunicationAndVisits",
+                "Section35UniversalDetaineeCommunicationAndVisits.compliant",
+                "Section35DetaineeVisitorCategory.chosenMedicalPractitioner",
+                "section35_2_f_iv_chosen_medical_practitioner_access_is_required",
+                "section35_2_f_no_protected_visitor_does_not_create_one",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(2)(f)(4) must preserve chosen medical practitioner communication and visitation access")
         if row["section"] == "35" and row["clause_path"] == "3.1":
             required = {
                 "Section35AccusedChargeInformation",
