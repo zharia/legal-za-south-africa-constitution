@@ -8652,3 +8652,11 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Promoted section 52(3) to MODELLED at source-bounded scope. This records the constitutional incorporation and both election targets; it does not claim that every Schedule 3 operational detail or external fact has been settled.
 - Updated Chapter 4 audit, clause coverage register, remediation queue, clause-specific guard, global semantic guard, coverage generator and report. New expected baseline: Chapter 4 131 MODELLED / 189 PARTIAL; global 459 MODELLED / 1,161 PARTIAL / 80 UNASSESSED; 1,160 PARTIAL remediation entries.
 - Schedule 3 itself remains PARTIAL pending the full iterative election state machine and external rules/evidence. Exact-head CI pending.
+
+
+## Section 52(3) exact-head verification passed
+
+- Exact-head workflow [7443](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51831293257) passed the full Lean build (37 jobs), all chapter/source/amendment/schedule guards, coverage-report reproducibility and remediation-queue parity.
+- Section 52(3) is MODELLED with a positive witness and separate countermodels for omission of Schedule 3 Part A from either the Speaker or Deputy Speaker election.
+- Chapter 4 inventory: 131 MODELLED / 189 PARTIAL across 320 numbered clauses. Global inventory: 459 MODELLED / 1,161 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; 1,160 PARTIAL remediation entries.
+- Schedule 3 itself remains PARTIAL (13 audited items). The whole iterative elimination/tie-break state machine, termination/result proof, actual Chief Justice rules and meeting evidence remain open. Section 61(2) remains PARTIAL because paragraph (b) is absent from the pinned source.
