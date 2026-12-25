@@ -664,3 +664,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 65(1) now has an explicit exceptional/ordinary decision framework. If another constitutional rule governs, that rule applies; otherwise the ordinary nine-province, delegation-head, five-vote requirements apply. Specific exceptions are not invented and must be formally integrated when identified. Code `8e093c07ac17d3b7f2a18b2d2bbe00eebe5c8468`; checker `82270ec46cb699a6e15d8606bcd20e1fd7508e49`; audit `2f5222701166105f95fa1f7156fda4736aca7806`; queue `769d936cb3cd22028701d561038b5a502179d245`. Exact-head CI pending.
+
+
+- CI exposed section 65's use of propositional `if` without decidable instances (and transient proof holes in the intermediate failed head). Replaced with explicit exceptional/ordinary implications and disjoint route cases; no `sorry` or `admit` remains in the current Parliament module. Repair `a3bd605b0f534551e459fcc0bff74ac2b0fa4192`; exact-head CI pending.
