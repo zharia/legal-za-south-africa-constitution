@@ -1027,6 +1027,62 @@ theorem section36_no_justification_when_a_relevant_factor_is_omitted
   intro hPermitted
   exact hOmitted (hPermitted.2.2.2.2.2 factor hRelevant)
 
+/-- A relevant nature-of-right factor must be taken into account. -/
+theorem section36_1_a_nature_of_right_is_considered_when_relevant
+    (a : LimitationAssessment) (h : a.permitted)
+    (hRelevant : LimitationFactor.natureOfRight ∈ a.relevantFactors) :
+    LimitationFactor.natureOfRight ∈ a.factorsTakenIntoAccount :=
+  h.2.2.2.2.2 .natureOfRight hRelevant
+
+/-- A relevant importance-of-purpose factor must be taken into account. -/
+theorem section36_1_b_importance_of_purpose_is_considered_when_relevant
+    (a : LimitationAssessment) (h : a.permitted)
+    (hRelevant : LimitationFactor.importanceOfPurpose ∈ a.relevantFactors) :
+    LimitationFactor.importanceOfPurpose ∈ a.factorsTakenIntoAccount :=
+  h.2.2.2.2.2 .importanceOfPurpose hRelevant
+
+/-- A relevant nature-and-extent factor must be taken into account. -/
+theorem section36_1_c_nature_and_extent_is_considered_when_relevant
+    (a : LimitationAssessment) (h : a.permitted)
+    (hRelevant : LimitationFactor.natureAndExtentOfLimitation ∈ a.relevantFactors) :
+    LimitationFactor.natureAndExtentOfLimitation ∈ a.factorsTakenIntoAccount :=
+  h.2.2.2.2.2 .natureAndExtentOfLimitation hRelevant
+
+/-- A relevant relation-between-limitation-and-purpose factor must be
+taken into account. -/
+theorem section36_1_d_relation_to_purpose_is_considered_when_relevant
+    (a : LimitationAssessment) (h : a.permitted)
+    (hRelevant : LimitationFactor.relationBetweenLimitationAndPurpose ∈ a.relevantFactors) :
+    LimitationFactor.relationBetweenLimitationAndPurpose ∈ a.factorsTakenIntoAccount :=
+  h.2.2.2.2.2 .relationBetweenLimitationAndPurpose hRelevant
+
+/-- A relevant less-restrictive-means factor must be taken into account. -/
+theorem section36_1_e_less_restrictive_means_is_considered_when_relevant
+    (a : LimitationAssessment) (h : a.permitted)
+    (hRelevant : LimitationFactor.lessRestrictiveMeans ∈ a.relevantFactors) :
+    LimitationFactor.lessRestrictiveMeans ∈ a.factorsTakenIntoAccount :=
+  h.2.2.2.2.2 .lessRestrictiveMeans hRelevant
+
+/-- A reusable negative witness: any factor selected as relevant but omitted
+from the assessment makes that assessment non-compliant. -/
+def section36_omitted_relevant_factor_countermodel
+    (factor : LimitationFactor) : LimitationAssessment where
+  lawOfGeneralApplication := True
+  openAndDemocraticSociety := True
+  basedOnHumanDignityEqualityAndFreedom := True
+  reasonableAndJustifiable := True
+  relevantFactors := [factor]
+  factorsTakenIntoAccount := []
+  relevanceAssessmentComplete := True
+
+theorem section36_relevant_factor_omission_is_not_permitted
+    (factor : LimitationFactor) :
+    ¬ (section36_omitted_relevant_factor_countermodel factor).permitted := by
+  intro h
+  have hIncluded := h.2.2.2.2.2 factor (by simp [
+    section36_omitted_relevant_factor_countermodel])
+  simpa [section36_omitted_relevant_factor_countermodel] using hIncluded
+
 /-- The listed factors are not five automatic hurdles: a listed factor
 assessed as irrelevant need not appear among the factors taken into account. -/
 theorem section36_irrelevant_listed_factor_need_not_be_taken_into_account :
