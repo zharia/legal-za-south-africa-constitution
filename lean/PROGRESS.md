@@ -7796,3 +7796,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - The audit nevertheless left the two separately numbered child clauses (1)(b)(i) and (ii) linked only to the parent structure. Added direct universal projection theorems for each child clause, preserving the distinction between the right-to-silence notice and the consequences notice.
 - Updated both child audit rows, their remediation-queue counterparts and the Chapter 2 checker. Each row now requires its own direct theorem and matching omission countermodel. Both remain PARTIAL / OPEN / HISTORICAL_SOURCE_ONLY; communication adequacy, the precise content to be explained and factual promptness remain external.
 - Exact-head CI is required before treating this tranche as verified.
+
+
+## Section 75(2)(c) — tie-breaking vote
+
+- Added a theorem that any passed tied question necessarily includes the presiding delegate's deciding vote. Added a countermodel where the vote is tied and recorded as favourable but no casting vote is exercised; the model rejects passage.
+- Updated the clause 75(2)(c) audit and remediation queue, and strengthened the Chapter 4 validator to require the theorem and countermodel. Code `f9c41f226a293b7cc01d3c922db26f4483ebfba0`; checker `f8b00e87bfd0744c2cb24d00fb3492cd42b4627e`; audit `ede6daafe740a11a130757b1c8f898cd03105acb`; queue `e2a565d9f4e50360129b74cba8c56e3322f0de55`. Exact-head CI pending.
+- Actual presiding delegate identity, meeting record and vote evidence remain external; the proof is limited to the constitutional rule encoded in the model.
