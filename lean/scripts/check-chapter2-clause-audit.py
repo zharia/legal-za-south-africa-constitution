@@ -730,6 +730,26 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 35(1)(b) must preserve both notice contents and promptness")
+        if row["section"] == "35" and row["clause_path"] == "1.2.1":
+            required = {
+                "Section35ArrestedSilenceNotice",
+                "Section35ArrestedSilenceNotice.compliant",
+                "section35_1_b_i_every_arrested_person_is_informed_of_silence_right",
+                "section35_1_b_missing_silence_right_notice_countermodel",
+                "section35_1_b_silence_right_notice_is_required",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(1)(b)(i) must independently require notice of the right to remain silent")
+        if row["section"] == "35" and row["clause_path"] == "1.2.2":
+            required = {
+                "Section35ArrestedSilenceNotice",
+                "Section35ArrestedSilenceNotice.compliant",
+                "section35_1_b_ii_every_arrested_person_is_informed_of_consequences",
+                "section35_1_b_missing_consequences_notice_countermodel",
+                "section35_1_b_consequences_notice_is_required",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(1)(b)(ii) must independently require notice of the consequences of silence")
         if row["section"] == "35" and row["clause_path"] == "1.3":
             required = {
                 "Section35ArrestedCompulsionRule",
