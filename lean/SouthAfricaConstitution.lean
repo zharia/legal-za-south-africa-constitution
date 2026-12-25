@@ -790,6 +790,25 @@ theorem section6_3_a_rejects_duplicate_language_entries
   intro h
   exact hDuplicate h.2.2.2.2.2.2
 
+/-- The structural parent of section 6(3) introduces two operative
+branches: national/provincial government language choice and municipal
+resident-language consideration. The branches have separate models. -/
+inductive Section6_3Branch where
+  | nationalAndProvincialGovernment
+  | municipality
+  deriving DecidableEq, Repr
+
+def section6_3Branches : List Section6_3Branch :=
+  [.nationalAndProvincialGovernment, .municipality]
+
+theorem section6_3_parent_has_exactly_two_operative_branches :
+    section6_3Branches =
+      [.nationalAndProvincialGovernment, .municipality] := rfl
+
+theorem section6_3_parent_branch_catalogue_is_duplicate_free :
+    section6_3Branches.Nodup := by
+  decide
+
 /-- Section 6(3)(b): each municipality must take resident language usage and
 preferences into account. -/
 structure MunicipalLanguagePolicy where
@@ -816,6 +835,36 @@ theorem section6_3_b_every_municipality_must_consider_usage_and_preferences
     (a.policyFor municipality).residentLanguageUsageConsidered ∧
     (a.policyFor municipality).residentLanguagePreferencesConsidered :=
   h municipality
+
+/-- Omitting resident language usage for one municipality violates the
+universal section 6(3)(b) duty even when its preferences are considered. -/
+def section6_3_b_omits_usage_for_one_municipality :
+    MunicipalLanguageAdministration where
+  municipality := Bool
+  policyFor := fun municipality =>
+    { residentLanguageUsageConsidered := municipality = false
+      residentLanguagePreferencesConsidered := True }
+
+theorem section6_3_b_usage_consideration_cannot_be_omitted :
+    ¬ section6_3_b_omits_usage_for_one_municipality.compliant := by
+  intro h
+  have hMissing : true = false := (h true).1
+  cases hMissing
+
+/-- Omitting resident language preferences is independently non-compliant,
+even when language usage is considered. -/
+def section6_3_b_omits_preferences_for_one_municipality :
+    MunicipalLanguageAdministration where
+  municipality := Bool
+  policyFor := fun municipality =>
+    { residentLanguageUsageConsidered := True
+      residentLanguagePreferencesConsidered := municipality = false }
+
+theorem section6_3_b_preferences_cannot_be_omitted :
+    ¬ section6_3_b_omits_preferences_for_one_municipality.compliant := by
+  intro h
+  have hMissing : true = false := (h true).2
+  cases hMissing
 
 /-- Section 6(5): the four distinct language classes within the
 Pan South African Language Board's development/use and respect mandates. -/
@@ -1429,6 +1478,19 @@ theorem section6_3_a_each_government_must_use_two_distinct_languages
     (p.selectionFor government).officialLanguagesUsed.Nodup :=
   section6_3_a_requires_two_distinct_official_languages
     (p.selectionFor government) (h government)
+
+/-- Each national/provincial government must consider all five section
+6(3)(a) considerations. They remain distinct from the two-language minimum. -/
+theorem section6_3_a_every_government_considers_all_five_factors
+    (p : GovernmentLanguagePolicy) (h : p.compliant)
+    (government : LanguageGovernment) :
+    (p.selectionFor government).usageConsidered ∧
+    (p.selectionFor government).practicalityConsidered ∧
+    (p.selectionFor government).expenseConsidered ∧
+    (p.selectionFor government).regionalCircumstancesConsidered ∧
+    (p.selectionFor government).populationNeedsAndPreferencesBalanced := by
+  have hs := h government
+  exact ⟨hs.1, hs.2.1, hs.2.2.1, hs.2.2.2.1, hs.2.2.2.2.1⟩
 
 /-- A policy that satisfies the minimum for the national government but
 fails it for one province is not compliant with section 6(3)(a). -/
