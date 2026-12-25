@@ -1209,3 +1209,10 @@ Exact-head workflow [7228](https://github.com/zharia/legal-za-south-africa-const
 Section 48 is an unnumbered operative text record and remains classified MODELLED in the source register. Its Lean model now includes separate positive witnesses for the oath and affirmation alternatives, and countermodels for incomplete declarations, non-Schedule-2 form and late oath. Workflow [7229](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51806966893) must pass before these latest proofs are treated as verified.
 
 Current baseline: 387 MODELLED / 1,233 PARTIAL / 80 UNASSESSED overall; 347 MODELLED / 1,232 PARTIAL numbered clauses; Chapter 4 59 MODELLED / 261 PARTIAL. Next numbered unit: section 49.
+
+
+## Section 49 — active workstream
+
+Section 48's unnumbered oath/affirmation passage is MODELLED and its latest proof tranche passed exact-head workflow [7233](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51807092678).
+
+Section 49 already represents the five-year term, the two independent post-term election triggers, the two repeat-election triggers and the caretaker competence period. New proofs add the four-year-term countermodel; exact 90-day positive boundary witnesses for subsections (2) and (3); omission countermodels for the presidential election call/date-setting and repeat-election duties; exact caretaker start/end boundary witness and a polling-day overrun countermodel; and a composite Section49Complete structure. Workflow [7234](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51807272290) is the pending verification gate. Keep the four section 49 audit records PARTIAL until this build passes and the audit/coverage machinery is synchronized.
