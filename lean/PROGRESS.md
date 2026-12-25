@@ -7715,3 +7715,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Strengthened the source-bounded model with an explicit theorem for the signed copy's conclusive evidentiary status and two independent negative witnesses: one rejects a signed copy not treated as conclusive evidence; the other rejects a purported arrangement that entrusts the signed Act to a custodian other than the Constitutional Court.
 - Updated the section 82 audit and remediation queue and strengthened the Chapter 4 validator to require the complete proof-anchor set. Code `65af0a5abf15ad20f8856862ca7371bbf27887e6`; checker `cacb432117e8954415113883fd0f28bf860e2325`; audit `724341306c46a629a6603f35e9a6b6a4697ef824`; queue `1894e2049164f3cb010ae08d6bd5919d375bde76`. Exact-head Lean CI pending.
 - The proof does not purport to establish physical instrument identity, publication, transfer or custody facts. Those remain explicit evidential inputs; current-law/source reconciliation is also open.
+
+
+## Section 82 build correction — reuse existing evidence theorem
+
+- The first build after adding the section 82 countermodels exposed a duplicate declaration: `section82_signed_copy_is_conclusive_evidence` already existed later in the module. Removed the newly duplicated declaration and retained the existing theorem as the canonical proof anchor. The two new negative countermodels and their proofs remain in place.
+- Corrective code commit: `7404123f5d6abb4f2605659963e496342d38163f`. Exact-head CI pending.
