@@ -7306,6 +7306,14 @@ theorem section59_1_b_search_may_extend_to_any_person
     p.reasonableMeasuresTaken ∧ p.measuresAreReasonable :=
   h.2.2 (Or.inr (Or.inl hs))
 
+/-- Public and media access regulation is available only as part of the
+reasonable-measures exception to the open-sittings rule. -/
+theorem section59_1_b_public_and_media_access_requires_reasonable_measures
+    (p : Section59OpenProceedings) (h : p.valid)
+    (ha : p.mayRegulatePublicAndMediaAccess) :
+    p.reasonableMeasuresTaken ∧ p.measuresAreReasonable :=
+  h.2.2 (Or.inl ha)
+
 /-- Refusal of entry and removal are separately represented and each is
 qualified by appropriateness. -/
 theorem section59_1_b_refusal_or_removal_requires_reasonable_measures
