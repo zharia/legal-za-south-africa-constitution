@@ -137,13 +137,38 @@ def main() -> None:
             fail(f"line {line}: source range outside en/04.md")
         if row["source_file"] != "en/04.md":
             fail(f"line {line}: unexpected source file")
-        if row["coverage_class"] != "PARTIAL":
-            fail(f"line {line}: Chapter 4 records must remain PARTIAL until doctrinal review")
+        expected_class = "MODELLED" if row["section"] in {"42", "43"} else "PARTIAL"
+        if row["coverage_class"] != expected_class:
+            fail(f"line {line}: Chapter 4 coverage class differs from the source-bounded model status")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
             fail(f"line {line}: audit must not claim current-law currency")
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
             fail(f"line {line}: operative rule and limitations are mandatory")
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
+        if row["section"] == "42":
+            required_by_clause = {
+                "1": {"parliament_has_two_houses", "parliament_every_house_is_listed", "parliament_houses_are_distinct"},
+                "1.1": {"parliament_every_house_is_listed"},
+                "1.2": {"parliament_every_house_is_listed"},
+                "2": {"ParliamentLegislativeParticipation.valid", "section42_2_requires_national_assembly_participation", "section42_2_requires_ncop_participation"},
+                "3": {"NationalAssemblyMandate.valid", "section42_3_represents_people", "section42_3_ensures_government_by_people", "section42_3_chooses_president", "section42_3_provides_national_public_forum", "section42_3_passes_legislation", "section42_3_scrutinises_and_oversees_executive"},
+                "4": {"NCOPMandate.valid", "section42_4_represents_provinces", "section42_4_provincial_interests_taken_into_account_nationally", "section42_4_participates_in_national_legislative_process", "section42_4_provides_forum_on_provincial_issues", "section42_4_listed_means_are_qualified_mainly"},
+                "5": {"PresidentialExtraordinarySummoning.valid", "section42_5_preserves_permissive_may", "section42_5_nonexercise_is_constitutionally_permitted"},
+                "6": {"ParliamentSeatDetermination.valid", "section42_6_cape_town_is_constitutional_seat", "section42_6_alternative_seat_route_requires_act_and_both_cross_references", "section42_6_alternative_seat_excludes_cape_town", "section42_6_conflicting_seat_is_not_valid"},
+            }
+            if not required_by_clause[row["clause_path"]].issubset(set(declarations)):
+                fail(f"line {line}: section 42 clause lacks its exact House, mandate or summoning/seat rule")
+        if row["section"] == "43":
+            required = {
+                "legislative_authority_has_three_spheres",
+                "section43_every_sphere_has_its_constitutional_institution",
+                "section43_every_legislative_institution_is_allocated",
+                "section43_allocation_pairs_are_duplicate_free",
+                "section43_each_sphere_has_exactly_one_legislative_institution",
+                "section43_each_institution_is_vested_in_exactly_one_sphere",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 43 must prove the complete one-to-one sphere/institution allocation")
         if row["section"] == "66" and row["clause_path"] == "2":
             required = {
                 "Section66UniversalAttendancePower",
@@ -1258,7 +1283,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 4 clause set, including section 48 text")
-    print("Validated all 320 Chapter 4 numbered clauses: all partial; historical-source-only.")
+    print("Validated all 320 Chapter 4 numbered clauses: 12 MODELLED, 308 PARTIAL; historical-source-only.")
 
 
 if __name__ == "__main__":
