@@ -1385,3 +1385,8 @@ Next: strengthen Schedule 3 Part A's contested-election process (presiding offic
 ## Active tranche — Schedule 3 Part A contested-election refinement
 
 The model now binds a majority winner to the presiding person's declaration (A.6), proves ordinary elimination strictly decreases the candidate count (A.7), and treats the final two-candidate tie as a separate seven-day further-meeting branch that does not eliminate a candidate (A.8). The Schedule 3 audit and guard now require these declarations/theorems. Do not mark Schedule 3 complete: the iterative state machine, tally preservation across rounds and whole-process termination/result theorem remain outstanding; actual rules and meeting evidence remain external. Run exact-head CI before further promotion.
+
+
+Schedule 3 Part A contested-election refinement passed exact-head workflow [7430](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51830537849). Full Lean build (37 jobs), Chapter 4 audit, schedule/annexure guards, coverage report and remediation queue all passed. A.6 now binds majority to the presiding person's declaration; A.7 ordinary elimination decreases candidate count exactly once; A.8 models the final-two tie as a separate seven-day further-meeting branch, not ordinary elimination.
+
+Do not promote Schedule 3 to complete. It remains PARTIAL: arbitrary finite candidate-set iteration/termination/result semantics, actual Chief Justice rules and election evidence remain open; Schedule 3 Part B still lacks a global residual-allocation proof.
