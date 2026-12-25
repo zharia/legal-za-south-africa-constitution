@@ -1318,3 +1318,6 @@ Section 55 exact-head workflow 7331 passed (37 Lean targets, Chapter 4 checks, r
 Section 56(1) and paragraphs (a)–(d) are now classified MODELLED. Added separate positive witnesses for oath/affirmation evidence and document production; lawful compulsion; all submission types; and a universal open-domain compliant instance. Added a countermodel showing that a lawful basis does not suffice absent the required connection to a paragraph (a) summons or paragraph (b) report. Existing open-domain coverage distinguishes persons from institutions and interested sources.
 
 Expected inventory: 424 MODELLED / 1,196 PARTIAL / 80 UNASSESSED overall; 360 MODELLED / 1,219 PARTIAL numbered; Chapter 4 96 MODELLED / 224 PARTIAL across 320 rows; 1,195 PARTIAL remediation entries. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI is running; declaration-reference parity remains to be checked.
+
+
+The first section 56 workflow exposed a stale expected Chapter 4 classification in the coverage generator (91/229); the actual canonical audit is 96/224. Corrected the generator baseline, and all five section 56 audit rows now resolve every referenced Lean declaration. Rerun exact-head CI.
