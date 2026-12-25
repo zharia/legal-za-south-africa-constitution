@@ -1395,3 +1395,6 @@ Do not promote Schedule 3 to complete. It remains PARTIAL: arbitrary finite cand
 ## Active tranche — Section 52(3)
 
 Section 52(3) now has a positive witness and separate omission countermodels for Schedule 3 Part A's application to the Speaker and Deputy Speaker elections. The numbered clause is MODELLED at source-bounded scope; Schedule 3 remains separately PARTIAL. Audit, coverage, queue, guards and report now expect Chapter 4 131/189 and global 459/1,161/80, with 1,160 PARTIAL queue entries. Rerun exact-head CI.
+
+
+Section 52(3) exact-head workflow [7443](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51831293257) passed: 37 Lean jobs, all guards, report reproducibility and remediation-queue parity. Current totals: Chapter 4 131 MODELLED / 189 PARTIAL; global 459 MODELLED / 1,161 PARTIAL / 80 UNASSESSED; 1,160 PARTIAL queue entries. Schedule 3 remains PARTIAL and section 61(2) remains PARTIAL due the pinned-source omission of paragraph (b). Continue with the next Chapter 4 gap, preserving source limitations.
