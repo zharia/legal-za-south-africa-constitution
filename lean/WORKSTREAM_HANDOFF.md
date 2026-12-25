@@ -610,3 +610,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 35(3)(i)–(j): universal accused-person model now separates the rights to adduce and challenge evidence; a second model prohibits compelled self-incriminating evidence. Countermodels test each obligation. Audit/queue/checker updated. Code `93ae12ea8d373c747a0321680ba7fa4fe1a6893f`; audit `84687d663a6380e999f64e2b45d0bd25e0d8b5e1`; queue `75c73edfccfe2349a061e7137977d337b9ab4d7f`; checker `dd2b50552b8c87f43ac03988accc526998138b4f`. Exact-head CI pending.
+
+
+- Section 35(3)(k)–(l): universal language-or-conditional-interpretation model and non-retroactive-conviction model added, with countermodels. Audit/queue/checker updated. Code `405b1862a06fbd0238bb09c9dde6a8e0ec38ed33`; audit `551dbbc325709be6c0e0612efef436fcdc95ed1a`; queue `f034c0b9e95ec43c1fbf7c66e07bcb911fec9f6d`; checker `d3233c97daa1ad1484e5ffa556d5ead2a8c937e9`. Exact-head CI pending.
