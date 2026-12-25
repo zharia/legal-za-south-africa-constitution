@@ -8052,8 +8052,9 @@ theorem section76_5_g_h_mediation_passage_requires_member_majority
     (hPassed : v.assemblyBillPassedAfterMediationReferral)
     (hRoute : v.mediationCommitteeRoute = .subsection1_g_or_h) :
     2 * v.mediationVotesFor > v.mediationTotalMembers := by
-  rw [hRoute] at h
-  exact h.2 ⟨hCovered, hPassed⟩
+  have hThreshold := h.2 ⟨hCovered, hPassed⟩
+  rw [hRoute] at hThreshold
+  exact hThreshold
 
 theorem section76_5_e_i_j_mediation_passage_requires_two_thirds
     (v : Section76ConstitutionalOfficeBearerVote) (h : v.valid)
@@ -8061,8 +8062,9 @@ theorem section76_5_e_i_j_mediation_passage_requires_two_thirds
     (hPassed : v.assemblyBillPassedAfterMediationReferral)
     (hRoute : v.mediationCommitteeRoute = .subsection1_e_i_or_j) :
     3 * v.mediationVotesFor ≥ 2 * v.mediationTotalMembers := by
-  rw [hRoute] at h
-  exact h.2 ⟨hCovered, hPassed⟩
+  have hThreshold := h.2 ⟨hCovered, hPassed⟩
+  rw [hRoute] at hThreshold
+  exact hThreshold
 
 def section76_5_initial_bare_majority_countermodel :
     Section76ConstitutionalOfficeBearerVote where
