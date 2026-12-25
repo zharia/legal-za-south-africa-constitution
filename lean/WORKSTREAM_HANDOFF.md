@@ -1357,3 +1357,6 @@ Next target: section 61. Preserve the distinction between party allocation, perm
 
 
 Section 53 remains pending exact-head CI. Lean proof tactics were corrected, but the Chapter 4 guard reported a missing-declaration failure on the section 53(1)(b) row despite the source audit and Lean declaration inventory agreeing. The guard has been upgraded to emit the exact missing names. Trigger a fresh exact-head run and resolve the reported mismatch before promoting the milestone to verified.
+
+
+Section 53 now passes its audit guard in the latest exact-head run. The next failure was a source-audit binding defect in section 61(2): paragraph (b) is correctly marked omitted/PARTIAL, but the audit row omitted references to the Lean record proving the pinned source omission. Added the existing record declarations; the clause remains PARTIAL. Rerun CI.
