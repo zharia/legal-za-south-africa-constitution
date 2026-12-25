@@ -7635,3 +7635,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - CI exposed a false-negative in the declaration inventory: the audit listed `nationalAssemblyRepassesOriginalBillWithTwoThirds` as though it were a standalone Lean declaration. It is a field of `Section76BillMediation`, used by the structure's `alternativeVersionFallback` and `outcomeRule` definitions. Removed the field-name-only entries from the audit and remediation queue, and adjusted the checker to require the owning structure/derived rule rather than a nonexistent top-level declaration.
 - Audit `afb7a8198cf5fc39b58ece4613b7c71c73307640`; queue `9d143765c51e1280b53d407bb29ccd0660c68d5a`; checker `2084ebe78cb01345231612ba5dc1c6849abec768`. Exact-head CI pending.
+
+
+## Chapter 4 — section 79(4): Constitutional Court referral follows reconsideration
+
+- Added an explicit National Assembly reconsideration event to the Presidential Bill decision model. A Bill referred back must be reconsidered before the President can refer it to the Constitutional Court; that Court route is available only where the reservations were not fully accommodated. A fully accommodated Bill still requires presidential assent.
+- Added theorems linking reconsideration to prior presidential referral and Court referral to completed reconsideration, plus a countermodel rejecting premature Constitutional Court referral. Updated section 79 parent/4/4.1/4.2 audit and queue rows and added a checker guard.
+- Code commits: `804838d21d5ca8db418c7556d9cb57ff77bc74dd`, `53f6711ad3022dfd48d3c0a8d9f69bf1fcd903c1`; audit/queue rows synchronized; checker `e561b1a51ba58540004b775eade43ff3e7d551e2`. Exact-head CI pending.
