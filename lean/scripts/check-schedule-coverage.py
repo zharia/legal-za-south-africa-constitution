@@ -123,6 +123,8 @@ def main() -> None:
         for declaration in audit["lean_declarations"].split("; "):
             if declaration not in schedules_source:
                 fail(f"Schedule 3 item {item} references a missing Lean declaration: {declaration}")
+        if item == "A.6" and "schedule3_majority_winner_must_be_declared" not in audit["lean_declarations"].split("; "):
+            fail("Schedule 3 item A.6 must bind a majority winner to the presiding person's declaration")
 
     schedule45_audit = ROOT / "lean" / "SCHEDULE45_CLAUSE_AUDIT.tsv"
     with schedule45_audit.open(encoding="utf-8", newline="") as handle:
