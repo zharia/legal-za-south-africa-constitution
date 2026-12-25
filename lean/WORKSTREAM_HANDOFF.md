@@ -625,3 +625,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 35(3)(o): every accused person now has a modelled higher-court appeal or review route; a countermodel rejects absence of both. Audit/queue/checker updated. Code `34e6b70bec06369575e18889ef009be1b07c0749`; audit `82567f3148695ca89660539ecec8068fe59fa512`; queue `136b66bfe27ab1ad667f1a031278e7f9aba9cf0e`; checker `1f61ae126e923d7965936cdbfcf1514087d77159`. Exact-head CI pending.
+
+
+- Section 35(5) now has a universal person/evidence model; the Bill of Rights violation plus either unfair trial or administration-of-justice detriment triggers exclusion. Separate negative countermodels test both grounds, and a boundary witness preserves the violation requirement. Checker now guards section 35(4) and 35(5). Code `07f380037b0a63473a95306c9e0cfce07aa03d0d`; audit `06dd504550a3b252a55b5dbc8431968633a521c3`; queue `0753f0afac78c968678a956655bc75f7cc46372f`; checker `4c3745e81e14be5183962b9164a75554310008e0`. Exact-head CI pending.
