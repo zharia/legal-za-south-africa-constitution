@@ -177,7 +177,7 @@ Chapter 13 sections 213–230 are linked to the Finance model, covering the Nati
 | Partially modelled | 0 |
 | Unmodelled | 0 |
 
-The generated source register incorporates all fourteen clause audits. Chapter 1 has 16 MODELLED and eight PARTIAL records; Chapter 2 has 226 MODELLED and 13 PARTIAL records; Chapter 3 has 22 MODELLED records; Chapter 4 has 140 MODELLED and 180 PARTIAL records; Chapters 5–13 retain 950 PARTIAL records; Chapter 14 has 24 MODELLED records. All remain HISTORICAL_SOURCE_ONLY and do not establish current law.
+The generated source register incorporates all fourteen clause audits. Chapter 1 has 16 MODELLED and eight PARTIAL records; Chapter 2 has 226 MODELLED and 13 PARTIAL records; Chapter 3 has 22 MODELLED records; Chapter 4 has 149 MODELLED and 171 PARTIAL records; Chapters 5–13 retain 950 PARTIAL records; Chapter 14 has 24 MODELLED records. All remain HISTORICAL_SOURCE_ONLY and do not establish current law.
 
 ## Interpretation
 
