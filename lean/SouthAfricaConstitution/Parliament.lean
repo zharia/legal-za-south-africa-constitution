@@ -7379,6 +7379,36 @@ theorem section73_3_section214_bill_cannot_be_introduced_in_ncop :
   simp [Section73UniversalBillIntroduction.compliant,
     section73_3_section214_bill_ncop_introduction_countermodel]
 
+/-- Section 73(4): an otherwise eligible NCOP Bill cannot be
+introduced by a person who is neither a Council member nor a Council
+committee. -/
+def section73_4_unauthorised_ncop_introducer_countermodel :
+    Section73UniversalBillIntroduction Unit Unit where
+  mayBeIntroducedInAssembly := fun _ => True
+  isSection76_3Bill := fun _ => True
+  isMoneyBill := fun _ => False
+  providesSection214Legislation := fun _ => False
+  mayBeIntroducedInNCOP := fun _ => True
+  introducedInAssembly := fun _ _ => False
+  introducedInNCOP := fun _ _ => True
+  isCabinetMember := fun _ => False
+  isDeputyMinister := fun _ => False
+  isAssemblyMember := fun _ => False
+  isAssemblyCommittee := fun _ => False
+  isResponsibleNationalFinanceCabinetMember := fun _ => False
+  isNCOPMember := fun _ => False
+  isNCOPCommittee := fun _ => False
+  assemblyPassed := fun _ => False
+  mustBeConsideredByNCOP := fun _ => False
+  referredToNCOP := fun _ => False
+  councilPassed := fun _ => False
+  referredToAssembly := fun _ => False
+
+theorem section73_4_unauthorised_person_cannot_introduce_ncop_bill :
+    ¬ section73_4_unauthorised_ncop_introducer_countermodel.compliant := by
+  simp [Section73UniversalBillIntroduction.compliant,
+    section73_4_unauthorised_ncop_introducer_countermodel]
+
 /-! ## Section 74: constitutional amendment entrenchment -/
 
 inductive AmendmentCategory where
