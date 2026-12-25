@@ -8176,3 +8176,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - The latest audit run confirmed all 37 Lean targets compiled and Chapter 2's 239 records validated at 202 MODELLED / 37 PARTIAL. It then rejected three manually extended `CLAUSE_COVERAGE.tsv` note fields because that file's notes are generated from exact pinned source lines, not from audit commentary.
 - Restored the exact source excerpts for section 35(1)(d), (d)(i) and (d)(ii). The new positive boundary witnesses remain documented in `CHAPTER2_CLAUSE_AUDIT.tsv`, `CLAUSE_REMEDIATION_QUEUE.tsv`, `PROGRESS.md` and `WORKSTREAM_HANDOFF.md`; source text is not overwritten with commentary.
 - The exact-head run after this correction is pending. Overall baseline remains 271 MODELLED / 1,349 PARTIAL / 80 UNASSESSED; numbered provisions 231 MODELLED / 1,348 PARTIAL; Chapter 2 202 MODELLED / 37 PARTIAL.
+
+
+## Exact-head verification — section 35 increment, 25 December 2026
+
+- Exact-head workflow [6985](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51771969745) passed after the source-register note correction and count/report synchronization.
+- All 37 Lean targets compiled. Chapter 2 validated all 239 records at 202 MODELLED / 37 PARTIAL, all HISTORICAL_SOURCE_ONLY.
+- The global clause coverage report reproduced exactly. The remediation queue validated at 1,348 PARTIAL numbered provisions with exact audit parity.
+- Amendment/source manifests, all chapter audits, amendment replay, module boundaries, schedules and generated report checks passed.
+- Verified inventory: 271 MODELLED / 1,349 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; 231 MODELLED / 1,348 PARTIAL across 1,579 numbered clauses; 121 standalone unnumbered records (40 MODELLED, one PARTIAL, 80 UNASSESSED).
+- This run verifies the source-bounded formal model and repository controls at this head. It does not certify current-law currency, complete precedent integration, factual compliance or independent legal review.
