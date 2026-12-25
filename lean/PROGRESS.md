@@ -7556,3 +7556,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - A whole-project Lean run on the intermediate section 75 code commit exposed a pre-existing section 65 implementation defect: executable `if` expressions attempted to branch on a proposition without a `Decidable` instance. The same failing module also contained temporary proof holes in that intermediate head; the current master version no longer contains `sorry`/ `admit` markers.
 - Rewrote section 65 compliance as paired implications (exceptional rule applies when the constitutional exception is true; ordinary rule applies when it is false) and the decision predicate as an explicit disjunction of the two mutually exclusive routes. This preserves the intended semantics without classical decidability and repairs the ordinary-five-vote proof by case analysis.
 - Corrective code commit: `a3bd605b0f534551e459fcc0bff74ac2b0fa4192`. Exact-head CI pending. The prior failure is not counted as verification of section 75.
+
+
+## Section 65 proof follow-up
+
+- The first no-classical rewrite compiled far enough to expose one incorrect conjunction projection in the ordinary five-province theorem: the proof selected the right component of the final `Nat.le` proposition rather than the proposition itself. Corrected the projection from `hOrdinary.2.2.2` to `hOrdinary.2.2`.
+- Corrective code commit: `dea5a826f0564ac281e34eec4c6210fffbfd24c6`. Exact-head CI pending; no success is claimed for the earlier failed run.
