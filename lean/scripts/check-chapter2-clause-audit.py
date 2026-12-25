@@ -714,6 +714,21 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 35(3)(c) must preserve public trial and ordinary-court requirements")
+        if row["section"] == "35" and row["clause_path"] == "3.7":
+            required = {
+                "Section35AccusedStateFundedAssistance",
+                "Section35AccusedStateFundedAssistance.compliant",
+                "section35_3_g_every_qualifying_accused_receives_state_funded_assistance",
+                "section35_3_g_assignment_is_required_when_triggered",
+                "section35_3_g_expense_must_be_borne_by_state",
+                "section35_3_g_notice_must_be_prompt",
+                "section35_3_g_state_assignment_is_mandatory",
+                "section35_3_g_assignment_must_be_at_state_expense",
+                "section35_3_g_notice_must_be_prompt_when_triggered",
+                "section35_3_g_state_assignment_is_conditional",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(3)(g) must preserve the conditional trigger and all three State duties")
         if row["section"] == "35" and row["clause_path"] == "3.5":
             required = {
                 "Section35AccusedTrialPresence",
