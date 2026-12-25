@@ -8560,3 +8560,14 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 
 
 - Section 56 verification correction: the first audit run found the coverage generator still expected the previous Chapter 4 split (91/229), despite the clause audit and chapter validator correctly recording 96/224. Updated the generator's independent baseline to 96/224. All five section 56 audit rows' Lean declaration references now resolve. Rerun CI is in progress.
+
+
+- Section 56 exact-head workflow 7350 passed: all 37 Lean targets; all 320 Chapter 4 audit rows; reproducible coverage report; 1,195 PARTIAL queue entries with exact audit parity. The validated inventory at that point was 424 MODELLED / 1,196 PARTIAL / 80 UNASSESSED overall and Chapter 4 96/224.
+
+## 25 December 2026 — Section 57 (Internal arrangements and procedures)
+
+- Added positive witnesses for the permissive internal-control power, business rule-making subject to all four due-regard considerations, the six committee-framework attributes and the universal party-governance requirements.
+- The open-domain party model continues to require participation by each represented minority party in Assembly and committee proceedings consistently with democracy; proportionate financial and administrative assistance for every represented party, enabling both party and leader to perform effectively; and recognition of the largest opposition party's leader. Existing omission countermodels remain in place for each party guarantee.
+- Promoted all eight numbered section 57 audit records to MODELLED and synchronised the source audit, canonical coverage register, remediation queue, chapter validator, global guard, coverage generator and report.
+- Expected inventory: 432 MODELLED / 1,188 PARTIAL / 80 UNASSESSED across 1,700 records; 368 MODELLED / 1,211 PARTIAL numbered clauses; Chapter 4 104 MODELLED / 216 PARTIAL across 320 audit rows; 1,187 PARTIAL remediation entries. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI pending.
+- Limits: the content of actual rules, committee composition and allocation, minority-party classification, proportionality formula, democratic consistency and leadership disputes remain external. Next target: section 58 (Privilege).
