@@ -9527,6 +9527,38 @@ theorem section70_2_b_every_province_participates_consistently_with_democracy
       p.participationConsistentWithDemocracy province :=
   h province hp
 
+/-- Positive model: the example province participates in Council
+proceedings consistently with democracy. -/
+def section70_2_b_province_participation_witness :
+    Section70UniversalProvinceParticipation Unit where
+  isProvince := fun _ => True
+  participatesInCouncilProceedings := fun _ => True
+  participationConsistentWithDemocracy := fun _ => True
+
+theorem section70_2_b_province_participation_witness_is_compliant :
+    section70_2_b_province_participation_witness.compliant := by
+  intro province hProvince
+  exact ⟨True.intro, True.intro⟩
+
+/-- A province omitted from Council proceedings violates section 70(2)(b). -/
+theorem section70_2_b_omitting_province_participation_is_noncompliant
+    {Province : Type} (p : Section70UniversalProvinceParticipation Province)
+    (province : Province) (hp : p.isProvince province)
+    (hMissing : ¬ p.participatesInCouncilProceedings province) :
+    ¬ p.compliant := by
+  intro h
+  exact hMissing (h province hp).1
+
+/-- A province's participation that is not democratically consistent
+violates the qualification in section 70(2)(b). -/
+theorem section70_2_b_omitting_democratic_consistency_is_noncompliant
+    {Province : Type} (p : Section70UniversalProvinceParticipation Province)
+    (province : Province) (hp : p.isProvince province)
+    (hMissing : ¬ p.participationConsistentWithDemocracy province) :
+    ¬ p.compliant := by
+  intro h
+  exact hMissing (h province hp).2
+
 /-- Section 70(2)(c): a minority party represented in the Council must
 participate in both Council and committee proceedings whenever the matter
 is to be decided under section 75; democratic consistency qualifies both. -/
