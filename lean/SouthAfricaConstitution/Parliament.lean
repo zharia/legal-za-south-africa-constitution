@@ -7316,23 +7316,29 @@ inductive Section74IntroductionContext where
 and cooling-off duties. The timing origin depends on whether the Assembly
 is sitting or in recess when the Bill is introduced. -/
 structure Section74DetailedPublicProcess where
+  amendmentVote : ConstitutionalAmendmentVote
   intendedToIntroduceUnderSection73_2 : Prop
   particularsPublishedInNationalGovernmentGazette : Prop
   publicationCompliesWithAssemblyRules : Prop
   daysBetweenPublicationAndIntroduction : Nat
   particularsSubmittedToProvincialLegislaturesForViews : Prop
   submissionCompliesWithAssemblyRules : Prop
-  amendmentRequiresNCOPApproval : Prop
   particularsSubmittedToNCOPForPublicDebate : Prop
   submissionCompliesWithNCOPRules : Prop
   billIntroduced : Prop
   writtenCommentsReceived : Prop
   writtenCommentsSubmittedToSpeakerForTabling : Prop
-  coveredByNCOPChairpersonTablingRule : Prop
   writtenCommentsSubmittedToNCOPChairpersonForTabling : Prop
   introductionContext : Section74IntroductionContext
   daysFromIntroductionToAssemblyVote : Nat
   daysFromTablingToAssemblyVote : Nat
+
+/-- The public-debate exception and NCOP Chairperson tabling scope derive
+from the same constitutional category/trigger rule as the voting model:
+subsections (1), (2), and (3)(b) require NCOP approval. -/
+def Section74DetailedPublicProcess.ncopApprovalRequired
+    (p : Section74DetailedPublicProcess) : Prop :=
+  p.amendmentVote.provinceApprovalRequired
 
 def Section74DetailedPublicProcess.valid
     (p : Section74DetailedPublicProcess) : Prop :=
@@ -7343,14 +7349,14 @@ def Section74DetailedPublicProcess.valid
     p.particularsSubmittedToProvincialLegislaturesForViews ∧
     p.submissionCompliesWithAssemblyRules) ∧
   (p.intendedToIntroduceUnderSection73_2 →
-    (¬ p.amendmentRequiresNCOPApproval →
+    (¬ p.ncopApprovalRequired →
       p.particularsSubmittedToNCOPForPublicDebate ∧
       p.submissionCompliesWithNCOPRules)) ∧
   (p.billIntroduced →
     (p.writtenCommentsReceived →
       p.writtenCommentsSubmittedToSpeakerForTabling)) ∧
   (p.billIntroduced →
-    (p.coveredByNCOPChairpersonTablingRule ∧ p.writtenCommentsReceived →
+    (p.ncopApprovalRequired ∧ p.writtenCommentsReceived →
       p.writtenCommentsSubmittedToNCOPChairpersonForTabling)) ∧
   (p.billIntroduced →
     match p.introductionContext with
@@ -7372,7 +7378,7 @@ theorem section74_5_publication_and_provincial_consultation_precede_introduction
 theorem section74_5_public_debate_is_required_when_ncop_approval_is_not
     (p : Section74DetailedPublicProcess) (h : p.valid)
     (hIntended : p.intendedToIntroduceUnderSection73_2)
-    (hNoNCOPApproval : ¬ p.amendmentRequiresNCOPApproval) :
+    (hNoNCOPApproval : ¬ p.ncopApprovalRequired) :
     p.particularsSubmittedToNCOPForPublicDebate ∧
     p.submissionCompliesWithNCOPRules :=
   h.2.1 hIntended hNoNCOPApproval
@@ -7387,7 +7393,7 @@ theorem section74_6_written_comments_are_tabled
 theorem section74_6_covered_comments_are_tabled_with_ncop_chairperson
     (p : Section74DetailedPublicProcess) (h : p.valid)
     (hIntroduced : p.billIntroduced)
-    (hCovered : p.coveredByNCOPChairpersonTablingRule)
+    (hCovered : p.ncopApprovalRequired)
     (hComments : p.writtenCommentsReceived) :
     p.writtenCommentsSubmittedToNCOPChairpersonForTabling :=
   h.2.2.2.1 hIntroduced ⟨hCovered, hComments⟩
@@ -7402,19 +7408,31 @@ theorem section74_7_vote_cooling_off_period_is_at_least_30_days
 
 def section74_7_vote_within_29_days_countermodel :
     Section74DetailedPublicProcess where
+  amendmentVote :=
+    { category := .otherConstitutionalProvision
+      assemblyVotesFor := 2
+      assemblyTotalMembers := 3
+      provincesVotingFor := 6
+      totalProvinces := 9
+      amendmentRelatesToMatterAffectingNCOP := False
+      altersProvincialBoundaries := False
+      altersProvincialPowers := False
+      altersProvincialFunctions := False
+      altersProvincialInstitutions := False
+      amendsProvisionDealingSpecificallyWithProvincialMatter := False
+      concernsOnlySpecificProvinceOrProvinces := False
+      affectedProvinceApprovalObtained := False }
   intendedToIntroduceUnderSection73_2 := True
   particularsPublishedInNationalGovernmentGazette := True
   publicationCompliesWithAssemblyRules := True
   daysBetweenPublicationAndIntroduction := 30
   particularsSubmittedToProvincialLegislaturesForViews := True
   submissionCompliesWithAssemblyRules := True
-  amendmentRequiresNCOPApproval := True
   particularsSubmittedToNCOPForPublicDebate := False
   submissionCompliesWithNCOPRules := False
   billIntroduced := True
   writtenCommentsReceived := False
   writtenCommentsSubmittedToSpeakerForTabling := False
-  coveredByNCOPChairpersonTablingRule := False
   writtenCommentsSubmittedToNCOPChairpersonForTabling := False
   introductionContext := .assemblySitting
   daysFromIntroductionToAssemblyVote := 29
