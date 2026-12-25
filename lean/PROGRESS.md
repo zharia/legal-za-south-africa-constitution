@@ -8777,3 +8777,13 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Current inventory: Chapter 4 145 MODELLED / 175 PARTIAL across 320 numbered clauses; global 473 MODELLED / 1,147 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; remediation queue 1146 PARTIAL entries.
 - Section 65(1)'s exact five-of-nine witness was repaired after CI exposed the correct zero-argument signature of `List.nodup_range`; the Lean build then passed, with the next CI failure limited to a stale coverage report. The report/generator and current section 69 inventory have now been synchronised; exact-head CI is pending.
 - The model still abstracts the content/validity of enabling instruments, service, target identity, evidence and factual application. Classification remains HISTORICAL_SOURCE_ONLY.
+
+
+## 25 December 2026 — Section 69(1)(a)–(d), NCOP evidence and information powers
+
+- Refined the target domain so interested persons and interested institutions are represented separately rather than collapsed into a single interest predicate.
+- The Council/committee's four powers are now modelled: summons for evidence on oath/affirmation or documents; report requirements for persons and institutions; compulsion only to enforce an existing paragraph (a)/(b) requirement under national legislation or Council rules/orders; and receipt of petitions, representations and submissions from interested persons/institutions.
+- Added a positive lawful-compulsion witness; the evidence-power witness covers all authority families; independent countermodels reject omission of either summons route, either report-target class, each submission kind, and compulsion without its prerequisites/legal basis. The model also preserves permissive non-exercise.
+- Promoted section 69(1) and all four operative paragraph records to MODELLED; updated the audit, source coverage, remediation queue, exact-declaration/classification guards, global semantic baseline, coverage generator and report.
+- Current expected inventory: Chapter 4 149 MODELLED / 171 PARTIAL across 320 numbered clauses; global 477 MODELLED / 1,143 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; remediation queue 1142 PARTIAL entries.
+- Exact-head CI is pending after CI identified and prompted correction of the remaining permissive-witness initializer for the new separate target classes. The earlier section 65(1) finite witness now has the corrected `List.nodup_range` proof. All classifications remain HISTORICAL_SOURCE_ONLY.
