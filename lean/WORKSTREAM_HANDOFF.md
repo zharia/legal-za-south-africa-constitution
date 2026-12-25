@@ -715,3 +715,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Sections 81–82 unnumbered provisions are now included in the Chapter 4 audit/queue and checker; section 81 binds commencement to publication or the Act-determined date, with positive and negative witnesses. Code `5d25bdbbd9b2291a02825e9f919870c9b9b6dfa7`; audit `2cd65e616a98a96db5c9f4e77da55faa31963526`; queue `44e5797895003322587e35cf125c8169618d22bd`; checker `faf1e2cb60efd9ca356a1794db4f984d4bf2c055`. Exact-head CI pending.
+
+
+- Section 74(4) now has an explicit theorem and countermodel for the connected-matters restriction on amendment Bills; audit, queue and checker updated. Code `c95cdd441d0962c1fde441bede0ea788fe2f0a51`; checker `612025672c243ff9f549766c55ef9b29e85cc19f`; audit `413c7c6ff9489239ae3804fda65d6632eab0de44`; queue `7e510993d8d9bd86c0e392392330aaaf7024a99e`. Exact-head CI pending.
