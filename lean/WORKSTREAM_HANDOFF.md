@@ -727,3 +727,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 74(9) now has a negative witness rejecting failure to refer a qualifying passed amendment Bill to the President for assent. The referral condition remains conditional on NCOP approval where applicable. Code `54b94bb43efc27e7da340ca835e3a3c09f3ec42d`; checker `141a619a67b33e816a47e29a3d4def23089b6c8f`; audit `11be2abebcf5aee8c022f1d399ff100ab4305641`; queue `97c6fe43dbfe373bfba9402c9cfaf4fc6c7ef4bf`. Exact-head CI pending.
+
+
+- Section 80(2), (2.1) and (2.2) already model every filed application as meeting the one-third and 30-day eligibility conditions, with negative witnesses for under-supported and late applications. The audit/queue omitted the existing declarations; both inventories have now been corrected. Audit `8c19d1c83fbe062c399441fb0352d0e692bea06c`; queue `72b754cba5645ace319f6ead204a7bdbb22d1908`. Exact-head CI pending.
