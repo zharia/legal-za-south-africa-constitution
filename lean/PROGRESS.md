@@ -7764,3 +7764,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The route-projection correction compiled, but the next build exposed that `norm_num` is not available in this repository's Lean-core-only toolchain. Replaced the three closed arithmetic countermodel proofs with Lean core's `decide`, avoiding an undeclared Mathlib tactic/dependency.
 - Corrective code commit: `745916992113866f37ce4c0d05912ff011d58d92`. Exact-head CI pending.
+
+
+## 25 December 2026 — Section 37(1) threat-causation and necessity formalisation
+
+- Identified a substantive modelling gap while resuming the Chapter 2 audit: `EmergencyDeclaration.threatCategory` was enumerated, but the validity predicate did not use it. A declaration could therefore satisfy the model's generic `nationLifeThreatened` proposition without establishing that the nation's life was threatened by the selected statutory category.
+- Replaced the free-standing proposition with `nationLifeThreatenedBy : EmergencyThreat → Prop` and made validity require that proposition for the declaration's selected category. This connects section 37(1)(a)'s six-category list to the actual threat condition rather than retaining an unused label.
+- Added direct projections for the qualifying threat and the independent necessity condition. Added separate countermodels proving that a declaration without a qualifying national threat, and a declaration without necessity to restore peace and order, are each invalid.
+- Updated the section 37(1), 37(1)(a) and 37(1)(b) audit rows, their numbered remediation-queue counterparts and the Chapter 2 validator. Their statuses remain PARTIAL / OPEN / HISTORICAL_SOURCE_ONLY: real-world threat classification, the threshold for a threat to the life of the nation, the meaning of other public emergency, necessity assessment and proof of statutory authority remain legal/factual inputs.
+- Exact-head Lean CI is required; no compilation or legal-completion claim is made until verified.
