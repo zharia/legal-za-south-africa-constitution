@@ -940,3 +940,10 @@ Outstanding legal/application inputs: adequacy of the reason, case-specific prom
 Section 35(2)(b) is MODELLED at source-bounded scope. Every detained person, including every sentenced prisoner, must be able to choose and consult a legal practitioner and must be informed promptly of that right. Three distinct countermodels reject omission of choice, consultation or prompt notice. The audit, source register, remediation queue, classification guards, coverage generator and report have been synchronized.
 
 Outstanding legal/application inputs: confidentiality and practical scope of consultation, access arrangements, permissible restrictions, case-specific promptness and remedies. Current baseline: 247 MODELLED / 1,373 PARTIAL / 80 UNASSESSED overall; numbered clauses 207 MODELLED / 1,372 PARTIAL; Chapter 2 178 MODELLED / 61 PARTIAL. Run exact-head CI before proceeding.
+
+
+## Next completed tranche — Sections 35(2)(c)–(d)
+
+Both clauses are MODELLED at source-bounded scope. Section 35(2)(c) makes State-funded legal-practitioner assignment, State expense and prompt notice conditional on substantial injustice otherwise resulting; separate negative witnesses test each duty and a positive boundary witness preserves the trigger. Section 35(2)(d) requires personal access to a court to challenge detention lawfulness and release when detention is unlawful; separate countermodels reject denial of either protection. Audit, coverage, remediation queue, guards, generator and report are synchronized.
+
+Outstanding legal/application inputs include the substantial-injustice threshold, legal standards for detention lawfulness, assignment and court-access procedures, evidence, remedies and fact-specific application. Current baseline: 249 MODELLED / 1,371 PARTIAL / 80 UNASSESSED overall; numbered clauses 209 MODELLED / 1,370 PARTIAL; Chapter 2 180 MODELLED / 59 PARTIAL. Run exact-head CI before proceeding.
