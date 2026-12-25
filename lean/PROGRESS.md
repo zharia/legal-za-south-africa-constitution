@@ -8278,3 +8278,12 @@ The next exact-head run confirmed the Chapter 1 audit and Lean build but exposed
 - Chapter 1 validated all 24 records at 10 MODELLED / 14 PARTIAL. Chapter 2 validated 239 records at 226 MODELLED / 13 PARTIAL. All chapter audits, amendment/source manifests, amendment replay, module boundaries, ontology checks, schedule checks and targeted legal-source guards passed.
 - The global clause-coverage check passed; COVERAGE_REPORT.md reproduced exactly; the remediation queue contained exactly 1,319 PARTIAL numbered provisions and matched the audit inventory.
 - Section 3's five MODELLED records remain HISTORICAL_SOURCE_ONLY. No current-law, statutory-completeness or individual-citizenship conclusion is implied.
+
+
+## 25 December 2026 — Section 6(1) amendment-aware source formalisation
+
+- Added a distinct eleven-entry HistoricalOfficialLanguage catalogue matching the pinned pre-Eighteenth-Amendment section 6(1) text, with count and duplicate-freedom proofs.
+- Added an explicit mapping from every historical language to its amended OfficialLanguage counterpart. Proved that all eleven historical entries are preserved in order, the amended catalogue has exactly one additional entry, and that entry is South African Sign Language.
+- The amendment's exact replacement payload and commencement evidence remain separate. The model deliberately retains the signature date, Gazette publication date, erratum and DOJ index record without choosing a legally controlling commencement date.
+- Promoted the section 6(1) source-history record to MODELLED, added a dedicated checker requirement, synchronised the canonical register and removed its remediation entry. Updated all global totals and report baselines.
+- Current inventory: 301 MODELLED / 1,319 PARTIAL / 80 UNASSESSED overall; 261 MODELLED / 1,318 PARTIAL numbered clauses; 1,318 numbered PARTIAL remediation entries. Chapter 1: 11 MODELLED / 13 PARTIAL. Exact-head CI is pending.
