@@ -8449,3 +8449,14 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Added a refined subsection (1) clock model that ties the majority-of-total-membership resolution to elapsed whole years since election. Exactly three years with a majority triggers the duty; two years does not. Added a separate countermodel showing that failure to elect a President within 30 days, without a presidential vacancy, is insufficient.
 - The subsection (2) refined clock already distinguishes 29 days from the exact 30-day threshold and requires the Acting President's dissolution once both vacancy and failure conditions are satisfied.
 - Workflow [7250](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51808092866) is pending for these refined proofs. Section 50's six audit records remain PARTIAL until this build passes and audit/source/queue/guard/report updates are made.
+
+
+## 25 December 2026 — Section 50 source-bounded audit promotion
+
+- Exact-head workflow [7250](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51808092866) passed all 37 Lean targets after the refined majority and vacancy-clock proofs.
+- Promoted all six section 50 numbered records (50(1), (1)(a), (1)(b), (2), (2)(a), (2)(b)) to MODELLED. The audit and source register now reflect the separate presidential and acting-presidential dissolution routes; the six PARTIAL remediation entries were closed.
+- Strengthened Chapter 4 audit guards for each clause; updated global semantic counts, coverage generator and generated report.
+- Expected inventory after section 50 promotion: 397 MODELLED / 1,223 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; 357 MODELLED / 1,222 PARTIAL across 1,579 numbered clauses; 40 MODELLED / one PARTIAL / 80 UNASSESSED standalone unnumbered records. Chapter 4: 69 MODELLED / 251 PARTIAL across 320 numbered clauses; remediation queue: 1,222 PARTIAL numbered provisions.
+- Section 50 remains HISTORICAL_SOURCE_ONLY. Election-date and calendar computation, legal membership denominator, vacancy commencement, actual election procedure and other dissolution powers remain external.
+- Exact-head CI for the audit/report synchronization is pending; do not mark this tranche verified until the new run passes.
+- Next canonical unit: section 51 (sittings of the National Assembly).
