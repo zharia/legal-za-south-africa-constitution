@@ -7930,3 +7930,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Reconciled section 37(5)(a)–(c) as MODELLED: each in-scope authorising Act, consequential law or other action must prohibit indemnity for unlawful acts, derogation from section 37 itself, and derogation from protected non-derogable extents. Each prohibition has a direct projection and a distinct countermodel.
 - Updated the Chapter 2 audit, source coverage ledger, remediation queue, coverage-report generator, generated report and Chapter 2 validator totals. Current inventory: 236 MODELLED, 1,384 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 196 MODELLED and 1,383 PARTIAL across 1,579 numbered clauses; 1,383 numbered remediation entries. Chapter 2 now has 167 MODELLED and 72 PARTIAL records.
 - The section 37 rows remain HISTORICAL_SOURCE_ONLY. The classifications do not resolve the meaning of strict necessity, applicable international obligations, publication timing, the precise legal scope of instruments or factual application. Exact-head CI must validate the reconciled tree and reproducibility of the generated report.
+
+
+## 25 December 2026 — Section 37(6) clause-to-model traceability repair
+
+- A later exact-head run reached the Chapter 2 validator and exposed a narrower traceability defect at section 37(6)(a): the clause row named its field projection but did not explicitly list the containing `EmergencyDetentionSafeguards` structure and its `.valid` predicate, which the validator requires as the source-to-model bridge.
+- Added those two model anchors to each of the eight child audit rows, 37(6)(a)–(h), retaining the direct safeguard theorem already recorded for each child. The repeated-review child (f) continues to retain its separate universal repeated-review model and countermodel.
+- Synchronized the eight corresponding remediation queue records. No coverage status was promoted: the child clauses remain PARTIAL because timing, reasonableness, procedure, evidence, operational implementation and remedies remain external legal/factual questions.
+- The preceding run [51753875403](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51753875403) compiled the Lean model and failed in the audit guard at the missing section 37(6)(a) model anchors. The corrected exact-head tree still requires CI.
