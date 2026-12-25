@@ -9011,7 +9011,8 @@ inductive Section69SubmissionKind where
 structure Section69UniversalEvidencePowers (Target : Type) where
   isPerson : Target → Prop
   isInstitution : Target → Prop
-  isInterested : Target → Prop
+  isInterestedPerson : Target → Prop
+  isInterestedInstitution : Target → Prop
   maySummonForEvidenceOnOathOrAffirmation : Target → Prop
   maySummonToProduceDocuments : Target → Prop
   mayRequireReport : Target → Prop
@@ -9024,7 +9025,8 @@ def Section69UniversalEvidencePowers.compliant
       e.maySummonToProduceDocuments target) ∧
   (∀ target, (e.isPerson target ∨ e.isInstitution target) →
     e.mayRequireReport target) ∧
-  (∀ target kind, e.isInterested target → e.mayReceive target kind)
+  (∀ target kind, (e.isInterestedPerson target ∨ e.isInterestedInstitution target) →
+    e.mayReceive target kind)
 
 theorem section69_1_a_every_person_is_within_summons_authority
     {Target : Type} (e : Section69UniversalEvidencePowers Target)
@@ -9043,7 +9045,7 @@ theorem section69_1_b_every_person_or_institution_is_within_report_authority
 theorem section69_1_d_every_interested_person_or_institution_is_within_receipt_authority
     {Target : Type} (e : Section69UniversalEvidencePowers Target)
     (h : e.compliant) (target : Target) (kind : Section69SubmissionKind)
-    (hInterested : e.isInterested target) :
+    (hInterested : e.isInterestedPerson target ∨ e.isInterestedInstitution target) :
     e.mayReceive target kind :=
   h.2.2 target kind hInterested
 
@@ -9053,7 +9055,8 @@ def section69_1_all_evidence_powers_witness :
     Section69UniversalEvidencePowers Unit where
   isPerson := fun _ => True
   isInstitution := fun _ => True
-  isInterested := fun _ => True
+  isInterestedPerson := fun _ => True
+  isInterestedInstitution := fun _ => True
   maySummonForEvidenceOnOathOrAffirmation := fun _ => True
   maySummonToProduceDocuments := fun _ => True
   mayRequireReport := fun _ => True
@@ -9070,7 +9073,8 @@ def section69_1_a_no_evidence_summons_countermodel :
     Section69UniversalEvidencePowers Unit where
   isPerson := fun _ => True
   isInstitution := fun _ => False
-  isInterested := fun _ => False
+  isInterestedPerson := fun _ => False
+  isInterestedInstitution := fun _ => False
   maySummonForEvidenceOnOathOrAffirmation := fun _ => False
   maySummonToProduceDocuments := fun _ => True
   mayRequireReport := fun _ => True
@@ -9087,7 +9091,8 @@ def section69_1_a_no_document_summons_countermodel :
     Section69UniversalEvidencePowers Unit where
   isPerson := fun _ => True
   isInstitution := fun _ => False
-  isInterested := fun _ => False
+  isInterestedPerson := fun _ => False
+  isInterestedInstitution := fun _ => False
   maySummonForEvidenceOnOathOrAffirmation := fun _ => True
   maySummonToProduceDocuments := fun _ => False
   mayRequireReport := fun _ => True
@@ -9103,7 +9108,8 @@ def section69_1_b_no_person_report_countermodel :
     Section69UniversalEvidencePowers Unit where
   isPerson := fun _ => True
   isInstitution := fun _ => False
-  isInterested := fun _ => False
+  isInterestedPerson := fun _ => False
+  isInterestedInstitution := fun _ => False
   maySummonForEvidenceOnOathOrAffirmation := fun _ => True
   maySummonToProduceDocuments := fun _ => True
   mayRequireReport := fun _ => False
@@ -9119,7 +9125,8 @@ def section69_1_b_no_institution_report_countermodel :
     Section69UniversalEvidencePowers Unit where
   isPerson := fun _ => False
   isInstitution := fun _ => True
-  isInterested := fun _ => False
+  isInterestedPerson := fun _ => False
+  isInterestedInstitution := fun _ => False
   maySummonForEvidenceOnOathOrAffirmation := fun _ => True
   maySummonToProduceDocuments := fun _ => True
   mayRequireReport := fun _ => False
@@ -9135,7 +9142,8 @@ def section69_1_d_no_petition_countermodel :
     Section69UniversalEvidencePowers Unit where
   isPerson := fun _ => False
   isInstitution := fun _ => False
-  isInterested := fun _ => True
+  isInterestedPerson := fun _ => True
+  isInterestedInstitution := fun _ => True
   maySummonForEvidenceOnOathOrAffirmation := fun _ => True
   maySummonToProduceDocuments := fun _ => True
   mayRequireReport := fun _ => True
@@ -9150,7 +9158,8 @@ def section69_1_d_no_representation_countermodel :
     Section69UniversalEvidencePowers Unit where
   isPerson := fun _ => False
   isInstitution := fun _ => False
-  isInterested := fun _ => True
+  isInterestedPerson := fun _ => True
+  isInterestedInstitution := fun _ => True
   maySummonForEvidenceOnOathOrAffirmation := fun _ => True
   maySummonToProduceDocuments := fun _ => True
   mayRequireReport := fun _ => True
@@ -9165,7 +9174,8 @@ def section69_1_d_no_submission_countermodel :
     Section69UniversalEvidencePowers Unit where
   isPerson := fun _ => False
   isInstitution := fun _ => False
-  isInterested := fun _ => True
+  isInterestedPerson := fun _ => True
+  isInterestedInstitution := fun _ => True
   maySummonForEvidenceOnOathOrAffirmation := fun _ => True
   maySummonToProduceDocuments := fun _ => True
   mayRequireReport := fun _ => True
