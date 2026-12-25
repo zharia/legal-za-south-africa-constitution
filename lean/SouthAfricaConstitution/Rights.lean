@@ -2279,6 +2279,60 @@ theorem section37_3_competent_court_may_review_extension :
   have hCanReview := h () .extension True.intro
   exact hCanReview rfl
 
+/-- Clause 37(3)(a): every competent court may determine the validity of
+the declaration itself. -/
+theorem section37_3_a_every_competent_court_may_review_declaration
+    {Court : Type}
+    (r : Section37UniversalEmergencyJudicialReview Court)
+    (h : r.compliant) (court : Court) (hc : r.isCompetentCourt court) :
+    r.mayDetermineValidity court .declaration :=
+  h court .declaration hc
+
+/-- Clause 37(3)(b): every competent court may determine the validity of
+an extension of the declaration. -/
+theorem section37_3_b_every_competent_court_may_review_extension
+    {Court : Type}
+    (r : Section37UniversalEmergencyJudicialReview Court)
+    (h : r.compliant) (court : Court) (hc : r.isCompetentCourt court) :
+    r.mayDetermineValidity court .extension :=
+  h court .extension hc
+
+/-- Clause 37(3)(c): every competent court may determine the validity of
+consequential legislation or other action. -/
+theorem section37_3_c_every_competent_court_may_review_legislation_or_action
+    {Court : Type}
+    (r : Section37UniversalEmergencyJudicialReview Court)
+    (h : r.compliant) (court : Court) (hc : r.isCompetentCourt court) :
+    r.mayDetermineValidity court .legislationOrExecutiveAction :=
+  h court .legislationOrExecutiveAction hc
+
+/-- A reusable negative witness for omission of any one of the three
+enumerated emergency-review matter classes. -/
+def section37_3_denied_matter_review_countermodel
+    (deniedMatter : ReviewableEmergencyMatter) :
+    Section37UniversalEmergencyJudicialReview Unit where
+  isCompetentCourt := fun _ => True
+  mayDetermineValidity := fun _ matter => matter ≠ deniedMatter
+
+theorem section37_3_each_matter_class_must_be_reviewable
+    (matter : ReviewableEmergencyMatter) :
+    ¬ (section37_3_denied_matter_review_countermodel matter).compliant := by
+  intro h
+  have hReview := h () matter True.intro
+  exact hReview rfl
+
+theorem section37_3_a_declaration_review_is_required :
+    ¬ (section37_3_denied_matter_review_countermodel .declaration).compliant :=
+  section37_3_each_matter_class_must_be_reviewable .declaration
+
+theorem section37_3_b_extension_review_is_required :
+    ¬ (section37_3_denied_matter_review_countermodel .extension).compliant :=
+  section37_3_each_matter_class_must_be_reviewable .extension
+
+theorem section37_3_c_legislation_or_action_review_is_required :
+    ¬ (section37_3_denied_matter_review_countermodel .legislationOrExecutiveAction).compliant :=
+  section37_3_each_matter_class_must_be_reviewable .legislationOrExecutiveAction
+
 /-- Conditions for derogation legislation under section 37(4)–(5). -/
 structure EmergencyDerogation where
   strictlyRequiredByEmergency : Prop
