@@ -137,7 +137,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/04.md")
         if row["source_file"] != "en/04.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49", "50", "51", "53", "58"} or (row["section"] == "52" and row["clause_path"] in {"1", "2", "4", "5"}) or (row["section"] == "55" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.2.1", "2.2.2"}) or (row["section"] == "56" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"}) or (row["section"] == "57" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.3", "2.4"}) or (row["section"] == "59" and row["clause_path"] in {"1", "1.1", "1.2", "1.2.1", "1.2.2", "2"}) else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49", "50", "51", "53", "58"} or (row["section"] == "52" and row["clause_path"] in {"1", "2", "4", "5"}) or (row["section"] == "55" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.2.1", "2.2.2"}) or (row["section"] == "56" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"}) or (row["section"] == "57" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.3", "2.4"}) or (row["section"] == "59" and row["clause_path"] in {"1", "1.1", "1.2", "1.2.1", "1.2.2", "2"}) or (row["section"] == "60" and row["clause_path"] in {"1", "2", "2.1", "2.1.1", "2.1.2", "2.2", "3"}) else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: Chapter 4 coverage class differs from the source-bounded model status")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -1301,6 +1301,18 @@ def main() -> None:
             }
             if not required_by_clause[row["clause_path"]].issubset(set(declarations)):
                 fail(f"line {line}: section 59 must preserve open-sitting, access and justified-exclusion safeguards")
+        if row["section"] == "60":
+            required_by_clause = {
+                "1": {"Section60Province", "section60Provinces", "section60_province_catalogue_has_nine", "section60_province_catalogue_has_no_duplicates", "section60_every_constitutional_province_is_indexed", "Section60NCOPComposition", "Section60NCOPComposition.valid", "section60_ncop_has_nine_provincial_delegations", "section60_duplicate_province_assignment_countermodel", "section60_duplicate_province_assignment_is_invalid", "section60_ncop_composition_witness", "section60_ncop_composition_witness_is_valid"},
+                "2": {"Section60ProvincialDelegation", "Section60ProvincialDelegation.valid", "section60_one_provincial_delegation_has_ten_delegates", "section60_four_special_delegates", "section60_six_permanent_delegates", "section60_three_other_special_delegates", "section60_provincial_delegation_witness", "section60_provincial_delegation_witness_is_valid"},
+                "2.1": {"Section60SpecialPremierDelegate", "Section60SpecialPremierDelegate.valid", "section60_available_premier_holds_special_delegate_place", "section60_unavailable_premier_requires_designated_legislature_member", "section60_unavailable_premier_delegation_witness", "section60_unavailable_premier_delegation_witness_is_valid"},
+                "2.1.1": {"Section60SpecialPremierDelegate", "Section60SpecialPremierDelegate.valid", "section60_available_premier_holds_special_delegate_place", "section60_unavailable_premier_requires_designated_legislature_member", "section60_unavailable_premier_delegation_witness", "section60_unavailable_premier_delegation_witness_is_valid"},
+                "2.1.2": {"section60_three_other_special_delegates", "section60_provincial_delegation_witness", "section60_provincial_delegation_witness_is_valid"},
+                "2.2": {"section60_six_permanent_delegates", "section60_permanent_delegates_follow_section61_2", "section60_provincial_delegation_witness", "section60_provincial_delegation_witness_is_valid"},
+                "3": {"section60_premier_heads_delegation_when_available", "section60_unavailable_premier_requires_designated_head", "section60_unavailable_premier_delegation_witness", "section60_unavailable_premier_delegation_witness_is_valid", "section60_provincial_delegation_witness", "section60_provincial_delegation_witness_is_valid"},
+            }
+            if row["clause_path"] not in required_by_clause or not required_by_clause[row["clause_path"]].issubset(set(declarations)):
+                fail(f"line {line}: section 60 must preserve exact provincial coverage, delegation counts and both Premier fallback rules")
         if row["section"] == "58" and row["clause_path"] == "1.1":
             required = {
                 "Section58ProtectedClasses",
