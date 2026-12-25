@@ -7294,6 +7294,64 @@ theorem section73_5_council_passage_triggers_assembly_referral
     b.referredToAssembly bill :=
   h.2.2.2.2.2 bill hPassed
 
+/-- Countermodel: an Assembly-passed Bill which must be considered
+by the NCOP is not referred to the Council. -/
+def section73_5_missing_ncop_referral_countermodel :
+    Section73UniversalBillIntroduction Unit Unit where
+  mayBeIntroducedInAssembly := fun _ => True
+  isSection76_3Bill := fun _ => False
+  isMoneyBill := fun _ => False
+  providesSection214Legislation := fun _ => False
+  mayBeIntroducedInNCOP := fun _ => False
+  introducedInAssembly := fun _ _ => False
+  introducedInNCOP := fun _ _ => False
+  isCabinetMember := fun _ => False
+  isDeputyMinister := fun _ => False
+  isAssemblyMember := fun _ => False
+  isAssemblyCommittee := fun _ => False
+  isResponsibleNationalFinanceCabinetMember := fun _ => False
+  isNCOPMember := fun _ => False
+  isNCOPCommittee := fun _ => False
+  assemblyPassed := fun _ => True
+  mustBeConsideredByNCOP := fun _ => True
+  referredToNCOP := fun _ => False
+  councilPassed := fun _ => False
+  referredToAssembly := fun _ => False
+
+theorem section73_5_assembly_passage_requires_ncop_referral :
+    ¬ section73_5_missing_ncop_referral_countermodel.compliant := by
+  simp [Section73UniversalBillIntroduction.compliant,
+    section73_5_missing_ncop_referral_countermodel]
+
+/-- Countermodel: a Bill passed by the NCOP is not referred back to the
+National Assembly. -/
+def section73_5_missing_assembly_referral_countermodel :
+    Section73UniversalBillIntroduction Unit Unit where
+  mayBeIntroducedInAssembly := fun _ => True
+  isSection76_3Bill := fun _ => False
+  isMoneyBill := fun _ => False
+  providesSection214Legislation := fun _ => False
+  mayBeIntroducedInNCOP := fun _ => False
+  introducedInAssembly := fun _ _ => False
+  introducedInNCOP := fun _ _ => False
+  isCabinetMember := fun _ => False
+  isDeputyMinister := fun _ => False
+  isAssemblyMember := fun _ => False
+  isAssemblyCommittee := fun _ => False
+  isResponsibleNationalFinanceCabinetMember := fun _ => False
+  isNCOPMember := fun _ => False
+  isNCOPCommittee := fun _ => False
+  assemblyPassed := fun _ => False
+  mustBeConsideredByNCOP := fun _ => False
+  referredToNCOP := fun _ => False
+  councilPassed := fun _ => True
+  referredToAssembly := fun _ => False
+
+theorem section73_5_council_passage_requires_assembly_referral :
+    ¬ section73_5_missing_assembly_referral_countermodel.compliant := by
+  simp [Section73UniversalBillIntroduction.compliant,
+    section73_5_missing_assembly_referral_countermodel]
+
 def section73_2_finance_bill_wrong_introducer_countermodel :
     Section73UniversalBillIntroduction Unit Unit where
   mayBeIntroducedInAssembly := fun _ => True
