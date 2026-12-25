@@ -1858,6 +1858,34 @@ theorem section62_3a_term_expires_before_first_new_legislature_sitting
     (sitting : t.firstSittingOfNewLegislatureOccurs) :
     t.termExpiresImmediatelyBeforeFirstSitting := h ⟨election, sitting⟩
 
+/-- Positive witness: after the next provincial election, the
+permanent-delegate term expires immediately before the new legislature's
+first sitting. -/
+def section62_3a_expiry_boundary_witness :
+    Section62PermanentDelegateTerm where
+  nextProvincialElectionOccurs := True
+  firstSittingOfNewLegislatureOccurs := True
+  termExpiresImmediatelyBeforeFirstSitting := True
+
+theorem section62_3a_expiry_boundary_is_valid :
+    section62_3a_expiry_boundary_witness.valid := by
+  simp [Section62PermanentDelegateTerm.valid,
+    section62_3a_expiry_boundary_witness]
+
+/-- Countermodel: the delegate's term does not expire before the first
+sitting following the next provincial election. -/
+def section62_3a_late_expiry_countermodel :
+    Section62PermanentDelegateTerm where
+  nextProvincialElectionOccurs := True
+  firstSittingOfNewLegislatureOccurs := True
+  termExpiresImmediatelyBeforeFirstSitting := False
+
+theorem section62_3a_late_expiry_is_invalid :
+    ¬ section62_3a_late_expiry_countermodel.valid := by
+  simp [Section62PermanentDelegateTerm.valid,
+    section62_3a_late_expiry_countermodel]
+
+
 theorem section62_4_any_ground_causes_cessation
     (c : Section62PermanentDelegateCessation) (h : c.valid)
     (hGround : c.hasConstitutionalCessationGround) :
