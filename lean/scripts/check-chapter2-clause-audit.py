@@ -1016,6 +1016,10 @@ def main() -> None:
                 "section35_1_d_ordinary_49_hour_limit_is_noncompliant",
                 "section35_1_d_exceptional_late_appearance_is_noncompliant",
                 "section35_1_d_promptness_is_independently_required",
+                "section35_1_d_ordinary_48_hour_boundary_witness",
+                "section35_1_d_ordinary_48_hour_boundary_is_compliant",
+                "section35_1_d_exceptional_endpoint_boundary_witness",
+                "section35_1_d_exceptional_endpoint_boundary_is_compliant",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 35(1)(d) must preserve promptness and both timing branches")
