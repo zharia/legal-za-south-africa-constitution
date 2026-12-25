@@ -8222,3 +8222,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - The prior tranche also promoted section 35(4) and (5) after reviewing their universal Lean rules, clause-level projections, countermodels and scope/trigger boundaries. Their legal interpretation and evidence-dependent application remain explicit open matters.
 - Current inventory: 278 MODELLED, 1,342 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 238 MODELLED and 1,341 PARTIAL across 1,579 numbered clauses; 1,341 numbered PARTIAL remediation entries. Chapter 2: 209 MODELLED and 30 PARTIAL across 239 source records.
 - Exact-head verification is pending after the integrated source/audit/report changes. The parent theorem does not replace clause-specific legal analysis of paragraphs (a)–(f).
+
+
+## 25 December 2026 — Section 36(1) proportionality factors and section 36(2) authorisation
+
+- Added `section36_1_every_relevant_enumerated_factor_is_considered`: for a permitted assessment, each of the five constitutionally enumerated factors is included whenever that factor is relevant. This links the complete statutory inventory to the assessment predicate without treating all five as mandatory hurdles in every case; the model also permits additional relevant factors.
+- Promoted section 36(1), its five lettered factor records, and section 36(2) to MODELLED at source-bounded scope. The parent model requires a law of general application, an open and democratic society based on dignity/equality/freedom, reasonableness and justifiability, a complete relevance assessment, and inclusion of every relevant factor. Section 36(2) preserves justification under subsection (1) and other constitutional authorisation as alternative routes, and rejects an actual limitation with neither.
+- Added a targeted Chapter 2 guard for the new parent factor theorem; updated the source audit, coverage register, remediation queue, global guard, report generator and coverage report.
+- Case-specific factor relevance and weight, proportionality methodology, evidential burden, identification of an actual limitation, interpretation versus limitation, interaction with right-specific clauses and binding precedent remain external legal tasks. The formal model does not decide the outcome of an individual limitation case.
+- Current inventory: 285 MODELLED, 1,335 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 245 MODELLED and 1,334 PARTIAL across 1,579 numbered clauses; 1,334 numbered PARTIAL remediation entries. Chapter 2: 216 MODELLED and 23 PARTIAL across 239 source records.
+- Exact-head Lean workflow [7037](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51776381133) is running; this tranche remains pending verification.
