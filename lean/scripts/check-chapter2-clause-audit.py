@@ -257,6 +257,16 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 38 must connect grounded standing, competent court and appropriate case-specific relief")
+        if row["section"] == "37" and row["clause_path"] == "2":
+            required = {
+                "Section37EmergencyMeasureTemporalScope",
+                "Section37EmergencyMeasureTemporalScope.compliant",
+                "section37_2_every_consequential_measure_is_prospective_and_time_limited",
+                "section37_2_retrospective_consequential_measure_is_invalid",
+                "section37_2_measure_over_21_days_requires_extension",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(2) must apply prospectivity and the 21-day limit to every consequential measure")
         if row["section"] == "37" and row["clause_path"] == "4":
             required = {
                 "Section37EmergencyInstrumentRules",
