@@ -857,3 +857,8 @@ Continue directly on `master`; no branch or PR. The latest tranche has extended 
 Current inventory after the ledger reconciliation: 236 MODELLED / 1,384 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; 196 MODELLED / 1,383 PARTIAL across 1,579 numbered clauses; 1,383 numbered PARTIAL remediation rows. Chapter 2: 167 MODELLED / 72 PARTIAL across 239 source records. Do not revert to the earlier 225/1,395, 229/1,391 or 185/1,394 baselines.
 
 Run 51752827685 compiled Lean but failed the audit guard because the guard expected the now-proved Section 37(3) rows to be MODELLED. That mismatch and the additional Section 37(4)–(5) classifications have now been reconciled across audit, source register, queue, report generator and generated report. Run exact-head CI now. Fix any actual Lean, source-index, generated-report reproducibility or validator defects; do not promote other PARTIAL rows merely to satisfy a guard. Continue in canonical Chapter 2 order, then the remaining constitutional chapters, and preserve HISTORICAL_SOURCE_ONLY wherever current-law reconciliation or independent legal review remains outstanding.
+
+
+## Continuation note — Section 37(6) audit traceability
+
+The latest validator requires each section 37(6)(a)–(h) audit row to name both `EmergencyDetentionSafeguards` and `EmergencyDetentionSafeguards.valid`, as well as its own direct projection theorem. Those two containing-model anchors have now been added to all eight audit rows and synchronized to the remediation queue. This is a traceability correction only: all eight child rows remain PARTIAL. Re-run exact-head CI before proceeding.
