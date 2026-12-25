@@ -88,7 +88,7 @@ def render() -> str:
     if len(chapter2_audit) != 239:
         raise SystemExit(f"Expected 239 Chapter 2 clause audit rows, found {len(chapter2_audit)}")
     chapter2_classes = Counter(r["coverage_class"] for r in chapter2_audit)
-    if chapter2_classes != Counter({"MODELLED": 195, "PARTIAL": 44}):
+    if chapter2_classes != Counter({"MODELLED": 196, "PARTIAL": 43}):
         raise SystemExit(f"Unexpected Chapter 2 clause audit classification: {chapter2_classes}")
     if len(chapter3_audit) != 22:
         raise SystemExit(f"Expected 22 Chapter 3 clause audit rows, found {len(chapter3_audit)}")
@@ -164,7 +164,7 @@ def render() -> str:
         raise SystemExit("Section index contains duplicate or missing section numbers")
     if any(r["semantic_assessment"] != "UNASSESSED" for r in sections):
         raise SystemExit("Section heading records must remain UNASSESSED")
-    if Counter(r["semantic_assessment"] for r in clauses) != Counter({"MODELLED": 264, "PARTIAL": 1356, "UNASSESSED": 80}):
+    if Counter(r["semantic_assessment"] for r in clauses) != Counter({"MODELLED": 265, "PARTIAL": 1355, "UNASSESSED": 80}):
         raise SystemExit("Clause assessment counts differ from the Chapter 14 audit baseline")
 
     by_source = Counter(r["source_file"] for r in clauses)
