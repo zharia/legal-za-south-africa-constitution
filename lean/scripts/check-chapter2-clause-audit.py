@@ -84,7 +84,7 @@ def main() -> None:
                 or (row["section"] == "16" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4", "2", "2.1", "2.2", "2.3"})
                 or (row["section"] == "19" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "2", "3", "3.1", "3.2"})
                 or (row["section"] == "21" and row["clause_path"] in {"1", "2", "3", "4"})
-                or (row["section"] == "37" and row["clause_path"] in {"1", "1.1", "1.2", "2.1", "2.2", "6", "8"})
+                or (row["section"] == "37" and row["clause_path"] in {"1", "1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "3.3", "6", "8"})
                 or (row["section"] == "38" and row["clause_path"] == "1")
                 or (row["section"] == "39" and row["clause_path"] == "3")
                 or (row["section"] == "23" and row["clause_path"] in {"1", "2", "2.1", "2.2", "2.3", "3", "3.1", "3.2", "4", "4.1", "4.2", "4.3", "5", "6"})
@@ -343,6 +343,34 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 37(2) must apply prospectivity and the 21-day limit to every consequential measure")
+        if row["section"] == "37" and row["clause_path"] == "3.1":
+            required = {
+                "Section37UniversalEmergencyJudicialReview",
+                "section37_3_a_every_competent_court_may_review_declaration",
+                "section37_3_denied_matter_review_countermodel",
+                "section37_3_a_declaration_review_is_required",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(3)(a) must preserve review of the declaration itself")
+        if row["section"] == "37" and row["clause_path"] == "3.2":
+            required = {
+                "Section37UniversalEmergencyJudicialReview",
+                "section37_3_b_every_competent_court_may_review_extension",
+                "section37_3_denied_matter_review_countermodel",
+                "section37_3_b_extension_review_is_required",
+                "section37_3_competent_court_may_review_extension",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(3)(b) must preserve review of each extension")
+        if row["section"] == "37" and row["clause_path"] == "3.3":
+            required = {
+                "Section37UniversalEmergencyJudicialReview",
+                "section37_3_c_every_competent_court_may_review_legislation_or_action",
+                "section37_3_denied_matter_review_countermodel",
+                "section37_3_c_legislation_or_action_review_is_required",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(3)(c) must preserve review of consequential legislation or action")
         if row["section"] == "37" and row["clause_path"] == "4":
             required = {
                 "Section37EmergencyInstrumentRules",
