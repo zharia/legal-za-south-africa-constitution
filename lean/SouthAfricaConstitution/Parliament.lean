@@ -7825,11 +7825,16 @@ def Section75OrdinaryBillProcess.valid
   ((p.councilDecision = .passedWithAmendments ∨
     p.councilDecision = .rejected) →
     p.assemblyReconsidersBill ∧
-    p.assemblyTakesCouncilAmendmentsIntoAccount ∧
+    (p.councilDecision = .passedWithAmendments →
+      p.assemblyTakesCouncilAmendmentsIntoAccount) ∧
     (p.assemblyPassesAgainWithOrWithoutAmendments ∨
+      p.assemblyDecidesNotToProceed) ∧
+    ¬ (p.assemblyPassesAgainWithOrWithoutAmendments ∧
       p.assemblyDecidesNotToProceed)) ∧
   (p.assemblyPassesAgainWithOrWithoutAmendments →
-    p.passedBillSubmittedForAssent)
+    p.passedBillSubmittedForAssent) ∧
+  (p.passedBillSubmittedForAssent →
+    p.assemblyPassesAgainWithOrWithoutAmendments)
 
 theorem section75_route_excludes_sections74_and76
     (p : Section75OrdinaryBillProcess) (h : p.valid) :
@@ -7880,6 +7885,69 @@ theorem section75_missing_ncop_referral_is_noncompliant :
   simp [Section75OrdinaryBillProcess.valid,
     section75_missing_ncop_referral_countermodel]
 
+/-- Rejection leaves no Council amendment to take into account: the Assembly
+must reconsider and choose whether to pass again or discontinue the Bill,
+but the amendment-consideration duty is conditional on an amended Bill. -/
+def section75_rejected_bill_without_amendments_witness :
+    Section75OrdinaryBillProcess where
+  billSubjectToSection74Procedure := False
+  billSubjectToSection76Procedure := False
+  assemblyPassedBill := True
+  referredToNCOP := True
+  councilDecision := .rejected
+  billSubmittedForAssentWithoutAmendment := False
+  assemblyReconsidersBill := True
+  assemblyTakesCouncilAmendmentsIntoAccount := False
+  assemblyPassesAgainWithOrWithoutAmendments := False
+  assemblyDecidesNotToProceed := True
+  passedBillSubmittedForAssent := False
+
+theorem section75_rejected_bill_without_amendments_is_compliant :
+    section75_rejected_bill_without_amendments_witness.valid := by
+  simp [Section75OrdinaryBillProcess.valid,
+    section75_rejected_bill_without_amendments_witness]
+
+/-- An amended Bill cannot be reconsidered without taking the Council's
+proposed amendments into account. -/
+def section75_ignores_council_amendments_countermodel :
+    Section75OrdinaryBillProcess where
+  billSubjectToSection74Procedure := False
+  billSubjectToSection76Procedure := False
+  assemblyPassedBill := True
+  referredToNCOP := True
+  councilDecision := .passedWithAmendments
+  billSubmittedForAssentWithoutAmendment := False
+  assemblyReconsidersBill := True
+  assemblyTakesCouncilAmendmentsIntoAccount := False
+  assemblyPassesAgainWithOrWithoutAmendments := False
+  assemblyDecidesNotToProceed := True
+  passedBillSubmittedForAssent := False
+
+theorem section75_ignoring_council_amendments_is_invalid :
+    ¬ section75_ignores_council_amendments_countermodel.valid := by
+  simp [Section75OrdinaryBillProcess.valid,
+    section75_ignores_council_amendments_countermodel]
+
+/-- A Bill the Assembly has decided not to proceed with cannot be submitted
+for assent through the reconsideration-passage route. -/
+def section75_assent_after_discontinuance_countermodel :
+    Section75OrdinaryBillProcess where
+  billSubjectToSection74Procedure := False
+  billSubjectToSection76Procedure := False
+  assemblyPassedBill := True
+  referredToNCOP := True
+  councilDecision := .rejected
+  billSubmittedForAssentWithoutAmendment := False
+  assemblyReconsidersBill := True
+  assemblyTakesCouncilAmendmentsIntoAccount := False
+  assemblyPassesAgainWithOrWithoutAmendments := False
+  assemblyDecidesNotToProceed := True
+  passedBillSubmittedForAssent := True
+
+theorem section75_discontinued_bill_cannot_be_submitted_for_assent :
+    ¬ section75_assent_after_discontinuance_countermodel.valid := by
+  simp [Section75OrdinaryBillProcess.valid,
+    section75_assent_after_discontinuance_countermodel]
 /-- Section 76 applicability includes Schedule 4 Bills and the enumerated
 constitutional/statutory subjects, as well as specified financial Bills. -/
 structure Section76Applicability where
@@ -8651,16 +8719,83 @@ theorem section75_votes_cannot_exceed_present_delegates :
   simp [Section75CouncilVote.quorumSatisfied,
     section75_votes_exceeding_present_delegates_countermodel]
 
-theorem section75_reconsideration_takes_ncop_amendments_into_account
+theorem section75_reconsideration_follows_council_amendment_or_rejection
     (p : Section75OrdinaryBillProcess) (h : p.valid)
     (hReconsideration : p.councilDecision = .passedWithAmendments ∨
       p.councilDecision = .rejected) :
     p.assemblyReconsidersBill ∧
-    p.assemblyTakesCouncilAmendmentsIntoAccount ∧
+    (p.councilDecision = .passedWithAmendments →
+      p.assemblyTakesCouncilAmendmentsIntoAccount) ∧
     (p.assemblyPassesAgainWithOrWithoutAmendments ∨
+      p.assemblyDecidesNotToProceed) ∧
+    ¬ (p.assemblyPassesAgainWithOrWithoutAmendments ∧
       p.assemblyDecidesNotToProceed) := by
-  rcases h with ⟨_, _, _, _, _, hReconsiderationRule, _⟩
+  rcases h with ⟨_, _, _, _, _, hReconsiderationRule, _, _⟩
   exact hReconsiderationRule hReconsideration
+
+/-- Rejection leaves no Council amendment to take into account: the Assembly
+must reconsider and choose whether to pass again or discontinue the Bill,
+but the amendment-consideration duty is conditional on an amended Bill. -/
+def section75_rejected_bill_without_amendments_witness :
+    Section75OrdinaryBillProcess where
+  billSubjectToSection74Procedure := False
+  billSubjectToSection76Procedure := False
+  assemblyPassedBill := True
+  referredToNCOP := True
+  councilDecision := .rejected
+  billSubmittedForAssentWithoutAmendment := False
+  assemblyReconsidersBill := True
+  assemblyTakesCouncilAmendmentsIntoAccount := False
+  assemblyPassesAgainWithOrWithoutAmendments := False
+  assemblyDecidesNotToProceed := True
+  passedBillSubmittedForAssent := False
+
+theorem section75_rejected_bill_without_amendments_is_compliant :
+    section75_rejected_bill_without_amendments_witness.valid := by
+  simp [Section75OrdinaryBillProcess.valid,
+    section75_rejected_bill_without_amendments_witness]
+
+/-- An amended Bill cannot be reconsidered without taking the Council's
+proposed amendments into account. -/
+def section75_ignores_council_amendments_countermodel :
+    Section75OrdinaryBillProcess where
+  billSubjectToSection74Procedure := False
+  billSubjectToSection76Procedure := False
+  assemblyPassedBill := True
+  referredToNCOP := True
+  councilDecision := .passedWithAmendments
+  billSubmittedForAssentWithoutAmendment := False
+  assemblyReconsidersBill := True
+  assemblyTakesCouncilAmendmentsIntoAccount := False
+  assemblyPassesAgainWithOrWithoutAmendments := False
+  assemblyDecidesNotToProceed := True
+  passedBillSubmittedForAssent := False
+
+theorem section75_ignoring_council_amendments_is_invalid :
+    ¬ section75_ignores_council_amendments_countermodel.valid := by
+  simp [Section75OrdinaryBillProcess.valid,
+    section75_ignores_council_amendments_countermodel]
+
+/-- A Bill the Assembly has decided not to proceed with cannot be submitted
+for assent through the reconsideration-passage route. -/
+def section75_assent_after_discontinuance_countermodel :
+    Section75OrdinaryBillProcess where
+  billSubjectToSection74Procedure := False
+  billSubjectToSection76Procedure := False
+  assemblyPassedBill := True
+  referredToNCOP := True
+  councilDecision := .rejected
+  billSubmittedForAssentWithoutAmendment := False
+  assemblyReconsidersBill := True
+  assemblyTakesCouncilAmendmentsIntoAccount := False
+  assemblyPassesAgainWithOrWithoutAmendments := False
+  assemblyDecidesNotToProceed := True
+  passedBillSubmittedForAssent := True
+
+theorem section75_discontinued_bill_cannot_be_submitted_for_assent :
+    ¬ section75_assent_after_discontinuance_countermodel.valid := by
+  simp [Section75OrdinaryBillProcess.valid,
+    section75_assent_after_discontinuance_countermodel]
 
 /-- Section 76(5) special majority routes. Paragraphs (g) and (h) require
 a majority of all Assembly members; paragraphs (e), (i) and (j) require
