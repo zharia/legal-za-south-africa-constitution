@@ -1927,6 +1927,39 @@ theorem section62_4_3_confidence_loss_and_recall_cause_cessation
     c.ceasesToBePermanentDelegate :=
   h (Or.inr (Or.inr (Or.inl ⟨hConfidence, hRecall⟩)))
 
+/-- Section 62(4)(a): eligibility loss other than loss caused by the
+appointment is a sufficient cessation ground. -/
+theorem section62_4_1_nonappointment_eligibility_loss_causes_cessation
+    (c : Section62PermanentDelegateCessation) (h : c.valid)
+    (hEligibilityLoss : c.provincialLegislatureEligibilityLostOtherThanAppointment) :
+    c.ceasesToBePermanentDelegate :=
+  h (Or.inl hEligibilityLoss)
+
+/-- Section 62(4)(b): becoming a Cabinet member is a sufficient cessation
+ground. -/
+theorem section62_4_2_cabinet_membership_causes_cessation
+    (c : Section62PermanentDelegateCessation) (h : c.valid)
+    (hCabinet : c.becomesCabinetMember) :
+    c.ceasesToBePermanentDelegate :=
+  h (Or.inr (Or.inl hCabinet))
+
+/-- Section 62(4)(d): party-membership loss and recall are conjunctive. -/
+theorem section62_4_4_party_loss_and_recall_cause_cessation
+    (c : Section62PermanentDelegateCessation) (h : c.valid)
+    (hPartyLoss : c.ceasesMembershipOfNominatingParty)
+    (hRecall : c.recalledByNominatingPartyAfterMembershipLoss) :
+    c.ceasesToBePermanentDelegate :=
+  h (Or.inr (Or.inr (Or.inr (Or.inl ⟨hPartyLoss, hRecall⟩))))
+
+/-- Section 62(4)(e): unauthorised absence is sufficient only where Council
+rules prescribe loss of office for the circumstances. -/
+theorem section62_4_5_rule_qualified_absence_causes_cessation
+    (c : Section62PermanentDelegateCessation) (h : c.valid)
+    (hAbsence : c.absentFromCouncilWithoutPermission)
+    (hRules : c.councilRulesPrescribeLossForAbsenceCircumstances) :
+    c.ceasesToBePermanentDelegate :=
+  h (Or.inr (Or.inr (Or.inr (Or.inr ⟨hAbsence, hRules⟩)))
+
 /-- Loss of confidence without recall does not satisfy section 62(4)(c). -/
 def section62_4_confidence_loss_without_recall_countermodel :
     Section62PermanentDelegateCessation where
