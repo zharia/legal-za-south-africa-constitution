@@ -7868,3 +7868,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated seven child audit rows, their remediation entries and the Chapter 2 validator. The source's limited protected extents remain represented as 20 specific portions, not as whole sections.
 - Legal interpretation of strict necessity, applicable international-law obligations, publication timing, indirect indemnity and the precise scope of each protected extent remains open; no row is promoted solely because its structural rule is proved.
 - Exact-head CI is required before treating this increment as verified.
+
+
+## Chapter 4 — section 75(1)(c): conditional amendment consideration and mutually exclusive outcomes
+
+- Corrected an overbroad rule: the Assembly must reconsider after either Council rejection or passage subject to amendments, but it must take Council amendments into account only where the Council actually proposed amendments. A rejected Bill does not create a fictional amendment-consideration duty.
+- Made the Assembly's alternatives mutually exclusive (pass again or decide not to proceed), and constrained the reconsideration-route assent field in both directions so a discontinued Bill cannot be submitted for assent through that route.
+- Added a positive witness for a rejected Bill with no amendment duty, a countermodel for ignoring actual Council amendments, and a countermodel for submitting a discontinued Bill for assent. Updated all 14 section 75 audit/queue rows and the Chapter 4 checker.
+- Code `5766d577c27039c633572ec4ed8817b40efed89e`; checker `6c667df07210beadb87be5283f067a522aaa1dd7`; audit `6ad21b1542c956e28e0643529f907a9c0629230b`; queue `5de897b8ae7c5da61a8f01faafac6c3298da04b2`. Exact-head CI pending.
