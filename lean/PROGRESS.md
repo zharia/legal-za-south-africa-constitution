@@ -7821,3 +7821,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a reusable parameterised countermodel showing that any factor selected as relevant but omitted from the assessment makes that assessment non-compliant. This preserves the source's distinction: the five named factors are not five automatic hurdles when a factor is genuinely irrelevant, and the word "including" still permits additional relevant factors.
 - Updated all five Chapter 2 audit rows, numbered remediation entries and the Chapter 2 checker with factor-specific proof anchors. Their PARTIAL status remains unchanged because the weight, relevance, evidence and application of each factor remain case-specific legal questions.
 - Exact-head Lean CI is required before treating this increment as verified.
+
+
+## Chapter 2 audit guard — section 37(1)(b) clause-specific necessity
+
+- The Chapter 2 validator correctly rejected a new section 37(1)(b) clause-specific necessity proof because the generic guard still classified that row as section-level-only. Added clause path `37/1.2` to the clause-specific exception set; no substantive model or audit assessment was weakened.
+- Checker commit: `1d34282564560780b2524790c6bd8bccb236dcea`. Exact-head CI pending.
