@@ -1302,3 +1302,10 @@ Section 53 audit-register correction: the 2.1 row now records both the positive 
 ## Verified section 53 milestone
 
 Workflow 7319 passed after retrying a transient HTTP 503 during toolchain installation. The Lean build completed (37 targets); all 320 Chapter 4 audit rows, coverage-report reproducibility and exact remediation-queue parity passed. Inventory: 411 MODELLED / 1,209 PARTIAL / 80 UNASSESSED overall; 347 MODELLED / 1,232 PARTIAL numbered; Chapter 4 83 MODELLED / 237 PARTIAL across 320 numbered rows; 1,208 PARTIAL remediation entries. All remain HISTORICAL_SOURCE_ONLY. Next target is section 55; section 54 is unnumbered source span U020 and is already model-scope reconciled.
+
+
+## Active tranche — Section 55
+
+Section 55(1) and (2), including all six subclauses/children represented in the audit, are now MODELLED at source-bounded scope. Positive witnesses cover the four permissive legislative options, non-money-Bill initiative/preparation, the oversight objects and a universal accountability/oversight instance. A money-Bill countermodel is rejected. The section 55(2) model retains open domains for national-sphere executive organs and organs of state; existing countermodels reject missing accountability and excluded oversight.
+
+All eight section 55 audit rows are MODELLED; declaration references were checked against Parliament.lean. Expected inventory: 419 MODELLED / 1,201 PARTIAL / 80 UNASSESSED overall; 355 MODELLED / 1,224 PARTIAL numbered; Chapter 4 91 MODELLED / 229 PARTIAL across 320 rows; 1,200 PARTIAL remediation entries. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI pending. No money-Bill definition or institution classification is inferred. Next target: section 56.
