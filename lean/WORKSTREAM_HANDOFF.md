@@ -1332,3 +1332,14 @@ Workflow 7350 passed: 37 Lean targets, all Chapter 4 audit rows, reproducible co
 Section 57(1) and (2), including the eight parent/child audit records, are now MODELLED. Positive witnesses cover internal control, business rules with all four due-regard factors, the six committee attributes and a compliant universal party-governance instance. The open-domain guarantees and existing omission countermodels cover minority participation, proportionate financial/administrative assistance and recognition of the largest opposition leader.
 
 Expected totals: 432 MODELLED / 1,188 PARTIAL / 80 UNASSESSED overall; 368 MODELLED / 1,211 PARTIAL numbered; Chapter 4 104 MODELLED / 216 PARTIAL across 320 audit rows; 1,187 PARTIAL queue entries. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI pending. Next target: section 58.
+
+
+## Verified repository reconciliation and active tranche — Sections 58–59
+
+The previous handoff was stale. Section 58 is already complete at source-bounded scope: all seven numbered audit records are MODELLED. Its model covers the three beneficiary classes, qualified speech freedom, primary and derivative immunity, the three immunity categories, additional privileges by national legislation, and member remuneration as a direct charge.
+
+Section 59 is now MODELLED across all six numbered records. Section 59(1)(a) has an open-domain universal duty and positive witness across Assembly and committee processes. Section 59(1)(b) keeps open business/public sittings mandatory and separately models public/media access regulation, searches of any person, and (where appropriate) refusal of entry or removal, with each measure subject to reasonableness. Section 59(2) prohibits unjustified exclusion of the public/media from committee sittings; both justified exclusion and non-exclusion have positive witnesses, alongside an unjustified-exclusion countermodel.
+
+Expected totals: 445 MODELLED / 1,175 PARTIAL / 80 UNASSESSED overall; 405 MODELLED / 1,174 PARTIAL numbered; Chapter 4 audit 117 MODELLED / 206 PARTIAL across 323 rows; 1,174 PARTIAL remediation entries. Exact-head workflow 7374 is running. All remain HISTORICAL_SOURCE_ONLY.
+
+Next target: section 60. Model it from its own text, comparing but not assuming equivalence with section 56's Assembly evidence powers. Preserve the separate institutional subject, compulsion basis and procedural limits.
