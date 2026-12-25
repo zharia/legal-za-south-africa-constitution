@@ -7898,3 +7898,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated the generated coverage-report source, `COVERAGE_REPORT.md`, the Chapter 2 validator summary and README. The current totals are 223 MODELLED, 1,397 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 183 MODELLED and 1,396 PARTIAL across 1,579 numbered clauses; and a 1,396-row numbered remediation queue. The 121 standalone unnumbered records remain 40 MODELLED, one PARTIAL and 80 UNASSESSED.
 - Section 37(1)(b) remains HISTORICAL_SOURCE_ONLY. MODELLED means the source-bounded rule is represented and proved; it does not certify current law or decide the fact-sensitive necessity assessment.
 - The preceding full run [51751221551](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51751221551) caught the inventory mismatch before this reconciliation. Exact-head CI is required after the aligned files are committed.
+
+
+## 25 December 2026 — complete the Section 37(1) parent and child source classifications
+
+- The Chapter 2 validator's expected MODELLED set includes the section 37(1) parent, paragraph (a) and paragraph (b). The parent and paragraph (a) had remained PARTIAL despite the complete source-bounded conjunction, category-linked threat condition, necessity projection and independent invalid-declaration countermodels.
+- Promoted section 37(1) and 37(1)(a) to MODELLED in the Chapter 2 audit and source coverage ledger. Their legal/factual thresholds remain explicit and HISTORICAL_SOURCE_ONLY; the promotion records formalisation of the source rule, not a judicial determination of a real emergency.
+- Removed both rows from the numbered PARTIAL remediation queue and refreshed the generated coverage report, generator, README and Chapter 2 validator summary. Current totals: 225 MODELLED, 1,395 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 185 MODELLED and 1,394 PARTIAL across 1,579 numbered clauses; 1,394 numbered remediation rows. The 121 standalone unnumbered records remain 40 MODELLED, one PARTIAL and 80 UNASSESSED.
+- Exact-head CI is required to validate the reconciled audit, coverage ledger, generated report and queue.
