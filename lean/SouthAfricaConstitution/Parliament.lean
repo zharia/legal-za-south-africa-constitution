@@ -26,6 +26,9 @@ theorem parliament_every_house_is_listed :
   intro house
   cases house <;> simp [houses]
 
+theorem parliament_houses_are_distinct :
+    houses.Nodup := by decide
+
 /-- Section 42(2): each House participates in the legislative process
 in the manner prescribed by the Constitution. -/
 structure ParliamentLegislativeParticipation where
