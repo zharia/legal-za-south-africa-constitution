@@ -10013,6 +10013,64 @@ theorem section71_3_every_payable_permanent_member_remuneration_is_direct_charge
     r.directChargeAgainstNationalRevenueFund member payment :=
   h member payment hm hp
 
+
+/-- A positive section 71(2) witness: an additional privilege is prescribed,
+and its prescription is by national legislation. -/
+def section71_2_national_legislation_prescription_witness :
+    Section71AdditionalPrivileges where
+  mayBePrescribedByNationalLegislation := True
+  actuallyPrescribed := True
+  prescriptionIsByNationalLegislation := True
+
+theorem section71_2_national_legislation_prescription_witness_is_valid :
+    section71_2_national_legislation_prescription_witness.valid := by
+  exact ⟨True.intro, fun _ => True.intro⟩
+
+/-- A prescribed additional privilege with a non-national source is rejected. -/
+def section71_2_non_national_prescription_countermodel :
+    Section71AdditionalPrivileges where
+  mayBePrescribedByNationalLegislation := True
+  actuallyPrescribed := True
+  prescriptionIsByNationalLegislation := False
+
+theorem section71_2_non_national_prescription_is_invalid :
+    ¬ section71_2_non_national_prescription_countermodel.valid := by
+  intro h
+  exact h.2 True.intro
+
+/-- A positive witness for section 71(3): the only qualifying member/payment
+pair in this finite model is placed on the National Revenue Fund. -/
+def section71_3_direct_charge_witness :
+    Section71UniversalRemuneration Bool Bool where
+  isPermanentMember := fun member => member = true
+  isSalaryAllowanceOrBenefitPayable := fun member payment =>
+    member = true ∧ payment = true
+  directChargeAgainstNationalRevenueFund := fun member payment =>
+    member = true ∧ payment = true
+
+theorem section71_3_direct_charge_witness_is_compliant :
+    section71_3_direct_charge_witness.compliant := by
+  intro member payment hm hp
+  exact hp
+
+/-- A qualifying salary/allowance/benefit not charged to the Fund is a
+countermodel to section 71(3). -/
+def section71_3_missing_direct_charge_countermodel :
+    Section71UniversalRemuneration Bool Bool where
+  isPermanentMember := fun member => member = true
+  isSalaryAllowanceOrBenefitPayable := fun member payment =>
+    member = true ∧ payment = true
+  directChargeAgainstNationalRevenueFund := fun _ _ => False
+
+theorem section71_3_missing_direct_charge_is_noncompliant :
+    ¬ section71_3_missing_direct_charge_countermodel.compliant := by
+  intro h
+  have hMember : section71_3_missing_direct_charge_countermodel.isPermanentMember true := rfl
+  have hPayment :
+      section71_3_missing_direct_charge_countermodel.isSalaryAllowanceOrBenefitPayable true true :=
+    ⟨rfl, rfl⟩
+  exact h true true hMember hPayment
+
 theorem section71_1_immunity_scope_includes_submitted_material_and_derivatives
     (p : Section71CouncilPrivilege) (h : p.valid) :
     p.protectedMatterIsSaidProducedOrSubmittedToCouncilOrCommittee ∧
