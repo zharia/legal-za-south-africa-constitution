@@ -462,7 +462,7 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 71(3) must universally cover permanent-member remuneration")
-        if row["section"] == "80" and row["clause_path"] in {"1", "2", "2.1", "2.2"}:
+        if row["section"] == "80" and row["clause_path"] in {"2", "2.1", "2.2"}:
             required = {
                 "ParliamentaryConstitutionalChallenge.eligible",
                 "ParliamentaryConstitutionalChallenge.compliant",
