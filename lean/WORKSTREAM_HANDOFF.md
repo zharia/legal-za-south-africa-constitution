@@ -876,3 +876,6 @@ The current reconciled baseline includes the Section 37(2)(a)–(b) clause promo
 - Chapter 2: 169 MODELLED / 70 PARTIAL across 239 source records.
 
 The Section 37(6)(a)–(h) audit rows now expose the containing `EmergencyDetentionSafeguards` structure and `.valid` predicate alongside their direct child projections; all eight remain PARTIAL. The latest full run compiled the Lean model and passed the other guards but found a manually added narrative in `COVERAGE_REPORT.md` that diverged from the generator. That narrative has been removed. Exact-head run 6761 is the verification gate for the corrected report. Do not treat the tranche as verified until it passes.
+
+
+- Section 73(2)(b): added an independent negative witness for the section 214 legislation trigger, complementing the money-Bill witness. Checker, audit and queue updated. Code `365fcd5beb2d8be66fa6167c1597b266e2cbe19b`; checker `9b521ac14b91e28030fad913a8bf442cabd0d302`; audit `359226c48749e0d507e71c7ec283ff0431f74c4e`; queue `b460658f1a16fc54d1848072953c742f99c637d0`. Exact-head CI pending.
