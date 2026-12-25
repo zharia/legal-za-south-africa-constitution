@@ -267,6 +267,16 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 37(6) must preserve the qualifying-detention trigger and cumulative safeguards")
+        if row["section"] == "37" and row["clause_path"] == "6.6":
+            required = {
+                "Section37UniversalRepeatedEmergencyDetentionReview",
+                "Section37UniversalRepeatedEmergencyDetentionReview.compliant",
+                "section37_6_f_every_eligible_detainee_has_further_review",
+                "section37_6_f_denied_further_review_countermodel",
+                "section37_6_f_further_review_access_is_required",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(6)(f) must universally preserve further-review access after ten days")
         if row["section"] == "37" and row["clause_path"] == "8":
             required = {
                 "Section37DetentionRegime",
