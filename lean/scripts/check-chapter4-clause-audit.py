@@ -1428,8 +1428,9 @@ def main() -> None:
                 "2.1": {"section53_2_tie_without_deciding_vote_countermodel", "section53_2_tie_without_deciding_vote_is_invalid", "section53_2_tie_with_deciding_vote_witness", "section53_2_tie_with_deciding_vote_is_compliant"},
                 "2.2": {"section53_2_deliberative_vote_below_two_thirds_countermodel", "section53_2_deliberative_vote_below_two_thirds_is_invalid", "section53_2_deliberative_vote_two_thirds_boundary_witness", "section53_2_deliberative_vote_two_thirds_boundary_is_valid", "section53_2_cast_deliberative_vote_requires_two_thirds_exception"},
             }
-            if not required_by_clause[row["clause_path"]].issubset(set(declarations)):
-                fail(f"line {line}: section 53 must preserve distinct quorum and vote thresholds")
+            missing = required_by_clause[row["clause_path"]] - set(declarations)
+            if missing:
+                fail(f"line {line}: section 53 clause {row['clause_path']} missing declarations: {sorted(missing)}")
         if row["section"] == "52" and row["clause_path"] == "1":
             required = {
                 "section52_1_speaker_election_is_mandatory",
