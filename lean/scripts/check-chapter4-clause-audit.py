@@ -35,15 +35,24 @@ def main() -> None:
     ]
     unnumbered_audit = [
         row for row in audit
-        if row["section"] == "67" and row["clause_path"] == "1"
-        and row["source_line_start"] == "295" and row["source_line_end"] == "295"
+        if (
+            row["section"] == "67" and row["clause_path"] == "1"
+            and row["source_line_start"] == "295" and row["source_line_end"] == "295"
+        ) or (
+            row["section"] == "81" and row["clause_path"] == "text"
+            and row["source_line_start"] == "513" and row["source_line_end"] == "513"
+        ) or (
+            row["section"] == "82" and row["clause_path"] == "text"
+            and row["source_line_start"] == "517" and row["source_line_end"] == "517"
+        )
     ]
     numbered_audit_count = len(audit) - len(unnumbered_audit)
-    if len(indexed) != 320 or numbered_audit_count != 320 or len(unnumbered_audit) != 1:
+    if len(indexed) != 320 or numbered_audit_count != 320 or len(unnumbered_audit) != 3:
         fail(
-            "expected 320 indexed and audited numbered clauses plus the single "
-            f"unnumbered section 67 provision; found {len(indexed)} indexed, "
-            f"{numbered_audit_count} numbered audit rows and {len(unnumbered_audit)} section 67 rows"
+            "expected 320 indexed and audited numbered clauses plus unnumbered "
+            "sections 67, 81 and 82; found "
+            f"{len(indexed)} indexed, {numbered_audit_count} numbered audit rows "
+            f"and {len(unnumbered_audit)} unnumbered rows"
         )
     if set(audit[0]) != FIELDS:
         fail("audit columns do not match the required schema")
@@ -55,28 +64,53 @@ def main() -> None:
 
     for line, row in enumerate(audit, start=2):
         if row in unnumbered_audit:
-            if row["source_file"] != "en/04.md" or "Not more than ten part-time representatives" not in source_lines[294]:
-                fail(f"line {line}: section 67 audit row must point to its unnumbered source provision")
             if row["coverage_class"] != "PARTIAL" or row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
-                fail(f"line {line}: unnumbered section 67 provision must retain partial/historical status")
+                fail(f"line {line}: unnumbered provisions must retain partial/historical status")
             if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
-                fail(f"line {line}: section 67 operative rule and limitations are mandatory")
+                fail(f"line {line}: unnumbered provision rule and limitations are mandatory")
             declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
-            required = {
-                "Section67UniversalLocalGovernmentParticipation",
-                "Section67UniversalLocalGovernmentParticipation.compliant",
-                "section67_every_designated_representative_is_part_time_and_non_voting",
-                "section67_total_representatives_never_exceed_ten",
-                "Section67ParticipationExercise",
-                "Section67ParticipationExercise.compliant",
-                "section67_actual_participation_requires_necessity",
-                "section67_participation_without_necessity_countermodel",
-                "section67_participation_without_necessity_is_noncompliant",
-                "section67_no_participation_countermodel",
-                "section67_nonexercise_of_participation_is_compliant",
-            }
-            if not required.issubset(set(declarations)):
-                fail(f"line {line}: section 67 must universally enforce its cap, designation and non-voting rule")
+            if row["section"] == "67":
+                if row["source_file"] != "en/04.md" or "Not more than ten part-time representatives" not in source_lines[294]:
+                    fail(f"line {line}: section 67 audit row must point to its unnumbered source provision")
+                required = {
+                    "Section67UniversalLocalGovernmentParticipation",
+                    "Section67UniversalLocalGovernmentParticipation.compliant",
+                    "section67_every_designated_representative_is_part_time_and_non_voting",
+                    "section67_total_representatives_never_exceed_ten",
+                    "Section67ParticipationExercise",
+                    "Section67ParticipationExercise.compliant",
+                    "section67_actual_participation_requires_necessity",
+                    "section67_participation_without_necessity_countermodel",
+                    "section67_participation_without_necessity_is_noncompliant",
+                    "section67_no_participation_countermodel",
+                    "section67_nonexercise_of_participation_is_compliant",
+                }
+                if not required.issubset(set(declarations)):
+                    fail(f"line {line}: section 67 must universally enforce its cap, designation and non-voting rule")
+            elif row["section"] == "81":
+                if row["source_file"] != "en/04.md" or "A Bill assented to and signed by the President becomes an Act of Parliament" not in source_lines[512]:
+                    fail(f"line {line}: section 81 audit row must point to the unnumbered publication/commencement provision")
+                required = {
+                    "ActCommencement",
+                    "ActCommencement.effective",
+                    "section81_commencement_date_is_publication_or_act_date",
+                    "section81_unrelated_commencement_date_countermodel",
+                    "section81_unrelated_commencement_date_is_invalid",
+                    "section81_act_determined_commencement_witness",
+                    "section81_act_determined_commencement_is_valid",
+                }
+                if not required.issubset(set(declarations)):
+                    fail(f"line {line}: section 81 must bind commencement to publication or the Act-determined date")
+            elif row["section"] == "82":
+                if row["source_file"] != "en/04.md" or "The signed copy of an Act is conclusive evidence" not in source_lines[516]:
+                    fail(f"line {line}: section 82 audit row must point to the unnumbered safekeeping provision")
+                required = {
+                    "ParliamentaryActSafekeeping",
+                    "ParliamentaryActSafekeeping.valid",
+                    "section82_requires_constitutional_court_custody",
+                }
+                if not required.issubset(set(declarations)):
+                    fail(f"line {line}: section 82 must preserve conclusive evidence and Constitutional Court custody")
             continue
         key = (row["section"], row["source_line_start"])
         if key in seen:
