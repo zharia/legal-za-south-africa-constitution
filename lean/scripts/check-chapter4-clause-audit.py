@@ -159,22 +159,28 @@ def main() -> None:
             if not required_by_clause[row["clause_path"]].issubset(set(declarations)):
                 fail(f"line {line}: section 42 clause lacks its exact House, mandate or summoning/seat rule")
         if row["section"] == "43":
-            required = {
-                "legislative_authority_has_three_spheres",
-                "section43_every_sphere_has_its_constitutional_institution",
-                "section43_every_legislative_institution_is_allocated",
-                "section43_allocation_pairs_are_duplicate_free",
-                "section43_each_sphere_has_exactly_one_legislative_institution",
-                "section43_each_institution_is_vested_in_exactly_one_sphere",
-                "LegislativeCompetenceReference",
-                "section43_cross_reference_catalogue_has_three_entries",
-                "section43_national_authority_cross_reference_section44",
-                "section43_provincial_authority_cross_reference_section104",
-                "section43_local_authority_cross_reference_section156",
-                "section43_cross_reference_pairs_are_duplicate_free",
+            required_by_clause = {
+                "1": {
+                    "legislative_authority_has_three_spheres",
+                    "section43_every_sphere_has_its_constitutional_institution",
+                    "section43_every_legislative_institution_is_allocated",
+                    "section43_allocation_pairs_are_duplicate_free",
+                    "section43_each_sphere_has_exactly_one_legislative_institution",
+                    "section43_each_institution_is_vested_in_exactly_one_sphere",
+                    "LegislativeCompetenceReference",
+                    "section43_cross_reference_catalogue_has_three_entries",
+                    "section43_national_authority_cross_reference_section44",
+                    "section43_provincial_authority_cross_reference_section104",
+                    "section43_local_authority_cross_reference_section156",
+                    "section43_cross_reference_pairs_are_duplicate_free",
+                },
+                "1.1": {"section43_every_sphere_has_its_constitutional_institution", "section43_each_sphere_has_exactly_one_legislative_institution", "section43_national_authority_cross_reference_section44"},
+                "1.2": {"section43_every_sphere_has_its_constitutional_institution", "section43_each_sphere_has_exactly_one_legislative_institution", "section43_provincial_authority_cross_reference_section104"},
+                "1.3": {"section43_every_sphere_has_its_constitutional_institution", "section43_each_sphere_has_exactly_one_legislative_institution", "section43_local_authority_cross_reference_section156"},
             }
+            required = required_by_clause[row["clause_path"]]
             if not required.issubset(set(declarations)):
-                fail(f"line {line}: section 43 must prove the complete one-to-one sphere/institution allocation")
+                fail(f"line {line}: section 43 clause lacks its sphere/institution allocation or competence cross-reference proof")
         if row["section"] == "66" and row["clause_path"] == "2":
             required = {
                 "Section66UniversalAttendancePower",
