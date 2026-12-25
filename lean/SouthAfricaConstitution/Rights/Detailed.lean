@@ -5702,6 +5702,22 @@ theorem section35_every_arrested_person_has_each_arrest_right
     rights.arrestedPersonRight right person :=
   rights.everyArrestedPersonHasEachRight person hArrested right hListed
 
+/-- Section 35(1) parent guarantee: every person arrested for allegedly
+committing an offence receives each of the six distinct arrested-stage
+rights enumerated in paragraphs (a)–(f). The six-member catalogue is
+separately proved to be disjoint from the six detained-person rights. -/
+theorem section35_1_every_arrested_person_has_all_six_arrest_stage_rights
+    {Person : Type} (rights : Section35UniversalProceduralRights Person)
+    (person : Person) (hArrested : rights.arrestedForAllegedOffence person) :
+    section35ArrestedPersonRights.length = 6 ∧
+      ∀ right, right ∈ section35ArrestedPersonRights →
+        rights.arrestedPersonRight right person := by
+  constructor
+  · exact (section35_arrested_and_detained_rights_partition_the_catalogue).1
+  · intro right hListed
+    exact section35_every_arrested_person_has_each_arrest_right
+      rights person hArrested right hListed
+
 /-- Section 35(1)(a): the arrested-person right to remain silent is
 projected from the arrested-stage catalogue, not borrowed from the
 accused-person fair-trial catalogue. -/
