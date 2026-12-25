@@ -7147,6 +7147,37 @@ theorem section35_1_d_promptness_is_independently_required :
   simp [ArrestFirstAppearanceTiming.compliant,
     section35_1_d_delayed_without_reason_countermodel]
 
+/-- Positive boundary witness for the ordinary section 35(1)(d)(i)
+branch: an appearance at the 48-hour outer limit satisfies the numerical
+limit, provided the independent promptness requirement is also met. -/
+def section35_1_d_ordinary_48_hour_boundary_witness :
+    ArrestFirstAppearanceTiming where
+  broughtBeforeCourt := True
+  asSoonAsReasonablyPossible := True
+  hoursAfterArrest := 48
+  fortyEightHoursExpiredOutsideOrdinaryCourtHoursOrNonCourtDay := False
+  broughtBeforeCourtByEndOfFirstOrdinaryCourtDayAfterExpiry := False
+
+theorem section35_1_d_ordinary_48_hour_boundary_is_compliant :
+    section35_1_d_ordinary_48_hour_boundary_witness.compliant := by
+  decide
+
+/-- Positive boundary witness for section 35(1)(d)(ii): when the exceptional
+calendar condition applies, appearance by the end of the first ordinary court
+day after expiry satisfies that branch. The independent promptness predicate
+remains explicit. -/
+def section35_1_d_exceptional_endpoint_boundary_witness :
+    ArrestFirstAppearanceTiming where
+  broughtBeforeCourt := True
+  asSoonAsReasonablyPossible := True
+  hoursAfterArrest := 48
+  fortyEightHoursExpiredOutsideOrdinaryCourtHoursOrNonCourtDay := True
+  broughtBeforeCourtByEndOfFirstOrdinaryCourtDayAfterExpiry := True
+
+theorem section35_1_d_exceptional_endpoint_boundary_is_compliant :
+    section35_1_d_exceptional_endpoint_boundary_witness.compliant := by
+  decide
+
 /-- Section 35(2)(e): minimum specified conditions of detention. -/
 inductive DignifiedDetentionCondition where
   | opportunityForExercise
