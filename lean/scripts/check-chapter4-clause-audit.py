@@ -137,7 +137,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/04.md")
         if row["source_file"] != "en/04.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49", "50", "51"} else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49", "50", "51"} or (row["section"] == "52" and row["clause_path"] in {"1", "2", "4", "5"}) else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: Chapter 4 coverage class differs from the source-bounded model status")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -216,12 +216,24 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 66(2) must preserve the discretionary power and constrain every actual attendance requirement")
+        if row["section"] == "52" and row["clause_path"] == "3":
+            required = {
+                "Section52Schedule3Procedure",
+                "Section52Schedule3Procedure.valid",
+                "section52_3_schedule3_part_a_applies",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 52(3) must apply Schedule 3 Part A to both elections")
         if row["section"] == "52" and row["clause_path"] == "4":
             required = {
                 "Section52RemovalOfPresidingOfficer",
                 "section52_4_removal_requires_majority_presence",
                 "section52_4_half_membership_countermodel",
                 "section52_4_half_membership_quorum_is_invalid",
+                "section52_4_minimum_majority_presence_witness",
+                "section52_4_minimum_majority_presence_is_compliant",
+                "section52_4_no_resolution_low_attendance_witness",
+                "section52_4_no_resolution_does_not_trigger_presence_threshold",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 52(4) must enforce a majority of total membership present")
@@ -1353,6 +1365,10 @@ def main() -> None:
                 "section52_1_omitting_deputy_speaker_is_invalid",
                 "section52_1_external_deputy_speaker_countermodel",
                 "section52_1_external_deputy_speaker_is_invalid",
+                "section52_1_omitted_speaker_countermodel",
+                "section52_1_omitting_speaker_is_invalid",
+                "section52_1_external_speaker_countermodel",
+                "section52_1_external_speaker_is_invalid",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 52(1) must separately require both offices and Assembly-member eligibility")
@@ -1362,6 +1378,8 @@ def main() -> None:
                 "section52_2_unallocated_speaker_election_is_invalid",
                 "section52_2_wrong_deputy_election_presiding_officer_countermodel",
                 "section52_2_wrong_deputy_election_presiding_officer_is_invalid",
+                "section52_2_designated_judge_witness",
+                "section52_2_designated_judge_route_is_compliant",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 52(2) must preserve the distinct presiding authority for each election")
