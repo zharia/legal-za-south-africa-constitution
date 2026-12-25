@@ -947,3 +947,12 @@ Outstanding legal/application inputs: confidentiality and practical scope of con
 Both clauses are MODELLED at source-bounded scope. Section 35(2)(c) makes State-funded legal-practitioner assignment, State expense and prompt notice conditional on substantial injustice otherwise resulting; separate negative witnesses test each duty and a positive boundary witness preserves the trigger. Section 35(2)(d) requires personal access to a court to challenge detention lawfulness and release when detention is unlawful; separate countermodels reject denial of either protection. Audit, coverage, remediation queue, guards, generator and report are synchronized.
 
 Outstanding legal/application inputs include the substantial-injustice threshold, legal standards for detention lawfulness, assignment and court-access procedures, evidence, remedies and fact-specific application. Current baseline: 249 MODELLED / 1,371 PARTIAL / 80 UNASSESSED overall; numbered clauses 209 MODELLED / 1,370 PARTIAL; Chapter 2 180 MODELLED / 59 PARTIAL. Run exact-head CI before proceeding.
+
+
+## Next completed tranche — Sections 35(2)(e)–(f)
+
+Section 35(2)(e), section 35(2)(f), and the four visitor subclauses (i)–(iv) are MODELLED at source-bounded scope. The detention-conditions model covers detained persons and sentenced prisoners, requires dignity-consistent conditions and independently projects exercise, accommodation, nutrition, reading material and medical treatment (the latter four at State expense). A countermodel rejects omission of the minimum package.
+
+The visitor model preserves spouse/partner, next of kin, chosen religious counsellor and chosen medical practitioner as four distinct relationships. For each existing protected relationship, communication and visits are required. Separate countermodels reject denial of either; a boundary witness avoids inventing a relationship or visitor.
+
+Audit, coverage register, remediation queue, classification guards, generator and report are synchronized. Outstanding legal/application inputs include dignity and adequacy standards, resource facts, individual needs, proof of protected relationships, confidentiality, reasonable security restrictions, practical access and remedies. Current baseline: 255 MODELLED / 1,365 PARTIAL / 80 UNASSESSED overall; numbered clauses 215 MODELLED / 1,364 PARTIAL; Chapter 2 186 MODELLED / 53 PARTIAL. Run exact-head CI before proceeding.
