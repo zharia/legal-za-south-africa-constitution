@@ -137,7 +137,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/04.md")
         if row["source_file"] != "en/04.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49", "50", "51", "53"} or (row["section"] == "52" and row["clause_path"] in {"1", "2", "4", "5"}) else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49", "50", "51", "53"} or (row["section"] == "52" and row["clause_path"] in {"1", "2", "4", "5"}) or (row["section"] == "55" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.2.1", "2.2.2"}) else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: Chapter 4 coverage class differs from the source-bounded model status")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -1338,13 +1338,19 @@ def main() -> None:
             }
             if row["clause_path"] in required_by_clause and not required_by_clause[row["clause_path"]].issubset(set(declarations)):
                 fail(f"line {line}: section 56 must preserve universal target scope and bounded compulsion")
-        if row["section"] == "55" and row["clause_path"] in {"2.1", "2.2.2"}:
+        if row["section"] == "55" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.2.1", "2.2.2"}:
             required_by_clause = {
-                "2.1": {"Section55AccountabilityAndOversight", "Section55AccountabilityAndOversight.compliant", "section55_2_a_every_national_executive_organ_accountable", "section55_2_a_missing_accountability_countermodel", "section55_2_a_every_national_executive_organ_must_be_accountable"},
-                "2.2.2": {"Section55AccountabilityAndOversight", "Section55AccountabilityAndOversight.compliant", "section55_2_b_every_organ_of_state_under_oversight", "section55_2_b_missing_organ_oversight_countermodel", "section55_2_b_every_organ_of_state_must_be_under_oversight"},
+                "1": {"section55_1_a_all_legislative_options_witness", "section55_1_a_all_legislative_options_are_available", "section55_1_b_non_money_initiative_witness", "section55_1_b_non_money_initiative_is_permitted", "section55_1_b_money_bill_initiative_countermodel", "section55_1_b_money_bill_initiative_is_excluded"},
+                "1.1": {"section55_1_a_all_legislative_options_witness", "section55_1_a_all_legislative_options_are_available"},
+                "1.2": {"section55_1_b_non_money_initiative_witness", "section55_1_b_non_money_initiative_is_permitted", "section55_1_b_money_bill_initiative_countermodel", "section55_1_b_money_bill_initiative_is_excluded"},
+                "2": {"section55_universal_compliant_witness", "section55_universal_compliant_witness_is_compliant", "Section55AccountabilityAndOversight", "Section55AccountabilityAndOversight.compliant"},
+                "2.1": {"section55_universal_compliant_witness", "section55_universal_compliant_witness_is_compliant", "section55_2_a_every_national_executive_organ_accountable", "section55_2_a_missing_accountability_countermodel", "section55_2_a_every_national_executive_organ_must_be_accountable"},
+                "2.2": {"section55_universal_compliant_witness", "section55_universal_compliant_witness_is_compliant", "section55_2_b_oversight_scope_witness", "section55_2_b_all_express_oversight_objects_are_included", "section55_2_b_oversight_scope"},
+                "2.2.1": {"section55_2_b_oversight_scope_witness", "section55_2_b_all_express_oversight_objects_are_included", "section55_2_b_oversight_scope"},
+                "2.2.2": {"section55_universal_compliant_witness", "section55_universal_compliant_witness_is_compliant", "section55_2_b_every_organ_of_state_under_oversight", "section55_2_b_missing_organ_oversight_countermodel", "section55_2_b_every_organ_of_state_must_be_under_oversight"},
             }
             if not required_by_clause[row["clause_path"]].issubset(set(declarations)):
-                fail(f"line {line}: section 55 must universally cover the relevant executive organs and organs of state")
+                fail(f"line {line}: section 55 must preserve legislative powers and universal accountability/oversight scope")
         if row["section"] == "53" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "2", "2.1", "2.2"}:
             required_by_clause = {
                 "1": {"section53_1_1_bill_quorum_boundary_witness", "section53_1_1_bill_quorum_minimum_majority_is_valid", "section53_1_2_other_quorum_one_third_boundary_witness", "section53_1_2_other_quorum_one_third_boundary_is_valid", "section53_1_3_votes_cast_majority_boundary_witness", "section53_1_3_votes_cast_minimum_majority_is_valid"},
