@@ -7890,3 +7890,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - The full build on run [51750659523](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51750659523) exposed duplicate Section 75 countermodel declarations in `Parliament.lean`. The same four witness/theorem pairs had been appended twice while the Section 75 workstream was being advanced concurrently.
 - Removed only the second duplicate block, retaining the original witnesses, theorem proofs and the intervening Section 75 reconsideration theorem. No substantive Section 75 rule or counterexample was discarded.
 - A fresh exact-head full build is required after this repair.
+
+
+## 25 December 2026 — reconcile section 37(1)(b) MODELLED promotion across all inventories
+
+- The Chapter 2 audit validator now requires section 37(1)(b) to be MODELLED at source-bounded scope, reflecting the direct necessity projection and invalid-declaration countermodel. Aligned `CLAUSE_COVERAGE.tsv` with that classification and removed the row from the PARTIAL remediation queue.
+- Updated the generated coverage-report source, `COVERAGE_REPORT.md`, the Chapter 2 validator summary and README. The current totals are 223 MODELLED, 1,397 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 183 MODELLED and 1,396 PARTIAL across 1,579 numbered clauses; and a 1,396-row numbered remediation queue. The 121 standalone unnumbered records remain 40 MODELLED, one PARTIAL and 80 UNASSESSED.
+- Section 37(1)(b) remains HISTORICAL_SOURCE_ONLY. MODELLED means the source-bounded rule is represented and proved; it does not certify current law or decide the fact-sensitive necessity assessment.
+- The preceding full run [51751221551](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51751221551) caught the inventory mismatch before this reconciliation. Exact-head CI is required after the aligned files are committed.
