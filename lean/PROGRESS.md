@@ -7851,3 +7851,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The section 37(1)(b) necessity predicate now has a universal projection theorem and a countermodel rejecting a declaration that lacks necessity. The Chapter 2 checker already expected this clause to be MODELLED, but the audit still labelled it PARTIAL. Corrected the coverage class to MODELLED and synchronised the queue's proof anchors and gap. The evidential/legal standard for necessity remains an external application input; MODELLED here means the normative predicate itself is represented and proved, not that real-world necessity is decided by Lean.
 - Audit update and queue commit: `c39c1247229fe51f47b436ea1c4b978b5c629272` (audit update committed immediately before queue synchronisation). Exact-head CI pending.
+
+
+## 25 December 2026 — Section 37(2) countermodel proof correction
+
+- The full build on run [51750136180](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51750136180) compiled the Section 36 factor proofs and the rest of the model, but the new over-21-day declaration countermodel left the arithmetic goal `initialEmergencyMaximumDays < 22` unfolded.
+- Made the source-defined 21-day constant explicit in the countermodel proof's simplification set. This is a proof-normalisation correction; the constitutional rule and countermodel values are unchanged.
+- The same run did not reach the Chapter 2 audit scripts because the Lean build failed. The exact current tree, including the Section 37(3) matter-specific projections, requires a fresh full run.
