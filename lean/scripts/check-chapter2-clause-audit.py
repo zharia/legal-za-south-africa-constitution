@@ -84,7 +84,7 @@ def main() -> None:
                 or (row["section"] == "16" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4", "2", "2.1", "2.2", "2.3"})
                 or (row["section"] == "19" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "2", "3", "3.1", "3.2"})
                 or (row["section"] == "21" and row["clause_path"] in {"1", "2", "3", "4"})
-                or (row["section"] == "37" and row["clause_path"] in {"1", "1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "3.3", "4.1", "4.2.1", "4.2.2", "4.2.3", "5.1", "5.2", "5.3", "6", "6.1", "6.2", "6.3", "6.4", "6.5", "6.6", "6.7", "6.8", "8"})
+                or (row["section"] == "37" and row["clause_path"] in {"1", "1.1", "1.2", "6", "8"})
                 or (row["section"] == "38" and row["clause_path"] == "1")
                 or (row["section"] == "39" and row["clause_path"] == "3")
                 or (row["section"] == "23" and row["clause_path"] in {"1", "2", "2.1", "2.2", "2.3", "3", "3.1", "3.2", "4", "4.1", "4.2", "4.3", "5", "6"})
