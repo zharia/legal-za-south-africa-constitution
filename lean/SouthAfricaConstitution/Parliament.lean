@@ -7793,6 +7793,164 @@ def Section74DetailedPublicProcess.valid
     | .assemblySitting => p.daysFromIntroductionToAssemblyVote ≥ 30
     | .assemblyInRecess => p.daysFromTablingToAssemblyVote ≥ 30)
 
+/-- A fully compliant non-NCOP-approval route used as the base for
+independent countermodels of sections 74(5)–(7). -/
+def section74_detailed_public_process_baseline : Section74DetailedPublicProcess where
+  amendmentVote :=
+    { category := .otherConstitutionalProvision
+      assemblyVotesFor := 2
+      assemblyTotalMembers := 3
+      provincesVotingFor := 0
+      totalProvinces := 9
+      amendmentRelatesToMatterAffectingNCOP := False
+      altersProvincialBoundaries := False
+      altersProvincialPowers := False
+      altersProvincialFunctions := False
+      altersProvincialInstitutions := False
+      amendsProvisionDealingSpecificallyWithProvincialMatter := False
+      concernsOnlySpecificProvinceOrProvinces := False
+      affectedProvinceApprovalObtained := False }
+  intendedToIntroduceUnderSection73_2 := True
+  particularsPublishedInNationalGovernmentGazette := True
+  publicationCompliesWithAssemblyRules := True
+  daysBetweenPublicationAndIntroduction := 30
+  particularsSubmittedToProvincialLegislaturesForViews := True
+  submissionCompliesWithAssemblyRules := True
+  particularsSubmittedToNCOPForPublicDebate := True
+  submissionCompliesWithNCOPRules := True
+  billIntroduced := True
+  writtenCommentsReceived := True
+  writtenCommentsSubmittedToSpeakerForTabling := True
+  writtenCommentsSubmittedToNCOPChairpersonForTabling := True
+  introductionContext := .assemblySitting
+  daysFromIntroductionToAssemblyVote := 30
+  daysFromTablingToAssemblyVote := 30
+
+/-- A compliant route where NCOP approval is required, used to test
+the distinct Chairperson tabling duty in section 74(6). -/
+def section74_detailed_ncop_approval_process_baseline :
+    Section74DetailedPublicProcess :=
+  { section74_detailed_public_process_baseline with
+    amendmentVote :=
+      { section74_detailed_public_process_baseline.amendmentVote with
+        amendmentRelatesToMatterAffectingNCOP := True }
+    particularsSubmittedToNCOPForPublicDebate := False
+    submissionCompliesWithNCOPRules := False }
+
+/-- Section 74(5)(a): an intended amendment Bill cannot proceed without
+Gazette publication of the proposed particulars. -/
+def section74_5_missing_gazette_publication_countermodel :
+    Section74DetailedPublicProcess :=
+  { section74_detailed_public_process_baseline with
+    particularsPublishedInNationalGovernmentGazette := False }
+
+theorem section74_5_gazette_publication_is_required :
+    ¬ section74_5_missing_gazette_publication_countermodel.valid := by
+  simp [Section74DetailedPublicProcess.valid,
+    section74_5_missing_gazette_publication_countermodel,
+    section74_detailed_public_process_baseline,
+    Section74DetailedPublicProcess.ncopApprovalRequired,
+    ConstitutionalAmendmentVote.provinceApprovalRequired,
+    ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger]
+
+/-- Section 74(5)(b): intended introduction requires submission of the
+proposed particulars to provincial legislatures for their views. -/
+def section74_5_missing_provincial_views_countermodel :
+    Section74DetailedPublicProcess :=
+  { section74_detailed_public_process_baseline with
+    particularsSubmittedToProvincialLegislaturesForViews := False }
+
+theorem section74_5_provincial_views_are_required :
+    ¬ section74_5_missing_provincial_views_countermodel.valid := by
+  simp [Section74DetailedPublicProcess.valid,
+    section74_5_missing_provincial_views_countermodel,
+    section74_detailed_public_process_baseline,
+    Section74DetailedPublicProcess.ncopApprovalRequired,
+    ConstitutionalAmendmentVote.provinceApprovalRequired,
+    ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger]
+
+/-- Section 74(5)(c): where NCOP approval is not required, the particulars
+must nevertheless be submitted to the Council for public debate. -/
+def section74_5_missing_ncop_public_debate_countermodel :
+    Section74DetailedPublicProcess :=
+  { section74_detailed_public_process_baseline with
+    particularsSubmittedToNCOPForPublicDebate := False }
+
+theorem section74_5_public_debate_is_required_when_approval_is_not :
+    ¬ section74_5_missing_ncop_public_debate_countermodel.valid := by
+  simp [Section74DetailedPublicProcess.valid,
+    section74_5_missing_ncop_public_debate_countermodel,
+    section74_detailed_public_process_baseline,
+    Section74DetailedPublicProcess.ncopApprovalRequired,
+    ConstitutionalAmendmentVote.provinceApprovalRequired,
+    ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger]
+
+/-- Section 74(6)(a): received written comments must be submitted to the
+Speaker for tabling when the Bill is introduced. -/
+def section74_6_missing_speaker_tabling_countermodel :
+    Section74DetailedPublicProcess :=
+  { section74_detailed_public_process_baseline with
+    writtenCommentsSubmittedToSpeakerForTabling := False }
+
+theorem section74_6_speaker_tabling_is_required :
+    ¬ section74_6_missing_speaker_tabling_countermodel.valid := by
+  simp [Section74DetailedPublicProcess.valid,
+    section74_6_missing_speaker_tabling_countermodel,
+    section74_detailed_public_process_baseline,
+    Section74DetailedPublicProcess.ncopApprovalRequired,
+    ConstitutionalAmendmentVote.provinceApprovalRequired,
+    ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger]
+
+/-- Section 74(6)(b): for amendments requiring NCOP approval, received
+written comments must also be submitted to the Council Chairperson. -/
+def section74_6_missing_ncop_chairperson_tabling_countermodel :
+    Section74DetailedPublicProcess :=
+  { section74_detailed_ncop_approval_process_baseline with
+    writtenCommentsSubmittedToNCOPChairpersonForTabling := False }
+
+theorem section74_6_ncop_chairperson_tabling_is_required :
+    ¬ section74_6_missing_ncop_chairperson_tabling_countermodel.valid := by
+  simp [Section74DetailedPublicProcess.valid,
+    section74_6_missing_ncop_chairperson_tabling_countermodel,
+    section74_detailed_ncop_approval_process_baseline,
+    section74_detailed_public_process_baseline,
+    Section74DetailedPublicProcess.ncopApprovalRequired,
+    ConstitutionalAmendmentVote.provinceApprovalRequired,
+    ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger]
+
+/-- Section 74(7): a Bill introduced while the Assembly is sitting
+cannot be put to a vote within the 30-day period from introduction. -/
+def section74_7_sitting_vote_too_early_countermodel :
+    Section74DetailedPublicProcess :=
+  { section74_detailed_public_process_baseline with
+    daysFromIntroductionToAssemblyVote := 29 }
+
+theorem section74_7_sitting_vote_requires_30_days :
+    ¬ section74_7_sitting_vote_too_early_countermodel.valid := by
+  simp [Section74DetailedPublicProcess.valid,
+    section74_7_sitting_vote_too_early_countermodel,
+    section74_detailed_public_process_baseline,
+    Section74DetailedPublicProcess.ncopApprovalRequired,
+    ConstitutionalAmendmentVote.provinceApprovalRequired,
+    ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger]
+
+/-- Section 74(7): when the Assembly is in recess, the cooling-off
+period runs from tabling rather than introduction. -/
+def section74_7_recess_vote_too_early_countermodel :
+    Section74DetailedPublicProcess :=
+  { section74_detailed_public_process_baseline with
+    introductionContext := .assemblyInRecess
+    daysFromTablingToAssemblyVote := 29 }
+
+theorem section74_7_recess_vote_requires_30_days_from_tabling :
+    ¬ section74_7_recess_vote_too_early_countermodel.valid := by
+  simp [Section74DetailedPublicProcess.valid,
+    section74_7_recess_vote_too_early_countermodel,
+    section74_detailed_public_process_baseline,
+    Section74DetailedPublicProcess.ncopApprovalRequired,
+    ConstitutionalAmendmentVote.provinceApprovalRequired,
+    ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger]
+
 /-- Publication and provincial-legislature consultation must precede
 introduction by at least 30 days and follow the Assembly's rules. -/
 theorem section74_5_publication_and_provincial_consultation_precede_introduction
