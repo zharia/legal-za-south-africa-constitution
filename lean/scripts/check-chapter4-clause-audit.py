@@ -509,6 +509,8 @@ def main() -> None:
                 "section65_2_every_provincial_delegation_has_uniform_vote_authority_route",
                 "section65_2_omitted_delegation_countermodel",
                 "section65_2_every_delegation_must_have_conferral_procedure",
+                "section65_2_uniform_conferral_witness",
+                "section65_2_uniform_conferral_witness_is_compliant",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 65(2) must cover every provincial delegation uniformly")
