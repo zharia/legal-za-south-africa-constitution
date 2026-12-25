@@ -8215,6 +8215,33 @@ def NCOPEvidenceAndPetitions.valid
   e.mayReceivePetitionsRepresentationsAndSubmissions ∧
   e.compulsionExercisedUnderCouncilRulesAndOrders
 
+
+/-- Positive exercise witness: the Council exercises each of the six
+internal-control powers within the authority conferred by section 70(1)(a). -/
+def section70_1_a_all_six_internal_control_exercise_witness :
+    Section70InternalControlExercise where
+  authority := {
+    mayDetermineInternalArrangements := True
+    mayControlInternalArrangements := True
+    mayDetermineProceedings := True
+    mayControlProceedings := True
+    mayDetermineProcedures := True
+    mayControlProcedures := True
+  }
+  determinesInternalArrangements := True
+  controlsInternalArrangements := True
+  determinesProceedings := True
+  controlsProceedings := True
+  determinesProcedures := True
+  controlsProcedures := True
+
+theorem section70_1_a_all_six_internal_control_exercise_is_valid :
+    section70_1_a_all_six_internal_control_exercise_witness.authority.compliant ∧
+    section70_1_a_all_six_internal_control_exercise_witness.valid := by
+  simp [Section70InternalControlAuthority.compliant,
+    Section70InternalControlExercise.valid,
+    section70_1_a_all_six_internal_control_exercise_witness]
+
 /-- Section 71: NCOP delegates and specified participants have protected
 speech and immunity for parliamentary proceedings and submissions. -/
 structure NCOPPrivilege where
