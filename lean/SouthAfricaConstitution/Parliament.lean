@@ -10340,6 +10340,120 @@ theorem section71_1_b_missing_damages_immunity_is_noncompliant :
     section71_1_b_missing_damages_immunity_countermodel]
 
 
+/-- Positive model for section 71(1)(c): every revelation causally
+resulting from protected parliamentary material receives all three
+immunities for every protected person. -/
+def section71_1_c_derived_immunity_witness :
+    Section71UniversalPrivilege Unit Bool where
+  persons :=
+    { isNCOPDelegate := fun _ => True
+      isCabinetMember := fun _ => True
+      isDeputyMinister := fun _ => True
+      isNationalExecutiveOfficial := fun _ => True
+      isProvincialExecutiveOfficial := fun _ => True
+      isLocalGovernmentRepresentative := fun _ => True }
+  saidInCouncilOrCommittee := fun material => material = true
+  producedBeforeCouncilOrCommittee := fun material => material = true
+  submittedToCouncilOrCommittee := fun material => material = true
+  revealedAsResultOf := fun source revelation =>
+    source = true ∧ revelation = false
+  freedomOfSpeechSubjectToCouncilRules := fun _ => True
+  immuneFromCivilOrCriminalProceedings := fun _ _ => True
+  immuneFromArrestOrImprisonment := fun _ _ => True
+  immuneFromDamages := fun _ _ => True
+
+theorem section71_1_c_derived_immunity_witness_is_compliant :
+    section71_1_c_derived_immunity_witness.compliant := by
+  simp [Section71UniversalPrivilege.compliant,
+    Section71UniversalPrivilege.protectedMaterial,
+    Section71ProtectedPersons.protected,
+    section71_1_c_derived_immunity_witness]
+
+/-- Countermodel: civil/criminal immunity must extend to a revelation
+causally resulting from protected parliamentary material. -/
+def section71_1_c_missing_civil_criminal_derivative_immunity_countermodel :
+    Section71UniversalPrivilege Unit Bool where
+  persons :=
+    { isNCOPDelegate := fun _ => True
+      isCabinetMember := fun _ => False
+      isDeputyMinister := fun _ => False
+      isNationalExecutiveOfficial := fun _ => False
+      isProvincialExecutiveOfficial := fun _ => False
+      isLocalGovernmentRepresentative := fun _ => False }
+  saidInCouncilOrCommittee := fun material => material = true
+  producedBeforeCouncilOrCommittee := fun _ => False
+  submittedToCouncilOrCommittee := fun _ => False
+  revealedAsResultOf := fun source revelation =>
+    source = true ∧ revelation = false
+  freedomOfSpeechSubjectToCouncilRules := fun _ => True
+  immuneFromCivilOrCriminalProceedings := fun _ material => material = true
+  immuneFromArrestOrImprisonment := fun _ _ => True
+  immuneFromDamages := fun _ _ => True
+
+theorem section71_1_c_missing_civil_criminal_derivative_immunity_is_noncompliant :
+    ¬ section71_1_c_missing_civil_criminal_derivative_immunity_countermodel.compliant := by
+  simp [Section71UniversalPrivilege.compliant,
+    Section71UniversalPrivilege.protectedMaterial,
+    Section71ProtectedPersons.protected,
+    section71_1_c_missing_civil_criminal_derivative_immunity_countermodel]
+
+/-- Countermodel: arrest/imprisonment immunity must extend to a revelation
+causally resulting from protected parliamentary material. -/
+def section71_1_c_missing_arrest_imprisonment_derivative_immunity_countermodel :
+    Section71UniversalPrivilege Unit Bool where
+  persons :=
+    { isNCOPDelegate := fun _ => True
+      isCabinetMember := fun _ => False
+      isDeputyMinister := fun _ => False
+      isNationalExecutiveOfficial := fun _ => False
+      isProvincialExecutiveOfficial := fun _ => False
+      isLocalGovernmentRepresentative := fun _ => False }
+  saidInCouncilOrCommittee := fun material => material = true
+  producedBeforeCouncilOrCommittee := fun _ => False
+  submittedToCouncilOrCommittee := fun _ => False
+  revealedAsResultOf := fun source revelation =>
+    source = true ∧ revelation = false
+  freedomOfSpeechSubjectToCouncilRules := fun _ => True
+  immuneFromCivilOrCriminalProceedings := fun _ _ => True
+  immuneFromArrestOrImprisonment := fun _ material => material = true
+  immuneFromDamages := fun _ _ => True
+
+theorem section71_1_c_missing_arrest_imprisonment_derivative_immunity_is_noncompliant :
+    ¬ section71_1_c_missing_arrest_imprisonment_derivative_immunity_countermodel.compliant := by
+  simp [Section71UniversalPrivilege.compliant,
+    Section71UniversalPrivilege.protectedMaterial,
+    Section71ProtectedPersons.protected,
+    section71_1_c_missing_arrest_imprisonment_derivative_immunity_countermodel]
+
+/-- Countermodel: damages immunity must extend to a revelation causally
+resulting from protected parliamentary material. -/
+def section71_1_c_missing_damages_derivative_immunity_countermodel :
+    Section71UniversalPrivilege Unit Bool where
+  persons :=
+    { isNCOPDelegate := fun _ => True
+      isCabinetMember := fun _ => False
+      isDeputyMinister := fun _ => False
+      isNationalExecutiveOfficial := fun _ => False
+      isProvincialExecutiveOfficial := fun _ => False
+      isLocalGovernmentRepresentative := fun _ => False }
+  saidInCouncilOrCommittee := fun material => material = true
+  producedBeforeCouncilOrCommittee := fun _ => False
+  submittedToCouncilOrCommittee := fun _ => False
+  revealedAsResultOf := fun source revelation =>
+    source = true ∧ revelation = false
+  freedomOfSpeechSubjectToCouncilRules := fun _ => True
+  immuneFromCivilOrCriminalProceedings := fun _ _ => True
+  immuneFromArrestOrImprisonment := fun _ _ => True
+  immuneFromDamages := fun _ material => material = true
+
+theorem section71_1_c_missing_damages_derivative_immunity_is_noncompliant :
+    ¬ section71_1_c_missing_damages_derivative_immunity_countermodel.compliant := by
+  simp [Section71UniversalPrivilege.compliant,
+    Section71UniversalPrivilege.protectedMaterial,
+    Section71ProtectedPersons.protected,
+    section71_1_c_missing_damages_derivative_immunity_countermodel]
+
+
 /-- Section 72: the Council must facilitate public involvement and conduct
 business openly; sittings and committee sittings are public subject to
 reasonable access/search measures. Committee exclusion is permitted only
