@@ -1548,3 +1548,10 @@ Current inventory: Chapter 4 156 MODELLED / 164 PARTIAL; global 484 MODELLED / 1
 The causal relation from protected parliamentary material to resulting revelation is explicit. All three immunity heads extend to the revelation: civil/criminal proceedings, arrest/imprisonment and damages. A positive witness and three independent omission countermodels guard each head, alongside the local-government beneficiary countermodel.
 
 Current inventory: Chapter 4 157 MODELLED / 163 PARTIAL; global 485 MODELLED / 1,135 PARTIAL / 80 UNASSESSED; remediation queue 1134. Exact-head CI pending. All classifications remain HISTORICAL_SOURCE_ONLY.
+
+
+## Active tranche — Sections 71(2) and 71(3)
+
+Section 71(2) now has a positive witness for national-legislation prescription, a valid non-prescription witness and a countermodel rejecting prescription from a non-national source. Section 71(3) retains its universal direct-charge rule and now has a positive qualifying remuneration witness plus a countermodel rejecting a qualifying payment not charged to the National Revenue Fund.
+
+Current inventory: Chapter 4 159 MODELLED / 161 PARTIAL across 320 numbered clauses; global 487 MODELLED / 1,133 PARTIAL / 80 UNASSESSED; remediation queue 1132. The previous section 71(1)(c) exact-head Lean and deployment workflows passed (runs 7691 and 8019); exact-head CI for this increment is pending. All statuses remain HISTORICAL_SOURCE_ONLY.
