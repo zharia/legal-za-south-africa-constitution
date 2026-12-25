@@ -6490,6 +6490,96 @@ theorem section56_compulsion_without_authority_is_invalid :
   simp [Section56UniversalPowers.compliant,
     section56_unauthorised_compulsion_countermodel]
 
+/-- Positive witness for the oath/affirmation branch of the summons power. -/
+def section56_summons_evidence_witness : Section56Summons where
+  assemblyOrCommittee := True
+  anyPerson := True
+  evidenceOnOathOrAffirmation := True
+  productionOfDocuments := False
+
+theorem section56_summons_evidence_witness_is_valid :
+    section56_summons_evidence_witness.valid := by
+  simp [Section56Summons.valid, section56_summons_evidence_witness]
+
+/-- Positive witness for the alternative document-production branch. -/
+def section56_summons_documents_witness : Section56Summons where
+  assemblyOrCommittee := True
+  anyPerson := True
+  evidenceOnOathOrAffirmation := False
+  productionOfDocuments := True
+
+theorem section56_summons_documents_witness_is_valid :
+    section56_summons_documents_witness.valid := by
+  simp [Section56Summons.valid, section56_summons_documents_witness]
+
+/-- Positive witness for compulsion where both statutory/rules authority
+and the paragraph (a)/(b) connection are present. -/
+def section56_lawful_compulsion_witness : Section56Compulsion where
+  mayCompel := True
+  anyPersonOrInstitution := True
+  authorisedByNationalLegislationOrAssemblyRules := True
+  relatesToSummonsOrReportingRequirementUnderAOrB := True
+
+theorem section56_lawful_compulsion_is_valid :
+    section56_lawful_compulsion_witness.valid := by
+  simp [Section56Compulsion.valid, section56_lawful_compulsion_witness]
+
+/-- Countermodel: a lawful basis alone does not authorise compulsion
+unconnected to a paragraph (a) summons or paragraph (b) report. -/
+def section56_unconnected_compulsion_countermodel : Section56Compulsion where
+  mayCompel := True
+  anyPersonOrInstitution := True
+  authorisedByNationalLegislationOrAssemblyRules := True
+  relatesToSummonsOrReportingRequirementUnderAOrB := False
+
+theorem section56_compulsion_without_a_or_b_connection_is_invalid :
+    ¬ section56_unconnected_compulsion_countermodel.valid := by
+  simp [Section56Compulsion.valid,
+    section56_unconnected_compulsion_countermodel]
+
+/-- Positive witness for the distinct petition, representation and
+submission powers. -/
+def section56_petitions_and_submissions_witness :
+    Section56PetitionsAndSubmissions where
+  mayReceivePetitions := True
+  mayReceiveRepresentations := True
+  mayReceiveSubmissions := True
+  sourceIsInterestedPersonOrInstitution := True
+
+theorem section56_each_submission_type_is_available :
+    section56_petitions_and_submissions_witness.valid := by
+  simp [Section56PetitionsAndSubmissions.valid,
+    section56_petitions_and_submissions_witness]
+
+/-- Universal positive witness: all four powers are available over open
+person/institution domains, with compulsion confined to lawful paragraph
+(a)/(b) purposes and submissions confined to interested sources. -/
+def section56_universal_compliant_witness :
+    Section56UniversalPowers Unit Unit where
+  powerHolderIsAssemblyOrCommittee := True
+  maySummonPerson := fun _ => True
+  mayRequirePersonToReport := fun _ => True
+  mayRequireInstitutionToReport := fun _ => True
+  mayCompelPerson := fun _ => True
+  mayCompelInstitution := fun _ => True
+  compulsionHasLegalBasisForPerson := fun _ => True
+  compulsionHasLegalBasisForInstitution := fun _ => True
+  compulsionEnforcesSummonsOrReportForPerson := fun _ => True
+  compulsionEnforcesSummonsOrReportForInstitution := fun _ => True
+  interestedPerson := fun _ => True
+  interestedInstitution := fun _ => True
+  mayReceivePetitionsFromPerson := fun _ => True
+  mayReceiveRepresentationsFromPerson := fun _ => True
+  mayReceiveSubmissionsFromPerson := fun _ => True
+  mayReceivePetitionsFromInstitution := fun _ => True
+  mayReceiveRepresentationsFromInstitution := fun _ => True
+  mayReceiveSubmissionsFromInstitution := fun _ => True
+
+theorem section56_universal_compliant_witness_is_compliant :
+    section56_universal_compliant_witness.compliant := by
+  simp [Section56UniversalPowers.compliant,
+    section56_universal_compliant_witness]
+
 structure Section57InternalControl where
   mayDetermineAndControlInternalArrangements : Prop
   mayDetermineAndControlProceedings : Prop
