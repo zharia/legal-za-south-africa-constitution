@@ -8787,3 +8787,12 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Promoted section 69(1) and all four operative paragraph records to MODELLED; updated the audit, source coverage, remediation queue, exact-declaration/classification guards, global semantic baseline, coverage generator and report.
 - Current expected inventory: Chapter 4 149 MODELLED / 171 PARTIAL across 320 numbered clauses; global 477 MODELLED / 1,143 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; remediation queue 1142 PARTIAL entries.
 - Exact-head CI is pending after CI identified and prompted correction of the remaining permissive-witness initializer for the new separate target classes. The earlier section 65(1) finite witness now has the corrected `List.nodup_range` proof. All classifications remain HISTORICAL_SOURCE_ONLY.
+
+
+## 25 December 2026 — Section 70(1)(a), NCOP internal-control powers
+
+- Added a positive exercise witness covering all six distinct powers: determining and controlling internal arrangements, proceedings and procedures.
+- Kept the permissive authority separate from actual exercise; the existing no-exercise witness remains compliant, while the new witness shows a compliant exercise of all six powers.
+- Promoted section 70(1)(a) to MODELLED and synchronised the Chapter 4 audit, source coverage, remediation queue, declaration/classification guards, global semantic baseline, coverage generator and report.
+- Current expected inventory: Chapter 4 150 MODELLED / 170 PARTIAL across 320 numbered clauses; global 478 MODELLED / 1,142 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; remediation queue 1141 PARTIAL entries.
+- Exact-head CI pending. The previous section 69(1) tranche passed the Lean build and all Chapter 4/source guards; the only failure was a stale global Chapter 4 narrative count, now corrected. All classifications remain HISTORICAL_SOURCE_ONLY.
