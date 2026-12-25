@@ -8079,8 +8079,7 @@ def section76_5_initial_bare_majority_countermodel :
 
 theorem section76_5_initial_passage_without_majority_is_invalid :
     ¬ section76_5_initial_bare_majority_countermodel.valid := by
-  norm_num [Section76ConstitutionalOfficeBearerVote.valid,
-    section76_5_initial_bare_majority_countermodel]
+  decide
 
 def section76_5_g_h_mediation_bare_majority_countermodel :
     Section76ConstitutionalOfficeBearerVote where
@@ -8095,8 +8094,7 @@ def section76_5_g_h_mediation_bare_majority_countermodel :
 
 theorem section76_5_g_h_mediation_without_majority_is_invalid :
     ¬ section76_5_g_h_mediation_bare_majority_countermodel.valid := by
-  norm_num [Section76ConstitutionalOfficeBearerVote.valid,
-    section76_5_g_h_mediation_bare_majority_countermodel]
+  decide
 
 def section76_5_e_i_j_mediation_below_two_thirds_countermodel :
     Section76ConstitutionalOfficeBearerVote where
@@ -8111,8 +8109,7 @@ def section76_5_e_i_j_mediation_below_two_thirds_countermodel :
 
 theorem section76_5_e_i_j_mediation_below_two_thirds_is_invalid :
     ¬ section76_5_e_i_j_mediation_below_two_thirds_countermodel.valid := by
-  norm_num [Section76ConstitutionalOfficeBearerVote.valid,
-    section76_5_e_i_j_mediation_below_two_thirds_countermodel]
+  decide
 
 /-- Section 76 mediation outcomes and the distinct Assembly-originated
 two-thirds fallback versus the NCOP-originated lapse rule. -/
