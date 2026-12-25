@@ -2884,7 +2884,7 @@ theorem section65_1_five_supporters_witness_is_valid :
   constructor
   · simp [section65_1_five_supporters_boundary_witness]
   constructor
-  · exact List.nodup_range _
+  · exact List.nodup_range
   · intro province hp
     trivial
 
