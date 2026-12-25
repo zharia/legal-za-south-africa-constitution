@@ -5067,6 +5067,65 @@ theorem section50_complete_model_preserves_both_dissolution_routes
       s.actingPresidentDissolution.valid ∧
       s.actingPresidentClock.valid := h
 
+/-- Refined subsection (1) clock: the three-year threshold is represented
+as elapsed whole years from election, alongside the total-membership
+majority and the Assembly resolution. -/
+structure Section50PresidentialDissolutionClock where
+  assemblyResolutionToDissolve : Prop
+  votesSupportingResolution : Nat
+  totalAssemblyMembers : Nat
+  yearsSinceElection : Nat
+  presidentMustDissolve : Prop
+
+def Section50PresidentialDissolutionClock.valid
+    (d : Section50PresidentialDissolutionClock) : Prop :=
+  (d.assemblyResolutionToDissolve ∧
+    d.votesSupportingResolution * 2 > d.totalAssemblyMembers ∧
+    d.yearsSinceElection ≥ 3) →
+    d.presidentMustDissolve
+
+/-- Exactly three years, with a majority of the total membership, satisfies
+the subsection (1) temporal threshold. -/
+def section50_1_exactly_three_years_witness :
+    Section50PresidentialDissolutionClock where
+  assemblyResolutionToDissolve := True
+  votesSupportingResolution := 201
+  totalAssemblyMembers := 400
+  yearsSinceElection := 3
+  presidentMustDissolve := True
+
+theorem section50_1_exactly_three_years_requires_dissolution :
+    section50_1_exactly_three_years_witness.valid := by
+  simp [Section50PresidentialDissolutionClock.valid,
+    section50_1_exactly_three_years_witness]
+
+/-- Two years is insufficient even with a majority resolution. -/
+def section50_1_two_years_countermodel :
+    Section50PresidentialDissolutionClock where
+  assemblyResolutionToDissolve := True
+  votesSupportingResolution := 201
+  totalAssemblyMembers := 400
+  yearsSinceElection := 2
+  presidentMustDissolve := False
+
+theorem section50_1_two_years_does_not_trigger_dissolution :
+    section50_1_two_years_countermodel.valid := by
+  simp [Section50PresidentialDissolutionClock.valid,
+    section50_1_two_years_countermodel]
+
+/-- The vacancy condition is independently necessary under subsection
+(2); failure to elect within 30 days alone is insufficient. -/
+def section50_2_no_vacancy_countermodel :
+    Section50ActingPresidentDissolution where
+  vacancyInOfficeOfPresident := False
+  noNewPresidentElectedWithin30Days := True
+  actingPresidentMustDissolve := False
+
+theorem section50_2_no_vacancy_does_not_trigger_dissolution :
+    section50_2_no_vacancy_countermodel.valid := by
+  simp [Section50ActingPresidentDissolution.valid,
+    section50_2_no_vacancy_countermodel]
+
 /-- LEGACY aggregate retained for compatibility only. The operative
 Section 51 mapping is split across Section51FirstSitting,
 Section51ExtraordinarySitting and Section51AlternativePlaceSitting, which
