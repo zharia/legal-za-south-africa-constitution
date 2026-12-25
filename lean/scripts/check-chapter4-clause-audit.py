@@ -141,7 +141,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/04.md")
         if row["source_file"] != "en/04.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49", "50", "51", "53", "58", "63"} or (row["section"] == "64" and row["clause_path"] in {"6", "7"}) or (row["section"] == "65" and row["clause_path"] in {"1", "1.1", "1.2", "2"}) or (row["section"] == "66" and row["clause_path"] in {"1", "2"}) or (row["section"] == "68" and row["clause_path"] in {"1.1", "1.2"}) or (row["section"] == "69" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"}) or (row["section"] == "70" and row["clause_path"] in {"1.1", "1.2", "2.1", "2.2"}) or (row["section"] == "52" and row["clause_path"] in {"1", "2", "3", "4", "5"}) or (row["section"] == "55" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.2.1", "2.2.2"}) or (row["section"] == "56" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"}) or (row["section"] == "57" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.3", "2.4"}) or (row["section"] == "59" and row["clause_path"] in {"1", "1.1", "1.2", "1.2.1", "1.2.2", "2"}) or (row["section"] == "60" and row["clause_path"] in {"1", "2", "2.1", "2.1.1", "2.1.2", "2.2", "3"}) or (row["section"] == "61" and row["clause_path"] in {"1", "2.1", "2.1.1", "2.1.2", "3", "4"}) else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49", "50", "51", "53", "58", "63"} or (row["section"] == "64" and row["clause_path"] in {"6", "7"}) or (row["section"] == "65" and row["clause_path"] in {"1", "1.1", "1.2", "2"}) or (row["section"] == "66" and row["clause_path"] in {"1", "2"}) or (row["section"] == "68" and row["clause_path"] in {"1.1", "1.2"}) or (row["section"] == "69" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"}) or (row["section"] == "70" and row["clause_path"] in {"1.1", "1.2", "2.1", "2.2", "2.3"}) or (row["section"] == "52" and row["clause_path"] in {"1", "2", "3", "4", "5"}) or (row["section"] == "55" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.2.1", "2.2.2"}) or (row["section"] == "56" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"}) or (row["section"] == "57" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.3", "2.4"}) or (row["section"] == "59" and row["clause_path"] in {"1", "1.1", "1.2", "1.2.1", "1.2.2", "2"}) or (row["section"] == "60" and row["clause_path"] in {"1", "2", "2.1", "2.1.1", "2.1.2", "2.2", "3"}) or (row["section"] == "61" and row["clause_path"] in {"1", "2.1", "2.1.1", "2.1.2", "3", "4"}) else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: Chapter 4 coverage class differs from the source-bounded model status")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -1383,6 +1383,12 @@ def main() -> None:
                 "Section70UniversalMinorityParticipation",
                 "Section70UniversalMinorityParticipation.compliant",
                 "section70_2_c_every_represented_minority_party_participates_on_section75_matters",
+                "section70_2_c_minority_party_participation_witness",
+                "section70_2_c_minority_party_participation_witness_is_compliant",
+                "section70_2_c_omitting_council_participation_is_noncompliant",
+                "section70_2_c_omitting_committee_participation_is_noncompliant",
+                "section70_2_c_omitting_council_democratic_consistency_is_noncompliant",
+                "section70_2_c_omitting_committee_democratic_consistency_is_noncompliant",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 70(2)(c) must preserve the section 75 minority-participation trigger")
