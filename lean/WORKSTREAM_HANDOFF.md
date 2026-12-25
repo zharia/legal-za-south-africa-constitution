@@ -1540,4 +1540,4 @@ Current inventory: Chapter 4 155 MODELLED / 165 PARTIAL; global 483 MODELLED / 1
 
 The three forms of parliamentary material (said, produced and submitted) are separately represented. Each protected person receives the three distinct immunities: civil/criminal proceedings, arrest/imprisonment and damages. A positive witness and three independent omission countermodels guard the scope.
 
-Current inventory: Chapter 4 156 MODELLED / 164 PARTIAL; global 484 MODELLED / 1,136 PARTIAL / 80 UNASSESSED; remediation queue 1135. Exact-head CI pending. All classifications remain HISTORICAL_SOURCE_ONLY.
+Current inventory: Chapter 4 156 MODELLED / 164 PARTIAL; global 484 MODELLED / 1,136 PARTIAL / 80 UNASSESSED; remediation queue 1135. Exact-head Lean formalisation and deployment workflows passed (runs 7688 and 8016). All classifications remain HISTORICAL_SOURCE_ONLY.
