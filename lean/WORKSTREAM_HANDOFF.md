@@ -1066,3 +1066,12 @@ Section 36(1), its five enumerated factor records, and section 36(2) are now MOD
 ## Next tranche — Section 38 standing-basis clauses
 
 All five section 38(1)(a)–(e) subclauses are now MODELLED at source-bounded scope. Each has a category-specific required-capacity projection and negative countermodel, plus a shared positive boundary witness showing that the basis can support an approach when its own facts, an alleged infringement/threat and competent-court access are established. Real standing thresholds, jurisdiction, procedure and remedial discretion remain external. Current baseline: 290 MODELLED / 1,330 PARTIAL / 80 UNASSESSED overall; 250 MODELLED / 1,329 PARTIAL numbered clauses; Chapter 2 221 MODELLED / 18 PARTIAL. Exact-head CI [7046](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51776898427) is pending.
+
+
+## Current handoff — 25 December 2026
+
+The Preamble is the earliest source unit in Gate 2. Its Lean model now preserves the people as speaker, five acknowledgement details, the four purpose groups and their nine distinct components, the freely elected representative adoption route, supreme-law status and all seven closing invocations. See `PREAMBLE_AUDIT.md`. The closing invocation is retained as textual material, not treated as an independently enforceable duty.
+
+The Chapter 2 audit/report baseline was stale and is now reconciled to 226 MODELLED / 13 PARTIAL. Canonical coverage: 1,700 records (295 MODELLED / 1,325 PARTIAL / 80 UNASSESSED); 1,579 numbered clauses (255 MODELLED / 1,324 PARTIAL); remediation queue 1,324 numbered PARTIAL. Three unnumbered source markers overlap audit spans and are counted once in the canonical register. All records remain HISTORICAL_SOURCE_ONLY.
+
+**Immediate next actions:** obtain exact-head CI for the Preamble model and corrected report; fix any Lean or validator defects it exposes; then continue Gate 2 in canonical order with the earliest remaining Chapter 1 PARTIAL source clause. Do not begin later chapters while earlier source units remain semantically incomplete. Current-law reconciliation, amendment concordance, precedent integration, schedules/annexures and independent legal review remain separate open gates.
