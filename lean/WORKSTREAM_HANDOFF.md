@@ -1478,3 +1478,10 @@ Section 67's unnumbered operative text now has a positive necessity-qualified pa
 The five Council consideration powers now each have an independent omission countermodel and a positive witness. The initiation/preparation model has positive witnesses for both statutory routes and separate countermodels for money-Bill initiation and preparation. Sections 68(1)(a) and (b) are now MODELLED.
 
 Current inventory: Chapter 4 144 MODELLED / 176 PARTIAL; global 472 MODELLED / 1,148 PARTIAL / 80 UNASSESSED; 1147 PARTIAL remediation entries. Section 67's unnumbered participation text has also gained positive and negative witnesses, but remains PARTIAL under the unnumbered-span policy. Exact-head CI pending; HISTORICAL_SOURCE_ONLY.
+
+
+## Active tranche — Section 69(1)(c)
+
+A positive lawful-compulsion witness now complements the existing universal guard and countermodels. Each compulsion must target a person or institution, enforce a summons/report requirement under section 69(1)(a) or (b), and rest on national legislation or Council rules/orders. The model preserves non-exercise.
+
+Current inventory: Chapter 4 145 MODELLED / 175 PARTIAL across 320 numbered clauses; global 473 MODELLED / 1,147 PARTIAL / 80 UNASSESSED; remediation queue 1146. Exact-head CI pending. All statuses remain HISTORICAL_SOURCE_ONLY.
