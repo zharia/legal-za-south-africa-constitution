@@ -97,7 +97,7 @@ def main() -> None:
                 or (row["section"] == "31" and row["clause_path"] in {"1", "1.1", "1.2", "2"})
                 or (row["section"] == "32" and row["clause_path"] in {"1", "1.1", "1.2", "2"})
                 or (row["section"] == "33" and row["clause_path"] in {"1", "2", "3", "3.1", "3.2", "3.3"})
-                or (row["section"] == "35" and row["clause_path"] in {"1.1", "1.2", "1.2.1", "1.2.2", "1.3", "1.5", "1.6", "2.1", "2.2"})
+                or (row["section"] == "35" and row["clause_path"] in {"1.1", "1.2", "1.2.1", "1.2.2", "1.3", "1.5", "1.6", "2.1", "2.2", "2.3", "2.4"})
             )
             else "PARTIAL"
         )
@@ -1365,7 +1365,7 @@ def main() -> None:
             fail(f"line {number}: must disclose clause-specific semantic gap")
     if seen != set(index_by_span):
         fail("audit does not cover the exact Chapter 2 source-index set")
-    print("Validated all 239 Chapter 2 source records: 178 MODELLED, 61 PARTIAL; all HISTORICAL_SOURCE_ONLY.")
+    print("Validated all 239 Chapter 2 source records: 180 MODELLED, 59 PARTIAL; all HISTORICAL_SOURCE_ONLY.")
 
 
 if __name__ == "__main__":
