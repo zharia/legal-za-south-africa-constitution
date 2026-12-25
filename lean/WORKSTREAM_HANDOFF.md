@@ -1239,3 +1239,12 @@ Section 50 is active. The model now includes a positive majority-after-three-yea
 The initial subsection (1)/(2) source models and their integrated parent passed all 37 Lean targets in workflow [7247](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51807893313). The model has since been strengthened with a numeric years-since-election clock (exactly three years versus two years), and a countermodel proving the subsection (2) vacancy is independently necessary even where the 30-day election failure exists. The 30-day clock distinguishes day 29 from day 30 and rejects omission of the Acting President's duty.
 
 Workflow [7250](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51808092866) is pending for the refined additions. Keep the six section 50 audit records PARTIAL until it passes and all audit/coverage artifacts are reconciled.
+
+
+## Active tranche — Section 51
+
+Section 51(1)–(3) are now MODELLED at source-bounded clause scope. Section 51(1) includes a day-14 compliant boundary witness, a day-15 countermodel, an independent missing-Chief-Justice-determination countermodel, and the Assembly's later-sitting/duration/recess allocation. Section 51(2) preserves permissive summoning and special-business purpose; section 51(3) requires both an enumerated constitutional ground and provision in Assembly rules/orders. Chapter 4 audit, global source register, remediation queue, checker and report generator have been updated.
+
+Expected baseline: 400 MODELLED / 1,220 PARTIAL / 80 UNASSESSED overall; 336 MODELLED / 1,243 PARTIAL numbered clauses; Chapter 4 48 MODELLED / 288 PARTIAL among 320 numbered audit rows; 1,219 numbered PARTIAL queue entries. Three unnumbered operative spans are tracked separately. All remain HISTORICAL_SOURCE_ONLY.
+
+One preceding exact-head CI failure was caused by a stale section 50 audit declaration reference; this was reconciled to the actual Lean theorem. Exact-head CI for the combined changes remains required. Next canonical unit after verification: section 52 (Rules and orders of the National Assembly).
