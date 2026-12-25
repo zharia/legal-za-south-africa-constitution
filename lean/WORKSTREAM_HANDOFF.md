@@ -1004,3 +1004,8 @@ Four additional fair-trial provisions are now MODELLED at source-bounded scope w
 Audit, source register, remediation queue, class/declaration guards, global count guard, report generator and report are synchronized. Source-register notes retain exact pinned-source text. Exact-head CI for this tranche is pending; previous (j)–(k) verification passed in workflow 6931.
 
 Current inventory: 270 MODELLED / 1,350 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; 230 MODELLED / 1,349 PARTIAL across 1,579 numbered provisions; 121 standalone unnumbered records (40 MODELLED, one PARTIAL, 80 UNASSESSED); 1,349 numbered PARTIAL queue entries. Chapter 2: 201 MODELLED / 38 PARTIAL. All source-derived constitutional classifications remain HISTORICAL_SOURCE_ONLY.
+
+
+## Next tranche — Section 35(4) scope boundary
+
+Added and guarded `section35_4_unrequired_information_boundary_witness` and `section35_4_unrequired_information_is_outside_the_duty`. This proves the language duty does not extend to communications outside the set of information required by section 35, without pretending to determine that set. Audit, source register and remediation trace are synchronized. The clause remains PARTIAL pending legal analysis of scope, comprehension, interpreter requirements, proof, remedies and precedent. A fresh exact-head CI run is required after repairs to malformed Python guard messages.
