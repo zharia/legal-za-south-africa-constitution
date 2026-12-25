@@ -78,7 +78,7 @@ def main() -> None:
             "MODELLED"
             if (key[0] == "1" and 19 <= start <= 23)
             or (key[0] == "3" and 32 <= start <= 36)
-            or (key[0] == "6" and start in {48, 49, 50, 51, 52})
+            or (key[0] == "6" and start in {48, 49, 50, 51, 52, 53})
             else "PARTIAL"
         )
         if row["coverage_class"] != expected_class:
@@ -232,6 +232,8 @@ def main() -> None:
                 "section6_4_other_measures_are_required_for_each_pair",
                 "section6_4_parity_is_required_for_every_official_language",
                 "section6_4_equitable_treatment_is_independent",
+                "section6_4_omits_legislative_measures_for_gauteng_sign_language",
+                "section6_4_legislative_measures_are_required_for_each_pair",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 6(4) must preserve subsection (2) and cover all official languages")
@@ -294,7 +296,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 1 clause set")
-    print("Validated all 24 Chapter 1 clauses: 15 modelled, nine partial; historical-source-only.")
+    print("Validated all 24 Chapter 1 clauses: 16 modelled, eight partial; historical-source-only.")
 
 
 if __name__ == "__main__":
