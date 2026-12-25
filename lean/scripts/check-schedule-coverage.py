@@ -125,6 +125,10 @@ def main() -> None:
                 fail(f"Schedule 3 item {item} references a missing Lean declaration: {declaration}")
         if item == "A.6" and "schedule3_majority_winner_must_be_declared" not in audit["lean_declarations"].split("; "):
             fail("Schedule 3 item A.6 must bind a majority winner to the presiding person's declaration")
+        if item == "A.7" and "schedule3_elimination_strictly_decreases_candidate_count" not in audit["lean_declarations"].split("; "):
+            fail("Schedule 3 item A.7 must prove strict candidate-count decrease on ordinary elimination")
+        if item == "A.8" and "schedule3_final_two_candidate_tie_requires_meeting_within_seven_days" not in audit["lean_declarations"].split("; "):
+            fail("Schedule 3 item A.8 must bind the final-two tie to the seven-day further-meeting exception")
 
     schedule45_audit = ROOT / "lean" / "SCHEDULE45_CLAUSE_AUDIT.tsv"
     with schedule45_audit.open(encoding="utf-8", newline="") as handle:
