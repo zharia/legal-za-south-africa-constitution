@@ -1089,3 +1089,6 @@ Next in source order is section 6. Do not promote its records merely because dec
 ## CI correction — 25 December 2026
 
 The first exact-head run after section 3 classification compiled Lean and passed all source/chapter/manifest/ontology/amendment checks. Its sole failure was a stale hard-coded aggregate in the coverage-report generator's final interpretation paragraph (1,347 PARTIAL / 232 MODELLED). The canonical register and report totals are 1,319 PARTIAL / 260 MODELLED. The generator has been corrected; rerun exact-head CI to establish reproducibility.
+
+
+The first rerun passed the Lean build and Chapter 1 audit but stopped at the global clause-coverage guard, which still expected 277 MODELLED / 1,343 PARTIAL. Updated the guard to 300 / 1,320, matching the canonical register. Exact-head CI must be rerun.
