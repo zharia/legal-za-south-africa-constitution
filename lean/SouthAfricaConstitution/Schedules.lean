@@ -936,6 +936,7 @@ structure ConstitutionalOfficeElection where
   presidingPersonDeclaresMajorityWinnerElected : Prop
   lowestCandidateHasFewestVotes : Prop
   lowestCandidateEliminatedIfNoMajority : Prop
+  candidateCountAfterElimination : Nat
   tieForLowestExists : Prop
   tieForLowestResolvedBySeparateVote : Prop
   separateVoteRepeatedUntilEliminationDetermined : Prop
@@ -953,13 +954,18 @@ def ConstitutionalOfficeElection.valid
   e.votesForWinner ≤ e.votesCast ∧
   (e.winnerReceivesMajority ↔ e.votesForWinner * 2 > e.votesCast) ∧
   (e.presidingPersonDeclaresMajorityWinnerElected ↔ e.winnerReceivesMajority) ∧
-  (¬ e.winnerReceivesMajority →
+  (¬ e.winnerReceivesMajority ∧ ¬ e.finalTieBetweenTwoCandidates →
     e.lowestCandidateHasFewestVotes ∧
-    e.lowestCandidateEliminatedIfNoMajority) ∧
-  (e.tieForLowestExists →
+    e.lowestCandidateEliminatedIfNoMajority ∧
+    e.candidateCountAfterElimination + 1 = e.candidateCount) ∧
+  (e.tieForLowestExists ∧ ¬ e.finalTieBetweenTwoCandidates →
     e.tieForLowestResolvedBySeparateVote ∧
     e.separateVoteRepeatedUntilEliminationDetermined) ∧
   (e.finalTieBetweenTwoCandidates →
+    e.candidateCount = 2 ∧
+    ¬ e.winnerReceivesMajority ∧
+    e.tieForLowestExists ∧
+    ¬ e.lowestCandidateEliminatedIfNoMajority ∧
     e.furtherMeetingHeld ∧
     e.finalTieFurtherMeetingWithinDays ≤ 7 ∧
     e.furtherMeetingTimeDeterminedByPresidingOfficer ∧
@@ -1059,11 +1065,13 @@ theorem schedule3_process_candidate_branches_exclusive
 
 theorem schedule3_no_majority_requires_lowest_candidate_elimination
     (e : ConstitutionalOfficeElection) (h : e.valid)
-    (hNoMajority : ¬ e.winnerReceivesMajority) :
+    (hNoMajority : ¬ e.winnerReceivesMajority)
+    (hNotFinalTie : ¬ e.finalTieBetweenTwoCandidates) :
     e.lowestCandidateHasFewestVotes ∧
-    e.lowestCandidateEliminatedIfNoMajority := by
+    e.lowestCandidateEliminatedIfNoMajority ∧
+    e.candidateCountAfterElimination + 1 = e.candidateCount := by
   rcases h with ⟨_, _, _, _, _, _, hElimination, _, _, _⟩
-  exact hElimination hNoMajority
+  exact hElimination ⟨hNoMajority, hNotFinalTie⟩
 
 /-- Part A item 6(1)(c): the presiding person must declare elected the
 candidate who receives a majority of the votes. The model makes that
@@ -1074,9 +1082,28 @@ theorem schedule3_majority_winner_must_be_declared
       e.winnerReceivesMajority := by
   exact h.2.2.2.2.2.1
 
+/-- Each ordinary elimination removes exactly one candidate. -/
+theorem schedule3_elimination_strictly_decreases_candidate_count
+    (e : ConstitutionalOfficeElection) (h : e.valid)
+    (hNoMajority : ¬ e.winnerReceivesMajority)
+    (hNotFinalTie : ¬ e.finalTieBetweenTwoCandidates) :
+    e.candidateCountAfterElimination < e.candidateCount := by
+  have hDecrease :=
+    (schedule3_no_majority_requires_lowest_candidate_elimination
+      e h hNoMajority hNotFinalTie).2.2
+  have hSucc : Nat.succ e.candidateCountAfterElimination =
+      e.candidateCount := by
+    simpa using hDecrease
+  rw [← hSucc]
+  exact Nat.lt_succ_self _
+
 theorem schedule3_final_two_candidate_tie_requires_meeting_within_seven_days
     (e : ConstitutionalOfficeElection) (h : e.valid)
     (hFinalTie : e.finalTieBetweenTwoCandidates) :
+    e.candidateCount = 2 ∧
+    ¬ e.winnerReceivesMajority ∧
+    e.tieForLowestExists ∧
+    ¬ e.lowestCandidateEliminatedIfNoMajority ∧
     e.furtherMeetingHeld ∧
     e.finalTieFurtherMeetingWithinDays ≤ 7 ∧
     e.furtherMeetingTimeDeterminedByPresidingOfficer ∧
