@@ -7393,3 +7393,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a person-indexed model for every accused person with three separate guarantees: presumed innocent, may remain silent, and not required to testify during proceedings.
 - Added independent countermodels and refutation theorems for omission of each guarantee. Updated the parent and clause-level section 35(3)(h) audit/queue rows and strengthened the Chapter 2 checker to require the universal model and all three proof anchors.
 - Code: `1fbbc7868975a671bdcfdc2807788cda51fc388f`; audit: `4dadbd8053ed303b6908f7edb65e0841d3d80eae`; queue: `733bfdc0bb59d2d199d41d5d2e7431ac1eec67da`; checker: `d8f4656a25babd9d9551c92676ba318c126844a5`. Exact-head CI pending.
+
+
+## Chapter 2 audit-scope disclosure repair — sections 35(3)(g)–(h)
+
+- The first audit run after adding the new person-indexed models failed the generic Chapter 2 scope guard: the parent section 35(3) and the (g)/(h) rows did not explicitly disclose that the wider fair-trial catalogue model remains in place alongside the new clause-specific models. Added that scope disclosure and synchronized all three queue rows. No Lean theorem or model semantics changed.
+- Audit: `7d3b0a5d8b926380524ceae06cbef6c813c8a0a2`; queue: `7755d8f4610b471cc40bdcea2cc08ba1a51d2828`. The preceding runs are failures; exact-head CI pending.
