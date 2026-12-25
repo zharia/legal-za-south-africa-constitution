@@ -137,7 +137,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/04.md")
         if row["source_file"] != "en/04.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49", "50", "51", "53"} or (row["section"] == "52" and row["clause_path"] in {"1", "2", "4", "5"}) or (row["section"] == "55" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.2.1", "2.2.2"}) or (row["section"] == "56" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"}) else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49", "50", "51", "53"} or (row["section"] == "52" and row["clause_path"] in {"1", "2", "4", "5"}) or (row["section"] == "55" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.2.1", "2.2.2"}) or (row["section"] == "56" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"}) or (row["section"] == "57" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.3", "2.4"}) else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: Chapter 4 coverage class differs from the source-bounded model status")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -1320,14 +1320,19 @@ def main() -> None:
                 }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 58(1)(b) must universally cover every beneficiary and causal immunity category")
-        if row["section"] == "57" and row["clause_path"] in {"2.2", "2.3", "2.4"}:
+        if row["section"] == "57" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.3", "2.4"}:
             required_by_clause = {
-                "2.2": {"Section57UniversalPartyGovernance", "Section57UniversalPartyGovernance.compliant", "section57_2_b_every_represented_minority_party_participates", "section57_2_b_missing_minority_participation_countermodel", "section57_2_b_omitting_minority_committee_participation_is_invalid"},
-                "2.3": {"Section57UniversalPartyGovernance", "Section57UniversalPartyGovernance.compliant", "section57_2_c_every_represented_party_gets_proportionate_assistance", "section57_2_c_missing_proportionate_assistance_countermodel", "section57_2_c_omitting_proportionate_assistance_is_invalid"},
-                "2.4": {"Section57UniversalPartyGovernance", "Section57UniversalPartyGovernance.compliant", "section57_2_d_largest_opposition_leader_is_recognised", "section57_2_d_missing_opposition_leader_recognition_countermodel", "section57_2_d_largest_opposition_leader_must_be_recognised"},
+                "1": {"section57_1_a_internal_control_witness", "section57_1_a_internal_control_witness_is_valid", "section57_1_b_due_regard_witness", "section57_1_b_due_regard_witness_is_valid"},
+                "1.1": {"section57_1_a_internal_control_witness", "section57_1_a_internal_control_witness_is_valid"},
+                "1.2": {"section57_1_b_due_regard_witness", "section57_1_b_due_regard_witness_is_valid"},
+                "2": {"section57_2_a_committee_framework_witness", "section57_2_a_committee_framework_witness_is_valid", "section57_universal_party_governance_witness", "section57_universal_party_governance_witness_is_compliant"},
+                "2.1": {"section57_2_a_committee_framework_witness", "section57_2_a_committee_framework_witness_is_valid"},
+                "2.2": {"Section57UniversalPartyGovernance", "Section57UniversalPartyGovernance.compliant", "section57_universal_party_governance_witness", "section57_universal_party_governance_witness_is_compliant", "section57_2_b_every_represented_minority_party_participates", "section57_2_b_missing_minority_participation_countermodel", "section57_2_b_omitting_minority_committee_participation_is_invalid"},
+                "2.3": {"Section57UniversalPartyGovernance", "Section57UniversalPartyGovernance.compliant", "section57_universal_party_governance_witness", "section57_universal_party_governance_witness_is_compliant", "section57_2_c_every_represented_party_gets_proportionate_assistance", "section57_2_c_missing_proportionate_assistance_countermodel", "section57_2_c_omitting_proportionate_assistance_is_invalid"},
+                "2.4": {"Section57UniversalPartyGovernance", "Section57UniversalPartyGovernance.compliant", "section57_universal_party_governance_witness", "section57_universal_party_governance_witness_is_compliant", "section57_2_d_largest_opposition_leader_is_recognised", "section57_2_d_missing_opposition_leader_recognition_countermodel", "section57_2_d_largest_opposition_leader_must_be_recognised"},
             }
             if not required_by_clause[row["clause_path"]].issubset(set(declarations)):
-                fail(f"line {line}: section 57 must universally protect represented parties and recognise the largest opposition leader")
+                fail(f"line {line}: section 57 must preserve internal powers, committee duties and universal party guarantees")
         if row["section"] == "56":
             required_by_clause = {
                 "1": {"Section56UniversalPowers", "Section56UniversalPowers.compliant", "section56_universal_compliant_witness", "section56_universal_compliant_witness_is_compliant", "section56_universal_scope_summons_and_reporting", "section56_summons_evidence_witness", "section56_summons_evidence_witness_is_valid", "section56_summons_documents_witness", "section56_summons_documents_witness_is_valid", "section56_lawful_compulsion_witness", "section56_lawful_compulsion_is_valid", "section56_unconnected_compulsion_countermodel", "section56_compulsion_without_a_or_b_connection_is_invalid"},
