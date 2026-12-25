@@ -9036,6 +9036,135 @@ theorem section69_1_d_every_interested_person_or_institution_is_within_receipt_a
     e.mayReceive target kind :=
   h.2.2 target kind hInterested
 
+/-- Positive witness for the three section 69(1) authority families:
+summons, reports and receipt of all three submission kinds. -/
+def section69_1_all_evidence_powers_witness :
+    Section69UniversalEvidencePowers Unit where
+  isPerson := fun _ => True
+  isInstitution := fun _ => True
+  isInterested := fun _ => True
+  maySummonForEvidenceOnOathOrAffirmation := fun _ => True
+  maySummonToProduceDocuments := fun _ => True
+  mayRequireReport := fun _ => True
+  mayReceive := fun _ _ => True
+
+theorem section69_1_all_evidence_powers_witness_is_compliant :
+    section69_1_all_evidence_powers_witness.compliant := by
+  simp [Section69UniversalEvidencePowers.compliant,
+    section69_1_all_evidence_powers_witness]
+
+/-- Countermodel: the oath/affirmation evidence summons route cannot be
+omitted for a person. -/
+def section69_1_a_no_evidence_summons_countermodel :
+    Section69UniversalEvidencePowers Unit where
+  isPerson := fun _ => True
+  isInstitution := fun _ => False
+  isInterested := fun _ => False
+  maySummonForEvidenceOnOathOrAffirmation := fun _ => False
+  maySummonToProduceDocuments := fun _ => True
+  mayRequireReport := fun _ => True
+  mayReceive := fun _ _ => True
+
+theorem section69_1_a_evidence_summons_is_required :
+    ¬ section69_1_a_no_evidence_summons_countermodel.compliant := by
+  simp [Section69UniversalEvidencePowers.compliant,
+    section69_1_a_no_evidence_summons_countermodel]
+
+/-- Countermodel: the document-production summons route cannot be
+omitted for a person. -/
+def section69_1_a_no_document_summons_countermodel :
+    Section69UniversalEvidencePowers Unit where
+  isPerson := fun _ => True
+  isInstitution := fun _ => False
+  isInterested := fun _ => False
+  maySummonForEvidenceOnOathOrAffirmation := fun _ => True
+  maySummonToProduceDocuments := fun _ => False
+  mayRequireReport := fun _ => True
+  mayReceive := fun _ _ => True
+
+theorem section69_1_a_document_summons_is_required :
+    ¬ section69_1_a_no_document_summons_countermodel.compliant := by
+  simp [Section69UniversalEvidencePowers.compliant,
+    section69_1_a_no_document_summons_countermodel]
+
+/-- Countermodel: a person remains within the report-requirement class. -/
+def section69_1_b_no_person_report_countermodel :
+    Section69UniversalEvidencePowers Unit where
+  isPerson := fun _ => True
+  isInstitution := fun _ => False
+  isInterested := fun _ => False
+  maySummonForEvidenceOnOathOrAffirmation := fun _ => True
+  maySummonToProduceDocuments := fun _ => True
+  mayRequireReport := fun _ => False
+  mayReceive := fun _ _ => True
+
+theorem section69_1_b_person_report_authority_is_required :
+    ¬ section69_1_b_no_person_report_countermodel.compliant := by
+  simp [Section69UniversalEvidencePowers.compliant,
+    section69_1_b_no_person_report_countermodel]
+
+/-- Countermodel: an institution remains within the report-requirement class. -/
+def section69_1_b_no_institution_report_countermodel :
+    Section69UniversalEvidencePowers Unit where
+  isPerson := fun _ => False
+  isInstitution := fun _ => True
+  isInterested := fun _ => False
+  maySummonForEvidenceOnOathOrAffirmation := fun _ => True
+  maySummonToProduceDocuments := fun _ => True
+  mayRequireReport := fun _ => False
+  mayReceive := fun _ _ => True
+
+theorem section69_1_b_institution_report_authority_is_required :
+    ¬ section69_1_b_no_institution_report_countermodel.compliant := by
+  simp [Section69UniversalEvidencePowers.compliant,
+    section69_1_b_no_institution_report_countermodel]
+
+/-- Countermodels keep petitions, representations and submissions distinct. -/
+def section69_1_d_no_petition_countermodel :
+    Section69UniversalEvidencePowers Unit where
+  isPerson := fun _ => False
+  isInstitution := fun _ => False
+  isInterested := fun _ => True
+  maySummonForEvidenceOnOathOrAffirmation := fun _ => True
+  maySummonToProduceDocuments := fun _ => True
+  mayRequireReport := fun _ => True
+  mayReceive := fun _ kind => kind ≠ .petition
+
+theorem section69_1_d_petition_receipt_is_required :
+    ¬ section69_1_d_no_petition_countermodel.compliant := by
+  simp [Section69UniversalEvidencePowers.compliant,
+    section69_1_d_no_petition_countermodel]
+
+def section69_1_d_no_representation_countermodel :
+    Section69UniversalEvidencePowers Unit where
+  isPerson := fun _ => False
+  isInstitution := fun _ => False
+  isInterested := fun _ => True
+  maySummonForEvidenceOnOathOrAffirmation := fun _ => True
+  maySummonToProduceDocuments := fun _ => True
+  mayRequireReport := fun _ => True
+  mayReceive := fun _ kind => kind ≠ .representation
+
+theorem section69_1_d_representation_receipt_is_required :
+    ¬ section69_1_d_no_representation_countermodel.compliant := by
+  simp [Section69UniversalEvidencePowers.compliant,
+    section69_1_d_no_representation_countermodel]
+
+def section69_1_d_no_submission_countermodel :
+    Section69UniversalEvidencePowers Unit where
+  isPerson := fun _ => False
+  isInstitution := fun _ => False
+  isInterested := fun _ => True
+  maySummonForEvidenceOnOathOrAffirmation := fun _ => True
+  maySummonToProduceDocuments := fun _ => True
+  mayRequireReport := fun _ => True
+  mayReceive := fun _ kind => kind ≠ .submission
+
+theorem section69_1_d_submission_receipt_is_required :
+    ¬ section69_1_d_no_submission_countermodel.compliant := by
+  simp [Section69UniversalEvidencePowers.compliant,
+    section69_1_d_no_submission_countermodel]
+
 /-- "May" in section 69(1) confers powers, not a duty to summon, require
 reports or receive a submission on every occasion. -/
 structure Section69PowerExercise (Target : Type) where
