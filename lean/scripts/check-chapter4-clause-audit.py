@@ -141,7 +141,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/04.md")
         if row["source_file"] != "en/04.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49", "50", "51", "53", "58", "63"} or (row["section"] == "64" and row["clause_path"] in {"6", "7"}) or (row["section"] == "65" and row["clause_path"] in {"1", "1.1", "1.2", "2"}) or (row["section"] == "66" and row["clause_path"] in {"1", "2"}) or (row["section"] == "68" and row["clause_path"] in {"1.1", "1.2"}) or (row["section"] == "69" and row["clause_path"] == "1.3") or (row["section"] == "52" and row["clause_path"] in {"1", "2", "3", "4", "5"}) or (row["section"] == "55" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.2.1", "2.2.2"}) or (row["section"] == "56" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"}) or (row["section"] == "57" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.3", "2.4"}) or (row["section"] == "59" and row["clause_path"] in {"1", "1.1", "1.2", "1.2.1", "1.2.2", "2"}) or (row["section"] == "60" and row["clause_path"] in {"1", "2", "2.1", "2.1.1", "2.1.2", "2.2", "3"}) or (row["section"] == "61" and row["clause_path"] in {"1", "2.1", "2.1.1", "2.1.2", "3", "4"}) else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49", "50", "51", "53", "58", "63"} or (row["section"] == "64" and row["clause_path"] in {"6", "7"}) or (row["section"] == "65" and row["clause_path"] in {"1", "1.1", "1.2", "2"}) or (row["section"] == "66" and row["clause_path"] in {"1", "2"}) or (row["section"] == "68" and row["clause_path"] in {"1.1", "1.2"}) or (row["section"] == "69" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"}) or (row["section"] == "52" and row["clause_path"] in {"1", "2", "3", "4", "5"}) or (row["section"] == "55" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.2.1", "2.2.2"}) or (row["section"] == "56" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"}) or (row["section"] == "57" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.3", "2.4"}) or (row["section"] == "59" and row["clause_path"] in {"1", "1.1", "1.2", "1.2.1", "1.2.2", "2"}) or (row["section"] == "60" and row["clause_path"] in {"1", "2", "2.1", "2.1.1", "2.1.2", "2.2", "3"}) or (row["section"] == "61" and row["clause_path"] in {"1", "2.1", "2.1.1", "2.1.2", "3", "4"}) else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: Chapter 4 coverage class differs from the source-bounded model status")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -463,7 +463,26 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 68(1)(b) must preserve both routes and the money-Bill exclusion")
-        if row["section"] == "69" and row["clause_path"] in {"1", "1.3"}:
+        if row["section"] == "69" and row["clause_path"] == "1":
+            required = {
+                "Section69EvidenceAndInformation",
+                "Section69EvidenceAndInformation.valid",
+                "section69_1_evidence_and_information_powers",
+                "Section69UniversalEvidencePowers",
+                "Section69UniversalEvidencePowers.compliant",
+                "section69_1_all_evidence_powers_witness",
+                "section69_1_all_evidence_powers_witness_is_compliant",
+                "Section69PowerExercise",
+                "Section69PowerExercise.valid",
+                "section69_1_permissive_powers_need_not_be_exercised",
+                "Section69UniversalCompulsion",
+                "Section69UniversalCompulsion.compliant",
+                "section69_1_c_lawful_compulsion_witness",
+                "section69_1_c_lawful_compulsion_witness_is_compliant",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 69(1) must preserve all evidence powers, limits and permissive exercise")
+        if row["section"] == "69" and row["clause_path"] == "1.3":
             required = {
                 "Section69UniversalCompulsion",
                 "Section69UniversalCompulsion.compliant",
@@ -1349,6 +1368,10 @@ def main() -> None:
                 "Section69UniversalEvidencePowers",
                 "Section69UniversalEvidencePowers.compliant",
                 "section69_1_a_every_person_is_within_summons_authority",
+                "section69_1_all_evidence_powers_witness",
+                "section69_1_all_evidence_powers_witness_is_compliant",
+                "section69_1_a_evidence_summons_is_required",
+                "section69_1_a_document_summons_is_required",
                 "Section69PowerExercise",
                 "Section69PowerExercise.valid",
                 "section69_1_permissive_powers_need_not_be_exercised",
@@ -1360,6 +1383,10 @@ def main() -> None:
                 "Section69UniversalEvidencePowers",
                 "Section69UniversalEvidencePowers.compliant",
                 "section69_1_b_every_person_or_institution_is_within_report_authority",
+                "section69_1_all_evidence_powers_witness",
+                "section69_1_all_evidence_powers_witness_is_compliant",
+                "section69_1_b_person_report_authority_is_required",
+                "section69_1_b_institution_report_authority_is_required",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 69(1)(b) must cover persons and institutions")
@@ -1369,6 +1396,11 @@ def main() -> None:
                 "Section69UniversalEvidencePowers",
                 "Section69UniversalEvidencePowers.compliant",
                 "section69_1_d_every_interested_person_or_institution_is_within_receipt_authority",
+                "section69_1_all_evidence_powers_witness",
+                "section69_1_all_evidence_powers_witness_is_compliant",
+                "section69_1_d_petition_receipt_is_required",
+                "section69_1_d_representation_receipt_is_required",
+                "section69_1_d_submission_receipt_is_required",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 69(1)(d) must preserve all interested submitter classes and submission kinds")
