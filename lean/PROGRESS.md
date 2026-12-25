@@ -7480,3 +7480,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added separate countermodels for retrospective operation and operation beyond 21 days without extension. The existing `EmergencyExtension.valid` continues to enforce the extension's maximum three-month period, public debate, Assembly resolution and first/subsequent voting thresholds; actual date computation and proof that an extension covers a particular measure remain external inputs.
 - Updated section 37(2), (2)(a) and (2)(b) audit/queue rows and added a Chapter 2 checker guard.
 - Code: `3d381ec3f57c87aae413013d84fdce1bdb716d2a`; audit: `73742713a7f045ce5cae4f547a3897083107e7ea`; queue: `120791d182d58bd2cda6ba817e49508fae9c59ae`; checker: `53000708f5e8eb8a6fb3204c6272b937e83d3d0f`. Exact-head CI pending.
+
+
+## Chapter 2 — section 37(1)–(2): universal declaration and extension controls
+
+- Added an event-indexed model requiring every actual emergency declaration to satisfy the statutory-authority, qualifying-threat, necessity, prospectivity and initial 21-day conditions. A countermodel rejects a declaration lacking an Act of Parliament.
+- Added an event-indexed model requiring every actual Assembly extension to satisfy the existing extension validity rules, including public debate, a National Assembly resolution, the three-month maximum and the appropriate first/subsequent vote threshold. A countermodel rejects a first extension with exactly half the Assembly voting in favour.
+- Updated section 37(1), (1)(a), (1)(b), (2) and (2)(b) audit/queue rows and strengthened the Chapter 2 checker.
+- Code: `24e5f964dcfb50329a49abbdf47ea5d19ae6d5c4`; audit: `37440aa3c82f8255911d6ae09b148a5490fe4dc0`; queue: `655eed33e07980496cdd0ec4e3a86a88fa23f859`; checker: `fd89c7117fa0fc352fadf0a043d5ae2b43945f43`. Exact-head CI pending.
