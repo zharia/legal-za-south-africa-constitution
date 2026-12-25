@@ -8327,6 +8327,51 @@ theorem section66_1_every_covered_executive_actor_may_attend_speak_and_not_vote
       ¬ p.mayVoteInCouncil person :=
   h person hActor
 
+/-- Positive witness: a covered Cabinet member may attend and speak
+in the Council but has no vote. -/
+def section66_1_compliant_executive_witness :
+    Section66UniversalExecutiveParticipation Unit where
+  isCabinetMember := fun _ => True
+  isDeputyMinister := fun _ => False
+  mayAttendCouncil := fun _ => True
+  maySpeakInCouncil := fun _ => True
+  mayVoteInCouncil := fun _ => False
+
+theorem section66_1_compliant_executive_witness_is_valid :
+    section66_1_compliant_executive_witness.compliant := by
+  simp [Section66UniversalExecutiveParticipation.compliant,
+    section66_1_compliant_executive_witness]
+
+/-- Countermodel: attendance permission cannot be omitted for a covered
+executive actor. -/
+def section66_1_no_attendance_countermodel :
+    Section66UniversalExecutiveParticipation Unit where
+  isCabinetMember := fun _ => True
+  isDeputyMinister := fun _ => False
+  mayAttendCouncil := fun _ => False
+  maySpeakInCouncil := fun _ => True
+  mayVoteInCouncil := fun _ => False
+
+theorem section66_1_attendance_permission_is_required :
+    ¬ section66_1_no_attendance_countermodel.compliant := by
+  simp [Section66UniversalExecutiveParticipation.compliant,
+    section66_1_no_attendance_countermodel]
+
+/-- Countermodel: speaking permission cannot be omitted for a covered
+executive actor. -/
+def section66_1_no_speaking_countermodel :
+    Section66UniversalExecutiveParticipation Unit where
+  isCabinetMember := fun _ => False
+  isDeputyMinister := fun _ => True
+  mayAttendCouncil := fun _ => True
+  maySpeakInCouncil := fun _ => False
+  mayVoteInCouncil := fun _ => False
+
+theorem section66_1_speaking_permission_is_required :
+    ¬ section66_1_no_speaking_countermodel.compliant := by
+  simp [Section66UniversalExecutiveParticipation.compliant,
+    section66_1_no_speaking_countermodel]
+
 def section66_1_executive_vote_countermodel :
     Section66UniversalExecutiveParticipation Unit where
   isCabinetMember := fun _ => True
