@@ -8372,3 +8372,14 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Exact-head workflow [7171](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51794658690) passed all 37 Lean targets; Chapter 4 validated 12 MODELLED / 308 PARTIAL; report reproducibility passed; remediation queue parity is exact at 1,279 numbered PARTIAL provisions.
 - Inventory: 340 MODELLED / 1,280 PARTIAL / 80 UNASSESSED overall; 300 MODELLED / 1,279 PARTIAL numbered clauses; 40 MODELLED / one PARTIAL / 80 UNASSESSED standalone unnumbered. All remain HISTORICAL_SOURCE_ONLY.
 - Next: section 44 (national legislative authority) and its cross-references/qualifications.
+
+
+## 25 December 2026 — Sections 44–45, exact-head verified
+
+- Reconciled section 44 as MODELLED across all 17 numbered records. The model separates National Assembly and NCOP powers; preserves Schedule 5's permissive intervention modality, section 76(1) route, necessity and five grounds; distinguishes the two alternative section 44(3) bases; and retains the exercise-triggered constitutional constraints in subsection (4).
+- Completed section 45 across all ten numbered records. Added an integrated parent model composing paragraphs (a)–(d), omission countermodels for the committee mandate and each paragraph-level duty, independent omission witnesses for all four paragraph (d) committee categories, and privilege/immunity parity countermodels for Cabinet members, Assembly members and NCOP delegates.
+- Removed an unused legacy aggregate that had imposed an unsupported equal-number-of-members premise on the section 45 model. The Constitution does not state that requirement.
+- Reconciled the Chapter 4 audit, declaration guard, canonical source register, remediation queue, coverage generator, generated report and global semantic baseline. Corrected the stale coverage-generator baseline and the report's section 42–45 narrative.
+- Exact-head workflow [7197](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51800583922) passed on `82aa76e27b6a017494fa8b29b77b9a979765e06d`: all 37 Lean targets; all fourteen chapter audits; source, amendment, schedule, ontology, dependency and unnumbered-text guards; coverage-report reproducibility; and exact remediation-queue parity.
+- Current inventory: 367 MODELLED / 1,253 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; 327 MODELLED / 1,252 PARTIAL across 1,579 numbered clauses; 40 MODELLED / one PARTIAL / 80 UNASSESSED standalone unnumbered records. Chapter 4: 39 MODELLED / 281 PARTIAL across 320 numbered clauses. All remain HISTORICAL_SOURCE_ONLY.
+- Next canonical unit: section 46 (National Assembly composition and election), then section 47. Existing section 46 structures are present but still PARTIAL; strengthen the clause-level countermodels and boundary witnesses before promoting the audit.
