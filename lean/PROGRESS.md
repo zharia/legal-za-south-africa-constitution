@@ -8601,3 +8601,13 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 
 
 - Section 53 audit guard now passes in the fresh run: the previous generic section 53 threshold failure was resolved by the corrected source declarations and diagnostic guard. The next audit gate exposed a stale binding in section 61(2): the audit row described paragraph (b) as omitted but did not list the existing Lean source-gap record. Added the exact `Section61ParagraphBSourceRecord` declarations to that row without promoting the clause or reconstructing omitted text. Fresh CI pending.
+
+
+## 25 December 2026 — Section 53 verification and report reconciliation
+
+- Section 53 Lean declarations compile and its clause-specific audit guard now passes. The next exact-head CI run progressed through all 320 Chapter 4 audit rows (130 MODELLED / 190 PARTIAL) and failed only at coverage-report reproducibility.
+- Corrected the Chapter 4 validator's stale informational count to 130/190. The underlying numbered audit inventory had already contained 130 MODELLED / 190 PARTIAL; the previous 104/216 message was a stale print string, not the actual audit classification.
+- Reconciled `COVERAGE_REPORT.md` with the source-derived totals: 458 MODELLED / 1,162 PARTIAL / 80 UNASSESSED across 1,700 clause/text records. Chapter 4 remains 130 MODELLED / 190 PARTIAL across 320 numbered clauses.
+- Corrected the coverage generator's static aggregate summary (1,162 PARTIAL / 458 MODELLED; Chapter 4 190 PARTIAL / 130 MODELLED) and added the already-formalised section 54 unnumbered operative rule to the Chapter 4 narrative.
+- Corrected section 61(2)'s audit binding to reference the existing paragraph (b) omission record. The clause remains PARTIAL; no missing statutory text was inferred or reconstructed.
+- Fresh exact-head CI is pending after these report and audit corrections. All constitutional classifications remain HISTORICAL_SOURCE_ONLY; the source corpus and amendment replay are not a current-law certification.
