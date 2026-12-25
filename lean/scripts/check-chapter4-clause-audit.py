@@ -662,7 +662,11 @@ def main() -> None:
                     "section73_3_section214_bill_ncop_introduction_countermodel",
                     "section73_3_section214_bill_cannot_be_introduced_in_ncop",
                 },
-                "4": {"section73_4_ncop_bill_requires_member_or_committee_introducer"},
+                "4": {
+                    "section73_4_ncop_bill_requires_member_or_committee_introducer",
+                    "section73_4_unauthorised_ncop_introducer_countermodel",
+                    "section73_4_unauthorised_person_cannot_introduce_ncop_bill",
+                },
                 "5": {
                     "section73_5_assembly_passage_triggers_ncop_referral_when_required",
                     "section73_5_council_passage_triggers_assembly_referral",
