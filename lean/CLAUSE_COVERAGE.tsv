@@ -447,14 +447,14 @@ clause	53	2.2	en/04.md	147	147	SouthAfricaConstitution/Parliament.lean	SOURCE_SP
 section	54		en/04.md	149	155	SouthAfricaConstitution/Parliament.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; Rights of certain Cabinet members and Deputy Ministers in the National Assembly	54
 clause	54	text	en/04.md	151	151	SouthAfricaConstitution/Parliament.lean	MODEL_SCOPE_RECONCILED	MODELLED	NOT_A_CURRENT_LAW_AUDIT	The President, and any member of the Cabinet or any Deputy Minister who is not a member of the National Assembly, may, subject to the rules and orders of the Assembly, attend and speak in the Assembly, but may not vote.	54
 section	55		en/04.md	156	166	SouthAfricaConstitution/Parliament.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; Powers of National Assembly	55
-clause	55	1	en/04.md	158	158	SouthAfricaConstitution/Parliament.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	In exercising its legislative power, the National Assembly may—	55
-clause	55	1.1	en/04.md	159	159	SouthAfricaConstitution/Parliament.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	consider, pass, amend or reject any legislation before the Assembly; and	55
-clause	55	1.2	en/04.md	160	160	SouthAfricaConstitution/Parliament.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	initiate or prepare legislation, except money Bills.	55
-clause	55	2	en/04.md	161	161	SouthAfricaConstitution/Parliament.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	The National Assembly must provide for mechanisms—	55
-clause	55	2.1	en/04.md	162	162	SouthAfricaConstitution/Parliament.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	to ensure that all executive organs of state in the national sphere of government are accountable to it; and	55
-clause	55	2.2	en/04.md	163	163	SouthAfricaConstitution/Parliament.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	to maintain oversight of—	55
-clause	55	2.2.1	en/04.md	164	164	SouthAfricaConstitution/Parliament.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	the exercise of national executive authority, including the implementation of legislation; and	55
-clause	55	2.2.2	en/04.md	165	165	SouthAfricaConstitution/Parliament.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	any organ of state.	55
+clause	55	1	en/04.md	158	158	SouthAfricaConstitution/Parliament.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	In exercising its legislative power, the National Assembly may—	55
+clause	55	1.1	en/04.md	159	159	SouthAfricaConstitution/Parliament.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	consider, pass, amend or reject any legislation before the Assembly; and	55
+clause	55	1.2	en/04.md	160	160	SouthAfricaConstitution/Parliament.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	initiate or prepare legislation, except money Bills.	55
+clause	55	2	en/04.md	161	161	SouthAfricaConstitution/Parliament.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	The National Assembly must provide for mechanisms—	55
+clause	55	2.1	en/04.md	162	162	SouthAfricaConstitution/Parliament.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	to ensure that all executive organs of state in the national sphere of government are accountable to it; and	55
+clause	55	2.2	en/04.md	163	163	SouthAfricaConstitution/Parliament.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	to maintain oversight of—	55
+clause	55	2.2.1	en/04.md	164	164	SouthAfricaConstitution/Parliament.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	the exercise of national executive authority, including the implementation of legislation; and	55
+clause	55	2.2.2	en/04.md	165	165	SouthAfricaConstitution/Parliament.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	any organ of state.	55
 section	56		en/04.md	167	174	SouthAfricaConstitution/Parliament.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; Evidence or information before National Assembly	56
 clause	56	1	en/04.md	169	169	SouthAfricaConstitution/Parliament.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	The National Assembly or any of its committees may—	56
 clause	56	1.1	en/04.md	170	170	SouthAfricaConstitution/Parliament.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	summon any person to appear before it to give evidence on oath or affirmation, or to produce documents;	56
