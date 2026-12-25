@@ -1008,6 +1008,18 @@ def LimitationAssessment.permitted (a : LimitationAssessment) : Prop :=
   a.relevanceAssessmentComplete ∧
   (∀ factor, factor ∈ a.relevantFactors → factor ∈ a.factorsTakenIntoAccount)
 
+/-- Section 36(1)(a)–(e): each of the five constitutionally enumerated
+considerations must be taken into account whenever it is relevant to the
+particular limitation. Relevance is case-specific; the theorem does not
+convert every listed factor into an automatic hurdle. -/
+theorem section36_1_every_relevant_enumerated_factor_is_considered
+    (a : LimitationAssessment) (h : a.permitted) :
+    ∀ factor, factor ∈ section36Factors →
+      factor ∈ a.relevantFactors →
+        factor ∈ a.factorsTakenIntoAccount := by
+  intro factor _ hRelevant
+  exact h.2.2.2.2.2 factor hRelevant
+
 /-- Negative consistency check: a section 36(1) justification cannot be
 valid when the limitation is not imposed by a law of general application. -/
 theorem section36_no_justification_without_law_of_general_application
