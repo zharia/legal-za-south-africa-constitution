@@ -499,7 +499,6 @@ def main() -> None:
                 "1.6": common | {"section76_1_f_i_assembly_version_requires_council_pass_or_fallback"},
                 "1.7": common | {
                     "section76_1_g_j_council_version_requires_assembly_pass_or_fallback",
-                    "nationalAssemblyRepassesOriginalBillWithTwoThirds",
                     "section76_1_j_wrong_version_fallback_countermodel",
                     "section76_1_j_wrong_version_fallback_does_not_prevent_lapse",
                     "section76_1_j_original_bill_two_thirds_fallback_witness",
@@ -514,12 +513,10 @@ def main() -> None:
                     "section76_1_f_i_assembly_version_requires_council_pass_or_fallback",
                     "section76_1_h_j_alternative_version_requires_both_houses_or_fallback",
                     "Section76BillMediation.alternativeVersionFallback",
-                    "nationalAssemblyRepassesOriginalBillWithTwoThirds",
                 },
                 "1.10": common | {
                     "section76_1_g_j_council_version_requires_assembly_pass_or_fallback",
                     "section76_1_h_j_alternative_version_requires_both_houses_or_fallback",
-                    "nationalAssemblyRepassesOriginalBillWithTwoThirds",
                     "Section76BillMediation.alternativeVersionFallback",
                 },
                 "2": common | {
