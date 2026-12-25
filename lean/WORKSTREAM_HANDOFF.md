@@ -682,3 +682,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 76 field insertion initially matched two theorem result lines and placed record-field syntax in proof blocks. Removed the stray lines; actual record literals still carry the new original-Bill fallback field. Code `27647846377980ea1ae037a5b23334442a2462cb`; exact-head CI pending.
+
+
+- Section 77(2) now universally constrains every included money-Bill matter to one of the four permitted categories; added a non-permitted-matter countermodel. This is distinct from section 77(1) classification. Code `8e7d848ffbfe3581a4f5f2c4d512cb825db2f6a4`; audit `bc612eef2b7dcb236231023a2e07d33b172c1d44`; queue `ee6629a23b6a51876d58865cbbc87171a562006a`; checker `d597dc667f4ba64c804725647813fadb0a32241f`. Exact-head CI pending.
