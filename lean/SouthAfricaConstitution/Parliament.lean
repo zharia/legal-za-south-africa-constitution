@@ -5455,6 +5455,38 @@ theorem section52_1_external_deputy_speaker_is_invalid :
   simp [Section52ElectionOfPresidingOfficers.valid,
     section52_1_external_deputy_speaker_countermodel]
 
+/-- Countermodel: the Assembly cannot omit the Speaker election while
+purporting to fill the presiding offices. -/
+def section52_1_omitted_speaker_countermodel :
+    Section52ElectionOfPresidingOfficers where
+  firstSittingAfterElection := True
+  vacancyRequiresFilling := False
+  mustElectSpeaker := False
+  mustElectDeputySpeaker := True
+  speakerElectedFromAmongAssemblyMembers := False
+  deputySpeakerElectedFromAmongAssemblyMembers := True
+
+theorem section52_1_omitting_speaker_is_invalid :
+    ¬ section52_1_omitted_speaker_countermodel.valid := by
+  simp [Section52ElectionOfPresidingOfficers.valid,
+    section52_1_omitted_speaker_countermodel]
+
+/-- Countermodel: the Speaker, like the Deputy Speaker, must be elected
+from among Assembly members. -/
+def section52_1_external_speaker_countermodel :
+    Section52ElectionOfPresidingOfficers where
+  firstSittingAfterElection := False
+  vacancyRequiresFilling := True
+  mustElectSpeaker := True
+  mustElectDeputySpeaker := True
+  speakerElectedFromAmongAssemblyMembers := False
+  deputySpeakerElectedFromAmongAssemblyMembers := True
+
+theorem section52_1_external_speaker_is_invalid :
+    ¬ section52_1_external_speaker_countermodel.valid := by
+  simp [Section52ElectionOfPresidingOfficers.valid,
+    section52_1_external_speaker_countermodel]
+
 /-- Section 52(2): the Chief Justice presides or designates another judge
 for the Speaker election; the Speaker presides over the Deputy election. -/
 structure Section52ElectionPresidingAuthority where
@@ -5504,6 +5536,21 @@ theorem section52_2_wrong_deputy_election_presiding_officer_is_invalid :
     ¬ section52_2_wrong_deputy_election_presiding_officer_countermodel.valid := by
   simp [Section52ElectionPresidingAuthority.valid,
     section52_2_wrong_deputy_election_presiding_officer_countermodel]
+
+/-- Positive witness: a judge designated by the Chief Justice may preside
+over the Speaker election, while the Speaker presides over the Deputy
+Speaker election. -/
+def section52_2_designated_judge_witness :
+    Section52ElectionPresidingAuthority where
+  chiefJusticePresidesOverSpeakerElection := False
+  chiefJusticeDesignatesAnotherJudge := True
+  designatedJudgePresidesOverSpeakerElection := True
+  speakerPresidesOverDeputySpeakerElection := True
+
+theorem section52_2_designated_judge_route_is_compliant :
+    section52_2_designated_judge_witness.valid := by
+  simp [Section52ElectionPresidingAuthority.valid,
+    section52_2_designated_judge_witness]
 
 /-- Section 52(3): Schedule 3 Part A applies to both elections. -/
 structure Section52Schedule3Procedure where
@@ -5556,6 +5603,35 @@ theorem section52_4_half_membership_quorum_is_invalid :
     ¬ section52_4_half_membership_countermodel.valid := by
   simp [Section52RemovalOfPresidingOfficer.valid,
     section52_4_half_membership_countermodel]
+
+/-- Positive boundary witness: 201 of 400 members is a strict majority
+and satisfies the presence condition. -/
+def section52_4_minimum_majority_presence_witness :
+    Section52RemovalOfPresidingOfficer where
+  mayRemoveByResolution := True
+  resolutionAdopted := True
+  membersPresent := 201
+  totalAssemblyMembers := 400
+
+theorem section52_4_minimum_majority_presence_is_compliant :
+    section52_4_minimum_majority_presence_witness.valid := by
+  norm_num [Section52RemovalOfPresidingOfficer.valid,
+    section52_4_minimum_majority_presence_witness]
+
+/-- The attendance threshold is conditional on adoption of a removal
+resolution; no resolution is not invalid merely because fewer members
+are present. -/
+def section52_4_no_resolution_low_attendance_witness :
+    Section52RemovalOfPresidingOfficer where
+  mayRemoveByResolution := True
+  resolutionAdopted := False
+  membersPresent := 1
+  totalAssemblyMembers := 400
+
+theorem section52_4_no_resolution_does_not_trigger_presence_threshold :
+    section52_4_no_resolution_low_attendance_witness.valid := by
+  norm_num [Section52RemovalOfPresidingOfficer.valid,
+    section52_4_no_resolution_low_attendance_witness]
 
 /-- Section 52(5): additional presiding officers may be elected under the
 Assembly's rules, from among members, to assist both principal officers. -/
