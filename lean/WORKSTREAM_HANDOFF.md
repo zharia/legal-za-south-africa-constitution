@@ -879,3 +879,6 @@ The Section 37(6)(a)–(h) audit rows now expose the containing `EmergencyDetent
 
 
 - Section 73(2)(b): added an independent negative witness for the section 214 legislation trigger, complementing the money-Bill witness. Checker, audit and queue updated. Code `365fcd5beb2d8be66fa6167c1597b266e2cbe19b`; checker `9b521ac14b91e28030fad913a8bf442cabd0d302`; audit `359226c48749e0d507e71c7ec283ff0431f74c4e`; queue `b460658f1a16fc54d1848072953c742f99c637d0`. Exact-head CI pending.
+
+
+- Section 73(2)(a): added a countermodel rejecting an ordinary Assembly Bill introduced by someone outside the four authorised classes. Code `aeb6c9727d98a46a2e2c3816f3382ddea15fc54f`; checker `8f259adb9798d52b9c144a1ae140d979f06ad96f`; audit `79284bdb8533862cf20affcd0799f12c420a890e`; queue `4d7b0ee2b5776491a8d68a1d0facf3278dc31f8d`. Exact-head CI pending.
