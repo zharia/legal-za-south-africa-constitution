@@ -1024,3 +1024,8 @@ The parent-level theorem `section35_2_every_detained_person_has_all_six_enumerat
 ## Verification notes — section 35(1)(d) and section 35(2)
 
 The positive timing-witness proofs were corrected from `decide` to simplification because their compliance propositions contain non-decidable Prop fields. The section 35(2) parent aggregate theorem compiled in the 37-target Lean build. The following audit failure was an expected-class allowlist omission, now corrected. Current counts: 271 MODELLED / 1,349 PARTIAL / 80 UNASSESSED overall; 231 MODELLED / 1,348 PARTIAL numbered clauses; Chapter 2 202 MODELLED / 37 PARTIAL. Exact-head CI on the corrected integrated head is pending.
+
+
+## Source-register fidelity note
+
+`CLAUSE_COVERAGE.tsv` is generated from the pinned source corpus. Its `notes` field must preserve the source excerpt, not audit commentary. The 35(1)(d) positive-boundary explanation therefore belongs in the clause audit and progress/handoff documents; exact source notes have been restored. Current exact-head verification is pending after this correction.
