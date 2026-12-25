@@ -1717,6 +1717,63 @@ theorem section39_foreign_law_consideration_is_permissive :
   · simp [Section39Interpretation.dischargeMandatoryDuties]
   · simp
 
+/-- Negative witnesses keep each of the three founding-value duties
+independently necessary under section 39(1)(a). -/
+def section39_1_a_missing_dignity_countermodel : Section39Interpretation where
+  openAndDemocraticSocietyPromoted := True
+  humanDignityPromoted := False
+  equalityPromoted := True
+  freedomPromoted := True
+  internationalLawConsidered := True
+  foreignLawConsidered := False
+
+def section39_1_a_missing_equality_countermodel : Section39Interpretation where
+  openAndDemocraticSocietyPromoted := True
+  humanDignityPromoted := True
+  equalityPromoted := False
+  freedomPromoted := True
+  internationalLawConsidered := True
+  foreignLawConsidered := False
+
+def section39_1_a_missing_freedom_countermodel : Section39Interpretation where
+  openAndDemocraticSocietyPromoted := True
+  humanDignityPromoted := True
+  equalityPromoted := True
+  freedomPromoted := False
+  internationalLawConsidered := True
+  foreignLawConsidered := False
+
+theorem section39_1_a_dignity_is_required :
+    ¬ section39_1_a_missing_dignity_countermodel.dischargeMandatoryDuties := by
+  simp [Section39Interpretation.dischargeMandatoryDuties,
+    section39_1_a_missing_dignity_countermodel]
+
+theorem section39_1_a_equality_is_required :
+    ¬ section39_1_a_missing_equality_countermodel.dischargeMandatoryDuties := by
+  simp [Section39Interpretation.dischargeMandatoryDuties,
+    section39_1_a_missing_equality_countermodel]
+
+theorem section39_1_a_freedom_is_required :
+    ¬ section39_1_a_missing_freedom_countermodel.dischargeMandatoryDuties := by
+  simp [Section39Interpretation.dischargeMandatoryDuties,
+    section39_1_a_missing_freedom_countermodel]
+
+/-- International law is an independent mandatory limb of section
+39(1)(b), not a substitute for the three founding-value duties. -/
+def section39_1_b_missing_international_law_countermodel :
+    Section39Interpretation where
+  openAndDemocraticSocietyPromoted := True
+  humanDignityPromoted := True
+  equalityPromoted := True
+  freedomPromoted := True
+  internationalLawConsidered := False
+  foreignLawConsidered := True
+
+theorem section39_1_b_international_law_is_required :
+    ¬ section39_1_b_missing_international_law_countermodel.dischargeMandatoryDuties := by
+  simp [Section39Interpretation.dischargeMandatoryDuties,
+    section39_1_b_missing_international_law_countermodel]
+
 /-- Section 39(2): when interpreting legislation or developing common or
 customary law, the decision-maker must promote the spirit, purport and
 objects of the Bill of Rights. -/
@@ -1782,6 +1839,39 @@ theorem section39_every_relevant_development_task_promotes_all_three
       duties.promotesObjects decisionMaker task :=
   duties.everyRelevantTaskPromotesAllThree
     decisionMaker task hInterpreter hTask
+
+
+/-- Independent negative witnesses ensure that none of the three
+section 39(2) objectives can be omitted from a development task. -/
+def section39_2_missing_spirit_countermodel : Section39Development where
+  task := .interpretingLegislation
+  spiritPromoted := False
+  purportPromoted := True
+  objectsPromoted := True
+
+def section39_2_missing_purport_countermodel : Section39Development where
+  task := .developingCommonLaw
+  spiritPromoted := True
+  purportPromoted := False
+  objectsPromoted := True
+
+def section39_2_missing_objects_countermodel : Section39Development where
+  task := .developingCustomaryLaw
+  spiritPromoted := True
+  purportPromoted := True
+  objectsPromoted := False
+
+theorem section39_2_spirit_is_required :
+    ¬ section39_2_missing_spirit_countermodel.discharge := by
+  simp [Section39Development.discharge, section39_2_missing_spirit_countermodel]
+
+theorem section39_2_purport_is_required :
+    ¬ section39_2_missing_purport_countermodel.discharge := by
+  simp [Section39Development.discharge, section39_2_missing_purport_countermodel]
+
+theorem section39_2_objects_are_required :
+    ¬ section39_2_missing_objects_countermodel.discharge := by
+  simp [Section39Development.discharge, section39_2_missing_objects_countermodel]
 
 /-- Section 39(3): other rights and freedoms are preserved only to the
 extent that they are consistent with the Bill of Rights. -/
