@@ -1347,7 +1347,7 @@ def main() -> None:
                 fail(f"line {line}: section 55 must universally cover the relevant executive organs and organs of state")
         if row["section"] == "53" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "2", "2.1", "2.2"}:
             required_by_clause = {
-                "1": {"section53_1_1_bill_quorum_minimum_majority_is_valid", "section53_1_2_other_quorum_one_third_boundary_is_valid", "section53_1_3_votes_cast_minimum_majority_is_valid"},
+                "1": {"section53_1_1_bill_quorum_boundary_witness", "section53_1_1_bill_quorum_minimum_majority_is_valid", "section53_1_2_other_quorum_one_third_boundary_witness", "section53_1_2_other_quorum_one_third_boundary_is_valid", "section53_1_3_votes_cast_majority_boundary_witness", "section53_1_3_votes_cast_minimum_majority_is_valid"},
                 "1.1": {"section53_1_1_bill_quorum_below_majority_countermodel", "section53_1_1_bill_quorum_below_majority_is_invalid", "section53_1_1_bill_quorum_boundary_witness", "section53_1_1_bill_quorum_minimum_majority_is_valid"},
                 "1.2": {"section53_1_2_other_quorum_below_one_third_countermodel", "section53_1_2_other_quorum_below_one_third_is_invalid", "section53_1_2_other_quorum_one_third_boundary_witness", "section53_1_2_other_quorum_one_third_boundary_is_valid"},
                 "1.3": {"section53_1_3_equal_votes_countermodel", "section53_1_3_equal_votes_do_not_form_majority", "section53_1_3_votes_cast_majority_boundary_witness", "section53_1_3_votes_cast_minimum_majority_is_valid"},
