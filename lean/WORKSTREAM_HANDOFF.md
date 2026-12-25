@@ -1009,3 +1009,8 @@ Current inventory: 270 MODELLED / 1,350 PARTIAL / 80 UNASSESSED across 1,700 cla
 ## Next tranche — Section 35(4) scope boundary
 
 Added and guarded `section35_4_unrequired_information_boundary_witness` and `section35_4_unrequired_information_is_outside_the_duty`. This proves the language duty does not extend to communications outside the set of information required by section 35, without pretending to determine that set. Audit, source register and remediation trace are synchronized. The clause remains PARTIAL pending legal analysis of scope, comprehension, interpreter requirements, proof, remedies and precedent. A fresh exact-head CI run is required after repairs to malformed Python guard messages.
+
+
+## Next tranche — Section 35(1)(d) timing boundaries
+
+Added `section35_1_d_ordinary_48_hour_boundary_witness` and `section35_1_d_exceptional_endpoint_boundary_witness`, with compliance theorems. These complement the negative countermodels and preserve the independent "as soon as reasonably possible" predicate. Audit, source register, queue and guard are synchronized for parent (d) and both numbered subparagraphs. Classification remains PARTIAL pending interpretation/evidence of promptness, ordinary court calendars and case-specific timing. Exact-head CI remains the verification gate.
