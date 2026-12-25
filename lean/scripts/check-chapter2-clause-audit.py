@@ -315,6 +315,34 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 37(6) must preserve the qualifying-detention trigger and cumulative safeguards")
+        if row["section"] == "37" and row["clause_path"] == "6.1":
+            required = {"section37_6_a_qualifying_detainee_has_prompt_family_or_friend_contact"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(6)(a) must require prompt adult family/friend contact")
+        if row["section"] == "37" and row["clause_path"] == "6.2":
+            required = {"section37_6_b_qualifying_detainee_has_timely_complete_gazette_notice"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(6)(b) must require complete Gazette notice within five days")
+        if row["section"] == "37" and row["clause_path"] == "6.3":
+            required = {"section37_6_c_qualifying_detainee_may_choose_and_see_medical_practitioner"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(6)(c) must preserve medical choice and reasonable visits")
+        if row["section"] == "37" and row["clause_path"] == "6.4":
+            required = {"section37_6_d_qualifying_detainee_may_choose_and_see_legal_representative"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(6)(d) must preserve legal-representative choice and visits")
+        if row["section"] == "37" and row["clause_path"] == "6.5":
+            required = {"section37_6_e_initial_review_is_timely_and_release_is_presumptive"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(6)(e) must require timely initial review and conditional release")
+        if row["section"] == "37" and row["clause_path"] == "6.7":
+            required = {"section37_6_g_detainee_may_appear_be_represented_and_make_representations"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(6)(g) must preserve all detainee participation rights")
+        if row["section"] == "37" and row["clause_path"] == "6.8":
+            required = {"section37_6_h_state_presents_written_reasons_and_serves_them_two_days_early"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(6)(h) must require written reasons and two-day service")
         if row["section"] == "37" and row["clause_path"] == "6.6":
             required = {
                 "Section37UniversalRepeatedEmergencyDetentionReview",
