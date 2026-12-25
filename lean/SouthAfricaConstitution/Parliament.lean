@@ -5708,7 +5708,8 @@ def section53_1_1_bill_quorum_boundary_witness : Section53BillVoteQuorum where
 
 theorem section53_1_1_bill_quorum_minimum_majority_is_valid :
     section53_1_1_bill_quorum_boundary_witness.valid := by
-  decide
+  simp [Section53BillVoteQuorum.valid,
+    section53_1_1_bill_quorum_boundary_witness]
 
 /-- Section 53(1)(b): absent a constitutional exception, at least one third
 of all members must be present before a vote on any other question. -/
@@ -5749,7 +5750,8 @@ def section53_1_2_other_quorum_one_third_boundary_witness :
 
 theorem section53_1_2_other_quorum_one_third_boundary_is_valid :
     section53_1_2_other_quorum_one_third_boundary_witness.valid := by
-  decide
+  simp [Section53OtherQuestionQuorum.valid,
+    section53_1_2_other_quorum_one_third_boundary_witness]
 
 /-- Section 53(1)(c): absent a constitutional exception, a majority of all
 votes cast decides the question. -/
@@ -5789,7 +5791,8 @@ def section53_1_3_votes_cast_majority_boundary_witness :
 
 theorem section53_1_3_votes_cast_minimum_majority_is_valid :
     section53_1_3_votes_cast_majority_boundary_witness.valid := by
-  decide
+  simp [Section53MajorityOfVotesCast.valid,
+    section53_1_3_votes_cast_majority_boundary_witness]
 
 /-- Section 53(2): the presiding member must cast a deciding vote on a tie;
 a deliberative vote is permitted only on a question requiring at least
@@ -5898,7 +5901,8 @@ def section53_2_deliberative_vote_two_thirds_boundary_witness :
 
 theorem section53_2_deliberative_vote_two_thirds_boundary_is_valid :
     section53_2_deliberative_vote_two_thirds_boundary_witness.valid := by
-  decide
+  simp [Section53PresidingMemberVote.valid,
+    section53_2_deliberative_vote_two_thirds_boundary_witness]
 
 theorem section53_2_no_deliberative_vote_outside_two_thirds_exception
     (v : Section53PresidingMemberVote) (h : v.valid) :
