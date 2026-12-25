@@ -7549,3 +7549,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added `Section65DecisionFramework`: when a constitutional exception applies, the other constitutional rule governs; otherwise the ordinary branch requires nine distinct provinces, one vote per province cast through its delegation head, and at least five affirmative votes. Added branch-specific theorems and a countermodel proving that the ordinary threshold is not silently imposed on an exception.
 - Updated the section 65(1), (1)(a) and (1)(b) audit/queue rows and made the Chapter 4 checker require the exception framework and proof anchors. The model deliberately does not invent the content of any particular exception; identifying and formalising each applicable exception remains part of the cross-constitutional work.
 - Code commit: `8e093c07ac17d3b7f2a18b2d2bbe00eebe5c8468`; checker `82270ec46cb699a6e15d8606bcd20e1fd7508e49`; audit `2f5222701166105f95fa1f7156fda4736aca7806`; queue `769d936cb3cd22028701d561038b5a502179d245`. Exact-head CI pending.
+
+
+## CI repair — section 65 exception routing
+
+- A whole-project Lean run on the intermediate section 75 code commit exposed a pre-existing section 65 implementation defect: executable `if` expressions attempted to branch on a proposition without a `Decidable` instance. The same failing module also contained temporary proof holes in that intermediate head; the current master version no longer contains `sorry`/ `admit` markers.
+- Rewrote section 65 compliance as paired implications (exceptional rule applies when the constitutional exception is true; ordinary rule applies when it is false) and the decision predicate as an explicit disjunction of the two mutually exclusive routes. This preserves the intended semantics without classical decidability and repairs the ordinary-five-vote proof by case analysis.
+- Corrective code commit: `a3bd605b0f534551e459fcc0bff74ac2b0fa4192`. Exact-head CI pending. The prior failure is not counted as verification of section 75.
