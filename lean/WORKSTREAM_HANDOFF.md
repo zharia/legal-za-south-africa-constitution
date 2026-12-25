@@ -1216,3 +1216,12 @@ Current baseline: 387 MODELLED / 1,233 PARTIAL / 80 UNASSESSED overall; 347 MODE
 Section 48's unnumbered oath/affirmation passage is MODELLED and its latest proof tranche passed exact-head workflow [7233](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51807092678).
 
 Section 49 already represents the five-year term, the two independent post-term election triggers, the two repeat-election triggers and the caretaker competence period. New proofs add the four-year-term countermodel; exact 90-day positive boundary witnesses for subsections (2) and (3); omission countermodels for the presidential election call/date-setting and repeat-election duties; exact caretaker start/end boundary witness and a polling-day overrun countermodel; and a composite Section49Complete structure. Workflow [7234](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51807272290) is the pending verification gate. Keep the four section 49 audit records PARTIAL until this build passes and the audit/coverage machinery is synchronized.
+
+
+## Section 49 — source-bounded formalisation complete; exact-head audit gate pending
+
+Section 49's four numbered records are now classified MODELLED. The model covers the five-year term; the two distinct subsection (2) triggers and their independent 90-day deadlines; mandatory presidential call/date/proclamation duties; proclamation timing; the separate subsection (3) repeat-election triggers and clocks; and the exact subsection (4) caretaker competence interval. Exact-boundary witnesses and countermodels test each clock and the day-before-polling rule. The composite Section49Complete keeps the four legal components distinct.
+
+Workflow [7234](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51807272290) passed all 37 Lean targets. The audit, source register, queue, Chapter 4 guard, global guard, generator and report have now been synchronized; run the exact-head CI and confirm report reproducibility and queue parity before treating the promotion as verified.
+
+Expected baseline: 391 MODELLED / 1,229 PARTIAL / 80 UNASSESSED overall; 351 MODELLED / 1,228 PARTIAL numbered clauses; Chapter 4 63 MODELLED / 257 PARTIAL; 1,228 PARTIAL queue entries. All remain HISTORICAL_SOURCE_ONLY. Next: section 50.
