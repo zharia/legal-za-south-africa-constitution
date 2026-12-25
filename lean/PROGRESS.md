@@ -7966,3 +7966,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - Added a countermodel for an ordinary Bill introduced in the National Assembly by a person who is neither a Cabinet member, Deputy Minister, Assembly member nor Assembly committee. The model rejects that introduction independently of the extra finance-member condition for money Bills and section 214 Bills.
 - Strengthened the Chapter 4 checker and updated the clause 73(2) audit and queue rows. Code `aeb6c9727d98a46a2e2c3816f3382ddea15fc54f`; checker `8f259adb9798d52b9c144a1ae140d979f06ad96f`; audit `79284bdb8533862cf20affcd0799f12c420a890e`; queue `4d7b0ee2b5776491a8d68a1d0facf3278dc31f8d`. Exact-head CI pending.
+
+
+## 25 December 2026 — Exact-head constitutional verification passed
+
+- Exact-head workflow [6774](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51755357941) passed. Lean completed all 37 build targets; all source manifests, chapter audits, targeted legal-source guards, amendment replay, module-boundary checks, schedule checks and the generated coverage-report reproducibility check passed.
+- Chapter 2 validation confirmed all 239 source records: 169 MODELLED and 70 PARTIAL, all HISTORICAL_SOURCE_ONLY. The report generator and committed `COVERAGE_REPORT.md` are now reproducible.
+- This verifies the current formal model and audit machinery; it does not complete the Constitution's legal formalisation. Chapter 2 still has 70 PARTIAL records, and the remaining constitutional chapters retain substantial clause-level work. Current-law reconciliation, precedent integration and independent legal review remain separate gates.
