@@ -7584,3 +7584,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Extended the universal representative model with an explicit participation-exercise record. The ten-person ceiling, part-time status, section 163 designation, municipal-category representation and non-voting rule remain intact.
 - The new model separates permission from exercise: a representative may participate when necessary, but actual participation must be supported by necessity. It also proves that designated representatives are not compelled to participate merely because the necessity condition exists. Added an out-of-necessity countermodel and a no-participation witness.
 - Added the missing section 67(1) remediation-queue record, updated its audit row and strengthened the Chapter 4 checker. Code `b7ff4c9a08d9816a68f88ecc6951300e95ad6670`; checker `f0e1eb0ba791a9f44abc22e37f9769061f88307d`; audit `f4b0587de2c83f5c07da9db5a5445497f5c1bfb1`; queue `c1c4b96a86b170c123700134dda813cf297b3121`. Exact-head CI pending. The latest observed Lean failure at run `51699202793` is in unrelated Parliament.lean declarations at lines 7976–7977 and 8351–8352 (unknown tactic); it is not yet evidence of a section 67 failure or success.
+
+
+## Section 76 proof-syntax correction
+
+- The first build after adding the distinct original-Bill fallback field failed because a broad constructor-field insertion also matched two theorem result lines containing the same field name and inserted record syntax into their proof blocks. Removed those two stray lines; all actual mediation record constructors retain the new field.
+- Corrective code commit: `27647846377980ea1ae037a5b23334442a2462cb`. Exact-head CI pending; the earlier failed run is not a verification result.
