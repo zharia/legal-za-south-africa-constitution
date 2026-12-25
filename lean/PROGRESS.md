@@ -8617,3 +8617,13 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 
 
 - The next exact-head run confirmed coverage-report reproducibility and passed the full Chapter 4 audit; it then exposed declaration-trace drift in the remediation queue for section 61(2). Synchronized the queue's existing declaration list with the audit row's three paragraph-(b) source-gap declarations. The section remains PARTIAL. Exact-head CI pending.
+
+
+## 25 December 2026 — Exact-head verification passed
+
+- Exact-head workflow [7419](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51829809796) passed the complete Lean build (37 jobs), all source/chapter/amendment/schedule guards, coverage-report reproducibility and remediation-queue parity.
+- Chapter 4: 130 MODELLED / 190 PARTIAL across all 320 numbered clauses; the three separately audited unnumbered operative spans remain separately guarded.
+- Global source register: 458 MODELLED / 1,162 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; 1,161 PARTIAL remediation entries.
+- Section 53 is now exact-head verified. Section 61(2) remains PARTIAL, with paragraph (b)'s absence preserved and the audit/queue declaration traces aligned.
+- The next material gap is Schedule 3 Part A, especially the contested-election procedure: strengthen the winner-declaration obligation and the iterative elimination/tie-break termination model, then reconcile the affected Schedule 3 audit and cross-references (sections 52(3), 86(2), 111(3) and 128(2)).
+- All classifications remain HISTORICAL_SOURCE_ONLY / NOT_A_CURRENT_LAW_AUDIT as appropriate. A green build proves consistency of the encoded model, not current-law correctness or factual compliance.
