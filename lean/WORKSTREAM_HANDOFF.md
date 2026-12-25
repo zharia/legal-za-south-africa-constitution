@@ -1416,3 +1416,10 @@ Section 63's first CI attempt compiled Lean but exposed a stale expected-class s
 
 
 Section 63 audit-reference correction: CI found a name mismatch between the section 63(1) positive witness in Lean and the audit register. The audit now references the actual declaration `section63_1_sitting_schedule_exercise_witness`. No model change; rerun exact-head CI.
+
+
+## Active tranche — Section 64(6)–(7)
+
+The Council's removal power is now modelled as discretionary, with compliant non-exercise, an authorised exercise witness and an unauthorised-removal countermodel. The additional-presiding-officer power now has a compliant witness and a countermodel for election without the rules/orders basis; delegate eligibility and assistance of the principal presiding officers remain explicit.
+
+Expected totals: Chapter 4 136 MODELLED / 184 PARTIAL; global 464 MODELLED / 1,156 PARTIAL / 80 UNASSESSED; remediation queue 1155 PARTIAL entries. Section 63 awaits corrected exact-head CI; section 64(6)–(7) awaits exact-head CI. All remain HISTORICAL_SOURCE_ONLY.
