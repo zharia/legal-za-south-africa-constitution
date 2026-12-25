@@ -7721,3 +7721,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The first build after adding the section 82 countermodels exposed a duplicate declaration: `section82_signed_copy_is_conclusive_evidence` already existed later in the module. Removed the newly duplicated declaration and retained the existing theorem as the canonical proof anchor. The two new negative countermodels and their proofs remain in place.
 - Corrective code commit: `7404123f5d6abb4f2605659963e496342d38163f`. Exact-head CI pending.
+
+
+## Global clause-coverage guard — distinguish numbered clauses from unnumbered operative text
+
+- The latest Lean build and chapter-specific audits compiled and passed, but the final global clause-coverage guard counted the deliberately audited unnumbered operative text in sections 81 and 82 as numbered clause spans. Chapter 4's own checker already classified sections 67, 81 and 82 as three separate unnumbered records; the global checker had excluded only section 67.
+- Corrected `check-clause-coverage.py` to exclude the exact three separately audited unnumbered spans (67, 81 and 82) from the 1,579 numbered-clause total, while requiring all three to remain present exactly once. The U032/U033 source-to-model reconciliation remains in the unnumbered text register; no substantive audit row was discarded.
+- Checker commit: `9a614b9ebe87368a68fd8468c4b84b02a64c68d7`. Exact-head CI pending.
