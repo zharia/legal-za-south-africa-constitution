@@ -8636,3 +8636,11 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Refined the final-two tie branch: it requires exactly two candidates, no majority, a tie for lowest, a further meeting within seven days, time determined by the presiding person, application of the Schedule as at the first meeting, and no ordinary elimination in that exceptional branch.
 - Updated Schedule 3 A.6–A.8 audit descriptions and added exact declaration guards. Schedule 3 remains PARTIAL: a complete iterative election state machine, preservation of tally/ballot conditions over every round and a whole-process termination/result theorem remain open; operational evidence and actual Chief Justice rules also remain external.
 - Lean compilation and exact-head CI are pending for this tranche.
+
+
+## Schedule 3 Part A refinement — exact-head verification passed
+
+- Exact-head workflow [7430](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51830537849) passed the complete Lean build (37 jobs), Chapter 4 audit, all schedule/annexure guards, report reproducibility and remediation-queue parity.
+- The contested-election model now requires the presiding person to declare a majority winner elected; ordinary elimination is conditioned on the absence of the final-two tie exception and reduces the candidate count by exactly one; a final two-candidate tie requires the seven-day further-meeting route and excludes ordinary elimination.
+- Schedule 3 audit items A.6–A.8 and their guard requirements now reference these refinements.
+- Schedule 3 remains PARTIAL (13 audit items) because the full iterative tally/state-machine proof, proof of process termination/result over arbitrary finite candidate sets, source incorporation of actual Chief Justice rules, and operational election evidence are not complete. The existing Part B global residual-allocation proof also remains open.
