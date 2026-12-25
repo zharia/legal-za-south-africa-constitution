@@ -1321,3 +1321,14 @@ Expected inventory: 424 MODELLED / 1,196 PARTIAL / 80 UNASSESSED overall; 360 MO
 
 
 The first section 56 workflow exposed a stale expected Chapter 4 classification in the coverage generator (91/229); the actual canonical audit is 96/224. Corrected the generator baseline, and all five section 56 audit rows now resolve every referenced Lean declaration. Rerun exact-head CI.
+
+
+## Verified section 56 milestone
+
+Workflow 7350 passed: 37 Lean targets, all Chapter 4 audit rows, reproducible coverage report and exact remediation-queue parity. Validated totals then stood at 424 MODELLED / 1,196 PARTIAL / 80 UNASSESSED overall; Chapter 4 96 MODELLED / 224 PARTIAL; 1,195 PARTIAL queue entries.
+
+## Active tranche — Section 57
+
+Section 57(1) and (2), including the eight parent/child audit records, are now MODELLED. Positive witnesses cover internal control, business rules with all four due-regard factors, the six committee attributes and a compliant universal party-governance instance. The open-domain guarantees and existing omission countermodels cover minority participation, proportionate financial/administrative assistance and recognition of the largest opposition leader.
+
+Expected totals: 432 MODELLED / 1,188 PARTIAL / 80 UNASSESSED overall; 368 MODELLED / 1,211 PARTIAL numbered; Chapter 4 104 MODELLED / 216 PARTIAL across 320 audit rows; 1,187 PARTIAL queue entries. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI pending. Next target: section 58.
