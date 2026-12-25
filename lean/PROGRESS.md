@@ -7734,3 +7734,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - Whole-project CI showed that the clause-coverage generator still excluded only section 67's unnumbered paragraph from the numbered-clause count, while the canonical audit and checker separately track unnumbered sections 81 and 82 as well. Updated the generator to exclude exactly sections 67, 81 and 82 and to validate that each appears exactly once. This aligns generation with the existing coverage checker and the unnumbered-text register; it does not alter the numbered clause baseline.
 - Generator correction: `8e837558daa23eaaf189878050695ba06017477e`. Exact-head CI pending.
+
+
+## Chapter 4 — section 76(3)–(6): applicability and special voting rules
+
+- Replaced the coarse grouped section 76(3) cross-reference flag with separate predicates for Schedule 4 and each listed constitutional provision: sections 65(2), 163, 182, 195(3)–(4), 196 and 197. Each non-money-Bill trigger now has its own implication into the section 76 route.
+- Formalised section 76(4)(a) (sections 44(2)/220(3)) and section 76(4)(b) (Chapter 13 Bills only where a provision affects provincial financial interests), including a negative witness for a non-financial Chapter 13 Bill. Formalised section 76(5)'s section 42(6) routing and the separate Assembly majority/two-thirds thresholds for the relevant mediation paragraphs. Added negative witnesses for each insufficient-vote case. Added an explicit money-Bill exclusion countermodel even where Schedule 4 would otherwise trigger section 76.
+- Updated 16 Chapter 4 audit rows, their remediation-queue counterparts, and the Chapter 4 checker so each clause requires the corresponding proof anchors. External classification (Schedule 4, listed legislation, section 42(6), provincial financial effects, money-Bill status) remains an input rather than being inferred by Lean.
+- Code commit: `830a2419cdb9fd8039f425327bb2fbbaa907d988`; checker `b5f4f594333c5287b5c6c8efaa4642a1a6cfaa1e`; audit `c0c378f6e668b73c49d35ee11b2bfe328dacbcdc`; queue `8cabb7a5ec07c8a17c0654f172b725a64c1b194e`. Exact-head CI pending.
