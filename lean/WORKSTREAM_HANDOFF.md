@@ -892,3 +892,6 @@ Run 6774 passed on the exact head. Lean completed all 37 jobs; the Chapter 2 aud
 ## Next tranche — Section 35(1)(b)
 
 Section 35(1)(b), (b)(i) and (b)(ii) are now MODELLED at source-bounded scope. The universal notice model requires both distinct content elements and prompt communication for every arrested person, with separate omission witnesses for each element and a late-notice witness. The remaining promptness, adequacy, accessibility, proof and consequences-content questions remain external. Current baseline: 241 MODELLED / 1,379 PARTIAL / 80 UNASSESSED overall; 201 MODELLED / 1,378 PARTIAL numbered clauses; Chapter 2 172 MODELLED / 67 PARTIAL. The Chapter 2 checker, coverage generator/report and queue have been synchronized. Run exact-head CI before proceeding.
+
+
+- Section 74(5)–(7): seven negative witnesses now cover missing Gazette publication, provincial views, NCOP debate, Speaker/NCOP Chairperson comment tabling, and premature Assembly votes under both sitting/recess timing rules. Updated ten audit/queue rows and checker. Code `ef1ea5aa2f3cbb05000bf2738f90b328cbc83cfd`; checker `b9c806ee26f7932327529e1989de3df97542cb50`; audit `dc39b51d46d7047c56751c8c90ee561e5f3d50a2`; queue `d1af6f14e2667c74440b84cbf2cb0c8caeca6a73`. Exact-head CI pending.
