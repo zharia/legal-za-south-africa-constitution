@@ -8953,10 +8953,6 @@ theorem section82_requires_constitutional_court_custody
     a.afterPublicationEntrustedToConstitutionalCourt := h.2
 
 
-theorem section82_signed_copy_is_conclusive_evidence
-    (a : ParliamentaryActSafekeeping) (h : a.valid) :
-    a.signedCopyIsConclusiveEvidence := h.1
-
 /-- A purported safekeeping arrangement is invalid if the signed copy
 is not treated as conclusive evidence of the Act's provisions. -/
 def section82_nonconclusive_signed_copy_countermodel :
