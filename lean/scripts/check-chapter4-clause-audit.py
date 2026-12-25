@@ -499,6 +499,8 @@ def main() -> None:
                 "5": {
                     "Section74DetailedPublicProcess",
                     "Section74DetailedPublicProcess.valid",
+                    "Section74DetailedPublicProcess.ncopApprovalRequired",
+                    "section74_5_6_ncop_routes_share_amendment_classification",
                     "section74_5_publication_and_provincial_consultation_precede_introduction",
                     "section74_5_public_debate_is_required_when_ncop_approval_is_not",
                 },
@@ -506,6 +508,8 @@ def main() -> None:
                 "5.2": {"section74_5_publication_and_provincial_consultation_precede_introduction"},
                 "5.3": {"section74_5_public_debate_is_required_when_ncop_approval_is_not"},
                 "6": {
+                    "Section74DetailedPublicProcess.ncopApprovalRequired",
+                    "section74_5_6_ncop_routes_share_amendment_classification",
                     "section74_6_written_comments_are_tabled",
                     "section74_6_covered_comments_are_tabled_with_ncop_chairperson",
                 },
