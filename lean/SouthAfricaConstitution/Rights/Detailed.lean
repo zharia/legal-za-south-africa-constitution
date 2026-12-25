@@ -7160,7 +7160,8 @@ def section35_1_d_ordinary_48_hour_boundary_witness :
 
 theorem section35_1_d_ordinary_48_hour_boundary_is_compliant :
     section35_1_d_ordinary_48_hour_boundary_witness.compliant := by
-  decide
+  simp [ArrestFirstAppearanceTiming.compliant,
+    section35_1_d_ordinary_48_hour_boundary_witness]
 
 /-- Positive boundary witness for section 35(1)(d)(ii): when the exceptional
 calendar condition applies, appearance by the end of the first ordinary court
@@ -7176,7 +7177,8 @@ def section35_1_d_exceptional_endpoint_boundary_witness :
 
 theorem section35_1_d_exceptional_endpoint_boundary_is_compliant :
     section35_1_d_exceptional_endpoint_boundary_witness.compliant := by
-  decide
+  simp [ArrestFirstAppearanceTiming.compliant,
+    section35_1_d_exceptional_endpoint_boundary_witness]
 
 /-- Section 35(2)(e): minimum specified conditions of detention. -/
 inductive DignifiedDetentionCondition where
