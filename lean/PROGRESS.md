@@ -8004,3 +8004,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated Chapter 2 audit, source register, remediation queue, both classification guards, report generator and report. Section 35(1)(a)–(c) is now explicitly described in the generated coverage narrative.
 - Current inventory: 243 MODELLED, 1,377 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 203 MODELLED and 1,376 PARTIAL across 1,579 numbered clauses; 1,376 numbered remediation entries. Chapter 2: 174 MODELLED and 65 PARTIAL across 239 records.
 - Exact-head CI is required before treating this tranche as verified.
+
+
+## 25 December 2026 — Chapter 2 audit summary reconciliation
+
+- Recomputed the Chapter 2 classification directly from all 239 rows in `CHAPTER2_CLAUSE_AUDIT.tsv`: 174 MODELLED and 65 PARTIAL. The audit rows, coverage register and remediation queue are the source data; a stale human-readable verification line had reported 172/67.
+- Corrected the checker’s final verification summary to 174/65. The preceding exact-head workflow passed all 37 Lean build targets and the repository guards, but its printed Chapter 2 summary was stale; the corrected checker requires a new exact-head run.
+- The documented overall inventory remains 243 MODELLED, 1,377 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 203 MODELLED and 1,376 PARTIAL across 1,579 numbered clauses; 1,376 numbered remediation entries. These aggregate figures must continue to be reconciled against generated output.
+- This is a reporting correction, not a change to the underlying legal model. The source-bounded Section 35(1)(a)–(c) work remains as documented above.
