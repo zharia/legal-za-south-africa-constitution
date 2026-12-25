@@ -315,6 +315,24 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 37(6) must preserve the qualifying-detention trigger and cumulative safeguards")
+        if row["section"] == "37" and row["clause_path"] == "3":
+            required = {
+                "Section37UniversalEmergencyJudicialReview",
+                "Section37UniversalEmergencyJudicialReview.compliant",
+                "section37_3_every_competent_court_may_review_each_emergency_matter",
+                "section37_3_competent_court_may_review_extension",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(3) must preserve competent-court review across all three matter classes")
+        if row["section"] == "37" and row["clause_path"] == "7":
+            required = {
+                "Section37UniversalEmergencyRedetention",
+                "Section37UniversalEmergencyRedetention.compliant",
+                "section37_7_every_same_ground_redetention_requires_prior_good_cause",
+                "section37_7_same_ground_redetention_requires_good_cause",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(7) must require prior judicial good cause for same-ground re-detention")
         if row["section"] == "37" and row["clause_path"] == "6.1":
             required = {"section37_6_a_qualifying_detainee_has_prompt_family_or_friend_contact"}
             if not required.issubset(set(declarations)):
