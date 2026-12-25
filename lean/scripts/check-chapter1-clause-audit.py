@@ -78,7 +78,7 @@ def main() -> None:
             "MODELLED"
             if (key[0] == "1" and 19 <= start <= 23)
             or (key[0] == "3" and 32 <= start <= 36)
-            or (key[0] == "6" and start in {48, 49})
+            or (key[0] == "6" and start in {48, 49, 50, 51, 52})
             else "PARTIAL"
         )
         if row["coverage_class"] != expected_class:
@@ -164,6 +164,7 @@ def main() -> None:
                 "section6_3_a_minimum_applies_to_each_government",
                 "section6_3_a_requires_two_distinct_official_languages",
                 "section6_3_a_rejects_duplicate_language_entries",
+                "section6_3_a_every_government_considers_all_five_factors",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 6(3)(a) must enforce the two-language minimum for every national/provincial government")
@@ -172,6 +173,10 @@ def main() -> None:
                 "MunicipalLanguagePolicy",
                 "MunicipalLanguageAdministration.compliant",
                 "section6_3_b_every_municipality_must_consider_usage_and_preferences",
+                "section6_3_b_omits_usage_for_one_municipality",
+                "section6_3_b_usage_consideration_cannot_be_omitted",
+                "section6_3_b_omits_preferences_for_one_municipality",
+                "section6_3_b_preferences_cannot_be_omitted",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 6(3)(b) must quantify the usage/preference duty over all municipalities")
@@ -190,6 +195,15 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail("section 6(1) must preserve the historical list, amendment delta and unresolved commencement evidence")
+        if key == ("6", "50"):
+            required = {
+                "Section6_3Branch",
+                "section6_3Branches",
+                "section6_3_parent_has_exactly_two_operative_branches",
+                "section6_3_parent_branch_catalogue_is_duplicate_free",
+            }
+            if not required.issubset(set(declarations)):
+                fail("section 6(3) parent must map exactly its two operative branches")
         if key == ("6", "49"):
             required = {
                 "Section6_2LanguageDuty.discharge",
@@ -280,7 +294,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 1 clause set")
-    print("Validated all 24 Chapter 1 clauses: 12 modelled, 12 partial; historical-source-only.")
+    print("Validated all 24 Chapter 1 clauses: 15 modelled, nine partial; historical-source-only.")
 
 
 if __name__ == "__main__":
