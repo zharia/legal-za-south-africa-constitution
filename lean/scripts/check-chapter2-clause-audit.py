@@ -724,6 +724,26 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 35(3)(i) must preserve both adducing and challenging evidence")
+        if row["section"] == "35" and row["clause_path"] == "4":
+            required = {
+                "Section35UniversalInformationLanguage",
+                "Section35UniversalInformationLanguage.atPersonAndInformation",
+                "section35_4_universal_rule_instantiates_information_record",
+                "section35_4_required_information_must_be_understood",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(4) must communicate every required item in an understood language")
+        if row["section"] == "35" and row["clause_path"] == "5":
+            required = {
+                "Section35UniversalEvidenceExclusion",
+                "Section35UniversalEvidenceExclusion.compliant",
+                "section35_5_every_qualifying_evidence_item_is_excluded",
+                "section35_5_unfair_trial_ground_requires_exclusion",
+                "section35_5_administration_detriment_ground_requires_exclusion",
+                "section35_5_violation_is_necessary_for_mandatory_exclusion",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(5) must preserve the universal two-ground exclusion rule")
         if row["section"] == "35" and row["clause_path"] == "3.15":
             required = {
                 "Section35AccusedHigherCourtReview",
