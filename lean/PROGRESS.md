@@ -7702,3 +7702,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Strengthened the conditional referral rule after constitutional-amendment passage: where the Assembly has passed the Bill and either NCOP approval is not required or the NCOP has passed it, referral to the President is mandatory.
 - Added a countermodel with a qualifying Assembly-passed Bill and no NCOP approval requirement, but no referral; the model rejects that omission. Updated the section 74(9) audit/queue row and checker.
 - Code commit: `54b94bb43efc27e7da340ca835e3a3c09f3ec42d`; checker `141a619a67b33e816a47e29a3d4def23089b6c8f`; audit `11be2abebcf5aee8c022f1d399ff100ab4305641`; queue `97c6fe43dbfe373bfba9402c9cfaf4fc6c7ef4bf`. Exact-head CI pending.
+
+
+## Section 80 — reconcile proof anchors with the filed-application gate
+
+- The latest Chapter 4 CI failure was an audit-inventory omission, not a Lean theorem failure: section 80(2), (2.1) and (2.2) already had a universal implication from every filed application to the eligibility predicate, plus explicit countermodels rejecting an under-supported application and a late application. The audit and remediation queue did not list those existing anchors, so the checker correctly rejected the incomplete inventory.
+- Added the full proof-anchor set to each of those three audit rows and synchronised the matching queue rows. Audit `8c19d1c83fbe062c399441fb0352d0e692bea06c`; queue `72b754cba5645ace319f6ead204a7bdbb22d1908`. Exact-head CI pending.
