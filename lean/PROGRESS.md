@@ -7604,3 +7604,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The first section 66 checker insertion landed inside the section 67 unnumbered-row list comprehension, producing a Python syntax error. Repaired the placement: section 66(2) is now checked in the numbered-clause loop, while section 67's unnumbered source record checks the new participation-exercise declarations in its own required set.
 - Checker repair commit: `bbc772d254491edff9cff9335c3cd21b1d0c7414`. Exact-head CI pending. A separate recent Lean failure on run `51699573714` was in an existing section 77 countermodel application (argument/type mismatch); it is outside the section 65–67 changes and must be resolved before the project can return to green.
+
+
+## Section 77 countermodel proof correction
+
+- The first build of the universal section 77(2) model found that the countermodel proof passed the proposition-valued membership field itself where Lean required a proof of that proposition. Added the explicit `True.intro` witness for the included matter before applying the universal rule.
+- Corrective code commit: `9a3319fed5532f0b049b4b7fbca2ebc975f2eae4`. Exact-head CI pending; the previous failed build is not counted as verification.
