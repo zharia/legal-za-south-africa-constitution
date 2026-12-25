@@ -8052,3 +8052,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Synchronized the Chapter 2 audit, source register, remediation queue, classification guards, coverage generator and generated report.
 - New inventory: 247 MODELLED, 1,373 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 207 MODELLED and 1,372 PARTIAL across 1,579 numbered clauses; 1,372 numbered remediation entries. Chapter 2: 178 MODELLED and 61 PARTIAL across 239 source records.
 - Exact-head CI is required to verify the updated tranche.
+
+
+## 25 December 2026 — Sections 35(2)(c)–(d): State-funded assistance and detention challenge
+
+- Promoted sections 35(2)(c) and 35(2)(d) to MODELLED at source-bounded clause scope.
+- Section 35(2)(c) preserves the substantial-injustice trigger: for every detained person (including sentenced prisoners), where substantial injustice would otherwise result, the State must assign a legal practitioner, bear the expense, and give prompt notice of the conditional entitlement. Independent countermodels reject omission of assignment, State expense and prompt notice; a positive boundary witness confirms that assignment and notice are not unconditional when the trigger is absent.
+- Section 35(2)(d) requires every detained person to be able personally to challenge the lawfulness of detention before a court; unlawful detention requires release. Separate countermodels reject denial of personal court access and continued detention after unlawfulness is established.
+- Synchronized the Chapter 2 audit, source register, remediation queue, Chapter 2 guard, global coverage guard, coverage generator and report.
+- New inventory: 249 MODELLED, 1,371 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 209 MODELLED and 1,370 PARTIAL across 1,579 numbered clauses; 1,370 numbered remediation entries. Chapter 2: 180 MODELLED and 59 PARTIAL across 239 source records.
+- Exact-head CI is required to verify the updated tranche. Substantial-injustice thresholds, legality standards, assignment/access procedures, evidence, remedies and factual application remain legal inputs.
