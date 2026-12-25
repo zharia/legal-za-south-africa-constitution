@@ -8724,3 +8724,13 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 
 - Section 65(2) has been promoted to MODELLED with a positive uniform-conferral witness and an omitted-delegation countermodel. The class guard initially omitted 65(2) from its expected MODELLED set; corrected the guard. The earlier 65(1) finite threshold witness now uses `decide` rather than the unavailable `norm_num` tactic. Latest exact-head CI is pending.
 - Current inventory after 65(2): Chapter 4 138 MODELLED / 182 PARTIAL (320 numbered clauses); global 466 MODELLED / 1,154 PARTIAL / 80 UNASSESSED (1,700 records); 1153 PARTIAL remediation entries. All source classifications remain HISTORICAL_SOURCE_ONLY.
+
+
+## 25 December 2026 — Section 65(1)(a)–(b), subclause-level completion
+
+- Promoted both operative subclauses separately to MODELLED rather than relying solely on the parent subsection classification.
+- Section 65(1)(a): the model requires nine distinct provincial entries and one vote per province cast through its delegation head; the positive nine-province witness and universal delegation-head theorem are attached to the audit row.
+- Section 65(1)(b): the model computes supporting votes, proves the exact five-of-nine positive boundary and retains the four-of-nine countermodel.
+- Updated the Chapter 4 audit, source coverage, remediation queue, exact-declaration and classification guards, global semantic baseline, coverage generator and report.
+- Expected totals: Chapter 4 140 MODELLED / 180 PARTIAL across 320 numbered clauses; global 468 MODELLED / 1,152 PARTIAL / 80 UNASSESSED across 1,700 records; 1151 PARTIAL remediation entries. Exact-head CI pending.
+- All classifications remain HISTORICAL_SOURCE_ONLY. Actual voting records, delegation authority and constitutional exception interpretation remain external.
