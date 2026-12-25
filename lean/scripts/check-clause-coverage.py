@@ -271,7 +271,7 @@ def main() -> None:
         status: sum(row["semantic_assessment"] == status for row in clauses)
         for status in ("MODELLED", "PARTIAL", "UNASSESSED")
     }
-    expected_semantic_counts = {"MODELLED": 485, "PARTIAL": 1135, "UNASSESSED": 80}
+    expected_semantic_counts = {"MODELLED": 487, "PARTIAL": 1133, "UNASSESSED": 80}
     if semantic_counts != expected_semantic_counts:
         fail(f"clause semantic totals differ from the audited baseline: {semantic_counts}")
 
