@@ -93,7 +93,7 @@ def render() -> str:
     if len(chapter3_audit) != 22:
         raise SystemExit(f"Expected 22 Chapter 3 clause audit rows, found {len(chapter3_audit)}")
     chapter3_classes = Counter(r["coverage_class"] for r in chapter3_audit)
-    if chapter3_classes != Counter({"PARTIAL": 22}):
+    if chapter3_classes != Counter({"MODELLED": 22}):
         raise SystemExit(f"Unexpected Chapter 3 clause audit classification: {chapter3_classes}")
     if len(chapter4_audit) != 320:
         raise SystemExit(f"Expected 320 Chapter 4 clause audit rows, found {len(chapter4_audit)}")
@@ -270,7 +270,7 @@ def render() -> str:
         "|---|---:|",
         f"| Partially modelled | {chapter3_classes['PARTIAL']} |",
         "",
-        "Chapter 3 sections 40–41 have been mapped clause-by-clause to the cooperative-government structures, principles and dispute-settlement gates in Government.lean. All 22 records remain PARTIAL because open-textured duties, legislation sufficiency, precedent and factual compliance are not fully formalised.",
+        "Chapter 3 sections 40–41 are MODELLED at source-bounded clause scope. Section 40 preserves all three sphere relationships and both universal subsection (2) duties. Section 41 applies all eight principal duties and six cooperation mechanisms to every sphere and organ of state; section 41(2) separately requires an Act of Parliament to provide both intergovernmental structures and dispute-settlement mechanisms, with independent omission countermodels; section 41(3) separately enforces reasonable settlement effort and exhaustion of other remedies before court proceedings, with independent countermodels; section 41(4) preserves the conditional remittal power and requires return to the organs involved. The meaning and application of open-textured duties, adequacy of legislation, precedent and factual compliance remain external.",
         "",
         "## Chapter 4 clause audit",
         "",
