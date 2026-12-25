@@ -7794,6 +7794,41 @@ theorem section35_2_f_no_protected_visitor_does_not_create_one :
   intro person category hDetained hVisitor
   exact False.elim hVisitor
 
+/-- Parent-level section 35(2) projection: every detained person,
+including a sentenced prisoner, has each of the six separately modelled
+detention guarantees in the source catalogue. The substantive conditions
+and fact-dependent triggers remain in their clause-specific predicates. -/
+theorem section35_2_every_detained_person_has_all_six_enumerated_rights
+    {Person : Type} (rights : Section35UniversalProceduralRights Person)
+    (person : Person) (hDetained : rights.detained person) :
+    rights.detainedPersonRight .detaineePromptlyInformedOfReasons person ∧
+    rights.detainedPersonRight .detaineeMayConsultLegalPractitioner person ∧
+    rights.detainedPersonRight
+      .stateFundedPractitionerWhenSubstantialInjusticeOtherwise person ∧
+    rights.detainedPersonRight
+      .challengeLawfulnessOfDetentionAndReleaseIfUnlawful person ∧
+    rights.detainedPersonRight .conditionsConsistentWithHumanDignity person ∧
+    rights.detainedPersonRight .communicateWithAndReceiveVisits person := by
+  constructor
+  · exact section35_every_detained_person_has_each_detention_right
+      rights person hDetained .detaineePromptlyInformedOfReasons (by decide)
+  constructor
+  · exact section35_every_detained_person_has_each_detention_right
+      rights person hDetained .detaineeMayConsultLegalPractitioner (by decide)
+  constructor
+  · exact section35_every_detained_person_has_each_detention_right
+      rights person hDetained
+        .stateFundedPractitionerWhenSubstantialInjusticeOtherwise (by decide)
+  constructor
+  · exact section35_every_detained_person_has_each_detention_right
+      rights person hDetained
+        .challengeLawfulnessOfDetentionAndReleaseIfUnlawful (by decide)
+  constructor
+  · exact section35_every_detained_person_has_each_detention_right
+      rights person hDetained .conditionsConsistentWithHumanDignity (by decide)
+  · exact section35_every_detained_person_has_each_detention_right
+      rights person hDetained .communicateWithAndReceiveVisits (by decide)
+
 /-- Section 35(3)(g)–(h): equivalent legal representation and prompt-notice
 guarantees for an accused person, with state assignment conditional on
 substantial injustice otherwise resulting. -/
