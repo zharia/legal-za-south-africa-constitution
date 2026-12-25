@@ -7464,3 +7464,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a countermodel in which an eligible detainee is denied the further-review route despite the other review conditions being present. Corrected the model to keep case data separate from the compliance predicate; the countermodel is now an actual non-compliant instance rather than an impossible proof-bearing record.
 - Updated the section 37(6)(f) audit/queue row and added a Chapter 2 checker guard.
 - Code: `2ef5a8c53665db4a94f90b74c2f1f5a4d3f2f0b5`; audit: ``7684a1054cb8f56d443de9b1b536e5f24e4b3518``; queue: `c4236faaa39255a4e3dc027131d65b50d0d11e23`; checker: `fde6564126d52dca1649ee02e85ebb94aad2e6f5`. Exact-head CI pending.
+
+
+## Chapter 2 — section 37(4)–(5): universal emergency-instrument controls
+
+- Added an instrument-indexed model distinguishing authorising Acts, consequential legislation and consequential other action. For every consequential law that derogates from the Bill of Rights, the model requires strict necessity, consistency with applicable international law, conformity with subsection (5), and Gazette publication as soon as reasonably possible.
+- The same universal model applies the subsection (5) prohibitions across all three instrument classes: no indemnity for unlawful acts, no derogation from section 37, and no derogation from the protected non-derogable extents. Separate countermodels reject strict-necessity failure and each prohibited authorisation.
+- Updated the section 37(4)–(5) parent and clause audit/queue rows and added checker guards. The existing bounded table of seven protected rights and 20 protected extents remains the extent inventory; actual instrument classification, international-law obligations, strict necessity, publication timing and legal interpretation remain external.
+- Code: `7d801b28b07455f2be8872ef24a4a533271462af`; audit: `6365bd391a28f43c6d4462f8a52dcd8c3f112b96`; queue: `fcecf295b40b6a3a9b876abc86b8a21e9398f313`; checker: `eb6bb2342579f3b7dd2178dc3a2b9c4446985f98`. Exact-head CI pending.
