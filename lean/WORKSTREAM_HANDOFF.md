@@ -697,3 +697,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 76 audit/checker corrected: `nationalAssemblyRepassesOriginalBillWithTwoThirds` is a structure field, not a standalone declaration. Audit and queue now point to `Section76BillMediation` and its derived `alternativeVersionFallback`/outcome rules. Audit `afb7a8198cf5fc39b58ece4613b7c71c73307640`; queue `9d143765c51e1280b53d407bb29ccd0660c68d5a`; checker `2084ebe78cb01345231612ba5dc1c6849abec768`. Exact-head CI pending.
+
+
+- Section 79(4) now requires actual National Assembly reconsideration before Constitutional Court referral, and only where reservations were not fully accommodated; premature-referral countermodel and audit/checker guards added. Code `804838d21d5ca8db418c7556d9cb57ff77bc74dd`, `53f6711ad3022dfd48d3c0a8d9f69bf1fcd903c1`; checker `e561b1a51ba58540004b775eade43ff3e7d551e2`. Exact-head CI pending.
