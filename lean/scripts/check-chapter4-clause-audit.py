@@ -617,6 +617,12 @@ def main() -> None:
                 fail(f"line {line}: section 75(2) must enforce delegate quorum, one-vote and vote-count bounds")
         if row["section"] == "74":
             required_by_clause = {
+                "4": {
+                    "AmendmentPublicProcess.valid",
+                    "section74_4_amendment_bill_contains_only_connected_matters",
+                    "section74_4_unconnected_provision_countermodel",
+                    "section74_4_unconnected_provision_is_noncompliant",
+                },
                 "3.2": {
                     "ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger",
                     "ConstitutionalAmendmentVote.provinceApprovalRequired",
