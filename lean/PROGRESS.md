@@ -8195,3 +8195,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Current inventory: 272 MODELLED, 1,348 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 232 MODELLED and 1,347 PARTIAL across 1,579 numbered provisions; 1,347 numbered PARTIAL remediation entries. Chapter 2: 203 MODELLED and 36 PARTIAL across 239 source records.
 - The child fair-trial clauses retain their individual conditions and open legal questions. The parent theorem proves the enumerated guarantee structure; it does not resolve leave, jurisdiction, evidence, remedies, precedent or case-specific application.
 - Exact-head CI is required for the integrated tranche.
+
+
+## 25 December 2026 — Section 35(1)(d) timing branches and audit repair
+
+- Promoted section 35(1)(d), (d)(i) and (d)(ii) to MODELLED at source-bounded scope. The Lean model separately expresses promptness, the ordinary 48-hour outer limit, and the exceptional first-ordinary-court-day endpoint. It includes countermodels for exceeding the ordinary limit, missing the exceptional endpoint and unjustified delay, plus positive witnesses at both statutory timing boundaries.
+- Kept the open-textured promptness standard, court-hours/calendar facts and actual arrest/appearance times as legal/factual inputs. The formalisation does not purport to decide what is reasonably possible in a particular case.
+- Reconciled the Chapter 2 audit, clause source register, remediation queue, Chapter 2 classification guard, global coverage guard, report generator and generated report. The parent section 35(3) row was also clarified to disclose its section-level mapping explicitly after CI exposed a traceability wording defect.
+- Current inventory after this tranche: 275 MODELLED, 1,345 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 235 MODELLED and 1,344 PARTIAL across 1,579 numbered clauses; 1,344 numbered remediation entries. Chapter 2: 206 MODELLED and 33 PARTIAL across 239 source records.
+- Verification status: the latest exact-head Lean workflow is queued/running. Do not mark this tranche verified until that run passes.
