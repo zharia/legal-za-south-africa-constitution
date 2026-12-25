@@ -2880,14 +2880,14 @@ def section65_1_five_supporters_boundary_witness :
 theorem section65_1_five_supporters_witness_is_valid :
     section65_1_five_supporters_boundary_witness.valid := by
   simp [Section65UniversalProvincialVoting.valid,
-    section65_1_five_supporters_boundary_witness]
+    section65_1_five_supporters_boundary_witness, List.nodup_range]
 
 theorem section65_1_exactly_five_provinces_pass :
     section65_1_five_supporters_boundary_witness.passed := by
   constructor
   · exact section65_1_five_supporters_witness_is_valid
-  · simp [Section65UniversalProvincialVoting.supportingProvinceCount,
-      section65_1_five_supporters_boundary_witness]
+  · norm_num [Section65UniversalProvincialVoting.supportingProvinceCount,
+      section65_1_five_supporters_boundary_witness, List.range]
 
 theorem section63_1_council_has_sitting_calendar_discretion
     (s : Section63SittingSchedule) (h : s.valid) :
