@@ -7591,6 +7591,30 @@ def AmendmentPublicProcess.valid (p : AmendmentPublicProcess) : Prop :=
   p.publicAndProvincialCommentsSubmittedForTabling ∧
   p.containsOnlyConstitutionalAmendmentsAndConnectedMatters
 
+theorem section74_4_amendment_bill_contains_only_connected_matters
+    (p : AmendmentPublicProcess) (h : p.valid) :
+    p.containsOnlyConstitutionalAmendmentsAndConnectedMatters := by
+  rcases h with ⟨_, _, _, _, _, hContent⟩
+  exact hContent
+
+/-- Countermodel: a constitutional amendment Bill containing an
+unconnected provision is invalid even if its other process conditions
+are satisfied. -/
+def section74_4_unconnected_provision_countermodel :
+    AmendmentPublicProcess where
+  particularsPublishedAtLeast30DaysBeforeIntroduction := True
+  submittedToProvincialLegislaturesForViews := True
+  amendmentRequiresNCOPApproval := False
+  councilPublicDebateWhereCouncilApprovalNotRequired := True
+  notPutToAssemblyVoteWithin30DaysOfIntroductionOrTabling := True
+  publicAndProvincialCommentsSubmittedForTabling := True
+  containsOnlyConstitutionalAmendmentsAndConnectedMatters := False
+
+theorem section74_4_unconnected_provision_is_noncompliant :
+    ¬ section74_4_unconnected_provision_countermodel.valid := by
+  simp [AmendmentPublicProcess.valid,
+    section74_4_unconnected_provision_countermodel]
+
 inductive Section74IntroductionContext where
   | assemblySitting
   | assemblyInRecess
