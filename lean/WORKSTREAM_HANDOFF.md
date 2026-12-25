@@ -1139,3 +1139,10 @@ Current inventory: 305 MODELLED / 1,315 PARTIAL / 80 UNASSESSED; 265 MODELLED / 
 ## Verification milestone — section 6(3), 25 December 2026
 
 Exact-head workflow [7129](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51790903504) passed all 37 Lean targets and repository guards. Chapter 1: 15 MODELLED / nine PARTIAL. Coverage report is reproducible; queue parity is exact at 1,314 numbered PARTIAL entries.
+
+
+## Current handoff — section 6(4)
+
+Section 6(4) is MODELLED at source-bounded scope. Both legislative and other measures are required for every national/provincial-government and official-language pair; the subsection (2) duty is preserved; and parity of esteem and equitable treatment apply to every official language. Separate countermodels reject omission of each of the four substantive requirements. Audit, source register, queue, checker and report are synchronised.
+
+Current inventory: 306 MODELLED / 1,314 PARTIAL / 80 UNASSESSED; 266 MODELLED / 1,313 PARTIAL numbered clauses; Chapter 1 16 MODELLED / 8 PARTIAL. Run exact-head CI. Remaining Chapter 1 source work includes section 6(5), especially the Eighteenth Amendment's replacement of the former sign-language limb.
