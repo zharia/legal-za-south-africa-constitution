@@ -714,6 +714,17 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 35(3)(c) must preserve public trial and ordinary-court requirements")
+        if row["section"] == "35" and row["clause_path"] == "3.8":
+            required = {
+                "Section35AccusedPresumptionSilenceTestimony",
+                "Section35AccusedPresumptionSilenceTestimony.compliant",
+                "section35_3_h_every_accused_person_has_three_distinct_guarantees",
+                "section35_3_h_presumption_is_required",
+                "section35_3_h_silence_is_required",
+                "section35_3_h_no_compelled_testimony_is_required",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(3)(h) must preserve all three accused-person guarantees")
         if row["section"] == "35" and row["clause_path"] == "3.7":
             required = {
                 "Section35AccusedStateFundedAssistance",
