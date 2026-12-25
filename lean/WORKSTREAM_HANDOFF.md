@@ -691,3 +691,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 77(2) countermodel proof now supplies an explicit proof of the included-matter predicate before applying the universal rule. Code `9a3319fed5532f0b049b4b7fbca2ebc975f2eae4`; exact-head CI pending.
+
+
+- Section 73(3) now has separate countermodels for the money-Bill exclusion and the section 214 legislation exclusion from NCOP introduction, even when each is otherwise a section 76(3) Bill. Audit/queue and checker updated. Code `fab1abb3ae4b74b5532779c76f06ad1a43b1a803`; checker `421adc2b9667c769cb8909a82074973dc4635213`; audit `4a78ec1e69f026f71344655616d7c07170213cad`; queue `1b88f2bcc91621ff2cc9a80360e9dd806bbf0ade`. Exact-head CI pending.
