@@ -829,3 +829,8 @@ The latest failed build identified duplicated Section 75 witness/theorem declara
 ## Inventory baseline update — 25 December 2026
 
 Section 37(1)(b) is now MODELLED at source-bounded scope. The coverage ledger, generated report, README and remediation queue have been synchronised: 223 MODELLED / 1,397 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; 183 MODELLED / 1,396 PARTIAL across 1,579 numbered clauses; 1,396 numbered PARTIAL items in the remediation queue. The 121 standalone unnumbered records remain 40 MODELLED, one PARTIAL and 80 UNASSESSED. Do not revert to the previous 222/1,398 or 182/1,397 totals.
+
+
+## Corrected inventory baseline — 25 December 2026
+
+Section 37(1), (1)(a) and (1)(b) are now MODELLED at source-bounded scope. Current inventory: 225 MODELLED / 1,395 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; 185 MODELLED / 1,394 PARTIAL across 1,579 numbered clauses; 1,394 numbered PARTIAL items in the remediation queue. The 121 standalone unnumbered records remain 40 MODELLED, one PARTIAL and 80 UNASSESSED. Do not revert to the previous 223/1,397 or 183/1,396 totals.
