@@ -6698,6 +6698,36 @@ theorem section72_1_b_removal_without_appropriateness_is_invalid :
     section72_1_b_unreasonable_access_measure_countermodel]
 
 
+/-- Section 72(1)(b) grants permission to take reasonable access
+measures; it does not compel the Council to search, regulate access,
+refuse entry or remove anyone on every occasion. -/
+structure Section72AccessMeasureExercise where
+  measure : Section72AccessMeasure
+  measureActuallyTaken : Prop
+
+def Section72AccessMeasureExercise.valid
+    (e : Section72AccessMeasureExercise) : Prop :=
+  e.measureActuallyTaken → e.measure.valid
+
+theorem section72_1_b_access_measure_is_permissive
+    (e : Section72AccessMeasureExercise) (h : e.valid)
+    (hTaken : e.measureActuallyTaken) : e.measure.valid :=
+  h hTaken
+
+def section72_1_b_no_access_measure_countermodel :
+    Section72AccessMeasureExercise where
+  measure :=
+    { kind := .regulatePublicOrMediaAccess
+      appliesToCouncilOrCommitteeAccess := False
+      measureIsReasonable := False
+      refusalOrRemovalIsAppropriate := False }
+  measureActuallyTaken := False
+
+theorem section72_1_b_non_exercise_of_access_power_is_compliant :
+    section72_1_b_no_access_measure_countermodel.valid := by
+  intro hTaken
+  exact False.elim hTaken
+
 def AssemblyPublicParticipation.compliant
     (p : AssemblyPublicParticipation) : Prop :=
   p.publicInvolvementFacilitated ∧
