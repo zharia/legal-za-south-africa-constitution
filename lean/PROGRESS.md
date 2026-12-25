@@ -8537,3 +8537,13 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Verified inventory: 411 MODELLED / 1,209 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; 347 MODELLED / 1,232 PARTIAL numbered clauses; Chapter 4 83 MODELLED / 237 PARTIAL; 1,208 PARTIAL remediation entries. The Chapter 4 validator reports 76 MODELLED / 244 PARTIAL among its 320 numbered rows.
 - Section 53 remains HISTORICAL_SOURCE_ONLY. This milestone establishes source-bounded modelling and Lean verification, not current-law reconciliation or doctrinal/factual completeness.
 - Next target: deepen section 55 (National Assembly powers), especially positive witnesses for the permissive legislative powers and explicit witnesses for the universal accountability/oversight duties. Section 54 remains the already reconciled unnumbered span U020.
+
+
+## 25 December 2026 — Section 55 (National Assembly powers)
+
+- Added positive witnesses for the four listed legislative dispositions, permitted non-money-Bill initiation/preparation, the express oversight objects and a universally compliant accountability/oversight instance. Added a money-Bill initiative countermodel and rejection theorem.
+- Strengthened the source-bounded account of section 55(2): open-domain universal quantification remains explicit for all national-sphere executive organs and all organs of state. Existing omission countermodels continue to reject an unaccountable executive organ and an organ excluded from oversight.
+- Promoted all eight numbered audit records (55(1), 55(1)(a), 55(1)(b), 55(2), 55(2)(a), 55(2)(b), 55(2)(b)(i), 55(2)(b)(ii)) to MODELLED. Updated the Chapter 4 audit, canonical coverage register, remediation queue, chapter validator, global semantic guard, coverage generator and report.
+- Exact declaration-reference check: all section 55 Lean identifiers in the audit resolve. Remediation queue now has 1,200 PARTIAL entries. Expected inventory: 419 MODELLED / 1,201 PARTIAL / 80 UNASSESSED across 1,700 records; 355 MODELLED / 1,224 PARTIAL numbered clauses; Chapter 4 91 MODELLED / 229 PARTIAL across 320 rows.
+- Limits remain explicit: no definition of money Bill is inferred; institutional classification, mechanism adequacy, oversight intensity, enforcement, doctrine, factual compliance and legal currency remain external. All records remain HISTORICAL_SOURCE_ONLY. Exact-head CI is pending.
+- Next target: section 56 (Evidence or information before National Assembly).
