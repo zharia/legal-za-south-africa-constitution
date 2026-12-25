@@ -7533,3 +7533,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - The derived route now controls both sides of the statutory distinction: public debate is required where NCOP approval is not required; written comments received must also be submitted to the NCOP Chairperson for tabling where the amendment falls under section 74(1), (2) or (3)(b). The Speaker tabling route remains required for written comments received on every introduced Bill.
 - Added an equivalence theorem exposing the shared classification; updated section 74 parent/5/5.3/6/6.2 audit and queue rows and checker. This removes a model loophole in which the detailed process could arbitrarily misclassify an amendment independently of the voting model.
 - Code commits: `e0e7b8b2a7a5ce130d98406acbd8d045e199e8cb`, `57da2f12c1f1b95567f5d49045221ecc5cfd58f6`; audit `a7afd908f7d0274b907c86ebe321660271eb05cb`; queue `3acb611329d9004257224c9bcdc6605e2ebc0ce9`; checker `8286828f22982a61c3107ed11371e86a5daf2a83`. Exact-head CI pending.
+
+
+## Chapter 4 — section 75(1): route eligibility and mandatory NCOP referral
+
+- Strengthened `Section75OrdinaryBillProcess` so it cannot represent a Bill governed by section 74 or section 76. The section 75 route now explicitly records that the National Assembly has passed the Bill and that it has been referred to the NCOP before the Council decision sequence.
+- Added projection theorems for the exclusion of sections 74/76 and the referral obligation. Added countermodels rejecting (i) a section 76 Bill misrouted through section 75 and (ii) an otherwise qualifying Assembly-passed Bill not referred to the NCOP.
+- Updated the section 75(1) parent and clause rows, matching remediation queue entries and Chapter 4 checker. This closes a route-level gap: the former model began at the Council decision and did not itself prove that the Bill belonged in section 75 or that the mandatory referral had occurred.
+- Code commit: `a5b6e4d966533430a28dc4ce85f2652e571034e3`; audit `c907ac74fe3280ca4552bef7d4a5ec5acbd94389`; queue `443c829e529e3230be567699b79dfe04e825a600`; checker `901784c3117b2d9959cf71fe37f21b4aae51bd91`. Exact-head CI pending.
