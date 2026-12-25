@@ -201,6 +201,19 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 63(3) must universally enforce the ground and Council-rules conditions")
+        if row["section"] == "65" and row["clause_path"] == "1":
+            required = {
+                "Section65DecisionFramework",
+                "Section65DecisionFramework.ordinaryRuleCompliant",
+                "Section65DecisionFramework.compliant",
+                "Section65DecisionFramework.questionAgreed",
+                "section65_1_exception_uses_constitutional_rule",
+                "section65_1_ordinary_rule_requires_five_votes",
+                "section65_1_constitutional_exception_countermodel",
+                "section65_1_exception_does_not_require_ordinary_five_vote_rule",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 65(1) must distinguish constitutional exceptions from the ordinary five-of-nine rule")
         if row["section"] == "64" and row["clause_path"] == "6":
             required = {
                 "Section64RemovalPower",
