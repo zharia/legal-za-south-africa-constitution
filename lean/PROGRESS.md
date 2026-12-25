@@ -8186,3 +8186,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Amendment/source manifests, all chapter audits, amendment replay, module boundaries, schedules and generated report checks passed.
 - Verified inventory: 271 MODELLED / 1,349 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; 231 MODELLED / 1,348 PARTIAL across 1,579 numbered clauses; 121 standalone unnumbered records (40 MODELLED, one PARTIAL, 80 UNASSESSED).
 - This run verifies the source-bounded formal model and repository controls at this head. It does not certify current-law currency, complete precedent integration, factual compliance or independent legal review.
+
+
+## 25 December 2026 — Section 35(3) aggregate fair-trial theorem
+
+- Added `section35_3_every_accused_person_has_all_enumerated_fair_trial_rights`: every accused person must have each of the 17 distinct rights in the fair-trial catalogue, covering the source's paragraphs (a)–(o) without collapsing their child predicates.
+- Promoted the section 35(3) parent audit record to MODELLED at source-bounded scope. Synchronized the Chapter 2 audit, clause source register, remediation queue, expected-class and declaration guards, global coverage baseline, report generator and report.
+- Current inventory: 272 MODELLED, 1,348 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 232 MODELLED and 1,347 PARTIAL across 1,579 numbered provisions; 1,347 numbered PARTIAL remediation entries. Chapter 2: 203 MODELLED and 36 PARTIAL across 239 source records.
+- The child fair-trial clauses retain their individual conditions and open legal questions. The parent theorem proves the enumerated guarantee structure; it does not resolve leave, jurisdiction, evidence, remedies, precedent or case-specific application.
+- Exact-head CI is required for the integrated tranche.
