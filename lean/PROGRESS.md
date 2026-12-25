@@ -8290,3 +8290,6 @@ The next exact-head run confirmed the Chapter 1 audit and Lean build but exposed
 
 
 The first section 6(1) exact-head build caught a Lean declaration-order issue: the new amendment-addition theorem referred to an existing theorem declared later in the file. Replaced that forward reference with a direct decidable membership proof. No legal-model assumption changed; rerun exact-head CI.
+
+
+The second section 6(1) verification run passed the Lean build and Chapter 14 audit but the new Chapter 1 guard correctly rejected an incomplete audit mapping: the row linked the historical/amended catalogues but did not yet list the exact replacement-payload and commencement-evidence declarations. Added those explicit links. The model already retains the conflicting dates and unresolved legal commencement; this is an audit-traceability correction, not a change to the legal conclusion. Rerun exact-head CI.
