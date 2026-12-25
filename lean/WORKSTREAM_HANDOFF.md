@@ -652,3 +652,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 37(3): every competent court now has the modelled power to review all three listed emergency matter classes; countermodel rejects excluding extension review. Section 37(7): every same-ground re-detention after court release requires prior judicial good cause; countermodel rejects re-detention without it. Audit/queue/checker updated. Code `e4267fa355cd8817985341cbf2b567640d21c99d`; audit `27b571d61b7ac9f4856391f1ca8b8429ee49ca0b`; queue `ebf30f1798c277f3616b3d20a37305253986a905`; checker `78fd01c091fa1f37b704dc1a6b8ff1cc16596026`. Exact-head CI pending.
+
+
+- Section 72(1)(b) now explicitly distinguishes permissive access/search/refusal/removal authority from actual exercise; reasonableness and appropriateness attach when a measure is taken, and a no-exercise witness is compliant. Code `cb21984fc3bf631aa847813a4dfdb6285c819576`; audit `975e4d65836e150fb41b8fa5a23557fd19ea2993`; queue `4e15c10ad3f697762e4b70007da99f732c632521`; checker `b8d6089715fe27d480f993ac6966cddf5c04fcc3`. Exact-head CI pending.
