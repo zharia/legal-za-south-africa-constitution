@@ -1410,3 +1410,6 @@ The section 53 parent audit row now explicitly references its child quorum and p
 All three numbered provisions are now MODELLED at source-bounded scope. Section 63(1) preserves separate permissive Council powers for sitting times, durations and recesses, with positive and negative exercise witnesses and compliant non-exercise. Section 63(2) preserves the President's permissive extraordinary-sitting power for special business, with a positive presidential witness and non-presidential countermodel. Section 63(3) universally requires every off-seat sitting to have at least one listed ground and provision in Council rules/orders, with separate omission countermodels and a positive witness.
 
 Expected totals: Chapter 4 134 MODELLED / 186 PARTIAL across 320 numbered clauses; global 462 MODELLED / 1,158 PARTIAL / 80 UNASSESSED across 1,700 clause/text records. Remediation queue has 1157 entries pending exact-head parity. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI pending.
+
+
+Section 63's first CI attempt compiled Lean but exposed a stale expected-class set in the Chapter 4 audit guard. Added section 63 to the guard's MODELLED classification set; rerun exact-head CI.
