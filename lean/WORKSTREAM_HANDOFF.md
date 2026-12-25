@@ -1354,3 +1354,6 @@ Expected totals: 452 MODELLED / 1,168 PARTIAL / 80 UNASSESSED overall; 412 MODEL
 Verification notes: the section 59 refactor required updating the theorem projection to the separately represented search/refusal/removal fields. The Chapter 4 validator was then reconciled with the already-completed section 58 rows. The report generator counts numbered audit rows only, so its Chapter 4 split is 124/196; the combined audit including three unnumbered rows is 124/199.
 
 Next target: section 61. Preserve the distinction between party allocation, permanent-delegate appointment and the section 60 composition invariants; do not infer current party shares or office-holder facts.
+
+
+Section 53 remains pending exact-head CI. Lean proof tactics were corrected, but the Chapter 4 guard reported a missing-declaration failure on the section 53(1)(b) row despite the source audit and Lean declaration inventory agreeing. The guard has been upgraded to emit the exact missing names. Trigger a fresh exact-head run and resolve the reported mismatch before promoting the milestone to verified.
