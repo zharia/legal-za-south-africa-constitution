@@ -286,6 +286,74 @@ theorem official_languages_exact_eighteenth_amendment_order :
       , .afrikaans, .southAfricanSignLanguage, .english, .isiNdebele
       , .isiXhosa, .isiZulu ] := rfl
 
+/-!
+The pinned English Constitution source predates the Eighteenth Amendment.
+Keep its eleven-language catalogue as a distinct historical version and
+model the Gazette replacement as a source transformation. This does not
+resolve the amendment's legal commencement date; that evidence remains in
+EighteenthAmendmentCommencementEvidence below.
+-/
+
+/-- The eleven official-language entries in the pinned pre-amendment text. -/
+inductive HistoricalOfficialLanguage where
+  | sepedi
+  | sesotho
+  | setswana
+  | siSwati
+  | tshivenda
+  | xitsonga
+  | afrikaans
+  | english
+  | isiNdebele
+  | isiXhosa
+  | isiZulu
+  deriving DecidableEq, Repr
+
+/-- Source-order catalogue in section 6(1) of the pinned historical text. -/
+def historicalOfficialLanguages : List HistoricalOfficialLanguage :=
+  [ .sepedi, .sesotho, .setswana, .siSwati, .tshivenda, .xitsonga
+  , .afrikaans, .english, .isiNdebele, .isiXhosa, .isiZulu ]
+
+/-- Translate a historical language entry to the corresponding amended
+catalogue entry; the Eighteenth Amendment adds sign language separately. -/
+def HistoricalOfficialLanguage.toAmended : HistoricalOfficialLanguage → OfficialLanguage
+  | .sepedi => .sepedi
+  | .sesotho => .sesotho
+  | .setswana => .setswana
+  | .siSwati => .siSwati
+  | .tshivenda => .tshivenda
+  | .itsonga => .itsonga
+  | .afrikaans => .afrikaans
+  | .english => .english
+  | .isiNdebele => .isiNdebele
+  | .isiXhosa => .isiXhosa
+  | .isiZulu => .isiZulu
+
+theorem historical_official_languages_count :
+    historicalOfficialLanguages.length = 11 := by
+  rfl
+
+theorem historical_official_languages_are_distinct :
+    historicalOfficialLanguages.Nodup := by
+  decide
+
+/-- The amendment preserves every historical entry, in its original order;
+the only entry in the amended list outside this mapped historical list is
+South African Sign Language. -/
+theorem section6_1_amendment_preserves_original_languages :
+    historicalOfficialLanguages.map HistoricalOfficialLanguage.toAmended =
+      officialLanguages.filter
+        (fun language => language != .southAfricanSignLanguage) := by
+  decide
+
+theorem section6_1_amendment_increases_catalogue_by_one :
+    officialLanguages.length = historicalOfficialLanguages.length + 1 := by
+  decide
+
+theorem section6_1_amendment_adds_south_african_sign_language :
+    OfficialLanguage.southAfricanSignLanguage ∈ officialLanguages :=
+  south_african_sign_language_is_official
+
 /-- Eighteenth Amendment Act 3 of 2023, section 1(a), English
 replacement payload. The Gazette's quotation delimiters are excluded; the
 clause wording and punctuation are retained. -/
