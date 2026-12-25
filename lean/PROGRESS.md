@@ -8660,3 +8660,11 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Section 52(3) is MODELLED with a positive witness and separate countermodels for omission of Schedule 3 Part A from either the Speaker or Deputy Speaker election.
 - Chapter 4 inventory: 131 MODELLED / 189 PARTIAL across 320 numbered clauses. Global inventory: 459 MODELLED / 1,161 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; 1,160 PARTIAL remediation entries.
 - Schedule 3 itself remains PARTIAL (13 audited items). The whole iterative elimination/tie-break state machine, termination/result proof, actual Chief Justice rules and meeting evidence remain open. Section 61(2) remains PARTIAL because paragraph (b) is absent from the pinned source.
+
+
+## 25 December 2026 — Section 53 audit trace and exact-head verification
+
+- The first exact-head run after the section 53 witness-reference correction compiled all 37 Lean targets but the Chapter 4 audit guard rejected the parent section 53(1) row because its declaration trace did not itself enumerate the child threshold countermodels and presiding-vote boundary proofs.
+- Expanded the parent audit row to trace the child proofs explicitly. This does not change the formal semantics or classification; it makes the parent-level audit independently inspectable rather than relying solely on child rows.
+- Exact-head workflow [7452](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51833636456) passed: 37 Lean build jobs, all source/chapter/amendment/schedule guards, Chapter 4 audit (320 numbered clauses: 131 MODELLED / 189 PARTIAL), coverage-report reproducibility and remediation-queue parity (1,160 PARTIAL entries).
+- Global inventory remains 459 MODELLED / 1,161 PARTIAL / 80 UNASSESSED across 1,700 clause/text records. All formalisation classifications remain source-bounded and historical-source-only.
