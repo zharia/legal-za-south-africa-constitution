@@ -2136,6 +2136,51 @@ theorem valid_repeated_emergency_review_preserves_application_right
     r.detaineeMayApplyForFurtherReview :=
   h.2.1
 
+/-- Section 37(6)(f): every qualifying detainee whose previous
+review is at least ten days past must be able to apply for a further review.
+The full review record preserves the release, participation and written-
+reasons safeguards applicable to that review. -/
+structure Section37UniversalRepeatedEmergencyDetentionReview (Person : Type) where
+  furtherReviewPeriodReached : Person → Prop
+  reviewFor : Person → RepeatedEmergencyDetentionReview
+  everyEligibleDetaineeMayObtainReview :
+    ∀ person, furtherReviewPeriodReached person →
+      (reviewFor person).valid
+
+theorem section37_6_f_every_eligible_detainee_has_further_review
+    {Person : Type}
+    (framework : Section37UniversalRepeatedEmergencyDetentionReview Person)
+    (person : Person) (hEligible : framework.furtherReviewPeriodReached person) :
+    (framework.reviewFor person).valid :=
+  framework.everyEligibleDetaineeMayObtainReview person hEligible
+
+def section37_6_f_denied_further_review_countermodel :
+    Section37UniversalRepeatedEmergencyDetentionReview Unit where
+  furtherReviewPeriodReached := fun _ => True
+  reviewFor := fun _ =>
+    { daysSincePreviousReview := 10
+      detaineeMayApplyForFurtherReview := False
+      courtReleasesUnlessStillNecessary := True
+      detaineeMayAppearPersonally := True
+      detaineeMayBeRepresentedByLegalPractitioner := True
+      detaineeMayMakeRepresentations := True
+      stateProvidesWrittenReasons := True
+      writtenReasonsCopyGivenToDetaineeAtLeastDaysBeforeReview := 2 }
+  everyEligibleDetaineeMayObtainReview := by
+    intro person hEligible
+    simp [RepeatedEmergencyDetentionReview.valid,
+      section37_6_f_denied_further_review_countermodel,
+      hEligible]
+
+theorem section37_6_f_further_review_access_is_required :
+    ¬ ∀ person,
+      section37_6_f_denied_further_review_countermodel.furtherReviewPeriodReached person →
+        (section37_6_f_denied_further_review_countermodel.reviewFor person).valid := by
+  intro h
+  have hValid := h () True.intro
+  simp [RepeatedEmergencyDetentionReview.valid,
+    section37_6_f_denied_further_review_countermodel] at hValid
+
 /-- Section 37(7): release bars re-detention on the same grounds unless a
 court is first shown good cause. -/
 structure EmergencyRedetention where
