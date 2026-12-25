@@ -137,7 +137,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/04.md")
         if row["source_file"] != "en/04.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49", "50"} else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49", "50", "51"} else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: Chapter 4 coverage class differs from the source-bounded model status")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
