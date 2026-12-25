@@ -1092,3 +1092,8 @@ The first exact-head run after section 3 classification compiled Lean and passed
 
 
 The first rerun passed the Lean build and Chapter 1 audit but stopped at the global clause-coverage guard, which still expected 277 MODELLED / 1,343 PARTIAL. Updated the guard to 300 / 1,320, matching the canonical register. Exact-head CI must be rerun.
+
+
+## Verification milestone — section 3, 25 December 2026
+
+Exact-head workflow [7086](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51788921725) passed: all 37 Lean targets, all chapter/source/manifest guards, amendment replay, module boundaries, ontology and schedule checks, global coverage validation, report reproducibility and remediation-queue parity. Chapter 1: 10 MODELLED / 14 PARTIAL; Chapter 2: 226 MODELLED / 13 PARTIAL. The queue has 1,319 numbered PARTIAL provisions. Section 3 is verified at source-bounded scope only; all records remain HISTORICAL_SOURCE_ONLY.
