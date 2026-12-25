@@ -730,3 +730,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 80(2), (2.1) and (2.2) already model every filed application as meeting the one-third and 30-day eligibility conditions, with negative witnesses for under-supported and late applications. The audit/queue omitted the existing declarations; both inventories have now been corrected. Audit `8c19d1c83fbe062c399441fb0352d0e692bea06c`; queue `72b754cba5645ace319f6ead204a7bdbb22d1908`. Exact-head CI pending.
+
+
+- Section 82 now has an explicit conclusive-evidence theorem and negative witnesses for a non-conclusive signed copy and non-Constitutional-Court custody. Audit, queue and Chapter 4 validator updated. Code `65af0a5abf15ad20f8856862ca7371bbf27887e6`; checker `cacb432117e8954415113883fd0f28bf860e2325`; audit `724341306c46a629a6603f35e9a6b6a4697ef824`; queue `1894e2049164f3cb010ae08d6bd5919d375bde76`. Exact-head Lean CI pending. Physical-instrument, publication and custody evidence remain external.
