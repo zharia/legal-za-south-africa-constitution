@@ -1029,3 +1029,10 @@ The positive timing-witness proofs were corrected from `decide` to simplificatio
 ## Source-register fidelity note
 
 `CLAUSE_COVERAGE.tsv` is generated from the pinned source corpus. Its `notes` field must preserve the source excerpt, not audit commentary. The 35(1)(d) positive-boundary explanation therefore belongs in the clause audit and progress/handoff documents; exact source notes have been restored. Current exact-head verification is pending after this correction.
+
+
+## Verification milestone — exact-head workflow 6985
+
+Workflow [6985](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51771969745) passed: 37 Lean targets; 239 Chapter 2 records (202 MODELLED / 37 PARTIAL); reproducible coverage report; remediation queue 1,348 PARTIAL with exact audit parity; amendment/source manifests, chapter audits, amendment replay, module boundaries and schedules passed.
+
+Current verified inventory: 271 MODELLED / 1,349 PARTIAL / 80 UNASSESSED overall; 231 MODELLED / 1,348 PARTIAL numbered clauses; Chapter 2 202 MODELLED / 37 PARTIAL. Keep source-derived legal classifications HISTORICAL_SOURCE_ONLY. Current-law verification, binding precedent, factual application and independent legal review remain separate gates.
