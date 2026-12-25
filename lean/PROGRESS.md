@@ -7654,3 +7654,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The first build after adding the post-reconsideration Court-referral guard found an over-deep conjunction projection in the new theorem: the selected term was already the implication from Court referral to completed reconsideration. Removed the extra projection and applied that implication directly.
 - Corrective code commit: `41a70add51a88028091a88e8aea0a68db57c73d1`. Exact-head CI pending; the previous run is not counted as verification.
+
+
+## Section 79 proof repair required for whole-project verification
+
+- Whole-project CI after the Chapter 4 tranche exposed an unrelated projection error in `section79_constitutional_court_referral_requires_reconsideration`. Replaced the brittle nested tuple projection with an explicit destructuring of the section 79 reconsideration-rule conjunction and applied its Constitutional Court referral implication.
+- Corrective code commit: `7ebd41fb7a0448b59e306904e3f999291cab42f1`. Exact-head CI pending. This is a proof-structure correction; the underlying section 79 rule is unchanged.
