@@ -6300,6 +6300,72 @@ theorem section35_5_either_consequence_triggers_exclusion
 
 
 
+/-- Universal section 35(5) evidence-exclusion duty across persons and
+evidence items. A Bill of Rights violation is necessary, and either
+unfairness to the trial or detriment to the administration of justice
+independently triggers mandatory exclusion. -/
+structure Section35UniversalEvidenceExclusion (Person Evidence : Type) where
+  obtainedInViolationOfBillOfRights : Person → Evidence → Prop
+  admissionWouldRenderTrialUnfair : Person → Evidence → Prop
+  admissionWouldBeDetrimentalToAdministrationOfJustice : Person → Evidence → Prop
+  evidenceIsExcluded : Person → Evidence → Prop
+
+def Section35UniversalEvidenceExclusion.compliant
+    {Person Evidence : Type}
+    (e : Section35UniversalEvidenceExclusion Person Evidence) : Prop :=
+  ∀ person item,
+    e.obtainedInViolationOfBillOfRights person item →
+      (e.admissionWouldRenderTrialUnfair person item ∨
+        e.admissionWouldBeDetrimentalToAdministrationOfJustice person item) →
+          e.evidenceIsExcluded person item
+
+theorem section35_5_every_qualifying_evidence_item_is_excluded
+    {Person Evidence : Type}
+    (e : Section35UniversalEvidenceExclusion Person Evidence)
+    (h : e.compliant) (person : Person) (item : Evidence)
+    (hv : e.obtainedInViolationOfBillOfRights person item)
+    (hc : e.admissionWouldRenderTrialUnfair person item ∨
+      e.admissionWouldBeDetrimentalToAdministrationOfJustice person item) :
+    e.evidenceIsExcluded person item :=
+  h person item hv hc
+
+def section35_5_unfair_trial_evidence_not_excluded_countermodel :
+    Section35UniversalEvidenceExclusion Unit Unit where
+  obtainedInViolationOfBillOfRights := fun _ _ => True
+  admissionWouldRenderTrialUnfair := fun _ _ => True
+  admissionWouldBeDetrimentalToAdministrationOfJustice := fun _ _ => False
+  evidenceIsExcluded := fun _ _ => False
+
+theorem section35_5_unfair_trial_ground_requires_exclusion :
+    ¬ section35_5_unfair_trial_evidence_not_excluded_countermodel.compliant := by
+  simp [Section35UniversalEvidenceExclusion.compliant,
+    section35_5_unfair_trial_evidence_not_excluded_countermodel]
+
+def section35_5_administration_detriment_evidence_not_excluded_countermodel :
+    Section35UniversalEvidenceExclusion Unit Unit where
+  obtainedInViolationOfBillOfRights := fun _ _ => True
+  admissionWouldRenderTrialUnfair := fun _ _ => False
+  admissionWouldBeDetrimentalToAdministrationOfJustice := fun _ _ => True
+  evidenceIsExcluded := fun _ _ => False
+
+theorem section35_5_administration_detriment_ground_requires_exclusion :
+    ¬ section35_5_administration_detriment_evidence_not_excluded_countermodel.compliant := by
+  simp [Section35UniversalEvidenceExclusion.compliant,
+    section35_5_administration_detriment_evidence_not_excluded_countermodel]
+
+def section35_5_no_violation_no_mandatory_exclusion_countermodel :
+    Section35UniversalEvidenceExclusion Unit Unit where
+  obtainedInViolationOfBillOfRights := fun _ _ => False
+  admissionWouldRenderTrialUnfair := fun _ _ => True
+  admissionWouldBeDetrimentalToAdministrationOfJustice := fun _ _ => True
+  evidenceIsExcluded := fun _ _ => False
+
+theorem section35_5_violation_is_necessary_for_mandatory_exclusion :
+    section35_5_no_violation_no_mandatory_exclusion_countermodel.compliant := by
+  simp [Section35UniversalEvidenceExclusion.compliant,
+    section35_5_no_violation_no_mandatory_exclusion_countermodel]
+
+
 /-! ## Sections 15, 16, 18 and 29: conscience, expression, association and education -/
 
 /-- Section 15(1): freedom of conscience, religion, thought, belief and opinion. -/
