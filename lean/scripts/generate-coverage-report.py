@@ -83,7 +83,7 @@ def render() -> str:
     if len(chapter1_audit) != 24:
         raise SystemExit(f"Expected 24 Chapter 1 clause audit rows, found {len(chapter1_audit)}")
     chapter1_classes = Counter(r["coverage_class"] for r in chapter1_audit)
-    if chapter1_classes != Counter({"MODELLED": 5, "PARTIAL": 19}):
+    if chapter1_classes != Counter({"MODELLED": 10, "PARTIAL": 14}):
         raise SystemExit(f"Unexpected Chapter 1 clause audit classification: {chapter1_classes}")
     if len(chapter2_audit) != 239:
         raise SystemExit(f"Expected 239 Chapter 2 clause audit rows, found {len(chapter2_audit)}")
@@ -164,7 +164,7 @@ def render() -> str:
         raise SystemExit("Section index contains duplicate or missing section numbers")
     if any(r["semantic_assessment"] != "UNASSESSED" for r in sections):
         raise SystemExit("Section heading records must remain UNASSESSED")
-    if Counter(r["semantic_assessment"] for r in clauses) != Counter({"MODELLED": 295, "PARTIAL": 1325, "UNASSESSED": 80}):
+    if Counter(r["semantic_assessment"] for r in clauses) != Counter({"MODELLED": 300, "PARTIAL": 1320, "UNASSESSED": 80}):
         raise SystemExit("Clause assessment counts differ from the Chapter 14 audit baseline")
 
     by_source = Counter(r["source_file"] for r in clauses)
@@ -253,7 +253,7 @@ def render() -> str:
         f"| Modelled | {chapter1_classes['MODELLED']} |",
         f"| Partially modelled | {chapter1_classes['PARTIAL']} |",
         "",
-        "The five section 1 records are MODELLED at source-bounded textual scope: the Republic's one/sovereign/democratic character and all fourteen founding-value elements in their four source-ordered groups are represented and proved. Their open-textured legal meanings remain interpretive inputs. The other 19 Chapter 1 records in sections 3 and 6 remain PARTIAL pending fuller clause semantics, statutory/current-law reconciliation and factual review.",
+        "The five section 1 records and all five section 3 records are MODELLED at source-bounded textual scope. Section 3 proves one common South African citizenship for every person classified as a citizen; equal entitlement and equal subjection for every citizen pair as distinct limbs; and the national-legislation duty to provide for acquisition, loss and restoration, with an independent omission countermodel for each subject. Statutory grounds, dual-nationality consequences, the substantive catalogue of citizenship rights/duties and individual status evidence remain external. The 14 section 6 records remain PARTIAL pending resolution of the Eighteenth Amendment commencement/erratum issue and fuller clause-specific legal/current-law review.",
         "",
         "## Chapter 2 clause audit",
         "",
@@ -360,7 +360,7 @@ def render() -> str:
         f"| Partially modelled | {chapter14_classes['PARTIAL']} |",
         f"| Unmodelled | {chapter14_classes['UNMODELLED']} |",
         "",
-        "The generated source register incorporates all fourteen clause audits. Chapter 1 has five MODELLED and 19 PARTIAL records; Chapter 2 has 226 MODELLED and 13 PARTIAL records; Chapters 3–13 retain 1,292 PARTIAL records; Chapter 14 has 24 MODELLED records. All remain HISTORICAL_SOURCE_ONLY and do not establish current law.",
+        "The generated source register incorporates all fourteen clause audits. Chapter 1 has ten MODELLED and 14 PARTIAL records; Chapter 2 has 226 MODELLED and 13 PARTIAL records; Chapters 3–13 retain 1,292 PARTIAL records; Chapter 14 has 24 MODELLED records. All remain HISTORICAL_SOURCE_ONLY and do not establish current law.",
         "",
         "## Interpretation",
         "",
@@ -368,7 +368,7 @@ def render() -> str:
         "- Generated clause paths are inferred from Markdown list indentation and have not been editorially validated.",
         "- A Lean module mapping is not proof that the clause's complete legal meaning is formalised.",
         f"- The Chapter 1, Chapter 2, Chapter 3, Chapter 4, Chapter 5, Chapter 6, Chapter 7, Chapter 8, Chapter 9, Chapter 10, Chapter 11, Chapter 12, Chapter 13 and Chapter 14 audits classify {len(chapter1_audit) + len(chapter2_audit) + len(chapter3_audit) + len(chapter4_audit) + len(chapter5_audit) + len(chapter6_audit) + len(chapter7_audit) + len(chapter8_audit) + len(chapter9_audit) + len(chapter10_audit) + len(chapter11_audit) + len(chapter12_audit) + len(chapter13_audit) + len(chapter14_audit):,} clauses: 1,347 PARTIAL and 232 MODELLED; {len(clauses) - len(chapter1_audit) - len(chapter2_audit) - len(chapter3_audit) - len(chapter4_audit) - len(chapter5_audit) - len(chapter6_audit) - len(chapter7_audit) - len(chapter8_audit) - len(chapter9_audit) - len(chapter10_audit) - len(chapter11_audit) - len(chapter12_audit) - len(chapter13_audit) - len(chapter14_audit):,} standalone unnumbered text records are 40 MODELLED, one PARTIAL and 80 UNASSESSED metadata/structural/superseded records; three additional unnumbered source markers overlap numbered clause-audit spans and are counted there.",
-        f"- The generated source register records 19 Chapter 1, 65 Chapter 2, 22 Chapter 3, 320 Chapter 4, 97 Chapter 5, 288 Chapter 6, 103 Chapter 7, 124 Chapter 8, 84 Chapter 9, 63 Chapter 10, 72 Chapter 11, seven Chapter 12 and 112 Chapter 13 clauses as PARTIAL, plus five Chapter 1, 226 Chapter 2 and 24 Chapter 14 clauses as MODELLED, all historical-source-only; {len(clauses) - len(chapter1_audit) - len(chapter2_audit) - len(chapter3_audit) - len(chapter4_audit) - len(chapter5_audit) - len(chapter6_audit) - len(chapter7_audit) - len(chapter8_audit) - len(chapter9_audit) - len(chapter10_audit) - len(chapter11_audit) - len(chapter12_audit) - len(chapter13_audit) - len(chapter14_audit):,} standalone unnumbered text records are 40 MODELLED, one PARTIAL and 80 UNASSESSED metadata/structural/superseded records; three additional unnumbered source markers overlap numbered clause-audit spans and are counted there.",
+        f"- The generated source register records 14 Chapter 1, 65 Chapter 2, 22 Chapter 3, 320 Chapter 4, 97 Chapter 5, 288 Chapter 6, 103 Chapter 7, 124 Chapter 8, 84 Chapter 9, 63 Chapter 10, 72 Chapter 11, seven Chapter 12 and 112 Chapter 13 clauses as PARTIAL, plus ten Chapter 1, 226 Chapter 2 and 24 Chapter 14 clauses as MODELLED, all historical-source-only; {len(clauses) - len(chapter1_audit) - len(chapter2_audit) - len(chapter3_audit) - len(chapter4_audit) - len(chapter5_audit) - len(chapter6_audit) - len(chapter7_audit) - len(chapter8_audit) - len(chapter9_audit) - len(chapter10_audit) - len(chapter11_audit) - len(chapter12_audit) - len(chapter13_audit) - len(chapter14_audit):,} standalone unnumbered text records are 40 MODELLED, one PARTIAL and 80 UNASSESSED metadata/structural/superseded records; three additional unnumbered source markers overlap numbered clause-audit spans and are counted there.",
         f"- The {len(all_reviews):,} targeted review-log entries record selected section-level model refinements only; they do not certify exhaustive review of every subsection or paragraph within those sections.",
         f"- The {len(reviews):,} Bill of Rights entries, {len(chapter14_reviews):,} Chapter 14 entries, and all fourteen clause audit files are explicitly HISTORICAL_SOURCE_ONLY; none establishes current-law currency or factual compliance.",
         "- Current-law verification, amendment/commencement analysis, binding precedent integration and independent legal review remain separate tasks.",
