@@ -6267,6 +6267,19 @@ theorem section35_4_required_information_must_be_understood :
   intro h
   exact h True.intro
 
+/-- Boundary witness: section 35(4) does not impose its language duty
+on information that section 35 does not require to be given. This is a
+scope boundary, not a conclusion about any particular communication. -/
+def section35_4_unrequired_information_boundary_witness :
+    ProceduralInformationLanguage where
+  informationRequiredBySection35 := False
+  informationGivenInLanguagePersonUnderstands := False
+
+theorem section35_4_unrequired_information_is_outside_the_duty :
+    section35_4_unrequired_information_boundary_witness.compliant := by
+  intro hRequired
+  exact hRequired
+
 structure EvidenceExclusionRule where
   evidenceObtainedInViolationOfBillOfRights : Prop
   admissionWouldRenderTrialUnfair : Prop
