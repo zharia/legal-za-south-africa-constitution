@@ -8753,3 +8753,6 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Updated the Chapter 4 audit, source coverage, remediation queue, exact-declaration/classification guards, global semantic baseline, coverage generator and report.
 - Expected totals: Chapter 4 142 MODELLED / 178 PARTIAL across 320 numbered clauses; global 470 MODELLED / 1,150 PARTIAL / 80 UNASSESSED across 1,700 records; 1149 PARTIAL remediation entries.
 - Exact-head CI pending. Classification remains HISTORICAL_SOURCE_ONLY; actor classification, meeting status, service/procedure and factual application remain external.
+
+
+- Section 67 unnumbered operative text received a positive necessity-qualified participation witness and a separate non-voting countermodel. Its audit row and exact-declaration guard now reference these proofs. It deliberately remains PARTIAL as an unnumbered source record under the repository's global unnumbered-span policy; it is not counted as one of the 320 numbered Chapter 4 clauses.
