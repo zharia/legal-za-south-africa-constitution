@@ -7421,3 +7421,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The first audit run after the (i)–(l) additions found the new clause rows lacked the generic Chapter 2 scope phrases: explicit disclosure that the broader section-level model remains, and an explicit clause-specific semantic-gap statement. Added both to rows 3.9–3.12 and synchronized the queue. The reported failures were audit metadata validation, not Lean proof errors.
 - Audit: `b02f117d708201c9b652ae805a1146856885944e`; queue: `721251230b691f27f312026ab941bc51fe6e8b45`. Exact-head CI pending.
+
+
+## Chapter 2 — section 35(3)(m)–(n): double jeopardy and least-severe punishment
+
+- Added a person/conduct-indexed double-jeopardy model: after prior acquittal or conviction for an act or omission, the person may not be tried again for an offence concerning that same conduct. Separate countermodels reject retrial after acquittal and after conviction.
+- Added a least-severe-punishment model for changed prescribed punishments between commission and sentencing. It uses an explicit legal severity-order relation rather than inventing a numeric legal scale; a countermodel rejects imposing the more severe of the two prescriptions.
+- Updated parent and clause-level audit/queue rows and Chapter 2 checker guards. Identity/finality, offence classification, legal severity ordering, amendment chronology, remedies and factual application remain external.
+- Code: `09c55aec1aa605ab9a3fd1910693985ddd901be6`; audit: `c637983f5d8526d7c46cf10a1a24fa90d60975c6`; queue: `05ba59045b488f8808b67555b7a864265732167f`; checker: `a23cc84d11bf36c3502ee08f702c08adf1f5930f`. Exact-head CI pending.
