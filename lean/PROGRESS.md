@@ -7827,3 +7827,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The Chapter 2 validator correctly rejected a new section 37(1)(b) clause-specific necessity proof because the generic guard still classified that row as section-level-only. Added clause path `37/1.2` to the clause-specific exception set; no substantive model or audit assessment was weakened.
 - Checker commit: `1d34282564560780b2524790c6bd8bccb236dcea`. Exact-head CI pending.
+
+
+## 25 December 2026 — Section 37(2)(a)–(b) declaration and measure scope
+
+- Extended the emergency model beyond consequential measures to the declaration itself. Section 37(2)(a) now has direct universal projections requiring every actual declaration and every consequential measure to operate prospectively, with separate countermodels rejecting a retrospective declaration and a retrospective consequential measure.
+- Section 37(2)(b) now has direct universal projections for both layers: every actual declaration is initially limited to 21 days; every consequential measure has a positive bounded period and must end within 21 days unless a valid Assembly extension covers it. The separate universal extension model continues to enforce the three-month maximum, debate, resolution and differentiated voting thresholds.
+- Added countermodels rejecting an over-21-day declaration and a consequential measure that exceeds 21 days without extension coverage. Updated the two child audit rows, their remediation entries and the Chapter 2 validator.
+- The model still does not decide date arithmetic, extension-chain coverage in real instruments, the relevant membership denominator, vacancies, abstentions or the legal effect of defective resolutions. These remain explicit external legal/factual inputs; the rows remain PARTIAL.
+- Exact-head CI is required before treating this increment as verified.
