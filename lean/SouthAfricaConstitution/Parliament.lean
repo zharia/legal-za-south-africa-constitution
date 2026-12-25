@@ -2041,7 +2041,7 @@ theorem section65_1_ordinary_rule_requires_five_votes
     (v.provinces.filter v.votesInFavour).length ≥ 5 := by
   rcases h with hExceptional | hOrdinary
   · exact False.elim (hNoException hExceptional.1)
-  · exact hOrdinary.2.2.2
+  · exact hOrdinary.2.2
 
 /-- Countermodel: the ordinary five-province threshold is not imposed
 where another constitutional decision rule expressly governs. -/
