@@ -8046,6 +8046,8 @@ theorem section76_5_section42_6_initial_passage_requires_member_majority
     2 * v.initialVotesFor > v.initialTotalMembers :=
   h.1 ⟨hCovered, hPassed⟩
 
+/-- Eliminate the route equality first, so the dependent voting match reduces
+to the subsection 76(1)(g)/(h) majority branch. -/
 theorem section76_5_g_h_mediation_passage_requires_member_majority
     (v : Section76ConstitutionalOfficeBearerVote) (h : v.valid)
     (hCovered : v.billEnvisagedInSection42_6)
@@ -8055,6 +8057,8 @@ theorem section76_5_g_h_mediation_passage_requires_member_majority
   cases hRoute
   exact h.2 ⟨hCovered, hPassed⟩
 
+/-- Eliminate the route equality first, so the dependent voting match reduces
+to the subsection 76(1)(e)/(i)/(j) two-thirds branch. -/
 theorem section76_5_e_i_j_mediation_passage_requires_two_thirds
     (v : Section76ConstitutionalOfficeBearerVote) (h : v.valid)
     (hCovered : v.billEnvisagedInSection42_6)
