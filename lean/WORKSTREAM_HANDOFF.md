@@ -1499,3 +1499,10 @@ Current inventory: Chapter 4 149 MODELLED / 171 PARTIAL across 320 numbered clau
 The Council's six permissive internal-control powers are represented separately from actual exercise. The model now has both a compliant non-exercise witness and a positive exercise witness exercising all six powers within authority.
 
 Current inventory: Chapter 4 150 MODELLED / 170 PARTIAL across 320 numbered clauses; global 478 MODELLED / 1,142 PARTIAL / 80 UNASSESSED; remediation queue 1141. Exact-head CI pending. All statuses remain HISTORICAL_SOURCE_ONLY.
+
+
+## Active tranche — Section 70(1)(b)
+
+The Council's business rule-making power is permissive. If rules are made, five due-regard considerations are mandatory and separately represented. The model now includes an all-five positive witness, a compliant no-rules witness, and independent omission countermodels for representative democracy, participatory democracy, accountability, transparency and public involvement.
+
+Current inventory: Chapter 4 151 MODELLED / 169 PARTIAL across 320 numbered clauses; global 479 MODELLED / 1,141 PARTIAL / 80 UNASSESSED; remediation queue 1140. All statuses remain HISTORICAL_SOURCE_ONLY.
