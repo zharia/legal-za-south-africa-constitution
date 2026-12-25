@@ -824,3 +824,8 @@ Continue in canonical source order. Preserve the PARTIAL statuses while doctrina
 ## Build hygiene note — 25 December 2026
 
 The latest failed build identified duplicated Section 75 witness/theorem declarations caused by overlapping edits. The second duplicate block has been removed; the original Section 75 countermodels and the intervening reconsideration theorem remain. Re-run exact-head CI before continuing.
+
+
+## Inventory baseline update — 25 December 2026
+
+Section 37(1)(b) is now MODELLED at source-bounded scope. The coverage ledger, generated report, README and remediation queue have been synchronised: 223 MODELLED / 1,397 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; 183 MODELLED / 1,396 PARTIAL across 1,579 numbered clauses; 1,396 numbered PARTIAL items in the remediation queue. The 121 standalone unnumbered records remain 40 MODELLED, one PARTIAL and 80 UNASSESSED. Do not revert to the previous 222/1,398 or 182/1,397 totals.
