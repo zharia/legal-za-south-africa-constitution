@@ -7708,3 +7708,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The latest Chapter 4 CI failure was an audit-inventory omission, not a Lean theorem failure: section 80(2), (2.1) and (2.2) already had a universal implication from every filed application to the eligibility predicate, plus explicit countermodels rejecting an under-supported application and a late application. The audit and remediation queue did not list those existing anchors, so the checker correctly rejected the incomplete inventory.
 - Added the full proof-anchor set to each of those three audit rows and synchronised the matching queue rows. Audit `8c19d1c83fbe062c399441fb0352d0e692bea06c`; queue `72b754cba5645ace319f6ead204a7bdbb22d1908`. Exact-head CI pending.
+
+
+## Section 82 — signed Act evidence and Constitutional Court custody
+
+- Strengthened the source-bounded model with an explicit theorem for the signed copy's conclusive evidentiary status and two independent negative witnesses: one rejects a signed copy not treated as conclusive evidence; the other rejects a purported arrangement that entrusts the signed Act to a custodian other than the Constitutional Court.
+- Updated the section 82 audit and remediation queue and strengthened the Chapter 4 validator to require the complete proof-anchor set. Code `65af0a5abf15ad20f8856862ca7371bbf27887e6`; checker `cacb432117e8954415113883fd0f28bf860e2325`; audit `724341306c46a629a6603f35e9a6b6a4697ef824`; queue `1894e2049164f3cb010ae08d6bd5919d375bde76`. Exact-head Lean CI pending.
+- The proof does not purport to establish physical instrument identity, publication, transfer or custody facts. Those remain explicit evidential inputs; current-law/source reconciliation is also open.
