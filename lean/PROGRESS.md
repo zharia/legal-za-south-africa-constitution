@@ -8121,3 +8121,17 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - The generated coverage report is reproducible. The remediation queue contains exactly 1,353 numbered PARTIAL provisions, matching the clause audits.
 - The source register retains exact source wording; the generated narrative and totals now agree with the chapter audits. All classifications remain HISTORICAL_SOURCE_ONLY.
 - Current inventory remains 266 MODELLED / 1,354 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; 226 MODELLED / 1,353 PARTIAL across 1,579 numbered provisions; 121 standalone unnumbered records (40 MODELLED, one PARTIAL, 80 UNASSESSED). Chapter 2: 197 MODELLED / 42 PARTIAL.
+
+
+## 25 December 2026 — Sections 35(3)(l)–(o): temporal, finality, punishment and review boundaries
+
+- Added explicit compliant boundary witnesses to four already-structured fair-trial rules:
+  - (l) a conviction is not prohibited by this clause where the conduct was an offence under national law at the time;
+  - (m) the double-jeopardy bar is not triggered absent a prior acquittal or conviction for the relevant act/omission;
+  - (n) the least-severe-of-two-times rule is conditional on a change in the prescribed punishment;
+  - (o) the higher-court route is disjunctive: review alone can satisfy the appeal-or-review alternative.
+- Retained the negative countermodels: retroactive conviction; retrial after acquittal and after conviction; imposition of the more severe changed punishment; and absence of both higher-court routes.
+- Promoted sections 35(3)(l)–(o) to MODELLED and synchronized the clause audit, source register, remediation queue, Chapter 2 class/declaration guards, global coverage baseline, report generator and generated report. Source-register notes remain exact quotations from the pinned source text.
+- Current inventory: 270 MODELLED, 1,350 PARTIAL and 80 UNASSESSED across 1,700 clause/text records. The 1,579 numbered provisions comprise 230 MODELLED and 1,349 PARTIAL; the 121 standalone unnumbered text records comprise 40 MODELLED, one PARTIAL and 80 UNASSESSED. The remediation queue contains 1,349 numbered PARTIAL entries. Chapter 2: 201 MODELLED and 38 PARTIAL across 239 source records.
+- Exact-head CI for this tranche is pending. Prior exact-head workflow [6931](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51766454869) passed the preceding (j)–(k) tranche; the new (l)–(o) boundary proofs and updated guards/report require their own verification.
+- Open legal inputs remain: national/international offence classification at the relevant time, same-act/offence identity and finality exceptions, legal severity ordering and sentencing rules, appellate/review procedure, remedies, precedent and case-specific facts.
