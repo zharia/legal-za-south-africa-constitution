@@ -1046,6 +1046,15 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 35(1)(f) must require release when justice permits and reasonable conditions")
+        if row["section"] == "35" and row["clause_path"] == "2":
+            required = {
+                "section35_2_every_detained_person_has_all_six_enumerated_rights",
+                "section35_every_detained_person_has_each_detention_right",
+                "section35_arrested_and_detained_rights_partition_the_catalogue",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(2) must project all six detained-person guarantees")
+
         if row["section"] == "35" and row["clause_path"] == "2.1":
             required = {
                 "Section35DetentionReasonNotice",
@@ -1388,7 +1397,7 @@ def main() -> None:
                 }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 24 must preserve its universal rights, both measure forms and each distinct constitutional aim")
-        elif not (row["section"] in {"7", "19", "21", "23", "25", "26", "27", "28", "29", "31", "32", "33", "36"} or (row["section"] == "8" and row["clause_path"] in {"2", "3"}) or (row["section"] == "35" and row["clause_path"] in {"1.2.1", "1.2.2", "1.4", "1.4.1", "1.4.2", "2.6.1", "2.6.2", "2.6.3", "2.6.4", "4", "5"}) or (row["section"] == "37" and row["clause_path"] in {"1", "1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "3.3", "4.1", "4.2.1", "4.2.2", "4.2.3", "5.1", "5.2", "5.3", "6", "6.1", "6.2", "6.3", "6.4", "6.5", "6.6", "6.7", "6.8", "8"}) or (row["section"] == "38" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4", "1.5"}) or (row["section"] == "39" and row["clause_path"] == "3")) and "section-level model links" not in row["operative_rule_assessment"].lower():
+        elif not (row["section"] in {"7", "19", "21", "23", "25", "26", "27", "28", "29", "31", "32", "33", "36"} or (row["section"] == "8" and row["clause_path"] in {"2", "3"}) or (row["section"] == "35" and row["clause_path"] in {"1.2.1", "1.2.2", "1.4", "1.4.1", "1.4.2", "2", "2.6.1", "2.6.2", "2.6.3", "2.6.4", "4", "5"}) or (row["section"] == "37" and row["clause_path"] in {"1", "1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "3.3", "4.1", "4.2.1", "4.2.2", "4.2.3", "5.1", "5.2", "5.3", "6", "6.1", "6.2", "6.3", "6.4", "6.5", "6.6", "6.7", "6.8", "8"}) or (row["section"] == "38" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4", "1.5"}) or (row["section"] == "39" and row["clause_path"] == "3")) and "section-level model links" not in row["operative_rule_assessment"].lower():
             fail(f"line {number}: must disclose section-level (not clause-specific) mapping")
         if "clause-specific" not in row["unresolved_gap"].lower():
             fail(f"line {number}: must disclose clause-specific semantic gap")
