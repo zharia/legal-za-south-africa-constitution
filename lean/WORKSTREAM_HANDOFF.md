@@ -712,3 +712,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 81 commencement theorem corrected to project the publication/Act-date alternative from its paired date-equality disjunction via explicit cases. Code `6ab98f094f46bc558607056fe798547d265e115a`; exact-head CI pending.
+
+
+- Sections 81–82 unnumbered provisions are now included in the Chapter 4 audit/queue and checker; section 81 binds commencement to publication or the Act-determined date, with positive and negative witnesses. Code `5d25bdbbd9b2291a02825e9f919870c9b9b6dfa7`; audit `2cd65e616a98a96db5c9f4e77da55faa31963526`; queue `44e5797895003322587e35cf125c8169618d22bd`; checker `faf1e2cb60efd9ca356a1794db4f984d4bf2c055`. Exact-head CI pending.
