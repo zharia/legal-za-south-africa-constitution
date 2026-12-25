@@ -637,3 +637,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 37(4)–(5): universal instrument-indexed emergency derogation controls now distinguish authorising Acts, consequential legislation and other action. Derogating legislation must satisfy strict necessity, applicable international law, subsection (5) and prompt Gazette publication; all in-scope instruments are prohibited from authorising indemnity, derogation from section 37 or derogation from protected extents. Added countermodels and audit/queue/checker guards. Code `7d801b28b07455f2be8872ef24a4a533271462af`; audit `6365bd391a28f43c6d4462f8a52dcd8c3f112b96`; queue `fcecf295b40b6a3a9b876abc86b8a21e9398f313`; checker `eb6bb2342579f3b7dd2178dc3a2b9c4446985f98`. Exact-head CI pending.
+
+
+- Section 37(2): universal measure-indexed prospectivity and 21-day limit now cover every consequential measure, subject to a valid Assembly extension. Separate retrospective and over-21-day countermodels added; audit/queue/checker updated. Code `3d381ec3f57c87aae413013d84fdce1bdb716d2a`; audit `73742713a7f045ce5cae4f547a3897083107e7ea`; queue `120791d182d58bd2cda6ba817e49508fae9c59ae`; checker `53000708f5e8eb8a6fb3204c6272b937e83d3d0f`. Exact-head CI pending.
