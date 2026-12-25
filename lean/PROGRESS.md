@@ -8341,3 +8341,13 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - The source-bounded model requires both legislative and other measures for every national/provincial-government and official-language pair; separately preserves section 6(2); and requires parity and equitable treatment for every official language.
 - Promoted section 6(4) to MODELLED and synchronised the Chapter 1 audit, canonical register, remediation queue, checker, global coverage guard, generator and report.
 - Updated inventory: 306 MODELLED / 1,314 PARTIAL / 80 UNASSESSED overall; 266 MODELLED / 1,313 PARTIAL numbered clauses; 1,313 numbered PARTIAL remediation entries. Chapter 1: 16 MODELLED / 8 PARTIAL. Exact-head CI pending.
+
+
+## 25 December 2026 — Exact-head audit and build reconciliation
+
+- Re-read the live Chapter 1–14 audits, canonical clause register, remediation queue and current workflow rather than carrying forward earlier totals.
+- The exact head `3eba7c6fb42a034554375b5bc8ee49b40d63283b` passed Lean workflow [7141](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51791347367): all 37 Lean targets compiled; all fourteen chapter guards passed; coverage report reproducibility passed; remediation queue parity passed at 1,313 numbered PARTIAL provisions.
+- Correct measured inventory: 1,700 records = 306 MODELLED / 1,314 PARTIAL / 80 UNASSESSED; 1,579 numbered clauses = 266 MODELLED / 1,313 PARTIAL; standalone unnumbered records = 40 MODELLED / 1 PARTIAL / 80 UNASSESSED. Chapter 1 = 16/8; Chapter 2 = 226/13; Chapters 3–13 = 1,292 PARTIAL; Chapter 14 = 24 MODELLED.
+- Reconciled the stale headline baseline in `FORMALIZATION_STATUS.md`. The current Chapter 1 handoff is section 6(5), not section 6(4).
+- Section 6(5) already has person/language-domain-indexed duties, separate projections for promotion, condition creation and respect, and omission countermodels. It remains PARTIAL pending the final operative-text/amendment/commencement reconciliation. The Eighteenth Amendment removes the separate sign-language limb and includes South African Sign Language within “all official languages”; the exact commencement date remains legally unresolved on the present official record.
+- The full constitutional task is not complete. Continue in canonical order; do not relabel a provision MODELLED merely because a broad section-level structure exists.
