@@ -28,11 +28,15 @@ def main() -> None:
             if row.get("coverage_class") != "PARTIAL":
                 continue
             key = tuple(row[k] for k in KEYS)
-            # Section 67 is one unnumbered operative paragraph, not a
-            # numbered clause. It remains in CHAPTER4_CLAUSE_AUDIT.tsv and
-            # UNNUMBERED_TEXT_REGISTER.tsv, but is intentionally excluded
-            # from the numbered-clause remediation queue.
-            if key == ("67", "1", "en/04.md", "295", "295"):
+            # Sections 67, 81 and 82 are separately audited unnumbered
+            # operative provisions. Keep them in the Chapter 4 audit and
+            # UNNUMBERED_TEXT_REGISTER.tsv, but out of the numbered-clause
+            # remediation queue.
+            if key in {
+                ("67", "1", "en/04.md", "295", "295"),
+                ("81", "text", "en/04.md", "513", "513"),
+                ("82", "text", "en/04.md", "517", "517"),
+            }:
                 continue
             if key in expected:
                 raise ValueError(f"duplicate PARTIAL audit key: {key}")
