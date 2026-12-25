@@ -1062,7 +1062,7 @@ theorem schedule3_no_majority_requires_lowest_candidate_elimination
     (hNoMajority : ¬ e.winnerReceivesMajority) :
     e.lowestCandidateHasFewestVotes ∧
     e.lowestCandidateEliminatedIfNoMajority := by
-  rcases h with ⟨_, _, _, _, _, hElimination, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, hElimination, _, _, _⟩
   exact hElimination hNoMajority
 
 /-- Part A item 6(1)(c): the presiding person must declare elected the
@@ -1072,7 +1072,7 @@ theorem schedule3_majority_winner_must_be_declared
     (e : ConstitutionalOfficeElection) (h : e.valid) :
     e.presidingPersonDeclaresMajorityWinnerElected ↔
       e.winnerReceivesMajority := by
-  exact h.2.2.2.2.1
+  exact h.2.2.2.2.2.1
 
 theorem schedule3_final_two_candidate_tie_requires_meeting_within_seven_days
     (e : ConstitutionalOfficeElection) (h : e.valid)
@@ -1081,7 +1081,7 @@ theorem schedule3_final_two_candidate_tie_requires_meeting_within_seven_days
     e.finalTieFurtherMeetingWithinDays ≤ 7 ∧
     e.furtherMeetingTimeDeterminedByPresidingOfficer ∧
     e.furtherMeetingUsesProcedureAsFirstMeeting := by
-  exact h.2.2.2.2.2.2.2.1 hFinalTie
+  exact h.2.2.2.2.2.2.2.2.1 hFinalTie
 
 def ncopPartyDelegateEntitlement
     (partySeats : Nat) (totalProvincialSeats : Nat) : Nat :=
