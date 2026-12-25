@@ -724,6 +724,24 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 35(3)(i) must preserve both adducing and challenging evidence")
+        if row["section"] == "35" and row["clause_path"] == "3.11":
+            required = {
+                "Section35AccusedTrialLanguage",
+                "Section35AccusedTrialLanguage.compliant",
+                "section35_3_k_every_accused_receives_understood_language_or_interpretation",
+                "section35_3_k_interpretation_is_required_when_not_practicable",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(3)(k) must preserve understood-language and conditional interpretation")
+        if row["section"] == "35" and row["clause_path"] == "3.12":
+            required = {
+                "Section35RetroactiveOffenceProtection",
+                "Section35RetroactiveOffenceProtection.compliant",
+                "section35_3_l_no_conviction_for_conduct_not_offence_at_time",
+                "section35_3_l_retroactive_conviction_is_prohibited",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(3)(l) must prohibit retroactive conviction")
         if row["section"] == "35" and row["clause_path"] == "3.10":
             required = {
                 "Section35AccusedSelfIncrimination",
