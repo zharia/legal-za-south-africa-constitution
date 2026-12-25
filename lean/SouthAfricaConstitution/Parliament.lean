@@ -4710,6 +4710,157 @@ theorem section49_4_delayed_caretaker_start_is_invalid :
   have hStart := h.2.1
   exact (by decide : ¬ (101 : Nat) = 100) hStart
 
+/-! ## Section 49 — term, election deadlines and caretaker competence -/
+
+/-- The five-year term is not a lower bound or a discretionary estimate. -/
+def section49_four_year_term_countermodel : Section49AssemblyTerm where
+  termYears := 4
+
+theorem section49_four_year_term_is_invalid :
+    ¬ section49_four_year_term_countermodel.valid := by
+  simp [Section49AssemblyTerm.valid, section49_four_year_term_countermodel]
+
+def section49_five_year_term_witness : Section49AssemblyTerm where
+  termYears := 5
+
+theorem section49_five_year_term_is_valid :
+    section49_five_year_term_witness.valid := by
+  rfl
+
+/-- Both independent subsection (2) triggers may reach the 90-day boundary;
+neither clock is substituted for the other. -/
+def section49_2_exactly_ninety_days_witness : Section49PostTermElection where
+  dissolvedUnderSection50 := True
+  termExpired := True
+  presidentMustCallElection := True
+  presidentMustSetElectionDates := True
+  proclamationByPresident := True
+  daysFromDissolutionToPolling := 90
+  daysFromTermExpiryToPolling := 90
+  proclamationMayBeIssuedBeforeTermExpiry := True
+  proclamationMayBeIssuedAfterTermExpiry := True
+
+theorem section49_2_exactly_ninety_days_is_valid :
+    section49_2_exactly_ninety_days_witness.valid := by
+  simp [Section49PostTermElection.valid,
+    section49_2_exactly_ninety_days_witness]
+
+/-- Countermodel: the President cannot omit the mandatory election call
+after a qualifying dissolution. -/
+def section49_2_missing_election_call_countermodel :
+    Section49PostTermElection where
+  dissolvedUnderSection50 := True
+  termExpired := False
+  presidentMustCallElection := False
+  presidentMustSetElectionDates := True
+  proclamationByPresident := True
+  daysFromDissolutionToPolling := 90
+  daysFromTermExpiryToPolling := 0
+  proclamationMayBeIssuedBeforeTermExpiry := True
+  proclamationMayBeIssuedAfterTermExpiry := True
+
+theorem section49_2_election_call_cannot_be_omitted :
+    ¬ section49_2_missing_election_call_countermodel.valid := by
+  simp [Section49PostTermElection.valid,
+    section49_2_missing_election_call_countermodel]
+
+/-- Countermodel: the President's date-setting duty is independently
+mandatory, even where an election is called and polling is timely. -/
+def section49_2_missing_date_setting_countermodel :
+    Section49PostTermElection where
+  dissolvedUnderSection50 := False
+  termExpired := True
+  presidentMustCallElection := True
+  presidentMustSetElectionDates := False
+  proclamationByPresident := True
+  daysFromDissolutionToPolling := 0
+  daysFromTermExpiryToPolling := 90
+  proclamationMayBeIssuedBeforeTermExpiry := True
+  proclamationMayBeIssuedAfterTermExpiry := True
+
+theorem section49_2_date_setting_cannot_be_omitted :
+    ¬ section49_2_missing_date_setting_countermodel.valid := by
+  simp [Section49PostTermElection.valid,
+    section49_2_missing_date_setting_countermodel]
+
+/-- Both subsection (3) triggers may reach their own 90-day boundary
+simultaneously without collapsing their separate clocks. -/
+def section49_3_exactly_ninety_days_witness : Section49RepeatElection where
+  resultNotDeclaredWithinSection190Period := True
+  electionSetAsideByCourt := True
+  presidentMustCallAndSetAnotherElection := True
+  daysFromExpiryOfSection190PeriodToPolling := 90
+  daysFromCourtSetAsideToPolling := 90
+
+theorem section49_3_exactly_ninety_days_is_valid :
+    section49_3_exactly_ninety_days_witness.valid := by
+  simp [Section49RepeatElection.valid,
+    section49_3_exactly_ninety_days_witness]
+
+/-- Countermodel: the President cannot omit the duty to call another
+election when either subsection (3) trigger occurs. -/
+def section49_3_missing_repeat_election_countermodel : Section49RepeatElection where
+  resultNotDeclaredWithinSection190Period := True
+  electionSetAsideByCourt := False
+  presidentMustCallAndSetAnotherElection := False
+  daysFromExpiryOfSection190PeriodToPolling := 90
+  daysFromCourtSetAsideToPolling := 0
+
+theorem section49_3_repeat_election_duty_cannot_be_omitted :
+    ¬ section49_3_missing_repeat_election_countermodel.valid := by
+  simp [Section49RepeatElection.valid,
+    section49_3_missing_repeat_election_countermodel]
+
+/-- Positive boundary witness: the Assembly's competence starts on the
+dissolution/expiry day and ends on the day immediately before polling. -/
+def section49_4_exact_caretaker_period_witness :
+    Section49CaretakerCompetence where
+  dissolutionOrExpiryDay := 100
+  competenceStartDay := 100
+  competenceBeginsOnDissolutionOrExpiry := True
+  assemblyRemainsCompetentThroughFinalDay := True
+  finalDayOfAssemblyCompetence := 109
+  firstPollingDayForNextAssembly := 110
+
+theorem section49_4_exact_caretaker_period_is_valid :
+    section49_4_exact_caretaker_period_witness.valid := by
+  simp [Section49CaretakerCompetence.valid,
+    section49_4_exact_caretaker_period_witness]
+
+/-- Countermodel: the Assembly cannot remain competent on the successor
+Assembly's polling day under the day-before boundary. -/
+def section49_4_competence_extends_to_polling_day_countermodel :
+    Section49CaretakerCompetence where
+  dissolutionOrExpiryDay := 100
+  competenceStartDay := 100
+  competenceBeginsOnDissolutionOrExpiry := True
+  assemblyRemainsCompetentThroughFinalDay := True
+  finalDayOfAssemblyCompetence := 110
+  firstPollingDayForNextAssembly := 110
+
+theorem section49_4_competence_cannot_extend_to_polling_day :
+    ¬ section49_4_competence_extends_to_polling_day_countermodel.valid := by
+  intro h
+  have hBoundary := h.2.2.2.2
+  exact (by decide : ¬ (110 : Nat) + 1 = 110) hBoundary
+
+/-- Composite model retaining the term, post-term election, repeat-election
+and caretaker-competence rules as four separate components. -/
+structure Section49Complete where
+  assemblyTerm : Section49AssemblyTerm
+  postTermElection : Section49PostTermElection
+  repeatElection : Section49RepeatElection
+  caretakerCompetence : Section49CaretakerCompetence
+
+def Section49Complete.valid (s : Section49Complete) : Prop :=
+  s.assemblyTerm.valid ∧ s.postTermElection.valid ∧
+    s.repeatElection.valid ∧ s.caretakerCompetence.valid
+
+theorem section49_complete_model_preserves_all_four_subsections
+    (s : Section49Complete) (h : s.valid) :
+    s.assemblyTerm.valid ∧ s.postTermElection.valid ∧
+      s.repeatElection.valid ∧ s.caretakerCompetence.valid := h
+
 /-- Section 50(1): both a majority resolution of all Assembly members and
 three years since election trigger the President's dissolution duty. -/
 structure Section50PresidentialDissolution where
