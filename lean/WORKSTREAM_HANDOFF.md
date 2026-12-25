@@ -767,3 +767,6 @@ Run exact-head Lean CI on the corrected report generator, queue guard and queue 
 Resume the Golden Path's Gate 2 in canonical source order. The current Chapter 2 audit shows section 37's parent row and section 38(1)/39(3) as MODELLED at source-bounded scope, while many child rows remain PARTIAL for traceability and wider section context. Do not bulk-promote them. Continue with the earliest PARTIAL source unit in the canonical Constitution order, strengthen the actual operative model and clause-specific proof anchors, then synchronise the audit and remediation row. Keep doctrinal, current-law and factual limitations explicit. The current source corpus, schedules, amendment replay and all unnumbered records remain subject to their separate Golden Path gates.
 
 **No claim of full constitutional formalisation is made.**
+
+
+- Section 76(5) route-specific threshold proofs corrected after the first build: extract the conditional implication before rewriting the route equality. Code `242486f174514f3cb84d64192b164a865e6d90fe`; exact-head CI pending.
