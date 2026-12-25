@@ -8806,6 +8806,7 @@ theorem section79_constitutional_court_referral_before_reconsideration_is_invali
 /-- Section 80: one third of National Assembly members may apply within
 30 days after assent for constitutional review of an Act. -/
 structure ParliamentaryConstitutionalChallenge where
+  applicationFiled : Prop
   applicantsAreNationalAssemblyMembers : Prop
   membersSupporting : Nat
   totalAssemblyMembers : Nat
@@ -8837,6 +8838,7 @@ def ParliamentaryConstitutionalChallenge.interimSuspensionAuthorised
 
 def ParliamentaryConstitutionalChallenge.compliant
     (a : ParliamentaryConstitutionalChallenge) : Prop :=
+  (a.applicationFiled → a.eligible) ∧
   (a.courtOrdersInterimSuspension →
     a.interimSuspensionAuthorised) ∧
   (a.courtOrdersApplicantsToPayCosts →
@@ -8851,7 +8853,7 @@ theorem section80_interim_suspension_requires_all_conditions
     a.applicationHasReasonableProspectOfSuccess ∧
     a.interimSuspensionCoversOnlyAllOrPartOfChallengedAct ∧
     a.interimSuspensionContinuesOnlyUntilCourtDecidesApplication :=
-  h.1 hOrder
+  h.2.1 hOrder
 
 theorem section80_costs_require_unsuccessful_weak_application
     (a : ParliamentaryConstitutionalChallenge)
@@ -8859,7 +8861,7 @@ theorem section80_costs_require_unsuccessful_weak_application
     (hCosts : a.courtOrdersApplicantsToPayCosts) :
     a.applicationUnsuccessful ∧
     a.applicationLackedReasonableProspectOfSuccess :=
-  h.2 hCosts
+  h.2.2 hCosts
 
 /-- Section 81: an assented Act takes effect on publication or a date
 determined by the Act. -/
@@ -9059,7 +9061,59 @@ theorem section80_interim_suspension_is_discretionary_and_conditioned
     a.interestsOfJusticeRequireInterimSuspension ∧
       a.applicationHasReasonableProspectOfSuccess ∧
       a.interimSuspensionCoversOnlyAllOrPartOfChallengedAct ∧
-      a.interimSuspensionContinuesOnlyUntilCourtDecidesApplication := h.1 hOrder
+      a.interimSuspensionContinuesOnlyUntilCourtDecidesApplication := h.2.1 hOrder
+
+theorem section80_every_filed_application_meets_eligibility
+    (a : ParliamentaryConstitutionalChallenge) (h : a.compliant)
+    (hFiled : a.applicationFiled) :
+    a.eligible :=
+  h.1 hFiled
+
+def section80_under_supported_application_countermodel :
+    ParliamentaryConstitutionalChallenge where
+  applicationFiled := True
+  applicantsAreNationalAssemblyMembers := True
+  membersSupporting := 32
+  totalAssemblyMembers := 100
+  daysAfterAssent := 10
+  seeksDeclarationOfUnconstitutionality := True
+  interestsOfJusticeRequireInterimSuspension := False
+  applicationHasReasonableProspectOfSuccess := False
+  interimSuspensionCoversOnlyAllOrPartOfChallengedAct := False
+  interimSuspensionContinuesOnlyUntilCourtDecidesApplication := False
+  courtOrdersInterimSuspension := False
+  applicationUnsuccessful := False
+  applicationLackedReasonableProspectOfSuccess := False
+  courtOrdersApplicantsToPayCosts := False
+
+theorem section80_under_supported_filed_application_is_noncompliant :
+    ¬ section80_under_supported_application_countermodel.compliant := by
+  simp [ParliamentaryConstitutionalChallenge.compliant,
+    ParliamentaryConstitutionalChallenge.eligible,
+    section80_under_supported_application_countermodel]
+
+def section80_late_application_countermodel :
+    ParliamentaryConstitutionalChallenge where
+  applicationFiled := True
+  applicantsAreNationalAssemblyMembers := True
+  membersSupporting := 34
+  totalAssemblyMembers := 100
+  daysAfterAssent := 31
+  seeksDeclarationOfUnconstitutionality := True
+  interestsOfJusticeRequireInterimSuspension := False
+  applicationHasReasonableProspectOfSuccess := False
+  interimSuspensionCoversOnlyAllOrPartOfChallengedAct := False
+  interimSuspensionContinuesOnlyUntilCourtDecidesApplication := False
+  courtOrdersInterimSuspension := False
+  applicationUnsuccessful := False
+  applicationLackedReasonableProspectOfSuccess := False
+  courtOrdersApplicantsToPayCosts := False
+
+theorem section80_late_filed_application_is_noncompliant :
+    ¬ section80_late_application_countermodel.compliant := by
+  simp [ParliamentaryConstitutionalChallenge.compliant,
+    ParliamentaryConstitutionalChallenge.eligible,
+    section80_late_application_countermodel]
 
 /-- Section 81's commencement alternatives are publication itself or a
 different date determined under the Act. No calendar date is inferred. -/
