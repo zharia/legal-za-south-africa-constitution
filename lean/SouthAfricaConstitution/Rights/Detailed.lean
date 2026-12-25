@@ -8080,6 +8080,21 @@ theorem section35_3_k_interpretation_is_required_when_not_practicable :
   simp [Section35AccusedTrialLanguage.compliant,
     section35_3_k_no_interpretation_when_needed_countermodel]
 
+/-- Where the accused is tried in a language they understand, and that
+language is practicable, the constitutional alternative does not impose
+a separate unconditional interpretation duty. -/
+def section35_3_k_understood_language_boundary_witness :
+    Section35AccusedTrialLanguage Unit where
+  accused := fun _ => True
+  trialConductedInLanguageAccusedUnderstands := fun _ => True
+  trialInUnderstoodLanguageIsPracticable := fun _ => True
+  proceedingsInterpretedInLanguageAccusedUnderstands := fun _ => False
+
+theorem section35_3_k_understood_language_boundary_witness_is_compliant :
+    section35_3_k_understood_language_boundary_witness.compliant := by
+  simp [Section35AccusedTrialLanguage.compliant,
+    section35_3_k_understood_language_boundary_witness]
+
 /-- Section 35(3)(l): conviction is prohibited for conduct that was not
 an offence under either national or international law when committed or
 omitted. -/
