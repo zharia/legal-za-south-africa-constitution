@@ -8814,3 +8814,12 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Promoted section 70(2)(a) to MODELLED and synchronised the source audit, clause coverage, remediation queue, Chapter 4 guard, semantic baseline, generator and coverage report.
 - Expected inventory: Chapter 4 152 MODELLED / 168 PARTIAL; global 480 MODELLED / 1,140 PARTIAL / 80 UNASSESSED; remediation queue 1139. All statuses remain HISTORICAL_SOURCE_ONLY.
 - Exact-head CI is being checked; the preceding section 70(1)(b) proof build completed successfully, with only a report-generator mismatch subsequently corrected.
+
+
+## 25 December 2026 — Section 70(2)(b), provincial participation
+
+- Added a positive universal witness for provincial participation in Council proceedings with democratic consistency.
+- Added independent omission theorems showing that either non-participation or participation inconsistent with democracy violates the rule.
+- Promoted section 70(2)(b) to MODELLED and synchronised the source audit, clause coverage, remediation queue, declaration/classification guard, semantic baseline, coverage generator and report.
+- Expected inventory: Chapter 4 153 MODELLED / 167 PARTIAL; global 481 MODELLED / 1,139 PARTIAL / 80 UNASSESSED; remediation queue 1138. All statuses remain HISTORICAL_SOURCE_ONLY.
+- Exact-head CI remains in progress; section 70(2)(b) proof and audit changes will be assessed by the new run.
