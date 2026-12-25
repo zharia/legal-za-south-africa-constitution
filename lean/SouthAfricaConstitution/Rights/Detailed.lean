@@ -7889,6 +7889,81 @@ theorem section35_3_j_compelled_self_incrimination_is_prohibited :
   simp [Section35AccusedSelfIncrimination.compliant,
     section35_3_j_compelled_self_incrimination_countermodel]
 
+/-- Section 35(3)(k): each accused person must be tried in a language
+they understand, or, where that is not practicable, receive interpretation
+of the proceedings in that language. -/
+structure Section35AccusedTrialLanguage (Person : Type) where
+  accused : Person → Prop
+  trialConductedInLanguageAccusedUnderstands : Person → Prop
+  trialInUnderstoodLanguageIsPracticable : Person → Prop
+  proceedingsInterpretedInLanguageAccusedUnderstands : Person → Prop
+
+def Section35AccusedTrialLanguage.compliant
+    {Person : Type} (l : Section35AccusedTrialLanguage Person) : Prop :=
+  ∀ person, l.accused person →
+    (l.trialConductedInLanguageAccusedUnderstands person ∨
+      (¬ l.trialInUnderstoodLanguageIsPracticable person ∧
+        l.proceedingsInterpretedInLanguageAccusedUnderstands person))
+
+theorem section35_3_k_every_accused_receives_understood_language_or_interpretation
+    {Person : Type} (l : Section35AccusedTrialLanguage Person)
+    (h : l.compliant) (person : Person) (ha : l.accused person) :
+    l.trialConductedInLanguageAccusedUnderstands person ∨
+      (¬ l.trialInUnderstoodLanguageIsPracticable person ∧
+        l.proceedingsInterpretedInLanguageAccusedUnderstands person) :=
+  h person ha
+
+def section35_3_k_no_interpretation_when_needed_countermodel :
+    Section35AccusedTrialLanguage Unit where
+  accused := fun _ => True
+  trialConductedInLanguageAccusedUnderstands := fun _ => False
+  trialInUnderstoodLanguageIsPracticable := fun _ => False
+  proceedingsInterpretedInLanguageAccusedUnderstands := fun _ => False
+
+theorem section35_3_k_interpretation_is_required_when_not_practicable :
+    ¬ section35_3_k_no_interpretation_when_needed_countermodel.compliant := by
+  simp [Section35AccusedTrialLanguage.compliant,
+    section35_3_k_no_interpretation_when_needed_countermodel]
+
+/-- Section 35(3)(l): conviction is prohibited for conduct that was not
+an offence under either national or international law when committed or
+omitted. -/
+structure Section35RetroactiveOffenceProtection (Person Conduct : Type) where
+  accusedOf : Person → Conduct → Prop
+  nationalOffenceAtTimeOfConduct : Conduct → Prop
+  internationalOffenceAtTimeOfConduct : Conduct → Prop
+  convictedOf : Person → Conduct → Prop
+
+def Section35RetroactiveOffenceProtection.compliant
+    {Person Conduct : Type}
+    (r : Section35RetroactiveOffenceProtection Person Conduct) : Prop :=
+  ∀ person conduct, r.accusedOf person conduct →
+    (¬ r.nationalOffenceAtTimeOfConduct conduct ∧
+      ¬ r.internationalOffenceAtTimeOfConduct conduct) →
+        ¬ r.convictedOf person conduct
+
+theorem section35_3_l_no_conviction_for_conduct_not_offence_at_time
+    {Person Conduct : Type}
+    (r : Section35RetroactiveOffenceProtection Person Conduct)
+    (h : r.compliant) (person : Person) (conduct : Conduct)
+    (ha : r.accusedOf person conduct)
+    (hn : ¬ r.nationalOffenceAtTimeOfConduct conduct)
+    (hi : ¬ r.internationalOffenceAtTimeOfConduct conduct) :
+    ¬ r.convictedOf person conduct :=
+  h person conduct ha ⟨hn, hi⟩
+
+def section35_3_l_retroactive_conviction_countermodel :
+    Section35RetroactiveOffenceProtection Unit Unit where
+  accusedOf := fun _ _ => True
+  nationalOffenceAtTimeOfConduct := fun _ => False
+  internationalOffenceAtTimeOfConduct := fun _ => False
+  convictedOf := fun _ _ => True
+
+theorem section35_3_l_retroactive_conviction_is_prohibited :
+    ¬ section35_3_l_retroactive_conviction_countermodel.compliant := by
+  simp [Section35RetroactiveOffenceProtection.compliant,
+    section35_3_l_retroactive_conviction_countermodel]
+
 /-- Section 35(2)(f): the four specified classes of visitors. -/
 inductive DetaineeVisitor where
   | spouseOrPartner
