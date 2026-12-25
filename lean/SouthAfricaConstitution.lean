@@ -351,8 +351,8 @@ theorem section6_1_amendment_increases_catalogue_by_one :
   decide
 
 theorem section6_1_amendment_adds_south_african_sign_language :
-    OfficialLanguage.southAfricanSignLanguage ∈ officialLanguages :=
-  south_african_sign_language_is_official
+    OfficialLanguage.southAfricanSignLanguage ∈ officialLanguages := by
+  decide
 
 /-- Eighteenth Amendment Act 3 of 2023, section 1(a), English
 replacement payload. The Gazette's quotation delimiters are excluded; the
