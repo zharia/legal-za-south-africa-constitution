@@ -133,7 +133,7 @@ The supplied `en/06.md` omits the section 146 heading; the corresponding model i
 heading as section 26. That source error is recorded in `SOURCE_BASELINE.md`;
 the source is not silently rewritten.
 
-See `FORMALIZATION_STATUS.md` for outstanding work. This is a textual and structural formalisation, not an independent source of
+See `FORMALIZATION_STATUS.md` for outstanding work. The Preamble's source-to-model audit is in `PREAMBLE_AUDIT.md`. This is a textual and structural formalisation, not an independent source of
 law or legal advice. It does not supersede the Constitution, legislation or
 binding judicial interpretation.
 
