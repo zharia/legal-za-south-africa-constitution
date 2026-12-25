@@ -7773,3 +7773,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added direct projections for the qualifying threat and the independent necessity condition. Added separate countermodels proving that a declaration without a qualifying national threat, and a declaration without necessity to restore peace and order, are each invalid.
 - Updated the section 37(1), 37(1)(a) and 37(1)(b) audit rows, their numbered remediation-queue counterparts and the Chapter 2 validator. Their statuses remain PARTIAL / OPEN / HISTORICAL_SOURCE_ONLY: real-world threat classification, the threshold for a threat to the life of the nation, the meaning of other public emergency, necessity assessment and proof of statutory authority remain legal/factual inputs.
 - Exact-head Lean CI is required; no compilation or legal-completion claim is made until verified.
+
+
+### Section 76(5) countermodel proof correction — unfold decidability
+
+- The Lean-core `decide` attempt could not synthesize decidability for the opaque validity predicates. Replaced it with explicit `simp` proofs unfolding each concrete countermodel and the vote-validity predicate; this keeps the arithmetic closed and requires no additional tactic package.
+- Corrective code commit: `298cee7357c511059b48642779fccd4105229f40`. Exact-head CI pending.
