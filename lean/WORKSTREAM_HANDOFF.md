@@ -1164,3 +1164,12 @@ Exact-head workflow [7154](https://github.com/zharia/legal-za-south-africa-const
 Current inventory: 1,700 records = 328 MODELLED / 1,292 PARTIAL / 80 UNASSESSED. Numbered clauses = 288 MODELLED / 1,291 PARTIAL. Standalone unnumbered = 40 MODELLED / one PARTIAL / 80 UNASSESSED. Chapter 1 16/8; Chapter 2 226/13; Chapter 3 22 MODELLED; Chapters 4–13 1,270 PARTIAL; Chapter 14 24 MODELLED. All classifications remain HISTORICAL_SOURCE_ONLY.
 
 Next canonical-order tranche: Chapter 4 (sections 42–82), beginning with a source-to-declaration audit and clause-specific formalisation. The Constitution remains incomplete.
+
+
+## Verified milestone — Chapter 4 sections 42–43, 25 December 2026
+
+Exact-head workflow [7171](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51794658690) passed all 37 Lean targets, chapter audits, coverage-report reproducibility and remediation-queue parity. Sections 42–43 are MODELLED across 12 numbered records. The National Assembly's elected status is explicit; section 43's one-to-one sphere/institution mapping and sections 44/104/156 cross-references are proved.
+
+Current baseline: 1,700 records = 340 MODELLED / 1,280 PARTIAL / 80 UNASSESSED; numbered = 300 MODELLED / 1,279 PARTIAL; standalone unnumbered = 40 MODELLED / one PARTIAL / 80 UNASSESSED. Chapter 4 = 12 MODELLED / 308 PARTIAL. All remain HISTORICAL_SOURCE_ONLY.
+
+Next Chapter 4 task: section 44 and its national legislative powers, Schedule 5 intervention grounds, Schedule 4 incidental legislation and constitutional limits.
