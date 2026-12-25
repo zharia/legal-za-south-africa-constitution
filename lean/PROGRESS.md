@@ -7960,3 +7960,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - Added a dedicated negative witness for a Bill providing for section 214 legislation: even if introduced by a Cabinet member, the route is noncompliant where that person is not the Cabinet member responsible for national financial matters. This independently exercises the second statutory trigger rather than relying on the money-Bill witness alone.
 - Strengthened the Chapter 4 checker and updated the clause 73(2.2) audit and remediation-queue entries. Code `365fcd5beb2d8be66fa6167c1597b266e2cbe19b`; checker `9b521ac14b91e28030fad913a8bf442cabd0d302`; audit `359226c48749e0d507e71c7ec283ff0431f74c4e`; queue `b460658f1a16fc54d1848072953c742f99c637d0`. Exact-head CI pending.
+
+
+## Section 73(2)(a) — unauthorised Assembly introducer rejected
+
+- Added a countermodel for an ordinary Bill introduced in the National Assembly by a person who is neither a Cabinet member, Deputy Minister, Assembly member nor Assembly committee. The model rejects that introduction independently of the extra finance-member condition for money Bills and section 214 Bills.
+- Strengthened the Chapter 4 checker and updated the clause 73(2) audit and queue rows. Code `aeb6c9727d98a46a2e2c3816f3382ddea15fc54f`; checker `8f259adb9798d52b9c144a1ae140d979f06ad96f`; audit `79284bdb8533862cf20affcd0799f12c420a890e`; queue `4d7b0ee2b5776491a8d68a1d0facf3278dc31f8d`. Exact-head CI pending.
