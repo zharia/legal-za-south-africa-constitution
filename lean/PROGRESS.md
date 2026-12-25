@@ -8720,3 +8720,7 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 
 
 - CI found two proof obligations in the new exact five-of-nine witness: the finite province list's duplicate-free property and the computed supporting-vote count. Replaced the incomplete simplification with an explicit range nodup simplification and arithmetic normalisation. The earlier 65(1) proof failure was therefore a Lean proof-script issue, not a change to the statutory model. The subsequent 65(2) positive universal witness has been added; exact-head verification of both changes remains outstanding.
+
+
+- Section 65(2) has been promoted to MODELLED with a positive uniform-conferral witness and an omitted-delegation countermodel. The class guard initially omitted 65(2) from its expected MODELLED set; corrected the guard. The earlier 65(1) finite threshold witness now uses `decide` rather than the unavailable `norm_num` tactic. Latest exact-head CI is pending.
+- Current inventory after 65(2): Chapter 4 138 MODELLED / 182 PARTIAL (320 numbered clauses); global 466 MODELLED / 1,154 PARTIAL / 80 UNASSESSED (1,700 records); 1153 PARTIAL remediation entries. All source classifications remain HISTORICAL_SOURCE_ONLY.
