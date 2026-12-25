@@ -137,7 +137,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/04.md")
         if row["source_file"] != "en/04.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45"} else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46"} else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: Chapter 4 coverage class differs from the source-bounded model status")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -1041,6 +1041,9 @@ def main() -> None:
                 fail(f"line {line}: section 47(1)(e) must preserve every cumulative criminal-disqualification condition and the foreign-conduct equivalence test")
         if row["section"] == "46" and row["clause_path"] == "1":
             required = {
+                "Section46Complete",
+                "Section46Complete.valid",
+                "section46_parent_model_preserves_both_subsections",
                 "Section46NationalAssemblyComposition",
                 "section46_1_membership_minimum_is_350",
                 "section46_1_membership_maximum_is_400",
@@ -1048,22 +1051,32 @@ def main() -> None:
                 "section46_below_minimum_is_not_valid",
                 "section46_above_maximum_countermodel",
                 "section46_above_maximum_is_not_valid",
+                "section46_1_elected_membership_is_required",
+                "section46_1_missing_elected_members_countermodel",
+                "section46_1_minimum_boundary_witness",
+                "section46_1_minimum_boundary_is_valid",
+                "section46_1_maximum_boundary_witness",
+                "section46_1_maximum_boundary_is_valid",
             }
             if not required.issubset(set(declarations)):
-                fail(f"line {line}: section 46(1) must enforce both membership bounds and reject out-of-range compositions")
+                fail(f"line {line}: section 46(1) must preserve each electoral condition and both permitted membership boundaries")
         if row["section"] == "46" and row["clause_path"] == "2":
             required = {
                 "Section46MembershipDeterminationFormula",
                 "Section46OperationalMembershipFormula",
                 "Section46FormulaApplication",
                 "Section46FormulaApplication.compliant",
+                "section46_2_act_provided_formula_is_required",
+                "section46_2_no_act_provided_formula_countermodel",
+                "section46_2_formula_must_determine_membership",
+                "section46_2_formula_does_not_determine_membership_countermodel",
                 "section46_2_applied_formula_determines_actual_membership",
                 "section46_2_applied_formula_preserves_constitutional_membership_range",
                 "section46_formula_mismatch_countermodel",
                 "section46_formula_mismatch_is_not_compliant",
             }
             if not required.issubset(set(declarations)):
-                fail(f"line {line}: section 46(2) must link the Act-provided formula to the resulting Assembly membership")
+                fail(f"line {line}: section 46(2) must enforce the Act/formula duty and the operational formula-to-composition link")
         if row["section"] == "43":
             required = {
                 "LegislativeAuthorityAllocation",
@@ -1404,7 +1417,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 4 clause set, including section 48 text")
-    print("Validated all 320 Chapter 4 numbered clauses: 39 MODELLED, 281 PARTIAL; historical-source-only.")
+    print("Validated all 320 Chapter 4 numbered clauses: 45 MODELLED, 275 PARTIAL; historical-source-only.")
 
 
 if __name__ == "__main__":
