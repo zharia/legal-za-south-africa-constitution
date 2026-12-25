@@ -7370,3 +7370,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Re-reviewed the operative wording and the later universal-delegate model. The safe formal reading is that each enumerated ground is sufficient for cessation; the text does not say that cessation occurs *only if* one of those grounds exists. The model therefore uses `hasConstitutionalCessationGround → ceasesToBePermanentDelegate`, not a biconditional. A converse would improperly close the set of lawful cessation grounds.
 - The universal model retains a witness where a delegate ceases on an unlisted basis, demonstrating that the clause does not itself exclude other lawful grounds. Countermodels for missing recall, missing Council-rule prescription and appointment-caused eligibility loss remain useful tests of the listed grounds' internal conditions. The audit has been reconciled to the one-way reading; the earlier iff experiment is not the accepted semantics.
 - The current section 62 audit continues to mark this PARTIAL/HISTORICAL_SOURCE_ONLY pending legal interpretation of other cessation grounds, implementing rules, factual predicates and current-law reconciliation.
+
+
+## Chapter 2 — section 35(3)(e)–(f): presence at trial and practitioner choice
+
+- Section 35(3)(e) is now guarded as a person-indexed entitlement: every accused person may be present when tried. A countermodel rejects exclusion of an accused person.
+- Section 35(3)(f) is guarded as three distinct obligations for every accused person: ability to choose a legal practitioner, ability to be represented, and prompt notice of the right. Separate countermodels reject denial of choice, denial of representation and late notice. The unconditional choice/representation right remains distinct from conditional State-funded assignment under paragraph (g).
+- Synchronized both clause audit and remediation-queue rows and extended the Chapter 2 checker so these proof anchors cannot silently disappear. Existing Lean declarations were already present; this increment makes their coverage enforceable by CI.
+- Checker: `5f756fbc816f82fae414fae5326d6db01be4947f`; queue: `6d0a6914060186427bd09680919bcdc695e76b32`. Exact-head CI pending.
