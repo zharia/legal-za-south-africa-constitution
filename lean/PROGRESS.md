@@ -7695,3 +7695,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - A Chapter 4 audit run showed the checker was requiring the one-third and 30-day filing gates on section 80(1), which only grants Assembly members the standing permission to apply. Those substantive filing gates arise in section 80(2); narrowed the checker to clauses 2, 2.1 and 2.2, where the corresponding declarations are present.
 - Checker correction: `31b4455ef553586f610cd0626f9beef0291cc252`. Exact-head CI pending.
+
+
+## Section 74(9) — mandatory referral for presidential assent
+
+- Strengthened the conditional referral rule after constitutional-amendment passage: where the Assembly has passed the Bill and either NCOP approval is not required or the NCOP has passed it, referral to the President is mandatory.
+- Added a countermodel with a qualifying Assembly-passed Bill and no NCOP approval requirement, but no referral; the model rejects that omission. Updated the section 74(9) audit/queue row and checker.
+- Code commit: `54b94bb43efc27e7da340ca835e3a3c09f3ec42d`; checker `141a619a67b33e816a47e29a3d4def23089b6c8f`; audit `11be2abebcf5aee8c022f1d399ff100ab4305641`; queue `97c6fe43dbfe373bfba9402c9cfaf4fc6c7ef4bf`. Exact-head CI pending.
