@@ -8852,3 +8852,13 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Promoted section 71(1)(b) to MODELLED; updated the clause audit, source coverage, remediation queue, declaration/classification guard, semantic baseline, report generator and coverage report.
 - Expected inventory: Chapter 4 156 MODELLED / 164 PARTIAL; global 484 MODELLED / 1,136 PARTIAL / 80 UNASSESSED; remediation queue 1135 PARTIAL entries. All classifications remain HISTORICAL_SOURCE_ONLY.
 - Exact-head CI pending.
+
+
+## 26 December 2026 — Section 71(1)(c), derivative immunity
+
+- Formalised the causal link between protected parliamentary material and anything revealed as a result of that material.
+- Extended all three immunity heads to the resulting revelation: civil/criminal proceedings, arrest/imprisonment and damages.
+- Added a positive universal witness and three independent countermodels, each omitting one derivative-immunity category while retaining the other two; retained the separate local-government beneficiary countermodel.
+- Promoted section 71(1)(c) to MODELLED and synchronised the Chapter 4 audit, source coverage, remediation queue, declaration/classification guard, global semantic baseline, report generator and coverage report.
+- Expected inventory: Chapter 4 157 MODELLED / 163 PARTIAL; global 485 MODELLED / 1,135 PARTIAL / 80 UNASSESSED; remediation queue 1134 PARTIAL entries. All classifications remain HISTORICAL_SOURCE_ONLY.
+- Exact-head CI pending.
