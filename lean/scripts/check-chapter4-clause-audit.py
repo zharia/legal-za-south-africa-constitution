@@ -787,6 +787,8 @@ def main() -> None:
                 },
                 "2": {
                     "section73_2_every_assembly_introduction_has_authorised_introducer",
+                    "section73_2_unauthorised_assembly_introducer_countermodel",
+                    "section73_2_unauthorised_assembly_introducer_is_noncompliant",
                     "section73_2_finance_bill_requires_responsible_finance_minister",
                     "section73_2_finance_bill_wrong_introducer_countermodel",
                     "section73_2_finance_bill_wrong_introducer_is_noncompliant",
