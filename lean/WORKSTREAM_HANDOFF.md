@@ -1506,3 +1506,10 @@ Current inventory: Chapter 4 150 MODELLED / 170 PARTIAL across 320 numbered clau
 The Council's business rule-making power is permissive. If rules are made, five due-regard considerations are mandatory and separately represented. The model now includes an all-five positive witness, a compliant no-rules witness, and independent omission countermodels for representative democracy, participatory democracy, accountability, transparency and public involvement.
 
 Current inventory: Chapter 4 151 MODELLED / 169 PARTIAL across 320 numbered clauses; global 479 MODELLED / 1,141 PARTIAL / 80 UNASSESSED; remediation queue 1140. All statuses remain HISTORICAL_SOURCE_ONLY.
+
+
+## Active tranche — Section 70(2)(a)
+
+The model universally quantifies over Council committees and requires rules on six attributes: establishment, composition, powers, functions, procedures and duration. It now includes a positive six-dimension witness and six independent omission countermodels.
+
+Current inventory: Chapter 4 152 MODELLED / 168 PARTIAL across 320 numbered clauses; global 480 MODELLED / 1,140 PARTIAL / 80 UNASSESSED; remediation queue 1139. All statuses remain HISTORICAL_SOURCE_ONLY.
