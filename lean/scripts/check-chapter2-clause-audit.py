@@ -955,6 +955,12 @@ def main() -> None:
             required = required_by_clause[row["clause_path"]]
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 25 must preserve the clause-specific rule and its proof anchor")
+        if row["section"] == "35" and row["clause_path"] == "1":
+            required = {
+                "section35_1_every_arrested_person_has_all_six_arrest_stage_rights",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(1) must universally project all six arrested-stage rights")
         if row["section"] == "35" and row["clause_path"] == "1.1":
             required = {
                 "section35_1_a_every_arrested_person_has_right_to_remain_silent",
