@@ -8072,3 +8072,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Synchronized the Chapter 2 audit, source register, remediation queue, classification guards, coverage generator and generated report.
 - New inventory: 255 MODELLED, 1,365 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 215 MODELLED and 1,364 PARTIAL across 1,579 numbered clauses; 1,364 numbered remediation entries. Chapter 2: 186 MODELLED and 53 PARTIAL across 239 source records.
 - Exact-head CI is required to verify the updated tranche. Dignity standards, adequacy, resource facts, individual needs, visitor-relationship proof, confidentiality, reasonable security restrictions, practical access and remedies remain legal/application inputs.
+
+
+## 25 December 2026 — Sections 35(3)(a)–(b): charge information and defence preparation
+
+- Promoted sections 35(3)(a) and 35(3)(b) to MODELLED at source-bounded clause scope.
+- Section 35(3)(a) requires every accused person to be informed of the charge with sufficient detail to answer it. Separate countermodels reject complete omission of charge notice and notice that lacks sufficient detail.
+- Section 35(3)(b) preserves two independent defence-preparation requirements: adequate time and adequate facilities. Separate countermodels reject inadequacy of either; the model does not collapse the two into a single generic fairness condition.
+- Synchronized the Chapter 2 audit, source register, remediation queue, classification guards, coverage generator and generated report.
+- New inventory: 257 MODELLED, 1,363 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 217 MODELLED and 1,362 PARTIAL across 1,579 numbered clauses; 1,362 numbered remediation entries. Chapter 2: 188 MODELLED and 51 PARTIAL across 239 source records.
+- The amount of detail needed for a particular charge, adequacy in light of complexity/disclosure/resources/prejudice, and procedural remedies remain legal and evidential inputs. Exact-head CI is required for this tranche.
