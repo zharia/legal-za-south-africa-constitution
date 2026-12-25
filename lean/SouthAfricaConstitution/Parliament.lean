@@ -1918,6 +1918,34 @@ theorem section62_4_any_ground_causes_cessation
     (hGround : c.hasConstitutionalCessationGround) :
     c.ceasesToBePermanentDelegate := h hGround
 
+/-- The loss-of-confidence ground requires recall by the nominating party;
+both facts together require cessation. -/
+theorem section62_4_3_confidence_loss_and_recall_cause_cessation
+    (c : Section62PermanentDelegateCessation) (h : c.valid)
+    (hConfidence : c.provincialLegislatureConfidenceLost)
+    (hRecall : c.recalledByNominatingPartyAfterConfidenceLoss) :
+    c.ceasesToBePermanentDelegate :=
+  h (Or.inr (Or.inr (Or.inl ⟨hConfidence, hRecall⟩)))
+
+/-- Loss of confidence without recall does not satisfy section 62(4)(c). -/
+def section62_4_confidence_loss_without_recall_countermodel :
+    Section62PermanentDelegateCessation where
+  ceasesToBePermanentDelegate := False
+  provincialLegislatureEligibilityLostOtherThanAppointment := False
+  provincialLegislatureEligibilityLostDueToAppointment := False
+  becomesCabinetMember := False
+  provincialLegislatureConfidenceLost := True
+  recalledByNominatingPartyAfterConfidenceLoss := False
+  ceasesMembershipOfNominatingParty := False
+  recalledByNominatingPartyAfterMembershipLoss := False
+  absentFromCouncilWithoutPermission := False
+  councilRulesPrescribeLossForAbsenceCircumstances := False
+
+theorem section62_4_confidence_loss_without_recall_is_not_a_ground :
+    ¬ section62_4_confidence_loss_without_recall_countermodel.hasConstitutionalCessationGround := by
+  simp [Section62PermanentDelegateCessation.hasConstitutionalCessationGround,
+    section62_4_confidence_loss_without_recall_countermodel]
+
 /-- The five section 62(4) cessation grounds apply independently to
 every permanent delegate in the represented delegate domain. -/
 structure Section62UniversalPermanentDelegateCessation (Delegate : Type) where
@@ -2043,6 +2071,32 @@ theorem section62_5_vacancies_are_filled_under_national_legislation
     (vacancy : v.vacancyExists) :
     v.vacancyFilledInTermsOfNationalLegislation := (h vacancy).2
 
+/-- Positive witness: an existing permanent-delegate vacancy is filled
+under the applicable national legislation. -/
+def section62_5_vacancy_filling_witness :
+    Section62PermanentDelegateVacancy where
+  vacancyExists := True
+  nationalLegislationGovernsFilling := True
+  vacancyFilledInTermsOfNationalLegislation := True
+
+theorem section62_5_vacancy_filling_is_valid :
+    section62_5_vacancy_filling_witness.valid := by
+  simp [Section62PermanentDelegateVacancy.valid,
+    section62_5_vacancy_filling_witness]
+
+/-- Countermodel: a vacancy exists but is not filled under national
+legislation. -/
+def section62_5_unregulated_vacancy_countermodel :
+    Section62PermanentDelegateVacancy where
+  vacancyExists := True
+  nationalLegislationGovernsFilling := False
+  vacancyFilledInTermsOfNationalLegislation := False
+
+theorem section62_5_unregulated_vacancy_is_invalid :
+    ¬ section62_5_unregulated_vacancy_countermodel.valid := by
+  simp [Section62PermanentDelegateVacancy.valid,
+    section62_5_unregulated_vacancy_countermodel]
+
 theorem section62_6_oath_precedes_council_functions_and_tracks_schedule2
     (o : Section62PermanentDelegateOath) (h : o.valid)
     (begins : o.beginsPerformingCouncilFunctions) :
@@ -2051,6 +2105,42 @@ theorem section62_6_oath_precedes_council_functions_and_tracks_schedule2
         (o.affirmsFaithfulnessToRepublic ∧ o.affirmsObedienceToConstitution)) ∧
       o.followsSchedule2 :=
   h begins
+
+/-- Positive witness: a permanent delegate completes the Schedule 2 oath
+before performing the first NCOP function. -/
+def section62_6_oath_compliance_witness :
+    Section62PermanentDelegateOath where
+  beginsPerformingCouncilFunctions := True
+  oathOrAffirmationTime := 0
+  firstCouncilFunctionTime := 1
+  swearsFaithfulnessToRepublic := True
+  swearsObedienceToConstitution := True
+  affirmsFaithfulnessToRepublic := False
+  affirmsObedienceToConstitution := False
+  followsSchedule2 := True
+
+theorem section62_6_oath_compliance_is_valid :
+    section62_6_oath_compliance_witness.valid := by
+  simp [Section62PermanentDelegateOath.valid,
+    section62_6_oath_compliance_witness]
+
+/-- Countermodel: an oath that omits obedience to the Constitution is
+insufficient even when performed before the first function. -/
+def section62_6_incomplete_oath_countermodel :
+    Section62PermanentDelegateOath where
+  beginsPerformingCouncilFunctions := True
+  oathOrAffirmationTime := 0
+  firstCouncilFunctionTime := 1
+  swearsFaithfulnessToRepublic := True
+  swearsObedienceToConstitution := False
+  affirmsFaithfulnessToRepublic := False
+  affirmsObedienceToConstitution := False
+  followsSchedule2 := True
+
+theorem section62_6_incomplete_oath_is_invalid :
+    ¬ section62_6_incomplete_oath_countermodel.valid := by
+  simp [Section62PermanentDelegateOath.valid,
+    section62_6_incomplete_oath_countermodel]
 
 /-- The oath rule applies to every permanent delegate, not only one
 illustrative appointment. -/
