@@ -616,3 +616,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 35(3)(i)–(l) audit repair: added explicit wider section-level-model disclosure and clause-specific-gap statements to all four new rows; queue synchronized. Audit `b02f117d708201c9b652ae805a1146856885944e`; queue `721251230b691f27f312026ab941bc51fe6e8b45`. Prior CI failures were audit metadata validation, not Lean proof errors.
+
+
+- Section 35(3)(m)–(n): universal no-retrial rule after acquittal/conviction for the same conduct; changed-punishment rule uses explicit legal severity ordering to select the least severe prescription. Added negative countermodels and audit/queue/checker guards. Code `09c55aec1aa605ab9a3fd1910693985ddd901be6`; audit `c637983f5d8526d7c46cf10a1a24fa90d60975c6`; queue `05ba59045b488f8808b67555b7a864265732167f`; checker `a23cc84d11bf36c3502ee08f702c08adf1f5930f`. Exact-head CI pending.
