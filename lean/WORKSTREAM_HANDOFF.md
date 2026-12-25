@@ -926,3 +926,10 @@ Outstanding interpretation/application matters remain: sufficiency of a charge, 
 Section 35(1)(f) is MODELLED at source-bounded scope. The model has two independent requirements for every arrested person: release when the interests of justice permit, and reasonableness of every release condition imposed. Separate projection theorems and countermodels preserve both limbs. The audit, coverage register, remediation queue, classification guards, generator and report have been synchronized.
 
 Outstanding legal inputs: interests-of-justice criteria, permissible conditions, bail procedure, evidential assessment, remedies and case-specific application. Current baseline: 245 MODELLED / 1,375 PARTIAL / 80 UNASSESSED across all clause/text records; numbered clauses 205 MODELLED / 1,374 PARTIAL; Chapter 2 176 MODELLED / 63 PARTIAL. Run exact-head CI before proceeding.
+
+
+## Next completed tranche — Section 35(2)(a)
+
+Section 35(2)(a) is MODELLED at source-bounded scope. Every detained person, expressly including every sentenced prisoner, must be informed of the reason for detention and informed promptly. The model separately preserves reason notice and promptness, with a countermodel for a sentenced prisoner who receives late notice. The audit, coverage register, remediation queue, classification guards, generator and report have been synchronized.
+
+Outstanding legal/application inputs: adequacy of the reason, case-specific promptness, language and accessibility, proof, lawful exceptions and remedies. Current baseline: 246 MODELLED / 1,374 PARTIAL / 80 UNASSESSED overall; numbered clauses 206 MODELLED / 1,373 PARTIAL; Chapter 2 177 MODELLED / 62 PARTIAL. Run exact-head CI before proceeding.
