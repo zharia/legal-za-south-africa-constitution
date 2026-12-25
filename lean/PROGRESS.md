@@ -8476,3 +8476,6 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 
 
 - Second verification attempt compiled the new Lean proofs but correctly rejected the new MODELLED classification because the Chapter 4 status guard still listed sections 42–47 and 49–50 only. Extended the guard to include section 51. This is a classification-guard synchronization, not a waiver. Exact-head workflow [7275](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51810776478) is the next gate.
+
+
+- Third verification attempt passed Lean compilation and the chapter audit, then found the generated coverage report's top-level semantic totals had not been refreshed (the detailed chapter summary was updated, but the global table still showed 397/1,223). Corrected the table to 400 MODELLED / 1,220 PARTIAL. Exact-head report reproducibility and full CI are pending.
