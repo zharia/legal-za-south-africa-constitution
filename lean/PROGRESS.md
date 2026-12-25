@@ -7642,3 +7642,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added an explicit National Assembly reconsideration event to the Presidential Bill decision model. A Bill referred back must be reconsidered before the President can refer it to the Constitutional Court; that Court route is available only where the reservations were not fully accommodated. A fully accommodated Bill still requires presidential assent.
 - Added theorems linking reconsideration to prior presidential referral and Court referral to completed reconsideration, plus a countermodel rejecting premature Constitutional Court referral. Updated section 79 parent/4/4.1/4.2 audit and queue rows and added a checker guard.
 - Code commits: `804838d21d5ca8db418c7556d9cb57ff77bc74dd`, `53f6711ad3022dfd48d3c0a8d9f69bf1fcd903c1`; audit/queue rows synchronized; checker `e561b1a51ba58540004b775eade43ff3e7d551e2`. Exact-head CI pending.
+
+
+## Section 73(4) — NCOP introducer restriction
+
+- Added a countermodel showing that an otherwise eligible section 76(3) Bill is not validly introduced in the NCOP by an unauthorised person outside the two constitutionally listed classes: an NCOP member or an NCOP committee.
+- Updated the section 73(4) audit/queue row and strengthened the Chapter 4 checker to require the negative proof. Code `d72164a569ae7a230d86afe89bc616477976f19e`; checker `e1e52b56311dca4cc23b1757613318d4357acb5a`; audit `0a71418c491fac93e92b6e14b9269ec0cc2ed931`; queue `b978bd064a333d28697b853df51c9bcb00f980d8`. Exact-head CI pending.
