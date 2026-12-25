@@ -714,6 +714,30 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 35(3)(c) must preserve public trial and ordinary-court requirements")
+        if row["section"] == "35" and row["clause_path"] == "3.5":
+            required = {
+                "Section35AccusedTrialPresence",
+                "Section35AccusedTrialPresence.compliant",
+                "section35_3_e_every_accused_person_may_be_present_at_trial",
+                "section35_3_e_excluded_accused_countermodel",
+                "section35_3_e_presence_is_required",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(3)(e) must preserve the accused person's presence entitlement")
+        if row["section"] == "35" and row["clause_path"] == "3.6":
+            required = {
+                "Section35AccusedPractitionerChoice",
+                "Section35AccusedPractitionerChoice.compliant",
+                "section35_3_f_every_accused_person_has_practitioner_choice_representation_and_prompt_notice",
+                "section35_3_f_missing_practitioner_choice_countermodel",
+                "section35_3_f_choice_is_required",
+                "section35_3_f_missing_representation_countermodel",
+                "section35_3_f_representation_is_required",
+                "section35_3_f_late_notice_countermodel",
+                "section35_3_f_practitioner_right_notice_must_be_prompt",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(3)(f) must preserve choice, representation and prompt notice")
         if row["section"] == "35" and row["clause_path"] == "3.4":
             required = {
                 "Section35AccusedTrialDelay",
