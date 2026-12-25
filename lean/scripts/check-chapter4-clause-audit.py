@@ -137,7 +137,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/04.md")
         if row["source_file"] != "en/04.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49", "50", "51", "53", "58", "63"} or (row["section"] == "52" and row["clause_path"] in {"1", "2", "3", "4", "5"}) or (row["section"] == "55" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.2.1", "2.2.2"}) or (row["section"] == "56" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"}) or (row["section"] == "57" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.3", "2.4"}) or (row["section"] == "59" and row["clause_path"] in {"1", "1.1", "1.2", "1.2.1", "1.2.2", "2"}) or (row["section"] == "60" and row["clause_path"] in {"1", "2", "2.1", "2.1.1", "2.1.2", "2.2", "3"}) or (row["section"] == "61" and row["clause_path"] in {"1", "2.1", "2.1.1", "2.1.2", "3", "4"}) else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49", "50", "51", "53", "58", "63"} or (row["section"] == "64" and row["clause_path"] in {"6", "7"}) or (row["section"] == "52" and row["clause_path"] in {"1", "2", "3", "4", "5"}) or (row["section"] == "55" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.2.1", "2.2.2"}) or (row["section"] == "56" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"}) or (row["section"] == "57" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.3", "2.4"}) or (row["section"] == "59" and row["clause_path"] in {"1", "1.1", "1.2", "1.2.1", "1.2.2", "2"}) or (row["section"] == "60" and row["clause_path"] in {"1", "2", "2.1", "2.1.1", "2.1.2", "2.2", "3"}) or (row["section"] == "61" and row["clause_path"] in {"1", "2.1", "2.1.1", "2.1.2", "3", "4"}) else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: Chapter 4 coverage class differs from the source-bounded model status")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -359,6 +359,32 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 63(3) must universally enforce the ground and Council-rules conditions")
+        if row["section"] == "64" and row["clause_path"] == "6":
+            required = {
+                "Section64RemovalPower",
+                "Section64RemovalPower.valid",
+                "section64_6_council_may_remove_presiding_officers",
+                "section64_6_non_exercise_of_removal_power_is_compliant",
+                "section64_6_authorised_removal_witness",
+                "section64_6_authorised_removal_is_valid",
+                "section64_6_unauthorised_removal_countermodel",
+                "section64_6_unauthorised_removal_is_invalid",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 64(6) must preserve discretionary removal and authority limits")
+        if row["section"] == "64" and row["clause_path"] == "7":
+            required = {
+                "Section64AdditionalPresidingOfficers",
+                "Section64AdditionalPresidingOfficers.valid",
+                "section64_7_additional_presiding_officers_are_rule_bound",
+                "section64_7_non_exercise_of_additional_election_power_is_compliant",
+                "section64_7_rule_compliant_additional_officer_witness",
+                "section64_7_rule_compliant_additional_officer_is_valid",
+                "section64_7_election_without_rules_countermodel",
+                "section64_7_election_without_rules_is_invalid",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 64(7) must preserve delegate, rules and assistance conditions")
         if row["section"] == "65" and row["clause_path"] == "1":
             required = {
                 "Section65DecisionFramework",
