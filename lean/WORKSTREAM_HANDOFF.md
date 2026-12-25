@@ -703,3 +703,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 73(4) now has a negative proof rejecting an otherwise eligible NCOP Bill introduced by anyone other than an NCOP member or committee. Audit/queue and checker updated. Code `d72164a569ae7a230d86afe89bc616477976f19e`; checker `e1e52b56311dca4cc23b1757613318d4357acb5a`; audit `0a71418c491fac93e92b6e14b9269ec0cc2ed931`; queue `b978bd064a333d28697b853df51c9bcb00f980d8`. Exact-head CI pending.
+
+
+- Section 79 Court-referral theorem had one excess conjunction projection; corrected to apply the implication directly. Code `41a70add51a88028091a88e8aea0a68db57c73d1`; exact-head CI pending.
