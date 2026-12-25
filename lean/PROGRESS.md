@@ -8598,3 +8598,6 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 
 
 - Section 53 verification follow-up: CI passed the Lean compilation after replacing unsupported `decide` tactics, but the Chapter 4 audit guard then rejected the section 53(1)(b) row. The source audit and Lean declaration inventory have been cross-checked; all declarations referenced by the seven section 53 rows exist. The guard now reports the exact missing declaration set instead of a generic failure. A fresh exact-head run is required before this tranche can be marked verified.
+
+
+- Section 53 audit guard now passes in the fresh run: the previous generic section 53 threshold failure was resolved by the corrected source declarations and diagnostic guard. The next audit gate exposed a stale binding in section 61(2): the audit row described paragraph (b) as omitted but did not list the existing Lean source-gap record. Added the exact `Section61ParagraphBSourceRecord` declarations to that row without promoting the clause or reconstructing omitted text. Fresh CI pending.
