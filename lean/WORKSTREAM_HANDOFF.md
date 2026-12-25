@@ -607,3 +607,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 35(3)(g)–(h) audit repair: the parent and clause rows now explicitly retain disclosure of the wider fair-trial catalogue model alongside clause-specific models. Audit `7d3b0a5d8b926380524ceae06cbef6c813c8a0a2`; queue `7755d8f4610b471cc40bdcea2cc08ba1a51d2828`; exact-head CI pending. The prior failure was an audit-scope disclosure omission, not a Lean proof failure.
+
+
+- Section 35(3)(i)–(j): universal accused-person model now separates the rights to adduce and challenge evidence; a second model prohibits compelled self-incriminating evidence. Countermodels test each obligation. Audit/queue/checker updated. Code `93ae12ea8d373c747a0321680ba7fa4fe1a6893f`; audit `84687d663a6380e999f64e2b45d0bd25e0d8b5e1`; queue `75c73edfccfe2349a061e7137977d337b9ab4d7f`; checker `dd2b50552b8c87f43ac03988accc526998138b4f`. Exact-head CI pending.
