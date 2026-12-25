@@ -5891,6 +5891,42 @@ theorem section52_3_schedule3_part_a_applies
     p.speakerElectionFollowsSchedule3PartA ∧
       p.deputySpeakerElectionFollowsSchedule3PartA := h
 
+/-- Positive witness: Part A applies to both the Speaker and Deputy Speaker
+elections, as section 52(3) requires. -/
+def section52_3_schedule3_application_witness :
+    Section52Schedule3Procedure where
+  speakerElectionFollowsSchedule3PartA := True
+  deputySpeakerElectionFollowsSchedule3PartA := True
+
+theorem section52_3_schedule3_application_is_compliant :
+    section52_3_schedule3_application_witness.valid := by
+  simp [Section52Schedule3Procedure.valid,
+    section52_3_schedule3_application_witness]
+
+/-- Countermodel: omitting Part A for the Speaker election is non-compliant. -/
+def section52_3_speaker_schedule_omission_countermodel :
+    Section52Schedule3Procedure where
+  speakerElectionFollowsSchedule3PartA := False
+  deputySpeakerElectionFollowsSchedule3PartA := True
+
+theorem section52_3_speaker_schedule_omission_is_invalid :
+    ¬ section52_3_speaker_schedule_omission_countermodel.valid := by
+  simp [Section52Schedule3Procedure.valid,
+    section52_3_speaker_schedule_omission_countermodel]
+
+/-- Countermodel: omitting Part A for the Deputy Speaker election is
+non-compliant. -/
+def section52_3_deputy_schedule_omission_countermodel :
+    Section52Schedule3Procedure where
+  speakerElectionFollowsSchedule3PartA := True
+  deputySpeakerElectionFollowsSchedule3PartA := False
+
+theorem section52_3_deputy_schedule_omission_is_invalid :
+    ¬ section52_3_deputy_schedule_omission_countermodel.valid := by
+  simp [Section52Schedule3Procedure.valid,
+    section52_3_deputy_schedule_omission_countermodel]
+
+
 /-- Section 52(4): removal is by resolution, and a majority of all members
 must be present when it is adopted. -/
 structure Section52RemovalOfPresidingOfficer where
