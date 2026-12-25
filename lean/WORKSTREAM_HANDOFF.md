@@ -1291,3 +1291,6 @@ Current expected baseline: 411 MODELLED / 1,209 PARTIAL / 80 UNASSESSED overall;
 
 
 The first section 53 build rejected `by decide` for four Prop-valued validity structures. Replaced those tactics with explicit `simp` proofs unfolding the corresponding validity predicate and concrete witness. No thresholds or assumptions were changed. Rerun exact-head CI.
+
+
+The first section 53 audit pass found stale identifier spellings in the source audit, not missing Lean proofs. Corrected the references and performed an identifier-set check against `Parliament.lean`; all section 53 audit declarations now resolve. Rerun exact-head CI.
