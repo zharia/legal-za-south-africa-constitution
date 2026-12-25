@@ -7456,3 +7456,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - Exact-head whole-project Lean CI passed on `70e8094d0f5b03c688b444ed1050c4b1aa800fb8` (run `51693765161`). This verified the clause-specific universal models for accused presence; practitioner choice/representation; conditional State-funded assignment; presumption, silence and no compelled testimony; evidence participation; self-incrimination; understood trial language/conditional interpretation; non-retroactivity; double jeopardy; least-severe changed punishment; higher-court appeal/review; the universal understood-language rule for section 35 information; and the universal two-ground evidence-exclusion rule.
 - The passing head includes the Chapter 2 audit, queue and checker updates. The preceding failures were resolved as audit-scope metadata omissions; the code/proof build passed at the exact head.
+
+
+## Chapter 2 — section 37(6)(f): universal repeated detention review
+
+- Added a person-indexed repeated-review framework. For every detainee whose ten-day period since the previous review has elapsed, the model requires access to a further review and retains the associated release-if-no-longer-necessary, personal appearance, legal representation, representations and written-reasons conditions.
+- Added a countermodel in which an eligible detainee is denied the further-review route despite the other review conditions being present. Corrected the model to keep case data separate from the compliance predicate; the countermodel is now an actual non-compliant instance rather than an impossible proof-bearing record.
+- Updated the section 37(6)(f) audit/queue row and added a Chapter 2 checker guard.
+- Code: `2ef5a8c53665db4a94f90b74c2f1f5a4d3f2f0b5`; audit: `[audit commit recorded in repository history]`; queue: `c4236faaa39255a4e3dc027131d65b50d0d11e23`; checker: `fde6564126d52dca1649ee02e85ebb94aad2e6f5`. Exact-head CI pending.
