@@ -8012,3 +8012,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Corrected the checker’s final verification summary to 174/65. The preceding exact-head workflow passed all 37 Lean build targets and the repository guards, but its printed Chapter 2 summary was stale; the corrected checker requires a new exact-head run.
 - The documented overall inventory remains 243 MODELLED, 1,377 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 203 MODELLED and 1,376 PARTIAL across 1,579 numbered clauses; 1,376 numbered remediation entries. These aggregate figures must continue to be reconciled against generated output.
 - This is a reporting correction, not a change to the underlying legal model. The source-bounded Section 35(1)(a)–(c) work remains as documented above.
+
+
+## 25 December 2026 — Section 35(1)(e): first-appearance outcomes
+
+- Promoted section 35(1)(e) to MODELLED at source-bounded clause scope. The existing Lean structure quantifies over every person arrested for an alleged offence and conditions the duty on that person's first court appearance. At that event, at least one of three outcomes must hold: the person is charged, informed of the reason for continued detention, or released.
+- The formalisation retains the three alternatives as a disjunction rather than collapsing them into a generic "outcome" flag. A countermodel rejects the case in which all three are absent. A separate boundary witness confirms that this particular first-appearance duty is not triggered before an appearance occurs.
+- The model does not decide whether a charge is legally sufficient, whether reasons adequately explain continued detention, what constitutes the first court appearance in a contested procedural setting, or which remedy follows a breach. Those remain explicit legal/factual inputs.
+- Synchronized the Chapter 2 audit, clause coverage register, remediation queue, Chapter 2 classifier, global coverage guard, coverage generator and generated report.
+- New inventory: 244 MODELLED, 1,376 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 204 MODELLED and 1,375 PARTIAL across 1,579 numbered clauses; 1,375 numbered remediation entries. Chapter 2: 175 MODELLED and 64 PARTIAL across 239 source records.
+- Exact-head CI is required to verify the updated model inventory and reproducible report.
