@@ -9276,6 +9276,21 @@ theorem section69_1_c_every_compulsion_has_target_prior_requirement_and_legal_ba
         c.authorisedByCouncilRulesAndOrders event) :=
   h event hinvoked
 
+/-- Positive witness: a person is compelled to comply with an existing
+summons under an express national-legislation basis. -/
+def section69_1_c_lawful_compulsion_witness :
+    Section69UniversalCompulsion Unit where
+  compulsionInvoked := fun _ => True
+  targetIsPersonOrInstitution := fun _ => True
+  enforcesSummonsOrReportRequirement := fun _ => True
+  authorisedByNationalLegislation := fun _ => True
+  authorisedByCouncilRulesAndOrders := fun _ => False
+
+theorem section69_1_c_lawful_compulsion_witness_is_compliant :
+    section69_1_c_lawful_compulsion_witness.compliant := by
+  intro event hInvoked
+  exact ⟨True.intro, True.intro, Or.inl True.intro⟩
+
 def section69_1_c_compulsion_without_legal_basis_countermodel :
     Section69UniversalCompulsion Unit where
   compulsionInvoked := fun _ => True
