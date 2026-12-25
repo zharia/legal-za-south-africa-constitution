@@ -468,6 +468,20 @@ def main() -> None:
                 }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 76 must condition presidential assent on the completed House route or permitted fallback")
+        if row["section"] == "75" and row["clause_path"] in {"1", "1.1", "1.1.1", "1.1.2", "1.1.3", "1.2", "1.3", "1.3.1", "1.3.2", "1.4"}:
+            required = {
+                "Section75OrdinaryBillProcess",
+                "Section75OrdinaryBillProcess.valid",
+                "section75_route_excludes_sections74_and76",
+                "section75_assembly_passage_requires_ncop_referral",
+                "section75_section76_bill_wrongly_routed_countermodel",
+                "section75_section76_bill_cannot_use_section75_route",
+                "section75_missing_ncop_referral_countermodel",
+                "section75_missing_ncop_referral_is_noncompliant",
+                "section75_reconsideration_takes_ncop_amendments_into_account",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 75(1) must exclude sections 74/76 routes and require NCOP referral")
         if row["section"] == "75" and row["clause_path"] in {"2", "2.1", "2.2", "2.3"}:
             required = {
                 "Section75CouncilVote.quorumSatisfied",
