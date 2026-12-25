@@ -1053,6 +1053,15 @@ def main() -> None:
                 "section46_above_maximum_is_not_valid",
                 "section46_1_elected_membership_is_required",
                 "section46_1_missing_elected_members_countermodel",
+                "section46_1_prescribed_system_is_required",
+                "section46_1_missing_prescribed_system_countermodel",
+                "section46_1_common_voters_roll_is_required",
+                "section46_1_wrong_voters_roll_countermodel",
+                "section46_1_minimum_voting_age_must_be_18",
+                "section46_1_wrong_voting_age_countermodel",
+                "section46_1_general_proportionality_is_required",
+                "section46_1_nonproportional_system_countermodel",
+                "section46_1_missing_elected_members_countermodel",
                 "section46_1_minimum_boundary_witness",
                 "section46_1_minimum_boundary_is_valid",
                 "section46_1_maximum_boundary_witness",
@@ -1060,6 +1069,15 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 46(1) must preserve each electoral condition and both permitted membership boundaries")
+        if row["section"] == "46" and row["clause_path"] in {"1.1", "1.2", "1.3", "1.4"}:
+            required_by_clause = {
+                "1.1": {"section46_1_electoral_system_prescribed_by_national_legislation", "section46_1_prescribed_system_is_required", "section46_1_missing_prescribed_system_countermodel"},
+                "1.2": {"section46_1_electoral_system_based_on_national_common_voters_roll", "section46_1_common_voters_roll_is_required", "section46_1_wrong_voters_roll_countermodel"},
+                "1.3": {"section46_1_minimum_voting_age_is_18", "section46_1_minimum_voting_age_must_be_18", "section46_1_wrong_voting_age_countermodel"},
+                "1.4": {"section46_1_electoral_system_generally_proportional", "section46_1_general_proportionality_is_required", "section46_1_nonproportional_system_countermodel"},
+            }
+            if not required_by_clause[row["clause_path"]].issubset(set(declarations)):
+                fail(f"line {line}: section 46 electoral-system paragraph lacks its distinct rule and omission witness")
         if row["section"] == "46" and row["clause_path"] == "2":
             required = {
                 "Section46MembershipDeterminationFormula",
