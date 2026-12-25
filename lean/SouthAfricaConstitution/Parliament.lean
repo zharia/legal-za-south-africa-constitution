@@ -10193,9 +10193,9 @@ def section71_1_a_protected_person_speech_witness :
 
 theorem section71_1_a_protected_person_speech_witness_is_compliant :
     section71_1_a_protected_person_speech_witness.compliant := by
-  intro person hProtected
   constructor
-  · trivial
+  · intro person hProtected
+    trivial
   constructor
   · intro person material hProtected' hMaterial
     exact ⟨trivial, trivial, trivial⟩
