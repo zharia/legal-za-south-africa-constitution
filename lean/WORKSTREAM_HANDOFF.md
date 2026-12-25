@@ -963,3 +963,10 @@ Audit, coverage register, remediation queue, classification guards, generator an
 Sections 35(3)(a) and 35(3)(b) are MODELLED at source-bounded scope. Section 35(3)(a) requires charge notice with sufficient detail to answer the charge, with separate countermodels for no notice and insufficient detail. Section 35(3)(b) requires both adequate time and adequate facilities to prepare a defence, with independent countermodels for each omitted limb. Audit, coverage, remediation queue, classification guards, generator and report are synchronized.
 
 Outstanding legal/application inputs: the sufficiency of particulars in a given charge, case complexity, disclosure, access to evidence, resources, prejudice and remedies. Current baseline: 257 MODELLED / 1,363 PARTIAL / 80 UNASSESSED overall; numbered clauses 217 MODELLED / 1,362 PARTIAL; Chapter 2 188 MODELLED / 51 PARTIAL. Run exact-head CI before proceeding.
+
+
+## Next completed tranche — Sections 35(3)(c)–(e)
+
+Sections 35(3)(c), (d) and (e) are MODELLED at source-bounded scope. Public-trial protection retains both publicness and ordinary-court requirements, with a countermodel for each. Trial without unreasonable delay is split into beginning and conclusion, with separate countermodels. Presence at trial has a direct universal projection and exclusion countermodel.
+
+The audit, source register, remediation queue, classification guards, generator and report are synchronized. Outstanding legal/application inputs include open-justice scope, lawful closed proceedings, ordinary-court meaning, delay attribution and reasonableness, waiver and trial-in-absence rules, remedies and fact-specific application. Current baseline: 260 MODELLED / 1,360 PARTIAL / 80 UNASSESSED overall; numbered clauses 220 MODELLED / 1,359 PARTIAL; Chapter 2 191 MODELLED / 48 PARTIAL. Run exact-head CI before proceeding.
