@@ -8113,3 +8113,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Current inventory: 266 MODELLED, 1,354 PARTIAL and 80 UNASSESSED across 1,700 clause/text records. The 1,579 numbered provisions comprise 226 MODELLED and 1,353 PARTIAL; the 121 standalone unnumbered text records comprise 40 MODELLED, one PARTIAL and 80 UNASSESSED. The remediation queue contains 1,353 numbered PARTIAL entries. Chapter 2: 197 MODELLED and 42 PARTIAL across 239 source records.
 - The exact-head run for the preceding section 35(3)(j) increment compiled all 37 Lean targets but exposed the next stale Chapter 2 expected-class guard: section 35(3)(k) was already semantically modelled but not admitted to the classification allowlist. The new (k) boundary proof and guard updates are now committed; exact-head CI remains pending.
 - Interpreter competence, completeness/quality, practicability in a particular case, costs, remedies, precedent and factual application remain external legal/evidential questions.
+
+
+## 25 December 2026 — Section 35(3)(j)–(k) exact-head verification
+
+- Exact-head workflow [6931](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51766454869) passed on the integrated head. All 37 Lean targets compiled; Chapter 2 validated all 239 source records (197 MODELLED, 42 PARTIAL); the global source register, amendment/source guards, clause coverage report and exact remediation-queue parity passed.
+- The generated coverage report is reproducible. The remediation queue contains exactly 1,353 numbered PARTIAL provisions, matching the clause audits.
+- The source register retains exact source wording; the generated narrative and totals now agree with the chapter audits. All classifications remain HISTORICAL_SOURCE_ONLY.
+- Current inventory remains 266 MODELLED / 1,354 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; 226 MODELLED / 1,353 PARTIAL across 1,579 numbered provisions; 121 standalone unnumbered records (40 MODELLED, one PARTIAL, 80 UNASSESSED). Chapter 2: 197 MODELLED / 42 PARTIAL.
