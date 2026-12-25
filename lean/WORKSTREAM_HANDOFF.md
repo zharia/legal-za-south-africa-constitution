@@ -842,3 +842,18 @@ Five category-specific projections now tie each Section 38(1) standing basis to 
 
 
 - Section 73(5): added negative witnesses for both required referrals—Assembly to NCOP when Council consideration is required, and NCOP to Assembly after Council passage. Checker, audit and queue updated. Code `836b83cb19cdbe4bbf16af1ff4754500409fdb9d`; checker `c189ddfe6025d9715be8de533c8668cc964a72c7`; audit `54808b7aebc777588a33621b5adb525bbe9fc6df`; queue `b29da6b976c47d507feacb33ef97ff6f0e741c09`. Exact-head CI pending.
+
+
+## Current continuation — 25 December 2026
+
+Continue directly on `master`; no branch or PR. The latest tranche has extended the source-bounded Section 37 model and reconciled the ledgers:
+
+- Section 37(1)(a)–(b): qualifying threat and necessity are MODELLED for each actual declaration.
+- Section 37(3)(a)–(c): declaration, extension and consequential legislation/action review are independently MODELLED, with universal competent-court projections and omission countermodels.
+- Section 37(4)(a), (b)(i)–(iii): strict necessity, international-law consistency, subsection (5) conformity and prompt Gazette publication are independently MODELLED for every derogating consequential law.
+- Section 37(5)(a)–(c): indemnity for unlawful acts, derogation from section 37 and derogation from protected non-derogable extents are independently prohibited and countermodel-tested.
+- Section 37(6) and (8): the eight detention safeguards and international-conflict/IHL exception are MODELLED at source-bounded scope.
+
+Current inventory after the ledger reconciliation: 236 MODELLED / 1,384 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; 196 MODELLED / 1,383 PARTIAL across 1,579 numbered clauses; 1,383 numbered PARTIAL remediation rows. Chapter 2: 167 MODELLED / 72 PARTIAL across 239 source records. Do not revert to the earlier 225/1,395, 229/1,391 or 185/1,394 baselines.
+
+Run 51752827685 compiled Lean but failed the audit guard because the guard expected the now-proved Section 37(3) rows to be MODELLED. That mismatch and the additional Section 37(4)–(5) classifications have now been reconciled across audit, source register, queue, report generator and generated report. Run exact-head CI now. Fix any actual Lean, source-index, generated-report reproducibility or validator defects; do not promote other PARTIAL rows merely to satisfy a guard. Continue in canonical Chapter 2 order, then the remaining constitutional chapters, and preserve HISTORICAL_SOURCE_ONLY wherever current-law reconciliation or independent legal review remains outstanding.
