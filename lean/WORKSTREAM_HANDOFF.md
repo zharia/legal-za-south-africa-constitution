@@ -1084,3 +1084,8 @@ Section 3(1)–(3) is now MODELLED at source-bounded textual scope. The five sec
 Current baseline: 300 MODELLED / 1,320 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; 260 MODELLED / 1,319 PARTIAL numbered clauses; 1,319 numbered remediation entries. Chapter 1 has 10 MODELLED / 14 PARTIAL; all classifications remain HISTORICAL_SOURCE_ONLY.
 
 Next in source order is section 6. Do not promote its records merely because declarations exist: the Eighteenth Amendment commencement/erratum issue affects the current official-language catalogue and the former sign-language limb. Reconcile that source history first, then audit each section 6 rule and its amendment-specific proof. Exact-head CI is required for the section 3 tranche. Later chapters, schedules, current-law reconciliation, precedent integration and independent legal review remain open.
+
+
+## CI correction — 25 December 2026
+
+The first exact-head run after section 3 classification compiled Lean and passed all source/chapter/manifest/ontology/amendment checks. Its sole failure was a stale hard-coded aggregate in the coverage-report generator's final interpretation paragraph (1,347 PARTIAL / 232 MODELLED). The canonical register and report totals are 1,319 PARTIAL / 260 MODELLED. The generator has been corrected; rerun exact-head CI to establish reproducibility.
