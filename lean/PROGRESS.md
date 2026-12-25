@@ -8432,3 +8432,12 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Section 49 remains HISTORICAL_SOURCE_ONLY. Calendar computation, section 190 period, legal effect of court orders, overlapping triggers and actual election administration remain external.
 - Exact-head workflow [7245](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51807726855) is pending for the audit/report synchronization.
 - Next canonical unit: section 50 (dissolution of the National Assembly).
+
+
+## 25 December 2026 — Section 49 exact-head verification passed; section 50 active
+
+- Exact-head workflow [7245](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51807726855) passed: all 37 Lean targets; all fourteen chapter audits; Chapter 4 320-row audit at 63 MODELLED / 257 PARTIAL; reproducible coverage report; and exact remediation-queue parity at 1,228 PARTIAL provisions.
+- Section 49's four numbered records are now a verified MODELLED tranche at source-bounded scope. All remain HISTORICAL_SOURCE_ONLY.
+- Began section 50. Added a positive majority-after-three-years witness and an omission countermodel for the President's mandatory dissolution duty. Added a refined 30-day clock model for the Acting President, with exact thirtieth-day and twenty-ninth-day witnesses and an omission countermodel after the trigger. Added an integrated Section50Complete structure preserving the distinct subsection (1) and (2) routes.
+- Exact-head workflow [7247](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51807893313) is pending for the section 50 additions. The six section 50 audit records remain PARTIAL until the proofs pass and the clause audit/source register/queue/guards are reconciled.
+- Current verified inventory before section 50 promotion: 391 MODELLED / 1,229 PARTIAL / 80 UNASSESSED overall; 351 MODELLED / 1,228 PARTIAL numbered; Chapter 4 63 MODELLED / 257 PARTIAL; queue 1,228.
