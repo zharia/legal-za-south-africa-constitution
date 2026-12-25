@@ -7119,6 +7119,68 @@ theorem section58_3_remuneration_direct_charge (r : Section58MemberRemuneration)
     (h : r.valid) (hp : r.salariesAllowancesOrBenefitsPayable) :
     r.directChargeAgainstNationalRevenueFund := h hp
 
+/-- Positive witness: every individual in the three named classes has
+qualified speech freedom in both Assembly and committee proceedings. -/
+def section58_universal_speech_witness :
+    Section58UniversalSpeechEntitlement Unit where
+  classes :=
+    { isCabinetMember := fun _ => True
+      isDeputyMinister := fun _ => True
+      isAssemblyMember := fun _ => True }
+  freedomInAssembly := fun _ => True
+  freedomInCommittees := fun _ => True
+  subjectToRulesAndOrders := fun _ => True
+
+theorem section58_universal_speech_witness_is_compliant :
+    section58_universal_speech_witness.compliant := by
+  simp [Section58UniversalSpeechEntitlement.compliant,
+    Section58ProtectedClasses.protected, section58_universal_speech_witness]
+
+/-- Positive witness: each protected person receives all three immunity
+categories for primary parliamentary material and causally resulting
+revelations. The three source routes remain distinct. -/
+def section58_universal_causal_immunity_witness :
+    Section58UniversalCausalImmunity Unit Bool where
+  classes :=
+    { isCabinetMember := fun _ => True
+      isDeputyMinister := fun _ => True
+      isAssemblyMember := fun _ => True }
+  saidInAssemblyOrCommittee := fun _ => True
+  producedBeforeAssemblyOrCommittee := fun _ => True
+  submittedToAssemblyOrCommittee := fun _ => True
+  revealedAsResultOf := fun _ _ => True
+  immuneFromCivilOrCriminalProceedings := fun _ _ => True
+  immuneFromArrestOrImprisonment := fun _ _ => True
+  immuneFromDamages := fun _ _ => True
+
+theorem section58_universal_causal_immunity_witness_is_compliant :
+    section58_universal_causal_immunity_witness.compliant := by
+  simp [Section58UniversalCausalImmunity.compliant,
+    Section58UniversalCausalImmunity.protectedMaterial,
+    Section58ProtectedClasses.protected,
+    section58_universal_causal_immunity_witness]
+
+/-- Positive witness for the permissive national-legislation power to
+prescribe additional privileges and immunities. -/
+def section58_2_additional_privileges_witness : Section58AdditionalPrivileges where
+  nationalLegislationMayPrescribeOtherPrivilegesAndImmunities := True
+
+theorem section58_2_additional_privileges_witness_is_valid :
+    section58_2_additional_privileges_witness.valid := by
+  simp [Section58AdditionalPrivileges.valid,
+    section58_2_additional_privileges_witness]
+
+/-- Positive witness for the direct-charge treatment of remuneration
+payable to Assembly members. -/
+def section58_3_member_remuneration_witness : Section58MemberRemuneration where
+  salariesAllowancesOrBenefitsPayable := True
+  directChargeAgainstNationalRevenueFund := True
+
+theorem section58_3_member_remuneration_witness_is_valid :
+    section58_3_member_remuneration_witness.valid := by
+  simp [Section58MemberRemuneration.valid,
+    section58_3_member_remuneration_witness]
+
 structure Section59PublicInvolvement where
   mustFacilitatePublicInvolvement : Prop
   legislativeAndOtherAssemblyProcesses : Prop
