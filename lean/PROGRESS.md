@@ -8694,3 +8694,6 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Promoted section 64(6) and (7) to MODELLED; updated the Chapter 4 audit, coverage register, remediation queue, exact-declaration guards, global semantic guard, coverage generator and report.
 - Expected inventory: Chapter 4 136 MODELLED / 184 PARTIAL across 320 numbered clauses; global 464 MODELLED / 1,156 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; remediation queue 1155 entries.
 - Section 63 is awaiting corrected exact-head CI after two audit guard/reference failures; section 64(6)–(7) is also awaiting CI. All remain HISTORICAL_SOURCE_ONLY.
+
+
+- CI correction: the section 63(1) guard itself retained the earlier mistaken witness name even after the audit register had been corrected. Updated the guard to the actual Lean declaration `section63_1_sitting_schedule_exercise_witness`. The failure was declaration-name parity only; rerun exact-head CI.
