@@ -55,7 +55,7 @@ The repository-wide conceptual vocabulary is defined in [`../ontology/CORE_ONTOL
 - `CHAPTER1_CLAUSE_AUDIT.tsv`: clause-by-clause Chapter 1 source mapping, model links and limitations.
 - `CHAPTER2_CLAUSE_AUDIT.tsv`: 250 Bill of Rights source records linked to section-level model declarations; all are explicitly PARTIAL.
 - `CHAPTER3_CLAUSE_AUDIT.tsv`: clause-by-clause Chapter 3 source mapping, model links and limitations.
-- `CHAPTER4_CLAUSE_AUDIT.tsv`: 320 numbered Chapter 4 source records linked to Parliament-model declarations; all remain PARTIAL and historical-source-only.
+- `CHAPTER4_CLAUSE_AUDIT.tsv`: 320 numbered Chapter 4 source records; sections 42–45 are MODELLED (39 records), while sections 46–82 remain PARTIAL (281 records), all historical-source-only.
 - `CHAPTER5_CLAUSE_AUDIT.tsv`: 97 numbered Chapter 5 source records linked to Executive-model declarations; all remain PARTIAL and historical-source-only.
 - `CHAPTER6_CLAUSE_AUDIT.tsv`: 288 numbered Chapter 6 source records linked to Provinces-model declarations; all remain PARTIAL and historical-source-only.
 - `CHAPTER12_CLAUSE_AUDIT.tsv`: clause-by-clause Chapter 12 source mapping, model links and limitations.
