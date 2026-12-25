@@ -2639,7 +2639,16 @@ def section44_3_reasonably_necessary_only_witness :
   treatedForAllPurposesAsSchedule4Legislation := True
 
 theorem section44_3_reasonably_necessary_alternative_is_sufficient :
-    section44_3_reasonably_necessary_only_witness.valid := by decide
+    section44_3_reasonably_necessary_only_witness.valid := by
+  constructor
+  · exact True.intro
+  · constructor
+    · intro _
+      exact True.intro
+    · constructor
+      · intro hBasis
+        cases hBasis
+      · exact True.intro
 
 /-- Section 44(3) boundary witness: incidence alone is sufficient; reasonable
 necessity is not a cumulative requirement. -/
@@ -2652,7 +2661,16 @@ def section44_3_incidental_only_witness :
   treatedForAllPurposesAsSchedule4Legislation := True
 
 theorem section44_3_incidental_alternative_is_sufficient :
-    section44_3_incidental_only_witness.valid := by decide
+    section44_3_incidental_only_witness.valid := by
+  constructor
+  · exact True.intro
+  · constructor
+    · intro hBasis
+      cases hBasis
+    · constructor
+      · intro _
+        exact True.intro
+      · exact True.intro
 
 /-- Section 44(4) is triggered by exercise of legislative authority; it does
 not impose its exercise-specific conditions where no exercise occurs. -/
