@@ -7378,3 +7378,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Section 35(3)(f) is guarded as three distinct obligations for every accused person: ability to choose a legal practitioner, ability to be represented, and prompt notice of the right. Separate countermodels reject denial of choice, denial of representation and late notice. The unconditional choice/representation right remains distinct from conditional State-funded assignment under paragraph (g).
 - Synchronized both clause audit and remediation-queue rows and extended the Chapter 2 checker so these proof anchors cannot silently disappear. Existing Lean declarations were already present; this increment makes their coverage enforceable by CI.
 - Checker: `5f756fbc816f82fae414fae5326d6db01be4947f`; queue: `6d0a6914060186427bd09680919bcdc695e76b32`. Exact-head CI pending.
+
+
+## Chapter 2 — section 35(3)(g): conditional State-funded legal assistance
+
+- Added a dedicated person-indexed model rather than relying solely on the combined general legal-assistance record. For every accused person, where substantial injustice would otherwise result, three distinct State duties are mandatory: assign a legal practitioner, bear the assignment expense, and inform the accused promptly of the conditional right.
+- Added separate countermodels for failure to assign, failure to fund, and late notice. A positive no-trigger witness confirms that subsection (3)(g) does not require State assignment or notice where its substantial-injustice condition is absent. This is kept distinct from the unconditional practitioner-choice/representation right in subsection (3)(f).
+- Updated section 35(3) and (3)(g) audit/queue rows and added checker guards for the new declaration and proof anchors.
+- Code: `37edbd94a2ae376402fdaab8746d23822c06f944`; audit: `c07d723d15b37dbc5ee8fbd2cfb224b7238dd8d9`; queue: `e462e2ed94c5dd280e832890c7dfde71001d054f`; checker: `eb430f51c1c14364978846f6010ef35f0f66b696`. Exact-head CI pending.
