@@ -2111,7 +2111,7 @@ def section37_2_over_21_day_declaration_countermodel :
 theorem section37_2_over_21_day_declaration_is_invalid :
     ¬ section37_2_over_21_day_declaration_countermodel.compliant := by
   simp [Section37UniversalEmergencyDeclarations.compliant,
-    EmergencyDeclaration.valid,
+    EmergencyDeclaration.valid, initialEmergencyMaximumDays,
     section37_2_over_21_day_declaration_countermodel]
 
 theorem section37_2_a_every_consequential_measure_is_prospective
