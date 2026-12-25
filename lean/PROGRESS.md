@@ -7399,3 +7399,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The first audit run after adding the new person-indexed models failed the generic Chapter 2 scope guard: the parent section 35(3) and the (g)/(h) rows did not explicitly disclose that the wider fair-trial catalogue model remains in place alongside the new clause-specific models. Added that scope disclosure and synchronized all three queue rows. No Lean theorem or model semantics changed.
 - Audit: `7d3b0a5d8b926380524ceae06cbef6c813c8a0a2`; queue: `7755d8f4610b471cc40bdcea2cc08ba1a51d2828`. The preceding runs are failures; exact-head CI pending.
+
+
+## Chapter 2 — section 35(3)(i)–(j): evidence participation and self-incrimination
+
+- Added a universal accused-person evidence-participation model with two independently represented rights: adducing evidence and challenging evidence. Separate countermodels reject denial of either limb.
+- Added a universal self-incrimination model prohibiting compulsion of an accused person to give self-incriminating evidence, with a countermodel that rejects a compelled case.
+- Updated the section 35(3), (i) and (j) audit/queue rows and added Chapter 2 checker guards for the model and proof anchors. Evidentiary procedure, disclosure, admissibility, compulsion doctrine, derivative use, remedies and factual application remain open legal inputs.
+- Code: `93ae12ea8d373c747a0321680ba7fa4fe1a6893f`; audit: `84687d663a6380e999f64e2b45d0bd25e0d8b5e1`; queue: `75c73edfccfe2349a061e7137977d337b9ab4d7f`; checker: `dd2b50552b8c87f43ac03988accc526998138b4f`. Exact-head CI pending.
