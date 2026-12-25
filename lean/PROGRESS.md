@@ -7803,3 +7803,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a theorem that any passed tied question necessarily includes the presiding delegate's deciding vote. Added a countermodel where the vote is tied and recorded as favourable but no casting vote is exercised; the model rejects passage.
 - Updated the clause 75(2)(c) audit and remediation queue, and strengthened the Chapter 4 validator to require the theorem and countermodel. Code `f9c41f226a293b7cc01d3c922db26f4483ebfba0`; checker `f8b00e87bfd0744c2cb24d00fb3492cd42b4627e`; audit `ede6daafe740a11a130757b1c8f898cd03105acb`; queue `e2a565d9f4e50360129b74cba8c56e3322f0de55`. Exact-head CI pending.
 - Actual presiding delegate identity, meeting record and vote evidence remain external; the proof is limited to the constitutional rule encoded in the model.
+
+
+## 25 December 2026 — Section 35(2)(f) visitor-category formalisation
+
+- Continued through the next incompletely traced child provisions in source order: section 35(2)(f)(i)–(iv). The parent model already quantified over all four visitor categories and required both communication and visitation, but the child audit rows did not expose category-specific proof anchors.
+- Added four direct Lean theorems, one for each protected relationship: spouse or partner; next of kin; chosen religious counsellor; chosen medical practitioner. Each theorem preserves the source's conditional wording by requiring evidence that the relationship exists for the detained person.
+- Linked each child audit row and remediation entry to its own category constructor, direct theorem, parent universal rule and no-visitor boundary witness. Strengthened the Chapter 2 checker to require those anchors independently.
+- The model does not infer that any particular detainee has any of the four relationships. The existence of a relationship and the practical/reasonable-time application of access remain factual and interpretive inputs. All four rows remain PARTIAL / OPEN / HISTORICAL_SOURCE_ONLY pending broader legal and current-law review.
+- Exact-head CI is required before treating this tranche as verified.
