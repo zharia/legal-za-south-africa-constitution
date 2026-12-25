@@ -8547,3 +8547,13 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Exact declaration-reference check: all section 55 Lean identifiers in the audit resolve. Remediation queue now has 1,200 PARTIAL entries. Expected inventory: 419 MODELLED / 1,201 PARTIAL / 80 UNASSESSED across 1,700 records; 355 MODELLED / 1,224 PARTIAL numbered clauses; Chapter 4 91 MODELLED / 229 PARTIAL across 320 rows.
 - Limits remain explicit: no definition of money Bill is inferred; institutional classification, mechanism adequacy, oversight intensity, enforcement, doctrine, factual compliance and legal currency remain external. All records remain HISTORICAL_SOURCE_ONLY. Exact-head CI is pending.
 - Next target: section 56 (Evidence or information before National Assembly).
+
+
+- Section 55 exact-head workflow 7331 passed: 37 Lean targets, Chapter 4 source/audit checks, reproducible coverage report and exact remediation-queue parity. Its first successful log still printed the prior static Chapter 4 summary (76/244); corrected the validator output to 96/224 after the section 56 tranche was added.
+
+## 25 December 2026 — Section 56 (Evidence and information)
+
+- Added positive witnesses for both summons alternatives (evidence on oath/affirmation and document production), lawful compulsion, all three submission types and a universal open-domain compliant instance.
+- Added a countermodel proving that a lawful basis alone does not suffice: compulsion must also enforce a paragraph (a) summons or paragraph (b) reporting requirement. Retained the existing unauthorised-compulsion countermodel and person/institution-specific universal theorems.
+- Promoted all five numbered section 56 records (parent and paragraphs (a)–(d)) to MODELLED. Updated Chapter 4 audit, canonical coverage, remediation queue, validator guards, global coverage guard, generator and report. Exact identifier check is pending/next.
+- Expected inventory: 424 MODELLED / 1,196 PARTIAL / 80 UNASSESSED across 1,700 records; 360 MODELLED / 1,219 PARTIAL numbered clauses; Chapter 4 96 MODELLED / 224 PARTIAL across 320 audit rows; 1,195 PARTIAL remediation entries. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI is running.
