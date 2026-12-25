@@ -8847,6 +8847,63 @@ theorem section68_1_b_money_bills_are_never_initiated_or_prepared
   · intro hMayPrepare
     exact (hRoutes.2.mp hMayPrepare) hMoney
 
+/-- Positive witness for the Schedule 4 route: non-money legislation
+may be initiated and prepared. -/
+def section68_1_b_schedule4_witness :
+    Section68UniversalInitiationPreparation Unit where
+  schedule4Legislation := fun _ => True
+  otherSection76_3Legislation := fun _ => False
+  moneyBill := fun _ => False
+  mayInitiate := fun _ => True
+  mayPrepare := fun _ => True
+
+theorem section68_1_b_schedule4_witness_is_compliant :
+    section68_1_b_schedule4_witness.compliant := by
+  simp [Section68UniversalInitiationPreparation.compliant,
+    section68_1_b_schedule4_witness]
+
+/-- Positive witness for the other section 76(3) route. -/
+def section68_1_b_section76_3_witness :
+    Section68UniversalInitiationPreparation Unit where
+  schedule4Legislation := fun _ => False
+  otherSection76_3Legislation := fun _ => True
+  moneyBill := fun _ => False
+  mayInitiate := fun _ => True
+  mayPrepare := fun _ => True
+
+theorem section68_1_b_section76_3_witness_is_compliant :
+    section68_1_b_section76_3_witness.compliant := by
+  simp [Section68UniversalInitiationPreparation.compliant,
+    section68_1_b_section76_3_witness]
+
+/-- Countermodel: a money Bill cannot be initiated on the Schedule 4 route. -/
+def section68_1_b_money_bill_initiation_countermodel :
+    Section68UniversalInitiationPreparation Unit where
+  schedule4Legislation := fun _ => True
+  otherSection76_3Legislation := fun _ => False
+  moneyBill := fun _ => True
+  mayInitiate := fun _ => True
+  mayPrepare := fun _ => False
+
+theorem section68_1_b_money_bill_initiation_is_forbidden :
+    ¬ section68_1_b_money_bill_initiation_countermodel.compliant := by
+  simp [Section68UniversalInitiationPreparation.compliant,
+    section68_1_b_money_bill_initiation_countermodel]
+
+/-- Countermodel: a money Bill cannot be prepared on the section 76(3) route. -/
+def section68_1_b_money_bill_preparation_countermodel :
+    Section68UniversalInitiationPreparation Unit where
+  schedule4Legislation := fun _ => False
+  otherSection76_3Legislation := fun _ => True
+  moneyBill := fun _ => True
+  mayInitiate := fun _ => False
+  mayPrepare := fun _ => True
+
+theorem section68_1_b_money_bill_preparation_is_forbidden :
+    ¬ section68_1_b_money_bill_preparation_countermodel.compliant := by
+  simp [Section68UniversalInitiationPreparation.compliant,
+    section68_1_b_money_bill_preparation_countermodel]
+
 /-- The word "may" grants authority; it does not require the Council to
 exercise every available legislative power on every eligible instrument. -/
 structure Section68PowerExercise (Legislation : Type) where
