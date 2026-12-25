@@ -8093,3 +8093,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Synchronized the Chapter 2 audit, source register, remediation queue, classification guards, coverage generator and report.
 - New inventory: 260 MODELLED, 1,360 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 220 MODELLED and 1,359 PARTIAL across 1,579 numbered clauses; 1,359 numbered remediation entries. Chapter 2: 191 MODELLED and 48 PARTIAL across 239 source records.
 - Open legal/application inputs: scope of open justice, permissible closed proceedings, meaning of ordinary court, delay attribution and reasonableness, trial-in-absence exceptions, waiver, remedies and factual application. Exact-head CI is required.
+
+
+## 25 December 2026 — Section 35(3)(j) and audit-guard reconciliation
+
+- Completed the clause-specific model for section 35(3)(j), the protection against being compelled to give self-incriminating evidence. The model is person-indexed and universal over accused persons; it has a countermodel rejecting compelled self-incrimination and a compliant boundary witness demonstrating that the prohibition does not, by itself, prohibit all voluntary testimony.
+- Added `section35_3_j_no_compulsion_boundary_witness` and `section35_3_j_no_compulsion_boundary_witness_is_compliant` to `Rights/Detailed.lean`; updated the clause audit, source register, remediation queue, Chapter 2 expected-class/declaration guards, global coverage baseline, report generator and report.
+- Reconciled a stale Chapter 2 expected-class guard: sections 35(3)(h) and (i) were already MODELLED but omitted from the checker allowlist. Added the missing section 35(3)(h)–(j) entries; this is an audit-guard correction, not a change to the legal model.
+- Current inventory: 265 MODELLED, 1,355 PARTIAL and 80 UNASSESSED across 1,700 clause/text records. The 1,579 numbered provisions comprise 225 MODELLED and 1,354 PARTIAL; the 121 standalone unnumbered text records comprise 40 MODELLED, one PARTIAL and 80 UNASSESSED. The remediation queue contains 1,354 numbered PARTIAL entries. Chapter 2: 196 MODELLED and 43 PARTIAL across 239 source records.
+- The immediately preceding exact-head run compiled all 37 Lean targets but failed the Chapter 2 audit-classification guard because the expected-class allowlist lagged the already-modelled 35(3)(h)–(i) rows. The guard has been corrected and section 35(3)(j) has since been added. A fresh exact-head CI run is required; do not call this tranche verified until it passes.
+- Remaining section 35(3)(j) matters—derivative use, privilege doctrine, exceptions, remedies, precedent and factual application—remain explicit external legal questions, not silently inferred by this model.
