@@ -7812,3 +7812,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Linked each child audit row and remediation entry to its own category constructor, direct theorem, parent universal rule and no-visitor boundary witness. Strengthened the Chapter 2 checker to require those anchors independently.
 - The model does not infer that any particular detainee has any of the four relationships. The existence of a relationship and the practical/reasonable-time application of access remain factual and interpretive inputs. All four rows remain PARTIAL / OPEN / HISTORICAL_SOURCE_ONLY pending broader legal and current-law review.
 - Exact-head CI is required before treating this tranche as verified.
+
+
+## 25 December 2026 — Section 36(1)(a)–(e) factor-by-factor proof traceability
+
+- Continued in source order through the five considerations expressly listed in section 36(1)(a)–(e). The model already had an open-ended factor type and a conditional relevance rule, but the audit rows did not expose a direct proof for each named factor.
+- Added five direct Lean projections: nature of the right; importance of the purpose; nature and extent of the limitation; relationship between limitation and purpose; and less restrictive means. Each theorem requires the factor to be identified as relevant in the particular case, then proves that a permitted assessment includes it.
+- Added a reusable parameterised countermodel showing that any factor selected as relevant but omitted from the assessment makes that assessment non-compliant. This preserves the source's distinction: the five named factors are not five automatic hurdles when a factor is genuinely irrelevant, and the word "including" still permits additional relevant factors.
+- Updated all five Chapter 2 audit rows, numbered remediation entries and the Chapter 2 checker with factor-specific proof anchors. Their PARTIAL status remains unchanged because the weight, relevance, evidence and application of each factor remain case-specific legal questions.
+- Exact-head Lean CI is required before treating this increment as verified.
