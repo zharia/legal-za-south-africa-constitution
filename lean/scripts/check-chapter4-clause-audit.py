@@ -254,6 +254,18 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 49(4) must start caretaker competence on the dissolution/expiry day")
+        if row["section"] == "51" and row["clause_path"] == "1":
+            required = {
+                "section51_1_first_sitting_within_fourteen_days",
+                "section51_1_first_sitting_after_fourteen_days_is_invalid",
+                "section51_1_fourteenth_day_boundary_witness",
+                "section51_1_fourteenth_day_boundary_is_compliant",
+                "section51_1_missing_chief_justice_determination_countermodel",
+                "section51_1_chief_justice_determination_is_required",
+                "section51_1_assembly_determines_later_sittings_and_recess",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 51(1) must prove the 14-day boundary and independent Chief Justice/Assembly allocations")
         if row["section"] == "51" and row["clause_path"] == "3":
             required = {
                 "section51_3_missing_rules_countermodel",
