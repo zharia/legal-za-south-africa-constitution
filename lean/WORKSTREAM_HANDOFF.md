@@ -970,3 +970,12 @@ Outstanding legal/application inputs: the sufficiency of particulars in a given 
 Sections 35(3)(c), (d) and (e) are MODELLED at source-bounded scope. Public-trial protection retains both publicness and ordinary-court requirements, with a countermodel for each. Trial without unreasonable delay is split into beginning and conclusion, with separate countermodels. Presence at trial has a direct universal projection and exclusion countermodel.
 
 The audit, source register, remediation queue, classification guards, generator and report are synchronized. Outstanding legal/application inputs include open-justice scope, lawful closed proceedings, ordinary-court meaning, delay attribution and reasonableness, waiver and trial-in-absence rules, remedies and fact-specific application. Current baseline: 260 MODELLED / 1,360 PARTIAL / 80 UNASSESSED overall; numbered clauses 220 MODELLED / 1,359 PARTIAL; Chapter 2 191 MODELLED / 48 PARTIAL. Run exact-head CI before proceeding.
+
+
+## Current handoff — 25 December 2026: section 35(3)(j)
+
+Section 35(3)(j) is now MODELLED at source-bounded scope. `Section35AccusedSelfIncrimination` universally prevents compelling any accused person to give self-incriminating evidence. A negative countermodel rejects compulsion; a compliant boundary witness demonstrates that the clause is not modelled as a ban on all voluntary testimony. Audit, source register, remediation queue, Chapter 2 guards, global coverage guard, report generator and report are synchronized.
+
+The previous exact-head CI run compiled all 37 Lean targets but failed because the Chapter 2 expected-class allowlist did not include already-MODELLED section 35(3)(h) and (i). The allowlist is corrected and now includes (j); exact-head CI on the current head remains pending.
+
+Current inventory: 265 MODELLED / 1,355 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; 225 MODELLED / 1,354 PARTIAL across 1,579 numbered provisions; 121 standalone unnumbered records (40 MODELLED, one PARTIAL, 80 UNASSESSED); 1,354 numbered remediation entries. Chapter 2: 196 MODELLED / 43 PARTIAL. All constitutional source-derived classifications remain HISTORICAL_SOURCE_ONLY. Next: verify exact-head CI, then continue clause-by-clause from the remaining Chapter 2 partials (section 35(1)(d) timing application and sections 35(3)(k)–(o), plus sections 35(4)–(5)), without claiming current-law completeness.
