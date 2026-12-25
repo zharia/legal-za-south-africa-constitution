@@ -108,6 +108,11 @@ def main() -> None:
                     "ParliamentaryActSafekeeping",
                     "ParliamentaryActSafekeeping.valid",
                     "section82_requires_constitutional_court_custody",
+                    "section82_signed_copy_is_conclusive_evidence",
+                    "section82_nonconclusive_signed_copy_countermodel",
+                    "section82_nonconclusive_signed_copy_is_invalid",
+                    "section82_wrong_custodian_countermodel",
+                    "section82_wrong_custodian_is_invalid",
                 }
                 if not required.issubset(set(declarations)):
                     fail(f"line {line}: section 82 must preserve conclusive evidence and Constitutional Court custody")
