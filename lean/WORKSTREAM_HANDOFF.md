@@ -805,3 +805,17 @@ Run [51750136180](https://github.com/zharia/legal-za-south-africa-constitution/a
 
 
 - Section 75(1)(c) refined: Council rejection triggers Assembly reconsideration but not an amendment-consideration duty; that duty applies only when amendments were proposed. The Assembly must choose pass-again or discontinue, and discontinuance precludes assent through that route. Positive/negative witnesses, audit, queue and checker updated. Code `5766d577c27039c633572ec4ed8817b40efed89e`; checker `6c667df07210beadb87be5283f067a522aaa1dd7`; audit `6ad21b1542c956e28e0643529f907a9c0629230b`; queue `5de897b8ae7c5da61a8f01faafac6c3298da04b2`. Exact-head CI pending.
+
+
+## Formalisation continuation — 25 December 2026
+
+The current work has expanded clause-level proof traceability in Chapter 2 while keeping legal-currency and fact-sensitive questions open:
+
+- Section 35(1)(b)(i)–(ii): separate silence-right and consequences-notice projections, omission witnesses and queue/audit alignment.
+- Section 35(2)(f)(i)–(iv): category-specific communication and visitation projections for spouse/partner, next of kin, chosen religious counsellor and chosen medical practitioner.
+- Section 36(1)(a)–(e): separate conditional projections for each listed limitation factor and a parameterised omission countermodel.
+- Section 37(1)–(3): threat-category causation, independent necessity, prospective and 21-day limits for declarations and measures, and separate court-review matter classes.
+- Section 37(4)–(5): direct projections and negative witnesses for strict necessity, international-law consistency, subsection (5) conformity, Gazette publication, and each of the three prohibited authorisations.
+- Section 37(6)(a)–(h): each child safeguard has a direct projection and is now explicitly required by the Chapter 2 audit checker.
+
+Continue in canonical source order. Preserve the PARTIAL statuses while doctrinal, current-law and evidential inputs remain unresolved. The latest exact-head run must pass all 37 Lean targets and every source/audit guard before the tranche is treated as verified.
