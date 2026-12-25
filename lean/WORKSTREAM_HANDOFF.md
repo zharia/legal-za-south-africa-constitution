@@ -1429,3 +1429,8 @@ The section 63(1) positive-witness name was also stale in the clause-specific gu
 
 
 The section 64(6)–(7) proof requirements are integrated into the existing clause-specific guards (no duplicate blocks). Section 63(1)'s stale witness name is corrected in its guard. Exact-head CI pending.
+
+
+## Verified milestone — Sections 63 and 64(6)–(7)
+
+Exact-head workflow [7486](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51835896067) passed all 37 Lean targets, Chapter 4 audit/source guards, all chapter/amendment/schedule guards, coverage-report reproducibility and queue parity. Global totals: 464 MODELLED / 1,156 PARTIAL / 80 UNASSESSED across 1,700 records; Chapter 4: 136 MODELLED / 187 PARTIAL across 320 numbered clauses; 1,155 PARTIAL queue entries. Section 63(1)–(3) and 64(6)–(7) are verified at source-bounded scope. The workflow's informational Chapter 4 summary was stale (131/189); corrected to 136/184. All remain HISTORICAL_SOURCE_ONLY.
