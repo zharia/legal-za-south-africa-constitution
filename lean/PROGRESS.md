@@ -8734,3 +8734,13 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Updated the Chapter 4 audit, source coverage, remediation queue, exact-declaration and classification guards, global semantic baseline, coverage generator and report.
 - Expected totals: Chapter 4 140 MODELLED / 180 PARTIAL across 320 numbered clauses; global 468 MODELLED / 1,152 PARTIAL / 80 UNASSESSED across 1,700 records; 1151 PARTIAL remediation entries. Exact-head CI pending.
 - All classifications remain HISTORICAL_SOURCE_ONLY. Actual voting records, delegation authority and constitutional exception interpretation remain external.
+
+
+## 25 December 2026 — Section 66(1), executive participation in the NCOP
+
+- Promoted section 66(1) to MODELLED. The universal rule covers Cabinet members and Deputy Ministers and preserves the distinct attendance, speaking and non-voting conditions.
+- Added a positive compliant witness, independent countermodels for omission of attendance and speaking, and retained the voting-prohibition countermodel.
+- Updated the Chapter 4 clause audit, source coverage, remediation queue, exact-declaration/classification guards, global semantic baseline, coverage generator and report.
+- Expected totals: Chapter 4 141 MODELLED / 179 PARTIAL across 320 numbered clauses; global 469 MODELLED / 1,151 PARTIAL / 80 UNASSESSED across 1,700 records; 1150 PARTIAL remediation entries.
+- The latest CI run at the preceding head completed the Lean build and all semantic/source checks but failed report reproducibility because two Chapter 4 summary counts remained stale. Those report counts were corrected; exact-head CI for the present changes is pending.
+- This remains HISTORICAL_SOURCE_ONLY. Council procedure, committee application, factual identity/status and current-law reconciliation remain external.
