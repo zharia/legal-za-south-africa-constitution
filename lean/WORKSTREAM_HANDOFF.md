@@ -718,3 +718,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 74(4) now has an explicit theorem and countermodel for the connected-matters restriction on amendment Bills; audit, queue and checker updated. Code `c95cdd441d0962c1fde441bede0ea788fe2f0a51`; checker `612025672c243ff9f549766c55ef9b29e85cc19f`; audit `413c7c6ff9489239ae3804fda65d6632eab0de44`; queue `7e510993d8d9bd86c0e392392330aaaf7024a99e`. Exact-head CI pending.
+
+
+- Section 80 now connects actual filing to the one-third membership-support threshold and 30-day deadline; added under-supported and late-filing countermodels. Code `c26c5371fda298450f05a75c075ecf14c17a55df`; checker `456a3c7233b32d516e96c3cb73c30eb33af69a95`. Exact-head CI pending.
