@@ -1343,6 +1343,50 @@ theorem section6_2_advancement_duty_covers_each_indigenous_language :
   have hMissing : true = false := (h true).2.2.2
   cases hMissing
 
+/-- Practical measures are independently mandatory for each indigenous
+language; the other three requirements may all be satisfied while this limb
+is omitted for one language. -/
+def section6_2_omits_practical_measures_for_one_language : Section6_2LanguageDuty where
+  indigenousLanguage := Bool
+  practicalMeasuresTaken := fun language => language = false
+  positiveMeasuresTaken := fun _ => True
+  measuresDirectedToElevatingStatus := fun _ => True
+  measuresDirectedToAdvancingUse := fun _ => True
+
+theorem section6_2_practical_measures_cannot_be_omitted :
+    ¬ section6_2_omits_practical_measures_for_one_language.discharge := by
+  intro h
+  have hMissing : true = false := (h true).1
+  cases hMissing
+
+/-- Positive measures are distinct from merely practical measures. -/
+def section6_2_omits_positive_measures_for_one_language : Section6_2LanguageDuty where
+  indigenousLanguage := Bool
+  practicalMeasuresTaken := fun _ => True
+  positiveMeasuresTaken := fun language => language = false
+  measuresDirectedToElevatingStatus := fun _ => True
+  measuresDirectedToAdvancingUse := fun _ => True
+
+theorem section6_2_positive_measures_cannot_be_omitted :
+    ¬ section6_2_omits_positive_measures_for_one_language.discharge := by
+  intro h
+  have hMissing : true = false := (h true).2.1
+  cases hMissing
+
+/-- Elevating status is an independent end of the section 6(2) duty. -/
+def section6_2_omits_status_elevation_for_one_language : Section6_2LanguageDuty where
+  indigenousLanguage := Bool
+  practicalMeasuresTaken := fun _ => True
+  positiveMeasuresTaken := fun _ => True
+  measuresDirectedToElevatingStatus := fun language => language = false
+  measuresDirectedToAdvancingUse := fun _ => True
+
+theorem section6_2_status_elevation_cannot_be_omitted :
+    ¬ section6_2_omits_status_elevation_for_one_language.discharge := by
+  intro h
+  have hMissing : true = false := (h true).2.2.1
+  cases hMissing
+
 /-- Government actors named by section 6(3) and section 6(4):
 the national government and each of the nine provincial governments. -/
 inductive LanguageGovernment where
