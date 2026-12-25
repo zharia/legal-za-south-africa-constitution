@@ -8293,3 +8293,11 @@ The first section 6(1) exact-head build caught a Lean declaration-order issue: t
 
 
 The second section 6(1) verification run passed the Lean build and Chapter 14 audit but the new Chapter 1 guard correctly rejected an incomplete audit mapping: the row linked the historical/amended catalogues but did not yet list the exact replacement-payload and commencement-evidence declarations. Added those explicit links. The model already retains the conflicting dates and unresolved legal commencement; this is an audit-traceability correction, not a change to the legal conclusion. Rerun exact-head CI.
+
+
+## Exact-head verification passed — section 6(1), 25 December 2026
+
+- Workflow [7105](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51789971162) passed on the exact head. Lean completed all 37 build targets.
+- The Chapter 1 audit validated 24 records at 11 MODELLED / 13 PARTIAL. Global coverage validation, all other chapter/source/manifest checks, amendment replay, ontology and schedule checks passed.
+- COVERAGE_REPORT.md reproduced exactly. The remediation queue contains 1,318 numbered PARTIAL provisions and matches the clause audits.
+- Section 6(1) is MODELLED as a source-version transformation, not a current-law commencement finding. The historical eleven-language list and amended twelve-language list are related by an explicit order-preserving map; the commencement evidence remains unresolved and separately represented.
