@@ -8796,3 +8796,12 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Promoted section 70(1)(a) to MODELLED and synchronised the Chapter 4 audit, source coverage, remediation queue, declaration/classification guards, global semantic baseline, coverage generator and report.
 - Current expected inventory: Chapter 4 150 MODELLED / 170 PARTIAL across 320 numbered clauses; global 478 MODELLED / 1,142 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; remediation queue 1141 PARTIAL entries.
 - Exact-head CI pending. The previous section 69(1) tranche passed the Lean build and all Chapter 4/source guards; the only failure was a stale global Chapter 4 narrative count, now corrected. All classifications remain HISTORICAL_SOURCE_ONLY.
+
+
+## 25 December 2026 — Section 70(1)(b), NCOP business rule-making
+
+- Formalised the conditional structure of the power: the Council may make rules/orders, but where rules are made all five due-regard subjects are mandatory and distinct—representative democracy, participatory democracy, accountability, transparency and public involvement.
+- Added a positive witness satisfying all five conditions, a compliant no-rules witness preserving permissive non-exercise, and five independent omission countermodels (one per due-regard subject).
+- Promoted section 70(1)(b) to MODELLED; synchronised Chapter 4 source audit, coverage register, remediation queue, declaration/classification guards, semantic baseline, report generator and generated coverage report.
+- Updated expected inventory: Chapter 4 151 MODELLED / 169 PARTIAL; global 479 MODELLED / 1,141 PARTIAL / 80 UNASSESSED; remediation queue 1140 PARTIAL entries. All statuses remain HISTORICAL_SOURCE_ONLY.
+- Lean proof CI is being checked after correcting the public-involvement countermodel's conjunction projection. The previous full build succeeded; the remaining failure at that point was report-generator drift, now addressed in the generator.
