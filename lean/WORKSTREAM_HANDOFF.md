@@ -1413,3 +1413,6 @@ Expected totals: Chapter 4 134 MODELLED / 186 PARTIAL across 320 numbered clause
 
 
 Section 63's first CI attempt compiled Lean but exposed a stale expected-class set in the Chapter 4 audit guard. Added section 63 to the guard's MODELLED classification set; rerun exact-head CI.
+
+
+Section 63 audit-reference correction: CI found a name mismatch between the section 63(1) positive witness in Lean and the audit register. The audit now references the actual declaration `section63_1_sitting_schedule_exercise_witness`. No model change; rerun exact-head CI.
