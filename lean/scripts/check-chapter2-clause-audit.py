@@ -1196,7 +1196,7 @@ def main() -> None:
                 "section35_3_o_higher_court_route_is_required",
             }
             if not required.issubset(set(declarations)):
-                fail(f"line {number}: section 35(3)(o) must preserve a higher-court appeal or review route")35(3)(o) must preserve a higher-court appeal or review route")
+                fail(f"line {number}: section 35(3)(o) must preserve a higher-court appeal or review route")
         if row["section"] == "35" and row["clause_path"] == "3.13":
             required = {
                 "section35_3_m_no_prior_adjudication_boundary_witness",
