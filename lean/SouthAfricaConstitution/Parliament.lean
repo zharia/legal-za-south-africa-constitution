@@ -850,7 +850,7 @@ not reconstructed by this model. -/
 structure Section61PostElectionAllocation where
   electionResultDeclared : Prop
   legislatureDeterminesAllocation : Prop
-  determinationWithin30Days : Prop
+  daysAfterElectionResultDeclared : Nat
   determinationInAccordanceWithNationalLegislation : Prop
   permanentDelegateAppointmentsMade : Prop
   appointmentsFollowPartyNominations : Prop
@@ -859,7 +859,7 @@ def Section61PostElectionAllocation.valid
     (a : Section61PostElectionAllocation) : Prop :=
   a.electionResultDeclared →
     a.legislatureDeterminesAllocation ∧
-    a.determinationWithin30Days ∧
+    a.daysAfterElectionResultDeclared ≤ 30 ∧
     a.determinationInAccordanceWithNationalLegislation ∧
     a.permanentDelegateAppointmentsMade ∧
     a.appointmentsFollowPartyNominations
@@ -931,7 +931,7 @@ theorem section61_1_represented_party_entitlement_uses_schedule3_part_b
 theorem section61_2a_allocation_is_due_within_30_days
     (a : Section61PostElectionAllocation) (h : a.valid)
     (declared : a.electionResultDeclared) :
-    a.determinationWithin30Days := (h declared).2.1
+    a.daysAfterElectionResultDeclared ≤ 30 := (h declared).2.1
 
 theorem section61_2a_i_split_is_determined_under_national_legislation
     (s : Section61PartyDelegateSplit) (h : s.valid) :
@@ -1007,6 +1007,219 @@ theorem section61_4_special_delegate_designation_requires_concurrence
     (required : d.designationRequiredFromTimeToTime) :
     d.premierConcurs ∧ d.entitledPartyLeadersConcur := by
   exact ⟨(h required).2.1, (h required).2.2.1⟩
+
+/-- A represented party's entitlement is preserved without inventing the
+Schedule 3 Part B allocation formula. -/
+def section61_1_party_entitlement_witness : Section61PartyDelegateEntitlement where
+  partyRepresentedInProvincialLegislature := True
+  entitlementDeterminedBySchedule3PartB := True
+
+theorem section61_1_party_entitlement_witness_is_valid :
+    section61_1_party_entitlement_witness.valid := by
+  simp [Section61PartyDelegateEntitlement.valid,
+    section61_1_party_entitlement_witness]
+
+/-- A non-represented party does not trigger the conditional entitlement
+rule in this clause model. -/
+def section61_1_unrepresented_party_witness : Section61PartyDelegateEntitlement where
+  partyRepresentedInProvincialLegislature := False
+  entitlementDeterminedBySchedule3PartB := False
+
+theorem section61_1_unrepresented_party_witness_is_valid :
+    section61_1_unrepresented_party_witness.valid := by
+  simp [Section61PartyDelegateEntitlement.valid,
+    section61_1_unrepresented_party_witness]
+
+/-- Positive deadline boundary: all section 61(2)(a) duties are completed
+on the thirtieth day after the provincial election result is declared. -/
+def section61_2a_30_day_boundary_witness : Section61PostElectionAllocation where
+  electionResultDeclared := True
+  legislatureDeterminesAllocation := True
+  daysAfterElectionResultDeclared := 30
+  determinationInAccordanceWithNationalLegislation := True
+  permanentDelegateAppointmentsMade := True
+  appointmentsFollowPartyNominations := True
+
+theorem section61_2a_30_day_boundary_is_valid :
+    section61_2a_30_day_boundary_witness.valid := by
+  simp [Section61PostElectionAllocation.valid,
+    section61_2a_30_day_boundary_witness]
+
+/-- Countermodel: the same post-election duties performed on day 31 breach
+the express thirty-day deadline. -/
+def section61_2a_31_day_countermodel : Section61PostElectionAllocation where
+  electionResultDeclared := True
+  legislatureDeterminesAllocation := True
+  daysAfterElectionResultDeclared := 31
+  determinationInAccordanceWithNationalLegislation := True
+  permanentDelegateAppointmentsMade := True
+  appointmentsFollowPartyNominations := True
+
+theorem section61_2a_31_day_countermodel_is_invalid :
+    ¬ section61_2a_31_day_countermodel.valid := by
+  simp [Section61PostElectionAllocation.valid,
+    section61_2a_31_day_countermodel]
+
+/-- Before an election result is declared, the section 61(2)(a) trigger is
+not active. -/
+def section61_2a_no_declaration_witness : Section61PostElectionAllocation where
+  electionResultDeclared := False
+  legislatureDeterminesAllocation := False
+  daysAfterElectionResultDeclared := 0
+  determinationInAccordanceWithNationalLegislation := False
+  permanentDelegateAppointmentsMade := False
+  appointmentsFollowPartyNominations := False
+
+theorem section61_2a_no_declaration_does_not_trigger_duties :
+    section61_2a_no_declaration_witness.valid := by
+  simp [Section61PostElectionAllocation.valid,
+    section61_2a_no_declaration_witness]
+
+/-- Positive witness for the national-legislation-governed split of each
+party's delegates into permanent and special components. -/
+def section61_2a_i_party_split_witness : Section61PartyDelegateSplit where
+  nationalLegislationGovernsSplit := True
+  permanentDelegateNumberDetermined := True
+  specialDelegateNumberDetermined := True
+
+theorem section61_2a_i_party_split_witness_is_valid :
+    section61_2a_i_party_split_witness.valid := by
+  simp [Section61PartyDelegateSplit.valid,
+    section61_2a_i_party_split_witness]
+
+/-- Positive witness: permanent appointments are made in accordance with
+the party nominations. -/
+def section61_2a_ii_permanent_appointment_witness :
+    Section61PermanentDelegateAppointment where
+  partyNominationsMade := True
+  legislatureAppointsPermanentDelegates := True
+  appointmentsConformToNominations := True
+
+theorem section61_2a_ii_permanent_appointment_witness_is_valid :
+    section61_2a_ii_permanent_appointment_witness.valid := by
+  simp [Section61PermanentDelegateAppointment.valid,
+    section61_2a_ii_permanent_appointment_witness]
+
+/-- Countermodel: the legislature cannot treat an appointment that
+departs from a party's nominations as compliant. -/
+def section61_2a_ii_departure_from_nominations_countermodel :
+    Section61PermanentDelegateAppointment where
+  partyNominationsMade := True
+  legislatureAppointsPermanentDelegates := True
+  appointmentsConformToNominations := False
+
+theorem section61_2a_ii_departure_from_nominations_is_invalid :
+    ¬ section61_2a_ii_departure_from_nominations_countermodel.valid := by
+  simp [Section61PermanentDelegateAppointment.valid,
+    section61_2a_ii_departure_from_nominations_countermodel]
+
+/-- Positive witness for national legislation securing minority-party
+participation in both delegate components consistently with democracy. -/
+def section61_3_minority_participation_legislation_witness :
+    Section61MinorityParticipationLegislation where
+  nationalLegislationEnacted := True
+  minorityParticipationInPermanentComponent := True
+  minorityParticipationInSpecialComponent := True
+  participationConsistentWithDemocracy := True
+
+theorem section61_3_minority_participation_legislation_witness_is_valid :
+    section61_3_minority_participation_legislation_witness.valid := by
+  simp [Section61MinorityParticipationLegislation.valid,
+    section61_3_minority_participation_legislation_witness]
+
+/-- Positive open-domain witness: every represented minority party is
+included in both delegate components under democratic legislation. -/
+def section61_3_universal_minority_participation_witness :
+    Section61UniversalMinorityParticipation Unit where
+  nationalLegislationEnacted := True
+  isMinorityParty := fun _ => True
+  representedInProvincialLegislature := fun _ => True
+  participatesInPermanentComponent := fun _ => True
+  participatesInSpecialComponent := fun _ => True
+  participationConsistentWithDemocracy := fun _ => True
+
+theorem section61_3_universal_minority_participation_witness_is_compliant :
+    section61_3_universal_minority_participation_witness.compliant := by
+  intro enacted party minority represented
+  exact ⟨True.intro, True.intro, True.intro⟩
+
+/-- Countermodel: universal special-component participation alone does
+not cure omission from the permanent component. -/
+def section61_3_missing_permanent_component_countermodel :
+    Section61UniversalMinorityParticipation Unit where
+  nationalLegislationEnacted := True
+  isMinorityParty := fun _ => True
+  representedInProvincialLegislature := fun _ => True
+  participatesInPermanentComponent := fun _ => False
+  participatesInSpecialComponent := fun _ => True
+  participationConsistentWithDemocracy := fun _ => True
+
+theorem section61_3_omitting_permanent_component_participation_is_invalid :
+    ¬ section61_3_missing_permanent_component_countermodel.compliant := by
+  simp [Section61UniversalMinorityParticipation.compliant,
+    section61_3_missing_permanent_component_countermodel]
+
+/-- Countermodel: participation in both components is insufficient if
+the statutory arrangement is not consistent with democracy. -/
+def section61_3_undemocratic_participation_countermodel :
+    Section61UniversalMinorityParticipation Unit where
+  nationalLegislationEnacted := True
+  isMinorityParty := fun _ => True
+  representedInProvincialLegislature := fun _ => True
+  participatesInPermanentComponent := fun _ => True
+  participatesInSpecialComponent := fun _ => True
+  participationConsistentWithDemocracy := fun _ => False
+
+theorem section61_3_undemocratic_participation_is_invalid :
+    ¬ section61_3_undemocratic_participation_countermodel.compliant := by
+  simp [Section61UniversalMinorityParticipation.compliant,
+    section61_3_undemocratic_participation_countermodel]
+
+/-- Positive witness: when designation is required, the legislature
+designates members with both the Premier's and entitled party leaders'
+concurrence. -/
+def section61_4_special_delegate_designation_witness :
+    Section61SpecialDelegateDesignation where
+  designationRequiredFromTimeToTime := True
+  provincialLegislatureDesignates := True
+  premierConcurs := True
+  entitledPartyLeadersConcur := True
+  designeesAreLegislatureMembers := True
+
+theorem section61_4_special_delegate_designation_witness_is_valid :
+    section61_4_special_delegate_designation_witness.valid := by
+  simp [Section61SpecialDelegateDesignation.valid,
+    section61_4_special_delegate_designation_witness]
+
+/-- If designation is not required at the relevant time, the conditional
+section 61(4) duty is not triggered. -/
+def section61_4_no_designation_required_witness :
+    Section61SpecialDelegateDesignation where
+  designationRequiredFromTimeToTime := False
+  provincialLegislatureDesignates := False
+  premierConcurs := False
+  entitledPartyLeadersConcur := False
+  designeesAreLegislatureMembers := False
+
+theorem section61_4_no_designation_required_is_valid :
+    section61_4_no_designation_required_witness.valid := by
+  simp [Section61SpecialDelegateDesignation.valid,
+    section61_4_no_designation_required_witness]
+
+/-- Countermodel: designation cannot proceed without the Premier's
+concurrence and the concurrence of leaders of entitled parties. -/
+def section61_4_missing_party_leader_concurrence_countermodel :
+    Section61SpecialDelegateDesignation where
+  designationRequiredFromTimeToTime := True
+  provincialLegislatureDesignates := True
+  premierConcurs := True
+  entitledPartyLeadersConcur := False
+  designeesAreLegislatureMembers := True
+
+theorem section61_4_missing_party_leader_concurrence_is_invalid :
+    ¬ section61_4_missing_party_leader_concurrence_countermodel.valid := by
+  simp [Section61SpecialDelegateDesignation.valid,
+    section61_4_missing_party_leader_concurrence_countermodel]
 
 /-- Source record for section 61(2)(b): the pinned English corpus
 marks the paragraph omitted. This records source state, not operative law. -/
