@@ -673,3 +673,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 66(2) now explicitly distinguishes discretionary attendance authority from its exercise; every actual requirement is constrained to a Cabinet member, Deputy Minister or national/provincial executive official at a Council or committee meeting. Includes an out-of-scope countermodel and no-exercise witness. Code `cb2233ae8a9fcc9bcff432b65c3f67ff5aadf452`; checker `9fe01dc319fc57e8af7ccdfa0f21bf1135269960`; audit `ce7afe0b8d5ac684e7dbacec2c3596f1d00e34d4`; queue `d43c88d1004930e74dbaa403c6aea369a881496c`. Exact-head CI pending.
+
+
+- Section 76(1)(i) and (j) now use separate predicates: passage of the Bill referred to the Council versus passage of the original Assembly Bill. The amended-version outcome and assent route use the original-Bill fallback; the alternative-version route can use either applicable fallback. Added wrong-version countermodel and positive original-Bill fallback witness. Code `39a23ced3d3ec61e7e09032214822da525367cd1`; audit `7214d5caeba78fd3b380179769508109ac532273`; queue `9b8efb7ee0861528aed52bb42b694e14ad9eba09`; checker `2be670b8f087aed2b3f376645e0dd308503015a2`. Exact-head CI pending.
