@@ -8524,3 +8524,8 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 
 
 - Audit validation caught two stale declaration spellings in the section 53 source audit (the proofs themselves compiled). Corrected the parent and child audit references to the exact Lean identifiers and rechecked every section 53 Lean declaration reference against `Parliament.lean`; no missing references remain. Exact-head CI is pending.
+
+
+- A subsequent audit run identified one further register omission: the section 53(2)(a) row referenced the positive tie witness but omitted the existing negative tie countermodel and its rejection theorem. Added both exact declaration references; this is an audit-register completeness correction, not a change to the Lean rule.
+- The next workflow attempt failed before compilation because the Lean toolchain download endpoint returned HTTP 503. Retried the failed workflow job; toolchain installation then succeeded and the build is running. Do not treat the 503 attempt as a code failure or as a passing verification.
+- Section 54 is an unnumbered operative span, not a numbered clause. Its source-to-model reconciliation is already recorded as U020 in UNNUMBERED_TEXT_REGISTER.tsv, with the universal participant model and non-voting countermodel. It is therefore not added to the numbered clause counts.
