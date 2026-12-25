@@ -257,6 +257,61 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 38 must connect grounded standing, competent court and appropriate case-specific relief")
+        if row["section"] == "38" and row["clause_path"] == "1.1":
+            required = {
+                "Section38GroundedEnforcementClaim",
+                "section38_missing_standing_fact_countermodel",
+                "section38_no_approach_when_selected_capacity_is_absent",
+                "StandingBasis.ownInterest",
+                "section38_1_a_own_interest_claim_requires_own_interest_fact",
+                "section38_1_a_missing_own_interest_fact_blocks_approach",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 38(1)(1) must require its own factual standing capacity")
+        if row["section"] == "38" and row["clause_path"] == "1.2":
+            required = {
+                "Section38GroundedEnforcementClaim",
+                "section38_missing_standing_fact_countermodel",
+                "section38_no_approach_when_selected_capacity_is_absent",
+                "StandingBasis.onBehalfOfPersonUnableToAct",
+                "section38_1_b_representative_claim_requires_inability_fact",
+                "section38_1_b_missing_representative_capacity_blocks_approach",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 38(1)(2) must require its own factual standing capacity")
+        if row["section"] == "38" and row["clause_path"] == "1.3":
+            required = {
+                "Section38GroundedEnforcementClaim",
+                "section38_missing_standing_fact_countermodel",
+                "section38_no_approach_when_selected_capacity_is_absent",
+                "StandingBasis.memberOrInterestOfGroupOrClass",
+                "section38_1_c_group_or_class_claim_requires_capacity_fact",
+                "section38_1_c_missing_group_or_class_capacity_blocks_approach",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 38(1)(3) must require its own factual standing capacity")
+        if row["section"] == "38" and row["clause_path"] == "1.4":
+            required = {
+                "Section38GroundedEnforcementClaim",
+                "section38_missing_standing_fact_countermodel",
+                "section38_no_approach_when_selected_capacity_is_absent",
+                "StandingBasis.publicInterest",
+                "section38_1_d_public_interest_claim_requires_public_interest_fact",
+                "section38_1_d_missing_public_interest_fact_blocks_approach",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 38(1)(4) must require its own factual standing capacity")
+        if row["section"] == "38" and row["clause_path"] == "1.5":
+            required = {
+                "Section38GroundedEnforcementClaim",
+                "section38_missing_standing_fact_countermodel",
+                "section38_no_approach_when_selected_capacity_is_absent",
+                "StandingBasis.associationInInterestOfMembers",
+                "section38_1_e_association_claim_requires_members_interest_fact",
+                "section38_1_e_missing_association_members_interest_blocks_approach",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 38(1)(5) must require its own factual standing capacity")
         if row["section"] == "36" and row["clause_path"] in {"1", "2"}:
             required = {
                 "Section36UniversalLimitationCases",
@@ -1303,7 +1358,7 @@ def main() -> None:
                 }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 24 must preserve its universal rights, both measure forms and each distinct constitutional aim")
-        elif not (row["section"] in {"7", "19", "21", "23", "25", "26", "27", "28", "29", "31", "32", "33", "36"} or (row["section"] == "8" and row["clause_path"] in {"2", "3"}) or (row["section"] == "35" and row["clause_path"] in {"1.2.1", "1.2.2", "1.4", "1.4.1", "1.4.2", "2.6.1", "2.6.2", "2.6.3", "2.6.4", "4", "5"}) or (row["section"] == "37" and row["clause_path"] in {"1", "1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "3.3", "4.1", "4.2.1", "4.2.2", "4.2.3", "5.1", "5.2", "5.3", "6", "6.1", "6.2", "6.3", "6.4", "6.5", "6.6", "6.7", "6.8", "8"}) or (row["section"] == "38" and row["clause_path"] == "1") or (row["section"] == "39" and row["clause_path"] == "3")) and "section-level model links" not in row["operative_rule_assessment"].lower():
+        elif not (row["section"] in {"7", "19", "21", "23", "25", "26", "27", "28", "29", "31", "32", "33", "36"} or (row["section"] == "8" and row["clause_path"] in {"2", "3"}) or (row["section"] == "35" and row["clause_path"] in {"1.2.1", "1.2.2", "1.4", "1.4.1", "1.4.2", "2.6.1", "2.6.2", "2.6.3", "2.6.4", "4", "5"}) or (row["section"] == "37" and row["clause_path"] in {"1", "1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "3.3", "4.1", "4.2.1", "4.2.2", "4.2.3", "5.1", "5.2", "5.3", "6", "6.1", "6.2", "6.3", "6.4", "6.5", "6.6", "6.7", "6.8", "8"}) or (row["section"] == "38" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4", "1.5"}) or (row["section"] == "39" and row["clause_path"] == "3")) and "section-level model links" not in row["operative_rule_assessment"].lower():
             fail(f"line {number}: must disclose section-level (not clause-specific) mapping")
         if "clause-specific" not in row["unresolved_gap"].lower():
             fail(f"line {number}: must disclose clause-specific semantic gap")
