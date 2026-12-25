@@ -8441,3 +8441,11 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Began section 50. Added a positive majority-after-three-years witness and an omission countermodel for the President's mandatory dissolution duty. Added a refined 30-day clock model for the Acting President, with exact thirtieth-day and twenty-ninth-day witnesses and an omission countermodel after the trigger. Added an integrated Section50Complete structure preserving the distinct subsection (1) and (2) routes.
 - Exact-head workflow [7247](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51807893313) is pending for the section 50 additions. The six section 50 audit records remain PARTIAL until the proofs pass and the clause audit/source register/queue/guards are reconciled.
 - Current verified inventory before section 50 promotion: 391 MODELLED / 1,229 PARTIAL / 80 UNASSESSED overall; 351 MODELLED / 1,228 PARTIAL numbered; Chapter 4 63 MODELLED / 257 PARTIAL; queue 1,228.
+
+
+## 25 December 2026 — Section 50 refined temporal model
+
+- The first section 50 tranche passed all 37 Lean targets in workflow [7247](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51807893313).
+- Added a refined subsection (1) clock model that ties the majority-of-total-membership resolution to elapsed whole years since election. Exactly three years with a majority triggers the duty; two years does not. Added a separate countermodel showing that failure to elect a President within 30 days, without a presidential vacancy, is insufficient.
+- The subsection (2) refined clock already distinguishes 29 days from the exact 30-day threshold and requires the Acting President's dissolution once both vacancy and failure conditions are satisfied.
+- Workflow [7250](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51808092866) is pending for these refined proofs. Section 50's six audit records remain PARTIAL until this build passes and audit/source/queue/guard/report updates are made.
