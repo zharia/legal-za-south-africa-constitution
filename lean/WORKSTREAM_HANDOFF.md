@@ -834,3 +834,8 @@ Section 37(1)(b) is now MODELLED at source-bounded scope. The coverage ledger, g
 ## Corrected inventory baseline — 25 December 2026
 
 Section 37(1), (1)(a) and (1)(b) are now MODELLED at source-bounded scope. Current inventory: 225 MODELLED / 1,395 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; 185 MODELLED / 1,394 PARTIAL across 1,579 numbered clauses; 1,394 numbered PARTIAL items in the remediation queue. The 121 standalone unnumbered records remain 40 MODELLED, one PARTIAL and 80 UNASSESSED. Do not revert to the previous 223/1,397 or 183/1,396 totals.
+
+
+## Section 38 standing proof increment — 25 December 2026
+
+Five category-specific projections now tie each Section 38(1) standing basis to its corresponding actor-specific factual capacity: own interest; representative action for a person unable to act; group/class membership or interest; public interest; and association action in members' interests. Each has a category-specific negative witness, backed by a parameterised countermodel for an absent capacity fact. The audit and remediation rows require these anchors independently. The latest Lean build compiled these proofs; the full audit/coverage/queue run remains pending.
