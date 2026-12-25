@@ -634,3 +634,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 37(6)(f): universal repeated-review framework added for every detainee whose ten-day period has elapsed, preserving all associated review conditions; denial-of-review countermodel added. Audit/queue/checker updated. Code `2ef5a8c53665db4a94f90b74c2f1f5a4d3f2f0b5`; queue `c4236faaa39255a4e3dc027131d65b50d0d11e23`; checker `fde6564126d52dca1649ee02e85ebb94aad2e6f5`. Exact-head CI pending.
+
+
+- Section 37(4)–(5): universal instrument-indexed emergency derogation controls now distinguish authorising Acts, consequential legislation and other action. Derogating legislation must satisfy strict necessity, applicable international law, subsection (5) and prompt Gazette publication; all in-scope instruments are prohibited from authorising indemnity, derogation from section 37 or derogation from protected extents. Added countermodels and audit/queue/checker guards. Code `7d801b28b07455f2be8872ef24a4a533271462af`; audit `6365bd391a28f43c6d4462f8a52dcd8c3f112b96`; queue `fcecf295b40b6a3a9b876abc86b8a21e9398f313`; checker `eb6bb2342579f3b7dd2178dc3a2b9c4446985f98`. Exact-head CI pending.
