@@ -1127,3 +1127,10 @@ Current inventory: 302 MODELLED / 1,318 PARTIAL / 80 UNASSESSED; 262 MODELLED / 
 ## Verification milestone — section 6(2), 25 December 2026
 
 Exact-head workflow [7117](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51790419623) passed all 37 Lean targets and repository guards. Chapter 1: 12 MODELLED / 12 PARTIAL. Global coverage report is reproducible; queue parity is exact at 1,317 numbered PARTIAL entries. Section 6(2) is source-bounded and historical-source-only.
+
+
+## Current handoff — section 6(3)
+
+Section 6(3) is MODELLED at source-bounded scope. Its parent is represented as exactly two operative branches. Paragraph (a) universally requires all five considerations for each national/provincial government and a minimum of two distinct official languages. Paragraph (b) universally requires every municipality to consider both resident-language usage and preferences, with separate omission countermodels. The audit, source register, queue, chapter/global guards and report are synchronised.
+
+Current inventory: 305 MODELLED / 1,315 PARTIAL / 80 UNASSESSED; 265 MODELLED / 1,314 PARTIAL numbered clauses; Chapter 1 15 MODELLED / 9 PARTIAL. Run exact-head CI. Next source unit: section 6(4), preserving its universal government/language measures and all-language parity/equitable-treatment obligations.
