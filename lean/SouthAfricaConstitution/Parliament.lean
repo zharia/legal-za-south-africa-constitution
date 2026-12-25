@@ -7974,7 +7974,6 @@ theorem section76_1_f_i_assembly_version_requires_council_pass_or_fallback
     (hOutcome : m.outcome = .nationalAssemblyVersion)
     (hCouncilDidNotPass : ¬ m.councilPassesVersion) :
     m.billLapses ↔ ¬ m.nationalAssemblyRepassesWithTwoThirds := by
-    nationalAssemblyRepassesOriginalBillWithTwoThirds := False
   have hRule := h.2.2 hAgreed
   have hRule' :
       (m.councilPassesVersion → ¬ m.billLapses) ∧
@@ -8349,7 +8348,6 @@ theorem section76_1_e_deadline_requires_lapse_unless_two_thirds
     (hNoAgreement : ¬ m.mediationCommitteeAgreed)
     (hDeadline : 30 ≤ m.daysInMediation) :
     m.billLapses ↔ ¬ m.nationalAssemblyRepassesWithTwoThirds := by
-    nationalAssemblyRepassesOriginalBillWithTwoThirds := False
   simpa [hAssemblyOrigin] using h.2.1 hNoAgreement hDeadline
 
 /-- Under section 76(2)(e), a Council-originated Bill lapses after the
