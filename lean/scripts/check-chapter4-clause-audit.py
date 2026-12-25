@@ -644,7 +644,13 @@ def main() -> None:
                 },
                 "2.1": {"section73_2_finance_bill_requires_responsible_finance_minister"},
                 "2.2": {"section73_2_finance_bill_requires_responsible_finance_minister"},
-                "3": {"section73_3_ncop_introduction_permission_is_limited_to_eligible_bills"},
+                "3": {
+                    "section73_3_ncop_introduction_permission_is_limited_to_eligible_bills",
+                    "section73_3_money_bill_ncop_introduction_countermodel",
+                    "section73_3_money_bill_cannot_be_introduced_in_ncop",
+                    "section73_3_section214_bill_ncop_introduction_countermodel",
+                    "section73_3_section214_bill_cannot_be_introduced_in_ncop",
+                },
                 "4": {"section73_4_ncop_bill_requires_member_or_committee_introducer"},
                 "5": {
                     "section73_5_assembly_passage_triggers_ncop_referral_when_required",
