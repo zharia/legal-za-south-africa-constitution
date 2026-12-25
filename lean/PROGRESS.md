@@ -8042,3 +8042,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Synchronized the Chapter 2 audit, source register, remediation queue, Chapter 2 guard, global coverage guard, coverage generator and report.
 - New inventory: 246 MODELLED, 1,374 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 206 MODELLED and 1,373 PARTIAL across 1,579 numbered clauses; 1,373 numbered remediation entries. Chapter 2: 177 MODELLED and 62 PARTIAL across 239 source records.
 - Exact-head CI is required to verify the updated tranche.
+
+
+## 25 December 2026 — Section 35(2)(b): legal-practitioner choice and consultation
+
+- Promoted section 35(2)(b) to MODELLED at source-bounded clause scope. Every detained person, expressly including every sentenced prisoner, must be able to choose a legal practitioner, consult that practitioner, and be informed promptly of the right.
+- The model preserves the three duties independently. Separate countermodels reject denial of choice, denial of consultation, and late information; the positive universal projection covers both detained persons and sentenced prisoners.
+- Confidentiality and practical scope of consultation, access arrangements, permissible restrictions, case-specific promptness and remedies remain legal/application inputs.
+- Synchronized the Chapter 2 audit, source register, remediation queue, classification guards, coverage generator and generated report.
+- New inventory: 247 MODELLED, 1,373 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 207 MODELLED and 1,372 PARTIAL across 1,579 numbered clauses; 1,372 numbered remediation entries. Chapter 2: 178 MODELLED and 61 PARTIAL across 239 source records.
+- Exact-head CI is required to verify the updated tranche.
