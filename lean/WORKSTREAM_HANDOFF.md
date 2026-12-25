@@ -1390,3 +1390,8 @@ The model now binds a majority winner to the presiding person's declaration (A.6
 Schedule 3 Part A contested-election refinement passed exact-head workflow [7430](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51830537849). Full Lean build (37 jobs), Chapter 4 audit, schedule/annexure guards, coverage report and remediation queue all passed. A.6 now binds majority to the presiding person's declaration; A.7 ordinary elimination decreases candidate count exactly once; A.8 models the final-two tie as a separate seven-day further-meeting branch, not ordinary elimination.
 
 Do not promote Schedule 3 to complete. It remains PARTIAL: arbitrary finite candidate-set iteration/termination/result semantics, actual Chief Justice rules and election evidence remain open; Schedule 3 Part B still lacks a global residual-allocation proof.
+
+
+## Active tranche — Section 52(3)
+
+Section 52(3) now has a positive witness and separate omission countermodels for Schedule 3 Part A's application to the Speaker and Deputy Speaker elections. The numbered clause is MODELLED at source-bounded scope; Schedule 3 remains separately PARTIAL. Audit, coverage, queue, guards and report now expect Chapter 4 131/189 and global 459/1,161/80, with 1,160 PARTIAL queue entries. Rerun exact-head CI.
