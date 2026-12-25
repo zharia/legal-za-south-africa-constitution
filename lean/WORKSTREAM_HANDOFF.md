@@ -694,3 +694,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 73(3) now has separate countermodels for the money-Bill exclusion and the section 214 legislation exclusion from NCOP introduction, even when each is otherwise a section 76(3) Bill. Audit/queue and checker updated. Code `fab1abb3ae4b74b5532779c76f06ad1a43b1a803`; checker `421adc2b9667c769cb8909a82074973dc4635213`; audit `4a78ec1e69f026f71344655616d7c07170213cad`; queue `1b88f2bcc91621ff2cc9a80360e9dd806bbf0ade`. Exact-head CI pending.
+
+
+- Section 76 audit/checker corrected: `nationalAssemblyRepassesOriginalBillWithTwoThirds` is a structure field, not a standalone declaration. Audit and queue now point to `Section76BillMediation` and its derived `alternativeVersionFallback`/outcome rules. Audit `afb7a8198cf5fc39b58ece4613b7c71c73307640`; queue `9d143765c51e1280b53d407bb29ccd0660c68d5a`; checker `2084ebe78cb01345231612ba5dc1c6849abec768`. Exact-head CI pending.
