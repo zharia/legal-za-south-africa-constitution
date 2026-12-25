@@ -592,3 +592,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 35(3)(c)–(d): every accused person receives a public trial before an ordinary court; trial must begin and conclude without unreasonable delay. Added independent countermodels for each element. Code `bae322e53646cfba896abaf6a2d57aac9eac75f6`; audit `208aeec5f2ee13257799721b7299615bb345caf9`; queue `64256282a00d51c06de7e96284555ad1d761be99`; checker `ecd64be050c2d6832fc92809ddedfb2300e335bc`. Exact-head CI pending.
+
+
+- Section 62(4) semantic review: retain the one-way rule (any listed qualified ground entails cessation), not an iff. The Constitution's text does not make the five grounds exhaustive; universal model includes an unlisted-cessation witness. The earlier iff experiment is superseded. Current audit remains PARTIAL/HISTORICAL_SOURCE_ONLY pending legal/current-law review.
