@@ -895,3 +895,10 @@ Section 35(1)(b), (b)(i) and (b)(ii) are now MODELLED at source-bounded scope. T
 
 
 - Section 74(5)–(7): seven negative witnesses now cover missing Gazette publication, provincial views, NCOP debate, Speaker/NCOP Chairperson comment tabling, and premature Assembly votes under both sitting/recess timing rules. Updated ten audit/queue rows and checker. Code `ef1ea5aa2f3cbb05000bf2738f90b328cbc83cfd`; checker `b9c806ee26f7932327529e1989de3df97542cb50`; audit `dc39b51d46d7047c56751c8c90ee561e5f3d50a2`; queue `d1af6f14e2667c74440b84cbf2cb0c8caeca6a73`. Exact-head CI pending.
+
+
+## Verification milestone — Section 35(1)(b), 25 December 2026
+
+Exact-head workflow [6799](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51756909324) passed. All 37 Lean targets and all repository guards passed, including Chapter 2's 239-row audit, the global clause-coverage check, report reproducibility and exact remediation-queue parity.
+
+Current inventory: 241 MODELLED / 1,379 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; 201 MODELLED / 1,378 PARTIAL across 1,579 numbered clauses; 1,378 numbered PARTIAL remediation entries. Chapter 2: 172 MODELLED / 67 PARTIAL. Continue from this exact-head verified state; maintain HISTORICAL_SOURCE_ONLY classifications.
