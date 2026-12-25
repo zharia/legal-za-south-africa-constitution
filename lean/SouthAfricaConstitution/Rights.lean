@@ -2348,6 +2348,57 @@ theorem section37_6_every_qualifying_detainee_receives_all_safeguards
     (framework.safeguards person).valid :=
   framework.everyQualifyingDetaineeReceivesSafeguards person hQualifying
 
+/-- Clause-specific projections from the universal section 37(6)
+safeguard package. -/
+theorem section37_6_a_qualifying_detainee_has_prompt_family_or_friend_contact
+    (s : EmergencyDetentionSafeguards) (h : s.valid) :
+    s.adultFamilyMemberOrFriendContactedAsSoonAsReasonablyPossible := by
+  rcases h with ⟨ha, hb, hc, hd, he, hf, hg, hh, hi, hj, hk, hl, hm, hn, ho, hp⟩
+  exact ha
+
+theorem section37_6_b_qualifying_detainee_has_timely_complete_gazette_notice
+    (s : EmergencyDetentionSafeguards) (h : s.valid) :
+    s.gazetteNoticePublishedWithinDays ≤ 5 ∧
+      s.detaineeNameAndPlacePublished ∧ s.emergencyMeasureIdentifiedInNotice := by
+  rcases h with ⟨ha, hb, hc, hd, he, hf, hg, hh, hi, hj, hk, hl, hm, hn, ho, hp⟩
+  exact ⟨hb, hc, hd⟩
+
+theorem section37_6_c_qualifying_detainee_may_choose_and_see_medical_practitioner
+    (s : EmergencyDetentionSafeguards) (h : s.valid) :
+    s.detaineeMayChooseMedicalPractitioner ∧
+      s.medicalVisitsAllowedAtReasonableTimes := by
+  rcases h with ⟨ha, hb, hc, hd, he, hf, hg, hh, hi, hj, hk, hl, hm, hn, ho, hp⟩
+  exact ⟨he, hf⟩
+
+theorem section37_6_d_qualifying_detainee_may_choose_and_see_legal_representative
+    (s : EmergencyDetentionSafeguards) (h : s.valid) :
+    s.detaineeMayChooseLegalRepresentative ∧
+      s.legalVisitsAllowedAtReasonableTimes := by
+  rcases h with ⟨ha, hb, hc, hd, he, hf, hg, hh, hi, hj, hk, hl, hm, hn, ho, hp⟩
+  exact ⟨hg, hh⟩
+
+theorem section37_6_e_initial_review_is_timely_and_release_is_presumptive
+    (s : EmergencyDetentionSafeguards) (h : s.valid) :
+    s.initialCourtReviewWithinDays ≤ 10 ∧
+      s.initialCourtReviewAsSoonAsReasonablyPossible ∧
+      s.courtReleasesUnlessContinuedDetentionNecessary := by
+  rcases h with ⟨ha, hb, hc, hd, he, hf, hg, hh, hi, hj, hk, hl, hm, hn, ho, hp⟩
+  exact ⟨hi, hj, hk⟩
+
+theorem section37_6_g_detainee_may_appear_be_represented_and_make_representations
+    (s : EmergencyDetentionSafeguards) (h : s.valid) :
+    s.detaineeMayAppearPersonally ∧
+      s.detaineeMayBeRepresentedAtReview ∧ s.detaineeMayMakeRepresentations := by
+  rcases h with ⟨ha, hb, hc, hd, he, hf, hg, hh, hi, hj, hk, hl, hm, hn, ho, hp⟩
+  exact ⟨hl, hm, hn⟩
+
+theorem section37_6_h_state_presents_written_reasons_and_serves_them_two_days_early
+    (s : EmergencyDetentionSafeguards) (h : s.valid) :
+    s.writtenReasonsPresentedByState ∧
+      s.writtenReasonsCopyGivenToDetaineeAtLeastDaysBeforeReview ≥ 2 := by
+  rcases h with ⟨ha, hb, hc, hd, he, hf, hg, hh, hi, hj, hk, hl, hm, hn, ho, hp⟩
+  exact ⟨ho, hp⟩
+
 /-- Countermodel: a qualifying emergency detainee whose Gazette notice is
 late does not satisfy the cumulative subsection (6) safeguards. -/
 def section37_6_late_notice_countermodel : EmergencyDetentionCase where
