@@ -246,6 +246,18 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 64(7) must preserve conditional, discretionary additional-officer election")
+        if row["section"] == "67" and row["clause_path"] == "1":
+            required = {
+                "Section67ParticipationExercise",
+                "Section67ParticipationExercise.compliant",
+                "section67_actual_participation_requires_necessity",
+                "section67_participation_without_necessity_countermodel",
+                "section67_participation_without_necessity_is_noncompliant",
+                "section67_no_participation_countermodel",
+                "section67_nonexercise_of_participation_is_compliant",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 67 must condition actual participation on necessity without compelling participation")
         if row["section"] == "68" and row["clause_path"] == "1.1":
             required = {
                 "Section68UniversalConsiderationPowers",
