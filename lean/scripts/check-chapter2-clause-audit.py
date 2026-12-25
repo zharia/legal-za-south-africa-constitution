@@ -714,6 +714,25 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 35(3)(c) must preserve public trial and ordinary-court requirements")
+        if row["section"] == "35" and row["clause_path"] == "3.9":
+            required = {
+                "Section35AccusedEvidenceParticipation",
+                "Section35AccusedEvidenceParticipation.compliant",
+                "section35_3_i_every_accused_person_may_adduce_and_challenge_evidence",
+                "section35_3_i_adducing_evidence_is_required",
+                "section35_3_i_challenging_evidence_is_required",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(3)(i) must preserve both adducing and challenging evidence")
+        if row["section"] == "35" and row["clause_path"] == "3.10":
+            required = {
+                "Section35AccusedSelfIncrimination",
+                "Section35AccusedSelfIncrimination.compliant",
+                "section35_3_j_every_accused_person_is_protected_from_compelled_self_incrimination",
+                "section35_3_j_compelled_self_incrimination_is_prohibited",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(3)(j) must prohibit compelled self-incriminating evidence")
         if row["section"] == "35" and row["clause_path"] == "3.8":
             required = {
                 "Section35AccusedPresumptionSilenceTestimony",
