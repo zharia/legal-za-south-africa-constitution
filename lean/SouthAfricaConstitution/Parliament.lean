@@ -2734,6 +2734,22 @@ theorem section65_2_every_delegation_must_have_conferral_procedure :
   simp [Section65UniversalDelegationAuthority.compliant,
     section65_2_omitted_delegation_countermodel]
 
+/-- Positive witness: a qualifying Act supplies one uniform procedure
+that confers voting authority on every covered provincial delegation. -/
+def section65_2_uniform_conferral_witness :
+    Section65UniversalDelegationAuthority Unit Unit where
+  ActOfParliamentProvidesProcedure := True
+  ActPassedUnderSection76_1Or76_2 := True
+  procedureIsUniform := True
+  isProvincialLegislature := fun _ => True
+  isDelegationOf := fun _ _ => True
+  procedureConfersAuthorityToCastProvincialVote := fun _ _ => True
+
+theorem section65_2_uniform_conferral_witness_is_compliant :
+    section65_2_uniform_conferral_witness.compliant := by
+  simp [Section65UniversalDelegationAuthority.compliant,
+    section65_2_uniform_conferral_witness]
+
 /-- Section 65(1) decision framework. The ordinary nine-province,
 one-vote/five-vote rule applies only where no other constitutional
 provision governs. If a constitutional exception applies, the exceptional
