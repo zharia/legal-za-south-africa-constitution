@@ -225,9 +225,9 @@ clause	34	text	en/02.md	247	247	SouthAfricaConstitution/Rights.lean;Rights/Detai
 section	35		en/02.md	249	291	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; Arrested, detained and accused persons	35
 clause	35	1	en/02.md	251	251	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	Everyone who is arrested for allegedly committing an offence has the right–	35
 clause	35	1.1	en/02.md	252	252	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	to remain silent;	35
-clause	35	1.2	en/02.md	253	253	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	to be informed promptly–	35
-clause	35	1.2.1	en/02.md	254	254	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	of the right to remain silent; and	35
-clause	35	1.2.2	en/02.md	255	255	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	of the consequences of not remaining silent;	35
+clause	35	1.2	en/02.md	253	253	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	to be informed promptly–	35
+clause	35	1.2.1	en/02.md	254	254	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	of the right to remain silent; and	35
+clause	35	1.2.2	en/02.md	255	255	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	of the consequences of not remaining silent;	35
 clause	35	1.3	en/02.md	256	256	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	not to be compelled to make any confession or admission that could be used in evidence against that person;	35
 clause	35	1.4	en/02.md	257	257	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	to be brought before a court as soon as reasonably possible, but not later than–	35
 clause	35	1.4.1	en/02.md	258	258	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	48 hours after the arrest; or	35
