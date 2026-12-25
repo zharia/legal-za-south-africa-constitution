@@ -8404,3 +8404,12 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Current expected inventory: 387 MODELLED / 1,233 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; 347 MODELLED / 1,232 PARTIAL across 1,579 numbered clauses; 40 MODELLED / one PARTIAL / 80 UNASSESSED standalone unnumbered records. Chapter 4: 59 MODELLED / 261 PARTIAL across 320 numbered clauses; remediation queue: 1,232 PARTIAL numbered provisions.
 - The audit remains HISTORICAL_SOURCE_ONLY. Legal interpretation of State-service classifications, office compatibility, insolvency, court declarations, criminal-sentence computation, procedure and current electoral legislation remains external. Exact-head CI must validate the audit/report synchronization before this promotion is treated as verified.
 - Next canonical unit: section 48 (oath or affirmation before Assembly functions).
+
+
+## 25 December 2026 — Section 47 exact-head verification; section 48 strengthened
+
+- Exact-head workflow [7228](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51806803622) passed after the section 47 audit promotion: all 37 Lean targets; all fourteen chapter audits; Chapter 4's 320 numbered clauses validated at 59 MODELLED / 261 PARTIAL; global coverage-report reproducibility; and exact remediation-queue parity at 1,232 PARTIAL provisions.
+- Section 47 is now a verified source-bounded milestone. All 14 numbered records are MODELLED; legal currency remains HISTORICAL_SOURCE_ONLY. This does not decide actual eligibility, disputed status classifications or current electoral-law application.
+- Section 48 is an unnumbered operative passage, not a numbered audit clause. Its source-register record was already MODELLED; strengthened its universal model with countermodels for incomplete declarations and non-Schedule-2 form, plus positive witnesses for both the oath and affirmation alternatives. The pre-functions timing countermodel and universal member quantification remain in place.
+- Exact-head workflow [7229](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51806966893) is the verification gate for the new section 48 proofs.
+- Current inventory remains 387 MODELLED / 1,233 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; 347 MODELLED / 1,232 PARTIAL across 1,579 numbered clauses; Chapter 4 59 MODELLED / 261 PARTIAL. Next numbered section after the section 48 unnumbered passage: section 49.
