@@ -359,32 +359,6 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 63(3) must universally enforce the ground and Council-rules conditions")
-        if row["section"] == "64" and row["clause_path"] == "6":
-            required = {
-                "Section64RemovalPower",
-                "Section64RemovalPower.valid",
-                "section64_6_council_may_remove_presiding_officers",
-                "section64_6_non_exercise_of_removal_power_is_compliant",
-                "section64_6_authorised_removal_witness",
-                "section64_6_authorised_removal_is_valid",
-                "section64_6_unauthorised_removal_countermodel",
-                "section64_6_unauthorised_removal_is_invalid",
-            }
-            if not required.issubset(set(declarations)):
-                fail(f"line {line}: section 64(6) must preserve discretionary removal and authority limits")
-        if row["section"] == "64" and row["clause_path"] == "7":
-            required = {
-                "Section64AdditionalPresidingOfficers",
-                "Section64AdditionalPresidingOfficers.valid",
-                "section64_7_additional_presiding_officers_are_rule_bound",
-                "section64_7_non_exercise_of_additional_election_power_is_compliant",
-                "section64_7_rule_compliant_additional_officer_witness",
-                "section64_7_rule_compliant_additional_officer_is_valid",
-                "section64_7_election_without_rules_countermodel",
-                "section64_7_election_without_rules_is_invalid",
-            }
-            if not required.issubset(set(declarations)):
-                fail(f"line {line}: section 64(7) must preserve delegate, rules and assistance conditions")
         if row["section"] == "65" and row["clause_path"] == "1":
             required = {
                 "Section65DecisionFramework",
@@ -405,6 +379,10 @@ def main() -> None:
                 "section64_6_council_may_remove_presiding_officers",
                 "section64_6_no_removal_countermodel",
                 "section64_6_non_exercise_of_removal_power_is_compliant",
+                "section64_6_authorised_removal_witness",
+                "section64_6_authorised_removal_is_valid",
+                "section64_6_unauthorised_removal_countermodel",
+                "section64_6_unauthorised_removal_is_invalid",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 64(6) must preserve discretionary removal power without compelling its exercise")
@@ -415,6 +393,10 @@ def main() -> None:
                 "section64_7_additional_presiding_officers_are_rule_bound",
                 "section64_7_no_additional_officer_elected_countermodel",
                 "section64_7_non_exercise_of_additional_election_power_is_compliant",
+                "section64_7_rule_compliant_additional_officer_witness",
+                "section64_7_rule_compliant_additional_officer_is_valid",
+                "section64_7_election_without_rules_countermodel",
+                "section64_7_election_without_rules_is_invalid",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 64(7) must preserve conditional, discretionary additional-officer election")
