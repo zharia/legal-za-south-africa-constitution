@@ -8518,3 +8518,6 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Promoted section 53(1), (1)(a)–(c), (2), (2)(a) and (2)(b) to MODELLED. Updated Chapter 4 audit, source register, remediation queue, clause-specific guards, global guard, coverage generator and report.
 - Expected inventory: 411 MODELLED / 1,209 PARTIAL / 80 UNASSESSED across 1,700 records; 347 MODELLED / 1,232 PARTIAL numbered clauses; Chapter 4 83 MODELLED / 237 PARTIAL across 320 numbered clauses; 1,208 PARTIAL remediation entries.
 - Section 52(3) remains PARTIAL pending detailed Schedule 3 Part A formalisation. All classifications remain HISTORICAL_SOURCE_ONLY. Exact-head CI for section 53 is pending.
+
+
+- Verification correction for section 53: the first build found that `by decide` could not synthesize decidability for the Prop-valued validity structures. Replaced the four concrete boundary proofs with explicit simplification of each validity predicate and witness. The numerical thresholds and propositions are unchanged; exact-head CI is pending.
