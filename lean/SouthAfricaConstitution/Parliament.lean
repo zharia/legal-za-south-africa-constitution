@@ -7228,19 +7228,33 @@ theorem section59_1_a_every_committee_process_must_facilitate_involvement :
   have hCommittee := h () (Or.inr True.intro)
   exact hCommittee
 
+/-- Positive witness: every represented Assembly or committee process
+facilitates public involvement. -/
+def section59_1_a_universal_public_involvement_witness :
+    Section59UniversalPublicInvolvement Unit where
+  assemblyProcess := fun _ => True
+  committeeProcess := fun _ => True
+  publicInvolvementFacilitated := fun _ => True
+
+theorem section59_1_a_universal_public_involvement_witness_is_compliant :
+    section59_1_a_universal_public_involvement_witness.compliant := by
+  intro process hp
+  trivial
+
 structure Section59OpenProceedings where
   mustConductBusinessOpenly : Prop
   assemblyAndCommitteeSittingsPublic : Prop
   reasonableMeasuresTaken : Prop
   measuresAreReasonable : Prop
   mayRegulatePublicAndMediaAccess : Prop
-  maySearchPersons : Prop
-  mayRefuseEntryOrRemoveWhereAppropriate : Prop
+  maySearchAnyPerson : Prop
+  mayRefuseEntryWhereAppropriate : Prop
+  mayRemoveWhereAppropriate : Prop
 
 def Section59OpenProceedings.valid (p : Section59OpenProceedings) : Prop :=
   p.mustConductBusinessOpenly ∧ p.assemblyAndCommitteeSittingsPublic ∧
-    ((p.mayRegulatePublicAndMediaAccess ∨ p.maySearchPersons ∨
-      p.mayRefuseEntryOrRemoveWhereAppropriate) →
+    ((p.mayRegulatePublicAndMediaAccess ∨ p.maySearchAnyPerson ∨
+      p.mayRefuseEntryWhereAppropriate ∨ p.mayRemoveWhereAppropriate) →
       p.reasonableMeasuresTaken ∧ p.measuresAreReasonable)
 
 theorem section59_1_b_open_public_proceedings (p : Section59OpenProceedings)
@@ -7256,13 +7270,49 @@ def section59_1_b_unreasonable_access_measure_countermodel :
   reasonableMeasuresTaken := True
   measuresAreReasonable := False
   mayRegulatePublicAndMediaAccess := True
-  maySearchPersons := False
-  mayRefuseEntryOrRemoveWhereAppropriate := False
+  maySearchAnyPerson := False
+  mayRefuseEntryWhereAppropriate := False
+  mayRemoveWhereAppropriate := False
 
 theorem section59_1_b_access_measures_must_be_reasonable :
     ¬ section59_1_b_unreasonable_access_measure_countermodel.valid := by
   simp [Section59OpenProceedings.valid,
     section59_1_b_unreasonable_access_measure_countermodel]
+
+/-- Positive witness: open sittings are preserved while each enumerated
+access/search/refusal/removal measure is exercised only as a reasonable
+measure. The statutory permissions remain permissions, not duties. -/
+def section59_1_b_open_public_proceedings_witness :
+    Section59OpenProceedings where
+  mustConductBusinessOpenly := True
+  assemblyAndCommitteeSittingsPublic := True
+  reasonableMeasuresTaken := True
+  measuresAreReasonable := True
+  mayRegulatePublicAndMediaAccess := True
+  maySearchAnyPerson := True
+  mayRefuseEntryWhereAppropriate := True
+  mayRemoveWhereAppropriate := True
+
+theorem section59_1_b_open_public_proceedings_witness_is_valid :
+    section59_1_b_open_public_proceedings_witness.valid := by
+  simp [Section59OpenProceedings.valid,
+    section59_1_b_open_public_proceedings_witness]
+
+/-- The statutory permission to search is expressly person-wide; it is
+not narrowed to a closed class of visitors. -/
+theorem section59_1_b_search_may_extend_to_any_person
+    (p : Section59OpenProceedings) (h : p.valid)
+    (hs : p.maySearchAnyPerson) :
+    p.reasonableMeasuresTaken ∧ p.measuresAreReasonable :=
+  h.2.2 (Or.inr (Or.inl hs))
+
+/-- Refusal of entry and removal are separately represented and each is
+qualified by appropriateness. -/
+theorem section59_1_b_refusal_or_removal_requires_reasonable_measures
+    (p : Section59OpenProceedings) (h : p.valid)
+    (hr : p.mayRefuseEntryWhereAppropriate ∨ p.mayRemoveWhereAppropriate) :
+    p.reasonableMeasuresTaken ∧ p.measuresAreReasonable :=
+  h.2.2 (Or.inr (Or.inr hr))
 
 structure Section59CommitteeExclusion where
   publicOrMediaExcluded : Prop
@@ -7284,6 +7334,30 @@ theorem section59_2_committee_exclusion_requires_justification :
     ¬ section59_2_unjustified_committee_exclusion_countermodel.valid := by
   simp [Section59CommitteeExclusion.valid,
     section59_2_unjustified_committee_exclusion_countermodel]
+
+/-- Positive witness: committee exclusion can satisfy the constitutional
+exception where it is reasonable and justifiable in an open and democratic
+society. -/
+def section59_2_justified_committee_exclusion_witness :
+    Section59CommitteeExclusion where
+  publicOrMediaExcluded := True
+  reasonableAndJustifiableInOpenDemocraticSociety := True
+
+theorem section59_2_justified_committee_exclusion_is_valid :
+    section59_2_justified_committee_exclusion_witness.valid := by
+  simp [Section59CommitteeExclusion.valid,
+    section59_2_justified_committee_exclusion_witness]
+
+/-- Non-exclusion is also compliant; the exception is not a duty to close
+committee proceedings. -/
+def section59_2_no_exclusion_witness : Section59CommitteeExclusion where
+  publicOrMediaExcluded := False
+  reasonableAndJustifiableInOpenDemocraticSociety := False
+
+theorem section59_2_no_exclusion_is_valid :
+    section59_2_no_exclusion_witness.valid := by
+  simp [Section59CommitteeExclusion.valid,
+    section59_2_no_exclusion_witness]
 
 /-- Sections 61–62: each provincial delegation designates permanent and
 special delegates; permanent delegates serve at the legislature's pleasure
