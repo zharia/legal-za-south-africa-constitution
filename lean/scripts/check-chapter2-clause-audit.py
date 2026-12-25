@@ -289,7 +289,7 @@ def main() -> None:
                 "section37_1_declaration_without_qualifying_national_threat_is_invalid",
             }
             if not required.issubset(set(declarations)):
-                fail(f"line {line}: section 37(1)(a) must connect the enumerated threat category to a threat to the life of the nation")
+                fail(f"line {number}: section 37(1)(a) must connect the enumerated threat category to a threat to the life of the nation")
         if row["section"] == "37" and row["clause_path"] == "1.2":
             required = {
                 "valid_emergency_declaration_requires_necessity",
@@ -298,7 +298,7 @@ def main() -> None:
                 "section37_1_declaration_without_necessity_is_invalid",
             }
             if not required.issubset(set(declarations)):
-                fail(f"line {line}: section 37(1)(b) must enforce necessity as an independent cumulative condition)
+                fail(f"line {number}: section 37(1)(b) must enforce necessity as an independent cumulative condition")
         if row["section"] == "37" and row["clause_path"] == "2.2":
             required = {
                 "Section37UniversalEmergencyExtensions",
