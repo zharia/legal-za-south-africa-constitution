@@ -5255,7 +5255,7 @@ theorem section51_1_later_sitting_and_recess_responsibilities_are_independent
     s.assemblyDeterminesTimeOfOtherSittings ∧
       s.assemblyDeterminesDurationOfOtherSittings ∧
       s.assemblyDeterminesRecessPeriods :=
-  section51_1_assembly_determines_later_sittings_and_recess s h
+  ⟨h.2.1, h.2.2.1, h.2.2.2⟩
 
 theorem section51_1_assembly_determines_later_sittings_and_recess
     (s : Section51FirstSitting) (h : s.valid) :
