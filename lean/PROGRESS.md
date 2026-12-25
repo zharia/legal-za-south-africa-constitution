@@ -7681,3 +7681,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added an explicit projection theorem for the rule that a constitutional amendment Bill may contain only constitutional amendments and matters connected with those amendments.
 - Added a negative witness in which every other process condition is satisfied but the Bill contains an unconnected provision; the validity predicate rejects it. Updated the section 74(4) audit/queue row and Chapter 4 checker.
 - Code commit: `c95cdd441d0962c1fde441bede0ea788fe2f0a51`; checker `612025672c243ff9f549766c55ef9b29e85cc19f`; audit `413c7c6ff9489239ae3804fda65d6632eab0de44`; queue `7e510993d8d9bd86c0e392392330aaaf7024a99e`. Exact-head CI pending.
+
+
+## Chapter 4 — section 80: eligibility applies to every filed application
+
+- Connected the previously separate eligibility predicate to the filing event. A filed application must be made by National Assembly members, supported by at least one third of the Assembly's total membership, and made within 30 days after assent; merely defining an eligibility predicate is no longer sufficient.
+- Added a theorem deriving eligibility for every filed application and countermodels for an under-supported filing and a filing after the 30-day limit. Interim suspension and costs remain separately conditional on their own statutory triggers.
+- Updated the section 80 parent and filing/threshold/deadline audit and queue rows and added a Chapter 4 checker guard.
+- Code commit: `c26c5371fda298450f05a75c075ecf14c17a55df`; audit/queue rows synchronized; checker `456a3c7233b32d516e96c3cb73c30eb33af69a95`. Exact-head CI pending.
