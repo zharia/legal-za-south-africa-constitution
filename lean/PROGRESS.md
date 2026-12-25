@@ -7590,3 +7590,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The first build after adding the distinct original-Bill fallback field failed because a broad constructor-field insertion also matched two theorem result lines containing the same field name and inserted record syntax into their proof blocks. Removed those two stray lines; all actual mediation record constructors retain the new field.
 - Corrective code commit: `27647846377980ea1ae037a5b23334442a2462cb`. Exact-head CI pending; the earlier failed run is not a verification result.
+
+
+## Chapter 4 — section 77(2): universal restriction on money-Bill contents
+
+- Added `Section77UniversalPermittedScope`, an open-domain model over every matter included in a money Bill. Each included matter must fall within one of the four exhaustive constitutional categories: subordinate matter incidental to appropriation; imposition/abolition/reduction of national taxes; exemption from national taxes; or authorisation of direct charges against the National Revenue Fund.
+- Added a theorem projecting the permitted-category requirement to every included matter and a countermodel rejecting an unrelated matter. The existing classification model remains separate, preserving the distinction between what makes a Bill a money Bill under subsection (1) and what other matters it may contain under subsection (2).
+- Updated the section 77 parent and subsection (2) audit/queue rows and added a Chapter 4 checker guard. The legal classification of a real matter and the meaning of 'incidental to appropriation' remain external.
+- Code commit: `8e7d848ffbfe3581a4f5f2c4d512cb825db2f6a4`; audit `bc612eef2b7dcb236231023a2e07d33b172c1d44`; queue `ee6629a23b6a51876d58865cbbc87171a562006a`; checker `d597dc667f4ba64c804725647813fadb0a32241f`. Exact-head CI pending.
