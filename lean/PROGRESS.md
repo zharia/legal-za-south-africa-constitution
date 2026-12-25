@@ -7914,3 +7914,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated the five Section 38 child audit rows, remediation queue and Chapter 2 validator to require the category-specific theorem and negative witness.
 - Run [51753056166](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51753056166) compiled the Lean model, including the new Section 38 proofs, but the subsequent Chapter 2 audit guard found that the Section 37(2)(a) and (b) child rows omitted explicit links to the universal declaration model. Added those model and compliance declarations to both audit rows and synchronised the queue.
 - The next exact-head run is [51753306902](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51753306902). It must pass the full Lean build, audit guards, coverage-report check and queue parity before this tranche is treated as verified.
+
+
+## Section 73(5) — both inter-House referral duties have negative witnesses
+
+- The universal section 73 model already projected both referral duties. Added independent countermodels to show that a Bill cannot be withheld from the NCOP after Assembly passage when Council consideration is required, and cannot be withheld from the Assembly after NCOP passage.
+- Strengthened the Chapter 4 checker to require both countermodels and their rejection theorems. Updated the clause audit and remediation queue. Code `836b83cb19cdbe4bbf16af1ff4754500409fdb9d`; checker `c189ddfe6025d9715be8de533c8668cc964a72c7`; audit `54808b7aebc777588a33621b5adb525bbe9fc6df`; queue `b29da6b976c47d507feacb33ef97ff6f0e741c09`. Exact-head CI pending.
