@@ -1426,3 +1426,6 @@ Expected totals: Chapter 4 136 MODELLED / 184 PARTIAL; global 464 MODELLED / 1,1
 
 
 The section 63(1) positive-witness name was also stale in the clause-specific guard. Corrected it to `section63_1_sitting_schedule_exercise_witness`; rerun exact-head CI.
+
+
+The section 64(6)–(7) proof requirements are integrated into the existing clause-specific guards (no duplicate blocks). Section 63(1)'s stale witness name is corrected in its guard. Exact-head CI pending.
