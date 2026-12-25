@@ -721,3 +721,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 80 now connects actual filing to the one-third membership-support threshold and 30-day deadline; added under-supported and late-filing countermodels. Code `c26c5371fda298450f05a75c075ecf14c17a55df`; checker `456a3c7233b32d516e96c3cb73c30eb33af69a95`. Exact-head CI pending.
+
+
+- Corrected a Chapter 4 checker overreach: section 80(1) is the standing permission; the one-third and 30-day filing gates belong to section 80(2). The checker now applies those requirements only to clauses 2, 2.1 and 2.2. Commit `31b4455ef553586f610cd0626f9beef0291cc252`; exact-head CI pending.
