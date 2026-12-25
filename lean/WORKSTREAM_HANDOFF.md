@@ -1097,3 +1097,10 @@ The first rerun passed the Lean build and Chapter 1 audit but stopped at the glo
 ## Verification milestone — section 3, 25 December 2026
 
 Exact-head workflow [7086](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51788921725) passed: all 37 Lean targets, all chapter/source/manifest guards, amendment replay, module boundaries, ontology and schedule checks, global coverage validation, report reproducibility and remediation-queue parity. Chapter 1: 10 MODELLED / 14 PARTIAL; Chapter 2: 226 MODELLED / 13 PARTIAL. The queue has 1,319 numbered PARTIAL provisions. Section 3 is verified at source-bounded scope only; all records remain HISTORICAL_SOURCE_ONLY.
+
+
+## Current handoff — section 6(1) amendment-aware source model
+
+Section 6(1) now has a versioned source model: eleven historical official-language entries from the pinned Constitution, mapped in order to the amended OfficialLanguage catalogue, with South African Sign Language as the one additional entry. The Lean proofs establish historical count/distinctness, order preservation and the one-entry delta. The amendment's replacement payload and conflicting commencement evidence remain separate; no legal commencement date is asserted. The Chapter 1 audit, canonical register, queue, checker, global guard, generator and report have been updated.
+
+Current inventory: 301 MODELLED / 1,319 PARTIAL / 80 UNASSESSED; 261 MODELLED / 1,318 PARTIAL numbered clauses; Chapter 1 11 MODELLED / 13 PARTIAL. Run exact-head CI. The next unresolved Chapter 1 source records are section 6(2) onward; retain the distinction between textual formalisation and current-law/precedent reconciliation.
