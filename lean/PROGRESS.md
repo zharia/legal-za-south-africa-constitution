@@ -8509,3 +8509,12 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Global inventory: 404 MODELLED / 1,216 PARTIAL / 80 UNASSESSED across 1,700 records; 340 MODELLED / 1,239 PARTIAL numbered clauses; 1,215 numbered PARTIAL queue entries. Chapter 4 has 76 MODELLED / 244 PARTIAL across 320 numbered clauses.
 - The workflow's informational Chapter 4 summary still printed the section-51-only count 72/248. Corrected that output to 76/244; the validation and report already reflected the correct classification.
 - Section 52(3) remains PARTIAL because the detailed Schedule 3 Part A election procedure has not yet been formalised. All classifications remain HISTORICAL_SOURCE_ONLY.
+
+
+## 25 December 2026 — Section 53 (Assembly decisions)
+
+- Formalised all seven numbered records in section 53 at source-bounded scope: the parent/child rules for Bill quorums, other-question quorums, majority of votes cast, tie-breaking and the presiding member's deliberative-vote exception.
+- Added positive and negative boundary witnesses: 51/100 for the Bill quorum (50/100 rejected); 34/100 for the one-third quorum (33/100 rejected); 51/100 votes cast for a majority (a tie rejected); and exactly two-thirds required support for the deliberative-vote exception (66/100 rejected). Added a compliant tie/deciding-vote witness and a theorem proving that an actual deliberative vote necessarily satisfies the two-thirds exception.
+- Promoted section 53(1), (1)(a)–(c), (2), (2)(a) and (2)(b) to MODELLED. Updated Chapter 4 audit, source register, remediation queue, clause-specific guards, global guard, coverage generator and report.
+- Expected inventory: 411 MODELLED / 1,209 PARTIAL / 80 UNASSESSED across 1,700 records; 347 MODELLED / 1,232 PARTIAL numbered clauses; Chapter 4 83 MODELLED / 237 PARTIAL across 320 numbered clauses; 1,208 PARTIAL remediation entries.
+- Section 52(3) remains PARTIAL pending detailed Schedule 3 Part A formalisation. All classifications remain HISTORICAL_SOURCE_ONLY. Exact-head CI for section 53 is pending.
