@@ -9415,6 +9415,95 @@ theorem section70_2_a_every_committee_has_all_six_rule_dimensions
     r.providesDuration committee :=
   h committee hc
 
+/-- Positive model: every member of the example committee domain is
+treated as a Council committee and all six required rule dimensions exist. -/
+def section70_2_a_all_six_committee_rule_dimensions_witness :
+    Section70UniversalCommitteeRules Unit where
+  isCouncilCommittee := fun _ => True
+  providesEstablishment := fun _ => True
+  providesComposition := fun _ => True
+  providesPowers := fun _ => True
+  providesFunctions := fun _ => True
+  providesProcedures := fun _ => True
+  providesDuration := fun _ => True
+
+theorem section70_2_a_all_six_committee_rule_dimensions_witness_is_compliant :
+    section70_2_a_all_six_committee_rule_dimensions_witness.compliant := by
+  intro committee hCommittee
+  exact ⟨True.intro, True.intro, True.intro, True.intro, True.intro, True.intro⟩
+
+/-- Any Council committee lacking a rule on establishment violates the
+universal six-dimension requirement. -/
+theorem section70_2_a_omitting_establishment_is_noncompliant
+    {Committee : Type} (r : Section70UniversalCommitteeRules Committee)
+    (committee : Committee) (hc : r.isCouncilCommittee committee)
+    (hMissing : ¬ r.providesEstablishment committee) :
+    ¬ r.compliant := by
+  intro h
+  rcases h committee hc with ⟨hEstablishment, hComposition, hPowers,
+    hFunctions, hProcedures, hDuration⟩
+  exact hMissing hEstablishment
+
+/-- Any Council committee lacking a rule on composition violates the
+universal six-dimension requirement. -/
+theorem section70_2_a_omitting_composition_is_noncompliant
+    {Committee : Type} (r : Section70UniversalCommitteeRules Committee)
+    (committee : Committee) (hc : r.isCouncilCommittee committee)
+    (hMissing : ¬ r.providesComposition committee) :
+    ¬ r.compliant := by
+  intro h
+  rcases h committee hc with ⟨hEstablishment, hComposition, hPowers,
+    hFunctions, hProcedures, hDuration⟩
+  exact hMissing hComposition
+
+/-- Any Council committee lacking a rule on powers violates the
+universal six-dimension requirement. -/
+theorem section70_2_a_omitting_powers_is_noncompliant
+    {Committee : Type} (r : Section70UniversalCommitteeRules Committee)
+    (committee : Committee) (hc : r.isCouncilCommittee committee)
+    (hMissing : ¬ r.providesPowers committee) :
+    ¬ r.compliant := by
+  intro h
+  rcases h committee hc with ⟨hEstablishment, hComposition, hPowers,
+    hFunctions, hProcedures, hDuration⟩
+  exact hMissing hPowers
+
+/-- Any Council committee lacking a rule on functions violates the
+universal six-dimension requirement. -/
+theorem section70_2_a_omitting_functions_is_noncompliant
+    {Committee : Type} (r : Section70UniversalCommitteeRules Committee)
+    (committee : Committee) (hc : r.isCouncilCommittee committee)
+    (hMissing : ¬ r.providesFunctions committee) :
+    ¬ r.compliant := by
+  intro h
+  rcases h committee hc with ⟨hEstablishment, hComposition, hPowers,
+    hFunctions, hProcedures, hDuration⟩
+  exact hMissing hFunctions
+
+/-- Any Council committee lacking a rule on procedures violates the
+universal six-dimension requirement. -/
+theorem section70_2_a_omitting_procedures_is_noncompliant
+    {Committee : Type} (r : Section70UniversalCommitteeRules Committee)
+    (committee : Committee) (hc : r.isCouncilCommittee committee)
+    (hMissing : ¬ r.providesProcedures committee) :
+    ¬ r.compliant := by
+  intro h
+  rcases h committee hc with ⟨hEstablishment, hComposition, hPowers,
+    hFunctions, hProcedures, hDuration⟩
+  exact hMissing hProcedures
+
+/-- Any Council committee lacking a rule on duration violates the
+universal six-dimension requirement. -/
+theorem section70_2_a_omitting_duration_is_noncompliant
+    {Committee : Type} (r : Section70UniversalCommitteeRules Committee)
+    (committee : Committee) (hc : r.isCouncilCommittee committee)
+    (hMissing : ¬ r.providesDuration committee) :
+    ¬ r.compliant := by
+  intro h
+  rcases h committee hc with ⟨hEstablishment, hComposition, hPowers,
+    hFunctions, hProcedures, hDuration⟩
+  exact hMissing hDuration
+
 /-- Section 70(2)(b): each province is represented in Council
 proceedings, with the express democratic-consistency qualification. -/
 structure Section70UniversalProvinceParticipation (Province : Type) where
