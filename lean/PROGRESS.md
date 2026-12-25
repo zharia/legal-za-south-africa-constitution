@@ -8644,3 +8644,11 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - The contested-election model now requires the presiding person to declare a majority winner elected; ordinary elimination is conditioned on the absence of the final-two tie exception and reduces the candidate count by exactly one; a final two-candidate tie requires the seven-day further-meeting route and excludes ordinary elimination.
 - Schedule 3 audit items A.6–A.8 and their guard requirements now reference these refinements.
 - Schedule 3 remains PARTIAL (13 audit items) because the full iterative tally/state-machine proof, proof of process termination/result over arbitrary finite candidate sets, source incorporation of actual Chief Justice rules, and operational election evidence are not complete. The existing Part B global residual-allocation proof also remains open.
+
+
+## Section 52(3) — Schedule 3 incorporation (25 December 2026)
+
+- Added a positive witness that Schedule 3 Part A applies to both the Speaker and Deputy Speaker elections, plus separate countermodels for omission from either election.
+- Promoted section 52(3) to MODELLED at source-bounded scope. This records the constitutional incorporation and both election targets; it does not claim that every Schedule 3 operational detail or external fact has been settled.
+- Updated Chapter 4 audit, clause coverage register, remediation queue, clause-specific guard, global semantic guard, coverage generator and report. New expected baseline: Chapter 4 131 MODELLED / 189 PARTIAL; global 459 MODELLED / 1,161 PARTIAL / 80 UNASSESSED; 1,160 PARTIAL remediation entries.
+- Schedule 3 itself remains PARTIAL pending the full iterative election state machine and external rules/evidence. Exact-head CI pending.
