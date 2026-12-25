@@ -5615,7 +5615,7 @@ def section52_4_minimum_majority_presence_witness :
 
 theorem section52_4_minimum_majority_presence_is_compliant :
     section52_4_minimum_majority_presence_witness.valid := by
-  norm_num [Section52RemovalOfPresidingOfficer.valid,
+  simp [Section52RemovalOfPresidingOfficer.valid,
     section52_4_minimum_majority_presence_witness]
 
 /-- The attendance threshold is conditional on adoption of a removal
@@ -5630,7 +5630,7 @@ def section52_4_no_resolution_low_attendance_witness :
 
 theorem section52_4_no_resolution_does_not_trigger_presence_threshold :
     section52_4_no_resolution_low_attendance_witness.valid := by
-  norm_num [Section52RemovalOfPresidingOfficer.valid,
+  simp [Section52RemovalOfPresidingOfficer.valid,
     section52_4_no_resolution_low_attendance_witness]
 
 /-- Section 52(5): additional presiding officers may be elected under the
