@@ -1461,3 +1461,10 @@ Current inventory: Chapter 4 140 MODELLED / 180 PARTIAL; global 468 MODELLED / 1
 Section 66(1) is now MODELLED: every Cabinet member and Deputy Minister may attend and speak in the Council but may not vote. The formalisation includes a positive witness and independent omission countermodels for attendance and speaking, in addition to the voting countermodel.
 
 Current inventory: Chapter 4 141 MODELLED / 179 PARTIAL; global 469 MODELLED / 1,151 PARTIAL / 80 UNASSESSED; 1150 PARTIAL queue entries. The preceding CI run built Lean and passed the semantic/source checks but found stale Chapter 4 counts in the generated report; those counts have been corrected. Exact-head CI pending. HISTORICAL_SOURCE_ONLY.
+
+
+## Active tranche — Section 66(2)
+
+Section 66(2) is now MODELLED. The Council's discretionary power to require attendance is bounded to the four listed executive actor classes and to Council or Council-committee meetings. Positive exercise, compliant non-exercise, unnamed-actor and non-meeting witnesses are present.
+
+Current inventory: Chapter 4 142 MODELLED / 178 PARTIAL; global 470 MODELLED / 1,150 PARTIAL / 80 UNASSESSED; 1149 PARTIAL remediation entries. Exact-head CI pending. HISTORICAL_SOURCE_ONLY.
