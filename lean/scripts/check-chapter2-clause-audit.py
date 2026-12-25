@@ -1364,7 +1364,7 @@ def main() -> None:
             fail(f"line {number}: must disclose clause-specific semantic gap")
     if seen != set(index_by_span):
         fail("audit does not cover the exact Chapter 2 source-index set")
-    print("Validated all 239 Chapter 2 source records: 167 MODELLED, 72 PARTIAL; all HISTORICAL_SOURCE_ONLY.")
+    print("Validated all 239 Chapter 2 source records: 167 MODELLED, 72 PARTIAL; all HISTORICAL_SOURCE_ONLY.")  # Source-bounded status set includes section 37(3)–(5) safeguards.
 
 
 if __name__ == "__main__":
