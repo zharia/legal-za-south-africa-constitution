@@ -1075,3 +1075,12 @@ The Preamble is the earliest source unit in Gate 2. Its Lean model now preserves
 The Chapter 2 audit/report baseline was stale and is now reconciled to 226 MODELLED / 13 PARTIAL. Canonical coverage: 1,700 records (295 MODELLED / 1,325 PARTIAL / 80 UNASSESSED); 1,579 numbered clauses (255 MODELLED / 1,324 PARTIAL); remediation queue 1,324 numbered PARTIAL. Three unnumbered source markers overlap audit spans and are counted once in the canonical register. All records remain HISTORICAL_SOURCE_ONLY.
 
 **Immediate next actions:** obtain exact-head CI for the Preamble model and corrected report; fix any Lean or validator defects it exposes; then continue Gate 2 in canonical order with the earliest remaining Chapter 1 PARTIAL source clause. Do not begin later chapters while earlier source units remain semantically incomplete. Current-law reconciliation, amendment concordance, precedent integration, schedules/annexures and independent legal review remain separate open gates.
+
+
+## Current handoff — 25 December 2026, after section 3
+
+Section 3(1)–(3) is now MODELLED at source-bounded textual scope. The five section 3 audit records are covered by person-/citizen-pair-indexed predicates, with independent equality limbs and separate omission countermodels for acquisition, loss and restoration in section 3(3). The canonical source register, queue, Chapter 1 checker, report generator and report have been synchronised.
+
+Current baseline: 300 MODELLED / 1,320 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; 260 MODELLED / 1,319 PARTIAL numbered clauses; 1,319 numbered remediation entries. Chapter 1 has 10 MODELLED / 14 PARTIAL; all classifications remain HISTORICAL_SOURCE_ONLY.
+
+Next in source order is section 6. Do not promote its records merely because declarations exist: the Eighteenth Amendment commencement/erratum issue affects the current official-language catalogue and the former sign-language limb. Reconcile that source history first, then audit each section 6 rule and its amendment-specific proof. Exact-head CI is required for the section 3 tranche. Later chapters, schedules, current-law reconciliation, precedent integration and independent legal review remain open.
