@@ -724,6 +724,15 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 35(3)(i) must preserve both adducing and challenging evidence")
+        if row["section"] == "35" and row["clause_path"] == "3.15":
+            required = {
+                "Section35AccusedHigherCourtReview",
+                "Section35AccusedHigherCourtReview.compliant",
+                "section35_3_o_every_accused_has_higher_court_appeal_or_review",
+                "section35_3_o_higher_court_route_is_required",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(3)(o) must preserve a higher-court appeal or review route")
         if row["section"] == "35" and row["clause_path"] == "3.13":
             required = {
                 "Section35DoubleJeopardy",
