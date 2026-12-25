@@ -8709,7 +8709,7 @@ theorem section79_accommodated_reservations_require_assent
     (hReferred : d.billReferredBackForReconsideration)
     (hAccommodated : d.reservationsFullyAccommodatedAfterReconsideration) :
     d.presidentAssentsAndSigns :=
-  (h.2.1 hReferred).2.1 hAccommodated
+  ((h.2.1 hReferred).2.1 hAccommodated).2
 
 theorem section79_reconsideration_requires_prior_referral
     (d : PresidentialBillDecision) (h : d.compliant)
