@@ -7598,3 +7598,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a theorem projecting the permitted-category requirement to every included matter and a countermodel rejecting an unrelated matter. The existing classification model remains separate, preserving the distinction between what makes a Bill a money Bill under subsection (1) and what other matters it may contain under subsection (2).
 - Updated the section 77 parent and subsection (2) audit/queue rows and added a Chapter 4 checker guard. The legal classification of a real matter and the meaning of 'incidental to appropriation' remain external.
 - Code commit: `8e7d848ffbfe3581a4f5f2c4d512cb825db2f6a4`; audit `bc612eef2b7dcb236231023a2e07d33b172c1d44`; queue `ee6629a23b6a51876d58865cbbc87171a562006a`; checker `d597dc667f4ba64c804725647813fadb0a32241f`. Exact-head CI pending.
+
+
+## Chapter 4 checker repair and verification status
+
+- The first section 66 checker insertion landed inside the section 67 unnumbered-row list comprehension, producing a Python syntax error. Repaired the placement: section 66(2) is now checked in the numbered-clause loop, while section 67's unnumbered source record checks the new participation-exercise declarations in its own required set.
+- Checker repair commit: `bbc772d254491edff9cff9335c3cd21b1d0c7414`. Exact-head CI pending. A separate recent Lean failure on run `51699573714` was in an existing section 77 countermodel application (argument/type mismatch); it is outside the section 65–67 changes and must be resolved before the project can return to green.
