@@ -776,3 +776,8 @@ Resume the Golden Path's Gate 2 in canonical source order. The current Chapter 2
 
 
 - Section 76(5) countermodels now prove invalidity by unfolding the concrete validity predicate with `simp`; `decide` could not synthesize decidability for the opaque proposition. Code `298cee7357c511059b48642779fccd4105229f40`; exact-head CI pending.
+
+
+## Verification update — 25 December 2026
+
+The coverage-report and numbered-queue corrections passed their Python guards in the full workflow. The subsequent Lean build exposed a separate Section 76 proof issue in `Parliament.lean`: two route-dependent match projections used brittle rewrites, and three negative witnesses relied on unavailable decidability. The route proofs now split on the route equality; the negative witnesses assume validity and simplify the contradiction. Section 37(1)'s new threat-causation and necessity model compiled in that run. Trigger a fresh exact-head full CI run for the combined tree before proceeding to the next source unit.
