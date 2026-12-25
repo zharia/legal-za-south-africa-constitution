@@ -1958,7 +1958,7 @@ theorem section62_4_5_rule_qualified_absence_causes_cessation
     (hAbsence : c.absentFromCouncilWithoutPermission)
     (hRules : c.councilRulesPrescribeLossForAbsenceCircumstances) :
     c.ceasesToBePermanentDelegate :=
-  h (Or.inr (Or.inr (Or.inr (Or.inr ⟨hAbsence, hRules⟩)))
+  h (Or.inr (Or.inr (Or.inr (Or.inr ⟨hAbsence, hRules⟩))))
 
 /-- Loss of confidence without recall does not satisfy section 62(4)(c). -/
 def section62_4_confidence_loss_without_recall_countermodel :
