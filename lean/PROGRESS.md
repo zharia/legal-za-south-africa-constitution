@@ -7435,3 +7435,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The Chapter 2 validator subsequently identified three remaining clause rows whose gap fields did not explicitly carry the required `clause-specific` marker, and whose assessments needed the broader section-level model disclosure. Added the disclosures to rows 3.7, 3.13 and 3.14 and synchronized their queue rows. No Lean semantics changed.
 - Audit: `dbf479d1f997277764593f8e9a2d688a340cdc46`; queue: `ac7810293490e9d0468179908add8ccecb49afe2`. Exact-head CI pending.
+
+
+## Chapter 2 — section 35(3)(o): higher-court appeal or review
+
+- Added a person-indexed model requiring every accused person to have at least one of the two constitutional routes: appeal to a higher court or review by a higher court. A countermodel rejects a system that provides neither route.
+- Updated parent and clause-level audit/queue rows and added a Chapter 2 checker guard. Leave requirements, jurisdiction, grounds, record, review standard, remedies and factual application remain external.
+- Code: `34e6b70bec06369575e18889ef009be1b07c0749`; audit: `82567f3148695ca89660539ecec8068fe59fa512`; queue: `136b66bfe27ab1ad667f1a031278e7f9aba9cf0e`; checker: `1f61ae126e923d7965936cdbfcf1514087d77159`. Exact-head CI pending.
