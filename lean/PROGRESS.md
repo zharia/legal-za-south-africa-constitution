@@ -8767,3 +8767,13 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Promoted sections 68(1)(a) and (b) to MODELLED; updated audit, source coverage, remediation queue, declaration/classification guards, global baseline, coverage generator and report.
 - Expected totals: Chapter 4 144 MODELLED / 176 PARTIAL; global 472 MODELLED / 1,148 PARTIAL / 80 UNASSESSED; 1147 PARTIAL remediation entries. Exact-head CI pending.
 - Section 67's unnumbered participation text also received positive necessity-qualified and non-voting witnesses; it remains PARTIAL as required by the separate unnumbered-span classification policy. All statuses remain HISTORICAL_SOURCE_ONLY.
+
+
+## 25 December 2026 — Section 69(1)(c), NCOP compulsion
+
+- Added a positive lawful-compulsion witness: the target is a person/institution, the compulsion enforces an existing summons/report requirement, and national legislation supplies the authority.
+- Retained independent countermodels for compulsion without the prior requirement and without a legal basis, plus a non-exercise witness.
+- Promoted section 69(1)(c) to MODELLED; synchronised the Chapter 4 audit, source coverage, remediation queue, exact-declaration/classification guard, global semantic baseline, coverage generator and report.
+- Current inventory: Chapter 4 145 MODELLED / 175 PARTIAL across 320 numbered clauses; global 473 MODELLED / 1,147 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; remediation queue 1146 PARTIAL entries.
+- Section 65(1)'s exact five-of-nine witness was repaired after CI exposed the correct zero-argument signature of `List.nodup_range`; the Lean build then passed, with the next CI failure limited to a stale coverage report. The report/generator and current section 69 inventory have now been synchronised; exact-head CI is pending.
+- The model still abstracts the content/validity of enabling instruments, service, target identity, evidence and factual application. Classification remains HISTORICAL_SOURCE_ONLY.
