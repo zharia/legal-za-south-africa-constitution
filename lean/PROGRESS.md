@@ -8697,3 +8697,6 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 
 
 - CI correction: the section 63(1) guard itself retained the earlier mistaken witness name even after the audit register had been corrected. Updated the guard to the actual Lean declaration `section63_1_sitting_schedule_exercise_witness`. The failure was declaration-name parity only; rerun exact-head CI.
+
+
+- Audit-maintenance correction: merged the new section 64(6)–(7) proof requirements into the pre-existing guards rather than retaining duplicate guard blocks. The section 63(1) stale name has also been corrected in the clause-specific guard. Exact-head CI is pending.
