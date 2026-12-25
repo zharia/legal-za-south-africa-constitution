@@ -1309,3 +1309,12 @@ Workflow 7319 passed after retrying a transient HTTP 503 during toolchain instal
 Section 55(1) and (2), including all six subclauses/children represented in the audit, are now MODELLED at source-bounded scope. Positive witnesses cover the four permissive legislative options, non-money-Bill initiative/preparation, the oversight objects and a universal accountability/oversight instance. A money-Bill countermodel is rejected. The section 55(2) model retains open domains for national-sphere executive organs and organs of state; existing countermodels reject missing accountability and excluded oversight.
 
 All eight section 55 audit rows are MODELLED; declaration references were checked against Parliament.lean. Expected inventory: 419 MODELLED / 1,201 PARTIAL / 80 UNASSESSED overall; 355 MODELLED / 1,224 PARTIAL numbered; Chapter 4 91 MODELLED / 229 PARTIAL across 320 rows; 1,200 PARTIAL remediation entries. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI pending. No money-Bill definition or institution classification is inferred. Next target: section 56.
+
+
+Section 55 exact-head workflow 7331 passed (37 Lean targets, Chapter 4 checks, report reproducibility and queue parity). The validator's informational count was then corrected to reflect the subsequent section 56 tranche.
+
+## Active tranche — Section 56
+
+Section 56(1) and paragraphs (a)–(d) are now classified MODELLED. Added separate positive witnesses for oath/affirmation evidence and document production; lawful compulsion; all submission types; and a universal open-domain compliant instance. Added a countermodel showing that a lawful basis does not suffice absent the required connection to a paragraph (a) summons or paragraph (b) report. Existing open-domain coverage distinguishes persons from institutions and interested sources.
+
+Expected inventory: 424 MODELLED / 1,196 PARTIAL / 80 UNASSESSED overall; 360 MODELLED / 1,219 PARTIAL numbered; Chapter 4 96 MODELLED / 224 PARTIAL across 320 rows; 1,195 PARTIAL remediation entries. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI is running; declaration-reference parity remains to be checked.
