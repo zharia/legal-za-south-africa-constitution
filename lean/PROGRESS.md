@@ -8627,3 +8627,12 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Section 53 is now exact-head verified. Section 61(2) remains PARTIAL, with paragraph (b)'s absence preserved and the audit/queue declaration traces aligned.
 - The next material gap is Schedule 3 Part A, especially the contested-election procedure: strengthen the winner-declaration obligation and the iterative elimination/tie-break termination model, then reconcile the affected Schedule 3 audit and cross-references (sections 52(3), 86(2), 111(3) and 128(2)).
 - All classifications remain HISTORICAL_SOURCE_ONLY / NOT_A_CURRENT_LAW_AUDIT as appropriate. A green build proves consistency of the encoded model, not current-law correctness or factual compliance.
+
+
+## Schedule 3 Part A — contested-election refinement (25 December 2026)
+
+- Extended `ConstitutionalOfficeElection` so a candidate's majority is explicitly linked to the presiding person's mandatory declaration that the candidate is elected. Added `schedule3_majority_winner_must_be_declared` and linked it from Schedule 3 audit item A.6.
+- Refined the no-majority branch: ordinary lowest-candidate elimination applies only when the final-two-candidate tie exception does not apply. Each ordinary elimination now records exactly one fewer candidate and `schedule3_elimination_strictly_decreases_candidate_count` proves strict decrease.
+- Refined the final-two tie branch: it requires exactly two candidates, no majority, a tie for lowest, a further meeting within seven days, time determined by the presiding person, application of the Schedule as at the first meeting, and no ordinary elimination in that exceptional branch.
+- Updated Schedule 3 A.6–A.8 audit descriptions and added exact declaration guards. Schedule 3 remains PARTIAL: a complete iterative election state machine, preservation of tally/ballot conditions over every round and a whole-process termination/result theorem remain open; operational evidence and actual Chief Justice rules also remain external.
+- Lean compilation and exact-head CI are pending for this tranche.
