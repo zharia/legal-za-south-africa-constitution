@@ -1343,3 +1343,14 @@ Section 59 is now MODELLED across all six numbered records. Section 59(1)(a) has
 Expected totals: 445 MODELLED / 1,175 PARTIAL / 80 UNASSESSED overall; 405 MODELLED / 1,174 PARTIAL numbered; Chapter 4 audit 117 MODELLED / 206 PARTIAL across 323 rows; 1,174 PARTIAL remediation entries. Exact-head workflow 7374 is running. All remain HISTORICAL_SOURCE_ONLY.
 
 Next target: section 60. Model it from its own text, comparing but not assuming equivalence with section 56's Assembly evidence powers. Preserve the separate institutional subject, compulsion basis and procedural limits.
+
+
+## Active tranche — Section 60
+
+Section 60 is now modelled across all seven numbered records. The NCOP composition is a total assignment from the closed nine-province type to exactly one ten-member delegation per province. Each delegation has four special and six permanent delegates; the four special places are one Premier/designated-member place plus three other special delegates. Permanent appointments retain the section 61(2) dependency. Premier availability/unavailability is exhaustive: the Premier fills the special place and heads the delegation when available; when unavailable, a Premier-designated provincial-legislature member fills the special place and a Premier-designated member of that province's delegation heads it. Positive witnesses cover a complete nine-province composition and the unavailable-Premier branch; duplicate-province assignment remains an explicit countermodel.
+
+Expected totals: 452 MODELLED / 1,168 PARTIAL / 80 UNASSESSED overall; 412 MODELLED / 1,167 PARTIAL numbered; Chapter 4 audit 124 MODELLED / 199 PARTIAL across 323 rows; numbered Chapter 4 audit 124 MODELLED / 196 PARTIAL; 1,167 PARTIAL queue entries. Exact-head workflow 7389 is running. All remain HISTORICAL_SOURCE_ONLY.
+
+Verification notes: the section 59 refactor required updating the theorem projection to the separately represented search/refusal/removal fields. The Chapter 4 validator was then reconciled with the already-completed section 58 rows. The report generator counts numbered audit rows only, so its Chapter 4 split is 124/196; the combined audit including three unnumbered rows is 124/199.
+
+Next target: section 61. Preserve the distinction between party allocation, permanent-delegate appointment and the section 60 composition invariants; do not infer current party shares or office-holder facts.
