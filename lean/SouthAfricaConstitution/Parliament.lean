@@ -6779,6 +6779,68 @@ theorem section57_2_d_largest_opposition_leader_must_be_recognised :
   simp [Section57UniversalPartyGovernance.compliant,
     section57_2_d_missing_opposition_leader_recognition_countermodel]
 
+/-- Positive witness for the Assembly's permissive internal-control power. -/
+def section57_1_a_internal_control_witness : Section57InternalControl where
+  mayDetermineAndControlInternalArrangements := True
+  mayDetermineAndControlProceedings := True
+  mayDetermineAndControlProcedures := True
+
+theorem section57_1_a_internal_control_witness_is_valid :
+    section57_1_a_internal_control_witness.valid := by
+  simp [Section57InternalControl.valid, section57_1_a_internal_control_witness]
+
+/-- Positive witness for business rules that give due regard to each
+constitutionally named consideration. -/
+def section57_1_b_due_regard_witness : Section57RulesAndOrders where
+  mayMakeRulesAndOrders := True
+  concerningAssemblyBusiness := True
+  dueRegardRepresentativeAndParticipatoryDemocracy := True
+  dueRegardAccountability := True
+  dueRegardTransparency := True
+  dueRegardPublicInvolvement := True
+
+theorem section57_1_b_due_regard_witness_is_valid :
+    section57_1_b_due_regard_witness.valid := by
+  simp [Section57RulesAndOrders.valid, section57_1_b_due_regard_witness]
+
+/-- Positive witness for all six required committee-rule attributes. -/
+def section57_2_a_committee_framework_witness :
+    Section57CommitteeFramework where
+  mustProvideForCommittees := True
+  establishment := True
+  composition := True
+  powers := True
+  functions := True
+  procedures := True
+  duration := True
+
+theorem section57_2_a_committee_framework_witness_is_valid :
+    section57_2_a_committee_framework_witness.valid := by
+  simp [Section57CommitteeFramework.valid,
+    section57_2_a_committee_framework_witness]
+
+/-- Positive open-domain witness for minority participation, proportionate
+financial and administrative assistance, effective party/leader function,
+and recognition of the largest opposition leader. -/
+def section57_universal_party_governance_witness :
+    Section57UniversalPartyGovernance Unit where
+  represented := fun _ => True
+  minorityParty := fun _ => True
+  minorityParticipationProvidedFor := fun _ => True
+  participatesInAssemblyProceedings := fun _ => True
+  participatesInCommitteeProceedings := fun _ => True
+  participationConsistentWithDemocracy := fun _ => True
+  financialAssistanceProportionalToRepresentation := fun _ => True
+  administrativeAssistanceProportionalToRepresentation := fun _ => True
+  enablesPartyAndLeaderEffectivePerformance := fun _ => True
+  largestOppositionParty := fun _ => True
+  largestOppositionLeaderRecognised := fun _ => True
+
+theorem section57_universal_party_governance_witness_is_compliant :
+    section57_universal_party_governance_witness.compliant := by
+  simp [Section57UniversalPartyGovernance.compliant,
+    section57_universal_party_governance_witness]
+
 structure Section58FreedomOfSpeech where
   beneficiariesAreCabinetDeputyMinistersAndAssemblyMembers : Prop
   freedomInAssembly : Prop
