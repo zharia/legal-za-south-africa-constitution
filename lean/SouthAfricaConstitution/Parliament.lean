@@ -2852,6 +2852,27 @@ theorem section65_1_four_supporters_do_not_pass :
   have hImpossible : ¬ (4 : Nat) ≥ 5 := by decide
   exact hImpossible hFour
 
+/-- Positive boundary witness: exactly five of the nine provinces vote
+in favour, with each vote cast through its delegation head. -/
+def section65_1_five_supporters_boundary_witness :
+    Section65UniversalProvincialVoting Nat where
+  provinces := List.range 9
+  noConstitutionalExceptionApplies := True
+  voteCastThroughDelegationHead := fun _ => True
+  votesInFavour := fun province => decide (province < 5)
+
+theorem section65_1_five_supporters_witness_is_valid :
+    section65_1_five_supporters_boundary_witness.valid := by
+  simp [Section65UniversalProvincialVoting.valid,
+    section65_1_five_supporters_boundary_witness]
+
+theorem section65_1_exactly_five_provinces_pass :
+    section65_1_five_supporters_boundary_witness.passed := by
+  constructor
+  · exact section65_1_five_supporters_witness_is_valid
+  · simp [Section65UniversalProvincialVoting.supportingProvinceCount,
+      section65_1_five_supporters_boundary_witness]
+
 theorem section63_1_council_has_sitting_calendar_discretion
     (s : Section63SittingSchedule) (h : s.valid) :
     s.councilMayDetermineSittingTimes ∧
