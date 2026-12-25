@@ -137,7 +137,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/04.md")
         if row["source_file"] != "en/04.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49", "50", "51", "53", "58"} or (row["section"] == "52" and row["clause_path"] in {"1", "2", "4", "5"}) or (row["section"] == "55" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.2.1", "2.2.2"}) or (row["section"] == "56" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"}) or (row["section"] == "57" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.3", "2.4"}) or (row["section"] == "59" and row["clause_path"] in {"1", "1.1", "1.2", "1.2.1", "1.2.2", "2"}) or (row["section"] == "60" and row["clause_path"] in {"1", "2", "2.1", "2.1.1", "2.1.2", "2.2", "3"}) else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49", "50", "51", "53", "58"} or (row["section"] == "52" and row["clause_path"] in {"1", "2", "4", "5"}) or (row["section"] == "55" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.2.1", "2.2.2"}) or (row["section"] == "56" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"}) or (row["section"] == "57" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.3", "2.4"}) or (row["section"] == "59" and row["clause_path"] in {"1", "1.1", "1.2", "1.2.1", "1.2.2", "2"}) or (row["section"] == "60" and row["clause_path"] in {"1", "2", "2.1", "2.1.1", "2.1.2", "2.2", "3"}) or (row["section"] == "61" and row["clause_path"] in {"1", "2.1", "2.1.1", "2.1.2", "3", "4"}) else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: Chapter 4 coverage class differs from the source-bounded model status")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -1034,9 +1034,43 @@ def main() -> None:
                 "section61_3_every_represented_minority_party_participates_in_both_components",
                 "section61_3_missing_special_component_countermodel",
                 "section61_3_omitting_special_component_participation_is_invalid",
+                "section61_3_universal_minority_participation_witness",
+                "section61_3_universal_minority_participation_witness_is_compliant",
+                "section61_3_missing_permanent_component_countermodel",
+                "section61_3_omitting_permanent_component_participation_is_invalid",
+                "section61_3_undemocratic_participation_countermodel",
+                "section61_3_undemocratic_participation_is_invalid",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 61(3) must secure both delegate components for every represented minority party")
+        if row["section"] == "61" and row["clause_path"] == "1":
+            required = {"Section61PartyDelegateEntitlement", "Section61PartyDelegateEntitlement.valid", "section61_1_represented_party_entitlement_uses_schedule3_part_b", "section61_1_party_entitlement_witness", "section61_1_party_entitlement_witness_is_valid"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 61(1) must preserve represented-party entitlement and the Schedule 3 Part B dependency")
+        if row["section"] == "61" and row["clause_path"] == "2":
+            required = {"Section61ParagraphBSourceRecord", "Section61ParagraphBSourceRecord.valid", "section61_2b_pinned_source_records_omission"}
+            if row["coverage_class"] != "PARTIAL" or not required.issubset(set(declarations)):
+                fail(f"line {line}: section 61(2) must retain the omitted paragraph (b) as a source gap")
+        if row["section"] == "61" and row["clause_path"] == "2.1":
+            required = {"Section61PostElectionAllocation", "Section61PostElectionAllocation.valid", "section61_2a_allocation_is_due_within_30_days", "section61_2a_30_day_boundary_witness", "section61_2a_30_day_boundary_is_valid", "section61_2a_31_day_countermodel", "section61_2a_31_day_countermodel_is_invalid", "section61_2a_no_declaration_witness", "section61_2a_no_declaration_does_not_trigger_duties"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 61(2)(a) must preserve its trigger and exact 30-day boundary")
+        if row["section"] == "61" and row["clause_path"] == "2.1.1":
+            required = {"Section61PartyDelegateSplit", "Section61PartyDelegateSplit.valid", "section61_2a_i_split_is_determined_under_national_legislation", "section61_2a_i_party_split_witness", "section61_2a_i_party_split_witness_is_valid"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 61(2)(a)(i) must preserve the national-legislation split")
+        if row["section"] == "61" and row["clause_path"] == "2.1.2":
+            required = {"Section61PermanentDelegateAppointment", "Section61PermanentDelegateAppointment.valid", "section61_2a_ii_permanent_appointments_follow_nominations", "section61_2a_ii_permanent_appointment_witness", "section61_2a_ii_permanent_appointment_witness_is_valid", "section61_2a_ii_departure_from_nominations_countermodel", "section61_2a_ii_departure_from_nominations_is_invalid"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 61(2)(a)(ii) must bind appointments to party nominations")
+        if row["section"] == "61" and row["clause_path"] == "2.2":
+            required = {"Section61ParagraphBSourceRecord", "Section61ParagraphBSourceRecord.valid", "section61_2b_pinned_source_records_omission"}
+            if row["coverage_class"] != "PARTIAL" or not required.issubset(set(declarations)):
+                fail(f"line {line}: section 61(2)(b) must remain an explicit source omission")
+        if row["section"] == "61" and row["clause_path"] == "4":
+            required = {"Section61SpecialDelegateDesignation", "Section61SpecialDelegateDesignation.valid", "section61_4_special_delegate_designation_requires_concurrence", "section61_4_special_delegate_designation_witness", "section61_4_special_delegate_designation_witness_is_valid", "section61_4_no_designation_required_witness", "section61_4_no_designation_required_is_valid", "section61_4_missing_party_leader_concurrence_countermodel", "section61_4_missing_party_leader_concurrence_is_invalid"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 61(4) must preserve designation, membership and concurrence requirements")
         if row["section"] == "60" and row["clause_path"] == "1":
             required = {
                 "Section60Province",
