@@ -1398,3 +1398,8 @@ Section 52(3) now has a positive witness and separate omission countermodels for
 
 
 Section 52(3) exact-head workflow [7443](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51831293257) passed: 37 Lean jobs, all guards, report reproducibility and remediation-queue parity. Current totals: Chapter 4 131 MODELLED / 189 PARTIAL; global 459 MODELLED / 1,161 PARTIAL / 80 UNASSESSED; 1,160 PARTIAL queue entries. Schedule 3 remains PARTIAL and section 61(2) remains PARTIAL due the pinned-source omission of paragraph (b). Continue with the next Chapter 4 gap, preserving source limitations.
+
+
+## Section 53 audit trace — verified
+
+The section 53 parent audit row now explicitly references its child quorum and presiding-vote countermodels and positive boundary proofs. Exact-head workflow [7452](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51833636456) passed all 37 Lean targets, Chapter 4 audit (320 numbered clauses: 131 MODELLED / 189 PARTIAL), all source/amendment/schedule guards, coverage-report reproducibility and queue parity (1,160 PARTIAL). Global inventory remains 459 MODELLED / 1,161 PARTIAL / 80 UNASSESSED. Continue with the next source-bounded Chapter 4 gap.
