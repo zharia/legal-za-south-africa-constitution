@@ -5960,6 +5960,19 @@ theorem section35_every_accused_person_has_each_fair_trial_right
     rights.accusedFairTrialRight right person :=
   rights.everyAccusedPersonHasEachFairTrialRight person hAccused right hListed
 
+/-- Parent-level section 35(3) projection: every accused person has
+each of the seventeen distinct guarantees in the fair-trial catalogue,
+covering the source's paragraphs (a)–(o) without collapsing their separate
+substantive predicates. -/
+theorem section35_3_every_accused_person_has_all_enumerated_fair_trial_rights
+    {Person : Type} (rights : Section35UniversalProceduralRights Person)
+    (person : Person) (hAccused : rights.accused person) :
+    ∀ right ∈ section35FairTrialRights,
+      rights.accusedFairTrialRight right person := by
+  intro right hListed
+  exact section35_every_accused_person_has_each_fair_trial_right
+    rights person hAccused right hListed
+
 /-- Section 35(3)(a): each accused person must be informed of the
 charge with enough detail to answer it. -/
 structure Section35AccusedChargeInformation (Person : Type) where
