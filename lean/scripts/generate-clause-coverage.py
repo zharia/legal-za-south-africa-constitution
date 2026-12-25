@@ -71,20 +71,29 @@ def main() -> None:
     for audit_path in (CHAPTER1_AUDIT, CHAPTER2_AUDIT, CHAPTER3_AUDIT, CHAPTER4_AUDIT, CHAPTER5_AUDIT, CHAPTER6_AUDIT, CHAPTER7_AUDIT, CHAPTER8_AUDIT, CHAPTER9_AUDIT, CHAPTER10_AUDIT, CHAPTER11_AUDIT, CHAPTER12_AUDIT, CHAPTER13_AUDIT, CHAPTER14_AUDIT):
         with audit_path.open(encoding="utf-8", newline="") as handle:
             audit_rows.extend(csv.DictReader(handle, delimiter="\t"))
-    # Section 67 is a separately audited unnumbered paragraph, not a numbered
-    # clause span; keep it out of the generated numbered-clause index.
-    unnumbered_section67 = [
+    # Sections 67, 81 and 82 contain separately audited unnumbered
+    # operative text; keep those records out of the numbered-clause index.
+    unnumbered_audit_spans = {
+        ("67", "en/04.md", "295", "295"),
+        ("81", "en/04.md", "513", "513"),
+        ("82", "en/04.md", "517", "517"),
+    }
+    unnumbered_audit_rows = [
         row for row in audit_rows
-        if row["section"] == "67" and row["source_file"] == "en/04.md"
-        and row["source_line_start"] == "295" and row["source_line_end"] == "295"
+        if (row["section"], row["source_file"], row["source_line_start"], row["source_line_end"])
+        in unnumbered_audit_spans
     ]
-    numbered_audit_rows = [row for row in audit_rows if row not in unnumbered_section67]
+    numbered_audit_rows = [row for row in audit_rows if row not in unnumbered_audit_rows]
     audit_by_span = {
         (row.get("provision_ref", row["section"]), row["source_file"], int(row["source_line_start"]), int(row["source_line_end"])): row
         for row in numbered_audit_rows
     }
-    if len(unnumbered_section67) != 1:
-        raise SystemExit("section 67's unnumbered paragraph must remain separately audited exactly once")
+    observed_unnumbered_spans = {
+        (row["section"], row["source_file"], row["source_line_start"], row["source_line_end"])
+        for row in unnumbered_audit_rows
+    }
+    if observed_unnumbered_spans != unnumbered_audit_spans or len(unnumbered_audit_rows) != 3:
+        raise SystemExit("sections 67, 81 and 82 unnumbered operative text must each remain separately audited exactly once")
     if len(numbered_audit_rows) != 1579 or len(audit_by_span) != 1579:
         raise SystemExit("Chapter 1–14 numbered audits must contain 1,579 unique numbered-clause source spans")
 
