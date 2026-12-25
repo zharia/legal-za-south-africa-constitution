@@ -2879,14 +2879,25 @@ def section65_1_five_supporters_boundary_witness :
 
 theorem section65_1_five_supporters_witness_is_valid :
     section65_1_five_supporters_boundary_witness.valid := by
-  simp [Section65UniversalProvincialVoting.valid,
-    section65_1_five_supporters_boundary_witness, List.nodup_range]
+  constructor
+  · trivial
+  constructor
+  · simp [section65_1_five_supporters_boundary_witness]
+  constructor
+  · exact List.nodup_range _
+  · intro province hp
+    trivial
 
 theorem section65_1_exactly_five_provinces_pass :
     section65_1_five_supporters_boundary_witness.passed := by
-  constructor
-  · exact section65_1_five_supporters_witness_is_valid
-  · decide
+  refine ⟨section65_1_five_supporters_witness_is_valid, ?_⟩
+  change 5 ≤ ((List.range 9).filter
+    (fun province => decide (province < 5))).length
+  have hCount :
+      ((List.range 9).filter
+        (fun province => decide (province < 5))).length = 5 := by
+    decide
+  omega
 
 theorem section63_1_council_has_sitting_calendar_discretion
     (s : Section63SittingSchedule) (h : s.valid) :
