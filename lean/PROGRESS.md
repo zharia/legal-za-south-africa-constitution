@@ -8317,3 +8317,12 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Chapter 1 validated 24 records at 12 MODELLED / 12 PARTIAL. All chapter audits, source manifests, amendment replay, ontology and schedule checks, global coverage validation and report reproducibility passed.
 - The remediation queue contains exactly 1,317 numbered PARTIAL provisions and matches the audit inventory.
 - Section 6(2)'s four independent duty limbs each have a separate omission countermodel. All remain historical-source-only; practical adequacy and the open indigenous-language domain remain external.
+
+
+## 25 December 2026 — Section 6(3) language-policy branches
+
+- Formalised the empty subsection (3) parent as a structural node with exactly two operative branches: national/provincial government language selection and municipal resident-language consideration. The two-branch catalogue is exhaustive and duplicate-free.
+- Added a universal projection for all five section 6(3)(a) considerations for every national/provincial government, separately from the two-distinct-language minimum.
+- Added independent section 6(3)(b) countermodels: a municipality cannot omit resident-language usage consideration while retaining preferences, nor omit preferences while retaining usage.
+- Promoted the parent and both operative subclauses to MODELLED; synchronised Chapter 1 audit, canonical source register, queue, checker, global guard, generator and report.
+- Current inventory: 305 MODELLED / 1,315 PARTIAL / 80 UNASSESSED; 265 MODELLED / 1,314 PARTIAL numbered clauses; 1,314 numbered PARTIAL remediation entries. Chapter 1: 15 MODELLED / 9 PARTIAL. Exact-head CI pending.
