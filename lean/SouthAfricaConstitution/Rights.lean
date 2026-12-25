@@ -1370,6 +1370,33 @@ theorem section38_no_grounded_claim_without_standing_facts
   intro h
   exact hNoStanding h.2.1
 
+/-- Positive boundary witness: each of the five enumerated standing bases
+can support an approach where the corresponding capacity fact, alleged
+infringement/threat and competent-court route are all established. This
+witness does not decide whether those facts are met in a real case. -/
+def section38_satisfied_standing_basis_boundary_witness
+    (basis : StandingBasis) : Section38GroundedEnforcementClaim Unit where
+  actor := ()
+  facts := {
+    actsInOwnInterest := fun _ => True
+    actsForPersonUnableToAct := fun _ => True
+    memberOrInterestedInGroupOrClass := fun _ => True
+    actsInPublicInterest := fun _ => True
+    associationActsInMembersInterest := fun _ => True
+  }
+  allegedInfringementOrThreat := True
+  standingBasis := basis
+  competentCourtAvailable := True
+
+theorem section38_each_standing_basis_can_support_approach_when_established
+    (basis : StandingBasis) :
+    (section38_satisfied_standing_basis_boundary_witness basis).mayApproachCourt := by
+  cases basis <;> simp [
+    Section38GroundedEnforcementClaim.mayApproachCourt,
+    Section38StandingFacts.establishes,
+    section38_satisfied_standing_basis_boundary_witness
+  ]
+
 /-- A reusable negative witness: a claimant with no factual capacity for
 the selected standing basis cannot approach the court under section 38. -/
 def section38_missing_standing_fact_countermodel
