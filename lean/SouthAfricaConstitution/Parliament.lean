@@ -7340,6 +7340,11 @@ def Section74DetailedPublicProcess.ncopApprovalRequired
     (p : Section74DetailedPublicProcess) : Prop :=
   p.amendmentVote.provinceApprovalRequired
 
+theorem section74_5_6_ncop_routes_share_amendment_classification
+    (p : Section74DetailedPublicProcess) :
+    p.ncopApprovalRequired ↔ p.amendmentVote.provinceApprovalRequired :=
+  Iff.rfl
+
 def Section74DetailedPublicProcess.valid
     (p : Section74DetailedPublicProcess) : Prop :=
   (p.intendedToIntroduceUnderSection73_2 →
