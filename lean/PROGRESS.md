@@ -8232,3 +8232,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Case-specific factor relevance and weight, proportionality methodology, evidential burden, identification of an actual limitation, interpretation versus limitation, interaction with right-specific clauses and binding precedent remain external legal tasks. The formal model does not decide the outcome of an individual limitation case.
 - Current inventory: 285 MODELLED, 1,335 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 245 MODELLED and 1,334 PARTIAL across 1,579 numbered clauses; 1,334 numbered PARTIAL remediation entries. Chapter 2: 216 MODELLED and 23 PARTIAL across 239 source records.
 - Exact-head Lean workflow [7037](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51776381133) is running; this tranche remains pending verification.
+
+
+## 25 December 2026 — Section 38(1)(a)–(e) standing bases
+
+- Added `section38_satisfied_standing_basis_boundary_witness` and `section38_each_standing_basis_can_support_approach_when_established`. Each of the five statutory bases now has both a negative witness (the corresponding capacity fact is absent, so approach is blocked) and a positive witness (the corresponding fact, alleged infringement/threat and competent-court route are present).
+- Promoted the five individual section 38(1) standing-basis records to MODELLED. The category label alone remains insufficient: each route is tied to its own actor-specific capacity fact. The positive witnesses establish structural sufficiency only; they do not decide the doctrinal threshold or factual proof in real proceedings.
+- Added a targeted audit guard for the positive witness and synchronized the Chapter 2 source audit, coverage register, remediation queue, global coverage baseline, report generator and report.
+- Current inventory: 290 MODELLED, 1,330 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 250 MODELLED and 1,329 PARTIAL across 1,579 numbered clauses; 1,329 numbered PARTIAL remediation entries. Chapter 2: 221 MODELLED and 18 PARTIAL across 239 source records.
+- Exact-head Lean workflow [7046](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51776898427) is running; this tranche remains pending verification.
