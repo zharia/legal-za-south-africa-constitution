@@ -1051,3 +1051,8 @@ Section 35(1)(d), (d)(i) and (d)(ii) are now classified MODELLED at source-bound
 ## Next tranche — Section 35(4) and (5)
 
 Section 35(4) and (5) are now MODELLED at source-bounded scope. Subsection (4) quantifies over persons and information required by section 35, with an individual-record projection, missing-language countermodel and explicit scope boundary. Subsection (5) preserves the violation prerequisite and both independent exclusion grounds, with separate countermodels and a no-violation boundary witness; it does not imply automatic admissibility outside the trigger. Audit, coverage register, remediation queue, guards and report have been synchronized. Current baseline: 277 MODELLED / 1,343 PARTIAL / 80 UNASSESSED overall; 237 MODELLED / 1,342 PARTIAL numbered clauses; Chapter 2 208 MODELLED / 31 PARTIAL. Exact-head CI [7016](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51775030428) is pending.
+
+
+## Next tranche — Section 35(1) parent guarantee
+
+The parent section 35(1) source record is now MODELLED. The new theorem `section35_1_every_arrested_person_has_all_six_arrest_stage_rights` proves the complete six-right arrested-stage catalogue for every person arrested for allegedly committing an offence and relies on the proved six/six stage partition. Child paragraphs retain their own conditions. Section 35(4) and (5) are also promoted to MODELLED with universal rules, projections and explicit boundaries. Current baseline: 278 MODELLED / 1,342 PARTIAL / 80 UNASSESSED overall; 238 MODELLED / 1,341 PARTIAL numbered clauses; Chapter 2 209 MODELLED / 30 PARTIAL. Exact-head CI is pending; current-law and precedent review remain distinct.
