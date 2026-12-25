@@ -8596,6 +8596,31 @@ theorem section75_vote_count_is_bounded_by_present_delegates
     v.votesFor + v.votesAgainst ≤ v.delegatesPresent :=
   h.2.2.2.2
 
+theorem section75_tied_question_requires_presiding_delegate_casting_vote
+    (v : Section75CouncilVote) (h : v.passed)
+    (hTie : v.votesFor = v.votesAgainst) :
+    v.tieResolvedByPresidingDelegate := by
+  rcases h with hMajority | ⟨hEqual, hInFavour, hCastingVote⟩
+  · simp [hTie] at hMajority
+  · exact hCastingVote
+
+/-- A tie cannot be carried merely because a tie-break outcome is
+recorded in favour; the presiding delegate must cast the deciding vote. -/
+def section75_tie_without_presiding_cast_countermodel :
+    Section75CouncilVote where
+  oneVotePerDelegate := True
+  delegatesPresent := 3
+  totalDelegates := 3
+  votesFor := 1
+  votesAgainst := 1
+  tieResolvedInFavour := True
+  tieResolvedByPresidingDelegate := False
+
+theorem section75_tie_without_presiding_cast_is_not_passed :
+    ¬ section75_tie_without_presiding_cast_countermodel.passed := by
+  simp [Section75CouncilVote.passed,
+    section75_tie_without_presiding_cast_countermodel]
+
 def section75_insufficient_delegate_quorum_countermodel :
     Section75CouncilVote where
   oneVotePerDelegate := True
