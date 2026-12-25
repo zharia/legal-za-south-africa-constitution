@@ -781,3 +781,6 @@ Resume the Golden Path's Gate 2 in canonical source order. The current Chapter 2
 ## Verification update — 25 December 2026
 
 The coverage-report and numbered-queue corrections passed their Python guards in the full workflow. The subsequent Lean build exposed a separate Section 76 proof issue in `Parliament.lean`: two route-dependent match projections used brittle rewrites, and three negative witnesses relied on unavailable decidability. The route proofs now split on the route equality; the negative witnesses assume validity and simplify the contradiction. Section 37(1)'s new threat-causation and necessity model compiled in that run. Trigger a fresh exact-head full CI run for the combined tree before proceeding to the next source unit.
+
+
+- Section 75(2)(c) now proves that a passed tied question requires the presiding delegate's deciding vote; a tied vote recorded in favour without that casting vote is rejected. Audit/queue and validator updated. Code `f9c41f226a293b7cc01d3c922db26f4483ebfba0`; checker `f8b00e87bfd0744c2cb24d00fb3492cd42b4627e`; audit `ede6daafe740a11a130757b1c8f898cd03105acb`; queue `e2a565d9f4e50360129b74cba8c56e3322f0de55`. Exact-head CI pending.
