@@ -1874,6 +1874,62 @@ theorem valid_emergency_extension_is_national_assembly_resolution
     e.adoptedByNationalAssemblyResolution :=
   h.2.2.2.2.2.2.2
 
+/-- Section 37(2): every consequential emergency measure is prospective
+and may operate for no more than 21 days from declaration unless a valid
+National Assembly extension covers the measure. The extension's own
+duration and voting requirements are checked by EmergencyExtension.valid. -/
+structure Section37EmergencyMeasureTemporalScope (Measure : Type) where
+  isConsequentialMeasure : Measure → Prop
+  effectiveProspectively : Measure → Prop
+  effectiveFromDayAfterDeclaration : Measure → Nat
+  effectiveUntilDayAfterDeclaration : Measure → Nat
+  coveredByValidAssemblyExtension : Measure → Prop
+
+def Section37EmergencyMeasureTemporalScope.compliant
+    {Measure : Type} (s : Section37EmergencyMeasureTemporalScope Measure) : Prop :=
+  ∀ measure, s.isConsequentialMeasure measure →
+    s.effectiveProspectively measure ∧
+    s.effectiveFromDayAfterDeclaration measure <
+      s.effectiveUntilDayAfterDeclaration measure ∧
+    (s.effectiveUntilDayAfterDeclaration measure ≤ 21 ∨
+      s.coveredByValidAssemblyExtension measure)
+
+theorem section37_2_every_consequential_measure_is_prospective_and_time_limited
+    {Measure : Type} (s : Section37EmergencyMeasureTemporalScope Measure)
+    (h : s.compliant) (measure : Measure) (hm : s.isConsequentialMeasure measure) :
+    s.effectiveProspectively measure ∧
+    s.effectiveFromDayAfterDeclaration measure <
+      s.effectiveUntilDayAfterDeclaration measure ∧
+    (s.effectiveUntilDayAfterDeclaration measure ≤ 21 ∨
+      s.coveredByValidAssemblyExtension measure) :=
+  h measure hm
+
+def section37_2_retrospective_measure_countermodel :
+    Section37EmergencyMeasureTemporalScope Unit where
+  isConsequentialMeasure := fun _ => True
+  effectiveProspectively := fun _ => False
+  effectiveFromDayAfterDeclaration := fun _ => 0
+  effectiveUntilDayAfterDeclaration := fun _ => 10
+  coveredByValidAssemblyExtension := fun _ => False
+
+theorem section37_2_retrospective_consequential_measure_is_invalid :
+    ¬ section37_2_retrospective_measure_countermodel.compliant := by
+  simp [Section37EmergencyMeasureTemporalScope.compliant,
+    section37_2_retrospective_measure_countermodel]
+
+def section37_2_over_21_days_without_extension_countermodel :
+    Section37EmergencyMeasureTemporalScope Unit where
+  isConsequentialMeasure := fun _ => True
+  effectiveProspectively := fun _ => True
+  effectiveFromDayAfterDeclaration := fun _ => 0
+  effectiveUntilDayAfterDeclaration := fun _ => 22
+  coveredByValidAssemblyExtension := fun _ => False
+
+theorem section37_2_measure_over_21_days_requires_extension :
+    ¬ section37_2_over_21_days_without_extension_countermodel.compliant := by
+  simp [Section37EmergencyMeasureTemporalScope.compliant,
+    section37_2_over_21_days_without_extension_countermodel]
+
 /-- Section 37(3): the validity of each emergency measure is judicially reviewable. -/
 inductive ReviewableEmergencyMatter where
   | declaration
