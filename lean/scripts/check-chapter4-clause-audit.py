@@ -324,6 +324,10 @@ def main() -> None:
                 "section63_1_council_has_sitting_calendar_discretion",
                 "section63_1_no_schedule_determination_countermodel",
                 "section63_1_non_exercise_of_discretion_is_compliant",
+                "section63_1_authorised_schedule_exercise_witness",
+                "section63_1_authorised_schedule_exercise_is_valid",
+                "section63_1_unauthorised_calendar_exercise_countermodel",
+                "section63_1_unauthorised_calendar_exercise_is_invalid",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 63(1) must preserve discretionary, non-compulsory Council scheduling authority")
@@ -334,6 +338,10 @@ def main() -> None:
                 "section63_2_president_may_summon_extraordinary_sitting",
                 "section63_2_no_extraordinary_sitting_countermodel",
                 "section63_2_non_exercise_of_summoning_power_is_compliant",
+                "section63_2_presidential_extraordinary_sitting_witness",
+                "section63_2_presidential_extraordinary_sitting_is_valid",
+                "section63_2_non_presidential_summoning_countermodel",
+                "section63_2_non_presidential_summoning_is_invalid",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 63(2) must preserve discretionary presidential summoning authority")
@@ -346,6 +354,8 @@ def main() -> None:
                 "section63_3_offsite_without_ground_is_noncompliant",
                 "section63_3_offsite_without_rule_countermodel",
                 "section63_3_offsite_without_rule_is_noncompliant",
+                "section63_3_compliant_offsite_sitting_witness",
+                "section63_3_compliant_offsite_sitting_is_valid",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 63(3) must universally enforce the ground and Council-rules conditions")
