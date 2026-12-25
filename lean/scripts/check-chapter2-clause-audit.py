@@ -257,6 +257,26 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 38 must connect grounded standing, competent court and appropriate case-specific relief")
+        if row["section"] == "37" and row["clause_path"] == "4":
+            required = {
+                "Section37EmergencyInstrumentRules",
+                "Section37EmergencyInstrumentRules.compliant",
+                "section37_4_every_derogating_consequential_law_meets_all_conditions",
+                "section37_4_strict_necessity_is_mandatory",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(4) must universally enforce every derogation condition")
+        if row["section"] == "37" and row["clause_path"] == "5":
+            required = {
+                "Section37EmergencyInstrumentRules",
+                "Section37EmergencyInstrumentRules.compliant",
+                "section37_5_every_emergency_instrument_respects_all_prohibitions",
+                "section37_5_indemnity_for_unlawful_acts_is_prohibited",
+                "section37_5_derogation_from_section37_is_prohibited",
+                "section37_5_derogation_from_protected_extents_is_prohibited",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(5) must universally prohibit each protected form of authorisation")
         if row["section"] == "37" and row["clause_path"] == "6":
             required = {
                 "EmergencyDetentionCase.compliant",
