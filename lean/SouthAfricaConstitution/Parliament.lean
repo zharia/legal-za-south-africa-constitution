@@ -7776,6 +7776,20 @@ theorem section74_9_qualifying_passed_amendment_is_referred_for_assent
     p.billReferredToPresidentForAssent :=
   h ⟨hAssemblyPassed, hCouncilRoute⟩
 
+/-- Countermodel: a qualifying amendment Bill has passed the Assembly
+and does not require NCOP approval, but is not referred to the President. -/
+def section74_9_missing_assent_referral_countermodel :
+    Section74AssentReferral where
+  assemblyPassesBill := True
+  ncopApprovalRequired := False
+  ncopPassesBill := False
+  billReferredToPresidentForAssent := False
+
+theorem section74_9_qualifying_amendment_must_be_referred :
+    ¬ section74_9_missing_assent_referral_countermodel.valid := by
+  simp [Section74AssentReferral.valid,
+    section74_9_missing_assent_referral_countermodel]
+
 /-- Section 75: ordinary Bills not affecting provinces follow the
 NCOP-pass/reject/amend route and, where necessary, Assembly reconsideration. -/
 inductive Section75CouncilDecision where
