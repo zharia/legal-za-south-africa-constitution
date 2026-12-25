@@ -7541,3 +7541,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added projection theorems for the exclusion of sections 74/76 and the referral obligation. Added countermodels rejecting (i) a section 76 Bill misrouted through section 75 and (ii) an otherwise qualifying Assembly-passed Bill not referred to the NCOP.
 - Updated the section 75(1) parent and clause rows, matching remediation queue entries and Chapter 4 checker. This closes a route-level gap: the former model began at the Council decision and did not itself prove that the Bill belonged in section 75 or that the mandatory referral had occurred.
 - Code commit: `a5b6e4d966533430a28dc4ce85f2652e571034e3`; audit `c907ac74fe3280ca4552bef7d4a5ec5acbd94389`; queue `443c829e529e3230be567699b79dfe04e825a600`; checker `901784c3117b2d9959cf71fe37f21b4aae51bd91`. Exact-head CI pending.
+
+
+## Section 65(1) — constitutional exceptions are an operative branch
+
+- The prior section 65(1) representation only modelled the ordinary five-of-nine rule and required the absence of a constitutional exception for validity. That captured the ordinary rule but did not represent the opening qualification “Except where the Constitution provides otherwise” as a genuine alternate decision route.
+- Added `Section65DecisionFramework`: when a constitutional exception applies, the other constitutional rule governs; otherwise the ordinary branch requires nine distinct provinces, one vote per province cast through its delegation head, and at least five affirmative votes. Added branch-specific theorems and a countermodel proving that the ordinary threshold is not silently imposed on an exception.
+- Updated the section 65(1), (1)(a) and (1)(b) audit/queue rows and made the Chapter 4 checker require the exception framework and proof anchors. The model deliberately does not invent the content of any particular exception; identifying and formalising each applicable exception remains part of the cross-constitutional work.
+- Code commit: `8e093c07ac17d3b7f2a18b2d2bbe00eebe5c8468`; checker `82270ec46cb699a6e15d8606bcd20e1fd7508e49`; audit `2f5222701166105f95fa1f7156fda4736aca7806`; queue `769d936cb3cd22028701d561038b5a502179d245`. Exact-head CI pending.
