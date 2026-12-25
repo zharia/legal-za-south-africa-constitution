@@ -887,3 +887,8 @@ The Section 37(6)(a)–(h) audit rows now expose the containing `EmergencyDetent
 ## Verification milestone — 25 December 2026
 
 Run 6774 passed on the exact head. Lean completed all 37 jobs; the Chapter 2 audit validated 239 records (169 MODELLED, 70 PARTIAL); all remaining audit/manifest/module/schedule checks passed; `COVERAGE_REPORT.md` reproduced exactly from its generator. Continue from the latest master state. Preserve the distinction between a verified source-bounded model and a complete current-law formalisation.
+
+
+## Next tranche — Section 35(1)(b)
+
+Section 35(1)(b), (b)(i) and (b)(ii) are now MODELLED at source-bounded scope. The universal notice model requires both distinct content elements and prompt communication for every arrested person, with separate omission witnesses for each element and a late-notice witness. The remaining promptness, adequacy, accessibility, proof and consequences-content questions remain external. Current baseline: 241 MODELLED / 1,379 PARTIAL / 80 UNASSESSED overall; 201 MODELLED / 1,378 PARTIAL numbered clauses; Chapter 2 172 MODELLED / 67 PARTIAL. The Chapter 2 checker, coverage generator/report and queue have been synchronized. Run exact-head CI before proceeding.
