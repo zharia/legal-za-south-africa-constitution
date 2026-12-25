@@ -7562,3 +7562,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The first no-classical rewrite compiled far enough to expose one incorrect conjunction projection in the ordinary five-province theorem: the proof selected the right component of the final `Nat.le` proposition rather than the proposition itself. Corrected the projection from `hOrdinary.2.2.2` to `hOrdinary.2.2`.
 - Corrective code commit: `dea5a826f0564ac281e34eec4c6210fffbfd24c6`. Exact-head CI pending; no success is claimed for the earlier failed run.
+
+
+## Chapter 4 — section 66(2): discretionary attendance power
+
+- Added a universal actor/venue model for the Council's power to require attendance. It covers Cabinet members, Deputy Ministers, national executive officials and provincial executive officials, and separately constrains the venue to a Council or committee meeting.
+- The model distinguishes the existence of the power from its exercise: every listed actor/venue pair is within the Council's authority, but an actual requirement must remain within those limits. Added a countermodel rejecting a requirement against an unnamed actor and a no-requirement witness proving that the Council need not exercise the power.
+- Updated the section 66(2) audit and remediation row and strengthened the Chapter 4 checker. Code `cb2233ae8a9fcc9bcff432b65c3f67ff5aadf452`; checker `9fe01dc319fc57e8af7ccdfa0f21bf1135269960`; audit `ce7afe0b8d5ac684e7dbacec2c3596f1d00e34d4`; queue `d43c88d1004930e74dbaa403c6aea369a881496c`. Exact-head CI pending.
