@@ -421,6 +421,16 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 71(3) must universally cover permanent-member remuneration")
+        if row["section"] == "77" and row["clause_path"] in {"1", "2", "2.1", "2.2", "2.3", "2.4"}:
+            required = {
+                "Section77UniversalPermittedScope",
+                "Section77UniversalPermittedScope.compliant",
+                "section77_2_every_included_matter_is_permitted",
+                "section77_2_unpermitted_matter_countermodel",
+                "section77_2_unpermitted_matter_is_excluded",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 77(2) must universally exclude non-permitted money Bill subject matter")
         if row["section"] == "76" and row["clause_path"] == "1.5":
             required = {
                 "Section76BillMediation.valid",
