@@ -7539,7 +7539,10 @@ inductive Section75CouncilDecision where
   deriving DecidableEq, Repr
 
 structure Section75OrdinaryBillProcess where
+  billSubjectToSection74Procedure : Prop
+  billSubjectToSection76Procedure : Prop
   assemblyPassedBill : Prop
+  referredToNCOP : Prop
   councilDecision : Section75CouncilDecision
   billSubmittedForAssentWithoutAmendment : Prop
   assemblyReconsidersBill : Prop
@@ -7548,9 +7551,15 @@ structure Section75OrdinaryBillProcess where
   assemblyDecidesNotToProceed : Prop
   passedBillSubmittedForAssent : Prop
 
+/-- This process is available only to an Assembly-passed Bill outside
+the section 74 and section 76 routes; such a Bill must be referred to the
+NCOP before the section 75 decision sequence begins. -/
 def Section75OrdinaryBillProcess.valid
     (p : Section75OrdinaryBillProcess) : Prop :=
+  ¬ p.billSubjectToSection74Procedure ∧
+  ¬ p.billSubjectToSection76Procedure ∧
   p.assemblyPassedBill ∧
+  p.referredToNCOP ∧
   (p.councilDecision = .passedWithoutAmendment →
     p.billSubmittedForAssentWithoutAmendment) ∧
   ((p.councilDecision = .passedWithAmendments ∨
@@ -7561,6 +7570,55 @@ def Section75OrdinaryBillProcess.valid
       p.assemblyDecidesNotToProceed)) ∧
   (p.assemblyPassesAgainWithOrWithoutAmendments →
     p.passedBillSubmittedForAssent)
+
+theorem section75_route_excludes_sections74_and76
+    (p : Section75OrdinaryBillProcess) (h : p.valid) :
+    ¬ p.billSubjectToSection74Procedure ∧
+      ¬ p.billSubjectToSection76Procedure :=
+  ⟨h.1, h.2.1⟩
+
+theorem section75_assembly_passage_requires_ncop_referral
+    (p : Section75OrdinaryBillProcess) (h : p.valid) :
+    p.assemblyPassedBill ∧ p.referredToNCOP :=
+  ⟨h.2.2.1, h.2.2.2.1⟩
+
+def section75_section76_bill_wrongly_routed_countermodel :
+    Section75OrdinaryBillProcess where
+  billSubjectToSection74Procedure := False
+  billSubjectToSection76Procedure := True
+  assemblyPassedBill := True
+  referredToNCOP := True
+  councilDecision := .passedWithoutAmendment
+  billSubmittedForAssentWithoutAmendment := True
+  assemblyReconsidersBill := False
+  assemblyTakesCouncilAmendmentsIntoAccount := False
+  assemblyPassesAgainWithOrWithoutAmendments := False
+  assemblyDecidesNotToProceed := False
+  passedBillSubmittedForAssent := False
+
+theorem section75_section76_bill_cannot_use_section75_route :
+    ¬ section75_section76_bill_wrongly_routed_countermodel.valid := by
+  simp [Section75OrdinaryBillProcess.valid,
+    section75_section76_bill_wrongly_routed_countermodel]
+
+def section75_missing_ncop_referral_countermodel :
+    Section75OrdinaryBillProcess where
+  billSubjectToSection74Procedure := False
+  billSubjectToSection76Procedure := False
+  assemblyPassedBill := True
+  referredToNCOP := False
+  councilDecision := .passedWithoutAmendment
+  billSubmittedForAssentWithoutAmendment := True
+  assemblyReconsidersBill := False
+  assemblyTakesCouncilAmendmentsIntoAccount := False
+  assemblyPassesAgainWithOrWithoutAmendments := False
+  assemblyDecidesNotToProceed := False
+  passedBillSubmittedForAssent := False
+
+theorem section75_missing_ncop_referral_is_noncompliant :
+    ¬ section75_missing_ncop_referral_countermodel.valid := by
+  simp [Section75OrdinaryBillProcess.valid,
+    section75_missing_ncop_referral_countermodel]
 
 /-- Section 76 applicability includes Schedule 4 Bills and the enumerated
 constitutional/statutory subjects, as well as specified financial Bills. -/
@@ -8034,8 +8092,9 @@ theorem section75_reconsideration_takes_ncop_amendments_into_account
     p.assemblyReconsidersBill ∧
     p.assemblyTakesCouncilAmendmentsIntoAccount ∧
     (p.assemblyPassesAgainWithOrWithoutAmendments ∨
-      p.assemblyDecidesNotToProceed) :=
-  h.2.2.1 hReconsideration
+      p.assemblyDecidesNotToProceed) := by
+  rcases h with ⟨_, _, _, _, _, hReconsiderationRule, _⟩
+  exact hReconsiderationRule hReconsideration
 
 /-- Section 76(5) special majority routes. Paragraphs (g) and (h) require
 a majority of all Assembly members; paragraphs (e), (i) and (j) require
