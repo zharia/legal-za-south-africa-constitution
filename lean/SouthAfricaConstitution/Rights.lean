@@ -1930,6 +1930,86 @@ theorem section37_2_measure_over_21_days_requires_extension :
   simp [Section37EmergencyMeasureTemporalScope.compliant,
     section37_2_over_21_days_without_extension_countermodel]
 
+/-- Universal section 37(1) scope: every actual declaration of a state
+of emergency must satisfy the statutory authority, qualifying national
+threat, necessity, prospectivity and initial duration requirements. -/
+structure Section37UniversalEmergencyDeclarations (Event : Type) where
+  isActualDeclaration : Event → Prop
+  declarationFor : Event → EmergencyDeclaration
+
+def Section37UniversalEmergencyDeclarations.compliant
+    {Event : Type}
+    (d : Section37UniversalEmergencyDeclarations Event) : Prop :=
+  ∀ event, d.isActualDeclaration event →
+    (d.declarationFor event).valid
+
+theorem section37_1_every_actual_declaration_meets_all_conditions
+    {Event : Type}
+    (d : Section37UniversalEmergencyDeclarations Event)
+    (h : d.compliant) (event : Event) (ha : d.isActualDeclaration event) :
+    (d.declarationFor event).valid :=
+  h event ha
+
+def section37_1_unauthorised_declaration_countermodel :
+    Section37UniversalEmergencyDeclarations Unit where
+  isActualDeclaration := fun _ => True
+  declarationFor := fun _ =>
+    { authorisedByActOfParliament := False
+      threatCategory := .war
+      nationLifeThreatened := True
+      necessaryToRestorePeaceAndOrder := True
+      effectiveProspectively := True
+      durationDays := 10 }
+
+theorem section37_1_every_declaration_requires_parliamentary_act :
+    ¬ section37_1_unauthorised_declaration_countermodel.compliant := by
+  simp [Section37UniversalEmergencyDeclarations.compliant,
+    EmergencyDeclaration.valid,
+    section37_1_unauthorised_declaration_countermodel]
+
+/-- Universal section 37(2)(b) scope: every actual Assembly extension
+must satisfy the duration, debate, resolution and voting requirements. -/
+structure Section37UniversalEmergencyExtensions (Event : Type) where
+  isActualExtension : Event → Prop
+  extensionFor : Event → EmergencyExtension
+
+def Section37UniversalEmergencyExtensions.compliant
+    {Event : Type}
+    (e : Section37UniversalEmergencyExtensions Event) : Prop :=
+  ∀ event, e.isActualExtension event →
+    (e.extensionFor event).valid
+
+theorem section37_2_every_actual_extension_meets_all_conditions
+    {Event : Type}
+    (e : Section37UniversalEmergencyExtensions Event)
+    (h : e.compliant) (event : Event) (he : e.isActualExtension event) :
+    (e.extensionFor event).valid :=
+  h event he
+
+def section37_2_first_extension_without_majority_countermodel :
+    Section37UniversalEmergencyExtensions Unit where
+  isActualExtension := fun _ => True
+  extensionFor := fun _ =>
+    { underlyingDeclaration :=
+        { authorisedByActOfParliament := True
+          threatCategory := .war
+          nationLifeThreatened := True
+          necessaryToRestorePeaceAndOrder := True
+          effectiveProspectively := True
+          durationDays := 21 }
+      isFirstExtension := True
+      votesFor := 50
+      totalMembers := 100
+      publicDebateHeld := True
+      durationMonths := 3
+      adoptedByNationalAssemblyResolution := True }
+
+theorem section37_2_first_extension_requires_majority_vote :
+    ¬ section37_2_first_extension_without_majority_countermodel.compliant := by
+  simp [Section37UniversalEmergencyExtensions.compliant,
+    EmergencyExtension.valid, EmergencyDeclaration.valid,
+    section37_2_first_extension_without_majority_countermodel]
+
 /-- Section 37(3): the validity of each emergency measure is judicially reviewable. -/
 inductive ReviewableEmergencyMatter where
   | declaration
