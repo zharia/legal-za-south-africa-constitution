@@ -2143,16 +2143,20 @@ reasons safeguards applicable to that review. -/
 structure Section37UniversalRepeatedEmergencyDetentionReview (Person : Type) where
   furtherReviewPeriodReached : Person → Prop
   reviewFor : Person → RepeatedEmergencyDetentionReview
-  everyEligibleDetaineeMayObtainReview :
-    ∀ person, furtherReviewPeriodReached person →
-      (reviewFor person).valid
+
+def Section37UniversalRepeatedEmergencyDetentionReview.compliant
+    {Person : Type}
+    (framework : Section37UniversalRepeatedEmergencyDetentionReview Person) : Prop :=
+  ∀ person, framework.furtherReviewPeriodReached person →
+    (framework.reviewFor person).valid
 
 theorem section37_6_f_every_eligible_detainee_has_further_review
     {Person : Type}
     (framework : Section37UniversalRepeatedEmergencyDetentionReview Person)
-    (person : Person) (hEligible : framework.furtherReviewPeriodReached person) :
+    (h : framework.compliant) (person : Person)
+    (hEligible : framework.furtherReviewPeriodReached person) :
     (framework.reviewFor person).valid :=
-  framework.everyEligibleDetaineeMayObtainReview person hEligible
+  h person hEligible
 
 def section37_6_f_denied_further_review_countermodel :
     Section37UniversalRepeatedEmergencyDetentionReview Unit where
@@ -2166,19 +2170,13 @@ def section37_6_f_denied_further_review_countermodel :
       detaineeMayMakeRepresentations := True
       stateProvidesWrittenReasons := True
       writtenReasonsCopyGivenToDetaineeAtLeastDaysBeforeReview := 2 }
-  everyEligibleDetaineeMayObtainReview := by
-    intro person hEligible
-    simp [RepeatedEmergencyDetentionReview.valid,
-      section37_6_f_denied_further_review_countermodel,
-      hEligible]
 
 theorem section37_6_f_further_review_access_is_required :
-    ¬ ∀ person,
-      section37_6_f_denied_further_review_countermodel.furtherReviewPeriodReached person →
-        (section37_6_f_denied_further_review_countermodel.reviewFor person).valid := by
+    ¬ section37_6_f_denied_further_review_countermodel.compliant := by
   intro h
   have hValid := h () True.intro
-  simp [RepeatedEmergencyDetentionReview.valid,
+  simp [Section37UniversalRepeatedEmergencyDetentionReview.compliant,
+    RepeatedEmergencyDetentionReview.valid,
     section37_6_f_denied_further_review_countermodel] at hValid
 
 /-- Section 37(7): release bars re-detention on the same grounds unless a
