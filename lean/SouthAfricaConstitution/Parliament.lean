@@ -4957,6 +4957,116 @@ theorem section50_2_vacancy_alone_does_not_trigger_mandatory_dissolution :
   simp [Section50ActingPresidentDissolution.valid,
     section50_2_vacancy_without_30_day_failure_countermodel]
 
+/-! ## Section 50 — presidential and acting-presidential dissolution -/
+
+/-- Positive witness: 201 of 400 members is a majority of the total
+membership and, after three years, activates the President's duty. -/
+def section50_1_majority_after_three_years_witness :
+    Section50PresidentialDissolution where
+  assemblyResolutionToDissolve := True
+  votesSupportingResolution := 201
+  totalAssemblyMembers := 400
+  atLeastThreeYearsSinceElection := True
+  presidentMustDissolve := True
+
+theorem section50_1_majority_after_three_years_requires_dissolution :
+    section50_1_majority_after_three_years_witness.valid := by
+  simp [Section50PresidentialDissolution.valid,
+    Section50PresidentialDissolution.hasMajorityOfTotalMembership,
+    section50_1_majority_after_three_years_witness]
+
+/-- Countermodel: when all trigger conditions are present, the President
+cannot omit the mandatory dissolution. -/
+def section50_1_missing_dissolution_countermodel :
+    Section50PresidentialDissolution where
+  assemblyResolutionToDissolve := True
+  votesSupportingResolution := 201
+  totalAssemblyMembers := 400
+  atLeastThreeYearsSinceElection := True
+  presidentMustDissolve := False
+
+theorem section50_1_dissolution_duty_cannot_be_omitted :
+    ¬ section50_1_missing_dissolution_countermodel.valid := by
+  simp [Section50PresidentialDissolution.valid,
+    Section50PresidentialDissolution.hasMajorityOfTotalMembership,
+    section50_1_missing_dissolution_countermodel]
+
+/-- Refined clock model: the thirty-day trigger is represented by elapsed
+time from the presidential vacancy and the absence of a new election in
+that period, rather than by an unexamined Boolean alone. -/
+structure Section50ActingPresidentDissolutionClock where
+  vacancyInOfficeOfPresident : Prop
+  daysFromVacancyToAssessment : Nat
+  newPresidentElectedWithinThirtyDays : Prop
+  actingPresidentMustDissolve : Prop
+
+def Section50ActingPresidentDissolutionClock.valid
+    (d : Section50ActingPresidentDissolutionClock) : Prop :=
+  (d.vacancyInOfficeOfPresident ∧
+    d.daysFromVacancyToAssessment ≥ 30 ∧
+    ¬ d.newPresidentElectedWithinThirtyDays) →
+    d.actingPresidentMustDissolve
+
+/-- At the exact thirtieth day, with no President elected within the
+period, the Acting President's mandatory dissolution duty is active. -/
+def section50_2_thirtieth_day_witness :
+    Section50ActingPresidentDissolutionClock where
+  vacancyInOfficeOfPresident := True
+  daysFromVacancyToAssessment := 30
+  newPresidentElectedWithinThirtyDays := False
+  actingPresidentMustDissolve := True
+
+theorem section50_2_thirtieth_day_requires_dissolution :
+    section50_2_thirtieth_day_witness.valid := by
+  simp [Section50ActingPresidentDissolutionClock.valid,
+    section50_2_thirtieth_day_witness]
+
+/-- Before the thirtieth day, the clock-based subsection (2) trigger is
+not yet established by elapsed time alone. -/
+def section50_2_twenty_ninth_day_countermodel :
+    Section50ActingPresidentDissolutionClock where
+  vacancyInOfficeOfPresident := True
+  daysFromVacancyToAssessment := 29
+  newPresidentElectedWithinThirtyDays := False
+  actingPresidentMustDissolve := False
+
+theorem section50_2_twenty_ninth_day_does_not_trigger_dissolution :
+    section50_2_twenty_ninth_day_countermodel.valid := by
+  simp [Section50ActingPresidentDissolutionClock.valid,
+    section50_2_twenty_ninth_day_countermodel]
+
+/-- Countermodel: once the thirty-day trigger is satisfied, the Acting
+President cannot omit the mandatory dissolution. -/
+def section50_2_missing_dissolution_countermodel :
+    Section50ActingPresidentDissolutionClock where
+  vacancyInOfficeOfPresident := True
+  daysFromVacancyToAssessment := 30
+  newPresidentElectedWithinThirtyDays := False
+  actingPresidentMustDissolve := False
+
+theorem section50_2_dissolution_duty_cannot_be_omitted :
+    ¬ section50_2_missing_dissolution_countermodel.valid := by
+  simp [Section50ActingPresidentDissolutionClock.valid,
+    section50_2_missing_dissolution_countermodel]
+
+/-- Integrated parent model keeps the Assembly-resolution route and the
+Acting-President vacancy route separate. -/
+structure Section50Complete where
+  presidentialDissolution : Section50PresidentialDissolution
+  actingPresidentDissolution : Section50ActingPresidentDissolution
+  actingPresidentClock : Section50ActingPresidentDissolutionClock
+
+def Section50Complete.valid (s : Section50Complete) : Prop :=
+  s.presidentialDissolution.valid ∧
+    s.actingPresidentDissolution.valid ∧
+    s.actingPresidentClock.valid
+
+theorem section50_complete_model_preserves_both_dissolution_routes
+    (s : Section50Complete) (h : s.valid) :
+    s.presidentialDissolution.valid ∧
+      s.actingPresidentDissolution.valid ∧
+      s.actingPresidentClock.valid := h
+
 /-- LEGACY aggregate retained for compatibility only. The operative
 Section 51 mapping is split across Section51FirstSitting,
 Section51ExtraordinarySitting and Section51AlternativePlaceSitting, which
