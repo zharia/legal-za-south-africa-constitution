@@ -770,3 +770,6 @@ Resume the Golden Path's Gate 2 in canonical source order. The current Chapter 2
 
 
 - Section 76(5) route-specific threshold proofs corrected after the first build: extract the conditional implication before rewriting the route equality. Code `242486f174514f3cb84d64192b164a865e6d90fe`; exact-head CI pending.
+
+
+- Section 76(5) closed arithmetic countermodels now use Lean core `decide` rather than unavailable `norm_num`, preserving the no-Mathlib dependency policy. Code `745916992113866f37ce4c0d05912ff011d58d92`; exact-head CI pending.
