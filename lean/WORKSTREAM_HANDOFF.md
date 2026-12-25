@@ -919,3 +919,10 @@ The Chapter 2 audit TSV currently contains 239 rows: 174 MODELLED and 65 PARTIAL
 Section 35(1)(e) is now MODELLED at source-bounded scope. The Lean rule applies to each person arrested for an alleged offence at their first court appearance and requires at least one of: charge, information about the reason for continued detention, or release. Separate the three outcomes in the model; the all-absent countermodel rejects omission, and a no-appearance boundary witness preserves the trigger. The audit, coverage register, remediation queue, classification guards, generator and report have been synchronized.
 
 Outstanding interpretation/application matters remain: sufficiency of a charge, adequacy of continued-detention reasons, identification of the first-appearance event in difficult cases, procedural consequences and remedies. Current baseline: 244 MODELLED / 1,376 PARTIAL / 80 UNASSESSED across all clause/text records; numbered clauses 204 MODELLED / 1,375 PARTIAL; Chapter 2 175 MODELLED / 64 PARTIAL. Run exact-head CI before proceeding.
+
+
+## Next completed tranche — Section 35(1)(f)
+
+Section 35(1)(f) is MODELLED at source-bounded scope. The model has two independent requirements for every arrested person: release when the interests of justice permit, and reasonableness of every release condition imposed. Separate projection theorems and countermodels preserve both limbs. The audit, coverage register, remediation queue, classification guards, generator and report have been synchronized.
+
+Outstanding legal inputs: interests-of-justice criteria, permissible conditions, bail procedure, evidential assessment, remedies and case-specific application. Current baseline: 245 MODELLED / 1,375 PARTIAL / 80 UNASSESSED across all clause/text records; numbered clauses 205 MODELLED / 1,374 PARTIAL; Chapter 2 176 MODELLED / 63 PARTIAL. Run exact-head CI before proceeding.
