@@ -8262,3 +8262,8 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Reclassified the five section 3 audit records as MODELLED, synchronised the canonical source register, removed the five corresponding numbered remediation entries, and updated the Chapter 1 guard, global coverage generator and report.
 - The classification is source-bounded, not a certification of citizenship law in force or of any person's citizenship. Statutory grounds, dual-nationality consequences, the substantive rights/benefits/duties catalogue and individual evidence remain external.
 - Updated baseline: 300 MODELLED, 1,320 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 260 MODELLED and 1,319 PARTIAL across 1,579 numbered clauses; 1,319 numbered PARTIAL remediation entries. Chapter 1: 10 MODELLED / 14 PARTIAL. Exact-head CI remains the verification gate.
+
+
+## Verification correction — section 3 tranche
+
+The exact-head run compiled the constitutional Lean model and passed all chapter audits, source manifests, amendment replay, module boundaries and targeted checks, including the updated Chapter 1 classification (10 MODELLED / 14 PARTIAL). It failed only at generated coverage-report reproducibility: the generator's final interpretation paragraph retained a stale hard-coded aggregate (1,347 PARTIAL / 232 MODELLED) while the canonical register and report reflected the correct 1,319 / 260. Corrected the generator baseline; rerun exact-head CI before treating this tranche as verified.
