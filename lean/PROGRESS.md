@@ -7758,3 +7758,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The first build of the new section 76(5) vote model exposed a Lean proof-projection error: the conditional route rule was being rewritten in the full conjunction rather than after applying its premise. The two route-specific theorems now first extract the conditional threshold and then rewrite the route equality in that result.
 - Corrective code commit: `242486f174514f3cb84d64192b164a865e6d90fe`. Exact-head CI pending.
+
+
+### Section 76(5) countermodel proof correction
+
+- The route-projection correction compiled, but the next build exposed that `norm_num` is not available in this repository's Lean-core-only toolchain. Replaced the three closed arithmetic countermodel proofs with Lean core's `decide`, avoiding an undeclared Mathlib tactic/dependency.
+- Corrective code commit: `745916992113866f37ce4c0d05912ff011d58d92`. Exact-head CI pending.
