@@ -7982,3 +7982,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated the Chapter 2 audit, source coverage register, remediation queue, expected-class guard, report generator and generated coverage report. The unresolved gaps—promptness in a particular case, adequacy/accessibility of the communication, proof of notice, and the legal content of the consequences—remain explicit and do not negate the source-bounded rule representation.
 - New inventory: 241 MODELLED, 1,379 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 201 MODELLED and 1,378 PARTIAL across 1,579 numbered clauses; 1,378 numbered remediation entries. Chapter 2: 172 MODELLED and 67 PARTIAL across 239 source records.
 - Exact-head CI is required to validate the classification and generated report.
+
+
+## Section 74(5)–(7) — public participation, comments and cooling-off countermodels
+
+- Added a compliant baseline and seven independent failure witnesses. They reject: omission of Gazette publication; omission of provincial-legislature views; omission of NCOP public debate where NCOP approval is not required; failure to table received written comments with the Speaker; failure to table them with the NCOP Chairperson where approval is required; and voting inside the 30-day period measured from introduction while the Assembly is sitting or from tabling while it is in recess.
+- Strengthened the Chapter 4 checker and updated ten clause-audit and queue rows (74(5), 5.1–5.3, 6, 6.1–6.2, 7, 7.1–7.2). Code `ef1ea5aa2f3cbb05000bf2738f90b328cbc83cfd`; checker `b9c806ee26f7932327529e1989de3df97542cb50`; audit `dc39b51d46d7047c56751c8c90ee561e5f3d50a2`; queue `d1af6f14e2667c74440b84cbf2cb0c8caeca6a73`. Exact-head CI pending.
