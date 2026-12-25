@@ -1380,3 +1380,8 @@ The coverage report now reproduces and Chapter 4 audit passes at 130/190. The ne
 Workflow [7419](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51829809796) passed the complete Lean build (37 jobs), all source/chapter/amendment/schedule guards, coverage-report reproducibility and exact remediation-queue parity. Current inventory: 458 MODELLED / 1,162 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; Chapter 4 130 MODELLED / 190 PARTIAL across 320 numbered clauses; 1,161 PARTIAL queue entries. Section 53 is verified. Section 61(2) remains PARTIAL and paragraph (b) remains an explicit source gap. All constitutional classifications remain HISTORICAL_SOURCE_ONLY.
 
 Next: strengthen Schedule 3 Part A's contested-election process (presiding officer's winner declaration, majority and iterative elimination/tie-break semantics, termination) and then reconcile Schedule 3 audit status and cross-references in sections 52(3), 86(2), 111(3) and 128(2).
+
+
+## Active tranche — Schedule 3 Part A contested-election refinement
+
+The model now binds a majority winner to the presiding person's declaration (A.6), proves ordinary elimination strictly decreases the candidate count (A.7), and treats the final two-candidate tie as a separate seven-day further-meeting branch that does not eliminate a candidate (A.8). The Schedule 3 audit and guard now require these declarations/theorems. Do not mark Schedule 3 complete: the iterative state machine, tally preservation across rounds and whole-process termination/result theorem remain outstanding; actual rules and meeting evidence remain external. Run exact-head CI before further promotion.
