@@ -2411,6 +2411,79 @@ theorem section37_5_every_emergency_instrument_respects_all_prohibitions
       ¬ r.permitsDerogationFromProtectedNonDerogableExtent instrument :=
   h.2 instrument hinScope
 
+/-- Section 37(4)(a): each derogating consequential law must be strictly
+required by the emergency. -/
+theorem section37_4_a_each_derogating_law_is_strictly_required
+    {Instrument : Type} (r : Section37EmergencyInstrumentRules Instrument)
+    (h : r.compliant) (instrument : Instrument)
+    (hlaw : r.consequentialLegislation instrument)
+    (hderogates : r.derogatesFromBillOfRights instrument) :
+    r.strictlyRequiredByEmergency instrument :=
+  (h.1 instrument ⟨hlaw, hderogates⟩).1
+
+/-- Section 37(4)(b)(i): each derogating consequential law must be
+consistent with applicable international law. -/
+theorem section37_4_b_i_each_derogating_law_is_internationally_consistent
+    {Instrument : Type} (r : Section37EmergencyInstrumentRules Instrument)
+    (h : r.compliant) (instrument : Instrument)
+    (hlaw : r.consequentialLegislation instrument)
+    (hderogates : r.derogatesFromBillOfRights instrument) :
+    r.consistentWithApplicableInternationalLaw instrument :=
+  (h.1 instrument ⟨hlaw, hderogates⟩).2.1
+
+/-- Section 37(4)(b)(ii): each derogating consequential law must conform
+to the prohibitions in subsection (5). -/
+theorem section37_4_b_ii_each_derogating_law_conforms_to_subsection_five
+    {Instrument : Type} (r : Section37EmergencyInstrumentRules Instrument)
+    (h : r.compliant) (instrument : Instrument)
+    (hlaw : r.consequentialLegislation instrument)
+    (hderogates : r.derogatesFromBillOfRights instrument) :
+    r.conformsToSubsectionFive instrument :=
+  (h.1 instrument ⟨hlaw, hderogates⟩).2.2.1
+
+/-- Section 37(4)(b)(iii): each derogating consequential law must be
+published in the Gazette as soon as reasonably possible. -/
+theorem section37_4_b_iii_each_derogating_law_is_published_promptly
+    {Instrument : Type} (r : Section37EmergencyInstrumentRules Instrument)
+    (h : r.compliant) (instrument : Instrument)
+    (hlaw : r.consequentialLegislation instrument)
+    (hderogates : r.derogatesFromBillOfRights instrument) :
+    r.publishedInGazetteAsSoonAsReasonablyPossible instrument :=
+  (h.1 instrument ⟨hlaw, hderogates⟩).2.2.2
+
+/-- Section 37(5)(a): every in-scope emergency instrument must prohibit
+indemnity for unlawful acts. -/
+theorem section37_5_a_every_in_scope_instrument_prohibits_indemnity
+    {Instrument : Type} (r : Section37EmergencyInstrumentRules Instrument)
+    (h : r.compliant) (instrument : Instrument)
+    (hinScope : r.authorisingAct instrument ∨
+      r.consequentialLegislation instrument ∨
+      r.consequentialOtherAction instrument) :
+    ¬ r.permitsIndemnityForUnlawfulAct instrument :=
+  (h.2 instrument hinScope).1
+
+/-- Section 37(5)(b): every in-scope emergency instrument must prohibit
+derogation from section 37 itself. -/
+theorem section37_5_b_every_in_scope_instrument_prohibits_derogation_from_section37
+    {Instrument : Type} (r : Section37EmergencyInstrumentRules Instrument)
+    (h : r.compliant) (instrument : Instrument)
+    (hinScope : r.authorisingAct instrument ∨
+      r.consequentialLegislation instrument ∨
+      r.consequentialOtherAction instrument) :
+    ¬ r.permitsDerogationFromSection37 instrument :=
+  (h.2 instrument hinScope).2.1
+
+/-- Section 37(5)(c): every in-scope emergency instrument must prohibit
+derogation from the protected non-derogable extents. -/
+theorem section37_5_c_every_in_scope_instrument_prohibits_protected_extent_derogation
+    {Instrument : Type} (r : Section37EmergencyInstrumentRules Instrument)
+    (h : r.compliant) (instrument : Instrument)
+    (hinScope : r.authorisingAct instrument ∨
+      r.consequentialLegislation instrument ∨
+      r.consequentialOtherAction instrument) :
+    ¬ r.permitsDerogationFromProtectedNonDerogableExtent instrument :=
+  (h.2 instrument hinScope).2.2
+
 def section37_4_missing_strict_necessity_countermodel :
     Section37EmergencyInstrumentRules Unit where
   authorisingAct := fun _ => False
@@ -2429,6 +2502,63 @@ theorem section37_4_strict_necessity_is_mandatory :
     ¬ section37_4_missing_strict_necessity_countermodel.compliant := by
   simp [Section37EmergencyInstrumentRules.compliant,
     section37_4_missing_strict_necessity_countermodel]
+
+def section37_4_missing_international_law_countermodel :
+    Section37EmergencyInstrumentRules Unit where
+  authorisingAct := fun _ => False
+  consequentialLegislation := fun _ => True
+  consequentialOtherAction := fun _ => False
+  derogatesFromBillOfRights := fun _ => True
+  strictlyRequiredByEmergency := fun _ => True
+  consistentWithApplicableInternationalLaw := fun _ => False
+  conformsToSubsectionFive := fun _ => True
+  publishedInGazetteAsSoonAsReasonablyPossible := fun _ => True
+  permitsIndemnityForUnlawfulAct := fun _ => False
+  permitsDerogationFromSection37 := fun _ => False
+  permitsDerogationFromProtectedNonDerogableExtent := fun _ => False
+
+theorem section37_4_b_i_international_law_consistency_is_mandatory :
+    ¬ section37_4_missing_international_law_countermodel.compliant := by
+  simp [Section37EmergencyInstrumentRules.compliant,
+    section37_4_missing_international_law_countermodel]
+
+def section37_4_missing_subsection_five_conformity_countermodel :
+    Section37EmergencyInstrumentRules Unit where
+  authorisingAct := fun _ => False
+  consequentialLegislation := fun _ => True
+  consequentialOtherAction := fun _ => False
+  derogatesFromBillOfRights := fun _ => True
+  strictlyRequiredByEmergency := fun _ => True
+  consistentWithApplicableInternationalLaw := fun _ => True
+  conformsToSubsectionFive := fun _ => False
+  publishedInGazetteAsSoonAsReasonablyPossible := fun _ => True
+  permitsIndemnityForUnlawfulAct := fun _ => False
+  permitsDerogationFromSection37 := fun _ => False
+  permitsDerogationFromProtectedNonDerogableExtent := fun _ => False
+
+theorem section37_4_b_ii_subsection_five_conformity_is_mandatory :
+    ¬ section37_4_missing_subsection_five_conformity_countermodel.compliant := by
+  simp [Section37EmergencyInstrumentRules.compliant,
+    section37_4_missing_subsection_five_conformity_countermodel]
+
+def section37_4_missing_gazette_publication_countermodel :
+    Section37EmergencyInstrumentRules Unit where
+  authorisingAct := fun _ => False
+  consequentialLegislation := fun _ => True
+  consequentialOtherAction := fun _ => False
+  derogatesFromBillOfRights := fun _ => True
+  strictlyRequiredByEmergency := fun _ => True
+  consistentWithApplicableInternationalLaw := fun _ => True
+  conformsToSubsectionFive := fun _ => True
+  publishedInGazetteAsSoonAsReasonablyPossible := fun _ => False
+  permitsIndemnityForUnlawfulAct := fun _ => False
+  permitsDerogationFromSection37 := fun _ => False
+  permitsDerogationFromProtectedNonDerogableExtent := fun _ => False
+
+theorem section37_4_b_iii_gazette_publication_is_mandatory :
+    ¬ section37_4_missing_gazette_publication_countermodel.compliant := by
+  simp [Section37EmergencyInstrumentRules.compliant,
+    section37_4_missing_gazette_publication_countermodel]
 
 def section37_5_indemnity_authorisation_countermodel :
     Section37EmergencyInstrumentRules Unit where
