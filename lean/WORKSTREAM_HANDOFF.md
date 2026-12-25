@@ -1254,3 +1254,6 @@ The first combined CI attempt found a forward reference in the new section 51 he
 
 
 The corrected proof compiled on the second attempt; the Chapter 4 audit guard then rejected section 51's MODELLED status because its allowed-section set had not yet been extended. The guard now includes section 51. Exact-head workflow [7275](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51810776478) is pending.
+
+
+The next CI run passed Lean compilation and Chapter 4 audit validation, then found the top-level semantic totals in `COVERAGE_REPORT.md` stale (397/1,223 instead of 400/1,220). Updated the table; exact-head generator reproducibility and the full suite must now pass.
