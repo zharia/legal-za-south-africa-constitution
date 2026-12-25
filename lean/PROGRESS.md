@@ -8611,3 +8611,6 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Corrected the coverage generator's static aggregate summary (1,162 PARTIAL / 458 MODELLED; Chapter 4 190 PARTIAL / 130 MODELLED) and added the already-formalised section 54 unnumbered operative rule to the Chapter 4 narrative.
 - Corrected section 61(2)'s audit binding to reference the existing paragraph (b) omission record. The clause remains PARTIAL; no missing statutory text was inferred or reconstructed.
 - Fresh exact-head CI is pending after these report and audit corrections. All constitutional classifications remain HISTORICAL_SOURCE_ONLY; the source corpus and amendment replay are not a current-law certification.
+
+
+- Second report reproducibility run confirmed the remaining mismatch was confined to the interpretation footer: the generator had been corrected to 1,162 PARTIAL / 458 MODELLED and Chapter 4 190 PARTIAL / 130 MODELLED, while the checked-in report still carried the older 1,211/368 and 269/67 values. Corrected both footer lines. Exact-head CI pending.
