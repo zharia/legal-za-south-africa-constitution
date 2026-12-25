@@ -8460,3 +8460,13 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Section 50 remains HISTORICAL_SOURCE_ONLY. Election-date and calendar computation, legal membership denominator, vacancy commencement, actual election procedure and other dissolution powers remain external.
 - Exact-head CI for the audit/report synchronization is pending; do not mark this tranche verified until the new run passes.
 - Next canonical unit: section 51 (sittings of the National Assembly).
+
+
+## 25 December 2026 — Section 51 (National Assembly sittings)
+
+- Formalised all three numbered clauses in section 51 at source-bounded scope. Section 51(1) now has a positive witness exactly on day 14, the existing day-15 countermodel, and a separate countermodel proving that Chief Justice determination of the first sitting's time/date is independently required. Assembly authority over later sitting times, duration and recesses remains separately represented.
+- Section 51(2) preserves the President's permissive extraordinary-sitting power: non-exercise is compliant, but an exercised summons must be for special business. Section 51(3) requires both a permitted alternative-venue ground and provision in the Assembly's rules and orders; independent countermodels reject omission of either condition.
+- Strengthened the Chapter 4 audit guard for the day-14 boundary and Chief Justice allocation. Updated the clause audit, source register and remediation queue. The three section 51 numbered entries are now MODELLED and removed from the PARTIAL queue.
+- Updated global classification baselines and the coverage-report generator. Expected inventory: 400 MODELLED / 1,220 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; 336 MODELLED / 1,243 PARTIAL across 1,579 numbered clauses; 48 MODELLED / 288 PARTIAL in Chapter 4's 320 numbered audit records; 1,219 numbered PARTIAL remediation entries. The three unnumbered Chapter 4 operative spans remain separately audited and are not counted as numbered clauses.
+- All entries remain HISTORICAL_SOURCE_ONLY. The meanings of special business and the alternative-venue grounds, calendar computation, practical procedure, precedent and fact-sensitive application remain external.
+- A preceding exact-head build exposed a stale section 50 audit declaration name after the Lean theorem was renamed. Reconciled the audit reference to the existing theorem. Exact-head CI for the combined repair and section 51 tranche is the next verification gate; do not call the tranche verified until all guards and report reproducibility pass.
