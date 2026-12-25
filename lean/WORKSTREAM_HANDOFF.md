@@ -1294,3 +1294,6 @@ The first section 53 build rejected `by decide` for four Prop-valued validity st
 
 
 The first section 53 audit pass found stale identifier spellings in the source audit, not missing Lean proofs. Corrected the references and performed an identifier-set check against `Parliament.lean`; all section 53 audit declarations now resolve. Rerun exact-head CI.
+
+
+Section 53 audit-register correction: the 2.1 row now records both the positive tie/deciding-vote witness and the negative no-deciding-vote countermodel/rejection theorem. The failed attempt immediately before this was an external Lean toolchain HTTP 503; the failed job was retried successfully through toolchain installation, and compilation is pending. Section 54 is an unnumbered operative text span already reconciled as U020 in UNNUMBERED_TEXT_REGISTER.tsv; do not count it as a numbered clause.
