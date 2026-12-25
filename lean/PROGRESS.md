@@ -8333,3 +8333,11 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Workflow [7129](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51790903504) passed on the exact head; all 37 Lean build targets completed.
 - Chapter 1 validated 24 records at 15 MODELLED / nine PARTIAL. Global coverage, report reproducibility, all other chapter/source/manifest/ontology/schedule guards and amendment replay passed.
 - The remediation queue contains exactly 1,314 numbered PARTIAL provisions and matches the audit inventory.
+
+
+## 25 December 2026 — Section 6(4) language-administration duties
+
+- Added an independent omission countermodel for the legislative-measures limb, complementing the existing countermodels for other measures, parity of esteem and equitable treatment.
+- The source-bounded model requires both legislative and other measures for every national/provincial-government and official-language pair; separately preserves section 6(2); and requires parity and equitable treatment for every official language.
+- Promoted section 6(4) to MODELLED and synchronised the Chapter 1 audit, canonical register, remediation queue, checker, global coverage guard, generator and report.
+- Updated inventory: 306 MODELLED / 1,314 PARTIAL / 80 UNASSESSED overall; 266 MODELLED / 1,313 PARTIAL numbered clauses; 1,313 numbered PARTIAL remediation entries. Chapter 1: 16 MODELLED / 8 PARTIAL. Exact-head CI pending.
