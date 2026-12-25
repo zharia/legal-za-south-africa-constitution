@@ -8252,3 +8252,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Current canonical coverage register: 1,700 clause/text records — 295 MODELLED, 1,325 PARTIAL and 80 UNASSESSED. Of 1,579 numbered clauses, 255 are MODELLED and 1,324 PARTIAL; the remediation queue contains 1,324 numbered PARTIAL entries. The 121 unnumbered records comprise 40 MODELLED, one PARTIAL and 80 UNASSESSED. Three unnumbered source markers overlap numbered audit spans and are counted only once in the canonical register.
 - Chapter audits: Chapter 1 5/19 MODELLED/PARTIAL; Chapter 2 226/13; Chapters 3–13 retain 1,292 PARTIAL numbered clauses; Chapter 14 has 24 MODELLED records. All classifications remain HISTORICAL_SOURCE_ONLY.
 - The latest earlier exact-head CI failure exposed stale Chapter 2 audit/report expectations. The current checker and generator have been reconciled; exact-head CI after the Preamble and documentation changes is still required. No overall formalisation-completion claim is made.
+
+
+## 25 December 2026 — Chapter 1, section 3 citizenship formalisation
+
+- Completed the source-bounded formalisation of all five numbered records in section 3: the common-citizenship rule (3(1)); the section 3(2) parent and its two independent equality limbs; and the national-legislation duty in section 3(3).
+- The model quantifies common South African citizenship over every person classified as a citizen. It quantifies equal entitlement and equal subjection only over pairs who are both citizens, preserving the distinction between equal legal status and identical outcomes.
+- Section 3(3) requires legislation to provide for acquisition, loss and restoration. Each of those three subjects has its own omission countermodel; the framework cannot discharge the duty while omitting any one of them.
+- Reclassified the five section 3 audit records as MODELLED, synchronised the canonical source register, removed the five corresponding numbered remediation entries, and updated the Chapter 1 guard, global coverage generator and report.
+- The classification is source-bounded, not a certification of citizenship law in force or of any person's citizenship. Statutory grounds, dual-nationality consequences, the substantive rights/benefits/duties catalogue and individual evidence remain external.
+- Updated baseline: 300 MODELLED, 1,320 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 260 MODELLED and 1,319 PARTIAL across 1,579 numbered clauses; 1,319 numbered PARTIAL remediation entries. Chapter 1: 10 MODELLED / 14 PARTIAL. Exact-head CI remains the verification gate.
