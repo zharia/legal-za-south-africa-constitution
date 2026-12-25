@@ -1208,7 +1208,7 @@ def main() -> None:
                 "section35_3_m_retrial_after_conviction_is_prohibited",
             }
             if not required.issubset(set(declarations)):
-                fail(f"line {number}: section 35(3)(m) must prohibit retrial after acquittal or conviction"): section 35(3)(m) must prohibit retrial after acquittal or conviction")
+                fail(f"line {number}: section 35(3)(m) must prohibit retrial after acquittal or conviction")
         if row["section"] == "35" and row["clause_path"] == "3.14":
             required = {
                 "section35_3_n_unchanged_punishment_boundary_witness",
@@ -1219,7 +1219,7 @@ def main() -> None:
                 "section35_3_n_more_severe_changed_punishment_is_noncompliant",
             }
             if not required.issubset(set(declarations)):
-                fail(f"line {number}: section 35(3)(n) must select the least severe changed punishment")er}: section 35(3)(n) must select the least severe changed punishment")
+                fail(f"line {number}: section 35(3)(n) must select the least severe changed punishment")
         if row["section"] == "35" and row["clause_path"] == "3.11":
             required = {
                 "Section35AccusedTrialLanguage",
@@ -1239,7 +1239,7 @@ def main() -> None:
                 "section35_3_l_retroactive_conviction_is_prohibited",
             }
             if not required.issubset(set(declarations)):
-                fail(f"line {number}: section 35(3)(l) must prohibit retroactive conviction") {number}: section 35(3)(l) must prohibit retroactive conviction")
+                fail(f"line {number}: section 35(3)(l) must prohibit retroactive conviction")
         if row["section"] == "35" and row["clause_path"] == "3.11":
             required = {
                 "Section35AccusedTrialLanguage",
