@@ -7251,6 +7251,35 @@ theorem section73_2_every_assembly_introduction_has_authorised_introducer
       b.isAssemblyMember person ∨ b.isAssemblyCommittee person :=
   (h.2.2.1 bill person hIntroduced).1
 
+/-- Section 73(2)(a): an ordinary Bill cannot be introduced in
+the Assembly by a person outside all four authorised classes. -/
+def section73_2_unauthorised_assembly_introducer_countermodel :
+    Section73UniversalBillIntroduction Unit Unit where
+  mayBeIntroducedInAssembly := fun _ => True
+  isSection76_3Bill := fun _ => False
+  isMoneyBill := fun _ => False
+  providesSection214Legislation := fun _ => False
+  mayBeIntroducedInNCOP := fun _ => False
+  introducedInAssembly := fun _ _ => True
+  introducedInNCOP := fun _ _ => False
+  isCabinetMember := fun _ => False
+  isDeputyMinister := fun _ => False
+  isAssemblyMember := fun _ => False
+  isAssemblyCommittee := fun _ => False
+  isResponsibleNationalFinanceCabinetMember := fun _ => False
+  isNCOPMember := fun _ => False
+  isNCOPCommittee := fun _ => False
+  assemblyPassed := fun _ => False
+  mustBeConsideredByNCOP := fun _ => False
+  referredToNCOP := fun _ => False
+  councilPassed := fun _ => False
+  referredToAssembly := fun _ => False
+
+theorem section73_2_unauthorised_assembly_introducer_is_noncompliant :
+    ¬ section73_2_unauthorised_assembly_introducer_countermodel.compliant := by
+  simp [Section73UniversalBillIntroduction.compliant,
+    section73_2_unauthorised_assembly_introducer_countermodel]
+
 theorem section73_2_finance_bill_requires_responsible_finance_minister
     {Bill Person : Type}
     (b : Section73UniversalBillIntroduction Bill Person)
