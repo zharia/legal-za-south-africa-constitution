@@ -7689,3 +7689,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a theorem deriving eligibility for every filed application and countermodels for an under-supported filing and a filing after the 30-day limit. Interim suspension and costs remain separately conditional on their own statutory triggers.
 - Updated the section 80 parent and filing/threshold/deadline audit and queue rows and added a Chapter 4 checker guard.
 - Code commit: `c26c5371fda298450f05a75c075ecf14c17a55df`; audit/queue rows synchronized; checker `456a3c7233b32d516e96c3cb73c30eb33af69a95`. Exact-head CI pending.
+
+
+## Section 80 checker scope correction
+
+- A Chapter 4 audit run showed the checker was requiring the one-third and 30-day filing gates on section 80(1), which only grants Assembly members the standing permission to apply. Those substantive filing gates arise in section 80(2); narrowed the checker to clauses 2, 2.1 and 2.2, where the corresponding declarations are present.
+- Checker correction: `31b4455ef553586f610cd0626f9beef0291cc252`. Exact-head CI pending.
