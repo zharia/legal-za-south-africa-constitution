@@ -102,7 +102,7 @@ def main() -> None:
                 if not required.issubset(set(declarations)):
                     fail(f"line {line}: section 81 must bind commencement to publication or the Act-determined date")
             elif row["section"] == "82":
-                if row["source_file"] != "en/04.md" or "The signed copy of an Act is conclusive evidence" not in source_lines[516]:
+                if row["source_file"] != "en/04.md" or "The signed copy of an Act of Parliament is conclusive evidence" not in source_lines[516]:
                     fail(f"line {line}: section 82 audit row must point to the unnumbered safekeeping provision")
                 required = {
                     "ParliamentaryActSafekeeping",
