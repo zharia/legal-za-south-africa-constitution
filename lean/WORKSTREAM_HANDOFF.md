@@ -1248,3 +1248,6 @@ Section 51(1)–(3) are now MODELLED at source-bounded clause scope. Section 51(
 Expected baseline: 400 MODELLED / 1,220 PARTIAL / 80 UNASSESSED overall; 336 MODELLED / 1,243 PARTIAL numbered clauses; Chapter 4 48 MODELLED / 288 PARTIAL among 320 numbered audit rows; 1,219 numbered PARTIAL queue entries. Three unnumbered operative spans are tracked separately. All remain HISTORICAL_SOURCE_ONLY.
 
 One preceding exact-head CI failure was caused by a stale section 50 audit declaration reference; this was reconciled to the actual Lean theorem. Exact-head CI for the combined changes remains required. Next canonical unit after verification: section 52 (Rules and orders of the National Assembly).
+
+
+The first combined CI attempt found a forward reference in the new section 51 helper theorem. It has been replaced with the direct proof from the structure's validity conjunction; no requirements were weakened. Rerun exact-head CI and require all 37 Lean targets, all audit guards, report reproducibility and queue parity to pass before treating section 51 as verified.
