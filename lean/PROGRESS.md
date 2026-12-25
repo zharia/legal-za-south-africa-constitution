@@ -8705,6 +8705,6 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 ## Section 63 and 64(6)–(7) — exact-head verification passed
 
 - Exact-head workflow [7486](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51835896067) passed all 37 Lean build targets, Chapter 4 source/audit guards, all chapter/source/amendment/schedule guards, coverage-report reproducibility and remediation-queue parity.
-- Global semantic totals: 464 MODELLED / 1,156 PARTIAL / 80 UNASSESSED across 1,700 clause/text records. Chapter 4 audit: 136 MODELLED / 187 PARTIAL across 320 numbered clauses. Remediation queue: 1,155 PARTIAL entries.
+- Global semantic totals: 464 MODELLED / 1,156 PARTIAL / 80 UNASSESSED across 1,700 clause/text records. Chapter 4 numbered-clause audit: 136 MODELLED / 184 PARTIAL across 320 clauses; the audit file also contains three separately tracked unnumbered spans, all PARTIAL. Remediation queue: 1,155 PARTIAL entries.
 - The workflow's informational Chapter 4 summary still printed the prior 131/189 split even though the classification guard and report used the current baseline. Corrected the summary output to 136/184.
 - Section 63(1)–(3) and section 64(6)–(7) are now exact-head verified. All remain HISTORICAL_SOURCE_ONLY; this is not a current-law audit.
