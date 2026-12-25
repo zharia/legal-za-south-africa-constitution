@@ -739,3 +739,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Global clause-coverage guard corrected: sections 67, 81 and 82 are three separately audited unnumbered operative-text records, not numbered clause spans. The checker now excludes precisely those three from the 1,579 numbered-clause count and asserts that each remains present exactly once. U032/U033 remain in the unnumbered register. Commit `9a614b9ebe87368a68fd8468c4b84b02a64c68d7`; exact-head CI pending.
+
+
+- Coverage generator corrected to exclude unnumbered operative provisions 67, 81 and 82 from the 1,579 numbered-clause audit count, requiring each unnumbered span exactly once. Code `8e837558daa23eaaf189878050695ba06017477e`; exact-head CI pending.
