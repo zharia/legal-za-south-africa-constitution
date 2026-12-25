@@ -1014,3 +1014,8 @@ Added and guarded `section35_4_unrequired_information_boundary_witness` and `sec
 ## Next tranche — Section 35(1)(d) timing boundaries
 
 Added `section35_1_d_ordinary_48_hour_boundary_witness` and `section35_1_d_exceptional_endpoint_boundary_witness`, with compliance theorems. These complement the negative countermodels and preserve the independent "as soon as reasonably possible" predicate. Audit, source register, queue and guard are synchronized for parent (d) and both numbered subparagraphs. Classification remains PARTIAL pending interpretation/evidence of promptness, ordinary court calendars and case-specific timing. Exact-head CI remains the verification gate.
+
+
+## Next tranche — Section 35(2) aggregate detention rights
+
+The parent-level theorem `section35_2_every_detained_person_has_all_six_enumerated_rights` now explicitly projects each separately modelled paragraph (a)–(f) guarantee to every detained person. The parent audit row is MODELLED; the six subclauses retain their individual conditions and application gaps. Current baseline: 271 MODELLED / 1,349 PARTIAL / 80 UNASSESSED overall; 231 MODELLED / 1,348 PARTIAL numbered provisions; Chapter 2 202 MODELLED / 37 PARTIAL. Exact-head CI remains pending.
