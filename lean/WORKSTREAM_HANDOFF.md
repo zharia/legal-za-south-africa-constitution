@@ -709,3 +709,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Whole-project CI found a section 79 nested-projection error in `section79_constitutional_court_referral_requires_reconsideration`. Replaced it with explicit conjunction destructuring and the corresponding referral implication. Corrective commit `7ebd41fb7a0448b59e306904e3f999291cab42f1`; exact-head CI pending.
+
+
+- Section 81 commencement theorem corrected to project the publication/Act-date alternative from its paired date-equality disjunction via explicit cases. Code `6ab98f094f46bc558607056fe798547d265e115a`; exact-head CI pending.
