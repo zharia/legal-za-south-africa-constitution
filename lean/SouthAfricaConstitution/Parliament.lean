@@ -9593,6 +9593,83 @@ theorem section70_2_c_every_represented_minority_party_participates_on_section75
       p.committeeParticipationConsistentWithDemocracy party matter :=
   h party matter hp hm
 
+/-- Positive model: the example represented minority party participates
+in Council and committee proceedings on a section 75 matter, consistently
+with democracy in both venues. -/
+def section70_2_c_minority_party_participation_witness :
+    Section70UniversalMinorityParticipation Unit Unit where
+  isRepresentedMinorityParty := fun _ => True
+  isSection75Matter := fun _ => True
+  participatesInCouncilProceedings := fun _ _ => True
+  participatesInCommitteeProceedings := fun _ _ => True
+  councilParticipationConsistentWithDemocracy := fun _ _ => True
+  committeeParticipationConsistentWithDemocracy := fun _ _ => True
+
+theorem section70_2_c_minority_party_participation_witness_is_compliant :
+    section70_2_c_minority_party_participation_witness.compliant := by
+  intro party matter hParty hMatter
+  exact ⟨True.intro, True.intro, True.intro, True.intro⟩
+
+/-- Omission from Council proceedings violates the section 75 minority-party
+participation guarantee. -/
+theorem section70_2_c_omitting_council_participation_is_noncompliant
+    {Party Matter : Type}
+    (p : Section70UniversalMinorityParticipation Party Matter)
+    (party : Party) (matter : Matter)
+    (hp : p.isRepresentedMinorityParty party)
+    (hm : p.isSection75Matter matter)
+    (hMissing : ¬ p.participatesInCouncilProceedings party matter) :
+    ¬ p.compliant := by
+  intro h
+  rcases h party matter hp hm with ⟨hCouncil, hCommittee, hCouncilDemocracy,
+    hCommitteeDemocracy⟩
+  exact hMissing hCouncil
+
+/-- Omission from committee proceedings violates the section 75 minority-party
+participation guarantee. -/
+theorem section70_2_c_omitting_committee_participation_is_noncompliant
+    {Party Matter : Type}
+    (p : Section70UniversalMinorityParticipation Party Matter)
+    (party : Party) (matter : Matter)
+    (hp : p.isRepresentedMinorityParty party)
+    (hm : p.isSection75Matter matter)
+    (hMissing : ¬ p.participatesInCommitteeProceedings party matter) :
+    ¬ p.compliant := by
+  intro h
+  rcases h party matter hp hm with ⟨hCouncil, hCommittee, hCouncilDemocracy,
+    hCommitteeDemocracy⟩
+  exact hMissing hCommittee
+
+/-- Council participation inconsistent with democracy violates the
+section 75 minority-party participation guarantee. -/
+theorem section70_2_c_omitting_council_democratic_consistency_is_noncompliant
+    {Party Matter : Type}
+    (p : Section70UniversalMinorityParticipation Party Matter)
+    (party : Party) (matter : Matter)
+    (hp : p.isRepresentedMinorityParty party)
+    (hm : p.isSection75Matter matter)
+    (hMissing : ¬ p.councilParticipationConsistentWithDemocracy party matter) :
+    ¬ p.compliant := by
+  intro h
+  rcases h party matter hp hm with ⟨hCouncil, hCommittee, hCouncilDemocracy,
+    hCommitteeDemocracy⟩
+  exact hMissing hCouncilDemocracy
+
+/-- Committee participation inconsistent with democracy violates the
+section 75 minority-party participation guarantee. -/
+theorem section70_2_c_omitting_committee_democratic_consistency_is_noncompliant
+    {Party Matter : Type}
+    (p : Section70UniversalMinorityParticipation Party Matter)
+    (party : Party) (matter : Matter)
+    (hp : p.isRepresentedMinorityParty party)
+    (hm : p.isSection75Matter matter)
+    (hMissing : ¬ p.committeeParticipationConsistentWithDemocracy party matter) :
+    ¬ p.compliant := by
+  intro h
+  rcases h party matter hp hm with ⟨hCouncil, hCommittee, hCouncilDemocracy,
+    hCommitteeDemocracy⟩
+  exact hMissing hCommitteeDemocracy
+
 /-- Section 70(1)(b) is permissive as to making rules; the due-regard
 considerations are separate mandatory features of any rules made. -/
 structure Section70RuleMakingAuthority where
