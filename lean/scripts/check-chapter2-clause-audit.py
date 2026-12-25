@@ -257,6 +257,15 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 38 must connect grounded standing, competent court and appropriate case-specific relief")
+        if row["section"] == "36" and row["clause_path"] in {"1", "2"}:
+            required = {
+                "Section36UniversalLimitationCases",
+                "Section36UniversalLimitationCases.compliant",
+                "section36_every_actual_limitation_has_authorised_route",
+                "section36_every_actual_limitation_requires_authorisation",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 36 must universally require constitutional authority for each actual limitation")
         if row["section"] == "37" and row["clause_path"] == "1":
             required = {
                 "Section37UniversalEmergencyDeclarations",
