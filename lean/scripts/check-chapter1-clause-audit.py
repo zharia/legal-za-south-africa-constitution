@@ -78,6 +78,7 @@ def main() -> None:
             "MODELLED"
             if (key[0] == "1" and 19 <= start <= 23)
             or (key[0] == "3" and 32 <= start <= 36)
+            or (key[0] == "6" and start == 48)
             else "PARTIAL"
         )
         if row["coverage_class"] != expected_class:
@@ -174,6 +175,21 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 6(3)(b) must quantify the usage/preference duty over all municipalities")
+        if key == ("6", "48"):
+            required = {
+                "HistoricalOfficialLanguage",
+                "historicalOfficialLanguages",
+                "historical_official_languages_count",
+                "historical_official_languages_are_distinct",
+                "HistoricalOfficialLanguage.toAmended",
+                "section6_1_amendment_preserves_original_languages",
+                "section6_1_amendment_increases_catalogue_by_one",
+                "section6_1_amendment_adds_south_african_sign_language",
+                "eighteenth_amendment_section6_1_exact_source_text",
+                "EighteenthAmendmentCommencementEvidence.valid",
+            }
+            if not required.issubset(set(declarations)):
+                fail("section 6(1) must preserve the historical list, amendment delta and unresolved commencement evidence")
         if key == ("6", "49"):
             required = {
                 "Section6_2LanguageDuty.discharge",
@@ -258,7 +274,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 1 clause set")
-    print("Validated all 24 Chapter 1 clauses: ten modelled, 14 partial; historical-source-only.")
+    print("Validated all 24 Chapter 1 clauses: 11 modelled, 13 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
