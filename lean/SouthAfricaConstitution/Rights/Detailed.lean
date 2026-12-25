@@ -7660,6 +7660,106 @@ theorem accusedAssignmentAndNoticeAreConditional :
   · simp [a]
   · simp [a]
 
+/-- Section 35(3)(g): State-funded legal assistance is conditional on
+substantial injustice otherwise resulting. Assignment, payment by the
+State, and prompt notice are separate obligations. -/
+structure Section35AccusedStateFundedAssistance (Person : Type) where
+  accused : Person → Prop
+  substantialInjusticeWouldOtherwiseResult : Person → Prop
+  stateAssignsLegalPractitioner : Person → Prop
+  stateBearsAssignmentExpense : Person → Prop
+  informedPromptlyOfConditionalRight : Person → Prop
+
+def Section35AccusedStateFundedAssistance.compliant
+    {Person : Type} (a : Section35AccusedStateFundedAssistance Person) : Prop :=
+  ∀ person, a.accused person →
+    a.substantialInjusticeWouldOtherwiseResult person →
+      a.stateAssignsLegalPractitioner person ∧
+      a.stateBearsAssignmentExpense person ∧
+      a.informedPromptlyOfConditionalRight person
+
+theorem section35_3_g_every_qualifying_accused_receives_state_funded_assistance
+    {Person : Type} (a : Section35AccusedStateFundedAssistance Person)
+    (h : a.compliant) (person : Person) (ha : a.accused person)
+    (hs : a.substantialInjusticeWouldOtherwiseResult person) :
+    a.stateAssignsLegalPractitioner person ∧
+      a.stateBearsAssignmentExpense person ∧
+      a.informedPromptlyOfConditionalRight person :=
+  h person ha hs
+
+theorem section35_3_g_assignment_is_required_when_triggered
+    {Person : Type} (a : Section35AccusedStateFundedAssistance Person)
+    (h : a.compliant) (person : Person) (ha : a.accused person)
+    (hs : a.substantialInjusticeWouldOtherwiseResult person) :
+    a.stateAssignsLegalPractitioner person :=
+  (h person ha hs).1
+
+theorem section35_3_g_expense_must_be_borne_by_state
+    {Person : Type} (a : Section35AccusedStateFundedAssistance Person)
+    (h : a.compliant) (person : Person) (ha : a.accused person)
+    (hs : a.substantialInjusticeWouldOtherwiseResult person) :
+    a.stateBearsAssignmentExpense person :=
+  (h person ha hs).2.1
+
+theorem section35_3_g_notice_must_be_prompt
+    {Person : Type} (a : Section35AccusedStateFundedAssistance Person)
+    (h : a.compliant) (person : Person) (ha : a.accused person)
+    (hs : a.substantialInjusticeWouldOtherwiseResult person) :
+    a.informedPromptlyOfConditionalRight person :=
+  (h person ha hs).2.2
+
+def section35_3_g_no_state_assignment_countermodel :
+    Section35AccusedStateFundedAssistance Unit where
+  accused := fun _ => True
+  substantialInjusticeWouldOtherwiseResult := fun _ => True
+  stateAssignsLegalPractitioner := fun _ => False
+  stateBearsAssignmentExpense := fun _ => True
+  informedPromptlyOfConditionalRight := fun _ => True
+
+theorem section35_3_g_state_assignment_is_mandatory :
+    ¬ section35_3_g_no_state_assignment_countermodel.compliant := by
+  simp [Section35AccusedStateFundedAssistance.compliant,
+    section35_3_g_no_state_assignment_countermodel]
+
+def section35_3_g_unfunded_assignment_countermodel :
+    Section35AccusedStateFundedAssistance Unit where
+  accused := fun _ => True
+  substantialInjusticeWouldOtherwiseResult := fun _ => True
+  stateAssignsLegalPractitioner := fun _ => True
+  stateBearsAssignmentExpense := fun _ => False
+  informedPromptlyOfConditionalRight := fun _ => True
+
+theorem section35_3_g_assignment_must_be_at_state_expense :
+    ¬ section35_3_g_unfunded_assignment_countermodel.compliant := by
+  simp [Section35AccusedStateFundedAssistance.compliant,
+    section35_3_g_unfunded_assignment_countermodel]
+
+def section35_3_g_late_notice_countermodel :
+    Section35AccusedStateFundedAssistance Unit where
+  accused := fun _ => True
+  substantialInjusticeWouldOtherwiseResult := fun _ => True
+  stateAssignsLegalPractitioner := fun _ => True
+  stateBearsAssignmentExpense := fun _ => True
+  informedPromptlyOfConditionalRight := fun _ => False
+
+theorem section35_3_g_notice_must_be_prompt_when_triggered :
+    ¬ section35_3_g_late_notice_countermodel.compliant := by
+  simp [Section35AccusedStateFundedAssistance.compliant,
+    section35_3_g_late_notice_countermodel]
+
+def section35_3_g_no_trigger_no_assignment_countermodel :
+    Section35AccusedStateFundedAssistance Unit where
+  accused := fun _ => True
+  substantialInjusticeWouldOtherwiseResult := fun _ => False
+  stateAssignsLegalPractitioner := fun _ => False
+  stateBearsAssignmentExpense := fun _ => False
+  informedPromptlyOfConditionalRight := fun _ => False
+
+theorem section35_3_g_state_assignment_is_conditional :
+    section35_3_g_no_trigger_no_assignment_countermodel.compliant := by
+  simp [Section35AccusedStateFundedAssistance.compliant,
+    section35_3_g_no_trigger_no_assignment_countermodel]
+
 /-- Section 35(2)(f): the four specified classes of visitors. -/
 inductive DetaineeVisitor where
   | spouseOrPartner
