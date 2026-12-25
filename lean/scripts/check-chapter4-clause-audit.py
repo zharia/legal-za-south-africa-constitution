@@ -137,7 +137,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/04.md")
         if row["source_file"] != "en/04.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46"} else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47"} else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: Chapter 4 coverage class differs from the source-bounded model status")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -1039,6 +1039,26 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 47(1)(e) must preserve every cumulative criminal-disqualification condition and the foreign-conduct equivalence test")
+        if row["section"] == "47":
+            required_by_clause = {
+                "1": {"Section47Complete", "Section47Complete.valid", "section47_complete_model_preserves_all_four_subsections", "section47_non_citizen_is_not_eligible", "section47_unqualified_voter_is_not_eligible", "section47_disqualifying_state_service_excludes", "section47_other_legislature_member_is_not_eligible", "section47_unrehabilitated_insolvent_is_not_eligible", "section47_court_declaration_excludes", "section47_criminal_disqualification_witness_is_not_eligible"},
+                "1.1": {"section47_disqualifying_state_service_countermodel", "section47_disqualifying_state_service_excludes", "section47_1_state_service_exclusion_is_qualified"},
+                "1.1.1": {"section47_minister_state_service_exception_witness", "section47_minister_state_service_exception_preserves_eligibility"},
+                "1.1.2": {"section47_compatible_office_bearer_exception_witness", "section47_compatible_office_bearer_exception_preserves_eligibility"},
+                "1.2": {"section47_other_legislature_member_countermodel", "section47_other_legislature_member_is_not_eligible"},
+                "1.3": {"section47_unrehabilitated_insolvent_countermodel", "section47_unrehabilitated_insolvent_is_not_eligible"},
+                "1.4": {"section47_court_declaration_countermodel", "section47_court_declaration_excludes"},
+                "1.5": {"section47_criminal_disqualification_witness_satisfies_rule", "section47_exactly_twelve_months_does_not_disqualify", "section47_foreign_non_equivalent_offence_does_not_disqualify", "section47_1_e_requires_conviction_after_commencement", "section47_1_e_requires_imprisonment_exceeding_twelve_months", "section47_1_e_requires_imprisonment_without_fine_option", "section47_1_e_requires_domestic_offence_or_qualifying_foreign_conduct", "section47_1_e_requires_appeal_finality_or_expiry", "section47_1_e_disqualification_ends_after_five_years"},
+                "2": {"section47_candidacy_conditions_omitted_countermodel", "section47_candidacy_conditions_cannot_be_omitted", "section47_2_a_or_b_ineligible_person_may_be_candidate", "section47_2_applicable_legislative_candidate_conditions_apply"},
+                "3": {"section47_3_ceasing_eligibility_loss_is_required", "section47_3_qualifying_absence_loss_is_required", "section47_3_party_departure_loss_is_required"},
+                "3.1": {"section47_3_ceasing_eligibility_without_loss_countermodel", "section47_3_ceasing_eligibility_loss_is_required"},
+                "3.2": {"section47_3_qualifying_absence_without_loss_countermodel", "section47_3_qualifying_absence_loss_is_required", "section47_absence_without_rule_does_not_trigger_loss"},
+                "3.3": {"section47_3_party_departure_without_loss_countermodel", "section47_3_party_departure_loss_is_required"},
+                "4": {"section47_vacancy_requires_national_legislation_route", "section47_4_vacancy_must_be_filled_under_national_legislation"},
+            }
+            required = required_by_clause.get(row["clause_path"])
+            if required is None or not required.issubset(set(declarations)):
+                fail(f"line {line}: section 47 clause lacks its distinct eligibility, exception, loss or vacancy rule and countermodel")
         if row["section"] == "46" and row["clause_path"] == "1":
             required = {
                 "Section46Complete",
@@ -1435,7 +1455,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 4 clause set, including section 48 text")
-    print("Validated all 320 Chapter 4 numbered clauses: 45 MODELLED, 275 PARTIAL; historical-source-only.")
+    print("Validated all 320 Chapter 4 numbered clauses: 59 MODELLED, 261 PARTIAL; historical-source-only.")
 
 
 if __name__ == "__main__":
