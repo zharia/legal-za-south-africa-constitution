@@ -862,3 +862,6 @@ Run 51752827685 compiled Lean but failed the audit guard because the guard expec
 ## Continuation note — Section 37(6) audit traceability
 
 The latest validator requires each section 37(6)(a)–(h) audit row to name both `EmergencyDetentionSafeguards` and `EmergencyDetentionSafeguards.valid`, as well as its own direct projection theorem. Those two containing-model anchors have now been added to all eight audit rows and synchronized to the remediation queue. This is a traceability correction only: all eight child rows remain PARTIAL. Re-run exact-head CI before proceeding.
+
+
+- Section 37(2)(a)–(b): promoted the two clause rows governing prospectivity and the 21-day/extension limit to MODELLED, relying on existing universal projections and countermodels for declarations and consequential measures. The broader subsection remains partial for date computation, extension-chain and defective-resolution consequences. Chapter 2 now 169 MODELLED/70 PARTIAL; global 1,700-record register 238 MODELLED/1,382 PARTIAL/80 UNASSESSED. Audit `5a26ffda5f925c230404fafb6db5727613e92cba`; queue `a61ab5d00abc19b4c234d192d78b01fae99b53f6`; checker `52e10dac5a220116b8f6b96a06c4181d891baf0a`; generator `22a20a66a7d9f091a538a5ee761d0a1f9dca640b`; report `790052a67dc480819a9d7e0c9673a777e80b6f66`; README `b255339ff81941827d7e50e83f9def43dc341901`. Exact-head CI pending.
