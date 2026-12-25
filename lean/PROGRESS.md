@@ -8301,3 +8301,11 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - The Chapter 1 audit validated 24 records at 11 MODELLED / 13 PARTIAL. Global coverage validation, all other chapter/source/manifest checks, amendment replay, ontology and schedule checks passed.
 - COVERAGE_REPORT.md reproduced exactly. The remediation queue contains 1,318 numbered PARTIAL provisions and matches the clause audits.
 - Section 6(1) is MODELLED as a source-version transformation, not a current-law commencement finding. The historical eleven-language list and amended twelve-language list are related by an explicit order-preserving map; the commencement evidence remains unresolved and separately represented.
+
+
+## 25 December 2026 — Section 6(2) language-advancement duty
+
+- Refined the section 6(2) model with independent countermodels for each required element: practical measures, positive measures, elevation of status and advancement of use. Each countermodel omits one element for one language while leaving the other three satisfied, demonstrating that the limbs cannot be collapsed or omitted.
+- Promoted section 6(2) to MODELLED at source-bounded scope; synchronised the Chapter 1 audit, canonical register, remediation queue, checker, global count guard, coverage generator and report.
+- The model quantifies over an abstract indigenous-language domain. It does not purport to define an exhaustive list of indigenous languages or decide whether particular measures are adequate in practice.
+- Updated inventory: 302 MODELLED / 1,318 PARTIAL / 80 UNASSESSED overall; 262 MODELLED / 1,317 PARTIAL numbered clauses; 1,317 numbered PARTIAL remediation entries. Chapter 1: 12 MODELLED / 12 PARTIAL. Exact-head CI pending.
