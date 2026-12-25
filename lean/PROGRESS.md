@@ -7906,3 +7906,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Promoted section 37(1) and 37(1)(a) to MODELLED in the Chapter 2 audit and source coverage ledger. Their legal/factual thresholds remain explicit and HISTORICAL_SOURCE_ONLY; the promotion records formalisation of the source rule, not a judicial determination of a real emergency.
 - Removed both rows from the numbered PARTIAL remediation queue and refreshed the generated coverage report, generator, README and Chapter 2 validator summary. Current totals: 225 MODELLED, 1,395 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 185 MODELLED and 1,394 PARTIAL across 1,579 numbered clauses; 1,394 numbered remediation rows. The 121 standalone unnumbered records remain 40 MODELLED, one PARTIAL and 80 UNASSESSED.
 - Exact-head CI is required to validate the reconciled audit, coverage ledger, generated report and queue.
+
+
+## 25 December 2026 — Section 38 standing-basis proofs and Section 37(2) audit correction
+
+- Added five direct Section 38(1)(a)–(e) projections, each tying the selected standing basis to its corresponding actor-specific factual capacity. Added a parameterised countermodel and a separate negative theorem for each basis; a bare category label cannot create standing without the relevant capacity fact.
+- Updated the five Section 38 child audit rows, remediation queue and Chapter 2 validator to require the category-specific theorem and negative witness.
+- Run [51753056166](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51753056166) compiled the Lean model, including the new Section 38 proofs, but the subsequent Chapter 2 audit guard found that the Section 37(2)(a) and (b) child rows omitted explicit links to the universal declaration model. Added those model and compliance declarations to both audit rows and synchronised the queue.
+- The next exact-head run is [51753306902](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51753306902). It must pass the full Lean build, audit guards, coverage-report check and queue parity before this tranche is treated as verified.
