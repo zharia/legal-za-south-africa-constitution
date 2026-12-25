@@ -137,7 +137,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/04.md")
         if row["source_file"] != "en/04.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in {"42", "43"} else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in {"42", "43", "44"} else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: Chapter 4 coverage class differs from the source-bounded model status")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -181,6 +181,29 @@ def main() -> None:
             required = required_by_clause[row["clause_path"]]
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 43 clause lacks its sphere/institution allocation or competence cross-reference proof")
+        if row["section"] == "44":
+            required_by_clause = {
+                "1": {"NationalAssemblySection44Powers.valid", "NCOPSection44Powers.valid"},
+                "1.1": {"NationalAssemblySection44Powers.valid"},
+                "1.1.1": {"section44_1_1_assembly_may_amend_constitution"},
+                "1.1.2": {"section44_1_2_assembly_legislative_power_is_schedule_qualified", "section44_1_2_includes_schedule4_functional_areas", "section44_1_2_excludes_schedule5_subject_to_subsection2"},
+                "1.1.3": {"section44_1_3_assignment_excludes_amendment_power", "section44_1_3_amendment_power_assignment_is_invalid"},
+                "1.2": {"NCOPSection44Powers.valid"},
+                "1.2.1": {"section44_1_4_ncop_participates_under_section74"},
+                "1.2.2": {"section44_1_5_ncop_passes_section76_legislation"},
+                "1.2.3": {"section44_1_6_ncop_considers_section75_legislation"},
+                "2": {"ParliamentSchedule5Intervention.valid", "section44_every_schedule5_intervention_ground_is_listed", "section44_2_preserves_permissive_may", "section44_2_is_limited_to_schedule5_matter", "section44_2_requires_section76_1_route", "section44_2_requires_necessity", "section44_2_schedule5_subject_cannot_be_omitted", "section44_2_section76_1_route_cannot_be_omitted", "section44_2_necessity_cannot_be_omitted", "section44_2_fifth_ground_requirements_cannot_be_omitted"},
+                "2.1": {"section44_every_schedule5_intervention_ground_is_listed", "section44_has_five_schedule5_intervention_grounds"},
+                "2.2": {"section44_every_schedule5_intervention_ground_is_listed"},
+                "2.3": {"section44_every_schedule5_intervention_ground_is_listed"},
+                "2.4": {"section44_every_schedule5_intervention_ground_is_listed"},
+                "2.5": {"section44_2_fifth_ground_requires_unreasonable_prejudicial_action"},
+                "3": {"Section44Schedule4IncidentalLegislation.valid", "section44_3_basis_is_one_of_the_two_alternatives", "section44_3_reasonably_necessary_alternative_is_sufficient", "section44_3_incidental_alternative_is_sufficient"},
+                "4": {"ParliamentSection44ConstitutionalConstraint.valid", "section44_4_parliament_bound_only_by_constitution", "section44_4_parliament_must_act_in_accordance", "section44_4_parliament_must_act_within_constitutional_limits", "section44_4_no_exercise_does_not_trigger_exercise_conditions"},
+            }
+            required = required_by_clause[row["clause_path"]]
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 44 clause lacks its House-specific powers, Schedule 5 constraints, Schedule 4 alternatives or constitutional-limit proof")
         if row["section"] == "66" and row["clause_path"] == "2":
             required = {
                 "Section66UniversalAttendancePower",
@@ -1295,7 +1318,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 4 clause set, including section 48 text")
-    print("Validated all 320 Chapter 4 numbered clauses: 12 MODELLED, 308 PARTIAL; historical-source-only.")
+    print("Validated all 320 Chapter 4 numbered clauses: 29 MODELLED, 291 PARTIAL; historical-source-only.")
 
 
 if __name__ == "__main__":
