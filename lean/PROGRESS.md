@@ -8862,3 +8862,12 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Promoted section 71(1)(c) to MODELLED and synchronised the Chapter 4 audit, source coverage, remediation queue, declaration/classification guard, global semantic baseline, report generator and coverage report.
 - Expected inventory: Chapter 4 157 MODELLED / 163 PARTIAL; global 485 MODELLED / 1,135 PARTIAL / 80 UNASSESSED; remediation queue 1134 PARTIAL entries. All classifications remain HISTORICAL_SOURCE_ONLY.
 - Exact-head CI pending.
+
+
+## 26 December 2026 — Sections 71(2) and 71(3), NCOP privileges and remuneration
+
+- Section 71(2): retained the distinction between permission to prescribe additional privileges and the mandatory source restriction if prescription occurs. Added a positive national-legislation prescription witness, retained the compliant non-prescription witness, and added a countermodel rejecting a prescribed privilege whose source is not national legislation.
+- Section 71(3): retained the universal rule over every permanent NCOP member and every payable salary, allowance or benefit. Added a positive qualifying remuneration witness and a countermodel rejecting a qualifying payment not charged to the National Revenue Fund.
+- Promoted both numbered provisions to MODELLED; updated the Chapter 4 audit, source coverage, remediation queue, declaration/classification guard, global semantic baseline, report generator and coverage report.
+- Current expected inventory: Chapter 4 159 MODELLED / 161 PARTIAL across 320 numbered clauses; global 487 MODELLED / 1,133 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; remediation queue 1132 PARTIAL entries.
+- The preceding section 71(1)(c) exact-head Lean and deployment workflows passed (runs 7691 and 8019). Exact-head CI for this new section 71(2)/(3) increment is pending. All classifications remain HISTORICAL_SOURCE_ONLY.
