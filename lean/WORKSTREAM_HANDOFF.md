@@ -649,3 +649,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 37(6)(a)–(h) passed exact-head whole-project Lean CI on `660f8097ac49746879cb8ca41f22ebe92f57ad6f` (run `51695143266`), including clause-specific projections for each safeguard and universal repeated-review access under (f).
+
+
+- Section 37(3): every competent court now has the modelled power to review all three listed emergency matter classes; countermodel rejects excluding extension review. Section 37(7): every same-ground re-detention after court release requires prior judicial good cause; countermodel rejects re-detention without it. Audit/queue/checker updated. Code `e4267fa355cd8817985341cbf2b567640d21c99d`; audit `27b571d61b7ac9f4856391f1ca8b8429ee49ca0b`; queue `ebf30f1798c277f3616b3d20a37305253986a905`; checker `78fd01c091fa1f37b704dc1a6b8ff1cc16596026`. Exact-head CI pending.
