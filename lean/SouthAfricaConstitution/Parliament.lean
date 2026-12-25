@@ -7936,6 +7936,54 @@ theorem section76_1_g_j_council_version_requires_assembly_pass_or_fallback
       using hRule
   exact hRule'.2 hAssemblyDidNotPass
 
+/-- Section 76(1)(j) countermodel: passing the Council's amended Bill
+with two-thirds support under the paragraph (i) fallback does not satisfy
+the distinct requirement to pass the original Assembly Bill under paragraph
+(j). -/
+def section76_1_j_wrong_version_fallback_countermodel :
+    Section76BillMediation where
+  originatedInNationalAssembly := True
+  mediationCommitteeAgreed := True
+  daysInMediation := 20
+  outcome := .councilVersion
+  nationalAssemblyPassesVersion := False
+  councilPassesVersion := True
+  nationalAssemblyRepassesWithTwoThirds := True
+  nationalAssemblyRepassesOriginalBillWithTwoThirds := False
+  billLapses := True
+
+theorem section76_1_j_wrong_version_fallback_does_not_prevent_lapse :
+    section76_1_j_wrong_version_fallback_countermodel.valid ∧
+      section76_1_j_wrong_version_fallback_countermodel.nationalAssemblyRepassesWithTwoThirds ∧
+      ¬ section76_1_j_wrong_version_fallback_countermodel.nationalAssemblyRepassesOriginalBillWithTwoThirds ∧
+      section76_1_j_wrong_version_fallback_countermodel.billLapses := by
+  simp [Section76BillMediation.valid,
+    Section76BillMediation.outcomeRule,
+    section76_1_j_wrong_version_fallback_countermodel]
+
+/-- Positive section 76(1)(j) witness: passing the original Assembly Bill
+with two-thirds support prevents lapse after the Assembly does not pass the
+Council-amended version. -/
+def section76_1_j_original_bill_two_thirds_fallback_witness :
+    Section76BillMediation where
+  originatedInNationalAssembly := True
+  mediationCommitteeAgreed := True
+  daysInMediation := 20
+  outcome := .councilVersion
+  nationalAssemblyPassesVersion := False
+  councilPassesVersion := True
+  nationalAssemblyRepassesWithTwoThirds := False
+  nationalAssemblyRepassesOriginalBillWithTwoThirds := True
+  billLapses := False
+
+theorem section76_1_j_original_bill_two_thirds_fallback_prevents_lapse :
+    section76_1_j_original_bill_two_thirds_fallback_witness.valid ∧
+      section76_1_j_original_bill_two_thirds_fallback_witness.assentCondition := by
+  simp [Section76BillMediation.valid,
+    Section76BillMediation.outcomeRule,
+    Section76BillMediation.assentCondition,
+    section76_1_j_original_bill_two_thirds_fallback_witness]
+
 /-- Section 76(2)(f) and (i): where the Council-originated version is
 referred to the Assembly, failure by the Assembly causes lapse; subsection
 (2) supplies no two-thirds fallback. -/
