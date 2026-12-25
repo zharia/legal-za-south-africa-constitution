@@ -7654,6 +7654,54 @@ theorem section35_2_f_every_detainee_may_communicate_and_receive_visits
       v.mayReceiveVisitFrom person category :=
   h person category hDetained hVisitor
 
+/-- Section 35(2)(f)(i): the spouse-or-partner relationship receives both
+communication and visitation access where that relationship exists. -/
+theorem section35_2_f_i_spouse_or_partner_access_is_required
+    {Person : Type}
+    (v : Section35UniversalDetaineeCommunicationAndVisits Person)
+    (h : v.compliant) (person : Person)
+    (hDetained : v.detained person)
+    (hVisitor : v.hasProtectedVisitor person .spouseOrPartner) :
+    v.mayCommunicateWith person .spouseOrPartner ∧
+      v.mayReceiveVisitFrom person .spouseOrPartner :=
+  h person .spouseOrPartner hDetained hVisitor
+
+/-- Section 35(2)(f)(ii): the next-of-kin relationship receives both
+communication and visitation access where that relationship exists. -/
+theorem section35_2_f_ii_next_of_kin_access_is_required
+    {Person : Type}
+    (v : Section35UniversalDetaineeCommunicationAndVisits Person)
+    (h : v.compliant) (person : Person)
+    (hDetained : v.detained person)
+    (hVisitor : v.hasProtectedVisitor person .nextOfKin) :
+    v.mayCommunicateWith person .nextOfKin ∧
+      v.mayReceiveVisitFrom person .nextOfKin :=
+  h person .nextOfKin hDetained hVisitor
+
+/-- Section 35(2)(f)(iii): the chosen religious counsellor receives both
+communication and visitation access where that choice/relationship exists. -/
+theorem section35_2_f_iii_chosen_religious_counsellor_access_is_required
+    {Person : Type}
+    (v : Section35UniversalDetaineeCommunicationAndVisits Person)
+    (h : v.compliant) (person : Person)
+    (hDetained : v.detained person)
+    (hVisitor : v.hasProtectedVisitor person .chosenReligiousCounsellor) :
+    v.mayCommunicateWith person .chosenReligiousCounsellor ∧
+      v.mayReceiveVisitFrom person .chosenReligiousCounsellor :=
+  h person .chosenReligiousCounsellor hDetained hVisitor
+
+/-- Section 35(2)(f)(iv): the chosen medical practitioner receives both
+communication and visitation access where that choice/relationship exists. -/
+theorem section35_2_f_iv_chosen_medical_practitioner_access_is_required
+    {Person : Type}
+    (v : Section35UniversalDetaineeCommunicationAndVisits Person)
+    (h : v.compliant) (person : Person)
+    (hDetained : v.detained person)
+    (hVisitor : v.hasProtectedVisitor person .chosenMedicalPractitioner) :
+    v.mayCommunicateWith person .chosenMedicalPractitioner ∧
+      v.mayReceiveVisitFrom person .chosenMedicalPractitioner :=
+  h person .chosenMedicalPractitioner hDetained hVisitor
+
 def section35_2_f_missing_communication_countermodel :
     Section35UniversalDetaineeCommunicationAndVisits Unit where
   detained := fun _ => True
