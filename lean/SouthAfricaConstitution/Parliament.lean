@@ -3254,6 +3254,274 @@ theorem section45_2_withholding_a_joint_committee_privilege_is_invalid :
   have hParity := h .ncopDelegate ()
   exact hParity.mpr rfl
 
+
+/-!
+Section 45 omission countermodels. These witnesses make each express
+institutional duty independently falsifiable; they do not prescribe the
+committee's discretionary internal rules or decide a concrete referral.
+-/
+
+/-- Omitting establishment of the joint rules committee violates 45(1). -/
+def section45_1_missing_joint_rules_committee_countermodel :
+    Section45JointRulesCommitteeMandate where
+  NationalAssemblyAndNCOPMustEstablishJointRulesCommittee := False
+  committeeMustMakeRulesAndOrders := True
+  rulesAndOrdersConcernJointBusinessOfBothHouses := True
+  rulesAndOrdersIncludeMattersInParagraphsAThroughD := True
+
+theorem section45_1_joint_rules_committee_establishment_is_mandatory :
+    ¬ section45_1_missing_joint_rules_committee_countermodel.valid := by
+  intro h
+  exact h.1
+
+/-- Omitting the duty to make rules and orders violates 45(1). -/
+def section45_1_missing_rules_and_orders_countermodel :
+    Section45JointRulesCommitteeMandate where
+  NationalAssemblyAndNCOPMustEstablishJointRulesCommittee := True
+  committeeMustMakeRulesAndOrders := False
+  rulesAndOrdersConcernJointBusinessOfBothHouses := True
+  rulesAndOrdersIncludeMattersInParagraphsAThroughD := True
+
+theorem section45_1_rules_and_orders_are_mandatory :
+    ¬ section45_1_missing_rules_and_orders_countermodel.valid := by
+  intro h
+  exact h.2.1
+
+/-- Rules unrelated to the joint business of both Houses are insufficient. -/
+def section45_1_wrong_business_countermodel :
+    Section45JointRulesCommitteeMandate where
+  NationalAssemblyAndNCOPMustEstablishJointRulesCommittee := True
+  committeeMustMakeRulesAndOrders := True
+  rulesAndOrdersConcernJointBusinessOfBothHouses := False
+  rulesAndOrdersIncludeMattersInParagraphsAThroughD := True
+
+theorem section45_1_rules_must_concern_joint_business :
+    ¬ section45_1_wrong_business_countermodel.valid := by
+  intro h
+  exact h.2.2.1
+
+/-- Omitting the paragraph (a)–(d) subject matters violates 45(1). -/
+def section45_1_omitted_enumerated_matters_countermodel :
+    Section45JointRulesCommitteeMandate where
+  NationalAssemblyAndNCOPMustEstablishJointRulesCommittee := True
+  committeeMustMakeRulesAndOrders := True
+  rulesAndOrdersConcernJointBusinessOfBothHouses := True
+  rulesAndOrdersIncludeMattersInParagraphsAThroughD := False
+
+theorem section45_1_enumerated_matters_cannot_be_omitted :
+    ¬ section45_1_omitted_enumerated_matters_countermodel.valid := by
+  intro h
+  exact h.2.2.2
+
+/-- Paragraph (a) cannot omit procedures facilitating the legislative process. -/
+def section45_1_a_missing_facilitation_countermodel :
+    Section45LegislativeProcessProcedures where
+  proceduresFacilitateLegislativeProcess := False
+  rulesMaySetTimeLimitForCompletionOfAnyStep := True
+
+theorem section45_1_a_facilitation_is_required :
+    ¬ section45_1_a_missing_facilitation_countermodel.valid := by
+  intro h
+  exact h.1
+
+/-- The model keeps time limits available for any step without requiring a
+time limit to be imposed on every step. -/
+def section45_1_a_missing_time_limit_power_countermodel :
+    Section45LegislativeProcessProcedures where
+  proceduresFacilitateLegislativeProcess := True
+  rulesMaySetTimeLimitForCompletionOfAnyStep := False
+
+theorem section45_1_a_time_limit_power_must_be_preserved :
+    ¬ section45_1_a_missing_time_limit_power_countermodel.valid := by
+  intro h
+  exact h.2
+
+/-- A paragraph (b) committee cannot be omitted. -/
+def section45_1_b_no_joint_committee_countermodel :
+    Section45JointCommitteeForBills where
+  jointCommitteeEstablished := False
+  composedOfRepresentativesFromBothHouses := True
+  billEnvisagedInSection74Or75 := True
+  billReferredToSuchCommittee := True
+  committeeConsidersBill := True
+  committeeReportsOnBill := True
+
+theorem section45_1_b_joint_committee_is_required :
+    ¬ section45_1_b_no_joint_committee_countermodel.valid := by
+  intro h
+  exact h.1
+
+/-- A paragraph (b) joint committee must include representatives of both
+Houses. -/
+def section45_1_b_missing_house_representation_countermodel :
+    Section45JointCommitteeForBills where
+  jointCommitteeEstablished := True
+  composedOfRepresentativesFromBothHouses := False
+  billEnvisagedInSection74Or75 := True
+  billReferredToSuchCommittee := True
+  committeeConsidersBill := True
+  committeeReportsOnBill := True
+
+theorem section45_1_b_both_houses_must_be_represented :
+    ¬ section45_1_b_missing_house_representation_countermodel.valid := by
+  intro h
+  exact h.2.1
+
+/-- A referred Bill outside the section 74/75 class is outside paragraph
+(b)'s defined referral scope. -/
+def section45_1_b_wrong_bill_scope_countermodel :
+    Section45JointCommitteeForBills where
+  jointCommitteeEstablished := True
+  composedOfRepresentativesFromBothHouses := True
+  billEnvisagedInSection74Or75 := False
+  billReferredToSuchCommittee := True
+  committeeConsidersBill := True
+  committeeReportsOnBill := True
+
+theorem section45_1_b_referred_bill_scope_is_limited :
+    ¬ section45_1_b_wrong_bill_scope_countermodel.valid := by
+  intro h
+  have hReferred : section45_1_b_wrong_bill_scope_countermodel.billReferredToSuchCommittee := by
+    trivial
+  exact (h.2.2 hReferred).1
+
+/-- A referred Bill must be considered by the joint committee. -/
+def section45_1_b_no_consideration_countermodel :
+    Section45JointCommitteeForBills where
+  jointCommitteeEstablished := True
+  composedOfRepresentativesFromBothHouses := True
+  billEnvisagedInSection74Or75 := True
+  billReferredToSuchCommittee := True
+  committeeConsidersBill := False
+  committeeReportsOnBill := True
+
+theorem section45_1_b_referred_bill_must_be_considered :
+    ¬ section45_1_b_no_consideration_countermodel.valid := by
+  intro h
+  have hReferred : section45_1_b_no_consideration_countermodel.billReferredToSuchCommittee := by
+    trivial
+  exact (h.2.2 hReferred).2.1
+
+/-- A referred Bill must be reported on by the joint committee. -/
+def section45_1_b_no_report_countermodel :
+    Section45JointCommitteeForBills where
+  jointCommitteeEstablished := True
+  composedOfRepresentativesFromBothHouses := True
+  billEnvisagedInSection74Or75 := True
+  billReferredToSuchCommittee := True
+  committeeConsidersBill := True
+  committeeReportsOnBill := False
+
+theorem section45_1_b_referred_bill_must_be_reported :
+    ¬ section45_1_b_no_report_countermodel.valid := by
+  intro h
+  have hReferred : section45_1_b_no_report_countermodel.billReferredToSuchCommittee := by
+    trivial
+  exact (h.2.2 hReferred).2.2
+
+/-- Paragraph (c) cannot omit establishment of the constitutional review
+committee. -/
+def section45_1_c_no_review_committee_countermodel :
+    Section45ConstitutionalReviewCommittee where
+  jointCommitteeEstablished := False
+  reviewsConstitutionAtLeastAnnually := True
+
+theorem section45_1_c_review_committee_is_required :
+    ¬ section45_1_c_no_review_committee_countermodel.valid := by
+  intro h
+  exact h.1
+
+/-- Paragraph (c) requires review at least annually. -/
+def section45_1_c_no_annual_review_countermodel :
+    Section45ConstitutionalReviewCommittee where
+  jointCommitteeEstablished := True
+  reviewsConstitutionAtLeastAnnually := False
+
+theorem section45_1_c_annual_review_is_required :
+    ¬ section45_1_c_no_annual_review_countermodel.valid := by
+  intro h
+  exact h.2
+
+/-- Paragraph (d) must regulate the joint rules committee's business. -/
+def section45_1_d_missing_joint_rules_regulation_countermodel :
+    Section45JointCommitteeBusinessRegulation where
+  regulatesJointRulesCommitteeBusiness := False
+  regulatesMediationCommitteeBusiness := True
+  regulatesConstitutionalReviewCommitteeBusiness := True
+  regulatesParagraphBJointCommitteesBusiness := True
+
+theorem section45_1_d_joint_rules_business_must_be_regulated :
+    ¬ section45_1_d_missing_joint_rules_regulation_countermodel.valid := by
+  intro h
+  exact h.1
+
+/-- Paragraph (d) must regulate the Mediation Committee's business. -/
+def section45_1_d_missing_mediation_regulation_countermodel :
+    Section45JointCommitteeBusinessRegulation where
+  regulatesJointRulesCommitteeBusiness := True
+  regulatesMediationCommitteeBusiness := False
+  regulatesConstitutionalReviewCommitteeBusiness := True
+  regulatesParagraphBJointCommitteesBusiness := True
+
+theorem section45_1_d_mediation_business_must_be_regulated :
+    ¬ section45_1_d_missing_mediation_regulation_countermodel.valid := by
+  intro h
+  exact h.2.1
+
+/-- Paragraph (d) must regulate the constitutional review committee's
+business. -/
+def section45_1_d_missing_review_regulation_countermodel :
+    Section45JointCommitteeBusinessRegulation where
+  regulatesJointRulesCommitteeBusiness := True
+  regulatesMediationCommitteeBusiness := True
+  regulatesConstitutionalReviewCommitteeBusiness := False
+  regulatesParagraphBJointCommitteesBusiness := True
+
+theorem section45_1_d_review_business_must_be_regulated :
+    ¬ section45_1_d_missing_review_regulation_countermodel.valid := by
+  intro h
+  exact h.2.2.1
+
+/-- Paragraph (d) must regulate the business of the paragraph (b) joint
+committees. -/
+def section45_1_d_missing_paragraph_b_regulation_countermodel :
+    Section45JointCommitteeBusinessRegulation where
+  regulatesJointRulesCommitteeBusiness := True
+  regulatesMediationCommitteeBusiness := True
+  regulatesConstitutionalReviewCommitteeBusiness := True
+  regulatesParagraphBJointCommitteesBusiness := False
+
+theorem section45_1_d_paragraph_b_business_must_be_regulated :
+    ¬ section45_1_d_missing_paragraph_b_regulation_countermodel.valid := by
+  intro h
+  exact h.2.2.2
+
+/-- A privilege held by a Cabinet member cannot be withheld before a joint
+committee. -/
+def section45_2_missing_cabinet_privilege_countermodel :
+    Section45PrivilegeParityAssessment Unit where
+  beforeAssemblyOrCouncil := fun participant _ => participant = .cabinetMember
+  beforeJointCommittee := fun _ _ => False
+
+theorem section45_2_withholding_a_cabinet_privilege_is_invalid :
+    ¬ section45_2_missing_cabinet_privilege_countermodel.compliant := by
+  intro h
+  have hParity := h .cabinetMember ()
+  exact hParity.mpr rfl
+
+/-- A privilege held by an Assembly member cannot be withheld before a joint
+committee. -/
+def section45_2_missing_assembly_privilege_countermodel :
+    Section45PrivilegeParityAssessment Unit where
+  beforeAssemblyOrCouncil := fun participant _ => participant = .assemblyMember
+  beforeJointCommittee := fun _ _ => False
+
+theorem section45_2_withholding_an_assembly_privilege_is_invalid :
+    ¬ section45_2_missing_assembly_privilege_countermodel.compliant := by
+  intro h
+  have hParity := h .assemblyMember ()
+  exact hParity.mpr rfl
+
 /-- Section 45: joint rules and committee arrangements for the joint
 business of both Houses, including constitutional review. -/
 structure JointRulesAndCommittees where
