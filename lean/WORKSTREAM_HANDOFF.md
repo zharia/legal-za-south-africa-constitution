@@ -745,3 +745,25 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 76(3)–(6) tranche: split each section 76(3) statutory trigger; added separate section 76(4)(a)/(b) rules and a negative Chapter 13 non-financial countermodel; formalised section 42(6) route and majority/two-thirds Assembly vote thresholds under section 76(5), with countermodels; and proved the money-Bill exclusion. Updated 16 audit/queue rows and checker. Code `830a2419cdb9fd8039f425327bb2fbbaa907d988`; checker `b5f4f594333c5287b5c6c8efaa4642a1a6cfaa1e`; audit `c0c378f6e668b73c49d35ee11b2bfe328dacbcdc`; queue `8cabb7a5ec07c8a17c0654f172b725a64c1b194e`. Exact-head CI pending; external classification of Bills and vote evidence remains explicit.
+
+
+## Continuation update — 25 December 2026
+
+The latest completed code/audit increment is the Chapter 4 global numbered-versus-unnumbered coverage correction. Continue directly on `master`; do not create a branch or PR.
+
+### Verification diagnosis
+
+- Commit `3521383d3578cf3f4c1e1f0ba07e99545e6dd839` triggered Lean workflow [51747828097](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51747828097). All 37 Lean targets and the source, chapter-specific, amendment, schedule and unnumbered-register checks passed.
+- The remaining failure was the generated coverage-report guard: it excluded section 67 but not the separately audited unnumbered operative spans in sections 81 and 82. The Chapter 4 audit's 323 rows are 320 numbered clauses plus those three unnumbered provisions.
+- The report generator now excludes the exact source spans for sections 67, 81 and 82 and requires each to remain audited exactly once.
+- The remediation queue is defined as numbered-clause work only. Its checker and data now exclude those same three exact unnumbered spans; the intended queue size is 1,397 PARTIAL numbered clauses. The three operative provisions remain in the Chapter 4 audit and `UNNUMBERED_TEXT_REGISTER.tsv`.
+
+### Immediate verification task
+
+Run exact-head Lean CI on the corrected report generator, queue guard and queue data. Diagnose and repair any further failure; do not weaken count assertions or remove source coverage. Update this handoff and `PROGRESS.md` with the run and exact commit.
+
+### Formalisation continuation after the guard repair
+
+Resume the Golden Path's Gate 2 in canonical source order. The current Chapter 2 audit shows section 37's parent row and section 38(1)/39(3) as MODELLED at source-bounded scope, while many child rows remain PARTIAL for traceability and wider section context. Do not bulk-promote them. Continue with the earliest PARTIAL source unit in the canonical Constitution order, strengthen the actual operative model and clause-specific proof anchors, then synchronise the audit and remediation row. Keep doctrinal, current-law and factual limitations explicit. The current source corpus, schedules, amendment replay and all unnumbered records remain subject to their separate Golden Path gates.
+
+**No claim of full constitutional formalisation is made.**
