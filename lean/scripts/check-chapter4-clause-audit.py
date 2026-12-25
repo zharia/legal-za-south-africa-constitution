@@ -700,6 +700,14 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 75(2) must enforce delegate quorum, one-vote and vote-count bounds")
+            if row["clause_path"] == "2.3":
+                tie_required = {
+                    "section75_tied_question_requires_presiding_delegate_casting_vote",
+                    "section75_tie_without_presiding_cast_countermodel",
+                    "section75_tie_without_presiding_cast_is_not_passed",
+                }
+                if not tie_required.issubset(set(declarations)):
+                    fail(f"line {line}: section 75(2)(c) must require the presiding delegate's casting vote on equality")
         if row["section"] == "74":
             required_by_clause = {
                 "4": {
