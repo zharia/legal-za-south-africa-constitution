@@ -933,6 +933,7 @@ structure ConstitutionalOfficeElection where
   votesForWinner : Nat
   votesCast : Nat
   winnerReceivesMajority : Prop
+  presidingPersonDeclaresMajorityWinnerElected : Prop
   lowestCandidateHasFewestVotes : Prop
   lowestCandidateEliminatedIfNoMajority : Prop
   tieForLowestExists : Prop
@@ -951,6 +952,7 @@ def ConstitutionalOfficeElection.valid
   e.oneVotePerMemberOrRepresentedProvince ∧
   e.votesForWinner ≤ e.votesCast ∧
   (e.winnerReceivesMajority ↔ e.votesForWinner * 2 > e.votesCast) ∧
+  (e.presidingPersonDeclaresMajorityWinnerElected ↔ e.winnerReceivesMajority) ∧
   (¬ e.winnerReceivesMajority →
     e.lowestCandidateHasFewestVotes ∧
     e.lowestCandidateEliminatedIfNoMajority) ∧
@@ -1062,6 +1064,15 @@ theorem schedule3_no_majority_requires_lowest_candidate_elimination
     e.lowestCandidateEliminatedIfNoMajority := by
   rcases h with ⟨_, _, _, _, _, hElimination, _, _, _⟩
   exact hElimination hNoMajority
+
+/-- Part A item 6(1)(c): the presiding person must declare elected the
+candidate who receives a majority of the votes. The model makes that
+declaration coextensive with the majority condition. -/
+theorem schedule3_majority_winner_must_be_declared
+    (e : ConstitutionalOfficeElection) (h : e.valid) :
+    e.presidingPersonDeclaresMajorityWinnerElected ↔
+      e.winnerReceivesMajority := by
+  exact h.2.2.2.2.1
 
 theorem schedule3_final_two_candidate_tie_requires_meeting_within_seven_days
     (e : ConstitutionalOfficeElection) (h : e.valid)
