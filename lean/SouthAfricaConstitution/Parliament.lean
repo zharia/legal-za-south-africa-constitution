@@ -5671,6 +5671,75 @@ theorem section66_2_every_attendance_requirement_has_a_listed_actor_and_venue
     (r.councilMeeting person ∨ r.councilCommitteeMeeting person) :=
   h person hRequired
 
+/-- Section 66(2): the Council has a discretionary attendance power
+over each listed executive actor in a Council or committee meeting. An
+actual requirement must remain within that class and venue. -/
+structure Section66UniversalAttendancePower (Person : Type) where
+  isCabinetMember : Person → Prop
+  isDeputyMinister : Person → Prop
+  isNationalExecutiveOfficial : Person → Prop
+  isProvincialExecutiveOfficial : Person → Prop
+  councilMeeting : Person → Prop
+  councilCommitteeMeeting : Person → Prop
+  mayRequireAttendance : Person → Prop
+  attendanceRequired : Person → Prop
+
+def Section66UniversalAttendancePower.compliant
+    {Person : Type} (p : Section66UniversalAttendancePower Person) : Prop :=
+  (∀ person,
+    (p.isCabinetMember person ∨ p.isDeputyMinister person ∨
+      p.isNationalExecutiveOfficial person ∨
+      p.isProvincialExecutiveOfficial person) →
+    (p.councilMeeting person ∨ p.councilCommitteeMeeting person) →
+      p.mayRequireAttendance person) ∧
+  (∀ person, p.attendanceRequired person →
+    (p.isCabinetMember person ∨ p.isDeputyMinister person ∨
+      p.isNationalExecutiveOfficial person ∨
+      p.isProvincialExecutiveOfficial person) ∧
+    (p.councilMeeting person ∨ p.councilCommitteeMeeting person) ∧
+    p.mayRequireAttendance person)
+
+theorem section66_2_every_listed_actor_and_venue_is_within_attendance_power
+    {Person : Type} (p : Section66UniversalAttendancePower Person)
+    (h : p.compliant) (person : Person)
+    (hActor : p.isCabinetMember person ∨ p.isDeputyMinister person ∨
+      p.isNationalExecutiveOfficial person ∨ p.isProvincialExecutiveOfficial person)
+    (hVenue : p.councilMeeting person ∨ p.councilCommitteeMeeting person) :
+    p.mayRequireAttendance person :=
+  h.1 person hActor hVenue
+
+def section66_2_unnamed_actor_requirement_countermodel :
+    Section66UniversalAttendancePower Unit where
+  isCabinetMember := fun _ => False
+  isDeputyMinister := fun _ => False
+  isNationalExecutiveOfficial := fun _ => False
+  isProvincialExecutiveOfficial := fun _ => False
+  councilMeeting := fun _ => True
+  councilCommitteeMeeting := fun _ => False
+  mayRequireAttendance := fun _ => False
+  attendanceRequired := fun _ => True
+
+theorem section66_2_unnamed_actor_cannot_be_required :
+    ¬ section66_2_unnamed_actor_requirement_countermodel.compliant := by
+  simp [Section66UniversalAttendancePower.compliant,
+    section66_2_unnamed_actor_requirement_countermodel]
+
+def section66_2_no_requirement_countermodel :
+    Section66UniversalAttendancePower Unit where
+  isCabinetMember := fun _ => True
+  isDeputyMinister := fun _ => False
+  isNationalExecutiveOfficial := fun _ => False
+  isProvincialExecutiveOfficial := fun _ => False
+  councilMeeting := fun _ => True
+  councilCommitteeMeeting := fun _ => False
+  mayRequireAttendance := fun _ => True
+  attendanceRequired := fun _ => False
+
+theorem section66_2_nonexercise_of_attendance_power_is_compliant :
+    section66_2_no_requirement_countermodel.compliant := by
+  simp [Section66UniversalAttendancePower.compliant,
+    section66_2_no_requirement_countermodel]
+
 /-- Section 67: the maximum of ten representatives, their part-time
 status and designation, and the non-voting rule apply across the complete
 represented set. The permission is conditioned on necessity; no duty to
