@@ -84,7 +84,7 @@ def main() -> None:
                 or (row["section"] == "16" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4", "2", "2.1", "2.2", "2.3"})
                 or (row["section"] == "19" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "2", "3", "3.1", "3.2"})
                 or (row["section"] == "21" and row["clause_path"] in {"1", "2", "3", "4"})
-                or (row["section"] == "37" and row["clause_path"] in {"1", "1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "3.3", "6", "8"})
+                or (row["section"] == "37" and row["clause_path"] in {"1", "1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "3.3", "4.1", "4.2.1", "4.2.2", "4.2.3", "5.1", "5.2", "5.3", "6", "8"})
                 or (row["section"] == "38" and row["clause_path"] == "1")
                 or (row["section"] == "39" and row["clause_path"] == "3")
                 or (row["section"] == "23" and row["clause_path"] in {"1", "2", "2.1", "2.2", "2.3", "3", "3.1", "3.2", "4", "4.1", "4.2", "4.3", "5", "6"})
@@ -391,6 +391,65 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 37(5) must universally prohibit each protected form of authorisation")
+        if row["section"] == "37" and row["clause_path"] == "4.1":
+            required = {
+                "section37_4_a_each_derogating_law_is_strictly_required",
+                "section37_4_missing_strict_necessity_countermodel",
+                "section37_4_strict_necessity_is_mandatory",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(4)(a) must enforce strict necessity for each derogating law")
+        if row["section"] == "37" and row["clause_path"] == "4.2.1":
+            required = {
+                "section37_4_b_i_each_derogating_law_is_internationally_consistent",
+                "section37_4_missing_international_law_countermodel",
+                "section37_4_b_i_international_law_consistency_is_mandatory",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(4)(b)(i) must enforce applicable international law")
+        if row["section"] == "37" and row["clause_path"] == "4.2.2":
+            required = {
+                "section37_4_b_ii_each_derogating_law_conforms_to_subsection_five",
+                "section37_4_missing_subsection_five_conformity_countermodel",
+                "section37_4_b_ii_subsection_five_conformity_is_mandatory",
+                "section37_5_indemnity_authorisation_countermodel",
+                "section37_5_section37_derogation_countermodel",
+                "section37_5_protected_extent_derogation_countermodel",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(4)(b)(ii) must enforce every subsection (5) prohibition")
+        if row["section"] == "37" and row["clause_path"] == "4.2.3":
+            required = {
+                "section37_4_b_iii_each_derogating_law_is_published_promptly",
+                "section37_4_missing_gazette_publication_countermodel",
+                "section37_4_b_iii_gazette_publication_is_mandatory",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(4)(b)(iii) must enforce prompt Gazette publication")
+        if row["section"] == "37" and row["clause_path"] == "5.1":
+            required = {
+                "section37_5_a_every_in_scope_instrument_prohibits_indemnity",
+                "section37_5_indemnity_authorisation_countermodel",
+                "section37_5_indemnity_for_unlawful_acts_is_prohibited",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(5)(a) must prohibit indemnity for unlawful acts")
+        if row["section"] == "37" and row["clause_path"] == "5.2":
+            required = {
+                "section37_5_b_every_in_scope_instrument_prohibits_derogation_from_section37",
+                "section37_5_section37_derogation_countermodel",
+                "section37_5_derogation_from_section37_is_prohibited",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(5)(b) must prohibit derogation from section 37")
+        if row["section"] == "37" and row["clause_path"] == "5.3":
+            required = {
+                "section37_5_c_every_in_scope_instrument_prohibits_protected_extent_derogation",
+                "section37_5_protected_extent_derogation_countermodel",
+                "section37_5_derogation_from_protected_extents_is_prohibited",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(5)(c) must prohibit derogation from protected extents")
         if row["section"] == "37" and row["clause_path"] == "6":
             required = {
                 "EmergencyDetentionCase.compliant",
