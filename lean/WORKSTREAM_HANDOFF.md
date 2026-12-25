@@ -819,3 +819,8 @@ The current work has expanded clause-level proof traceability in Chapter 2 while
 - Section 37(6)(a)–(h): each child safeguard has a direct projection and is now explicitly required by the Chapter 2 audit checker.
 
 Continue in canonical source order. Preserve the PARTIAL statuses while doctrinal, current-law and evidential inputs remain unresolved. The latest exact-head run must pass all 37 Lean targets and every source/audit guard before the tranche is treated as verified.
+
+
+## Build hygiene note — 25 December 2026
+
+The latest failed build identified duplicated Section 75 witness/theorem declarations caused by overlapping edits. The second duplicate block has been removed; the original Section 75 countermodels and the intervening reconsideration theorem remain. Re-run exact-head CI before continuing.
