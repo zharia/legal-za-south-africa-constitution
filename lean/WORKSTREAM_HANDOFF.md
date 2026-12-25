@@ -688,3 +688,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Repaired the Chapter 4 checker after the section 66 guard was accidentally inserted into the section 67 unnumbered-row comprehension. Section 66 guard is now in the numbered audit loop; section 67 declarations are checked within its own unnumbered-row branch. Checker `bbc772d254491edff9cff9335c3cd21b1d0c7414`. CI pending; recent separate Lean blocker is an existing section 77 countermodel type mismatch (run `51699573714`).
+
+
+- Section 77(2) countermodel proof now supplies an explicit proof of the included-matter predicate before applying the universal rule. Code `9a3319fed5532f0b049b4b7fbca2ebc975f2eae4`; exact-head CI pending.
