@@ -1257,3 +1257,10 @@ The corrected proof compiled on the second attempt; the Chapter 4 audit guard th
 
 
 The next CI run passed Lean compilation and Chapter 4 audit validation, then found the top-level semantic totals in `COVERAGE_REPORT.md` stale (397/1,223 instead of 400/1,220). Updated the table; exact-head generator reproducibility and the full suite must now pass.
+
+
+## Verified milestone — Section 51
+
+Exact-head workflow [7278](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51810966579) passed all 37 Lean targets and all repository guards. Coverage report reproducibility passed; the remediation queue has exact audit parity at 1,219 PARTIAL provisions. Chapter 4's 320 numbered clauses are 72 MODELLED / 248 PARTIAL; overall source register is 400 MODELLED / 1,220 PARTIAL / 80 UNASSESSED.
+
+The workflow's Chapter 4 status line had a stale informational count; updated it to 72/248. No proof or validation requirement was waived. Continue with section 52.
