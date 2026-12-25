@@ -1238,6 +1238,8 @@ def main() -> None:
                 "Section35AccusedSelfIncrimination.compliant",
                 "section35_3_j_every_accused_person_is_protected_from_compelled_self_incrimination",
                 "section35_3_j_compelled_self_incrimination_is_prohibited",
+                "section35_3_j_no_compulsion_boundary_witness",
+                "section35_3_j_no_compulsion_boundary_witness_is_compliant",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 35(3)(j) must prohibit compelled self-incriminating evidence")
