@@ -5904,6 +5904,16 @@ theorem section53_2_no_deliberative_vote_outside_two_thirds_exception
     (v : Section53PresidingMemberVote) (h : v.valid) :
     v.noDeliberativeVoteOutsideTwoThirdsException := h.2.2.2
 
+/-- If the presiding member actually casts a deliberative vote, the
+question must require the two-thirds threshold measured against all
+Assembly members. -/
+theorem section53_2_cast_deliberative_vote_requires_two_thirds_exception
+    (v : Section53PresidingMemberVote) (h : v.valid)
+    (hc : v.deliberativeVoteCast) :
+    v.isPresidingMember ∧ v.questionRequiresAtLeastTwoThirdsSupport ∧
+      v.requiredSupportingVotes * 3 ≥ v.totalAssemblyMembers * 2 :=
+  h.2.1 (h.2.2.1 hc)
+
 /-- Countermodel: a presiding member cannot cast a deliberative vote on an
 ordinary question that has no two-thirds requirement. -/
 def section53_2_ordinary_deliberative_vote_countermodel :
