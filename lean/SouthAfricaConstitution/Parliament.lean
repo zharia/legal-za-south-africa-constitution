@@ -2964,6 +2964,32 @@ theorem section64_6_non_exercise_of_removal_power_is_compliant :
     section64_6_no_removal_countermodel.valid := by
   simp [Section64RemovalPower.valid, section64_6_no_removal_countermodel]
 
+/-- Positive witness: the Council may exercise either or both removal
+powers; each actual removal remains within the corresponding authority. -/
+def section64_6_authorised_removal_witness : Section64RemovalPower where
+  councilMayRemoveChairperson := True
+  councilMayRemoveDeputyChairperson := True
+  councilActuallyRemovesChairperson := True
+  councilActuallyRemovesDeputyChairperson := False
+
+theorem section64_6_authorised_removal_is_valid :
+    section64_6_authorised_removal_witness.valid := by
+  simp [Section64RemovalPower.valid,
+    section64_6_authorised_removal_witness]
+
+/-- Countermodel: an actual Chairperson removal cannot occur where the
+Council lacks the corresponding removal authority. -/
+def section64_6_unauthorised_removal_countermodel : Section64RemovalPower where
+  councilMayRemoveChairperson := False
+  councilMayRemoveDeputyChairperson := True
+  councilActuallyRemovesChairperson := True
+  councilActuallyRemovesDeputyChairperson := False
+
+theorem section64_6_unauthorised_removal_is_invalid :
+    ¬ section64_6_unauthorised_removal_countermodel.valid := by
+  simp [Section64RemovalPower.valid,
+    section64_6_unauthorised_removal_countermodel]
+
 theorem section64_7_additional_presiding_officers_are_rule_bound
     (a : Section64AdditionalPresidingOfficers) (h : a.valid)
     (elects : a.councilElectsAdditionalOfficer) :
@@ -2982,6 +3008,34 @@ theorem section64_7_non_exercise_of_additional_election_power_is_compliant :
     section64_7_no_additional_officer_elected_countermodel.valid := by
   intro hElected
   exact False.elim hElected
+
+/-- Positive witness: an additional officer is elected from the delegates,
+under Council rules and orders, to assist the principal presiding officers. -/
+def section64_7_rule_compliant_additional_officer_witness :
+    Section64AdditionalPresidingOfficers where
+  councilElectsAdditionalOfficer := True
+  additionalOfficerElectedFromDelegates := True
+  electionUnderCouncilRulesAndOrders := True
+  assistsChairpersonAndDeputies := True
+
+theorem section64_7_rule_compliant_additional_officer_is_valid :
+    section64_7_rule_compliant_additional_officer_witness.valid := by
+  simp [Section64AdditionalPresidingOfficers.valid,
+    section64_7_rule_compliant_additional_officer_witness]
+
+/-- Countermodel: election of an additional presiding officer without
+provision in Council rules and orders is noncompliant. -/
+def section64_7_election_without_rules_countermodel :
+    Section64AdditionalPresidingOfficers where
+  councilElectsAdditionalOfficer := True
+  additionalOfficerElectedFromDelegates := True
+  electionUnderCouncilRulesAndOrders := False
+  assistsChairpersonAndDeputies := True
+
+theorem section64_7_election_without_rules_is_invalid :
+    ¬ section64_7_election_without_rules_countermodel.valid := by
+  simp [Section64AdditionalPresidingOfficers.valid,
+    section64_7_election_without_rules_countermodel]
 
 theorem section65_1_provincial_vote_requires_five_of_nine
     (v : Section65ProvincialDecision) (h : v.passed) :
