@@ -1513,3 +1513,10 @@ Current inventory: Chapter 4 151 MODELLED / 169 PARTIAL across 320 numbered clau
 The model universally quantifies over Council committees and requires rules on six attributes: establishment, composition, powers, functions, procedures and duration. It now includes a positive six-dimension witness and six independent omission countermodels.
 
 Current inventory: Chapter 4 152 MODELLED / 168 PARTIAL across 320 numbered clauses; global 480 MODELLED / 1,140 PARTIAL / 80 UNASSESSED; remediation queue 1139. All statuses remain HISTORICAL_SOURCE_ONLY.
+
+
+## Active tranche — Section 70(2)(b)
+
+The model universally quantifies over provinces and requires participation in Council proceedings consistent with democracy. It now has a positive witness and separate countermodels for omission of participation and omission of democratic consistency.
+
+Current inventory: Chapter 4 153 MODELLED / 167 PARTIAL across 320 numbered clauses; global 481 MODELLED / 1,139 PARTIAL / 80 UNASSESSED; remediation queue 1138. All statuses remain HISTORICAL_SOURCE_ONLY.
