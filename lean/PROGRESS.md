@@ -7858,3 +7858,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - The full build on run [51750136180](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51750136180) compiled the Section 36 factor proofs and the rest of the model, but the new over-21-day declaration countermodel left the arithmetic goal `initialEmergencyMaximumDays < 22` unfolded.
 - Made the source-defined 21-day constant explicit in the countermodel proof's simplification set. This is a proof-normalisation correction; the constitutional rule and countermodel values are unchanged.
 - The same run did not reach the Chapter 2 audit scripts because the Lean build failed. The exact current tree, including the Section 37(3) matter-specific projections, requires a fresh full run.
+
+
+## 25 December 2026 — Section 37(4) safeguards and section 37(5) prohibitions by clause
+
+- Added direct projections for each cumulative section 37(4) safeguard: strict necessity; consistency with applicable international law; conformity with subsection (5); and Gazette publication as soon as reasonably possible.
+- Added independent countermodels for failure of international-law consistency, subsection (5) conformity and Gazette publication. The existing strict-necessity countermodel remains. This prevents the four cumulative requirements from being hidden inside one aggregate conjunction.
+- Added direct projections for each section 37(5) prohibition: no indemnity for unlawful acts; no derogation from section 37; and no derogation from the protected non-derogable extents. Each retains its own negative witness.
+- Updated seven child audit rows, their remediation entries and the Chapter 2 validator. The source's limited protected extents remain represented as 20 specific portions, not as whole sections.
+- Legal interpretation of strict necessity, applicable international-law obligations, publication timing, indirect indemnity and the precise scope of each protected extent remains open; no row is promoted solely because its structural rule is proved.
+- Exact-head CI is required before treating this increment as verified.
