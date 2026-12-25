@@ -245,7 +245,7 @@ clause	35	2.6.1	en/02.md	269	269	SouthAfricaConstitution/Rights.lean;Rights/Deta
 clause	35	2.6.2	en/02.md	270	270	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	next of kin;	35
 clause	35	2.6.3	en/02.md	271	271	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	chosen religious counsellor; and	35
 clause	35	2.6.4	en/02.md	272	272	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	chosen medical practitioner.	35
-clause	35	3	en/02.md	273	273	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	Every accused person has a right to a fair trial, which includes the right–	35
+clause	35	3	en/02.md	273	273	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	Every accused person has a right to a fair trial, which includes the right–	35
 clause	35	3.1	en/02.md	274	274	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	to be informed of the charge with sufficient detail to answer it;	35
 clause	35	3.2	en/02.md	275	275	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	to have adequate time and facilities to prepare a defence;	35
 clause	35	3.3	en/02.md	276	276	SouthAfricaConstitution/Rights.lean;Rights/Detailed.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	to a public trial before an ordinary court;	35
