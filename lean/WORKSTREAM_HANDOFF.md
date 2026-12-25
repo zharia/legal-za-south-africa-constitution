@@ -595,3 +595,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 62(4) semantic review: retain the one-way rule (any listed qualified ground entails cessation), not an iff. The Constitution's text does not make the five grounds exhaustive; universal model includes an unlisted-cessation witness. The earlier iff experiment is superseded. Current audit remains PARTIAL/HISTORICAL_SOURCE_ONLY pending legal/current-law review.
+
+
+- Section 35(3)(e)–(f): checker now enforces the universal accused-presence entitlement and the separate practitioner-choice, representation and prompt-notice requirements, with negative countermodels for each failure. Audit/queue synchronized. Checker `5f756fbc816f82fae414fae5326d6db01be4947f`; queue `6d0a6914060186427bd09680919bcdc695e76b32`; exact-head CI pending.
