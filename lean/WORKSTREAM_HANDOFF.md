@@ -1520,3 +1520,10 @@ Current inventory: Chapter 4 152 MODELLED / 168 PARTIAL across 320 numbered clau
 The model universally quantifies over provinces and requires participation in Council proceedings consistent with democracy. It now has a positive witness and separate countermodels for omission of participation and omission of democratic consistency.
 
 Current inventory: Chapter 4 153 MODELLED / 167 PARTIAL across 320 numbered clauses; global 481 MODELLED / 1,139 PARTIAL / 80 UNASSESSED; remediation queue 1138. All statuses remain HISTORICAL_SOURCE_ONLY.
+
+
+## Active tranche — Section 70(2)(c)
+
+The model requires every represented minority party to participate in both Council and committee proceedings whenever a matter is decided under section 75, with democratic consistency required separately in both venues. It includes a positive witness and four independent omission countermodels.
+
+Current inventory: Chapter 4 154 MODELLED / 166 PARTIAL across 320 numbered clauses; global 482 MODELLED / 1,138 PARTIAL / 80 UNASSESSED; remediation queue 1137. All statuses remain HISTORICAL_SOURCE_ONLY.
