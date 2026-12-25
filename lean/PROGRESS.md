@@ -7666,3 +7666,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - Whole-project CI identified a projection mismatch in the theorem extracting the permitted commencement alternative. The underlying validity predicate stores each alternative together with its matching date equality; the theorem now explicitly cases over those paired alternatives and projects the relevant predicate, rather than treating the pair as a bare disjunction.
 - Corrective code commit: `6ab98f094f46bc558607056fe798547d265e115a`. Exact-head CI pending.
+
+
+## Chapter 4 — sections 81–82: unnumbered provisions added to the clause audit
+
+- Strengthened section 81's commencement model by replacing disconnected Boolean alternatives with actual dates. An Act now takes effect either on its publication date or on the date determined by the Act; added a wrong-date countermodel and a positive statutory-date witness.
+- Added explicit audit and remediation-queue records for the unnumbered section 81 and 82 provisions. Section 82 retains the signed copy's conclusive evidentiary status and post-publication Constitutional Court custody.
+- Expanded the Chapter 4 checker to recognise the three unnumbered provisions (sections 67, 81 and 82) separately from the 320 numbered clauses, and to require the appropriate source anchors and Lean declarations for sections 81 and 82.
+- Code commit: `5d25bdbbd9b2291a02825e9f919870c9b9b6dfa7`; audit `2cd65e616a98a96db5c9f4e77da55faa31963526`; queue `44e5797895003322587e35cf125c8169618d22bd`; checker `faf1e2cb60efd9ca356a1794db4f984d4bf2c055`. Exact-head CI pending.
