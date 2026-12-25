@@ -435,6 +435,19 @@ def main() -> None:
                     "section36_every_named_factor_is_listed",
                     "section36_additional_relevant_factor_is_representable",
                 }
+            factor_proofs = {
+                "1.1": {"LimitationFactor.natureOfRight", "section36_1_a_nature_of_right_is_considered_when_relevant"},
+                "1.2": {"LimitationFactor.importanceOfPurpose", "section36_1_b_importance_of_purpose_is_considered_when_relevant"},
+                "1.3": {"LimitationFactor.natureAndExtentOfLimitation", "section36_1_c_nature_and_extent_is_considered_when_relevant"},
+                "1.4": {"LimitationFactor.relationBetweenLimitationAndPurpose", "section36_1_d_relation_to_purpose_is_considered_when_relevant"},
+                "1.5": {"LimitationFactor.lessRestrictiveMeans", "section36_1_e_less_restrictive_means_is_considered_when_relevant"},
+            }
+            if row["clause_path"] in factor_proofs:
+                required |= factor_proofs[row["clause_path"]] | {
+                    "section36_omitted_relevant_factor_countermodel",
+                    "section36_relevant_factor_omission_is_not_permitted",
+                    "section36_no_justification_when_a_relevant_factor_is_omitted",
+                }
             if row["clause_path"] == "2":
                 required |= {
                     "LimitationRule",
