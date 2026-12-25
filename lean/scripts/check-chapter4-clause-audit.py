@@ -1607,7 +1607,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 4 clause set, including section 48 text")
-    print("Validated all 320 Chapter 4 numbered clauses: 131 MODELLED, 189 PARTIAL; historical-source-only.")
+    print("Validated all 320 Chapter 4 numbered clauses: 136 MODELLED, 184 PARTIAL; historical-source-only.")
 
 
 if __name__ == "__main__":
