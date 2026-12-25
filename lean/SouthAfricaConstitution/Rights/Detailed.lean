@@ -7760,6 +7760,68 @@ theorem section35_3_g_state_assignment_is_conditional :
   simp [Section35AccusedStateFundedAssistance.compliant,
     section35_3_g_no_trigger_no_assignment_countermodel]
 
+/-- Section 35(3)(h): every accused person is presumed innocent,
+may remain silent, and may not be compelled to testify during proceedings.
+The three guarantees are modelled separately. -/
+structure Section35AccusedPresumptionSilenceTestimony (Person : Type) where
+  accused : Person → Prop
+  presumedInnocent : Person → Prop
+  mayRemainSilent : Person → Prop
+  notRequiredToTestifyDuringProceedings : Person → Prop
+
+def Section35AccusedPresumptionSilenceTestimony.compliant
+    {Person : Type}
+    (r : Section35AccusedPresumptionSilenceTestimony Person) : Prop :=
+  ∀ person, r.accused person →
+    r.presumedInnocent person ∧
+    r.mayRemainSilent person ∧
+    r.notRequiredToTestifyDuringProceedings person
+
+theorem section35_3_h_every_accused_person_has_three_distinct_guarantees
+    {Person : Type}
+    (r : Section35AccusedPresumptionSilenceTestimony Person)
+    (h : r.compliant) (person : Person) (ha : r.accused person) :
+    r.presumedInnocent person ∧
+    r.mayRemainSilent person ∧
+    r.notRequiredToTestifyDuringProceedings person :=
+  h person ha
+
+def section35_3_h_missing_presumption_countermodel :
+    Section35AccusedPresumptionSilenceTestimony Unit where
+  accused := fun _ => True
+  presumedInnocent := fun _ => False
+  mayRemainSilent := fun _ => True
+  notRequiredToTestifyDuringProceedings := fun _ => True
+
+theorem section35_3_h_presumption_is_required :
+    ¬ section35_3_h_missing_presumption_countermodel.compliant := by
+  simp [Section35AccusedPresumptionSilenceTestimony.compliant,
+    section35_3_h_missing_presumption_countermodel]
+
+def section35_3_h_missing_silence_countermodel :
+    Section35AccusedPresumptionSilenceTestimony Unit where
+  accused := fun _ => True
+  presumedInnocent := fun _ => True
+  mayRemainSilent := fun _ => False
+  notRequiredToTestifyDuringProceedings := fun _ => True
+
+theorem section35_3_h_silence_is_required :
+    ¬ section35_3_h_missing_silence_countermodel.compliant := by
+  simp [Section35AccusedPresumptionSilenceTestimony.compliant,
+    section35_3_h_missing_silence_countermodel]
+
+def section35_3_h_compelled_testimony_countermodel :
+    Section35AccusedPresumptionSilenceTestimony Unit where
+  accused := fun _ => True
+  presumedInnocent := fun _ => True
+  mayRemainSilent := fun _ => True
+  notRequiredToTestifyDuringProceedings := fun _ => False
+
+theorem section35_3_h_no_compelled_testimony_is_required :
+    ¬ section35_3_h_compelled_testimony_countermodel.compliant := by
+  simp [Section35AccusedPresumptionSilenceTestimony.compliant,
+    section35_3_h_compelled_testimony_countermodel]
+
 /-- Section 35(2)(f): the four specified classes of visitors. -/
 inductive DetaineeVisitor where
   | spouseOrPartner
