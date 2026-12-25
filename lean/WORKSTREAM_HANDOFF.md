@@ -724,3 +724,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Corrected a Chapter 4 checker overreach: section 80(1) is the standing permission; the one-third and 30-day filing gates belong to section 80(2). The checker now applies those requirements only to clauses 2, 2.1 and 2.2. Commit `31b4455ef553586f610cd0626f9beef0291cc252`; exact-head CI pending.
+
+
+- Section 74(9) now has a negative witness rejecting failure to refer a qualifying passed amendment Bill to the President for assent. The referral condition remains conditional on NCOP approval where applicable. Code `54b94bb43efc27e7da340ca835e3a3c09f3ec42d`; checker `141a619a67b33e816a47e29a3d4def23089b6c8f`; audit `11be2abebcf5aee8c022f1d399ff100ab4305641`; queue `97c6fe43dbfe373bfba9402c9cfaf4fc6c7ef4bf`. Exact-head CI pending.
