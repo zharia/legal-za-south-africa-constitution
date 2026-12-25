@@ -4680,3 +4680,12 @@ Workflow [51396477259](https://github.com/zharia/legal-za-south-africa-constitut
 - Added a non-vacuous countermodel in which current use and market value are relevant and considered, while the remaining listed factors are not automatically treated as relevant in that particular case. This preserves the constitutional requirement to consider all relevant circumstances without converting the illustrative list into a mandatory checklist in every case.
 - Linked the new theorem and countermodel to the section 25(2) and 25(3) clause audit and synchronised the remediation queue.
 - Exact-head Lean workflow [51403429472](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51403429472) passed on `b497ac1d1e9c050e9ba111b0e083ee8ad4a2e828`: all 37 Lean build targets and the repository's source, coverage, audit, remediation-queue and placeholder guards passed. This verifies that increment only; it does not close the outstanding legal-currency, doctrinal, schedule or factual-application gaps.
+
+
+## 25 December 2026 — Sections 44–45 verified
+
+Sections 44 and 45 are now MODELLED at source-bounded clause scope. Section 45's integrated model composes the parent committee mandate with all four paragraphs and adds negative countermodels for each express duty; subsection (2) separately proves privilege/immunity parity for all three named participant classes. An unused aggregate with an unsupported equal-membership premise was removed.
+
+Exact-head workflow [7197](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51800583922) passed all 37 Lean targets and every repository guard. The canonical register, generated report and remediation queue are synchronised. Chapter 4 now has 39 MODELLED / 281 PARTIAL numbered clauses; global totals are 367 MODELLED / 1,253 PARTIAL / 80 UNASSESSED across 1,700 clause/text records. All are historical-source-only.
+
+Next canonical work: section 46.
