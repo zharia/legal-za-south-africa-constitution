@@ -8953,6 +8953,35 @@ theorem section82_requires_constitutional_court_custody
     a.afterPublicationEntrustedToConstitutionalCourt := h.2
 
 
+theorem section82_signed_copy_is_conclusive_evidence
+    (a : ParliamentaryActSafekeeping) (h : a.valid) :
+    a.signedCopyIsConclusiveEvidence := h.1
+
+/-- A purported safekeeping arrangement is invalid if the signed copy
+is not treated as conclusive evidence of the Act's provisions. -/
+def section82_nonconclusive_signed_copy_countermodel :
+    ParliamentaryActSafekeeping where
+  signedCopyIsConclusiveEvidence := False
+  afterPublicationEntrustedToConstitutionalCourt := True
+
+theorem section82_nonconclusive_signed_copy_is_invalid :
+    ¬ section82_nonconclusive_signed_copy_countermodel.valid := by
+  simp [ParliamentaryActSafekeeping.valid,
+    section82_nonconclusive_signed_copy_countermodel]
+
+/-- Publication does not discharge the constitutional custody duty:
+the signed Act must be entrusted to the Constitutional Court. -/
+def section82_wrong_custodian_countermodel :
+    ParliamentaryActSafekeeping where
+  signedCopyIsConclusiveEvidence := True
+  afterPublicationEntrustedToConstitutionalCourt := False
+
+theorem section82_wrong_custodian_is_invalid :
+    ¬ section82_wrong_custodian_countermodel.valid := by
+  simp [ParliamentaryActSafekeeping.valid,
+    section82_wrong_custodian_countermodel]
+
+
 /-- Section 77(2): the permitted ancillary subject-matter categories are
 exhaustive in the pinned text. This scope predicate is distinct from the
 classification of a Bill under subsection (1). -/
