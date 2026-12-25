@@ -1019,3 +1019,8 @@ Added `section35_1_d_ordinary_48_hour_boundary_witness` and `section35_1_d_excep
 ## Next tranche — Section 35(2) aggregate detention rights
 
 The parent-level theorem `section35_2_every_detained_person_has_all_six_enumerated_rights` now explicitly projects each separately modelled paragraph (a)–(f) guarantee to every detained person. The parent audit row is MODELLED; the six subclauses retain their individual conditions and application gaps. Current baseline: 271 MODELLED / 1,349 PARTIAL / 80 UNASSESSED overall; 231 MODELLED / 1,348 PARTIAL numbered provisions; Chapter 2 202 MODELLED / 37 PARTIAL. Exact-head CI remains pending.
+
+
+## Verification notes — section 35(1)(d) and section 35(2)
+
+The positive timing-witness proofs were corrected from `decide` to simplification because their compliance propositions contain non-decidable Prop fields. The section 35(2) parent aggregate theorem compiled in the 37-target Lean build. The following audit failure was an expected-class allowlist omission, now corrected. Current counts: 271 MODELLED / 1,349 PARTIAL / 80 UNASSESSED overall; 231 MODELLED / 1,348 PARTIAL numbered clauses; Chapter 2 202 MODELLED / 37 PARTIAL. Exact-head CI on the corrected integrated head is pending.
