@@ -268,7 +268,7 @@ def render() -> str:
         "",
         "| Coverage class | Clauses |",
         "|---|---:|",
-        f"| Partially modelled | {chapter3_classes['PARTIAL']} |",
+        f"| Modelled | {chapter3_classes['MODELLED']} |",
         "",
         "Chapter 3 sections 40–41 are MODELLED at source-bounded clause scope. Section 40 preserves all three sphere relationships and both universal subsection (2) duties. Section 41 applies all eight principal duties and six cooperation mechanisms to every sphere and organ of state; section 41(2) separately requires an Act of Parliament to provide both intergovernmental structures and dispute-settlement mechanisms, with independent omission countermodels; section 41(3) separately enforces reasonable settlement effort and exhaustion of other remedies before court proceedings, with independent countermodels; section 41(4) preserves the conditional remittal power and requires return to the organs involved. The meaning and application of open-textured duties, adequacy of legislation, precedent and factual compliance remain external.",
         "",
