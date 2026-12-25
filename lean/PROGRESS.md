@@ -8270,3 +8270,11 @@ The exact-head run compiled the constitutional Lean model and passed all chapter
 
 
 The next exact-head run confirmed the Chapter 1 audit and Lean build but exposed a stale aggregate baseline in scripts/check-clause-coverage.py (277/1,343 rather than 300/1,320). Updated that global guard to match the canonical register. The report generator baseline was already corrected; rerun exact-head CI.
+
+
+## Exact-head verification passed — section 3, 25 December 2026
+
+- Workflow [7086](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51788921725) passed on the exact updated head. Lean completed all 37 build targets.
+- Chapter 1 validated all 24 records at 10 MODELLED / 14 PARTIAL. Chapter 2 validated 239 records at 226 MODELLED / 13 PARTIAL. All chapter audits, amendment/source manifests, amendment replay, module boundaries, ontology checks, schedule checks and targeted legal-source guards passed.
+- The global clause-coverage check passed; COVERAGE_REPORT.md reproduced exactly; the remediation queue contained exactly 1,319 PARTIAL numbered provisions and matched the audit inventory.
+- Section 3's five MODELLED records remain HISTORICAL_SOURCE_ONLY. No current-law, statutory-completeness or individual-citizenship conclusion is implied.
