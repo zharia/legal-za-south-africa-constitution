@@ -84,7 +84,7 @@ def main() -> None:
                 or (row["section"] == "16" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4", "2", "2.1", "2.2", "2.3"})
                 or (row["section"] == "19" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "2", "3", "3.1", "3.2"})
                 or (row["section"] == "21" and row["clause_path"] in {"1", "2", "3", "4"})
-                or (row["section"] == "37" and row["clause_path"] in {"1", "1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "3.3", "4.1", "4.2.1", "4.2.2", "4.2.3", "5.1", "5.2", "5.3", "6", "8"})
+                or (row["section"] == "37" and row["clause_path"] in {"1", "1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "3.3", "4.1", "4.2.1", "4.2.2", "4.2.3", "5.1", "5.2", "5.3", "6", "6.1", "6.2", "6.3", "6.4", "6.5", "6.6", "6.7", "6.8", "8"})
                 or (row["section"] == "38" and row["clause_path"] == "1")
                 or (row["section"] == "39" and row["clause_path"] == "3")
                 or (row["section"] == "23" and row["clause_path"] in {"1", "2", "2.1", "2.2", "2.3", "3", "3.1", "3.2", "4", "4.1", "4.2", "4.3", "5", "6"})
@@ -469,6 +469,70 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 37(3) must preserve competent-court review across all three matter classes")
+        if row["section"] == "37" and row["clause_path"] == "6.1":
+            required = {
+                "EmergencyDetentionSafeguards",
+                "EmergencyDetentionSafeguards.valid",
+                "section37_6_a_qualifying_detainee_has_prompt_family_or_friend_contact",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(6)(1) must have a direct safeguard projection")
+        if row["section"] == "37" and row["clause_path"] == "6.2":
+            required = {
+                "EmergencyDetentionSafeguards",
+                "EmergencyDetentionSafeguards.valid",
+                "section37_6_b_qualifying_detainee_has_timely_complete_gazette_notice",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(6)(2) must have a direct safeguard projection")
+        if row["section"] == "37" and row["clause_path"] == "6.3":
+            required = {
+                "EmergencyDetentionSafeguards",
+                "EmergencyDetentionSafeguards.valid",
+                "section37_6_c_qualifying_detainee_may_choose_and_see_medical_practitioner",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(6)(3) must have a direct safeguard projection")
+        if row["section"] == "37" and row["clause_path"] == "6.4":
+            required = {
+                "EmergencyDetentionSafeguards",
+                "EmergencyDetentionSafeguards.valid",
+                "section37_6_d_qualifying_detainee_may_choose_and_see_legal_representative",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(6)(4) must have a direct safeguard projection")
+        if row["section"] == "37" and row["clause_path"] == "6.5":
+            required = {
+                "EmergencyDetentionSafeguards",
+                "EmergencyDetentionSafeguards.valid",
+                "section37_6_e_initial_review_is_timely_and_release_is_presumptive",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(6)(5) must have a direct safeguard projection")
+        if row["section"] == "37" and row["clause_path"] == "6.6":
+            required = {
+                "EmergencyDetentionSafeguards",
+                "EmergencyDetentionSafeguards.valid",
+                "section37_6_f_further_review_access_is_required",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(6)(6) must have a direct safeguard projection")
+        if row["section"] == "37" and row["clause_path"] == "6.7":
+            required = {
+                "EmergencyDetentionSafeguards",
+                "EmergencyDetentionSafeguards.valid",
+                "section37_6_g_detainee_may_appear_be_represented_and_make_representations",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(6)(7) must have a direct safeguard projection")
+        if row["section"] == "37" and row["clause_path"] == "6.8":
+            required = {
+                "EmergencyDetentionSafeguards",
+                "EmergencyDetentionSafeguards.valid",
+                "section37_6_h_state_presents_written_reasons_and_serves_them_two_days_early",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(6)(8) must have a direct safeguard projection")
         if row["section"] == "37" and row["clause_path"] == "7":
             required = {
                 "Section37UniversalEmergencyRedetention",
