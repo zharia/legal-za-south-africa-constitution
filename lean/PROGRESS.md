@@ -8144,3 +8144,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - During exact-head verification of the preceding section 35(3)(l)–(o) tranche, CI exposed malformed duplicated text in the section 35 audit guard. The first repair exposed two further corrupted guard messages. All three malformed lines have now been corrected; the guard has been extended for the new section 35(4) boundary proof.
 - The previous Lean build itself completed all 37 targets, but the Python audit guard failed to parse. The integrated latest head requires a fresh exact-head run; no passing status is claimed yet.
 - Overall semantic counts are unchanged by this boundary-only increment: 270 MODELLED, 1,350 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 230 MODELLED and 1,349 PARTIAL across 1,579 numbered provisions; Chapter 2 remains 201 MODELLED and 38 PARTIAL across 239 source records.
+
+
+## 25 December 2026 — Section 35(1)(d) positive timing boundaries
+
+- Added two positive Lean witnesses alongside the existing negative countermodels: (i) an ordinary-branch appearance exactly at 48 hours, with promptness independently satisfied; and (ii) the exceptional branch satisfied at the end of the first ordinary court day after expiry.
+- Added compliance theorems for both witnesses. The existing countermodels continue to reject an ordinary 49-hour appearance, failure to meet the exceptional endpoint, and delay inconsistent with the promptness predicate.
+- Updated the three affected Chapter 2 audit rows (35(1)(d), (d)(i), (d)(ii)), source coverage entries, remediation trace and the declaration guard. The provisions remain PARTIAL because the meaning/evidence of "as soon as reasonably possible", court-calendar inputs and actual timing are not resolved by the formal model.
+- Semantic totals remain 270 MODELLED / 1,350 PARTIAL / 80 UNASSESSED overall; Chapter 2 remains 201 MODELLED / 38 PARTIAL. This increment improves boundary coverage but does not change classification.
+- Exact-head CI is required for the integrated head after the audit-guard syntax repairs and section 35(4) boundary increment.
