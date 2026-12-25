@@ -8753,7 +8753,7 @@ theorem section79_constitutional_court_referral_requires_reconsideration
     (hCourtReferral : d.referredToConstitutionalCourt) :
     d.billActuallyReconsidered ∧
       ¬ d.reservationsFullyAccommodatedAfterReconsideration :=
-  (h.2.1 hReferred).2.2.2.2 hCourtReferral
+  (h.2.1 hReferred).2.2.2 hCourtReferral
 
 /-- Countermodel: a Bill is referred to the Constitutional Court before
 the National Assembly has reconsidered it. Section 79(4) does not permit
