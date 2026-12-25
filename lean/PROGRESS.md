@@ -7836,3 +7836,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added countermodels rejecting an over-21-day declaration and a consequential measure that exceeds 21 days without extension coverage. Updated the two child audit rows, their remediation entries and the Chapter 2 validator.
 - The model still does not decide date arithmetic, extension-chain coverage in real instruments, the relevant membership denominator, vacancies, abstentions or the legal effect of defective resolutions. These remain explicit external legal/factual inputs; the rows remain PARTIAL.
 - Exact-head CI is required before treating this increment as verified.
+
+
+## 25 December 2026 — Section 37(3)(a)–(c) matter-specific judicial review
+
+- Added direct universal projections for each of the three separately reviewable matter classes: the emergency declaration; an extension; and consequential legislation or other action.
+- Added a reusable parameterised countermodel that denies review of any selected matter class, with separate clause-specific negative theorems for (a), (b) and (c). The existing extension-specific countermodel remains as an independent regression witness.
+- Updated the three child audit rows, numbered remediation entries and Chapter 2 checker so each clause must disclose its own direct projection and negative witness.
+- The model addresses jurisdictional availability only. Competent-court status in a real proceeding, standing, procedure, review standard, justiciability, remedies and evidence remain external legal/factual inputs. The three rows remain PARTIAL.
+- Exact-head CI is required before treating this increment as verified.
