@@ -8627,6 +8627,42 @@ theorem section67_nonexercise_of_participation_is_compliant :
   simp [Section67ParticipationExercise.compliant,
     section67_no_participation_countermodel]
 
+/-- Positive witness: a designated, part-time representative participates
+only where participation is necessary and does not vote. -/
+def section67_necessary_participation_witness :
+    Section67ParticipationExercise Unit where
+  representatives := [()]
+  partTime := fun _ => True
+  designatedUnderSection163 := fun _ => True
+  differentMunicipalCategoriesRepresented := fun _ => True
+  participationNecessary := fun _ => True
+  mayParticipateWhenNecessary := fun _ => True
+  actuallyParticipates := fun _ => True
+  mayVote := fun _ => False
+
+theorem section67_necessary_participation_witness_is_compliant :
+    section67_necessary_participation_witness.compliant := by
+  simp [Section67ParticipationExercise.compliant,
+    section67_necessary_participation_witness]
+
+/-- Countermodel: a designated representative may not vote in the
+Council's proceedings. -/
+def section67_voting_countermodel :
+    Section67ParticipationExercise Unit where
+  representatives := [()]
+  partTime := fun _ => True
+  designatedUnderSection163 := fun _ => True
+  differentMunicipalCategoriesRepresented := fun _ => True
+  participationNecessary := fun _ => True
+  mayParticipateWhenNecessary := fun _ => True
+  actuallyParticipates := fun _ => False
+  mayVote := fun _ => True
+
+theorem section67_representative_cannot_vote :
+    ¬ section67_voting_countermodel.compliant := by
+  simp [Section67ParticipationExercise.compliant,
+    section67_voting_countermodel]
+
 /-- Section 68: the Council's legislative powers remain subject to this
 Chapter; the initiation/preparation power is limited to Schedule 4 and
 section 76(3) legislation and excludes money Bills. -/
