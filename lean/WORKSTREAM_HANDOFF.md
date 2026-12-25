@@ -619,3 +619,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 35(3)(m)–(n): universal no-retrial rule after acquittal/conviction for the same conduct; changed-punishment rule uses explicit legal severity ordering to select the least severe prescription. Added negative countermodels and audit/queue/checker guards. Code `09c55aec1aa605ab9a3fd1910693985ddd901be6`; audit `c637983f5d8526d7c46cf10a1a24fa90d60975c6`; queue `05ba59045b488f8808b67555b7a864265732167f`; checker `a23cc84d11bf36c3502ee08f702c08adf1f5930f`. Exact-head CI pending.
+
+
+- Section 35(3)(g),(m),(n) audit repair: completed the remaining explicit clause-specific-gap and broader-model scope disclosures, with queue synchronization. Audit `dbf479d1f997277764593f8e9a2d688a340cdc46`; queue `ac7810293490e9d0468179908add8ccecb49afe2`. Exact-head CI pending.
