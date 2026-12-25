@@ -8204,3 +8204,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Reconciled the Chapter 2 audit, clause source register, remediation queue, Chapter 2 classification guard, global coverage guard, report generator and generated report. The parent section 35(3) row was also clarified to disclose its section-level mapping explicitly after CI exposed a traceability wording defect.
 - Current inventory after this tranche: 275 MODELLED, 1,345 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 235 MODELLED and 1,344 PARTIAL across 1,579 numbered clauses; 1,344 numbered remediation entries. Chapter 2: 206 MODELLED and 33 PARTIAL across 239 source records.
 - Verification status: the latest exact-head Lean workflow is queued/running. Do not mark this tranche verified until that run passes.
+
+
+## 25 December 2026 — Section 35(4) and (5) universal rules
+
+- Promoted section 35(4) to MODELLED at source-bounded scope. The universal rule quantifies over each person and each item of information required under section 35, requiring that item to be communicated in a language the person understands. A clause-level projection proves the universal rule at an individual record; a countermodel rejects required information delivered in an ununderstood language; a boundary witness excludes information not required by section 35 from the duty.
+- Promoted section 35(5) to MODELLED at source-bounded scope. The model preserves the conjunction of a Bill of Rights violation with either of two independent consequences: unfairness to the trial or detriment to the administration of justice. Each consequence has its own countermodel; a no-violation witness preserves the violation prerequisite. The model does not treat absence of the mandatory exclusion trigger as proof of admissibility.
+- Updated Chapter 2 audit, clause source coverage, remediation queue, classification guards, global coverage guard and report generator/report. The previously modelled section 35(1)(d) timing branches remain included.
+- Current inventory: 277 MODELLED, 1,343 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 237 MODELLED and 1,342 PARTIAL across 1,579 numbered clauses; 1,342 numbered PARTIAL remediation entries. Chapter 2: 208 MODELLED and 31 PARTIAL across 239 source records.
+- Exact-head workflow [7016](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51775030428) is running; do not mark this tranche verified until it passes.
