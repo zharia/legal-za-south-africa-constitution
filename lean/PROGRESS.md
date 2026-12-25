@@ -8287,3 +8287,6 @@ The next exact-head run confirmed the Chapter 1 audit and Lean build but exposed
 - The amendment's exact replacement payload and commencement evidence remain separate. The model deliberately retains the signature date, Gazette publication date, erratum and DOJ index record without choosing a legally controlling commencement date.
 - Promoted the section 6(1) source-history record to MODELLED, added a dedicated checker requirement, synchronised the canonical register and removed its remediation entry. Updated all global totals and report baselines.
 - Current inventory: 301 MODELLED / 1,319 PARTIAL / 80 UNASSESSED overall; 261 MODELLED / 1,318 PARTIAL numbered clauses; 1,318 numbered PARTIAL remediation entries. Chapter 1: 11 MODELLED / 13 PARTIAL. Exact-head CI is pending.
+
+
+The first section 6(1) exact-head build caught a Lean declaration-order issue: the new amendment-addition theorem referred to an existing theorem declared later in the file. Replaced that forward reference with a direct decidable membership proof. No legal-model assumption changed; rerun exact-head CI.
