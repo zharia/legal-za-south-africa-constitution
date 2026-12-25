@@ -1534,3 +1534,10 @@ Current inventory: Chapter 4 154 MODELLED / 166 PARTIAL across 320 numbered clau
 Freedom of speech in the Council and its committees is represented for all six protected-person classes, subject to Council rules and orders. The model has a positive witness covering all six classes and a countermodel showing that omission of the guarantee violates compliance.
 
 Current inventory: Chapter 4 155 MODELLED / 165 PARTIAL; global 483 MODELLED / 1,137 PARTIAL / 80 UNASSESSED; remediation queue 1136. Exact-head CI pending. All classifications remain HISTORICAL_SOURCE_ONLY.
+
+
+## Active tranche — Section 71(1)(b)
+
+The three forms of parliamentary material (said, produced and submitted) are separately represented. Each protected person receives the three distinct immunities: civil/criminal proceedings, arrest/imprisonment and damages. A positive witness and three independent omission countermodels guard the scope.
+
+Current inventory: Chapter 4 156 MODELLED / 164 PARTIAL; global 484 MODELLED / 1,136 PARTIAL / 80 UNASSESSED; remediation queue 1134. Exact-head CI pending. All classifications remain HISTORICAL_SOURCE_ONLY.
