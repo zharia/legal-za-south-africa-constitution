@@ -97,7 +97,7 @@ def main() -> None:
                 or (row["section"] == "31" and row["clause_path"] in {"1", "1.1", "1.2", "2"})
                 or (row["section"] == "32" and row["clause_path"] in {"1", "1.1", "1.2", "2"})
                 or (row["section"] == "33" and row["clause_path"] in {"1", "2", "3", "3.1", "3.2", "3.3"})
-                or (row["section"] == "35" and row["clause_path"] in {"1.1", "1.2", "1.2.1", "1.2.2", "1.3", "1.5", "1.6", "2", "2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.6.1", "2.6.2", "2.6.3", "2.6.4", "3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7", "3.8", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15"})
+                or (row["section"] == "35" and row["clause_path"] in {"1.1", "1.2", "1.2.1", "1.2.2", "1.3", "1.5", "1.6", "2", "2.1", "2.2", "2.3", "2.4", "2.5", "2.6", "2.6.1", "2.6.2", "2.6.3", "2.6.4", "3", "3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7", "3.8", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15"})
             )
             else "PARTIAL"
         )
@@ -1139,6 +1139,16 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 35(2)(f)(4) must preserve chosen medical practitioner communication and visitation access")
+        if row["section"] == "35" and row["clause_path"] == "3":
+            required = {
+                "section35_3_every_accused_person_has_all_enumerated_fair_trial_rights",
+                "section35_every_accused_person_has_each_fair_trial_right",
+                "section35_fair_trial_catalogue_is_duplicate_free",
+                "section35_every_fair_trial_constructor_is_listed",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(3) must project every enumerated fair-trial guarantee")
+
         if row["section"] == "35" and row["clause_path"] == "3.1":
             required = {
                 "Section35AccusedChargeInformation",
