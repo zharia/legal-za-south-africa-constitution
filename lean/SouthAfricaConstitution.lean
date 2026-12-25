@@ -971,6 +971,30 @@ inductive PreambleAcknowledgement where
   | affirmsCountryBelongsToAllUnitedInDiversity
   deriving DecidableEq, Repr
 
+/-- Fine-grained acknowledgement elements, preserving the complete wording
+of each of the four source paragraphs. The final paragraph contains two
+separable propositions: belonging and unity in diversity. -/
+inductive PreambleAcknowledgementDetail where
+  | recognisesInjusticesOfOurPast
+  | honoursThoseWhoSufferedForJusticeAndFreedomInOurLand
+  | respectsThoseWhoHaveWorkedToBuildAndDevelopOurCountry
+  | southAfricaBelongsToAllWhoLiveInIt
+  | southAfricaIsUnitedInOurDiversity
+  deriving DecidableEq, Repr
+
+def preambleAcknowledgementDetails : List PreambleAcknowledgementDetail :=
+  [ .recognisesInjusticesOfOurPast
+  , .honoursThoseWhoSufferedForJusticeAndFreedomInOurLand
+  , .respectsThoseWhoHaveWorkedToBuildAndDevelopOurCountry
+  , .southAfricaBelongsToAllWhoLiveInIt
+  , .southAfricaIsUnitedInOurDiversity ]
+
+theorem preamble_has_five_acknowledgement_details :
+    preambleAcknowledgementDetails.length = 5 := by rfl
+
+theorem preamble_acknowledgement_details_are_distinct :
+    preambleAcknowledgementDetails.Nodup := by decide
+
 def preambleAcknowledgements : List PreambleAcknowledgement :=
   [ .recognisesInjusticesOfPast, .honoursThoseWhoSufferedForJusticeAndFreedom
   , .respectsThoseWhoBuiltAndDevelopedCountry
@@ -1001,6 +1025,50 @@ theorem preamble_has_four_constitutional_purposes :
 
 theorem preamble_purposes_are_distinct :
     preamblePurposes.Nodup := by decide
+
+/--
+The four purpose bullets contain nine separately identifiable textual
+components. The grouped list below preserves the source's four-bullet
+structure rather than flattening its conjuncts into a single undifferentiated
+purpose.
+-/
+inductive PreamblePurposeDetail where
+  | healPastDivisions
+  | establishSocietyOnDemocraticValuesSocialJusticeAndFundamentalHumanRights
+  | layFoundationsForDemocraticAndOpenSociety
+  | governmentBasedOnWillOfPeople
+  | everyCitizenEquallyProtectedByLaw
+  | improveQualityOfLifeOfAllCitizens
+  | freePotentialOfEachPerson
+  | buildUnitedAndDemocraticSouthAfrica
+  | takeRightfulPlaceAsSovereignStateInFamilyOfNations
+  deriving DecidableEq, Repr
+
+def preamblePurposeDetailsByGroup : List (List PreamblePurposeDetail) :=
+  [ [ .healPastDivisions
+    , .establishSocietyOnDemocraticValuesSocialJusticeAndFundamentalHumanRights ]
+  , [ .layFoundationsForDemocraticAndOpenSociety
+    , .governmentBasedOnWillOfPeople
+    , .everyCitizenEquallyProtectedByLaw ]
+  , [ .improveQualityOfLifeOfAllCitizens, .freePotentialOfEachPerson ]
+  , [ .buildUnitedAndDemocraticSouthAfrica
+    , .takeRightfulPlaceAsSovereignStateInFamilyOfNations ]
+  ]
+
+def preamblePurposeDetails : List PreamblePurposeDetail :=
+  preamblePurposeDetailsByGroup.flatten
+
+theorem preamble_has_four_purpose_groups :
+    preamblePurposeDetailsByGroup.length = 4 := by rfl
+
+theorem preamble_has_nine_purpose_details :
+    preamblePurposeDetails.length = 9 := by rfl
+
+theorem preamble_purpose_group_sizes :
+    preamblePurposeDetailsByGroup.map List.length = [2, 3, 2, 2] := by rfl
+
+theorem preamble_purpose_details_are_distinct :
+    preamblePurposeDetails.Nodup := by decide
 
 /--
 The closing seven-line invocation is retained as textual material. Its
@@ -1037,9 +1105,12 @@ factual findings about the present population.
 structure PreamblePeopleDeclaration where
   peopleOfSouthAfricaAreSpeaker : Prop
   acknowledgements : List PreambleAcknowledgement
+  acknowledgementDetails : List PreambleAcknowledgementDetail
 
 def PreamblePeopleDeclaration.complete (p : PreamblePeopleDeclaration) : Prop :=
-  p.peopleOfSouthAfricaAreSpeaker ∧ p.acknowledgements = preambleAcknowledgements
+  p.peopleOfSouthAfricaAreSpeaker ∧
+  p.acknowledgements = preambleAcknowledgements ∧
+  p.acknowledgementDetails = preambleAcknowledgementDetails
 
 theorem preamble_people_declaration_names_its_speaker
     (p : PreamblePeopleDeclaration) (h : p.complete) :
@@ -1049,7 +1120,12 @@ theorem preamble_people_declaration_names_its_speaker
 theorem preamble_declaration_preserves_all_four_acknowledgements
     (p : PreamblePeopleDeclaration) (h : p.complete) :
     p.acknowledgements = preambleAcknowledgements :=
-  h.2
+  h.2.1
+
+theorem preamble_declaration_preserves_all_acknowledgement_details
+    (p : PreamblePeopleDeclaration) (h : p.complete) :
+    p.acknowledgementDetails = preambleAcknowledgementDetails :=
+  h.2.2
 
 /--
 The adoption recital binds the stated adopting actor, the freely elected
@@ -1062,13 +1138,15 @@ structure PreambleAdoption where
   adoptsThisConstitution : Prop
   adoptedAsSupremeLawOfRepublic : Prop
   purposes : List PreamblePurpose
+  purposeDetailsByGroup : List (List PreamblePurposeDetail)
 
 def PreambleAdoption.complete (a : PreambleAdoption) : Prop :=
   a.adoptedByPeopleOfSouthAfrica ∧
   a.throughFreelyElectedRepresentatives ∧
   a.adoptsThisConstitution ∧
   a.adoptedAsSupremeLawOfRepublic ∧
-  a.purposes = preamblePurposes
+  a.purposes = preamblePurposes ∧
+  a.purposeDetailsByGroup = preamblePurposeDetailsByGroup
 
 theorem preamble_adoption_requires_freely_elected_representatives
     (a : PreambleAdoption)
@@ -1083,7 +1161,12 @@ theorem preamble_adoption_identifies_constitution_as_supreme_law
 theorem preamble_adoption_preserves_all_four_purposes
     (a : PreambleAdoption)
     (h : a.complete) :
-    a.purposes = preamblePurposes := h.2.2.2.2
+    a.purposes = preamblePurposes := h.2.2.2.2.1
+
+theorem preamble_adoption_preserves_all_nine_purpose_details
+    (a : PreambleAdoption)
+    (h : a.complete) :
+    a.purposeDetailsByGroup = preamblePurposeDetailsByGroup := h.2.2.2.2.2
 
 /-- A flat view of the section 1 catalogue, derived from the grouped
 enumeration so the same fourteen values cannot drift across duplicate lists. -/
