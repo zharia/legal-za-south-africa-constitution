@@ -8216,32 +8216,6 @@ def NCOPEvidenceAndPetitions.valid
   e.compulsionExercisedUnderCouncilRulesAndOrders
 
 
-/-- Positive exercise witness: the Council exercises each of the six
-internal-control powers within the authority conferred by section 70(1)(a). -/
-def section70_1_a_all_six_internal_control_exercise_witness :
-    Section70InternalControlExercise where
-  authority := {
-    mayDetermineInternalArrangements := True
-    mayControlInternalArrangements := True
-    mayDetermineProceedings := True
-    mayControlProceedings := True
-    mayDetermineProcedures := True
-    mayControlProcedures := True
-  }
-  determinesInternalArrangements := True
-  controlsInternalArrangements := True
-  determinesProceedings := True
-  controlsProceedings := True
-  determinesProcedures := True
-  controlsProcedures := True
-
-theorem section70_1_a_all_six_internal_control_exercise_is_valid :
-    section70_1_a_all_six_internal_control_exercise_witness.authority.compliant ∧
-    section70_1_a_all_six_internal_control_exercise_witness.valid := by
-  simp [Section70InternalControlAuthority.compliant,
-    Section70InternalControlExercise.valid,
-    section70_1_a_all_six_internal_control_exercise_witness]
-
 /-- Section 71: NCOP delegates and specified participants have protected
 speech and immunity for parliamentary proceedings and submissions. -/
 structure NCOPPrivilege where
@@ -9568,6 +9542,39 @@ def Section70InternalControlExercise.valid
   (e.controlsProceedings → e.authority.mayControlProceedings) ∧
   (e.determinesProcedures → e.authority.mayDetermineProcedures) ∧
   (e.controlsProcedures → e.authority.mayControlProcedures)
+
+/-- Positive exercise witness: all six distinct internal-control powers
+are exercised, and each is supported by the corresponding authority. -/
+def section70_1_a_all_six_internal_control_exercise_witness :
+    Section70InternalControlExercise where
+  authority := {
+    mayDetermineInternalArrangements := True
+    mayControlInternalArrangements := True
+    mayDetermineProceedings := True
+    mayControlProceedings := True
+    mayDetermineProcedures := True
+    mayControlProcedures := True
+  }
+  determinesInternalArrangements := True
+  controlsInternalArrangements := True
+  determinesProceedings := True
+  controlsProceedings := True
+  determinesProcedures := True
+  controlsProcedures := True
+
+theorem section70_1_a_all_six_internal_control_exercise_is_valid :
+    section70_1_a_all_six_internal_control_exercise_witness.authority.compliant ∧
+    section70_1_a_all_six_internal_control_exercise_witness.valid := by
+  constructor
+  · exact ⟨True.intro, True.intro, True.intro, True.intro, True.intro, True.intro⟩
+  · exact ⟨
+      (fun _ => True.intro),
+      (fun _ => True.intro),
+      (fun _ => True.intro),
+      (fun _ => True.intro),
+      (fun _ => True.intro),
+      (fun _ => True.intro)⟩
+
 
 theorem section70_1_a_internal_control_authority_is_not_compulsory_exercise :
     ∃ e : Section70InternalControlExercise,
