@@ -683,7 +683,13 @@ def main() -> None:
                 "section75_section76_bill_cannot_use_section75_route",
                 "section75_missing_ncop_referral_countermodel",
                 "section75_missing_ncop_referral_is_noncompliant",
-                "section75_reconsideration_takes_ncop_amendments_into_account",
+                "section75_reconsideration_follows_council_amendment_or_rejection",
+                "section75_rejected_bill_without_amendments_witness",
+                "section75_rejected_bill_without_amendments_is_compliant",
+                "section75_ignores_council_amendments_countermodel",
+                "section75_ignoring_council_amendments_is_invalid",
+                "section75_assent_after_discontinuance_countermodel",
+                "section75_discontinued_bill_cannot_be_submitted_for_assent",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 75(1) must exclude sections 74/76 routes and require NCOP referral")
