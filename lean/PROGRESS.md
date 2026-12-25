@@ -8557,3 +8557,6 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Added a countermodel proving that a lawful basis alone does not suffice: compulsion must also enforce a paragraph (a) summons or paragraph (b) reporting requirement. Retained the existing unauthorised-compulsion countermodel and person/institution-specific universal theorems.
 - Promoted all five numbered section 56 records (parent and paragraphs (a)–(d)) to MODELLED. Updated Chapter 4 audit, canonical coverage, remediation queue, validator guards, global coverage guard, generator and report. Exact identifier check is pending/next.
 - Expected inventory: 424 MODELLED / 1,196 PARTIAL / 80 UNASSESSED across 1,700 records; 360 MODELLED / 1,219 PARTIAL numbered clauses; Chapter 4 96 MODELLED / 224 PARTIAL across 320 audit rows; 1,195 PARTIAL remediation entries. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI is running.
+
+
+- Section 56 verification correction: the first audit run found the coverage generator still expected the previous Chapter 4 split (91/229), despite the clause audit and chapter validator correctly recording 96/224. Updated the generator's independent baseline to 96/224. All five section 56 audit rows' Lean declaration references now resolve. Rerun CI is in progress.
