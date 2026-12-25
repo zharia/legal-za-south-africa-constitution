@@ -784,3 +784,6 @@ The coverage-report and numbered-queue corrections passed their Python guards in
 
 
 - Section 75(2)(c) now proves that a passed tied question requires the presiding delegate's deciding vote; a tied vote recorded in favour without that casting vote is rejected. Audit/queue and validator updated. Code `f9c41f226a293b7cc01d3c922db26f4483ebfba0`; checker `f8b00e87bfd0744c2cb24d00fb3492cd42b4627e`; audit `ede6daafe740a11a130757b1c8f898cd03105acb`; queue `e2a565d9f4e50360129b74cba8c56e3322f0de55`. Exact-head CI pending.
+
+
+- Chapter 2 guard aligned with the new section 37(1)(b) clause-specific necessity model by adding clause path `37/1.2` to the clause-specific exception set. Checker `1d34282564560780b2524790c6bd8bccb236dcea`; exact-head CI pending.
