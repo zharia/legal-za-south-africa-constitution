@@ -8521,3 +8521,6 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 
 
 - Verification correction for section 53: the first build found that `by decide` could not synthesize decidability for the Prop-valued validity structures. Replaced the four concrete boundary proofs with explicit simplification of each validity predicate and witness. The numerical thresholds and propositions are unchanged; exact-head CI is pending.
+
+
+- Audit validation caught two stale declaration spellings in the section 53 source audit (the proofs themselves compiled). Corrected the parent and child audit references to the exact Lean identifiers and rechecked every section 53 Lean declaration reference against `Parliament.lean`; no missing references remain. Exact-head CI is pending.
