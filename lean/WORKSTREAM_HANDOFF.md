@@ -1225,3 +1225,10 @@ Section 49's four numbered records are now classified MODELLED. The model covers
 Workflow [7234](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51807272290) passed all 37 Lean targets. The audit, source register, queue, Chapter 4 guard, global guard, generator and report have now been synchronized; run the exact-head CI and confirm report reproducibility and queue parity before treating the promotion as verified.
 
 Expected baseline: 391 MODELLED / 1,229 PARTIAL / 80 UNASSESSED overall; 351 MODELLED / 1,228 PARTIAL numbered clauses; Chapter 4 63 MODELLED / 257 PARTIAL; 1,228 PARTIAL queue entries. All remain HISTORICAL_SOURCE_ONLY. Next: section 50.
+
+
+## Verified milestone — Section 49; active section 50 work
+
+Section 49's four numbered records are MODELLED at source-bounded scope. Exact-head workflow [7245](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51807726855) passed all 37 Lean targets, all chapter audits, Chapter 4's 320-row audit, coverage-report reproducibility and exact queue parity (1,228 PARTIAL).
+
+Section 50 is active. The model now includes a positive majority-after-three-years witness, a mandatory-dissolution omission countermodel, and a refined elapsed-time clock for the Acting President's 30-day vacancy trigger, with 29/30-day boundaries and an omission countermodel. A composite structure preserves the two routes separately. Workflow [7247](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51807893313) is pending. Keep all six section 50 audit records PARTIAL until the build passes and the audit machinery is updated.
