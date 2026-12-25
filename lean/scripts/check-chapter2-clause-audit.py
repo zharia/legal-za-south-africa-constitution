@@ -1172,6 +1172,8 @@ def main() -> None:
                 "Section35UniversalInformationLanguage.atPersonAndInformation",
                 "section35_4_universal_rule_instantiates_information_record",
                 "section35_4_required_information_must_be_understood",
+                "section35_4_unrequired_information_boundary_witness",
+                "section35_4_unrequired_information_is_outside_the_duty",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 35(4) must communicate every required item in an understood language")
