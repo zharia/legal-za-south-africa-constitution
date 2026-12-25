@@ -6242,6 +6242,78 @@ theorem section55_2_b_every_organ_of_state_must_be_under_oversight :
   simp [Section55AccountabilityAndOversight.compliant,
     section55_2_b_missing_organ_oversight_countermodel]
 
+/-- Positive witness: each enumerated legislative disposition is an
+available power when legislation is before the Assembly. -/
+def section55_1_a_all_legislative_options_witness :
+    Section55LegislativeDisposition where
+  exercisingLegislativePower := True
+  legislationBeforeAssembly := True
+  mayConsider := True
+  mayPass := True
+  mayAmend := True
+  mayReject := True
+
+theorem section55_1_a_all_legislative_options_are_available :
+    section55_1_a_all_legislative_options_witness.valid := by
+  simp [Section55LegislativeDisposition.valid,
+    section55_1_a_all_legislative_options_witness]
+
+/-- Positive witness: the Assembly may initiate or prepare a non-money
+Bill. This does not define or classify money Bills. -/
+def section55_1_b_non_money_initiative_witness :
+    Section55LegislativeInitiative where
+  mayInitiateOrPrepare := True
+  isMoneyBill := False
+
+theorem section55_1_b_non_money_initiative_is_permitted :
+    section55_1_b_non_money_initiative_witness.valid := by
+  simp [Section55LegislativeInitiative.valid,
+    section55_1_b_non_money_initiative_witness]
+
+/-- Countermodel: the section 55(1)(b) initiative power cannot be
+exercised for a money Bill. -/
+def section55_1_b_money_bill_initiative_countermodel :
+    Section55LegislativeInitiative where
+  mayInitiateOrPrepare := True
+  isMoneyBill := True
+
+theorem section55_1_b_money_bill_initiative_is_excluded :
+    ¬ section55_1_b_money_bill_initiative_countermodel.valid := by
+  simp [Section55LegislativeInitiative.valid,
+    section55_1_b_money_bill_initiative_countermodel]
+
+/-- Positive witness for the express oversight scope in section 55(2)(b):
+national executive authority, implementation of legislation and organs
+of state are represented as distinct required oversight objects. -/
+def section55_2_b_oversight_scope_witness :
+    Section55OversightScope where
+  mustMaintainOversight := True
+  nationalExecutiveAuthority := True
+  includesImplementationOfLegislation := True
+  anyOrganOfState := True
+
+theorem section55_2_b_all_express_oversight_objects_are_included :
+    section55_2_b_oversight_scope_witness.valid := by
+  simp [Section55OversightScope.valid,
+    section55_2_b_oversight_scope_witness]
+
+/-- Positive universal witness for the mandatory accountability and
+oversight duties. The domains are open types, not a closed list of
+institutions. -/
+def section55_universal_compliant_witness :
+    Section55AccountabilityAndOversight Unit Unit where
+  mustProvideAccountabilityMechanisms := True
+  nationalExecutiveOrganAccountable := fun _ => True
+  mustMaintainOversight := True
+  nationalExecutiveAuthorityUnderOversight := True
+  oversightIncludesImplementationOfLegislation := True
+  organOfStateUnderOversight := fun _ => True
+
+theorem section55_universal_compliant_witness_is_compliant :
+    section55_universal_compliant_witness.compliant := by
+  simp [Section55AccountabilityAndOversight.compliant,
+    section55_universal_compliant_witness]
+
 structure Section56Summons where
   assemblyOrCommittee : Prop
   anyPerson : Prop
