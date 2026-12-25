@@ -907,3 +907,8 @@ Current inventory: 241 MODELLED / 1,379 PARTIAL / 80 UNASSESSED across 1,700 cla
 ## Next tranche — Section 35(1)(a) and (c)
 
 Section 35(1)(a) and (c) are now MODELLED at source-bounded scope. The arrested-stage silence right has a direct universal projection and an explicit theorem that no compliant model can omit it. The compelled-confession/admission rule is indexed to evidential usability, with a prohibited-case countermodel and a positive boundary witness for non-usable statements. The Chapter 2 audit, source register, remediation queue, classification guards and coverage narrative have been synchronized. Current baseline: 243 MODELLED / 1,377 PARTIAL / 80 UNASSESSED overall; 203 MODELLED / 1,376 PARTIAL numbered clauses; Chapter 2 174 MODELLED / 65 PARTIAL. Run exact-head CI.
+
+
+## Audit reconciliation — 25 December 2026
+
+The Chapter 2 audit TSV currently contains 239 rows: 174 MODELLED and 65 PARTIAL. A previous checker summary printed 172/67 despite the TSV and progress inventory recording 174/65. The checker summary is corrected; verify exact-head CI before treating the summary as validated. Do not alter substantive classifications merely to fit a stale summary. Overall recorded inventory: 243 MODELLED / 1,377 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; numbered clauses 203 MODELLED / 1,376 PARTIAL; remediation queue 1,376 entries.
