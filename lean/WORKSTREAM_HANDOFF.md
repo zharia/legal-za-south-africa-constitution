@@ -1441,3 +1441,6 @@ Exact-head workflow [7486](https://github.com/zharia/legal-za-south-africa-const
 The ordinary NCOP decision rule now has an exact five-of-nine positive witness, alongside the four-of-nine countermodel. Each of the nine provinces casts one vote through its delegation head. The model preserves the separate constitutional-exception branch and does not apply the ordinary threshold where another constitutional rule governs.
 
 Expected totals: Chapter 4 137 MODELLED / 183 PARTIAL across 320 numbered clauses; global 465 MODELLED / 1,155 PARTIAL / 80 UNASSESSED; remediation queue 1154. Exact-head CI pending. All remain HISTORICAL_SOURCE_ONLY.
+
+
+CI follow-up: the five-of-nine witness initially left the finite list's `Nodup` fact and the computed threshold inequality unsolved. Both proof scripts have been strengthened (range nodup simplification and arithmetic normalisation). Section 65(2) now also has a positive universal witness for a uniform Act of Parliament conferral procedure. Exact-head CI remains outstanding.
