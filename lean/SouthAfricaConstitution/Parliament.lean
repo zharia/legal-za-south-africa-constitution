@@ -8482,6 +8482,42 @@ theorem section66_2_nonexercise_of_attendance_power_is_compliant :
   simp [Section66UniversalAttendancePower.compliant,
     section66_2_no_requirement_countermodel]
 
+/-- Positive witness: the Council may require a covered Cabinet member
+to attend a Council meeting. -/
+def section66_2_valid_attendance_requirement_witness :
+    Section66UniversalAttendancePower Unit where
+  isCabinetMember := fun _ => True
+  isDeputyMinister := fun _ => False
+  isNationalExecutiveOfficial := fun _ => False
+  isProvincialExecutiveOfficial := fun _ => False
+  councilMeeting := fun _ => True
+  councilCommitteeMeeting := fun _ => False
+  mayRequireAttendance := fun _ => True
+  attendanceRequired := fun _ => True
+
+theorem section66_2_valid_attendance_requirement_is_compliant :
+    section66_2_valid_attendance_requirement_witness.compliant := by
+  simp [Section66UniversalAttendancePower.compliant,
+    section66_2_valid_attendance_requirement_witness]
+
+/-- Countermodel: an attendance requirement at neither a Council nor
+a Council-committee meeting is outside section 66(2). -/
+def section66_2_nonmeeting_requirement_countermodel :
+    Section66UniversalAttendancePower Unit where
+  isCabinetMember := fun _ => True
+  isDeputyMinister := fun _ => False
+  isNationalExecutiveOfficial := fun _ => False
+  isProvincialExecutiveOfficial := fun _ => False
+  councilMeeting := fun _ => False
+  councilCommitteeMeeting := fun _ => False
+  mayRequireAttendance := fun _ => True
+  attendanceRequired := fun _ => True
+
+theorem section66_2_nonmeeting_requirement_is_invalid :
+    ¬ section66_2_nonmeeting_requirement_countermodel.compliant := by
+  simp [Section66UniversalAttendancePower.compliant,
+    section66_2_nonmeeting_requirement_countermodel]
+
 /-- Section 67: the maximum of ten representatives, their part-time
 status and designation, and the non-voting rule apply across the complete
 represented set. The permission is conditioned on necessity; no duty to
