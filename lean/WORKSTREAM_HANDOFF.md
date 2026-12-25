@@ -736,3 +736,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 82 build exposed a duplicate `section82_signed_copy_is_conclusive_evidence` theorem; removed the duplicate and retained the existing canonical theorem. New countermodels remain. Corrective commit `7404123f5d6abb4f2605659963e496342d38163f`; exact-head CI pending.
+
+
+- Global clause-coverage guard corrected: sections 67, 81 and 82 are three separately audited unnumbered operative-text records, not numbered clause spans. The checker now excludes precisely those three from the 1,579 numbered-clause count and asserts that each remains present exactly once. U032/U033 remain in the unnumbered register. Commit `9a614b9ebe87368a68fd8468c4b84b02a64c68d7`; exact-head CI pending.
