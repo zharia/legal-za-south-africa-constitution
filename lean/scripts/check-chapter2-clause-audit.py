@@ -84,7 +84,7 @@ def main() -> None:
                 or (row["section"] == "16" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4", "2", "2.1", "2.2", "2.3"})
                 or (row["section"] == "19" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "2", "3", "3.1", "3.2"})
                 or (row["section"] == "21" and row["clause_path"] in {"1", "2", "3", "4"})
-                or (row["section"] == "37" and row["clause_path"] in {"1", "1.1", "1.2", "6", "8"})
+                or (row["section"] == "37" and row["clause_path"] in {"1", "1.1", "1.2", "2.1", "2.2", "6", "8"})
                 or (row["section"] == "38" and row["clause_path"] == "1")
                 or (row["section"] == "39" and row["clause_path"] == "3")
                 or (row["section"] == "23" and row["clause_path"] in {"1", "2", "2.1", "2.2", "2.3", "3", "3.1", "3.2", "4", "4.1", "4.2", "4.3", "5", "6"})
@@ -299,15 +299,40 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 37(1)(b) must enforce necessity as an independent cumulative condition")
+        if row["section"] == "37" and row["clause_path"] == "2.1":
+            required = {
+                "Section37UniversalEmergencyDeclarations",
+                "Section37UniversalEmergencyDeclarations.compliant",
+                "Section37EmergencyMeasureTemporalScope",
+                "Section37EmergencyMeasureTemporalScope.compliant",
+                "section37_2_a_every_actual_declaration_is_prospective",
+                "section37_2_a_every_consequential_measure_is_prospective",
+                "section37_2_retrospective_declaration_countermodel",
+                "section37_2_retrospective_declaration_is_invalid",
+                "section37_2_retrospective_measure_countermodel",
+                "section37_2_retrospective_consequential_measure_is_invalid",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(2)(a) must require prospective operation for declarations and consequential measures")
         if row["section"] == "37" and row["clause_path"] == "2.2":
             required = {
+                "Section37UniversalEmergencyDeclarations",
+                "Section37UniversalEmergencyDeclarations.compliant",
+                "Section37EmergencyMeasureTemporalScope",
+                "Section37EmergencyMeasureTemporalScope.compliant",
                 "Section37UniversalEmergencyExtensions",
                 "Section37UniversalEmergencyExtensions.compliant",
+                "section37_2_b_every_actual_declaration_is_within_21_days",
+                "section37_2_b_every_consequential_measure_has_duration_or_extension_coverage",
+                "section37_2_over_21_day_declaration_countermodel",
+                "section37_2_over_21_day_declaration_is_invalid",
+                "section37_2_over_21_days_without_extension_countermodel",
+                "section37_2_measure_over_21_days_requires_extension",
                 "section37_2_every_actual_extension_meets_all_conditions",
                 "section37_2_first_extension_requires_majority_vote",
             }
             if not required.issubset(set(declarations)):
-                fail(f"line {number}: section 37(2)(b) must universally constrain actual Assembly extensions")
+                fail(f"line {number}: section 37(2)(b) must constrain declarations, measures and each Assembly extension")
         if row["section"] == "37" and row["clause_path"] == "2":
             required = {
                 "Section37EmergencyMeasureTemporalScope",
