@@ -7884,7 +7884,12 @@ theorem section75_missing_ncop_referral_is_noncompliant :
 constitutional/statutory subjects, as well as specified financial Bills. -/
 structure Section76Applicability where
   schedule4FunctionalAreaBill : Prop
-  legislationUnderSection65_2_163_182_195_196_or_197 : Prop
+  legislationUnderSection65_2 : Prop
+  legislationUnderSection163 : Prop
+  legislationUnderSection182 : Prop
+  legislationUnderSection195_3_or_4 : Prop
+  legislationUnderSection196 : Prop
+  legislationUnderSection197 : Prop
   legislationUnderSection44_2_or_220_3 : Prop
   chapter13BillAffectingProvincialFinancialInterests : Prop
   legislationUnderSection42_6 : Prop
@@ -7893,15 +7898,62 @@ structure Section76Applicability where
 def Section76Applicability.required (a : Section76Applicability) : Prop :=
   ¬ a.billIsMoneyBill ∧
   (a.schedule4FunctionalAreaBill ∨
-    a.legislationUnderSection65_2_163_182_195_196_or_197 ∨
+    a.legislationUnderSection65_2 ∨
+    a.legislationUnderSection163 ∨
+    a.legislationUnderSection182 ∨
+    a.legislationUnderSection195_3_or_4 ∨
+    a.legislationUnderSection196 ∨
+    a.legislationUnderSection197 ∨
     a.legislationUnderSection44_2_or_220_3 ∨
     a.chapter13BillAffectingProvincialFinancialInterests ∨
     a.legislationUnderSection42_6)
 
+theorem section76_3_schedule4_bill_uses_provincial_bill_procedure
+    (a : Section76Applicability) (hNotMoney : ¬ a.billIsMoneyBill)
+    (hSchedule4 : a.schedule4FunctionalAreaBill) : a.required := by
+  exact ⟨hNotMoney, Or.inl hSchedule4⟩
+
+theorem section76_3_section65_2_bill_uses_provincial_bill_procedure
+    (a : Section76Applicability) (hNotMoney : ¬ a.billIsMoneyBill)
+    (hSection65 : a.legislationUnderSection65_2) : a.required := by
+  exact ⟨hNotMoney, Or.inr (Or.inl hSection65)⟩
+
+theorem section76_3_section163_bill_uses_provincial_bill_procedure
+    (a : Section76Applicability) (hNotMoney : ¬ a.billIsMoneyBill)
+    (hSection163 : a.legislationUnderSection163) : a.required := by
+  exact ⟨hNotMoney, Or.inr (Or.inr (Or.inl hSection163))⟩
+
+theorem section76_3_section182_bill_uses_provincial_bill_procedure
+    (a : Section76Applicability) (hNotMoney : ¬ a.billIsMoneyBill)
+    (hSection182 : a.legislationUnderSection182) : a.required := by
+  exact ⟨hNotMoney, Or.inr (Or.inr (Or.inr (Or.inl hSection182)))⟩
+
+theorem section76_3_section195_bill_uses_provincial_bill_procedure
+    (a : Section76Applicability) (hNotMoney : ¬ a.billIsMoneyBill)
+    (hSection195 : a.legislationUnderSection195_3_or_4) : a.required := by
+  exact ⟨hNotMoney, Or.inr (Or.inr (Or.inr (Or.inr (Or.inl hSection195))))⟩
+
+theorem section76_3_section196_bill_uses_provincial_bill_procedure
+    (a : Section76Applicability) (hNotMoney : ¬ a.billIsMoneyBill)
+    (hSection196 : a.legislationUnderSection196) : a.required := by
+  exact ⟨hNotMoney, Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl hSection196)))))⟩
+
+theorem section76_3_section197_bill_uses_provincial_bill_procedure
+    (a : Section76Applicability) (hNotMoney : ¬ a.billIsMoneyBill)
+    (hSection197 : a.legislationUnderSection197) : a.required := by
+  exact ⟨hNotMoney, Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl hSection197))))))⟩
+
+theorem section76_4_a_bill_uses_provincial_bill_procedure
+    (a : Section76Applicability) (hNotMoney : ¬ a.billIsMoneyBill)
+    (hListedLegislation : a.legislationUnderSection44_2_or_220_3) :
+    a.required := by
+  exact ⟨hNotMoney,
+    Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
+      (Or.inr (Or.inl hListedLegislation)))))))⟩
+
 /-- Section 76(4)(b), as substituted by the Eleventh Amendment: a Chapter 13
 Bill is routed through section 76 where it includes any provision affecting
-the financial interests of the provincial sphere. Money Bills remain outside
-this route. -/
+the financial interests of the provincial sphere. -/
 theorem section76_chapter13_bill_with_provincial_financial_provision_uses_section76
     (a : Section76Applicability)
     (hNotMoneyBill : ¬ a.billIsMoneyBill)
@@ -7909,7 +7961,156 @@ theorem section76_chapter13_bill_with_provincial_financial_provision_uses_sectio
       a.chapter13BillAffectingProvincialFinancialInterests) :
     a.required := by
   exact ⟨hNotMoneyBill,
-    Or.inr (Or.inr (Or.inr (Or.inl hAffectsProvincialFinancialInterests)))⟩
+    Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
+      (Or.inr (Or.inr (Or.inl hAffectsProvincialFinancialInterests))))))))⟩
+
+theorem section76_5_section42_6_bill_uses_subsection_one
+    (a : Section76Applicability) (hNotMoney : ¬ a.billIsMoneyBill)
+    (hSection42_6 : a.legislationUnderSection42_6) : a.required := by
+  exact ⟨hNotMoney,
+    Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
+      (Or.inr (Or.inr (Or.inr hSection42_6))))))))⟩
+
+/-- Money Bills are excluded from section 76 even if they fall within a
+Schedule 4 functional area or another listed subject-matter trigger. -/
+def section76_money_bill_exclusion_countermodel : Section76Applicability where
+  schedule4FunctionalAreaBill := True
+  legislationUnderSection65_2 := False
+  legislationUnderSection163 := False
+  legislationUnderSection182 := False
+  legislationUnderSection195_3_or_4 := False
+  legislationUnderSection196 := False
+  legislationUnderSection197 := False
+  legislationUnderSection44_2_or_220_3 := False
+  chapter13BillAffectingProvincialFinancialInterests := False
+  legislationUnderSection42_6 := False
+  billIsMoneyBill := True
+
+theorem section76_money_bill_is_excluded_even_if_schedule4 :
+    ¬ section76_money_bill_exclusion_countermodel.required := by
+  simp [Section76Applicability.required,
+    section76_money_bill_exclusion_countermodel]
+
+/-- A Chapter 13 Bill with no provision affecting provincial financial
+interests does not trigger section 76(4)(b) by that paragraph alone. -/
+def section76_chapter13_nonfinancial_bill_countermodel : Section76Applicability where
+  schedule4FunctionalAreaBill := False
+  legislationUnderSection65_2 := False
+  legislationUnderSection163 := False
+  legislationUnderSection182 := False
+  legislationUnderSection195_3_or_4 := False
+  legislationUnderSection196 := False
+  legislationUnderSection197 := False
+  legislationUnderSection44_2_or_220_3 := False
+  chapter13BillAffectingProvincialFinancialInterests := False
+  legislationUnderSection42_6 := False
+  billIsMoneyBill := False
+
+theorem section76_chapter13_nonfinancial_bill_does_not_trigger_76_4_b :
+    ¬ section76_chapter13_nonfinancial_bill_countermodel.required := by
+  simp [Section76Applicability.required,
+    section76_chapter13_nonfinancial_bill_countermodel]
+
+/-- The section 42(6) Bill route is subject to the section 76(1) procedure;
+the distinct voting modifications are modelled below. -/
+inductive Section76MediationAssemblyRoute where
+  | subsection1_g_or_h
+  | subsection1_e_i_or_j
+  deriving DecidableEq, Repr
+
+structure Section76ConstitutionalOfficeBearerVote where
+  billEnvisagedInSection42_6 : Prop
+  assemblyBillPassedOnInitialVote : Prop
+  initialVotesFor : Nat
+  initialTotalMembers : Nat
+  mediationCommitteeRoute : Section76MediationAssemblyRoute
+  assemblyBillPassedAfterMediationReferral : Prop
+  mediationVotesFor : Nat
+  mediationTotalMembers : Nat
+
+def Section76ConstitutionalOfficeBearerVote.valid
+    (v : Section76ConstitutionalOfficeBearerVote) : Prop :=
+  (v.billEnvisagedInSection42_6 ∧ v.assemblyBillPassedOnInitialVote →
+    2 * v.initialVotesFor > v.initialTotalMembers) ∧
+  (v.billEnvisagedInSection42_6 ∧ v.assemblyBillPassedAfterMediationReferral →
+    match v.mediationCommitteeRoute with
+    | .subsection1_g_or_h =>
+        2 * v.mediationVotesFor > v.mediationTotalMembers
+    | .subsection1_e_i_or_j =>
+        3 * v.mediationVotesFor ≥ 2 * v.mediationTotalMembers)
+
+theorem section76_5_section42_6_initial_passage_requires_member_majority
+    (v : Section76ConstitutionalOfficeBearerVote) (h : v.valid)
+    (hCovered : v.billEnvisagedInSection42_6)
+    (hPassed : v.assemblyBillPassedOnInitialVote) :
+    2 * v.initialVotesFor > v.initialTotalMembers :=
+  h.1 ⟨hCovered, hPassed⟩
+
+theorem section76_5_g_h_mediation_passage_requires_member_majority
+    (v : Section76ConstitutionalOfficeBearerVote) (h : v.valid)
+    (hCovered : v.billEnvisagedInSection42_6)
+    (hPassed : v.assemblyBillPassedAfterMediationReferral)
+    (hRoute : v.mediationCommitteeRoute = .subsection1_g_or_h) :
+    2 * v.mediationVotesFor > v.mediationTotalMembers := by
+  rw [hRoute] at h
+  exact h.2 ⟨hCovered, hPassed⟩
+
+theorem section76_5_e_i_j_mediation_passage_requires_two_thirds
+    (v : Section76ConstitutionalOfficeBearerVote) (h : v.valid)
+    (hCovered : v.billEnvisagedInSection42_6)
+    (hPassed : v.assemblyBillPassedAfterMediationReferral)
+    (hRoute : v.mediationCommitteeRoute = .subsection1_e_i_or_j) :
+    3 * v.mediationVotesFor ≥ 2 * v.mediationTotalMembers := by
+  rw [hRoute] at h
+  exact h.2 ⟨hCovered, hPassed⟩
+
+def section76_5_initial_bare_majority_countermodel :
+    Section76ConstitutionalOfficeBearerVote where
+  billEnvisagedInSection42_6 := True
+  assemblyBillPassedOnInitialVote := True
+  initialVotesFor := 5
+  initialTotalMembers := 10
+  mediationCommitteeRoute := .subsection1_g_or_h
+  assemblyBillPassedAfterMediationReferral := False
+  mediationVotesFor := 0
+  mediationTotalMembers := 10
+
+theorem section76_5_initial_passage_without_majority_is_invalid :
+    ¬ section76_5_initial_bare_majority_countermodel.valid := by
+  norm_num [Section76ConstitutionalOfficeBearerVote.valid,
+    section76_5_initial_bare_majority_countermodel]
+
+def section76_5_g_h_mediation_bare_majority_countermodel :
+    Section76ConstitutionalOfficeBearerVote where
+  billEnvisagedInSection42_6 := True
+  assemblyBillPassedOnInitialVote := False
+  initialVotesFor := 0
+  initialTotalMembers := 10
+  mediationCommitteeRoute := .subsection1_g_or_h
+  assemblyBillPassedAfterMediationReferral := True
+  mediationVotesFor := 5
+  mediationTotalMembers := 10
+
+theorem section76_5_g_h_mediation_without_majority_is_invalid :
+    ¬ section76_5_g_h_mediation_bare_majority_countermodel.valid := by
+  norm_num [Section76ConstitutionalOfficeBearerVote.valid,
+    section76_5_g_h_mediation_bare_majority_countermodel]
+
+def section76_5_e_i_j_mediation_below_two_thirds_countermodel :
+    Section76ConstitutionalOfficeBearerVote where
+  billEnvisagedInSection42_6 := True
+  assemblyBillPassedOnInitialVote := False
+  initialVotesFor := 0
+  initialTotalMembers := 10
+  mediationCommitteeRoute := .subsection1_e_i_or_j
+  assemblyBillPassedAfterMediationReferral := True
+  mediationVotesFor := 6
+  mediationTotalMembers := 10
+
+theorem section76_5_e_i_j_mediation_below_two_thirds_is_invalid :
+    ¬ section76_5_e_i_j_mediation_below_two_thirds_countermodel.valid := by
+  norm_num [Section76ConstitutionalOfficeBearerVote.valid,
+    section76_5_e_i_j_mediation_below_two_thirds_countermodel]
 
 /-- Section 76 mediation outcomes and the distinct Assembly-originated
 two-thirds fallback versus the NCOP-originated lapse rule. -/
