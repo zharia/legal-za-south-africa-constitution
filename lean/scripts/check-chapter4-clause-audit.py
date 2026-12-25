@@ -324,7 +324,7 @@ def main() -> None:
                 "section63_1_council_has_sitting_calendar_discretion",
                 "section63_1_no_schedule_determination_countermodel",
                 "section63_1_non_exercise_of_discretion_is_compliant",
-                "section63_1_authorised_schedule_exercise_witness",
+                "section63_1_sitting_schedule_exercise_witness",
                 "section63_1_authorised_schedule_exercise_is_valid",
                 "section63_1_unauthorised_calendar_exercise_countermodel",
                 "section63_1_unauthorised_calendar_exercise_is_invalid",
