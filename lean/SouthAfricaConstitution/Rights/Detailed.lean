@@ -5737,6 +5737,24 @@ theorem section35_1_b_every_arrested_person_receives_prompt_complete_notice
       n.informedPromptly person :=
   h person hArrested
 
+/-- Section 35(1)(b)(i): the silence-right notice is a distinct mandatory
+content element for every arrested person. -/
+theorem section35_1_b_i_every_arrested_person_is_informed_of_silence_right
+    {Person : Type} (n : Section35ArrestedSilenceNotice Person)
+    (h : n.compliant) (person : Person)
+    (hArrested : n.arrestedForAllegedOffence person) :
+    n.informedOfRightToSilence person :=
+  (h person hArrested).1
+
+/-- Section 35(1)(b)(ii): notice of the consequences of silence is a
+separate mandatory content element for every arrested person. -/
+theorem section35_1_b_ii_every_arrested_person_is_informed_of_consequences
+    {Person : Type} (n : Section35ArrestedSilenceNotice Person)
+    (h : n.compliant) (person : Person)
+    (hArrested : n.arrestedForAllegedOffence person) :
+    n.informedOfConsequencesOfSilence person :=
+  (h person hArrested).2.1
+
 def section35_1_b_missing_silence_right_notice_countermodel :
     Section35ArrestedSilenceNotice Unit where
   arrestedForAllegedOffence := fun _ => True
