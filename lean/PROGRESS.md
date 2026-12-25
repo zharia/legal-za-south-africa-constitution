@@ -7623,3 +7623,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added separate countermodels proving that a money Bill and a Bill providing for section 214 legislation cannot be introduced in the NCOP, even where each is otherwise marked as a section 76(3) Bill. This makes both express exclusions independently falsifiable instead of relying solely on the positive eligibility implication.
 - Updated the section 73(3) audit and queue row and strengthened the Chapter 4 checker to require both negative proof anchors. The exact classification of money Bills, section 214 Bills and section 76(3) Bills remains an external legal/evidential input.
 - Code commit: `fab1abb3ae4b74b5532779c76f06ad1a43b1a803`; checker `421adc2b9667c769cb8909a82074973dc4635213`; audit `4a78ec1e69f026f71344655616d7c07170213cad`; queue `1b88f2bcc91621ff2cc9a80360e9dd806bbf0ade`. Exact-head CI pending.
+
+
+## Section 76 audit declaration-anchor correction
+
+- Exact-head CI reached the Chapter 4 audit and found that the new queue/audit/checker referred to a qualified structure-field name that does not exist as a standalone Lean declaration. The field itself exists and is used in the model; corrected the audit/checker anchor to the actual field identifier, without changing the formal rule.
+- Audit `e2471daae4606cbe025510adf516f49bcb01f3ed`; queue `ec9dd9411e65a35cc25e3feb45a224993f3c6172`; checker `4b2f2629e15996ddb7ad8dcd9a484876ddaf2f5a`. Exact-head CI pending.
