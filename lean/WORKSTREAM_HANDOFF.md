@@ -787,3 +787,6 @@ The coverage-report and numbered-queue corrections passed their Python guards in
 
 
 - Chapter 2 guard aligned with the new section 37(1)(b) clause-specific necessity model by adding clause path `37/1.2` to the clause-specific exception set. Checker `1d34282564560780b2524790c6bd8bccb236dcea`; exact-head CI pending.
+
+
+- Section 37(1)(b) audit coverage corrected from PARTIAL to MODELLED because its necessity predicate, universal projection and countermodel are present. The evidential necessity standard remains external. Queue synchronisation `c39c1247229fe51f47b436ea1c4b978b5c629272`; exact-head CI pending.
