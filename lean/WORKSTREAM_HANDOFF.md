@@ -640,3 +640,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 37(2): universal measure-indexed prospectivity and 21-day limit now cover every consequential measure, subject to a valid Assembly extension. Separate retrospective and over-21-day countermodels added; audit/queue/checker updated. Code `3d381ec3f57c87aae413013d84fdce1bdb716d2a`; audit `73742713a7f045ce5cae4f547a3897083107e7ea`; queue `120791d182d58bd2cda6ba817e49508fae9c59ae`; checker `53000708f5e8eb8a6fb3204c6272b937e83d3d0f`. Exact-head CI pending.
+
+
+- Section 37(1)–(2): universal event-indexed models now constrain every actual emergency declaration and every Assembly extension; added countermodels for absence of statutory authority and a first extension without a majority. Audit/queue/checker updated. Code `24e5f964dcfb50329a49abbdf47ea5d19ae6d5c4`; audit `37440aa3c82f8255911d6ae09b148a5490fe4dc0`; queue `655eed33e07980496cdd0ec4e3a86a88fa23f859`; checker `fd89c7117fa0fc352fadf0a043d5ae2b43945f43`. Exact-head CI pending.
