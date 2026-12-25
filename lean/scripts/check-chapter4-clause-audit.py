@@ -35,18 +35,6 @@ def main() -> None:
     ]
     unnumbered_audit = [
         row for row in audit
-        if row["section"] == "66" and row["clause_path"] == "2":
-            required = {
-                "Section66UniversalAttendancePower",
-                "Section66UniversalAttendancePower.compliant",
-                "section66_2_every_listed_actor_and_venue_is_within_attendance_power",
-                "section66_2_unnamed_actor_requirement_countermodel",
-                "section66_2_unnamed_actor_cannot_be_required",
-                "section66_2_no_requirement_countermodel",
-                "section66_2_nonexercise_of_attendance_power_is_compliant",
-            }
-            if not required.issubset(set(declarations)):
-                fail(f"line {line}: section 66(2) must preserve the discretionary power and constrain every actual attendance requirement")
         if row["section"] == "67" and row["clause_path"] == "1"
         and row["source_line_start"] == "295" and row["source_line_end"] == "295"
     ]
@@ -79,6 +67,13 @@ def main() -> None:
                 "Section67UniversalLocalGovernmentParticipation.compliant",
                 "section67_every_designated_representative_is_part_time_and_non_voting",
                 "section67_total_representatives_never_exceed_ten",
+                "Section67ParticipationExercise",
+                "Section67ParticipationExercise.compliant",
+                "section67_actual_participation_requires_necessity",
+                "section67_participation_without_necessity_countermodel",
+                "section67_participation_without_necessity_is_noncompliant",
+                "section67_no_participation_countermodel",
+                "section67_nonexercise_of_participation_is_compliant",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 67 must universally enforce its cap, designation and non-voting rule")
@@ -110,6 +105,18 @@ def main() -> None:
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
             fail(f"line {line}: operative rule and limitations are mandatory")
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
+        if row["section"] == "66" and row["clause_path"] == "2":
+            required = {
+                "Section66UniversalAttendancePower",
+                "Section66UniversalAttendancePower.compliant",
+                "section66_2_every_listed_actor_and_venue_is_within_attendance_power",
+                "section66_2_unnamed_actor_requirement_countermodel",
+                "section66_2_unnamed_actor_cannot_be_required",
+                "section66_2_no_requirement_countermodel",
+                "section66_2_nonexercise_of_attendance_power_is_compliant",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 66(2) must preserve the discretionary power and constrain every actual attendance requirement")
         if row["section"] == "52" and row["clause_path"] == "4":
             required = {
                 "Section52RemovalOfPresidingOfficer",
