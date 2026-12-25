@@ -1403,7 +1403,7 @@ def main() -> None:
             fail(f"line {number}: must disclose clause-specific semantic gap")
     if seen != set(index_by_span):
         fail("audit does not cover the exact Chapter 2 source-index set")
-    print("Validated all 239 Chapter 2 source records: 201 MODELLED, 38 PARTIAL; all HISTORICAL_SOURCE_ONLY.")
+    print("Validated all 239 Chapter 2 source records: 202 MODELLED, 37 PARTIAL; all HISTORICAL_SOURCE_ONLY.")
 
 
 if __name__ == "__main__":
