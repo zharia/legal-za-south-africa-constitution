@@ -1471,3 +1471,10 @@ Current inventory: Chapter 4 142 MODELLED / 178 PARTIAL; global 470 MODELLED / 1
 
 
 Section 67's unnumbered operative text now has a positive necessity-qualified participation witness and a separate voting countermodel, with the audit row and guard updated. Its PARTIAL classification is intentionally retained because the record is an unnumbered source span; it is excluded from the 320 numbered-clause count.
+
+
+## Active tranche — Section 68(1)(a)–(b)
+
+The five Council consideration powers now each have an independent omission countermodel and a positive witness. The initiation/preparation model has positive witnesses for both statutory routes and separate countermodels for money-Bill initiation and preparation. Sections 68(1)(a) and (b) are now MODELLED.
+
+Current inventory: Chapter 4 144 MODELLED / 176 PARTIAL; global 472 MODELLED / 1,148 PARTIAL / 80 UNASSESSED; 1147 PARTIAL remediation entries. Section 67's unnumbered participation text has also gained positive and negative witnesses, but remains PARTIAL under the unnumbered-span policy. Exact-head CI pending; HISTORICAL_SOURCE_ONLY.
