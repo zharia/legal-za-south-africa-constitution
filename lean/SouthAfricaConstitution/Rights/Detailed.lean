@@ -5712,6 +5712,16 @@ theorem section35_1_a_every_arrested_person_has_right_to_remain_silent
   section35_every_arrested_person_has_each_arrest_right rights person hArrested
     .arrestedRightToSilence (by decide)
 
+/-- A compliant arrested-person rights model cannot omit the distinct
+section 35(1)(a) silence guarantee. -/
+theorem section35_1_a_silence_right_cannot_be_omitted
+    {Person : Type} (rights : Section35UniversalProceduralRights Person)
+    (person : Person) (hArrested : rights.arrestedForAllegedOffence person)
+    (hOmitted : ¬ rights.arrestedPersonRight .arrestedRightToSilence person) :
+    False :=
+  hOmitted (section35_1_a_every_arrested_person_has_right_to_remain_silent
+    rights person hArrested)
+
 /-- Section 35(1)(b): notice has three independent dimensions. An arrested
 person must be informed of the silence right, its consequences, and receive
 that information promptly. -/
