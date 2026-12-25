@@ -8022,3 +8022,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Synchronized the Chapter 2 audit, clause coverage register, remediation queue, Chapter 2 classifier, global coverage guard, coverage generator and generated report.
 - New inventory: 244 MODELLED, 1,376 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 204 MODELLED and 1,375 PARTIAL across 1,579 numbered clauses; 1,375 numbered remediation entries. Chapter 2: 175 MODELLED and 64 PARTIAL across 239 source records.
 - Exact-head CI is required to verify the updated model inventory and reproducible report.
+
+
+## 25 December 2026 — Section 35(1)(f): pre-trial release
+
+- Promoted section 35(1)(f) to MODELLED at source-bounded clause scope. The Lean structure preserves two independent duties for every person arrested for an alleged offence: release where the interests of justice permit it, and reasonableness of every condition actually imposed on release.
+- The model does not collapse the two limbs. One countermodel rejects detention where the interests-of-justice release trigger is true; another rejects an unreasonable condition even where release itself is not required. The corresponding theorems project each duty independently.
+- The interests-of-justice standard, permissible conditions, bail procedure, evidential assessment, remedies and fact-specific application remain external legal inputs. The formalisation does not decide a bail outcome.
+- Synchronized the Chapter 2 audit, source register, remediation queue, Chapter 2 classification guard, global coverage guard, coverage generator and generated report.
+- New inventory: 245 MODELLED, 1,375 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 205 MODELLED and 1,374 PARTIAL across 1,579 numbered clauses; 1,374 numbered remediation entries. Chapter 2: 176 MODELLED and 63 PARTIAL across 239 source records.
+- Exact-head CI is required to verify the updated build and generated report.
