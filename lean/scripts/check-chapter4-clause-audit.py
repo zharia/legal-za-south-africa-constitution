@@ -573,6 +573,11 @@ def main() -> None:
                 "section72_1_b_refusal_or_removal_requires_appropriateness",
                 "section72_1_b_unreasonable_access_measure_countermodel",
                 "section72_1_b_removal_without_appropriateness_is_invalid",
+                "Section72AccessMeasureExercise",
+                "Section72AccessMeasureExercise.valid",
+                "section72_1_b_access_measure_is_permissive",
+                "section72_1_b_no_access_measure_countermodel",
+                "section72_1_b_non_exercise_of_access_power_is_compliant",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 72(1) must universally cover process duties and constrain access measures")
