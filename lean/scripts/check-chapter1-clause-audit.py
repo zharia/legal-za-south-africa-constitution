@@ -78,7 +78,7 @@ def main() -> None:
             "MODELLED"
             if (key[0] == "1" and 19 <= start <= 23)
             or (key[0] == "3" and 32 <= start <= 36)
-            or (key[0] == "6" and start == 48)
+            or (key[0] == "6" and start in {48, 49})
             else "PARTIAL"
         )
         if row["coverage_class"] != expected_class:
@@ -197,6 +197,12 @@ def main() -> None:
                 "section6_2_discharge_targets_every_indigenous_language",
                 "section6_2_discharge_preserves_both_stated_ends",
                 "section6_2_advancement_duty_covers_each_indigenous_language",
+                "section6_2_omits_practical_measures_for_one_language",
+                "section6_2_practical_measures_cannot_be_omitted",
+                "section6_2_omits_positive_measures_for_one_language",
+                "section6_2_positive_measures_cannot_be_omitted",
+                "section6_2_omits_status_elevation_for_one_language",
+                "section6_2_status_elevation_cannot_be_omitted",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 6(2) must preserve indigenous-language scope and both ends")
@@ -274,7 +280,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 1 clause set")
-    print("Validated all 24 Chapter 1 clauses: 11 modelled, 13 partial; historical-source-only.")
+    print("Validated all 24 Chapter 1 clauses: 12 modelled, 12 partial; historical-source-only.")
 
 
 if __name__ == "__main__":
