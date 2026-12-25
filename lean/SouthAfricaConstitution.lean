@@ -1575,6 +1575,24 @@ theorem section6_4_other_measures_are_required_for_each_pair :
   have hMissing := (h.1 .gauteng .southAfricanSignLanguage).2
   exact hMissing ⟨rfl, rfl⟩
 
+/-- Legislative measures are independently required for every government /
+official-language pair; other measures alone do not satisfy the clause. -/
+def section6_4_omits_legislative_measures_for_gauteng_sign_language :
+    Section6_4LanguageAdministration where
+  legislativeMeasuresForRegulationAndMonitoring :=
+    fun government language =>
+      ¬ (government = .gauteng ∧ language = .southAfricanSignLanguage)
+  otherMeasuresForRegulationAndMonitoring := fun _ _ => True
+  preservesSection6_2Duty := True
+  allOfficialLanguagesEnjoyParityOfEsteem := fun _ => True
+  allOfficialLanguagesTreatedEquitably := fun _ => True
+
+theorem section6_4_legislative_measures_are_required_for_each_pair :
+    ¬ section6_4_omits_legislative_measures_for_gauteng_sign_language.compliant := by
+  intro h
+  have hMissing := (h.1 .gauteng .southAfricanSignLanguage).1
+  exact hMissing ⟨rfl, rfl⟩
+
 /-- The universal parity obligation cannot be discharged if one official
 language is excluded, even where all other languages receive parity. -/
 def section6_4_omits_sign_language_parity :
