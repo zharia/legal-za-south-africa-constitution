@@ -995,3 +995,12 @@ Current inventory: 266 MODELLED / 1,354 PARTIAL / 80 UNASSESSED across 1,700 cla
 Exact-head workflow [6931](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51766454869) passed. All 37 Lean targets compiled; Chapter 2 validated 239 records (197 MODELLED, 42 PARTIAL); all source/chapter audits, global coverage checks, report reproducibility and exact remediation-queue parity passed. Queue: 1,353 numbered PARTIAL entries.
 
 Current inventory: 266 MODELLED / 1,354 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; 226 MODELLED / 1,353 PARTIAL across 1,579 numbered provisions; 121 standalone unnumbered records (40 MODELLED, one PARTIAL, 80 UNASSESSED). All constitutional source-derived classifications remain HISTORICAL_SOURCE_ONLY. Continue with remaining Chapter 2 partials; do not equate a passing build with legal completeness.
+
+
+## Current handoff — Sections 35(3)(l)–(o)
+
+Four additional fair-trial provisions are now MODELLED at source-bounded scope with explicit trigger/alternative boundary witnesses. Section 35(3)(l) distinguishes conduct that was already an offence at the time from retroactive conviction; (m) limits the double-jeopardy bar to prior acquittal/conviction; (n) applies the least-severe prescribed-punishment rule only when punishment changes; and (o) preserves the disjunctive appeal-to OR review-by higher-court route. Existing negative countermodels remain for each prohibited case.
+
+Audit, source register, remediation queue, class/declaration guards, global count guard, report generator and report are synchronized. Source-register notes retain exact pinned-source text. Exact-head CI for this tranche is pending; previous (j)–(k) verification passed in workflow 6931.
+
+Current inventory: 270 MODELLED / 1,350 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; 230 MODELLED / 1,349 PARTIAL across 1,579 numbered provisions; 121 standalone unnumbered records (40 MODELLED, one PARTIAL, 80 UNASSESSED); 1,349 numbered PARTIAL queue entries. Chapter 2: 201 MODELLED / 38 PARTIAL. All source-derived constitutional classifications remain HISTORICAL_SOURCE_ONLY.
