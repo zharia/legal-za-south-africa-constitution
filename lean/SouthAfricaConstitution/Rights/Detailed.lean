@@ -7822,6 +7822,73 @@ theorem section35_3_h_no_compelled_testimony_is_required :
   simp [Section35AccusedPresumptionSilenceTestimony.compliant,
     section35_3_h_compelled_testimony_countermodel]
 
+/-- Section 35(3)(i): each accused person has both the right to
+adduce evidence and the right to challenge evidence. -/
+structure Section35AccusedEvidenceParticipation (Person : Type) where
+  accused : Person → Prop
+  mayAdduceEvidence : Person → Prop
+  mayChallengeEvidence : Person → Prop
+
+def Section35AccusedEvidenceParticipation.compliant
+    {Person : Type} (e : Section35AccusedEvidenceParticipation Person) : Prop :=
+  ∀ person, e.accused person →
+    e.mayAdduceEvidence person ∧ e.mayChallengeEvidence person
+
+theorem section35_3_i_every_accused_person_may_adduce_and_challenge_evidence
+    {Person : Type} (e : Section35AccusedEvidenceParticipation Person)
+    (h : e.compliant) (person : Person) (ha : e.accused person) :
+    e.mayAdduceEvidence person ∧ e.mayChallengeEvidence person :=
+  h person ha
+
+def section35_3_i_denied_adducing_evidence_countermodel :
+    Section35AccusedEvidenceParticipation Unit where
+  accused := fun _ => True
+  mayAdduceEvidence := fun _ => False
+  mayChallengeEvidence := fun _ => True
+
+theorem section35_3_i_adducing_evidence_is_required :
+    ¬ section35_3_i_denied_adducing_evidence_countermodel.compliant := by
+  simp [Section35AccusedEvidenceParticipation.compliant,
+    section35_3_i_denied_adducing_evidence_countermodel]
+
+def section35_3_i_denied_challenging_evidence_countermodel :
+    Section35AccusedEvidenceParticipation Unit where
+  accused := fun _ => True
+  mayAdduceEvidence := fun _ => True
+  mayChallengeEvidence := fun _ => False
+
+theorem section35_3_i_challenging_evidence_is_required :
+    ¬ section35_3_i_denied_challenging_evidence_countermodel.compliant := by
+  simp [Section35AccusedEvidenceParticipation.compliant,
+    section35_3_i_denied_challenging_evidence_countermodel]
+
+/-- Section 35(3)(j): an accused person may not be compelled to give
+self-incriminating evidence. -/
+structure Section35AccusedSelfIncrimination (Person : Type) where
+  accused : Person → Prop
+  compelledToGiveSelfIncriminatingEvidence : Person → Prop
+
+def Section35AccusedSelfIncrimination.compliant
+    {Person : Type} (s : Section35AccusedSelfIncrimination Person) : Prop :=
+  ∀ person, s.accused person →
+    ¬ s.compelledToGiveSelfIncriminatingEvidence person
+
+theorem section35_3_j_every_accused_person_is_protected_from_compelled_self_incrimination
+    {Person : Type} (s : Section35AccusedSelfIncrimination Person)
+    (h : s.compliant) (person : Person) (ha : s.accused person) :
+    ¬ s.compelledToGiveSelfIncriminatingEvidence person :=
+  h person ha
+
+def section35_3_j_compelled_self_incrimination_countermodel :
+    Section35AccusedSelfIncrimination Unit where
+  accused := fun _ => True
+  compelledToGiveSelfIncriminatingEvidence := fun _ => True
+
+theorem section35_3_j_compelled_self_incrimination_is_prohibited :
+    ¬ section35_3_j_compelled_self_incrimination_countermodel.compliant := by
+  simp [Section35AccusedSelfIncrimination.compliant,
+    section35_3_j_compelled_self_incrimination_countermodel]
+
 /-- Section 35(2)(f): the four specified classes of visitors. -/
 inductive DetaineeVisitor where
   | spouseOrPartner
