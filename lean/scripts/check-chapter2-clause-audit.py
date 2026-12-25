@@ -257,6 +257,24 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 38 must connect grounded standing, competent court and appropriate case-specific relief")
+        if row["section"] == "37" and row["clause_path"] == "1":
+            required = {
+                "Section37UniversalEmergencyDeclarations",
+                "Section37UniversalEmergencyDeclarations.compliant",
+                "section37_1_every_actual_declaration_meets_all_conditions",
+                "section37_1_every_declaration_requires_parliamentary_act",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(1) must universally constrain actual emergency declarations")
+        if row["section"] == "37" and row["clause_path"] == "2.2":
+            required = {
+                "Section37UniversalEmergencyExtensions",
+                "Section37UniversalEmergencyExtensions.compliant",
+                "section37_2_every_actual_extension_meets_all_conditions",
+                "section37_2_first_extension_requires_majority_vote",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 37(2)(b) must universally constrain actual Assembly extensions")
         if row["section"] == "37" and row["clause_path"] == "2":
             required = {
                 "Section37EmergencyMeasureTemporalScope",
