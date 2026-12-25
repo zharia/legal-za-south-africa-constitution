@@ -8487,3 +8487,14 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Chapter 4's 320 numbered audit rows now classify 72 MODELLED / 248 PARTIAL. The global source register validates 400 MODELLED / 1,220 PARTIAL / 80 UNASSESSED across 1,700 records; the numbered remediation queue contains 1,219 PARTIAL entries.
 - The workflow's Chapter 4 validation line still printed its former 69/251 summary despite validating the updated rows. Corrected that informational output to 72/248; this does not change the passing proof or guard result.
 - Section 51 remains HISTORICAL_SOURCE_ONLY. Next unit: section 52.
+
+
+## 25 December 2026 — Section 52 (Speaker and Deputy Speaker)
+
+- Formalised section 52(1), (2), (4) and (5) at source-bounded clause scope. Section 52(3) remains PARTIAL because Schedule 3 Part A is incorporated by reference but its detailed election procedure has not yet been formalised.
+- Section 52(1): added independent countermodels for omission of either the Speaker or Deputy Speaker election and for electing either officer from outside Assembly membership.
+- Section 52(2): retained the distinct presiding authorities and added a positive witness for the Chief Justice's designated-judge route, with the Speaker presiding over the Deputy Speaker election.
+- Section 52(4): added a positive 201/400 presence boundary, retained the 200/400 countermodel, and proved that the presence threshold is conditional on adoption of a removal resolution. The model does not invent a separate vote-majority threshold.
+- Section 52(5): retained permissive modality and the compliant non-exercise witness.
+- Updated Chapter 4 audit/source register/queue, clause-specific guards, global guard, coverage generator and report. Expected inventory: 404 MODELLED / 1,216 PARTIAL / 80 UNASSESSED across 1,700 records; 340 MODELLED / 1,239 PARTIAL numbered clauses; Chapter 4 76 MODELLED / 244 PARTIAL across 320 numbered clauses; 1,215 PARTIAL remediation entries.
+- All remain HISTORICAL_SOURCE_ONLY. Schedule 3 Part A detail, election procedures, legal interpretation, precedent and factual application remain external. Exact-head CI is pending.
