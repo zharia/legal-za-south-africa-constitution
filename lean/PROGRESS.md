@@ -7648,3 +7648,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - Added a countermodel showing that an otherwise eligible section 76(3) Bill is not validly introduced in the NCOP by an unauthorised person outside the two constitutionally listed classes: an NCOP member or an NCOP committee.
 - Updated the section 73(4) audit/queue row and strengthened the Chapter 4 checker to require the negative proof. Code `d72164a569ae7a230d86afe89bc616477976f19e`; checker `e1e52b56311dca4cc23b1757613318d4357acb5a`; audit `0a71418c491fac93e92b6e14b9269ec0cc2ed931`; queue `b978bd064a333d28697b853df51c9bcb00f980d8`. Exact-head CI pending.
+
+
+## Section 79 theorem projection correction
+
+- The first build after adding the post-reconsideration Court-referral guard found an over-deep conjunction projection in the new theorem: the selected term was already the implication from Court referral to completed reconsideration. Removed the extra projection and applied that implication directly.
+- Corrective code commit: `41a70add51a88028091a88e8aea0a68db57c73d1`. Exact-head CI pending; the previous run is not counted as verification.
