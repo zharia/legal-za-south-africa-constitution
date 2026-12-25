@@ -1271,3 +1271,6 @@ The workflow's Chapter 4 status line had a stale informational count; updated it
 Section 52(1), (2), (4) and (5) are MODELLED at source-bounded clause scope. Section 52(3) remains PARTIAL pending detailed formalisation of Schedule 3 Part A. The new proofs test omission of either presiding office, both officers' member eligibility, the designated-judge alternative, and the removal quorum's strict majority boundary (201/400 valid; 200/400 invalid), while keeping the quorum conditional on an adopted resolution. The permissive additional-officer power remains non-compulsory.
 
 Current expected baseline: 404 MODELLED / 1,216 PARTIAL / 80 UNASSESSED overall; 340 MODELLED / 1,239 PARTIAL numbered; Chapter 4 76 MODELLED / 244 PARTIAL across 320 numbered audit rows; 1,215 numbered PARTIAL remediation entries. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI is pending. Next target: section 53 (Decisions).
+
+
+The first section 52 CI attempt found that `norm_num` was unavailable in the module. The two fixed arithmetic witnesses now use `simp` over their concrete definitions; the threshold conditions remain unchanged. Rerun exact-head CI.
