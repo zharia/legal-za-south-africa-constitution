@@ -84,6 +84,10 @@ def main() -> None:
                     "section67_participation_without_necessity_is_noncompliant",
                     "section67_no_participation_countermodel",
                     "section67_nonexercise_of_participation_is_compliant",
+                    "section67_necessary_participation_witness",
+                    "section67_necessary_participation_witness_is_compliant",
+                    "section67_voting_countermodel",
+                    "section67_representative_cannot_vote",
                 }
                 if not required.issubset(set(declarations)):
                     fail(f"line {line}: section 67 must universally enforce its cap, designation and non-voting rule")
