@@ -679,3 +679,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 67 now models actual participation as necessity-conditioned while preserving the non-compulsory nature of the permission. It retains the ten-person cap, part-time and section 163 designation conditions, municipal-category representation and non-voting rule. Added a negative participation-without-necessity countermodel and a positive no-participation witness; created the missing queue record. Code `b7ff4c9a08d9816a68f88ecc6951300e95ad6670`; checker `f0e1eb0ba791a9f44abc22e37f9769061f88307d`; audit `f4b0587de2c83f5c07da9db5a5445497f5c1bfb1`; queue `c1c4b96a86b170c123700134dda813cf297b3121`. Exact-head CI pending; observed failure run `51699202793` was in unrelated declarations at Parliament.lean lines 7976–7977 and 8351–8352.
+
+
+- Section 76 field insertion initially matched two theorem result lines and placed record-field syntax in proof blocks. Removed the stray lines; actual record literals still carry the new original-Bill fallback field. Code `27647846377980ea1ae037a5b23334442a2462cb`; exact-head CI pending.
