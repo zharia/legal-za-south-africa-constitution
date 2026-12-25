@@ -1264,3 +1264,10 @@ The next CI run passed Lean compilation and Chapter 4 audit validation, then fou
 Exact-head workflow [7278](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51810966579) passed all 37 Lean targets and all repository guards. Coverage report reproducibility passed; the remediation queue has exact audit parity at 1,219 PARTIAL provisions. Chapter 4's 320 numbered clauses are 72 MODELLED / 248 PARTIAL; overall source register is 400 MODELLED / 1,220 PARTIAL / 80 UNASSESSED.
 
 The workflow's Chapter 4 status line had a stale informational count; updated it to 72/248. No proof or validation requirement was waived. Continue with section 52.
+
+
+## Active tranche — Section 52
+
+Section 52(1), (2), (4) and (5) are MODELLED at source-bounded clause scope. Section 52(3) remains PARTIAL pending detailed formalisation of Schedule 3 Part A. The new proofs test omission of either presiding office, both officers' member eligibility, the designated-judge alternative, and the removal quorum's strict majority boundary (201/400 valid; 200/400 invalid), while keeping the quorum conditional on an adopted resolution. The permissive additional-officer power remains non-compulsory.
+
+Current expected baseline: 404 MODELLED / 1,216 PARTIAL / 80 UNASSESSED overall; 340 MODELLED / 1,239 PARTIAL numbered; Chapter 4 76 MODELLED / 244 PARTIAL across 320 numbered audit rows; 1,215 numbered PARTIAL remediation entries. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI is pending. Next target: section 53 (Decisions).
