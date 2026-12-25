@@ -5782,6 +5782,73 @@ theorem section67_total_representatives_never_exceed_ten
     p.representatives.length ≤ 10 :=
   h.1
 
+/-- Section 67: actual participation is optional, but when exercised
+it must be necessary, and the representative remains non-voting. The
+representative set retains the ten-person cap and section 163 designation. -/
+structure Section67ParticipationExercise (Representative : Type) where
+  representatives : List Representative
+  partTime : Representative → Prop
+  designatedUnderSection163 : Representative → Prop
+  differentMunicipalCategoriesRepresented : List Representative → Prop
+  participationNecessary : Representative → Prop
+  mayParticipateWhenNecessary : Representative → Prop
+  actuallyParticipates : Representative → Prop
+  mayVote : Representative → Prop
+
+def Section67ParticipationExercise.compliant
+    {Representative : Type} (p : Section67ParticipationExercise Representative) : Prop :=
+  p.representatives.length ≤ 10 ∧
+  p.differentMunicipalCategoriesRepresented p.representatives ∧
+  ∀ representative, representative ∈ p.representatives →
+    p.partTime representative ∧
+    p.designatedUnderSection163 representative ∧
+    (p.participationNecessary representative →
+      p.mayParticipateWhenNecessary representative) ∧
+    (p.actuallyParticipates representative →
+      p.participationNecessary representative ∧
+      p.mayParticipateWhenNecessary representative) ∧
+    ¬ p.mayVote representative
+
+theorem section67_actual_participation_requires_necessity
+    {Representative : Type} (p : Section67ParticipationExercise Representative)
+    (h : p.compliant) (representative : Representative)
+    (hIncluded : representative ∈ p.representatives)
+    (hParticipates : p.actuallyParticipates representative) :
+    p.participationNecessary representative :=
+  ((h.2.2 representative hIncluded).2.2.2.1 hParticipates).1
+
+def section67_participation_without_necessity_countermodel :
+    Section67ParticipationExercise Unit where
+  representatives := [()]
+  partTime := fun _ => True
+  designatedUnderSection163 := fun _ => True
+  differentMunicipalCategoriesRepresented := fun _ => True
+  participationNecessary := fun _ => False
+  mayParticipateWhenNecessary := fun _ => False
+  actuallyParticipates := fun _ => True
+  mayVote := fun _ => False
+
+theorem section67_participation_without_necessity_is_noncompliant :
+    ¬ section67_participation_without_necessity_countermodel.compliant := by
+  simp [Section67ParticipationExercise.compliant,
+    section67_participation_without_necessity_countermodel]
+
+def section67_no_participation_countermodel :
+    Section67ParticipationExercise Unit where
+  representatives := [()]
+  partTime := fun _ => True
+  designatedUnderSection163 := fun _ => True
+  differentMunicipalCategoriesRepresented := fun _ => True
+  participationNecessary := fun _ => True
+  mayParticipateWhenNecessary := fun _ => True
+  actuallyParticipates := fun _ => False
+  mayVote := fun _ => False
+
+theorem section67_nonexercise_of_participation_is_compliant :
+    section67_no_participation_countermodel.compliant := by
+  simp [Section67ParticipationExercise.compliant,
+    section67_no_participation_countermodel]
+
 /-- Section 68: the Council's legislative powers remain subject to this
 Chapter; the initiation/preparation power is limited to Schedule 4 and
 section 76(3) legislation and excludes money Bills. -/
