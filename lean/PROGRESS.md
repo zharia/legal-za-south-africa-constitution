@@ -7509,3 +7509,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a universal event-indexed section 37(7) rule: after court-ordered release, re-detention on the same grounds requires prior court finding of good cause. A countermodel rejects same-ground re-detention without that prior finding.
 - Updated section 37(3) and its three matter rows, section 37(7), matching queue rows and Chapter 2 checker guards.
 - Code: `e4267fa355cd8817985341cbf2b567640d21c99d`; audit: `27b571d61b7ac9f4856391f1ca8b8429ee49ca0b`; queue: `ebf30f1798c277f3616b3d20a37305253986a905`; checker: `78fd01c091fa1f37b704dc1a6b8ff1cc16596026`. Exact-head CI pending.
+
+
+## Chapter 2 — section 36: universal limitation authorisation
+
+- Added a universal case-indexed wrapper over actual limitations of identified Bill of Rights rights. Every actual limitation must establish either a valid section 36(1) justification or another constitutional provision authorising the limitation.
+- Added a countermodel containing an actual limitation with neither route, and a theorem that every compliant actual limitation has an authorised route. This preserves the existing detailed proportionality assessment, open-ended relevant-factor inventory and conditional trigger (no justification is required where no limitation occurs).
+- Updated section 36(1) and (2) audit/queue rows and added a Chapter 2 checker guard.
+- Code: `63303bb26566cf399242376f1e565bd24c98f489`; audit: `228550cd0016b89fcd4663ca7eecda8e714dbc00`; queue: `c5dc70c7862632cfb7d6b20570d71a4dafab7b02`; checker: `eaa24c2bf380aab224e126451015ccdae9d2e27d`. Exact-head CI pending.
