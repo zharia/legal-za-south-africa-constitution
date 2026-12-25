@@ -7752,3 +7752,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Found the same classification defect in the remediation-queue guard and data: the queue contained the three unnumbered provisions, although it is expressly the inventory of PARTIAL numbered clauses. Updated the guard to exclude all three exact spans and removed only those three queue rows. The queue now represents the 1,397 PARTIAL numbered clauses; the three unnumbered operative provisions remain in the Chapter 4 audit and unnumbered register.
 - No substantive provision, proof or source record was deleted or reclassified. This is an inventory-boundary correction, not a semantic-completion promotion.
 - Exact-head verification is required for the corrected report generator, queue guard and 1,397-row queue before this tranche is treated as verified.
+
+
+### Section 76(5) proof correction
+
+- The first build of the new section 76(5) vote model exposed a Lean proof-projection error: the conditional route rule was being rewritten in the full conjunction rather than after applying its premise. The two route-specific theorems now first extract the conditional threshold and then rewrite the route equality in that result.
+- Corrective code commit: `242486f174514f3cb84d64192b164a865e6d90fe`. Exact-head CI pending.
