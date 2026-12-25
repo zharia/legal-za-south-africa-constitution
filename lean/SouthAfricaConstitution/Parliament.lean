@@ -8788,8 +8788,10 @@ def section77_2_unpermitted_matter_countermodel :
 theorem section77_2_unpermitted_matter_is_excluded :
     ¬ section77_2_unpermitted_matter_countermodel.compliant := by
   intro h
-  have hPermitted := h ()
-    (section77_2_unpermitted_matter_countermodel.includedInMoneyBill ())
+  have hIncluded :
+      section77_2_unpermitted_matter_countermodel.includedInMoneyBill () :=
+    True.intro
+  have hPermitted := h () hIncluded
   rcases hPermitted with hIncidental | hTax | hExemption | hCharge
   · exact hIncidental
   · exact hTax
