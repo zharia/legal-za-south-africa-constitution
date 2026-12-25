@@ -7501,3 +7501,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 ## Section 37(6) exact-head verification
 
 - Exact-head whole-project Lean CI passed on `660f8097ac49746879cb8ca41f22ebe92f57ad6f` (run `51695143266`). This verifies the clause-specific projections for safeguards (a)–(e), (g) and (h), together with the universal repeated-review framework for (f), the audit/queue mappings and Chapter 2 checker guards.
+
+
+## Chapter 2 — section 37(3) and (7): judicial review and re-detention
+
+- Added a universal court-indexed section 37(3) model: every competent court may determine validity across declarations, extensions and consequential legislation/other action. A countermodel rejects exclusion of extension review.
+- Added a universal event-indexed section 37(7) rule: after court-ordered release, re-detention on the same grounds requires prior court finding of good cause. A countermodel rejects same-ground re-detention without that prior finding.
+- Updated section 37(3) and its three matter rows, section 37(7), matching queue rows and Chapter 2 checker guards.
+- Code: `e4267fa355cd8817985341cbf2b567640d21c99d`; audit: `27b571d61b7ac9f4856391f1ca8b8429ee49ca0b`; queue: `ebf30f1798c277f3616b3d20a37305253986a905`; checker: `78fd01c091fa1f37b704dc1a6b8ff1cc16596026`. Exact-head CI pending.
