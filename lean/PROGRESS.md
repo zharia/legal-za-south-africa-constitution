@@ -7973,3 +7973,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Exact-head workflow [6774](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51755357941) passed. Lean completed all 37 build targets; all source manifests, chapter audits, targeted legal-source guards, amendment replay, module-boundary checks, schedule checks and the generated coverage-report reproducibility check passed.
 - Chapter 2 validation confirmed all 239 source records: 169 MODELLED and 70 PARTIAL, all HISTORICAL_SOURCE_ONLY. The report generator and committed `COVERAGE_REPORT.md` are now reproducible.
 - This verifies the current formal model and audit machinery; it does not complete the Constitution's legal formalisation. Chapter 2 still has 70 PARTIAL records, and the remaining constitutional chapters retain substantial clause-level work. Current-law reconciliation, precedent integration and independent legal review remain separate gates.
+
+
+## 25 December 2026 — Section 35(1)(b)(i)–(ii) notice rights
+
+- Promoted the parent notice rule 35(1)(b) and both independently enumerated content clauses to MODELLED at source-bounded textual scope.
+- The existing Lean model has three separate obligations for every person arrested for allegedly committing an offence: notice of the right to remain silent; notice of the consequences of not remaining silent; and prompt communication. Each content element has its own projection and omission countermodel; a third countermodel rejects late notice. The two subparagraphs therefore remain distinct rather than being collapsed into a generic notice guarantee.
+- Updated the Chapter 2 audit, source coverage register, remediation queue, expected-class guard, report generator and generated coverage report. The unresolved gaps—promptness in a particular case, adequacy/accessibility of the communication, proof of notice, and the legal content of the consequences—remain explicit and do not negate the source-bounded rule representation.
+- New inventory: 241 MODELLED, 1,379 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 201 MODELLED and 1,378 PARTIAL across 1,579 numbered clauses; 1,378 numbered remediation entries. Chapter 2: 172 MODELLED and 67 PARTIAL across 239 source records.
+- Exact-head CI is required to validate the classification and generated report.
