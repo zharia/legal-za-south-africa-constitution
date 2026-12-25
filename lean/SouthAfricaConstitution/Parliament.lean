@@ -8661,6 +8661,7 @@ structure PresidentialBillDecision where
   reservationsConcernNCOPProceduralMatter : Prop
   originalBillUsedSection74_1_2_or_3b_orSection76 : Prop
   ncopParticipatesInReconsideration : Prop
+  billActuallyReconsidered : Prop
   reservationsFullyAccommodatedAfterReconsideration : Prop
   referredToConstitutionalCourt : Prop
   constitutionalCourtDecidesBillConstitutional : Prop
@@ -8680,9 +8681,16 @@ def PresidentialBillDecision.compliant
     (d.ncopParticipationRequired →
       d.ncopParticipatesInReconsideration) ∧
     (d.reservationsFullyAccommodatedAfterReconsideration →
-      d.presidentAssentsAndSigns) ∧
-    (¬ d.reservationsFullyAccommodatedAfterReconsideration →
-      (d.presidentAssentsAndSigns ∨ d.referredToConstitutionalCourt))) ∧
+      d.billActuallyReconsidered ∧ d.presidentAssentsAndSigns) ∧
+    (d.billActuallyReconsidered →
+      (d.reservationsFullyAccommodatedAfterReconsideration →
+        d.presidentAssentsAndSigns) ∧
+      (¬ d.reservationsFullyAccommodatedAfterReconsideration →
+        (d.presidentAssentsAndSigns ∨ d.referredToConstitutionalCourt))) ∧
+    (d.referredToConstitutionalCourt →
+      d.billActuallyReconsidered ∧
+        ¬ d.reservationsFullyAccommodatedAfterReconsideration)) ∧
+  (d.billActuallyReconsidered → d.billReferredBackForReconsideration) ∧
   (d.referredToConstitutionalCourt ∧
     d.constitutionalCourtDecidesBillConstitutional →
       d.presidentAssentsAndSigns)
@@ -8702,6 +8710,42 @@ theorem section79_accommodated_reservations_require_assent
     (hAccommodated : d.reservationsFullyAccommodatedAfterReconsideration) :
     d.presidentAssentsAndSigns :=
   (h.2.1 hReferred).2.1 hAccommodated
+
+theorem section79_reconsideration_requires_prior_referral
+    (d : PresidentialBillDecision) (h : d.compliant)
+    (hReconsidered : d.billActuallyReconsidered) :
+    d.billReferredBackForReconsideration :=
+  h.2.2.1 hReconsidered
+
+theorem section79_constitutional_court_referral_requires_reconsideration
+    (d : PresidentialBillDecision) (h : d.compliant)
+    (hReferred : d.billReferredBackForReconsideration)
+    (hCourtReferral : d.referredToConstitutionalCourt) :
+    d.billActuallyReconsidered ∧
+      ¬ d.reservationsFullyAccommodatedAfterReconsideration :=
+  (h.2.1 hReferred).2.2.2.2 hCourtReferral
+
+/-- Countermodel: a Bill is referred to the Constitutional Court before
+the National Assembly has reconsidered it. Section 79(4) does not permit
+that premature referral. -/
+def section79_premature_constitutional_court_referral_countermodel :
+    PresidentialBillDecision where
+  billPassedByParliament := True
+  presidentAssentsAndSigns := False
+  constitutionalReservationsExist := True
+  billReferredBackForReconsideration := True
+  reservationsConcernNCOPProceduralMatter := False
+  originalBillUsedSection74_1_2_or_3b_orSection76 := False
+  ncopParticipatesInReconsideration := False
+  billActuallyReconsidered := False
+  reservationsFullyAccommodatedAfterReconsideration := False
+  referredToConstitutionalCourt := True
+  constitutionalCourtDecidesBillConstitutional := False
+
+theorem section79_constitutional_court_referral_before_reconsideration_is_invalid :
+    ¬ section79_premature_constitutional_court_referral_countermodel.compliant := by
+  simp [PresidentialBillDecision.compliant,
+    section79_premature_constitutional_court_referral_countermodel]
 
 /-- Section 80: one third of National Assembly members may apply within
 30 days after assent for constitutional review of an Act. -/
