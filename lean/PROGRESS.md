@@ -8169,3 +8169,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - The next run compiled all 37 Lean targets, then correctly rejected the newly promoted section 35(2) parent row because the Chapter 2 expected-class allowlist still treated it as PARTIAL. Added the parent row to that allowlist; the Chapter 2 count summary and generated-report baseline now agree at 202 MODELLED / 37 PARTIAL.
 - Current integrated semantic baseline: 271 MODELLED / 1,349 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; 231 MODELLED / 1,348 PARTIAL across 1,579 numbered clauses; 1,348 numbered PARTIAL queue entries. The 37 Chapter 2 PARTIAL records remain explicitly tracked.
 - Exact-head CI on the corrected allowlist is pending. Do not treat the new aggregate theorem or updated totals as verified until the complete run passes.
+
+
+## Coverage-register source fidelity correction — 25 December 2026
+
+- The latest audit run confirmed all 37 Lean targets compiled and Chapter 2's 239 records validated at 202 MODELLED / 37 PARTIAL. It then rejected three manually extended `CLAUSE_COVERAGE.tsv` note fields because that file's notes are generated from exact pinned source lines, not from audit commentary.
+- Restored the exact source excerpts for section 35(1)(d), (d)(i) and (d)(ii). The new positive boundary witnesses remain documented in `CHAPTER2_CLAUSE_AUDIT.tsv`, `CLAUSE_REMEDIATION_QUEUE.tsv`, `PROGRESS.md` and `WORKSTREAM_HANDOFF.md`; source text is not overwritten with commentary.
+- The exact-head run after this correction is pending. Overall baseline remains 271 MODELLED / 1,349 PARTIAL / 80 UNASSESSED; numbered provisions 231 MODELLED / 1,348 PARTIAL; Chapter 2 202 MODELLED / 37 PARTIAL.
