@@ -583,11 +583,25 @@ structure Section60SpecialPremierDelegate where
 
 def Section60SpecialPremierDelegate.valid
     (d : Section60SpecialPremierDelegate) : Prop :=
+  (d.premierUnavailable ↔ ¬ d.premierAvailable) ∧
   (d.premierAvailable → d.premierServesAsSpecialDelegate) ∧
   (d.premierUnavailable →
     d.designatedLegislatureMemberServes ∧
     d.designationMadeByPremier ∧
     d.designationIsGeneralOrForSpecificNCOPBusiness)
+
+theorem section60_available_premier_holds_special_delegate_place
+    (d : Section60SpecialPremierDelegate) (h : d.valid)
+    (ha : d.premierAvailable) : d.premierServesAsSpecialDelegate :=
+  h.2.1 ha
+
+theorem section60_unavailable_premier_requires_designated_legislature_member
+    (d : Section60SpecialPremierDelegate) (h : d.valid)
+    (hu : d.premierUnavailable) :
+    d.designatedLegislatureMemberServes ∧
+      d.designationMadeByPremier ∧
+      d.designationIsGeneralOrForSpecificNCOPBusiness :=
+  h.2.2 hu
 
 /- Section 60(2)–(3): clause-specific composition of one provincial
 NCOP delegation. The fallback for the special-delegate place is deliberately
@@ -614,6 +628,15 @@ def section60Provinces : List Section60Province :=
 theorem section60_province_catalogue_has_nine :
     section60Provinces.length = 9 := by
   decide
+
+theorem section60_province_catalogue_has_no_duplicates :
+    section60Provinces.Nodup := by
+  decide
+
+theorem section60_every_constitutional_province_is_indexed
+    (province : Section60Province) :
+    province ∈ section60Provinces := by
+  cases province <;> simp [section60Provinces]
 
 /-- Section 60(2)–(3): one provincial delegation, with distinct rules for
 the special-delegate place and for the delegation head. -/
@@ -716,6 +739,79 @@ theorem section60_duplicate_province_assignment_is_invalid :
   intro h
   have hFreeState := (h .freeState).1
   cases hFreeState
+
+/-- A source-bounded positive instance for every province: one Premier
+special delegate, three other special delegates, six permanent delegates,
+and the Premier heading the delegation. -/
+def section60_provincial_delegation_witness
+    (province : Section60Province) : Section60ProvincialDelegation where
+  province := province
+  totalDelegates := 10
+  specialDelegates := 4
+  permanentDelegates := 6
+  otherSpecialDelegates := 3
+  premierSpecialDelegate :=
+    { premierAvailable := True
+      premierServesAsSpecialDelegate := True
+      premierUnavailable := False
+      designatedLegislatureMemberServes := False
+      designationMadeByPremier := False
+      designationIsGeneralOrForSpecificNCOPBusiness := False }
+  sixPermanentDelegatesAppointedUnderSection61_2 := True
+  premierHeadsDelegationWhenAvailable := True
+  premierAvailable := True
+  premierUnavailable := False
+  designatedDelegationMemberHeadsDelegation := False
+  headDesignationMadeByPremier := False
+
+theorem section60_provincial_delegation_witness_is_valid
+    (province : Section60Province) :
+    (section60_provincial_delegation_witness province).valid := by
+  simp [Section60ProvincialDelegation.valid,
+    Section60SpecialPremierDelegate.valid,
+    section60_provincial_delegation_witness]
+
+/-- Positive model of the full NCOP composition: a distinct, compliant
+ten-member delegation is assigned to each of the nine provinces. -/
+def section60_ncop_composition_witness : Section60NCOPComposition where
+  provincialDelegationFor := section60_provincial_delegation_witness
+
+theorem section60_ncop_composition_witness_is_valid :
+    section60_ncop_composition_witness.valid := by
+  intro province
+  constructor
+  · rfl
+  · exact section60_provincial_delegation_witness_is_valid province
+
+/-- Positive fallback witness: when the Premier is unavailable, the
+Premier-designated provincial-legislature member fills the special place
+and heads the delegation. -/
+def section60_unavailable_premier_delegation_witness :
+    Section60ProvincialDelegation where
+  province := .gauteng
+  totalDelegates := 10
+  specialDelegates := 4
+  permanentDelegates := 6
+  otherSpecialDelegates := 3
+  premierSpecialDelegate :=
+    { premierAvailable := False
+      premierServesAsSpecialDelegate := False
+      premierUnavailable := True
+      designatedLegislatureMemberServes := True
+      designationMadeByPremier := True
+      designationIsGeneralOrForSpecificNCOPBusiness := True }
+  sixPermanentDelegatesAppointedUnderSection61_2 := True
+  premierHeadsDelegationWhenAvailable := False
+  premierAvailable := False
+  premierUnavailable := True
+  designatedDelegationMemberHeadsDelegation := True
+  headDesignationMadeByPremier := True
+
+theorem section60_unavailable_premier_delegation_witness_is_valid :
+    section60_unavailable_premier_delegation_witness.valid := by
+  simp [Section60ProvincialDelegation.valid,
+    Section60SpecialPremierDelegate.valid,
+    section60_unavailable_premier_delegation_witness]
 
 
 /-- Section 61(1): parties represented in a provincial legislature have an
