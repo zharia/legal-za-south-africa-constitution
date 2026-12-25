@@ -684,6 +684,8 @@ def main() -> None:
                     "Section74AssentReferral",
                     "Section74AssentReferral.valid",
                     "section74_9_qualifying_passed_amendment_is_referred_for_assent",
+                    "section74_9_missing_assent_referral_countermodel",
+                    "section74_9_qualifying_amendment_must_be_referred",
                 },
             }
             required = required_by_clause.get(row["clause_path"], set())
