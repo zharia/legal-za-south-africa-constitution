@@ -8213,3 +8213,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated Chapter 2 audit, clause source coverage, remediation queue, classification guards, global coverage guard and report generator/report. The previously modelled section 35(1)(d) timing branches remain included.
 - Current inventory: 277 MODELLED, 1,343 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 237 MODELLED and 1,342 PARTIAL across 1,579 numbered clauses; 1,342 numbered PARTIAL remediation entries. Chapter 2: 208 MODELLED and 31 PARTIAL across 239 source records.
 - Exact-head workflow [7016](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51775030428) is running; do not mark this tranche verified until it passes.
+
+
+## 25 December 2026 — Section 35(1) parent catalogue theorem
+
+- Added `section35_1_every_arrested_person_has_all_six_arrest_stage_rights`. For every person arrested for allegedly committing an offence, the theorem proves that the six-member arrested-stage catalogue applies in full. It reuses the independently verified universal holder projection and the six-versus-six arrested/detained partition, so the arrested guarantees cannot be silently conflated with detained-person or accused-person guarantees.
+- Promoted the section 35(1) parent source record to MODELLED. Added a targeted checker assertion for the new theorem, synchronized the source coverage register and remediation queue, and updated the generated coverage narrative.
+- The prior tranche also promoted section 35(4) and (5) after reviewing their universal Lean rules, clause-level projections, countermodels and scope/trigger boundaries. Their legal interpretation and evidence-dependent application remain explicit open matters.
+- Current inventory: 278 MODELLED, 1,342 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 238 MODELLED and 1,341 PARTIAL across 1,579 numbered clauses; 1,341 numbered PARTIAL remediation entries. Chapter 2: 209 MODELLED and 30 PARTIAL across 239 source records.
+- Exact-head verification is pending after the integrated source/audit/report changes. The parent theorem does not replace clause-specific legal analysis of paragraphs (a)–(f).
