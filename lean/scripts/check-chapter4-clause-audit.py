@@ -428,6 +428,17 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 71(3) must universally cover permanent-member remuneration")
+        if row["section"] == "79" and row["clause_path"] in {"1", "4", "4.1", "4.2"}:
+            required = {
+                "PresidentialBillDecision",
+                "PresidentialBillDecision.compliant",
+                "section79_reconsideration_requires_prior_referral",
+                "section79_constitutional_court_referral_requires_reconsideration",
+                "section79_premature_constitutional_court_referral_countermodel",
+                "section79_constitutional_court_referral_before_reconsideration_is_invalid",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 79(4) must require reconsideration before Constitutional Court referral")
         if row["section"] == "77" and row["clause_path"] in {"1", "2", "2.1", "2.2", "2.3", "2.4"}:
             required = {
                 "Section77UniversalPermittedScope",
