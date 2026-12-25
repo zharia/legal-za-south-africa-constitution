@@ -1468,3 +1468,6 @@ Current inventory: Chapter 4 141 MODELLED / 179 PARTIAL; global 469 MODELLED / 1
 Section 66(2) is now MODELLED. The Council's discretionary power to require attendance is bounded to the four listed executive actor classes and to Council or Council-committee meetings. Positive exercise, compliant non-exercise, unnamed-actor and non-meeting witnesses are present.
 
 Current inventory: Chapter 4 142 MODELLED / 178 PARTIAL; global 470 MODELLED / 1,150 PARTIAL / 80 UNASSESSED; 1149 PARTIAL remediation entries. Exact-head CI pending. HISTORICAL_SOURCE_ONLY.
+
+
+Section 67's unnumbered operative text now has a positive necessity-qualified participation witness and a separate voting countermodel, with the audit row and guard updated. Its PARTIAL classification is intentionally retained because the record is an unnumbered source span; it is excluded from the 320 numbered-clause count.
