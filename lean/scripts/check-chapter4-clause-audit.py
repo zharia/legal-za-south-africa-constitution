@@ -500,6 +500,74 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 77(2) must universally exclude non-permitted money Bill subject matter")
+        if row["section"] == "76" and row["clause_path"] in {
+            "3", "3.1", "3.2", "3.3", "3.4", "3.5", "3.6",
+            "4", "4.1", "4.2", "5", "5.1", "5.2", "5.2.1", "5.2.2", "6",
+        }:
+            required_by_clause = {
+                "3": {
+                    "Section76Applicability",
+                    "Section76Applicability.required",
+                    "section76_3_schedule4_bill_uses_provincial_bill_procedure",
+                    "section76_3_section65_2_bill_uses_provincial_bill_procedure",
+                    "section76_3_section163_bill_uses_provincial_bill_procedure",
+                    "section76_3_section182_bill_uses_provincial_bill_procedure",
+                    "section76_3_section195_bill_uses_provincial_bill_procedure",
+                    "section76_3_section196_bill_uses_provincial_bill_procedure",
+                    "section76_3_section197_bill_uses_provincial_bill_procedure",
+                },
+                "3.1": {"section76_3_section65_2_bill_uses_provincial_bill_procedure"},
+                "3.2": {"section76_3_section163_bill_uses_provincial_bill_procedure"},
+                "3.3": {"section76_3_section182_bill_uses_provincial_bill_procedure"},
+                "3.4": {"section76_3_section195_bill_uses_provincial_bill_procedure"},
+                "3.5": {"section76_3_section196_bill_uses_provincial_bill_procedure"},
+                "3.6": {"section76_3_section197_bill_uses_provincial_bill_procedure"},
+                "4": {
+                    "Section76Applicability.required",
+                    "section76_4_a_bill_uses_provincial_bill_procedure",
+                    "section76_chapter13_bill_with_provincial_financial_provision_uses_section76",
+                },
+                "4.1": {"section76_4_a_bill_uses_provincial_bill_procedure"},
+                "4.2": {
+                    "section76_chapter13_bill_with_provincial_financial_provision_uses_section76",
+                    "section76_chapter13_nonfinancial_bill_countermodel",
+                    "section76_chapter13_nonfinancial_bill_does_not_trigger_76_4_b",
+                },
+                "5": {
+                    "section76_5_section42_6_bill_uses_subsection_one",
+                    "Section76ConstitutionalOfficeBearerVote.valid",
+                    "section76_5_section42_6_initial_passage_requires_member_majority",
+                    "section76_5_g_h_mediation_passage_requires_member_majority",
+                    "section76_5_e_i_j_mediation_passage_requires_two_thirds",
+                },
+                "5.1": {
+                    "section76_5_section42_6_initial_passage_requires_member_majority",
+                    "section76_5_initial_bare_majority_countermodel",
+                    "section76_5_initial_passage_without_majority_is_invalid",
+                },
+                "5.2": {
+                    "Section76ConstitutionalOfficeBearerVote",
+                    "Section76ConstitutionalOfficeBearerVote.valid",
+                    "section76_5_g_h_mediation_passage_requires_member_majority",
+                    "section76_5_e_i_j_mediation_passage_requires_two_thirds",
+                },
+                "5.2.1": {
+                    "section76_5_g_h_mediation_passage_requires_member_majority",
+                    "section76_5_g_h_mediation_bare_majority_countermodel",
+                    "section76_5_g_h_mediation_without_majority_is_invalid",
+                },
+                "5.2.2": {
+                    "section76_5_e_i_j_mediation_passage_requires_two_thirds",
+                    "section76_5_e_i_j_mediation_below_two_thirds_countermodel",
+                    "section76_5_e_i_j_mediation_below_two_thirds_is_invalid",
+                },
+                "6": {
+                    "section76_money_bill_exclusion_countermodel",
+                    "section76_money_bill_is_excluded_even_if_schedule4",
+                },
+            }
+            if not required_by_clause[row["clause_path"]].issubset(set(declarations)):
+                fail(f"line {line}: section 76 applicability, special-vote or money-Bill rule lacks its clause-specific proof anchors")
         if row["section"] == "76" and row["clause_path"] == "1.5":
             required = {
                 "Section76BillMediation.valid",
