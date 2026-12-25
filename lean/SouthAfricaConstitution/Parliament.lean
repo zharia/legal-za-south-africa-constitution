@@ -52,6 +52,7 @@ theorem section42_2_requires_ncop_participation
 
 /-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:Power` and `ZA-CONST:Competence`. Section 42(3)–(4): the Houses have distinct representational functions. -/
 structure NationalAssemblyMandate where
+  elected : Prop
   representsPeople : Prop
   ensuresGovernmentByPeopleUnderConstitution : Prop
   choosesPresident : Prop
@@ -59,9 +60,10 @@ structure NationalAssemblyMandate where
   passesLegislation : Prop
   scrutinisesAndOverseesExecutive : Prop
 
-/-- Section 42(3): the National Assembly's representative purpose and each
-of the four expressly listed means are represented as distinct propositions. -/
+/-- Section 42(3): election, the two representative purposes and each of the
+four expressly listed means are represented as distinct propositions. -/
 def NationalAssemblyMandate.valid (m : NationalAssemblyMandate) : Prop :=
+  m.elected ∧
   m.representsPeople ∧
   m.ensuresGovernmentByPeopleUnderConstitution ∧
   m.choosesPresident ∧
@@ -69,29 +71,32 @@ def NationalAssemblyMandate.valid (m : NationalAssemblyMandate) : Prop :=
   m.passesLegislation ∧
   m.scrutinisesAndOverseesExecutive
 
+theorem section42_3_is_elected
+    (m : NationalAssemblyMandate) (h : m.valid) : m.elected := h.1
+
 theorem section42_3_represents_people
     (m : NationalAssemblyMandate) (h : m.valid) :
-    m.representsPeople := h.1
+    m.representsPeople := h.2.1
 
 theorem section42_3_ensures_government_by_people
     (m : NationalAssemblyMandate) (h : m.valid) :
-    m.ensuresGovernmentByPeopleUnderConstitution := h.2.1
+    m.ensuresGovernmentByPeopleUnderConstitution := h.2.2.1
 
 theorem section42_3_chooses_president
     (m : NationalAssemblyMandate) (h : m.valid) :
-    m.choosesPresident := h.2.2.1
+    m.choosesPresident := h.2.2.2.1
 
 theorem section42_3_provides_national_public_forum
     (m : NationalAssemblyMandate) (h : m.valid) :
-    m.providesNationalPublicForum := h.2.2.2.1
+    m.providesNationalPublicForum := h.2.2.2.2.1
 
 theorem section42_3_passes_legislation
     (m : NationalAssemblyMandate) (h : m.valid) :
-    m.passesLegislation := h.2.2.2.2.1
+    m.passesLegislation := h.2.2.2.2.2.1
 
 theorem section42_3_scrutinises_and_oversees_executive
     (m : NationalAssemblyMandate) (h : m.valid) :
-    m.scrutinisesAndOverseesExecutive := h.2.2.2.2.2
+    m.scrutinisesAndOverseesExecutive := h.2.2.2.2.2.2
 
 /-- Ontology: `ZA-CONST:Institution`, `ZA-CONST:Power` and `ZA-CONST:Competence`.
 Section 42(4) uses "mainly" to qualify the two listed means. Keep that
@@ -193,6 +198,38 @@ theorem section43_each_institution_is_vested_in_exactly_one_sphere :
           other = sphere := by
   intro institution
   cases institution <;> simp [legislativeAuthorityAllocation]
+
+/-- Section 43(1)(a)–(c): each sphere's legislative authority is expressly
+cross-referenced to its operative competence provision. -/
+inductive LegislativeCompetenceReference where
+  | section44
+  | section104
+  | section156
+  deriving DecidableEq, Repr
+
+def legislativeAuthorityCrossReferences :
+    List (LegislativeSphere × LegislativeCompetenceReference) :=
+  [ (.national, .section44)
+  , (.provincial, .section104)
+  , (.local, .section156) ]
+
+theorem section43_cross_reference_catalogue_has_three_entries :
+    legislativeAuthorityCrossReferences.length = 3 := by rfl
+
+theorem section43_national_authority_cross_reference_section44 :
+    (LegislativeSphere.national, LegislativeCompetenceReference.section44) ∈
+      legislativeAuthorityCrossReferences := by decide
+
+theorem section43_provincial_authority_cross_reference_section104 :
+    (LegislativeSphere.provincial, LegislativeCompetenceReference.section104) ∈
+      legislativeAuthorityCrossReferences := by decide
+
+theorem section43_local_authority_cross_reference_section156 :
+    (LegislativeSphere.local, LegislativeCompetenceReference.section156) ∈
+      legislativeAuthorityCrossReferences := by decide
+
+theorem section43_cross_reference_pairs_are_duplicate_free :
+    legislativeAuthorityCrossReferences.Nodup := by decide
 
 /-- LEGACY aggregate retained for compatibility only. The operative
 Section 46 mapping is split between Section46NationalAssemblyComposition
