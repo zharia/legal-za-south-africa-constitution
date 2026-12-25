@@ -7788,3 +7788,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - The negative-witness proofs initially used a decision procedure that could not synthesise `Decidable` for the proposition. Recast them as contradiction proofs: assume validity, unfold the validity predicate and countermodel, and simplify the impossible threshold.
 - The separate Section 37(1) change compiled in the subsequent run [51748787456](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51748787456); that run still failed on the Section 76 proofs before their latest correction. The Chapter 2 checker syntax was also corrected and the three section 37 audit/queue rows remain synchronised.
 - The exact current tree, including the Section 76 proof repairs, requires a fresh full Lean run. No full-project pass is claimed until that run completes.
+
+
+## 25 December 2026 — Section 35(1)(b) child-clause proof anchors
+
+- Continued in canonical Chapter 2 source order. The parent section 35(1)(b) model already required notice of the right to remain silent, notice of the consequences of silence and prompt communication, with independent negative witnesses for omission of either content element and delay.
+- The audit nevertheless left the two separately numbered child clauses (1)(b)(i) and (ii) linked only to the parent structure. Added direct universal projection theorems for each child clause, preserving the distinction between the right-to-silence notice and the consequences notice.
+- Updated both child audit rows, their remediation-queue counterparts and the Chapter 2 checker. Each row now requires its own direct theorem and matching omission countermodel. Both remain PARTIAL / OPEN / HISTORICAL_SOURCE_ONLY; communication adequacy, the precise content to be explained and factual promptness remain external.
+- Exact-head CI is required before treating this tranche as verified.
