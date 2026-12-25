@@ -454,10 +454,25 @@ def main() -> None:
                 "1.4.2": common,
                 "1.4.3": common,
                 "1.6": common | {"section76_1_f_i_assembly_version_requires_council_pass_or_fallback"},
-                "1.7": common | {"section76_1_g_j_council_version_requires_assembly_pass_or_fallback"},
-                "1.8": common | {"section76_1_h_j_alternative_version_requires_both_houses_or_fallback"},
+                "1.7": common | {
+                    "section76_1_g_j_council_version_requires_assembly_pass_or_fallback",
+                    "Section76BillMediation.nationalAssemblyRepassesOriginalBillWithTwoThirds",
+                    "section76_1_j_wrong_version_fallback_countermodel",
+                    "section76_1_j_wrong_version_fallback_does_not_prevent_lapse",
+                    "section76_1_j_original_bill_two_thirds_fallback_witness",
+                    "section76_1_j_original_bill_two_thirds_fallback_prevents_lapse",
+                },
+                "1.8": common | {
+                    "section76_1_h_j_alternative_version_requires_both_houses_or_fallback",
+                    "Section76BillMediation.alternativeVersionFallback",
+                },
                 "1.9": common | {"section76_1_f_i_assembly_version_requires_council_pass_or_fallback", "section76_1_h_j_alternative_version_requires_both_houses_or_fallback"},
-                "1.10": common | {"section76_1_g_j_council_version_requires_assembly_pass_or_fallback", "section76_1_h_j_alternative_version_requires_both_houses_or_fallback"},
+                "1.10": common | {
+                    "section76_1_g_j_council_version_requires_assembly_pass_or_fallback",
+                    "section76_1_h_j_alternative_version_requires_both_houses_or_fallback",
+                    "Section76BillMediation.nationalAssemblyRepassesOriginalBillWithTwoThirds",
+                    "Section76BillMediation.alternativeVersionFallback",
+                },
                 "2": common | {
                     "section76_2_g_assembly_amended_version_requires_council_pass",
                     "section76_2_f_i_council_version_fails_if_assembly_does_not_pass",
