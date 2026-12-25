@@ -7876,3 +7876,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Made the Assembly's alternatives mutually exclusive (pass again or decide not to proceed), and constrained the reconsideration-route assent field in both directions so a discontinued Bill cannot be submitted for assent through that route.
 - Added a positive witness for a rejected Bill with no amendment duty, a countermodel for ignoring actual Council amendments, and a countermodel for submitting a discontinued Bill for assent. Updated all 14 section 75 audit/queue rows and the Chapter 4 checker.
 - Code `5766d577c27039c633572ec4ed8817b40efed89e`; checker `6c667df07210beadb87be5283f067a522aaa1dd7`; audit `6ad21b1542c956e28e0643529f907a9c0629230b`; queue `5de897b8ae7c5da61a8f01faafac6c3298da04b2`. Exact-head CI pending.
+
+
+## 25 December 2026 — Section 37(6)(a)–(h) child-audit traceability
+
+- The eight detention safeguards already had direct clause-specific projection theorems and a universal trigger requiring all safeguards for every qualifying detainee. Their audit wording nevertheless retained a contradictory generic statement that only section-level links were recorded.
+- Removed that generic wording from all eight child rows, synchronised the remediation queue, and strengthened the Chapter 2 checker to require each child theorem independently.
+- This is an audit-integrity improvement; the legal/factual gaps remain explicit, including reasonable-promptness, five-/ten-/two-day computation, access arrangements, evidential necessity for continued detention and remedies.
