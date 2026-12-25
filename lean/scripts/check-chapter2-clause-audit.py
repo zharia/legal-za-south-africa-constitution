@@ -236,6 +236,23 @@ def main() -> None:
         for field in ("operative_rule_assessment", "unresolved_gap"):
             if not row[field].strip():
                 fail(f"line {number}: {field} must not be empty")
+        if row["section"] == "39" and row["clause_path"] == "1":
+            if "section39_every_interpreter_has_mandatory_duties" not in declarations:
+                fail(f"line {number}: section 39(1) must enforce mandatory interpretive duties")
+        if row["section"] == "39" and row["clause_path"] == "1.1":
+            required = {"section39_1_a_dignity_is_required", "section39_1_a_equality_is_required", "section39_1_a_freedom_is_required"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 39(1)(a) must preserve all three founding-value duties")
+        if row["section"] == "39" and row["clause_path"] == "1.2":
+            if "section39_1_b_international_law_is_required" not in declarations:
+                fail(f"line {number}: section 39(1)(b) must require consideration of international law")
+        if row["section"] == "39" and row["clause_path"] == "1.3":
+            if "section39_foreign_law_consideration_is_permissive" not in declarations:
+                fail(f"line {number}: section 39(1)(c) must preserve foreign law as permissive")
+        if row["section"] == "39" and row["clause_path"] == "2":
+            required = {"section39_every_relevant_development_task_promotes_all_three", "section39_2_spirit_is_required", "section39_2_purport_is_required", "section39_2_objects_are_required"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 39(2) must preserve all three development objectives")
         if row["section"] == "39" and row["clause_path"] == "3":
             required = {
                 "Section39ExtentPreservation",
