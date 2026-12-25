@@ -8682,3 +8682,6 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 
 
 - First section 63 CI attempt: Lean compilation succeeded, but the Chapter 4 audit's expected-class guard had not yet been extended to include section 63. Added section 63 to the guard's MODELLED set. The audit classifications and global counts were already synchronised; rerun exact-head CI.
+
+
+- Second section 63 CI attempt: the Chapter 4 audit referenced the intended positive witness under a name that differed from the actual Lean declaration (`section63_1_sitting_schedule_exercise_witness`). Corrected the audit reference; no Lean semantics changed. Exact-head CI pending.
