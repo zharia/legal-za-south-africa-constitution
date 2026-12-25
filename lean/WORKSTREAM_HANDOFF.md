@@ -933,3 +933,10 @@ Outstanding legal inputs: interests-of-justice criteria, permissible conditions,
 Section 35(2)(a) is MODELLED at source-bounded scope. Every detained person, expressly including every sentenced prisoner, must be informed of the reason for detention and informed promptly. The model separately preserves reason notice and promptness, with a countermodel for a sentenced prisoner who receives late notice. The audit, coverage register, remediation queue, classification guards, generator and report have been synchronized.
 
 Outstanding legal/application inputs: adequacy of the reason, case-specific promptness, language and accessibility, proof, lawful exceptions and remedies. Current baseline: 246 MODELLED / 1,374 PARTIAL / 80 UNASSESSED overall; numbered clauses 206 MODELLED / 1,373 PARTIAL; Chapter 2 177 MODELLED / 62 PARTIAL. Run exact-head CI before proceeding.
+
+
+## Next completed tranche — Section 35(2)(b)
+
+Section 35(2)(b) is MODELLED at source-bounded scope. Every detained person, including every sentenced prisoner, must be able to choose and consult a legal practitioner and must be informed promptly of that right. Three distinct countermodels reject omission of choice, consultation or prompt notice. The audit, source register, remediation queue, classification guards, coverage generator and report have been synchronized.
+
+Outstanding legal/application inputs: confidentiality and practical scope of consultation, access arrangements, permissible restrictions, case-specific promptness and remedies. Current baseline: 247 MODELLED / 1,373 PARTIAL / 80 UNASSESSED overall; numbered clauses 207 MODELLED / 1,372 PARTIAL; Chapter 2 178 MODELLED / 61 PARTIAL. Run exact-head CI before proceeding.
