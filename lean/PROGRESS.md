@@ -8479,3 +8479,11 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 
 
 - Third verification attempt passed Lean compilation and the chapter audit, then found the generated coverage report's top-level semantic totals had not been refreshed (the detailed chapter summary was updated, but the global table still showed 397/1,223). Corrected the table to 400 MODELLED / 1,220 PARTIAL. Exact-head report reproducibility and full CI are pending.
+
+
+## 25 December 2026 — Section 51 exact-head verification passed
+
+- Exact-head workflow [7278](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51810966579) passed all 37 Lean targets and all source, amendment, chapter, module-boundary, schedule, report-reproducibility and queue checks.
+- Chapter 4's 320 numbered audit rows now classify 72 MODELLED / 248 PARTIAL. The global source register validates 400 MODELLED / 1,220 PARTIAL / 80 UNASSESSED across 1,700 records; the numbered remediation queue contains 1,219 PARTIAL entries.
+- The workflow's Chapter 4 validation line still printed its former 69/251 summary despite validating the updated rows. Corrected that informational output to 72/248; this does not change the passing proof or guard result.
+- Section 51 remains HISTORICAL_SOURCE_ONLY. Next unit: section 52.
