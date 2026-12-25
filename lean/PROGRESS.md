@@ -7517,3 +7517,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a countermodel containing an actual limitation with neither route, and a theorem that every compliant actual limitation has an authorised route. This preserves the existing detailed proportionality assessment, open-ended relevant-factor inventory and conditional trigger (no justification is required where no limitation occurs).
 - Updated section 36(1) and (2) audit/queue rows and added a Chapter 2 checker guard.
 - Code: `63303bb26566cf399242376f1e565bd24c98f489`; audit: `228550cd0016b89fcd4663ca7eecda8e714dbc00`; queue: `c5dc70c7862632cfb7d6b20570d71a4dafab7b02`; checker: `eaa24c2bf380aab224e126451015ccdae9d2e27d`. Exact-head CI pending.
+
+
+## Chapter 4 — section 72(1)(b): access powers are permissive, constraints attach on exercise
+
+- Added `Section72AccessMeasureExercise` to distinguish the Council's permission to regulate access, search, refuse entry or remove a person from any actual exercise of that permission. Its validity condition applies the existing reasonableness/appropriateness constraints only when a measure is actually taken.
+- Added a theorem deriving validity for any exercised measure and a constructive no-measure witness proving non-exercise is compliant. This prevents the model from turning “reasonable measures may be taken” into a duty to search or regulate access on every occasion.
+- Updated the section 72 parent and 1.2.1 audit rows, corresponding remediation queue rows and the Chapter 4 checker. Contextual reasonableness/appropriateness remains external and the section remains PARTIAL/HISTORICAL_SOURCE_ONLY.
+- Code commit: `cb21984fc3bf631aa847813a4dfdb6285c819576`; audit `975e4d65836e150fb41b8fa5a23557fd19ea2993`; queue `4e15c10ad3f697762e4b70007da99f732c632521`; checker `b8d6089715fe27d480f993ac6966cddf5c04fcc3`. Exact-head CI pending.
