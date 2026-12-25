@@ -8708,3 +8708,12 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Global semantic totals: 464 MODELLED / 1,156 PARTIAL / 80 UNASSESSED across 1,700 clause/text records. Chapter 4 numbered-clause audit: 136 MODELLED / 184 PARTIAL across 320 clauses; the audit file also contains three separately tracked unnumbered spans, all PARTIAL. Remediation queue: 1,155 PARTIAL entries.
 - The workflow's informational Chapter 4 summary still printed the prior 131/189 split even though the classification guard and report used the current baseline. Corrected the summary output to 136/184.
 - Section 63(1)–(3) and section 64(6)–(7) are now exact-head verified. All remain HISTORICAL_SOURCE_ONLY; this is not a current-law audit.
+
+
+## 25 December 2026 — Section 65(1), NCOP decisions
+
+- Added an exact five-of-nine positive witness to the universal provincial-voting model. The witness requires one vote from each of nine provinces, cast through each delegation head, with exactly five provinces in favour.
+- Retained the four-of-nine countermodel and the separate constitutional-exception decision branch. The ordinary five-vote threshold is not imposed when another constitutional rule governs.
+- Promoted section 65(1) to MODELLED and updated the Chapter 4 audit, source coverage, remediation queue, classification/declaration guards, global semantic guard, coverage generator and report.
+- Expected inventory: Chapter 4 137 MODELLED / 183 PARTIAL across 320 numbered clauses; global 465 MODELLED / 1,155 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; remediation queue 1154 PARTIAL entries.
+- Exact-head CI pending. The proof uses a finite nine-province witness; actual province votes, delegation-head authority, applicable constitutional exceptions and factual application remain external. Classification remains HISTORICAL_SOURCE_ONLY.
