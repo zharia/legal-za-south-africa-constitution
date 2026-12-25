@@ -7907,6 +7907,7 @@ theorem section76_1_f_i_assembly_version_requires_council_pass_or_fallback
     (hOutcome : m.outcome = .nationalAssemblyVersion)
     (hCouncilDidNotPass : ¬ m.councilPassesVersion) :
     m.billLapses ↔ ¬ m.nationalAssemblyRepassesWithTwoThirds := by
+    nationalAssemblyRepassesOriginalBillWithTwoThirds := False
   have hRule := h.2.2 hAgreed
   have hRule' :
       (m.councilPassesVersion → ¬ m.billLapses) ∧
@@ -8024,6 +8025,7 @@ def section76_2_assembly_amended_version_council_passes_witness :
   nationalAssemblyPassesVersion := True
   councilPassesVersion := True
   nationalAssemblyRepassesWithTwoThirds := False
+  nationalAssemblyRepassesOriginalBillWithTwoThirds := False
   billLapses := False
 
 theorem section76_2_assembly_amended_version_council_passes_is_valid :
@@ -8232,6 +8234,7 @@ theorem section76_1_e_deadline_requires_lapse_unless_two_thirds
     (hNoAgreement : ¬ m.mediationCommitteeAgreed)
     (hDeadline : 30 ≤ m.daysInMediation) :
     m.billLapses ↔ ¬ m.nationalAssemblyRepassesWithTwoThirds := by
+    nationalAssemblyRepassesOriginalBillWithTwoThirds := False
   simpa [hAssemblyOrigin] using h.2.1 hNoAgreement hDeadline
 
 /-- Under section 76(2)(e), a Council-originated Bill lapses after the
@@ -8256,6 +8259,7 @@ def section76_1_e_deadline_without_lapse_or_fallback_countermodel :
   nationalAssemblyPassesVersion := False
   councilPassesVersion := False
   nationalAssemblyRepassesWithTwoThirds := False
+  nationalAssemblyRepassesOriginalBillWithTwoThirds := False
   billLapses := False
 
 theorem section76_1_e_deadline_without_lapse_or_fallback_is_invalid :
@@ -8293,6 +8297,7 @@ def section76_2_e_council_originated_lapse_countermodel :
   nationalAssemblyPassesVersion := False
   councilPassesVersion := False
   nationalAssemblyRepassesWithTwoThirds := True
+  nationalAssemblyRepassesOriginalBillWithTwoThirds := False
   billLapses := True
 
 theorem section76_2_e_council_originated_bill_must_lapse :
