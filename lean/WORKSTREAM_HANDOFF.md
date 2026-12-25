@@ -875,10 +875,15 @@ The current reconciled baseline includes the Section 37(2)(a)–(b) clause promo
 - 198 MODELLED / 1,381 PARTIAL across 1,579 numbered clauses; 1,381 numbered PARTIAL remediation entries.
 - Chapter 2: 169 MODELLED / 70 PARTIAL across 239 source records.
 
-The Section 37(6)(a)–(h) audit rows now expose the containing `EmergencyDetentionSafeguards` structure and `.valid` predicate alongside their direct child projections; all eight remain PARTIAL. The latest full run compiled the Lean model and passed the other guards but found a manually added narrative in `COVERAGE_REPORT.md` that diverged from the generator. That narrative has been removed. Exact-head run 6761 is the verification gate for the corrected report. Do not treat the tranche as verified until it passes.
+The Section 37(6)(a)–(h) audit rows now expose the containing `EmergencyDetentionSafeguards` structure and `.valid` predicate alongside their direct child projections; all eight remain PARTIAL. Exact-head workflow [6774](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51755357941) has now passed: all 37 Lean targets, source and chapter audits, amendment replay, module boundaries, schedule checks and generated-report reproducibility. Chapter 2 validates at 169 MODELLED / 70 PARTIAL, all HISTORICAL_SOURCE_ONLY. This is a verified milestone, not completion of the Constitution: the 70 Chapter 2 PARTIAL records and the remaining chapters still require clause-level formalisation, and current-law reconciliation, precedent integration and independent legal review remain separate gates.
 
 
 - Section 73(2)(b): added an independent negative witness for the section 214 legislation trigger, complementing the money-Bill witness. Checker, audit and queue updated. Code `365fcd5beb2d8be66fa6167c1597b266e2cbe19b`; checker `9b521ac14b91e28030fad913a8bf442cabd0d302`; audit `359226c48749e0d507e71c7ec283ff0431f74c4e`; queue `b460658f1a16fc54d1848072953c742f99c637d0`. Exact-head CI pending.
 
 
 - Section 73(2)(a): added a countermodel rejecting an ordinary Assembly Bill introduced by someone outside the four authorised classes. Code `aeb6c9727d98a46a2e2c3816f3382ddea15fc54f`; checker `8f259adb9798d52b9c144a1ae140d979f06ad96f`; audit `79284bdb8533862cf20affcd0799f12c420a890e`; queue `4d7b0ee2b5776491a8d68a1d0facf3278dc31f8d`. Exact-head CI pending.
+
+
+## Verification milestone — 25 December 2026
+
+Run 6774 passed on the exact head. Lean completed all 37 jobs; the Chapter 2 audit validated 239 records (169 MODELLED, 70 PARTIAL); all remaining audit/manifest/module/schedule checks passed; `COVERAGE_REPORT.md` reproduced exactly from its generator. Continue from the latest master state. Preserve the distinction between a verified source-bounded model and a complete current-law formalisation.
