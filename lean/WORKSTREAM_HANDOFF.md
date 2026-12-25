@@ -1104,3 +1104,6 @@ Exact-head workflow [7086](https://github.com/zharia/legal-za-south-africa-const
 Section 6(1) now has a versioned source model: eleven historical official-language entries from the pinned Constitution, mapped in order to the amended OfficialLanguage catalogue, with South African Sign Language as the one additional entry. The Lean proofs establish historical count/distinctness, order preservation and the one-entry delta. The amendment's replacement payload and conflicting commencement evidence remain separate; no legal commencement date is asserted. The Chapter 1 audit, canonical register, queue, checker, global guard, generator and report have been updated.
 
 Current inventory: 301 MODELLED / 1,319 PARTIAL / 80 UNASSESSED; 261 MODELLED / 1,318 PARTIAL numbered clauses; Chapter 1 11 MODELLED / 13 PARTIAL. Run exact-head CI. The next unresolved Chapter 1 source records are section 6(2) onward; retain the distinction between textual formalisation and current-law/precedent reconciliation.
+
+
+Build correction: the first section 6(1) CI run found one declaration-order error (a theorem referenced a later declaration). Replaced the forward reference with `by decide`; exact-head CI is required again.
