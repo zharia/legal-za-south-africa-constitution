@@ -37,8 +37,8 @@ This report distinguishes source indexing from semantic legal review.
 
 | Status | Clause/text records |
 |---|---:|
-| MODELLED | 357 |
-| PARTIAL | 1,263 |
+| MODELLED | 367 |
+| PARTIAL | 1,253 |
 | UNASSESSED | 80 |
 
 ## Source mapping status
@@ -95,7 +95,7 @@ Chapter 3 sections 40–41 are MODELLED at source-bounded clause scope. Section 
 | Modelled | 39 |
 | Partially modelled | 281 |
 
-Chapter 4 sections 42–44 are MODELLED at source-bounded clause scope. Section 42 preserves the two distinct Houses, their legislative participation, the National Assembly's election, purposes and four listed means, the NCOP's representative purpose and non-exhaustive 'mainly' qualifier, the President's permissive extraordinary-sitting power, and the exclusive Cape Town/default versus statutory alternative seat routes. Section 43 proves the one-to-one allocation of legislative authority to Parliament, provincial legislatures and Municipal Councils, including the separate section 44, 104 and 156 cross-references. Section 44 preserves the separate National Assembly and NCOP powers, Schedule 5 intervention's permissive modality, subject-matter/procedure/necessity constraints and five grounds, the two alternative Schedule 4 incidental-legislation bases, and Parliament's exercise-triggered constitutional constraints. Countermodels reject missing Schedule 5 subject matter, section 76(1) procedure, necessity and fifth-ground predicates; positive witnesses prove each section 44(3) alternative independently. The remaining 291 numbered records in sections 45–82 remain PARTIAL pending clause-specific semantic completion.
+Chapter 4 sections 42–45 are MODELLED at source-bounded clause scope. Section 42 preserves the two distinct Houses, their legislative participation, the National Assembly's election, purposes and four listed means, the NCOP's representative purpose and non-exhaustive 'mainly' qualifier, the President's permissive extraordinary-sitting power, and the exclusive Cape Town/default versus statutory alternative seat routes. Section 43 proves the one-to-one allocation of legislative authority to Parliament, provincial legislatures and Municipal Councils, including the separate section 44, 104 and 156 cross-references. Section 44 preserves the separate National Assembly and NCOP powers, Schedule 5 intervention's permissive modality, subject-matter/procedure/necessity constraints and five grounds, the two alternative Schedule 4 incidental-legislation bases, and Parliament's exercise-triggered constitutional constraints. Section 45(1) composes the joint rules committee mandate with all four required matters: legislative-process facilitation and time-limit power; joint committees with both Houses represented to consider and report on referred sections 74/75 Bills; annual constitutional review; and regulation of all four named committee bodies. Independent omission countermodels cover the parent mandate and each child duty. Section 45(2) proves exact privilege/immunity parity for Cabinet members, Assembly members and NCOP delegates, with a separate omission countermodel for each class. The remaining 281 numbered records in sections 46–82 remain PARTIAL pending clause-specific semantic completion.
 
 ## Chapter 5 clause audit
 
