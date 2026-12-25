@@ -7429,3 +7429,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a least-severe-punishment model for changed prescribed punishments between commission and sentencing. It uses an explicit legal severity-order relation rather than inventing a numeric legal scale; a countermodel rejects imposing the more severe of the two prescriptions.
 - Updated parent and clause-level audit/queue rows and Chapter 2 checker guards. Identity/finality, offence classification, legal severity ordering, amendment chronology, remedies and factual application remain external.
 - Code: `09c55aec1aa605ab9a3fd1910693985ddd901be6`; audit: `c637983f5d8526d7c46cf10a1a24fa90d60975c6`; queue: `05ba59045b488f8808b67555b7a864265732167f`; checker: `a23cc84d11bf36c3502ee08f702c08adf1f5930f`. Exact-head CI pending.
+
+
+## Chapter 2 audit disclosure repair — section 35(3)(g), (m) and (n)
+
+- The Chapter 2 validator subsequently identified three remaining clause rows whose gap fields did not explicitly carry the required `clause-specific` marker, and whose assessments needed the broader section-level model disclosure. Added the disclosures to rows 3.7, 3.13 and 3.14 and synchronized their queue rows. No Lean semantics changed.
+- Audit: `dbf479d1f997277764593f8e9a2d688a340cdc46`; queue: `ac7810293490e9d0468179908add8ccecb49afe2`. Exact-head CI pending.
