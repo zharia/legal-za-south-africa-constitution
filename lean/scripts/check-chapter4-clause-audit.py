@@ -137,7 +137,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/04.md")
         if row["source_file"] != "en/04.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in {"42", "43", "44"} else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45"} else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: Chapter 4 coverage class differs from the source-bounded model status")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -1299,17 +1299,103 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 49(2) must keep dissolution and term-expiry deadline clocks distinct")
-        if row["section"] == "45" and row["clause_path"] == "2":
-            required = {
-                "Section45JointCommitteeParticipant",
-                "Section45PrivilegeParityAssessment",
-                "Section45PrivilegeParityAssessment.compliant",
-                "section45_2_joint_committee_preserves_each_privilege_and_immunity",
-                "section45_2_missing_ncop_privilege_countermodel",
-                "section45_2_withholding_a_joint_committee_privilege_is_invalid",
+        if row["section"] == "45":
+            required_by_clause = {
+                "1": {
+                    "Section45JointRulesCommitteeComplete",
+                    "Section45JointRulesCommitteeComplete.valid",
+                    "section45_1_integrated_model_preserves_parent_and_all_four_paragraphs",
+                    "section45_1_joint_rules_committee_establishment_is_mandatory",
+                    "section45_1_missing_joint_rules_committee_countermodel",
+                    "section45_1_rules_and_orders_are_mandatory",
+                    "section45_1_missing_rules_and_orders_countermodel",
+                    "section45_1_rules_must_concern_joint_business",
+                    "section45_1_wrong_business_countermodel",
+                    "section45_1_enumerated_matters_cannot_be_omitted",
+                    "section45_1_omitted_enumerated_matters_countermodel",
+                },
+                "2": {
+                    "Section45JointCommitteeParticipant",
+                    "Section45PrivilegeParityAssessment",
+                    "Section45PrivilegeParityAssessment.compliant",
+                    "section45_2_joint_committee_preserves_each_privilege_and_immunity",
+                    "section45_2_missing_ncop_privilege_countermodel",
+                    "section45_2_withholding_a_joint_committee_privilege_is_invalid",
+                    "section45_2_missing_cabinet_privilege_countermodel",
+                    "section45_2_withholding_a_cabinet_privilege_is_invalid",
+                    "section45_2_missing_assembly_privilege_countermodel",
+                    "section45_2_withholding_an_assembly_privilege_is_invalid",
+                },
+                "1.1": {
+                    "section45_1a_procedures_facilitate_legislative_process",
+                    "section45_1a_time_limit_may_be_set_for_any_step",
+                    "section45_1_a_facilitation_is_required",
+                    "section45_1_a_missing_facilitation_countermodel",
+                    "section45_1_a_time_limit_power_must_be_preserved",
+                    "section45_1_a_missing_time_limit_power_countermodel",
+                },
+                "1.2": {
+                    "section45_1b_joint_committee_has_both_houses_represented",
+                    "section45_1b_referred_bill_is_within_sections74_or75",
+                    "section45_1b_committee_considers_referred_bill",
+                    "section45_1b_committee_reports_on_referred_bill",
+                    "section45_1_b_joint_committee_is_required",
+                    "section45_1_b_no_joint_committee_countermodel",
+                    "section45_1_b_both_houses_must_be_represented",
+                    "section45_1_b_missing_house_representation_countermodel",
+                    "section45_1_b_referred_bill_scope_is_limited",
+                    "section45_1_b_wrong_bill_scope_countermodel",
+                    "section45_1_b_referred_bill_must_be_considered",
+                    "section45_1_b_no_consideration_countermodel",
+                    "section45_1_b_referred_bill_must_be_reported",
+                    "section45_1_b_no_report_countermodel",
+                },
+                "1.3": {
+                    "section45_1c_constitutional_review_committee_established",
+                    "section45_1c_constitution_reviewed_at_least_annually",
+                    "section45_1_c_review_committee_is_required",
+                    "section45_1_c_no_review_committee_countermodel",
+                    "section45_1_c_annual_review_is_required",
+                    "section45_1_c_no_annual_review_countermodel",
+                },
+                "1.4": {
+                    "section45_1d_regulates_joint_rules_committee_business",
+                    "section45_1d_regulates_mediation_committee_business",
+                    "section45_1d_regulates_constitutional_review_committee_business",
+                    "section45_1d_regulates_paragraph_b_joint_committees_business",
+                    "section45_1_d_joint_rules_business_must_be_regulated",
+                    "section45_1_d_missing_joint_rules_regulation_countermodel",
+                    "section45_1_d_mediation_business_must_be_regulated",
+                    "section45_1_d_missing_mediation_regulation_countermodel",
+                    "section45_1_d_review_business_must_be_regulated",
+                    "section45_1_d_missing_review_regulation_countermodel",
+                    "section45_1_d_paragraph_b_business_must_be_regulated",
+                    "section45_1_d_missing_paragraph_b_regulation_countermodel",
+                },
+                "1.4.1": {
+                    "section45_1d_regulates_joint_rules_committee_business",
+                    "section45_1_d_joint_rules_business_must_be_regulated",
+                    "section45_1_d_missing_joint_rules_regulation_countermodel",
+                },
+                "1.4.2": {
+                    "section45_1d_regulates_mediation_committee_business",
+                    "section45_1_d_mediation_business_must_be_regulated",
+                    "section45_1_d_missing_mediation_regulation_countermodel",
+                },
+                "1.4.3": {
+                    "section45_1d_regulates_constitutional_review_committee_business",
+                    "section45_1_d_review_business_must_be_regulated",
+                    "section45_1_d_missing_review_regulation_countermodel",
+                },
+                "1.4.4": {
+                    "section45_1d_regulates_paragraph_b_joint_committees_business",
+                    "section45_1_d_paragraph_b_business_must_be_regulated",
+                    "section45_1_d_missing_paragraph_b_regulation_countermodel",
+                },
             }
+            required = required_by_clause.get(row["clause_path"], set())
             if not required.issubset(set(declarations)):
-                fail(f"line {line}: section 45(2) must preserve privilege/immunity parity for each named participant class")
+                fail(f"line {line}: section 45 clause lacks its specific rule and omission witnesses")
         if not declarations:
             fail(f"line {line}: mapped clause needs at least one Lean declaration")
         for declaration in declarations:
@@ -1318,7 +1404,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 4 clause set, including section 48 text")
-    print("Validated all 320 Chapter 4 numbered clauses: 29 MODELLED, 291 PARTIAL; historical-source-only.")
+    print("Validated all 320 Chapter 4 numbered clauses: 40 MODELLED, 280 PARTIAL; historical-source-only.")
 
 
 if __name__ == "__main__":
