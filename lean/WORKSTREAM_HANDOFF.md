@@ -1110,3 +1110,8 @@ Build correction: the first section 6(1) CI run found one declaration-order erro
 
 
 The second CI run exposed an incomplete audit-to-model link for section 6(1): its guard requires the exact amendment payload and the separate commencement-evidence structure/theorem. Added those declaration references to the source audit. No commencement date has been selected; rerun exact-head CI.
+
+
+## Verification milestone — section 6(1), 25 December 2026
+
+Exact-head workflow [7105](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51789971162) passed: all 37 Lean targets, all chapter/source/manifest/ontology/schedule guards, amendment replay, global coverage validation, report reproducibility and queue parity. Chapter 1: 11 MODELLED / 13 PARTIAL; remediation queue: 1,318 numbered PARTIAL provisions. The section 6(1) model preserves historical and amended source versions without resolving or asserting legal commencement.
