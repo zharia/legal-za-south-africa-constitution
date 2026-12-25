@@ -462,6 +462,18 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 71(3) must universally cover permanent-member remuneration")
+        if row["section"] == "80" and row["clause_path"] in {"1", "2", "2.1", "2.2"}:
+            required = {
+                "ParliamentaryConstitutionalChallenge.eligible",
+                "ParliamentaryConstitutionalChallenge.compliant",
+                "section80_every_filed_application_meets_eligibility",
+                "section80_under_supported_application_countermodel",
+                "section80_under_supported_filed_application_is_noncompliant",
+                "section80_late_application_countermodel",
+                "section80_late_filed_application_is_noncompliant",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 80 must enforce the one-third and 30-day conditions on every filed application")
         if row["section"] == "79" and row["clause_path"] in {"1", "4", "4.1", "4.2"}:
             required = {
                 "PresidentialBillDecision",
