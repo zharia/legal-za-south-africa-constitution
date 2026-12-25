@@ -35,6 +35,18 @@ def main() -> None:
     ]
     unnumbered_audit = [
         row for row in audit
+        if row["section"] == "66" and row["clause_path"] == "2":
+            required = {
+                "Section66UniversalAttendancePower",
+                "Section66UniversalAttendancePower.compliant",
+                "section66_2_every_listed_actor_and_venue_is_within_attendance_power",
+                "section66_2_unnamed_actor_requirement_countermodel",
+                "section66_2_unnamed_actor_cannot_be_required",
+                "section66_2_no_requirement_countermodel",
+                "section66_2_nonexercise_of_attendance_power_is_compliant",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 66(2) must preserve the discretionary power and constrain every actual attendance requirement")
         if row["section"] == "67" and row["clause_path"] == "1"
         and row["source_line_start"] == "295" and row["source_line_end"] == "295"
     ]
