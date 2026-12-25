@@ -8062,3 +8062,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Synchronized the Chapter 2 audit, source register, remediation queue, Chapter 2 guard, global coverage guard, coverage generator and report.
 - New inventory: 249 MODELLED, 1,371 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 209 MODELLED and 1,370 PARTIAL across 1,579 numbered clauses; 1,370 numbered remediation entries. Chapter 2: 180 MODELLED and 59 PARTIAL across 239 source records.
 - Exact-head CI is required to verify the updated tranche. Substantial-injustice thresholds, legality standards, assignment/access procedures, evidence, remedies and factual application remain legal inputs.
+
+
+## 25 December 2026 — Sections 35(2)(e)–(f): detention conditions and protected visitors
+
+- Promoted section 35(2)(e), section 35(2)(f), and the four separately enumerated visitor-category records (2)(f)(i)–(iv) to MODELLED at source-bounded scope.
+- Section 35(2)(e) is person-indexed over detained persons and sentenced prisoners. The model requires dignity-consistent conditions and separately projects opportunity for exercise, adequate accommodation, adequate nutrition, reading material and medical treatment; the latter four are represented at State expense. A countermodel rejects omission of the listed minimum package.
+- Section 35(2)(f) retains four distinct protected relationships: spouse/partner, next of kin, chosen religious counsellor and chosen medical practitioner. For each relationship that actually exists for a detained person, both communication and visits are required. Separate countermodels reject denial of communication and denial of visits; the no-visitor boundary witness avoids inventing a relationship or visitor.
+- Synchronized the Chapter 2 audit, source register, remediation queue, classification guards, coverage generator and generated report.
+- New inventory: 255 MODELLED, 1,365 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 215 MODELLED and 1,364 PARTIAL across 1,579 numbered clauses; 1,364 numbered remediation entries. Chapter 2: 186 MODELLED and 53 PARTIAL across 239 source records.
+- Exact-head CI is required to verify the updated tranche. Dignity standards, adequacy, resource facts, individual needs, visitor-relationship proof, confidentiality, reasonable security restrictions, practical access and remedies remain legal/application inputs.
