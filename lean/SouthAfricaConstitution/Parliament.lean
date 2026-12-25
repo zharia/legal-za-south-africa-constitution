@@ -8715,6 +8715,94 @@ theorem section68_1_a_every_item_before_council_has_all_five_powers
       p.mayReject legislation :=
   h legislation hBefore
 
+/-- Positive witness: an item before the Council is subject to all five
+distinct consideration powers. -/
+def section68_1_a_five_powers_witness :
+    Section68UniversalConsiderationPowers Unit where
+  beforeCouncilUnderThisChapter := fun _ => True
+  mayConsider := fun _ => True
+  mayPass := fun _ => True
+  mayAmend := fun _ => True
+  mayProposeAmendments := fun _ => True
+  mayReject := fun _ => True
+
+theorem section68_1_a_five_powers_witness_is_compliant :
+    section68_1_a_five_powers_witness.compliant := by
+  simp [Section68UniversalConsiderationPowers.compliant,
+    section68_1_a_five_powers_witness]
+
+/-- Each consideration power is an independent operative limb; these
+countermodels reject omission of any one of the five powers. -/
+def section68_1_a_no_consider_countermodel :
+    Section68UniversalConsiderationPowers Unit where
+  beforeCouncilUnderThisChapter := fun _ => True
+  mayConsider := fun _ => False
+  mayPass := fun _ => True
+  mayAmend := fun _ => True
+  mayProposeAmendments := fun _ => True
+  mayReject := fun _ => True
+
+theorem section68_1_a_consider_power_is_required :
+    ¬ section68_1_a_no_consider_countermodel.compliant := by
+  simp [Section68UniversalConsiderationPowers.compliant,
+    section68_1_a_no_consider_countermodel]
+
+def section68_1_a_no_pass_countermodel :
+    Section68UniversalConsiderationPowers Unit where
+  beforeCouncilUnderThisChapter := fun _ => True
+  mayConsider := fun _ => True
+  mayPass := fun _ => False
+  mayAmend := fun _ => True
+  mayProposeAmendments := fun _ => True
+  mayReject := fun _ => True
+
+theorem section68_1_a_pass_power_is_required :
+    ¬ section68_1_a_no_pass_countermodel.compliant := by
+  simp [Section68UniversalConsiderationPowers.compliant,
+    section68_1_a_no_pass_countermodel]
+
+def section68_1_a_no_amend_countermodel :
+    Section68UniversalConsiderationPowers Unit where
+  beforeCouncilUnderThisChapter := fun _ => True
+  mayConsider := fun _ => True
+  mayPass := fun _ => True
+  mayAmend := fun _ => False
+  mayProposeAmendments := fun _ => True
+  mayReject := fun _ => True
+
+theorem section68_1_a_amend_power_is_required :
+    ¬ section68_1_a_no_amend_countermodel.compliant := by
+  simp [Section68UniversalConsiderationPowers.compliant,
+    section68_1_a_no_amend_countermodel]
+
+def section68_1_a_no_propose_amendments_countermodel :
+    Section68UniversalConsiderationPowers Unit where
+  beforeCouncilUnderThisChapter := fun _ => True
+  mayConsider := fun _ => True
+  mayPass := fun _ => True
+  mayAmend := fun _ => True
+  mayProposeAmendments := fun _ => False
+  mayReject := fun _ => True
+
+theorem section68_1_a_propose_amendments_power_is_required :
+    ¬ section68_1_a_no_propose_amendments_countermodel.compliant := by
+  simp [Section68UniversalConsiderationPowers.compliant,
+    section68_1_a_no_propose_amendments_countermodel]
+
+def section68_1_a_no_reject_countermodel :
+    Section68UniversalConsiderationPowers Unit where
+  beforeCouncilUnderThisChapter := fun _ => True
+  mayConsider := fun _ => True
+  mayPass := fun _ => True
+  mayAmend := fun _ => True
+  mayProposeAmendments := fun _ => True
+  mayReject := fun _ => False
+
+theorem section68_1_a_reject_power_is_required :
+    ¬ section68_1_a_no_reject_countermodel.compliant := by
+  simp [Section68UniversalConsiderationPowers.compliant,
+    section68_1_a_no_reject_countermodel]
+
 /-- Section 68(1)(b): initiation/preparation authority is indexed by the
 legislative instrument. Schedule 4 and section 76(3) are separate routes;
 money Bills are excluded from both initiation and preparation. -/
