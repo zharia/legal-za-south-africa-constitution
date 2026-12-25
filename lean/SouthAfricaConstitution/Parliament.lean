@@ -3930,6 +3930,339 @@ theorem section47_4_vacancy_must_be_filled_under_national_legislation
     (hv : v.vacancyExists) :
     v.vacancyFilledInTermsOfNationalLegislation := h hv
 
+/-! ## Section 47 — integrated eligibility and membership rules
+
+The following witnesses distinguish each express eligibility bar, preserve
+the two State-service exceptions, and exercise the conditional boundaries in
+subsections (2)–(4). They formalise the enacted text without deciding the
+external legal classifications identified in the clause audit. -/
+
+/-- A person who satisfies every other represented condition but is not a
+citizen is not eligible for Assembly membership. -/
+def section47_non_citizen_countermodel : Section47MembershipEligibility where
+  citizen := False
+  qualifiedToVoteForNationalAssembly := True
+  remuneratedStateAppointmentOrService := False
+  isPresidentDeputyPresidentMinisterOrDeputyMinister := False
+  otherOfficeBearerFunctionsCompatibleWithAssemblyMembership := False
+  otherOfficeBearerDeclaredCompatibleByNationalLegislation := False
+  permanentNCOPDelegateOrProvincialOrMunicipalCouncillor := False
+  unrehabilitatedInsolvent := False
+  declaredOfUnsoundMindByCourtOfRepublic := False
+  convictedAfterSectionTookEffect := False
+  imprisonmentMonths := 0
+  imprisonmentWithoutOptionOfFine := False
+  offenceCommittedInRepublic := False
+  offenceCommittedOutsideRepublic := False
+  foreignConductWouldBeOffenceInRepublic := False
+  appealAgainstConvictionOrSentenceDetermined := False
+  timeForAppealExpired := False
+  fiveYearsSinceSentenceCompleted := False
+
+theorem section47_non_citizen_is_not_eligible :
+    ¬ section47_non_citizen_countermodel.eligible := by
+  simp [Section47MembershipEligibility.eligible,
+    Section47MembershipEligibility.remuneratedStateServiceDisqualifies,
+    Section47MembershipEligibility.criminalDisqualificationApplies,
+    section47_non_citizen_countermodel]
+
+/-- A person who is not qualified to vote cannot satisfy the membership
+eligibility rule, even when every represented disqualification is absent. -/
+def section47_unqualified_voter_countermodel : Section47MembershipEligibility where
+  citizen := True
+  qualifiedToVoteForNationalAssembly := False
+  remuneratedStateAppointmentOrService := False
+  isPresidentDeputyPresidentMinisterOrDeputyMinister := False
+  otherOfficeBearerFunctionsCompatibleWithAssemblyMembership := False
+  otherOfficeBearerDeclaredCompatibleByNationalLegislation := False
+  permanentNCOPDelegateOrProvincialOrMunicipalCouncillor := False
+  unrehabilitatedInsolvent := False
+  declaredOfUnsoundMindByCourtOfRepublic := False
+  convictedAfterSectionTookEffect := False
+  imprisonmentMonths := 0
+  imprisonmentWithoutOptionOfFine := False
+  offenceCommittedInRepublic := False
+  offenceCommittedOutsideRepublic := False
+  foreignConductWouldBeOffenceInRepublic := False
+  appealAgainstConvictionOrSentenceDetermined := False
+  timeForAppealExpired := False
+  fiveYearsSinceSentenceCompleted := False
+
+theorem section47_unqualified_voter_is_not_eligible :
+    ¬ section47_unqualified_voter_countermodel.eligible := by
+  simp [Section47MembershipEligibility.eligible,
+    Section47MembershipEligibility.remuneratedStateServiceDisqualifies,
+    Section47MembershipEligibility.criminalDisqualificationApplies,
+    section47_unqualified_voter_countermodel]
+
+/-- Remunerated State service is disqualifying only where neither express
+exception applies. -/
+def section47_disqualifying_state_service_countermodel :
+    Section47MembershipEligibility where
+  citizen := True
+  qualifiedToVoteForNationalAssembly := True
+  remuneratedStateAppointmentOrService := True
+  isPresidentDeputyPresidentMinisterOrDeputyMinister := False
+  otherOfficeBearerFunctionsCompatibleWithAssemblyMembership := False
+  otherOfficeBearerDeclaredCompatibleByNationalLegislation := False
+  permanentNCOPDelegateOrProvincialOrMunicipalCouncillor := False
+  unrehabilitatedInsolvent := False
+  declaredOfUnsoundMindByCourtOfRepublic := False
+  convictedAfterSectionTookEffect := False
+  imprisonmentMonths := 0
+  imprisonmentWithoutOptionOfFine := False
+  offenceCommittedInRepublic := False
+  offenceCommittedOutsideRepublic := False
+  foreignConductWouldBeOffenceInRepublic := False
+  appealAgainstConvictionOrSentenceDetermined := False
+  timeForAppealExpired := False
+  fiveYearsSinceSentenceCompleted := False
+
+theorem section47_disqualifying_state_service_excludes :
+    ¬ section47_disqualifying_state_service_countermodel.eligible := by
+  simp [Section47MembershipEligibility.eligible,
+    Section47MembershipEligibility.remuneratedStateServiceDisqualifies,
+    Section47MembershipEligibility.criminalDisqualificationApplies,
+    section47_disqualifying_state_service_countermodel]
+
+/-- The President/Minister exception is operative even where the person
+otherwise has remunerated State service. -/
+def section47_minister_state_service_exception_witness :
+    Section47MembershipEligibility where
+  citizen := True
+  qualifiedToVoteForNationalAssembly := True
+  remuneratedStateAppointmentOrService := True
+  isPresidentDeputyPresidentMinisterOrDeputyMinister := True
+  otherOfficeBearerFunctionsCompatibleWithAssemblyMembership := False
+  otherOfficeBearerDeclaredCompatibleByNationalLegislation := False
+  permanentNCOPDelegateOrProvincialOrMunicipalCouncillor := False
+  unrehabilitatedInsolvent := False
+  declaredOfUnsoundMindByCourtOfRepublic := False
+  convictedAfterSectionTookEffect := False
+  imprisonmentMonths := 0
+  imprisonmentWithoutOptionOfFine := False
+  offenceCommittedInRepublic := False
+  offenceCommittedOutsideRepublic := False
+  foreignConductWouldBeOffenceInRepublic := False
+  appealAgainstConvictionOrSentenceDetermined := False
+  timeForAppealExpired := False
+  fiveYearsSinceSentenceCompleted := False
+
+theorem section47_minister_state_service_exception_preserves_eligibility :
+    section47_minister_state_service_exception_witness.eligible := by
+  simp [Section47MembershipEligibility.eligible,
+    Section47MembershipEligibility.remuneratedStateServiceDisqualifies,
+    Section47MembershipEligibility.criminalDisqualificationApplies,
+    section47_minister_state_service_exception_witness]
+
+/-- The second State-service exception requires both functional
+compatibility and declaration by national legislation. -/
+def section47_compatible_office_bearer_exception_witness :
+    Section47MembershipEligibility where
+  citizen := True
+  qualifiedToVoteForNationalAssembly := True
+  remuneratedStateAppointmentOrService := True
+  isPresidentDeputyPresidentMinisterOrDeputyMinister := False
+  otherOfficeBearerFunctionsCompatibleWithAssemblyMembership := True
+  otherOfficeBearerDeclaredCompatibleByNationalLegislation := True
+  permanentNCOPDelegateOrProvincialOrMunicipalCouncillor := False
+  unrehabilitatedInsolvent := False
+  declaredOfUnsoundMindByCourtOfRepublic := False
+  convictedAfterSectionTookEffect := False
+  imprisonmentMonths := 0
+  imprisonmentWithoutOptionOfFine := False
+  offenceCommittedInRepublic := False
+  offenceCommittedOutsideRepublic := False
+  foreignConductWouldBeOffenceInRepublic := False
+  appealAgainstConvictionOrSentenceDetermined := False
+  timeForAppealExpired := False
+  fiveYearsSinceSentenceCompleted := False
+
+theorem section47_compatible_office_bearer_exception_preserves_eligibility :
+    section47_compatible_office_bearer_exception_witness.eligible := by
+  simp [Section47MembershipEligibility.eligible,
+    Section47MembershipEligibility.remuneratedStateServiceDisqualifies,
+    Section47MembershipEligibility.criminalDisqualificationApplies,
+    section47_compatible_office_bearer_exception_witness]
+
+/-- Each of the remaining three non-criminal exclusions is independently
+sufficient to defeat eligibility. -/
+def section47_other_legislature_member_countermodel :
+    Section47MembershipEligibility where
+  citizen := True
+  qualifiedToVoteForNationalAssembly := True
+  remuneratedStateAppointmentOrService := False
+  isPresidentDeputyPresidentMinisterOrDeputyMinister := False
+  otherOfficeBearerFunctionsCompatibleWithAssemblyMembership := False
+  otherOfficeBearerDeclaredCompatibleByNationalLegislation := False
+  permanentNCOPDelegateOrProvincialOrMunicipalCouncillor := True
+  unrehabilitatedInsolvent := False
+  declaredOfUnsoundMindByCourtOfRepublic := False
+  convictedAfterSectionTookEffect := False
+  imprisonmentMonths := 0
+  imprisonmentWithoutOptionOfFine := False
+  offenceCommittedInRepublic := False
+  offenceCommittedOutsideRepublic := False
+  foreignConductWouldBeOffenceInRepublic := False
+  appealAgainstConvictionOrSentenceDetermined := False
+  timeForAppealExpired := False
+  fiveYearsSinceSentenceCompleted := False
+
+theorem section47_other_legislature_member_is_not_eligible :
+    ¬ section47_other_legislature_member_countermodel.eligible := by
+  simp [Section47MembershipEligibility.eligible,
+    Section47MembershipEligibility.remuneratedStateServiceDisqualifies,
+    Section47MembershipEligibility.criminalDisqualificationApplies,
+    section47_other_legislature_member_countermodel]
+
+def section47_unrehabilitated_insolvent_countermodel :
+    Section47MembershipEligibility where
+  citizen := True
+  qualifiedToVoteForNationalAssembly := True
+  remuneratedStateAppointmentOrService := False
+  isPresidentDeputyPresidentMinisterOrDeputyMinister := False
+  otherOfficeBearerFunctionsCompatibleWithAssemblyMembership := False
+  otherOfficeBearerDeclaredCompatibleByNationalLegislation := False
+  permanentNCOPDelegateOrProvincialOrMunicipalCouncillor := False
+  unrehabilitatedInsolvent := True
+  declaredOfUnsoundMindByCourtOfRepublic := False
+  convictedAfterSectionTookEffect := False
+  imprisonmentMonths := 0
+  imprisonmentWithoutOptionOfFine := False
+  offenceCommittedInRepublic := False
+  offenceCommittedOutsideRepublic := False
+  foreignConductWouldBeOffenceInRepublic := False
+  appealAgainstConvictionOrSentenceDetermined := False
+  timeForAppealExpired := False
+  fiveYearsSinceSentenceCompleted := False
+
+theorem section47_unrehabilitated_insolvent_is_not_eligible :
+    ¬ section47_unrehabilitated_insolvent_countermodel.eligible := by
+  simp [Section47MembershipEligibility.eligible,
+    Section47MembershipEligibility.remuneratedStateServiceDisqualifies,
+    Section47MembershipEligibility.criminalDisqualificationApplies,
+    section47_unrehabilitated_insolvent_countermodel]
+
+def section47_court_declaration_countermodel :
+    Section47MembershipEligibility where
+  citizen := True
+  qualifiedToVoteForNationalAssembly := True
+  remuneratedStateAppointmentOrService := False
+  isPresidentDeputyPresidentMinisterOrDeputyMinister := False
+  otherOfficeBearerFunctionsCompatibleWithAssemblyMembership := False
+  otherOfficeBearerDeclaredCompatibleByNationalLegislation := False
+  permanentNCOPDelegateOrProvincialOrMunicipalCouncillor := False
+  unrehabilitatedInsolvent := False
+  declaredOfUnsoundMindByCourtOfRepublic := True
+  convictedAfterSectionTookEffect := False
+  imprisonmentMonths := 0
+  imprisonmentWithoutOptionOfFine := False
+  offenceCommittedInRepublic := False
+  offenceCommittedOutsideRepublic := False
+  foreignConductWouldBeOffenceInRepublic := False
+  appealAgainstConvictionOrSentenceDetermined := False
+  timeForAppealExpired := False
+  fiveYearsSinceSentenceCompleted := False
+
+theorem section47_court_declaration_excludes :
+    ¬ section47_court_declaration_countermodel.eligible := by
+  simp [Section47MembershipEligibility.eligible,
+    Section47MembershipEligibility.remuneratedStateServiceDisqualifies,
+    Section47MembershipEligibility.criminalDisqualificationApplies,
+    section47_court_declaration_countermodel]
+
+/-- Exactly twelve months does not satisfy the strict 'more than 12 months'
+criminal-disqualification threshold. -/
+def section47_exactly_twelve_months_countermodel :
+    Section47MembershipEligibility where
+  citizen := True
+  qualifiedToVoteForNationalAssembly := True
+  remuneratedStateAppointmentOrService := False
+  isPresidentDeputyPresidentMinisterOrDeputyMinister := False
+  otherOfficeBearerFunctionsCompatibleWithAssemblyMembership := False
+  otherOfficeBearerDeclaredCompatibleByNationalLegislation := False
+  permanentNCOPDelegateOrProvincialOrMunicipalCouncillor := False
+  unrehabilitatedInsolvent := False
+  declaredOfUnsoundMindByCourtOfRepublic := False
+  convictedAfterSectionTookEffect := True
+  imprisonmentMonths := 12
+  imprisonmentWithoutOptionOfFine := True
+  offenceCommittedInRepublic := True
+  offenceCommittedOutsideRepublic := False
+  foreignConductWouldBeOffenceInRepublic := False
+  appealAgainstConvictionOrSentenceDetermined := True
+  timeForAppealExpired := False
+  fiveYearsSinceSentenceCompleted := False
+
+theorem section47_exactly_twelve_months_does_not_disqualify :
+    ¬ section47_exactly_twelve_months_countermodel.criminalDisqualificationApplies := by
+  simp [Section47MembershipEligibility.criminalDisqualificationApplies,
+    section47_exactly_twelve_months_countermodel]
+
+/-- Subsection (2) does not create an unrestricted candidacy exception:
+where applicable national-law conditions exist, the valid model requires
+compliance with them. -/
+def section47_candidacy_conditions_omitted_countermodel :
+    Section47CandidacyPermission where
+  personIneligibleUnderSubsection1AOrB := True
+  mayBeCandidateForAssembly := True
+  nationalLegislationImposesApplicableLimitsOrConditions := True
+  compliesWithApplicableNationalLegislationLimitsOrConditions := False
+
+theorem section47_candidacy_conditions_cannot_be_omitted :
+    ¬ section47_candidacy_conditions_omitted_countermodel.valid := by
+  simp [Section47CandidacyPermission.valid,
+    section47_candidacy_conditions_omitted_countermodel]
+
+/-- Unauthorised absence alone is insufficient for membership loss: the
+Assembly's rules must prescribe loss for the relevant circumstances. -/
+def section47_absence_without_prescribing_rule_countermodel :
+    Section47MembershipLoss where
+  ceasesToBeEligible := False
+  absentWithoutPermission := True
+  assemblyRulesPrescribeLossForThoseAbsenceCircumstances := False
+  ceasesToBeMemberOfNominatingParty := False
+  losesAssemblyMembership := False
+
+theorem section47_absence_without_rule_does_not_trigger_loss :
+    section47_absence_without_prescribing_rule_countermodel.valid := by
+  simp [Section47MembershipLoss.valid,
+    section47_absence_without_prescribing_rule_countermodel]
+
+/-- A vacancy cannot be treated as filled under this rule without the
+national-legislation route being satisfied. -/
+def section47_vacancy_filled_outside_national_legislation_countermodel :
+    Section47VacancyFilling where
+  vacancyExists := True
+  vacancyFilledInTermsOfNationalLegislation := False
+
+theorem section47_vacancy_requires_national_legislation_route :
+    ¬ section47_vacancy_filled_outside_national_legislation_countermodel.valid := by
+  simp [Section47VacancyFilling.valid,
+    section47_vacancy_filled_outside_national_legislation_countermodel]
+
+/-- Composite source model: the four distinct subsection rule structures
+remain separately represented and are not collapsed into one eligibility
+predicate. -/
+structure Section47Complete where
+  membershipEligibility : Section47MembershipEligibility
+  candidacyPermission : Section47CandidacyPermission
+  membershipLoss : Section47MembershipLoss
+  vacancyFilling : Section47VacancyFilling
+
+def Section47Complete.valid (s : Section47Complete) : Prop :=
+  s.membershipEligibility.eligible ∧
+  s.candidacyPermission.valid ∧
+  s.membershipLoss.valid ∧
+  s.vacancyFilling.valid
+
+theorem section47_complete_model_preserves_all_four_subsections
+    (s : Section47Complete) (h : s.valid) :
+    s.membershipEligibility.eligible ∧
+    s.candidacyPermission.valid ∧
+    s.membershipLoss.valid ∧
+    s.vacancyFilling.valid := h
+
 /-- LEGACY aggregate retained for compatibility only. The operative
 Section 48 source mapping is Section48AssemblyMemberOath, which separately
 records the oath/affirmation, faithfulness to the Republic, obedience to the
