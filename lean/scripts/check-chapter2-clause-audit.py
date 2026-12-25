@@ -313,6 +313,9 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 38(1)(5) must require its own factual standing capacity")
+        if row["section"] == "36" and row["clause_path"] == "1":
+            if "section36_1_every_relevant_enumerated_factor_is_considered" not in declarations:
+                fail(f"line {number}: section 36(1) must consider every relevant enumerated factor")
         if row["section"] == "36" and row["clause_path"] in {"1", "2"}:
             required = {
                 "Section36UniversalLimitationCases",
