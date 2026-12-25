@@ -956,3 +956,10 @@ Section 35(2)(e), section 35(2)(f), and the four visitor subclauses (i)–(iv) a
 The visitor model preserves spouse/partner, next of kin, chosen religious counsellor and chosen medical practitioner as four distinct relationships. For each existing protected relationship, communication and visits are required. Separate countermodels reject denial of either; a boundary witness avoids inventing a relationship or visitor.
 
 Audit, coverage register, remediation queue, classification guards, generator and report are synchronized. Outstanding legal/application inputs include dignity and adequacy standards, resource facts, individual needs, proof of protected relationships, confidentiality, reasonable security restrictions, practical access and remedies. Current baseline: 255 MODELLED / 1,365 PARTIAL / 80 UNASSESSED overall; numbered clauses 215 MODELLED / 1,364 PARTIAL; Chapter 2 186 MODELLED / 53 PARTIAL. Run exact-head CI before proceeding.
+
+
+## Next completed tranche — Sections 35(3)(a)–(b)
+
+Sections 35(3)(a) and 35(3)(b) are MODELLED at source-bounded scope. Section 35(3)(a) requires charge notice with sufficient detail to answer the charge, with separate countermodels for no notice and insufficient detail. Section 35(3)(b) requires both adequate time and adequate facilities to prepare a defence, with independent countermodels for each omitted limb. Audit, coverage, remediation queue, classification guards, generator and report are synchronized.
+
+Outstanding legal/application inputs: the sufficiency of particulars in a given charge, case complexity, disclosure, access to evidence, resources, prejudice and remedies. Current baseline: 257 MODELLED / 1,363 PARTIAL / 80 UNASSESSED overall; numbered clauses 217 MODELLED / 1,362 PARTIAL; Chapter 2 188 MODELLED / 51 PARTIAL. Run exact-head CI before proceeding.
