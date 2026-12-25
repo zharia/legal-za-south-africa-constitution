@@ -601,3 +601,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 35(3)(g) now has a separate person-indexed conditional model: where substantial injustice would otherwise result, State assignment, State payment and prompt notice are independent mandatory duties. Added three failure countermodels and a no-trigger boundary witness; audit/queue/checker synchronized. Code `37edbd94a2ae376402fdaab8746d23822c06f944`; audit `c07d723d15b37dbc5ee8fbd2cfb224b7238dd8d9`; queue `e462e2ed94c5dd280e832890c7dfde71001d054f`; checker `eb430f51c1c14364978846f6010ef35f0f66b696`. Exact-head CI pending.
+
+
+- Section 35(3)(h): every accused person now receives three separately modelled guarantees—presumption of innocence, silence, and no compelled testimony—with an independent countermodel for each omitted guarantee. Audit/queue/checker updated. Code `1fbbc7868975a671bdcfdc2807788cda51fc388f`; audit `4dadbd8053ed303b6908f7edb65e0841d3d80eae`; queue `733bfdc0bb59d2d199d41d5d2e7431ac1eec67da`; checker `d8f4656a25babd9d9551c92676ba318c126844a5`. Exact-head CI pending.
