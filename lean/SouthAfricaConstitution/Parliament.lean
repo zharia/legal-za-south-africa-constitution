@@ -502,7 +502,7 @@ def section46_1_minimum_boundary_witness :
 
 theorem section46_1_minimum_boundary_is_valid :
     section46_1_minimum_boundary_witness.valid := by
-  decide
+  simp [Section46NationalAssemblyComposition.valid, section46_1_minimum_boundary_witness]
 
 /-- The exact upper membership boundary is permitted. -/
 def section46_1_maximum_boundary_witness :
@@ -516,7 +516,7 @@ def section46_1_maximum_boundary_witness :
 
 theorem section46_1_maximum_boundary_is_valid :
     section46_1_maximum_boundary_witness.valid := by
-  decide
+  simp [Section46NationalAssemblyComposition.valid, section46_1_maximum_boundary_witness]
 
 /-- An Act of Parliament cannot be omitted from the section 46(2) formula
 requirement. -/
