@@ -8842,3 +8842,13 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Promoted section 71(1)(a) to MODELLED and synchronised the Chapter 4 audit, clause coverage, remediation queue, declaration/classification guard, global semantic baseline, coverage generator and generated report.
 - Expected inventory: Chapter 4 155 MODELLED / 165 PARTIAL; global 483 MODELLED / 1,137 PARTIAL / 80 UNASSESSED; remediation queue 1136 PARTIAL entries. All classifications remain HISTORICAL_SOURCE_ONLY.
 - Exact-head Lean CI is pending. The preceding repository head passed both Lean formalisation and deployment workflows; this increment will be accepted only after the exact-head checks pass.
+
+
+## 26 December 2026 — Section 71(1)(b), immunity for parliamentary material
+
+- Kept the three material classes distinct: anything said in, produced before or submitted to the Council or a committee.
+- Formalised all three immunity categories for each protected person: civil/criminal proceedings, arrest/imprisonment and damages.
+- Added a positive universal witness and three independent countermodels, each omitting one immunity category while retaining the other two.
+- Promoted section 71(1)(b) to MODELLED; updated the clause audit, source coverage, remediation queue, declaration/classification guard, semantic baseline, report generator and coverage report.
+- Expected inventory: Chapter 4 156 MODELLED / 164 PARTIAL; global 484 MODELLED / 1,136 PARTIAL / 80 UNASSESSED; remediation queue 1134 PARTIAL entries. All classifications remain HISTORICAL_SOURCE_ONLY.
+- Exact-head CI pending.
