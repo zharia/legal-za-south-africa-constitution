@@ -7363,3 +7363,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added universal accused-person semantics requiring both a public trial and a trial before an ordinary court; independent countermodels reject either failure.
 - Added independent requirements that every accused person's trial begin and conclude without unreasonable delay. Separate countermodels reject unreasonable delay at commencement and conclusion. The meaning of reasonableness remains an external legal/factual input rather than an invented numeric deadline.
 - Updated the section 35(3)(c)–(d) audit/queue rows and Chapter 2 checker. Code: `bae322e53646cfba896abaf6a2d57aac9eac75f6`; audit: `208aeec5f2ee13257799721b7299615bb345caf9`; queue: `64256282a00d51c06de7e96284555ad1d761be99`; checker: `ecd64be050c2d6832fc92809ddedfb2300e335bc`. Exact-head CI pending.
+
+
+## Section 62(4) semantic review — preserve the one-way constitutional implication
+
+- Re-reviewed the operative wording and the later universal-delegate model. The safe formal reading is that each enumerated ground is sufficient for cessation; the text does not say that cessation occurs *only if* one of those grounds exists. The model therefore uses `hasConstitutionalCessationGround → ceasesToBePermanentDelegate`, not a biconditional. A converse would improperly close the set of lawful cessation grounds.
+- The universal model retains a witness where a delegate ceases on an unlisted basis, demonstrating that the clause does not itself exclude other lawful grounds. Countermodels for missing recall, missing Council-rule prescription and appointment-caused eligibility loss remain useful tests of the listed grounds' internal conditions. The audit has been reconciled to the one-way reading; the earlier iff experiment is not the accepted semantics.
+- The current section 62 audit continues to mark this PARTIAL/HISTORICAL_SOURCE_ONLY pending legal interpretation of other cessation grounds, implementing rules, factual predicates and current-law reconciliation.
