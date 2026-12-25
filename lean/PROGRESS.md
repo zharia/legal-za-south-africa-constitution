@@ -7616,3 +7616,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The section 77 code/proof correction was followed by an audit-checker failure: a concurrent section 66–67 checker edit had been inserted inside the unnumbered_audit list comprehension, producing invalid Python syntax. The checker was repaired and the section 66–67 guards relocated to the main clause-validation loop in commit `bbc772d254491edff9cff9335c3cd21b1d0c7414`.
 - The section 77 proof itself was corrected in `9a3319fed5532f0b049b4b7fbca2ebc975f2eae4`; its whole-project CI run was blocked by the checker syntax defect, not by a Lean proof error. Exact-head verification is now running on the subsequent master head.
+
+
+## Section 73(3) — negative proofs for NCOP Bill-introduction exclusions
+
+- Added separate countermodels proving that a money Bill and a Bill providing for section 214 legislation cannot be introduced in the NCOP, even where each is otherwise marked as a section 76(3) Bill. This makes both express exclusions independently falsifiable instead of relying solely on the positive eligibility implication.
+- Updated the section 73(3) audit and queue row and strengthened the Chapter 4 checker to require both negative proof anchors. The exact classification of money Bills, section 214 Bills and section 76(3) Bills remains an external legal/evidential input.
+- Code commit: `fab1abb3ae4b74b5532779c76f06ad1a43b1a803`; checker `421adc2b9667c769cb8909a82074973dc4635213`; audit `4a78ec1e69f026f71344655616d7c07170213cad`; queue `1b88f2bcc91621ff2cc9a80360e9dd806bbf0ade`. Exact-head CI pending.
