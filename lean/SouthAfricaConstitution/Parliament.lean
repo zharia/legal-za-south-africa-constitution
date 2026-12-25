@@ -10228,6 +10228,116 @@ theorem section71_1_a_missing_speech_freedom_is_noncompliant :
     Section71ProtectedPersons.protected,
     section71_1_a_missing_speech_freedom_countermodel]
 
+/-- Positive model for section 71(1)(b): all protected persons receive
+all three immunities for material said, produced or submitted to the Council
+or a committee. -/
+def section71_1_b_material_immunity_witness :
+    Section71UniversalPrivilege Unit Bool where
+  persons :=
+    { isNCOPDelegate := fun _ => True
+      isCabinetMember := fun _ => True
+      isDeputyMinister := fun _ => True
+      isNationalExecutiveOfficial := fun _ => True
+      isProvincialExecutiveOfficial := fun _ => True
+      isLocalGovernmentRepresentative := fun _ => True }
+  saidInCouncilOrCommittee := fun _ => True
+  producedBeforeCouncilOrCommittee := fun _ => True
+  submittedToCouncilOrCommittee := fun _ => True
+  revealedAsResultOf := fun _ _ => False
+  freedomOfSpeechSubjectToCouncilRules := fun _ => True
+  immuneFromCivilOrCriminalProceedings := fun _ _ => True
+  immuneFromArrestOrImprisonment := fun _ _ => True
+  immuneFromDamages := fun _ _ => True
+
+theorem section71_1_b_material_immunity_witness_is_compliant :
+    section71_1_b_material_immunity_witness.compliant := by
+  simp [Section71UniversalPrivilege.compliant,
+    Section71UniversalPrivilege.protectedMaterial,
+    Section71ProtectedPersons.protected,
+    section71_1_b_material_immunity_witness]
+
+/-- Countermodel: civil/criminal immunity cannot be omitted for protected
+parliamentary material. -/
+def section71_1_b_missing_civil_criminal_immunity_countermodel :
+    Section71UniversalPrivilege Unit Bool where
+  persons :=
+    { isNCOPDelegate := fun _ => True
+      isCabinetMember := fun _ => False
+      isDeputyMinister := fun _ => False
+      isNationalExecutiveOfficial := fun _ => False
+      isProvincialExecutiveOfficial := fun _ => False
+      isLocalGovernmentRepresentative := fun _ => False }
+  saidInCouncilOrCommittee := fun material => material = true
+  producedBeforeCouncilOrCommittee := fun _ => False
+  submittedToCouncilOrCommittee := fun _ => False
+  revealedAsResultOf := fun _ _ => False
+  freedomOfSpeechSubjectToCouncilRules := fun _ => True
+  immuneFromCivilOrCriminalProceedings := fun _ material => material = false
+  immuneFromArrestOrImprisonment := fun _ _ => True
+  immuneFromDamages := fun _ _ => True
+
+theorem section71_1_b_missing_civil_criminal_immunity_is_noncompliant :
+    ¬ section71_1_b_missing_civil_criminal_immunity_countermodel.compliant := by
+  simp [Section71UniversalPrivilege.compliant,
+    Section71UniversalPrivilege.protectedMaterial,
+    Section71ProtectedPersons.protected,
+    section71_1_b_missing_civil_criminal_immunity_countermodel]
+
+/-- Countermodel: arrest/imprisonment immunity cannot be omitted for
+protected parliamentary material. -/
+def section71_1_b_missing_arrest_imprisonment_immunity_countermodel :
+    Section71UniversalPrivilege Unit Bool where
+  persons :=
+    { isNCOPDelegate := fun _ => True
+      isCabinetMember := fun _ => False
+      isDeputyMinister := fun _ => False
+      isNationalExecutiveOfficial := fun _ => False
+      isProvincialExecutiveOfficial := fun _ => False
+      isLocalGovernmentRepresentative := fun _ => False }
+  saidInCouncilOrCommittee := fun material => material = true
+  producedBeforeCouncilOrCommittee := fun _ => False
+  submittedToCouncilOrCommittee := fun _ => False
+  revealedAsResultOf := fun _ _ => False
+  freedomOfSpeechSubjectToCouncilRules := fun _ => True
+  immuneFromCivilOrCriminalProceedings := fun _ _ => True
+  immuneFromArrestOrImprisonment := fun _ material => material = false
+  immuneFromDamages := fun _ _ => True
+
+theorem section71_1_b_missing_arrest_imprisonment_immunity_is_noncompliant :
+    ¬ section71_1_b_missing_arrest_imprisonment_immunity_countermodel.compliant := by
+  simp [Section71UniversalPrivilege.compliant,
+    Section71UniversalPrivilege.protectedMaterial,
+    Section71ProtectedPersons.protected,
+    section71_1_b_missing_arrest_imprisonment_immunity_countermodel]
+
+/-- Countermodel: damages immunity cannot be omitted for protected
+parliamentary material. -/
+def section71_1_b_missing_damages_immunity_countermodel :
+    Section71UniversalPrivilege Unit Bool where
+  persons :=
+    { isNCOPDelegate := fun _ => True
+      isCabinetMember := fun _ => False
+      isDeputyMinister := fun _ => False
+      isNationalExecutiveOfficial := fun _ => False
+      isProvincialExecutiveOfficial := fun _ => False
+      isLocalGovernmentRepresentative := fun _ => False }
+  saidInCouncilOrCommittee := fun material => material = true
+  producedBeforeCouncilOrCommittee := fun _ => False
+  submittedToCouncilOrCommittee := fun _ => False
+  revealedAsResultOf := fun _ _ => False
+  freedomOfSpeechSubjectToCouncilRules := fun _ => True
+  immuneFromCivilOrCriminalProceedings := fun _ _ => True
+  immuneFromArrestOrImprisonment := fun _ _ => True
+  immuneFromDamages := fun _ material => material = false
+
+theorem section71_1_b_missing_damages_immunity_is_noncompliant :
+    ¬ section71_1_b_missing_damages_immunity_countermodel.compliant := by
+  simp [Section71UniversalPrivilege.compliant,
+    Section71UniversalPrivilege.protectedMaterial,
+    Section71ProtectedPersons.protected,
+    section71_1_b_missing_damages_immunity_countermodel]
+
+
 /-- Section 72: the Council must facilitate public involvement and conduct
 business openly; sittings and committee sittings are public subject to
 reasonable access/search measures. Committee exclusion is permitted only
