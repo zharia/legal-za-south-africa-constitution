@@ -613,3 +613,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 35(3)(k)–(l): universal language-or-conditional-interpretation model and non-retroactive-conviction model added, with countermodels. Audit/queue/checker updated. Code `405b1862a06fbd0238bb09c9dde6a8e0ec38ed33`; audit `551dbbc325709be6c0e0612efef436fcdc95ed1a`; queue `f034c0b9e95ec43c1fbf7c66e07bcb911fec9f6d`; checker `d3233c97daa1ad1484e5ffa556d5ead2a8c937e9`. Exact-head CI pending.
+
+
+- Section 35(3)(i)–(l) audit repair: added explicit wider section-level-model disclosure and clause-specific-gap statements to all four new rows; queue synchronized. Audit `b02f117d708201c9b652ae805a1146856885944e`; queue `721251230b691f27f312026ab941bc51fe6e8b45`. Prior CI failures were audit metadata validation, not Lean proof errors.
