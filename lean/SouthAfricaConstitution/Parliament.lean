@@ -3550,27 +3550,6 @@ theorem section45_1_integrated_model_preserves_parent_and_all_four_paragraphs
     c.constitutionalReview.valid ∧
     c.businessRegulation.valid := h
 
-/-- Section 45: joint rules and committee arrangements for the joint
-business of both Houses, including constitutional review. -/
-structure JointRulesAndCommittees where
-  jointRulesCommitteeEstablished : Prop
-  equalNumberOfMembersFromEachHouse : Prop
-  proceduresAndTimeLimitsForLegislativeProcess : Prop
-  jointCommitteesForSections74And75Bills : Prop
-  constitutionalReviewCommitteeMeetsAtLeastAnnually : Prop
-  jointBusinessAndCommitteeRulesProvided : Prop
-  jointCommitteePrivilegesEqualHousePrivileges : Prop
-
-def JointRulesAndCommittees.valid (j : JointRulesAndCommittees) : Prop :=
-  j.jointRulesCommitteeEstablished ∧
-  j.equalNumberOfMembersFromEachHouse ∧
-  j.proceduresAndTimeLimitsForLegislativeProcess ∧
-  j.jointCommitteesForSections74And75Bills ∧
-  j.constitutionalReviewCommitteeMeetsAtLeastAnnually ∧
-  j.jointBusinessAndCommitteeRulesProvided ∧
-  j.jointCommitteePrivilegesEqualHousePrivileges
-
-
 /-- Section 47(1): eligibility is based on citizenship and qualification to
 vote, subject to the five express disqualification categories and the two
 specific exceptions within the remunerated state-service category. -/
