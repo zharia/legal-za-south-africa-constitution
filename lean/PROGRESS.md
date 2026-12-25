@@ -8032,3 +8032,13 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Synchronized the Chapter 2 audit, source register, remediation queue, Chapter 2 classification guard, global coverage guard, coverage generator and generated report.
 - New inventory: 245 MODELLED, 1,375 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 205 MODELLED and 1,374 PARTIAL across 1,579 numbered clauses; 1,374 numbered remediation entries. Chapter 2: 176 MODELLED and 63 PARTIAL across 239 source records.
 - Exact-head CI is required to verify the updated build and generated report.
+
+
+## 25 December 2026 — Section 35(2)(a): prompt reasons for detention
+
+- Promoted section 35(2)(a) to MODELLED at source-bounded clause scope. The formal rule covers every detained person and every sentenced prisoner, and requires both information about the reason for detention and prompt communication.
+- The model keeps the two dimensions explicit: the reason must be communicated, and the communication must be prompt. The negative witness specifically tests a sentenced prisoner who receives the reason but not promptly, preventing the sentenced-prisoner inclusion from being lost in a general detainee category.
+- Adequacy of the stated reason, promptness in a particular case, language/accessibility, proof, lawful exceptions and remedies remain interpretive or evidential inputs.
+- Synchronized the Chapter 2 audit, source register, remediation queue, Chapter 2 guard, global coverage guard, coverage generator and report.
+- New inventory: 246 MODELLED, 1,374 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 206 MODELLED and 1,373 PARTIAL across 1,579 numbered clauses; 1,373 numbered remediation entries. Chapter 2: 177 MODELLED and 62 PARTIAL across 239 source records.
+- Exact-head CI is required to verify the updated tranche.
