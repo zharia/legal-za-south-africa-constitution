@@ -1036,3 +1036,8 @@ The positive timing-witness proofs were corrected from `decide` to simplificatio
 Workflow [6985](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51771969745) passed: 37 Lean targets; 239 Chapter 2 records (202 MODELLED / 37 PARTIAL); reproducible coverage report; remediation queue 1,348 PARTIAL with exact audit parity; amendment/source manifests, chapter audits, amendment replay, module boundaries and schedules passed.
 
 Current verified inventory: 271 MODELLED / 1,349 PARTIAL / 80 UNASSESSED overall; 231 MODELLED / 1,348 PARTIAL numbered clauses; Chapter 2 202 MODELLED / 37 PARTIAL. Keep source-derived legal classifications HISTORICAL_SOURCE_ONLY. Current-law verification, binding precedent, factual application and independent legal review remain separate gates.
+
+
+## Next tranche — Section 35(3) parent fair-trial guarantee
+
+The parent-level theorem `section35_3_every_accused_person_has_all_enumerated_fair_trial_rights` projects all 17 fair-trial catalogue entries to every accused person. The parent audit record is now MODELLED; paragraphs (a)–(o) retain their own predicates and application gaps. Current baseline: 272 MODELLED / 1,348 PARTIAL / 80 UNASSESSED overall; 232 MODELLED / 1,347 PARTIAL numbered provisions; Chapter 2 203 MODELLED / 36 PARTIAL. Exact-head CI is pending.
