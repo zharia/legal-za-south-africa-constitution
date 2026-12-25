@@ -865,3 +865,14 @@ The latest validator requires each section 37(6)(a)–(h) audit row to name both
 
 
 - Section 37(2)(a)–(b): promoted the two clause rows governing prospectivity and the 21-day/extension limit to MODELLED, relying on existing universal projections and countermodels for declarations and consequential measures. The broader subsection remains partial for date computation, extension-chain and defective-resolution consequences. Chapter 2 now 169 MODELLED/70 PARTIAL; global 1,700-record register 238 MODELLED/1,382 PARTIAL/80 UNASSESSED. Audit `5a26ffda5f925c230404fafb6db5727613e92cba`; queue `a61ab5d00abc19b4c234d192d78b01fae99b53f6`; checker `52e10dac5a220116b8f6b96a06c4181d891baf0a`; generator `22a20a66a7d9f091a538a5ee761d0a1f9dca640b`; report `790052a67dc480819a9d7e0c9673a777e80b6f66`; README `b255339ff81941827d7e50e83f9def43dc341901`. Exact-head CI pending.
+
+
+## Current inventory and verification state — 25 December 2026
+
+The current reconciled baseline includes the Section 37(2)(a)–(b) clause promotions recorded in the progress log:
+
+- 238 MODELLED / 1,382 PARTIAL / 80 UNASSESSED across 1,700 clause/text records.
+- 198 MODELLED / 1,381 PARTIAL across 1,579 numbered clauses; 1,381 numbered PARTIAL remediation entries.
+- Chapter 2: 169 MODELLED / 70 PARTIAL across 239 source records.
+
+The Section 37(6)(a)–(h) audit rows now expose the containing `EmergencyDetentionSafeguards` structure and `.valid` predicate alongside their direct child projections; all eight remain PARTIAL. The latest full run compiled the Lean model and passed the other guards but found a manually added narrative in `COVERAGE_REPORT.md` that diverged from the generator. That narrative has been removed. Exact-head run 6761 is the verification gate for the corrected report. Do not treat the tranche as verified until it passes.
