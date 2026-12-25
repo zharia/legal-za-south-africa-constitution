@@ -5698,6 +5698,18 @@ theorem section53_1_1_bill_quorum_below_majority_is_invalid :
   simp [Section53BillVoteQuorum.valid,
     section53_1_1_bill_quorum_below_majority_countermodel]
 
+
+/-- Positive boundary witness: 51 of 100 members is a strict majority
+for a Bill vote quorum. -/
+def section53_1_1_bill_quorum_boundary_witness : Section53BillVoteQuorum where
+  membersPresent := 51
+  totalAssemblyMembers := 100
+  constitutionProvidesOtherwise := False
+
+theorem section53_1_1_bill_quorum_minimum_majority_is_valid :
+    section53_1_1_bill_quorum_boundary_witness.valid := by
+  decide
+
 /-- Section 53(1)(b): absent a constitutional exception, at least one third
 of all members must be present before a vote on any other question. -/
 structure Section53OtherQuestionQuorum where
@@ -5726,6 +5738,19 @@ theorem section53_1_2_other_quorum_below_one_third_is_invalid :
   simp [Section53OtherQuestionQuorum.valid,
     section53_1_2_other_quorum_below_one_third_countermodel]
 
+
+/-- Positive boundary witness: 34 of 100 members meets the one-third
+quorum; 33 does not. -/
+def section53_1_2_other_quorum_one_third_boundary_witness :
+    Section53OtherQuestionQuorum where
+  membersPresent := 34
+  totalAssemblyMembers := 100
+  constitutionProvidesOtherwise := False
+
+theorem section53_1_2_other_quorum_one_third_boundary_is_valid :
+    section53_1_2_other_quorum_one_third_boundary_witness.valid := by
+  decide
+
 /-- Section 53(1)(c): absent a constitutional exception, a majority of all
 votes cast decides the question. -/
 structure Section53MajorityOfVotesCast where
@@ -5753,6 +5778,18 @@ theorem section53_1_3_equal_votes_do_not_form_majority :
     ¬ section53_1_3_equal_votes_countermodel.valid := by
   simp [Section53MajorityOfVotesCast.valid,
     section53_1_3_equal_votes_countermodel]
+
+
+/-- Positive witness: 51 of 100 votes cast is a majority. -/
+def section53_1_3_votes_cast_majority_boundary_witness :
+    Section53MajorityOfVotesCast where
+  votesFor := 51
+  totalVotesCast := 100
+  constitutionProvidesOtherwise := False
+
+theorem section53_1_3_votes_cast_minimum_majority_is_valid :
+    section53_1_3_votes_cast_majority_boundary_witness.valid := by
+  decide
 
 /-- Section 53(2): the presiding member must cast a deciding vote on a tie;
 a deliberative vote is permitted only on a question requiring at least
@@ -5801,6 +5838,26 @@ theorem section53_2_tie_without_deciding_vote_is_invalid :
   simp [Section53PresidingMemberVote.valid,
     section53_2_tie_without_deciding_vote_countermodel]
 
+
+/-- Positive witness: on a tie, the presiding member exercises the
+mandatory deciding vote. -/
+def section53_2_tie_with_deciding_vote_witness :
+    Section53PresidingMemberVote where
+  isPresidingMember := True
+  equalNumberOfVotesOnEachSide := True
+  mustCastDecidingVoteOnTie := True
+  mayCastDeliberativeVote := False
+  questionRequiresAtLeastTwoThirdsSupport := False
+  requiredSupportingVotes := 0
+  totalAssemblyMembers := 100
+  deliberativeVoteCast := False
+  noDeliberativeVoteOutsideTwoThirdsException := True
+
+theorem section53_2_tie_with_deciding_vote_is_compliant :
+    section53_2_tie_with_deciding_vote_witness.valid := by
+  simp [Section53PresidingMemberVote.valid,
+    section53_2_tie_with_deciding_vote_witness]
+
 theorem section53_2_deliberative_vote_two_thirds_exception
     (v : Section53PresidingMemberVote) (h : v.valid)
     (hm : v.mayCastDeliberativeVote) :
@@ -5823,6 +5880,25 @@ theorem section53_2_deliberative_vote_below_two_thirds_is_invalid :
     ¬ section53_2_deliberative_vote_below_two_thirds_countermodel.valid := by
   simp [Section53PresidingMemberVote.valid,
     section53_2_deliberative_vote_below_two_thirds_countermodel]
+
+
+/-- Positive boundary witness: the deliberative-vote exception is
+available when the required supporting vote is exactly two-thirds. -/
+def section53_2_deliberative_vote_two_thirds_boundary_witness :
+    Section53PresidingMemberVote where
+  isPresidingMember := True
+  equalNumberOfVotesOnEachSide := False
+  mustCastDecidingVoteOnTie := False
+  mayCastDeliberativeVote := True
+  questionRequiresAtLeastTwoThirdsSupport := True
+  requiredSupportingVotes := 200
+  totalAssemblyMembers := 300
+  deliberativeVoteCast := True
+  noDeliberativeVoteOutsideTwoThirdsException := True
+
+theorem section53_2_deliberative_vote_two_thirds_boundary_is_valid :
+    section53_2_deliberative_vote_two_thirds_boundary_witness.valid := by
+  decide
 
 theorem section53_2_no_deliberative_vote_outside_two_thirds_exception
     (v : Section53PresidingMemberVote) (h : v.valid) :
