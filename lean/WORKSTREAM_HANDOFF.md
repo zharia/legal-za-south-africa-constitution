@@ -598,3 +598,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 35(3)(e)–(f): checker now enforces the universal accused-presence entitlement and the separate practitioner-choice, representation and prompt-notice requirements, with negative countermodels for each failure. Audit/queue synchronized. Checker `5f756fbc816f82fae414fae5326d6db01be4947f`; queue `6d0a6914060186427bd09680919bcdc695e76b32`; exact-head CI pending.
+
+
+- Section 35(3)(g) now has a separate person-indexed conditional model: where substantial injustice would otherwise result, State assignment, State payment and prompt notice are independent mandatory duties. Added three failure countermodels and a no-trigger boundary witness; audit/queue/checker synchronized. Code `37edbd94a2ae376402fdaab8746d23822c06f944`; audit `c07d723d15b37dbc5ee8fbd2cfb224b7238dd8d9`; queue `e462e2ed94c5dd280e832890c7dfde71001d054f`; checker `eb430f51c1c14364978846f6010ef35f0f66b696`. Exact-head CI pending.
