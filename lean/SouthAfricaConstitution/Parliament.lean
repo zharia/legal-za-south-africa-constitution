@@ -5215,6 +5215,48 @@ theorem section51_1_first_sitting_after_fourteen_days_is_invalid :
   simp [Section51FirstSitting.valid,
     section51_1_late_first_sitting_countermodel]
 
+/-- Positive boundary witness: day fourteen is included in the
+constitutional outer limit. -/
+def section51_1_fourteenth_day_boundary_witness : Section51FirstSitting where
+  electionOccurred := True
+  firstSittingMustTakePlace := True
+  daysAfterElectionResultDeclared := 14
+  chiefJusticeDeterminesTimeAndDate := True
+  assemblyDeterminesTimeOfOtherSittings := True
+  assemblyDeterminesDurationOfOtherSittings := True
+  assemblyDeterminesRecessPeriods := True
+
+theorem section51_1_fourteenth_day_boundary_is_compliant :
+    section51_1_fourteenth_day_boundary_witness.valid := by
+  simp [Section51FirstSitting.valid,
+    section51_1_fourteenth_day_boundary_witness]
+
+/-- The Chief Justice's determination of the first sitting's time and
+date is an independent requirement, not a consequence of meeting day 14. -/
+def section51_1_missing_chief_justice_determination_countermodel :
+    Section51FirstSitting where
+  electionOccurred := True
+  firstSittingMustTakePlace := True
+  daysAfterElectionResultDeclared := 14
+  chiefJusticeDeterminesTimeAndDate := False
+  assemblyDeterminesTimeOfOtherSittings := True
+  assemblyDeterminesDurationOfOtherSittings := True
+  assemblyDeterminesRecessPeriods := True
+
+theorem section51_1_chief_justice_determination_is_required :
+    ¬ section51_1_missing_chief_justice_determination_countermodel.valid := by
+  simp [Section51FirstSitting.valid,
+    section51_1_missing_chief_justice_determination_countermodel]
+
+/-- Later-sitting scheduling, duration and recess authority are three
+separate Assembly responsibilities. -/
+theorem section51_1_later_sitting_and_recess_responsibilities_are_independent
+    (s : Section51FirstSitting) (h : s.valid) :
+    s.assemblyDeterminesTimeOfOtherSittings ∧
+      s.assemblyDeterminesDurationOfOtherSittings ∧
+      s.assemblyDeterminesRecessPeriods :=
+  section51_1_assembly_determines_later_sittings_and_recess s h
+
 theorem section51_1_assembly_determines_later_sittings_and_recess
     (s : Section51FirstSitting) (h : s.valid) :
     s.assemblyDeterminesTimeOfOtherSittings ∧
