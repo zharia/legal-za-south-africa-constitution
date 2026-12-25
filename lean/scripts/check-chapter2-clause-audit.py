@@ -724,6 +724,25 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 35(3)(i) must preserve both adducing and challenging evidence")
+        if row["section"] == "35" and row["clause_path"] == "3.13":
+            required = {
+                "Section35DoubleJeopardy",
+                "Section35DoubleJeopardy.compliant",
+                "section35_3_m_no_retrial_after_acquittal_or_conviction",
+                "section35_3_m_retrial_after_acquittal_is_prohibited",
+                "section35_3_m_retrial_after_conviction_is_prohibited",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(3)(m) must prohibit retrial after acquittal or conviction")
+        if row["section"] == "35" and row["clause_path"] == "3.14":
+            required = {
+                "Section35LeastSeverePunishment",
+                "Section35LeastSeverePunishment.compliant",
+                "section35_3_n_changed_punishment_uses_least_severe_prescription",
+                "section35_3_n_more_severe_changed_punishment_is_noncompliant",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(3)(n) must select the least severe changed punishment")
         if row["section"] == "35" and row["clause_path"] == "3.11":
             required = {
                 "Section35AccusedTrialLanguage",
