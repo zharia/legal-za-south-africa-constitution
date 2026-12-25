@@ -7674,3 +7674,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added explicit audit and remediation-queue records for the unnumbered section 81 and 82 provisions. Section 82 retains the signed copy's conclusive evidentiary status and post-publication Constitutional Court custody.
 - Expanded the Chapter 4 checker to recognise the three unnumbered provisions (sections 67, 81 and 82) separately from the 320 numbered clauses, and to require the appropriate source anchors and Lean declarations for sections 81 and 82.
 - Code commit: `5d25bdbbd9b2291a02825e9f919870c9b9b6dfa7`; audit `2cd65e616a98a96db5c9f4e77da55faa31963526`; queue `44e5797895003322587e35cf125c8169618d22bd`; checker `faf1e2cb60efd9ca356a1794db4f984d4bf2c055`. Exact-head CI pending.
+
+
+## Section 74(4) — connected-matters limit on amendment Bills
+
+- Added an explicit projection theorem for the rule that a constitutional amendment Bill may contain only constitutional amendments and matters connected with those amendments.
+- Added a negative witness in which every other process condition is satisfied but the Bill contains an unconnected provision; the validity predicate rejects it. Updated the section 74(4) audit/queue row and Chapter 4 checker.
+- Code commit: `c95cdd441d0962c1fde441bede0ea788fe2f0a51`; checker `612025672c243ff9f549766c55ef9b29e85cc19f`; audit `413c7c6ff9489239ae3804fda65d6632eab0de44`; queue `7e510993d8d9bd86c0e392392330aaaf7024a99e`. Exact-head CI pending.
