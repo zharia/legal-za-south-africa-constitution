@@ -8421,3 +8421,14 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Section 48's unnumbered operative passage remains MODELLED in the source register. Its universal rule now has separate positive witnesses for oath and affirmation, countermodels for incomplete declarations and non-Schedule-2 form, and the existing late-performance countermodel.
 - Added section 49 boundary and omission proofs: four-year term rejected against the exact five-year term; both section 49(2) triggers independently tested at exactly 90 days; omission of the presidential call and date-setting duties rejected; both section 49(3) clocks tested at the 90-day boundary with a missing repeat-election-duty countermodel; and section 49(4)'s exact start/final competence boundary proved, including rejection of competence extending to polling day. Added a composite Section49Complete structure retaining all four subsections.
 - Exact-head workflow [7234](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51807272290) is pending for the section 49 additions. The section 49 audit remains PARTIAL until the proofs and clause-level guards pass and the audit is reconciled.
+
+
+## 25 December 2026 — Section 49 source-bounded audit promotion
+
+- Exact-head workflow [7234](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51807272290) passed all 37 Lean targets after the section 49 term/deadline/caretaker additions.
+- Promoted all four section 49 numbered records to MODELLED; synchronised the source register and removed the four corresponding PARTIAL remediation entries.
+- Strengthened the Chapter 4 guard to require the five-year term witness, separate 90-day trigger/deadline proofs, omitted presidential-duty countermodels, separate repeat-election triggers, and exact caretaker-period boundaries. Updated global semantic counts, report generator and generated coverage narrative.
+- Expected inventory after this promotion: 391 MODELLED / 1,229 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; 351 MODELLED / 1,228 PARTIAL across 1,579 numbered clauses; 40 MODELLED / one PARTIAL / 80 UNASSESSED standalone unnumbered records. Chapter 4: 63 MODELLED / 257 PARTIAL across 320 numbered clauses; remediation queue: 1,228 PARTIAL numbered provisions.
+- Section 49 remains HISTORICAL_SOURCE_ONLY. Calendar computation, section 190 period, legal effect of court orders, overlapping triggers and actual election administration remain external.
+- Exact-head workflow [7235](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/518074XXXXXX) is the pending gate for the audit/report synchronization; replace this placeholder with the actual run URL once created and verified.
+- Next canonical unit: section 50 (dissolution of the National Assembly).
