@@ -16,17 +16,18 @@ No model may silently turn a contested interpretation, factual assumption, secon
 
 ## Current baseline
 
-The canonical source inventory and build controls already exist. The latest coverage report records **1,700 clause/text records**:
+The canonical source inventory and build controls already exist. The current coverage register records **1,700 clause/text records**:
 
-- 1,579 numbered records: **1,397 PARTIAL and 182 MODELLED**.
-- 121 unnumbered records: **40 MODELLED, 1 PARTIAL and 80 UNASSESSED**.
-- Aggregate: **1,398 PARTIAL, 222 MODELLED and 80 UNASSESSED** (1,700 clause/text records; 1,579 numbered clauses).
-- All fourteen numbered chapter audits are historical-source-only. Chapter 1 has five source-bounded MODELLED records and 19 PARTIAL; Chapter 2 has 153 MODELLED and 86 PARTIAL; Chapter 3 has 22 PARTIAL; Chapter 4 has 320 PARTIAL; Chapter 5 has 97 PARTIAL; Chapter 6 has 288 PARTIAL; Chapter 7 has 103 PARTIAL; Chapter 8 has 124 PARTIAL; Chapter 9 has 84 PARTIAL; Chapter 10 has 63 PARTIAL; Chapter 11 has 72 PARTIAL; Chapter 12 has 7 PARTIAL; Chapter 13 has 112 PARTIAL; Chapter 14 has 24 source-bounded MODELLED records. Section 28 and section 29 are modelled at source-bounded clause scope; this does not certify current law or factual compliance.
+- 1,579 numbered clauses: **255 MODELLED and 1,324 PARTIAL**.
+- 121 unnumbered records: **40 MODELLED, one PARTIAL and 80 UNASSESSED**.
+- Aggregate: **295 MODELLED, 1,325 PARTIAL and 80 UNASSESSED**. Three unnumbered source markers overlap numbered audit spans and are counted only once in the canonical register.
+- All fourteen numbered chapter audits remain HISTORICAL_SOURCE_ONLY. Chapter 1 has five MODELLED and 19 PARTIAL; Chapter 2 has 226 MODELLED and 13 PARTIAL; Chapters 3–13 retain 1,292 PARTIAL numbered clauses; Chapter 14 has 24 MODELLED records.
+- The Preamble has its own source-span audit and is being refined to preserve the full wording and grouping of its acknowledgements and purposes. Its closing invocation is textual material, not an independently enforceable duty.
 - All 243 section headings are indexed, but source heading defects and unnumbered text are separately classified.
 - Schedule 2 has six item-level MODELLED records. Schedules 1, 1A, 3–7 and Annexures A–D still contain substantive or evidential gaps. Schedule 6 item-level model anchors do not mean the transitional schedule and annexures are fully formalised.
 - The root Lean aggregator imports the Preamble and all fourteen chapter modules. Importing a module is not proof that its provisions are semantically complete.
 
-These figures are a baseline, not a completion claim. The generated CLAUSE_COVERAGE.tsv, chapter audits, SCHEDULE_COVERAGE.tsv, UNNUMBERED_TEXT_REGISTER.tsv and their validators remain the evidence for changing coverage status.
+These figures are a baseline, not a completion claim. The generated CLAUSE_COVERAGE.tsv, chapter audits, PREAMBLE_AUDIT.md, SCHEDULE_COVERAGE.tsv, UNNUMBERED_TEXT_REGISTER.tsv and their validators remain the evidence for changing coverage status.
 
 ## Ordered execution gates
 
@@ -121,4 +122,4 @@ The following do not constitute the project objective and must not displace the 
 - SOURCE_MANIFEST.tsv, AMENDMENT_REGISTER.md, AMENDMENT_COMMENCEMENT_AUDIT.md, CURRENT_LAW_SOURCE_AUDIT.md — provenance and legal currency.
 - BUILD_AND_TRUST.md, THEOREM_DEPENDENCIES.md — proof integrity and trust boundary.
 
-**Current execution position:** Gate 1 is substantially established as an indexed historical source corpus, subject to its listed source defects and editorial path validation. Gate 2 is OPEN and is the immediate priority. Gates 3–7 remain open to the extent specified above. Section 161 is one bounded Chapter 7 item, not the controlling workstream.
+**Current execution position:** Gate 1 is substantially established as an indexed historical source corpus, subject to its listed source defects. Gate 2 is active at the Preamble, which is the earliest source unit in canonical order and editorial path validation. Gate 2 is OPEN and is the immediate priority. Gates 3–7 remain open to the extent specified above. Section 161 is one bounded Chapter 7 item, not the controlling workstream.
