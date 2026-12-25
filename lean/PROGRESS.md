@@ -8362,3 +8362,13 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Exact-head workflow [7154](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51793430541) passed: all 37 Lean targets; all fourteen chapter audits; reproducible coverage report; exact remediation-queue parity at 1,291 numbered PARTIAL provisions.
 - Updated inventory: 328 MODELLED / 1,292 PARTIAL / 80 UNASSESSED across 1,700 records; 288 MODELLED / 1,291 PARTIAL numbered clauses; 40 MODELLED / one PARTIAL / 80 UNASSESSED standalone unnumbered records. Chapter 3 now has 22 MODELLED clauses. All remain HISTORICAL_SOURCE_ONLY.
 - Next canonical-order work: Chapter 4, sections 42–82. The existing 320 source rows are PARTIAL and currently linked to the Parliament model; begin with source-to-declaration reconciliation and formalise operative rules rather than treating those links as completed semantics.
+
+
+## 25 December 2026 — Sections 42–43 formally modelled
+
+- Completed the section 42 source-bounded model across all eight audit records: exact two-House composition with a duplicate-free list; distinct participation duties for both Houses; the National Assembly's elected status, two purposes and four listed means; the NCOP's provincial representation, purpose and non-exhaustive "mainly" qualifier; the President's permissive extraordinary-sitting power (with non-exercise witness); and Cape Town as default seat with an exclusive statutory alternative requiring both section 76(1) and 76(5).
+- Strengthened section 43: proved the one-to-one mapping of each legislative sphere to its constitutional institution and added a separate exhaustive three-entry mapping to the cross-referenced competence provisions (sections 44, 104 and 156).
+- Updated the Chapter 4 checker to enforce these declarations, promoted 12 source records to MODELLED, synchronized the canonical register and remediation queue, and updated the generated coverage report and global guard.
+- Exact-head workflow [7171](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51794658690) passed all 37 Lean targets; Chapter 4 validated 12 MODELLED / 308 PARTIAL; report reproducibility passed; remediation queue parity is exact at 1,279 numbered PARTIAL provisions.
+- Inventory: 340 MODELLED / 1,280 PARTIAL / 80 UNASSESSED overall; 300 MODELLED / 1,279 PARTIAL numbered clauses; 40 MODELLED / one PARTIAL / 80 UNASSESSED standalone unnumbered. All remain HISTORICAL_SOURCE_ONLY.
+- Next: section 44 (national legislative authority) and its cross-references/qualifications.
