@@ -8309,3 +8309,11 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Promoted section 6(2) to MODELLED at source-bounded scope; synchronised the Chapter 1 audit, canonical register, remediation queue, checker, global count guard, coverage generator and report.
 - The model quantifies over an abstract indigenous-language domain. It does not purport to define an exhaustive list of indigenous languages or decide whether particular measures are adequate in practice.
 - Updated inventory: 302 MODELLED / 1,318 PARTIAL / 80 UNASSESSED overall; 262 MODELLED / 1,317 PARTIAL numbered clauses; 1,317 numbered PARTIAL remediation entries. Chapter 1: 12 MODELLED / 12 PARTIAL. Exact-head CI pending.
+
+
+## Exact-head verification passed — section 6(2), 25 December 2026
+
+- Workflow [7117](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51790419623) passed on the exact head. Lean completed all 37 build targets.
+- Chapter 1 validated 24 records at 12 MODELLED / 12 PARTIAL. All chapter audits, source manifests, amendment replay, ontology and schedule checks, global coverage validation and report reproducibility passed.
+- The remediation queue contains exactly 1,317 numbered PARTIAL provisions and matches the audit inventory.
+- Section 6(2)'s four independent duty limbs each have a separate omission countermodel. All remain historical-source-only; practical adequacy and the open indigenous-language domain remain external.
