@@ -8413,3 +8413,11 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Section 48 is an unnumbered operative passage, not a numbered audit clause. Its source-register record was already MODELLED; strengthened its universal model with countermodels for incomplete declarations and non-Schedule-2 form, plus positive witnesses for both the oath and affirmation alternatives. The pre-functions timing countermodel and universal member quantification remain in place.
 - Exact-head workflow [7229](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51806966893) is the verification gate for the new section 48 proofs.
 - Current inventory remains 387 MODELLED / 1,233 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; 347 MODELLED / 1,232 PARTIAL across 1,579 numbered clauses; Chapter 4 59 MODELLED / 261 PARTIAL. Next numbered section after the section 48 unnumbered passage: section 49.
+
+
+## 25 December 2026 — Section 48 verified; section 49 strengthened
+
+- Exact-head workflow [7233](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51807092678) passed with the section 48 additions: all 37 Lean targets, reproducible coverage report and exact remediation-queue parity.
+- Section 48's unnumbered operative passage remains MODELLED in the source register. Its universal rule now has separate positive witnesses for oath and affirmation, countermodels for incomplete declarations and non-Schedule-2 form, and the existing late-performance countermodel.
+- Added section 49 boundary and omission proofs: four-year term rejected against the exact five-year term; both section 49(2) triggers independently tested at exactly 90 days; omission of the presidential call and date-setting duties rejected; both section 49(3) clocks tested at the 90-day boundary with a missing repeat-election-duty countermodel; and section 49(4)'s exact start/final competence boundary proved, including rejection of competence extending to polling day. Added a composite Section49Complete structure retaining all four subsections.
+- Exact-head workflow [7234](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51807272290) is pending for the section 49 additions. The section 49 audit remains PARTIAL until the proofs and clause-level guards pass and the audit is reconciled.
