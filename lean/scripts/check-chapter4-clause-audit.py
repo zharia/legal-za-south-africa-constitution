@@ -137,7 +137,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/04.md")
         if row["source_file"] != "en/04.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49", "50", "51", "53"} or (row["section"] == "52" and row["clause_path"] in {"1", "2", "4", "5"}) or (row["section"] == "55" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.2.1", "2.2.2"}) or (row["section"] == "56" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"}) or (row["section"] == "57" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.3", "2.4"}) else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49", "50", "51", "53"} or (row["section"] == "52" and row["clause_path"] in {"1", "2", "4", "5"}) or (row["section"] == "55" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.2.1", "2.2.2"}) or (row["section"] == "56" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"}) or (row["section"] == "57" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.3", "2.4"}) or (row["section"] == "59" and row["clause_path"] in {"1", "1.1", "1.2", "1.2.1", "1.2.2", "2"}) else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: Chapter 4 coverage class differs from the source-bounded model status")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -1268,6 +1268,18 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 69(1)(d) must preserve all interested submitter classes and submission kinds")
+        if row["section"] == "59" and row["clause_path"] == "1":
+            required = {
+                "section59_1_a_universal_public_involvement_witness",
+                "section59_1_a_universal_public_involvement_witness_is_compliant",
+                "section59_1_b_open_public_proceedings_witness",
+                "section59_1_b_open_public_proceedings_witness_is_valid",
+                "section59_1_b_public_and_media_access_requires_reasonable_measures",
+                "section59_1_b_search_may_extend_to_any_person",
+                "section59_1_b_refusal_or_removal_requires_reasonable_measures",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 59(1) must preserve both public-involvement and open-proceedings duties")
         if row["section"] == "59" and row["clause_path"] == "1.1":
             required = {
                 "Section59UniversalPublicInvolvement",
@@ -1275,16 +1287,20 @@ def main() -> None:
                 "section59_1_a_every_assembly_and_committee_process_facilitates_public_involvement",
                 "section59_1_a_missing_committee_involvement_countermodel",
                 "section59_1_a_every_committee_process_must_facilitate_involvement",
+                "section59_1_a_universal_public_involvement_witness",
+                "section59_1_a_universal_public_involvement_witness_is_compliant",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 59(1)(a) must universally cover Assembly and committee processes")
-        if row["section"] == "59" and row["clause_path"] in {"1.2", "2"}:
+        if row["section"] == "59" and row["clause_path"] in {"1.2", "1.2.1", "1.2.2", "2"}:
             required_by_clause = {
-                "1.2": {"section59_1_b_unreasonable_access_measure_countermodel", "section59_1_b_access_measures_must_be_reasonable"},
-                "2": {"section59_2_unjustified_committee_exclusion_countermodel", "section59_2_committee_exclusion_requires_justification"},
+                "1.2": {"section59_1_b_unreasonable_access_measure_countermodel", "section59_1_b_access_measures_must_be_reasonable", "section59_1_b_open_public_proceedings_witness", "section59_1_b_open_public_proceedings_witness_is_valid", "section59_1_b_public_and_media_access_requires_reasonable_measures", "section59_1_b_search_may_extend_to_any_person", "section59_1_b_refusal_or_removal_requires_reasonable_measures"},
+                "1.2.1": {"section59_1_b_public_and_media_access_requires_reasonable_measures", "section59_1_b_open_public_proceedings_witness_is_valid"},
+                "1.2.2": {"section59_1_b_search_may_extend_to_any_person", "section59_1_b_refusal_or_removal_requires_reasonable_measures", "section59_1_b_open_public_proceedings_witness_is_valid"},
+                "2": {"section59_2_unjustified_committee_exclusion_countermodel", "section59_2_committee_exclusion_requires_justification", "section59_2_justified_committee_exclusion_witness", "section59_2_justified_committee_exclusion_is_valid", "section59_2_no_exclusion_witness", "section59_2_no_exclusion_is_valid"},
             }
             if not required_by_clause[row["clause_path"]].issubset(set(declarations)):
-                fail(f"line {line}: section 59 must preserve open-sitting and justified-exclusion safeguards")
+                fail(f"line {line}: section 59 must preserve open-sitting, access and justified-exclusion safeguards")
         if row["section"] == "58" and row["clause_path"] == "1.1":
             required = {
                 "Section58ProtectedClasses",
