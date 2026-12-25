@@ -1358,6 +1358,88 @@ theorem section38_no_grounded_claim_without_standing_facts
   intro h
   exact hNoStanding h.2.1
 
+/-- A reusable negative witness: a claimant with no factual capacity for
+the selected standing basis cannot approach the court under section 38. -/
+def section38_missing_standing_fact_countermodel
+    (basis : StandingBasis) : Section38GroundedEnforcementClaim Unit where
+  actor := ()
+  facts := {
+    actsInOwnInterest := fun _ => False
+    actsForPersonUnableToAct := fun _ => False
+    memberOrInterestedInGroupOrClass := fun _ => False
+    actsInPublicInterest := fun _ => False
+    associationActsInMembersInterest := fun _ => False
+  }
+  allegedInfringementOrThreat := True
+  standingBasis := basis
+  competentCourtAvailable := True
+
+theorem section38_no_approach_when_selected_capacity_is_absent
+    (basis : StandingBasis) :
+    ¬ (section38_missing_standing_fact_countermodel basis).mayApproachCourt := by
+  intro h
+  have hStanding := h.2.1
+  cases basis <;> simp [
+    Section38GroundedEnforcementClaim.mayApproachCourt,
+    Section38StandingFacts.establishes,
+    section38_missing_standing_fact_countermodel
+  ] at hStanding
+
+theorem section38_1_a_own_interest_claim_requires_own_interest_fact
+    {Actor : Type} (claim : Section38GroundedEnforcementClaim Actor)
+    (h : claim.mayApproachCourt)
+    (hBasis : claim.standingBasis = .ownInterest) :
+    claim.facts.actsInOwnInterest claim.actor := by
+  simpa [hBasis, Section38StandingFacts.establishes] using h.2.1
+
+theorem section38_1_b_representative_claim_requires_inability_fact
+    {Actor : Type} (claim : Section38GroundedEnforcementClaim Actor)
+    (h : claim.mayApproachCourt)
+    (hBasis : claim.standingBasis = .onBehalfOfPersonUnableToAct) :
+    claim.facts.actsForPersonUnableToAct claim.actor := by
+  simpa [hBasis, Section38StandingFacts.establishes] using h.2.1
+
+theorem section38_1_c_group_or_class_claim_requires_capacity_fact
+    {Actor : Type} (claim : Section38GroundedEnforcementClaim Actor)
+    (h : claim.mayApproachCourt)
+    (hBasis : claim.standingBasis = .memberOrInterestOfGroupOrClass) :
+    claim.facts.memberOrInterestedInGroupOrClass claim.actor := by
+  simpa [hBasis, Section38StandingFacts.establishes] using h.2.1
+
+theorem section38_1_d_public_interest_claim_requires_public_interest_fact
+    {Actor : Type} (claim : Section38GroundedEnforcementClaim Actor)
+    (h : claim.mayApproachCourt)
+    (hBasis : claim.standingBasis = .publicInterest) :
+    claim.facts.actsInPublicInterest claim.actor := by
+  simpa [hBasis, Section38StandingFacts.establishes] using h.2.1
+
+theorem section38_1_e_association_claim_requires_members_interest_fact
+    {Actor : Type} (claim : Section38GroundedEnforcementClaim Actor)
+    (h : claim.mayApproachCourt)
+    (hBasis : claim.standingBasis = .associationInInterestOfMembers) :
+    claim.facts.associationActsInMembersInterest claim.actor := by
+  simpa [hBasis, Section38StandingFacts.establishes] using h.2.1
+
+theorem section38_1_a_missing_own_interest_fact_blocks_approach :
+    ¬ (section38_missing_standing_fact_countermodel .ownInterest).mayApproachCourt :=
+  section38_no_approach_when_selected_capacity_is_absent .ownInterest
+
+theorem section38_1_b_missing_representative_capacity_blocks_approach :
+    ¬ (section38_missing_standing_fact_countermodel .onBehalfOfPersonUnableToAct).mayApproachCourt :=
+  section38_no_approach_when_selected_capacity_is_absent .onBehalfOfPersonUnableToAct
+
+theorem section38_1_c_missing_group_or_class_capacity_blocks_approach :
+    ¬ (section38_missing_standing_fact_countermodel .memberOrInterestOfGroupOrClass).mayApproachCourt :=
+  section38_no_approach_when_selected_capacity_is_absent .memberOrInterestOfGroupOrClass
+
+theorem section38_1_d_missing_public_interest_fact_blocks_approach :
+    ¬ (section38_missing_standing_fact_countermodel .publicInterest).mayApproachCourt :=
+  section38_no_approach_when_selected_capacity_is_absent .publicInterest
+
+theorem section38_1_e_missing_association_members_interest_blocks_approach :
+    ¬ (section38_missing_standing_fact_countermodel .associationInInterestOfMembers).mayApproachCourt :=
+  section38_no_approach_when_selected_capacity_is_absent .associationInInterestOfMembers
+
 /-- Section 38's remedial language is permissive: appropriate relief may
 include a declaration of rights; it does not require a declaration in every
 case. -/
