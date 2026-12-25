@@ -9215,7 +9215,8 @@ theorem section69_1_permissive_powers_need_not_be_exercised :
   let authority : Section69UniversalEvidencePowers Unit :=
     { isPerson := fun _ => False
       isInstitution := fun _ => False
-      isInterested := fun _ => False
+      isInterestedPerson := fun _ => False
+      isInterestedInstitution := fun _ => False
       maySummonForEvidenceOnOathOrAffirmation := fun _ => False
       maySummonToProduceDocuments := fun _ => False
       mayRequireReport := fun _ => False
@@ -9236,7 +9237,9 @@ theorem section69_1_permissive_powers_need_not_be_exercised :
         · exact False.elim hPerson
         · exact False.elim hInstitution
       · intro target kind hInterested
-        exact False.elim hInterested
+        rcases hInterested with hPerson | hInstitution
+        · exact False.elim hPerson
+        · exact False.elim hInstitution
   · constructor
     · intro target hIssued
       exact hIssued
