@@ -691,6 +691,21 @@ theorem section60_permanent_delegates_follow_section61_2
     d.sixPermanentDelegatesAppointedUnderSection61_2 :=
   h.2.2.2.2.2.2.1
 
+theorem section60_premier_heads_delegation_when_available
+    (d : Section60ProvincialDelegation) (h : d.valid)
+    (ha : d.premierAvailable) :
+    d.premierHeadsDelegationWhenAvailable := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, hh, _⟩
+  exact hh ha
+
+theorem section60_unavailable_premier_requires_designated_head
+    (d : Section60ProvincialDelegation) (h : d.valid)
+    (hu : d.premierUnavailable) :
+    d.designatedDelegationMemberHeadsDelegation ∧
+      d.headDesignationMadeByPremier := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hh⟩
+  exact hh hu
+
 /-- Section 60(1): the NCOP has exactly one ten-member delegation
 for each province. A total list length of nine alone would not rule out
 duplicate provinces or a missing province, so the model is indexed by the
