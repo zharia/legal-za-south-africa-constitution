@@ -742,3 +742,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Coverage generator corrected to exclude unnumbered operative provisions 67, 81 and 82 from the 1,579 numbered-clause audit count, requiring each unnumbered span exactly once. Code `8e837558daa23eaaf189878050695ba06017477e`; exact-head CI pending.
+
+
+- Section 76(3)–(6) tranche: split each section 76(3) statutory trigger; added separate section 76(4)(a)/(b) rules and a negative Chapter 13 non-financial countermodel; formalised section 42(6) route and majority/two-thirds Assembly vote thresholds under section 76(5), with countermodels; and proved the money-Bill exclusion. Updated 16 audit/queue rows and checker. Code `830a2419cdb9fd8039f425327bb2fbbaa907d988`; checker `b5f4f594333c5287b5c6c8efaa4642a1a6cfaa1e`; audit `c0c378f6e668b73c49d35ee11b2bfe328dacbcdc`; queue `8cabb7a5ec07c8a17c0654f172b725a64c1b194e`. Exact-head CI pending; external classification of Bills and vote evidence remains explicit.
