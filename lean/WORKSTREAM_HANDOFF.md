@@ -1454,3 +1454,10 @@ Section 65(2) is now promoted to MODELLED; the class guard has been corrected to
 The ordinary NCOP voting subsection has been decomposed into two separately MODELLED operative subclauses. Paragraph (a) covers nine distinct provincial votes cast through delegation heads; paragraph (b) computes the five-vote threshold with an exact five-of-nine witness and four-of-nine countermodel.
 
 Current inventory: Chapter 4 140 MODELLED / 180 PARTIAL; global 468 MODELLED / 1,152 PARTIAL / 80 UNASSESSED; 1151 PARTIAL remediation entries. Exact-head CI pending. All remain HISTORICAL_SOURCE_ONLY.
+
+
+## Active tranche — Section 66(1)
+
+Section 66(1) is now MODELLED: every Cabinet member and Deputy Minister may attend and speak in the Council but may not vote. The formalisation includes a positive witness and independent omission countermodels for attendance and speaking, in addition to the voting countermodel.
+
+Current inventory: Chapter 4 141 MODELLED / 179 PARTIAL; global 469 MODELLED / 1,151 PARTIAL / 80 UNASSESSED; 1150 PARTIAL queue entries. The preceding CI run built Lean and passed the semantic/source checks but found stale Chapter 4 counts in the generated report; those counts have been corrected. Exact-head CI pending. HISTORICAL_SOURCE_ONLY.
