@@ -1852,6 +1852,33 @@ theorem section62_2_appointment_terminates_legislature_membership
     (appointed : c.appointedAsPermanentDelegate) :
     c.ceasesProvincialLegislatureMembership := h ⟨member, appointed⟩
 
+/-- Positive witness for the automatic cessation of provincial-legislature
+membership upon appointment as a permanent delegate. -/
+def section62_2_appointment_cessation_witness :
+    Section62LegislatureMembershipCessation where
+  isProvincialLegislatureMember := True
+  appointedAsPermanentDelegate := True
+  ceasesProvincialLegislatureMembership := True
+
+theorem section62_2_appointment_cessation_is_valid :
+    section62_2_appointment_cessation_witness.valid := by
+  simp [Section62LegislatureMembershipCessation.valid,
+    section62_2_appointment_cessation_witness]
+
+/-- Countermodel: an appointed provincial legislator remains a member of
+the provincial legislature. -/
+def section62_2_membership_retained_countermodel :
+    Section62LegislatureMembershipCessation where
+  isProvincialLegislatureMember := True
+  appointedAsPermanentDelegate := True
+  ceasesProvincialLegislatureMembership := False
+
+theorem section62_2_membership_retained_is_invalid :
+    ¬ section62_2_membership_retained_countermodel.valid := by
+  simp [Section62LegislatureMembershipCessation.valid,
+    section62_2_membership_retained_countermodel]
+
+
 theorem section62_3a_term_expires_before_first_new_legislature_sitting
     (t : Section62PermanentDelegateTerm) (h : t.valid)
     (election : t.nextProvincialElectionOccurs)
