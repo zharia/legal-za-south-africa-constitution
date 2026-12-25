@@ -667,3 +667,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - CI exposed section 65's use of propositional `if` without decidable instances (and transient proof holes in the intermediate failed head). Replaced with explicit exceptional/ordinary implications and disjoint route cases; no `sorry` or `admit` remains in the current Parliament module. Repair `a3bd605b0f534551e459fcc0bff74ac2b0fa4192`; exact-head CI pending.
+
+
+- Section 65 ordinary five-vote proof projection corrected (`hOrdinary.2.2`, not an extra projection into `Nat.le`). Code `dea5a826f0564ac281e34eec4c6210fffbfd24c6`; exact-head CI pending.
