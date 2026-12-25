@@ -10231,7 +10231,8 @@ theorem section71_1_a_missing_speech_freedom_is_noncompliant :
 /-- Positive model for section 71(1)(b): all protected persons receive
 all three immunities for material said, produced or submitted to the Council
 or a committee. The three immunity heads remain separate conjuncts so that
-omission of any one can be tested independently. -/
+omission of any one can be tested independently. The universal model
+quantifies over every member of each protected-person class. -/
 def section71_1_b_material_immunity_witness :
     Section71UniversalPrivilege Unit Bool where
   persons :=
