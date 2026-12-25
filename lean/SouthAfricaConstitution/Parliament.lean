@@ -2018,32 +2018,30 @@ def Section65DecisionFramework.ordinaryRuleCompliant
 
 def Section65DecisionFramework.compliant
     {Province : Type} (v : Section65DecisionFramework Province) : Prop :=
-  if v.constitutionalExceptionApplies then
-    v.exceptionalRuleSatisfied
-  else
-    v.ordinaryRuleCompliant
+  (v.constitutionalExceptionApplies → v.exceptionalRuleSatisfied) ∧
+  (¬ v.constitutionalExceptionApplies → v.ordinaryRuleCompliant)
 
 def Section65DecisionFramework.questionAgreed
     {Province : Type} (v : Section65DecisionFramework Province) : Prop :=
-  if v.constitutionalExceptionApplies then
-    v.exceptionalRuleSatisfied
-  else
-    v.ordinaryRuleCompliant ∧
-      (v.provinces.filter v.votesInFavour).length ≥ 5
+  (v.constitutionalExceptionApplies ∧ v.exceptionalRuleSatisfied) ∨
+  (¬ v.constitutionalExceptionApplies ∧ v.ordinaryRuleCompliant ∧
+    (v.provinces.filter v.votesInFavour).length ≥ 5)
 
 theorem section65_1_exception_uses_constitutional_rule
     {Province : Type} (v : Section65DecisionFramework Province)
     (hException : v.constitutionalExceptionApplies)
     (h : v.compliant) :
-    v.exceptionalRuleSatisfied := by
-  simpa [Section65DecisionFramework.compliant, hException] using h
+    v.exceptionalRuleSatisfied :=
+  h.1 hException
 
 theorem section65_1_ordinary_rule_requires_five_votes
     {Province : Type} (v : Section65DecisionFramework Province)
     (hNoException : ¬ v.constitutionalExceptionApplies)
     (h : v.questionAgreed) :
     (v.provinces.filter v.votesInFavour).length ≥ 5 := by
-  simpa [Section65DecisionFramework.questionAgreed, hNoException] using h.2
+  rcases h with hExceptional | hOrdinary
+  · exact False.elim (hNoException hExceptional.1)
+  · exact hOrdinary.2.2.2
 
 /-- Countermodel: the ordinary five-province threshold is not imposed
 where another constitutional decision rule expressly governs. -/
