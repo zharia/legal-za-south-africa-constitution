@@ -1107,3 +1107,6 @@ Current inventory: 301 MODELLED / 1,319 PARTIAL / 80 UNASSESSED; 261 MODELLED / 
 
 
 Build correction: the first section 6(1) CI run found one declaration-order error (a theorem referenced a later declaration). Replaced the forward reference with `by decide`; exact-head CI is required again.
+
+
+The second CI run exposed an incomplete audit-to-model link for section 6(1): its guard requires the exact amendment payload and the separate commencement-evidence structure/theorem. Added those declaration references to the source audit. No commencement date has been selected; rerun exact-head CI.
