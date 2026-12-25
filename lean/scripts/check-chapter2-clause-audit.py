@@ -82,7 +82,7 @@ def main() -> None:
                 or (row["section"] == "14" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"})
                 or (row["section"] == "15" and row["clause_path"] in {"1", "2", "2.1", "2.2", "2.3", "3", "3.1", "3.1.1", "3.1.2", "3.2"})
                 or (row["section"] == "16" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4", "2", "2.1", "2.2", "2.3"})
-                or (row["section"] == "19" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "2", "3", "3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7", "3.8", "3.9", "3.10", "3.11"})
+                or (row["section"] == "19" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "2", "3", "3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7", "3.8", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15"})
                 or (row["section"] == "21" and row["clause_path"] in {"1", "2", "3", "4"})
                 or (row["section"] == "37" and row["clause_path"] in {"1", "1.1", "1.2", "2.1", "2.2", "3", "3.1", "3.2", "3.3", "4.1", "4.2.1", "4.2.2", "4.2.3", "5.1", "5.2", "5.3", "6", "8"})
                 or (row["section"] == "38" and row["clause_path"] == "1")
@@ -1188,15 +1188,17 @@ def main() -> None:
                 fail(f"line {number}: section 35(5) must preserve the universal two-ground exclusion rule")
         if row["section"] == "35" and row["clause_path"] == "3.15":
             required = {
+                "section35_3_o_review_only_boundary_witness_is_compliant",
                 "Section35AccusedHigherCourtReview",
                 "Section35AccusedHigherCourtReview.compliant",
                 "section35_3_o_every_accused_has_higher_court_appeal_or_review",
                 "section35_3_o_higher_court_route_is_required",
             }
             if not required.issubset(set(declarations)):
-                fail(f"line {number}: section 35(3)(o) must preserve a higher-court appeal or review route")
+                fail(f"line {number}: section 35(3)(o) must preserve a higher-court appeal or review route")35(3)(o) must preserve a higher-court appeal or review route")
         if row["section"] == "35" and row["clause_path"] == "3.13":
             required = {
+                "section35_3_m_no_prior_adjudication_boundary_witness_is_compliant",
                 "Section35DoubleJeopardy",
                 "Section35DoubleJeopardy.compliant",
                 "section35_3_m_no_retrial_after_acquittal_or_conviction",
@@ -1204,16 +1206,17 @@ def main() -> None:
                 "section35_3_m_retrial_after_conviction_is_prohibited",
             }
             if not required.issubset(set(declarations)):
-                fail(f"line {number}: section 35(3)(m) must prohibit retrial after acquittal or conviction")
+                fail(f"line {number}: section 35(3)(m) must prohibit retrial after acquittal or conviction"): section 35(3)(m) must prohibit retrial after acquittal or conviction")
         if row["section"] == "35" and row["clause_path"] == "3.14":
             required = {
+                "section35_3_n_unchanged_punishment_boundary_witness_is_compliant",
                 "Section35LeastSeverePunishment",
                 "Section35LeastSeverePunishment.compliant",
                 "section35_3_n_changed_punishment_uses_least_severe_prescription",
                 "section35_3_n_more_severe_changed_punishment_is_noncompliant",
             }
             if not required.issubset(set(declarations)):
-                fail(f"line {number}: section 35(3)(n) must select the least severe changed punishment")
+                fail(f"line {number}: section 35(3)(n) must select the least severe changed punishment")er}: section 35(3)(n) must select the least severe changed punishment")
         if row["section"] == "35" and row["clause_path"] == "3.11":
             required = {
                 "Section35AccusedTrialLanguage",
@@ -1225,13 +1228,14 @@ def main() -> None:
                 fail(f"line {number}: section 35(3)(k) must preserve understood-language and conditional interpretation")
         if row["section"] == "35" and row["clause_path"] == "3.12":
             required = {
+                "section35_3_l_offence_at_time_boundary_witness_is_compliant",
                 "Section35RetroactiveOffenceProtection",
                 "Section35RetroactiveOffenceProtection.compliant",
                 "section35_3_l_no_conviction_for_conduct_not_offence_at_time",
                 "section35_3_l_retroactive_conviction_is_prohibited",
             }
             if not required.issubset(set(declarations)):
-                fail(f"line {number}: section 35(3)(l) must prohibit retroactive conviction")
+                fail(f"line {number}: section 35(3)(l) must prohibit retroactive conviction") {number}: section 35(3)(l) must prohibit retroactive conviction")
         if row["section"] == "35" and row["clause_path"] == "3.11":
             required = {
                 "Section35AccusedTrialLanguage",
@@ -1380,7 +1384,7 @@ def main() -> None:
             fail(f"line {number}: must disclose clause-specific semantic gap")
     if seen != set(index_by_span):
         fail("audit does not cover the exact Chapter 2 source-index set")
-    print("Validated all 239 Chapter 2 source records: 197 MODELLED, 42 PARTIAL; all HISTORICAL_SOURCE_ONLY.")
+    print("Validated all 239 Chapter 2 source records: 201 MODELLED, 38 PARTIAL; all HISTORICAL_SOURCE_ONLY.")
 
 
 if __name__ == "__main__":
