@@ -8685,3 +8685,12 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 
 
 - Second section 63 CI attempt: the Chapter 4 audit referenced the intended positive witness under a name that differed from the actual Lean declaration (`section63_1_sitting_schedule_exercise_witness`). Corrected the audit reference; no Lean semantics changed. Exact-head CI pending.
+
+
+## 25 December 2026 — Section 64(6)–(7), additional presiding officers
+
+- Added positive and negative exercise witnesses for the Council's discretionary power to remove the Chairperson or a Deputy Chairperson. An actual removal outside the corresponding authority is rejected; non-exercise remains compliant.
+- Added a positive witness for electing an additional presiding officer from among delegates under Council rules/orders to assist the Chairperson and Deputies. A countermodel rejects an election without the required rules/orders basis; non-exercise remains compliant.
+- Promoted section 64(6) and (7) to MODELLED; updated the Chapter 4 audit, coverage register, remediation queue, exact-declaration guards, global semantic guard, coverage generator and report.
+- Expected inventory: Chapter 4 136 MODELLED / 184 PARTIAL across 320 numbered clauses; global 464 MODELLED / 1,156 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; remediation queue 1155 entries.
+- Section 63 is awaiting corrected exact-head CI after two audit guard/reference failures; section 64(6)–(7) is also awaiting CI. All remain HISTORICAL_SOURCE_ONLY.
