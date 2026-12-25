@@ -7660,3 +7660,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - Whole-project CI after the Chapter 4 tranche exposed an unrelated projection error in `section79_constitutional_court_referral_requires_reconsideration`. Replaced the brittle nested tuple projection with an explicit destructuring of the section 79 reconsideration-rule conjunction and applied its Constitutional Court referral implication.
 - Corrective code commit: `7ebd41fb7a0448b59e306904e3f999291cab42f1`. Exact-head CI pending. This is a proof-structure correction; the underlying section 79 rule is unchanged.
+
+
+## Section 81 commencement alternative proof repair
+
+- Whole-project CI identified a projection mismatch in the theorem extracting the permitted commencement alternative. The underlying validity predicate stores each alternative together with its matching date equality; the theorem now explicitly cases over those paired alternatives and projects the relevant predicate, rather than treating the pair as a bare disjunction.
+- Corrective code commit: `6ab98f094f46bc558607056fe798547d265e115a`. Exact-head CI pending.
