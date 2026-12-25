@@ -1184,3 +1184,10 @@ Sections 42–45 are now MODELLED across 39 of Chapter 4's 320 numbered records;
 Current baseline: 1,700 clause/text records = 367 MODELLED / 1,253 PARTIAL / 80 UNASSESSED; 1,579 numbered = 327 MODELLED / 1,252 PARTIAL; standalone unnumbered = 40 MODELLED / one PARTIAL / 80 UNASSESSED. All statuses remain HISTORICAL_SOURCE_ONLY.
 
 Next work: section 46. Its existing model captures the 350–400 membership range, electoral-system requirements and statutory formula, but the six audit records remain PARTIAL pending stronger omission and boundary witnesses. Continue in canonical order.
+
+
+## Section 46 completion and section 47 work — 25 December 2026
+
+Section 46 is now MODELLED across all six numbered records; exact-head workflow [7215](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51801757664) passed. Its electoral requirements, 350–400 inclusive boundaries and statutory membership-formula link are represented without inventing electoral mechanics.
+
+Section 47 is the active workstream. The Lean model now has independent ineligibility countermodels, both State-service exception witnesses, the strict twelve-month criminal threshold boundary, and explicit countermodels for candidacy conditions, rule-qualified absence and the statutory vacancy route. A composite structure keeps subsections (1)–(4) distinct. Workflow [7216](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51806006458) is pending. Keep all twelve section 47 records PARTIAL until CI passes and the clause-specific source audit supports promotion; current statutory interpretation and factual/legal classification remain external.
