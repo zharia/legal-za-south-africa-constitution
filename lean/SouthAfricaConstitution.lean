@@ -322,7 +322,7 @@ def HistoricalOfficialLanguage.toAmended : HistoricalOfficialLanguage → Offici
   | .setswana => .setswana
   | .siSwati => .siSwati
   | .tshivenda => .tshivenda
-  | .itsonga => .itsonga
+  | .xitsonga => .xitsonga
   | .afrikaans => .afrikaans
   | .english => .english
   | .isiNdebele => .isiNdebele
