@@ -7496,3 +7496,8 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Section 37(6)(f) is separately universalised over every detainee eligible for further review after ten days, with a denial-of-review countermodel. This keeps the repeated-review right distinct from the initial review obligation.
 - Added Chapter 2 checker guards for each subsection (a)–(h) and synchronized the eight clause audit/queue rows.
 - Code: `40b940b46250621dc12a2bfc564efe1b2b2ae2f5`; audit: ``b24e8a9bf2dd20f6aa2b34067c00c37e3959fb38``; queue: `c668e97156c6688c06a21dc3968cf1c15d3fe0d9`; checker: `660f8097ac49746879cb8ca41f22ebe92f57ad6f`. Exact-head CI pending.
+
+
+## Section 37(6) exact-head verification
+
+- Exact-head whole-project Lean CI passed on `660f8097ac49746879cb8ca41f22ebe92f57ad6f` (run `51695143266`). This verifies the clause-specific projections for safeguards (a)–(e), (g) and (h), together with the universal repeated-review framework for (f), the audit/queue mappings and Chapter 2 checker guards.
