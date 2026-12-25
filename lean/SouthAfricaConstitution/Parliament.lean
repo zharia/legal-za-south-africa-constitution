@@ -2449,6 +2449,22 @@ theorem section44_1_3_assignment_excludes_amendment_power
     (h : p.valid) :
     p.assignmentExcludesConstitutionalAmendmentPower := h.2.2.2.2 hAssign
 
+/-- Countermodel: the National Assembly cannot assign its constitutional
+amendment power to a legislative body in another sphere. -/
+def section44_1_3_assigns_amendment_power_countermodel :
+    NationalAssemblySection44Powers where
+  mayAmendConstitution := True
+  mayPassLegislationOnAnyMatter := True
+  schedule4FunctionalAreasIncluded := True
+  schedule5FunctionalAreasExcludedExceptWhereSubsection2PermitsIntervention := True
+  mayAssignLegislativePowersToLegislativeBodyInAnotherSphere := True
+  assignmentExcludesConstitutionalAmendmentPower := False
+
+theorem section44_1_3_amendment_power_assignment_is_invalid :
+    ¬ section44_1_3_assigns_amendment_power_countermodel.valid := by
+  intro h
+  exact h.2.2.2.2 True.intro
+
 /-- The NCOP's three section 44(1)(b) powers are kept separate, including
 their respective sections 74, 76 and 75 procedural references. -/
 structure NCOPSection44Powers where
@@ -2546,6 +2562,111 @@ theorem section44_2_fifth_ground_requires_unreasonable_prejudicial_action
     i.provincialActionIsUnreasonable ∧
       i.provincialActionPrejudicesAnotherProvinceOrCountry :=
   h.2.2.2.2 hGround
+
+/-- Countermodel: section 44(2) cannot authorise national intervention in a
+matter outside Schedule 5. -/
+def section44_2_omits_schedule5_subject : ParliamentSchedule5Intervention where
+  modality := .may
+  matterFallsWithinSchedule5 := False
+  legislationPassedInAccordanceWithSection76_1 := True
+  interventionIsNecessary := True
+  ground := .nationalSecurity
+  provincialActionIsUnreasonable := False
+  provincialActionPrejudicesAnotherProvinceOrCountry := False
+
+theorem section44_2_schedule5_subject_cannot_be_omitted :
+    ¬ section44_2_omits_schedule5_subject.valid := by
+  intro h
+  exact h.2.1
+
+/-- Countermodel: a Schedule 5 intervention outside the section 76(1)
+legislative route does not satisfy section 44(2). -/
+def section44_2_omits_section76_1_route : ParliamentSchedule5Intervention where
+  modality := .may
+  matterFallsWithinSchedule5 := True
+  legislationPassedInAccordanceWithSection76_1 := False
+  interventionIsNecessary := True
+  ground := .nationalSecurity
+  provincialActionIsUnreasonable := False
+  provincialActionPrejudicesAnotherProvinceOrCountry := False
+
+theorem section44_2_section76_1_route_cannot_be_omitted :
+    ¬ section44_2_omits_section76_1_route.valid := by
+  intro h
+  exact h.2.2.1
+
+/-- Countermodel: a listed ground alone does not dispense with the express
+necessity condition in section 44(2). -/
+def section44_2_omits_necessity : ParliamentSchedule5Intervention where
+  modality := .may
+  matterFallsWithinSchedule5 := True
+  legislationPassedInAccordanceWithSection76_1 := True
+  interventionIsNecessary := False
+  ground := .nationalSecurity
+  provincialActionIsUnreasonable := False
+  provincialActionPrejudicesAnotherProvinceOrCountry := False
+
+theorem section44_2_necessity_cannot_be_omitted :
+    ¬ section44_2_omits_necessity.valid := by
+  intro h
+  exact h.2.2.2.1
+
+/-- Countermodel: the fifth ground requires both unreasonable provincial
+action and prejudice; neither predicate can stand in for the other. -/
+def section44_2_omits_fifth_ground_requirements : ParliamentSchedule5Intervention where
+  modality := .may
+  matterFallsWithinSchedule5 := True
+  legislationPassedInAccordanceWithSection76_1 := True
+  interventionIsNecessary := True
+  ground := .preventUnreasonableProvincialPrejudice
+  provincialActionIsUnreasonable := False
+  provincialActionPrejudicesAnotherProvinceOrCountry := False
+
+theorem section44_2_fifth_ground_requirements_cannot_be_omitted :
+    ¬ section44_2_omits_fifth_ground_requirements.valid := by
+  intro h
+  have hFifth := h.2.2.2.2 rfl
+  exact hFifth.1
+
+/-- Section 44(3) boundary witness: reasonable necessity alone is sufficient;
+incidence is not a cumulative requirement. -/
+def section44_3_reasonably_necessary_only_witness :
+    Section44Schedule4IncidentalLegislation where
+  underlyingPowerConcernsSchedule4Matter := True
+  basis := .reasonablyNecessaryForEffectiveExercise
+  reasonablyNecessaryForEffectiveExercise := True
+  incidentalToEffectiveExercise := False
+  treatedForAllPurposesAsSchedule4Legislation := True
+
+theorem section44_3_reasonably_necessary_alternative_is_sufficient :
+    section44_3_reasonably_necessary_only_witness.valid := by decide
+
+/-- Section 44(3) boundary witness: incidence alone is sufficient; reasonable
+necessity is not a cumulative requirement. -/
+def section44_3_incidental_only_witness :
+    Section44Schedule4IncidentalLegislation where
+  underlyingPowerConcernsSchedule4Matter := True
+  basis := .incidentalToEffectiveExercise
+  reasonablyNecessaryForEffectiveExercise := False
+  incidentalToEffectiveExercise := True
+  treatedForAllPurposesAsSchedule4Legislation := True
+
+theorem section44_3_incidental_alternative_is_sufficient :
+    section44_3_incidental_only_witness.valid := by decide
+
+/-- Section 44(4) is triggered by exercise of legislative authority; it does
+not impose its exercise-specific conditions where no exercise occurs. -/
+def section44_4_no_exercise_boundary :
+    ParliamentSection44ConstitutionalConstraint where
+  exercisingLegislativeAuthority := False
+  boundOnlyByTheConstitution := False
+  mustActInAccordanceWithTheConstitution := False
+  mustActWithinTheLimitsOfTheConstitution := False
+
+theorem section44_4_no_exercise_does_not_trigger_exercise_conditions :
+    section44_4_no_exercise_boundary.valid := by
+  intro hExercise
+  cases hExercise
 
 /-- Section 53(1): default National Assembly quorum and voting rule. -/
 structure AssemblyVote where
