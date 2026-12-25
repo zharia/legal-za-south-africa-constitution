@@ -1191,3 +1191,12 @@ Next work: section 46. Its existing model captures the 350–400 membership rang
 Section 46 is now MODELLED across all six numbered records; exact-head workflow [7215](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51801757664) passed. Its electoral requirements, 350–400 inclusive boundaries and statutory membership-formula link are represented without inventing electoral mechanics.
 
 Section 47 is the active workstream. The Lean model now has independent ineligibility countermodels, both State-service exception witnesses, the strict twelve-month criminal threshold boundary, and explicit countermodels for candidacy conditions, rule-qualified absence and the statutory vacancy route. A composite structure keeps subsections (1)–(4) distinct. Workflow [7216](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51806006458) is pending. Keep all twelve section 47 records PARTIAL until CI passes and the clause-specific source audit supports promotion; current statutory interpretation and factual/legal classification remain external.
+
+
+## Section 47 formalisation — exact-head audit gate pending
+
+Section 47's four subsection models are now composed without collapsing their distinct legal effects. The 14 numbered source records (parent and nested clauses) are classified MODELLED at source-bounded scope. The model includes the two State-service exceptions, the full subsection (1)(e) cumulative criminal test and boundary witnesses, the (2) candidacy/legislation condition, all three (3) loss triggers and the rule-qualified absence boundary, and the (4) national-legislation vacancy route.
+
+Workflow [7219](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51806226305) passed the Lean additions. The audit, source register, remediation queue, Chapter 4 guard, global coverage guard, generator and report have now been synchronized; the new exact-head workflow must pass before calling this milestone verified.
+
+Expected baseline: 387 MODELLED / 1,233 PARTIAL / 80 UNASSESSED overall; 347 MODELLED / 1,232 PARTIAL numbered clauses; Chapter 4 59 MODELLED / 261 PARTIAL; 1,232 numbered PARTIAL remediation entries. All classifications remain HISTORICAL_SOURCE_ONLY. Next: section 48.
