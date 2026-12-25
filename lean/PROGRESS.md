@@ -8241,3 +8241,14 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a targeted audit guard for the positive witness and synchronized the Chapter 2 source audit, coverage register, remediation queue, global coverage baseline, report generator and report.
 - Current inventory: 290 MODELLED, 1,330 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 250 MODELLED and 1,329 PARTIAL across 1,579 numbered clauses; 1,329 numbered PARTIAL remediation entries. Chapter 2: 221 MODELLED and 18 PARTIAL across 239 source records.
 - Exact-head Lean workflow [7046](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51776898427) is running; this tranche remains pending verification.
+
+
+## 25 December 2026 — Preamble formalisation and audit-baseline reconciliation
+
+- Expanded the Preamble model in `SouthAfricaConstitution.lean`. The four acknowledgements now have five atomic content elements, preserving the separate propositions that South Africa belongs to all who live here and that the country is united in diversity.
+- The four adoption-purpose bullets now have nine explicit components in their original groupings (2, 3, 2, 2). The adoption record requires the people, freely elected representatives, adoption of this Constitution as the Republic's supreme law, the four purpose groups and all nine detail elements. The seven closing invocations remain separately enumerated and are not converted into enforceable duties.
+- Added a source-span Preamble audit at `PREAMBLE_AUDIT.md`, linked to the pinned source file `en/0-5-preamble.md` (lines 11–34).
+- Reconciled stale Chapter 2 audit/report baselines: the actual audit contains 226 MODELLED and 13 PARTIAL records, not the earlier 221/18 snapshot. Updated the Chapter 2 checker, coverage generator and report accordingly.
+- Current canonical coverage register: 1,700 clause/text records — 295 MODELLED, 1,325 PARTIAL and 80 UNASSESSED. Of 1,579 numbered clauses, 255 are MODELLED and 1,324 PARTIAL; the remediation queue contains 1,324 numbered PARTIAL entries. The 121 unnumbered records comprise 40 MODELLED, one PARTIAL and 80 UNASSESSED. Three unnumbered source markers overlap numbered audit spans and are counted only once in the canonical register.
+- Chapter audits: Chapter 1 5/19 MODELLED/PARTIAL; Chapter 2 226/13; Chapters 3–13 retain 1,292 PARTIAL numbered clauses; Chapter 14 has 24 MODELLED records. All classifications remain HISTORICAL_SOURCE_ONLY.
+- The latest earlier exact-head CI failure exposed stale Chapter 2 audit/report expectations. The current checker and generator have been reconciled; exact-head CI after the Preamble and documentation changes is still required. No overall formalisation-completion claim is made.
