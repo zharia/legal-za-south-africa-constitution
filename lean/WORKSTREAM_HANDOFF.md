@@ -604,3 +604,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 35(3)(h): every accused person now receives three separately modelled guarantees—presumption of innocence, silence, and no compelled testimony—with an independent countermodel for each omitted guarantee. Audit/queue/checker updated. Code `1fbbc7868975a671bdcfdc2807788cda51fc388f`; audit `4dadbd8053ed303b6908f7edb65e0841d3d80eae`; queue `733bfdc0bb59d2d199d41d5d2e7431ac1eec67da`; checker `d8f4656a25babd9d9551c92676ba318c126844a5`. Exact-head CI pending.
+
+
+- Section 35(3)(g)–(h) audit repair: the parent and clause rows now explicitly retain disclosure of the wider fair-trial catalogue model alongside clause-specific models. Audit `7d3b0a5d8b926380524ceae06cbef6c813c8a0a2`; queue `7755d8f4610b471cc40bdcea2cc08ba1a51d2828`; exact-head CI pending. The prior failure was an audit-scope disclosure omission, not a Lean proof failure.
