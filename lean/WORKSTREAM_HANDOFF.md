@@ -839,3 +839,6 @@ Section 37(1), (1)(a) and (1)(b) are now MODELLED at source-bounded scope. Curre
 ## Section 38 standing proof increment — 25 December 2026
 
 Five category-specific projections now tie each Section 38(1) standing basis to its corresponding actor-specific factual capacity: own interest; representative action for a person unable to act; group/class membership or interest; public interest; and association action in members' interests. Each has a category-specific negative witness, backed by a parameterised countermodel for an absent capacity fact. The audit and remediation rows require these anchors independently. The latest Lean build compiled these proofs; the full audit/coverage/queue run remains pending.
+
+
+- Section 73(5): added negative witnesses for both required referrals—Assembly to NCOP when Council consideration is required, and NCOP to Assembly after Council passage. Checker, audit and queue updated. Code `836b83cb19cdbe4bbf16af1ff4754500409fdb9d`; checker `c189ddfe6025d9715be8de533c8668cc964a72c7`; audit `54808b7aebc777588a33621b5adb525bbe9fc6df`; queue `b29da6b976c47d507feacb33ef97ff6f0e741c09`. Exact-head CI pending.
