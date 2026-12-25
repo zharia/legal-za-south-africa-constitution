@@ -7488,3 +7488,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added an event-indexed model requiring every actual Assembly extension to satisfy the existing extension validity rules, including public debate, a National Assembly resolution, the three-month maximum and the appropriate first/subsequent vote threshold. A countermodel rejects a first extension with exactly half the Assembly voting in favour.
 - Updated section 37(1), (1)(a), (1)(b), (2) and (2)(b) audit/queue rows and strengthened the Chapter 2 checker.
 - Code: `24e5f964dcfb50329a49abbdf47ea5d19ae6d5c4`; audit: `37440aa3c82f8255911d6ae09b148a5490fe4dc0`; queue: `655eed33e07980496cdd0ec4e3a86a88fa23f859`; checker: `fd89c7117fa0fc352fadf0a043d5ae2b43945f43`. Exact-head CI pending.
+
+
+## Chapter 2 — section 37(6)(a)–(h): clause-specific safeguard projections
+
+- Added direct Lean projections for each safeguard in the universal emergency-detention package: prompt adult family/friend contact; complete Gazette notice within five days; medical-practitioner choice and reasonable visits; legal-representative choice and reasonable visits; timely initial court review and release unless continuation is necessary; personal appearance/representation/representations; and State written reasons with two-day advance service.
+- Section 37(6)(f) is separately universalised over every detainee eligible for further review after ten days, with a denial-of-review countermodel. This keeps the repeated-review right distinct from the initial review obligation.
+- Added Chapter 2 checker guards for each subsection (a)–(h) and synchronized the eight clause audit/queue rows.
+- Code: `40b940b46250621dc12a2bfc564efe1b2b2ae2f5`; audit: `[see commit history for the section 37(6) audit update]`; queue: `c668e97156c6688c06a21dc3968cf1c15d3fe0d9`; checker: `660f8097ac49746879cb8ca41f22ebe92f57ad6f`. Exact-head CI pending.
