@@ -792,7 +792,11 @@ def main() -> None:
                     "section73_2_finance_bill_wrong_introducer_is_noncompliant",
                 },
                 "2.1": {"section73_2_finance_bill_requires_responsible_finance_minister"},
-                "2.2": {"section73_2_finance_bill_requires_responsible_finance_minister"},
+                "2.2": {
+                    "section73_2_finance_bill_requires_responsible_finance_minister",
+                    "section73_2_section214_bill_wrong_introducer_countermodel",
+                    "section73_2_section214_bill_requires_responsible_finance_member",
+                },
                 "3": {
                     "section73_3_ncop_introduction_permission_is_limited_to_eligible_bills",
                     "section73_3_money_bill_ncop_introduction_countermodel",
