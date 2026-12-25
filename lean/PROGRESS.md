@@ -8153,3 +8153,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Updated the three affected Chapter 2 audit rows (35(1)(d), (d)(i), (d)(ii)), source coverage entries, remediation trace and the declaration guard. The provisions remain PARTIAL because the meaning/evidence of "as soon as reasonably possible", court-calendar inputs and actual timing are not resolved by the formal model.
 - Semantic totals remain 270 MODELLED / 1,350 PARTIAL / 80 UNASSESSED overall; Chapter 2 remains 201 MODELLED / 38 PARTIAL. This increment improves boundary coverage but does not change classification.
 - Exact-head CI is required for the integrated head after the audit-guard syntax repairs and section 35(4) boundary increment.
+
+
+## 25 December 2026 — Section 35(2) aggregate detention-right theorem
+
+- Added `section35_2_every_detained_person_has_all_six_enumerated_rights`, an explicit parent-level conjunction projecting all six subsection (2) guarantees to every detained person. This includes the six distinct rights already formalised under paragraphs (a)–(f), with their individual triggers and conditions retained.
+- Promoted the section 35(2) parent audit record to MODELLED at source-bounded scope. The Chapter 2 audit, clause coverage classification, remediation queue, expected-class guard, declaration guard, global count guard, report generator and report were synchronized.
+- Current inventory: 271 MODELLED, 1,349 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 231 MODELLED and 1,348 PARTIAL across 1,579 numbered provisions; 1,348 numbered PARTIAL remediation entries. Chapter 2: 202 MODELLED and 37 PARTIAL across 239 source records.
+- Exact-head CI is required; no verification claim is made until the integrated Lean build and all audit/report guards pass.
