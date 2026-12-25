@@ -137,7 +137,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/04.md")
         if row["source_file"] != "en/04.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47"} else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49"} else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: Chapter 4 coverage class differs from the source-bounded model status")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -1059,6 +1059,16 @@ def main() -> None:
             required = required_by_clause.get(row["clause_path"])
             if required is None or not required.issubset(set(declarations)):
                 fail(f"line {line}: section 47 clause lacks its distinct eligibility, exception, loss or vacancy rule and countermodel")
+        if row["section"] == "49":
+            required_by_clause = {
+                "1": {"Section49AssemblyTerm.valid", "section49_1_term_is_five_years", "section49_four_year_term_is_invalid", "section49_five_year_term_is_valid", "Section49Complete", "section49_complete_model_preserves_all_four_subsections"},
+                "2": {"Section49PostTermElection.valid", "section49_2_dissolution_triggers_election_within_90_days", "section49_2_term_expiry_triggers_election_within_90_days", "section49_2_dissolution_over_90_days_is_invalid", "section49_2_term_expiry_over_90_days_is_invalid", "section49_2_exactly_ninety_days_is_valid", "section49_2_election_call_cannot_be_omitted", "section49_2_date_setting_cannot_be_omitted"},
+                "3": {"Section49RepeatElection.valid", "section49_3_election_failure_or_set_aside_requires_repeat_election", "section49_3_late_result_requires_polling_within_90_days", "section49_3_court_set_aside_requires_polling_within_90_days", "section49_3_late_result_over_90_days_is_invalid", "section49_3_court_set_aside_over_90_days_is_invalid", "section49_3_exactly_ninety_days_is_valid", "section49_3_repeat_election_duty_cannot_be_omitted"},
+                "4": {"Section49CaretakerCompetence.valid", "section49_4_assembly_competence_starts_on_dissolution_or_expiry", "section49_4_assembly_competence_runs_until_day_before_polling", "section49_4_delayed_caretaker_start_is_invalid", "section49_4_exact_caretaker_period_is_valid", "section49_4_competence_cannot_extend_to_polling_day"},
+            }
+            required = required_by_clause.get(row["clause_path"])
+            if required is None or not required.issubset(set(declarations)):
+                fail(f"line {line}: section 49 clause lacks its term, trigger, deadline or caretaker boundary proofs")
         if row["section"] == "46" and row["clause_path"] == "1":
             required = {
                 "Section46Complete",
@@ -1455,7 +1465,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 4 clause set, including section 48 text")
-    print("Validated all 320 Chapter 4 numbered clauses: 59 MODELLED, 261 PARTIAL; historical-source-only.")
+    print("Validated all 320 Chapter 4 numbered clauses: 63 MODELLED, 257 PARTIAL; historical-source-only.")
 
 
 if __name__ == "__main__":
