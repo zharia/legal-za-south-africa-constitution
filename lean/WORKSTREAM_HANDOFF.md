@@ -631,3 +631,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 35(3)(e)–(o), (4) and (5) passed exact-head whole-project Lean CI on `70e8094d0f5b03c688b444ed1050c4b1aa800fb8` (run `51693765161`). This includes universal models for trial presence, legal representation, State-funded counsel, presumption/silence, evidence rights, language, legality, double jeopardy, least-severe punishment, appeal/review, understood-language information and the two-ground exclusion rule. Audit/queue/checker are included in the verified head.
+
+
+- Section 37(6)(f): universal repeated-review framework added for every detainee whose ten-day period has elapsed, preserving all associated review conditions; denial-of-review countermodel added. Audit/queue/checker updated. Code `2ef5a8c53665db4a94f90b74c2f1f5a4d3f2f0b5`; queue `c4236faaa39255a4e3dc027131d65b50d0d11e23`; checker `fde6564126d52dca1649ee02e85ebb94aad2e6f5`. Exact-head CI pending.
