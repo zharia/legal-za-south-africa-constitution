@@ -7379,6 +7379,36 @@ theorem section73_2_finance_bill_wrong_introducer_is_noncompliant :
   simp [Section73UniversalBillIntroduction.compliant,
     section73_2_finance_bill_wrong_introducer_countermodel]
 
+/-- Section 73(2)(b): a Bill providing for section 214 legislation
+also requires introduction by the responsible national-finance Cabinet
+member; the rule is not confined to money Bills. -/
+def section73_2_section214_bill_wrong_introducer_countermodel :
+    Section73UniversalBillIntroduction Unit Unit where
+  mayBeIntroducedInAssembly := fun _ => True
+  isSection76_3Bill := fun _ => False
+  isMoneyBill := fun _ => False
+  providesSection214Legislation := fun _ => True
+  mayBeIntroducedInNCOP := fun _ => False
+  introducedInAssembly := fun _ _ => True
+  introducedInNCOP := fun _ _ => False
+  isCabinetMember := fun _ => True
+  isDeputyMinister := fun _ => False
+  isAssemblyMember := fun _ => False
+  isAssemblyCommittee := fun _ => False
+  isResponsibleNationalFinanceCabinetMember := fun _ => False
+  isNCOPMember := fun _ => False
+  isNCOPCommittee := fun _ => False
+  assemblyPassed := fun _ => False
+  mustBeConsideredByNCOP := fun _ => False
+  referredToNCOP := fun _ => False
+  councilPassed := fun _ => False
+  referredToAssembly := fun _ => False
+
+theorem section73_2_section214_bill_requires_responsible_finance_member :
+    ¬ section73_2_section214_bill_wrong_introducer_countermodel.compliant := by
+  simp [Section73UniversalBillIntroduction.compliant,
+    section73_2_section214_bill_wrong_introducer_countermodel]
+
 /-- Section 73(3) excludes money Bills from the NCOP introduction
 route, even where the Bill otherwise falls within section 76(3). -/
 def section73_3_money_bill_ncop_introduction_countermodel :
