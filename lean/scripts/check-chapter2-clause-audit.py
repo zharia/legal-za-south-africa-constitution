@@ -1188,6 +1188,7 @@ def main() -> None:
                 fail(f"line {number}: section 35(5) must preserve the universal two-ground exclusion rule")
         if row["section"] == "35" and row["clause_path"] == "3.15":
             required = {
+                "section35_3_o_review_only_boundary_witness",
                 "section35_3_o_review_only_boundary_witness_is_compliant",
                 "Section35AccusedHigherCourtReview",
                 "Section35AccusedHigherCourtReview.compliant",
@@ -1198,6 +1199,7 @@ def main() -> None:
                 fail(f"line {number}: section 35(3)(o) must preserve a higher-court appeal or review route")35(3)(o) must preserve a higher-court appeal or review route")
         if row["section"] == "35" and row["clause_path"] == "3.13":
             required = {
+                "section35_3_m_no_prior_adjudication_boundary_witness",
                 "section35_3_m_no_prior_adjudication_boundary_witness_is_compliant",
                 "Section35DoubleJeopardy",
                 "Section35DoubleJeopardy.compliant",
@@ -1209,6 +1211,7 @@ def main() -> None:
                 fail(f"line {number}: section 35(3)(m) must prohibit retrial after acquittal or conviction"): section 35(3)(m) must prohibit retrial after acquittal or conviction")
         if row["section"] == "35" and row["clause_path"] == "3.14":
             required = {
+                "section35_3_n_unchanged_punishment_boundary_witness",
                 "section35_3_n_unchanged_punishment_boundary_witness_is_compliant",
                 "Section35LeastSeverePunishment",
                 "Section35LeastSeverePunishment.compliant",
@@ -1228,6 +1231,7 @@ def main() -> None:
                 fail(f"line {number}: section 35(3)(k) must preserve understood-language and conditional interpretation")
         if row["section"] == "35" and row["clause_path"] == "3.12":
             required = {
+                "section35_3_l_offence_at_time_boundary_witness",
                 "section35_3_l_offence_at_time_boundary_witness_is_compliant",
                 "Section35RetroactiveOffenceProtection",
                 "Section35RetroactiveOffenceProtection.compliant",
