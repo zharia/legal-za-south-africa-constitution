@@ -312,13 +312,67 @@ theorem section40_universal_model_instantiates_compliant_sphere
 /-- Section 41(2): national legislation must provide both intergovernmental
 relations structures and dispute-settlement mechanisms. -/
 structure IntergovernmentalRelationsLegislation where
+  enactedByActOfParliament : Prop
   structuresAndInstitutionsProvided : Prop
   disputeSettlementMechanismsAndProceduresProvided : Prop
 
+/-- Section 41(2): the legislative duty is discharged only where an Act of
+Parliament provides both intergovernmental-relations structures/institutions
+and appropriate dispute-settlement mechanisms/procedures. -/
 def IntergovernmentalRelationsLegislation.complete
     (l : IntergovernmentalRelationsLegislation) : Prop :=
+  l.enactedByActOfParliament ∧
   l.structuresAndInstitutionsProvided ∧
   l.disputeSettlementMechanismsAndProceduresProvided
+
+theorem section41_2_requires_an_act_of_parliament
+    (l : IntergovernmentalRelationsLegislation)
+    (h : l.complete) : l.enactedByActOfParliament := h.1
+
+theorem section41_2_requires_structures_and_institutions
+    (l : IntergovernmentalRelationsLegislation)
+    (h : l.complete) : l.structuresAndInstitutionsProvided := h.2.1
+
+theorem section41_2_requires_dispute_settlement_mechanisms
+    (l : IntergovernmentalRelationsLegislation)
+    (h : l.complete) :
+    l.disputeSettlementMechanismsAndProceduresProvided := h.2.2
+
+/-- Countermodel: structures and procedures supplied outside an Act of
+Parliament do not discharge the section 41(2) legislative duty. -/
+def section41_2_omits_act_of_parliament : IntergovernmentalRelationsLegislation where
+  enactedByActOfParliament := False
+  structuresAndInstitutionsProvided := True
+  disputeSettlementMechanismsAndProceduresProvided := True
+
+theorem section41_2_act_of_parliament_cannot_be_omitted :
+    ¬ section41_2_omits_act_of_parliament.complete := by
+  intro h
+  exact h.1
+
+/-- Countermodel: an Act that provides dispute procedures but no
+intergovernmental-relations structures/institutions is incomplete. -/
+def section41_2_omits_structures : IntergovernmentalRelationsLegislation where
+  enactedByActOfParliament := True
+  structuresAndInstitutionsProvided := False
+  disputeSettlementMechanismsAndProceduresProvided := True
+
+theorem section41_2_structures_cannot_be_omitted :
+    ¬ section41_2_omits_structures.complete := by
+  intro h
+  exact h.2.1
+
+/-- Countermodel: an Act that provides structures but no appropriate
+dispute-settlement mechanisms/procedures is incomplete. -/
+def section41_2_omits_dispute_settlement : IntergovernmentalRelationsLegislation where
+  enactedByActOfParliament := True
+  structuresAndInstitutionsProvided := True
+  disputeSettlementMechanismsAndProceduresProvided := False
+
+theorem section41_2_dispute_settlement_cannot_be_omitted :
+    ¬ section41_2_omits_dispute_settlement.complete := by
+  intro h
+  exact h.2.2
 
 /-- Section 41(3): reasonable settlement efforts and exhaustion of available
 remedies precede court proceedings between organs of state. -/
@@ -357,6 +411,34 @@ theorem section41_3_court_gate_requires_exhaustion
     (hCourt : d.courtApproached) :
     d.allOtherRemediesExhausted :=
   (h hCourt).2.2
+
+/-- Countermodel: approaching a court without first making every reasonable
+settlement effort through the provided mechanisms fails section 41(3). -/
+def section41_3_omits_settlement_effort : IntergovernmentalDispute where
+  organsOfStateInvolved := True
+  reasonableEffortToSettleThroughProvidedMechanisms := False
+  allOtherRemediesExhausted := True
+  courtApproached := True
+
+theorem section41_3_settlement_effort_cannot_be_omitted :
+    ¬ section41_3_omits_settlement_effort.properlyBroughtToCourt := by
+  intro h
+  have gate := h True.intro
+  exact gate.2.1
+
+/-- Countermodel: approaching a court without exhausting all other remedies
+fails section 41(3), even where reasonable settlement efforts were made. -/
+def section41_3_omits_remedy_exhaustion : IntergovernmentalDispute where
+  organsOfStateInvolved := True
+  reasonableEffortToSettleThroughProvidedMechanisms := True
+  allOtherRemediesExhausted := False
+  courtApproached := True
+
+theorem section41_3_remedy_exhaustion_cannot_be_omitted :
+    ¬ section41_3_omits_remedy_exhaustion.properlyBroughtToCourt := by
+  intro h
+  have gate := h True.intro
+  exact gate.2.2
 
 /-- Section 41(4): where the court is not satisfied that section 41(3)'s
 requirements have been met, it has a discretion to remit the dispute.
