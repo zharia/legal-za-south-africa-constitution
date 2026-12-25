@@ -8267,3 +8267,6 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 ## Verification correction — section 3 tranche
 
 The exact-head run compiled the constitutional Lean model and passed all chapter audits, source manifests, amendment replay, module boundaries and targeted checks, including the updated Chapter 1 classification (10 MODELLED / 14 PARTIAL). It failed only at generated coverage-report reproducibility: the generator's final interpretation paragraph retained a stale hard-coded aggregate (1,347 PARTIAL / 232 MODELLED) while the canonical register and report reflected the correct 1,319 / 260. Corrected the generator baseline; rerun exact-head CI before treating this tranche as verified.
+
+
+The next exact-head run confirmed the Chapter 1 audit and Lean build but exposed a stale aggregate baseline in scripts/check-clause-coverage.py (277/1,343 rather than 300/1,320). Updated that global guard to match the canonical register. The report generator baseline was already corrected; rerun exact-head CI.
