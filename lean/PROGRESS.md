@@ -8744,3 +8744,12 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Expected totals: Chapter 4 141 MODELLED / 179 PARTIAL across 320 numbered clauses; global 469 MODELLED / 1,151 PARTIAL / 80 UNASSESSED across 1,700 records; 1150 PARTIAL remediation entries.
 - The latest CI run at the preceding head completed the Lean build and all semantic/source checks but failed report reproducibility because two Chapter 4 summary counts remained stale. Those report counts were corrected; exact-head CI for the present changes is pending.
 - This remains HISTORICAL_SOURCE_ONLY. Council procedure, committee application, factual identity/status and current-law reconciliation remain external.
+
+
+## 25 December 2026 — Section 66(2), Council attendance power
+
+- Promoted section 66(2) to MODELLED. The model covers Cabinet members, Deputy Ministers, national executive officials and provincial executive officials, and both Council meetings and Council-committee meetings.
+- Preserved the permissive nature of the power and the scope conditions on actual attendance requirements. Added a positive exercise witness, an explicit compliant non-exercise witness, an unnamed-actor countermodel and a non-meeting countermodel.
+- Updated the Chapter 4 audit, source coverage, remediation queue, exact-declaration/classification guards, global semantic baseline, coverage generator and report.
+- Expected totals: Chapter 4 142 MODELLED / 178 PARTIAL across 320 numbered clauses; global 470 MODELLED / 1,150 PARTIAL / 80 UNASSESSED across 1,700 records; 1149 PARTIAL remediation entries.
+- Exact-head CI pending. Classification remains HISTORICAL_SOURCE_ONLY; actor classification, meeting status, service/procedure and factual application remain external.
