@@ -8351,3 +8351,14 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Reconciled the stale headline baseline in `FORMALIZATION_STATUS.md`. The current Chapter 1 handoff is section 6(5), not section 6(4).
 - Section 6(5) already has person/language-domain-indexed duties, separate projections for promotion, condition creation and respect, and omission countermodels. It remains PARTIAL pending the final operative-text/amendment/commencement reconciliation. The Eighteenth Amendment removes the separate sign-language limb and includes South African Sign Language within “all official languages”; the exact commencement date remains legally unresolved on the present official record.
 - The full constitutional task is not complete. Continue in canonical order; do not relabel a provision MODELLED merely because a broad section-level structure exists.
+
+
+## 25 December 2026 — Chapter 3 clauses completed at source-bounded scope
+
+- Formalised section 41(2) as a legislative duty that requires an Act of Parliament to provide both (a) structures/institutions for intergovernmental relations and (b) appropriate dispute-settlement mechanisms/procedures. Added separate projection theorems and three independent omission countermodels (wrong legislative source, missing structures, missing dispute mechanisms).
+- Added independent section 41(3) countermodels showing that neither reasonable settlement effort through the provided mechanisms nor exhaustion of all other remedies can be omitted before an organ of state approaches a court.
+- Preserved section 41(4)'s permissive—not mandatory—remittal character and the requirement that remittal return the dispute to the organs of state involved.
+- Promoted all 22 Chapter 3 source records (sections 40–41 and their enumerated clauses) to MODELLED at source-bounded scope. Synchronized the audit, canonical register, remediation queue, Chapter 3 checker, global checker, coverage generator and generated report.
+- Exact-head workflow [7154](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51793430541) passed: all 37 Lean targets; all fourteen chapter audits; reproducible coverage report; exact remediation-queue parity at 1,291 numbered PARTIAL provisions.
+- Updated inventory: 328 MODELLED / 1,292 PARTIAL / 80 UNASSESSED across 1,700 records; 288 MODELLED / 1,291 PARTIAL numbered clauses; 40 MODELLED / one PARTIAL / 80 UNASSESSED standalone unnumbered records. Chapter 3 now has 22 MODELLED clauses. All remain HISTORICAL_SOURCE_ONLY.
+- Next canonical-order work: Chapter 4, sections 42–82. The existing 320 source rows are PARTIAL and currently linked to the Parliament model; begin with source-to-declaration reconciliation and formalise operative rules rather than treating those links as completed semantics.
