@@ -7779,3 +7779,12 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The Lean-core `decide` attempt could not synthesize decidability for the opaque validity predicates. Replaced it with explicit `simp` proofs unfolding each concrete countermodel and the vote-validity predicate; this keeps the arithmetic closed and requires no additional tactic package.
 - Corrective code commit: `298cee7357c511059b48642779fccd4105229f40`. Exact-head CI pending.
+
+
+## 25 December 2026 — Section 76 proof repair and exact-head verification
+
+- The first post-correction full run [51748472977](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51748472977) passed the source and Python audit guards, including the corrected 320-row Chapter 4 report check and the 1,397-row numbered remediation queue, but exposed pre-existing Section 76 proof failures in `Parliament.lean`.
+- The route-specific vote theorems attempted to rewrite a dependent `match` after extracting the implication. Replaced the brittle rewrite with case analysis on the route equality, so each branch reduces to the correct voting threshold.
+- The negative-witness proofs initially used a decision procedure that could not synthesise `Decidable` for the proposition. Recast them as contradiction proofs: assume validity, unfold the validity predicate and countermodel, and simplify the impossible threshold.
+- The separate Section 37(1) change compiled in the subsequent run [51748787456](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51748787456); that run still failed on the Section 76 proofs before their latest correction. The Chapter 2 checker syntax was also corrected and the three section 37 audit/queue rows remain synchronised.
+- The exact current tree, including the Section 76 proof repairs, requires a fresh full Lean run. No full-project pass is claimed until that run completes.
