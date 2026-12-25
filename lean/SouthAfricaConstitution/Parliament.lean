@@ -9503,6 +9503,104 @@ theorem section70_1_b_any_rules_made_must_have_all_five_due_regards
       r.regardPublicInvolvement :=
   h.2 hMade
 
+/-- Positive witness: the Council makes business rules while giving
+separate due regard to all five constitutional considerations. -/
+def section70_1_b_all_five_due_regards_witness :
+    Section70RuleMakingAuthority where
+  mayMakeRulesAndOrdersForBusiness := True
+  rulesActuallyMade := True
+  regardRepresentativeDemocracy := True
+  regardParticipatoryDemocracy := True
+  regardAccountability := True
+  regardTransparency := True
+  regardPublicInvolvement := True
+
+theorem section70_1_b_all_five_due_regards_witness_is_compliant :
+    section70_1_b_all_five_due_regards_witness.compliant := by
+  exact ⟨True.intro, fun _ =>
+    ⟨True.intro, True.intro, True.intro, True.intro, True.intro⟩⟩
+
+/-- The rule-making power is permissive: the Council may make no rules. -/
+def section70_1_b_no_rules_witness :
+    Section70RuleMakingAuthority where
+  mayMakeRulesAndOrdersForBusiness := True
+  rulesActuallyMade := False
+  regardRepresentativeDemocracy := False
+  regardParticipatoryDemocracy := False
+  regardAccountability := False
+  regardTransparency := False
+  regardPublicInvolvement := False
+
+theorem section70_1_b_rulemaking_need_not_be_exercised :
+    section70_1_b_no_rules_witness.compliant ∧
+    ¬ section70_1_b_no_rules_witness.rulesActuallyMade := by
+  exact ⟨⟨True.intro, fun h => False.elim h⟩, fun h => h⟩
+
+/-- Omitting representative-democracy regard from rules actually made
+violates the conditional constitutional constraint. -/
+theorem section70_1_b_omitting_representative_democracy_is_noncompliant :
+    ¬ ({ mayMakeRulesAndOrdersForBusiness := True
+         rulesActuallyMade := True
+         regardRepresentativeDemocracy := False
+         regardParticipatoryDemocracy := True
+         regardAccountability := True
+         regardTransparency := True
+         regardPublicInvolvement := True } : Section70RuleMakingAuthority).compliant := by
+  intro h
+  exact h.2 True.intro |>.1.elim
+
+/-- Omitting participatory-democracy regard from rules actually made
+violates the conditional constitutional constraint. -/
+theorem section70_1_b_omitting_participatory_democracy_is_noncompliant :
+    ¬ ({ mayMakeRulesAndOrdersForBusiness := True
+         rulesActuallyMade := True
+         regardRepresentativeDemocracy := True
+         regardParticipatoryDemocracy := False
+         regardAccountability := True
+         regardTransparency := True
+         regardPublicInvolvement := True } : Section70RuleMakingAuthority).compliant := by
+  intro h
+  exact h.2 True.intro |>.2.1.elim
+
+/-- Omitting accountability regard from rules actually made violates
+the conditional constitutional constraint. -/
+theorem section70_1_b_omitting_accountability_is_noncompliant :
+    ¬ ({ mayMakeRulesAndOrdersForBusiness := True
+         rulesActuallyMade := True
+         regardRepresentativeDemocracy := True
+         regardParticipatoryDemocracy := True
+         regardAccountability := False
+         regardTransparency := True
+         regardPublicInvolvement := True } : Section70RuleMakingAuthority).compliant := by
+  intro h
+  exact h.2 True.intro |>.2.2.1.elim
+
+/-- Omitting transparency regard from rules actually made violates
+the conditional constitutional constraint. -/
+theorem section70_1_b_omitting_transparency_is_noncompliant :
+    ¬ ({ mayMakeRulesAndOrdersForBusiness := True
+         rulesActuallyMade := True
+         regardRepresentativeDemocracy := True
+         regardParticipatoryDemocracy := True
+         regardAccountability := True
+         regardTransparency := False
+         regardPublicInvolvement := True } : Section70RuleMakingAuthority).compliant := by
+  intro h
+  exact h.2 True.intro |>.2.2.2.1.elim
+
+/-- Omitting public-involvement regard from rules actually made violates
+the conditional constitutional constraint. -/
+theorem section70_1_b_omitting_public_involvement_is_noncompliant :
+    ¬ ({ mayMakeRulesAndOrdersForBusiness := True
+         rulesActuallyMade := True
+         regardRepresentativeDemocracy := True
+         regardParticipatoryDemocracy := True
+         regardAccountability := True
+         regardTransparency := True
+         regardPublicInvolvement := False } : Section70RuleMakingAuthority).compliant := by
+  intro h
+  exact h.2 True.intro |>.2.2.2.2.1.elim
+
 /-- Section 70(1)(a): authority to determine and control each of
 internal arrangements, proceedings and procedures is represented
 separately from its actual exercise. -/
