@@ -8050,6 +8050,37 @@ theorem section35_3_n_more_severe_changed_punishment_is_noncompliant :
   simp [Section35LeastSeverePunishment.compliant,
     section35_3_n_more_severe_punishment_countermodel]
 
+/-- Section 35(3)(o): every accused person has a right of appeal
+to, or review by, a higher court. -/
+structure Section35AccusedHigherCourtReview (Person : Type) where
+  accused : Person → Prop
+  mayAppealToHigherCourt : Person → Prop
+  mayBeReviewedByHigherCourt : Person → Prop
+
+def Section35AccusedHigherCourtReview.compliant
+    {Person : Type} (r : Section35AccusedHigherCourtReview Person) : Prop :=
+  ∀ person, r.accused person →
+    (r.mayAppealToHigherCourt person ∨
+      r.mayBeReviewedByHigherCourt person)
+
+theorem section35_3_o_every_accused_has_higher_court_appeal_or_review
+    {Person : Type} (r : Section35AccusedHigherCourtReview Person)
+    (h : r.compliant) (person : Person) (ha : r.accused person) :
+    r.mayAppealToHigherCourt person ∨
+      r.mayBeReviewedByHigherCourt person :=
+  h person ha
+
+def section35_3_o_no_higher_court_route_countermodel :
+    Section35AccusedHigherCourtReview Unit where
+  accused := fun _ => True
+  mayAppealToHigherCourt := fun _ => False
+  mayBeReviewedByHigherCourt := fun _ => False
+
+theorem section35_3_o_higher_court_route_is_required :
+    ¬ section35_3_o_no_higher_court_route_countermodel.compliant := by
+  simp [Section35AccusedHigherCourtReview.compliant,
+    section35_3_o_no_higher_court_route_countermodel]
+
 /-- Section 35(2)(f): the four specified classes of visitors. -/
 inductive DetaineeVisitor where
   | spouseOrPartner
