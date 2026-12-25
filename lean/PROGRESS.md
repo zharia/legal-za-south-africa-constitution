@@ -8823,3 +8823,12 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Promoted section 70(2)(b) to MODELLED and synchronised the source audit, clause coverage, remediation queue, declaration/classification guard, semantic baseline, coverage generator and report.
 - Expected inventory: Chapter 4 153 MODELLED / 167 PARTIAL; global 481 MODELLED / 1,139 PARTIAL / 80 UNASSESSED; remediation queue 1138. All statuses remain HISTORICAL_SOURCE_ONLY.
 - Exact-head CI remains in progress; section 70(2)(b) proof and audit changes will be assessed by the new run.
+
+
+## 25 December 2026 — Section 70(2)(c), minority-party participation
+
+- Formalised the conditional guarantee for every minority party represented in the Council whenever a matter is decided under section 75.
+- The model separately requires participation in Council proceedings, participation in committee proceedings, and democratic consistency in each venue.
+- Added a positive universal witness and four independent omission countermodels; promoted section 70(2)(c) to MODELLED.
+- Synchronised the Chapter 4 audit, source coverage, remediation queue, exact-declaration/classification guard, global semantic baseline, report generator and coverage report.
+- Expected inventory: Chapter 4 154 MODELLED / 166 PARTIAL; global 482 MODELLED / 1,138 PARTIAL / 80 UNASSESSED; remediation queue 1137. All statuses remain HISTORICAL_SOURCE_ONLY.
