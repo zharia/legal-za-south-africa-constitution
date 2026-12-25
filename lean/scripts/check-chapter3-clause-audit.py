@@ -64,8 +64,8 @@ def main() -> None:
             fail(f"line {line}: source range outside en/03.md")
         if row["source_file"] != "en/03.md":
             fail(f"line {line}: unexpected source file")
-        if row["coverage_class"] != "PARTIAL":
-            fail(f"line {line}: Chapter 3 records must remain PARTIAL until doctrinal review")
+        if row["coverage_class"] != "MODELLED":
+            fail(f"line {line}: Chapter 3 source-bounded clause semantics must be MODELLED")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
             fail(f"line {line}: audit must not claim current-law currency")
         if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
@@ -90,6 +90,32 @@ def main() -> None:
             }
         if not required.issubset(set(declarations)):
             fail(f"line {line}: section 40 must preserve universal sphere relationships and both subsection (2) duties")
+        if row["section"] == "41" and row["clause_path"] == "2":
+            required = {
+                "section41_2_requires_an_act_of_parliament",
+                "section41_2_requires_structures_and_institutions",
+                "section41_2_requires_dispute_settlement_mechanisms",
+                "section41_2_act_of_parliament_cannot_be_omitted",
+                "section41_2_structures_cannot_be_omitted",
+                "section41_2_dispute_settlement_cannot_be_omitted",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 41(2) must require an Act of Parliament and both independent legislative subjects")
+        if row["section"] == "41" and row["clause_path"] == "2.1":
+            required = {"section41_2_requires_structures_and_institutions", "section41_2_structures_cannot_be_omitted"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 41(2)(a) must require structures and institutions")
+        if row["section"] == "41" and row["clause_path"] == "2.2":
+            required = {"section41_2_requires_dispute_settlement_mechanisms", "section41_2_dispute_settlement_cannot_be_omitted"}
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 41(2)(b) must require dispute-settlement mechanisms")
+        if row["section"] == "41" and row["clause_path"] == "3":
+            required = {
+                "section41_3_settlement_effort_cannot_be_omitted",
+                "section41_3_remedy_exhaustion_cannot_be_omitted",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 41(3) must independently enforce settlement effort and remedy exhaustion")
         if row["section"] == "41" and row["clause_path"] == "4":
             required = {
                 "section41_4_remittal_returns_to_organs_involved",
@@ -131,7 +157,7 @@ def main() -> None:
 
     if seen != set(index_by_key):
         fail("audit does not cover the exact indexed Chapter 3 clause set")
-    print("Validated all 22 Chapter 3 clauses: 22 partial; historical-source-only.")
+    print("Validated all 22 Chapter 3 clauses: 22 MODELLED; historical-source-only.")
 
 
 if __name__ == "__main__":
