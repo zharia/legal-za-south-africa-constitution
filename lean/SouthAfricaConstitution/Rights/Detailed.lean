@@ -8031,6 +8031,19 @@ theorem section35_3_j_compelled_self_incrimination_is_prohibited :
   simp [Section35AccusedSelfIncrimination.compliant,
     section35_3_j_compelled_self_incrimination_countermodel]
 
+/-- A person may be accused without being compelled to give
+self-incriminating evidence. This boundary witness prevents the prohibition
+from being misread as a prohibition on every accused person's testimony. -/
+def section35_3_j_no_compulsion_boundary_witness :
+    Section35AccusedSelfIncrimination Unit where
+  accused := fun _ => True
+  compelledToGiveSelfIncriminatingEvidence := fun _ => False
+
+theorem section35_3_j_no_compulsion_boundary_witness_is_compliant :
+    section35_3_j_no_compulsion_boundary_witness.compliant := by
+  simp [Section35AccusedSelfIncrimination.compliant,
+    section35_3_j_no_compulsion_boundary_witness]
+
 /-- Section 35(3)(k): each accused person must be tried in a language
 they understand, or, where that is not practicable, receive interpretation
 of the proceedings in that language. -/
