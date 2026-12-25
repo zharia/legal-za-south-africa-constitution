@@ -1370,3 +1370,6 @@ Section 61(2) remains PARTIAL. Its audit row now references the existing record 
 
 
 The report generator and report body now agree on aggregate totals. A subsequent exact-head run isolated the last mismatch to two interpretation-footer lines, which still contained the previous 1,211/368 and Chapter 4 269/67 figures. Both were corrected to 1,162/458 and 190/130 respectively. Rerun exact-head CI.
+
+
+The coverage report now reproduces and Chapter 4 audit passes at 130/190. The next CI gate detected that the section 61(2) remediation-queue declaration trace had not been updated alongside the audit row. Added the same three existing paragraph-(b) omission-record declarations to the queue; status remains PARTIAL. Rerun exact-head CI.
