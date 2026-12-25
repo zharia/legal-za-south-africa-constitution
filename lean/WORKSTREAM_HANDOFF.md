@@ -1403,3 +1403,10 @@ Section 52(3) exact-head workflow [7443](https://github.com/zharia/legal-za-sout
 ## Section 53 audit trace — verified
 
 The section 53 parent audit row now explicitly references its child quorum and presiding-vote countermodels and positive boundary proofs. Exact-head workflow [7452](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51833636456) passed all 37 Lean targets, Chapter 4 audit (320 numbered clauses: 131 MODELLED / 189 PARTIAL), all source/amendment/schedule guards, coverage-report reproducibility and queue parity (1,160 PARTIAL). Global inventory remains 459 MODELLED / 1,161 PARTIAL / 80 UNASSESSED. Continue with the next source-bounded Chapter 4 gap.
+
+
+## Active tranche — Section 63
+
+All three numbered provisions are now MODELLED at source-bounded scope. Section 63(1) preserves separate permissive Council powers for sitting times, durations and recesses, with positive and negative exercise witnesses and compliant non-exercise. Section 63(2) preserves the President's permissive extraordinary-sitting power for special business, with a positive presidential witness and non-presidential countermodel. Section 63(3) universally requires every off-seat sitting to have at least one listed ground and provision in Council rules/orders, with separate omission countermodels and a positive witness.
+
+Expected totals: Chapter 4 134 MODELLED / 186 PARTIAL across 320 numbered clauses; global 462 MODELLED / 1,158 PARTIAL / 80 UNASSESSED across 1,700 clause/text records. Remediation queue has 1157 entries pending exact-head parity. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI pending.
