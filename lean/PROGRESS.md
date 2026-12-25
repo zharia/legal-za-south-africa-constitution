@@ -7407,3 +7407,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a universal self-incrimination model prohibiting compulsion of an accused person to give self-incriminating evidence, with a countermodel that rejects a compelled case.
 - Updated the section 35(3), (i) and (j) audit/queue rows and added Chapter 2 checker guards for the model and proof anchors. Evidentiary procedure, disclosure, admissibility, compulsion doctrine, derivative use, remedies and factual application remain open legal inputs.
 - Code: `93ae12ea8d373c747a0321680ba7fa4fe1a6893f`; audit: `84687d663a6380e999f64e2b45d0bd25e0d8b5e1`; queue: `75c73edfccfe2349a061e7137977d337b9ab4d7f`; checker: `dd2b50552b8c87f43ac03988accc526998138b4f`. Exact-head CI pending.
+
+
+## Chapter 2 — section 35(3)(k)–(l): trial language and non-retroactivity
+
+- Added a universal accused-person trial-language model: trial in an understood language is the primary route; interpretation in that language is required when conducting the trial in an understood language is not practicable. A countermodel rejects failure to interpret in that circumstance.
+- Added a conduct-indexed legality model: an accused person may not be convicted where the conduct was neither a national-law nor an international-law offence at the time of commission or omission. A countermodel rejects a retroactive conviction.
+- Updated the parent and clause-level section 35(3)(k)–(l) audit/queue rows and added Chapter 2 checker guards. Practicability, interpreter quality, offence classification, temporal proof, remedies and factual application remain external legal inputs.
+- Code: `405b1862a06fbd0238bb09c9dde6a8e0ec38ed33`; audit: `551dbbc325709be6c0e0612efef436fcdc95ed1a`; queue: `f034c0b9e95ec43c1fbf7c66e07bcb911fec9f6d`; checker: `d3233c97daa1ad1484e5ffa556d5ead2a8c937e9`. Exact-head CI pending.
