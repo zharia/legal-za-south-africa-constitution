@@ -8161,3 +8161,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Promoted the section 35(2) parent audit record to MODELLED at source-bounded scope. The Chapter 2 audit, clause coverage classification, remediation queue, expected-class guard, declaration guard, global count guard, report generator and report were synchronized.
 - Current inventory: 271 MODELLED, 1,349 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 231 MODELLED and 1,348 PARTIAL across 1,579 numbered provisions; 1,348 numbered PARTIAL remediation entries. Chapter 2: 202 MODELLED and 37 PARTIAL across 239 source records.
 - Exact-head CI is required; no verification claim is made until the integrated Lean build and all audit/report guards pass.
+
+
+## Verification corrections — 25 December 2026
+
+- The first integrated build after adding the section 35(1)(d) positive witnesses found that `decide` could not synthesize decidability for proposition-valued fields. Replaced those proof scripts with explicit simplification of the compliance definition and concrete witness records.
+- The next run compiled all 37 Lean targets, then correctly rejected the newly promoted section 35(2) parent row because the Chapter 2 expected-class allowlist still treated it as PARTIAL. Added the parent row to that allowlist; the Chapter 2 count summary and generated-report baseline now agree at 202 MODELLED / 37 PARTIAL.
+- Current integrated semantic baseline: 271 MODELLED / 1,349 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; 231 MODELLED / 1,348 PARTIAL across 1,579 numbered clauses; 1,348 numbered PARTIAL queue entries. The 37 Chapter 2 PARTIAL records remain explicitly tracked.
+- Exact-head CI on the corrected allowlist is pending. Do not treat the new aggregate theorem or updated totals as verified until the complete run passes.
