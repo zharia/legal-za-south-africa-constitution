@@ -1132,6 +1132,37 @@ theorem section36_unauthorised_right_limitation_is_not_permitted :
       hNoLaw hSection36
   · exact hOther
 
+/-- Universal section 36 scope: every actual law that limits an
+identified Bill of Rights right must establish either a valid subsection
+(1) justification or another constitutional authorisation. -/
+structure Section36UniversalLimitationCases (Case : Type) where
+  isActualLimitation : Case → Prop
+  limitationFor : Case → Section36RightLimitation
+
+def Section36UniversalLimitationCases.compliant
+    {Case : Type} (c : Section36UniversalLimitationCases Case) : Prop :=
+  ∀ case, c.isActualLimitation case →
+    (c.limitationFor case).constitutionallyPermitted
+
+theorem section36_every_actual_limitation_has_authorised_route
+    {Case : Type} (c : Section36UniversalLimitationCases Case)
+    (h : c.compliant) (case : Case) (ha : c.isActualLimitation case)
+    (hl : (c.limitationFor case).lawLimitsRight) :
+    (c.limitationFor case).assessment.permitted ∨
+      (c.limitationFor case).anotherConstitutionalProvisionAuthorisesLimitation :=
+  (h case ha) hl
+
+def section36_unauthorised_actual_limitation_countermodel :
+    Section36UniversalLimitationCases Unit where
+  isActualLimitation := fun _ => True
+  limitationFor := fun _ => section36_unauthorised_right_limitation_countermodel
+
+theorem section36_every_actual_limitation_requires_authorisation :
+    ¬ section36_unauthorised_actual_limitation_countermodel.compliant := by
+  intro h
+  have hCase := h () True.intro
+  exact section36_unauthorised_right_limitation_is_not_permitted hCase
+
 theorem section36_factor_inventory_is_duplicate_free :
     section36Factors.Nodup := by decide
 
