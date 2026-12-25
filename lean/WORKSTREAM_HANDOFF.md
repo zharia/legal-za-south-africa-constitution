@@ -733,3 +733,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 82 now has an explicit conclusive-evidence theorem and negative witnesses for a non-conclusive signed copy and non-Constitutional-Court custody. Audit, queue and Chapter 4 validator updated. Code `65af0a5abf15ad20f8856862ca7371bbf27887e6`; checker `cacb432117e8954415113883fd0f28bf860e2325`; audit `724341306c46a629a6603f35e9a6b6a4697ef824`; queue `1894e2049164f3cb010ae08d6bd5919d375bde76`. Exact-head Lean CI pending. Physical-instrument, publication and custody evidence remain external.
+
+
+- Section 82 build exposed a duplicate `section82_signed_copy_is_conclusive_evidence` theorem; removed the duplicate and retained the existing canonical theorem. New countermodels remain. Corrective commit `7404123f5d6abb4f2605659963e496342d38163f`; exact-head CI pending.
