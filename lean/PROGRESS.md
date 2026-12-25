@@ -8082,3 +8082,14 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Synchronized the Chapter 2 audit, source register, remediation queue, classification guards, coverage generator and generated report.
 - New inventory: 257 MODELLED, 1,363 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 217 MODELLED and 1,362 PARTIAL across 1,579 numbered clauses; 1,362 numbered remediation entries. Chapter 2: 188 MODELLED and 51 PARTIAL across 239 source records.
 - The amount of detail needed for a particular charge, adequacy in light of complexity/disclosure/resources/prejudice, and procedural remedies remain legal and evidential inputs. Exact-head CI is required for this tranche.
+
+
+## 25 December 2026 — Sections 35(3)(c)–(e): public trial, delay and presence
+
+- Promoted sections 35(3)(c), 35(3)(d) and 35(3)(e) to MODELLED at source-bounded clause scope.
+- Section 35(3)(c) preserves both dimensions of the rule: the trial must be public and before an ordinary court. Separate countermodels reject a non-public trial and a non-ordinary court.
+- Section 35(3)(d) separately requires the trial to begin and conclude without unreasonable delay. Independent countermodels reject unreasonable delay at commencement and at conclusion; the reasonableness standard remains an external legal/factual input.
+- Section 35(3)(e) requires the accused person's ability to be present at trial; an exclusion countermodel rejects denial of that guarantee.
+- Synchronized the Chapter 2 audit, source register, remediation queue, classification guards, coverage generator and report.
+- New inventory: 260 MODELLED, 1,360 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 220 MODELLED and 1,359 PARTIAL across 1,579 numbered clauses; 1,359 numbered remediation entries. Chapter 2: 191 MODELLED and 48 PARTIAL across 239 source records.
+- Open legal/application inputs: scope of open justice, permissible closed proceedings, meaning of ordinary court, delay attribution and reasonableness, trial-in-absence exceptions, waiver, remedies and factual application. Exact-head CI is required.
