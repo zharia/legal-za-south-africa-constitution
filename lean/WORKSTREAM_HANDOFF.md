@@ -988,3 +988,10 @@ Section 35(3)(k) is now MODELLED at source-bounded scope. The model requires eve
 The section 35(3)(j) exact-head run compiled all 37 Lean targets but exposed the stale expected-class allowlist for (k). The (k) proof, audit, source register, queue, guards and report are synchronized. Exact-head CI for the current head remains pending.
 
 Current inventory: 266 MODELLED / 1,354 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; 226 MODELLED / 1,353 PARTIAL across 1,579 numbered provisions; 121 standalone unnumbered records (40 MODELLED, one PARTIAL, 80 UNASSESSED); 1,353 numbered remediation entries. Chapter 2: 197 MODELLED / 42 PARTIAL. All source-derived legal classifications remain HISTORICAL_SOURCE_ONLY.
+
+
+## Verification milestone — Sections 35(3)(j)–(k), 25 December 2026
+
+Exact-head workflow [6931](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51766454869) passed. All 37 Lean targets compiled; Chapter 2 validated 239 records (197 MODELLED, 42 PARTIAL); all source/chapter audits, global coverage checks, report reproducibility and exact remediation-queue parity passed. Queue: 1,353 numbered PARTIAL entries.
+
+Current inventory: 266 MODELLED / 1,354 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; 226 MODELLED / 1,353 PARTIAL across 1,579 numbered provisions; 121 standalone unnumbered records (40 MODELLED, one PARTIAL, 80 UNASSESSED). All constitutional source-derived classifications remain HISTORICAL_SOURCE_ONLY. Continue with remaining Chapter 2 partials; do not equate a passing build with legal completeness.
