@@ -1912,6 +1912,141 @@ def EmergencyDerogation.permitted (d : EmergencyDerogation) : Prop :=
   d.noDerogationFromSection37 ∧
   d.noDerogationFromProtectedNonDerogablePortions
 
+/-- Universal section 37(4)–(5) rules for every emergency-related
+instrument. Subsection (4) applies to consequential legislation that
+derogates from the Bill of Rights; subsection (5) applies to authorising Acts,
+consequential legislation and consequential other action. -/
+structure Section37EmergencyInstrumentRules (Instrument : Type) where
+  authorisingAct : Instrument → Prop
+  consequentialLegislation : Instrument → Prop
+  consequentialOtherAction : Instrument → Prop
+  derogatesFromBillOfRights : Instrument → Prop
+  strictlyRequiredByEmergency : Instrument → Prop
+  consistentWithApplicableInternationalLaw : Instrument → Prop
+  conformsToSubsectionFive : Instrument → Prop
+  publishedInGazetteAsSoonAsReasonablyPossible : Instrument → Prop
+  permitsIndemnityForUnlawfulAct : Instrument → Prop
+  permitsDerogationFromSection37 : Instrument → Prop
+  permitsDerogationFromProtectedNonDerogableExtent : Instrument → Prop
+
+def Section37EmergencyInstrumentRules.compliant
+    {Instrument : Type}
+    (r : Section37EmergencyInstrumentRules Instrument) : Prop :=
+  (∀ instrument,
+    (r.consequentialLegislation instrument ∧
+      r.derogatesFromBillOfRights instrument) →
+        r.strictlyRequiredByEmergency instrument ∧
+        r.consistentWithApplicableInternationalLaw instrument ∧
+        r.conformsToSubsectionFive instrument ∧
+        r.publishedInGazetteAsSoonAsReasonablyPossible instrument) ∧
+  (∀ instrument,
+    (r.authorisingAct instrument ∨
+      r.consequentialLegislation instrument ∨
+      r.consequentialOtherAction instrument) →
+        ¬ r.permitsIndemnityForUnlawfulAct instrument ∧
+        ¬ r.permitsDerogationFromSection37 instrument ∧
+        ¬ r.permitsDerogationFromProtectedNonDerogableExtent instrument)
+
+theorem section37_4_every_derogating_consequential_law_meets_all_conditions
+    {Instrument : Type}
+    (r : Section37EmergencyInstrumentRules Instrument)
+    (h : r.compliant) (instrument : Instrument)
+    (hlaw : r.consequentialLegislation instrument)
+    (hderogates : r.derogatesFromBillOfRights instrument) :
+    r.strictlyRequiredByEmergency instrument ∧
+      r.consistentWithApplicableInternationalLaw instrument ∧
+      r.conformsToSubsectionFive instrument ∧
+      r.publishedInGazetteAsSoonAsReasonablyPossible instrument :=
+  h.1 instrument ⟨hlaw, hderogates⟩
+
+theorem section37_5_every_emergency_instrument_respects_all_prohibitions
+    {Instrument : Type}
+    (r : Section37EmergencyInstrumentRules Instrument)
+    (h : r.compliant) (instrument : Instrument)
+    (hinScope : r.authorisingAct instrument ∨
+      r.consequentialLegislation instrument ∨
+      r.consequentialOtherAction instrument) :
+    ¬ r.permitsIndemnityForUnlawfulAct instrument ∧
+      ¬ r.permitsDerogationFromSection37 instrument ∧
+      ¬ r.permitsDerogationFromProtectedNonDerogableExtent instrument :=
+  h.2 instrument hinScope
+
+def section37_4_missing_strict_necessity_countermodel :
+    Section37EmergencyInstrumentRules Unit where
+  authorisingAct := fun _ => False
+  consequentialLegislation := fun _ => True
+  consequentialOtherAction := fun _ => False
+  derogatesFromBillOfRights := fun _ => True
+  strictlyRequiredByEmergency := fun _ => False
+  consistentWithApplicableInternationalLaw := fun _ => True
+  conformsToSubsectionFive := fun _ => True
+  publishedInGazetteAsSoonAsReasonablyPossible := fun _ => True
+  permitsIndemnityForUnlawfulAct := fun _ => False
+  permitsDerogationFromSection37 := fun _ => False
+  permitsDerogationFromProtectedNonDerogableExtent := fun _ => False
+
+theorem section37_4_strict_necessity_is_mandatory :
+    ¬ section37_4_missing_strict_necessity_countermodel.compliant := by
+  simp [Section37EmergencyInstrumentRules.compliant,
+    section37_4_missing_strict_necessity_countermodel]
+
+def section37_5_indemnity_authorisation_countermodel :
+    Section37EmergencyInstrumentRules Unit where
+  authorisingAct := fun _ => True
+  consequentialLegislation := fun _ => False
+  consequentialOtherAction := fun _ => False
+  derogatesFromBillOfRights := fun _ => False
+  strictlyRequiredByEmergency := fun _ => True
+  consistentWithApplicableInternationalLaw := fun _ => True
+  conformsToSubsectionFive := fun _ => True
+  publishedInGazetteAsSoonAsReasonablyPossible := fun _ => True
+  permitsIndemnityForUnlawfulAct := fun _ => True
+  permitsDerogationFromSection37 := fun _ => False
+  permitsDerogationFromProtectedNonDerogableExtent := fun _ => False
+
+theorem section37_5_indemnity_for_unlawful_acts_is_prohibited :
+    ¬ section37_5_indemnity_authorisation_countermodel.compliant := by
+  simp [Section37EmergencyInstrumentRules.compliant,
+    section37_5_indemnity_authorisation_countermodel]
+
+def section37_5_section37_derogation_countermodel :
+    Section37EmergencyInstrumentRules Unit where
+  authorisingAct := fun _ => False
+  consequentialLegislation := fun _ => True
+  consequentialOtherAction := fun _ => False
+  derogatesFromBillOfRights := fun _ => False
+  strictlyRequiredByEmergency := fun _ => True
+  consistentWithApplicableInternationalLaw := fun _ => True
+  conformsToSubsectionFive := fun _ => True
+  publishedInGazetteAsSoonAsReasonablyPossible := fun _ => True
+  permitsIndemnityForUnlawfulAct := fun _ => False
+  permitsDerogationFromSection37 := fun _ => True
+  permitsDerogationFromProtectedNonDerogableExtent := fun _ => False
+
+theorem section37_5_derogation_from_section37_is_prohibited :
+    ¬ section37_5_section37_derogation_countermodel.compliant := by
+  simp [Section37EmergencyInstrumentRules.compliant,
+    section37_5_section37_derogation_countermodel]
+
+def section37_5_protected_extent_derogation_countermodel :
+    Section37EmergencyInstrumentRules Unit where
+  authorisingAct := fun _ => False
+  consequentialLegislation := fun _ => False
+  consequentialOtherAction := fun _ => True
+  derogatesFromBillOfRights := fun _ => False
+  strictlyRequiredByEmergency := fun _ => True
+  consistentWithApplicableInternationalLaw := fun _ => True
+  conformsToSubsectionFive := fun _ => True
+  publishedInGazetteAsSoonAsReasonablyPossible := fun _ => True
+  permitsIndemnityForUnlawfulAct := fun _ => False
+  permitsDerogationFromSection37 := fun _ => False
+  permitsDerogationFromProtectedNonDerogableExtent := fun _ => True
+
+theorem section37_5_derogation_from_protected_extents_is_prohibited :
+    ¬ section37_5_protected_extent_derogation_countermodel.compliant := by
+  simp [Section37EmergencyInstrumentRules.compliant,
+    section37_5_protected_extent_derogation_countermodel]
+
 theorem emergency_extension_maximum_is_three_months :
     maximumEmergencyExtensionMonths = 3 := by rfl
 
