@@ -790,3 +790,15 @@ The coverage-report and numbered-queue corrections passed their Python guards in
 
 
 - Section 37(1)(b) audit coverage corrected from PARTIAL to MODELLED because its necessity predicate, universal projection and countermodel are present. The evidential necessity standard remains external. Queue synchronisation `c39c1247229fe51f47b436ea1c4b978b5c629272`; exact-head CI pending.
+
+
+## Current continuation — 25 December 2026
+
+Continue on `master`, without a branch or PR. The latest source-to-model increments are:
+
+- Chapter 4 count/report and numbered remediation queue now distinguish the three unnumbered operative spans in sections 67, 81 and 82; the intended numbered queue is 1,397 PARTIAL clauses.
+- Section 35(1)(b)(i)–(ii) now has separate notice projections and omission countermodels; section 35(2)(f)(i)–(iv) has category-specific projections for each protected visitor relationship.
+- Section 36(1)(a)–(e) now has a direct conditional projection for each listed factor and a reusable omission countermodel. A factor is mandatory only when it is relevant in the case; the open-ended additional-factor constructor remains.
+- Section 37(1) connects the chosen threat category to the national-threat predicate and independently enforces necessity. Section 37(2)(a)–(b) now covers prospectivity and duration for both declarations and consequential measures, plus the Assembly extension rules. Section 37(3)(a)–(c) has separate court-review projections and negative witnesses for each matter class.
+
+Run [51750136180](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51750136180) compiled all but the over-21-day declaration countermodel proof; that proof now unfolds `initialEmergencyMaximumDays` explicitly. A fresh exact-head CI run is required. Then continue in canonical Chapter 2 order with the next child rows whose audit text still relies on broad section-level model links, without promoting statuses merely because proofs compile. Keep unresolved interpretation, current-law and fact questions explicit.
