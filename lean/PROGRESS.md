@@ -7386,3 +7386,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added separate countermodels for failure to assign, failure to fund, and late notice. A positive no-trigger witness confirms that subsection (3)(g) does not require State assignment or notice where its substantial-injustice condition is absent. This is kept distinct from the unconditional practitioner-choice/representation right in subsection (3)(f).
 - Updated section 35(3) and (3)(g) audit/queue rows and added checker guards for the new declaration and proof anchors.
 - Code: `37edbd94a2ae376402fdaab8746d23822c06f944`; audit: `c07d723d15b37dbc5ee8fbd2cfb224b7238dd8d9`; queue: `e462e2ed94c5dd280e832890c7dfde71001d054f`; checker: `eb430f51c1c14364978846f6010ef35f0f66b696`. Exact-head CI pending.
+
+
+## Chapter 2 — section 35(3)(h): presumption, silence and no compelled testimony
+
+- Added a person-indexed model for every accused person with three separate guarantees: presumed innocent, may remain silent, and not required to testify during proceedings.
+- Added independent countermodels and refutation theorems for omission of each guarantee. Updated the parent and clause-level section 35(3)(h) audit/queue rows and strengthened the Chapter 2 checker to require the universal model and all three proof anchors.
+- Code: `1fbbc7868975a671bdcfdc2807788cda51fc388f`; audit: `4dadbd8053ed303b6908f7edb65e0841d3d80eae`; queue: `733bfdc0bb59d2d199d41d5d2e7431ac1eec67da`; checker: `d8f4656a25babd9d9551c92676ba318c126844a5`. Exact-head CI pending.
