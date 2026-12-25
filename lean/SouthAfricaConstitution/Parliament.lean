@@ -8054,8 +8054,12 @@ theorem section76_5_g_h_mediation_passage_requires_member_majority
     (hPassed : v.assemblyBillPassedAfterMediationReferral)
     (hRoute : v.mediationCommitteeRoute = .subsection1_g_or_h) :
     2 * v.mediationVotesFor > v.mediationTotalMembers := by
-  cases hRoute
-  exact h.2 ⟨hCovered, hPassed⟩
+  have hThreshold := h.2 ⟨hCovered, hPassed⟩
+  cases route : v.mediationCommitteeRoute with
+  | subsection1_g_or_h =>
+      simpa [route] using hThreshold
+  | subsection1_e_i_or_j =>
+      simp [route] at hRoute
 
 /-- Eliminate the route equality first, so the dependent voting match reduces
 to the subsection 76(1)(e)/(i)/(j) two-thirds branch. -/
@@ -8065,8 +8069,12 @@ theorem section76_5_e_i_j_mediation_passage_requires_two_thirds
     (hPassed : v.assemblyBillPassedAfterMediationReferral)
     (hRoute : v.mediationCommitteeRoute = .subsection1_e_i_or_j) :
     3 * v.mediationVotesFor ≥ 2 * v.mediationTotalMembers := by
-  cases hRoute
-  exact h.2 ⟨hCovered, hPassed⟩
+  have hThreshold := h.2 ⟨hCovered, hPassed⟩
+  cases route : v.mediationCommitteeRoute with
+  | subsection1_g_or_h =>
+      simp [route] at hRoute
+  | subsection1_e_i_or_j =>
+      simpa [route] using hThreshold
 
 def section76_5_initial_bare_majority_countermodel :
     Section76ConstitutionalOfficeBearerVote where
