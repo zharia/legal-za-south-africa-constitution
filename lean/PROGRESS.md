@@ -7954,3 +7954,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Removed that manual narrative from `COVERAGE_REPORT.md`; the substantive clause-level work remains recorded in the audit and progress/handoff documentation. The generator remains the source of truth for the report.
 - The current reconciled totals include the separately completed Section 37(2)(a)–(b) promotions: 238 MODELLED, 1,382 PARTIAL and 80 UNASSESSED across 1,700 clause/text records; 198 MODELLED and 1,381 PARTIAL across 1,579 numbered clauses; 1,381 numbered remediation entries. Chapter 2: 169 MODELLED and 70 PARTIAL across 239 source records.
 - Exact-head run [6761](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51754656595) is the verification run for the corrected generated report; its result must be checked before declaring the tranche verified.
+
+
+## Section 73(2)(b) — separate section 214 finance-introducer witness
+
+- Added a dedicated negative witness for a Bill providing for section 214 legislation: even if introduced by a Cabinet member, the route is noncompliant where that person is not the Cabinet member responsible for national financial matters. This independently exercises the second statutory trigger rather than relying on the money-Bill witness alone.
+- Strengthened the Chapter 4 checker and updated the clause 73(2.2) audit and remediation-queue entries. Code `365fcd5beb2d8be66fa6167c1597b266e2cbe19b`; checker `9b521ac14b91e28030fad913a8bf442cabd0d302`; audit `359226c48749e0d507e71c7ec283ff0431f74c4e`; queue `b460658f1a16fc54d1848072953c742f99c637d0`. Exact-head CI pending.
