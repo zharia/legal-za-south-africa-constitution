@@ -979,3 +979,12 @@ Section 35(3)(j) is now MODELLED at source-bounded scope. `Section35AccusedSelfI
 The previous exact-head CI run compiled all 37 Lean targets but failed because the Chapter 2 expected-class allowlist did not include already-MODELLED section 35(3)(h) and (i). The allowlist is corrected and now includes (j); exact-head CI on the current head remains pending.
 
 Current inventory: 265 MODELLED / 1,355 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; 225 MODELLED / 1,354 PARTIAL across 1,579 numbered provisions; 121 standalone unnumbered records (40 MODELLED, one PARTIAL, 80 UNASSESSED); 1,354 numbered remediation entries. Chapter 2: 196 MODELLED / 43 PARTIAL. All constitutional source-derived classifications remain HISTORICAL_SOURCE_ONLY. Next: verify exact-head CI, then continue clause-by-clause from the remaining Chapter 2 partials (section 35(1)(d) timing application and sections 35(3)(k)–(o), plus sections 35(4)–(5)), without claiming current-law completeness.
+
+
+## Current handoff — 25 December 2026: section 35(3)(k)
+
+Section 35(3)(k) is now MODELLED at source-bounded scope. The model requires every accused person to be tried in a language they understand, or, only where that is not practicable, to receive interpretation in that language. A negative countermodel rejects failure to interpret when required; a compliant boundary witness shows that a separate interpretation duty is not imposed when the trial is already in an understood, practicable language.
+
+The section 35(3)(j) exact-head run compiled all 37 Lean targets but exposed the stale expected-class allowlist for (k). The (k) proof, audit, source register, queue, guards and report are synchronized. Exact-head CI for the current head remains pending.
+
+Current inventory: 266 MODELLED / 1,354 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; 226 MODELLED / 1,353 PARTIAL across 1,579 numbered provisions; 121 standalone unnumbered records (40 MODELLED, one PARTIAL, 80 UNASSESSED); 1,353 numbered remediation entries. Chapter 2: 197 MODELLED / 42 PARTIAL. All source-derived legal classifications remain HISTORICAL_SOURCE_ONLY.
