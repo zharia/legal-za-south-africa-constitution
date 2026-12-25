@@ -137,7 +137,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/04.md")
         if row["source_file"] != "en/04.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49", "50", "51", "53"} or (row["section"] == "52" and row["clause_path"] in {"1", "2", "4", "5"}) or (row["section"] == "55" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.2.1", "2.2.2"}) else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49", "50", "51", "53"} or (row["section"] == "52" and row["clause_path"] in {"1", "2", "4", "5"}) or (row["section"] == "55" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.2.1", "2.2.2"}) or (row["section"] == "56" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"}) else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: Chapter 4 coverage class differs from the source-bounded model status")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -1330,11 +1330,11 @@ def main() -> None:
                 fail(f"line {line}: section 57 must universally protect represented parties and recognise the largest opposition leader")
         if row["section"] == "56":
             required_by_clause = {
-                "1": {"Section56UniversalPowers", "Section56UniversalPowers.compliant", "section56_universal_scope_summons_and_reporting", "section56_unauthorised_compulsion_countermodel", "section56_compulsion_without_authority_is_invalid"},
-                "1.1": {"section56_universal_scope_summons_and_reporting"},
-                "1.2": {"section56_universal_scope_summons_and_reporting"},
-                "1.3": {"section56_compulsion_requires_lawful_basis_and_a_or_b", "section56_institution_compulsion_requires_lawful_basis_and_a_or_b", "section56_unauthorised_compulsion_countermodel", "section56_compulsion_without_authority_is_invalid"},
-                "1.4": {"section56_interested_persons_may_make_each_submission_type", "section56_interested_institutions_may_make_each_submission_type"},
+                "1": {"Section56UniversalPowers", "Section56UniversalPowers.compliant", "section56_universal_compliant_witness", "section56_universal_compliant_witness_is_compliant", "section56_universal_scope_summons_and_reporting", "section56_summons_evidence_witness", "section56_summons_evidence_witness_is_valid", "section56_summons_documents_witness", "section56_summons_documents_witness_is_valid", "section56_lawful_compulsion_witness", "section56_lawful_compulsion_is_valid", "section56_unconnected_compulsion_countermodel", "section56_compulsion_without_a_or_b_connection_is_invalid"},
+                "1.1": {"section56_universal_scope_summons_and_reporting", "section56_summons_evidence_witness", "section56_summons_evidence_witness_is_valid", "section56_summons_documents_witness", "section56_summons_documents_witness_is_valid"},
+                "1.2": {"section56_universal_scope_summons_and_reporting", "section56_universal_compliant_witness", "section56_universal_compliant_witness_is_compliant"},
+                "1.3": {"section56_compulsion_requires_lawful_basis_and_a_or_b", "section56_institution_compulsion_requires_lawful_basis_and_a_or_b", "section56_unauthorised_compulsion_countermodel", "section56_compulsion_without_authority_is_invalid", "section56_lawful_compulsion_witness", "section56_lawful_compulsion_is_valid", "section56_unconnected_compulsion_countermodel", "section56_compulsion_without_a_or_b_connection_is_invalid"},
+                "1.4": {"section56_interested_persons_may_make_each_submission_type", "section56_interested_institutions_may_make_each_submission_type", "section56_petitions_and_submissions_witness", "section56_each_submission_type_is_available", "section56_universal_compliant_witness", "section56_universal_compliant_witness_is_compliant"},
             }
             if row["clause_path"] in required_by_clause and not required_by_clause[row["clause_path"]].issubset(set(declarations)):
                 fail(f"line {line}: section 56 must preserve universal target scope and bounded compulsion")
