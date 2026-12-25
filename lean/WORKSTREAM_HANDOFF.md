@@ -655,3 +655,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 72(1)(b) now explicitly distinguishes permissive access/search/refusal/removal authority from actual exercise; reasonableness and appropriateness attach when a measure is taken, and a no-exercise witness is compliant. Code `cb21984fc3bf631aa847813a4dfdb6285c819576`; audit `975e4d65836e150fb41b8fa5a23557fd19ea2993`; queue `4e15c10ad3f697762e4b70007da99f732c632521`; checker `b8d6089715fe27d480f993ac6966cddf5c04fcc3`. Exact-head CI pending.
+
+
+- Section 74(5)–(6): detailed public-debate and Chairperson tabling routes now derive from the same amendment category/trigger model as NCOP approval. Removed independently assignable approval/coverage Booleans. Code `e0e7b8b2a7a5ce130d98406acbd8d045e199e8cb`, `57da2f12c1f1b95567f5d49045221ecc5cfd58f6`; audit `a7afd908f7d0274b907c86ebe321660271eb05cb`; queue `3acb611329d9004257224c9bcdc6605e2ebc0ce9`; checker `8286828f22982a61c3107ed11371e86a5daf2a83`. Exact-head CI pending.
