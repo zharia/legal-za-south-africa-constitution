@@ -1134,3 +1134,8 @@ Exact-head workflow [7117](https://github.com/zharia/legal-za-south-africa-const
 Section 6(3) is MODELLED at source-bounded scope. Its parent is represented as exactly two operative branches. Paragraph (a) universally requires all five considerations for each national/provincial government and a minimum of two distinct official languages. Paragraph (b) universally requires every municipality to consider both resident-language usage and preferences, with separate omission countermodels. The audit, source register, queue, chapter/global guards and report are synchronised.
 
 Current inventory: 305 MODELLED / 1,315 PARTIAL / 80 UNASSESSED; 265 MODELLED / 1,314 PARTIAL numbered clauses; Chapter 1 15 MODELLED / 9 PARTIAL. Run exact-head CI. Next source unit: section 6(4), preserving its universal government/language measures and all-language parity/equitable-treatment obligations.
+
+
+## Verification milestone — section 6(3), 25 December 2026
+
+Exact-head workflow [7129](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51790903504) passed all 37 Lean targets and repository guards. Chapter 1: 15 MODELLED / nine PARTIAL. Coverage report is reproducible; queue parity is exact at 1,314 numbered PARTIAL entries.
