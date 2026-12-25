@@ -7883,3 +7883,10 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - The eight detention safeguards already had direct clause-specific projection theorems and a universal trigger requiring all safeguards for every qualifying detainee. Their audit wording nevertheless retained a contradictory generic statement that only section-level links were recorded.
 - Removed that generic wording from all eight child rows, synchronised the remediation queue, and strengthened the Chapter 2 checker to require each child theorem independently.
 - This is an audit-integrity improvement; the legal/factual gaps remain explicit, including reasonable-promptness, five-/ten-/two-day computation, access arrangements, evidential necessity for continued detention and remedies.
+
+
+## 25 December 2026 — concurrent Section 75 duplicate declaration repair
+
+- The full build on run [51750659523](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51750659523) exposed duplicate Section 75 countermodel declarations in `Parliament.lean`. The same four witness/theorem pairs had been appended twice while the Section 75 workstream was being advanced concurrently.
+- Removed only the second duplicate block, retaining the original witnesses, theorem proofs and the intervening Section 75 reconsideration theorem. No substantive Section 75 rule or counterexample was discarded.
+- A fresh exact-head full build is required after this repair.
