@@ -7525,3 +7525,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a theorem deriving validity for any exercised measure and a constructive no-measure witness proving non-exercise is compliant. This prevents the model from turning “reasonable measures may be taken” into a duty to search or regulate access on every occasion.
 - Updated the section 72 parent and 1.2.1 audit rows, corresponding remediation queue rows and the Chapter 4 checker. Contextual reasonableness/appropriateness remains external and the section remains PARTIAL/HISTORICAL_SOURCE_ONLY.
 - Code commit: `cb21984fc3bf631aa847813a4dfdb6285c819576`; audit `975e4d65836e150fb41b8fa5a23557fd19ea2993`; queue `4e15c10ad3f697762e4b70007da99f732c632521`; checker `b8d6089715fe27d480f993ac6966cddf5c04fcc3`. Exact-head CI pending.
+
+
+## Chapter 4 — section 74(5)–(6): derive NCOP consultation and tabling from amendment classification
+
+- Removed two independent Boolean inputs from `Section74DetailedPublicProcess`: whether NCOP approval is required, and whether the amendment is covered by the NCOP Chairperson tabling route. Both are now derived from the embedded `ConstitutionalAmendmentVote` category and its section 74(3)(b) trigger predicates.
+- The derived route now controls both sides of the statutory distinction: public debate is required where NCOP approval is not required; written comments received must also be submitted to the NCOP Chairperson for tabling where the amendment falls under section 74(1), (2) or (3)(b). The Speaker tabling route remains required for written comments received on every introduced Bill.
+- Added an equivalence theorem exposing the shared classification; updated section 74 parent/5/5.3/6/6.2 audit and queue rows and checker. This removes a model loophole in which the detailed process could arbitrarily misclassify an amendment independently of the voting model.
+- Code commits: `e0e7b8b2a7a5ce130d98406acbd8d045e199e8cb`, `57da2f12c1f1b95567f5d49045221ecc5cfd58f6`; audit `a7afd908f7d0274b907c86ebe321660271eb05cb`; queue `3acb611329d9004257224c9bcdc6605e2ebc0ce9`; checker `8286828f22982a61c3107ed11371e86a5daf2a83`. Exact-head CI pending.
