@@ -8750,6 +8750,52 @@ def section77PermittedMatters : List MoneyBillPermittedMatter :=
   , .exemptionFromNationalTax
   , .authorisationOfDirectCharge ]
 
+/-- Section 77(2): universally constrains every matter included in
+a money Bill to one of the four permitted ancillary categories. -/
+structure Section77UniversalPermittedScope (Matter : Type) where
+  includedInMoneyBill : Matter → Prop
+  subordinateMatterIncidentalToAppropriation : Matter → Prop
+  impositionAbolitionOrReductionOfNationalTax : Matter → Prop
+  exemptionFromNationalTax : Matter → Prop
+  authorisationOfDirectChargeAgainstNationalRevenueFund : Matter → Prop
+
+def Section77UniversalPermittedScope.compliant
+    {Matter : Type} (s : Section77UniversalPermittedScope Matter) : Prop :=
+  ∀ matter, s.includedInMoneyBill matter →
+    s.subordinateMatterIncidentalToAppropriation matter ∨
+    s.impositionAbolitionOrReductionOfNationalTax matter ∨
+    s.exemptionFromNationalTax matter ∨
+    s.authorisationOfDirectChargeAgainstNationalRevenueFund matter
+
+theorem section77_2_every_included_matter_is_permitted
+    {Matter : Type} (s : Section77UniversalPermittedScope Matter)
+    (h : s.compliant) (matter : Matter)
+    (hm : s.includedInMoneyBill matter) :
+    s.subordinateMatterIncidentalToAppropriation matter ∨
+    s.impositionAbolitionOrReductionOfNationalTax matter ∨
+    s.exemptionFromNationalTax matter ∨
+    s.authorisationOfDirectChargeAgainstNationalRevenueFund matter :=
+  h matter hm
+
+def section77_2_unpermitted_matter_countermodel :
+    Section77UniversalPermittedScope Unit where
+  includedInMoneyBill := fun _ => True
+  subordinateMatterIncidentalToAppropriation := fun _ => False
+  impositionAbolitionOrReductionOfNationalTax := fun _ => False
+  exemptionFromNationalTax := fun _ => False
+  authorisationOfDirectChargeAgainstNationalRevenueFund := fun _ => False
+
+theorem section77_2_unpermitted_matter_is_excluded :
+    ¬ section77_2_unpermitted_matter_countermodel.compliant := by
+  intro h
+  have hPermitted := h ()
+    (section77_2_unpermitted_matter_countermodel.includedInMoneyBill ())
+  rcases hPermitted with hIncidental | hTax | hExemption | hCharge
+  · exact hIncidental
+  · exact hTax
+  · exact hExemption
+  · exact hCharge
+
 theorem section77_has_four_classification_subjects :
     section77MoneyBillSubjects.length = 4 := by rfl
 
