@@ -137,7 +137,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/04.md")
         if row["source_file"] != "en/04.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49", "50", "51"} or (row["section"] == "52" and row["clause_path"] in {"1", "2", "4", "5"}) else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49", "50", "51", "53"} or (row["section"] == "52" and row["clause_path"] in {"1", "2", "4", "5"}) else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: Chapter 4 coverage class differs from the source-bounded model status")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -1345,13 +1345,15 @@ def main() -> None:
             }
             if not required_by_clause[row["clause_path"]].issubset(set(declarations)):
                 fail(f"line {line}: section 55 must universally cover the relevant executive organs and organs of state")
-        if row["section"] == "53" and row["clause_path"] in {"1.1", "1.2", "1.3", "2", "2.2"}:
+        if row["section"] == "53" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "2", "2.1", "2.2"}:
             required_by_clause = {
-                "1.1": {"section53_1_1_bill_quorum_below_majority_countermodel", "section53_1_1_bill_quorum_below_majority_is_invalid"},
-                "1.2": {"section53_1_2_other_quorum_below_one_third_countermodel", "section53_1_2_other_quorum_below_one_third_is_invalid"},
-                "1.3": {"section53_1_3_equal_votes_countermodel", "section53_1_3_equal_votes_do_not_form_majority"},
-                "2": {"section53_2_no_deliberative_vote_outside_two_thirds_exception", "section53_2_ordinary_deliberative_vote_countermodel", "section53_2_ordinary_deliberative_vote_is_invalid", "section53_2_tie_without_deciding_vote_countermodel", "section53_2_tie_without_deciding_vote_is_invalid"},
-                "2.2": {"section53_2_deliberative_vote_below_two_thirds_countermodel", "section53_2_deliberative_vote_below_two_thirds_is_invalid"},
+                "1": {"section53_1_1_bill_quorum_minimum_majority_is_valid", "section53_1_2_other_quorum_one_third_boundary_is_valid", "section53_1_3_votes_cast_minimum_majority_is_valid"},
+                "1.1": {"section53_1_1_bill_quorum_below_majority_countermodel", "section53_1_1_bill_quorum_below_majority_is_invalid", "section53_1_1_bill_quorum_boundary_witness", "section53_1_1_bill_quorum_minimum_majority_is_valid"},
+                "1.2": {"section53_1_2_other_quorum_below_one_third_countermodel", "section53_1_2_other_quorum_below_one_third_is_invalid", "section53_1_2_other_quorum_one_third_boundary_witness", "section53_1_2_other_quorum_one_third_boundary_is_valid"},
+                "1.3": {"section53_1_3_equal_votes_countermodel", "section53_1_3_equal_votes_do_not_form_majority", "section53_1_3_votes_cast_majority_boundary_witness", "section53_1_3_votes_cast_minimum_majority_is_valid"},
+                "2": {"section53_2_no_deliberative_vote_outside_two_thirds_exception", "section53_2_ordinary_deliberative_vote_countermodel", "section53_2_ordinary_deliberative_vote_is_invalid", "section53_2_tie_without_deciding_vote_countermodel", "section53_2_tie_without_deciding_vote_is_invalid", "section53_2_tie_with_deciding_vote_witness", "section53_2_tie_with_deciding_vote_is_compliant", "section53_2_deliberative_vote_two_thirds_boundary_witness", "section53_2_deliberative_vote_two_thirds_boundary_is_valid", "section53_2_cast_deliberative_vote_requires_two_thirds_exception"},
+                "2.1": {"section53_2_tie_without_deciding_vote_countermodel", "section53_2_tie_without_deciding_vote_is_invalid", "section53_2_tie_with_deciding_vote_witness", "section53_2_tie_with_deciding_vote_is_compliant"},
+                "2.2": {"section53_2_deliberative_vote_below_two_thirds_countermodel", "section53_2_deliberative_vote_below_two_thirds_is_invalid", "section53_2_deliberative_vote_two_thirds_boundary_witness", "section53_2_deliberative_vote_two_thirds_boundary_is_valid", "section53_2_cast_deliberative_vote_requires_two_thirds_exception"},
             }
             if not required_by_clause[row["clause_path"]].issubset(set(declarations)):
                 fail(f"line {line}: section 53 must preserve distinct quorum and vote thresholds")
