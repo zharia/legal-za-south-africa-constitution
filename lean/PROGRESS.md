@@ -7610,3 +7610,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - The first build of the universal section 77(2) model found that the countermodel proof passed the proposition-valued membership field itself where Lean required a proof of that proposition. Added the explicit `True.intro` witness for the included matter before applying the universal rule.
 - Corrective code commit: `9a3319fed5532f0b049b4b7fbca2ebc975f2eae4`. Exact-head CI pending; the previous failed build is not counted as verification.
+
+
+## Chapter 4 checker syntax repair
+
+- The section 77 code/proof correction was followed by an audit-checker failure: a concurrent section 66–67 checker edit had been inserted inside the unnumbered_audit list comprehension, producing invalid Python syntax. The checker was repaired and the section 66–67 guards relocated to the main clause-validation loop in commit `bbc772d254491edff9cff9335c3cd21b1d0c7414`.
+- The section 77 proof itself was corrected in `9a3319fed5532f0b049b4b7fbca2ebc975f2eae4`; its whole-project CI run was blocked by the checker syntax defect, not by a Lean proof error. Exact-head verification is now running on the subsequent master head.
