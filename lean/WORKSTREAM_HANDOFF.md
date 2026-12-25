@@ -1122,3 +1122,8 @@ Exact-head workflow [7105](https://github.com/zharia/legal-za-south-africa-const
 Section 6(2) is MODELLED at source-bounded scope. The duty applies over an abstract indigenous-language domain and preserves four distinct requirements: practical measures, positive measures, elevation of status and advancement of use. Each requirement has an independent omission countermodel. The audit, canonical source register, queue, Chapter 1 guard, global coverage guard, report generator and report are synchronised.
 
 Current inventory: 302 MODELLED / 1,318 PARTIAL / 80 UNASSESSED; 262 MODELLED / 1,317 PARTIAL numbered clauses; Chapter 1 12 MODELLED / 12 PARTIAL. Run exact-head CI. Section 6(1) remains source-version formalised while its legal commencement date remains unresolved. Next source unit is the section 6(3) government/municipal language-policy framework.
+
+
+## Verification milestone — section 6(2), 25 December 2026
+
+Exact-head workflow [7117](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51790419623) passed all 37 Lean targets and repository guards. Chapter 1: 12 MODELLED / 12 PARTIAL. Global coverage report is reproducible; queue parity is exact at 1,317 numbered PARTIAL entries. Section 6(2) is source-bounded and historical-source-only.
