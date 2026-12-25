@@ -8501,3 +8501,11 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 
 
 - Verification correction for section 52: the first CI attempt found that `norm_num` is not available in this Lean module. Replaced the two concrete arithmetic witness proofs with the imported simplifier, which reduces the fixed natural-number propositions directly. No assumptions or thresholds changed; exact-head CI is pending.
+
+
+## 25 December 2026 — Section 52 exact-head verification passed
+
+- Exact-head workflow [7294](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51811725994) passed all 37 Lean targets, all chapter/source/amendment/schedule guards, report reproducibility and exact remediation-queue parity.
+- Global inventory: 404 MODELLED / 1,216 PARTIAL / 80 UNASSESSED across 1,700 records; 340 MODELLED / 1,239 PARTIAL numbered clauses; 1,215 numbered PARTIAL queue entries. Chapter 4 has 76 MODELLED / 244 PARTIAL across 320 numbered clauses.
+- The workflow's informational Chapter 4 summary still printed the section-51-only count 72/248. Corrected that output to 76/244; the validation and report already reflected the correct classification.
+- Section 52(3) remains PARTIAL because the detailed Schedule 3 Part A election procedure has not yet been formalised. All classifications remain HISTORICAL_SOURCE_ONLY.
