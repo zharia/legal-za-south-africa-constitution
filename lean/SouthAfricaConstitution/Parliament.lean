@@ -3522,6 +3522,34 @@ theorem section45_2_withholding_an_assembly_privilege_is_invalid :
   have hParity := h .assemblyMember ()
   exact hParity.mpr rfl
 
+
+/-- Integrated section 45(1) model. It composes the parent mandate with each
+separately modelled paragraph (a)–(d), so a parent-level compliant instance
+cannot silently omit a child duty. -/
+structure Section45JointRulesCommitteeComplete where
+  mandate : Section45JointRulesCommitteeMandate
+  legislativeProcess : Section45LegislativeProcessProcedures
+  billCommittee : Section45JointCommitteeForBills
+  constitutionalReview : Section45ConstitutionalReviewCommittee
+  businessRegulation : Section45JointCommitteeBusinessRegulation
+
+def Section45JointRulesCommitteeComplete.valid
+    (c : Section45JointRulesCommitteeComplete) : Prop :=
+  c.mandate.valid ∧
+  c.legislativeProcess.valid ∧
+  c.billCommittee.valid ∧
+  c.constitutionalReview.valid ∧
+  c.businessRegulation.valid
+
+theorem section45_1_integrated_model_preserves_parent_and_all_four_paragraphs
+    (c : Section45JointRulesCommitteeComplete)
+    (h : c.valid) :
+    c.mandate.valid ∧
+    c.legislativeProcess.valid ∧
+    c.billCommittee.valid ∧
+    c.constitutionalReview.valid ∧
+    c.businessRegulation.valid := h
+
 /-- Section 45: joint rules and committee arrangements for the joint
 business of both Houses, including constitutional review. -/
 structure JointRulesAndCommittees where
