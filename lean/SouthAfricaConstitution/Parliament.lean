@@ -4229,6 +4229,86 @@ theorem section47_absence_without_rule_does_not_trigger_loss :
   simp [Section47MembershipLoss.valid,
     section47_absence_without_prescribing_rule_countermodel]
 
+/-- If the member ceases to be eligible, membership cannot be retained
+under the subsection (3) rule. -/
+def section47_3_ceasing_eligibility_without_loss_countermodel :
+    Section47MembershipLoss where
+  ceasesToBeEligible := True
+  absentWithoutPermission := False
+  assemblyRulesPrescribeLossForThoseAbsenceCircumstances := False
+  ceasesToBeMemberOfNominatingParty := False
+  losesAssemblyMembership := False
+
+theorem section47_3_ceasing_eligibility_loss_is_required :
+    ¬ section47_3_ceasing_eligibility_without_loss_countermodel.valid := by
+  simp [Section47MembershipLoss.valid,
+    section47_3_ceasing_eligibility_without_loss_countermodel]
+
+/-- If the Assembly's rules prescribe loss for the relevant unauthorised
+absence, the model cannot retain membership after that absence. -/
+def section47_3_qualifying_absence_without_loss_countermodel :
+    Section47MembershipLoss where
+  ceasesToBeEligible := False
+  absentWithoutPermission := True
+  assemblyRulesPrescribeLossForThoseAbsenceCircumstances := True
+  ceasesToBeMemberOfNominatingParty := False
+  losesAssemblyMembership := False
+
+theorem section47_3_qualifying_absence_loss_is_required :
+    ¬ section47_3_qualifying_absence_without_loss_countermodel.valid := by
+  simp [Section47MembershipLoss.valid,
+    section47_3_qualifying_absence_without_loss_countermodel]
+
+/-- If the member ceases to belong to the nominating party, membership
+cannot be retained under subsection (3). -/
+def section47_3_party_departure_without_loss_countermodel :
+    Section47MembershipLoss where
+  ceasesToBeEligible := False
+  absentWithoutPermission := False
+  assemblyRulesPrescribeLossForThoseAbsenceCircumstances := False
+  ceasesToBeMemberOfNominatingParty := True
+  losesAssemblyMembership := False
+
+theorem section47_3_party_departure_loss_is_required :
+    ¬ section47_3_party_departure_without_loss_countermodel.valid := by
+  simp [Section47MembershipLoss.valid,
+    section47_3_party_departure_without_loss_countermodel]
+
+/-- A fully specified domestic conviction satisfying every cumulative
+element of subsection (1)(e) does trigger the criminal disqualification. -/
+def section47_criminal_disqualification_witness :
+    Section47MembershipEligibility where
+  citizen := True
+  qualifiedToVoteForNationalAssembly := True
+  remuneratedStateAppointmentOrService := False
+  isPresidentDeputyPresidentMinisterOrDeputyMinister := False
+  otherOfficeBearerFunctionsCompatibleWithAssemblyMembership := False
+  otherOfficeBearerDeclaredCompatibleByNationalLegislation := False
+  permanentNCOPDelegateOrProvincialOrMunicipalCouncillor := False
+  unrehabilitatedInsolvent := False
+  declaredOfUnsoundMindByCourtOfRepublic := False
+  convictedAfterSectionTookEffect := True
+  imprisonmentMonths := 13
+  imprisonmentWithoutOptionOfFine := True
+  offenceCommittedInRepublic := True
+  offenceCommittedOutsideRepublic := False
+  foreignConductWouldBeOffenceInRepublic := False
+  appealAgainstConvictionOrSentenceDetermined := True
+  timeForAppealExpired := False
+  fiveYearsSinceSentenceCompleted := False
+
+theorem section47_criminal_disqualification_witness_satisfies_rule :
+    section47_criminal_disqualification_witness.criminalDisqualificationApplies := by
+  simp [Section47MembershipEligibility.criminalDisqualificationApplies,
+    section47_criminal_disqualification_witness]
+
+theorem section47_criminal_disqualification_witness_is_not_eligible :
+    ¬ section47_criminal_disqualification_witness.eligible := by
+  simp [Section47MembershipEligibility.eligible,
+    Section47MembershipEligibility.remuneratedStateServiceDisqualifies,
+    Section47MembershipEligibility.criminalDisqualificationApplies,
+    section47_criminal_disqualification_witness]
+
 /-- A vacancy cannot be treated as filled under this rule without the
 national-legislation route being satisfied. -/
 def section47_vacancy_filled_outside_national_legislation_countermodel :
