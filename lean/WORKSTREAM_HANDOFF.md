@@ -1046,3 +1046,8 @@ The parent-level theorem `section35_3_every_accused_person_has_all_enumerated_fa
 ## Next tranche — Section 35(1)(d) and audit status
 
 Section 35(1)(d), (d)(i) and (d)(ii) are now classified MODELLED at source-bounded textual scope. The model preserves the independent promptness condition, ordinary 48-hour limit and exceptional first-ordinary-court-day endpoint, with negative and positive witnesses. Reasonableness, calendar/court-hours evidence and case-specific timing remain external legal/factual inputs. Audit, source coverage, remediation queue, guards and coverage report have been synchronized. A traceability wording defect in the section 35(3) parent audit row was corrected. Current baseline: 275 MODELLED / 1,345 PARTIAL / 80 UNASSESSED overall; 235 MODELLED / 1,344 PARTIAL numbered clauses; Chapter 2 206 MODELLED / 33 PARTIAL. Exact-head CI is pending.
+
+
+## Next tranche — Section 35(4) and (5)
+
+Section 35(4) and (5) are now MODELLED at source-bounded scope. Subsection (4) quantifies over persons and information required by section 35, with an individual-record projection, missing-language countermodel and explicit scope boundary. Subsection (5) preserves the violation prerequisite and both independent exclusion grounds, with separate countermodels and a no-violation boundary witness; it does not imply automatic admissibility outside the trigger. Audit, coverage register, remediation queue, guards and report have been synchronized. Current baseline: 277 MODELLED / 1,343 PARTIAL / 80 UNASSESSED overall; 237 MODELLED / 1,342 PARTIAL numbered clauses; Chapter 2 208 MODELLED / 31 PARTIAL. Exact-head CI [7016](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51775030428) is pending.
