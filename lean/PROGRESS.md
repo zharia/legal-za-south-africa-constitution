@@ -8668,3 +8668,14 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Expanded the parent audit row to trace the child proofs explicitly. This does not change the formal semantics or classification; it makes the parent-level audit independently inspectable rather than relying solely on child rows.
 - Exact-head workflow [7452](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51833636456) passed: 37 Lean build jobs, all source/chapter/amendment/schedule guards, Chapter 4 audit (320 numbered clauses: 131 MODELLED / 189 PARTIAL), coverage-report reproducibility and remediation-queue parity (1,160 PARTIAL entries).
 - Global inventory remains 459 MODELLED / 1,161 PARTIAL / 80 UNASSESSED across 1,700 clause/text records. All formalisation classifications remain source-bounded and historical-source-only.
+
+
+## 25 December 2026 — Section 63 (National Council of Provinces sittings)
+
+- Completed source-bounded models for all three numbered section 63 provisions.
+- Section 63(1): preserved the three distinct permissive calendar powers (sitting times, duration and recess periods), proved non-exercise is compliant, added a positive exercise witness and rejected an exercise outside the granted authority.
+- Section 63(2): preserved the President's permissive extraordinary-sitting power and its special-business condition; added a compliant presidential-summons witness, a non-presidential countermodel and a non-exercise witness.
+- Section 63(3): applied the off-seat sitting conditions universally to every sitting, requiring at least one of public interest, security or convenience and provision in Council rules/orders. Existing independent countermodels reject either missing condition; a positive witness demonstrates a compliant instance.
+- Updated the Chapter 4 clause audit, source coverage register, remediation queue, exact-declaration guards, global semantic guard, coverage generator and report.
+- Expected inventory: Chapter 4 134 MODELLED / 186 PARTIAL across 320 numbered clauses; global 462 MODELLED / 1,158 PARTIAL / 80 UNASSESSED across 1,700 clause/text records. Remediation queue currently has 1157 entries before the next CI parity check.
+- All classifications remain HISTORICAL_SOURCE_ONLY. Actual sitting decisions, grounds, rules/orders, legal interpretation, precedent and factual application remain external. Exact-head CI pending.
