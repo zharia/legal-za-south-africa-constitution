@@ -7321,6 +7321,64 @@ theorem section73_2_finance_bill_wrong_introducer_is_noncompliant :
   simp [Section73UniversalBillIntroduction.compliant,
     section73_2_finance_bill_wrong_introducer_countermodel]
 
+/-- Section 73(3) excludes money Bills from the NCOP introduction
+route, even where the Bill otherwise falls within section 76(3). -/
+def section73_3_money_bill_ncop_introduction_countermodel :
+    Section73UniversalBillIntroduction Unit Unit where
+  mayBeIntroducedInAssembly := fun _ => True
+  isSection76_3Bill := fun _ => True
+  isMoneyBill := fun _ => True
+  providesSection214Legislation := fun _ => False
+  mayBeIntroducedInNCOP := fun _ => False
+  introducedInAssembly := fun _ _ => False
+  introducedInNCOP := fun _ _ => True
+  isCabinetMember := fun _ => False
+  isDeputyMinister := fun _ => False
+  isAssemblyMember := fun _ => False
+  isAssemblyCommittee := fun _ => False
+  isResponsibleNationalFinanceCabinetMember := fun _ => False
+  isNCOPMember := fun _ => True
+  isNCOPCommittee := fun _ => False
+  assemblyPassed := fun _ => False
+  mustBeConsideredByNCOP := fun _ => False
+  referredToNCOP := fun _ => False
+  councilPassed := fun _ => False
+  referredToAssembly := fun _ => False
+
+theorem section73_3_money_bill_cannot_be_introduced_in_ncop :
+    ¬ section73_3_money_bill_ncop_introduction_countermodel.compliant := by
+  simp [Section73UniversalBillIntroduction.compliant,
+    section73_3_money_bill_ncop_introduction_countermodel]
+
+/-- Section 73(3) also excludes a Bill providing for legislation
+envisaged in section 214 from the NCOP introduction route. -/
+def section73_3_section214_bill_ncop_introduction_countermodel :
+    Section73UniversalBillIntroduction Unit Unit where
+  mayBeIntroducedInAssembly := fun _ => True
+  isSection76_3Bill := fun _ => True
+  isMoneyBill := fun _ => False
+  providesSection214Legislation := fun _ => True
+  mayBeIntroducedInNCOP := fun _ => False
+  introducedInAssembly := fun _ _ => False
+  introducedInNCOP := fun _ _ => True
+  isCabinetMember := fun _ => False
+  isDeputyMinister := fun _ => False
+  isAssemblyMember := fun _ => False
+  isAssemblyCommittee := fun _ => False
+  isResponsibleNationalFinanceCabinetMember := fun _ => False
+  isNCOPMember := fun _ => True
+  isNCOPCommittee := fun _ => False
+  assemblyPassed := fun _ => False
+  mustBeConsideredByNCOP := fun _ => False
+  referredToNCOP := fun _ => False
+  councilPassed := fun _ => False
+  referredToAssembly := fun _ => False
+
+theorem section73_3_section214_bill_cannot_be_introduced_in_ncop :
+    ¬ section73_3_section214_bill_ncop_introduction_countermodel.compliant := by
+  simp [Section73UniversalBillIntroduction.compliant,
+    section73_3_section214_bill_ncop_introduction_countermodel]
+
 /-! ## Section 74: constitutional amendment entrenchment -/
 
 inductive AmendmentCategory where
