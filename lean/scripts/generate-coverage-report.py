@@ -48,15 +48,27 @@ def render() -> str:
     chapter2_audit = read_tsv(CHAPTER2_AUDIT)
     chapter3_audit = read_tsv(CHAPTER3_AUDIT)
     chapter4_all_audit = read_tsv(CHAPTER4_AUDIT)
-    chapter4_unnumbered_section67 = [
+    chapter4_unnumbered_spans = {
+        ("67", "en/04.md", "295", "295"),
+        ("81", "en/04.md", "513", "513"),
+        ("82", "en/04.md", "517", "517"),
+    }
+    chapter4_unnumbered = [
         r for r in chapter4_all_audit
-        if r["section"] == "67" and r["source_file"] == "en/04.md"
-        and r["source_line_start"] == "295" and r["source_line_end"] == "295"
+        if (r["section"], r["source_file"], r["source_line_start"], r["source_line_end"])
+        in chapter4_unnumbered_spans
     ]
-    if len(chapter4_unnumbered_section67) != 1:
-        raise SystemExit("Section 67 unnumbered provision must remain in the Chapter 4 audit exactly once")
+    observed_unnumbered_spans = {
+        (r["section"], r["source_file"], r["source_line_start"], r["source_line_end"])
+        for r in chapter4_unnumbered
+    }
+    if observed_unnumbered_spans != chapter4_unnumbered_spans or len(chapter4_unnumbered) != 3:
+        raise SystemExit(
+            "Sections 67, 81 and 82 unnumbered operative provisions must remain "
+            "in the Chapter 4 audit exactly once each"
+        )
     chapter4_audit = [
-        r for r in chapter4_all_audit if r not in chapter4_unnumbered_section67
+        r for r in chapter4_all_audit if r not in chapter4_unnumbered
     ]
     chapter5_audit = read_tsv(CHAPTER5_AUDIT)
     chapter6_audit = read_tsv(CHAPTER6_AUDIT)
