@@ -8832,3 +8832,13 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Added a positive universal witness and four independent omission countermodels; promoted section 70(2)(c) to MODELLED.
 - Synchronised the Chapter 4 audit, source coverage, remediation queue, exact-declaration/classification guard, global semantic baseline, report generator and coverage report.
 - Expected inventory: Chapter 4 154 MODELLED / 166 PARTIAL; global 482 MODELLED / 1,138 PARTIAL / 80 UNASSESSED; remediation queue 1137. All statuses remain HISTORICAL_SOURCE_ONLY.
+
+
+## 26 December 2026 — Section 71(1)(a), protected speech freedom
+
+- Refined the protected-person scope as six distinct classes: NCOP delegates, Cabinet members, Deputy Ministers, national executive officials, provincial executive officials and local-government representatives.
+- Added a positive universal witness representing all six protected classes and a countermodel demonstrating that omission of speech freedom makes the model noncompliant.
+- The rule expressly retains the constitutional qualification that freedom of speech is subject to Council rules and orders; the proof does not assert an unqualified immunity.
+- Promoted section 71(1)(a) to MODELLED and synchronised the Chapter 4 audit, clause coverage, remediation queue, declaration/classification guard, global semantic baseline, coverage generator and generated report.
+- Expected inventory: Chapter 4 155 MODELLED / 165 PARTIAL; global 483 MODELLED / 1,137 PARTIAL / 80 UNASSESSED; remediation queue 1136 PARTIAL entries. All classifications remain HISTORICAL_SOURCE_ONLY.
+- Exact-head Lean CI is pending. The preceding repository head passed both Lean formalisation and deployment workflows; this increment will be accepted only after the exact-head checks pass.
