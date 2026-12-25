@@ -706,3 +706,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 79 Court-referral theorem had one excess conjunction projection; corrected to apply the implication directly. Code `41a70add51a88028091a88e8aea0a68db57c73d1`; exact-head CI pending.
+
+
+- Whole-project CI found a section 79 nested-projection error in `section79_constitutional_court_referral_requires_reconsideration`. Replaced it with explicit conjunction destructuring and the corresponding referral implication. Corrective commit `7ebd41fb7a0448b59e306904e3f999291cab42f1`; exact-head CI pending.
