@@ -8843,12 +8843,57 @@ structure ActCommencement where
   assentedAndSigned : Prop
   published : Prop
   publishedPromptly : Prop
+  publicationDate : Nat
+  commencementDate : Nat
   takesEffectOnPublication : Prop
   commencementDateDeterminedByAct : Prop
+  dateDeterminedByAct : Nat
 
 def ActCommencement.effective (a : ActCommencement) : Prop :=
   a.assentedAndSigned ∧ a.published ∧ a.publishedPromptly ∧
-  (a.takesEffectOnPublication ∨ a.commencementDateDeterminedByAct)
+  ((a.takesEffectOnPublication ∧
+      a.commencementDate = a.publicationDate) ∨
+    (a.commencementDateDeterminedByAct ∧
+      a.commencementDate = a.dateDeterminedByAct))
+
+theorem section81_commencement_date_is_publication_or_act_date
+    (a : ActCommencement) (h : a.effective) :
+    (a.takesEffectOnPublication ∧ a.commencementDate = a.publicationDate) ∨
+      (a.commencementDateDeterminedByAct ∧
+        a.commencementDate = a.dateDeterminedByAct) :=
+  h.2.2.2
+
+def section81_unrelated_commencement_date_countermodel :
+    ActCommencement where
+  assentedAndSigned := True
+  published := True
+  publishedPromptly := True
+  publicationDate := 100
+  commencementDate := 101
+  takesEffectOnPublication := True
+  commencementDateDeterminedByAct := False
+  dateDeterminedByAct := 200
+
+theorem section81_unrelated_commencement_date_is_invalid :
+    ¬ section81_unrelated_commencement_date_countermodel.effective := by
+  simp [ActCommencement.effective,
+    section81_unrelated_commencement_date_countermodel]
+
+def section81_act_determined_commencement_witness :
+    ActCommencement where
+  assentedAndSigned := True
+  published := True
+  publishedPromptly := True
+  publicationDate := 100
+  commencementDate := 200
+  takesEffectOnPublication := False
+  commencementDateDeterminedByAct := True
+  dateDeterminedByAct := 200
+
+theorem section81_act_determined_commencement_is_valid :
+    section81_act_determined_commencement_witness.effective := by
+  simp [ActCommencement.effective,
+    section81_act_determined_commencement_witness]
 
 /-- Section 82: the signed copy of an Act is conclusive evidence of its
 provisions and, after publication, must be entrusted to the Constitutional
