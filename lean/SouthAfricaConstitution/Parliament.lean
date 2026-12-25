@@ -2280,6 +2280,37 @@ theorem section63_1_non_exercise_of_discretion_is_compliant :
   simp [Section63SittingSchedule.valid,
     section63_1_no_schedule_determination_countermodel]
 
+/-- Positive witness: the Council exercises two of its three calendar powers,
+while all three remain permissive and separately authorised. -/
+def section63_1_sitting_schedule_exercise_witness : Section63SittingSchedule where
+  councilMayDetermineSittingTimes := True
+  councilMayDetermineSittingDurations := True
+  councilMayDetermineRecessPeriods := True
+  councilActuallyDeterminesSittingTimes := True
+  councilActuallyDeterminesSittingDurations := False
+  councilActuallyDeterminesRecessPeriods := True
+
+theorem section63_1_authorised_schedule_exercise_is_valid :
+    section63_1_sitting_schedule_exercise_witness.valid := by
+  simp [Section63SittingSchedule.valid,
+    section63_1_sitting_schedule_exercise_witness]
+
+/-- Countermodel: actual determination cannot exceed the authority granted
+for each distinct calendar subject. -/
+def section63_1_unauthorised_calendar_exercise_countermodel :
+    Section63SittingSchedule where
+  councilMayDetermineSittingTimes := False
+  councilMayDetermineSittingDurations := True
+  councilMayDetermineRecessPeriods := True
+  councilActuallyDeterminesSittingTimes := True
+  councilActuallyDeterminesSittingDurations := False
+  councilActuallyDeterminesRecessPeriods := False
+
+theorem section63_1_unauthorised_calendar_exercise_is_invalid :
+    ¬ section63_1_unauthorised_calendar_exercise_countermodel.valid := by
+  simp [Section63SittingSchedule.valid,
+    section63_1_unauthorised_calendar_exercise_countermodel]
+
 /-- Section 63(3) applies to every sitting outside the seat of Parliament:
 at least one of public interest, security or convenience must ground it,
 and it must also be provided for in the Council's rules and orders. -/
@@ -2337,6 +2368,21 @@ theorem section63_3_offsite_without_rule_is_noncompliant :
   intro h
   have hSitting := h () True.intro
   exact hSitting.2
+
+/-- Positive witness: a universally modelled off-seat sitting has a listed
+ground and is provided for in Council rules and orders. -/
+def section63_3_compliant_offsite_sitting_witness :
+    Section63UniversalOffsiteSitting Unit where
+  outsideParliamentSeat := fun _ => True
+  publicInterestGround := fun _ => True
+  securityGround := fun _ => False
+  convenienceGround := fun _ => False
+  providedForInCouncilRulesAndOrders := fun _ => True
+
+theorem section63_3_compliant_offsite_sitting_is_valid :
+    section63_3_compliant_offsite_sitting_witness.compliant := by
+  intro sitting hoffsite
+  exact ⟨Or.inl True.intro, True.intro⟩
 
 /-- Section 64(1): the Council elects one Chairperson and two Deputy
 Chairpersons from among its delegates. -/
@@ -2840,6 +2886,34 @@ theorem section63_2_non_exercise_of_summoning_power_is_compliant :
     section63_2_no_extraordinary_sitting_countermodel.valid := by
   simp [Section63ExtraordinarySitting.valid,
     section63_2_no_extraordinary_sitting_countermodel]
+
+/-- Positive witness: an extraordinary sitting is summoned by the President
+for special business, with the constitutional timing permission preserved. -/
+def section63_2_presidential_extraordinary_sitting_witness :
+    Section63ExtraordinarySitting where
+  extraordinarySittingSummoned := True
+  summonedByPresident := True
+  mayBeSummonedAtAnyTime := True
+  specialBusiness := True
+
+theorem section63_2_presidential_extraordinary_sitting_is_valid :
+    section63_2_presidential_extraordinary_sitting_witness.valid := by
+  simp [Section63ExtraordinarySitting.valid,
+    section63_2_presidential_extraordinary_sitting_witness]
+
+/-- Countermodel: an extraordinary sitting outside presidential authority
+or unrelated to special business does not satisfy section 63(2). -/
+def section63_2_non_presidential_summoning_countermodel :
+    Section63ExtraordinarySitting where
+  extraordinarySittingSummoned := True
+  summonedByPresident := False
+  mayBeSummonedAtAnyTime := True
+  specialBusiness := True
+
+theorem section63_2_non_presidential_summoning_is_invalid :
+    ¬ section63_2_non_presidential_summoning_countermodel.valid := by
+  simp [Section63ExtraordinarySitting.valid,
+    section63_2_non_presidential_summoning_countermodel]
 
 theorem section63_3_offsite_sitting_requires_ground_and_rules
     (s : Section63OffsiteSitting) (h : s.valid)
