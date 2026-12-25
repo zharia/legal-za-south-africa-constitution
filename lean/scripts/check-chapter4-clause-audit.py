@@ -141,7 +141,7 @@ def main() -> None:
             fail(f"line {line}: source range outside en/04.md")
         if row["source_file"] != "en/04.md":
             fail(f"line {line}: unexpected source file")
-        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49", "50", "51", "53", "58", "63"} or (row["section"] == "64" and row["clause_path"] in {"6", "7"}) or (row["section"] == "65" and row["clause_path"] in {"1", "1.1", "1.2", "2"}) or (row["section"] == "66" and row["clause_path"] in {"1", "2"}) or (row["section"] == "68" and row["clause_path"] in {"1.1", "1.2"}) or (row["section"] == "69" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"}) or (row["section"] == "70" and row["clause_path"] in {"1.1", "1.2", "2.1", "2.2", "2.3"}) or (row["section"] == "52" and row["clause_path"] in {"1", "2", "3", "4", "5"}) or (row["section"] == "55" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.2.1", "2.2.2"}) or (row["section"] == "56" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"}) or (row["section"] == "57" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.3", "2.4"}) or (row["section"] == "59" and row["clause_path"] in {"1", "1.1", "1.2", "1.2.1", "1.2.2", "2"}) or (row["section"] == "60" and row["clause_path"] in {"1", "2", "2.1", "2.1.1", "2.1.2", "2.2", "3"}) or (row["section"] == "61" and row["clause_path"] in {"1", "2.1", "2.1.1", "2.1.2", "3", "4"}) else "PARTIAL"
+        expected_class = "MODELLED" if row["section"] in {"42", "43", "44", "45", "46", "47", "49", "50", "51", "53", "58", "63"} or (row["section"] == "64" and row["clause_path"] in {"6", "7"}) or (row["section"] == "65" and row["clause_path"] in {"1", "1.1", "1.2", "2"}) or (row["section"] == "66" and row["clause_path"] in {"1", "2"}) or (row["section"] == "68" and row["clause_path"] in {"1.1", "1.2"}) or (row["section"] == "69" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"}) or (row["section"] == "70" and row["clause_path"] in {"1.1", "1.2", "2.1", "2.2", "2.3"}) or (row["section"] == "71" and row["clause_path"] == "1.1") or (row["section"] == "52" and row["clause_path"] in {"1", "2", "3", "4", "5"}) or (row["section"] == "55" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.2.1", "2.2.2"}) or (row["section"] == "56" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"}) or (row["section"] == "57" and row["clause_path"] in {"1", "1.1", "1.2", "2", "2.1", "2.2", "2.3", "2.4"}) or (row["section"] == "59" and row["clause_path"] in {"1", "1.1", "1.2", "1.2.1", "1.2.2", "2"}) or (row["section"] == "60" and row["clause_path"] in {"1", "2", "2.1", "2.1.1", "2.1.2", "2.2", "3"}) or (row["section"] == "61" and row["clause_path"] in {"1", "2.1", "2.1.1", "2.1.2", "3", "4"}) else "PARTIAL"
         if row["coverage_class"] != expected_class:
             fail(f"line {line}: Chapter 4 coverage class differs from the source-bounded model status")
         if row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
@@ -1321,6 +1321,20 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 42(6) must preserve mutually exclusive seat alternatives and both section 76 cross-references")
+        if row["section"] == "71" and row["clause_path"] == "1.1":
+            required = {
+                "Section71ProtectedPersons",
+                "Section71ProtectedPersons.protected",
+                "Section71UniversalPrivilege",
+                "Section71UniversalPrivilege.compliant",
+                "section71_1_every_protected_person_has_speech_freedom",
+                "section71_1_a_protected_person_speech_witness",
+                "section71_1_a_protected_person_speech_witness_is_compliant",
+                "section71_1_a_missing_speech_freedom_countermodel",
+                "section71_1_a_missing_speech_freedom_is_noncompliant",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 71(1)(a) must guard universal speech freedom, a positive protected-person witness and an omission countermodel")
         if row["section"] == "70" and row["clause_path"] == "1.1":
             required = {
                 "Section70InternalControlAuthority",
