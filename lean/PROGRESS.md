@@ -8326,3 +8326,10 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Added independent section 6(3)(b) countermodels: a municipality cannot omit resident-language usage consideration while retaining preferences, nor omit preferences while retaining usage.
 - Promoted the parent and both operative subclauses to MODELLED; synchronised Chapter 1 audit, canonical source register, queue, checker, global guard, generator and report.
 - Current inventory: 305 MODELLED / 1,315 PARTIAL / 80 UNASSESSED; 265 MODELLED / 1,314 PARTIAL numbered clauses; 1,314 numbered PARTIAL remediation entries. Chapter 1: 15 MODELLED / 9 PARTIAL. Exact-head CI pending.
+
+
+## Exact-head verification passed — section 6(3), 25 December 2026
+
+- Workflow [7129](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51790903504) passed on the exact head; all 37 Lean build targets completed.
+- Chapter 1 validated 24 records at 15 MODELLED / nine PARTIAL. Global coverage, report reproducibility, all other chapter/source/manifest/ontology/schedule guards and amendment replay passed.
+- The remediation queue contains exactly 1,314 numbered PARTIAL provisions and matches the audit inventory.
