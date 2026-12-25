@@ -1362,7 +1362,7 @@ def main() -> None:
                     "section45_1d_regulates_joint_rules_committee_business",
                     "section45_1d_regulates_mediation_committee_business",
                     "section45_1d_regulates_constitutional_review_committee_business",
-                    "section45_1d_regulates_paragraph_b_joint_committees_business",
+                    "section45_1d_regulates_paragraph_b_joint_committee_business",
                     "section45_1_d_joint_rules_business_must_be_regulated",
                     "section45_1_d_missing_joint_rules_regulation_countermodel",
                     "section45_1_d_mediation_business_must_be_regulated",
@@ -1388,7 +1388,7 @@ def main() -> None:
                     "section45_1_d_missing_review_regulation_countermodel",
                 },
                 "1.4.4": {
-                    "section45_1d_regulates_paragraph_b_joint_committees_business",
+                    "section45_1d_regulates_paragraph_b_joint_committee_business",
                     "section45_1_d_paragraph_b_business_must_be_regulated",
                     "section45_1_d_missing_paragraph_b_regulation_countermodel",
                 },
