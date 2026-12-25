@@ -1841,7 +1841,7 @@ theorem every_emergency_threat_category_is_listed :
 structure EmergencyDeclaration where
   authorisedByActOfParliament : Prop
   threatCategory : EmergencyThreat
-  nationLifeThreatened : Prop
+  nationLifeThreatenedBy : EmergencyThreat → Prop
   necessaryToRestorePeaceAndOrder : Prop
   effectiveProspectively : Prop
   durationDays : Nat
@@ -1850,9 +1850,18 @@ structure EmergencyDeclaration where
 necessity, prospective operation and the initial 21-day maximum are
 cumulative requirements. Extensions are modelled separately below. -/
 def EmergencyDeclaration.valid (e : EmergencyDeclaration) : Prop :=
-  e.authorisedByActOfParliament ∧ e.nationLifeThreatened ∧
+  e.authorisedByActOfParliament ∧
+  e.nationLifeThreatenedBy e.threatCategory ∧
   e.necessaryToRestorePeaceAndOrder ∧ e.effectiveProspectively ∧
   0 < e.durationDays ∧ e.durationDays ≤ initialEmergencyMaximumDays
+
+theorem valid_emergency_declaration_has_qualifying_threat
+    (e : EmergencyDeclaration) (h : e.valid) :
+    e.nationLifeThreatenedBy e.threatCategory := h.2.1
+
+theorem valid_emergency_declaration_requires_necessity
+    (e : EmergencyDeclaration) (h : e.valid) :
+    e.necessaryToRestorePeaceAndOrder := h.2.2.1
 
 theorem valid_emergency_declaration_is_prospective
     (e : EmergencyDeclaration) (h : e.valid) :
@@ -1987,7 +1996,7 @@ def section37_1_unauthorised_declaration_countermodel :
   declarationFor := fun _ =>
     { authorisedByActOfParliament := False
       threatCategory := .war
-      nationLifeThreatened := True
+      nationLifeThreatenedBy := fun _ => True
       necessaryToRestorePeaceAndOrder := True
       effectiveProspectively := True
       durationDays := 10 }
@@ -1997,6 +2006,60 @@ theorem section37_1_every_declaration_requires_parliamentary_act :
   simp [Section37UniversalEmergencyDeclarations.compliant,
     EmergencyDeclaration.valid,
     section37_1_unauthorised_declaration_countermodel]
+
+/-- A declaration must connect the selected statutory threat category to
+an actual threat to the life of the nation; a free-standing threat Boolean
+cannot satisfy section 37(1)(a). -/
+theorem section37_1_every_actual_declaration_has_qualifying_threat
+    {Event : Type}
+    (d : Section37UniversalEmergencyDeclarations Event)
+    (h : d.compliant) (event : Event) (ha : d.isActualDeclaration event) :
+    (d.declarationFor event).nationLifeThreatenedBy
+      (d.declarationFor event).threatCategory :=
+  valid_emergency_declaration_has_qualifying_threat _ (h event ha)
+
+/-- Every actual declaration must independently satisfy the necessity
+condition in section 37(1)(b). -/
+theorem section37_1_every_actual_declaration_is_necessary
+    {Event : Type}
+    (d : Section37UniversalEmergencyDeclarations Event)
+    (h : d.compliant) (event : Event) (ha : d.isActualDeclaration event) :
+    (d.declarationFor event).necessaryToRestorePeaceAndOrder :=
+  valid_emergency_declaration_requires_necessity _ (h event ha)
+
+def section37_1_unqualified_threat_countermodel :
+    Section37UniversalEmergencyDeclarations Unit where
+  isActualDeclaration := fun _ => True
+  declarationFor := fun _ =>
+    { authorisedByActOfParliament := True
+      threatCategory := .war
+      nationLifeThreatenedBy := fun _ => False
+      necessaryToRestorePeaceAndOrder := True
+      effectiveProspectively := True
+      durationDays := 10 }
+
+theorem section37_1_declaration_without_qualifying_national_threat_is_invalid :
+    ¬ section37_1_unqualified_threat_countermodel.compliant := by
+  simp [Section37UniversalEmergencyDeclarations.compliant,
+    EmergencyDeclaration.valid,
+    section37_1_unqualified_threat_countermodel]
+
+def section37_1_unnecessary_declaration_countermodel :
+    Section37UniversalEmergencyDeclarations Unit where
+  isActualDeclaration := fun _ => True
+  declarationFor := fun _ =>
+    { authorisedByActOfParliament := True
+      threatCategory := .war
+      nationLifeThreatenedBy := fun _ => True
+      necessaryToRestorePeaceAndOrder := False
+      effectiveProspectively := True
+      durationDays := 10 }
+
+theorem section37_1_declaration_without_necessity_is_invalid :
+    ¬ section37_1_unnecessary_declaration_countermodel.compliant := by
+  simp [Section37UniversalEmergencyDeclarations.compliant,
+    EmergencyDeclaration.valid,
+    section37_1_unnecessary_declaration_countermodel]
 
 /-- Universal section 37(2)(b) scope: every actual Assembly extension
 must satisfy the duration, debate, resolution and voting requirements. -/
@@ -2024,7 +2087,7 @@ def section37_2_first_extension_without_majority_countermodel :
     { underlyingDeclaration :=
         { authorisedByActOfParliament := True
           threatCategory := .war
-          nationLifeThreatened := True
+          nationLifeThreatenedBy := fun _ => True
           necessaryToRestorePeaceAndOrder := True
           effectiveProspectively := True
           durationDays := 21 }
