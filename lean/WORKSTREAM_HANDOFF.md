@@ -1155,3 +1155,12 @@ The live head at the time of this audit was `3eba7c6fb42a034554375b5bc8ee49b40d6
 Correct baseline: 1,700 clause/text records = 306 MODELLED, 1,314 PARTIAL, 80 UNASSESSED. Numbered clauses = 266 MODELLED / 1,313 PARTIAL. Standalone unnumbered records = 40 MODELLED / one PARTIAL / 80 UNASSESSED. Chapter 1 = 16/8; Chapter 2 = 226/13; Chapters 3–13 = 1,292 PARTIAL; Chapter 14 = 24 MODELLED. All classifications remain HISTORICAL_SOURCE_ONLY.
 
 **Next task: section 6(5), then continue canonical order.** Its duty model and omission witnesses already exist, but it remains PARTIAL pending the source/amendment/commencement reconciliation. Do not infer the commencement date from the proclamation signature or Gazette publication without resolving the legal effect. The full formalisation remains open: 1,313 numbered PARTIAL clauses, one PARTIAL standalone unnumbered span, amendment-to-declaration concordance, schedules/annexures, current-law reconciliation, precedent integration and independent legal review remain.
+
+
+## Verified milestone — Chapter 3, 25 December 2026
+
+Exact-head workflow [7154](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51793430541) passed all 37 Lean build targets, all fourteen chapter audits, coverage-report reproducibility and remediation-queue parity. Chapter 3's 22 numbered records are now MODELLED at source-bounded scope. Section 41(2) has three separate statutory-subject/source omission countermodels; section 41(3) has independent settlement-effort and remedy-exhaustion countermodels.
+
+Current inventory: 1,700 records = 328 MODELLED / 1,292 PARTIAL / 80 UNASSESSED. Numbered clauses = 288 MODELLED / 1,291 PARTIAL. Standalone unnumbered = 40 MODELLED / one PARTIAL / 80 UNASSESSED. Chapter 1 16/8; Chapter 2 226/13; Chapter 3 22 MODELLED; Chapters 4–13 1,270 PARTIAL; Chapter 14 24 MODELLED. All classifications remain HISTORICAL_SOURCE_ONLY.
+
+Next canonical-order tranche: Chapter 4 (sections 42–82), beginning with a source-to-declaration audit and clause-specific formalisation. The Constitution remains incomplete.
