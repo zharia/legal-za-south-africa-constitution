@@ -12,11 +12,11 @@ clause	1	1.4	en/01.md	23	23	SouthAfricaConstitution.lean	SOURCE_SPAN_REVIEWED	MO
 section	2		en/01.md	25	29	SouthAfricaConstitution.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; Supremacy of Constitution	2
 clause	2	text	en/01.md	28	28	SouthAfricaConstitution.lean	MODEL_SCOPE_RECONCILED	MODELLED	NOT_A_CURRENT_LAW_AUDIT	This Constitution is the supreme law of the Republic; law or conduct inconsistent with it is invalid, and the obligations imposed by it must be fulfilled.	2
 section	3		en/01.md	30	37	SouthAfricaConstitution.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; Citizenship	3
-clause	3	1	en/01.md	32	32	SouthAfricaConstitution.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	There is a common South African citizenship.	3
-clause	3	2	en/01.md	33	33	SouthAfricaConstitution.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	All citizens are–	3
-clause	3	2.1	en/01.md	34	34	SouthAfricaConstitution.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	equally entitled to the rights, privileges and benefits of citizenship; and	3
-clause	3	2.2	en/01.md	35	35	SouthAfricaConstitution.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	equally subject to the duties and responsibilities of citizenship.	3
-clause	3	3	en/01.md	36	36	SouthAfricaConstitution.lean	SOURCE_SPAN_REVIEWED	PARTIAL	HISTORICAL_SOURCE_ONLY	National legislation must provide for the acquisition, loss and restoration of citizenship.	3
+clause	3	1	en/01.md	32	32	SouthAfricaConstitution.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	There is a common South African citizenship.	3
+clause	3	2	en/01.md	33	33	SouthAfricaConstitution.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	All citizens are–	3
+clause	3	2.1	en/01.md	34	34	SouthAfricaConstitution.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	equally entitled to the rights, privileges and benefits of citizenship; and	3
+clause	3	2.2	en/01.md	35	35	SouthAfricaConstitution.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	equally subject to the duties and responsibilities of citizenship.	3
+clause	3	3	en/01.md	36	36	SouthAfricaConstitution.lean	SOURCE_SPAN_REVIEWED	MODELLED	HISTORICAL_SOURCE_ONLY	National legislation must provide for the acquisition, loss and restoration of citizenship.	3
 section	4		en/01.md	38	41	SouthAfricaConstitution.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; National anthem	4
 clause	4	text	en/01.md	40	40	SouthAfricaConstitution.lean	MODEL_SCOPE_RECONCILED	MODELLED	NOT_A_CURRENT_LAW_AUDIT	The national anthem of the Republic is determined by the President by proclamation.	4
 section	5		en/01.md	42	45	SouthAfricaConstitution.lean	HEADING_LOCATED_UNASSESSED	UNASSESSED	NOT_A_CURRENT_LAW_AUDIT	NO_NOTE_DETECTED; National flag	5
