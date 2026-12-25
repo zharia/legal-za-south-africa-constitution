@@ -8679,3 +8679,6 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Updated the Chapter 4 clause audit, source coverage register, remediation queue, exact-declaration guards, global semantic guard, coverage generator and report.
 - Expected inventory: Chapter 4 134 MODELLED / 186 PARTIAL across 320 numbered clauses; global 462 MODELLED / 1,158 PARTIAL / 80 UNASSESSED across 1,700 clause/text records. Remediation queue currently has 1157 entries before the next CI parity check.
 - All classifications remain HISTORICAL_SOURCE_ONLY. Actual sitting decisions, grounds, rules/orders, legal interpretation, precedent and factual application remain external. Exact-head CI pending.
+
+
+- First section 63 CI attempt: Lean compilation succeeded, but the Chapter 4 audit's expected-class guard had not yet been extended to include section 63. Added section 63 to the guard's MODELLED set. The audit classifications and global counts were already synchronised; rerun exact-head CI.
