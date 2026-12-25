@@ -646,3 +646,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 37(6)(a)–(h): added clause-specific projections for each safeguard, with section 37(6)(f) universal repeated-review access separately modelled. Eight audit/queue rows and Chapter 2 checker now enforce the individual anchors. Code `40b940b46250621dc12a2bfc564efe1b2b2ae2f5`; audit `b24e8a9bf2dd20f6aa2b34067c00c37e3959fb38`; queue `c668e97156c6688c06a21dc3968cf1c15d3fe0d9`; checker `660f8097ac49746879cb8ca41f22ebe92f57ad6f`. Exact-head CI pending.
+
+
+- Section 37(6)(a)–(h) passed exact-head whole-project Lean CI on `660f8097ac49746879cb8ca41f22ebe92f57ad6f` (run `51695143266`), including clause-specific projections for each safeguard and universal repeated-review access under (f).
