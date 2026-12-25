@@ -8756,3 +8756,14 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 
 
 - Section 67 unnumbered operative text received a positive necessity-qualified participation witness and a separate non-voting countermodel. Its audit row and exact-declaration guard now reference these proofs. It deliberately remains PARTIAL as an unnumbered source record under the repository's global unnumbered-span policy; it is not counted as one of the 320 numbered Chapter 4 clauses.
+
+
+## 25 December 2026 — Section 68(1)(a)–(b), NCOP legislative powers
+
+- Added a positive witness for all five section 68(1)(a) powers: consider, pass, amend, propose amendments to and reject.
+- Added five independent countermodels, each rejecting omission of one of those powers. The existing exercise model continues to distinguish permissive authority from an obligation to exercise every power.
+- Added separate positive witnesses for Schedule 4 legislation and other section 76(3) legislation under section 68(1)(b).
+- Added independent money-Bill countermodels rejecting initiation and preparation, preserving the exclusion across both routes.
+- Promoted sections 68(1)(a) and (b) to MODELLED; updated audit, source coverage, remediation queue, declaration/classification guards, global baseline, coverage generator and report.
+- Expected totals: Chapter 4 144 MODELLED / 176 PARTIAL; global 472 MODELLED / 1,148 PARTIAL / 80 UNASSESSED; 1147 PARTIAL remediation entries. Exact-head CI pending.
+- Section 67's unnumbered participation text also received positive necessity-qualified and non-voting witnesses; it remains PARTIAL as required by the separate unnumbered-span classification policy. All statuses remain HISTORICAL_SOURCE_ONLY.
