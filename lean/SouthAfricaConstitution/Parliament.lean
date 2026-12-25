@@ -9054,7 +9054,10 @@ theorem section81_effective_act_requires_assent_and_publication
 
 theorem section81_effective_act_uses_one_commencement_alternative
     (a : ActCommencement) (h : a.effective) :
-    a.takesEffectOnPublication ∨ a.commencementDateDeterminedByAct := h.2.2.2
+    a.takesEffectOnPublication ∨ a.commencementDateDeterminedByAct := by
+  rcases h.2.2.2 with hPublication | hAct
+  · exact Or.inl hPublication.1
+  · exact Or.inr hAct.1
 
 theorem section81_effective_act_requires_prompt_publication
     (a : ActCommencement) (h : a.effective) :
