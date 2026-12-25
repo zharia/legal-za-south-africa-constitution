@@ -1232,3 +1232,10 @@ Expected baseline: 391 MODELLED / 1,229 PARTIAL / 80 UNASSESSED overall; 351 MOD
 Section 49's four numbered records are MODELLED at source-bounded scope. Exact-head workflow [7245](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51807726855) passed all 37 Lean targets, all chapter audits, Chapter 4's 320-row audit, coverage-report reproducibility and exact queue parity (1,228 PARTIAL).
 
 Section 50 is active. The model now includes a positive majority-after-three-years witness, a mandatory-dissolution omission countermodel, and a refined elapsed-time clock for the Acting President's 30-day vacancy trigger, with 29/30-day boundaries and an omission countermodel. A composite structure preserves the two routes separately. Workflow [7247](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51807893313) is pending. Keep all six section 50 audit records PARTIAL until the build passes and the audit machinery is updated.
+
+
+## Section 50 — refined temporal conditions
+
+The initial subsection (1)/(2) source models and their integrated parent passed all 37 Lean targets in workflow [7247](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51807893313). The model has since been strengthened with a numeric years-since-election clock (exactly three years versus two years), and a countermodel proving the subsection (2) vacancy is independently necessary even where the 30-day election failure exists. The 30-day clock distinguishes day 29 from day 30 and rejects omission of the Acting President's duty.
+
+Workflow [7250](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51808092866) is pending for the refined additions. Keep the six section 50 audit records PARTIAL until it passes and all audit/coverage artifacts are reconciled.
