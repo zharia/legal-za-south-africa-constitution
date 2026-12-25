@@ -258,6 +258,9 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 38 must connect grounded standing, competent court and appropriate case-specific relief")
+        if row["section"] == "38" and row["clause_path"] in {"1.1", "1.2", "1.3", "1.4", "1.5"}:
+            if "section38_each_standing_basis_can_support_approach_when_established" not in declarations:
+                fail(f"line {number}: each section 38 standing basis must have a positive capacity witness")
         if row["section"] == "38" and row["clause_path"] == "1.1":
             required = {
                 "Section38GroundedEnforcementClaim",
