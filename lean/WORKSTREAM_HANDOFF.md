@@ -1274,3 +1274,10 @@ Current expected baseline: 404 MODELLED / 1,216 PARTIAL / 80 UNASSESSED overall;
 
 
 The first section 52 CI attempt found that `norm_num` was unavailable in the module. The two fixed arithmetic witnesses now use `simp` over their concrete definitions; the threshold conditions remain unchanged. Rerun exact-head CI.
+
+
+## Verified milestone — Section 52
+
+Exact-head workflow [7294](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51811725994) passed all 37 Lean targets, source/chapter/amendment/schedule guards, coverage-report reproducibility and queue parity. Current inventory: 404 MODELLED / 1,216 PARTIAL / 80 UNASSESSED overall; 340 MODELLED / 1,239 PARTIAL numbered; Chapter 4 76 MODELLED / 244 PARTIAL across 320 numbered clauses; 1,215 PARTIAL queue entries. Section 52(3) remains PARTIAL pending detailed Schedule 3 Part A formalisation. All remain HISTORICAL_SOURCE_ONLY.
+
+The validation log's informational Chapter 4 count was stale (72/248); corrected it to 76/244. Continue with section 53.
