@@ -82,7 +82,7 @@ def main() -> None:
                 or (row["section"] == "14" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4"})
                 or (row["section"] == "15" and row["clause_path"] in {"1", "2", "2.1", "2.2", "2.3", "3", "3.1", "3.1.1", "3.1.2", "3.2"})
                 or (row["section"] == "16" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "1.4", "2", "2.1", "2.2", "2.3"})
-                or (row["section"] == "19" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "2", "3", "3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7", "3.8", "3.9", "3.10"})
+                or (row["section"] == "19" and row["clause_path"] in {"1", "1.1", "1.2", "1.3", "2", "3", "3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7", "3.8", "3.9", "3.10", "3.11"})
                 or (row["section"] == "21" and row["clause_path"] in {"1", "2", "3", "4"})
                 or (row["section"] == "37" and row["clause_path"] in {"1", "1.1", "1.2", "2.1", "2.2", "3", "3.1", "3.2", "3.3", "4.1", "4.2.1", "4.2.2", "4.2.3", "5.1", "5.2", "5.3", "6", "8"})
                 or (row["section"] == "38" and row["clause_path"] == "1")
@@ -1232,6 +1232,19 @@ def main() -> None:
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {number}: section 35(3)(l) must prohibit retroactive conviction")
+        if row["section"] == "35" and row["clause_path"] == "3.11":
+            required = {
+                "Section35AccusedTrialLanguage",
+                "Section35AccusedTrialLanguage.compliant",
+                "section35_3_k_every_accused_receives_understood_language_or_interpretation",
+                "section35_3_k_no_interpretation_when_needed_countermodel",
+                "section35_3_k_interpretation_is_required_when_not_practicable",
+                "section35_3_k_understood_language_boundary_witness",
+                "section35_3_k_understood_language_boundary_witness_is_compliant",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {number}: section 35(3)(k) must preserve both language alternatives and their boundary")
+
         if row["section"] == "35" and row["clause_path"] == "3.10":
             required = {
                 "Section35AccusedSelfIncrimination",
@@ -1367,7 +1380,7 @@ def main() -> None:
             fail(f"line {number}: must disclose clause-specific semantic gap")
     if seen != set(index_by_span):
         fail("audit does not cover the exact Chapter 2 source-index set")
-    print("Validated all 239 Chapter 2 source records: 196 MODELLED, 43 PARTIAL; all HISTORICAL_SOURCE_ONLY.")
+    print("Validated all 239 Chapter 2 source records: 197 MODELLED, 42 PARTIAL; all HISTORICAL_SOURCE_ONLY.")
 
 
 if __name__ == "__main__":
