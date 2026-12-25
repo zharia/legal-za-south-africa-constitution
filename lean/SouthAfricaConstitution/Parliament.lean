@@ -9599,7 +9599,7 @@ theorem section70_1_b_omitting_public_involvement_is_noncompliant :
          regardTransparency := True
          regardPublicInvolvement := False } : Section70RuleMakingAuthority).compliant := by
   intro h
-  exact h.2 True.intro |>.2.2.2.2.1.elim
+  exact h.2 True.intro |>.2.2.2.2.elim
 
 /-- Section 70(1)(a): authority to determine and control each of
 internal arrangements, proceedings and procedures is represented
