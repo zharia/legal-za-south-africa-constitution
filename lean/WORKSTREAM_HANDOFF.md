@@ -1173,3 +1173,14 @@ Exact-head workflow [7171](https://github.com/zharia/legal-za-south-africa-const
 Current baseline: 1,700 records = 340 MODELLED / 1,280 PARTIAL / 80 UNASSESSED; numbered = 300 MODELLED / 1,279 PARTIAL; standalone unnumbered = 40 MODELLED / one PARTIAL / 80 UNASSESSED. Chapter 4 = 12 MODELLED / 308 PARTIAL. All remain HISTORICAL_SOURCE_ONLY.
 
 Next Chapter 4 task: section 44 and its national legislative powers, Schedule 5 intervention grounds, Schedule 4 incidental legislation and constitutional limits.
+
+
+## Verified milestone — Sections 44–45, 25 December 2026
+
+Exact-head workflow [7197](https://github.com/zharia/legal-za-south-africa-constitution/actions/runs/51800583922) passed on `82aa76e27b6a017494fa8b29b77b9a979765e06d`. All 37 Lean targets, fourteen chapter audits, source/amendment/schedule/ontology/dependency/unnumbered-text guards, coverage-report reproducibility and exact remediation-queue parity passed.
+
+Sections 42–45 are now MODELLED across 39 of Chapter 4's 320 numbered records; 281 remain PARTIAL. Section 44 covers all 17 numbered records. Section 45 covers its ten numbered records with an integrated parent/paragraph model, omission countermodels for the mandate and all child duties, and separate privilege-parity countermodels for all three named participant classes. An unused legacy section 45 aggregate that imposed an unsupported equal-membership condition has been removed.
+
+Current baseline: 1,700 clause/text records = 367 MODELLED / 1,253 PARTIAL / 80 UNASSESSED; 1,579 numbered = 327 MODELLED / 1,252 PARTIAL; standalone unnumbered = 40 MODELLED / one PARTIAL / 80 UNASSESSED. All statuses remain HISTORICAL_SOURCE_ONLY.
+
+Next work: section 46. Its existing model captures the 350–400 membership range, electoral-system requirements and statutory formula, but the six audit records remain PARTIAL pending stronger omission and boundary witnesses. Continue in canonical order.
