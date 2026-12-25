@@ -7629,3 +7629,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 
 - Exact-head CI reached the Chapter 4 audit and found that the new queue/audit/checker referred to a qualified structure-field name that does not exist as a standalone Lean declaration. The field itself exists and is used in the model; corrected the audit/checker anchor to the actual field identifier, without changing the formal rule.
 - Audit `e2471daae4606cbe025510adf516f49bcb01f3ed`; queue `ec9dd9411e65a35cc25e3feb45a224993f3c6172`; checker `4b2f2629e15996ddb7ad8dcd9a484876ddaf2f5a`. Exact-head CI pending.
+
+
+## Section 76 audit metadata — structure field is not a top-level declaration
+
+- CI exposed a false-negative in the declaration inventory: the audit listed `nationalAssemblyRepassesOriginalBillWithTwoThirds` as though it were a standalone Lean declaration. It is a field of `Section76BillMediation`, used by the structure's `alternativeVersionFallback` and `outcomeRule` definitions. Removed the field-name-only entries from the audit and remediation queue, and adjusted the checker to require the owning structure/derived rule rather than a nonexistent top-level declaration.
+- Audit `afb7a8198cf5fc39b58ece4613b7c71c73307640`; queue `9d143765c51e1280b53d407bb29ccd0660c68d5a`; checker `2084ebe78cb01345231612ba5dc1c6849abec768`. Exact-head CI pending.
