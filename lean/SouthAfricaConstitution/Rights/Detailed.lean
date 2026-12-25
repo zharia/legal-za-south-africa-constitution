@@ -8134,6 +8134,22 @@ theorem section35_3_l_retroactive_conviction_is_prohibited :
   simp [Section35RetroactiveOffenceProtection.compliant,
     section35_3_l_retroactive_conviction_countermodel]
 
+
+/-- A conviction is not barred by section 35(3)(l) merely because the
+prohibition is engaged: this witness has an offence under national law
+at the time of the conduct. -/
+def section35_3_l_offence_at_time_boundary_witness :
+    Section35RetroactiveOffenceProtection Unit Unit where
+  accusedOf := fun _ _ => True
+  nationalOffenceAtTimeOfConduct := fun _ => True
+  internationalOffenceAtTimeOfConduct := fun _ => False
+  convictedOf := fun _ _ => True
+
+theorem section35_3_l_offence_at_time_boundary_witness_is_compliant :
+    section35_3_l_offence_at_time_boundary_witness.compliant := by
+  simp [Section35RetroactiveOffenceProtection.compliant,
+    section35_3_l_offence_at_time_boundary_witness]
+
 /-- Section 35(3)(m): a person may not be tried again for an offence
 concerning an act or omission for which they were previously acquitted
 or convicted. -/
@@ -8179,6 +8195,20 @@ theorem section35_3_m_retrial_after_conviction_is_prohibited :
   simp [Section35DoubleJeopardy.compliant,
     section35_3_m_retrial_after_conviction_countermodel]
 
+
+/-- Without a prior acquittal or conviction for the conduct, this
+particular double-jeopardy prohibition is not triggered. -/
+def section35_3_m_no_prior_adjudication_boundary_witness :
+    Section35DoubleJeopardy Unit Unit where
+  previouslyAcquittedFor := fun _ _ => False
+  previouslyConvictedFor := fun _ _ => False
+  triedAgainForOffenceConcerning := fun _ _ => True
+
+theorem section35_3_m_no_prior_adjudication_boundary_witness_is_compliant :
+    section35_3_m_no_prior_adjudication_boundary_witness.compliant := by
+  simp [Section35DoubleJeopardy.compliant,
+    section35_3_m_no_prior_adjudication_boundary_witness]
+
 /-- Section 35(3)(n): where the prescribed punishment changes between
 commission and sentencing, the punishment imposed must be the least severe
 of those prescribed at the two times. The severity ordering is an explicit
@@ -8220,6 +8250,22 @@ theorem section35_3_n_more_severe_changed_punishment_is_noncompliant :
   simp [Section35LeastSeverePunishment.compliant,
     section35_3_n_more_severe_punishment_countermodel]
 
+
+/-- If the prescribed punishment has not changed, subsection (3)(n)'s
+least-severe-of-two-times condition is not triggered. -/
+def section35_3_n_unchanged_punishment_boundary_witness :
+    Section35LeastSeverePunishment Nat where
+  prescribedAtCommission := 2
+  prescribedAtSentencing := 2
+  punishmentChanged := False
+  noMoreSevereThan := fun a b => a ≤ b
+  imposedPunishment := 2
+
+theorem section35_3_n_unchanged_punishment_boundary_witness_is_compliant :
+    section35_3_n_unchanged_punishment_boundary_witness.compliant := by
+  simp [Section35LeastSeverePunishment.compliant,
+    section35_3_n_unchanged_punishment_boundary_witness]
+
 /-- Section 35(3)(o): every accused person has a right of appeal
 to, or review by, a higher court. -/
 structure Section35AccusedHigherCourtReview (Person : Type) where
@@ -8250,6 +8296,20 @@ theorem section35_3_o_higher_court_route_is_required :
     ¬ section35_3_o_no_higher_court_route_countermodel.compliant := by
   simp [Section35AccusedHigherCourtReview.compliant,
     section35_3_o_no_higher_court_route_countermodel]
+
+
+/-- The constitutional route is disjunctive: review by a higher court
+suffices even where an appeal route is not available. -/
+def section35_3_o_review_only_boundary_witness :
+    Section35AccusedHigherCourtReview Unit where
+  accused := fun _ => True
+  mayAppealToHigherCourt := fun _ => False
+  mayBeReviewedByHigherCourt := fun _ => True
+
+theorem section35_3_o_review_only_boundary_witness_is_compliant :
+    section35_3_o_review_only_boundary_witness.compliant := by
+  simp [Section35AccusedHigherCourtReview.compliant,
+    section35_3_o_review_only_boundary_witness]
 
 /-- Section 35(2)(f): the four specified classes of visitors. -/
 inductive DetaineeVisitor where
