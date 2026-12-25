@@ -1367,3 +1367,6 @@ Section 53 now passes its audit guard in the latest exact-head run. The next fai
 Section 53's Lean model and section-specific audit guard pass. The latest workflow completed the full Lean build and Chapter 4 audit (130 MODELLED / 190 PARTIAL across 320 numbered clauses); its only failure was that the checked-in coverage report did not match the generator output. The generator, report and stale Chapter 4 summary print have now been reconciled to 458 MODELLED / 1,162 PARTIAL / 80 UNASSESSED overall and 130/190 for Chapter 4. Section 54's existing unnumbered operative model is now described in the generated coverage narrative.
 
 Section 61(2) remains PARTIAL. Its audit row now references the existing record that paragraph (b) is absent from the pinned source; do not reconstruct it. Next exact-head CI must verify the report and this binding repair. Then continue the Schedule 3 Part A gap in section 52(3), and other Chapter 4 PARTIAL provisions. All classifications remain HISTORICAL_SOURCE_ONLY.
+
+
+The report generator and report body now agree on aggregate totals. A subsequent exact-head run isolated the last mismatch to two interpretation-footer lines, which still contained the previous 1,211/368 and Chapter 4 269/67 figures. Both were corrected to 1,162/458 and 190/130 respectively. Rerun exact-head CI.
