@@ -151,7 +151,7 @@ def main() -> None:
                 "1.1": {"parliament_every_house_is_listed"},
                 "1.2": {"parliament_every_house_is_listed"},
                 "2": {"ParliamentLegislativeParticipation.valid", "section42_2_requires_national_assembly_participation", "section42_2_requires_ncop_participation"},
-                "3": {"NationalAssemblyMandate.valid", "section42_3_represents_people", "section42_3_ensures_government_by_people", "section42_3_chooses_president", "section42_3_provides_national_public_forum", "section42_3_passes_legislation", "section42_3_scrutinises_and_oversees_executive"},
+                "3": {"NationalAssemblyMandate.valid", "section42_3_is_elected", "section42_3_represents_people", "section42_3_ensures_government_by_people", "section42_3_chooses_president", "section42_3_provides_national_public_forum", "section42_3_passes_legislation", "section42_3_scrutinises_and_oversees_executive"},
                 "4": {"NCOPMandate.valid", "section42_4_represents_provinces", "section42_4_provincial_interests_taken_into_account_nationally", "section42_4_participates_in_national_legislative_process", "section42_4_provides_forum_on_provincial_issues", "section42_4_listed_means_are_qualified_mainly"},
                 "5": {"PresidentialExtraordinarySummoning.valid", "section42_5_preserves_permissive_may", "section42_5_nonexercise_is_constitutionally_permitted"},
                 "6": {"ParliamentSeatDetermination.valid", "section42_6_cape_town_is_constitutional_seat", "section42_6_alternative_seat_route_requires_act_and_both_cross_references", "section42_6_alternative_seat_excludes_cape_town", "section42_6_conflicting_seat_is_not_valid"},
@@ -166,6 +166,12 @@ def main() -> None:
                 "section43_allocation_pairs_are_duplicate_free",
                 "section43_each_sphere_has_exactly_one_legislative_institution",
                 "section43_each_institution_is_vested_in_exactly_one_sphere",
+                "LegislativeCompetenceReference",
+                "section43_cross_reference_catalogue_has_three_entries",
+                "section43_national_authority_cross_reference_section44",
+                "section43_provincial_authority_cross_reference_section104",
+                "section43_local_authority_cross_reference_section156",
+                "section43_cross_reference_pairs_are_duplicate_free",
             }
             if not required.issubset(set(declarations)):
                 fail(f"line {line}: section 43 must prove the complete one-to-one sphere/institution allocation")
