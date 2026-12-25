@@ -1288,3 +1288,6 @@ The validation log's informational Chapter 4 count was stale (72/248); corrected
 All seven numbered section 53 records are now MODELLED at source-bounded scope. The model keeps Bill quorum (> half of all members), other-question quorum (at least one third), and majority of votes cast distinct, with constitutional exceptions retained. Exact boundary witnesses/countermodels cover 51/100, 34/100, 51/100 votes cast and the two-thirds deliberative-vote exception. The presiding member's deciding vote on a tie is separately tested; an actual deliberative vote is directly proved to satisfy the two-thirds exception.
 
 Current expected baseline: 411 MODELLED / 1,209 PARTIAL / 80 UNASSESSED overall; 347 MODELLED / 1,232 PARTIAL numbered; Chapter 4 83 MODELLED / 237 PARTIAL across 320 numbered clauses; 1,208 numbered PARTIAL remediation entries. Section 52(3) remains PARTIAL pending Schedule 3 Part A detail. All remain HISTORICAL_SOURCE_ONLY. Exact-head CI pending.
+
+
+The first section 53 build rejected `by decide` for four Prop-valued validity structures. Replaced those tactics with explicit `simp` proofs unfolding the corresponding validity predicate and concrete witness. No thresholds or assumptions were changed. Rerun exact-head CI.
