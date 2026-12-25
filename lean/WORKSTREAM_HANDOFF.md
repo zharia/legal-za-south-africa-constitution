@@ -1447,3 +1447,10 @@ CI follow-up: the five-of-nine witness initially left the finite list's `Nodup` 
 
 
 Section 65(2) is now promoted to MODELLED; the class guard has been corrected to include it. The exact five-of-nine section 65(1) proof uses kernel reduction (`decide`) after CI showed `norm_num` was unavailable. Current inventory: Chapter 4 138 MODELLED / 182 PARTIAL; global 466 MODELLED / 1,154 PARTIAL / 80 UNASSESSED; 1153 PARTIAL queue entries. Latest exact-head CI pending; HISTORICAL_SOURCE_ONLY remains unchanged.
+
+
+## Active tranche — Section 65(1)(a)–(b)
+
+The ordinary NCOP voting subsection has been decomposed into two separately MODELLED operative subclauses. Paragraph (a) covers nine distinct provincial votes cast through delegation heads; paragraph (b) computes the five-vote threshold with an exact five-of-nine witness and four-of-nine countermodel.
+
+Current inventory: Chapter 4 140 MODELLED / 180 PARTIAL; global 468 MODELLED / 1,152 PARTIAL / 80 UNASSESSED; 1151 PARTIAL remediation entries. Exact-head CI pending. All remain HISTORICAL_SOURCE_ONLY.
