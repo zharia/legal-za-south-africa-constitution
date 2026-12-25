@@ -8498,3 +8498,6 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Section 52(5): retained permissive modality and the compliant non-exercise witness.
 - Updated Chapter 4 audit/source register/queue, clause-specific guards, global guard, coverage generator and report. Expected inventory: 404 MODELLED / 1,216 PARTIAL / 80 UNASSESSED across 1,700 records; 340 MODELLED / 1,239 PARTIAL numbered clauses; Chapter 4 76 MODELLED / 244 PARTIAL across 320 numbered clauses; 1,215 PARTIAL remediation entries.
 - All remain HISTORICAL_SOURCE_ONLY. Schedule 3 Part A detail, election procedures, legal interpretation, precedent and factual application remain external. Exact-head CI is pending.
+
+
+- Verification correction for section 52: the first CI attempt found that `norm_num` is not available in this Lean module. Replaced the two concrete arithmetic witness proofs with the imported simplifier, which reduces the fixed natural-number propositions directly. No assumptions or thresholds changed; exact-head CI is pending.
