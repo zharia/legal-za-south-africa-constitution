@@ -407,6 +407,154 @@ theorem section46_formula_mismatch_is_not_compliant :
   have hMismatch : 401 = 400 := h.2.1
   exact (by decide : ¬ (401 = 400)) hMismatch
 
+
+/-!
+Section 46 clause-level omission and boundary witnesses. The electoral
+formula's content remains abstract because subsection (2) assigns its
+definition to an Act of Parliament.
+-/
+
+/-- Section 46(1) cannot omit the elected women-and-men membership condition. -/
+def section46_1_missing_elected_members_countermodel :
+    Section46NationalAssemblyComposition where
+  numberOfMembers := 350
+  womenAndMenElectedAsMembers := False
+  electoralSystemPrescribedByNationalLegislation := True
+  basedOnNationalCommonVotersRoll := True
+  minimumVotingAge := 18
+  generallyProportionalRepresentation := True
+
+theorem section46_1_elected_membership_is_required :
+    ¬ section46_1_missing_elected_members_countermodel.valid := by
+  intro h
+  exact h.2.2.1
+
+/-- The electoral system must be prescribed by national legislation. -/
+def section46_1_missing_prescribed_system_countermodel :
+    Section46NationalAssemblyComposition where
+  numberOfMembers := 350
+  womenAndMenElectedAsMembers := True
+  electoralSystemPrescribedByNationalLegislation := False
+  basedOnNationalCommonVotersRoll := True
+  minimumVotingAge := 18
+  generallyProportionalRepresentation := True
+
+theorem section46_1_prescribed_system_is_required :
+    ¬ section46_1_missing_prescribed_system_countermodel.valid := by
+  intro h
+  exact h.2.2.2.1
+
+/-- The electoral system must be based on the national common voters roll. -/
+def section46_1_wrong_voters_roll_countermodel :
+    Section46NationalAssemblyComposition where
+  numberOfMembers := 350
+  womenAndMenElectedAsMembers := True
+  electoralSystemPrescribedByNationalLegislation := True
+  basedOnNationalCommonVotersRoll := False
+  minimumVotingAge := 18
+  generallyProportionalRepresentation := True
+
+theorem section46_1_common_voters_roll_is_required :
+    ¬ section46_1_wrong_voters_roll_countermodel.valid := by
+  intro h
+  exact h.2.2.2.2.1
+
+/-- A voting age other than 18 fails the express subsection (1) condition. -/
+def section46_1_wrong_voting_age_countermodel :
+    Section46NationalAssemblyComposition where
+  numberOfMembers := 350
+  womenAndMenElectedAsMembers := True
+  electoralSystemPrescribedByNationalLegislation := True
+  basedOnNationalCommonVotersRoll := True
+  minimumVotingAge := 17
+  generallyProportionalRepresentation := True
+
+theorem section46_1_minimum_voting_age_must_be_18 :
+    ¬ section46_1_wrong_voting_age_countermodel.valid := by
+  intro h
+  exact (by decide : ¬ 17 = 18) h.2.2.2.2.2.1
+
+/-- The electoral system must result, in general, in proportional
+representation. -/
+def section46_1_nonproportional_system_countermodel :
+    Section46NationalAssemblyComposition where
+  numberOfMembers := 350
+  womenAndMenElectedAsMembers := True
+  electoralSystemPrescribedByNationalLegislation := True
+  basedOnNationalCommonVotersRoll := True
+  minimumVotingAge := 18
+  generallyProportionalRepresentation := False
+
+theorem section46_1_general_proportionality_is_required :
+    ¬ section46_1_nonproportional_system_countermodel.valid := by
+  intro h
+  exact h.2.2.2.2.2.2
+
+/-- The exact lower membership boundary is permitted. -/
+def section46_1_minimum_boundary_witness :
+    Section46NationalAssemblyComposition where
+  numberOfMembers := 350
+  womenAndMenElectedAsMembers := True
+  electoralSystemPrescribedByNationalLegislation := True
+  basedOnNationalCommonVotersRoll := True
+  minimumVotingAge := 18
+  generallyProportionalRepresentation := True
+
+theorem section46_1_minimum_boundary_is_valid :
+    section46_1_minimum_boundary_witness.valid := by
+  decide
+
+/-- The exact upper membership boundary is permitted. -/
+def section46_1_maximum_boundary_witness :
+    Section46NationalAssemblyComposition where
+  numberOfMembers := 400
+  womenAndMenElectedAsMembers := True
+  electoralSystemPrescribedByNationalLegislation := True
+  basedOnNationalCommonVotersRoll := True
+  minimumVotingAge := 18
+  generallyProportionalRepresentation := True
+
+theorem section46_1_maximum_boundary_is_valid :
+    section46_1_maximum_boundary_witness.valid := by
+  decide
+
+/-- An Act of Parliament cannot be omitted from the section 46(2) formula
+requirement. -/
+def section46_2_no_act_provided_formula_countermodel :
+    Section46MembershipDeterminationFormula where
+  actOfParliamentProvidesFormula := False
+  formulaDeterminesNumberOfAssemblyMembers := True
+
+theorem section46_2_act_provided_formula_is_required :
+    ¬ section46_2_no_act_provided_formula_countermodel.valid := by
+  intro h
+  exact h.1
+
+/-- A statutory formula that does not determine the Assembly's membership
+does not satisfy subsection (2). -/
+def section46_2_formula_does_not_determine_membership_countermodel :
+    Section46MembershipDeterminationFormula where
+  actOfParliamentProvidesFormula := True
+  formulaDeterminesNumberOfAssemblyMembers := False
+
+theorem section46_2_formula_must_determine_membership :
+    ¬ section46_2_formula_does_not_determine_membership_countermodel.valid := by
+  intro h
+  exact h.2
+
+/-- Integrated section 46 model: subsection (1)'s composition/electoral
+conditions and subsection (2)'s statutory-formula duty remain distinct. -/
+structure Section46Complete where
+  composition : Section46NationalAssemblyComposition
+  membershipFormula : Section46MembershipDeterminationFormula
+
+def Section46Complete.valid (c : Section46Complete) : Prop :=
+  c.composition.valid ∧ c.membershipFormula.valid
+
+theorem section46_parent_model_preserves_both_subsections
+    (c : Section46Complete) (h : c.valid) :
+    c.composition.valid ∧ c.membershipFormula.valid := h
+
 /-- Section 60: each province sends ten NCOP delegates, four special and six
 permanent. -/
 structure ProvincialDelegation where
