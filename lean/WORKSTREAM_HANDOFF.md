@@ -628,3 +628,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 35(5) now has a universal person/evidence model; the Bill of Rights violation plus either unfair trial or administration-of-justice detriment triggers exclusion. Separate negative countermodels test both grounds, and a boundary witness preserves the violation requirement. Checker now guards section 35(4) and 35(5). Code `07f380037b0a63473a95306c9e0cfce07aa03d0d`; audit `06dd504550a3b252a55b5dbc8431968633a521c3`; queue `0753f0afac78c968678a956655bc75f7cc46372f`; checker `4c3745e81e14be5183962b9164a75554310008e0`. Exact-head CI pending.
+
+
+- Section 35(3)(e)–(o), (4) and (5) passed exact-head whole-project Lean CI on `70e8094d0f5b03c688b444ed1050c4b1aa800fb8` (run `51693765161`). This includes universal models for trial presence, legal representation, State-funded counsel, presumption/silence, evidence rights, language, legality, double jeopardy, least-severe punishment, appeal/review, understood-language information and the two-ground exclusion rule. Audit/queue/checker are included in the verified head.
