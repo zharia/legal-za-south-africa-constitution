@@ -1492,3 +1492,10 @@ Current inventory: Chapter 4 145 MODELLED / 175 PARTIAL across 320 numbered clau
 Section 69(1) now models the Council/committee's summons, report, compulsion and receipt powers. Interested persons and institutions are distinct target classes; report powers cover persons and institutions; receipt covers all three submission kinds. Compulsion is bounded to an existing paragraph (a)/(b) requirement and a national-legislation or Council-rules/orders basis. Positive witnesses, independent omission countermodels and permissive non-exercise are included.
 
 Current inventory: Chapter 4 149 MODELLED / 171 PARTIAL across 320 numbered clauses; global 477 MODELLED / 1,143 PARTIAL / 80 UNASSESSED; remediation queue 1142. Exact-head CI pending. All statuses remain HISTORICAL_SOURCE_ONLY.
+
+
+## Active tranche — Section 70(1)(a)
+
+The Council's six permissive internal-control powers are represented separately from actual exercise. The model now has both a compliant non-exercise witness and a positive exercise witness exercising all six powers within authority.
+
+Current inventory: Chapter 4 150 MODELLED / 170 PARTIAL across 320 numbered clauses; global 478 MODELLED / 1,142 PARTIAL / 80 UNASSESSED; remediation queue 1141. Exact-head CI pending. All statuses remain HISTORICAL_SOURCE_ONLY.
