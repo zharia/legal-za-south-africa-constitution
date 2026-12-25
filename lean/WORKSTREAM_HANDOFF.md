@@ -700,3 +700,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 79(4) now requires actual National Assembly reconsideration before Constitutional Court referral, and only where reservations were not fully accommodated; premature-referral countermodel and audit/checker guards added. Code `804838d21d5ca8db418c7556d9cb57ff77bc74dd`, `53f6711ad3022dfd48d3c0a8d9f69bf1fcd903c1`; checker `e561b1a51ba58540004b775eade43ff3e7d551e2`. Exact-head CI pending.
+
+
+- Section 73(4) now has a negative proof rejecting an otherwise eligible NCOP Bill introduced by anyone other than an NCOP member or committee. Audit/queue and checker updated. Code `d72164a569ae7a230d86afe89bc616477976f19e`; checker `e1e52b56311dca4cc23b1757613318d4357acb5a`; audit `0a71418c491fac93e92b6e14b9269ec0cc2ed931`; queue `b978bd064a333d28697b853df51c9bcb00f980d8`. Exact-head CI pending.
