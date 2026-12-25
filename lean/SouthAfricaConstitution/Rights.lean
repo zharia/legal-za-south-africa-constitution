@@ -2063,6 +2063,74 @@ theorem section37_1_every_declaration_requires_parliamentary_act :
     EmergencyDeclaration.valid,
     section37_1_unauthorised_declaration_countermodel]
 
+/-- Section 37(2)(a): every actual declaration must operate prospectively. -/
+theorem section37_2_a_every_actual_declaration_is_prospective
+    {Event : Type}
+    (d : Section37UniversalEmergencyDeclarations Event)
+    (h : d.compliant) (event : Event) (ha : d.isActualDeclaration event) :
+    (d.declarationFor event).effectiveProspectively :=
+  valid_emergency_declaration_is_prospective _ (h event ha)
+
+/-- Section 37(2)(b): every actual declaration is initially limited to
+21 days; extensions are separately governed by the Assembly rules. -/
+theorem section37_2_b_every_actual_declaration_is_within_21_days
+    {Event : Type}
+    (d : Section37UniversalEmergencyDeclarations Event)
+    (h : d.compliant) (event : Event) (ha : d.isActualDeclaration event) :
+    (d.declarationFor event).durationDays ≤ 21 :=
+  valid_initial_emergency_within_21_days _ (h event ha)
+
+def section37_2_retrospective_declaration_countermodel :
+    Section37UniversalEmergencyDeclarations Unit where
+  isActualDeclaration := fun _ => True
+  declarationFor := fun _ =>
+    { authorisedByActOfParliament := True
+      threatCategory := .war
+      nationLifeThreatenedBy := fun _ => True
+      necessaryToRestorePeaceAndOrder := True
+      effectiveProspectively := False
+      durationDays := 10 }
+
+theorem section37_2_retrospective_declaration_is_invalid :
+    ¬ section37_2_retrospective_declaration_countermodel.compliant := by
+  simp [Section37UniversalEmergencyDeclarations.compliant,
+    EmergencyDeclaration.valid,
+    section37_2_retrospective_declaration_countermodel]
+
+def section37_2_over_21_day_declaration_countermodel :
+    Section37UniversalEmergencyDeclarations Unit where
+  isActualDeclaration := fun _ => True
+  declarationFor := fun _ =>
+    { authorisedByActOfParliament := True
+      threatCategory := .war
+      nationLifeThreatenedBy := fun _ => True
+      necessaryToRestorePeaceAndOrder := True
+      effectiveProspectively := True
+      durationDays := 22 }
+
+theorem section37_2_over_21_day_declaration_is_invalid :
+    ¬ section37_2_over_21_day_declaration_countermodel.compliant := by
+  simp [Section37UniversalEmergencyDeclarations.compliant,
+    EmergencyDeclaration.valid,
+    section37_2_over_21_day_declaration_countermodel]
+
+theorem section37_2_a_every_consequential_measure_is_prospective
+    {Measure : Type} (s : Section37EmergencyMeasureTemporalScope Measure)
+    (h : s.compliant) (measure : Measure)
+    (hm : s.isConsequentialMeasure measure) :
+    s.effectiveProspectively measure :=
+  (h measure hm).1
+
+theorem section37_2_b_every_consequential_measure_has_duration_or_extension_coverage
+    {Measure : Type} (s : Section37EmergencyMeasureTemporalScope Measure)
+    (h : s.compliant) (measure : Measure)
+    (hm : s.isConsequentialMeasure measure) :
+    s.effectiveFromDayAfterDeclaration measure <
+      s.effectiveUntilDayAfterDeclaration measure ∧
+    (s.effectiveUntilDayAfterDeclaration measure ≤ 21 ∨
+      s.coveredByValidAssemblyExtension measure) :=
+  (h measure hm).2
+
 /-- A declaration must connect the selected statutory threat category to
 an actual threat to the life of the nation; a free-standing threat Boolean
 cannot satisfy section 37(1)(a). -/
