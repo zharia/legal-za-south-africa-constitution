@@ -7442,3 +7442,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - Added a person-indexed model requiring every accused person to have at least one of the two constitutional routes: appeal to a higher court or review by a higher court. A countermodel rejects a system that provides neither route.
 - Updated parent and clause-level audit/queue rows and added a Chapter 2 checker guard. Leave requirements, jurisdiction, grounds, record, review standard, remedies and factual application remain external.
 - Code: `34e6b70bec06369575e18889ef009be1b07c0749`; audit: `82567f3148695ca89660539ecec8068fe59fa512`; queue: `136b66bfe27ab1ad667f1a031278e7f9aba9cf0e`; checker: `1f61ae126e923d7965936cdbfcf1514087d77159`. Exact-head CI pending.
+
+
+## Chapter 2 — section 35(5): universal mandatory evidence exclusion
+
+- Added a universal person/evidence model over the existing record-level rule. Where evidence was obtained in violation of a Bill of Rights right, either an unfair-trial consequence or detriment to the administration of justice independently triggers mandatory exclusion.
+- Added separate countermodels rejecting non-exclusion under each consequence ground, plus a boundary witness showing that a rights violation is a necessary part of the mandatory trigger. This does not imply that evidence is admissible whenever section 35(5)'s trigger is absent.
+- Added a Chapter 2 checker guard for section 35(4)'s universal understood-language information rule and section 35(5)'s universal two-ground exclusion rule; updated the section 35(5) audit/queue row.
+- Code: `07f380037b0a63473a95306c9e0cfce07aa03d0d`; audit: `06dd504550a3b252a55b5dbc8431968633a521c3`; queue: `0753f0afac78c968678a956655bc75f7cc46372f`; checker: `4c3745e81e14be5183962b9164a75554310008e0`. Exact-head CI pending.
