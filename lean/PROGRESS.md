@@ -7728,3 +7728,9 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - The latest Lean build and chapter-specific audits compiled and passed, but the final global clause-coverage guard counted the deliberately audited unnumbered operative text in sections 81 and 82 as numbered clause spans. Chapter 4's own checker already classified sections 67, 81 and 82 as three separate unnumbered records; the global checker had excluded only section 67.
 - Corrected `check-clause-coverage.py` to exclude the exact three separately audited unnumbered spans (67, 81 and 82) from the 1,579 numbered-clause total, while requiring all three to remain present exactly once. The U032/U033 source-to-model reconciliation remains in the unnumbered text register; no substantive audit row was discarded.
 - Checker commit: `9a614b9ebe87368a68fd8468c4b84b02a64c68d7`. Exact-head CI pending.
+
+
+## Coverage generator alignment — unnumbered Chapter 4 provisions
+
+- Whole-project CI showed that the clause-coverage generator still excluded only section 67's unnumbered paragraph from the numbered-clause count, while the canonical audit and checker separately track unnumbered sections 81 and 82 as well. Updated the generator to exclude exactly sections 67, 81 and 82 and to validate that each appears exactly once. This aligns generation with the existing coverage checker and the unnumbered-text register; it does not alter the numbered clause baseline.
+- Generator correction: `8e837558daa23eaaf189878050695ba06017477e`. Exact-head CI pending.
