@@ -7472,3 +7472,11 @@ The corrected model, proof anchors and aligned A11-04 replay row passed the inte
 - The same universal model applies the subsection (5) prohibitions across all three instrument classes: no indemnity for unlawful acts, no derogation from section 37, and no derogation from the protected non-derogable extents. Separate countermodels reject strict-necessity failure and each prohibited authorisation.
 - Updated the section 37(4)–(5) parent and clause audit/queue rows and added checker guards. The existing bounded table of seven protected rights and 20 protected extents remains the extent inventory; actual instrument classification, international-law obligations, strict necessity, publication timing and legal interpretation remain external.
 - Code: `7d801b28b07455f2be8872ef24a4a533271462af`; audit: `6365bd391a28f43c6d4462f8a52dcd8c3f112b96`; queue: `fcecf295b40b6a3a9b876abc86b8a21e9398f313`; checker: `eb6bb2342579f3b7dd2178dc3a2b9c4446985f98`. Exact-head CI pending.
+
+
+## Chapter 2 — section 37(2): universal temporal scope of emergency measures
+
+- Added a measure-indexed model covering every item of legislation or other action taken in consequence of a state of emergency. Each measure must operate prospectively and end within 21 days from declaration unless a valid National Assembly extension covers it.
+- Added separate countermodels for retrospective operation and operation beyond 21 days without extension. The existing `EmergencyExtension.valid` continues to enforce the extension's maximum three-month period, public debate, Assembly resolution and first/subsequent voting thresholds; actual date computation and proof that an extension covers a particular measure remain external inputs.
+- Updated section 37(2), (2)(a) and (2)(b) audit/queue rows and added a Chapter 2 checker guard.
+- Code: `3d381ec3f57c87aae413013d84fdce1bdb716d2a`; audit: `73742713a7f045ce5cae4f547a3897083107e7ea`; queue: `120791d182d58bd2cda6ba817e49508fae9c59ae`; checker: `53000708f5e8eb8a6fb3204c6272b937e83d3d0f`. Exact-head CI pending.
