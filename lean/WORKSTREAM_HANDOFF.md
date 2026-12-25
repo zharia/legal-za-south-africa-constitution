@@ -622,3 +622,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 35(3)(g),(m),(n) audit repair: completed the remaining explicit clause-specific-gap and broader-model scope disclosures, with queue synchronization. Audit `dbf479d1f997277764593f8e9a2d688a340cdc46`; queue `ac7810293490e9d0468179908add8ccecb49afe2`. Exact-head CI pending.
+
+
+- Section 35(3)(o): every accused person now has a modelled higher-court appeal or review route; a countermodel rejects absence of both. Audit/queue/checker updated. Code `34e6b70bec06369575e18889ef009be1b07c0749`; audit `82567f3148695ca89660539ecec8068fe59fa512`; queue `136b66bfe27ab1ad667f1a031278e7f9aba9cf0e`; checker `1f61ae126e923d7965936cdbfcf1514087d77159`. Exact-head CI pending.
