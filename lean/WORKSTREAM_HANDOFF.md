@@ -658,3 +658,6 @@ For every increment, preserve the sequence: source review → model and counterm
 
 
 - Section 74(5)–(6): detailed public-debate and Chairperson tabling routes now derive from the same amendment category/trigger model as NCOP approval. Removed independently assignable approval/coverage Booleans. Code `e0e7b8b2a7a5ce130d98406acbd8d045e199e8cb`, `57da2f12c1f1b95567f5d49045221ecc5cfd58f6`; audit `a7afd908f7d0274b907c86ebe321660271eb05cb`; queue `3acb611329d9004257224c9bcdc6605e2ebc0ce9`; checker `8286828f22982a61c3107ed11371e86a5daf2a83`. Exact-head CI pending.
+
+
+- Section 75(1) now explicitly excludes section 74/76 Bills and requires referral of an Assembly-passed eligible Bill to the NCOP before the decision route. Added wrong-route and missing-referral countermodels; updated clause audit, queue and checker. Code `a5b6e4d966533430a28dc4ce85f2652e571034e3`; audit `c907ac74fe3280ca4552bef7d4a5ec5acbd94389`; queue `443c829e529e3230be567699b79dfe04e825a600`; checker `901784c3117b2d9959cf71fe37f21b4aae51bd91`. Exact-head CI pending.
