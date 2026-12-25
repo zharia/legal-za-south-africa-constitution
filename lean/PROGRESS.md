@@ -8717,3 +8717,6 @@ The second section 6(1) verification run passed the Lean build and Chapter 14 au
 - Promoted section 65(1) to MODELLED and updated the Chapter 4 audit, source coverage, remediation queue, classification/declaration guards, global semantic guard, coverage generator and report.
 - Expected inventory: Chapter 4 137 MODELLED / 183 PARTIAL across 320 numbered clauses; global 465 MODELLED / 1,155 PARTIAL / 80 UNASSESSED across 1,700 clause/text records; remediation queue 1154 PARTIAL entries.
 - Exact-head CI pending. The proof uses a finite nine-province witness; actual province votes, delegation-head authority, applicable constitutional exceptions and factual application remain external. Classification remains HISTORICAL_SOURCE_ONLY.
+
+
+- CI found two proof obligations in the new exact five-of-nine witness: the finite province list's duplicate-free property and the computed supporting-vote count. Replaced the incomplete simplification with an explicit range nodup simplification and arithmetic normalisation. The earlier 65(1) proof failure was therefore a Lean proof-script issue, not a change to the statutory model. The subsequent 65(2) positive universal witness has been added; exact-head verification of both changes remains outstanding.
