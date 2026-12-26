@@ -5329,3 +5329,9 @@ Next canonical work: section 46.
 - Updated the affected Chapter 9 clause-audit and remediation records. Exact-head CI pending.
 
 - Section 194: added positive and negative boundary witnesses for the office-specific National Assembly removal thresholds (267/400 versus 266/400 for the Public Protector/Auditor-General; 201/400 versus 200/400 for a Commission member). Updated the corresponding audit and remediation rows. Exact-head CI pending.
+
+## 26 December 2026 — Chapter 10 conditionality corrections
+
+- Section 195(4): policy appointments remain constitutionally not precluded; actual appointments in the public service trigger the duty of national-law regulation. Added witnesses and a negative countermodel.
+- Section 196(6): annual National Assembly reporting remains unconditional; provincial-legislature reporting is conditional on activities in that province. Added positive and negative witnesses.
+- Updated corresponding clause audit and remediation records. Exact-head CI pending.
