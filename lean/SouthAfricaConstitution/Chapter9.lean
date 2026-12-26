@@ -1151,6 +1151,26 @@ theorem section187_power_does_not_compel_exercise :
   simp [GenderEqualityCommissionFunctions.compliant,
     section187_powers_without_current_exercise]
 
+def section187_powers_without_statutory_regulation :=
+  { section187_powers_without_current_exercise with
+    powersRegulatedByNationalLegislation := False }
+
+theorem section187_powers_require_national_legislative_regulation :
+    ¬ section187_powers_without_statutory_regulation.compliant := by
+  simp [GenderEqualityCommissionFunctions.compliant,
+    section187_powers_without_statutory_regulation,
+    section187_powers_without_current_exercise]
+
+def section187_powers_without_functional_necessity :=
+  { section187_powers_without_current_exercise with
+    powersNecessaryToAchievePrimaryObjects := False }
+
+theorem section187_powers_must_be_necessary_for_primary_objects :
+    ¬ section187_powers_without_functional_necessity.compliant := by
+  simp [GenderEqualityCommissionFunctions.compliant,
+    section187_powers_without_functional_necessity,
+    section187_powers_without_current_exercise]
+
 def section187_missing_monitoring_power :
     GenderEqualityCommissionFunctions where
   promotesRespectForGenderEquality := True
