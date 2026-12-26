@@ -1871,3 +1871,7 @@ Code commits: Section 189 `6a136c9d571faa9d380b8fd215addc7723247f40`; Sections 1
 ### Next canonical task
 
 Continue Chapter 9 with Section 193 (appointments) and Section 194 (removal), checking every source clause against the existing predicates and witnesses. Do not promote them to MODELLED until their complete operative rules and proof boundaries are represented. Then complete the Chapter 9 source-heading/unnumbered audit and verify audit/queue parity before entering Chapter 10.
+
+### Section 193(1) and (6) conditionality correction
+
+Section 193(1)'s extra statutory qualifications are now conditional: citizenship and fitness/propriety remain baseline requirements, but an additional qualification is required only if national legislation actually prescribes one. Added a no-additional-requirement witness and a countermodel for failure to meet a prescribed requirement. Section 193(6)'s civil-society involvement is now demonstrated as permissive by valid recommendation witnesses both with and without such involvement. Updated the affected Section 193 audit/queue rows. Code commits `9d9370ab82b6879213b97676ca444db30f435e22` and `91edbd1872cf6a0fdb45d2feb8b55a25ab940619`; audit/queue commits `bdf3805f5c9cf28ccba152bded1af03b4b3b8ee8` and `8c0fdc6adc868d1bf8ae47ae8613d62e054cc1fc`; exact-head CI pending.
