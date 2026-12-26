@@ -555,3 +555,7 @@ Section 118 now describes the open-sittings rule as applying to legislature and 
 ## Section 118 refinement note — 26 December 2026
 
 A second precision pass now names the open-sittings baseline as legislature and committee sittings open to the public including media, and requires committee exclusion to be both reasonable and justified in an open and democratic society. The section 118(2) public-involvement record is included in the aggregate Chapter 6 openness model. Code 24c492152ad2940a9568ba873eabb0284b1b70ed; audit 3f246b0bc7e238a35e85195e8c69a7f661dded22; queue ec35f49ac0e78d2961b024a4f5c1f3472535e3fb. Exact-head CI remains pending.
+
+## Latest sequential work — Chapter 6, sections 119–120 (26 December 2026)
+
+Section 119 now explicitly distinguishes the three permitted introducer classes from the conditional finance-MEC restriction for money Bills, with positive and negative boundary cases. Section 120 retains four classification grounds and constrains a represented list of ancillary matters to the closed four-category catalogue, prohibits other matter and requires a provincial-Act amendment procedure. All 12 audit and queue rows are synchronised (audit 03d426e02761d09226d2db03483f3288eb7e959e; queue af102ecb7f2433899fd82551e9efd37259735493). Code commit a44238c8e48bb702debe1db758b8d82b8d10b132; exact-head CI after documentation updates remains pending. Status remains PARTIAL / HISTORICAL_SOURCE_ONLY.
