@@ -484,26 +484,53 @@ def ElectoralCommissionFunctions.additionalPowersRule
 
 structure CulturalReligiousLinguisticCommissionFunctions where
   promotesRespectForCommunityRights : Prop
-  promotesPeaceFriendshipHumanityToleranceAndUnity : Prop
-  basedOnEqualityNonDiscriminationAndFreeAssociation : Prop
-  mayRecommendCommunityCouncils : Prop
+  promotesPeace : Prop
+  promotesFriendship : Prop
+  promotesHumanity : Prop
+  promotesTolerance : Prop
+  promotesNationalUnity : Prop
+  primaryObjectsBasedOnEquality : Prop
+  primaryObjectsBasedOnNonDiscrimination : Prop
+  primaryObjectsBasedOnFreeAssociation : Prop
   recommendsCouncilsInAccordanceWithNationalLegislation : Prop
-  powerToMonitorInvestigateResearchEducateLobbyAdviseAndReport : Prop
+  powersRegulatedByNationalLegislation : Prop
+  powersNecessaryToAchievePrimaryObjects : Prop
+  mayMonitor : Prop
+  mayInvestigate : Prop
+  mayResearch : Prop
+  mayEducate : Prop
+  mayLobby : Prop
+  mayAdvise : Prop
+  mayReportOnCommunityRightsIssues : Prop
   thosePowersActuallyExercised : Prop
   nationalLegislationPrescribesAdditionalPowers : Prop
   hasAdditionalPowersPrescribedByNationalLegislation : Prop
 
-/-- Section 185(1) states the Commission's primary objects. Subsection (2)
-vests the listed monitoring, investigative, research, education, lobbying,
-advisory and reporting powers; it does not require every power to be
-exercised in every represented matter. -/
+/-- Section 185(1) separates the three primary objects and their listed
+foundational values. Subsection (2) vests seven distinct powers, regulated
+by national legislation and necessary to achieve those objects; it does not
+require every power to be exercised in every represented matter. -/
 def CulturalReligiousLinguisticCommissionFunctions.compliant
     (c : CulturalReligiousLinguisticCommissionFunctions) : Prop :=
   c.promotesRespectForCommunityRights ∧
-  c.promotesPeaceFriendshipHumanityToleranceAndUnity ∧
-  c.basedOnEqualityNonDiscriminationAndFreeAssociation ∧
+  c.promotesPeace ∧
+  c.promotesFriendship ∧
+  c.promotesHumanity ∧
+  c.promotesTolerance ∧
+  c.promotesNationalUnity ∧
+  c.primaryObjectsBasedOnEquality ∧
+  c.primaryObjectsBasedOnNonDiscrimination ∧
+  c.primaryObjectsBasedOnFreeAssociation ∧
   c.recommendsCouncilsInAccordanceWithNationalLegislation ∧
-  c.powerToMonitorInvestigateResearchEducateLobbyAdviseAndReport
+  c.powersRegulatedByNationalLegislation ∧
+  c.powersNecessaryToAchievePrimaryObjects ∧
+  c.mayMonitor ∧
+  c.mayInvestigate ∧
+  c.mayResearch ∧
+  c.mayEducate ∧
+  c.mayLobby ∧
+  c.mayAdvise ∧
+  c.mayReportOnCommunityRightsIssues
 
 def CulturalReligiousLinguisticCommissionFunctions.additionalPowersRule
     (c : CulturalReligiousLinguisticCommissionFunctions) : Prop :=
@@ -520,18 +547,44 @@ theorem section185_additional_statutory_powers
 theorem section185_powers_need_not_be_exercised_in_every_matter
     (c : CulturalReligiousLinguisticCommissionFunctions)
     (h : c.compliant) :
-    c.powerToMonitorInvestigateResearchEducateLobbyAdviseAndReport := h.2.2.2.2
+    c.powersRegulatedByNationalLegislation ∧
+    c.powersNecessaryToAchievePrimaryObjects ∧
+    c.mayMonitor ∧
+    c.mayInvestigate ∧
+    c.mayResearch ∧
+    c.mayEducate ∧
+    c.mayLobby ∧
+    c.mayAdvise ∧
+    c.mayReportOnCommunityRightsIssues := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hRegulated,
+    hNecessary, hMonitor, hInvestigate, hResearch, hEducate,
+    hLobby, hAdvise, hReport⟩
+  exact ⟨hRegulated, hNecessary, hMonitor, hInvestigate, hResearch,
+    hEducate, hLobby, hAdvise, hReport⟩
 
 /-- The Commission's section 185(2) powers can exist without every listed
 power being exercised in a particular matter. -/
 def section185_powers_without_current_exercise :
     CulturalReligiousLinguisticCommissionFunctions where
   promotesRespectForCommunityRights := True
-  promotesPeaceFriendshipHumanityToleranceAndUnity := True
-  basedOnEqualityNonDiscriminationAndFreeAssociation := True
-  mayRecommendCommunityCouncils := True
+  promotesPeace := True
+  promotesFriendship := True
+  promotesHumanity := True
+  promotesTolerance := True
+  promotesNationalUnity := True
+  primaryObjectsBasedOnEquality := True
+  primaryObjectsBasedOnNonDiscrimination := True
+  primaryObjectsBasedOnFreeAssociation := True
   recommendsCouncilsInAccordanceWithNationalLegislation := True
-  powerToMonitorInvestigateResearchEducateLobbyAdviseAndReport := True
+  powersRegulatedByNationalLegislation := True
+  powersNecessaryToAchievePrimaryObjects := True
+  mayMonitor := True
+  mayInvestigate := True
+  mayResearch := True
+  mayEducate := True
+  mayLobby := True
+  mayAdvise := True
+  mayReportOnCommunityRightsIssues := True
   thosePowersActuallyExercised := False
   nationalLegislationPrescribesAdditionalPowers := False
   hasAdditionalPowersPrescribedByNationalLegislation := False
@@ -541,6 +594,36 @@ theorem section185_power_does_not_compel_exercise :
     ¬ section185_powers_without_current_exercise.thosePowersActuallyExercised := by
   simp [CulturalReligiousLinguisticCommissionFunctions.compliant,
     section185_powers_without_current_exercise]
+
+def section185_missing_free_association :
+    CulturalReligiousLinguisticCommissionFunctions where
+  promotesRespectForCommunityRights := True
+  promotesPeace := True
+  promotesFriendship := True
+  promotesHumanity := True
+  promotesTolerance := True
+  promotesNationalUnity := True
+  primaryObjectsBasedOnEquality := True
+  primaryObjectsBasedOnNonDiscrimination := True
+  primaryObjectsBasedOnFreeAssociation := False
+  recommendsCouncilsInAccordanceWithNationalLegislation := True
+  powersRegulatedByNationalLegislation := True
+  powersNecessaryToAchievePrimaryObjects := True
+  mayMonitor := True
+  mayInvestigate := True
+  mayResearch := True
+  mayEducate := True
+  mayLobby := True
+  mayAdvise := True
+  mayReportOnCommunityRightsIssues := True
+  thosePowersActuallyExercised := False
+  nationalLegislationPrescribesAdditionalPowers := False
+  hasAdditionalPowersPrescribedByNationalLegislation := False
+
+theorem section185_free_association_is_a_distinct_primary_basis :
+    ¬ section185_missing_free_association.compliant := by
+  simp [CulturalReligiousLinguisticCommissionFunctions.compliant,
+    section185_missing_free_association]
 
 structure GenderEqualityCommissionFunctions where
   promotesRespectForGenderEquality : Prop
@@ -856,15 +939,27 @@ theorem section185_three_primary_objects
     (c : CulturalReligiousLinguisticCommissionFunctions)
     (h : c.compliant) :
     c.promotesRespectForCommunityRights ∧
-    c.promotesPeaceFriendshipHumanityToleranceAndUnity ∧
-    c.basedOnEqualityNonDiscriminationAndFreeAssociation := by
-  exact ⟨h.1, h.2.1, h.2.2.1⟩
+    c.promotesPeace ∧
+    c.promotesFriendship ∧
+    c.promotesHumanity ∧
+    c.promotesTolerance ∧
+    c.promotesNationalUnity ∧
+    c.primaryObjectsBasedOnEquality ∧
+    c.primaryObjectsBasedOnNonDiscrimination ∧
+    c.primaryObjectsBasedOnFreeAssociation ∧
+    c.recommendsCouncilsInAccordanceWithNationalLegislation := by
+  rcases h with ⟨hRespect, hPeace, hFriendship, hHumanity, hTolerance,
+    hUnity, hEquality, hNonDiscrimination, hFreeAssociation, hCouncils,
+    _, _, _, _, _, _, _, _⟩
+  exact ⟨hRespect, hPeace, hFriendship, hHumanity, hTolerance, hUnity,
+    hEquality, hNonDiscrimination, hFreeAssociation, hCouncils⟩
 
 theorem section185_council_recommendation_is_legislation_bounded
     (c : CulturalReligiousLinguisticCommissionFunctions)
     (h : c.compliant) :
     c.recommendsCouncilsInAccordanceWithNationalLegislation := by
-  exact h.2.2.2.1
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hCouncils, _, _, _, _, _, _, _, _⟩
+  exact hCouncils
 
 
 
