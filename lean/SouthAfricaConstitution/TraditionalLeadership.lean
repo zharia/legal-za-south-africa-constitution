@@ -197,6 +197,60 @@ theorem section211_court_application_of_customary_law
       a.consistentWithConstitution ∧
       a.compliesWithLegislationSpecificallyDealingWithCustomaryLaw := h
 
+/-- Where customary law is applicable, the court applies it within the
+Constitutional and specific-legislation limits. -/
+def section211_valid_customary_law_application :
+    CustomaryLawApplication where
+  customaryLawApplicable := True
+  courtAppliesCustomaryLaw := True
+  consistentWithConstitution := True
+  compliesWithLegislationSpecificallyDealingWithCustomaryLaw := True
+
+theorem section211_applicable_customary_law_is_applied :
+    section211_valid_customary_law_application.compliant ∧
+    section211_valid_customary_law_application.courtAppliesCustomaryLaw := by
+  simp [CustomaryLawApplication.compliant,
+    section211_valid_customary_law_application]
+
+/-- Where customary law is not applicable, subsection (3) does not itself
+create an obligation to apply it. -/
+def section211_customary_law_not_applicable :
+    CustomaryLawApplication where
+  customaryLawApplicable := False
+  courtAppliesCustomaryLaw := False
+  consistentWithConstitution := True
+  compliesWithLegislationSpecificallyDealingWithCustomaryLaw := True
+
+theorem section211_application_duty_has_applicability_trigger :
+    section211_customary_law_not_applicable.compliant ∧
+    ¬ section211_customary_law_not_applicable.courtAppliesCustomaryLaw := by
+  simp [CustomaryLawApplication.compliant,
+    section211_customary_law_not_applicable]
+
+def section211_invalid_omission_of_applicable_customary_law :
+    CustomaryLawApplication where
+  customaryLawApplicable := True
+  courtAppliesCustomaryLaw := False
+  consistentWithConstitution := True
+  compliesWithLegislationSpecificallyDealingWithCustomaryLaw := True
+
+theorem section211_court_cannot_omit_applicable_customary_law :
+    ¬ section211_invalid_omission_of_applicable_customary_law.compliant := by
+  simp [CustomaryLawApplication.compliant,
+    section211_invalid_omission_of_applicable_customary_law]
+
+def section211_invalid_unconstitutional_customary_law_application :
+    CustomaryLawApplication where
+  customaryLawApplicable := True
+  courtAppliesCustomaryLaw := True
+  consistentWithConstitution := False
+  compliesWithLegislationSpecificallyDealingWithCustomaryLaw := True
+
+theorem section211_customary_law_application_is_constitutionally_bounded :
+    ¬ section211_invalid_unconstitutional_customary_law_application.compliant := by
+  simp [CustomaryLawApplication.compliant,
+    section211_invalid_unconstitutional_customary_law_application]
+
 /-- Section 212(1): national legislation may provide a local institutional
 role for traditional leadership on matters affecting local communities. -/
 theorem section212_local_traditional_leadership_role
@@ -232,6 +286,17 @@ theorem section212_actual_local_role_is_within_permission :
     section212_valid_local_role.concernsMattersAffectingLocalCommunities := by
   simp [TraditionalLeadershipLocalRole.authorised,
     section212_valid_local_role]
+
+def section212_invalid_local_role_outside_community_matters :
+    TraditionalLeadershipLocalRole where
+  nationalLegislationMayProvideLocalInstitutionalRole := True
+  nationalLegislationActuallyProvidesLocalInstitutionalRole := True
+  concernsMattersAffectingLocalCommunities := False
+
+theorem section212_actual_local_role_must_affect_local_communities :
+    ¬ section212_invalid_local_role_outside_community_matters.authorised := by
+  simp [TraditionalLeadershipLocalRole.authorised,
+    section212_invalid_local_role_outside_community_matters]
 
 /-- Section 212(2)(a): houses may be established by national or provincial
 legislation for the specified traditional-leadership/customary-law matters. -/
