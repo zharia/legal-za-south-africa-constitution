@@ -5307,3 +5307,8 @@ Next canonical work: section 46.
 - Added the explicit collective-and-individual character of the South African people's resolve and the constitutional aspiration to seek a better life to the Section 198 national-security principles model.
 - Updated the compliance predicate, projection theorem and four substantive Section 198 subclause audit/remediation records.
 - Section 198 code: `467a9719e37205a25ac77724d368842183848da8`; audit/queue and handoff documentation synchronised. Exact-head CI pending.
+
+## 26 December 2026 — Chapter 11 Section 199(1) institutional cardinality
+
+- Added explicit model conditions for a single police service and intelligence services established in terms of the Constitution, complementing the existing single lawful defence-force condition.
+- Updated the Section 199(1) projection theorem and audit/remediation records. Exact-head CI pending.
