@@ -3045,6 +3045,108 @@ def ProvincialLocalGovernmentIntervention.valid
   (i.responsibilityAssumed →
     i.assumedResponsibilityLimitedToExtentNecessary)
 
+/-- An empty intervention record is valid when no intervention route is
+invoked. It provides a neutral base for testing conditional safeguards. -/
+def section139_no_intervention : ProvincialLocalGovernmentIntervention where
+  municipalityFailsExecutiveObligation := False
+  directiveIssued := False
+  directiveDescribesFailureAndRequiredSteps := False
+  responsibilityAssumed := False
+  maintainsNationalOrMinimumServiceStandards := False
+  preventsUnreasonablePrejudiceToMunicipalityOrProvince := False
+  maintainsEconomicUnity := False
+  dissolvesCouncilUnderExceptionalCircumstances := False
+  administratorAppointedUntilNewCouncil := False
+  writtenNoticeForSubsection1b := False
+  noticeToMinisterAndLegislatureAndNCOPWithinDays := 0
+  subsection2Continuation := {
+    daysSinceInterventionStarted := 0
+    interventionContinues := False
+    ministerDisapprovedWithin28Days := False
+    ministerApprovalObtained := False
+    ncopDisapprovedWithin180Days := False
+    ncopApprovalObtained := False
+    councilReviewsInterventionRegularly := False
+    councilHasPowerToRecommendMeasures := True
+  }
+  dissolutionNoticeImmediatelySubmitted := False
+  daysUntilDissolutionEffective := 0
+  dissolutionSetAsideWithin14Days := False
+  budgetOrRevenueApprovalFailure := False
+  mandatoryBudgetIntervention := False
+  budgetOrRevenueMeasuresApproved := False
+  budgetInterventionDissolvesCouncil := False
+  budgetInterventionAdministratorUntilNewCouncil := False
+  temporaryBudgetOrRevenueMeasuresApproved := False
+  financialCrisisOrSeriousPersistentMaterialBreach := False
+  municipalityAdmitsInabilityToMeetObligations := False
+  recoveryPlanImposed := False
+  recoveryPlanPreparedUnderNationalLaw := False
+  recoveryPlanBindsOnlyToExtentNecessary := False
+  councilCannotOrDoesNotApproveNecessaryRecoveryLegislativeMeasures := False
+  municipalityCannotOrDoesNotOtherwiseImplementRecoveryPlan := False
+  councilDissolvedForRecoveryPlan := False
+  recoveryPlanAdministratorUntilNewCouncil := False
+  recoveryPlanTemporaryBudgetOrRevenueOrOtherMeasuresApproved := False
+  provincialExecutiveAssumesRecoveryImplementation := False
+  recoveryImplementationLimitedToMunicipalInabilityOrNonImplementation := False
+  subsection4Or5NoticeWithinSevenDays := False
+  provincialExecutiveCannotOrDoesNotOrInadequatelyExercisesPowers := False
+  nationalExecutiveMustInterveneIfProvinceFails := False
+  nationalExecutiveUsesSubsection4Or5Route := False
+  interventionStepsAreAppropriate := False
+  assumedResponsibilityLimitedToExtentNecessary := False
+  exceptionalCircumstancesWarrantDissolution := False
+  dissolutionTakesEffect := False
+
+theorem section139_no_intervention_is_valid :
+    section139_no_intervention.valid := by
+  simp [ProvincialLocalGovernmentIntervention.valid,
+    section139_no_intervention, ProvincialInterventionContinuation.valid]
+
+/-- Dissolution may be set aside within the constitutional 14-day period;
+in that case the dissolution does not take effect. -/
+def section139_dissolution_set_aside_within_14_days :
+    ProvincialLocalGovernmentIntervention :=
+  { section139_no_intervention with
+    municipalityFailsExecutiveObligation := True
+    dissolvesCouncilUnderExceptionalCircumstances := True
+    administratorAppointedUntilNewCouncil := True
+    dissolutionNoticeImmediatelySubmitted := True
+    daysUntilDissolutionEffective := 14
+    dissolutionSetAsideWithin14Days := True
+    exceptionalCircumstancesWarrantDissolution := True
+    interventionStepsAreAppropriate := True
+    dissolutionTakesEffect := False }
+
+theorem section139_dissolution_set_aside_within_14_days_is_valid :
+    section139_dissolution_set_aside_within_14_days.valid := by
+  simp [ProvincialLocalGovernmentIntervention.valid,
+    section139_dissolution_set_aside_within_14_days,
+    section139_no_intervention, ProvincialInterventionContinuation.valid]
+
+/-- If the dissolution is not set aside, it takes effect after 14 days. -/
+def section139_dissolution_not_set_aside :
+    ProvincialLocalGovernmentIntervention :=
+  { section139_no_intervention with
+    municipalityFailsExecutiveObligation := True
+    dissolvesCouncilUnderExceptionalCircumstances := True
+    administratorAppointedUntilNewCouncil := True
+    dissolutionNoticeImmediatelySubmitted := True
+    daysUntilDissolutionEffective := 14
+    dissolutionSetAsideWithin14Days := False
+    exceptionalCircumstancesWarrantDissolution := True
+    interventionStepsAreAppropriate := True
+    dissolutionTakesEffect := True }
+
+theorem section139_dissolution_not_set_aside_is_valid :
+    section139_dissolution_not_set_aside.valid := by
+  simp [ProvincialLocalGovernmentIntervention.valid,
+    section139_dissolution_not_set_aside,
+    section139_no_intervention, ProvincialInterventionContinuation.valid]
+
+
+
 /- A timely Ministerial disapproval terminates a continuing
 subsection (1)(b) intervention. -/
 /-- At day 27, the subsection (1)(b) intervention may continue while
