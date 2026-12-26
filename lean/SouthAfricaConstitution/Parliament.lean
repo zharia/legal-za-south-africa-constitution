@@ -10666,6 +10666,77 @@ theorem section72_1_every_committee_process_must_facilitate_involvement :
   simp [Section72UniversalPublicProcess.compliant,
     section72_1_missing_committee_involvement_countermodel]
 
+
+/-- Positive universal witness: every represented Council and committee
+process facilitates public involvement. -/
+def section72_1_1_universal_public_involvement_witness :
+    Section72UniversalPublicProcess Unit where
+  councilProcess := fun _ => True
+  committeeProcess := fun _ => True
+  publicInvolvementFacilitated := fun _ => True
+  councilBusinessProcess := fun _ => True
+  businessConductedOpenly := fun _ => True
+  councilSitting := fun _ => True
+  committeeSitting := fun _ => True
+  sittingHeldInPublic := fun _ => True
+
+theorem section72_1_1_universal_public_involvement_is_compliant :
+    section72_1_1_universal_public_involvement_witness.compliant := by
+  simp [Section72UniversalPublicProcess.compliant,
+    section72_1_1_universal_public_involvement_witness]
+
+/-- A meaningful opportunity, with measures enabling its use, is a
+positive section 72 participation witness consistent with Doctors for Life. -/
+def section72_1_1_meaningful_opportunity_witness :
+    NCOPPublicParticipation where
+  publicInvolvementFacilitated := True
+  meaningfulOpportunityProvided := True
+  measuresEnableUseOfOpportunity := True
+  businessConductedOpenly := True
+  sittingsAndCommitteeSittingsPublic := True
+  accessAndSearchMeasuresReasonable := True
+  publicExcludedFromCommittee := False
+  exclusionReasonableAndJustifiableInOpenDemocracy := False
+
+theorem section72_1_1_meaningful_opportunity_is_valid :
+    section72_1_1_meaningful_opportunity_witness.valid := by
+  simp [NCOPPublicParticipation.valid,
+    section72_1_1_meaningful_opportunity_witness]
+
+/-- Public involvement without a meaningful opportunity is insufficient. -/
+def section72_1_1_no_meaningful_opportunity_countermodel :
+    NCOPPublicParticipation where
+  publicInvolvementFacilitated := True
+  meaningfulOpportunityProvided := False
+  measuresEnableUseOfOpportunity := True
+  businessConductedOpenly := True
+  sittingsAndCommitteeSittingsPublic := True
+  accessAndSearchMeasuresReasonable := True
+  publicExcludedFromCommittee := False
+  exclusionReasonableAndJustifiableInOpenDemocracy := False
+
+theorem section72_1_1_meaningful_opportunity_is_required :
+    ¬ section72_1_1_no_meaningful_opportunity_countermodel.valid := by
+  simp [NCOPPublicParticipation.valid,
+    section72_1_1_no_meaningful_opportunity_countermodel]
+
+/-- A nominal opportunity without measures enabling its use is insufficient. -/
+def section72_1_1_no_enabling_measures_countermodel :
+    NCOPPublicParticipation where
+  publicInvolvementFacilitated := True
+  meaningfulOpportunityProvided := True
+  measuresEnableUseOfOpportunity := False
+  businessConductedOpenly := True
+  sittingsAndCommitteeSittingsPublic := True
+  accessAndSearchMeasuresReasonable := True
+  publicExcludedFromCommittee := False
+  exclusionReasonableAndJustifiableInOpenDemocracy := False
+
+theorem section72_1_1_enabling_measures_are_required :
+    ¬ section72_1_1_no_enabling_measures_countermodel.valid := by
+  simp [NCOPPublicParticipation.valid,
+    section72_1_1_no_enabling_measures_countermodel]
+
 /-- Section 72(1)(b): each exercised access/search/refusal/removal measure
 must be reasonable; refusal of entry or removal is additionally limited
 to cases in which it is appropriate. -/
