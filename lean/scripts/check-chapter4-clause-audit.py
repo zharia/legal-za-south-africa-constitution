@@ -64,8 +64,8 @@ def main() -> None:
 
     for line, row in enumerate(audit, start=2):
         if row in unnumbered_audit:
-            if row["coverage_class"] != "PARTIAL" or row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
-                fail(f"line {line}: unnumbered provisions must retain partial/historical status")
+            if row["coverage_class"] != "MODELLED" or row["legal_currency_status"] != "HISTORICAL_SOURCE_ONLY":
+                fail(f"line {line}: reconciled unnumbered provisions must retain modelled/historical status")
             if not row["operative_rule_assessment"].strip() or not row["unresolved_gap"].strip():
                 fail(f"line {line}: unnumbered provision rule and limitations are mandatory")
             declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
