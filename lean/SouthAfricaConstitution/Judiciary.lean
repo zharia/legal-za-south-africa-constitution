@@ -1019,6 +1019,78 @@ def ActingJudicialAppointment.valid
   (a.appointmentToOtherCourt →
     a.appointedByJusticeCabinetMember ∧ a.seniorJudgeConsulted)
 
+def section175_acting_constitutional_court_judge_without_s1744_status :
+    ActingJudicialAppointment where
+  appointmentToActingDeputyChiefJustice := False
+  appointmentToActingConstitutionalCourtJudge := True
+  presidentAppointsActingJudicialOfficer := True
+  vacancyOrAbsenceInOffice := True
+  recommendedByJusticeCabinetMember := True
+  chiefJusticeConcurs := True
+  actingDeputyChiefJusticeAppointeeWasAppointedUnderSection174_4 := False
+  appointmentToOtherCourt := False
+  appointedByJusticeCabinetMember := False
+  seniorJudgeConsulted := False
+
+theorem section175_acting_constitutional_court_judge_has_no_s1744_rank_condition :
+    section175_acting_constitutional_court_judge_without_s1744_status.valid ∧
+      ¬ section175_acting_constitutional_court_judge_without_s1744_status.actingDeputyChiefJusticeAppointeeWasAppointedUnderSection174_4 := by
+  simp [ActingJudicialAppointment.valid,
+    section175_acting_constitutional_court_judge_without_s1744_status]
+
+def section175_acting_deputy_without_s1744_status :
+    ActingJudicialAppointment where
+  appointmentToActingDeputyChiefJustice := True
+  appointmentToActingConstitutionalCourtJudge := False
+  presidentAppointsActingJudicialOfficer := True
+  vacancyOrAbsenceInOffice := True
+  recommendedByJusticeCabinetMember := True
+  chiefJusticeConcurs := True
+  actingDeputyChiefJusticeAppointeeWasAppointedUnderSection174_4 := False
+  appointmentToOtherCourt := False
+  appointedByJusticeCabinetMember := False
+  seniorJudgeConsulted := False
+
+theorem section175_acting_deputy_without_s1744_status_is_invalid :
+    ¬ section175_acting_deputy_without_s1744_status.valid := by
+  simp [ActingJudicialAppointment.valid,
+    section175_acting_deputy_without_s1744_status]
+
+def section175_acting_deputy_with_s1744_status :
+    ActingJudicialAppointment where
+  appointmentToActingDeputyChiefJustice := True
+  appointmentToActingConstitutionalCourtJudge := False
+  presidentAppointsActingJudicialOfficer := True
+  vacancyOrAbsenceInOffice := True
+  recommendedByJusticeCabinetMember := True
+  chiefJusticeConcurs := True
+  actingDeputyChiefJusticeAppointeeWasAppointedUnderSection174_4 := True
+  appointmentToOtherCourt := False
+  appointedByJusticeCabinetMember := False
+  seniorJudgeConsulted := False
+
+theorem section175_acting_deputy_with_s1744_status_is_valid :
+    section175_acting_deputy_with_s1744_status.valid := by
+  simp [ActingJudicialAppointment.valid,
+    section175_acting_deputy_with_s1744_status]
+
+def section175_other_court_acting_judge :
+    ActingJudicialAppointment where
+  appointmentToActingDeputyChiefJustice := False
+  appointmentToActingConstitutionalCourtJudge := False
+  presidentAppointsActingJudicialOfficer := False
+  vacancyOrAbsenceInOffice := False
+  recommendedByJusticeCabinetMember := False
+  chiefJusticeConcurs := False
+  actingDeputyChiefJusticeAppointeeWasAppointedUnderSection174_4 := False
+  appointmentToOtherCourt := True
+  appointedByJusticeCabinetMember := True
+  seniorJudgeConsulted := True
+
+theorem section175_other_court_acting_judge_is_valid :
+    section175_other_court_acting_judge.valid := by
+  simp [ActingJudicialAppointment.valid, section175_other_court_acting_judge]
+
 /-- Section 176: other judges remain in office until statutory discharge
 from active service; judicial remuneration is constitutionally protected. -/
 structure JudicialTenureAndRemuneration where
