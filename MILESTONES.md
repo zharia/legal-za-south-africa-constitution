@@ -5282,3 +5282,9 @@ Next canonical work: section 46.
 - Section 209: made the President-retains-responsibility and Cabinet-designation routes explicit and exclusive for standalone intelligence services; added witnesses and invalid both/neither cases.
 - Section 210: made the national-legislation scope and its coordination/civilian-monitoring requirements explicit; retained the inspector's presidential appointment and two-thirds National Assembly approval, and added an overcount counterexample.
 - Updated 14 Chapter 11 clause-audit/remediation rows. Exact-head CI for the latest source and documentation head pending; historical-source and legal-review gates remain open.
+
+## 26 December 2026 — Chapter 12 Sections 211–212
+
+- Section 211(2): separated conditional permission to function from actual operation; retained the qualification concerning authorities observing a system of customary law, applicable legislation/customs and amendments/repeal. Proved permission does not compel operation.
+- Section 212(2): enumerated all four specified subject-matter categories and added valid house/council witnesses plus invalid provincial-only council and out-of-scope subject-matter counterexamples.
+- Updated four Chapter 12 audit and remediation records. Exact-head Lean verification pending after correction of a conjunction-premise projection in the Section 211 temporal-scope theorem.
