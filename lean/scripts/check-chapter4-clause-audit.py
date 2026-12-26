@@ -841,18 +841,22 @@ def main() -> None:
                 },
                 "2": common | {
                     "section76_2_g_assembly_amended_version_requires_council_pass",
-                    "section76_2_f_i_council_version_fails_if_assembly_does_not_pass",
-                    "section76_2_h_i_alternative_version_requires_both_house_passes",
+                    "section76_2_f_i_council_version_failure_causes_lapse",
+                    "section76_2_h_i_alternative_version_requires_both_houses",
                     "section76_2_assembly_amended_version_council_passes_is_valid",
                 },
                 "2.4": common,
                 "2.4.1": common,
                 "2.4.2": common,
                 "2.4.3": common,
-                "2.6": common | {"section76_2_f_i_council_version_fails_if_assembly_does_not_pass"},
-                "2.7": common | {"section76_2_g_assembly_amended_version_requires_council_pass"},
-                "2.8": common | {"section76_2_h_i_alternative_version_requires_both_house_passes"},
-                "2.9": common | {"section76_2_f_i_council_version_fails_if_assembly_does_not_pass", "section76_2_h_i_alternative_version_requires_both_house_passes"},
+                "2.6": common | {"section76_2_f_i_council_version_failure_causes_lapse"},
+                "2.7": common | {
+                    "section76_2_g_assembly_amended_version_requires_council_pass",
+                    "section76_2_g_council_failure_no_lapse_is_valid",
+                    "section76_2_g_council_failure_no_assent_is_valid",
+                },
+                "2.8": common | {"section76_2_h_i_alternative_version_requires_both_houses"},
+                "2.9": common | {"section76_2_f_i_council_version_failure_causes_lapse", "section76_2_h_i_alternative_version_requires_both_houses"},
             }
             if not required_by_clause[row["clause_path"]].issubset(set(declarations)):
                 fail(f"line {line}: section 76 mediation outcome route is missing its clause-specific model/proof anchors")
