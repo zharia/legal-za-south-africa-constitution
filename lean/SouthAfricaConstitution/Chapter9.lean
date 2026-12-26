@@ -1067,13 +1067,13 @@ theorem section182_three_core_functions
 theorem section182_judicial_decisions_excluded
     (p : PublicProtectorFunctions) (h : p.compliant) :
     p.doesNotInvestigateCourtDecisions := by
-  exact h.2.2.2.1
+  exact h.2.2.2.2.1
 
 theorem section182_accessibility_and_public_reports
     (p : PublicProtectorFunctions) (h : p.compliant) :
     p.accessibleToAllPersonsAndCommunities ∧
     p.reportsOpenToPublicUnlessExceptionalStatutoryConfidentiality := by
-  exact ⟨h.2.2.2.2.1, h.2.2.2.2.2⟩
+  exact ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2⟩
 
 
 
