@@ -684,3 +684,7 @@ CI also identified a Section 184 annual-information theorem with an over-deep co
 ## Section 182 follow-up — 26 December 2026
 
 The Public Protector's three primary powers under section 182(1) are now expressly conditioned on regulation by national legislation. This closes a gap in the prior model, which had represented the powers themselves and additional statutory powers but omitted the subsection (1) regulatory condition. A negative witness rejects the powers' claimed availability without the required statutory regulation; the existing no-exercise witness preserves the distinction between possessing a power and exercising it. Section 182(1), (1.1)–(1.3) audit/queue rows are synchronised. Exact-head CI is pending.
+
+## Section 184 follow-up — 26 December 2026
+
+The Human Rights Commission's subsection (2) powers are now constrained by both express constitutional qualifications: they must be regulated by national legislation and be necessary to perform the Commission's functions. A theorem extracts both conditions; separate negative witnesses reject missing regulation and missing functional necessity. The existing no-exercise witness remains, because possessing a power does not compel its exercise in every case. Section 184(2), (2.1)–(2.4) audit/remediation rows are synchronised. Current statutory content and concrete necessity assessments remain external. Exact-head CI pending.
