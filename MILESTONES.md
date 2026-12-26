@@ -5047,3 +5047,11 @@ Next canonical work: section 46.
 - Distinguished the availability of discretionary suspension/costs powers from their actual exercise and conditions.
 - Updated all 13 audit and remediation rows (audit 0a5822ebaf8f80604a2871f2ff97d29cd64f180f; queue 4991f7882b9ba01f339cb9a76088e0832a82e7d0).
 - Code commit 75f4d35b137f1cf9cb21fd5228a7917819b074c7. Exact-head CI remains pending.
+
+## 26 December 2026 — Sections 123–124 publication and custody
+
+- Section 123 now models the transition from passed Bill to provincial Act on Premier assent/signature, prompt publication and the publication-day versus Act-specified commencement date.
+- Added default and specified-date commencement witnesses.
+- Retained section 124's conclusive-evidence and post-publication Constitutional Court custody obligations.
+- Updated the section 123 audit/remediation row (audit c08f1f18c74306b5a9328e79e505be356f89aeb3; queue c0b3ab29c95e03fd8aadc87d000a6e4a7b0a4391).
+- Code commit f901405c78569b308109ee87f72e814788f2ce2a. Exact-head CI remains pending.
