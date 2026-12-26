@@ -5202,3 +5202,10 @@ Next canonical work: section 46.
 - Added a dedicated NDPP appointment model requiring appointment by the President acting as head of the national executive, with positive and negative witnesses.
 - Added a discretionary no-review witness and a countermodel for omitting representations from a party the NDPP considers relevant under subsection (5)(d).
 - Updated Section 179(1.1) and (5.4) audit/queue rows. All remain PARTIAL / HISTORICAL_SOURCE_ONLY; exact-head CI pending.
+
+## 26 December 2026 — Section 180 and Chapter 8 review frontier
+
+- Section 180 now models residual national legislative competence as conditional on a matter concerning administration of justice and not dealt with in the Constitution. Added a countermodel for a matter already dealt with, while preserving the distinction between competence and actual enactment.
+- The three listed examples remain permissive and non-exhaustive. Updated Section 180(1) audit/queue rows.
+- The Section 165–180 Chapter 8 sequence has been reviewed in canonical order. Records remain PARTIAL / HISTORICAL_SOURCE_ONLY; this is not a claim of current-law reconciliation or legal completion.
+- Exact-head CI pending. Next sequential target: Chapter 9, Section 181.
