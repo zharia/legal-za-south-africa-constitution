@@ -1481,7 +1481,7 @@ theorem section178_one_k_requires_each_division_officeholder_or_validly_designat
       j.provincialPremierAlternateParticipatesWhenRelevant) ∧
     (j.provincialPremierAlternateParticipatesWhenRelevant →
       j.provincialPremierAlternateDesignatedByPremier) := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hDivision, _, _, _,
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hDivision,
     _, _, _, _⟩
   exact hDivision hDivisionMatter
 
