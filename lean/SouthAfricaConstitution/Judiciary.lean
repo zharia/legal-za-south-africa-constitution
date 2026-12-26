@@ -2208,6 +2208,38 @@ theorem section176_tenure_and_remuneration_protections
         ¬ t.otherJudgeDischargedUnderNationalAct) ∧
       t.judicialSalariesAllowancesBenefitsNotReduced := h
 
+/-- Section 176(3): the remuneration guarantee is independently
+testable; salaries, allowances and benefits cannot be reduced. -/
+def section176_judicial_remuneration_protected :
+    JudicialTenureAndRemuneration where
+  constitutionalCourtYearsInOffice := 12
+  constitutionalCourtAgeAtEnd := 70
+  constitutionalCourtTermNonRenewable := True
+  termExtendedByAct := False
+  otherJudgeStillInOffice := True
+  otherJudgeDischargedUnderNationalAct := False
+  judicialSalariesAllowancesBenefitsNotReduced := True
+
+theorem section176_judicial_remuneration_protection_is_compliant :
+    section176_judicial_remuneration_protected.valid := by
+  simp [JudicialTenureAndRemuneration.valid,
+    section176_judicial_remuneration_protected]
+
+def section176_judicial_remuneration_reduced :
+    JudicialTenureAndRemuneration where
+  constitutionalCourtYearsInOffice := 12
+  constitutionalCourtAgeAtEnd := 70
+  constitutionalCourtTermNonRenewable := True
+  termExtendedByAct := False
+  otherJudgeStillInOffice := True
+  otherJudgeDischargedUnderNationalAct := False
+  judicialSalariesAllowancesBenefitsNotReduced := False
+
+theorem section176_reduction_of_judicial_remuneration_is_noncompliant :
+    ¬ section176_judicial_remuneration_reduced.valid := by
+  simp [JudicialTenureAndRemuneration.valid,
+    section176_judicial_remuneration_reduced]
+
 /-- Section 177(1)–(2): removal requires a specified JSC finding, a
 two-thirds National Assembly resolution and presidential removal. -/
 theorem section177_removal_requires_one_jsc_ground_and_two_thirds
