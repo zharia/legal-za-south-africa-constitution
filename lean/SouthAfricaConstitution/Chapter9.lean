@@ -318,11 +318,55 @@ def section184AnnualInformation : List AnnualHumanRightsInformation :=
 theorem section184_has_seven_annual_information_categories :
     section184AnnualInformation.length = 7 := by rfl
 
+/-- Section 184(3): at least once each year, the Commission must require
+relevant organs of state to report measures taken towards realising the
+seven enumerated socio-economic rights. Additional categories may also be
+requested; the seven constitutional categories may not be omitted. -/
+structure Section184AnnualInformationRequest where
+  requestMadeAtLeastOnceEachYear : Prop
+  directedToRelevantOrgansOfState : Prop
+  concernsMeasuresTakenTowardsRealisation : Prop
+  requestedCategories : List AnnualHumanRightsInformation
+
+def Section184AnnualInformationRequest.valid
+    (r : Section184AnnualInformationRequest) : Prop :=
+  r.requestMadeAtLeastOnceEachYear ∧
+  r.directedToRelevantOrgansOfState ∧
+  r.concernsMeasuresTakenTowardsRealisation ∧
+  (∀ category, category ∈ section184AnnualInformation →
+    category ∈ r.requestedCategories)
+
+def section184_complete_annual_information_request :
+    Section184AnnualInformationRequest where
+  requestMadeAtLeastOnceEachYear := True
+  directedToRelevantOrgansOfState := True
+  concernsMeasuresTakenTowardsRealisation := True
+  requestedCategories := section184AnnualInformation
+
+theorem section184_annual_request_covers_all_seven_rights
+    (r : Section184AnnualInformationRequest) (h : r.valid) :
+    ∀ category, category ∈ section184AnnualInformation →
+      category ∈ r.requestedCategories := h.2.2.2.2
+
+def section184_annual_request_omitting_environment :
+    Section184AnnualInformationRequest where
+  requestMadeAtLeastOnceEachYear := True
+  directedToRelevantOrgansOfState := True
+  concernsMeasuresTakenTowardsRealisation := True
+  requestedCategories :=
+    [ .housing, .healthCare, .food, .water, .socialSecurity, .education ]
+
+theorem section184_annual_request_must_include_environment :
+    ¬ section184_annual_request_omitting_environment.valid := by
+  simp [Section184AnnualInformationRequest.valid,
+    section184_annual_request_omitting_environment,
+    section184AnnualInformation]
+
 structure SouthAfricanHumanRightsCommissionFunctions where
   promotesRespectAndCultureOfHumanRights : Prop
   promotesProtectionDevelopmentAndAttainment : Prop
   monitorsAndAssessesObservance : Prop
-  requestsAnnualStateInformationOnSection184Rights : Prop
+  annualInformationRequest : Section184AnnualInformationRequest
   powerToInvestigateAndReportOnHumanRightsObservance : Prop
   powerToTakeStepsToSecureAppropriateRedress : Prop
   powerToResearchAndEducate : Prop
@@ -340,7 +384,7 @@ def SouthAfricanHumanRightsCommissionFunctions.compliant
   h.promotesRespectAndCultureOfHumanRights ∧
   h.promotesProtectionDevelopmentAndAttainment ∧
   h.monitorsAndAssessesObservance ∧
-  h.requestsAnnualStateInformationOnSection184Rights ∧
+  h.annualInformationRequest.valid ∧
   h.powerToInvestigateAndReportOnHumanRightsObservance ∧
   h.powerToTakeStepsToSecureAppropriateRedress ∧
   h.powerToResearchAndEducate
@@ -367,7 +411,7 @@ def section184_powers_without_current_exercise :
   promotesRespectAndCultureOfHumanRights := True
   promotesProtectionDevelopmentAndAttainment := True
   monitorsAndAssessesObservance := True
-  requestsAnnualStateInformationOnSection184Rights := True
+  annualInformationRequest := section184_complete_annual_information_request
   powerToInvestigateAndReportOnHumanRightsObservance := True
   powerToTakeStepsToSecureAppropriateRedress := True
   powerToResearchAndEducate := True
@@ -792,8 +836,16 @@ theorem section184_mandatory_functions
 theorem section184_annual_state_information_request_is_mandatory
     (h : SouthAfricanHumanRightsCommissionFunctions)
     (proof : h.compliant) :
-    h.requestsAnnualStateInformationOnSection184Rights :=
+    h.annualInformationRequest.valid :=
   proof.2.2.2.1
+
+theorem section184_commission_must_request_all_seven_rights_categories
+    (h : SouthAfricanHumanRightsCommissionFunctions)
+    (proof : h.compliant) :
+    ∀ category, category ∈ section184AnnualInformation →
+      category ∈ h.annualInformationRequest.requestedCategories :=
+  section184_annual_request_covers_all_seven_rights
+    h.annualInformationRequest (section184_annual_state_information_request_is_mandatory h proof)
 
 theorem section184_seven_rights_information_categories :
     section184AnnualInformation.length = 7 := by rfl
