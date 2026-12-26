@@ -687,19 +687,36 @@ theorem section185_free_association_is_a_distinct_primary_basis :
 structure GenderEqualityCommissionFunctions where
   promotesRespectForGenderEquality : Prop
   promotesProtectionDevelopmentAndAttainmentOfGenderEquality : Prop
-  powerToMonitorInvestigateResearchEducateLobbyAdviseAndReport : Prop
+  powersRegulatedByNationalLegislation : Prop
+  powersNecessaryToAchievePrimaryObjects : Prop
+  mayMonitor : Prop
+  mayInvestigate : Prop
+  mayResearch : Prop
+  mayEducate : Prop
+  mayLobby : Prop
+  mayAdvise : Prop
+  mayReportOnGenderEqualityIssues : Prop
   thosePowersActuallyExercised : Prop
   nationalLegislationPrescribesAdditionalPowers : Prop
   hasAdditionalPowersPrescribedByNationalLegislation : Prop
 
 /-- Section 187(1) states mandatory equality-promotion functions; subsection
-(2) vests the powers necessary to perform them. The listed powers are not
-required to be exercised in every represented matter. -/
+(2) vests seven distinct powers, regulated by national legislation and
+necessary to achieve those primary objects. Possession does not require
+exercise of every power in every matter. -/
 def GenderEqualityCommissionFunctions.compliant
     (g : GenderEqualityCommissionFunctions) : Prop :=
   g.promotesRespectForGenderEquality ∧
   g.promotesProtectionDevelopmentAndAttainmentOfGenderEquality ∧
-  g.powerToMonitorInvestigateResearchEducateLobbyAdviseAndReport
+  g.powersRegulatedByNationalLegislation ∧
+  g.powersNecessaryToAchievePrimaryObjects ∧
+  g.mayMonitor ∧
+  g.mayInvestigate ∧
+  g.mayResearch ∧
+  g.mayEducate ∧
+  g.mayLobby ∧
+  g.mayAdvise ∧
+  g.mayReportOnGenderEqualityIssues
 
 def GenderEqualityCommissionFunctions.additionalPowersRule
     (g : GenderEqualityCommissionFunctions) : Prop :=
@@ -1038,18 +1055,33 @@ theorem section187_gender_equality_mandate
     g.promotesProtectionDevelopmentAndAttainmentOfGenderEquality := by
   exact ⟨h.1, h.2.1⟩
 
-/-- Section 187(2) vests the listed powers in the Commission; compliance
-does not require every power to be exercised in every matter. -/
+/-- Section 187(2) vests seven separately represented powers in the
+Commission, subject to national legislation and necessity for its objects. -/
 theorem section187_powers_are_vested_not_compulsorily_exercised
     (g : GenderEqualityCommissionFunctions) (h : g.compliant) :
-    g.powerToMonitorInvestigateResearchEducateLobbyAdviseAndReport :=
-  h.2.2
+    g.powersRegulatedByNationalLegislation ∧
+    g.powersNecessaryToAchievePrimaryObjects ∧
+    g.mayMonitor ∧ g.mayInvestigate ∧ g.mayResearch ∧
+    g.mayEducate ∧ g.mayLobby ∧ g.mayAdvise ∧
+    g.mayReportOnGenderEqualityIssues := by
+  rcases h with ⟨_, _, hRegulated, hNecessary, hMonitor, hInvestigate,
+    hResearch, hEducate, hLobby, hAdvise, hReport⟩
+  exact ⟨hRegulated, hNecessary, hMonitor, hInvestigate, hResearch,
+    hEducate, hLobby, hAdvise, hReport⟩
 
 def section187_powers_without_current_exercise :
     GenderEqualityCommissionFunctions where
   promotesRespectForGenderEquality := True
   promotesProtectionDevelopmentAndAttainmentOfGenderEquality := True
-  powerToMonitorInvestigateResearchEducateLobbyAdviseAndReport := True
+  powersRegulatedByNationalLegislation := True
+  powersNecessaryToAchievePrimaryObjects := True
+  mayMonitor := True
+  mayInvestigate := True
+  mayResearch := True
+  mayEducate := True
+  mayLobby := True
+  mayAdvise := True
+  mayReportOnGenderEqualityIssues := True
   thosePowersActuallyExercised := False
   nationalLegislationPrescribesAdditionalPowers := False
   hasAdditionalPowersPrescribedByNationalLegislation := False
@@ -1059,6 +1091,28 @@ theorem section187_power_does_not_compel_exercise :
     ¬ section187_powers_without_current_exercise.thosePowersActuallyExercised := by
   simp [GenderEqualityCommissionFunctions.compliant,
     section187_powers_without_current_exercise]
+
+def section187_missing_monitoring_power :
+    GenderEqualityCommissionFunctions where
+  promotesRespectForGenderEquality := True
+  promotesProtectionDevelopmentAndAttainmentOfGenderEquality := True
+  powersRegulatedByNationalLegislation := True
+  powersNecessaryToAchievePrimaryObjects := True
+  mayMonitor := False
+  mayInvestigate := True
+  mayResearch := True
+  mayEducate := True
+  mayLobby := True
+  mayAdvise := True
+  mayReportOnGenderEqualityIssues := True
+  thosePowersActuallyExercised := False
+  nationalLegislationPrescribesAdditionalPowers := False
+  hasAdditionalPowersPrescribedByNationalLegislation := False
+
+theorem section187_each_listed_power_is_separately_required :
+    ¬ section187_missing_monitoring_power.compliant := by
+  simp [GenderEqualityCommissionFunctions.compliant,
+    section187_missing_monitoring_power]
 
 
 
