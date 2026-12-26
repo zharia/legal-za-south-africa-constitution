@@ -5246,3 +5246,10 @@ Next canonical work: section 46.
 - Updated `lean/PROGRESS.md`, `lean/WORKSTREAM_HANDOFF.md` and `lean/FORMALIZATION_STATUS.md`.
 - Exact-head workflow is still the verification gate; deployment success and successful Lean compilation do not establish full CI success or legal completeness.
 - The latest inventory remains 623 MODELLED, 997 PARTIAL and 80 UNASSESSED across 1,700 clause/text records. Chapter 9 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Next canonical target: Section 189.
+
+## 26 December 2026 — Section 190 election-result deadline integration
+
+- Integrated the Electoral Commission's obligation to declare results within the statutory period with the separate requirement that the period be as short as reasonably possible.
+- Added positive and negative Lean witnesses: a complete compliant election deadline, and a counterexample in which election duties are otherwise satisfied but the prescribed period is not reasonably short.
+- Synchronized Section 190(1) and 190(1.3) clause-audit and remediation entries.
+- Documentation CI had passed before this code change; exact-head CI for the Section 190 changes remained in progress.
