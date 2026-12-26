@@ -5228,3 +5228,10 @@ Next canonical work: section 46.
 - Added the express requirements that the Human Rights Commission's subsection (2) powers be regulated by national legislation and necessary to perform its functions.
 - Added separate negative witnesses for missing statutory regulation and missing functional necessity; preserved the distinction between powers and their actual exercise.
 - Updated Section 184(2), (2.1)–(2.4) audit/queue rows. Exact-head CI pending.
+
+## 26 December 2026 — Sections 185–187
+
+- Section 185 now has countermodels for missing statutory regulation and functional necessity of the CRL Commission's powers.
+- Section 186 now has positive and negative witnesses for both broad community representation and broad reflection of national gender composition; no numerical quota was invented.
+- Section 187 now has countermodels for missing statutory regulation and functional necessity of the Gender Equality Commission's powers; existing no-exercise and missing-monitoring witnesses remain.
+- Updated Section 185(2), Section 186(1)–(2.2), and Section 187(2) audit/queue records. Repaired Section 182 proof projections after the statutory-regulation field addition. Exact-head CI pending.
