@@ -14415,6 +14415,25 @@ theorem section76_2_g_assembly_amended_version_requires_council_pass
       using hRule
   exact hRule' hCouncilPassed
 
+/-- Section 76(2)(j) imports subsection (1)(i): if the Council does
+not pass the Assembly-amended version, the Bill lapses unless the Assembly
+again passes it with two-thirds support. -/
+theorem section76_2_g_j_assembly_version_requires_two_thirds_fallback
+    (m : Section76BillMediation) (h : m.valid)
+    (hCouncilOrigin : m.originatedInNationalAssembly = false)
+    (hAgreed : m.mediationCommitteeAgreed)
+    (hOutcome : m.outcome = .nationalAssemblyVersion)
+    (hCouncilDidNotPass : ¬ m.councilPassesVersion) :
+    m.billLapses ↔ ¬ m.nationalAssemblyRepassesWithTwoThirds := by
+  have hRule := h.2.2 hAgreed
+  have hRule' :
+      (m.councilPassesVersion → ¬ m.billLapses) ∧
+      (¬ m.councilPassesVersion →
+        (m.billLapses ↔ ¬ m.nationalAssemblyRepassesWithTwoThirds)) := by
+    simpa [Section76BillMediation.outcomeRule, hCouncilOrigin, hOutcome]
+      using hRule
+  exact hRule'.2 hCouncilDidNotPass
+
 /-- Section 76(1)(f)–(i): if the Council does not pass the Assembly
 version, the Bill lapses unless the Assembly's two-thirds fallback succeeds. -/
 theorem section76_1_f_i_assembly_version_requires_council_pass_or_fallback
@@ -14601,6 +14620,65 @@ theorem section76_2_h_j_alternative_version_requires_both_houses_or_fallback
     simpa [Section76BillMediation.outcomeRule, hCouncilOrigin, hOutcome]
       using hRule
   exact hRule'.2 hSomeHouseDidNotPass
+
+/-- Countermodel: a Council-originated Assembly version is not
+passed by the Council, no two-thirds fallback occurs, but the Bill is not
+lapsed, contrary to subsection (2)(j). -/
+def section76_2_j_assembly_version_without_fallback_countermodel :
+    Section76BillMediation where
+  originatedInNationalAssembly := False
+  mediationCommitteeAgreed := True
+  daysInMediation := 20
+  outcome := .nationalAssemblyVersion
+  nationalAssemblyPassesVersion := False
+  councilPassesVersion := False
+  nationalAssemblyRepassesWithTwoThirds := False
+  nationalAssemblyRepassesOriginalBillWithTwoThirds := False
+  billLapses := False
+
+theorem section76_2_j_assembly_version_without_fallback_is_invalid :
+    ¬ section76_2_j_assembly_version_without_fallback_countermodel.valid := by
+  simp [Section76BillMediation.valid, Section76BillMediation.outcomeRule,
+    section76_2_j_assembly_version_without_fallback_countermodel]
+
+/-- Countermodel: the Assembly fails to pass the Council version, no
+original-Bill two-thirds fallback occurs, but the Bill does not lapse. -/
+def section76_2_j_council_version_without_fallback_countermodel :
+    Section76BillMediation where
+  originatedInNationalAssembly := False
+  mediationCommitteeAgreed := True
+  daysInMediation := 20
+  outcome := .councilVersion
+  nationalAssemblyPassesVersion := False
+  councilPassesVersion := True
+  nationalAssemblyRepassesWithTwoThirds := False
+  nationalAssemblyRepassesOriginalBillWithTwoThirds := False
+  billLapses := False
+
+theorem section76_2_j_council_version_without_fallback_is_invalid :
+    ¬ section76_2_j_council_version_without_fallback_countermodel.valid := by
+  simp [Section76BillMediation.valid, Section76BillMediation.outcomeRule,
+    section76_2_j_council_version_without_fallback_countermodel]
+
+/-- Countermodel: neither House passes an alternative version and neither
+two-thirds fallback is exercised, but the Council-originated Bill is not
+lapsed as subsection (2)(j) requires. -/
+def section76_2_j_alternative_version_without_fallback_countermodel :
+    Section76BillMediation where
+  originatedInNationalAssembly := False
+  mediationCommitteeAgreed := True
+  daysInMediation := 20
+  outcome := .alternativeVersion
+  nationalAssemblyPassesVersion := False
+  councilPassesVersion := False
+  nationalAssemblyRepassesWithTwoThirds := False
+  nationalAssemblyRepassesOriginalBillWithTwoThirds := False
+  billLapses := False
+
+theorem section76_2_j_alternative_version_without_fallback_is_invalid :
+    ¬ section76_2_j_alternative_version_without_fallback_countermodel.valid := by
+  simp [Section76BillMediation.valid, Section76BillMediation.outcomeRule,
+    section76_2_j_alternative_version_without_fallback_countermodel]
 
 /-- Section 76(1)(f)–(j): a failed required House vote cannot leave an
 Assembly-originated Bill neither passed nor lapsed without the fallback. -/
