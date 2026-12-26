@@ -604,6 +604,56 @@ theorem section219_scope_requires_all_constitutional_groups
     r.frameworkForConstitutionalCommissionMembers ∧
     r.includesBroadcastingAuthorityMembers := h
 
+/-- Section 213(1)–(3): National Revenue Fund receipts, reasonable
+statutory exclusions, conditional withdrawal routes and the provincial
+equitable-share direct charge. -/
+structure NationalRevenueFundControl where
+  allNationalGovernmentMoneyPaidIntoFund : Prop
+  moneyExcludedByActOfParliament : Prop
+  exclusionIsReasonable : Prop
+  actualWithdrawalOccurs : Prop
+  withdrawalsByParliamentaryAppropriation : Prop
+  withdrawalsByConstitutionalOrStatutoryDirectCharge : Prop
+  provincialEquitableShareIsDirectCharge : Prop
+
+def NationalRevenueFundControl.valid
+    (f : NationalRevenueFundControl) : Prop :=
+  f.allNationalGovernmentMoneyPaidIntoFund ∧
+  (f.moneyExcludedByActOfParliament → f.exclusionIsReasonable) ∧
+  (f.actualWithdrawalOccurs →
+    (f.withdrawalsByParliamentaryAppropriation ∨
+      f.withdrawalsByConstitutionalOrStatutoryDirectCharge)) ∧
+  f.provincialEquitableShareIsDirectCharge
+
+/-- Section 226(1)–(4): Provincial Revenue Fund receipts, reasonable
+statutory exclusions, conditional withdrawal routes, local-government
+direct charge and the conditional national legislative framework. -/
+structure ProvincialRevenueFundControl where
+  allProvincialGovernmentMoneyPaidIntoFund : Prop
+  moneyExcludedByActOfParliament : Prop
+  exclusionIsReasonable : Prop
+  actualWithdrawalOccurs : Prop
+  withdrawalsByProvincialAppropriation : Prop
+  withdrawalsByConstitutionalOrProvincialActDirectCharge : Prop
+  localGovernmentAllocationIsDirectCharge : Prop
+  nationalLegislationMayDetermineFramework : Prop
+  frameworkActuallyEnacted : Prop
+  frameworkProvidesForProvincialDirectChargeAuthorisation : Prop
+  frameworkRequiresPaymentOfAllocatedRevenueToMunicipalities : Prop
+
+def ProvincialRevenueFundControl.valid
+    (f : ProvincialRevenueFundControl) : Prop :=
+  f.allProvincialGovernmentMoneyPaidIntoFund ∧
+  (f.moneyExcludedByActOfParliament → f.exclusionIsReasonable) ∧
+  (f.actualWithdrawalOccurs →
+    (f.withdrawalsByProvincialAppropriation ∨
+      f.withdrawalsByConstitutionalOrProvincialActDirectCharge)) ∧
+  f.localGovernmentAllocationIsDirectCharge ∧
+  f.nationalLegislationMayDetermineFramework ∧
+  (f.frameworkActuallyEnacted →
+    f.frameworkProvidesForProvincialDirectChargeAuthorisation ∧
+    f.frameworkRequiresPaymentOfAllocatedRevenueToMunicipalities)
+
 /-- Section 220: FFC independence, statutory operation and its
 recommendation role. -/
 structure FinancialAndFiscalCommissionFramework where
