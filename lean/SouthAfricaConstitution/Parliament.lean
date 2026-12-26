@@ -16441,6 +16441,221 @@ theorem section79_constitutional_court_referral_before_reconsideration_is_invali
   simp [PresidentialBillDecision.compliant,
     section79_premature_constitutional_court_referral_countermodel]
 
+/-- Initial assent route: a Bill passed under this Chapter may be
+assented to and signed without a constitutional-reservations referral. -/
+def section79_initial_assent_witness : PresidentialBillDecision where
+  billPassedByParliament := True
+  presidentAssentsAndSigns := True
+  constitutionalReservationsExist := False
+  billReferredBackForReconsideration := False
+  reservationsConcernNCOPProceduralMatter := False
+  originalBillUsedSection74_1_2_or_3b_orSection76 := False
+  ncopParticipatesInReconsideration := False
+  billActuallyReconsidered := False
+  reservationsFullyAccommodatedAfterReconsideration := False
+  referredToConstitutionalCourt := False
+  constitutionalCourtDecidesBillConstitutional := False
+
+theorem section79_initial_assent_route_is_compliant :
+    section79_initial_assent_witness.compliant := by
+  simp [PresidentialBillDecision.compliant,
+    section79_initial_assent_witness]
+
+/-- A return for reconsideration is a distinct pending route. -/
+def section79_return_for_reconsideration_witness :
+    PresidentialBillDecision where
+  billPassedByParliament := True
+  presidentAssentsAndSigns := False
+  constitutionalReservationsExist := True
+  billReferredBackForReconsideration := True
+  reservationsConcernNCOPProceduralMatter := False
+  originalBillUsedSection74_1_2_or_3b_orSection76 := False
+  ncopParticipatesInReconsideration := False
+  billActuallyReconsidered := False
+  reservationsFullyAccommodatedAfterReconsideration := False
+  referredToConstitutionalCourt := False
+  constitutionalCourtDecidesBillConstitutional := False
+
+theorem section79_return_for_reconsideration_is_compliant :
+    section79_return_for_reconsideration_witness.compliant := by
+  simp [PresidentialBillDecision.compliant,
+    PresidentialBillDecision.ncopParticipationRequired,
+    section79_return_for_reconsideration_witness]
+
+/-- Once reconsideration fully accommodates the reservations, assent
+and signature are mandatory. -/
+def section79_accommodated_reservations_witness :
+    PresidentialBillDecision where
+  billPassedByParliament := True
+  presidentAssentsAndSigns := True
+  constitutionalReservationsExist := True
+  billReferredBackForReconsideration := True
+  reservationsConcernNCOPProceduralMatter := False
+  originalBillUsedSection74_1_2_or_3b_orSection76 := False
+  ncopParticipatesInReconsideration := False
+  billActuallyReconsidered := True
+  reservationsFullyAccommodatedAfterReconsideration := True
+  referredToConstitutionalCourt := False
+  constitutionalCourtDecidesBillConstitutional := False
+
+theorem section79_accommodated_reservations_route_is_compliant :
+    section79_accommodated_reservations_witness.compliant := by
+  simp [PresidentialBillDecision.compliant,
+    PresidentialBillDecision.ncopParticipationRequired,
+    section79_accommodated_reservations_witness]
+
+/-- If reservations remain unaccommodated, the President may assent
+without referring the Bill to the Constitutional Court. -/
+def section79_unaccommodated_direct_assent_witness :
+    PresidentialBillDecision where
+  billPassedByParliament := True
+  presidentAssentsAndSigns := True
+  constitutionalReservationsExist := True
+  billReferredBackForReconsideration := True
+  reservationsConcernNCOPProceduralMatter := False
+  originalBillUsedSection74_1_2_or_3b_orSection76 := False
+  ncopParticipatesInReconsideration := False
+  billActuallyReconsidered := True
+  reservationsFullyAccommodatedAfterReconsideration := False
+  referredToConstitutionalCourt := False
+  constitutionalCourtDecidesBillConstitutional := False
+
+theorem section79_unaccommodated_direct_assent_is_compliant :
+    section79_unaccommodated_direct_assent_witness.compliant := by
+  simp [PresidentialBillDecision.compliant,
+    PresidentialBillDecision.ncopParticipationRequired,
+    section79_unaccommodated_direct_assent_witness]
+
+/-- If reservations remain unaccommodated, the President may instead
+refer the Bill to the Constitutional Court after reconsideration. -/
+def section79_unaccommodated_court_referral_witness :
+    PresidentialBillDecision where
+  billPassedByParliament := True
+  presidentAssentsAndSigns := False
+  constitutionalReservationsExist := True
+  billReferredBackForReconsideration := True
+  reservationsConcernNCOPProceduralMatter := False
+  originalBillUsedSection74_1_2_or_3b_orSection76 := False
+  ncopParticipatesInReconsideration := False
+  billActuallyReconsidered := True
+  reservationsFullyAccommodatedAfterReconsideration := False
+  referredToConstitutionalCourt := True
+  constitutionalCourtDecidesBillConstitutional := False
+
+theorem section79_unaccommodated_court_referral_is_compliant :
+    section79_unaccommodated_court_referral_witness.compliant := by
+  simp [PresidentialBillDecision.compliant,
+    PresidentialBillDecision.ncopParticipationRequired,
+    section79_unaccommodated_court_referral_witness]
+
+/-- A Constitutional Court finding that the Bill is constitutional
+activates the President's mandatory assent duty. -/
+def section79_court_finds_bill_constitutional_witness :
+    PresidentialBillDecision where
+  billPassedByParliament := True
+  presidentAssentsAndSigns := True
+  constitutionalReservationsExist := True
+  billReferredBackForReconsideration := True
+  reservationsConcernNCOPProceduralMatter := False
+  originalBillUsedSection74_1_2_or_3b_orSection76 := False
+  ncopParticipatesInReconsideration := False
+  billActuallyReconsidered := True
+  reservationsFullyAccommodatedAfterReconsideration := False
+  referredToConstitutionalCourt := True
+  constitutionalCourtDecidesBillConstitutional := True
+
+theorem section79_constitutional_court_finding_requires_assent :
+    section79_court_finds_bill_constitutional_witness.compliant := by
+  simp [PresidentialBillDecision.compliant,
+    PresidentialBillDecision.ncopParticipationRequired,
+    section79_court_finds_bill_constitutional_witness]
+
+/-- Countermodel: a passed Bill receives neither assent nor a
+constitutionally reserved return. -/
+def section79_no_assent_or_return_countermodel :
+    PresidentialBillDecision where
+  billPassedByParliament := True
+  presidentAssentsAndSigns := False
+  constitutionalReservationsExist := False
+  billReferredBackForReconsideration := False
+  reservationsConcernNCOPProceduralMatter := False
+  originalBillUsedSection74_1_2_or_3b_orSection76 := False
+  ncopParticipatesInReconsideration := False
+  billActuallyReconsidered := False
+  reservationsFullyAccommodatedAfterReconsideration := False
+  referredToConstitutionalCourt := False
+  constitutionalCourtDecidesBillConstitutional := False
+
+theorem section79_passed_bill_requires_assent_or_reserved_return :
+    ¬ section79_no_assent_or_return_countermodel.compliant := by
+  simp [PresidentialBillDecision.compliant,
+    section79_no_assent_or_return_countermodel]
+
+/-- Countermodel: return without constitutional reservations. -/
+def section79_return_without_reservations_countermodel :
+    PresidentialBillDecision where
+  billPassedByParliament := True
+  presidentAssentsAndSigns := False
+  constitutionalReservationsExist := False
+  billReferredBackForReconsideration := True
+  reservationsConcernNCOPProceduralMatter := False
+  originalBillUsedSection74_1_2_or_3b_orSection76 := False
+  ncopParticipatesInReconsideration := False
+  billActuallyReconsidered := False
+  reservationsFullyAccommodatedAfterReconsideration := False
+  referredToConstitutionalCourt := False
+  constitutionalCourtDecidesBillConstitutional := False
+
+theorem section79_return_requires_constitutional_reservations :
+    ¬ section79_return_without_reservations_countermodel.compliant := by
+  simp [PresidentialBillDecision.compliant,
+    section79_return_without_reservations_countermodel]
+
+/-- Countermodel: a relevant NCOP procedural reservation triggers
+participation in reconsideration. -/
+def section79_omitted_required_ncop_participation_countermodel :
+    PresidentialBillDecision where
+  billPassedByParliament := True
+  presidentAssentsAndSigns := False
+  constitutionalReservationsExist := True
+  billReferredBackForReconsideration := True
+  reservationsConcernNCOPProceduralMatter := True
+  originalBillUsedSection74_1_2_or_3b_orSection76 := False
+  ncopParticipatesInReconsideration := False
+  billActuallyReconsidered := True
+  reservationsFullyAccommodatedAfterReconsideration := True
+  referredToConstitutionalCourt := False
+  constitutionalCourtDecidesBillConstitutional := False
+
+theorem section79_required_ncop_participation_cannot_be_omitted :
+    ¬ section79_omitted_required_ncop_participation_countermodel.compliant := by
+  simp [PresidentialBillDecision.compliant,
+    PresidentialBillDecision.ncopParticipationRequired,
+    section79_omitted_required_ncop_participation_countermodel]
+
+/-- Countermodel: following reconsideration, unaccommodated reservations
+are left unresolved without either assent or Constitutional Court referral. -/
+def section79_unaccommodated_no_decision_countermodel :
+    PresidentialBillDecision where
+  billPassedByParliament := True
+  presidentAssentsAndSigns := False
+  constitutionalReservationsExist := True
+  billReferredBackForReconsideration := True
+  reservationsConcernNCOPProceduralMatter := False
+  originalBillUsedSection74_1_2_or_3b_orSection76 := False
+  ncopParticipatesInReconsideration := False
+  billActuallyReconsidered := True
+  reservationsFullyAccommodatedAfterReconsideration := False
+  referredToConstitutionalCourt := False
+  constitutionalCourtDecidesBillConstitutional := False
+
+theorem section79_unaccommodated_reservations_require_assent_or_court :
+    ¬ section79_unaccommodated_no_decision_countermodel.compliant := by
+  simp [PresidentialBillDecision.compliant,
+    PresidentialBillDecision.ncopParticipationRequired,
+    section79_unaccommodated_no_decision_countermodel]
+
+
 /-- Section 80: one third of National Assembly members may apply within
 30 days after assent for constitutional review of an Act. -/
 structure ParliamentaryConstitutionalChallenge where
