@@ -1218,21 +1218,106 @@ theorem section219_broadcasting_authority_requires_framework :
   simp [RemunerationFrameworkScope.valid,
     section219_scope_missing_broadcasting_authority]
 
+/-- Section 220(1)–(3): the Commission's recommendation remit covers
+this Chapter and national legislation; recipients include Parliament,
+provincial legislatures and any further authorities designated by national
+legislation. The Commission is independent, impartial, functions under an
+Act of Parliament and considers all relevant factors, including s 214(2). -/
 structure FinancialAndFiscalCommissionFramework where
   establishedForRepublic : Prop
+  recommendationFunctionsProvidedInChapterOrNationalLegislation : Prop
+  makesRecommendationsToParliament : Prop
+  makesRecommendationsToProvincialLegislatures : Prop
+  otherAuthoritiesDeterminedByNationalLegislation : Prop
+  makesRecommendationsToAllDesignatedOtherAuthorities : Prop
   independentAndSubjectOnlyToConstitutionAndLaw : Prop
   impartial : Prop
   functionsUnderActOfParliament : Prop
-  makesRecommendationsToParliamentProvincialLegislaturesAndOtherAuthorities : Prop
   considersAllRelevantFactorsIncludingSection214_2 : Prop
 
 def FinancialAndFiscalCommissionFramework.valid
     (f : FinancialAndFiscalCommissionFramework) : Prop :=
   f.establishedForRepublic ∧
-  f.independentAndSubjectOnlyToConstitutionAndLaw ∧ f.impartial ∧
+  f.recommendationFunctionsProvidedInChapterOrNationalLegislation ∧
+  f.makesRecommendationsToParliament ∧
+  f.makesRecommendationsToProvincialLegislatures ∧
+  (f.otherAuthoritiesDeterminedByNationalLegislation →
+    f.makesRecommendationsToAllDesignatedOtherAuthorities) ∧
+  f.independentAndSubjectOnlyToConstitutionAndLaw ∧
+  f.impartial ∧
   f.functionsUnderActOfParliament ∧
-  f.makesRecommendationsToParliamentProvincialLegislaturesAndOtherAuthorities ∧
   f.considersAllRelevantFactorsIncludingSection214_2
+
+def section220_valid_FFC_framework : FinancialAndFiscalCommissionFramework where
+  establishedForRepublic := True
+  recommendationFunctionsProvidedInChapterOrNationalLegislation := True
+  makesRecommendationsToParliament := True
+  makesRecommendationsToProvincialLegislatures := True
+  otherAuthoritiesDeterminedByNationalLegislation := True
+  makesRecommendationsToAllDesignatedOtherAuthorities := True
+  independentAndSubjectOnlyToConstitutionAndLaw := True
+  impartial := True
+  functionsUnderActOfParliament := True
+  considersAllRelevantFactorsIncludingSection214_2 := True
+
+theorem section220_FFC_framework_complies_with_constitution :
+    section220_valid_FFC_framework.valid := by
+  simp [FinancialAndFiscalCommissionFramework.valid,
+    section220_valid_FFC_framework]
+
+def section220_invalid_FFC_not_independent :
+    FinancialAndFiscalCommissionFramework where
+  establishedForRepublic := True
+  recommendationFunctionsProvidedInChapterOrNationalLegislation := True
+  makesRecommendationsToParliament := True
+  makesRecommendationsToProvincialLegislatures := True
+  otherAuthoritiesDeterminedByNationalLegislation := False
+  makesRecommendationsToAllDesignatedOtherAuthorities := False
+  independentAndSubjectOnlyToConstitutionAndLaw := False
+  impartial := True
+  functionsUnderActOfParliament := True
+  considersAllRelevantFactorsIncludingSection214_2 := True
+
+theorem section220_FFC_must_be_independent :
+    ¬ section220_invalid_FFC_not_independent.valid := by
+  simp [FinancialAndFiscalCommissionFramework.valid,
+    section220_invalid_FFC_not_independent]
+
+def section220_invalid_FFC_omits_statutorily_designated_authorities :
+    FinancialAndFiscalCommissionFramework where
+  establishedForRepublic := True
+  recommendationFunctionsProvidedInChapterOrNationalLegislation := True
+  makesRecommendationsToParliament := True
+  makesRecommendationsToProvincialLegislatures := True
+  otherAuthoritiesDeterminedByNationalLegislation := True
+  makesRecommendationsToAllDesignatedOtherAuthorities := False
+  independentAndSubjectOnlyToConstitutionAndLaw := True
+  impartial := True
+  functionsUnderActOfParliament := True
+  considersAllRelevantFactorsIncludingSection214_2 := True
+
+theorem section220_FFC_must_address_designated_other_authorities :
+    ¬ section220_invalid_FFC_omits_statutorily_designated_authorities.valid := by
+  simp [FinancialAndFiscalCommissionFramework.valid,
+    section220_invalid_FFC_omits_statutorily_designated_authorities]
+
+def section220_invalid_FFC_omits_section214_factors :
+    FinancialAndFiscalCommissionFramework where
+  establishedForRepublic := True
+  recommendationFunctionsProvidedInChapterOrNationalLegislation := True
+  makesRecommendationsToParliament := True
+  makesRecommendationsToProvincialLegislatures := True
+  otherAuthoritiesDeterminedByNationalLegislation := False
+  makesRecommendationsToAllDesignatedOtherAuthorities := False
+  independentAndSubjectOnlyToConstitutionAndLaw := True
+  impartial := True
+  functionsUnderActOfParliament := True
+  considersAllRelevantFactorsIncludingSection214_2 := False
+
+theorem section220_FFC_must_consider_all_relevant_factors :
+    ¬ section220_invalid_FFC_omits_section214_factors.valid := by
+  simp [FinancialAndFiscalCommissionFramework.valid,
+    section220_invalid_FFC_omits_section214_factors]
 
 /-- Section 221: FFC membership is nine, appointed by the President through
 consultative list routes; members require expertise and statutory tenure. -/
