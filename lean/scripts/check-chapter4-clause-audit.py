@@ -963,7 +963,7 @@ def main() -> None:
                 "5": {
                     "Section74DetailedPublicProcess",
                     "Section74DetailedPublicProcess.valid",
-                    "Section74DetailedPublicProcess.particularsPublishedForPublicComment",
+                    "particularsPublishedForPublicComment",
                     "section74_detailed_public_process_baseline_is_valid",
                     "section74_detailed_ncop_approval_process_baseline_is_valid",
                     "Section74DetailedPublicProcess.ncopApprovalRequired",
@@ -1000,9 +1000,9 @@ def main() -> None:
                 "6": {
                     "Section74DetailedPublicProcess.ncopApprovalRequired",
                     "Section74CommentOrigin",
-                    "Section74DetailedPublicProcess.writtenCommentsReceived",
-                    "Section74DetailedPublicProcess.writtenCommentsSubmittedToSpeakerForTabling",
-                    "Section74DetailedPublicProcess.writtenCommentsSubmittedToNCOPChairpersonForTabling",
+                    "writtenCommentsReceived",
+                    "writtenCommentsSubmittedToSpeakerForTabling",
+                    "writtenCommentsSubmittedToNCOPChairpersonForTabling",
                     "section74_5_6_ncop_routes_share_amendment_classification",
                     "section74_6_written_comments_are_tabled",
                     "section74_6_covered_comments_are_tabled_with_ncop_chairperson",
@@ -1051,7 +1051,7 @@ def main() -> None:
                 },
                 "8": {
                     "ConstitutionalAmendmentVote.affectedProvinceApprovalRequired",
-                    "ConstitutionalAmendmentVote.billOrRelevantPartConcernsOnlySpecificProvinceOrProvinces",
+                    "billOrRelevantPartConcernsOnlySpecificProvinceOrProvinces",
                     "section74_8_specific_province_approval_is_obligatory",
                     "section74_8_specific_province_approval_witness",
                     "section74_8_specific_province_approval_witness_is_valid",
