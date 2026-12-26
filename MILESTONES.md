@@ -4877,3 +4877,11 @@ Next canonical work: section 46.
 - The only failure was remediation-queue parity: the evidence-gap field for Section 90 clause 90(1) did not match its Chapter 5 audit row.
 - Corrected that single queue field from the audit record verbatim in commit `b34defa8b90908cd5c1ac212ea33c01df89efaab`; no model or status changes were made.
 - Exact-head CI on the corrected commit is still required. Section 90 remains PARTIAL / HISTORICAL_SOURCE_ONLY. Section 91 is next only after the correction passes.
+
+
+## 26 December 2026 — Section 90 remediation trace: column-level correction
+
+- Exact-head workflow 8105 built all 37 Lean targets and passed source, coverage, amendment, schedule, unnumbered-source, chapter-audit and report-reproducibility checks. It still failed the remediation parity guard for Section 90(1)(1), because the queue's evidence-gap field (queue column 10) did not equal the corresponding audit evidence-gap field (audit column 9).
+- The earlier correction had targeted the wrong queue field; the mismatch was therefore not resolved. Corrected the precise queue field by copying the Section 90(1)(1) audit evidence-gap value verbatim, preserving the queue summary, declaration references, legal-currency status, task, evidence and OPEN status. Commit `355233e2b37a8e55ddc84abf36d534473ab2705f`.
+- This is a trace-data correction only; no Lean semantics or audit classifications changed. The next push-triggered exact-head workflow must pass before Section 90 can be closed or Section 91 model code is committed.
+- Section 91 source audit is prepared from `en/05.md`: Cabinet membership; presidential appointment, allocation of powers/functions and dismissal; Deputy President selection restricted to Assembly members; any number of Ministers from Assembly; maximum two Ministers from outside Assembly; appointment of a Cabinet member as leader of government business in the Assembly; and the Deputy President's duty to assist the President. These are separate constraints, not a single undifferentiated Cabinet predicate.
