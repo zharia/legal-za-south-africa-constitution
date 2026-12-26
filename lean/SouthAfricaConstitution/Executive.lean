@@ -65,6 +65,7 @@ theorem section84_every_function_is_enumerated
     f ∈ section84EnumeratedFunctions := by
   cases f <;> simp [section84EnumeratedFunctions]
 
+/-- Ontology: `ZA-CONST:Power` and `ZA-CONST:Competence`. Section 85(2): executive functions exercised by the President with Cabinet. -/
 /-- A positive witness schema for every enumerated presidential function.
 The constitutional/legislative source is explicit; the two special
 conditions are supplied without being imposed on unrelated functions. -/
@@ -110,7 +111,7 @@ def PresidentialPowers.valid (p : PresidentialPowers) : Prop :=
        p.appointmentIsOutsideHeadOfNationalExecutiveRole
    | _ => True)
 
-/-- Ontology: `ZA-CONST:Power` and `ZA-CONST:Competence`. Section 85(2): executive functions exercised by the President with Cabinet. -/
+
 inductive ExecutiveFunction where
   | implementNationalLegislation
   | developAndImplementNationalPolicy
