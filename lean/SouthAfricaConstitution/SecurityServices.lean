@@ -686,7 +686,7 @@ def section210_valid_inspector_approval :
 
 theorem section210_inspector_approval_requires_two_thirds_resolution :
     section210_valid_inspector_approval.compliant := by
-  decide [IntelligenceOversight.compliant,
+  simp [IntelligenceOversight.compliant,
     section210_valid_inspector_approval]
 
 def section210_inspector_without_assembly_resolution :
@@ -714,7 +714,7 @@ def section210_inspector_below_two_thirds :
 
 theorem section210_inspector_requires_two_thirds_support :
     ¬ section210_inspector_below_two_thirds.compliant := by
-  decide [IntelligenceOversight.compliant,
+  simp [IntelligenceOversight.compliant,
     section210_inspector_below_two_thirds]
 
 end SouthAfricaConstitution.SecurityServices
