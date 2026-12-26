@@ -4963,27 +4963,29 @@ the public, including the media, subject to the specified reasonable
 access/security measures. Committee exclusion is a separate, justified
 exception. -/
 structure ProvincialLegislaturePublicAccess where
-  businessSittingsOpenToPublicIncludingMedia : Prop
+  legislatureAndCommitteeSittingsOpenToPublicIncludingMedia : Prop
   reasonableMeasuresMayRegulatePublicAndMediaAccess : Prop
   reasonableMeasuresMayProvideForSearchingAnyPerson : Prop
   reasonableMeasuresMayProvideForRefusalOfEntryWhereAppropriate : Prop
   reasonableMeasuresMayProvideForRemovalWhereAppropriate : Prop
   publicIncludingMediaExcludedFromCommitteeSitting : Prop
-  committeePublicExclusionReasonableAndJustifiable : Prop
+  committeePublicExclusionReasonable : Prop
+  committeePublicExclusionJustifiedInOpenAndDemocraticSociety : Prop
 
 def ProvincialLegislaturePublicAccess.valid
     (p : ProvincialLegislaturePublicAccess) : Prop :=
-  p.businessSittingsOpenToPublicIncludingMedia ∧
+  p.legislatureAndCommitteeSittingsOpenToPublicIncludingMedia ∧
   p.reasonableMeasuresMayRegulatePublicAndMediaAccess ∧
   p.reasonableMeasuresMayProvideForSearchingAnyPerson ∧
   p.reasonableMeasuresMayProvideForRefusalOfEntryWhereAppropriate ∧
   p.reasonableMeasuresMayProvideForRemovalWhereAppropriate ∧
   (¬ p.publicIncludingMediaExcludedFromCommitteeSitting ∨
-    p.committeePublicExclusionReasonableAndJustifiable)
+    (p.committeePublicExclusionReasonable ∧
+     p.committeePublicExclusionJustifiedInOpenAndDemocraticSociety))
 
 theorem section118_legislative_business_and_sittings_must_be_open_to_public
     (p : ProvincialLegislaturePublicAccess) (h : p.valid) :
-    p.businessSittingsOpenToPublicIncludingMedia := h.1
+    p.legislatureAndCommitteeSittingsOpenToPublicIncludingMedia := h.1
 
 theorem section118_reasonable_access_and_security_measures_are_permitted
     (p : ProvincialLegislaturePublicAccess) (h : p.valid) :
@@ -4997,7 +4999,8 @@ theorem section118_reasonable_access_and_security_measures_are_permitted
 theorem section118_committee_public_exclusion_requires_justification
     (p : ProvincialLegislaturePublicAccess) (h : p.valid) :
     ¬ p.publicIncludingMediaExcludedFromCommitteeSitting ∨
-      p.committeePublicExclusionReasonableAndJustifiable :=
+      (p.committeePublicExclusionReasonable ∧
+       p.committeePublicExclusionJustifiedInOpenAndDemocraticSociety) :=
   h.2.2.2.2.2
 
 /-- Section 118(2): the legislature must facilitate public involvement in
@@ -5040,12 +5043,14 @@ structure ProvincialLegislatureOpennessAndPrivilege where
   internalArrangements : ProvincialLegislatureInternalArrangements
   privilege : ProvincialLegislaturePrivilege
   publicAccess : ProvincialLegislaturePublicAccess
+  publicInvolvement : ProvincialLegislaturePublicInvolvement
 
 def ProvincialLegislatureOpennessAndPrivilege.valid
     (p : ProvincialLegislatureOpennessAndPrivilege) : Prop :=
   p.internalArrangements.valid ∧
   p.privilege.valid ∧
-  p.publicAccess.valid
+  p.publicAccess.valid ∧
+  p.publicInvolvement.valid
 
 /-! ## Sections 119–120: clause-specific provincial Bill controls
 
