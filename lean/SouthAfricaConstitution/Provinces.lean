@@ -3209,6 +3209,21 @@ theorem section137_transfer_without_proclamation_is_invalid :
   simp [ProvincialExecutiveFunctionTransfer.valid,
     section137_transfer_without_proclamation]
 
+/-- A Premier proclamation cannot transfer a function to a recipient
+who is not a member of the provincial Executive Council. -/
+def section137_transfer_to_nonmember : ProvincialExecutiveFunctionTransfer where
+  executiveCouncilMECs := [1]
+  sourceMEC := 1
+  recipientMEC := 2
+  transferredByPremierProclamation := True
+  administrationOfLegislationEntrustedToAnotherMEC := True
+  powerOrFunctionConferredByLegislationEntrustedToAnotherMEC := False
+
+theorem section137_transfer_to_nonmember_is_invalid :
+    ¬ section137_transfer_to_nonmember.valid := by
+  simp [ProvincialExecutiveFunctionTransfer.valid,
+    section137_transfer_to_nonmember]
+
 /-- Section 138: a different MEC may temporarily exercise a function
 where its holder is absent. -/
 def section138_valid_absence_assignment : ProvincialTemporaryFunctionAssignment where
@@ -3273,6 +3288,23 @@ theorem section138_assignment_of_unrelated_function_is_invalid :
     ¬ section138_assignment_of_unrelated_function.valid := by
   simp [ProvincialTemporaryFunctionAssignment.valid,
     section138_assignment_of_unrelated_function]
+
+/-- Section 138 cannot assign a function to a recipient who is not
+a member of the provincial Executive Council. -/
+def section138_assignment_to_nonmember :
+    ProvincialTemporaryFunctionAssignment where
+  executiveCouncilMECs := [1]
+  sourceMEC := 1
+  recipientMEC := 2
+  otherMECAbsent := True
+  otherMECUnableToAct := False
+  functionBelongsToOtherMEC := True
+  assignedToMEC := True
+
+theorem section138_assignment_to_nonmember_is_invalid :
+    ¬ section138_assignment_to_nonmember.valid := by
+  simp [ProvincialTemporaryFunctionAssignment.valid,
+    section138_assignment_to_nonmember]
 
 /-- Section 139: explicit proof anchors for distinct intervention pathways
 and their notice, review, termination and recovery-plan safeguards. -/
