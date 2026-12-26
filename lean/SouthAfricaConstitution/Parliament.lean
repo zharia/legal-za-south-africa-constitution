@@ -12240,7 +12240,7 @@ def section74_5_missing_gazette_publication_countermodel :
 theorem section74_5_gazette_publication_is_required :
     ¬ section74_5_missing_gazette_publication_countermodel.valid := by
   intro h
-  have hGazette := (h.1 True.intro).1
+  have hGazette : False := (h.1 True.intro).1
   exact hGazette
 
 
@@ -12254,7 +12254,7 @@ def section74_5_missing_provincial_views_countermodel :
 theorem section74_5_provincial_views_are_required :
     ¬ section74_5_missing_provincial_views_countermodel.valid := by
   intro h
-  have hViews := (h.1 True.intro).2.2.2.2.1
+  have hViews : False := (h.1 True.intro).2.2.2.2.1
   exact hViews
 
 
@@ -12284,7 +12284,7 @@ def section74_5_publication_not_for_public_comment_countermodel :
 theorem section74_5_publication_must_invite_public_comment :
     ¬ section74_5_publication_not_for_public_comment_countermodel.valid := by
   intro h
-  have hPublicComment := (h.1 True.intro).2.1
+  have hPublicComment : False := (h.1 True.intro).2.1
   exact hPublicComment
 
 
