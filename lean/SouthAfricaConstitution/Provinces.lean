@@ -4628,30 +4628,47 @@ theorem section112_deliberative_vote_is_limited_to_two_thirds_question
     d.presidingMember ∧ d.questionRequiresTwoThirdsOfLegislature :=
   h.2.2.2.2.2.2.2.2.2.1 hCasts
 
-/-- Section 113: permanent NCOP delegates may attend and speak in the
-provincial legislature and its committees, may not vote, and may be
-required by the legislature to attend its meetings or committees. -/
+/-- Section 113: permanent NCOP delegates have separate attendance
+and speaking permissions in the provincial legislature and its committees.
+The prohibition on voting applies in both forums. The legislature's power
+to require attendance likewise retains the two express forum alternatives. -/
 structure PermanentDelegateParticipation where
-  mayAttendLegislatureAndCommittees : Prop
-  maySpeak : Prop
-  mayVote : Prop
-  legislatureMayRequireAttendance : Prop
+  mayAttendProvincialLegislature : Prop
+  mayAttendProvincialLegislatureCommittees : Prop
+  maySpeakInProvincialLegislature : Prop
+  maySpeakInProvincialLegislatureCommittees : Prop
+  mayVoteInProvincialLegislature : Prop
+  mayVoteInProvincialLegislatureCommittees : Prop
+  legislatureMayRequireAttendanceAtLegislature : Prop
+  legislatureMayRequireAttendanceAtCommittees : Prop
 
 def PermanentDelegateParticipation.valid
     (p : PermanentDelegateParticipation) : Prop :=
-  p.mayAttendLegislatureAndCommittees ∧
-  p.maySpeak ∧
-  ¬ p.mayVote ∧
-  p.legislatureMayRequireAttendance
+  p.mayAttendProvincialLegislature ∧
+  p.mayAttendProvincialLegislatureCommittees ∧
+  p.maySpeakInProvincialLegislature ∧
+  p.maySpeakInProvincialLegislatureCommittees ∧
+  ¬ p.mayVoteInProvincialLegislature ∧
+  ¬ p.mayVoteInProvincialLegislatureCommittees ∧
+  p.legislatureMayRequireAttendanceAtLegislature ∧
+  p.legislatureMayRequireAttendanceAtCommittees
 
 theorem section113_permanent_delegates_may_attend_and_speak_but_not_vote
     (p : PermanentDelegateParticipation) (h : p.valid) :
-    p.mayAttendLegislatureAndCommittees ∧ p.maySpeak ∧ ¬ p.mayVote :=
-  ⟨h.1, h.2.1, h.2.2.1⟩
+    p.mayAttendProvincialLegislature ∧
+    p.mayAttendProvincialLegislatureCommittees ∧
+    p.maySpeakInProvincialLegislature ∧
+    p.maySpeakInProvincialLegislatureCommittees ∧
+    ¬ p.mayVoteInProvincialLegislature ∧
+    ¬ p.mayVoteInProvincialLegislatureCommittees := by
+  exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1,
+    h.2.2.2.2.1, h.2.2.2.2.2.1⟩
 
 theorem section113_legislature_may_require_delegate_attendance
     (p : PermanentDelegateParticipation) (h : p.valid) :
-    p.legislatureMayRequireAttendance := h.2.2.2
+    p.legislatureMayRequireAttendanceAtLegislature ∧
+    p.legislatureMayRequireAttendanceAtCommittees :=
+  ⟨h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2⟩
 
 /-- Sections 114–115: legislative powers, mandatory executive
 accountability/oversight mechanisms, and the legislature/committee powers
