@@ -5314,3 +5314,10 @@ Next canonical work: section 46.
 - Updated the Section 199(1) projection theorem and audit/remediation records. Exact-head CI pending.
 
 - Section 199 follow-up: replaced the single-service booleans with explicit cardinality invariants `defenceForceCount = 1` and `policeServiceCount = 1`; retained the distinct lawful-military-force and constitutional intelligence-service conditions. Updated Section 199(1) audit/remediation trace. Exact-head CI pending.
+
+## 26 December 2026 — Chapter 9 Sections 189, 191 and 192
+
+- Section 189: proved five- and ten-year inclusive Auditor-General tenure boundaries; rejected four-year, eleven-year and renewable terms; added the previously missing audit/remediation trace.
+- Section 191: formalised the minimum three-member Electoral Commission and the separate statutory prescriptions for membership number and terms; added positive and negative witnesses.
+- Section 192: formalised statutory establishment, independence, public-interest regulation, fairness and broad viewpoint diversity for the broadcasting authority; added one positive and five negative witnesses. Preserved the pinned-source heading defect (misnumbered "193") while retaining canonical Section 192 trace.
+- Updated the Chapter 9 audit and remediation queue. Exact-head CI pending.
