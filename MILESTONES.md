@@ -5222,3 +5222,9 @@ Next canonical work: section 46.
 - Added the missing Section 182(1) requirement that the Public Protector's three primary powers be regulated by national legislation.
 - Added a countermodel rejecting the primary powers without that statutory regulation; preserved the distinction between powers and actual exercise.
 - Updated Section 182(1), (1.1)–(1.3) audit and remediation rows. Exact-head CI pending.
+
+## 26 December 2026 — Section 184 power qualifications
+
+- Added the express requirements that the Human Rights Commission's subsection (2) powers be regulated by national legislation and necessary to perform its functions.
+- Added separate negative witnesses for missing statutory regulation and missing functional necessity; preserved the distinction between powers and their actual exercise.
+- Updated Section 184(2), (2.1)–(2.4) audit/queue rows. Exact-head CI pending.
