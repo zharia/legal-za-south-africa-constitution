@@ -1569,3 +1569,12 @@ Current inventory: Chapter 4 160 MODELLED / 160 PARTIAL across 320 numbered clau
 The universal process model now covers every NCOP and committee process, with a positive witness and a committee-omission countermodel. The Doctors for Life meaningful-opportunity and enabling-measures requirements are separate, with positive and omission witnesses. The BHF information-sufficiency standard remains a distinct subject-matter-specific assessment.
 
 Current inventory: Chapter 4 161 MODELLED / 159 PARTIAL across 320 numbered clauses; global 489 MODELLED / 1,131 PARTIAL / 80 UNASSESSED; remediation queue 1130. Exact-head CI for this increment is pending. All statuses remain HISTORICAL_SOURCE_ONLY.
+
+
+## Active tranche — Section 72(1)(b)
+
+The NCOP's public-business and sitting duties are now represented with a positive witness and independent countermodels for closed business and non-public sittings. The access powers are separated into four kinds: regulate public/media access, search a person, refuse entry and remove a person. Each exercised measure must be reasonable; refusal and removal additionally require appropriateness. Positive witnesses and independent countermodels guard every type and limit. The access power remains permissive, with a valid non-exercise witness.
+
+The section 72(1)(a) BHF theorem traceability defect was corrected in the clause audit; the existing strict declaration guard now sees the theorem on the correct clause record.
+
+Current inventory: Chapter 4 164 MODELLED / 156 PARTIAL across 320 numbered clauses; global 492 MODELLED / 1,128 PARTIAL / 80 UNASSESSED; remediation queue 1127. Exact-head Lean workflow 7741 (commit `8d9eb9d`) and deployment 8069 are pending/recorded respectively; check the workflow before relying on the Lean build. All statuses remain HISTORICAL_SOURCE_ONLY.
