@@ -1442,6 +1442,97 @@ theorem section191_minimum_composition_and_statutory_terms
     e.members ≥ 3 ∧ e.numberPrescribedByNationalLegislation ∧
     e.termsPrescribedByNationalLegislation := h
 
+def section191_minimum_membership_witness : ElectoralCommissionComposition where
+  members := 3
+  numberPrescribedByNationalLegislation := True
+  termsPrescribedByNationalLegislation := True
+
+def section191_too_few_members_countermodel : ElectoralCommissionComposition where
+  members := 2
+  numberPrescribedByNationalLegislation := True
+  termsPrescribedByNationalLegislation := True
+
+def section191_missing_number_regulation_countermodel : ElectoralCommissionComposition where
+  members := 3
+  numberPrescribedByNationalLegislation := False
+  termsPrescribedByNationalLegislation := True
+
+def section191_missing_term_regulation_countermodel : ElectoralCommissionComposition where
+  members := 3
+  numberPrescribedByNationalLegislation := True
+  termsPrescribedByNationalLegislation := False
+
+theorem section191_composition_and_statutory_terms_boundaries :
+    section191_minimum_membership_witness.valid ∧
+    ¬ section191_too_few_members_countermodel.valid ∧
+    ¬ section191_missing_number_regulation_countermodel.valid ∧
+    ¬ section191_missing_term_regulation_countermodel.valid := by
+  simp [ElectoralCommissionComposition.valid,
+    section191_minimum_membership_witness,
+    section191_too_few_members_countermodel,
+    section191_missing_number_regulation_countermodel,
+    section191_missing_term_regulation_countermodel]
+
+/-- Section 192: the independent broadcasting authority must be established
+by national legislation and serve the public interest, fairness and
+diversity of views broadly representing South African society. -/
+def section192_complete_authority_witness : BroadcastingAuthority where
+  establishedByNationalLegislation := True
+  independent := True
+  regulatesBroadcastingInPublicInterest := True
+  ensuresFairness := True
+  ensuresDiversityOfViewsBroadlyRepresentingSociety := True
+
+def section192_missing_statutory_establishment : BroadcastingAuthority where
+  establishedByNationalLegislation := False
+  independent := True
+  regulatesBroadcastingInPublicInterest := True
+  ensuresFairness := True
+  ensuresDiversityOfViewsBroadlyRepresentingSociety := True
+
+def section192_not_independent : BroadcastingAuthority where
+  establishedByNationalLegislation := True
+  independent := False
+  regulatesBroadcastingInPublicInterest := True
+  ensuresFairness := True
+  ensuresDiversityOfViewsBroadlyRepresentingSociety := True
+
+def section192_not_public_interest : BroadcastingAuthority where
+  establishedByNationalLegislation := True
+  independent := True
+  regulatesBroadcastingInPublicInterest := False
+  ensuresFairness := True
+  ensuresDiversityOfViewsBroadlyRepresentingSociety := True
+
+def section192_no_fairness : BroadcastingAuthority where
+  establishedByNationalLegislation := True
+  independent := True
+  regulatesBroadcastingInPublicInterest := True
+  ensuresFairness := False
+  ensuresDiversityOfViewsBroadlyRepresentingSociety := True
+
+def section192_no_viewpoint_diversity : BroadcastingAuthority where
+  establishedByNationalLegislation := True
+  independent := True
+  regulatesBroadcastingInPublicInterest := True
+  ensuresFairness := True
+  ensuresDiversityOfViewsBroadlyRepresentingSociety := False
+
+theorem section192_authority_conditions_are_cumulative :
+    section192_complete_authority_witness.compliant ∧
+    ¬ section192_missing_statutory_establishment.compliant ∧
+    ¬ section192_not_independent.compliant ∧
+    ¬ section192_not_public_interest.compliant ∧
+    ¬ section192_no_fairness.compliant ∧
+    ¬ section192_no_viewpoint_diversity.compliant := by
+  simp [BroadcastingAuthority.compliant,
+    section192_complete_authority_witness,
+    section192_missing_statutory_establishment,
+    section192_not_independent,
+    section192_not_public_interest,
+    section192_no_fairness,
+    section192_no_viewpoint_diversity]
+
 /-- Section 193(1): baseline citizenship, fitness and statutory qualifications
 are cumulative requirements for the covered offices. -/
 theorem section193_baseline_qualifications
