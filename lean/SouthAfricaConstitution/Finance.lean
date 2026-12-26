@@ -94,6 +94,19 @@ def PublicBudget.compliant (b : PublicBudget) : Prop :=
   b.anticipatedDeficitFinancingShown ∧
   b.borrowingAndPublicLiabilityIntentionsShown
 
+/-- Section 215(3): each sphere's budget must show revenue and expenditure
+estimates, distinguish capital from current expenditure, address anticipated
+deficit financing, and disclose borrowing/public-liability intentions. -/
+theorem section215_budget_contents
+    (b : PublicBudget) (h : b.compliant) :
+    b.revenueSourcesShown ∧
+    b.revenueAndExpenditureEstimatesShown ∧
+    b.expenditureAndComplianceShown ∧
+    b.capitalAndCurrentExpenditureDifferentiated ∧
+    b.anticipatedDeficitFinancingShown ∧
+    b.borrowingAndPublicLiabilityIntentionsShown :=
+  h.2.2.2.2.2.2
+
 structure TreasuryFramework where
   nationalTreasuryEstablishedByAct : Prop
   generallyRecognisedAccountingPractice : Prop
