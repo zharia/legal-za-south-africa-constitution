@@ -73,6 +73,29 @@ def main() -> None:
         declarations = [d.strip() for d in row["lean_declarations"].split(";") if d.strip()]
         if not declarations:
             fail(f"line {line}: mapped clause needs at least one Lean declaration")
+        if row["section"] == "83":
+            required = {
+                "Section83ConstitutionalDuties",
+                "Section83ConstitutionalDuties.valid",
+                "Section83UnityAndAdvancementDuties",
+                "Section83UnityAndAdvancementDuties.valid",
+                "Section83PresidentialRole",
+                "Section83PresidentialRole.valid",
+                "section83_complete_presidential_role_witness",
+                "section83_complete_presidential_role_is_valid",
+                "section83_omits_uphold_duty_countermodel",
+                "section83_uphold_duty_is_independent",
+                "section83_omits_defend_duty_countermodel",
+                "section83_defend_duty_is_independent",
+                "section83_omits_respect_duty_countermodel",
+                "section83_respect_as_supreme_law_is_independent",
+                "section83_omits_unity_duty_countermodel",
+                "section83_promotion_of_unity_is_independent",
+                "section83_omits_republic_advancement_duty_countermodel",
+                "section83_promotion_of_republic_advancement_is_independent",
+            }
+            if not required.issubset(set(declarations)):
+                fail(f"line {line}: section 83 must preserve all five separate affirmative duties")
         for declaration in declarations:
             if declaration not in lean_text:
                 fail(f"line {line}: referenced Lean declaration is missing: {declaration}")
