@@ -216,3 +216,8 @@ The six heading defects above have now been checked against the Department of Ju
 - Section 226 — Provincial Revenue Funds: https://www.justice.gov.za/legislation/constitution/chp13.html
 
 The supplied Markdown headings remain unchanged. The coverage index and formalisation use the constitutionally correct section numbers. Any later transcription correction must follow the controlled source-baseline refresh procedure in `scripts/update-source-baseline.sh`, including its explicit `--reviewed` acknowledgement and regenerated source manifest; no source file or pinned Git object has been silently rewritten.
+
+
+### Section 169(2) Seventeenth Amendment transcription discrepancy (26 December 2026)
+
+The pinned English consolidated source at en/08.md is intentionally preserved, including its wording "one or two more seats in a Division" and "a seat with a Division". The enacted Constitution Seventeenth Amendment Act, 2012 (Act 72 of 2013), s 5, GG 36128, 1 February 2013, states "one or more seats in a Division" and "a seat within a Division" in the substituted s 169(2). The official consolidated DOJ Chapter 8 HTML/PDF repeats the differing transcription. The model follows the enacted amendment instrument for the substituted provision; it does not silently rewrite the pinned source file. This remains a source-transcription discrepancy in the provenance record, not a doctrinal resolution. See SEVENTEENTH_AMENDMENT_EXACT_TEXT_RECONCILIATION.md and the official Act PDF: https://www.justice.gov.za/legislation/acts/const17th_2013gg36128no72.pdf.
