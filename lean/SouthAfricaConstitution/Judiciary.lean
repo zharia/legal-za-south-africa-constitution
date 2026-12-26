@@ -1291,6 +1291,26 @@ theorem section175_other_court_acting_judge_is_valid :
     section175_other_court_acting_judge.valid := by
   simp [ActingJudicialAppointment.valid, section175_other_court_acting_judge]
 
+def section175_other_court_authority_without_appointment :
+    ActingJudicialAppointment where
+  appointmentToActingDeputyChiefJustice := False
+  appointmentToActingConstitutionalCourtJudge := False
+  presidentHasAuthorityToAppointActingJudicialOfficer := False
+  vacancyOrAbsenceInOffice := False
+  recommendedByJusticeCabinetMember := False
+  chiefJusticeConcurs := False
+  actingDeputyChiefJusticeAppointeeWasAppointedUnderSection174_4 := False
+  appointmentToOtherCourt := False
+  ministerHasAuthorityToAppointActingJudge := True
+  seniorJudgeConsulted := False
+
+theorem section175_other_court_appointment_power_is_not_a_duty :
+    section175_other_court_authority_without_appointment.valid ∧
+      section175_other_court_authority_without_appointment.ministerHasAuthorityToAppointActingJudge ∧
+      ¬ section175_other_court_authority_without_appointment.appointmentToOtherCourt := by
+  simp [ActingJudicialAppointment.valid,
+    section175_other_court_authority_without_appointment]
+
 /-- Section 176: other judges remain in office until statutory discharge
 from active service; judicial remuneration is constitutionally protected. -/
 structure JudicialTenureAndRemuneration where
