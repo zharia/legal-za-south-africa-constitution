@@ -1678,3 +1678,11 @@ The eight Section 91 clause-audit rows and eight remediation rows have been upda
 
 Next work is Section 92, then Sections 93–102, continuing through the remaining chapters, schedules, amendment/commencement reconciliation, unassessed records and doctrinal review. Overall formalisation remains incomplete; latest verified corpus counts are 623 MODELLED, 997 PARTIAL and 80 UNASSESSED records, with six explicit source-heading defects.
 
+## Current continuation — Section 100 record synchronisation, then Chapter 5 close-out
+
+Section 100's existing model covers the intervention trigger, source of the executive obligation, directive contents, necessity, four permitted grounds, 14-day NCOP notice, 180-day approval/disapproval rules and regular review. Two omitted permissive competences have now been modelled separately: the NCOP's power to recommend under s 100(2)(c), and national legislation's power to regulate the process under s 100(3). The models preserve the distinction between permission and duty, with witnesses and countermodels.
+
+Workflow 8129 passed all 37 Lean targets and guards on code commit 906804097b26c7437f4cb09fcf55c8bf28e8cd99. The 12 Section 100 audit rows and 12 remediation rows now reference the new declarations (audit 1e5f3026ced98731a89c05c19540d21f00f9a235; queue b521c6acb440645ce5f946d56d6ffbf4cfdc3aba). Exact-head CI after the audit/queue/documentation commits is required. Section 100 remains PARTIAL / HISTORICAL_SOURCE_ONLY for factual, doctrinal and current-law reasons.
+
+Next: continue the Chapter 5 provision-by-provision review (Sections 92–102), prioritising genuine semantic omissions over adding redundant theorems. Then continue the remaining chapters, schedules, amendment/commencement reconciliation, unassessed provisions and binding-authority review. Overall constitutional formalisation is not complete.
+
