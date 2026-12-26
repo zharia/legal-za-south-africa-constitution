@@ -1803,3 +1803,7 @@ The Public Service Commission appointment model now conditions the appointment r
 The commissioner-removal route now likewise bounds votes by the actual relevant legislature membership and rejects zero denominators/overcounting, while preserving the committee-finding → legislature-resolution → presidential-action stages. Section 196(8)–(8.2.2) and (11)–(12.2) audit/queue rows have been synchronized.
 
 Section 190's integrated result-deadline proof was repaired and exact-head CI passed at commit `27797ea13dc7cd88c242689c5f86a660fea2078d`. A subsequent Section 196 CI attempt failed before building because Lean toolchain installation received HTTP 503; the failed job was re-run. Confirm that rerun and the latest exact-head workflow before considering the Section 196 changes verified.
+
+## Section 196 proof-toolchain correction — 26 December 2026
+
+The Section 196 CI rerun reached compilation and found four `norm_num` tactic calls in `PublicAdministration.lean`; that module imports core `Lean`, not Mathlib, so the tactic was unavailable. Replaced the four calls with core `decide` proofs for the concrete witnesses/countermodels. This does not weaken any predicate. Code commit: `0cf3d8d6034b38dc58fef4313d27aa62a92a4d38`. Exact-head CI remains pending.
