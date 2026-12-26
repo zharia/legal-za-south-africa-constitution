@@ -5260,3 +5260,9 @@ Next canonical work: section 46.
 - Added a positive witness for both appointment routes (201/400 and 41/80), plus counterexamples for an overcounted vote and an appointment without the required national committee recommendation.
 - Commissioner removal now also rejects zero denominators and vote overcounts; the staged committee, legislature and presidential roles remain distinct.
 - Updated the corresponding Section 196 audit and remediation rows. Exact-head CI was retried after a transient HTTP 503 prevented Lean toolchain installation; verify the rerun before declaring this milestone CI-verified.
+
+## 26 December 2026 — Section 196 Lean proof portability correction
+
+- The CI rerun showed that four new concrete witness proofs used `norm_num`, which is not imported by this core-Lean module.
+- Replaced the four calls with `decide`, retaining the same arithmetic and proposition checks without introducing a Mathlib dependency.
+- Exact-head CI pending on the corrected source and documentation.
