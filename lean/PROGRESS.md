@@ -9397,3 +9397,9 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Updated all 13 Section 114–115 audit and remediation rows (audit 11ffe2276b7a6aa51b1a727387a597cc4410c840; queue 03a346da3e727bcd520c166637c1e1a1207a5189).
 - Code commit: 7c37114f3f10f5c3ec8d4eaaef67762dd7c624a4. Exact-head Lean CI after audit/queue/documentation synchronisation remains pending.
 - Sections 114–115 remain PARTIAL / HISTORICAL_SOURCE_ONLY for institutional design, legal authority, particular summons/report/compulsion validity, factual oversight and current-law review.
+
+## 26 December 2026 — Section 115 proof projection correction
+
+- The first Section 115 build exposed two incorrect projections in the new conditional compulsion proofs: the proof selected the remaining conjunction rather than the conditional rule itself.
+- Corrected both projections in commit d9df6d4a43ad5dcaf1dbd58a971313a42eca9916. The semantic model and audit scope are unchanged; the correction extracts the actual-exercise implication before applying or returning it.
+- The first code build for commit 7c37114f3f10f5c3ec8d4eaaef67762dd7c624a4 failed on those two proof projections. Do not treat Section 115 as verified until the corrected code and synchronised documentation pass exact-head CI.
