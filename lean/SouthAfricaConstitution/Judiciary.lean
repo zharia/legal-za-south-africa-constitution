@@ -1505,10 +1505,14 @@ theorem section178_one_k_allows_each_officeholder_to_designate_alternate
       j.judgePresidentAlternateParticipatesWhenRelevant) ∧
     (j.judgePresidentAlternateParticipatesWhenRelevant →
       j.judgePresidentAlternateDesignatedByJudgePresident) ∧
+    ¬ (j.judgePresidentParticipatesWhenRelevant ∧
+      j.judgePresidentAlternateParticipatesWhenRelevant) ∧
     (j.provincialPremierParticipatesWhenRelevant ∨
       j.provincialPremierAlternateParticipatesWhenRelevant) ∧
     (j.provincialPremierAlternateParticipatesWhenRelevant →
-      j.provincialPremierAlternateDesignatedByPremier) :=
+      j.provincialPremierAlternateDesignatedByPremier) ∧
+    ¬ (j.provincialPremierParticipatesWhenRelevant ∧
+      j.provincialPremierAlternateParticipatesWhenRelevant) :=
   section178_one_k_requires_each_division_officeholder_or_validly_designated_alternate
     j h hDivisionMatter
 
