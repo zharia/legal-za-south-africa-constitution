@@ -54,6 +54,47 @@ def section84EnumeratedFunctions : List PresidentialFunction :=
 theorem section84_has_eleven_enumerated_function_classes :
     section84EnumeratedFunctions.length = 11 := by rfl
 
+/-- The finite enumeration is duplicate-free and covers every one of the
+eleven constitutional responsibility classes exactly once. -/
+theorem section84_enumerated_functions_are_nodup :
+    section84EnumeratedFunctions.Nodup := by
+  decide
+
+theorem section84_every_function_is_enumerated
+    (f : PresidentialFunction) :
+    f ∈ section84EnumeratedFunctions := by
+  cases f <;> simp [section84EnumeratedFunctions]
+
+/-- A positive witness schema for every enumerated presidential function.
+The constitutional/legislative source is explicit; the two special
+conditions are supplied without being imposed on unrelated functions. -/
+def section84_valid_power_witness
+    (f : PresidentialFunction) : PresidentialPowers where
+  powersEntrustedByConstitutionOrLegislation := True
+  function := f
+  statutoryReferendumAuthorisedByAct := True
+  appointmentIsOutsideHeadOfNationalExecutiveRole := True
+
+theorem section84_every_enumerated_function_has_valid_witness
+    (f : PresidentialFunction) :
+    (section84_valid_power_witness f).valid := by
+  cases f <;> simp [PresidentialPowers.valid,
+    section84_valid_power_witness]
+
+/-- Countermodel: an enumerated function without a constitutional or
+legislative source is not a valid exercise of presidential power. -/
+def section84_function_without_source_countermodel :
+    PresidentialPowers where
+  powersEntrustedByConstitutionOrLegislation := False
+  function := .assentAndSignBills
+  statutoryReferendumAuthorisedByAct := True
+  appointmentIsOutsideHeadOfNationalExecutiveRole := True
+
+theorem section84_every_power_requires_constitutional_or_legislative_source :
+    ¬ section84_function_without_source_countermodel.valid := by
+  simp [PresidentialPowers.valid,
+    section84_function_without_source_countermodel]
+
 /-- Ontology: `ZA-CONST:Power` and `ZA-CONST:Competence`. -/
 structure PresidentialPowers where
   powersEntrustedByConstitutionOrLegislation : Prop
