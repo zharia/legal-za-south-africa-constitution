@@ -14608,6 +14608,89 @@ theorem section76_integrated_council_amended_mediation_assent_is_valid :
     section76_2_council_refuses_assembly_amendments_mediation_witness,
     section76_schedule4_non_money_applicability_witness]
 
+/-- Integrated subsection (1)(h) route: both versions are referred
+after the Assembly refuses the NCOP amendments, and both Houses pass the
+Mediation Committee's alternative version. -/
+def section76_integrated_assembly_alternative_version_assent_witness :
+    Section76MediatedProcess where
+  initial := section76_1_assembly_refuses_council_amendments_mediation_witness
+  mediation :=
+    { originatedInNationalAssembly := True
+      mediationCommitteeAgreed := True
+      daysInMediation := 20
+      outcome := .alternativeVersion
+      nationalAssemblyPassesVersion := True
+      councilPassesVersion := True
+      nationalAssemblyRepassesWithTwoThirds := False
+      nationalAssemblyRepassesOriginalBillWithTwoThirds := False
+      billLapses := False }
+  submittedToPresidentForAssent := True
+
+theorem section76_integrated_assembly_alternative_version_is_valid :
+    section76_integrated_assembly_alternative_version_assent_witness.valid := by
+  simp [Section76MediatedProcess.valid, Section76InitialBillProcess.valid,
+    Section76BillMediation.valid, Section76BillMediation.outcomeRule,
+    Section76BillMediation.assentCondition,
+    Section76BillMediation.alternativeVersionFallback,
+    section76_schedule4_non_money_applicability_witness,
+    section76_integrated_assembly_alternative_version_assent_witness,
+    section76_1_assembly_refuses_council_amendments_mediation_witness]
+
+/-- Integrated subsection (2)(h) route: both versions are referred after
+the Council refuses the Assembly amendments, and both Houses pass the
+Mediation Committee's alternative version. -/
+def section76_integrated_council_alternative_version_assent_witness :
+    Section76MediatedProcess where
+  initial := section76_2_council_refuses_assembly_amendments_mediation_witness
+  mediation :=
+    { originatedInNationalAssembly := False
+      mediationCommitteeAgreed := True
+      daysInMediation := 20
+      outcome := .alternativeVersion
+      nationalAssemblyPassesVersion := True
+      councilPassesVersion := True
+      nationalAssemblyRepassesWithTwoThirds := False
+      nationalAssemblyRepassesOriginalBillWithTwoThirds := False
+      billLapses := False }
+  submittedToPresidentForAssent := True
+
+theorem section76_integrated_council_alternative_version_is_valid :
+    section76_integrated_council_alternative_version_assent_witness.valid := by
+  simp [Section76MediatedProcess.valid, Section76InitialBillProcess.valid,
+    Section76BillMediation.valid, Section76BillMediation.outcomeRule,
+    Section76BillMediation.assentCondition,
+    Section76BillMediation.alternativeVersionFallback,
+    section76_schedule4_non_money_applicability_witness,
+    section76_integrated_council_alternative_version_assent_witness,
+    section76_2_council_refuses_assembly_amendments_mediation_witness]
+
+/-- Countermodel: the alternative-version route cannot be used when the
+initial referral sent only the original Bill, not the amended Bill. -/
+def section76_alternative_version_requires_both_referred_countermodel :
+    Section76MediatedProcess where
+  initial := section76_1_council_rejects_mediation_witness
+  mediation :=
+    { originatedInNationalAssembly := True
+      mediationCommitteeAgreed := True
+      daysInMediation := 20
+      outcome := .alternativeVersion
+      nationalAssemblyPassesVersion := True
+      councilPassesVersion := True
+      nationalAssemblyRepassesWithTwoThirds := False
+      nationalAssemblyRepassesOriginalBillWithTwoThirds := False
+      billLapses := False }
+  submittedToPresidentForAssent := True
+
+theorem section76_alternative_version_requires_both_referred_is_invalid :
+    ¬ section76_alternative_version_requires_both_referred_countermodel.valid := by
+  simp [Section76MediatedProcess.valid, Section76InitialBillProcess.valid,
+    Section76BillMediation.valid, Section76BillMediation.outcomeRule,
+    Section76BillMediation.assentCondition,
+    Section76BillMediation.alternativeVersionFallback,
+    section76_schedule4_non_money_applicability_witness,
+    section76_alternative_version_requires_both_referred_countermodel,
+    section76_1_council_rejects_mediation_witness]
+
 /-- Countermodel: an Assembly-originated rejection refers only the
 original Bill; the Mediation Committee cannot select a Council-amended
 version that was never referred. -/
