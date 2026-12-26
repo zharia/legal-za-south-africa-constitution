@@ -5266,3 +5266,5 @@ Next canonical work: section 46.
 - The CI rerun showed that four new concrete witness proofs used `norm_num`, which is not imported by this core-Lean module.
 - Replaced the four calls with `decide`, retaining the same arithmetic and proposition checks without introducing a Mathlib dependency.
 - Exact-head CI pending on the corrected source and documentation.
+
+- Follow-up: CI caught a malformed tactic token in the first portability replacement. Replaced all four calls with explicit core `simp` proof blocks. Corrected source commit `fb42be71427bc01994472592884cdff018c4fdbc`; exact-head CI pending.
