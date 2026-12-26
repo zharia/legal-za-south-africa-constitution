@@ -9151,3 +9151,13 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Exact-head workflow 8026 exposed one stale tuple projection in the theorem that extracts the bound Schedule 3 process and rulemaking proof from PresidentialElection.valid. Appending the candidate-category and Chief Justice scheduling requirements changed the right-associated conjunction tail; the third projection still returned the entire tail instead of the Schedule 3 rulemaking proposition.
 - Corrected the projection in commit 4e35e1c6d6c909adad04e7c79a02497e0e6f8100. This is a proof-extraction correction; the Section 86 legal predicates and countermodels are unchanged.
 - Exact-head verification of the correction is pending. Keep all three Section 86 clause rows PARTIAL until the new build and guards pass.
+
+
+## 26 December 2026 — Section 86 candidate, presiding and vacancy conditions
+
+- Exact-head workflow 8034 passed all 37 Lean targets and repository guards after the Section 86 projection correction; deployment workflow 8372 also succeeded.
+- The Section 86 model now preserves the candidate category stated by the source, the Assembly-member requirement, the first-sitting/vacancy alternative, the Chief Justice's presiding/designation rule, Schedule 3 Part A, and the separate thirty-day maximum.
+- The vacancy timing rule now also requires the Chief Justice to determine the time and date. A separate positive first-sitting witness proves that this vacancy-only requirement is not imposed on an ordinary first-sitting election.
+- Independent countermodels reject a candidate outside the source category and a vacancy election within thirty days whose time/date was not determined by the Chief Justice. The earlier countermodels continue to cover unauthorised occasion, non-member, undesignated judge, omitted Schedule 3 process and late vacancy election.
+- Added the ordinary-election boundary witness in commit 0bfa7b30f26e3a6c35ba6bd4ab59b4a6130ca75c. Exact-head workflow 8035 is queued; deployment workflow 8373 is running. Section 86's three audit and remediation rows still need declaration-trace synchronisation after the build.
+- All statuses remain HISTORICAL_SOURCE_ONLY; no actual election or Chief Justice rulemaking is certified.
