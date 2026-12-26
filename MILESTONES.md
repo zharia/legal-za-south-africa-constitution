@@ -4772,3 +4772,12 @@ Next canonical work: section 46.
 - Section 85's seven numbered audit rows remain PARTIAL pending exact-head verification and audit/queue trace synchronisation.
 - Workflow 8010 identified syntax/declaration-order/constructor defects; corrected in a242c7d401622ed7ad23ed98f99e703d92ee787a and 09a82e5951532b8981e2e4c5cbaf9fbd46552a49. Exact-head workflow 8012 is running. No promotion until it passes.
 - Legal currency remains HISTORICAL_SOURCE_ONLY. Next source unit: section 86.
+
+
+## 26 December 2026 — Section 85 function mapping and countermodel completion (verification pending)
+
+- Added a formal mapping from each of the five executive-function classes to its exact predicate and proved the integrated validity equivalence. Exact-head Lean workflow 8015 passed all 37 targets and guards.
+- Added independent omission countermodels for the policy, coordination and legislative functions, plus a positive witness proving the residual-function category is optional and its source condition is conditional.
+- Updated all seven Section 85 audit rows and remediation-queue rows with the 20 current Lean declaration references and corrected semantic assessment/gap. All seven remain PARTIAL.
+- Workflow 8018 is checking the expanded witness suite; deployment 8356 succeeded. Audit/queue trace commits are b894980001bee702c0fe25968347f268fd2490a3 and fc86a7ee2ef00ff5e2a069d87562de7723c8b2ad. Final exact-head verification of the synchronised head remains required.
+- Legal currency remains HISTORICAL_SOURCE_ONLY. Next source unit: section 86.
