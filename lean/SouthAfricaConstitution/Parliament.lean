@@ -13279,28 +13279,6 @@ def Section76Applicability.requiredUnderSubsectionTwo
     ¬ a.subsectionFourTriggers ∧
     ¬ a.subsectionFiveTrigger
 
-theorem section76_required_is_subsection_one_or_two
-    (a : Section76Applicability) :
-    a.required ↔
-      (a.requiredUnderSubsectionOne ∨ a.requiredUnderSubsectionTwo) := by
-  constructor
-  · intro h
-    exact Or.inl ⟨h.1, Or.inl (by
-      rcases h.2 with hThree | hFour | hFive
-      · exact hThree
-      · exact Or.inr (Or.inl hFour)
-      · exact Or.inr (Or.inr hFive))⟩
-  · intro h
-    rcases h with hOne | hTwo
-    · exact ⟨hOne.1, by
-        rcases hOne.2 with hThree | hFour | hFive
-        · exact Or.inl hThree
-        · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
-            (Or.inr (Or.inl hFour))))))
-        · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr
-            (Or.inr (Or.inr (Or.inr hFive)))))))⟩
-    · exact ⟨hTwo.1, Or.inl hTwo.2.1⟩
-
 theorem section76_3_schedule4_bill_uses_provincial_bill_procedure
     (a : Section76Applicability) (hNotMoney : ¬ a.billIsMoneyBill)
     (hSchedule4 : a.schedule4FunctionalAreaBill) : a.required := by
