@@ -4983,3 +4983,11 @@ Next canonical work: section 46.
 - Expressly prohibited voting in each forum and represented separately the legislature's power to require attendance at either forum.
 - Updated the section 113 audit and remediation row (audit 930bbf4f614aff42e81a74e948575fa01d2b2f45; queue 362532f0bd4fef41712133a841e2ee1761ce8200).
 - Code commit 17b1e1e087c0187f8ba59fde434788df68f3608c. Exact-head CI remains pending; Section 113 remains PARTIAL / HISTORICAL_SOURCE_ONLY.
+
+## 26 December 2026 — Sections 114–115 powers and oversight
+
+- Preserved the separate mandatory section 114 accountability and oversight duties and its permissive legislative powers.
+- Split section 115 summons purposes (evidence on oath/affirmation versus document production), retained report requirements, and made actual compulsion conditional on provincial legislation/rules authority and the paragraph (a)/(b) target restriction.
+- Split petitions, representations and submissions into separate reception permissions.
+- Updated all 13 Section 114–115 audit and remediation records (audit 11ffe2276b7a6aa51b1a727387a597cc4410c840; queue 03a346da3e727bcd520c166637c1e1a1207a5189).
+- Code commit 7c37114f3f10f5c3ec8d4eaaef67762dd7c624a4. Exact-head CI remains pending.
