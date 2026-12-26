@@ -4961,3 +4961,10 @@ Next canonical work: section 46.
 - Added exact-half, day-29 and day-30 witnesses to test the principal numerical boundaries.
 - Updated all six Section 109 audit and remediation records (audit f762210c430cec306d4882b93d8e659049dde81b; queue 151d80cab4b35e61511079a1828c1347434493c3).
 - Code commit 58805118afaa01d3e5ae70c7ca4d5a485547ce84. Workflow 51953763433 was in progress; final exact-head CI is pending. Section 109 remains PARTIAL / HISTORICAL_SOURCE_ONLY for factual and legal-currency review.
+
+## 26 December 2026 — Section 111 removal quorum boundary
+
+- Strengthened the Speaker/Deputy Speaker removal quorum to require a positive full membership, attendance not exceeding the full membership, and strictly more than half the full membership present.
+- Added an exact-half countermodel; retained the distinction between the attendance quorum and the vote required to pass a removal resolution.
+- Updated the section 111(4) audit and remediation rows (audit b722d5901c8d5c1b4e132e7801fc6cf60250aae0; queue ab5be59fe4d3964317f0d3956b93c8db4907c79a).
+- Code commit 1de0694acc7f7f8010a68d1aba8d4b5ec370c98e. Workflow 51953960788 was in progress; exact-head verification remains pending.
