@@ -15163,6 +15163,7 @@ theorem section76_1_i_council_failure_two_thirds_fallback_is_valid :
     section76_1_i_council_failure_two_thirds_fallback_assent_witness.valid := by
   simp [Section76BillAssent.valid, Section76BillMediation.valid,
     Section76BillMediation.outcomeRule, Section76BillMediation.assentCondition,
+    Section76BillMediation.alternativeVersionFallback,
     Section76_1_i_council_failure_two_thirds_fallback_assent_witness]
 
 /-- Section 76(2)(j) imports subsection (1)(i)'s fallback: after the
@@ -15231,6 +15232,7 @@ theorem section76_2_j_alternative_version_fallback_is_valid :
     section76_2_j_alternative_version_fallback_assent_witness.valid := by
   simp [Section76BillAssent.valid, Section76BillMediation.valid,
     Section76BillMediation.outcomeRule, Section76BillMediation.assentCondition,
+    Section76BillMediation.alternativeVersionFallback,
     section76_2_j_alternative_version_fallback_assent_witness]
 
 /-- Exact 30-day lapse witness for an Assembly-originated Bill where the
