@@ -14338,6 +14338,117 @@ def Section76BillAssent.valid (a : Section76BillAssent) : Prop :=
   a.mediation.valid ∧
   (a.submittedToPresidentForAssent ↔ a.mediation.assentCondition)
 
+/-- The initial House route and the mediation stage are one legislative
+process, not independent facts. This composition binds the originating
+House, requires an actual mandatory referral of the original Bill (and
+retains the initial process's rule for when the amended version also goes
+to mediation), and carries forward the mediation validity conditions. -/
+structure Section76MediatedProcess where
+  initial : Section76InitialBillProcess
+  mediation : Section76BillMediation
+
+def Section76MediatedProcess.valid (p : Section76MediatedProcess) : Prop :=
+  p.initial.valid ∧
+  p.mediation.valid ∧
+  p.mediation.originatedInNationalAssembly =
+    p.initial.originatedInNationalAssembly ∧
+  (p.initial.originalBillReferredToMediation ∨
+    p.initial.amendedBillReferredToMediation)
+
+/-- Positive integrated witness: an Assembly-originated Bill rejected by
+the Council is referred to mediation, the Committee does not agree by day
+30, and the Assembly uses the subsection (1)(e) two-thirds fallback. -/
+def section76_integrated_assembly_rejection_fallback_witness :
+    Section76MediatedProcess where
+  initial := section76_1_council_rejects_mediation_witness
+  mediation :=
+    { originatedInNationalAssembly := true
+      mediationCommitteeAgreed := False
+      daysInMediation := 30
+      outcome := .nationalAssemblyVersion
+      nationalAssemblyPassesVersion := False
+      councilPassesVersion := False
+      nationalAssemblyRepassesWithTwoThirds := True
+      nationalAssemblyRepassesOriginalBillWithTwoThirds := False
+      billLapses := False }
+
+theorem section76_integrated_assembly_rejection_fallback_is_valid :
+    section76_integrated_assembly_rejection_fallback_witness.valid := by
+  simp [Section76MediatedProcess.valid,
+    Section76InitialBillProcess.valid,
+    Section76Applicability.required,
+    Section76Applicability.requiredUnderSubsectionOne,
+    Section76Applicability.requiredUnderSubsectionTwo,
+    Section76Applicability.subsectionThreeTriggers,
+    Section76Applicability.subsectionFourTriggers,
+    Section76Applicability.subsectionFiveTrigger,
+    Section76BillMediation.valid,
+    section76_integrated_assembly_rejection_fallback_witness,
+    section76_1_council_rejects_mediation_witness,
+    section76_schedule4_non_money_applicability_witness]
+
+/-- Countermodel: a valid unamended-pass route, which has no mediation
+referral, cannot be paired with a mediation stage. -/
+def section76_mediation_without_initial_referral_countermodel :
+    Section76MediatedProcess where
+  initial := section76_1_council_passes_without_amendment_witness
+  mediation :=
+    { originatedInNationalAssembly := true
+      mediationCommitteeAgreed := False
+      daysInMediation := 1
+      outcome := .nationalAssemblyVersion
+      nationalAssemblyPassesVersion := False
+      councilPassesVersion := False
+      nationalAssemblyRepassesWithTwoThirds := False
+      nationalAssemblyRepassesOriginalBillWithTwoThirds := False
+      billLapses := False }
+
+theorem section76_mediation_requires_initial_referral :
+    ¬ section76_mediation_without_initial_referral_countermodel.valid := by
+  simp [Section76MediatedProcess.valid,
+    Section76InitialBillProcess.valid,
+    Section76Applicability.required,
+    Section76Applicability.requiredUnderSubsectionOne,
+    Section76Applicability.requiredUnderSubsectionTwo,
+    Section76Applicability.subsectionThreeTriggers,
+    Section76Applicability.subsectionFourTriggers,
+    Section76Applicability.subsectionFiveTrigger,
+    Section76BillMediation.valid,
+    section76_mediation_without_initial_referral_countermodel,
+    section76_1_council_passes_without_amendment_witness,
+    section76_schedule4_non_money_applicability_witness]
+
+/-- Countermodel: a mediation stage cannot silently change an
+Assembly-originated Bill into an NCOP-originated one. -/
+def section76_mediation_origin_mismatch_countermodel :
+    Section76MediatedProcess where
+  initial := section76_1_council_rejects_mediation_witness
+  mediation :=
+    { originatedInNationalAssembly := false
+      mediationCommitteeAgreed := False
+      daysInMediation := 30
+      outcome := .nationalAssemblyVersion
+      nationalAssemblyPassesVersion := False
+      councilPassesVersion := False
+      nationalAssemblyRepassesWithTwoThirds := False
+      nationalAssemblyRepassesOriginalBillWithTwoThirds := False
+      billLapses := True }
+
+theorem section76_mediation_origin_must_match_initial_route :
+    ¬ section76_mediation_origin_mismatch_countermodel.valid := by
+  simp [Section76MediatedProcess.valid,
+    Section76InitialBillProcess.valid,
+    Section76Applicability.required,
+    Section76Applicability.requiredUnderSubsectionOne,
+    Section76Applicability.requiredUnderSubsectionTwo,
+    Section76Applicability.subsectionThreeTriggers,
+    Section76Applicability.subsectionFourTriggers,
+    Section76Applicability.subsectionFiveTrigger,
+    Section76BillMediation.valid,
+    section76_mediation_origin_mismatch_countermodel,
+    section76_1_council_rejects_mediation_witness,
+    section76_schedule4_non_money_applicability_witness]
+
 theorem section76_presidential_assent_requires_completed_house_route
     (a : Section76BillAssent) (h : a.valid) :
     a.submittedToPresidentForAssent ↔ a.mediation.assentCondition :=
