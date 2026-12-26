@@ -5189,3 +5189,10 @@ Next canonical work: section 46.
 - Section 178(1)(d) now has an explicit ministerial alternate model and a counterexample against simultaneous principal/alternate membership.
 - Section 178(1)(k) now conditions alternate designation on an alternate actually participating in a Division-specific matter, rather than requiring both alternates unconditionally. Proof projections and the two relevant audit/queue rows were synchronised.
 - All Section 176 and 178 records remain PARTIAL / HISTORICAL_SOURCE_ONLY. Exact-head CI is pending.
+
+## 26 December 2026 — Section 178 alternate precision and Section 176 remuneration
+
+- Refined Section 178(1)(d) to require the justice Cabinet member to designate any alternate and to distinguish alternate from principal participation.
+- Refined Section 178(1)(k) so Judge President/Premier alternates are required only when used for a Division-specific matter, and each alternate must be designated by the relevant officeholder.
+- Updated the two affected Section 178 audit/queue rows. Corrected the membership proof projection exposed by CI; exact-head verification pending.
+- Section 176(3) now has positive and negative remuneration-protection witnesses and synchronised audit/queue mapping.
