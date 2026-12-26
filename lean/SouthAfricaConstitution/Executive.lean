@@ -2243,6 +2243,30 @@ theorem section86_vacancy_time_not_determined_is_invalid :
     section86_schedule3_presidential_process_is_valid,
     section86_schedule3_presidential_rules_are_valid]
 
+
+/-- Positive ordinary-election witness: an election at the first sitting
+does not trigger the vacancy-only Chief Justice scheduling condition. -/
+def section86_first_sitting_election_witness : PresidentialElection where
+  electedByNationalAssembly := True
+  electedFromAmongAssemblyMembers := True
+  electionAtFirstSittingAfterAssemblyElection := True
+  fillsPresidentialVacancy := False
+  vacancyElectionWithinDays := 0
+  chiefJusticePresides := True
+  anotherJudgePresides := False
+  anotherJudgeDesignatedByChiefJustice := False
+  schedule3Process := section86_schedule3_presidential_single_candidate_process
+  schedule3Rules := section86_schedule3_presidential_rules
+  candidateIsWomanOrMan := True
+  vacancyElectionTimeAndDateDeterminedByChiefJustice := False
+
+theorem section86_first_sitting_election_is_valid :
+    section86_first_sitting_election_witness.valid := by
+  simp [PresidentialElection.valid,
+    section86_first_sitting_election_witness,
+    section86_schedule3_presidential_process_is_valid,
+    section86_schedule3_presidential_rules_are_valid]
+
 /-- Section 87: assumption of office is required within five days and
 requires the prescribed President oath/affirmation. -/
 theorem section87_assumption_within_five_days
