@@ -465,21 +465,76 @@ theorem section169_deputy_judges_president_is_permissive_not_mandatory :
   simp [HighCourtDivisionStructure.valid,
     section169_division_without_deputy_judge_president]
 
-/-- Section 170: lower-status courts cannot determine the constitutional
-validity of legislation or conduct of the President. -/
-structure LowerCourtJurisdiction where
+/-- Section 170: courts outside sections 167–169 may decide matters
+determined by an Act of Parliament. A court below High Court status is
+prohibited from enquiring into or ruling on the constitutionality of
+legislation or conduct of the President. -/
+structure OtherCourtJurisdiction where
+  courtOutsideSections167To169 : Prop
+  matterDeterminedByActOfParliament : Prop
   courtBelowHighCourtStatus : Prop
-  matterAssignedByAct : Prop
   enquiresIntoConstitutionalityOfLegislation : Prop
   rulesOnConstitutionalityOfPresidentialConduct : Prop
 
-def LowerCourtJurisdiction.withinPower
-    (j : LowerCourtJurisdiction) : Prop :=
-  j.matterAssignedByAct ∧
-  (¬ j.courtBelowHighCourtStatus ∨
-    (j.courtBelowHighCourtStatus ∧
-      ¬ j.enquiresIntoConstitutionalityOfLegislation ∧
-      ¬ j.rulesOnConstitutionalityOfPresidentialConduct))
+def OtherCourtJurisdiction.withinPower
+    (j : OtherCourtJurisdiction) : Prop :=
+  j.courtOutsideSections167To169 ∧
+  j.matterDeterminedByActOfParliament ∧
+  (j.courtBelowHighCourtStatus →
+    ¬ j.enquiresIntoConstitutionalityOfLegislation ∧
+    ¬ j.rulesOnConstitutionalityOfPresidentialConduct)
+
+theorem section170_other_courts_may_decide_act_determined_matters
+    (j : OtherCourtJurisdiction) (h : j.withinPower) :
+    j.courtOutsideSections167To169 ∧
+      j.matterDeterminedByActOfParliament :=
+  ⟨h.1, h.2.1⟩
+
+theorem section170_lower_status_courts_are_barred_from_constitutionality_questions
+    (j : OtherCourtJurisdiction) (h : j.withinPower)
+    (hLower : j.courtBelowHighCourtStatus) :
+    ¬ j.enquiresIntoConstitutionalityOfLegislation ∧
+      ¬ j.rulesOnConstitutionalityOfPresidentialConduct :=
+  h.2.2 hLower
+
+def section170_lower_court_assigned_ordinary_matter :
+    OtherCourtJurisdiction where
+  courtOutsideSections167To169 := True
+  matterDeterminedByActOfParliament := True
+  courtBelowHighCourtStatus := True
+  enquiresIntoConstitutionalityOfLegislation := False
+  rulesOnConstitutionalityOfPresidentialConduct := False
+
+theorem section170_lower_court_can_decide_assigned_ordinary_matter :
+    section170_lower_court_assigned_ordinary_matter.withinPower := by
+  simp [OtherCourtJurisdiction.withinPower,
+    section170_lower_court_assigned_ordinary_matter]
+
+def section170_lower_court_attempts_legislation_constitutionality :
+    OtherCourtJurisdiction where
+  courtOutsideSections167To169 := True
+  matterDeterminedByActOfParliament := True
+  courtBelowHighCourtStatus := True
+  enquiresIntoConstitutionalityOfLegislation := True
+  rulesOnConstitutionalityOfPresidentialConduct := False
+
+theorem section170_lower_court_cannot_enquire_into_legislation_constitutionality :
+    ¬ section170_lower_court_attempts_legislation_constitutionality.withinPower := by
+  simp [OtherCourtJurisdiction.withinPower,
+    section170_lower_court_attempts_legislation_constitutionality]
+
+def section170_lower_court_attempts_presidential_conduct_constitutionality :
+    OtherCourtJurisdiction where
+  courtOutsideSections167To169 := True
+  matterDeterminedByActOfParliament := True
+  courtBelowHighCourtStatus := True
+  enquiresIntoConstitutionalityOfLegislation := False
+  rulesOnConstitutionalityOfPresidentialConduct := True
+
+theorem section170_lower_court_cannot_rule_on_presidential_conduct_constitutionality :
+    ¬ section170_lower_court_attempts_presidential_conduct_constitutionality.withinPower := by
+  simp [OtherCourtJurisdiction.withinPower,
+    section170_lower_court_attempts_presidential_conduct_constitutionality]
 
 /-- Section 172: constitutional invalidity is mandatory to the extent of
 inconsistency; just-and-equitable remedial orders are discretionary. -/
