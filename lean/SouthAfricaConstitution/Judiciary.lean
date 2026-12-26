@@ -1494,6 +1494,24 @@ theorem section178_one_k_requires_each_division_officeholder_or_validly_designat
     _, _, _, _⟩
   exact hDivision hDivisionMatter
 
+/-- Stable audit anchor retained for the earlier subsection (1)(k)
+alternate-designation theorem; the strengthened statement now makes the
+Division-specific trigger and each conditional designation explicit. -/
+theorem section178_one_k_allows_each_officeholder_to_designate_alternate
+    (j : JudicialServiceCommissionComposition)
+    (h : j.valid)
+    (hDivisionMatter : j.divisionMatterUnderConsideration) :
+    (j.judgePresidentParticipatesWhenRelevant ∨
+      j.judgePresidentAlternateParticipatesWhenRelevant) ∧
+    (j.judgePresidentAlternateParticipatesWhenRelevant →
+      j.judgePresidentAlternateDesignatedByJudgePresident) ∧
+    (j.provincialPremierParticipatesWhenRelevant ∨
+      j.provincialPremierAlternateParticipatesWhenRelevant) ∧
+    (j.provincialPremierAlternateParticipatesWhenRelevant →
+      j.provincialPremierAlternateDesignatedByPremier) :=
+  section178_one_k_requires_each_division_officeholder_or_validly_designated_alternate
+    j h hDivisionMatter
+
 /-- Section 178(1)(d): the justice Cabinet member is included, or an
 alternate designated by that Cabinet member. The alternate is not a member
 of the separate subsection (8) alternate categories. -/
