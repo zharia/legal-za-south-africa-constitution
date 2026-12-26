@@ -59,22 +59,28 @@ structure EquitableRevenueAllocation where
   divisionAmongThreeSpheresProvidedByAct : Prop
   provincialEquitableSharesDetermined : Prop
   otherConditionalOrUnconditionalAllocationsProvided : Prop
+  allocationActActuallyEnacted : Prop
   provincialGovernmentsConsulted : Prop
   organisedLocalGovernmentConsulted : Prop
   financialAndFiscalCommissionConsulted : Prop
   commissionRecommendationsConsidered : Prop
   allListedFactorsTakenIntoAccount : Prop
 
+/-- Section 214(1) specifies what the national allocation Act must provide
+for. Subsection (2)'s consultation, consideration and factor requirements
+are preconditions to enactment, not duties that arise when no such Act is
+enacted. -/
 def EquitableRevenueAllocation.valid
     (a : EquitableRevenueAllocation) : Prop :=
   a.divisionAmongThreeSpheresProvidedByAct ∧
   a.provincialEquitableSharesDetermined ∧
   a.otherConditionalOrUnconditionalAllocationsProvided ∧
-  a.provincialGovernmentsConsulted ∧
-  a.organisedLocalGovernmentConsulted ∧
-  a.financialAndFiscalCommissionConsulted ∧
-  a.commissionRecommendationsConsidered ∧
-  a.allListedFactorsTakenIntoAccount
+  (a.allocationActActuallyEnacted →
+    a.provincialGovernmentsConsulted ∧
+    a.organisedLocalGovernmentConsulted ∧
+    a.financialAndFiscalCommissionConsulted ∧
+    a.commissionRecommendationsConsidered ∧
+    a.allListedFactorsTakenIntoAccount)
 
 /-- Ontology: `ZA-CONST:LegalNorm` and `ZA-CONST:Procedure`. -/
 structure PublicBudget where
@@ -123,6 +129,31 @@ def TreasuryFramework.valid (t : TreasuryFramework) : Prop :=
   t.treasuryEnforcesComplianceWithMeasures ∧
   t.mayStopTransfersForSeriousOrPersistentMaterialBreach
 
+def section217_no_preference_policy :
+    ProcurementPreferencePolicy where
+  policyActuallyImplemented := False
+  preferenceCategoriesProvided := False
+  protectsOrAdvancesPersonsDisadvantagedByUnfairDiscrimination := False
+  implementedWithinNationalLegislativeFramework := False
+
+theorem section217_preference_policy_is_permissive :
+    section217_no_preference_policy.valid ∧
+    ¬ section217_no_preference_policy.policyActuallyImplemented := by
+  simp [ProcurementPreferencePolicy.valid,
+    section217_no_preference_policy]
+
+def section217_invalid_policy_outside_national_framework :
+    ProcurementPreferencePolicy where
+  policyActuallyImplemented := True
+  preferenceCategoriesProvided := True
+  protectsOrAdvancesPersonsDisadvantagedByUnfairDiscrimination := True
+  implementedWithinNationalLegislativeFramework := False
+
+theorem section217_implemented_policy_requires_national_framework :
+    ¬ section217_invalid_policy_outside_national_framework.valid := by
+  simp [ProcurementPreferencePolicy.valid,
+    section217_invalid_policy_outside_national_framework]
+
 /-- Section 217(1): all five procurement principles apply together. -/
 
 structure PublicProcurementSystem where
@@ -137,15 +168,55 @@ def PublicProcurementSystem.compliant
   p.fair ∧ p.equitable ∧ p.transparent ∧ p.competitive ∧ p.costEffective
 
 structure ProcurementPreferencePolicy where
+  policyActuallyImplemented : Prop
   preferenceCategoriesProvided : Prop
   protectsOrAdvancesPersonsDisadvantagedByUnfairDiscrimination : Prop
   implementedWithinNationalLegislativeFramework : Prop
 
+/-- Section 217(2) does not compel an organ of state to adopt a preference
+policy. Where such a policy is implemented, its permitted preference and
+advancement content must operate within the national legislative framework. -/
 def ProcurementPreferencePolicy.valid
     (p : ProcurementPreferencePolicy) : Prop :=
-  p.preferenceCategoriesProvided ∧
-  p.protectsOrAdvancesPersonsDisadvantagedByUnfairDiscrimination ∧
-  p.implementedWithinNationalLegislativeFramework
+  (p.policyActuallyImplemented →
+    (p.preferenceCategoriesProvided ∧
+      p.protectsOrAdvancesPersonsDisadvantagedByUnfairDiscrimination ∧
+      p.implementedWithinNationalLegislativeFramework))
+
+def section214_no_allocation_act_yet :
+    EquitableRevenueAllocation where
+  divisionAmongThreeSpheresProvidedByAct := True
+  provincialEquitableSharesDetermined := True
+  otherConditionalOrUnconditionalAllocationsProvided := True
+  allocationActActuallyEnacted := False
+  provincialGovernmentsConsulted := False
+  organisedLocalGovernmentConsulted := False
+  financialAndFiscalCommissionConsulted := False
+  commissionRecommendationsConsidered := False
+  allListedFactorsTakenIntoAccount := False
+
+theorem section214_consultation_preconditions_are_enactment_triggered :
+    section214_no_allocation_act_yet.valid ∧
+    ¬ section214_no_allocation_act_yet.allocationActActuallyEnacted := by
+  simp [EquitableRevenueAllocation.valid,
+    section214_no_allocation_act_yet]
+
+def section214_invalid_enactment_without_consultation :
+    EquitableRevenueAllocation where
+  divisionAmongThreeSpheresProvidedByAct := True
+  provincialEquitableSharesDetermined := True
+  otherConditionalOrUnconditionalAllocationsProvided := True
+  allocationActActuallyEnacted := True
+  provincialGovernmentsConsulted := False
+  organisedLocalGovernmentConsulted := True
+  financialAndFiscalCommissionConsulted := True
+  commissionRecommendationsConsidered := True
+  allListedFactorsTakenIntoAccount := True
+
+theorem section214_enactment_requires_consultation :
+    ¬ section214_invalid_enactment_without_consultation.valid := by
+  simp [EquitableRevenueAllocation.valid,
+    section214_invalid_enactment_without_consultation]
 
 structure GovernmentLoanGuarantee where
   guaranteeGranted : Prop
