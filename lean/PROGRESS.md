@@ -9484,3 +9484,13 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Updated the relevant section 125(2), 125(2)(b) and 125(3) audit and remediation records (audit 4b160c02ef845d24e30baedfbf224b13a35bae8d; queue 709fa392de133c8ae0d6cc94a1f4b3fe31ee1305).
 - Code commit 21efd07388458c8d9627346cb344009d59079b1a. Exact-head Lean CI after proof correction and audit/queue/documentation synchronisation remains pending.
 - Section 125 remains PARTIAL / HISTORICAL_SOURCE_ONLY. The model does not determine real-world functional-area classification, the scope of a particular constitutional/statutory exception, actual provincial capacity, or adequacy of national assistance.
+
+## 26 December 2026 — Section 125 executive-function catalogue and Schedule 4/5 exception
+
+- Confirmed the seven Section 125(2)(a)–(g) function categories in the closed executive-function enum and added a theorem proving the catalogue has exactly seven distinct entries and covers every constructor.
+- Strengthened the Schedule 4/5 capacity route: an exercise now requires the function to fall within Schedule 4 or 5, no constitutional or statutory exception to apply, and the province to have administrative capacity to assume effective responsibility.
+- Added a valid capacity-positive witness and an invalid witness where an exception applies despite capacity. Existing no-capacity, day-30/day-31 and no-NCOP-referral cases remain.
+- Preserved the separate Section 125(2)(c) route for out-of-schedule national legislation assigned by an Act of Parliament and administered in the province.
+- Updated all 15 Section 125 audit and remediation rows (audit 07afbc80b31273ac81a71400ab4ea65cf1a31ff6; queue 5cf0b80505b138e1b5dc30c198126c81873fb1d6).
+- Code commits: 7c72793f8a9b6929f7340ad03839693e08fc0893 (capacity predicates and catalogue), 91f048691bfce970e696b525de1d68ab83bcaac2 (positive/negative exception cases). Exact-head CI after audit/queue/documentation synchronisation remains pending.
+- Section 125 remains PARTIAL / HISTORICAL_SOURCE_ONLY for actual function classification, provincial capacity, assistance adequacy, assignments and disputes.
