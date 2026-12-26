@@ -1165,7 +1165,7 @@ structure ActingJudicialAppointment where
   chiefJusticeConcurs : Prop
   actingDeputyChiefJusticeAppointeeWasAppointedUnderSection174_4 : Prop
   appointmentToOtherCourt : Prop
-  appointedByJusticeCabinetMember : Prop
+  ministerHasAuthorityToAppointActingJudge : Prop
   seniorJudgeConsulted : Prop
 
 def ActingJudicialAppointment.valid
@@ -1178,7 +1178,7 @@ def ActingJudicialAppointment.valid
   (a.appointmentToActingDeputyChiefJustice →
     a.actingDeputyChiefJusticeAppointeeWasAppointedUnderSection174_4) ∧
   (a.appointmentToOtherCourt →
-    a.appointedByJusticeCabinetMember ∧ a.seniorJudgeConsulted)
+    a.ministerHasAuthorityToAppointActingJudge ∧ a.seniorJudgeConsulted)
 
 def section175_acting_constitutional_court_judge_without_s1744_status :
     ActingJudicialAppointment where
@@ -1190,7 +1190,7 @@ def section175_acting_constitutional_court_judge_without_s1744_status :
   chiefJusticeConcurs := True
   actingDeputyChiefJusticeAppointeeWasAppointedUnderSection174_4 := False
   appointmentToOtherCourt := False
-  appointedByJusticeCabinetMember := False
+  ministerHasAuthorityToAppointActingJudge := False
   seniorJudgeConsulted := False
 
 theorem section175_acting_constitutional_court_judge_has_no_s1744_rank_condition :
@@ -1209,7 +1209,7 @@ def section175_acting_deputy_without_s1744_status :
   chiefJusticeConcurs := True
   actingDeputyChiefJusticeAppointeeWasAppointedUnderSection174_4 := False
   appointmentToOtherCourt := False
-  appointedByJusticeCabinetMember := False
+  ministerHasAuthorityToAppointActingJudge := False
   seniorJudgeConsulted := False
 
 theorem section175_acting_deputy_without_s1744_status_is_invalid :
@@ -1227,7 +1227,7 @@ def section175_acting_deputy_with_s1744_status :
   chiefJusticeConcurs := True
   actingDeputyChiefJusticeAppointeeWasAppointedUnderSection174_4 := True
   appointmentToOtherCourt := False
-  appointedByJusticeCabinetMember := False
+  ministerHasAuthorityToAppointActingJudge := False
   seniorJudgeConsulted := False
 
 theorem section175_acting_deputy_with_s1744_status_is_valid :
@@ -1248,7 +1248,7 @@ def section175_president_does_not_exercise_discretion :
   chiefJusticeConcurs := True
   actingDeputyChiefJusticeAppointeeWasAppointedUnderSection174_4 := False
   appointmentToOtherCourt := False
-  appointedByJusticeCabinetMember := False
+  ministerHasAuthorityToAppointActingJudge := False
   seniorJudgeConsulted := False
 
 theorem section175_presidential_power_is_not_a_duty :
@@ -1266,7 +1266,7 @@ def section175_acting_senior_appointment_without_vacancy :
   chiefJusticeConcurs := True
   actingDeputyChiefJusticeAppointeeWasAppointedUnderSection174_4 := True
   appointmentToOtherCourt := False
-  appointedByJusticeCabinetMember := False
+  ministerHasAuthorityToAppointActingJudge := False
   seniorJudgeConsulted := False
 
 theorem section175_senior_appointment_without_vacancy_or_absence_is_invalid :
@@ -1284,7 +1284,7 @@ def section175_other_court_acting_judge :
   chiefJusticeConcurs := False
   actingDeputyChiefJusticeAppointeeWasAppointedUnderSection174_4 := False
   appointmentToOtherCourt := True
-  appointedByJusticeCabinetMember := True
+  ministerHasAuthorityToAppointActingJudge := True
   seniorJudgeConsulted := True
 
 theorem section175_other_court_acting_judge_is_valid :
@@ -2166,12 +2166,13 @@ theorem section175_acting_deputy_chief_justice_eligibility
     a.actingDeputyChiefJusticeAppointeeWasAppointedUnderSection174_4 :=
   h.2.1 hActingDeputy
 
-/-- Section 175: acting appointments to other courts are made by the
-justice Cabinet member after consulting the court's senior judge. -/
+/-- Section 175(2): the justice Cabinet member has a discretionary
+power to appoint acting judges to other courts, after consulting the
+senior judge of the court concerned. -/
 theorem section175_other_court_acting_appointment_conditions
     (a : ActingJudicialAppointment) (h : a.valid)
     (hOther : a.appointmentToOtherCourt) :
-    a.appointedByJusticeCabinetMember ∧ a.seniorJudgeConsulted := by
+    a.ministerHasAuthorityToAppointActingJudge ∧ a.seniorJudgeConsulted := by
   exact h.2.2 hOther
 
 /-- Section 176: Constitutional Court tenure, statutory discharge of other
