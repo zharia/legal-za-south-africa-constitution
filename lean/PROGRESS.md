@@ -9706,3 +9706,11 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - The current CI sequence is being rerun against the synchronised head. A successful Lean build was observed on the preceding failing runs, but the full workflow remained red at the queue validator; do not report the new head as verified until its complete workflow succeeds.
 - Current global source inventory remains 1,700 clause/text records: 623 MODELLED, 997 PARTIAL and 80 UNASSESSED. Chapters 8 and 9 remain classified PARTIAL / HISTORICAL_SOURCE_ONLY. This is not full constitutional formalisation.
 - Next canonical work: finish the Chapter 9 audit and remediation review through Sections 189–194, then continue into Chapter 10. Keep the distinction between syntactic Lean verification, source-bounded semantic modelling, current-law reconciliation and independent legal review explicit.
+
+## 26 December 2026 — Section 190 result-period integration
+
+- Found a composition gap: the prior model represented the Commission's result-declaration duty and the statutory deadline's "as short as reasonably possible" requirement separately, so the core election-function predicate could be satisfied without proving the deadline's qualitative constraint.
+- Added `ElectoralCommissionFunctions.fullCompliance`, which joins the election-management and free/fair duties to the validity of the deadline and explicitly links the deadline's declaration condition to the Commission's result-declaration duty.
+- Added a positive complete-compliance witness and a negative witness showing that otherwise-compliant election functions do not validate a statutory period that is not as short as reasonably possible.
+- Updated Section 190(1) and 190(1.3) clause-audit and remediation entries. The legal/factual question of what period is reasonably possible in a concrete election remains outside the Boolean model.
+- The documentation-head workflow passed on commits `4eece23d2bb20dd0e2846bec95980e4e6d1ff536` and `321210044d7add7a372f8ee278e260d3af2ee0fb`. The Section 190 code/audit/queue exact-head workflow is now running; do not call that code verified until it passes.
