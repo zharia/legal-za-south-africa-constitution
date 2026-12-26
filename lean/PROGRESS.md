@@ -9413,3 +9413,12 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Updated all eight Section 116 audit and remediation rows (audit f5febe50c2670300c2a518cd4c6c5a4d93b5cdd3; queue 7cd7d8c0507d8aa705e3570f78574c8a5e5e7c9d).
 - Code commit: be05b98c77d44105d8cd21b7ab53e8181f479b8a. Exact-head Lean CI after audit/queue/documentation synchronisation remains pending.
 - Section 116 remains PARTIAL / HISTORICAL_SOURCE_ONLY: the model does not assess the adequacy of particular rules, committee systems, participation mechanisms or assistance allocations.
+
+## 26 December 2026 — Section 117 protected legislative material separated
+
+- Re-audited section 117(1)(b). The former model grouped "anything said", "produced" and "submitted" into one material category.
+- Split the three source categories into distinct predicates: things said in the legislature/committees, things produced before them, and things submitted to them. Retained the derivative-disclosure extension as a separate category.
+- Preserved the four liability protections (civil/criminal proceedings, arrest, imprisonment and damages), protected persons, rules-qualified freedom of speech, the permissive national-legislation route for additional privileges, and the direct Provincial Revenue Fund charge.
+- Updated all seven Section 117 audit and remediation rows (audit 440271e60f6e0ef033b9c1ea458a1c6f69baf2ab; queue 8b85d1e133d9af704b8033e01da92cd1bf902dc7).
+- Code commit: 311a267f2ed871d0aff5410dab4787085a81931a. Exact-head Lean CI after audit/queue/documentation synchronisation remains pending.
+- Section 117 remains PARTIAL / HISTORICAL_SOURCE_ONLY for the scope of particular protected material, factual causation, applicable rules and current-law review.
