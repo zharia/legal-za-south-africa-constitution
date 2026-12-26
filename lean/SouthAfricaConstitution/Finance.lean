@@ -318,12 +318,14 @@ structure MunicipalFiscalPower where
   prohibitedTax : Option MunicipalProhibitedTax
   doesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility : Prop
   FFCAndOrganisedLocalGovernmentConsultedWhereRequired : Prop
+  nationalLegislationMayRegulateMunicipalFiscalPower : Prop
 
 def MunicipalFiscalPower.valid (m : MunicipalFiscalPower) : Prop :=
   (m.propertyRatesOrServiceFeeSurcharge ∨ m.otherTaxAuthorisedByNationalLegislation) ∧
   m.prohibitedTax = none ∧
   m.doesNotMateriallyAndUnreasonablyPrejudiceNationalEconomicPolicyOrCrossBoundaryMobility ∧
-  m.FFCAndOrganisedLocalGovernmentConsultedWhereRequired
+  m.FFCAndOrganisedLocalGovernmentConsultedWhereRequired ∧
+  m.nationalLegislationMayRegulateMunicipalFiscalPower
 
 /-- Section 230: a province may raise capital or current-expenditure
 loans under national legislation. Current-expenditure loans are restricted to
@@ -723,7 +725,7 @@ structure ProvincialAndLocalGovernmentFunding where
   equitableShareEnablesBasicServicesAndAllocatedFunctions : Prop
   mayReceiveConditionalOrUnconditionalOtherAllocations : Prop
   ownRevenueNotDeductedFromNationalShareOrOtherAllocations : Prop
-  noNationalDutyToCompensateForUndercollectionAgainstFiscalCapacity : Prop
+  noNationalDutyToCompensateForUndercollectionAgainstFiscalCapacityAndTaxBase : Prop
   provincialEquitableShareTransferredPromptlyWithoutDeduction : Prop
   transferDeductionOnlyUnderSection216 : Prop
   provinceFundsAdditionalProvincialConstitutionRequirements : Prop
@@ -733,7 +735,7 @@ def ProvincialAndLocalGovernmentFunding.valid
   f.equitableShareEnablesBasicServicesAndAllocatedFunctions ∧
   f.mayReceiveConditionalOrUnconditionalOtherAllocations ∧
   f.ownRevenueNotDeductedFromNationalShareOrOtherAllocations ∧
-  f.noNationalDutyToCompensateForUndercollectionAgainstFiscalCapacity ∧
+  f.noNationalDutyToCompensateForUndercollectionAgainstFiscalCapacityAndTaxBase ∧
   f.provincialEquitableShareTransferredPromptlyWithoutDeduction ∧
   f.transferDeductionOnlyUnderSection216 ∧
   f.provinceFundsAdditionalProvincialConstitutionRequirements
@@ -771,6 +773,7 @@ structure MunicipalFiscalPowerDivision where
   municipalitiesMayShareRevenue : Prop
   organisedLocalGovernmentConsulted : Prop
   FFCConsultedAndRecommendationsConsidered : Prop
+  nationalLegislationDoesNotPrecludeMunicipalRevenueSharing : Prop
 
 def MunicipalFiscalPowerDivision.valid
     (d : MunicipalFiscalPowerDivision) : Prop :=
@@ -783,7 +786,8 @@ def MunicipalFiscalPowerDivision.valid
     d.equityConsidered) ∧
   (d.nationalLegislationEnacted →
     d.organisedLocalGovernmentConsulted ∧
-    d.FFCConsultedAndRecommendationsConsidered)
+    d.FFCConsultedAndRecommendationsConsidered) ∧
+  d.nationalLegislationDoesNotPrecludeMunicipalRevenueSharing
 
 /-- Sections 230 and 230A: provincial and municipal current-expenditure
 borrowing is confined to fiscal-year bridging; municipalities may bind
@@ -861,6 +865,13 @@ theorem section229_national_legislation_consultation
     (hEnacted : d.nationalLegislationEnacted) :
     d.organisedLocalGovernmentConsulted ∧
     d.FFCConsultedAndRecommendationsConsidered := h.2 hEnacted
+
+/-- Section 229(4): the constitutional scheme does not preclude sharing
+revenue raised by municipalities with fiscal powers in the same area. -/
+theorem section229_municipal_revenue_sharing_is_not_precluded
+    (d : MunicipalFiscalPowerDivision) (h : d.valid) :
+    d.nationalLegislationDoesNotPrecludeMunicipalRevenueSharing :=
+  h.2.2
 
 /-- Section 217(1): procurement systems observe all five constitutional
 principles cumulatively. -/
