@@ -9339,3 +9339,12 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Code commit d45de1dd23adbb0bcd26a9364b38ae36b2afe11c initially exposed two reversed Iff proof directions in workflow 8161. Corrected the proof directions in commit 35b989cec8d3bc54ee9aefc5c20b445899110729. Workflow 8168 is queued for the corrected code; do not treat the refinement as verified until it passes. Exact-head CI after audit/queue/documentation updates is also required.
 - Section 106 remains PARTIAL / HISTORICAL_SOURCE_ONLY for factual eligibility, applicable rules, national legislation, party membership and case-specific current-law review.
 
+
+## 26 December 2026 — Section 107 bound to the Schedule 2 oath event
+
+- Re-audited section 107 against Schedule 2. The former model represented faithfulness, obedience and Schedule 2 compliance as independent propositions, without binding the oath to the actual office-specific Schedule 2 model.
+- Replaced those free-standing propositions with a `Schedule2OathEvent` field. Beginning legislative functions now requires a completed oath/solemn affirmation, completion before functions begin, a valid Schedule 2 event, and the exact legislative-member office category that includes provincial legislators.
+- Added projections proving the event's office-specific commitment record matches the selected office and satisfies the Schedule 2 commitments. The shared event model also supplies the oath/solemn-affirmation invocation and administering-authority constraints; no separate provincial oath wording is invented.
+- Updated the section 107 Chapter 6 audit row and its remediation-queue record. The row remains PARTIAL / HISTORICAL_SOURCE_ONLY because actual event completion, timing, evidence and legal-currency review remain external.
+- Code commit: b92390167630087fec63bb47b046494bbb97ec4f. Audit commit: 8702862583f5bf0f1304417cc820409a26bf0eae. Queue commit: 74173c9a0e3f089ce497cebcde15eb3b3d9b58a2.
+- Exact-head CI for the final code + audit + queue + documentation head is pending; no build-success claim is made for this increment.
