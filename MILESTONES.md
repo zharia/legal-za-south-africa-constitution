@@ -4799,3 +4799,11 @@ Next canonical work: section 46.
 - Added independent countermodels for both omissions and a positive ordinary first-sitting witness showing that the vacancy-only time/date requirement is not imported into ordinary elections.
 - Workflow 8035 is queued on commit 0bfa7b30f26e3a6c35ba6bd4ab59b4a6130ca75c; deployment 8373 is running. Audit/queue declaration traces remain to be synchronised.
 - Section 86 remains PARTIAL and HISTORICAL_SOURCE_ONLY.
+
+
+## 26 December 2026 — Section 86 witnesses verified; audit synchronised
+
+- Exact-head workflow 8035 passed all 37 targets, all repository guards, the 97-record Chapter 5 audit and exact remediation-queue parity.
+- The source's candidate category and Chief Justice vacancy-election scheduling requirement are now explicit; the ordinary first-sitting witness proves the latter is vacancy-specific.
+- All three Section 86 audit/queue rows now reference the new fields, theorems, countermodels and positive ordinary-election witness. They remain PARTIAL under the Chapter 5 doctrinal-review gate.
+- Audit/queue commits: 14f48259e44f3502dbb799ca12b1d6ccc5c79f95 and 77ea0b7f7d2e592e0c1d27245443cbffd8058d85. Final exact-head verification of the synchronised head remains pending. Next provision: section 87.
