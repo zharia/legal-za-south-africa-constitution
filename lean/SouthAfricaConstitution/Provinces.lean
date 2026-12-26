@@ -2901,6 +2901,11 @@ structure ProvincialLocalGovernmentIntervention where
   subsection4Or5NoticeWithinSevenDays : Prop
   provincialExecutiveCannotOrDoesNotOrInadequatelyExercisesPowers : Prop
   nationalExecutiveMustInterveneIfProvinceFails : Prop
+  nationalExecutiveUsesSubsection4Or5Route : Prop
+  interventionStepsAreAppropriate : Prop
+  assumedResponsibilityLimitedToExtentNecessary : Prop
+  exceptionalCircumstancesWarrantDissolution : Prop
+  dissolutionTakesEffect : Prop
 
 def ProvincialLocalGovernmentIntervention.valid
     (i : ProvincialLocalGovernmentIntervention) : Prop :=
@@ -2921,8 +2926,10 @@ def ProvincialLocalGovernmentIntervention.valid
     i.subsection2Continuation.valid) ∧
   (i.dissolvesCouncilUnderExceptionalCircumstances →
     i.dissolutionNoticeImmediatelySubmitted ∧
-    i.daysUntilDissolutionEffective = 14 ∧
-    ¬ i.dissolutionSetAsideWithin14Days) ∧
+    i.exceptionalCircumstancesWarrantDissolution ∧
+    (i.dissolutionSetAsideWithin14Days → ¬ i.dissolutionTakesEffect) ∧
+    (¬ i.dissolutionSetAsideWithin14Days →
+      i.dissolutionTakesEffect ∧ i.daysUntilDissolutionEffective = 14)) ∧
   (i.budgetOrRevenueApprovalFailure →
     i.mandatoryBudgetIntervention ∧ i.budgetOrRevenueMeasuresApproved ∧
     i.budgetInterventionDissolvesCouncil ∧
@@ -2948,7 +2955,13 @@ def ProvincialLocalGovernmentIntervention.valid
     i.financialCrisisOrSeriousPersistentMaterialBreach ∨
     i.municipalityAdmitsInabilityToMeetObligations) ∧
     i.provincialExecutiveCannotOrDoesNotOrInadequatelyExercisesPowers →
-    i.nationalExecutiveMustInterveneIfProvinceFails)
+    (i.nationalExecutiveMustInterveneIfProvinceFails ∧
+      i.nationalExecutiveUsesSubsection4Or5Route)) ∧
+  ((i.directiveIssued ∨ i.responsibilityAssumed ∨
+    i.dissolvesCouncilUnderExceptionalCircumstances) →
+    i.interventionStepsAreAppropriate) ∧
+  (i.responsibilityAssumed →
+    i.assumedResponsibilityLimitedToExtentNecessary)
 
 /- A timely Ministerial disapproval terminates a continuing
 subsection (1)(b) intervention. -/
