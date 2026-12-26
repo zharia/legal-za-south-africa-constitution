@@ -1242,6 +1242,37 @@ theorem section126_assignment_without_premier_proclamation_is_invalid :
   simp [ProvincialFunctionAssignment.valid,
     section126_assignment_without_premier_proclamation]
 
+/-- An assignment cannot create a function that is not conferred by an Act
+of Parliament or a provincial Act. -/
+def section126_assignment_without_enabling_act : ProvincialFunctionAssignment where
+  assignmentMadeByExecutiveCouncilMember := True
+  recipientIsMunicipalCouncil := True
+  functionConferredByParliamentaryOrProvincialAct := False
+  agreementWithMunicipalCouncil := True
+  consistentWithEnablingAct := True
+  proclaimedByPremier := True
+
+theorem section126_assignment_without_enabling_act_is_invalid :
+    ¬ section126_assignment_without_enabling_act.valid := by
+  simp [ProvincialFunctionAssignment.valid,
+    section126_assignment_without_enabling_act]
+
+/-- A municipal agreement cannot authorise an assignment inconsistent
+with the Act that confers the relevant power or function. -/
+def section126_assignment_inconsistent_with_enabling_act :
+    ProvincialFunctionAssignment where
+  assignmentMadeByExecutiveCouncilMember := True
+  recipientIsMunicipalCouncil := True
+  functionConferredByParliamentaryOrProvincialAct := True
+  agreementWithMunicipalCouncil := True
+  consistentWithEnablingAct := False
+  proclaimedByPremier := True
+
+theorem section126_assignment_inconsistent_with_enabling_act_is_invalid :
+    ¬ section126_assignment_inconsistent_with_enabling_act.valid := by
+  simp [ProvincialFunctionAssignment.valid,
+    section126_assignment_inconsistent_with_enabling_act]
+
 /-- Section 127: Premier's Head-of-Province functions. -/
 inductive PremierFunction where
   | assentAndSignProvincialBills
