@@ -9463,3 +9463,12 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Updated all 13 Section 121–122 audit and remediation rows (audit 0a5822ebaf8f80604a2871f2ff97d29cd64f180f; queue 4991f7882b9ba01f339cb9a76088e0832a82e7d0).
 - Code commit: 75f4d35b137f1cf9cb21fd5228a7917819b074c7. Exact-head Lean CI after audit/queue/documentation synchronisation remains pending.
 - Sections 121–122 remain PARTIAL / HISTORICAL_SOURCE_ONLY for actual reservations, court findings, membership, application facts, dates and judicial discretion.
+
+## 26 December 2026 — Sections 123–124 provincial Act publication and custody
+
+- Strengthened section 123 to distinguish a Bill passed by the provincial legislature, Premier assent/signature, the resulting provincial Act, prompt publication and commencement.
+- The effective date is now explicitly the Act-specified date when present, otherwise the publication day. Added separate witnesses for the publication default and an Act-specified later date.
+- Section 124's existing model continues to distinguish signed-copy existence, conclusive evidentiary status and the conditional post-publication duty to entrust the copy to the Constitutional Court.
+- Updated the section 123 audit and remediation row (audit c08f1f18c74306b5a9328e79e505be356f89aeb3; queue c0b3ab29c95e03fd8aadc87d000a6e4a7b0a4391). Section 124's existing audit row remains linked to its signed-copy/custody theorems.
+- Code commit: f901405c78569b308109ee87f72e814788f2ce2a. Exact-head CI after audit/queue/documentation synchronisation remains pending.
+- Sections 123–124 remain PARTIAL / HISTORICAL_SOURCE_ONLY for promptness, date interpretation, authenticity and actual custody-chain compliance.
