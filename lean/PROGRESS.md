@@ -9570,3 +9570,9 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Removed the erroneous theorem asserting an NCOP approval condition on provincial-law precedence; added explicit theorems for the corrected subsection (5) rule and the national delegated-law approval gate.
 - Corrected Section 146(5) and (6) audit/remediation descriptions and theorem references (audit 2b9a30f8c42a456a97073760ece9ebc40e59b64b; queue 2cd7457c96106853a62f56bbd983214b47dfaf8a).
 - All 288 Chapter 6 audit declarations still resolve to Lean source, and all 288 queue declarations match the audit. Exact-head Lean workflow for commit d30937058fc5b16a459414d925eb7916472659c3 is in progress; verification is pending.
+
+## 26 December 2026 — Section 139 baseline marker restored without reverting legal correction
+
+- The Lean build completed successfully across all 37 targets after the Section 139 and Section 146 changes. The workflow then failed at the separate amendment-baseline marker check because the corrected conditional-dissolution theorem had replaced the historic marker name.
+- Restored the stable theorem name section139_dissolution_requires_immediate_notice_and_14_day_period as an alias to the corrected theorem. Its conclusion retains the all-recipient notice requirement and the set-aside/no-set-aside branches; it does not reinstate unconditional dissolution.
+- Alias commit: edf4aae8a0ea141b232b3bb5ac23f243fe52d0cd. Exact-head CI is pending.
