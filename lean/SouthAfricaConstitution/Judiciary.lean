@@ -431,17 +431,39 @@ determined number of other judges. -/
 structure HighCourtDivisionStructure where
   divisionsDeterminedByNationalAct : Prop
   eachDivisionHasOneOrMoreSeats : Prop
-  jurisdictionAssignedToDivisionOrSeatByAct : Prop
+  jurisdictionAssignedToDivisionOrSeatWithinDivisionByAct : Prop
   eachDivisionHasJudgePresident : Prop
   mayHaveOneOrMoreDeputyJudgesPresident : Prop
+  deputyJudgesPresidentActuallyAppointed : Prop
   numberOfOtherJudgesDeterminedByNationalLaw : Prop
 
 def HighCourtDivisionStructure.valid
     (h : HighCourtDivisionStructure) : Prop :=
-  h.divisionsDeterminedByNationalAct ∧ h.eachDivisionHasOneOrMoreSeats ∧
-  h.jurisdictionAssignedToDivisionOrSeatByAct ∧
+  h.divisionsDeterminedByNationalAct ∧
+  h.eachDivisionHasOneOrMoreSeats ∧
+  h.jurisdictionAssignedToDivisionOrSeatWithinDivisionByAct ∧
   h.eachDivisionHasJudgePresident ∧
+  h.mayHaveOneOrMoreDeputyJudgesPresident ∧
   h.numberOfOtherJudgesDeterminedByNationalLaw
+
+/-- Section 169(3)(b) is permissive: the Constitution allows a Division to
+have one or more Deputy Judges President but does not require an appointment
+in every Division. -/
+def section169_division_without_deputy_judge_president :
+    HighCourtDivisionStructure where
+  divisionsDeterminedByNationalAct := True
+  eachDivisionHasOneOrMoreSeats := True
+  jurisdictionAssignedToDivisionOrSeatWithinDivisionByAct := True
+  eachDivisionHasJudgePresident := True
+  mayHaveOneOrMoreDeputyJudgesPresident := True
+  deputyJudgesPresidentActuallyAppointed := False
+  numberOfOtherJudgesDeterminedByNationalLaw := True
+
+theorem section169_deputy_judges_president_is_permissive_not_mandatory :
+    section169_division_without_deputy_judge_president.valid ∧
+      ¬ section169_division_without_deputy_judge_president.deputyJudgesPresidentActuallyAppointed := by
+  simp [HighCourtDivisionStructure.valid,
+    section169_division_without_deputy_judge_president]
 
 /-- Section 170: lower-status courts cannot determine the constitutional
 validity of legislation or conduct of the President. -/
@@ -1364,9 +1386,11 @@ theorem section169_high_court_jurisdiction_is_bounded
 leadership arrangements are determined by national legislation. -/
 theorem section169_high_court_divisions_follow_statutory_framework
     (d : HighCourtDivisionStructure) (h : d.valid) :
-    d.divisionsDeterminedByNationalAct ∧ d.eachDivisionHasOneOrMoreSeats ∧
-      d.jurisdictionAssignedToDivisionOrSeatByAct ∧
+    d.divisionsDeterminedByNationalAct ∧
+      d.eachDivisionHasOneOrMoreSeats ∧
+      d.jurisdictionAssignedToDivisionOrSeatWithinDivisionByAct ∧
       d.eachDivisionHasJudgePresident ∧
+      d.mayHaveOneOrMoreDeputyJudgesPresident ∧
       d.numberOfOtherJudgesDeterminedByNationalLaw := h
 
 /-- Section 170: lower-status courts may not determine legislative or
