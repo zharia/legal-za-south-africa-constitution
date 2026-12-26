@@ -5038,3 +5038,12 @@ Next canonical work: section 46.
 
 - Workflow 51955571154 identified one incorrect List.Subset proof application in the new ancillary-matter membership theorem.
 - Corrected the implicit-element application in commit 83ef3d5c420a6cb02706acbf7a79ec8666a7be5d. Exact-head CI remains pending.
+
+## 26 December 2026 — Sections 121–122 assent and challenge rules
+
+- Added the Section 121 no-reservations, accommodation, non-accommodation and post-Constitutional-Court theorem projections.
+- Section 122 now explicitly models the invalidity/unconstitutionality application, whole-Act or part-Act scope, member status, valid applicant count, 20% threshold and 30-day deadline.
+- Added 20%-day-30 positive, 19%-day-30 negative and 20%-day-31 negative cases.
+- Distinguished the availability of discretionary suspension/costs powers from their actual exercise and conditions.
+- Updated all 13 audit and remediation rows (audit 0a5822ebaf8f80604a2871f2ff97d29cd64f180f; queue 4991f7882b9ba01f339cb9a76088e0832a82e7d0).
+- Code commit 75f4d35b137f1cf9cb21fd5228a7917819b074c7. Exact-head CI remains pending.
