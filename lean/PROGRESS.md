@@ -9453,3 +9453,13 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - The first Section 120 build exposed an incorrect application of Lean's implicit-element List.Subset proof: the element argument is implicit, so the proof must apply the membership hypothesis directly.
 - Corrected the projection in commit 83ef3d5c420a6cb02706acbf7a79ec8666a7be5d. The model and audit semantics are unchanged.
 - The first code build (a44238c8e48bb702debe1db758b8d82b8d10b132) failed on this one proof application; exact-head CI for the corrected code and synchronised documentation remains required.
+
+## 26 December 2026 — Sections 121–122 assent and Constitutional Court applications
+
+- Section 121 now has direct theorem anchors for the no-reservations route (mandatory assent/signature), accommodation after reconsideration (mandatory assent), non-accommodation (assent or Constitutional Court referral), and the post-referral constitutional finding (mandatory assent).
+- Section 122 now requires the application to seek invalidity of all or part of a provincial Act on unconstitutionality grounds, identifies member applicants, bounds applicant count by full membership, and preserves the exact 20% and 30-day thresholds.
+- Added numerical boundary cases: 20% on day 30 is eligible; 19% on day 30 is not; 20% on day 31 is not.
+- Reworked the discretionary-relief model to distinguish availability of the Court's suspension/costs powers from actual exercise. Suspension requires interests of justice and a reasonable prospect of success; costs require an unsuccessful application without a reasonable prospect.
+- Updated all 13 Section 121–122 audit and remediation rows (audit 0a5822ebaf8f80604a2871f2ff97d29cd64f180f; queue 4991f7882b9ba01f339cb9a76088e0832a82e7d0).
+- Code commit: 75f4d35b137f1cf9cb21fd5228a7917819b074c7. Exact-head Lean CI after audit/queue/documentation synchronisation remains pending.
+- Sections 121–122 remain PARTIAL / HISTORICAL_SOURCE_ONLY for actual reservations, court findings, membership, application facts, dates and judicial discretion.
