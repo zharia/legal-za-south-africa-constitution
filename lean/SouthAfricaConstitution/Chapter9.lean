@@ -346,7 +346,7 @@ def section184_complete_annual_information_request :
 theorem section184_annual_request_covers_all_seven_rights
     (r : Section184AnnualInformationRequest) (h : r.valid) :
     ∀ category, category ∈ section184AnnualInformation →
-      category ∈ r.requestedCategories := h.2.2.2.2
+      category ∈ r.requestedCategories := h.2.2.2
 
 def section184_annual_request_omitting_environment :
     Section184AnnualInformationRequest where
@@ -427,6 +427,9 @@ theorem section184_power_does_not_compel_exercise :
     ¬ section184_powers_without_current_exercise.redressStepsActuallyTaken ∧
     ¬ section184_powers_without_current_exercise.researchOrEducationActuallyOccurs := by
   simp [SouthAfricanHumanRightsCommissionFunctions.compliant,
+    Section184AnnualInformationRequest.valid,
+    section184_complete_annual_information_request,
+    section184AnnualInformation,
     section184_powers_without_current_exercise]
 
 /-- Section 189: the Auditor-General's term is fixed and non-renewable,
