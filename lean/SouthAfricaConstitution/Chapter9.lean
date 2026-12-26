@@ -347,6 +347,16 @@ theorem section182_power_does_not_compel_exercise :
   simp [PublicProtectorFunctions.compliant,
     section182_powers_without_current_exercise]
 
+def section182_powers_without_statutory_regulation :=
+  { section182_powers_without_current_exercise with
+    powersRegulatedByNationalLegislation := False }
+
+theorem section182_primary_powers_require_national_legislative_regulation :
+    ¬ section182_powers_without_statutory_regulation.compliant := by
+  simp [PublicProtectorFunctions.compliant,
+    section182_powers_without_statutory_regulation,
+    section182_powers_without_current_exercise]
+
 /-- Section 184(3): the annual human-rights information request covers seven
 specified socioeconomic and environmental rights. -/
 inductive AnnualHumanRightsInformation where
@@ -939,8 +949,10 @@ theorem section181_organ_interference_is_separately_prohibited :
 theorem section182_three_core_functions
     (p : PublicProtectorFunctions) (h : p.compliant) :
     p.powerToInvestigateImproperStateOrPublicAdministrationConduct ∧
-    p.powerToReportOnThatConduct ∧ p.powerToTakeAppropriateRemedialAction := by
-  exact ⟨h.1, h.2.1, h.2.2.1⟩
+    p.powerToReportOnThatConduct ∧
+    p.powerToTakeAppropriateRemedialAction ∧
+    p.powersRegulatedByNationalLegislation := by
+  exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1⟩
 
 theorem section182_judicial_decisions_excluded
     (p : PublicProtectorFunctions) (h : p.compliant) :
