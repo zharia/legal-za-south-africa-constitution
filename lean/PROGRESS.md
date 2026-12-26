@@ -9787,3 +9787,10 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Code commit: `64c5d5c1a31fa53cc0e9519cbb9e5bf0e5545942`; audit/queue commits: `6945da70f76130a104148051f1a24185a774fbf5` and `d66b8ed5b50ee02e5aea8331325cd2cf657dce94`. Exact-head CI pending.
 
 - Section 199 follow-up: the first refinement used boolean propositions for a single police service and single defence force. Tightened this to actual cardinality invariants: `defenceForceCount = 1` and `policeServiceCount = 1`, while retaining the distinct rule that the defence force is the only lawful military force and the constitutional establishment condition for intelligence services. Updated the Section 199(1) audit and remediation record accordingly. Code commit `bc004ce626c38366f73f409975787bc19c9f3b01`; audit/queue commits `595cd461ed17978a1df01a413c1c1ddf4caabd94` and `259b63fcc3f3af60a35423ef688b7209b232e80f`; exact-head CI pending.
+
+## 26 December 2026 — Chapter 9 Section 189 tenure formalisation and audit completion
+
+- The canonical source register already contained Section 189's unnumbered operative text as MODELLED, but the Chapter 9 clause audit and remediation queue had no corresponding Section 189 row. This was a traceability omission, not an absent source provision.
+- Added boundary witnesses for the minimum five-year and maximum ten-year terms. Added countermodels rejecting a four-year term, an eleven-year term and a renewable seven-year term. The existing predicate and projection theorem already represented the fixed, non-renewable five-to-ten-year rule.
+- Added the missing Section 189 source-to-Lean audit record and remediation-queue entry, linked to source line 97 of `en/09.md`. The semantic record is MODELLED; current legal currency and the validity of any actual appointment remain separately open.
+- Code commit: `6a136c9d571faa9d380b8fd215addc7723247f40`; audit/queue commits: `4cbc2c3bd083463830a4044393c04e509eb83fae` and `712cee3637c0cbafe2be41da9c1bbfb9264b8d52`. Exact-head CI pending.
