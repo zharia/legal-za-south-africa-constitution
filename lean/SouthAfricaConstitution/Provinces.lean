@@ -3570,15 +3570,47 @@ theorem section139_assumed_responsibility_requires_written_notice_within_14_days
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
     (hAssume : i.responsibilityAssumed) :
     i.writtenNoticeForSubsection1b ∧
-      i.noticeToMinisterAndLegislatureAndNCOPWithinDays ≤ 14 := by
-  rcases h with ⟨_, _, _, _, hNotice, _, _, _, _, _, _⟩
-  rcases hNotice hAssume with ⟨hWritten, hDays, _⟩
-  exact ⟨hWritten, hDays⟩
+    i.noticeToMinisterAndLegislatureAndNCOPWithinDays ≤ 14 ∧
+    i.writtenNoticeToCabinetMemberResponsibleForLocalGovernment ∧
+    i.writtenNoticeToRelevantProvincialLegislature ∧
+    i.writtenNoticeToNCOP ∧
+    i.noticeToCabinetMemberWithinDays ≤ 14 ∧
+    i.noticeToProvincialLegislatureWithinDays ≤ 14 ∧
+    i.noticeToNCOPWithinDays ≤ 14 := by
+  rcases h with ⟨_, _, _, _, hNotice, _, _, _, _, _, _, _, _⟩
+  rcases hNotice hAssume with
+    ⟨hWritten, hDays, hCabinet, hLegislature, hNCOP,
+      hCabinetDays, hLegislatureDays, hNCOPDays, _⟩
+  exact ⟨hWritten, hDays, hCabinet, hLegislature, hNCOP,
+    hCabinetDays, hLegislatureDays, hNCOPDays⟩
+
+theorem section139_2_notice_requires_all_three_recipients
+    (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
+    (hAssume : i.responsibilityAssumed) :
+    i.writtenNoticeToCabinetMemberResponsibleForLocalGovernment ∧
+    i.writtenNoticeToRelevantProvincialLegislature ∧
+    i.writtenNoticeToNCOP := by
+  rcases section139_assumed_responsibility_requires_written_notice_within_14_days
+    i h hAssume with ⟨_, _, hCabinet, hLegislature, hNCOP, _, _, _⟩
+  exact ⟨hCabinet, hLegislature, hNCOP⟩
+
+theorem section139_2_notice_deadline_is_fourteen_days
+    (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
+    (hAssume : i.responsibilityAssumed) :
+    i.noticeToCabinetMemberWithinDays ≤ 14 ∧
+    i.noticeToProvincialLegislatureWithinDays ≤ 14 ∧
+    i.noticeToNCOPWithinDays ≤ 14 := by
+  rcases section139_assumed_responsibility_requires_written_notice_within_14_days
+    i h hAssume with ⟨_, _, _, _, _, hCabinet, hLegislature, hNCOP⟩
+  exact ⟨hCabinet, hLegislature, hNCOP⟩
 
 theorem section139_dissolution_requires_immediate_notice_and_conditional_14_day_effect
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
     (hDissolve : i.dissolvesCouncilUnderExceptionalCircumstances) :
     i.dissolutionNoticeImmediatelySubmitted ∧
+    i.dissolutionNoticeToCabinetMemberResponsibleForLocalGovernment ∧
+    i.dissolutionNoticeToRelevantProvincialLegislature ∧
+    i.dissolutionNoticeToNCOP ∧
     i.exceptionalCircumstancesWarrantDissolution ∧
     (i.dissolutionSetAsideWithin14Days → ¬ i.dissolutionTakesEffect) ∧
     (¬ i.dissolutionSetAsideWithin14Days →
@@ -3586,15 +3618,54 @@ theorem section139_dissolution_requires_immediate_notice_and_conditional_14_day_
   rcases h with ⟨_, _, _, _, _, hNotice, _, _, _, _, _, _, _⟩
   exact hNotice hDissolve
 
+theorem section139_3_dissolution_requires_immediate_written_notice_to_all_recipients
+    (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
+    (hDissolve : i.dissolvesCouncilUnderExceptionalCircumstances) :
+    i.dissolutionNoticeImmediatelySubmitted ∧
+    i.dissolutionNoticeToCabinetMemberResponsibleForLocalGovernment ∧
+    i.dissolutionNoticeToRelevantProvincialLegislature ∧
+    i.dissolutionNoticeToNCOP := by
+  rcases section139_dissolution_requires_immediate_notice_and_conditional_14_day_effect
+    i h hDissolve with ⟨hImmediate, hCabinet, hLegislature, hNCOP, _, _, _⟩
+  exact ⟨hImmediate, hCabinet, hLegislature, hNCOP⟩
+
+theorem section139_3_set_aside_prevents_dissolution_taking_effect
+    (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
+    (hDissolve : i.dissolvesCouncilUnderExceptionalCircumstances)
+    (hSetAside : i.dissolutionSetAsideWithin14Days) :
+    ¬ i.dissolutionTakesEffect := by
+  rcases section139_dissolution_requires_immediate_notice_and_conditional_14_day_effect
+    i h hDissolve with ⟨_, _, _, _, _, hSetAsideRule, _⟩
+  exact hSetAsideRule hSetAside
+
+theorem section139_3_dissolution_effective_only_after_fourteen_days_and_no_set_aside
+    (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
+    (hDissolve : i.dissolvesCouncilUnderExceptionalCircumstances)
+    (hNotSetAside : ¬ i.dissolutionSetAsideWithin14Days) :
+    i.dissolutionTakesEffect ∧ i.daysUntilDissolutionEffective = 14 := by
+  rcases section139_dissolution_requires_immediate_notice_and_conditional_14_day_effect
+    i h hDissolve with ⟨_, _, _, _, _, _, hEffectRule⟩
+  exact hEffectRule hNotSetAside
+
 theorem section139_budget_failure_requires_mandatory_intervention
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
     (hBudget : i.budgetOrRevenueApprovalFailure) :
-    i.mandatoryBudgetIntervention ∧ i.budgetOrRevenueMeasuresApproved ∧
-      i.budgetInterventionDissolvesCouncil ∧
+    i.mandatoryBudgetIntervention ∧
+    i.budgetOrRevenueMeasuresApproved ∧
+    (i.budgetInterventionDissolvesCouncil →
       i.budgetInterventionAdministratorUntilNewCouncil ∧
-      i.temporaryBudgetOrRevenueMeasuresApproved := by
-  rcases h with ⟨_, _, _, _, _, _, hBudgetRule, _, _, _, _⟩
+      i.temporaryBudgetOrRevenueMeasuresApproved) := by
+  rcases h with ⟨_, _, _, _, _, _, hBudgetRule, _, _, _, _, _, _⟩
   exact hBudgetRule hBudget
+
+theorem section139_4_dissolution_requires_administrator_and_temporary_measures
+    (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
+    (hBudget : i.budgetOrRevenueApprovalFailure)
+    (hDissolves : i.budgetInterventionDissolvesCouncil) :
+    i.budgetInterventionAdministratorUntilNewCouncil ∧
+    i.temporaryBudgetOrRevenueMeasuresApproved :=
+  (section139_budget_failure_requires_mandatory_intervention
+    i h hBudget).2.2 hDissolves
 
 theorem section139_financial_crisis_or_admitted_inability_requires_recovery_plan
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
@@ -3646,9 +3717,24 @@ theorem section139_recovery_plan_requires_notice_within_seven_days
     (hTrigger : i.budgetOrRevenueApprovalFailure ∨
       i.financialCrisisOrSeriousPersistentMaterialBreach ∨
       i.municipalityAdmitsInabilityToMeetObligations) :
-    i.subsection4Or5NoticeWithinSevenDays := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, hNotice, _⟩
+    i.subsection4Or5NoticeWithinSevenDays ∧
+    i.subsection4Or5NoticeToCabinetMemberWithinSevenDays ∧
+    i.subsection4Or5NoticeToRelevantProvincialLegislatureWithinSevenDays ∧
+    i.subsection4Or5NoticeToNCOPWithinSevenDays := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, hNotice, _, _, _⟩
   exact hNotice hTrigger
+
+theorem section139_6_financial_intervention_notice_requires_all_recipients
+    (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
+    (hTrigger : i.budgetOrRevenueApprovalFailure ∨
+      i.financialCrisisOrSeriousPersistentMaterialBreach ∨
+      i.municipalityAdmitsInabilityToMeetObligations) :
+    i.subsection4Or5NoticeToCabinetMemberWithinSevenDays ∧
+    i.subsection4Or5NoticeToRelevantProvincialLegislatureWithinSevenDays ∧
+    i.subsection4Or5NoticeToNCOPWithinSevenDays := by
+  rcases section139_recovery_plan_requires_notice_within_seven_days
+    i h hTrigger with ⟨_, hCabinet, hLegislature, hNCOP⟩
+  exact ⟨hCabinet, hLegislature, hNCOP⟩
 
 theorem section139_national_executive_must_intervene_if_province_fails
     (i : ProvincialLocalGovernmentIntervention) (h : i.valid)
