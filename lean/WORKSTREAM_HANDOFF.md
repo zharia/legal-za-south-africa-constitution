@@ -1592,3 +1592,8 @@ Current inventory: Chapter 4 165 MODELLED / 155 PARTIAL across 320 numbered clau
 Section 73(3) has a positive eligible NCOP-route witness and separate countermodels for both excluded categories. Section 73(4) has a positive NCOP-member introduction witness and an unauthorised-introducer countermodel. Section 73(5) has one positive witness discharging both referral duties and independent countermodels for omission of either referral. The audit, coverage register, remediation queue, declaration guards, generator and report have been synchronised.
 
 Current queue: 1,120 PARTIAL entries. Global register: 499 MODELLED / 1,121 PARTIAL / 80 UNASSESSED. Chapter 4 audit: 171 MODELLED / 150 PARTIAL rows; reconcile the distinction between all audit rows and the numbered-clause summary before asserting a final count. Exact-head CI pending. All statuses remain HISTORICAL_SOURCE_ONLY.
+
+
+## Count correction — exact Chapter 4 denominator
+
+The Chapter 4 validator confirms 320 numbered clauses plus three separately audited unnumbered spans (sections 67, 81 and 82). Following section 73(3)–(5), the correct numbered-clause classification is 171 MODELLED / 149 PARTIAL. The previous generator expectation of 171/150 was one record too high on PARTIAL and has been corrected. Global source-register totals remain 499 MODELLED / 1,121 PARTIAL / 80 UNASSESSED.
