@@ -4853,3 +4853,12 @@ Next canonical work: section 46.
 - The vote-count bound, theorem and impossible-vote countermodel are included with all five Section 89 audit and remediation rows synchronised.
 - Section 89 remains PARTIAL under the Chapter 5 doctrinal-review gate; status remains HISTORICAL_SOURCE_ONLY.
 - Next: audit and complete section 90 — Acting President.
+
+
+## 26 December 2026 — Section 90 semantic refinement
+
+- Added positive witnesses for all four constitutional succession tiers and a countermodel rejecting acting authority without a trigger.
+- Changed subsection (4)'s prior-service predicate to cover both prior swearing and prior solemn affirmation.
+- Added a valid Schedule 2 solemn-affirmation witness, with the oath-only closing words false, and a same-period affirmation/non-repetition witness.
+- Lean workflow 8087 passed all 37 targets and repository guards on the code commit. All eight Section 90 audit rows and remediation entries are synchronised.
+- Exact-head CI after documentation updates remains required. Section 90 remains PARTIAL under the Chapter 5 doctrinal-review gate; status remains HISTORICAL_SOURCE_ONLY.
