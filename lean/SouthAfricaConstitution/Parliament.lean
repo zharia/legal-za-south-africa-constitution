@@ -12293,7 +12293,7 @@ theorem section74_6_public_comments_must_be_tabled_with_speaker :
     ¬ section74_6_missing_public_comments_speaker_tabling_countermodel.valid := by
   intro h
   have hPublic := h.2.2.1 True.intro .public True.intro
-  exact hPublic
+  cases hPublic
 
 /-- Independent countermodel: provincial-legislature comments are received
 but not submitted to the Speaker for tabling. -/
@@ -12307,7 +12307,7 @@ theorem section74_6_provincial_comments_must_be_tabled_with_speaker :
     ¬ section74_6_missing_provincial_comments_speaker_tabling_countermodel.valid := by
   intro h
   have hProvincial := h.2.2.1 True.intro .provincialLegislature True.intro
-  exact hProvincial
+  cases hProvincial
 
 /-- Section 74(6)(b): for amendments requiring NCOP approval, received
 written comments must also be submitted to the Council Chairperson. -/
@@ -12335,7 +12335,7 @@ theorem section74_6_public_comments_must_be_tabled_with_chairperson :
     ¬ section74_6_missing_public_comments_chairperson_tabling_countermodel.valid := by
   intro h
   have hPublic := h.2.2.2.1 True.intro .public ⟨True.intro, True.intro⟩
-  exact hPublic
+  cases hPublic
 
 /-- Independent countermodel: provincial-legislature comments are received
 but not submitted to the NCOP Chairperson where Council approval is required. -/
@@ -12349,7 +12349,7 @@ theorem section74_6_provincial_comments_must_be_tabled_with_chairperson :
     ¬ section74_6_missing_provincial_comments_chairperson_tabling_countermodel.valid := by
   intro h
   have hProvincial := h.2.2.2.1 True.intro .provincialLegislature ⟨True.intro, True.intro⟩
-  exact hProvincial
+  cases hProvincial
 
 /-- Section 74(7): a Bill introduced while the Assembly is sitting
 cannot be put to a vote within the 30-day period from introduction. -/
