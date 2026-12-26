@@ -9377,3 +9377,12 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Updated all seven Section 112 clause-audit and remediation rows with the new invariant and applicable theorem references (audit 2519d5fccd9074664c11ac5bf73e270745644316; queue 20d608cff9e5d65891efd304ab4eadf6419cccf5).
 - Code commits: 5ad65e130de6d33914d093a947408d729c3579b0; theorem ordering corrected in 2cd64fb7d09ee6a4a7f46179a2b7200b391cd1a7. Exact-head Lean CI for the synchronised records and documentation is pending.
 - Section 112 remains PARTIAL / HISTORICAL_SOURCE_ONLY: actual membership, attendance, votes, special constitutional exceptions and procedural application remain external.
+
+## 26 December 2026 — Section 113 delegate participation separated by forum
+
+- Re-audited section 113's permanent NCOP delegate rule. The earlier model compressed attendance, speaking and non-voting into broad propositions that did not preserve the two expressly named forums.
+- Split attendance and speaking rights between the provincial legislature and its committees; separately prohibited voting in each forum.
+- Split the legislature's power to require attendance at the legislature from its power to require attendance at committees.
+- Updated the section 113 Chapter 6 audit row and remediation record (audit 930bbf4f614aff42e81a74e948575fa01d2b2f45; queue 362532f0bd4fef41712133a841e2ee1761ce8200).
+- Code commit: 17b1e1e087c0187f8ba59fde434788df68f3608c. Exact-head Lean CI after audit/queue/documentation synchronisation remains pending.
+- Section 113 remains PARTIAL / HISTORICAL_SOURCE_ONLY for delegate status, actual exercise of attendance requirements and procedural application.
