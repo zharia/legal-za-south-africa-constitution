@@ -1607,6 +1607,7 @@ structure NationalProvincialIntervention where
   provinceFailsToFulfilExecutiveObligation : Prop
   obligationArisesUnderConstitution : Prop
   obligationArisesUnderLegislation : Prop
+  interventionStepsAreAppropriateAndEnsureFulfilment : Prop
   directiveIssued : Prop
   directiveDescribesFailureAndRequiredSteps : Prop
   responsibilityAssumed : Prop
@@ -1638,7 +1639,8 @@ def NationalProvincialIntervention.procedurallyValid
     (i : NationalProvincialIntervention) : Prop :=
   (i.provinceFailsToFulfilExecutiveObligation ∧
     (i.obligationArisesUnderConstitution ∨
-      i.obligationArisesUnderLegislation)) ∧
+      i.obligationArisesUnderLegislation) ∧
+    i.interventionStepsAreAppropriateAndEnsureFulfilment) ∧
   (i.directiveIssued → i.directiveDescribesFailureAndRequiredSteps) ∧
   (i.responsibilityAssumed →
     i.groundSatisfied ∧ i.responsibilityAssumedOnlyToNecessaryExtent) ∧
@@ -3720,7 +3722,44 @@ theorem section100_intervention_requires_provincial_executive_failure
 theorem section100_failed_obligation_must_arise_under_constitution_or_legislation
     (i : NationalProvincialIntervention) (h : i.procedurallyValid) :
     i.obligationArisesUnderConstitution ∨
-      i.obligationArisesUnderLegislation := h.1.2
+      i.obligationArisesUnderLegislation := h.1.2.1
+
+/-- Section 100(1): intervention steps must be appropriate and directed
+to ensuring fulfilment of the failed executive obligation. -/
+theorem section100_intervention_requires_appropriate_steps
+    (i : NationalProvincialIntervention) (h : i.procedurallyValid) :
+    i.interventionStepsAreAppropriateAndEnsureFulfilment := h.1.2.2
+
+/-- Countermodel: a provincial failure and a valid constitutional source
+do not justify intervention steps that are not appropriate to ensure
+fulfilment of the obligation. -/
+def section100_inappropriate_intervention_steps :
+    NationalProvincialIntervention where
+  provinceFailsToFulfilExecutiveObligation := True
+  obligationArisesUnderConstitution := True
+  obligationArisesUnderLegislation := False
+  interventionStepsAreAppropriateAndEnsureFulfilment := False
+  directiveIssued := False
+  directiveDescribesFailureAndRequiredSteps := False
+  responsibilityAssumed := False
+  responsibilityAssumedOnlyToNecessaryExtent := False
+  ground := .essentialNationalOrMinimumServiceStandards
+  maintainsEssentialOrMinimumServiceStandards := False
+  maintainsEconomicUnity := False
+  maintainsNationalSecurity := False
+  preventsUnreasonablePrejudiceToProvinceOrCountry := False
+  writtenNoticeSubmittedToNCOP := False
+  noticeToNCOPWithinDays := 0
+  daysSinceInterventionStarted := 0
+  interventionContinues := False
+  councilDisapprovesWithin180Days := False
+  councilApprovedWithin180Days := False
+  councilReviewsInterventionRegularly := False
+
+theorem section100_inappropriate_intervention_steps_are_invalid :
+    ¬ section100_inappropriate_intervention_steps.procedurallyValid := by
+  simp [NationalProvincialIntervention.procedurallyValid,
+    section100_inappropriate_intervention_steps]
 
 /-- A provincial failure in relation to an obligation with no constitutional
 or legislative source is not a section 100 intervention trigger. -/
@@ -3729,6 +3768,7 @@ def section100_failure_without_constitutional_or_legislative_source :
   provinceFailsToFulfilExecutiveObligation := True
   obligationArisesUnderConstitution := False
   obligationArisesUnderLegislation := False
+  interventionStepsAreAppropriateAndEnsureFulfilment := False
   directiveIssued := False
   directiveDescribesFailureAndRequiredSteps := False
   responsibilityAssumed := False
@@ -3797,6 +3837,7 @@ def section100_disapproved_intervention_that_has_ended :
   provinceFailsToFulfilExecutiveObligation := True
   obligationArisesUnderConstitution := True
   obligationArisesUnderLegislation := False
+  interventionStepsAreAppropriateAndEnsureFulfilment := True
   directiveIssued := False
   directiveDescribesFailureAndRequiredSteps := False
   responsibilityAssumed := False
@@ -3826,6 +3867,7 @@ def section100_intervention_continuing_after_prior_disapproval :
   provinceFailsToFulfilExecutiveObligation := True
   obligationArisesUnderConstitution := True
   obligationArisesUnderLegislation := False
+  interventionStepsAreAppropriateAndEnsureFulfilment := True
   directiveIssued := False
   directiveDescribesFailureAndRequiredSteps := False
   responsibilityAssumed := False
@@ -3855,6 +3897,7 @@ def section100_unapproved_intervention_continuing_after_180_days :
   provinceFailsToFulfilExecutiveObligation := True
   obligationArisesUnderConstitution := True
   obligationArisesUnderLegislation := False
+  interventionStepsAreAppropriateAndEnsureFulfilment := True
   directiveIssued := False
   directiveDescribesFailureAndRequiredSteps := False
   responsibilityAssumed := False
