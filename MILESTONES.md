@@ -5011,3 +5011,11 @@ Next canonical work: section 46.
 - Retained the derivative-disclosure extension and four distinct liability protections, together with the national-law additional-privileges route and direct remuneration charge.
 - Updated all seven Section 117 audit and remediation rows (audit 440271e60f6e0ef033b9c1ea458a1c6f69baf2ab; queue 8b85d1e133d9af704b8033e01da92cd1bf902dc7).
 - Code commit 311a267f2ed871d0aff5410dab4787085a81931a. Exact-head CI remains pending.
+
+## 26 December 2026 — Section 118 public access and participation
+
+- Corrected the open-sittings rule to cover legislature and committee sittings, including the media, without overstating it as a rule that all business outside sittings must be public.
+- Preserved the reasonable access/security measures and the qualified committee-exclusion exception.
+- Separated section 118(2)'s enacted facilitation duty from the Doctors for Life meaningful-opportunity/enabling-measures procedural floor.
+- Updated affected Section 118 audit and remediation records (audit 943515f1c030f3fc4691792b1a099b052ddd70c3; queue 8bb10b1371322d196363073e3939a5be74cd0f97).
+- Code commits c9f96379dcd718740884021556a4bd3cae8dba3d and 1bddb788b2ed399a1aaafd931d372020f1c6b6ed. Exact-head CI remains pending.
