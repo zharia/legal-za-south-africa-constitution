@@ -207,6 +207,7 @@ structure PublicProtectorFunctions where
   powerToInvestigateImproperStateOrPublicAdministrationConduct : Prop
   powerToReportOnThatConduct : Prop
   powerToTakeAppropriateRemedialAction : Prop
+  powersRegulatedByNationalLegislation : Prop
   investigationActuallyOccurs : Prop
   reportActuallyIssued : Prop
   remedialActionActuallyTaken : Prop
@@ -223,6 +224,7 @@ def PublicProtectorFunctions.compliant
     (p : PublicProtectorFunctions) : Prop :=
   p.powerToInvestigateImproperStateOrPublicAdministrationConduct ∧
   p.powerToReportOnThatConduct ∧ p.powerToTakeAppropriateRemedialAction ∧
+  p.powersRegulatedByNationalLegislation ∧
   p.doesNotInvestigateCourtDecisions ∧
   p.accessibleToAllPersonsAndCommunities ∧
   p.reportsOpenToPublicUnlessExceptionalStatutoryConfidentiality
@@ -327,6 +329,7 @@ def section182_powers_without_current_exercise : PublicProtectorFunctions where
   powerToInvestigateImproperStateOrPublicAdministrationConduct := True
   powerToReportOnThatConduct := True
   powerToTakeAppropriateRemedialAction := True
+  powersRegulatedByNationalLegislation := True
   investigationActuallyOccurs := False
   reportActuallyIssued := False
   remedialActionActuallyTaken := False
