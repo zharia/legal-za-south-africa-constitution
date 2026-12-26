@@ -9532,3 +9532,9 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Updated the Section 135 clause-audit and remediation records (audit 97279d390b505fd0ba815e0f6ef3172348d81d0a; queue d8f26115fe25efcb9cb91a6d6962593a4d6f7704).
 - Code commit: 8b4b0d9079305f5c09055822a27052bccba8e9e5; follow-up witness commit: ab943f3b71ad8f581adc0285e97a9bca865efee7. Exact-head Lean CI after audit/queue/documentation synchronisation remains pending.
 - Section 135 remains PARTIAL / HISTORICAL_SOURCE_ONLY for the factual occurrence, date and authenticity of each MEC's oath event.
+
+## 26 December 2026 — Section 127/128 build correction
+
+- The first build of the Section 128 vacancy-boundary increment exposed an unsimplified Schedule 3 covered-election equality and an unqualified reference to the Premier function catalogue.
+- Corrected the day-30 proof by unfolding the concrete valid Schedule 3 process, and qualified the catalogue reference in commit edcc1c1a5158cbd59fa14ac90ef3ba0e9c2a9568.
+- The initial code/audit head 1bd605f4e465eab7ea38cfda966227424c8074a8 failed (workflow 51956939583); exact-head CI for the corrected code and synchronised documentation remains required.
