@@ -11830,7 +11830,7 @@ structure ConstitutionalAmendmentVote where
   altersProvincialFunctions : Prop
   altersProvincialInstitutions : Prop
   amendsProvisionDealingSpecificallyWithProvincialMatter : Prop
-  concernsOnlySpecificProvinceOrProvinces : Prop
+  billOrRelevantPartConcernsOnlySpecificProvinceOrProvinces : Prop
   affectedProvinceApprovalObtained : Prop
 
 def ConstitutionalAmendmentVote.assemblyThresholdMet
@@ -11863,7 +11863,7 @@ def ConstitutionalAmendmentVote.affectedProvinceApprovalRequired
     (v : ConstitutionalAmendmentVote) : Prop :=
   v.category = .otherConstitutionalProvision ∧
     v.otherAmendmentNCOPApprovalTrigger ∧
-    v.concernsOnlySpecificProvinceOrProvinces
+    v.billOrRelevantPartConcernsOnlySpecificProvinceOrProvinces
 
 def ConstitutionalAmendmentVote.valid (v : ConstitutionalAmendmentVote) : Prop :=
   v.assemblyTotalMembers > 0 ∧
@@ -11930,7 +11930,7 @@ theorem section74_8_specific_province_approval_is_obligatory
     (v : ConstitutionalAmendmentVote) (h : v.valid)
     (hCategory : v.category = .otherConstitutionalProvision)
     (hTrigger : v.otherAmendmentNCOPApprovalTrigger)
-    (hSpecific : v.concernsOnlySpecificProvinceOrProvinces) :
+    (hSpecific : v.billOrRelevantPartConcernsOnlySpecificProvinceOrProvinces) :
     v.affectedProvinceApprovalObtained :=
   (h.2.2.2.2) ⟨hCategory, hTrigger, hSpecific⟩
 
@@ -11955,7 +11955,7 @@ def section74_8_missing_affected_province_approval_countermodel :
   altersProvincialFunctions := False
   altersProvincialInstitutions := False
   amendsProvisionDealingSpecificallyWithProvincialMatter := False
-  concernsOnlySpecificProvinceOrProvinces := True
+  billOrRelevantPartConcernsOnlySpecificProvinceOrProvinces := True
   affectedProvinceApprovalObtained := False
 
 theorem section74_8_ncop_cannot_pass_without_affected_province_approval :
@@ -11967,6 +11967,36 @@ theorem section74_8_ncop_cannot_pass_without_affected_province_approval :
     ConstitutionalAmendmentVote.affectedProvinceApprovalRequired,
     ConstitutionalAmendmentVote.provinceThresholdMet,
     section74_8_missing_affected_province_approval_countermodel]
+
+/-- Positive witness: a section 74(3)(b) amendment concerning only a
+specific province is not passed by the NCOP without that province's
+legislature having approved it. -/
+def section74_8_specific_province_approval_witness :
+    ConstitutionalAmendmentVote where
+  category := .otherConstitutionalProvision
+  assemblyVotesFor := 2
+  assemblyTotalMembers := 3
+  provincesVotingFor := 6
+  totalProvinces := 9
+  amendmentRelatesToMatterAffectingNCOP := False
+  altersProvincialBoundaries := True
+  altersProvincialPowers := False
+  altersProvincialFunctions := False
+  altersProvincialInstitutions := False
+  amendsProvisionDealingSpecificallyWithProvincialMatter := False
+  billOrRelevantPartConcernsOnlySpecificProvinceOrProvinces := True
+  affectedProvinceApprovalObtained := True
+
+theorem section74_8_specific_province_approval_witness_is_valid :
+    section74_8_specific_province_approval_witness.valid := by
+  simp [ConstitutionalAmendmentVote.valid,
+    ConstitutionalAmendmentVote.assemblyThresholdMet,
+    ConstitutionalAmendmentVote.provinceApprovalRequired,
+    ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger,
+    ConstitutionalAmendmentVote.affectedProvinceApprovalRequired,
+    ConstitutionalAmendmentVote.provinceThresholdMet,
+    section74_8_specific_province_approval_witness]
+
 
 /-- Section 74(3)(b): NCOP approval is required for specified amendments
 affecting the Council or provincial boundaries, powers, functions,
@@ -12015,6 +12045,22 @@ theorem section74_4_unconnected_provision_is_noncompliant :
     ¬ section74_4_unconnected_provision_countermodel.valid := by
   simp [AmendmentPublicProcess.valid,
     section74_4_unconnected_provision_countermodel]
+
+/-- Positive witness: an amendment Bill containing only constitutional
+amendments and matters connected with them satisfies section 74(4), with
+the other process conditions supplied independently. -/
+def section74_4_connected_amendment_witness : AmendmentPublicProcess where
+  particularsPublishedAtLeast30DaysBeforeIntroduction := True
+  submittedToProvincialLegislaturesForViews := True
+  amendmentRequiresNCOPApproval := False
+  councilPublicDebateWhereCouncilApprovalNotRequired := True
+  notPutToAssemblyVoteWithin30DaysOfIntroductionOrTabling := True
+  publicAndProvincialCommentsSubmittedForTabling := True
+  containsOnlyConstitutionalAmendmentsAndConnectedMatters := True
+
+theorem section74_4_connected_amendment_witness_is_valid :
+    section74_4_connected_amendment_witness.valid := by
+  simp [AmendmentPublicProcess.valid, section74_4_connected_amendment_witness]
 
 inductive Section74IntroductionContext where
   | assemblySitting
@@ -12092,7 +12138,7 @@ def section74_detailed_public_process_baseline : Section74DetailedPublicProcess 
       altersProvincialFunctions := False
       altersProvincialInstitutions := False
       amendsProvisionDealingSpecificallyWithProvincialMatter := False
-      concernsOnlySpecificProvinceOrProvinces := False
+      billOrRelevantPartConcernsOnlySpecificProvinceOrProvinces := False
       affectedProvinceApprovalObtained := False }
   intendedToIntroduceUnderSection73_2 := True
   particularsPublishedInNationalGovernmentGazette := True
@@ -12117,12 +12163,39 @@ def section74_detailed_ncop_approval_process_baseline :
   { section74_detailed_public_process_baseline with
     amendmentVote :=
       { section74_detailed_public_process_baseline.amendmentVote with
-        amendmentRelatesToMatterAffectingNCOP := True }
+        amendmentRelatesToMatterAffectingNCOP := True
+        provincesVotingFor := 6 }
     particularsSubmittedToNCOPForPublicDebate := False
     submissionCompliesWithNCOPRules := False }
 
 /-- Section 74(5)(a): an intended amendment Bill cannot proceed without
 Gazette publication of the proposed particulars. -/
+
+/-- The non-NCOP route is a positive witness for the complete detailed
+publication, consultation, tabling and sitting-time process. -/
+theorem section74_detailed_public_process_baseline_is_valid :
+    section74_detailed_public_process_baseline.valid := by
+  simp [Section74DetailedPublicProcess.valid,
+    section74_detailed_public_process_baseline,
+    Section74DetailedPublicProcess.ncopApprovalRequired,
+    ConstitutionalAmendmentVote.provinceApprovalRequired,
+    ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger]
+
+/-- When NCOP approval is required, six affirmative provinces satisfy the
+Council threshold; the public-debate exception and Chairperson tabling route
+remain active. -/
+theorem section74_detailed_ncop_approval_process_baseline_is_valid :
+    section74_detailed_ncop_approval_process_baseline.valid := by
+  simp [Section74DetailedPublicProcess.valid,
+    section74_detailed_ncop_approval_process_baseline,
+    section74_detailed_public_process_baseline,
+    Section74DetailedPublicProcess.ncopApprovalRequired,
+    ConstitutionalAmendmentVote.valid,
+    ConstitutionalAmendmentVote.assemblyThresholdMet,
+    ConstitutionalAmendmentVote.provinceApprovalRequired,
+    ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger,
+    ConstitutionalAmendmentVote.provinceThresholdMet]
+
 def section74_5_missing_gazette_publication_countermodel :
     Section74DetailedPublicProcess :=
   { section74_detailed_public_process_baseline with
@@ -12292,7 +12365,7 @@ def section74_7_vote_within_29_days_countermodel :
       altersProvincialFunctions := False
       altersProvincialInstitutions := False
       amendsProvisionDealingSpecificallyWithProvincialMatter := False
-      concernsOnlySpecificProvinceOrProvinces := False
+      billOrRelevantPartConcernsOnlySpecificProvinceOrProvinces := False
       affectedProvinceApprovalObtained := False }
   intendedToIntroduceUnderSection73_2 := True
   particularsPublishedInNationalGovernmentGazette := True
@@ -12349,6 +12422,34 @@ theorem section74_9_qualifying_amendment_must_be_referred :
   simp [Section74AssentReferral.valid,
     section74_9_missing_assent_referral_countermodel]
 
+/-- Positive witness for the mandatory assent referral after both Houses
+have passed an amendment on a route requiring NCOP approval. -/
+def section74_9_assent_referral_with_ncop_witness : Section74AssentReferral where
+  assemblyPassesBill := True
+  ncopApprovalRequired := True
+  ncopPassesBill := True
+  billReferredToPresidentForAssent := True
+
+theorem section74_9_assent_referral_with_ncop_witness_is_valid :
+    section74_9_assent_referral_with_ncop_witness.valid := by
+  simp [Section74AssentReferral.valid,
+    section74_9_assent_referral_with_ncop_witness]
+
+/-- Positive witness for the alternative route where NCOP approval is not
+required: Assembly passage alone triggers referral to the President. -/
+def section74_9_assent_referral_without_ncop_witness :
+    Section74AssentReferral where
+  assemblyPassesBill := True
+  ncopApprovalRequired := False
+  ncopPassesBill := False
+  billReferredToPresidentForAssent := True
+
+theorem section74_9_assent_referral_without_ncop_witness_is_valid :
+    section74_9_assent_referral_without_ncop_witness.valid := by
+  simp [Section74AssentReferral.valid,
+    section74_9_assent_referral_without_ncop_witness]
+
+
 
 /-- A compact fixture for testing the numerical boundaries in section 74.
 All non-threshold subject-matter triggers are false; where the category
@@ -12367,7 +12468,7 @@ def section74_threshold_fixture
   altersProvincialFunctions := False
   altersProvincialInstitutions := False
   amendsProvisionDealingSpecificallyWithProvincialMatter := False
-  concernsOnlySpecificProvinceOrProvinces := False
+  billOrRelevantPartConcernsOnlySpecificProvinceOrProvinces := False
   affectedProvinceApprovalObtained := False
 
 /-- Section 74(1)(a): exactly 75% of Assembly members is sufficient
