@@ -18,10 +18,10 @@ No model may silently turn a contested interpretation, factual assumption, secon
 
 The canonical source inventory and build controls already exist. The current coverage register records **1,700 clause/text records**:
 
-- 1,579 numbered clauses: **255 MODELLED and 1,324 PARTIAL**.
+- 1,579 numbered clauses: **548 MODELLED and 1,031 PARTIAL**.
 - 121 unnumbered records: **40 MODELLED, one PARTIAL and 80 UNASSESSED**.
-- Aggregate: **295 MODELLED, 1,325 PARTIAL and 80 UNASSESSED**. Three unnumbered source markers overlap numbered audit spans and are counted only once in the canonical register.
-- All fourteen numbered chapter audits remain HISTORICAL_SOURCE_ONLY. Chapter 1 has five MODELLED and 19 PARTIAL; Chapter 2 has 226 MODELLED and 13 PARTIAL; Chapters 3–13 retain 1,292 PARTIAL numbered clauses; Chapter 14 has 24 MODELLED records.
+- Aggregate: **588 MODELLED, 1,032 PARTIAL and 80 UNASSESSED**. Three unnumbered source markers overlap numbered audit spans and are counted only once in the canonical register.
+- All fourteen numbered chapter audits remain HISTORICAL_SOURCE_ONLY. Chapter 1 has 16 MODELLED and eight PARTIAL; Chapter 2 has 226 MODELLED and 13 PARTIAL; Chapter 3 has 22 MODELLED; Chapter 4 has 257 MODELLED and 63 PARTIAL numbered clauses; Chapters 5–13 retain 900 PARTIAL numbered clauses; Chapter 14 has 24 MODELLED records.
 - The Preamble has its own source-span audit and is being refined to preserve the full wording and grouping of its acknowledgements and purposes. Its closing invocation is textual material, not an independently enforceable duty.
 - All 243 section headings are indexed, but source heading defects and unnumbered text are separately classified.
 - Schedule 2 has six item-level MODELLED records. Schedules 1, 1A, 3–7 and Annexures A–D still contain substantive or evidential gaps. Schedule 6 item-level model anchors do not mean the transitional schedule and annexures are fully formalised.
@@ -122,4 +122,4 @@ The following do not constitute the project objective and must not displace the 
 - SOURCE_MANIFEST.tsv, AMENDMENT_REGISTER.md, AMENDMENT_COMMENCEMENT_AUDIT.md, CURRENT_LAW_SOURCE_AUDIT.md — provenance and legal currency.
 - BUILD_AND_TRUST.md, THEOREM_DEPENDENCIES.md — proof integrity and trust boundary.
 
-**Current execution position (26 December 2026):** Gate 1 remains subject to the recorded source defects. Gate 2's sequential constitutional-text pass has completed sections 1–75 at source-bounded semantic scope and is active at section 76. The existing section 76 model must be audited as a state-transition system: the two directions of referral, three Council/Assembly dispositions, Mediation Committee agreement options, the 30-day lapse rule and its two-thirds override, all subsequent re-referral paths, and final assent duties. Gates 3–7 remain open, including full source/commencement reconciliation, precedent and independent legal review. Section 161 is a bounded Chapter 7 dependency, not the controlling workstream.
+**Current execution position (26 December 2026):** Gate 1 remains subject to the recorded source defects. Gate 2's sequential constitutional-text pass has completed sections 1–76 at source-bounded semantic scope and is active at section 77. Section 77 already has a partial model for money-Bill subject classification and permitted matter categories; audit and complete the statutory procedure requirement, amendment controls and the precise scope of the four permitted categories. Do not infer a money-Bill classification from inclusion alone. Gates 3–7 remain open, including full source/commencement reconciliation, precedent and independent legal review. Section 161 is a bounded Chapter 7 dependency, not the controlling workstream.
