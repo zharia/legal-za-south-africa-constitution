@@ -9104,3 +9104,10 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Section 84 now proves the finite enumeration of eleven presidential responsibility classes is duplicate-free and exhaustive. A parameterised positive witness establishes a valid source-backed instance for every enumerated function; a countermodel rejects any function lacking a constitutional or legislative source. Existing special guards remain for the referendum's Act requirement and the section 84(2)(e) appointment exclusion.
 - All thirteen Section 84 audit rows and remediation entries are synchronised. Section 84 remains PARTIAL because the model does not yet resolve the full boundary between head-of-State and head-of-national-executive competence, or the substantive lawfulness of individual discretionary acts.
 - Exact-head Lean workflow 8002 is running on commit  aa9f4ff3e691133517b209a50251634174beaf3c; its result is pending. Do not promote Sections 83–84 until it passes. Legal currency remains HISTORICAL_SOURCE_ONLY.
+
+
+## 26 December 2026 — Section 84 declaration-order correction
+
+- Exact-head workflow 8002 exposed a Lean declaration-order error: the new Section 84 witness schema and countermodel were placed before the `PresidentialPowers` structure they instantiate. The enumeration and Chapter 5 audit/queue changes were otherwise in place; no semantic change was needed.
+- Moved the witness/countermodel block immediately after `PresidentialPowers.valid` in commit `de94982b4006bb31be45ae9bfdc2254b3f4fa97f`.
+- Exact-head workflow 8006 is queued on that correction commit. Sections 83–84 remain PARTIAL pending a successful exact-head build and all repository guards.
