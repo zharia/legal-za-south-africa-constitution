@@ -37,8 +37,8 @@ This report distinguishes source indexing from semantic legal review.
 
 | Status | Clause/text records |
 |---|---:|
-| MODELLED | 588 |
-| PARTIAL | 1,032 |
+| MODELLED | 622 |
+| PARTIAL | 998 |
 | UNASSESSED | 80 |
 
 ## Source mapping status
@@ -141,7 +141,7 @@ Chapter 9 numbered clauses in sections 181–194 are linked to the Chapter9 mode
 
 | Coverage class | Clauses |
 |---|---:|
-| Partially modelled | 63 |
+| Partially modelled | 29 |
 
 Chapter 10 sections 195–197 are linked to the PublicAdministration model, covering public-administration values and standards, the independent Public Service Commission and public-service organisation and employment. All 63 numbered records remain PARTIAL and HISTORICAL_SOURCE_ONLY; the audit does not establish exhaustive administrative-law doctrine, statutory implementation, precedent or current-law currency.
 
