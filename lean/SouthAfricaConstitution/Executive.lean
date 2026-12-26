@@ -161,6 +161,60 @@ def NationalExecutiveAuthority.valid
     a.otherExecutiveFunctionProvidedByConstitutionOrNationalLegislation)
 
 
+/-- Each constructor in the exhaustive Section 85 function enumeration
+is connected to its corresponding normative requirement. The national
+legislation function alone carries the express constitutional/Act exception;
+the residual function carries its own source condition. -/
+def NationalExecutiveAuthority.satisfiesFunction
+    (a : NationalExecutiveAuthority) : ExecutiveFunction → Prop
+  | .implementNationalLegislation =>
+      ¬ (a.constitutionProvidesOtherwiseForLegislationImplementation ∨
+         a.actProvidesOtherwiseForLegislationImplementation) →
+        a.nationalLegislationImplementation
+  | .developAndImplementNationalPolicy =>
+      a.policyDevelopmentAndImplementation
+  | .coordinateDepartmentsAndAdministrations =>
+      a.departmentalCoordination
+  | .prepareAndInitiateLegislation =>
+      a.preparationAndInitiationOfLegislation
+  | .otherConstitutionalOrStatutoryExecutiveFunction =>
+      a.otherConstitutionalOrStatutoryExecutiveFunction →
+        a.otherExecutiveFunctionProvidedByConstitutionOrNationalLegislation
+
+/-- The Section 85 validity predicate is exactly the conjunction of
+presidential vesting, Cabinet exercise, and satisfaction of every
+enumerated executive-function class. -/
+theorem section85_validity_iff_all_enumerated_functions_satisfied
+    (a : NationalExecutiveAuthority) :
+    a.valid ↔
+      a.authorityVestedInPresident ∧
+      a.exercisedWithOtherCabinetMembers ∧
+      ∀ f ∈ section85ExecutiveFunctions, a.satisfiesFunction f := by
+  constructor
+  · intro h
+    refine ⟨h.1, h.2.1, ?_⟩
+    intro f hf
+    cases f with
+    | implementNationalLegislation => exact h.2.2.1
+    | developAndImplementNationalPolicy => exact h.2.2.2.1
+    | coordinateDepartmentsAndAdministrations => exact h.2.2.2.2.1
+    | prepareAndInitiateLegislation => exact h.2.2.2.2.2.1
+    | otherConstitutionalOrStatutoryExecutiveFunction =>
+        exact h.2.2.2.2.2.2
+  · rintro ⟨hVested, hTogether, hFunctions⟩
+    refine ⟨hVested, hTogether, ?_, ?_, ?_, ?_, ?_⟩
+    · exact hFunctions .implementNationalLegislation
+        (by simp [section85ExecutiveFunctions])
+    · exact hFunctions .developAndImplementNationalPolicy
+        (by simp [section85ExecutiveFunctions])
+    · exact hFunctions .coordinateDepartmentsAndAdministrations
+        (by simp [section85ExecutiveFunctions])
+    · exact hFunctions .prepareAndInitiateLegislation
+        (by simp [section85ExecutiveFunctions])
+    · exact hFunctions .otherConstitutionalOrStatutoryExecutiveFunction
+        (by simp [section85ExecutiveFunctions])
+
+
 /-- Positive witness: the President holds executive authority, exercises
 it with Cabinet, and the default implementation duty and all four other
 listed function classes are present. -/
