@@ -892,6 +892,128 @@ def CabinetComposition.valid (c : CabinetComposition) : Prop :=
   c.presidentMayDismissDeputyPresidentOrMinister ∧
   c.deputyPresidentAssistsPresidentInGovernmentFunctions
 
+/--
+Section 91's operative rules are kept separate from the legacy summary
+predicate above. In particular, appointment, allocation of powers/functions,
+and dismissal are distinct presidential acts; the Deputy President's Assembly
+eligibility is not imposed on Ministers; and the outside-Assembly ceiling
+applies only to Ministers selected from outside the Assembly.
+-/
+structure Section91Cabinet where
+  presidentIsCabinetHead : Prop
+  presidentIsCabinetMember : Prop
+  deputyPresidentIsCabinetMember : Prop
+  presidentAppointsDeputyPresident : Prop
+  presidentAppointsMinisters : Prop
+  presidentAssignsDeputyPresidentPowersAndFunctions : Prop
+  presidentAssignsMinisterPowersAndFunctions : Prop
+  presidentMayDismissDeputyPresident : Prop
+  presidentMayDismissMinisters : Prop
+  deputyPresidentSelectedFromAssembly : Prop
+  ministersSelectedFromAssembly : Nat
+  ministersSelectedFromOutsideAssembly : Nat
+  leaderOfGovernmentBusinessIsCabinetMember : Prop
+  deputyPresidentAssistsPresidentInGovernmentFunctions : Prop
+
+def Section91Cabinet.valid (c : Section91Cabinet) : Prop :=
+  c.presidentIsCabinetHead ∧
+  c.presidentIsCabinetMember ∧
+  c.deputyPresidentIsCabinetMember ∧
+  c.presidentAppointsDeputyPresident ∧
+  c.presidentAppointsMinisters ∧
+  c.presidentAssignsDeputyPresidentPowersAndFunctions ∧
+  c.presidentAssignsMinisterPowersAndFunctions ∧
+  c.presidentMayDismissDeputyPresident ∧
+  c.presidentMayDismissMinisters ∧
+  c.deputyPresidentSelectedFromAssembly ∧
+  c.leaderOfGovernmentBusinessIsCabinetMember ∧
+  c.deputyPresidentAssistsPresidentInGovernmentFunctions ∧
+  c.ministersSelectedFromOutsideAssembly ≤ 2
+
+/-- The Cabinet includes the President and Deputy President independently
+of the Minister count. -/
+theorem section91_cabinet_membership_is_explicit
+    (c : Section91Cabinet) (h : c.valid) :
+    c.presidentIsCabinetHead ∧ c.presidentIsCabinetMember ∧
+      c.deputyPresidentIsCabinetMember :=
+  ⟨h.1, h.2.1, h.2.2.1⟩
+
+/-- Appointment and assignment of powers/functions are distinct
+constitutional acts and are each represented explicitly. -/
+theorem section91_presidential_appointment_and_assignment_are_distinct
+    (c : Section91Cabinet) (h : c.valid) :
+    c.presidentAppointsDeputyPresident ∧
+      c.presidentAppointsMinisters ∧
+      c.presidentAssignsDeputyPresidentPowersAndFunctions ∧
+      c.presidentAssignsMinisterPowersAndFunctions :=
+  ⟨h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1,
+    h.2.2.2.2.2.2.1⟩
+
+/-- The Deputy President's Assembly-membership condition is a separate
+predicate; no corresponding Assembly-membership condition is imposed on
+Ministers selected from outside the Assembly. -/
+theorem section91_deputy_president_eligibility_is_separate
+    (c : Section91Cabinet) (h : c.valid) :
+    c.deputyPresidentSelectedFromAssembly :=
+  h.2.2.2.2.2.2.2.2.1
+
+/-- The Constitution supplies no numerical ceiling for Ministers selected
+from the Assembly: for every natural number n there is a valid model with
+exactly n such Ministers and none selected from outside the Assembly. -/
+def section91_unbounded_assembly_minister_witness
+    (n : Nat) : Section91Cabinet where
+  presidentIsCabinetHead := True
+  presidentIsCabinetMember := True
+  deputyPresidentIsCabinetMember := True
+  presidentAppointsDeputyPresident := True
+  presidentAppointsMinisters := True
+  presidentAssignsDeputyPresidentPowersAndFunctions := True
+  presidentAssignsMinisterPowersAndFunctions := True
+  presidentMayDismissDeputyPresident := True
+  presidentMayDismissMinisters := True
+  deputyPresidentSelectedFromAssembly := True
+  ministersSelectedFromAssembly := n
+  ministersSelectedFromOutsideAssembly := 0
+  leaderOfGovernmentBusinessIsCabinetMember := True
+  deputyPresidentAssistsPresidentInGovernmentFunctions := True
+
+theorem section91_any_assembly_minister_count_is_permitted
+    (n : Nat) :
+    (section91_unbounded_assembly_minister_witness n).valid := by
+  simp [Section91Cabinet.valid,
+    section91_unbounded_assembly_minister_witness]
+
+/-- Boundary witness: exactly two outside-Assembly Ministers is permitted. -/
+def section91_two_outside_ministers_witness : Section91Cabinet :=
+  { section91_unbounded_assembly_minister_witness 0 with
+    ministersSelectedFromOutsideAssembly := 2 }
+
+theorem section91_two_outside_ministers_is_valid :
+    section91_two_outside_ministers_witness.valid := by
+  simp [Section91Cabinet.valid,
+    section91_two_outside_ministers_witness,
+    section91_unbounded_assembly_minister_witness]
+
+/-- Countermodel: three outside-Assembly Ministers exceed the
+constitutional ceiling. -/
+def section91_three_outside_ministers_countermodel : Section91Cabinet :=
+  { section91_unbounded_assembly_minister_witness 0 with
+    ministersSelectedFromOutsideAssembly := 3 }
+
+theorem section91_three_outside_ministers_is_invalid :
+    ¬ section91_three_outside_ministers_countermodel.valid := by
+  simp [Section91Cabinet.valid,
+    section91_three_outside_ministers_countermodel,
+    section91_unbounded_assembly_minister_witness]
+
+/-- Appointment of the leader of government business is constrained to a
+Cabinet member; the predicate does not incorrectly require the appointee
+to be a Minister rather than the Deputy President or another Cabinet member. -/
+theorem section91_leader_of_government_business_is_cabinet_member
+    (c : Section91Cabinet) (h : c.valid) :
+    c.leaderOfGovernmentBusinessIsCabinetMember :=
+  h.2.2.2.2.2.2.2.2.2.1
+
 /-- Section 92: assignments, Cabinet accountability, constitutional
 conduct and full/regular reporting are represented as distinct obligations. -/
 structure CabinetAccountability where
