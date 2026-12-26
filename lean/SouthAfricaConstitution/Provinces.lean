@@ -1777,6 +1777,7 @@ structure ProvincialMECAppointment where
   doesNotExposeToConflictOfInterestRisk : Prop := True
   doesNotUsePositionForImproperBenefit : Prop := True
   doesNotUseEntrustedInformationForImproperBenefit : Prop := True
+  id : Nat := 0
 
 def ProvincialMECAppointment.governanceValid
     (m : ProvincialMECAppointment) : Prop :=
@@ -1787,6 +1788,18 @@ def ProvincialMECAppointment.governanceValid
   m.doesNotExposeToConflictOfInterestRisk ∧
   m.doesNotUsePositionForImproperBenefit ∧
   m.doesNotUseEntrustedInformationForImproperBenefit
+
+/-- Build a list of MEC records with distinct stable identities. -/
+def provincialMECsWithIds
+    (base : ProvincialMECAppointment) (ids : List Nat) :
+    List ProvincialMECAppointment :=
+  ids.map fun id => { base with id := id }
+
+/-- The standard council witnesses use consecutive, distinct MEC identities. -/
+def provincialMECsWithCount
+    (base : ProvincialMECAppointment) (count : Nat) :
+    List ProvincialMECAppointment :=
+  provincialMECsWithIds base (List.range count)
 
 def section135_valid_mec_appointment : ProvincialMECAppointment where
   isMemberOfProvincialLegislature := True
@@ -1855,7 +1868,8 @@ def ProvincialExecutiveCouncilGovernance.valid
   c.doesNotActInconsistentlyWithOffice ∧
   c.doesNotExposeToConflictOfInterestRisk ∧
   c.doesNotUsePositionForImproperBenefit ∧
-  c.doesNotUseEntrustedInformationForImproperBenefit
+  c.doesNotUseEntrustedInformationForImproperBenefit ∧
+  (c.members.map (fun member => member.id)).Nodup
 
 /-- Section 131: the Acting Premier hierarchy is conditional on absence,
 inability or vacancy, and preserves the statutory order of designation. -/
@@ -2051,7 +2065,7 @@ theorem section132_each_mec_is_a_legislature_member_and_premier_appointed
 
 /-- Five MECs is the inclusive lower boundary under section 132(1). -/
 def section132_five_mec_council : ProvincialExecutiveCouncilGovernance where
-  members := List.replicate 5 section135_valid_mec_appointment
+  members := provincialMECsWithCount section135_valid_mec_appointment 5
   powersAndFunctionsAssignedByPremier := True
   premierMayDismissMembers := True
   collectivelyAccountableToLegislature := True
@@ -2078,7 +2092,7 @@ theorem section132_five_mec_council_is_valid :
 /-- Four MECs are insufficient, even if every listed member otherwise
 satisfies the appointment and legislature-membership requirements. -/
 def section132_four_mec_council : ProvincialExecutiveCouncilGovernance where
-  members := List.replicate 4 ⟨True, True, True, True, True, True⟩
+  members := provincialMECsWithCount ⟨True, True, True, True, True, True⟩ 4
   powersAndFunctionsAssignedByPremier := True
   premierMayDismissMembers := True
   collectivelyAccountableToLegislature := True
@@ -2104,7 +2118,7 @@ theorem section132_four_mec_council_is_invalid :
 
 /-- Eleven MECs exceed the upper boundary under section 132(1). -/
 def section132_eleven_mec_council : ProvincialExecutiveCouncilGovernance where
-  members := List.replicate 11 ⟨True, True, True, True, True, True⟩
+  members := provincialMECsWithCount ⟨True, True, True, True, True, True⟩ 11
   powersAndFunctionsAssignedByPremier := True
   premierMayDismissMembers := True
   collectivelyAccountableToLegislature := True
@@ -2131,7 +2145,7 @@ theorem section132_eleven_mec_council_is_invalid :
 /-- A council of the correct size is still invalid if one appointed MEC
 is not a member of the provincial legislature. -/
 def section132_non_legislator_mec_council : ProvincialExecutiveCouncilGovernance where
-  members := List.replicate 4 ⟨True, True, True, True, True, True⟩ ++ [⟨False, True, True, True, True, True⟩]
+  members := provincialMECsWithCount ⟨True, True, True, True, True, True⟩ 4 ++ provincialMECsWithIds ⟨False, True, True, True, True, True⟩ [4]
   powersAndFunctionsAssignedByPremier := True
   premierMayDismissMembers := True
   collectivelyAccountableToLegislature := True
@@ -2158,7 +2172,7 @@ theorem section132_non_legislator_mec_council_is_invalid :
 /-- A council of the correct size is invalid if a listed MEC was not
 appointed by the Premier. -/
 def section132_unappointed_mec_council : ProvincialExecutiveCouncilGovernance where
-  members := List.replicate 4 ⟨True, True, True, True, True, True⟩ ++ [⟨True, False, True, True, True, True⟩]
+  members := provincialMECsWithCount ⟨True, True, True, True, True, True⟩ 4 ++ provincialMECsWithIds ⟨True, False, True, True, True, True⟩ [4]
   powersAndFunctionsAssignedByPremier := True
   premierMayDismissMembers := True
   collectivelyAccountableToLegislature := True
@@ -2186,7 +2200,7 @@ theorem section132_unappointed_mec_council_is_invalid :
 to that MEC individually; an aggregate council assertion cannot excuse one
 member's failure to be responsible for the assigned functions. -/
 def section133_member_not_responsible_council : ProvincialExecutiveCouncilGovernance where
-  members := List.replicate 4 ⟨True, True, True, True, True, True⟩ ++ [⟨True, True, False, True, True, True⟩]
+  members := provincialMECsWithCount ⟨True, True, True, True, True, True⟩ 4 ++ provincialMECsWithIds ⟨True, True, False, True, True, True⟩ [4]
   powersAndFunctionsAssignedByPremier := True
   premierMayDismissMembers := True
   collectivelyAccountableToLegislature := True
@@ -2214,7 +2228,7 @@ theorem section133_member_not_responsible_council_is_invalid :
 separately from the Executive Council's collective accountability. -/
 def section133_member_not_individually_accountable_council :
     ProvincialExecutiveCouncilGovernance where
-  members := List.replicate 4 ⟨True, True, True, True, True, True⟩ ++ [⟨True, True, True, False, True, True⟩]
+  members := provincialMECsWithCount ⟨True, True, True, True, True, True⟩ 4 ++ provincialMECsWithIds ⟨True, True, True, False, True, True⟩ [4]
   powersAndFunctionsAssignedByPremier := True
   premierMayDismissMembers := True
   collectivelyAccountableToLegislature := True
@@ -2242,7 +2256,7 @@ theorem section133_member_not_individually_accountable_council_is_invalid :
 a provincial constitution having been passed. -/
 def section133_no_provincial_constitution_council :
     ProvincialExecutiveCouncilGovernance where
-  members := List.replicate 5 ⟨True, True, True, True, True, True⟩
+  members := provincialMECsWithCount ⟨True, True, True, True, True, True⟩ 5
   powersAndFunctionsAssignedByPremier := True
   premierMayDismissMembers := True
   collectivelyAccountableToLegislature := True
@@ -2270,7 +2284,7 @@ theorem section133_no_provincial_constitution_council_is_valid :
 accordance with it invalidates the section 133 governance model. -/
 def section133_passed_provincial_constitution_but_noncompliant_council :
     ProvincialExecutiveCouncilGovernance where
-  members := List.replicate 5 ⟨True, True, True, True, True, True⟩
+  members := provincialMECsWithCount ⟨True, True, True, True, True, True⟩ 5
   powersAndFunctionsAssignedByPremier := True
   premierMayDismissMembers := True
   collectivelyAccountableToLegislature := True
@@ -2299,7 +2313,7 @@ through the transition after an election until the newly elected Premier
 assumes office. -/
 def section134_transition_council_remains_competent :
     ProvincialExecutiveCouncilGovernance where
-  members := List.replicate 5 ⟨True, True, True, True, True, True⟩
+  members := provincialMECsWithCount ⟨True, True, True, True, True, True⟩ 5
   powersAndFunctionsAssignedByPremier := True
   premierMayDismissMembers := True
   collectivelyAccountableToLegislature := True
@@ -2327,7 +2341,7 @@ theorem section134_transition_council_remains_competent_is_valid :
 longer requires the outgoing Executive Council to continue. -/
 def section134_new_premier_assumed_outgoing_council_ended :
     ProvincialExecutiveCouncilGovernance where
-  members := List.replicate 5 ⟨True, True, True, True, True, True⟩
+  members := provincialMECsWithCount ⟨True, True, True, True, True, True⟩ 5
   powersAndFunctionsAssignedByPremier := True
   premierMayDismissMembers := True
   collectivelyAccountableToLegislature := True
@@ -2355,7 +2369,7 @@ theorem section134_new_premier_assumed_outgoing_council_ended_is_valid :
 post-election interval before the newly elected Premier assumes office. -/
 def section134_transition_council_wrongly_ceases :
     ProvincialExecutiveCouncilGovernance where
-  members := List.replicate 5 ⟨True, True, True, True, True, True⟩
+  members := provincialMECsWithCount ⟨True, True, True, True, True, True⟩ 5
   powersAndFunctionsAssignedByPremier := True
   premierMayDismissMembers := True
   collectivelyAccountableToLegislature := True
@@ -2383,8 +2397,7 @@ theorem section134_transition_council_wrongly_ceases_is_invalid :
 have taken the section 135 oath. -/
 def section135_mec_not_yet_started_functions :
     ProvincialExecutiveCouncilGovernance where
-  members := List.replicate 4 ⟨True, True, True, True, False, False⟩ ++
-    [⟨True, True, True, True, False, False⟩]
+  members := provincialMECsWithCount ⟨True, True, True, True, False, False⟩ 5
   powersAndFunctionsAssignedByPremier := True
   premierMayDismissMembers := True
   collectivelyAccountableToLegislature := True
@@ -2412,8 +2425,8 @@ theorem section135_mec_not_yet_started_functions_is_valid :
 Schedule 2 oath or affirmation violates section 135. -/
 def section135_mec_begins_without_oath :
     ProvincialExecutiveCouncilGovernance where
-  members := List.replicate 4 ⟨True, True, True, True, True, True⟩ ++
-    [⟨True, True, True, True, True, False⟩]
+  members := provincialMECsWithCount ⟨True, True, True, True, True, True⟩ 4 ++
+    provincialMECsWithIds ⟨True, True, True, True, True, False⟩ [4]
   powersAndFunctionsAssignedByPremier := True
   premierMayDismissMembers := True
   collectivelyAccountableToLegislature := True
@@ -2442,9 +2455,9 @@ cure a roster entry for which no powers or functions were assigned. -/
 def section132_one_mec_without_assigned_functions :
     ProvincialExecutiveCouncilGovernance :=
   { section132_five_mec_council with
-    members := List.replicate 4 section135_valid_mec_appointment ++
-      [{ section135_valid_mec_appointment with
-        powersAndFunctionsAssignedByPremier := False }] }
+    members := provincialMECsWithCount section135_valid_mec_appointment 4 ++
+      provincialMECsWithIds { section135_valid_mec_appointment with
+        powersAndFunctionsAssignedByPremier := False } [4] }
 
 theorem section132_one_mec_without_assigned_functions_is_invalid :
     ¬ section132_one_mec_without_assigned_functions.valid := by
@@ -2568,9 +2581,9 @@ uses the wrong administering authority, even if the Boolean record says
 that an oath was taken. -/
 def section135_mec_begins_after_invalid_oath_event :
     ProvincialExecutiveCouncilGovernance where
-  members := List.replicate 4 section135_valid_mec_appointment ++
-    [{ section135_valid_mec_appointment with
-      schedule2OathEvent := some section135_mec_oath_event_wrong_authority }]
+  members := provincialMECsWithCount section135_valid_mec_appointment 4 ++
+    provincialMECsWithIds { section135_valid_mec_appointment with
+      schedule2OathEvent := some section135_mec_oath_event_wrong_authority } [4]
   powersAndFunctionsAssignedByPremier := True
   premierMayDismissMembers := True
   collectivelyAccountableToLegislature := True
@@ -2677,9 +2690,9 @@ aggregate council-level status. -/
 def section136_one_mec_undertakes_other_paid_work :
     ProvincialExecutiveCouncilGovernance :=
   { section132_five_mec_council with
-    members := List.replicate 4 section135_valid_mec_appointment ++
-      [{ section135_valid_mec_appointment with
-        undertakesNoOtherPaidWork := False }] }
+    members := provincialMECsWithCount section135_valid_mec_appointment 4 ++
+      provincialMECsWithIds { section135_valid_mec_appointment with
+        undertakesNoOtherPaidWork := False } [4] }
 
 theorem section136_one_mec_undertakes_other_paid_work_is_invalid :
     ¬ section136_one_mec_undertakes_other_paid_work.valid := by
