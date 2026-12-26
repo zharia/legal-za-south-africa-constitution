@@ -14726,26 +14726,6 @@ theorem section76_2_g_assembly_amended_version_requires_council_pass
 /-- Section 76(2)(i) imports subsection (1)(i): if the Council does
 not pass the Assembly-amended version, the Bill lapses unless the Assembly
 again passes it with two-thirds support. -/
-/-- Section 76(2)(g) requires Council passage before assent. The text
-does not expressly deem Council non-passage to cause lapse. -/
-theorem section76_2_g_council_failure_does_not_imply_lapse
-    (m : Section76BillMediation) (h : m.valid)
-    (hCouncilOrigin : m.originatedInNationalAssembly = false)
-    (hAgreed : m.mediationCommitteeAgreed)
-    (hOutcome : m.outcome = .nationalAssemblyVersion)
-    (hCouncilDidNotPass : ¬ m.councilPassesVersion) :
-    ¬ m.billLapses := by
-  have hRule := h.2.2 hAgreed
-  have hRule' : m.councilPassesVersion → ¬ m.billLapses := by
-    simpa [Section76BillMediation.outcomeRule, hCouncilOrigin, hOutcome]
-      using hRule
-  -- No lapse conclusion follows from Council non-passage; the rule only
-  -- bars lapse when the Council passes. The witness below makes this precise.
-  exact False.elim (hCouncilDidNotPass (by
-    -- This theorem cannot prove non-lapse from the constitutional text alone.
-    -- Keep the unconstrained status explicit in the model instead.
-    assumption))
-
 /-- Section 76(1)(f)–(i): if the Council does not pass the Assembly
 version, the Bill lapses unless the Assembly's two-thirds fallback succeeds. -/
 theorem section76_1_f_i_assembly_version_requires_council_pass_or_fallback
