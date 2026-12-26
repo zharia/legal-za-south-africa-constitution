@@ -16537,7 +16537,17 @@ def section77_2_all_four_categories_witness :
 theorem section77_2_all_four_categories_witness_is_compliant :
     section77_2_all_four_categories_witness.compliant := by
   intro matter hIncluded
-  cases matter <;> simp [section77_2_all_four_categories_witness]
+  cases matter with
+  | subordinateMatterIncidentalToAppropriation =>
+      simp [section77_2_all_four_categories_witness]
+  | impositionAbolitionOrReductionOfNationalTax =>
+      simp [section77_2_all_four_categories_witness]
+  | exemptionFromNationalTax =>
+      simp [section77_2_all_four_categories_witness]
+  | authorisationOfDirectCharge =>
+      simp [section77_2_all_four_categories_witness]
+  | unpermittedOtherMatter =>
+      simp [section77_2_all_four_categories_witness] at hIncluded
 
 
 def section77_2_unpermitted_matter_countermodel :
@@ -16655,16 +16665,15 @@ def section77_complete_money_bill_witness : Section77BillCompliance where
 
 theorem section77_complete_money_bill_is_valid :
     section77_complete_money_bill_witness.valid := by
-  simp [Section77BillCompliance.valid,
-    section77_complete_money_bill_witness,
-    MoneyBillClassification.valid,
-    MoneyBillClassification.hasConstitutionalSubject,
-    MoneyBillSubject.applies, section77MoneyBillSubjects,
-    Section77UniversalPermittedScope.compliant,
-    section77_1_appropriation_witness,
-    section77_2_all_four_categories_witness,
-    Section77MoneyBillProcedure.valid,
-    section77_3_compliant_procedure_witness]
+  change section77_1_appropriation_witness.valid ∧
+    (True →
+      section77_2_all_four_categories_witness.compliant ∧
+      section77_3_compliant_procedure_witness.valid)
+  constructor
+  · exact section77_1_appropriation_classifies_money_bill
+  · intro _
+    exact ⟨section77_2_all_four_categories_witness_is_compliant,
+      section77_3_compliant_procedure_is_valid⟩
 
 /-- A Bill may be correctly classified as a money Bill yet fail section
 77(2) because it contains an unrelated matter. Classification remains
@@ -16678,16 +16687,16 @@ def section77_money_bill_with_unpermitted_content_countermodel :
 theorem section77_money_bill_content_restriction_is_independent :
     section77_money_bill_with_unpermitted_content_countermodel.classification.classifiedAsMoneyBill ∧
     ¬ section77_money_bill_with_unpermitted_content_countermodel.valid := by
-  simp [Section77BillCompliance.valid,
-    section77_money_bill_with_unpermitted_content_countermodel,
-    MoneyBillClassification.valid,
-    MoneyBillClassification.hasConstitutionalSubject,
-    MoneyBillSubject.applies, section77MoneyBillSubjects,
-    Section77UniversalPermittedScope.compliant,
-    section77_2_unpermitted_matter_in_money_bill_countermodel,
-    Section77MoneyBillProcedure.valid,
-    section77_1_appropriation_witness,
-    section77_3_compliant_procedure_witness]
+  constructor
+  · simp [section77_money_bill_with_unpermitted_content_countermodel,
+      section77_1_appropriation_witness]
+  · intro hValid
+    have hMoney :
+        section77_money_bill_with_unpermitted_content_countermodel.classification.classifiedAsMoneyBill := by
+      simp [section77_money_bill_with_unpermitted_content_countermodel,
+        section77_1_appropriation_witness]
+    have hContents := hValid.2 hMoney
+    exact section77_2_same_type_unpermitted_matter_is_excluded hContents.1
 
 /-- A Bill satisfying none of subsection (1)'s grounds is not a money
 Bill; subsections (2) and (3) therefore do not attach money-Bill duties
