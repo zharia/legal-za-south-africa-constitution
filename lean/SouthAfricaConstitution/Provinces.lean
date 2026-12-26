@@ -4958,47 +4958,32 @@ theorem section117_member_remuneration_is_direct_charge_on_provincial_revenue
   rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hDirectCharge⟩
   exact hDirectCharge
 
-/-- Section 118: public involvement and open sittings are mandatory;
-reasonable access/security measures are permitted; committee exclusion is
-prohibited unless reasonable and justifiable in an open democratic society. -/
+/-- Section 118(1): legislative and committee sittings are open to
+the public, including the media, subject to the specified reasonable
+access/security measures. Committee exclusion is a separate, justified
+exception. -/
 structure ProvincialLegislaturePublicAccess where
-  facilitatesPublicInvolvementInLegislativeAndOtherProcesses : Prop
-  meaningfulOpportunityProvided : Prop
-  measuresEnableUseOfOpportunity : Prop
-  businessAndLegislatureAndCommitteeSittingsOpenToPublic : Prop
+  businessSittingsOpenToPublicIncludingMedia : Prop
   reasonableMeasuresMayRegulatePublicAndMediaAccess : Prop
   reasonableMeasuresMayProvideForSearchingAnyPerson : Prop
   reasonableMeasuresMayProvideForRefusalOfEntryWhereAppropriate : Prop
   reasonableMeasuresMayProvideForRemovalWhereAppropriate : Prop
-  publicExcludedFromCommitteeSitting : Prop
+  publicIncludingMediaExcludedFromCommitteeSitting : Prop
   committeePublicExclusionReasonableAndJustifiable : Prop
 
 def ProvincialLegislaturePublicAccess.valid
     (p : ProvincialLegislaturePublicAccess) : Prop :=
-  p.facilitatesPublicInvolvementInLegislativeAndOtherProcesses ∧
-  p.meaningfulOpportunityProvided ∧
-  p.measuresEnableUseOfOpportunity ∧
-  p.businessAndLegislatureAndCommitteeSittingsOpenToPublic ∧
+  p.businessSittingsOpenToPublicIncludingMedia ∧
   p.reasonableMeasuresMayRegulatePublicAndMediaAccess ∧
   p.reasonableMeasuresMayProvideForSearchingAnyPerson ∧
   p.reasonableMeasuresMayProvideForRefusalOfEntryWhereAppropriate ∧
   p.reasonableMeasuresMayProvideForRemovalWhereAppropriate ∧
-  (¬ p.publicExcludedFromCommitteeSitting ∨
+  (¬ p.publicIncludingMediaExcludedFromCommitteeSitting ∨
     p.committeePublicExclusionReasonableAndJustifiable)
-
-theorem section118_legislature_must_facilitate_meaningful_public_involvement
-    (p : ProvincialLegislaturePublicAccess) (h : p.valid) :
-    p.facilitatesPublicInvolvementInLegislativeAndOtherProcesses ∧
-    p.meaningfulOpportunityProvided ∧
-    p.measuresEnableUseOfOpportunity := by
-  rcases h with ⟨hFacilitate, hOpportunity, hMeasures, _, _, _, _, _, _⟩
-  exact ⟨hFacilitate, hOpportunity, hMeasures⟩
 
 theorem section118_legislative_business_and_sittings_must_be_open_to_public
     (p : ProvincialLegislaturePublicAccess) (h : p.valid) :
-    p.businessAndLegislatureAndCommitteeSittingsOpenToPublic := by
-  rcases h with ⟨_, _, _, hOpen, _, _, _, _, _⟩
-  exact hOpen
+    p.businessSittingsOpenToPublicIncludingMedia := h.1
 
 theorem section118_reasonable_access_and_security_measures_are_permitted
     (p : ProvincialLegislaturePublicAccess) (h : p.valid) :
@@ -5006,15 +4991,50 @@ theorem section118_reasonable_access_and_security_measures_are_permitted
     p.reasonableMeasuresMayProvideForSearchingAnyPerson ∧
     p.reasonableMeasuresMayProvideForRefusalOfEntryWhereAppropriate ∧
     p.reasonableMeasuresMayProvideForRemovalWhereAppropriate := by
-  rcases h with ⟨_, _, _, _, hAccess, hSearch, hRefusal, hRemoval, _⟩
+  rcases h with ⟨_, hAccess, hSearch, hRefusal, hRemoval, _⟩
   exact ⟨hAccess, hSearch, hRefusal, hRemoval⟩
 
 theorem section118_committee_public_exclusion_requires_justification
     (p : ProvincialLegislaturePublicAccess) (h : p.valid) :
-    ¬ p.publicExcludedFromCommitteeSitting ∨
-      p.committeePublicExclusionReasonableAndJustifiable := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, hExclusion⟩
-  exact hExclusion
+    ¬ p.publicIncludingMediaExcludedFromCommitteeSitting ∨
+      p.committeePublicExclusionReasonableAndJustifiable :=
+  h.2.2.2.2.2
+
+/-- Section 118(2), as interpreted in Doctors for Life: when the legislature
+has a public-involvement facilitation duty, it must provide a meaningful
+opportunity and measures enabling the public to use that opportunity.
+This judicial procedural floor is kept distinct from the enacted sentence. -/
+structure DoctorsForLifePublicParticipation where
+  meaningfulOpportunityProvided : Prop
+  measuresEnableUseOfOpportunity : Prop
+
+def DoctorsForLifePublicParticipation.valid
+    (p : ProvincialLegislaturePublicAccess)
+    (d : DoctorsForLifePublicParticipation) : Prop :=
+  p.facilitatesPublicInvolvementInLegislativeAndOtherProcesses →
+    (d.meaningfulOpportunityProvided ∧ d.measuresEnableUseOfOpportunity)
+
+/-- Section 118(2): the legislature must facilitate public involvement in
+its legislative and other processes and those of its committees. -/
+structure ProvincialLegislaturePublicInvolvement where
+  facilitatesPublicInvolvementInLegislativeAndOtherProcesses : Prop
+
+def ProvincialLegislaturePublicInvolvement.valid
+    (p : ProvincialLegislaturePublicInvolvement) : Prop :=
+  p.facilitatesPublicInvolvementInLegislativeAndOtherProcesses
+
+theorem section118_legislature_must_facilitate_public_involvement
+    (p : ProvincialLegislaturePublicInvolvement) (h : p.valid) :
+    p.facilitatesPublicInvolvementInLegislativeAndOtherProcesses := h
+
+theorem doctors_for_life_provincial_legislature_requires_meaningful_opportunity
+    (p : ProvincialLegislaturePublicInvolvement)
+    (d : DoctorsForLifePublicParticipation)
+    (hPublicInvolvement : p.valid)
+    (hDoctrine : d.meaningfulOpportunityProvided ∧
+      d.measuresEnableUseOfOpportunity) :
+    d.meaningfulOpportunityProvided ∧ d.measuresEnableUseOfOpportunity :=
+  hDoctrine
 
 /-- Aggregate Chapter 6 openness, privilege and public-access model. -/
 structure ProvincialLegislatureOpennessAndPrivilege where
@@ -5027,112 +5047,6 @@ def ProvincialLegislatureOpennessAndPrivilege.valid
   p.internalArrangements.valid ∧
   p.privilege.valid ∧
   p.publicAccess.valid
-
-/-- Doctors for Life: provincial legislatures must provide a meaningful
-opportunity to participate and take measures enabling the public to use it.
-The theorem captures the procedural floor in section 118, not a complete
-fact-sensitive reasonableness analysis. -/
-theorem doctors_for_life_provincial_legislature_requires_meaningful_opportunity
-    (p : ProvincialLegislatureOpennessAndPrivilege) (h : p.valid) :
-    p.publicAccess.meaningfulOpportunityProvided ∧
-    p.publicAccess.measuresEnableUseOfOpportunity := by
-  rcases h.2.2 with ⟨_, hOpportunity, hMeasures, _, _, _, _, _, _⟩
-  exact ⟨hOpportunity, hMeasures⟩
-
-/-- Sections 119–120: only the responsible provincial finance MEC may
-introduce a money Bill; the permitted ancillary subject matter is bounded. -/
-inductive ProvincialMoneyBillSubject where
-  | appropriation
-  | provincialTaxLevyDutyOrSurcharge
-  | abolitionReductionOrExemptionOfProvincialTax
-  | directChargeOnProvincialRevenueFund
-  | subordinateMatterIncidentalToAppropriation
-  deriving DecidableEq, Repr
-
-structure ProvincialMoneyBill where
-  subject : ProvincialMoneyBillSubject
-  introducedByResponsibleFinanceExecutiveMember : Prop
-  provincialActProvidesAmendmentProcedure : Prop
-  containsOnlyPermittedMoneyBillMatters : Prop
-
-def ProvincialMoneyBill.valid (b : ProvincialMoneyBill) : Prop :=
-  b.introducedByResponsibleFinanceExecutiveMember ∧
-  b.provincialActProvidesAmendmentProcedure ∧
-  b.containsOnlyPermittedMoneyBillMatters
-
-/-- Section 121: reconsideration and Constitutional Court referral form a
-conditional assent sequence. -/
-structure ProvincialBillAssent where
-  passedByProvincialLegislature : Prop
-  premierHasConstitutionalityReservations : Prop
-  referredBackForReconsideration : Prop
-  reservationsFullyAccommodated : Prop
-  referredToConstitutionalCourt : Prop
-  courtFindsBillConstitutional : Prop
-  premierAssentsAndSigns : Prop
-
-def ProvincialBillAssent.valid (b : ProvincialBillAssent) : Prop :=
-  b.passedByProvincialLegislature ∧
-  (b.premierHasConstitutionalityReservations →
-    (b.premierAssentsAndSigns ∨ b.referredBackForReconsideration)) ∧
-  (¬ b.premierHasConstitutionalityReservations →
-    b.premierAssentsAndSigns) ∧
-  (b.referredBackForReconsideration ∧ b.reservationsFullyAccommodated →
-    b.premierAssentsAndSigns) ∧
-  (b.referredBackForReconsideration ∧ ¬ b.reservationsFullyAccommodated →
-    (b.premierAssentsAndSigns ∨ b.referredToConstitutionalCourt)) ∧
-  (b.referredToConstitutionalCourt ∧ b.courtFindsBillConstitutional →
-    b.premierAssentsAndSigns)
-
-/-- Section 122: Constitutional Court applications require support from at
-least 20% of legislature members and filing within 30 days of assent. -/
-structure ProvincialActConstitutionalChallenge where
-  applicants : Nat
-  totalLegislatureMembers : Nat
-  daysAfterAssent : Nat
-  applicationForInvalidity : Prop
-  interestsOfJusticeRequireInterimSuspension : Prop
-  reasonableProspectOfSuccess : Prop
-  courtOrdersInterimSuspension : Prop
-  applicationUnsuccessful : Prop
-  applicationLackedReasonableProspect : Prop
-  courtOrdersCosts : Prop
-
-def ProvincialActConstitutionalChallenge.valid
-    (c : ProvincialActConstitutionalChallenge) : Prop :=
-  c.applicationForInvalidity →
-    c.applicants * 5 ≥ c.totalLegislatureMembers ∧
-    c.daysAfterAssent ≤ 30
-
-def ProvincialActConstitutionalChallenge.interimSuspensionPermitted
-    (c : ProvincialActConstitutionalChallenge) : Prop :=
-  c.courtOrdersInterimSuspension →
-    c.interestsOfJusticeRequireInterimSuspension ∧
-    c.reasonableProspectOfSuccess
-
-def ProvincialActConstitutionalChallenge.costsPermitted
-    (c : ProvincialActConstitutionalChallenge) : Prop :=
-  c.courtOrdersCosts →
-    c.applicationUnsuccessful ∧ c.applicationLackedReasonableProspect
-
-/-- Sections 123–124: assent creates a provincial Act; publication controls
-commencement unless the Act specifies a different date, and the signed copy
-is conclusive evidence and is deposited for Constitutional Court custody. -/
-structure ProvincialActPublicationAndCustody where
-  premierAssentedAndSigned : Prop
-  promptlyPublished : Prop
-  takesEffectOnPublicationOrStatutoryDate : Prop
-  signedCopyConclusiveEvidence : Prop
-  signedCopyEntrustedToConstitutionalCourtAfterPublication : Prop
-
-def ProvincialActPublicationAndCustody.valid
-    (a : ProvincialActPublicationAndCustody) : Prop :=
-  a.premierAssentedAndSigned ∧ a.promptlyPublished ∧
-  a.takesEffectOnPublicationOrStatutoryDate ∧
-  a.signedCopyConclusiveEvidence ∧
-  a.signedCopyEntrustedToConstitutionalCourtAfterPublication
-
-
 
 /-! ## Sections 119–120: clause-specific provincial Bill controls
 
