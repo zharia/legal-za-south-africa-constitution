@@ -298,15 +298,30 @@ structure MunicipalFunctionAssignment where
   relatesNecessarilyToLocalGovernment : Prop
   mostEffectivelyAdministeredLocally : Prop
   municipalityHasAdministrativeCapacity : Prop
+  nationalGovernmentAgrees : Prop
+  provincialGovernmentAgrees : Prop
   agreementAndConditionsProvided : Prop
-  assignmentMade : Prop
+  assignmentMadeByNationalAndProvincialGovernments : Prop
 
 def MunicipalFunctionAssignment.valid
     (a : MunicipalFunctionAssignment) : Prop :=
   ((a.relatesNecessarilyToLocalGovernment ∧
     a.mostEffectivelyAdministeredLocally ∧
     a.municipalityHasAdministrativeCapacity) →
-    a.agreementAndConditionsProvided ∧ a.assignmentMade)
+    a.nationalGovernmentAgrees ∧
+    a.provincialGovernmentAgrees ∧
+    a.agreementAndConditionsProvided ∧
+    a.assignmentMadeByNationalAndProvincialGovernments)
+
+theorem section156_4_assignment_requires_agreement_of_both_spheres
+    (a : MunicipalFunctionAssignment) (h : a.valid)
+    (hConditions : a.relatesNecessarilyToLocalGovernment ∧
+      a.mostEffectivelyAdministeredLocally ∧
+      a.municipalityHasAdministrativeCapacity) :
+    a.nationalGovernmentAgrees ∧ a.provincialGovernmentAgrees ∧
+    a.agreementAndConditionsProvided ∧
+    a.assignmentMadeByNationalAndProvincialGovernments :=
+  h hConditions
 
 /-- Section 157: Municipal Councils may comprise elected members and, where
 national legislation permits, members appointed by other Municipal Councils. -/
@@ -705,6 +720,7 @@ structure MunicipalEstablishmentFramework where
   nationalLawSetsCategoryAOrBAndCThresholds : Prop
   independentBoundaryAuthorityEstablishedByNationalLaw : Prop
   nationalLawProvidesBAndCPowerDivision : Prop
+  bAndCPowerDivisionSubjectToSection229 : Prop
   subsection3LegislationTakesIntoAccountEquitableAndSustainableServices : Prop
   provincialLawDeterminesMunicipalityTypes : Prop
   provinceEstablishesMunicipalitiesUnderNationalFramework : Prop
@@ -717,11 +733,34 @@ def MunicipalEstablishmentFramework.valid
   f.nationalLawSetsCategoryAOrBAndCThresholds ∧
   f.independentBoundaryAuthorityEstablishedByNationalLaw ∧
   f.nationalLawProvidesBAndCPowerDivision ∧
+  f.bAndCPowerDivisionSubjectToSection229 ∧
   f.subsection3LegislationTakesIntoAccountEquitableAndSustainableServices ∧
   f.provincialLawDeterminesMunicipalityTypes ∧
   f.provinceEstablishesMunicipalitiesUnderNationalFramework ∧
   f.provincialMonitoringAndSupportProvided ∧
   f.provincialCapacityDevelopmentPromoted
+
+/-- Section 155(3)(c): a category B/category C power division is
+subject to section 229, and the division for one category B municipality
+may differ from the division for another category B municipality within the
+same category C municipality. This records a permission for variation,
+not a requirement that every pair receive different allocations. -/
+structure MunicipalBAndCPowerDivisionPermission where
+  divisionSubjectToSection229 : Prop
+  differentDivisionForAnotherCategoryBMayBeProvided : Prop
+
+def MunicipalBAndCPowerDivisionPermission.valid
+    (p : MunicipalBAndCPowerDivisionPermission) : Prop :=
+  p.divisionSubjectToSection229 ∧
+  p.differentDivisionForAnotherCategoryBMayBeProvided
+
+theorem section155_3c_power_division_is_subject_to_section229
+    (p : MunicipalBAndCPowerDivisionPermission) (h : p.valid) :
+    p.divisionSubjectToSection229 := h.1
+
+theorem section155_3c_different_category_b_divisions_are_permitted
+    (p : MunicipalBAndCPowerDivisionPermission) (h : p.valid) :
+    p.differentDivisionForAnotherCategoryBMayBeProvided := h.2
 
 /-- Section 155(7): the national and provincial spheres possess
 legislative and executive authority to regulate the exercise of municipal
