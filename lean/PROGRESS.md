@@ -9812,3 +9812,11 @@ The Chapter 4 validator confirms 320 numbered clauses plus three separately audi
 - Added a valid witness where no additional statutory qualification exists, and a countermodel where an enacted additional qualification is not met. Updated the Section 193(1) and (1.1)–(1.3) audit/queue entries.
 - Section 193(6) says civil-society involvement may be provided for. Added two valid recommendation witnesses, one with and one without civil-society involvement, proving that it is permissive rather than compulsory. Updated the Section 193(6) audit/queue row.
 - Code commits: `9d9370ab82b6879213b97676ca444db30f435e22`, `91edbd1872cf6a0fdb45d2feb8b55a25ab940619`. Audit/queue commits: `bdf3805f5c9cf28ccba152bded1af03b4b3b8ee8` / `8c0fdc6adc868d1bf8ae47ae8613d62e054cc1fc`. Exact-head CI pending.
+
+## 26 December 2026 — Chapter 9 Section 194 office-specific vote boundaries
+
+- The Section 194 model already distinguished the two constitutional removal thresholds and rejected zero-member denominators and vote overcounts. Added positive and negative boundary witnesses to make the threshold distinction directly executable.
+- Public Protector/Auditor-General: 267/400 is valid; 266/400 is rejected against the two-thirds threshold.
+- Chapter 9 Commission member: 201/400 is valid; 200/400 is rejected against the majority threshold.
+- Updated the Section 194(2), (2.1) and (2.2) audit/remediation entries with the witness/countermodel declarations and the remaining evidential boundary.
+- Code commit `5bbdf14df48e97a11526f75c3d2186016a9af675`; audit/queue commits `a2f66a11f1e9d02532d344960011f1743f562159` / `12cfb334dbf3dba66445c8a5f60d436e71eec09a`. Exact-head CI pending.
