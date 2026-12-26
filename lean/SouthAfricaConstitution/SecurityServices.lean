@@ -56,6 +56,8 @@ structure SecurityServiceConduct where
   policeServiceCount : Nat
   intelligenceServicesEstablishedInTermsOfConstitution : Prop
   multiPartyParliamentaryOversight : Prop
+  oversightByMultiPartyParliamentaryCommittees : Prop
+  oversightMannerDeterminedByNationalLegislationOrParliamentaryRules : Prop
 
 def SecurityServiceConduct.compliant
     (s : SecurityServiceConduct) : Prop :=
@@ -71,7 +73,9 @@ def SecurityServiceConduct.compliant
   s.defenceForceCount = 1 ∧
   s.policeServiceCount = 1 ∧
   s.intelligenceServicesEstablishedInTermsOfConstitution ∧
-  s.multiPartyParliamentaryOversight
+  s.multiPartyParliamentaryOversight ∧
+  s.oversightByMultiPartyParliamentaryCommittees ∧
+  s.oversightMannerDeterminedByNationalLegislationOrParliamentaryRules
 
 /-- Sections 200–203: defence force status, lawful deployment purposes and
 parliamentary control of a state of national defence. -/
@@ -551,7 +555,9 @@ theorem section199_security_service_conduct
     s.defenceForceCount = 1 ∧
     s.policeServiceCount = 1 ∧
     s.intelligenceServicesEstablishedInTermsOfConstitution ∧
-    s.multiPartyParliamentaryOversight := h
+    s.multiPartyParliamentaryOversight ∧
+    s.oversightByMultiPartyParliamentaryCommittees ∧
+    s.oversightMannerDeterminedByNationalLegislationOrParliamentaryRules := h
 
 /-- Sections 200 and 204: disciplined defence-force mandate and civilian
 secretariat established by law under the responsible Cabinet member. -/
