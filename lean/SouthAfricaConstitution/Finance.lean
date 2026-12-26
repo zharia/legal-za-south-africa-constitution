@@ -864,7 +864,7 @@ theorem section229_national_legislation_consultation
     (d : MunicipalFiscalPowerDivision) (h : d.valid)
     (hEnacted : d.nationalLegislationEnacted) :
     d.organisedLocalGovernmentConsulted ∧
-    d.FFCConsultedAndRecommendationsConsidered := h.2 hEnacted
+    d.FFCConsultedAndRecommendationsConsidered := h.2.1 hEnacted
 
 /-- Section 229(4): the constitutional scheme does not preclude sharing
 revenue raised by municipalities with fiscal powers in the same area. -/
