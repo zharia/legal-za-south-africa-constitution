@@ -12276,12 +12276,9 @@ def section74_6_missing_speaker_tabling_countermodel :
 
 theorem section74_6_speaker_tabling_is_required :
     ¬ section74_6_missing_speaker_tabling_countermodel.valid := by
-  simp [Section74DetailedPublicProcess.valid,
-    section74_6_missing_speaker_tabling_countermodel,
-    section74_detailed_public_process_baseline,
-    Section74DetailedPublicProcess.ncopApprovalRequired,
-    ConstitutionalAmendmentVote.provinceApprovalRequired,
-    ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger]
+  intro h
+  have hPublic := h.2.2.1 True.intro .public True.intro
+  exact hPublic
 
 
 /-- Independent countermodel: public comments are received but not
@@ -12321,13 +12318,9 @@ def section74_6_missing_ncop_chairperson_tabling_countermodel :
 
 theorem section74_6_ncop_chairperson_tabling_is_required :
     ¬ section74_6_missing_ncop_chairperson_tabling_countermodel.valid := by
-  simp [Section74DetailedPublicProcess.valid,
-    section74_6_missing_ncop_chairperson_tabling_countermodel,
-    section74_detailed_ncop_approval_process_baseline,
-    section74_detailed_public_process_baseline,
-    Section74DetailedPublicProcess.ncopApprovalRequired,
-    ConstitutionalAmendmentVote.provinceApprovalRequired,
-    ConstitutionalAmendmentVote.otherAmendmentNCOPApprovalTrigger]
+  intro h
+  have hPublic := h.2.2.2.1 True.intro .public ⟨True.intro, True.intro⟩
+  exact hPublic
 
 
 /-- Independent countermodel: public comments are received but not
@@ -12397,6 +12390,7 @@ theorem section74_5_publication_and_provincial_consultation_precede_introduction
     (p : Section74DetailedPublicProcess) (h : p.valid)
     (hIntended : p.intendedToIntroduceUnderSection73_2) :
     p.particularsPublishedInNationalGovernmentGazette ∧
+    p.particularsPublishedForPublicComment ∧
     p.publicationCompliesWithAssemblyRules ∧
     p.daysBetweenPublicationAndIntroduction ≥ 30 ∧
     p.particularsSubmittedToProvincialLegislaturesForViews ∧
