@@ -300,6 +300,25 @@ theorem section218_annual_reporting_is_not_conditional_on_a_grant :
   simp [GovernmentLoanGuarantee.valid,
     section218_annual_reports_when_no_guarantees]
 
+def section218_missing_annual_report :
+    GovernmentLoanGuarantee where
+  nationalGuaranteeGranted := False
+  nationalGuaranteeCompliesWithLegislationConditions := True
+  provincialGuaranteeGranted := False
+  provincialGuaranteeCompliesWithLegislationConditions := True
+  municipalGuaranteeGranted := False
+  municipalGuaranteeCompliesWithLegislationConditions := True
+  nationalAnnualGuaranteeReportPublished := False
+  provincialAnnualGuaranteeReportPublished := True
+  municipalAnnualGuaranteeReportPublished := True
+  nationalLegislationEnactedForGuaranteeConditions := False
+  FFCRecommendationsConsideredBeforeNationalLegislation := False
+
+theorem section218_government_must_publish_annual_report :
+    ¬ section218_missing_annual_report.valid := by
+  simp [GovernmentLoanGuarantee.valid,
+    section218_missing_annual_report]
+
 def section218_invalid_national_guarantee :
     GovernmentLoanGuarantee where
   nationalGuaranteeGranted := True
