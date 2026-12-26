@@ -1198,7 +1198,8 @@ theorem section167_rules_must_allow_direct_access_and_direct_appeal
     (j : ConstitutionalCourtExclusiveJurisdiction) (h : j.valid) :
     j.nationalLegislationOrCourtRulesAllowDirectAccess ∧
       j.nationalLegislationOrCourtRulesAllowDirectAppeal := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hAccess, hAppeal, _, _, _, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hAccess, hAppeal,
+    _, _⟩
   exact ⟨hAccess, hAppeal⟩
 
 /-- Section 167(6)(a): direct access is available only in the interests of
@@ -1207,8 +1208,9 @@ theorem section167_direct_access_requires_leave
     (j : ConstitutionalCourtExclusiveJurisdiction) (h : j.valid)
     (hDirect : j.directAccessOccurs) :
     j.directAccessIsInInterestsOfJustice ∧
-      j.leaveGrantedByConstitutionalCourt :=
-  (h.2.2.2.2.2.2.2.2.2.2.2.2.1 hDirect)
+      j.leaveGrantedByConstitutionalCourt := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, hAccess, _⟩
+  exact hAccess hDirect
 
 /-- Section 167(6)(b): a direct appeal is available only in the interests
 of justice and with leave of the Constitutional Court. -/
@@ -1216,8 +1218,9 @@ theorem section167_direct_appeal_requires_leave
     (j : ConstitutionalCourtExclusiveJurisdiction) (h : j.valid)
     (hDirect : j.directAppealOccurs) :
     j.directAppealIsInInterestsOfJustice ∧
-      j.leaveGrantedByConstitutionalCourt :=
-  (h.2.2.2.2.2.2.2.2.2.2.2.2.2 hDirect)
+      j.leaveGrantedByConstitutionalCourt := by
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hAppeal⟩
+  exact hAppeal hDirect
 
 /-- Section 167(7): any issue involving interpretation, protection or
 enforcement of the Constitution is included within "constitutional matter".
@@ -1284,10 +1287,13 @@ theorem section172_constitutional_remedy_obligations
 /-- Section 172(2): specified invalidity orders acquire force only after
 Constitutional Court confirmation. -/
 theorem section172_invalidity_order_requires_confirmation
-    (c : ConstitutionalInvalidityConfirmation) (h : c.hasForce) :
-    (c.orderBySupremeCourtOfAppealOrHighCourtOrSimilarStatus ∧
-      c.orderDeclaresNationalOrProvincialActOrPresidentialConductInvalid) →
-      c.confirmedByConstitutionalCourt := h
+    (c : ConstitutionalInvalidityConfirmation) (h : c.hasForce)
+    (hSource : c.orderBySupremeCourtOfAppeal ∨
+      c.orderByHighCourtOfSouthAfrica ∨ c.orderByCourtOfSimilarStatus)
+    (hObject : c.orderDeclaresActOfParliamentInvalid ∨
+      c.orderDeclaresProvincialActInvalid ∨
+      c.orderDeclaresPresidentialConductInvalid) :
+    c.confirmedByConstitutionalCourt := h ⟨hSource, hObject⟩
 
 /-- Section 172(2): referral, interim relief and direct application routes
 are constrained by the invalidity-order and sufficient-interest predicates. -/
