@@ -955,7 +955,9 @@ Ministers selected from outside the Assembly. -/
 theorem section91_deputy_president_eligibility_is_separate
     (c : Section91Cabinet) (h : c.valid) :
     c.deputyPresidentSelectedFromAssembly :=
-  h.2.2.2.2.2.2.2.2.1
+  by
+    rcases h with ⟨_, _, _, _, _, _, _, _, _, hEligible, _, _, _⟩
+    exact hEligible
 
 /-- The Constitution supplies no numerical ceiling for Ministers selected
 from the Assembly: for every natural number n there is a valid model with
@@ -1012,7 +1014,9 @@ to be a Minister rather than the Deputy President or another Cabinet member. -/
 theorem section91_leader_of_government_business_is_cabinet_member
     (c : Section91Cabinet) (h : c.valid) :
     c.leaderOfGovernmentBusinessIsCabinetMember :=
-  h.2.2.2.2.2.2.2.2.2.1
+  by
+    rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hLeader, _, _⟩
+    exact hLeader
 
 /-- Section 92: assignments, Cabinet accountability, constitutional
 conduct and full/regular reporting are represented as distinct obligations. -/
