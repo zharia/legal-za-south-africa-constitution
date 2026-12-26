@@ -4722,5 +4722,5 @@ Next canonical work: section 46.
 - Explicitly excluded subsection (1)'s two-thirds fallback from subsection (2). Council non-passage under subsection (2)(g) blocks assent but is not turned into a lapse rule absent express text.
 - All 50 clause rows are MODELLED; all 50 remediation items are closed; the source register, declaration references, Chapter 4 guard and coverage report are synchronised.
 - Global baseline: 588 MODELLED, 1,032 PARTIAL and 80 UNASSESSED records. Legal-currency status remains HISTORICAL_SOURCE_ONLY.
-- Exact-head Lean verification is pending after a guard-only failure in workflow 7909; the Lean targets built successfully, and the missing subsection 76(2)(i) clause 2.9 anchors have been repaired. Deployment workflow 8241 succeeded.
+- Exact-head verification passed on commit `9e5c9bd480e08e4b2a3f1828349c75f3702a71c6`: Lean workflow 7910 built all 37 targets and passed every guard; deployment workflow 8242 also succeeded. Workflow 7909 had identified missing subsection 76(2)(i) clause 2.9 audit anchors, which were repaired before the passing run.
 - Next sequential provision: section 77 — Money Bills.
