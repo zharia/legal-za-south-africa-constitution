@@ -5111,3 +5111,11 @@ Next canonical work: section 46.
 - Added theorem anchors and negative witnesses for an unassigned MEC and a MEC undertaking other paid work.
 - Section 135 also now binds each commenced MEC to a valid Schedule 2 oath event with the correct office and administering authority.
 - Updated affected audit/queue rows (audit 90f2445b9b04979b6f238533b223d8b361f4870d; queue fb82dbce510d797ea143392c9a4157e533cdfad0). Code commits 8b4b0d9079305f5c09055822a27052bccba8e9e5, ab943f3b71ad8f581adc0285e97a9bca865efee7, 6d3c781d0bd2fe7f7bf235488d8025ec0d079de0 and 5d3e8d5789ead562d1b9151c09b048af105d53f7. Exact-head CI remains pending.
+
+## 26 December 2026 — Provincial executive transfers, intervention safeguards and provincial constitution lifecycle
+
+- Sections 137–138 now require both actors to be members of the Executive Council, with distinct proclamation-transfer and temporary-absence/inability routes and negative membership/identity witnesses.
+- Section 139 now separates five assumption purposes, enforces the extent-necessary limit, distinguishes all three notice recipients and their deadlines, represents dissolution set-aside correctly, permits budget intervention without automatic dissolution, and models national substitution and permissive regulation.
+- Sections 140–145 were reconciled against the source, including Premier decisions, no-confidence thresholds/consequences, provincial constitution adoption/content/competence, dual certification, assent, publication, commencement and custody.
+- The complete Chapter 6 audit now has 288/288 declaration references resolving to Lean source and 288/288 matching remediation declarations.
+- Latest exact-head Lean workflow for 425630333655b1ee7c006f6209bd2457bd0eff8c remains pending; formal verification is not yet claimed.
