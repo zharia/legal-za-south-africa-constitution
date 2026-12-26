@@ -11213,6 +11213,25 @@ def Section75CouncilVote.passed (v : Section75CouncilVote) : Prop :=
   (v.votesFor = v.votesAgainst ∧ v.tieResolvedInFavour ∧
     v.tieResolvedByPresidingDelegate)
 
+/-- The converse outcome: the Council rejects a question when votes
+against exceed votes for, or a tied question is decided against by the
+delegate presiding. -/
+def Section75CouncilVote.rejected (v : Section75CouncilVote) : Prop :=
+  v.votesAgainst > v.votesFor ∨
+  (v.votesFor = v.votesAgainst ∧ v.tieResolvedByPresidingDelegate ∧
+    ¬ v.tieResolvedInFavour)
+
+/-- A valid section 75 Council vote satisfies delegate quorum and voting
+constraints and has a determinate pass/reject outcome, including a
+presiding-delegate decision on a tie. -/
+def Section75CouncilVote.valid (v : Section75CouncilVote) : Prop :=
+  v.quorumSatisfied ∧ (v.passed ∨ v.rejected)
+
+theorem section75_valid_vote_has_pass_or_reject_outcome
+    (v : Section75CouncilVote) (h : v.valid) :
+    v.passed ∨ v.rejected :=
+  h.2
+
 
 /-- Section 73: Bill introduction is constrained by House, Bill type
 and the special money-Bill/section 214 finance-Bill reservation. -/
@@ -12812,7 +12831,7 @@ def Section75OrdinaryBillProcess.valid
   ¬ p.billSubjectToSection76Procedure ∧
   p.assemblyPassedBill ∧
   p.referredToNCOP ∧
-  (p.councilDecision = .passedWithoutAmendment →
+  (p.councilDecision = .passedWithoutAmendment ↔
     p.billSubmittedForAssentWithoutAmendment) ∧
   ((p.councilDecision = .passedWithAmendments ∨
     p.councilDecision = .rejected) →
@@ -12823,6 +12842,12 @@ def Section75OrdinaryBillProcess.valid
       p.assemblyDecidesNotToProceed) ∧
     ¬ (p.assemblyPassesAgainWithOrWithoutAmendments ∧
       p.assemblyDecidesNotToProceed)) ∧
+  (p.assemblyPassesAgainWithOrWithoutAmendments →
+    p.councilDecision = .passedWithAmendments ∨
+      p.councilDecision = .rejected) ∧
+  (p.assemblyDecidesNotToProceed →
+    p.councilDecision = .passedWithAmendments ∨
+      p.councilDecision = .rejected) ∧
   (p.assemblyPassesAgainWithOrWithoutAmendments →
     p.passedBillSubmittedForAssent) ∧
   (p.passedBillSubmittedForAssent →
@@ -12940,6 +12965,153 @@ theorem section75_discontinued_bill_cannot_be_submitted_for_assent :
     ¬ section75_assent_after_discontinuance_countermodel.valid := by
   simp [Section75OrdinaryBillProcess.valid,
     section75_assent_after_discontinuance_countermodel]
+
+/-- Positive route: the NCOP passes an ordinary Bill without amendment,
+so the Bill is submitted to the President without Assembly reconsideration. -/
+def section75_council_passed_without_amendment_witness :
+    Section75OrdinaryBillProcess where
+  billSubjectToSection74Procedure := False
+  billSubjectToSection76Procedure := False
+  assemblyPassedBill := True
+  referredToNCOP := True
+  councilDecision := .passedWithoutAmendment
+  billSubmittedForAssentWithoutAmendment := True
+  assemblyReconsidersBill := False
+  assemblyTakesCouncilAmendmentsIntoAccount := False
+  assemblyPassesAgainWithOrWithoutAmendments := False
+  assemblyDecidesNotToProceed := False
+  passedBillSubmittedForAssent := False
+
+theorem section75_council_passed_without_amendment_is_compliant :
+    section75_council_passed_without_amendment_witness.valid := by
+  simp [Section75OrdinaryBillProcess.valid,
+    section75_council_passed_without_amendment_witness]
+
+/-- Positive route: the NCOP proposes amendments; the Assembly reconsiders
+and takes them into account, passes the Bill again and submits it for assent. -/
+def section75_council_amendments_accepted_witness :
+    Section75OrdinaryBillProcess where
+  billSubjectToSection74Procedure := False
+  billSubjectToSection76Procedure := False
+  assemblyPassedBill := True
+  referredToNCOP := True
+  councilDecision := .passedWithAmendments
+  billSubmittedForAssentWithoutAmendment := False
+  assemblyReconsidersBill := True
+  assemblyTakesCouncilAmendmentsIntoAccount := True
+  assemblyPassesAgainWithOrWithoutAmendments := True
+  assemblyDecidesNotToProceed := False
+  passedBillSubmittedForAssent := True
+
+theorem section75_council_amendments_accepted_is_compliant :
+    section75_council_amendments_accepted_witness.valid := by
+  simp [Section75OrdinaryBillProcess.valid,
+    section75_council_amendments_accepted_witness]
+
+/-- Positive route: after Council rejection, the Assembly may reconsider
+and pass the Bill again, with or without amendments, before assent. -/
+def section75_council_rejection_followed_by_assembly_passage_witness :
+    Section75OrdinaryBillProcess where
+  billSubjectToSection74Procedure := False
+  billSubjectToSection76Procedure := False
+  assemblyPassedBill := True
+  referredToNCOP := True
+  councilDecision := .rejected
+  billSubmittedForAssentWithoutAmendment := False
+  assemblyReconsidersBill := True
+  assemblyTakesCouncilAmendmentsIntoAccount := False
+  assemblyPassesAgainWithOrWithoutAmendments := True
+  assemblyDecidesNotToProceed := False
+  passedBillSubmittedForAssent := True
+
+theorem section75_council_rejection_followed_by_assembly_passage_is_compliant :
+    section75_council_rejection_followed_by_assembly_passage_witness.valid := by
+  simp [Section75OrdinaryBillProcess.valid,
+    section75_council_rejection_followed_by_assembly_passage_witness]
+
+/-- Countermodel: a Bill passed by the Council without amendment is not
+submitted to the President for assent. -/
+def section75_missing_assent_after_unamended_council_passage_countermodel :
+    Section75OrdinaryBillProcess where
+  billSubjectToSection74Procedure := False
+  billSubjectToSection76Procedure := False
+  assemblyPassedBill := True
+  referredToNCOP := True
+  councilDecision := .passedWithoutAmendment
+  billSubmittedForAssentWithoutAmendment := False
+  assemblyReconsidersBill := False
+  assemblyTakesCouncilAmendmentsIntoAccount := False
+  assemblyPassesAgainWithOrWithoutAmendments := False
+  assemblyDecidesNotToProceed := False
+  passedBillSubmittedForAssent := False
+
+theorem section75_unamended_council_passage_requires_assent_referral :
+    ¬ section75_missing_assent_after_unamended_council_passage_countermodel.valid := by
+  simp [Section75OrdinaryBillProcess.valid,
+    section75_missing_assent_after_unamended_council_passage_countermodel]
+
+/-- Countermodel: after Council rejection, the Assembly does not reconsider
+the Bill as required by section 75(1)(c). -/
+def section75_rejection_without_assembly_reconsideration_countermodel :
+    Section75OrdinaryBillProcess where
+  billSubjectToSection74Procedure := False
+  billSubjectToSection76Procedure := False
+  assemblyPassedBill := True
+  referredToNCOP := True
+  councilDecision := .rejected
+  billSubmittedForAssentWithoutAmendment := False
+  assemblyReconsidersBill := False
+  assemblyTakesCouncilAmendmentsIntoAccount := False
+  assemblyPassesAgainWithOrWithoutAmendments := False
+  assemblyDecidesNotToProceed := False
+  passedBillSubmittedForAssent := False
+
+theorem section75_rejection_requires_assembly_reconsideration :
+    ¬ section75_rejection_without_assembly_reconsideration_countermodel.valid := by
+  simp [Section75OrdinaryBillProcess.valid,
+    section75_rejection_without_assembly_reconsideration_countermodel]
+
+/-- Countermodel: the Assembly purports to pass again after Council has
+passed the Bill without amendment; that is not the section 75(1)(c) route. -/
+def section75_unamended_council_route_cannot_reconsider_countermodel :
+    Section75OrdinaryBillProcess where
+  billSubjectToSection74Procedure := False
+  billSubjectToSection76Procedure := False
+  assemblyPassedBill := True
+  referredToNCOP := True
+  councilDecision := .passedWithoutAmendment
+  billSubmittedForAssentWithoutAmendment := True
+  assemblyReconsidersBill := True
+  assemblyTakesCouncilAmendmentsIntoAccount := False
+  assemblyPassesAgainWithOrWithoutAmendments := True
+  assemblyDecidesNotToProceed := False
+  passedBillSubmittedForAssent := True
+
+theorem section75_reconsideration_is_exclusive_to_rejected_or_amended_route :
+    ¬ section75_unamended_council_route_cannot_reconsider_countermodel.valid := by
+  simp [Section75OrdinaryBillProcess.valid,
+    section75_unamended_council_route_cannot_reconsider_countermodel]
+
+/-- Countermodel: the Assembly both passes again and decides not to proceed.
+Those outcomes are mutually exclusive. -/
+def section75_conflicting_assembly_responses_countermodel :
+    Section75OrdinaryBillProcess where
+  billSubjectToSection74Procedure := False
+  billSubjectToSection76Procedure := False
+  assemblyPassedBill := True
+  referredToNCOP := True
+  councilDecision := .rejected
+  billSubmittedForAssentWithoutAmendment := False
+  assemblyReconsidersBill := True
+  assemblyTakesCouncilAmendmentsIntoAccount := False
+  assemblyPassesAgainWithOrWithoutAmendments := True
+  assemblyDecidesNotToProceed := True
+  passedBillSubmittedForAssent := True
+
+theorem section75_assembly_responses_must_be_exclusive :
+    ¬ section75_conflicting_assembly_responses_countermodel.valid := by
+  simp [Section75OrdinaryBillProcess.valid,
+    section75_conflicting_assembly_responses_countermodel]
 /-- Section 76 applicability includes Schedule 4 Bills and the enumerated
 constitutional/statutory subjects, as well as specified financial Bills. -/
 structure Section76Applicability where
@@ -13710,6 +13882,127 @@ theorem section75_votes_cannot_exceed_present_delegates :
     ¬ section75_votes_exceeding_present_delegates_countermodel.quorumSatisfied := by
   simp [Section75CouncilVote.quorumSatisfied,
     section75_votes_exceeding_present_delegates_countermodel]
+
+/-- A valid vote must record that each delegate casts no more than one
+vote; the numeric bound alone is not used as a substitute for this rule. -/
+def section75_one_vote_per_delegate_countermodel :
+    Section75CouncilVote where
+  oneVotePerDelegate := False
+  delegatesPresent := 3
+  totalDelegates := 9
+  votesFor := 2
+  votesAgainst := 1
+  tieResolvedInFavour := False
+  tieResolvedByPresidingDelegate := False
+
+theorem section75_one_vote_per_delegate_is_required :
+    ¬ section75_one_vote_per_delegate_countermodel.quorumSatisfied := by
+  simp [Section75CouncilVote.quorumSatisfied,
+    section75_one_vote_per_delegate_countermodel]
+
+/-- Exact quorum witness: three of nine delegates are present, meeting
+the one-third minimum, and the majority vote carries the question. -/
+def section75_exact_one_third_delegate_quorum_witness :
+    Section75CouncilVote where
+  oneVotePerDelegate := True
+  delegatesPresent := 3
+  totalDelegates := 9
+  votesFor := 2
+  votesAgainst := 1
+  tieResolvedInFavour := False
+  tieResolvedByPresidingDelegate := False
+
+theorem section75_exact_one_third_delegate_quorum_is_valid :
+    section75_exact_one_third_delegate_quorum_witness.valid := by
+  simp [Section75CouncilVote.valid, Section75CouncilVote.quorumSatisfied,
+    Section75CouncilVote.passed, Section75CouncilVote.rejected,
+    section75_exact_one_third_delegate_quorum_witness]
+
+/-- Positive tie witness: the presiding delegate casts the deciding vote
+in favour when votes are equal. -/
+def section75_tie_resolved_in_favour_witness :
+    Section75CouncilVote where
+  oneVotePerDelegate := True
+  delegatesPresent := 3
+  totalDelegates := 3
+  votesFor := 1
+  votesAgainst := 1
+  tieResolvedInFavour := True
+  tieResolvedByPresidingDelegate := True
+
+theorem section75_tie_resolved_in_favour_is_valid :
+    section75_tie_resolved_in_favour_witness.valid := by
+  simp [Section75CouncilVote.valid, Section75CouncilVote.quorumSatisfied,
+    Section75CouncilVote.passed, Section75CouncilVote.rejected,
+    section75_tie_resolved_in_favour_witness]
+
+/-- Positive tie witness: the presiding delegate casts the deciding vote
+against when votes are equal. -/
+def section75_tie_resolved_against_witness :
+    Section75CouncilVote where
+  oneVotePerDelegate := True
+  delegatesPresent := 3
+  totalDelegates := 3
+  votesFor := 1
+  votesAgainst := 1
+  tieResolvedInFavour := False
+  tieResolvedByPresidingDelegate := True
+
+theorem section75_tie_resolved_against_is_valid :
+    section75_tie_resolved_against_witness.valid := by
+  simp [Section75CouncilVote.valid, Section75CouncilVote.quorumSatisfied,
+    Section75CouncilVote.passed, Section75CouncilVote.rejected,
+    section75_tie_resolved_against_witness]
+
+/-- A tied vote without the presiding delegate's deciding vote is not a
+valid section 75 Council decision. -/
+theorem section75_tie_without_presiding_cast_is_invalid :
+    ¬ section75_tie_without_presiding_cast_countermodel.valid := by
+  simp [Section75CouncilVote.valid, Section75CouncilVote.quorumSatisfied,
+    Section75CouncilVote.passed, Section75CouncilVote.rejected,
+    section75_tie_without_presiding_cast_countermodel]
+
+/-- Section 75(2)(a) applies the delegate vote rule instead of section 65's
+provincial-delegation voting rule. A valid vote can therefore be carried
+with delegates from fewer than five provinces represented. -/
+structure Section75DelegateVoteWithProvinceContext where
+  vote : Section75CouncilVote
+  provincesRepresented : Nat
+  totalProvinces : Nat
+  delegatesPerProvince : Nat
+
+def Section75DelegateVoteWithProvinceContext.valid
+    (w : Section75DelegateVoteWithProvinceContext) : Prop :=
+  w.vote.valid ∧
+  w.totalProvinces = 9 ∧
+  w.delegatesPerProvince = 10 ∧
+  w.vote.totalDelegates = w.totalProvinces * w.delegatesPerProvince ∧
+  w.vote.delegatesPresent = w.provincesRepresented * w.delegatesPerProvince ∧
+  w.provincesRepresented < 5
+
+/-- Three provinces supply thirty of the ninety NCOP delegates. Their
+valid delegate-majority vote demonstrates that section 65's five-province
+threshold is not imported into section 75(2). -/
+def section75_delegate_vote_with_three_provinces_witness :
+    Section75DelegateVoteWithProvinceContext where
+  vote :=
+    { oneVotePerDelegate := True
+      delegatesPresent := 30
+      totalDelegates := 90
+      votesFor := 16
+      votesAgainst := 14
+      tieResolvedInFavour := False
+      tieResolvedByPresidingDelegate := False }
+  provincesRepresented := 3
+  totalProvinces := 9
+  delegatesPerProvince := 10
+
+theorem section75_delegate_vote_can_pass_with_three_provinces :
+    section75_delegate_vote_with_three_provinces_witness.valid := by
+  simp [Section75DelegateVoteWithProvinceContext.valid,
+    Section75CouncilVote.valid, Section75CouncilVote.quorumSatisfied,
+    Section75CouncilVote.passed, Section75CouncilVote.rejected,
+    section75_delegate_vote_with_three_provinces_witness]
 
 theorem section75_reconsideration_follows_council_amendment_or_rejection
     (p : Section75OrdinaryBillProcess) (h : p.valid)
