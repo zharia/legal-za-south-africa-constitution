@@ -16898,6 +16898,18 @@ theorem section82_wrong_custodian_is_invalid :
   simp [ParliamentaryActSafekeeping.valid,
     section82_wrong_custodian_countermodel]
 
+/-- Positive witness: the signed copy is conclusive evidence and,
+following publication, is entrusted to the Constitutional Court. -/
+def section82_valid_safekeeping_witness :
+    ParliamentaryActSafekeeping where
+  signedCopyIsConclusiveEvidence := True
+  afterPublicationEntrustedToConstitutionalCourt := True
+
+theorem section82_valid_safekeeping_is_compliant :
+    section82_valid_safekeeping_witness.valid := by
+  simp [ParliamentaryActSafekeeping.valid,
+    section82_valid_safekeeping_witness]
+
 
 /-- Section 77(2): the permitted ancillary subject-matter categories are
 exhaustive in the pinned text. This scope predicate is distinct from the
