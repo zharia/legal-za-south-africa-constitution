@@ -4888,9 +4888,11 @@ theorem section116_largest_opposition_party_leader_is_recognised
     hLeader⟩
   exact hLeader
 
-/-- Section 117: speech and immunity protections for provincial legislators
-and permanent NCOP delegates, the source of any additional privileges, and
-the direct charge for members' salaries, allowances and benefits. -/
+/-- Section 117: speech and immunity protections for provincial
+legislators and permanent NCOP delegates. The three forms of protected
+legislative material are kept distinct, as are the liabilities excluded,
+the derivative-disclosure extension, additional national-law privileges,
+and the direct remuneration charge. -/
 structure ProvincialLegislaturePrivilege where
   immunityAppliesToMembersAndPermanentDelegates : Prop
   membersAndPermanentDelegatesHaveFreedomOfSpeechSubjectToRules : Prop
@@ -4898,7 +4900,9 @@ structure ProvincialLegislaturePrivilege where
   noArrestForProtectedLegislativeMaterial : Prop
   noImprisonmentForProtectedLegislativeMaterial : Prop
   noDamagesForProtectedLegislativeMaterial : Prop
-  immunityCoversThingsSaidProducedOrSubmittedToLegislatureOrCommittees : Prop
+  immunityCoversThingsSaidInLegislatureOrCommittees : Prop
+  immunityCoversThingsProducedBeforeLegislatureOrCommittees : Prop
+  immunityCoversThingsSubmittedToLegislatureOrCommittees : Prop
   immunityCoversThingsRevealedAsResultOfProtectedMaterial : Prop
   otherPrivilegesAndImmunitiesMayBePrescribedByNationalLegislation : Prop
   salariesAllowancesAndBenefitsDirectChargeProvincialRevenueFund : Prop
@@ -4911,7 +4915,9 @@ def ProvincialLegislaturePrivilege.valid
   p.noArrestForProtectedLegislativeMaterial ∧
   p.noImprisonmentForProtectedLegislativeMaterial ∧
   p.noDamagesForProtectedLegislativeMaterial ∧
-  p.immunityCoversThingsSaidProducedOrSubmittedToLegislatureOrCommittees ∧
+  p.immunityCoversThingsSaidInLegislatureOrCommittees ∧
+  p.immunityCoversThingsProducedBeforeLegislatureOrCommittees ∧
+  p.immunityCoversThingsSubmittedToLegislatureOrCommittees ∧
   p.immunityCoversThingsRevealedAsResultOfProtectedMaterial ∧
   p.otherPrivilegesAndImmunitiesMayBePrescribedByNationalLegislation ∧
   p.salariesAllowancesAndBenefitsDirectChargeProvincialRevenueFund
@@ -4931,22 +4937,25 @@ theorem section117_immunity_covers_enumerated_liabilities_and_material
     p.noArrestForProtectedLegislativeMaterial ∧
     p.noImprisonmentForProtectedLegislativeMaterial ∧
     p.noDamagesForProtectedLegislativeMaterial ∧
-    p.immunityCoversThingsSaidProducedOrSubmittedToLegislatureOrCommittees ∧
+    p.immunityCoversThingsSaidInLegislatureOrCommittees ∧
+    p.immunityCoversThingsProducedBeforeLegislatureOrCommittees ∧
+    p.immunityCoversThingsSubmittedToLegislatureOrCommittees ∧
     p.immunityCoversThingsRevealedAsResultOfProtectedMaterial := by
   rcases h with ⟨hPersons, _, hProceedings, hArrest, hImprisonment,
-    hDamages, hMaterial, hRevealed, _, _⟩
-  exact ⟨hPersons, hProceedings, hArrest, hImprisonment, hDamages, hMaterial, hRevealed⟩
+    hDamages, hSaid, hProduced, hSubmitted, hRevealed, _, _⟩
+  exact ⟨hPersons, hProceedings, hArrest, hImprisonment, hDamages,
+    hSaid, hProduced, hSubmitted, hRevealed⟩
 
 theorem section117_other_privileges_may_be_prescribed_by_national_law
     (p : ProvincialLegislaturePrivilege) (h : p.valid) :
     p.otherPrivilegesAndImmunitiesMayBePrescribedByNationalLegislation := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, hOtherPrivileges, _⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, hOtherPrivileges, _⟩
   exact hOtherPrivileges
 
 theorem section117_member_remuneration_is_direct_charge_on_provincial_revenue
     (p : ProvincialLegislaturePrivilege) (h : p.valid) :
     p.salariesAllowancesAndBenefitsDirectChargeProvincialRevenueFund := by
-  rcases h with ⟨_, _, _, _, _, _, _, _, _, hDirectCharge⟩
+  rcases h with ⟨_, _, _, _, _, _, _, _, _, _, _, hDirectCharge⟩
   exact hDirectCharge
 
 /-- Section 118: public involvement and open sittings are mandatory;
