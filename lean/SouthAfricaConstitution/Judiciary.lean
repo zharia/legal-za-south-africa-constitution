@@ -880,6 +880,115 @@ theorem section173_power_without_current_exercise_is_valid :
     InherentJudicialPower.exerciseCompliant,
     section173_power_without_current_exercise]
 
+/-- Section 174(4)(a): the Judicial Service Commission's initial list
+contains exactly three more names than the number of Constitutional Court
+appointments to be made. This is an arithmetic constraint, not merely the
+presence of a list. -/
+structure ConstitutionalCourtNomineeList where
+  appointmentsToBeMade : Nat
+  initialNomineeCount : Nat
+
+def ConstitutionalCourtNomineeList.compliant
+    (l : ConstitutionalCourtNomineeList) : Prop :=
+  l.initialNomineeCount = l.appointmentsToBeMade + 3
+
+theorem section174_initial_nominee_list_has_exactly_three_extra_names
+    (l : ConstitutionalCourtNomineeList)
+    (h : l.compliant) :
+    l.initialNomineeCount = l.appointmentsToBeMade + 3 := h
+
+def section174_nominee_list_for_any_appointment_count
+    (n : Nat) : ConstitutionalCourtNomineeList where
+  appointmentsToBeMade := n
+  initialNomineeCount := n + 3
+
+theorem section174_three_extra_names_suffice_for_every_count
+    (n : Nat) :
+    (section174_nominee_list_for_any_appointment_count n).compliant := by
+  simp [ConstitutionalCourtNomineeList.compliant,
+    section174_nominee_list_for_any_appointment_count]
+
+def section174_nominee_list_one_short :
+    ConstitutionalCourtNomineeList where
+  appointmentsToBeMade := 4
+  initialNomineeCount := 6
+
+theorem section174_two_extra_names_are_insufficient :
+    ¬ section174_nominee_list_one_short.compliant := by
+  simp [ConstitutionalCourtNomineeList.compliant,
+    section174_nominee_list_one_short]
+
+def section174_nominee_list_one_excess :
+    ConstitutionalCourtNomineeList where
+  appointmentsToBeMade := 4
+  initialNomineeCount := 8
+
+theorem section174_four_extra_names_do_not_meet_exact_list_rule :
+    ¬ section174_nominee_list_one_excess.compliant := by
+  simp [ConstitutionalCourtNomineeList.compliant,
+    section174_nominee_list_one_excess]
+
+/-- Section 174(3): the President acts as head of the national executive.
+The consultation routes are deliberately distinct: party leaders in the
+National Assembly are consulted for the Chief Justice and Deputy Chief
+Justice, but not specified as a consultation condition for the SCA President
+and Deputy President. -/
+structure SeniorJudicialAppointmentConsultation where
+  presidentActsAsHeadOfNationalExecutive : Prop
+  appointmentIsChiefJusticeOrDeputyChiefJustice : Prop
+  appointmentIsSCAPresidentOrDeputyPresident : Prop
+  presidentAppoints : Prop
+  JudicialServiceCommissionConsulted : Prop
+  NationalAssemblyPartyLeadersConsulted : Prop
+
+def SeniorJudicialAppointmentConsultation.compliant
+    (a : SeniorJudicialAppointmentConsultation) : Prop :=
+  a.presidentActsAsHeadOfNationalExecutive ∧
+  ((a.appointmentIsChiefJusticeOrDeputyChiefJustice →
+      a.presidentAppoints ∧ a.JudicialServiceCommissionConsulted ∧
+        a.NationalAssemblyPartyLeadersConsulted) ∧
+    (a.appointmentIsSCAPresidentOrDeputyPresident →
+      a.presidentAppoints ∧ a.JudicialServiceCommissionConsulted))
+
+theorem section174_senior_appointment_consultation_routes
+    (a : SeniorJudicialAppointmentConsultation)
+    (h : a.compliant) :
+    a.presidentActsAsHeadOfNationalExecutive ∧
+    (a.appointmentIsChiefJusticeOrDeputyChiefJustice →
+      a.presidentAppoints ∧ a.JudicialServiceCommissionConsulted ∧
+        a.NationalAssemblyPartyLeadersConsulted) ∧
+    (a.appointmentIsSCAPresidentOrDeputyPresident →
+      a.presidentAppoints ∧ a.JudicialServiceCommissionConsulted) :=
+  h
+
+def section174_sca_route_without_party_leader_consultation :
+    SeniorJudicialAppointmentConsultation where
+  presidentActsAsHeadOfNationalExecutive := True
+  appointmentIsChiefJusticeOrDeputyChiefJustice := False
+  appointmentIsSCAPresidentOrDeputyPresident := True
+  presidentAppoints := True
+  JudicialServiceCommissionConsulted := True
+  NationalAssemblyPartyLeadersConsulted := False
+
+theorem section174_sca_route_does_not_require_party_leader_consultation :
+    section174_sca_route_without_party_leader_consultation.compliant := by
+  simp [SeniorJudicialAppointmentConsultation.compliant,
+    section174_sca_route_without_party_leader_consultation]
+
+def section174_chief_justice_route_without_party_leader_consultation :
+    SeniorJudicialAppointmentConsultation where
+  presidentActsAsHeadOfNationalExecutive := True
+  appointmentIsChiefJusticeOrDeputyChiefJustice := True
+  appointmentIsSCAPresidentOrDeputyPresident := False
+  presidentAppoints := True
+  JudicialServiceCommissionConsulted := True
+  NationalAssemblyPartyLeadersConsulted := False
+
+theorem section174_chief_justice_route_requires_party_leader_consultation :
+    ¬ section174_chief_justice_route_without_party_leader_consultation.compliant := by
+  simp [SeniorJudicialAppointmentConsultation.compliant,
+    section174_chief_justice_route_without_party_leader_consultation]
+
 /-- Section 174: appointment routes for the senior judiciary, other
 Constitutional Court judges, other judges and judicial officers. -/
 inductive JudicialAppointmentRoute where
